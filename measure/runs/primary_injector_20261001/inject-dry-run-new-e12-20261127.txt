@@ -1,0 +1,119 @@
+# E12 dry run, --target new --show-sql, packages origins-2/l06 and origins-3.2/p13, 2026-11-27 (no write; the real run refuses both: approval.lesson is draft)
+origins-2/l06 "Pip and the Book House" → articles <uuid of article cmgqx2jpn02jzt79b3vddpbqg> (target new; update, bucket key cmgqx2jpn02jzt79b3vddpbqg)  [NOT APPROVED: a real run refuses it]
+  rows: 1 article, 10 MCQ, 5 SAQ, 5 LAQ, 1 flashcard row (22 update, 0 insert); hash 700661e751858a3f
+  ids of legacy rows: read from primary_legacy_id_map in a real run (shown as <uuid of ...>); a missing article stops the run
+  article: level 2/A0, type fiction, genre Places & Community, image (picture key) cmgqx2jpn02jzt79b3vddpbqg, audio /audios/articles/cmgqx2jpn02jzt79b3vddpbqg.mp3
+  MCQ 1 [update] <uuid of multiple_choice_questions c0muq6za0t001786ex0k7q66d>: correct_answer 2 (a puppy), order 0
+  MCQ 2 [update] <uuid of multiple_choice_questions c0muq6za0t0018a8kqb0u5j7w>: correct_answer 1 (in the park), order 1
+  MCQ 3 [update] <uuid of multiple_choice_questions c0muq6za0t00199a7888bovo0>: correct_answer 2 (a book house), order 2
+  MCQ 4 [update] <uuid of multiple_choice_questions c0muq6za0t001axavofup00fj>: correct_answer 2 (quiet), order 3
+  MCQ 5 [update] <uuid of multiple_choice_questions c0muq6za0t001bzmspk7u3hl2>: correct_answer 0 (green), order 4
+  MCQ 6 [update] <uuid of multiple_choice_questions c0muq6za0u001cfwpckjj0zw1>: correct_answer 0 (on a table and a shelf), order 5
+  MCQ 7 [update] <uuid of multiple_choice_questions c0muq6za0u001drr8wjfm23t6>: correct_answer 0 (He reads a book.), order 6
+  MCQ 8 [update] <uuid of multiple_choice_questions c0muq6za0u001eytf5gxh7yjn>: correct_answer 0 (on the floor), order 7
+  MCQ 9 [update] <uuid of multiple_choice_questions c0muq6za0u001f1plppvvjydb>: correct_answer 0 (clean), order 8
+  MCQ 10 [update] <uuid of multiple_choice_questions c0muq6za0u001ghuncbuhmivk>: correct_answer 0 (Yes, it is open.), order 9
+  SAQ 1 [update] <uuid of short_answer_questions c0muq6za0u001hlyrsw2hudg4>: order 0, sample_answer "Pip is a puppy."
+  SAQ 2 [update] <uuid of short_answer_questions c0muq6za0u001i5a18ae7qric>: order 1, sample_answer "Pip sees a big book house."
+  SAQ 3 [update] <uuid of short_answer_questions c0muq6za0u001j1srgbtgyj0j>: order 2, sample_answer "The books are red, blue, green, and yellow."
+  SAQ 4 [update] <uuid of short_answer_questions c0muq6za0u001kabsfrsu4mfh>: order 3, sample_answer "They read books and smile at Pip."
+  SAQ 5 [update] <uuid of short_answer_questions c0muq6za0u001lu28jdy2ktod>: order 4, sample_answer "Yes, reading is fun."
+  LAQ 1 [update] <uuid of long_answer_questions c0muq6za0u001msq1x2mfi59g>
+  LAQ 2 [update] <uuid of long_answer_questions c0muq6za0u001nqotzrehvhaa>
+  LAQ 3 [update] <uuid of long_answer_questions c0muq6za0u001oqbs9wuun139>
+  LAQ 4 [update] <uuid of long_answer_questions c0muq6za0u001phay5ycbffp1>
+  LAQ 5 [update] <uuid of long_answer_questions c0muq6za0u001qdn8il0orqpz>
+  flashcard [update] <uuid of sentencs_and_words_for_flashcard c0muq6za0u001rjcqux5vxq4a>: 5 sentences, 15 words
+  first: the old objects (when they exist) → gs://primary-app-storage/backup/20261126-230502/
+  origins-2/media/l06/hero.jpg → gs://primary-app-storage/images/cmgqx2jpn02jzt79b3vddpbqg_1.png (as PNG)
+  origins-2/media/l06/inline-para-2.jpg → gs://primary-app-storage/images/cmgqx2jpn02jzt79b3vddpbqg_2.png (as PNG)
+  origins-2/media/l06/inline-para-3.jpg → gs://primary-app-storage/images/cmgqx2jpn02jzt79b3vddpbqg_3.png (as PNG)
+  origins-2/media/l06/article.mp3 → gs://primary-app-storage/audios/articles/cmgqx2jpn02jzt79b3vddpbqg.mp3
+  origins-2/media/l06/words.mp3 → gs://primary-app-storage/audios/words/cmgqx2jpn02jzt79b3vddpbqg.mp3
+  origins-2/media/l06/sentences.mp3 → gs://primary-app-storage/audios/sentences/cmgqx2jpn02jzt79b3vddpbqg.mp3
+  144 Tutor clips and manifest.json → gs://tutor_advantage_bucket/articles/cmgqx2jpn02jzt79b3vddpbqg/
+  UPDATE "articles" SET "title" = $2, "content" = CASE WHEN btrim(regexp_replace("articles"."content", '\s+', ' ', 'g')) = btrim(regexp_replace($3, '\s+', ' ', 'g')) THEN "articles"."content" ELSE $3 END, "summary" = $4, "level" = $5, "cefr_level" = $6, "image" = $7, "published" = $8, "type" = $9, "genre" = $10, "sub_genre" = $11, "passage" = CASE WHEN btrim(regexp_replace("articles"."passage", '\s+', ' ', 'g')) = btrim(regexp_replace($12, '\s+', ' ', 'g')) THEN "articles"."passage" ELSE $12 END, "translated_summary" = $13::jsonb, "translated_passage" = $14::jsonb, "image_description" = $15, "ra_level" = $16, "rating" = $17, "audio_url" = $18, "audio_word_url" = $19, "sentences" = $20::jsonb, "words" = $21::jsonb, "is_approved" = $22, "is_draft" = $23, "is_published" = $24, "updated_at" = $25 WHERE "id" = $1
+  DELETE FROM "multiple_choice_questions" WHERE "article_id" = $1 AND NOT ("id" = ANY($2::uuid[]))
+  DELETE FROM "short_answer_questions" WHERE "article_id" = $1 AND NOT ("id" = ANY($2::uuid[]))
+  DELETE FROM "long_answer_questions" WHERE "article_id" = $1 AND NOT ("id" = ANY($2::uuid[]))
+  DELETE FROM "sentencs_and_words_for_flashcard" WHERE "article_id" = $1 AND NOT ("id" = ANY($2::uuid[]))
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "short_answer_questions" SET "article_id" = $2, "question" = $3, "sample_answer" = $4, "answer" = $5, "order" = $6, "updated_at" = $7 WHERE "id" = $1
+  UPDATE "short_answer_questions" SET "article_id" = $2, "question" = $3, "sample_answer" = $4, "answer" = $5, "order" = $6, "updated_at" = $7 WHERE "id" = $1
+  UPDATE "short_answer_questions" SET "article_id" = $2, "question" = $3, "sample_answer" = $4, "answer" = $5, "order" = $6, "updated_at" = $7 WHERE "id" = $1
+  UPDATE "short_answer_questions" SET "article_id" = $2, "question" = $3, "sample_answer" = $4, "answer" = $5, "order" = $6, "updated_at" = $7 WHERE "id" = $1
+  UPDATE "short_answer_questions" SET "article_id" = $2, "question" = $3, "sample_answer" = $4, "answer" = $5, "order" = $6, "updated_at" = $7 WHERE "id" = $1
+  UPDATE "long_answer_questions" SET "article_id" = $2, "question" = $3, "updated_at" = $4 WHERE "id" = $1
+  UPDATE "long_answer_questions" SET "article_id" = $2, "question" = $3, "updated_at" = $4 WHERE "id" = $1
+  UPDATE "long_answer_questions" SET "article_id" = $2, "question" = $3, "updated_at" = $4 WHERE "id" = $1
+  UPDATE "long_answer_questions" SET "article_id" = $2, "question" = $3, "updated_at" = $4 WHERE "id" = $1
+  UPDATE "long_answer_questions" SET "article_id" = $2, "question" = $3, "updated_at" = $4 WHERE "id" = $1
+  UPDATE "sentencs_and_words_for_flashcard" SET "article_id" = $2, "sentence" = $3::jsonb, "audio_sentences_url" = $4, "words" = $5::jsonb, "words_url" = $6, "updated_at" = $7 WHERE "id" = $1
+origins-3.2/p13 "Teacher Says" → articles <uuid of article cmupnw0310000s60138nc38qf> (target new; update, bucket key cmupnw0310000s60138nc38qf)  [NOT APPROVED: a real run refuses it]
+  rows: 1 article, 10 MCQ, 5 SAQ, 5 LAQ, 1 flashcard row (22 update, 0 insert); hash 7998a2121a9ba90b
+  ids of legacy rows: read from primary_legacy_id_map in a real run (shown as <uuid of ...>); a missing article stops the run
+  article: level 3/A0+, type fiction, genre School Games, image (picture key) cmupnw0310000s60138nc38qf, audio /audios/articles/cmupnw0310000s60138nc38qf.mp3
+  MCQ 1 [update] <uuid of multiple_choice_questions c0muwltxia00ajbuqgzjt288u>: correct_answer 1 (They wave.), order 0
+  MCQ 2 [update] <uuid of multiple_choice_questions c0muwltxib00ako5dofzwszlj>: correct_answer 3 (Teacher Kim does not say "Teacher says."), order 1
+  MCQ 3 [update] <uuid of multiple_choice_questions c0muwltxib00alnk6evolgh1f>: correct_answer 0 (Do not hit the desk.), order 2
+  MCQ 4 [update] <uuid of multiple_choice_questions c0muwltxib00amjdq1li4bh3j>: correct_answer 1 ("Again! Again!"), order 3
+  MCQ 5 [update] <uuid of multiple_choice_questions c0muwltxib00anoabbahpwmav>: correct_answer 3 (next to their desks), order 4
+  MCQ 6 [update] <uuid of multiple_choice_questions c0muwltxib00ao2kz45rwk8t1>: correct_answer 0 (They point to their noses.), order 5
+  MCQ 7 [update] <uuid of multiple_choice_questions c0muwltxib00apu41dcu4x5hk>: correct_answer 0 (Leo), order 6
+  MCQ 8 [update] <uuid of multiple_choice_questions c0muwltxib00aq2yjtlpzo2fr>: correct_answer 3 ("Let's play a game!"), order 7
+  MCQ 9 [update] <uuid of multiple_choice_questions c0muwltxib00arcwxqus5f1re>: correct_answer 2 ("Can I play again?"), order 8
+  MCQ 10 [update] <uuid of multiple_choice_questions c0muwltxib00as4rv8476c2ya>: correct_answer 1 (quiet), order 9
+  SAQ 1 [update] <uuid of short_answer_questions c0muwltxib00atfpmkmvzt1rv>: order 0, sample_answer "My favorite game is Teacher Says."
+  SAQ 2 [update] <uuid of short_answer_questions c0muwltxib00aunujy22cdn32>: order 1, sample_answer "He jumps."
+  SAQ 3 [update] <uuid of short_answer_questions c0muwltxib00avsh2ceaon0f5>: order 2, sample_answer "They clap and wave."
+  SAQ 4 [update] <uuid of short_answer_questions c0muwltxib00aw5lh811y0nro>: order 3, sample_answer "The children say "Hooray!""
+  SAQ 5 [update] <uuid of short_answer_questions c0muwltxib00axl51pxfpgvz0>: order 4, sample_answer "Yes, he does."
+  LAQ 1 [update] <uuid of long_answer_questions c0muwltxib00ay6ocs77w9xzg>
+  LAQ 2 [update] <uuid of long_answer_questions c0muwltxic00azqf3c1egudgw>
+  LAQ 3 [update] <uuid of long_answer_questions c0muwltxic00b02ryaxbp5bep>
+  LAQ 4 [update] <uuid of long_answer_questions c0muwltxic00b1g2x9pjgmp1i>
+  LAQ 5 [update] <uuid of long_answer_questions c0muwltxic00b2pyg856tcakm>
+  flashcard [update] <uuid of sentencs_and_words_for_flashcard c0muwltxic00b37kwajllsp8c>: 5 sentences, 12 words
+  first: the old objects (when they exist) → gs://primary-app-storage/backup/20261126-230502/
+  origins-3.2/media/p13/hero.jpg → gs://primary-app-storage/images/cmupnw0310000s60138nc38qf_1.png (as PNG)
+  origins-3.2/media/p13/inline-para-2.jpg → gs://primary-app-storage/images/cmupnw0310000s60138nc38qf_2.png (as PNG)
+  origins-3.2/media/p13/inline-para-3.jpg → gs://primary-app-storage/images/cmupnw0310000s60138nc38qf_3.png (as PNG)
+  origins-3.2/media/p13/article.mp3 → gs://primary-app-storage/audios/articles/cmupnw0310000s60138nc38qf.mp3
+  origins-3.2/media/p13/words.mp3 → gs://primary-app-storage/audios/words/cmupnw0310000s60138nc38qf.mp3
+  origins-3.2/media/p13/sentences.mp3 → gs://primary-app-storage/audios/sentences/cmupnw0310000s60138nc38qf.mp3
+  150 Tutor clips and manifest.json → gs://tutor_advantage_bucket/articles/cmupnw0310000s60138nc38qf/
+  UPDATE "articles" SET "title" = $2, "content" = CASE WHEN btrim(regexp_replace("articles"."content", '\s+', ' ', 'g')) = btrim(regexp_replace($3, '\s+', ' ', 'g')) THEN "articles"."content" ELSE $3 END, "summary" = $4, "level" = $5, "cefr_level" = $6, "image" = $7, "published" = $8, "type" = $9, "genre" = $10, "sub_genre" = $11, "passage" = CASE WHEN btrim(regexp_replace("articles"."passage", '\s+', ' ', 'g')) = btrim(regexp_replace($12, '\s+', ' ', 'g')) THEN "articles"."passage" ELSE $12 END, "translated_summary" = $13::jsonb, "translated_passage" = $14::jsonb, "image_description" = $15, "ra_level" = $16, "rating" = $17, "audio_url" = $18, "audio_word_url" = $19, "sentences" = $20::jsonb, "words" = $21::jsonb, "is_approved" = $22, "is_draft" = $23, "is_published" = $24, "updated_at" = $25 WHERE "id" = $1
+  DELETE FROM "multiple_choice_questions" WHERE "article_id" = $1 AND NOT ("id" = ANY($2::uuid[]))
+  DELETE FROM "short_answer_questions" WHERE "article_id" = $1 AND NOT ("id" = ANY($2::uuid[]))
+  DELETE FROM "long_answer_questions" WHERE "article_id" = $1 AND NOT ("id" = ANY($2::uuid[]))
+  DELETE FROM "sentencs_and_words_for_flashcard" WHERE "article_id" = $1 AND NOT ("id" = ANY($2::uuid[]))
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "multiple_choice_questions" SET "article_id" = $2, "question" = $3, "options" = $4::jsonb, "correct_answer" = $5, "answer" = $6, "textual_evidence" = $7, "order" = $8, "updated_at" = $9 WHERE "id" = $1
+  UPDATE "short_answer_questions" SET "article_id" = $2, "question" = $3, "sample_answer" = $4, "answer" = $5, "order" = $6, "updated_at" = $7 WHERE "id" = $1
+  UPDATE "short_answer_questions" SET "article_id" = $2, "question" = $3, "sample_answer" = $4, "answer" = $5, "order" = $6, "updated_at" = $7 WHERE "id" = $1
+  UPDATE "short_answer_questions" SET "article_id" = $2, "question" = $3, "sample_answer" = $4, "answer" = $5, "order" = $6, "updated_at" = $7 WHERE "id" = $1
+  UPDATE "short_answer_questions" SET "article_id" = $2, "question" = $3, "sample_answer" = $4, "answer" = $5, "order" = $6, "updated_at" = $7 WHERE "id" = $1
+  UPDATE "short_answer_questions" SET "article_id" = $2, "question" = $3, "sample_answer" = $4, "answer" = $5, "order" = $6, "updated_at" = $7 WHERE "id" = $1
+  UPDATE "long_answer_questions" SET "article_id" = $2, "question" = $3, "updated_at" = $4 WHERE "id" = $1
+  UPDATE "long_answer_questions" SET "article_id" = $2, "question" = $3, "updated_at" = $4 WHERE "id" = $1
+  UPDATE "long_answer_questions" SET "article_id" = $2, "question" = $3, "updated_at" = $4 WHERE "id" = $1
+  UPDATE "long_answer_questions" SET "article_id" = $2, "question" = $3, "updated_at" = $4 WHERE "id" = $1
+  UPDATE "long_answer_questions" SET "article_id" = $2, "question" = $3, "updated_at" = $4 WHERE "id" = $1
+  UPDATE "sentencs_and_words_for_flashcard" SET "article_id" = $2, "sentence" = $3::jsonb, "audio_sentences_url" = $4, "words" = $5::jsonb, "words_url" = $6, "updated_at" = $7 WHERE "id" = $1
