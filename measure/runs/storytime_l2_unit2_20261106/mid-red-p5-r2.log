@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (P5), Task 5.4 retry (R2 retry + R2-T for 5.4-L1)
+baseline_sha: 634379f3e10d5bcfd608cb99f99c75760f7590cb
+role_base_sha: 3724b2c4ffe8dd8dcbc30838154b025e9dca1ac
+final_head: ef1143736cae1704e676a6ad265c62416fa7dc57 (test commit; log commit follows)
+commits: ef114373 (test R2 retry + R2-T + plan Task 5.4 [~] and Red evidence)
+tests_run: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/storytime-print-covers-16books.test.ts (one heavy-run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>', never nested)
+files_changed: dashboard/__tests__/storytime-print-covers-16books.test.ts (R2 expects 1-1, 2-1, 2-2, 4-4 filled and 12 empty; new R2-T synthetic T-shirt test with unit 1 decodable/sight guard); measure/tracks/storytime_l2_unit2_20261106/plan.md (Task 5.4 [~] + Red evidence)
+plan_updates: Task 5.4 [~]; Red retry evidence 2026-11-27 (role base 3724b2c4, phase base 634379f3)
+known_failures: exactly 2 of 47 fail, both by design at HEAD (books.json row 2-2 still empty): R2 "Recipe row count" (expected 4 filled incl. 2-2, found 3); R2-T "No single-letter token T from the T-shirt split" (synthetic decodable ['on', 'T']). Other 45 pass, incl. the unit 1 word-list guard. R2 passes once Green applies measure/runs/storytime_l2_unit2_20261106/t54-books-json-l2u2.patch; R2-T passes once Green keeps hyphenated words whole in dashboard/lib/storytime/print/covers.ts candidate splitting.
+handoff: Green P5: apply t54-books-json-l2u2.patch to content/storytime/covers/books.json (row 2-2: recipe nan, sam, pip; panel weeks 9, 11, 12, 14, 15) and fix the 5.4-L1 stray T (page-text match /[a-z]+/gi in storytimeCoverPanelCandidateWords splits "T-shirt" into "T"+"shirt"; keep hyphenated words whole). Then rebuild make-storytime-book-cover.ts --level 2 --unit 2 --print in one heavy-run, run PRINT_GATE, and tick Task 5.4. Note: R2 v2 was left unchanged (2-2 signature nan+sam+pip is unique, within child/animal limits, so it still passes). Dirty files left untouched for other roles: content/storytime/l2/w09-w15.json, content/storytime/words/manifest.json, measure/runs/primary_v2_look_20261020/**, video/storytime-song/scripts/render.mjs, untracked media/audio files. Thai rule kept: no week file, covers/books.json, or Thai text opened; only the named test files, covers.ts, the make-book-cover script, and measure files were read.
+END_MEASURE_AGENT_RESULT
