@@ -16,12 +16,18 @@ Every gate command runs inside ONE wrapper: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFL
 
 ## Phase 1: Key adoption
 
-- [ ] Task 1.1: Read the key file and its README.md and RELEASE.md (read only). Record the sha256 and the row counts per prefix in the track notes.
-- [ ] Task 1.2: Red. Write `dashboard/__tests__/reading-key-adoption.test.ts`: the snapshot sha256 matches; an `AR` id and an `AL` id pass the schema, `tagExportEntry`, and the checks; an unknown id fails; a young `R` id is unchanged.
+- [x] Task 1.1: Read the key file and its README.md and RELEASE.md (read only). Record the sha256 and the row counts per prefix in the track notes. (read only; evidence below)
+- [x] Task 1.2: Red. Write `dashboard/__tests__/reading-key-adoption.test.ts`: the snapshot sha256 matches; an `AR` id and an `AL` id pass the schema, `tagExportEntry`, and the checks; an unknown id fails; a young `R` id is unchanged. (commit 889d7597)
 - [ ] Task 1.3: Green. Commit the snapshot (for example `docs/content-plans/data/reading-objectives-l1-6.snapshot.json`) with the recorded sha256, in the form of `workbooks-a1-a2-keys.snapshot.json` of the Mastery repository.
 - [ ] Task 1.4: Green. Make `schema.ts`, `tag-export.ts`, `export-tags.ts`, and `checks.ts` read the adult ids from the snapshot (key ids are data, not a new pattern in code).
 - [ ] Task 1.5: Prove no change: regenerate `content/primary/tags.json` to a temp path and compare it with the committed file. The two are byte-identical for existing books.
 - [ ] Task 1.6: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS. Commit the phase.
+
+### Phase 1 evidence
+
+- Task 1.1 (2026-11-27, read only): `/home/daniebo/Desktop/mastery-advantage/english/reading-levels/reading-objectives-l1-6.json` sha256 `93293897f67b600b16280dd6c31ad214926ab59798ab19b60bddfb9b8711a67e`, 88196 bytes. Read `README.md` and `RELEASE.md`. Total 258 rows, 258 unique ids: `R` 145, `AR` 48, `AL` 65. `schemaVersion` `reading-objectives-l1-6.v1`; bands A1 94, A2 164; `titleTh` null in every row. README and RELEASE agree. No write in `/mastery-advantage`.
+- Task 1.2 Red (2026-11-27): `dashboard/__tests__/reading-key-adoption.test.ts`, 5 tests. Command `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/reading-key-adoption.test.ts`, one heavy-run wrapper: exit 1, 5 failed. Four tests stop at `missing committed snapshot: docs/content-plans/data/reading-objectives-l1-6.snapshot.json` (Green Task 1.3). The unknown-id test stops at `AR30.99 must fail the package schema: expected true to be false` (Green Task 1.4). `npx eslint __tests__/reading-key-adoption.test.ts` exit 0.
+- Task 1.2 snapshot contract (Green Task 1.3 must write it): JSON `{ schemaVersion: "reading-objectives-l1-6.v1", source: { path: "english/reading-levels/reading-objectives-l1-6.json", sha256: "93293897f67b600b16280dd6c31ad214926ab59798ab19b60bddfb9b8711a67e", rowCount: 258 }, rows: [ the 258 published rows verbatim ] }`. The key ids are data: the schema, the tag export, and the checks read them, not a new id pattern in code.
 
 ## Phase 2: Question-bank rule
 
