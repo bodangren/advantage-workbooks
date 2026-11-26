@@ -126,6 +126,8 @@ export function tagExportEntry(pkg: LessonPackage, keyIds: Set<string>, vocab: M
  * @param vocab The vocabulary graph nodes by id.
  * @param graphs The graph files that the tags were made against.
  * @param generatedAt The run time (ISO).
+ * @param adultObjectives The adult objectives of the reading key snapshot. A package may use them. The header lists only
+ *   the ones that a package uses, so the header of a file without adult tags does not change.
  * @returns The file content and the problems; a problem means the file is not complete.
  */
 export function buildTagExport(
@@ -134,6 +136,7 @@ export function buildTagExport(
     vocab: Map<string, VocabNode>,
     graphs: TagExport['graphs'],
     generatedAt: string,
+    adultObjectives: KeyObjective[] = [],
 ): { data: TagExport; problems: string[] } {
     const problems: string[] = [];
     const objectiveKey: TagExport['objectiveKey'] = {};
@@ -141,12 +144,16 @@ export function buildTagExport(
         if (objectiveKey[o.id]) problems.push(`objective ${o.id} is in the objective key two times`);
         objectiveKey[o.id] = { nodeId: o.node, gse: o.gse, skill: o.skill, text: o.text };
     }
-    const keyIds = new Set(Object.keys(objectiveKey));
+    const keyIds = new Set([...Object.keys(objectiveKey), ...adultObjectives.map((o) => o.id)]);
     const packages = pkgs.map((p) => {
         const { entry, problems: more } = tagExportEntry(p, keyIds, vocab);
         problems.push(...more);
         return entry;
     });
+    const used = new Set(packages.flatMap((p) => [...p.articleObjectives.map((a) => a.shortId), ...p.questions.flatMap((q) => q.objectives)]));
+    for (const o of adultObjectives) {
+        if (used.has(o.id) && !objectiveKey[o.id]) objectiveKey[o.id] = { nodeId: o.node, gse: o.gse, skill: o.skill, text: o.text };
+    }
     const source = 'Workbooks content/primary packages (dashboard/scripts/export-tags.ts). Short ids: docs/content-plans/data/*-objective-key.json.';
     return { data: { version: 1, generatedAt, source, graphs, objectiveKey, packages }, problems };
 }

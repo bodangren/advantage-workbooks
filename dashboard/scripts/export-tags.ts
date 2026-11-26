@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { CONTENT_ROOT, OBJECTIVE_KEY_DIR, REPO_ROOT, loadPackageFolder } from '../lib/lesson-package/files';
 import { DEFAULT_GRAPH } from '../lib/lesson-package/context';
+import { adultKeyObjectives } from '../lib/lesson-package/reading-key';
 import type { LessonPackage } from '../lib/lesson-package/schema';
 import { buildTagExport, vocabNodeFromGraph, type GraphRelease, type KeyObjective, type VocabNode } from '../lib/lesson-package/tag-export';
 
@@ -15,7 +16,8 @@ The injector writes no tags, so the monorepo imports them from this file. One en
 (every book folder in content/primary): the short ids with their role, the vocabulary nodes, the
 objectives of each question, and the legacy article and question ids after the injection (null
 before it). The header holds the short-id key and the graph releases. Run it again after each
-injection. Default output: content/primary/tags.json. A problem (an unknown short id or node, or a
+injection. The adult ids (AR, AL) come from docs/content-plans/data/reading-objectives-l1-6.snapshot.json;
+the header lists the ones that a package uses. Default output: content/primary/tags.json. A problem (an unknown short id or node, or a
 package that does not parse) writes no file and exits 1.
 Env: MASTERY_VOCAB_GRAPH (vocabulary graph), MASTERY_GSE_GRAPH (GSE graph).`;
 
@@ -69,7 +71,7 @@ function main(argv: string[]): number {
             else problems.push(`${path.relative(REPO_ROOT, f.file)}: ${f.error}`);
         }
     }
-    const { data, problems: more } = buildTagExport(pkgs, objectives, vocab, { gse: release(gseFile, gseGraph), vocabulary: release(vocabFile, vocabGraph) }, new Date().toISOString());
+    const { data, problems: more } = buildTagExport(pkgs, objectives, vocab, { gse: release(gseFile, gseGraph), vocabulary: release(vocabFile, vocabGraph) }, new Date().toISOString(), adultKeyObjectives());
     problems.push(...more);
     if (problems.length) {
         for (const p of problems) console.error(p);

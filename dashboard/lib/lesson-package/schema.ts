@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isAllowedObjectiveId } from './reading-key';
 
 /**
  * Lesson package: one file per lesson that holds every asset (track lesson_packages_20261001).
@@ -12,7 +13,11 @@ export const APPROVAL_PARTS = ['text', 'thai', 'bank', 'images', 'audio', 'lesso
 export const ApprovalPartSchema = z.enum(APPROVAL_PARTS);
 export type ApprovalPart = z.infer<typeof ApprovalPartSchema>;
 
-const ObjectiveIdsSchema = z.array(z.string().min(1));
+/** An objective id. An adult id (`AR`, `AL`) must be in the committed reading key snapshot. */
+const ObjectiveIdSchema = z.string().min(1).superRefine((id, ctx) => {
+    if (!isAllowedObjectiveId(id)) ctx.addIssue({ code: 'custom', message: `objective ${id} is not in the reading key snapshot` });
+});
+const ObjectiveIdsSchema = z.array(ObjectiveIdSchema);
 
 export const ApprovalSchema = z.object({
     status: z.enum(['draft', 'approved']),

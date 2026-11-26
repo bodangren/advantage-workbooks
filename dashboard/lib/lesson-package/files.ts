@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { LessonPackageSchema, type LessonPackage } from './schema';
 import { packageToLessonText } from './checks';
+import { READING_KEY_SNAPSHOT_FILE } from './reading-key';
 import type { LessonText } from '../text-profile/sources';
 
 /**
@@ -79,9 +80,9 @@ export function priorPackageTexts(root: string, book: string, number: number): L
 }
 
 /**
- * Objective IDs from every `*-objective-key.json` file in a folder.
+ * Objective IDs from every `*-objective-key.json` file in a folder, and from the reading key snapshot when the folder holds it.
  * @param dir Folder of key files (default `docs/content-plans/data`).
- * @returns The set of short objective IDs, for example `L19.1`.
+ * @returns The set of short objective IDs, for example `L19.1` or `AR22.1`.
  */
 export function loadObjectiveIds(dir: string = OBJECTIVE_KEY_DIR): Set<string> {
     const ids = new Set<string>();
@@ -89,6 +90,11 @@ export function loadObjectiveIds(dir: string = OBJECTIVE_KEY_DIR): Set<string> {
     for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('-objective-key.json'))) {
         const key = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as { objectives: { id: string }[] };
         for (const o of key.objectives) ids.add(o.id);
+    }
+    const snapshotFile = path.join(dir, READING_KEY_SNAPSHOT_FILE);
+    if (fs.existsSync(snapshotFile)) {
+        const snap = JSON.parse(fs.readFileSync(snapshotFile, 'utf8')) as { rows: { id: string }[] };
+        for (const r of snap.rows) ids.add(r.id);
     }
     return ids;
 }
