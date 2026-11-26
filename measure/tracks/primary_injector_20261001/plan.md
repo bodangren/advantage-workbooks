@@ -5,8 +5,11 @@ Track: `primary_injector_20261001`
 ## Phase 1: Field map
 
 - [x] Legacy, new, and Tutor field inventory → `docs/content-plans/primary-db-field-map.md` (from the code)
-- [~] JSON shapes of `sentences`, `words`, the translations, and the flashcard rows: from the code (types and generators); the read-only production samples wait for Daniel's decision on database access
-    - 2026-11-25 (queue item 6): the shapes are in `docs/content-plans/primary-db-field-map.md` v1.4. The read-only check of the live database needs the production credential, and the field map says an agent never reads that secret. It waits for Daniel's decision (gate). The bucket-only check of the 1500 objects in the 9 inject logs needs no secret and stays open.
+- [x] JSON shapes of `sentences`, `words`, the translations, and the flashcard rows: from the code (types and generators), and checked against the live database. Evidence: `measure/runs/primary_injector_20261001/verify-new-c10-20261127.txt`, commit 21c53d7a
+    - 2026-11-25 (queue item 6): the shapes are in `docs/content-plans/primary-db-field-map.md` v1.4.
+    - 2026-11-27: the PM decided on database access (Daniel's word: the credentials are ours). The source is Secret Manager, project `primary-advantage`, secret `PRIMARY_V2_DATABASE_URL`. An agent reads it only inside the command that needs it and never prints, logs, or writes it. Read-only checks run now. A real write needs three conditions: a fresh backup, a dry run with the expected counts, and a verify that matches after the write.
+    - 2026-11-27 (task C10): `verify-lessons.ts --target new` on the production database `primary_v2` (instance `cloud-sql`, through the Cloud SQL proxy). List: the 250 packages with `db.legacy` ids (`tags.json` `legacy` not null; the same 250 as `db.legacy` in the package files). Result: 248 match with the bucket check (app files, public HTTP, Tutor clips). 2 differ in `sentencs_and_words_for_flashcard.words`: `origins-2/l06` and `origins-3.2/p13`. Both packages had the audio rebuilt on 2026-10-30 (commit 17667344), and `approval.audio` and `approval.lesson` are draft.
+    - The bucket-only check of the 1500 objects in the 9 inject logs is included in the 250 verify runs.
 
 ## Phase 2: Contract and tests
 
@@ -17,10 +20,10 @@ Track: `primary_injector_20261001`
 
 - [x] `inject-lessons.ts`: backup, dry run, transaction, upload, verify, ids back into the package, run log
 - [x] `verify-lessons.ts` (read-only session)
-- [~] E12: dry run done. The real run waits for Daniel's lesson approval and his decision on production database access
+- [b] E12: dry run done. The PM made the decisions on lesson approval and on production database access on 2026-11-27. deferred:pm Task E12: the real write of `origins-2/l06` and `origins-3.2/p13` stopped before the backup. Both packages have `approval.lesson` and `approval.audio` draft since the audio rebuild of 2026-10-30, and the injector refuses a draft lesson. The two rebuilt audio sets need approval first. Expected counts (dry run `measure/runs/primary_injector_20261001/inject-dry-run-new-e12-20261127.txt`): 22 update and 0 insert for each package, 44 update and 0 insert in all; the 248 other packages need no write. Commit 21c53d7a
 
 ## Phase 4: Cutover support
 
 - [~] Verify on the cutover test database (Oct 7) and after the deploy (Sunday Oct 11); calendar of 2026-10-06. Rehearsal 1 (2026-10-08, local copies): `primary_legacy_20261008` 250 of 250 match; `primary_rehearsal1_20261008` 239 of 250 match, and the 11 others differ only in the question `order` (the ETL numbers tied `createdAt` rows with no tie-breaker; fix `ORDER BY "createdAt", id` sent to the monorepo session). ETL run 4 (integration 7bb6b1065, same ids): 250 of 250 match. Open: rehearsal 2 and the deploy
-- [~] `--target new` with `legacy_id_map`: inject (dry run only) and verify (`verify-lessons.ts --target new`, `verifyPackageNew`, tests). CNT-01 (rehearsal 3, 2026-10-20, Daniel approved): one real write of origins-3.2/p08 into the local copy `primary_rehearsal3_20261020` after the Graph backfills: 22 update, 0 insert, article uuid kept (f49af510); verify --target new: matches; package files restored, nothing committed. Open: the first real write into the production new database after the cutover
+- [~] `--target new` with `legacy_id_map`: inject (dry run only) and verify (`verify-lessons.ts --target new`, `verifyPackageNew`, tests). CNT-01 (rehearsal 3, 2026-10-20, Daniel approved): one real write of origins-3.2/p08 into the local copy `primary_rehearsal3_20261020` after the Graph backfills: 22 update, 0 insert, article uuid kept (f49af510); verify --target new: matches; package files restored, nothing committed. 2026-11-27 (C10): production `primary_v2` verify: 248 of 250 match (see Phase 1 and E12). Open: the first real write into the production new database after the cutover
 - [ ] Update `measure/tech-debt.md` and `measure/lessons-learned.md`
