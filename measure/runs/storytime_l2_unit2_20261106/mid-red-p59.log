@@ -20,8 +20,8 @@ track: storytime_l2_unit2_20261106
 phase: Phase 5: Print build (P5), Task 5.9 (audit fix batch M-1 and m-6)
 baseline_sha: 634379f3e10d5bcfd608cb99f99c75760f7590cb
 role_base_sha: 9a26a821a1a23e417a62084835ed8f8cb28fca8c
-final_head: 9a26a821a1a23e417a62084835ed8f8cb28fca8c (test commit; log commit follows)
-commits: <test-commit> (dashboard/__tests__/storytime-unit2-audit-fixes.test.ts with 7 Red tests + plan.md Task 5.9 [~])
+final_head: db1fe2db55c125e440fe5a80e4d89a5371b16a9d (test commit; log commit follows)
+commits: db1fe2db (dashboard/__tests__/storytime-unit2-audit-fixes.test.ts with 7 Red tests + plan.md Task 5.9 [~])
 tests_run: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/storytime-unit2-audit-fixes.test.ts (one heavy-run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>', never nested); exit 1 with exactly the 5 new cases failing; eslint __tests__/storytime-unit2-audit-fixes.test.ts exits 0
 files_changed: dashboard/__tests__/storytime-unit2-audit-fixes.test.ts (new: 3 M-1 margin cases via LETTER_STROKES geometry with the a/e/o/g guard, 3 m-6 step-code cases via storytimeStepEntry/storytimeStep); measure/tracks/storytime_l2_unit2_20261106/plan.md (Task 5.9 added and marked [~]); measure/runs/storytime_l2_unit2_20261106/mid-red-p59.log (this log)
 plan_updates: Task 5.9 added after Task 5.8 and marked [~] in one atomic edit
