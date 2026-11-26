@@ -1,0 +1,36 @@
+# Mid Red P5.9 retry 2 · storytime_l2_unit2_20261106 · Task 5.9 (scale-aware older tests)
+
+- Role base SHA: 0950c01269310fd05f12803c8c15c28315f12f8e (HEAD at start, `git rev-parse HEAD`)
+- Phase base SHA: 634379f3e10d5bcfd608cb99f99c75760f7590cb (repo HEAD at the audit start, print-audit-proof-v1.md line 8; confirmed by `git rev-parse --verify` and `git merge-base --is-ancestor`)
+- Task 5.9 already stands `[~]`; this retry keeps it `[~]` for Green. No new test file was written; `storytime-unit2-audit-fixes.test.ts` is untouched.
+- Thai rule: no week file (content/storytime/**/*.json), no books.json, and no Thai data opened. Only TypeScript test files, the saved patch, and Measure docs were read. The edits sit in the vector-geometry sections of the two test files, far from the Thai literals of the M-key case.
+- Dirty tree at start: many paths of other roles. Relevant to this task: none existed (the two test files were clean before the retry edits). Generated/ignorable: measure/runs/** of other tracks, --help, -.png, dashboard/raw.json, dashboard/AGENTS.md, dashboard/__tests__/reading-key-id-class.test.ts, media/audio files, __pycache__. Unrelated user work, preserved and never staged: content/storytime/l2/w09.json to w15.json, content/storytime/words/manifest.json, video/storytime-song/scripts/render.mjs, measure/runs/primary_v2_look_20261020/**, measure/runs/green-s5g7-manifest.txt.
+
+## What changed (tests only, no production code)
+
+- `dashboard/__tests__/storytime-print-step-system.test.ts`: `StrokeData` gains optional `fontScale` (absent means 1). `strokeProblems` places the Andika glyph at `box.fontSize * (data.fontScale ?? 1)` on the shared baseline. `X-parity` reads the same scale from `letterStrokeData`. Limits are unchanged (0.5 mm outside ink, 10 units farthest ink). Unit 1 letters have no scale, so their placement is byte-identical.
+- `dashboard/__tests__/storytime-print-a48-part3a.test.ts`: `collectDots` and `strokeStartEm` measure the cell-dot em in the scaled frame (`LETTER_BOX.fontSize * scale`, baseline still 84) via a cast that compiles with and without the patch field. The em is invariant under a scale about (50, 84), so the 0.3 mm limit and the 0.05 x-parity limit are as strong as before. Trace-word dots stay on `TRACE_START_EM`. Unit 1 cell dots use scale 1.
+- Wrong tables still fail: S-mutants and D-mutants (each asserts a moved dot or a swapped/missing stroke fails the check) pass in both runs below, so the checks still catch mutants.
+
+## Red evidence
+
+- Patch round-trip: `git apply --unidiff-zero measure/runs/storytime_l2_unit2_20261106/jr-green-p59-maker-wip.patch` (the `--unidiff-zero` flag is needed: the saved patch is `git diff -U0`; plain `git apply --check` refuses it). After the run, `git apply -R --unidiff-zero` reverted it. `git status --short -- dashboard/lib dashboard/__tests__` then shows only the two retried test files (plus another role's untracked `reading-key-id-class.test.ts`, untouched). No leftover change sits in production files.
+- With the patch (one heavy-run, never nested): `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/storytime-unit2-audit-fixes.test.ts __tests__/storytime-print-step-system.test.ts __tests__/storytime-print-a48-part3a.test.ts --maxWorkers=1`. Exit 0. 3 files, 85 of 85 pass (`/home/daniebo/.cache/p59-red/with-patch.txt`).
+- At HEAD without the patch (one heavy-run, same command): exit 1. 5 fail, all in the new file for the audit reasons: M-1-d (stroke2 top 0.24 mm, number2 0.96 mm), M-1-h (dots and stroke1 top 0.36 mm, number1 1.20 mm), M-1-f (dots 0.24 mm, stroke1 top 0.20 mm, number1 -0.72 mm), m-6-code (D5 entry code is 'D5', want 'D4·D5'), m-6-step (no step map entry for 'D4·D5'). The 5 retried tests (S-d, S-h, S-f, D-all, D-mutants) pass at HEAD for the real reason (scale defaults to 1, unscaled table meets unscaled glyph). 80 of 85 pass (`/home/daniebo/.cache/p59-red/at-head.txt`).
+- ESLint on the two edited test files exits 0. No Thai validation applies (no week file touched).
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build, Task 5.9 (audit fix batch M-1 and m-6)
+baseline_sha: 634379f3e10d5bcfd608cb99f99c75760f7590cb
+role_base_sha: 0950c01269310fd05f12803c8c15c28315f12f8e
+final_head: see the commit that holds this log (tests, plan, and log only; no production change)
+commits: one evidence commit (the two retried test files, the plan.md Task 5.9 evidence line, this log)
+tests_run: the 3-file RED_TEST_COMMAND with the saved patch applied via git apply --unidiff-zero in one heavy-run (HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>', never nested): exit 0, 85 of 85 pass; same command at HEAD without the patch in one heavy-run: exit 1 with exactly the 5 new-file Red cases failing and the 5 retried tests passing; eslint on the two edited test files exits 0
+files_changed: dashboard/__tests__/storytime-print-step-system.test.ts (fontScale-aware glyph placement in strokeProblems and X-parity, limits unchanged); dashboard/__tests__/storytime-print-a48-part3a.test.ts (scale-aware cell-dot em in collectDots and strokeStartEm, limits unchanged); measure/tracks/storytime_l2_unit2_20261106/plan.md (one indented evidence line under Task 5.9; the task stays [~]); measure/runs/storytime_l2_unit2_20261106/mid-red-p59-r2.log (this log)
+plan_updates: Task 5.9 stays [~]; one evidence line records the retry-2 result and sends Green with the saved patch
+known_failures: with the patch: none in the 3 files (85 of 85). At HEAD without the patch: exactly the 5 new-file Red cases fail by design (M-1-d, M-1-h, M-1-f, m-6-code, m-6-step); the 5 retried tests pass. Not mine: the dirty content files, word-bank clips, and Phase 6 clip files of other roles (J18 loops-share, practice-clips, readalong-clips, unit2-phase4 F9, unit2-r7 F9, unit2-scope, unit2-word-keys); no PROJECT_TESTS was run in this retry.
+handoff: Green P5. Apply jr-green-p59-maker-wip.patch with git apply --unidiff-zero (plain git apply refuses the -U0 patch), rerun the gates and the mutant check, then commit. Open decision from the Green log: the teacher book badge keeps D4 and D5 (Green default), or follows D4·D5 (needs the unit in renderStep). Unrelated dirty files were left untouched for other roles. No push, no question tool, no opencode/openchamber call from a shell.
+END_MEASURE_AGENT_RESULT

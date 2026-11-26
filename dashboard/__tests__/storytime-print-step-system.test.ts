@@ -47,6 +47,11 @@ interface StrokeData {
     modelDot: OutlinePoint;
     traceDot: OutlinePoint;
     dotOnlyDot: OutlinePoint;
+    /**
+     * The print scale of the grey letter for a tall letter (Task 5.9 M-1: d 0.9, h 0.9, f 0.89).
+     * Absent means 1, so the unit 1 letters keep the unscaled placement byte for byte.
+     */
+    fontScale?: number;
 }
 interface WordsModule {
     ANDIKA_ADVANCE_EM: Record<string, number>;
@@ -149,7 +154,11 @@ function strokeProblems(letter: string, data: StrokeData, expectedStrokes: numbe
     const problems: string[] = [];
     const { LETTER_BOX: box, LETTER_CELL_MM: cell, LETTER_GUIDE: guide } = mod;
     const toleranceUnits = GUIDE_TOLERANCE_MM / (cell.width / box.width);
-    const glyph = placeGlyph(font, letter, { fontSize: box.fontSize, x: box.centerX, baseline: box.baseline });
+    // The grey letter prints at fontSize times fontScale on the shared baseline (Task 5.9 M-1),
+    // while the strokes, dots, and numbers of the table are already in that scaled frame. Placing
+    // the glyph at the same scaled size keeps the 0.5 mm and 10-unit limits as strong as before:
+    // a table in the wrong (unscaled) frame still fails, and letters without a scale use 1.
+    const glyph = placeGlyph(font, letter, { fontSize: box.fontSize * (data.fontScale ?? 1), x: box.centerX, baseline: box.baseline });
     if (data.strokes.length !== expectedStrokes) problems.push(`${data.strokes.length} strokes, expected ${expectedStrokes}`);
     const samples = data.strokes.flatMap((stroke) => samplePath(stroke.d, 0.25));
     data.strokes.forEach((stroke, index) => {
@@ -772,7 +781,10 @@ describe('A-48: Chrome draws the letters and the trace words where the vector mo
             const model = weekPage(doc, 'practice', w).querySelector('svg.letter-model')!;
             const letter = model.querySelector('[data-part="letter"]')!;
             pagesHtml.push(`<section class="student-page"><svg class="letter-model" viewBox="0 0 ${box.width} ${box.height}" xmlns="http://www.w3.org/2000/svg">${letter.outerHTML}</svg></section>`);
-            const glyph = placeGlyph(font, text(letter), { fontSize: box.fontSize, x: box.centerX, baseline: box.baseline });
+            // The model letter prints at the scaled font size when the table sets fontScale (Task 5.9
+            // M-1); unit 1 letters have no scale, so this placement is byte-identical for weeks 1 to 7.
+            const letterScale = (strokes.letterStrokeData(text(letter)).fontScale ?? 1);
+            const glyph = placeGlyph(font, text(letter), { fontSize: box.fontSize * letterScale, x: box.centerX, baseline: box.baseline });
             const pts = glyph.contours.flat();
             predicted.push({
                 left: 14 + Math.min(...pts.map((p) => p.x)) * mm, right: 14 + Math.max(...pts.map((p) => p.x)) * mm,

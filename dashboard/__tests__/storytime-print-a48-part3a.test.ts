@@ -252,11 +252,17 @@ function collectDots(doc: Document): FoundDot[] {
     for (const dot of Array.from(doc.querySelectorAll('[data-part="start-dot"], [data-part="trace-dot"], [data-part="dot-only-dot"]'))) {
         const week = Number(dot.closest('.student-page')!.getAttribute('data-week'));
         const letter = all[week - 1].print!.letterBox.letter;
-        const { centerX, baseline, fontSize } = LETTER_BOX;
-        const originX = centerX - (ANDIKA_ADVANCE_EM[letter] * fontSize) / 2;
+        // The letter-box cells print the grey letter at fontSize times fontScale on the shared
+        // baseline (Task 5.9 M-1: d 0.9, h 0.9, f 0.89), and the table dots are already in that
+        // scaled frame. Measuring the em in the same scaled frame keeps the 0.3 mm limit as strong
+        // as before: the em is invariant under a scale about (50, 84), so a dot in the wrong frame
+        // still fails. Letters without a scale use 1, so the unit 1 cells are byte-identical.
+        const cellScale = (LETTER_STROKES[letter] as { fontScale?: number }).fontScale ?? 1;
+        const cellFontSize = LETTER_BOX.fontSize * cellScale;
+        const originX = LETTER_BOX.centerX - (ANDIKA_ADVANCE_EM[letter] * cellFontSize) / 2;
         found.push({
-            week, letter, cell: dot.getAttribute('data-part')!, fontMm: fontSize * UNIT_MM,
-            em: emOnLetter(Number(dot.getAttribute('cx')), Number(dot.getAttribute('cy')), originX, baseline, fontSize),
+            week, letter, cell: dot.getAttribute('data-part')!, fontMm: cellFontSize * UNIT_MM,
+            em: emOnLetter(Number(dot.getAttribute('cx')), Number(dot.getAttribute('cy')), originX, LETTER_BOX.baseline, cellFontSize),
         });
     }
     for (const svg of Array.from(doc.querySelectorAll('svg.trace-line'))) {
@@ -280,8 +286,12 @@ function strokeStartEm(letter: string): Pt | undefined {
     const data = LETTER_STROKES[letter];
     if (!data) return undefined;
     const start = samplePath(data.strokes[0].d, 0.5)[0];
-    const { centerX, baseline, fontSize } = LETTER_BOX;
-    return emOnLetter(start.x, start.y, centerX - (ANDIKA_ADVANCE_EM[letter] * fontSize) / 2, baseline, fontSize);
+    // The same scaled frame as the cell dots above: the table paths of d, h, f are scaled about
+    // (50, 84) with the baseline unchanged, so this em matches the trace-word dots on
+    // TRACE_START_EM within the 0.3 mm limit. The trace words themselves stay unscaled.
+    const tableScale = (data as { fontScale?: number }).fontScale ?? 1;
+    const tableFontSize = LETTER_BOX.fontSize * tableScale;
+    return emOnLetter(start.x, start.y, LETTER_BOX.centerX - (ANDIKA_ADVANCE_EM[letter] * tableFontSize) / 2, LETTER_BOX.baseline, tableFontSize);
 }
 
 /** The tolerance of C4 in millimeters at the printed size of the cell of the dot. */
