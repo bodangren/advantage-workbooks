@@ -1,0 +1,30 @@
+# Mid Red P5.9 · storytime_l2_unit2_20261106 · Task 5.9 (audit fix batch, maker code)
+
+- Role base SHA: 9a26a821a1a23e417a62084835ed8f8cb28fca8c (HEAD at start, `git rev-parse HEAD`)
+- Phase base SHA: 634379f3e10d5bcfd608cb99f99c75760f7590cb (repo HEAD at the audit start, print-audit-proof-v1.md line 8; same value as the Task 5.4 Red retry phase base in plan.md line 329). The orchestrator brief gave only the role base; the phase base is taken from these two records and is confirmed by `git rev-parse --verify`.
+- Plan: Task 5.9 added after Task 5.8 and marked `[~]` in one atomic edit before any other file changed.
+- Thai rule: no week file (content/storytime/**/*.json), no books.json, and no Thai text opened. The two maker modules that this task names contain Thai literals (the QR labels of student-book.ts and the icon/day key of step-map.ts); only the letter-box geometry and the step-code sections were read, and the new test reads no week data and no Thai data.
+- Dirty tree: 1492 changed paths at start. Relevant to this task: none existed (all three committed paths are new or owned by this task). Generated/ignorable: measure/runs/** of other tracks, --help, -.png, dashboard/raw.json, dashboard/AGENTS.md, media/audio files, __pycache__. Unrelated user work, preserved and never staged: content/storytime/covers/books.json, content/storytime/l2/w09.json to w15.json, content/storytime/words/manifest.json, dashboard/lib/storytime/print/covers.ts, video/storytime-song/scripts/render.mjs, measure/runs/primary_v2_look_20261020/**, measure/runs/green-s5g7-manifest.txt.
+
+## Red evidence
+
+- RED_TEST_COMMAND in one heavy-run wrapper (never nested): `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/storytime-unit2-audit-fixes.test.ts`. Exit 1. 7 tests: 5 fail by design, 2 pass.
+- M-1 fails at HEAD for the audit reason: d stroke2 top at 0.24 mm and number2 at 0.96 mm; h dots and stroke1 top at 0.36 mm and number1 at 1.20 mm; f dots at 0.24 mm, stroke1 top at 0.20 mm, number1 at -0.72 mm (the hook is cut off). The a/e/o/g guard passes unchanged.
+- m-6 fails at HEAD for the audit reason: storytimeStepEntry('D5') has code 'D5' (want 'D4·D5'), and storytimeStep('D4·D5') throws `no step map entry for "D4·D5"`. The D5-to-write-it mapping check passes.
+- ESLint on the new test file exits 0.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (P5), Task 5.9 (audit fix batch M-1 and m-6)
+baseline_sha: 634379f3e10d5bcfd608cb99f99c75760f7590cb
+role_base_sha: 9a26a821a1a23e417a62084835ed8f8cb28fca8c
+final_head: 9a26a821a1a23e417a62084835ed8f8cb28fca8c (test commit; log commit follows)
+commits: <test-commit> (dashboard/__tests__/storytime-unit2-audit-fixes.test.ts with 7 Red tests + plan.md Task 5.9 [~])
+tests_run: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/storytime-unit2-audit-fixes.test.ts (one heavy-run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>', never nested); exit 1 with exactly the 5 new cases failing; eslint __tests__/storytime-unit2-audit-fixes.test.ts exits 0
+files_changed: dashboard/__tests__/storytime-unit2-audit-fixes.test.ts (new: 3 M-1 margin cases via LETTER_STROKES geometry with the a/e/o/g guard, 3 m-6 step-code cases via storytimeStepEntry/storytimeStep); measure/tracks/storytime_l2_unit2_20261106/plan.md (Task 5.9 added and marked [~]); measure/runs/storytime_l2_unit2_20261106/mid-red-p59.log (this log)
+plan_updates: Task 5.9 added after Task 5.8 and marked [~] in one atomic edit
+known_failures: exactly 5 of 7 fail, all by design at HEAD: M-1-d (stroke2 top 0.24 mm, number2 0.96 mm), M-1-h (dots and stroke1 top 0.36 mm, number1 1.20 mm), M-1-f (dots 0.24 mm, stroke1 top 0.20 mm, number1 -0.72 mm), m-6-code (D5 entry code is 'D5', want 'D4·D5'), m-6-step (no step map entry for 'D4·D5'). The M-1 guard for a/e/o/g and the D5-to-write-it mapping check pass. Green clears them by keeping every top of d/h/f at 1.5 mm or more from the cell frame and by printing the code 'D4·D5' for the write-it part.
+handoff: Green P5: keep every ascender top, start dot, and stroke number label of d/h/f at 1.5 mm or more inside the letter cell (letter-strokes.ts and/or the letter-box layout of student-book.ts; keep a/e/o/g byte-equal) and print the code 'D4·D5' on the write-it part that D5 shares (step-map.ts and/or the step badge of student-book.ts; keep the D4·D5 entry covering both D4 and D5). Notes: (1) the orchestrator brief supplied only role_base_sha; phase base 634379f3 is taken from the audit report HEAD and the Task 5.4 retry record; confirm it stands. (2) student-book.ts and step-map.ts hold Thai literals outside the sections this task uses; a Claude role owns any change near Thai lines. (3) Unrelated dirty files were left untouched for other roles. No push, no question tool, no opencode/openchamber call from a shell.
+END_MEASURE_AGENT_RESULT

@@ -332,6 +332,7 @@ _Blast radius: no code. Print outputs only; the makers are the Phase 4 makers._
 - [ ] Task 5.6 (Audit gate): the audit role passes the print proof (0 blockers, 0 majors), PM decision 2026-11-27, by 2026-12-08. Record the PM decision words and the audit result file in `approval.print` of `w09.json` to `w16.json`. Done when: `PROJECT_CHECKS` passes, and the 8 files hold the record. Evidence: automated and PM-decided.
 - [ ] Task 5.7: the final print files after the approval (by 2026-12-09): build with `--final` where the maker has it, in heavy-runs. Done when: each final file passes `PRINT_GATE`, and the list of files with their SHA-256 is in `measure/runs/storytime_l2_unit2_20261106/print-files.md`. Evidence: automated.
 - [ ] Task 5.8: Measure - User Manual Verification 'Phase 5: Print build' (Protocol in workflow.md). The phase has an audit gate: the audit role passes the proof (PM decision 2026-11-27).
+- [~] Task 5.9 (audit fix batch, maker code): findings M-1 and m-6 of print-audit-proof-v1; Red then Green; Evidence: automated
 
 ## Phase 6: Hand-offs (2026-12-01 to 2026-12-09)
 
