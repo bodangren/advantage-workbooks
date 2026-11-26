@@ -668,8 +668,8 @@ describe('Storytime 16-book covers', () => {
         const mod = await covers('loadStorytimeCoverBooks', 'storytimeCoverHasPicture');
         const data = mod.loadStorytimeCoverBooks();
         const present = data.books.filter((book) => book.pictureRecipe.length > 0);
-        expect(present.map((book) => `${book.level}-${book.unit}`).sort(), 'Recipe row count').toEqual(['1-1', '2-1', '4-4']);
-        expect(data.books.filter((book) => book.pictureRecipe.length === 0), 'Empty recipe count').toHaveLength(13);
+        expect(present.map((book) => `${book.level}-${book.unit}`).sort(), 'Recipe row count').toEqual(['1-1', '2-1', '2-2', '4-4']);
+        expect(data.books.filter((book) => book.pictureRecipe.length === 0), 'Empty recipe count').toHaveLength(12);
         expect(mod.storytimeCoverHasPicture([]), 'An empty array is not a picture.').toBe(false);
         for (const book of data.books) {
             expect(Array.isArray(book.pictureRecipe), 'pictureRecipe is an array.').toBe(true);
@@ -689,6 +689,34 @@ describe('Storytime 16-book covers', () => {
         const level1 = bookOf(data, 1, 1);
         expect(level1.pictureRecipe.filter((figure) => figure.kind === 'child').map((figure) => figure.name).sort()).toEqual(['nan', 'pat']);
         expect(level1.pictureRecipe.filter((figure) => figure.kind === 'animal').map((figure) => figure.name)).toEqual(['pip']);
+    });
+
+    it('R2-T: a hyphenated word stays whole in the decodable words and prints no single-letter T (5.4-L1)', async () => {
+        const mod = await covers('loadStorytimeCoverBooks', 'storytimeCoverPanelValues');
+        const book1 = bookOf(readBooksFile(), 2, 1);
+        const ctx1 = panelCtx(2);
+        const shipped1 = mod.storytimeCoverPanelValues!(book1, ctx1);
+        expect(panelValue(shipped1, 'decodable').items, 'Unit 1 decodable word list is unchanged.').toEqual(["Nan", "pan", "nap", "Pam", "map", "man", "Sam", "Pat", "sat", "mat", "tap", "Tom", "mom", "top", "pot", "on", "an", "am"]);
+        expect(panelValue(shipped1, 'sight').items, 'Unit 1 sight word list is unchanged.').toEqual(["a", "and", "can", "I", "on", "in", "the", "get", "is", "this", "off", "saw", "with", "he", "put", "see", "from", "run", "up"]);
+        const synthBook: StorytimeCoverBook = {
+            ...book1,
+            firstWeek: 15,
+            lastWeek: 15,
+            title: 'Synthetic hyphen unit',
+            panel: { story: { text: '', weeks: [] }, sounds: { weeks: [] }, decodable: { weeks: [] }, sight: { weeks: [] }, books: { weeks: [] } },
+        };
+        const synthWeek = {
+            meta: { week: 15 },
+            focus: { element: undefined, family: { words: [{ word: 'T-shirt' }] }, trickyWords: [] as string[] },
+            home: { words: [] as string[] },
+            books: [{ kind: 'decodable', title: 'Test Reader', backWords: [] as string[], pages: [{ text: 'Put on your T-shirt.' }] }],
+        } as unknown as StorytimeWeek;
+        const values = mod.storytimeCoverPanelValues!(synthBook, { weeks: [synthWeek], graph: ctx1.graph });
+        const decodable = panelValue(values, 'decodable').items;
+        expect(decodable, 'No single-letter token T from the T-shirt split.').not.toContain('T');
+        expect(decodable.map((item) => item.toLowerCase()), 'No single-letter token t from the T-shirt split.').not.toContain('t');
+        const lower = decodable.map((item) => item.toLowerCase());
+        if (lower.includes('shirt')) expect(lower, 'The hyphenated word stays whole.').toContain('t-shirt');
     });
 
     it('R2 v2: recipes enforce figure limits, distinct groups, required casts, and reject copied mutations', async () => {
