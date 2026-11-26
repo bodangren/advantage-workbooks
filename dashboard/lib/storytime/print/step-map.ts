@@ -58,17 +58,31 @@ export const STORYTIME_EXTRA_STEPS: readonly StorytimeStepEntry[] = [
     { code: 'E3', steps: ['E3'], pageKind: 'book-map', block: 'book-map', icons: ['star'], label: 'Book map' },
 ];
 
+/**
+ * The part that the steps D4 and D5 share from unit 2 on (audit m-6): the write-it part prints "D4·D5", so that the
+ * badge names the share step too. The unit 1 book keeps its badge "D4" (FR-6.7 freezes it byte for byte), so this
+ * entry is not in `STORYTIME_STEP_MAP`; `storytimeStepEntry` and `storytimeStep` read it.
+ */
+export const STORYTIME_SHARED_STEPS: readonly StorytimeStepEntry[] = [
+    { code: 'D4·D5', steps: ['D4', 'D5'], pageKind: 'writing', block: 'write-it', icons: ['pencil'], label: 'Write it · day 4' },
+];
+
 /** A story page of a reader prints 2 pages later than its number in the week data: the title page and the sounds page come first (A-48 E37). */
 export const STORYTIME_READER_PAGE_OFFSET = 2;
 
-/** The step entry of a script step id, from the step map or from the extra steps; undefined when the step uses no page. */
-export function storytimeStepEntry(stepId: string): StorytimeStepEntry | undefined {
-    return STORYTIME_STEP_MAP.find((item) => item.steps.includes(stepId)) ?? STORYTIME_EXTRA_STEPS.find((item) => item.steps.includes(stepId));
+/**
+ * The step entry of a script step id, from the shared steps, the step map, or the extra steps; undefined when the step uses no page.
+ * @param stepId The script step id.
+ * @param options `sharedWrite: false` gives the unit 1 entries, where D4 and D5 keep their own codes; the default gives the shared part "D4·D5".
+ */
+export function storytimeStepEntry(stepId: string, options: { sharedWrite?: boolean } = {}): StorytimeStepEntry | undefined {
+    const shared = options.sharedWrite === false ? undefined : STORYTIME_SHARED_STEPS.find((item) => item.steps.includes(stepId));
+    return shared ?? STORYTIME_STEP_MAP.find((item) => item.steps.includes(stepId)) ?? STORYTIME_EXTRA_STEPS.find((item) => item.steps.includes(stepId));
 }
 
 /** The step entry of a code. */
 export function storytimeStep(code: string): StorytimeStepEntry {
-    const entry = STORYTIME_STEP_MAP.find((item) => item.code === code);
+    const entry = STORYTIME_STEP_MAP.find((item) => item.code === code) ?? STORYTIME_SHARED_STEPS.find((item) => item.code === code);
     if (!entry) throw new Error(`no step map entry for "${code}"`);
     return entry;
 }

@@ -361,8 +361,10 @@ function formationCells(week: StorytimeWeek): string {
     const { width, height, centerX, baseline } = LETTER_BOX;
     const view = `0 0 ${width} ${height}`;
     const arrowId = arrowIdOf(week);
+    // A tall letter (d, h, f) prints at a smaller font size on the same baseline, so that its top keeps 1.5 mm from the cell frame (audit M-1).
+    const fontStyle = data.fontScale ? ` style="font-size: ${Math.round(LETTER_BOX.fontSize * data.fontScale * 100) / 100}px"` : '';
     const letterText = (part: string, extra: string): string =>
-        `<text class="model-letter" data-part="${part}" x="${centerX}" y="${baseline}" text-anchor="middle"${extra}>${esc(box.letter)}</text>`;
+        `<text class="model-letter" data-part="${part}" x="${centerX}" y="${baseline}" text-anchor="middle"${extra}${fontStyle}>${esc(box.letter)}</text>`;
     // The model letter prints in the trace gray and the guide prints in black on top of it (D5). The
     // strokes were measured on the Andika glyph, so that every stroke stays inside the letter.
     const model = `<svg class="letter-model" viewBox="${view}" aria-hidden="true">
@@ -515,7 +517,7 @@ function writingPage(week: StorytimeWeek, rows: StorytimePictureRow[], o: Storyt
         : `${promptRow()}${frameRow()}${drawRow()}${chooseRow()}${lineRow()}`;
     const body = `<div class="page-head">${weekLabel(week.meta.week)}<h2 class="page-title">Write</h2></div>
 ${stepBlock('C3', `<div data-part="dictation" class="dictation-rows">${letterRow}${soundRows}${sentenceRow}</div>`)}
-${stepBlock('D4', d4)}`;
+${stepBlock(week.meta.unit === 1 ? 'D4' : 'D4·D5', d4)}`;
     return { kind: 'writing', body, numbered: true };
 }
 

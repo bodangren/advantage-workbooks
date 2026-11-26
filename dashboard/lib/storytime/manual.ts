@@ -147,7 +147,7 @@ function renderStep(step: StorytimeStep, lang: SupportedLanguage, l: StorytimeLa
         step.id === 'D3' && options.questions ? `<div class="st-loop"><h5>${escapeHtml(l.questions)}</h5>${options.questions.map((question) => `<p>${escapeHtml(question.ask.en)} — ${escapeHtml(l.answer)}: ${escapeHtml(question.answer.word)} (${escapeHtml(l.page)} ${escapeHtml(String(question.answer.page + STORYTIME_READER_PAGE_OFFSET))})</p>${lang === 'th' && question.ask.th ? `<p class="st-gloss">${escapeHtml(question.ask.th)}</p>` : ''}`).join('')}</div>` : '',
     ].join('') : '';
     // The print teacher book (the page list is given) shows the badge that the student book page prints for the part (A6·D2 for the tricky words), else the step id (A-48 U8). The approved template keeps "A7 · title".
-    const badge = storytimeStepEntry(step.id)?.code ?? step.id;
+    const badge = storytimeStepEntry(step.id, { sharedWrite: false })?.code ?? step.id;
     const where = options.pageOf?.(step.id);
     const range = where ? (where.first === where.last ? `${where.first}` : `${where.first}–${where.last}`) : '';
     // "student book: x" names the printed page of the student book: "หนังสือนักเรียน หน้า N (x)" in the Thai book.

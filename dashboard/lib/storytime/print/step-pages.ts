@@ -109,10 +109,12 @@ export function storytimeStepMapRows(weeks: StorytimeWeek[], pages: StorytimeBoo
         const done = new Map<string, StorytimeStepMapRow>();
         for (const script of [...week.scripts].sort((a, b) => a.day - b.day)) {
             for (const step of script.steps) {
-                const entry = storytimeStepEntry(step.id);
-                if (!entry) continue;
+                // From unit 2 the steps D4 and D5 share one part with the code "D4·D5" (audit m-6); the unit 1 rows keep their codes (FR-6.7).
+                const own = storytimeStepEntry(step.id, { sharedWrite: false });
+                const entry = week.meta.unit === 1 ? own : storytimeStepEntry(step.id);
+                if (!entry || !own) continue;
                 // An extra step (A8, D5, E3) uses a page only when its materials name the student book: E3 of weeks 1 to 7 is a center.
-                if (!STORYTIME_STEP_MAP.includes(entry) && !step.materials.some((item) => item.startsWith('student book:'))) continue;
+                if (!STORYTIME_STEP_MAP.includes(own) && !step.materials.some((item) => item.startsWith('student book:'))) continue;
                 const existing = done.get(entry.code);
                 if (existing) {
                     if (!existing.steps.includes(step.id)) existing.steps.push(step.id);

@@ -259,7 +259,7 @@ function classifyBothSides(row: ReportRow, week: StorytimeWeek, weekText: string
     const title = /^([A-Z]\d{1,2}) · (.+)$/.exec(expected);
     const step = title ? week.scripts.flatMap((script) => script.steps).find((candidate) => candidate.id === title[1]) : undefined;
     if (title) {
-        expected = `${storytimeStepEntry(title[1])?.code ?? title[1]} ${title[2]}`;
+        expected = `${storytimeStepEntry(title[1], { sharedWrite: false })?.code ?? title[1]} ${title[2]}`;
         applied.push('badge');
         kinds.add('A-48 badge');
         // The minutes (A-42): a step with `loopMinutes` prints the loop minutes.
