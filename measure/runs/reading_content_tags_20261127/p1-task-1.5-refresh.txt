@@ -1,0 +1,6 @@
+# Task 1.5 refresh and re-proof (reading_content_tags_20261127, Phase 1)
+Decision: orchestrator default (PM can reverse): refresh the derived export.
+Refresh: cd dashboard && npx tsx scripts/export-tags.ts (real path content/primary/tags.json), exit 0, 800 packages, 250 injected, 300 objectives.
+Diff of the refresh (git diff -U0): generatedAt; bank-7/64 gains supporting R32.8; bank-8/51 title 'A Note on the Fridge' -> 'Mom's Morning Note'. Nothing else. Python per-key compare: only generatedAt, bank-7/64 articleObjectives, bank-8/51 title differ.
+Commit: 3724b2c4 chore(tags): refresh tags.json to the committed packages
+Re-proof: fresh regeneration to /tmp/rct-p1/tags2.json; diff against the committed file shows only the generatedAt line (IDENTICAL_APART_FROM_generatedAt).
