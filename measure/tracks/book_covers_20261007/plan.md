@@ -77,12 +77,24 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       say "left half = back cover" (Muse then draws a divider); say "one continuous painting, no
       divider"; give the hero size by place (heads at the middle of the height, feet one sixth above
       the bottom). Cut: 1886 × 1280 → two pages of 943 × 1280 (about 114 ppi)
-- [ ] Task: One wide picture (R8) for each of Quest 5, Quest 6.1, 6.2, and Adventure 7.1–9.3, from
-      `docs/content-plans/primary-cover-art-plan.md`; Daniel approves each picture
-- [~] Task: Adventure series text; the CEFR badge for levels 7–9 (Daniel's decision). The A2
-      badge for levels 7–9 is done (8ae5985, 2026-10-07). The Adventure series text is drafted in
-      `content/covers/series.json` (2026-11-25, Claude); it waits for Daniel's Thai check. Gated:
-      the wide pictures cost money (Muse), and Daniel checks Phase 2 and 3 and each picture
+- [~] Task: One wide picture (R8) for each of Quest 5, Quest 6.1, 6.2, and Adventure 7.1–9.3, from
+      `docs/content-plans/primary-cover-art-plan.md`; Daniel approves each picture. Money gate
+      open: Daniel said "Go" (Google Tasks item TEpCMklwY2YxSXZvV3gtSA, 2026-11-27, relayed by
+      the PM): up to 0.40 USD for 11 pictures through Muse via Forge. The plan has 11 rows: Quest
+      5, 6.1, 6.2, Adventure 7.1, 7.2, 8.1, 8.2, 8.3, 9.1, 9.2, 9.3 (no Adventure 7.3). Request
+      folder `~/Desktop/handoff/levels-5-9-cover-art-request-2026-11-27/` (README.md,
+      requests.json, references/, MANIFEST.txt; `sha256sum -c` OK; MANIFEST.txt sha256
+      b456a12c8b1a48f5625607e9810556a508040400e87d5a4a36ee6ef0e92d99e2). Workbooks spends 0 USD;
+      Forge logs every paid call and stops at the limit. Evidence class: owner-approved (money
+      gate), peer-report (Forge results)
+- [x] Task: Adventure series text; the CEFR badge for levels 7–9 (Daniel's decision). The A2
+      badge for levels 7–9 is done (8ae5985, 2026-10-07). The Adventure series text is in
+      `content/covers/series.json`, key Adventure (2026-11-25, Claude). Thai approved by Daniel,
+      "Ok", 2026-11-27 (Google Tasks VlU5RDhUcnp2QnI2YXpNVA, PM relay); the text is unchanged.
+      Evidence class: owner-approved. `series.json` has no approval field, so the approval is
+      recorded here only. Cover tests pass (4 files, 27 tests)
+- [ ] Task: Build the Adventure covers (7.1 to 9.3) when the Muse art lands. Input: the Forge
+      request folder `~/Desktop/handoff/levels-5-9-cover-art-request-2026-11-27/` and its results
 - [ ] Task: Covers for each book
 
 ## Later: Reading Advantage (Secondary) covers (not in this track)
