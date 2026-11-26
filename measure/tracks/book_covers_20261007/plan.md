@@ -29,7 +29,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
 
 ## Phase 2: Back cover and the new back text
 
-- [x] Task: Thai face. The Canva fallback is Noto Sans Thai 400 (OFL; pixel overlap 0.953 at
+- [x] Task: Thai face (commit c58fa540). The Canva fallback is Noto Sans Thai 400 (OFL; pixel overlap 0.953 at
       13.6 pt). Latin text on the back is League Spartan 700 at 16.35 pt (0.889): Canva has only the
       bold face, so every Latin letter is bold. One font size with `size-adjust: 83.18%` on Noto
       Sans Thai gives both sizes
@@ -40,7 +40,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       Lines break only at spaces (Chrome alone splits Thai compounds: "งาน / อดิเรก";
       `word-break: keep-all` has no effect on Thai); `|` marks more break points. The render fails
       when the text is longer than the panel or a run is wider than the box (`--draft` to see it)
-- [x] Task: Back text data for Origins 1, 2, 3.1, 3.2, and Quest 4 (back art: the current art, Daniel 2026-10-07) (improved; Thai drafted by
+- [x] Task: Back text data for Origins 1, 2, 3.1, 3.2, and Quest 4 (back art: the current art, Daniel 2026-10-07) (commit c58fa540; improved; Thai drafted by
       Claude); the copy check passes; Daniel approved the Thai (2026-10-07)
 - [x] Task: The back PNGs of the five books; Daniel's check. `assets/PA-<Book>-Back Cover.png`
       (1474 × 2000 RGB); the Origins 2 and 3.1 pictures replace the Canva backs 7a79602
