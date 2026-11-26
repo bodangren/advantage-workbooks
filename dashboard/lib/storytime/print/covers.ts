@@ -417,7 +417,7 @@ function storytimeCoverPanelCandidateWords(week: StorytimeWeek): string[] {
     for (const entry of week.focus.family.words) out.push(entry.word);
     for (const word of week.home?.words ?? []) out.push(word);
     for (const book of week.books) for (const word of book.backWords) out.push(word);
-    for (const book of week.books) for (const page of book.pages) for (const word of page.text.match(/[a-z]+/gi) ?? []) out.push(word);
+    for (const book of week.books) for (const page of book.pages) for (const word of page.text.match(/[a-z]+(?:-[a-z]+)*/gi) ?? []) out.push(word);
     return out;
 }
 
