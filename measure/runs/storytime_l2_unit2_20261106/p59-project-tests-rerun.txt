@@ -1,0 +1,939 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v4.1.12 /home/daniebo/Desktop/Workbooks/dashboard
+
+ ❯ __tests__/storytime-loops-share.test.ts (23 tests | 1 failed) 1667ms
+     × J18: the week files keep their hash, and the test writes nothing into the content folder 33ms
+Unknown argument: --unknown
+
+Makes the office-print PDF of a Storytime Advantage teacher's book: A4, laid out by Paged.js
+(from node_modules) in system Chrome (track storytime_week_package_20261022). It prints the check
+report of every week first.
+
+Usage: npx tsx scripts/storytime/make-manual-pdf.ts (--level <n> | --file <week.json>...) [--lang th|en] [--out <file.pdf>] [--loops] [--share] [--book-pages]
+
+  --level   Every week file of content/storytime/l<n>/
+  --file    One week file (repeat for more), e.g. a test week
+  --lang    The book language (default th)
+  --out     Output file (default ~/Desktop/print-ready/storytime/Storytime-Advantage-Level-<n>-Teachers-Book-<LANG>.pdf)
+  --loops   Print the draft teaching routines
+  --share   Print the draft parent-share moments
+  --book-pages   Print the unit page list of the student book, as the teacher-book build does (default off)
+
+Run it under the heavy-job lock: flock ~/Desktop/primary-parity-progress/heavy.lock npx tsx ...
+Exit code 1 when a week does not parse, a page is not A4, or a font is not embedded. A failed
+design check is reported, but the book is still made, so that a draft week can be read on paper.
+ ❯ __tests__/storytime-package-clips.test.ts (93 tests | 1 failed) 6504ms
+     × has 98 rows or more, and each sha256 equals the SHA-256 of its WAV file 75ms
+ ❯ __tests__/storytime-package-practice-clips.test.ts (89 tests | 10 failed) 6644ms
+     × lists the new words of each week in a dry run, prints "chars: <n>" for one take, and writes nothing 66ms
+     × makes only the book words without the flag, and the 15 words with it (week 3: cap) 64ms
+     × makes the 15 words in the order of the runs and sends no text for a word that has a row 64ms
+     × adds 15 rows from n 138 to 152 in the K6 and L6 form and leaves the 137 old rows as they are 1ms
+     × writes a WAV of 32 kHz, mono, 16 bits with the peak 23197 and an mp3 of 32 kHz, mono, 128 kb/s for each new word 0ms
+     × adds the rows by text edits in the Python form: one comma line changes in each run, the top fields stay 0ms
+     × applies the heard rule, the retake, and the 3-take note to a practice word, and counts every character 67ms
+     × stops before the first call when one take of each word needs more than maxChars, and changes no row 71ms
+     × stops before the call that would take the run above maxChars, and keeps the rows of the finished words 67ms
+     × throws "no faster-whisper venv at <path>" before the first call when recognize is absent 67ms
+ ❯ __tests__/storytime-package-readalong-clips.test.ts (53 tests | 3 failed) 6887ms
+     × gives the exact call lines with the word key, the sent: line, and the Phase 12 list, chars, and made lines 31ms
+     × a fake that throws on call 2 gives 2 call lines and the failed sent line 23ms
+     × a real run of the word maker ends with sent: <s> and then made: <n> 24ms
+ ❯ __tests__/storytime-print-a48-part3a.test.ts (16 tests | 2 failed) 3789ms
+     × D-all: every dot of every letter, in every week and cell kind, is on the start of stroke 1 within 0.3 mm 1294ms
+     × D-mutants: a dot moved in one week only, in one kind of cell, fails the check 1008ms
+the requested weeks contain a duplicate
+No approved draft: /tmp/storytime-adv-p3-ZSkEX6/drafts/Storytime-L2-W01-Teachers-Book-TH-draft.pdf; /tmp/storytime-adv-p3-ZSkEX6/drafts/Storytime-L2-W03-Teachers-Book-TH-draft.pdf
+requested week 30 is not loaded exactly once (loaded 0 of the level)
+--weeks must be a whole number from 1 to 32, got "../x"
+
+Builds the PDF/X-1a print file of the Thai Storytime Advantage teacher book (spec FR-4):
+compileStorytimeManual (A4) in system Chrome with Paged.js (from node_modules), the text gate
+of each week against its approved draft, then make-pdfx.ts --keep-fonts --k-only. Run it under the
+heavy-job lock.
+
+Usage: npx tsx scripts/storytime/make-teacher-book-print.ts --level <n> --weeks <list> --lang th [--out <folder>] [--version <n>] [--loops] [--share]
+
+  --level     The Storytime level, a whole number from 1 to 4, e.g. 2
+  --weeks     The weeks of the book, each a whole number from 1 to 32, comma separated, e.g. 1
+  --lang      The book language: th only (spec P6; en exits 2)
+  --out       The output folder, an absolute path inside <home>/Desktop/print-ready/storytime/
+              (default: that folder)
+  --version   The version in the file name, a whole number of 1 or more (rule 12.2; default 1)
+  --drafts    The folder of the approved drafts (default ~/Desktop/primary-parity-progress/storytime/)
+  --loops     Print the draft teaching routines
+  --share     Print the draft parent-share moments
+  --dry-run   Print the student-book page map the build would pass and stop before it writes
+
+Output files in the folder:
+  Storytime-Advantage-L<n>-U<u>-Teachers-Book-TH-v<n>_PDFX-1a.pdf   the print file
+  Storytime-Advantage-L<n>-U<u>-Teachers-Book-TH-v<n>-chrome.pdf    the Chrome PDF (text gate source)
+  text-gate-v<n>.txt                                                the text gate report
+  text-gate-v<n>-h1.md                                              the report with a reason class for each difference (A-48 H1)
+
+The text gate: for each week, the pdftotext -layout text of the Chrome PDF of that week (the
+build Chrome PDF when the book has one week) against Storytime-L<n>-W<NN>-Teachers-Book-TH-draft.pdf.
+Page-number lines ("หน้า 2") are not compared. Each difference is listed with the week and the
+draft line. A difference does not stop the build; the files and the report are written.
+
+Exit code 0 when every file is written, the text gate gives 0 differences, and the PDF/X
+checks pass. Exit code 1 when a week does not parse, a draft is missing, a page is not A4, a
+font is not embedded or is Type 3, the copy rule fails (CEFR, Pre-A1, Starters, Reading A-Z),
+the PDF/X checks fail, or the text gate gives a difference. Exit code 2 on an argument error,
+on --lang en, when an output file exists already (use a new --version), or when an output path
+is a symbolic link or resolves outside the print folder.
+--version must be a whole number from 1 to 9007199254740991, got "0"
+
+Builds the PDF/X-1a print file of the Thai Storytime Advantage teacher book (spec FR-4):
+compileStorytimeManual (A4) in system Chrome with Paged.js (from node_modules), the text gate
+of each week against its approved draft, then make-pdfx.ts --keep-fonts --k-only. Run it under the
+heavy-job lock.
+
+Usage: npx tsx scripts/storytime/make-teacher-book-print.ts --level <n> --weeks <list> --lang th [--out <folder>] [--version <n>] [--loops] [--share]
+
+  --level     The Storytime level, a whole number from 1 to 4, e.g. 2
+  --weeks     The weeks of the book, each a whole number from 1 to 32, comma separated, e.g. 1
+  --lang      The book language: th only (spec P6; en exits 2)
+  --out       The output folder, an absolute path inside <home>/Desktop/print-ready/storytime/
+              (default: that folder)
+  --version   The version in the file name, a whole number of 1 or more (rule 12.2; default 1)
+  --drafts    The folder of the approved drafts (default ~/Desktop/primary-parity-progress/storytime/)
+  --loops     Print the draft teaching routines
+  --share     Print the draft parent-share moments
+  --dry-run   Print the student-book page map the build would pass and stop before it writes
+
+Output files in the folder:
+  Storytime-Advantage-L<n>-U<u>-Teachers-Book-TH-v<n>_PDFX-1a.pdf   the print file
+  Storytime-Advantage-L<n>-U<u>-Teachers-Book-TH-v<n>-chrome.pdf    the Chrome PDF (text gate source)
+  text-gate-v<n>.txt                                                the text gate report
+  text-gate-v<n>-h1.md                                              the report with a reason class for each difference (A-48 H1)
+
+The text gate: for each week, the pdftotext -layout text of the Chrome PDF of that week (the
+build Chrome PDF when the book has one week) against Storytime-L<n>-W<NN>-Teachers-Book-TH-draft.pdf.
+Page-number lines ("หน้า 2") are not compared. Each difference is listed with the week and the
+draft line. A difference does not stop the build; the files and the report are written.
+
+Exit code 0 when every file is written, the text gate gives 0 differences, and the PDF/X
+checks pass. Exit code 1 when a week does not parse, a draft is missing, a page is not A4, a
+font is not embedded or is Type 3, the copy rule fails (CEFR, Pre-A1, Starters, Reading A-Z),
+the PDF/X checks fail, or the text gate gives a difference. Exit code 2 on an argument error,
+on --lang en, when an output file exists already (use a new --version), or when an output path
+is a symbolic link or resolves outside the print folder.
+--out must not be a symbolic link: /tmp/storytime-b-p3-01-tEJKbR/Desktop/print-ready/storytime/tb/Storytime-Advantage-L2-U1-Teachers-Book-TH-v1-chrome.pdf
+the teacher book is Thai only (spec P6): --lang must be th, got "en"
+
+Builds the PDF/X-1a print file of the Thai Storytime Advantage teacher book (spec FR-4):
+compileStorytimeManual (A4) in system Chrome with Paged.js (from node_modules), the text gate
+of each week against its approved draft, then make-pdfx.ts --keep-fonts --k-only. Run it under the
+heavy-job lock.
+
+Usage: npx tsx scripts/storytime/make-teacher-book-print.ts --level <n> --weeks <list> --lang th [--out <folder>] [--version <n>] [--loops] [--share]
+
+  --level     The Storytime level, a whole number from 1 to 4, e.g. 2
+  --weeks     The weeks of the book, each a whole number from 1 to 32, comma separated, e.g. 1
+  --lang      The book language: th only (spec P6; en exits 2)
+  --out       The output folder, an absolute path inside <home>/Desktop/print-ready/storytime/
+              (default: that folder)
+  --version   The version in the file name, a whole number of 1 or more (rule 12.2; default 1)
+  --drafts    The folder of the approved drafts (default ~/Desktop/primary-parity-progress/storytime/)
+  --loops     Print the draft teaching routines
+  --share     Print the draft parent-share moments
+  --dry-run   Print the student-book page map the build would pass and stop before it writes
+
+Output files in the folder:
+  Storytime-Advantage-L<n>-U<u>-Teachers-Book-TH-v<n>_PDFX-1a.pdf   the print file
+  Storytime-Advantage-L<n>-U<u>-Teachers-Book-TH-v<n>-chrome.pdf    the Chrome PDF (text gate source)
+  text-gate-v<n>.txt                                                the text gate report
+  text-gate-v<n>-h1.md                                              the report with a reason class for each difference (A-48 H1)
+
+The text gate: for each week, the pdftotext -layout text of the Chrome PDF of that week (the
+build Chrome PDF when the book has one week) against Storytime-L<n>-W<NN>-Teachers-Book-TH-draft.pdf.
+Page-number lines ("หน้า 2") are not compared. Each difference is listed with the week and the
+draft line. A difference does not stop the build; the files and the report are written.
+
+Exit code 0 when every file is written, the text gate gives 0 differences, and the PDF/X
+checks pass. Exit code 1 when a week does not parse, a draft is missing, a page is not A4, a
+font is not embedded or is Type 3, the copy rule fails (CEFR, Pre-A1, Starters, Reading A-Z),
+the PDF/X checks fail, or the text gate gives a difference. Exit code 2 on an argument error,
+on --lang en, when an output file exists already (use a new --version), or when an output path
+is a symbolic link or resolves outside the print folder.
+--out must be a folder inside /tmp/storytime-adv-p3-qMB9mA/Desktop/print-ready/storytime, got "/tmp/storytime-adv-p3-qMB9mA/elsewhere"
+
+Builds the PDF/X-1a print file of the Thai Storytime Advantage teacher book (spec FR-4):
+compileStorytimeManual (A4) in system Chrome with Paged.js (from node_modules), the text gate
+of each week against its approved draft, then make-pdfx.ts --keep-fonts --k-only. Run it under the
+heavy-job lock.
+
+Usage: npx tsx scripts/storytime/make-teacher-book-print.ts --level <n> --weeks <list> --lang th [--out <folder>] [--version <n>] [--loops] [--share]
+
+  --level     The Storytime level, a whole number from 1 to 4, e.g. 2
+  --weeks     The weeks of the book, each a whole number from 1 to 32, comma separated, e.g. 1
+  --lang      The book language: th only (spec P6; en exits 2)
+  --out       The output folder, an absolute path inside <home>/Desktop/print-ready/storytime/
+              (default: that folder)
+  --version   The version in the file name, a whole number of 1 or more (rule 12.2; default 1)
+  --drafts    The folder of the approved drafts (default ~/Desktop/primary-parity-progress/storytime/)
+  --loops     Print the draft teaching routines
+  --share     Print the draft parent-share moments
+  --dry-run   Print the student-book page map the build would pass and stop before it writes
+
+Output files in the folder:
+  Storytime-Advantage-L<n>-U<u>-Teachers-Book-TH-v<n>_PDFX-1a.pdf   the print file
+  Storytime-Advantage-L<n>-U<u>-Teachers-Book-TH-v<n>-chrome.pdf    the Chrome PDF (text gate source)
+  text-gate-v<n>.txt                                                the text gate report
+  text-gate-v<n>-h1.md                                              the report with a reason class for each difference (A-48 H1)
+
+The text gate: for each week, the pdftotext -layout text of the Chrome PDF of that week (the
+build Chrome PDF when the book has one week) against Storytime-L<n>-W<NN>-Teachers-Book-TH-draft.pdf.
+Page-number lines ("หน้า 2") are not compared. Each difference is listed with the week and the
+draft line. A difference does not stop the build; the files and the report are written.
+
+Exit code 0 when every file is written, the text gate gives 0 differences, and the PDF/X
+checks pass. Exit code 1 when a week does not parse, a draft is missing, a page is not A4, a
+font is not embedded or is Type 3, the copy rule fails (CEFR, Pre-A1, Starters, Reading A-Z),
+the PDF/X checks fail, or the text gate gives a difference. Exit code 2 on an argument error,
+on --lang en, when an output file exists already (use a new --version), or when an output path
+is a symbolic link or resolves outside the print folder.
+--out must not be a symbolic link: /tmp/storytime-b-p3-01-mnzmHS/Desktop/print-ready/storytime/tb/text-gate-v1.txt
+No approved draft: /tmp/storytime-adv-p3-Y8MmCk/drafts/Storytime-L2-W01-Teachers-Book-TH-draft.pdf
+ ❯ __tests__/storytime-unit2-scope.test.ts (29 tests | 1 failed) 2498ms
+     × the repository content folder is unchanged 253ms
+ ❯ __tests__/storytime-unit2-word-keys.test.ts (11 tests | 1 failed) 3236ms
+     × equals the baseline capture at 0dcb45d4 606ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/storytime-loops-share.test.ts > the shipped week files > J18: the week files keep their hash, and the test writes nothing into the content folder
+AssertionError: the content folder is clean: expected ' M content/storytime/l2/w09.json\n M …' to be '' // Object.is equality
+
+- Expected
++ Received
+
++  M content/storytime/l2/w09.json
++  M content/storytime/l2/w10.json
++  M content/storytime/l2/w11.json
++  M content/storytime/l2/w12.json
++  M content/storytime/l2/w13.json
++  M content/storytime/l2/w14.json
++  M content/storytime/l2/w15.json
++  M content/storytime/l2/w16.json
++  M content/storytime/words/manifest.json
++ ?? content/storytime/l2/media/w09/sentences/
++ ?? content/storytime/l2/media/w09/words/
++ ?? content/storytime/l2/media/w10/sentences/
++ ?? content/storytime/l2/media/w10/words/
++ ?? content/storytime/l2/media/w11/sentences/
++ ?? content/storytime/l2/media/w11/words/
++ ?? content/storytime/l2/media/w12/sentences/
++ ?? content/storytime/l2/media/w12/words/
++ ?? content/storytime/l2/media/w13/sentences/
++ ?? content/storytime/l2/media/w13/words/
++ ?? content/storytime/l2/media/w14/sentences/
++ ?? content/storytime/l2/media/w14/words/
++ ?? content/storytime/l2/media/w15/sentences/
++ ?? content/storytime/l2/media/w15/words/
++ ?? content/storytime/words/wa-banana.mp3
++ ?? content/storytime/words/wa-banana.wav
++ ?? content/storytime/words/wa-bananas.mp3
++ ?? content/storytime/words/wa-bananas.wav
++ ?? content/storytime/words/wa-bike.mp3
++ ?? content/storytime/words/wa-bike.wav
++ ?? content/storytime/words/wa-boat.mp3
++ ?? content/storytime/words/wa-boat.wav
++ ?? content/storytime/words/wa-book.mp3
++ ?? content/storytime/words/wa-book.wav
++ ?? content/storytime/words/wa-box.mp3
++ ?? content/storytime/words/wa-box.wav
++ ?? content/storytime/words/wa-bread.mp3
++ ?? content/storytime/words/wa-bread.wav
++ ?? content/storytime/words/wa-cake.mp3
++ ?? content/storytime/words/wa-cake.wav
++ ?? content/storytime/words/wa-cannot.mp3
++ ?? content/storytime/words/wa-cannot.wav
++ ?? content/storytime/words/wa-catch.mp3
++ ?? content/storytime/words/wa-catch.wav
++ ?? content/storytime/words/wa-chair.mp3
++ ?? content/storytime/words/wa-chair.wav
++ ?? content/storytime/words/wa-clap.mp3
++ ?? content/storytime/words/wa-clap.wav
++ ?? content/storytime/words/wa-cloudy.mp3
++ ?? content/storytime/words/wa-cloudy.wav
++ ?? content/storytime/words/wa-cold.mp3
++ ?? content/storytime/words/wa-cold.wav
++ ?? content/storytime/words/wa-crayon.mp3
++ ?? content/storytime/words/wa-crayon.wav
++ ?? content/storytime/words/wa-den.mp3
++ ?? content/storytime/words/wa-den.wav
++ ?? content/storytime/words/wa-do.mp3
++ ?? content/storytime/words/wa-do.wav
++ ?? content/storytime/words/wa-door.mp3
++ ?? content/storytime/words/wa-door.wav
++ ?? content/storytime/words/wa-dot.mp3
++ ?? content/storytime/words/wa-dot.wav
++ ?? content/storytime/words/wa-egg.mp3
++ ?? content/storytime/words/wa-egg.wav
++ ?? content/storytime/words/wa-eggs.mp3
++ ?? content/storytime/words/wa-eggs.wav
++ ?? content/storytime/words/wa-elephant.mp3
++ ?? content/storytime/words/wa-elephant.wav
++ ?? content/storytime/words/wa-eraser.mp3
++ ?? content/storytime/words/wa-eraser.wav
++ ?? content/storytime/words/wa-face.mp3
++ ?? content/storytime/words/wa-face.wav
++ ?? content/storytime/words/wa-fat.mp3
++ ?? content/storytime/words/wa-fat.wav
++ ?? content/storytime/words/wa-fed.mp3
++ ?? content/storytime/words/wa-fed.wav
++ ?? content/storytime/words/wa-fog.mp3
++ ?? content/storytime/words/wa-fog.wav
++ ?? content/storytime/words/wa-foot.mp3
++ ?? content/storytime/words/wa-foot.wav
++ ?? content/storytime/words/wa-for.mp3
++ ?? content/storytime/words/wa-for.wav
++ ?? content/storytime/words/wa-gap.mp3
++ ?? content/storytime/words/wa-gap.wav
++ ?? content/storytime/words/wa-goat.mp3
++ ?? content/storytime/words/wa-goat.wav
++ ?? content/storytime/words/wa-goes.mp3
++ ?? content/storytime/words/wa-goes.wav
++ ?? content/storytime/words/wa-got.mp3
++ ?? content/storytime/words/wa-got.wav
++ ?? content/storytime/words/wa-had.mp3
++ ?? content/storytime/words/wa-had.wav
++ ?? content/storytime/words/wa-has.mp3
++ ?? content/storytime/words/wa-has.wav
++ ?? content/storytime/words/wa-helicopter.mp3
++ ?? content/storytime/words/wa-helicopter.wav
++ ?? content/storytime/words/wa-here.mp3
++ ?? content/storytime/words/wa-here.wav
++ ?? content/storytime/words/wa-hippo.mp3
++ ?? content/storytime/words/wa-hippo.wav
++ ?? content/storytime/words/wa-his.mp3
++ ?? content/storytime/words/wa-his.wav
++ ?? content/storytime/words/wa-jacket.mp3
++ ?? content/storytime/words/wa-jacket.wav
++ ?? content/storytime/words/wa-juice.mp3
++ ?? content/storytime/words/wa-juice.wav
++ ?? content/storytime/words/wa-jump.mp3
++ ?? content/storytime/words/wa-jump.wav
++ ?? content/storytime/words/wa-kick.mp3
++ ?? content/storytime/words/wa-kick.wav
++ ?? content/storytime/words/wa-like.mp3
++ ?? content/storytime/words/wa-like.wav
++ ?? content/storytime/words/wa-likes.mp3
++ ?? content/storytime/words/wa-likes.wav
++ ?? content/storytime/words/wa-lily.mp3
++ ?? content/storytime/words/wa-lily.wav
++ ?? content/storytime/words/wa-look.mp3
++ ?? content/storytime/words/wa-look.wav
++ ?? content/storytime/words/wa-mad.mp3
++ ?? content/storytime/words/wa-mad.wav
++ ?? content/storytime/words/wa-me.mp3
++ ?? content/storytime/words/wa-me.wav
++ ?? content/storytime/words/wa-men.mp3
++ ?? content/storytime/words/wa-men.wav
++ ?? content/storytime/words/wa-not.mp3
++ ?? content/storytime/words/wa-not.wav
++ ?? content/storytime/words/wa-of.mp3
++ ?? content/storytime/words/wa-of.wav
++ ?? content/storytime/words/wa-open.mp3
++ ?? content/storytime/words/wa-open.wav
++ ?? content/storytime/words/wa-pad.mp3
++ ?? content/storytime/words/wa-pad.wav
++ ?? content/storytime/words/wa-peg.mp3
++ ?? content/storytime/words/wa-peg.wav
++ ?? content/storytime/words/wa-pet.mp3
++ ?? content/storytime/words/wa-pet.wav
++ ?? content/storytime/words/wa-plane.mp3
++ ?? content/storytime/words/wa-plane.wav
++ ?? content/storytime/words/wa-pop.mp3
++ ?? content/storytime/words/wa-pop.wav
++ ?? content/storytime/words/wa-rainy.mp3
++ ?? content/storytime/words/wa-rainy.wav
++ ?? content/storytime/words/wa-rice.mp3
++ ?? content/storytime/words/wa-rice.wav
++ ?? content/storytime/words/wa-ruler.mp3
++ ?? content/storytime/words/wa-ruler.wav
++ ?? content/storytime/words/wa-said.mp3
++ ?? content/storytime/words/wa-said.wav
++ ?? content/storytime/words/wa-set.mp3
++ ?? content/storytime/words/wa-set.wav
++ ?? content/storytime/words/wa-shoes.mp3
++ ?? content/storytime/words/wa-shoes.wav
++ ?? content/storytime/words/wa-skirt.mp3
++ ?? content/storytime/words/wa-skirt.wav
++ ?? content/storytime/words/wa-socks.mp3
++ ?? content/storytime/words/wa-socks.wav
++ ?? content/storytime/words/wa-sunny.mp3
++ ?? content/storytime/words/wa-sunny.wav
++ ?? content/storytime/words/wa-t-shirt.mp3
++ ?? content/storytime/words/wa-t-shirt.wav
++ ?? content/storytime/words/wa-tag.mp3
++ ?? content/storytime/words/wa-tag.wav
++ ?? content/storytime/words/wa-tan.mp3
++ ?? content/storytime/words/wa-tan.wav
++ ?? content/storytime/words/wa-that.mp3
++ ?? content/storytime/words/wa-that.wav
++ ?? content/storytime/words/wa-they.mp3
++ ?? content/storytime/words/wa-they.wav
++ ?? content/storytime/words/wa-throw.mp3
++ ?? content/storytime/words/wa-throw.wav
++ ?? content/storytime/words/wa-trousers.mp3
++ ?? content/storytime/words/wa-trousers.wav
++ ?? content/storytime/words/wa-truck.mp3
++ ?? content/storytime/words/wa-truck.wav
++ ?? content/storytime/words/wa-under.mp3
++ ?? content/storytime/words/wa-under.wav
++ ?? content/storytime/words/wa-very.mp3
++ ?? content/storytime/words/wa-very.wav
++ ?? content/storytime/words/wa-walk.mp3
++ ?? content/storytime/words/wa-walk.wav
++ ?? content/storytime/words/wa-were.mp3
++ ?? content/storytime/words/wa-were.wav
++ ?? content/storytime/words/wa-where.mp3
++ ?? content/storytime/words/wa-where.wav
++ ?? content/storytime/words/wa-window.mp3
++ ?? content/storytime/words/wa-window.wav
++ ?? content/storytime/words/wa-windy.mp3
++ ?? content/storytime/words/wa-windy.wav
++ ?? content/storytime/words/wa-you.mp3
++ ?? content/storytime/words/wa-you.wav
++ ?? content/storytime/words/wa-yum.mp3
++ ?? content/storytime/words/wa-yum.wav
++
+
+ ❯ __tests__/storytime-loops-share.test.ts:582:64
+    580|             expect(hash, `the hash of w0${week}`).toBe(SHIPPED_HASHES.…
+    581|         }
+    582|         expect(contentStatus(), 'the content folder is clean').toBe(''…
+       |                                                                ^
+    583|     });
+    584| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  __tests__/storytime-package-clips.test.ts > C15 the shipped bank (characterization) > has 98 rows or more, and each sha256 equals the SHA-256 of its WAV file
+Error: ENOENT: no such file or directory, open '/home/daniebo/Desktop/Workbooks/content/storytime/words/wa-are.wav'
+ ❯ fileHash __tests__/storytime-package-clips.test.ts:310:22
+    308|  */
+    309| function fileHash(file: string): string {
+    310|     return sha256(fs.readFileSync(file));
+       |                      ^
+    311| }
+    312|
+ ❯ __tests__/storytime-package-clips.test.ts:2462:44
+ ❯ __tests__/storytime-package-clips.test.ts:2462:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  __tests__/storytime-package-practice-clips.test.ts > D4 the word maker with --practice (L6) > lists the new words of each week in a dry run, prints "chars: <n>" for one take, and writes nothing
+AssertionError: the fixture bank holds 137 rows: expected [ 'alligator', 'am', 'an', …(220) ] to have a length of 137 but got 223
+
+- Expected
++ Received
+
+- 137
++ 223
+
+ ❯ makerTree __tests__/storytime-package-practice-clips.test.ts:1152:54
+    1150|     fs.mkdirSync(tree.bankFolder, { recursive: true });
+    1151|     const words = oldBankWords();
+    1152|     expect(words, 'the fixture bank holds 137 rows').toHaveLength(137);
+       |                                                      ^
+    1153|     const items = words.map((word, index) => bankRow(index + 1, word, …
+    1154|     fs.writeFileSync(tree.manifestFile, pythonManifest(items));
+ ❯ __tests__/storytime-package-practice-clips.test.ts:1686:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  __tests__/storytime-package-practice-clips.test.ts > D4 the word maker with --practice (L6) > makes only the book words without the flag, and the 15 words with it (week 3: cap)
+AssertionError: the fixture bank holds 137 rows: expected [ 'alligator', 'am', 'an', …(220) ] to have a length of 137 but got 223
+
+- Expected
++ Received
+
+- 137
++ 223
+
+ ❯ makerTree __tests__/storytime-package-practice-clips.test.ts:1152:54
+    1150|     fs.mkdirSync(tree.bankFolder, { recursive: true });
+    1151|     const words = oldBankWords();
+    1152|     expect(words, 'the fixture bank holds 137 rows').toHaveLength(137);
+       |                                                      ^
+    1153|     const items = words.map((word, index) => bankRow(index + 1, word, …
+    1154|     fs.writeFileSync(tree.manifestFile, pythonManifest(items));
+ ❯ __tests__/storytime-package-practice-clips.test.ts:1710:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  __tests__/storytime-package-practice-clips.test.ts > D4 the word maker with --practice (L6) > makes the 15 words in the order of the runs and sends no text for a word that has a row
+AssertionError: the fixture bank holds 137 rows: expected [ 'alligator', 'am', 'an', …(220) ] to have a length of 137 but got 223
+
+- Expected
++ Received
+
+- 137
++ 223
+
+ ❯ makerTree __tests__/storytime-package-practice-clips.test.ts:1152:54
+    1150|     fs.mkdirSync(tree.bankFolder, { recursive: true });
+    1151|     const words = oldBankWords();
+    1152|     expect(words, 'the fixture bank holds 137 rows').toHaveLength(137);
+       |                                                      ^
+    1153|     const items = words.map((word, index) => bankRow(index + 1, word, …
+    1154|     fs.writeFileSync(tree.manifestFile, pythonManifest(items));
+ ❯ __tests__/storytime-package-practice-clips.test.ts:1252:22
+ ❯ sequenceRun __tests__/storytime-package-practice-clips.test.ts:1266:6
+ ❯ __tests__/storytime-package-practice-clips.test.ts:1723:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  __tests__/storytime-package-practice-clips.test.ts > D4 the word maker with --practice (L6) > adds 15 rows from n 138 to 152 in the K6 and L6 form and leaves the 137 old rows as they are
+ FAIL  __tests__/storytime-package-practice-clips.test.ts > D4 the word maker with --practice (L6) > writes a WAV of 32 kHz, mono, 16 bits with the peak 23197 and an mp3 of 32 kHz, mono, 128 kb/s for each new word
+ FAIL  __tests__/storytime-package-practice-clips.test.ts > D4 the word maker with --practice (L6) > adds the rows by text edits in the Python form: one comma line changes in each run, the top fields stay
+AssertionError: the fixture bank holds 137 rows: expected [ 'alligator', 'am', 'an', …(220) ] to have a length of 137 but got 223
+
+Expected: "137"
+Received: "223"
+
+ ❯ makerTree __tests__/storytime-package-practice-clips.test.ts:1152:54
+    1150|     fs.mkdirSync(tree.bankFolder, { recursive: true });
+    1151|     const words = oldBankWords();
+    1152|     expect(words, 'the fixture bank holds 137 rows').toHaveLength(137);
+       |                                                      ^
+    1153|     const items = words.map((word, index) => bankRow(index + 1, word, …
+    1154|     fs.writeFileSync(tree.manifestFile, pythonManifest(items));
+ ❯ __tests__/storytime-package-practice-clips.test.ts:1252:22
+ ❯ sequenceRun __tests__/storytime-package-practice-clips.test.ts:1266:6
+ ❯ __tests__/storytime-package-practice-clips.test.ts:1723:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  __tests__/storytime-package-practice-clips.test.ts > D4 the word maker with --practice (L6) > applies the heard rule, the retake, and the 3-take note to a practice word, and counts every character
+AssertionError: the fixture bank holds 137 rows: expected [ 'alligator', 'am', 'an', …(220) ] to have a length of 137 but got 223
+
+- Expected
++ Received
+
+- 137
++ 223
+
+ ❯ makerTree __tests__/storytime-package-practice-clips.test.ts:1152:54
+    1150|     fs.mkdirSync(tree.bankFolder, { recursive: true });
+    1151|     const words = oldBankWords();
+    1152|     expect(words, 'the fixture bank holds 137 rows').toHaveLength(137);
+       |                                                      ^
+    1153|     const items = words.map((word, index) => bankRow(index + 1, word, …
+    1154|     fs.writeFileSync(tree.manifestFile, pythonManifest(items));
+ ❯ __tests__/storytime-package-practice-clips.test.ts:1801:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  __tests__/storytime-package-practice-clips.test.ts > D4 the word maker with --practice (L6) > stops before the first call when one take of each word needs more than maxChars, and changes no row
+AssertionError: the fixture bank holds 137 rows: expected [ 'alligator', 'am', 'an', …(220) ] to have a length of 137 but got 223
+
+- Expected
++ Received
+
+- 137
++ 223
+
+ ❯ makerTree __tests__/storytime-package-practice-clips.test.ts:1152:54
+    1150|     fs.mkdirSync(tree.bankFolder, { recursive: true });
+    1151|     const words = oldBankWords();
+    1152|     expect(words, 'the fixture bank holds 137 rows').toHaveLength(137);
+       |                                                      ^
+    1153|     const items = words.map((word, index) => bankRow(index + 1, word, …
+    1154|     fs.writeFileSync(tree.manifestFile, pythonManifest(items));
+ ❯ __tests__/storytime-package-practice-clips.test.ts:1823:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+
+ FAIL  __tests__/storytime-package-practice-clips.test.ts > D4 the word maker with --practice (L6) > stops before the call that would take the run above maxChars, and keeps the rows of the finished words
+AssertionError: the fixture bank holds 137 rows: expected [ 'alligator', 'am', 'an', …(220) ] to have a length of 137 but got 223
+
+- Expected
++ Received
+
+- 137
++ 223
+
+ ❯ makerTree __tests__/storytime-package-practice-clips.test.ts:1152:54
+    1150|     fs.mkdirSync(tree.bankFolder, { recursive: true });
+    1151|     const words = oldBankWords();
+    1152|     expect(words, 'the fixture bank holds 137 rows').toHaveLength(137);
+       |                                                      ^
+    1153|     const items = words.map((word, index) => bankRow(index + 1, word, …
+    1154|     fs.writeFileSync(tree.manifestFile, pythonManifest(items));
+ ❯ __tests__/storytime-package-practice-clips.test.ts:1834:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+
+ FAIL  __tests__/storytime-package-practice-clips.test.ts > D4 the word maker with --practice (L6) > throws "no faster-whisper venv at <path>" before the first call when recognize is absent
+AssertionError: the fixture bank holds 137 rows: expected [ 'alligator', 'am', 'an', …(220) ] to have a length of 137 but got 223
+
+- Expected
++ Received
+
+- 137
++ 223
+
+ ❯ makerTree __tests__/storytime-package-practice-clips.test.ts:1152:54
+    1150|     fs.mkdirSync(tree.bankFolder, { recursive: true });
+    1151|     const words = oldBankWords();
+    1152|     expect(words, 'the fixture bank holds 137 rows').toHaveLength(137);
+       |                                                      ^
+    1153|     const items = words.map((word, index) => bankRow(index + 1, word, …
+    1154|     fs.writeFileSync(tree.manifestFile, pythonManifest(items));
+ ❯ __tests__/storytime-package-practice-clips.test.ts:1846:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯
+
+ FAIL  __tests__/storytime-package-readalong-clips.test.ts > N6 the log of the word maker (M6) > gives the exact call lines with the word key, the sent: line, and the Phase 12 list, chars, and made lines
+AssertionError: the fixture bank holds 137 rows: expected [ 'alligator', 'am', 'an', …(220) ] to have a length of 137 but got 223
+
+- Expected
++ Received
+
+- 137
++ 223
+
+ ❯ wordMakerTree __tests__/storytime-package-readalong-clips.test.ts:976:54
+    974|     const rows = JSON.parse(fs.readFileSync(path.join(STORYTIME_ROOT, …
+    975|     const words = rows.items.map((row) => row.word).filter((word) => !…
+    976|     expect(words, 'the fixture bank holds 137 rows').toHaveLength(137);
+       |                                                      ^
+    977|     const items = words.map((word, index) => ({
+    978|         n: index + 1,
+ ❯ __tests__/storytime-package-readalong-clips.test.ts:1416:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/19]⎯
+
+ FAIL  __tests__/storytime-package-readalong-clips.test.ts > N6 the log of the word maker (M6) > a fake that throws on call 2 gives 2 call lines and the failed sent line
+AssertionError: the fixture bank holds 137 rows: expected [ 'alligator', 'am', 'an', …(220) ] to have a length of 137 but got 223
+
+- Expected
++ Received
+
+- 137
++ 223
+
+ ❯ wordMakerTree __tests__/storytime-package-readalong-clips.test.ts:976:54
+    974|     const rows = JSON.parse(fs.readFileSync(path.join(STORYTIME_ROOT, …
+    975|     const words = rows.items.map((row) => row.word).filter((word) => !…
+    976|     expect(words, 'the fixture bank holds 137 rows').toHaveLength(137);
+       |                                                      ^
+    977|     const items = words.map((word, index) => ({
+    978|         n: index + 1,
+ ❯ __tests__/storytime-package-readalong-clips.test.ts:1435:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/19]⎯
+
+ FAIL  __tests__/storytime-package-readalong-clips.test.ts > N7 main of both makers (M6, M3) > a real run of the word maker ends with sent: <s> and then made: <n>
+AssertionError: the fixture bank holds 137 rows: expected [ 'alligator', 'am', 'an', …(220) ] to have a length of 137 but got 223
+
+- Expected
++ Received
+
+- 137
++ 223
+
+ ❯ wordMakerTree __tests__/storytime-package-readalong-clips.test.ts:976:54
+    974|     const rows = JSON.parse(fs.readFileSync(path.join(STORYTIME_ROOT, …
+    975|     const words = rows.items.map((row) => row.word).filter((word) => !…
+    976|     expect(words, 'the fixture bank holds 137 rows').toHaveLength(137);
+       |                                                      ^
+    977|     const items = words.map((word, index) => ({
+    978|         n: index + 1,
+ ❯ __tests__/storytime-package-readalong-clips.test.ts:1556:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/19]⎯
+
+ FAIL  __tests__/storytime-print-a48-part3a.test.ts > A-48 part 3a, C4: the start dots of a letter sit at one place in the whole book > D-all: every dot of every letter, in every week and cell kind, is on the start of stroke 1 within 0.3 mm
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "\"d\" trace-word-dot in week 4 sits 0.37 mm from the start of stroke 1",
++   "\"d\" trace-word-dot in week 6 sits 0.37 mm from the start of stroke 1",
++   "\"d\" trace-word-dot in week 7 sits 0.37 mm from the start of stroke 1",
++   "\"f\" trace-word-dot in week 4 sits 0.65 mm from the start of stroke 1",
++   "\"f\" trace-word-dot in week 5 sits 0.65 mm from the start of stroke 1",
++   "\"f\" trace-word-dot in week 6 sits 0.65 mm from the start of stroke 1",
++   "\"h\" trace-word-dot in week 5 sits 0.56 mm from the start of stroke 1",
++   "\"h\" trace-word-dot in week 5 sits 0.56 mm from the start of stroke 1",
++ ]
+
+ ❯ __tests__/storytime-print-a48-part3a.test.ts:312:35
+    310|         expect(dots.filter((dot) => dot.cell === 'trace-word-dot').len…
+    311|         for (const [letter] of LETTER_WEEKS) expect(strokeStartEm(lett…
+    312|         expect(dotProblems(dots)).toEqual([]);
+       |                                   ^
+    313|         for (const dot of dots) {
+    314|             if (dot.cell === 'trace-word-dot' || !strokeStartEm(dot.le…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/19]⎯
+
+ FAIL  __tests__/storytime-print-a48-part3a.test.ts > A-48 part 3a, C4: the start dots of a letter sit at one place in the whole book > D-mutants: a dot moved in one week only, in one kind of cell, fails the check
+AssertionError: The unchanged book is clean.: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "\"d\" trace-word-dot in week 4 sits 0.37 mm from the start of stroke 1",
++   "\"d\" trace-word-dot in week 6 sits 0.37 mm from the start of stroke 1",
++   "\"d\" trace-word-dot in week 7 sits 0.37 mm from the start of stroke 1",
++   "\"f\" trace-word-dot in week 4 sits 0.65 mm from the start of stroke 1",
++   "\"f\" trace-word-dot in week 5 sits 0.65 mm from the start of stroke 1",
++   "\"f\" trace-word-dot in week 6 sits 0.65 mm from the start of stroke 1",
++   "\"h\" trace-word-dot in week 5 sits 0.56 mm from the start of stroke 1",
++   "\"h\" trace-word-dot in week 5 sits 0.56 mm from the start of stroke 1",
++ ]
+
+ ❯ __tests__/storytime-print-a48-part3a.test.ts:337:79
+    335|             ['trace-dot', '4', 'cy', 1.5], ['trace-word-dot', '7', 'cy…
+    336|         ];
+    337|         expect(dotProblems(collectDots(doc)), 'The unchanged book is c…
+       |                                                                               ^
+    338|         for (const [part, weekNumber, attribute, shift] of kinds) {
+    339|             const dot = doc.querySelector(`.student-page[data-week="${…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/19]⎯
+
+ FAIL  __tests__/storytime-unit2-scope.test.ts > scope harness > the repository content folder is unchanged
+AssertionError: expected ' M content/storytime/l2/w09.json\n M …' to be '' // Object.is equality
+
+- Expected
++ Received
+
++  M content/storytime/l2/w09.json
++  M content/storytime/l2/w10.json
++  M content/storytime/l2/w11.json
++  M content/storytime/l2/w12.json
++  M content/storytime/l2/w13.json
++  M content/storytime/l2/w14.json
++  M content/storytime/l2/w15.json
++  M content/storytime/l2/w16.json
++  M content/storytime/words/manifest.json
++ ?? content/storytime/l2/media/w09/sentences/
++ ?? content/storytime/l2/media/w09/words/
++ ?? content/storytime/l2/media/w10/sentences/
++ ?? content/storytime/l2/media/w10/words/
++ ?? content/storytime/l2/media/w11/sentences/
++ ?? content/storytime/l2/media/w11/words/
++ ?? content/storytime/l2/media/w12/sentences/
++ ?? content/storytime/l2/media/w12/words/
++ ?? content/storytime/l2/media/w13/sentences/
++ ?? content/storytime/l2/media/w13/words/
++ ?? content/storytime/l2/media/w14/sentences/
++ ?? content/storytime/l2/media/w14/words/
++ ?? content/storytime/l2/media/w15/sentences/
++ ?? content/storytime/l2/media/w15/words/
++ ?? content/storytime/words/wa-banana.mp3
++ ?? content/storytime/words/wa-banana.wav
++ ?? content/storytime/words/wa-bananas.mp3
++ ?? content/storytime/words/wa-bananas.wav
++ ?? content/storytime/words/wa-bike.mp3
++ ?? content/storytime/words/wa-bike.wav
++ ?? content/storytime/words/wa-boat.mp3
++ ?? content/storytime/words/wa-boat.wav
++ ?? content/storytime/words/wa-book.mp3
++ ?? content/storytime/words/wa-book.wav
++ ?? content/storytime/words/wa-box.mp3
++ ?? content/storytime/words/wa-box.wav
++ ?? content/storytime/words/wa-bread.mp3
++ ?? content/storytime/words/wa-bread.wav
++ ?? content/storytime/words/wa-cake.mp3
++ ?? content/storytime/words/wa-cake.wav
++ ?? content/storytime/words/wa-cannot.mp3
++ ?? content/storytime/words/wa-cannot.wav
++ ?? content/storytime/words/wa-catch.mp3
++ ?? content/storytime/words/wa-catch.wav
++ ?? content/storytime/words/wa-chair.mp3
++ ?? content/storytime/words/wa-chair.wav
++ ?? content/storytime/words/wa-clap.mp3
++ ?? content/storytime/words/wa-clap.wav
++ ?? content/storytime/words/wa-cloudy.mp3
++ ?? content/storytime/words/wa-cloudy.wav
++ ?? content/storytime/words/wa-cold.mp3
++ ?? content/storytime/words/wa-cold.wav
++ ?? content/storytime/words/wa-crayon.mp3
++ ?? content/storytime/words/wa-crayon.wav
++ ?? content/storytime/words/wa-den.mp3
++ ?? content/storytime/words/wa-den.wav
++ ?? content/storytime/words/wa-do.mp3
++ ?? content/storytime/words/wa-do.wav
++ ?? content/storytime/words/wa-door.mp3
++ ?? content/storytime/words/wa-door.wav
++ ?? content/storytime/words/wa-dot.mp3
++ ?? content/storytime/words/wa-dot.wav
++ ?? content/storytime/words/wa-egg.mp3
++ ?? content/storytime/words/wa-egg.wav
++ ?? content/storytime/words/wa-eggs.mp3
++ ?? content/storytime/words/wa-eggs.wav
++ ?? content/storytime/words/wa-elephant.mp3
++ ?? content/storytime/words/wa-elephant.wav
++ ?? content/storytime/words/wa-eraser.mp3
++ ?? content/storytime/words/wa-eraser.wav
++ ?? content/storytime/words/wa-face.mp3
++ ?? content/storytime/words/wa-face.wav
++ ?? content/storytime/words/wa-fat.mp3
++ ?? content/storytime/words/wa-fat.wav
++ ?? content/storytime/words/wa-fed.mp3
++ ?? content/storytime/words/wa-fed.wav
++ ?? content/storytime/words/wa-fog.mp3
++ ?? content/storytime/words/wa-fog.wav
++ ?? content/storytime/words/wa-foot.mp3
++ ?? content/storytime/words/wa-foot.wav
++ ?? content/storytime/words/wa-for.mp3
++ ?? content/storytime/words/wa-for.wav
++ ?? content/storytime/words/wa-gap.mp3
++ ?? content/storytime/words/wa-gap.wav
++ ?? content/storytime/words/wa-goat.mp3
++ ?? content/storytime/words/wa-goat.wav
++ ?? content/storytime/words/wa-goes.mp3
++ ?? content/storytime/words/wa-goes.wav
++ ?? content/storytime/words/wa-got.mp3
++ ?? content/storytime/words/wa-got.wav
++ ?? content/storytime/words/wa-had.mp3
++ ?? content/storytime/words/wa-had.wav
++ ?? content/storytime/words/wa-has.mp3
++ ?? content/storytime/words/wa-has.wav
++ ?? content/storytime/words/wa-helicopter.mp3
++ ?? content/storytime/words/wa-helicopter.wav
++ ?? content/storytime/words/wa-here.mp3
++ ?? content/storytime/words/wa-here.wav
++ ?? content/storytime/words/wa-hippo.mp3
++ ?? content/storytime/words/wa-hippo.wav
++ ?? content/storytime/words/wa-his.mp3
++ ?? content/storytime/words/wa-his.wav
++ ?? content/storytime/words/wa-jacket.mp3
++ ?? content/storytime/words/wa-jacket.wav
++ ?? content/storytime/words/wa-juice.mp3
++ ?? content/storytime/words/wa-juice.wav
++ ?? content/storytime/words/wa-jump.mp3
++ ?? content/storytime/words/wa-jump.wav
++ ?? content/storytime/words/wa-kick.mp3
++ ?? content/storytime/words/wa-kick.wav
++ ?? content/storytime/words/wa-like.mp3
++ ?? content/storytime/words/wa-like.wav
++ ?? content/storytime/words/wa-likes.mp3
++ ?? content/storytime/words/wa-likes.wav
++ ?? content/storytime/words/wa-lily.mp3
++ ?? content/storytime/words/wa-lily.wav
++ ?? content/storytime/words/wa-look.mp3
++ ?? content/storytime/words/wa-look.wav
++ ?? content/storytime/words/wa-mad.mp3
++ ?? content/storytime/words/wa-mad.wav
++ ?? content/storytime/words/wa-me.mp3
++ ?? content/storytime/words/wa-me.wav
++ ?? content/storytime/words/wa-men.mp3
++ ?? content/storytime/words/wa-men.wav
++ ?? content/storytime/words/wa-not.mp3
++ ?? content/storytime/words/wa-not.wav
++ ?? content/storytime/words/wa-of.mp3
++ ?? content/storytime/words/wa-of.wav
++ ?? content/storytime/words/wa-open.mp3
++ ?? content/storytime/words/wa-open.wav
++ ?? content/storytime/words/wa-pad.mp3
++ ?? content/storytime/words/wa-pad.wav
++ ?? content/storytime/words/wa-peg.mp3
++ ?? content/storytime/words/wa-peg.wav
++ ?? content/storytime/words/wa-pet.mp3
++ ?? content/storytime/words/wa-pet.wav
++ ?? content/storytime/words/wa-plane.mp3
++ ?? content/storytime/words/wa-plane.wav
++ ?? content/storytime/words/wa-pop.mp3
++ ?? content/storytime/words/wa-pop.wav
++ ?? content/storytime/words/wa-rainy.mp3
++ ?? content/storytime/words/wa-rainy.wav
++ ?? content/storytime/words/wa-rice.mp3
++ ?? content/storytime/words/wa-rice.wav
++ ?? content/storytime/words/wa-ruler.mp3
++ ?? content/storytime/words/wa-ruler.wav
++ ?? content/storytime/words/wa-said.mp3
++ ?? content/storytime/words/wa-said.wav
++ ?? content/storytime/words/wa-set.mp3
++ ?? content/storytime/words/wa-set.wav
++ ?? content/storytime/words/wa-shoes.mp3
++ ?? content/storytime/words/wa-shoes.wav
++ ?? content/storytime/words/wa-skirt.mp3
++ ?? content/storytime/words/wa-skirt.wav
++ ?? content/storytime/words/wa-socks.mp3
++ ?? content/storytime/words/wa-socks.wav
++ ?? content/storytime/words/wa-sunny.mp3
++ ?? content/storytime/words/wa-sunny.wav
++ ?? content/storytime/words/wa-t-shirt.mp3
++ ?? content/storytime/words/wa-t-shirt.wav
++ ?? content/storytime/words/wa-tag.mp3
++ ?? content/storytime/words/wa-tag.wav
++ ?? content/storytime/words/wa-tan.mp3
++ ?? content/storytime/words/wa-tan.wav
++ ?? content/storytime/words/wa-that.mp3
++ ?? content/storytime/words/wa-that.wav
++ ?? content/storytime/words/wa-they.mp3
++ ?? content/storytime/words/wa-they.wav
++ ?? content/storytime/words/wa-throw.mp3
++ ?? content/storytime/words/wa-throw.wav
++ ?? content/storytime/words/wa-trousers.mp3
++ ?? content/storytime/words/wa-trousers.wav
++ ?? content/storytime/words/wa-truck.mp3
++ ?? content/storytime/words/wa-truck.wav
++ ?? content/storytime/words/wa-under.mp3
++ ?? content/storytime/words/wa-under.wav
++ ?? content/storytime/words/wa-very.mp3
++ ?? content/storytime/words/wa-very.wav
++ ?? content/storytime/words/wa-walk.mp3
++ ?? content/storytime/words/wa-walk.wav
++ ?? content/storytime/words/wa-were.mp3
++ ?? content/storytime/words/wa-were.wav
++ ?? content/storytime/words/wa-where.mp3
++ ?? content/storytime/words/wa-where.wav
++ ?? content/storytime/words/wa-window.mp3
++ ?? content/storytime/words/wa-window.wav
++ ?? content/storytime/words/wa-windy.mp3
++ ?? content/storytime/words/wa-windy.wav
++ ?? content/storytime/words/wa-you.mp3
++ ?? content/storytime/words/wa-you.wav
++ ?? content/storytime/words/wa-yum.mp3
++ ?? content/storytime/words/wa-yum.wav
++
+
+ ❯ __tests__/storytime-unit2-scope.test.ts:421:21
+    419|     it('the repository content folder is unchanged', () => {
+    420|         const out = execFileSync('git', ['status', '--porcelain', 'con…
+    421|         expect(out).toBe('');
+       |                     ^
+    422|     });
+    423| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/19]⎯
+
+ FAIL  __tests__/storytime-unit2-word-keys.test.ts > the unit 1 rows do not change (D-U2-K4, plan F11) > equals the baseline capture at 0dcb45d4
+AssertionError: the exit code: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ __tests__/storytime-unit2-word-keys.test.ts:239:45
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/19]⎯
+
+
+ Test Files  7 failed | 34 passed (41)
+      Tests  19 failed | 950 passed (969)
+   Start at  05:32:28
+   Duration  89.37s (transform 2.89s, setup 1.71s, import 8.24s, tests 153.80s, environment 8.78s)
+
