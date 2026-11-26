@@ -1,0 +1,39 @@
+Jr Green, Phase 5, content fixes of the print audit of proof v1 (B-1, M-6, m-8). 2026-11-27.
+Route: claude-agent/sonnet#high (the week files hold Thai). No coder delegation.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (task 5.5, fix batch, content part)
+status: complete
+phase_base_sha: 634379f3e10d5bcfd608cb99f99c75760f7590cb
+role_base_sha: 9a26a821a1a23e417a62084835ed8f8cb28fca8c
+red_commits: none for this part (content fixes; the audit report is the contract)
+final_green_head: 3720fa79 (content commit); the plan-evidence and log commit follows it
+commits: 3720fa79 (fix(unit2): audit B-1, M-6, m-8 content fixes)
+dispositions: B-1=FIX; M-6=FIX; m-8=FIX
+tasks:
+  5.5: stays [~]; the evidence line is added to plan.md (the audit gate is Task 5.6)
+files changed: content/storytime/l2/w09.json to w16.json (the staged hunks hold only these edits; the dirty Phase 6 hunks of w09 to w15 stay unstaged); measure/runs/storytime_l2_unit2_20261106/ (jr-green-p59-apply.py, jr-green-p59-thai-check.py, p59-*.txt captures, this log)
+edits:
+  B-1: w16 block.days[1].paper picture-sort: position first; /a/: apple, ant; /e/: egg, elephant. The pictures exist in the unit 2 list as l2-w02-check-row-apple, l2-w02-check-row-ant, l2-w11-check-row-egg, l2-w11-check-row-elephant (content/storytime/l2/print/pictures and print/u2/pictures.json). No row is added or removed, so print/u2/pictures.json stays as it is. The teacher key line is generated from the data.
+  M-6: w11 home.words egg, elephant, elbow; w15 home.words goat, girl, garden. card-pictures.json holds elbow (w11) and garden (w15). The Thai home lines name only egg and goat, so no home line changed.
+  m-8 (the write-word of check row 7, not print.dictation; the dictation words of the write page stay): w09 dad -> dot; w10 man -> sad; w11 ten -> den; w12 hat -> had; w13 pot -> not; w14 fan -> hot; w15 dog -> peg. Each new word has taught letters, is a drill or practice word of its week, and is not printed on the check page (row 4 words, tricky word, blend word, and picture words). Step E5 names the word in teacherActions[0], teacherLanguage[5], and studentActions[0], English and Thai, so those 3 Thai lines of each week changed the Latin word only.
+thai: 21 Thai lines in the week files (w09 to w15, 3 each) and 8 generated Thai key lines of the teacher book (7 write-word rows, 1 picture-sort row of Review 2). Folder ~/Desktop/handoff/storytime-l2u2-thai-fix-check-2026-11-27/ (README.md, THAI-LINES.md, MANIFEST.txt; sha256sum -c 2 of 2 OK). The PM opens the Google Task from that folder. No other Thai line changed (a JSON compare of HEAD and the work copy shows only the listed lines).
+targeted:
+  check-weeks --level 2 (heavy-run): exit 0, 16 packages, 0 failed checks, 26 warnings; the PASS/WARN/FAIL rows equal the rows before the edit (p59-checks.txt; the before capture was /tmp only). decodable, print-dictation, text-check rows of st2/9 to st2/16 pass.
+  STAGE_CHECKS (heavy-run, command of plan line 36): exit 0, 0 FAIL rows, no print-missing line (p59-stage.txt).
+  PROJECT_TESTS (heavy-run, full command): exit 1; 47 files and 17 tests failed. No failure comes from these edits (p59-project-tests.txt, trimmed). Re-run of the 41 failed files with --maxWorkers=2: 7 files and 19 tests failed (p59-project-tests-rerun.txt):
+    - 34 suite-level failures of run 1: disk quota error -122 in /tmp (tmpfs 12 G used, 3.8 G free); they pass in the re-run.
+    - storytime-loops-share J18 and storytime-unit2-scope "content folder unchanged": need a clean content folder; the Phase 6 Green holds dirty w09 to w15 hunks, words/manifest.json, and new media files.
+    - storytime-package-clips C15, storytime-package-practice-clips (10), storytime-package-readalong-clips (3): the uncommitted word clips and bank rows of the Phase 6 Green (no wa-are.wav in the bank dir, 223 rows against 137).
+    - storytime-unit2-word-keys "baseline capture": a stage root shows word-clips and practice-clips FAIL rows (no bank file: are, too; differs from bank: wa-den.mp3, wa-for.mp3), from the Phase 6 word clips. check-weeks on the real root exited 0 five minutes earlier, with the same week files.
+    - storytime-print-a48-part3a D-all and D-mutants: start dots of d, f, h (0.37 to 0.65 mm) in weeks 4 to 7; the letter-box maker work (audit M-1), not week data.
+    - storytime-unit2-audit-fixes m-6-code and m-6-step, storytime-print-step-system S-d: the Task 5.9 Red tests (commit db1fe2db) wait for the maker Green.
+    - storytime-unit2-phase4 F9 and storytime-unit2-r7 F9: git worktree add of a 13561-file tree fails on the full /tmp (environment).
+  Not re-verified on a clean tree.
+new files: measure/runs/storytime_l2_unit2_20261106/jr-green-p59-apply.py (re-runnable edit script, exact string replacements, count-checked); jr-green-p59-thai-check.py; p59-checks.txt; p59-stage.txt; p59-project-tests.txt; p59-project-tests-rerun.txt; p59-word-keys.txt; ~/Desktop/handoff/storytime-l2u2-thai-fix-check-2026-11-27/.
+not touched: pictures, makers, covers, Phase 6 clip and audio files, the dirty files of other owners. The proof v2 build is not run.
+facts changed: Review 2 picture sort asks the first sound (apple, ant, egg, elephant); home cards of weeks 11 and 15 list egg, elephant, elbow and goat, girl, garden; the written word of check row 7 changed in weeks 9 to 15.
+handoff: Daniel checks the 29 Thai lines in the Thai check folder (the PM opens the Google Task). The proof v2 build waits for the maker fixes (M-1, m-6) and the clip work. The re-audit (J1) re-checks B-1, M-6, and m-8 with the v2 proof: the p6 and later check pages show the new write-word sound boxes, and the teacher key lines follow.
+END_MEASURE_AGENT_RESULT
