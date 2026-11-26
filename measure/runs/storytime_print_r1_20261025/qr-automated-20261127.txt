@@ -1,0 +1,43 @@
+QR automated check, 2026-11-27 (PM decision 2)
+PDF (read only): ~/Desktop/handoff/storytime-l2-u1-printer-package-r6-v4/student/Storytime-Advantage-L2-U1-Student-Book-v20_PDFX-1a.pdf (32f60813f379e96a), 140 pages
+Tool: dashboard/scripts/storytime/check-qr.ts (copy with the week root set to w01-w08 only; the repo has unit 2 weeks now, so the page list of the full level has 276 pages). 300 dpi, jsQR.
+
+== decode ==
+page	address	expected	status	note
+7	https://storytime.reading-advantage.com/th/st/2/1?part=song	https://storytime.reading-advantage.com/th/st/2/1?part=song	PASS	
+7	https://storytime.reading-advantage.com/th/st/2/1?part=book	https://storytime.reading-advantage.com/th/st/2/1?part=book	PASS	
+10	https://storytime.reading-advantage.com/th/st/2/1?part=book	https://storytime.reading-advantage.com/th/st/2/1?part=book	PASS	
+16	https://storytime.reading-advantage.com/th/st/2/1?part=decodable	https://storytime.reading-advantage.com/th/st/2/1?part=decodable	PASS	
+25	https://storytime.reading-advantage.com/th/st/2/2?part=song	https://storytime.reading-advantage.com/th/st/2/2?part=song	PASS	
+25	https://storytime.reading-advantage.com/th/st/2/2?part=book	https://storytime.reading-advantage.com/th/st/2/2?part=book	PASS	
+28	https://storytime.reading-advantage.com/th/st/2/2?part=book	https://storytime.reading-advantage.com/th/st/2/2?part=book	PASS	
+34	https://storytime.reading-advantage.com/th/st/2/2?part=decodable	https://storytime.reading-advantage.com/th/st/2/2?part=decodable	PASS	
+43	https://storytime.reading-advantage.com/th/st/2/3?part=song	https://storytime.reading-advantage.com/th/st/2/3?part=song	PASS	
+43	https://storytime.reading-advantage.com/th/st/2/3?part=book	https://storytime.reading-advantage.com/th/st/2/3?part=book	PASS	
+46	https://storytime.reading-advantage.com/th/st/2/3?part=book	https://storytime.reading-advantage.com/th/st/2/3?part=book	PASS	
+52	https://storytime.reading-advantage.com/th/st/2/3?part=decodable	https://storytime.reading-advantage.com/th/st/2/3?part=decodable	PASS	
+61	https://storytime.reading-advantage.com/th/st/2/4?part=song	https://storytime.reading-advantage.com/th/st/2/4?part=song	PASS	
+61	https://storytime.reading-advantage.com/th/st/2/4?part=book	https://storytime.reading-advantage.com/th/st/2/4?part=book	PASS	
+64	https://storytime.reading-advantage.com/th/st/2/4?part=book	https://storytime.reading-advantage.com/th/st/2/4?part=book	PASS	
+70	https://storytime.reading-advantage.com/th/st/2/4?part=decodable	https://storytime.reading-advantage.com/th/st/2/4?part=decodable	PASS	
+79	https://storytime.reading-advantage.com/th/st/2/5?part=song	https://storytime.reading-advantage.com/th/st/2/5?part=song	PASS	
+79	https://storytime.reading-advantage.com/th/st/2/5?part=book	https://storytime.reading-advantage.com/th/st/2/5?part=book	PASS	
+82	https://storytime.reading-advantage.com/th/st/2/5?part=book	https://storytime.reading-advantage.com/th/st/2/5?part=book	PASS	
+88	https://storytime.reading-advantage.com/th/st/2/5?part=decodable	https://storytime.reading-advantage.com/th/st/2/5?part=decodable	PASS	
+97	https://storytime.reading-advantage.com/th/st/2/6?part=song	https://storytime.reading-advantage.com/th/st/2/6?part=song	PASS	
+97	https://storytime.reading-advantage.com/th/st/2/6?part=book	https://storytime.reading-advantage.com/th/st/2/6?part=book	PASS	
+100	https://storytime.reading-advantage.com/th/st/2/6?part=book	https://storytime.reading-advantage.com/th/st/2/6?part=book	PASS	
+106	https://storytime.reading-advantage.com/th/st/2/6?part=decodable	https://storytime.reading-advantage.com/th/st/2/6?part=decodable	PASS	
+115	https://storytime.reading-advantage.com/th/st/2/7?part=song	https://storytime.reading-advantage.com/th/st/2/7?part=song	PASS	
+115	https://storytime.reading-advantage.com/th/st/2/7?part=book	https://storytime.reading-advantage.com/th/st/2/7?part=book	PASS	
+118	https://storytime.reading-advantage.com/th/st/2/7?part=book	https://storytime.reading-advantage.com/th/st/2/7?part=book	PASS	
+124	https://storytime.reading-advantage.com/th/st/2/7?part=decodable	https://storytime.reading-advantage.com/th/st/2/7?part=decodable	PASS	
+summary	codes found 28	codes expected 28	pass 28	fail 0
+
+== requests, week 1 home card (page 7), curl --max-time 30, no credentials ==
+https://storytime.reading-advantage.com/th/st/2/1?part=song
+  first: 307 https://storytime.reading-advantage.com/th/sign-in?next=%2Fth%2Fst%2F2%2F1%3Fpart%3Dsong
+  final (-L, max 3): 200 https://storytime.reading-advantage.com/th/sign-in?next=%2Fth%2Fst%2F2%2F1%3Fpart%3Dsong
+https://storytime.reading-advantage.com/th/st/2/1?part=book
+  first: 307 https://storytime.reading-advantage.com/th/sign-in?next=%2Fth%2Fst%2F2%2F1%3Fpart%3Dbook
+  final (-L, max 3): 200 https://storytime.reading-advantage.com/th/sign-in?next=%2Fth%2Fst%2F2%2F1%3Fpart%3Dbook
