@@ -1,0 +1,51 @@
+# Jr Green P5.9 · storytime_l2_unit2_20261106 · Task 5.9 (audit fix batch, maker code)
+
+- Route: claude-agent/sonnet#high. Red model: opencode-go/muse-spark-1.3-contributor#high. No coder was spawned.
+- role_base_sha: 255c36ac892fd7f164816455b9f4d5baca9eeaaf (Red final). Phase base: 634379f3. The Red commit db1fe2db is inside the phase range.
+- Thai rule: no Thai printed. Edits near Thai literals used exact ASCII anchors. The saved patch has 0 Thai characters (checked with Python).
+
+## What was built (not committed)
+
+Both fixes were written and measured, then removed from the working tree. The working tree files equal HEAD. The patch is `jr-green-p59-maker-wip.patch` (`git diff -U0`).
+
+- M-1: `letter-strokes.ts` gets an optional `fontScale` (d 0.9, h 0.9, f 0.89). The strokes, dots, and numbers of d, h, f are the original paths scaled about (50, 84), so the baseline stays at 84. The number labels of d stroke 2, h stroke 1, and f stroke 1 sit 8.8 units under the top margin. `student-book.ts` `formationCells` adds `style="font-size: …px"` to the grey letter only when `fontScale` is set, so a, e, o, g and the unit 1 letters print as before.
+- m-6: `step-map.ts` gets `STORYTIME_SHARED_STEPS` with `D4·D5` (steps D4, D5, write-it). `storytimeStepEntry(id, { sharedWrite })` and `storytimeStep` read it. The unit 2 student book (`week.meta.unit !== 1`) and the unit 2 rows of `storytimeStepMapRows` use the code `D4·D5`. The unit 1 book and rows, and the teacher book badges (`manual.ts`, `text-diff-classes.ts` call with `sharedWrite: false`), keep their codes.
+
+## Evidence
+
+- GREEN_TEST_COMMAND with the patch (one heavy-run): exit 0, 1 file, 7 of 7 pass.
+- PROJECT_TESTS with the patch (one heavy-run, `--maxWorkers=1`): 24 failed, 1979 passed (80 files, 10 failed). Output kept at `~/.cache/jrg-p59/project-tests.txt`.
+- Baseline without the patch (same 8 failing files, one heavy-run): 18 failed, 314 passed (332 tests). Those 18 are not mine: the dirty week files, the word bank, and the Phase 6 clip files of other roles (J18 loops-share hash, practice-clips D4 x10, readalong-clips N6/N7 x3, unit2-phase4 F9, unit2-r7 F9, unit2-scope content-unchanged, unit2-word-keys baseline). C15 of `storytime-package-clips` failed once with a missing `content/storytime/words/wa-are.wav` while another role wrote that folder; it passed at baseline and is not in my change.
+- The 5 failures that the patch causes:
+  - `storytime-print-step-system.test.ts` S-d, S-h, S-f: they place the grey glyph at the unscaled `LETTER_BOX` font size (110) and compare the strokes with it. d: "stroke 1 leaves the letter by 0.58 mm" and "ink lies 11.4 units from the nearest stroke"; h and f fail alike.
+  - `storytime-print-a48-part3a.test.ts` D-all and D-mutants: the trace-word dots of d, h, f (unit 1 weeks 4 to 7) sit at `TRACE_START_EM`. D-all measures the table start of stroke 1 in the unscaled frame: d 0.37 mm, f 0.65 mm, h 0.56 mm over the 0.3 mm limit.
+- Scratch check (`/tmp/jrg-p59/scaled-check.ts`, glyph placed at `fontSize × fontScale`): d stroke outside ink 0.43 mm, h 0.24 mm, f 0.24 mm (limit 0.5 mm); farthest ink 6.6, 6.2, 6.6 units (limit 10); ink top 1.60, 1.60, 1.57 mm (limit 1.5 mm). At the unscaled size the f stroke leaves the ink by 2.20 mm and the ink top is at -0.46, -0.46, -0.72 mm.
+
+## Why this is blocked
+
+The Red M-1 case reads `LETTER_STROKES` alone and wants the start dot and the stroke top of h and f at 1.5 mm or more (y of 6.25 units or more). The older tests above read the same table in the unscaled frame. For f the two cannot both hold with any change of the table alone: `TRACE_START_EM.f` has y 0.7545 (start y 1.0), and D-all allows 0.3 mm at 7.76 mm, so the table start of f can sit at most 4.3 units under 1.0, which is 5.3 units, not 6.25. Moving `TRACE_START_EM` would change the unit 1 trace-word dots, and FR-6.7 freezes the unit 1 book. The consistent fix is the scaled glyph, and the older tests must place the glyph with `fontScale` (and divide the em of a dot by it). I cannot edit committed tests, so I return the work for a Mid Red retry.
+
+## Mid Red retry request
+
+1. In `storytime-print-step-system.test.ts` (strokeProblems, X-parity, and any other `placeGlyph` call with `LETTER_BOX.fontSize`) use `fontSize = LETTER_BOX.fontSize * (letterStrokeData(letter).fontScale ?? 1)`.
+2. In `storytime-print-a48-part3a.test.ts` (`collectDots`, `strokeStartEm`) use the same size and divide the em by that scale for the cell dots (the baseline stays 84). The trace-word dots stay on `TRACE_START_EM`.
+3. Keep the M-1 Red case as it is (it passes with the patch). Optionally add one case that pins `fontScale` for d, h, f and the ink top at 1.5 mm or more with the glyph placed at the scaled size.
+4. Then Green applies `jr-green-p59-maker-wip.patch` (`git apply`), reruns the gates, the mutant check, and commits. Also decide: the teacher book badge keeps D4 and D5 (Green default), or follows to D4·D5 (needs the unit in `renderStep`).
+
+Not run because the task is blocked: PROJECT_LINT, `check-weeks.ts --level 2`, `npx tsc --noEmit`, and the mutant check (the patch is not in the tree). No Green implementation commit. No proof or print file was rebuilt. `content/storytime/**`, `books.json`, `covers.ts`, and the Phase 6 files were not touched.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: blocked
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build, Task 5.9 (audit fix batch M-1 and m-6)
+baseline_sha: 634379f3e10d5bcfd608cb99f99c75760f7590cb
+role_base_sha: 255c36ac892fd7f164816455b9f4d5baca9eeaaf
+final_head: see the commit that holds this log (log and plan only, no implementation change)
+commits: one evidence commit (this log, jr-green-p59-maker-wip.patch, plan.md note under Task 5.9)
+tests_run: GREEN_TEST_COMMAND with the patch exit 0 (7 of 7); PROJECT_TESTS with the patch 24 failed of 2003 (5 caused by the patch, 18 pre-existing and 1 transient from other owners); baseline of the 8 failing files 18 failed; each in one heavy-run
+files_changed: measure/runs/storytime_l2_unit2_20261106/jr-green-p59-maker.log; measure/runs/storytime_l2_unit2_20261106/jr-green-p59-maker-wip.patch; measure/tracks/storytime_l2_unit2_20261106/plan.md (one indented evidence line under Task 5.9; the task stays [~])
+plan_updates: Task 5.9 stays [~]; one evidence line records the block and the retry request
+known_failures: with the patch: storytime-print-step-system S-d, S-h, S-f; storytime-print-a48-part3a D-all, D-mutants (they place the glyph at the unscaled font size). Not mine: the 18 baseline failures listed above, from dirty content and Phase 6 files of other roles.
+handoff: Mid Red retry. Make the 5 older tests scale-aware as in the "Mid Red retry request" section of this log (fontScale in glyph placement and in the dot em). Then send Green with `jr-green-p59-maker-wip.patch`. Decide whether the teacher book badge follows D4·D5. The exact question to the orchestrator: "May the older tests S-d, S-h, S-f, D-all, D-mutants take fontScale into account (Mid Red retry), or should the M-1 margin be met another way, for example a new letter-box size for all letters, which changes the frozen unit 1 book?" Recommendation: the Mid Red retry.
+END_MEASURE_AGENT_RESULT
