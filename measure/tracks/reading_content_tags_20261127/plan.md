@@ -58,6 +58,8 @@ Every gate command runs inside ONE wrapper: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFL
 - [ ] Task 4.2: Red. Write a test for the script on a small fixture: the keep list rule, the output shape, and no write outside the output path.
 - [ ] Task 4.3: Green. Write `dashboard/scripts/propose-library-prune.ts`: input is an exported article list file (a file that a person or the PM supplies; the script never connects to a database); output is `measure/tracks/reading_content_tags_20261127/prune-proposal.json` with keep, hide candidates, and the reason for each.
 - [ ] Task 4.4: Daniel gate (deletion class): send `prune-proposal.json` to Daniel as a Google Task with a Drive link. Nothing is hidden before Daniel approves. Take the next item while the gate is open.
+- [b] Task 4.4 wait: the prune proposal for the legacy library is a deletion gate (deferred:deletion). Task pending, opens when prune-proposal.json exists.
+- [b] Task: the Thai titles of the 258 rows (`titleTh` null) belong to Mastery (deferred:mastery). Board entry 2026-11-27.
 - [ ] Task 4.5: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS. Update `measure/lessons-learned.md` and `measure/tech-debt.md`. Report "facts changed" to the PM (an empty list is valid). Commit the phase.
 
 ## Daniel gates in this track (the four gates only)

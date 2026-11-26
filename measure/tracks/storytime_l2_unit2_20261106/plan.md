@@ -362,3 +362,8 @@ _Blast radius: no code. Media and package fields of weeks 9 to 16._
 - [~] Task 6.7 (Hand-off 7): the report and the facts-changed list in `measure/runs/storytime_l2_unit2_20261106/report.md`, to the PM session. Set `actual_tasks` and the deviation notes in `metadata.json`. Done when: the PM session confirms receipt. Evidence: peer-report.
   - Report 2026-11-26: `measure/runs/storytime_l2_unit2_20261106/report.md` (what is done, what waits, the facts-changed list); `metadata.json` holds `actual_tasks` 55 and the deviation notes. Sent to the PM in the orchestrator report of 2026-11-26. Open: the PM receipt.
 - [ ] Task 6.8: Measure - User Manual Verification 'Phase 6: Hand-offs' (Protocol in workflow.md). The phase has no owner gate of its own.
+
+## Waits (board)
+
+- [b] Task: the audit fix pictures request `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-2026-11-27/` waits for the Forge renders (deferred:forge). Board entry 2026-11-27.
+- [b] Task: the Thai fix check folder `~/Desktop/handoff/storytime-l2u2-thai-fix-check-2026-11-27/` is a Thai gate (deferred:thai). Task pending: the PM opens the Google Task. Board entry 2026-11-27.

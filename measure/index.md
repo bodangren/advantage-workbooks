@@ -10,7 +10,7 @@
 - [Code Style Guides](./code_styleguides/)
 
 ## Management
-- [Tracks Registry](./tracks.md)
+- [Tracks Registry](./tracks.md): the Measure board (measure/tracks.md) is the work queue; its order is the priority order.
 - [Tracks Directory](./tracks/)
 
 ## Project Memory
