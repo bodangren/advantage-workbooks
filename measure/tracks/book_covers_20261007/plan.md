@@ -93,6 +93,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       "Ok", 2026-11-27 (Google Tasks VlU5RDhUcnp2QnI2YXpNVA, PM relay); the text is unchanged.
       Evidence class: owner-approved. `series.json` has no approval field, so the approval is
       recorded here only. Cover tests pass (4 files, 27 tests)
+      Thai approved by Daniel, Ok, 2026-11-27 (Task VlU5RDhUcnp2QnI2YXpNVA); commit d71d0abf; A2 badge commit 8ae5985
 - [ ] Task: Build the Adventure covers (7.1 to 9.3) when the Muse art lands. Input: the Forge
       request folder `~/Desktop/handoff/levels-5-9-cover-art-request-2026-11-27/` and its results
 - [ ] Task: Covers for each book
