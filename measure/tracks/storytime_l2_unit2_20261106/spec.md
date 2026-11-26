@@ -12,7 +12,7 @@ The track has six phases:
 2. The picture list of the unit for Forge, through the PM session.
 3. The Thai parts for Daniel's check.
 4. The unit scope change of the makers, and the move of the week files into `content/storytime/l2/`.
-5. The print build with the existing makers, the PM audit, and Daniel's proof check.
+5. The print build with the existing makers, the PM audit, and the audit gate (PM decision 2026-11-27).
 6. The hand-offs: the songs, the book audio, the app packages, the QR check, and the facts-changed list.
 
 Unit 1 stays first. Its open dates are the Phase 8 close of `storytime_print_r1_20261025`, Daniel's check sitting of 2026-11-16, the release proof of 2026-11-20, Daniel's approval of 2026-11-24, and the print order of 2026-11-25. This track uses only the session slots that unit 1 does not use. It changes no file under `content/storytime/l2/` or `dashboard/` before the unit 1 print order (exception: D-U2-K7).
@@ -43,7 +43,7 @@ Earlier owner decisions that this track keeps (program `decisions.md` and the un
 | 2 Picture list for Forge | 2026-11-14 to 2026-11-23 | Daniel's look at the delivered pictures (default date 2026-11-23) |
 | 3 Thai parts for Daniel's check | 2026-11-19 to 2026-11-28 | Daniel approves the Thai (default date 2026-11-28) |
 | 4 Unit scope and the move | 2026-11-26 to 2026-11-30 | The week files are in `content/storytime/l2/`, and the unit 1 outputs stay the same |
-| 5 Print build | 2026-12-01 to 2026-12-08 | Daniel approves the unit 2 print proof (default date 2026-12-08): the unit is print-ready |
+| 5 Print build | 2026-12-01 to 2026-12-08 | The audit role passes the unit 2 print proof (default date 2026-12-08; PM decision 2026-11-27): the unit is print-ready |
 | 6 Hand-offs | 2026-12-01 to 2026-12-09 | The app packages, the QR check, and the facts-changed list |
 
 All dates are internal. The print order date of unit 2 is Daniel's decision and is outside this track.
@@ -182,11 +182,11 @@ The decodable examples are a start list for the writer. The `decodable` check de
    - the Thai teacher book (`make-teacher-book-print.ts --weeks 9,...,16 --lang th --loops`);
    - the 14 color A3 readers (`make-readers-pdf.ts --a3-color`) and the card kit (`make-card-kit-pdf.ts`, FR-7.3);
    - the teacher book cover (`make-storytime-teacher-cover.ts --level 2 --unit 2`) and the step map.
-2. The student book cover (`make-storytime-book-cover.ts --level 2 --unit 2 --print`) needs Daniel's go first: the covers of the other 13 books wait for Daniel until after release 1 (Phase 3 of the archived track `storytime_covers_20261027`). After his go, the row of Level 2 Unit 2 in `content/storytime/covers/books.json` gets its picture recipe and panel.
+2. The student book cover (`make-storytime-book-cover.ts --level 2 --unit 2 --print`) needs the PM's go first (given 2026-11-27): the covers of the other 13 books wait for the PM until after release 1 (Phase 3 of the archived track `storytime_covers_20261027`). After his go, the row of Level 2 Unit 2 in `content/storytime/covers/books.json` gets its picture recipe and panel.
 3. The card kit (`make-card-kit-pdf.ts --level 2 --weeks 9,...,16`) builds after the Phase 2 delivery check and the Phase 4 copy of the card pictures. Its `card-picture-match.txt` must have 0 lines whose source is `none`, so no card prints an empty box. A `none` line stops the card kit task until it has a named reason that the PM session records with Daniel's words.
 4. Each print file passes `PRINT_GATE`, is newer than the last commit of its sources, has contact sheets of every page, and shows its fonts in `pdffonts` (lessons-learned, 2026-10-27). `check-qr.ts` decodes the QR codes of the student book.
 5. The PM runs the print-curriculum audit (checklist A1 to J1) before Daniel. The gate passes with 0 blockers and 0 majors. This track never audits its own proof.
-6. Daniel's words and the date go into `approval.print` of `w09.json` to `w16.json`.
+6. The PM decision words and the audit result file go into `approval.print` of `w09.json` to `w16.json`.
 
 ### FR-8: The hand-offs
 
@@ -196,7 +196,7 @@ All hand-offs go to the PM session, and each needs a receipt (peer-report).
 2. Hand-off 2: the song request after the English approval: 7 lyric sheets and style briefs for Lyria 3 Pro, 3 candidates a song (about 1.68 USD; paid, so Daniel's go). Daniel picks one candidate a song. Workbooks sets `song.lines` and `song.times` from a transcript of the chosen audio (local faster-whisper, no lyric prompt; lessons-learned, 2026-10-22).
 3. Hand-off 3: the picture list and the Forge brief.
 4. Hand-off 4: the Thai parts for Daniel.
-5. Hand-off 5: the proof files for the PM audit and Daniel's check.
+5. Hand-off 5: the proof files for the PM audit.
 6. Hand-off 6: the app packages of weeks 9 to 16 for Monorepo, after the move: the book audio (`book-audio.ts`; mmx speech; the PM confirms the cost class before the run), the song audio, and the app pictures (`set-book-pictures.ts`), with a SHA-256 list.
 7. Hand-off 7: the report and the facts-changed list.
 8. The printed QR addresses `/th/st/2/9` to `/th/st/2/16` must answer on the live host before any print order of unit 2. A person scans one printed page.
@@ -259,7 +259,7 @@ All hand-offs go to the PM session, and each needs a receipt (peer-report).
 2. Benchmark 2 in the week 8 shape. Default: yes (D5).
 3. Daniel's sittings for unit 2 (D9). Default: the dates of D9.
 4. Daniel's go for the paid renders and songs (D10). Default: the PM asks after the English approval.
-5. The unit 2 cover: Daniel's go is needed before the build (FR-7.2). Default: the PM asks after release 1 (2026-12-01).
+5. The unit 2 cover: Daniel's go is needed before the build (FR-7.2). The PM gave the go on 2026-11-27.
 6. A unit 2 card word that has a unit 1 picture of the same word uses that picture again, with no new render. Default: yes (FR-4.3, D13).
 
 ## Amendment 2026-11-16: hyphen word keys and the lint gate (Phase 1 acceptance findings PA-P1-1 and PA-P1-2)

@@ -1,6 +1,6 @@
 - [x] Storytime L2 unit 1 week 1 (w01): live since 2026-11-26 (PM); read-only check 2026-11-27: the host answers and the week pages sit behind sign-in, so w01 content is not seen without a sign-in
 - [x] Storytime L2 unit 1 release-1 print files: student book, teacher book, readers, covers, card kit (PDF/X-1a) ready for the print order
-- [ ] Storytime L2 unit 2 (weeks 9 to 16): week texts, picture list, print-ready 2026-12-08 (Thai approved 11-25; proof v1 built; PM gave the cover go, clip go and proof decisions 2026-11-27; the audit role checks proof v1; the transcription check replaces the listen check)
+- [ ] Storytime L2 unit 2 (weeks 9 to 16): week texts, picture list, print-ready 2026-12-08 (Thai approved 11-25; proof v1 built; waits: PM decided 2026-11-27: proof by the audit role, cover go, listen by the transcription check, clips go; open: the audit result, Phases 5 and 6 builds, final acceptance)
 - [ ] Storytime song videos w02 to w07: Forge cast re-render with slide motion for w04 and w07 (waits: Forge cast art)
 - [ ] Primary levels 5-9 workbook lessons (Quest 5, 6.1, 6.2, Adventure 7.1-9.3) and 50-article online banks per book (PM approved levels 5-9 on 2026-11-27, go)
 - [ ] Primary injector: lesson packages verified in the live Primary database (task C10) (Daniel Task TDA4TFRqb2g2b0ZNeEpQZg is open; do other items meanwhile)
