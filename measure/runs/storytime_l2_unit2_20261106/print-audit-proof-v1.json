@@ -1,0 +1,322 @@
+{
+ "track_id": "storytime_l2_unit2_20261106",
+ "task": "5.5",
+ "proof": "~/Desktop/handoff/storytime-l2u2-proof-v1-2026-11-26/",
+ "manifest_check": "88 of 88 OK",
+ "audit_date": "2026-11-27",
+ "auditor": "independent Claude session (claude-opus-5-5), report-only",
+ "head_at_start": "634379f3",
+ "checklist": "print-curriculum-audit v1.1 A1-J1",
+ "crops": "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/",
+ "verdict": "FAIL",
+ "counts": {
+  "blocker": 1,
+  "major": 6,
+  "minor": 10
+ },
+ "items": {
+  "total": 53,
+  "pass": 35,
+  "fail": 15,
+  "na": 3
+ },
+ "item_results": {
+  "pass": [
+   "A1",
+   "A2",
+   "A3",
+   "A5",
+   "A6",
+   "B2",
+   "B4",
+   "B6",
+   "C3",
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "D2",
+   "D3",
+   "D4",
+   "D6",
+   "D7",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E7",
+   "F2",
+   "F4",
+   "F5",
+   "G2",
+   "G4",
+   "G5",
+   "G6",
+   "H2",
+   "H3",
+   "H4",
+   "H5"
+  ],
+  "fail": {
+   "A4": "m-1",
+   "B1": "m-2",
+   "B3": "m-3",
+   "C1": "M-1",
+   "C2": "M-1",
+   "D1": "M-4,M-5,m-5",
+   "D5": "M-2,M-3,m-4",
+   "E1": "B-1,M-6",
+   "F1": "m-6",
+   "F3": "B-1",
+   "F6": "m-6",
+   "G1": "m-7",
+   "G3": "m-8",
+   "H1": "m-9",
+   "I1": "m-10"
+  },
+  "na": [
+   "B5",
+   "I2",
+   "J1"
+  ]
+ },
+ "findings": [
+  {
+   "id": "B-1",
+   "items": [
+    "E1",
+    "F3"
+   ],
+   "severity": "blocker",
+   "where": "student p133 rows 4-5 (Review 2, B1); teacher p229 key",
+   "fault": "The page says 'Circle the pictures that start with the sound' for /a/ and /e/; cat, ten, pen, hat do not start with the sound. Data picture-sort has position 'middle' (not a stage-2 position); the teacher key sorts by the middle sound.",
+   "proof": [
+    "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/w16-p133-review2-pictures.png"
+   ],
+   "fix": "In w16.json day-2 picture-sort use first-sound pictures (/a/: apple, ant; /e/: egg, elephant); rebuild student and teacher books; Daniel checks the changed Thai key line."
+  },
+  {
+   "id": "M-1",
+   "items": [
+    "C1",
+    "C2"
+   ],
+   "severity": "major",
+   "where": "student p4 (d), p58 (h), p94 (f): model, trace and dot cells",
+   "fault": "The ascender runs into the top cell frame; the f hook top is cut; the h and f start dots sit on the frame.",
+   "proof": [
+    "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/w09-w12-w14-ascender-clip-zoom.png",
+    "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/w09-p4-model-guide.png",
+    "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/w12-p58-model-guide.png",
+    "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/w14-p94-model-guide.png"
+   ],
+   "fix": "Scale the glyph or lower the baseline so the ascender and the start dot fit inside the cell with 1.5 mm or more; new 300 dpi crops of all 7 letters."
+  },
+  {
+   "id": "M-2",
+   "items": [
+    "D5"
+   ],
+   "severity": "major",
+   "where": "reader 'The Hen and the Hat' p9 (student p72 bottom, fold test, A3 p9)",
+   "fault": "'Dad said, \"Get off!\"' shows Dad wearing the hat and waving, the hen beside him; the story needs the hen in the hat.",
+   "proof": [
+    "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/reader-hen-p9-get-off-p72b.png"
+   ],
+   "fix": "New picture: the hen sits in the hat on the mat, Dad points at it. Paid render needs Daniel's go."
+  },
+  {
+   "id": "M-3",
+   "items": [
+    "D5"
+   ],
+   "severity": "major",
+   "where": "reader 'The Den' p8 (student p55 bottom, fold test, A3 p8)",
+   "fault": "'Pip sat on top.' shows Pip on the floor mat with no den (A3: on a flat blanket).",
+   "proof": [
+    "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/reader-den-p8-pip-sat-on-top-p55b.png"
+   ],
+   "fix": "New picture: Pip on top of the standing den. Paid render needs Daniel's go."
+  },
+  {
+   "id": "M-4",
+   "items": [
+    "D1"
+   ],
+   "severity": "major",
+   "where": "student p96 r2, p130 r4, p134 r4-5 (foot); p78 r2 (dot); p78 r3, p76 line 1 (mop); p24 r3, p42 r3 (ten)",
+   "fault": "foot = a sitting child; dot = a target disc; mop line art = stick with balls; ten = 10 open circles without numeral (p133 uses another ten picture).",
+   "proof": [
+    "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/w09-w15-check-pictures-montage.png",
+    "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/w14-p96-check-row2-foot.png",
+    "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/w13-p78-check-dot-mop.png",
+    "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/w16-p134-review3-pictures.png"
+   ],
+   "fix": "Line art of a foot, a clear dot (or another clear -ot word), a real mop; numeral-10 ten picture on p24 and p42."
+  },
+  {
+   "id": "M-5",
+   "items": [
+    "D1"
+   ],
+   "severity": "major",
+   "where": "card kit A6 (picture cards with source 'page' in card-picture-match.txt)",
+   "fault": "14 cards use a reduced reader scene where the word is small or absent (man, pan, hand, hen, top, tag, peg, leg, plane, chair, box, bike, truck, ...); also foot, elbow, dot.",
+   "proof": [
+    "contact-sheets/Storytime-Advantage-L2-U2-Card-Kit-A6-v1_PDFX-1a-sheet-01.jpg",
+    "contact-sheets/Storytime-Advantage-L2-U2-Card-Kit-A6-v1_PDFX-1a-sheet-02.jpg",
+    "card-kit/card-picture-match.txt"
+   ],
+   "fix": "One object picture per card; new renders need Daniel's go."
+  },
+  {
+   "id": "M-6",
+   "items": [
+    "E1"
+   ],
+   "severity": "major",
+   "where": "home cards week 11 (p43-44) and week 15 (p115-116)",
+   "fault": "Week 11 lists 'ten' for /e/ (ten is the week-11 /t/ check answer); week 15 lists 'dog' for /g/ (dog is the week-9 /d/ word). A-48 E44 rated the same class blocker; rated major here because stage 2 also teaches last sounds.",
+   "proof": [
+    "week-data/w11.json home.words",
+    "week-data/w15.json home.words"
+   ],
+   "fix": "Week 11: egg, elephant, elbow. Week 15: goat, girl, garden. Daniel checks any changed Thai home line."
+  },
+  {
+   "id": "m-1",
+   "items": [
+    "A4"
+   ],
+   "severity": "minor",
+   "where": "teacher book",
+   "fault": "234 pages, not a multiple of 4.",
+   "proof": [
+    "pdfinfo"
+   ],
+   "fix": "Add 2 blank end pages or record the wire-o exception."
+  },
+  {
+   "id": "m-2",
+   "items": [
+    "B1"
+   ],
+   "severity": "minor",
+   "where": "fold test, README",
+   "fault": "No print line (100 %, both sides, flip on long edge).",
+   "proof": [
+    "fold-test page 1 text",
+    "README.md"
+   ],
+   "fix": "Add the print line."
+  },
+  {
+   "id": "m-3",
+   "items": [
+    "B3"
+   ],
+   "severity": "minor",
+   "where": "reader leaves, e.g. p9",
+   "fault": "Scissors icon and 'cut out of the book' suggest a cut; the leaves tear at the perforation (unit 1 open minor).",
+   "proof": [
+    "contact-sheets/Storytime-Advantage-L2-U2-Student-Book-v1_PDFX-1a-sheet-01.jpg"
+   ],
+   "fix": "Daniel decides (unit 1 default keep)."
+  },
+  {
+   "id": "m-4",
+   "items": [
+    "D5"
+   ],
+   "severity": "minor",
+   "where": "p47 top, p30 top",
+   "fault": "'Where is Sam? Under the table.' shows two children; 'Put on your skirt.' shows a dungaree dress.",
+   "proof": [
+    "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/reader-where-p3-sam-p47t.png",
+    "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/reader-dressup-p4-skirt-p30t.png"
+   ],
+   "fix": "Daniel decides; redraw only with the M-2/M-3 renders."
+  },
+  {
+   "id": "m-5",
+   "items": [
+    "D1"
+   ],
+   "severity": "minor",
+   "where": "p58, p112 Read it line 2",
+   "fault": "Reduced scene thumbnails: hen very small, tag not visible.",
+   "proof": [
+    "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/w12-p58-read-it-line2-picture.png",
+    "~/Desktop/handoff/storytime-l2u2-proof-v1-audit-2026-11-27/crops/w15-p112-read-it-line2-picture.png"
+   ],
+   "fix": "Crop the thumbnail to the object."
+  },
+  {
+   "id": "m-6",
+   "items": [
+    "F1",
+    "F6"
+   ],
+   "severity": "minor",
+   "where": "p5, 23, 41, 59, 77, 95, 113",
+   "fault": "Step map maps D5 (Share) to the write-it part; the page prints only D4.",
+   "proof": [
+    "step-map-u2.json"
+   ],
+   "fix": "Print 'D4·D5' or drop D5 from the map."
+  },
+  {
+   "id": "m-7",
+   "items": [
+    "G1"
+   ],
+   "severity": "minor",
+   "where": "p132-p136",
+   "fault": "Review pages done alone at the paper center with English-only instructions and no script line for the center.",
+   "proof": [
+    "student p132-p136"
+   ],
+   "fix": "Add a one-line Thai instruction or a script line; Daniel checks the Thai."
+  },
+  {
+   "id": "m-8",
+   "items": [
+    "G3"
+   ],
+   "severity": "minor",
+   "where": "p6, 24, 42, 60, 78, 96, 114",
+   "fault": "Row 7 dictates a word that row 4 prints (dad, man, ten, hat, pot, fan, dog); A-48 E39 precedent minor.",
+   "proof": [
+    "student p6 rows 4 and 7"
+   ],
+   "fix": "Dictate a word not printed on the page."
+  },
+  {
+   "id": "m-9",
+   "items": [
+    "H1"
+   ],
+   "severity": "minor",
+   "where": "student book",
+   "fault": "No student-book diff against Daniel's approved English r2 in the hand-off; 27 of 190 week strings not verbatim in the r2 PDF text.",
+   "proof": [
+    "r2 PDF SHA-256 0c97aec152262ec2f8d1cb26cd74f666c8fe9daec49f302c6f0bd9f1d0a20d25"
+   ],
+   "fix": "Attach a diff with a reason for each difference."
+  },
+  {
+   "id": "m-10",
+   "items": [
+    "I1"
+   ],
+   "severity": "minor",
+   "where": "14 A3 readers, teacher cover",
+   "fault": "qr-report.txt covers only the 28 student-book codes; A3 reader and teacher-cover LINE codes not decoded.",
+   "proof": [
+    "qr-report.txt"
+   ],
+   "fix": "Decode these codes and add them to the report."
+  }
+ ]
+}
