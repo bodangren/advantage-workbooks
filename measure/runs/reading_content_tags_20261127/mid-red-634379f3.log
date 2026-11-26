@@ -54,39 +54,17 @@ Repo: /home/daniebo/Desktop/Workbooks. Track: reading_content_tags_20261127. Pha
 - The snapshot is a Green artifact. Do not change the test to make it pass. Commit the snapshot at the named path with the named shape.
 - Green Task 1.4 must make the schema reject an adult id (`AR` or `AL`) that the snapshot does not list. Young `R` and `L` ids keep their old behavior: the old key files and the package schema accept them. If the schema rejects `R10.2` or `L19.2`, existing packages and tests break (FR-1.3, FR-1.4).
 - The export path and the check context must include the snapshot ids. `loadObjectiveIds` and `scripts/export-tags.ts` read only `docs/content-plans/data/*-objective-key.json` today.
-- Guard note mismatch: measure-guard named track `primary_v2_look_20261020` as active with no task in progress. This phase ran under the explicit orchestrator assignment. The orchestrator should confirm the active track before the next role starts.
+- Guard note: measure-guard named track `primary_v2_look_20261020` as active with no task in progress. The orchestrator confirmed that the active track is `reading_content_tags_20261127`; this phase proceeds under it.
 
 MEASURE_AGENT_RESULT
 role: measure-mid-red
+status: complete
 track: reading_content_tags_20261127
-phase: "Phase 1: Key adoption"
-tasks: 1.1, 1.2
-red_kind: failing_first
-baseline_sha: 634379f3e10d5bcfd608cb99f99c75760f7590cb
-phase_base_sha: 634379f3e10d5bcfd608cb99f99c75760f7590cb
-role_base_sha: 634379f3e10d5bcfd608cb99f99c75760f7590cb
-head_before_work: 634379f3e10d5bcfd608cb99f99c75760f7590cb
-head_after_plan_commit: 0c941eeeae0898a469254292afcc8f505e423f26
-commits:
-  - 889d75975c29a80428ba82bc2216764d5ea1c9e6 test(reading-key): add the AR and AL adoption test (Red)
-  - 0c941eeeae0898a469254292afcc8f505e423f26 measure(plan): record the Phase 1 key facts and the Red evidence
-tests:
-  file: dashboard/__tests__/reading-key-adoption.test.ts
-  count: 5
-  red_command: "set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/reading-key-adoption.test.ts"
-  red_command_result: "exit 1; 5 failed"
-  lint_command: "set -o pipefail; cd dashboard && npx eslint __tests__/reading-key-adoption.test.ts"
-  lint_result: "exit 0"
-files:
-  - dashboard/__tests__/reading-key-adoption.test.ts (new)
-  - measure/tracks/reading_content_tags_20261127/plan.md (evidence, task markers)
-  - measure/runs/reading_content_tags_20261127/mid-red-634379f3.log (this file)
-remaining_failures:
-  - "4 tests: missing committed snapshot docs/content-plans/data/reading-objectives-l1-6.snapshot.json (Green Task 1.3)"
-  - "1 test: the package schema accepts AR30.99, an adult id absent from the key (Green Task 1.4)"
-handoff:
-  - "Question for the orchestrator: measure-guard names primary_v2_look_20261020 as the active track and says no task is in progress. This phase ran under the explicit assignment for reading_content_tags_20261127. Confirm the active track before the next role starts, or the guard may route the next role to the wrong track."
-  - "Green owns Task 1.3 (commit the snapshot at the named path and shape) and Task 1.4 (schema, tag export, export script, and check context read the adult ids from the snapshot; young ids unchanged)."
-  - "The mastery-advantage worktree had 11 pre-existing dirty or untracked lines. This role wrote nothing there."
-status: done
-RESULT: PASS
+phase: Phase 1: Key adoption
+commits: 889d7597, 0c941eee, 9881c21f
+tests_run: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/reading-key-adoption.test.ts (exit 1, 5 failed); npx eslint __tests__/reading-key-adoption.test.ts (exit 0)
+files_changed: dashboard/__tests__/reading-key-adoption.test.ts (new); measure/tracks/reading_content_tags_20261127/plan.md; measure/runs/reading_content_tags_20261127/mid-red-634379f3.log
+plan_updates: Task 1.1 and Task 1.2 marked [x] with the key facts and the Red evidence; Task 1.3 marked [~] for Green
+known_failures: 4 tests: missing committed snapshot docs/content-plans/data/reading-objectives-l1-6.snapshot.json (Green Task 1.3); 1 test: the package schema accepts AR30.99, an adult id absent from the key (Green Task 1.4)
+handoff: Active track is reading_content_tags_20261127 (orchestrator answer). Green owns Task 1.3 (commit the snapshot at the named path and shape) and Task 1.4 (schema, tag export, export script, and check context read the adult ids from the snapshot; young R and L ids unchanged). This role wrote nothing in mastery-advantage.
+END_MEASURE_AGENT_RESULT

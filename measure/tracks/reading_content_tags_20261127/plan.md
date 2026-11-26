@@ -18,7 +18,7 @@ Every gate command runs inside ONE wrapper: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFL
 
 - [x] Task 1.1: Read the key file and its README.md and RELEASE.md (read only). Record the sha256 and the row counts per prefix in the track notes. (read only; evidence below)
 - [x] Task 1.2: Red. Write `dashboard/__tests__/reading-key-adoption.test.ts`: the snapshot sha256 matches; an `AR` id and an `AL` id pass the schema, `tagExportEntry`, and the checks; an unknown id fails; a young `R` id is unchanged. (commit 889d7597)
-- [ ] Task 1.3: Green. Commit the snapshot (for example `docs/content-plans/data/reading-objectives-l1-6.snapshot.json`) with the recorded sha256, in the form of `workbooks-a1-a2-keys.snapshot.json` of the Mastery repository.
+- [~] Task 1.3: Green. Commit the snapshot (for example `docs/content-plans/data/reading-objectives-l1-6.snapshot.json`) with the recorded sha256, in the form of `workbooks-a1-a2-keys.snapshot.json` of the Mastery repository.
 - [ ] Task 1.4: Green. Make `schema.ts`, `tag-export.ts`, `export-tags.ts`, and `checks.ts` read the adult ids from the snapshot (key ids are data, not a new pattern in code).
 - [ ] Task 1.5: Prove no change: regenerate `content/primary/tags.json` to a temp path and compare it with the committed file. The two are byte-identical for existing books.
 - [ ] Task 1.6: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS. Commit the phase.
