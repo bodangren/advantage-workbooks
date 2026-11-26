@@ -1,4 +1,4 @@
-import snapshot from '../../../docs/content-plans/data/reading-objectives-l1-6.snapshot.json';
+import snapshot from './reading-objectives-l1-6.snapshot.json';
 import type { KeyObjective } from './tag-export';
 
 /**
@@ -20,13 +20,13 @@ export interface ReadingKeyRow {
     titleTh: string | null;
 }
 
-/** The snapshot file name in `docs/content-plans/data`. */
+/** The snapshot file name in `docs/content-plans/data` and `dashboard/lib/lesson-package`. */
 export const READING_KEY_SNAPSHOT_FILE = 'reading-objectives-l1-6.snapshot.json';
 
 /** Every row of the snapshot, in the published order. */
 export const READING_KEY_ROWS: readonly ReadingKeyRow[] = snapshot.rows;
 
-/** The leading letters of an objective id, for example `AR` for `AR22.1`. */
+/** The leading letters of a published objective id, for example `AR` for `AR22.1`. */
 function idPrefix(id: string): string {
     return /^[A-Za-z]+/.exec(id)?.[0] ?? '';
 }
@@ -37,12 +37,13 @@ const ADULT_PREFIXES: ReadonlySet<string> = new Set(READING_KEY_ROWS.filter((r) 
 const SNAPSHOT_IDS: ReadonlySet<string> = new Set(READING_KEY_ROWS.map((r) => r.id));
 
 /**
- * Whether the snapshot governs an id.
+ * Whether an id starts with a prefix that the snapshot uses for adult rows.
  * @param id An objective id.
- * @returns `true` when the id has a prefix that the snapshot uses for adult rows.
+ * @returns `true` for the `AR` and `AL` namespaces, including malformed ids.
  */
 export function isAdultObjectiveId(id: string): boolean {
-    return ADULT_PREFIXES.has(idPrefix(id));
+    for (const prefix of ADULT_PREFIXES) if (id.startsWith(prefix)) return true;
+    return false;
 }
 
 /**
