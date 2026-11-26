@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: reading_content_tags_20261127
+phase: Phase 1: Key adoption
+commits: none
+tests_run: Clean archive Vitest: 20 passed, 1 skipped; npx tsc --noEmit exit 0; focused id probe showed ARjunk and ALjunk pass the schema predicate
+files_changed: measure/runs/reading_content_tags_20261127/review-a-p1-aaba45ed.json and .log only
+plan_updates: none
+known_failures: F1 Next bundler boundary for the snapshot import; F2 malformed AR/AL-like ids pass isAllowedObjectiveId
+handoff: Route F1 and F2 to Green for bounded remediation. Audit used immutable revision aaba45ed; HEAD at start was ef1143736cae1704e676a6ad265c62416fa7dc57, and no P1 commits exist after aaba45ed. The files are written but not committed by this audit-only role.
+END_MEASURE_AGENT_RESULT

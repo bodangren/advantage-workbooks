@@ -1,0 +1,33 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: reading_content_tags_20261127
+phase: Phase 1: Key adoption
+commits: cfa7b7b34fe81a314eb8bd0649377b97c01b7214 (implementation); 4e29cb02a110b8298223a3bfae36b83e7a02d497 (plan evidence)
+tests_run: Existing Red rerun exited 0 with 2 files and 13 tests passed. The new contract test exited 1 with 3 failed and 14 passed. GREEN_TEST_COMMAND exited 0 with 3 files and 30 tests passed. PROJECT_TESTS exited 0 with 5 files and 42 tests passed. PROJECT_LINT exited 0. PROJECT_CHECKS exited 0. next build exited 0 with 14 existing dynamic-filesystem warnings. Tag export produced 800 packages, 250 injected, and 300 objectives. The export equals content/primary/tags.json after generatedAt removal. repo-graph update exited 0. measure/doctor.sh is absent, so the documented project gates are the live gate.
+files_changed: dashboard/lib/lesson-package/reading-key.ts; dashboard/lib/lesson-package/reading-objectives-l1-6.snapshot.json; dashboard/__tests__/reading-key-id-class.test.ts; graph.db; measure/tracks/reading_content_tags_20261127/plan.md; measure/runs/reading_content_tags_20261127/review-a-p1-aaba45ed.json; measure/runs/reading_content_tags_20261127/review-a-p1-aaba45ed.log; measure/runs/reading_content_tags_20261127/jr-green-p1-r3.log
+plan_updates: Task 1.6 is [x] with implementation SHA cfa7b7b34fe81a314eb8bd0649377b97c01b7214. Phase 1 evidence records F1, F2, the gates, the build, the export comparison, and the graph update. No task is [b].
+known_failures: None in the scoped gates. The Next build warnings concern existing dynamic filesystem reads outside this change.
+handoff: Immutable phase_base_sha=634379f3e10d5bcfd608cb99f99c75760f7590cb; role_base_sha=0950c01269310fd05f12803c8c15c28315f12f8e; audited_head_sha=aaba45edc08771792a305c76f1c9c2237f66de52. Red commit 889d7597 is inside phase_base_sha..HEAD. The committed Red test is unchanged. Task 1.6 is the only task flipped to [x] in this round. No task is deferred. New files are dashboard/lib/lesson-package/reading-objectives-l1-6.snapshot.json and dashboard/__tests__/reading-key-id-class.test.ts. The plan head is 4e29cb02a110b8298223a3bfae36b83e7a02d497. The review/log evidence commit is the final Green HEAD reported in the reply.
+  F2 input-class evidence, written before production code:
+  | Input class | isAdultObjectiveId | isAllowedObjectiveId | LessonPackageSchema |
+  | --- | --- | --- | --- |
+  | R22.2 (young R) | false | true | true |
+  | L19.1 (young L) | false | true | true |
+  | AR22.1 (in snapshot) | true | true | true |
+  | AL22.1 (in snapshot) | true | true | true |
+  | AR | true | false | false |
+  | AL | true | false | false |
+  | ARjunk | true | false | false |
+  | ALjunk | true | false | false |
+  | AR30 (digits only) | true | false | false |
+  | AL1 (digits only) | true | false | false |
+  | AR30.99 (not in snapshot) | true | false | false |
+  | AL30.99 (not in snapshot) | true | false | false |
+  | empty string | false | true | false |
+  | ar30.1 (lowercase) | false | true | true |
+  | leading space before AR30.1 | false | true | true |
+  | trailing space after AR30.1 | true | false | false |
+  The empty string keeps the non-adult predicate result; the schema rejects it with min(1). Lowercase and leading-space ids keep the old non-adult rule. A trailing-space id starts with AR and must match the snapshot exactly.
+dispositions: F1=FIX; F2=FIX
+END_MEASURE_AGENT_RESULT

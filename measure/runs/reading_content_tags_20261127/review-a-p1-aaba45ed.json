@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_content_tags_20261127",
+  "phase": "Phase 1: Key adoption",
+  "baseline_sha": "634379f3e10d5bcfd608cb99f99c75760f7590cb",
+  "phase_base_sha": "634379f3e10d5bcfd608cb99f99c75760f7590cb",
+  "role_base_sha": "ef1143736cae1704e676a6ad265c62416fa7dc57",
+  "audited_head_sha": "aaba45edc08771792a305c76f1c9c2237f66de52",
+  "status": "fail",
+  "summary": "The immutable P1 diff adopts the key, but the JSON import crosses the Next app boundary and malformed AR/AL-like ids bypass the schema gate.",
+  "blocking_findings": [
+    "F1 [Blocker] dashboard/lib/lesson-package/reading-key.ts: The static snapshot import resolves outside dashboard, but Next has no externalDir or turbopack.root setting; the Next 16 bundler cannot safely include this file. Rationale: the clean-export TypeScript check passes, but it does not check the app bundler boundary.",
+    "F2 [Blocker] dashboard/lib/lesson-package/reading-key.ts: isAdultObjectiveId derives the prefix from the full leading letter run, so ARjunk and ALjunk are treated as non-adult and isAllowedObjectiveId accepts them. Rationale: malformed unknown ids in the AR/AL namespaces pass the package schema instead of staying constrained to snapshot ids."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "At audit start, git rev-parse HEAD returned ef1143736cae1704e676a6ad265c62416fa7dc57. The immutable audited_head_sha is aaba45edc08771792a305c76f1c9c2237f66de52; later HEAD was d71d0abfb1dbec2f8e52d726ab3278f7ec21d35b.",
+    "git log aaba45edc08771792a305c76f1c9c2237f66de52..HEAD -- <P1 paths> returned no commits, so the audited P1 paths have no changes after the immutable revision.",
+    "The snapshot blob at aaba45ed has sha256 719f0334362f685735a91548a7f184024867065968705f0ac088dda5ae1a3d4c; its recorded source sha matches the published file sha 93293897f67b600b16280dd6c31ad214926ab59798ab19b60bddfb9b8711a67e, the 258 rows match, and rowsSha256 validates.",
+    "The plan's tags refresh claim is accurate: commit 3724b2c4 changes only generatedAt, bank-7/64 supporting R32.8, and bank-8/51 title. No existing test file was modified.",
+    "A clean archive of aaba45ed ran the three relevant Vitest files: 20 passed, 1 skipped because the published external key is absent from the archive. A direct read-only comparison verified the published rows independently.",
+    "A clean-archive npx tsc --noEmit exited 0. The exact snapshot import still crosses the Next app boundary; dashboard/next.config.ts has no externalDir or turbopack.root setting.",
+    "The linked Next 16 package config sets experimental.externalDir to false by default; the app config does not override it.",
+    "A focused probe against the clean archive returned ARjunk adult=false allowed=true and ALjunk adult=false allowed=true."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git log aaba45edc08771792a305c76f1c9c2237f66de52..HEAD -- <P1 paths>; git diff 634379f3e10d5bcfd608cb99f99c75760f7590cb aaba45edc08771792a305c76f1c9c2237f66de52 -- <P1 paths>'",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 -I -c <read-only published-key comparison using git show aaba45ed:<snapshot>>'",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git archive aaba45ed dashboard docs content/primary/tags.json | tar -x -C /tmp/rct-review-a && ln -s <repo dashboard/node_modules> /tmp/rct-review-a/dashboard/node_modules && cd /tmp/rct-review-a/dashboard && CI=true npx vitest run __tests__/lesson-package-tag-export.test.ts __tests__/reading-key-adoption.test.ts __tests__/reading-key-integrity.test.ts && npx tsc --noEmit' (20 passed, 1 skipped; tsc exited 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /tmp/rct-review-a/dashboard && npx tsx -e <probe isAdultObjectiveId and isAllowedObjectiveId>' (ARjunk/ALjunk allowed)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'repo-graph scan /tmp/rct-review-a /tmp/rct-review-a-graph.db; rg -n <changed symbol names> /tmp/rct-review-a/dashboard' (graph had no caller matches; source search found actual callers)"
+  ],
+  "changed_files": [
+    "content/primary/tags.json",
+    "dashboard/__tests__/reading-key-adoption.test.ts",
+    "dashboard/__tests__/reading-key-integrity.test.ts",
+    "dashboard/lib/lesson-package/files.ts",
+    "dashboard/lib/lesson-package/reading-key.ts",
+    "dashboard/lib/lesson-package/schema.ts",
+    "dashboard/lib/lesson-package/tag-export.ts",
+    "dashboard/scripts/export-tags.ts",
+    "docs/content-plans/data/reading-objectives-l1-6.snapshot.json",
+    "measure/runs/reading_content_tags_20261127/jr-green-p1-72666329.log",
+    "measure/runs/reading_content_tags_20261127/mid-red-634379f3.log",
+    "measure/runs/reading_content_tags_20261127/p1-green-cmd.txt",
+    "measure/runs/reading_content_tags_20261127/p1-lesson-package-tests.txt",
+    "measure/runs/reading_content_tags_20261127/p1-lint.txt",
+    "measure/runs/reading_content_tags_20261127/p1-project-tests.txt",
+    "measure/runs/reading_content_tags_20261127/p1-tags-refresh-tests.txt",
+    "measure/runs/reading_content_tags_20261127/p1-task-1.5-refresh.txt",
+    "measure/runs/reading_content_tags_20261127/p1-task-1.5-tags-compare.txt",
+    "measure/runs/reading_content_tags_20261127/p1-tsc.txt",
+    "measure/tracks/reading_content_tags_20261127/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6-luna#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "The P1 logic works for canonical ids, but the clean-archive probe accepts malformed ARjunk and ALjunk."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "The clean-archive Vitest run passed 20 tests, while the external published-key comparison was skipped in that archive."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The exact P1 diff changes only the planned key adoption, snapshot, tags refresh, tests, and phase evidence."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The immutable revision, clean-archive tests, source-key comparison, and tag-refresh diff are recorded with command results."
+    }
+  ]
+}
