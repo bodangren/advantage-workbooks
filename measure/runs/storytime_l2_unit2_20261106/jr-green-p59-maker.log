@@ -49,3 +49,33 @@ plan_updates: Task 5.9 stays [~]; one evidence line records the block and the re
 known_failures: with the patch: storytime-print-step-system S-d, S-h, S-f; storytime-print-a48-part3a D-all, D-mutants (they place the glyph at the unscaled font size). Not mine: the 18 baseline failures listed above, from dirty content and Phase 6 files of other roles.
 handoff: Mid Red retry. Make the 5 older tests scale-aware as in the "Mid Red retry request" section of this log (fontScale in glyph placement and in the dot em). Then send Green with `jr-green-p59-maker-wip.patch`. Decide whether the teacher book badge follows D4·D5. The exact question to the orchestrator: "May the older tests S-d, S-h, S-f, D-all, D-mutants take fontScale into account (Mid Red retry), or should the M-1 margin be met another way, for example a new letter-box size for all letters, which changes the frozen unit 1 book?" Recommendation: the Mid Red retry.
 END_MEASURE_AGENT_RESULT
+
+# Green round 2 · Task 5.9 (after the Mid Red retry af0c5e0c)
+
+- Route: claude-agent/sonnet#high. role_base_sha: af0c5e0cb1706bcc6dcf53cea533972aaa4098c2. Phase base: 634379f3. No coder was spawned.
+- The saved patch applied with `git apply --unidiff-zero`. The changed lines hold 0 Thai characters.
+- Implementation commit: 9d77be00 (6 files: manual.ts, letter-strokes.ts, step-map.ts, step-pages.ts, student-book.ts, text-diff-classes.ts). No other path staged.
+- GREEN_TEST_COMMAND (3 files, one heavy-run): exit 0, 3 files, 85 of 85.
+- PROJECT_TESTS (one heavy-run): 18 failed, 1985 passed (80 files, 7 failed). The 18 equal the 18 of the round 1 baseline without the change (J18 loops-share; practice-clips D4 x10; readalong-clips N6 x2 and N7; unit2-phase4 F9; unit2-r7 F9; unit2-scope content-unchanged; unit2-word-keys baseline). They come from dirty week, word, and Phase 6 clip files of other roles. Output: `~/.cache/p59-green/project.clean`.
+- PROJECT_LINT: exit 0. `tsc --noEmit`: exit 0.
+- `check-weeks.ts --level 2`: exit 1, 16 packages, 6 failed checks, 29 warnings. The 6 FAIL lines are practice-clips and word-clips hash differences of word clips in `l2/media/w09` to `w14`. With the patch reverse-applied (parent), the 6 FAIL lines are the same (`diff` empty), so they are not from this task.
+- Mutant check: `letter-strokes.ts` at HEAD gives 3 failed (M-1-d, M-1-h, M-1-f); `step-map.ts` at HEAD gives 2 failed (m-6-code, m-6-step). Both files restored; `cmp` equal. Captures `~/.cache/p59-green/mutant-m1.txt`, `mutant-m6.txt`.
+- Decision: the teacher book badge keeps D4 and D5.
+- Not done on purpose: no proof, print file, week file, `books.json`, `covers.ts`, or Phase 6 file was changed or rebuilt.
+- Known failures: the 18 project test failures and the 6 check-weeks FAIL lines above; the same set exists without this change.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build, Task 5.9 (audit fix batch M-1 and m-6)
+baseline_sha: 634379f3e10d5bcfd608cb99f99c75760f7590cb
+role_base_sha: af0c5e0cb1706bcc6dcf53cea533972aaa4098c2
+final_head: the plan-evidence commit that follows 9d77be00 (see git log)
+commits: 9d77be00 (implementation); then one plan-evidence and log commit
+tests_run: GREEN_TEST_COMMAND exit 0 (85 of 85); PROJECT_TESTS 18 failed of 2003 (same 18 without the change); PROJECT_LINT exit 0; tsc exit 0; check-weeks --level 2 exit 1 (6 FAIL lines, same at parent); mutants M-1 (3 fail) and m-6 (2 fail), restored; each in one heavy-run
+files_changed: dashboard/lib/storytime/manual.ts, print/letter-strokes.ts, print/step-map.ts, print/step-pages.ts, print/student-book.ts, print/text-diff-classes.ts; measure/tracks/storytime_l2_unit2_20261106/plan.md; measure/runs/storytime_l2_unit2_20261106/jr-green-p59-maker.log
+plan_updates: Task 5.9 ticked [x] with the commit 9d77be00 and the evidence line
+known_failures: 18 project tests and 6 check-weeks lines, all caused by dirty files of other roles and equal at the parent
+handoff: Review roles: scope is the 6 files above. d, h, f print at fontScale 0.9, 0.9, 0.89; a, e, o, g and unit 1 print as before. Unit 2 student book and unit 2 step-map rows print D4·D5; unit 1 and the teacher book keep D4 and D5. No new files. The proof v2 build and new 300 dpi crops of the 7 letters follow later.
+END_MEASURE_AGENT_RESULT
