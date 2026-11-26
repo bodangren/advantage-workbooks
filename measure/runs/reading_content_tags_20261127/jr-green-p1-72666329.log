@@ -63,15 +63,24 @@ The committed `content/primary/tags.json` is NOT byte-identical to a fresh regen
 - Other dirty paths of other owners were not staged (`content/storytime/**`, `measure/runs/primary_v2_look_20261020/**`, `video/**`, `--help`, `-.png`, `dashboard/raw.json`, `dashboard/AGENTS.md`, `measure/runs/green-s5g7-manifest.txt`).
 - Guard note: measure-guard named track `primary_v2_look_20261020` as active. The brief names `reading_content_tags_20261127`; this phase ran under it, as in the Red phase.
 
+## Follow-up round (role gate and refresh decision)
+
+- Role gate: Task 1.1 lacked a `commit <sha>`. Fixed: `commit 0c941eee`. All 6 `[x]` lines of Phase 1 now hold a `commit <sha>` (checked with grep).
+- Orchestrator default (PM can reverse): refresh the derived export. `npx tsx scripts/export-tags.ts` wrote `content/primary/tags.json` (800 packages, 250 injected, 300 objectives). The diff was exactly `generatedAt`, `bank-7/64` (`R32.8` supporting), and `bank-8/51` (title). Commit `3724b2c4` chore(tags): refresh tags.json to the committed packages (track_id: reading_content_tags_20261127).
+- Task 1.5 re-proof: a fresh regeneration to a temp path equals the committed file apart from `generatedAt` (`p1-task-1.5-refresh.txt`). The task 1.5 line in the plan holds the new commit sha.
+- Tag tests after the refresh, one heavy-run: `lesson-package-tag-export`, `reading-key-adoption`, `reading-key-integrity`, `lesson-package-files`: 4 files, 25 tests passed, exit 0 (`p1-tags-refresh-tests.txt`).
+- Commits of this round: `3724b2c4` (refresh), `0b0af6a9` (plan evidence). The log commit follows and is the final HEAD.
+- Section "Task 1.5 result" above describes the state before the refresh. The refresh resolved the drift.
+
 MEASURE_AGENT_RESULT
 role: measure-jr-green
 status: complete
 track: reading_content_tags_20261127
 phase: Phase 1: Key adoption
-commits: 094928e5, 9502cca8, 14bc813c
-tests_run: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/reading-key-adoption.test.ts (exit 0, 5 passed); lesson-package-tag-export + reading-key-adoption + reading-key-integrity (exit 0, 21 passed); 36 files that import lesson-package, serial (exit 0, 606 passed); npx eslint lib/lesson-package scripts/export-tags.ts + new test (exit 0); npx tsc --noEmit (exit 0)
-files_changed: docs/content-plans/data/reading-objectives-l1-6.snapshot.json (new); dashboard/lib/lesson-package/reading-key.ts (new); dashboard/lib/lesson-package/schema.ts; dashboard/lib/lesson-package/files.ts; dashboard/lib/lesson-package/tag-export.ts; dashboard/scripts/export-tags.ts; dashboard/__tests__/reading-key-integrity.test.ts (new); measure/tracks/reading_content_tags_20261127/plan.md; measure/runs/reading_content_tags_20261127/p1-*.txt and this log
-plan_updates: Tasks 1.3, 1.4, 1.5, 1.6 marked [x] with commit shas; Phase 1 Green evidence section added (Task 1.5 notes the 2-package drift of the committed tags.json from before this phase)
-known_failures: none in the gates. Finding: committed content/primary/tags.json differs from a fresh regeneration in bank-7/64 and bank-8/51 (drift since 2026-10-08, before this phase); the pre-change code and the new code give identical output. File not changed.
-handoff: phase_base_sha 634379f3e10d5bcfd608cb99f99c75760f7590cb (Red 889d7597 inside phase_base_sha..HEAD); role_base_sha 726663292e4206dfa3b7629e4adc5195d232383c; Green HEAD before the log commit 14bc813cfdbbdbff8c042482739491c212391e95. No [b] tasks. Review scope: the snapshot, reading-key.ts, schema.ts, files.ts, tag-export.ts, export-tags.ts, reading-key-integrity.test.ts. checks.ts has no change by design (ids flow through loadObjectiveIds). Decide whether to refresh content/primary/tags.json (the 2 drift packages) as a separate step; lessons-learned (49 lines) and tech-debt (50 lines) are at their limits, so the closeout role should trim before it adds the drift note. Not run: next build (static JSON import from outside dashboard/).
+commits: 094928e5, 9502cca8, 14bc813c, 0cd25e05, 3724b2c4, 0b0af6a9
+tests_run: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/reading-key-adoption.test.ts (exit 0, 5 passed); lesson-package-tag-export + reading-key-adoption + reading-key-integrity (exit 0, 21 passed); 36 files that import lesson-package, serial (exit 0, 606 passed); npx eslint lib/lesson-package scripts/export-tags.ts + new test (exit 0); npx tsc --noEmit (exit 0); after the tags.json refresh: tag-export + reading-key-adoption + reading-key-integrity + lesson-package-files (exit 0, 25 passed); fresh regeneration to a temp path equals content/primary/tags.json apart from generatedAt
+files_changed: docs/content-plans/data/reading-objectives-l1-6.snapshot.json (new); dashboard/lib/lesson-package/reading-key.ts (new); dashboard/lib/lesson-package/schema.ts; dashboard/lib/lesson-package/files.ts; dashboard/lib/lesson-package/tag-export.ts; dashboard/scripts/export-tags.ts; dashboard/__tests__/reading-key-integrity.test.ts (new); content/primary/tags.json (refresh: generatedAt, bank-7/64, bank-8/51); measure/tracks/reading_content_tags_20261127/plan.md; measure/runs/reading_content_tags_20261127/p1-*.txt and this log
+plan_updates: Tasks 1.1 to 1.6 marked [x], each with a commit sha (Task 1.1 now has commit 0c941eee; Task 1.5 has 9502cca8 and 3724b2c4); Phase 1 Green evidence section holds the refresh and the re-proof
+known_failures: none
+handoff: phase_base_sha 634379f3e10d5bcfd608cb99f99c75760f7590cb (Red 889d7597 inside phase_base_sha..HEAD); role_base_sha 726663292e4206dfa3b7629e4adc5195d232383c. The tags.json refresh (3724b2c4) is an orchestrator default that the PM can reverse; revert that one commit to undo it. No [b] tasks. Review scope: the snapshot, reading-key.ts, schema.ts, files.ts, tag-export.ts, export-tags.ts, reading-key-integrity.test.ts, and the tags.json refresh. checks.ts has no change by design. lessons-learned (49 lines) and tech-debt (50 lines) are at their limits and were not edited. Not run: next build (static JSON import from outside dashboard/). Facts changed (company-facing): none.
 END_MEASURE_AGENT_RESULT
