@@ -1,0 +1,38 @@
+# Task 1.5: tags.json regeneration compare (reading_content_tags_20261127, Phase 1)
+Date: 2026-11-27. HEAD before regeneration: 094928e5853de877f4d38eac0e7605a5c29144f2
+Command: cd dashboard && npx tsx scripts/export-tags.ts --out /tmp/rct-p1/tags.json (one heavy-run wrapper)
+Result: 800 packages (250 injected), 300 objectives in the key, exit 0
+committed sha256: b97544794b46486f6a03bc46091ed0520d47df44cebb9f393328c258b4490000
+temp sha256:      6628bea53180d33862824d8cecea72d235891e420bef9ffc0a95c72fafb70cc0
+committed bytes: 4420112; temp bytes: 4420174
+## diff content/primary/tags.json /tmp/rct-p1/tags.json
+3c3
+<  "generatedAt": "2026-10-06T20:12:32.882Z",
+---
+>  "generatedAt": "2026-11-26T21:58:44.703Z",
+146631a146632,146635
+>      "shortId": "R32.8",
+>      "role": "supporting"
+>     },
+>     {
+162886c162890
+<    "title": "A Note on the Fridge",
+---
+>    "title": "Mom's Morning Note",
+diff exit=1
+## committed generatedAt:  "generatedAt": "2026-10-06T20:12:32.882Z",
+## temp generatedAt:  "generatedAt": "2026-11-26T21:58:44.703Z",
+## compare with generatedAt line removed
+DIFFERENT
+## git status of content/primary/tags.json: []
+
+## Reading of the diff (added after the diff above)
+The committed file differs from the regeneration in generatedAt and in two packages: bank-7/64 (articleObjectives gains R32.8 supporting) and bank-8/51 (title).
+Cause: both package files changed after the committed tags.json (last commit b29aed1c, 2026-10-07): b064.json in 32d0c184 (2026-10-08), b051.json in bc3e164f (2026-10-08). This drift exists before Task 1.4.
+## Proof that Task 1.4 changes nothing
+Control: the pre-change code (git archive of 72666329: dashboard/lib and scripts/export-tags.ts, WORKBOOKS_ROOT set to this repo) regenerates /tmp/rct-old/tags-old.json (800 packages, 250 injected, 300 objectives).
+diff of the pre-change output and the new output, generatedAt line removed: no difference (SAME_OLD_VS_NEW).
+Per-key compare of the committed file and the new output (python3 -I): 800 and 800 packages, same keys; objectiveKey, graphs, and source are equal; only bank-7/64 and bank-8/51 differ.
+content/primary/tags.json was not changed or committed by this role.
+Pre-change output sha256 (generatedAt line removed): b2b107b37679fba0c9ef00826cf91a9461da1cac54ce55b7b58c59a9779e6aeb
+New output sha256 (generatedAt line removed):        b2b107b37679fba0c9ef00826cf91a9461da1cac54ce55b7b58c59a9779e6aeb
