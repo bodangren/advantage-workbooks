@@ -1,0 +1,77 @@
+# Jr Green log: reading_content_tags_20261127, Phase 1, Tasks 1.3 to 1.6
+
+Role: Measure Jr Green (claude-agent/sonnet#high). Red model: opencode-go/deepseek-v4.1-flash. No coder was spawned.
+Date: 2026-11-27. Repo: /home/daniebo/Desktop/Workbooks.
+
+## Base commits
+
+- `role_base_sha`: `726663292e4206dfa3b7629e4adc5195d232383c` (HEAD at the start).
+- `phase_base_sha`: `634379f3e10d5bcfd608cb99f99c75760f7590cb` (the commit before the Red change `889d7597`, as the Red log records it). The Red change `889d7597` is in `phase_base_sha..HEAD`. The orchestrator also named `b7dd26b3` as the Red phase base.
+- Green commits, in order:
+  - `094928e5` docs(reading-key): commit the D3 reading objective key snapshot (Task 1.3).
+  - `9502cca8` feat(reading-key): read the adult AR and AL ids from the snapshot (Tasks 1.4 to 1.6, implementation).
+  - `14bc813c` measure(plan): record the Phase 1 Green evidence (plan and run evidence files).
+- Final Green HEAD: this log is committed after the block below. HEAD before the log commit: `14bc813cfdbbdbff8c042482739491c212391e95`.
+- The Red test `dashboard/__tests__/reading-key-adoption.test.ts` was not edited.
+- `/home/daniebo/Desktop/mastery-advantage` was read only (`python3 -I`, `sha256sum`). No write there.
+
+## Red rerun
+
+Before work, `cd dashboard && CI=true npx vitest run __tests__/reading-key-adoption.test.ts` failed as the Red log records (5 failed: missing snapshot, and AR30.99 accepted by the schema). The Red log is the failing evidence. After Task 1.3 and Task 1.4 the same command exits 0 (below).
+
+## Targeted Red command output (GREEN_TEST_COMMAND, one heavy-run wrapper)
+
+`set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/reading-key-adoption.test.ts`: Test Files 1 passed, Tests 5 passed, GREEN_EXIT=0 (`p1-green-cmd.txt`).
+
+## Gates (each in one heavy-run wrapper, no nesting)
+
+- PROJECT_TESTS files `lesson-package-tag-export`, `reading-key-adoption`, `reading-key-integrity`: 3 files, 21 tests passed, exit 0 (`p1-project-tests.txt`). The plan command also names `reading-bank-rule.test.ts`; that Phase 2 file does not exist yet.
+- All 36 test files that import `lesson-package`, serial (`--maxWorkers=1`): 606 passed, exit 0 (`p1-lesson-package-tests.txt`).
+- PROJECT_LINT (`lib/lesson-package`, `scripts/export-tags.ts`, plus the new test): exit 0 (`p1-lint.txt`).
+- PROJECT_CHECKS `npx tsc --noEmit`: exit 0 (`p1-tsc.txt`).
+- Thai check: 0 Thai characters in every file this role wrote.
+
+## What changed
+
+- New snapshot `docs/content-plans/data/reading-objectives-l1-6.snapshot.json`: schemaVersion, source (path, sha256 `93293897...a67e`, rowCount 258), `rowsSha256` (extra field for FR-1.5), and the 258 published rows without change.
+- New `dashboard/lib/lesson-package/reading-key.ts`: the snapshot as data. An adult id is an id whose prefix the snapshot lists for adult rows. An adult id outside the snapshot is not allowed. Young `R` and `L` ids keep the old rule.
+- `schema.ts`: objective ids pass `isAllowedObjectiveId`. `files.ts` `loadObjectiveIds`: adds the snapshot ids. `tag-export.ts` `buildTagExport`: new last parameter `adultObjectives` (default `[]`); the header lists an adult id only when a package uses it. `export-tags.ts`: passes the adult entries and states it in the usage text.
+- `checks.ts`: no change. The tags check reads `ctx.objectiveIds`, which `loadObjectiveIds` now fills with the snapshot ids.
+- New implementation-owned test `dashboard/__tests__/reading-key-integrity.test.ts` (8 tests): the `rowsSha256` match and a changed row, the published file equals the snapshot rows, the loader, the schema rule, the header.
+
+## Task 1.5 result (read this)
+
+The committed `content/primary/tags.json` is NOT byte-identical to a fresh regeneration today. The diff holds `generatedAt` and 2 packages: `bank-7/64` (one more supporting id, `R32.8`) and `bank-8/51` (title). Both package files changed on 2026-10-08, after the committed `tags.json` (2026-10-07). This drift exists before this phase. Proof that Task 1.4 adds no change: the pre-change code (`72666329`) and the new code give the same output with `generatedAt` removed (sha256 `b2b107b37679fba0c9ef00826cf91a9461da1cac54ce55b7b58c59a9779e6aeb`). Evidence: `p1-task-1.5-tags-compare.txt`. This role did not change or commit `content/primary/tags.json`. A refresh of the committed file needs its own decision.
+
+## Tasks flipped
+
+- `[x]` Task 1.3 (094928e5), Task 1.4 (9502cca8), Task 1.5 (9502cca8, with the drift note above), Task 1.6 (9502cca8). No task flipped to `[b]`. No Daniel gate and no fabricated artifact.
+- `lessons-learned.md` has 49 lines and `tech-debt.md` has 50 lines, at the limits. This role did not edit them. Candidate for the closeout role: tech-debt entry "committed `content/primary/tags.json` lags 2 packages (bank-7/64, bank-8/51)".
+
+## New files (for the reviewers)
+
+- `docs/content-plans/data/reading-objectives-l1-6.snapshot.json`
+- `dashboard/lib/lesson-package/reading-key.ts`
+- `dashboard/__tests__/reading-key-integrity.test.ts`
+- `measure/runs/reading_content_tags_20261127/p1-task-1.5-tags-compare.txt`, `p1-green-cmd.txt`, `p1-project-tests.txt`, `p1-lesson-package-tests.txt`, `p1-lint.txt`, `p1-tsc.txt`, and this log.
+
+## Notes
+
+- Residual risk: `schema.ts` now imports a JSON file outside `dashboard/` through a static import (`../../../docs/...`). `tsc`, vitest, and tsx accept it. A `next build` was not run (heavy; no Next code changed).
+- Anti-pattern check: no "all checks pass" text in plan tasks beyond tests that exit 0; no `rg -v` filter touched; `tracks.md` not changed.
+- Facts changed (company-facing): none.
+- Other dirty paths of other owners were not staged (`content/storytime/**`, `measure/runs/primary_v2_look_20261020/**`, `video/**`, `--help`, `-.png`, `dashboard/raw.json`, `dashboard/AGENTS.md`, `measure/runs/green-s5g7-manifest.txt`).
+- Guard note: measure-guard named track `primary_v2_look_20261020` as active. The brief names `reading_content_tags_20261127`; this phase ran under it, as in the Red phase.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: reading_content_tags_20261127
+phase: Phase 1: Key adoption
+commits: 094928e5, 9502cca8, 14bc813c
+tests_run: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/reading-key-adoption.test.ts (exit 0, 5 passed); lesson-package-tag-export + reading-key-adoption + reading-key-integrity (exit 0, 21 passed); 36 files that import lesson-package, serial (exit 0, 606 passed); npx eslint lib/lesson-package scripts/export-tags.ts + new test (exit 0); npx tsc --noEmit (exit 0)
+files_changed: docs/content-plans/data/reading-objectives-l1-6.snapshot.json (new); dashboard/lib/lesson-package/reading-key.ts (new); dashboard/lib/lesson-package/schema.ts; dashboard/lib/lesson-package/files.ts; dashboard/lib/lesson-package/tag-export.ts; dashboard/scripts/export-tags.ts; dashboard/__tests__/reading-key-integrity.test.ts (new); measure/tracks/reading_content_tags_20261127/plan.md; measure/runs/reading_content_tags_20261127/p1-*.txt and this log
+plan_updates: Tasks 1.3, 1.4, 1.5, 1.6 marked [x] with commit shas; Phase 1 Green evidence section added (Task 1.5 notes the 2-package drift of the committed tags.json from before this phase)
+known_failures: none in the gates. Finding: committed content/primary/tags.json differs from a fresh regeneration in bank-7/64 and bank-8/51 (drift since 2026-10-08, before this phase); the pre-change code and the new code give identical output. File not changed.
+handoff: phase_base_sha 634379f3e10d5bcfd608cb99f99c75760f7590cb (Red 889d7597 inside phase_base_sha..HEAD); role_base_sha 726663292e4206dfa3b7629e4adc5195d232383c; Green HEAD before the log commit 14bc813cfdbbdbff8c042482739491c212391e95. No [b] tasks. Review scope: the snapshot, reading-key.ts, schema.ts, files.ts, tag-export.ts, export-tags.ts, reading-key-integrity.test.ts. checks.ts has no change by design (ids flow through loadObjectiveIds). Decide whether to refresh content/primary/tags.json (the 2 drift packages) as a separate step; lessons-learned (49 lines) and tech-debt (50 lines) are at their limits, so the closeout role should trim before it adds the drift note. Not run: next build (static JSON import from outside dashboard/).
+END_MEASURE_AGENT_RESULT
