@@ -60,7 +60,7 @@ role: measure-mid-red
 status: complete
 track: reading_content_tags_20261127
 phase: Phase 2: Question-bank rule
-commits: b520cd9f, 00275ce14730d048bcfa959fec6b61d13e233554
+commits: b520cd9f, 7fa62e64
 tests_run: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/reading-bank-rule.test.ts (exit 1, 14 failed, 1 passed); npx eslint __tests__/reading-bank-rule.test.ts (exit 0)
 files_changed: dashboard/__tests__/reading-bank-rule.test.ts (new); measure/tracks/reading_content_tags_20261127/plan.md; measure/runs/reading_content_tags_20261127/mid-red-p2.log
 plan_updates: Task 2.1 marked [x] with the meta.program decision and Evidence; Task 2.2 marked [~] at start then [x] with commit b520cd9f and the Red evidence
