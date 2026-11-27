@@ -36,6 +36,23 @@ The 132 ids of the CSV are the same set as the `hide` list of `prune-proposal.js
 
 Daniel's answer is "hide only". A delete cascades to progress, assignments, and flashcards. A flag is reversible in one statement. The script has one write statement: `update articles set is_draft = true where id = any($1::uuid[]) and is_draft = false`. A test checks that the script has no `delete from`, no `truncate`, and no `alter table`.
 
+## Live activity on hidden articles
+
+The dry run of 2026-11-28 (`hide-log-20261128.md`) found rows that point at the 132 targets: 62 in `user_activity`, 4 in `lesson_progress`, 1 in `article_activity_logs`, and 0 in `assignments`.
+
+- These rows stay. The hide changes no row except the `is_draft` flag of the 132 articles.
+- The hidden articles still open by id (article page, lesson page, history). Only the library list drops them.
+- The use counts in the prune proposal were from before the cutover. The live counts above are the current ones. Nobody can call a hidden article unused from the proposal counts alone.
+
+## Apply guards
+
+`--apply` refuses before any write unless both checks pass:
+
+- `assertApprovedIds`: the ids file has the sha256 `e5ff91fd6268068e8c8d8d102b56c3a092b8f4e9d4a1401e1cd0096540369a53`. A file with the same ids and other bytes is refused.
+- `assertTargetDatabase`: `current_database()` is exactly `primary_v2`.
+
+`applyHide` then runs `BEGIN`, the parameterized `UPDATE` of `is_draft`, and a row-count check. It runs `COMMIT` only when the count matches the plan. Otherwise it runs `ROLLBACK`. It never deletes.
+
 ## Script
 
 `dashboard/scripts/hide-library-articles.ts` (the Workbooks database scripts live in `dashboard/scripts/`, with `pg`, like `delete-legacy-articles.ts`). Test: `dashboard/__tests__/hide-library-articles.test.ts`.

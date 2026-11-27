@@ -64,7 +64,34 @@ export interface HidePlan {
 /** The only write statement of this script. It changes one flag and never deletes. */
 export const HIDE_SQL = 'update articles set is_draft = true where id = any($1::uuid[]) and is_draft = false';
 
+/** The sha256 of the approved hide-ids.json (Daniel, 2026-11-28). --apply refuses any other ids file. */
+export const APPROVED_IDS_SHA256 = 'e5ff91fd6268068e8c8d8d102b56c3a092b8f4e9d4a1401e1cd0096540369a53';
+
+/** The only database that --apply may write to: the live Primary database. */
+export const TARGET_DATABASE = 'primary_v2';
+
 const CUID = /^c[a-z0-9]{24}$/;
+
+/**
+ * Checks that the ids file is byte for byte the approved hide-ids.json.
+ * @param buf The raw bytes (or text) of the ids file.
+ * Throws when the sha256 differs, even if the ids are the same set.
+ */
+export function assertApprovedIds(buf: Buffer | string): void {
+    const actual = crypto.createHash('sha256').update(buf).digest('hex');
+    if (actual !== APPROVED_IDS_SHA256) {
+        throw new Error(`Refused: the ids file is not the approved ids file (sha256 ${actual}, approved ${APPROVED_IDS_SHA256})`);
+    }
+}
+
+/**
+ * Checks that the connection points at the live Primary database.
+ * @param name The value of current_database().
+ * Throws unless the name is exactly primary_v2.
+ */
+export function assertTargetDatabase(name: string): void {
+    if (name !== TARGET_DATABASE) throw new Error(`Refused: the target database is "${name}", not ${TARGET_DATABASE}`);
+}
 
 /**
  * Reads the target legacy ids from a JSON array or from a CSV with an "id" column.
@@ -146,13 +173,39 @@ export function assertRowCount(expected: number, actual: number | null): void {
     if (actual !== expected) throw new Error(`row count ${actual} is not the planned ${expected}: rolled back`);
 }
 
+/** The part of a pg client that applyHide uses. */
+export interface HideClient {
+    query(sql: string, params?: unknown[]): Promise<{ rows: unknown[]; rowCount: number | null }>;
+}
+
+/**
+ * Runs the hide in ONE transaction: BEGIN, the parameterized UPDATE of is_draft, a row-count check,
+ * then COMMIT only on a match and ROLLBACK otherwise. It never deletes.
+ * @param client A connected pg client (or a stand-in with the same query method).
+ * @param ids The approved legacy ids.
+ * @param mapped The live rows for those ids.
+ * @param levels Optional expected level of each id.
+ * @returns The number of rows hidden. Throws when the plan is not ok or the count differs.
+ */
+export async function applyHide(client: HideClient, ids: string[], mapped: MappedRow[], levels?: Map<string, number>): Promise<number> {
+    const plan = planHide(ids, mapped, levels);
+    if (!plan.ok || plan.found !== ids.length) throw new Error(`Refused: ${plan.errors.join('; ') || 'not every id found'}`);
+    await client.query('BEGIN');
+    try {
+        const res = await client.query(plan.sql, [plan.toHide]);
+        assertRowCount(plan.expectedRowCount, res.rowCount);
+        await client.query('COMMIT');
+        return plan.expectedRowCount;
+    } catch (e) {
+        await client.query('ROLLBACK');
+        throw e;
+    }
+}
+
 const READS = {
     map: `select m.legacy_id, a.id::text as new_id, a.is_draft, a.ra_level
         from primary_legacy_id_map m join articles a on a.id = m.new_id
         where m.table_name = 'article' and m.legacy_id = any($1)`,
-    mapForUpdate: `select m.legacy_id, a.id::text as new_id, a.is_draft, a.ra_level
-        from primary_legacy_id_map m join articles a on a.id = m.new_id
-        where m.table_name = 'article' and m.legacy_id = any($1) for update of a`,
     others: `select count(*)::int as total, count(*) filter (where is_draft)::int as hidden,
         md5(coalesce(string_agg(id::text || ':' || is_draft::text, ',' order by id), '')) as fingerprint
         from articles where not (id = any($1::uuid[]))`,
@@ -247,7 +300,16 @@ async function main(argv: string[]): Promise<number> {
         console.error(`Set ${dbEnv} to the database URL`);
         return 2;
     }
-    const ids = parseHideIds(fs.readFileSync(idsFile, 'utf8'));
+    const idsBuf = fs.readFileSync(idsFile);
+    if (mode === 'apply') {
+        try {
+            assertApprovedIds(idsBuf);
+        } catch (e) {
+            console.error(e instanceof Error ? e.message : e);
+            return 1;
+        }
+    }
+    const ids = parseHideIds(idsBuf.toString('utf8'));
     const inv = JSON.parse(fs.readFileSync(invFile, 'utf8')) as Inventory;
     if (JSON.stringify(inv.hide.map((h) => h.id).sort()) !== JSON.stringify(ids)) {
         console.error('Refused: the ids are not the hide list of the inventory file');
@@ -342,6 +404,12 @@ async function main(argv: string[]): Promise<number> {
         }
 
         // apply
+        try {
+            assertTargetDatabase(db);
+        } catch (e) {
+            console.error(e instanceof Error ? e.message : e);
+            return 1;
+        }
         if (!fs.existsSync(manifestFile)) {
             console.error(`Refused: no backup manifest ${manifestFile}; run --export first`);
             return 1;
@@ -363,20 +431,11 @@ async function main(argv: string[]): Promise<number> {
             console.error(`Refused: no ${beforeFile}; run --dry-run first`);
             return 1;
         }
-        await client.query('BEGIN');
-        try {
-            const plan = planHide(ids, toMapped((await client.query(READS.mapForUpdate, [ids])).rows), levels);
-            printPlan(plan, ids.length);
-            if (!plan.ok || plan.found !== ids.length) throw new Error(`Refused: ${plan.errors.join('; ') || 'not every id found'}`);
-            const res = await client.query(plan.sql, [plan.toHide]);
-            assertRowCount(plan.expectedRowCount, res.rowCount);
-            await client.query('COMMIT');
-            console.log(`hidden now: ${res.rowCount} row(s) (is_draft = true); deleted: 0`);
-            return 0;
-        } catch (e) {
-            await client.query('ROLLBACK');
-            throw e;
-        }
+        const mapped = toMapped((await client.query(READS.map, [ids])).rows);
+        printPlan(planHide(ids, mapped, levels), ids.length);
+        const hidden = await applyHide(client, ids, mapped, levels);
+        console.log(`hidden now: ${hidden} row(s) (is_draft = true); deleted: 0`);
+        return 0;
     } finally {
         await client.end();
     }
