@@ -1,40 +1,42 @@
-# Mid Red P5.10 · storytime_l2_unit2_20261106 · Task 5.10 (one letter scale, inner 1.5 mm)
+# Mid Red P5.10 round 2 · storytime_l2_unit2_20261106 · Task 5.10 (unit-aware 0.85)
 
-- Role base SHA: 266a64b46305a89be983bfc6855cd5f73c55a787 (HEAD at start, `git rev-parse HEAD`)
+- Role base SHA: c8feff8dd50964adca428a5744e979eb3aaf3fea (HEAD at start, `git rev-parse HEAD`)
 - Phase base SHA: 2217e11ec0ace52b45103df6ed5319b493fae783 (Phase 4 checkpoint, plan line 273; Phase 5 has no checkpoint)
-- Task 5.10 is new in this round: added to plan.md as `[~]` before any file outside measure/ changed.
-- Thai rule: no week file (content/storytime/**/*.json), no books.json, no README, no proof PDFs opened. Only TypeScript maker sources, test files, and Measure docs were read.
-- Dirty tree at start: other roles hold dirty files. Relevant to this task: plan.md (this task) and the new test file. Generated/ignorable: /home/daniebo/.cache/p5-red10/ outputs. Unrelated user work, preserved and never staged: content/storytime/**, dashboard/raw.json, dashboard/AGENTS.md, video/**, measure/runs/primary_v2_look_20261020/**, --help, -.png, measure/runs/green-s5g7-manifest.txt, measure/runs/storytime_print_r1_20261025/*, video/storytime-song/scripts/render.mjs, measure/tracks/reading_content_tags_20261127/plan.md.
+- Task 5.10 stays `[~]`; this retry rewrites only the Red test to the unit-aware path. No production code changed; no other committed test changed.
+- Thai rule: no week file (content/storytime/**/*.json), no books.json, no README, no proof PDFs opened. Only the English TypeScript WIP patch, maker sources, test files, and Measure docs were read.
+- Dirty tree at start: other roles hold dirty files. Relevant to this task: the rewritten test file. Generated/ignorable: /home/daniebo/.cache/p5-red10-r2/ outputs. Unrelated user work, preserved and never staged: content/storytime/**, dashboard/raw.json, dashboard/AGENTS.md, video/**, measure/runs/primary_v2_look_20261020/**, --help, -.png, measure/runs/green-s5g7-manifest.txt, measure/runs/storytime_print_r1_20261025/*, video/storytime-song/scripts/render.mjs, measure/tracks/reading_content_tags_20261106/plan.md.
 
 ## What changed (tests only, no production code)
 
-- `dashboard/__tests__/storytime-unit2-letter-scale.test.ts` (new): 4 cases (6 tests) from the maker geometry at HEAD (letter-strokes.ts 9d77be00: d 0.9, h 0.9, f 0.89, others 1.0). Uses LETTER_BOX, LETTER_CELL_MM, LETTER_STROKES, LETTER_GUIDE and samplePath, the same helper the M-1 margin tests use. INNER edge = outer top minus the 0.6 mm letter-cell border; top extent = dots minus radii, strokes minus half width, numbers minus half size.
-- U2SCALE-1: all 7 share one font scale, 0.9. Fails at HEAD: a=1, e=1, o=1, g=1, d=0.9, h=0.9, f=0.89 (3 values).
-- U2SCALE-2-d/h/f: start dot and ascender keep 1.5 mm from the INNER top edge. Fails at HEAD: d 1.39 mm, h 0.70 mm, f 0.77 mm.
-- U2SCALE-3: the same 1.5 mm inner margin for all 7 at that scale. Fails at HEAD: no single shared scale (1, 0.9, 0.89).
-- U2SCALE-4: same model-letter size for all 7. Fails at HEAD: 110, 99, 97.9 px (3 values).
-- `measure/tracks/storytime_l2_unit2_20261106/plan.md`: one Task 5.10 `[~]` line.
+- `dashboard/__tests__/storytime-unit2-letter-scale.test.ts` (rewrite): 5 cases (7 tests) through the Green names `UNIT2_FONT_SCALE` and `letterPrintData(letter, unit)` from `t510-wip-letterprint.patch` (usable English TypeScript; names adopted). PM decision option (a): shared unit 2 scale 0.85, unit 1 full size.
+- U2SCALE-1: `letterPrintData(l, 2)` shares `UNIT2_FONT_SCALE` 0.85; proves from table geometry that d/h/f reach 1.5 mm at 0.85 and h/f fail at 0.9. Fails at HEAD: `UNIT2_FONT_SCALE` is undefined (absent at HEAD).
+- U2SCALE-2-d/h/f: ascender and start dot keep 1.5 mm from the INNER top edge at unit 2 (trace dot radius 4.4 included for f). Fail at HEAD: `letterPrintData` is undefined.
+- U2SCALE-3: the same 1.5 mm inner margin for all 7 at unit 2. Fails at HEAD: `letterPrintData` undefined.
+- U2SCALE-4: equal model size for all 7 at unit 2 (0.85 of the box font). Fails at HEAD: `letterPrintData` undefined.
+- U2SCALE-5: unit 1 guard — `letterPrintData(l, 1)` keeps scale 1 for a and o and equals the table strokes and dots for every unit 1 letter. Fails at HEAD: `letterPrintData` undefined.
+- Default decision (orchestrator allowed): 0.85 is the largest scale both WIP numbers support; the test asserts it directly and derives the 0.9-fails proof from the table (no other magic numbers).
 
 ## Red evidence
 
-- RED_TEST_COMMAND in ONE heavy-run (never nested), outputs under /home/daniebo/.cache/p5-red10/: `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/storytime-unit2-letter-scale.test.ts --maxWorkers=1`. Exit 1. 6 failed of 6 (`red.txt`): U2SCALE-1 (3 scales), U2SCALE-2-d (1.39 mm), U2SCALE-2-h (0.70 mm), U2SCALE-2-f (0.77 mm), U2SCALE-3 (3 scales), U2SCALE-4 (110/99/97.9).
-- ESLint on the new test file exits 0 (`lint.txt`).
-- Mutant M1 (scale): f 0.89 -> 0.9 in a copy, run, restore, cmp equal. Different failure: U2SCALE-1 now reports [1, 0.9] length 2 (was 3); U2SCALE-4 now [110, 99] length 2 (was 3). Still exit 1, 6 failed (`mutant-m1.txt`).
-- Mutant M2 (margin): h dots y 9.8 -> 20.0 in a copy, run, restore, cmp equal. Different failure: U2SCALE-2-h passes; 5 failed, 1 passed (`mutant-m2.txt`); baseline is 6 failed. Both maker files restored byte-equal via cmp.
-- Default decision (orchestrator allowed): INNER edge uses the 0.6 mm letter-cell border from student-book.ts; number extent uses half of LETTER_GUIDE.numberSize. Recorded here; Green keeps it.
+- RED_TEST_COMMAND in ONE heavy-run (never nested), outputs under /home/daniebo/.cache/p5-red10-r2/: `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/storytime-unit2-letter-scale.test.ts --maxWorkers=1`. Exit 1. 7 failed of 7 (`red.txt`): U2SCALE-1 (missing UNIT2_FONT_SCALE, after the 0.85-fits/0.9-fails geometry passes), U2SCALE-2-d/h/f, -3, -4, -5 (missing letterPrintData).
+- ESLint on the rewritten test file exits 0 (`lint.txt`).
+- Mutant M1 (scale): stub `UNIT2_FONT_SCALE` 0.9 with unit 2 0.9. Different failure: U2SCALE-1 expects 0.85 got 0.9; U2SCALE-2-d/h/f expect 0.85 got 0.9; U2SCALE-3 lists d/h/f short at 0.9; U2SCALE-4 expects 93.5 got 99; 6 failed 1 passed (`mutant-m1.txt`). Restored cmp equal.
+- Mutant M2 (start): h dots 9.8->5.0. Different failure: U2SCALE-1 geometric h at 0.85 0.60 mm under 1.5 (`mutant-m2.txt`). Restored cmp equal.
+- Mutant M3 (unit 1 guard): stub correct 0.85 for unit 2 but `letterPrintData('a', 1)` returns 0.85. Different failure: only U2SCALE-5 fails, keeps full size for a expected 0.85 to be 1; 1 failed 6 passed (`mutant-m3.txt`). Restored cmp equal. Maker file cmp equal to pre-mutant HEAD after each restore.
+- No other committed test file was edited; part3a lines 255-293 untouched.
 
 MEASURE_AGENT_RESULT
 role: measure-mid-red
 status: complete
 track: storytime_l2_unit2_20261106
-phase: Phase 5: Print build, Task 5.10 (post-audit n-1/n-2 letter scale)
+phase: Phase 5: Print build, Task 5.10 retry (unit-aware 0.85, unit 1 guard)
 baseline_sha: 2217e11ec0ace52b45103df6ed5319b493fae783
-role_base_sha: 266a64b46305a89be983bfc6855cd5f73c55a787
-final_head: see the commit that holds this log (test, plan, and log only; no production change)
-commits: one test-only Red commit (the new scale test, the plan.md Task 5.10 [~] line, this log)
-tests_run: RED_TEST_COMMAND in ONE heavy-run (HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/storytime-unit2-letter-scale.test.ts --maxWorkers=1', never nested; outputs under /home/daniebo/.cache/p5-red10/): exit 1 with 6 failed of 6 (U2SCALE-1, U2SCALE-2-d/h/f, U2SCALE-3, U2SCALE-4); eslint on the new test file exit 0; mutant M1 (f 0.89->0.9) gives a different failure ([1,0.9] length 2, [110,99] length 2), restored cmp equal; mutant M2 (h dots 9.8->20.0) gives a different failure (U2SCALE-2-h passes, 5 failed 1 passed), restored cmp equal
-files_changed: dashboard/__tests__/storytime-unit2-letter-scale.test.ts (new, 4 cases for n-1/n-2); measure/tracks/storytime_l2_unit2_20261106/plan.md (Task 5.10 [~] line); measure/runs/storytime_l2_unit2_20261106/mid-red-p510.log (this log)
-plan_updates: Task 5.10 added as [~]; no other task line changed
-known_failures: the 6 new Red cases fail by design at HEAD (U2SCALE-1 three scales; U2SCALE-2-d 1.39 mm, -h 0.70 mm, -f 0.77 mm under 1.5 mm inner; U2SCALE-3 no shared scale; U2SCALE-4 three font sizes). Not mine: other roles hold dirty content, word-bank, clip, video, and primary_v2_look files; no PROJECT_TESTS was run in this round.
-handoff: Green P5.10 unifies the 7 unit 2 letters to one font scale (n-2 suggests 0.9) and lowers the d/h/f tops and start dots so the inner top margin is 1.5 mm or more (n-1), keeping the stroke width equal; rerun the new file plus the Task 5.9 gates. Unrelated dirty files were left untouched. No push, no question tool, no opencode/openchamber call from a shell.
+role_base_sha: c8feff8dd50964adca428a5744e979eb3aaf3fea
+final_head: see the commit that holds this log (test rewrite, plan evidence, log round 2; no production change)
+commits: one test-only retry commit (rewritten scale test, plan.md Task 5.10 round-2 evidence, this log)
+tests_run: RED_TEST_COMMAND in ONE heavy-run (HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/storytime-unit2-letter-scale.test.ts --maxWorkers=1', never nested; outputs under /home/daniebo/.cache/p5-red10-r2/): exit 1 with 7 failed of 7 (U2SCALE-1 missing UNIT2_FONT_SCALE after 0.85-fits/0.9-fails geometry; U2SCALE-2-d/h/f, -3, -4, -5 missing letterPrintData); eslint exit 0; mutant M1 (stub 0.9) different failure (expects 0.85, 6 failed 1 passed), restored cmp equal; mutant M2 (h 9.8->5.0) different failure (h at 0.85 0.60 mm), restored cmp equal; mutant M3 (a,1 returns 0.85) different failure (only U2SCALE-5 fails), restored cmp equal
+files_changed: dashboard/__tests__/storytime-unit2-letter-scale.test.ts (unit-aware rewrite, 5 cases); measure/tracks/storytime_l2_unit2_20261106/plan.md (Task 5.10 round-2 evidence); measure/runs/storytime_l2_unit2_20261106/mid-red-p510.log (round-2 block, overwrites round 1)
+plan_updates: Task 5.10 stays [~]; one round-2 evidence line records the 0.85 retry, the 7 failures, eslint, and the three mutants
+known_failures: the 7 new Red cases fail by design at HEAD (missing UNIT2_FONT_SCALE/letterPrintData; geometry proves 0.85 fits d/h/f and 0.9 fails h/f from the table). Not mine: other roles hold dirty content, word-bank, clip, video, and primary_v2_look files; no PROJECT_TESTS was run in this retry.
+handoff: Green P5.10 implements option (a) with the adopted names (UNIT2_FONT_SCALE 0.85, letterPrintData), unit 1 at full size; rerun the new file plus the Task 5.9 gates and part3a. Unrelated dirty files were left untouched. No push, no question tool, no opencode/openchamber call from a shell.
 END_MEASURE_AGENT_RESULT
