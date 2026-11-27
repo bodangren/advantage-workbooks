@@ -1,0 +1,63 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (task 5.10, post-audit n-1 and n-2)
+status: blocked
+phase_base_sha: 2217e11ec0ace52b45103df6ed5319b493fae783
+role_base_sha: 4290406199f7a8e0472fc87121eee8608c8a8e31
+red_commits: 6313926b (test), 42904061 (Red evidence line); Red model opencode-go/muse-spark-1.3-contributor#high
+final_head: see the commit that holds this log (plan records, run notes, and the saved patch; no production code)
+tasks:
+  5.10: stays [~]; blocked on a Mid Red retry (below)
+  records added to plan Phase 5: n-3 (egg row u2fix-card-egg added to the pictures request), n-4 (fact-gate PASS, PM decision, open question to the PM), m-3 and m-7 open for Daniel
+code: none committed. Work in progress is saved in measure/runs/storytime_l2_unit2_20261106/t510-wip-letterprint.patch (letter-strokes.ts, student-book.ts). The working tree of dashboard/ is restored to HEAD.
+what the patch does:
+  - UNIT2_FONT_SCALE 0.9 and letterPrintData(letter, unit): unit 1 prints at full size (byte-identical); unit 2 prints all 7 letters at 0.9 and scales the guide of a, e, o, g about (50, 84); table entries d, h, f get tableScale 0.9.
+  - d stem starts at y 9.9; h stem and its 3 dots start at y 13.3; f table moved to 0.9 with its start on the hook end.
+  - student-book.ts formationCells reads letterPrintData(letter, week.meta.unit).
+results with the patch:
+  - GREEN_TEST_COMMAND (letter-scale file, one heavy-run): U2SCALE-2-d and U2SCALE-2-h pass; with fontScale 0.9 also set on a, e, o, g in LETTER_STROKES all 6 passed, but then 2 older tests fail (below).
+  - older tests with the final variant (no fontScale on a, e, o, g): storytime-print-a48-part3a D-all and D-mutants fail (f trace words of unit 1 weeks 4, 5, 6 sit 0.61 mm from the start of stroke 1); U2SCALE-1, -3, -4 fail (they read fontScale of a, e, o, g in the table).
+  - with fontScale 0.9 on a, e, o, g in the table: part3a fails for a and o (0.50 mm), because unit 1 a and o print at full size and unit 1 must stay byte-identical.
+the contradiction (Red against older tests):
+  1. U2SCALE-1, -3, -4 read LETTER_STROKES[letter].fontScale. Letters a and o are shared with unit 1, which prints at full size. part3a (storytime-print-a48-part3a.test.ts lines 255-293) measures the unit 1 dots of a and o against the same table with that fontScale. One table entry cannot be 0.9 for the new test and 1 for part3a, and unit 1 must not change.
+  2. part3a ties the start of stroke 1 of f to the hook top that the unit 1 trace words use (0.3 mm). The dot of the trace cell has radius 4.4 units. At scale 0.9 its top then sits 0.57 mm under the inner edge, so U2SCALE-2-f (1.5 mm) cannot pass. The 1.5 mm needs a scale of 0.853 or less for f and 0.859 or less for h.
+handoff (Mid Red retry): read the unit 2 print scale and the print geometry through UNIT2_FONT_SCALE and letterPrintData(letter, 2) (not fontScale of a, e, o, g in LETTER_STROKES), and choose: (a) one unit 2 scale of 0.85 with d, h, f measured at that scale (all older tests stay as they are; margins about 1.57 mm for f and 1.68 mm for h); or (b) keep 0.9 and change part3a for f only, so that the unit 2 cell dot of f may differ from the unit 1 trace-word dot. Then Green applies the patch, runs the gates, and builds proof v3.
+proof v3: not built (no code change is committed).
+other work done:
+  - pictures request: row u2fix-card-egg (n-3) added to ~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-2026-11-27/ (README item 7, requests.json 21 rows, MANIFEST.txt rewritten; waits for Forge)
+  - the README claim of v2 about the margin (measured from the outer frame edge) is not corrected yet: the correction belongs to the v3 README with the inner-edge numbers.
+tests run (all in one heavy-run each): letter-scale file; the unit 2 files, part3a, step-system, c2-start-table, scope (batch 1: 4 failed of 266, of which 2 part3a and 2 worktree tests of unit2-phase4 and unit2-r7 that fail at the parent too: spawnSync git ENOBUFS and a failing git worktree add of the old 13561-file tree). PROJECT_LINT, tsc: not run (no code committed).
+deviations: none.
+facts changed: none (no company-facing fact moved).
+END_MEASURE_AGENT_RESULT
+
+--- Green round 2 (supersedes the status of the block above) ---
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (task 5.10, round 2 after the Mid Red retry 140bc280)
+status: complete
+phase_base_sha: 2217e11ec0ace52b45103df6ed5319b493fae783
+role_base_sha: 140bc280a34e3c3c3ed80c9f9e90a1bbbe7e59e2
+red_commits: 140bc280 (retry test); Red model Muse
+commits: ddb12000 (letter-strokes.ts, student-book.ts); plan and run notes commit follows (see the final sha in the reply)
+tasks:
+  5.10: [x] ddb12000
+code: UNIT2_FONT_SCALE = 0.85; letterPrintData(letter, unit) (unit 1 returns the table; unit 2 moves each entry from its frame to 0.85 about (50, 84)); student-book.ts formationCells uses it. The saved patch t510-wip-letterprint.patch stays as evidence; it was not applied, because the retry test works from the committed table and the d, h, f tables needed no change at 0.85.
+gates:
+  GREEN_TEST_COMMAND (storytime-unit2-letter-scale.test.ts, one heavy-run): exit 0, 7 of 7
+  PROJECT_TESTS (serial; 4 heavy-runs): print + unit2 letter/audit/scope/word-keys/sound-stage + storytime-print-*: 50 files, 1078 tests pass; other storytime-* (exclude print and unit2): 24 files, 849 pass; unit2-phase4 and unit2-r7 with TMPDIR on the cache disk: 34 of 34 pass (the earlier ENOBUFS and worktree failures were the full /tmp); covers-* and unit2-r5: 50 of 50 pass
+  PROJECT_LINT: exit 0
+  tsc --noEmit: exit 1, 5 errors, all in the committed Red test storytime-unit2-letter-scale.test.ts lines 167 to 172 (its cast types letterPrintData as returning { fontScale?: number }); 0 errors in production code (t510-tsc.txt). Needs a Red typing fix; I did not edit the test.
+proof v3: ~/Desktop/print-ready/storytime/proof-l2u2-v3/ ; hand-off ~/Desktop/handoff/storytime-l2u2-proof-v3-2026-11-27/ (113 files, sha256sum -c 113 of 113 OK), MANIFEST.txt sha256 ba1a2f183fb49916fbb235d0f513e34673ee8f3900cdbceca9d91db327de3b72
+  student book v3: 136 pages; a render comparison with v2 shows exactly 7 changed pages (p4 d, p22 a, p40 e, p58 h, p76 o, p94 f, p112 g); the other files are v2 copies (only student-book.ts uses the letter geometry)
+  PRINT_GATE exit 0; fonts all embedded, 0 Type 3; QR 28 of 28
+  600 dpi inner-edge gap at the top (mm): d 2.46, a 6.48, e 8.76, h 2.24, o 6.31, f 2.12, g 7.03 (limit 1.5)
+  README corrects the v2 claim (outer-edge measure)
+unit 1: printer package MANIFEST sha256 042c52e3ea78cae6238b7f1b314ac7cfff470c9a19decab0d8ed87f5c73e50ba before and after; v1 and v2 handoff MANIFESTs and the v1 print folder hash unchanged
+pictures request: only one egg row (u2fix-card-egg); README item 7 once; no duplicate, no change
+deviations: Ghostscript needs /tmp, so the builds used the default temp folder; the measure-guard hook blocked a few shell calls with a message about an unrelated track (cloud migration) and let the same call pass on retry.
+facts changed: none (Level 2 Unit 2 student book proof v3 built; no price, date, or claim moved)
+handoff: the re-audit (J1) of n-1 and n-2 and one full pass of C and D; a Red typing fix for the 5 tsc errors of storytime-unit2-letter-scale.test.ts.
+END_MEASURE_AGENT_RESULT
