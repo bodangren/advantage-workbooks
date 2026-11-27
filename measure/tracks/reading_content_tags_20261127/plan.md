@@ -82,7 +82,17 @@ PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__
   NOTE: no Reading Advantage Origins 2 row or package folder opens until an article manifest exists. The old book planner Google Sheet and the live bucket hold it. This is a note, not a wait.
   Commit: the commit that adds `pass-plan.md` and this update (message `docs(reading-tags): Phase 3 look and pass plan`).
 
-## Phase 4: Legacy library prune list
+## Phase 4: Legacy library prune list [checkpoint: fdadc66d]
+
+### Phase 4 gate commands
+
+```bash
+PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/propose-library-prune.test.ts __tests__/lesson-package-tag-export.test.ts __tests__/reading-key-adoption.test.ts __tests__/reading-key-integrity.test.ts __tests__/reading-key-id-class.test.ts __tests__/reading-key-export-unchanged.test.ts __tests__/reading-bank-rule.test.ts __tests__/reading-bank-store.test.ts __tests__/lesson-package-files.test.ts'
+PROJECT_LINT='cd dashboard && npx eslint scripts/propose-library-prune.ts __tests__/propose-library-prune.test.ts'
+PROJECT_CHECKS='cd dashboard && npx tsc --noEmit'
+```
+
+Every gate command runs inside ONE wrapper (see the gate commands at the top of this plan).
 
 - [x] Task 4.1: Find the lexical and level data that exist as files (the vocabulary graph in `../mastery-advantage`, GSE-to-level map, `docs/content-plans/data/*`). Record the inputs in the track notes. No database credential is used. (commit c559f81b)
   Evidence: `measure/tracks/reading_content_tags_20261127/prune-inputs.md`; commit c559f81b (notes); commit beba3d3d (plan sha).
@@ -102,6 +112,10 @@ PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__
   Evidence (commit 2e739084): PROJECT_TESTS exit 0 (9 files, 98 tests passed); PROJECT_LINT exit 0; PROJECT_CHECKS (`tsc --noEmit`) exit 0. Each ran in one heavy-run wrapper. Outputs: `/home/daniebo/.cache/p4-coder/gate-tests.txt`, `gate-lint.txt`, `gate-tsc.txt`. Log: `measure/runs/reading_content_tags_20261127/coder-p4-gate.log`. Review A passed at ebab69ea (`measure/runs/reading_content_tags_20261127/review-a-p4-ebab69ea.json`; commit ff8a6f38).
   `measure/lessons-learned.md` got 1 line (the file has 50 lines). `measure/tech-debt.md` was skipped: it already has 50 lines.
   Facts changed (Phase 4): the legacy library prune proposal for levels 1 to 9 exists (keep 439, hide 132, total 571); nothing is hidden before Daniel approves; the Reading key snapshot stays Thai-free.
+
+tech-debt.md is at its 50-line cap: the 3 prune debts are listed in prune-proposal-README.md instead (extractor reads 4 fields and skips db.new.articleId; the script takes one --input so levels 1 to 9 need the merge script; meta.program default is written on the next save).
+
+Phase acceptance PASS 2026-11-28 at fdadc66d (claude-agent/sonnet#xhigh, result measure/runs/reading_content_tags_20261127/phase-acceptance-p4-fdadc66d.json). Review A PASS at ebab69ea (openai/gpt-6-luna). Light gate: Review B and C not applicable (script reads files only). F1 memo date line added; F2 CSV columns added; F3 gate block added; F4 tech-debt at cap; F5 three small test gaps (a group keep that is not shown, a rule-order comment, a static test for http and net modules) go to a later hardening task.
 
 ## Daniel gates in this track (the four gates only)
 

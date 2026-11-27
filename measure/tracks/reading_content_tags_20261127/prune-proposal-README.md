@@ -82,3 +82,9 @@ Two runs give identical bytes. The `generatedFrom` field of the output names the
 - The output has 0 Thai characters.
 - The counts equal the Green dry runs.
 - The package check (250 ids) moved 0 of the 132 hide candidates to keep.
+
+## Debts of this proposal
+
+- The packages extractor reads 4 fields and skips `db.new.articleId`.
+- The prune script takes one `--input`, so levels 1 to 9 need the merge script.
+- The `meta.program` default is written on the next save (a nit of Phase 2, F3).
