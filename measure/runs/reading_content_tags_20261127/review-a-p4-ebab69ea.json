@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_content_tags_20261127",
+  "phase": "Phase 4: Legacy library prune list",
+  "baseline_sha": "beba3d3da8c3dc90820ee2fc03fe1ef9dc9a2026",
+  "phase_base_sha": "beba3d3da8c3dc90820ee2fc03fe1ef9dc9a2026",
+  "role_base_sha": "ebab69ea8af7dba14c70540e44366ede39453b53",
+  "audited_head_sha": "ebab69ea8af7dba14c70540e44366ede39453b53",
+  "status": "pass",
+  "summary": "The prune rule and dry-run outputs match FR-4.x and accepted defaults. One nonblocking plan note still describes a resolved TypeScript failure.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] measure/tracks/reading_content_tags_20261127/plan.md: Task 4.3 still says PROJECT_CHECKS fails on two Red-test callbacks and requires a Red retry. Task 4.2 records that fix, and the clean audited tree passes TypeScript. Rationale: the current plan evidence contradicts its later remediation record."
+  ],
+  "evidence": [
+    "At audit start, git rev-parse HEAD and git rev-parse ebab69ea8af7dba14c70540e44366ede39453b53 both returned ebab69ea8af7dba14c70540e44366ede39453b53. git log ebab69ea..HEAD for the scoped paths returned no later commits.",
+    "The exact beba3d3d..ebab69ea scoped diff adds dashboard/scripts/propose-library-prune.ts and dashboard/__tests__/propose-library-prune.test.ts, and updates the track plan.",
+    "The implementation keeps printed, used, group-keep, package-referred, and no-use-data articles. It hides only published, non-draft, unprinted, zero-use, non-keep, unreferenced group members whose group keep exists in the input.",
+    "The script writes one JSON proposal to the requested --out path. It imports only fs and path, reads the supplied files, and does not access database clients, credentials, environment variables, or network APIs.",
+    "The clean-archive test run passed 36 tests. ESLint and npx tsc --noEmit exited 0. The Red test changed from commit 886275e7 only by two unknown[] callback annotations at lines 655 and 671.",
+    "The printed-rule mutant failed 20 tests and passed 16; Green records that the restore comparison succeeded. The current tests include behavior-flipping mutants for printed status, use, group keep, package reference, group target, and missing use data.",
+    "The real-data runs produced levels 1–4: 209 keep, 91 hide, 300 total; levels 5–9: 230 keep, 41 hide, 271 total. An independent recomputation matched both keep and hide sets exactly.",
+    "Across all 132 hide candidates, no article was printed, in use, a group keep, package-referred, draft, or unpublished. Every group keep existed and remained kept. Each had use at least equal to its hide candidate and ranked best by use, approval, and creation date.",
+    "Both outputs contain no passage, student-data, per-article use-counter, or timestamp fields. All CLI output files and test temporary files stayed under /home/daniebo/.cache/p4-review-a/.",
+    "The test, implementation, plan, and prune-input notes each contain zero Thai characters. The test confirms that its output omits the fixture passage and disallowed keys.",
+    "The scratch build-graph update indexed proposePrune. Its graph query had no caller edges; rg shows the test calls it and main uses it. This is a standalone CLI export, so no production caller is expected.",
+    "Plan lines 92 and 98 conflict: Task 4.2 records the typing fix and a successful type-check, while Task 4.3 still says the same type errors need a future Red retry."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git rev-parse HEAD; git rev-parse ebab69ea8af7dba14c70540e44366ede39453b53; git log ebab69ea8af7dba14c70540e44366ede39453b53..HEAD -- <scoped paths>' (HEAD equals audited SHA; no later scoped commit)",
+    "git diff --name-status beba3d3da8c3dc90820ee2fc03fe1ef9dc9a2026 ebab69ea8af7dba14c70540e44366ede39453b53 -- dashboard/scripts/propose-library-prune.ts dashboard/__tests__/propose-library-prune.test.ts measure/tracks/reading_content_tags_20261127",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'TMPDIR=/home/daniebo/.cache/p4-review-a/tmp CI=true npx vitest run __tests__/propose-library-prune.test.ts && npx eslint scripts/propose-library-prune.ts __tests__/propose-library-prune.test.ts --no-error-on-unmatched-pattern && npx tsc --noEmit' (36 passed; lint and type-check exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/.cache/p4-review-a/clean-ebab69ea/dashboard && npx tsx scripts/propose-library-prune.ts --input ../docs/content-plans/data/legacy-levels-1-4-2026-10-02.json --groups ../docs/content-plans/data/duplicates-levels-1-4.json --packages /home/daniebo/.cache/p4-review-a/package-ids.json --out /home/daniebo/.cache/p4-review-a/p4-1-4.json && npx tsx scripts/propose-library-prune.ts --input ../docs/content-plans/data/legacy-levels-5-9-2026-10-08.json --groups ../docs/content-plans/data/duplicates-levels-5-9.json --packages /home/daniebo/.cache/p4-review-a/package-ids.json --out /home/daniebo/.cache/p4-review-a/p4-5-9.json' (209/91/300 and 230/41/271)",
+    "Independent Python recomputation over both immutable inventories, group files, package IDs, and generated proposals (both exact keep/hide set comparisons passed; zero hide-rule, group-keep, best-article, or forbidden-output-key findings)",
+    "git diff --unified=0 886275e7 ebab69ea8af7dba14c70540e44366ede39453b53 -- dashboard/__tests__/propose-library-prune.test.ts (only two type annotations changed)",
+    "git show ebab69ea:dashboard/scripts/plan-dedup.ts | rg -n -A4 -B4 'activityLogs|approved|createdAt|sort|use' (dedup ranking is use, approval, then newest)",
+    "git show ebab69ea:<script|test|plan|prune-inputs> | python3 Thai-character count (all four counts are zero)",
+    "repo-graph update on the cache graph; repo-graph inspect proposePrune; rg -n 'proposePrune\\(' on the clean archive (graph indexed the export; test and CLI are its callers)"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/propose-library-prune.test.ts",
+    "dashboard/scripts/propose-library-prune.ts",
+    "measure/tracks/reading_content_tags_20261127/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The independent recomputation exactly matched both outputs and found no invalid hide candidates or non-best group keeps."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "The clean-archive Vitest run passed 36 tests, including rule cases, write-scope checks, deterministic output, and behavioral mutants."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The scoped diff changes only the new prune script, its tests, and Phase 4 plan evidence."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The clean run and both independent data comparisons passed, but plan.md retains a resolved type-check failure."
+    }
+  ]
+}
