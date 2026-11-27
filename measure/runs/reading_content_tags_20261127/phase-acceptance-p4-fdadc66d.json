@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "reading_content_tags_20261127",
+  "phase": "Phase 4: Legacy library prune list",
+  "baseline_sha": "beba3d3da8c3dc90820ee2fc03fe1ef9dc9a2026",
+  "phase_base_sha": "beba3d3da8c3dc90820ee2fc03fe1ef9dc9a2026",
+  "role_base_sha": "fdadc66dc03c72d0ddbb3aea991dc158ab8beb62",
+  "audited_head_sha": "fdadc66dc03c72d0ddbb3aea991dc158ab8beb62",
+  "status": "pass",
+  "summary": "Tasks 4.1 to 4.3 and 4.5 are [x] with commit evidence, and Task 4.4 is a correct [b] deferred:deletion. The 9-file PROJECT_TESTS (98 tests), PROJECT_LINT, and PROJECT_CHECKS pass. The committed script reproduces the committed proposal byte for byte (sha256 05db29c3...). An independent recomputation matches all 132 hide and 439 keep candidates, and an audit of the hide set finds no rule violation. One Major finding concerns the decision memo for Daniel: it does not state that the use counts are from 2026-10-02 and 2026-10-07, before the cutover. The PM should add one line before the Google Task opens. Four Nits remain.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] phase-acceptance: The decision memo for Daniel (~/Desktop/handoff/library-prune-proposal-2026-11-28/README.md) and the track README do not say how old the use counts are. The inventories come from the legacy production database: 2026-10-02 for levels 1 to 4 and the export of 2026-10-07 for levels 5 to 9. Both predate the cutover of 2026-10-20 (Workbooks AGENTS.md). Student use of the new build since then is not counted. The memo says 'Keep every article that students use' and 'Hide an unused ... article', with no date. Rationale: the dated file names appear only in the track README table and in the proposal source field, so Daniel can read an old basis as the current one. Hiding is reversible and nothing is hidden before approval. Fix: one plain line in the handoff README before the PM opens the Google Task (the dates, that later use is not counted, and that the hide step checks current use first), or a newer export from the PM.",
+    "F2 [Nit] phase-acceptance: hide-candidates.csv has the columns level, id, title, reason, and similar_to_keep_id. It has no type or genre column. For 23 of the 132 hide candidates the kept similar article has the other type (17 fiction hidden with a nonfiction keep, 6 nonfiction hidden with a fiction keep). 44 more differ in genre only. After the hide, no level-and-type pair is empty, but 4 level-5 genre labels have no shown article: Arts (2), Gardening (2), Games (1), Outdoor Activities (1). Rationale: the rule hides by similarity group only. Daniel can answer 'approve except <ids>', and the type and genre columns would help him do it.",
+    "F3 [Nit] phase-acceptance: plan.md has gate-commands blocks for Phases 1 and 2 only. Phase 4 names no PROJECT_TESTS block. The claim 'PROJECT_TESTS exit 0 (9 files, 98 tests)' counts the 6 Phase 1 files plus reading-bank-rule, reading-bank-store, and propose-library-prune, and the plan names none of these. The plan PROJECT_LINT covers lib/lesson-package and export-tags.ts, while the coder lint covered the Phase 4 script and test. Rationale: A5 text gap. The claim is true for the files that were run (reproduced here), but the written gate would skip the Phase 4 files.",
+    "F4 [Nit] phase-acceptance: Task 4.5 is [x], but measure/tech-debt.md was not updated (the plan says it was skipped because the file has 50 lines). The accepted Nits of Phases 1 and 2 stay in plan.md notes only, and the registry holds no row for this track. Rationale: the file merges low rows to stay at 50 lines. Merge two rows and add one row for this track at closeout.",
+    "F5 [Nit] phase-acceptance: The tests have three small gaps. (a) No test covers a hide candidate whose group keep is a draft or unpublished article; the script would hide the member and leave the group with no shown article. The real data has 0 such groups (0 of 408 left empty). (b) The comment at the head of the Red test lists the rule order 4 to 6 differently from its own assertion; Green followed the assertion, and the real data has no case where the order matters. (c) The static source test forbids fetch( but not http or net modules; the script imports only fs and path."
+  ],
+  "evidence": [
+    "Scope decision: Review B and Review C do not apply. The script reads files only: no auth, no network, and no user input beyond a CLI path. UX_REQUIRED=never. The deletion risk is covered by Review A at ebab69ea and by the independent recomputation of this run. Adversarial coverage is the rule, boundary, and mutant cases of propose-library-prune.test.ts (36 tests), which I judged sound apart from the F5 gaps.",
+    "Head freshness: fdadc66d resolves to fdadc66dc03c72d0ddbb3aea991dc158ab8beb62 and equals HEAD. git log fdadc66d..HEAD over dashboard, measure/tracks/reading_content_tags_20261127, docs/content-plans, content/primary, and graph.db returned 0 commits. The working tree has no change in the P4 script, test, or proposal.",
+    "Tasks: plan.md at fdadc66d has Tasks 4.1, 4.2, 4.3, and 4.5 [x] with commits c559f81b, 886275e7, 03bce81b, and 2e739084. All four exist and match their subjects. Task 4.4 is [b] with deferred:deletion, which is correct for Daniel's deletion gate. The handoff folder ~/Desktop/handoff/library-prune-proposal-2026-11-28/ exists for the PM to open the Google Task.",
+    "Gate PROJECT_TESTS (the 9 files: lesson-package-tag-export, reading-key-adoption, reading-key-integrity, reading-key-id-class, reading-key-export-unchanged, lesson-package-files, reading-bank-rule, reading-bank-store, propose-library-prune): in the working tree, which equals the audited head, 9 files and 98 passed, exit 0. On the clean export 97 passed and 1 failed: the test 'writes only inside the output directory and changes no tracked file' runs git status, and the export has no .git folder. The vitest JSON report holds 0 Thai characters. Counts by file: files 4, tag-export 8, prune 36, bank-rule 15, bank-store 3, adoption 5, export-unchanged 2, id-class 17, integrity 8.",
+    "Gate PROJECT_LINT, run wider than the plan: eslint over lib/lesson-package, scripts/export-tags.ts, scripts/propose-library-prune.ts, and the three Phase 2 and 4 test files exited 0 on the clean export. Gate PROJECT_CHECKS (tsc --noEmit) exited 0.",
+    "Red test: git diff --unified=0 886275e7 fdadc66d over propose-library-prune.test.ts shows only two lines, 655 and 671, where (c) became (c: unknown[]). The file has two commits, 886275e7 and ebab69ea. Run against the code at the Red commit, the test gives 36 failed and 0 passed, as the plan says.",
+    "Reproduction of the proposal: the committed merge-prune-inputs.mjs and extract-package-article-ids.mjs regenerated the merged inventory, the merged groups, and the package ids on the clean export. Their sha256 equal the README values and the p4-coder cache copies (e57a4004..., 70c491b6..., 05f084ac...). Running the committed script on the cache copies gave a file with sha256 05db29c34715eb18c3c45088610ab735b640742dae6567ee2d8a779442a4531b, which equals the committed proposal byte for byte (cmp). A run on my regenerated inputs equals the committed file apart from generatedFrom. Every input, script, and output sha256 of the README table matches.",
+    "Counts: keep 439, hide 132, total 571 (levels 1 to 4: 209, 91, 300; levels 5 to 9: 230, 41, 271). The per-level table of the README matches. The reasons are group keep 350, in use 61, printed 28, and similar to a kept article 132.",
+    "Independent recomputation (python, written as set algebra, not as the script's decision function) over the 571 articles, 408 groups, and 250 package ids: the hide set equals the proposal hide set (132), and the keep set equals the proposal keep set (439). The audit of the 132 hide candidates found 0 printed, 0 used, 0 without use data, 0 draft or unpublished, 0 package-referred, 0 that are group keeps, 0 whose group keep is missing, hidden, or not shown, and 0 with a reason that differs from the group keep. Every hide candidate and its keep are at the same raLevel and cefrLevel. 0 of 408 groups are left with no shown article.",
+    "Package keep list: the four fields of the extractor (meta.replaces, meta.printed.articleId, db.legacy.articleId, locales.articleId) exist in schema.ts (lines 67, 32, 228 and 239, and 253 and 278). inject/legacy.ts line 170 uses the same first three. db.new.articleId is correctly left out: it is a new-build id. A broad scan of all 874 package JSON files and the 64 printed project files for any article id of the inventory finds 206 ids in the packages, the same 206 that the extractor finds, and 28 in the printed projects. 0 of the 132 hide candidates is among them. The README claims (250 ids, 206 in the inventory, 44 outside, 145 group keep, 33 in use, 28 printed) hold.",
+    "Privacy and Thai: every proposal item has only id, raLevel, title, and reason; the longest title has 51 characters; the proposal holds no passage, summary, student, or timestamp key. 0 Thai characters in the 16 P4 commits (added lines and messages), in 15 P4 files (script, test, plan, prune-inputs.md, proposal, README, two helper scripts, pass-plan.md, lessons-learned.md, logs, Review A), in the handoff README, hide-candidates.csv, MANIFEST.txt, and the handoff copy of the proposal.",
+    "Handoff folder: sha256sum -c MANIFEST.txt reports OK for README.md, prune-proposal.json, and hide-candidates.csv. MANIFEST.txt itself has sha256 f0725093cffa9f25066861e0f1c97aa3f24eb9ee12b8c7947f1c0e80e0f1aafa. The handoff copy of the proposal equals the committed file (05db29c3...). The CSV has 132 rows. The README states the decision plainly: 'The articles are hidden, not deleted', 'Nothing is hidden before you approve', and three plain answers (approve all, approve except <ids>, not now). The age of the use data is missing (F1).",
+    "FR and strategy map: FR-4.1 is met (the script imports only fs and path; the static test forbids pg, prisma, DATABASE_URL, drizzle, and fetch; the write test shows exactly one write, inside the given directory). FR-4.2 is met (no hide action exists in code; Task 4.4 is a gate; the proposal says it hides nothing before approval). FR-4.3 needs no new text. Test strategy Phase 4: a fixture in and a proposal out, deterministic order and two runs with equal bytes, the static test, the write path test, and candidates only. All pass.",
+    "Plan claims (A5): Task 4.2 '36 tests, exit 1, 36 failed' reproduced. Round 3 and Task 4.3 '36 passed', 'PROJECT_TESTS 98 passed', and the dry-run counts reproduced. The F1 Nit of Review A (a stale tsc note in Task 4.3) is fixed in the plan text. This role did not repeat the printed-rule mutant of the Green log (exit 1, 20 failed, 16 passed, restore cmp 0): its shell denied editing a scratch copy in the Phase 1 and Phase 2 acceptances, so it did not retry. Review A confirms the behavior flips of M1 to M6 in the tests.",
+    "Track-wide: no P4 script references /mastery-advantage. That repository shows 21 changed paths, all from other tracks (outcome_table_primary, GL, YL, and others). Not repeated: a wide regression of the other test files, because P4 adds one standalone script and its test and changes no shared code (git diff of dashboard from beba3d3d to fdadc66d shows only those two files).",
+    "A3, A4, A6, A7 do not apply: the commits of this track in the range touch no contract tests, filters, or measure/tracks.md."
+  ],
+  "commands": [
+    "git rev-parse fdadc66d; git log fdadc66d..HEAD -- <P4 paths> (0 commits); git diff and git show on fdadc66d for the script, test, proposal, README, helper scripts, plan, and logs",
+    "git archive fdadc66d dashboard docs measure/tracks/reading_content_tags_20261127 content/primary/tags.json primary ':(glob)content/primary/**/*.json' | tar -x -C /home/daniebo/.cache/p4-accept/ws; git archive 886275e7 dashboard into /red; ln -s node_modules and mastery-advantage (exit 0; 874 package JSON files)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run <the 9 files> --reporter=verbose --reporter=json --outputFile.json=/home/daniebo/.cache/p4-accept/project-tests.json' on the export (exit 1; 97 passed, 1 failed from the missing .git folder; Thai count of the JSON report 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && TMPDIR=/home/daniebo/.cache/p4-accept/tmp CI=true npx vitest run <the 9 files>' in the working tree (exit 0; 9 files; 98 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx eslint lib/lesson-package scripts/export-tags.ts scripts/propose-library-prune.ts __tests__/propose-library-prune.test.ts __tests__/reading-bank-rule.test.ts __tests__/reading-bank-store.test.ts --no-error-on-unmatched-pattern' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsc --noEmit' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node merge-prune-inputs.mjs <dir>; node extract-package-article-ids.mjs <file>; sha256sum; npx tsx scripts/propose-library-prune.ts --input ... --groups ... --packages ... --out /home/daniebo/.cache/p4-accept/rerun-p4coder.json; cmp with the committed proposal; second run on regenerated inputs' (exit 0; BYTES_EQUAL_TO_COMMITTED_PROPOSAL)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/propose-library-prune.test.ts' on the export of 886275e7 (exit 1; 36 failed)",
+    "python3 -I scripts (read only): independent recomputation of the hide and keep sets; audit of the 132 hide candidates; type, genre, and level-genre analysis; broad scan of package and printed project JSON for inventory ids; Thai counts over 16 commits and 15 files and over the handoff folder; sha256sum -c MANIFEST.txt in the handoff folder"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/propose-library-prune.test.ts",
+    "dashboard/scripts/propose-library-prune.ts",
+    "measure/tracks/reading_content_tags_20261127/prune-proposal.json",
+    "measure/tracks/reading_content_tags_20261127/prune-proposal-README.md",
+    "measure/tracks/reading_content_tags_20261127/extract-package-article-ids.mjs",
+    "measure/tracks/reading_content_tags_20261127/merge-prune-inputs.mjs",
+    "measure/tracks/reading_content_tags_20261127/plan.md",
+    "measure/lessons-learned.md",
+    "measure/runs/reading_content_tags_20261127/ (mid-red-p4.log, jr-green-p4.log, coder-p4-gate.log, review-a-p4-ebab69ea.json and .log)"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "dashboard/scripts/propose-library-prune.ts: my independent recomputation equals the proposal for all 571 articles and the hide audit finds 0 violations, but the decision memo omits the age of the use counts (F1) and the script does not require a shown group keep (F5)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "propose-library-prune.test.ts: 36 of 36 failed at the Red commit, 98 passed in the 9-file gate, and M1 to M6 flip single fields; no test covers a group keep that is not shown (F5)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The script and test are the plan; the two helper scripts (merge and extract) and the dated memo folder are small documented extras that the single-input CLI and the package keep rule need."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every plan count was reproduced by command: 98 passed, 36 failed at Red, all 11 sha256 values of the README table matched, cmp equal to proposal sha256 05db29c3..., 0 Thai characters over 16 commits."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "unknown",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Its recomputation of the keep and hide sets reproduced here (132 and 439); its audited head ebab69ea predates the proposal and the extractor, which this run checked, and it did not report the age of the use data (F1)."
+    }
+  ]
+}
