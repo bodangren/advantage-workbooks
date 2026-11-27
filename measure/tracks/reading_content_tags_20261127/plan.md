@@ -110,7 +110,6 @@ Every gate command runs inside ONE wrapper (see the gate commands at the top of 
   Memo and proposal: ~/Desktop/handoff/library-prune-proposal-2026-11-28/ (MANIFEST sha256 b4c913e1977bbf5bfc9915392138b3d1e8bfa9d4ec191ac289921fa51c8e6eb7; Drive folder 1dM6RR7pFI0ONEOAvTFRhVO3WictPN3DG).
 - [x] Task 4.6: Hide the 132 candidates: hide only, never delete rows; a dry run with the count; the real run; a read-back that shows 132 hidden and 439 visible. (commit 8e9f1a11)
   Evidence: database `primary_v2`, `articles.is_draft = true` (the Read page list filters `is_draft = false`); 0 rows deleted; the legacy database got no write. Script and plan: commit 4ddcad5b (`dashboard/scripts/hide-library-articles.ts`, `hide-plan.md`, `hide-ids.json` sha256 e5ff91fd...). Dry run (commit a6a9cca9): 132 found of 132, 0 not found, 0 unexpected, 0 already hidden. Backup: Cloud SQL backup 1795816446602 (SUCCESSFUL) and the row export in `~/.cache/p46/` (manifest sha256 409f7034...). Apply: UPDATE row count 132 in one transaction. Read-back: 132 hidden, inventory 439 visible of 571, keep articles hidden 0, other 494 articles unchanged (fingerprint). Log: `measure/runs/reading_content_tags_20261127/hide-log-20261128.md` (commit 8e9f1a11). Tests 11 passed; eslint and tsc exit 0.
-- [b] Task: the snapshot stays at the Thai-free version. The Thai titles belong to Mastery. Adopting them needs the Thai gate: Daniel's Thai check of the 258 titles is Mastery's Task, not a Task of this track (deferred:mastery).
 - [x] Task 4.5: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS. Update `measure/lessons-learned.md` and `measure/tech-debt.md`. Report "facts changed" to the PM (an empty list is valid). Commit the phase. (commit 2e739084)
   Evidence (commit 2e739084): PROJECT_TESTS exit 0 (9 files, 98 tests passed); PROJECT_LINT exit 0; PROJECT_CHECKS (`tsc --noEmit`) exit 0. Each ran in one heavy-run wrapper. Outputs: `/home/daniebo/.cache/p4-coder/gate-tests.txt`, `gate-lint.txt`, `gate-tsc.txt`. Log: `measure/runs/reading_content_tags_20261127/coder-p4-gate.log`. Review A passed at ebab69ea (`measure/runs/reading_content_tags_20261127/review-a-p4-ebab69ea.json`; commit ff8a6f38).
   `measure/lessons-learned.md` got 1 line (the file has 50 lines). `measure/tech-debt.md` was skipped: it already has 50 lines.
@@ -124,4 +123,8 @@ Phase acceptance PASS 2026-11-28 at fdadc66d (claude-agent/sonnet#xhigh, result 
 
 - Task 4.4: the prune proposal before any hide (deletion class). Task cVE0OUh5R2NCZDBYbTRzTA. The memo is in ~/Desktop/handoff/library-prune-proposal-2026-11-28/. Daniel answered yes on 2026-11-28 (hide the 132, hide only).
 - Phase 3 candidates: marked in `pass-plan.md` when a task needs a spend, a deletion, Thai text, or a public date.
-- Thai titles of the key: Mastery owns the 258 titles. Daniel's Thai check is Mastery's Task. This track keeps the Thai-free snapshot (deferred:mastery).
+- Thai titles of the key: Mastery owns the 258 titles. Daniel's Thai check is Mastery's card. This track keeps the Thai-free snapshot (see the Backlog note below).
+
+## Backlog (out of scope of this track)
+
+Note: the Reading key snapshot stays at the Thai-free version. The 258 Thai titles belong to Mastery; Daniel's Thai check is Mastery's card reading_objectives_thai_20261127. When Mastery delivers, a later task adopts the new snapshot (needs the Thai gate then).
