@@ -99,28 +99,34 @@ describe('the data file', () => {
 });
 
 /*
- * Review B remediation (Task 4.7). The script has no exported validation or apply seam today.
- * These tests therefore use three exports that Green must add in Task 4.8:
- *   assertApprovedIds(buf)                 -> throws a named error on a different sha256
- *   assertTargetDatabase(name)             -> throws a named error unless name is primary_v2
- *   applyHide(client, ids, mapped, levels) -> runs the transaction through a pg-like client
- * requiredExport() gives a named Red failure until those exports exist. No database,
- * secret, or network is used; the client below records commands only.
+ * Review B remediation (Task 4.7 and round 2 F4). applyHide must read the mapped rows
+ * inside the transaction with FOR UPDATE, so a concurrent level change is caught.
+ * The recording client serves that locked read and records every command.
+ * No database, secret, or network is used.
  */
 
 const APPROVED_IDS_SHA256 = 'e5ff91fd6268068e8c8d8d102b56c3a092b8f4e9d4a1401e1cd0096540369a53';
 const TRACK_DIR = path.join(__dirname, '../../measure/tracks/reading_content_tags_20261127');
 
-type QueryResult = { rows: unknown[]; rowCount: number | null };
+interface LockedRow {
+    legacy_id: string;
+    new_id: string;
+    is_draft: boolean;
+    ra_level: number | null;
+}
+interface QueryResult {
+    rows: unknown[];
+    rowCount: number | null;
+}
 interface HideClient {
     query(sql: string, params?: unknown[]): Promise<QueryResult>;
 }
 type AssertIds = (buf: Buffer | string) => void;
 type AssertDatabase = (name: string) => void;
-type ApplyHide = (client: HideClient, ids: string[], mapped: MappedRow[], levels?: Map<string, number>) => Promise<number>;
+type ApplyHide = (client: HideClient, ids: string[], levels?: Map<string, number>) => Promise<number>;
 
 /**
- * Returns a named export that Green adds, or fails with a clear Red reason.
+ * Returns a named export that Green added, or fails with a clear reason.
  * @param name The export name.
  * @returns The exported function.
  */
@@ -131,17 +137,39 @@ function requiredExport<T>(name: string): T {
 }
 
 /**
- * Builds a pg-like client that records commands and returns a chosen UPDATE row count.
- * @param updateRowCount The row count returned for the UPDATE.
+ * Builds locked rows that match the plan fixture.
+ * @param n The number of rows.
+ * @param changedIndex The row index whose level changes, or -1 for no change.
+ * @returns The rows as returned by a locked SELECT.
+ */
+function lockedRows(n: number, changedIndex = -1): LockedRow[] {
+    return rows(n).map((r, i) => ({
+        legacy_id: r.legacyId,
+        new_id: r.newId,
+        is_draft: r.isDraft,
+        ra_level: i === changedIndex ? 5 : r.raLevel,
+    }));
+}
+
+/**
+ * Builds a pg-like client that records commands and serves the locked read.
+ * @param options.updateRowCount The UPDATE row count; 132 by default.
+ * @param options.lockedRows The rows returned by the locked SELECT; the plan fixture by default.
  * @returns The client and the commands it recorded.
  */
-function recordingClient(updateRowCount: number): { client: HideClient; calls: string[] } {
+function recordingClient(options: { updateRowCount?: number; lockedRows?: LockedRow[] } = {}): { client: HideClient; calls: string[] } {
     const calls: string[] = [];
+    const updateRowCount = options.updateRowCount ?? 132;
+    const locked = options.lockedRows ?? lockedRows(132);
     const client: HideClient = {
         async query(sql: string): Promise<QueryResult> {
             const command = sql.trim().split(/\s+/)[0].toLowerCase();
             calls.push(command);
             if (command === 'begin' || command === 'commit' || command === 'rollback') return { rows: [], rowCount: null };
+            if (command === 'select') {
+                if (!/for\s+update/i.test(sql)) throw new Error(`locked read must use FOR UPDATE: ${sql}`);
+                return { rows: locked, rowCount: null };
+            }
             if (command === 'update') return { rows: [], rowCount: updateRowCount };
             throw new Error(`unexpected query: ${sql}`);
         },
@@ -177,21 +205,42 @@ describe('apply-path guards (Review B F1)', () => {
     });
 });
 
-describe('apply transaction with a mocked client (Review B F3)', () => {
+describe('apply transaction with a mocked client (Review B F3 and F4)', () => {
     it('rolls back and never commits or deletes when the UPDATE row count differs from the plan', async () => {
         const applyHide = requiredExport<ApplyHide>('applyHide');
-        const { client, calls } = recordingClient(131);
-        await expect(applyHide(client, ids132, rows(132))).rejects.toThrow(/row count/i);
-        expect(calls).toEqual(['begin', 'update', 'rollback']);
+        const { client, calls } = recordingClient({ updateRowCount: 131 });
+        await expect(applyHide(client, ids132)).rejects.toThrow(/row count/i);
+        expect(calls).toEqual(['begin', 'select', 'update', 'rollback']);
         expect(calls).not.toContain('commit');
         expect(calls).not.toContain('delete');
     });
 
     it('commits when the UPDATE row count matches the plan', async () => {
         const applyHide = requiredExport<ApplyHide>('applyHide');
-        const { client, calls } = recordingClient(132);
-        await expect(applyHide(client, ids132, rows(132))).resolves.toBe(132);
-        expect(calls).toEqual(['begin', 'update', 'commit']);
+        const { client, calls } = recordingClient({ updateRowCount: 132 });
+        await expect(applyHide(client, ids132)).resolves.toBe(132);
+        expect(calls).toEqual(['begin', 'select', 'update', 'commit']);
+        expect(calls).not.toContain('delete');
+    });
+
+    it('refuses when the locked read finds 131 rows', async () => {
+        const applyHide = requiredExport<ApplyHide>('applyHide');
+        const { client, calls } = recordingClient({ lockedRows: lockedRows(131) });
+        await expect(applyHide(client, ids132)).rejects.toThrow(/not found/i);
+        expect(calls).toEqual(['begin', 'select', 'rollback']);
+        expect(calls).not.toContain('update');
+        expect(calls).not.toContain('commit');
+        expect(calls).not.toContain('delete');
+    });
+
+    it('refuses when a locked row has a changed level', async () => {
+        const applyHide = requiredExport<ApplyHide>('applyHide');
+        const levels = new Map(ids132.map((i) => [i, 3] as [string, number]));
+        const { client, calls } = recordingClient({ lockedRows: lockedRows(132, 6) });
+        await expect(applyHide(client, ids132, levels)).rejects.toThrow(/level/i);
+        expect(calls).toEqual(['begin', 'select', 'rollback']);
+        expect(calls).not.toContain('update');
+        expect(calls).not.toContain('commit');
         expect(calls).not.toContain('delete');
     });
 });
