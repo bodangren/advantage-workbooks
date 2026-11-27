@@ -22,13 +22,26 @@ const GRAPHS = {
 };
 
 interface Snapshot {
+    schemaVersion: string;
     source: { sha256: string };
     rowsSha256: string;
-    rows: unknown[];
+    rows: Record<string, unknown>[];
+}
+
+interface PublishedKey {
+    schemaVersion: string;
+    rows: Record<string, unknown>[];
 }
 
 function snapshot(): Snapshot {
     return JSON.parse(fs.readFileSync(SNAPSHOT_FILE, 'utf8')) as Snapshot;
+}
+
+/** One row without the Thai title, which belongs to the Mastery repository. */
+function withoutTitleTh(row: Record<string, unknown>): Record<string, unknown> {
+    const fields = { ...row };
+    delete fields.titleTh;
+    return fields;
 }
 
 /** A parsed fixture package that carries the given target objectives on the article and every question. */
@@ -52,11 +65,12 @@ describe('snapshot hash', () => {
         expect(hash(changed)).not.toBe(snap.rowsSha256);
     });
 
-    it.skipIf(!fs.existsSync(PUBLISHED_FILE))('holds the rows of the published file when the published file has the recorded sha256', () => {
-        const raw = fs.readFileSync(PUBLISHED_FILE);
+    it.skipIf(!fs.existsSync(PUBLISHED_FILE))('holds every published row field except titleTh and keeps the snapshot Thai-free', () => {
+        const published = JSON.parse(fs.readFileSync(PUBLISHED_FILE, 'utf8')) as PublishedKey;
         const snap = snapshot();
-        if (crypto.createHash('sha256').update(raw).digest('hex') !== snap.source.sha256) return; // a newer release: the snapshot is a copy of the recorded one
-        expect((JSON.parse(raw.toString('utf8')) as { rows: unknown[] }).rows).toEqual(snap.rows);
+        expect(published.schemaVersion).toBe(snap.schemaVersion);
+        expect(published.rows.map(withoutTitleTh)).toEqual(snap.rows.map(withoutTitleTh));
+        for (const row of snap.rows) expect(row.titleTh, String(row.id)).toBeNull();
     });
 });
 

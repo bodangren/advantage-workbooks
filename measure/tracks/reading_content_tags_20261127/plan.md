@@ -6,8 +6,10 @@ Order: P1, P2, P3, P4. P2 needs P1 (the AR and AL ids). P3 and P4 can start afte
 
 ## Gate commands (orchestrator environment)
 
+### Phase 1 gate commands
+
 ```bash
-PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/lesson-package-tag-export.test.ts __tests__/reading-key-adoption.test.ts __tests__/reading-bank-rule.test.ts'
+PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/lesson-package-tag-export.test.ts __tests__/reading-key-adoption.test.ts __tests__/reading-key-integrity.test.ts __tests__/reading-key-id-class.test.ts __tests__/reading-key-export-unchanged.test.ts __tests__/lesson-package-files.test.ts'
 PROJECT_LINT='set -o pipefail; cd dashboard && npx eslint lib/lesson-package scripts/export-tags.ts --no-error-on-unmatched-pattern'
 PROJECT_CHECKS='set -o pipefail; cd dashboard && npx tsc --noEmit'
 ```
@@ -21,7 +23,7 @@ Every gate command runs inside ONE wrapper: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFL
 - [x] Task 1.3: Green. Commit the snapshot (for example `docs/content-plans/data/reading-objectives-l1-6.snapshot.json`) with the recorded sha256, in the form of `workbooks-a1-a2-keys.snapshot.json` of the Mastery repository. (commit 094928e5)
 - [x] Task 1.4: Green. Make `schema.ts`, `tag-export.ts`, `export-tags.ts`, and `checks.ts` read the adult ids from the snapshot (key ids are data, not a new pattern in code). (commit 9502cca8)
 - [x] Task 1.5: Prove no change: regenerate `content/primary/tags.json` to a temp path and compare it with the committed file. The two are byte-identical for existing books. (commit 9502cca8 proved the code change adds nothing; commit 3724b2c4 refreshed the committed file; a fresh regeneration to a temp path now equals the committed file apart from `generatedAt`; evidence in Phase 1 Green evidence)
-- [x] Task 1.6: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS. Commit the phase. (commit 9502cca8; Review A round 3 remediation commit cfa7b7b3; evidence below)
+- [x] Task 1.6: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS. Commit the phase. (commit 9502cca8; Review A round 3 remediation commit cfa7b7b3; remediation round 4: Green 32 passed, project tests 44 passed, lint and type check exited 0; evidence below)
 
 ### Phase 1 evidence
 
@@ -36,9 +38,16 @@ Every gate command runs inside ONE wrapper: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFL
 - Task 1.5: `measure/runs/reading_content_tags_20261127/p1-task-1.5-tags-compare.txt`. Regeneration to `/tmp/rct-p1/tags.json`: 800 packages, 250 injected, 300 objectives. Against the committed file the diff has `generatedAt` and 2 packages: `bank-7/64` (one more supporting id, `R32.8`) and `bank-8/51` (title). Both package files changed on 2026-10-08, after the committed `tags.json` (2026-10-07). The pre-change code (`72666329`) and the new code give the same output with `generatedAt` removed (sha256 `b2b107b3...6aeb`). So Task 1.4 changes nothing for existing books. The committed `content/primary/tags.json` is not byte-identical to a fresh run today, from drift before this phase. The file was not changed. The orchestrator default (PM can reverse) refreshed the file in commit 3724b2c4: the diff was exactly `generatedAt`, `bank-7/64` (`R32.8`), and `bank-8/51` (title). The re-proof is in `p1-task-1.5-refresh.txt`: a fresh regeneration to `/tmp/rct-p1/tags2.json` differs from the committed file only in `generatedAt`. Tag tests after the refresh: `p1-tags-refresh-tests.txt`.
 - Task 1.6 gates, each in one heavy-run wrapper, exit 0: GREEN_TEST_COMMAND `CI=true npx vitest run __tests__/reading-key-adoption.test.ts` 5 passed (`p1-green-cmd.txt`). PROJECT_TESTS files `lesson-package-tag-export`, `reading-key-adoption`, `reading-key-integrity`: 21 passed (`p1-project-tests.txt`). All 36 test files that import `lesson-package` (serial, `--maxWorkers=1`): 606 passed (`p1-lesson-package-tests.txt`). PROJECT_LINT plus the new test file: exit 0 (`p1-lint.txt`). PROJECT_CHECKS `npx tsc --noEmit`: exit 0 (`p1-tsc.txt`). `reading-bank-rule.test.ts` does not exist yet (Phase 2).
 - Review A round 3 (implementation cfa7b7b3): F1 uses a dashboard snapshot copy with sha256 `719f0334...a3d4c`, byte-identical to the pinned docs snapshot. The new test checks the exact bytes. F2 treats every id that starts with a snapshot adult prefix as adult, then requires exact snapshot membership. The new test covers 16 id classes. GREEN_TEST_COMMAND passed 30 tests. PROJECT_TESTS passed 42 tests. PROJECT_LINT and PROJECT_CHECKS exited 0. `next build` exited 0. A fresh tag export matches the committed file except `generatedAt`.
-- `graph.db` is tracked. Implementation commit cfa7b7b3 updates it with `repo-graph`.
+- Remediation round 4 (2026-11-27): `dashboard/__tests__/reading-key-export-unchanged.test.ts` regenerates the production export for 16 pinned tracked packages. It compares the export with and without adult key entries, excludes `generatedAt`, and asserts no `AR` or `AL` id. `dashboard/__tests__/reading-key-integrity.test.ts` compares the published schema and every row field except `titleTh`, and asserts null snapshot titles. Mastery commit `1964725` added the Thai titles. The snapshot stays at the Thai-free version. Evidence: `measure/runs/reading_content_tags_20261127/jr-green-p1-r4.log`.
+- `graph.db` is tracked. Implementation commit cfa7b7b3 updates it with `repo-graph`. Remediation round 4 changes no structural TypeScript file.
 
 ## Phase 2: Question-bank rule
+
+### Phase 2 gate commands
+
+```bash
+PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/lesson-package-tag-export.test.ts __tests__/reading-key-adoption.test.ts __tests__/reading-key-integrity.test.ts __tests__/reading-key-id-class.test.ts __tests__/reading-key-export-unchanged.test.ts __tests__/lesson-package-files.test.ts __tests__/reading-bank-rule.test.ts'
+```
 
 - [ ] Task 2.1: Decide how a package is a Reading package (a field in `meta`, or the book name). Use an existing field if one exists. Record the choice in the track notes.
 - [ ] Task 2.2: Red. Write `dashboard/__tests__/reading-bank-rule.test.ts` for FR-2.1 to FR-2.5, with a Primary package that stays unchanged.
@@ -60,11 +69,11 @@ Every gate command runs inside ONE wrapper: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFL
 - [ ] Task 4.3: Green. Write `dashboard/scripts/propose-library-prune.ts`: input is an exported article list file (a file that a person or the PM supplies; the script never connects to a database); output is `measure/tracks/reading_content_tags_20261127/prune-proposal.json` with keep, hide candidates, and the reason for each.
 - [ ] Task 4.4: Daniel gate (deletion class): send `prune-proposal.json` to Daniel as a Google Task with a Drive link. Nothing is hidden before Daniel approves. Take the next item while the gate is open.
 - [b] Task 4.4 wait: the prune proposal for the legacy library is a deletion gate (deferred:deletion). Task pending, opens when prune-proposal.json exists.
-- [b] Task: the Thai titles of the 258 rows (`titleTh` null) belong to Mastery (deferred:mastery). Board entry 2026-11-27.
+- [b] Task: the snapshot stays at the Thai-free version. The Thai titles belong to Mastery. Adopting them needs the Thai gate: Daniel's Thai check of the 258 titles is Mastery's Task, not a Task of this track (deferred:mastery).
 - [ ] Task 4.5: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS. Update `measure/lessons-learned.md` and `measure/tech-debt.md`. Report "facts changed" to the PM (an empty list is valid). Commit the phase.
 
 ## Daniel gates in this track (the four gates only)
 
 - Task 4.4: the prune proposal before any hide (deletion class).
 - Phase 3 candidates: marked in `pass-plan.md` when a task needs a spend, a deletion, Thai text, or a public date.
-- Thai titles of the key (`titleTh` null): Daniel's own work, outside this track.
+- Thai titles of the key: Mastery owns the 258 titles. Daniel's Thai check is Mastery's Task. This track keeps the Thai-free snapshot (deferred:mastery).
