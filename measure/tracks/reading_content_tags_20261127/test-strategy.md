@@ -26,6 +26,11 @@ Track: `reading_content_tags_20261127`. Runner: vitest in `dashboard/` (`CI=true
 - The script writes only to the path that the caller gives.
 - The proposal holds no hide action, only candidates.
 
+## Phase 5: Thai titles (`dashboard/__tests__/reading-key-thai-titles.test.ts`)
+- Byte equality of both snapshot copies to the published key at Mastery commit 1964725.
+- Per-id equality of `titleTh` and `titleEn` to the approved CSV.
+- The tag export of existing books is unchanged (`reading-key-export-unchanged.test.ts`).
+
 ## Track-wide
 - No Thai characters in any track file.
 - `git status` shows no change in `/mastery-advantage` (read only).

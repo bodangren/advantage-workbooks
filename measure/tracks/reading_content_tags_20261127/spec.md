@@ -37,7 +37,7 @@ Track: `reading_content_tags_20261127`. Type: feature (classic FR list). Source:
 
 ## Out of scope
 
-- Thai titles of the key (Daniel, pending).
+- Thai titles of the key: Daniel approved them (Mastery card reading_objectives_thai_20261127, CSV sha256 `eafcd598b6e9d825523fd9f30fa652ad9e9ac1e51785f4e7a054b5ef9f328ddd`). The snapshot adopted them in Phase 5 (commit aa3fa798).
 - New article text, new art, and the Reading app code.
 - Any change in `/mastery-advantage`.
 - Any write to a database, any deploy.
