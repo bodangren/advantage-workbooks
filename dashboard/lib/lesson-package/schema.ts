@@ -54,6 +54,8 @@ export const PackageMetaSchema = z.object({
     brief: z.string().optional(),
     /** The app's `article.type`; default `fiction`. */
     appType: z.enum(['fiction', 'nonfiction']).optional(),
+    /** The content program. Existing packages default to `primary`. */
+    program: z.enum(['primary', 'reading']).default('primary'),
     /** Set for a printed lesson: the article, the vocabulary, and the printed questions are locked. */
     printed: PrintedSourceSchema.optional(),
     /**

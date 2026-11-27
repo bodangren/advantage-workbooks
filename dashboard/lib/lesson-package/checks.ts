@@ -79,6 +79,9 @@ const check = (id: string, label: string, problems: string[], failStatus: CheckS
     detail: problems.length ? problems.join('; ') : undefined,
 });
 
+const READING_BANK_MINIMUMS = { mcq: 10, saq: 3, laq: 1 };
+const READING_TARGET_QUESTION_MINIMUM = 2;
+
 /**
  * Turns a package into the text-check input.
  * @param pkg A parsed package.
@@ -291,6 +294,37 @@ export function checkPackage(input: unknown, ctx: PackageCheckContext): PackageR
         ];
         const left = todo.filter(([, n]) => n > 0).map(([name, n]) => `${name} (${n})`);
         checks.push(check('todo', 'Nothing left to write', left.length ? [`to write: ${left.join(', ')}`] : []));
+    }
+
+    if (pkg.meta.program === 'reading') {
+        const problems: string[] = [];
+        const packageName = `${pkg.meta.lesson} (${pkg.meta.key})`;
+        const known = ctx.objectiveIds;
+        const bankRules = [
+            { label: 'multiple-choice', questions: mcq, minimum: READING_BANK_MINIMUMS.mcq },
+            { label: 'short-answer', questions: saq, minimum: READING_BANK_MINIMUMS.saq },
+            { label: 'long-answer', questions: laq, minimum: READING_BANK_MINIMUMS.laq },
+        ];
+        for (const rule of bankRules) {
+            if (rule.questions.length < rule.minimum) {
+                problems.push(`${packageName}: ${rule.label} questions ${rule.questions.length} of ${rule.minimum} (missing ${rule.minimum - rule.questions.length})`);
+            }
+            for (const q of rule.questions) {
+                if (q.objectives.length === 0) problems.push(`${packageName}: ${rule.label} question ${q.id} has no objective`);
+                if (known) {
+                    const unknown = [...new Set(q.objectives)].filter((id) => !known.has(id));
+                    if (unknown.length) problems.push(`${packageName}: ${rule.label} question ${q.id} uses unknown objective ${unknown.join(', ')}`);
+                }
+            }
+        }
+        if (!known) problems.push(`${packageName}: no objective key given`);
+        for (const target of new Set(pkg.tags.targetObjectives)) {
+            const count = items.filter((q) => q.objectives.includes(target)).length;
+            if (count < READING_TARGET_QUESTION_MINIMUM) {
+                problems.push(`${packageName}: target objective ${target} has ${count} ${count === 1 ? 'question' : 'questions'} (missing ${READING_TARGET_QUESTION_MINIMUM - count}; need ${READING_TARGET_QUESTION_MINIMUM})`);
+            }
+        }
+        checks.push(check('reading-bank', 'Reading question bank', problems));
     }
 
     return { lesson: pkg.meta.lesson, title: pkg.meta.title, checks, text };
