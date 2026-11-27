@@ -1,6 +1,6 @@
 # Plan: Primary injector
 
-*Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+*Status: shelved, not done (PM 2026-11-27); reopen by moving the line from Shelved Tracks up to Active Tracks*
 *E12 real write: no write (decision 2026-11-27); C10 verified 248 of 250*
 
 Track: `primary_injector_20261001`

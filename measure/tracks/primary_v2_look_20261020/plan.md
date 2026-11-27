@@ -1,6 +1,6 @@
 # Plan: v2 workbook look (Chibi Quest) for Primary levels 5–9
 
-*Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+*Status: shelved, not done (PM 2026-11-27); reopen by moving the line from Shelved Tracks up to Active Tracks*
 *S6 waits for the Quest 5 articles and cover*
 
 Track: `primary_v2_look_20261020`. Spec: [spec.md](./spec.md).

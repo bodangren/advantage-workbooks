@@ -1,6 +1,6 @@
 # Plan: Levels 5–9 workbook lessons and online banks
 
-*Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+*Status: shelved, not done (PM 2026-11-27); reopen by moving the line from Shelved Tracks up to Active Tracks*
 
 Track: `levels_5_9_20261006`. Progression plan: `docs/content-plans/primary-levels-5-9-plan.md`.
 

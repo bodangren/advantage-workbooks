@@ -1,6 +1,6 @@
 # Plan: Storytime song videos w02 to w07, re-render with the Forge cast art
 
-*Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+*Status: shelved, not done (PM 2026-11-27); reopen by moving the line from Shelved Tracks up to Active Tracks*
 *reopen after Forge delivers the cast art for w02 to w07*
 
 Track: `storytime_song_video_rerender_20261127`

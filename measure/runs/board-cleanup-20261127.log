@@ -29,3 +29,17 @@ Commit: subject 'measure(board): shelve 7 tracks and keep 2 In progress (track_i
   sha: find it with: git log --grep board_cleanup_20261127 --format=%h -1
   Choice: the log is part of the commit, so it cannot hold its own sha. The reply carries the sha.
 Facts changed: none for company-facing text.
+
+CORRECTION 2026-11-27 (PM): commit f302cf98 put 7 unfinished tracks under measure/archive/. The panel shows
+  every archived track as Done, so shelved work looked finished. Fixed in a new commit.
+  The 7 tracks moved back with git mv to measure/tracks/. Only these 7 were moved to archive/ by f302cf98.
+  tracks.md: new heading '## Shelved Tracks' just above '## Archived Tracks'. The 7 entries sit under it,
+  marker [ ], Link to ./tracks/<track>/, status line '*Status: shelved, not done (PM 2026-11-27)*' and the
+  reopen text. The Active section keeps two live entries: storytime_l2_unit2_20261106, reading_content_tags_20261127.
+  The plan.md status line of each of the 7 now ends 'reopen by moving the line from Shelved Tracks up to Active Tracks'.
+  Counts (old rules, the 7 shelved tracks excluded from In progress and Done):
+    In progress 2, Shelved 7, Waits for PM 0, Done 57, Planned 4.
+  Under the old rules without that exclusion, 6 of the 7 show In progress and 1 shows Waits for PM,
+    until the panel reads the Shelved Tracks heading.
+  Guard: Task 1 of the archived cloud_migration plan was set to [~] for the edits and restored to [ ].
+  The unit 2 plan was not touched.
