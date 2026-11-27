@@ -1,0 +1,56 @@
+{
+  "status": "final",
+  "date": "2026-11-27",
+  "track_id": "storytime_l2_unit2_20261106",
+  "plan_tasks": ["5.5", "5.10"],
+  "auditor": "independent Claude session (Opus 5.5), report-only",
+  "proof": "~/Desktop/handoff/storytime-l2u2-proof-v3-2026-11-27/",
+  "manifest_sha256": "ba1a2f183fb49916fbb235d0f513e34673ee8f3900cdbceca9d91db327de3b72",
+  "manifest_check": "113 lines, 0 failed",
+  "base_proof": "~/Desktop/handoff/storytime-l2u2-proof-v2-2026-11-27/",
+  "base_manifest_sha256": "74b5ae2b17b1344d4d6e862945cbec693360775632f7df01ddf3ed8cf5a0ae75",
+  "maker_commit": "ddb12000",
+  "crops": "~/Desktop/handoff/storytime-l2u2-proof-v3-audit-2026-11-27/crops/",
+  "verdict": "FAIL pending pictures",
+  "gate_without_picture_items": "PASS",
+  "counts": {
+    "without_picture_items": {"blocker": 0, "major": 0, "minor": 3, "minor_ids": ["m-3", "m-7", "n-4"]},
+    "with_picture_items": {"blocker": 0, "major": 4, "major_ids": ["M-2", "M-3", "M-4", "M-5"], "minor": 6, "minor_ids": ["m-3", "m-7", "n-4", "m-4", "m-5", "n-3"]}
+  },
+  "new_findings": [],
+  "findings": [
+    {"id": "n-1", "item": "C1, C2", "severity": "minor", "status": "closed", "proof": "crops/letter-cells-600dpi-measure-v3.txt", "note": "Smallest gap from the inner top frame edge 2.12 mm (f); every letter 1.5 mm or more."},
+    {"id": "n-2", "item": "C4", "severity": "minor", "status": "closed", "proof": "crops/letter-metrics-600dpi-v3.txt", "note": "One scale 0.85; stems 2.03 to 2.07 mm; guide line 0.51 mm on all 7."},
+    {"id": "M-2", "item": "D5", "severity": "major", "status": "open, waiting for pictures", "fix": "Forge pictures, then re-check"},
+    {"id": "M-3", "item": "D5", "severity": "major", "status": "open, waiting for pictures", "fix": "Forge pictures, then re-check"},
+    {"id": "M-4", "item": "D1", "severity": "major", "status": "open, waiting for pictures", "fix": "Forge pictures, then re-check"},
+    {"id": "M-5", "item": "D1", "severity": "major", "status": "open, waiting for pictures", "fix": "Forge pictures, then re-check"},
+    {"id": "m-4", "item": "D5", "severity": "minor", "status": "open, waiting for pictures", "fix": "Forge pictures, then re-check"},
+    {"id": "m-5", "item": "D1", "severity": "minor", "status": "open, waiting for pictures", "fix": "Forge pictures, then re-check"},
+    {"id": "n-3", "item": "D1", "severity": "minor", "status": "open, waiting for pictures", "fix": "A plain egg in the picture request"},
+    {"id": "m-3", "item": "B3", "severity": "minor", "status": "open, Daniel's Thai gate", "fix": "Daniel decides"},
+    {"id": "m-7", "item": "G1", "severity": "minor", "status": "open, Daniel's Thai gate", "fix": "Daniel decides"},
+    {"id": "n-4", "item": "H1", "severity": "minor", "status": "open, Daniel decides (unchanged from v2)", "fix": "Send the 7 English home-card paragraphs to Daniel; default print as is"}
+  ],
+  "letters": [
+    {"letter": "d", "page": 4, "top_gap_mm": 2.46, "top_gap_v2_mm": 1.52, "bottom_gap_mm": 8.42, "min_side_gap_mm": 6.52, "trace_height_mm": 17.82, "x_part_mm": 11.68, "stem_mm": 2.07, "guide_line_mm": 0.51},
+    {"letter": "a", "page": 22, "top_gap_mm": 6.48, "top_gap_v2_mm": 4.40, "bottom_gap_mm": 8.42, "min_side_gap_mm": 6.10, "trace_height_mm": 11.68, "x_part_mm": 11.68, "stem_mm": 2.03, "guide_line_mm": 0.51},
+    {"letter": "e", "page": 40, "top_gap_mm": 8.72, "top_gap_v2_mm": 6.73, "bottom_gap_mm": 8.42, "min_side_gap_mm": 5.88, "trace_height_mm": 11.68, "x_part_mm": 11.68, "stem_mm": 2.03, "guide_line_mm": 0.51},
+    {"letter": "h", "page": 58, "top_gap_mm": 2.24, "top_gap_v2_mm": 1.27, "bottom_gap_mm": 8.59, "min_side_gap_mm": 5.42, "trace_height_mm": 17.86, "x_part_mm": 11.39, "stem_mm": 2.07, "guide_line_mm": 0.51},
+    {"letter": "o", "page": 76, "top_gap_mm": 6.31, "top_gap_v2_mm": 4.28, "bottom_gap_mm": 8.42, "min_side_gap_mm": 6.73, "trace_height_mm": 11.64, "x_part_mm": 11.64, "stem_mm": 2.07, "guide_line_mm": 0.51},
+    {"letter": "f", "page": 94, "top_gap_mm": 2.12, "top_gap_v2_mm": 1.31, "bottom_gap_mm": 8.21, "min_side_gap_mm": 5.00, "trace_height_mm": 17.99, "x_part_mm": 10.92, "stem_mm": 2.03, "guide_line_mm": 0.51},
+    {"letter": "g", "page": 112, "top_gap_mm": 7.03, "top_gap_v2_mm": 5.08, "bottom_gap_mm": 3.56, "min_side_gap_mm": 6.31, "trace_height_mm": 16.55, "x_part_mm": null, "stem_mm": 2.03, "guide_line_mm": 0.51}
+  ],
+  "checks": [
+    {"check": "n-1 top gap >= 1.5 mm from the inner frame edge, 7 letters", "status": "closed", "proof": "crops/letter-cells-600dpi-measure-v3.txt"},
+    {"check": "n-2 one scale, equal stroke width, inside the cells, natural proportions", "status": "closed", "proof": "crops/letter-metrics-600dpi-v3.txt, crops/v3-letter-cells-sheet-600dpi.png"},
+    {"check": "page diff v2 to v3 at 100 dpi: exactly p4, 22, 40, 58, 76, 94, 112 differ; 129 identical", "status": "closed", "proof": "crops/v2-v3-page-diff-100dpi.txt"},
+    {"check": "other files equal to v2 (SHA-256)", "status": "closed", "proof": "crops/file-hash-compare-v2-v3.txt", "note": "87 equal; 4 text files differ only by the student-book v3 lines"},
+    {"check": "trace-cell dots and stroke numbers on the strokes", "status": "closed", "proof": "crops/v3-letter-cells-sheet-600dpi.png, crops/v3-model-cells-d-h-f-g-600dpi.png"},
+    {"check": "dictation rows and write-it parts", "status": "closed", "proof": "crops/v2-v3-page-diff-100dpi.txt", "note": "pixel-identical to v2"},
+    {"check": "teacher key references to the letter pages", "status": "closed", "proof": "teacher book SHA-256 equal to v2; pdftotext, Thai removed", "note": "A3 (Form it) lines point to 4, 22, 40, 58, 76, 94, 112"},
+    {"check": "page count 136", "status": "closed", "proof": "pdfinfo"},
+    {"check": "QR 28 of 28 on the student book", "status": "closed", "proof": "crops/qr-decode-own-v3.txt", "note": "own jsQR decode; song codes on a 300 dpi crop"},
+    {"check": "PDF/X-1a, fonts embedded, K-only ink on the changed pages", "status": "closed", "proof": "strings, pdffonts, gs inkcov"}
+  ]
+}
