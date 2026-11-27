@@ -1,0 +1,60 @@
+# Jr Green log: reading_content_tags_20261127, Phase 2, remediation round 3
+
+Role: Measure jr-green.
+Route: opencode-go/hungerg-free. ra-quota run_id 5916.
+Date: 2026-11-27.
+Repo: /home/daniebo/Desktop/Workbooks. Track: reading_content_tags_20261127. Phase: "Phase 2: Question-bank rule".
+
+## Base commits
+
+- Immutable `phase_base_sha`: ce6a975da614079159f38e4124362f2f99d03b55.
+- Immutable `role_base_sha`: c6b531800996393d761610aacca7d00e0847a465.
+- Red commit b520cd9f40026e6fe3961166defce49bb6f92ece is inside `phase_base_sha..HEAD`.
+- The committed Red test blob stays 3283eb3b720c2aa06de3dec02a6048b1843aa7b2.
+- Unrelated owner changes were preserved and were not staged.
+
+## F1 evidence
+
+- `PART_CHECKS.bank` now includes `reading-bank`.
+- The new test builds a synthetic Reading package from the valid Primary fixture in memory.
+- The failing Reading fixture has `reading-bank` as its only failing check.
+- Bank approval throws `bank: checks fail: reading-bank`.
+- A passing Reading fixture approves its bank part.
+- A Primary fixture keeps its existing approval behavior.
+- Test files use `/home/daniebo/.cache/p2-green2/` for temporary directories.
+- No package file under `content/primary` was opened or printed.
+- The change adds no structural TypeScript symbol, import, or export. `graph.db` stays unchanged.
+
+## Gates
+
+- Red rerun: exit 1; 1 failed and 2 passed.
+- Green: exit 0; 2 files and 18 tests passed.
+- Green after restore: exit 0; 2 files and 18 tests passed.
+- PROJECT_TESTS: exit 0; 9 files and 75 tests passed with `--maxWorkers=1`.
+- PROJECT_LINT: exit 0.
+- PROJECT_CHECKS: exit 0.
+- Mutant without `reading-bank`: exit 1; 1 failed and 2 passed.
+- Restore `cmp`: exit 0. The restored sha256 is 84c56e53d65dc6e91e63f7aca35406033eb79c7eed4d777cf1e2e231fbb69ba7.
+- `measure/doctor.sh` is absent. The required strategy gates are the live gate.
+- Gate outputs are under `/home/daniebo/.cache/p2-green2/`.
+
+## Commits
+
+- 2d4d4642 implementation and new store test.
+- 8a4cb47a acceptance and Review A artifacts.
+- 5d9265ce plan evidence.
+- This log is committed after the plan evidence. The final Green HEAD is the commit that adds this log.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: reading_content_tags_20261127
+phase: Phase 2: Question-bank rule
+commits: 2d4d4642, 8a4cb47a, 5d9265ce
+tests_run: Red rerun exit 1 (1 failed, 2 passed); Green exit 0 (18 passed); Green after restore exit 0 (18 passed); PROJECT_TESTS exit 0 (9 files, 75 passed, serial); PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; mutant exit 1 (1 failed, 2 passed); restore cmp exit 0
+files_changed: dashboard/lib/lesson-package/store.ts; dashboard/__tests__/reading-bank-store.test.ts; measure/tracks/reading_content_tags_20261127/plan.md; measure/runs/reading_content_tags_20261127/phase-acceptance-p2-cee5a482.json; measure/runs/reading_content_tags_20261127/phase-acceptance-p2-cee5a482.log; measure/runs/reading_content_tags_20261127/review-a-p2-cee5a482.json; measure/runs/reading_content_tags_20261127/review-a-p2-cee5a482.log; measure/runs/reading_content_tags_20261127/review-a-p2-7fdcbab9.json; measure/runs/reading_content_tags_20261127/review-a-p2-7fdcbab9.log; measure/runs/reading_content_tags_20261127/jr-green-p2-r3.log
+plan_updates: Task 2.4 stays [x]; Phase 2 heading has checkpoint cee5a482; one evidence line records F1 fixed in 2d4d4642 and accepted F2/F3 nits; plan evidence commit 5d9265ce; tech-debt skipped because it has 50 lines
+known_failures: no required gate failed; measure/doctor.sh is absent; no task is deferred
+handoff: Task 2.4 is [x] with implementation 2d4d4642 and plan evidence 5d9265ce; no task is [b]; targeted Red output was exit 1 with 1 failed and 2 passed; the mutant gave the same result; new product test is dashboard/__tests__/reading-bank-store.test.ts; six audit artifacts were added in 8a4cb47a; immutable phase_base_sha is ce6a975da614079159f38e4124362f2f99d03b55; immutable role_base_sha is c6b531800996393d761610aacca7d00e0847a465; final Green HEAD is the commit that adds this log
+dispositions: F1=FIX
+END_MEASURE_AGENT_RESULT
