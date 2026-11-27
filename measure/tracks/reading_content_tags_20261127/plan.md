@@ -87,8 +87,7 @@ PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__
 - [ ] Task 4.1: Find the lexical and level data that exist as files (the vocabulary graph in `../mastery-advantage`, GSE-to-level map, `docs/content-plans/data/*`). Record the inputs in the track notes. No database credential is used.
 - [ ] Task 4.2: Red. Write a test for the script on a small fixture: the keep list rule, the output shape, and no write outside the output path.
 - [ ] Task 4.3: Green. Write `dashboard/scripts/propose-library-prune.ts`: input is an exported article list file (a file that a person or the PM supplies; the script never connects to a database); output is `measure/tracks/reading_content_tags_20261127/prune-proposal.json` with keep, hide candidates, and the reason for each.
-- [ ] Task 4.4: Daniel gate (deletion class): send `prune-proposal.json` to Daniel as a Google Task with a Drive link. Nothing is hidden before Daniel approves. Take the next item while the gate is open.
-- [b] Task 4.4 wait: the prune proposal for the legacy library is a deletion gate (deferred:deletion). Task pending, opens when prune-proposal.json exists.
+- [ ] Task 4.4: when prune-proposal.json exists (Phase 4 output), open Daniel's deletion Task with a Drive link (gate: deletion); until then no wait. Nothing is hidden before Daniel approves. Take the next item while the gate is open.
 - [b] Task: the snapshot stays at the Thai-free version. The Thai titles belong to Mastery. Adopting them needs the Thai gate: Daniel's Thai check of the 258 titles is Mastery's Task, not a Task of this track (deferred:mastery).
 - [ ] Task 4.5: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS. Update `measure/lessons-learned.md` and `measure/tech-debt.md`. Report "facts changed" to the PM (an empty list is valid). Commit the phase.
 

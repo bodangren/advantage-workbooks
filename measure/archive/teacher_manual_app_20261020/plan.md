@@ -1,5 +1,7 @@
 # Plan: Origins 3.1 Teacher's Manual for the new Primary app
 
+*Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+
 Track: `teacher_manual_app_20261020`. Spec: [spec.md](./spec.md).
 
 Dates: Thai draft PDF to PR and Daniel by 2026-10-23; fact check 10-24 and 10-25; final PDF 2026-10-26; delivery 10-27. A sub-agent drafts each phase; this session checks and commits.

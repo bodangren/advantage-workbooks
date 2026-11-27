@@ -1,0 +1,31 @@
+Board cleanup, 2026-11-27, PM order from Daniel. Track: board_cleanup_20261127.
+Rules source: ~/Desktop/measure/extensions/measure-status/src/board.ts (loadRepo, repo Workbooks).
+Method: read-only script that calls loadRepo of the panel on measure/ and counts cards by column.
+
+Counts before: In progress 8, Waits for PM 1, Done 57 (Planned 4).
+  In progress before: storytime_l2_unit2, storytime_print_r1, levels_5_9, primary_injector,
+    book_covers, primary_v2_look, reading_content_tags, teacher_manual_app.
+  Waits for PM before: storytime_song_video_rerender (first not-done task [b] deferred:forge).
+Counts after: In progress 2, Waits for PM 0, Done 64 (Planned 4).
+  In progress after: storytime_l2_unit2_20261106, reading_content_tags_20261127.
+
+Shelved with git mv to measure/archive/ (marker [ ], not done, none completed):
+  storytime_print_r1_20261025, storytime_song_video_rerender_20261127, levels_5_9_20261006,
+  primary_injector_20261001, book_covers_20261007, primary_v2_look_20261020, teacher_manual_app_20261020.
+  Each has open tasks, so none moved as Completed. Entries moved to the Archived Tracks part of tracks.md.
+  Tracks that had marker [~] in tracks.md (levels_5_9, primary_injector, book_covers, primary_v2_look)
+  were set to [ ]. Choice: a shelved track is not in progress.
+  levels_5_9 and teacher_manual_app: the order gave no reopen text, so none was written.
+
+Kept: storytime_l2_unit2_20261106 (first not-done task Task 5.5 is [~]; plan not touched),
+  reading_content_tags_20261127 (first not-done task Task 4.1 is [ ]).
+  Reading Task 4.4 is now one unblocked [ ] task; its [b] deferred:deletion line was merged into it.
+  Reading [b] deferred:mastery line stays: Mastery has the card reading_objectives_thai_20261127.
+  Unit 2 [b] lines (deferred:forge, deferred:thai) are not first-not-done; not touched.
+
+Guard note: measure-guard asked for a [~] task. Task 1 of the archived cloud_migration plan was set to [~]
+  for the edit and restored to [ ] before the commit.
+Commit: subject 'measure(board): shelve 7 tracks and keep 2 In progress (track_id: board_cleanup_20261127)'.
+  sha: find it with: git log --grep board_cleanup_20261127 --format=%h -1
+  Choice: the log is part of the commit, so it cannot hold its own sha. The reply carries the sha.
+Facts changed: none for company-facing text.

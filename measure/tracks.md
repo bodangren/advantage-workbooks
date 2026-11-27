@@ -5,29 +5,8 @@ This file tracks all major tracks for the project. Each track has its own detail
 - [ ] **Track: Storytime Advantage Level 2 Unit 2 (weeks 9 to 16): the week texts, the picture list for Forge, the Thai parts for Daniel's check, the unit scope change of the makers, the print build with the unit 1 makers, and the hand-offs; unit 1 first; print-ready 2026-12-08 (internal). Series plan: `measure/storytime-series-plan.md`.** *(Created: 2026-11-06)*
   *Link: [./tracks/storytime_l2_unit2_20261106/](./tracks/storytime_l2_unit2_20261106/)*
 
-- [ ] **Track: Storytime Advantage release-1 print: the Level 2 unit 1 student book, the teacher book, the 7 read-along and 7 decodable books, the covers, and the card kit as PDF/X-1a; week 1 first; Daniel's approval by 2026-11-24, print order 2026-11-25.** *(Created: 2026-10-25)*
-  *Link: [./tracks/storytime_print_r1_20261025/](./tracks/storytime_print_r1_20261025/)*
-
-- [ ] **Track: Storytime song videos w02 to w07, re-render with the Forge cast art: the w02 to w07 re-render, slide motion for w04 and w07, and ship. Light card.** *(Created: 2026-11-27)*
-  *Link: [./tracks/storytime_song_video_rerender_20261127/](./tracks/storytime_song_video_rerender_20261127/)*
-
-- [~] **Track: Levels 5–9 workbook lessons (Quest 5, Quest 6.1, 6.2, Adventure 7.1–9.3) and online banks of 50 articles per book.** *(Created: 2026-10-06)*
-  *Link: [./tracks/levels_5_9_20261006/](./tracks/levels_5_9_20261006/)*
-
-- [~] **Track: Primary injector: write lesson packages into the live and cutover Primary databases, and verify them (task C10).** *(Created: 2026-10-01)*
-  *Link: [./tracks/primary_injector_20261001/](./tracks/primary_injector_20261001/)*
-
-- [~] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Created: 2026-10-07)*
-  *Link: [./tracks/book_covers_20261007/](./tracks/book_covers_20261007/)*
-
-- [~] **Track: v2 workbook look: the Chibi Quest look of the new app and its step names for the Primary levels 5–9 books; Quest 5 printer file on hold, no date (strategy v1.18).** *(Created: 2026-10-20)*
-  *Link: [./tracks/primary_v2_look_20261020/](./tracks/primary_v2_look_20261020/)*
-
 - [ ] **Track: Reading content tags: adult Reading ids AR and AL from the D3 key in the package schema, tag export, and checks; a Reading question-bank rule; the tag-only pass plan for printed Reading Advantage Origins 2; and the legacy library prune proposal for Daniel.** *(Created: 2026-11-27)*
   *Link: [./tracks/reading_content_tags_20261127/](./tracks/reading_content_tags_20261127/)*
-
-- [ ] **Track: Origins 3.1 Teacher's Manual for the new Primary app: app text, a new app section, Thai fixes, and an A4 office-print PDF; draft 2026-10-23, final 2026-10-26.** *(Created: 2026-10-20)*
-  *Link: [./tracks/teacher_manual_app_20261020/](./tracks/teacher_manual_app_20261020/)*
 
 - [x] **Track: Print data of the five printed Primary books (70 files with bucket pictures) and a golden lesson for the monorepo print kit.** *(Completed: 2026-10-12)*
   *Link: [./archive/print_export_20261012/](./archive/print_export_20261012/)*
@@ -196,6 +175,39 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 
 ## Archived Tracks
+
+- [ ] **Track: Storytime Advantage release-1 print: the Level 2 unit 1 student book, the teacher book, the 7 read-along and 7 decodable books, the covers, and the card kit as PDF/X-1a; week 1 first; Daniel's approval by 2026-11-24, print order 2026-11-25.** *(Created: 2026-10-25)*
+  *Link: [./archive/storytime_print_r1_20261025/](./archive/storytime_print_r1_20261025/)*
+  *Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+  *reopen on 2027-01-05: open Daniel's spend Task with the print order sheet, then final acceptance and closeout*
+
+- [ ] **Track: Storytime song videos w02 to w07, re-render with the Forge cast art: the w02 to w07 re-render, slide motion for w04 and w07, and ship. Light card.** *(Created: 2026-11-27)*
+  *Link: [./archive/storytime_song_video_rerender_20261127/](./archive/storytime_song_video_rerender_20261127/)*
+  *Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+  *reopen after Forge delivers the cast art for w02 to w07*
+
+- [ ] **Track: Levels 5–9 workbook lessons (Quest 5, Quest 6.1, 6.2, Adventure 7.1–9.3) and online banks of 50 articles per book.** *(Created: 2026-10-06)*
+  *Link: [./archive/levels_5_9_20261006/](./archive/levels_5_9_20261006/)*
+  *Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+
+- [ ] **Track: Primary injector: write lesson packages into the live and cutover Primary databases, and verify them (task C10).** *(Created: 2026-10-01)*
+  *Link: [./archive/primary_injector_20261001/](./archive/primary_injector_20261001/)*
+  *Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+  *E12 real write: no write (decision 2026-11-27); C10 verified 248 of 250*
+
+- [ ] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Created: 2026-10-07)*
+  *Link: [./archive/book_covers_20261007/](./archive/book_covers_20261007/)*
+  *Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+  *Muse go recorded; request ~/Desktop/handoff/levels-5-9-cover-art-request-2026-11-27/ waits for Forge*
+
+- [ ] **Track: v2 workbook look: the Chibi Quest look of the new app and its step names for the Primary levels 5–9 books; Quest 5 printer file on hold, no date (strategy v1.18).** *(Created: 2026-10-20)*
+  *Link: [./archive/primary_v2_look_20261020/](./archive/primary_v2_look_20261020/)*
+  *Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+  *S6 waits for the Quest 5 articles and cover*
+
+- [ ] **Track: Origins 3.1 Teacher's Manual for the new Primary app: app text, a new app section, Thai fixes, and an A4 office-print PDF; draft 2026-10-23, final 2026-10-26.** *(Created: 2026-10-20)*
+  *Link: [./archive/teacher_manual_app_20261020/](./archive/teacher_manual_app_20261020/)*
+  *Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
 
 - [x] **Track: The Storytime song video compositor (Remotion): classroom, phone, poster, and karaoke cuts of each week from the package and the Forge renders; placeholder proof first, Forge art by 2026-11-25.** *(Completed: 2026-11-25)*
   *Link: [./archive/storytime_song_video_20261022/](./archive/storytime_song_video_20261022/)*

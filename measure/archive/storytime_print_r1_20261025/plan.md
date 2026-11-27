@@ -1,5 +1,8 @@
 # Plan: storytime_print_r1_20261025
 
+*Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+*reopen on 2027-01-05: open Daniel's spend Task with the print order sheet, then final acceptance and closeout*
+
 Spec: [spec.md](./spec.md). Release-1 goal: 2026-12-01. Daniel's approval of the release proof: 2026-11-24. Print order: deferred to after the new year (2027), no date (Daniel, 2026-11-16).
 
 ## Rules for every task

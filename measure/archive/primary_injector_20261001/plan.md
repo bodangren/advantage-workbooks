@@ -1,5 +1,8 @@
 # Plan: Primary injector
 
+*Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+*E12 real write: no write (decision 2026-11-27); C10 verified 248 of 250*
+
 Track: `primary_injector_20261001`
 
 ## Phase 1: Field map

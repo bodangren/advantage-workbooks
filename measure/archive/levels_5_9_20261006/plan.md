@@ -1,5 +1,7 @@
 # Plan: Levels 5–9 workbook lessons and online banks
 
+*Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+
 Track: `levels_5_9_20261006`. Progression plan: `docs/content-plans/primary-levels-5-9-plan.md`.
 
 Status 2026-10-20: all 550 packages are written, pre-reviewed, and checked (0 FAIL), with complete media: pictures and audio for all 550, and Tutor clips for the 154 workbook lessons. Next: the tags export, Daniel's review of each level, and the load into the new database after the cutover (Phase 7).

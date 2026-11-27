@@ -1,5 +1,8 @@
 # Plan: Book covers from data
 
+*Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+*Muse go recorded; request ~/Desktop/handoff/levels-5-9-cover-art-request-2026-11-27/ waits for Forge*
+
 Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 285 mm) (210 x 285 mm).zip`
 (1 = level 4 front "QUEST 4.1", 2–9 = Origins 1, 2, 3.1, 3.2 front and back, 10–11 = level 4
 "Origins 4" front and back).

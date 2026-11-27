@@ -1,5 +1,8 @@
 # Plan: v2 workbook look (Chibi Quest) for Primary levels 5–9
 
+*Status: shelved, not done (PM 2026-11-27); reopen by moving it back*
+*S6 waits for the Quest 5 articles and cover*
+
 Track: `primary_v2_look_20261020`. Spec: [spec.md](./spec.md).
 
 Dates (printer file on hold, no date (strategy v1.18)): S1–S4 by 2026-10-27; proofs to Daniel on 2026-10-28 (S5); the Quest 5 build window 2026-11-02 to 05 passed; the build has no date now (S6). Every heavy command (every vitest run, every tsc run, every book PDF) runs through ONE wrapper, never nested: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'` (PM rule, advantage-pr 0e091de, 2026-10-25). Exit 75 means: the pre-flight hold outlasted its wait. Every commit on a template path: send the id to the monorepo session through the PM (S7).
