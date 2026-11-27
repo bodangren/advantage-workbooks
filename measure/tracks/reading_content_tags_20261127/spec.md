@@ -34,13 +34,14 @@ Track: `reading_content_tags_20261127`. Type: feature (classic FR list). Source:
 - FR-4.1 A script proposes the keep list from the lexical and level data. It is read only on databases, uses no credential, and deletes nothing.
 - FR-4.2 The proposal file is a Daniel gate (deletion class: hide or removal of library items). No article is hidden before Daniel approves the file.
 - FR-4.3 The lexical profile job (plan 4.7) runs on what stays. An article needs no new text for a profile.
+- FR-4.4 (added 2026-11-28) After Daniel's approval, hide the approved candidates with an existing reversible flag, with a backup, a dry run, a single-transaction apply pinned to the approved ids and database, and a read-back.
 
 ## Out of scope
 
 - Thai titles of the key: Daniel approved them (Mastery card reading_objectives_thai_20261127, CSV sha256 `eafcd598b6e9d825523fd9f30fa652ad9e9ac1e51785f4e7a054b5ef9f328ddd`). The snapshot adopted them in Phase 5 (commit aa3fa798).
 - New article text, new art, and the Reading app code.
 - Any change in `/mastery-advantage`.
-- Any write to a database, any deploy.
+- Any write to a database, except the hide of the 132 approved legacy articles (Task 4.6: Daniel's deletion gate, Task cVE0OUh5R2NCZDBYbTRzTA, 2026-11-28; is_draft flag only, no row deleted). Any deploy.
 
 ## Rules
 
