@@ -40,18 +40,16 @@ Keep precedence (first match wins): draft or published === false -> 'already not
 
 Ordering is by raLevel then id. No timestamp field. No passage or student datum in output. Only the --out path is written. No prisma, DATABASE_URL, pg, drizzle, or fetch in the source.
 
-## MEASURE_AGENT_RESULT
-
-- role: mid-red
-- status: red-complete (all new tests fail for the expected reason: the script does not exist)
-- track: reading_content_tags_20261127
-- phase: Phase 4 (Legacy library prune list), Task 4.2
-- baseline_sha: beba3d3da8c3dc90820ee2fc03fe1ef9dc9a2026
-- commits: 886275e7cbb4201a475520375b37f26acda9a867 (Red tests; plan and log commit follows in the final report)
-- tests_run: dashboard/__tests__/propose-library-prune.test.ts, 36 tests, 36 failed, exit 1; eslint exit 0
-- files_changed: dashboard/__tests__/propose-library-prune.test.ts (new), measure/tracks/reading_content_tags_20261127/plan.md (Task 4.2 [x] + evidence), measure/runs/reading_content_tags_20261127/mid-red-p4.log (this log)
-- plan_updates: Task 4.2 [ ] -> [~] -> [x] with commit sha and Red evidence
-- known_failures: all 36 fail at HEAD because dashboard/scripts/propose-library-prune.ts does not exist (Cannot find module / ENOENT); no other failure
-- handoff: Green (Task 4.3) implements the contract above; no database, no credential, no push by this role; Thai rule observed (no week files opened, 0 Thai bytes in fixtures)
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: reading_content_tags_20261127
+phase: Phase 4: Legacy library prune list
+commits: 886275e7, f4ced534
+tests_run: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/propose-library-prune.test.ts (exit 1, 36 failed); npx eslint __tests__/propose-library-prune.test.ts (exit 0)
+files_changed: dashboard/__tests__/propose-library-prune.test.ts (new); measure/tracks/reading_content_tags_20261127/plan.md; measure/runs/reading_content_tags_20261127/mid-red-p4.log
+plan_updates: Task 4.2 marked [~] at start then [x] with commit 886275e7 and the Red evidence
+known_failures: all 36 tests fail at HEAD because dashboard/scripts/propose-library-prune.ts does not exist (Cannot find module / ENOENT); Green Task 4.3 writes it
+handoff: Green owns Task 4.3 (proposePrune(input, options): PruneProposal + main(argv): number; flags --input/--out/--groups/--packages; 8-rule keep precedence; raLevel,id ordering; no timestamp, passage, or credential) and Task 4.5 (phase gate). Route: opencode-go/muse-spark-1.3-contributor#high, ra-quota run_id: 6025. No user input needed. No fabrication: all fixtures are synthetic English invented in the test.
 
 END_MEASURE_AGENT_RESULT
