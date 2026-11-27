@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "reading_content_tags_20261127",
+  "phase": "Phase 1: Key adoption",
+  "baseline_sha": "634379f3e10d5bcfd608cb99f99c75760f7590cb",
+  "phase_base_sha": "634379f3e10d5bcfd608cb99f99c75760f7590cb",
+  "role_base_sha": "e9745e2a6cca1a54e6b6daee2f436dde2d2d2a9a",
+  "audited_head_sha": "e9745e2a6cca1a54e6b6daee2f436dde2d2d2a9a",
+  "status": "fail",
+  "summary": "Tasks 1.1 to 1.6 are [x] with commit evidence. PROJECT_TESTS (42 passed), PROJECT_LINT, and PROJECT_CHECKS pass on a clean export of e9745e2a. A fresh tag export equals the committed tags.json apart from generatedAt. One criterion is not met: spec FR-1.4 and test-strategy.md require a test that regenerates tags.json and compares it, and no committed test does this.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: No committed test regenerates the tag export and compares it with content/primary/tags.json. Spec FR-1.4 says 'A test proves this by regeneration and comparison'. test-strategy.md Phase 1 lists the same test. Task 1.5 is [x] on one-off command output (p1-task-1.5-*.txt) only. Rationale: the behavior is true at e9745e2a, because this acceptance run regenerated the export and found only generatedAt different. No durable guard protects the production tag data path for existing books against a later change. Fix: add the test, or the spec owner amends FR-1.4 and test-strategy.md to accept the Task 1.5 evidence."
+  ],
+  "nonblocking_findings": [
+    "F2 [Nit] phase-acceptance: The PROJECT_TESTS definition in plan.md (Gate commands) matches 2 existing test files, 13 tests by file counts. It lists reading-bank-rule.test.ts, which Phase 2 creates, and it omits reading-key-integrity and reading-key-id-class. The plan evidence says 'PROJECT_TESTS passed 42 tests'. That count belongs to the 5-file command of the brief. Rationale: A5 text mismatch. No pass claim is false, but the written gate would skip the 16-class id table. The plan owner updates the block.",
+    "F3 [Nit] phase-acceptance: The published key file now has a Thai title in all 258 rows (Mastery commit 1964725, 2026-11-27 05:37). Its sha256 is now 3535bb2b..., not the recorded 93293897.... Only the titleTh field differs. The snapshot stays at the recorded release by design. The integrity test 'holds the rows of the published file' now returns without a comparison, by its own early return. The plan line '[b] Task: the Thai titles of the 258 rows ... deferred:mastery' is stale. Rationale: information for the orchestrator. A re-snapshot puts Thai text in this repository, so it needs the Thai gate and a change of the titleTh null assertion in the adoption test."
+  ],
+  "evidence": [
+    "Scope decision: Review B (security) and Review C (UX/API) do not apply. P1 has no auth, network, user input, or UI. It is an id-validation and export change. UX_REQUIRED=never. Adversarial testing is covered by the id-class table in reading-key-id-class.test.ts (16 classes, 17 tests).",
+    "Prerequisites: Review A (openai/gpt-6-luna#high) result review-a-p1-e9745e2a.json has audited_head_sha e9745e2a, status pass, round 3. Green gate passed at e9745e2a per the brief. No test-only commit lies between a prerequisite HEAD and e9745e2a, so no commit needed the allowance.",
+    "HEAD freshness: HEAD moved to be562788 through other tracks. git log e9745e2a..HEAD over dashboard/lib/lesson-package, dashboard/scripts/export-tags.ts, the three reading-key tests, docs/content-plans/data, and content/primary returned 0 commits. Commit 9d77be00 touches only dashboard/lib/storytime.",
+    "Tasks: plan.md at e9745e2a has Tasks 1.1 to 1.6 all [x]. Each carries a commit that exists: 0c941eee (1.1), 889d7597 (1.2 Red), 094928e5 (1.3), 9502cca8 (1.4), 9502cca8 and 3724b2c4 (1.5), 9502cca8 and cfa7b7b3 (1.6). Each commit subject matches the task. No [b] or [ ] task remains in Phase 1.",
+    "Red test unchanged: git diff 889d7597 e9745e2a and git diff 889d7597 HEAD over dashboard/__tests__/reading-key-adoption.test.ts both print 0 lines. git log --follow shows one commit for the file.",
+    "Gate PROJECT_TESTS on a clean export of e9745e2a (verbose): 5 files, 42 passed, exit 0. Counts: tag-export 8, adoption 5, integrity 8, id-class 17, files 4. The published-file test ran with the symlinked mastery-advantage folder and returned early, because the published sha differs (F3).",
+    "Gate PROJECT_LINT: eslint lib/lesson-package scripts/export-tags.ts exited 0 with no output. Gate PROJECT_CHECKS: npx tsc --noEmit exited 0.",
+    "Plan claims (A5) reproduced: GREEN_TEST_COMMAND set 5+8+17 = 30 tests; PROJECT_TESTS 42; the 9502cca8 sets 5, 21 (8+5+8) hold by file counts. The 37 files that import lesson-package ran serially on the clean export: 609 passed, 6 skipped, 8 failed. The 8 failures come from the export (no .git folder, no golden HTML, no project.json, no picture manifest). The same 5 files pass in the working tree: 105 passed. The plan claim 'next build exited 0' rests on jr-green-p1-r3.log. This run did not repeat next build.",
+    "Tags check (FR-1.4 substance): export-tags.ts on the clean export gave 800 packages, 250 injected, 300 objectives, exit 0. The fresh file and the committed file differ on exactly 1 of 248359 lines, the generatedAt line. The committed file with generatedAt removed has sha256 b2b107b3...6aeb, equal to the value in p1-task-1.5-tags-compare.txt. No adult id is in the header, because no package uses one. The graph releases in the header are equal.",
+    "Snapshot: docs and dashboard copies are byte-identical (the test passes). schemaVersion reading-objectives-l1-6.v1, 258 unique rows: R 145, AR 48, AL 65. rowsSha256 27b1bdc6...1a30 matches the rows. source.sha256 is 93293897...a67e.",
+    "Callers: 7 scripts and 5 API routes build the check context through checkContextFor, which calls loadObjectiveIds, so checks.ts needs no change. level-coverage.ts reads the old key files for young levels and ignores ids outside them. No import of the snapshot leaves the dashboard folder. tsconfig has resolveJsonModule true.",
+    "Id probe on the clean export (tsx, fixture package, real key ids): AR22.1 schema true and tags pass; 'ar30.1' and ' AR30.1' schema true and tags fail; 'AR30.1 ' and AR30.99 schema false. Malformed ids stay errors at the schema or the tags check.",
+    "A3, A4, A6, A7 do not apply: the commits of this track do not touch contract tests, filters, or measure/tracks.md. The raw range diff shows measure/tracks.md only from commits of other tracks.",
+    "Thai check (U+0E00 to U+0E7F): 0 characters in each P1 source, test, snapshot, tags.json, track document, and run file at e9745e2a.",
+    "Late-finding note for the orchestrator: F1 names no wrong output that a user sees. The orchestrator decides the routing under the late-finding stop rule. The fix is test-only, or a spec and test-strategy amendment."
+  ],
+  "commands": [
+    "git archive e9745e2a dashboard docs content/primary/tags.json measure/tracks/reading_content_tags_20261127 content/storytime content/covers ':(glob)content/primary/**/*.json' | tar -x -C /home/daniebo/.cache/p1-accept/ws; ln -s node_modules and mastery-advantage (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/lesson-package-tag-export.test.ts __tests__/reading-key-adoption.test.ts __tests__/reading-key-integrity.test.ts __tests__/reading-key-id-class.test.ts __tests__/lesson-package-files.test.ts --reporter=verbose' (exit 0; 5 files; 42 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx eslint lib/lesson-package scripts/export-tags.ts --no-error-on-unmatched-pattern' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsc --noEmit' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsx scripts/export-tags.ts --out /home/daniebo/.cache/p1-accept/tags-fresh.json' (exit 0; 800 packages, 250 injected, 300 objectives); python3 -I compare with git show e9745e2a:content/primary/tags.json (1 differing line: generatedAt)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run --maxWorkers=1 $(grep -l \"lesson-package\" __tests__/*.test.ts)' on the clean export (exit 1; 609 passed, 6 skipped, 8 failed from missing .git and non-JSON content)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run --maxWorkers=1 <the 5 files that failed in the export>' in the working tree (exit 0; 105 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsx -e <id probe: schema and tags check for AR22.1, ar30.1, leading space, trailing space, AR30.99>' (exit 0; results in evidence)",
+    "git diff 889d7597 e9745e2a -- dashboard/__tests__/reading-key-adoption.test.ts (0 lines); git log e9745e2a..HEAD -- <P1 paths> (0 commits)",
+    "python3 -I scripts: snapshot rows, rowsSha256, id-prefix counts, published-file field diff (only titleTh differs), Thai character count over P1 files",
+    "grep over dashboard (excluding node_modules, .next, __tests__) for objective-key, loadObjectiveIds, objectiveIds, buildTagExport, checkContextFor"
+  ],
+  "changed_files": [
+    "content/primary/tags.json",
+    "dashboard/__tests__/reading-key-adoption.test.ts",
+    "dashboard/__tests__/reading-key-id-class.test.ts",
+    "dashboard/__tests__/reading-key-integrity.test.ts",
+    "dashboard/lib/lesson-package/files.ts",
+    "dashboard/lib/lesson-package/reading-key.ts",
+    "dashboard/lib/lesson-package/reading-objectives-l1-6.snapshot.json",
+    "dashboard/lib/lesson-package/schema.ts",
+    "dashboard/lib/lesson-package/tag-export.ts",
+    "dashboard/scripts/export-tags.ts",
+    "docs/content-plans/data/reading-objectives-l1-6.snapshot.json",
+    "graph.db",
+    "measure/tracks/reading_content_tags_20261127/plan.md",
+    "measure/tracks/reading_content_tags_20261127/metadata.json",
+    "measure/runs/reading_content_tags_20261127/ (Red, Green, Review A logs and evidence files)"
+  ],
+  "test_strategy_violations": [
+    "test-strategy.md Phase 1 and spec FR-1.4 require a test that regenerates tags.json into a temp path and compares it with content/primary/tags.json (generatedAt fixed). No committed test does this (see F1)."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_tests",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "dashboard/lib/lesson-package/reading-key.ts: 16 id classes pass (reading-key-id-class.test.ts); a fresh tag export equals tags.json apart from generatedAt; my tsx probe shows lowercase and leading-space ids pass the schema and fail the tags check."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "42 real tests pass, but no test regenerates tags.json (FR-1.4), and the published-file test in reading-key-integrity.test.ts returns without a comparison when the published sha differs."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "Track commits touch only reading-key files, two snapshots, tags.json (documented drift refresh in 3724b2c4), and graph.db; the second snapshot copy is needed for the Next bundler boundary."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every plan count reproduced by command: 42, 30, 21 by file counts; tags.json sha256 b2b107b3...6aeb matches p1-task-1.5-tags-compare.txt; Red test diff is 0 lines."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6-luna#high",
+      "agreed": false,
+      "score": 3,
+      "evidence": "Its F1 and F2 withdrawals hold (42 passed on a clean export), but it did not check that the regeneration test required by FR-1.4 and test-strategy.md exists (F1 here)."
+    }
+  ]
+}

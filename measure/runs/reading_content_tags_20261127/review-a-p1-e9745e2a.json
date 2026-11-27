@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_content_tags_20261127",
+  "phase": "Phase 1: Key adoption",
+  "baseline_sha": "634379f3e10d5bcfd608cb99f99c75760f7590cb",
+  "phase_base_sha": "634379f3e10d5bcfd608cb99f99c75760f7590cb",
+  "role_base_sha": "e9745e2a6cca1a54e6b6daee2f436dde2d2d2a9a",
+  "audited_head_sha": "e9745e2a6cca1a54e6b6daee2f436dde2d2d2a9a",
+  "status": "pass",
+  "summary": "Both blockers are resolved. The snapshot copy is local to dashboard and byte-identical; the adult prefix gate rejects malformed uppercase AR/AL ids.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F1 withdrawn: dashboard/lib/lesson-package/reading-key.ts imports ./reading-objectives-l1-6.snapshot.json. The two snapshot blobs at e9745e2a are byte-identical with sha256 719f0334362f685735a91548a7f184024867065968705f0ac088dda5ae1a3d4c.",
+    "F1 withdrawn: the identity test hashes the dashboard copy and pinned docs file. git grep at e9745e2a found no production static import outside dashboard; remaining docs path references are test inputs or documentation text.",
+    "F1 withdrawn: Green's exact plan evidence and jr-green-p1-r3.log report next build exit 0. The local JSON import, resolveJsonModule setting, clean-archive TypeScript pass, and successful Green build claim make the result plausible. This review did not run next build.",
+    "F2 withdrawn: the 16-case test covers valid AR/AL, bare prefixes, alphabetic and numeric malformed forms, unknown numeric ids, empty input, lowercase, and whitespace padding. Uppercase AR/AL malformed forms are classified adult and rejected.",
+    "F2 withdrawn: a clean-archive probe confirmed lowercase and leading-space variants fail the downstream tags check, while a trailing-space AR id fails the schema.",
+    "Red test unchanged: the SHA-256 of reading-key-adoption.test.ts at 889d7597 and e9745e2a is b3bdfcb5a07ce074798d72debadffe3ac14ed556796acaca9745cf5acaca1d7d.",
+    "P1 provenance: HEAD at audit start was e9745e2a6cca1a54e6b6daee2f436dde2d2d2a9a. git log e9745e2a..HEAD -- <P1 paths> returned no commits.",
+    "Tags export: content/primary/tags.json is unchanged from the prior audited head. Phase evidence reports fresh export equality except generatedAt; the earlier refresh contains only the documented generatedAt and two pre-existing package-data updates.",
+    "Clean-archive Vitest passed 37 tests with 1 external-source test skipped because the published key is outside the archive. Clean-archive npx tsc --noEmit exited 0."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git rev-parse HEAD; git log e9745e2a6cca1a54e6b6daee2f436dde2d2d2a9a..HEAD -- <P1 paths>; git diff 634379f3e10d5bcfd608cb99f99c75760f7590cb e9745e2a6cca1a54e6b6daee2f436dde2d2d2a9a -- <P1 paths>'",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 -I -c <git-show byte comparison of dashboard and docs snapshots>; git grep -n -E <snapshot-path patterns> e9745e2a -- dashboard'",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git show 889d7597:dashboard/__tests__/reading-key-adoption.test.ts; git show e9745e2a:dashboard/__tests__/reading-key-adoption.test.ts' (equal SHA-256)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git archive e9745e2a dashboard docs content/primary/tags.json | tar -x -C /tmp/rct-review-a-e9745e2a && ln -s <repo dashboard/node_modules> /tmp/rct-review-a-e9745e2a/dashboard/node_modules && cd /tmp/rct-review-a-e9745e2a/dashboard && CI=true npx vitest run __tests__/lesson-package-tag-export.test.ts __tests__/reading-key-adoption.test.ts __tests__/reading-key-integrity.test.ts __tests__/reading-key-id-class.test.ts && npx tsc --noEmit' (37 passed, 1 skipped; tsc exited 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /tmp/rct-review-a-e9745e2a/dashboard && npx tsx -e <probe tags checks for lowercase and padded ids>' (lowercase and leading space tags fail; trailing space schema fails)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'repo-graph scan /tmp/rct-review-a-e9745e2a /tmp/rct-review-a-e9745e2a-graph.db; rg -n <changed symbol names> /tmp/rct-review-a-e9745e2a/dashboard' (graph caller query empty; source search identified callers)"
+  ],
+  "changed_files": [
+    "content/primary/tags.json",
+    "dashboard/__tests__/reading-key-adoption.test.ts",
+    "dashboard/__tests__/reading-key-id-class.test.ts",
+    "dashboard/__tests__/reading-key-integrity.test.ts",
+    "dashboard/lib/lesson-package/files.ts",
+    "dashboard/lib/lesson-package/reading-key.ts",
+    "dashboard/lib/lesson-package/reading-objectives-l1-6.snapshot.json",
+    "dashboard/lib/lesson-package/schema.ts",
+    "dashboard/lib/lesson-package/tag-export.ts",
+    "dashboard/scripts/export-tags.ts",
+    "docs/content-plans/data/reading-objectives-l1-6.snapshot.json",
+    "measure/runs/reading_content_tags_20261127/jr-green-p1-72666329.log",
+    "measure/runs/reading_content_tags_20261127/jr-green-p1-r3.log",
+    "measure/runs/reading_content_tags_20261127/mid-red-634379f3.log",
+    "measure/runs/reading_content_tags_20261127/p1-green-cmd.txt",
+    "measure/runs/reading_content_tags_20261127/p1-lesson-package-tests.txt",
+    "measure/runs/reading_content_tags_20261127/p1-lint.txt",
+    "measure/runs/reading_content_tags_20261127/p1-project-tests.txt",
+    "measure/runs/reading_content_tags_20261127/p1-tags-refresh-tests.txt",
+    "measure/runs/reading_content_tags_20261127/p1-task-1.5-refresh.txt",
+    "measure/runs/reading_content_tags_20261127/p1-task-1.5-tags-compare.txt",
+    "measure/runs/reading_content_tags_20261127/p1-tsc.txt",
+    "measure/runs/reading_content_tags_20261127/review-a-p1-aaba45ed.json",
+    "measure/runs/reading_content_tags_20261127/review-a-p1-aaba45ed.log",
+    "measure/tracks/reading_content_tags_20261127/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6-luna#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The adult-prefix table rejects malformed uppercase AR/AL ids, while downstream tag checks reject lowercase and padded variants."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The clean-archive Vitest run passed 37 tests, including all 16 id classes; one external-source test skipped."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The P1 diff adds the local snapshot copy and its identity test without changing unrelated product behavior."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The immutable SHA, copy hash, Red-test hash, tag diff, Green build log, and clean-archive tests support the findings."
+    }
+  ]
+}
