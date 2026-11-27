@@ -1,6 +1,7 @@
 // @vitest-environment node
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterAll } from 'vitest';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import * as hide from '../scripts/hide-library-articles';
@@ -13,6 +14,21 @@ const uuid = (i: number) => `00000000-0000-4000-8000-${String(i).padStart(12, '0
 const ids132 = Array.from({ length: 132 }, (_, i) => legacy(i + 1)).sort();
 const rows = (n: number, draft: (i: number) => boolean = () => false): MappedRow[] =>
     Array.from({ length: n }, (_, i) => ({ legacyId: legacy(i + 1), newId: uuid(i + 1), isDraft: draft(i + 1), raLevel: 3 }));
+
+const TRACK_ID = 'reading_content_tags_20261127';
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
+
+/**
+ * Finds the track folder in the live tracks tree or, after closeout, in the archive.
+ * @returns The path of the track folder.
+ */
+function trackDir(): string {
+    const live = path.join(REPO_ROOT, 'measure', 'tracks', TRACK_ID);
+    if (fs.existsSync(live)) return live;
+    const archived = path.join(REPO_ROOT, 'measure', 'archive', TRACK_ID);
+    if (fs.existsSync(archived)) return archived;
+    throw new Error(`track folder not found: ${TRACK_ID}`);
+}
 
 describe('parseHideIds', () => {
     it('reads the id column of a CSV and sorts', () => {
@@ -88,7 +104,7 @@ describe('the write', () => {
 
 describe('the data file', () => {
     it('holds the 132 hide ids of the prune proposal, sorted', () => {
-        const track = path.join(__dirname, '../../measure/tracks/reading_content_tags_20261127');
+        const track = trackDir();
         const ids = parseHideIds(fs.readFileSync(path.join(track, 'hide-ids.json'), 'utf8'));
         const proposal = JSON.parse(fs.readFileSync(path.join(track, 'prune-proposal.json'), 'utf8')) as { keep: { id: string }[]; hide: { id: string }[] };
         expect(ids).toHaveLength(132);
@@ -106,7 +122,7 @@ describe('the data file', () => {
  */
 
 const APPROVED_IDS_SHA256 = 'e5ff91fd6268068e8c8d8d102b56c3a092b8f4e9d4a1401e1cd0096540369a53';
-const TRACK_DIR = path.join(__dirname, '../../measure/tracks/reading_content_tags_20261127');
+const TRACK_DIR = trackDir();
 
 interface LockedRow {
     legacy_id: string;
@@ -124,6 +140,7 @@ interface HideClient {
 type AssertIds = (buf: Buffer | string) => void;
 type AssertDatabase = (name: string) => void;
 type ApplyHide = (client: HideClient, ids: string[], levels?: Map<string, number>) => Promise<number>;
+type ResolveTrackDir = (repoRoot: string) => string;
 
 /**
  * Returns a named export that Green added, or fails with a clear reason.
@@ -132,7 +149,7 @@ type ApplyHide = (client: HideClient, ids: string[], levels?: Map<string, number
  */
 function requiredExport<T>(name: string): T {
     const fn = (hide as unknown as Record<string, unknown>)[name];
-    if (typeof fn !== 'function') throw new Error(`missing required export ${name} (Green Task 4.8)`);
+    if (typeof fn !== 'function') throw new Error(`missing required export ${name} (Green Task 4.8 or 4.10)`);
     return fn as T;
 }
 
@@ -242,5 +259,55 @@ describe('apply transaction with a mocked client (Review B F3 and F4)', () => {
         expect(calls).not.toContain('update');
         expect(calls).not.toContain('commit');
         expect(calls).not.toContain('delete');
+    });
+});
+
+describe('track folder resolution after closeout (final acceptance F2)', () => {
+    const roots: string[] = [];
+
+    /**
+     * Creates a temporary fake repo root outside the repository.
+     * @returns The root path.
+     */
+    const makeRoot = (): string => {
+        const root = fs.mkdtempSync(path.join(os.tmpdir(), 'p49-track-'));
+        roots.push(root);
+        return root;
+    };
+
+    afterAll(() => {
+        for (const root of roots) fs.rmSync(root, { recursive: true, force: true });
+    });
+
+    it('returns the archive folder when the tracks folder is gone', () => {
+        const resolve = requiredExport<ResolveTrackDir>('resolveTrackDir');
+        const root = makeRoot();
+        const archive = path.join(root, 'measure', 'archive', TRACK_ID);
+        fs.mkdirSync(archive, { recursive: true });
+        expect(resolve(root)).toBe(archive);
+    });
+
+    it('returns the tracks folder when it exists', () => {
+        const resolve = requiredExport<ResolveTrackDir>('resolveTrackDir');
+        const root = makeRoot();
+        const live = path.join(root, 'measure', 'tracks', TRACK_ID);
+        fs.mkdirSync(live, { recursive: true });
+        expect(resolve(root)).toBe(live);
+    });
+
+    it('prefers the tracks folder when both folders exist', () => {
+        const resolve = requiredExport<ResolveTrackDir>('resolveTrackDir');
+        const root = makeRoot();
+        const live = path.join(root, 'measure', 'tracks', TRACK_ID);
+        const archive = path.join(root, 'measure', 'archive', TRACK_ID);
+        fs.mkdirSync(live, { recursive: true });
+        fs.mkdirSync(archive, { recursive: true });
+        expect(resolve(root)).toBe(live);
+    });
+
+    it('throws a named error when neither folder exists', () => {
+        const resolve = requiredExport<ResolveTrackDir>('resolveTrackDir');
+        const root = makeRoot();
+        expect(() => resolve(root)).toThrow(/track folder/i);
     });
 });
