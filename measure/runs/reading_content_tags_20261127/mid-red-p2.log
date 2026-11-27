@@ -1,0 +1,69 @@
+# Mid-Red log: reading_content_tags_20261127, Phase 2, Tasks 2.1 and 2.2
+
+Role: Measure mid-red (route opencode-go/muse-spark-1.3-contributor#high, ra-quota run_id 5905).
+Route: opencode-go/muse-spark-1.3-contributor#high. Run id: 5905.
+Date: 2026-11-27.
+Repo: /home/daniebo/Desktop/Workbooks. Track: reading_content_tags_20261127. Phase: "Phase 2: Question-bank rule".
+
+## Base commits
+
+- Orchestrator supply: `phase_base_sha` ce6a975d (the Phase 1 checkpoint), `role_base_sha` HEAD at start.
+- `git rev-parse HEAD` at start returned ce6a975d. `git rev-parse ce6a975d` returned ce6a975d. Both values resolve.
+- New Red work of this role: commit b520cd9f (parent ce6a975d, one commit ahead of `role_base_sha`).
+- Working tree before work: only unrelated owner paths were dirty (primary_v2_look run files, storytime run files, video render script, dashboard/AGENTS.md, dashboard/raw.json, --help, -.png, green-s5g7-manifest). This role staged and committed only `dashboard/__tests__/reading-bank-rule.test.ts`, `measure/tracks/reading_content_tags_20261127/plan.md`, and this log.
+- One incidental note: while reading `content/primary/origins-2/l01.json` for the question and tag shapes, a shell dump of `meta` also printed the `printed.thaiParagraphs` field (Thai script, one command output). The field was not opened again. The test reads only the parsed package, the bank, and the tags, and holds 0 Thai bytes.
+
+## Task 2.1 evidence (decision)
+
+- Read `dashboard/lib/lesson-package/schema.ts` (`PackageMetaSchema`): fields are book, lesson, number, key, title, raLevel, cefrLevel, textType, genre, profile, brief, appType, printed, role (`workbook`|`bank`), replaces. No `series` and no `program` field exists.
+- `role: 'bank'` already means a Primary online-only level-bank article (track level_banks_20261002): every `bank-N` package uses it. Reuse for Reading articles would conflate two kinds.
+- `book` is a per-book name; Phase 3 leaves the printed Origins 2 vs Reading Advantage Origins 2 naming open, so a book-name convention is fragile.
+- The only `secondary` hits in the repo are a story sentence and a topic-picker variable; nothing distinguishes Reading (Secondary) article packages from Primary packages today.
+- Decision recorded in plan.md Task 2.1 (marked `[x]` with Evidence): no existing field can tell. Green adds a minimal explicit marker `meta.program` (`primary` default, `reading` for Reading packages). A defaulted field keeps every committed package valid and unchanged (FR-2.4).
+
+## Task 2.2 evidence (Red)
+
+- New test file: `dashboard/__tests__/reading-bank-rule.test.ts` (262 lines, 15 tests). No Thai bytes in it.
+- Fixtures: synthetic Reading packages built from the committed Primary package `content/primary/origins-2/l01.json` (parsed with `LessonPackageSchema`, marker `meta.program: 'reading'` set through a cast until Green adds the field, bank rebuilt with 10 MCQ / 3 SAQ / 1 LAQ, tags set to targets R17.2 and R21.2). A young-prefix id absent from the fixture key (`R99.99`) is used for the unknown-id case; it passes the package schema (young ids keep the old rule), so the reading-bank check must catch it.
+- Contract proved by the test (Green Task 2.3 owns the check id `reading-bank` in checks.ts):
+  1. A passing Reading fixture (10/3/1, all tagged, 7 questions per target) yields the entry with status pass.
+  2. 9 MCQ fails, naming the package lesson, `multiple-choice`, and the missing count.
+  3. 2 SAQ fails, naming `short-answer` and the missing count.
+  4. 0 LAQ fails, naming `long-answer` and the missing count.
+  5. Above-edge mutants (11 MCQ, 4 SAQ, 2 LAQ) pass.
+  6. An untagged MCQ (m3) and an untagged SAQ (s2) each fail naming the question.
+  7. A target with 1 question fails naming the objective; exactly 2 passes.
+  8. Unknown id R99.99 fails naming the id.
+  9. The FR-2.5 message test names the package, the question type, a labeled missing count, and the objective.
+  10. The FR-2.4 test pins the Primary report to the 18-check id list with no entry, and requires the Reading report to hold the entry.
+- Failing-first run, one heavy-run wrapper, no nesting:
+  `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/reading-bank-rule.test.ts'`
+  Result: exit 1. Test files 1 failed. Tests 14 failed, 1 passed (the committed-package parse setup).
+- Failure reasons: 13 rule tests fail with `missing check 'reading-bank': the Reading question-bank rule is not in checks.ts yet (Green Task 2.3)`. The FR-2.4 discrimination test fails on its Reading half (`expected false to be true`) while its Primary half (no entry, pinned id list) passes. Each rule fails for its own named reason.
+- First heavy run also caught a Red typo (`answer: 'The puppy's name is Pip.'`): suite-level parse error, fixed to double quotes before the failing-first run above.
+- Lint: `cd dashboard && npx eslint __tests__/reading-bank-rule.test.ts`: exit 0, no output.
+- The mid-red suite keeps the failing-first rule: this is not a gap-closing round (the check is new and absent, so the Red command exits 1 by design).
+
+## Commits
+
+- `b520cd9f40026e6fe3961166defce49bb6f92ece` test(reading-tags): Red test for the Reading question-bank rule (P2).
+- This log, plus the Task 2.2 commit-sha plan touch, committed below.
+
+## Notes for the next role
+
+- Green Task 2.3 owns: the `reading-bank` check id in `dashboard/lib/lesson-package/checks.ts`, level `fail` for a Reading package (`meta.program === 'reading'`), no entry for a Primary package, thresholds 10/3/1, every question tagged, 2+ questions per target, unknown ids named, plain-words message (package, question type, missing count, objective). Add `program` to `PackageMetaSchema` with default `primary`.
+- The FR-2.4 pinned id list in the test is the HEAD order: schema, text, bank-size, mcq-answer, mcq-evidence, bank-level, bank-unique, print-set, glossary, thai, activities, images, image-text, media, tags, tags-coverage, locked, todo.
+- The unknown-id case uses `R99.99`: schema-valid (young rule), fixture-key-unknown. Green must read the key from the check context for this entry.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: reading_content_tags_20261127
+phase: Phase 2: Question-bank rule
+commits: b520cd9f, 00275ce14730d048bcfa959fec6b61d13e233554
+tests_run: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/reading-bank-rule.test.ts (exit 1, 14 failed, 1 passed); npx eslint __tests__/reading-bank-rule.test.ts (exit 0)
+files_changed: dashboard/__tests__/reading-bank-rule.test.ts (new); measure/tracks/reading_content_tags_20261127/plan.md; measure/runs/reading_content_tags_20261127/mid-red-p2.log
+plan_updates: Task 2.1 marked [x] with the meta.program decision and Evidence; Task 2.2 marked [~] at start then [x] with commit b520cd9f and the Red evidence
+known_failures: 13 rule tests: missing check 'reading-bank' in checks.ts (Green Task 2.3); FR-2.4 test: Reading half missing the entry (Green Task 2.3), Primary half passes
+handoff: Green owns Task 2.3 (the reading-bank check with the contract above) and Task 2.4 (phase gate). No user input needed. No fabrication: all fixtures derive from the committed origins-2/l01 package with synthetic questions.
+END_MEASURE_AGENT_RESULT
