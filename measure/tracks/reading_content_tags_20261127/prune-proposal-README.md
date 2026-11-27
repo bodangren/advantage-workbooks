@@ -38,7 +38,9 @@ Reasons of the 571 articles: group keep 350, similar to a kept article 132, in u
 
 Keep an article when it is printed, in use, a group keep, referred by a package, or has no use data. Hide an unused article similar to a kept one. This proposal hides nothing before approval.
 
-In the run for this file, no package list was supplied (the `--packages` flag was not used). The package check is a step before any hide.
+The run for this file used the package list `package-article-ids.json`: 250 unique legacy article ids that committed lesson packages refer to. The extractor (commit a9d336ff) read 874 JSON files under `content/primary`, of which 800 are packages. It collected only `meta.replaces`, `meta.printed.articleId`, `db.legacy.articleId`, and `locales.articleId`. It skips `db.new.articleId`, which is an id of the new build, not a legacy article.
+
+Package check result: 206 of the 250 ids are in the 571-article inventory. All 206 were already kept by another rule (145 group keep, 33 in use, 28 printed). 0 of the earlier 132 hide candidates are referred by a package. The hide list is the same as the list of the first run, so the counts did not change. The other 44 ids are not in the inventory (it covers 571 articles).
 
 ## Inputs and output (sha256)
 
@@ -48,11 +50,13 @@ In the run for this file, no package list was supplied (the `--packages` flag wa
 | `docs/content-plans/data/legacy-levels-5-9-2026-10-08.json` | `7e07f843b5ccc439701f2da39d0a44502853785f59e1ea0decac513e85b0799a` |
 | `docs/content-plans/data/duplicates-levels-1-4.json` | `a5ab0dc0c018ccc7899a1af3cba42ea41e6182de8c211da431a83f3c079f0c56` |
 | `docs/content-plans/data/duplicates-levels-5-9.json` | `1df3f1ec6fdfbe6869f6ed0cce70530e365324c1e5315b42300deb621c949466` |
+| `measure/tracks/reading_content_tags_20261127/extract-package-article-ids.mjs` (commit a9d336ff) | `6baba3326e46ab6aef88a588616827e56c602cd332c3ab24746183019c00871b` |
+| package ids `/home/daniebo/.cache/p4-coder/package-article-ids.json` (250 ids) | `05f084ac54633446cf38df9e6b9df236f6d49d1788ab595910b7b8f3873412c9` |
 | `measure/tracks/reading_content_tags_20261127/merge-prune-inputs.mjs` | `2bcfe3fd72c778e05779f724cd0e028e91b97d7b19d7ebafceff6057791d6542` |
 | `dashboard/scripts/propose-library-prune.ts` (commit 03bce81b) | `b184b0896c4a7af6916aa5d4239224c6164c3067fc2a27be0f2c0435c56e3ced` |
 | merged input `/home/daniebo/.cache/p4-coder/merged-export.json` | `e57a40048baa90c1853ffcbf2ce74403a8c07e9e0d93ec13c870781863b74a52` |
 | merged groups `/home/daniebo/.cache/p4-coder/merged-groups.json` | `70c491b6f91a67612930c62cd5ea22db3c299b6a013731b65431b4a116dd5ef0` |
-| output `measure/tracks/reading_content_tags_20261127/prune-proposal.json` | `0885f719c4d3d7dd92570e2972001445f93c547fa2fc5decec1163f6107e73f5` |
+| output `measure/tracks/reading_content_tags_20261127/prune-proposal.json` | `05db29c34715eb18c3c45088610ab735b640742dae6567ee2d8a779442a4531b` |
 
 ## How to reproduce
 
@@ -60,14 +64,16 @@ The script takes one `--input` file and repeated `--groups` flags. The merge scr
 
 ```
 node measure/tracks/reading_content_tags_20261127/merge-prune-inputs.mjs /home/daniebo/.cache/p4-coder
+node measure/tracks/reading_content_tags_20261127/extract-package-article-ids.mjs /home/daniebo/.cache/p4-coder/package-article-ids.json
 cd dashboard
 npx tsx scripts/propose-library-prune.ts \
   --input /home/daniebo/.cache/p4-coder/merged-export.json \
   --groups /home/daniebo/.cache/p4-coder/merged-groups.json \
+  --packages /home/daniebo/.cache/p4-coder/package-article-ids.json \
   --out ../measure/tracks/reading_content_tags_20261127/prune-proposal.json
 ```
 
-Two runs give identical bytes. The `generatedFrom` field of the output names the two merged files in the cache folder.
+Two runs give identical bytes. The `generatedFrom` field of the output names the two merged files and the package ids file in the cache folder. The extractor prints only counts, and its output has 0 Thai characters.
 
 ## Checks made
 
@@ -75,3 +81,4 @@ Two runs give identical bytes. The `generatedFrom` field of the output names the
 - The output has 571 unique ids. Each item has only `id`, `raLevel`, `title`, and `reason`.
 - The output has 0 Thai characters.
 - The counts equal the Green dry runs.
+- The package check (250 ids) moved 0 of the 132 hide candidates to keep.
