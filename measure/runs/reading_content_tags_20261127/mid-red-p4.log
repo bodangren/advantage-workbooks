@@ -40,6 +40,10 @@ Keep precedence (first match wins): draft or published === false -> 'already not
 
 Ordering is by raLevel then id. No timestamp field. No passage or student datum in output. Only the --out path is written. No prisma, DATABASE_URL, pg, drizzle, or fetch in the source.
 
+## Round 3: test-only typing fix
+
+Green implemented the script (commit 03bce81b; 36 tests pass). `npx tsc --noEmit` flagged TS7006 at test lines 655 and 671. Fix: `(c: unknown[])` on both `err.mock.calls.map` callbacks, no assertion change. Gates, each in one heavy-run wrapper: vitest 36 passed; eslint exit 0; `npx tsc --noEmit` exit 0 with no error in any file.
+
 MEASURE_AGENT_RESULT
 role: measure-mid-red
 status: complete

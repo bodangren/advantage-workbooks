@@ -652,7 +652,7 @@ describe('CLI main', () => {
     try {
       code = needMod().main(['--input', missing, '--out', outPath]);
     } finally {
-      stderr = err.mock.calls.map((c) => c.map(String).join(' ')).join('\n');
+      stderr = err.mock.calls.map((c: unknown[]) => c.map(String).join(' ')).join('\n');
       log.mockRestore();
       err.mockRestore();
     }
@@ -668,7 +668,7 @@ describe('CLI main', () => {
     try {
       code = needMod().main(['--out', path.join(makeTmp(), 'prune-proposal.json')]);
     } finally {
-      stderr = err.mock.calls.map((c) => c.map(String).join(' ')).join('\n');
+      stderr = err.mock.calls.map((c: unknown[]) => c.map(String).join(' ')).join('\n');
       log.mockRestore();
       err.mockRestore();
     }
