@@ -1,0 +1,60 @@
+# Jr Green log: reading_content_tags_20261127, Phase 2, Tasks 2.3 and 2.4
+
+Role: Measure jr-green.
+Route: opencode-go/hungerg-free. ra-quota run_id 5906.
+Date: 2026-11-27.
+Repo: /home/daniebo/Desktop/Workbooks. Track: reading_content_tags_20261127. Phase: "Phase 2: Question-bank rule".
+
+## Base commits
+
+- Immutable `phase_base_sha`: ce6a975da614079159f38e4124362f2f99d03b55.
+- Immutable `role_base_sha`: 8c8ee42555679027d31c91fe67bda471cc05922d.
+- Red commit b520cd9f40026e6fe3961166defce49bb6f92ece is inside `phase_base_sha..HEAD`.
+- The committed Red test was not edited.
+- Unrelated owner changes were preserved and were not staged.
+
+## Task 2.3 evidence
+
+- Implementation commit: 90eb3cf36ed9377b46a10c382b1d19347fb8411f.
+- `PackageMetaSchema` adds `program` with default `primary`.
+- The `reading-bank` check runs only when `meta.program` is `reading`.
+- The check enforces 10 multiple-choice, 3 short-answer, and 1 long-answer question.
+- Every question needs an objective from the check context.
+- Every target objective needs at least 2 questions.
+- The Primary check list stays at its 18 pinned ids.
+- `graph.db` was updated with `repo-graph update`.
+
+## Task 2.4 evidence
+
+- Targeted Red rerun: exit 1; 14 failed and 1 passed.
+- Targeted Green gate: exit 0; 15 passed.
+- PROJECT_TESTS: exit 0; 59 passed.
+- Serial checks importers: exit 0; 9 files and 204 tests passed.
+- PROJECT_LINT: exit 0.
+- PROJECT_CHECKS: exit 0.
+- Primary package scan: 800 files, 800 parsed, 800 Primary, 0 `reading-bank` entries, and 0 new results.
+- The Thai filter ran on all 800 packages and proved 0 Thai characters in its output.
+- The first scan also found 3 `_step-directions` support JSON files. The final package scan excludes that support folder.
+- Threshold mutant: 10 changed to 9; exit 1; 2 failed and 13 passed. Restore `cmp` exited 0.
+- `measure/doctor.sh` is absent. The test-strategy gates are the live gate.
+- Full graph scan hit `UNIQUE constraint failed: nodes.id`. Incremental update succeeded.
+- Graph audit exits 1 on both the role base and the updated graph: 457 orphan edges and 768 duplicate nodes.
+
+## Commits
+
+- 90eb3cf3 implementation and graph artifacts.
+- 028d48f3 plan evidence for Tasks 2.3 and 2.4.
+- This log is committed after the plan evidence. The final Green HEAD is the commit that adds this log.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: reading_content_tags_20261127
+phase: Phase 2: Question-bank rule
+commits: 90eb3cf3, 028d48f3
+tests_run: Red rerun exit 1 (14 failed, 1 passed); Green exit 0 (15 passed); PROJECT_TESTS exit 0 (59 passed); serial checks importers exit 0 (204 passed); PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; Primary scan exit 0 (800 parsed, 0 reading-bank entries, 0 new results); threshold mutant exit 1 (2 failed, 13 passed), restore cmp exit 0
+files_changed: dashboard/lib/lesson-package/schema.ts; dashboard/lib/lesson-package/checks.ts; graph.db; measure/tracks/reading_content_tags_20261127/plan.md; measure/runs/reading_content_tags_20261127/jr-green-p2.log
+plan_updates: Task 2.3 and Task 2.4 marked [x] with implementation commit 90eb3cf3 and Evidence; plan evidence commit 028d48f3; no Phase 3 task started
+known_failures: no required gate failed; measure/doctor.sh is absent; graph full scan has a duplicate-node error; graph audit matches the role base with 457 orphan edges and 768 duplicate nodes
+handoff: Tasks 2.3 and 2.4 are [x] at 90eb3cf3; no tasks are [b]; targeted Red output was 14 failed and 1 passed; the only new repository file is this log; phase_base_sha ce6a975da614079159f38e4124362f2f99d03b55; role_base_sha 8c8ee42555679027d31c91fe67bda471cc05922d; final Green HEAD is the commit that adds this log
+END_MEASURE_AGENT_RESULT
