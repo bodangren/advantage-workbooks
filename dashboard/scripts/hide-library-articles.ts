@@ -179,19 +179,20 @@ export interface HideClient {
 }
 
 /**
- * Runs the hide in ONE transaction: BEGIN, the parameterized UPDATE of is_draft, a row-count check,
- * then COMMIT only on a match and ROLLBACK otherwise. It never deletes.
+ * Runs the hide in ONE transaction: BEGIN, a locked read of the target rows (FOR UPDATE), the plan
+ * check on those locked rows, the parameterized UPDATE of is_draft, and a row-count check. It runs
+ * COMMIT only on a match and ROLLBACK on any failure. It never deletes.
  * @param client A connected pg client (or a stand-in with the same query method).
  * @param ids The approved legacy ids.
- * @param mapped The live rows for those ids.
  * @param levels Optional expected level of each id.
- * @returns The number of rows hidden. Throws when the plan is not ok or the count differs.
+ * @returns The number of rows hidden. Throws when a locked row is missing, unexpected, or at another level, or when the count differs.
  */
-export async function applyHide(client: HideClient, ids: string[], mapped: MappedRow[], levels?: Map<string, number>): Promise<number> {
-    const plan = planHide(ids, mapped, levels);
-    if (!plan.ok || plan.found !== ids.length) throw new Error(`Refused: ${plan.errors.join('; ') || 'not every id found'}`);
+export async function applyHide(client: HideClient, ids: string[], levels?: Map<string, number>): Promise<number> {
     await client.query('BEGIN');
     try {
+        const locked = (await client.query(READS.mapForUpdate, [ids])).rows as { legacy_id: string; new_id: string; is_draft: boolean; ra_level: number | null }[];
+        const plan = planHide(ids, toMapped(locked), levels);
+        if (!plan.ok || plan.found !== ids.length) throw new Error(`Refused: ${plan.errors.join('; ') || 'not every id found'}`);
         const res = await client.query(plan.sql, [plan.toHide]);
         assertRowCount(plan.expectedRowCount, res.rowCount);
         await client.query('COMMIT');
@@ -203,6 +204,9 @@ export async function applyHide(client: HideClient, ids: string[], mapped: Mappe
 }
 
 const READS = {
+    mapForUpdate: `select m.legacy_id, a.id::text as new_id, a.is_draft, a.ra_level
+        from primary_legacy_id_map m join articles a on a.id = m.new_id
+        where m.table_name = 'article' and m.legacy_id = any($1) for update of a`,
     map: `select m.legacy_id, a.id::text as new_id, a.is_draft, a.ra_level
         from primary_legacy_id_map m join articles a on a.id = m.new_id
         where m.table_name = 'article' and m.legacy_id = any($1)`,
@@ -431,9 +435,7 @@ async function main(argv: string[]): Promise<number> {
             console.error(`Refused: no ${beforeFile}; run --dry-run first`);
             return 1;
         }
-        const mapped = toMapped((await client.query(READS.map, [ids])).rows);
-        printPlan(planHide(ids, mapped, levels), ids.length);
-        const hidden = await applyHide(client, ids, mapped, levels);
+        const hidden = await applyHide(client, ids, levels);
         console.log(`hidden now: ${hidden} row(s) (is_draft = true); deleted: 0`);
         return 0;
     } finally {
