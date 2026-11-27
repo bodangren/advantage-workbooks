@@ -23,7 +23,7 @@ Every gate command runs inside ONE wrapper: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFL
 - [x] Task 1.3: Green. Commit the snapshot (for example `docs/content-plans/data/reading-objectives-l1-6.snapshot.json`) with the recorded sha256, in the form of `workbooks-a1-a2-keys.snapshot.json` of the Mastery repository. (commit 094928e5)
 - [x] Task 1.4: Green. Make `schema.ts`, `tag-export.ts`, `export-tags.ts`, and `checks.ts` read the adult ids from the snapshot (key ids are data, not a new pattern in code). (commit 9502cca8)
 - [x] Task 1.5: Prove no change: regenerate `content/primary/tags.json` to a temp path and compare it with the committed file. The two are byte-identical for existing books. (commit 9502cca8 proved the code change adds nothing; commit 3724b2c4 refreshed the committed file; a fresh regeneration to a temp path now equals the committed file apart from `generatedAt`; evidence in Phase 1 Green evidence)
-- [x] Task 1.6: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS. Commit the phase. (commit 9502cca8; Review A round 3 remediation commit cfa7b7b3; remediation round 4: Green 32 passed, project tests 44 passed, lint and type check exited 0; evidence below)
+- [x] Task 1.6: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS. Commit the phase. (commit 9502cca8; Review A round 3 remediation commit cfa7b7b3; remediation round 4 implementation 80a1c29b: Green 32 passed, project tests 44 passed, lint and type check exited 0; evidence below)
 
 ### Phase 1 evidence
 

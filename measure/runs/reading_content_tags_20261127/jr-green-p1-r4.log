@@ -1,0 +1,27 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: reading_content_tags_20261127
+phase: Phase 1: Key adoption
+commits: 80a1c29b840d63e2097fda82db5e5a1b030fad28 (tests and plan fixes); 80f63d06dfc7ba8273bb6b3123cff7a0f08cdbcc (acceptance and review artifacts); this commit (plan evidence and log)
+tests_run: The Red rerun exited 0 with 3 files and 30 tests because Vitest ignored the missing test path.
+  The first new-test run exited 1 on a book-set assertion. Green corrected that test expectation.
+  GREEN_TEST_COMMAND exited 0 with 4 files and 32 tests passed.
+  PROJECT_TESTS exited 0 with 6 files and 44 tests passed.
+  PROJECT_LINT exited 0. PROJECT_CHECKS exited 0.
+  The AR-id mutant exited 1 and failed the export comparison. Restore cmp exited 0.
+  measure/doctor.sh is absent, so the documented Phase 1 gates are the live gate.
+files_changed: dashboard/__tests__/reading-key-export-unchanged.test.ts; dashboard/__tests__/reading-key-integrity.test.ts; measure/tracks/reading_content_tags_20261127/plan.md; measure/runs/reading_content_tags_20261127/phase-acceptance-p1-e9745e2a.json; measure/runs/reading_content_tags_20261127/phase-acceptance-p1-e9745e2a.log; measure/runs/reading_content_tags_20261127/review-a-p1-e9745e2a.json; measure/runs/reading_content_tags_20261127/review-a-p1-e9745e2a.log; measure/runs/reading_content_tags_20261127/jr-green-p1-r4.log
+plan_updates: Task 1.6 is [x] with implementation SHA 80a1c29b840d63e2097fda82db5e5a1b030fad28.
+  The Phase 1 PROJECT_TESTS block lists the six current files. The Phase 2 block alone lists reading-bank-rule.test.ts.
+  The Thai-title wait records the Thai-free snapshot and deferred:mastery. No re-snapshot was made.
+known_failures: None in the scoped gates. Thai-title adoption remains outside this track under deferred:mastery.
+handoff: Immutable phase_base_sha=634379f3e10d5bcfd608cb99f99c75760f7590cb. Separate role_base_sha=367de991e8db7819e051a6315e3decb0570a4a43.
+  Red commit 889d7597 is inside phase_base_sha..HEAD. The committed Red test is unchanged.
+  Task 1.6 is the only task flipped to [x] in this round. Its implementation SHA is 80a1c29b840d63e2097fda82db5e5a1b030fad28.
+  No task flipped to [b]. The existing Thai-title wait stays [b] with deferred:mastery because Mastery owns the titles and Daniel's Thai check.
+  The targeted Red output is in /home/daniebo/.cache/p1-r4/red-rerun.txt. The final Green output is in green-test-command.txt.
+  New files are dashboard/__tests__/reading-key-export-unchanged.test.ts and this log. The four acceptance and review artifacts are now tracked.
+  The final Green HEAD is this plan-evidence and log commit. The reply reports its exact SHA.
+dispositions: F1=FIX; F2=FIX; F3=FIX
+END_MEASURE_AGENT_RESULT
