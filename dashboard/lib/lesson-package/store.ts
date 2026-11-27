@@ -35,7 +35,7 @@ const PART_KEYS: Record<Exclude<ApprovalPart, 'lesson'>, (keyof LessonPackage)[]
 const PART_CHECKS: Record<Exclude<ApprovalPart, 'lesson'>, string[]> = {
     text: ['schema', 'text'],
     thai: ['thai', 'glossary'],
-    bank: ['bank-size', 'mcq-answer', 'mcq-evidence', 'bank-unique', 'print-set', 'activities', 'tags'],
+    bank: ['bank-size', 'mcq-answer', 'mcq-evidence', 'bank-unique', 'print-set', 'activities', 'tags', 'reading-bank'],
     images: ['images'],
     audio: [],
 };
