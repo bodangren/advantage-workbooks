@@ -8,7 +8,7 @@ Track: `reading_content_tags_20261127`. Runner: vitest in `dashboard/` (`CI=true
 - An `AR` id and an `AL` id from the snapshot pass `LessonPackageSchema`, `tagExportEntry` (no problem), and the `tags` check.
 - An id not in the snapshot fails each of the three.
 - A young `R` id gives the same result as before.
-- Regeneration of `tags.json` into a temp path is byte-identical to `content/primary/tags.json` (the `generatedAt` field is the only allowed difference, and the test fixes it).
+- The export with the adult key equals the export without the adult key for the 16 pinned tracked packages; the test excludes `generatedAt` and asserts no `AR` or `AL` id.
 - Existing `lesson-package-tag-export.test.ts` stays green.
 
 ## Phase 2: Question-bank rule (`dashboard/__tests__/reading-bank-rule.test.ts`)

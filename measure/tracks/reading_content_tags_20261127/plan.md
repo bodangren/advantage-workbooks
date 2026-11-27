@@ -16,7 +16,7 @@ PROJECT_CHECKS='set -o pipefail; cd dashboard && npx tsc --noEmit'
 
 Every gate command runs inside ONE wrapper: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'`. Never nest the wrapper.
 
-## Phase 1: Key adoption
+## Phase 1: Key adoption [checkpoint: b2c499e3]
 
 - [x] Task 1.1: Read the key file and its README.md and RELEASE.md (read only). Record the sha256 and the row counts per prefix in the track notes. (read only; evidence below; commit 0c941eee)
 - [x] Task 1.2: Red. Write `dashboard/__tests__/reading-key-adoption.test.ts`: the snapshot sha256 matches; an `AR` id and an `AL` id pass the schema, `tagExportEntry`, and the checks; an unknown id fails; a young `R` id is unchanged. (commit 889d7597)
@@ -40,6 +40,7 @@ Every gate command runs inside ONE wrapper: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFL
 - Review A round 3 (implementation cfa7b7b3): F1 uses a dashboard snapshot copy with sha256 `719f0334...a3d4c`, byte-identical to the pinned docs snapshot. The new test checks the exact bytes. F2 treats every id that starts with a snapshot adult prefix as adult, then requires exact snapshot membership. The new test covers 16 id classes. GREEN_TEST_COMMAND passed 30 tests. PROJECT_TESTS passed 42 tests. PROJECT_LINT and PROJECT_CHECKS exited 0. `next build` exited 0. A fresh tag export matches the committed file except `generatedAt`.
 - Remediation round 4 (2026-11-27): `dashboard/__tests__/reading-key-export-unchanged.test.ts` regenerates the production export for 16 pinned tracked packages. It compares the export with and without adult key entries, excludes `generatedAt`, and asserts no `AR` or `AL` id. `dashboard/__tests__/reading-key-integrity.test.ts` compares the published schema and every row field except `titleTh`, and asserts null snapshot titles. Mastery commit `1964725` added the Thai titles. The snapshot stays at the Thai-free version. Evidence: `measure/runs/reading_content_tags_20261127/jr-green-p1-r4.log`.
 - `graph.db` is tracked. Implementation commit cfa7b7b3 updates it with `repo-graph`. Remediation round 4 changes no structural TypeScript file.
+- Phase acceptance PASS 2026-11-27 at b2c499e3 (route claude-agent/sonnet#xhigh, ra-quota run_id 5893; result measure/runs/reading_content_tags_20261127/phase-acceptance-p1-b2c499e3.json). Review A PASS at e9745e2a (openai/gpt-6-luna). Light gate: Review B and C not applicable (no auth, network, user input or UI). Nits: F4 integrity test fails when Mastery changes a non-title field (new snapshot needed then); F5 test-strategy.md wording of FR-1.4 (byte-identical to the committed tags.json) to be aligned.
 
 ## Phase 2: Question-bank rule
 
