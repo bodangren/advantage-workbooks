@@ -67,11 +67,20 @@ PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__
 
 ## Phase 3: Tag-only pass for printed Reading Advantage Origins 2
 
-- [ ] Task 3.1: Read-only look. Finding to confirm: `content/primary/origins-2/l01.json` to `l14.json` hold the printed Origins 2 lessons of the Primary program (`meta.book` origins-2, locked paragraphs, vocabulary, questions, and activities, with app article ids from the legacy Primary database). The www pages name the Tutor package `Reading Advantage Origins 2`. Check `/home/daniebo/Desktop/primary-advantage` (legacy Prisma `Article`, `prisma/schema.prisma`) and `/home/daniebo/Desktop/reading-advantage-monorepo` (`packages/db/src/schema/`, `apps/reading-advantage`) and write down whether the two names are one book or two programs. Read only. No credential use.
-- [ ] Task 3.2: Write `pass-plan.md` in the track folder: the source of the article text, the tag fields to add, the locked fields, the validation commands, and the list of lessons.
-- [ ] Task 3.3: Tasks for the pass: map each lesson to AR, AL, or R ids from the snapshot; fill `tags.targetObjectives`, `supportingObjectives`, and objectives per question; validate with the checks.
-- [ ] Task 3.4: Mark the Daniel gates in `pass-plan.md`. Known candidates: a Thai title or reason sentence (Thai gate); a paid generation (spend gate); any removal of an old article (deletion gate); a public date for the new edition (date gate). If a task has none of the four, it is no gate.
-- [ ] Task 3.5: If Task 3.1 finds that the two names are two programs with different sources, send the question to the PM orchestrator and take the printed Primary Origins 2 default meanwhile. Do not wait.
+- [x] Task 3.1: Read-only look. Finding to confirm: `content/primary/origins-2/l01.json` to `l14.json` hold the printed Origins 2 lessons of the Primary program (`meta.book` origins-2, locked paragraphs, vocabulary, questions, and activities, with app article ids from the legacy Primary database). The www pages name the Tutor package `Reading Advantage Origins 2`. Check `/home/daniebo/Desktop/primary-advantage` (legacy Prisma `Article`, `prisma/schema.prisma`) and `/home/daniebo/Desktop/reading-advantage-monorepo` (`packages/db/src/schema/`, `apps/reading-advantage`) and write down whether the two names are one book or two programs. Read only. No credential use.
+  Evidence: two programs. Primary Advantage Origins 2 is `content/primary/origins-2/l01.json` to `l14.json`; Reading Advantage Origins 2 is a separate printed book with no manifest in any repository.
+  Sources: `advantage-pr/08-strategy/product-strategy-2026-2027.md` lines 92 and 98; `reading-advantage-monorepo/docs/primary-book-editions.md` lines 45, 53, 261; `docs/content-plans/a30-book-editions-plan.md` lines 88, 89, 104. Full finding in `pass-plan.md`.
+- [x] Task 3.2: Write `pass-plan.md` in the track folder: the source of the article text, the tag fields to add, the locked fields, the validation commands, and the list of lessons.
+  Evidence: `measure/tracks/reading_content_tags_20261127/pass-plan.md` (text source, tag fields, locked fields, validation commands, lessons l01 to l14).
+- [x] Task 3.3: Tasks for the pass: map each lesson to AR, AL, or R ids from the snapshot; fill `tags.targetObjectives`, `supportingObjectives`, and objectives per question; validate with the checks.
+  Evidence: proposal table in `pass-plan.md`: 14 lessons, all ids in the key snapshot, every target has 2 or more questions. It maps by meaning because the key starts at GSE 22 and the lessons sit at GSE 10 to 21.
+  The tagging itself is one later Red/Green task (script, test, tags export); no 3.3a to 3.3n lines are needed.
+- [x] Task 3.4: Mark the Daniel gates in `pass-plan.md`. Known candidates: a Thai title or reason sentence (Thai gate); a paid generation (spend gate); any removal of an old article (deletion gate); a public date for the new edition (date gate). If a task has none of the four, it is no gate.
+  Evidence: gates table in `pass-plan.md`: 0 of the four gate types apply. A later Thai title or reason sentence would be a Thai gate.
+- [x] Task 3.5: If Task 3.1 finds that the two names are two programs with different sources, send the question to the PM orchestrator and take the printed Primary Origins 2 default meanwhile. Do not wait.
+  Evidence: PM decision 2026-11-27 accepted the default. The printed Primary Origins 2 files (`l01` to `l14`) are the pass target.
+  NOTE: no Reading Advantage Origins 2 row or package folder opens until an article manifest exists. The old book planner Google Sheet and the live bucket hold it. This is a note, not a wait.
+  Commit: the commit that adds `pass-plan.md` and this update (message `docs(reading-tags): Phase 3 look and pass plan`).
 
 ## Phase 4: Legacy library prune list
 
