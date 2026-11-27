@@ -140,15 +140,16 @@ Every gate command runs inside ONE wrapper (see the gate commands at the top of 
   Failing tests at HEAD (10): adoption 2 (file sha256, Thai title per row), integrity 2 (rows digest, every field), thai-titles 6 (docs and dashboard sha256, schemaVersion and sources, 258 rows equal, CSV equality, Thai in every row).
   Proof the tests can pass and catch a mutant: with both snapshots replaced by the published file (Green simulation), 5 files (adoption, integrity, thai-titles, id-class, export-unchanged) gave 47 passed, exit 0. With one `titleTh` changed, 7 failed (`sim-green.txt`, `sim-mutant.txt`). Both snapshots were restored with `git checkout`; sha256 `719f0334...` again.
   `npx eslint` on the 3 test files exit 0; `npx tsc --noEmit` exit 0. Published working-tree file in Mastery still sha256 `3535bb2b307f025c...` (unchanged); the CSV in Mastery has sha256 `eafcd598...`. Log: `measure/runs/reading_content_tags_20261127/mid-red-p5.log`.
-- [ ] Task 5.2: Green. Re-snapshot docs/content-plans/data/reading-objectives-l1-6.snapshot.json and the dashboard copy from the published key at commit 1964725; update every pinned sha256.
+- [x] Task 5.2: Green. Re-snapshot docs/content-plans/data/reading-objectives-l1-6.snapshot.json and the dashboard copy from the published key at commit 1964725; update every pinned sha256. (commit aa3fa798)
+  Evidence: both snapshot copies are a byte copy of `git show 1964725:english/reading-levels/reading-objectives-l1-6.json`; `sha256sum` of the Mastery git object, the Mastery working file, and both copies is `3535bb2b307f025c85376526c48b19359813b18b6cfecdb7766108c9bda6d987` (122712 bytes). Mastery repo read only. GREEN_TEST_COMMAND (one heavy-run): exit 0, 3 files, 28 passed (Red: 10 failed). Phase 5 PROJECT_TESTS: 9 files, 77 passed. The 40 test files that import `lib/lesson-package` or the snapshot, run serially: 618 passed. `eslint` exit 0, 0 lines; `tsc --noEmit` exit 0. The `reading-key-export-unchanged` test passes: the tag export of the 16 pinned packages is unchanged. Commit aa3fa798 changed 2 snapshots and 2 track docs (spec.md, prune-inputs.md); no file under `content/`, and in `dashboard/lib` only the snapshot. No loader change: `titleTh` stays typed `string | null`; no code reads `source` or `rowsSha256`. No structural TypeScript change, so `graph.db` is unchanged. Outputs: `/home/daniebo/.cache/p5-green/`. Log: `measure/runs/reading_content_tags_20261127/jr-green-p5.log`.
 - [ ] Task 5.3: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS, tag export unchanged for existing books. Facts changed to the PM.
 
 ## Daniel gates in this track (the four gates only)
 
 - Task 4.4: the prune proposal before any hide (deletion class). Task cVE0OUh5R2NCZDBYbTRzTA. The memo is in ~/Desktop/handoff/library-prune-proposal-2026-11-28/. Daniel answered yes on 2026-11-28 (hide the 132, hide only).
 - Phase 3 candidates: marked in `pass-plan.md` when a task needs a spend, a deletion, Thai text, or a public date.
-- Thai titles of the key: Mastery owns the 258 titles. Daniel's Thai check is Mastery's card. This track keeps the Thai-free snapshot (see the Backlog note below).
+- Thai titles of the key: Mastery owns the 258 titles. Daniel's Thai check is Mastery's card. The snapshot adopted the approved Thai titles on 2026-11-28 (commit aa3fa798); see Phase 5.
 
 ## Backlog (out of scope of this track)
 
-Note: the Reading key snapshot stays at the Thai-free version. The 258 Thai titles belong to Mastery; Daniel's Thai check is Mastery's card reading_objectives_thai_20261127. When Mastery delivers, a later task adopts the new snapshot (needs the Thai gate then).
+Note: the snapshot adopted the approved Thai titles on 2026-11-28 (commit aa3fa798, Phase 5, Task 5.2). The 258 Thai titles belong to Mastery (card reading_objectives_thai_20261127).
