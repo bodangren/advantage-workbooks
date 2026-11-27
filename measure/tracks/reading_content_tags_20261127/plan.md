@@ -65,7 +65,9 @@ PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__
 
 - Phase acceptance PASS 2026-11-27 at cee5a482 (claude-agent/sonnet#xhigh, ra-quota run_id 5893 session; Review A openai/gpt-6-luna PASS at cee5a482). F1 fixed in 2d4d4642; F2 nit (no test for an untagged long-answer question or the no-key branch), F3 nit (meta.program default is written to a package file on its next save: 800 files would gain one line on re-save: accepted, no committed file changed).
 
-## Phase 3: Tag-only pass for printed Reading Advantage Origins 2
+## Phase 3: Tag-only pass for printed Reading Advantage Origins 2 [phase_base_sha: cee5a482] [checkpoint: 9c808137]
+
+Target narrowed (Task 3.5 default, PM accepted): the pass plan covers the printed Primary Advantage Origins 2 files content/primary/origins-2/l01 to l14. Reading Advantage Origins 2 has no article manifest in any repository; its pass starts when one exists (a note, not a wait).
 
 - [x] Task 3.1: Read-only look. Finding to confirm: `content/primary/origins-2/l01.json` to `l14.json` hold the printed Origins 2 lessons of the Primary program (`meta.book` origins-2, locked paragraphs, vocabulary, questions, and activities, with app article ids from the legacy Primary database). The www pages name the Tutor package `Reading Advantage Origins 2`. Check `/home/daniebo/Desktop/primary-advantage` (legacy Prisma `Article`, `prisma/schema.prisma`) and `/home/daniebo/Desktop/reading-advantage-monorepo` (`packages/db/src/schema/`, `apps/reading-advantage`) and write down whether the two names are one book or two programs. Read only. No credential use. (commit 8ae6c22e)
   Evidence (commit 8ae6c22e): two programs. Primary Advantage Origins 2 is `content/primary/origins-2/l01.json` to `l14.json`; Reading Advantage Origins 2 is a separate printed book with no manifest in any repository.
@@ -81,6 +83,8 @@ PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__
   Evidence (commit 8ae6c22e): PM decision 2026-11-27 accepted the default. The printed Primary Origins 2 files (`l01` to `l14`) are the pass target.
   NOTE: no Reading Advantage Origins 2 row or package folder opens until an article manifest exists. The old book planner Google Sheet and the live bucket hold it. This is a note, not a wait.
   Commit: the commit that adds `pass-plan.md` and this update (message `docs(reading-tags): Phase 3 look and pass plan`).
+
+Phase acceptance PASS 2026-11-28 at 9c808137 (claude-agent/sonnet#xhigh, result measure/runs/reading_content_tags_20261127/phase-acceptance-p3-9c808137.json). Docs-only phase; Review A, B, C not applicable. F1, F2, F6 fixed; F3 (no message id for the PM question), F4 (short product names), F5 (schema paths not named) noted, not blocking.
 
 ## Phase 4: Legacy library prune list [checkpoint: fdadc66d]
 

@@ -37,11 +37,12 @@ NOTE: The pass target is the printed Primary Origins 2 files `l01` to `l14`. The
 
 ```bash
 cd dashboard && npx tsx scripts/check-lesson-package.ts ../content/primary/origins-2
-cd dashboard && npx tsx scripts/export-tags.ts --out /tmp/rct-p3/tags.json
+mkdir -p /tmp/rct-p3 && cd dashboard && npx tsx scripts/export-tags.ts --out /tmp/rct-p3/tags.json
 git diff --stat -- content/primary/origins-2
 ```
 
 - Expected: no `fail` result and no unknown objective id.
+- `check-lesson-package.ts` gives 14 expected bank-level warnings on these files (Primary packages, not Reading).
 - Compare the new tags export with the committed `content/primary/tags.json`. Only the 14 `o2/N` entries change.
 - Optional proof of the question rule: copy the files to a temp folder and set `meta.program` to `reading`. Run the check there. Do not commit the temp copy. The printed files have 10 MCQ, 5 SAQ, and 5 LAQ, so the 10/3/1 rule can pass.
 - The files stay `meta.program` primary. Reading status needs a manifest.

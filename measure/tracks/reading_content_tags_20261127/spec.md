@@ -29,6 +29,7 @@ Track: `reading_content_tags_20261127`. Type: feature (classic FR list). Source:
 - FR-3.1 A read-only look finds where the article source of the printed Reading Advantage Origins 2 lives, and records the result in `plan.md` notes or in a file in the track folder.
 - FR-3.2 A pass plan lists the tasks for a tag-only pass: tags are added and the printed text, vocabulary, and questions stay locked, as for the printed Primary books (`import-printed.ts`).
 - FR-3.3 A task that needs a spend, a deletion, Thai text, or a public date is marked as a Daniel gate. Only these four gates exist.
+- FR-3.4 (narrowed, Task 3.5 default, PM accepted) The pass plan covers the printed Primary Advantage Origins 2 files `content/primary/origins-2/l01` to `l14`; the pass for Reading Advantage Origins 2 starts when an article manifest exists.
 
 ### FR-4 Legacy library prune proposal (Phase 4)
 - FR-4.1 A script proposes the keep list from the lexical and level data. It is read only on databases, uses no credential, and deletes nothing.
