@@ -106,7 +106,7 @@ Every gate command runs inside ONE wrapper (see the gate commands at the top of 
   Mutant: changing the printed rule from true to false gave exit 1, 20 failed, 16 passed. Reverse apply restored the file; `cmp` exited 0.
   Dry run, levels 1-4: keep 209, hide 91, total 300. Dry run, levels 5-9: keep 230, hide 41, total 271. Both outputs have 0 passage keys. The track folder has no `prune-proposal.json`.
   `tsc --noEmit` exits 0 after the Red typing fix ebab69ea (commit ebab69ea).
-- [ ] Task 4.4: Daniel decides the prune proposal (gate: deletion). The memo and the proposal are ready in ~/Desktop/handoff/library-prune-proposal-2026-11-28/ (MANIFEST sha256 b4c913e1977bbf5bfc9915392138b3d1e8bfa9d4ec191ac289921fa51c8e6eb7). Nothing is hidden before Daniel approves; no hide step runs until his answer ("approve all", "approve except <ids>" or "not now") is recorded here with his words and the date. The Google Task is opened by the PM; record its id here when known.
+- [b] Task 4.4: Daniel decides the prune proposal (gate: deletion; deferred:deletion Task cVE0OUh5R2NCZDBYbTRzTA). Memo and proposal: ~/Desktop/handoff/library-prune-proposal-2026-11-28/ (MANIFEST sha256 b4c913e1977bbf5bfc9915392138b3d1e8bfa9d4ec191ac289921fa51c8e6eb7; Drive folder 1dM6RR7pFI0ONEOAvTFRhVO3WictPN3DG). Nothing is hidden before Daniel answers yes; no hide step runs until his answer ("approve all", "approve except <ids>" or "not now") is recorded here with his words and the date. Take the next item while the gate is open.
 - [b] Task: the snapshot stays at the Thai-free version. The Thai titles belong to Mastery. Adopting them needs the Thai gate: Daniel's Thai check of the 258 titles is Mastery's Task, not a Task of this track (deferred:mastery).
 - [x] Task 4.5: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS. Update `measure/lessons-learned.md` and `measure/tech-debt.md`. Report "facts changed" to the PM (an empty list is valid). Commit the phase. (commit 2e739084)
   Evidence (commit 2e739084): PROJECT_TESTS exit 0 (9 files, 98 tests passed); PROJECT_LINT exit 0; PROJECT_CHECKS (`tsc --noEmit`) exit 0. Each ran in one heavy-run wrapper. Outputs: `/home/daniebo/.cache/p4-coder/gate-tests.txt`, `gate-lint.txt`, `gate-tsc.txt`. Log: `measure/runs/reading_content_tags_20261127/coder-p4-gate.log`. Review A passed at ebab69ea (`measure/runs/reading_content_tags_20261127/review-a-p4-ebab69ea.json`; commit ff8a6f38).
@@ -119,6 +119,6 @@ Phase acceptance PASS 2026-11-28 at fdadc66d (claude-agent/sonnet#xhigh, result 
 
 ## Daniel gates in this track (the four gates only)
 
-- Task 4.4: the prune proposal before any hide (deletion class). The memo is in ~/Desktop/handoff/library-prune-proposal-2026-11-28/.
+- Task 4.4: the prune proposal before any hide (deletion class). Task cVE0OUh5R2NCZDBYbTRzTA. The memo is in ~/Desktop/handoff/library-prune-proposal-2026-11-28/.
 - Phase 3 candidates: marked in `pass-plan.md` when a task needs a spend, a deletion, Thai text, or a public date.
 - Thai titles of the key: Mastery owns the 258 titles. Daniel's Thai check is Mastery's Task. This track keeps the Thai-free snapshot (deferred:mastery).
