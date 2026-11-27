@@ -52,8 +52,16 @@ PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__
 
 - [x] Task 2.1: Decide how a package is a Reading package: no existing field can tell, so the Green adds a minimal explicit marker `meta.program` (`primary` default, `reading` for Reading packages). Evidence: PackageMetaSchema has book, lesson, number, key, title, raLevel, cefrLevel, textType, genre, profile, brief, appType, printed, role, replaces; no series or program field. role `bank` already means a Primary online-only level-bank article, so reuse would conflate. book is a per-book name and Phase 3 leaves the Origins 2 naming open, so a book-name convention is fragile. The only `secondary` hits in the repo are a story sentence and a topic-picker variable, unrelated. A defaulted field keeps every committed package valid and unchanged (FR-2.4).
 - [x] Task 2.2: Red. Wrote `dashboard/__tests__/reading-bank-rule.test.ts` (15 tests) for FR-2.1 to FR-2.5: a passing Reading fixture (10/3/1, all tagged, 2+ per target); failing cases for 9 MCQ, 2 SAQ, 0 LAQ, an untagged MCQ and SAQ, a target with 1 question, and unknown id R99.99; above-edge mutants (11/4/2) and an exact-2 boundary; an FR-2.5 plain-words message test; an FR-2.4 discrimination test (Primary origins-2/l01 pins the 18-check id list with no entry). Red evidence: `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/reading-bank-rule.test.ts` in one heavy-run wrapper: exit 1, 14 failed, 1 passed (the parse setup). 13 rule tests fail with `missing check 'reading-bank'` (Green Task 2.3); the FR-2.4 test fails on its Reading half while its Primary half passes. `npx eslint` exit 0. 0 Thai bytes in the test. (commit b520cd9f)
-- [ ] Task 2.3: Green. Add the check to `dashboard/lib/lesson-package/checks.ts`, with level `fail` for a Reading package and no entry for a Primary package.
-- [ ] Task 2.4: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS. Run the check on every committed Primary package and prove 0 new results. Commit the phase.
+- [x] Task 2.3: Green. Add the check to `dashboard/lib/lesson-package/checks.ts`, with level `fail` for a Reading package and no entry for a Primary package. (commit 90eb3cf3)
+  Evidence: `meta.program` defaults to `primary`; `reading-bank` runs only for `reading`.
+  It enforces 10/3/1 questions, known objective ids per question, and 2 questions per target.
+- [x] Task 2.4: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS. Run the check on every committed Primary package and prove 0 new results. Commit the phase. (commit 90eb3cf3)
+  Evidence: Green 15 passed; PROJECT_TESTS 59 passed; serial importers 204 passed.
+  PROJECT_LINT and PROJECT_CHECKS exited 0.
+  The package scan parsed 800 Primary packages and found 0 `reading-bank` entries and 0 new results.
+  The 10-to-9 mutant failed 2 tests; restore `cmp` exited 0.
+  `graph.db` is updated. `measure/doctor.sh` is absent; the strategy gates are the live gate.
+  Outputs: `/home/daniebo/.cache/p2-green/`.
 
 ## Phase 3: Tag-only pass for printed Reading Advantage Origins 2
 
