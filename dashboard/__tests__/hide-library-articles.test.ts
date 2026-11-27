@@ -2,6 +2,8 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
+import * as hide from '../scripts/hide-library-articles';
 import { parseHideIds, planHide, assertRowCount, HIDE_SQL, type MappedRow } from '../scripts/hide-library-articles';
 
 /** Tests for `dashboard/scripts/hide-library-articles.ts` (track reading_content_tags_20261127, Task 4.6). Synthetic ids only. */
@@ -93,5 +95,103 @@ describe('the data file', () => {
         expect(ids).toEqual(proposal.hide.map((h) => h.id).sort());
         expect(proposal.keep.filter((k) => ids.includes(k.id))).toEqual([]);
         expect(proposal.keep.length + ids.length).toBe(571);
+    });
+});
+
+/*
+ * Review B remediation (Task 4.7). The script has no exported validation or apply seam today.
+ * These tests therefore use three exports that Green must add in Task 4.8:
+ *   assertApprovedIds(buf)                 -> throws a named error on a different sha256
+ *   assertTargetDatabase(name)             -> throws a named error unless name is primary_v2
+ *   applyHide(client, ids, mapped, levels) -> runs the transaction through a pg-like client
+ * requiredExport() gives a named Red failure until those exports exist. No database,
+ * secret, or network is used; the client below records commands only.
+ */
+
+const APPROVED_IDS_SHA256 = 'e5ff91fd6268068e8c8d8d102b56c3a092b8f4e9d4a1401e1cd0096540369a53';
+const TRACK_DIR = path.join(__dirname, '../../measure/tracks/reading_content_tags_20261127');
+
+type QueryResult = { rows: unknown[]; rowCount: number | null };
+interface HideClient {
+    query(sql: string, params?: unknown[]): Promise<QueryResult>;
+}
+type AssertIds = (buf: Buffer | string) => void;
+type AssertDatabase = (name: string) => void;
+type ApplyHide = (client: HideClient, ids: string[], mapped: MappedRow[], levels?: Map<string, number>) => Promise<number>;
+
+/**
+ * Returns a named export that Green adds, or fails with a clear Red reason.
+ * @param name The export name.
+ * @returns The exported function.
+ */
+function requiredExport<T>(name: string): T {
+    const fn = (hide as unknown as Record<string, unknown>)[name];
+    if (typeof fn !== 'function') throw new Error(`missing required export ${name} (Green Task 4.8)`);
+    return fn as T;
+}
+
+/**
+ * Builds a pg-like client that records commands and returns a chosen UPDATE row count.
+ * @param updateRowCount The row count returned for the UPDATE.
+ * @returns The client and the commands it recorded.
+ */
+function recordingClient(updateRowCount: number): { client: HideClient; calls: string[] } {
+    const calls: string[] = [];
+    const client: HideClient = {
+        async query(sql: string): Promise<QueryResult> {
+            const command = sql.trim().split(/\s+/)[0].toLowerCase();
+            calls.push(command);
+            if (command === 'begin' || command === 'commit' || command === 'rollback') return { rows: [], rowCount: null };
+            if (command === 'update') return { rows: [], rowCount: updateRowCount };
+            throw new Error(`unexpected query: ${sql}`);
+        },
+    };
+    return { client, calls };
+}
+
+describe('apply-path guards (Review B F1)', () => {
+    it('refuses an ids file with a different sha256 even when the ids agree with the inventory', () => {
+        const assertApprovedIds = requiredExport<AssertIds>('assertApprovedIds');
+        const proposal = JSON.parse(fs.readFileSync(path.join(TRACK_DIR, 'prune-proposal.json'), 'utf8')) as { hide: { id: string }[] };
+        const approvedIds = parseHideIds(fs.readFileSync(path.join(TRACK_DIR, 'hide-ids.json'), 'utf8'));
+        const sameIds = `id\n${approvedIds.join('\n')}\n`;
+        expect(parseHideIds(sameIds)).toEqual(approvedIds);
+        expect(parseHideIds(sameIds)).toEqual(proposal.hide.map((h) => h.id).sort());
+        expect(createHash('sha256').update(sameIds).digest('hex')).not.toBe(APPROVED_IDS_SHA256);
+        expect(() => assertApprovedIds(sameIds)).toThrow(/approved ids/i);
+    });
+
+    it('accepts the committed approved ids file', () => {
+        const assertApprovedIds = requiredExport<AssertIds>('assertApprovedIds');
+        const approved = fs.readFileSync(path.join(TRACK_DIR, 'hide-ids.json'));
+        expect(createHash('sha256').update(approved).digest('hex')).toBe(APPROVED_IDS_SHA256);
+        expect(() => assertApprovedIds(approved)).not.toThrow();
+    });
+
+    it('refuses a target database other than primary_v2', () => {
+        const assertTargetDatabase = requiredExport<AssertDatabase>('assertTargetDatabase');
+        expect(() => assertTargetDatabase('primary_v2')).not.toThrow();
+        for (const name of ['primary_v1', 'postgres', 'PRIMARY_V2', '']) {
+            expect(() => assertTargetDatabase(name)).toThrow(/primary_v2/i);
+        }
+    });
+});
+
+describe('apply transaction with a mocked client (Review B F3)', () => {
+    it('rolls back and never commits or deletes when the UPDATE row count differs from the plan', async () => {
+        const applyHide = requiredExport<ApplyHide>('applyHide');
+        const { client, calls } = recordingClient(131);
+        await expect(applyHide(client, ids132, rows(132))).rejects.toThrow(/row count/i);
+        expect(calls).toEqual(['begin', 'update', 'rollback']);
+        expect(calls).not.toContain('commit');
+        expect(calls).not.toContain('delete');
+    });
+
+    it('commits when the UPDATE row count matches the plan', async () => {
+        const applyHide = requiredExport<ApplyHide>('applyHide');
+        const { client, calls } = recordingClient(132);
+        await expect(applyHide(client, ids132, rows(132))).resolves.toBe(132);
+        expect(calls).toEqual(['begin', 'update', 'commit']);
+        expect(calls).not.toContain('delete');
     });
 });
