@@ -44,12 +44,43 @@ track: reading_content_tags_20261127
 phase: Phase 4: Legacy library prune list
 baseline_sha: fdadc66dc03c72d0ddbb3aea991dc158ab8beb62
 role_base_sha: a7298f5edce36bd35609af7f8c5a9885a4873963
-red_kind: failing_first
 commits: f723f808e5624b628c0ed7d48870ba320608a3e6
 tests_run: RED_TEST_COMMAND vitest run __tests__/hide-library-articles.test.ts (exit 1, 5 failed, 11 passed); npx eslint __tests__/hide-library-articles.test.ts (exit 0); npx tsc --noEmit (exit 0)
 files_changed: dashboard/__tests__/hide-library-articles.test.ts; measure/tracks/reading_content_tags_20261127/plan.md; measure/runs/reading_content_tags_20261127/mid-red-p4t47.log
 plan_updates: Task 4.7 [~] before work, then [x] with commit f723f808 and the Red evidence; Task 4.8 added as [ ]
 known_failures: 5 new tests fail at HEAD with `missing required export ... (Green Task 4.8)`: assertApprovedIds (2), assertTargetDatabase (1), applyHide (2); 11 pre-existing tests pass
 handoff: Green owns Task 4.8: add assertApprovedIds, assertTargetDatabase and applyHide to dashboard/scripts/hide-library-articles.ts, pin sha256 e5ff91fd6268068e8c8d8d102b56c3a092b8f4e9d4a1401e1cd0096540369a53 and primary_v2 through them, record the 62/4/1 live activity rows (F2) in hide-plan.md, and do NOT run apply. No user input needed. No production write repeated.
+END_MEASURE_AGENT_RESULT
+Route: opencode-go/hy4-flash-free#high (ra-quota pick red, run_id 6058)
+
+## Round 2: locked read inside the transaction (Review B F4)
+
+Date: 2026-11-28. Role: Measure Mid Red-phase subagent (model hy4-flash-free).
+Route: opencode-go/hy4-flash-free#high (ra-quota pick red, run_id 6058).
+Review B r2: measure/runs/reading_content_tags_20261127/review-b-p4t46-8590f8f4.json. F1, F2 and F3 are withdrawn. F4 stays: the Green removed the FOR UPDATE read from applyHide.
+
+- phase_base_sha: fdadc66dc03c72d0ddbb3aea991dc158ab8beb62 (unchanged Phase 4 checkpoint).
+- role_base_sha: 8590f8f4f8ed9c4859b903562aac45f5060d431d (HEAD at round-2 start, recorded before the edit).
+- Test commit: a7e062de591e19734bd279978e4daedac815d66a.
+- Read the new review result and the current applyHide. No Thai file, database, secret, or network was used.
+- The recording client now accepts a SELECT whose text contains FOR UPDATE (case-insensitive). It returns configurable rows with legacy_id, new_id, is_draft and ra_level. The default is 132 rows that match the plan fixture. Any other query still throws.
+- Updated sequences: begin/select/update/rollback on a row-count mismatch; begin/select/update/commit on a match. Added a 131-row locked read test and a changed-level test. Both expect begin/select/rollback with no UPDATE and no COMMIT. Every test asserts that DELETE never appears.
+- RED_TEST_COMMAND in one heavy-run wrapper: exit 1, 18 tests, 4 failed, 14 passed. The four failures come from applyHide taking mapped rows as an argument and issuing no SELECT: three say "mapped is not iterable", the level test says "Refused: 132 id(s) not found; 132 unexpected id(s)".
+- `npx eslint __tests__/hide-library-articles.test.ts` exit 0; `npx tsc --noEmit` exit 0. Outputs: /home/daniebo/.cache/p47-red/red-r2.txt, eslint-r2.txt, tsc-r2.txt.
+- Thai scan: 0 characters in U+0E00 to U+0E7F across the test file, the patch, and all three command outputs. Unrelated dirty files (measure/runs/primary_v2_look_20261020, video/storytime-song/scripts/render.mjs, dashboard/AGENTS.md, dashboard/raw.json) were not staged.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: reading_content_tags_20261127
+phase: Phase 4: Legacy library prune list
+baseline_sha: fdadc66dc03c72d0ddbb3aea991dc158ab8beb62
+role_base_sha: 8590f8f4f8ed9c4859b903562aac45f5060d431d
+commits: a7e062de591e19734bd279978e4daedac815d66a
+tests_run: RED_TEST_COMMAND vitest run __tests__/hide-library-articles.test.ts (exit 1, 4 failed, 14 passed of 18); npx eslint __tests__/hide-library-articles.test.ts (exit 0); npx tsc --noEmit (exit 0)
+files_changed: dashboard/__tests__/hide-library-articles.test.ts; measure/tracks/reading_content_tags_20261127/plan.md; measure/runs/reading_content_tags_20261127/mid-red-p4t47.log
+plan_updates: Task 4.7 gained "r2: tests for the locked read inside the transaction (Review B F4), commit a7e062de"
+known_failures: 4 apply tests fail at HEAD because applyHide takes mapped rows and issues no locked SELECT; errors are "mapped is not iterable" (3) and "Refused: 132 id(s) not found; 132 unexpected id(s)" (1); 14 tests pass
+handoff: Green must restore the locked read inside BEGIN: SELECT with FOR UPDATE OF a, convert the returned rows, planHide inside the transaction, then UPDATE with COMMIT on a row-count match or ROLLBACK otherwise. No apply run, no database, no secret, no user input needed.
 END_MEASURE_AGENT_RESULT
 Route: opencode-go/hy4-flash-free#high (ra-quota pick red, run_id 6058)
