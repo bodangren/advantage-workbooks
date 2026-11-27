@@ -119,6 +119,30 @@ tech-debt.md is at its 50-line cap: the 3 prune debts are listed in prune-propos
 
 Phase acceptance PASS 2026-11-28 at fdadc66d (claude-agent/sonnet#xhigh, result measure/runs/reading_content_tags_20261127/phase-acceptance-p4-fdadc66d.json). Review A PASS at ebab69ea (openai/gpt-6-luna). Light gate: Review B and C not applicable (script reads files only). F1 memo date line added; F2 CSV columns added; F3 gate block added; F4 tech-debt at cap; F5 three small test gaps (a group keep that is not shown, a rule-order comment, a static test for http and net modules) go to a later hardening task.
 
+## Phase 5: Adopt the approved Thai titles [phase_base_sha: fdadc66d]
+
+Daniel approved the 258 Thai titles (Mastery card reading_objectives_thai_20261127; approved CSV sha256 `eafcd598b6e9d825523fd9f30fa652ad9e9ac1e51785f4e7a054b5ef9f328ddd`). Mastery commit `1964725` wrote them into `english/reading-levels/reading-objectives-l1-6.json` (sha256 `3535bb2b307f025c85376526c48b19359813b18b6cfecdb7766108c9bda6d987`). No new Thai gate.
+
+### Phase 5 gate commands
+
+```bash
+PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/reading-key-adoption.test.ts __tests__/reading-key-integrity.test.ts __tests__/reading-key-thai-titles.test.ts __tests__/reading-key-id-class.test.ts __tests__/reading-key-export-unchanged.test.ts __tests__/lesson-package-tag-export.test.ts __tests__/lesson-package-files.test.ts __tests__/reading-bank-rule.test.ts __tests__/reading-bank-store.test.ts'
+PROJECT_LINT='set -o pipefail; cd dashboard && npx eslint lib/lesson-package scripts/export-tags.ts __tests__/reading-key-adoption.test.ts __tests__/reading-key-integrity.test.ts __tests__/reading-key-thai-titles.test.ts --no-error-on-unmatched-pattern'
+PROJECT_CHECKS='set -o pipefail; cd dashboard && npx tsc --noEmit'
+```
+
+Every gate command runs inside ONE wrapper (see the gate commands at the top of this plan). Role bases: `phase_base_sha` fdadc66d; Red `role_base_sha` 0f0e3780.
+
+- [x] Task 5.1: Red. Tests that the committed snapshot equals the published Reading key at Mastery commit 1964725 in every row field including titleTh (258 matched ids), and that the snapshot copies are byte-identical. (commit ac0fea00)
+  Evidence: RED_TEST_COMMAND `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/reading-key-adoption.test.ts __tests__/reading-key-integrity.test.ts __tests__/reading-key-thai-titles.test.ts` in one heavy-run wrapper: exit 1, 3 files failed, 10 failed, 18 passed (28). Reason: the committed snapshot (sha256 `719f0334...`) still has `titleTh` null in 258 rows, key `source` instead of `sources`, and is not the published file (`3535bb2b...`). Output: `/home/daniebo/.cache/p5-red/red.txt` (0 Thai bytes).
+  New file `dashboard/__tests__/reading-key-thai-titles.test.ts` (15 tests): pins the published file and the titles CSV (`eafcd598...`) read from the Mastery git object; both snapshot copies have sha256 `3535bb2b...`, the published `schemaVersion` and `sources`, 258 rows equal in every field, ids one to one; Thai string in every row; `titleTh` and `titleEn` equal the approved CSV per id; copies byte-identical; mutant guard (changed `titleTh` in a temp copy, null title, changed `titleEn`, dropped row, extra row); no Thai character in a mismatch message (ids, fields, counts only). The Mastery-dependent tests skip with a named reason when the checkout or commit is absent.
+  Pins changed: `reading-key-adoption.test.ts` file sha256 pin `93293897...` (the Phase 1 source pin; the committed snapshot was `719f0334...`) becomes `3535bb2b...`; the adoption and integrity tests now expect a Thai title, a `sources` object, and equality with the published file at commit 1964725 instead of null titles, `source`, and `rowsSha256`. `reading-key-id-class` and `reading-key-export-unchanged` stay as they are.
+  Failing tests at HEAD (10): adoption 2 (file sha256, Thai title per row), integrity 2 (rows digest, every field), thai-titles 6 (docs and dashboard sha256, schemaVersion and sources, 258 rows equal, CSV equality, Thai in every row).
+  Proof the tests can pass and catch a mutant: with both snapshots replaced by the published file (Green simulation), 5 files (adoption, integrity, thai-titles, id-class, export-unchanged) gave 47 passed, exit 0. With one `titleTh` changed, 7 failed (`sim-green.txt`, `sim-mutant.txt`). Both snapshots were restored with `git checkout`; sha256 `719f0334...` again.
+  `npx eslint` on the 3 test files exit 0; `npx tsc --noEmit` exit 0. Published working-tree file in Mastery still sha256 `3535bb2b307f025c...` (unchanged); the CSV in Mastery has sha256 `eafcd598...`. Log: `measure/runs/reading_content_tags_20261127/mid-red-p5.log`.
+- [ ] Task 5.2: Green. Re-snapshot docs/content-plans/data/reading-objectives-l1-6.snapshot.json and the dashboard copy from the published key at commit 1964725; update every pinned sha256.
+- [ ] Task 5.3: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS, tag export unchanged for existing books. Facts changed to the PM.
+
 ## Daniel gates in this track (the four gates only)
 
 - Task 4.4: the prune proposal before any hide (deletion class). Task cVE0OUh5R2NCZDBYbTRzTA. The memo is in ~/Desktop/handoff/library-prune-proposal-2026-11-28/. Daniel answered yes on 2026-11-28 (hide the 132, hide only).
