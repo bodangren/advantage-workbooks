@@ -19,7 +19,7 @@ All paths are relative to `/home/daniebo/Desktop` unless a repository name is gi
 | 2 | `mastery-advantage/english/cefr-vocabulary/data/cambridge-vocabulary-inventory.json` | 1540694 | `170eac334625f5fe4397b364d39f489228d98a414a7bb6c97c4a773fddb98470` |
 | 3 | `mastery-advantage/english/gse-to-primary-advantage.csv` | 346 | `4c19248fec5f1183d3a7395ef9e53eecd3ad2d3810c5c275a188252c8736f095` |
 | 4 | `mastery-advantage/english/reading-levels/reading-objectives-l1-6.json` | 122712 | `3535bb2b307f025c85376526c48b19359813b18b6cfecdb7766108c9bda6d987` |
-| 5 | `Workbooks/docs/content-plans/data/reading-objectives-l1-6.snapshot.json` | 79935 | `719f0334362f685735a91548a7f184024867065968705f0ac088dda5ae1a3d4c` |
+| 5 | `Workbooks/docs/content-plans/data/reading-objectives-l1-6.snapshot.json` | 122712 | `3535bb2b307f025c85376526c48b19359813b18b6cfecdb7766108c9bda6d987` |
 | 6 | `Workbooks/docs/content-plans/data/legacy-levels-1-4-2026-10-02.json` | 101211 | `ae5387df32dec08be49a8e1d42990320e2d8b2895b629f9b72f8fb13b00b31df` |
 | 7 | `Workbooks/docs/content-plans/data/legacy-levels-5-9-2026-10-08.json` | 139171 | `7e07f843b5ccc439701f2da39d0a44502853785f59e1ea0decac513e85b0799a` |
 | 8 | `Workbooks/docs/content-plans/data/duplicates-levels-1-4.json` | 308261 | `a5ab0dc0c018ccc7899a1af3cba42ea41e6182de8c211da431a83f3c079f0c56` |
@@ -47,7 +47,7 @@ All paths are relative to `/home/daniebo/Desktop` unless a repository name is gi
 - 258 rows: `R` 145, `AR` 48, `AL` 65. `gse` 22 to 42. Band `A1` 94, `A2` 164. Skill `Reading` 193, `Listening` 65. Audience `young` 145, `adult` 113.
 - The fields that give level are `gse` and `band`. The key has no article field.
 - Change since Task 1.1: the sha256 was `93293897...a67e` (88196 bytes). It is now `3535bb2b...d987` (122712 bytes). `titleTh` is now set in 258 rows (Mastery commit `1964725`). The file now holds Thai text. This track did not print it.
-- Input 5, the committed snapshot of this repository, stays at the Thai-free version. Its `titleTh` is null in every row. A check on 2026-11-28 showed that its 258 rows equal the published rows in every field except `titleTh`.
+- Input 5, the committed snapshot of this repository: the snapshot adopted the approved Thai titles on 2026-11-28 (Phase 5, Task 5.2). It is now a byte copy of the published file (sha256 `3535bb2b...d987`).
 - The key is not needed to choose which article to keep. The legacy articles sit at levels 1 to 9. The key starts at GSE 22.
 
 ## 3. `docs/content-plans/data/*` (23 files)
@@ -64,7 +64,7 @@ All 16 JSON files have 0 Thai characters. The 7 text and Markdown files were not
 | `legacy-levels-5-9-2026-10-08.json` | Inventory of the legacy library, levels 5 to 9 | see section 4 |
 | `duplicates-levels-1-4.json`, `duplicates-levels-5-9.json` | Similarity groups, one `keep` per group | `level`, `keep`, `articles` |
 | `rebuild-map-levels-5-9.json` | Which kept old id maps to which new package | `levels`, `map`, `newIds` |
-| `reading-objectives-l1-6.snapshot.json` | Published Reading key, Thai-free | see section 2 |
+| `reading-objectives-l1-6.snapshot.json` | Published Reading key, with the approved Thai titles | see section 2 |
 
 ## 4. Exported article lists (inputs 6 to 9)
 

@@ -4,7 +4,7 @@ Track: `reading_content_tags_20261127`. Type: feature (classic FR list). Source:
 
 ## Background
 
-- The D3 objective key is published by Mastery Advantage (2026-11-26): `/home/daniebo/Desktop/mastery-advantage/english/reading-levels/reading-objectives-l1-6.json`, schema `reading-objectives-l1-6.v1`, 258 rows: 145 young ids `R<gse>.<n>`, 48 adult reading ids `AR`, 65 adult listening ids `AL`. `titleTh` is null in every row; Daniel supplies the Thai titles later. Read only: no task writes in `/mastery-advantage`.
+- The D3 objective key is published by Mastery Advantage (2026-11-26): `/home/daniebo/Desktop/mastery-advantage/english/reading-levels/reading-objectives-l1-6.json`, schema `reading-objectives-l1-6.v1`, 258 rows: 145 young ids `R<gse>.<n>`, 48 adult reading ids `AR`, 65 adult listening ids `AL`. `titleTh` was null in every row at that date; the snapshot adopted the approved Thai titles on 2026-11-28 (Phase 5, Task 5.2). Read only: no task writes in `/mastery-advantage`.
 - Workbooks tags today: `content/primary/tags.json` (key `objectiveKey` with 300 `R` ids, plus `packages`), written by `dashboard/scripts/export-tags.ts` through `dashboard/lib/lesson-package/tag-export.ts`. Short ids come from `docs/content-plans/data/*-objective-key.json`.
 - The package schema `dashboard/lib/lesson-package/schema.ts` already has `tags.targetObjectives`, `tags.supportingObjectives`, `tags.glossedNodes`, and `objectives` per question. `checks.ts` checks the ids against the key given in the context.
 - This track runs in the semester 2 Reading article regeneration. The Reading app writes no content (plan 4.7): Workbooks packages are the source.
@@ -12,7 +12,7 @@ Track: `reading_content_tags_20261127`. Type: feature (classic FR list). Source:
 ## Functional requirements
 
 ### FR-1 Key adoption (Phase 1)
-- FR-1.1 A committed snapshot of `reading-objectives-l1-6.json` lives in the Workbooks repository, with its sha256 recorded in the snapshot and in a test. The sha256 of the published file at the time of writing is `93293897f67b600b16280dd6c31ad214926ab59798ab19b60bddfb9b8711a67e`. The task verifies it again at read time.
+- FR-1.1 A committed snapshot of `reading-objectives-l1-6.json` lives in the Workbooks repository, with its sha256 recorded in the snapshot and in a test. The sha256 of the published file at the time of writing was `93293897f67b600b16280dd6c31ad214926ab59798ab19b60bddfb9b8711a67e`; since Phase 5 it is `3535bb2b307f025c85376526c48b19359813b18b6cfecdb7766108c9bda6d987`. The task verifies it again at read time.
 - FR-1.2 The Primary package schema, `export-tags.ts`, and the lesson checks accept the adult ids `AR<gse>.<n>` and `AL<gse>.<n>` that the snapshot lists. An id that the key does not list stays an error.
 - FR-1.3 Young ids `R<gse>.<n>` behave as before.
 - FR-1.4 No existing package changes. `content/primary/tags.json` has no change in its output for existing books. A test proves this by regeneration and comparison.
