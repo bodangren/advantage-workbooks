@@ -1,0 +1,48 @@
+# Mid-Red log: Phase 4 Task 4.9 (track reading_content_tags_20261127)
+
+Date: 2026-11-28. Role: Measure Mid Red-phase subagent (model hy4-flash-free).
+Route: opencode-go/hy4-flash-free#high (ra-quota pick red, run_id 6058).
+
+## Base SHAs
+
+- phase_base_sha: fdadc66dc03c72d0ddbb3aea991dc158ab8beb62 (Phase 4 checkpoint fdadc66d; resolved with git rev-parse).
+- role_base_sha: cd0aa383af75a81edde5004da4dbf7ef8e4b05a9 (HEAD at role start, recorded before any edit).
+- Test commit: 1f0fdbd3039cc7b25958726fc75eb566c9a6aa26.
+- Audited final-acceptance result: measure/runs/reading_content_tags_20261127/final-acceptance-cd0aa383.json (F2).
+
+## What was done
+
+- Re-read plan.md, the final-acceptance F2 finding, the hide test and script, and searched the prune test and prune script for track paths. The prune files hold no such path; only the hide test was edited.
+- Marked Task 4.9 [~] before the edit and added Task 4.10 [ ] in plan.md.
+- Added one test helper that resolves the live track folder first and the archived folder second. All three test reads of hide-ids.json and prune-proposal.json now use it. No existing assertion changed.
+- Added four tests for the new exported `resolveTrackDir(repoRoot)`: archive-only, tracks-only, both, and neither. Fake roots come from `fs.mkdtempSync` under `os.tmpdir()` and are removed in `afterAll`. No repo write.
+- Ran the Red command once in one heavy-run wrapper: exit 1, 22 tests, 4 failed, 18 passed. Only the new resolver tests fail.
+- Ran eslint on the test file: exit 0. Ran tsc --noEmit: exit 0 with no error in any file. The missing export is a runtime failure from the named guard.
+- Marked Task 4.9 [x] with the test commit sha and the Red evidence. No database, secret, or network was used.
+
+## Contract for Green (Task 4.10)
+
+Export `resolveTrackDir(repoRoot: string): string` from dashboard/scripts/hide-library-articles.ts. Return `<repoRoot>/measure/tracks/reading_content_tags_20261127` when that directory exists. Otherwise return `<repoRoot>/measure/archive/reading_content_tags_20261127` when that directory exists. Otherwise throw an Error whose message matches /track folder/i. Use the resolver for the script's default ids and inventory paths, and update the usage text at the default-path lines. No apply run.
+
+## Commands and evidence
+
+- RED_TEST_COMMAND: `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/hide-library-articles.test.ts` inside one wrapper `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'`. Exit 1; 22 tests, 4 failed, 18 passed. Every failure says `missing required export resolveTrackDir (Green Task 4.8 or 4.10)`. Output: /home/daniebo/.cache/p49-red/red.txt.
+- `set -o pipefail; cd dashboard && npx eslint __tests__/hide-library-articles.test.ts` in one wrapper: exit 0. Output: /home/daniebo/.cache/p49-red/eslint.txt.
+- `set -o pipefail; cd dashboard && npx tsc --noEmit` in one wrapper: exit 0, no errors. Output: /home/daniebo/.cache/p49-red/tsc.txt.
+- Thai scan: 0 characters in U+0E00 to U+0E7F across the test file, the patch, and all three command outputs. Untracked final-acceptance-cd0aa383 files and other owners' dirty files were not staged.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: reading_content_tags_20261127
+phase: Phase 4: Legacy library prune list
+baseline_sha: fdadc66dc03c72d0ddbb3aea991dc158ab8beb62
+role_base_sha: cd0aa383af75a81edde5004da4dbf7ef8e4b05a9
+commits: 1f0fdbd3039cc7b25958726fc75eb566c9a6aa26
+tests_run: RED_TEST_COMMAND vitest run __tests__/hide-library-articles.test.ts (exit 1, 4 failed, 18 passed of 22); npx eslint __tests__/hide-library-articles.test.ts (exit 0); npx tsc --noEmit (exit 0, no compile error)
+files_changed: dashboard/__tests__/hide-library-articles.test.ts; measure/tracks/reading_content_tags_20261127/plan.md; measure/runs/reading_content_tags_20261127/mid-red-p4t49.log
+plan_updates: Task 4.9 [~] before work, then [x] with commit 1f0fdbd3 and the Red evidence; Task 4.10 added as [ ] for the Green resolver
+known_failures: 4 new resolveTrackDir tests fail at HEAD with "missing required export resolveTrackDir (Green Task 4.8 or 4.10)"; the 18 existing hide tests pass; tsc reports no error because the guard is a runtime check
+handoff: Green owns Task 4.10: export resolveTrackDir(repoRoot) from the hide script, prefer measure/tracks over measure/archive, throw a /track folder/i error when neither exists, use it for default ids and inventory paths, and update the usage text. No apply run, no database, no secret, no user input needed.
+END_MEASURE_AGENT_RESULT
+Route: opencode-go/hy4-flash-free#high (ra-quota pick red, run_id 6058)
