@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_content_tags_20261127",
+  "phase": "Phase 2: Question-bank rule",
+  "baseline_sha": "cee5a482bc08dc32dd0ba4703e6d6c64afb86c06",
+  "phase_base_sha": "ce6a975da614079159f38e4124362f2f99d03b55",
+  "role_base_sha": "cee5a482bc08dc32dd0ba4703e6d6c64afb86c06",
+  "audited_head_sha": "cee5a482bc08dc32dd0ba4703e6d6c64afb86c06",
+  "status": "pass",
+  "summary": "The Phase 2 rule matches FR-2.1–FR-2.5. Clean-archive tests, lint, type-check, Primary-package scan, and Thai-byte checks passed.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "At audit start, git rev-parse HEAD and git rev-parse cee5a482bc08dc32dd0ba4703e6d6c64afb86c06 both returned cee5a482bc08dc32dd0ba4703e6d6c64afb86c06. A later check showed HEAD c6b531800996393d761610aacca7d00e0847a465; git log cee5a482..HEAD -- dashboard/lib/lesson-package dashboard/__tests__ measure/tracks/reading_content_tags_20261127 returned no later commit touching the audited paths.",
+    "The exact ce6a975d..cee5a482 scoped diff adds reading-bank-rule.test.ts and changes checks.ts, schema.ts, plan.md. It does not change dashboard/scripts/export-tags.ts or content/primary/tags.json.",
+    "checks.ts adds the reading-bank entry only when pkg.meta.program is reading. It enforces minima of 10 MCQ, 3 SAQ, and 1 LAQ, rejects empty question objectives, checks question IDs against ctx.objectiveIds, and requires two questions per target objective.",
+    "schema.ts defaults meta.program to primary. The synthetic Reading fixture passes with counts at the minima and fails the tested count, objective-coverage, unknown-R99.99, and target-boundary cases. The Primary fixture retains its pinned 18 check IDs with no reading-bank result.",
+    "Clean-archive Vitest passed 59 tests across 7 files; ESLint and npx tsc --noEmit exited 0. The first test attempt lacked the read-only mastery-advantage symlink; the rerun passed after adding it.",
+    "An independent scan of the 800 package JSON files with meta parsed all 800, found zero Reading packages, zero reading-bank entries, and zero new failures.",
+    "The test mutant that changed the MCQ threshold from 10 to 9 failed two tests; the Green log records restore cmp exit 0. The plan's gate counts match the Green log's exit codes and counts.",
+    "The committed Red test and plan each contain zero Thai characters. The Red log records the incident of printing a Thai field; the test does not copy that field into its source.",
+    "graph.db is tracked and has prior update commits, including 90eb3cf3 and cfa7b7b3. The Phase 2 graph.db update is consistent with repository practice; its audit reports the same baseline orphan-edge and duplicate-node counts recorded by Green."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse cee5a482bc08dc32dd0ba4703e6d6c64afb86c06; git log cee5a482..HEAD -- dashboard/lib/lesson-package dashboard/__tests__ measure/tracks/reading_content_tags_20261127 (at start both SHAs were cee5a482; later HEAD c6b53180 has no later scoped commit)",
+    "git diff --name-status ce6a975da614079159f38e4124362f2f99d03b55 cee5a482bc08dc32dd0ba4703e6d6c64afb86c06 -- dashboard/lib/lesson-package dashboard/__tests__/reading-bank-rule.test.ts measure/tracks/reading_content_tags_20261127 (4 scoped paths; graph.db separately changed)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true npx vitest run __tests__/lesson-package-tag-export.test.ts __tests__/reading-key-adoption.test.ts __tests__/reading-key-integrity.test.ts __tests__/reading-key-id-class.test.ts __tests__/reading-key-export-unchanged.test.ts __tests__/lesson-package-files.test.ts __tests__/reading-bank-rule.test.ts && npx eslint lib/lesson-package __tests__/reading-bank-rule.test.ts --no-error-on-unmatched-pattern && npx tsc --noEmit' (59 passed; lint and type-check exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsx -e <package scan using LessonPackageSchema.safeParse, checkPackage, loadObjectiveIds>' (800 package candidates parsed; 0 Reading packages; 0 reading-bank entries; 0 new failures)",
+    "git show cee5a482:dashboard/__tests__/reading-bank-rule.test.ts | python3 Thai-character count; git show cee5a482:measure/tracks/reading_content_tags_20261127/plan.md | python3 Thai-character count (0 and 0)",
+    "git log --oneline -- graph.db; git show cee5a482:measure/runs/reading_content_tags_20261127/jr-green-p2.log (tracked graph updates; audit history and plan evidence agree)"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/reading-bank-rule.test.ts",
+    "dashboard/lib/lesson-package/checks.ts",
+    "dashboard/lib/lesson-package/schema.ts",
+    "graph.db",
+    "measure/tracks/reading_content_tags_20261127/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "dashboard/lib/lesson-package/checks.ts gates the rule on program=reading and evaluates counts, question objectives, known IDs, and target coverage."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The clean-archive Vitest run passed 59 tests; tests cover thresholds, boundaries, R99.99, Primary exclusion, and a real threshold mutant."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The scoped diff changes only the schema, checker, new rule tests, plan evidence, and tracked graph.db."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The clean-archive test command passed 59 tests, while ESLint, TypeScript, the 800-package scan, and Thai-byte counts also passed."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_content_tags_20261127",
+  "phase": "Phase 2: Question-bank rule",
+  "baseline_sha": "ce6a975da614079159f38e4124362f2f99d03b55",
+  "phase_base_sha": "ce6a975da614079159f38e4124362f2f99d03b55",
+  "role_base_sha": "cee5a482bc08dc32dd0ba4703e6d6c64afb86c06",
+  "audited_head_sha": "7fdcbab92b514ff61d7bc91fac3a061cdf3aadd2",
+  "status": "inconclusive",
+  "summary": "The audit is blocked because current HEAD differs from the required immutable audited head.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "At audit start, git rev-parse HEAD returned cee5a482bc08dc32dd0ba4703e6d6c64afb86c06, not audited_head_sha 7fdcbab92b514ff61d7bc91fac3a061cdf3aadd2.",
+    "git log 7fdcbab92b514ff61d7bc91fac3a061cdf3aadd2..HEAD for the scoped Phase 2 paths lists only cee5a482, a plan-only Task 2.1 SHA update. The P2 source and test paths have no later commit.",
+    "The required phase_base_sha ce6a975da614079159f38e4124362f2f99d03b55 and audited_head_sha 7fdcbab92b514ff61d7bc91fac3a061cdf3aadd2 are recorded. The implementation audit and tests did not run because the required HEAD identity check failed."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git rev-parse HEAD; git log 7fdcbab92b514ff61d7bc91fac3a061cdf3aadd2..HEAD -- dashboard/lib/lesson-package dashboard/__tests__/reading-bank-rule.test.ts measure/tracks/reading_content_tags_20261127; git diff --stat ce6a975da614079159f38e4124362f2f99d03b55 7fdcbab92b514ff61d7bc91fac3a061cdf3aadd2 -- dashboard/lib/lesson-package dashboard/__tests__/reading-bank-rule.test.ts measure/tracks/reading_content_tags_20261127' (HEAD is cee5a482; only later P2-path commit is plan-only)"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/reading-bank-rule.test.ts",
+    "dashboard/lib/lesson-package/checks.ts",
+    "dashboard/lib/lesson-package/schema.ts",
+    "graph.db",
+    "measure/tracks/reading_content_tags_20261127/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6-luna#high",
+  "ratings": []
+}

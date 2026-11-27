@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "reading_content_tags_20261127",
+  "phase": "Phase 2: Question-bank rule",
+  "baseline_sha": "ce6a975da614079159f38e4124362f2f99d03b55",
+  "phase_base_sha": "ce6a975da614079159f38e4124362f2f99d03b55",
+  "role_base_sha": "cee5a482bc08dc32dd0ba4703e6d6c64afb86c06",
+  "audited_head_sha": "cee5a482bc08dc32dd0ba4703e6d6c64afb86c06",
+  "status": "pass",
+  "summary": "Tasks 2.1 to 2.4 are [x] with commit evidence. On a clean export of cee5a482, PROJECT_TESTS (7 files, 59 tests, 0 skipped), PROJECT_LINT, and PROJECT_CHECKS pass. FR-2.1 to FR-2.5 each map to a passing test. All 800 Primary packages give the same check results as at the phase base: 0 reading-bank entries, 0 new results. One Major and two Nit findings remain, none blocking.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] phase-acceptance: reading-bank is not in PART_CHECKS.bank (dashboard/lib/lesson-package/store.ts line 38). A failing reading-bank check does not block approval of the bank part. Demonstrated on a temp copy of origins-2/l01 marked reading, with a target that no question carries: reading-bank fails, no other check fails, approvePart(bank) succeeds, and approvePart(lesson) throws 'Checks fail: reading-bank'. Rationale: checkPackage documents that a FAIL blocks approval, and the lesson gate still holds. No spec text requires part gating, and no Reading package exists yet. The fix is one id in PART_CHECKS.bank plus a store test. store.ts is not a plan file for this phase, so the orchestrator may send this to tech-debt.",
+    "F2 [Nit] phase-acceptance: reading-bank-rule.test.ts has no case for an untagged long-answer question and none for the branch without an objective key. My probe shows both behave correctly, but a mutant that skips the long-answer objective test or drops the key branch would survive. A Reading package with no target objective passes by the wording of FR-2.3. The FR-2.4 test also pins the exact list of 18 Primary check ids, so a later new Primary check turns it red.",
+    "F3 [Nit] phase-acceptance: meta.program has the default primary, and store.ts writes the parsed package. The first save of any package adds the line program primary. A re-serialisation of all 800 files differs in 800 files. 773 differ only by the added line. The other 27 (printed packages) already differed from a plain re-serialisation before this phase. No committed file changed in P2. Rationale: the diff noise is harmless to content and to the injector hash, because the hash covers the rows and not the meta."
+  ],
+  "evidence": [
+    "Scope decision: Review B and Review C do not apply. The check validates package content only: no auth, network, user input, or UI. UX_REQUIRED=never. Adversarial coverage is the threshold, boundary, and mutant cases in reading-bank-rule.test.ts. Review A round 2 (route unknown) passed on cee5a482, and its result targets this exact head.",
+    "HEAD freshness: HEAD is c6b53180. git log cee5a482..HEAD over dashboard, measure/tracks/reading_content_tags_20261127, docs, content/primary, primary, and graph.db returned 0 commits. The P2 commits are b520cd9f, 7fa62e64, 8c8ee425, 90eb3cf3, 028d48f3, 7fdcbab9, and cee5a482. The product diff is checks.ts (+34 lines), schema.ts (+2 lines), the new test, and graph.db.",
+    "Tasks: plan.md at cee5a482 has Tasks 2.1 to 2.4 all [x]. Commits: b520cd9f (2.1 decision and 2.2 Red; the diff of b520cd9f marks both [x]), 90eb3cf3 (2.3 and 2.4). 0 open, in-progress, or deferred tasks remain in Phase 2. The Phase 2 heading has no checkpoint yet.",
+    "Gate PROJECT_TESTS (the 7-file Phase 2 block of plan.md) on a clean export of cee5a482, verbose with a JSON report: 7 files, 59 passed, 0 failed, 0 pending, exit 0. Counts by file: reading-bank-rule 15, tag-export 8, adoption 5, integrity 8, id-class 17, export-unchanged 2, files 4. Gate PROJECT_LINT exit 0. Gate PROJECT_CHECKS (tsc --noEmit) exit 0.",
+    "Red test unchanged: git diff b520cd9f cee5a482 over dashboard/__tests__/reading-bank-rule.test.ts prints 0 lines. The blob id is 3283eb3b720c2aa06de3dec02a6048b1843aa7b2 at both commits. git log shows one commit for the file.",
+    "Failing-first proof: the committed test run against the code at the Red commit b520cd9f gives 14 failed and 1 passed, as the plan says. 13 rule tests fail with 'missing check reading-bank', and the FR-2.4 test fails on its Reading half. The schema at b520cd9f has no program field.",
+    "FR map: FR-2.1 tests 'passes 10/3/1', 'fails 9 MCQ', 'fails 2 SAQ', 'fails 0 LAQ', and the 11, 4, and 2 above-edge tests. FR-2.2 tests 'MCQ no objective', 'SAQ no objective', and 'objective id the key does not list'. FR-2.3 tests 'target has only 1 question' and 'exactly 2 questions (boundary)'. FR-2.4 test 'Primary package no entry, 18 pinned ids, Reading gets one'. FR-2.5 test 'names the package, the question type, the missing count, and the objective'. All pass.",
+    "Threshold and mutant cases: both sides of every threshold are tested (9 fails, 10 passes, 11 passes; 2, 3, 4 for short answers; 0, 1, 2 for long answers). The target boundary is tested at 1 and at exactly 2. A mutant that changes the MCQ minimum from 10 to 9 fails exactly the 2 tests that use 9 MCQ, which equals the 2 failures in the Green log. This role could not repeat file mutants: the shell denied editing a scratch copy in an earlier run.",
+    "Edge probe, in memory (tsx, no repo write): 5 MCQ gives 'questions 5 of 10 (missing 5)'. An untagged long-answer question fails and names l1. An unknown id on a long-answer or short-answer question fails and names the id. No objective key gives 'no objective key given'. 0/0/0 lists each missing count and each target with 0 questions. Duplicate target ids pass. A target in no question fails with 'has 0 questions (missing 2; need 2)'. Zero targets pass.",
+    "FR-2.4 on all 800 Primary packages: the same inline script ran on a clean export of the phase base ce6a975d and on cee5a482. Both print 800 parsed, 0 unparsed, 0 reading-bank entries, fail 0, warn 394, check-id-list shapes 773 x 16 checks and 27 x 18 checks, and the same digest 5bfd4dd1...1a592 over every check id, status, and detail. At the head every meta.program is primary.",
+    "Plan claims (A5) reproduced: Green 15 tests, PROJECT_TESTS 59, serial importers of lesson-package/checks 9 files and 204 tests (this run: 9 passed, 204 passed), PROJECT_LINT 0, PROJECT_CHECKS 0, package scan 800 and 0. The wide run of the 39 test files that import lesson-package ran serially on the clean export: 627 passed, 6 skipped, 7 failed. The 7 failures come from the export (no .git folder, no golden HTML, no picture manifest). The same 5 files pass in the working tree: 105 passed. The schema default breaks no other test.",
+    "Thai (U+0E00 to U+0E7F): the 7 P2 commits add 0 Thai characters, counted over added lines and commit messages with graph.db excluded. The test, plan.md, mid-red-p2.log, jr-green-p2.log, schema.ts, and the four review-a-p2 files hold 0. checks.ts holds 2: the range ends of the Thai detection regex at line 67, the same line at the phase base. graph.db has 30 Thai-byte sequences at the base and at the head. The vitest JSON report holds 0.",
+    "Red Thai incident: mid-red-p2.log records one shell dump of the printed.thaiParagraphs field of origins-2/l01.json by a non-Claude role. The field was not opened again and nothing Thai was committed. The test reads the package at run time and prints no package field.",
+    "graph.db: the tracked binary changed in 90eb3cf3. Earlier commits cfa7b7b3 and d9c1c933 also update it, so the change is the repository norm. The Green log records that the audit counts of orphan edges and duplicate nodes equal the role base.",
+    "A3, A4, A6, A7 do not apply: the commits of this track in the range touch no contract tests, filters, or measure/tracks.md."
+  ],
+  "commands": [
+    "git archive cee5a482 dashboard docs content/primary/tags.json measure/tracks/reading_content_tags_20261127 content/storytime content/covers primary ':(glob)content/primary/**/*.json' | tar -x -C /home/daniebo/.cache/p2-accept/ws; same for ce6a975d into /base (dashboard, docs, primary, package JSON); b520cd9f into /red; ln -s node_modules and mastery-advantage (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run <the 7 files of the Phase 2 block> --reporter=verbose --reporter=json --outputFile.json=/home/daniebo/.cache/p2-accept/project-tests.json' (exit 0; 7 files; 59 passed; Thai count of the JSON report 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx eslint lib/lesson-package scripts/export-tags.ts --no-error-on-unmatched-pattern' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsc --noEmit' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'npx tsx -e <scan of all package JSON: checkPackage with checkContextFor, digest of check id, status, and detail>' run in the head export and in the base export (both exit 0; equal digests)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run --maxWorkers=1 $(grep -l lesson-package __tests__/*.test.ts)' on the export (39 files; 627 passed, 6 skipped, 7 failed from the export); the 5 failing files in the working tree (exit 0; 105 passed); the 9 files that import lesson-package/checks (exit 0; 204 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/reading-bank-rule.test.ts' on the export of b520cd9f (exit 1; 14 failed, 1 passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsx -e <edge probe and re-serialisation probe>' and '<approvePart probe on a temp copy under /home/daniebo/.cache/p2-accept, removed at the end>' (both exit 0; results in evidence and F1)",
+    "git diff b520cd9f cee5a482 -- dashboard/__tests__/reading-bank-rule.test.ts (0 lines); git log cee5a482..HEAD -- <P2 paths> (0 commits); python3 -I Thai counts over the 7 commits, 10 files, and the two graph.db blobs"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/reading-bank-rule.test.ts",
+    "dashboard/lib/lesson-package/checks.ts",
+    "dashboard/lib/lesson-package/schema.ts",
+    "graph.db",
+    "measure/tracks/reading_content_tags_20261127/plan.md",
+    "measure/runs/reading_content_tags_20261127/mid-red-p2.log",
+    "measure/runs/reading_content_tags_20261127/jr-green-p2.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "dashboard/lib/lesson-package/checks.ts line 299 onward: my edge probe passes every case and 800 Primary packages give identical results, but store.ts line 38 leaves reading-bank out of PART_CHECKS.bank (F1)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "reading-bank-rule.test.ts: 15 tests with both sides of every threshold, 14 failed and 1 passed at the Red commit, 0 diff lines since b520cd9f; no test for an untagged long-answer question (F2)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The product diff is checks.ts (+34), schema.ts (+2), the test, and graph.db; the program default adds a line to a package file on its next save (F3)."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every plan count reproduced by command: 59 passed, 9 files and 204 tests, equal digests 5bfd4dd1...1a592 for 800 packages, 0 Thai characters over 7 commits."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "unknown",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Its 59 passed, 800-package scan, and Thai counts all reproduced here; it did not report that reading-bank is missing from PART_CHECKS.bank in store.ts (F1, Major)."
+    }
+  ]
+}
