@@ -23,8 +23,8 @@ export interface LetterStrokeData {
     /** The start dot of the dot-only cell: where the letter would start. */
     dotOnlyDot: LetterPoint;
     /**
-     * The scale of the letter font, only for a tall letter: the grey letter prints at `fontSize` times this value on the
-     * shared baseline, and the strokes, dots, and numbers of the table are already in that scale. Absent means 1.
+     * The frame of the entry, only for a tall letter: the table measures the strokes, dots, and numbers at `fontSize` times
+     * this value on the shared baseline. Absent means 1. Unit 2 prints at `UNIT2_FONT_SCALE`: see `letterPrintData`.
      */
     fontScale?: number;
 }
@@ -56,6 +56,8 @@ export const LETTER_GUIDE = { strokeWidth: 2, modelDotRadius: 3.5, traceDotRadiu
  * The tall letters d, h, and f print at 0.9, 0.9, and 0.89 of the box font size (`fontScale`), with the baseline
  * unchanged, so that the ascender, the start dot, and the stroke number sit 1.5 mm or more inside the top frame of the
  * cell (audit M-1, Task 5.9). At full size the ink of d and h reached -1.9 units and the hook of f reached -3.0 units.
+ * `fontScale` of an entry is the frame in which that entry is measured. Unit 2 prints all 7 letters at `UNIT2_FONT_SCALE`
+ * (Task 5.10): `letterPrintData` moves an entry from its frame to that scale. Unit 1 prints the table as it is.
  */
 export const LETTER_STROKES: Readonly<Record<string, LetterStrokeData>> = {
     n: {
@@ -179,4 +181,60 @@ export function letterStrokeData(letter: string): LetterStrokeData {
     const data = LETTER_STROKES[letter];
     if (!data) throw new Error(`no stroke data for the letter "${letter}"`);
     return data;
+}
+
+/**
+ * The font scale of the grey letter in unit 2 and later, the same for the 7 letters a, e, o, g, d, h, and f (Task 5.10,
+ * audit n-1 and n-2). At 0.85 the ascender of d and h, the start dot of h and f (the trace dot has radius 4.4), and the
+ * stroke numbers keep 1.5 mm or more from the INNER edge of the top frame of the cell; at 0.9 the dots of h and f do not.
+ */
+export const UNIT2_FONT_SCALE = 0.85;
+
+/** Rounds a coordinate to one decimal, as the table does. */
+const round1 = (value: number): number => Math.round(value * 10) / 10;
+
+/** Moves a point from a frame to a frame at `factor` times the size, about the point (`centerX`, `baseline`) of the box. */
+function scalePoint(point: LetterPoint, factor: number): LetterPoint {
+    return {
+        x: round1(LETTER_BOX.centerX + (point.x - LETTER_BOX.centerX) * factor),
+        y: round1(LETTER_BOX.baseline + (point.y - LETTER_BOX.baseline) * factor),
+    };
+}
+
+/** Moves an absolute path (commands M and C only) to a frame at `factor` times the size. */
+function scalePath(d: string, factor: number): string {
+    if (/[^MC\d.\s,-]/.test(d)) throw new Error(`the stroke path "${d}" holds a command that the scale cannot move`);
+    return d.replace(/(-?\d+(?:\.\d+)?)[ ,]+(-?\d+(?:\.\d+)?)/g, (_match, x: string, y: string) => {
+        const point = scalePoint({ x: Number(x), y: Number(y) }, factor);
+        return `${point.x.toFixed(1)} ${point.y.toFixed(1)}`;
+    });
+}
+
+/**
+ * The stroke data of a letter as the student book of a unit prints it. Unit 1 prints the table as it is (the entries a
+ * and o at full size). From unit 2 every letter prints at `UNIT2_FONT_SCALE`, and the strokes, dots, and numbers of the
+ * table move with it about (`centerX`, `baseline`), so the guide stays on the grey letter. The table frame of an entry
+ * is its `fontScale` (absent means 1). The result holds `fontScale` only when the print scale is not 1, and the
+ * geometry is in that print scale.
+ * @param letter The letter of `print.letterBox.letter`.
+ * @param unit The unit of the week (`meta.unit`).
+ * @returns The strokes, the three start dots, and the print scale of the grey letter.
+ * @throws Error When the table has no data for the letter.
+ */
+export function letterPrintData(letter: string, unit: number): LetterStrokeData {
+    const data = letterStrokeData(letter);
+    const frame = data.fontScale ?? 1;
+    const target = unit > 1 ? UNIT2_FONT_SCALE : frame;
+    const factor = target / frame;
+    const out: LetterStrokeData = factor === 1
+        ? { ...data }
+        : {
+            strokes: data.strokes.map((stroke) => ({ d: scalePath(stroke.d, factor), number: scalePoint(stroke.number, factor) })),
+            modelDot: scalePoint(data.modelDot, factor),
+            traceDot: scalePoint(data.traceDot, factor),
+            dotOnlyDot: scalePoint(data.dotOnlyDot, factor),
+        };
+    if (target !== 1) out.fontScale = target;
+    else delete out.fontScale;
+    return out;
 }

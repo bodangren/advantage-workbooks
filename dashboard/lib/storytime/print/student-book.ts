@@ -7,7 +7,7 @@ import { storytimePrintPictures, storytimePrintPracticePicture, storytimePrintPr
 import { resolveStorytimePictureFiles, type StorytimePictureFile } from './picture-check';
 import { dictationRowKind } from './taught-letters';
 import { iconSvg } from './icons';
-import { LETTER_BOX, LETTER_CELL_MM, LETTER_GUIDE, letterStrokeData } from './letter-strokes';
+import { LETTER_BOX, LETTER_CELL_MM, LETTER_GUIDE, letterPrintData } from './letter-strokes';
 import { fontFaceCss } from './print-fonts';
 import { readerFoldLabelsHtml, readerLeafMarkCss, readerPageCss, readerTearOutHtml, storytimeReaderLeafSides } from './readers';
 import { storytimeReviewSoundRows } from './review-rows';
@@ -357,11 +357,11 @@ const arrowIdOf = (week: StorytimeWeek): string => `st-arrow-w${week.meta.week}`
 /** The six cells of the formation row (page template 8.1): the model, three trace cells, the dot-only cell, and the empty cell. */
 function formationCells(week: StorytimeWeek): string {
     const box = week.print!.letterBox;
-    const data = letterStrokeData(box.letter);
+    const data = letterPrintData(box.letter, week.meta.unit);
     const { width, height, centerX, baseline } = LETTER_BOX;
     const view = `0 0 ${width} ${height}`;
     const arrowId = arrowIdOf(week);
-    // A tall letter (d, h, f) prints at a smaller font size on the same baseline, so that its top keeps 1.5 mm from the cell frame (audit M-1).
+    // From unit 2 the 7 letters print at one smaller font size on the same baseline, so that the tall letters keep 1.5 mm from the inner top edge of the cell frame (audit M-1, n-1, n-2); the guide in `data` is already in that scale. Unit 1 prints the table as it is.
     const fontStyle = data.fontScale ? ` style="font-size: ${Math.round(LETTER_BOX.fontSize * data.fontScale * 100) / 100}px"` : '';
     const letterText = (part: string, extra: string): string =>
         `<text class="model-letter" data-part="${part}" x="${centerX}" y="${baseline}" text-anchor="middle"${extra}${fontStyle}>${esc(box.letter)}</text>`;
