@@ -19,7 +19,10 @@
       "source": "Daniel, Google Tasks, 2026-11-11 06:27 ICT, reply to the look note 'Look: Storytime Level 2 unit 2 pictures, 228 of 229 ready', relayed by the PM session on 2026-11-11. Look package ~/Desktop/handoff/storytime-l2u2-picture-look-2026-11-11/, MANIFEST.txt SHA-256 2da72ee1e528133a057e9e45a49456e2542ccca20a9471bd4b90c3e6f516d94b. The pictures of this record are the week 14 rows of rows.tsv (SHA-256 a62a67d88f78d85d3cfbcf571e01bf58efee2822f09a5b84fa1f3ab250e671f6): the color file and the line file of each row. PM reading: Daniel named no row of week 14, so every row of the week passes."
     },
     "audio": {
-      "status": "draft"
+      "status": "approved",
+      "date": "2026-11-27",
+      "words": "PM decision, 2026-11-27, word for word: \"Audio listen check: run a transcription check of each clip against its text, and fix each mismatch. That replaces the manual listen.\" and \"Storytime unit 2 word and sentence clips: go. They cost 0 USD on the MiniMax plan, so this is not a money gate.\"",
+      "source": "PM session decision of 2026-11-27 (the transcription check replaces Daniel's manual listen check of the book audio, the word clips, and the sentence clips of weeks 9 to 15); local faster-whisper small recognizer; evidence in measure/runs/storytime_l2_unit2_20261106/ (t62b-*, t62c-*, p6-audio-audit.py) and plan Task 6.2"
     },
     "song": {
       "status": "approved",
@@ -135,7 +138,15 @@
             "caption": "cold"
           }
         }
-      ]
+      ],
+      "wordClips": {
+        "cloudy": "l2/media/w14/words/wa-cloudy.mp3",
+        "cold": "l2/media/w14/words/wa-cold.mp3",
+        "hot": "l2/media/w14/words/wa-hot.mp3",
+        "rainy": "l2/media/w14/words/wa-rainy.mp3",
+        "sunny": "l2/media/w14/words/wa-sunny.mp3",
+        "windy": "l2/media/w14/words/wa-windy.mp3"
+      }
     },
     "wordWall": [
       "an",
@@ -181,7 +192,11 @@
       "fan",
       "fat",
       "fed"
-    ]
+    ],
+    "trickyWordClips": {
+      "goes": "l2/media/w14/words/wa-goes.mp3",
+      "you": "l2/media/w14/words/wa-you.mp3"
+    }
   },
   "opening": {
     "pa": [
@@ -237,7 +252,18 @@
         "phonemes/daniel/04-n.mp3",
         "phonemes/daniel/12-f.mp3"
       ]
-    ]
+    ],
+    "wordClips": {
+      "face": "l2/media/w14/words/wa-face.mp3",
+      "fan": "l2/media/w14/words/wa-fan.mp3",
+      "fat": "l2/media/w14/words/wa-fat.mp3",
+      "fed": "l2/media/w14/words/wa-fed.mp3",
+      "foot": "l2/media/w14/words/wa-foot.mp3",
+      "hat": "l2/media/w14/words/wa-hat.mp3",
+      "hot": "l2/media/w14/words/wa-hot.mp3",
+      "octopus": "l2/media/w14/words/wa-octopus.mp3",
+      "pan": "l2/media/w14/words/wa-pan.mp3"
+    }
   },
   "books": [
     {
@@ -784,6 +810,53 @@
               }
             ],
             "page": 8
+          }
+        ],
+        "wordClips": {
+          "cloudy": "l2/media/w14/words/wa-cloudy.mp3",
+          "cold": "l2/media/w14/words/wa-cold.mp3",
+          "hot": "l2/media/w14/words/wa-hot.mp3",
+          "is": "l2/media/w14/words/wa-is.mp3",
+          "it": "l2/media/w14/words/wa-it.mp3",
+          "pip": "l2/media/w14/words/wa-pip.mp3",
+          "rainy": "l2/media/w14/words/wa-rainy.mp3",
+          "sunny": "l2/media/w14/words/wa-sunny.mp3",
+          "too": "l2/media/w14/words/wa-too.mp3",
+          "very": "l2/media/w14/words/wa-very.mp3",
+          "windy": "l2/media/w14/words/wa-windy.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "It is sunny.",
+            "file": "l2/media/w14/sentences/b0-s01.mp3"
+          },
+          {
+            "sentence": "It is cloudy.",
+            "file": "l2/media/w14/sentences/b0-s02.mp3"
+          },
+          {
+            "sentence": "It is windy.",
+            "file": "l2/media/w14/sentences/b0-s03.mp3"
+          },
+          {
+            "sentence": "It is rainy.",
+            "file": "l2/media/w14/sentences/b0-s04.mp3"
+          },
+          {
+            "sentence": "It is hot.",
+            "file": "l2/media/w14/sentences/b0-s05.mp3"
+          },
+          {
+            "sentence": "It is cold.",
+            "file": "l2/media/w14/sentences/b0-s06.mp3"
+          },
+          {
+            "sentence": "It is very cold!",
+            "file": "l2/media/w14/sentences/b0-s07.mp3"
+          },
+          {
+            "sentence": "Pip is cold, too!",
+            "file": "l2/media/w14/sentences/b0-s08.mp3"
           }
         ]
       }
@@ -1369,6 +1442,58 @@
               }
             ],
             "page": 8
+          }
+        ],
+        "wordClips": {
+          "a": "l2/media/w14/words/wa-a.mp3",
+          "dad": "l2/media/w14/words/wa-dad.mp3",
+          "fan": "l2/media/w14/words/wa-fan.mp3",
+          "for": "l2/media/w14/words/wa-for.mp3",
+          "goes": "l2/media/w14/words/wa-goes.mp3",
+          "has": "l2/media/w14/words/wa-has.mp3",
+          "hot": "l2/media/w14/words/wa-hot.mp3",
+          "is": "l2/media/w14/words/wa-is.mp3",
+          "mat": "l2/media/w14/words/wa-mat.mp3",
+          "mom": "l2/media/w14/words/wa-mom.mp3",
+          "not": "l2/media/w14/words/wa-not.mp3",
+          "on": "l2/media/w14/words/wa-on.mp3",
+          "pip": "l2/media/w14/words/wa-pip.mp3",
+          "sat": "l2/media/w14/words/wa-sat.mp3",
+          "the": "l2/media/w14/words/wa-the.mp3",
+          "you": "l2/media/w14/words/wa-you.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "Dad is hot.",
+            "file": "l2/media/w14/sentences/b1-s01.mp3"
+          },
+          {
+            "sentence": "Mom has a fan.",
+            "file": "l2/media/w14/sentences/b1-s02.mp3"
+          },
+          {
+            "sentence": "On goes the fan!",
+            "file": "l2/media/w14/sentences/b1-s03.mp3"
+          },
+          {
+            "sentence": "Dad is not hot.",
+            "file": "l2/media/w14/sentences/b1-s04.mp3"
+          },
+          {
+            "sentence": "Pip is hot.",
+            "file": "l2/media/w14/sentences/b1-s05.mp3"
+          },
+          {
+            "sentence": "Pip sat on the mat.",
+            "file": "l2/media/w14/sentences/b1-s06.mp3"
+          },
+          {
+            "sentence": "Dad is hot!",
+            "file": "l2/media/w14/sentences/b1-s07.mp3"
+          },
+          {
+            "sentence": "A fan for you, Pip!",
+            "file": "l2/media/w14/sentences/b1-s08.mp3"
           }
         ]
       }

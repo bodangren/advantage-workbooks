@@ -19,7 +19,10 @@
       "source": "Daniel, Google Tasks, 2026-11-11 06:27 ICT, reply to the look note 'Look: Storytime Level 2 unit 2 pictures, 228 of 229 ready', relayed by the PM session on 2026-11-11. Look package ~/Desktop/handoff/storytime-l2u2-picture-look-2026-11-11/, MANIFEST.txt SHA-256 2da72ee1e528133a057e9e45a49456e2542ccca20a9471bd4b90c3e6f516d94b. The pictures of this record are the week 11 rows of rows.tsv (SHA-256 a62a67d88f78d85d3cfbcf571e01bf58efee2822f09a5b84fa1f3ab250e671f6): the color file and the line file of each row. PM reading: Daniel named no row of week 11, so every row of the week passes."
     },
     "audio": {
-      "status": "draft"
+      "status": "approved",
+      "date": "2026-11-27",
+      "words": "PM decision, 2026-11-27, word for word: \"Audio listen check: run a transcription check of each clip against its text, and fix each mismatch. That replaces the manual listen.\" and \"Storytime unit 2 word and sentence clips: go. They cost 0 USD on the MiniMax plan, so this is not a money gate.\"",
+      "source": "PM session decision of 2026-11-27 (the transcription check replaces Daniel's manual listen check of the book audio, the word clips, and the sentence clips of weeks 9 to 15); local faster-whisper small recognizer; evidence in measure/runs/storytime_l2_unit2_20261106/ (t62b-*, t62c-*, p6-audio-audit.py) and plan Task 6.2"
     },
     "song": {
       "status": "approved",
@@ -143,7 +146,16 @@
             "caption": "window"
           }
         }
-      ]
+      ],
+      "wordClips": {
+        "bed": "l2/media/w11/words/wa-bed.mp3",
+        "box": "l2/media/w11/words/wa-box.mp3",
+        "chair": "l2/media/w11/words/wa-chair.mp3",
+        "door": "l2/media/w11/words/wa-door.mp3",
+        "sofa": "l2/media/w11/words/wa-sofa.mp3",
+        "table": "l2/media/w11/words/wa-table.mp3",
+        "window": "l2/media/w11/words/wa-window.mp3"
+      }
     },
     "wordWall": [
       "an",
@@ -177,7 +189,11 @@
       "set",
       "den",
       "men"
-    ]
+    ],
+    "trickyWordClips": {
+      "me": "l2/media/w11/words/wa-me.mp3",
+      "of": "l2/media/w11/words/wa-of.mp3"
+    }
   },
   "opening": {
     "pa": [
@@ -235,7 +251,19 @@
         "phonemes/daniel/27-e-short.mp3",
         "phonemes/daniel/02-t.mp3"
       ]
-    ]
+    ],
+    "wordClips": {
+      "ant": "l2/media/w11/words/wa-ant.mp3",
+      "den": "l2/media/w11/words/wa-den.mp3",
+      "dog": "l2/media/w11/words/wa-dog.mp3",
+      "egg": "l2/media/w11/words/wa-egg.mp3",
+      "elephant": "l2/media/w11/words/wa-elephant.mp3",
+      "men": "l2/media/w11/words/wa-men.mp3",
+      "net": "l2/media/w11/words/wa-net.mp3",
+      "pet": "l2/media/w11/words/wa-pet.mp3",
+      "set": "l2/media/w11/words/wa-set.mp3",
+      "ten": "l2/media/w11/words/wa-ten.mp3"
+    }
   },
   "books": [
     {
@@ -828,222 +856,301 @@
           {
             "sentence": "Where is Ben?",
             "startTime": 8.95,
-            "endTime": 10.142,
+            "endTime": 10.686,
             "words": [
               {
                 "word": "Where",
                 "start": 8.95,
-                "end": 9.19
+                "end": 9.37
               },
               {
                 "word": "is",
-                "start": 9.19,
-                "end": 9.41
+                "start": 9.37,
+                "end": 9.79
               },
               {
                 "word": "Ben",
-                "start": 9.41,
-                "end": 10.142
+                "start": 9.79,
+                "end": 10.686
               }
             ],
             "page": 3
           },
           {
             "sentence": "Under the bed.",
-            "startTime": 10.642,
-            "endTime": 11.817,
+            "startTime": 11.186,
+            "endTime": 12.361,
             "words": [
               {
                 "word": "Under",
-                "start": 10.642,
-                "end": 10.922
+                "start": 11.186,
+                "end": 11.466
               },
               {
                 "word": "the",
-                "start": 10.922,
-                "end": 11.122
+                "start": 11.466,
+                "end": 11.666
               },
               {
                 "word": "bed",
-                "start": 11.122,
-                "end": 11.817
+                "start": 11.666,
+                "end": 12.361
               }
             ],
             "page": 3
           },
           {
             "sentence": "Where is Mia?",
-            "startTime": 13.017,
-            "endTime": 14.301,
+            "startTime": 13.561,
+            "endTime": 14.845,
             "words": [
               {
                 "word": "Where",
-                "start": 13.017,
-                "end": 13.397
+                "start": 13.561,
+                "end": 13.941
               },
               {
                 "word": "is",
-                "start": 13.397,
-                "end": 13.637
+                "start": 13.941,
+                "end": 14.181
               },
               {
                 "word": "Mia",
-                "start": 13.637,
-                "end": 14.301
+                "start": 14.181,
+                "end": 14.845
               }
             ],
             "page": 4
           },
           {
             "sentence": "In the bed.",
-            "startTime": 14.801,
-            "endTime": 16.043,
+            "startTime": 15.345,
+            "endTime": 16.587,
             "words": [
               {
                 "word": "In",
-                "start": 14.801,
-                "end": 15.021
+                "start": 15.345,
+                "end": 15.565
               },
               {
                 "word": "the",
-                "start": 15.021,
-                "end": 15.161
+                "start": 15.565,
+                "end": 15.705
               },
               {
                 "word": "bed",
-                "start": 15.161,
-                "end": 16.043
+                "start": 15.705,
+                "end": 16.587
               }
             ],
             "page": 4
           },
           {
             "sentence": "Where is Pat?",
-            "startTime": 17.243,
-            "endTime": 18.722,
+            "startTime": 17.787,
+            "endTime": 19.266,
             "words": [
               {
                 "word": "Where",
-                "start": 17.243,
-                "end": 17.603
+                "start": 17.787,
+                "end": 18.147
               },
               {
                 "word": "is",
-                "start": 17.603,
-                "end": 17.843
+                "start": 18.147,
+                "end": 18.387
               },
               {
                 "word": "Pat",
-                "start": 17.843,
-                "end": 18.722
+                "start": 18.387,
+                "end": 19.266
               }
             ],
             "page": 5
           },
           {
             "sentence": "On the sofa.",
-            "startTime": 19.222,
-            "endTime": 20.747,
+            "startTime": 19.766,
+            "endTime": 21.292,
             "words": [
               {
                 "word": "On",
-                "start": 19.222,
-                "end": 19.462
+                "start": 19.766,
+                "end": 20.006
               },
               {
                 "word": "the",
-                "start": 19.462,
-                "end": 19.622
+                "start": 20.006,
+                "end": 20.166
               },
               {
                 "word": "sofa",
-                "start": 19.622,
-                "end": 20.747
+                "start": 20.166,
+                "end": 21.292
               }
             ],
             "page": 5
           },
           {
             "sentence": "Where is Lily?",
-            "startTime": 21.947,
-            "endTime": 23.112,
+            "startTime": 22.492,
+            "endTime": 23.656,
             "words": [
               {
                 "word": "Where",
-                "start": 21.947,
-                "end": 22.247
+                "start": 22.492,
+                "end": 22.792
               },
               {
                 "word": "is",
-                "start": 22.247,
-                "end": 22.447
+                "start": 22.792,
+                "end": 22.992
               },
               {
                 "word": "Lily",
-                "start": 22.447,
-                "end": 23.112
+                "start": 22.992,
+                "end": 23.656
               }
             ],
             "page": 6
           },
           {
             "sentence": "On the chair.",
-            "startTime": 23.612,
-            "endTime": 24.937,
+            "startTime": 24.156,
+            "endTime": 25.481,
             "words": [
               {
                 "word": "On",
-                "start": 23.612,
-                "end": 23.872
+                "start": 24.156,
+                "end": 24.416
               },
               {
                 "word": "the",
-                "start": 23.872,
-                "end": 24.092
+                "start": 24.416,
+                "end": 24.636
               },
               {
                 "word": "chair",
-                "start": 24.092,
-                "end": 24.937
+                "start": 24.636,
+                "end": 25.481
               }
             ],
             "page": 6
           },
           {
             "sentence": "Where is Pip?",
-            "startTime": 26.137,
-            "endTime": 27.395,
+            "startTime": 26.681,
+            "endTime": 27.939,
             "words": [
               {
                 "word": "Where",
-                "start": 26.137,
-                "end": 26.457
+                "start": 26.681,
+                "end": 27.001
               },
               {
                 "word": "is",
-                "start": 26.457,
-                "end": 26.677
+                "start": 27.001,
+                "end": 27.221
               },
               {
                 "word": "Pip",
-                "start": 26.677,
-                "end": 27.395
+                "start": 27.221,
+                "end": 27.939
               }
             ],
             "page": 7
           },
           {
             "sentence": "Here!",
-            "startTime": 28.595,
-            "endTime": 29.54,
+            "startTime": 29.139,
+            "endTime": 30.085,
             "words": [
               {
                 "word": "Here",
-                "start": 28.595,
-                "end": 29.54
+                "start": 29.139,
+                "end": 30.085
               }
             ],
             "page": 8
+          }
+        ],
+        "wordClips": {
+          "bed": "l2/media/w11/words/wa-bed.mp3",
+          "ben": "l2/media/w11/words/wa-ben.mp3",
+          "box": "l2/media/w11/words/wa-box.mp3",
+          "chair": "l2/media/w11/words/wa-chair.mp3",
+          "here": "l2/media/w11/words/wa-here.mp3",
+          "in": "l2/media/w11/words/wa-in.mp3",
+          "is": "l2/media/w11/words/wa-is.mp3",
+          "lily": "l2/media/w11/words/wa-lily.mp3",
+          "may": "l2/media/w11/words/wa-may.mp3",
+          "mia": "l2/media/w11/words/wa-mia.mp3",
+          "on": "l2/media/w11/words/wa-on.mp3",
+          "pat": "l2/media/w11/words/wa-pat.mp3",
+          "pip": "l2/media/w11/words/wa-pip.mp3",
+          "sam": "l2/media/w11/words/wa-sam.mp3",
+          "sofa": "l2/media/w11/words/wa-sofa.mp3",
+          "table": "l2/media/w11/words/wa-table.mp3",
+          "the": "l2/media/w11/words/wa-the.mp3",
+          "under": "l2/media/w11/words/wa-under.mp3",
+          "where": "l2/media/w11/words/wa-where.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "Where is Sam?",
+            "file": "l2/media/w11/sentences/b0-s01.mp3"
+          },
+          {
+            "sentence": "Under the table.",
+            "file": "l2/media/w11/sentences/b0-s02.mp3"
+          },
+          {
+            "sentence": "Where is May?",
+            "file": "l2/media/w11/sentences/b0-s03.mp3"
+          },
+          {
+            "sentence": "In the box.",
+            "file": "l2/media/w11/sentences/b0-s04.mp3"
+          },
+          {
+            "sentence": "Where is Ben?",
+            "file": "l2/media/w11/sentences/b0-s05.mp3"
+          },
+          {
+            "sentence": "Under the bed.",
+            "file": "l2/media/w11/sentences/b0-s06.mp3"
+          },
+          {
+            "sentence": "Where is Mia?",
+            "file": "l2/media/w11/sentences/b0-s07.mp3"
+          },
+          {
+            "sentence": "In the bed.",
+            "file": "l2/media/w11/sentences/b0-s08.mp3"
+          },
+          {
+            "sentence": "Where is Pat?",
+            "file": "l2/media/w11/sentences/b0-s09.mp3"
+          },
+          {
+            "sentence": "On the sofa.",
+            "file": "l2/media/w11/sentences/b0-s10.mp3"
+          },
+          {
+            "sentence": "Where is Lily?",
+            "file": "l2/media/w11/sentences/b0-s11.mp3"
+          },
+          {
+            "sentence": "On the chair.",
+            "file": "l2/media/w11/sentences/b0-s12.mp3"
+          },
+          {
+            "sentence": "Where is Pip?",
+            "file": "l2/media/w11/sentences/b0-s13.mp3"
+          },
+          {
+            "sentence": "Here!",
+            "file": "l2/media/w11/sentences/b0-s14.mp3"
           }
         ]
       }
@@ -1341,83 +1448,83 @@
           {
             "sentence": "Pip sat on top.",
             "startTime": 12.134,
-            "endTime": 13.356,
+            "endTime": 13.373,
             "words": [
               {
                 "word": "Pip",
                 "start": 12.134,
-                "end": 12.46
+                "end": 12.464
               },
               {
                 "word": "sat",
-                "start": 12.46,
-                "end": 12.786
+                "start": 12.464,
+                "end": 12.795
               },
               {
                 "word": "on",
-                "start": 12.786,
-                "end": 13.03
+                "start": 12.795,
+                "end": 13.043
               },
               {
                 "word": "top",
-                "start": 13.03,
-                "end": 13.356
+                "start": 13.043,
+                "end": 13.373
               }
             ],
             "page": 6
           },
           {
             "sentence": "Pip, get off!",
-            "startTime": 14.556,
-            "endTime": 15.961,
+            "startTime": 14.573,
+            "endTime": 15.978,
             "words": [
               {
                 "word": "Pip",
-                "start": 14.556,
-                "end": 14.856
+                "start": 14.573,
+                "end": 14.873
               },
               {
                 "word": "get",
-                "start": 15.096,
-                "end": 15.316
+                "start": 15.113,
+                "end": 15.333
               },
               {
                 "word": "off",
-                "start": 15.316,
-                "end": 15.961
+                "start": 15.333,
+                "end": 15.978
               }
             ],
             "page": 7
           },
           {
             "sentence": "The den is on Dad!",
-            "startTime": 17.161,
-            "endTime": 18.743,
+            "startTime": 17.178,
+            "endTime": 18.759,
             "words": [
               {
                 "word": "The",
-                "start": 17.161,
-                "end": 17.341
+                "start": 17.178,
+                "end": 17.358
               },
               {
                 "word": "den",
-                "start": 17.341,
-                "end": 17.661
+                "start": 17.358,
+                "end": 17.678
               },
               {
                 "word": "is",
-                "start": 17.661,
-                "end": 17.981
+                "start": 17.678,
+                "end": 17.998
               },
               {
                 "word": "on",
-                "start": 17.981,
-                "end": 18.141
+                "start": 17.998,
+                "end": 18.158
               },
               {
                 "word": "Dad",
-                "start": 18.141,
-                "end": 18.743
+                "start": 18.158,
+                "end": 18.759
               }
             ],
             "page": 8
@@ -1653,6 +1760,63 @@
               }
             ],
             "page": 8
+          }
+        ],
+        "wordClips": {
+          "a": "l2/media/w11/words/wa-a.mp3",
+          "dad": "l2/media/w11/words/wa-dad.mp3",
+          "den": "l2/media/w11/words/wa-den.mp3",
+          "get": "l2/media/w11/words/wa-get.mp3",
+          "in": "l2/media/w11/words/wa-in.mp3",
+          "is": "l2/media/w11/words/wa-is.mp3",
+          "me": "l2/media/w11/words/wa-me.mp3",
+          "men": "l2/media/w11/words/wa-men.mp3",
+          "mom": "l2/media/w11/words/wa-mom.mp3",
+          "off": "l2/media/w11/words/wa-off.mp3",
+          "on": "l2/media/w11/words/wa-on.mp3",
+          "pip": "l2/media/w11/words/wa-pip.mp3",
+          "sat": "l2/media/w11/words/wa-sat.mp3",
+          "see": "l2/media/w11/words/wa-see.mp3",
+          "set": "l2/media/w11/words/wa-set.mp3",
+          "ten": "l2/media/w11/words/wa-ten.mp3",
+          "the": "l2/media/w11/words/wa-the.mp3",
+          "tom": "l2/media/w11/words/wa-tom.mp3",
+          "too": "l2/media/w11/words/wa-too.mp3",
+          "top": "l2/media/w11/words/wa-top.mp3",
+          "up": "l2/media/w11/words/wa-up.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "Tom set up a den.",
+            "file": "l2/media/w11/sentences/b1-s01.mp3"
+          },
+          {
+            "sentence": "Ten men in the den!",
+            "file": "l2/media/w11/sentences/b1-s02.mp3"
+          },
+          {
+            "sentence": "See me, Mom!",
+            "file": "l2/media/w11/sentences/b1-s03.mp3"
+          },
+          {
+            "sentence": "Mom is in, too.",
+            "file": "l2/media/w11/sentences/b1-s04.mp3"
+          },
+          {
+            "sentence": "Dad is in, too.",
+            "file": "l2/media/w11/sentences/b1-s05.mp3"
+          },
+          {
+            "sentence": "Pip sat on top.",
+            "file": "l2/media/w11/sentences/b1-s06.mp3"
+          },
+          {
+            "sentence": "Pip, get off!",
+            "file": "l2/media/w11/sentences/b1-s07.mp3"
+          },
+          {
+            "sentence": "The den is on Dad!",
+            "file": "l2/media/w11/sentences/b1-s08.mp3"
           }
         ]
       }

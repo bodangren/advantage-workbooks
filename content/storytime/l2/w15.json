@@ -19,7 +19,10 @@
       "source": "Daniel, Google Tasks, 2026-11-11 06:27 ICT, reply to the look note 'Look: Storytime Level 2 unit 2 pictures, 228 of 229 ready', relayed by the PM session on 2026-11-11. Look package ~/Desktop/handoff/storytime-l2u2-picture-look-2026-11-11/, MANIFEST.txt SHA-256 2da72ee1e528133a057e9e45a49456e2542ccca20a9471bd4b90c3e6f516d94b. The pictures of this record are the week 15 rows of rows.tsv (SHA-256 a62a67d88f78d85d3cfbcf571e01bf58efee2822f09a5b84fa1f3ab250e671f6): the color file and the line file of each row. PM reading: Daniel named no row of week 15, so every row of the week passes."
     },
     "audio": {
-      "status": "draft"
+      "status": "approved",
+      "date": "2026-11-27",
+      "words": "PM decision, 2026-11-27, word for word: \"Audio listen check: run a transcription check of each clip against its text, and fix each mismatch. That replaces the manual listen.\" and \"Storytime unit 2 word and sentence clips: go. They cost 0 USD on the MiniMax plan, so this is not a money gate.\"",
+      "source": "PM session decision of 2026-11-27 (the transcription check replaces Daniel's manual listen check of the book audio, the word clips, and the sentence clips of weeks 9 to 15); local faster-whisper small recognizer; evidence in measure/runs/storytime_l2_unit2_20261106/ (t62b-*, t62c-*, p6-audio-audit.py) and plan Task 6.2"
     },
     "song": {
       "status": "approved",
@@ -152,7 +155,17 @@
             "caption": "helicopter"
           }
         }
-      ]
+      ],
+      "wordClips": {
+        "bike": "l2/media/w15/words/wa-bike.mp3",
+        "boat": "l2/media/w15/words/wa-boat.mp3",
+        "bus": "l2/media/w15/words/wa-bus.mp3",
+        "car": "l2/media/w15/words/wa-car.mp3",
+        "helicopter": "l2/media/w15/words/wa-helicopter.mp3",
+        "plane": "l2/media/w15/words/wa-plane.mp3",
+        "train": "l2/media/w15/words/wa-train.mp3",
+        "truck": "l2/media/w15/words/wa-truck.mp3"
+      }
     },
     "wordWall": [
       "an",
@@ -204,7 +217,12 @@
       "tag",
       "gap",
       "peg"
-    ]
+    ],
+    "trickyWordClips": {
+      "his": "l2/media/w15/words/wa-his.mp3",
+      "my": "l2/media/w15/words/wa-my.mp3",
+      "no": "l2/media/w15/words/wa-no.mp3"
+    }
   },
   "opening": {
     "pa": [
@@ -262,7 +280,19 @@
         "phonemes/daniel/26-a-short.mp3",
         "phonemes/daniel/03-p.mp3"
       ]
-    ]
+    ],
+    "wordClips": {
+      "dog": "l2/media/w15/words/wa-dog.mp3",
+      "fish": "l2/media/w15/words/wa-fish.mp3",
+      "fog": "l2/media/w15/words/wa-fog.mp3",
+      "gap": "l2/media/w15/words/wa-gap.mp3",
+      "girl": "l2/media/w15/words/wa-girl.mp3",
+      "goat": "l2/media/w15/words/wa-goat.mp3",
+      "got": "l2/media/w15/words/wa-got.mp3",
+      "ox": "l2/media/w15/words/wa-ox.mp3",
+      "peg": "l2/media/w15/words/wa-peg.mp3",
+      "tag": "l2/media/w15/words/wa-tag.mp3"
+    }
   },
   "books": [
     {
@@ -823,6 +853,53 @@
               }
             ],
             "page": 8
+          }
+        ],
+        "wordClips": {
+          "a": "l2/media/w15/words/wa-a.mp3",
+          "bike": "l2/media/w15/words/wa-bike.mp3",
+          "boat": "l2/media/w15/words/wa-boat.mp3",
+          "bus": "l2/media/w15/words/wa-bus.mp3",
+          "car": "l2/media/w15/words/wa-car.mp3",
+          "look": "l2/media/w15/words/wa-look.mp3",
+          "on": "l2/media/w15/words/wa-on.mp3",
+          "pip": "l2/media/w15/words/wa-pip.mp3",
+          "plane": "l2/media/w15/words/wa-plane.mp3",
+          "train": "l2/media/w15/words/wa-train.mp3",
+          "truck": "l2/media/w15/words/wa-truck.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "Look, a bus!",
+            "file": "l2/media/w15/sentences/b0-s01.mp3"
+          },
+          {
+            "sentence": "Look, a car!",
+            "file": "l2/media/w15/sentences/b0-s02.mp3"
+          },
+          {
+            "sentence": "Look, a bike!",
+            "file": "l2/media/w15/sentences/b0-s03.mp3"
+          },
+          {
+            "sentence": "Look, a truck!",
+            "file": "l2/media/w15/sentences/b0-s04.mp3"
+          },
+          {
+            "sentence": "Look, a train!",
+            "file": "l2/media/w15/sentences/b0-s05.mp3"
+          },
+          {
+            "sentence": "Look, a boat!",
+            "file": "l2/media/w15/sentences/b0-s06.mp3"
+          },
+          {
+            "sentence": "Look, a plane!",
+            "file": "l2/media/w15/sentences/b0-s07.mp3"
+          },
+          {
+            "sentence": "Look, Pip on a bike!",
+            "file": "l2/media/w15/sentences/b0-s08.mp3"
           }
         ]
       }
@@ -1444,6 +1521,58 @@
               }
             ],
             "page": 8
+          }
+        ],
+        "wordClips": {
+          "a": "l2/media/w15/words/wa-a.mp3",
+          "got": "l2/media/w15/words/wa-got.mp3",
+          "has": "l2/media/w15/words/wa-has.mp3",
+          "his": "l2/media/w15/words/wa-his.mp3",
+          "in": "l2/media/w15/words/wa-in.mp3",
+          "is": "l2/media/w15/words/wa-is.mp3",
+          "it": "l2/media/w15/words/wa-it.mp3",
+          "mat": "l2/media/w15/words/wa-mat.mp3",
+          "no": "l2/media/w15/words/wa-no.mp3",
+          "not": "l2/media/w15/words/wa-not.mp3",
+          "on": "l2/media/w15/words/wa-on.mp3",
+          "peg": "l2/media/w15/words/wa-peg.mp3",
+          "pip": "l2/media/w15/words/wa-pip.mp3",
+          "pot": "l2/media/w15/words/wa-pot.mp3",
+          "tag": "l2/media/w15/words/wa-tag.mp3",
+          "the": "l2/media/w15/words/wa-the.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "Pip has a tag.",
+            "file": "l2/media/w15/sentences/b1-s01.mp3"
+          },
+          {
+            "sentence": "Pip has no tag!",
+            "file": "l2/media/w15/sentences/b1-s02.mp3"
+          },
+          {
+            "sentence": "Is it on the mat?",
+            "file": "l2/media/w15/sentences/b1-s03.mp3"
+          },
+          {
+            "sentence": "No, it is not.",
+            "file": "l2/media/w15/sentences/b1-s04.mp3"
+          },
+          {
+            "sentence": "Is it in the pot?",
+            "file": "l2/media/w15/sentences/b1-s05.mp3"
+          },
+          {
+            "sentence": "No, it is not.",
+            "file": "l2/media/w15/sentences/b1-s06.mp3"
+          },
+          {
+            "sentence": "It is on a peg!",
+            "file": "l2/media/w15/sentences/b1-s07.mp3"
+          },
+          {
+            "sentence": "Pip got his tag!",
+            "file": "l2/media/w15/sentences/b1-s08.mp3"
           }
         ]
       }

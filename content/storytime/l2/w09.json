@@ -19,7 +19,10 @@
       "source": "Daniel, Google Tasks, 2026-11-11 06:27 ICT, reply to the look note 'Look: Storytime Level 2 unit 2 pictures, 228 of 229 ready', relayed by the PM session on 2026-11-11. Look package ~/Desktop/handoff/storytime-l2u2-picture-look-2026-11-11/, MANIFEST.txt SHA-256 2da72ee1e528133a057e9e45a49456e2542ccca20a9471bd4b90c3e6f516d94b. The pictures of this record are the week 9 rows of rows.tsv (SHA-256 a62a67d88f78d85d3cfbcf571e01bf58efee2822f09a5b84fa1f3ab250e671f6): the color file and the line file of each row. PM reading: Daniel named no row of week 9, so every row of the week passes."
     },
     "audio": {
-      "status": "draft"
+      "status": "approved",
+      "date": "2026-11-27",
+      "words": "PM decision, 2026-11-27, word for word: \"Audio listen check: run a transcription check of each clip against its text, and fix each mismatch. That replaces the manual listen.\" and \"Storytime unit 2 word and sentence clips: go. They cost 0 USD on the MiniMax plan, so this is not a money gate.\"",
+      "source": "PM session decision of 2026-11-27 (the transcription check replaces Daniel's manual listen check of the book audio, the word clips, and the sentence clips of weeks 9 to 15); local faster-whisper small recognizer; evidence in measure/runs/storytime_l2_unit2_20261106/ (t62b-*, t62c-*, p6-audio-audit.py) and plan Task 6.2"
     },
     "song": {
       "status": "approved",
@@ -144,7 +147,16 @@
             "caption": "cake"
           }
         }
-      ]
+      ],
+      "wordClips": {
+        "banana": "l2/media/w09/words/wa-banana.mp3",
+        "bread": "l2/media/w09/words/wa-bread.mp3",
+        "cake": "l2/media/w09/words/wa-cake.mp3",
+        "egg": "l2/media/w09/words/wa-egg.mp3",
+        "juice": "l2/media/w09/words/wa-juice.mp3",
+        "milk": "l2/media/w09/words/wa-milk.mp3",
+        "rice": "l2/media/w09/words/wa-rice.mp3"
+      }
     },
     "wordWall": [
       "an",
@@ -169,7 +181,12 @@
       "sad",
       "nod",
       "dot"
-    ]
+    ],
+    "trickyWordClips": {
+      "are": "l2/media/w09/words/wa-are.mp3",
+      "cannot": "l2/media/w09/words/wa-cannot.mp3",
+      "has": "l2/media/w09/words/wa-has.mp3"
+    }
   },
   "opening": {
     "pa": [
@@ -227,7 +244,19 @@
         "phonemes/daniel/29-o-short.mp3",
         "phonemes/daniel/02-t.mp3"
       ]
-    ]
+    ],
+    "wordClips": {
+      "dad": "l2/media/w09/words/wa-dad.mp3",
+      "doll": "l2/media/w09/words/wa-doll.mp3",
+      "dot": "l2/media/w09/words/wa-dot.mp3",
+      "duck": "l2/media/w09/words/wa-duck.mp3",
+      "mad": "l2/media/w09/words/wa-mad.mp3",
+      "nod": "l2/media/w09/words/wa-nod.mp3",
+      "octopus": "l2/media/w09/words/wa-octopus.mp3",
+      "pad": "l2/media/w09/words/wa-pad.mp3",
+      "sad": "l2/media/w09/words/wa-sad.mp3",
+      "tiger": "l2/media/w09/words/wa-tiger.mp3"
+    }
   },
   "books": [
     {
@@ -970,6 +999,86 @@
             ],
             "page": 8
           }
+        ],
+        "wordClips": {
+          "bananas": "l2/media/w09/words/wa-bananas.mp3",
+          "bread": "l2/media/w09/words/wa-bread.mp3",
+          "cake": "l2/media/w09/words/wa-cake.mp3",
+          "eggs": "l2/media/w09/words/wa-eggs.mp3",
+          "i": "l2/media/w09/words/wa-i.mp3",
+          "juice": "l2/media/w09/words/wa-juice.mp3",
+          "like": "l2/media/w09/words/wa-like.mp3",
+          "likes": "l2/media/w09/words/wa-likes.mp3",
+          "milk": "l2/media/w09/words/wa-milk.mp3",
+          "pip": "l2/media/w09/words/wa-pip.mp3",
+          "rice": "l2/media/w09/words/wa-rice.mp3",
+          "yum": "l2/media/w09/words/wa-yum.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "I like rice.",
+            "file": "l2/media/w09/sentences/b0-s01.mp3"
+          },
+          {
+            "sentence": "Yum!",
+            "file": "l2/media/w09/sentences/b0-s02.mp3"
+          },
+          {
+            "sentence": "I like eggs.",
+            "file": "l2/media/w09/sentences/b0-s03.mp3"
+          },
+          {
+            "sentence": "Yum!",
+            "file": "l2/media/w09/sentences/b0-s04.mp3"
+          },
+          {
+            "sentence": "I like milk.",
+            "file": "l2/media/w09/sentences/b0-s05.mp3"
+          },
+          {
+            "sentence": "Yum!",
+            "file": "l2/media/w09/sentences/b0-s06.mp3"
+          },
+          {
+            "sentence": "I like bananas.",
+            "file": "l2/media/w09/sentences/b0-s07.mp3"
+          },
+          {
+            "sentence": "Yum!",
+            "file": "l2/media/w09/sentences/b0-s08.mp3"
+          },
+          {
+            "sentence": "I like bread.",
+            "file": "l2/media/w09/sentences/b0-s09.mp3"
+          },
+          {
+            "sentence": "Yum!",
+            "file": "l2/media/w09/sentences/b0-s10.mp3"
+          },
+          {
+            "sentence": "I like juice.",
+            "file": "l2/media/w09/sentences/b0-s11.mp3"
+          },
+          {
+            "sentence": "Yum!",
+            "file": "l2/media/w09/sentences/b0-s12.mp3"
+          },
+          {
+            "sentence": "I like cake.",
+            "file": "l2/media/w09/sentences/b0-s13.mp3"
+          },
+          {
+            "sentence": "Yum!",
+            "file": "l2/media/w09/sentences/b0-s14.mp3"
+          },
+          {
+            "sentence": "Pip likes cake.",
+            "file": "l2/media/w09/sentences/b0-s15.mp3"
+          },
+          {
+            "sentence": "Yum!",
+            "file": "l2/media/w09/sentences/b0-s16.mp3"
+          }
         ]
       }
     },
@@ -1207,139 +1316,139 @@
           {
             "sentence": "Dad cannot see the mop!",
             "startTime": 7.583,
-            "endTime": 9.441,
+            "endTime": 9.034,
             "words": [
               {
                 "word": "Dad",
                 "start": 7.583,
-                "end": 7.803
+                "end": 7.743
               },
               {
                 "word": "cannot",
-                "start": 7.803,
-                "end": 8.083
+                "start": 7.743,
+                "end": 8.003
               },
               {
                 "word": "see",
-                "start": 8.083,
-                "end": 8.603
+                "start": 8.003,
+                "end": 8.303
               },
               {
                 "word": "the",
-                "start": 8.603,
-                "end": 8.843
+                "start": 8.303,
+                "end": 8.443
               },
               {
                 "word": "mop",
-                "start": 8.843,
-                "end": 9.441
+                "start": 8.443,
+                "end": 9.034
               }
             ],
             "page": 4
           },
           {
             "sentence": "Dad is sad.",
-            "startTime": 10.641,
-            "endTime": 11.805,
+            "startTime": 10.234,
+            "endTime": 11.397,
             "words": [
               {
                 "word": "Dad",
-                "start": 10.641,
-                "end": 10.881
+                "start": 10.234,
+                "end": 10.474
               },
               {
                 "word": "is",
-                "start": 10.881,
-                "end": 11.061
+                "start": 10.474,
+                "end": 10.654
               },
               {
                 "word": "sad",
-                "start": 11.061,
-                "end": 11.805
+                "start": 10.654,
+                "end": 11.397
               }
             ],
             "page": 5
           },
           {
             "sentence": "Tom can see the mop.",
-            "startTime": 13.005,
-            "endTime": 14.61,
+            "startTime": 12.597,
+            "endTime": 14.126,
             "words": [
               {
                 "word": "Tom",
-                "start": 13.005,
-                "end": 13.325
+                "start": 12.597,
+                "end": 12.937
               },
               {
                 "word": "can",
-                "start": 13.325,
-                "end": 13.665
+                "start": 12.937,
+                "end": 13.197
               },
               {
                 "word": "see",
-                "start": 13.665,
-                "end": 13.885
+                "start": 13.197,
+                "end": 13.437
               },
               {
                 "word": "the",
-                "start": 13.885,
-                "end": 14.025
+                "start": 13.437,
+                "end": 13.597
               },
               {
                 "word": "mop",
-                "start": 14.025,
-                "end": 14.61
+                "start": 13.597,
+                "end": 14.126
               }
             ],
             "page": 6
           },
           {
             "sentence": "Pip has the mop!",
-            "startTime": 15.81,
-            "endTime": 17.209,
+            "startTime": 15.326,
+            "endTime": 16.725,
             "words": [
               {
                 "word": "Pip",
-                "start": 15.81,
-                "end": 16.05
+                "start": 15.326,
+                "end": 15.566
               },
               {
                 "word": "has",
-                "start": 16.05,
-                "end": 16.37
+                "start": 15.566,
+                "end": 15.886
               },
               {
                 "word": "the",
-                "start": 16.37,
-                "end": 16.57
+                "start": 15.886,
+                "end": 16.086
               },
               {
                 "word": "mop",
-                "start": 16.57,
-                "end": 17.209
+                "start": 16.086,
+                "end": 16.725
               }
             ],
             "page": 7
           },
           {
             "sentence": "Pip can mop!",
-            "startTime": 18.409,
-            "endTime": 19.736,
+            "startTime": 17.925,
+            "endTime": 19.252,
             "words": [
               {
                 "word": "Pip",
-                "start": 18.409,
-                "end": 18.709
+                "start": 17.925,
+                "end": 18.225
               },
               {
                 "word": "can",
-                "start": 18.709,
-                "end": 19.109
+                "start": 18.225,
+                "end": 18.625
               },
               {
                 "word": "mop",
-                "start": 19.109,
-                "end": 19.736
+                "start": 18.625,
+                "end": 19.252
               }
             ],
             "page": 8
@@ -1580,6 +1689,57 @@
               }
             ],
             "page": 8
+          }
+        ],
+        "wordClips": {
+          "a": "l2/media/w09/words/wa-a.mp3",
+          "can": "l2/media/w09/words/wa-can.mp3",
+          "cannot": "l2/media/w09/words/wa-cannot.mp3",
+          "dad": "l2/media/w09/words/wa-dad.mp3",
+          "has": "l2/media/w09/words/wa-has.mp3",
+          "is": "l2/media/w09/words/wa-is.mp3",
+          "mat": "l2/media/w09/words/wa-mat.mp3",
+          "mop": "l2/media/w09/words/wa-mop.mp3",
+          "on": "l2/media/w09/words/wa-on.mp3",
+          "pip": "l2/media/w09/words/wa-pip.mp3",
+          "sad": "l2/media/w09/words/wa-sad.mp3",
+          "sat": "l2/media/w09/words/wa-sat.mp3",
+          "see": "l2/media/w09/words/wa-see.mp3",
+          "the": "l2/media/w09/words/wa-the.mp3",
+          "tom": "l2/media/w09/words/wa-tom.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "Dad has a mop.",
+            "file": "l2/media/w09/sentences/b1-s01.mp3"
+          },
+          {
+            "sentence": "Dad can mop the mat.",
+            "file": "l2/media/w09/sentences/b1-s02.mp3"
+          },
+          {
+            "sentence": "Dad sat on the mat.",
+            "file": "l2/media/w09/sentences/b1-s03.mp3"
+          },
+          {
+            "sentence": "Dad cannot see the mop!",
+            "file": "l2/media/w09/sentences/b1-s04.mp3"
+          },
+          {
+            "sentence": "Dad is sad.",
+            "file": "l2/media/w09/sentences/b1-s05.mp3"
+          },
+          {
+            "sentence": "Tom can see the mop.",
+            "file": "l2/media/w09/sentences/b1-s06.mp3"
+          },
+          {
+            "sentence": "Pip has the mop!",
+            "file": "l2/media/w09/sentences/b1-s07.mp3"
+          },
+          {
+            "sentence": "Pip can mop!",
+            "file": "l2/media/w09/sentences/b1-s08.mp3"
           }
         ]
       }

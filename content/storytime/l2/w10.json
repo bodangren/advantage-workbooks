@@ -19,7 +19,10 @@
       "source": "Daniel, Google Tasks, 2026-11-11 06:27 ICT, reply to the look note 'Look: Storytime Level 2 unit 2 pictures, 228 of 229 ready', and Tasks bjBWYkQ5 under YUZvREFs, 2026-11-11, his look at the T-shirt redo; relayed by the PM session on 2026-11-11. Look package ~/Desktop/handoff/storytime-l2u2-picture-look-2026-11-11/, MANIFEST.txt SHA-256 2da72ee1e528133a057e9e45a49456e2542ccca20a9471bd4b90c3e6f516d94b: the week 10 rows of rows.tsv (SHA-256 a62a67d88f78d85d3cfbcf571e01bf58efee2822f09a5b84fa1f3ab250e671f6), the color file and the line file of each row, except l2-w10-story-page-put-on-your-t-shirt. That row and l2-w10-story-page-put-on-your-hat-pip are the 2 pairs of ~/Desktop/handoff/storytime-l2u2-book-pictures-look1/ (MANIFEST.txt SHA-256 6ae4e14f0f37914eb542596a5d756c5a41a2de6abfc728f176bbd0d09aa6c077): the T-shirt redo, color 8e1baee103a536b26071781754118ff757072a75a5a13837ada6439c2dc406b2 and line 675a7ef4d25dcc22f7533c1caf0296c9fdd5abf1773972b5531a4c8403f514d7 (they replace 9e207c3c72db52d323fd8ef64c9565588f853460ec7abcfa0fda5a053bd925e4 and 71e2ba056c09ad66a1beecb565941616becfdecf4fccd107e86bbbe0b9e1ca7e); the hat-pip pair, color 6db86851b359760ea88e9feb67cf2bc784720ac4466abc5419af6f1dfff6bdff (m3) and line 1474680276aa160dd972cd78b8559039a765032e703323cdb1ff41f0583aa9e1 (line try 3). The unit 1 pictures that this week uses again keep their unit 1 approval."
     },
     "audio": {
-      "status": "draft"
+      "status": "approved",
+      "date": "2026-11-27",
+      "words": "PM decision, 2026-11-27, word for word: \"Audio listen check: run a transcription check of each clip against its text, and fix each mismatch. That replaces the manual listen.\" and \"Storytime unit 2 word and sentence clips: go. They cost 0 USD on the MiniMax plan, so this is not a money gate.\"",
+      "source": "PM session decision of 2026-11-27 (the transcription check replaces Daniel's manual listen check of the book audio, the word clips, and the sentence clips of weeks 9 to 15); local faster-whisper small recognizer; evidence in measure/runs/storytime_l2_unit2_20261106/ (t62b-*, t62c-*, p6-audio-audit.py) and plan Task 6.2"
     },
     "song": {
       "status": "approved",
@@ -152,7 +155,17 @@
             "caption": "hat"
           }
         }
-      ]
+      ],
+      "wordClips": {
+        "dress": "l2/media/w10/words/wa-dress.mp3",
+        "hat": "l2/media/w10/words/wa-hat.mp3",
+        "jacket": "l2/media/w10/words/wa-jacket.mp3",
+        "shoes": "l2/media/w10/words/wa-shoes.mp3",
+        "skirt": "l2/media/w10/words/wa-skirt.mp3",
+        "socks": "l2/media/w10/words/wa-socks.mp3",
+        "t-shirt": "l2/media/w10/words/wa-t-shirt.mp3",
+        "trousers": "l2/media/w10/words/wa-trousers.mp3"
+      }
     },
     "wordWall": [
       "an",
@@ -180,7 +193,12 @@
       "tan",
       "mad",
       "pad"
-    ]
+    ],
+    "trickyWordClips": {
+      "they": "l2/media/w10/words/wa-they.mp3",
+      "too": "l2/media/w10/words/wa-too.mp3",
+      "were": "l2/media/w10/words/wa-were.mp3"
+    }
   },
   "opening": {
     "pa": [
@@ -238,7 +256,15 @@
         "phonemes/daniel/26-a-short.mp3",
         "phonemes/daniel/04-n.mp3"
       ]
-    ]
+    ],
+    "wordClips": {
+      "dad": "l2/media/w10/words/wa-dad.mp3",
+      "man": "l2/media/w10/words/wa-man.mp3",
+      "pad": "l2/media/w10/words/wa-pad.mp3",
+      "pan": "l2/media/w10/words/wa-pan.mp3",
+      "sad": "l2/media/w10/words/wa-sad.mp3",
+      "tan": "l2/media/w10/words/wa-tan.mp3"
+    }
   },
   "books": [
     {
@@ -872,6 +898,54 @@
             ],
             "page": 8
           }
+        ],
+        "wordClips": {
+          "dress": "l2/media/w10/words/wa-dress.mp3",
+          "hat": "l2/media/w10/words/wa-hat.mp3",
+          "jacket": "l2/media/w10/words/wa-jacket.mp3",
+          "on": "l2/media/w10/words/wa-on.mp3",
+          "pip": "l2/media/w10/words/wa-pip.mp3",
+          "put": "l2/media/w10/words/wa-put.mp3",
+          "shoes": "l2/media/w10/words/wa-shoes.mp3",
+          "skirt": "l2/media/w10/words/wa-skirt.mp3",
+          "socks": "l2/media/w10/words/wa-socks.mp3",
+          "t-shirt": "l2/media/w10/words/wa-t-shirt.mp3",
+          "trousers": "l2/media/w10/words/wa-trousers.mp3",
+          "your": "l2/media/w10/words/wa-your.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "Put on your dress.",
+            "file": "l2/media/w10/sentences/b0-s01.mp3"
+          },
+          {
+            "sentence": "Put on your skirt.",
+            "file": "l2/media/w10/sentences/b0-s02.mp3"
+          },
+          {
+            "sentence": "Put on your T-shirt.",
+            "file": "l2/media/w10/sentences/b0-s03.mp3"
+          },
+          {
+            "sentence": "Put on your trousers.",
+            "file": "l2/media/w10/sentences/b0-s04.mp3"
+          },
+          {
+            "sentence": "Put on your socks.",
+            "file": "l2/media/w10/sentences/b0-s05.mp3"
+          },
+          {
+            "sentence": "Put on your shoes.",
+            "file": "l2/media/w10/sentences/b0-s06.mp3"
+          },
+          {
+            "sentence": "Put on your jacket.",
+            "file": "l2/media/w10/sentences/b0-s07.mp3"
+          },
+          {
+            "sentence": "Put on your hat, Pip!",
+            "file": "l2/media/w10/sentences/b0-s08.mp3"
+          }
         ]
       }
     },
@@ -1417,30 +1491,83 @@
           {
             "sentence": "The man sat, too!",
             "startTime": 20.123,
-            "endTime": 22.029,
+            "endTime": 21.655,
             "words": [
               {
                 "word": "The",
                 "start": 20.123,
-                "end": 20.283
+                "end": 20.263
               },
               {
                 "word": "man",
-                "start": 20.283,
-                "end": 20.623
+                "start": 20.263,
+                "end": 20.483
               },
               {
                 "word": "sat",
-                "start": 20.623,
-                "end": 21.123
+                "start": 20.483,
+                "end": 20.883
               },
               {
                 "word": "too",
-                "start": 21.123,
-                "end": 22.029
+                "start": 20.883,
+                "end": 21.655
               }
             ],
             "page": 8
+          }
+        ],
+        "wordClips": {
+          "a": "l2/media/w10/words/wa-a.mp3",
+          "and": "l2/media/w10/words/wa-and.mp3",
+          "dad": "l2/media/w10/words/wa-dad.mp3",
+          "has": "l2/media/w10/words/wa-has.mp3",
+          "man": "l2/media/w10/words/wa-man.mp3",
+          "mat": "l2/media/w10/words/wa-mat.mp3",
+          "on": "l2/media/w10/words/wa-on.mp3",
+          "pan": "l2/media/w10/words/wa-pan.mp3",
+          "run": "l2/media/w10/words/wa-run.mp3",
+          "sad": "l2/media/w10/words/wa-sad.mp3",
+          "sat": "l2/media/w10/words/wa-sat.mp3",
+          "tan": "l2/media/w10/words/wa-tan.mp3",
+          "the": "l2/media/w10/words/wa-the.mp3",
+          "they": "l2/media/w10/words/wa-they.mp3",
+          "tom": "l2/media/w10/words/wa-tom.mp3",
+          "too": "l2/media/w10/words/wa-too.mp3",
+          "were": "l2/media/w10/words/wa-were.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "Dad has a pan.",
+            "file": "l2/media/w10/sentences/b1-s01.mp3"
+          },
+          {
+            "sentence": "A tan man!",
+            "file": "l2/media/w10/sentences/b1-s02.mp3"
+          },
+          {
+            "sentence": "Run, man, run!",
+            "file": "l2/media/w10/sentences/b1-s03.mp3"
+          },
+          {
+            "sentence": "Tom and Dad run.",
+            "file": "l2/media/w10/sentences/b1-s04.mp3"
+          },
+          {
+            "sentence": "They were sad.",
+            "file": "l2/media/w10/sentences/b1-s05.mp3"
+          },
+          {
+            "sentence": "A man on a mat!",
+            "file": "l2/media/w10/sentences/b1-s06.mp3"
+          },
+          {
+            "sentence": "Tom and Dad sat.",
+            "file": "l2/media/w10/sentences/b1-s07.mp3"
+          },
+          {
+            "sentence": "The man sat, too!",
+            "file": "l2/media/w10/sentences/b1-s08.mp3"
           }
         ]
       }
