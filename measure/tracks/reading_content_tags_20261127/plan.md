@@ -42,7 +42,7 @@ Every gate command runs inside ONE wrapper: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFL
 - `graph.db` is tracked. Implementation commit cfa7b7b3 updates it with `repo-graph`. Remediation round 4 changes no structural TypeScript file.
 - Phase acceptance PASS 2026-11-27 at b2c499e3 (route claude-agent/sonnet#xhigh, ra-quota run_id 5893; result measure/runs/reading_content_tags_20261127/phase-acceptance-p1-b2c499e3.json). Review A PASS at e9745e2a (openai/gpt-6-luna). Light gate: Review B and C not applicable (no auth, network, user input or UI). Nits: F4 integrity test fails when Mastery changes a non-title field (new snapshot needed then); F5 test-strategy.md wording of FR-1.4 (byte-identical to the committed tags.json) to be aligned.
 
-## Phase 2: Question-bank rule
+## Phase 2: Question-bank rule [checkpoint: cee5a482]
 
 ### Phase 2 gate commands
 
@@ -62,6 +62,8 @@ PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__
   The 10-to-9 mutant failed 2 tests; restore `cmp` exited 0.
   `graph.db` is updated. `measure/doctor.sh` is absent; the strategy gates are the live gate.
   Outputs: `/home/daniebo/.cache/p2-green/`.
+
+- Phase acceptance PASS 2026-11-27 at cee5a482 (claude-agent/sonnet#xhigh, ra-quota run_id 5893 session; Review A openai/gpt-6-luna PASS at cee5a482). F1 fixed in 2d4d4642; F2 nit (no test for an untagged long-answer question or the no-key branch), F3 nit (meta.program default is written to a package file on its next save: 800 files would gain one line on re-save: accepted, no committed file changed).
 
 ## Phase 3: Tag-only pass for printed Reading Advantage Origins 2
 
