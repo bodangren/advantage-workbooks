@@ -1,4 +1,5 @@
 // @vitest-environment node
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -18,8 +19,12 @@ import { fixtureIndex, fixturePackage, FIXTURE_PROFILE, FIXTURE_SHAPE } from './
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SNAPSHOT_FILE = path.join(REPO_ROOT, 'docs', 'content-plans', 'data', 'reading-objectives-l1-6.snapshot.json');
 
-/** The sha256 of the published key file at the time of writing (spec FR-1.1). */
-const SOURCE_SHA256 = '93293897f67b600b16280dd6c31ad214926ab59798ab19b60bddfb9b8711a67e';
+/**
+ * The sha256 of the published key file at Mastery commit 1964725, which holds the approved Thai titles.
+ * Phase 5 replaces the Phase 1 pin 93293897...a67e: the committed snapshot is now a byte copy of the published file.
+ */
+const SOURCE_SHA256 = '3535bb2b307f025c85376526c48b19359813b18b6cfecdb7766108c9bda6d987';
+const THAI = /[\u0e00-\u0e7f]/;
 const SNAPSHOT_SCHEMA = 'reading-objectives-l1-6.v1';
 
 interface KeyRow {
@@ -36,7 +41,7 @@ interface KeyRow {
 
 interface KeySnapshot {
     schemaVersion: string;
-    source: { path: string; sha256: string; rowCount: number };
+    sources: Record<string, { path: string; sha256: string }>;
     rows: KeyRow[];
 }
 
@@ -70,12 +75,12 @@ function tagsCheck(pkg: LessonPackage, objectiveIds: Set<string>) {
 }
 
 describe('reading key snapshot', () => {
-    it('commits the published key with its schema, its recorded sha256, and its 258 unique rows', () => {
+    it('commits the published key with its schema, its pinned file sha256, and its 258 unique rows', () => {
         const snap = snapshot();
         expect(snap.schemaVersion).toBe(SNAPSHOT_SCHEMA);
-        expect(snap.source.path).toBe('english/reading-levels/reading-objectives-l1-6.json');
-        expect(snap.source.sha256).toBe(SOURCE_SHA256);
-        expect(snap.source.rowCount).toBe(snap.rows.length);
+        const digest = crypto.createHash('sha256').update(fs.readFileSync(SNAPSHOT_FILE)).digest('hex');
+        expect(digest === SOURCE_SHA256, `snapshot file sha256 ${digest.slice(0, 8)}, expected ${SOURCE_SHA256.slice(0, 8)}`).toBe(true);
+        expect(Object.keys(snap.sources).sort()).toEqual(['gseAll', 'gseGraph', 'workbooksKeys']);
         const ids = snap.rows.map((r) => r.id);
         expect(new Set(ids).size).toBe(ids.length);
         expect(ids).toHaveLength(258);
@@ -84,7 +89,7 @@ describe('reading key snapshot', () => {
         expect(ids.filter((id) => id.startsWith('AL'))).toHaveLength(65);
     });
 
-    it('holds the published rows: the same id set, the same node ids, and no Thai title', () => {
+    it('holds the published rows: the same id set, the same node ids, and a Thai title in each', () => {
         const snap = snapshot();
         const ids = new Set(snap.rows.map((r) => r.id));
         for (const id of ['R22.2', 'AR22.1', 'AL22.1']) expect(ids.has(id), `missing id ${id}`).toBe(true);
@@ -94,7 +99,7 @@ describe('reading key snapshot', () => {
             expect(r.gse, `${r.id}: gse`).toBeLessThanOrEqual(42);
             expect(['Reading', 'Listening']).toContain(r.skill);
             expect(['adult', 'young']).toContain(r.audience);
-            expect(r.titleTh, `${r.id}: titleTh`).toBeNull();
+            expect(typeof r.titleTh === 'string' && THAI.test(r.titleTh), `${r.id}: titleTh must be a string with a Thai character`).toBe(true);
         }
     });
 });
