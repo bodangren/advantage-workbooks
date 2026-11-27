@@ -96,7 +96,7 @@ PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__
   Mutant: changing the printed rule from true to false gave exit 1, 20 failed, 16 passed. Reverse apply restored the file; `cmp` exited 0.
   Dry run, levels 1-4: keep 209, hide 91, total 300. Dry run, levels 5-9: keep 230, hide 41, total 271. Both outputs have 0 passage keys. The track folder has no `prune-proposal.json`.
   Known failure: PROJECT_CHECKS `npx tsc --noEmit` exits 2. The two errors are implicit-any callbacks at lines 655 and 671 of the committed Red test. The test file has no local change. The implementation has 0 type errors. A Mid Red retry must add the annotation; Green may not edit the test.
-- [ ] Task 4.4: when prune-proposal.json exists (Phase 4 output), open Daniel's deletion Task with a Drive link (gate: deletion); until then no wait. Nothing is hidden before Daniel approves. Take the next item while the gate is open.
+- [b] Task 4.4: Daniel's deletion decision on the prune proposal (gate: deletion; deferred:deletion; the PM opens the Google Task from ~/Desktop/handoff/library-prune-proposal-2026-11-28/). Nothing is hidden before Daniel approves. Take the next item while the gate is open.
 - [b] Task: the snapshot stays at the Thai-free version. The Thai titles belong to Mastery. Adopting them needs the Thai gate: Daniel's Thai check of the 258 titles is Mastery's Task, not a Task of this track (deferred:mastery).
 - [ ] Task 4.5: Phase gate: PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS. Update `measure/lessons-learned.md` and `measure/tech-debt.md`. Report "facts changed" to the PM (an empty list is valid). Commit the phase.
 
