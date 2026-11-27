@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_content_tags_20261127",
+  "phase": "Phase 4 Task 4.6",
+  "phase_base_sha": "43f2861d441d5c91435092c74e99eae363bb9ddf",
+  "role_base_sha": "a9487e69afd9010223f657d0e60e476570f77610",
+  "baseline_sha": "a9487e69afd9010223f657d0e60e476570f77610",
+  "audited_head_sha": "a9487e69afd9010223f657d0e60e476570f77610",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "F4 is resolved at the current audited HEAD. The apply path validates approved inputs and the connected database before starting one locked, checked transaction. The clean-export test passed.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F4 withdrawn: dashboard/scripts/hide-library-articles.ts:190-204 begins a transaction before READS.mapForUpdate. The SQL uses FOR UPDATE OF a, then planHide validates the locked rows before the parameterized UPDATE. A mismatch rolls back. The clean-export tests check BEGIN, SELECT, UPDATE, COMMIT or ROLLBACK, including 131-row and changed-level refusal.",
+    "dashboard/__tests__/hide-library-articles.test.ts keeps the prior approval-hash, database-name, row-count, and no-DELETE assertions. git diff f723f808 a7e062de shows adaptations for the new locked-read signature and two added refusal tests. git diff a7e062de a9487e69 on this test is empty, so Green did not weaken it.",
+    "dashboard/scripts/hide-library-articles.ts:307-316 still hashes the raw approved ids before connection; the file hash equals the pinned e5ff91fd6268068e8c8d8d102b56c3a092b8f4e9d4a1401e1cd0096540369a53. The 132 ids still equal the proposal's hide list. Line 333 obtains current_database() from the connected client, and line 412 requires primary_v2 before applyHide.",
+    "The old pre-write plan print was removed. It was not a safety gate; the locked plan check now runs inside applyHide. The dry-run evidence, backup manifest, result count, and committed readback remain. No production hide was rerun.",
+    "The write remains a parameterized UPDATE of is_draft with is_draft = false. The locked select and update share one transaction. No DELETE, DROP TABLE, ALTER TABLE, or GRANT statement appears in the changed script.",
+    "git diff --name-only 8590f8f4 a9487e69 lists only the hide test, hide script, two role logs, and track plan. Git commit path lists show Green changed only the script, plan, and Green log. The prohibited content files were not opened.",
+    "A metadata-only scan of the five changed paths found no postgres URL, password assignment, PGPASSWORD, DATABASE_URL value, or email address. No credential or student identifier was observed.",
+    "A2 does not apply because the script hides articles by setting is_draft to true; it does not publish a named subject. The track registry makes no resolved-security claim for this task, so A6 does not apply.",
+    "Current HEAD and the audited SHA both equal a9487e69afd9010223f657d0e60e476570f77610. Security applicability is applicable because the phase_base_sha..audited_head_sha diff includes a script that writes to a production database. No database connection, secret read, or production command ran in this review."
+  ],
+  "commands": [
+    "git rev-parse HEAD 'a9487e69^{commit}' '8590f8f4^{commit}' 'a7e062de^{commit}' 'f723f808^{commit}'",
+    "git diff --unified=8 8590f8f4 a9487e69 -- dashboard/scripts/hide-library-articles.ts dashboard/__tests__/hide-library-articles.test.ts",
+    "git diff --unified=2 f723f808 a7e062de -- dashboard/__tests__/hide-library-articles.test.ts",
+    "git diff --name-only a7e062de a9487e69 -- dashboard/__tests__/hide-library-articles.test.ts (empty)",
+    "git diff --name-only 8590f8f4 a9487e69",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/.cache/p46-review-b-r3/dashboard && CI=true ./node_modules/.bin/vitest run __tests__/hide-library-articles.test.ts' (pass: 18 tests)",
+    "python3 -c '<pinned hash, approved ids equality, connected-database query, locked read, SQL verb, and changed-path sensitive-pattern checks>'"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/hide-library-articles.test.ts",
+    "dashboard/scripts/hide-library-articles.ts",
+    "measure/runs/reading_content_tags_20261127/mid-red-p4t47.log",
+    "measure/runs/reading_content_tags_20261127/jr-green-p4t48.log",
+    "measure/tracks/reading_content_tags_20261127/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "dashboard/scripts/hide-library-articles.ts:190-204 validates locked rows inside one transaction and rolls back on a failed plan or row count."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The clean-export heavy-run passed 18 tests, including missing-row and changed-level refusal; it uses a mocked client rather than a live database."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 8590f8f4 a9487e69 lists only the hide implementation, focused test, role logs, and track plan."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The pinned commit diff, test comparison, hash check, and heavy-run result support the withdrawal of F4."}
+  ]
+}

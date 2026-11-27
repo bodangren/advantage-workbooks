@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_content_tags_20261127",
+  "phase": "Phase 4 Task 4.6",
+  "phase_base_sha": "43f2861d441d5c91435092c74e99eae363bb9ddf",
+  "role_base_sha": "a7298f5edce36bd35609af7f8c5a9885a4873963",
+  "baseline_sha": "a7298f5edce36bd35609af7f8c5a9885a4873963",
+  "audited_head_sha": "dc20f2f9952172d8aee7270a24e687a5cda332a8",
+  "security_applicability": "applicable",
+  "status": "fail",
+  "summary": "The committed production hide matches the approved 132 ids and preserves rows. The CLI does not pin future writes to those approved ids. The immutable audit target is no longer current HEAD.",
+  "blocking_findings": [
+    "F1 [Blocker] review-b: The apply path accepts caller-supplied --ids and --inventory, checks only that these two files agree, and does not pin the approved id hash or database. A later invocation can update another approved-looking set with a matching manifest. Rationale: dashboard/scripts/hide-library-articles.ts:231-265,344-373 permits a write outside Daniel's exact 132-id approval; pin the approved set and primary_v2 for this operation."
+  ],
+  "nonblocking_findings": [
+    "F2 [Nit] review-b: The hide plan does not record the observed live activity totals. The run log reports 62 user_activity, 4 lesson_progress, and 1 article_activity_logs rows against hidden articles. Rationale: hide-plan.md says links remain accessible, but the proposal's pre-cutover use counts do not describe current use; retain this risk in the plan or handoff.",
+    "F3 [Nit] review-b: The unit tests exercise planHide and assertRowCount separately, but do not execute apply with a mocked client to prove transaction rollback. Rationale: dashboard/__tests__/hide-library-articles.test.ts:71-84 checks the SQL text and helper, not the control flow at dashboard/scripts/hide-library-articles.ts:366-379.",
+    "F4 [Nit] review-b: The audited HEAD is not current. The checkout is a7298f5edce36bd35609af7f8c5a9885a4873963, while this result binds dc20f2f9952172d8aee7270a24e687a5cda332a8. Rationale: the immutable post-hoc scope is intact, but this result cannot certify the entire newer HEAD."
+  ],
+  "evidence": [
+    "git diff --name-only 43f2861d..dc20f2f9 lists the hide script, test, ids, plan, run evidence, and track plan; security_applicability is applicable because the diff adds a production database UPDATE.",
+    "The pinned prune-proposal.json sha256 is 05db29c34715eb18c3c45088610ab735b640742dae6567ee2d8a779442a4531b; hide-ids.json sha256 is e5ff91fd6268068e8c8d8d102b56c3a092b8f4e9d4a1401e1cd0096540369a53. The 132 ids equal the proposal's sorted hide ids; none occurs in keep.",
+    "The external hide-candidates.csv exists, hashes to 32825110a82723973977c3c16696d8cbf9b238ea09ee651a1002ee02f82de46f, and its 132 id values equal the pinned hide-ids.json values.",
+    "dashboard/scripts/hide-library-articles.ts:64-65,149-166,366-379 uses a parameterized UPDATE of is_draft in one transaction, locks mapped rows, checks the planned row count, and rolls back on errors. The script has no DELETE, DROP, ALTER, GRANT, or CREATE statement.",
+    "hide-dry-run-20261128.txt: 132 found, 0 missing, 0 unexpected, 132 planned; hide-apply-20261128.txt: 132 updated, deleted 0; hide-readback-20261128.txt: 132 hidden, 439 visible, other 494 unchanged. These are committed claims, not a fresh database verification.",
+    "hide-log-20261128.md records Cloud SQL backup 1795816446602, a 132-row export, file hashes, and the restore file. hide-plan.md names an unhide UPDATE scoped through primary_legacy_id_map to the supplied 132 legacy ids.",
+    "A metadata-only scan of all nine changed paths found no postgres URL, password assignment, PGPASSWORD, DATABASE_URL value, or email address. No committed credential or student identifier was observed; the 62/4/1 activity rows appear only as aggregate counts.",
+    "dashboard/__tests__/hide-library-articles.test.ts:40-50,71-84 tests missing and unexpected ids, a row-count mismatch, and static no-DELETE/no-TRUNCATE/no-ALTER rules. One clean-export heavy-run passed 11 tests.",
+    "A2 is inapplicable: the write changes is_draft from false to true, not a draft to published. measure/tracks.md makes no resolved-security claim for this track, so A6 does not apply.",
+    "git log dc20f2f9..HEAD for the pinned hide script, test, input, plan, and four evidence files is empty. Current HEAD a7298f5edce36bd35609af7f8c5a9885a4873963 differs from the audited SHA."
+  ],
+  "commands": [
+    "git rev-parse HEAD 'dc20f2f9^{commit}' '87a4465c^{commit}^'",
+    "git diff --name-only 43f2861d dc20f2f9",
+    "git show dc20f2f9:<each pinned hide implementation, test, input, plan, and evidence path>",
+    "python3 -c '<sha256 and parsed id equality for pinned proposal, hide-ids.json, and external CSV>'",
+    "python3 -c '<metadata-only sensitive-pattern scan of nine changed paths>'",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/.cache/p46-review-b/dashboard && CI=true ./node_modules/.bin/vitest run __tests__/hide-library-articles.test.ts' (pass: 11 tests)",
+    "git log --format='%h %s' dc20f2f9..HEAD -- <nine pinned hide paths> (no commits)"
+  ],
+  "changed_files": [
+    "dashboard/scripts/hide-library-articles.ts",
+    "dashboard/__tests__/hide-library-articles.test.ts",
+    "measure/tracks/reading_content_tags_20261127/hide-ids.json",
+    "measure/tracks/reading_content_tags_20261127/hide-plan.md",
+    "measure/tracks/reading_content_tags_20261127/plan.md",
+    "measure/runs/reading_content_tags_20261127/hide-dry-run-20261128.txt",
+    "measure/runs/reading_content_tags_20261127/hide-apply-20261128.txt",
+    "measure/runs/reading_content_tags_20261127/hide-readback-20261128.txt",
+    "measure/runs/reading_content_tags_20261127/hide-log-20261128.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "hide-apply-20261128.txt reports exactly 132 updated, but dashboard/scripts/hide-library-articles.ts:231-255 accepts a different matching id pair."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The clean-export heavy-run passed 11 tests; dashboard/__tests__/hide-library-articles.test.ts:71-84 does not exercise transaction rollback."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 43f2861d dc20f2f9 lists only the hide implementation, test, inputs, plan, and run evidence."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Pinned SHA checks, parsed CSV equality, the heavy-run test result, and git log dc20f2f9..HEAD substantiate the audit claims."}
+  ]
+}

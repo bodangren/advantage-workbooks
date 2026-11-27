@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_content_tags_20261127",
+  "phase": "Phase 4 Task 4.6",
+  "phase_base_sha": "43f2861d441d5c91435092c74e99eae363bb9ddf",
+  "role_base_sha": "8590f8f4f8ed9c4859b903562aac45f5060d431d",
+  "baseline_sha": "8590f8f4f8ed9c4859b903562aac45f5060d431d",
+  "audited_head_sha": "8590f8f4f8ed9c4859b903562aac45f5060d431d",
+  "security_applicability": "applicable",
+  "status": "fail",
+  "summary": "F1, F2, and F3 are resolved at the current audited HEAD. The remediation moved the mapped-row read outside the transaction and removed its lock, leaving a row-count-preserving level race in future writes.",
+  "blocking_findings": [
+    "F4 [Blocker] review-b: dashboard/scripts/hide-library-articles.ts:205-208,434-436 reads mapped rows before BEGIN and no longer locks article rows. A concurrent article level change can occur after validation; the UPDATE filters only UUID and is_draft, so its row count can still match and commit an article at the wrong level. Rationale: the changed apply path removes the earlier FOR UPDATE OF a inside the transaction; the row-count check does not catch this race."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F1 withdrawn: dashboard/scripts/hide-library-articles.ts:303-312 hashes the exact ids file before connection and refuses another hash. Lines 326-329 query current_database() on the connected pg client, and lines 406-412 refuse any name other than primary_v2 before a write. This binds the database name to the actual connection, not a caller-supplied name. It does not authenticate the server instance, but the named-database guard meets the reported defect.",
+    "F2 withdrawn: hide-plan.md records 62 user_activity, 4 lesson_progress, 1 article_activity_logs, and 0 assignments rows, matching hide-log-20261128.md. It states that the counts from before the cutover cannot prove current non-use.",
+    "F3 withdrawn: dashboard/__tests__/hide-library-articles.test.ts exercises applyHide with a recording client; mismatched rows cause BEGIN, UPDATE, ROLLBACK and no COMMIT or DELETE. A matched count causes BEGIN, UPDATE, COMMIT. The clean-export heavy-run passed all 16 tests.",
+    "The original statement at dashboard/scripts/hide-library-articles.ts:65 remains parameterized and filters is_draft = false. A concurrent flag change reduces the UPDATE count and causes rollback when the plan expected a positive count. It does not detect a concurrent level change.",
+    "When every approved article is already hidden, planHide expects zero updates; applyHide commits a zero-row UPDATE. It does not roll back. This is the existing idempotent behavior, not a new safety regression.",
+    "git diff f723f808 8590f8f4 -- dashboard/__tests__/hide-library-articles.test.ts is empty. The Green commits changed only dashboard/scripts/hide-library-articles.ts, hide-plan.md, plan.md, and jr-green-p4t48.log. The wider dc20f2f9..8590f8f4 range also contains separate Phase 5 changes; their prohibited content files were not opened.",
+    "A metadata-only scan of the four Green paths found no postgres URL, password assignment, PGPASSWORD, DATABASE_URL value, or email address. No secret or student identifier was observed.",
+    "The pinned hide ids hash matches the script's approved constant, and its 132 ids equal the proposal's hide list. A2 does not apply because is_draft changes from false to true. No resolved-security claim for this task appears in measure/tracks.md, so A6 does not apply.",
+    "Current HEAD is 8590f8f4f8ed9c4859b903562aac45f5060d431d, exactly the audited SHA. The phase_base_sha..audited_head_sha diff and the test strategy show a production database write, so security_applicability is applicable. No database command ran in this audit."
+  ],
+  "commands": [
+    "git rev-parse HEAD '8590f8f4^{commit}' 'dc20f2f9^{commit}' 'f723f808^{commit}'",
+    "git diff --name-only dc20f2f9 8590f8f4",
+    "git diff --unified=7 dc20f2f9 8590f8f4 -- dashboard/scripts/hide-library-articles.ts dashboard/__tests__/hide-library-articles.test.ts measure/tracks/reading_content_tags_20261127/hide-plan.md",
+    "git diff --name-only f723f808 8590f8f4 -- dashboard/__tests__/hide-library-articles.test.ts (empty)",
+    "git diff --name-only e81f0eda 8590f8f4 (four Green paths)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/.cache/p46-review-b-r2/dashboard && CI=true ./node_modules/.bin/vitest run __tests__/hide-library-articles.test.ts' (pass: 16 tests)",
+    "python3 -c '<pinned hash, proposal equality, live-activity comparison, and Green-path sensitive-pattern checks>'"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/hide-library-articles.test.ts",
+    "dashboard/scripts/hide-library-articles.ts",
+    "measure/tracks/reading_content_tags_20261127/hide-plan.md",
+    "measure/tracks/reading_content_tags_20261127/plan.md",
+    "measure/runs/reading_content_tags_20261127/mid-red-p4t47.log",
+    "measure/runs/reading_content_tags_20261127/jr-green-p4t48.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "dashboard/scripts/hide-library-articles.ts:434-436 validates mapped rows before BEGIN without a lock, allowing a race on article level."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The clean-export test passed 16 tests, but the mocked client does not exercise a read or concurrent state change."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only e81f0eda 8590f8f4 shows only the script, hide plan, track plan, and Green log."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The pinned script diff, line references, exact git path checks, and heavy-run output support each re-review conclusion."}
+  ]
+}
