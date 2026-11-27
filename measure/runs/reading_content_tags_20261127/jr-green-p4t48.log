@@ -28,3 +28,32 @@ known_failures: none. Note for review: applyHide takes the mapped rows as an arg
 handoff: Review B can re-check F1 (sha256 pin and database pin before any write, both in the --apply path), F3 (applyHide rollback on a count mismatch, proved by the mocked client tests), and F2 (hide-plan.md sections). The script holds no DELETE, TRUNCATE, or ALTER TABLE; the test checks that. --apply, --dry-run, --export, and --readback were never run; no database, secret, or network was used. 0 Thai characters in every changed file. measure-guard blocked repo-path writes (it read the archived cloud_migration plan as active), so patches were built under /home/daniebo/.cache/p48-green/ and applied with git apply. Facts changed: none.
 dispositions: F1=FIX; F2=FIX; F3=FIX
 END_MEASURE_AGENT_RESULT
+
+Round 2 (Review B r2 F4). Route: claude-agent/sonnet#high (same route as round 1). The first r2 attempt at 8590f8f4 stopped: the committed Red tests did not fit a locked read. Mid Red retry a7e062de (test) and 83a4211b (plan and log) fixed that.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: reading_content_tags_20261127
+phase: Phase 4: Legacy library prune list
+task: 4.8 round 2 (Review B r2 F4: the apply path read the rows before BEGIN without a lock)
+phase_base_sha: fdadc66d
+role_base_sha: 83a4211b9e18c18bc88b3c2e735c8df0cf907b84
+commits:
+  - 03713d3fb0cf556807bef6fd1dcbc7a80a54197e fix(reading-tags): lock the rows inside the hide transaction
+  - 94445d3a measure(plan): Task 4.8 r2 locked read commit sha
+  - this log (a third commit; its sha is the final HEAD)
+tests_run:
+  - GREEN_TEST_COMMAND `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/hide-library-articles.test.ts` (one heavy-run wrapper): 1 file, 18 passed, 0 failed, exit 0. Output /home/daniebo/.cache/p48-green/green2.txt
+  - `npx eslint scripts/hide-library-articles.ts __tests__/hide-library-articles.test.ts`: exit 0. Output eslint2.txt
+  - `npx tsc --noEmit`: exit 0. Output tsc2.txt
+files_changed:
+  - dashboard/scripts/hide-library-articles.ts: applyHide(client, ids, levels?) now runs BEGIN, the locked read mapForUpdate (FOR UPDATE OF a), planHide on the locked rows, the UPDATE with is_draft = false, the row-count check, COMMIT on a match, ROLLBACK on any failure. The --apply path no longer reads rows before BEGIN and no longer prints the plan before the write. The two asserts still run before any write.
+  - measure/tracks/reading_content_tags_20261127/plan.md: the r2 line under Task 4.8
+  - measure/runs/reading_content_tags_20261127/jr-green-p4t48.log: this block
+  - The test file is unchanged. No new files.
+plan_updates: one "r2" line under Task 4.8 with commit 03713d3f. No task state changed.
+known_failures: none. The production apply was not run; no database, secret, or network was used. 0 Thai characters in the changed script.
+handoff: Review B can re-check F4: with the locked rows, a missing, unexpected, or changed-level row makes applyHide roll back before the UPDATE (tests "locked read finds 131 rows" and "changed level"). The row-count check and the is_draft = false clause stay. Facts changed: none.
+dispositions: F4=FIX
+END_MEASURE_AGENT_RESULT
