@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "reading_content_tags_20261127",
+  "phase": "Phase 1: Key adoption",
+  "baseline_sha": "634379f3e10d5bcfd608cb99f99c75760f7590cb",
+  "phase_base_sha": "634379f3e10d5bcfd608cb99f99c75760f7590cb",
+  "role_base_sha": "b2c499e355507e3b2edd50eb53dcbd5278058afb",
+  "audited_head_sha": "b2c499e355507e3b2edd50eb53dcbd5278058afb",
+  "status": "pass",
+  "summary": "F1, F2, and F3 of the first acceptance are resolved. The implementation is unchanged since e9745e2a. On a clean export of b2c499e3, PROJECT_TESTS passes (6 files, 44 tests, 0 skipped), and PROJECT_LINT and PROJECT_CHECKS exit 0. The new export-unchanged test proves that the adult key changes nothing for existing books, and it is deterministic. A fresh export equals the committed tags.json apart from generatedAt. Two Nits remain.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F4 [Nit] phase-acceptance: The integrity test now compares the published key file with the snapshot for every field except titleTh, and it compares the schemaVersion. The test fails when Mastery changes another row field or the schemaVersion, and it skips when the published file is absent. Rationale: this is the intended drift alarm, but a new Mastery release turns PROJECT_TESTS red until Workbooks takes a new snapshot. The plan owner should know this coupling.",
+    "F5 [Nit] phase-acceptance: test-strategy.md Phase 1 still says that a regeneration into a temp path is byte-identical to content/primary/tags.json. The new test compares the export with and without the adult key, not the committed file. Rationale: the substance of FR-1.4 holds, because the key change adds nothing for existing books. A test against the committed file would also fail on later package edits that do not refresh tags.json. The spec owner may align the wording of test-strategy.md. A change to existing output that does not depend on the adult key passes the new test. The Task 1.5 method (this run: a fresh export differs in 4 diff lines, all generatedAt) covers that case."
+  ],
+  "evidence": [
+    "Scope decision: Review B (security) and Review C (UX/API) do not apply: P1 has no auth, network, user input, or UI. UX_REQUIRED=never. The id-class table in reading-key-id-class.test.ts (17 tests) covers adversarial testing. Review A passed on e9745e2a and its result still applies.",
+    "No implementation change: git diff --name-only e9745e2a b2c499e3 over dashboard, docs, content/primary, and graph.db, minus dashboard/__tests__ and dashboard/lib/storytime, prints nothing. The dashboard/lib/storytime and storytime test changes in the range belong to other tracks. The commits of this track in the range are 80a1c29b (two test files and plan.md), 80f63d06 (four run artifacts), and b2c499e3 (a run log and plan.md). plan.md is documentation and is not named in the test-files-and-runs allowance of the contract. The orchestrator recorded the light gate, and no implementation content changed.",
+    "HEAD freshness: git rev-parse HEAD is b2c499e3. git log b2c499e3..HEAD over the P1 implementation, test, docs, tags, and plan paths returned 0 commits.",
+    "Tasks: plan.md at b2c499e3 has Tasks 1.1 to 1.6 all [x], each with a commit that exists (0c941eee, 889d7597, 094928e5, 9502cca8, 9502cca8 and 3724b2c4, 9502cca8 and cfa7b7b3 and 80a1c29b). 0 open, in-progress, or deferred tasks remain in Phase 1.",
+    "Gate PROJECT_TESTS (the 6 files of the Phase 1 block) on a clean export of b2c499e3, verbose with a JSON report: 6 files, 44 passed, 0 failed, 0 pending, exit 0. Counts by file: tag-export 8, adoption 5, integrity 8, id-class 17, export-unchanged 2, files 4. Gate PROJECT_LINT exit 0. Gate PROJECT_CHECKS (tsc --noEmit) exit 0.",
+    "F1 resolved (disposition FIX): dashboard/__tests__/reading-key-export-unchanged.test.ts loads 16 pinned tracked packages through the production folder loader (every named book and one package of every bank). It builds the export with and without the adult key, with a fixed generatedAt and fixed graph releases. It asserts equal output, 0 problems, and 0 AR or AL ids anywhere in the export. It runs no network call and writes no file.",
+    "F1 determinism: 5 of 5 runs of the new test passed (3 normal, 2 with --sequence.shuffle). The inputs are tracked files, the vocabulary graph read as the export script reads it, and fixed constants. A missing graph fails the test and does not skip it. Other tests use the same sibling repository (text-profile-graph.test.ts and the storytime tests).",
+    "F1 power: an in-memory probe (tsx, no file written) ran the same comparison over ALL 800 existing packages in 25 folders: 0 problems before and after, identical output, 0 AR or AL ids in the header. The same probe with one package set to AR22.1 gave 21 problems without the key and 0 with it, different output, and 1 AR id in the header, so the test assertions would fail. Green log jr-green-p1-r4.log reports that an AR-id mutant fails the test (exit 1) and that the restore compares equal. This role could not repeat the file mutants: the shell denied the edit of a scratch copy.",
+    "F1 against the committed file: export-tags.ts on the clean export gave 800 packages, 250 injected, 300 objectives, exit 0. The diff against content/primary/tags.json is 4 lines, all the generatedAt change. content/primary/tags.json has no diff since e9745e2a.",
+    "F2 resolved (disposition FIX): the Phase 1 PROJECT_TESTS block in plan.md lists the 6 files that this run used. The Phase 2 block alone lists reading-bank-rule.test.ts. The count 44 equals the run.",
+    "F3 resolved (disposition FIX): the integrity test 'holds every published row field except titleTh and keeps the snapshot Thai-free' ran and passed in this export (the published file is reachable through the mastery-advantage link). It compares the schemaVersion and the 258 rows without titleTh, and it asserts titleTh null in every snapshot row. The snapshot files have no diff since e9745e2a. The plan [b] line for the Thai titles now says that the snapshot stays Thai-free (deferred:mastery).",
+    "Red test unchanged: git diff 889d7597 b2c499e3 over dashboard/__tests__/reading-key-adoption.test.ts prints 0 lines. The blob id is 424f72e2ab662d91a9057e22588cb35ce73d5559 at both commits. git log shows one commit for the file.",
+    "Thai (U+0E00 to U+0E7F): 49 files of the P1 paths at b2c499e3 (implementation, tests, snapshots, tags.json, track documents, run files). 48 files hold 0 characters. dashboard/lib/lesson-package/checks.ts holds 2: the range ends of the Thai detection regex at line 67. P1 did not change that file, and the line is the same at 634379f3. The vitest JSON report of the 6-file run holds 0 Thai characters, and the verbose output holds none.",
+    "Plan claims (A5): GREEN_TEST_COMMAND 32 tests (5 + 8 + 17 + 2) and PROJECT_TESTS 44 match the run. PROJECT_LINT and PROJECT_CHECKS exit 0. The claim 'next build exited 0' belongs to cfa7b7b3 (round 3); the implementation is unchanged since, and this run did not repeat next build. The wide run of 37 lesson-package test files was not repeated: round 4 changed two test files, and the e9745e2a run stands (the 8 failures there came from the export, and the same 5 files passed in the working tree).",
+    "A3, A4, A6, A7 do not apply: the commits of this track in the range touch no contract tests, filters, or measure/tracks.md (git diff --name-only 80a1c29b~1 b2c499e3 over measure/tracks.md prints nothing)."
+  ],
+  "commands": [
+    "git archive b2c499e3 dashboard docs content/primary/tags.json measure/tracks/reading_content_tags_20261127 ':(glob)content/primary/**/*.json' | tar -x -C /home/daniebo/.cache/p1-accept2/ws; ln -s node_modules and mastery-advantage (exit 0; 874 package JSON files)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/lesson-package-tag-export.test.ts __tests__/reading-key-adoption.test.ts __tests__/reading-key-integrity.test.ts __tests__/reading-key-id-class.test.ts __tests__/reading-key-export-unchanged.test.ts __tests__/lesson-package-files.test.ts --reporter=verbose --reporter=json --outputFile.json=/home/daniebo/.cache/p1-accept2/project-tests.json' (exit 0; 6 files; 44 passed; Thai count of the JSON report 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx eslint lib/lesson-package scripts/export-tags.ts --no-error-on-unmatched-pattern' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsc --noEmit' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard; 3 runs and 2 shuffled runs of __tests__/reading-key-export-unchanged.test.ts; npx tsx scripts/export-tags.ts --out /home/daniebo/.cache/p1-accept2/tags-fresh.json; diff against content/primary/tags.json' (5 of 5 passed; export exit 0; diff 4 lines, generatedAt)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsx -e <in-memory probe: buildTagExport with and without adultKeyObjectives over all 800 packages, then with one package set to AR22.1>' (exit 0; identical for 800; differs for the AR case)",
+    "git diff --name-only e9745e2a b2c499e3 -- dashboard graph.db docs content/primary (minus __tests__ and lib/storytime: empty); git diff 889d7597 b2c499e3 -- dashboard/__tests__/reading-key-adoption.test.ts (0 lines); git log b2c499e3..HEAD -- <P1 paths> (0 commits); python3 -I Thai count over 49 files via git show b2c499e3",
+    "A shell command that edited a scratch copy to run file mutants was denied by the role permission and was not retried."
+  ],
+  "changed_files": [
+    "dashboard/__tests__/reading-key-export-unchanged.test.ts",
+    "dashboard/__tests__/reading-key-integrity.test.ts",
+    "measure/tracks/reading_content_tags_20261127/plan.md",
+    "measure/runs/reading_content_tags_20261127/ (round 4 Green log; first acceptance and Review A artifacts)",
+    "Phase total since phase_base_sha 634379f3: content/primary/tags.json, dashboard/__tests__/reading-key-*.test.ts (4), dashboard/lib/lesson-package/{files,reading-key,schema,tag-export}.ts and the snapshot, dashboard/scripts/export-tags.ts, docs/content-plans/data/reading-objectives-l1-6.snapshot.json, graph.db, plan.md, metadata.json"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "dashboard/lib/lesson-package/reading-key.ts is unchanged since e9745e2a; 16 id classes pass, 800 existing packages export identically with the adult key, and lowercase or padded ids stay errors at the tags check."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "reading-key-export-unchanged.test.ts fails when one package uses AR22.1 (in-memory probe: 0 versus 21 problems, header differs) and passed 5 of 5 runs; it was written after the code, so it is not failing-first."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "Round 4 changed two test files and the plan only (80a1c29b); the phase keeps the documented tags.json refresh 3724b2c4 and the second snapshot copy as its small extras."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim has a command result: 44 passed from the JSON report, 4-line tags diff, 0-line Red test diff, 49-file Thai count; the file mutants are cited from jr-green-p1-r4.log and marked as not repeated."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6-luna#high",
+      "agreed": true,
+      "score": 3,
+      "evidence": "Its pass on e9745e2a holds for the unchanged implementation (44 tests re-run), but it did not check the FR-1.4 regeneration test that F1 of the first acceptance found missing and Green then added in 80a1c29b."
+    }
+  ]
+}
