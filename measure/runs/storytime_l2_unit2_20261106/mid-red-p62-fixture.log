@@ -1,0 +1,44 @@
+MEASURE_AGENT_RESULT
+status: pass
+role: Mid Red, Phase 6 fixture retry (test-only; track_id: storytime_l2_unit2_20261106)
+track: storytime_l2_unit2_20261106
+phase: Phase 6: Hand-offs (2026-12-01 to 2026-12-09)
+task: 6.2 (open test item of the closed task: 13 bank-growth failures)
+red_kind: gap_closing
+phase_base_sha: 634379f3e10d5bcfd608cb99f99c75760f7590cb (note: the brief wrote ...759cb without the 0; the resolving commit is ...7590cb, ancestor of HEAD)
+role_base_sha: 532f3f5a8fae17172aa9e384481535253eae9548 (HEAD when this role started)
+baseline_sha: 634379f3e10d5bcfd608cb99f99c75760f7590cb
+gaps: the two committed Red fixtures read the whole shipped manifest and expected 137 rows, so the 152 to 238 bank growth failed 10 tests in storytime-package-practice-clips.test.ts and 3 in storytime-package-readalong-clips.test.ts; no test pinned the order of the old-bank prefix
+breakage_proof: with the first two manifest rows swapped in place, the new pinned-order test fails (expected 06df4d9e... received ad0334e0...); the manifest was restored and cmp confirms it is byte-identical
+implementation_commits: (this log commit holds them; see final head)
+plan_evidence_commit: (this log commit holds it; see final head)
+final_head: (this log commit; a commit cannot hold its own sha)
+
+tasks_flipped_to_x: none. Task 6.2 stays [x]; this retry clears its open test item only. No marker changed.
+tasks_flipped_to_b: none. No fabrication: the fixture reuses the shipped manifest rows, and the pin reuses their ids.
+
+work_done:
+  fixture fix: oldBankWords (practice-clips) and wordMakerTree (readalong-clips) take the first 152 rows of content/storytime/words/manifest.json, then filter out the 15 NEW_WORDS, so the fixture holds 137 rows again; every expectation is unchanged, and the 137/152 counts are explained in comments as 152 minus 15
+  prefix proof: sha256 over the joined ids of the first 152 rows at HEAD equals the manifest at be562788 by id order (06df4d9e2141855b3dbdf864d9119a2906b34a166a81d7bc3b6a20d0ce76c5df); first id wa-alligator, row 152 wa-up, new last row wa-for
+  new pin: one new test in the practice-clips file asserts the joined-ids sha256 of the first 152 manifest rows equals the pinned hash, so a reorder of the old rows fails
+
+targeted_red_command: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/storytime-package-practice-clips.test.ts __tests__/storytime-package-readalong-clips.test.ts --maxWorkers=1
+red_command_result: exit 0 in ONE heavy-run (HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'); 2 files passed, 143 tests passed; output /home/daniebo/.cache/p62-red/red-test-command.txt
+mutant_run: same heavy-run wrapper, single test -t "pins the order" on the swapped manifest: 1 failed, 89 skipped, exit 1, pinned hash mismatch as expected; manifest restored, cmp byte-identical, git status content/storytime clean
+lint: cd dashboard && npx eslint __tests__/storytime-package-practice-clips.test.ts __tests__/storytime-package-readalong-clips.test.ts; exit 0
+
+tests_run: RED_TEST_COMMAND exit 0 (2 files, 143 tests); mutant single-test exit 1 as expected; eslint exit 0
+files_changed:
+  dashboard/__tests__/storytime-package-practice-clips.test.ts (fixture slice, prefix comments, new pin test)
+  dashboard/__tests__/storytime-package-readalong-clips.test.ts (fixture slice, prefix comment)
+  measure/tracks/storytime_l2_unit2_20261106/plan.md (one Task 6.2 evidence sub-bullet)
+  measure/runs/storytime_l2_unit2_20261106/mid-red-p62-fixture.log (this log)
+plan_updates: one atomic evidence sub-bullet under Task 6.2 (no marker change; Task 6.2 stays [x])
+known_failures: none in the targeted command (exit 0). Out of scope and not rerun: PROJECT_TESTS F9 worktree-disk failures and the other Phase 6 gates (covered by the Green log t62c-*).
+anti_patterns: no new A1-A9. No digit-only count (vitest toHaveLength with labels only). No vacuous pass (the pin asserts a fixed hash). No over-broad filter. No archived-track path.
+
+dispositions: none, no routed findings
+facts_changed: none. The shipped word bank still has 238 rows; only the test fixtures changed. Task 6.2 evidence now records the cleared 13 failures.
+
+handoff: Green/acceptance may treat the Task 6.2 open test item as cleared: RED_TEST_COMMAND exits 0 at the final head, eslint exits 0, and the manifest is untouched (git status content/storytime clean). The full PROJECT_TESTS rerun belongs to the acceptance role, not to this test-only retry.
+END_MEASURE_AGENT_RESULT

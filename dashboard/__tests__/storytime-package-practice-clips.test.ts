@@ -1130,18 +1130,19 @@ function manifestItems(file: string): Record<string, unknown>[] {
 }
 
 /**
- * The words of the shipped bank that are not one of the 15 new words, in the order of the shipped bank.
- * The shipped bank has 137 rows before the Clips task and 152 rows after it. Both give 137 words here.
- * @returns The words.
+ * The words of the old bank: the first 152 rows of the shipped manifest, without the 15 new words.
+ * The shipped bank grew from 152 to 238 rows with the unit 2 word clips; the old bank is a prefix:
+ * the first 152 rows of the manifest equal the manifest at be562788 by id order. 152 minus 15 is 137.
+ * @returns The words, in the order of the shipped bank.
  */
 function oldBankWords(): string[] {
-    const rows = manifestItems(path.join(STORYTIME_ROOT, 'words/manifest.json')) as unknown as WordBankRow[];
+    const rows = (manifestItems(path.join(STORYTIME_ROOT, 'words/manifest.json')) as unknown as WordBankRow[]).slice(0, 152);
     return rows.map((row) => row.word).filter((word) => !NEW_WORDS.includes(word));
 }
 
 /**
  * The tree of the practice maker: all start files of level 2, and a fixture bank of 137 rows in the
- * Python form (the shipped words without the 15 new words). The old rows have no audio file, because
+ * Python form (the first 152 shipped rows without the 15 new words: 152 minus 15 is 137). The old rows have no audio file, because
  * the maker never reads them.
  * @returns The tree.
  */
@@ -1682,6 +1683,19 @@ describe('D3 practiceWordKeys, planPracticeClips, and the counts of the Facts se
 // ---------------------------------------------------------------------------------------------
 
 describe('D4 the word maker with --practice (L6)', () => {
+    it('pins the order of the old-bank prefix: the sha256 of the joined ids of the first 152 manifest rows', () => {
+        // The old bank is a prefix of the shipped bank: the unit 2 rows sit after row 152. A reorder
+        // of the old rows must fail here. Pinned at the 152-row manifest of be562788 (hash over ids
+        // joined with '\n', first id wa-alligator, last id wa-up).
+        const rows = manifestItems(path.join(STORYTIME_ROOT, 'words/manifest.json')) as unknown as WordBankRow[];
+        expect(rows.length, 'the shipped bank holds the 152 old rows and the unit 2 rows').toBeGreaterThanOrEqual(152);
+        const ids = rows.slice(0, 152).map((row) => row.id);
+        expect(ids, 'the prefix holds 152 ids').toHaveLength(152);
+        expect(sha256(ids.join('\n')), 'the old-bank id order is pinned').toBe(
+            '06df4d9e2141855b3dbdf864d9119a2906b34a166a81d7bc3b6a20d0ce76c5df',
+        );
+    });
+
     it('lists the new words of each week in a dry run, prints "chars: <n>" for one take, and writes nothing', async () => {
         const tree = makerTree();
         const voice = fakeVoice();

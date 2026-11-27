@@ -965,14 +965,14 @@ async function runSentenceMaker(tree: WordTree, voice: FakeVoice, extra: Partial
 
 /**
  * The tree of the word maker: the start files of level 2 and a fixture bank of 137 rows in the
- * Python form (the shipped words without the 15 new words of Phase 12).
+ * Python form (the first 152 shipped rows without the 15 new words of Phase 12: 152 minus 15 is 137).
  * @returns The tree.
  */
 function wordMakerTree(): WordTree {
     const tree = baseTree('storytime-readalong-bank-');
     fs.mkdirSync(tree.bankFolder, { recursive: true });
-    const rows = JSON.parse(fs.readFileSync(path.join(STORYTIME_ROOT, 'words/manifest.json'), 'utf8')) as { items: { word: string }[] };
-    const words = rows.items.map((row) => row.word).filter((word) => !['arm', 'cap', 'dress', 'fan', 'from', 'ham', 'hen', 'hop', 'hot', 'jam', 'mop', 'put', 'sad', 'sit', 'up'].includes(word));
+    const rows = (JSON.parse(fs.readFileSync(path.join(STORYTIME_ROOT, 'words/manifest.json'), 'utf8')) as { items: { word: string }[] }).items.slice(0, 152);
+    const words = rows.map((row) => row.word).filter((word) => !['arm', 'cap', 'dress', 'fan', 'from', 'ham', 'hen', 'hop', 'hot', 'jam', 'mop', 'put', 'sad', 'sit', 'up'].includes(word));
     expect(words, 'the fixture bank holds 137 rows').toHaveLength(137);
     const items = words.map((word, index) => ({
         n: index + 1,
