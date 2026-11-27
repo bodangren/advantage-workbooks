@@ -21,7 +21,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import * as strokes from '../lib/storytime/print/letter-strokes';
-import { LETTER_BOX, LETTER_CELL_MM, LETTER_GUIDE, LETTER_STROKES } from '../lib/storytime/print/letter-strokes';
+import { LETTER_BOX, LETTER_CELL_MM, LETTER_GUIDE, LETTER_STROKES, type LetterStrokeData } from '../lib/storytime/print/letter-strokes';
 import { samplePath } from './fixtures/storytime-glyph-outline';
 
 /** The 7 letters of unit 2 (weeks 9 to 15). */
@@ -44,7 +44,7 @@ const EXPECTED_UNIT2_SCALE = 0.85;
 
 /** The unit 2 exports of the Green proposal (absent at HEAD). */
 const UNIT2_FONT_SCALE = (strokes as unknown as { UNIT2_FONT_SCALE?: unknown }).UNIT2_FONT_SCALE as number | undefined;
-const letterPrintData = (strokes as unknown as { letterPrintData?: (letter: string, unit: number) => { fontScale?: number } }).letterPrintData;
+const letterPrintData = (strokes as unknown as { letterPrintData?: (letter: string, unit: number) => LetterStrokeData }).letterPrintData;
 
 /** Rounds to one decimal, as the maker table does. */
 const round1 = (value: number): number => Math.round(value * 10) / 10;

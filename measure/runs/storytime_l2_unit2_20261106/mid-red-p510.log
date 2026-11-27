@@ -40,3 +40,25 @@ plan_updates: Task 5.10 stays [~]; one round-2 evidence line records the 0.85 re
 known_failures: the 7 new Red cases fail by design at HEAD (missing UNIT2_FONT_SCALE/letterPrintData; geometry proves 0.85 fits d/h/f and 0.9 fails h/f from the table). Not mine: other roles hold dirty content, word-bank, clip, video, and primary_v2_look files; no PROJECT_TESTS was run in this retry.
 handoff: Green P5.10 implements option (a) with the adopted names (UNIT2_FONT_SCALE 0.85, letterPrintData), unit 1 at full size; rerun the new file plus the Task 5.9 gates and part3a. Unrelated dirty files were left untouched. No push, no question tool, no opencode/openchamber call from a shell.
 END_MEASURE_AGENT_RESULT
+
+## Round 3: test-only typing fix (Green ddb12000 already green 7 of 7)
+
+- Role base SHA: bccc418b6970f88da95982a417d74abb4de9cd28 (HEAD at start of round 3).
+- Change (typing only, no assertion change, no weakening): the test imports `type LetterStrokeData` from `letter-strokes.ts` and types the `letterPrintData` handle as `(letter: string, unit: number) => LetterStrokeData` instead of the local `{ fontScale?: number }` cast. `printed.strokes` and the three dots now type-check against the real return type.
+- Gates in ONE heavy-run each (never nested; outputs under /home/daniebo/.cache/p5-red10-r3/): vitest file exit 0, 7 of 7 (`vitest.txt`); eslint on the test file exit 0 (`eslint.txt`); the TypeScript check exit 0 with no error in any file (`tsc.txt`; the 5 errors at lines 167-172 are gone; no error outside the test file, so no other commit to name).
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build, Task 5.10 round 3 (test-only typing fix)
+baseline_sha: 2217e11ec0ace52b45103df6ed5319b493fae783
+role_base_sha: bccc418b6970f88da95982a417d74abb4de9cd28
+final_head: see the commit that holds this log (test typing fix, plan evidence, log round 3; no production change)
+commits: one test-only typing-fix commit (rewritten cast, plan.md Task 5.10 round-3 evidence, this log)
+tests_run: vitest file in ONE heavy-run exit 0, 7 of 7; eslint exit 0; the TypeScript check exit 0 with no error in any file
+files_changed: dashboard/__tests__/storytime-unit2-letter-scale.test.ts (typing only); measure/tracks/storytime_l2_unit2_20261106/plan.md (Task 5.10 round-3 evidence); measure/runs/storytime_l2_unit2_20261106/mid-red-p510.log (round-3 block)
+plan_updates: Task 5.10 evidence only; no task state changed
+known_failures: none in the three gates; the TypeScript check has no error outside the test file
+handoff: Green P5.10 typing is fixed; rerun the standard gates. Unrelated dirty files left untouched. No push, no question tool, no opencode/openchamber call from a shell.
+END_MEASURE_AGENT_RESULT
