@@ -187,6 +187,29 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
 
 Phase acceptance PASS 2026-11-28 at c49b74eb (claude-agent/sonnet#xhigh, measure/runs/book_covers_20261007/phase-acceptance-p4-c49b74eb.json). Orchestrator decision F1: Review A and adversarial testing are waived for this file-only phase (no auth, network or input; the acceptance did the correctness work: Red at both Red commits reproduced, 12 of 12 mutants caught, a rebuild of all 11 covers byte-identical); the PM Thai rule limits every role here to the Claude family. F2: the spend total is 0.50 USD (0.35 under Daniel's 0.40 USD Go, 0.15 under the PM GO of 2026-11-28 for the fix); sent to the PM for Daniel's confirmation. F3: 8 Storytime pin tests hash HTML with an absolute path (cover-quest.ts) and fail in a clone at another path; pre-existing at 174e3e2f; tech-debt.md is at its cap, so recorded here. F4: R15 misses a Storytime commit with another track id (nit). F6: look notes for Daniel and the printer proof (crystal end down on Adventure 7.1 and 9.3; CMYK shift).
 
+- [x] Task: Red. The back-cover QR is the LINE link of Q-WB-20 in the kit and every back cover (final acceptance F1). (commit 25c8b5a2)
+      Q-WB-20 record (confirmed): `~/Desktop/advantage-pr/99-archive/open-questions-resolved.md`, section Q-WB-20 (RESOLVED 2026-10-25),
+      and `~/Desktop/advantage-pr/measure/pm-log.md` rows of 2026-10-25 (A-05: "Cover swap executes now on Daniel's standing order",
+      "Cover swap confirmed (printer hashes match the LINE-QR covers)", the facts-changed row). Daniel replaced the dead
+      `https://scanned.page/SuNe6d` (it came from the Canva design) with the LINE Official account `https://line.me/ti/p/Pf7_EF98Pv`.
+      The swap went only into the two printer PDFs (`~/Desktop/print-ready/Primary-Advantage-Origins-3.2-Cover_PDFX-1a.pdf` and `...-Quest-4-...`;
+      copies in `~/Desktop/print-ready/cover-line-qr-2026-10-25/`). The kit layer, the 16 back PNGs, and the 11 new covers keep the old link.
+      Reference geometry (the live Origins 3.2 PDF, page 2 at 300 dpi; the records give no QR size, so it was measured): the white plate
+      of the kit stays, 350 x 355 px at 300 dpi; the code inside is version 3 (29 modules), module 9.02 px = 0.76 mm, margin about 5 modules;
+      the old code has module 10.08 px = 0.85 mm and a margin of about 2.7 modules, so the LINE code is a smaller code on the same plate.
+      Test `dashboard/__tests__/covers-qr-link.test.ts` (jsqr and sharp from `dashboard/node_modules`): it decodes the QR window of
+      `assets/cover-kit/back-overlay.png` and of each of the 16 `assets/PA-<Book>-Back Cover.png` (17 targets, none skipped) and expects
+      exactly `https://line.me/ti/p/Pf7_EF98Pv`; the module is at least 0.60 mm at print size (the page is 210 mm wide; the floor sits under
+      the printed 0.76 mm because the jsQR estimate varies about 5%); the quiet zone is 4 modules on every side with luminance 200 or more
+      (the QR standard asks 4; the printed LINE code has a minimum of 241).
+      RED_TEST_COMMAND: `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/covers-qr-link.test.ts` (one heavy-run; outputs in
+      `/home/daniebo/.cache/covers-qr-red/`). Evidence: exit 1; 34 failed, 18 passed (52). The 17 "decodes to the LINE Official account link"
+      tests fail with `expected 'https://scanned.page/SuNe6d' to be 'https://line.me/ti/p/Pf7_EF98Pv'` (0 "no QR code decoded", so the
+      reason is the old link); the 17 quiet-zone tests fail (luminance 88.9 to 109.2 of 200: the old code has a margin under 4 modules). The 17
+      module tests and the file check pass at HEAD by design: they guard Green against a code that is too small. eslint exit 0; `tsc --noEmit` exit 0.
+      Log: `measure/runs/book_covers_20261007/mid-red-p4-qr.log`
+- [ ] Task: Green. LINE QR in the cover kit; rebuild the 16 back covers and the 11 new print PDFs; the rebuilt Origins 3.2 and Quest 4 print PDFs equal the live printer files.
+
 ## Later: Reading Advantage (Secondary) covers (not in this track)
 
 Daniel's Canva export, 2026-10-07: `~/Downloads/Reading Advantage (210 x 285 mm).zip` (38 SVGs,

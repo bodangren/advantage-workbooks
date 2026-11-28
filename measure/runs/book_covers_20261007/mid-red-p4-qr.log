@@ -1,0 +1,45 @@
+Mid Red, track book_covers_20261007, Phase 4, final acceptance F1 (the back-cover QR link).
+Route: claude-agent/sonnet#high. Route deviation (recorded by the orchestrator): the cover code and data carry Thai, so the PM Thai rule takes precedence over the ra-quota route trial. Green will be claude-agent/haiku. No Thai was printed.
+phase_base_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a (resolves). role_base_sha: 194a9eb43908a8b56db995f2a890331c03b734f7 (HEAD at the start of the role; resolves).
+Dirty tree at the start: other owners' files (measure/runs/primary_v2_look_*, video/storytime-song/scripts/render.mjs, final-acceptance files, scratch). None staged.
+
+Q-WB-20 source (confirmed):
+- ~/Desktop/advantage-pr/99-archive/open-questions-resolved.md, section Q-WB-20, RESOLVED 2026-10-25: the QR now opens https://line.me/ti/p/Pf7_EF98Pv (the LINE Official account), replacing https://scanned.page/SuNe6d.
+- ~/Desktop/advantage-pr/measure/pm-log.md rows of 2026-10-25 (A-05): "Cover swap executes now on Daniel's standing order"; "Cover swap confirmed (printer hashes match the LINE-QR covers)"; the facts-changed row.
+- The same URL is in content/storytime/covers/books.json (lineAddress) and dashboard/lib/storytime/print/covers.ts (STORYTIME_LINE_ADDRESS).
+- How the swap was made: the records say only "printer files carry the LINE-QR covers". No script or QR image is in the repo. Measured from the live PDF (Origins 3.2, page 2, 300 dpi, jsqr): version 3 (29 modules), module 9.02 px = 0.76 mm, quiet zone about 5 modules, min luminance of the 4-module ring 241.
+  The kit layer (old code): version 3, module 10.08 px = 0.85 mm, margin about 2.7 modules (the white plate is 350 x 355 px at 300 dpi, the same plate in both). So the LINE code is a smaller code on the same white plate.
+
+Test: dashboard/__tests__/covers-qr-link.test.ts
+- Decodes the QR window (x 0.60-0.90, y 0.80-0.97 of the page) of assets/cover-kit/back-overlay.png and of each of the 16 assets/PA-<Book>-Back Cover.png (17 targets, none skipped); expects exactly https://line.me/ti/p/Pf7_EF98Pv.
+- Module at print size >= 0.60 mm (page 210 mm wide; printed LINE code 0.76 mm; jsQR estimate varies about 5%).
+- Quiet zone 4 modules on every side, luminance >= 200 (printed LINE code: 241).
+- Anti-pattern check (A1-A7): no shell test, no digit-only count, no vacuous pass (a missing code fails with "no QR code decoded"), no rg filter, no archived-track path.
+
+Commands (one heavy-run, outputs in /home/daniebo/.cache/covers-qr-red/):
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/covers-qr-link.test.ts; npx tsc --noEmit; npx eslint __tests__/covers-qr-link.test.ts'
+Results:
+  vitest exit 1: Test Files 1 failed (1); Tests 34 failed | 18 passed (52).
+    17 "decodes to the LINE Official account link" fail: expected 'https://scanned.page/SuNe6d' to be 'https://line.me/ti/p/Pf7_EF98Pv'; 0 "no QR code decoded".
+    17 quiet-zone tests fail: luminance 88.9 to 109.2, floor 200 (the old code has a margin under 4 modules).
+    17 module tests pass and 1 file check passes at HEAD, by design (guards for Green: a code that is too small).
+  tsc --noEmit exit 0 (no output). eslint exit 0.
+
+Commits:
+  25c8b5a2 test(covers): Red, the back-cover QR is the LINE link of Q-WB-20 in the kit and 16 backs
+  plan and log commit follows (the sha is in the reply of the role).
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: book_covers_20261007
+phase: Phase 4 (later; separate approval): levels 5–9 [phase_base_sha: 174e3e2f] [checkpoint: c49b74eb]
+baseline_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: 194a9eb43908a8b56db995f2a890331c03b734f7
+commits: 25c8b5a2 (test); the plan and log commit follows 25c8b5a2
+tests_run: CI=true npx vitest run __tests__/covers-qr-link.test.ts exit 1 (34 failed, 18 passed, 52 total); tsc --noEmit exit 0; eslint exit 0
+files_changed: dashboard/__tests__/covers-qr-link.test.ts; measure/tracks/book_covers_20261007/plan.md; measure/runs/book_covers_20261007/mid-red-p4-qr.log
+plan_updates: Phase 4 Red task [x] with commit 25c8b5a2 and Evidence; Green task [ ] added before the Later section (the Waits section follows)
+known_failures: 34 expected Red failures: 17 QR links decode to https://scanned.page/SuNe6d (kit back-overlay.png and 16 back PNGs); 17 quiet zones are under 4 modules (luminance 88.9 to 109.2 of 200). Not failing at HEAD by design: 17 module-size tests and 1 file check.
+handoff: Green (claude-agent/haiku): put the LINE QR into assets/cover-kit/back-overlay.png on the same white plate (350 x 355 px at 300 dpi), module about 0.76 mm (version 3, 29 modules, 9 px at 300 dpi) with a margin of 4 modules or more; take a qrcode-generator render of https://line.me/ti/p/Pf7_EF98Pv or the QR of the live Origins 3.2 print PDF; name the source in assets/cover-kit/README.md; make the swap survive extract-kit.ts (spec R1). Rebuild the 16 back PNGs and the 11 new print PDFs; the rebuilt Origins 3.2 and Quest 4 print PDFs must equal the live printer files on both pages (pixel compare); make-pdfx.ts --check must pass. Facts changed: none.
+END_MEASURE_AGENT_RESULT
