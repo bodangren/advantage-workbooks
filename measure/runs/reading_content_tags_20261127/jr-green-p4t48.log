@@ -57,3 +57,33 @@ known_failures: none. The production apply was not run; no database, secret, or 
 handoff: Review B can re-check F4: with the locked rows, a missing, unexpected, or changed-level row makes applyHide roll back before the UPDATE (tests "locked read finds 131 rows" and "changed level"). The row-count check and the is_draft = false clause stay. Facts changed: none.
 dispositions: F4=FIX
 END_MEASURE_AGENT_RESULT
+
+Round 3 (Task 4.10, final acceptance F2: the hide script must find its track files after closeout). Route: claude-agent/sonnet#high (same deviation: ra-quota printed hungerg-free). Red route opencode-go/hy4-flash-free#high (1f0fdbd3 test, cce12d36 plan and log). This block is appended to this log (no new log file).
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: reading_content_tags_20261127
+phase: Phase 4: Legacy library prune list
+task: 4.10
+phase_base_sha: fdadc66d
+role_base_sha: cce12d364344a5e824556e6a720776c16101f87f
+commits:
+  - b246786c5691175aab58a42572760a0ae1ff1854 fix(reading-tags): find the track files after closeout
+  - 1c03e6a8 measure(plan): Task 4.10 Green evidence and commit sha
+  - this log block (a third commit; its sha is the final HEAD)
+tests_run:
+  - GREEN_TEST_COMMAND `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/hide-library-articles.test.ts` (one heavy-run wrapper): 22 passed, 0 failed, exit 0. Output /home/daniebo/.cache/p48-green/green3.txt
+  - `CI=true npx vitest run __tests__/propose-library-prune.test.ts`: 36 passed, exit 0. Output prune3.txt
+  - `npx eslint scripts/hide-library-articles.ts`: exit 0. Output eslint3.txt
+  - `npx tsc --noEmit`: exit 0. Output tsc3.txt
+files_changed:
+  - dashboard/scripts/hide-library-articles.ts: new export resolveTrackDir(repoRoot) (tracks first, archive second, else a "track folder not found" error); the default ids and inventory paths use it inside main, only when a default is needed; the usage text names both folders.
+  - measure/tracks/reading_content_tags_20261127/plan.md: Task 4.10 [~] then [x] with commit b246786c and evidence
+  - measure/runs/reading_content_tags_20261127/jr-green-p4t48.log: this block
+  - No test file edited. No new files.
+plan_updates: Task 4.10 [x] with (commit b246786c) on the first line.
+known_failures: none. Grep of dashboard (ts, tsx, mjs, js) for reading_content_tags_20261127: code uses the path only in hide-library-articles.ts; no test reads a hard-coded measure/tracks path (the other hits are comments or the TRACK_ID constant); propose-library-prune.ts and its test hold no track path. The untracked final-acceptance-cd0aa383.* files were not staged.
+handoff: Review can check that the four Task 4.9 tests pass (archive-only, tracks-only, both, neither) and that --help and module import do not throw when no track folder exists. No apply, dry run, read-back, database, or secret was used. 0 Thai characters in the changed script. Facts changed: none.
+dispositions: none
+END_MEASURE_AGENT_RESULT
