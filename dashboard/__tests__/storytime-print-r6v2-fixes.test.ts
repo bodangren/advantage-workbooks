@@ -76,6 +76,16 @@ const TEN_SOURCE_SHA = 'b9647ab86cf41e1839877290f668e9f984c830307944fa8440433111
 const TEN_REPLACEMENT = 'l2/media/w02/family/ten.jpg';
 const TEN_REPLACEMENT_SHA = '45548b692934a9ff1d9a39da120c214d77c8eeffc08bd582ff90a1bdc7285431';
 
+/**
+ * Changed 2026-11-28 (Task 5.5a, audit finding M-4 ten): the two unit 2 ten check rows use the same
+ * numeral-10 picture through the D1 table. Their Forge line art (v1) is the same file for both rows.
+ */
+const U2_TEN_ROWS = [
+    { id: 'l2-w10-check-row-ten', source: 'l2-w10-check-row-ten-line-v1.png' },
+    { id: 'l2-w11-check-row-ten', source: 'l2-w11-check-row-ten-line-v1.png' },
+];
+const U2_TEN_SOURCE_SHA = 'cc5e7916d1c703989289c474c0ccb2af3a9a2b7b2d329a795e87c54e3ca633ce';
+
 const MAP_ROW = 'l2-w06-story-page-pat-can-see-a-map';
 
 interface D7Pin {
@@ -262,11 +272,12 @@ function selectedLineArt(row: PictureRowView): string {
 // ---------------------------------------------------------------------------------------------
 
 describe('X1: the line-art fix table and the resolver (P9-A3)', () => {
-    it('X1a: the table holds exactly the five entries, with the source and replacement SHA-256 pins', async () => {
+    it('X1a: the table holds exactly the seven entries, with the source and replacement SHA-256 pins', async () => {
         expect(fs.existsSync(fixTableFile), 'Missing file: content/storytime/l2/print/pictures-line-fix.json').toBe(true);
         const mod = await fixModule();
         const table = mod.readStorytimeLineArtFixTable();
-        expect(Object.keys(table).sort()).toEqual([TEN_ROW, ...D7_ROWS.map((pin) => pin.id)].sort());
+        expect(Object.keys(table).sort()).toEqual([TEN_ROW, ...U2_TEN_ROWS.map((pin) => pin.id), ...D7_ROWS.map((pin) => pin.id)].sort());
+        expect(Object.keys(table), 'seven entries: 5 of unit 1 and the 2 unit 2 ten rows').toHaveLength(7);
 
         const ten = table[TEN_ROW];
         expect(ten, `the table entry ${TEN_ROW}`).toBeDefined();
@@ -279,6 +290,19 @@ describe('X1: the line-art fix table and the resolver (P9-A3)', () => {
         expect(ten.fill, 'the ten entry has no fill').toBeUndefined();
         expect(sha256(path.join(pictureFolder, TEN_SOURCE)), 'the SHA-256 of the shipped ten line art').toBe(TEN_SOURCE_SHA);
         expect(sha256(path.join(STORYTIME_ROOT, TEN_REPLACEMENT)), 'the SHA-256 of the shipped ten picture').toBe(TEN_REPLACEMENT_SHA);
+
+        for (const pin of U2_TEN_ROWS) {
+            const entry = table[pin.id];
+            expect(entry, `the table entry ${pin.id}`).toBeDefined();
+            if (!entry) continue;
+            expect(entry.reason, `the reason of ${pin.id}`).toBe('D1');
+            expect(entry.sourceFile, `the source file of ${pin.id}`).toBe(pin.source);
+            expect(entry.sourceSha256, `the source SHA-256 of ${pin.id}`).toBe(U2_TEN_SOURCE_SHA);
+            expect(entry.replacement, `the replacement of ${pin.id}`).toBe(TEN_REPLACEMENT);
+            expect(entry.replacementSha256, `the replacement SHA-256 of ${pin.id}`).toBe(TEN_REPLACEMENT_SHA);
+            expect(entry.fill, `${pin.id} has no fill`).toBeUndefined();
+            expect(sha256(path.join(pictureFolder, pin.source)), `the SHA-256 of the shipped line art of ${pin.id}`).toBe(U2_TEN_SOURCE_SHA);
+        }
 
         for (const pin of D7_ROWS) {
             const entry = table[pin.id];
