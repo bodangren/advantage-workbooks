@@ -142,6 +142,25 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       `quest-cover*`, `storytime-print-covers*`); `tsc --noEmit` exit 0. Log:
       `measure/runs/book_covers_20261007/jr-green-p4-build.log`
 - [b] Task: Re-render the wide pictures of Adventure 7.1, 7.2, 8.1, 8.3, 9.3 (the title banner hides a hero face; look judge 2026-11-28) (deferred:spend: Daniel's money gate, about 0.15 USD, stop 0.25 USD; request ~/Desktop/handoff/levels-5-9-cover-art-rerender-2026-11-28/; the PM opens the Google Task).
+- [x] Task: Red. Title fit: the front title never touches the banner ornaments (look judge N1). (commit 56d851b5)
+      Evidence: `dashboard/__tests__/covers-title-fit.test.ts` (18 tests: 16 gap tests, one for each catalogue book, plus
+      the catalogue count and the Quest 4 pin). Red run 2026-11-28 (role_base_sha 073a72ab, phase_base_sha 174e3e2f):
+      exit 1, 5 failed, 13 passed. The 5 are Adventure 7.2, 8.2, 8.3, 9.2, 9.3: "title touches the banner ornament
+      (the gap must be 4 CSS px or more): right star gap -3.3 / -4.0 / -2.3 / -4.0 / -2.3 CSS px". The 11 other
+      books pass (Adventure 7.1, 8.1, 9.1 at 4.8 to 5.4 CSS px on the right; the 8 books of levels 1 to 6 at 55 CSS px
+      or more). The test renders the real front page in Chrome with the real fonts and shoots it with and without
+      the title (the diff is the title ink), then measures the ink against the free banner fill of
+      `assets/cover-kit/front-frame.png` row by row (the star tips are the narrowest part, about 101.6 to
+      484.8 pt). Threshold 4 CSS px (1 mm): it sits between the 3 accepted books (4.8 to 5.4) and the 5
+      books that touch (-4.0 to -2.3). Not a pure function: the width of the ink needs the real font, and no
+      font parser is in the repo. The contract holds no layout choice: a smaller title or a smaller maxWidth passes.
+      Quest 4 pin (passes at HEAD by design): title 62 pt, x 296.5, baseline 738.77, no shrink. eslint exit 0;
+      `tsc --noEmit` exit 0. Command: `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/covers-title-fit.test.ts`
+      (one heavy-run; outputs in `/home/daniebo/.cache/covers-red-title/`). Log:
+      `measure/runs/book_covers_20261007/mid-red-p4-titlefit.log`
+- [ ] Task: Green. Title fit rule in the front template.
+      Green must keep the 3 accepted books and Quest 4 passing, and must make the 5 books pass with a gap of
+      4 CSS px or more. After Green, rebuild the 5 covers (front PNG, print PDF) with the new rule.
 - [ ] Task: Rebuild the 5 covers from the new pictures, look judge again, update the handoff folder.
 - [ ] Task: Covers for each book (commit 44e48f12)
       Built 11 (44e48f12); 6 pass the look judge, 5 wait for the re-render.
