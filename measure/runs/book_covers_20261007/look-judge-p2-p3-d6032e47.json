@@ -1,0 +1,177 @@
+{
+  "role": "ux-browser look judge",
+  "track": "book_covers_20261007",
+  "audited_head_sha": "d6032e47a3ab700edfa40e26ecd9cb041af30957",
+  "start_head_sha": "3f4a892f5cc8f6e19f382b1e4e22e262d234b880",
+  "head_note": "HEAD moved once during the run. Commit d6032e47 changed only measure/tracks/book_covers_20261007/plan.md. The five back PNG blobs equal the HEAD blobs.",
+  "route": "claude-agent/sonnet#xhigh",
+  "run_id": "6105",
+  "mode": "report-only look judge; no commit; plan.md not edited",
+  "criteria_source": "measure/workflow.md lines 94-121 (manual verification), spec.md R4-R6, plan.md Phases 2 and 3",
+  "phase_results": [
+    {
+      "phase": "Phase 2 (back covers)",
+      "verdict": "pass",
+      "items": [
+        {
+          "file": "assets/PA-Origins-1-Back Cover.png",
+          "sha256": "4866ac0dd97caeb2861bc5e104f0f46d80b4525fd840b82c97d31e33e19fe697",
+          "verdict": "pass",
+          "notes": "1474x2000 RGB. Both text boxes sit inside the panel. Thai marks correct, no tofu, no orphan. Contact lines read 099-005-8038 and TikTok. Logo, steps, A1 badge, QR, sign all whole. Art fills the page. Book paragraph breaks 'ประกอบด้วย' / '14 เรื่องสั้น' at spaces."
+        },
+        {
+          "file": "assets/PA-Origins-2-Back Cover.png",
+          "sha256": "e1fdd2e1e463e67fa38be11e9fa79beb47dfb712a66c085b65b62b3dd3874a2b",
+          "verdict": "pass",
+          "notes": "Same checks pass. Book paragraph line 1 is short and ends '14' with 'เรื่องสั้น' on line 2 (cosmetic, nonblocking N3). The wrapped bullet is indented and aligned. Next book reads Origins 3.1."
+        },
+        {
+          "file": "assets/PA-Origins-3.1-Back Cover.png",
+          "sha256": "f3d8467786a0fb80aa7e7e7994707d983a8a440a45c74ef078fd0500e9ba4558",
+          "verdict": "pass",
+          "notes": "Same checks pass. Book paragraph line 1 is short (cosmetic N3). Next book reads Origins 3.2. Art is a coarse faceted texture (N5)."
+        },
+        {
+          "file": "assets/PA-Origins-3.2-Back Cover.png",
+          "sha256": "241e85562cc5476280c9600a57cb4d13c309c8f6fba9c972176ef4c0108cf425",
+          "verdict": "pass",
+          "notes": "Same checks pass. Line 1 of the book paragraph ends 'มี 14' and line 2 starts 'บทเรียน' (N3). Next book reads Quest 4. Printed to PDF (Phase 3). Badge ring top is 1.7 mm from the trim (N2)."
+        },
+        {
+          "file": "assets/PA-Quest-4-Back Cover.png",
+          "sha256": "47a97ef86efa4900a0a7f5e7c68a8037a800cba7f65ab76a9ced1c3c6d29387e",
+          "verdict": "pass",
+          "notes": "Same checks pass. Quest series text is 3 lines, so the book block starts higher; the last bullet and the sign stay at the same position as the other backs. Next book reads Quest 5."
+        },
+        {
+          "file": "assets/PA-Origins-2-Front Cover.png (context)",
+          "sha256": "8c9bede36d12f15b677a8362479b43331b44660dcdf55361dbe60ca738faa04d",
+          "verdict": "context only",
+          "notes": "Scene continues from the back (left) to the front (right). Not a Phase 2 criterion."
+        },
+        {
+          "file": "assets/PA-Origins-3.1-Front Cover.png (context)",
+          "sha256": "3114445e06558e0c216494a81c1fc8f88b8175058e141b7938c7eaf9c853d8e9",
+          "verdict": "context only",
+          "notes": "Scene continues from the back to the front."
+        },
+        {
+          "file": "assets/PA-Origins-3.2-Front Cover.png (context)",
+          "sha256": "c718d7030ade5f371386e576210c54b1df53d2d00c423c9d1b944f9f06fe2cdc",
+          "verdict": "context only",
+          "notes": "Scene continues from the back to the front."
+        },
+        {
+          "file": "assets/PA-Quest-4-Front Cover.png (context)",
+          "sha256": "121659510155b363194c9acaecdaf21211c83cbbc3d92ce8fdbb72ab84b7dbf4",
+          "verdict": "context only",
+          "notes": "Scene continues from the back to the front. The file assets/PA-Origins-1-Front Cover.png does not exist (only the background art); not a Phase 2 criterion."
+        }
+      ],
+      "measured": [
+        "Sign text (contact lines): dark-pixel mask differs from Origins 3.2 by 0 to 395 of about 17600 pixels on the other four backs (art behind the text differs).",
+        "RA logo and QR regions: mean pixel difference to Origins 3.2 is below 0.3 per value on the other four backs.",
+        "Page edges: the outer 3 rows and columns have colors close to the next 3 inside; no white or black border; no seam.",
+        "Text block: top-left of the first line and the sign position are identical on all five backs."
+      ]
+    },
+    {
+      "phase": "Phase 3 (print files)",
+      "verdict": "pass",
+      "items": [
+        {
+          "file": "/home/daniebo/Desktop/print-ready/Primary-Advantage-Origins-3.2-Cover_PDFX-1a.pdf",
+          "sha256": "95b516699114ee8ddc5f4b66714303ca3b6a0d59b34912777d34e14a75f0f488",
+          "verdict": "pass",
+          "notes": "pdfinfo: PDF/X-1a:2001, 2 pages, 594.96 x 808.08 pt, MediaBox = TrimBox. pdffonts: League Spartan Bold and Noto Sans Thai Regular, CID TrueType, emb yes, no Type 3. pdfimages: one 2480x3366 CMYK JPEG per page at 300 ppi. Identical file in cover-line-qr-2026-10-25/."
+        },
+        {
+          "file": "/home/daniebo/.cache/covers-look/pdf-Origins-3.2-1.png",
+          "sha256": "8f22150ac9475d2a80120e612ac0080a71ab0aab899c2b4dcb85654d40da3b1e",
+          "verdict": "pass",
+          "notes": "Page 1 is the front. Matches assets/PA-Origins-3.2-Front Cover.png: LV bar, PA logo, banner, title, heroes, fox. Nothing lost. Colors a little duller (poppler CMYK render)."
+        },
+        {
+          "file": "/home/daniebo/.cache/covers-look/pdf-Origins-3.2-2.png",
+          "sha256": "3ceb83877a8f89c68bf7f8107411d8d466ea84deef048dd8b4e13b7fd0a119f5",
+          "verdict": "pass",
+          "notes": "Page 2 is the back. Text positions match the PNG within 2 px at 100 dpi (99 percent of dark pixels). Logo, steps, badge, panel, sign, QR present. No clipping at the trim."
+        },
+        {
+          "file": "/home/daniebo/.cache/covers-look/z300-Origins-3.2-body-2.png",
+          "sha256": "f982813d8fcaab73d84544a77c69f79e23f75b886297dcab73f27945f395a6d9",
+          "verdict": "pass",
+          "notes": "300 dpi crop of the book text: Thai and Latin are sharp vector glyphs; tone marks and vowels correct."
+        },
+        {
+          "file": "/home/daniebo/.cache/covers-look/z300-Origins-3.2-sign-2.png",
+          "sha256": "7854d26c3e552173c449a52e9b95a318aa4db87650f6bf6068f68f086cb8b9e7",
+          "verdict": "pass",
+          "notes": "300 dpi crop of the sign: 099-005-8038 and TikTok @reading.advantage, no +66, sharp; QR sharp with a clean white margin."
+        },
+        {
+          "file": "/home/daniebo/Desktop/print-ready/Primary-Advantage-Quest-4-Cover_PDFX-1a.pdf",
+          "sha256": "e8c9d3a9ffae273ef1bc4ee865ddff75793986ea5be44369a98ceab4e4659e4b",
+          "verdict": "pass",
+          "notes": "pdfinfo: PDF/X-1a:2001, 2 pages, 594.96 x 808.08 pt, MediaBox = TrimBox. pdffonts: League Spartan Bold and Noto Sans Thai Regular embedded, no Type 3. pdfimages: one 2480x3366 CMYK JPEG per page at 300 ppi. Identical file in cover-line-qr-2026-10-25/."
+        },
+        {
+          "file": "/home/daniebo/.cache/covers-look/pdf-Quest-4-1.png",
+          "sha256": "26b9405d30733c16a6bd938a7736d4b08f8cfbd1bfda1da9619e169a5a39de99",
+          "verdict": "pass",
+          "notes": "Page 1 is the front. Matches assets/PA-Quest-4-Front Cover.png: LV 4 bar, logo, banner 'Quest 4', heroes, waterfall. Nothing lost."
+        },
+        {
+          "file": "/home/daniebo/.cache/covers-look/pdf-Quest-4-2.png",
+          "sha256": "a3c18dd1f0c8310b9365f95bf1d3ac8d15a563a897398f6256929209c113494a",
+          "verdict": "pass",
+          "notes": "Page 2 is the back. Text positions match the PNG within 2 px at 100 dpi (99 percent). All layers present. No clipping at the trim."
+        },
+        {
+          "file": "/home/daniebo/.cache/covers-look/z300-Quest-4-body-2.png",
+          "sha256": "8af6224672db68c8a11ccacc02b27b706631d6f8d9e4c5084f40c6e9e590b119",
+          "verdict": "pass",
+          "notes": "300 dpi crop of the book text: sharp; Thai marks correct; wrapped bullet aligned."
+        },
+        {
+          "file": "/home/daniebo/.cache/covers-look/z300-Quest-4-sign-2.png",
+          "sha256": "4fa0b396bf01825c1664199b666ebc662357c97e247a0075a3bf84eacbd315cd",
+          "verdict": "pass",
+          "notes": "300 dpi crop of the sign: contact lines correct and sharp; QR sharp."
+        }
+      ],
+      "cmyk_shift_judgement": "acceptable",
+      "cmyk_shift_measured": [
+        "RA logo blue box: PNG (0,173,239), PDF render (79,177,231), dE76 about 8: lighter and less vivid.",
+        "Badge pink: PNG (255,112,173), PDF render (239,69,170), dE76 about 19: deeper and more magenta, not lighter.",
+        "Badge navy ring dE76 5.6; A1 step purple 6.4; C2 step magenta 7.4; logo navy disc 4.8.",
+        "Mean absolute difference per channel (827x1123 render against the PNG) 15 to 25. Poppler converts CMYK without the printer profile, so this overstates the shift."
+      ]
+    }
+  ],
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 CMYK shift (Phase 3, both PDFs, back page, badge and logo): the badge pink turns deeper magenta (dE76 about 19), not lighter as plan.md:57 says; the logo cyan turns lighter (dE76 about 8). Hue family stays; acceptable. Suggest Daniel checks the printer proof.",
+    "N2 Badge ring top is 1.7 mm from the top trim (page 1474x2000 px, ring top at row 12); the RA logo box is 3.4 mm from the top. No bleed (spec.md:32). Printer cut tolerance can make the badge look tight. Ask the printer.",
+    "N3 Line breaks (Origins 2, Origins 3.2, Quest 4 book paragraph): the number 14 ends a line and its noun starts the next ('14' / 'เรื่องสั้น' or 'บทเรียน'). Origins 2 and 3.1 have a short first line. Cosmetic. No orphan of 1 to 2 characters in any back.",
+    "N4 The panel picture has a thin vertical crease at about x=690 px and a small blue slit at the top edge, on all five backs. The crease crosses the letter 'ท' in the last bullet line. Hairline; part of the Canva panel.",
+    "N5 Art texture: the Origins 2, 3.1, and 3.2 art (back and front) is a coarse faceted texture; Origins 1 and Quest 4 art is smooth. This is the approved art (Daniel, 2026-10-07; higher resolution art is out of scope in spec.md:78).",
+    "N6 Both PDFs name the bold font 'LeagueSpartanThin-Bold' (name table of the static Fontsource file). The glyphs are bold. A printer preflight shows the word 'Thin'. No effect on the print.",
+    "N7 Not verified: the QR code target (no QR decoder installed). Only presence, size, and a clean white margin were checked. assets/PA-Origins-1-Front Cover.png does not exist (only the background art); it is not a Phase 2 or 3 criterion."
+  ],
+  "automated_facts": {
+    "pdfinfo": "both PDFs: 2 pages, 594.96 x 808.08 pt, PDF/X-1a:2001, MediaBox=CropBox=TrimBox=BleedBox=ArtBox, producer GPL Ghostscript 10.06.0",
+    "pdffonts": "both PDFs: LeagueSpartanThin-Bold and NotoSansThai-Regular, CID TrueType, emb yes, sub yes, uni yes, no Type 3",
+    "pdfimages": "both PDFs: page 1 and page 2 each one 2480x3366 cmyk 8 bpc jpeg, 300 ppi",
+    "render_command": "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<pdfinfo, pdffonts, pdfimages, pdftoppm -r 100 for both PDFs, pdftoppm -r 300 crops of page 2>' (one heavy-run, exit 0)"
+  },
+  "evidence_dir": "/home/daniebo/.cache/covers-look/ (renders pdf-*.png, z300-*.png) and /home/daniebo/.cache/covers-look/crops/ (crops, mark-zoom.png, pairs.png, png-vs-pdf.png, panel-top.png, panel-bottom.png)",
+  "retry_recommendation": "none",
+  "status": "pass",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Five backs and two PDFs meet every criterion; edge items listed in N1 to N7 (assets/PA-Origins-3.2-Back Cover.png, pdfinfo of the print PDFs)."},
+    {"axis": "test_meaning", "score": 3, "evidence": "This role ran no repo tests; plan.md:40-41 names R4 pixel-difference tests that this look check did not rerun, and no test covers the CMYK color shift."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 3f4a892f HEAD for assets, content/covers, scripts, and dashboard/lib/covers lists nothing; the five back PNG blobs equal HEAD."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "plan.md:64-67 facts hold under pdfinfo, pdffonts, and pdfimages; the 'pink a little lighter' claim differs from the poppler measure (N1)."}
+  ]
+}
