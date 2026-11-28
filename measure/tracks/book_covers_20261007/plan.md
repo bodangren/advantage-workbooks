@@ -1,6 +1,6 @@
 # Plan: Book covers from data
 
-*Status: reopened 2026-11-28 (PM order): parts without a Forge render first*
+*Status: shelved, not done (PM 2026-11-28); reopen after Forge delivers the 11 pictures*
 
 Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 285 mm) (210 x 285 mm).zip`
 (1 = level 4 front "QUEST 4.1", 2–9 = Origins 1, 2, 3.1, 3.2 front and back, 10–11 = level 4
