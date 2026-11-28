@@ -5,10 +5,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 - [ ] **Track: Storytime Advantage Level 2 Unit 2 (weeks 9 to 16): the week texts, the picture list for Forge, the Thai parts for Daniel's check, the unit scope change of the makers, the print build with the unit 1 makers, and the hand-offs; unit 1 first; print-ready 2026-12-08 (internal). Series plan: `measure/storytime-series-plan.md`.** *(Created: 2026-11-06)*
   *Link: [./tracks/storytime_l2_unit2_20261106/](./tracks/storytime_l2_unit2_20261106/)*
 
-- [~] **Track: Origins 3.1 Teacher's Manual for the new Primary app: app text, a new app section, Thai fixes, and an A4 office-print PDF; draft 2026-10-23, final 2026-10-26.** *(Created: 2026-10-20)*
-  *Link: [./tracks/teacher_manual_app_20261020/](./tracks/teacher_manual_app_20261020/)*
-  *Reopened 2026-11-28 (PM order): close the open checks on the 2026-10-21 final PDFs*
-
 - [x] **Track: Print data of the five printed Primary books (70 files with bucket pictures) and a golden lesson for the monorepo print kit.** *(Completed: 2026-10-12)*
   *Link: [./archive/print_export_20261012/](./archive/print_export_20261012/)*
 
@@ -207,6 +203,11 @@ This file tracks all major tracks for the project. Each track has its own detail
   *S6 waits for the Quest 5 articles and cover*
 
 ## Archived Tracks
+
+- [x] **Track: Origins 3.1 Teacher's Manual for the new Primary app: app text, a new app section, Thai fixes, and an A4 office-print PDF; draft 2026-10-23, final 2026-10-26.** *(Completed: 2026-11-28)*
+  *Link: [./archive/teacher_manual_app_20261020/](./archive/teacher_manual_app_20261020/)*
+  *Update the printed Origins 3.1 Teacher's Manual (the per-book generated manual) to the new Primary app: app text, a new app section with screenshots, Thai fixes, and an A4 office-print PDF by 2026-10-26.*
+  *Note: Legacy track, accepted without phase acceptances (final acceptance PASS at 7cf413db, waiver F1), 2026-11-28; final PDFs sha256 9810aa41... and 816e5a05...; four checks closed on a vision look judge*
 
 - [x] **Track: Reading content tags: adult Reading ids AR and AL from the D3 key in the package schema, tag export, and checks; a Reading question-bank rule; the tag-only pass plan for printed Reading Advantage Origins 2 (pass target narrowed to Primary Advantage Origins 2); and the legacy library prune proposal for Daniel.** *(Completed: 2026-11-28)*
   *Link: [./archive/reading_content_tags_20261127/](./archive/reading_content_tags_20261127/)*

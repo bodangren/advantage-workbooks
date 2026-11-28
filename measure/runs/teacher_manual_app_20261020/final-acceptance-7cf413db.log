@@ -1,0 +1,106 @@
+Final acceptance of track teacher_manual_app_20261020 (Origins 3.1 Teacher's Manual for the new Primary app)
+Audited head: 7cf413dbf1d6636bc7fa77a51588a32211e3999f (current HEAD; closeout candidate C1)
+Track base: 4b8961a9f0fcaadb01b17e50fe16ce56ba2784df (parent of c565357c)
+Role: final-acceptance. Route: claude-agent/sonnet#xhigh. Date: 2026-11-28.
+No Thai text is printed in this log or in the JSON artifact. I cannot commit; the orchestrator commits.
+
+VERDICT: PASS (accept for closeout, with the recorded waiver F1)
+
+1. Is the legacy track acceptable without per-phase acceptance artifacts?
+   Yes. The role contract asks for one passing phase-acceptance result for each phase. None exists.
+   The track ran in October 2026, before the role chain. The orchestrator brief sets the default to accept.
+   I replaced the missing results with evidence that binds to HEAD 7cf413db (see the table below).
+   The closeout checker requires only a passing final-acceptance JSON, not phase results.
+   Gaps that the missing phase acceptances leave:
+     G1. No independent code review (A/B/C) of the lib/teacher-manual changes at the time of each phase.
+         Compensation today: callers checked (route and script keep the old call form), tsc exit 0,
+         6 test files (112 tests) pass, including the other importers of the track modules.
+     G2. No failing-first record from a separate Red role.
+         Compensation today: 3 mutation runs. Each of the CJK guard, the 'Reading Advantage' guard, and the A4
+         margin guard fails exactly its named test (1 failed, 39 passed). The commit message of 470b9c78 also
+         claims a mutation check for the CJK guard and the one-colon guard.
+     G3. No per-phase immutable-HEAD binding, and no cross-family check.
+         The look judge and this role are both Claude Sonnet. My mechanical checks (hashes, test runs,
+         rebuild equality) do not depend on a model opinion, which limits this gap.
+   None of the three gaps changes the delivered PDF text or images. None blocks closeout.
+
+2. Spec acceptance criteria and functional requirements -> evidence
+   FR1 App text (no 'Reading Advantage app', no unconfirmed feature, agrees with facts.md)
+       470b9c7, 55f081e (PR fact check, 13 findings), 49438f5 (Thai proofread). Tests: 'never names the app',
+       'promises no chatbot, no AI feature, and no progress tracker', 'names a confirmed app action in the In the App
+       box of every period'. Both delivered PDFs: 0 'Reading Advantage', 0 'chatbot'. Mutation proof for the first.
+   FR2 New section 'The Primary Advantage app' with the 14-to-13 step map
+       d45b82c, lib/teacher-manual/app-section.ts. Tests in teacher-manual-app-section.test.ts: step map, parts in
+       order in both languages, front matter order, the PR fact check facts.
+   FR3 Screenshots (test accounts only; Daniel accepts the look)
+       18 tracked JPEGs in dashboard/assets/teacher-manual/app. 14 in the live PDF and 15 in the after-deploy PDF, all
+       byte-equal to the tracked assets. I viewed 3 sensitive screens: class code ABC123, 'Student Demo (A1)', no
+       real name or password. Daniel: 'complete this independent of me' (2026-10-21), kit kept as it is on 2026-10-23.
+   FR4 No Chinese characters in th.ts
+       470b9c7. Test 'has no CJK ideograph in the Thai manual or in the Thai strings' (mutation-proven). Both PDFs: 0 CJK.
+   FR5 Office print (A4, margins of 15 mm or more, no colour dependence, no emoji, no Google Fonts, Paged.js local)
+       scripts/print/make-teacher-manual-pdf.ts. Tests: A4 page rule, margins, emoji, gradient/rgba/shadow, static
+       fonts, SVG icons (all pass). PDFs: A4 on 182 of 182 pages, 11 embedded fonts, 0 Type 3, 0 emoji, text at least
+       17.9 mm from each edge. Nit F3: the page-number footer sits 12 to 13.5 mm from the bottom edge.
+   FR6 Lesson 12
+       Default of 2026-10-21 (Daniel delegated), commit 2e9a2385 and 7fe2dfd9; test 'prints a book lesson note as a box'.
+   AC1 Thai draft PDF to PR and Daniel by 2026-10-23: plan line 35, sent 2026-10-20. Met.
+   AC2 Final A4 PDF in print-ready by 2026-10-26: plan line 64, written 2026-10-21 05:57:59 ICT. Met.
+       sha256 9810aa41dd2c9011f35f364382cef3b548d8605eacc4168c481b76710e6437c2 (live) and
+       816e5a05f5ab3d729a7173283dd9bb45a876f405e06b110f98a05af203ef3c07 (after-deploy) both equal the files on disk.
+   AC3 Tests: CJK, no 'Reading Advantage app', section in both languages, emoji/gradient/rgba/shadow, A4 rule.
+       All exist and pass at the audited head (63 tests in the 3 manual files).
+   Out of Scope: respected (no Teacher guide/, no other book, no English print, no PDF/X, no app code).
+   v2 look files (templates/primary_template.html, lib/document-wrapper/**, lib/look.ts): not changed by the track.
+
+3. Gates run at the audited head in a clean clone (/home/daniebo/.cache/tm-final/clone), each in one heavy-run
+   No PROJECT_LINT, PROJECT_CHECKS, or PROJECT_TESTS is configured for this track (no measure/gates.json, no env).
+   I used the gate set that the brief names.
+   - vitest, 3 manual test files + origins-thai-support: 63 passed, 2 failed (origins-thai-support, pre-existing, F2).
+   - vitest, 3 manual files + chibi-quest-step-names + storytime-manual + storytime-print-teacher-book: 112 passed.
+   - tsc --noEmit: exit 0 (21 teacher-manual files in the program).
+   - Lint: no eslint run for this track; no lint gate is configured, and tsc covers the manual code.
+   - measure/doctor.sh: the repo has no such file; the configured gates above apply (PM 2026-11-25).
+
+4. Reproduction of the delivered PDFs
+   Rebuild of the live PDF: 182 pages, 0 pages differ in text from the delivered file.
+   Rebuild with --signin new --reset new: 182 pages, 0 pages differ from the after-deploy file.
+   Embedded JPEGs: byte-equal to the tracked assets in both delivered files and in the live rebuild
+   (I did not extract the JPEGs of the after-deploy rebuild; its text equals the delivered file).
+   Only difference: the arrow glyph falls back to ArialMT now (Chrome 157) and to LiberationSans then (Chrome 153).
+   No network was used (the image cache folder was never created).
+
+5. C4 production guide re-import (plan lines 54 to 57)
+   Recorded with Daniel's go (07:00 'Approved'; 11:06 'go ahead with the re-import'), a backup, and a rollback.
+   Checked: the Cloud Build log shows dd463dab SUCCESS at 04:06:02Z; the backup object
+   gs://backupsqldatabase/primary_v2_before_c4_20261021.sql.gz exists (35,705,045 bytes, 04:04:33Z).
+   If Daniel's notes had changed th.ts, a second re-import would follow. None came (see 6).
+
+6. The closing of the 'Daniel's Thai notes' task (plan line 50 and 51): correct, nothing is left for Daniel.
+   - Daniel said 'complete this independent of me' on 2026-10-21 (plan line 55).
+   - The archived advantage-pr track boonyathat_start_kit_20261020 records: Daniel kept the start kit as it is on
+     2026-10-23 (his check date); source 'Daniel, 2026-10-26, PM tracks page, row A1'. The kit holds these PDFs.
+   - No commit touched lib/teacher-manual after af446e60 (2026-10-21). No later Daniel note is recorded.
+   - The plan already says that new notes reopen as a new task with the Thai gate. This close adds no new Thai text.
+   Plan line 51 is a record of the default, and the added advantage-pr record makes it stronger. No Daniel gate opens.
+
+7. Plan truth and anti-patterns
+   21 task lines, all [x], each with a sha on the line; 0 open. 19 of 19 Workbooks shas exist.
+   A5: 'tests 62/62' is true at 49438f5 (reproduced); 'all script checks pass' is true (the rebuild passes them).
+   A6: the registry note of the track makes no overstated claim. A9: no tests/*.sh; no path reference to the track.
+   Nit F5: dated test counts in the plan, and 393630e7 is not cited.
+
+Findings (all nonblocking): F1 Major (waiver), F2 to F6 Nit. See the JSON artifact.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: teacher_manual_app_20261020
+phase: track review
+commits: none
+tests_run: clean clone at 7cf413db via heavy-run: vitest 3 manual files + origins-thai-support = 63 passed, 2 failed (origins-thai-support, pre-existing since 2026-09-30, tech-debt-archive line 11); vitest 6 files (3 manual + 3 importers) = 112 passed; tsc --noEmit = exit 0; 3 mutation runs each fail the named test; rebuild of both PDFs = 0 differing pages and byte-equal JPEGs
+files_changed: measure/runs/teacher_manual_app_20261020/final-acceptance-7cf413db.json, final-acceptance-7cf413db.log, final-tools/ (5 scripts); scratch in /home/daniebo/.cache/tm-final/
+plan_updates: none (gate-only role; I cannot commit)
+known_failures: none in the track; outside it, origins-thai-support.test.ts fails 2 tests (legacy article_image_url arrays, recorded in tech-debt-archive.md line 11)
+handoff: PASS. Accept the legacy track for closeout with waiver F1 (no phase-acceptance results; gaps G1 to G3 do not block). The orchestrator commits only measure/runs/teacher_manual_app_20261020/ (the worktree holds unrelated dirty files) and runs measure-closeout. Nothing is left for Daniel. Suggest the closeout note says: legacy track, accepted without phase acceptances, 2026-11-28.
+END_MEASURE_AGENT_RESULT

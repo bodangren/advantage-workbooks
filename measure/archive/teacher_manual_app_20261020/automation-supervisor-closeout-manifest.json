@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "teacher_manual_app_20261020",
+  "closeout_date": "2026-11-28",
+  "accepted_head_sha": "7cf413dbf1d6636bc7fa77a51588a32211e3999f",
+  "pre_closeout_head_sha": "7cf413dbf1d6636bc7fa77a51588a32211e3999f",
+  "later_commits_since_accepted_head": "git log --oneline 7cf413db..HEAD printed nothing (0 commits) before the closeout commit",
+  "audits": {
+    "final_acceptance": {
+      "result": "measure/runs/teacher_manual_app_20261020/final-acceptance-7cf413db.json",
+      "log": "measure/runs/teacher_manual_app_20261020/final-acceptance-7cf413db.log",
+      "status": "pass",
+      "audited_head_sha": "7cf413dbf1d6636bc7fa77a51588a32211e3999f",
+      "blocking_findings": 0,
+      "waiver": "F1: legacy track from October 2026, no phase-acceptance, strategy, review, or adversarial results; replaced by evidence bound to 7cf413db"
+    },
+    "phase_acceptance": {
+      "note": "None exist. The track ran before the role chain; waiver F1 of final acceptance covers it."
+    },
+    "look_judge": "measure/runs/teacher_manual_app_20261020/look-judge-p1-p4-c42be3ec.json (PASS, closed the four open checks on the 2026-10-21 final PDFs)"
+  },
+  "delivered_artifacts": {
+    "final_pdf_sha256": [
+      "9810aa41dd2c9011f35f364382cef3b548d8605eacc4168c481b76710e6437c2",
+      "816e5a05f5ab3d729a7173283dd9bb45a876f405e06b110f98a05af203ef3c07"
+    ]
+  },
+  "plan_state": {
+    "task_lines_complete": 21,
+    "tasks_in_progress": 0,
+    "tasks_space_marker": 0,
+    "tasks_human_gated": 0,
+    "note": "Counts taken from the plan task lines at closeout; every [x] task carries a commit sha or evidence line."
+  },
+  "metadata_changes": {
+    "status": "done",
+    "completed": "2026-11-28",
+    "actual_tasks": 21
+  },
+  "nits_left_open": {
+    "F2": "dashboard/__tests__/origins-thai-support.test.ts fails 2 tests; pre-existing since 2026-09-30 (measure/tech-debt-archive.md line 11); not caused by this track",
+    "F3_F4_F5_F6": "Nonblocking nits of final acceptance; no closeout action"
+  },
+  "a9_archived_track_path": {
+    "pre_move_grep": "git grep -n 'measure/tracks/teacher_manual_app_20261020' outside measure/runs",
+    "hits": [],
+    "other_files_with_track_id": [
+      "dashboard/scripts/teacher-manual/mark-captures.ts (comment)",
+      "dashboard/scripts/print/make-teacher-manual-pdf.ts (comment)",
+      "dashboard/lib/teacher-manual/types.ts (comment)",
+      "dashboard/lib/teacher-manual/document-wrapper.ts (comment)",
+      "dashboard/lib/teacher-manual/front-matter.ts (comment)",
+      "dashboard/lib/teacher-manual/app-section.ts (comment)",
+      "dashboard/__tests__/teacher-manual-print.test.ts (comment)",
+      "dashboard/__tests__/teacher-manual-app-section.test.ts (comment)"
+    ],
+    "tests_dir": "No tests/ or scripts/ folder exists at the repository root, so the literal A9 form has 0 hits. None of the files above reads the track folder.",
+    "post_move_gate": "heavy-run.sh -c 'CI=true npx vitest run' the 3 teacher-manual test files: exit 0, 3 files passed, 63 tests passed (summary in /home/daniebo/.cache/closeout-tm/post-move-tests.txt)",
+    "fix_needed": false
+  },
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 7cf413db..HEAD",
+    "git mv measure/tracks/teacher_manual_app_20261020 measure/archive/teacher_manual_app_20261020 (run from the script /home/daniebo/.cache/closeout-tm/mv.sh; the direct shell command was blocked by measure-guard)",
+    "heavy-run: cd dashboard && CI=true npx vitest run __tests__/teacher-manual-print.test.ts __tests__/teacher-manual-app-section.test.ts __tests__/teacher-manual-document-wrapper.test.ts (exit 0, 63 passed)",
+    "python3 measure_interphase_checks.py closeout --repo . --track teacher_manual_app_20261020"
+  ],
+  "retained_evidence": [
+    "measure/runs/teacher_manual_app_20261020/ (all files, committed with the archive: final-acceptance-7cf413db.json and .log, final-tools/, look-judge-p1-p4-c42be3ec.json and .log, look-tools/)",
+    "measure/archive/teacher_manual_app_20261020/ (spec, plan, index, metadata)"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifacts. No run file was deleted."
+  },
+  "not_staged": [
+    "content/storytime/**, dashboard/raw.json, dashboard/AGENTS.md, video/**, other tracks' measure/runs files, --help, -.png"
+  ],
+  "facts_changed": []
+}

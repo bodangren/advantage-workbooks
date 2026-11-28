@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "teacher_manual_app_20261020",
+  "phase": "track review",
+  "baseline_sha": "4b8961a9f0fcaadb01b17e50fe16ce56ba2784df",
+  "track_base_sha": "4b8961a9f0fcaadb01b17e50fe16ce56ba2784df",
+  "role_base_sha": "7cf413dbf1d6636bc7fa77a51588a32211e3999f",
+  "audited_head_sha": "7cf413dbf1d6636bc7fa77a51588a32211e3999f",
+  "route": "claude-agent/sonnet#xhigh",
+  "date": "2026-11-28",
+  "status": "pass",
+  "summary": "ACCEPT for closeout, with one recorded waiver: the legacy track has no phase-acceptance result (F1). Every spec acceptance criterion maps to a commit, a test, or a delivered PDF. At the audited head in a clean clone, the 3 teacher-manual test files pass (63 tests) and tsc --noEmit exits 0. Both delivered PDFs equal their sha256 values. A rebuild from the clean clone gives the same text on all 182 pages of both files. The embedded JPEGs of both delivered files and of the live rebuild equal the tracked assets byte for byte. The C4 re-import has Daniel's go, a backup that exists in the bucket, and a rollback. All 21 task lines are [x] with a commit sha. The spec Out of Scope list holds. The Thai-notes task closed correctly: Daniel kept the whole start kit as it is on 2026-10-23, and nothing needs Daniel. No Thai text is printed in this artifact.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] final-acceptance: No phase-acceptance result exists for Phases 1 to 4, and no strategy, review A/B/C, adversarial, or spec-review result exists. The track ran in October 2026, before the role chain. Rationale: the orchestrator brief grants a default waiver for this legacy track. This acceptance replaces the missing results with evidence bound to HEAD 7cf413db: clean-clone tests and tsc, byte-level reproduction of both PDFs, an independent re-measure of the PDF facts, three mutation proofs, and the look judge of 2026-11-28. Gaps that stay: no independent code review of the lib/teacher-manual changes, no failing-first record from a separate Red role, and no cross-family check, because the look judge and this role are both Claude Sonnet. None of these changes the delivered PDF text or images, so none blocks closeout.",
+    "F2 [Nit] test-suite: dashboard/__tests__/origins-thai-support.test.ts fails 2 tests at HEAD. In origins-2-a0 and origins-3.1-a0, 13 of 14 lesson files fail WorkbookLessonSchema at article_image_url, which is a list in the files and a string in the schema. Rationale: measure/tech-debt-archive.md line 11 records this failure since 2026-09-30, before the track started. The track changed neither the schema nor those lesson files.",
+    "F3 [Nit] phase-1: The page-number footer sits 12.0 to 13.5 mm from the bottom edge on pages 2 to 182 (look judge F1, confirmed by my own measure). Rationale: the @page margin is 18 mm and the test enforces 15 mm or more. Body text stays at least 17.9 mm from every edge. An office printer leaves 4 to 6 mm unprintable, so nothing clips.",
+    "F4 [Nit] phase-3-4: Look judge nits F2 and F4 to F8 stand as nonblocking: four tight footer gaps, two screenshots without marked boxes, one marker over a label, blank paper at section ends, one negative AI mention, one stray dot. Rationale: I re-checked the facts that bear on the spec. Both PDFs hold 0 CJK ideographs, 0 emoji, 0 'Reading Advantage', 0 'chatbot', 0 markup text, and 0 placeholders. Every page is A4.",
+    "F5 [Nit] plan: The plan keeps dated test counts ('6 tests' at line 33, 'tests 62/62' at line 56). Rationale: both were true at their commits (62 verified at 49438f5), but the file now holds 15 app-section tests and 63 manual tests pass. The plan does not cite 393630e7 (progress-grid retake5 rerun), whose image the delivered PDFs hold. The 167-page baseline PDF and the 177-page first draft are not on disk, so those two numbers cannot be re-checked.",
+    "F6 [Nit] reproducibility: The rebuild used Chrome 157. The delivered files came from Chrome 153. Rationale: text and JPEGs are equal. Only the fallback font of the arrow glyph differs (ArialMT in the rebuild, LiberationSans in the delivered files). Both are embedded, and the difference is cosmetic."
+  ],
+  "evidence": [
+    "Scope: no phase-acceptance result exists (ls measure/runs/teacher_manual_app_20261020/ at start: look-judge-p1-p4-c42be3ec.json, .log, look-tools). measure_interphase_checks.py status: incomplete_phases 0, closeout_candidates 1 (C1). The closeout checker requires only a passing final-acceptance JSON, not phase results.",
+    "track_base_sha: git rev-parse c565357c^ -> 4b8961a9f0fcaadb01b17e50fe16ce56ba2784df (parent of the track creation commit c565357c, 2026-10-20). Track code commits: 470b9c78 d45b82ce 122cdea5 09a14dd6 7fe2dfd9 94f002f5 55f081e6 b0d7dce2 058c02cd 1862e563 2d0da94a d1f059a5 49438f58 5ea0f95a af446e60; each touches only dashboard/lib/teacher-manual, scripts/print/make-teacher-manual-pdf.ts, scripts/teacher-manual/mark-captures.ts, assets/teacher-manual/app, teacher-manual tests, and docs/teacher-manual.md.",
+    "Later-commit path diff 1: git diff --name-only af446e60 HEAD -- dashboard/lib/teacher-manual dashboard/scripts/print/make-teacher-manual-pdf.ts dashboard/scripts/teacher-manual dashboard/assets/teacher-manual docs/teacher-manual.md dashboard/__tests__/teacher-manual-app-section.test.ts dashboard/__tests__/teacher-manual-print.test.ts dashboard/__tests__/teacher-manual-document-wrapper.test.ts -> dashboard/assets/teacher-manual/app/progress-grid.jpg only. It is commit 393630e7 (2026-10-21 22:59:21Z), 82 s after the final PDF was written (22:57:59Z). The JPEG embedded in both delivered PDFs has the sha256 prefix 3247f738a46b of the HEAD asset, so the delivered files already hold that image. git log -1 -- dashboard/lib/teacher-manual -> af446e60 (2026-10-21).",
+    "Later-commit path diff 2: git diff --name-only af446e60 HEAD -- measure/tracks/teacher_manual_app_20261020 measure/runs/teacher_manual_app_20261020 -> measure/tracks/teacher_manual_app_20261020/plan.md, measure/runs/teacher_manual_app_20261020/look-judge-p1-p4-c42be3ec.json, look-judge-p1-p4-c42be3ec.log, and 8 files under look-tools/. All are plan and evidence files.",
+    "Later-commit path diff 3: git diff --name-only af446e60 HEAD -- primary/origins-3.1-a0 -> project.json only (85bdb148, track primary_v2_look, adds look: classic). The manual does not read it: both rebuilds equal the delivered files. Later commits of other tracks also touched lib/filesystem.ts, lib/print, lib/lesson-package/files.ts, and lib/workbook-schema.ts (git log af446e60..HEAD, for example 9502cca8, 2d6056da, f8de333e, 805a2911). The rebuild proves that they do not change the manual output.",
+    "Audited head equals current HEAD: git rev-parse HEAD -> 7cf413dbf1d6636bc7fa77a51588a32211e3999f. Clean clone at that sha in /home/daniebo/.cache/tm-final/clone with dashboard/node_modules linked.",
+    "Tests (one heavy-run): CI=true npx vitest run __tests__/teacher-manual-print.test.ts __tests__/teacher-manual-app-section.test.ts __tests__/teacher-manual-document-wrapper.test.ts __tests__/origins-thai-support.test.ts -> 3 files passed, 63 tests passed; origins-thai-support 2 failed (F2, pre-existing). A second heavy-run of the 3 manual files plus chibi-quest-step-names, storytime-manual, and storytime-print-teacher-book (the other importers of the track modules) -> 6 files passed, 112 tests passed.",
+    "tsc: heavy-run -c 'cd clone/dashboard && npx tsc --noEmit' -> heavy-run log line 'job ended exit 0 after 9 s'. A second heavy-run, tsc --noEmit --listFilesOnly, listed 21 non-node_modules files with teacher-manual in the path, so the check covers the manual code.",
+    "Mutation proof (breakage_proof, scratch clone, restored after each run; git status clean): CJK ideographs added to a Thai string -> 'has no CJK ideograph in the Thai manual or in the Thai strings' fails (1 failed, 39 passed). ' Reading Advantage app' added to en.ts -> 'never names the app Reading Advantage' fails. A4 margin set to 10 mm -> 'gives an A4 page with margins of 15 mm or more in the A4 mode' fails (expected 10 to be >= 15).",
+    "Callers: grep for compileTeacherManual( -> app/api/projects/[projectId]/teacher-manual/route.ts, scripts/print/make-teacher-manual-pdf.ts, and 3 test files. The new paper and app parameters are optional with defaults, so the route is unchanged. The test 'keeps the default mode' proves manual('en') equals manual('en','book').",
+    "PDF identity: sha256sum on ~/Desktop/print-ready/teacher-manual/: Primary-Advantage-Origins-3.1-Teachers-Manual-TH.pdf 9810aa41dd2c9011f35f364382cef3b548d8605eacc4168c481b76710e6437c2; ...-TH-after-deploy.pdf 816e5a05f5ab3d729a7173283dd9bb45a876f405e06b110f98a05af203ef3c07. Both equal the values in the plan. File times: 2026-10-21 05:57:59 and 05:58:15 ICT. Plan line 64 names these two files, 182 A4 pages each, as the final delivery.",
+    "PDF facts (my own facts2.py, not the look judge): both files 182 pages, one page size (594.96 x 841.92 pt, A4), 11 fonts, 0 Type 3, 0 not embedded, 0 CJK (U+4E00-9FFF, U+3400-4DBF), 0 emoji, 0 'Reading Advantage', 0 'chatbot', 0 span or class text, 0 'placeholder', 0 undefined or NaN. Text edge from the page edge: left and right at least 18.0 mm, top at least 17.9 mm, body bottom at least 19.6 mm.",
+    "Rebuild: make-teacher-manual-pdf.ts origins-3.1-a0 --lang th --out /home/daniebo/.cache/tm-final/rebuild-live.pdf (HOME redirected into the cache, one heavy-run) -> 'done ... 14 lessons, 182 pages', the script checks pass. compare.py against the delivered live file: 182 vs 182 pages, 0 pages differ (exact text, whitespace collapsed, and all whitespace removed). The same with --signin new --reset new against the after-deploy file: 182 vs 182, 0 pages differ. The image cache folder was never created, so the build used no network.",
+    "Image identity: pdfimages -j on pages 1 to 20, then imgmatch.py: all 14 JPEGs of the live PDF and all 15 of the after-deploy PDF equal a tracked asset in dashboard/assets/teacher-manual/app byte for byte (0 unmatched), and so do the 14 JPEGs of the live rebuild. I did not extract the JPEGs of the after-deploy rebuild. The two files differ in text on pages 4 to 8, 12, and 13 only, as the plan says.",
+    "Screenshots (spec FR3 privacy): I viewed class-signin-card.jpg, qr-cards.jpg, and class-sheet-confirm.jpg. They show the class code ABC123, the demo student 'Student Demo (A1)', and no real name or password.",
+    "Plan truth: 21 task lines, all [x], 0 [~], 0 [ ], 0 [b], and every [x] line carries a sha on the line. Of 23 hex tokens in plan.md, 19 are Workbooks commits that exist. 7d17431 exists in advantage-pr and b8f4c1371 exists in the monorepo. dd463dab and ec2015e7 are Cloud Build ids. The claim 'tests 62/62' at 49438f5: a second clean clone at 49438f58 gives 3 files, 62 tests passed.",
+    "Anti-pattern A5: the plan has 'tests 62/62' (true at 49438f5, see above) and 'all script checks pass' (line 66; the rebuild passes the same script checks), and no 'PASS=N, FAIL=0' claim. A6: the registry note of the track in measure/tracks.md says only 'Reopened 2026-11-28 (PM order): close the open checks on the 2026-10-21 final PDFs'; no overstatement. A9: the repo has no tests/*.sh. grep -E 'measure/(tracks|archive)/teacher_manual_app' over dashboard/lib, scripts, app, __tests__, and docs finds nothing. The track id appears only in code comments.",
+    "C4 re-import (plan lines 54 to 57): Daniel's go at 07:00 'Approved' and 11:06 'go ahead with the re-import'. The log ~/Desktop/primary-parity-progress/c4-reimport-20261021.log holds build dd463dab-7f99-4c12-8648-573a7ad510cb, SUCCESS, 2026-10-21T04:06:02+00:00 (11:06 ICT). gcloud storage ls -l gs://backupsqldatabase/primary_v2_before_c4_20261021.sql.gz -> 35705045 bytes, created 2026-10-21T04:04:33Z (11:04 ICT). Rollback is recorded: the same build with workbooks-08bb160.tgz. The monorepo has the dry-run diff file ~/Desktop/primary-parity-progress/guide-reimport-dryrun-diff.txt.",
+    "Thai-notes task: plan line 51. Daniel said 'complete this independent of me' on 2026-10-21 (plan line 55). The archived advantage-pr track boonyathat_start_kit_20261020 (metadata.json archive_reason: 'Daniel kept the start kit as it is on 2026-10-23'; source 'Daniel, 2026-10-26, PM tracks page, row A1') shows that Daniel kept the kit, whose parts 3 and 3b are these PDFs, on the 10-23 check date. No Daniel note on the manual is recorded after that. No commit touched lib/teacher-manual after af446e60 (2026-10-21).",
+    "Spec Out of Scope: no track commit touches Teacher guide/, Teacher guide/Primary/, another book's manual, the English print, a PDF/X file, or any app code. Spec NFR: no track commit touches templates/primary_template.html, lib/document-wrapper/**, or lib/look.ts. The i18n keys stay pinned (test 'keeps the bold step label...' and 'gives four non-empty note lists for each of the 13 steps' pass); the plan records the Monorepo message before each i18n commit.",
+    "Look judge (not mine): measure/runs/teacher_manual_app_20261020/look-judge-p1-p4-c42be3ec.json status pass, 0 blocking, 8 nits (F1 to F8), audited head c42be3ec. git diff --name-only c42be3ec HEAD lists only plan.md, the two judge files, and look-tools/*, so the judge result still holds at 7cf413db."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log; git diff --name-only af446e60 HEAD -- <track paths>  (see evidence)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . (closeout candidate C1); closeout --repo . --track teacher_manual_app_20261020 (fails only on the closeout steps that follow this audit, and on this file while it was provisional)",
+    "git clone --no-checkout /home/daniebo/Desktop/Workbooks /home/daniebo/.cache/tm-final/clone; git checkout --detach 7cf413dbf1d6636bc7fa77a51588a32211e3999f; ln -s .../dashboard/node_modules clone/dashboard/node_modules",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd clone/dashboard && CI=true npx vitest run __tests__/teacher-manual-print.test.ts __tests__/teacher-manual-app-section.test.ts __tests__/teacher-manual-document-wrapper.test.ts __tests__/origins-thai-support.test.ts' -> exit 1, 63 passed, 2 failed (origins-thai-support, F2)",
+    "heavy-run -c 'cd clone/dashboard && npx tsc --noEmit' -> exit 0",
+    "heavy-run -c 'cd clone/dashboard && npx tsx .../final-tools/probe-schema.ts' -> 13 of 14 files fail per project, all invalid_union at article_image_url",
+    "heavy-run -c 'cd clone/dashboard && HOME=/home/daniebo/.cache/tm-final/home npx tsx scripts/print/make-teacher-manual-pdf.ts origins-3.1-a0 --lang th --out /home/daniebo/.cache/tm-final/rebuild-live.pdf' -> done, 182 pages; the same with --signin new --reset new --out .../rebuild-after-deploy.pdf -> done, 182 pages",
+    "python3 -I final-tools/compare.py <delivered> <rebuild> (live and after-deploy) -> 0 differing pages each; compare.py live after-deploy -> pages 4, 5, 6, 7, 8, 12, 13",
+    "pdfimages -j -f 1 -l 20 <pdf> <dir>; python3 -I final-tools/imgmatch.py -> 0 unmatched for the delivered live, live rebuild, and delivered after-deploy sets",
+    "python3 -I final-tools/facts2.py <both delivered PDFs> -> the PDF facts in the evidence list",
+    "heavy-run -c (python3 -I final-tools/mutate.py . cjk|ra|margin; vitest teacher-manual-print.test.ts; mutate.py . restore) -> 1 failed, 39 passed each time, with the named test failing",
+    "heavy-run -c 'vitest run' on the 3 manual files plus chibi-quest-step-names, storytime-manual, storytime-print-teacher-book -> 6 files, 112 tests passed",
+    "git clone + checkout --detach 49438f58 in clone2; heavy-run vitest on the 3 manual files -> 62 passed (62)",
+    "sha256sum ~/Desktop/print-ready/teacher-manual/*.pdf; pdfinfo; pdffonts; gcloud storage ls -l gs://backupsqldatabase/primary_v2_before_c4_20261021.sql.gz (read-only)"
+  ],
+  "changed_files": [
+    "measure/runs/teacher_manual_app_20261020/final-acceptance-7cf413db.json",
+    "measure/runs/teacher_manual_app_20261020/final-acceptance-7cf413db.log",
+    "measure/runs/teacher_manual_app_20261020/final-tools/probe-schema.ts",
+    "measure/runs/teacher_manual_app_20261020/final-tools/compare.py",
+    "measure/runs/teacher_manual_app_20261020/final-tools/imgmatch.py",
+    "measure/runs/teacher_manual_app_20261020/final-tools/facts2.py",
+    "measure/runs/teacher_manual_app_20261020/final-tools/mutate.py",
+    "scratch only, outside the repo: /home/daniebo/.cache/tm-final/ (two clones, rebuild-live.pdf, rebuild-after-deploy.pdf, extracted JPEGs, home/)"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "dashboard/__tests__/teacher-manual-print.test.ts and teacher-manual-app-section.test.ts pass (63 tests) and a clean-clone rebuild equals both delivered PDFs; edges left: footer at 12 to 13.5 mm (F3) and Daniel's screen and lesson 12 choices stand on his delegation."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Three mutations (CJK, 'Reading Advantage app', 10 mm margin) each fail exactly the named test (1 failed, 39 passed); a failing-first record by a separate Red role does not exist for this legacy track."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff-tree of the 15 track code commits lists only dashboard/lib/teacher-manual, scripts/print/make-teacher-manual-pdf.ts, scripts/teacher-manual, assets/teacher-manual/app, teacher-manual tests, and docs/teacher-manual.md; no v2 look file and no Out of Scope path."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every claim in the plan resolves to a sha, a file, or a log line (19 of 19 Workbooks shas exist; 62/62 reproduced at 49438f5); gaps: dated test counts in the plan and no mention of 393630e7 (F5)."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "ux-browser-review",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "axis": "review_accuracy",
+      "score": 4,
+      "evidence": "look-judge-p1-p4-c42be3ec.json (a vision look judge; no review-a, review-b, review-c, or adversarial result exists for this track): its pass verdict holds; I re-measured pages, fonts, CJK, forbidden strings, margins, and the footer (facts2.py), but I did not re-check every nit F2 and F4 to F8."
+    }
+  ]
+}
