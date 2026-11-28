@@ -1,0 +1,32 @@
+Mid Red, Task 5.5h, 2026-11-29. Route claude-agent/sonnet#high (deviation: the unit 2 data and plan hold Thai, so the PM Thai rule precedes the ra-quota route trial).
+role_base_sha 6b81d41c07d4479757e796115860de665631f9a9; phase_base_sha 2217e11ec0ace52b45103df6ed5319b493fae783.
+r4 files (~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-r4-2026-11-29/results/): sha256sum equals manifest.json for 4 of 4.
+  u2fix-card-tag-v2.png        e756f36fc8a262cba19e40dcc82245f6fa4681a5d8145bdc6b22cbdf9f65d499
+  u2fix-card-tag-line-v2.png   14e72772405fdc5b801faf379fa304214a2e6f821a4e6b0780f57fa8d5958e92
+  l2-w11-card-elbow-v3.png     8f4be21845c7f3ad06b7658e21824f90fbb22a4507d9c57cb032862f1efbe236
+  l2-w11-card-elbow-line-v3.png 8899b3879e4189f58c97bd9e4a6c51df9b721a53ddeeee93c6066e18fe4c3a66
+Test commit b8148796: dashboard/__tests__/storytime-unit2-ten-card.test.ts (tag pins to v2; 3 elbow v3 pins; every other pin kept).
+RED_TEST_COMMAND (one heavy-run, --maxWorkers=1): cd dashboard && TMPDIR=/home/daniebo/.cache/tmp CI=true npx vitest run __tests__/storytime-unit2-ten-card.test.ts --maxWorkers=1
+Result at HEAD: exit 1, 6 failed, 19 passed of 25 (red-before.txt, 0 Thai characters). Failures: N5-6 tag (table names -v1.png), N5-2 14 words (tag card resolves -v1.png), N5-2 elbow color (v2 not v3), N5-2 elbow line (v2 not v3), N5-3 14 cards (tag loads -v1.png), N5-3 elbow card (loads v2).
+ESLint on the test file exit 0; tsc --noEmit exit 0 (heavy-run).
+Positive control: planned placement applied for one run -> exit 0, 25 of 25; restored byte-equal (manifest accb058790f4bd63..., table 90e24de6f2abb44e...); 3 copied files removed; git status/diff of content and dashboard/lib empty. Backup: /home/daniebo/.cache/u2-t55h-red/backup/.
+Thai count plan.md: 5 (unchanged).
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: done
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build
+task: Task 5.5h (Task 5.5i added as Green)
+route: claude-agent/sonnet#high
+deviation: the unit 2 data and plan hold Thai; PM Thai rule precedes the ra-quota route trial
+baseline_sha: 2217e11ec0ace52b45103df6ed5319b493fae783
+role_base_sha: 6b81d41c07d4479757e796115860de665631f9a9
+commits: b8148796 (tests); plan + log commit (HEAD)
+RED_TEST_COMMAND: cd dashboard && TMPDIR=/home/daniebo/.cache/tmp CI=true npx vitest run __tests__/storytime-unit2-ten-card.test.ts --maxWorkers=1
+result at HEAD: exit 1, 6 failed and 19 passed of 25, expected reasons (tag v1 vs v2; elbow v2 vs v3)
+positive control: placement applied -> 25 of 25 exit 0; restored byte-equal; git diff clean
+files_changed: dashboard/__tests__/storytime-unit2-ten-card.test.ts; measure/tracks/storytime_l2_unit2_20261106/plan.md; measure/runs/storytime_l2_unit2_20261106/mid-red-t55h-6b81d41c.log
+Green input: plan.md Task 5.5h Green input (5.5i)
+handoff: none
+END_MEASURE_AGENT_RESULT
