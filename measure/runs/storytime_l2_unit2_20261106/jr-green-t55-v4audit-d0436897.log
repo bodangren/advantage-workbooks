@@ -1,0 +1,51 @@
+Date: 2026-11-29. Role: measure-jr-green. Track: storytime_l2_unit2_20261106. Phase 5, Task 5.5.
+Role base: d0436897. Phase base: 2217e11. Route: claude-agent/sonnet#high. Deviation from the ra-quota route trial: the plan and the week files hold Thai, so the PM Thai rule comes first.
+No maker code, no test file, no picture placement, no build, and no heavy command ran. No image tool was called (0 USD).
+
+Input: the PM message of 2026-11-29 01:10 (recorded word for word in the Audit v4 sub-line of Task 5.5 in plan.md) and the audit report `~/Desktop/handoff/storytime-l2u2-proof-v4-2026-11-28/print-audit-proof-v4.md` (152 lines, 0 Thai). Verdict: PASS WITH FIXES, 0 blockers, M-5 open (14 card pictures, in work), 7 minors.
+
+Work:
+1. Forge request r3: `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-r3-2026-11-29/` (outside the repository, not committed). Files: README.md, requests.json, references/ (3 current files), MANIFEST.txt.
+   - Format from r2 and from the first request (README sections, requests.json keys, the color+line rule, the cast text, the style rules).
+   - Row m-4 a: `l2-w10-story-page-put-on-your-skirt-fix3`, student p30, "Put on your skirt.". Now: a dungaree dress. New: Mia in the pink T-shirt and one red skirt with bare legs, no overalls. Files `l2-w10-story-page-put-on-your-skirt-v2.png` and `-line-v2.png`, 4000 x 3000.
+   - Row m-4 b: `l2-w11-story-page-where-is-sam-under-the-table-fix3`, student p47, "Where is Sam? Under the table.". Now: two children under the table. New: Sam alone under the low table in Nan's living room, no other person. Files `l2-w11-story-page-where-is-sam-under-the-table-v2.png` and `-line-v2.png`, 4000 x 3000.
+   - Row n-6: `u2fix-card-face`, A6 card p11, "face". Now: a black outline face. New: a color face (head and short neck of the cast boy Sam), plus line art for the kit rule (a card counts a picture only when color and line both exist). Files `u2fix-card-face-v1.png` and `u2fix-card-face-line-v1.png`, 1500 x 1500. A new row: the unit 1 row `l2-w05-d4-prompt-face` stays untouched.
+   - References: current files copied from `content/storytime/l2/print/pictures/` (same sha256 as the repository files: skirt `e5e41987...`, table `fcfd6364...`, face `320e7ac2...`).
+   - Cost: estimate about 0.09 USD (6 to 12 calls at about 0.01 USD, the rate in the round 1 spend log: 30 calls, 0.27 USD). r3 maximum 0.15 USD. Family total at the maximum 0.27 + 0.28 (r2 maximum) + 0.15 = 0.70 USD, under the 0.75 USD stop. At the working figures 0.27 + 0.21 + 0.09 = 0.57 USD.
+   - `python3 -m json.tool requests.json` exit 0.
+   - MANIFEST.txt: `sha256sum -c MANIFEST.txt` 5 of 5 OK. sha256 of MANIFEST.txt: 9ff959f19ece4a284a5004b404a1691ab0d9531d46322d3f68a3bf7cb75bb5f6.
+   - Thai characters: README.md 0, requests.json 0, MANIFEST.txt 0.
+2. plan.md (`measure/tracks/storytime_l2_unit2_20261106/plan.md`):
+   - Task 5.5 set to `[x]` with the audit report path as its result (PM order). The Audit v4 sub-line (report path, crops path, verdict, the PM message word for word, the r3 facts) sits under Task 5.5 before Task 5.5a.
+   - New tasks 5.5c (Red: m-5 crop and n-5 ten card), 5.5d (Green for 5.5c), 5.5e (place r2 and r3, rebuild, kit-only re-audit), all `[ ]`, after Task 5.5b.
+   - New Task 6.3b (app pictures of The Den and The Hen and the Hat) after Task 6.3, `[ ]`.
+   - Waits: the existing `[b]` line of r2 (deferred:forge) stays unchanged; a new `[b]` line for r3 with the MANIFEST sha256 and the full r2 MANIFEST sha256 `63b1100fe351520f2b1ee13b4ea9d0c6878a7fe555c86d4e93b77bb58f88a629`.
+   - `git diff`: 7 insertions, 1 deletion (the `[~]` to `[x]` line). No other line changed. The 1 Thai line is untouched.
+3. Anti-patterns (A5, A6, A7): no "all checks pass" text, no tracks.md change, no filter change.
+
+Thai counts (grep -cP '[\x{0E00}-\x{0E7F}]'): plan.md 1 (was 1 before the edit; the new text holds none); this log 0; r3 README.md 0, requests.json 0, MANIFEST.txt 0.
+
+Note for the orchestrator: `metadata.json` holds `actual_tasks` 61 (task lines above the `## Waits (board)` heading, counted with `grep -cE '^- \[[ ~xb]\] Task'`). This commit adds 4 such lines (5.5c, 5.5d, 5.5e, 6.3b), so the count is now 65. This role did not change `metadata.json`.
+
+Commits: one commit with plan.md and this log (message: measure(plan): proof v4 audit closed, fix tasks and Forge r3 (storytime_l2_unit2)). No push.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (2026-12-01 to 2026-12-08)
+tasks: 5.5 -> [x] (result: audit report path); 5.5c, 5.5d, 5.5e, 6.3b added as [ ]; r3 wait added as [b] deferred:forge
+role_base_sha: d0436897
+phase_base_sha: 2217e11
+commits: see `git log -1` (subject "measure(plan): proof v4 audit closed, fix tasks and Forge r3 (storytime_l2_unit2)")
+files: measure/tracks/storytime_l2_unit2_20261106/plan.md; measure/runs/storytime_l2_unit2_20261106/jr-green-t55-v4audit-d0436897.log
+r3_folder: ~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-r3-2026-11-29/ (outside the repository, not committed)
+r3_manifest_sha256: 9ff959f19ece4a284a5004b404a1691ab0d9531d46322d3f68a3bf7cb75bb5f6
+r3_sha256sum_check: `sha256sum -c MANIFEST.txt` 5 of 5 OK
+r3_rows: l2-w10-story-page-put-on-your-skirt-fix3 (m-4 a, p30); l2-w11-story-page-where-is-sam-under-the-table-fix3 (m-4 b, p47); u2fix-card-face (n-6, A6 card p11)
+r3_cost_estimate: about 0.09 USD (6 to 12 calls); maximum 0.15 USD; family total at the maximum 0.70 USD under the 0.75 USD stop
+thai_counts: plan.md 1 (unchanged); log 0; r3 README.md 0, requests.json 0, MANIFEST.txt 0
+status: done
+handoff: The PM gives the r3 folder to Forge now (pre-approved). Task 5.5 is closed with the report path. Open tasks: 5.5c (Red for m-5 crop and n-5 ten card; a maker change, so Red first), 5.5d (Green), 5.5e (place r2 and r3 when they land, rebuild the A6 kit, send the kit for the kit-only re-audit), 6.3b (app pictures of The Den and The Hen and the Hat). Task 5.6 still waits for a clean gate. metadata.json `actual_tasks` is now 65 by the count method of Task 6.7; this role did not change it. Defaults taken: the face is a new row `u2fix-card-face` (the unit 1 row stays untouched), and the face is the cast boy Sam (not a real child); the skirt row removes the overalls from Mia because the overalls caused the dress reading. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
