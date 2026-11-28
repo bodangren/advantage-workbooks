@@ -1,0 +1,44 @@
+Green, Task 5.5i, 2026-11-29. Track storytime_l2_unit2_20261106, Phase 5 (Print build).
+Role: measure-jr-green. Route: claude-agent/haiku. Deviation: the unit 2 data and the plan hold Thai, so the PM Thai rule comes first (the ra-quota route trial is not used). Coder: none.
+Red: Task 5.5h, commit b8148796 (tests), 23f44b36 (plan and log); Red log `measure/runs/storytime_l2_unit2_20261106/mid-red-t55h-6b81d41c.log`.
+role_base_sha: 23f44b36 (HEAD at the start). phase_base_sha: 2217e11 (from the Red log; an ancestor of HEAD, and b8148796 lies in the range).
+Implementation commit: 8bd16eef (the tracked files only).
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (2026-12-01 to 2026-12-08)
+tasks: Task 5.5i [x] (implementation commit 8bd16eef); Task 5.5e [~] (sub-line added: proof v6 kit hand-off, for the PM re-check of pages 7 and 9); Waits: Forge request r4 [b] -> [x]
+route: claude-agent/haiku
+role_base_sha: 23f44b36
+commits: 8bd16eef (fix: tracked tag file and card fix table); plan-evidence commit (plan.md, this log, t55i-page-diff.py, t55i-page-diff.txt, t55i-card-kit-v6.txt, t55i-print-gate-raw.txt)
+files:
+  - content/storytime/l2/print/pictures-fix/u2fix-card-tag-v2.png (new, tracked; byte-equal to the Forge r4 file; SHA-256 e756f36fc8a262cba19e40dcc82245f6fa4681a5d8145bdc6b22cbdf9f65d499)
+  - content/storytime/l2/print/u2/card-picture-fix.json (tag entry: v2 file and its SHA-256; v1 entry replaced; the v1 file `u2fix-card-tag-v1.png` is kept, not deleted)
+  - content/storytime/l2/print/pictures/l2-w11-card-elbow-v3.png and l2-w11-card-elbow-line-v3.png (git-ignored; byte-equal to the Forge r4 files; SHA-256 8f4be218… and 8899b388…)
+  - content/storytime/l2/print/pictures/manifest.json (git-ignored; new candidate version 3 for job l2-w11-card-elbow; selectedVersion 3, selectedFile l2-w11-card-elbow-v3.png, selectedSha256 8f4be218…; the diff is additions only; the backup is `/home/daniebo/.cache/u2-t55i-green/backup/manifest.json`, SHA-256 accb0587…; new SHA-256 b352a05e…)
+  - Forge r4 folder placed by copy: `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-r4-2026-11-29/results/` (4 of 4 SHA-256 equal manifest.json)
+  - Not changed: metadata.json, the test files, and dashboard/lib (Green boundary: no closeout metadata).
+GREEN_TEST_COMMAND (one heavy-run, TMPDIR `/home/daniebo/.cache/tmp`, `--maxWorkers=1`): `cd dashboard && CI=true npx vitest run __tests__/storytime-unit2-ten-card.test.ts __tests__/storytime-unit2-readit-thumb-crop.test.ts`: exit 0, 30 of 30 (ten-card 25 of 25; thumb-crop 5 of 5). Output `/home/daniebo/.cache/u2-t55i-green/green-test.txt`.
+card kit: `make-card-kit-pdf.ts --level 2 --weeks 9,10,11,12,13,14,15,16 --version 6 --out ~/Desktop/print-ready/storytime/proof-l2u2-v6/card-kit` (one heavy-run, TMPDIR `/tmp`, exit 0). A5 10 pages, A6 47 pages, stickers 1 page; 205 cards; `card-picture-match.txt`: 99 picture cards, 0 with source none, byte-equal to v5. Output `t55i-card-kit-v6.txt`.
+page diff (v6 against v5, 50 dpi, pixel above 24 levels; text layer per page, Thai removed; script `t55i-page-diff.py`, output `t55i-page-diff.txt`):
+  - A6: p7 (5233 pixels), p9 (16992 pixels). No other page differs. Text layer equal on all 47 pages.
+  - A5: no page differs. Text layer equal. Stickers: no page differs. Text layer equal.
+  - The A5 and stickers SHA-256 differ from v5 by metadata only (pixel and text equal).
+PRINT_GATE (`make-pdfx.ts --check`, one heavy-run, TMPDIR `/tmp`): exit 0 on the A6 v6 (47 pages), A5 v6 (10 pages), and Stickers v6 (1 page). Output `t55i-print-gate-raw.txt`.
+A6 v6 SHA-256: dc9406600df98240c6efe4e42f517cb3222ef5b1bc64a892418269a50cd53c35.
+gates:
+  - PROJECT_CHECKS (`check-weeks --level 2 && tsc --noEmit`, one heavy-run): exit 0; 16 packages, 0 failed checks, 12 warnings.
+  - PROJECT_LINT (eslint, one heavy-run): exit 0.
+  - PROJECT_TESTS (TMPDIR `/tmp`, one heavy-run): first run 2120 of 2122 pass. The 2 failures were the content-clean checks (`storytime-loops-share` J18 and `storytime-unit2-scope`), because the content commit had not been made. After commit 8bd16eef those 2 files pass 52 of 52 (`project-tests-rerun-content-clean.txt`).
+  - Run after commit 8bd16eef (TMPDIR `/tmp`): 2120 of 2122 pass. The 2 failures are the F9 pair `storytime-unit2-phase4` and `storytime-unit2-r7`: `git worktree add` to `/tmp` failed with "unable to write file" (tmpfs write errors under memory pressure; two retries gave the same result).
+  - F9 pair with TMPDIR on the cache disk (`/home/daniebo/.cache/tmp`, one heavy-run): 34 of 34 pass (`project-tests-f9-cache-tmp.txt`). The same F9 pair is the one that the Task 5.5e note records for TMPDIR on the cache disk.
+  - Net result: every test file passes with the F9 pair on the cache disk. The `/tmp` failure is environmental and not a code change.
+unit 1 (unchanged): `content/storytime/l2/media/w01/song.mp4` 4c88951f3407c8e15a3ab5ccc529522e994dde102f816f84cc96ae05428f0d7a; `song-phone.mp4` 74ccefed722d3a97a3c6a9b0485305a7eca28e5956f6b9948d03f60f98c7148e; printer package `~/Desktop/handoff/storytime-l2-u1-printer-package-r6-v4/MANIFEST.txt` 042c52e3ea78cae6238b7f1b314ac7cfff470c9a19decab0d8ed87f5c73e50ba. The unit 1 kit is not rebuilt.
+hand-off folder: `~/Desktop/handoff/storytime-l2u2-proof-v6-kit-2026-11-29/` (9 files: A6 kit PDF, 2 crops at 150 dpi, 2 side-by-side v5 and v6 images at 150 dpi, page-diff.txt, print-gate.txt, card-picture-match.txt, README.md). MANIFEST.txt SHA-256 e79ed114d3cfb1dda84125848c76785f95534aa76a9e9e249cadac88327b312c; `sha256sum -c` 9 of 9 OK. Thai characters in the text files: 0.
+r4 spend: 0.05 USD in 5 calls of 0.01 USD (`spend-log.tsv`). Unit 2 family total 0.53 USD of the 0.75 USD stop.
+observation for the PM (not fixed here): in `l2-w11-card-elbow-v3.png` the orange sleeve and the upper arm reach the left and top edges of the picture. The kit prints them cut at those edges (page 9). The PM decides whether this passes.
+deferred: none.
+handoff: (1) Task 5.5e stays [~] until the PM re-check of pages 7 and 9 has 0 blockers and 0 majors. (2) metadata.json not updated: the Green boundary excludes closeout metadata. The Task 6.7 count by the plan method is 69 task lines outside Waits (metadata.json holds 67). The deviation sentence for 5.5h and 5.5i is for the orchestrator or Task 6.7. (3) The v1 tag file is kept.
+END_MEASURE_AGENT_RESULT
