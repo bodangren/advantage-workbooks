@@ -1543,10 +1543,13 @@ describe('Storytime 16-book covers', () => {
             'dashboard/__tests__/covers-render.test.ts',
             'dashboard/__tests__/covers-back.test.ts',
         ];
-        const diff = execFileSync('git', ['diff', '--name-only', 'e5266ce1', '--', ...files], { cwd: repoRoot, encoding: 'utf8' });
-        const staged = execFileSync('git', ['diff', '--cached', '--name-only', 'e5266ce1', '--', ...files], { cwd: repoRoot, encoding: 'utf8' });
-        expect(diff.trim(), 'Primary cover diff').toBe('');
-        expect(staged.trim(), 'Primary cover index diff').toBe('');
+        // 2026-11-28: the Primary book_covers track now owns these files; R15 guards only the Storytime commits (track id or scope).
+        const storytimeCommits = execFileSync(
+            'git',
+            ['log', '--format=%H', '--extended-regexp', '--grep', 'storytime_covers_20261027|storytime_cover_options_20261106|^[a-z]+\\(storytime-covers\\)', 'e5266ce1..HEAD', '--', ...files],
+            { cwd: repoRoot, encoding: 'utf8' },
+        );
+        expect(storytimeCommits.trim(), 'Storytime commits on the Primary cover contract').toBe('');
         expect(coverBook('quest-6.2').badge).toBe('A1');
         expect(coverBook('adventure-7.1').badge).toBe('A2');
         expect(PAGE_RATIO).toBe(210 / 285);
