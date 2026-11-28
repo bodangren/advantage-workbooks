@@ -81,7 +81,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       say "left half = back cover" (Muse then draws a divider); say "one continuous painting, no
       divider"; give the hero size by place (heads at the middle of the height, feet one sixth above
       the bottom). Cut: 1886 × 1280 → two pages of 943 × 1280 (about 114 ppi) (evidence: the text above; Muse chosen 2026-10-07)
-- [x] Task: One wide picture (R8) for each of Quest 5, Quest 6.1, 6.2, and Adventure 7.1–9.3, from
+- [x] Task: One wide picture (R8) for each of Quest 5, Quest 6.1, 6.2, and Adventure 7.1–9.3, from (commit 44e48f12)
       `docs/content-plans/primary-cover-art-plan.md`; Daniel approves each picture. Money gate
       open: Daniel said "Go" (Google Tasks item TEpCMklwY2YxSXZvV3gtSA, 2026-11-27, relayed by
       the PM): up to 0.40 USD for 11 pictures through Muse via Forge. The plan has 11 rows: Quest
