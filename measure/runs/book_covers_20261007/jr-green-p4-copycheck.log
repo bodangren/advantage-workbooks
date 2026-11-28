@@ -1,0 +1,17 @@
+Route: claude-agent/haiku
+Route deviation: dashboard/lib/covers/check.ts holds Thai phrases, so the PM Thai rule overrides the ra-quota route trial. The Red model was claude-agent/sonnet#high, so Green used claude-haiku-5-5 for model diversity. Green wrote the new Thai phrase as \u escapes and printed no Thai to the shell or the logs.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track: book_covers_20261007
+phase: Phase 4 (later; separate approval): levels 5–9
+phase_base_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: ff43786b1643986af4853e779a7c4568688e8ea3
+commits: 101cf6e9 (fix(covers): Green, dashboard/lib/covers/check.ts); ea9f2679 (measure(plan): Green commit sha on the task line); this log commit follows
+tests_run: targeted `CI=true npx vitest run __tests__/cover-check-first-book.test.ts __tests__/covers-contract.test.ts` exit 0, 28 of 28 pass. All `__tests__/*cover*` (heavy run) exit 1: 26 failed, 510 passed, 14 skipped of 550, in 3 of 29 files. eslint lib/covers/check.ts exit 0. tsc --noEmit exit 0. Outputs: /home/daniebo/.cache/covers-green/p4-targeted.out, p4-cover-tests.out, p4-eslint.out, p4-tsc.out
+files_changed: dashboard/lib/covers/check.ts (FIRST_BOOK_PHRASES adds "first book" and the Thai "is the first book"; new isFirstOfSeries; one first-book-wording error per later-book field)
+plan_updates: task "Copy check: first book of the series wording" is [x] with Green commit 101cf6e9 on the first line, Red sha and evidence kept, and the 26-failure note
+known_failures: 26 failures outside this change. quest-cover-template.test.ts (25) and quest-cover-f3f6.test.ts (1, a skipped suite fails in its block): the tests fail on "The eight approved Level 2 weeks" (16 found) and the Level 2 reader weeks, owned by storytime_cover_options. storytime-print-covers-16books.test.ts (1): R15 "this phase does not change the Primary cover contract" lists check.ts and covers-contract.test.ts. The Red commit 2eb086d6 already changed covers-contract.test.ts, and this Green commit changed check.ts. Those tests import no check.ts, so this change does not cause them. Not verified at HEAD before this change.
+handoff: Phase 4 copy check is done for its targeted tests. Owner decision needed: R15 pins the Primary cover contract files, so it must change when the phase changes them. Measure reviewers should confirm the 26 failures belong to storytime_cover_options and to the R15 contract guard.
+END_MEASURE_AGENT_RESULT
