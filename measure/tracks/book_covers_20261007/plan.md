@@ -141,7 +141,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       and Quest 4 PDFs keep their 2026-10-25 times). Tests: 28 files, 529 tests pass (`cover*`, `covers*`,
       `quest-cover*`, `storytime-print-covers*`); `tsc --noEmit` exit 0. Log:
       `measure/runs/book_covers_20261007/jr-green-p4-build.log`
-- [ ] Task: Re-render the wide pictures of Adventure 7.1, 7.2, 8.1, 8.3, 9.3 (the title banner hides a hero face; look judge 2026-11-28). Gate: spend (Daniel), about 0.15 USD, stop 0.25 USD. The request is ready: ~/Desktop/handoff/levels-5-9-cover-art-rerender-2026-11-28/ (MANIFEST sha256 4d1d500f910d64a46abc58caa8a32ada21cf33540751ceb02d0d22e8e301d484). No paid call before Daniel says yes; the PM opens the Google Task; record its id here when known.
+- [b] Task: Re-render the wide pictures of Adventure 7.1, 7.2, 8.1, 8.3, 9.3 (the title banner hides a hero face; look judge 2026-11-28) (deferred:forge (PM GO 2026-11-28, stop 0.25 USD); under Daniel's "Go" of 2026-11-27 (Task TEpCMklwY2YxSXZvV3gtSA), which covers fixes; request ~/Desktop/handoff/levels-5-9-cover-art-rerender-2026-11-28/, MANIFEST sha256 4d1d500f910d64a46abc58caa8a32ada21cf33540751ceb02d0d22e8e301d484).
 - [x] Task: Red. Title fit: the front title never touches the banner ornaments (look judge N1). (commit 56d851b5)
       Evidence: `dashboard/__tests__/covers-title-fit.test.ts` (18 tests: 16 gap tests, one for each catalogue book, plus
       the catalogue count and the Quest 4 pin). Red run 2026-11-28 (role_base_sha 073a72ab, phase_base_sha 174e3e2f):
