@@ -1,0 +1,57 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: blocked (partial: 3 rows placed, books rebuilt; 14 card pictures blocked by committed tests, see handoff)
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (2026-12-01 to 2026-12-08)
+task: Task 5.5e (stays [~]; the A6 kit re-audit decides)
+route: claude-agent/sonnet#high
+deviation: the route is claude-agent/sonnet#high and not the ra-quota route trial, because the unit 2 data and plan hold Thai and the PM Thai rule takes precedence. No Thai in any file of this task. No Red, no coder, no maker or schema change, no committed test edited.
+role_base_sha: 1fe8f75f (HEAD at the start; the book_covers Green role committed cabe11a5 in parallel; no path of that track was touched)
+phase_base_sha: 2217e11ec0ace52b45103df6ed5319b493fae783
+commits: 3d487602 (data: placement script and record, page-compare and contact-sheet scripts); the plan-evidence commit holds plan.md, metadata.json, this log, and the gate captures (see the reply)
+files:
+  - measure/runs/storytime_l2_unit2_20261106/t55e-place.py, t55e-place.txt, fix-pictures-placement-t55e.md (commit 3d487602)
+  - measure/runs/storytime_l2_unit2_20261106/t55e-page-diff.py, t55e-contact-sheet.py (commit 3d487602)
+  - plan.md, metadata.json, this log, t55e-old-new-sha.txt, t55e-page-diff.txt, t55e-v5-sha256.txt, t55e-project-checks.txt, t55e-project-tests.txt, t55e-project-tests-f9.txt (plan-evidence commit)
+  - git-ignored, not committed: content/storytime/l2/print/pictures/ (6 new files and the updated manifest.json), ~/Desktop/print-ready/storytime/proof-l2u2-v5/
+forge check: r2 (14 files, 0.14 USD) and r3 (6 files, 0.07 USD): 20 of 20 files equal the SHA-256 of their manifest.json; the first request folder also checks; sha256sum -c MANIFEST.txt of r2 and r3 all OK. Spend 0.21 USD; unit 2 fix total 0.48 USD of 0.75 USD.
+placements (version 2 candidate, selectedVersion 2; old to new SHA-256 in t55e-old-new-sha.txt and fix-pictures-placement-t55e.md):
+  - l2-w10-story-page-put-on-your-skirt (m-4 a): color e5e41987... to 1ed22db0..., line a75fcecd... to 4f235aa7... (r3)
+  - l2-w11-story-page-where-is-sam-under-the-table (m-4 b): color fcfd6364... to 6e0aef36..., line 26fa338a... to d4eaa38f... (r3)
+  - l2-w11-card-elbow (M-5 elbow): color a31b84f6... to 788e0528... (u2fix-card-elbow-v1.png), line 346617b8... to 31b7592a... (r2)
+  - picture manifest before 0abd887281b4f2b44c486ab5fa15115509115f62e462e4ed871b2105980be1f8, after accb058790f4bd6386042164f2551b467c5062840852974cf952278fe169d5f2; only the 3 jobs changed (459 jobs, batches equal)
+blocked (not placed): hand, leg, man, pan, hen, top, tag, peg, plane, box, bike, truck, chair (13 card words with no card row) and the face card (n-6).
+  - Why: a card prints the color file of a matched row. These words match a book row (a unit 1 row for hand, leg, man, pan, top, face), and a book picture must not change. A card row in u2/pictures.json breaks committed tests: storytime-unit2-phase4.test.ts F1 (229 rows, 36 card rows, list equals drafts/l2/print/pictures-u2.json) and F2 (36 card ids), storytime-unit2-r5.test.ts (193 book + 36 card), storytime-unit2-scope.test.ts (36 entries). The card fix table of Task 5.5d (u2/card-picture-fix.json) would carry the words, but storytime-unit2-ten-card.test.ts line 96 pins the table words to ['ten'].
+  - Not done because of this: the 14 card placements, the A6 card kit rebuild, the kit-only hand-off to the PM (the hand-off folder ~/Desktop/handoff/storytime-l2u2-proof-v5-2026-11-29/ is not created).
+builds (each in its own heavy-run, HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400, TMPDIR=/tmp, exit 0), folder ~/Desktop/print-ready/storytime/proof-l2u2-v5/:
+  - student book: make-student-book-pdf.ts --level 2 --weeks 9..16 --final --version 5 (136 pages)
+  - fold test: make-readers-pdf.ts --level 2 --weeks 9..15 --final --workbook --version 5 (84 pages)
+  - 14 A3 readers: make-readers-pdf.ts --level 2 --weeks 9..15 --final --a3-color --version 5
+  - SHA-256 list: t55e-v5-sha256.txt
+page diffs against proof v4 (t55e-page-diff.txt; text layers equal on every page):
+  - student book: p30, p47, p58, p112 (p58 and p112 are the Task 5.5d crops; p30 and p47 are the m-4 rows)
+  - fold test: p16, p27
+  - A3 readers: The Dress Up p4, Where Is Pip p3; the other 12 readers equal
+  - contact sheet: contact-sheet-changed-pages-v5.png (in the v5 folder). The skirt now reads as a flared red skirt over a pink T-shirt, and Sam is alone under one table.
+gates:
+  PRINT_GATE: make-pdfx.ts --check exit 0 on the student book and the fold test (print-gate.txt; pdffonts all embedded, 0 Type 3). The A3 readers are sRGB files, not PDF/X.
+  QR: student book 28 of 28 (check-qr.ts on a temp root with weeks 9 to 16; qr-report.txt). The A3 reader QR pages (page 2 and 11) are pixel-equal to v4.
+  PROJECT_CHECKS: exit 0 (check-weeks --level 2: 16 packages, 0 failed checks, 12 warnings; npx tsc --noEmit exit 0)
+  PROJECT_LINT: exit 0
+  PROJECT_TESTS (TMPDIR /tmp): exit 1, 2100 of 2102 pass; the 2 failures are F9 of storytime-unit2-phase4 and storytime-unit2-r7 (git worktree add in the default temp folder); both files pass 34 of 34 with TMPDIR /home/daniebo/.cache/tmp
+  PDF/X temp-dir note: make-pdfx pre-conversion (Ghostscript) fails with the cache temp folder, so every PDF/X build and check used TMPDIR /tmp.
+  tsc: exit 0 (inside PROJECT_CHECKS)
+unit 1 hashes (unchanged): song.mp4 4c88951f3407c8e1...; song-phone.mp4 74ccefed722d3a97...; handoff/storytime-l2-u1-printer-package-r6-v4/MANIFEST.txt 042c52e3ea78...
+metadata: deviation_notes of 2026-11-29 now says 65 tasks; actual_tasks 65. Thai count of plan.md unchanged (5).
+captures: /home/daniebo/.cache/u2-t55e-green/ (build-*.txt, project-tests.raw, and others)
+hand-off folder: none (see blocked). MANIFEST.txt: none. Print folder SHA-256 list: t55e-v5-sha256.txt.
+the ppi of the ten card: about 209 ppi (ten.jpg 800 px over 97 mm), PM decision of 2026-11-29; unchanged; the A6 kit is not rebuilt yet.
+handoff:
+  1. Route a Mid Red retry for the card pictures (recommended, smallest): change the pin of storytime-unit2-ten-card.test.ts line 96 so the table words of u2/card-picture-fix.json are ten plus the 14 words (hand, leg, man, pan, hen, top, tag, peg, plane, box, bike, truck, chair, face), and pin each entry replacement and SHA-256. The elbow card already has its row (placed, version 2); the Red may leave elbow out of the table. Green then adds the 14 entries. Replacement files: color files of the first request (u2fix-card-<word>-v1.png) and r3 (u2fix-card-face-v1.png); chair uses u2fix-card-chair-v1.png, never the forge-view file. Replacement path is relative to content/storytime/. Decide where the files live: the git-ignored picture folder (SHA-256 pinned in the table, like the row pictures) or a tracked folder (about 1 MB for each PNG, 14 MB). Default: the git-ignored picture folder plus a SHA-256 list in the record, because the picture folder is the unit convention.
+  2. The r2 line art (14 files) is not used on that path (the kit prints color only). Alternative path: 14 card rows (229 to 243 list rows, 36 to 50 card rows; update the draft contract pictures-u2.json, pictures.md, and the F1, F2, r5, and scope pins). This uses the line art, and it costs about 6 test files. Default: path 1.
+  3. After the Red and Green: rebuild the A6 card kit into proof-l2u2-v5 (--version 5, the unit 2 card kit maker, TMPDIR /tmp), compare against proof v4 (expect A6 p2, 3, 5, 6, 7, 8, 9, 17, 18, 24, 25, plus p4 ten and p11 face), then build the hand-off folder ~/Desktop/handoff/storytime-l2u2-proof-v5-2026-11-29/ from proof-l2u2-v5 (student book, fold test, A3 readers, contact sheets, print-gate.txt, qr-report.txt, page diff, README, MANIFEST.txt). The files for the student book, fold test, and A3 readers are ready and need no rebuild unless a picture changes.
+  4. The App pictures (The Den p06 and The Hen and the Hat p07) are not part of this task.
+  5. Dirty files of other owners were not staged (dashboard/raw.json, dashboard/AGENTS.md, video/**, assets/**, primary_v2_look_20261020/**, --help, -.png, other captures).
+facts changed: none (no price, date, status, number, or name of a company-facing fact moved; the unit 2 fix spend 0.48 USD of 0.75 USD is an internal figure).
+final_head: the commit that holds this log
+END_MEASURE_AGENT_RESULT
