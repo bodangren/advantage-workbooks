@@ -1,0 +1,119 @@
+{
+ "role": "look-check",
+ "track": "book_covers_20261007",
+ "audited_head": "64c404bc",
+ "assets_commit": "cabe11a5",
+ "route": "claude-agent/sonnet#xhigh",
+ "status": "fail",
+ "basis": "10 look PNGs read by eye, then measured on the wide pictures (assets/PA-<Book>-wide.png) with look-r6-analyze.py and look-r6-evidence.py; head numbers from head-clearance-r6-cabe11a5.json (head-clearance-check.py: books failing 0 of 11)",
+ "transform": "front x = 1.56309 x (wide x - 960); front y = 1.56263 x wide y; 3x fox crop origin front (780, 1380)",
+ "books": [
+  {
+   "book": "Quest-5",
+   "D1": {
+    "result": "pass",
+    "note": "No blur band and no hard step any more: the band is sharp (edge detail at least equal to the painting) and the column step at the seam is 1.7 against a baseline of 12.6 (wide x 1742). A faint vertical hairline stays visible in the foliage at front x 1222, y 450 to 700. The look problem of the band is the mirror image, see D5."
+   },
+   "D2": {
+    "result": "fail",
+    "note": "Fox scars remain. (a) Black stair-step fringe: under the chin along the bandana neckline, front x 880 to 1002, y 1577 to 1637; left of the face and the bag strap, x 833 to 880, y 1510 to 1633; a black arc on the right cheek, x 975 to 1002, y 1575 to 1620. (b) A rectangular tan and teal patch above the right ear with hard edges: the ear tip is cut off flat, x 937 to 987, y 1420 to 1460. (c) A dark teal halo around the left ear, x 830 to 850, y 1440 to 1500. Visible at 1:1 on the full front, not only on the 2x crop."
+   },
+   "D3": {
+    "result": "pass",
+    "note": "Boy tuft top at front y 892 (75.9 px below the banner bottom 816.4), girl ponytail top at y 1014; foliage and sky above both heads is clear. Both faces whole, no cut, no duplicate limb, the fox ear tip is the lowest point and is clear of the banner. Hero pixels equal r3 (Green and Forge: mean difference 0.000); I checked by eye only."
+   },
+   "D4": {
+    "result": "pass",
+    "note": "Fox chin (cream fur) ends 37 wide px (58 front px) above the card top; nothing touches the face. The card hides the bandana and the body, as on every book of the series."
+   },
+   "D5": {
+    "result": "fail",
+    "note": "The extension is a mirror image of the painting. Right axis wide x 1742 (front x 1222, 252 front px = 36 mm from the right trim): mirror difference 13.6 at the axis against a median of 49.7 over other axes; left axis wide x 178 (score 10.1 against median 43.9, feeds the back left edge). Visible results: a mirrored fox fragment (cream muzzle and black fringe) at the right trim, front x 1445 to 1474, y 1550 to 1730; trunks that fork symmetrically about x 1222; a row-torn streak texture in the band (vertical gradient 17 to 20 against 10 to 13 in the painting next to it, 1.6 times), which reads as a rougher, posterized rendering on the right third of the front and on the left of the back."
+   }
+  },
+  {
+   "book": "Adventure-7.1",
+   "D1": {
+    "result": "fail",
+    "note": "A hard vertical blue line stands in the sky at the top right, front x 1366 to 1371, y 0 to 150 (column step 14.0 against a sky baseline of 2.5 at wide x 1834), with a faint dotted hairline along the same axis down to about y 1400. The seam is 106 front px (15 mm) from the right trim. The band is no longer a blur."
+   },
+   "D2": {
+    "result": "fail",
+    "note": "Fox scars are heavy and visible at 1x. (a) A ghost left ear: a rectangular block with black and white stripe fragments between the ears, front x 917 to 997, y 1430 to 1577, with a dark red block on its right. (b) Flat tan patches with stair-step edges outside the fox outline: left of the chin, x 865 to 927, y 1607 to 1663; under the right ear, x 1057 to 1117, y 1480 to 1597; along the chin bottom, x 987 to 1070, y 1640 to 1663. (c) A tan fringe on the outer edge of the right ear."
+   },
+   "D3": {
+    "result": "pass",
+    "note": "Boy hair tuft top at front y 888 (71.2 px below the banner bottom), girl hair crown at y 1016; clean painted sky above both. Faces whole, no cut, no duplicate limb. The fox ear tip is clear of the banner. Hero pixels equal r3 (reported by Green and Forge); I checked by eye only."
+   },
+   "D4": {
+    "result": "pass",
+    "note": "Minor, nonblocking. The lowest chin tuft meets the card top with no gap (chin wide y 1064, card 1065.1) and the fur is clipped flat there. Eyes, nose, mouth and cheeks are whole above the card, so no face part is cut. A reader sees a tight tangent, not a cut. Lift the fox at least 8 wide px in the next round."
+   },
+   "D5": {
+    "result": "fail",
+    "note": "Mirror image again. Right axis wide x 1835 (front x 1368): mirror difference 8.1 (sky rows 4.2) against a median of 35.9; left axis wide x 86 (score 7.9 against median 34.5). The top right of the front shows symmetric cloud and sky shapes (a butterfly or inkblot pair) about the seam, front x 1368 to 1474, y 100 to 600; the row-torn streak texture covers the clouds (vertical gradient 9 to 11 against 5 to 7 beside the axis). The back left edge shows the same mirrored chains, ropes and rock with the streak texture."
+   }
+  }
+ ],
+ "verdict": "FAIL",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "blocking",
+   "book": "Quest-5",
+   "defect": "D2 fox scars: black stair-step fringe at the chin and bag strap; rectangular patch that cuts the right ear tip; teal halo on the left ear",
+   "evidence_path": "/home/daniebo/.cache/covers-r6/judge/Quest-5-fox-3x.png (front crop x 780..1180, y 1380..1700 at 3x); /home/daniebo/.cache/covers-r6/look/Quest-5-front-fox-2x.png",
+   "fix": "Do not inpaint the old fox place patch by patch. Use the layer method: cut the fox from the r3 picture with a clean hand-checked alpha (no black matte, 1 to 2 px feather), restore the full right ear tip, and composite it on a clean background plate. Check the fox zone at 1:1 for dark pixels outside the outline."
+  },
+  {
+   "id": "F2",
+   "severity": "blocking",
+   "book": "Adventure-7.1",
+   "defect": "D2 fox scars: ghost left ear block with black and white stripes, tan stair-step patches around the head and chin, dark red block beside the ghost ear",
+   "evidence_path": "/home/daniebo/.cache/covers-r6/judge/Adventure-7.1-fox-3x.png (front crop x 780..1180, y 1380..1700 at 3x); /home/daniebo/.cache/covers-r6/look/Adventure-7.1-front-fox-2x.png",
+   "fix": "Same layer method as F1: remove every pixel of the old fox head from the plate before the compositing; paint the left ear once; no tan or red fill outside the outline. Raise the fox at least 8 wide px so the chin leaves the card edge (D4 note)."
+  },
+  {
+   "id": "F3",
+   "severity": "blocking",
+   "book": "Quest-5",
+   "defect": "D5 mirror-image extension on the right and left; a mirrored fox fragment at the right trim; row-torn streak texture",
+   "evidence_path": "/home/daniebo/.cache/covers-r6/judge/Quest-5-mirror-right.png (top = picture, bottom = left half mirrored over the right half; both look the same); /home/daniebo/.cache/covers-r6/judge/Quest-5-front-rightedge-low-3x.png; look-r6-analyze.py output (axis wide x 1742 right, 178 left)",
+   "fix": "Paint the 178 wide px of the right side and the 178 wide px of the left side as new scenery. A mirror or reflection of the painting is not allowed, because it copies the fox next to the right trim. Do not displace rows (no slow walk); the band must keep the vertical gradient of the painting next to it (about 10 to 13), not 17 to 20."
+  },
+  {
+   "id": "F4",
+   "severity": "blocking",
+   "book": "Adventure-7.1",
+   "defect": "D1 and D5: hard vertical blue line in the sky at the top right and mirror-image symmetric clouds; same on the back left edge",
+   "evidence_path": "/home/daniebo/.cache/covers-r6/judge/Adventure-7.1-front-topright-2x.png (front crop x 1074..1474, y 0..700 at 2x); /home/daniebo/.cache/covers-r6/judge/Adventure-7.1-mirror-right.png; look-r6-analyze.py output (axis wide x 1835 right, 86 left)",
+   "fix": "Paint the 86 wide px on each side as new sky and scenery without a mirror. The sky rows 0 to 520 need no step at the seam: the column step must stay near the sky baseline (about 2.5), not 14."
+  },
+  {
+   "id": "F5",
+   "severity": "nonblocking",
+   "book": "both",
+   "defect": "Forge check-table passes both pictures although the look fails: its checks (hero boxes, fox box mean difference, band edge energy, seam step) do not test for mirror symmetry or a dark fringe around the fox",
+   "evidence_path": "/home/daniebo/Desktop/handoff/levels-5-9-cover-art-headroom-r2-2026-11-28/results/check-table.md",
+   "fix": "Add two Forge checks before a picture is called passed: (1) mirror score over the outer 260 wide px must not be a deep minimum (look-r6-analyze.py method); (2) no pixel darker than 40 on all channels within 6 px outside the fox outline. Put Quest 5 and Adventure 7.1 into the layer-method round with the 7 other books."
+  }
+ ],
+ "evidence": [
+  "git rev-parse HEAD = 64c404bc at start and at end; git log 64c404bc..HEAD is empty",
+  "python3 -I head-clearance-check.py head-clearance-r6-cabe11a5.json: books failing 0 of 11, all margins at least 40 front px (D3 numbers hold)",
+  "python3 -I look-r6-analyze.py and look-r6-evidence.py (PIL only): mirror axes, column steps, block detail, evidence crops in /home/daniebo/.cache/covers-r6/judge/",
+  "Thai: 0 Thai characters in the new scripts, the JSON and the log; the back text was judged by position only"
+ ],
+ "not_checked": [
+  "print PDFs of the two books (not in the scope of this look check; a PDF carries the defects of its PNG)",
+  "the other 9 books (Green rebuilt only these two in cabe11a5)",
+  "hero pixel equality was taken from Green and Forge, not re-measured"
+ ],
+ "ratings": [
+  {"axis": "correctness", "score": 2, "evidence": "Heads pass (head-clearance-r6-cabe11a5.json, 75.9 and 71.2 front px) but the fox scars and the mirrored band remain (Adventure-7.1-fox-3x.png)."},
+  {"axis": "test_meaning", "score": 2, "evidence": "The head checker passes while the look fails; no automated test covers fringe or mirror (look-r6-analyze.py found axes at wide x 1742 and 1835)."},
+  {"axis": "scope_discipline", "score": 4, "evidence": "Green changed only the two wide pictures and the files rebuilt from them (commit cabe11a5, 6 files)."},
+  {"axis": "evidence_quality", "score": 4, "evidence": "Green's log lists sha256, margins and the look PNG paths; the Forge check-table has no mirror or fringe check."}
+ ],
+ "retry_recommendation": "escalate_human"
+}

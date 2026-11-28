@@ -1,0 +1,39 @@
+Measure Jr Green: Phase 4 head clearance, Forge request r3 (layer method), track book_covers_20261007
+Route: claude-agent/haiku. Role: measure-jr-green. No build, no test, no image call. No commit of the Forge folder (outside the repository).
+Role base HEAD: 64c404bc50c865bb6e591df27876af21119ea1b0 (git rev-parse HEAD at start). Assets commit under review: cabe11a5.
+Input: look-r6-cabe11a5.json and .log (verdict FAIL, Quest 5 and Adventure 7.1). Defects of the other 7 books: head-clearance-r5-a7c7ba2f.log, Forge check-table.md of the r2 folder.
+
+WORK
+1. Forge request r3 written: ~/Desktop/handoff/levels-5-9-cover-art-headroom-r3-2026-11-29/ (README.md, references/ with 19 files, MANIFEST.txt).
+   MANIFEST.txt sha256: be2e798b61098753a98d9f41fece6914f9d1009456fe088f69b274252956d5f0.
+   sha256sum -c MANIFEST.txt: 20 of 20 OK. No Thai text in any text file (0 files with U+0E00 to U+0E7F).
+2. plan.md: sub-line under the Head clearance task (look r6 FAIL, defects, decision, r3 folder and MANIFEST sha256). The task stays [~]. The headroom repair [b] line in Waits rewritten: 9 books wait for Forge request r3, deferred:forge.
+3. This log written before the commit.
+
+FINDINGS THAT NEED THE ORCHESTRATOR
+- Spend totals disagree. The r2 spend-log.tsv sums to 0.3842 USD (21 rows, headroom job included). The r4 results/spend-log.tsv sums to 0.2370 USD (12 rows). The orchestrator figure was 0.2370 plus 0.0614 (0.2984 USD). The request tells Forge to use the larger total (0.3842 USD) for the 0.40 USD stop rule. At that base, Forge reports before any paid call.
+  Default taken: request states both totals; Forge stops and reports first. Decision needed: which base applies, and whether a new Go is needed for the r3 round.
+
+HEAD CHECK
+- The head rule is not changed by this step. Measured values carried from head-clearance-r6-cabe11a5.json: Quest 5 75.9 px and Adventure 7.1 71.2 px (both pass).
+
+RESULT
+- Files: measure/tracks/book_covers_20261007/plan.md (2 edits), this log.
+- Forge folder: outside the repository, not committed.
+- Commit: explicit paths only (see the commit message in the handoff).
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track: book_covers_20261007
+task: Phase 4 Head clearance (kept [~]); Waits headroom repair line rewritten to deferred:forge
+route: claude-agent/haiku
+role_base_sha: 64c404bc50c865bb6e591df27876af21119ea1b0
+commits: pending (one commit: measure(plan): look r6 FAIL, 9 covers to Forge r3 layer method (track_id: book_covers_20261007))
+files: measure/tracks/book_covers_20261007/plan.md, measure/runs/book_covers_20261007/jr-green-p4-heads-r3req.log, measure/runs/book_covers_20261007/look-r6-cabe11a5.json, measure/runs/book_covers_20261007/look-r6-cabe11a5.log, measure/runs/book_covers_20261007/look-r6-analyze.py, measure/runs/book_covers_20261007/look-r6-evidence.py
+request folder: ~/Desktop/handoff/levels-5-9-cover-art-headroom-r3-2026-11-29/ (outside the repository, not committed)
+MANIFEST sha256: be2e798b61098753a98d9f41fece6914f9d1009456fe088f69b274252956d5f0
+check result: sha256sum -c MANIFEST.txt 20 of 20 OK; 0 text files with Thai characters
+handoff: Forge request r3 covers all 9 books (layer method, mirror check and dark-pixel check added). plan.md: look r6 sub-line added; Head clearance stays [~]; Waits headroom repair is [b] deferred:forge. Decision needed from the orchestrator: the spend base for the 0.40 USD stop rule. Forge's r2 spend-log.tsv sums 0.3842 USD (21 rows); the orchestrator figure was 0.2984 USD. Forge reports both and stops first if the larger total applies. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

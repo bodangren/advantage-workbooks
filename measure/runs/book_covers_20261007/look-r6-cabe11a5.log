@@ -1,0 +1,66 @@
+Look check r6: Quest 5 and Adventure 7.1 covers rebuilt from the Forge r4 headroom pictures, track book_covers_20261007
+Route: claude-agent/sonnet#xhigh (ra-quota pick vision-review, run_id 6239). Report-only. No commit. No file outside measure/runs/book_covers_20261007/ edited (evidence images in /home/daniebo/.cache/covers-r6/judge/). No Thai printed (the back text was judged by position only; 0 Thai characters in my files).
+Audited HEAD: 64c404bc (assets commit cabe11a5). HEAD did not move during the run (git log 64c404bc..HEAD is empty at the end).
+Result JSON: measure/runs/book_covers_20261007/look-r6-cabe11a5.json
+
+VERDICT: FAIL. D3 (heads) passes on both books. D2 (fox scars) fails on both. D5 (new artifact) fails on both: the extension of the sides is a mirror image of the painting. D1 fails on Adventure 7.1 (hard vertical line in the sky). D4 passes on both (minor tangent on Adventure 7.1).
+
+TABLE (pass or fail)
+              Quest 5    Adventure 7.1
+   D1 band    pass       FAIL
+   D2 fox     FAIL       FAIL
+   D3 heads   pass       pass
+   D4 chin    pass       pass (minor tangent)
+   D5 other   FAIL       FAIL
+
+1. WHAT CHANGED SINCE R5
+   The blur is gone. The band is now sharp. But the Forge repair builds it as a "sharp reflection with a slow walk": a mirror image of the painting about the old picture edge, with a row-by-row shift. The fox scars of r5 are still there, because the fox was not repainted. Both pictures are 1920 x 1280 and equal the Forge r4 files (wide sha256 1cfb9380... and 407b2550...).
+
+2. MEASURES (look-r6-analyze.py and look-r6-evidence.py, PIL only; front x = 1.56309 x (wide x - 960), front y = 1.56263 x wide y)
+   Mirror test: mean difference between the strip left of an axis and the mirrored strip right of it (50 columns, full height), the best axis against the median of all axes.
+      Quest 5        right axis wide x 1742 (front x 1222, 252 front px = 36 mm from the trim): 13.6 against 49.7. Left axis wide x 178: 10.1 against 43.9.
+      Adventure 7.1  right axis wide x 1835 (front x 1368, 106 front px = 15 mm): 8.1 against 35.9 (sky rows 4.2). Left axis wide x 86: 7.9 against 34.5.
+   A deep minimum at one column means a mirror. The two axes equal the band widths of r5 (253 and 108 front px).
+   Hard edge test, column step at the axis against a baseline 30 to 60 columns away:
+      Quest 5        full height 1.7 against 12.6 (no hard edge); sky rows 2.1 against 12.3 (no hard edge).
+      Adventure 7.1  full height 2.8 against 6.5 (no hard edge); sky rows at wide x 1834: 14.0 against 2.5 (a hard line, 5.6 times).
+   Texture of the band: vertical gradient per 20 column block, painting next to the axis against the band. Quest 5: 10 to 13 against 17 to 20. Adventure 7.1: 5 to 7 against 9 to 11. The band is sharper than the painting by 1.6 times in the vertical direction: the row shift tears the edges. Horizontal gradient is equal (12 against 11 to 13; 6 against 6).
+   Evidence: Quest-5-mirror-right.png and Adventure-7.1-mirror-right.png (top = picture, bottom = left half mirrored over the right half; the right halves match by eye).
+
+3. LOOK, BY DEFECT
+   D1 (blur band with a hard edge)
+      Quest 5: pass. No blur and no step. A faint hairline at front x 1222, y 450 to 700 only.
+      Adventure 7.1: FAIL. Hard vertical blue line in the sky at the top right, front x 1366 to 1371, y 0 to 150, and a faint dotted hairline along the same axis to about y 1400. Visible at 1x next to the star badge.
+   D2 (fox scars)
+      Quest 5: FAIL. Black stair-step fringe under the chin and along the bandana (front x 880 to 1002, y 1577 to 1637), a black arc left of the face and the bag strap (x 833 to 880, y 1510 to 1633) and on the right cheek (x 975 to 1002, y 1575 to 1620); a rectangular tan and teal patch cuts the right ear tip (x 937 to 987, y 1420 to 1460); a teal halo on the left ear.
+      Adventure 7.1: FAIL. Ghost left ear with black and white stripe fragments between the ears (x 917 to 997, y 1430 to 1577) and a dark red block beside it; flat tan stair-step patches left of the chin (x 865 to 927, y 1607 to 1663), under the right ear (x 1057 to 1117, y 1480 to 1597) and along the chin bottom (x 987 to 1070, y 1640 to 1663). Visible on the full front at 1x.
+   D3 (heads)
+      Quest 5: pass. Boy tuft top at front y 892, 75.9 px below the banner bottom (816.4); girl ponytail top y 1014. Foliage above both heads is clear. Faces whole, no cut, no duplicate limb.
+      Adventure 7.1: pass. Boy tuft top y 888, 71.2 px below the banner; girl crown y 1016. Clean sky above. Faces whole, no cut, no duplicate limb.
+      head-clearance-check.py on head-clearance-r6-cabe11a5.json: books failing 0 of 11, all margins at least 40 front px.
+   D4 (fox chin against the lower title card)
+      Quest 5: pass. Chin 37 wide px above the card top (1065.1).
+      Adventure 7.1: pass with note. The lowest chin tuft meets the card top with no gap (chin wide y 1064, 1.1 px) and the fur is clipped flat there. Eyes, nose, mouth and cheeks are whole. A reader sees a tight tangent, not a cut.
+   D5 (other artifacts)
+      Both: FAIL. Mirror-image extension (section 2). Visible results: Quest 5 has a mirrored fox fragment (cream muzzle with black fringe) at the right trim, front x 1445 to 1474, y 1550 to 1730, and symmetric trunk forks about x 1222. Adventure 7.1 has symmetric cloud and sky shapes (inkblot pair) about the seam, front x 1368 to 1474, y 100 to 600. Both fronts look rougher and posterized on the right third; both backs show the same torn streak texture and mirrored rock, chains or foliage on the left edge, with no hard edge. No colour shift between the picture and its extension; no repeated texture other than the mirror; no distorted object in the heroes.
+   Back covers: text panel, logos, badge, QR and contact block are whole on both. No Thai transcribed.
+
+4. FOR FORGE (fix notes; new Forge spend is the money gate, so the orchestrator decides)
+   F1, F2 Fox: layer method for both books. Cut the fox from r3 with a clean alpha (no black matte), remove every pixel of the old head from the plate, restore the whole right ear tip (Quest 5), paint the left ear once (Adventure 7.1), no tan or red fill outside the outline. Raise the Adventure 7.1 fox at least 8 wide px.
+   F3, F4 Sides: paint the outer bands as new scenery (Quest 5: 178 wide px each side; Adventure 7.1: 86 wide px each side; sky on top as in the r5 list). No mirror, no row shift. Keep the vertical gradient near the painting beside it. Keep the column step at the seam near the baseline.
+   F5 (nonblocking) Add to the Forge checks: a mirror score over the outer 260 wide px (no deep minimum) and a dark-pixel test within 6 px outside the fox outline. The current table passed both pictures because it does not test these.
+
+5. NOT CHECKED
+   The print PDFs of the two books; the other 9 books (not rebuilt in cabe11a5); hero pixel equality (taken from Green and Forge, checked by eye only).
+
+Commands: git rev-parse --short=8 HEAD; python3 -I look-r6-analyze.py; python3 -I look-r6-evidence.py; python3 -I head-clearance-check.py head-clearance-r6-cabe11a5.json. Files (sha256, first 16): look-r6-analyze.py e6c19e387a415d8c; look-r6-evidence.py 3a979ee18d7b7594.
+Evidence images: /home/daniebo/.cache/covers-r6/judge/ (Quest-5 and Adventure-7.1: mirror-right, fox-3x, chin-4x, front-topright-2x; Quest-5-front-rightedge-low-3x).
+
+MEASURE_AGENT_RESULT
+role: look-check
+status: fail
+verdict: FAIL
+files: measure/runs/book_covers_20261007/look-r6-cabe11a5.json, measure/runs/book_covers_20261007/look-r6-cabe11a5.log, measure/runs/book_covers_20261007/look-r6-analyze.py, measure/runs/book_covers_20261007/look-r6-evidence.py
+handoff: FAIL on both books. D3 heads pass. D2 fox scars fail on both (black fringe and cut ear on Quest 5; ghost ear and tan patches on Adventure 7.1). D5 fails on both: the Forge band is a mirror image of the painting (right axis front x 1222 and 1368; left axis wide x 178 and 86), with a mirrored fox fragment at the Quest 5 right trim. D1 fails on Adventure 7.1 (hard vertical line in the sky at the top right). D4 passes (Adventure 7.1 chin touches the card, face intact). Default: send both books back to Forge in the layer-method round with the 7 other books (new Forge spend is the money gate, retry_recommendation escalate_human); keep the Head clearance task [~]; do not update the handoff folder; keep the HOLD. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
