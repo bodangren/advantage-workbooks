@@ -1,0 +1,32 @@
+Route: claude-agent/haiku (Measure Jr Green, Phase 4 head clearance)
+Route deviation, recorded: the cover data carry Thai, so the PM Thai rule takes precedence over the ra-quota route trial (same as the LINE QR Green). No Thai printed to the shell or the logs.
+phase_base_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: 9fe6d9c89939cdca3c6987e07751150dcd53f909
+Commits: assets 2258b475, plan fa9582b957fa1dea2d95dd93c47b9c03b72e3da3 (log: this commit)
+Spend (Forge): spend-log.tsv holds 2 calls, both for Quest 5 (0.043 + 0.0184 = 0.0614 USD). No spend log for the other 8 pictures. The manifest has no spend field. Total not stated by Forge; inside the 0.40 USD stop only if the 8 other pictures cost 0.3386 USD or less.
+Inputs: 9 Forge PNGs in results/, each 1920 x 1280, RGBA (color type 6), sha256 equal to manifest.json. The old wide pictures were RGB. The rebuilt fronts and backs are RGB, 1474 x 2000.
+Build: one heavy-run (HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400), make-cover.ts <book> --front --back and --print for quest-5, quest-6.1, quest-6.2, adventure-7.1, 8.1, 8.2, 8.3, 9.1, 9.2. Every call exit 0. Live Origins 3.2 and Quest 4 files not written. Log: ~/.cache/covers-heads-green/build.log.
+Print PDFs: 9 files to ~/Desktop/print-ready/; make-pdfx --check "All checks pass" for each (9 of 9).
+Tests (one heavy-run each):
+- set -o pipefail; CI=true npx vitest run cover covers quest-cover storytime-print-covers __tests__/covers-qr-link.test.ts: exit 0, 31 files, 620 tests pass. No test pinned the old wide sha.
+- npx tsc --noEmit: exit 0.
+- eslint: not run, no code changed.
+- make-pdfx --check: 9 of 9 pass.
+Self-check (arithmetic, not the acceptance measure): new head top = placed y + scale x old head top, from manifest.json and head-clearance-194a9eb4.json. Range 567.7 to 569.0 wide px against a target of 568 and a rule line of 548.1. Quest 6.1 (567.9) and Adventure 9.2 (567.7) are under the target by 0.1 and 0.3 px.
+Wide sha256 old -> new: see plan.md evidence under the head clearance task.
+handoff: ~/Desktop/handoff/levels-5-9-covers-2026-11-28/ (9 front, 9 back, 9 print replaced; HOLD line kept; status line changed); MANIFEST.txt sha256 a83d78ccf907a0dd5b584974132e9a633966aa34c5fbdcda3350c4218a08ddaa (34 lines, sha256sum -c OK).
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: book_covers_20261007
+phase: Phase 4 (later; separate approval): levels 5–9 [phase_base_sha: 174e3e2f]
+baseline_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: 9fe6d9c89939cdca3c6987e07751150dcd53f909
+commits: 2258b475 (assets, 27 files); fa9582b957fa1dea2d95dd93c47b9c03b72e3da3 (plan)
+tests_run: vitest 31 files 620 pass (exit 0); tsc exit 0; make-pdfx 9 of 9 pass; eslint not run (no code changed)
+files_changed: assets/PA-{Quest-5,Quest-6.1,Quest-6.2,Adventure-7.1,8.1,8.2,8.3,9.1,9.2}-{wide.png,Front Cover.png,Back Cover.png}; ~/Desktop/print-ready/ 9 PDFs (outside repo); handoff folder (outside repo)
+plan_updates: Head clearance task [~] with evidence; Waits headroom line [b] to [x]
+known_failures: none in gates. Head clearance is not yet re-measured: head-clearance-check.py is the judge's step. Quest 6.1 and Adventure 9.2 are 0.1 and 0.3 px under the 568 target by arithmetic (above the 548.1 rule). Forge spend log covers Quest 5 only (0.0614 USD).
+handoff: judge runs head-clearance-check.py on the 9 new wide pictures and the 11 fronts; Daniel approves the look; print order stays Daniel's money gate.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
