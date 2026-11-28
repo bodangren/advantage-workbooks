@@ -1,0 +1,55 @@
+Route: claude-agent/sonnet#xhigh
+Route deviation: the covers carry Thai approved by Daniel, so the PM Thai rule puts this role on the Claude family. Red, Green (Haiku), the look judges, and this role are all Claude. No Thai is printed in any artifact of this run (0 Thai characters, checked by code point).
+
+Verdict: PASS. No blocking finding. 6 nonblocking findings.
+Accepted HEAD: c49b74eb395dd9e71d92f7c22322df49a1b58f4f. phase_base_sha 174e3e2fb83ac374b157a37db5cd82e83879851a.
+role_base_sha: c49b74eb (the brief gave none; this gate-only role starts at the audited head).
+The repo HEAD is b6ba1b1f. The audited head is an ancestor. The commits after it touch only the Storytime unit 2 plan and runs.
+Commits allowed after the last look judge (9113476e): 0123e388 (measure/runs only) and c49b74eb (plan.md, 2 added lines that record the result).
+The plan.md change is outside the literal test-only exception. The product bytes are identical, so this run allows it.
+This role cannot commit. The orchestrator commits the artifacts and the helper scripts.
+
+Gate results
+- Plan: 12 Phase 4 tasks and 1 Waits task, all [x]. Each first line holds a commit sha that resolves. No [ ], [~], or [b] marker. PASS.
+- Red before Green, copy check: Red 2eb086d6, Green 101cf6e9 (check.ts only). Red re-run at 2eb086d6: exit 1, 12 failed, 16 passed. PASS.
+- Red before Green, title fit: Red 56d851b5, Green 9ce1fc79 (template.ts and 3 PNG files). Red re-run at 56d851b5: exit 1, 5 failed, 13 passed. PASS.
+- No test weakened. The covers-contract.test.ts line is a message-form change. The R15 change is a scope change (F4). PASS.
+- Mutants: 12 of 12 caught on check.ts and template.ts, run twice. Control exit 0. PASS.
+- Cover tests in the repo path (30 files): 568 passed. This equals the plan claim. PASS.
+- Cover tests in a clean clone (29 files, the brief's globs): exit 1. 17 failed, 510 passed, 20 skipped. After the pictures symlink: 8 failed. The 8 pin tests are path-bound and independent of this phase (F3). NOT GREEN IN A CLEAN CLONE; the cause is outside the phase.
+- eslint lib/covers: exit 0. tsc --noEmit: exit 0. PASS.
+- Rebuild of 11 covers from the audited code: 22 of 22 PNG files byte-identical to assets/. 11 PDFs pixel-identical to the handoff. PASS.
+- Handoff: MANIFEST sha256 901ba75f437cfeb4e3b66069948c601ee8e5539ad31bf2e0d740b288d8310698; 34 of 34 OK; 22 PNGs equal assets/; 11 PDFs pass (2 pages, 594.96 x 808.08 pt, fonts embedded, 0 Type 3). PASS.
+- Thai: 37 of 37 approved lines equal the cover data. 0 mismatches. PASS.
+- Spend: 0.35 USD of Daniel's 0.40 USD go. 0.15 USD of the PM GO stop of 0.25 USD. Total 0.50 USD (F2). PASS on arithmetic; F2 open.
+- Older books: no change since 174e3e2f in the 10 PNGs, the kit, and the fonts. The 2 older print PDFs keep their 2026-10-25 times. PASS.
+- Review B: not applicable. Review C: not applicable. The pipeline is file-only: 2 pure TypeScript modules, 11 JSON files, 33 PNG files. No auth, no network, no secret, no user input, no route, flag, or option.
+- UX: look judges r1 (fail, 5 blockers, remediated), r2 (pass), r3 (pass). The judged file hashes equal the audited head files. PASS with F6.
+- A3, A4, A6, A7: no finding. A5: the plan claims match, except the stale lines in F5.
+
+Findings (all nonblocking)
+F1 [Major] No Review A result and no adversarial result exist for Phase 4. The brief names neither. Orchestrator: record the waiver, or run both on c49b74eb.
+F2 [Major] Total spend is 0.50 USD. Daniel's figure is 0.40 USD. The extra 0.10 USD rests on the PM GO. PM: ask Daniel to confirm, and record the task id.
+F3 [Major] Storytime quest-cover pin tests fail in a clean clone at another path. The HTML hash embeds an absolute path (cover-quest.ts:3004). The gitignored pictures folder is also absent from a clone. Same failures at the phase base. Storytime owner.
+F4 [Nit] The R15 rescope is a narrower guard. A Storytime commit with another track id passes it (probe). Intent kept. Storytime owner.
+F5 [Nit] plan.md keeps 2 superseded progress lines and says Daniel's approval of the PNGs follows. The look judge replaced that step under the PM orders. The plan pins test counts. Build session.
+F6 [Nit] Open look notes for Daniel and the printer proof: crystal end down on Adventure 7.1 and 9.3, hair touching the banner, CMYK shift, QR not decoded, badge close to the trim. Same-family limit for the judges and this role.
+
+Role independence: this role shares the Claude family with Red, the look judges, and the Green model family. The PM Thai rule forces this. Daniel's look and the printer proof are the outside check.
+
+Files written (all under measure/runs/book_covers_20261007/): the JSON, this log, and the helper scripts phase-acceptance-p4-{handoff-check,thai-check,plan-check,judge-hash-check,contact,rebuild-compare,mutants,r15-probe}.py, phase-acceptance-p4-rebuild.sh, and a withdrawn phase-acceptance-p4-pdfcmp.py (a note only).
+Scratch (outside the repo): /home/daniebo/.cache/covers-p4-accept/ (clone, 5 worktrees, rebuild output, contact sheets).
+
+MEASURE_AGENT_RESULT
+role: measure-phase-acceptance
+status: complete
+track: book_covers_20261007
+phase: Phase 4 (later; separate approval): levels 5–9
+commits: none (this role cannot commit)
+tests_run: clean clone c49b74eb: cover tests exit 1 (17 failed, 510 passed, 20 skipped; after a pictures symlink 8 failed, all path-bound Storytime pins, F3); repo path vitest run cover covers quest-cover storytime-print-covers exit 0 (30 files, 568 passed); eslint lib/covers exit 0; tsc --noEmit exit 0; Red at 2eb086d6 exit 1 (12 failed, 16 passed); Red at 56d851b5 exit 1 (5 failed, 13 passed); rebuild of 11 books exit 0 (22 of 22 PNG byte-identical, 11 PDF pixel-identical); mutants 12 of 12 caught; R15 probe as expected
+files_changed: measure/runs/book_covers_20261007/phase-acceptance-p4-c49b74eb.json; measure/runs/book_covers_20261007/phase-acceptance-p4-c49b74eb.log; 10 helper scripts named above in measure/runs/book_covers_20261007/
+plan_updates: none
+known_failures: F3 (8 Storytime pin tests fail in a clean clone at another path; they pass in the repo path and fail the same way at 174e3e2f); no failure caused by this phase
+handoff: No blocker. The orchestrator commits the artifacts. Decide F1 (waive Review A and adversarial for this file-only phase, or run both on c49b74eb). Send F2 to the PM so Daniel confirms the 0.50 USD total. Send F3 and F4 to the Storytime owner or measure/tech-debt.md. Send F5 to a build session. Print order stays Daniel's money gate. Daniel looks at the 11 covers and the printer proof before print.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
