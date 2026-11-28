@@ -81,7 +81,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       say "left half = back cover" (Muse then draws a divider); say "one continuous painting, no
       divider"; give the hero size by place (heads at the middle of the height, feet one sixth above
       the bottom). Cut: 1886 × 1280 → two pages of 943 × 1280 (about 114 ppi) (evidence: the text above; Muse chosen 2026-10-07)
-- [b] Task: One wide picture (R8) (deferred:forge: waits for the Muse renders) for each of Quest 5, Quest 6.1, 6.2, and Adventure 7.1–9.3, from
+- [x] Task: One wide picture (R8) for each of Quest 5, Quest 6.1, 6.2, and Adventure 7.1–9.3, from
       `docs/content-plans/primary-cover-art-plan.md`; Daniel approves each picture. Money gate
       open: Daniel said "Go" (Google Tasks item TEpCMklwY2YxSXZvV3gtSA, 2026-11-27, relayed by
       the PM): up to 0.40 USD for 11 pictures through Muse via Forge. The plan has 11 rows: Quest
@@ -91,6 +91,13 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       b456a12c8b1a48f5625607e9810556a508040400e87d5a4a36ee6ef0e92d99e2). Workbooks spends 0 USD;
       Forge logs every paid call and stops at the limit. Evidence class: owner-approved (money
       gate), peer-report (Forge results)
+      Evidence: Forge results folder `~/Desktop/handoff/levels-5-9-cover-art-results-2026-11-27/results/`
+      (11 pictures, 1920 x 1280, RGB PNG; `check-table.md`: 11 accepted, 0 rejected, the 7 request checks
+      pass for each; the one note is the Quest 6.2 guardian creature in the left part, far from the
+      middle line). `spend-log.md`: total 0.35 USD (35 paid calls of 0.01 USD, 1 failed call at 0 USD),
+      within Daniel's 0.40 USD go. Copied to `assets/PA-<Book>-wide.png` at 44e48f12 (sha256 of each
+      picture equals the Forge file). The vision look judge approval of the pictures follows
+      (PM order 2026-11-28 14:40).
 - [x] Task: Readiness without art (no spend) bc70cd9d: a dry build of the 11 level 5–9 covers (Quest 5, 6.1, 6.2, Adventure 7.1, 7.2, 8.1, 8.2, 8.3, 9.1, 9.2, 9.3) with a neutral placeholder picture: front and back PNGs, the copy check, and the print PDF to a test folder; list every data or code gap that blocks a one-command build when the Muse art lands.
       Evidence: `readiness-2026-11-28.md` (table for each book, 5 gaps, the one-command build, Daniel's approvals).
       Placeholder art, scratch root with stand-in Quest 4 back text: the 11 fronts build; Quest 5, 6.1, 6.2
@@ -121,9 +128,25 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       Evidence class: owner-approved. `series.json` has no approval field, so the approval is
       recorded here only. Cover tests pass (4 files, 27 tests)
       Thai approved by Daniel, Ok, 2026-11-27 (Task VlU5RDhUcnp2QnI2YXpNVA); commit d71d0abf; A2 badge commit 8ae5985
-- [~] Task: Build the Adventure covers (7.1 to 9.3) when the Muse art lands. Input: the Forge
+- [x] Task: Build the Adventure covers (7.1 to 9.3) when the Muse art lands. (commit 44e48f12) Input: the Forge
       request folder `~/Desktop/handoff/levels-5-9-cover-art-request-2026-11-27/` and its results
-- [ ] Task: Covers for each book
+      Evidence: commit 44e48f12 (`feat(covers)`, 33 files: 11 wide pictures, 11 front PNGs, 11 back PNGs in
+      `assets/`). One heavy-run built all 11 books (`make-cover.ts <book> --front --back`, then `--print`):
+      every call exit 0, so the copy check and the back fit passed for each book (the script fails on a
+      copy-check error or on text that is too long). No cover data text field changed. Each print PDF in
+      `~/Desktop/print-ready/Primary-Advantage-<Book>-Cover_PDFX-1a.pdf`: `make-pdfx.ts` "All checks pass";
+      poppler: 2 pages, 594.96 x 808.08 pt (Media and Trim box), 2 CMYK JPEG 2480 x 3366 at 300 ppi,
+      League Spartan Bold and Noto Sans Thai Regular embedded (CID TrueType), 0 Type 3 fonts; the front
+      and back PNGs are 1474 x 2000 RGB. The five existing books' files did not change (the Origins 3.2
+      and Quest 4 PDFs keep their 2026-10-25 times). Tests: 28 files, 529 tests pass (`cover*`, `covers*`,
+      `quest-cover*`, `storytime-print-covers*`); `tsc --noEmit` exit 0. Log:
+      `measure/runs/book_covers_20261007/jr-green-p4-build.log`
+- [x] Task: Covers for each book (commit 44e48f12)
+      Evidence: all 11 built, 0 failures. Handoff folder `~/Desktop/handoff/levels-5-9-covers-2026-11-28/`
+      (`front/` 11 PNGs, `back/` 11 PNGs, `print/` 11 PDF/X-1a, README.md, MANIFEST.txt sha256
+      a32a6c0345c5b67407b21c9074e6575ded308bfd93b7d2350f53fc2be69aab96, 33 files, `sha256sum -c` OK).
+      The vision look check and Daniel's approval of the front and back PNGs follow; the print order is
+      Daniel's money gate
 
 ## Later: Reading Advantage (Secondary) covers (not in this track)
 
