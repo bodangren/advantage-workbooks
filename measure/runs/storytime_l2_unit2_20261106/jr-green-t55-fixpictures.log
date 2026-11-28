@@ -1,0 +1,40 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (task 5.5, fix batch of the Forge audit fix pictures, proof v4)
+status: partial (6 rows placed and proof v4 built; 14 card pictures blocked, see handoff)
+route: claude-agent/sonnet#high
+deviation: the route is claude-agent/sonnet#high and not the ra-quota route trial, because the unit 2 week files hold Thai and the PM Thai rule takes precedence. No Thai is printed in any file of this batch. No Red, no coder, no maker or schema change.
+phase_base_sha: 2217e11ec0ace52b45103df6ed5319b493fae783
+role_base_sha: 97c78197583c8a68c728c91b367b550b27428425
+commits: 48b96573 (placement record and script), c8f3299c (plan), and the commit that holds this log (see the reply)
+tasks:
+  5.5: stays [~]; the re-audit decides. Fix batch sub-line added.
+  Waits line "audit fix pictures request": [b] to [x] (commit 48b96573).
+rows placed (6): l2-w12-story-page-dad-said-get-off (M-2), l2-w11-story-page-pip-sat-on-top (M-3), l2-w14-check-row-foot, l2-w13-check-row-dot, l2-w13-check-row-mop (line only), l2-w11-check-row-egg (n-3). The foot, dot, and egg cards follow their check rows.
+placement: git-ignored folder content/storytime/l2/print/pictures/; version 2 candidate and selectedVersion 2 in manifest.json for each row (unit 1 pattern); each file equals the Forge manifest SHA-256 (28 of 28 Forge files check OK); manifest before 5af520ea..., after 0abd8872...; only the 6 jobs changed, the 230 unit 1 jobs and the batches are equal to the backup. SHA-256 list: measure/runs/storytime_l2_unit2_20261106/fix-pictures-placement.md.
+not placed:
+  - 14 card pictures (hand, leg, elbow, man, pan, hen, top, tag, peg, plane, box, bike, truck, chair): the card kit counts a picture row only when color and line art both resolve (storytimeDeliveredPictures in card-kit.ts), these words have no card row in u2/card-pictures.json and the unit 2 list, and Forge delivered color only (lineArt false in requests.json). Placing them needs a data change plus line art from Forge, or a change of the delivered rule in card-kit.ts (a maker change; Red first).
+  - ten (2 files): decision (c); neither file shows a numeral. Back to Forge.
+  - the rejected chair view: decision (d).
+back to Forge: ten rows (l2-w10-check-row-ten, l2-w11-check-row-ten; audit M-4, numeral 10); line art for the 14 card pictures if the delivered rule stays; m-4 (skirt) and m-5 (Read it thumbnails p58, p112) have no Forge row.
+proof v4: ~/Desktop/handoff/storytime-l2u2-proof-v4-2026-11-28/ (95 files; sha256sum -c 95 of 95 OK); MANIFEST.txt SHA-256 506b262bfa139125ade9ab407a7a55c4f15e8fe005825a65f3d907fc990685b4; print folder ~/Desktop/print-ready/storytime/proof-l2u2-v4/
+builds (each in its own heavy-run, HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400, exit 0): student book --final --version 4 (136 pages); 14 A3 readers --a3-color --version 4; fold test --workbook --version 4 (84 pages); card kit --version 4 (A5 10, A6 47, stickers 1). The teacher book, covers, lead sheet, step map, text gate, and English diff are v3 copies.
+pages that differ from v3 (pixel and text-layer compare; t55-v4-page-diff.py): student book p40, p42, p55, p72, p76, p78, p96, p130, p133, p134, p136; fold test p35, p46; A3 readers The Den p8 and The Hen and the Hat p9; card kit A6 p6, p7, p9, p11, p13. No text-layer difference on any page. These are exactly the pages of the fixed rows.
+gates:
+  PRINT_GATE: exit 0 on 8 of 8 PDF/X-1a files (print-gate.txt in the folder)
+  pdffonts: all embedded, 0 Type 3
+  QR: student book 28 of 28 (check-qr.ts on a temp root with weeks 9 to 16), A3 readers 14, cover LINE codes 2, 0 failures
+  PROJECT_CHECKS: exit 0 (check-weeks --level 2: 16 packages, 0 failed checks, 12 warnings; tsc --noEmit exit 0) t55-fix-project-checks.txt
+  PROJECT_TESTS: 2034 of 2036 pass (t55-fix-project-tests.txt, Thai characters removed from the capture); the 2 failures are F9 of storytime-unit2-phase4 and storytime-unit2-r7 (git worktree add in the full /tmp: "Could not reset index file to revision 'HEAD'"); both files pass 34 of 34 with TMPDIR on the cache disk (t55-fix-project-tests-f9.txt)
+unit 1: song.mp4 4c88951f..., song-phone.mp4 74ccefed..., unit 1 printer package MANIFEST 042c52e3... unchanged after the batch; the 230 unit 1 jobs of the picture manifest equal the backup.
+anti-patterns: A5 no "all checks pass" text in the plan without a passing exit; A6 and A7 not touched.
+open for the orchestrator:
+  1. Cards (M-5): choose between (a) Forge line art for the 14 pictures plus 14 new card rows in u2/card-pictures.json (the lists are made by the makers, so a Red check for the 229 to 243 row counts is likely), or (b) a Red change so that a card row needs only the color file (card-kit.ts prints only color).
+  2. Ten (M-4): the repository holds a numeral-10 picture, content/storytime/l2/media/w02/family/ten.jpg (D1 entry of l2-w06-check-row-ten). A D1 entry for the 2 unit 2 rows is possible, but test X1a of storytime-print-r6v2-fixes.test.ts pins the table to exactly 5 entries, so it needs a Red change. Otherwise the rows go back to Forge.
+  3. App pictures: l2/media/w11/books/2-the-den/p06.jpg and l2/media/w12/books/2-the-hen-and-the-hat/p07.jpg still show the v1 pictures. set-book-pictures.ts would update them, but Daniel's look record approval.images of 2026-11-11 covers the v1 pictures.
+  4. The re-audit (J1) of M-2, M-3, M-4, n-3 on the v4 pages, and one more pass of section D.
+dirty files of other owners: not staged (dashboard/raw.json, dashboard/AGENTS.md, video/**, other tracks' measure/runs files, --help, -.png).
+facts changed: none (no price, date, status, number, or name of a company-facing fact moved).
+final_head: the commit that holds this log
+END_MEASURE_AGENT_RESULT
