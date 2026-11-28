@@ -141,7 +141,10 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       and Quest 4 PDFs keep their 2026-10-25 times). Tests: 28 files, 529 tests pass (`cover*`, `covers*`,
       `quest-cover*`, `storytime-print-covers*`); `tsc --noEmit` exit 0. Log:
       `measure/runs/book_covers_20261007/jr-green-p4-build.log`
-- [x] Task: Covers for each book (commit 44e48f12)
+- [b] Task: Re-render the wide pictures of Adventure 7.1, 7.2, 8.1, 8.3, 9.3 (the title banner hides a hero face; look judge 2026-11-28) (deferred:spend: Daniel's money gate, about 0.15 USD, stop 0.25 USD; request ~/Desktop/handoff/levels-5-9-cover-art-rerender-2026-11-28/; the PM opens the Google Task).
+- [ ] Task: Rebuild the 5 covers from the new pictures, look judge again, update the handoff folder.
+- [ ] Task: Covers for each book (commit 44e48f12)
+      Built 11 (44e48f12); 6 pass the look judge, 5 wait for the re-render.
       Evidence: all 11 built, 0 failures. Handoff folder `~/Desktop/handoff/levels-5-9-covers-2026-11-28/`
       (`front/` 11 PNGs, `back/` 11 PNGs, `print/` 11 PDF/X-1a, README.md, MANIFEST.txt sha256
       a32a6c0345c5b67407b21c9074e6575ded308bfd93b7d2350f53fc2be69aab96, 33 files, `sha256sum -c` OK).
