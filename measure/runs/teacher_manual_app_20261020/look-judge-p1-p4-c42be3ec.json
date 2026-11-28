@@ -1,0 +1,395 @@
+{
+  "role": "ux-browser look judge",
+  "track": "teacher_manual_app_20261020",
+  "audited_head_sha": "c42be3ec6cfd4e6cb3a27188a855795d998519d1",
+  "route": "claude-agent/sonnet#xhigh (ra-quota pick vision-review, run_id 6107)",
+  "run_id": 6107,
+  "date": "2026-11-28",
+  "scope": "Report-only look judge for the four open tasks 'Measure - User Manual Verification' of Phases 1 to 4. No rebuild, no commit, no plan edit. App facts against live code (PR session) and Thai wording (Daniel) are out of scope. No Thai text is printed in this artifact.",
+  "files": [
+    {
+      "path": "~/Desktop/print-ready/teacher-manual/Primary-Advantage-Origins-3.1-Teachers-Manual-TH.pdf",
+      "role": "live app text (packet part 3)",
+      "sha256": "9810aa41dd2c9011f35f364382cef3b548d8605eacc4168c481b76710e6437c2",
+      "bytes": 4084432,
+      "pages": 182,
+      "page_size": "594.96 x 841.92 pts (A4), all 182 pages",
+      "fonts": "11 embedded CID TrueType (Sarabun x4, Open Sans x6, Liberation Sans x1); 0 Type 3",
+      "producer": "Skia/PDF m153 (HeadlessChrome 153)"
+    },
+    {
+      "path": "~/Desktop/print-ready/teacher-manual/Primary-Advantage-Origins-3.1-Teachers-Manual-TH-after-deploy.pdf",
+      "role": "after-deploy text (packet part 3b)",
+      "sha256": "816e5a05f5ab3d729a7173283dd9bb45a876f405e06b110f98a05af203ef3c07",
+      "bytes": 4157131,
+      "pages": 182,
+      "page_size": "594.96 x 841.92 pts (A4), all 182 pages",
+      "fonts": "11 embedded CID TrueType (same set); 0 Type 3",
+      "producer": "Skia/PDF m153 (HeadlessChrome 153)"
+    },
+    {
+      "path": "~/Desktop/print-ready/teacher-manual/DRAFT-2026-10-20-Primary-Advantage-Origins-3.1-Teachers-Manual-TH.pdf",
+      "role": "extra file in the folder, not in the brief; checked only for the plan claim 'same content as part 3'",
+      "sha256": "8355bb62c6993cb4dbf46e4e44176e7c01c9fe2d0c720154aff573c8332681db",
+      "bytes": 4084261,
+      "pages": 182,
+      "note": "0 pages differ in text from the live file; sha differs only by the PDF creation time (05:50:04 vs 05:57:59 on 2026-10-21)"
+    }
+  ],
+  "method": {
+    "renders": "pdftoppm 50 dpi for every page of both PDFs (16 contact sheets each, 12 pages per sheet, built with PIL because ImageMagick montage is not installed); pdftoppm 100 dpi for every live page and for the 7 differing after-deploy pages; all 16 live sheets and every page of the app section (3 to 13) viewed by eye; grayscale copies of pages 4 and 11 viewed for the office-printer case",
+    "text": "pdftotext -layout per page; CJK U+4E00..U+9FFF and U+3400..U+4DBF; markup tokens; step names; footers; last line of each page",
+    "colour": "pdftocairo -svg per page; fill colour of every glyph; gradient, filter, mask, opacity and image counts",
+    "margins": "ink bounding box of each 100 dpi page; footer gap measured from body bottom to footer top",
+    "diff": "pdftotext per-page diff (exact and whitespace-normalised) and 50 dpi pixel diff of the two PDFs",
+    "labels": "every quoted Thai string of the manual checked as a substring of monorepo apps/primary-advantage/messages/th.json (read only)",
+    "heavy_runs": "render.py, colors.py and gaps.py ran through heavy-run.sh with HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400; outputs in /home/daniebo/.cache/tm-look/"
+  },
+  "facts_by_tool": {
+    "cjk_ideographs_U4E00_9FFF": {
+      "live": 0,
+      "after_deploy": 0
+    },
+    "cjk_ext_A_U3400_4DBF": {
+      "live": 0,
+      "after_deploy": 0
+    },
+    "AI chatbot": {
+      "live": 0,
+      "after_deploy": 0
+    },
+    "Reading Advantage app": {
+      "live": 0,
+      "after_deploy": 0
+    },
+    "Reading Advantage (any case, any form)": {
+      "live": 0
+    },
+    "<span": {
+      "live": 0,
+      "after_deploy": 0
+    },
+    "closing tag, class=, &nbsp;, &amp;, undefined, NaN, template braces": {
+      "live": 0,
+      "after_deploy": 0
+    },
+    "placeholder": {
+      "live": 0,
+      "after_deploy": 0
+    },
+    "emoji or pictograph code points in text": {
+      "live": 0,
+      "after_deploy": 0
+    },
+    "standalone word AI": {
+      "live": 1,
+      "where": "page 4, a note saying the book's AI-advice task is not used by this manual (a negative mention, no promise)"
+    },
+    "in-app (online) boxes": 56,
+    "in-app boxes with a quoted app label": 56,
+    "distinct app labels used in the boxes": 10,
+    "lessons with all 13 step names": "14 of 14 (each of the 13 step names occurs 14 times)",
+    "footers": "pages 2 to 182: 181 of 181 end with a footer whose number equals the page number (live and after-deploy); page 1 (cover) has none",
+    "differing pages live vs after-deploy": {
+      "text_exact": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        12,
+        13
+      ],
+      "text_whitespace_normalised": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        12,
+        13
+      ],
+      "pixel_50dpi": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        12,
+        13
+      ],
+      "pixel_identical_pages": 175
+    },
+    "text_colours": {
+      "total_glyphs": 187669,
+      "black_000000": 98428,
+      "gray_555555": 25350,
+      "slate_374151": 17797,
+      "green_228b22 (contrast 4.39 vs white)": 15530,
+      "brown_78350f": 14602,
+      "gray_444444": 8283,
+      "brown_92400e": 2912,
+      "gray_777777 (contrast 4.48 vs white)": 2142,
+      "white (on green step chips)": 2002,
+      "other_colours_333333_666666_8b4513_4b5563": 623,
+      "lightest_text_colour": "#777777; nothing lighter",
+      "gradient_filter_mask_opacity_lt_1": 0,
+      "raster_images": "14, on pages 4 to 13 (the app screenshots)"
+    },
+    "margins_mm_from_page_edge": {
+      "left_min": "17.3 (page 14)",
+      "right_min": "17.8 (page 3)",
+      "top_min": "16.8 (page 7)",
+      "body_bottom_min": "18.8 (page 10)",
+      "footer_ink_from_bottom_edge": "13.2 to 13.5 on pages 2 to 182",
+      "blank_pages": 0
+    },
+    "footer_gap_mm_body_to_footer": {
+      "live_min": "1.3 (page 10)",
+      "live_below_4mm": [
+        [
+          10,
+          1.3
+        ],
+        [
+          11,
+          3.8
+        ]
+      ],
+      "after_deploy_diff_pages": {
+        "6": 4.1,
+        "8": 2.5,
+        "4": 49.8,
+        "5": 60.2,
+        "7": 45.7,
+        "12": 53.6,
+        "13": 29.0
+      }
+    }
+  },
+  "phase_results": [
+    {
+      "phase": "Phase 1: Office print path",
+      "verdict": "pass",
+      "items": [
+        {
+          "page_or_area": "all 182 pages, both PDFs",
+          "verdict": "pass",
+          "notes": "pdfinfo: every page 594.96 x 841.92 pts (A4)"
+        },
+        {
+          "page_or_area": "margins, all pages",
+          "verdict": "pass",
+          "notes": "Body ink at least 16.8 mm from every edge (top 16.8 p7, left 17.3 p14, right 17.8 p3, bottom 18.8 p10); page 1 has no ink inside 15 mm. The footer line sits 13.2 to 13.5 mm from the bottom edge (see nonblocking N1)."
+        },
+        {
+          "page_or_area": "emoji",
+          "verdict": "pass",
+          "notes": "0 emoji or pictograph code points in the text; icons (period clock, in-app, spelling pencil, star rating, check squares) draw as vector shapes"
+        },
+        {
+          "page_or_area": "gradients, shadows, transparency",
+          "verdict": "pass",
+          "notes": "SVG scan of all 182 pages: 0 gradient, 0 filter, 0 mask, 0 fill or stroke opacity below 1; the only rasters are the 14 screenshots on pages 4 to 13"
+        },
+        {
+          "page_or_area": "fonts",
+          "verdict": "pass",
+          "notes": "pdffonts: 11 fonts, all embedded and subset, all CID TrueType, 0 Type 3 (same in both files)"
+        },
+        {
+          "page_or_area": "office printer readability",
+          "verdict": "pass",
+          "notes": "Most text is black (98,428 of 187,669 glyphs) or dark (#374151, #444444, #555555: contrast 7.5 to 10.3 vs white). Tinted note boxes carry dark brown text (contrast 7.1 to 9.1). Lightest text is #777777 (2,142 glyphs, 52 pages, student-view sample cards only, see N3). Grayscale views of pages 4 and 11: screenshot marks and numbers stay clear. Box meaning does not depend on colour: each box has a text title."
+        },
+        {
+          "page_or_area": "CJK in Thai output",
+          "verdict": "pass",
+          "notes": "0 ideographs in both files"
+        }
+      ]
+    },
+    {
+      "phase": "Phase 2: App text",
+      "verdict": "pass",
+      "items": [
+        {
+          "page_or_area": "online (in-app) box of each period, 14 lessons x 4 periods",
+          "verdict": "pass",
+          "notes": "56 boxes; each has at least 1 quoted app label. 10 distinct labels (the mark-step button 56 times, projector 28, read-lesson 14, show-answer 14, whole-class game 14, lesson plan 14, class progress 14, mark-taught 14, assigned work 14, my work 14). All of these are strings of monorepo apps/primary-advantage/messages/th.json. The 41 quoted strings not found there are teacher classroom phrases, student goal sentences, or line-wrap artefacts of pdftotext, not app labels."
+        },
+        {
+          "page_or_area": "banned phrases",
+          "verdict": "pass",
+          "notes": "'Reading Advantage app': 0; 'Reading Advantage' in any form: 0; 'AI chatbot': 0; chatbot and the Thai word for chat: 0. One standalone 'AI' on page 4 states that an AI-advice task of the book is not used by this manual."
+        },
+        {
+          "page_or_area": "13 printed steps",
+          "verdict": "pass",
+          "notes": "14 lesson headings (1 to 14); each of the 13 step names occurs 14 times; the page 3 table lists the 13 book steps"
+        }
+      ]
+    },
+    {
+      "phase": "Phase 3: The new app section",
+      "verdict": "pass",
+      "items": [
+        {
+          "page_or_area": "section present, pages 3 to 13",
+          "verdict": "pass",
+          "notes": "Heading on page 3 (Thai for 'Primary Advantage app: how teachers use it'). Order: needs, sign-in (p4 to 5), find the class (p5), start the class and picture passwords (p6), assign the class book and teach (p7 to 10), after the lesson (p9), homework (p11), class sheet and QR cards (p12 to 13)."
+        },
+        {
+          "page_or_area": "14-to-13 step map",
+          "verdict": "pass",
+          "notes": "Page 3: explanatory sentence and a 13-row table; book steps 9 and 10 each map to 2 app steps (9 and 10; 11 and 12); book step 11 shows 'not in the app'"
+        },
+        {
+          "page_or_area": "screenshots: captions",
+          "verdict": "pass",
+          "notes": "14 of 14 screenshots have a caption line: p4, p5 (2), p6, p7, p8 (2), p9, p10 (2), p11 (2), p12, p13"
+        },
+        {
+          "page_or_area": "screenshots: marked boxes",
+          "verdict": "pass",
+          "notes": "12 of 14 carry black rounded boxes with numbered circles that match the numbers in the text. Page 8 second image (lesson guide frame) and page 10 first image (progress table) have a caption and no marks (see N4). The plan counts '12 marked screens'."
+        },
+        {
+          "page_or_area": "placeholder screens",
+          "verdict": "pass",
+          "notes": "0 'placeholder' text; every one of the 14 images is a real app screen; no marked-empty box left"
+        },
+        {
+          "page_or_area": "after-deploy file, pages 4 to 8, 12, 13",
+          "verdict": "pass",
+          "notes": "Sign-in and new-password screens are Thai (marks 1 to 4 and 1 to 3), the notes for teachers from the old system and for one forgotten student password are present (p5, p13), one-student password screen on p13 (marks 1 and 2). The Thai sign-in screens match the Thai text numbers."
+        }
+      ]
+    },
+    {
+      "phase": "Phase 4: Fixes and final PDF",
+      "verdict": "pass",
+      "items": [
+        {
+          "page_or_area": "fill-in blanks",
+          "verdict": "pass",
+          "notes": "0 '<span', 0 closing tags, 0 'class='; blanks print as underscore lines (for example pages 21 to 24, 28)"
+        },
+        {
+          "page_or_area": "period heading alone at a page foot",
+          "verdict": "pass",
+          "notes": "No page has a period heading as its last content line (text check, 181 pages) and none shows it on the contact sheets; where a heading is near a foot it has its starter box under it (for example pages 46 and 114)"
+        },
+        {
+          "page_or_area": "note-box title alone at a page foot",
+          "verdict": "pass",
+          "notes": "Last content line of the 113 pages with a short last line is a wrapped bullet, a label such as 'draft:' or 'P3:' with its lines, or a quote; none is a note-box title"
+        },
+        {
+          "page_or_area": "spelling title last on a page",
+          "verdict": "pass",
+          "notes": "0 pages end with the spelling title; each spelling box is followed by its sentence and the in-app box"
+        },
+        {
+          "page_or_area": "footer on every page from 2 on",
+          "verdict": "pass",
+          "notes": "181 of 181 in the live file and 7 of 7 differing pages of the after-deploy file; the number equals the page number"
+        },
+        {
+          "page_or_area": "help box contact items (page 13)",
+          "verdict": "pass",
+          "notes": "Live and after-deploy: line 1 holds the LINE id and the e-mail, line 2 holds the whole phone number; no item breaks over two lines (a trailing separator dot ends line 1, see N8)"
+        },
+        {
+          "page_or_area": "the two PDFs differ only on pages 4 to 8, 12, 13",
+          "verdict": "pass",
+          "notes": "Per-page text diff, exact and whitespace-normalised: [4,5,6,7,8,12,13]. 50 dpi pixel diff: the same 7 pages; 175 pages are pixel-identical. Both files have 182 pages."
+        },
+        {
+          "page_or_area": "plan claims",
+          "verdict": "pass",
+          "notes": "182 A4 pages each, 11 fonts, no Type 3, no placeholder, no spelling title last on a page: all confirmed. The DRAFT file has the same text as the live final (0 pages differ)."
+        }
+      ]
+    }
+  ],
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] Phase 1, margins: the footer line (page number) sits 13.2 to 13.5 mm from the bottom edge on pages 2 to 182, so 1.5 to 1.8 mm inside a 15 mm band. Body ink never comes nearer than 16.8 mm. An office printer leaves 4 to 6 mm unprintable, so nothing clips. A strict reading of 'margins of 15 mm or more' that includes the footer fails by under 2 mm. Rationale: The footer line is a page-margin-box item; it stays inside the printable area of an office printer, so no text clips.",
+    "F2 [Nit] Phase 4, spacing: a box or a caption nearly touches the footer on 4 pages: live page 10 (note box 1.3 mm above the page number), live page 11 (3.8 mm), after-deploy page 8 (caption 2.5 mm), after-deploy page 6 (4.1 mm). Median gap on the other pages is 28 mm. Legible; looks cramped. Rationale: A box edge or caption 1 to 4 mm above the page number looks cramped on paper; the text stays legible.",
+    "F3 [Nit] Phase 1, grey: #777777 text (contrast 4.48:1 vs white, about 1.1 percent of glyphs, 52 pages, for example page 28) is used for the right column of the vocabulary matching rows, the scrambled-word rows, and the instruction lines inside the student-view sample cards. Green sub-heading text #228b22 (contrast 4.39:1, 8 percent of glyphs, 170 pages) is bold and about 9 pt. Both print as mid-grey on a black-and-white printer and stay readable; neither is body text for the teacher. Rationale: Mid-grey and mid-green text prints lighter on a black-and-white printer; it is not the main teacher text, so it stays readable.",
+    "F4 [Nit] Phase 3: 2 of the 14 screenshots have a caption but no marked box: page 8 second image (lesson guide frame) and page 10 first image (class progress table). The text refers to them by name only. Rationale: The brief and the spec ask for marked boxes on screenshots; the plan counts 12 marked screens, so the 2 unmarked ones are by design.",
+    "F5 [Nit] Phase 3: on page 7 (both files) the circle for mark 2 covers the first letters of the label of the start-date field in the book-assignment form image. Rationale: A marker that hides a label letter can confuse a reader who looks for that label.",
+    "F6 [Nit] layout: 8 live pages have more than half the page blank (body ends more than 150 mm from the bottom edge): 15 (218 mm), 17 (225 mm), 19, 20, 54, 66, 122, 156. They are section or lesson ends before a planned page break; page 17 holds 3 bullets only (the end of a box that starts at the foot of page 16 with 1 bullet). In the app section the next screenshot does not fit, so pages 8, 9, 12 and 13 end 83 to 121 mm from the bottom edge; in the after-deploy file page 5 ends 78 mm from the edge. The last troubleshooting card splits over pages 181 and 182 (2 bullets each). No title is stranded. Paper use only, not a defect. Rationale: The blank space uses more pages and does not change the meaning of the manual.",
+    "F7 [Nit] Phase 2: page 4 names 'AI' once, to say the book's AI-advice task is not used. This agrees with the plan note (no AI feedback in the manual until a browser check). Rationale: The plan note says no AI feedback is in the manual; the one mention is a negative one, so no promise is made.",
+    "F8 [Nit] Phase 4: the help box on page 13 ends line 1 with a separator dot and starts line 2 with the phone item; the dot is a stray mark at the line end. Rationale: A separator dot at a line end looks like a stray mark."
+  ],
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "All four phases pass on facts by tool (pdfinfo 182 x A4, pdffonts 11 embedded, 0 Type 3, CJK count 0, footers 181 of 181, diff pages [4,5,6,7,8,12,13]); gaps are cosmetic (page 10 footer gap 1.3 mm)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "Output facts match what the track tests claim (no CJK, no banned phrase, no markup), but I did not run the track vitest suite in this look run."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The two PDFs differ only on the 7 planned pages (text and 50 dpi pixel diff); no unrelated change seen."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim in this artifact has a tool result: look-tools/facts.py, render.py, colors.py, checks.py, checks2.py, gaps.py and 16+16 contact sheets in /home/daniebo/.cache/tm-look/sheets/."
+    }
+  ],
+  "artifacts": {
+    "json": "measure/runs/teacher_manual_app_20261020/look-judge-p1-p4-c42be3ec.json",
+    "log": "measure/runs/teacher_manual_app_20261020/look-judge-p1-p4-c42be3ec.log",
+    "tools": "measure/runs/teacher_manual_app_20261020/look-tools/ (facts.py, render.py, colors.py, checks.py, checks2.py, gaps.py)",
+    "contact_sheets": "/home/daniebo/.cache/tm-look/sheets/{live,after}-pNNN-NNN.png",
+    "pages_100dpi": "/home/daniebo/.cache/tm-look/live/p100-NNN.png (all 182) and /home/daniebo/.cache/tm-look/after/p100-NNN.png (pages 4 to 8, 12, 13)",
+    "per_page_text": "/home/daniebo/.cache/tm-look/text/{live,after}.txt"
+  },
+  "status": "pass",
+  "retry_recommendation": "none",
+  "scope_notes": [
+    "the sign-in screens of the live file (pages 4 and 5) are the English screens by design, with a Thai-meaning note on page 4; the Thai screens are in the after-deploy file. The plan says this waits for the M2 retake and the deploy.",
+    "app facts against the live code, Thai wording and the 'Daniel accepts the look of each screen' step stay with the PR session and Daniel. The English working copy is not printed and not checked."
+  ],
+  "schema_version": 1,
+  "summary": "Look judge pass for Phases 1 to 4 on both Origins 3.1 Thai manual PDFs (182 A4 pages each) at head c42be3ec: no blocking finding; 8 nonblocking nits (footer 13.2 mm from the bottom edge, 4 tight footer gaps, mid-grey sample-card text, 2 unmarked screenshots, one marker over a label, blank paper, one negative AI mention, one stray dot).",
+  "evidence": [
+    "pdfinfo: 182 pages, every page 594.96 x 841.92 pts (A4), both files",
+    "pdffonts: 11 fonts embedded, 0 Type 3, both files",
+    "pdftotext: CJK 0; 'Reading Advantage' 0; 'AI chatbot' 0; '<span' 0; 'placeholder' 0; 56 in-app boxes, each with a quoted app label; 14 x 13 step names",
+    "footers: pages 2 to 182 each end with its own number (181 of 181; 7 of 7 differing after-deploy pages)",
+    "page diff live vs after-deploy: text [4,5,6,7,8,12,13]; 50 dpi pixels [4,5,6,7,8,12,13]; 175 pages identical",
+    "pdftocairo SVG scan: 0 gradient, 0 filter, 0 mask, 0 opacity below 1; 14 rasters on pages 4 to 13 (the screenshots)",
+    "contact sheets of all 182 pages (both files) and 100 dpi views of pages 3 to 13 (live) and 4 to 8, 12, 13 (after-deploy) viewed by eye",
+    "sha256 live 9810aa41dd2c9011f35f364382cef3b548d8605eacc4168c481b76710e6437c2; after-deploy 816e5a05f5ab3d729a7173283dd9bb45a876f405e06b110f98a05af203ef3c07"
+  ],
+  "commands": [
+    "pdfinfo; pdffonts; sha256sum on the three PDFs in ~/Desktop/print-ready/teacher-manual/",
+    "python3 -I look-tools/facts.py (pdftotext per page, counts, page diff): pass",
+    "heavy-run.sh -c 'python3 -I look-tools/render.py' (pdftoppm 50 and 100 dpi, PIL contact sheets, margins): pass",
+    "heavy-run.sh -c 'python3 -I look-tools/colors.py' (pdftocairo -svg glyph colours, features): pass",
+    "python3 -I look-tools/checks.py --show; checks2.py --show; blank.py: pass",
+    "heavy-run.sh -c 'python3 -I look-tools/gaps.py' (footer gaps, 50 dpi pixel diff): pass"
+  ],
+  "changed_files": [
+    "measure/runs/teacher_manual_app_20261020/look-judge-p1-p4-c42be3ec.json",
+    "measure/runs/teacher_manual_app_20261020/look-judge-p1-p4-c42be3ec.log",
+    "measure/runs/teacher_manual_app_20261020/look-tools/ (facts.py, render.py, colors.py, checks.py, checks2.py, gaps.py, blank.py, fix_json.py)",
+    "/home/daniebo/.cache/tm-look/ (renders, sheets, text)"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "confidence": "high",
+  "commits": "none (this role cannot commit)"
+}

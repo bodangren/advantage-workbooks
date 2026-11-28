@@ -1,0 +1,100 @@
+Look judge log: ux-browser look judge, Phases 1 to 4
+Track: teacher_manual_app_20261020
+Audited head: c42be3ec6cfd4e6cb3a27188a855795d998519d1 (git rev-parse HEAD at the start of the run)
+Route: claude-agent/sonnet#xhigh (ra-quota pick vision-review, run_id 6107)
+Date: 2026-11-28
+Mode: report only. No rebuild. No commit. No plan edit. No Thai text in this log.
+
+FILES (read only)
+- ~/Desktop/print-ready/teacher-manual/Primary-Advantage-Origins-3.1-Teachers-Manual-TH.pdf
+  sha256 9810aa41dd2c9011f35f364382cef3b548d8605eacc4168c481b76710e6437c2
+  182 pages, all 594.96 x 841.92 pts (A4), 11 fonts embedded, 0 Type 3
+- ~/Desktop/print-ready/teacher-manual/Primary-Advantage-Origins-3.1-Teachers-Manual-TH-after-deploy.pdf
+  sha256 816e5a05f5ab3d729a7173283dd9bb45a876f405e06b110f98a05af203ef3c07
+  182 pages, all A4, 11 fonts embedded, 0 Type 3
+- DRAFT-2026-10-20-...-TH.pdf (extra file, not in the brief)
+  sha256 8355bb62c6993cb4dbf46e4e44176e7c01c9fe2d0c720154aff573c8332681db
+  182 pages; 0 pages differ in text from the live file; only the creation time differs
+
+VERDICT PER PHASE
+Phase 1 Office print path: PASS
+Phase 2 App text: PASS
+Phase 3 The new app section: PASS
+Phase 4 Fixes and final PDF: PASS
+Blocking findings: 0. Nonblocking findings: 8 (all nits).
+
+PHASE 1 EVIDENCE
+- pdfinfo: every page is A4 in both files.
+- Margins (ink box at 100 dpi): left 17.3 mm minimum (page 14), right 17.8 (page 3), top 16.8 (page 7), body bottom 18.8 (page 10). Page 1 has no ink inside 15 mm.
+- The footer line sits 13.2 to 13.5 mm from the bottom edge on pages 2 to 182 (nit F1).
+- Emoji or pictograph code points in the text: 0. Icons are vector shapes.
+- SVG scan of all 182 pages: 0 gradient, 0 filter, 0 mask, 0 opacity below 1. The only rasters are 14 screenshots on pages 4 to 13.
+- pdffonts: Sarabun x4, Open Sans x6, Liberation Sans x1; all embedded, all CID TrueType, no Type 3.
+- Text colour (187,669 glyphs): black 98,428; #555555 25,350; #374151 17,797; #228b22 15,530 (4.39:1); #78350f 14,602; #444444 8,283; #92400e 2,912; #777777 2,142 (4.48:1, lightest); white 2,002 (on green step chips); other 623.
+- Grayscale views of pages 4 and 11: the marks and numbers stay clear.
+- CJK ideographs (U+4E00..U+9FFF and U+3400..U+4DBF): 0 in both files.
+
+PHASE 2 EVIDENCE
+- 56 online (in-app) boxes = 14 lessons x 4 periods. Each box has at least 1 quoted app label.
+- 10 distinct labels in the boxes; all 10 are strings of monorepo apps/primary-advantage/messages/th.json.
+  Counts: mark-step button 56, projector 28, read-lesson 14, show-answer 14, whole-class game 14, lesson plan 14, class progress 14, mark-taught 14, assigned work 14, my work 14.
+- Of 65 distinct quoted Thai strings in the manual, 41 are not in th.json. They are teacher classroom phrases, student goal sentences, and 3 line-wrap artefacts. None is an app label.
+- 'Reading Advantage app': 0. 'Reading Advantage' in any form: 0. 'AI chatbot': 0. Chatbot and the Thai word for chat: 0.
+- One standalone 'AI' on page 4: the note says the book's AI-advice task is not used by this manual (nit F7).
+- The 13 printed steps: 14 lesson headings; each of the 13 step names occurs 14 times; the table on page 3 lists the 13 book steps.
+
+PHASE 3 EVIDENCE
+- The section runs on pages 3 to 13. Order: needs and lesson 12 note (p3), sign-in (p4 and p5), find the class (p5), start the class and picture passwords (p6), assign the book and teach (p7 to p10), after the lesson (p9), homework (p11), class sheet and QR cards (p12 and p13).
+- The 14-to-13 step map is on page 3: explanatory sentence and a 13-row table. Book steps 9 and 10 each map to 2 app steps. Book step 11 maps to none.
+- 14 screenshots: every one has a caption. 12 have black boxes with numbered circles that match the numbers in the text. 2 have no marks: page 8 second image, page 10 first image (nit F4).
+- 'placeholder': 0. Every image is a real app screen.
+- After-deploy file: Thai sign-in and new-password screens (marks 1 to 4 and 1 to 3); a note for teachers from the old system on page 5; one-student password screen on page 13 (marks 1 and 2).
+- Nit F5: on page 7 (both files) the circle for mark 2 covers the first letters of the start-date label.
+
+PHASE 4 EVIDENCE
+- '<span': 0. Closing tags, 'class=', '&nbsp;', 'undefined', 'NaN': 0. Blanks print as underscore lines.
+- Period heading alone at a page foot: 0 pages (text check of the last line of 181 pages and a look at all 16 sheets).
+- Note-box title alone at a page foot: 0. The 113 pages with a short last line end in a wrapped bullet, a label such as 'draft:' or 'P3:', or a quote.
+- Spelling title last on a page: 0.
+- Footers: 181 of 181 pages from page 2 on end with their own number (live). The 7 differing after-deploy pages also pass. Page 1 has none, as planned.
+- Help box on page 13 (both files): line 1 holds the LINE id and the e-mail; line 2 holds the whole phone number. No item breaks over 2 lines.
+- Live vs after-deploy: text diff, exact and whitespace-normalised, gives pages [4,5,6,7,8,12,13]. The 50 dpi pixel diff gives the same 7 pages. 175 pages are pixel-identical.
+
+NONBLOCKING FINDINGS (all nits; details in the JSON)
+F1 Footer line 13.2 to 13.5 mm from the bottom edge (inside the 15 mm band by under 2 mm). Body ink never nearer than 16.8 mm.
+F2 Tight footer gap: live page 10 (1.3 mm), live page 11 (3.8 mm), after-deploy page 8 (2.5 mm), after-deploy page 6 (4.1 mm).
+F3 #777777 text on 52 pages (student-view sample cards, for example page 28) and #228b22 sub-headings on 170 pages are below 4.5:1 by a small margin.
+F4 Two screenshots without marks (page 8, page 10).
+F5 Marker 2 covers the start-date label on page 7.
+F6 Large blank areas on live pages 15, 17, 19, 20, 54, 66, 122, 156; pages 8, 9, 12, 13 in the app section. Page 17 holds 3 bullets only.
+F7 One negative mention of 'AI' on page 4.
+F8 A separator dot ends line 1 of the help box on page 13.
+
+NOT CHECKED HERE
+- App facts against the live code (PR session). Thai wording (Daniel). The English working copy. The track vitest suite (not run in this look run).
+- The four 'Measure - User Manual Verification' checkboxes in plan.md stay open. This role cannot edit plan.md or commit.
+
+TOOLS AND COMMANDS (no shell redirection)
+- pdfinfo, pdffonts, sha256sum, pdftotext -layout, pdftoppm (50 and 100 dpi), pdftocairo -svg.
+- ImageMagick is not installed, so PIL built the contact sheets.
+- look-tools/facts.py, render.py, colors.py, checks.py, checks2.py, gaps.py, blank.py, fix_json.py under measure/runs/teacher_manual_app_20261020/.
+- render.py, colors.py and gaps.py ran through heavy-run.sh (HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400). The colors.py run waited over 600 s for the heavy lock held by another session.
+- Two tool calls were denied during the run (a write of a script to /home/daniebo/.cache/tm-look/ and a shell call with rm -rf on my own scratch folder). I moved the scripts to look-tools/ and did not retry the denied commands.
+
+OUTPUTS
+- measure/runs/teacher_manual_app_20261020/look-judge-p1-p4-c42be3ec.json
+- measure/runs/teacher_manual_app_20261020/look-judge-p1-p4-c42be3ec.log
+- /home/daniebo/.cache/tm-look/sheets/{live,after}-pNNN-NNN.png (16 sheets each), /home/daniebo/.cache/tm-look/live/p100-NNN.png (182), /home/daniebo/.cache/tm-look/after/p100-NNN.png (7), /home/daniebo/.cache/tm-look/text/{live,after}.txt
+
+MEASURE_AGENT_RESULT
+role: ux-browser look judge
+status: complete
+track: teacher_manual_app_20261020
+phase: Phases 1 to 4 user manual verification (look check): Office print path; App text; The new app section; Fixes and final PDF
+commits: none (this role cannot commit)
+tests_run: pdfinfo, pdffonts, pdftotext, pdftoppm, pdftocairo and look-tools scripts (facts, render, colors, checks, checks2, blank, gaps): all ran; Phase 1 pass, Phase 2 pass, Phase 3 pass, Phase 4 pass; track vitest suite not run
+files_changed: measure/runs/teacher_manual_app_20261020/look-judge-p1-p4-c42be3ec.json, look-judge-p1-p4-c42be3ec.log, look-tools/*.py (new, untracked); renders in /home/daniebo/.cache/tm-look/
+plan_updates: none
+known_failures: none blocking; 8 nonblocking nits F1 to F8 (footer 13.2 mm from the bottom edge; footer gap 1.3 mm on live page 10; mid-grey sample-card text; 2 unmarked screenshots on pages 8 and 10; marker over a label on page 7; blank areas; one negative AI mention on page 4; stray dot in the help box on page 13)
+handoff: Look evidence supports the four open 'Measure - User Manual Verification' tasks (Phases 1 to 4). The orchestrator marks the checkboxes and commits the artifacts; this role cannot. Open for others: PR session (app facts against live code), Daniel (Thai wording, the look of each screen). Optional fix for a later pass: give the footer more room on live page 10 and 11 and after-deploy pages 6 and 8.
+END_MEASURE_AGENT_RESULT
