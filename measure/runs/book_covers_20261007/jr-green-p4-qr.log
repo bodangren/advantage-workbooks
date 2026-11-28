@@ -1,0 +1,66 @@
+Green, track book_covers_20261007, Phase 4 (levels 5–9), final acceptance F1 (the back-cover QR link).
+Route: claude-agent/haiku. Route deviation: the cover data carry Thai, so the PM Thai rule takes precedence over the ra-quota route trial. Red was claude-agent/sonnet#high (25c8b5a2, 44cabc67). No Thai was printed.
+phase_base_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a (resolves; Red 25c8b5a2 is inside phase_base_sha..HEAD).
+role_base_sha: 44cabc676a623d393dc03e300f5228dda0e12043 (HEAD at the start of this role).
+Dirty tree at the start: other owners' files (measure/runs/primary_v2_look_*, video/storytime-song/scripts/render.mjs, scratch). None staged or committed here.
+Another role committed 0a235110 (head clearance measure) and 79dd34c2 (plan) during this role. Neither was changed here.
+
+Printer reference (live ~/Desktop/print-ready/Primary-Advantage-Origins-3.2-Cover_PDFX-1a.pdf, page 2, 300 dpi):
+- Code: version 3 (29 modules), error correction Q, mask 4 (both format copies match, 0 bits off).
+- Module 9.0 px = 0.76 mm; dark box x 1704 to 1964, y 2861 to 3122 at 300 dpi.
+- The old superseded file (~/Desktop/print-ready/superseded-2026-10-25/) holds the old link.
+
+Work:
+1. Plan: Green task marked [~] before any file outside measure/ changed.
+2. Kit: dashboard/lib/covers/line-qr.ts (paintLineQr). It paints the white plate (350 x 355 px at x 1658, y 2814) and draws the LINE code (version 3, EC Q, 9 px modules) at x 1702, y 2861 in the kit. The print pipeline moves the code 2 px right, so the printed code starts at x 1704, the October place. First try at x 1704 printed 2 px right of the live code (inside-plate differences 45,051 px); x 1702 fixed it (3,896 px).
+3. extract-kit.ts calls paintLineQr after it renders back-overlay.png (spec R1). The function reproduces the Python composition pixel for pixel (0 differing bytes on the first try, at x 1704).
+4. Backs: make-cover.ts <book> --back for the 16 books (heavy-run, exit 0 for all).
+5. Print: origins-3.2 and quest-4 with --out-dir ~/.cache/covers-qr-green/print/ (heavy-run, exit 0). The 11 level 5–9 books to ~/Desktop/print-ready/ (exit 0, make-pdfx "All checks pass" for each).
+6. Handoff: 11 back PNGs and 11 print PDFs copied to ~/Desktop/handoff/levels-5-9-covers-2026-11-28/. README: HOLD line kept, status line added. MANIFEST.txt regenerated (34 lines, sha256sum -c OK).
+
+Gates (each in one heavy-run):
+- CI=true npx vitest run __tests__/covers-qr-link.test.ts: exit 0, 52 of 52 pass (Red at 25c8b5a2: 34 failed, 18 passed).
+- CI=true npx vitest run cover covers quest-cover storytime-print-covers: exit 0, 31 files, 620 tests pass.
+- npx eslint lib/covers/line-qr.ts scripts/covers/extract-kit.ts: exit 0.
+- npx tsc --noEmit: exit 0.
+- Build: exit 0 for the 16 backs and the 13 print PDFs.
+
+Printer comparison (300 dpi, page by page; live files unchanged, sha256 Origins 3.2 95b516699114ee8ddc5f…, Quest 4 e8c9d3a9ffae273ef1bc…):
+- Origins 3.2 page 1: pixel-identical (0 differing px).
+- Origins 3.2 page 2: 3,896 px differ inside the plate (max 94 of 255). 5,158 px differ outside the plate, in a ring up to 7 px from its edge (max 162; 1,226 px of 8 or more).
+- Quest 4 page 1: pixel-identical (0 differing px).
+- Quest 4 page 2: 3,922 px differ inside the plate (max 85). 5,103 px differ outside the plate, in the same ring (max 162).
+- The superseded pre-swap file differs from the live file in the same ring (5,857 px). The ring comes from the October swap, not from this change.
+- Result: page 2 is not pixel-equal. The gate asked for equal pages or a difference only inside the plate. It fails by the plate-edge ring and the code anti-aliasing.
+
+Checks on the 16 backs: each differs from HEAD only in the QR plate (web scale x 983 to 1196, y 1668 to 1890).
+
+Commits:
+- 17b55c06 first, then amended to d40cb491 (fix(covers): the back-cover QR opens the LINE account (Q-WB-20)). The amend touched only this role's commit. It holds 20 files: the kit, 16 back PNGs, line-qr.ts, extract-kit.ts.
+- e0720b5a measure(plan): the LINE QR green evidence, gate open on page 2.
+- This log commit follows e0720b5a.
+
+Kit sha256: before 77980e5659cb28e8082e28964f48996271de0b5d62af0ba0d95b2e4dc9b18e6d; after ef3a3c9e82a4d1e3793c0f0f7715c79b94ea5d3285507857439bceb7f5a7b114.
+Handoff MANIFEST.txt sha256: 41992360af767254697a19ab2489c37724376436cfb34de72c9644a2c51c35aa.
+Decode result: all 17 targets (kit and 16 backs) decode to https://line.me/ti/p/Pf7_EF98Pv.
+
+Not done here:
+- extract-kit.ts was not run end to end (it needs the Canva SVG export and Chrome). The paint step is tested on the kit; the full extract is a residual risk.
+- The live print files are not replaced. Daniel's print order stays on hold.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: blocked
+track: book_covers_20261007
+phase: Phase 4 (later; separate approval): levels 5–9 [phase_base_sha: 174e3e2f] [checkpoint: c49b74eb]
+baseline_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: 44cabc676a623d393dc03e300f5228dda0e12043
+commits: d40cb491 (fix(covers): kit, 16 back PNGs, line-qr.ts, extract-kit.ts); e0720b5a (measure(plan)); this log commit follows e0720b5a
+tests_run: covers-qr-link.test.ts exit 0 (52/52); cover covers quest-cover storytime-print-covers exit 0 (31 files, 620 tests); eslint exit 0; tsc --noEmit exit 0; build exit 0 (16 backs, 13 print PDFs)
+files_changed: dashboard/lib/covers/line-qr.ts (new); dashboard/scripts/covers/extract-kit.ts; assets/cover-kit/back-overlay.png; assets/cover-kit/README.md; assets/PA-<16 books>-Back Cover.png; measure/tracks/book_covers_20261007/plan.md; measure/runs/book_covers_20261007/jr-green-p4-qr.log; handoff ~/Desktop/handoff/levels-5-9-covers-2026-11-28/ (11 back, 11 print, README, MANIFEST); ~/Desktop/print-ready/ (11 new print PDFs and chrome/ copies)
+plan_updates: Green task [~] with commit d40cb491 and Evidence (e0720b5a). Not [x]: the printer gate is open.
+known_failures: none in the tests. Printer gate open: page 2 of Origins 3.2 and Quest 4 is not pixel-equal to the live files (inside the plate 3,896 and 3,922 px, max 94 and 85; ring outside the plate 5,158 and 5,103 px, max 162).
+handoff: Decision for the orchestrator and Daniel (product gate, not a code fix): (1) accept page 2 as printed, with the plate-edge ring and the code anti-aliasing, as the match for the live files; then the Green task goes [x] and the print order can move on; or (2) require exact pixel equality. Option 2 needs the October swap method, which is not in the repo. Recommendation: option 1. Facts changed: none. The live Origins 3.2 and Quest 4 print files are unchanged. The 11 level 5–9 print files are on hold (handoff README).
+END_MEASURE_AGENT_RESULT
+
+RESULT: FAIL
