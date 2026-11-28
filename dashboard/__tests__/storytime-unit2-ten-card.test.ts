@@ -15,6 +15,7 @@ import {
     storytimeDeliveredPictures,
     type StorytimeCard,
 } from '../lib/storytime/print/card-kit';
+import { resolveStorytimePictureFiles } from '../lib/storytime/print/picture-check';
 import { readPictureRows } from '../scripts/storytime/make-card-kit-pdf';
 
 /**
@@ -84,7 +85,7 @@ const FIX_CARDS: Record<string, { card: string; sha256: string }> = {
     pan: { card: 'picture/A6', sha256: '7c1c8785d2739c93e984fa934ae2c8163baa8c790ca796a121a986115bb8eafd' },
     hen: { card: 'picture/A6', sha256: 'd559aabf74a556479b599266b36739e9c1a313349a9659c39b0dc4011433870a' },
     top: { card: 'picture/A6', sha256: 'bdecfc08aecb90a04843a2daf0f15322d46ee7a4776fbe307b1f8629cfeef88d' },
-    tag: { card: 'picture/A6', sha256: 'd51b43cc006dc756d77dcf084cc32a97cda42811e56ceb34e6b35516eaf122b4' },
+    tag: { card: 'picture/A6', sha256: 'e756f36fc8a262cba19e40dcc82245f6fa4681a5d8145bdc6b22cbdf9f65d499' },
     peg: { card: 'picture/A6', sha256: '43bed7af06052c0cd27f3bbc24688d8aa8acb2bdcc6a9334de26d8ad4e2d9a67' },
     plane: { card: 'family-picture/A6', sha256: 'adefc05f1b594c7cfcab731661e650ffd319160bbff3be80a9fe4e3cb866784d' },
     box: { card: 'family-picture/A6', sha256: '7a18b63627946ac4f4f55c47eefc3188788537722b3205acbc673465d2cf96e6' },
@@ -95,13 +96,19 @@ const FIX_CARDS: Record<string, { card: string; sha256: string }> = {
 };
 const FIX_WORDS = Object.keys(FIX_CARDS);
 const ALL_WORDS = ['ten', ...FIX_WORDS];
-const fixReplacement = (word: string) => `l2/print/pictures-fix/u2fix-card-${word}-v1.png`;
+/** The version of the fix file by word: the tag card is the Forge r4 file (v2, Task 5.5h), every other word is v1. */
+const fixVersion = (word: string) => (word === 'tag' ? 2 : 1);
+const fixReplacement = (word: string) => `l2/print/pictures-fix/u2fix-card-${word}-v${fixVersion(word)}.png`;
 const fixFile = (word: string) => (word === 'ten' ? TEN_PICTURE : path.join(STORYTIME_ROOT, fixReplacement(word)));
 /** The label of every card that must change in the unit 2 kit, as `kind/size/label`, sorted. */
 const CHANGED_CARDS = [
     'picture/A6/ten',
     ...FIX_WORDS.map((word) => `${FIX_CARDS[word].card}/${word}`),
 ].sort();
+/** The elbow card row and its Forge r4 files (n-7, Task 5.5h): the version 3 color and line files of the picture folder. */
+const ELBOW_ROW = 'l2-w11-card-elbow';
+const ELBOW_COLOR = { file: 'l2-w11-card-elbow-v3.png', sha256: '8f4be21845c7f3ad06b7658e21824f90fbb22a4507d9c57cb032862f1efbe236' };
+const ELBOW_LINE = { file: 'l2-w11-card-elbow-line-v3.png', sha256: '8899b3879e4189f58c97bd9e4a6c51df9b721a53ddeeee93c6066e18fe4c3a66' };
 const A6_PICTURE_WIDTH_MM = 97;
 const MIN_PPI = 300;
 
@@ -190,13 +197,24 @@ describe('N5-2: the unit 2 kit prints the fix picture on the cards of the table'
         }
     }, 120_000);
 
-    it('N5-2: the elbow card keeps the file of its own card row (placed in Task 5.5e)', () => {
+    it('N5-2: the elbow card keeps the file of its own card row, and that row selects the r4 version 3 color file (n-7)', () => {
         const { kit, rows, delivered, files } = kitOf(2);
         const elbow = kit.cards.filter((card) => card.label.toLowerCase() === 'elbow' && STORYTIME_CARD_PICTURE_KINDS.includes(card.kind));
         expect(elbow.map((card) => `${card.kind}/${card.size}`), 'the elbow cards of unit 2').toEqual(['sound-picture/A6']);
         const file = cardFileFn()(elbow[0], rows, delivered, files, { level: 2, unit: 2 });
         expect(file, 'the elbow file').toBe(today(elbow[0], rows, delivered, files));
-        expect(storytimeCardPictureRow(elbow[0], rows, delivered)?.id, 'the elbow row').toBe('l2-w11-card-elbow');
+        expect(storytimeCardPictureRow(elbow[0], rows, delivered)?.id, 'the elbow row').toBe(ELBOW_ROW);
+        expect(path.basename(file as string), 'the elbow color file name').toBe(ELBOW_COLOR.file);
+        expect(createHash('sha256').update(fs.readFileSync(file as string)).digest('hex'), 'the elbow color SHA-256 on disk').toBe(ELBOW_COLOR.sha256);
+    }, 120_000);
+
+    it('N5-2: the elbow row resolves its line art to the r4 version 3 line file (n-7)', () => {
+        const { rows } = kitOf(2);
+        const row = rows.find((r) => r.id === ELBOW_ROW);
+        expect(row, 'the elbow row is in the unit 2 picture rows').toBeDefined();
+        const [line] = resolveStorytimePictureFiles(pictureFolder, [row as (typeof rows)[number]], 'line');
+        expect(path.basename(line.file), 'the elbow line file name').toBe(ELBOW_LINE.file);
+        expect(createHash('sha256').update(fs.readFileSync(line.file)).digest('hex'), 'the elbow line SHA-256 on disk').toBe(ELBOW_LINE.sha256);
     }, 120_000);
 });
 
@@ -225,6 +243,15 @@ describe('N5-3: the compiled A6 sheets of the unit 2 kit', () => {
             expect(before, `the card ${word} matched a row before`).toBeDefined();
             expect(block, `the card ${word} does not load the file of its matched row`).not.toContain(pathToFileURL(before as string).href);
         }
+    }, 120_000);
+    it('N5-3: the compiled elbow card loads the r4 version 3 color file, and not the version 2 file', () => {
+        const { kit, rows, delivered, files } = kitOf(2);
+        const fn = cardFileFn();
+        const { html } = compileStorytimeCardSheet(kit.cards, 'A6', { pictureOf: (card) => fn(card, rows, delivered, files, { level: 2, unit: 2 }) });
+        const block = html.match(/<div class="card" data-kind="sound-picture" data-label="elbow"[^>]*>([\s\S]*?)<\/div><\/div>/)?.[0] ?? '';
+        expect(block, 'the sound-picture card elbow is in the A6 sheets').not.toBe('');
+        expect(block, 'the elbow card loads the version 3 file').toContain(`<img src="${pathToFileURL(path.join(pictureFolder, ELBOW_COLOR.file)).href}"`);
+        expect(block, 'the elbow card does not load the version 2 file').not.toContain('l2-w11-card-elbow-v2.png');
     }, 120_000);
 });
 
