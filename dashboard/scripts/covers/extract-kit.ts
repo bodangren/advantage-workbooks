@@ -5,6 +5,7 @@ import { chromium } from '@playwright/test';
 import sharp from 'sharp';
 import { REPO_ROOT } from '../../lib/lesson-package/files';
 import { KIT_LAYERS, pageSize, parseSvg, stripLayer, swapBadge } from '../../lib/covers/kit';
+import { paintLineQr } from '../../lib/covers/line-qr';
 
 const USAGE = `Cuts the cover kit (the layers that every cover shares) from Daniel's Canva SVG export
 (track book_covers_20261007).
@@ -78,6 +79,9 @@ async function main(argv: string[]): Promise<number> {
         const page = await browser.newPage({ viewport: KIT_PIXELS, deviceScaleFactor: 1 });
         await renderLayer(page, stripLayer(frontSvg, KIT_LAYERS.frontFrame, { vectors: true }), path.join(out, 'front-frame.png'));
         await renderLayer(page, stripLayer(backSvg, KIT_LAYERS.backOverlay, { vectors: true }), path.join(out, 'back-overlay.png'));
+        // The Canva export carries the old QR link (scanned.page); the kit gets the LINE link (Q-WB-20).
+        const overlay = path.join(out, 'back-overlay.png');
+        fs.writeFileSync(overlay, await paintLineQr(fs.readFileSync(overlay)));
         await renderLayer(page, stripLayer(backSvg, KIT_LAYERS.badge, { vectors: false }), path.join(out, 'badge-a1.png'));
         for (const [cefr, file] of Object.entries(badges)) {
             const swapped = swapBadge(backSvg, fs.readFileSync(file, 'utf8'));
