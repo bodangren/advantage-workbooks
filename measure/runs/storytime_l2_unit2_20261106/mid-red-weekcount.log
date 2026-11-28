@@ -1,0 +1,51 @@
+# Mid Red week-count repair · storytime_l2_unit2_20261106 · Phase 5 (current open phase; Phase 4 holds Task 4.3 and is checkpointed at 2217e11)
+
+- Route: claude-agent/sonnet#high.
+- Route deviation (recorded): the tests read Level 2 week files that hold Thai, so the PM Thai rule takes precedence over the ra-quota route trial. No Thai was printed to the shell or the logs; the diff holds 0 Thai characters.
+- Role base SHA: 8132a1c58c2ce9dd3faf65d5f5497c95fe1e794d (HEAD at start).
+- Phase base SHA: 2217e11ec0ace52b45103df6ed5319b493fae783 (Phase 4 checkpoint; Phase 5 has no checkpoint; Phase 5 tasks record the same base).
+- Dirty tree at start: other owners' files (dashboard/raw.json, dashboard/AGENTS.md, video/**, measure/runs/primary_v2_look_20261020/**, untracked proof and run files, --help, -.png, measure/tracks/book_covers_20261007/plan.md). None was staged. content/storytime/** was not edited.
+
+## Finding
+
+Red of book_covers_20261007 (2026-11-28): `quest-cover-template.test.ts` fails 25 tests and `quest-cover-f3f6.test.ts` fails to load at HEAD. First failing commit: c72e98ef (2026-11-25, Task 4.3 part 1, weeks 9 to 16 moved into l2).
+
+## Classification (per failing assertion)
+
+All cases are (a), a test assumption. None is (b).
+
+- `quest-cover-template`: `level2Weeks()` read every Level 2 week (now 16). `panelValues()` asserts 8 weeks and gave 15 cases of "expected 16 to be 8"; the other 10 cases (T02 to T30 on the student back and the ADV cases) fail through the same helper.
+- `quest-cover-f3f6`: `readerWeeks()` asserts the readers are the weeks 1 to 7 and read 14 weeks (1 to 7 and 9 to 15); the file failed at load.
+- The code under test is right: `questReaders` reads weeks 1 to 7 on purpose (spec FR-9.3), and `storytimeCoverPanelValues` filters by `book.firstWeek` and `book.lastWeek`.
+
+## What changed (tests only, commit b9ab57c9)
+
+- `dashboard/__tests__/quest-cover-template.test.ts`: `level2Weeks()` reads `readUnitWeeks(STORYTIME_ROOT, 2, 1)`; the assertion of 8 weeks stays.
+- `dashboard/__tests__/quest-cover-f3f6.test.ts`: `panelValues()`, `readerWeeks()` (readers 1 to 7 assertion stays), and `allWeeks()` read the Unit 1 weeks through `readUnitWeeks`.
+- No assertion was weakened or skipped; every Unit 1 week is still checked.
+
+## Evidence (outputs under /home/daniebo/.cache/u2-weekcount/; one heavy-run per command)
+
+- Before: `RED_TEST_COMMAND` exit 1, 25 failed | 166 passed | 14 skipped, f3f6 failed at load (`before.txt`).
+- After: `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/quest-cover-template.test.ts __tests__/quest-cover-f3f6.test.ts` exit 0, 2 files, 205 of 205 pass (`after.txt`).
+- ESLint on both files exit 0, 1 old warning at template line 1710 (`lint.txt`). `tsc --noEmit` exit 0 (`tsc.txt`).
+- Breakage proof: mutant `readUnitWeeks(STORYTIME_ROOT, 2, 2)` in both files fails: f3f6 reader weeks [9..15] against [1..7], template `week 1 reads`; 1 failed, 190 passed, 14 skipped (`mutant.txt`). Both files restored, `cmp` equal.
+- Gitignored data: these two files need no gitignored export for the repaired cases. They read the phonics graph (`readPhonicsGraph`, sibling repo mastery-advantage) and the picture files under `content/storytime/l2/print/pictures/` (git-ignored, local). Both were present on this machine.
+- Out of scope, still level-wide and passing at HEAD: quest-cover-f10, f1f2, f7, f8, heads, hlogo, logo-tone, readers-r2b, standing-rules.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (task: week-count repair of the quest-cover tests; Phase 4 holds Task 4.3)
+baseline_sha: 2217e11ec0ace52b45103df6ed5319b493fae783
+role_base_sha: 8132a1c58c2ce9dd3faf65d5f5497c95fe1e794d
+red_kind: gap_closing
+gaps: quest-cover-template and quest-cover-f3f6 assumed that the Level 2 folder holds only the 8 Unit 1 weeks; the folder holds 16 weeks since c72e98ef
+breakage_proof: mutant readUnitWeeks(STORYTIME_ROOT, 2, 2) in both files fails the reader-weeks 1 to 7 assertion (f3f6) and "week 1 reads" (template); files restored cmp equal; before the change the same files failed 26 cases at HEAD
+final_head: see the commit that holds this log (plan.md and log); the test commit is b9ab57c9
+commits: b9ab57c9 (2 test files); one plan and log commit
+tests_run: RED_TEST_COMMAND exit 0 (205 of 205); eslint exit 0; tsc --noEmit exit 0
+files_changed: dashboard/__tests__/quest-cover-template.test.ts; dashboard/__tests__/quest-cover-f3f6.test.ts; measure/tracks/storytime_l2_unit2_20261106/plan.md; measure/runs/storytime_l2_unit2_20261106/mid-red-weekcount.log
+plan_updates: Red task [x] with commit b9ab57c9 and Evidence; Green task [x] not needed
+known_failures: none for the two files. The (b) list is empty, so no Green task is needed.
