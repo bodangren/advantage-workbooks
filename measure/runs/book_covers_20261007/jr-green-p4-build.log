@@ -1,0 +1,20 @@
+Route: claude-agent/sonnet#high (Measure Jr Green, Phase 4 build)
+Route deviation: the covers carry approved Thai back text, so the PM Thai rule takes precedence over the ra-quota route trial. No Thai printed to the shell or the logs.
+phase_base_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: 0fead6607f9a03e5ec5647e56f58989d2de914bc
+Commits: board 4e790f44, assets 44e48f12, plan 5d2af0ae8d4f0564205bc463618ac59d1dec3779
+Spend (Forge spend-log.md): 0.35 USD of the 0.40 USD go (35 paid calls at 0.01, 1 failed at 0); within the limit.
+Inputs: 11 Forge PNGs, each 1920x1280 RGB, sha256 equal to the copy in assets/PA-<Book>-wide.png
+Build: one heavy-run, make-cover.ts <book> --front --back then --print, 11 books, every call exit 0 (copy check and back fit pass)
+Print PDFs (poppler): 2 pages, 594.96 x 808.08 pt, 2 CMYK JPEG 2480x3366 300 ppi, League Spartan Bold + Noto Sans Thai Regular embedded, 0 Type 3; make-pdfx.ts All checks pass
+Tests: 28 files, 529 tests pass; type check (heavy-run) exit 0
+Handoff: ~/Desktop/handoff/levels-5-9-covers-2026-11-28/ MANIFEST.txt sha256 a32a6c0345c5b67407b21c9074e6575ded308bfd93b7d2350f53fc2be69aab96
+MEASURE_AGENT_RESULT
+status: pass
+phase_base_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: 0fead6607f9a03e5ec5647e56f58989d2de914bc
+tasks_x: wide picture (Forge results, 0.35 USD), Build covers (44e48f12), Covers for each book (handoff folder)
+tasks_b: none
+new_files: 33 in assets/ (11 wide, 11 front, 11 back); handoff folder outside repo
+handoff: look check of the pictures, 22 PNGs and 11 PDFs; Daniel approves PNGs; print order is Daniel's money gate
+END_MEASURE_AGENT_RESULT
