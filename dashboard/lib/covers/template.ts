@@ -37,11 +37,14 @@ export const COVER_FONT_FACES: PrintFontFace[] = [
 
 /**
  * The front text, measured on the Canva export (2026-10-07): League Spartan 700, white. The Canva
- * sizes 24.1 and 50 are 39.8 and 82.7 CSS px (29.9 and 62 pt). The title shrinks to `maxWidth`.
+ * sizes 24.1 and 50 are 39.8 and 82.7 CSS px (29.9 and 62 pt). The title shrinks to the smaller of
+ * `maxWidth` and `bannerWidth`. The star ornaments of the banner leave less room than `maxWidth`:
+ * `bannerWidth` keeps the title ink 4 CSS px or more from both stars (`covers-title-fit.test.ts`).
+ * Short titles keep 62 pt.
  */
 export const FRONT_TEXT = {
     level: { x: 133.1, y: 50.99, size: 29.9 },
-    title: { x: 296.5, y: 738.77, size: 62, maxWidth: 430 },
+    title: { x: 296.5, y: 738.77, size: 62, maxWidth: 430, bannerWidth: 360 },
 };
 
 /**
@@ -70,7 +73,7 @@ export function frontPage(book: CoverBook, background: string): string {
 <svg viewBox="0 0 ${PAGE_PT.width} ${PAGE_PT.height}" preserveAspectRatio="none">
 <g font-family="League Spartan" font-weight="700" fill="#ffffff" text-anchor="middle">
 <text class="level" x="${level.x}" y="${level.y}" font-size="${level.size}">${book.level}</text>
-<text class="title" x="${title.x}" y="${title.y}" font-size="${title.size}" data-max-width="${title.maxWidth}">${escapeXml(book.name)}</text>
+<text class="title" x="${title.x}" y="${title.y}" font-size="${title.size}" data-banner-width="${title.bannerWidth}" data-max-width="${title.maxWidth}">${escapeXml(book.name)}</text>
 </g></svg></div>`;
 }
 
@@ -99,14 +102,15 @@ ${text.contact.map((t, i) => `<p>${i === 0 ? mark : ''}${richHtml(t)}</p>`).join
 }
 
 /**
- * The page script: shrinks each title that is wider than its `data-max-width`, moves each text box
+ * The page script: shrinks each title that is wider than its `data-max-width` or its
+ * `data-banner-width` (the smaller of the two), moves each text box
  * so that its first baseline is at `data-baseline` (pt), records the boxes that go below
  * `data-bottom` (pt) and the runs wider than their box in `body.dataset.overflow`, then marks the
  * body as ready.
  */
 const FIT_SCRIPT = `document.fonts.ready.then(() => {
     for (const t of document.querySelectorAll('text[data-max-width]')) {
-        const max = Number(t.dataset.maxWidth), w = t.getComputedTextLength();
+        const max = Math.min(Number(t.dataset.maxWidth), Number(t.dataset.bannerWidth)), w = t.getComputedTextLength();
         if (w > max) t.setAttribute('font-size', String(Number(t.getAttribute('font-size')) * max / w));
     }
     const PT = 96 / 72, over = [];
