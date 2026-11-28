@@ -208,7 +208,18 @@ Phase acceptance PASS 2026-11-28 at c49b74eb (claude-agent/sonnet#xhigh, measure
       reason is the old link); the 17 quiet-zone tests fail (luminance 88.9 to 109.2 of 200: the old code has a margin under 4 modules). The 17
       module tests and the file check pass at HEAD by design: they guard Green against a code that is too small. eslint exit 0; `tsc --noEmit` exit 0.
       Log: `measure/runs/book_covers_20261007/mid-red-p4-qr.log`
-- [ ] Task: Green. LINE QR in the cover kit; rebuild the 16 back covers and the 11 new print PDFs; the rebuilt Origins 3.2 and Quest 4 print PDFs equal the live printer files.
+- [~] Task: Green. LINE QR in the cover kit; rebuild the 16 back covers and the 11 new print PDFs; the rebuilt Origins 3.2 and Quest 4 print PDFs equal the live printer files. Commit d40cb491 (`fix(covers)`: the kit, 16 back PNGs, `dashboard/lib/covers/line-qr.ts`, `extract-kit.ts`). Gate open: page 2 is not pixel-equal; see the evidence and the question below.
+      Evidence:
+      - Printer code (live Origins 3.2, page 2, 300 dpi): version 3, error correction Q, mask 4, module 9.0 px (0.76 mm), origin x 1704, y 2861. The new code has the same matrix.
+      - Red gate `dashboard/__tests__/covers-qr-link.test.ts`: 52 of 52 pass. The kit and the 16 back covers decode to `https://line.me/ti/p/Pf7_EF98Pv`.
+      - Cover set (`cover covers quest-cover storytime-print-covers`): 31 files, 620 tests pass. eslint exit 0 on the changed code. `tsc --noEmit` exit 0.
+      - Kit: `assets/cover-kit/back-overlay.png` sha256 before (Canva extract, old link) 77980e56…; after `ef3a3c9e82a4d1e3793c0f0f7715c79b94ea5d3285507857439bceb7f5a7b114`. The kit README has the source, Q-WB-20, and both sha256 values.
+      - Back covers: 16 rebuilt. Each differs from HEAD only in the QR plate (web scale: x 983 to 1196, y 1668 to 1890).
+      - Printer comparison at 300 dpi (live files unchanged: Origins 3.2 sha256 95b51669…, Quest 4 e8c9d3a9…):
+        page 1 is pixel-identical for both books. Page 2 differs in two places. Inside the plate: 3,896 px (Origins 3.2) and 3,922 px (Quest 4), max 94 of 255, at the code edges. Outside the plate: 5,158 and 5,103 px, max 162, in a ring up to 7 px from the plate edge. The pre-swap file differs from the live file in the same ring (5,857 px). The plate edge sits at a sub-pixel offset in the printed page.
+      - Print PDFs: Origins 3.2 and Quest 4 to `~/.cache/covers-qr-green/print/` (not over the live files). The 11 new print PDFs to `~/Desktop/print-ready/`: `make-pdfx` "All checks pass" for each.
+      - Handoff `~/Desktop/handoff/levels-5-9-covers-2026-11-28/`: 11 back PNGs and 11 print PDFs copied; README line added; MANIFEST.txt sha256 41992360af767254697a19ab2489c37724376436cfb34de72c9644a2c51c35aa (34 lines, `sha256sum -c` OK).
+      - Open question (for the orchestrator and Daniel): accept page 2 with the plate-edge ring and the code anti-aliasing as the printed result, or require exact pixel equality. The October swap method is not in the repo, so exact equality is not known to be reachable.
 - [ ] Task: Head clearance: every hero head top at least 40 px (front px) below the title banner on all 11 fronts (Daniel, Task SG9PSURydml0T0o1cXpjcA); 9 fail (head-clearance-194a9eb4.json); sky extension via Forge, rebuild, re-measure with head-clearance-check.py, look judge with the numbers.
 
 ## Later: Reading Advantage (Secondary) covers (not in this track)
