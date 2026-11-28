@@ -71,7 +71,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
 - [x] Task: Measure - User Manual Verification 'Phase 3' (Protocol in workflow.md) (commit f134a7aa)
   Evidence: vision look judge PASS (claude-agent/sonnet#xhigh, ra-quota vision-review run 6105; PM order 2026-11-28 09:35: a look check is not a Daniel gate), measure/runs/book_covers_20261007/look-judge-p2-p3-d6032e47.json (sha256 of every judged image and PDF). Nonblocking: N1 badge pink shift in CMYK and N2 badge 1.7 mm from the top trim with no bleed: for the next printer proof; N3 to N7 noted in the artifact.
 
-## Phase 4 (later; separate approval): levels 5–9
+## Phase 4 (later; separate approval): levels 5–9 [phase_base_sha: 174e3e2f] [checkpoint: c49b74eb]
 
 - [x] Task: Hero references and a test of one wide picture (Quest 5, 2026-10-07). mmx image-01 (commit 2d39a44c)
       (`--subject-ref` with the heroes cut from the Quest 4 front, 2048 × 1392): generic cartoon
@@ -183,7 +183,9 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       (`front/` 11 PNGs, `back/` 11 PNGs, `print/` 11 PDF/X-1a, README.md, MANIFEST.txt sha256
       a32a6c0345c5b67407b21c9074e6575ded308bfd93b7d2350f53fc2be69aab96, 33 files, `sha256sum -c` OK).
       The vision look check and Daniel's approval of the front and back PNGs follow; the print order is
-      Daniel's money gate
+      Daniel's money gate (superseded: the look judge replaced this step under the PM orders of 2026-11-28)
+
+Phase acceptance PASS 2026-11-28 at c49b74eb (claude-agent/sonnet#xhigh, measure/runs/book_covers_20261007/phase-acceptance-p4-c49b74eb.json). Orchestrator decision F1: Review A and adversarial testing are waived for this file-only phase (no auth, network or input; the acceptance did the correctness work: Red at both Red commits reproduced, 12 of 12 mutants caught, a rebuild of all 11 covers byte-identical); the PM Thai rule limits every role here to the Claude family. F2: the spend total is 0.50 USD (0.35 under Daniel's 0.40 USD Go, 0.15 under the PM GO of 2026-11-28 for the fix); sent to the PM for Daniel's confirmation. F3: 8 Storytime pin tests hash HTML with an absolute path (cover-quest.ts) and fail in a clone at another path; pre-existing at 174e3e2f; tech-debt.md is at its cap, so recorded here. F4: R15 misses a Storytime commit with another track id (nit). F6: look notes for Daniel and the printer proof (crystal end down on Adventure 7.1 and 9.3; CMYK shift).
 
 ## Later: Reading Advantage (Secondary) covers (not in this track)
 
