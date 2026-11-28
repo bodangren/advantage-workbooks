@@ -1,0 +1,18 @@
+Route: claude-agent/haiku
+Route deviation: the cover code and data carry Thai, so the PM Thai rule overrides the ra-quota route trial. Red was claude-agent/sonnet#high; Green is claude-agent/haiku. No Thai was printed; the template and the test hold no Thai text.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track: book_covers_20261007
+phase: Phase 4 (later; separate approval): levels 5–9
+phase_base_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: a490f234323ce4c8338efb4c33932d12a858e4a6
+commits: 9ce1fc79 (fix: template and three rebuilt fronts); plan commit and log commit follow
+tests_run: targeted `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/covers-title-fit.test.ts` exits 0: 18 of 18 pass (output /home/daniebo/.cache/covers-green-title/targeted.txt). All cover tests `__tests__/cover*`, `covers*`, `quest-cover*`, `storytime-print-covers*` (34 names, 29 files): 547 pass (covers-all.txt). `npx eslint lib/covers/template.ts` exit 0 (eslint.txt). `npx tsc --noEmit` exit 0, no output (tsc.txt). Each run was one heavy-run.
+files_changed: dashboard/lib/covers/template.ts (FRONT_TEXT.title.bannerWidth = 360; data-banner-width attribute; FIT_SCRIPT cap); assets/PA-Adventure-8.2-Front Cover.png, assets/PA-Adventure-9.1-Front Cover.png, assets/PA-Adventure-9.2-Front Cover.png (rebuilt); measure/tracks/book_covers_20261007/plan.md; this log.
+outside_repo: ~/Desktop/print-ready/Primary-Advantage-Adventure-{8.2,9.1,9.2}-Cover_PDFX-1a.pdf (rebuilt; make-pdfx "All checks pass"); ~/Desktop/handoff/levels-5-9-covers-2026-11-28/front/ and print/ (the same six files copied); MANIFEST.txt regenerated, sha256 e66baead25d71c3e8a63ccd86d2c3bfcbcb5d76ca5e16135610d4b5f4ba445ed, `sha256sum -c` all OK.
+not_rebuilt: Adventure 7.1, 7.2, 8.1, 8.3, 9.3 (wait for the re-render task). Quest 5, 6.1, 6.2 and Origins: the title stays at 62 pt, so the front does not change.
+plan_updates: the Green task is [x] with commit 9ce1fc79 and Evidence. No other task changed.
+note: the Red handoff said titles shrink to the 430 pt box. The test output shows no shrink before this change (advance 374.3 pt, 62 pt). The 360 pt cap is the measured fix; the cause of the ink reaching the stars was not fully resolved.
+END_MEASURE_AGENT_RESULT
