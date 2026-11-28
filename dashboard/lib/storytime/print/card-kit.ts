@@ -1,7 +1,10 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
+import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { REPO_ROOT } from '../../lesson-package/files';
+import { STORYTIME_ROOT } from '../files';
 import { singularOf, type StorytimePictureRow } from './pictures';
 import { resolveStorytimePictureFiles } from './picture-check';
 import { fontFaceCss } from './print-fonts';
@@ -532,6 +535,71 @@ export function storytimeCardPictureRow(
     delivered: ReadonlySet<string>,
 ): StorytimePictureRow | undefined {
     return cardPictureMatch(card, rows, delivered).row;
+}
+
+/** One entry of the card picture fix table of a unit (Task 5.5d, audit finding n-5). */
+interface StorytimeCardPictureFix {
+    /** The replacement file, as a path relative to `content/storytime/`. */
+    replacement: string;
+    /** The SHA-256 of the replacement bytes. */
+    replacementSha256: string;
+}
+
+/**
+ * The absolute picture file that a card prints (Task 5.5d, audit finding n-5). A picture-type card
+ * whose lower-case word has an entry in the unit's table `l<level>/print/u<unit>/card-picture-fix.json`
+ * prints the replacement file. Any other card prints the file of its matched row
+ * (`storytimeCardPictureRow`). A unit with no table keeps every match.
+ * @param card The card.
+ * @param rows The rows of the picture list of the level.
+ * @param delivered The row ids whose color and line-art files are both delivered.
+ * @param files The resolved color files, by row id.
+ * @param where The level and the unit of the kit.
+ * @returns The absolute file, or undefined when the card has no picture.
+ * @throws Error When the replacement file is missing or its SHA-256 differs from the table. The message starts with `card picture fix:`.
+ */
+export function storytimeCardPictureFile(
+    card: StorytimeCard,
+    rows: StorytimePictureRow[],
+    delivered: ReadonlySet<string>,
+    files: ReadonlyMap<string, string>,
+    where: { level: number; unit: number },
+): string | undefined {
+    if (STORYTIME_CARD_PICTURE_KINDS.includes(card.kind)) {
+        const table = readStorytimeCardPictureFixTable(where);
+        const word = card.label.toLowerCase();
+        if (Object.prototype.hasOwnProperty.call(table, word)) {
+            const fix = table[word];
+            const replacement = path.join(STORYTIME_ROOT, fix.replacement);
+            if (!fs.existsSync(replacement)) {
+                throw new Error(`card picture fix: the replacement ${fix.replacement} of the card ${word} is missing`);
+            }
+            if (createHash('sha256').update(fs.readFileSync(replacement)).digest('hex') !== fix.replacementSha256) {
+                throw new Error(`card picture fix: the SHA-256 of the replacement ${fix.replacement} of the card ${word} is not the table SHA-256`);
+            }
+            return replacement;
+        }
+    }
+    const row = storytimeCardPictureRow(card, rows, delivered);
+    return row ? files.get(row.id) : undefined;
+}
+
+/**
+ * Reads the card picture fix table of one unit. A unit with no data file has an empty table.
+ * @param where The level and the unit of the kit.
+ * @returns The table, by lower-case card word.
+ * @throws Error When the data file is not valid JSON, or a read fails for a reason other than a missing file.
+ */
+function readStorytimeCardPictureFixTable(where: { level: number; unit: number }): Record<string, StorytimeCardPictureFix> {
+    const file = path.join(STORYTIME_ROOT, `l${where.level}`, 'print', `u${where.unit}`, 'card-picture-fix.json');
+    let text: string;
+    try {
+        text = fs.readFileSync(file, 'utf8');
+    } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === 'ENOENT') return {};
+        throw error;
+    }
+    return JSON.parse(text) as Record<string, StorytimeCardPictureFix>;
 }
 
 /**

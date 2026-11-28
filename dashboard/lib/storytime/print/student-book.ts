@@ -5,6 +5,7 @@ import { readLevelWeeks, STORYTIME_ROOT, storytimeQrUrl } from '../files';
 import type { StorytimeCheckItem, StorytimeWeek } from '../schema';
 import { storytimePrintPictures, storytimePrintPracticePicture, storytimePrintPromptPicture, type StorytimePictureRow } from './pictures';
 import { resolveStorytimePictureFiles, type StorytimePictureFile } from './picture-check';
+import { storytimePictureCropFile } from './picture-crop';
 import { dictationRowKind } from './taught-letters';
 import { iconSvg } from './icons';
 import { LETTER_BOX, LETTER_CELL_MM, LETTER_GUIDE, letterPrintData } from './letter-strokes';
@@ -283,7 +284,8 @@ function pictureElement(row: StorytimePictureRow, o: StorytimeStudentBookOptions
         }
         const entry = files.get(row.id);
         if (!entry) throw new Error(`picture missing: ${row.id} (${row.lineArtFileName})`);
-        return `<div class="picture-box ${className}" data-picture-id="${esc(row.id)}"${edgeInk} data-picture-file="${esc(entry.fileName)}"><img src="${esc(pathToFileURL(entry.file).href)}" alt=""></div>`;
+        const file = className === 'practice-picture' ? storytimePictureCropFile(row.id, entry.file) : entry.file;
+        return `<div class="picture-box ${className}" data-picture-id="${esc(row.id)}"${edgeInk} data-picture-file="${esc(entry.fileName)}"><img src="${esc(pathToFileURL(file).href)}" alt=""></div>`;
     }
     return `<div class="picture-box ${className}" data-picture-id="${row.id}"${edgeInk} data-picture-file="${row.lineArtFileName}">PICTURE MISSING</div>`;
 }

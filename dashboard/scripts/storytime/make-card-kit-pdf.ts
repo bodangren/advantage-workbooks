@@ -15,8 +15,8 @@ import {
     storytimeCardMatchCounts,
     storytimeCardMatchSource,
     storytimeCardPagePlan,
+    storytimeCardPictureFile,
     storytimeCardPictureMatchLines,
-    storytimeCardPictureRow,
     storytimeCardKitTitle,
     storytimeDeliveredPictures,
     STORYTIME_CARD_KIT_SPEC,
@@ -203,10 +203,7 @@ async function main(argv: string[]): Promise<number> {
     console.log(`distinct words: ${wordSources.size}, picture ${wordCounts.picture}, patch or dots ${wordCounts.patch + wordCounts.dots}, none ${wordCounts.none}`);
     console.log(`match report: ${path.join(outDir, names.match)}`);
 
-    const pictureOfCard = (card: StorytimeCard): string | undefined => {
-        const row = storytimeCardPictureRow(card, rows, delivered);
-        return row ? files.get(row.id) : undefined;
-    };
+    const pictureOfCard = (card: StorytimeCard): string | undefined => storytimeCardPictureFile(card, rows, delivered, files, { level, unit });
     const coverRowOf = (label: string): StorytimePictureRow | undefined =>
         rows.find((row) => row.use === 'cover' && row.text.toLowerCase() === label.toLowerCase());
     const pictureOfSticker = (item: StorytimeKitItem): string | undefined => {
