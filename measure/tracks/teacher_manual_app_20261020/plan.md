@@ -1,6 +1,6 @@
 # Plan: Origins 3.1 Teacher's Manual for the new Primary app
 
-*Status: shelved, not done (PM 2026-11-27); reopen by moving the line from Shelved Tracks up to Active Tracks*
+*Status: reopened 2026-11-28 (PM order)*
 
 Track: `teacher_manual_app_20261020`. Spec: [spec.md](./spec.md).
 
