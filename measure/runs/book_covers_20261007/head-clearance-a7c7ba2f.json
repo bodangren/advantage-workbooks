@@ -1,0 +1,1586 @@
+{
+  "status": "fail",
+  "schema_version": 1,
+  "role": "ux-browser look judge (measuring job, round 5)",
+  "track": "book_covers_20261007",
+  "audited_head_sha": "a7c7ba2fcddbbbfe71533fca1240c474be076d3d",
+  "base_run": "measure/runs/book_covers_20261007/head-clearance-194a9eb4.json (r4: 9 of 11 failed)",
+  "rule": "every head top at least 40 front px (1474 x 2000 PNG) below the banner bottom; margin = head_top_front_px - banner_bottom_front_px",
+  "min_margin_px": 40,
+  "reading_error": "about 2 wide px (3 front px) per reading, read on 4x crops with a 5 px ruler",
+  "banner": {
+    "source": "assets/cover-kit/front-frame.png (2480 x 3366 RGBA, unchanged since round 4): the run of rows 338..1374",
+    "banner_bottom_kit_px": 1374,
+    "banner_bottom_front_px": 816.4,
+    "banner_bottom_wide_px": 522.45,
+    "title_card_top_kit_px": 2801,
+    "title_card_top_front_px": 1664.3,
+    "title_card_top_wide_px": 1065.1,
+    "formula": "banner_bottom_front_px = kit_row x 2000 / 3366 = 1374 x 0.594177 = 816.4; wide px = front px / 1.56263 = 522.45; the rule in wide px: head top >= 548.1"
+  },
+  "transform": {
+    "wide_to_front": "compose.ts cutWide + placeArt (unchanged): front crop wide x 960..1902, y 0..1279, cover scale 2.62990 to 2480 x 3366, PNG 1474 x 2000",
+    "front_y": "front_y = 1.56263 x wide_y",
+    "front_x": "front_x = 1.56309 x (wide_x - 960)"
+  },
+  "books": [
+    {
+      "book": "Quest-5",
+      "banner_bottom_front_px": 816.4,
+      "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+      "wide_picture": "assets/PA-Quest-5-wide.png",
+      "wide_sha256": "ec1561772f771bd778c3304f5faa7fbb0da8ca01875eb0bafb72e9131a319117",
+      "front_png": "assets/PA-Quest-5-Front Cover.png",
+      "heroes": [
+        {
+          "name": "boy",
+          "x0": 164,
+          "x1": 453,
+          "x0_wide": 1065,
+          "x1_wide": 1250,
+          "head_top_x_wide": 1202,
+          "head_top_wide_px": 571,
+          "head_top_front_px": 892.3,
+          "part_at_top": "cowlick tuft",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 75.9,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-5-boy.png"
+        },
+        {
+          "name": "girl",
+          "x0": 425,
+          "x1": 685,
+          "x0_wide": 1232,
+          "x1_wide": 1398,
+          "head_top_x_wide": 1282,
+          "head_top_wide_px": 649,
+          "head_top_front_px": 1014.1,
+          "part_at_top": "ponytail top",
+          "banner_bottom_under_hero_front_px": 807.5,
+          "margin_front_px": 197.7,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-5-girl.png"
+        },
+        {
+          "name": "fox",
+          "x0": 813,
+          "x1": 1079,
+          "x0_wide": 1480,
+          "x1_wide": 1650,
+          "head_top_x_wide": 1570,
+          "head_top_wide_px": 916,
+          "head_top_front_px": 1431.4,
+          "part_at_top": "ear tip",
+          "banner_bottom_under_hero_front_px": 815.2,
+          "margin_front_px": 615.0,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-5-fox.png",
+          "chin_wide_px": 1028,
+          "chin_x_wide": 1560,
+          "chin_front_px": 1606.4,
+          "chin_margin_to_card_wide_px": 37.1,
+          "chin_over_request_max_wide_px": -17,
+          "chin_verdict_request_max_1045": "PASS",
+          "paws_bottom_wide_px": 1121,
+          "paws_x_wide": 1500,
+          "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-5-fox-chin.png",
+          "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-5-fox-paws.png"
+        }
+      ],
+      "margin": 75.9,
+      "worst_hero": "boy",
+      "verdict": "PASS",
+      "needed_drop_front_px": 0.0,
+      "needed_drop_wide_px": 0.0,
+      "min_people_head_top_wide_px": 571,
+      "cross_check_manifest": {
+        "r4_old_head_top_wide_px": 406,
+        "manifest_scale": 0.8142,
+        "manifest_y0": 238,
+        "predicted_head_top_wide_px": 568.6,
+        "measured_min_head_top_wide_px": 571,
+        "measured_minus_predicted_px": 2.4,
+        "note": "Green's arithmetic predicts 567.7 to 569.0; this column is a cross-check only, the verdict uses the measured value"
+      },
+      "look": {
+        "rebuilt_in_2258b475": true,
+        "front": "FAIL",
+        "back": "FAIL (D1, left band)",
+        "print": "matches the PNG pair (a PDF of a failing picture still carries its defects)",
+        "defects": [
+          {
+            "code": "D1",
+            "what": "smeared outer band with a hard vertical edge",
+            "front_right_band_px": 253,
+            "front_right_band_mm": 36.0,
+            "edge_energy_ratio_front": 0.09,
+            "edge_energy_ratio_back_left": 0.06,
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Quest-5-frontband.png",
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Quest-5-backband.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-front-right.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-back-left.png"
+            ]
+          },
+          {
+            "code": "D2",
+            "what": "moved fox: black stair-step fringe around the fox neck, bag, and bandana (a mask edge); no flat blob",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Quest-5-fox.png"
+            ]
+          }
+        ],
+        "notes": [],
+        "verdict": "FAIL"
+      },
+      "fox_check": {
+        "chin_wide_px": 1028,
+        "ear_tip_wide_px": 916,
+        "paws_bottom_wide_px": 1121,
+        "card_top_wide_px": 1065.1,
+        "chin_to_card_wide_px": 37.1,
+        "request_max_wide_px": 1045,
+        "chin_over_request_wide_px": -17,
+        "scope": "rebuilt in 2258b475, in the Forge headroom request",
+        "chin_vs_request": "PASS",
+        "chin_vs_card": "above the card",
+        "paws_on_ground": "yes, the paws stand on the ground in the crop (no float); the flat patches sit at the neck, not at the ground",
+        "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-5-fox-paws.png",
+        "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-5-fox-chin.png"
+      }
+    },
+    {
+      "book": "Quest-6.1",
+      "banner_bottom_front_px": 816.4,
+      "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+      "wide_picture": "assets/PA-Quest-6.1-wide.png",
+      "wide_sha256": "50ea24a4e9371c76ea23f5f66007a52ca929b93d0098793289b77013b7bc0444",
+      "front_png": "assets/PA-Quest-6.1-Front Cover.png",
+      "heroes": [
+        {
+          "name": "boy",
+          "x0": 284,
+          "x1": 581,
+          "x0_wide": 1142,
+          "x1_wide": 1332,
+          "head_top_x_wide": 1270,
+          "head_top_wide_px": 571,
+          "head_top_front_px": 892.3,
+          "part_at_top": "cowlick tuft",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 75.9,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.1-boy.png"
+        },
+        {
+          "name": "girl",
+          "x0": 664,
+          "x1": 938,
+          "x0_wide": 1385,
+          "x1_wide": 1560,
+          "head_top_x_wide": 1440,
+          "head_top_wide_px": 657,
+          "head_top_front_px": 1026.6,
+          "part_at_top": "hair crown",
+          "banner_bottom_under_hero_front_px": 798.0,
+          "margin_front_px": 210.2,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.1-girl.png"
+        },
+        {
+          "name": "fox",
+          "x0": 813,
+          "x1": 1063,
+          "x0_wide": 1480,
+          "x1_wide": 1640,
+          "head_top_x_wide": 1543,
+          "head_top_wide_px": 909,
+          "head_top_front_px": 1420.4,
+          "part_at_top": "ear tip",
+          "banner_bottom_under_hero_front_px": 812.8,
+          "margin_front_px": 604.0,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.1-fox.png",
+          "chin_wide_px": 1059,
+          "chin_x_wide": 1535,
+          "chin_front_px": 1654.8,
+          "chin_margin_to_card_wide_px": 6.1,
+          "chin_over_request_max_wide_px": 14,
+          "chin_verdict_request_max_1045": "FAIL",
+          "paws_bottom_wide_px": 1233,
+          "paws_x_wide": 1535,
+          "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.1-fox-chin.png",
+          "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.1-fox-paws.png"
+        }
+      ],
+      "margin": 75.9,
+      "worst_hero": "boy",
+      "verdict": "PASS",
+      "needed_drop_front_px": 0.0,
+      "needed_drop_wide_px": 0.0,
+      "min_people_head_top_wide_px": 571,
+      "cross_check_manifest": {
+        "r4_old_head_top_wide_px": 433,
+        "manifest_scale": 0.8404,
+        "manifest_y0": 204,
+        "predicted_head_top_wide_px": 567.9,
+        "measured_min_head_top_wide_px": 571,
+        "measured_minus_predicted_px": 3.1,
+        "note": "Green's arithmetic predicts 567.7 to 569.0; this column is a cross-check only, the verdict uses the measured value"
+      },
+      "look": {
+        "rebuilt_in_2258b475": true,
+        "front": "FAIL",
+        "back": "FAIL (D1, left band)",
+        "print": "matches the PNG pair (a PDF of a failing picture still carries its defects)",
+        "defects": [
+          {
+            "code": "D1",
+            "what": "smeared outer band with a hard vertical edge",
+            "front_right_band_px": 213,
+            "front_right_band_mm": 30.3,
+            "edge_energy_ratio_front": 0.13,
+            "edge_energy_ratio_back_left": 0.07,
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Quest-6.1-frontband.png",
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Quest-6.1-backband.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-front-right.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-back-left.png"
+            ]
+          },
+          {
+            "code": "D2",
+            "what": "moved fox: olive flat blob right of the head and under the chin, hard edge",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Quest-6.1-fox.png"
+            ]
+          }
+        ],
+        "notes": [
+          {
+            "code": "D3",
+            "severity": "Major note, not a verdict item",
+            "what": "fox chin y 1059 is 14 wide px under the request limit 1045; the chin is 6.1 wide px above the card top",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.1-fox-chin.png"
+            ]
+          }
+        ],
+        "verdict": "FAIL"
+      },
+      "fox_check": {
+        "chin_wide_px": 1059,
+        "ear_tip_wide_px": 909,
+        "paws_bottom_wide_px": 1233,
+        "card_top_wide_px": 1065.1,
+        "chin_to_card_wide_px": 6.1,
+        "request_max_wide_px": 1045,
+        "chin_over_request_wide_px": 14,
+        "scope": "rebuilt in 2258b475, in the Forge headroom request",
+        "chin_vs_request": "FAIL",
+        "chin_vs_card": "above the card",
+        "paws_on_ground": "yes, the paws stand on the ground in the crop (no float); the flat patches sit at the neck, not at the ground",
+        "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.1-fox-paws.png",
+        "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.1-fox-chin.png"
+      }
+    },
+    {
+      "book": "Quest-6.2",
+      "banner_bottom_front_px": 816.4,
+      "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+      "wide_picture": "assets/PA-Quest-6.2-wide.png",
+      "wide_sha256": "41d8bb2838416e1c245fe1dd11e5b0a6d327f9183594f5d097ed4a7a44b40bad",
+      "front_png": "assets/PA-Quest-6.2-Front Cover.png",
+      "heroes": [
+        {
+          "name": "boy",
+          "x0": 406,
+          "x1": 683,
+          "x0_wide": 1220,
+          "x1_wide": 1397,
+          "head_top_x_wide": 1295,
+          "head_top_wide_px": 569,
+          "head_top_front_px": 889.1,
+          "part_at_top": "cowlick tuft",
+          "banner_bottom_under_hero_front_px": 808.7,
+          "margin_front_px": 72.7,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.2-boy.png"
+        },
+        {
+          "name": "girl",
+          "x0": 714,
+          "x1": 985,
+          "x0_wide": 1417,
+          "x1_wide": 1590,
+          "head_top_x_wide": 1480,
+          "head_top_wide_px": 645,
+          "head_top_front_px": 1007.9,
+          "part_at_top": "hair strand on the crown",
+          "banner_bottom_under_hero_front_px": 802.1,
+          "margin_front_px": 191.5,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.2-girl.png"
+        },
+        {
+          "name": "fox",
+          "x0": 875,
+          "x1": 1157,
+          "x0_wide": 1520,
+          "x1_wide": 1700,
+          "head_top_x_wide": 1591,
+          "head_top_wide_px": 908,
+          "head_top_front_px": 1418.9,
+          "part_at_top": "ear tip",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 602.5,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.2-fox.png",
+          "chin_wide_px": 1050,
+          "chin_x_wide": 1590,
+          "chin_front_px": 1640.8,
+          "chin_margin_to_card_wide_px": 15.1,
+          "chin_over_request_max_wide_px": 5,
+          "chin_verdict_request_max_1045": "FAIL",
+          "paws_bottom_wide_px": 1173,
+          "paws_x_wide": 1585,
+          "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.2-fox-chin.png",
+          "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.2-fox-paws.png"
+        }
+      ],
+      "margin": 72.7,
+      "worst_hero": "boy",
+      "verdict": "PASS",
+      "needed_drop_front_px": 0.0,
+      "needed_drop_wide_px": 0.0,
+      "min_people_head_top_wide_px": 569,
+      "cross_check_manifest": {
+        "r4_old_head_top_wide_px": 446,
+        "manifest_scale": 0.8533,
+        "manifest_y0": 188,
+        "predicted_head_top_wide_px": 568.6,
+        "measured_min_head_top_wide_px": 569,
+        "measured_minus_predicted_px": 0.4,
+        "note": "Green's arithmetic predicts 567.7 to 569.0; this column is a cross-check only, the verdict uses the measured value"
+      },
+      "look": {
+        "rebuilt_in_2258b475": true,
+        "front": "FAIL",
+        "back": "FAIL (D1, left band)",
+        "print": "matches the PNG pair (a PDF of a failing picture still carries its defects)",
+        "defects": [
+          {
+            "code": "D1",
+            "what": "smeared outer band with a hard vertical edge",
+            "front_right_band_px": 194,
+            "front_right_band_mm": 27.6,
+            "edge_energy_ratio_front": 0.1,
+            "edge_energy_ratio_back_left": 0.07,
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Quest-6.2-frontband.png",
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Quest-6.2-backband.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-front-right.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-back-left.png"
+            ]
+          },
+          {
+            "code": "D2",
+            "what": "moved fox: lilac flat blob around the chin and right of the head, hard edge",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Quest-6.2-fox.png"
+            ]
+          }
+        ],
+        "notes": [
+          {
+            "code": "D3",
+            "severity": "Major note, not a verdict item",
+            "what": "fox chin y 1050 is 5 wide px under the request limit 1045; the chin is 15.1 wide px above the card top",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.2-fox-chin.png"
+            ]
+          }
+        ],
+        "verdict": "FAIL"
+      },
+      "fox_check": {
+        "chin_wide_px": 1050,
+        "ear_tip_wide_px": 908,
+        "paws_bottom_wide_px": 1173,
+        "card_top_wide_px": 1065.1,
+        "chin_to_card_wide_px": 15.1,
+        "request_max_wide_px": 1045,
+        "chin_over_request_wide_px": 5,
+        "scope": "rebuilt in 2258b475, in the Forge headroom request",
+        "chin_vs_request": "FAIL",
+        "chin_vs_card": "above the card",
+        "paws_on_ground": "yes, the paws stand on the ground in the crop (no float); the flat patches sit at the neck, not at the ground",
+        "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.2-fox-paws.png",
+        "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Quest-6.2-fox-chin.png"
+      }
+    },
+    {
+      "book": "Adventure-7.1",
+      "banner_bottom_front_px": 816.4,
+      "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+      "wide_picture": "assets/PA-Adventure-7.1-wide.png",
+      "wide_sha256": "03c04cadc25d3e762227ec542b5a9c13767481e1d471c87b52ff25cd61afc405",
+      "front_png": "assets/PA-Adventure-7.1-Front Cover.png",
+      "heroes": [
+        {
+          "name": "boy",
+          "x0": 313,
+          "x1": 610,
+          "x0_wide": 1160,
+          "x1_wide": 1350,
+          "head_top_x_wide": 1257,
+          "head_top_wide_px": 568,
+          "head_top_front_px": 887.6,
+          "part_at_top": "cowlick tuft",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 71.2,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-7.1-boy.png"
+        },
+        {
+          "name": "girl",
+          "x0": 644,
+          "x1": 925,
+          "x0_wide": 1372,
+          "x1_wide": 1552,
+          "head_top_x_wide": 1450,
+          "head_top_wide_px": 650,
+          "head_top_front_px": 1015.7,
+          "part_at_top": "hair crown",
+          "banner_bottom_under_hero_front_px": 796.8,
+          "margin_front_px": 199.3,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-7.1-girl.png"
+        },
+        {
+          "name": "fox",
+          "x0": 844,
+          "x1": 1141,
+          "x0_wide": 1500,
+          "x1_wide": 1690,
+          "head_top_x_wide": 1575,
+          "head_top_wide_px": 922,
+          "head_top_front_px": 1440.7,
+          "part_at_top": "ear tip",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 624.3,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-7.1-fox.png",
+          "chin_wide_px": 1064,
+          "chin_x_wide": 1585,
+          "chin_front_px": 1662.6,
+          "chin_margin_to_card_wide_px": 1.1,
+          "chin_over_request_max_wide_px": 19,
+          "chin_verdict_request_max_1045": "FAIL",
+          "paws_bottom_wide_px": 1213,
+          "paws_x_wide": 1560,
+          "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-7.1-fox-chin.png",
+          "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-7.1-fox-paws.png"
+        }
+      ],
+      "margin": 71.2,
+      "worst_hero": "boy",
+      "verdict": "PASS",
+      "needed_drop_front_px": 0.0,
+      "needed_drop_wide_px": 0.0,
+      "min_people_head_top_wide_px": 568,
+      "cross_check_manifest": {
+        "r4_old_head_top_wide_px": 498,
+        "manifest_scale": 0.9104,
+        "manifest_y0": 115,
+        "predicted_head_top_wide_px": 568.4,
+        "measured_min_head_top_wide_px": 568,
+        "measured_minus_predicted_px": -0.4,
+        "note": "Green's arithmetic predicts 567.7 to 569.0; this column is a cross-check only, the verdict uses the measured value"
+      },
+      "look": {
+        "rebuilt_in_2258b475": true,
+        "front": "FAIL",
+        "back": "FAIL (D1, left band)",
+        "print": "matches the PNG pair (a PDF of a failing picture still carries its defects)",
+        "defects": [
+          {
+            "code": "D1",
+            "what": "smeared outer band with a hard vertical edge",
+            "front_right_band_px": 108,
+            "front_right_band_mm": 15.4,
+            "edge_energy_ratio_front": 0.24,
+            "edge_energy_ratio_back_left": 0.22,
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-7.1-frontband.png",
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-7.1-backband.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-front-right.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-back-left.png"
+            ]
+          },
+          {
+            "code": "D2",
+            "what": "moved fox: tan cut-out halo with a stair-step edge around the head, chin, and ear",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-7.1-fox.png"
+            ]
+          }
+        ],
+        "notes": [
+          {
+            "code": "D3",
+            "severity": "Major note, not a verdict item",
+            "what": "fox chin y 1064 is 19 wide px under the request limit 1045; the chin is 1.1 wide px above the card top",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-7.1-fox-chin.png"
+            ]
+          }
+        ],
+        "verdict": "FAIL"
+      },
+      "fox_check": {
+        "chin_wide_px": 1064,
+        "ear_tip_wide_px": 922,
+        "paws_bottom_wide_px": 1213,
+        "card_top_wide_px": 1065.1,
+        "chin_to_card_wide_px": 1.1,
+        "request_max_wide_px": 1045,
+        "chin_over_request_wide_px": 19,
+        "scope": "rebuilt in 2258b475, in the Forge headroom request",
+        "chin_vs_request": "FAIL",
+        "chin_vs_card": "above the card",
+        "paws_on_ground": "yes, the paws stand on the ground in the crop (no float); the flat patches sit at the neck, not at the ground",
+        "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-7.1-fox-paws.png",
+        "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-7.1-fox-chin.png"
+      }
+    },
+    {
+      "book": "Adventure-7.2",
+      "banner_bottom_front_px": 816.4,
+      "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+      "wide_picture": "assets/PA-Adventure-7.2-wide.png",
+      "wide_sha256": "10249d2893988aab0f90d20cda3503173edaf63f26afcd0d7714f6d0f54e311c",
+      "front_png": "assets/PA-Adventure-7.2-Front Cover.png",
+      "heroes": [
+        {
+          "name": "boy",
+          "x0": 524,
+          "x1": 769,
+          "x0_wide": 1295,
+          "x1_wide": 1452,
+          "head_top_x_wide": 1385,
+          "head_top_wide_px": 586,
+          "head_top_front_px": 915.7,
+          "part_at_top": "cowlick tuft",
+          "banner_bottom_under_hero_front_px": 796.8,
+          "margin_front_px": 99.3,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-7.2-boy.png"
+        },
+        {
+          "name": "girl",
+          "x0": 844,
+          "x1": 1250,
+          "x0_wide": 1500,
+          "x1_wide": 1760,
+          "head_top_x_wide": 1600,
+          "head_top_wide_px": 675,
+          "head_top_front_px": 1054.8,
+          "part_at_top": "hair crown",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 238.4,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-7.2-girl.png"
+        },
+        {
+          "name": "fox",
+          "x0": 1077,
+          "x1": 1268,
+          "x0_wide": 1649,
+          "x1_wide": 1771,
+          "head_top_x_wide": 1680,
+          "head_top_wide_px": 967,
+          "head_top_front_px": 1511.1,
+          "part_at_top": "ear tip",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 694.7,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-7.2-fox.png",
+          "chin_wide_px": 1090,
+          "chin_x_wide": 1690,
+          "chin_front_px": 1703.3,
+          "chin_margin_to_card_wide_px": -24.9,
+          "chin_over_request_max_wide_px": 45,
+          "chin_verdict_request_max_1045": "FAIL",
+          "paws_bottom_wide_px": 1216,
+          "paws_x_wide": 1690,
+          "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-7.2-fox-chin.png",
+          "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-7.2-fox-paws.png"
+        }
+      ],
+      "margin": 99.3,
+      "worst_hero": "boy",
+      "verdict": "PASS",
+      "needed_drop_front_px": 0.0,
+      "needed_drop_wide_px": 0.0,
+      "min_people_head_top_wide_px": 586,
+      "look": {
+        "rebuilt_in_2258b475": false,
+        "front": "PASS",
+        "back": "PASS",
+        "print": "pass",
+        "defects": [],
+        "notes": [],
+        "verdict": "PASS"
+      },
+      "fox_check": {
+        "chin_wide_px": 1090,
+        "ear_tip_wide_px": 967,
+        "paws_bottom_wide_px": 1216,
+        "card_top_wide_px": 1065.1,
+        "chin_to_card_wide_px": -24.9,
+        "request_max_wide_px": 1045,
+        "chin_over_request_wide_px": 45,
+        "scope": "unchanged since round 3, not in the Forge headroom request (the limit 1045 was not asked of this picture)",
+        "chin_vs_request": "FAIL",
+        "chin_vs_card": "UNDER the card (the card hides the chin)",
+        "paws_on_ground": "yes, the paws stand on the ground in the crop (no float); the flat patches sit at the neck, not at the ground",
+        "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-7.2-fox-paws.png",
+        "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-7.2-fox-chin.png"
+      }
+    },
+    {
+      "book": "Adventure-8.1",
+      "banner_bottom_front_px": 816.4,
+      "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+      "wide_picture": "assets/PA-Adventure-8.1-wide.png",
+      "wide_sha256": "d6c46e7c7ca62c222726610d8255b8d6ac306a373275d73d7e9a4ecee6022f90",
+      "front_png": "assets/PA-Adventure-8.1-Front Cover.png",
+      "heroes": [
+        {
+          "name": "boy",
+          "x0": 313,
+          "x1": 610,
+          "x0_wide": 1160,
+          "x1_wide": 1350,
+          "head_top_x_wide": 1260,
+          "head_top_wide_px": 568,
+          "head_top_front_px": 887.6,
+          "part_at_top": "cowlick tuft",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 71.2,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.1-boy.png"
+        },
+        {
+          "name": "girl",
+          "x0": 672,
+          "x1": 922,
+          "x0_wide": 1390,
+          "x1_wide": 1550,
+          "head_top_x_wide": 1440,
+          "head_top_wide_px": 659,
+          "head_top_front_px": 1029.8,
+          "part_at_top": "hair crown",
+          "banner_bottom_under_hero_front_px": 796.8,
+          "margin_front_px": 213.4,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.1-girl.png"
+        },
+        {
+          "name": "fox",
+          "x0": 844,
+          "x1": 1141,
+          "x0_wide": 1500,
+          "x1_wide": 1690,
+          "head_top_x_wide": 1582,
+          "head_top_wide_px": 904,
+          "head_top_front_px": 1412.6,
+          "part_at_top": "ear tip",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 596.2,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.1-fox.png",
+          "chin_wide_px": 1049,
+          "chin_x_wide": 1585,
+          "chin_front_px": 1639.2,
+          "chin_margin_to_card_wide_px": 16.1,
+          "chin_over_request_max_wide_px": 4,
+          "chin_verdict_request_max_1045": "FAIL",
+          "paws_bottom_wide_px": 1220,
+          "paws_x_wide": 1590,
+          "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.1-fox-chin.png",
+          "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.1-fox-paws.png"
+        }
+      ],
+      "margin": 71.2,
+      "worst_hero": "boy",
+      "verdict": "PASS",
+      "needed_drop_front_px": 0.0,
+      "needed_drop_wide_px": 0.0,
+      "min_people_head_top_wide_px": 568,
+      "cross_check_manifest": {
+        "r4_old_head_top_wide_px": 471,
+        "manifest_scale": 0.8797,
+        "manifest_y0": 154,
+        "predicted_head_top_wide_px": 568.3,
+        "measured_min_head_top_wide_px": 568,
+        "measured_minus_predicted_px": -0.3,
+        "note": "Green's arithmetic predicts 567.7 to 569.0; this column is a cross-check only, the verdict uses the measured value"
+      },
+      "look": {
+        "rebuilt_in_2258b475": true,
+        "front": "FAIL",
+        "back": "FAIL (D1, left band)",
+        "print": "matches the PNG pair (a PDF of a failing picture still carries its defects)",
+        "defects": [
+          {
+            "code": "D1",
+            "what": "smeared outer band with a hard vertical edge",
+            "front_right_band_px": 155,
+            "front_right_band_mm": 22.1,
+            "edge_energy_ratio_front": 0.13,
+            "edge_energy_ratio_back_left": 0.14,
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-8.1-frontband.png",
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-8.1-backband.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-front-right.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-back-left.png"
+            ]
+          },
+          {
+            "code": "D2",
+            "what": "moved fox: navy flat blob right of and under the head, blue halo around the fox",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-8.1-fox.png"
+            ]
+          }
+        ],
+        "notes": [
+          {
+            "code": "D3",
+            "severity": "Major note, not a verdict item",
+            "what": "fox chin y 1049 is 4 wide px under the request limit 1045; the chin is 16.1 wide px above the card top",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.1-fox-chin.png"
+            ]
+          }
+        ],
+        "verdict": "FAIL"
+      },
+      "fox_check": {
+        "chin_wide_px": 1049,
+        "ear_tip_wide_px": 904,
+        "paws_bottom_wide_px": 1220,
+        "card_top_wide_px": 1065.1,
+        "chin_to_card_wide_px": 16.1,
+        "request_max_wide_px": 1045,
+        "chin_over_request_wide_px": 4,
+        "scope": "rebuilt in 2258b475, in the Forge headroom request",
+        "chin_vs_request": "FAIL",
+        "chin_vs_card": "above the card",
+        "paws_on_ground": "yes, the paws stand on the ground in the crop (no float); the flat patches sit at the neck, not at the ground",
+        "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.1-fox-paws.png",
+        "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.1-fox-chin.png"
+      }
+    },
+    {
+      "book": "Adventure-8.2",
+      "banner_bottom_front_px": 816.4,
+      "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+      "wide_picture": "assets/PA-Adventure-8.2-wide.png",
+      "wide_sha256": "1533c47f94fbf8e44f35bf1058bd5193b2548757daacd4862f9cfe8b8cc94ab9",
+      "front_png": "assets/PA-Adventure-8.2-Front Cover.png",
+      "heroes": [
+        {
+          "name": "boy",
+          "x0": 320,
+          "x1": 625,
+          "x0_wide": 1165,
+          "x1_wide": 1360,
+          "head_top_x_wide": 1262,
+          "head_top_wide_px": 570,
+          "head_top_front_px": 890.7,
+          "part_at_top": "cowlick tuft",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 74.3,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.2-boy.png"
+        },
+        {
+          "name": "girl",
+          "x0": 711,
+          "x1": 977,
+          "x0_wide": 1415,
+          "x1_wide": 1585,
+          "head_top_x_wide": 1490,
+          "head_top_wide_px": 656,
+          "head_top_front_px": 1025.1,
+          "part_at_top": "hair crown",
+          "banner_bottom_under_hero_front_px": 801.5,
+          "margin_front_px": 208.7,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.2-girl.png"
+        },
+        {
+          "name": "fox",
+          "x0": 844,
+          "x1": 1141,
+          "x0_wide": 1500,
+          "x1_wide": 1690,
+          "head_top_x_wide": 1583,
+          "head_top_wide_px": 912,
+          "head_top_front_px": 1425.1,
+          "part_at_top": "ear tip",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 608.7,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.2-fox.png",
+          "chin_wide_px": 1060,
+          "chin_x_wide": 1580,
+          "chin_front_px": 1656.4,
+          "chin_margin_to_card_wide_px": 5.1,
+          "chin_over_request_max_wide_px": 15,
+          "chin_verdict_request_max_1045": "FAIL",
+          "paws_bottom_wide_px": 1228,
+          "paws_x_wide": 1590,
+          "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.2-fox-chin.png",
+          "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.2-fox-paws.png"
+        }
+      ],
+      "margin": 74.3,
+      "worst_hero": "boy",
+      "verdict": "PASS",
+      "needed_drop_front_px": 0.0,
+      "needed_drop_wide_px": 0.0,
+      "min_people_head_top_wide_px": 570,
+      "cross_check_manifest": {
+        "r4_old_head_top_wide_px": 434,
+        "manifest_scale": 0.8416,
+        "manifest_y0": 203,
+        "predicted_head_top_wide_px": 568.3,
+        "measured_min_head_top_wide_px": 570,
+        "measured_minus_predicted_px": 1.7,
+        "note": "Green's arithmetic predicts 567.7 to 569.0; this column is a cross-check only, the verdict uses the measured value"
+      },
+      "look": {
+        "rebuilt_in_2258b475": true,
+        "front": "FAIL",
+        "back": "FAIL (D1, left band)",
+        "print": "matches the PNG pair (a PDF of a failing picture still carries its defects)",
+        "defects": [
+          {
+            "code": "D1",
+            "what": "smeared outer band with a hard vertical edge",
+            "front_right_band_px": 211,
+            "front_right_band_mm": 30.1,
+            "edge_energy_ratio_front": 0.12,
+            "edge_energy_ratio_back_left": 0.13,
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-8.2-frontband.png",
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-8.2-backband.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-front-right.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-back-left.png"
+            ]
+          },
+          {
+            "code": "D2",
+            "what": "moved fox: dark green flat blob right of and under the head",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-8.2-fox.png"
+            ]
+          }
+        ],
+        "notes": [
+          {
+            "code": "D3",
+            "severity": "Major note, not a verdict item",
+            "what": "fox chin y 1060 is 15 wide px under the request limit 1045; the chin is 5.1 wide px above the card top",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.2-fox-chin.png"
+            ]
+          }
+        ],
+        "verdict": "FAIL"
+      },
+      "fox_check": {
+        "chin_wide_px": 1060,
+        "ear_tip_wide_px": 912,
+        "paws_bottom_wide_px": 1228,
+        "card_top_wide_px": 1065.1,
+        "chin_to_card_wide_px": 5.1,
+        "request_max_wide_px": 1045,
+        "chin_over_request_wide_px": 15,
+        "scope": "rebuilt in 2258b475, in the Forge headroom request",
+        "chin_vs_request": "FAIL",
+        "chin_vs_card": "above the card",
+        "paws_on_ground": "yes, the paws stand on the ground in the crop (no float); the flat patches sit at the neck, not at the ground",
+        "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.2-fox-paws.png",
+        "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.2-fox-chin.png"
+      }
+    },
+    {
+      "book": "Adventure-8.3",
+      "banner_bottom_front_px": 816.4,
+      "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+      "wide_picture": "assets/PA-Adventure-8.3-wide.png",
+      "wide_sha256": "4e345e31db781bf1def434985c159d6e7aadb84a1d78186592285c8a3be90ea0",
+      "front_png": "assets/PA-Adventure-8.3-Front Cover.png",
+      "heroes": [
+        {
+          "name": "boy",
+          "x0": 516,
+          "x1": 816,
+          "x0_wide": 1290,
+          "x1_wide": 1482,
+          "head_top_x_wide": 1385,
+          "head_top_wide_px": 560,
+          "head_top_front_px": 875.1,
+          "part_at_top": "cowlick tuft",
+          "banner_bottom_under_hero_front_px": 798.0,
+          "margin_front_px": 58.7,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.3-boy.png"
+        },
+        {
+          "name": "girl",
+          "x0": 883,
+          "x1": 1211,
+          "x0_wide": 1525,
+          "x1_wide": 1735,
+          "head_top_x_wide": 1600,
+          "head_top_wide_px": 591,
+          "head_top_front_px": 923.5,
+          "part_at_top": "hair crown",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 107.1,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.3-girl.png"
+        },
+        {
+          "name": "fox",
+          "x0": 938,
+          "x1": 1250,
+          "x0_wide": 1560,
+          "x1_wide": 1760,
+          "head_top_x_wide": 1673,
+          "head_top_wide_px": 876,
+          "head_top_front_px": 1368.9,
+          "part_at_top": "ear tip",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 552.5,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.3-fox.png",
+          "chin_wide_px": 1020,
+          "chin_x_wide": 1688,
+          "chin_front_px": 1593.9,
+          "chin_margin_to_card_wide_px": 45.1,
+          "chin_over_request_max_wide_px": -25,
+          "chin_verdict_request_max_1045": "PASS",
+          "paws_bottom_wide_px": 1217,
+          "paws_x_wide": 1690,
+          "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.3-fox-chin.png",
+          "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.3-fox-paws.png"
+        }
+      ],
+      "margin": 58.7,
+      "worst_hero": "boy",
+      "verdict": "PASS",
+      "needed_drop_front_px": 0.0,
+      "needed_drop_wide_px": 0.0,
+      "min_people_head_top_wide_px": 560,
+      "cross_check_manifest": {
+        "r4_old_head_top_wide_px": 548,
+        "manifest_scale": 1.0,
+        "manifest_y0": 21,
+        "predicted_head_top_wide_px": 569.0,
+        "measured_min_head_top_wide_px": 560,
+        "measured_minus_predicted_px": -9.0,
+        "note": "Green's arithmetic predicts 567.7 to 569.0; this column is a cross-check only, the verdict uses the measured value"
+      },
+      "look": {
+        "rebuilt_in_2258b475": true,
+        "front": "FAIL",
+        "back": "PASS",
+        "print": "matches the PNG pair (a PDF of a failing picture still carries its defects)",
+        "defects": [
+          {
+            "code": "D2",
+            "what": "moved fox: large dark green flat block right of and under the head (the largest of the 9)",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-8.3-fox.png"
+            ]
+          }
+        ],
+        "notes": [],
+        "verdict": "FAIL"
+      },
+      "fox_check": {
+        "chin_wide_px": 1020,
+        "ear_tip_wide_px": 876,
+        "paws_bottom_wide_px": 1217,
+        "card_top_wide_px": 1065.1,
+        "chin_to_card_wide_px": 45.1,
+        "request_max_wide_px": 1045,
+        "chin_over_request_wide_px": -25,
+        "scope": "rebuilt in 2258b475, in the Forge headroom request",
+        "chin_vs_request": "PASS",
+        "chin_vs_card": "above the card",
+        "paws_on_ground": "yes, the paws stand on the ground in the crop (no float); the flat patches sit at the neck, not at the ground",
+        "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.3-fox-paws.png",
+        "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-8.3-fox-chin.png"
+      }
+    },
+    {
+      "book": "Adventure-9.1",
+      "banner_bottom_front_px": 816.4,
+      "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+      "wide_picture": "assets/PA-Adventure-9.1-wide.png",
+      "wide_sha256": "1b21c2574ce5a96082103aa8d3ba3ebc1fda8a25d7f2bc81858627dae72f4830",
+      "front_png": "assets/PA-Adventure-9.1-Front Cover.png",
+      "heroes": [
+        {
+          "name": "boy",
+          "x0": 378,
+          "x1": 636,
+          "x0_wide": 1202,
+          "x1_wide": 1367,
+          "head_top_x_wide": 1295,
+          "head_top_wide_px": 570,
+          "head_top_front_px": 890.7,
+          "part_at_top": "hat top",
+          "banner_bottom_under_hero_front_px": 814.0,
+          "margin_front_px": 74.3,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.1-boy.png"
+        },
+        {
+          "name": "girl",
+          "x0": 711,
+          "x1": 985,
+          "x0_wide": 1415,
+          "x1_wide": 1590,
+          "head_top_x_wide": 1500,
+          "head_top_wide_px": 649,
+          "head_top_front_px": 1014.1,
+          "part_at_top": "hair crown",
+          "banner_bottom_under_hero_front_px": 802.1,
+          "margin_front_px": 197.7,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.1-girl.png"
+        },
+        {
+          "name": "fox",
+          "x0": 875,
+          "x1": 1188,
+          "x0_wide": 1520,
+          "x1_wide": 1720,
+          "head_top_x_wide": 1577,
+          "head_top_wide_px": 912,
+          "head_top_front_px": 1425.1,
+          "part_at_top": "ear tip",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 608.7,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.1-fox.png",
+          "chin_wide_px": 1054,
+          "chin_x_wide": 1580,
+          "chin_front_px": 1647.0,
+          "chin_margin_to_card_wide_px": 11.1,
+          "chin_over_request_max_wide_px": 9,
+          "chin_verdict_request_max_1045": "FAIL",
+          "paws_bottom_wide_px": 1203,
+          "paws_x_wide": 1600,
+          "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.1-fox-chin.png",
+          "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.1-fox-paws.png"
+        }
+      ],
+      "margin": 74.3,
+      "worst_hero": "boy",
+      "verdict": "PASS",
+      "needed_drop_front_px": 0.0,
+      "needed_drop_wide_px": 0.0,
+      "min_people_head_top_wide_px": 570,
+      "cross_check_manifest": {
+        "r4_old_head_top_wide_px": 431,
+        "manifest_scale": 0.8382,
+        "manifest_y0": 207,
+        "predicted_head_top_wide_px": 568.3,
+        "measured_min_head_top_wide_px": 570,
+        "measured_minus_predicted_px": 1.7,
+        "note": "Green's arithmetic predicts 567.7 to 569.0; this column is a cross-check only, the verdict uses the measured value"
+      },
+      "look": {
+        "rebuilt_in_2258b475": true,
+        "front": "FAIL",
+        "back": "FAIL (D1, left band)",
+        "print": "matches the PNG pair (a PDF of a failing picture still carries its defects)",
+        "defects": [
+          {
+            "code": "D1",
+            "what": "smeared outer band with a hard vertical edge",
+            "front_right_band_px": 217,
+            "front_right_band_mm": 30.9,
+            "edge_energy_ratio_front": 0.13,
+            "edge_energy_ratio_back_left": 0.09,
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-9.1-frontband.png",
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-9.1-backband.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-front-right.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-back-left.png"
+            ]
+          },
+          {
+            "code": "D2",
+            "what": "moved fox: dark green flat blob under and right of the head, and a rectangular sand patch with a hard vertical and a hard horizontal edge left of the fox",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-9.1-fox.png"
+            ]
+          }
+        ],
+        "notes": [
+          {
+            "code": "D3",
+            "severity": "Major note, not a verdict item",
+            "what": "fox chin y 1054 is 9 wide px under the request limit 1045; the chin is 11.1 wide px above the card top",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.1-fox-chin.png"
+            ]
+          }
+        ],
+        "verdict": "FAIL"
+      },
+      "fox_check": {
+        "chin_wide_px": 1054,
+        "ear_tip_wide_px": 912,
+        "paws_bottom_wide_px": 1203,
+        "card_top_wide_px": 1065.1,
+        "chin_to_card_wide_px": 11.1,
+        "request_max_wide_px": 1045,
+        "chin_over_request_wide_px": 9,
+        "scope": "rebuilt in 2258b475, in the Forge headroom request",
+        "chin_vs_request": "FAIL",
+        "chin_vs_card": "above the card",
+        "paws_on_ground": "yes, the paws stand on the ground in the crop (no float); the flat patches sit at the neck, not at the ground",
+        "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.1-fox-paws.png",
+        "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.1-fox-chin.png"
+      }
+    },
+    {
+      "book": "Adventure-9.2",
+      "banner_bottom_front_px": 816.4,
+      "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+      "wide_picture": "assets/PA-Adventure-9.2-wide.png",
+      "wide_sha256": "469984f8834a67b8f9cda393d7d44af706aaba45ed047703c6cf911e0b4b7031",
+      "front_png": "assets/PA-Adventure-9.2-Front Cover.png",
+      "heroes": [
+        {
+          "name": "boy",
+          "x0": 383,
+          "x1": 672,
+          "x0_wide": 1205,
+          "x1_wide": 1390,
+          "head_top_x_wide": 1345,
+          "head_top_wide_px": 568,
+          "head_top_front_px": 887.6,
+          "part_at_top": "cowlick tuft",
+          "banner_bottom_under_hero_front_px": 812.8,
+          "margin_front_px": 71.2,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.2-boy.png"
+        },
+        {
+          "name": "girl",
+          "x0": 699,
+          "x1": 993,
+          "x0_wide": 1407,
+          "x1_wide": 1595,
+          "head_top_x_wide": 1480,
+          "head_top_wide_px": 630,
+          "head_top_front_px": 984.5,
+          "part_at_top": "hair crown",
+          "banner_bottom_under_hero_front_px": 803.3,
+          "margin_front_px": 168.1,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.2-girl.png"
+        },
+        {
+          "name": "fox",
+          "x0": 813,
+          "x1": 1125,
+          "x0_wide": 1480,
+          "x1_wide": 1680,
+          "head_top_x_wide": 1589,
+          "head_top_wide_px": 902,
+          "head_top_front_px": 1409.5,
+          "part_at_top": "ear tip",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 593.1,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.2-fox.png",
+          "chin_wide_px": 1057,
+          "chin_x_wide": 1585,
+          "chin_front_px": 1651.7,
+          "chin_margin_to_card_wide_px": 8.1,
+          "chin_over_request_max_wide_px": 12,
+          "chin_verdict_request_max_1045": "FAIL",
+          "paws_bottom_wide_px": 1231,
+          "paws_x_wide": 1590,
+          "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.2-fox-chin.png",
+          "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.2-fox-paws.png"
+        }
+      ],
+      "margin": 71.2,
+      "worst_hero": "boy",
+      "verdict": "PASS",
+      "needed_drop_front_px": 0.0,
+      "needed_drop_wide_px": 0.0,
+      "min_people_head_top_wide_px": 568,
+      "cross_check_manifest": {
+        "r4_old_head_top_wide_px": 488,
+        "manifest_scale": 0.8989,
+        "manifest_y0": 129,
+        "predicted_head_top_wide_px": 567.7,
+        "measured_min_head_top_wide_px": 568,
+        "measured_minus_predicted_px": 0.3,
+        "note": "Green's arithmetic predicts 567.7 to 569.0; this column is a cross-check only, the verdict uses the measured value"
+      },
+      "look": {
+        "rebuilt_in_2258b475": true,
+        "front": "FAIL",
+        "back": "FAIL (D1, left band)",
+        "print": "matches the PNG pair (a PDF of a failing picture still carries its defects)",
+        "defects": [
+          {
+            "code": "D1",
+            "what": "smeared outer band with a hard vertical edge",
+            "front_right_band_px": 125,
+            "front_right_band_mm": 17.8,
+            "edge_energy_ratio_front": 0.08,
+            "edge_energy_ratio_back_left": 0.13,
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-9.2-frontband.png",
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-9.2-backband.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-front-right.png",
+              "/home/daniebo/.cache/covers-heads-r5/look/sideband-back-left.png"
+            ]
+          },
+          {
+            "code": "D2",
+            "what": "moved fox: dark green flat blob right of and under the head",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/evidence/Adventure-9.2-fox.png"
+            ]
+          }
+        ],
+        "notes": [
+          {
+            "code": "D3",
+            "severity": "Major note, not a verdict item",
+            "what": "fox chin y 1057 is 12 wide px under the request limit 1045; the chin is 8.1 wide px above the card top",
+            "crops": [
+              "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.2-fox-chin.png"
+            ]
+          }
+        ],
+        "verdict": "FAIL"
+      },
+      "fox_check": {
+        "chin_wide_px": 1057,
+        "ear_tip_wide_px": 902,
+        "paws_bottom_wide_px": 1231,
+        "card_top_wide_px": 1065.1,
+        "chin_to_card_wide_px": 8.1,
+        "request_max_wide_px": 1045,
+        "chin_over_request_wide_px": 12,
+        "scope": "rebuilt in 2258b475, in the Forge headroom request",
+        "chin_vs_request": "FAIL",
+        "chin_vs_card": "above the card",
+        "paws_on_ground": "yes, the paws stand on the ground in the crop (no float); the flat patches sit at the neck, not at the ground",
+        "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.2-fox-paws.png",
+        "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.2-fox-chin.png"
+      }
+    },
+    {
+      "book": "Adventure-9.3",
+      "banner_bottom_front_px": 816.4,
+      "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+      "wide_picture": "assets/PA-Adventure-9.3-wide.png",
+      "wide_sha256": "d5148509a4411b3122669682ca2b5ffdbb8cceb0377cd33b761d40f79aa5057d",
+      "front_png": "assets/PA-Adventure-9.3-Front Cover.png",
+      "heroes": [
+        {
+          "name": "boy",
+          "x0": 508,
+          "x1": 797,
+          "x0_wide": 1285,
+          "x1_wide": 1470,
+          "head_top_x_wide": 1372,
+          "head_top_wide_px": 556,
+          "head_top_front_px": 868.8,
+          "part_at_top": "cowlick tuft",
+          "banner_bottom_under_hero_front_px": 798.0,
+          "margin_front_px": 52.4,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.3-boy.png"
+        },
+        {
+          "name": "girl",
+          "x0": 797,
+          "x1": 1235,
+          "x0_wide": 1470,
+          "x1_wide": 1750,
+          "head_top_x_wide": 1540,
+          "head_top_wide_px": 652,
+          "head_top_front_px": 1018.8,
+          "part_at_top": "hair crown",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 202.4,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.3-girl.png"
+        },
+        {
+          "name": "fox",
+          "x0": 1093,
+          "x1": 1280,
+          "x0_wide": 1659,
+          "x1_wide": 1779,
+          "head_top_x_wide": 1694,
+          "head_top_wide_px": 959,
+          "head_top_front_px": 1498.6,
+          "part_at_top": "ear tip",
+          "banner_bottom_under_hero_front_px": 816.4,
+          "margin_front_px": 682.2,
+          "verdict": "PASS",
+          "drop_front_px": 0.0,
+          "drop_wide_px": 0.0,
+          "crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.3-fox.png",
+          "chin_wide_px": 1095,
+          "chin_x_wide": 1700,
+          "chin_front_px": 1711.1,
+          "chin_margin_to_card_wide_px": -29.9,
+          "chin_over_request_max_wide_px": 50,
+          "chin_verdict_request_max_1045": "FAIL",
+          "paws_bottom_wide_px": 1226,
+          "paws_x_wide": 1700,
+          "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.3-fox-chin.png",
+          "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.3-fox-paws.png"
+        }
+      ],
+      "margin": 52.4,
+      "worst_hero": "boy",
+      "verdict": "PASS",
+      "needed_drop_front_px": 0.0,
+      "needed_drop_wide_px": 0.0,
+      "min_people_head_top_wide_px": 556,
+      "look": {
+        "rebuilt_in_2258b475": false,
+        "front": "PASS",
+        "back": "PASS",
+        "print": "pass",
+        "defects": [],
+        "notes": [],
+        "verdict": "PASS"
+      },
+      "fox_check": {
+        "chin_wide_px": 1095,
+        "ear_tip_wide_px": 959,
+        "paws_bottom_wide_px": 1226,
+        "card_top_wide_px": 1065.1,
+        "chin_to_card_wide_px": -29.9,
+        "request_max_wide_px": 1045,
+        "chin_over_request_wide_px": 50,
+        "scope": "unchanged since round 3, not in the Forge headroom request (the limit 1045 was not asked of this picture)",
+        "chin_vs_request": "FAIL",
+        "chin_vs_card": "UNDER the card (the card hides the chin)",
+        "paws_on_ground": "yes, the paws stand on the ground in the crop (no float); the flat patches sit at the neck, not at the ground",
+        "paws_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.3-fox-paws.png",
+        "chin_crop": "/home/daniebo/.cache/covers-heads-r5/zoom/Adventure-9.3-fox-chin.png"
+      }
+    }
+  ],
+  "failing_books": [],
+  "measurement": "final",
+  "look_verdicts": {
+    "Quest-5": "FAIL",
+    "Quest-6.1": "FAIL",
+    "Quest-6.2": "FAIL",
+    "Adventure-7.1": "FAIL",
+    "Adventure-7.2": "PASS",
+    "Adventure-8.1": "FAIL",
+    "Adventure-8.2": "FAIL",
+    "Adventure-8.3": "FAIL",
+    "Adventure-9.1": "FAIL",
+    "Adventure-9.2": "FAIL",
+    "Adventure-9.3": "PASS"
+  },
+  "feet_and_frame": {
+    "method": "boots bottoms read on 1.5x ruler sheets of the wide pictures (/home/daniebo/.cache/covers-heads-r5/feet2/feet2-<n>.png), reading error about 5 wide px",
+    "feet_wide_y_boy_girl": {
+      "Quest-5": [
+        1137,
+        1118
+      ],
+      "Quest-6.1": [
+        1219,
+        1182
+      ],
+      "Quest-6.2": [
+        1155,
+        1155
+      ],
+      "Adventure-7.1": [
+        1218,
+        1212
+      ],
+      "Adventure-7.2": [
+        1207,
+        1210
+      ],
+      "Adventure-8.1": [
+        1219,
+        1209
+      ],
+      "Adventure-8.2": [
+        1229,
+        1192
+      ],
+      "Adventure-8.3": [
+        1212,
+        1188
+      ],
+      "Adventure-9.1": [
+        1200,
+        1163
+      ],
+      "Adventure-9.2": [
+        1199,
+        1206
+      ],
+      "Adventure-9.3": [
+        1205,
+        1219
+      ]
+    },
+    "result": "All feet are inside the picture: 51 to 162 wide px above the picture bottom (wide y 1280). No hero crosses the spine (the leftmost hero x is front 164) or the right trim (the rightmost is front 1313 of 1474; the fox on 9.3 ends at 1280). The title card (front y 1664 to 1913) hides the boots on all 11 books: 83 to 256 front px of the legs, as it did in the earlier rounds. On Quest 4 the boots end at the card top.",
+    "evidence": "/home/daniebo/.cache/covers-heads-r5/feet2/feet2-0.png, feet2-1.png, feet2-2.png"
+  },
+  "transparency": "The 9 Forge wide pictures are RGBA with alpha 255 to 255 (fully opaque). The 11 fronts and 11 backs are RGB without alpha. The 11 print pages are CMYK JPEG. No transparency reached a front, a back, or a PDF.",
+  "back_qr_region": "the largest mean difference between any two of the 11 backs is 0.31 of 255: one code image on all 11 backs; the target is not decoded (no decoder)",
+  "manifest_check": {
+    "handoff": "/home/daniebo/Desktop/handoff/levels-5-9-covers-2026-11-28/MANIFEST.txt sha256 a83d78ccf907a0dd5b584974132e9a633966aa34c5fbdcda3350c4218a08ddaa (34 files, sha256sum -c: 0 failed)",
+    "forge_headroom_wide_pictures": "assets/PA-<Book>-wide.png equal results/cover-wide-<Book>-r3-1920x1280.png for the 9 books (sha256, 9 of 9)"
+  },
+  "blocking_findings": [
+    "B1 [Blocker] look-judge: Quest 5, 6.1, 6.2 and Adventure 7.1, 8.1, 8.2, 9.1, 9.2 (8 books): D1. The zoom-out extension of the sides is a smeared band with a hard vertical edge at the outer edge of the front (right) and of the back (left). Width on the front 253, 213, 194, 108, 155, 211, 217, 125 px = 36, 30, 28, 15, 22, 30, 31, 18 mm. The edge energy of the band is 0.08 to 0.24 of the painting next to it (column profile of Quest 5, 20 px columns: 14.0, 5.0, 1.6, 0.9, so the detail is gone within 80 px). Crops: /home/daniebo/.cache/covers-heads-r5/look/sideband-front-right.png and sideband-back-left.png; per book /home/daniebo/.cache/covers-heads-r5/evidence/<Book>-frontband.png and -backband.png.",
+    "B2 [Blocker] look-judge: all 9 rebuilt books (Quest 5, 6.1, 6.2, Adventure 7.1, 8.1, 8.2, 8.3, 9.1, 9.2): D2. The moved fox carries the scar of the move: Quest 6.1 olive blob, Quest 6.2 lilac blob, Adventure 7.1 tan halo, Adventure 8.1 navy blob, Adventure 8.2 / 9.2 dark green blob, Adventure 8.3 large dark green block, Adventure 9.1 dark green blob plus a rectangular sand patch with hard edges, Quest 5 black stair-step fringe. Crops: /home/daniebo/.cache/covers-heads-r5/look/foxfront-0.png to foxfront-2.png; per book /home/daniebo/.cache/covers-heads-r5/evidence/<Book>-fox.png."
+  ],
+  "nonblocking_findings": [
+    "M1 [Major] look-judge: Fox chin against the request limit (D3). On Quest 6.1, 6.2 and Adventure 7.1, 8.1, 8.2, 9.1, 9.2 (7 books) the fox chin is 14, 5, 19, 4, 15, 9, 12 wide px under the request limit y 1045 (chin y 1059, 1050, 1064, 1049, 1060, 1054, 1057). The chin is above the card top (y 1065.1) on all 7: by 6.1, 15.1, 1.1, 16.1, 5.1, 11.1, 8.1 px. On Adventure 7.1 and 8.2 the chin nearly touches the card. Quest 5 (1028) and Adventure 8.3 (1020) meet the limit. This is the fox request, not Daniel's head rule, so it does not decide the verdict.",
+    "N1 [Nit] look-judge: Head numbers. All 11 books meet the 40 front px rule: the smallest margin is 52.4 (Adventure 9.3, unchanged), 58.7 (Adventure 8.3), and 71.2 to 99.3 on the others. Green's arithmetic (head top 567.7 to 569.0) holds for 8 of 9 books within 3.1 px; Adventure 8.3 differs by -9: the manifest says the old picture sits at y 21, the pixels show a shift of 10 (best dy 10, mean difference 0.48; at dy 21 it is 45.7), so the boy head top is y 560, not 569. The rule still passes (margin 58.7).",
+    "N2 [Nit] look-judge: Fox chin on the two unchanged books Adventure 7.2 (chin y 1090) and 9.3 (chin y 1095): the card hides the chin by 25 and 30 wide px (39 and 47 front px). They were not in the request; the fox reads as peeking over the card; the crops are clean.",
+    "N3 [Nit] look-judge: Boots. The title card hides 83 to 256 front px of the legs on all 11 books (the boots bottoms are wide y 1118 to 1229, the card top is 1065.1). On Quest 4 the boots end at the card top. The plan rule says feet one sixth above the bottom (wide y 1067). This is a series difference, not new in this round.",
+    "N4 [Nit] look-judge: Top sky. Adventure 7.1 and 8.3 show a clean painted sky or ruins at the top. On Quest 5, 6.1, 6.2 and Adventure 8.1, 8.2, 9.1, 9.2 the top corners carry the same smear as the side bands (Quest 6.1 has a dark smear across the top right; Adventure 8.1 has dark navy corners). Crop: /home/daniebo/.cache/covers-heads-r5/look/top-front.png.",
+    "N5 [Nit] look-judge: Series look. The 9 rebuilt books keep the same boy, girl, and fox (faces, hair, clothes colors) and the painted look of Quest 4; the heroes read about 0.9 times the Quest 4 visible height (head top to the card: Quest 4 about 850 front px, the new books 748 to 795). Same light on the heroes and the old scene. The outpainted sky of Adventure 7.1 matches the picture; no repeated texture was seen.",
+    "N6 [Nit] look-judge: Back covers. Text, Thai marks, A1 or A2 badge, logos, QR, and contact lines are whole on all 11 (contact sheet /home/daniebo/.cache/covers-heads-r5/contact-r5-all11.png). The only back defect is the left band (B1). The back picture of the rebuilt books differs from the first picture (the left part of the wide picture changed), the scene still fits the plan row.",
+    "N7 [Nit] look-judge: Print PDFs. All 11 are PDF/X-1a, 2 pages, CMYK 2480 x 3366 at 300 ppi, fonts embedded (one heavy-run, exit 0). Each page matches its PNG: blurred mean difference fronts 6.5 to 8.7, backs 7.4 to 8.7 (rounds 1 to 3: 6.5 to 8.7 and 7.2 to 8.9); the worst blocks are the template blocks (front (8,4), back (1,2)). CMYK shift as in earlier rounds. The QR target is not decoded (no decoder installed)."
+  ],
+  "forge_round_fix_list": {
+    "reference": "Use the first approved picture of each book as a fourth reference. Keep the heroes at head top y 568 to 575 or lower (rule: 548.1), and the old scene.",
+    "D1": "Paint the extended sky and sides in the picture style with real detail, no blur and no vignette. The painted width needed on each side after the zoom-out (the placed picture x in the manifest): Quest 5 178, 6.1 153, 6.2 141, Adventure 7.1 86, 8.1 115, 8.2 152, 9.1 155, 9.2 97 wide px; and the same sky height on top (placed y: 238, 204, 188, 115, 154, 203, 207, 129). The old picture must not show a seam. Alternative without side painting: the crop method of Adventure 8.3 (sky on top, crop at the bottom), which hides the boots further and moves the fox toward the card.",
+    "D2": "Inpaint the scenery where the fox head left (water, stones, plants, sand) with the texture of the picture; no flat fill, no mask fringe. Adventure 9.1: remove the rectangular sand patch.",
+    "D3": "Put the fox chin at wide y 1045 or higher (smaller y). Measured with the zoom crops: Quest 6.1 1059, Quest 6.2 1050, Adventure 7.1 1064, 8.1 1049, 8.2 1060, 9.1 1054, 9.2 1057.",
+    "check": "Run python3 -I measure/runs/book_covers_20261007/head-clearance-check.py on a new measurement, and view the outer 374 px bands and the fox zone of each front at 1:1 before the PM approval."
+  },
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "route_note": "Route deviation recorded: the covers carry Thai, so the PM Thai rule keeps the judge on Claude.",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "Heads meet the 40 px rule on 11 of 11 (checker exit 0), but 9 of 11 fronts show a smeared band or a fox patch (assets/PA-Quest-6.1-Front Cover.png olive blob; Quest 5 band 253 px)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 2,
+      "evidence": "The head check passes, but no check covers the side bands or the fox patch; Forge's own machine checks did not see them (manifest meanAbsDiffOldArea 0.36 to 1.36 measures only the old area)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only a7c7ba2f HEAD for assets, dashboard/lib, content is empty; this job changed only measure/runs and the cache folder."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every head top, chin, and paws bottom has a 4x ruler crop; head-clearance-check.py exit 0 over 33 hero rows; blur ratios measured on 11 books."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+Look judge, measuring job round 5: head clearance after the Forge headroom fix (Green 2258b475), 11 level 5 to 9 fronts, track book_covers_20261007
+Route: claude-agent/sonnet#xhigh. Route deviation recorded: the covers carry Thai, so the PM Thai rule keeps the judge on Claude. Report-only. No commit. plan.md not edited. No Thai printed (0 Thai characters in the artifacts).
+Audited head: a7c7ba2fcddbbbfe71533fca1240c474be076d3d (HEAD did not move during the run; git log a7c7ba2f..HEAD is empty).
+Handoff: ~/Desktop/handoff/levels-5-9-covers-2026-11-28/. MANIFEST sha256 a83d78ccf907a0dd5b584974132e9a633966aa34c5fbdcda3350c4218a08ddaa; sha256sum -c: 34 of 34 files OK. The front and back PNGs equal assets/, the print PDFs equal ~/Desktop/print-ready/ (11 of 11). The 9 wide pictures in assets/ equal the Forge results r3 (9 of 9).
+
+VERDICT: FAIL. The head rule is met on all 11 books (checker exit 0). The fix added two visible defects: 8 books have a smeared outer band with a hard edge, and all 9 rebuilt books show the scar of the moved fox. Adventure 7.2 and Adventure 9.3 (unchanged) pass.
+
+1. NUMBERS (measured on the pixels of the new wide pictures on 4x ruler crops; reading error about 2 wide px = 3 front px)
+   Banner bottom: front y 816.4 (kit row 1374 x 2000 / 3366), wide y 522.45; the rule head top >= 40 front px below = wide y 548.1. Transform: front_y = 1.56263 x wide_y.
+   book           boy top (wide)  girl top  min margin (front px)  checker
+   Quest 5        571             649       75.9                   PASS
+   Quest 6.1      571             657       75.9                   PASS
+   Quest 6.2      569             645       72.7                   PASS
+   Adventure 7.1  568             650       71.2                   PASS
+   Adventure 7.2  586             675       99.3                   PASS (unchanged)
+   Adventure 8.1  568             659       71.2                   PASS
+   Adventure 8.2  570             656       74.3                   PASS
+   Adventure 8.3  560             591       58.7                   PASS
+   Adventure 9.1  570             649       74.3                   PASS
+   Adventure 9.2  568             630       71.2                   PASS
+   Adventure 9.3  556             652       52.4                   PASS (unchanged)
+   python3 -I head-clearance-check.py head-clearance-a7c7ba2f.json: exit 0, "books failing: 0 of 11; heroes failing: 0" (33 hero rows).
+   Green's arithmetic (head top 567.7 to 569.0) holds for 8 of 9 books within 3.1 px. Adventure 8.3 differs by -9: the manifest says the old picture sits at y 21; the pixels show a shift of 10 (best dy 10, mean difference 0.48; at dy 21 it is 45.7), so the boy head top is y 560, not 569. The rule still passes.
+
+2. FOX (ear tip, chin = lowest cream head fur, paws bottom; wide y; title card top 1065.1; request limit for the chin 1045)
+   book           ear   chin  chin to card  chin vs 1045   paws
+   Quest 5        916   1028  +37.1         pass           1121
+   Quest 6.1      909   1059  +6.1          14 over        1233
+   Quest 6.2      908   1050  +15.1         5 over         1173
+   Adventure 7.1  922   1064  +1.1          19 over        1213
+   Adventure 7.2  967   1090  -24.9         unchanged      1216
+   Adventure 8.1  904   1049  +16.1         4 over         1220
+   Adventure 8.2  912   1060  +5.1          15 over        1228
+   Adventure 8.3  876   1020  +45.1         pass           1217
+   Adventure 9.1  912   1054  +11.1         9 over         1203
+   Adventure 9.2  902   1057  +8.1          12 over        1231
+   Adventure 9.3  959   1095  -29.9         unchanged      1226
+   The paws stand on the ground on all 11 (no float). The scar of the move is at the neck, not at the ground (see 4).
+
+3. FEET AND FRAME (boots bottoms read on 1.5x ruler sheets, reading error about 5 wide px)
+   Feet bottoms (wide y, boy / girl): Quest 5 1137/1118, 6.1 1219/1182, 6.2 1155/1155, Adventure 7.1 1218/1212, 7.2 1207/1210, 8.1 1219/1209, 8.2 1229/1192, 8.3 1212/1188, 9.1 1200/1163, 9.2 1199/1206, 9.3 1205/1219.
+   All feet are inside the picture: 51 to 162 wide px above the picture bottom (1280). No hero crosses the spine (the leftmost hero starts at front x 164) or the right trim (the rightmost hero ends at front x 1313 of 1474; the fox of 9.3 ends at 1280). Nothing is cut at the spine or the trim.
+   The title card (front y 1664 to 1913) hides the boots on all 11 books: 83 to 256 front px of the legs (same as in the earlier rounds). On Quest 4 the boots end at the card top. Series difference, nonblocking (N3).
+
+4. LOOK on the real fronts and backs at full size (crops in /home/daniebo/.cache/covers-heads-r5/look/ and /evidence/)
+   D1 Outer bands (8 books: Quest 5, 6.1, 6.2, Adventure 7.1, 8.1, 8.2, 9.1, 9.2). The zoom-out extension of the sides is a featureless smear with a hard vertical edge, on the right edge of the front and the left edge of the back. Width on the front: 253, 213, 194, 108, 155, 211, 217, 125 px = 36, 30, 28, 15, 22, 30, 31, 18 mm. Edge energy of the band against the painting next to it: 0.08 to 0.24 (front), 0.06 to 0.22 (back); on Quest 5 the column profile (20 px columns) goes 14.0, 5.0, 1.6, 0.9, so the detail is gone within 80 px. The unchanged books give 0.96 and 0.97 on the front. Adventure 8.3 (crop method, no side extension) has no band.
+   D2 The moved fox carries the scar of the move on all 9 rebuilt books: Quest 6.1 olive blob; Quest 6.2 lilac blob; Adventure 7.1 tan halo with a stair-step edge; Adventure 8.1 navy blob; Adventure 8.2 and 9.2 dark green blob; Adventure 8.3 large dark green block (the largest); Adventure 9.1 dark green blob and a rectangular sand patch with hard edges left of the fox; Quest 5 black stair-step fringe around the neck, bag, and bandana. Adventure 7.2 and 9.3 are clean.
+   Top sky: Adventure 7.1 (clean painted sky) and 8.3 (ruins) are fine. On the other 7 books the top corners carry the same smear (Quest 6.1 a dark smear across the top right; Adventure 8.1 dark navy corners).
+   Scale and series look: the same boy, girl, fox, and painted look as Quest 4, 7.2, and 9.3. The heroes read about 0.9 times the Quest 4 visible height. No style drift in the old part. Outpainted sky of Adventure 7.1: clean, no repeated texture.
+   Back covers: text, Thai marks, A1 or A2 badge, logos, QR (one code image on all 11 backs, largest difference 0.31 of 255), and contact lines are whole on all 11. The only back defect is the left band (D1). The scene still fits the plan row.
+   Transparency: the 9 Forge files are RGBA with alpha 255 to 255 (fully opaque). The 11 fronts and 11 backs are RGB without alpha. The PDF pages are CMYK JPEG. No transparency reached a front, a back, or a PDF.
+   Print PDFs (one heavy-run, exit 0, 22 page images at 80 dpi): all 11 are PDF/X-1a:2001, 2 pages, 594.96 x 808.08 pt, CMYK 2480 x 3366 at 300 ppi, League Spartan Bold and Noto Sans Thai Regular embedded. Each page matches its PNG: blurred mean difference fronts 6.5 to 8.7, backs 7.4 to 8.7; the worst blocks are the template blocks. A PDF carries the defects of its PNG.
+
+PER BOOK (head margin front px | fox chin to card, wide px | look verdict)
+   Quest 5        75.9 | +37.1 (chin 1028, within the limit) | FAIL  D1 band 253 px (36 mm), D2 black fringe
+   Quest 6.1      75.9 | +6.1  (1059, 14 over)                | FAIL  D1 band 213 px, D2 olive blob
+   Quest 6.2      72.7 | +15.1 (1050, 5 over)                 | FAIL  D1 band 194 px, D2 lilac blob
+   Adventure 7.1  71.2 | +1.1  (1064, 19 over)                | FAIL  D1 band 108 px, D2 tan halo
+   Adventure 7.2  99.3 | -24.9 (unchanged)                    | PASS
+   Adventure 8.1  71.2 | +16.1 (1049, 4 over)                 | FAIL  D1 band 155 px, D2 navy blob
+   Adventure 8.2  74.3 | +5.1  (1060, 15 over)                | FAIL  D1 band 211 px, D2 dark green blob
+   Adventure 8.3  58.7 | +45.1 (1020, within the limit)       | FAIL  D2 large dark green block (no band)
+   Adventure 9.1  74.3 | +11.1 (1054, 9 over)                 | FAIL  D1 band 217 px, D2 dark green blob and a rectangular sand patch
+   Adventure 9.2  71.2 | +8.1  (1057, 12 over)                | FAIL  D1 band 125 px, D2 dark green blob
+   Adventure 9.3  52.4 | -29.9 (unchanged)                    | PASS
+
+WHAT A FORGE ROUND MUST FIX (first approved picture of the book as a fourth reference; keep the new hero size and place)
+   D1: paint the extended sky and sides with real detail in the picture style; no blur, no vignette, no seam. Painted width needed on each side after the zoom-out: Quest 5 178, 6.1 153, 6.2 141, Adventure 7.1 86, 8.1 115, 8.2 152, 9.1 155, 9.2 97 wide px; the sky on top: 238, 204, 188, 115, 154, 203, 207, 129 wide px.
+   D2: inpaint the scenery where the fox head left with the texture of the picture (water, stones, plants, sand); no flat fill, no mask fringe; Adventure 9.1: remove the rectangular sand patch.
+   D3 (note): fox chin at wide y 1045 or higher on Quest 6.1, 6.2 and Adventure 7.1, 8.1, 8.2, 9.1, 9.2.
+   Check: head-clearance-check.py on a new measurement, and the outer 374 px bands and the fox zone of each front at 1:1.
+
+Files (sha256, first 16): head-clearance-a7c7ba2f.json d6e2f332e1a0cbd3; head-clearance-check.py 59e37a82e21ad1ce; head-clearance-r5-build.py 351bddcfe4f0a5d6; -evidence.py 535b813eebf1a9b1; -feet.py fe114f5ad44c5fbc; -foxfull.py d79aade0a8a5041f; -grid.py f2c4cd40587cefcc; -look.py 420fd8d0cfccba0b; -pdfcmp.py 29706e7e26832474; -prep.py db43d2915dac461d; -transform.py bf707b49cb9c4ca2; -zoom.py 8d773b4448f0706c. Contact sheet of the 22 PNGs: /home/daniebo/.cache/covers-heads-r5/contact-r5-all11.png (3300 x 862, sha256 62dc056eade11ea3...).
+Evidence: /home/daniebo/.cache/covers-heads-r5/ (grid/, zoom/, foxfull/, feet2/, look/, evidence/, pdf/, pdfcmp/, flat/, nobanner/).
+Commands: git rev-parse HEAD; sha256sum -c MANIFEST.txt; one heavy-run (pdfinfo, pdffonts, pdfimages -list, pdftoppm -r 80, 11 PDFs, exit 0); python3 -I head-clearance-r5-grid.py, -zoom.py, -foxfull.py, -prep.py, -transform.py, -look.py, -feet.py, -pdfcmp.py, -evidence.py, -build.py, then head-clearance-check.py (exit 0). The repo was read only.
+
+MEASURE_AGENT_RESULT
+role: ux-browser look judge (measuring job, round 5)
+status: fail
+track: book_covers_20261007
+phase: Phase 4 head clearance re-measure after the Forge headroom fix (11 level 5 to 9 fronts)
+commits: none
+tests_run: python3 -I head-clearance-check.py head-clearance-a7c7ba2f.json exit 0 (11 of 11 books meet the 40 front px rule); sha256sum -c MANIFEST.txt 34 of 34 OK; one heavy-run with pdfinfo, pdffonts, pdfimages -list, pdftoppm -r 80 on 11 PDFs, exit 0; PIL measures of 9 wide pictures, 11 fronts, 11 backs, 22 PDF pages
+files_changed: measure/runs/book_covers_20261007/head-clearance-a7c7ba2f.json, measure/runs/book_covers_20261007/head-clearance-r5-a7c7ba2f.log, measure/runs/book_covers_20261007/head-clearance-r5-build.py, measure/runs/book_covers_20261007/head-clearance-r5-evidence.py, measure/runs/book_covers_20261007/head-clearance-r5-feet.py, measure/runs/book_covers_20261007/head-clearance-r5-foxfull.py, measure/runs/book_covers_20261007/head-clearance-r5-grid.py, measure/runs/book_covers_20261007/head-clearance-r5-look.py, measure/runs/book_covers_20261007/head-clearance-r5-pdfcmp.py, measure/runs/book_covers_20261007/head-clearance-r5-prep.py, measure/runs/book_covers_20261007/head-clearance-r5-transform.py, measure/runs/book_covers_20261007/head-clearance-r5-zoom.py (evidence images in /home/daniebo/.cache/covers-heads-r5/)
+plan_updates: none
+known_failures: head rule met on 11 of 11; look FAIL on 9 books: D1 smeared outer band with a hard edge (Quest 5, 6.1, 6.2, Adventure 7.1, 8.1, 8.2, 9.1, 9.2), D2 scar of the moved fox (Quest 5, 6.1, 6.2, Adventure 7.1, 8.1, 8.2, 8.3, 9.1, 9.2); Adventure 7.2 and 9.3 pass
+handoff: Heads are fixed (smallest margin 52.4 front px, checker exit 0) but the fix added D1 and D2, so the 9 rebuilt covers are not ready for Daniel. A new Forge round is needed (retry_recommendation escalate_human: new Forge spend is the money gate). Fix list: paint the sides and the sky with detail and no seam; inpaint the ground behind the fox with the picture texture; fox chin at y 1045 or higher; use the first approved picture of each book as a fourth reference. The manifest of Adventure 8.3 says the old picture sits at y 21; the pixels show 10 (head top 560, rule still met). I cannot commit; the orchestrator commits the artifacts.
+END_MEASURE_AGENT_RESULT
