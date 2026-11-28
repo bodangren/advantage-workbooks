@@ -1,0 +1,45 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (2026-12-01 to 2026-12-08)
+task: Task 5.5d (Green for Task 5.5c; m-5 thumbnail crops and n-5 ten card)
+route: claude-agent/haiku (Red ran on claude-agent/sonnet#high; the PM Thai rule precedes the ra-quota route trial)
+role_base_sha: 60d8fa9b
+phase_base_sha: 2217e11
+commits: 61bfe060 (implementation: fix(storytime): m-5 thumbnail crops and n-5 ten card (Task 5.5d, storytime_l2_unit2)); the plan-evidence commit holds plan.md, metadata.json and this log
+files_changed:
+  - content/storytime/l2/print/pictures-crop.json (new; 2 entries: hen, tag)
+  - content/storytime/l2/print/pictures-fix/l2-w12-story-page-a-hen-can-hop-crop-v1.png (new; 960 x 960 cut)
+  - content/storytime/l2/print/pictures-fix/l2-w15-story-page-pip-has-a-tag-crop-v1.png (new; 500 x 500 cut)
+  - content/storytime/l2/print/u2/card-picture-fix.json (new; ten)
+  - dashboard/lib/storytime/print/picture-crop.ts (new module, JSDoc on every export)
+  - dashboard/lib/storytime/print/student-book.ts (pictureElement: practice-picture only)
+  - dashboard/lib/storytime/print/card-kit.ts (storytimeCardPictureFile, JSDoc)
+  - dashboard/scripts/storytime/make-card-kit-pdf.ts (pictureOfCard calls storytimeCardPictureFile)
+  - graph.db (rebuilt by repo-graph scan into the cache, then copied: 10281 nodes, 12132 edges)
+  - measure/tracks/storytime_l2_unit2_20261106/plan.md (Task 5.5d [x] with commit 61bfe060 and Green evidence)
+  - measure/tracks/storytime_l2_unit2_20261106/metadata.json (actual_tasks 65)
+  - measure/runs/storytime_l2_unit2_20261106/jr-green-t55d-60d8fa9b.log (this file)
+  - Red test files were not edited (dashboard/__tests__/storytime-unit2-readit-thumb-crop.test.ts, dashboard/__tests__/storytime-unit2-ten-card.test.ts).
+GREEN_TEST_COMMAND: cd dashboard && CI=true npx vitest run __tests__/storytime-unit2-readit-thumb-crop.test.ts __tests__/storytime-unit2-ten-card.test.ts --maxWorkers=1 (one heavy-run, TMPDIR cache): exit 0, 10 of 10. Log /home/daniebo/.cache/u2-t55d-green/green-t55d-red-files.txt.
+PROJECT_TESTS: cache TMPDIR (/home/daniebo/.cache/tmp): exit 1, 2083 of 2102 pass; 17 fail with a Ghostscript temp-file error in the PDF/X tests (the same error at HEAD); 2 content-folder checks failed before the commit and pass after it (52 of 52). TMPDIR /tmp: exit 1, 2098 of 2102 pass; 2 failures are F9 (git worktree in the default temp folder); 2 content-folder checks failed before the commit. Logs: /home/daniebo/.cache/u2-t55d-green/project-tests.txt and project-tests-deftmp.txt.
+PROJECT_LINT: exit 0.
+PROJECT_CHECKS: exit 0 (check-weeks --level 2: 16 packages, 0 failed checks, 12 warnings; npx tsc --noEmit exit 0).
+tsc: cd dashboard && npx tsc --noEmit: exit 0.
+page compare: student book unit 2 (--final, weeks 9 to 16, rebuilt to /home/daniebo/.cache/u2-t55d-green/student-book/): 136 pages; proof v4 vs new at 100 dpi gray: pixels differ on p58 and p112 only; text layers equal on all 136 pages. Output /home/daniebo/.cache/u2-t55d-green/compare-u2-book.txt.
+PRINT_GATE: cd dashboard && npx tsx scripts/print/make-pdfx.ts <new student book file> --check: exit 0.
+unit 1 hashes (unchanged): content/storytime/l2/media/w01/song.mp4 4c88951f3407c8e1...; song-phone.mp4 74ccefed722d3a97...; handoff/storytime-l2-u1-printer-package-r6-v4/MANIFEST.txt 042c52e3ea78...
+actual_tasks: 65 (grep -cE '^- \[[ ~xb]\] Task' above '## Waits (board)'); updated_at 2026-11-29 (unchanged).
+deviations:
+  - The unit 2 student book was built by /home/daniebo/.cache/u2-t55d-green/build-u2-book.mjs, which calls the functions of make-student-book-pdf.ts. The maker accepts --out only inside print-ready, and the brief forbids writing there. Build flags and mode match the maker.
+  - make-pdfx.ts pre-conversion (Ghostscript) fails with TMPDIR under ~/.cache/tmp, so the book build and PRINT_GATE ran with TMPDIR /tmp.
+  - The brief names dashboard/lib/storytime/card-kit.ts and student-book.ts; the files are in dashboard/lib/storytime/print/.
+  - The A6 card kit was not rebuilt (brief: the kit rebuild comes with Task 5.5e).
+handoff:
+  - For the PM: the ten card prints ten.jpg (800 px over 97 mm) at about 209 ppi. The Red log records this figure. Default: keep the PM decision.
+  - For the Task 6.7 owner: metadata.json deviation_notes still says "61 tasks" for 2026-11-29. actual_tasks is 65 now. The note was not edited here.
+  - Dirty files of other owners were not staged: assets/PA-Adventure-7.1-wide.png, assets/PA-Quest-5-wide.png, measure/runs/primary_v2_look_20261020/*, video/storytime-song/scripts/render.mjs, and untracked captures under measure/runs/storytime_l2_unit2_20261106/.
+  - Facts changed: none.
+  - Next: Task 5.5e (Forge r2 and r3 and the A6 kit rebuild).
+END_MEASURE_AGENT_RESULT
