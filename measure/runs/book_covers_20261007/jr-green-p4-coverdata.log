@@ -1,0 +1,20 @@
+Route: claude-agent/sonnet#high
+Route deviation: this task drafts Thai back text, so the PM Thai rule (a non-Claude model must not see Thai) overrides the ra-quota route trial. No Red: the task writes data files that the existing schema, copy check, and fit check test. No code changed. No coder subagent. No Thai went to the shell or the logs (counts and pass/fail only; scratch logs have Thai replaced by ?).
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track: book_covers_20261007
+phase: Phase 4 (later; separate approval): levels 5–9
+phase_base_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: 8132a1c58c2ce9dd3faf65d5f5497c95fe1e794d
+commits: 9f052d32 (content(covers): draft cover data of the level 5 to 9 books, 11 new files); 3460fc2b (measure(plan): task [x] with the commit sha; the Thai gate line stays [b]); this log commit follows
+tests_run: back build (copy check and fit) for 11 books, scratch root ~/.cache/covers-data/root, exit 0 for all 11. Print build (--front --back --print) for 11 books, exit 0 for all 11, each print PDF 2 pages, PDF/X-1a:2001, "All checks pass". Quest 5 first overflowed by 19.2 pt (body) and was shortened (book paragraph and one can-do point). Cover tests: cover-check-first-book and covers-* exit 0, 5 files, 46 of 46 pass. All *cover* tests (cover-check-first-book, covers-*, quest-cover-*, storytime-print-covers*) exit 0: 28 files, 529 of 529 pass (the 26 failures of the earlier Green run did not occur at this HEAD). Outputs: /home/daniebo/.cache/covers-data/logs/ (back-*.log, fb-*.log, print-*.log, vitest.txt, vitest-all.txt).
+per_book_check_fit: quest-5 check ok, fit ok | quest-6.1 check ok, fit ok | quest-6.2 check ok, fit ok | adventure-7.1 check ok (first-book wording allowed), fit ok | adventure-7.2 check ok, fit ok | adventure-8.1 check ok, fit ok | adventure-8.2 check ok, fit ok | adventure-8.3 check ok, fit ok | adventure-9.1 check ok, fit ok | adventure-9.2 check ok, fit ok | adventure-9.3 check ok, fit ok (3 points, no next-book point)
+files_changed: content/covers/{quest-5,quest-6.1,quest-6.2,adventure-7.1,adventure-7.2,adventure-8.1,adventure-8.2,adventure-8.3,adventure-9.1,adventure-9.2,adventure-9.3}.json (new; art.wide = assets/PA-<Book>-wide.png, which does not exist until Forge delivers; back.book and back.canDo in Thai; no approval field in the schema)
+plan_updates: task "Draft the cover data of the 11 books" is [x] with commit 9f052d32 on the first line and Evidence. The old [b] cover-data line is split: the draft task above, and the [b] Daniel Thai gate "Daniel approves every Thai line of the 11 cover texts (deferred:thai; ...)".
+handoff_outside_repo: ~/Desktop/handoff/levels-5-9-cover-text-thai-check-2026-11-28/ (README.md, THAI-LINES.md with 37 Thai lines in 11 tables, back-pngs/ with 11 placeholder backs, MANIFEST.txt sha256 66d85251923b60d532b81d4cdbc94afbfa50b52c8cd1419702b43762ac9c18e7). No commit.
+known_failures: none in the cover tests at this HEAD.
+facts_changed: none
+handoff: The PM opens the Google Task for Daniel from the handoff folder. Daniel checks the 37 Thai lines. A changed line needs a new fit check (scratch root ~/.cache/covers-data, scripts gen.py and run-back.sh). Placeholder art only: the real build needs the 11 Muse pictures at assets/PA-<Book>-wide.png.
+END_MEASURE_AGENT_RESULT
