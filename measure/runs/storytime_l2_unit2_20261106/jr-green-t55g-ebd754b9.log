@@ -1,0 +1,45 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass for GREEN_TEST_COMMAND, PRINT_GATE, PROJECT_CHECKS, PROJECT_LINT, and the card kit; PROJECT_TESTS has no single run with exit 0 (split evidence below; the orchestrator decides)
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (2026-12-01 to 2026-12-08)
+tasks: Task 5.5g [x] (commit b41405cd); Task 5.5e [~] (hand-off part sent for the kit-only re-audit; the re-audit decides)
+route: claude-agent/haiku
+deviation: the route is claude-agent/haiku and not the ra-quota route trial, because the unit 2 data and plan hold Thai and the PM Thai rule comes first (the same deviation as the Red of Task 5.5f). No coder was used.
+role_base_sha: ebd754b9b5fa45ff6de07be1b535445537b362b0
+commits:
+  - b41405cd fix(storytime): unit 2 A6 card pictures for M-5 and n-6 through the card fix table (Task 5.5g, storytime_l2_unit2) (14 files and card-picture-fix.json)
+  - plan-evidence commit: plan.md, metadata.json, and this log (its SHA is the final HEAD; see git log)
+files:
+  - content/storytime/l2/print/pictures-fix/u2fix-card-{hand,leg,man,pan,hen,top,tag,peg,plane,box,bike,truck,chair,face}-v1.png (14 new, tracked)
+  - content/storytime/l2/print/u2/card-picture-fix.json (14 entries added; ten kept; no elbow)
+  - measure/tracks/storytime_l2_unit2_20261106/plan.md, metadata.json (actual_tasks 67), this log
+  - hand-off folder ~/Desktop/handoff/storytime-l2u2-proof-v5-2026-11-29/ (outside the repository)
+  - no graph.db rebuild: the commit holds data and tracked picture files; no TypeScript structure changed
+SHA-256 of the 14 files equal the Red log (checked after the copy): hand c681a210…, leg d5ec6af0…, man 6087914e…, pan 7c1c8785…, hen d559aabf…, top bdecfc08…, tag d51b43cc…, peg 43bed7af…, plane adefc05f…, box 7a18b636…, bike 3db11d52…, truck 73446604…, chair 8af99fdc…, face 90b9d0a0…
+GREEN_TEST_COMMAND: heavy-run, --maxWorkers=1, `storytime-unit2-ten-card.test.ts` 23 of 23 and `storytime-unit2-readit-thumb-crop.test.ts` 5 of 5; 28 of 28 in 2 files; wrapper exit 0. Capture: /home/daniebo/.cache/u2-t55g-green/green-ten-card.txt
+card kit: make-card-kit-pdf.ts --level 2 --weeks 9,10,11,12,13,14,15,16 --version 5 --out ~/Desktop/print-ready/storytime/proof-l2u2-v5/card-kit: exit 0. A5 10 pages, A6 47, stickers 1; 205 cards; card-picture-match.txt 99 picture cards and 0 none; match report byte-equal to v4 (it names the matched row; the table applies the file at build time). Capture: card-kit-v5.txt. Scratch in /tmp (no EDQUOT).
+page diff against proof v4 (50 dpi, pixel; text layers compared with pdftotext -layout):
+  - A6: 13 pages differ: p2 hand; p3 man, pan; p4 ten; p5 hen; p6 top; p7 tag, peg; p8 leg; p9 elbow (the 5.5e row l2-w11-card-elbow); p11 face; p17 box; p18 chair; p24 bike, truck; p25 plane. The text layer of the whole file equals v4.
+  - A5 and stickers: no pixel-different page; text equal. Their SHA-256 differ from v4 (new metadata on rebuild).
+PRINT_GATE: exit 0 on A5, A6, and stickers; pdffonts 0 Type 3 (print-gate-kit.txt)
+PROJECT_CHECKS: check-weeks --level 2: 16 packages, 0 failed checks, 12 warnings, exit 0; tsc --noEmit exit 0 (project-checks.txt, tsc.txt)
+PROJECT_LINT: exit 0 (lint.txt)
+PROJECT_TESTS: no single run exits 0.
+  - TMPDIR /tmp, all files of the gate glob: 2118 of 2120 pass. The 2 failures are the unit 1 snapshot tests F9 of storytime-unit2-phase4 and storytime-unit2-r7 (spawnSync git ENOBUFS). Capture: project-tests-committed.txt.
+  - The same 2 files with TMPDIR on the cache disk: 34 of 34 pass, exit 0 (f9-cache-tmp.txt).
+  - All files with TMPDIR on the cache disk: 17 failed (print tests). Ghostscript cannot create its temp file there (27 lines). Capture: project-tests-cache.txt.
+  - The split gives every file of the glob a passing run under a documented TMPDIR. If the orchestrator does not accept the split, Task 5.5g returns to [~].
+unit 1 hashes (unchanged): song.mp4 4c88951f3407c8e1…; song-phone.mp4 74ccefed722d3a97…; handoff/storytime-l2-u1-printer-package-r6-v4/MANIFEST.txt 042c52e3ea78…
+hand-off folder: ~/Desktop/handoff/storytime-l2u2-proof-v5-2026-11-29/ (26 files: A6 card kit (main item), A5, stickers, card-picture-match.txt; student book v5 (136 pages, from Task 5.5e); fold test v5 (84 pages); 14 A3 readers v5; contact-sheets (A6 changed pages; book, fold, and reader pages of 5.5e); print-gate.txt; qr-report.txt; page-diff.txt; README.md; MANIFEST.txt)
+MANIFEST.txt SHA-256: fca9563bb34cdb246aec2183950ed73b971c9214d61959b9688c8a200a57b46d; sha256sum -c 26 of 26 OK. No Thai character in any text file of the folder.
+plan.md Thai characters: 5 before and after (unchanged).
+measure/doctor.sh: not present in this repository (checked). measure_status ran instead: Phase 5 16 of 20 closed before the plan-evidence commit; guard on.
+handoff:
+  - The PM kit-only re-audit covers the A6 kit (card-kit/Storytime-Advantage-L2-U2-Card-Kit-A6-v5_PDFX-1a.pdf). The orchestrator relays the hand-off folder; this role cannot send to the PM.
+  - Elbow (p9) changed through the 5.5e placement, not through the table. The re-audit should read p9 too.
+  - The app package the PM ordered on 2026-11-29 (Storytime app: The Den and The Hen and the Hat pictures) is not part of Task 5.5g and was not built here.
+  - Two deviations from the order: the unnumbered "Task:" lines were not counted in the earlier metadata note (65); the Task 6.7 method gives 67 and metadata.json now says 67.
+  - Dirty files of other owners were not staged (dashboard/AGENTS.md, dashboard/raw.json, video/**, primary_v2_look_20261020/**, --help, -.png, and other captures).
+facts changed: none
+END_MEASURE_AGENT_RESULT
