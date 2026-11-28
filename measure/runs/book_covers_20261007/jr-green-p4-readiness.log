@@ -1,0 +1,17 @@
+Route: claude-agent/sonnet#high
+Route deviation (recorded by the orchestrator): the cover back text holds approved Thai, so the PM Thai rule (a non-Claude model must not see Thai) takes precedence over the ra-quota route trial.
+role_base_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+phase_base_sha: not given in the brief (readiness check, no Red; no production code changed)
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: book_covers_20261007
+phase: Phase 4 (later; separate approval): levels 5–9
+commits: bc70cd9d (docs readiness file), 7be47819 (plan), log commit follows (c)
+tests_run: dashboard/__tests__/covers-{back,contract,kit,render}.test.ts: 4 files, 27 tests pass; make-cover.ts for 11 books, run A (repo today), run B (scratch root, placeholder 1920x1280, stand-in Quest 4 back text), run C (Adventure print with shortened stand-in text); all in heavy-run.sh
+files_changed: measure/tracks/book_covers_20261007/readiness-2026-11-28.md (new); measure/tracks/book_covers_20261007/plan.md; measure/runs/book_covers_20261007/jr-green-p4-readiness.log (new)
+plan_updates: readiness task [x] with bc70cd9d and Evidence; new [b] Task "Cover data and Thai back text for the 11 books" (deferred:thai); new [ ] Task "Copy check: first book of the series wording" (Red then Green)
+known_failures: Run B back and print FAIL for the 8 Adventure books with the stand-in text (body 38.2 pt too long; Adventure 9.3 19.2 pt). Run A (repo today) front and back FAIL for all 11 books: no cover data file and no default art file. Both are expected gaps G1 and G2 in the readiness file.
+handoff: Quest 5, 6.1, 6.2 build front, back, and a print PDF that passes every check with placeholder art. The 8 Adventure books build fronts; their backs need shorter text than Quest 4 (about 2 lines; G2). Gaps: G1 data and Thai (Daniel gate, [b] deferred:thai, Google Task still to be opened by the orchestrator or PM), G2 Adventure text budget, G3 copy check misses "first book of the series" wording on later books (code: Red then Green), G4 and G5 notes without task. One-command build and Daniel's approvals are in readiness-2026-11-28.md. Scratch files: ~/.cache/covers-ready/. Facts changed: none for company-facing facts.
+END_MEASURE_AGENT_RESULT
