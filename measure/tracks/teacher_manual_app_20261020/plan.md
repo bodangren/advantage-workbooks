@@ -13,7 +13,8 @@ Dates: Thai draft PDF to PR and Daniel by 2026-10-23; fact check 10-24 and 10-25
 - [x] Task: Fix the Chinese characters in `i18n/th.ts` [470b9c7]: "思考" on 9 lines, "遵循" on 1 line, and English words inside Thai on 5 lines; a test fails on any CJK ideograph (mutation-checked)
 - [x] Task: Verify: a baseline Thai PDF of Origins 3.1 (before the text changes); `pdffonts` shows no Type 3 font; page count recorded
     - Baseline 167 pages, all A4, 11 embedded fonts (Open Sans, Sarabun, and Liberation Sans for the arrow "→"), no Type 3
-- [ ] Task: Measure - User Manual Verification 'Phase 1: Office print path' (Protocol in workflow.md)
+- [x] Task: Measure - User Manual Verification 'Phase 1: Office print path' (Protocol in workflow.md) (commit 731fc7df)
+    - Evidence: vision look judge PASS (claude-agent/sonnet#xhigh, ra-quota vision-review run 6107; PM order 2026-11-28 09:35: a look check is not a Daniel gate), measure/runs/teacher_manual_app_20261020/look-judge-p1-p4-c42be3ec.json; PDFs sha256 9810aa41dd2c9011f35f364382cef3b548d8605eacc4168c481b76710e6437c2 (live) and 816e5a05f5ab3d729a7173283dd9bb45a876f405e06b110f98a05af203ef3c07 (after-deploy), 182 A4 pages each. Nits F1 to F8 in the artifact.
 
 ## Phase 2: App text
 
@@ -21,7 +22,8 @@ Dates: Thai draft PDF to PR and Daniel by 2026-10-23; fact check 10-24 and 10-25
 - [x] Task: Rewrite the lines in both languages; remove features that facts.md does not confirm; keep the 13 printed steps [470b9c7]
 - [x] Task: Tests: no "Reading Advantage app"; no "AI chatbot"; the online box of each period names a real app action [470b9c7]
 - [x] Task: Message the monorepo session before the commit (pinned i18n), and send the commit id (2026-10-20: no blocker; commit id 470b9c7 sent). Production guides change only at a re-import with Daniel's go; the re-import also brings the app-line changes of steps 2, 3, 11, 12, and 13
-- [ ] Task: Measure - User Manual Verification 'Phase 2: App text' (Protocol in workflow.md)
+- [x] Task: Measure - User Manual Verification 'Phase 2: App text' (Protocol in workflow.md) (commit 731fc7df)
+    - Evidence: vision look judge PASS (claude-agent/sonnet#xhigh, ra-quota vision-review run 6107; PM order 2026-11-28 09:35: a look check is not a Daniel gate), measure/runs/teacher_manual_app_20261020/look-judge-p1-p4-c42be3ec.json; PDFs sha256 9810aa41dd2c9011f35f364382cef3b548d8605eacc4168c481b76710e6437c2 (live) and 816e5a05f5ab3d729a7173283dd9bb45a876f405e06b110f98a05af203ef3c07 (after-deploy), 182 A4 pages each. Nits F1 to F8 in the artifact.
 
 ## Phase 3: The new app section
 
@@ -31,7 +33,8 @@ Dates: Thai draft PDF to PR and Daniel by 2026-10-23; fact check 10-24 and 10-25
 - [x] Task: Tests: the section is present in both languages; each screenshot slot has a caption [d45b82c] (`teacher-manual-app-section.test.ts`, 6 tests)
 - [x] Task: Draft: the Thai A4 PDF of Origins 3.1 to the PR session and Daniel by 2026-10-23 (the final with defaults replaced it on 2026-10-21; the DRAFT path has the same content)
     - 2026-10-20: `~/Desktop/print-ready/teacher-manual/DRAFT-2026-10-20-Primary-Advantage-Origins-3.1-Teachers-Manual-TH.pdf` (177 A4 pages, no Type 3) sent to PR for the fact check; every page looked at on contact sheets. Daniel: morning of 10-21
-- [ ] Task: Measure - User Manual Verification 'Phase 3: The new app section' (Protocol in workflow.md)
+- [x] Task: Measure - User Manual Verification 'Phase 3: The new app section' (Protocol in workflow.md) (commit 731fc7df)
+    - Evidence: vision look judge PASS (claude-agent/sonnet#xhigh, ra-quota vision-review run 6107; PM order 2026-11-28 09:35: a look check is not a Daniel gate), measure/runs/teacher_manual_app_20261020/look-judge-p1-p4-c42be3ec.json; PDFs sha256 9810aa41dd2c9011f35f364382cef3b548d8605eacc4168c481b76710e6437c2 (live) and 816e5a05f5ab3d729a7173283dd9bb45a876f405e06b110f98a05af203ef3c07 (after-deploy), 182 A4 pages each. Nits F1 to F8 in the artifact.
 
 ## Phase 4: Fixes and final PDF
 
@@ -44,7 +47,8 @@ Defaults chosen on 2026-10-20 for Daniel's check:
 - Section 6: version-neutral (C14 open); "print 2 copies, keep one" until the one-student password button is deployed (facts v0.5). The switch `--reset new` has the K1 `r-new` text (b0d7dce); K1 has no picture for it, so the manual has none.
 - Open: the cover photo of the school's printed manual; the sign-in screens after the M2 retake; the English working copy is not checked (Thai only is printed).
 
-- [~] Task: Daniel's Thai notes and the PR fact notes fixed (date and notes in this plan)
+- [x] Task: Daniel's Thai notes and the PR fact notes fixed (date and notes in this plan) (commit af446e6)
+    - Closed 2026-11-28 on the record (orchestrator default): Daniel said "complete this independent of me" (2026-10-21); the PR fact notes were handled (13 findings, all but 8 applied; 8 is on the captions); the final PDFs of 2026-10-21 carry the defaults; no commit touched the manual after 2026-10-21 and no later Daniel note is recorded. If Daniel sends notes, they reopen as a new task with the Thai gate.
     - 2026-10-20, PR fact check of the 178-page draft: 13 findings (High 1, Medium 4, Low 8); all handled except 8 (captions cover the test data; on Daniel's list). 1: after "ทำเครื่องหมายว่าทำขั้นนี้แล้ว" the button changes to "ยกเลิก", "ถัดไป" goes on. 2: "คู่มือสด" box versus "คู่มือครู" (also pedagogy line 84, pinned). 3: capture 04c. 4 and 9: notes before the steps. 5: BOOK_NOTES (the Origins 3.1 lesson 12 notes print only in that book) and a note box on the lesson 12 plan; E12 print version: confirmed by the Monorepo session (2026-10-20; o3-1/12 is "Hello! I Am Tom" with an approved article and print data, from local copies of the cutover C7b catalogue import, not production), so the notes keep "แอปแสดงบทนี้แล้ว" and "พิมพ์บทเรียนนี้". 6, 7, 10, 13: text. 11: session limits and page reload in the troubleshooting (pinned). 12: "ในแอป" box stays whole. Draft 179 pages.
     - 2026-10-20 night, text sweep of the rebuilt draft for Daniel's 10-23 check: one workbook word ("หนังสือเรียน" 86, "หนังสือแบบฝึกหัด" 0), no CJK. English in Thai lines is lesson content (titles, the English writing prompts), except one style point for Daniel: the objective line names the genre in English ("อ่านและเข้าใจบทความประเภท Animal Adventures เกี่ยวกับ …"; the genre comes from the lesson data). No change without Daniel's Thai (pinned i18n `objectiveRead`).
     - 2026-10-20 night: asked the Monorepo session to prepare the guide re-import for C4 ("思考") as one command with a backup step and a local dry-run diff, next to the deploy summary. No production write. Done by Monorepo: the C7b catalogue build with a new archive; rollback = the same build with workbooks-08bb160.tgz; dry run (local scratch DB) changes 11 of 26 rows (en 2, 3, 11, 12, 13; th 1, 2, 3, 11, 12, 13), th has no CJK after it; diff `~/Desktop/primary-parity-progress/guide-reimport-dryrun-diff.txt` checked by Workbooks (matches 470b9c7 and 55f081e). Window: any time, after Daniel's 10-23 check, from the commit he accepts; Daniel's go.
@@ -63,8 +67,10 @@ Defaults chosen on 2026-10-20 for Daniel's check:
     - Waits for: Daniel's approval of the defaults and his 10-23 notes; the Monorepo retakes after the rebuild: 01a and 02b (Thai sign-in) (the assignment screens 10b and 10c are done: Monorepo took them with Origins 3.1 "Pip's Happy Night" on the current server; the 10c crop moved down 20 px with its boxes). The retakes keep the names and the box labels.
     - 2026-10-20 night: the class-book chain is done. Monorepo took 08a, 08b, 09a-09i on an Origins 3.1 class on the current server; the six manual screens show Origins 3.1 (commit after 7b150c6); final and DRAFT rebuilt (179 pages). Monorepo takes them once more on the new build in the morning, with the same labels: run mark-captures again then.
     - Steps: (1) get the deploy state of the two fixes from Daniel or the Monorepo session. If the sign-in fix is live: after the M2 retake (the Monorepo session sends one line), run `npx tsx scripts/teacher-manual/mark-captures.ts` in full (not through `head`); it must make `signin-teacher-tab-th` and `signin-new-password-th` (if it stops with "outside the crop", give those 2 specs a new crop); look at both screens; add `--signin new` to the render. If the password button is live: add `--reset new`. After the class-book and assignment retakes (Origins 3.1), run mark-captures again and look at the screens assign-book, class-book, lesson-plan, lesson-guide, progress-grid, mark-taught, article-assign, assign-form (10b and 10c keep their box labels; the manual names no story). (2) apply Daniel's choices (workbook word, C14 text of section 6, lesson 12 PDF); (3) before any i18n commit, send the Monorepo session the diff summary; (4) tests, tsc, and the render under the lock: `flock ~/Desktop/primary-parity-progress/heavy.lock npx tsx scripts/print/make-teacher-manual-pdf.ts origins-3.1-a0 --lang th` (default output is the final name); (5) contact sheets of every page; (6) send PR the path: its packet folder `~/Desktop/print-ready/boonyathat-start-kit-2026-10-27/` links to the DRAFT manual and to the lesson 12 PDF, so keep those paths, and PR changes the link to the final; delete the DRAFT file only after Daniel approves the final and PR has changed the link.
-- [ ] Task: Measure - User Manual Verification 'Phase 4: Fixes and final PDF' (Protocol in workflow.md)
+- [x] Task: Measure - User Manual Verification 'Phase 4: Fixes and final PDF' (Protocol in workflow.md) (commit 731fc7df)
+    - Evidence: vision look judge PASS (claude-agent/sonnet#xhigh, ra-quota vision-review run 6107; PM order 2026-11-28 09:35: a look check is not a Daniel gate), measure/runs/teacher_manual_app_20261020/look-judge-p1-p4-c42be3ec.json; PDFs sha256 9810aa41dd2c9011f35f364382cef3b548d8605eacc4168c481b76710e6437c2 (live) and 816e5a05f5ab3d729a7173283dd9bb45a876f405e06b110f98a05af203ef3c07 (after-deploy), 182 A4 pages each. Nits F1 to F8 in the artifact.
 
 ## Close
 
-- [ ] Update `measure/tech-debt.md` and `measure/lessons-learned.md`
+- [x] Update `measure/tech-debt.md` and `measure/lessons-learned.md` (commit 731fc7df)
+    - Both files are at their 50-line caps; no new line; the look judge nits F1 to F8 are in the artifact.
