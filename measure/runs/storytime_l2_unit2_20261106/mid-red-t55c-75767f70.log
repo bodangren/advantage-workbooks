@@ -1,0 +1,59 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass (Red proven: 7 failed for the named reasons, 3 guards pass; no red_kind line, so the failing-first rule holds)
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (2026-12-01 to 2026-12-08), Task 5.5c
+route: claude-agent/sonnet#high
+deviation: the route is claude-agent/sonnet#high and not the ra-quota route trial, because the unit 2 week files and the plan hold Thai and the PM Thai rule takes precedence. No Thai is printed in any file of this task; the tests hold no Thai string; every vitest capture had the characters U+0E00 to U+0E7F removed (0 found in the captures and in the two test files). The Green of this task runs on another Claude model, chosen by the orchestrator.
+baseline_sha: 2217e11ec0ace52b45103df6ed5319b493fae783
+role_base_sha: 75767f7008e9f99503320ac66bea3ee8a4f14a03
+commits: 85bc097e812b73b8e94c7cc5ae1e59ab97300880 (the 2 test files); the commit that holds the plan and this log (see the reply)
+finding: print-audit-proof-v4.md section 4, finding 4 (m-5) and finding 7 (n-5); PM decisions of 2026-11-29: crop the hen (p58) and tag (p112) Read-it thumbnails to the object in the book build (no Forge cost); point the A6 "ten" card to l2/media/w02/family/ten.jpg.
+facts found (the design basis):
+  m-5: the thumbnails are the practice-picture boxes (30 mm square, object-fit contain) of student-book.ts practicePage. Line 2 of week 12 and week 15 uses the story-page rows l2-w12-story-page-a-hen-can-hop and l2-w15-story-page-pip-has-a-tag (4000 x 3000 Forge line art, whole reader scene). Each row has exactly 1 box in the unit 2 book. The same rows are the line art of the A3 readers in the workbook output (readers.ts reads resolveStorytimePictureFiles with kind line), so a D1 swap in pictures-line-fix.json would change the readers. The crop is therefore a separate table read by the student book only.
+  n-5: the A6 picture card "ten" of unit 2 matches the check row l2-w06-check-row-ten (PM match rule, case a) and prints its COLOR file l2-w06-check-row-ten-v2.png (1500 x 1500, 10 apples). The D1 table swaps only line results, so the check-row fix of Task 5.5b does not reach the card kit. The unit 1 kit holds 3 ten cards (picture, sound-picture, family-picture) on the same file, and unit 1 is shipped (printer MANIFEST 042c52e3...), so the fix is a table of the unit 2 folder. The unit 2 kit holds 2 ten cards: picture/A6 (prints a picture) and word/A6 (prints the label only).
+crop boxes (measured with PIL on the git-ignored Forge line art; [x, y, width, height] in source pixels):
+  hen l2-w12-story-page-a-hen-can-hop, source l2-w12-story-page-a-hen-can-hop-line-v1.png, SHA-256 37d6c341391bc6e501bcfd80414089189ff4bfc264066642d30aa63a6e85690f: box [1030, 1370, 960, 960]. The hen spans about x 1225 to 1800 and y 1443 to 2262 (ink below the fence rails gives x 1264 to 1787 and bottom 2262; ink above them gives the comb top 1443; the beak and the wing edges are read from the 900 px view, plus or minus 10 px). Margins left 195, top 73, right 190, bottom 68; the hen is 60 percent of the box width. The fence rails cross the hen and cannot be cut out.
+  tag l2-w15-story-page-pip-has-a-tag, source l2-w15-story-page-pip-has-a-tag-line-v1.png, SHA-256 cf85f3bd89a4b2c01752e13f5b61553e2f7a6c9ae74a3821e328e6e57c0341a2: box [1780, 1666, 500, 500]. The tag is the round collar tag of the dog; its ring spans x 1995 to 2065 and y 1882 to 1950, centred at (2030, 1916), which is the box centre. The ring is 14 percent of the box width (about 4 mm in the 30 mm box).
+  print size: the thumbnail box is 30 mm wide; the cut holds 960 / (30 / 25.4) = 813 ppi (hen) and 500 / (30 / 25.4) = 423 ppi (tag); the floor is 300 ppi.
+tests_run:
+  RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && TMPDIR=/home/daniebo/.cache/tmp CI=true npx vitest run __tests__/storytime-unit2-readit-thumb-crop.test.ts __tests__/storytime-unit2-ten-card.test.ts --maxWorkers=1 2>&1 | tee /home/daniebo/.cache/u2-t55c-red/red-before.txt' (ONE heavy-run; the capture has the Thai characters removed)
+  result at HEAD: exit 1; 7 failed, 3 passed (2 files)
+  failures, each for the expected reason:
+    - storytime-unit2-readit-thumb-crop M5-1: content/storytime/l2/print/pictures-crop.json does not exist
+    - storytime-unit2-readit-thumb-crop M5-2: the hen (p58) and tag (p112) thumbnails of the compiled unit 2 book load the whole scene line art, not a cut
+    - storytime-unit2-ten-card N5-1: content/storytime/l2/print/u2/card-picture-fix.json does not exist
+    - storytime-unit2-ten-card N5-2: card-kit.ts exports no function storytimeCardPictureFile (before the call, N5-2 already proves that the unit 2 ten card prints l2-w06-check-row-ten-v2.png today)
+    - storytime-unit2-ten-card N5-3, N5-4, N5-5: the same missing function (the unit 1 case N5-5 and the "no other card changes" case N5-4 need it to compare)
+  guards that pass at HEAD by design: M5-3 (every other picture box of the unit 2 book loads the resolver file), M5-4 (the resolver keeps the Forge line and color files of the 2 rows, so the A3 readers stay as they are), M5-5 (the unit 1 book loads the resolver files only and holds neither row; the crop table, if present, holds no unit 1 row).
+  note on the guard count: the 4 n-5 cases that call the new function cannot pass at HEAD; they fail for the same reason (the function does not exist), and N5-1 fails for the missing data file.
+  positive control: for one run I added content/storytime/l2/print/pictures-crop.json, content/storytime/l2/print/u2/card-picture-fix.json, a 15-line storytimeCardPictureFile in card-kit.ts, and a 2-line swap in student-book.ts pictureElement (class practice-picture; 2 cut PNG files made with sharp in /home/daniebo/.cache/u2-t55c-red/cuts/). The same command exited 0, 10 of 10 (control.txt). Restore: student-book.ts and card-kit.ts copied back from /home/daniebo/.cache/u2-t55c-red/backup/ (SHA-256 57d62aa1... and 41e62853... equal, checked with diff against sha.txt), the 2 data files deleted, `git diff -- dashboard/lib content` empty, `git status` of those paths shows only the 2 new test files.
+  mutant: the tag box moved to x 2100 (off the tag): M5-1 fails (margin -105 px) and M5-2 fails (the cut differs from the table box); the file was restored. Output mutant-tagbox.txt.
+  timeout fix during the work: N5-2 first ran 5.4 s against the 5 s default; the 4 kit cases of the n-5 file now hold a 120 s timeout.
+  ESLint (2 files): exit 0 (eslint.txt)
+  tsc --noEmit: exit 0 (tsc.txt)
+  outputs: /home/daniebo/.cache/u2-t55c-red/ (red-before.txt, control.txt, mutant-tagbox.txt, m5-red-1.txt, n5-red-1.txt, eslint.txt, tsc.txt)
+files_changed:
+  dashboard/__tests__/storytime-unit2-readit-thumb-crop.test.ts (new; M5-1 to M5-5)
+  dashboard/__tests__/storytime-unit2-ten-card.test.ts (new; N5-1 to N5-5)
+  measure/tracks/storytime_l2_unit2_20261106/plan.md (Task 5.5c [x] with commit 85bc097e and 4 indented lines; no other line changed; Thai characters 5 before and 5 after)
+  measure/runs/storytime_l2_unit2_20261106/mid-red-t55c-75767f70.log (this file)
+  no production file, data file, picture, manifest, or table changed.
+Green input (Task 5.5d), the exact change:
+  1. Add content/storytime/l2/print/pictures-crop.json (tracked in git) with exactly these 2 entries:
+     { "l2-w12-story-page-a-hen-can-hop": { "sourceFile": "l2-w12-story-page-a-hen-can-hop-line-v1.png", "sourceSha256": "37d6c341391bc6e501bcfd80414089189ff4bfc264066642d30aa63a6e85690f", "box": [1030, 1370, 960, 960] },
+       "l2-w15-story-page-pip-has-a-tag": { "sourceFile": "l2-w15-story-page-pip-has-a-tag-line-v1.png", "sourceSha256": "cf85f3bd89a4b2c01752e13f5b61553e2f7a6c9ae74a3821e328e6e57c0341a2", "box": [1780, 1666, 500, 500] } }
+  2. student-book.ts pictureElement: for a row of that table in the practice-picture box only, load the cut of the table box (a PNG with the source pixels, no resample, in a tracked folder such as content/storytime/l2/print/pictures-fix/<rowId>-crop-v1.png). Check the source SHA-256 as line-art-fix.ts does. Do NOT use pictures-line-fix.json (D1): the A3 readers read the same rows, and case M5-4 pins the resolver.
+  3. Add content/storytime/l2/print/u2/card-picture-fix.json = { "ten": { "replacement": "l2/media/w02/family/ten.jpg", "replacementSha256": "45548b692934a9ff1d9a39da120c214d77c8eeffc08bd582ff90a1bdc7285431" } }.
+  4. Export storytimeCardPictureFile(card, rows, delivered, files, { level, unit }) from card-kit.ts: the replacement file (absolute, STORYTIME_ROOT + replacement) for a picture-type card (STORYTIME_CARD_PICTURE_KINDS) whose lower-case label is in l<level>/print/u<unit>/card-picture-fix.json; else files.get(storytimeCardPictureRow(...).id); else undefined; throw when the replacement is missing or its SHA-256 differs. Call it in make-card-kit-pdf.ts for pictureOfCard (pass level and unit). A missing table file (unit 1) means no change.
+  5. Then run GREEN_TEST_COMMAND = the same command on the 2 files (expect exit 0, 10 of 10), the card kit tests (storytime-print-card-kit*.test.ts), the student book tests, PROJECT_TESTS with TMPDIR on the cache disk, PROJECT_LINT, PROJECT_CHECKS; rebuild the unit 2 student book (p58 and p112 only should change; pixel compare against proof v4) and the A6 kit (the ten card p4 only, with the M-5 batch), and check that the unit 1 files stay byte-equal.
+known_failures: the 7 Red failures above (expected). Full PROJECT_TESTS was not run (Red scope).
+handoff:
+  - For Green 5.5d: the Green input above. The cut PNGs and the table are data; the two code changes are small (about 10 lines each).
+  - For the PM (record in the Task 5.5d report): the A6 ten card with ten.jpg prints at about 209 ppi (800 px over the 97 mm picture width; the A6 picture area never scales a picture up). The PM decision names this file, so Red pins no ppi floor for cards. Default: keep the PM decision. If the PM wants 300 ppi on the card, the file needs a 1200 px or larger numeral-10 picture, which is a Forge or a new-art request, not a Green task.
+  - The 3 unit 1 ten cards keep the apples (unit 1 is shipped; the unit 1 printer package stays byte-equal). Default: leave them.
+  - The page numbers p58 and p112 come from the audit; the cases pin the rows (one box each in the unit 2 book) and not the page numbers.
+dirty files of other owners: not staged (the paths in the start git status: measure/runs/primary_v2_look_20261020/*, video/storytime-song/scripts/render.mjs, dashboard/AGENTS.md, dashboard/raw.json, --help, -.png, measure/runs untracked captures).
+facts changed: none.
+final_head: the commit that holds this log
+END_MEASURE_AGENT_RESULT
