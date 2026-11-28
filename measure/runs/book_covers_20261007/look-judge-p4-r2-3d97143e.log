@@ -1,0 +1,39 @@
+Look judge, track book_covers_20261007, Phase 4 re-check (r2): title-fit fix 9ce1fc79 on Adventure 8.2, 9.1, 9.2
+Route: claude-agent/sonnet#xhigh, run_id 6160 (same session as the first run). Report-only. No commit. plan.md not edited.
+Audited head: 3d97143eaac6c0c391592db560a651c7fa20645c. HEAD moved at the last step to 3a989dbc51ae8aef0a7759c40a3daaac070553a4 by two commits (be682d49, 3a989dbc) that change only plan.md; the audited files and the MANIFEST did not change. Base run: look-judge-p4-073a72ab.json.
+Handoff: ~/Desktop/handoff/levels-5-9-covers-2026-11-28/. MANIFEST sha256 e66baead25d71c3e8a63ccd86d2c3bfcbcb5d76ca5e16135610d4b5f4ba445ed; sha256sum -c: 34 of 34 files OK (the manifest now lists README.md too).
+
+Verdict: PASS for the 3 books in scope.
+- Adventure 8.2: front pass / back pass (unchanged) / print pass
+- Adventure 9.1: front pass / back pass (unchanged) / print pass
+- Adventure 9.2: front pass / back pass (unchanged) / print pass
+
+N1 is fixed. Gap between the title ink and the banner star, on the right (PNG px of 1474; CSS px in brackets): 8.2 1 to 29 (15.6); 9.1 9 to 30 (16.2); 9.2 1 to 29 (15.6). On the left: 55 (29.6) for all 3. The brief names 15.7 CSS px; this role measures the same value within 1 px.
+The title stays legible (white, whole, no clipping) and centered on the same anchor. Ink center offset to the banner center: +2.5 px for the 3 books (the other 8 books: +3.0 to +5.5 px). The title height is 92.5 percent (8.2, 9.2) and 96 percent (9.1) of the full size.
+
+Nothing else changed:
+- The 3 front PNGs: the exact pixel difference to the first-run PNG (git 073a72ab) lies in the title box only (x 247 to 1213, or 265 to 1193 for 9.1; y 1723 to 1834). With that box blanked, 0 pixels differ.
+- The 3 back PNGs and the other 8 books: the front, back, and print sha256 equal the first run (24 of 24 same; the 3 back PNGs too).
+- The 3 PDFs: page 1 differs from the first-run PDF only in the title rows (80 dpi box x 110 to 543, y 772 to 821); page 2 has no changed pixel.
+- Each PDF matches its PNG: the same elements and title; blurred mean difference 7.13 (8.2 front), 8.64 (9.1 front), 6.76 (9.2 front), equal to the first run. The CMYK shift is the same as in the first run (acceptable).
+- Print facts (one heavy-run, exit 0): 2 pages, 594.96 x 808.08 pt, PDF/X-1a:2001, CMYK JPEG 2480 x 3366 at 300 ppi, League Spartan Bold and Noto Sans Thai Regular embedded, no Type 3.
+- The handoff copies equal assets/ (3 fronts) and ~/Desktop/print-ready/ (3 PDFs).
+
+Still open from the first run (not in this scope, files unchanged by sha256): B1 to B5. The Adventure 7.1, 7.2, 8.1, 8.3, and 9.3 fronts still hide a hero face under the title banner. They need new Forge pictures (Daniel's money gate).
+
+Nonblocking: N1 the 5 waiting Adventure fronts keep the full title size until they are rebuilt (7.2, 8.3, 9.3 still touch the right star; 7.1 and 8.1 have 9 to 10 px), so rebuild them with the current template.ts after the new pictures; N2 the fit rule follows the text width, so 9.1 (96 percent) differs from 8.2 and 9.2 (92.5 percent) by 4 percent; N3 the left gap is 26 px larger than the right gap because of the star shapes of the kit frame (the same on the unchanged 7.1 and 8.1); N4 the other nonblocking items of the first run apply unchanged.
+
+Commands: git rev-parse HEAD; git diff --name-only 073a72ab HEAD; sha256sum -c MANIFEST.txt; one heavy-run (pdfinfo, pdffonts, pdfimages -list, pdftoppm -r 80, 3 PDFs, exit 0); python3 -I look-judge-p4-r2-measure.py and look-judge-p4-r2-pdfcmp.py (same folder); inline python3 -I with PIL for the exact pixel difference. Evidence in /home/daniebo/.cache/covers-look-p4/ (r2/, pdf-r2/, old-fronts/).
+
+MEASURE_AGENT_RESULT
+role: ux-browser look judge
+status: pass
+track: book_covers_20261007
+phase: Phase 4 re-check (r2): title fit on Adventure 8.2, 9.1, 9.2
+commits: none
+tests_run: no repo tests; sha256sum -c MANIFEST.txt 34 of 34 OK; one heavy-run with pdfinfo, pdffonts, pdfimages -list, pdftoppm -r 80 on 3 PDFs, exit 0; PIL measures of 3 old and 3 new fronts and 6 PDF pages
+files_changed: measure/runs/book_covers_20261007/look-judge-p4-r2-3d97143e.json, measure/runs/book_covers_20261007/look-judge-p4-r2-3d97143e.log, measure/runs/book_covers_20261007/look-judge-p4-r2-measure.py, measure/runs/book_covers_20261007/look-judge-p4-r2-pdfcmp.py (scratch in /home/daniebo/.cache/covers-look-p4/)
+plan_updates: none
+known_failures: none in scope; B1 to B5 of the first run stay open (Adventure 7.1, 7.2, 8.1, 8.3, 9.3: a hero face under the title banner)
+handoff: Adventure 8.2, 9.1, 9.2 pass; they can go to Daniel's approval as they are. The 5 other Adventure books still fail B1 to B5 and need new Forge pictures (Daniel's money gate); rebuild them with the current template.ts. I cannot commit; the orchestrator commits the artifacts.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser look judge",
+  "track": "book_covers_20261007",
+  "phase": "Phase 4 re-check (r2): the title-fit fix of commit 9ce1fc79 on Adventure 8.2, 9.1, 9.2",
+  "audited_head_sha": "3d97143eaac6c0c391592db560a651c7fa20645c",
+  "base_run": "measure/runs/book_covers_20261007/look-judge-p4-073a72ab.json (audited head 073a72ab7b8b5a05cd27510417ad6e6d65f7b618)",
+  "head_note": "HEAD was 3d97143e from the start of the run until the last step. At the end HEAD moved to 3a989dbc51ae8aef0a7759c40a3daaac070553a4 by two commits (be682d49, 3a989dbc) that change only measure/tracks/book_covers_20261007/plan.md (git diff --name-only 3d97143e HEAD). The audited files, the handoff folder, and the MANIFEST sha256 did not change. Commits since 073a72ab: 56d851b5, a490f234, 9ce1fc79, 26f3b9cb, 136f0f31, 3d97143e. git diff --name-only 073a72ab HEAD for assets, content, dashboard/lib, scripts lists only the 3 front PNGs and dashboard/lib/covers/template.ts. git status for assets, dashboard/lib, content is clean.",
+  "route": "claude-agent/sonnet#xhigh",
+  "run_id": "6160 (same session as the first run; the re-check brief gave no new run id)",
+  "mode": "report-only look judge; no commit; plan.md not edited",
+  "scope": "Re-check of finding N1 (title touches the banner stars) for the 3 rebuilt books. The 5 books that failed in the first run (Adventure 7.1, 7.2, 8.1, 8.3, 9.3) are not in this scope; their files are unchanged (see carried_open_from_r1).",
+  "manifest": {
+    "path": "/home/daniebo/Desktop/handoff/levels-5-9-covers-2026-11-28/MANIFEST.txt",
+    "sha256": "e66baead25d71c3e8a63ccd86d2c3bfcbcb5d76ca5e16135610d4b5f4ba445ed",
+    "check": "sha256sum -c MANIFEST.txt: 34 of 34 files OK (the manifest now lists README.md too)"
+  },
+  "overall_verdict": "pass for the 3 books in scope",
+  "summary": "N1 is fixed on Adventure 8.2, 9.1, and 9.2. The title ink gap to the right star went from 1 px, 9 px, and 1 px to 29 px, 30 px, and 29 px (15.6 to 16.2 CSS px). The gap to the left star is 55 px (29.6 CSS px). The title stays legible, white, and centered on the same anchor. Nothing else changed: no pixel differs outside the title box in the 3 PNGs, page 1 of each PDF differs from the first-run PDF only in the title rows, and page 2 is unchanged. Each PDF matches its PNG.",
+  "files": {
+    "front_png": {
+      "Adventure-8.2": {"sha256": "d01518a93bea2ed8ac3ae0c458bc463be1b947506d092b4b1212d49fb27c1d0b", "first_run_sha256": "112b687143f5e27ff17965edcbb6339ecb20654bb3b73dfda5ef088d9501e5b7"},
+      "Adventure-9.1": {"sha256": "c3b28718bad3a4d4398eec8406e5bde4d770c69073faf4ec62c71a5ea473bdc8", "first_run_sha256": "cae5c119e31c892ecb874d19b87e8c04f97b5cc910521cb6ba2d0a3d78f7c160"},
+      "Adventure-9.2": {"sha256": "abb2e67bb768f5e5ce1c1e0cbd0bc1680b41b86ac0c7d5750dfea54200dec7da", "first_run_sha256": "6180a997bbb08df6f1462c90d7c0586546f5d225c6636eff244a2a2a7481ac98"}
+    },
+    "back_png_unchanged": {
+      "Adventure-8.2": "b3a12103365c6acaeb810d01db6e7f353dead6fb3947177c2d291941e14e96dd",
+      "Adventure-9.1": "daa22b32f187e5d8ad9082c9c9f2ea02d4fc20df50213266a7ba09bf7958447c",
+      "Adventure-9.2": "b9220c36fa147dd240cf50265cb9d7081fddc847b51b5b0246323233836c3232"
+    },
+    "print_pdf": {
+      "Adventure-8.2": {"sha256": "b5974ae1f01e53db382df31f115968c6d35c500a43326e95ca0d1ed699933ff6", "first_run_sha256": "710104162218abf2687e4f1ffe795e52f196cb276095c4cf0879fedff59d7274"},
+      "Adventure-9.1": {"sha256": "c216d7ab7d4440e92be877ff8b976c2197dcf091fe7c780255141928faf6b9b6", "first_run_sha256": "f82afec8fc2aa176151978faa8f12d0416aa5fa928f0debf4e91e9ab6805a2a1"},
+      "Adventure-9.2": {"sha256": "0ff88c82b5e9e3d66228d0a994de6310268a32b582edebd908b709b1ee6b1134", "first_run_sha256": "feab8b448726a8b4780d0195d1c97ae8fedb7a0996f38702f6bac83576767c91"}
+    },
+    "copies_equal": "The handoff front PNGs equal assets/PA-<Book>-Front Cover.png (3 of 3). The handoff print PDFs equal ~/Desktop/print-ready/Primary-Advantage-<Book>-Cover_PDFX-1a.pdf (3 of 3).",
+    "other_8_books_unchanged": "Quest 5, 6.1, 6.2, Adventure 7.1, 7.2, 8.1, 8.3, 9.3: the front, back, and print sha256 equal the first run (24 of 24 same). The 3 back PNGs are unchanged too.",
+    "scripts": {
+      "look-judge-p4-r2-measure.py": "40e958defd21688b361d2bd036e3e6a7b28ececebffecddaae97df2f8ecda393",
+      "look-judge-p4-r2-pdfcmp.py": "d50c29e475a10793f2c0c4732e936d8368f1deaf3e560a3833b98bf69cc099bb"
+    }
+  },
+  "per_book": [
+    {
+      "book": "Adventure 8.2",
+      "front": "pass",
+      "back": "pass (unchanged)",
+      "print": "pass",
+      "verdict": "pass",
+      "notes": "N1 fixed: the right gap is 29 px (15.6 CSS px; before 1 px), the left gap 55 px (29.6 CSS px). Title ink height 99 px against 107 px before (92.5 percent of the full size); width 884 px against 962 px. Ink center +2.5 px from the banner center (before +4.0 px). Legible, white, centered. Only the title box differs from the first run (box x 247 to 1213, y 1723 to 1834); outside it 0 pixels differ. PDF: 2 pages, PDF/X-1a, page 1 differs from the first-run PDF only in the title rows, page 2 unchanged, matches the PNG (blurred mean difference 7.13 against 7.16 before; same template worst blocks)."
+    },
+    {
+      "book": "Adventure 9.1",
+      "front": "pass",
+      "back": "pass (unchanged)",
+      "print": "pass",
+      "verdict": "pass",
+      "notes": "N1 fixed: the right gap is 30 px (16.2 CSS px; before 9 px, which already passed the 4 CSS px test), the left gap 55 px (29.6 CSS px). Title ink height 103 px against 107 px before (96 percent); width 881 px against 923 px. Ink center +2.5 px (before +3.5 px). Legible and centered. Only the title box differs (box x 265 to 1193, y 1723 to 1834); outside it 0 pixels differ. PDF matches the PNG (blurred mean difference 8.64, the same as in the first run); page 1 differs from the first-run PDF only in the title rows; page 2 unchanged. The warm CMYK shift of the desert art is the same as in the first run (N6 of the first run)."
+    },
+    {
+      "book": "Adventure 9.2",
+      "front": "pass",
+      "back": "pass (unchanged)",
+      "print": "pass",
+      "verdict": "pass",
+      "notes": "N1 fixed: the right gap is 29 px (15.6 CSS px; before 1 px), the left gap 55 px (29.6 CSS px). Title ink height 99 px against 107 px before (92.5 percent); width 884 px against 962 px. Ink center +2.5 px (before +4.0 px). Legible and centered. Only the title box differs (box x 247 to 1213, y 1723 to 1834); outside it 0 pixels differ. PDF matches the PNG (blurred mean difference 6.76 against 6.78 before); page 1 differs from the first-run PDF only in the title rows; page 2 unchanged."
+    }
+  ],
+  "criteria_results": {
+    "n1_fixed": "yes for all 3. Gap between the title ink and the banner stars, right side: 8.2 1 px to 29 px, 9.1 9 px to 30 px, 9.2 1 px to 29 px (the Green brief says at least 15.7 CSS px; this role measures 15.6 to 16.2 CSS px with its own method, the same value within 1 px). Left side: 55 px for all 3 (before 16 px, 34 px, 16 px).",
+    "title_legible_and_centered": "yes. White League Spartan Bold, whole, no clipping. The title is centered on the same anchor as before (x 296.5 pt). Ink center offset to the banner center is +2.5 px for the 3 books (0.4 mm); the other 8 books show +3.0 to +5.5 px, so the 3 books sit about 0.5 to 3 px nearer to the middle than the others. The left gap is larger than the right gap by about 26 px; the same 26 px difference exists on the unchanged Adventure 7.1 (36 px and 10 px) and 8.1 (34 px and 9 px), so the cause is the star shapes of the kit frame, not the title position.",
+    "consistent_with_other_titles": "Within the 3 books and the Quest books: yes (same font, weight, color, position). Interim difference inside the Adventure series: 8.2 and 9.2 are 92.5 percent of the full size and 9.1 is 96 percent, while the 5 books that wait for new art (7.1, 7.2, 8.1, 8.3, 9.3) still show the full size (see N1 below). The rule fits the title to the banner width, so the size follows the text width.",
+    "nothing_else_changed": "yes. PNG: exact pixel difference (threshold 0) between the first-run PNG (git 073a72ab) and the new PNG has its box at x 247 to 1213 (8.2, 9.2) and x 265 to 1193 (9.1), y 1723 to 1834; with the title box blanked, 0 pixels differ in all 3. PDF: page 1 changed pixels (difference above 24) lie in the title rows only (80 dpi box x 110 to 543, y 772 to 821); page 2 has no changed pixel.",
+    "pdf_matches_png": "yes for all 3 pages 1 and 2: the same elements, the same line breaks, the same title text and size. Worst block of every front is block (8,4) with 18.9 and of every back is block (1,2) with 21.1 to 21.4, the same two template blocks as in the first run (banner blue and RA logo cyan). Mean RGB shift (PDF minus PNG): 8.2 front [+3.0, -3.2, -0.7], back [-0.6, -5.9, -5.9]; 9.1 front [+2.1, -6.0, -5.5], back [-1.7, -8.8, -9.4]; 9.2 front [+4.5, -2.0, +0.6], back [-0.6, -5.1, -4.9]. The values equal the first run (acceptable)."
+  },
+  "print_pdf_checks": {
+    "command": "one heavy-run: pdfinfo, pdffonts, pdfimages -list, pdftoppm -r 80 -png for the 3 PDFs (exit 0, 6 page images in /home/daniebo/.cache/covers-look-p4/pdf-r2/)",
+    "facts": "all 3: 2 pages, 594.96 x 808.08 pt, PDF/X-1a:2001, Ghostscript 10.06.0, CreationDate 2026-11-28 15:23 (+07), page 1 front and page 2 back, one CMYK JPEG 2480 x 3366 at 300 ppi per page, LeagueSpartanThin-Bold and NotoSansThai-Regular embedded (CID TrueType), no Type 3 font. The page 1 image size in K equals the first-run value (8.2 3370K, 9.1 2911K, 9.2 3689K): the title change is a small area, and the pixel comparison above proves the new title is in the PDF."
+  },
+  "carried_open_from_r1": [
+    "B1 to B5 of look-judge-p4-073a72ab.json stay open and are not re-judged here: the Adventure 7.1, 7.2, 8.1, 8.3, and 9.3 fronts still hide a hero face under the title banner. Their front, back, and print files equal the first run by sha256. They need new Forge pictures (Daniel's money gate)."
+  ],
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] look-judge: Interim title sizes in the Adventure series. The title of Adventure 7.1, 7.2, 8.1, 8.3, and 9.3 stays at the full size (ink height 107 px) until those books are rebuilt. The right gap is 1 px on 7.2, 8.3, and 9.3 (still touching the star) and 9 to 10 px on 7.1 and 8.1. When the new pictures land, rebuild all 5 with the current dashboard/lib/covers/template.ts; the same rule then fits them. No regression: these files are unchanged.",
+    "N2 [Nit] look-judge: The fit rule scales by the text width, so books that end in a narrow digit 1 shrink less (9.1 at 96 percent) than books that end in 2 or 3 (8.2, 9.2 at 92.5 percent). The difference is 4 percent of the title height and shows only when two covers lie side by side. Optional: one fixed size for the whole Adventure series.",
+    "N3 [Nit] look-judge: The title gap to the left star (55 px) is larger than to the right star (29 px). The cause is the star shapes of the kit frame (the same 26 px difference on the unchanged 7.1 and 8.1). The title looks centered. No fix needed.",
+    "N4 [Nit] look-judge: The look-judge-p4-073a72ab.json nonblocking items N2 to N9 (other than the title fit) apply unchanged to the 3 books: hair tips touching the banner (8.2, 9.1, 9.2), the fox under the band (9.1, 9.2), the CMYK shift, the QR target not decoded. Nothing in them changed with this fix."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only 073a72ab HEAD -- assets content dashboard/lib scripts; git show 9ce1fc79",
+    "sha256sum -c MANIFEST.txt (in the handoff folder): 34 of 34 OK",
+    "heavy-run.sh: pdfinfo, pdffonts, pdfimages -list, pdftoppm -r 80 (3 PDFs, exit 0)",
+    "python3 -I measure/runs/book_covers_20261007/look-judge-p4-r2-measure.py (sha256 of 33 files against the first run, old fronts from git 073a72ab, changed-pixel box, title ink and star gap on all 11 fronts, band crops)",
+    "python3 -I measure/runs/book_covers_20261007/look-judge-p4-r2-pdfcmp.py (new PDF against new PNG and against the first-run PDF)",
+    "inline python3 -I with PIL: exact pixel difference (threshold 0) old against new front, with and without the title box"
+  ],
+  "evidence": [
+    "git diff --name-only 073a72ab HEAD lists only assets/PA-Adventure-8.2, 9.1, 9.2-Front Cover.png and dashboard/lib/covers/template.ts (plus the new test dashboard/__tests__/covers-title-fit.test.ts)",
+    "title ink right gap on the front PNG (px of 1474): 8.2 1 to 29, 9.1 9 to 30, 9.2 1 to 29; left gap 16 to 55, 34 to 55, 16 to 55",
+    "exact pixel diff old against new front outside the title box (240,1715,1220,1845): none, 3 of 3",
+    "PDF page 2 against the first-run PDF: no pixel with difference above 24, 3 of 3; page 1: changed pixels only in the title rows, 3 of 3",
+    "evidence images: /home/daniebo/.cache/covers-look-p4/r2/band-old-vs-new.png, band-all11.png, pdf-title-<Book>.png, pdf-r2-pages.png"
+  ],
+  "evidence_dir": "/home/daniebo/.cache/covers-look-p4/ (r2/, pdf-r2/, old-fronts/)",
+  "changed_files": [
+    "measure/runs/book_covers_20261007/look-judge-p4-r2-3d97143e.json",
+    "measure/runs/book_covers_20261007/look-judge-p4-r2-3d97143e.log",
+    "measure/runs/book_covers_20261007/look-judge-p4-r2-measure.py",
+    "measure/runs/book_covers_20261007/look-judge-p4-r2-pdfcmp.py"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "commit": "none; this role cannot commit. The orchestrator commits the artifacts.",
+  "confidence": "high",
+  "retry_recommendation": "none",
+  "status": "pass",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Right-star gap 1 px to 29 px (8.2), 9 px to 30 px (9.1), 1 px to 29 px (9.2) in look-judge-p4-r2-measure.py output; the title is legible and centered in the 3 fronts."},
+    {"axis": "test_meaning", "score": 4, "evidence": "dashboard/__tests__/covers-title-fit.test.ts measures the ink gap for 16 books with a 4 CSS px floor; this role measured 15.6 to 16.2 CSS px on the PNGs, and no test covers the PDF title."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Exact pixel diff outside the title box is none for 3 of 3 PNGs, and the other 8 books keep the same sha256 (24 of 24)."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "sha256sum -c MANIFEST.txt 34 of 34 OK; one heavy-run pdfinfo, pdffonts, pdfimages, pdftoppm exit 0; PDF page 1 and 2 compared with the first run by pixel."}
+  ]
+}
