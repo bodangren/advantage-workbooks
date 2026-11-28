@@ -1,15 +1,32 @@
 # jr-green Task 6.7 report refresh, storytime_l2_unit2_20261106
 
-Date: 2026-11-29. Role base: ba15ae39. Route: claude-agent/sonnet#high (the plan holds Thai, so the PM Thai rule comes before the route trial).
+Date: 2026-11-29. Role base: ba15ae39. Route: claude-agent/sonnet#high (the plan holds Thai, so the PM Thai rule comes before the route trial). No heavy command, build, or test ran.
 
-Method of actual_tasks: count of `- [ ] Task`, `- [~] Task`, `- [x] Task`, and `- [b] Task` lines in plan.md above the `## Waits (board)` heading (line 395), with `grep -cE '^- \[[ ~xb]\] Task'`. Result: 61 (53 `[x]`, 2 `[~]`, 6 `[ ]`, 0 `[b]`). The 3 task lines of the Waits section are not counted. Check on the old base: the same count at d41d887b gives 55, equal to the old metadata value.
+Method of actual_tasks: count of `- [ ] Task`, `- [~] Task`, `- [x] Task`, and `- [b] Task` lines in plan.md above the `## Waits (board)` heading (line 395), with `grep -cE '^- \[[ ~xb]\] Task'`. Result: 61 (53 `[x]`, 2 `[~]`, 6 `[ ]`, 0 `[b]`). The 3 task lines of the Waits section are not counted. Check on the old base: the same count at d41d887b gives 55, equal to the old metadata value. The 6 new lines: 5.5a, 5.5b, 5.9, 5.10, and the 2 untitled lines of the week-count repair (commit b9ab57c9).
 
-PROVISIONAL (written before the edits).
+Sources read: plan.md, print-audit-proof-v1/v2/v3 (.json), the proof v4 README and MANIFEST (sha256sum of MANIFEST.txt: dcbcb4c6298e...), the r2 request README (MANIFEST sha256 starts 63b1100f), and `git log` for the shas. Each sha in the report was checked with `git log -1`.
+
+Thai counts (grep -cP '[\x{0E00}-\x{0E7F}]'): report.md 0, metadata.json 0, this log 0, plan.md 1 (was 1 before the edit; the new sub-line holds none).
+
+Gates: `python3 -m json.tool metadata.json` exit 0. Sentence length checked by script on report.md (no sentence over 25 words after the edits, except identifier lists).
+
+Commits:
+- 73bd4d4d: report.md, metadata.json, this log (message: measure: Task 6.7 report refresh 2026-11-29 (storytime_l2_unit2)).
+- A second commit holds the plan.md sub-line with the sha 73bd4d4d (plan-evidence commit; a commit cannot hold its own sha).
+
+Task 6.7 stays `[~]`: its done-when is the PM receipt.
 
 MEASURE_AGENT_RESULT
 role: measure-jr-green
 track: storytime_l2_unit2_20261106
 task: 6.7
 role_base_sha: ba15ae39
-status: provisional
+commits: 73bd4d4d (report, metadata, log); plan-evidence commit follows (sha in git log; subject "measure(plan): Task 6.7 report evidence (storytime_l2_unit2)")
+files: measure/runs/storytime_l2_unit2_20261106/report.md; measure/tracks/storytime_l2_unit2_20261106/metadata.json; measure/tracks/storytime_l2_unit2_20261106/plan.md (one sub-line under Task 6.7); measure/runs/storytime_l2_unit2_20261106/jr-green-t67-ba15ae39.log
+thai_counts: report.md 0; metadata.json 0; log 0; plan.md 1 (unchanged)
+actual_tasks: 61 (count method above; was 55)
+status: done
+handoff: Task 6.7 stays [~] until the PM confirms receipt of report.md. Facts changed are listed in report.md. Close-out steps (13) are in report.md for the orchestrator. Open question: none. Default taken: the report names m-3, m-7, n-4, m-4, and m-5 as open minors that do not block the gate.
 END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
