@@ -60,7 +60,7 @@ describe('cover copy check', () => {
         ]);
         expect(errors).toEqual([
             'back.book: names "Origins 3.2"; write {book} or {next}',
-            'back.book: "ก้าวแรก" is true only for the first book',
+            'back.book: first-book-wording: origins-3.2 is not the first book of its series',
             'next: names "Origins 2"; write {book} or {next}',
         ]);
     });
