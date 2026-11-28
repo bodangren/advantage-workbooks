@@ -1,4 +1,4 @@
-import { COVER_BOOKS, type CoverBook } from './catalogue';
+import { COVER_BOOKS, coverBook, type CoverBook } from './catalogue';
 
 /**
  * The copy check (track book_covers_20261007, R5). The Canva back covers of levels 1–4 had errors
@@ -9,8 +9,22 @@ import { COVER_BOOKS, type CoverBook } from './catalogue';
 
 export const PLACEHOLDERS = ['book', 'series', 'next', 'lessons'] as const;
 
-/** Phrases that are true only for the first book of the order. */
-export const FIRST_BOOK_PHRASES = ['ก้าวแรก', 'first step'];
+/**
+ * Phrases that are true only for the first book of a series: "first step", "first book", and the
+ * Thai "first step" and "is the first book". The bare Thai "first book" is not listed: the approved
+ * Origins 2 text uses it.
+ */
+export const FIRST_BOOK_PHRASES = ['ก้าวแรก', 'first step', 'first book', 'เป็นเล่มแรก'];
+
+/**
+ * Tells whether a book opens its series: the first book of the order, or the first book after another series.
+ * @param book The book.
+ * @returns True for Origins 1, Quest 4, and Adventure 7.1.
+ */
+export function isFirstOfSeries(book: CoverBook): boolean {
+    const index = COVER_BOOKS.indexOf(book.id);
+    return index === 0 || coverBook(COVER_BOOKS[index - 1]).series !== book.series;
+}
 
 const SERIES_WORDS = 'Origins|Quest|Adventure';
 const capital = (s: string) => s[0].toUpperCase() + s.slice(1).toLowerCase();
@@ -62,8 +76,8 @@ export function checkCoverText(book: CoverBook, fields: { field: string; text: s
             if (!(PLACEHOLDERS as readonly string[]).includes(key)) errors.push(`${field}: unknown placeholder {${key}}`);
             else if (key === 'next' && !book.next) errors.push(`${field}: {next}, but ${book.name} is the last book`);
         }
-        if (book.id !== COVER_BOOKS[0]) {
-            for (const phrase of FIRST_BOOK_PHRASES) if (text.toLowerCase().includes(phrase)) errors.push(`${field}: "${phrase}" is true only for the first book`);
+        if (!isFirstOfSeries(book) && FIRST_BOOK_PHRASES.some((phrase) => text.toLowerCase().includes(phrase))) {
+            errors.push(`${field}: first-book-wording: ${book.id} is not the first book of its series`);
         }
     }
     return errors;
