@@ -141,7 +141,6 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       and Quest 4 PDFs keep their 2026-10-25 times). Tests: 28 files, 529 tests pass (`cover*`, `covers*`,
       `quest-cover*`, `storytime-print-covers*`); `tsc --noEmit` exit 0. Log:
       `measure/runs/book_covers_20261007/jr-green-p4-build.log`
-- [b] Task: Re-render the wide pictures of Adventure 7.1, 7.2, 8.1, 8.3, 9.3 (the title banner hides a hero face; look judge 2026-11-28) (deferred:forge (PM GO 2026-11-28, stop 0.25 USD); under Daniel's "Go" of 2026-11-27 (Task TEpCMklwY2YxSXZvV3gtSA), which covers fixes; request ~/Desktop/handoff/levels-5-9-cover-art-rerender-2026-11-28/, MANIFEST sha256 4d1d500f910d64a46abc58caa8a32ada21cf33540751ceb02d0d22e8e301d484).
 - [x] Task: Red. Title fit: the front title never touches the banner ornaments (look judge N1). (commit 56d851b5)
       Evidence: `dashboard/__tests__/covers-title-fit.test.ts` (18 tests: 16 gap tests, one for each catalogue book, plus
       the catalogue count and the Quest 4 pin). Red run 2026-11-28 (role_base_sha 073a72ab, phase_base_sha 174e3e2f):
@@ -170,7 +169,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       from the template until the re-render task. Handoff MANIFEST.txt sha256
       e66baead25d71c3e8a63ccd86d2c3bfcbcb5d76ca5e16135610d4b5f4ba445ed. Log:
       `measure/runs/book_covers_20261007/jr-green-p4-titlefit.log`
-- [ ] Task: Rebuild the 5 covers from the new pictures, look judge again, update the handoff folder.
+- [ ] Task: Rebuild the 5 covers (Adventure 7.1, 7.2, 8.1, 8.3, 9.3) from the re-rendered pictures with the title-fit rule, look judge again, update the handoff folder (starts when Forge delivers; see Waits).
 - [ ] Task: Covers for each book (commit 44e48f12)
       Built 11 (44e48f12); 6 pass the look judge, 5 wait for the re-render.
       6 final after look judge r2 PASS (3d97143e); 5 wait for the Forge re-render.
@@ -190,3 +189,6 @@ backs have CEFR badges beyond A1 (B1 on Level 9.3), a source for the Primary lev
 Its backs also have the old "+66 099-005-8038" and "Tiktok": apply the Primary fix when they are
 made. The 1.svg "QUEST 4.1 / Your quest awaits" of the Primary export is this design.
 
+## Waits (board)
+
+- [b] Task: Re-render the wide pictures of Adventure 7.1, 7.2, 8.1, 8.3, 9.3 (the title banner hides a hero face; look judge 2026-11-28) (deferred:forge (PM GO 2026-11-28, stop 0.25 USD); under Daniel's "Go" of 2026-11-27 (Task TEpCMklwY2YxSXZvV3gtSA), which covers fixes; request ~/Desktop/handoff/levels-5-9-cover-art-rerender-2026-11-28/, MANIFEST sha256 4d1d500f910d64a46abc58caa8a32ada21cf33540751ceb02d0d22e8e301d484).
