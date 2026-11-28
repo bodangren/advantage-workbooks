@@ -1,0 +1,43 @@
+Jr Green, Task 6.3b and the build of Task 6.4, track storytime_l2_unit2_20261106
+route: claude-agent/sonnet#high (deviation: the plan and the week data hold Thai, so the PM Thai rule precedes the ra-quota route trial)
+role_base_sha: 4eb5418c81ccd3e7ccaf6d8c6858c94cfad1510f
+Captures: measure/runs/storytime_l2_unit2_20261106/t63b-*.txt and t63b-*.sha, t64-build.txt. The full PROJECT_TESTS output stays in /home/daniebo/.cache/u2-t63b-green/project-tests-tmp.txt (it holds Thai test names).
+
+Step 1 (Task 6.3b): set-book-pictures.ts --level 2 --week 10, 11, 12 in one heavy-run, exit 0, "set 18 book pictures" each.
+Changed: 4 app JPEGs and 3 pictures.sha256 files. The other 129 JPEGs and 4 provenance files of weeks 9 to 15 are byte-equal. The week files did not change.
+  w10/books/1-dress-up/p02.jpg                       a49982267eb2... -> e57dae10f706...  (m-4 skirt, row put-on-your-skirt v2)
+  w11/books/1-where-is-pip/p01.jpg                   e565cd283b73... -> f4d34c439d4b...  (m-4 under the table, row where-is-sam-under-the-table v2)
+  w11/books/2-the-den/p06.jpg                        57149636f251... -> 713f805e7b9e...  (M-3, row pip-sat-on-top v2)
+  w12/books/2-the-hen-and-the-hat/p07.jpg            0b55f8577bd9... -> d007f637c676...  (M-2, row dad-said-get-off v2)
+  w10/books/pictures.sha256 3f5990e8dbb9... -> 8046f5ac54a8...; w11/books/pictures.sha256 5bb8d86e8eb8... -> 35f6e4e0f8e7...; w12/books/pictures.sha256 ff6c3d699429... -> e9eae8c3a193...
+Commit 1: 46ccf50c56bc1ead751f6be7c463b9895a450b76 (7 files).
+
+Step 2 (Task 6.4 build): ~/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/ (643 files, outside the repository).
+8 week folders w09 to w16 (payload 95, 79, 100, 93, 80, 82, 83, 13), each with MANIFEST.txt and README.txt; top MANIFEST.txt and README.txt.
+Top MANIFEST sha256: b822afc71de75230c3c4bcd6672c3122724b1feae8cfff9c6db6a84d1c03a014
+sha256sum -c: exit 0 top (642 OK) and in each week folder. Week files byte-equal to git show 46ccf50c. 0 Thai characters in the README and MANIFEST files.
+Missing media: none in any week (week 16 holds the week file and 12 phoneme clips; it has no book).
+Builder: measure/runs/storytime_l2_unit2_20261106/t64-package-build.py (git show of each file at 46ccf50c).
+
+Gates:
+PROJECT_CHECKS: exit 0 (16 packages, 0 failed checks, 12 warnings; book-pictures PASS on st2/1-7 and st2/9-15; tsc exit 0).
+PROJECT_LINT: exit 0.
+PROJECT_TESTS (TMPDIR /tmp, one heavy-run, --maxWorkers=1): exit 0, 87 files, 2120 tests.
+F9 files (phase4, r7, scope) with TMPDIR on the cache disk: exit 0, 63 of 63.
+Unit 1 unchanged: song.mp4 4c88951f3407c8e1, song-phone.mp4 74ccefed722d3a97, printer MANIFEST 042c52e3ea78cae6.
+
+Plan: Task 6.3b [x] (commit 46ccf50c). Task 6.4 [~] (sent to the PM; done when the PM confirms receipt and the Monorepo check). Plan Thai character count 5, unchanged.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: storytime_l2_unit2_20261106
+phase: Phase 6
+tasks: 6.3b [x]; 6.4 build done, task stays [~] until the PM confirms
+route: claude-agent/sonnet#high
+role_base_sha: 4eb5418c81ccd3e7ccaf6d8c6858c94cfad1510f
+commits: 46ccf50c56bc1ead751f6be7c463b9895a450b76 (media); plan and log commit follows
+package: ~/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/ MANIFEST sha256 b822afc71de75230c3c4bcd6672c3122724b1feae8cfff9c6db6a84d1c03a014
+missing: none
+unit1: unchanged
+END_MEASURE_AGENT_RESULT
