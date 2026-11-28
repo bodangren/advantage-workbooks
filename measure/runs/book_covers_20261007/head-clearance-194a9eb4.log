@@ -1,0 +1,64 @@
+Look judge, measuring job: head clearance under the title banner, 11 level 5 to 9 fronts, track book_covers_20261007
+Route: claude-agent/sonnet#xhigh. Report-only. No commit. plan.md not edited. No Thai printed (0 Thai characters in the artifacts).
+Audited head: 194a9eb43908a8b56db995f2a890331c03b734f7. HEAD at the end of the run: 44cabc676a623d393dc03e300f5228dda0e12043 (two commits after it: 25c8b5a2 a Red test, 44cabc67 a plan commit). git diff --name-only 194a9eb4 HEAD for assets, dashboard/lib and content is empty, so the measured files are unchanged.
+Request: Daniel (Task SG9PSURydml0T0o1cXpjcA, 2026-11-28 20:00): "About half of the covers have the title card covering part of the boy's head."
+Rule (Daniel and the PM): every head top is at least 40 px (front-page px of the 1474 x 2000 PNG) below the banner bottom.
+
+RESULT OF THE MEASURE: Daniel is right. 9 of 11 covers fail the rule, and 8 of 11 have a head top under the banner. Only Adventure 7.2 and Adventure 9.3 pass.
+
+1. Banner bottom (assets/cover-kit/front-frame.png, 2480 x 3366 RGBA)
+   The banner is the run of rows 338 to 1374. The level bar (rows 63 to 299) and the title card (rows 2801 to 3219) are separate runs.
+   banner_bottom_front_px = kit row x 2000 / 3366 = 1374 x 0.594177 = 816.4 (lowest row with alpha >= 1, with the soft shadow; alpha >= 128 gives row 1372 = 815.2).
+   banner_bottom_wide_px = 816.4 / 1.56263 = 522.45.
+   The rule in wide px: head top >= 522.45 + 40 / 1.56263 = 548.1.
+   Check on the real front PNG: the lowest row that differs from the banner-free rebuild is row 815 or 816 for 9 of 11 books (T 15), and 809 to 815 for all 11 (T 40).
+   The banner zone that the Forge request and the r2 check table used (y 0 to 512 in wide px) is 10 wide px too small.
+
+2. Transform (dashboard/lib/covers/compose.ts, cutWide and placeArt)
+   half = floor(1280 x 210/285) = 943; left = floor((1920 - 1886) / 2) = 17; front crop = wide x 960 to 1902, y 0 to 1279.
+   placeArt: cover resize to 2480 x 3366 (scale 2.62990; 0.28 px of height cropped at the center). The front PNG is that page at 1474 x 2000.
+   front_y = 1.56263 x wide_y ; front_x = 1.56310 x (wide_x - 960).
+   Checked: the banner-free rebuild equals the front PNG outside the banner at a constant 1 px shift (mean difference 1.7 to 2.4, against 6.4 to 9.7 at shift 0). The 1 px is not added to the head tops (conservative).
+
+3. Head tops and margins (head top front y; margin = head top - 816.4; reading error about 3 front px)
+   book           boy (margin)       girl (margin)       fox ear tip   smallest margin  verdict  drop front px = wide px
+   Quest 5        634.4 (-182.0)     781.3 (-35.1)       1315.7        -182.0           FAIL     222.0 = 142.1
+   Quest 6.1      676.6 (-139.8)     840.7 (+24.3)       1442.3        -139.8           FAIL     179.8 = 115.1
+   Quest 6.2      696.9 (-119.5)     836.0 (+19.6)       1368.9        -119.5           FAIL     159.5 = 102.1
+   Adventure 7.1  778.2 (-38.2)      920.4 (+104.0)      1386.0        -38.2            FAIL     78.2 = 50.0
+   Adventure 7.2  915.7 (+99.3)      1054.8 (+238.4)     1511.1        +99.3            PASS     0
+   Adventure 8.1  736.0 (-80.4)      882.9 (+66.5)       1454.8        -80.4            FAIL     120.4 = 77.0
+   Adventure 8.2  678.2 (-138.2)     837.6 (+21.2)       1426.7        -138.2           FAIL     178.2 = 114.0
+   Adventure 8.3  856.3 (+39.9)      911.0 (+94.6)       1503.2        +39.9            FAIL (borderline, 0.1 px; inside the reading error)  0.1 = 0.1
+   Adventure 9.1  673.5 (-142.9)     809.4 (-7.0)        1404.8        -142.9           FAIL     182.9 = 117.0
+   Adventure 9.2  762.6 (-53.8)      870.4 (+54.0)       1465.7        -53.8            FAIL     93.8 = 60.0
+   Adventure 9.3  868.8 (+52.4)      1017.3 (+200.9)     1498.6        +52.4            PASS     0
+   Head top in wide px (boy / girl / fox): Quest 5 406/500/842; 6.1 433/538/923; 6.2 446/535/876; 7.1 498/589/887; 7.2 586/675/967; 8.1 471/565/931; 8.2 434/536/913; 8.3 548/583/962; 9.1 431/518/899; 9.2 488/557/938; 9.3 556/651/959.
+   The measured part is the topmost point of the head with the hair tuft, the hat (Adventure 9.1), or the ear tip (fox). Each reading is on a 4x crop with a 5 px ruler (zoom/<Book>-<hero>.png).
+   Cross-check: side by side crops of the front PNG and the banner-free rebuild (cross/Quest-5.png, Adventure-8.1.png, Adventure-9.3.png, Adventure-7.2.png). The measured line touches the hair top on the banner-free side. On the PNG side the banner hides the same hair. Quest 5: the eyes of the boy sit at the banner edge and 26 mm of his head are under the banner.
+
+4. Drop needed: the figures are in the table (heroes only, the same picture size). A pure drop also moves the fox. The room between the fox ear tip after the drop and the title card top (wide y 1065) is 27 to 128 wide px (Quest 6.1 27, Adventure 8.2 38, 9.1 49, 8.1 57, 9.2 67, Quest 5 81, Quest 6.2 87, Adventure 8.3 103, 7.1 128). The fox head is about 150 to 165 wide px tall, so the card then hides part of the fox head on all 9 books and the fox eyes on 8 (all but Adventure 7.1). Size a sky extension with the drop figures, and move the fox on its own layer or scale the heroes down.
+   Forge window: head top y 560 to 575 in wide px gives margins of 58.7 to 82.1 front px. It meets the rule. The r2 pictures do not meet it.
+
+5. Earlier rounds of this role
+   look-judge-p4-073a72ab (round 1), -r2-3d97143e (round 2), and -r3-9113476e (round 3) passed the 8 books with a head top under the banner (Quest 5, 6.1, 6.2, Adventure 7.1, 8.1, 8.2, 9.1, 9.2). They read the hair against the banner edge in the PNG, and the PNG hides the true top. Those pass verdicts are withdrawn for the 8 books. The faces and eyes were clear on most books; the hair and the forehead were not.
+   Forge's head tops for the 5 r2 pictures differ from this measure by -29 to +66 px for the boy and +45 to +140 px for the girl (for example 7.2 boy 520 against 586, 7.2 girl 535 against 675).
+
+Checker: python3 -I head-clearance-check.py head-clearance-194a9eb4.json recomputes every margin from head_top_front_px and banner_bottom_front_px, checks head_top_front_px against the transform, checks that the crop files exist, prints the table, and exits 1 (9 books and 14 heroes fail). It ran with exit 1.
+
+Files (sha256, first 16): head-clearance-194a9eb4.json 48c0f62e50a50c57; head-clearance-check.py 59e37a82e21ad1ce; head-clearance-build.py 5febbfdf944c37c4; head-clearance-crosscheck.py 0ce2d5a60869d0dd; head-clearance-frame.py 696596e5e0c65c22; head-clearance-transform.py f41cdeef5355d943; head-clearance-grid.py c516645f6a352ba0; head-clearance-zoom.py c71cefcdca018dc2; head-clearance-fox.py f5cb8855c2abd1b7.
+Evidence images: /home/daniebo/.cache/covers-heads/ (zoom/, grid/, fox/, cross/, nobanner/).
+Commands: git rev-parse HEAD; git diff --name-only 194a9eb4 HEAD; python3 -I head-clearance-frame.py, -transform.py, -grid.py, -zoom.py, -fox.py, -crosscheck.py, -build.py, -check.py (same folder). The repo was read only.
+
+MEASURE_AGENT_RESULT
+role: ux-browser look judge (measuring job)
+status: fail
+track: book_covers_20261007
+phase: Phase 4 head clearance under the title banner (11 level 5 to 9 fronts)
+commits: none
+tests_run: no repo tests; python3 -I head-clearance-check.py head-clearance-194a9eb4.json exit 1 (9 of 11 books fail the 40 front px rule); PIL measures of the kit frame, 11 wide pictures, and 11 front PNGs
+files_changed: measure/runs/book_covers_20261007/head-clearance-194a9eb4.json, measure/runs/book_covers_20261007/head-clearance-194a9eb4.log, measure/runs/book_covers_20261007/head-clearance-check.py, measure/runs/book_covers_20261007/head-clearance-build.py, measure/runs/book_covers_20261007/head-clearance-crosscheck.py, measure/runs/book_covers_20261007/head-clearance-frame.py, measure/runs/book_covers_20261007/head-clearance-transform.py, measure/runs/book_covers_20261007/head-clearance-grid.py, measure/runs/book_covers_20261007/head-clearance-zoom.py, measure/runs/book_covers_20261007/head-clearance-fox.py (evidence images in /home/daniebo/.cache/covers-heads/)
+plan_updates: none
+known_failures: failing books are Quest 5, 6.1, 6.2, Adventure 7.1, 8.1, 8.2, 8.3 (borderline, margin 39.9), 9.1, 9.2; passing books are Adventure 7.2 and 9.3
+handoff: 9 of 11 fronts fail; 8 have a head top under the banner. Needed drop of the heroes in wide px: Quest 5 142.1, 6.1 115.1, 6.2 102.1, Adventure 7.1 50.0, 8.1 77.0, 8.2 114.0, 8.3 0.1, 9.1 117.0, 9.2 60.0. A pure drop also hides the fox head on all 9 (room above the title card 27 to 128 wide px), so move the fox on its own layer or scale the heroes down. retry_recommendation escalate_human (new Forge pictures or a new composition is Daniel's money and design gate). I withdraw the earlier look pass of the 8 books with a head top under the banner. I cannot commit; the orchestrator commits the artifacts.
+END_MEASURE_AGENT_RESULT
