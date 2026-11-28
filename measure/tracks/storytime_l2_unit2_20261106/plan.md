@@ -385,4 +385,4 @@ _Blast radius: no code. Media and package fields of weeks 9 to 16._
 ## Waits (board)
 
 - [b] Task: the audit fix pictures request `~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-2026-11-27/` waits for the Forge renders (deferred:forge). Board entry 2026-11-27.
-- [b] Task: the Thai fix check folder `~/Desktop/handoff/storytime-l2u2-thai-fix-check-2026-11-27/` is a Thai gate (deferred:thai). Task pending: the PM opens the Google Task. Board entry 2026-11-27.
+- [b] Task: the Thai fix check folder `~/Desktop/handoff/storytime-l2u2-thai-fix-check-2026-11-27/` is a Thai gate (deferred:thai Task UndWcmJBM0FlRnV2QUtnTA; Drive folder 1Kthdu3rce5H8jI-5fUY31rGlZCqkymEd, THAI-LINES.md as a Doc; opened by the PM 2026-11-28). Board entry 2026-11-27.
