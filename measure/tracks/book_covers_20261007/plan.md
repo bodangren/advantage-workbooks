@@ -8,18 +8,18 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
 
 ## Phase 1: Cover kit, cover data, and the front cover
 
-- [x] Task: Kit. `scripts/covers/extract-kit.ts --front <svg> --back <svg>` writes the shared layers
+- [x] Task: Kit. `scripts/covers/extract-kit.ts --front <svg> --back <svg>` writes the shared layers (commit 2d39a44c)
       to `assets/cover-kit/` (front frame, back overlay with the panel, logos, QR code, and sign, A1
       badge; each the Canva page with every other element removed, rendered by Chrome with a
       transparent background) and a README with the source files and SHA-256 2d39a44
-- [x] Task: Fonts. League Spartan 700 (Fontsource 5.3.0, OFL) in `dashboard/assets/print-fonts/`;
+- [x] Task: Fonts. League Spartan 700 (Fontsource 5.3.0, OFL) in `dashboard/assets/print-fonts/`; (commit 70e204e3)
       measured against the Canva title: 82.7 CSS px, pixel overlap 0.89 70e204e
-- [x] Task: Contract. `lib/covers/schema.ts` (Zod cover data) and `lib/covers/catalogue.ts` (16
+- [x] Task: Contract. `lib/covers/schema.ts` (Zod cover data) and `lib/covers/catalogue.ts` (16 (commit 70e204e3)
       books, Origins 1 → Adventure 9.3, display name, level, next book, CEFR badge A1 for levels
       1–6) 70e204e
-- [x] Task: Copy check. `lib/covers/check.ts` (R5); the Canva Origins 3.2 back text fails; three
+- [x] Task: Copy check. `lib/covers/check.ts` (R5); the Canva Origins 3.2 back text fails; three (commit 70e204e3)
       mutations caught 70e204e
-- [x] Task: Front template and render. `lib/covers/compose.ts`, `lib/covers/template.ts`, and
+- [x] Task: Front template and render. `lib/covers/compose.ts`, `lib/covers/template.ts`, and (commit b61b1bae)
       `scripts/covers/make-cover.ts <book> --front`: a 1474 × 2000 PNG. R3 (mean difference per
       channel against the Canva render, 1474 × 2000): Origins 1 page 8.4, title band 13.7; Origins
       3.2 (art at the top) 11.7 and 14.8. Origins 2 and 3.1 differ only in the title band (27.0,
@@ -27,7 +27,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       the art on every page except the Origins 3.2 front, so the placement is cover data
       (`art.align`, default center), not kit data
 - [x] Task: The Quest 4 front PNG (`assets/PA-Quest-4-Front Cover.png`); Daniel approved it (2026-10-07) b61b1ba
-- [x] Task: Measure - User Manual Verification 'Phase 1' (Protocol in workflow.md): 24 tests pass; Daniel checked the Quest 4 front
+- [x] Task: Measure - User Manual Verification 'Phase 1' (Protocol in workflow.md): 24 tests pass; Daniel checked the Quest 4 front (commit c58fa540)
 
 ## Phase 2: Back cover and the new back text
 
@@ -35,7 +35,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       13.6 pt). Latin text on the back is League Spartan 700 at 16.35 pt (0.889): Canva has only the
       bold face, so every Latin letter is bold. One font size with `size-adjust: 83.18%` on Noto
       Sans Thai gives both sizes
-- [x] Task: Back template (`backPage`, `lib/covers/back-text.ts`). Two text boxes at the Canva
+- [x] Task: Back template (`backPage`, `lib/covers/back-text.ts`). Two text boxes at the Canva (commit c58fa540)
       baselines (the page script measures the first baseline and moves the box: Chrome rounds font
       metrics to whole pixels); line pitch 18.94 / 18.16 pt. R4: the rebuilt Canva Origins 3.2 back
       (Canva text and line breaks) differs by 10.2 per channel on the page, 12.0 in the text box.
@@ -44,34 +44,34 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       when the text is longer than the panel or a run is wider than the box (`--draft` to see it)
 - [x] Task: Back text data for Origins 1, 2, 3.1, 3.2, and Quest 4 (back art: the current art, Daniel 2026-10-07) (commit c58fa540; improved; Thai drafted by
       Claude); the copy check passes; Daniel approved the Thai (2026-10-07)
-- [x] Task: The back PNGs of the five books; Daniel's check. `assets/PA-<Book>-Back Cover.png`
+- [x] Task: The back PNGs of the five books; Daniel's check. `assets/PA-<Book>-Back Cover.png` (commit 7a796028)
       (1474 × 2000 RGB); the Origins 2 and 3.1 pictures replace the Canva backs 7a79602
 - [ ] Task: Measure - User Manual Verification 'Phase 2' (Protocol in workflow.md)
 
 ## Phase 3: Print files
 
-- [x] Task: Compose. sharp combines all picture layers of a side into one opaque image
+- [x] Task: Compose. sharp combines all picture layers of a side into one opaque image (commit 9923163d)
       (2480 × 3366 px, 300 ppi); the template draws only text on it. The Quest 4 test print passes
       every `make-pdfx.ts` check with the fonts kept: one CMYK JPEG per page at 300 ppi, League
       Spartan and Noto Sans Thai embedded (CID TrueType), no Type 3 font, page 594.96 × 808.08 pt
       (Chrome's 210 × 285 mm, as the workbooks). CMYK makes the RA-logo cyan and the badge pink a
       little lighter (out of gamut; the same for any CMYK print of the Canva art)
-- [x] Task: `make-cover.ts <book> --print`: a 2-page Chrome PDF (`print-ready/chrome/<book>-cover.pdf`,
+- [x] Task: `make-cover.ts <book> --print`: a 2-page Chrome PDF (`print-ready/chrome/<book>-cover.pdf`, (commit 9923163d)
       checked: 2 pages, page size, no Type 3, fonts embedded), then `make-pdfx.ts --keep-fonts`, to
       `~/Desktop/print-ready/Primary-Advantage-<Book>-Cover_PDFX-1a.pdf` (`--out-dir` for a test)
-- [x] Task: The Origins 3.2 and Quest 4 print PDFs after Daniel approves the Thai text (printer: week
+- [x] Task: The Origins 3.2 and Quest 4 print PDFs after Daniel approves the Thai text (printer: week (commit 4cd3d23a)
       of 2026-10-12). Contact lines fixed (Daniel, 2026-10-07): 099-005-8038, TikTok 4cd3d23.
       `~/Desktop/print-ready/Primary-Advantage-{Origins-3.2,Quest-4}-Cover_PDFX-1a.pdf` (7.3 / 6.2 MB):
       every `make-pdfx.ts` check passes; poppler: 2 pages 594.96 × 808.08 pt, one 2480 × 3366 CMYK
       JPEG per page at 300 ppi, League Spartan Bold and Noto Sans Thai Regular embedded (no bold
       Thai in the text, so the Thai 700 face is not used); pages looked at
-- [x] Task: Docs. tech-stack.md (League Spartan, the cover pipeline), lessons-learned.md,
+- [x] Task: Docs. tech-stack.md (League Spartan, the cover pipeline), lessons-learned.md, (commit 1fcc23a1)
       tech-debt.md 1fcc23a
 - [ ] Task: Measure - User Manual Verification 'Phase 3' (Protocol in workflow.md)
 
 ## Phase 4 (later; separate approval): levels 5–9
 
-- [x] Task: Hero references and a test of one wide picture (Quest 5, 2026-10-07). mmx image-01
+- [x] Task: Hero references and a test of one wide picture (Quest 5, 2026-10-07). mmx image-01 (commit 2d39a44c)
       (`--subject-ref` with the heroes cut from the Quest 4 front, 2048 × 1392): generic cartoon
       style, other faces, heroes over the center line; failed. Muse (`meta/muse-image`, OpenRouter,
       `aspect_ratio 3:2` = 1920 × 1280, references: heroes from Quest 4, fox from Origins 3.2, the
@@ -96,7 +96,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       (body 38.2 pt, Adventure 9.3 19.2 pt) with the stand-in text, and build with shorter text. Cover tests: 4 files, 27 tests pass
 - [b] Task: Cover data and Thai back text for the 11 books of levels 5–9 (deferred:thai). `content/covers/<book>.json` does not exist for them (art `wide` plus `back.book` and `back.canDo`). Claude drafts the Thai; Daniel approves every Thai line. The Adventure texts need about 2 lines less than the Quest 4 text (the Adventure series paragraphs fill the panel: 3 points with 234 characters overflow by 38.2 pt; 2 points with 117 characters fit), or Daniel approves a shorter Adventure series paragraph. Google Task to be opened (id: none yet)
 - [ ] Task: Copy check: "first book of the series" wording on a book that is not first. `FIRST_BOOK_PHRASES` in `dashboard/lib/covers/check.ts` has only "first step" and its Thai form, so the Quest 4 text (first book of the series) passed the check for Quest 5 to Adventure 9.3. Red test first (series-aware phrase list: the wording is true only for Origins 1, Quest 4, and Adventure 7.1), then Green
-- [x] Task: Adventure series text; the CEFR badge for levels 7–9 (Daniel's decision). The A2
+- [x] Task: Adventure series text; the CEFR badge for levels 7–9 (Daniel's decision). The A2 (commit d71d0abf)
       badge for levels 7–9 is done (8ae5985, 2026-10-07). The Adventure series text is in
       `content/covers/series.json`, key Adventure (2026-11-25, Claude). Thai approved by Daniel,
       "Ok", 2026-11-27 (Google Tasks VlU5RDhUcnp2QnI2YXpNVA, PM relay); the text is unchanged.
