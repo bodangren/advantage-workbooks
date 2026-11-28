@@ -1,0 +1,87 @@
+Final acceptance of track book_covers_20261007
+Audited head: 063382bfb5b49e37e8b41b093c61418b37bba076 (immutable, from the brief). HEAD at the end of the run: 9595a797 (plan.md only).
+Role: measure-final-acceptance, route claude-agent/sonnet#xhigh. Checker: closeout candidate C1.
+Result JSON: measure/runs/book_covers_20261007/final-acceptance-063382bf.json (audit-result check: PASS: audit result is valid).
+I cannot commit. The artifacts, the check scripts, and the cache files are uncommitted. The orchestrator commits them.
+
+VERDICT: FAIL (1 blocking finding). Without F1 the verdict would be ACCEPT with a legacy waiver for Phases 1 to 3.
+
+== The blocking finding (F1) ==
+The back-cover QR code of the cover kit and of the 11 new covers opens https://scanned.page/SuNe6d.
+Daniel replaced that link with the LINE Official account https://line.me/ti/p/Pf7_EF98Pv on 2026-10-25 (Q-WB-20).
+Source: advantage-pr 99-archive/open-questions-resolved.md, section Q-WB-20; measure/pm-log.md rows of 2026-10-25 (A-05).
+Command: node measure/runs/book_covers_20261007/final-acceptance-qr-check.mjs (jsqr from dashboard/node_modules)
+  scanned.page/SuNe6d : 34 items = kit back-overlay.png (2), 16 back PNGs in assets/, 11 handoff print PDFs,
+                        2 superseded 2026-10-07 PDFs, 3 rebuilds from HEAD
+  line.me/ti/p/Pf7_EF98Pv : 2 items = the live ~/Desktop/print-ready Origins 3.2 and Quest 4 PDFs (2026-10-25)
+Rebuild compare (final-acceptance-rebuild-compare.py): the rebuilt Origins 3.2 and Quest 4 print PDFs equal the live
+October PDFs on page 1 and differ on page 2 only in the box (553, 936, 671, 1059) at 100 dpi = the QR window.
+So a rebuild from the repo would revert the LINE swap on the two printed books.
+The 11 new PDFs are not at the printer. Daniel's check task d1VjR2RpZXZnY1RLV0tRNw (plan line of 9595a797) points at the
+handoff folder with the old code.
+
+Bounded remediation brief for the orchestrator (Red, then Green, then fresh acceptance):
+ 1. PM: hold Daniel's yes and the print order for the 11 covers. Mark the folder ~/Desktop/handoff/levels-5-9-covers-2026-11-28/
+    and the Drive copy as superseded until the fix. No Daniel decision is needed: he decided on 2026-10-25.
+ 2. Red: one test that decodes the QR (jsqr; the repo has lib/storytime/print/qr-check.ts as a model) of
+    assets/cover-kit/back-overlay.png and of the 16 back PNGs, and expects https://line.me/ti/p/Pf7_EF98Pv.
+    It must fail now: 34 of 36 decoded items give the old link.
+ 3. Green: put the LINE QR into the kit (same box, same white margin; the source can be the QR of the 2026-10-25 printer
+    files or a qrcode-generator render, since dashboard has that package); name the source in assets/cover-kit/README.md and make the
+    swap survive extract-kit.ts (spec R1: a new Canva export must not bring the old code back). Rebuild the 5 older back PNGs,
+    and the front, back, and print PDF of the 11 new covers; re-copy to ~/Desktop/print-ready and the handoff folder; new MANIFEST.
+ 4. Proof for Green: the rebuilt Origins 3.2 and Quest 4 print PDFs must equal the live 2026-10-25 printer PDFs on both pages
+    (pixel compare; page 2 differed only in the QR window). The 11 new PDFs must decode to the LINE link, and make-pdfx.ts --check
+    must pass.
+ 5. Then: look judge on the back pages, fresh phase acceptance on the new HEAD, and a new final acceptance. Update the plan with the
+    Q-WB-20 record and a [x] task with the commit sha.
+
+== What passes (the default list of the brief) ==
+- Spec R1 to R8 map to evidence. R1: assets/cover-kit with README and extract-kit.ts, covers-kit.test.ts. R2: schema.ts, catalogue.ts,
+  covers-contract.test.ts. R3: front template, covers-render.test.ts, the plan record (re-measure: Origins 3.2 page 11.7, as in the plan).
+  R4: back template, covers-back.test.ts, the plan record (10.2 per channel; not re-measurable from the repo). R5: check.ts,
+  covers-contract.test.ts, cover-check-first-book.test.ts. R6: make-cover.ts; 18 of 18 make-pdfx.ts --check PASS. R7: see F4.
+  R8: cutWide in compose.ts, 11 wide pictures in assets/.
+- Gates in the repo path, one heavy-run each: vitest cover set 30 files and 568 tests passed; tsc --noEmit gave no output;
+  eslint exit 0 (lib/covers, scripts/covers, 6 cover test files).
+- Plan: 30 [x] tasks, each with a resolving commit sha on the first line; no [ ] or [~]; the Waits section is [x]; the one [b] line
+  (9595a797) has deferred:spend and a commit sha.
+- Older five books: PNGs unchanged since October (HEAD blobs, look-judge hashes); a rebuild from HEAD is pixel-identical; the live
+  Origins 3.2 and Quest 4 PDFs equal the 2026-10-25 printer copies in cover-line-qr-2026-10-25 (sha256).
+- 11 new covers: handoff MANIFEST sha256 901ba75f...0698 as in the brief; sha256sum -c 34 of 34 OK; the 22 PNGs equal assets/ and the
+  HEAD blobs; the 11 PDFs equal print-ready; make-pdfx.ts --check All checks pass for each.
+- Thai: the 37 approved lines equal content/covers (0 mismatches); approvals recorded in plan.md (Task Mm1qVHlOMXJXTGtONkFrXw, Task
+  VlU5RDhUcnp2QnI2YXpNVA, and the Origins/Quest 4 backs of 2026-10-07). No Thai in any artifact of this run.
+- Anti-patterns: A5 holds; A6 no overstatement (the registry note is stale); A9 no tests/*.sh, and dashboard tests name the track
+  only in comments.
+
+== F2, the spend (the question of the brief) ==
+An open confirmation by Daniel of the spend total does NOT block closeout (default confirmed), and it does not block the QR fix.
+Plainly: the total is 0.50 USD (0.35 + 0.15; both logs reproduce), which is 0.10 USD above Daniel's 0.40 USD figure. The 0.15 USD ran
+under a PM GO that I could not confirm in any record. The PM log holds no 2026-11-28 row, and the re-request README says Daniel decides.
+The confirmation is a record the PM collects. Closeout and the registry note must name the 0.50 USD total and the open confirmation.
+
+== Later commits ==
+git diff --name-only 063382bf HEAD  ->  measure/tracks/book_covers_20261007/plan.md   (covered: a plan file)
+The literal Track scope check for the Phase 4 result (audited c49b74eb) lists one other-track path, the storytime plan.md, because
+122 untagged older commits changed it. No cover product, test, asset, or data path changed after c49b74eb. The point is moot after the fix,
+because a fresh phase acceptance is needed.
+
+== Files written (all under measure/runs/book_covers_20261007/ unless stated) ==
+final-acceptance-063382bf.json, final-acceptance-063382bf.log, final-acceptance-assets-check.py, final-acceptance-rebuild.sh,
+final-acceptance-rebuild-compare.py, final-acceptance-qr-check.mjs, final-acceptance-scope-check.py;
+/home/daniebo/.cache/covers-final/ (scratch rebuilds, page renders, qr-old-vs-new.png).
+No file in assets/, content/, dashboard/, ~/Desktop/print-ready, or the handoff folder changed (git status clean; PDF times unchanged).
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: book_covers_20261007
+phase: track review
+commits: none (gate-only role; no commit made)
+tests_run: vitest cover set in repo path 30 files 568 tests pass; tsc --noEmit no output; eslint exit 0; rebuild of 5 older books exit 0; make-pdfx.ts --check 18 of 18 pass; assets check 83 lines 0 fails; Thai check 37 of 37; QR decode 34 items old link, 2 items LINE link (FAIL)
+files_changed: measure/runs/book_covers_20261007/final-acceptance-063382bf.json, final-acceptance-063382bf.log, final-acceptance-assets-check.py, final-acceptance-rebuild.sh, final-acceptance-rebuild-compare.py, final-acceptance-qr-check.mjs, final-acceptance-scope-check.py; scratch in /home/daniebo/.cache/covers-final/
+plan_updates: none (gate-only role); the orchestrator should record Q-WB-20, the legacy waiver LW1, the R7 change, and the 0.50 USD spend confirmation in plan.md
+known_failures: F1 Blocker: the cover kit and the 11 new covers carry the superseded QR https://scanned.page/SuNe6d; Daniel ordered https://line.me/ti/p/Pf7_EF98Pv on 2026-10-25; only the live Origins 3.2 and Quest 4 printer PDFs carry it
+handoff: Do not close out. Route F1 to Green with the bounded brief in this log (hold the print order and Daniel's yes first); then look judge, fresh phase acceptance, and final acceptance again. Spend: no block on closeout, PM collects Daniel's confirmation of 0.50 USD. After F1 the verdict is ACCEPT with legacy waiver LW1 for Phases 1 to 3 (precedent teacher_manual_app_20261020). I cannot commit; the orchestrator commits the artifacts and scripts.
+END_MEASURE_AGENT_RESULT
