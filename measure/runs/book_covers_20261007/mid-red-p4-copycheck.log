@@ -1,0 +1,17 @@
+Route: claude-agent/sonnet#high
+Route deviation: dashboard/lib/covers/check.ts holds Thai phrases, so the PM Thai rule overrides the ra-quota route trial. Red and Green are both Claude. Tests write Thai only as \u escapes; no Thai went to the shell or the logs (0 Thai bytes in the run outputs).
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: done
+track: book_covers_20261007
+phase: Phase 4 (later; separate approval): levels 5–9
+baseline_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: 254c24dda39658f588383057d127c1e08f4f2769
+commits: 2eb086d6 (Red tests); plan and log commit follows
+tests_run: Red command exits 1: 12 failed, 16 passed of 28 (cover-check-first-book.test.ts, covers-contract.test.ts). eslint exit 0. tsc --noEmit exit 0. Reference Green in a scratch worktree: 28 of 28 pass; 13 mutants, all caught. Outputs: /home/daniebo/.cache/covers-red/p4-copycheck-red.out and p4-copycheck-mutants.out
+files_changed: dashboard/__tests__/cover-check-first-book.test.ts (new, 19 tests); dashboard/__tests__/covers-contract.test.ts (one expected error line); measure/tracks/book_covers_20261007/plan.md; measure/runs/book_covers_20261007/mid-red-p4-copycheck.log
+plan_updates: task "Copy check: first book of the series wording" is [~] with the Red sha and Evidence. It stays [~] (not [x]) because Green is pending; the Green role marks [x].
+known_failures: 12 tests fail by design. 11 are in cover-check-first-book.test.ts: the later-book flag tests for each phrase (error has no rule name or book id, or no error at all), the allow tests for "first step" on Quest 4 and Adventure 7.1, the field test, and the two approved-text tests. 1 is in covers-contract.test.ts: "fails the Canva Origins 3.2 back text" expects the new message.
+handoff: Green edits dashboard/lib/covers/check.ts only. (1) First book of a series: index 0 of COVER_BOOKS, or the previous book has a different series (Origins 1, Quest 4, Adventure 7.1). (2) Phrase list, matched on the lowercase text: English "first book" and "first step"; Thai "first step" (U+0E01 U+0E49 U+0E32 U+0E27 U+0E41 U+0E23 U+0E01) and Thai "is the first book" (U+0E40 U+0E1B U+0E47 U+0E19 U+0E40 U+0E25 U+0E48 U+0E21 U+0E41 U+0E23 U+0E01). Do NOT use the bare Thai "first book": the approved Origins 2 text says "builds on the first book". (3) Error text, no phrase: `${field}: first-book-wording: ${book.id} is not the first book of its series` (covers-contract.test.ts pins this exact text for origins-3.2; the new test needs the rule name, the book id, and the field). One error per field is enough. (4) Use "journey", not "adventure", in test phrases (the series-name check fires on "adventure"). The reference Green and the mutant script are in /home/daniebo/.cache/covers-red/p4-copycheck-mutants.py. Green must mark the task [x] with its commit sha on the first line.
+END_MEASURE_AGENT_RESULT

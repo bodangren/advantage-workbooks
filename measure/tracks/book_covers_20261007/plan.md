@@ -95,7 +95,19 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       build front, back, and a print PDF that passes every check; the 8 Adventure backs fail the fit test
       (body 38.2 pt, Adventure 9.3 19.2 pt) with the stand-in text, and build with shorter text. Cover tests: 4 files, 27 tests pass
 - [b] Task: Cover data and Thai back text for the 11 books of levels 5–9 (deferred:thai). `content/covers/<book>.json` does not exist for them (art `wide` plus `back.book` and `back.canDo`). Claude drafts the Thai; Daniel approves every Thai line. The Adventure texts need about 2 lines less than the Quest 4 text (the Adventure series paragraphs fill the panel: 3 points with 234 characters overflow by 38.2 pt; 2 points with 117 characters fit), or Daniel approves a shorter Adventure series paragraph. Google Task to be opened (id: none yet)
-- [ ] Task: Copy check: "first book of the series" wording on a book that is not first. `FIRST_BOOK_PHRASES` in `dashboard/lib/covers/check.ts` has only "first step" and its Thai form, so the Quest 4 text (first book of the series) passed the check for Quest 5 to Adventure 9.3. Red test first (series-aware phrase list: the wording is true only for Origins 1, Quest 4, and Adventure 7.1), then Green
+- [~] Task: Copy check: "first book of the series" wording on a book that is not first. `FIRST_BOOK_PHRASES` in `dashboard/lib/covers/check.ts` has only "first step" and its Thai form, so the Quest 4 text (first book of the series) passed the check for Quest 5 to Adventure 9.3. Red test first (series-aware phrase list: the wording is true only for Origins 1, Quest 4, and Adventure 7.1), then Green
+      Red commit 2eb086d6 (role_base_sha 254c24dd, phase_base_sha 174e3e2f); Green pending, so the task stays `[~]`.
+      Evidence: `dashboard/__tests__/cover-check-first-book.test.ts` (19 tests) and one line of
+      `covers-contract.test.ts` (the old error text names the phrase; the new contract names the rule
+      and the book id, as `back.book: first-book-wording: origins-3.2 is not the first book of its series`).
+      Red command: `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/cover-check-first-book.test.ts __tests__/covers-contract.test.ts`
+      exits 1: 12 failed, 16 passed (the 16 are the catalogue check, the no-false-alarm tests, and
+      the allow tests for phrases not in the list yet). eslint exit 0; `tsc --noEmit` exit 0.
+      Catalogue: the first books are Origins 1, Quest 4, and Adventure 7.1 (as in the task).
+      The approved Origins 2 text holds the Thai "first book" inside "builds on the first book", so
+      the Thai phrase must be "is the first book", not "first book". Reference Green in a scratch
+      worktree (not in the repo): 28 of 28 pass; 13 mutants, each caught (rule, book id, field,
+      case, each phrase, first-book set). Log: `measure/runs/book_covers_20261007/mid-red-p4-copycheck.log`
 - [x] Task: Adventure series text; the CEFR badge for levels 7–9 (Daniel's decision). The A2 (commit d71d0abf)
       badge for levels 7–9 is done (8ae5985, 2026-10-07). The Adventure series text is in
       `content/covers/series.json`, key Adventure (2026-11-25, Claude). Thai approved by Daniel,
