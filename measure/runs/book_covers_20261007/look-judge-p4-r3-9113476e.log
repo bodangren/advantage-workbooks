@@ -1,0 +1,43 @@
+Look judge, track book_covers_20261007, Phase 4 re-check round 3 (r3): the 5 Adventure covers rebuilt from the Forge r2 pictures, and series consistency of the 11
+Route: claude-agent/sonnet#xhigh, run_id 6160 (same session as rounds 1 and 2). Report-only. No commit. plan.md not edited. No Thai printed.
+Audited head: 9113476e82d5bc3835a0e7b954f4d42beda54c1f (git log 9113476e..HEAD is empty at the start and at the end of the run). Commit bcb576cf changed only the 15 Adventure files in assets/.
+Handoff: ~/Desktop/handoff/levels-5-9-covers-2026-11-28/. MANIFEST sha256 3f57fbafeea0be57209a067e5fd197a7920f1c3569ac90304e8c0ec4a2f62b82; sha256sum -c: 34 of 34 files OK. Front and back PNGs equal assets/ and the print PDFs equal ~/Desktop/print-ready/ for all 11 books. The 5 wide pictures equal the Forge r2 results (5 of 5).
+
+Verdict: PASS for the 5 rebuilt books. Series consistency of the 11: PASS with notes. No blocker.
+
+Per book (front / back / print):
+- Adventure 7.1: pass / pass / pass. Both faces clear (the boy's hair tuft has a gap of about 10 px of 2000). Mountain valley, capes, rope on the back cliff. Note M1: the girl carries the staff with the crystal end down.
+- Adventure 7.2: pass / pass / pass. Both faces clear. Rope sky bridge over a canyon. Note N5: no glider in the picture.
+- Adventure 8.1: pass / pass / pass. Both faces clear; the boy's hair top touches the banner border (tucked about 5 px, 0.7 mm; note N2). The staff crystal is large and bright; the sword glows.
+- Adventure 8.3: pass / pass / pass. Both faces clear. Library ruins with floating pages and glowing circles. Note N3: a few rune marks look like single Latin letters.
+- Adventure 9.3: pass / pass / pass. Both faces clear. Dusk river on the front; tent, lantern, and fire on the back; small dragon silhouette in the sky. Notes M1 (staff crystal end down), N4 (one dragon half behind the logo; one dark shape in the bush is hard to read).
+
+The 6 other books (Quest 5, 6.1, 6.2, Adventure 8.2, 9.1, 9.2) are unchanged by sha256 and stay pass.
+
+Criteria:
+1. Faces and heads clear of the banner: pass for the 5. Boy's hair top to banner edge, px of 2000: 7.1 about 10; 7.2 about 120; 8.1 touches (tucked about 5); 8.3 about 55; 9.3 about 70. The girl is clear on all 5. The staff crystal is visible on all 5.
+2. Title: pass. Gap of the title ink to the stars, px of 1474 (CSS px): left 55 (29.6) on all 5; right 30 (16.2) on 7.1, 7.2, 8.1 and 33 (17.8) on 8.3, 9.3. The floor is 15.7 CSS px. Ink width is 881 to 886 px on all 8 Adventure titles.
+3. Heroes and style: pass with notes. Same boy, girl, fox, and painted look as Quest 4 and the 6 final books. Notes M1 and N6 (calm pose and closed-mouth smile on 7.1, 7.2, 9.3).
+4. No divider, scene fits the plan row: pass. The 340 px band across each join looks like one painting. Column difference at the join is 1.55 to 2.14 times the neighbor difference on the 5 (1.46 to 2.55 on all 11, no line).
+5. Back text, Thai, A2 badge, logos, QR, contact lines: pass. Both text blocks inside the panel, Thai marks correct, no tofu, 099-005-8038 and TikTok on every sign.
+6. Print PDFs (one heavy-run, exit 0): all 5 are PDF/X-1a:2001, 2 pages, 594.96 x 808.08 pt, CMYK JPEG 2480 x 3366 at 300 ppi, League Spartan Bold and Noto Sans Thai Regular embedded, no Type 3. Each page shows the same elements as its PNG. Blurred block comparison, mean: fronts 6.52 to 7.10, backs 7.45 to 7.91; the worst blocks are the template blocks of rounds 1 and 2. CMYK shift (poppler, 80 dpi): fronts R +3.0 to +8.0, G -1.5 to -3.0; backs G -4.1 to -6.0, B -4.8 to -6.1. Acceptable.
+
+Series consistency of the 11: contact sheet /home/daniebo/.cache/covers-look-p4/r3-contact-all11.png (3300 x 862, sha256 f4ca8b9ae51d54b60f1527214268eadf84f70f43c49be2d7b534afea811fd6ed, 22 PNGs). The cast, style, layout, badge (A1 on levels 5 and 6, A2 on 7 to 9), QR, and sign agree on all 11. Backgrounds differ by design. Differences to note: N6 pose and expression; M1 the staff.
+If a Forge round is wanted (not needed for release): use the approved first picture of the book as a fourth reference, keep the new hero size and place, and fix: staff crystal at the top (7.1, 9.3); open smile and walking pose (7.1, 7.2, 9.3); boy's hair top below the banner edge (8.1); a glider (7.2); the dragon out of the logo zone and the bush shape removed (9.3).
+
+Nonblocking: M1 [Major] staff crystal end down on 7.1 and 9.3; N2 8.1 hair top touches the banner; N3 8.3 rune marks like letters; N4 9.3 dragon behind the logo and a dark bush shape; N5 7.2 no glider; N6 pose and expression; N7 the banner hides most of the fox on 7.2, 8.3, 9.3; N8 Forge's strict head window is stricter than the cover needs; N9 CMYK shift; N10 template items of earlier rounds unchanged, and the QR target is not decoded (no decoder).
+
+Commands: git rev-parse HEAD; git log 9113476e..HEAD; git show --stat bcb576cf; sha256sum -c MANIFEST.txt; one heavy-run (pdfinfo, pdffonts, pdfimages -list, pdftoppm -r 80, 5 PDFs, exit 0); python3 -I with PIL: look-judge-p4-r3-prep.py, -crops.py, -series.py, -pdfcmp.py, -zoom.py, -write.py (same folder). Evidence in /home/daniebo/.cache/covers-look-p4/ (r3/, flat3/, pdf-r3/).
+
+MEASURE_AGENT_RESULT
+role: ux-browser look judge
+status: pass
+track: book_covers_20261007
+phase: Phase 4 re-check round 3 (5 rebuilt Adventure covers and series consistency of the 11)
+commits: none
+tests_run: no repo tests; sha256sum -c MANIFEST.txt 34 of 34 OK; one heavy-run with pdfinfo, pdffonts, pdfimages -list, pdftoppm -r 80 on 5 PDFs, exit 0; PIL measures of 22 PNGs, 10 PDF pages, and the seam, title gap, and head gap of the 5 rebuilt books
+files_changed: measure/runs/book_covers_20261007/look-judge-p4-r3-9113476e.json, measure/runs/book_covers_20261007/look-judge-p4-r3-9113476e.log, measure/runs/book_covers_20261007/look-judge-p4-r3-prep.py, measure/runs/book_covers_20261007/look-judge-p4-r3-crops.py, measure/runs/book_covers_20261007/look-judge-p4-r3-series.py, measure/runs/book_covers_20261007/look-judge-p4-r3-pdfcmp.py, measure/runs/book_covers_20261007/look-judge-p4-r3-zoom.py, measure/runs/book_covers_20261007/look-judge-p4-r3-write.py (scratch and contact sheet in /home/daniebo/.cache/covers-look-p4/)
+plan_updates: none
+known_failures: none; B1 to B5 of round 1 are closed (the 5 faces are clear); one Major note M1 (staff crystal end down on Adventure 7.1 and 9.3) and nine Nit notes stay open
+handoff: All 5 rebuilt covers pass and the 11 form one series (pass with notes). All 11 can go to Daniel's approval; the print order stays his money gate. M1 and N6 are optional Forge fixes with the first picture as a fourth reference. I cannot commit; the orchestrator commits the artifacts and updates the README of the handoff folder.
+END_MEASURE_AGENT_RESULT
