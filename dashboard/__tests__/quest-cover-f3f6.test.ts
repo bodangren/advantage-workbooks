@@ -99,7 +99,7 @@ import {
 } from '../lib/storytime/print/cover-quest';
 import { loadStorytimeCoverBooks, storytimeCoverPanelValues } from '../lib/storytime/print/covers';
 import { readStorytimeLineArtFixTable } from '../lib/storytime/print/line-art-fix';
-import { STORYTIME_ROOT, readLevelWeeks, readPhonicsGraph } from '../lib/storytime/files';
+import { STORYTIME_ROOT, readPhonicsGraph, readUnitWeeks } from '../lib/storytime/files';
 import { compileStorytimeReaders, type StorytimeReaderOutput } from '../lib/storytime/print/readers';
 import { compileStorytimeStudentBook } from '../lib/storytime/print/student-book';
 import { STORYTIME_PRINT_PROFILE } from '../lib/storytime/print/profile';
@@ -452,7 +452,7 @@ function panelValues(): QuestPanelValue[] {
     expect(book, 'books.json holds the Level 2 Unit 1 row.').toBeTruthy();
     const graph = readPhonicsGraph();
     if (!graph) return [{ field: 'story', value: book!.panel?.story?.text ?? '', items: [] }];
-    const weeks = readLevelWeeks(STORYTIME_ROOT, 2).flatMap((entry) => (entry.week ? [entry.week] : []));
+    const weeks = readUnitWeeks(STORYTIME_ROOT, 2, 1);
     return storytimeCoverPanelValues(book!, { weeks, graph });
 }
 
@@ -510,23 +510,22 @@ function buildCovers(): CoverSpec[] {
 }
 
 /**
- * Reads the Level 2 weeks that hold readers.
+ * Reads the Level 2 Unit 1 weeks that hold readers. The readers of the covers are the unit 1 books;
+ * the level folder holds the weeks of unit 2 too (weeks 9 to 16), so the read names the unit.
  * @returns The weeks.
  */
 function readerWeeks(): StorytimeWeek[] {
-    const weeks = readLevelWeeks(STORYTIME_ROOT, 2)
-        .flatMap((entry) => (entry.week ? [entry.week] : []))
-        .filter((week) => week.books.length > 0);
-    expect(weeks.map((week) => week.meta.week), 'the Level 2 weeks with readers are the weeks 1 to 7.').toEqual([1, 2, 3, 4, 5, 6, 7]);
+    const weeks = readUnitWeeks(STORYTIME_ROOT, 2, 1).filter((week) => week.books.length > 0);
+    expect(weeks.map((week) => week.meta.week), 'the Level 2 Unit 1 weeks with readers are the weeks 1 to 7.').toEqual([1, 2, 3, 4, 5, 6, 7]);
     return weeks;
 }
 
 /**
- * Reads every Level 2 week.
+ * Reads every Level 2 Unit 1 week, the weeks of the student book that the cover belongs to.
  * @returns The weeks.
  */
 function allWeeks(): StorytimeWeek[] {
-    return readLevelWeeks(STORYTIME_ROOT, 2).flatMap((entry) => (entry.week ? [entry.week] : []));
+    return readUnitWeeks(STORYTIME_ROOT, 2, 1);
 }
 
 /**

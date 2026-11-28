@@ -93,7 +93,7 @@ import {
     storytimeCoverQrGrid,
     storytimeCoverQrSvg,
 } from '../lib/storytime/print/covers';
-import { STORYTIME_ROOT, readLevelWeeks, readPhonicsGraph } from '../lib/storytime/files';
+import { STORYTIME_ROOT, readPhonicsGraph, readUnitWeeks } from '../lib/storytime/files';
 import { STORYTIME_PRINT_PROFILE } from '../lib/storytime/print/profile';
 import { compileStorytimeReaders } from '../lib/storytime/print/readers';
 
@@ -401,11 +401,12 @@ function slugOf(fileName: string): string {
 }
 
 /**
- * Reads the eight shipped Level 2 weeks through the shared reader.
+ * Reads the eight shipped Level 2 Unit 1 weeks through the shared reader. The level folder holds
+ * the weeks of unit 2 too (weeks 9 to 16, moved in on 2026-11-25), so the read names the unit.
  * @returns The weeks.
  */
 function level2Weeks() {
-    return readLevelWeeks(STORYTIME_ROOT, 2).flatMap((entry) => (entry.week ? [entry.week] : []));
+    return readUnitWeeks(STORYTIME_ROOT, 2, 1);
 }
 
 /** The panel values of the approved Level 2 weeks (T03, T10). */
@@ -414,7 +415,7 @@ function panelValues(): Array<{ field: string; value: string; items: string[] }>
     const book = data.books.find((row) => row.level === 2 && row.unit === 1);
     expect(book, 'books.json holds the Level 2 Unit 1 row.').toBeTruthy();
     const weeks = level2Weeks();
-    expect(weeks.length, 'The eight approved Level 2 weeks.').toBe(8);
+    expect(weeks.length, 'The eight approved Level 2 Unit 1 weeks.').toBe(8);
     const graph = readPhonicsGraph();
     expect(graph, 'The phonics graph reads.').toBeTruthy();
     return storytimeCoverPanelValues(book!, { weeks, graph: graph! });
