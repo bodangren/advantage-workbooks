@@ -1,0 +1,37 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass (Red proven: 4 failed for the named reasons; no red_kind line, so the failing-first rule holds)
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (2026-12-01 to 2026-12-08), Task 5.5a
+route: claude-agent/sonnet#high
+deviation: the route is claude-agent/sonnet#high and not the ra-quota route trial, because the unit 2 week files hold Thai and the PM Thai rule takes precedence. No Thai is printed in any file of this task; the tests hold no Thai string; the vitest capture had every character from U+0E00 to U+0E7F removed.
+baseline_sha: 2217e11ec0ace52b45103df6ed5319b493fae783
+role_base_sha: 5ae57ba9a218d6dc84d643563b199625c9bef61e
+commits: 137b4612c5eb228f0a4abd92f244b9a4756cd8bb (tests); the commit that holds the plan and this log (see the reply)
+finding: M-4 ten of print-audit-proof-v1.md (lines 50 and 53): the ten check rows of p24 and p42 show 10 open circles and no numeral; the fix is the numeral-10 picture.
+print size check: content/storytime/l2/media/w02/family/ten.jpg is 800 x 800 px RGB. The widest picture box of a check, sound, sort, benchmark, or extra-picture row is 40 mm (student-book.ts line 176), so 800 / (40 / 25.4) = 508 ppi, above the 300 ppi floor. The D1 rule (line-art-fix.ts) swaps the file after the SHA-256 pins and has no pixel rule. Result: the picture meets the print size; no derivative and no Forge request are needed. This is the same file that unit 1 prints for l2-w06-check-row-ten.
+tests_run:
+  RED_TEST_COMMAND: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/storytime-print-r6v2-fixes.test.ts __tests__/storytime-unit2-ten-numeral.test.ts --maxWorkers=1 (ONE heavy-run, TMPDIR /home/daniebo/.cache/tmp; output /home/daniebo/.cache/u2-ten-red/red-before.txt)
+  result at HEAD: exit 1; 4 failed, 20 passed (2 files)
+  failures, each for the expected reason:
+    - storytime-print-r6v2-fixes X1a: the fix table holds 5 keys, the test expects the 7 keys (5 of unit 1 and l2-w10-check-row-ten, l2-w11-check-row-ten)
+    - storytime-unit2-ten-numeral U2TEN-1: the line result of l2-w10-check-row-ten is its Forge line art, not ten.jpg
+    - storytime-unit2-ten-numeral U2TEN-2: the compiled unit 2 student book (final mode) loads the Forge line art in the boxes of both rows (4 problem lines)
+    - storytime-unit2-ten-numeral U2TEN-3: 5 rows swap their line art, the test expects 7
+  guard that passes at HEAD by design: U2TEN-4 (the 5 unit 1 rows keep their replacement files and Forge file names); X1b to X1d and X2 to X7 pass as before.
+  positive control: with the 2 entries added to content/storytime/l2/print/pictures-line-fix.json for one run (backup in /home/daniebo/.cache/u2-ten-red/pictures-line-fix.json.orig, file restored byte-equal, git diff clean), the same command exits 0 with 24 of 24 (red-control.txt). This also proves the 300 ppi check and the exact 7-row swap set can pass.
+  ESLint (2 files): exit 0 (eslint.txt)
+  tsc --noEmit: exit 0 (tsc.txt)
+files_changed:
+  dashboard/__tests__/storytime-print-r6v2-fixes.test.ts (X1a: exactly 7 entries and the 2 unit 2 entries, each D1 with source file, source SHA-256 cc5e7916d1c703989289c474c0ccb2af3a9a2b7b2d329a795e87c54e3ca633ce, replacement l2/media/w02/family/ten.jpg, replacement SHA-256 45548b69...5431; no loosening)
+  dashboard/__tests__/storytime-unit2-ten-numeral.test.ts (new; U2TEN-1 to U2TEN-4)
+  measure/tracks/storytime_l2_unit2_20261106/plan.md (Task 5.5a [x], Task 5.5b [ ] added after Task 5.5; no other line changed)
+  measure/runs/storytime_l2_unit2_20261106/mid-red-t55a-ten.log (this file)
+  no production file changed; no picture file, manifest, or table changed.
+plan_updates: Task 5.5a added as [~] and set to [x] with commit 137b4612 and Evidence: automated; Task 5.5b added as [ ] with the Green input. The Waits (board) section was not touched. Task 5.5 stays [~].
+known_failures: the 4 Red failures above (expected). Full PROJECT_TESTS was not run (Red scope); the Green runs it, because quest-cover-f3f6 reads the same table (its D6 pin looks up fix entries by sourceFile; the two new source files are not reader cover files, so no change is expected there).
+handoff: Green 5.5b adds the 2 entries to content/storytime/l2/print/pictures-line-fix.json (data only, as in the positive control: reason D1, no fill, sourceSha256 cc5e7916d1c703989289c474c0ccb2af3a9a2b7b2d329a795e87c54e3ca633ce, replacement l2/media/w02/family/ten.jpg, replacementSha256 45548b692934a9ff1d9a39da120c214d77c8eeffc08bd582ff90a1bdc7285431), runs GREEN_TEST_COMMAND on the 2 files (expect exit 0, 24 of 24), PROJECT_TESTS (2 known TMPDIR failures F9 of storytime-unit2-phase4 and -r7 need TMPDIR on the cache disk), PROJECT_LINT, PROJECT_CHECKS, then rebuilds the student book (p24, p42, and every other box of the two rows), the fold test, and checks the card kit pages with a pixel and text-layer compare against proof v4. The pictures-line-fix.json file is tracked in git; the picture folder is git-ignored.
+dirty files of other owners: not staged (dashboard/raw.json, dashboard/AGENTS.md, video/**, other tracks' measure/runs files, --help, -.png).
+facts changed: none.
+final_head: the commit that holds this log
+END_MEASURE_AGENT_RESULT
