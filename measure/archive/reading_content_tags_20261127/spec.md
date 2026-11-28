@@ -26,6 +26,7 @@ Track: `reading_content_tags_20261127`. Type: feature (classic FR list). Source:
 - FR-2.5 The check message names the package, the question type, the missing count, and the objective, in plain words.
 
 ### FR-3 Tag-only pass for printed Reading Advantage Origins 2 (Phase 3)
+The pass target was narrowed to the printed Primary Advantage Origins 2 files (plan Phase 3 note, Task 3.5, and FR-3.4).
 - FR-3.1 A read-only look finds where the article source of the printed Reading Advantage Origins 2 lives, and records the result in `plan.md` notes or in a file in the track folder.
 - FR-3.2 A pass plan lists the tasks for a tag-only pass: tags are added and the printed text, vocabulary, and questions stay locked, as for the printed Primary books (`import-printed.ts`).
 - FR-3.3 A task that needs a spend, a deletion, Thai text, or a public date is marked as a Daniel gate. Only these four gates exist.

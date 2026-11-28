@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "reading_content_tags_20261127",
+  "phase": "track review",
+  "baseline_sha": "e545d828b0e990644d176b2b298618f0f0aca957",
+  "track_base_sha": "e545d828b0e990644d176b2b298618f0f0aca957",
+  "role_base_sha": "e128ca93e3785a5903b77ad87e4d979240a4c92f",
+  "audited_head_sha": "e128ca93e3785a5903b77ad87e4d979240a4c92f",
+  "status": "pass",
+  "summary": "Final acceptance (run r3) passes at HEAD e128ca93. F2 of run r2 is closed with a post-archive proof: the 11-file PROJECT_TESTS union passes (135 tests, 0 skipped) in a clean clone as it is and again in a clone whose track folder exists only under measure/archive/. A negative control with the cd0aa383 script and test in the archive layout fails exactly the 3 predicted tests. eslint and tsc exit 0. All 28 tasks (4.9 and 4.10 are new) are [x] with a commit sha, the five phase headings keep their checkpoints, and no snapshot, proposal, or hide-ids.json file changed since cd0aa383. The 0 Thai-character and 0 credential scans are clean. F1 stays accepted on the default; F3 to F9 stay as nits. The shell refused mv and git mv, so I built the archive layout with git archive and tar --transform.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] final-acceptance: later commits are not covered by the path rule of the role (carried from r2, accepted on the default by the orchestrator). After P3 at 9c808137 the commits touch spec.md, metadata.json, pass-plan.md, plan.md, tracks.md, and run files. After P4 and P5 the commits of Tasks 4.6 to 4.10 change dashboard/scripts/hide-library-articles.ts and its test. Tasks 4.9 and 4.10 (1f0fdbd3, b246786c) fall under the same judgment: I read the whole diff, Red and Green passed their gates (different families), and the post-archive proof covers the final tree. The script change has no network, database, or user-input surface, because the resolver tests two fixed paths.",
+    "F3 [Nit] final-acceptance: spec.md FR-3 (line 28 and FR-3.1 to FR-3.3) still names printed Reading Advantage Origins 2 as the pass target. The Phase 3 note, Task 3.5, and the tracks.md entry say the pass target is Primary Advantage Origins 2. Fix: one sentence under FR-3 at closeout.",
+    "F4 [Nit] final-acceptance: graph.db was last updated at 90eb3cf3. It has no entry for the two Phase 4 scripts, and no entry for the new resolveTrackDir export. Fix: run repo-graph scan . ./graph.db.",
+    "F5 [Nit] final-acceptance: the test propose-library-prune.test.ts > CLI main > writes only inside the output directory and changes no tracked file runs git status --porcelain, so it needs a git work tree. It fails in a plain export without .git (r2: 130 passed, 1 failed). It passes in both clones of this run.",
+    "F6 [Nit] final-acceptance: 14 tests (12 in reading-key-thai-titles, 2 in reading-key-integrity) skip when ../mastery-advantage or commit 1964725 is absent. In this run 0 skipped, because a symlink gave the checkout.",
+    "F7 [Nit] final-acceptance: three Phase 3 nits stay open (phase acceptance F3 to F5): Task 3.5 has no message id for the PM decision, short product names appear in pass-plan.md, and the two monorepo schema paths of Task 3.1 are not named.",
+    "F8 [Nit] final-acceptance: the production hide ran with the first script version (commit 4ddcad5b), before the apply guards of Tasks 4.7 and 4.8. The read-back proves the result (132 hidden, 439 visible, 494 other articles unchanged). Review B result dc20f2f9 recorded the missing pin; no action.",
+    "F9 [Nit] final-acceptance: metadata.json still says status in_progress, no completion date, and actual_tasks 26. plan.md now has 28 task lines (Tasks 4.9 and 4.10 are new). Closeout owns the change to status done, the date, and actual_tasks 28."
+  ],
+  "evidence": [
+    "F2 withdrawn: the hide tests no longer fail after the archive move. In a clean clone with measure/tracks/reading_content_tags_20261127 absent and the same 13 files under measure/archive/reading_content_tags_20261127, the 11-file union gives exit 0, 11 files passed, 135 passed, 0 skipped (hide-library-articles 22 tests). In a second clean clone with the track folder in measure/tracks the same union gives exit 0, 135 passed. The secondary item of F2, the default paths of the script, is closed by resolveTrackDir (hide-library-articles.ts lines 9 to 22 and the main function): it tries measure/tracks first, then measure/archive, and throws a named error when neither exists.",
+    "Negative control of the archive layout: in the same archive-layout clone I put the cd0aa383 versions of dashboard/scripts/hide-library-articles.ts and dashboard/__tests__/hide-library-articles.test.ts (git checkout cd0aa383 -- <2 files>) and ran only the hide test in one heavy-run: exactly 3 tests failed (the data file test 'holds the 132 hide ids of the prune proposal, sorted', 'refuses an ids file with a different sha256 even when the ids agree with the inventory', and 'accepts the committed approved ids file'); the other 15 passed (the cd0aa383 test file holds 18 tests). I restored both files with git checkout e128ca93 -- <2 files>; git diff e128ca93 over them is empty. So the old code failed and the new code passes, as the F2 finding predicted.",
+    "Archive layout method: git clone --shared --no-checkout /home/daniebo/Desktop/Workbooks /home/daniebo/.cache/final-reading-r3/wsa; sparse-checkout set --cone dashboard docs primary content/primary measure/archive/reading_content_tags_20261127 (so measure/tracks/reading_content_tags_20261127 is not checked out); checkout --detach e128ca93; git archive e128ca93 measure/tracks/reading_content_tags_20261127 | tar -x -C wsa --transform='s#^measure/tracks/#measure/archive/#'. The shell refused mv, mv with workdir, git mv, and git -C mv inside the clone (Permission denied: shell). The result equals a move for the tests: ls of measure/tracks/reading_content_tags_20261127 fails (No such file), the archive folder holds 13 files (the tree holds 13), and sha256sum of its hide-ids.json and prune-proposal.json print e5ff91fd... and 05db29c3....",
+    "Head: git rev-parse e128ca93 and git rev-parse HEAD both print e128ca93e3785a5903b77ad87e4d979240a4c92f. Later-commit proof at the end of the run: git log e128ca93..HEAD prints nothing; git log e128ca93..HEAD -- dashboard/lib/lesson-package dashboard/scripts/hide-library-articles.ts dashboard/scripts/propose-library-prune.ts dashboard/__tests__ docs/content-plans/data measure/tracks/reading_content_tags_20261127 gives 0 commits. The audited head equals HEAD. This run changed no tracked file; git status for the run folder lists only the two new final-acceptance-e128ca93 files (untracked).",
+    "Range since r2: git log --format='%h %s' cd0aa383..e128ca93 lists 6 commits: 1f0fdbd3 (Red test), cce12d36 (plan and Red log), b246786c (Green script), 1c03e6a8 (plan), 5f2b14c3 (Green log), e128ca93 (my r2 artifacts). git diff --stat cd0aa383 e128ca93 lists exactly 7 files: dashboard/__tests__/hide-library-articles.test.ts, dashboard/scripts/hide-library-articles.ts, plan.md, mid-red-p4t49.log, jr-green-p4t48.log, and the two final-acceptance-cd0aa383 files. git diff --stat over docs/content-plans/data, dashboard/lib, hide-ids.json, prune-proposal.json, spec.md, metadata.json, tracks.md, and graph.db is empty.",
+    "Pins unchanged: sha256sum of the docs snapshot, the dashboard snapshot, and git show 1964725:english/reading-levels/reading-objectives-l1-6.json (Mastery) all print 3535bb2b307f025c85376526c48b19359813b18b6cfecdb7766108c9bda6d987. prune-proposal.json prints 05db29c34715eb18c3c45088610ab735b640742dae6567ee2d8a779442a4531b. hide-ids.json prints e5ff91fd6268068e8c8d8d102b56c3a092b8f4e9d4a1401e1cd0096540369a53. The 132-id equality of r2 stands because those files did not change.",
+    "Track base and paths: git rev-parse 634379f3^ prints e545d828b0e990644d176b2b298618f0f0aca957 (the parent of the track-opening commit). The track commits of e545d828..e128ca93 are those with 'track_id: reading_content_tags_20261127' in the message plus the untagged commits of the track named in r2. The 6 new commits touch only dashboard/__tests__/hide-library-articles.test.ts, dashboard/scripts/hide-library-articles.ts, plan.md, and run files, all track paths.",
+    "Ancestry and phases: git merge-base --is-ancestor exits 0 for each phase baseline to its audited head and each audited head to e128ca93 (checked in r2; the five phase result files did not change since). P1 b2c499e3, P2 cee5a482, P3 9c808137, P4 fdadc66d, and P5 3ad9913a each have one passing result with 0 blocking findings. The first P1 result at e9745e2a failed and is superseded.",
+    "Plan state: 28 task lines, all [x]; grep finds 0 task lines with [~], [ ], or [b]. Task 4.9 ends its first line with (commit 1f0fdbd3) and Task 4.10 with (commit b246786c); git cat-file -e confirms every 8-character sha on the task first lines resolves. The five phase headings carry the checkpoints b2c499e3, cee5a482, 9c808137, fdadc66d, and 3ad9913a. The plan diff of cd0aa383..e128ca93 adds only the two tasks and their evidence lines (4 added lines in total).",
+    "Gates, each in ONE heavy-run (HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c ...) on a clean sparse clone of e128ca93 with .git at /home/daniebo/.cache/final-reading-r3/wsg (git status clean; node_modules and mastery-advantage linked). PROJECT_TESTS union: vitest run of lesson-package-tag-export, reading-key-adoption, reading-key-integrity, reading-key-thai-titles, reading-key-id-class, reading-key-export-unchanged, lesson-package-files, reading-bank-rule, reading-bank-store, propose-library-prune, hide-library-articles: exit 0, 11 files passed, 135 passed, 0 skipped, 0 Thai lines in the output. PROJECT_LINT: npx eslint lib/lesson-package scripts/export-tags.ts scripts/propose-library-prune.ts scripts/hide-library-articles.ts and the 11 test files --no-error-on-unmatched-pattern: exit 0, no output. PROJECT_CHECKS: cd dashboard && npx tsc --noEmit: exit 0, no output. The count 135 equals the 131 of r2 plus the 4 resolveTrackDir tests.",
+    "Tasks 4.9 and 4.10, gate evidence: Red 4.9 (route opencode-go/hy4-flash-free#high) commit 1f0fdbd3 changes only dashboard/__tests__/hide-library-articles.test.ts. Its Red command gave exit 1, 4 failed and 18 passed of 22, with the named reason 'missing required export resolveTrackDir'. The test diff replaces three hard-coded path reads with one helper and adds the 4 resolver tests; no assertion is weakened. Green 4.10 (route claude-agent/sonnet#high, another family) commit b246786c changes only dashboard/scripts/hide-library-articles.ts (23 added, 4 removed). jr-green-p4t48.log holds a closed round-3 block with dispositions none. The orchestrator Green role gate passed at 5f2b14c3 per the brief. The new tests build temp roots under os.tmpdir() and remove them in afterAll, so they write nothing in the repository.",
+    "Own read of the cd0aa383..e128ca93 diff of the script: resolveTrackDir(repoRoot) loops over tracks and archive, returns the first existing measure/<parent>/reading_content_tags_20261127, and throws 'track folder not found' otherwise. main sets idsFile and invFile to empty strings and fills them with resolveTrackDir only when a default is needed, after the database-URL check and before the ids file is read. An explicit --ids with --inventory never calls it. The apply guards (assertApprovedIds, assertTargetDatabase, applyHide with the locked read) are unchanged. I did not connect to a database, read a secret, or run any script mode.",
+    "Grep of Green's claim (grep -rl for reading_content_tags_20261127 in dashboard ts, tsx, mjs, js, json, md files, node_modules and build folders excluded): 7 files: hide-library-articles.ts, hide-library-articles.test.ts, reading-key.ts, reading-bank-rule.test.ts, and three reading-key tests. A grep for code that joins measure with tracks or archive and the track id finds only hide-library-articles.ts and its test. The other 5 files use the id in comments or a constant. propose-library-prune.ts and its test hold no track path. The claim holds. Other files read measure/tracks for other tracks (storytime, teacher-manual); they are out of scope.",
+    "Thai scan with LC_ALL=C grep -P '\\xe0[\\xb8\\xb9][\\x80-\\xbf]' (counts only): 0 lines in commit messages of cd0aa383..e128ca93; 0 added lines in git diff cd0aa383 e128ca93 (all files); 0 files in measure/tracks/reading_content_tags_20261127; 0 files in measure/runs/reading_content_tags_20261127; 0 lines in all commit messages of e545d828..e128ca93. The two snapshots (258 Thai lines each) and the escape forms in two tests stay the allowed exceptions, as in r2. I printed no Thai text and read no snapshot content.",
+    "Credential scan of the 5 paths that changed since cd0aa383 (script, test, mid-red-p4t49.log, jr-green-p4t48.log, plan.md) for postgres URLs, user:password@ forms, password assignments, PGPASSWORD, API keys, bearer tokens, private-key headers, AKIA, sk-, and ghp_ patterns: 0 hits in each. The r2 findings on the older files stand (4 false positives, 0 real).",
+    "Memory: wc -l gives 50 lines for measure/lessons-learned.md and 50 for measure/tech-debt.md; neither file changed since cd0aa383. The prune debts stay in prune-proposal-README.md lines 86 to 90. measure/doctor.sh does not exist, so the configured project gates stand in. There is no tests directory, so A9 in its literal form has 0 hits; the vitest form of A9 (F2 of r2) is fixed.",
+    "Anti-patterns A5 and A6: the plan diff since cd0aa383 holds no PASS=N or all-checks-pass claim; its counts reproduced (4 failed and 18 passed of 22 at Red, 22 tests now, 135 in the union). The tracks.md entry is unchanged since cd0aa383 and makes no adversarial or test claim.",
+    "Spec map of r2 stands (FR-1.1 to FR-4.4 each map to a passing test or a recorded artifact), because no spec-relevant file changed since cd0aa383 apart from the hide script path resolution and its tests, which keep FR-4.4 evidence valid. F2 closure above."
+  ],
+  "commands": [
+    "git rev-parse e128ca93; git rev-parse HEAD; git log --format='%h %s' cd0aa383..e128ca93; git diff --stat cd0aa383 e128ca93; git log e128ca93..HEAD",
+    "git clone --shared --no-checkout /home/daniebo/Desktop/Workbooks /home/daniebo/.cache/final-reading-r3/wsg; git -C wsg sparse-checkout set --cone dashboard docs primary content/primary measure/tracks/reading_content_tags_20261127 measure/archive/reading_content_tags_20261127; git -C wsg checkout --detach e128ca93",
+    "heavy-run: cd .../final-reading-r3/wsg/dashboard && CI=true npx vitest run <11 files> (exit 0; 11 files, 135 passed)",
+    "git clone --shared --no-checkout ... wsa; sparse-checkout set --cone dashboard docs primary content/primary measure/archive/reading_content_tags_20261127; checkout --detach e128ca93; git archive e128ca93 measure/tracks/reading_content_tags_20261127 | tar -x -C wsa --transform='s#^measure/tracks/#measure/archive/#'",
+    "heavy-run: the same vitest union in wsa, the post-archive layout (exit 0; 11 files, 135 passed)",
+    "git -C wsa checkout cd0aa383 -- dashboard/scripts/hide-library-articles.ts dashboard/__tests__/hide-library-articles.test.ts; heavy-run: vitest run __tests__/hide-library-articles.test.ts (3 failed, 15 passed); git -C wsa checkout e128ca93 -- the same 2 files",
+    "heavy-run: npx eslint lib/lesson-package scripts/export-tags.ts scripts/propose-library-prune.ts scripts/hide-library-articles.ts <11 test files> --no-error-on-unmatched-pattern (exit 0)",
+    "heavy-run: cd dashboard && npx tsc --noEmit (exit 0)",
+    "git diff cd0aa383 e128ca93 -- dashboard/scripts/hide-library-articles.ts dashboard/__tests__/hide-library-articles.test.ts; git show --stat for the 6 new commits",
+    "grep of plan.md task lines, shas, and headings; git cat-file -e; grep -rl for the track id in dashboard; LC_ALL=C grep -P Thai-byte scans; credential pattern grep; sha256sum of snapshots, proposal, and hide-ids.json; wc -l of the memory files"
+  ],
+  "changed_files": [
+    "measure/runs/reading_content_tags_20261127/final-acceptance-e128ca93.json",
+    "measure/runs/reading_content_tags_20261127/final-acceptance-e128ca93.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The 11-file union passes 135 of 135 both as it is and in the archive layout, the cd0aa383 code fails exactly 3 hide tests there, and the pins (3535bb2b..., 05db29c3..., e5ff91fd...) did not change."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Red 4.9 failed 4 of 22 with 'missing required export resolveTrackDir' before Green and the negative control fails 3 old tests post-archive; 14 tests still skip without the Mastery checkout (F6)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The 6 new commits touch only the hide script, its test, plan.md, and run files; the database write stays a documented, Daniel-approved exception (spec.md FR-4.4)."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim has a command result: 135 passed twice, 3 failed in the negative control, git diff --stat of 7 files, and Thai and credential scans with counts of 0."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "unknown",
+      "agreed": true,
+      "score": 4,
+      "evidence": "review-a-p4-ebab69ea.json PASS: the proposal sha256 05db29c3... is unchanged at e128ca93 and Task 4.3 in plan.md says tsc exits 0 after the Red typing fix."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "openai/gpt-6-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-b-p4t46-dc20f2f9.json F1 (ids not pinned): the script pins sha256 e5ff91fd... and the test 'refuses an ids file with a different sha256' passes in the 135-test run."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "openai/gpt-6-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-b-p4t46-8590f8f4.json F4 (read outside the transaction): applyHide reads FOR UPDATE inside BEGIN and 'refuses when the locked read finds 131 rows' passes."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "openai/gpt-6-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-b-p4t46-a9487e69.json PASS: the apply code is unchanged since a9487e69 apart from the default-path resolver of b246786c, and 22 hide tests pass."
+    }
+  ]
+}

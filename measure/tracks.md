@@ -5,9 +5,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 - [ ] **Track: Storytime Advantage Level 2 Unit 2 (weeks 9 to 16): the week texts, the picture list for Forge, the Thai parts for Daniel's check, the unit scope change of the makers, the print build with the unit 1 makers, and the hand-offs; unit 1 first; print-ready 2026-12-08 (internal). Series plan: `measure/storytime-series-plan.md`.** *(Created: 2026-11-06)*
   *Link: [./tracks/storytime_l2_unit2_20261106/](./tracks/storytime_l2_unit2_20261106/)*
 
-- [ ] **Track: Reading content tags: adult Reading ids AR and AL from the D3 key in the package schema, tag export, and checks; a Reading question-bank rule; the tag-only pass plan for printed Reading Advantage Origins 2; and the legacy library prune proposal for Daniel (pass target narrowed to Primary Advantage Origins 2; see plan Phase 3).** *(Created: 2026-11-27)*
-  *Link: [./tracks/reading_content_tags_20261127/](./tracks/reading_content_tags_20261127/)*
-
 - [x] **Track: Print data of the five printed Primary books (70 files with bucket pictures) and a golden lesson for the monorepo print kit.** *(Completed: 2026-10-12)*
   *Link: [./archive/print_export_20261012/](./archive/print_export_20261012/)*
 
@@ -210,6 +207,11 @@ This file tracks all major tracks for the project. Each track has its own detail
   *Status: shelved, not done (PM 2026-11-27)*
 
 ## Archived Tracks
+
+- [x] **Track: Reading content tags: adult Reading ids AR and AL from the D3 key in the package schema, tag export, and checks; a Reading question-bank rule; the tag-only pass plan for printed Reading Advantage Origins 2 (pass target narrowed to Primary Advantage Origins 2); and the legacy library prune proposal for Daniel.** *(Completed: 2026-11-28)*
+  *Link: [./archive/reading_content_tags_20261127/](./archive/reading_content_tags_20261127/)*
+  *Reading app upgrade content (old queue item 9; plan 2026-11-26-reading-app-upgrade-plan.md section 4.7, decision D3): the Primary package schema, the tag export, and the lesson checks accept the adult Reading ids AR and AL from the published key reading-objectives-l1-6.json; a question-bank lint for Reading article packages; the tag-only pass plan for printed Reading Advantage Origins 2; and the legacy library prune proposal.*
+  *Note: Final acceptance r3 PASS at e128ca93 (2026-11-28). Phase acceptances PASS at P1 b2c499e3, P2 cee5a482, P3 9c808137, P4 fdadc66d, and P5 3ad9913a. The 132 approved legacy articles are hidden (is_draft flag only); no article is deleted.*
 
 - [x] **Track: The Storytime song video compositor (Remotion): classroom, phone, poster, and karaoke cuts of each week from the package and the Forge renders; placeholder proof first, Forge art by 2026-11-25.** *(Completed: 2026-11-25)*
   *Link: [./archive/storytime_song_video_20261022/](./archive/storytime_song_video_20261022/)*

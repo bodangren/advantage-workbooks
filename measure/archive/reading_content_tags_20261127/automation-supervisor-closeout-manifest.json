@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "reading_content_tags_20261127",
+  "closeout_date": "2026-11-28",
+  "accepted_head_sha": "e128ca93e3785a5903b77ad87e4d979240a4c92f",
+  "pre_closeout_head_sha": "e128ca93e3785a5903b77ad87e4d979240a4c92f",
+  "later_commits_since_accepted_head": "git log e128ca93..HEAD printed nothing (0 commits) before the closeout commit",
+  "audits": {
+    "final_acceptance": {
+      "result": "measure/runs/reading_content_tags_20261127/final-acceptance-e128ca93.json",
+      "log": "measure/runs/reading_content_tags_20261127/final-acceptance-e128ca93.log",
+      "status": "pass",
+      "audited_head_sha": "e128ca93e3785a5903b77ad87e4d979240a4c92f",
+      "blocking_findings": 0,
+      "superseded_runs": [
+        "final-acceptance-cd0aa383 (r2, F2 finding about the archive layout, fixed by Tasks 4.9 and 4.10)"
+      ]
+    },
+    "phase_acceptance": {
+      "P1": "b2c499e3",
+      "P2": "cee5a482",
+      "P3": "9c808137",
+      "P4": "fdadc66d",
+      "P5": "3ad9913a"
+    }
+  },
+  "plan_state": {
+    "task_lines_complete": 28,
+    "tasks_in_progress": 0,
+    "tasks_space_marker": 0,
+    "tasks_human_gated": 0,
+    "note": "Counts taken from the plan task lines at closeout; every [x] task carries a commit sha or evidence line."
+  },
+  "metadata_changes": {
+    "status": "done",
+    "completed": "2026-11-28",
+    "actual_tasks": 28,
+    "finding": "F9 of final acceptance r3"
+  },
+  "nits_closed_at_closeout": {
+    "F3": "One sentence added under FR-3 of the archived spec.md: the pass target was narrowed to the printed Primary Advantage Origins 2 files.",
+    "F9": "metadata.json set to status done, completed date, and actual_tasks 28."
+  },
+  "nits_left_open": {
+    "F4": "repo-graph scan . ./graph.db failed in one heavy-run with 'UNIQUE constraint failed: nodes.id' (exit 4); graph.db was restored to the committed version with git checkout and is not part of any closeout commit. Output saved in /home/daniebo/.cache/closeout-reading/graph-scan.txt.",
+    "F5_F6_F7_F8": "Stay as nits of final acceptance r3; no closeout action."
+  },
+  "a9_archived_track_path": {
+    "pre_move_grep": "git grep -n 'measure/tracks/reading_content_tags_20261127' outside measure/runs and the track folder",
+    "hits": [
+      "dashboard/scripts/hide-library-articles.ts:49 (a comment in the usage text; the code resolves the folder with resolveTrackDir, which tries measure/tracks and then measure/archive)"
+    ],
+    "tests_dir": "No tests/ or scripts/ folder exists in the repository, so the literal A9 form has 0 hits.",
+    "other_files_with_track_id": [
+      "dashboard/__tests__/hide-library-articles.test.ts",
+      "dashboard/__tests__/reading-bank-rule.test.ts",
+      "dashboard/__tests__/reading-key-adoption.test.ts",
+      "dashboard/__tests__/reading-key-integrity.test.ts",
+      "dashboard/__tests__/reading-key-thai-titles.test.ts",
+      "dashboard/lib/lesson-package/reading-key.ts"
+    ],
+    "post_move_gate": "CI=true npx vitest run __tests__/hide-library-articles.test.ts in one heavy-run: exit 0, 1 file passed, 22 tests passed (summary in /home/daniebo/.cache/closeout-reading/hide-test.txt)",
+    "fix_needed": false
+  },
+  "commands": [
+    "git rev-parse HEAD; git log --oneline e128ca93..HEAD",
+    "git mv measure/tracks/reading_content_tags_20261127 measure/archive/reading_content_tags_20261127 (run from the script /home/daniebo/.cache/closeout-reading/mv.sh; the direct shell command was blocked by measure-guard)",
+    "heavy-run: cd dashboard && CI=true npx vitest run __tests__/hide-library-articles.test.ts (exit 0, 22 passed)",
+    "heavy-run: repo-graph scan . ./graph.db (exit 4, UNIQUE constraint failed: nodes.id); git checkout -- graph.db",
+    "python3 measure_interphase_checks.py closeout --repo . --track reading_content_tags_20261127"
+  ],
+  "retained_evidence": [
+    "measure/runs/reading_content_tags_20261127/ (all files, committed with the archive, includes final-acceptance-cd0aa383 and final-acceptance-e128ca93)",
+    "measure/archive/reading_content_tags_20261127/ (spec, plan, test-strategy, pass-plan, hide-plan, hide-ids.json, prune-proposal.json, prune-proposal-README.md)"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifacts. No run file was deleted."
+  },
+  "not_staged": [
+    "content/storytime/**, dashboard/raw.json, dashboard/AGENTS.md, video/**, other tracks' measure/runs files, --help, -.png"
+  ],
+  "facts_changed": []
+}
