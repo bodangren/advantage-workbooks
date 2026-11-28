@@ -151,11 +151,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## Future Roadmap
 
-- [~] **Track: Cloud Migration & Multi-User Collaboration** — *ARCHIVED, DO NOT IMPLEMENT*
-  *Link: [./archive/cloud_migration_multi_user_20260408/](./archive/cloud_migration_multi_user_20260408/)*
-  Specified a Supabase stack that does not exist and was never adopted. The monorepo runs a provider-neutral platform (Postgres + Drizzle via `@reading-advantage/db`, S3-compatible storage via `@reading-advantage/storage`, tRPC via `@reading-advantage/api`, first-party auth via `@reading-advantage/auth`), and direct `@supabase` imports are denylisted by architecture enforcement.
-  **Replaced by:** `measure/tracks/workbook_content_versioning_20260711` in the **reading-advantage-monorepo** repo — "Workbook Publishing Platform and Ecosystem Import", which imports this repo as `apps/workbooks`.
-
 - [ ] **Track: Interactive Digital Export (Blended Learning Expansion)**
   *Link: [./tracks/interactive_digital_export_20260408/](./tracks/interactive_digital_export_20260408/)*
   Export workbook lesson content to a SCORM 1.2 package (`.zip` with `imsmanifest.xml` and per-lesson interactive HTML pages with client-side answer checking) or a single self-contained standalone HTML file. Both formats render all activities interactively and work offline, bridging the physical workbook with self-paced digital learning.
@@ -203,6 +198,12 @@ This file tracks all major tracks for the project. Each track has its own detail
   *S6 waits for the Quest 5 articles and cover*
 
 ## Archived Tracks
+
+- [ ] **Track: Cloud Migration & Multi-User Collaboration** — *ARCHIVED, DO NOT IMPLEMENT*
+  *Link: [./archive/cloud_migration_multi_user_20260408/](./archive/cloud_migration_multi_user_20260408/)*
+  Specified a Supabase stack that does not exist and was never adopted. The monorepo runs a provider-neutral platform (Postgres + Drizzle via `@reading-advantage/db`, S3-compatible storage via `@reading-advantage/storage`, tRPC via `@reading-advantage/api`, first-party auth via `@reading-advantage/auth`), and direct `@supabase` imports are denylisted by architecture enforcement.
+  **Replaced by:** `measure/tracks/workbook_content_versioning_20260711` in the **reading-advantage-monorepo** repo — "Workbook Publishing Platform and Ecosystem Import", which imports this repo as `apps/workbooks`.
+  *Status: archived, not implemented (replaced by the monorepo track workbook_content_versioning_20260711); marker [ ] so no tool reads it as active (2026-11-28)*
 
 - [x] **Track: Origins 3.1 Teacher's Manual for the new Primary app: app text, a new app section, Thai fixes, and an A4 office-print PDF; draft 2026-10-23, final 2026-10-26.** *(Completed: 2026-11-28)*
   *Link: [./archive/teacher_manual_app_20261020/](./archive/teacher_manual_app_20261020/)*
