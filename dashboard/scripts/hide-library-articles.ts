@@ -6,7 +6,20 @@ import { spawnSync } from 'node:child_process';
 import { Client } from 'pg';
 
 const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
-const TRACK = path.join(REPO_ROOT, 'measure/tracks/reading_content_tags_20261127');
+const TRACK_ID = 'reading_content_tags_20261127';
+
+/**
+ * Finds the folder of this track: measure/tracks first, measure/archive after closeout.
+ * @param repoRoot The repository root.
+ * @returns The path of the track folder. Throws when neither folder exists.
+ */
+export function resolveTrackDir(repoRoot: string): string {
+    for (const parent of ['tracks', 'archive']) {
+        const dir = path.join(repoRoot, 'measure', parent, TRACK_ID);
+        if (fs.existsSync(dir)) return dir;
+    }
+    throw new Error(`track folder not found: measure/tracks/${TRACK_ID} or measure/archive/${TRACK_ID}`);
+}
 
 const USAGE = `Hides old Primary library articles on the live Primary database (primary_v2).
 Track reading_content_tags_20261127, Task 4.6. Daniel (2026-11-28, Task cVE0OUh5R2NCZDBYbTRzTA):
@@ -33,7 +46,8 @@ Modes:
 
 Options:
   --ids <file>        Target ids: a JSON array or a CSV with an "id" column
-                      (default measure/tracks/reading_content_tags_20261127/hide-ids.json)
+                      (default hide-ids.json in measure/tracks/reading_content_tags_20261127,
+                      or measure/archive/reading_content_tags_20261127 after closeout)
   --inventory <file>  prune-proposal.json with keep and hide (default: the track file)
   --db-env <NAME>     Env var with the database URL (default PRIMARY_V2_DATABASE_URL); never printed
   --cache <dir>       Backup and fingerprint folder (default ~/.cache/p46)
@@ -269,8 +283,8 @@ interface Inventory {
 
 async function main(argv: string[]): Promise<number> {
     let mode = '';
-    let idsFile = path.join(TRACK, 'hide-ids.json');
-    let invFile = path.join(TRACK, 'prune-proposal.json');
+    let idsFile = '';
+    let invFile = '';
     let dbEnv = 'PRIMARY_V2_DATABASE_URL';
     let cache = path.join(os.homedir(), '.cache/p46');
     let cloudBackup = false;
@@ -303,6 +317,11 @@ async function main(argv: string[]): Promise<number> {
     if (!url) {
         console.error(`Set ${dbEnv} to the database URL`);
         return 2;
+    }
+    if (!idsFile || !invFile) {
+        const trackDir = resolveTrackDir(REPO_ROOT);
+        idsFile ||= path.join(trackDir, 'hide-ids.json');
+        invFile ||= path.join(trackDir, 'prune-proposal.json');
     }
     const idsBuf = fs.readFileSync(idsFile);
     if (mode === 'apply') {
