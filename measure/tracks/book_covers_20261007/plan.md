@@ -1,7 +1,6 @@
 # Plan: Book covers from data
 
-*Status: shelved, not done (PM 2026-11-27); reopen by moving the line from Shelved Tracks up to Active Tracks*
-*Muse go recorded; request ~/Desktop/handoff/levels-5-9-cover-art-request-2026-11-27/ waits for Forge*
+*Status: reopened 2026-11-28 (PM order): parts without a Forge render first*
 
 Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 285 mm) (210 x 285 mm).zip`
 (1 = level 4 front "QUEST 4.1", 2–9 = Origins 1, 2, 3.1, 3.2 front and back, 10–11 = level 4
@@ -72,14 +71,14 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
 
 ## Phase 4 (later; separate approval): levels 5–9
 
-- [~] Task: Hero references and a test of one wide picture (Quest 5, 2026-10-07). mmx image-01
+- [x] Task: Hero references and a test of one wide picture (Quest 5, 2026-10-07). mmx image-01
       (`--subject-ref` with the heroes cut from the Quest 4 front, 2048 × 1392): generic cartoon
       style, other faces, heroes over the center line; failed. Muse (`meta/muse-image`, OpenRouter,
       `aspect_ratio 3:2` = 1920 × 1280, references: heroes from Quest 4, fox from Origins 3.2, the
       Origins 3.2 front art for the style): same style, same heroes and fox; chosen. Prompt rules: never
       say "left half = back cover" (Muse then draws a divider); say "one continuous painting, no
       divider"; give the hero size by place (heads at the middle of the height, feet one sixth above
-      the bottom). Cut: 1886 × 1280 → two pages of 943 × 1280 (about 114 ppi)
+      the bottom). Cut: 1886 × 1280 → two pages of 943 × 1280 (about 114 ppi) (evidence: the text above; Muse chosen 2026-10-07)
 - [b] Task: One wide picture (R8) (deferred:forge: waits for the Muse renders) for each of Quest 5, Quest 6.1, 6.2, and Adventure 7.1–9.3, from
       `docs/content-plans/primary-cover-art-plan.md`; Daniel approves each picture. Money gate
       open: Daniel said "Go" (Google Tasks item TEpCMklwY2YxSXZvV3gtSA, 2026-11-27, relayed by
@@ -90,6 +89,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       b456a12c8b1a48f5625607e9810556a508040400e87d5a4a36ee6ef0e92d99e2). Workbooks spends 0 USD;
       Forge logs every paid call and stops at the limit. Evidence class: owner-approved (money
       gate), peer-report (Forge results)
+- [~] Task: Readiness without art (no spend): a dry build of the 11 level 5–9 covers (Quest 5, 6.1, 6.2, Adventure 7.1, 7.2, 8.1, 8.2, 8.3, 9.1, 9.2, 9.3) with a neutral placeholder picture: front and back PNGs, the copy check, and the print PDF to a test folder; list every data or code gap that blocks a one-command build when the Muse art lands.
 - [x] Task: Adventure series text; the CEFR badge for levels 7–9 (Daniel's decision). The A2
       badge for levels 7–9 is done (8ae5985, 2026-10-07). The Adventure series text is in
       `content/covers/series.json`, key Adventure (2026-11-25, Claude). Thai approved by Daniel,

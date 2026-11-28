@@ -5,6 +5,10 @@ This file tracks all major tracks for the project. Each track has its own detail
 - [ ] **Track: Storytime Advantage Level 2 Unit 2 (weeks 9 to 16): the week texts, the picture list for Forge, the Thai parts for Daniel's check, the unit scope change of the makers, the print build with the unit 1 makers, and the hand-offs; unit 1 first; print-ready 2026-12-08 (internal). Series plan: `measure/storytime-series-plan.md`.** *(Created: 2026-11-06)*
   *Link: [./tracks/storytime_l2_unit2_20261106/](./tracks/storytime_l2_unit2_20261106/)*
 
+- [~] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Created: 2026-10-07)*
+  *Link: [./tracks/book_covers_20261007/](./tracks/book_covers_20261007/)*
+  *Reopened 2026-11-28 (PM): parts without a Forge render first; the level 5–9 art request waits for Forge*
+
 - [x] **Track: Print data of the five printed Primary books (70 files with bucket pictures) and a golden lesson for the monorepo print kit.** *(Completed: 2026-10-12)*
   *Link: [./archive/print_export_20261012/](./archive/print_export_20261012/)*
 
@@ -191,11 +195,6 @@ This file tracks all major tracks for the project. Each track has its own detail
   *Link: [./tracks/primary_injector_20261001/](./tracks/primary_injector_20261001/)*
   *Status: shelved, not done (PM 2026-11-27)*
   *E12 real write: no write (decision 2026-11-27); C10 verified 248 of 250*
-
-- [ ] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Created: 2026-10-07)*
-  *Link: [./tracks/book_covers_20261007/](./tracks/book_covers_20261007/)*
-  *Status: shelved, not done (PM 2026-11-27)*
-  *Muse go recorded; request ~/Desktop/handoff/levels-5-9-cover-art-request-2026-11-27/ waits for Forge*
 
 - [ ] **Track: v2 workbook look: the Chibi Quest look of the new app and its step names for the Primary levels 5–9 books; Quest 5 printer file on hold, no date (strategy v1.18).** *(Created: 2026-10-20)*
   *Link: [./tracks/primary_v2_look_20261020/](./tracks/primary_v2_look_20261020/)*
