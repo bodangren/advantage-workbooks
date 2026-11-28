@@ -1,0 +1,49 @@
+Route: claude-agent/sonnet#high (Measure Jr Green, Phase 4 rebuild of 5 covers)
+Route deviation: the covers carry approved Thai back text, so the PM Thai rule takes precedence over the ra-quota route trial. No Red: the existing tested pipeline (title-fit rule 9ce1fc79) ran on new pictures; no code changed. No Thai printed.
+phase_base_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: 28185440c1e13577fdd010e1a5d37125409f89cc
+Commits: assets bcb576cf3618dd3c45192abd3de2070fea203830, plan 942a9fe2c844f6fca8299322e69b84c6883c6ac6, log (this file) follows
+Spend: Forge 0.15 USD of the 0.25 USD stop; Workbooks spends 0 USD.
+Input pictures (1920 x 1280 RGB, sha256 equal to the Forge file): ~/Desktop/handoff/levels-5-9-cover-art-rerender-2026-11-28/results/
+Wide picture sha256, old then new (assets/PA-<Book>-wide.png):
+OLD 7.1 1aff28627b9ded8226807ec38fb077ad50d435ad02f70de29f8c21373a3b3b8d
+NEW 7.1 01b043101fc889eca94465a19cc2d834007a642ed0a05ad52f771fcfde12d874
+OLD 7.2 a6b115772860140b64eb2dada2e255e0337855657b43e046b38d5e99a0d12f9a
+NEW 7.2 10249d2893988aab0f90d20cda3503173edaf63f26afcd0d7714f6d0f54e311c
+OLD 8.1 9212141768f52e84ee9b22bcfda67559502d83bef77488e52ff4265a0a7d9371
+NEW 8.1 6c0c4cef16c6b05c67279a071dbde8acd947ffa64e3632415e5864033473739e
+OLD 8.3 03fe4b06e757e7df278b1d1fc5d9c653c7f5f001c827eac458ef73261385447b
+NEW 8.3 d8586c73ccb2b31c9ab0bf7c901bffdf79feaf1137e3f0b6ef5de12d6a818f6b
+OLD 9.3 44f2021062909773bdd3a4b1b8b6735e05a8800dee64bbe23090a4c1bd53ae73
+NEW 9.3 d5148509a4411b3122669682ca2b5ffdbb8cceb0377cd33b761d40f79aa5057d
+Output sha256 before the rebuild (front, back, print PDF):
+OLDOUT 7.1 3a8e17876c5834d94abb8fa7139c8ecbe13a211e4fbb0c823b85f1955d268410 e3bf8d262b87fb1e7a5fba7c9cc88f3f3c0343b78378c952094e565f0d2a2006 6e6da1a77043647e840f09fbedce3a11d14a50175a13d9492b5914653631d5ea 
+OLDOUT 7.2 ca27cc2f9fa51ee545b375b49ffe3f8b3027f19e01a1d8db54a1acebe1df8926 a2a4bf991c3238e36f985b8d406b5ab9788a5ab8e670738968e2699692164433 3e110b29cc6cd4012c129c1a30f77a3e0bbb571b5490204e1be84fa8f2cbe524 
+OLDOUT 8.1 b5e6dbc6699b1f3903bd06150d3fb166478b4ec2baac319f0968933af6358758 81b745efda94d1a898cc0361134046bf9fd536400edf06761d1816ad1d7df3a8 09b6c9bafe97e5f1c1d3f303e6e8a7e0aafdd57a97682ab786dc0ec7ded41415 
+OLDOUT 8.3 bd6bd26527da7866e70e3076c14c7da08901b937d0949f969e945ed94434835d af0cf54910fc2198f78e8b7f199da52937c560bf136ab39f434de4d2c6142111 f4ceb6b423f669ee96a942855b947c7e0be56db669911275dd1946898849e713 
+OLDOUT 9.3 36fed00d020cd35adda771961cf1c019eb4963347d69893ff6815add38e38c02 a5c667553fdaaf44116709c3dd79af21f2f567ef0e797a7ee08ac4e8f652c0ed 3f8e1214b7d0a53aec9b034d583580238972b220f01b45ab4d1c099d48eb198c 
+Output sha256 after the rebuild (front, back, print PDF):
+NEWOUT 7.1 76d01a4a15b51a282e57025263a4a5836a7dcb28fe786ba379aad0350a5027d4 c08e4718ecc94c9d7fe0135cb12c1a16aae57360e47a7f11e68e2b7d79251ea6 89eec157104aef193ed6af89a58ce1b998f66f6831478ed35da3a646c80333de 
+NEWOUT 7.2 2c5bf780804e24bca04068d0e0ba13e7ac7807726852e1a5d85691e64cbc4c27 8ac824a378fe1f6d71b211d75c51aaaceaab1eac543d359d07e01106959f4cb8 e30fca89f4c2df5aa14646c8e9764fadc1b49e17cc41f48d2944836fea887870 
+NEWOUT 8.1 e94a59cfec9de832f6e7e25497bc4c6acf31dca708f6ec5f827bac1c8aa0da51 5cfd6b19889698f2127f758fedb704217c9043aa5c58bb5ca52a2496133b0184 50b18d05457df2841f50c07f32fe030d89a39eeb91f8eea54e7aa4a954ef952f 
+NEWOUT 8.3 b6c33c23702687e8499518019c155961e7320fabe855ec26679693a41474d4e6 906d80ce140140d636f406129d4e09fde0c65a82ac49563511f4d5b390cf04f5 bb81f0a130b913b4fd058b203c77d3741e8bae24bd317072fdfbd981035d3be7 
+NEWOUT 9.3 0a0e6b4e9205aaeb49269ee071b66c50b862eb33137343168540bc6d7022faf7 ba5a84b98521a5aaa589d3f349cab475f9782e20bdd01ccbacaebe809c657a87 f81fd4dee2ab77494ae7a067e735b87e7a5c0fe9663492a20f8de8b56d684298 
+Build: one heavy-run (HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400), make-cover.ts <book> --front --back, then --print, for adventure-7.1, 7.2, 8.1, 8.3, 9.3: every call exit 0 (copy check and back fit pass); make-pdfx.ts "All checks pass" for each. Print PDFs: 2 pages, 594.96 x 808.08 pt, League Spartan Bold and Noto Sans Thai Regular embedded (CID TrueType). Front and back PNG 1474 x 2000 RGB.
+Untouched: the other 6 level 5 to 9 books (8.2, 9.1, 9.2, Quest 5, 6.1, 6.2) and the Origins 3.2 and Quest 4 books (print PDF times unchanged).
+Tests (one heavy-run): vitest run cover covers quest-cover storytime-print-covers: 30 files, 568 tests pass. tsc --noEmit (one heavy-run): exit 0.
+Handoff: ~/Desktop/handoff/levels-5-9-covers-2026-11-28/ (5 books copied into front/, back/, print/; README marks them rebuilt 2026-11-28, look check pending; MANIFEST.txt regenerated, 34 lines, sha256sum -c OK) MANIFEST.txt sha256 3f57fbafeea0be57209a067e5fd197a7920f1c3569ac90304e8c0ec4a2f62b82
+Note: Forge marked all 5 pictures FAIL on its strict head-top window (y 560 to 575); the faces are clear of the banner (y 512). The background differs from the first pictures. PM decision 2026-11-28 18:40: build, and the look judge judges the real covers. Task stays [~] until the look judge.
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track: book_covers_20261007
+phase: Phase 4 (later; separate approval): levels 5-9
+phase_base_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: 28185440c1e13577fdd010e1a5d37125409f89cc
+commits: bcb576cf (assets), 942a9fe2 (plan), log commit follows
+tasks_x: Waits line "Re-render the wide pictures" (delivered, commit bcb576cf)
+tasks_in_progress: Rebuild the 5 covers [~] (evidence sub-line added; look judge pending)
+tasks_b: none
+new_files: none in the repo (15 assets modified); handoff folder outside the repo updated
+handoff: vision look judge on the 5 real covers (front PNGs, print PDFs in the handoff folder); after PASS, move the 5 to "Final now" in the README and flip the task [x]
+END_MEASURE_AGENT_RESULT
