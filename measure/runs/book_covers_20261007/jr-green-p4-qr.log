@@ -64,3 +64,22 @@ handoff: Decision for the orchestrator and Daniel (product gate, not a code fix)
 END_MEASURE_AGENT_RESULT
 
 RESULT: FAIL
+
+Round 2, orchestrator decision (2026-11-28): option 1 accepted. The gate wording was too strict. The new QR has the same matrix (version 3, EC Q, mask 4, 0.76 mm modules) and position as the October printer code. Page 1 is pixel-identical on Origins 3.2 and Quest 4. The page 2 ring around the plate also separates the pre-swap and the live printer file, so it comes from the October swap method, not from this change. No code or build change in round 2.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: book_covers_20261007
+phase: Phase 4 (later; separate approval): levels 5–9 [phase_base_sha: 174e3e2f] [checkpoint: c49b74eb]
+baseline_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: 44cabc676a623d393dc03e300f5228dda0e12043
+commits: d40cb491 (fix(covers)); e0720b5a (measure(plan) evidence); 375c5dd2 (round 1 log); round 2 plan and log commit follows 375c5dd2
+tests_run: unchanged from round 1 (QR test 52/52; cover set 31 files, 620 tests; eslint and tsc exit 0; build exit 0)
+files_changed: measure/tracks/book_covers_20261007/plan.md; measure/runs/book_covers_20261007/jr-green-p4-qr.log
+plan_updates: Green QR task [x] with commit d40cb491, printer comparison line, orchestrator decision 2026-11-28
+known_failures: none. Page 2 ring and code anti-aliasing accepted by orchestrator decision.
+handoff: Green closed. Next: the head clearance fix of the fronts (separate task, not in this role). Facts changed: none.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
