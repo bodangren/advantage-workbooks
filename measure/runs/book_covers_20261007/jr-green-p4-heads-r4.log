@@ -1,0 +1,53 @@
+Route: claude-agent/haiku (Measure Jr Green, Phase 4 head clearance, round r4 from Forge for 2 books).
+Route note: the cover data carry Thai. The PM Thai rule comes first, the same as the earlier head clearance Green (jr-green-p4-heads.log). No Thai printed to the shell, logs or captures.
+phase_base_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: 60d8fa9bfd8b7dc0f274d9ccdcfd8c7545505e1a
+PM message (2026-11-29 01:40, word for word): "Forge r4 headroom repair: Quest 5 and Adventure 7.1 pass (~/Desktop/handoff/levels-5-9-cover-art-headroom-r2-2026-11-28/results/, check-table.md). Build those two covers from r4 now, measure and look-check them. The other 7 fail on the fox; Forge redoes them with a layer method (characters cut out of r3, composited on a clean background plate)."
+Scope: Quest 5 and Adventure 7.1 only. The 7 other books keep the r3 pictures and wait for Forge.
+
+1. Inputs. Both r4 pictures are 1920 x 1280, RGB. sha256 equals manifest.json (Quest 5 1cfb9380..., Adventure 7.1 407b2550...).
+2. Spend (Forge). spend-log.tsv has 12 calls. Sum of the cost column: 0.2370 USD. The check-table says 0.227 USD. The difference is 0.010 USD (one meta/muse-image row of 0.01 USD). The stop is 0.40 USD. No new Forge spend in this round.
+3. Placement (commit cabe11a5, same method as 2258b475: byte-identical copy to assets/PA-<Book>-wide.png, then make-cover.ts rebuild).
+   Wide sha256, old -> new: Quest 5 ec1561772f771bd778c3304f5faa7fbb0da8ca01875eb0bafb72e9131a319117 -> 1cfb938070552d6a2662797229c33ac943a3ff301bbfb529101fc3729b0e4a8f
+   Adventure 7.1 03c04cadc25d3e762227ec542b5a9c13767481e1d471c87b52ff25cd61afc405 -> 407b25508f13b15cd8717dd7f2e8302da5991bc4154dfe4998531404f20198d1
+   Front and back PNGs rebuilt (make-cover.ts --front --back and --print). Live Origins 3.2 and Quest 4 print PDFs: sha256 95b51669... and e8c9d3a9... unchanged.
+4. Measure. head-clearance-check.py on measurement/runs/book_covers_20261007/head-clearance-r6-cabe11a5.json: exit 0, 11 of 11 books pass.
+   Hero pixels unchanged vs r3 (boy and girl boxes mean diff 0.000), so head tops are unchanged.
+   Margins, front px: Quest 5 boy 75.9, girl 197.7, fox 615.0. Adventure 7.1 boy 71.2, girl 199.3, fox 624.3.
+   Fox chin, wide y: Quest 5 1028 (limit 1065: pass by 37). Adventure 7.1 1064 (limit 1065: pass by 1; reading error about 2 wide px). The r5 note limit 1045: Adventure 7.1 is 19 over (nonblocking, M1).
+   Fox ear rows changed (Quest 5 from wide y 909, Adventure 7.1 from 915). The fox ear top kept at the r3 value. The fox margin stays above 600 front px either way.
+5. Look PNGs (for the vision reviewer, not judged here): /home/daniebo/.cache/covers-r6/look/
+   Quest-5-front-full.png, Quest-5-back-full.png, Quest-5-front-right-edge-2x.png, Quest-5-back-left-edge-2x.png, Quest-5-front-fox-2x.png
+   Adventure-7.1-front-full.png, Adventure-7.1-back-full.png, Adventure-7.1-front-right-edge-2x.png, Adventure-7.1-back-left-edge-2x.png, Adventure-7.1-front-fox-2x.png
+6. Gates.
+   tsc --noEmit: exit 0.
+   make-pdfx --check on the 2 PDFs (Quest-5, Adventure-7.1): 2 of 2 "All checks pass" (log ~/.cache/covers-r6/pdfx.txt).
+   vitest, cover set (cover covers quest-cover storytime-print-covers __tests__/covers-qr-link.test.ts), TMPDIR under ~/.cache/tmp: FAIL. 7 of 620 tests fail (4 files). Each failure: "browserType.launch: Target page, context or browser has been closed" (Chrome launch). The rerun of the 4 files gives the same 7 failures.
+   vitest with TMPDIR=/tmp (orchestrator request): FAIL. 17 of 75 tests fail in the 4 files (collection stopped in 3 files). Cause: EDQUOT, Disk quota exceeded under /tmp. So /tmp is not a usable TMPDIR on this host.
+   Base A/B (parent of cabe11a5, temporary worktree, removed): 37 of 158 tests fail. The worktree lacked untracked inputs of the working tree, so this comparison does not isolate my change.
+   Cause of the 7 Chrome failures: not confirmed. The make-cover.ts builds (which use Chrome) passed in this round. The temp-dir cause of the orchestrator note is not confirmed: TMPDIR=/tmp fails with quota, and TMPDIR under ~/.cache/tmp fails with Chrome launch.
+   Gate result: FAIL. The task stays [~].
+7. Plan. plan.md: sub-line under the Head clearance task (r4 2026-11-29 ...); headroom Waits line rewritten: 7 books wait for Forge (deferred:forge). Nothing else changed.
+8. Not done here: the handoff folder ~/Desktop/handoff/levels-5-9-covers-2026-11-28/ is not updated and the HOLD is kept. Look check and the 7 other books wait.
+9. Note for the orchestrator (not acted on): Task 5.5d (storytime_l2_unit2) is [x] with no commit SHA on its line (measure-guard).
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: fail
+track: book_covers_20261007
+phase: Phase 4 (later; separate approval): levels 5–9 [phase_base_sha: 174e3e2f]
+task: Head clearance (round r4: Quest 5 and Adventure 7.1 from Forge r4)
+route: claude-agent/haiku
+phase_base_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: 60d8fa9bfd8b7dc0f274d9ccdcfd8c7545505e1a
+commits: cabe11a5 (assets, 6 files); commit 2 (plan, head-clearance-r6-cabe11a5.json and .log, this log): see git log
+sha256 old -> new: Quest 5 ec1561772f771bd778c3304f5faa7fbb0da8ca01875eb0bafb72e9131a319117 -> 1cfb938070552d6a2662797229c33ac943a3ff301bbfb529101fc3729b0e4a8f; Adventure 7.1 03c04cadc25d3e762227ec542b5a9c13767481e1d471c87b52ff25cd61afc405 -> 407b25508f13b15cd8717dd7f2e8302da5991bc4154dfe4998531404f20198d1
+margins (front px): Quest 5 boy 75.9 girl 197.7; Adventure 7.1 boy 71.2 girl 199.3; 11 of 11 books pass
+checker exit: 0
+fox chin (wide y, limit 1065): Quest 5 1028 pass; Adventure 7.1 1064 pass by 1
+gates: tsc PASS; make-pdfx 2 of 2 PASS; vitest FAIL (7 of 620 Chrome launch errors with TMPDIR under ~/.cache/tmp, same on rerun; 17 of 75 EDQUOT with TMPDIR=/tmp)
+look PNG paths: /home/daniebo/.cache/covers-r6/look/ (Quest-5-front-full.png, Quest-5-back-full.png, Quest-5-front-right-edge-2x.png, Quest-5-back-left-edge-2x.png, Quest-5-front-fox-2x.png, Adventure-7.1-front-full.png, Adventure-7.1-back-full.png, Adventure-7.1-front-right-edge-2x.png, Adventure-7.1-back-left-edge-2x.png, Adventure-7.1-front-fox-2x.png)
+spend totals: 0.2370 USD in 12 calls (spend-log.tsv); check-table says 0.227; difference 0.010 USD; stop 0.40 USD
+handoff: The vitest gate does not pass. Decision needed (default: keep the gate FAIL and the task [~]; no handoff folder update, HOLD kept): either accept the 7 Chrome launch failures as an environment issue and waive them for this round, or fix the Chrome launch under the test temp dir first. The TMPDIR=/tmp route is blocked by the /tmp disk quota. The 7 books wait for Forge's layer-method redo. Measure-guard: Task 5.5d (storytime_l2_unit2) is [x] without a commit SHA (not acted on).
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
