@@ -1,0 +1,58 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (2026-12-01 to 2026-12-08), Task 5.5b
+status: pass (the Red tests pass 24 of 24; PROJECT_CHECKS, PROJECT_LINT, and quest-cover-f3f6 exit 0; PROJECT_TESTS 2038 of 2040, the 2 failures are F9 and pass with the cache temp folder)
+route: claude-agent/haiku
+deviation: the route is claude-agent/haiku and not the ra-quota route trial, because the unit 2 week files hold Thai and the PM Thai rule takes precedence. Red was claude-agent/sonnet#high. No Thai is printed in this task. No Thai string is written to any file of this task.
+phase_base_sha: 2217e11ec0ace52b45103df6ed5319b493fae783
+role_base_sha: 42171e7c2a19a68ff77b174fbe127126dc813373
+commits: 28185440 (content: the two D1 entries in content/storytime/l2/print/pictures-line-fix.json); the plan commit and this log commit (see the reply)
+tasks:
+  5.5b: [x] with commit 28185440 and Evidence: automated.
+  5.5: stays [~]; the re-audit decides.
+change: 2 entries added to pictures-line-fix.json, reason D1, the same replacement and replacement SHA-256 as l2-w06-check-row-ten:
+  l2-w10-check-row-ten: source l2-w10-check-row-ten-line-v1.png, source SHA-256 cc5e7916d1c703989289c474c0ccb2af3a9a2b7b2d329a795e87c54e3ca633ce
+  l2-w11-check-row-ten: source l2-w11-check-row-ten-line-v1.png, source SHA-256 cc5e7916d1c703989289c474c0ccb2af3a9a2b7b2d329a795e87c54e3ca633ce
+  replacement: l2/media/w02/family/ten.jpg, SHA-256 45548b692934a9ff1d9a39da120c214d77c8eeffc08bd582ff90a1bdc7285431
+tests_run:
+  GREEN_TEST_COMMAND: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/storytime-print-r6v2-fixes.test.ts __tests__/storytime-unit2-ten-numeral.test.ts --maxWorkers=1 (one heavy-run; output /home/daniebo/.cache/u2-ten-green/green-tests.txt): exit 0, 2 files passed, 24 of 24 tests passed.
+  quest-cover-f3f6 (one heavy-run; output quest-cover.txt in the same folder): exit 0, 14 of 14 passed.
+  PROJECT_CHECKS: check-weeks.ts --level 2 and tsc --noEmit (one heavy-run; project-checks.txt): exit 0, 16 packages, 0 failed checks, 12 warnings.
+  PROJECT_LINT: eslint on lib/storytime, scripts/storytime, and the unit 2 tests (one heavy-run; lint.txt): exit 0.
+  PROJECT_TESTS: 3 runs.
+    r1 (TMPDIR under the cache folder, one heavy-run): 19 failed in 7 files. J18 and the unit 2 scope test failed on the uncommitted JSON edit (the clean-content check); they pass after commit 28185440. The 17 print tests failed in Ghostscript: "Could not open temporary file" under the cache temp folder.
+    r2 (after commit 28185440, TMPDIR under the cache folder, one heavy-run; project-tests-r2.txt): 17 failed in 5 files, all print tests, the same Ghostscript error. J18 and the scope test pass.
+    r3 (after commit 28185440, default temp folder, one heavy-run; project-tests-r3.txt): exit 1, 2 failed, 2038 passed of 2040 in 84 files. The 2 failures are F9: storytime-unit2-phase4 and storytime-unit2-r7 (git worktree add in /tmp).
+    F9 check (one heavy-run; f9-cache-tmp.txt): both files pass with TMPDIR under the cache folder, 2 files passed, 34 of 34.
+  Ghostscript note: make-pdfx.ts fails for a one-page PDF when TMPDIR is under /home/daniebo/.cache, and passes with the default temp folder. The cause is the gs temp path. No file of this task changes gs. The tests of r1 and r2 do not test the pictures table.
+proof v4 rebuild (each in its own heavy-run; TMPDIR unset; outputs in ~/Desktop/print-ready/storytime/proof-l2u2-v4-ten/, each exit 0):
+  student book: make-student-book-pdf.ts --level 2 --weeks 9,10,11,12,13,14,15,16 --final --version 4 (136 pages)
+  A3 readers: make-readers-pdf.ts --level 2 --weeks 9,10,11,12,13,14,15 --final --a3-color --version 4 (14 files, 12 pages each)
+  fold test: make-readers-pdf.ts --level 2 --weeks 9,10,11,12,13,14,15 --final --workbook --version 4 (84 pages)
+  card kit: make-card-kit-pdf.ts --level 2 --weeks 9,10,11,12,13,14,15,16 --version 4 (A5 10, A6 47, stickers 1)
+page compare against the earlier v4 (pixel and text layer; script page-diff-v4-ten.txt; the pages of 50 dpi and 25 dpi for the A3 readers):
+  student book: pages p24 and p42 differ in pixels (789 pixels each); no page differs in the text layer. The other 134 pages are equal.
+  fold test: no page differs in pixels or in the text layer. The file bytes differ.
+  A3 readers: 14 files, no page differs.
+  card kit A5, A6, stickers: no page differs.
+  The expected fold-test pages of the ten rows did not change, because the fold test holds no ten row.
+copied to the hand-off folder ~/Desktop/handoff/storytime-l2u2-proof-v4-2026-11-28/ (and the same two files to ~/Desktop/print-ready/storytime/proof-l2u2-v4/):
+  student book Storytime-Advantage-L2-U2-Student-Book-v4_PDFX-1a.pdf, SHA-256 6f31378faf1c8e3a7615296013a850c973b34c492547ead614b2d73bca311e6d (was 5f0a9269...)
+  fold test fold-test/Storytime-Advantage-L2-Readers-W09-10-11-12-13-14-15-v4_PDFX-1a.pdf, SHA-256 2c72666c99b9120d51f3b8fbbcac3424defd00584efcf9aa996fb5fd55902141 (was ffb30425...)
+  README.md: addendum 2026-11-28 (the ten rows) appended.
+  MANIFEST.txt regenerated: 95 lines, sha256sum -c 95 of 95 OK; SHA-256 of MANIFEST.txt dcbcb4c6298ea2708e2d6692df82571244b833f0df75a807ac2394c61795f22d.
+gates on the rebuilt files:
+  PRINT_GATE (make-pdfx.ts --check; exit 0 on the student book and the fold test; the card kit A5, A6, and stickers exit 0). The 14 A3 readers exit 1: they are not PDF/X-1a files (PDF 1.4, no PDF/X marker, no output intent). The earlier v4 A3 file fails the same way; it was not in the 8-file PDF/X gate.
+  QR: check-qr.ts --level 2 on the student book with a temp root of weeks 9 to 16 (the report qr-student-rebuilt.txt): 28 codes found, 28 expected, 28 pass, 0 fail.
+  The A3 readers: their QR codes were not decoded in this task. No A3 page changed at 25 dpi, so the QR codes are not expected to change. A decode is open.
+unit 1 unchanged (SHA-256 checked after the work): song.mp4 4c88951f3407... (video/storytime-song/out/l2/w01/song-c3.mp4 and the unit 1 handoff copies), song-phone.mp4 74ccefed722d... (song-phone-c3.mp4 and the unit 1 handoff copies), unit 1 printer package MANIFEST 042c52e3ea78... (handoff/storytime-l2-u1-printer-package-r6-v4/MANIFEST.txt).
+open:
+  1. The student book contact sheets of the hand-off folder (contact-sheets/Storytime-Advantage-L2-U2-Student-Book-v4_PDFX-1a-sheet-NN.jpg) are the earlier v4 sheets. They show the Forge line art on p24 and p42. A person has not looked at the new pages p24 and p42 yet.
+  2. The fold test file bytes changed without a page change. The hand-off MANIFEST holds the new SHA-256.
+  3. The A3 readers fail PRINT_GATE as before (not PDF/X-1a). This was true of the earlier v4 files too.
+  4. PROJECT_TESTS F9 (2 tests) needs the TMPDIR fix of the repository; not changed here.
+dirty files of other owners: not staged (dashboard/raw.json, dashboard/AGENTS.md, video/**, other tracks' measure/runs files, --help, -.png).
+facts changed: none. The proof pages of the two rows changed. No price, date, status, number, or name moved.
+final_head: the commit that holds this log
+END_MEASURE_AGENT_RESULT
