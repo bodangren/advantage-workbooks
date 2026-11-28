@@ -108,6 +108,8 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       the Thai phrase must be "is the first book", not "first book". Reference Green in a scratch
       worktree (not in the repo): 28 of 28 pass; 13 mutants, each caught (rule, book id, field,
       case, each phrase, first-book set). Log: `measure/runs/book_covers_20261007/mid-red-p4-copycheck.log`
+      R15 rescoped to Storytime commits (red_kind gap_closing), commit a3aa2832; quest-cover failures: storytime_l2_unit2_20261106, first failing commit c72e98ef (2026-11-25, Task 4.3 part 1, weeks 9 to 16 moved into l2)
+      R15 now checks `git log e5266ce1..HEAD --grep <Storytime cover track ids or scope> -- <contract files>` is empty; the staged and working-tree diffs are dropped (no track can be named for them). R15 passes at HEAD; scratch-clone mutants: a Storytime commit on check.ts, back-text.ts, or covers-contract.test.ts fails it (4 of 4); a Primary commit on check.ts and a Storytime commit outside the contract files pass it.
 - [x] Task: Adventure series text; the CEFR badge for levels 7–9 (Daniel's decision). The A2 (commit d71d0abf)
       badge for levels 7–9 is done (8ae5985, 2026-10-07). The Adventure series text is in
       `content/covers/series.json`, key Adventure (2026-11-25, Claude). Thai approved by Daniel,

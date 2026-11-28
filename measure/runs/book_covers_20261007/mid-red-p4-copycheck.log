@@ -15,3 +15,25 @@ plan_updates: task "Copy check: first book of the series wording" is [~] with th
 known_failures: 12 tests fail by design. 11 are in cover-check-first-book.test.ts: the later-book flag tests for each phrase (error has no rule name or book id, or no error at all), the allow tests for "first step" on Quest 4 and Adventure 7.1, the field test, and the two approved-text tests. 1 is in covers-contract.test.ts: "fails the Canva Origins 3.2 back text" expects the new message.
 handoff: Green edits dashboard/lib/covers/check.ts only. (1) First book of a series: index 0 of COVER_BOOKS, or the previous book has a different series (Origins 1, Quest 4, Adventure 7.1). (2) Phrase list, matched on the lowercase text: English "first book" and "first step"; Thai "first step" (U+0E01 U+0E49 U+0E32 U+0E27 U+0E41 U+0E23 U+0E01) and Thai "is the first book" (U+0E40 U+0E1B U+0E47 U+0E19 U+0E40 U+0E25 U+0E48 U+0E21 U+0E41 U+0E23 U+0E01). Do NOT use the bare Thai "first book": the approved Origins 2 text says "builds on the first book". (3) Error text, no phrase: `${field}: first-book-wording: ${book.id} is not the first book of its series` (covers-contract.test.ts pins this exact text for origins-3.2; the new test needs the rule name, the book id, and the field). One error per field is enough. (4) Use "journey", not "adventure", in test phrases (the series-name check fires on "adventure"). The reference Green and the mutant script are in /home/daniebo/.cache/covers-red/p4-copycheck-mutants.py. Green must mark the task [x] with its commit sha on the first line.
 END_MEASURE_AGENT_RESULT
+
+Round 2 (gap closing)
+Route: claude-agent/sonnet#high
+Route deviation: as in round 1 (Thai in check.ts; Red and Green are Claude; no Thai in shell or logs).
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: done
+track: book_covers_20261007
+phase: Phase 4 (later; separate approval): levels 5–9
+red_kind: gap_closing
+baseline_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+role_base_sha: 790891af30bfd0ee23de23b01922a606c1b9a538
+commits: a3aa2832 (R15 test); plan and log commit follows
+gaps: R15 in storytime-print-covers-16books.test.ts pinned the Primary cover contract files to e5266ce1 forever; the Primary track now owns them. R15 now guards only the Storytime cover commits (track ids storytime_covers_20261027 and storytime_cover_options_20261106, or the scope storytime-covers) in e5266ce1..HEAD. The staged and working-tree checks are dropped: a working-tree change has no track id, so it cannot be scoped. The badge, PAGE_RATIO and composeSide asserts are unchanged.
+breakage_proof: scratch clone at HEAD (since removed), script /home/daniebo/.cache/covers-red/r15-b.sh, output r15-b.out. Baseline R15 exit 0. Fails (exit 1): a feat(storytime-covers) commit on check.ts; a storytime_covers_20261027 commit on check.ts; a storytime_cover_options_20261106 commit on covers-contract.test.ts; a storytime-covers commit on back-text.ts. Passes (exit 0): a book_covers_20261007 commit on check.ts; a storytime-covers commit on template.ts (outside the contract files).
+tests_run: `cd dashboard && CI=true npx vitest run __tests__/storytime-print-covers-16books.test.ts -t R15` exit 0 (1 passed, 46 skipped); eslint of the test exit 0; tsc --noEmit exit 0. Output /home/daniebo/.cache/covers-red/r15-a.out
+files_changed: dashboard/__tests__/storytime-print-covers-16books.test.ts (R15 only); measure/tracks/book_covers_20261007/plan.md; this log
+plan_updates: evidence line under the copy-check task; the task is [x] again (it was set to [~] for this round because measure-guard needs a task in progress)
+known_failures: none in R15. The 25 quest-cover failures are outside this track (see handoff)
+handoff: The 26 quest-cover failures (quest-cover-template.test.ts 25, quest-cover-f3f6.test.ts 1) exist at 174e3e2f and 254c24dd too (clean exports under /home/daniebo/.cache/covers-red/base/, outputs kept as <sha>.out; MASTERY_PHONICS_GRAPH set to the sibling file). They start at c72e98ef (2026-11-25, "move unit 2 weeks 9 to 16 ... into content/storytime/l2", Task 4.3 part 1), owner track storytime_l2_unit2_20261106. At its parent 7b0ab12c the same two files fail only on export artifacts (T18 and the f3f6 picture batch need ignored files that git archive does not export). The tests expect 8 Level 2 weeks and readers in weeks 1 to 7; the folder holds 16 weeks. Not fixed, as ordered. Note: a commit message of the Storytime cover phase does not always carry the track id (only 6 of 27 matches do), so R15 also matches the commit scope storytime-covers.
+END_MEASURE_AGENT_RESULT
