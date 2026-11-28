@@ -209,6 +209,7 @@ Phase acceptance PASS 2026-11-28 at c49b74eb (claude-agent/sonnet#xhigh, measure
       module tests and the file check pass at HEAD by design: they guard Green against a code that is too small. eslint exit 0; `tsc --noEmit` exit 0.
       Log: `measure/runs/book_covers_20261007/mid-red-p4-qr.log`
 - [ ] Task: Green. LINE QR in the cover kit; rebuild the 16 back covers and the 11 new print PDFs; the rebuilt Origins 3.2 and Quest 4 print PDFs equal the live printer files.
+- [ ] Task: Head clearance: every hero head top at least 40 px (front px) below the title banner on all 11 fronts (Daniel, Task SG9PSURydml0T0o1cXpjcA); 9 fail (head-clearance-194a9eb4.json); sky extension via Forge, rebuild, re-measure with head-clearance-check.py, look judge with the numbers.
 
 ## Later: Reading Advantage (Secondary) covers (not in this track)
 
@@ -224,3 +225,4 @@ made. The 1.svg "QUEST 4.1 / Your quest awaits" of the Primary export is this de
 
 - [x] Task: Re-render the wide pictures of Adventure 7.1, 7.2, 8.1, 8.3, 9.3 (the title banner hides a hero face; look judge 2026-11-28) delivered 2026-11-28: ~/Desktop/handoff/levels-5-9-cover-art-rerender-2026-11-28/results/ (5 pictures; 0.15 USD of the 0.25 USD stop; Forge strict window fail noted, faces clear of the banner; PM decision 18:40: build and judge the real covers) (commit bcb576cf). Request under Daniel's "Go" of 2026-11-27 (Task TEpCMklwY2YxSXZvV3gtSA); request MANIFEST sha256 4d1d500f910d64a46abc58caa8a32ada21cf33540751ceb02d0d22e8e301d484.
 - [b] Task: Print order of the 11 level 5–9 covers (deferred:spend Task d1VjR2RpZXZnY1RLV0tRNw ("Check: levels 5-9 covers (11 books), and print?"); Drive folder 1nthQH3h8Zavjv3WmY81BN7LfuoyDJkwN; files ~/Desktop/handoff/levels-5-9-covers-2026-11-28/, MANIFEST sha256 901ba75f437cfeb4e3b66069948c601ee8e5539ad31bf2e0d740b288d8310698) (commit bcb576cf). The PM sends the files to the printer after Daniel's yes. HOLD (2026-11-28): the back covers carry the superseded QR link; the LINE QR fix (final acceptance F1) comes first; the handoff files are replaced before Daniel's yes.
+- [b] Task: the headroom request ~/Desktop/handoff/levels-5-9-cover-art-headroom-2026-11-28/ waits for Forge (deferred:forge; inside Daniel's cover Go, stop 0.40 USD; PM order 2026-11-28 20:00).
