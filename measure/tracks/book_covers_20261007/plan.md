@@ -46,7 +46,8 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       Claude); the copy check passes; Daniel approved the Thai (2026-10-07)
 - [x] Task: The back PNGs of the five books; Daniel's check. `assets/PA-<Book>-Back Cover.png` (commit 7a796028)
       (1474 × 2000 RGB); the Origins 2 and 3.1 pictures replace the Canva backs 7a79602
-- [ ] Task: Measure - User Manual Verification 'Phase 2' (Protocol in workflow.md)
+- [x] Task: Measure - User Manual Verification 'Phase 2' (Protocol in workflow.md) (commit f134a7aa)
+  Evidence: vision look judge PASS (claude-agent/sonnet#xhigh, ra-quota vision-review run 6105; PM order 2026-11-28 09:35: a look check is not a Daniel gate), measure/runs/book_covers_20261007/look-judge-p2-p3-d6032e47.json (sha256 of every judged image and PDF). Nonblocking: N1 badge pink shift in CMYK and N2 badge 1.7 mm from the top trim with no bleed: for the next printer proof; N3 to N7 noted in the artifact.
 
 ## Phase 3: Print files
 
@@ -67,7 +68,8 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       Thai in the text, so the Thai 700 face is not used); pages looked at
 - [x] Task: Docs. tech-stack.md (League Spartan, the cover pipeline), lessons-learned.md, (commit 1fcc23a1)
       tech-debt.md 1fcc23a
-- [ ] Task: Measure - User Manual Verification 'Phase 3' (Protocol in workflow.md)
+- [x] Task: Measure - User Manual Verification 'Phase 3' (Protocol in workflow.md) (commit f134a7aa)
+  Evidence: vision look judge PASS (claude-agent/sonnet#xhigh, ra-quota vision-review run 6105; PM order 2026-11-28 09:35: a look check is not a Daniel gate), measure/runs/book_covers_20261007/look-judge-p2-p3-d6032e47.json (sha256 of every judged image and PDF). Nonblocking: N1 badge pink shift in CMYK and N2 badge 1.7 mm from the top trim with no bleed: for the next printer proof; N3 to N7 noted in the artifact.
 
 ## Phase 4 (later; separate approval): levels 5–9
 
