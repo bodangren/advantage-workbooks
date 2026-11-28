@@ -37,15 +37,14 @@ MEASURE_AGENT_RESULT
 role: measure-mid-red
 status: complete
 track: storytime_l2_unit2_20261106
-phase: Phase 5: Print build (task: week-count repair of the quest-cover tests; Phase 4 holds Task 4.3)
+phase: Phase 5: Print build (week-count repair of the quest-cover tests; Phase 4 holds Task 4.3)
 baseline_sha: 2217e11ec0ace52b45103df6ed5319b493fae783
 role_base_sha: 8132a1c58c2ce9dd3faf65d5f5497c95fe1e794d
 red_kind: gap_closing
-gaps: quest-cover-template and quest-cover-f3f6 assumed that the Level 2 folder holds only the 8 Unit 1 weeks; the folder holds 16 weeks since c72e98ef
-breakage_proof: mutant readUnitWeeks(STORYTIME_ROOT, 2, 2) in both files fails the reader-weeks 1 to 7 assertion (f3f6) and "week 1 reads" (template); files restored cmp equal; before the change the same files failed 26 cases at HEAD
-final_head: see the commit that holds this log (plan.md and log); the test commit is b9ab57c9
-commits: b9ab57c9 (2 test files); one plan and log commit
+commits: b9ab57c9 (2 test files); e8732ead (plan.md and this log)
 tests_run: RED_TEST_COMMAND exit 0 (205 of 205); eslint exit 0; tsc --noEmit exit 0
 files_changed: dashboard/__tests__/quest-cover-template.test.ts; dashboard/__tests__/quest-cover-f3f6.test.ts; measure/tracks/storytime_l2_unit2_20261106/plan.md; measure/runs/storytime_l2_unit2_20261106/mid-red-weekcount.log
 plan_updates: Red task [x] with commit b9ab57c9 and Evidence; Green task [x] not needed
-known_failures: none for the two files. The (b) list is empty, so no Green task is needed.
+known_failures: none for the two files; the (b) list is empty, so no Green task is needed
+handoff: no Green needed. gaps: quest-cover-template and quest-cover-f3f6 assumed that the Level 2 folder holds only the 8 Unit 1 weeks; it holds 16 since c72e98ef. breakage_proof: mutant readUnitWeeks(STORYTIME_ROOT, 2, 2) in both files fails the reader-weeks 1 to 7 assertion (f3f6) and "week 1 reads" (template); files restored cmp equal; 26 cases failed at HEAD before the change.
+END_MEASURE_AGENT_RESULT
