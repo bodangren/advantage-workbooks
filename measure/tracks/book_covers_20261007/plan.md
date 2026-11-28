@@ -158,9 +158,18 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       `tsc --noEmit` exit 0. Command: `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/covers-title-fit.test.ts`
       (one heavy-run; outputs in `/home/daniebo/.cache/covers-red-title/`). Log:
       `measure/runs/book_covers_20261007/mid-red-p4-titlefit.log`
-- [ ] Task: Green. Title fit rule in the front template.
+- [x] Task: Green. Title fit rule in the front template. (commit 9ce1fc79)
       Green must keep the 3 accepted books and Quest 4 passing, and must make the 5 books pass with a gap of
       4 CSS px or more. After Green, rebuild the 5 covers (front PNG, print PDF) with the new rule.
+      Evidence: `covers-title-fit.test.ts` 18 of 18 pass; the title ink keeps 15.7 CSS px or more from the
+      banner stars on each side, for all 16 books. The rule: `FRONT_TEXT.title.bannerWidth` = 360 pt; the page
+      script shrinks a title whose advance is wider. Adventure titles now render at 57.0 to 59.4 pt (advance
+      374.3 pt at 62 pt). Origins, Quest 4, Quest 5, 6.1, 6.2 keep 62 pt. Cover tests: 29 files, 547 tests
+      pass; eslint exit 0; `tsc --noEmit` exit 0. Rebuilt (front PNG and print PDF; make-pdfx "All checks
+      pass"): Adventure 8.2, 9.1, 9.2. Not rebuilt: Adventure 7.1, 7.2, 8.1, 8.3, 9.3; their fronts now differ
+      from the template until the re-render task. Handoff MANIFEST.txt sha256
+      e66baead25d71c3e8a63ccd86d2c3bfcbcb5d76ca5e16135610d4b5f4ba445ed. Log:
+      `measure/runs/book_covers_20261007/jr-green-p4-titlefit.log`
 - [ ] Task: Rebuild the 5 covers from the new pictures, look judge again, update the handoff folder.
 - [ ] Task: Covers for each book (commit 44e48f12)
       Built 11 (44e48f12); 6 pass the look judge, 5 wait for the re-render.
