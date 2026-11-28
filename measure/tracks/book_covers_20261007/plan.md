@@ -169,14 +169,16 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       from the template until the re-render task. Handoff MANIFEST.txt sha256
       e66baead25d71c3e8a63ccd86d2c3bfcbcb5d76ca5e16135610d4b5f4ba445ed. Log:
       `measure/runs/book_covers_20261007/jr-green-p4-titlefit.log`
-- [~] Task: Rebuild the 5 covers (Adventure 7.1, 7.2, 8.1, 8.3, 9.3) from the re-rendered pictures with the title-fit rule, look judge again, update the handoff folder (starts when Forge delivers; see Waits).
+- [x] Task: Rebuild the 5 covers (Adventure 7.1, 7.2, 8.1, 8.3, 9.3) from the re-rendered pictures with the title-fit rule, look judge again, update the handoff folder (starts when Forge delivers; see Waits). (commit bcb576cf)
       Evidence (build, look judge pending): assets commit bcb576cf (`feat(covers)`, 15 files: 5 wide, 5 front PNG, 5 back PNG).
       Forge pictures 1920 x 1280 RGB; sha256 old to new of `assets/PA-<Book>-wide.png` (new equals the Forge file): 7.1 1aff2862 to 01b04310, 7.2 a6b11577 to 10249d28, 8.1 92121417 to 6c0c4cef, 8.3 03fe4b06 to d8586c73, 9.3 44f20210 to d5148509 (full hashes in `jr-green-p4-rebuild5.log`).
       One heavy-run: `make-cover.ts <book> --front --back`, then `--print`, for the 5 books: every call exit 0; `make-pdfx.ts` "All checks pass" for each; print PDFs 2 pages, 594.96 x 808.08 pt, League Spartan Bold and Noto Sans Thai Regular embedded. The other 6 level 5 to 9 books and the 5 older books did not change (PDF times unchanged). Tests: 30 files, 568 tests pass (`cover*`, `covers*`, `quest-cover*`, `storytime-print-covers*`; title-fit gaps 15.7 CSS px or more); `tsc --noEmit` exit 0.
       Handoff `~/Desktop/handoff/levels-5-9-covers-2026-11-28/`: the 5 books copied; README marks them "rebuilt 2026-11-28, look check pending"; MANIFEST.txt sha256 3f57fbafeea0be57209a067e5fd197a7920f1c3569ac90304e8c0ec4a2f62b82 (34 lines, `sha256sum -c` OK). Next: the vision look judge on the 5 real covers.
-- [ ] Task: Covers for each book (commit 44e48f12)
+      look judge r3 PASS (9113476e), measure/runs/book_covers_20261007/look-judge-p4-r3-9113476e.json
+- [x] Task: Covers for each book (commit 44e48f12) (commit bcb576cf)
       Built 11 (44e48f12); 6 pass the look judge, 5 wait for the re-render.
       6 final after look judge r2 PASS (3d97143e); 5 wait for the Forge re-render.
+      All 11 final: 6 after look judge r2 (3d97143e), 5 after r3 (9113476e); handoff ~/Desktop/handoff/levels-5-9-covers-2026-11-28/ MANIFEST 901ba75f437cfeb4e3b66069948c601ee8e5539ad31bf2e0d740b288d8310698.
       Evidence: all 11 built, 0 failures. Handoff folder `~/Desktop/handoff/levels-5-9-covers-2026-11-28/`
       (`front/` 11 PNGs, `back/` 11 PNGs, `print/` 11 PDF/X-1a, README.md, MANIFEST.txt sha256
       a32a6c0345c5b67407b21c9074e6575ded308bfd93b7d2350f53fc2be69aab96, 33 files, `sha256sum -c` OK).
