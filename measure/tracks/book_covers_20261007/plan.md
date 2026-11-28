@@ -221,7 +221,21 @@ Phase acceptance PASS 2026-11-28 at c49b74eb (claude-agent/sonnet#xhigh, measure
       - Print PDFs: Origins 3.2 and Quest 4 to `~/.cache/covers-qr-green/print/` (not over the live files). The 11 new print PDFs to `~/Desktop/print-ready/`: `make-pdfx` "All checks pass" for each.
       - Handoff `~/Desktop/handoff/levels-5-9-covers-2026-11-28/`: 11 back PNGs and 11 print PDFs copied; README line added; MANIFEST.txt sha256 41992360af767254697a19ab2489c37724376436cfb34de72c9644a2c51c35aa (34 lines, `sha256sum -c` OK).
       - Decision (orchestrator, 2026-11-28): option 1, accept page 2 as built. The gate wording was too strict; see the round-2 block in `measure/runs/book_covers_20261007/jr-green-p4-qr.log`.
-- [ ] Task: Head clearance: every hero head top at least 40 px (front px) below the title banner on all 11 fronts (Daniel, Task SG9PSURydml0T0o1cXpjcA); 9 fail (head-clearance-194a9eb4.json); sky extension via Forge, rebuild, re-measure with head-clearance-check.py, look judge with the numbers.
+- [~] Task: Head clearance: every hero head top at least 40 px (front px) below the title banner on all 11 fronts (Daniel, Task SG9PSURydml0T0o1cXpjcA); 9 fail (head-clearance-194a9eb4.json); sky extension via Forge, rebuild, re-measure with head-clearance-check.py, look judge with the numbers.
+  - Evidence: assets commit 2258b475 (27 files: 9 wide, 9 front, 9 back). Re-measure with head-clearance-check.py pending (judge). Fronts and backs carry the rebuild (see git diff 2258b475^..2258b475).
+  - Evidence: Forge files in results/ match manifest.json (9 of 9 sha256, 1920 x 1280 PNG, RGBA). Wide sha256, old -> new:
+    - Quest 5: 40f88b98b5ac720f650846e50d8530a945edd2e06efabfe3005ff183fc34e4a4 -> ec1561772f771bd778c3304f5faa7fbb0da8ca01875eb0bafb72e9131a319117
+    - Quest 6.1: 462a1708330a5ff80b2c7ab1c2a0ac5d15e12b7f8e7fedeeab6c487e89a26efc -> 50ea24a4e9371c76ea23f5f66007a52ca929b93d0098793289b77013b7bc0444
+    - Quest 6.2: 565e32edd145d31d605cd1b2c2fd339aee3a44bb3a8e8a52cd5e199d1e9c2041 -> 41d8bb2838416e1c245fe1dd11e5b0a6d327f9183594f5d097ed4a7a44b40bad
+    - Adventure 7.1: 01b043101fc889eca94465a19cc2d834007a642ed0a05ad52f771fcfde12d874 -> 03c04cadc25d3e762227ec542b5a9c13767481e1d471c87b52ff25cd61afc405
+    - Adventure 8.1: 6c0c4cef16c6b05c67279a071dbde8acd947ffa64e3632415e5864033473739e -> d6c46e7c7ca62c222726610d8255b8d6ac306a373275d73d7e9a4ecee6022f90
+    - Adventure 8.2: c623c5f9e9029dd92f47893f0cf3bfb7611f8e73dbea20be25cd083559a0412a -> 1533c47f94fbf8e44f35bf1058bd5193b2548757daacd4862f9cfe8b8cc94ab9
+    - Adventure 8.3: d8586c73ccb2b31c9ab0bf7c901bffdf79feaf1137e3f0b6ef5de12d6a818f6b -> 4e345e31db781bf1def434985c159d6e7aadb84a1d78186592285c8a3be90ea0
+    - Adventure 9.1: cad8351fee0a47fb9f44a4baf8eb001ff7fffd47ed2b7093b2bad66c3df901a9 -> 1b21c2574ce5a96082103aa8d3ba3ebc1fda8a25d7f2bc81858627dae72f4830
+    - Adventure 9.2: 02aaf515b8b48b7a471ca13caf2923fe437497e1b83f4ec8c0a3440f454f1e3c -> 469984f8834a67b8f9cda393d7d44af706aaba45ed047703c6cf911e0b4b7031
+  - Evidence: tests. `cover covers quest-cover storytime-print-covers __tests__/covers-qr-link.test.ts` exit 0: 31 files, 620 tests pass. `tsc --noEmit` exit 0. eslint: not run, no code changed. make-pdfx `--check` on 9 PDFs: 9 of 9 "All checks pass". Pictures of Adventure 7.2 and 9.3 unchanged.
+  - Evidence: self-check (arithmetic, not the acceptance measure): head top = placed y + scale x old head top. New boy or girl head top: 567.7 to 569.0 wide px. Rule line 548.1. Quest 6.1 (567.9) and Adventure 9.2 (567.7) are 0.1 and 0.3 px under the 568 target, both above the rule.
+  - Evidence: handoff ~/Desktop/handoff/levels-5-9-covers-2026-11-28/ (9 front, 9 back, 9 print replaced; README status line; MANIFEST.txt sha256 a83d78ccf907a0dd5b584974132e9a633966aa34c5fbdcda3350c4218a08ddaa, 34 lines, check OK).
 
 ## Later: Reading Advantage (Secondary) covers (not in this track)
 
@@ -237,4 +251,4 @@ made. The 1.svg "QUEST 4.1 / Your quest awaits" of the Primary export is this de
 
 - [x] Task: Re-render the wide pictures of Adventure 7.1, 7.2, 8.1, 8.3, 9.3 (the title banner hides a hero face; look judge 2026-11-28) delivered 2026-11-28: ~/Desktop/handoff/levels-5-9-cover-art-rerender-2026-11-28/results/ (5 pictures; 0.15 USD of the 0.25 USD stop; Forge strict window fail noted, faces clear of the banner; PM decision 18:40: build and judge the real covers) (commit bcb576cf). Request under Daniel's "Go" of 2026-11-27 (Task TEpCMklwY2YxSXZvV3gtSA); request MANIFEST sha256 4d1d500f910d64a46abc58caa8a32ada21cf33540751ceb02d0d22e8e301d484.
 - [b] Task: Print order of the 11 level 5–9 covers (deferred:spend Task d1VjR2RpZXZnY1RLV0tRNw ("Check: levels 5-9 covers (11 books), and print?"); Drive folder 1nthQH3h8Zavjv3WmY81BN7LfuoyDJkwN; files ~/Desktop/handoff/levels-5-9-covers-2026-11-28/, MANIFEST sha256 901ba75f437cfeb4e3b66069948c601ee8e5539ad31bf2e0d740b288d8310698) (commit bcb576cf). The PM sends the files to the printer after Daniel's yes. HOLD (2026-11-28): the back covers carry the superseded QR link; the LINE QR fix (final acceptance F1) comes first; the handoff files are replaced before Daniel's yes.
-- [b] Task: the headroom request ~/Desktop/handoff/levels-5-9-cover-art-headroom-2026-11-28/ waits for Forge (deferred:forge; inside Daniel's cover Go, stop 0.40 USD; PM order 2026-11-28 20:00).
+- [x] Task: the headroom request ~/Desktop/handoff/levels-5-9-cover-art-headroom-2026-11-28/ : Forge delivered 2026-11-28, results/manifest.json, 9 files (sha256 checked). Spend: 0.0614 USD in spend-log.tsv (2 calls, Quest 5 only; no spend log for the other 8; manifest has no spend field). Stop 0.40 USD (Daniel's cover Go, 2026-11-27).
