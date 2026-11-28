@@ -173,6 +173,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
 - [ ] Task: Rebuild the 5 covers from the new pictures, look judge again, update the handoff folder.
 - [ ] Task: Covers for each book (commit 44e48f12)
       Built 11 (44e48f12); 6 pass the look judge, 5 wait for the re-render.
+      6 final after look judge r2 PASS (3d97143e); 5 wait for the Forge re-render.
       Evidence: all 11 built, 0 failures. Handoff folder `~/Desktop/handoff/levels-5-9-covers-2026-11-28/`
       (`front/` 11 PNGs, `back/` 11 PNGs, `print/` 11 PDF/X-1a, README.md, MANIFEST.txt sha256
       a32a6c0345c5b67407b21c9074e6575ded308bfd93b7d2350f53fc2be69aab96, 33 files, `sha256sum -c` OK).
