@@ -89,7 +89,13 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       b456a12c8b1a48f5625607e9810556a508040400e87d5a4a36ee6ef0e92d99e2). Workbooks spends 0 USD;
       Forge logs every paid call and stops at the limit. Evidence class: owner-approved (money
       gate), peer-report (Forge results)
-- [~] Task: Readiness without art (no spend): a dry build of the 11 level 5–9 covers (Quest 5, 6.1, 6.2, Adventure 7.1, 7.2, 8.1, 8.2, 8.3, 9.1, 9.2, 9.3) with a neutral placeholder picture: front and back PNGs, the copy check, and the print PDF to a test folder; list every data or code gap that blocks a one-command build when the Muse art lands.
+- [x] Task: Readiness without art (no spend) bc70cd9d: a dry build of the 11 level 5–9 covers (Quest 5, 6.1, 6.2, Adventure 7.1, 7.2, 8.1, 8.2, 8.3, 9.1, 9.2, 9.3) with a neutral placeholder picture: front and back PNGs, the copy check, and the print PDF to a test folder; list every data or code gap that blocks a one-command build when the Muse art lands.
+      Evidence: `readiness-2026-11-28.md` (table for each book, 5 gaps, the one-command build, Daniel's approvals).
+      Placeholder art, scratch root with stand-in Quest 4 back text: the 11 fronts build; Quest 5, 6.1, 6.2
+      build front, back, and a print PDF that passes every check; the 8 Adventure backs fail the fit test
+      (body 38.2 pt, Adventure 9.3 19.2 pt) with the stand-in text, and build with shorter text. Cover tests: 4 files, 27 tests pass
+- [b] Task: Cover data and Thai back text for the 11 books of levels 5–9 (deferred:thai). `content/covers/<book>.json` does not exist for them (art `wide` plus `back.book` and `back.canDo`). Claude drafts the Thai; Daniel approves every Thai line. The Adventure texts need about 2 lines less than the Quest 4 text (the Adventure series paragraphs fill the panel: 3 points with 234 characters overflow by 38.2 pt; 2 points with 117 characters fit), or Daniel approves a shorter Adventure series paragraph. Google Task to be opened (id: none yet)
+- [ ] Task: Copy check: "first book of the series" wording on a book that is not first. `FIRST_BOOK_PHRASES` in `dashboard/lib/covers/check.ts` has only "first step" and its Thai form, so the Quest 4 text (first book of the series) passed the check for Quest 5 to Adventure 9.3. Red test first (series-aware phrase list: the wording is true only for Origins 1, Quest 4, and Adventure 7.1), then Green
 - [x] Task: Adventure series text; the CEFR badge for levels 7–9 (Daniel's decision). The A2
       badge for levels 7–9 is done (8ae5985, 2026-10-07). The Adventure series text is in
       `content/covers/series.json`, key Adventure (2026-11-25, Claude). Thai approved by Daniel,
