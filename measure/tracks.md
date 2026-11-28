@@ -5,6 +5,10 @@ This file tracks all major tracks for the project. Each track has its own detail
 - [~] **Track: Storytime Advantage Level 2 Unit 2 (weeks 9 to 16): the week texts, the picture list for Forge, the Thai parts for Daniel's check, the unit scope change of the makers, the print build with the unit 1 makers, and the hand-offs; unit 1 first; print-ready 2026-12-08 (internal). Series plan: `measure/storytime-series-plan.md`.** *(Created: 2026-11-06)*
   *Link: [./tracks/storytime_l2_unit2_20261106/](./tracks/storytime_l2_unit2_20261106/)*
 
+- [~] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Created: 2026-10-07)*
+  *Link: [./tracks/book_covers_20261007/](./tracks/book_covers_20261007/)*
+  *Reopened 2026-11-28 14:40 (PM): Forge delivered the 11 pictures; build the covers*
+
 - [x] **Track: Print data of the five printed Primary books (70 files with bucket pictures) and a golden lesson for the monorepo print kit.** *(Completed: 2026-10-12)*
   *Link: [./archive/print_export_20261012/](./archive/print_export_20261012/)*
 
@@ -167,11 +171,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 
 ## Shelved Tracks
-
-- [ ] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Created: 2026-10-07)*
-  *Link: [./tracks/book_covers_20261007/](./tracks/book_covers_20261007/)*
-  *Status: shelved, not done (PM 2026-11-28): the non-Forge parts are done (readiness, copy check, cover data drafts, look checks)*
-  *reopen after Forge delivers the 11 pictures*
 
 - [ ] **Track: Storytime Advantage release-1 print: the Level 2 unit 1 student book, the teacher book, the 7 read-along and 7 decodable books, the covers, and the card kit as PDF/X-1a; week 1 first; Daniel's approval by 2026-11-24, print order 2026-11-25.** *(Created: 2026-10-25)*
   *Link: [./tracks/storytime_print_r1_20261025/](./tracks/storytime_print_r1_20261025/)*

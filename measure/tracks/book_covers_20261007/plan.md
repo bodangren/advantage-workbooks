@@ -1,6 +1,6 @@
 # Plan: Book covers from data
 
-*Status: shelved, not done (PM 2026-11-28); reopen after Forge delivers the 11 pictures*
+*Status: reopened 2026-11-28 14:40 (PM): build the 11 covers*
 
 Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 285 mm) (210 x 285 mm).zip`
 (1 = level 4 front "QUEST 4.1", 2–9 = Origins 1, 2, 3.1, 3.2 front and back, 10–11 = level 4
@@ -121,7 +121,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       Evidence class: owner-approved. `series.json` has no approval field, so the approval is
       recorded here only. Cover tests pass (4 files, 27 tests)
       Thai approved by Daniel, Ok, 2026-11-27 (Task VlU5RDhUcnp2QnI2YXpNVA); commit d71d0abf; A2 badge commit 8ae5985
-- [ ] Task: Build the Adventure covers (7.1 to 9.3) when the Muse art lands. Input: the Forge
+- [~] Task: Build the Adventure covers (7.1 to 9.3) when the Muse art lands. Input: the Forge
       request folder `~/Desktop/handoff/levels-5-9-cover-art-request-2026-11-27/` and its results
 - [ ] Task: Covers for each book
 
