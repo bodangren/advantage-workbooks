@@ -1,0 +1,46 @@
+Look judge, track book_covers_20261007, Phase 4 (11 covers, levels 5 to 9): look check of 22 PNGs and 11 print PDFs
+Route: claude-agent/sonnet#xhigh, run_id 6160. Report-only. No commit. plan.md not edited.
+Audited head: 073a72ab7b8b5a05cd27510417ad6e6d65f7b618 (HEAD did not move during the run).
+Handoff: ~/Desktop/handoff/levels-5-9-covers-2026-11-28/. MANIFEST sha256 a32a6c0345c5b67407b21c9074e6575ded308bfd93b7d2350f53fc2be69aab96; sha256sum -c: 33 of 33 files OK. The 22 PNGs equal the assets/ copies (22 same, 0 different).
+
+Verdict: FAIL. 6 books pass, 5 books fail.
+
+Per book (front / back / print):
+- Quest 5: pass / pass / pass
+- Quest 6.1: pass / pass / pass
+- Quest 6.2: pass / pass / pass
+- Adventure 7.1: FAIL / pass / pass (rebuild after the new picture). Both hero faces are under the title banner.
+- Adventure 7.2: FAIL / pass / pass (rebuild). The boy's head is under the banner; the banner cuts the girl's eyes.
+- Adventure 8.1: FAIL / pass / pass (rebuild). The boy's face above the mouth is under the banner; the grown staff crystal is hidden.
+- Adventure 8.2: pass / pass / pass
+- Adventure 8.3: FAIL / pass / pass (rebuild). The banner covers the boy's forehead and the top half of his eyes.
+- Adventure 9.1: pass / pass / pass
+- Adventure 9.2: pass / pass / pass
+- Adventure 9.3: FAIL / pass / pass (rebuild). The banner covers the boy's hair and forehead; his eyes sit on the banner edge.
+
+Root cause of the 5 fails: the title banner covers the top 40 percent of the front page (y below 512 of 1280 in the wide picture). In the 5 wide pictures the heroes stand too tall and too high (Adventure 7.1: head top about 18 percent, feet about 94 percent; the plan rule is heads at 50 percent, feet at 83 percent; Quest 4 has about 41 and 83). The Forge check table tests the center line only, so Forge accepted these pictures. A layout fix cannot move the heroes down, because the picture has no sky above its top edge.
+Fix for each of the 5: re-render the wide picture via Forge with every head, face, and crystal below y 560 of 1280, heroes at the Quest 4 size (head top y 525 to 575, feet y 1067); then rebuild front, back, and print. The new spend is Daniel's money gate (0.35 of 0.40 USD used; about 0.05 USD left).
+
+What passes for all 11:
+- Heroes and fox match the references. No extra faces, no deformed hands. The style matches Quest 4 and Origins 3.2.
+- No divider or seam: a 340 px band across the join of each flat (back left, front right) looks continuous; column difference at the join is 1.4 to 3.2 times the neighbor difference, with no line.
+- Back text: both text blocks inside the panel, Thai marks and vowels correct, no tofu, Latin text legible, contact lines 099-005-8038 and TikTok @reading.advantage on each sign.
+- Badge A1 on Quest 5, 6.1, 6.2; A2 on Adventure 7.1 to 9.3. Level bars LV 5, 6, 6, 7, 7, 8, 8, 8, 9, 9, 9. RA logo, step graphic, QR, and sign whole. Logo region difference to the Quest 4 back 0.09 to 0.16; QR region 0.19 to 0.32 (same code image).
+- Print PDFs: all 11 have 2 pages (front, back), 594.96 x 808.08 pt, PDF/X-1a:2001, CMYK JPEG 2480 x 3366 at 300 ppi, League Spartan Bold and Noto Sans Thai Regular embedded, no Type 3. Each page shows the same elements as its PNG. CMYK shift (poppler render, 80 dpi): fronts R +2 to +10, G -1 to -6, B -5.5 to +0.8; backs G -4 to -9, B -4 to -9. Largest on Adventure 8.1 and 9.3 fronts (blue and cyan turn duller) and Adventure 9.1 (warmer). Acceptable.
+
+Nonblocking: N1 the title digit touches the right star ornament on Adventure 7.2, 8.2, 8.3, 9.2, 9.3 (a layout fit fix, no spend); N2 hair or hat tips touch the banner on Quest 5, Adventure 8.2, 9.1, 9.2 (about 1.4 mm); N3 the banner hides the lower fox on Quest 6.1, Adventure 7.1, 9.1, 9.2; N4 the Quest 6.2 stag is only a faint ghost behind the panel; N5 the Adventure 9.3 dragon shadow is behind the logo block and the panel; N6 CMYK shift; N7 QR target not decoded (no decoder); N8 template items of look-judge-p2-p3 unchanged; N9 the 6 passing books can go to Daniel now.
+
+Commands: git rev-parse HEAD; sha256sum -c MANIFEST.txt; one heavy-run (pdfinfo, pdffonts, pdfimages -list, pdftoppm -r 80, exit 0, 22 page images); python3 -I with PIL for flats, crops, seam difference, PDF against PNG block comparison, region differences. Helper scripts: look-judge-p4-prep.py, look-judge-p4-crops.py, look-judge-p4-crops2.py, look-judge-p4-pdfcmp.py (same folder). Evidence in /home/daniebo/.cache/covers-look-p4/ (contact.png 3300 x 862, sha256 7a18178633d57b3fd02b84286fd026c182bcf90a720c5148f5c86db545b10253).
+
+MEASURE_AGENT_RESULT
+role: ux-browser look judge
+status: fail
+track: book_covers_20261007
+phase: Phase 4 look check (11 covers, levels 5 to 9)
+commits: none
+tests_run: no repo tests; sha256sum -c MANIFEST.txt 33 of 33 OK; one heavy-run with pdfinfo, pdffonts, pdfimages -list, pdftoppm -r 80 on 11 PDFs, exit 0; PIL measures of 22 PNGs and 22 PDF pages
+files_changed: measure/runs/book_covers_20261007/look-judge-p4-073a72ab.json, measure/runs/book_covers_20261007/look-judge-p4-073a72ab.log, measure/runs/book_covers_20261007/look-judge-p4-prep.py, measure/runs/book_covers_20261007/look-judge-p4-crops.py, measure/runs/book_covers_20261007/look-judge-p4-crops2.py, measure/runs/book_covers_20261007/look-judge-p4-pdfcmp.py (scratch in /home/daniebo/.cache/covers-look-p4/)
+plan_updates: none
+known_failures: Adventure 7.1, 7.2, 8.1, 8.3, 9.3 fronts: a hero face is under the title banner (B1 to B5)
+handoff: retry_recommendation escalate_human (the contract requires it for status fail). Pass: Quest 5, 6.1, 6.2, Adventure 8.2, 9.1, 9.2. Fail: Adventure 7.1, 7.2, 8.1, 8.3, 9.3 (re-render the wide picture via Forge with every head below y 560 of 1280, then rebuild; new Forge spend needs Daniel's money gate). Green can fix the title fit of N1 without spend. I cannot commit; the orchestrator commits the artifacts and updates the README of the handoff folder.
+END_MEASURE_AGENT_RESULT

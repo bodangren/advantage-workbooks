@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser look judge",
+  "track": "book_covers_20261007",
+  "phase": "Phase 4 (levels 5 to 9: 11 front PNGs, 11 back PNGs, 11 print PDFs)",
+  "audited_head_sha": "073a72ab7b8b5a05cd27510417ad6e6d65f7b618",
+  "head_note": "HEAD stayed 073a72ab7b8b5a05cd27510417ad6e6d65f7b618 for the whole run. The 22 handoff PNGs equal assets/PA-<Book>-Front Cover.png and assets/PA-<Book>-Back Cover.png (sha256 compared, 22 same, 0 different).",
+  "route": "claude-agent/sonnet#xhigh",
+  "run_id": "6160",
+  "mode": "report-only look judge; no commit; plan.md not edited",
+  "manifest": {
+    "path": "/home/daniebo/Desktop/handoff/levels-5-9-covers-2026-11-28/MANIFEST.txt",
+    "sha256": "a32a6c0345c5b67407b21c9074e6575ded308bfd93b7d2350f53fc2be69aab96",
+    "check": "sha256sum -c MANIFEST.txt: 33 of 33 files OK"
+  },
+  "criteria_source": "judge brief (PM order 2026-11-28), plan.md Phase 4 rules, docs/content-plans/primary-cover-art-plan.md, references assets/PA-Quest-4-*.png and assets/PA-Origins-3.2-*.png",
+  "overall_verdict": "fail",
+  "summary": "6 books pass (Quest 5, Quest 6.1, Quest 6.2, Adventure 8.2, 9.1, 9.2). 5 books fail (Adventure 7.1, 7.2, 8.1, 8.3, 9.3): the title banner covers a hero face. The back covers, the seams, the logos, the QR, the contact lines, the badges, and the print PDFs pass for all 11.",
+  "root_cause": "The title banner covers the top 40 percent of the front page (y below 800 of 2000, y below 512 of 1280 in the wide picture). In the 5 failing wide pictures the heroes stand too tall and too high. Example 7.1: head top at about 18 percent, feet at about 94 percent, so the heroes fill about 76 percent of the height. The plan rule is heads at 50 percent and feet at 83 percent. The Quest 4 reference has head top at about 41 percent and feet at about 83 percent. The Forge check table never tests the cut or the banner, so Forge accepted these pictures. A layout fix cannot help: the picture has no sky above the top edge to shift the heroes down.",
+  "files": {
+    "front_png": {
+      "Quest-5": "a7dfa672e05980b28387c8a2bec4a035b77d76271472ad72a7c88a6173d48bdf",
+      "Quest-6.1": "fb9b342f4ef85a693ef30418b6fdfb8ed2a8672ecdea422ec8933300bda44316",
+      "Quest-6.2": "af2609832b769a37ce7e5acd15f2ea0b54400c8b2fbb71677f4e3c4553835912",
+      "Adventure-7.1": "3a8e17876c5834d94abb8fa7139c8ecbe13a211e4fbb0c823b85f1955d268410",
+      "Adventure-7.2": "ca27cc2f9fa51ee545b375b49ffe3f8b3027f19e01a1d8db54a1acebe1df8926",
+      "Adventure-8.1": "b5e6dbc6699b1f3903bd06150d3fb166478b4ec2baac319f0968933af6358758",
+      "Adventure-8.2": "112b687143f5e27ff17965edcbb6339ecb20654bb3b73dfda5ef088d9501e5b7",
+      "Adventure-8.3": "bd6bd26527da7866e70e3076c14c7da08901b937d0949f969e945ed94434835d",
+      "Adventure-9.1": "cae5c119e31c892ecb874d19b87e8c04f97b5cc910521cb6ba2d0a3d78f7c160",
+      "Adventure-9.2": "6180a997bbb08df6f1462c90d7c0586546f5d225c6636eff244a2a2a7481ac98",
+      "Adventure-9.3": "36fed00d020cd35adda771961cf1c019eb4963347d69893ff6815add38e38c02"
+    },
+    "back_png": {
+      "Quest-5": "a1b23edeb2d3d4a2c3cfc94156abc34c2426d5d62fc3bd82715011c622ee002b",
+      "Quest-6.1": "782e8e325867ab18aca6f79441fa3fdc2ae4aa40e9b1a6d7ee3c4f50e8203872",
+      "Quest-6.2": "51ca5fad2b2013bf077ad895553ac3fc907b22cee5c92b3872e0be05cde7bfcd",
+      "Adventure-7.1": "e3bf8d262b87fb1e7a5fba7c9cc88f3f3c0343b78378c952094e565f0d2a2006",
+      "Adventure-7.2": "a2a4bf991c3238e36f985b8d406b5ab9788a5ab8e670738968e2699692164433",
+      "Adventure-8.1": "81b745efda94d1a898cc0361134046bf9fd536400edf06761d1816ad1d7df3a8",
+      "Adventure-8.2": "b3a12103365c6acaeb810d01db6e7f353dead6fb3947177c2d291941e14e96dd",
+      "Adventure-8.3": "af0cf54910fc2198f78e8b7f199da52937c560bf136ab39f434de4d2c6142111",
+      "Adventure-9.1": "daa22b32f187e5d8ad9082c9c9f2ea02d4fc20df50213266a7ba09bf7958447c",
+      "Adventure-9.2": "b9220c36fa147dd240cf50265cb9d7081fddc847b51b5b0246323233836c3232",
+      "Adventure-9.3": "a5c667553fdaaf44116709c3dd79af21f2f567ef0e797a7ee08ac4e8f652c0ed"
+    },
+    "print_pdf": {
+      "Quest-5": "1bc130c4e05436e212cd72acd4f2ea9528f4eebb04fb494847820e7705edc18a",
+      "Quest-6.1": "933cdd9cd682718ea18351f968d4d5397ba6ad1acf2b99681c926e44e703e646",
+      "Quest-6.2": "b35f4a07a31ba9b9dbe6d366681623f37e63ff8c2a94e891eeaaba31bafbdfaf",
+      "Adventure-7.1": "6e6da1a77043647e840f09fbedce3a11d14a50175a13d9492b5914653631d5ea",
+      "Adventure-7.2": "3e110b29cc6cd4012c129c1a30f77a3e0bbb571b5490204e1be84fa8f2cbe524",
+      "Adventure-8.1": "09b6c9bafe97e5f1c1d3f303e6e8a7e0aafdd57a97682ab786dc0ec7ded41415",
+      "Adventure-8.2": "710104162218abf2687e4f1ffe795e52f196cb276095c4cf0879fedff59d7274",
+      "Adventure-8.3": "f4ceb6b423f669ee96a942855b947c7e0be56db669911275dd1946898849e713",
+      "Adventure-9.1": "f82afec8fc2aa176151978faa8f12d0416aa5fa928f0debf4e91e9ab6805a2a1",
+      "Adventure-9.2": "feab8b448726a8b4780d0195d1c97ae8fedb7a0996f38702f6bac83576767c91",
+      "Adventure-9.3": "3f8e1214b7d0a53aec9b034d583580238972b220f01b45ab4d1c099d48eb198c"
+    },
+    "wide_png_assets": {
+      "Quest-5": "40f88b98b5ac720f650846e50d8530a945edd2e06efabfe3005ff183fc34e4a4",
+      "Quest-6.1": "462a1708330a5ff80b2c7ab1c2a0ac5d15e12b7f8e7fedeeab6c487e89a26efc",
+      "Quest-6.2": "565e32edd145d31d605cd1b2c2fd339aee3a44bb3a8e8a52cd5e199d1e9c2041",
+      "Adventure-7.1": "1aff28627b9ded8226807ec38fb077ad50d435ad02f70de29f8c21373a3b3b8d",
+      "Adventure-7.2": "a6b115772860140b64eb2dada2e255e0337855657b43e046b38d5e99a0d12f9a",
+      "Adventure-8.1": "9212141768f52e84ee9b22bcfda67559502d83bef77488e52ff4265a0a7d9371",
+      "Adventure-8.2": "c623c5f9e9029dd92f47893f0cf3bfb7611f8e73dbea20be25cd083559a0412a",
+      "Adventure-8.3": "03fe4b06e757e7df278b1d1fc5d9c653c7f5f001c827eac458ef73261385447b",
+      "Adventure-9.1": "cad8351fee0a47fb9f44a4baf8eb001ff7fffd47ed2b7093b2bad66c3df901a9",
+      "Adventure-9.2": "02aaf515b8b48b7a471ca13caf2923fe437497e1b83f4ec8c0a3440f454f1e3c",
+      "Adventure-9.3": "44f2021062909773bdd3a4b1b8b6735e05a8800dee64bbe23090a4c1bd53ae73"
+    },
+    "contact_sheet": {
+      "path": "/home/daniebo/.cache/covers-look-p4/contact.png",
+      "sha256": "7a18178633d57b3fd02b84286fd026c182bcf90a720c5148f5c86db545b10253",
+      "note": "3300 x 862 px, 11 columns, front row above back row, 22 PNGs"
+    }
+  },
+  "per_book": [
+    {
+      "book": "Quest 5",
+      "front": "pass",
+      "back": "pass",
+      "print": "pass",
+      "verdict": "pass",
+      "notes": "Rope bridge over a river, as in the plan row. Heroes match the references. Gear: round shield on the boy, small shield on the girl, belts, gloves. Fox whole above the title band. The boy's hair tips touch the banner bottom (cosmetic, N2). The faces smile with a closed mouth, not as open as Quest 4; same characters. The bridge continues from the back to the front. Level bar LV 5, badge A1, title Quest 5 whole."
+    },
+    {
+      "book": "Quest 6.1",
+      "front": "pass",
+      "back": "pass",
+      "print": "pass",
+      "verdict": "pass",
+      "notes": "Ruins entrance with torch (front), gears (back, lower left), stone tablets (back). Both faces clear of the banner. The fox shows head and tail; the banner covers its lower body (N3, peeking). LV 6, badge A1."
+    },
+    {
+      "book": "Quest 6.2",
+      "front": "pass",
+      "back": "pass",
+      "print": "pass",
+      "verdict": "pass",
+      "notes": "Forest shrine with glowing nature motifs; the small stone shrine door stands in the left of the front. The moss stag appears only as a faint ghost behind the paper panel on the back (N4). The fox is clear on the front. The sword stays right of the center line. LV 6, badge A1."
+    },
+    {
+      "book": "Adventure 7.1",
+      "front": "fail",
+      "back": "pass",
+      "print": "pass (rebuild after the new picture)",
+      "verdict": "fail",
+      "notes": "FRONT FAIL: both heads, the boy's and the girl's, sit fully under the title banner. Only hoods, capes, and the staff show. The faces are not visible. Wide picture: head top at about 18 percent, feet at about 94 percent. Only the boy's hair tips show above the banner. The staff crystal is hidden behind the right end of the banner. The sword stays left of the banner and is whole. Scene (mountain pass, capes, rope, fur boots, spikes) matches the plan row. Back: panel text whole, Thai correct. Fix: re-render the wide picture via Forge with smaller heroes (see B1)."
+    },
+    {
+      "book": "Adventure 7.2",
+      "front": "fail",
+      "back": "pass",
+      "print": "pass (rebuild after the new picture)",
+      "verdict": "fail",
+      "notes": "FRONT FAIL: the boy's head is under the banner (only the hood shows). The banner cuts the top of the girl's eyes and her forehead. The raised sword blade touches the bottom edge of the level bar. Title digit 2 touches the right star ornament (N1). Scene (sky bridge, ropes, gliders on the back) matches the plan row. Back: whole. Fix: re-render the wide picture (B1) and fit the title (N1)."
+    },
+    {
+      "book": "Adventure 8.1",
+      "front": "fail",
+      "back": "pass",
+      "print": "pass (rebuild after the new picture)",
+      "verdict": "fail",
+      "notes": "FRONT FAIL: the boy's face above the mouth is under the banner (no eyes). The girl's forehead and hair top are under it. The grown staff crystal sits behind the right end of the banner and is mostly hidden. The sword glow is visible. Crystal cave and mushrooms match the plan row. Back: whole, crystals visible behind the panel. Fix: re-render (B1)."
+    },
+    {
+      "book": "Adventure 8.2",
+      "front": "pass",
+      "back": "pass",
+      "print": "pass",
+      "verdict": "pass",
+      "notes": "Waterfall temple with blue water runes and a round puzzle door with a dial (back, behind the panel). Both faces clear; the boy's hair tips touch the banner (N2). Title digit 2 touches the right star ornament (N1). LV 8, badge A2."
+    },
+    {
+      "book": "Adventure 8.3",
+      "front": "fail",
+      "back": "pass",
+      "print": "pass (rebuild after the new picture)",
+      "verdict": "fail",
+      "notes": "FRONT FAIL: the banner covers the boy's forehead and the top half of his eyes. The girl's ponytail top touches the banner. Title digit 3 touches the right star ornament (N1). Library ruins, floating pages with glyphs, glowing runes on the back match the plan row. Back: whole. Fix: re-render (B1)."
+    },
+    {
+      "book": "Adventure 9.1",
+      "front": "pass",
+      "back": "pass",
+      "print": "pass",
+      "verdict": "pass",
+      "notes": "Sunlit desert ruins; scarves, goggles on the girl's neck, compass on the boy's belt. Both faces clear; the boy's hat top touches the banner (N2). Fox shows head and tail; the banner covers its lower body (N3). Title fits with a gap. The PDF back is warmer than the PNG (N6)."
+    },
+    {
+      "book": "Adventure 9.2",
+      "front": "pass",
+      "back": "pass",
+      "print": "pass",
+      "verdict": "pass",
+      "notes": "Jungle temple, vines, glowing sigil on the arch (front right), carved door (back). Both faces clear; the boy's hair tuft touches the banner (N2). The fox muzzle and body are under the banner; eyes and ears show (N3, peeking). Title digit 2 touches the right star ornament (N1)."
+    },
+    {
+      "book": "Adventure 9.3",
+      "front": "fail",
+      "back": "pass",
+      "print": "pass (rebuild after the new picture)",
+      "verdict": "fail",
+      "notes": "FRONT FAIL: the banner covers the boy's hair and forehead; his eyes sit on the banner edge. The girl is clear. Night camp, fire, lanterns match the plan row. The monster shadow (dragon silhouette) lies behind the RA logo block and the paper panel on the back, so no viewer sees it (N5). The girl stands left of the boy, reversed from the references; faces and clothes still match. Title digit 3 touches the right star ornament (N1). Fix: re-render (B1)."
+    }
+  ],
+  "criteria_results": {
+    "1_heroes_same_as_references": "pass for all 11 (boy: brown spiky hair, green hooded tunic with gold clasp; girl: black ponytail with pink tie, red jacket with white scarf, blue skirt; fox: cream and gold, red bandana). No extra or wrong faces. No deformed hands or faces seen.",
+    "2_style": "pass for all 11: the same painted cel-shaded look as Quest 4 and Origins 3.2; palettes differ by scene (cave and night are darker) but the style is consistent.",
+    "3_no_divider": "pass for all 11. Checked by eye on a 340 px band across the join of each flat (back left, front right) and by column difference at the join (ratio to the neighbor columns 1.4 to 3.2, no line).",
+    "4_scene_fits_plan_row": "pass for all 11 as scenes. Two elements are weak: the Quest 6.2 stag is a ghost behind the panel (N4); the Adventure 9.3 dragon is hidden (N5).",
+    "5_title_level_badge_logos_qr_sign": "pass for the elements. Badge A1 on Quest 5, 6.1, 6.2; A2 on Adventure 7.1 to 9.3. LV 5, 6, 6, 7, 7, 8, 8, 8, 9, 9, 9 match the books. RA logo, step graphic, QR, wood sign whole. FAIL for the hero faces under the title banner on 5 books (B1 to B5). Title digit touches the star on 5 books (N1).",
+    "6_back_text": "pass for all 11: both text blocks inside the panel, Thai marks and vowels correct, no tofu, no broken marks, Latin text legible, contact lines 099-005-8038 and TikTok @reading.advantage on every sign.",
+    "7_other_defects": "none new: no text, watermark, or logo in the pictures; the rune glyphs and the scribbles on floating pages are scene motifs. Cosmetic items in N1 to N5."
+  },
+  "print_pdf_checks": {
+    "command": "one heavy-run: pdfinfo, pdffonts, pdfimages -list, pdftoppm -r 80 for the 11 PDFs (exit 0, 22 page images)",
+    "facts": "all 11: 2 pages, 594.96 x 808.08 pt, PDF/X-1a:2001, Ghostscript 10.06.0, page 1 front and page 2 back, one CMYK JPEG 2480 x 3366 at 300 ppi per page, LeagueSpartanThin-Bold and NotoSansThai-Regular embedded (CID TrueType), no Type 3 font",
+    "match_with_png": "All 22 pages show the same elements as their PNG: banner, level bar, logo, badge, panel text with the same line breaks, sign, QR. On a blurred (radius 5) 12 x 16 block comparison the worst block of every front is block (8,4) with 18.9 and of every back is block (1,2) with about 21; these are the same two template blocks in all 11 books (banner blue and RA logo cyan), so no element is lost or moved.",
+    "cmyk_shift": "mean RGB shift of the 80 dpi poppler render minus the PNG: fronts R +2.0 to +10.2, G -1.1 to -6.0, B -5.5 to +0.8; backs R -1.7 to +3.9, G -4.3 to -8.8, B -4.1 to -9.4. Largest: Adventure 8.1 front R +10.2 and Adventure 9.3 front R +9.4 (saturated cyan and blue turn duller), Adventure 9.1 (warmer: G -6.0, B -5.5 on the front, G -8.8, B -9.4 on the back). Judged acceptable. The render is poppler, not the printer profile.",
+    "qr_logo_regions": "logo region mean difference to the Quest 4 back 0.09 to 0.16; QR region 0.19 to 0.32 (JPEG noise). The QR code image is the same as the approved Quest 4 code. The QR target is not decoded (no decoder installed)."
+  },
+  "blocking_findings": [
+    "B1 [Blocker] look-judge: Adventure 7.1 front (assets/PA-Adventure-7.1-Front Cover.png, wide picture assets/PA-Adventure-7.1-wide.png): the boy's head and the girl's head are fully under the title banner; no face is visible. Fix: re-render the wide picture via Forge with the heroes at the Quest 4 size (head top at 41 to 45 percent of the height, that is y 525 to 575 of 1280, feet at 83 percent, y 1067), the staff crystal below y 560, then rebuild front, back, and print. Add a Forge check: no head, face, or crystal above y 560 of 1280.",
+    "B2 [Blocker] look-judge: Adventure 7.2 front: the boy's head is under the banner; the banner cuts the top of the girl's eyes. Fix: re-render the wide picture via Forge as in B1 (every head top below y 560 of 1280), keep the sword blade below the level bar (y 176 of 2000), then rebuild.",
+    "B3 [Blocker] look-judge: Adventure 8.1 front: the boy's face above the mouth is under the banner; the girl's forehead is under it; the grown staff crystal is hidden behind the banner's right end. Fix: re-render the wide picture via Forge as in B1, with the crystal and the head tops below y 560 of 1280, then rebuild.",
+    "B4 [Blocker] look-judge: Adventure 8.3 front: the banner covers the boy's forehead and the top half of his eyes. Fix: re-render the wide picture via Forge as in B1 (head tops below y 560 of 1280), then rebuild.",
+    "B5 [Blocker] look-judge: Adventure 9.3 front: the banner covers the boy's hair and forehead and his eyes sit on the banner edge. Fix: re-render the wide picture via Forge as in B1. In the new picture, put the dragon shadow where a viewer can see it (the right sky of the front, above the lantern, right of the title banner) or drop it from the brief. Then rebuild."
+  ],
+  "nonblocking_findings": [
+    "N1 [Nit] look-judge: Title fit (Adventure 7.2, 8.2, 8.3, 9.2, 9.3; layout fix, no new art): the title text fills the whole inner width of the band, and the last digit touches the right star ornament. Adventure 7.1, 8.1, and 9.1 keep a gap of about 20 px. The title is whole and legible. Fix: a fit rule for titles of 13 characters or more (title font about 92 percent) in the cover script or the cover data.",
+    "N2 [Nit] look-judge: Hair and hat tips touch the banner bottom on the Quest 5 boy, the Adventure 8.2 boy, the Adventure 9.1 boy (hat top), and the Adventure 9.2 boy (hair tuft): about 10 px of 2000 (1.4 mm). Faces stay clear. Cosmetic. The new Forge brief of B1 to B5 can use the same head limit for all 11 books.",
+    "N3 [Nit] look-judge: The title band hides the lower body of the fox on Quest 6.1, Adventure 7.1, 9.1, and 9.2 (muzzle also hidden on 9.2). The fox reads as peeking above the sign. Quest 5, 6.2, 8.1, 8.2, and 8.3 show it whole. Cosmetic.",
+    "N4 [Nit] look-judge: Quest 6.2: the plan row asks for a friendly creature or guardian. The moss stag stands in the left of the back and shows only as a faint ghost behind the paper panel. The fox is the visible creature. Acceptable; Forge noted the position in check-table.md.",
+    "N5 [Nit] look-judge: Adventure 9.3: the dragon silhouette (3 to 23 percent of the wide width, y 90 to 330 of 1280) lies behind the RA logo block and the paper panel, so no viewer sees it. The plan row names a monster shadow. The night camp reads without it.",
+    "N6 [Nit] look-judge: CMYK shift: see print_pdf_checks.cmyk_shift. Saturated blue and cyan (Adventure 8.1 and 9.3 fronts) turn duller; the desert (Adventure 9.1) turns warmer. Same class as N1 of look-judge-p2-p3-d6032e47. Daniel can check it on the printer proof.",
+    "N7 [Nit] look-judge: Not verified: the QR target (no QR decoder installed). The QR image equals the approved Quest 4 code (mean difference 0.32 or less on all 11 backs).",
+    "N8 [Nit] look-judge: Template items from look-judge-p2-p3-d6032e47 apply unchanged and are not new: the badge ring is 1.7 mm from the top trim with no bleed (N2), the hairline notch of the panel picture near x 690 (N4), a number and its noun split at a line end on 7.1 (N3), and the font name 'LeagueSpartanThin-Bold' (N6).",
+    "N9 [Nit] look-judge: The README of the handoff says the Daniel approval of the pictures follows. The 6 passing books can go to Daniel as they are. The 5 failing books go to him after the re-render."
+  ],
+  "money_note": "A re-render of 5 pictures needs new Forge spend. The Forge spend log shows 0.35 of the 0.40 USD that Daniel approved, so about 0.05 USD is left. The first run needed 35 paid calls for 11 pictures. The new spend is Daniel's money gate. This role does not spend and does not ask.",
+  "commands": [
+    "git rev-parse HEAD",
+    "sha256sum -c MANIFEST.txt (in the handoff folder)",
+    "heavy-run.sh: pdfinfo, pdffonts, pdfimages -list, pdftoppm -r 80 (11 PDFs)",
+    "python3 -I measure/runs/book_covers_20261007/look-judge-p4-prep.py (flat back+front composites, contact sheet, sha256)",
+    "python3 -I look-judge-p4-crops.py and look-judge-p4-crops2.py (face zone crops, bottom crops, seam column difference)",
+    "python3 -I look-judge-p4-pdfcmp.py (PDF page against PNG, block comparison, contact sheet of PDF pages)",
+    "inline python3 -I with PIL: sha256 of handoff PNG against assets PNG, blurred block comparison, QR/logo/sign region difference to Quest 4"
+  ],
+  "evidence_dir": "/home/daniebo/.cache/covers-look-p4/ (contact.png, pdf-contact.png, flat/, wide/, crops/, pdf/, pdfcmp/)",
+  "files_changed": [
+    "measure/runs/book_covers_20261007/look-judge-p4-073a72ab.json",
+    "measure/runs/book_covers_20261007/look-judge-p4-073a72ab.log",
+    "measure/runs/book_covers_20261007/look-judge-p4-prep.py",
+    "measure/runs/book_covers_20261007/look-judge-p4-crops.py",
+    "measure/runs/book_covers_20261007/look-judge-p4-crops2.py",
+    "measure/runs/book_covers_20261007/look-judge-p4-pdfcmp.py"
+  ],
+  "commit": "none; this role cannot commit. The orchestrator commits the artifacts.",
+  "changed_files": [
+    "measure/runs/book_covers_20261007/look-judge-p4-073a72ab.json",
+    "measure/runs/book_covers_20261007/look-judge-p4-073a72ab.log",
+    "measure/runs/book_covers_20261007/look-judge-p4-prep.py",
+    "measure/runs/book_covers_20261007/look-judge-p4-crops.py",
+    "measure/runs/book_covers_20261007/look-judge-p4-crops2.py",
+    "measure/runs/book_covers_20261007/look-judge-p4-pdfcmp.py"
+  ],
+  "evidence": [
+    "sha256sum -c MANIFEST.txt: 33 of 33 files OK; MANIFEST sha256 a32a6c0345c5b67407b21c9074e6575ded308bfd93b7d2350f53fc2be69aab96",
+    "22 of 22 handoff PNGs equal assets/ PNGs by sha256",
+    "heavy-run pdfinfo, pdffonts, pdfimages -list, pdftoppm -r 80: exit 0, 11 PDFs PDF/X-1a:2001, 2 pages each, no Type 3",
+    "face-zone crops (x 300 to 1474, y 700 to 1080) of the 11 fronts: no face visible on Adventure 7.1; boy's head hidden on 7.2; boy's eyes hidden on 8.1 and 8.3; boy's forehead and hair hidden on 9.3",
+    "wide picture assets/PA-Adventure-7.1-wide.png: boy hair top at y about 225 of 1280, feet at y about 1200"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "confidence": "high",
+  "retry_recommendation": "escalate_human",
+  "status": "fail",
+  "route_note": "status fail needs escalate_human by contract. The 5 blockers need a new Forge picture each, which is Daniel's money gate (about 0.05 USD left of the 0.40 USD go). Green can fix the title fit of N1 without spend, then rebuild all five books after the new pictures.",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "5 of 11 fronts hide a hero face under the title banner (assets/PA-Adventure-7.1-Front Cover.png rows 700 to 1000 show no faces); 6 fronts and all 11 backs and PDFs are right."},
+    {"axis": "test_meaning", "score": 2, "evidence": "The Forge check table (check-table.md) tests the center line only, so 11 pictures were accepted that fail under the banner; no repo test covers hero and banner overlap."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git status shows no change in assets, content, or dashboard; the 22 handoff PNGs equal the assets copies (22 same of 22 by sha256)."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "sha256sum -c MANIFEST.txt 33 of 33 OK and the heavy-run pdfinfo, pdffonts, pdfimages facts back every print claim; the build log claims the look check follows."}
+  ]
+}
