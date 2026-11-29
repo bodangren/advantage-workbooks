@@ -1,0 +1,48 @@
+Jr-green, Phase 1 remediation round 3, track interactive_digital_export_20260408.
+Date: 2026-11-29. Route: opencode-go/muse-spark-1.3-contributor#high (same Green route).
+
+Base proof:
+- phase_base_sha a1e5f483 resolves; committed Red change 1f9dc20d is inside a1e5f483..HEAD (ancestor-ok).
+- role_base_sha: HEAD at start 0f2f58b2 (matches the orchestrator handoff).
+- git status at start: only unrelated untracked storytime files plus untracked dashboard/AGENTS.md and dashboard/raw.json (never staged per plan). No dirty tracked path.
+
+Red rerun before Green:
+- `cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1`: 3 files, 32 tests: 7 failed (R3-1 to R3-4, R3-7 in lesson-interactive-template.test.ts; R3-5, R3-6 in shared-styles-touch.test.ts), 25 passed. Confirms the Red contract.
+
+Fixes (orchestrator decisions implemented, no test file touched):
+- Submit feedback separate from the wrong-pair flash: a submitEpoch counter plus tracked flashTimers; Submit increments the epoch and clears pending flash timers, stale flash callbacks return without touching cards, Submit marks carry a data-submit attribute.
+- Tap on a Submit-marked card clears the mark (clearSubmitMark) and selects the card, so the student pairs again; a second Submit rescores from current state (Submit starts with a fresh slate that preserves matched and neutral-paired cards).
+- Partial keys: resolvePair routes a word with no keyed entry to neutralPair; the Submit summary counts keyedMatched against keyedTotal only; unkeyed pairs stay neutral (paired, never wrong/matched).
+- One-to-one pairing: partnerOf map with releasePartner; a new pair releases the old partner of either card (scored and neutral paths).
+- Cheap Review C r2 nonblocking items: neutral paired cards get a visible ◆ marker (.paired::after) and an aria-label; data-has-key is recomputed from the parsed entries for match, fill, and MC, so an unparseable key reads false.
+- CSS (dashboard/lib/exporters/shared-styles.ts): .mc-option min-height 2.75rem with box-sizing; .fill-input.feedback-correct/.feedback-incorrect keep font-size 1rem; .selected:focus-visible and [aria-pressed=true]:focus-visible rules with a distinct box-shadow; .paired::after content marker.
+- Review A F8: plan.md Phase 1 evidence lines cite log files instead of pinned counts; the missing jr-green-p1-r2-51de679f.log cite now names mid-red-p1-r2-99a6350e.log and jr-green-p1-r2-32ce989d.log. No pinned count remains in Phase 1.
+
+Command evidence (captures under /home/daniebo/.cache/ide-p1-green3/):
+1. GREEN `cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1` in one heavy-run: exit 0. Test Files 3 passed (3). Tests 32 passed (32). Capture green3.txt.
+2. PROJECT_LINT `npx eslint lib/exporters --max-warnings 0` in dashboard: exit 0, no output. Capture lint3.txt.
+3. PROJECT_CHECKS (plan command, single-quoted -c): exit 0. Capture checks3.txt. Note: a first CHECKS attempt exited 1 with no capture because the double-quoted wrapper string never executed the command; the clean rerun exits 0 on the same tree.
+4. PROJECT_AUDIT `npm audit` in dashboard, no wrapper: exit 0, "found 0 vulnerabilities". Capture audit3.txt.
+5. PROJECT_BUILD `--next-build` wrapper: exit 0. Capture build3.txt. Note: a first BUILD attempt exited 1 with no capture (wrapper worktree at an unrelated commit); the clean rerun with an absolute cd exits 0.
+6. PROJECT_TESTS full suite in ONE heavy-run: exit 0. Test Files 204 passed (204). Tests 3734 passed (3734). Capture project3.txt.
+- git diff --check: clean. Thai filter over the template and CSS: 0 lines. No Thai lesson JSON opened.
+
+Commits (explicit paths, no push):
+- 35dbc71b feat(export): the two product files (template + shared-styles).
+- HEAD (this plan+log commit): plan.md and this log only.
+
+Known failures: none. All gates exit 0. The Phase 1 manual verification task stays [ ] for its owner.
+No question is blocked.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: 35dbc71b (implementation); HEAD (this plan+log commit)
+tests_run: GREEN exit 0, 3 files, 32 passed; PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; PROJECT_AUDIT exit 0, 0 vulnerabilities; PROJECT_BUILD exit 0; PROJECT_TESTS exit 0, 204 files, 3734 passed
+files_changed: dashboard/templates/digital/lesson-interactive.html, dashboard/lib/exporters/shared-styles.ts, measure/tracks/interactive_digital_export_20260408/plan.md, measure/runs/interactive_digital_export_20260408/jr-green-p1-r3-35dbc71b.log
+plan_updates: Green round 3 task [x] with commit 35dbc71b and indented evidence; Phase 1 evidence lines cite logs (Review A F8); Red round 3 line cites its log
+known_failures: none
+handoff: Green done on 35dbc71b. All 32 exporter tests pass (R3-1 to R3-7 plus every earlier test) and every required gate exits 0. Reviewers scope to the two product files. Phase 1 manual verification stays open for its owner. Unrelated storytime untracked files and dashboard/AGENTS.md plus dashboard/raw.json stay untouched. No push.
+END_MEASURE_AGENT_RESULT
