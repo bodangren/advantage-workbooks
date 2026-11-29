@@ -1,0 +1,64 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (tasks 5.3, 5.4)
+status: blocked
+phase_base_sha: 634379f3e10d5bcfd608cb99f99c75760f7590cb (role_base_sha: same)
+final_green_head: 705013c82915ffe063c8f227fe84745f8e47c125
+commits: 82101040 (w16.json approval.text.source cover go; row patch file), 705013c8 (plan lines 5.3 and 5.4)
+tasks:
+  5.3: [x] PM decision words "Unit 2 cover: go." and the 2026-11-27 update (Daniel's go through the PM) recorded in the plan line and in w16 approval.text.source (no approval.cover field exists in the schema; unit 1 pattern is w08 approval.text). check-weeks --level 2 exit 0 (16 packages, 0 failed, 26 warnings).
+  5.4: [ ] blocked. Build done (exit 0, "All checks pass", PRINT_GATE exit 0), but the books.json row cannot be committed: the committed Red test R2 (storytime-print-covers-16books.test.ts:671) expects only rows 1-1, 2-1, 4-4 filled and 13 empty. Working copy restored; row saved in t54-books-json-l2u2.patch.
+build:
+  cmd: make-storytime-book-cover.ts --level 2 --unit 2 --print --out ~/Desktop/print-ready/storytime/covers-l2u2-v1 (one heavy-run)
+  recipe: nan, sam (children), pip (animal); nan+pip first try failed fill check (35.2 percent < 55)
+  panel: story "Pip has a tag. Pip has no tag! It is on a peg!" (week 15); sounds, decodable, sight, books weeks 9,11,12,14,15 (readable weeks by the graph)
+  out: Storytime-Advantage-L2-U2-Student-Book-Cover-v1_PDFX-1a.pdf (2 pages, A4, PDF/X-1a:2001; fonts Andika, Andika-Bold, Sarabun-Regular, Sarabun-Bold embedded), front.png, back.png, cover.pdf, build-report.json
+  look: front shows Nan (left), Pip the dog (middle), Sam (right) on the light blue tint, title "Storytime Advantage" above, level card "Level 2 . Unit 2 / Student Book" below. Back shows RA logo, five-field panel, Thai contact lines, LINE QR. Defect: a stray "T" in the decodable words (from "T-shirt", week 10).
+  spend: 0 USD (existing art only)
+handoff:
+  cover folder: ~/Desktop/handoff/storytime-l2u2-cover-v1-2026-11-27/ (MANIFEST.txt, README.md; student cover, teacher cover copy of proof v1, row patch)
+  forge art request: ~/Desktop/handoff/storytime-l2u2-cover-art-request-2026-11-27/README.md (Quest look art, 3 pictures, stop 0.40 USD; optional, needs a code step for the Quest reader list)
+  unit 1 printer package: MANIFEST sha256 042c52e3ea78cae6238b7f1b314ac7cfff470c9a19decab0d8ed87f5c73e50ba before and after; sha256sum -c 5 of 5 OK; folder hash fb1fadc5... before and after
+gates:
+  PROJECT_CHECKS (check-weeks --level 2): exit 0
+  PROJECT_LINT: exit 0
+  PROJECT_TESTS: full run before the revert gave 18 failed of 1995. Only R2 (storytime-print-covers-16books) is caused by the row. After the revert the covers files give 73 of 73 pass. The other 17 failures are not from this change: 3 tests that check "content folder clean" fail on the dirty files of the Phase 6 Green (w09-w15, words/manifest.json, media/w09), the 2 worktree F9 tests failed because /tmp (tmpfs) had 4 GB free for a 13561-file worktree, and 13 clip-maker tests (storytime-package-practice-clips, -readalong-clips) fail in the Phase 6 area. Not re-verified on a clean tree.
+new files: measure/runs/storytime_l2_unit2_20261106/t54-books-json-l2u2.patch; handoff folders above; ~/Desktop/print-ready/storytime/covers-l2u2-v1/
+facts changed: Level 2 Unit 2 student cover built (v1, v3 look); cover go recorded 2026-11-27.
+handoff: Request a Mid Red retry of test R2 (storytime-print-covers-16books.test.ts:666-692) to expect rows 1-1, 2-1, 2-2, 4-4 filled and 12 empty; then Green applies the patch and ticks 5.4. Decide: Quest look for unit 2 (needs the Forge request, 0.40 USD stop, and a code step) or keep the v3 look. Decide: fix for the stray "T".
+END_MEASURE_AGENT_RESULT
+
+--- Green round 2 (supersedes the round 1 status above) ---
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (task 5.4, round 2)
+status: complete
+phase_base_sha: 634379f3e10d5bcfd608cb99f99c75760f7590cb
+role_base_sha: 9a26a821a1a23e417a62084835ed8f8cb28fca8c
+red_commits: ef114373 (test), ce6933fd (log); Red model opencode-go/muse-spark-1.3-contributor#high
+final_green_head: e311f0e843b13e44ca921a8ff4743a697044ecc8
+commits: 2d614b5e (books.json row 2-2 + covers.ts hyphen fix), e311f0e8 (plan evidence)
+tasks:
+  5.4: [x] 2d614b5e
+files changed: content/storytime/covers/books.json (row 2-2 only; the file was clean before, no foreign hunk); dashboard/lib/storytime/print/covers.ts (one regex in storytimeCoverPanelCandidateWords)
+new files: ~/Desktop/print-ready/storytime/covers-l2u2-v2/; ~/Desktop/handoff/storytime-l2u2-cover-v1-2026-11-27/student-v2/ (v1 files kept; MANIFEST.txt 17 files; README note)
+targeted:
+  Red file storytime-print-covers-16books.test.ts: exit 0, 47 of 47 (through heavy-run; run alone it fails 12 tests only because they require heavy-run.sh)
+  covers files (5): 74 of 74
+  PROJECT_LINT: exit 0
+  PROJECT_CHECKS check-weeks --level 2: exit 0, 16 packages, 0 failed, 26 warnings
+build v2: exit 0, All checks pass, PDF/X-1a:2001, 2 pages, fonts Andika, Andika-Bold, Sarabun-Regular, Sarabun-Bold embedded; PRINT_GATE exit 0
+look (back page rendered at 100 dpi): the stray T is gone; decodable list reads dad, Tom, mop ... fog, gap; story, sounds, sight, books fields as v1; Thai contact lines and LINE QR as unit 1. "T-shirt" does not print at all (not a decodable or sight word of the unit), so it does not show whole. Front is byte-equal to v1 (cmp).
+unit 1: printer package MANIFEST SHA-256 042c52e3ea78cae6238b7f1b314ac7cfff470c9a19decab0d8ed87f5c73e50ba before and after; sha256sum -c 5 of 5 OK. Unit 1 decodable and sight lists pinned by R2-T: pass.
+PROJECT_TESTS full run (storytime-*, covers-*, --maxWorkers=1, heavy-run): 23 failed of 2003, 1980 passed; 72 of 80 files pass. None comes from this change:
+  - storytime-package-practice-clips (10) and storytime-package-readalong-clips (3): same 13 as the first run; Phase 6 clip maker work, uncommitted word clips of the other Green.
+  - storytime-loops-share J18 (1) and storytime-unit2-scope "content folder unchanged" (1): same as the first run; they require a clean content folder, and the other Green has dirty w09-w15, words/manifest.json, and new media files.
+  - storytime-unit2-phase4 F9 (1) and storytime-unit2-r7 F9 (1): same as the first run; the git worktree add of a 13561-file tree fails ( /tmp tmpfs is 12 G used, 3.9 G free; r7 also names video/storytime-song/tests/phase2-boxes.test.mjs ). Environment.
+  - storytime-unit2-word-keys "baseline capture" (1): new since the first run. A stage root check shows 8 FAIL rows (word-clips and practice-clips: "no bank row: too, den, for" and "differs from bank: wa-are.mp3"), from the uncommitted word clips of the Phase 6 Green. check-weeks on the real root exits 0.
+  - storytime-unit2-audit-fixes (5): new test file of the Task 5.9 Red (commit db1fe2db): letter margins d, h, f and the code D4.D5. A pending Red of another role; no Green yet.
+  Not re-verified on a clean tree.
+facts changed: Level 2 Unit 2 student cover v2 built (stray T fixed); row 2-2 committed.
+handoff: none for this task. Open for the PM: the Quest look for unit 2 (art request ~/Desktop/handoff/storytime-l2u2-cover-art-request-2026-11-27/).
+END_MEASURE_AGENT_RESULT

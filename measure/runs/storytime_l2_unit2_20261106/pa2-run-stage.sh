@@ -1,0 +1,4 @@
+#!/bin/bash
+set -e
+cd /home/daniebo/Desktop/Workbooks
+cd dashboard || exit 1; T=$(mktemp -d) && test -d "$T" || exit 1; mkdir -p "$T/content" && cp -rs "$(cd .. && pwd)/content/storytime" "$T/content/" || { rm -rf "$T"; exit 1; }; for f in ../content/storytime/drafts/l2/w*.json; do [ -e "$f" ] || continue; cp --remove-destination "$f" "$T/content/storytime/l2/" || { rm -rf "$T"; exit 1; }; done; out=$(WORKBOOKS_ROOT="$T" MASTERY_PHONICS_GRAPH="$(cd ../.. && pwd)/mastery-advantage/english/phonics/phonics-knowledge-space.json" npx tsx scripts/storytime/check-weeks.ts --level 2 2>&1); rc=$?; rm -rf "$T"; printf "%s\n" "$out"; test $rc -eq 0 && test "$(printf "%s\n" "$out" | grep -c "  FAIL ")" -eq 0 && printf "%s\n" "$out" | awk "/^st2\// {k=\$1} /^  WARN +print-missing/ {if (k ~ /^st2\/(9|1[0-5])$/) n++} END {if (n) print \"STAGE_CHECKS: \" n \" teaching week(s) of unit 2 without a print block\"; exit n>0}"'

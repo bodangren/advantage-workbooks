@@ -5,9 +5,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 - [x] **Track: Vitest 5.1 upgrade of the dashboard, --changed for Red/Green inner loops, full suite for gates. Light card.** *(Created: 2026-11-29)* *(Completed: 2026-11-29)*
   *Link: [./tracks/vitest_5_upgrade_20261129/](./tracks/vitest_5_upgrade_20261129/)*
 
-- [~] **Track: Storytime Advantage Level 2 Unit 2 (weeks 9 to 16): the week texts, the picture list for Forge, the Thai parts for Daniel's check, the unit scope change of the makers, the print build with the unit 1 makers, and the hand-offs; unit 1 first; print-ready 2026-12-08 (internal). Series plan: `measure/storytime-series-plan.md`.** *(Created: 2026-11-06)*
-  *Link: [./tracks/storytime_l2_unit2_20261106/](./tracks/storytime_l2_unit2_20261106/)*
-
 - [x] **Track: Print data of the five printed Primary books (70 files with bucket pictures) and a golden lesson for the monorepo print kit.** *(Completed: 2026-10-12)*
   *Link: [./archive/print_export_20261012/](./archive/print_export_20261012/)*
 
@@ -208,6 +205,11 @@ This file tracks all major tracks for the project. Each track has its own detail
   Specified a Supabase stack that does not exist and was never adopted. The monorepo runs a provider-neutral platform (Postgres + Drizzle via `@reading-advantage/db`, S3-compatible storage via `@reading-advantage/storage`, tRPC via `@reading-advantage/api`, first-party auth via `@reading-advantage/auth`), and direct `@supabase` imports are denylisted by architecture enforcement.
   **Replaced by:** `measure/tracks/workbook_content_versioning_20260711` in the **reading-advantage-monorepo** repo — "Workbook Publishing Platform and Ecosystem Import", which imports this repo as `apps/workbooks`.
   *Status: archived, not implemented (replaced by the monorepo track workbook_content_versioning_20260711); marker [ ] so no tool reads it as active (2026-11-28)*
+
+- [x] **Track: Storytime Advantage Level 2 Unit 2 (weeks 9 to 16): the week texts, the picture list for Forge, the Thai parts for Daniel's check, the unit scope change of the makers, the print build with the unit 1 makers, and the hand-offs; unit 1 first; print-ready 2026-12-08 (internal). Series plan: `measure/storytime-series-plan.md`.** *(Completed: 2026-11-29)*
+  *Link: [./archive/storytime_l2_unit2_20261106/](./archive/storytime_l2_unit2_20261106/)*
+  *Storytime Advantage Level 2 Unit 2 (Anuban 3, weeks 9 to 16): the 8 week texts in English with a Thai draft (staged in content/storytime/drafts/l2/ until the unit scope change), the picture list for Forge through the PM, the Thai parts for Daniel's check, the unit scope change of the unit 1 makers and the move into content/storytime/l2/, the print build with the existing makers, and the hand-offs. Unit 1 stays first. Print-ready target 2026-12-08 (internal).*
+  *Note: Final acceptance PASS at d3d1a6bf on 2026-11-29 (role gate printed "PASS: final-acceptance gate passed"; retry_recommendation none). Phase 6 accepted at fa951ac2 (checkpoint 615fb09a, Task 6.8 d3d1a6bf). No Review B, Review C, or adversarial result: the track has no auth, user input, UI, or network write. Open outside the gate: m-3 and m-7 (Daniel's Thai word), n-4 (PM default), tech debt F4, F8, F9, F15, F16, F17, the printer order (Daniel's money gate), and the phone scan (print track, First print run).*
 
 - [x] **Track: Origins 3.1 Teacher's Manual for the new Primary app: app text, a new app section, Thai fixes, and an A4 office-print PDF; draft 2026-10-23, final 2026-10-26.** *(Completed: 2026-11-28)*
   *Link: [./archive/teacher_manual_app_20261020/](./archive/teacher_manual_app_20261020/)*

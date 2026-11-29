@@ -1,0 +1,31 @@
+closeout steward log, track storytime_l2_unit2_20261106, pre-closeout HEAD d3d1a6bf, 2026-11-29
+
+Final acceptance: final-acceptance-d3d1a6bf.json, status pass, audited_head_sha equals HEAD d3d1a6bfab4b14e44fa277d158cf2a43100e1644.
+Steps: report.md refreshed; metadata.json status done, completed 2026-11-29, N2 and N3 added;
+git mv to measure/archive/; tracks.md entry moved to Archived Tracks; manifest written.
+Plan edit (closeout scope): the Task 5.5 and Task 5.5e lines got commit evidence (75767f70, bcd5382c, ef2fdb3c, 3d487602),
+because the closeout checker reported "completed plan task lacks commit SHA". No other plan text changed. Plan Thai count stays 5.
+A9: no test reads the plan at the old path. The hits are two one-off record scripts (record_t27p3_t28.py, record_images_2_8.py) and historical text. No reference fix was needed.
+Post-move test gate (closeout-tests-summary.txt): 88 files passed, 2134 tests passed, exit 0.
+
+Closeout checker output (python3 measure_interphase_checks.py closeout --track storytime_l2_unit2_20261106):
+INFO: no measure/generated folder, skipping the generated freshness check
+PASS: closeout checks passed
+(The first run failed on the two plan lines named above; the run after the fix passed.)
+
+Left out of the commit: measure/runs/storytime_l2_unit2_20261106/__pycache__/ (3 .pyc files; build cache; 2 hold Thai bytes).
+Facts changed: Phase 6 accepted at fa951ac2; track done and archived 2026-11-29; no price, date, or number changed.
+Open items: m-3 and m-7 (Daniel's Thai word), n-4 (PM default), tech debt F4, F8, F9, F15, F16, F17, printer order (Daniel's money gate), phone scan (print track, First print run).
+
+MEASURE_AGENT_RESULT
+role: closeout
+status: complete
+track: storytime_l2_unit2_20261106
+phase: closeout
+commits: the closeout commit "measure: close out storytime_l2_unit2_20261106 (track_id: storytime_l2_unit2_20261106)"
+tests_run: heavy-run vitest storytime-*, covers-*, print-pdfx after the move: 88 files, 2134 tests, exit 0; closeout checker: PASS
+files_changed: track folder moved to measure/archive/; measure/tracks.md; archive metadata.json; archive plan.md (2 evidence lines); report.md; closeout manifest; run folder files; this log
+plan_updates: Task 5.5 and 5.5e lines got commit SHAs; track archived; registry line moved to Archived Tracks
+known_failures: none
+handoff: open items outside the gate: m-3 and m-7 (Daniel's Thai word), n-4 (PM default), tech debt F4 F8 F9 F15 F16 F17, printer order (Daniel's money gate), phone scan (print track First print run). No push done.
+END_MEASURE_AGENT_RESULT

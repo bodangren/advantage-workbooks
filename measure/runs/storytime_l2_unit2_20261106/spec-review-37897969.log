@@ -1,0 +1,45 @@
+Spec review round 2, track storytime_l2_unit2_20261106, phase track setup.
+Audited head: 37897969dc7035198840b31194a26ac29c483e6a. Confirmed equal to git rev-parse HEAD before the review.
+
+## Inputs read
+
+- measure/tracks/storytime_l2_unit2_20261106/spec.md and plan.md in full (revised text at HEAD).
+- git show 37897969 (the revision diff; spec.md, plan.md, spec-review.md only).
+- The round 1 result measure/runs/storytime_l2_unit2_20261106/spec-review-f1c041ec.json (F1 Blocker, F2 Nit).
+- The review standard at ~/.agents/skills/measure/references/spec-review.md and the contracts at ~/.agents/skills/measure-orchestrator/references/contracts.md.
+- dashboard/lib/storytime/print/card-kit.ts (cardPictureMatch, storytimeCardPictureMatchLines, cardSpecialSource), dashboard/lib/storytime/files.ts (readLevelCardPictures line 118), content/storytime/l2/print/card-pictures.json (31 entries), metadata.json.
+
+## Checks
+
+1. F1 closure: closed. Task 2.1 authors card-pictures-u2.json (word, first week, fixed-end prompt per none card) and gates on CARD_MATCH_U2 exit 0 with 0 none lines. Tasks 2.2, 2.3, 2.5, 2.6, 2.7, 2.8 carry the card rows into the list, the brief, the paid render go, the refresh after the English approval, the delivery check, and Daniel's look. Task 5.2 stops on a none line until the PM records a named reason with Daniel's words. Spec FR-4.3 to FR-4.6, FR-6.4, FR-6.8, FR-7.3, D13, and question 6 record the rule. New Terms define Picture-type card and Card picture entry.
+2. F2 closure: closed. STAGE_CHECKS ends with an awk step that counts a print-missing warning after a st2/9 to st2/15 week key and exits 1 above 0. FR-2.7 states the machine check, FR-3.3 exempts st2/16, Task 1.9 repeats it. The author measured the three states at f1c041ec (plan.md lines 139 to 144).
+3. Fail-closed probe at HEAD: the STAGE_CHECKS command ran and exited 0 with the st2/8 print-missing warning in the report. The WARN line format and the st2/8 week key match the awk patterns; the st2/8 warning correctly passes. The ERE (9|1[0-5]) is valid awk; exit n>0 exits 0 with n unset.
+4. CARD_MATCH_U2 fails closed: a none line sets exit 1; a missing card-pictures-u2.json merges unit 1 only, so unmatched cards still yield none lines; missing staged weeks fail the cp under set -e. Color and number cards return the special sources patch and dots, so they need no entry, as FR-4.3 says.
+5. PICTURE_CHECK_U2 fails closed: set -e propagates the checker exit; the author measured exit 2 on an empty delivery folder; the card-pictures.json link is removed before the merge.
+6. The owner gates stay open tasks: 1.12, 2.5, 2.8, 3.3, 5.3, 5.6 are all '[ ]'; 2.7 and 5.2 stop for Daniel's words.
+7. No new open decision: questions 1 to 6 each carry a default; D13 and question 6 decide the reuse rule; the card prompt style is fully specified, so the entry text is authored content, not an open design choice.
+8. metadata.json: estimated_tasks 45 vs 47 task lines (grep count); deviation_notes says 5 questions, spec.md lists 6. Judged a Nit (F3).
+9. One pre-existing STAGE_CHECKS edge found by the probe: a mktemp failure leaves T unset and the check still runs against the real repository, so the gate can pass without reading the staged weeks. Judged a Nit (F4); the structure predates this revision.
+
+## Verdict
+
+F1 and F2 are closed. No Blocker. Two Nits (F3, F4). Status: pass.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+phase: track setup
+track: storytime_l2_unit2_20261106
+audited_head_sha: 37897969dc7035198840b31194a26ac29c483e6a
+status: complete
+result: pass
+commits: none
+tests_run: STAGE_CHECKS probe (plan.md line 33, no staged files) -> exit 0, 8 packages, 0 failed checks, 1 warning (st2/8 print-missing); grep task count -> 47; json.load card-pictures.json -> 31 entries
+files_changed: measure/runs/storytime_l2_unit2_20261106/spec-review-37897969.json; measure/runs/storytime_l2_unit2_20261106/spec-review-37897969.log
+plan_updates: none (report-only)
+blocking_findings: none
+nonblocking_findings: F3 [Nit] metadata.json: estimated_tasks 45 vs 47 task lines in plan.md, and deviation_notes says 5 questions while spec.md lists 6. Rationale: stale bookkeeping; Task 6.7 sets the counts at closeout. | F4 [Nit] plan.md Gate commands STAGE_CHECKS: a mktemp -d failure leaves T unset and the check-weeks call still runs with WORKBOOKS_ROOT empty against the real repository, so the gate can pass without reading the staged weeks. Rationale: probe at HEAD; needs a mktemp failure, and the structure predates this revision.
+retry_recommendation: none
+confidence: high
+dispositions: none
+handoff: Round 2 pass. F1 and F2 are closed and verified against the code and a live probe. The two Nits need no change before Phase 1; fix F3 at the Task 6.7 closeout or earlier, and F4 can ride with any later gate edit. No CONTEST items this round. Next: the orchestrator can start Phase 1 (Task 1.1, the stage baseline) after the round 2 section lands in spec-review.md.
+END_MEASURE_AGENT_RESULT

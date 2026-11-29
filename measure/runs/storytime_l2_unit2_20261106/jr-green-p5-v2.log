@@ -1,0 +1,38 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (task 5.5, proof v2 build)
+status: complete
+phase_base_sha: 634379f3e10d5bcfd608cb99f99c75760f7590cb
+role_base_sha: 66f2ba6ccc11455f7f5f13629dec3576bc6230c5
+final_head: c6b531800996393d761610aacca7d00e0847a465
+commits: c6b53180 (plan Task 5.5 evidence line and t55-v2-* run notes)
+tasks:
+  5.5: stays [~]; done-when is the audit gate with 0 blockers and 0 majors; the proof v2 is built and the re-audit (J1) follows. Open: Forge pictures (M-2, M-3, M-4, M-5, m-4, m-5); Thai fix check (Daniel); m-7 and m-3 (Daniel).
+folder: ~/Desktop/handoff/storytime-l2u2-proof-v2-2026-11-27/ (109 files, sha256sum -c 109 of 109 OK)
+manifest_sha256: 74b5ae2b17b1344d4d6e862945cbec693360775632f7df01ddf3ed8cf5a0ae75
+print folder: ~/Desktop/print-ready/storytime/proof-l2u2-v2/ (v1 untouched)
+builds (each in its own heavy-run, exit 0):
+  student book --final --weeks 9..16 --version 2: 136 pages, PDF/X-1a
+  8 drafts make-manual-pdf --file <week> --lang th --book-pages --loops (rebuilt at 66f2ba6c into ~/.cache/p5-v2/drafts; a first try with --share gave 178 differences because the print build prints no share part; drafts then rebuilt without --share)
+  Thai teacher book --lang th --loops --version 2 --drafts <rebuilt>: 233 pages, text gate 0 differences in weeks 9 to 16
+  14 color A3 readers --final --a3-color --version 2: 12 pages each, 14 cover pages passed
+  readers fold test --final --workbook: 84 pages; fold-test lead sheets (print line): 2 pages
+  card kit --weeks 9..16: A5 10, A6 47, stickers 1; 99 picture cards, 0 none
+  teacher cover --level 2 --unit 2 --print --version 2: 2 pages
+  student cover: the v2 file of covers-l2u2-v2 (cover maker and data unchanged after 2d614b5e); copied, not rebuilt
+gates:
+  PRINT_GATE: exit 0 on 8 of 8 PDF/X-1a files
+  pdffonts: all embedded, 0 Type 3
+  QR: 44 of 44 (student book 28 via check-qr on a temp root with weeks 9..16; A3 readers 14; student and teacher cover LINE codes 2)
+  contact sheets: 683 pages on 61 sheets
+  unit 1 printer package MANIFEST sha256 042c52e3ea78cae6238b7f1b314ac7cfff470c9a19decab0d8ed87f5c73e50ba before and after; v1 handoff MANIFEST 1707006c... unchanged
+audit checks: B-1 (p133 apple, egg, elephant, ant; key p228 matches); M-1 (smallest top margin 1.78 mm at 300 dpi, d 2.03, f 1.86); M-6 (p43/44, p115/116 word lists); m-6 (D4.D5 on 7 pages); m-8 (dictated word not on its page); m-2, m-9, m-10, m-1 done in README and files.
+deviations:
+  - Ghostscript opens temp files only under /tmp (TMPDIR in ~/.cache failed with "Could not open temporary file"), so the builds used the default temp folder and removed their files after each run; /tmp had 3.9 GB free throughout.
+  - The A3 reader QR decode needs 60 dpi: jsQR fails on the large modules at 150 dpi and above. The script is t55-v2-qr-extra.ts.
+  - Task text said the readers fold test; the build also made the 2-page lead sheet for m-2.
+tests: none run (no code changed).
+facts changed: Level 2 Unit 2 proof v2 built (136-page student book, 233-page teacher book); no price, date, or claim moved.
+handoff: the re-audit (J1) of the failed items and one full pass of C and D; Daniel's Thai fix check; the Forge picture request.
+END_MEASURE_AGENT_RESULT

@@ -1,10 +1,11 @@
 # Report: storytime_l2_unit2_20261106 (Storytime Advantage Level 2 Unit 2, weeks 9 to 16)
 
-Date: 2026-11-29 (state after the PM decisions of 14:40). Author: the Workbooks orchestrator session (Task 6.7 refresh by the Jr Green role). Plan: `measure/tracks/storytime_l2_unit2_20261106/plan.md`. This report replaces the report of 2026-11-29 (early).
+Date: 2026-11-29 (state at closeout, HEAD d3d1a6bf). Author: the closeout steward (refresh of the Task 6.7 report by the Jr Green role). Plan: `measure/archive/storytime_l2_unit2_20261106/plan.md` (archived at closeout). This report replaces the report of 2026-11-29 14:40.
 
 ## What is done
 
-- Phases 1 to 5 are accepted. Phase 4 passed at 0fc6fccf (the PM decision sends F4, F8, F9, and F16 to tech debt). Phase 5 passed at bcd5382c: phase acceptance round 3 (`phase-acceptance-p5-r3-bcd5382c.json`) and Review A round 3 both PASS. The Phase 5 checkpoint is commit dba8d683. Phase 6 is open.
+- Phases 1 to 5 are accepted. Phase 4 passed at 0fc6fccf (the PM decision sends F4, F8, F9, and F16 to tech debt). Phase 5 passed at bcd5382c: phase acceptance round 3 (`phase-acceptance-p5-r3-bcd5382c.json`) and Review A round 3 both PASS. The Phase 5 checkpoint is commit dba8d683. Phase 6 is accepted at fa951ac2: Review A of Phase 6 and the phase acceptance both PASS (`phase-acceptance-p6-fa951ac2.json`), the checkpoint is commit 615fb09a, and Task 6.8 is closed in commit d3d1a6bf.
+- Final acceptance passes at d3d1a6bf (`final-acceptance-d3d1a6bf.json`, retry_recommendation none, confidence high). The role gate printed `PASS: final-acceptance gate passed`. The audited head equals the pre-closeout HEAD.
 - Phase 5 took three rounds. Review A round 1 failed on F1 (the unit 2 step map); commit 330544ec fixed it. Acceptance round 2 failed on PA-P5-1 (the QR scope text); commit 7dcb7565 amended the criteria to the audited print design.
 - The 8 week files of unit 2 are in `content/storytime/l2/w09.json` to `w16.json` (moved on 2026-11-25, commit c72e98ef). Daniel approved the English (2026-11-07), the pictures (2026-11-11), the song picks, the Thai (2026-11-25), and the Thai fix check (2026-11-28, all 29 new lines stand).
 - The makers take the unit from the week data. Unit 1 outputs stay byte-equal to the phase base. Unit 1 `song.mp4`, `song-phone.mp4`, and the printer package MANIFEST are unchanged.
@@ -28,40 +29,32 @@ Date: 2026-11-29 (state after the PM decisions of 14:40). Author: the Workbooks 
 - Forge spend for unit 2: 0.53 USD of the 0.75 USD stop (the first request 0.27, r2 and r3 0.21, r4 0.05).
 - Project memory is updated (Task 6.6).
 
-## What waits
+## What waits (open items outside the gate)
 
-- The phone scan: a person scans one printed page of each week 9 to 15 and opens /th/st/2/16 with a phone. This is now a task of the first print run (print track `storytime_print_r1_20261025`, section "First print run"). The Storytime books have no print date in 2026.
-- Task 6.7: closed with the PM order of 2026-11-29 at 14:40 ("Then 6.7 report").
-- Task 6.8: the Phase 6 verification, then the Phase 6 acceptance.
-- The final acceptance and the closeout (archive, registry, and final metadata) by the closeout steward.
-- The printer order is Daniel's money gate. The PM opens it.
-- Open minor findings that do not block the gate:
-  - m-3 and m-7 wait for Daniel's Thai word.
-  - n-4 is a PM decision (default: print as is).
-  - m-4 (2 reader pictures) was redrawn by Forge r3 and placed in the print files and the app (Task 6.3b). The PM ordered the m-4 and m-5 fixes on 2026-11-29 at 01:10.
+- m-3 and m-7 wait for Daniel's Thai word. The PM default stands: print as in unit 1.
+- n-4 is a PM decision. The default stands: print as is.
+- Tech debt F4, F8, F9, F15, F16, and F17 stay open in `measure/tech-debt.md`.
+- The printer order is Daniel's money gate. The PM opens it. The print set is in Drive: https://drive.google.com/drive/folders/1_pyBtl_ZNJSDSPOo4G4TEJvXFv7FGMZl.
+- The phone scan waits for the first print run. A person scans one printed page of each week 9 to 15 and opens /th/st/2/16 with a phone. The task is in the print track `storytime_print_r1_20261025`, section "First print run". The Storytime books have no print date in 2026.
 
 ## Close-out steps
 
-1. Tasks 6.4, 6.5, and 6.7 are closed (2026-11-29).
-2. Close Task 6.8 and run the Phase 6 acceptance.
-3. Run the final acceptance.
-4. Closeout by the closeout steward: archive the track, update `measure/tracks.md`, and set the final `metadata.json` status.
+1. Tasks 6.4, 6.5, 6.7, and 6.8 are closed (2026-11-29).
+2. Phase 6 is accepted at fa951ac2.
+3. Final acceptance passes at d3d1a6bf.
+4. Closeout by the closeout steward: the track moves to `measure/archive/`, the registry line moves to Archived Tracks, and `metadata.json` holds status done with the completion date 2026-11-29.
 5. The PM opens the printer order as Daniel's money gate.
 6. At the first print run, a person does the phone scan of the QR codes.
 
 ## Facts changed
 
-Since the early report of 2026-11-29:
+Since the report of 2026-11-29 at 14:40:
 
-- Status: Phase 5 is accepted at bcd5382c (checkpoint dba8d683). It was open.
-- Status: the final print set exists (`print-files.md`; hand-off MANIFEST `af00ad1c…`). The proof v4, v5, and v6 builds are closed.
-- Status: the audit gate passes. `approval.print` of w09 to w16 holds the record (commit b869652e).
-- Status: the A6 card kit fixes M-5 and n-5 to n-8 are placed. The v6 re-check passed.
-- Status: the app pictures (Task 6.3b) and the app packages (Task 6.4) are built. Monorepo loaded the weeks 9 to 16 packages and closed its card at 04:52 (`4a1fa894c`). Task 6.4 is closed.
-- Status: the QR check of Task 6.5 is a machine check. 28 of 28 printed codes decode, and 22 distinct addresses (weeks 9 to 16) answer `200` after the sign-in redirect with the right week and unit. Task 6.5 is closed. The phone scan moved to the first print run.
-- Status: the card pictures for Monorepo are handed off (MANIFEST `b6ae3225…`).
-- Status: the phone scan scope is weeks 9 to 15 on a printed page and /th/st/2/16, at the first print run. It was a task of this track.
-- Numbers: Forge spend for unit 2 is 0.53 USD of the 0.75 USD stop (was 0.27 USD).
-- Numbers: `actual_tasks` is 71 (unchanged by this refresh).
-- Dates: none changed. The print-ready target of 2026-12-08 stays.
-- Names and prices: none changed. The word clips and sentence clips cost 0 USD on the MiniMax plan.
+- Status: Phase 6 is accepted at fa951ac2 (checkpoint 615fb09a). It was open.
+- Status: Task 6.8 is closed (d3d1a6bf).
+- Status: final acceptance passes at d3d1a6bf. The track is done and archived on 2026-11-29.
+- Status: the unit 2 print set, the app packages, and the card pictures stay as handed off. Their hand-off folders and MANIFEST values do not change.
+- Numbers: `actual_tasks` is 71 (unchanged). Forge spend for unit 2 is 0.53 USD of the 0.75 USD stop (unchanged).
+- Dates: none changed. The print-ready target of 2026-12-08 stays. The Storytime books have no print date in 2026.
+- Names and prices: none changed.
+- Open items: m-3 and m-7 (Daniel's Thai word), n-4 (PM default), tech debt F4, F8, F9, F15, F16, and F17, the printer order (Daniel's money gate), and the phone scan (print track, First print run).

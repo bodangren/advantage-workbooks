@@ -1,0 +1,6 @@
+closeout post-move test gate, HEAD d3d1a6bf, 2026-11-29
+cmd: TMPDIR=/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/storytime-*.test.ts __tests__/covers-*.test.ts __tests__/print-pdfx.test.ts'
+ Test Files  88 passed (88)
+      Tests  2134 passed (2134)
+   Duration  465.47s
+EXIT=0

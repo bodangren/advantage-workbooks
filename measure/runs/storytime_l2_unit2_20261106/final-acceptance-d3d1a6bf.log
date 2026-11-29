@@ -1,0 +1,35 @@
+Final acceptance, track storytime_l2_unit2_20261106, audited head d3d1a6bfab4b14e44fa277d158cf2a43100e1644.
+Route: claude-agent/sonnet#xhigh. Baseline: f1c041ece422273a3ebe3d754d011fec48d2a388 (first commit of the track).
+HEAD at the start and at the end: d3d1a6bf. The audit changed no file except this log and the result JSON.
+
+Gates at HEAD (each in one heavy-run; Thai stripped from the captures):
+- PROJECT_LINT: exit 0.
+- PROJECT_CHECKS: exit 0. Summary: 16 package(s), 0 failed check(s), 12 warning(s). tsc --noEmit in the same command: exit 0.
+- PROJECT_TESTS (TMPDIR=/tmp): exit 0. Test Files 88 passed (88). Tests 2134 passed (2134). The F9 rerun was not needed.
+- cd dashboard && npx tsc --noEmit: exit 0.
+
+Process checks:
+- measure_interphase_checks.py status: incomplete_phases 0.
+- 71 task lines in the phase sections and 5 Waits lines: all [x] with commit evidence. No [~] and no [ ].
+- Phase acceptance: Phase 1 and Phase 3 71721e0d; Phase 2 33aa91ee; Phase 4 0fc6fccf; Phase 5 bcd5382c (r3); Phase 6 fa951ac2. Each baseline is an ancestor of its audited head. Each audited head is an ancestor of HEAD.
+- Later commits 615fb09a and d3d1a6bf change 8 paths: the plan and 7 files under measure/runs/storytime_l2_unit2_20261106/. All are covered.
+- Unit 1 unchanged: song.mp4 4c88951f..., song-phone.mp4 74ccefed..., printer MANIFEST 042c52e3... (5 of 5 OK).
+- Print set: 22 of 22 SHA-256 values of print-files.md match. Hand-off MANIFEST 25 of 25 OK. App packages 642 OK. Picture manifest 459 of 459 OK.
+- A5, A6, A9: no false claim, no registry overstatement, no archived-path test reference.
+
+Nonblocking findings: N1 (Phase 1 has a withdrawn earlier pass), N2 (no Review B, Review C, or adversarial result), N3 (card-kit.ts changed while the print track is shelved), N4 (report.md is stale on Phase 6), N5 (accepted open items), N6 (quoted maker output). See the result JSON.
+
+RESULT: PASS
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: storytime_l2_unit2_20261106
+phase: track review
+commits: none
+tests_run: PROJECT_LINT exit 0; PROJECT_CHECKS exit 0 (16 packages, 0 failed checks, 12 warnings, tsc exit 0); PROJECT_TESTS exit 0 with TMPDIR=/tmp (88 files, 2134 tests); npx tsc --noEmit exit 0
+files_changed: measure/runs/storytime_l2_unit2_20261106/final-acceptance-d3d1a6bf.json; measure/runs/storytime_l2_unit2_20261106/final-acceptance-d3d1a6bf.log
+plan_updates: none (gate-only role; plan, registry, metadata, and archive state not edited)
+known_failures: none
+handoff: Route to measure-closeout. Before the archive move, the closeout step should refresh report.md (it says Phase 6 is open; Phase 6 was accepted at fa951ac2, Task 6.8 closed at 615fb09a), set metadata.json status to done with the completion date, and collapse the tracks.md entry. Record N2 (no Review B, Review C, or adversarial result) and N3 (card-kit.ts change while the print track is shelved) as deviations. Open items that stay outside the gate: m-3 and m-7 (Daniel's Thai word), n-4 (PM default), tech debt F4, F8, F9, F15, F16, F17, the printer order (Daniel's money gate), and the phone scan (print track, First print run).
+END_MEASURE_AGENT_RESULT

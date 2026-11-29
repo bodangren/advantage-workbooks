@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "track": "storytime_l2_unit2_20261106",
+  "role": "closeout",
+  "date": "2026-11-29",
+  "pre_closeout_head": "d3d1a6bfab4b14e44fa277d158cf2a43100e1644",
+  "audits": {
+    "final_acceptance": {
+      "result_file": "measure/runs/storytime_l2_unit2_20261106/final-acceptance-d3d1a6bf.json",
+      "log_file": "measure/runs/storytime_l2_unit2_20261106/final-acceptance-d3d1a6bf.log",
+      "status": "pass",
+      "audited_head_sha": "d3d1a6bfab4b14e44fa277d158cf2a43100e1644",
+      "audited_head_equals_pre_closeout_head": true,
+      "retry_recommendation": "none",
+      "confidence": "high",
+      "role_gate": "PASS: final-acceptance gate passed (run by the orchestrator)"
+    },
+    "phase_acceptances": {
+      "phase_6": "measure/runs/storytime_l2_unit2_20261106/phase-acceptance-p6-fa951ac2.json (PASS at fa951ac2; checkpoint 615fb09a; Task 6.8 d3d1a6bf)",
+      "phase_5": "measure/runs/storytime_l2_unit2_20261106/phase-acceptance-p5-r3-bcd5382c.json (PASS at bcd5382c, round 3)",
+      "phase_4": "measure/runs/storytime_l2_unit2_20261106/phase-acceptance-p4-0fc6fccf.json (PASS at 0fc6fccf)"
+    },
+    "not_run": [
+      "Review B, Review C, and adversarial testing (deviation N2): the track has no auth, user input, UI, or network write; final acceptance accepted it"
+    ]
+  },
+  "plan_state": {
+    "in_progress_tasks": 0,
+    "space_tasks": 0,
+    "human_gated_tasks_without_owner": 0,
+    "a5_false_claim_check": "plan text checked by final acceptance at d3d1a6bf (rg for PASS= and all-checks-pass phrases) and by the closeout checker; no hit",
+    "a6_registry_check": "tracks.md entry carries the metadata description and states the audit state without an overstatement"
+  },
+  "commands": [
+    "git rev-parse HEAD -> d3d1a6bfab4b14e44fa277d158cf2a43100e1644",
+    "grep -rn 'measure/tracks/storytime_l2_unit2_20261106' (repo, ts tsx sh py mjs js md json) before the move",
+    "git mv measure/tracks/storytime_l2_unit2_20261106 measure/archive/storytime_l2_unit2_20261106",
+    "python3 -m json.tool measure/archive/storytime_l2_unit2_20261106/metadata.json",
+    "TMPDIR=/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/storytime-*.test.ts __tests__/covers-*.test.ts __tests__/print-pdfx.test.ts' (after the move; summary in measure/runs/storytime_l2_unit2_20261106/closeout-tests-summary.txt)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/Workbooks --track storytime_l2_unit2_20261106 (output in measure/runs/storytime_l2_unit2_20261106/closeout-d3d1a6bf.log)"
+  ],
+  "metadata": {
+    "status": "done",
+    "completed": "2026-11-29",
+    "updated_at": "2026-11-29",
+    "deviation_sentences_added": ["N2", "N3"]
+  },
+  "registry": {
+    "removed_from_active": true,
+    "archived_entry": "measure/tracks.md, Archived Tracks, link ./archive/storytime_l2_unit2_20261106/",
+    "description_equals_metadata": true
+  },
+  "a9_archived_path_references": {
+    "scan": "grep for the fixed path measure/tracks/storytime_l2_unit2_20261106/ before the move",
+    "hits_in_tests_scripts_support": [
+      "measure/runs/storytime_l2_unit2_20261106/record_t27p3_t28.py:12 PLAN_REL (one-off record script of Task 2.7; not a test, not run by any gate)",
+      "measure/runs/storytime_l2_unit2_20261106/record_images_2_8.py:13 PLAN_REL (one-off record script of Task 2.8; not a test, not run by any gate)"
+    ],
+    "hits_in_dashboard_tests_or_lib": [],
+    "hits_in_historical_text": [
+      "measure/tracks/storytime_l2_unit2_20261106/plan.md and spec-review.md (the archived files themselves)",
+      "measure/runs/storytime_l2_unit2_20261106/*.json and report.md (audit and role result text, historical)",
+      "measure/runs/book_covers_20261007/*.json (historical audit text of another track)"
+    ],
+    "fixes_applied": "none needed: no test reads the plan at the old path; the dashboard tests read measure/runs/<track>/ files only, and measure/runs is not moved",
+    "post_move_test_gate": "see commands; summary in closeout-tests-summary.txt"
+  },
+  "retained_evidence": [
+    "measure/archive/storytime_l2_unit2_20261106/ (spec.md, plan.md, metadata.json, index.md, spec-review.md, forge-brief.md)",
+    "measure/runs/storytime_l2_unit2_20261106/ (all tracked files; final-acceptance-d3d1a6bf.json and .log; phase acceptance and review results; report.md; print-files.md; t65-qr-live.md)"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifacts to delete. Nothing was deleted.",
+    "left_out_of_commit": [
+      "measure/runs/storytime_l2_unit2_20261106/__pycache__/ (3 .pyc files; build cache; 2 hold Thai bytes)"
+    ]
+  },
+  "open_items_outside_the_gate": [
+    "m-3 and m-7 wait for Daniel's Thai word",
+    "n-4 is a PM decision (default: print as is)",
+    "tech debt F4, F8, F9, F15, F16, F17 (measure/tech-debt.md)",
+    "the printer order is Daniel's money gate (print set in Drive folder 1_pyBtl_ZNJSDSPOo4G4TEJvXFv7FGMZl)",
+    "the phone scan belongs to the print track storytime_print_r1_20261025, First print run"
+  ]
+}

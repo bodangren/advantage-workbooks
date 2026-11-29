@@ -1,0 +1,49 @@
+Spec review round 1, track storytime_l2_unit2_20261106, phase track setup.
+Audited HEAD: f1c041ece422273a3ebe3d754d011fec48d2a388. Confirmed: .git/refs/heads/master holds the same sha.
+Reviewer: measure-spec-review subagent, model glm-5.3-flash (volcengine-agent-plan). Author model: claude-code/claude-opus-5-5[1m].
+Standard read at ~/.agents/skills/measure/references/spec-review.md. Contracts read at ~/.agents/skills/measure-orchestrator/references/contracts.md.
+Shell permission was denied in this session; the reviewer used only read, grep, and glob. The reviewer ran no gate command; the gate claims of the plan carry the planning session's measured baseline at 504fb6a2.
+
+### What this track proposes
+
+This track builds Level 2 Unit 2 of Storytime Advantage (weeks 9 to 16): eight week packages staged in content/storytime/drafts/l2/ and checked by a stage-root gate, the Forge picture list and brief through the PM session, and Daniel's owner gates for the English text, the pictures, the Thai, and the print proof. A Phase 4 code change makes the unit 1 print makers read the unit from meta.unit, adds the letters d, e, h, f, and g to the tracing guides, fixes two checks of tech debt 2026-11-05, and moves the staged files into content/storytime/l2/ after the unit 1 print order of 2026-11-25. Phase 5 builds the print files with the existing makers; Phase 6 hands off the songs, the book audio, the app packages, and the QR check. Print-ready target 2026-12-08; no file under content/storytime/l2/ or dashboard/ changes before the unit 1 print order.
+
+### How the current system works, per this spec
+
+The system ships Level 2 Unit 1 as eight week files in content/storytime/l2/, validated by StorytimeWeekSchema and check-weeks.ts. The print makers in dashboard/scripts/storytime read every week file of the level folder and pin unit 1 values: the student book title and file name, the map sticker, the benchmark label, the card kit title, and step-map-u1.json. Three unit 1 tests pin the counts (8 weeks, a 227-row picture list, and the committed list equal to the maker output), so a new week file in that folder breaks them. Paid Forge renders and Lyria songs need Daniel's go, only Daniel checks Thai, and the phoneme fields come from his 45-sound bank.
+
+### Findings
+
+- F1 [Blocker] spec.md FR-6.2, plan.md Phases 2 and 4: the unit 2 card picture entries have no authoring task, owner, or default. The card picture file is hand-authored content (one word, week, and Forge prompt per card; readLevelCardPictures, dashboard/lib/storytime/files.ts line 118; the CP-8 test, dashboard/__tests__/storytime-print-card-pictures.test.ts line 227, counts 196 book rows plus 31 card rows), the card kit prints an empty labelled box for an undelivered card row and does not fail (dashboard/lib/storytime/print/card-kit.ts line 474), and FR-4.3 keeps the unit 2 card rows out of the Phase 2 picture list and the Forge brief. No task authors the unit 2 entries, adds them to the Forge brief and the paid renders, or checks their delivery. Rationale: a design choice (which unit 2 words get card pictures, and the prompt text) is left to the implementer; the Phase 5 card kit then prints cards without pictures, a silent quality drop against unit 1 that no gate catches.
+- F2 [Nit] plan.md STAGE_CHECKS, spec.md FR-2.7: the per-week gate condition 'no print-missing warning' is not machine-checked. STAGE_CHECKS tests only the check-weeks exit code and the count of FAIL lines, so the warning condition relies on the executor reading the report. Rationale: a checker that runs only the gate command can accept a week that shows the warning.
+
+### What the reviewer checked
+
+- HEAD equals audited_head_sha.
+- FR-1.2 claims verified in the source: readLevelWeeks (files.ts lines 67 to 82) reads every w<nn>.json of the level folder; the h1-classes test line 44 expects 8 weeks; the card-pictures test lines 227 to 231 expect 227 rows equal to the maker output.
+- STAGE_CHECKS fails closed: check-weeks exits 1 on any FAIL (plan line 32); a broken cp or mktemp chain leaves rc nonzero before the npx call, so the final test fails; the stage root is removed on every path. PICTURE_LIST_U2 removes the two output links before the maker runs, so no write reaches a unit 1 file through a link. The plan records a measured clean run at 504fb6a2.
+- Scope table verified against design section 2 (archive design.md lines 153 to 160): elements 8 to 14, the HF words, the frames, the Starters topics, and the week 16 review with Benchmark 2 (mid-year) all match.
+- D3 verified: sequence.json lines 323 to 328 put 'are, has, cannot' at level 2 week 9 (the design table put 'cannot' in week 6). D6 verified: week 4 taught 'this'.
+- Bank ids verified in the phoneme manifest: P06, P07, P10, P12, P26, P27, P29, P04, P02, P03 match the scope table.
+- FR-2.2 matches design 6.1 to 6.3: VC and CVC only, at least 90 percent decodable, at most 3 new sight words, 8 pages, 2 to 5 words a page, read-along 20 to 35 words (39 to 40 with a 5-word frame), frame at least 8 times, 92 to 108 bpm, no sung letter name or onset (S25), no 'children' in the style brief.
+- D11 verified: .gitignore line 37 ignores content/storytime/*/print/pictures/.
+- Dates verified against the unit 1 dates (11-16 sitting, 11-20 release proof, 11-24 approval, 11-25 print order) and the series plan section 5.3: Phase 4 starts 11-26; Phase 2 and 3 write only under drafts/ and the track folder before the print order; print-ready 12-08 matches the series plan row.
+- Owner gates verified: five separate owner-gate tasks (English, picture look, Thai, cover go, proof) stay open until Daniel's words; no task claims his approval; paid Forge and Lyria runs wait for his go (D10); only Daniel checks Thai; the review roles get the English extract only.
+- Zoom-out verified: the track matches series plan sections 5.3 and 7, reuses the makers with the unit scope change that section 4 assigns to this track, and adds no speculative feature.
+
+Verdict: fail (1 Blocker, 1 Nit). The author fixes F1 in spec.md or plan.md; F2 can take FIX or DECLINE.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+phase: track setup
+track: storytime_l2_unit2_20261106
+audited_head_sha: f1c041ece422273a3ebe3d754d011fec48d2a388
+status: complete
+result: fail
+blocking_findings: F1 [Blocker] spec.md FR-6.2, plan.md Phases 2 and 4: the unit 2 card picture entries have no authoring task, owner, or default; the card picture file is hand-authored content (readLevelCardPictures, dashboard/lib/storytime/files.ts line 118; CP-8 counts 196 book rows plus 31 card rows), the card kit prints an empty labelled box for an undelivered card row and does not fail (dashboard/lib/storytime/print/card-kit.ts line 474), and FR-4.3 keeps the unit 2 card rows out of the Phase 2 picture list and the Forge brief; no task authors the unit 2 entries, adds them to the Forge brief and the paid renders, or checks their delivery. Rationale: a design choice (which unit 2 words get card pictures, and the prompt text) is left to the implementer, and the Phase 5 card kit then prints cards without pictures with no gate to catch it.
+nonblocking_findings: F2 [Nit] plan.md STAGE_CHECKS, spec.md FR-2.7: the per-week gate condition 'no print-missing warning' is not machine-checked; STAGE_CHECKS tests only the exit code and the FAIL-line count, so the warning condition relies on the executor reading the report. Rationale: a checker that runs only the gate command can accept a week that shows the warning.
+retry_recommendation: escalate_human
+confidence: high
+dispositions: none
+handoff: Route F1 to the track author for FIX: name the task or tasks that author the unit 2 card picture entries, add their rows to the Forge brief and the paid render go (Daniel's gate), and check their delivery with PICTURE_CHECK_U2, or record the default that the unit 2 card kit prints labelled empty boxes. F2 can take FIX or DECLINE. The staging rule, the scope table, the dates, and the owner gates pass the review. No question for Daniel; the result is not blocked on him.
+END_MEASURE_AGENT_RESULT

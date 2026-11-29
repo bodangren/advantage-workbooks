@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "storytime_l2_unit2_20261106",
+  "phase": "track review",
+  "baseline_sha": "f1c041ece422273a3ebe3d754d011fec48d2a388",
+  "audited_head_sha": "d3d1a6bfab4b14e44fa277d158cf2a43100e1644",
+  "status": "pass",
+  "summary": "The track passes final acceptance at d3d1a6bf. HEAD was d3d1a6bf at the start and at the end. All 71 task lines of the phase sections and all 5 Waits lines are [x] with commit evidence. Every phase has a passing phase acceptance, and the latest one (Phase 6, fa951ac2) is covered: the 2 later commits change only the plan and files under measure/runs/<track>/. The four live gates pass at HEAD: PROJECT_LINT exit 0, PROJECT_CHECKS exit 0 (16 packages, 0 failed checks, 12 warnings, tsc exit 0), PROJECT_TESTS exit 0 with TMPDIR=/tmp (88 files, 2134 tests, so the F9 rerun was not needed), and a separate tsc --noEmit exit 0. The unit 1 hashes are unchanged. The anti-pattern audit A5, A6, and A9 finds no false claim and no registry overstatement. There is no blocking finding. The nonblocking findings are process notes for the closeout step.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 (process, Phase 1 results): Phase 1 has 2 passing results, phase-acceptance-p1-cb712840.json and phase-acceptance-p1p3-r3-71721e0d.json. The PM audit of 2026-11-17 withdrew the cb712840 pass (finding F4 of phase-acceptance-p1-1f124ea0.json), so the controlling pass for Phases 1 and 3 is 71721e0d. The F4 text names commit 33aa91ee, which is also the audited head of the Phase 2 pass. The plan never withdrew the Phase 2 pass, and its text cites '21 accepted FAIL rows', a premise that the plan later corrected (only the st2/12 song-frame row was accepted; check-weeks now gives 0 failed checks). The Phase 2 deliverables hold at HEAD: the unit 2 picture list has 229 rows, 36 card rows, and equals the Phase 2 list as JSON; 459 of 459 selected picture files match their manifest SHA-256.",
+    "N2 (process, review scope): this track has no Review B, Review C, adversarial, UX, or orchestrator-audit result. The plan records the lighter gate scope only for Phases 1 and 3 (plan.md line 271). Phases 4 to 6 relied on Review A plus phase acceptance under the parent order 'use the lightest gates the risk allows'. I accept this: the track has no auth, no user input, no UI, and no network write; the live QR check sends GET requests to public addresses. Record it as a deviation in the closeout report.",
+    "N3 (scope, plan rule 17 and spec FR-9): the rule says not to change the Phase 8 files of the print track (card-kit.ts and its tests) until the print track closes. The print track storytime_print_r1_20261025 is shelved (PM 2026-11-27), not closed. Commits 3f38cc10 (Task 4.2, planned by FR-6.2) and 61bfe060 (Task 5.5d) change card-kit.ts. No plan line records an exception for Task 5.5d. The unit 1 outputs stay byte-equal: the snapshot tests in PROJECT_TESTS pass, and the unit 1 hashes below are unchanged.",
+    "N4 (plan truth, evidence file): measure/runs/storytime_l2_unit2_20261106/report.md says 'Phase 6 is open' and lists Task 6.8 and the Phase 6 acceptance as waiting. Phase 6 was accepted at fa951ac2 and Task 6.8 closed at 615fb09a. The report states its own date (2026-11-29, after the PM decisions of 14:40), so it is stale and not false. The closeout step must refresh it or add a dated note. metadata.json still has status in_progress (the closeout step sets done) and its deviation_notes keep older sentences such as 'audit in flight'.",
+    "N5 (accepted open items, none blocks the gate): m-3 and m-7 wait for Daniel's Thai word; n-4 is a PM decision (print as is); Review A findings F4, F8, F9, F16 went to measure/tech-debt.md by the PM decision of 2026-11-26, and F15, F17, and the song-sheet label gap are in the same row (tech-debt.md line 17, 50 lines, 0 Thai). The printer order is Daniel's money gate and is outside this track. The phone scan of the QR codes moved to the print track, section 'First print run' (PM 2026-11-29 14:40).",
+    "N6 (A5, quoted maker output): plan.md lines 320, 323, 329, 331, and 354 hold the text 'all checks pass' or 'All checks pass'. They quote maker output of the builds, not a claim about a test suite. The live gates at HEAD agree: check-weeks gives 0 failed checks. Task 1.1 (703849f) and Task 1.10 (d1822c6) give 7-character SHAs, and both resolve to commits."
+  ],
+  "evidence": [
+    "git rev-parse HEAD at the start and at the end: d3d1a6bfab4b14e44fa277d158cf2a43100e1644. Track baseline: git log --reverse -- measure/tracks/storytime_l2_unit2_20261106/ gives f1c041ece422273a3ebe3d754d011fec48d2a388 as the first commit.",
+    "PROJECT_LINT through heavy-run: exit 0 (PIPE_EXIT=0, no ESLint output).",
+    "PROJECT_CHECKS through heavy-run: exit 0; 'Summary: 16 package(s), 0 failed check(s), 12 warning(s).'; the same command ran npx tsc --noEmit and exited 0.",
+    "PROJECT_TESTS through heavy-run with TMPDIR=/tmp: exit 0; 'Test Files  88 passed (88)', 'Tests  2134 passed (2134)', duration 466.10 s. The phase 6 acceptance reports the same count. The F9 rerun with TMPDIR=/home/daniebo/.cache/tmp did not run, because all files passed in the /tmp run.",
+    "cd dashboard && npx tsc --noEmit through heavy-run: exit 0 (TSC_PIPE_EXIT=0, no output).",
+    "python3 measure_interphase_checks.py status --repo . --track storytime_l2_unit2_20261106: 'incomplete_phases: 0', 'closeout_candidates: 0'. The worktree is dirty only with files of other tracks and 'video/storytime-song/scripts/render.mjs'; none of them is a path of this track.",
+    "Plan scan: 71 task lines in the phase sections (Phase 1: 17, Phase 2: 9, Phase 3: 8, Phase 4: 4, Phase 5: 24, Phase 6: 9); 5 Waits lines; 0 lines with a marker other than [x]; every [x] task block holds a commit SHA. The count 71 equals metadata.json actual_tasks (71). No [~] and no [ ] task. The Waits lines are all [x].",
+    "Phase acceptance per phase (all status pass, baseline is an ancestor of the audited head, audited head is an ancestor of HEAD): Phase 1 and Phase 3: phase-acceptance-p1p3-r3-71721e0d.json (baselines f1c041ec and 4e32c3f6, audited 71721e0d; earlier pass cb712840 withdrawn, see N1); Phase 2: phase-acceptance-p2-33aa91ee.json (504fb6a2 to 33aa91ee); Phase 4: phase-acceptance-p4-0fc6fccf.json (35729287 to 0fc6fccf); Phase 5: phase-acceptance-p5-r3-bcd5382c.json (2217e11e to bcd5382c; the r1 a89588d8 and r2 bcd5382c results are FAIL); Phase 6: phase-acceptance-p6-fa951ac2.json (2217e11e to fa951ac2). git merge-base --is-ancestor printed 'yes' for every pair.",
+    "Path-diff command: git diff --name-only fa951ac2 HEAD. Output (8 paths): measure/runs/storytime_l2_unit2_20261106/jr-green-t68-615fb09a.log; measure/runs/storytime_l2_unit2_20261106/phase-acceptance-p6-fa951ac2.json; measure/runs/storytime_l2_unit2_20261106/phase-acceptance-p6-fa951ac2.log; measure/runs/storytime_l2_unit2_20261106/review-a-p6-cd4094e9.json; measure/runs/storytime_l2_unit2_20261106/review-a-p6-cd4094e9.log; measure/runs/storytime_l2_unit2_20261106/review-a-p6-r2-fa951ac2.json; measure/runs/storytime_l2_unit2_20261106/review-a-p6-r2-fa951ac2.log; measure/tracks/storytime_l2_unit2_20261106/plan.md. The later commits are 615fb09a and d3d1a6bf. Every path is the plan or a file under measure/runs/<track>/, so the later commits are covered. My audited HEAD equals HEAD. The scope script (Track scope rule of contracts.md) found 1378 track commits and 163 commits of other tracks in f1c041ec..fa951ac2, and 0 uncovered track paths.",
+    "Unit 1 unchanged: sha256sum of content/storytime/l2/media/w01/song.mp4 = 4c88951f3407c8e15a3ab5ccc529522e994dde102f816f84cc96ae05428f0d7a; song-phone.mp4 = 74ccefed722d3a97a3c6a9b0485305a7eca28e5956f6b9948d03f60f98c7148e; ~/Desktop/handoff/storytime-l2-u1-printer-package-r6-v4/MANIFEST.txt = 042c52e3ea78cae6238b7f1b314ac7cfff470c9a19decab0d8ed87f5c73e50ba, and sha256sum -c lists 5 of 5 OK. git diff --stat 35729287 HEAD for w01.json to w08.json, l2/print/pictures.json, pictures.md, and step-map-u1.json is empty. The w01 to w08 changes before 35729287 come from commits of other tracks (none names unit 2). The unit 1 list still has 227 rows, weeks 1 to 8.",
+    "Print set: print-files.md lists 22 files; path, size, and SHA-256 of all 22 match the files in ~/Desktop/print-ready/storytime/final-l2u2-2026-11-29/. The print-set hand-off MANIFEST (SHA-256 af00ad1c...) passes sha256sum -c with 25 of 25 OK. The app package MANIFEST (SHA-256 b822afc7...) gives 642 OK lines and no FAIL line (the 6 header lines of the MANIFEST are not checksum entries). The print picture manifest has 459 jobs; 459 of 459 selected files exist and match their SHA-256.",
+    "Print sources after the final print build: git diff --name-only b869652e HEAD -- content dashboard lists 2 files, content/storytime/l2/step-map-u2.json and storytime-unit2-p5f1-step-map-and-fix-errors.test.ts. The print makers read the in-code step map (step-map.ts STORYTIME_STEP_MAP), not the JSON file, so the 22 print files stay current.",
+    "Approvals in w09 to w16 (content/storytime/l2): approval.text, approval.thai, approval.images, and approval.print are approved in all 8 files; approval.audio and approval.song are approved in w09 to w15 and draft in w16 (the review week has no song and no book audio). The 7 song.mp3 files exist.",
+    "Closeout readiness: no measure/doctor.sh and no measure/gates.json in this repo, so the configured project gates apply (all pass). measure/tech-debt.md and measure/lessons-learned.md have 50 lines each and 0 Thai characters; tech-debt.md names F4, F8, F9, F15, F16, F17.",
+    "A5: rg for 'PASS=N.*FAIL=0' and 'all checks pass' finds 5 hits in plan.md, all quoted maker output (N6). A6: rg for the overstatement phrases in measure/tracks.md finds 0 hits; the registry entry of this track is '[~]' with no Note. A9: the repo has no tests/*.sh, and rg finds no reference to measure/(tracks|archive)/storytime_l2_unit2 in dashboard/__tests__, dashboard/lib, or dashboard/scripts.",
+    "Test quality: the 13 unit 2 test files (storytime-unit2-*.test.ts and storytime-teacher-keep-with-next.test.ts) hold 3 to 25 tests each and 10 to 59 expect calls each; rg finds no .skip, .only, .todo, xit, or fdescribe. The plan records a mutant for each new rule and a positive control for each Red retry. The tests that read the git-ignored picture folder need that folder; a fresh clone fails them (recorded in the Task 5.5h Red text).",
+    "Review A results read: review-a-p1-b1340f8c pass; review-a-p13-71721e0d pass; review-a-p134 rounds 1 to 4 fail (7, 3, 2, 2 blockers, then closed or sent to tech debt by the PM decision of 2026-11-26); review-a-p4-0fc6fccf pass; review-a-p5-ef2fdb3c fail, r2 a89588d8 pass, r3 bcd5382c pass; review-a-p6-cd4094e9 pass; review-a-p6-r2-fa951ac2 pass. The Thai filter ran on every capture (perl strips U+0E00 to U+0E7F), and this artifact holds 0 Thai characters."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git log --format='%h %H %s' --reverse -- measure/tracks/storytime_l2_unit2_20261106/",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx eslint lib/storytime scripts/storytime __tests__/storytime-unit2-*.test.ts --no-error-on-unmatched-pattern'  -> exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsx scripts/storytime/check-weeks.ts --level 2 && npx tsc --noEmit'  -> exit 0 (16 packages, 0 failed checks, 12 warnings)",
+    "TMPDIR=/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/storytime-*.test.ts __tests__/covers-*.test.ts __tests__/print-pdfx.test.ts'  -> exit 0 (88 files, 2134 tests)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsc --noEmit'  -> exit 0",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo /home/daniebo/Desktop/Workbooks --track storytime_l2_unit2_20261106  -> incomplete_phases: 0",
+    "git merge-base --is-ancestor <baseline|audited head> <audited head|HEAD> for every phase result",
+    "git diff --name-only fa951ac2 HEAD  -> 8 paths, all plan or evidence files",
+    "python3 -I (stdin script) track-scope sort of f1c041ec..fa951ac2 and coverage of the later commits -> 0 uncovered track paths",
+    "sha256sum on song.mp4, song-phone.mp4, the unit 1 printer MANIFEST; sha256sum -c MANIFEST.txt in the unit 1 package, the print-set hand-off, and the app packages",
+    "python3 -I (stdin script) SHA-256 check of the 22 rows of print-files.md and of the 459 selected jobs of the picture manifest",
+    "git diff --stat 35729287 HEAD -- <w01..w08, unit 1 list, step-map-u1>  -> empty",
+    "rg -n -e 'PASS=...' -e 'all checks pass' measure/tracks/storytime_l2_unit2_20261106/plan.md; rg for the A6 phrases in measure/tracks.md; ls tests/*.sh",
+    "wc -l measure/tech-debt.md measure/lessons-learned.md; grep -c -P '[\\x{0E00}-\\x{0E7F}]' on the memory files, report.md, and print-files.md"
+  ],
+  "changed_files": [
+    "measure/runs/storytime_l2_unit2_20261106/final-acceptance-d3d1a6bf.json",
+    "measure/runs/storytime_l2_unit2_20261106/final-acceptance-d3d1a6bf.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "phase_acceptances": {
+    "Phase 1": "phase-acceptance-p1p3-r3-71721e0d.json",
+    "Phase 2": "phase-acceptance-p2-33aa91ee.json",
+    "Phase 3": "phase-acceptance-p1p3-r3-71721e0d.json",
+    "Phase 4": "phase-acceptance-p4-0fc6fccf.json",
+    "Phase 5": "phase-acceptance-p5-r3-bcd5382c.json",
+    "Phase 6": "phase-acceptance-p6-fa951ac2.json"
+  },
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "PROJECT_CHECKS exit 0 (16 packages, 0 failed checks) and PROJECT_TESTS 2134 of 2134 at d3d1a6bf; the unit 1 hashes are unchanged; open items are m-3, m-7, and the tech debt F4, F8, F9, F16."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "13 unit 2 test files with no skip or only (storytime-unit2-scope.test.ts has 25 tests and 52 expects); the plan records a mutant per rule; F8 and F9 (tests that assert labels, not values) stay in measure/tech-debt.md line 17."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 3,
+      "evidence": "The task count grew from 47 to 71, each added task traces to an audit finding; card-kit.ts changed in 61bfe060 while plan rule 17 bars it until the print track closes (N3)."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every task has a SHA and a capture under measure/runs/storytime_l2_unit2_20261106/, and 22 of 22 print-file SHA-256 values match print-files.md; report.md is stale on Phase 6 (N4)."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "The last Review A passes (review-a-p6-r2-fa951ac2.json, review-a-p5-r3-bcd5382c.json) agree with my gates: 2134 of 2134 tests and 22 of 22 print-file SHA-256 values; I did not rerun the live QR check."
+    }
+  ]
+}
