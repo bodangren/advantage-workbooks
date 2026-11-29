@@ -114,7 +114,7 @@ export default function LessonEditor({ params }: LessonEditorProps) {
         <ArticleEditor
           article_url={lesson.article_url}
           article_caption={lesson.article_caption}
-          article_image_url={lesson.article_image_url}
+          article_image_url={typeof lesson.article_image_url === 'string' ? lesson.article_image_url : undefined}
           article_images={lesson.article_images}
           article_paragraphs={lesson.article_paragraphs}
           projectId={decodedProjectId}

@@ -82,7 +82,9 @@ export const WorkbookLessonSchema = z.object({
 
     vocabulary: z.array(VocabularyItemSchema),
 
-    article_image_url: z.string().optional().or(z.literal("")),
+    // A string, or a list of bucket URLs in the lessons that came from the legacy Primary app
+    // (template-renderer.ts reads the list as legacy article images).
+    article_image_url: z.union([z.string(), z.array(z.string())]).optional(),
     article_caption: z.string().optional(),
     article_url: z.string().optional().or(z.literal("")),
     article_images: z.array(ArticleImageSchema).optional(),
