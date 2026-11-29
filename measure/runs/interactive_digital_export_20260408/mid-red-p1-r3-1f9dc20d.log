@@ -1,0 +1,60 @@
+Mid-red, Phase 1 remediation round 3, track interactive_digital_export_20260408.
+Date: 2026-11-29. Route: opencode-go/hy4-flash-free#high (same Red route).
+
+Base proof:
+- git rev-parse a1e5f483 -> a1e5f4837f0d1360c26aad946116504b77dc0255 (phase_base_sha, resolves).
+- git rev-parse d52aa5a6 -> d52aa5a665a0c7a592291a8a4f3ddd2b5dca0950 (role_base_sha, resolves).
+- git rev-parse HEAD at start -> d52aa5a665a0c7a592291a8a4f3ddd2b5dca0950 (matches role_base_sha).
+- git status --short at start: only untracked files under measure/runs/storytime_print_r1_20261025/ and measure/runs/storytime_week_package_20261022/. These are unrelated user work. No dirty path in this track's product, test, or plan files. This role touched none of them.
+
+Review inputs: review-a-p1-r2-d52aa5a6.json/.log (F2, F8, F9, F10), review-c-p1-r2-d52aa5a6.json/.log (F4, F6, F8, F9, F11, new nit F21), review-b-p1-r2-d52aa5a6.json/.log (PASS, no finding).
+
+Test authoring:
+- Appended R3-1 to R3-4 and R3-7 to dashboard/lib/exporters/__tests__/lesson-interactive-template.test.ts. Every existing test in that file stays unchanged.
+- Appended R3-5 and R3-6 as new it blocks in dashboard/lib/exporters/__tests__/shared-styles-touch.test.ts. Both existing T11 blocks stay unchanged.
+- Added helpers only in shared-styles-touch.test.ts: classTokens, fontsizeInPixels, winningFontSizePx. The helper resolves class specificity and source order, so a bare digit cannot satisfy R3-5 (anti-pattern A3).
+- No test reads a lesson JSON file. No test uses a broad rg exclusion (A7). No marker-count shortcut (A4). No product file was edited by this role.
+
+Command evidence:
+1. RED_TEST_COMMAND in ONE heavy-run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1 2>&1 | tee /home/daniebo/.cache/ide-p1-red3/red.txt'. Exit 1. 3 files, 32 tests: 7 failed, 25 passed. The 25 passing tests are the unchanged existing tests. No new test passes. No skip, no syntax error, no import error.
+2. ESLint: npx eslint lib/exporters/__tests__/lesson-interactive-template.test.ts lib/exporters/__tests__/shared-styles-touch.test.ts --max-warnings 0 in dashboard/. Exit 0.
+3. TypeScript: HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && npx tsc --noEmit 2>&1 | tee /home/daniebo/.cache/ide-p1-red3/tsc.txt'. Exit 0.
+4. Thai check on the two test files and plan.md with the U+0E00-U+0E7F filter: THAI_LINES=0.
+5. git diff --check: exit 0.
+
+Failure reasons at the role base (each new test fails for its stated reason):
+- R3-1 (A-F2): the match summary reads "Some pairs are still unmatched", and the unkeyed pair gets the wrong class. Guard that passes: Score 1 / 1.
+- R3-2 (A-F9, C-F8): a tap on a Submit-marked card leaves the wrong class on it, so no re-pair or rescore. Guards that pass: Score 1 / 2, both Submit marks present.
+- R3-3 (A-F9): the 1.5 s flash callback removes the word and definition marks that Submit just set. Guards that pass: one pending timer, Score 0 / 2.
+- R3-4 (A-F10): with no key the old definition keeps paired after the word is re-paired with b. Guard that passes: the first pair is paired.
+- R3-5 (C-F4): the winning declared font-size for a submitted fill input is 14px, not >= 16px. Guard that passes: a font-size value resolves.
+- R3-6 (C-F6): .mc-option declares no min-height. No guard before the failure.
+- R3-7 (Review C new nit): no CSS rule joins :focus-visible with .selected or aria-pressed. Guards that pass: selected class and aria-pressed=true.
+
+Commits:
+- 1f9dc20dbbcda163da3b8fbf2ec01ae5af7865b6: the two test files only (explicit paths).
+- HEAD (this plan+log commit): plan.md and this log only (explicit paths).
+
+Plan updates:
+- Red round 3 task is [x] with the test commit sha and an indented Red evidence line.
+- Green round 3 hand-off task is [~] with the template/CSS fix and the Review A F8 log-reference work.
+- Phase 2 Review C F11 strategy note now names the Phase 3 SCORM page shell.
+- Phase 3 SCORM exporter Green task gains the Review C r2 F9 strategy note for init, raw, min, max, status, commit and finish.
+- The Phase 1 manual verification task stays [ ]; it is not this role's task.
+
+Known failures: all seven new Red tests fail at d52aa5a6 as intended. No existing test fails. TypeScript and ESLint pass. No question is blocked.
+
+Handoff: Green fixes the template and CSS until all 25 existing tests and the 7 new tests pass, and replaces pinned Phase 1 count claims with log references. Phase 2 pins the document shell. Phase 3 pins the SCORM lifecycle. Unrelated storytime untracked files stay untouched. No push by this role.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: 1f9dc20dbbcda163da3b8fbf2ec01ae5af7865b6 (tests); HEAD (this plan+log commit)
+tests_run: RED_TEST_COMMAND heavy-run exit 1, 7 new failed and 25 existing passed (32 tests, 3 files); ESLint exit 0; tsc heavy-run exit 0
+files_changed: dashboard/lib/exporters/__tests__/lesson-interactive-template.test.ts, dashboard/lib/exporters/__tests__/shared-styles-touch.test.ts, measure/tracks/interactive_digital_export_20260408/plan.md, measure/runs/interactive_digital_export_20260408/mid-red-p1-r3-1f9dc20d.log
+plan_updates: Red round 3 task [x] with commit and evidence; Green round 3 hand-off [~]; Phase 2 F11 note names the Phase 3 SCORM page shell; Phase 3 F9 lifecycle strategy note added
+known_failures: R3-1 to R3-7 fail at d52aa5a6 for their stated findings; no existing test fails; no syntax, import, lint, or type error
+handoff: Green fixes template and CSS and replaces pinned counts with log references; Phase 2 pins the shell; Phase 3 pins SCORM lifecycle; unrelated untracked storytime files untouched; no push
+END_MEASURE_AGENT_RESULT
