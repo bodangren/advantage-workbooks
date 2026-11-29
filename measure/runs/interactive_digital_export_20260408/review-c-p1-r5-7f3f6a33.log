@@ -1,0 +1,67 @@
+Review C round 5 (UX and API, delta attestation) — Phase 1: Foundation — Templates & Shared Utilities
+Track: interactive_digital_export_20260408
+Route: claude-agent/sonnet#xhigh
+phase_base_sha / baseline_sha: a1e5f4837f0d1360c26aad946116504b77dc0255
+audited_head_sha: 7f3f6a339ea7f15d1561127687338bcf099edab5 (confirmed at start and at end)
+Result file: measure/runs/interactive_digital_export_20260408/review-c-p1-r5-7f3f6a33.json
+Verdict: PASS (0 blocking W items; 0 new D items; 9 carried D items)
+Round: 5. This is a scoped delta attestation of 25ecebd5..7f3f6a33 that phase-acceptance-p1-r3-7f3f6a33.json asked for (PA4). The round 4 PASS carries forward for the unchanged lines.
+
+== Classification ==
+W (wrong exported output a user sees): none found.
+New D: none.
+Carried D (unchanged, no diff in their lines): F26, F21, F7(b), F12, F13, F15, F18, F19, F20.
+No CONTEST item arrived. I withdrew nothing and kept nothing as CONTEST.
+Late-finding stop rule applies (round 5): a new finding would go to tech-debt unless it is W. I have none.
+
+== Delta (git diff 25ecebd5..HEAD -- dashboard/) ==
+2 files: lesson-interactive.html (14 lines added, 2 removed, fill-section init at lines 334-352) and lesson-interactive-template.test.ts (88 lines added, PA3-1 at lines 889-975).
+The fill key is now filtered to the rendered .fill-input numbers, as the match section filters its key. An orphan key counts as absent (data-has-key false, no score, no fill summary).
+No shared-styles.ts, no package file, no match code, no Submit code changed.
+
+== Chrome checks (Chrome 157; touch 820x1180 with hasTouch and isMobile; desktop 1280x800) ==
+Fill probe: 19 key scenarios x 2 contexts x 2 Submits = 228 checks, 0 failures. Expectations come from an oracle written from the key grammar.
+Orphan key ('99. cat', '98. cat, 99. dog', '99-cat', '01. cat'), no key, unparseable key ('cat dog'): data-has-key false; one message 'No scored activities in this lesson.'; no fill summary; no feedback class and no aria-invalid on any input; 0 SCORM writes.
+Partial key ('1. cat', '2. dog', '1. a, 3. c', and the mixed '1. cat, 99. dog'): only keyed blanks get feedback and score. '1. cat' with blank 1 right: 'All blanks correct' and 'Score: 1 / 1' whatever blank 2 holds. Blank 1 wrong: 'Some blanks need another look' and 'Score: 0 / 1'; blank 2 has no class and no aria-invalid. SCORM raw 100, 0, or 50 as the score says.
+Full key ('1. cat, 2. dog', the case and space forms, the hyphen form): 'Score: 2 / 2' when right, 'Score: 1 / 2' with one wrong; both blanks carry feedback.
+Second Submit: same messages, same feedback, same two SCORM writes again.
+Fill font and size: 16px and 44px high on every input before and after Submit; no horizontal scroll; 0 page errors.
+
+== Match retry flow (combined lesson: 4 pairs, 2 MC, 2 fill; orphan, partial, full fill key; touch and desktop; 84 checks, 0 failures) ==
+Pair 1-a and 2-b right, 3-d wrong: flash shows, clears after 1.7 s.
+Submit 1: 'Score: 2 / 6' (orphan), '2 / 7' (partial), '2 / 8' (full); words 3 and 4 and definitions c and d marked; the fill feedback follows the key.
+Tap marked word 3: selected, mark cleared. Pair 3-c: 'Score: 3 / N'. Pair 4-d: 'Score: 4 / N' and 'All pairs matched'.
+Final Submit after MC and fill answers: 'Score: N / N', one message per section, no fill summary in the orphan variant, SCORM completed and raw 100, 8 writes over 4 Submits.
+No regression.
+
+== Failing-first check of the probe ==
+Same orphan scenarios on the 25ecebd5 template: ['Fill in the blanks: All blanks correct', 'No scored activities in this lesson.'] and data-has-key true. That is the defect PA3 fixed.
+Partial and full scenarios give the same result at 25ecebd5 and at HEAD. The filter changes only orphan keys.
+
+== Two lessons on one page, keyboard only (orphan key and partial key) ==
+5 checks, 0 failures. Each lesson shows its own messages; lesson 1 stays untouched after lesson 2 submits.
+
+== Content survey (read-only, counts only) ==
+1501 JSON files in content/, primary/, secondary/. 143 lessons with vocab_fill and a key. 143 have a key entry for every blank. 0 orphan entries, 0 partial keys, 0 no-key, 0 unparseable, 0 duplicate or non-numeric blank numbers.
+The filter drops no real key. No shipped lesson changes behavior.
+
+== Tests ==
+heavy-run.sh -c 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts lib/exporters/__tests__/shared-styles-touch.test.ts lib/exporters/__tests__/lesson-interactive-template.test.ts --maxWorkers=1': 3 files, 37 passed.
+Matches jr-green-p1-pa3-ccab1781.log (3 files, 37 tests).
+Gaps (D): PA3-1 stops at its first failing row (Review A F27 and F28, record debt); no test covers F26; PA3-1 does not read the 16px font (shared-styles-touch.test.ts covers the CSS).
+
+== Carried D items (unchanged) ==
+F26 [Nit, D]: a wrong keyed attempt on a definition that a neutral pair holds drops that neutral pair (lesson-interactive.html:247-248). Repro: key '1. a, 3. c', 3 pairs; tap word 2 and definition a (paired); tap word 3 and definition a (wrong flash); after 1.5 s word 2 and definition a are plain. No exported score is wrong.
+  Routing: grep -c F26 measure/tech-debt.md returns 0. The 2026-11-29 row (line 39) does not hold F26. The orchestrator adds it.
+F21 selected-card focus ring 1.42:1 (shared-styles.ts unchanged). F7(b), F12, F13, F15, F18, F19, F20 as in round 4. Each is in the tech-debt row of 2026-11-29.
+
+== Applicability ==
+test-strategy.md section 3.10 marks Review C as No for Phase 1; plan.md:54 records the scope override. No route, endpoint, or dashboard UI in this phase. Route parity and error responses: not applicable. Audited surface: the rendered template, the shared CSS, and the SCORM write.
+
+== Tooling notes ==
+The shell rules rejected commands with the text 'rm ' (inside 'scorm ') and with a '>' character. I renamed labels and used !== and === tests. I wrote no scratch file and no redirection.
+The untracked dashboard/AGENTS.md (Next.js rules) needs no action: I wrote no code.
+No Thai text read or written. Thai-range grep on dashboard/templates/digital and measure/tech-debt.md: 0 files.
+Audit-only role: no implementation, test, plan, or registry file changed; no commit.
+
+RESULT: PASS

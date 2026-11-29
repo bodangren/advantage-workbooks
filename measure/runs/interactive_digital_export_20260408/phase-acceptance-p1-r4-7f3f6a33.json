@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]",
+  "baseline_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "audited_head_sha": "7f3f6a339ea7f15d1561127687338bcf099edab5",
+  "status": "pass",
+  "summary": "Phase 1 passes on 7f3f6a33. All three exact-HEAD reviews and all six acceptance gates pass. The completed tasks cite valid commits. No wrong-result finding remains. Record the deferred review items in the checkpoint.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "D: Review A F11, F27 and F28 remain record debt. The result blocks use an invalid status value. The plan pins counts and overstates the Red guard coverage. See review-a-p1-r5-7f3f6a33.json for the reproductions. PA3-1 stops at the first failure, but the separate prior-template probe proves the guards.",
+    "D: Review C F26: a wrong keyed attempt releases a neutral pair before checking the key. Repro: key '1. a, 3. c', three pairs. Pair word 2 with definition a. Tap word 3 and definition a. The neutral pair is gone after the 1.5-second flash. No score is wrong. F21 and the other Review C nits remain in its round 5 result.",
+    "D: Review B's carried nits remain in review-b-p1-r5-7f3f6a33.json. The Phase 2/3 content safety tests must address the raw fill sentence boundary. No exporter or route exists yet. The other nits concern inert markup, agreed answer visibility and unrelated working tree files.",
+    "D: Four tracked modifications outside dashboard and the active track belong to other work. Repro: git status --short -uno."
+  ],
+  "evidence": [
+    "Phase base: a1e5f4837f0d1360c26aad946116504b77dc0255. Role base at entry: 7f3f6a339ea7f15d1561127687338bcf099edab5. No tracked change in dashboard or the active plan.",
+    "PA4 resolved: review-a, review-b and review-c-p1-r5-7f3f6a33.json all record pass, no blocker and the exact audited HEAD. The full round 4 reviews target 25ecebd5. No test-only exception applies or is needed.",
+    "Strategy section 3.10 excludes separate adversarial and browser roles for Phase 1. The Review C scope override nevertheless applies. Review C reports 317 successful Chrome checks at the accepted HEAD and 37 live exporter tests passed.",
+    "The phase diff changes seven dashboard paths, including three test files, shared CSS, the package files and the lesson template. The print renderer, two print templates and workbook schema have no diff.",
+    "All 15 completed task lines cite existing ancestor commits. The manual verification task remains active for the checkpoint. Stack entry 45606745 precedes dependency install 51046be1; that install commit touches only the two package files.",
+    "npm ls shows archiver and @types/archiver at 8.0.0, with readdir-glob 4.0.0 and minimatch 11.0.9. The lock diff removes no version lines. The separate dependency override is in the plan.",
+    "The shared CSS comment documents the three loader facts. The template renders every planned activity and has one CSS source. T10 checks static class tokens in the real template and rejects an empty token list.",
+    "PA2 and PA3 behavior is covered by R4-1 through R4-4 and PA3-1. The match and fill keys are filtered by rendered item numbers. The tests run the actual template script. No test file changed from 166ea7f2 to HEAD.",
+    "A3, A4, A6 and A7 framework surfaces have no change in the phase diff. A5: prior Green gate records agree with the plan. All six independent gate exits are 0. The current counts match the plan.",
+    "PROJECT_LINT exit 0; PROJECT_CHECKS exit 0 (TypeScript, ZipArchive import, Handlebars parse, named blocks and path checks); PROJECT_AUDIT exit 0 (0 vulnerabilities).",
+    "PROJECT_BUILD exit 0 with 14 warnings from unchanged dashboard files. Exporter folder exit 0, 3 files and 37 tests passed.",
+    "Manual path scan: no measure/tracks or level-tests hit in the exporter folder or template. No lesson JSON was opened by this role.",
+    "PROJECT_TESTS: 204 files passed, 3739 tests passed, exit 0 in 1156.13 seconds. One full suite run, no excludes, no changed filter. The tool completion event records the exit and counts.",
+    "HEAD at final inspection: 7f3f6a339ea7f15d1561127687338bcf099edab5. The tracked dashboard and the active track have no working tree diff. No test or implementation change was necessary."
+  ],
+  "commands": [
+    "git rev-parse HEAD a1e5f483; git status --short -uno",
+    "git diff --check a1e5f483 HEAD; git merge-base --is-ancestor a1e5f483 HEAD",
+    "git diff --name-status a1e5f483 HEAD; git log --oneline a1e5f483..HEAD; git diff --stat a1e5f483 HEAD -- dashboard",
+    "git show --format='%h %s' --name-only 45606745 51046be1",
+    "git merge-base --is-ancestor <each of 15 completed-task SHAs> HEAD (all exit 0)",
+    "git diff --name-only a1e5f483 HEAD -- dashboard/lib/template-renderer.ts dashboard/templates/primary_template.html dashboard/templates/secondary_template.html dashboard/lib/workbook-schema.ts measure/tracks.md (empty)",
+    "git diff a1e5f483 HEAD -- dashboard/package-lock.json | grep -E '^-[[:space:]]*\"version\"' (no matches)",
+    "cd dashboard && npm ls archiver @types/archiver readdir-glob minimatch --depth=3; rg -n 'measure/tracks|level-tests' lib/exporters templates/digital",
+    "git diff --name-only 166ea7f2 HEAD -- dashboard/lib/exporters/__tests__ (empty)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<plan PROJECT_LINT>' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<plan PROJECT_CHECKS>' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npm audit' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --next-build -c 'set -o pipefail; cd dashboard && npm run build' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__ --maxWorkers=1' (exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run --maxWorkers=1' (exit 0, no redirection, full suite in one wrapper)",
+    "git rev-parse HEAD; git diff --name-only HEAD -- dashboard/ measure/tracks/interactive_digital_export_20260408; git status --short -uno"
+  ],
+  "changed_files": ["measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-r4-7f3f6a33.json", "measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-r4-7f3f6a33.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "R4-1 through R4-4 and PA3-1 pass, but Review C F26 records a residual neutral pair behavior."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 37 exporter tests pass on the real template and CSS, but PA3-1 uses a loop that stops on its first failure."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff contains seven dashboard paths and no changes to the print renderer or schema."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All six gates exit 0 at HEAD, but the Red guard coverage record has the F28 discrepancy."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "Round 4 R4-1 through R4-4 still pass and the match code has no subsequent diff."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "Round 5 PA3-1 passes and the source confirms the rendered fill number filter and the loop gap."},
+    {"reviewer_role": "review-b", "reviewer_route": "nvidia/stepfun-ai/step-5-preview#high", "agreed": true, "score": 5, "evidence": "Round 4 dependency verdict is supported by npm ls and the new audit result of 0 vulnerabilities."},
+    {"reviewer_role": "review-b", "reviewer_route": "nvidia/stepfun-ai/step-5-preview#high", "agreed": true, "score": 5, "evidence": "Round 5 dependency tree is unchanged and PROJECT_AUDIT exits 0."},
+    {"reviewer_role": "review-c", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 4, "evidence": "Round 4 match behavior tests pass and releasePartner still precedes the key check, consistent with F26."},
+    {"reviewer_role": "review-c", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 4, "evidence": "Round 5 PA3-1 agrees with the browser result and independently passes in the exporter suite."}
+  ]
+}

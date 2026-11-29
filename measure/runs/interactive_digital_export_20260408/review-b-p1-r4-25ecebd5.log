@@ -1,0 +1,175 @@
+Review B round 4, Phase 1: Foundation — Templates & Shared Utilities
+Track: interactive_digital_export_20260408
+Route: nvidia/stepfun-ai/step-5-preview#high (Review B)
+Date: 2026-11-29
+Scope: security and data handling, report-only delta audit (no production edit, no commit)
+
+Provenance
+- git rev-parse HEAD = 25ecebd56a3407cece7142e6fa50fe006dd90c41, equal to the brief's
+  expected audited head and to role_base_sha (the HEAD at the start of this audit).
+- git merge-base --is-ancestor a1e5f4837f0d1360c26aad946116504b77dc0255 HEAD = true.
+- Round 3 audited head: 6c4df578b279e7250a2a8e764f5cb51f6bd7ab71 (round 3 PASS).
+- Commits since round 3: b0bf968b (Red round 4 tests), 853b8ec5 (Red retry),
+  ca5179a3 (docs), e9506a2a (docs), eed6010f (docs), 21c63460 (Green template),
+  25ecebd5 (records: plan, tech-debt, run logs, review records).
+- Round count: round 1 = Reviews A, B and C on bc2ed5ab; round 2 = the re-review on
+  d52aa5a6; round 3 = the re-review on 6c4df578; this run = round 4 on 25ecebd5. Every
+  new finding is a late finding (contracts.md:162-172). The PM cap for this phase
+  (2026-11-29 22:30) lets only an item that makes the exported file wrong for a user
+  block. No item meets that bar, so all findings stay nonblocking and go to tech debt
+  with a repro.
+- security_applicability: applicable. Test strategy: test-strategy.md:127 names
+  Security (Review B) for this phase and scopes it narrow to the dependency; line 161,
+  193 and 212 put template escaping, script breakout and route input in the Phase 2 to
+  4 security scope. Real diff: git diff 6c4df578..HEAD --numstat lists the production
+  HTML template as the only production file changed, and that template renders lesson
+  content into a page a student opens in a browser, so the data flow is in scope.
+- This audit made no commit. git rev-parse HEAD still returns 25ecebd5 at the end.
+- git status --porcelain -- dashboard/ and -- measure/tracks/interactive_digital_
+  export_20260408/ shows no dirty tracked path.
+
+Dependency posture (round 1 blocker carried from round 2 and round 3)
+- git diff 6c4df578..HEAD -- dashboard/package.json dashboard/package-lock.json is empty
+  (0 lines), so nothing changed in the dependency set.
+- cd dashboard && npm audit prints "found 0 vulnerabilities" and exits 0 (captured
+  directly, not through a pipe).
+- Conclusion: the routed option (a) from round 1 stays in force and stays correct; no
+  new dependency review is needed.
+
+Template delta (21c63460)
+- dashboard/templates/digital/lesson-interactive.html: +28/-5 lines. All code changes
+  are inside the inline script: one comment block on the partnerOf neutral-pairing
+  rule, releasePartner gaining classList.remove('wrong') and removeAttribute('data-
+  submit') for the card and its released partner, the data-has-key comment, the
+  matchKey block rewritten to filter the parsed key by the rendered .match-word
+  numbers, and one Submit condition that adds !partner.classList.contains('paired')
+  && !partner.hasAttribute('data-paired').
+- Sink grep on the added lines only:
+  - innerHTML | outerHTML | insertAdjacentHTML | document.write | eval( | new Function
+    | setTimeout( | setInterval( | double or triple staches -> 0 matches.
+- Whole-template sink grep: exactly 1 hit, line 272 "var timerId = window.setTimeout(
+  function () {", a function argument and not a string.
+- Whole-template stache inventory: the only unescaped staches are line 9 for the
+  trusted getDigitalExportCss css constant and line 68 for sentence (the round 1 nit,
+  carried). Line 473 holds the single stache inside the script element, the
+  {{#if scorm}} guard around static SCORM keys.
+- New key filter is DOM-only and prototype-safe: parsePairs (lines 96-103) keys its
+  object with /(\d+)\s*[.\-–—]\s*([a-zA-Z])/g, so keys are digit strings only. The new
+  loop (lines 203-216) builds renderedNums from querySelectorAll('.match-word')
+  getAttribute('data-number'), guards with Object.prototype.hasOwnProperty, and copies
+  only matchKey[keyNum]. No lesson string is parsed as HTML, no object is keyed by
+  user text, and __proto__ cannot become a key.
+- No remote load check: the delta and the CSS carry no url(), @import, https://,
+  fetch, XMLHttpRequest, WebSocket or sendBeacon.
+
+Hostile-render probe (in-memory, no repo write)
+- Command: node -e in dashboard/, reading the committed template with fs, compiling
+  with handlebars, rendering hostile English fixtures, printing counts and values.
+- First pass carried a script start tag with alert(1), a quote with an img onerror
+  payload, a script end tag, brace payload text, ampersand markup and U+2028/U+2029 in
+  every content sink (title, three paragraphs, vocabulary word and definition,
+  comprehension question and options, mc answer letter, match word and definition,
+  match answer string, fill sentence, fill answer string, word bank, writing prompt).
+  Two script-tag counts came out through a malformed regex, so I re-ran every count
+  with string needles. The corrected counts are the evidence of record.
+- Corrected totals: PROBE_LEN 18988; RAW_SCRIPT_OPEN_TOTAL 2 (one template script
+  element plus one payload); RAW_SCRIPT_CLOSE_TOTAL 1 (the template's own close tag);
+  RAW_IMG_ONERROR_TOTAL 1; RAW_PWNED_TOTAL 0; ENC_SCRIPT_OPEN 2; ENC_ONERROR_ATTR 9;
+  ENC_QUOT 134; ENC_LT 90; ENC_AMP 90; ENC_STACHE_DOUBLE 1; ENC_LSEP 0.
+- Per-sink values: the title renders inside the h1 with its script text entity-
+  encoded; the word bank span renders as text; the only raw payload in the output is
+  the sentence triple-stache sink (the fill paragraph keeps "<script>" and the img
+  onerror payload raw).
+- Attribute escaping: data-mc-key, data-match-key and data-fill-key hold their payload
+  text with quote, greater-than, less-than and equals signs all entity-encoded, so no
+  attribute breakout exists.
+- Inline script section: the text after the last script start tag holds no alert(,
+  no __pwned and no lesson word, so no lesson data reaches the script.
+- The first pass also confirmed the same shape at this head: every double-stache
+  escaped, exactly one raw img onerror occurrence, and the script section clean.
+
+Tests
+- cd dashboard && TMPDIR=/tmp CI=true npx vitest run lib/exporters/__tests__/
+  lesson-interactive-template.test.ts lib/exporters/__tests__/shared-styles.test.ts
+  lib/exporters/__tests__/shared-styles-touch.test.ts --maxWorkers=1 -> Test Files
+  3 passed (3), Tests 36 passed (36). This includes every new R4 test.
+- The full suite in one run through the heavy wrapper: HEAVY_PRIORITY=p1
+  HEAVY_MIN_AVAIL_MB=1500 heavy-run.sh -c 'cd dashboard && TMPDIR=/tmp CI=true npx
+  vitest run --maxWorkers=2' -> Test Files 204 passed (204), Tests 3738 passed (3738),
+  duration 557.01 s. This matches the Green r4 log claim of 204 files and 3738 tests.
+- The 227 added test lines are one describe block with four table-driven tests
+  (R4-1 to R4-4) over six partial-key cases (two and three pairs with keys "1. a",
+  "1. a, 2. b" and "99. a"), each naming the guard that already passed at the role
+  base.
+
+A2 (consent-blind publish gate)
+- git diff 6c4df578..HEAD -- dashboard/ | grep -inE 'consent|publish|anonymi|draft'
+  returns 0 production hits. The only hits in the whole range are the words inside
+  the committed review JSON texts of other tracks.
+- The delta has no draft-to-published gate and no consent or anonymization logic.
+  test-strategy.md:121 also records A2 as not applicable for this phase. Not
+  triggered.
+
+A6 (registry overstatement)
+- measure/tracks.md lines 5-8 keep this track [~] in progress and describe purpose
+  only, with no security claim marked resolved and no "SCORM compliant" or "all
+  checks pass" text. metadata.json keeps status in_progress.
+- The one registry claim that touches a security-relevant state is the tech-debt row at
+  measure/tech-debt.md:39, which states that the escalated F2/F25 partial-key issue is
+  fixed by commit 21c63460. The row moved from High/Open at 3d407eb7 to Low with the
+  fix named. The R4 tests that prove it are green in this run (36/36 exporter tests
+  and 3738/3738 full suite). No overstatement.
+- The Green r4 log cites mid-red-p1-r4-b0bf968b.log and jr-green-p1-r4-e9506a2a.log;
+  both exist. Its claim that no test file changed in the implementation commit matches
+  git diff 6c4df578..HEAD (0 lines in a test file under 21c63460; the 227 test lines
+  come from the Red commits).
+
+Data handling and other checks
+- Secret and path sweep on the delta: grep for level-tests, secret, api key, password,
+  private key and token returns 0 hits. No credential and no secure-test-item path.
+- Thai rule: 0 Thai characters in the template, the new test file and shared-styles.ts.
+  This audit opened no lesson JSON under primary/, content/ or projects/.
+- No tenant or organization scoping surface exists in this phase (a static Handlebars
+  fragment plus a CSS constant). No auth or authorization boundary, no persistence
+  semantics, no migration, and no error-handling surface beyond the existing
+  textContent writes.
+- dashboard/raw.json (RGB pixel data, width/height/data integers) and
+  dashboard/AGENTS.md stay untracked: git log --all --diff-filter=A returns 0 commits
+  for each path. They do not belong to the audited range and do not widen the attack
+  surface.
+- Four tracked files of other tracks sit modified and unstaged in the working tree:
+  measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.json and .log,
+  measure/runs/primary_v2_look_20261020/strategy-s5-8b27c9ea.log and
+  video/storytime-song/scripts/render.mjs. git status --porcelain | grep -v '^??'
+  returns exactly these four paths. git diff 6c4df578..HEAD lists none of them, so
+  they are outside this audited range and outside dashboard/. They belong to the
+  primary_v2_look_20261020 re-review chain and to the owner of the render.mjs edit.
+
+CONTEST items
+- No CONTEST item arrived in this round 4 brief. I withdrew nothing and kept nothing
+  as CONTEST.
+
+Findings
+- Blocking: none.
+- Nonblocking: the carried sentence triple-stache nit (still the only raw lesson-
+  content sink); the answer-key data-attribute tradeoff (still escaped, no breakout);
+  the data-has-key markup nit, whose test gap is now closed because R4-4 reads the
+  attribute; the blank-span nuance inside the same trust boundary; the untracked
+  raw.json and AGENTS.md scratch files; the four other-track dirty tracked files
+  (recorded, routed to those tracks, not to Green); and the one plan claim this audit
+  did not re-run (PROJECT_BUILD), which phase acceptance owns.
+
+Verdict: PASS. Route blockers to Green: none.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: none
+tests_run: dashboard CI=true npx vitest run lib/exporters/__tests__/lesson-interactive-template.test.ts lib/exporters/__tests__/shared-styles.test.ts lib/exporters/__tests__/shared-styles-touch.test.ts --maxWorkers=1 -> 3 files, 36 tests passed; full dashboard suite in one heavy-run with TMPDIR=/tmp CI=true npx vitest run --maxWorkers=2 -> 204 files, 3738 tests passed; npm audit -> 0 vulnerabilities exit 0; hostile-render Handlebars probe in memory at 25ecebd5 -> all double-staches escaped, 1 raw outbound sink (the carried sentence triple-stache), 0 raw onerror elsewhere, no lesson data in the inline script
+files_changed: measure/runs/interactive_digital_export_20260408/review-b-p1-r4-25ecebd5.json, measure/runs/interactive_digital_export_20260408/review-b-p1-r4-25ecebd5.log
+plan_updates: none
+known_failures: none
+handoff: Round 4 security delta PASS at 25ecebd5. Provenance holds (HEAD = 25ecebd5 = role_base_sha, phase_base_sha a1e5f483 is an ancestor). The 6c4df578..HEAD dependency diff is empty and npm audit stays at 0, so the round 1 blocker stays resolved. The Green delta (21c63460, +28/-5 in lesson-interactive.html only) adds no sink (0 added-line hits; the one whole-template setTimeout takes a function) and the new orphan-key filter is DOM-only with digit-only keys, so no prototype pollution. The hostile-render probe shows every double-stache escaped, exactly one raw payload (the carried sentence triple-stache), and no lesson data in the inline script. The 4 new R4 tests pass (36/36 exporter tests) and the full suite passes (204 files, 3738 tests), which proves the F2/F25 fix that the tech-debt row records. A2 is not triggered and A6 holds. No CONTEST item arrived. Under the late-finding stop rule this is round 4, so all seven findings stay nonblocking and go to measure/tech-debt.md with a repro; none makes the exported file wrong for a user, so nothing blocks under the PM cap. Two items belong to other tracks and route there: the four unstaged tracked files of primary_v2_look_20261020 and video/storytime-song (review-b-s5-d2c2304c.json/.log, strategy-s5-8b27c9ea.log, render.mjs) and the PROJECT_BUILD gate claim that phase acceptance must re-run. No route to Green. retry_recommendation: none.
+END_MEASURE_AGENT_RESULT

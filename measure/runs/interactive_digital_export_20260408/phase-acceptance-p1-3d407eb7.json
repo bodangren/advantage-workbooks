@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 1: Foundation — Templates & Shared Utilities",
+  "baseline_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "audited_head_sha": "3d407eb7f626dc2c63b62e8588657c502e5a9686",
+  "status": "fail",
+  "summary": "Acceptance fails before the gate commands. The latest reviews target a different commit, and Review A F2 remains a blocker in the delivered template. The round limit requires a user decision.",
+  "blocking_findings": [
+    "PA1 [Blocker] All three latest reviews target 6c4df578, not 3d407eb7. The intervening commit changes plan.md, tech-debt.md and tech-debt-archive.md in addition to run artifacts. It therefore does not qualify for the test-only HEAD exception.",
+    "PA2 [Blocker] Review A F2 remains in the Phase 1 template. An unkeyed pair can receive wrong feedback on Submit, and an answer key with no rendered word can produce contradictory summaries. The score may be correct, but the feedback is not. This is a kept finding in the remediation lines, not a new late finding."
+  ],
+  "nonblocking_findings": [
+    "[Nit] Review C's survey reports no partial match keys in 129 shipped lessons. This limits current exposure but does not satisfy the general template contract.",
+    "[Nit] The strategy explicitly defers adversarial and browser review to later phases. Review C nevertheless exercised touch, keyboard and desktop interaction in Chrome."
+  ],
+  "evidence": [
+    "Phase base: a1e5f4837f0d1360c26aad946116504b77dc0255. Role base observed at entry and audited HEAD: 3d407eb7f626dc2c63b62e8588657c502e5a9686. HEAD stayed unchanged through the last check.",
+    "git diff --name-only 6c4df578..HEAD -- ':!measure/runs' lists measure/tech-debt-archive.md, measure/tech-debt.md and the track plan. The dashboard diff is empty, but the exception permits only tests and measure/runs.",
+    "The latest A, B and C JSON records bind to 6c4df578b279e7250a2a8e764f5cb51f6bd7ab71. Their verdicts are fail, pass and pass respectively.",
+    "lesson-interactive.html:383-418 retains neutral pairing state, adds wrong to an unmatched keyed definition, and compares keyedMatched with keyedTotal even when both are zero. shared-styles.ts:34-37 places paired styling after wrong styling.",
+    "R3-1 at lesson-interactive-template.test.ts:477-506 pairs the keyed word and submits before creating the disjoint unkeyed pair. It does not check the conflicting pair through Submit.",
+    "Review A round 3 F2 and Review C round 3 F25 report incompatible visual and accessible feedback. The plan's Green claim that unkeyed pairs stay neutral needs a qualification or a fix.",
+    "The round limit in contracts.md:160-176 requires escalation before a third remediation round. F2 remains a defect in the changed lines, and the late-finding exception does not remove it.",
+    "All eleven completed Phase 1 tasks cite existing phase commits. The stack entry 45606745 precedes dependency commit 51046be1.",
+    "No framework contract test, filter, or registry path changed in the exact phase diff. A3, A4, A6 and A7 are not applicable to this acceptance.",
+    "A5 remains unverified independently. The prior gate records report success, but acceptance cannot claim a new passing run before the prerequisite gate passes.",
+    "git diff --check a1e5f483..HEAD reports no errors. No tracked dashboard or current track plan file was dirty at the scoped status check.",
+    "Required acceptance gate commands were not run because the prerequisite check failed. Prior review test results are records, not acceptance test results."
+  ],
+  "commands": [
+    "git rev-parse HEAD a1e5f483",
+    "git log --oneline a1e5f483..HEAD",
+    "git diff --name-status a1e5f483..HEAD",
+    "git diff --name-status 6c4df578..HEAD",
+    "git diff --name-only 6c4df578..HEAD -- dashboard",
+    "git diff --name-only 6c4df578..HEAD -- ':!measure/runs'",
+    "git diff --check a1e5f483..HEAD",
+    "git show --format=oneline --no-patch 45606745 51046be1 443dfd25 c087c017 24f67c08 99a6350e 070f9d47 1f9dc20d 35dbc71b",
+    "git status --short --untracked-files=no -- dashboard measure/tracks/interactive_digital_export_20260408",
+    "Read the nine review JSON records with jq and inspected the current template, test, plan, spec and strategy."
+  ],
+  "changed_files": [
+    "dashboard/lib/exporters/__tests__/lesson-interactive-template.test.ts",
+    "dashboard/lib/exporters/__tests__/shared-styles-touch.test.ts",
+    "dashboard/lib/exporters/__tests__/shared-styles.test.ts",
+    "dashboard/lib/exporters/shared-styles.ts",
+    "dashboard/package-lock.json",
+    "dashboard/package.json",
+    "dashboard/templates/digital/lesson-interactive.html",
+    "measure/tech-debt-archive.md",
+    "measure/tech-debt.md",
+    "measure/tech-stack.md",
+    "measure/tracks/interactive_digital_export_20260408/plan.md",
+    "measure/runs/interactive_digital_export_20260408/"
+  ],
+  "test_strategy_violations": [
+    "The partial-key regression test does not establish neutral feedback for all tap orders through Submit."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "lesson-interactive.html:383-418 scores keyed pairs but retains conflicting feedback."},
+    {"axis": "test_meaning", "score": 3, "evidence": "R3-1 exercises live DOM behavior but does not check the conflicting pair through Submit."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The phase diff stays in the digital exporter, package and Measure paths."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The latest review JSON records cite independent tests but bind to 6c4df578 instead of HEAD."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "Round 1 F2 identifies invalid-key feedback, which subsequent remediation addresses in part."},
+    {"reviewer_role": "review-b", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 3, "evidence": "Round 1 dependency finding prompted the override at 32ce989d."},
+    {"reviewer_role": "review-c", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 3, "evidence": "Round 1 F1 identified the touch event defect that the remediation tests target."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "Round 2 F2 and F9 are the basis of R3-1 and R3-2."},
+    {"reviewer_role": "review-b", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 3, "evidence": "Round 2 pass follows the override in dashboard/package.json:63."},
+    {"reviewer_role": "review-c", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 3, "evidence": "Round 2 F4 and F6 prompted the current fill and MC size rules."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The F2 source analysis at lesson-interactive.html:383-418 confirms the remaining feedback defect."},
+    {"reviewer_role": "review-b", "reviewer_route": "nvidia/stepfun-ai/step-5-preview#high", "agreed": true, "score": 3, "evidence": "The d52aa5a6 to 6c4df578 dependency diff is empty according to the review record."},
+    {"reviewer_role": "review-c", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": false, "score": 1, "evidence": "F25 confirms the wrong feedback in the changed lines but rates it nonblocking despite the kept Review A finding."}
+  ]
+}

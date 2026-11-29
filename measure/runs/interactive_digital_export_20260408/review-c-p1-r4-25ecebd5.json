@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]",
+  "baseline_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "phase_base_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "audited_head_sha": "25ecebd56a3407cece7142e6fa50fe006dd90c41",
+  "status": "pass",
+  "summary": "F25 is fixed. A partial key keeps an unkeyed pair neutral in every tap order, in Chrome touch emulation (820x1180) and on desktop (1280x800). The orphan key 99. a counts as absent. The round 3 retry flow and the round 3 checks hold. No W item (wrong exported output a user sees) exists. One new D item, F26, is a nit with a repro. Round 4 is the last pass. No CONTEST item arrived.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F26 [Nit, D] review-c (new, round 4, late finding): A wrong keyed attempt on a definition that a neutral pair holds drops that neutral pair. Repro: key '1. a, 3. c', 3 pairs. Tap word 2, then definition a: both show paired. Tap word 3, then definition a: wrong flash. After 1.5 s, word 2 and definition a are both plain. Cause: resolvePair calls releasePartner on the definition before the key check (template lines 247-248). Why D: a neutral pair has no score and no feedback, pairing is one-to-one by design, and no exported score is wrong. Route to measure/tech-debt.md. Fix later: keep the neutral pair when the attempt is a keyed wrong pair, or accept the behavior.",
+    "F21 [Nit, D] review-c (round 2, residual, unchanged): The focus ring of a selected card is 1.42:1 against white (shared-styles.ts:39-40, box-shadow #bfdbfe). WCAG 1.4.11 asks 3:1. aria-pressed is correct. The CSS did not change since round 3 (git diff 6c4df578 HEAD lists no shared-styles.ts). In the tech-debt row of 2026-11-29. Fix later: a text marker on aria-pressed true, or a darker ring.",
+    "F7(b) [Nit, D] review-c (round 1, open): lesson-interactive.html:50 and :55 hold the word box and the definition box with no role=group and no aria-label. Cards stay enabled after a match; the click is inert. In the tech-debt row of 2026-11-29.",
+    "F12 [Nit, D] review-c (round 1, open): lesson-interactive.html:10-12 is a nav landmark with no link. Use a plain header. The Phase 2 exporter owns the navigation list. In the tech-debt row of 2026-11-29.",
+    "F13 [Nit, D] review-c (round 1, open): lesson-interactive.html:6 states that lessonIndex is 1-based. No plan.md line pins the Lesson N of M label in a Phase 2 test. In the tech-debt row of 2026-11-29.",
+    "F15 [Nit, D] review-c (round 1, open): Control borders fail WCAG 1.4.11. The fill input and .mc-option border #cbd5e1 is 1.48:1, and the card border #e2e8f0 is 1.23:1, against white. In the tech-debt row of 2026-11-29.",
+    "F18 [Nit, D] review-c (round 1, open): .score-box changes from hidden to visible with role=status (lesson-interactive.html:87). Result text is 14px. In the tech-debt row of 2026-11-29.",
+    "F19 [Nit, D] review-c (round 1, open): Each card is its own Tab stop. The state classes .selected, .matched, .wrong, and .paired stay global and unprefixed. In the tech-debt row of 2026-11-29.",
+    "F20 [Nit, D] review-c (round 1, open): The Writing section is a static prompt with no input (lesson-interactive.html:81-84). Default: accept a static prompt. No Phase 2 line records the confirmation. No product stop is needed. In the tech-debt row of 2026-11-29."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returns 25ecebd56a3407cece7142e6fa50fe006dd90c41 at the start and at the end. git status --porcelain on dashboard/templates, dashboard/lib, dashboard/package.json, and measure/tracks is empty. The brief gave baseline_sha a1e5f483 and no separate role_base_sha. Scope since round 3 (6c4df578): Red b0bf968b and 853b8ec5, Green 21c63460, records 25ecebd5.",
+    "Round count: round 1 was Reviews A, B, and C on bc2ed5ab. Round 2 was on d52aa5a6. Round 3 was on 6c4df578 (the escalated fix for F2 and F25 followed). This is round 4, the last pass. No CONTEST item arrived, so I withdrew nothing and kept nothing as CONTEST. F26 is the only new finding, and it is a late finding.",
+    "Classification under the PM cap of 2026-11-29 22:30: W items (wrong exported output a user sees) block. D items go to measure/tech-debt.md with a repro. I found 0 W items. F26 and the 9 carried nits are D. The tech-debt row of 2026-11-29 already holds F21, F7(b), F12, F13, F15, F18, F19, and F20. It does not hold F26.",
+    "Applicability: test-strategy.md section 3.10 marks Review C as No for Phase 1, and plan.md:54 records the scope override. The phase adds no route, endpoint, or dashboard UI. Route parity and error responses are not applicable. The template, the shared CSS, and the SCORM write are the contract surface I audited.",
+    "Scope check: git diff --name-only 6c4df578 HEAD (excluding measure/runs) lists 6 files: lesson-interactive-template.test.ts, lesson-interactive.html, tech-debt.md, tech-debt-archive.md, metadata.json, and plan.md. No shared-styles.ts, no workbook-schema.ts, and no package file changed. The template diff is 33 lines: orphan-key filter (lines 201-219), releasePartner clears wrong and data-submit (lines 142-158), and the Submit partner skip (lines 428-433). The Green commit changed no test file.",
+    "F25 verified fixed, partial key '1. a', 2 pairs and 3 pairs, touch 820x1180 (hasTouch, isMobile, Playwright tap) and desktop 1280x800 (click). Every snapshot compared the label, the class, the data-submit and data-paired flags, and the painted look (background, border, ::after mark, read against reference cards). 0 inconsistencies in all snapshots.",
+    "Tap order A-before: pair word 2 with definition a, then Submit gives 'Score: 0 / 1' and 'Some pairs are still unmatched'. Word 1 is wrong with the label '— wrong ✗'. Word 2 and definition a stay paired with the label '— paired ◆' and paint blue with ◆. A second Submit gives the same state.",
+    "Tap order A-after: Submit first (word 1 and definition a marked wrong). Pair word 2 with definition a: the tap on the marked definition clears its mark, and both cards show paired with no wrong. Submit again gives 'Score: 0 / 1'. Pair word 1 with definition a: the pair is matched and word 2 is released plain. Submit gives 'Score: 1 / 1' and 'All pairs matched'.",
+    "Tap order A-repair: pair 2-a, Submit, re-pair 2-b: definition a is plain with no label and definition b is paired. Submit marks definition a wrong because word 1 is unmatched, which is consistent. Re-pair 2-a: definition b is plain. No stale wrong state in any step. A-keyedfirst (1-a correct, then 2-b, Submit) gives 'Score: 1 / 1' and 'All pairs matched'. A-wrongkeyed (1-b flash, wait 1.7 s, pair 2-a, Submit) gives 'Score: 0 / 1' with definition a paired.",
+    "Round 3 F25 repro (key '1. a, 2. b', 3 pairs, word 3 with definition a, Submit): definition a is class 'paired', label '— paired ◆', painted paired, with no wrong. Words 1 and 2 and definition b are wrong; 'Score: 0 / 2'. Re-pair word 3 to c and Submit: definition a is marked wrong again, which is consistent. Pair 1-a and 2-b, Submit: 'Score: 2 / 2' and 'All pairs matched'. Touch and desktop give the same result.",
+    "Orphan key (touch and desktop): '99. a' with 2 pairs and with 3 pairs, '7. a, 8. b, 99. c' with 3 pairs: data-has-key is false after load and after Submit. The score box reads 'No scored activities in this lesson.' as the only message. The match summary stays hidden. No card gets a wrong or matched class or label. The SCORM stub gets no write. With an MC question answered, '99. a' gives 'Score: 1 / 1' and writes completed and raw 100, so the other sections still score. A mixed key '1. a, 99. b' keeps entry 1 only: 'Score: 0 / 1' with the keyed word marked wrong.",
+    "SCORM stub (touch and desktop, stub installed after load because setContent skips init scripts): orphan key only writes nothing. Partial key '1. a' with an unkeyed pair holding definition a writes completed and raw 0. Partial key with 1-a correct and an unkeyed pair writes completed and raw 100. The Submit write block is unchanged since round 3.",
+    "Retry flow of round 3, touch and desktop, full key and full lesson (4 pairs, 2 MC, 2 fill): pair 1-a and 2-b right, pair 3-d wrong, wait 1.7 s: flash cleared. Submit gives 'Score: 2 / 8' with cub, calf, and definitions c and d marked wrong with data-submit. Tap cub: it is selected, its mark and label are cleared, definition c stays marked. Tap definition c: matched. Submit gives 'Score: 3 / 8'. Pair 4-d and Submit: 'Score: 4 / 8' and 'All pairs matched'.",
+    "Round 3 checks without regression: .mc-option, .match-word, .match-definition, and .fill-input measure 44 px high and .submit-button 46 px, before and after Submit, at 820 and 1280 px. The fill input is 16px after Submit. No horizontal scroll (820/820 and 1280/1280). Keyboard on a partial key: Enter and Space select and pair, Submit by Enter, retry by Enter and Space, second Submit by Space give 'Score: 0 / 1' then 'Score: 1 / 1' and 'All pairs matched', no page error.",
+    "More round 3 checks: Submit during a flash cancels the flash; after 1.8 s the marks of word 1, word 2, and definitions a and b remain. With no key, re-pairing word 1 from a to b releases a, and moving definition b to word 2 releases word 1; Submit shows 'No scored activities in this lesson.'. Two lessons on one page stay isolated (lesson 2 'Score: 1 / 2', lesson 1 untouched). HTML5 drag in desktop Chrome: word 2 onto definition a stays neutral; Submit marks word 1 wrong; drag word 1 onto a gives matched, word 2 released, 'Score: 1 / 1'. 0 page errors in every flow.",
+    "Content survey (read-only, counts only, no text printed) over content/, primary/, and secondary/: 143 lessons with vocab_match and a key string. 0 have no key, 0 have a word without a key entry, 0 have an orphan key entry (the new filter drops nothing real), 0 have a key letter that no definition card shows, and 0 have a duplicate key letter. 4 more files name the key field: v1-legacy/template_data_structure.json, v1-legacy/schema.json, a Teacher guide render request, and my own round 1 review file. No shipped lesson reaches an orphan key, a partial key, or F26 through a key fault.",
+    "Tests: heavy-run.sh with 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts lib/exporters/__tests__/shared-styles-touch.test.ts lib/exporters/__tests__/lesson-interactive-template.test.ts --maxWorkers=1': 3 files, 36 passed. This matches jr-green-p1-r4-21c63460.log (36 of 36). R4-1 (test file line 725), R4-2 (763), R4-3 (815), and R4-4 (850) each name their guard and their failing-at-base claim. Red proved 4 failed at the base (mid-red-p1-r4-b0bf968b.log). My probes agree with each claim.",
+    "Test gaps (D, not W): no test reads the painted look. The class check is enough now, because the template no longer sets paired and wrong on one card. No test covers F26. R4-2 skips the full-key cases by design (Red retry 853b8ec5).",
+    "Unchanged design from round 3 (decision 2, not a new finding): after a re-pair, the score box and the match summary keep the text from the last Submit until the next Submit. Example: after 'Score: 0 / 1', pairing 1-a shows matched cards and the old text stays until the second Submit. The button label is 'Submit and Check'.",
+    "F9 residual from round 3 is closed: plan.md:82 now lists SCORM.init on load, score.min 0, score.max 100, lesson_status, commit, and finish on unload in the Phase 3 Red task, and names the exporter page shell as the owner of init and finish.",
+    "The scratch folder /home/daniebo/.cache/ide-p1-review-c4/ exists (mkdir) and holds no file. The write tool refused a scratch file there with a permission error, and the shell refused any command with a bare > or < character, so I ran every probe as an inline node -e script and wrote no scratch file. I did not work around either block. The untracked dashboard/AGENTS.md (Next.js rules) needs no action in this audit: I wrote no code. No Thai text was read or written."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline -8; git diff --stat 6c4df578 HEAD -- . ':!measure/runs'; git diff --name-only 6c4df578 HEAD -- . ':!measure/runs'; git status --porcelain dashboard/templates dashboard/lib dashboard/package.json measure/tracks",
+    "git diff 6c4df578 HEAD -- dashboard/ ; git diff 6c4df578 HEAD -- measure/tech-debt.md measure/tech-debt-archive.md measure/tracks/interactive_digital_export_20260408/metadata.json measure/tracks/interactive_digital_export_20260408/plan.md",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=600 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts lib/exporters/__tests__/shared-styles-touch.test.ts lib/exporters/__tests__/lesson-interactive-template.test.ts --maxWorkers=1' — 3 files, 36 passed",
+    "node -e <inline: Chrome 157, touch 820x1180 and desktop 1280x800, partial key '1. a' with 2 and 3 pairs, 5 tap flows, snapshots of label, class, flags, and painted look> — 0 inconsistencies, 0 page errors",
+    "node -e <inline: Chrome 157, round 3 F25 repro, retry flow with full key and full lesson, neutral partner edge cases, key letter not rendered> — all asserts ok, 0 inconsistencies",
+    "node -e <inline: Chrome 157, orphan keys '99. a', '7. a, 8. b, 99. c', '1. a, 99. b', with and without MC> — all ok",
+    "node -e <inline: Chrome 157, SCORM stub installed after load, four key cases, touch and desktop> — all ok",
+    "node -e <inline: Chrome 157, sizes and fonts before and after Submit, keyboard on a partial key, Submit during a flash> — ok",
+    "node -e <inline: Chrome 157, no-key one-to-one pairing, two lessons on one page, HTML5 drag with a partial key> — ok",
+    "node -e <inline read-only survey of content/, primary/, secondary/ for key coverage: counts only> — 143 lessons, 0 anomalies",
+    "grep -rl --include=*.json vocab_match_answer_string; grep for U+0E00 to U+0E7F in dashboard/templates/digital and measure/tech-debt.md — 0 matches",
+    "git rev-parse HEAD — final confirmation: 25ecebd56a3407cece7142e6fa50fe006dd90c41"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-c-p1-r4-25ecebd5.json",
+    "measure/runs/interactive_digital_export_20260408/review-c-p1-r4-25ecebd5.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "contract_applicability": "applicable",
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": [
+      "Chrome 157 headless through playwright-core: touch tap at 820x1180 and mouse click at 1280x800 on a partial key (every tap order), the orphan keys, the round 3 retry flow, and Submit during a flash; keyboard Enter and Space; HTML5 drag on desktop; SCORM stub calls on the rendered template in a minimal shell. No file was written."
+    ]
+  },
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Chrome 157 touch and desktop probes: partial key '1. a' keeps definition a paired with no wrong in every tap order, and key '99. a' counts as absent (lesson-interactive.html:142-158, 201-219, 428-433); 0 inconsistent snapshots."},
+    {"axis": "test_meaning", "score": 4, "evidence": "R4-1 to R4-4 (lesson-interactive-template.test.ts:725, 763, 815, 850) each pair a guard with a failing-at-base claim and my probes agree; no test covers F26 or reads the painted look."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "git diff --name-only 6c4df578 HEAD (excluding measure/runs) lists the test file, the template, plan.md, metadata.json, and tech-debt.md; tech-debt.md also moved two other tracks' rows to the archive, which the Green evidence line does not name."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "heavy-run.sh vitest on 3 files gives 36 passed, matching jr-green-p1-r4-21c63460.log; each claim above has a probe result or a file:line."}
+  ]
+}

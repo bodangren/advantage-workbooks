@@ -1,0 +1,22 @@
+Acceptance failed at the prerequisite check.
+Phase base: a1e5f4837f0d1360c26aad946116504b77dc0255
+Role base observed at entry: 3d407eb7f626dc2c63b62e8588657c502e5a9686
+Audited HEAD at entry and last check: 3d407eb7f626dc2c63b62e8588657c502e5a9686
+Review HEAD: 6c4df578b279e7250a2a8e764f5cb51f6bd7ab71
+The records commit changes the plan and two debt files. The test-only exception does not apply.
+Review A F2 is a kept blocker. The current template still gives conflicting feedback for partial keys in some cases.
+The round limit stops a third remediation round without an escalation decision.
+No acceptance gate commands ran. No implementation, test, plan, or registry file was edited.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities
+commits: none
+tests_run: none; prerequisite check failed
+files_changed: measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-3d407eb7.json, measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-3d407eb7.log
+plan_updates: none
+known_failures: PA1 review HEAD mismatch; PA2 Review A F2 remains in the template
+handoff: Should Phase 1 receive a third remediation round to fix F2 before acceptance (recommended), or should the user explicitly accept the feedback defect as a Phase 1 spec deviation with a mandatory Phase 2 fix? Option A requires an escalation key, tests and remediation. Option B requires an explicit user decision and corrected Phase 1 claims. In either case obtain prerequisite results for the current HEAD before rerunning acceptance.
+END_MEASURE_AGENT_RESULT

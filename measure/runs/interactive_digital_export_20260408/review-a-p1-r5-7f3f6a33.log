@@ -1,0 +1,26 @@
+Review A PA3 delta — route openai/gpt-6.2-sol#high
+Phase base a1e5f4837f0d1360c26aad946116504b77dc0255.
+Role base and audited HEAD 7f3f6a339ea7f15d1561127687338bcf099edab5.
+Previous reviewed HEAD 25ecebd56a3407cece7142e6fa50fe006dd90c41.
+Exact phase diff and delta reviewed. Both ancestry checks and diff whitespace check passed.
+
+Independent exporter run: 3 files, 37 tests passed, exit 0.
+Independent template probes: orphan, partial, full, mixed orphan and wrong, garbage, orphan fill with scored match, and partial fill with orphan match all pass.
+Prior template reproduces the orphan false success message; partial and full cases pass.
+The in-memory bypass-filter and drop-all-keys mutants both fail the independent probes.
+Saved Red capture: 1 failed, 36 passed. Saved Green project capture: 204 files, 3739 tests passed, PROJECT_EXIT=0. CHECKS_EXIT=0 and BUILD_EXIT=0.
+
+No W finding. F11, F27 and F28 are D findings with reproductions in the JSON. The PM cap applies.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: none
+tests_run: exporter folder in one heavy-run, exit 0 (3 files, 37 tests); seven independent template probes pass; prior template and two mutants fail as expected
+files_changed: measure/runs/interactive_digital_export_20260408/review-a-p1-r5-7f3f6a33.json and .log
+plan_updates: none (audit only)
+known_failures: none in exported output; F11, F27, F28 are record debt
+handoff: PASS on 7f3f6a33. PA3 is resolved; match and scoring guards pass. Record the D findings in tech debt and continue verification under the PM cap.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]",
+  "baseline_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "phase_base_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "audited_head_sha": "7f3f6a339ea7f15d1561127687338bcf099edab5",
+  "status": "pass",
+  "summary": "The PA3 fill-key filter works in Chrome on touch (820x1180) and desktop (1280x800). An orphan key gives one message and counts as absent. A partial key scores only keyed blanks and leaves unkeyed blanks without feedback. A full key scores every blank. The fill input stays 16px. The match retry flow shows no regression. I found 0 W items and 0 new D items. The round 4 PASS carries forward for the unchanged lines. No CONTEST item arrived.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F26 [Nit, D] review-c (round 4, carried unchanged): A wrong keyed attempt on a definition that a neutral pair holds drops that neutral pair. Repro: key '1. a, 3. c', 3 pairs. Tap word 2, then definition a: both show paired. Tap word 3, then definition a: wrong flash. After 1.5 s, word 2 and definition a are plain. Cause: resolvePair calls releasePartner on the definition before the key check (lesson-interactive.html:247-248, not in the PA3 delta). Why D: a neutral pair has no score and no feedback, and no exported score is wrong. Routing: grep -c F26 measure/tech-debt.md returns 0, so the 2026-11-29 row (line 39) does not hold F26 yet. The orchestrator adds it.",
+    "F21 [Nit, D] review-c (round 2, carried unchanged): The focus ring of a selected card is 1.42:1 against white (shared-styles.ts:39-40). WCAG 1.4.11 asks 3:1. shared-styles.ts has no diff since 25ecebd5. In the tech-debt row of 2026-11-29.",
+    "F7(b) [Nit, D] review-c (round 1, carried unchanged): lesson-interactive.html:50 and :55 hold the word box and the definition box with no role=group and no aria-label. In the tech-debt row of 2026-11-29.",
+    "F12 [Nit, D] review-c (round 1, carried unchanged): lesson-interactive.html:10-12 is a nav landmark with no link. In the tech-debt row of 2026-11-29.",
+    "F13 [Nit, D] review-c (round 1, carried unchanged): lesson-interactive.html:6 states that lessonIndex is 1-based. No plan.md line pins the Lesson N of M label in a Phase 2 test. In the tech-debt row of 2026-11-29.",
+    "F15 [Nit, D] review-c (round 1, carried unchanged): Control borders fail WCAG 1.4.11. The fill input and .mc-option border #cbd5e1 is 1.48:1, and the card border #e2e8f0 is 1.23:1, against white. In the tech-debt row of 2026-11-29.",
+    "F18 [Nit, D] review-c (round 1, carried unchanged): .score-box changes from hidden to visible with role=status (lesson-interactive.html:87). Result text is 14px. In the tech-debt row of 2026-11-29.",
+    "F19 [Nit, D] review-c (round 1, carried unchanged): Each card is its own Tab stop. The state classes .selected, .matched, .wrong, and .paired stay global and unprefixed. In the tech-debt row of 2026-11-29.",
+    "F20 [Nit, D] review-c (round 1, carried unchanged): The Writing section is a static prompt with no input (lesson-interactive.html:81-84). Default: accept a static prompt. In the tech-debt row of 2026-11-29."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returns 7f3f6a339ea7f15d1561127687338bcf099edab5 at entry and at the end. git status --porcelain on dashboard/templates, dashboard/lib, dashboard/package.json, and measure/tracks is empty. The brief gave baseline_sha a1e5f483 and no separate role_base_sha. The audited delta is 25ecebd5..7f3f6a33.",
+    "Scope: git diff --name-only 25ecebd5..HEAD (excluding measure/runs) lists 3 paths: lesson-interactive-template.test.ts, lesson-interactive.html, and the track plan.md. The template diff is 14 lines added and 2 removed, all in the fill-section init (lines 334-352). The test diff adds 88 lines (PA3-1, lines 889-975). No shared-styles.ts, package file, or schema file changed. The match code (lines 142-332) and the Submit code (lines 363-491) have no diff.",
+    "Applicability: test-strategy.md section 3.10 marks Review C as No for Phase 1, and plan.md:54 records the scope override. The phase adds no route, endpoint, or dashboard UI. Route parity and error responses are not applicable. The rendered template, the shared CSS, and the SCORM write are the contract surface I audited.",
+    "Classification under the PM cap of 2026-11-29 and the Late-finding stop rule (contracts.md:162-182): W is a wrong exported output that a user sees, and W blocks. D is tech debt with a repro. This is round 5, so a new finding goes to tech-debt unless it is W. I found 0 W items and 0 new items. I withdrew nothing and kept nothing as CONTEST, because no CONTEST item arrived.",
+    "Fill probe in Chrome 157 (headless, playwright-core, real taps on touch with hasTouch and isMobile, real clicks on desktop, real keyboard typing): 19 key scenarios in each of 2 contexts, 2 Submits each, 228 checks, 0 failures. Each expectation comes from an oracle that I wrote from the key grammar, not from the template.",
+    "Orphan keys: '99. cat' with 1 blank, '98. cat, 99. dog' with 2 blanks, '99-cat', and '01. cat' each give data-has-key false, exactly one visible message ('No scored activities in this lesson.'), no fill summary, no feedback class and no aria-invalid on any input, and zero SCORM writes. 'No key' and the unparseable key 'cat dog' give the same result. Touch and desktop agree.",
+    "Partial keys: '1. cat' with 2 blanks gives 'All blanks correct' and 'Score: 1 / 1' when blank 1 is right, whatever blank 2 holds or leaves empty. Blank 1 wrong gives 'Some blanks need another look' and 'Score: 0 / 1', with blank 1 marked incorrect (aria-invalid true) and blank 2 with no class and no aria-invalid. '2. dog' (second blank keyed) and '1. a, 3. c' with 3 blanks mark only the keyed blanks. The mixed key '1. cat, 99. dog' keeps entry 1 only: 'Score: 1 / 1'. SCORM writes completed with raw 100, 0, or 50 as the score says.",
+    "Full keys: '1. cat, 2. dog' gives 'Score: 2 / 2' and two correct marks; with one wrong blank, 'Some blanks need another look' and 'Score: 1 / 2'. The case and space forms ('1. Cat, 2. DOG' with ' CAT ' and 'Dog') and the hyphen form ('1-cat, 2-dog') score the same. A second Submit gives the same messages and feedback, and SCORM gets the same two writes again.",
+    "Fill font and size: every .fill-input measures 16px and 44px high before Submit and after both Submits, in every scenario, on touch and desktop. The page has no horizontal scroll (scrollWidth minus clientWidth is 0). Each input sits in its sentence paragraph. 0 page errors.",
+    "Combined lesson (4 match pairs, 2 MC questions, 2 fill blanks) with an orphan, a partial, and a full fill key, touch and desktop, 84 checks, 0 failures. Pair 1-a and 2-b right and 3-d wrong: the wrong flash shows (class wrong, label wrong), then clears after 1.7 s. Submit 1 gives 'Score: 2 / 6', '2 / 7', or '2 / 8' and marks words 3 and 4 and definitions c and d. Tapping marked word 3 selects it and clears its mark. Pairing 3-c gives 'Score: 3 / N'. Pairing 4-d gives 'Score: 4 / N' and 'All pairs matched'.",
+    "Combined lesson, final Submit after the MC answers and the fill answers: one message per section (two 'Correct', 'All pairs matched', 'All blanks correct' only when a fill blank is keyed, then 'Score: N / N'). The orphan variant prints no fill summary. SCORM writes completed and raw 100 on the final Submit, and 8 writes in all across 4 Submits. This is the round 3 retry flow, and it holds.",
+    "Failing-first check of my probe: the same orphan scenarios on the 25ecebd5 template (git show 25ecebd5:dashboard/templates/digital/lesson-interactive.html) give ['Fill in the blanks: All blanks correct', 'No scored activities in this lesson.'] and data-has-key true. That is the two-message defect that PA3 fixed. The partial and full scenarios give the same result at 25ecebd5 and at HEAD, so the filter changes only orphan keys.",
+    "Two lessons on one page (lesson 1 orphan key, lesson 2 partial key), touch viewport, keyboard only (focus, type, Tab, Enter on one Submit, Space on the other): 5 checks, 0 failures. Lesson 1 stays untouched after lesson 2 submits. Each lesson shows its own messages. 0 page errors.",
+    "Content survey (read-only, counts only) over content/, primary/, and secondary/: 1501 JSON files parsed, 143 lessons with vocab_fill and a key. All 143 have a key entry for every blank, 0 orphan entries, 0 partial keys, 0 no-key, 0 unparseable, 0 duplicate or non-numeric blank numbers. The new filter drops no real key, so no shipped lesson changes behavior. No shipped lesson reaches F26 through a key fault.",
+    "Tests: heavy-run.sh with 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts lib/exporters/__tests__/shared-styles-touch.test.ts lib/exporters/__tests__/lesson-interactive-template.test.ts --maxWorkers=1': 3 files, 37 passed. This matches jr-green-p1-pa3-ccab1781.log (3 files, 37 tests). PA3-1 asserts one summary message, the score box, and data-has-key for orphan, partial, and full keys. My BASE probe agrees with its failing-at-base claim.",
+    "Test gaps (D, not W): PA3-1 does not read the 16px font or the painted look of the fill input; shared-styles-touch.test.ts covers the CSS size. PA3-1 loops over the three cases and stops at the first failing row (Review A F27 and F28, already record debt). No test covers F26.",
+    "Carried forward from round 4 for lines that did not change: F25 fix (partial key, neutral pair), orphan match key as absent, sizes 44 px and 46 px, keyboard on match, Submit during a flash, drag, the SCORM write block, and the F9 plan.md:82 closure. The PA3 diff does not touch those lines. The match retry flow ran again in this round (see the combined lesson item) and shows no regression.",
+    "Tooling notes: the shell rules rejected any command with the text 'rm ' (inside 'scorm ') and any '>' character (in a comparison). I renamed labels and used !== and === tests. I wrote no scratch file and no redirection. The untracked dashboard/AGENTS.md (Next.js rules) needs no action in this audit, because I wrote no code. No Thai text was read or written. The Thai-range grep on dashboard/templates/digital and measure/tech-debt.md found 0 files."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline -8; git diff 25ecebd5..HEAD -- dashboard/; git diff --stat 25ecebd5..HEAD -- dashboard/",
+    "git diff --name-only 25ecebd5..HEAD -- . ':!measure/runs'; git status --porcelain dashboard/templates dashboard/lib dashboard/package.json measure/tracks",
+    "node -e <inline: Chrome 157, touch 820x1180 and desktop 1280x800, 19 fill-key scenarios (orphan, partial, full, mixed, no key, unparseable), 2 Submits each, oracle from the key grammar> — DONE ok=228 fail=0",
+    "node -e <inline: Chrome 157, combined lesson (4 pairs, 2 MC, 2 fill) with orphan, partial, full fill key, wrong flash, retry flow, 4 Submits, SCORM stub> — HEAD DONE ok=84 fail=0",
+    "node -e <inline: same fill probe on git show 25ecebd5:dashboard/templates/digital/lesson-interactive.html, 4 scenarios, touch> — BASE DONE ok=2 fail=2 (both orphan cases fail at 25ecebd5 as expected)",
+    "node -e <inline: Chrome 157, two lessons on one page, orphan and partial key, keyboard only> — DONE ok=5 fail=0",
+    "node -e <inline read-only survey of content/, primary/, secondary/ for vocab_fill key coverage: counts only> — 143 lessons, 143 full keys, 0 anomalies",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=600 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts lib/exporters/__tests__/shared-styles-touch.test.ts lib/exporters/__tests__/lesson-interactive-template.test.ts --maxWorkers=1' — 3 files, 37 passed",
+    "grep -c F26 measure/tech-debt.md (0); grep -n interactive_digital_export measure/tech-debt.md (row at line 39); grep -rlP '[\\x{0E00}-\\x{0E7F}]' dashboard/templates/digital measure/tech-debt.md (0 files)",
+    "git rev-parse HEAD — final confirmation: 7f3f6a339ea7f15d1561127687338bcf099edab5"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-c-p1-r5-7f3f6a33.json",
+    "measure/runs/interactive_digital_export_20260408/review-c-p1-r5-7f3f6a33.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "contract_applicability": "applicable",
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": [
+      "Chrome 157 headless through playwright-core: touch tap at 820x1180 (hasTouch, isMobile) and mouse click at 1280x800 on 19 fill-key scenarios with real keyboard typing; the combined lesson with the wrong flash and the retry flow; two lessons on one page by keyboard only; SCORM stub calls on the rendered template. No file was written."
+    ]
+  },
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Chrome 157 probes (317 checks, 0 failures): an orphan fill key gives one message and data-has-key false, partial and full keys score only keyed blanks (lesson-interactive.html:334-352)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "PA3-1 (lesson-interactive-template.test.ts:889-975) asserts messages, score box, and data-has-key, and my 25ecebd5 probe confirms the orphan case fails at base; the loop stops at the first failing row and no test covers F26."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 25ecebd5..HEAD (excluding measure/runs) lists only the template (14 added, 2 removed), its test, and plan.md."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "heavy-run.sh vitest on 3 files gives 37 passed, matching jr-green-p1-pa3-ccab1781.log, and each claim has a probe count, a file:line, or a git command."}
+  ]
+}

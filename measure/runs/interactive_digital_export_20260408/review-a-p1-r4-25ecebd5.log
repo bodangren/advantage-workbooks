@@ -1,0 +1,33 @@
+Review A round 4, correctness and architecture. Route: openai/gpt-6.2-sol#high.
+phase_base_sha: a1e5f4837f0d1360c26aad946116504b77dc0255
+role_base_sha: 25ecebd56a3407cece7142e6fa50fe006dd90c41
+audited_head_sha: 25ecebd56a3407cece7142e6fa50fe006dd90c41
+
+HEAD matches the brief at the start and end. The exact phase diff has 40 paths. No product, test, or plan edits by this role.
+One independent heavy-run: 3 files, 36 tests passed. No full suite rerun.
+F2/F25 fixed: the cross-pair probe passes for two and three rendered words, including the two-key case.
+An unkeyed pair stays neutral through Submit and re-pairing. The keyed word can then match and the score increases.
+An orphan key sets data-has-key false, shows only the no-score message, and makes no SCORM write.
+The ordinary full-key flow passes: 1500 ms flash, Submit, stale callback, retry, then Score: 2 / 2 and SCORM raw 100.
+Four mutant comparisons fail as expected: two comparisons with the prior template, removal of the neutral guard, and removal of the rendered-word filter.
+R4 Red output confirms 4 failed and 32 passed. The retry's committed-template probe confirms R4-2 fails. Green changes no test file.
+Saved Green captures confirm 36 exporter tests and 3738 full-suite tests passed. Lint, checks, tsc, build and audit results agree with the plan.
+The stack entry precedes the dependency install. npm ls, ESM smoke and Handlebars precompile pass.
+The missing-template fixture guard exits 1. No A3, A4 or A5 violation found in the changed checks.
+Graph queries find no symbol; git grep confirms only test callers. Print files stay unchanged.
+No lesson JSON was opened.
+
+F11 (D): R4 Red and Green role logs use status: pass instead of status: complete. Repro: grep -n '^status:' measure/runs/interactive_digital_export_20260408/{mid-red-p1-r4-b0bf968b,jr-green-p1-r4-21c63460}.log returns lines 86 and 47. The test results are truthful. This is record format debt, not incorrect exported output.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: none
+tests_run: exporter folder in one heavy-run (36 passed); three independent behavior probes pass; four mutant comparisons fail as expected; ESM and Handlebars smoke pass
+files_changed: measure/runs/interactive_digital_export_20260408/review-a-p1-r4-25ecebd5.json, measure/runs/interactive_digital_export_20260408/review-a-p1-r4-25ecebd5.log
+plan_updates: none
+known_failures: no W item; D F11 is a role log status format nit
+handoff: PASS. F2/F25 is fixed. Record D F11 in tech debt with its grep repro. No round 5. Proceed to phase closeout.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,25 @@
+Final verdict: fail. Both round 1 findings are resolved. One new wrong-result finding remains.
+HEAD at entry: 25ecebd56a3407cece7142e6fa50fe006dd90c41.
+Phase base: a1e5f4837f0d1360c26aad946116504b77dc0255.
+Role base: 25ecebd56a3407cece7142e6fa50fe006dd90c41, captured at entry.
+PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; PROJECT_AUDIT exit 0 (0 vulnerabilities).
+PA3: WorkbookLessonSchema accepted a synthetic English lesson with fill item number 1 and answer string "99. cat". The real template reports "All blanks correct" and "No scored activities in this lesson." on Submit. The fill section has data-has-key="true". No blank has a key. This is a wrong user result, not a record drift item.
+Exporter folder: 3 files, 36 tests passed, exit 0. PROJECT_BUILD exit 0, 14 warnings in unchanged files.
+PROJECT_TESTS first attempt received SIGTERM from the tool timeout (120 s). The retry reached the 1200 s limit and also received SIGTERM. No independent full-suite verdict. Both attempts used the full suite with no filters. Review B at this HEAD records 204 files, 3738 tests passed. No third attempt.
+13 complete task lines cite ancestor commits; manual verification remains active. Install follows the stack record, exact print surface diff is empty, and the package version audit is clean. All reviews target the audited HEAD. The strategy excludes separate adversarial and browser roles in this phase; Review C ran Chrome probes.
+PA3 wrong-result evidence: template lines 336-340 derive fillScored from all parsed entries, including an entry with no rendered input. At lines 445-462, fillTotal and fillOk remain zero. The equal counts display "All blanks correct". At lines 465-468, the score box also displays "No scored activities in this lesson." The schema-validated fixture and the true template produce both messages. Fix only this item under the PM cap. The expectation is no fill feedback and no score when no rendered fill item has a key.
+Remaining review debt: F11 record format, F26 neutral-pair release on a wrong attempt, and the carried Review B/C items. Record these at the checkpoint without reopening them.
+HEAD at end: 25ecebd56a3407cece7142e6fa50fe006dd90c41. No tracked change under dashboard/ or the track plan. No lesson JSON was opened.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: none
+tests_run: PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; PROJECT_AUDIT exit 0 (0 vulnerabilities); exporter folder exit 0 (3 files, 36 tests); PROJECT_BUILD exit 0; PROJECT_TESTS acceptance attempts timed out (120s, 1200s), Review B records 204 files and 3738 tests passed on this HEAD; schema-validated fill probe reproduces PA3
+files_changed: measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-r2-25ecebd5.json; measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-r2-25ecebd5.log
+plan_updates: none
+known_failures: PA3 orphan-only fill answer key displays false success; independent full-suite verdict unavailable due to tool timeouts
+handoff: Fix PA3 only under the PM wrong-result exception. Add a failing-first test for a rendered blank with an orphan-only key and verify no correctness message or score. Preserve valid and partial-key behavior. Rerun acceptance against the new HEAD. Record other debt at the checkpoint.
+END_MEASURE_AGENT_RESULT

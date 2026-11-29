@@ -1,0 +1,85 @@
+Review C round 4 (UX and API) — Phase 1: Foundation — Templates & Shared Utilities
+Track: interactive_digital_export_20260408
+Route: claude-agent/sonnet#xhigh
+phase_base_sha / baseline_sha: a1e5f4837f0d1360c26aad946116504b77dc0255
+audited_head_sha: 25ecebd56a3407cece7142e6fa50fe006dd90c41 (confirmed at start and at end)
+Result file: measure/runs/interactive_digital_export_20260408/review-c-p1-r4-25ecebd5.json
+Verdict: PASS (0 blocking W items; 1 new D item, 9 carried D items)
+Round: 4, the last review pass. No round 5. Each remaining failure is D (tech debt with a repro) unless the exported file would be wrong for a user (W).
+
+== Classification ==
+W (wrong exported output a user sees): none found.
+D (tech debt with a repro): F26 (new), F21, F7(b), F12, F13, F15, F18, F19, F20.
+No CONTEST item arrived. I withdrew nothing and kept nothing as CONTEST.
+
+== F25 check (partial key '1. a'; 2 and 3 pairs; Chrome 157; touch 820x1180 and desktop 1280x800) ==
+Every snapshot compared label, class, data-submit and data-paired flags, and painted look. 0 inconsistencies.
+A-before (unkeyed pair, then Submit): def a and word 2 stay 'paired' with '— paired ◆' and paint blue with ◆; word 1 is wrong; 'Score: 0 / 1'.
+A-after (Submit, then the unkeyed pair): the tap clears the Submit mark on def a; both cards show paired with no wrong; Submit again 'Score: 0 / 1'; pair 1-a gives matched, word 2 released plain, 'Score: 1 / 1', 'All pairs matched'.
+A-repair (pair 2-a, Submit, re-pair 2-b, Submit, re-pair 2-a): the released card is plain with no label each time; no stale wrong.
+A-keyedfirst (1-a, then 2-b, Submit): 'Score: 1 / 1', 'All pairs matched'.
+A-wrongkeyed (1-b flash, wait 1.7 s, pair 2-a, Submit): 'Score: 0 / 1', def a paired.
+Round 3 F25 repro (key '1. a, 2. b', 3 pairs, word 3 with def a, Submit): def a is 'paired', not wrong, painted paired. 'Score: 0 / 2'. Re-pair word 3 to c, Submit: def a wrong again (consistent). Then 1-a, 2-b, Submit: 'Score: 2 / 2'.
+Result: F25 FIXED.
+
+== Orphan key ==
+'99. a' (2 and 3 pairs), '7. a, 8. b, 99. c' (3 pairs): data-has-key false, one message 'No scored activities in this lesson.', match summary hidden, no wrong or matched class or label, SCORM stub: 0 writes.
+'99. a' with an MC answer: 'Score: 1 / 1', writes completed and raw 100 (the other sections still score).
+'1. a, 99. b': entry 1 is kept; 'Score: 0 / 1'.
+SCORM stub (installed after load): partial key with an unkeyed pair holding def a writes completed and raw 0; 1-a correct plus an unkeyed pair writes completed and raw 100.
+
+== Round 3 retry flow and checks ==
+Retry flow (full key, full lesson): 'Score: 2 / 8' -> tap marked cub -> tap def c -> 'Score: 3 / 8' -> pair 4-d -> 'Score: 4 / 8', 'All pairs matched'. Touch and desktop.
+Sizes before and after Submit: .mc-option, .match-word, .match-definition, .fill-input 44 px high; .submit-button 46 px. Fill input 16px after Submit. No horizontal scroll (820/820, 1280/1280).
+Keyboard on a partial key: Enter, Space, Submit by Enter, retry, second Submit by Space: 'Score: 0 / 1' then 'Score: 1 / 1', 'All pairs matched'.
+Submit during a flash: the flash is cancelled; Submit marks stay after 1.8 s.
+No key: re-pairing releases the old partner; Submit shows 'No scored activities in this lesson.'.
+Two lessons on one page: isolated.
+HTML5 drag (desktop): word 2 onto def a stays neutral; Submit marks word 1 wrong; drag word 1 onto a gives matched, word 2 released, 'Score: 1 / 1'.
+0 page errors in every flow.
+
+== New finding (D) ==
+F26 [Nit, D, late finding]: a wrong keyed attempt on a definition that a neutral pair holds drops that neutral pair.
+Repro: key '1. a, 3. c', 3 pairs. Tap word 2, then def a (both paired). Tap word 3, then def a (wrong flash). After 1.5 s, word 2 and def a are plain.
+Cause: resolvePair calls releasePartner on the definition before the key check (template lines 247-248).
+Why D: a neutral pair has no score and no feedback; pairing is one-to-one by design; no exported score is wrong.
+Route: measure/tech-debt.md (add to the row of 2026-11-29; the row does not hold F26 yet).
+
+== Carried D items (unchanged; in the tech-debt row of 2026-11-29) ==
+F21 selected-card focus ring 1.42:1 (CSS unchanged since round 3). F7(b), F12, F13, F15, F18, F19, F20 as in round 3.
+F9 residual closed: plan.md:82 lists init, min, max, lesson_status, commit, and finish in the Phase 3 Red task and names the page shell as owner.
+
+== Content survey (read-only, counts only) ==
+content/, primary/, secondary/: 143 lessons with vocab_match and a key. 0 no key, 0 word without a key entry, 0 orphan key entry, 0 key letter not shown by a definition card, 0 duplicate key letter.
+The new orphan filter drops no real key. No shipped lesson reaches F26 through a key fault.
+
+== Tests ==
+heavy-run.sh -c 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts lib/exporters/__tests__/shared-styles-touch.test.ts lib/exporters/__tests__/lesson-interactive-template.test.ts --maxWorkers=1': 3 files, 36 passed.
+Matches jr-green-p1-r4-21c63460.log (36 of 36). R4-1 (line 725), R4-2 (763), R4-3 (815), R4-4 (850) test their claims. Gaps (D): no test reads the painted look; no test covers F26.
+
+== Scope ==
+git diff --name-only 6c4df578 HEAD (excluding measure/runs): test file, lesson-interactive.html, plan.md, metadata.json, tech-debt.md, tech-debt-archive.md. No shared-styles.ts, schema, or package file changed.
+Small extra: tech-debt.md moved two rows of other tracks to the archive to hold the 50-line cap (49 lines now). The Green evidence line does not name it.
+
+== Notes for the orchestrator ==
+1. Add F26 to the tech-debt row of 2026-11-29 (one line, with the repro above).
+2. The write tool refused a scratch file in /home/daniebo/.cache/ide-p1-review-c4/, and the shell refused any command with a bare > or < character. I ran inline node -e probes and wrote no scratch file. I did not work around either block. The scratch folder is empty.
+3. After a re-pair, the score box and the match summary keep the text from the last Submit until the next Submit. This is round 3 decision 2, not a new finding.
+
+== Limits ==
+Firefox, Safari, and iPadOS stay unverified. Chrome touch emulation is not a physical iPad. HTML5 drag was checked in desktop Chrome only.
+The dedicated UX browser auditor and Phase 4 own the visual review. I took no screenshot file.
+I wrote no product file, test file, plan file, or registry file, and I made no commit.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: none
+tests_run: heavy-run.sh vitest on 3 exporter test files, 36 passed; 9 inline headless Chrome 157 probe scripts through playwright-core (partial key tap orders, F25 repro, orphan keys, SCORM stub, retry flow, sizes, keyboard, flash, no key, two lessons, drag), all exit 0, 0 page errors, 0 inconsistent snapshots; read-only key survey of 143 lessons
+files_changed: measure/runs/interactive_digital_export_20260408/review-c-p1-r4-25ecebd5.json, measure/runs/interactive_digital_export_20260408/review-c-p1-r4-25ecebd5.log
+plan_updates: none
+known_failures: none blocking; 0 W items; D items only: F26 (new), F21 residual, F7b, F12, F13, F15, F18, F19, F20
+handoff: F25 is fixed in Chrome touch and desktop in every tap order, and the orphan key counts as absent. Add F26 (repro in the JSON) to the tech-debt row of 2026-11-29. No W item and no product question is open. Phase 1 can go to the manual verification checkpoint.
+END_MEASURE_AGENT_RESULT

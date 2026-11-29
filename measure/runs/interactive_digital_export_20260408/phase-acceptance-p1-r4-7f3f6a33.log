@@ -1,0 +1,31 @@
+Provisional verdict: FAIL until the acceptance checks are complete.
+HEAD at entry: 7f3f6a339ea7f15d1561127687338bcf099edab5
+Phase base: a1e5f4837f0d1360c26aad946116504b77dc0255
+Role base: 7f3f6a339ea7f15d1561127687338bcf099edab5
+Review A/B/C round 5: all PASS at the exact HEAD. No test-only exception.
+Strategy section 3.10: separate adversarial and browser roles not required. Review C ran Chrome tests at this HEAD.
+PROJECT_LINT_EXIT=0
+PROJECT_CHECKS_EXIT=0
+PROJECT_AUDIT_EXIT=0 (0 vulnerabilities)
+PROJECT_BUILD_EXIT=0 (14 warnings in unchanged files)
+EXPORTER_TESTS_EXIT=0 (3 files, 37 tests)
+PROJECT_TESTS_EXIT=0 (204 files, 3739 tests, 1156.13 seconds, one full suite run, no redirection or exclusions).
+Manual checks: all 15 completed tasks cite ancestor commits; npm ls shows archiver and @types/archiver at 8.0.0.
+Manual checks: no existing package version removed from lock; setup commit 51046be1 stages only package files; stack commit 45606745 precedes install.
+Manual checks: no print or schema changes; forbidden path scan has no hits. T10 tests the actual template's static class tokens.
+Final HEAD: 7f3f6a339ea7f15d1561127687338bcf099edab5. No tracked diff in the dashboard or active track.
+A5: all current gate claims match the independent results. A3/A4/A6/A7 framework surfaces did not change.
+Final verdict: PASS. The checkpoint can close the verification task.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: none
+tests_run: PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; PROJECT_AUDIT exit 0 (0 vulnerabilities); PROJECT_BUILD exit 0; exporter tests exit 0 (3 files, 37 tests); PROJECT_TESTS exit 0 (204 files, 3739 tests)
+files_changed: measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-r4-7f3f6a33.json; measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-r4-7f3f6a33.log
+plan_updates: none
+known_failures: none in the acceptance gates; deferred D items in the JSON and round 5 review results
+handoff: close Phase 1 with the checkpoint; record Review A F11/F27/F28, Review C F26 and carried items, and Review B nits in tech debt as instructed.
+END_MEASURE_AGENT_RESULT

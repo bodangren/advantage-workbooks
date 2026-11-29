@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]",
+  "baseline_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "audited_head_sha": "25ecebd56a3407cece7142e6fa50fe006dd90c41",
+  "status": "fail",
+  "summary": "Acceptance fails at 25ecebd5. Both round 1 findings are resolved. One wrong-result finding remains in fill feedback. Five gate commands pass. The independent full-suite command exceeded the tool timeout on both attempts; Review B records a full-suite pass on this HEAD.",
+  "blocking_findings": [
+    "PA3 [Blocker] phase-acceptance: A valid lesson with an orphan fill answer key reports 'All blanks correct' even when no blank has an answer key. The same Submit also reports 'No scored activities in this lesson.' See lesson-interactive.html:335-338 and :448-462. This is a wrong-result item under the PM cap, not record debt."
+  ],
+  "nonblocking_findings": [
+    "F11 [Nit] review-a: The Red and Green round 4 logs use an invalid status field. The checkpoint must record this debt with the review's reproduction.",
+    "F26 [Nit] review-c: A wrong keyed attempt releases an existing neutral pair. See review-c-p1-r4-25ecebd5.json for the reproduction. The score remains correct.",
+    "[Nit] The remaining Review B and C items stay in scope for the checkpoint debt record. The existing triple-stache fill sentence boundary remains a Phase 2 validation item. No deployment or export is delivered in Phase 1.",
+    "[Nit] The independent full-suite attempts reached tool timeouts after 120 and 1200 seconds. Neither returned a test verdict. Review B recorded a full-suite pass on this exact HEAD. No additional test failure is asserted."
+  ],
+  "evidence": [
+    "PA1 resolved: All three round 4 review results target 25ecebd56a3407cece7142e6fa50fe006dd90c41.",
+    "PA2 resolved: The three reviews confirm the R4 match-key remediation. The template filters orphan match keys and clears neutral partner marks.",
+    "PA3 reproduction: WorkbookLessonSchema.safeParse accepted a synthetic English lesson with fill item 1 and key '99. cat'. The real Handlebars template ran in jsdom. Submit printed SCHEMA_VALID true, FILL_HAS_KEY true and VISIBLE_MESSAGES [\"All blanks correct\",\"No scored activities in this lesson.\"]. No content file was read.",
+    "PROJECT_LINT, PROJECT_CHECKS and PROJECT_AUDIT exit 0; audit reports 0 vulnerabilities.",
+    "Exporter folder: 3 files and 36 tests passed, exit 0. PROJECT_BUILD exits 0. Its 14 warnings concern unchanged files.",
+    "PROJECT_TESTS: both attempts ended with SIGTERM at the shell tool limits (120 and 1200 seconds). The retry used one wrapper, TMPDIR=/tmp, maxWorkers=1 and no filters. No Vitest summary was returned. Review B independently records 204 files and 3738 tests passed on 25ecebd5, maxWorkers=2.",
+    "All 13 completed Phase 1 task lines cite existing ancestor commits. The manual verification task alone is active. The plan's initial audit deviation is historical and the authorized override resolves it.",
+    "The stack document commit 45606745 precedes the install commit 51046be1. The latter changes exactly the two package files. The final manifest adds the two approved packages and the override; the lock diff removes zero version lines. npm ls shows both approved packages at 8.0.0 and readdir-glob at 4.0.0.",
+    "The exact phase diff touches 40 paths. The print renderer, print templates and workbook schema have no diff. No existing exported function signature changed; git grep finds only test callers of the new CSS utility.",
+    "The original CSS Red test has no diff from 24f67c08. The R4 retry test has no diff after 853b8ec5. The remediation commit 21c63460 changes only the HTML template.",
+    "The CSS test parses units, checks named rules and tests mutants. The T10 contract reads the real template and asserts a nonempty class list. The behavior tests run Handlebars and jsdom, not copied script text. Review C exercised the actual template in Chrome touch and desktop.",
+    "Strategy section 3.10 excludes separate adversarial and browser roles for Phase 1. Review C performed browser probes anyway. All three reviews agree on the current HEAD. No test-only HEAD exception is necessary.",
+    "The phase diff changes no Measure framework contract test, filter or tracks registry. A3, A4, A6 and A7 framework checks are not applicable. A5: five current gates are confirmed by direct exits, and Review B records the full-suite pass at the same HEAD. The two acceptance timeouts give no contrary test verdict.",
+    "HEAD at start and after the final test attempt: 25ecebd56a3407cece7142e6fa50fe006dd90c41. Phase base a1e5f4837f0d1360c26aad946116504b77dc0255 is an ancestor. Role base is the HEAD captured at entry. No tracked change under dashboard/ or the active track plan was present at the end.",
+    "Late finding PA3 meets the PM wrong-result exception. The Phase 1 template is a listed product file. A learner sees a false success message for an unanswered and unscoreable activity. Fix only the fill-key applicability and feedback for this case; do not reopen other debt.",
+    "Reproduction fixture: lesson_title='Pets', article_paragraphs=[{number:1,text:'A cat is a pet.'}], vocabulary=[], comprehension_questions=[], short_answer_question='What is a pet?', vocab_fill=[{number:1,sentence:'A <span class=\"blank\"></span> is a pet.'}], vocab_fill_answer_string='99. cat', writing_prompt='Write about a pet.'. Render with lessonIndex=1,totalLessons=1 and click Submit. Expected only the no-scored-activities message. Actual messages are both success and no scored activities."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git merge-base --is-ancestor a1e5f483 HEAD",
+    "PROJECT_LINT, PROJECT_CHECKS, PROJECT_AUDIT (one wrapper each)",
+    "cd dashboard && node --input-type=module -e <schema-validated synthetic orphan fill-key template probe>",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__ --maxWorkers=1 (one wrapper, exit 0)",
+    "PROJECT_BUILD (one heavy-run --next-build wrapper, exit 0)",
+    "PROJECT_TESTS (first attempt tool timeout 120s; retry tool timeout 1200s; no suite verdict; no excludes)",
+    "git diff --check a1e5f483 HEAD -- dashboard/",
+    "git diff --exit-code 853b8ec5 HEAD -- dashboard/lib/exporters/__tests__",
+    "git diff --exit-code 24f67c08 HEAD -- dashboard/lib/exporters/__tests__/shared-styles.test.ts",
+    "git diff --stat a1e5f483 HEAD -- dashboard/lib/template-renderer.ts dashboard/templates/primary_template.html dashboard/templates/secondary_template.html dashboard/lib/workbook-schema.ts",
+    "git diff a1e5f483 HEAD -- dashboard/package-lock.json | grep -c '^-[[:space:]]*\"version\"'",
+    "cd dashboard && npm ls archiver @types/archiver readdir-glob",
+    "git grep -n getDigitalExportCss HEAD -- dashboard",
+    "git grep -n -E 'level-tests|measure/tracks' HEAD -- dashboard/lib/exporters dashboard/templates/digital",
+    "git merge-base --is-ancestor <each of the 13 completed-task SHAs> HEAD",
+    "git rev-parse HEAD (final confirmation); git diff --name-only -- dashboard/ measure/tracks/interactive_digital_export_20260408"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-r2-25ecebd5.json",
+    "measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-r2-25ecebd5.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The R4 match tests pass, but lesson-interactive.html:338 and :462 produce a false fill success message for a schema-valid orphan key."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 36 exporter tests include real template behavior and CSS mutants, but no test checks an orphan-only fill key."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The phase diff changes only planned dashboard files and Measure records, including two archived debt rows from other tracks."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Five gate commands return exit 0; the independent full-suite command times out and Review B records the successful full-suite run."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "The R4 tests and the template diff confirm the scoped F2 remediation; the unrelated fill orphan case was not covered."},
+    {"reviewer_role": "review-b", "reviewer_route": "nvidia/stepfun-ai/step-5-preview#high", "agreed": true, "score": 5, "evidence": "npm audit returns 0 vulnerabilities and the dependency diff is unchanged since the prior security review."},
+    {"reviewer_role": "review-c", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 4, "evidence": "R4-1 through R4-4 pass and the browser probes confirm the scoped match behavior, but the fill orphan case was not tested."}
+  ]
+}

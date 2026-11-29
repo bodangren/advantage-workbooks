@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]",
+  "baseline_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "audited_head_sha": "7f3f6a339ea7f15d1561127687338bcf099edab5",
+  "status": "fail",
+  "summary": "The acceptance prerequisite fails. PA3 has positive implementation and test evidence, but Review B and Review C do not target the accepted HEAD. The implementation changed after their reviews. No new wrong-result finding is asserted. This role cannot start the acceptance test gates until the prerequisite passes.",
+  "blocking_findings": [
+    "PA4 [Blocker] phase-acceptance: Review B and Review C target 25ecebd5, not 7f3f6a33. Commit ccab1781 changes production template code and changes the message a student sees on Submit. The exact-HEAD test-only exception does not apply. Review A at 7f3f6a33 does not supply these two role results. Obtain scoped delta attestations at the same HEAD before acceptance. This is a gate prerequisite, not a new W finding or a request for more implementation."
+  ],
+  "nonblocking_findings": [
+    "D: Review A F11, F27 and F28 remain record debt. Repro: grep -n '^status:' measure/runs/interactive_digital_export_20260408/{mid-red-p1-pa3-166ea7f2,jr-green-p1-pa3-ccab1781}.log; inspect plan.md:66-68 and the PA3-1 loop. The Red run stops at the first failed row. The independent Review A probe confirms the guard behavior.",
+    "D: Review B and C round 4 nonblocking items remain debt. Use their recorded reproductions in review-b-p1-r4-25ecebd5.json and review-c-p1-r4-25ecebd5.json. The PA3 delta does not change those code locations or the dependency tree.",
+    "D: The working tree has four unrelated tracked modifications outside dashboard/ and the active plan. Repro: git status --short --untracked-files=no. No change from those paths enters the phase diff."
+  ],
+  "evidence": [
+    "Phase base: a1e5f4837f0d1360c26aad946116504b77dc0255. Role base captured at entry: 7f3f6a339ea7f15d1561127687338bcf099edab5. Both the phase base and the round 4 review HEAD are ancestors of the audited HEAD.",
+    "HEAD at entry and final inspection: 7f3f6a339ea7f15d1561127687338bcf099edab5. No tracked change in dashboard/ or the active track plan.",
+    "The exact phase diff changes seven dashboard paths, including three test files, the CSS utility, the two package files and the lesson template. No print template, print renderer or workbook schema changes.",
+    "The delta from 25ecebd5 contains test commit 166ea7f2, record commits 0d9344dc and 7f3f6a33, and production commit ccab1781. The latter adds 14 lines and removes 2 in lesson-interactive.html. None of the delta changes the package files or shared CSS.",
+    "The PA3 code change collects rendered input numbers and filters parsed fill keys to those numbers. The test exercises orphan, partial and full keys. The Red test file has no diff from 166ea7f2 to HEAD. Review A reports 37 exporter tests passed and seven independent probes passed on 7f3f6a33.",
+    "Review B scope is narrow by strategy section 3.10. The delta introduces no new HTML rendering or script execution sink. Review C scope was explicitly extended in the plan. The visible Submit message changes, which is the purpose of PA3. The old reviews are useful evidence but cannot satisfy the mandatory exact-HEAD prerequisite.",
+    "Separate adversarial and browser roles are not required for Phase 1 by strategy section 3.10. Review C did run actual browser checks at the prior HEAD.",
+    "All 15 completed Phase 1 task lines cite existing ancestor commits. The manual verification task alone remains active. The dependency documentation commit 45606745 precedes the installation commit 51046be1, which changes only the two package files.",
+    "A5: Green's saved project.txt reports 204 files and 3739 tests passed, PROJECT_EXIT=0. build.txt reports BUILD_EXIT=0, and checks.txt reports CHECKS_EXIT=0. These support the PA3 plan claims. They are prior evidence, not a new acceptance run. The Red guard record has a detail error, recorded as D above.",
+    "A3, A4, A6 and A7 framework surfaces do not change in the exact phase diff. No framework-wide audit is needed.",
+    "Acceptance does not grant the test-only exception to any commit in the stale review range because that range includes ccab1781. The PM cap limits new implementation work, but it does not supply exact-HEAD prerequisite results.",
+    "No acceptance test command ran. The mandatory prerequisite stopped the gate before the heavy-run commands. No lesson JSON was opened."
+  ],
+  "commands": [
+    "git rev-parse HEAD a1e5f483 25ecebd5",
+    "git merge-base --is-ancestor a1e5f483 HEAD; git merge-base --is-ancestor 25ecebd5 HEAD",
+    "git diff --name-status 25ecebd5..HEAD; git diff 25ecebd5..HEAD -- dashboard/; git log --oneline 25ecebd5..HEAD",
+    "git diff --check a1e5f483..HEAD; git diff --stat a1e5f483..HEAD -- dashboard/",
+    "git show --format='%h %s' --stat 45606745 51046be1 ccab1781",
+    "git merge-base --is-ancestor <each of 15 completed-task SHAs> HEAD (all exit 0)",
+    "git diff --exit-code 166ea7f2 HEAD -- dashboard/lib/exporters/__tests__/lesson-interactive-template.test.ts (exit 0)",
+    "git diff --name-only a1e5f483..HEAD -- dashboard/lib/template-renderer.ts dashboard/templates/primary_template.html dashboard/templates/secondary_template.html dashboard/lib/workbook-schema.ts measure/tracks.md (no paths)",
+    "git diff --name-only 25ecebd5..HEAD -- dashboard/package.json dashboard/package-lock.json dashboard/lib/exporters/shared-styles.ts (no paths)",
+    "Read selected non-Thai summary lines in prior Green captures project.txt, build.txt, checks.txt and lint.txt",
+    "git rev-parse HEAD; git diff --name-only HEAD -- dashboard/ measure/tracks/interactive_digital_export_20260408 (no paths)"
+  ],
+  "changed_files": ["measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-r3-7f3f6a33.json", "measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-r3-7f3f6a33.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The PA3 change and Review A's 37-test result support the corrected behavior, but acceptance cannot independently run the tests yet."},
+    {"axis": "test_meaning", "score": 4, "evidence": "PA3-1 runs the real template and checks all messages, but the test loop stops at its first failing row."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The PA3 delta changes only the planned template, its test and records."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "Green's PROJECT_EXIT=0 supports the plan, but the Review B and C results do not target the audited HEAD."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "The old round 4 verdict covers the match remediation, as round 2 acceptance confirms."},
+    {"reviewer_role": "review-b", "reviewer_route": "nvidia/stepfun-ai/step-5-preview#high", "agreed": true, "score": 4, "evidence": "The dependency diff is empty since 25ecebd5, consistent with the scope and verdict of the round 4 security review."},
+    {"reviewer_role": "review-c", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 4, "evidence": "The match tests and source have no delta since the round 4 browser review, but PA3 changes fill feedback after that review."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "The PA3 code and unchanged Red test agree with the round 5 verdict and its independent 37-test result."}
+  ]
+}

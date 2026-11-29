@@ -1,0 +1,26 @@
+Acceptance prerequisite failed. HEAD stayed at 7f3f6a339ea7f15d1561127687338bcf099edab5 at entry and final inspection.
+Phase base a1e5f4837f0d1360c26aad946116504b77dc0255 is an ancestor. Role base is the entry HEAD.
+
+Review A targets the current HEAD. Review B and C target 25ecebd56a3407cece7142e6fa50fe006dd90c41.
+The delta contains production commit ccab1781, not only tests and records. The exact-HEAD exception cannot apply.
+The change adds no sink, and the dependency tree is unchanged. It changes the user-visible fill feedback.
+The PM cap prevents another implementation round. This role reports no new wrong-result item.
+The scoped delta verdict for A cannot replace the required B and C results.
+
+All 15 completed task lines cite existing ancestor commits. The verification task is active.
+Green captures show 204 files and 3739 tests passed; PROJECT_EXIT=0, BUILD_EXIT=0 and CHECKS_EXIT=0.
+These are prior command results. This role did not start acceptance test commands because the prerequisite failed.
+See the JSON for D items, evidence and reviewer ratings.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: none
+tests_run: none; prerequisite failed before test gates
+files_changed: measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-r3-7f3f6a33.json; measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-r3-7f3f6a33.log
+plan_updates: none
+known_failures: PA4: B/C prerequisites target 25ecebd5; production commit ccab1781 prevents the test-only exception. No new wrong-result item.
+handoff: Obtain exact-HEAD scoped B and C delta attestations, not another implementation round. Then rerun acceptance on unchanged HEAD. Keep D items for the checkpoint. Do not mark acceptance PASS from prior Green output.
+END_MEASURE_AGENT_RESULT
