@@ -1,0 +1,28 @@
+Green evidence for Phase 1 (kept from the working log)
+
+- route: opencode-go/muse-spark-1.3-contributor#high (ra-quota pick green, run_id 6412, --not-family hy). Coder: none; the role did the work itself.
+- role_base_sha: a7021dfc (HEAD at start). phase_base_sha: a1e5f483. Red commits 24f67c08/4cdd3de5/fd46ef79/a7021dfc all inside a1e5f483..HEAD (verified with git merge-base and git log).
+- Red rerun before Green: `cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts --maxWorkers=1` exits 1, first error names the unresolved `../shared-styles` module, 0 tests run.
+- GREEN_TEST_COMMAND (`HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '...'` with the plan's command): exit 0. Test Files 1 passed (1). Tests 10 passed (10). No skip.
+- PROJECT_LINT (`npx eslint lib/exporters --max-warnings 0` in the wrapper): exit 0.
+- PROJECT_CHECKS (tsc, archiver ESM `ZipArchive` smoke, template non-empty, Handlebars precompile, the four named-block greps, no remote URL, `lib/exporters` exists, no `measure/tracks` in exporters): exit 0.
+- PROJECT_TESTS (full suite, ONE run, `TMPDIR=/tmp`, `--maxWorkers=1`): exit 0. Test Files 202 passed (202). Tests 3712 passed (3712).
+- PROJECT_BUILD (`npm run build` in the `--next-build` wrapper, rerun after all files existed): exit 0. The first build run failed only on TS2307 for the then-missing `shared-styles` module; the rerun is clean.
+- PROJECT_AUDIT (`npm audit`, no wrapper): 3 moderate vulnerabilities, all transitive: `minimatch` (GHSA-g3hv-75wg-m249) via `readdir-glob` via `archiver@8.0.0`. Base was 0. The audit fix would install `archiver@7.0.1` (breaking, against the plan's major-8 order), so the finding stays open for acceptance. Not hidden: recorded in plan.md task 2.
+- Template render probe (synthetic English fixture, no lesson JSON read): title renders; 3 radios for 3 options (a 4th `type="radio"` string sits in the JS selector); `SCORM.setvalue` absent when `scorm: false`, present when `scorm: true`; all `data-has-key` false with no keys; empty `vocab_match`/`vocab_fill`/`comprehension_questions` omit their sections.
+- Invariants: the Red test file has no diff between the Red commit and the Green HEAD. `git diff a1e5f483..HEAD` on `template-renderer.ts`, both print templates, and `workbook-schema.ts` lists 0 files. `package.json` diff adds exactly 2 lines. Lock diff removes 0 `"version"` lines. Thai count in new files is 0. No `level-tests` or `measure/tracks` string in exporters or the template.
+- Unrelated dirty files (review-b logs, render.mjs, storytime proofs, `--help`, `-.png`, `dashboard/AGENTS.md`, `dashboard/raw.json`, green run logs) left untouched; commits use explicit paths. No push.
+- New files: `dashboard/lib/exporters/shared-styles.ts`, `dashboard/templates/digital/lesson-interactive.html`, `dashboard/lib/exporters/__tests__/` (Red, unchanged), plus `archiver`/`@types/archiver` in `dashboard/package.json`/`package-lock.json`.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: 45606745, 51046be1, c087c017, 443dfd25
+tests_run: GREEN_TEST_COMMAND exit 0 (1 file, 10 tests); PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; PROJECT_TESTS exit 0 (202 files, 3712 tests); PROJECT_BUILD exit 0; npm audit 3 moderate (minimatch via readdir-glob via archiver@8)
+files_changed: measure/tech-stack.md, dashboard/package.json, dashboard/package-lock.json, dashboard/templates/digital/lesson-interactive.html, dashboard/lib/exporters/shared-styles.ts, measure/tracks/interactive_digital_export_20260408/plan.md
+plan_updates: Phase 1 tasks 1, 2, 3, 4, 6, 7 flipped to [x] with commit SHAs and indented Green lines; task 5 already [x] (Red); task 8 stays for the orchestrator checkpoint
+known_failures: npm audit reports 3 moderate (transitive minimatch from archiver@8); base was 0; fix needs archiver@7 (breaking, against plan) so it stays open for acceptance
+handoff: Green done on HEAD 443dfd25 with all Green gates at exit 0 and the audit deviation recorded. Acceptance must decide: keep archiver@8 with the 3 moderate transitive advisories, or order a remediation track to archiver@7.0.1 (CJS, plan and tech-stack.md change first). Phase 2 Green may edit the template; the Red test file stays immutable.
+END_MEASURE_AGENT_RESULT
