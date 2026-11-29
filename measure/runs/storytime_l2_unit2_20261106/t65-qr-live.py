@@ -1,13 +1,42 @@
 #!/usr/bin/env python3
 """Task 6.5 machine check, step 2: request every decoded address (and week 16, built) with curl.
-Usage: t65-qr-live.py <decoded.tsv> <out-txt> <out-md>. Page bodies are stripped of Thai before any match."""
-import re, subprocess, sys
+Usage: t65-qr-live.py [--guard-only] <decoded.tsv> [<out-txt> <out-md>]. Page bodies are stripped of Thai before any match.
+Guard (Review A P6 F3): before any request, the decoded rows must equal the 28 printed (page, address) rows of
+t57-qr-report.txt (weeks 9 to 15, 4 each); otherwise the script exits 2 with no request. --guard-only stops after the guard."""
+import os, re, subprocess, sys
 from collections import OrderedDict
 from urllib.parse import urlsplit, parse_qs, unquote
 
 HOST = 'https://storytime.reading-advantage.com'
 THAI = re.compile('[฀-๿]')
+GUARD_ONLY = '--guard-only' in sys.argv
+if GUARD_ONLY: sys.argv.remove('--guard-only')
 rows = [l.rstrip('\n').split('\t') for l in open(sys.argv[1])][1:]
+rows = [r for r in rows if len(r) == 2]
+
+def guard(rows):
+    """Exit 2 unless the decoded rows are exactly the printed rows of t57-qr-report.txt (28; weeks 9 to 15, 4 each)."""
+    ref = os.path.join(os.path.dirname(os.path.abspath(__file__)), 't57-qr-report.txt')
+    expected = sorted((int(r[0]), r[1]) for r in (l.rstrip('\n').split('\t') for l in open(ref)) if r[0].isdigit())
+    problems = []
+    if len(expected) != 28:
+        problems.append(f'reference {ref} holds {len(expected)} printed rows, 28 expected')
+    got = sorted((int(p), a) for p, a in rows if p.isdigit())
+    if len(got) != len(expected):
+        problems.append(f'decoded {len(got)} printed rows, {len(expected)} expected')
+    missing = [x for x in expected if x not in got or got.count(x) < expected.count(x)]
+    extra = [x for x in got if x not in expected or got.count(x) > expected.count(x)]
+    if missing: problems.append(f'missing {len(set(missing))} expected (page, address) rows, e.g. {missing[0]}')
+    if extra: problems.append(f'unexpected {len(set(extra))} (page, address) rows, e.g. {extra[0]}')
+    per_week = {w: sum(1 for _, a in got if f'/th/st/2/{w}?' in a) for w in range(9, 16)}
+    bad = {w: n for w, n in per_week.items() if n != 4}
+    if bad: problems.append(f'weeks without exactly 4 printed codes: {bad}')
+    if problems:
+        print('guard FAIL, no request sent: ' + '; '.join(problems), file=sys.stderr); sys.exit(2)
+    print(f'guard OK: {len(got)} printed rows equal t57-qr-report.txt, weeks 9 to 15 with 4 each; week 16 address is built')
+
+guard(rows)
+if GUARD_ONLY: sys.exit(0)
 weeks = OrderedDict()  # week -> {'pages': set, 'addrs': list}
 for page, addr in rows:
     m = re.fullmatch(re.escape(HOST) + r'/th/st/2/(\d+)\?part=(song|book|decodable)', addr)

@@ -1,0 +1,53 @@
+# Jr Green, Review A Phase 6 fixes (storytime_l2_unit2), role_base_sha cd4094e9, 2026-11-29
+# Route claude-agent/sonnet#high. Dispositions: F1=FIX; F2=FIX; F3=FIX; F4=FIX; F5=ACCEPT
+
+## F1 task-line commits (git cat-file -e)
+98eec643 exit=0
+4a1fa894c not in this repository (Monorepo commit, PM receipt)
+cd4094e9 exit=0
+53c24fa0 exit=0
+
+## F4 hash lists
+before: 126 JPEG, 7 provenance; after: 126 JPEG, 7 provenance
+changed JPEG: 4; changed provenance: 3
+unchanged: 122 JPEG, 4 provenance
+
+## F3 guard proof: t65-qr-live.py --guard-only (python3 -I), inputs in /tmp/p6f3 built from /home/daniebo/.cache/u2-t65/decoded.tsv
+-- zero: python3 -I t65-qr-live.py --guard-only /tmp/p6f3/zero.tsv
+guard FAIL, no request sent: decoded 0 printed rows, 28 expected; missing 28 expected (page, address) rows, e.g. (7, 'https://storytime.reading-advantage.com/th/st/2/9?part=book'); weeks without exactly 4 printed codes: {9: 0, 10:
+exit=2
+-- empty: python3 -I t65-qr-live.py --guard-only /tmp/p6f3/empty.tsv
+guard FAIL, no request sent: decoded 0 printed rows, 28 expected; missing 28 expected (page, address) rows, e.g. (7, 'https://storytime.reading-advantage.com/th/st/2/9?part=book'); weeks without exactly 4 printed codes: {9: 0, 10:
+exit=2
+-- n27: python3 -I t65-qr-live.py --guard-only /tmp/p6f3/n27.tsv
+guard FAIL, no request sent: decoded 27 printed rows, 28 expected; missing 1 expected (page, address) rows, e.g. (124, 'https://storytime.reading-advantage.com/th/st/2/15?part=decodable'); weeks without exactly 4 printed codes: {1
+exit=2
+-- n29: python3 -I t65-qr-live.py --guard-only /tmp/p6f3/n29.tsv
+guard FAIL, no request sent: decoded 29 printed rows, 28 expected; unexpected 1 (page, address) rows, e.g. (7, 'https://storytime.reading-advantage.com/th/st/2/9?part=song'); weeks without exactly 4 printed codes: {9: 5}
+exit=2
+-- swapped: python3 -I t65-qr-live.py --guard-only /tmp/p6f3/swapped.tsv
+guard FAIL, no request sent: missing 1 expected (page, address) rows, e.g. (7, 'https://storytime.reading-advantage.com/th/st/2/9?part=song'); unexpected 1 (page, address) rows, e.g. (7, 'https://storytime.reading-advantage.com/th
+exit=2
+-- delivered: python3 -I t65-qr-live.py --guard-only /home/daniebo/.cache/u2-t65/decoded.tsv
+guard OK: 28 printed rows equal t57-qr-report.txt, weeks 9 to 15 with 4 each; week 16 address is built
+exit=0
+-- full run on the empty TSV (no request, no output file): python3 -I t65-qr-live.py /tmp/p6f3/empty.tsv o.txt o.md
+guard FAIL, no request sent: decoded 0 printed rows, 28 expected; missing 28 expected (page, address) rows, e.g. (7, 'ht
+exit=2
+(n27 = header + 27 rows; n29 = delivered rows + 1 duplicate; swapped = one address part changed; zero = empty file)
+No live request was sent in this round. t65-qr-live.txt and t65-qr-live.md are unchanged (git diff empty).
+
+## Thai counts: plan.md 5, spec.md 8 (unchanged); this log 0
+
+MEASURE_AGENT_RESULT
+status: done
+role: measure-jr-green
+track: storytime_l2_unit2_20261106
+phase_base_sha: see orchestrator brief
+role_base_sha: cd4094e9e2e1899a83b4f8bbf20512235e5ba2bc
+dispositions: F1=FIX; F2=FIX; F3=FIX; F4=FIX; F5=ACCEPT
+files: measure/tracks/storytime_l2_unit2_20261106/plan.md, measure/tracks/storytime_l2_unit2_20261106/spec.md, measure/runs/storytime_l2_unit2_20261106/t65-qr-live.py, this log
+guard_proof: 5 bad inputs (0, 0 rows, 27, 29, one address changed) exit 2 with no request; the delivered TSV (28 rows) exit 0
+task_6_8: marked [~] by the guard request; not closed (the orchestrator closes it with the checkpoint)
+handoff: the commit sha is in the final message; nothing is pushed
+END_MEASURE_AGENT_RESULT
