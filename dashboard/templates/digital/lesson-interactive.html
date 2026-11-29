@@ -136,7 +136,8 @@
 
     // Neutral one-to-one pairings (no key, or a pair whose word has no keyed
     // entry): each card holds at most one partner, and a new pair releases
-    // the old partner of either card.
+    // the old partner of either card. Releasing a card drops every Submit
+    // mark too, so no stale wrong state survives a re-pair.
     var partnerOf = new Map();
     function releasePartner(card) {
       var other = partnerOf.get(card);
@@ -145,10 +146,14 @@
         partnerOf.delete(other);
         other.classList.remove('paired');
         other.removeAttribute('data-paired');
+        other.classList.remove('wrong');
+        other.removeAttribute('data-submit');
         unmarkCard(other);
       }
       card.classList.remove('paired');
       card.removeAttribute('data-paired');
+      card.classList.remove('wrong');
+      card.removeAttribute('data-submit');
       unmarkCard(card);
     }
     function labelPaired(card) {
@@ -191,11 +196,24 @@
 
     // Vocab match: shuffle the definitions on load, then pair by tap or drag.
     // Pairing stays available without a key; correctness feedback and scoring
-    // run only when the parsed key holds entries.
+    // run only when the parsed key holds entries. A key entry that names no
+    // rendered word is dropped, so an orphan key counts as absent.
     var matchSection = root.querySelector('[data-match-section]');
-    var matchKey = matchSection ? parsePairs(matchSection.getAttribute('data-match-key')) : {};
-    var matchScored = !!matchSection && Object.keys(matchKey).length > 0;
+    var matchKey = {};
+    var matchScored = false;
     if (matchSection) {
+      var renderedNums = {};
+      var renderedWords = matchSection.querySelectorAll('.match-word');
+      Array.prototype.forEach.call(renderedWords, function (w) {
+        renderedNums[w.getAttribute('data-number')] = true;
+      });
+      var rawMatchKey = parsePairs(matchSection.getAttribute('data-match-key'));
+      for (var keyNum in rawMatchKey) {
+        if (Object.prototype.hasOwnProperty.call(rawMatchKey, keyNum) && renderedNums[keyNum]) {
+          matchKey[keyNum] = rawMatchKey[keyNum];
+        }
+      }
+      matchScored = Object.keys(matchKey).length > 0;
       // data-has-key reflects the parsed entries, so an unparseable key
       // string counts as absent instead of keeping its rendered value.
       matchSection.setAttribute('data-has-key', matchScored ? 'true' : 'false');
@@ -407,7 +425,12 @@
             w.classList.add('wrong');
             w.setAttribute('data-submit', 'true');
             markCard(w, false);
-            if (partner && !partner.classList.contains('matched')) {
+            // A partner in a neutral unkeyed pair keeps its paired state:
+            // only the keyed word carries the Submit mark, never the card
+            // an unkeyed word already holds.
+            if (partner && !partner.classList.contains('matched')
+                && !partner.classList.contains('paired')
+                && !partner.hasAttribute('data-paired')) {
               partner.classList.add('wrong');
               partner.setAttribute('data-submit', 'true');
               markCard(partner, false);
