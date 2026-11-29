@@ -1,6 +1,6 @@
 # Report: storytime_l2_unit2_20261106 (Storytime Advantage Level 2 Unit 2, weeks 9 to 16)
 
-Date: 2026-11-29. Author: the Workbooks orchestrator session (Task 6.7 refresh by the Jr Green role). Plan: `measure/tracks/storytime_l2_unit2_20261106/plan.md`. This report replaces the report of 2026-11-29 (early).
+Date: 2026-11-29 (state after the PM decisions of 14:40). Author: the Workbooks orchestrator session (Task 6.7 refresh by the Jr Green role). Plan: `measure/tracks/storytime_l2_unit2_20261106/plan.md`. This report replaces the report of 2026-11-29 (early).
 
 ## What is done
 
@@ -21,17 +21,17 @@ Date: 2026-11-29. Author: the Workbooks orchestrator session (Task 6.7 refresh b
 - Step map: the unit 2 step map is regenerated from the maker (commit 330544ec) and replaced in the print set and in Drive.
 - App media of weeks 9 to 15 (Phase 6): the song audio (Task 6.1), the book audio and word bank clips (Task 6.2), and the app book pictures (Task 6.3). A recognizer checked every clip.
 - Task 6.3b: the app pictures of The Den, The Hen and the Hat, and the m-4 pages match the new print pictures (commit 46ccf50c). Exactly 4 app JPEG files changed.
-- Task 6.4: the app packages of weeks 9 to 16 are built and sent. Folder `~/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/` (642 of 642 files OK), top MANIFEST SHA-256 `b822afc71de75230c3c4bcd6672c3122724b1feae8cfff9c6db6a84d1c03a014`. The PM wrote at 03:40 that the packages went to Monorepo.
-- Card pictures for Monorepo: `~/Desktop/handoff/storytime-l2u2-app-card-pictures-2026-11-29/`, MANIFEST SHA-256 `b6ae3225…`.
+- Task 6.4: the app packages of weeks 9 to 16 are built and sent. Folder `~/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/` (642 of 642 files OK), top MANIFEST SHA-256 `b822afc71de75230c3c4bcd6672c3122724b1feae8cfff9c6db6a84d1c03a014`. The PM wrote at 03:40 that the packages went to Monorepo. The PM receipt of 14:40 confirms it: Monorepo loaded the packages of weeks 9 to 16 and closed its card at 04:52 (Monorepo commit `4a1fa894c`). Task 6.4 is closed.
+- Card pictures for Monorepo: `~/Desktop/handoff/storytime-l2u2-app-card-pictures-2026-11-29/`, MANIFEST SHA-256 `b6ae3225…`. The PM confirmed on 2026-11-29 at 14:40 that the app shows no card pictures today (family word cards are prompt and caption), so these 16 pictures are print only and need no Monorepo work. The week of a card is the first prep or materials line that names the word.
+- Task 6.5 machine check (PM decision 2026-11-29 14:40 replaces the phone scan). `t65-qr-live.sh` renders the 21 QR pages of the final student book v7 (300 dpi) and decodes them with the repo decoder (jsQR; `zbarimg` and `pyzbar` are not installed): 28 of 28 printed codes decoded, 4 for each week 9 to 15. Week 16 has no printed code (PA-P5-1), so its address `/th/st/2/16` is built from the same pattern. `t65-qr-live.py` requests the 22 distinct addresses with curl: every address gives `307` to `/th/sign-in?next=<address>` and then a final `200`, and the final address and the sign-in page both name the right unit, week, and part. 0 fails. The table is `t65-qr-live.md`; the capture is `t65-qr-live.txt`. Limit: a week that does not exist (`/th/st/2/99`) gives the same chain, because the sign-in gate answers first. The check proves that the host is live and that the printed addresses carry the right week. It does not prove the signed-in page. Task 6.5 is closed.
 - QR scope amendment (PA-P5-1): a person scans one printed page of each week from 9 to 15. Week 16 has no printed code, so a person opens /th/st/2/16 in a browser on the live host.
 - Forge spend for unit 2: 0.53 USD of the 0.75 USD stop (the first request 0.27, r2 and r3 0.21, r4 0.05).
 - Project memory is updated (Task 6.6).
 
 ## What waits
 
-- Task 6.4: the Monorepo check. The PM confirms it after the load.
-- Task 6.5: a person scans the QR codes. Weeks 9 to 15 use a printed page. Week 16 uses a browser. The person records the address and the result.
-- Task 6.7: the PM receipt of this report.
+- The phone scan: a person scans one printed page of each week 9 to 15 and opens /th/st/2/16 with a phone. This is now a task of the first print run (print track `storytime_print_r1_20261025`, section "First print run"). The Storytime books have no print date in 2026.
+- Task 6.7: closed with the PM order of 2026-11-29 at 14:40 ("Then 6.7 report").
 - Task 6.8: the Phase 6 verification, then the Phase 6 acceptance.
 - The final acceptance and the closeout (archive, registry, and final metadata) by the closeout steward.
 - The printer order is Daniel's money gate. The PM opens it.
@@ -42,13 +42,12 @@ Date: 2026-11-29. Author: the Workbooks orchestrator session (Task 6.7 refresh b
 
 ## Close-out steps
 
-1. Task 6.7 closes when the PM confirms receipt of this report.
-2. Task 6.4 closes when the PM confirms the Monorepo check. Read the receipt and record its words in the plan.
-3. Task 6.5: a person scans one printed page of each week from 9 to 15 on the live host. For week 16, open /th/st/2/16 in a browser. Record the addresses and the results.
-4. Close Task 6.8 and run the Phase 6 acceptance.
-5. Run the final acceptance.
-6. Closeout by the closeout steward: archive the track, update `measure/tracks.md`, and set the final `metadata.json` status.
-7. The PM opens the printer order as Daniel's money gate.
+1. Tasks 6.4, 6.5, and 6.7 are closed (2026-11-29).
+2. Close Task 6.8 and run the Phase 6 acceptance.
+3. Run the final acceptance.
+4. Closeout by the closeout steward: archive the track, update `measure/tracks.md`, and set the final `metadata.json` status.
+5. The PM opens the printer order as Daniel's money gate.
+6. At the first print run, a person does the phone scan of the QR codes.
 
 ## Facts changed
 
@@ -58,10 +57,11 @@ Since the early report of 2026-11-29:
 - Status: the final print set exists (`print-files.md`; hand-off MANIFEST `af00ad1c…`). The proof v4, v5, and v6 builds are closed.
 - Status: the audit gate passes. `approval.print` of w09 to w16 holds the record (commit b869652e).
 - Status: the A6 card kit fixes M-5 and n-5 to n-8 are placed. The v6 re-check passed.
-- Status: the app pictures (Task 6.3b) and the app packages (Task 6.4) are built. The packages went to Monorepo. The Monorepo check is open.
+- Status: the app pictures (Task 6.3b) and the app packages (Task 6.4) are built. Monorepo loaded the weeks 9 to 16 packages and closed its card at 04:52 (`4a1fa894c`). Task 6.4 is closed.
+- Status: the QR check of Task 6.5 is a machine check. 28 of 28 printed codes decode, and 22 distinct addresses (weeks 9 to 16) answer `200` after the sign-in redirect with the right week and unit. Task 6.5 is closed. The phone scan moved to the first print run.
 - Status: the card pictures for Monorepo are handed off (MANIFEST `b6ae3225…`).
-- Status: the QR scan scope is weeks 9 to 15 on a printed page, and week 16 in a browser.
+- Status: the phone scan scope is weeks 9 to 15 on a printed page and /th/st/2/16, at the first print run. It was a task of this track.
 - Numbers: Forge spend for unit 2 is 0.53 USD of the 0.75 USD stop (was 0.27 USD).
-- Numbers: `actual_tasks` is 71 (was 67).
+- Numbers: `actual_tasks` is 71 (unchanged by this refresh).
 - Dates: none changed. The print-ready target of 2026-12-08 stays.
 - Names and prices: none changed. The word clips and sentence clips cost 0 USD on the MiniMax plan.
