@@ -2,6 +2,9 @@
 
 This file tracks all major tracks for the project. Each track has its own detailed plan in its respective folder.
 
+- [x] **Track: Vitest 5.1 upgrade of the dashboard, --changed for Red/Green inner loops, full suite for gates. Light card.** *(Created: 2026-11-29)* *(Completed: 2026-11-29)*
+  *Link: [./tracks/vitest_5_upgrade_20261129/](./tracks/vitest_5_upgrade_20261129/)*
+
 - [~] **Track: Storytime Advantage Level 2 Unit 2 (weeks 9 to 16): the week texts, the picture list for Forge, the Thai parts for Daniel's check, the unit scope change of the makers, the print build with the unit 1 makers, and the hand-offs; unit 1 first; print-ready 2026-12-08 (internal). Series plan: `measure/storytime-series-plan.md`.** *(Created: 2026-11-06)*
   *Link: [./tracks/storytime_l2_unit2_20261106/](./tracks/storytime_l2_unit2_20261106/)*
 
