@@ -1,0 +1,83 @@
+Measure mid-red — Phase 2 Standalone HTML Exporter
+Track: interactive_digital_export_20260408
+Phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+Date: 2026-11-30
+Route: opencode-go/hy4-flash-free#high (Red route; Green runs on opencode-go/muse-spark-1.3-contributor#high)
+phase_base_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832 (orchestrator-supplied, immutable)
+role_base_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832 (git rev-parse HEAD at entry)
+Red test commit: a39e433b3959036ef7062c8bd5e55976c3f299b7
+
+Inputs:
+- test-strategy.md Phase 2 (section 4, refreshed 2026-11-30) and sections 5, 8 Q7 to Q12; accepted by the orchestrator.
+- plan.md Phase 2 gate commands and task notes; spec.md; Phase 1 code and tests.
+- PM cap default for this phase: one open fix round plus one review pass. Non-W items go to measure/tech-debt.md.
+
+Working tree at entry:
+- git status --short listed only unrelated untracked logs under measure/runs/storytime_print_r1_20261025/. Those are preserved untouched and were not staged.
+- dashboard/AGENTS.md and dashboard/raw.json were untracked and were not staged.
+- The provisional tag 41a1d1cd was replaced with [phase_base_sha: 5421c3aa] in plan.md before any file outside measure/ was written.
+- Task 1 was already [~]. Tasks 3, 4 and 5 were set [~] before their files were written.
+
+Board decisions:
+- Tasks 1, 3, 4 and 5 are [x] with commit a39e433b and indented Red evidence lines.
+- Task 2 (Green implementation) is [~]: exactly one open task in Phase 2.
+- Tasks 6 and 7 stay [ ]: coverage and manual verification belong to Green and closeout.
+
+Tests authored (six files, all English and synthetic; Thai character count 0):
+- html-exporter.test.ts, Task 1 true Red: G1 plan assertions (string, one leading doctype, h1 title, fixture radio count, no SCORM token); G2 shell (lang, charset first in head, viewport, title with seriesName and levelNumber, one style in head equal to getDigitalExportCss(), no style in body); G3 offline and no SCORM (attribute scan, no external tags, fragment-only anchors); G4 three lessons with 1-based hooks and unique ids and radio names; G5 nav links for three lessons and none for one or zero; G6 one inline compilable script per lesson with no lesson text in a script; G7 hostile text (escaped sinks, blank marker, six sentence rows, no on* attribute, no live script, hostile title); G8 radio isolation; G9 missing-template throw naming lesson-interactive.html via process.cwd and vi.resetModules; G10 no global Handlebars helper; G11 fixture schema and non-zero distinct counts.
+- html-exporter-edge.test.ts, Task 3: E1 one lesson, E2 empty array, E3 no match, E4 no fill, E5 no MC, E6 input unchanged, E7 two equal calls, E8 gross-growth limit derived from the real template and CSS at runtime.
+- html-exporter-keys.test.ts, Task 4: K1 keyed control versus no-key twin; K2 no score for an unkeyed lesson and a parsed labeled score for the twin; K3 MC-only total; K4 partial-key table in lesson 2 with lesson 1 untouched; K5 unparseable key recomputed false after the script runs.
+- html-exporter-tap.test.ts, Task 5: P1 click pair in lesson 2 only, P2 touch pointer sequence, P3 wrong pair with one 1500 ms recorder and reset, P4 Submit scope. P5 is a file property, proved by the artifact grep, not by a self-referential test.
+- fixtures/digital-lessons.ts: makeLesson, makeProjectMeta, fullLesson (9 radios, 4 match, 5 fill, 6 vocabulary, 2 paragraphs, all keys), secondLesson (5 radios, 3 match, 1 fill), noMatchLesson, noFillLesson, noKeyLesson, hostileLesson, hostileMeta. Every named fixture is parsed with WorkbookLessonSchema.parse at module load.
+- fixtures/load-page.ts: loadPage uses the jsdom package with runScripts dangerously, a virtual console that collects jsdomError, a recorder for window.setTimeout and window.clearTimeout, and runTimers; must throws on an empty query.
+
+Commands and evidence:
+- RED_TEST_COMMAND in ONE heavy-run:
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1 2>&1 | tee /home/daniebo/.cache/ide-p2-red/red.txt'
+  Exit 1. Capture: /home/daniebo/.cache/ide-p2-red/red.txt. Result: 4 failed test files, 0 tests collected, no skip, no lock-wait message.
+- First error in the capture: Failed to resolve import "../html-exporter" from lib/exporters/__tests__/html-exporter-edge.test.ts. The same unresolved import is the only error in all four files; grep finds 4 occurrences and no other Error: line.
+- Guard classification (test-strategy.md Q12 and 4.7): at this base every E, K and P test fails on the unresolved module. Each is failing-first, not a passing guard. No mutant sweep is runnable before a working exporter exists, so M1 to M10 stay pending. The scratch-copy path /home/daniebo/.cache/ide-p2-red/ was created but holds no mutant, and no repository file was mutated for a mutant run.
+- ESLint: npx eslint lib/exporters --max-warnings 0 exit 0.
+- TypeScript: npx tsc --noEmit through heavy-run; only TS2307 for ../html-exporter (five lines, four files), no other diagnostic.
+- Artifact: grep -nE "dragstart|dragover|drop['\"]" on html-exporter-tap.test.ts finds 0 hits (grep exit 1).
+- Anti-patterns: no A3 digit-only count, no A4 vacuous marker check, no A7 broad exclusion filter, no A9 archived-track path. tests/_lib is not installed in this project, so no canonical helper was redefined.
+
+Commits:
+- a39e433b — six test and support files only, 1069 insertions, 0 deletions. No production file.
+- Docs commit follows this log with explicit paths: measure/tracks/interactive_digital_export_20260408/plan.md and this log.
+
+Files changed by this role:
+- dashboard/lib/exporters/__tests__/html-exporter.test.ts
+- dashboard/lib/exporters/__tests__/html-exporter-edge.test.ts
+- dashboard/lib/exporters/__tests__/html-exporter-keys.test.ts
+- dashboard/lib/exporters/__tests__/html-exporter-tap.test.ts
+- dashboard/lib/exporters/__tests__/fixtures/digital-lessons.ts
+- dashboard/lib/exporters/__tests__/fixtures/load-page.ts
+- measure/tracks/interactive_digital_export_20260408/plan.md
+- measure/runs/interactive_digital_export_20260408/mid-red-p2-a39e433b.log
+
+Plan updates:
+- Phase 2 heading tag set to [phase_base_sha: 5421c3aa].
+- Tasks 1, 3, 4 and 5 are [x] with commit a39e433b and indented Red lines citing mid-red-p2-a39e433b.log; no pinned counts in plan.md.
+- Task 2 set [~] as the Green hand-off; one open task in the phase.
+
+Known failures:
+- RED_TEST_COMMAND exits 1 by design: all four exporter test files fail to resolve ../html-exporter. No test body ran, so no other failure is known.
+- Mutants M1 to M10 are not yet recorded because no working exporter exists at this base. This is not a test failure; it is a pending proof for a later Red round after Green.
+- No product file was changed by this role. No unrelated dirty path was staged. Nothing was pushed.
+
+Handoff: Green implements dashboard/lib/exporters/html-exporter.ts to the G1 to G11 contract and the decisions D1 to D8. Keep all four test files and both support files unchanged. Run GREEN_TEST_COMMAND, the guard suites, PROJECT_LINT, PROJECT_CHECKS, PROJECT_TESTS without --exclude, PROJECT_COVERAGE and the browser record. If a guard fails at Green, record the failing test and the fix in the Green log; do not edit a Red test to make it pass.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+baseline_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832
+commits: a39e433b (six test and support files); docs commit with plan.md and mid-red-p2-a39e433b.log
+tests_run: RED_TEST_COMMAND in one heavy-run, exit 1: 4 failed test files, 0 tests collected, all on the unresolved ../html-exporter module, no skip; ESLint on lib/exporters with --max-warnings 0 exit 0; npx tsc --noEmit only TS2307 for ../html-exporter; artifact drag-event grep 0 hits
+files_changed: dashboard/lib/exporters/__tests__/html-exporter.test.ts; dashboard/lib/exporters/__tests__/html-exporter-edge.test.ts; dashboard/lib/exporters/__tests__/html-exporter-keys.test.ts; dashboard/lib/exporters/__tests__/html-exporter-tap.test.ts; dashboard/lib/exporters/__tests__/fixtures/digital-lessons.ts; dashboard/lib/exporters/__tests__/fixtures/load-page.ts; measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/mid-red-p2-a39e433b.log
+plan_updates: phase_base_sha tag corrected to 5421c3aa; Tasks 1, 3, 4, 5 [x] with commit a39e433b and indented Red evidence lines citing the log; Task 2 set [~] for Green
+known_failures: RED_TEST_COMMAND exit 1 by design, four suites unresolved on ../html-exporter; no test body ran; M1 to M10 mutant proofs pending until a working exporter exists; no product file changed
+handoff: Green implements html-exporter.ts to the G1 to G11 contract and D1 to D8, leaves all Red test and support files unchanged, then runs GREEN_TEST_COMMAND, the guard suites and the phase gates; fix a failing guard in product code and record it, never in a Red test
+END_MEASURE_AGENT_RESULT
