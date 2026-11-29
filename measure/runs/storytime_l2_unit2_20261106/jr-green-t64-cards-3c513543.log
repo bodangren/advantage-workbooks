@@ -1,0 +1,84 @@
+# Task 6.4: app card pictures for Monorepo (storytime_l2_unit2_20261106)
+
+Date: 2026-11-29. Role: measure-jr-green (Green, Task 6.4). Role base (HEAD at start): 3c513543 (3c5135439c74aa4aeb2de7569d99429835cfda86).
+Route: claude-agent/haiku (deviation from the ra-quota route trial: the week files hold Thai; the PM Thai rule comes first).
+Thai rule: no week file was printed. The week files were read only through ASCII-only extraction, and the Thai text was dropped before any output. The package build script was read as delivered (no Thai in it).
+Input: PM 2026-11-29 11:35, word for word: "give Monorepo the updated card pictures for the app (handoff folder + PM note)".
+
+## Step 1: does the app take card pictures from the package?
+
+Finding: no. The app package for weeks 9 to 16 holds no card picture.
+
+- Each week file names book pictures and song-line pictures with `image.file`. Example: `l2/media/w10/books/1-dress-up/p02.jpg`. These are JPEG files.
+- Each family word card in `focus.family.words` holds `word`, `image.prompt`, and `image.caption`. It has no `image.file`. The `wordClips` entries name audio files only.
+- No package holds an `l2/media/wNN/family/` folder. The week 10 package holds `books`, `sentences`, `song.mp3`, and `words`.
+- The build script `measure/runs/storytime_l2_unit2_20261106/t64-package-build.py` copies a family `pictures.sha256` only when the source commit has one. The source has none for weeks 9 to 16, so none is copied.
+- The archived track `storytime_week_package_20261022` (Phase 7 and Phase 9) adds the book pictures (`image.file`, the book JPEG folders, and `pictures.sha256`). It adds no card picture source.
+
+Conclusion: the app takes its book pictures from the package. It takes no card picture from the package. Monorepo must name a source for card pictures, or decide that the app shows none. The files in this hand-off are print form (PNG, 1500 x 1500 pixels; `ten.jpg` is JPEG, 800 x 800 pixels).
+
+## Step 2: the card pictures that changed after the package build
+
+The print card kit reads `content/storytime/l2/print/u2/card-picture-fix.json` (15 entries). The elbow card reads its own row in `content/storytime/l2/print/pictures/manifest.json` (selectedVersion 3). The card kit records no week. The week column comes from the first unit 2 prep or materials line that names the word (inference, stated for the PM).
+
+| Week | Card | Source file | SHA-256 | Bytes | Pixels | Finding |
+|---|---|---|---|---|---|---|
+| 9 | hand | `l2/print/pictures-fix/u2fix-card-hand-v1.png` | c681a2105d7df01423728002f57776a251d9dafd13b36aba65e8e44252793797 | 546595 | 1500x1500 | M-5 |
+| 10 | man | `l2/print/pictures-fix/u2fix-card-man-v1.png` | 6087914e54e12abd4f9534a19ea4231fddb7bdc313ca8b8f6285c2bafdb31466 | 917033 | 1500x1500 | M-5 |
+| 10 | pan | `l2/print/pictures-fix/u2fix-card-pan-v1.png` | 7c1c8785d2739c93e984fa934ae2c8163baa8c790ca796a121a986115bb8eafd | 979698 | 1500x1500 | M-5 |
+| 11 | box | `l2/print/pictures-fix/u2fix-card-box-v1.png` | 7a18b63627946ac4f4f55c47eefc3188788537722b3205acbc673465d2cf96e6 | 1336725 | 1500x1500 | M-5 |
+| 11 | chair | `l2/print/pictures-fix/u2fix-card-chair-v1.png` | 8af99fdc425c3e977eb1c4fd69ddf5835f9fefead5cef4ee73f1fb209ab075a3 | 840518 | 1500x1500 | M-5 |
+| 11 | elbow | `l2/print/pictures/l2-w11-card-elbow-v3.png` | 8f4be21845c7f3ad06b7658e21824f90fbb22a4507d9c57cb032862f1efbe236 | 466954 | 1500x1500 | M-5, n-7 |
+| 11 | ten | `l2/media/w02/family/ten.jpg` | 45548b692934a9ff1d9a39da120c214d77c8eeffc08bd582ff90a1bdc7285431 | 20493 | 800x800 | n-5 |
+| 12 | hen | `l2/print/pictures-fix/u2fix-card-hen-v1.png` | d559aabf74a556479b599266b36739e9c1a313349a9659c39b0dc4011433870a | 584542 | 1500x1500 | M-5 |
+| 13 | top | `l2/print/pictures-fix/u2fix-card-top-v1.png` | bdecfc08aecb90a04843a2daf0f15322d46ee7a4776fbe307b1f8629cfeef88d | 358998 | 1500x1500 | M-5 |
+| 14 | face | `l2/print/pictures-fix/u2fix-card-face-v1.png` | 90b9d0a0e7c9cc3c7503321ed5dc3d9b90c40a20fb70670aae970fddfaf65feb | 918002 | 1500x1500 | n-6 |
+| 15 | bike | `l2/print/pictures-fix/u2fix-card-bike-v1.png` | 3db11d5277ab279aae8ceb469e2ac220a19a2234a44a35c3608d9a05d09ce77e | 983871 | 1500x1500 | M-5 |
+| 15 | leg | `l2/print/pictures-fix/u2fix-card-leg-v1.png` | d5ec6af0ce626bb08474af604178a315289e864558d95191ebb0a99999b0564d | 671296 | 1500x1500 | M-5 |
+| 15 | peg | `l2/print/pictures-fix/u2fix-card-peg-v1.png` | 43bed7af06052c0cd27f3bbc24688d8aa8acb2bdcc6a9334de26d8ad4e2d9a67 | 1275247 | 1500x1500 | M-5 |
+| 15 | plane | `l2/print/pictures-fix/u2fix-card-plane-v1.png` | adefc05f1b594c7cfcab731661e650ffd319160bbff3be80a9fe4e3cb866784d | 752100 | 1500x1500 | M-5 |
+| 15 | tag | `l2/print/pictures-fix/u2fix-card-tag-v2.png` | e756f36fc8a262cba19e40dcc82245f6fa4681a5d8145bdc6b22cbdf9f65d499 | 425301 | 1500x1500 | M-5, n-8 |
+| 15 | truck | `l2/print/pictures-fix/u2fix-card-truck-v1.png` | 73446604bd8c222d0cc79e3acca52e3fe79c50e45d2e01b71774f1cd824a1d76 | 1591148 | 1500x1500 | M-5 |
+
+Checks: each SHA-256 equals its entry in `card-picture-fix.json` (or the elbow candidate v3 in the picture manifest). Each file is copied byte for byte; the copy hashes equal the source hashes.
+
+Note on the count: the `u2fix` set holds 14 unique cards. `face` is one of the 14. The PM note named "14 cards plus face"; the table shows 14 in total, plus `elbow` and `ten`.
+
+## Step 3: the hand-off folder
+
+Folder: `~/Desktop/handoff/storytime-l2u2-app-card-pictures-2026-11-29/` (outside the repository, not committed).
+
+- `card-pictures/w09` to `card-pictures/w15`: 16 files (the 16 card pictures above, the same names as the sources).
+- `README.md` (SHA-256 is in MANIFEST.txt): what changed and why, the app question and its evidence, the week and card of each file, the place of each file, the PM decision words.
+- `PM-NOTE.md`: what, why, the gap, done-when (the app shows the new card pictures for weeks 9 to 16), date 2026-11-29.
+- `MANIFEST.txt`: SHA-256 of 18 files (16 cards, README, PM-NOTE). `sha256sum -c MANIFEST.txt`: 18 of 18 OK.
+- MANIFEST.txt SHA-256: b6ae3225bf472a4ca9f5d22f02b4879d40218d04b4d45de595703f07ed178b9e.
+- Thai check: 0 Thai characters in README.md, PM-NOTE.md, and MANIFEST.txt.
+
+Method for the file format: no conversion. The app package takes no card picture, so no package format applies. The files stay in print form, the form that the print card kit reads.
+
+## Not changed
+
+No week file, no print-ready folder, no `plan.md` of this track, and no dashboard file changed. Task 5.5e (`[~]`) stays with its own Green.
+
+## Questions for the PM (handoff)
+
+1. Where does the Storytime app read card pictures? Default (used here): the app takes none from the package, so the files are print form only, and Monorepo decides the source. The question goes to Monorepo through the PM.
+2. Week of each card. Default (used here): the first unit 2 prep or materials line that names the word. The PM can confirm or correct it.
+
+## Evidence
+
+- Commands: `git rev-parse HEAD`; `git status --short`; `grep -cP '[\x{0E00}-\x{0E7F}]'` on each text file (0 for README, PM-NOTE, MANIFEST); python3 -I (PIL and json) for the table and the sizes; `cp` for the 16 files; `sha256sum` for the copies and MANIFEST.
+- Script of the table: `/tmp/opencode/t64/cards.py` (read only; output checked against the table and the manifest).
+
+MEASURE_AGENT_RESULT
+status: done
+phase: 6
+task: 6.4
+role_base_sha: 3c513543
+finding_step1: the app package carries book pictures (`image.file`, JPEG) and no card picture; family word cards hold prompt and caption only.
+files: 16 card pictures (weeks 9 to 15, see table), in `~/Desktop/handoff/storytime-l2u2-app-card-pictures-2026-11-29/card-pictures/`.
+folder_manifest_sha256: b6ae3225bf472a4ca9f5d22f02b4879d40218d04b4d45de595703f07ed178b9e
+manifest_check: 18 of 18 OK
+handoff_questions: (1) Where does the app read card pictures? default: none from the package; Monorepo decides. (2) Week of each card: default: first prep or materials line naming the word; PM to confirm.
+END_MEASURE_AGENT_RESULT
