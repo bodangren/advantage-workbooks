@@ -1,0 +1,76 @@
+Measure mid-red — Phase 2 fix round under the PM cap
+Track: interactive_digital_export_20260408
+Phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+Date: 2026-11-30
+Route: opencode-go/hy4-flash-free#high (Red route; Green runs on opencode-go/muse-spark-1.3-contributor#high)
+phase_base_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832 (orchestrator-supplied, immutable; git rev-parse resolves it)
+role_base_sha: 0da9e0cf6a88307c74ac6a069fee428e39d315b4 (orchestrator-supplied, immutable; git rev-parse HEAD at entry)
+Red test commit: 57b3fd107e5e9e7d66ae9d9ea611ca6627ef80b0
+
+Inputs:
+- Review A F1 and F2, Review B F1, Review C F1 and F2, and UX browser F1 and F2, all on audited head 0da9e0cf.
+- Orchestrator decision: fix exactly W1 cross-lesson drag and W2 navigation as a sidebar. Record every other finding in measure/tech-debt.md (Green role).
+- measure/index.md, measure/tracks.md, spec.md, plan.md and test-strategy.md section 4. measure/anti-patterns.md A1 to A10 checked before authoring. No tests/_lib is installed in this project.
+
+Working tree at entry:
+- git status --short showed 1279 unrelated untracked files under measure/runs/storytime_print_r1_20261025/ and measure/runs/storytime_week_package_20261022/, plus four unrelated modified tracked files (three under measure/runs/primary_v2_look_20261020/ and video/storytime-song/scripts/render.mjs). None was staged or changed.
+- Untracked review artifacts under measure/runs/interactive_digital_export_20260408/ were left untouched.
+- The Red and Green tasks were marked [~] in plan.md before any file outside measure/ was written.
+
+Scope:
+- One new test file only: dashboard/lib/exporters/__tests__/html-exporter-fix.test.ts. Every existing test file, both fixtures, the loader, the template, shared-styles.ts and html-exporter.ts are unchanged. No production file was edited.
+
+Tests authored (five `it` blocks, all English and synthetic; Thai character count 0):
+- W1-1: two fresh two-lesson documents. A DataTransfer stub carries text/plain, card-number and card-letter through dragstart, dragover and drop. Lesson 1 word 1 (dog) drops on lesson 2 definition c; the snapshot of lesson 2 must not change. Lesson 2 word 1 (roof) drops on lesson 1 definition a; the snapshot of lesson 1 must not change. The snapshot pins match-card state classes, aria-label, data-paired, data-submit, the score box and the match summary.
+- W1-1 guard: a same-lesson drag in lesson 2 (word 1 onto definition b, the key-correct letter) still marks both cards matched.
+- W2-1: the outer nav must carry a styling class; getDigitalExportCss() must style that class with position: sticky or a min-width media-query column rule; nav links must have a declared min-height of at least 44 px (rem converted at 16 px); the nav must have an accessible name through aria-label or aria-labelledby; links are selected by href, not by position.
+- W2-1 guard: a one-lesson export has no outer lesson nav and no lesson links.
+- W2-2: the nav must have an id that resolves, and each lesson section must hold a link with text "Back to lessons" whose href targets that id. aria-current is not asserted, because the strategy does not require it.
+
+Commands and evidence:
+- RED_TEST_COMMAND in ONE heavy-run:
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1 2>&1 | tee /home/daniebo/.cache/ide-p2-red3/red.txt'
+  Exit 1. Capture: /home/daniebo/.cache/ide-p2-red3/red.txt. Result: 8 test files, 74 tests, 3 failed and 71 passed, no skip, no lock-wait message.
+- W1-1 first failure: the lesson 2 snapshot changed. Lesson 2 word 1 gained aria-label "roof — wrong ✗" and class wrong; definition c gained aria-label "a path for cars — wrong ✗" and class wrong. The student never selected roof.
+- W2-1 failure: "W2-1 nav needs a styling class: expected 0 to be greater than 0". The outer nav at html-exporter.ts:138 has no class attribute.
+- W2-2 failure: "W2-2 nav needs an id for the back link: expected '' not to be ''". No lesson section can carry a back link without a nav id.
+- Guards that passed at role base: W1-1 same-lesson drag pairs both cards; W2-1 one-lesson export has no nav. All seven pre-existing exporter test files passed (69 tests).
+- The file was re-run after the tsc type fixes. The same three tests failed for the same three stated reasons; the guards still passed.
+- ESLint: npx eslint lib/exporters --max-warnings 0 through heavy-run, exit 0. Capture: /home/daniebo/.cache/ide-p2-red3/lint.txt (empty).
+- TypeScript: npx tsc --noEmit through heavy-run, exit 0 after the fix. Capture: /home/daniebo/.cache/ide-p2-red3/tsc.txt (empty). The first run exited 2 with three TS7006 implicit-any parameters in the new file; explicit string parameter types resolved them. No product file changed.
+- Anti-patterns: A3 avoided (min-height parsed as a labeled number with unit; link count is an integer from the document); A4 avoided (non-empty class list, non-empty rule list, non-empty height list and must() for absent elements); A7 avoided (no broad exclusion filter); A9 avoided (no archived-track path). No digit-only grep and no vacuous marker check was written.
+- Thai filter: no lesson JSON was opened. The new test file has 0 characters in U+0E00 to U+0E7F.
+
+Commits:
+- 57b3fd10 — new test file only, 266 insertions, 0 deletions. No production file.
+- Docs commit follows this log with explicit paths: measure/tracks/interactive_digital_export_20260408/plan.md and measure/runs/interactive_digital_export_20260408/mid-red-p2-r3-0da9e0cf.log.
+
+Files changed by this role:
+- dashboard/lib/exporters/__tests__/html-exporter-fix.test.ts (new)
+- measure/tracks/interactive_digital_export_20260408/plan.md
+- measure/runs/interactive_digital_export_20260408/mid-red-p2-r3-0da9e0cf.log
+
+Plan updates:
+- Red fix-round task added after Task 6 as [x] with commit 57b3fd10 and an indented Red line citing this log.
+- Green fix-round task added as [~]: the one open task in Phase 2.
+- The Phase 2 User Manual Verification task stays [ ] and keeps its strategy note.
+
+Known failures:
+- RED_TEST_COMMAND exits 1 by design. W1-1 fails because a cross-lesson drop changes the target lesson. W2-1 fails because the nav has no styling class. W2-2 fails because the nav has no id. No other known test failure.
+- No product file was committed by this role. No unrelated dirty path was staged. Nothing was pushed.
+
+Handoff: Green fixes the drag boundary in the template, adds nav class, nav id, sidebar CSS and a Back to lessons link in each lesson. Keep all Red test files unchanged. Record Review A F3 to F6, Review B F2 to F5, Review C F1 to F6 and UX F3 in measure/tech-debt.md. Run GREEN_TEST_COMMAND and the phase gates; fix any new failure in product code, never in a Red test.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+baseline_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832
+commits: 57b3fd10 (new Red test file); docs commit with plan.md and mid-red-p2-r3-0da9e0cf.log
+tests_run: RED_TEST_COMMAND in one heavy-run exit 1 (8 files, 74 tests, 3 failed and 71 passed, no skip); re-run after tsc fixes exit 1 with the same three failures; eslint lib/exporters --max-warnings 0 exit 0; npx tsc --noEmit exit 0
+files_changed: dashboard/lib/exporters/__tests__/html-exporter-fix.test.ts; measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/mid-red-p2-r3-0da9e0cf.log
+plan_updates: Red fix-round task [x] with commit 57b3fd10 and indented evidence line; Green fix-round task [~]; User Manual Verification task stays [ ]
+known_failures: W1-1 cross-lesson drag changes the target lesson; W2-1 nav has no styling class; W2-2 nav has no id; no product file committed; nothing pushed
+handoff: Green fixes W1 drag binding and W2 sidebar markup and CSS, leaves all Red tests unchanged, records every other review finding in measure/tech-debt.md, then runs GREEN_TEST_COMMAND and the phase gates
+END_MEASURE_AGENT_RESULT
