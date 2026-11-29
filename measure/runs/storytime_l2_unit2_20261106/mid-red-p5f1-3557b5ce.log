@@ -1,0 +1,49 @@
+Mid Red, Task 5.5j, Phase 5 (Print build), track storytime_l2_unit2_20261106
+Route: claude-agent/sonnet#high. Deviation: the week files and the plan hold Thai, so the PM Thai rule precedes the ra-quota route trial. Green of this fix runs on claude-agent/haiku.
+phase_base_sha: 2217e11ec0ace52b45103df6ed5319b493fae783
+role_base_sha: ef2fdb3ccdcd67928d46f939786910247ce757dc
+Test commit: 3557b5ce (dashboard/__tests__/storytime-unit2-p5f1-step-map-and-fix-errors.test.ts, 12 cases)
+
+RED_TEST_COMMAND (one heavy-run, Thai filter on the output):
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && TMPDIR=/home/daniebo/.cache/tmp CI=true npx vitest run __tests__/storytime-unit2-p5f1-step-map-and-fix-errors.test.ts --maxWorkers=1 2>&1 | perl -CSD -pe "s/[\x{0E00}-\x{0E7F}]//g" | tee /home/daniebo/.cache/u2-p5f1-red/red-head.txt'
+
+Result at HEAD (ef2fdb3c code and data): exit 1, 2 failed, 10 passed (12). Output /home/daniebo/.cache/u2-p5f1-red/red-head.txt (0 Thai characters).
+  FAIL F1-1: step-map-u2.json equals the generator output of unit 2. Reason: "the number of rows in the tracked unit 2 map: expected 70 to be 63" (the generator merges D4 and D5 into "D4·D5"; the tracked file holds separate D4 and D5 rows).
+  FAIL F1-2: the unit 2 map holds 63 rows, a "D4·D5" row for each of weeks 9 to 15, and no D4 or D5 code. Reason: "rows of the unit 2 map (hand-written): expected 70 to be 63".
+Guards (pass at HEAD, as planned):
+  F1-3 icon files equal the generator output (7 of 7).
+  F1-4 step-map-u1.json equals the unit 1 generator output, byte for byte.
+  F1-5 the unit 1 map keeps its separate D4 and D5 rows.
+  F2-1 missing replacement file of the card fix table throws "card picture fix: the replacement ... is missing".
+  F2-2 SHA-256 mismatch of the card fix table throws "card picture fix: the SHA-256 of the replacement ... is not the table SHA-256".
+  F2-3 control: the real SHA-256 returns the replacement file.
+  F2-4 crop source SHA-256 mismatch throws "picture crop: the source of the row ... is not the table source ...".
+  F2-5 crop source file name mismatch throws the same error.
+  F2-6 crop cut file missing throws "picture crop: the cut of the row ... is missing".
+  F2-7 control: an unlisted row returns the source file.
+The F2 cases pass at HEAD because the code already throws; they are guards (no failing-first Red for F2). The card cases stub the table read of the fake kit level 9 unit 9; the crop cases use a temporary folder. Nothing is written to content/.
+
+Positive control: the maker `npx tsx scripts/storytime/make-step-map.ts --level 2` (it has no output path) ran once on the tracked folder after a backup to /home/daniebo/.cache/u2-p5f1-red/backup/. Only step-map-u2.json changed (git diff: 14 insertions, 98 deletions); step-map-u1.json and the 7 icon files stayed byte-equal. The test file then passed 12 of 12 (/home/daniebo/.cache/u2-p5f1-red/positive-control.txt). The 7 backed-up files were copied back; SHA-256 of both maps equal before and after (u1 99b60de6f9e2f361..., u2 3d69242b2e1645b2...); `git status --short content/` empty; `git diff` of content and dashboard/lib empty.
+
+Gates: ESLint on the test file exit 0. `tsc --noEmit` (heavy-run) exit 0, 0 output bytes (/home/daniebo/.cache/u2-p5f1-red/tsc.txt).
+Dirty paths: only measure/runs/primary_v2_look_20261020/*, video/storytime-song/scripts/render.mjs, and untracked run files from other work; none touched.
+Thai: 0 Thai characters in this log, in the test file, and in the captures; plan.md Thai count stays 5.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (2026-12-01 to 2026-12-08)
+task: Task 5.5j (Red)
+route: claude-agent/sonnet#high
+deviation: the week files and the plan hold Thai, so the PM Thai rule precedes the ra-quota route trial
+baseline_sha: 2217e11ec0ace52b45103df6ed5319b493fae783
+role_base_sha: ef2fdb3ccdcd67928d46f939786910247ce757dc
+commits: 3557b5ce (tests); the plan and log commit follows
+RED_TEST_COMMAND: see above (one heavy-run of the new test file)
+result at HEAD: 2 failed (F1-1, F1-2), 10 passed (guards)
+positive control: maker run on the tracked folder, 12 of 12 pass, tracked files restored byte-equal
+files_changed: dashboard/__tests__/storytime-unit2-p5f1-step-map-and-fix-errors.test.ts; measure/tracks/storytime_l2_unit2_20261106/plan.md; this log
+Green input: in dashboard/ run `npx tsx scripts/storytime/make-step-map.ts --level 2`; commit only content/storytime/l2/step-map-u2.json (it must show 63 rows; step-map-u1.json and the icon files must stay byte-equal, `git diff` shows u2 only); expect 12 of 12 in the new test file; then replace the step map in the print-set hand-off and Drive (Task 5.7) and update print-files.md. Do not edit production code.
+handoff: none blocked. Default taken: the F2 cases are guards, so this is a failing-first round through F1 only.
+RESULT: PASS
