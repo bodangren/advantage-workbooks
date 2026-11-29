@@ -1,79 +1,67 @@
 # Report: storytime_l2_unit2_20261106 (Storytime Advantage Level 2 Unit 2, weeks 9 to 16)
 
-Date: 2026-11-29. Author: the Workbooks orchestrator session (Task 6.7 refresh by the Jr Green role). Plan: `measure/tracks/storytime_l2_unit2_20261106/plan.md`. This report replaces the report of 2026-11-26.
+Date: 2026-11-29. Author: the Workbooks orchestrator session (Task 6.7 refresh by the Jr Green role). Plan: `measure/tracks/storytime_l2_unit2_20261106/plan.md`. This report replaces the report of 2026-11-29 (early).
 
 ## What is done
 
-- Phases 1 to 4 are accepted (Phase 4 at 0fc6fccf, after the PM decision that sends F4, F8, F9, and F16 to tech debt). Phases 5 and 6 are open.
-- The 8 week files of unit 2 are in `content/storytime/l2/w09.json` to `w16.json` (moved on 2026-11-25, commit c72e98ef). Daniel approved the English (2026-11-07), the pictures (2026-11-11), the song picks, and the Thai (2026-11-25).
-- Daniel approved the Thai fix check on 2026-11-28 (Google Task `UndWcmJBM0FlRnV2QUtnTA`): all 29 new Thai lines stand as written. The record is in `approval.thai` of w09 to w16 (commit 30d9d1e1). No Thai text changed.
+- Phases 1 to 5 are accepted. Phase 4 passed at 0fc6fccf (the PM decision sends F4, F8, F9, and F16 to tech debt). Phase 5 passed at bcd5382c: phase acceptance round 3 (`phase-acceptance-p5-r3-bcd5382c.json`) and Review A round 3 both PASS. The Phase 5 checkpoint is commit dba8d683. Phase 6 is open.
+- Phase 5 took three rounds. Review A round 1 failed on F1 (the unit 2 step map); commit 330544ec fixed it. Acceptance round 2 failed on PA-P5-1 (the QR scope text); commit 7dcb7565 amended the criteria to the audited print design.
+- The 8 week files of unit 2 are in `content/storytime/l2/w09.json` to `w16.json` (moved on 2026-11-25, commit c72e98ef). Daniel approved the English (2026-11-07), the pictures (2026-11-11), the song picks, the Thai (2026-11-25), and the Thai fix check (2026-11-28, all 29 new lines stand).
 - The makers take the unit from the week data. Unit 1 outputs stay byte-equal to the phase base. Unit 1 `song.mp4`, `song-phone.mp4`, and the printer package MANIFEST are unchanged.
-- The unit 2 picture list (`content/storytime/l2/print/u2/pictures.json`, 229 rows) equals the Phase 2 list that Forge delivered.
-- The unit 2 student book cover is built (Tasks 5.3 and 5.4). The PM gave the cover go on 2026-11-27 for Daniel. Commit 2d614b5e adds the cover row and keeps hyphenated panel words whole.
-- The print proof went through four builds, v1 to v4, and three print-curriculum audit rounds:
-  - Proof v1 (2026-11-26, 88 files): the audit of 2026-11-27 failed with 1 blocker, 6 majors, and 10 minors.
-  - Proof v2 (2026-11-27, 109 files): 0 blockers and 0 majors, except 4 majors that wait for pictures (M-2, M-3, M-4, M-5).
-  - Proof v3 (2026-11-27, 113 files): the gate without picture items passes. The 4 picture majors stay open.
-  - Proof v4 (2026-11-28, 95 files): the audit is in flight (see What waits).
-- Fixes of the audit findings:
-  - Content, commit 3720fa79: B-1 (the week 16 picture sort), M-6 (home words of weeks 11 and 15), m-8 (the write-word of check row 7).
-  - Maker code, commits 9d77be00 and ddb12000: M-1 and m-6, then n-1 and n-2. The 7 letters print at one scale of 0.85 with a 1.5 mm inner margin.
-  - Forge pictures, placement commit 48b96573: M-2, M-3, M-4 foot, dot, and mop, and n-3 (egg). Forge delivered 28 files, 27 accepted, for 0.27 USD of the 0.75 USD stop.
-  - Ten rows, commits 137b4612 (Red) and 28185440 (Green): the two ten check rows print the numeral-10 picture through the D1 table. Plan commits 506820d5, 47548ded, and b6ba1b1f hold the evidence.
-- Proof v4 gates (`~/Desktop/handoff/storytime-l2u2-proof-v4-2026-11-28/`, MANIFEST SHA-256 `dcbcb4c6298ea2708e2d6692df82571244b833f0df75a807ac2394c61795f22d`, 95 of 95 OK):
-  - `PRINT_GATE` exits 0 on 8 of 8 PDF/X-1a files. The 14 A3 readers are not PDF/X-1a files; the audit judges this.
-  - QR check: student book 28 of 28, 14 A3 readers, 2 cover LINE codes, 0 failures.
-  - `PROJECT_CHECKS` exits 0 (16 packages, 0 failed checks, 12 warnings).
-  - `PROJECT_TESTS`: 2038 of 2040 pass. The 2 failures are the F9 `git worktree` tests. They need a temp folder on the cache disk, and they pass 34 of 34 there.
-- App media of weeks 9 to 15 (Phase 6):
-  - Task 6.1: the song audio, 7 takes that Daniel picked.
-  - Task 6.2: the book audio (252 clips), 86 new word bank words, and 126 sentence clips. A recognizer checked every clip.
-  - Task 6.3: the app book pictures (126).
+- The print audit chain passed. The PM audit of proof v4 gave PASS WITH FIXES with 0 blockers. The kit re-audit v5 failed on n-7, and Forge request r4 fixed it. The v6 re-check of A6 pages 7 and 9 passed on 2026-11-29 at 11:35.
+- Audit fixes are placed:
+  - Content, commit 3720fa79: B-1, M-6, and m-8.
+  - Maker code, commits 9d77be00 and ddb12000: M-1, m-6, n-1, and n-2.
+  - Forge pictures (placement 48b96573, 3d487602, b41405cd, and 8bd16eef): M-2, M-3, M-4, M-5, m-4, n-3, and n-5 to n-8.
+  - Ten rows, commits 137b4612 and 28185440.
+  - Reader thumbnails (m-5), commit 61bfe060.
+- `approval.print` of w09 to w16 holds the PM decision words and the audit result files (commit b869652e, Task 5.6).
+- The final print set is built (Task 5.7). The list of files with SHA-256 is `measure/runs/storytime_l2_unit2_20261106/print-files.md`. `PRINT_GATE` exits 0 on the 8 PDF/X-1a files. The student book has 136 pages, the Thai teacher book 233 pages, and the fold test 84 pages. The QR check of the student book passes 28 of 28.
+- Print set hand-off: `~/Desktop/handoff/storytime-l2u2-print-set-2026-11-29/`, MANIFEST SHA-256 `af00ad1c…`. Drive folder: https://drive.google.com/drive/folders/1_pyBtl_ZNJSDSPOo4G4TEJvXFv7FGMZl.
+- Step map: the unit 2 step map is regenerated from the maker (commit 330544ec) and replaced in the print set and in Drive.
+- App media of weeks 9 to 15 (Phase 6): the song audio (Task 6.1), the book audio and word bank clips (Task 6.2), and the app book pictures (Task 6.3). A recognizer checked every clip.
+- Task 6.3b: the app pictures of The Den, The Hen and the Hat, and the m-4 pages match the new print pictures (commit 46ccf50c). Exactly 4 app JPEG files changed.
+- Task 6.4: the app packages of weeks 9 to 16 are built and sent. Folder `~/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/` (642 of 642 files OK), top MANIFEST SHA-256 `b822afc71de75230c3c4bcd6672c3122724b1feae8cfff9c6db6a84d1c03a014`. The PM wrote at 03:40 that the packages went to Monorepo.
+- Card pictures for Monorepo: `~/Desktop/handoff/storytime-l2u2-app-card-pictures-2026-11-29/`, MANIFEST SHA-256 `b6ae3225…`.
+- QR scope amendment (PA-P5-1): a person scans one printed page of each week from 9 to 15. Week 16 has no printed code, so a person opens /th/st/2/16 in a browser on the live host.
+- Forge spend for unit 2: 0.53 USD of the 0.75 USD stop (the first request 0.27, r2 and r3 0.21, r4 0.05).
 - Project memory is updated (Task 6.6).
 
 ## What waits
 
-- The PM print-curriculum audit of proof v4. The report will land at `~/Desktop/handoff/storytime-l2u2-proof-v4-2026-11-28/print-audit-proof-v4.md`.
-- Forge line art, request r2 (`~/Desktop/handoff/storytime-l2u2-audit-fix-pictures-r2-2026-11-28/`, MANIFEST `63b1100f…`). It covers the 14 card pictures hand, leg, elbow, man, pan, hen, top, tag, peg, plane, box, bike, truck, and chair. The request stays inside the PM GO stop of 0.75 USD.
-- After both land: place the line art and the card rows, build proof v5, and send it for ONE print re-audit (Task 5.5).
-- Task 5.6: the audit gate with 0 blockers and 0 majors, by 2026-12-08. The PM decision words and the audit result file go into `approval.print` of w09 to w16.
-- Task 5.7: the final print files with `--final` and the SHA-256 list `print-files.md`, by 2026-12-09.
-- App JPEG update of `content/storytime/l2/media/w11/books/2-the-den/p06.jpg` and `content/storytime/l2/media/w12/books/2-the-hen-and-the-hat/p07.jpg`. They still show the v1 pictures. Daniel's look record of 2026-11-11 covers the v1 pictures.
-- Task 6.4 (app packages for Monorepo with a SHA-256 list), Task 6.5 (QR scan on the live host), and Task 6.8 (Phase 6 verification).
-- Task 5.8 (Phase 5 verification), then the Phase 5 and Phase 6 acceptance, the final acceptance, and the closeout (archive, registry, and final metadata).
+- Task 6.4: the Monorepo check. The PM confirms it after the load.
+- Task 6.5: a person scans the QR codes. Weeks 9 to 15 use a printed page. Week 16 uses a browser. The person records the address and the result.
+- Task 6.7: the PM receipt of this report.
+- Task 6.8: the Phase 6 verification, then the Phase 6 acceptance.
+- The final acceptance and the closeout (archive, registry, and final metadata) by the closeout steward.
+- The printer order is Daniel's money gate. The PM opens it.
 - Open minor findings that do not block the gate:
   - m-3 and m-7 wait for Daniel's Thai word.
   - n-4 is a PM decision (default: print as is).
-  - m-4 (redraw of 2 reader pictures) needs a decision. It is not in the Forge request.
-  - m-5 (a thumbnail crop of the hen and the tag) is a repository change.
+  - m-4 (2 reader pictures) was redrawn by Forge r3 and placed in the print files and the app (Task 6.3b). The PM ordered the m-4 and m-5 fixes on 2026-11-29 at 01:10.
 
 ## Close-out steps
 
 1. Task 6.7 closes when the PM confirms receipt of this report.
-2. Read the proof v4 audit and the Forge line art r2 when both land. Check the Forge folder with `sha256sum -c` against its MANIFEST.
-3. Fix each blocker and major of the v4 audit. Send a maker change through Red, then Green. Send a data-only change straight to Green.
-4. Place the 14 line art files and the card rows. Confirm each file equals its Forge SHA-256.
-5. Build proof v5 (student book, fold test, A3 readers, card kit), each maker in its own heavy-run. Run `PRINT_GATE`, `pdffonts`, the QR check, `PROJECT_CHECKS`, and `PROJECT_TESTS` (with `TMPDIR` on the cache disk for F9).
-6. Hand proof v5 to the PM for ONE print re-audit. Finish Task 5.5 when the audit has 0 blockers and 0 majors.
-7. Task 5.6: record the PM decision words and the audit result file in `approval.print` of w09 to w16. Run `PROJECT_CHECKS`.
-8. Task 5.7: build the final files with `--final`. Run `PRINT_GATE` on each file. Write `print-files.md` with the SHA-256 list.
-9. Update the two app JPEG files of weeks 11 and 12. Run `PROJECT_CHECKS` and the `book-pictures` row.
-10. Task 6.4: send the app packages of weeks 9 to 16 to the PM with a SHA-256 list. Wait for the Monorepo check.
-11. Task 6.5: a person scans one QR code of each week on the live host. Record the address and the result.
-12. Close Tasks 5.8 and 6.8, run the Phase 5 and Phase 6 acceptance, then the final acceptance.
-13. Closeout by the closeout steward: archive the track, update `measure/tracks.md`, and set the final `metadata.json` status.
+2. Task 6.4 closes when the PM confirms the Monorepo check. Read the receipt and record its words in the plan.
+3. Task 6.5: a person scans one printed page of each week from 9 to 15 on the live host. For week 16, open /th/st/2/16 in a browser. Record the addresses and the results.
+4. Close Task 6.8 and run the Phase 6 acceptance.
+5. Run the final acceptance.
+6. Closeout by the closeout steward: archive the track, update `measure/tracks.md`, and set the final `metadata.json` status.
+7. The PM opens the printer order as Daniel's money gate.
 
 ## Facts changed
 
-- Status: unit 2 proof v4 exists (was proof v1). The audit rounds are v1, v2, and v3. The v4 audit is in flight (was: proof v1 waits for the audit).
-- Status: the audit role passes the print proof (PM decision 2026-11-27). Daniel keeps Thai text and money above the paid media stop. The proof approval by Daniel in the report of 2026-11-26 no longer applies.
-- Status: Daniel approved the Thai fix check on 2026-11-28. All 29 new Thai lines stand.
-- Status: the unit 2 student book cover is built (was: waits for Daniel's go).
-- Status: the app word clips, sentence clips, and book audio are made and checked by a recognizer (PM decision 2026-11-27). The listen check by Daniel and the go for the clips are closed.
-- Status: Forge line art for 14 card pictures is requested and waits for Forge (r2).
-- Numbers: proof files 95 (was 88). Thai teacher book 233 pages (was 234). Student book 136 pages and fold test 84 pages stay.
-- Numbers: the audit found 1 blocker, 6 majors, and 10 minors at v1. The open count at v3 is 0 blockers, 4 majors that wait for pictures, and 6 minors.
-- Numbers: Forge spend 0.27 USD of the 0.75 USD stop for the fix pictures. Request r2 estimates about 0.21 USD.
-- Numbers: `actual_tasks` is 61 (was 55).
-- Dates: none changed. The print-ready target of 2026-12-08 stays. Task 5.7 is due 2026-12-09.
+Since the early report of 2026-11-29:
+
+- Status: Phase 5 is accepted at bcd5382c (checkpoint dba8d683). It was open.
+- Status: the final print set exists (`print-files.md`; hand-off MANIFEST `af00ad1c…`). The proof v4, v5, and v6 builds are closed.
+- Status: the audit gate passes. `approval.print` of w09 to w16 holds the record (commit b869652e).
+- Status: the A6 card kit fixes M-5 and n-5 to n-8 are placed. The v6 re-check passed.
+- Status: the app pictures (Task 6.3b) and the app packages (Task 6.4) are built. The packages went to Monorepo. The Monorepo check is open.
+- Status: the card pictures for Monorepo are handed off (MANIFEST `b6ae3225…`).
+- Status: the QR scan scope is weeks 9 to 15 on a printed page, and week 16 in a browser.
+- Numbers: Forge spend for unit 2 is 0.53 USD of the 0.75 USD stop (was 0.27 USD).
+- Numbers: `actual_tasks` is 71 (was 67).
+- Dates: none changed. The print-ready target of 2026-12-08 stays.
 - Names and prices: none changed. The word clips and sentence clips cost 0 USD on the MiniMax plan.
