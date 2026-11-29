@@ -6,12 +6,12 @@ import {
 } from '@/lib/constants';
 
 describe('workbook level constants', () => {
-  it('includes Adventures 1.0 as a primary workbook option', () => {
+  it('includes Origins 1 as a primary workbook option', () => {
     expect(PRIMARY_LEVELS).toContainEqual({
-      value: '1.0',
-      series: 'Adventures',
-      cefr: 'A1',
-      label: '1.0 - Adventures',
+      value: '1',
+      series: 'Origins',
+      cefr: 'A0',
+      label: '1 - Origins',
     });
   });
 
@@ -38,11 +38,12 @@ describe('workbook level constants', () => {
 
   it('does not duplicate metadata levels already in the catalogue', () => {
     const options = ensureMetadataLevelOption(PRIMARY_LEVELS, {
-      seriesName: 'Adventures',
-      levelNumber: '1.0',
-      cefrLevel: 'A1',
+      seriesName: 'Origins',
+      levelNumber: '1',
+      cefrLevel: 'A0',
     });
 
-    expect(options.filter(option => option.value === '1.0')).toHaveLength(1);
+    expect(options).toBe(PRIMARY_LEVELS);
+    expect(options.filter(option => option.value === '1')).toHaveLength(1);
   });
 });
