@@ -1,0 +1,17 @@
+measure-jr-green, track storytime_l2_unit2_20261106, finding PA-P5-1 (text correction, no Red, no code, no build).
+role_base_sha: a89588d8
+Facts confirmed:
+- dashboard/lib/storytime/print/student-book.ts:857-867: a review week (week.meta.kind === 'review') takes the reviewPages branch and `continue`s. It never calls homePages, so week 16 has no home card and no QR code.
+- t57-qr-report.txt: codes found 28, expected 28, pass 28, fail 0. Four codes per week (song and book on the home card, book on the story page, decodable on the reader page). Weeks 9 to 15; addresses /th/st/2/9 to /th/st/2/15.
+- Unit 1 precedent: the unit 1 student book prints 28 codes for the teaching weeks 1 to 7 (home card pages 7, 25, 43, 61, 79, 97, 115). The review week 8 holds no QR code. Sources: storytime_print_r1_20261025 spec.md line 685 and plan.md lines 821, 1415, 1435, 1445 ("the review pages hold no code").
+Edits: spec.md item 8 amendment; plan.md Task 5.1 amendment; plan.md Task 6.5 amendment. The old words stay.
+Thai character counts (before and after): spec.md 8 and 8; plan.md 5 and 5.
+Note: print-audit-proof-v4.md is not in measure/runs/storytime_l2_unit2_20261106/ (only v1 to v3 are there). The amendment cites it as the orchestrator ordered.
+
+MEASURE_AGENT_RESULT
+status: done
+tasks: PA-P5-1 text correction (spec.md item 8, plan.md Task 5.1, plan.md Task 6.5)
+phase_base_sha: see orchestrator handoff
+role_base_sha: a89588d8
+handoff: Week 16 address check moved to Task 6.5 (browser, live host). No task flipped.
+END_MEASURE_AGENT_RESULT

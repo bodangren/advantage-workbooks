@@ -200,6 +200,7 @@ All hand-offs go to the PM session, and each needs a receipt (peer-report).
 6. Hand-off 6: the app packages of weeks 9 to 16 for Monorepo, after the move: the book audio (`book-audio.ts`; mmx speech; the PM confirms the cost class before the run), the song audio, and the app pictures (`set-book-pictures.ts`), with a SHA-256 list.
 7. Hand-off 7: the report and the facts-changed list.
 8. The printed QR addresses `/th/st/2/9` to `/th/st/2/16` must answer on the live host before any print order of unit 2. A person scans one printed page.
+   - Amendment 2026-11-29 (orchestrator, Phase 5 acceptance PA-P5-1): the student book prints QR codes for the teaching weeks 9 to 15 (28 codes, /th/st/2/9 to /th/st/2/15); the review week 16 has no home page and no printed code (maker design; PM print audit v4 item I1, 28 of 28). The week 16 address /th/st/2/16 is checked in a browser on the live host.
 
 ### FR-9: Files that this track does not change
 
