@@ -1,0 +1,40 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: PASS
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities
+baseline_sha: a1e5f4837f0d1360c26aad946116504b77dc0255
+role_base_sha: a1e5f4837f0d1360c26aad946116504b77dc0255
+red_commit: 24f67c08842419f3372f51e076793d1ed5556bec
+red_kind: failing-first
+route: opencode-go/hy4-flash-free#high (ra-quota pick red, run_id 6410)
+commits:
+  - 24f67c08842419f3372f51e076793d1ed5556bec test(export): Red for getDigitalExportCss (track_id: interactive_digital_export_20260408)
+  - plan.md and this log are staged together in the commit that adds this file
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts --maxWorkers=1 2>&1 | tee /home/daniebo/.cache/ide-p1-red/red.txt'
+result: Red confirmed. The targeted command exits 1. The first error names the unresolved module ../shared-styles. No test is skipped. The suite reports 0 tests because the import fails at transform time. ESLint on the test file with --max-warnings 0 exits 0. npx tsc --noEmit exits 2 with only TS2307 for ../shared-styles.
+failure_evidence:
+  - "FAIL lib/exporters/__tests__/shared-styles.test.ts [ lib/exporters/__tests__/shared-styles.test.ts ]"
+  - 'Error: Failed to resolve import "../shared-styles" from "lib/exporters/__tests__/shared-styles.test.ts". Does the file exist?'
+  - "Test Files  1 failed (1); Tests  no tests; Exit code: 1"
+  - "lib/exporters/__tests__/shared-styles.test.ts(2,37): error TS2307: Cannot find module '../shared-styles' or its corresponding type declarations."
+tests:
+  - file: dashboard/lib/exporters/__tests__/shared-styles.test.ts
+    blocks: 10
+    exported_contract: DIGITAL_EXPORT_CSS_CLASSES
+    helper: cssViolations(css: string): string[]
+files_changed:
+  - dashboard/lib/exporters/__tests__/shared-styles.test.ts (new, Red commit)
+  - measure/tracks/interactive_digital_export_20260408/plan.md (heading sha corrected; task [x] with commit; Red evidence line)
+  - measure/runs/interactive_digital_export_20260408/mid-red-p1-24f67c08.log (new)
+unrelated_work_preserved:
+  - measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.json
+  - measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.log
+  - measure/runs/primary_v2_look_20261020/strategy-s5-8b27c9ea.log
+  - video/storytime-song/scripts/render.mjs
+  - many untracked run logs under measure/runs/storytime_print_r1_20261025 and measure/runs/storytime_week_package_20261022
+remaining_failures:
+  - "Targeted test fails by design at Red: ../shared-styles does not resolve. Green must add dashboard/lib/exporters/shared-styles.ts."
+  - "npx tsc --noEmit exits 2 on TS2307 for the same missing module. No other type error exists."
+deviation: test-strategy.md 3.2 says the test reads the real template with fs. The template task had not run at Red, and the orchestrator directed an exported class constant instead. No template file is read. Class names come from rule 2 of test-strategy.md and the spec.
+handoff: Green role creates dashboard/lib/exporters/shared-styles.ts exporting getDigitalExportCss(): string. It must return the same string on repeated calls and satisfy cssViolations with []. Required classes are digital-export, digital-sidebar, digital-lesson, activity-card, article-text, vocab-list, mc-question, mc-option, match-word, match-definition, selected, matched, wrong, fill-input, writing-prompt, feedback-correct, feedback-incorrect, score-box, submit-button. The container rule needs max-width from 40rem to 80rem. Every font-size needs 14px or more. The CSS must hold no print rule, no remote URL, no @import, no </style, and balanced braces. The test file must stay unchanged between the Red and Green commits. The Phase 1 template task can import DIGITAL_EXPORT_CSS_CLASSES from the test file as the class contract. No production file was written by this role. No push was made.
