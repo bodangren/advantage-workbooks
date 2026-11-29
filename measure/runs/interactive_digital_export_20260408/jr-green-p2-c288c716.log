@@ -1,0 +1,57 @@
+Measure jr-green — Phase 2 Standalone HTML Exporter
+Track: interactive_digital_export_20260408
+Phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+Date: 2026-11-30
+Route: opencode-go/muse-spark-1.3-contributor#high (Green route; Red: opencode-go/hy4-flash-free#high)
+phase_base_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832 (orchestrator-supplied, immutable)
+role_base_sha: 3f14dae085849c3371e2ba219f13a0caece4dbd7 (git rev-parse HEAD at entry)
+Red commits in phase_base_sha..HEAD: a39e433b (contract + guards), b7e66c94 (G4 per-question names, K4 R4-1 shape), plus docs commits 5e0f7891 and 3f14dae0. Confirmed by git log.
+
+Entry state:
+- git status --short showed only unrelated dirty paths from other tracks (storytime logs, video script, dashboard/AGENTS.md, dashboard/raw.json). Preserved untouched, never staged.
+- Task 2 was [~] exactly as handed off after the Mid Red retry. No other Phase 2 task open.
+- A first Green attempt on the pre-retry Red tests was blocked by two contradictions (G4 per-option names vs radio groups; K4 defA-clean vs pinned R3-3). The Mid Red retry applied option A for both. This log supersedes jr-green-p2-5e0f7891.log. The pre-retry implementation file was reused unchanged.
+
+Work done:
+- dashboard/lib/exporters/html-exporter.ts (commit c288c716): isolated Handlebars.create() instance, template resolved from process.cwd()/templates/digital/lesson-interactive.html on the first call and cached outside development, scorm: false, vocab_fill[].sentence sanitized on a copy (exact <span class="blank"></span> kept, all else escaped), never mutates its input. Shell: doctype at index 0, html lang="en", charset first in head, viewport, escaped seriesName + levelNumber title, one <style> equal to getDigitalExportCss(), nav[aria-label="Lessons"] only for N>=2 with 1-based anchors, sections id="lesson-n" with 1-based lessonIndex/totalLessons, no css passed to the template. JSDoc on every export. No Red test, fixture, template, schema, or Phase 1 file edited.
+
+Mutant table M1-M10 (scratch copy /home/daniebo/.cache/ide-p2-green/dash/, node_modules symlinked; captures mutant-<M>.txt; runner run-mutants.py):
+- M1 (lessonIndex forced 1): KILLED exit 1, first-fail G4 1-based hooks test; G8 isolation also fails.
+- M2 (css passed per lesson): KILLED exit 1, 22 failed; G2 shell test fails (per-lesson <style> is unparseable, jsdom reports Could not parse CSS stylesheet).
+- M3 (scorm true): KILLED exit 1, first-fail G1 no-SCORM test; G3 offline scan also fails.
+- M4 (sanitizer skipped): KILLED exit 1, first-fail G7 hostile sink tests.
+- M5 (nav for N of 1): KILLED exit 1; E1 one-lesson test and G5 nav test fail.
+- M6 (template at 21c63460~1): KILLED exit 1, K4 rows fail on the keys file.
+- M7 (template at ccab1781~1): KILLED exit 1, K4 partial-key row fails on the keys file.
+- M8 (lang omitted): KILLED exit 1; G2 shell test and E2 empty-shell test fail.
+- M9 (input sentence replaced): KILLED exit 1; E6 input-unchanged test fails (G7 blank-marker test also fails).
+- M10 (lesson 2 script rooted at main): KILLED exit 1, all 4 tap tests fail, first-fail P1.
+- Q12 recorded: every mutant is killed by its strategy-predicted guard group.
+
+Gates (each in ONE heavy-run wrapper unless noted; captures under /home/daniebo/.cache/ide-p2-green/):
+- GREEN_TEST_COMMAND: exit 0 (green.txt; 4 files pass).
+- Exporter folder (lib/exporters): exit 0 (exporter-folder.txt; 7 files pass).
+- PROJECT_LINT: exit 0 (lint.txt).
+- PROJECT_CHECKS: exit 0 (checks.txt; tsc, archiver ZipArchive smoke, template precompile, named blocks, no remote URL, no measure/tracks).
+- PROJECT_AUDIT (no wrapper): exit 0, 0 vulnerabilities (audit.txt).
+- PROJECT_BUILD (--next-build wrapper): exit 0 (build.txt).
+- PROJECT_TESTS full suite in ONE run, detached, waited inside the turn: exit 0 (project-tests.txt; 208 files pass).
+- PROJECT_COVERAGE: exit 0 (coverage.txt; html-exporter.ts line coverage 100, branch 7/8 with the development-recompile branch uncovered; threshold is 80 line).
+- Artifact checks: print-file diff 0 files, Phase 1 test diff 0 files, level-tests 0 hits, filesystem import is type-only, top-30-line comment block holds the three facts.
+
+Commits:
+- c288c716 — dashboard/lib/exporters/html-exporter.ts (168 insertions, 1 file).
+- plan-evidence commit follows this log with plan.md and this log.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+commits: c288c716 (implementation); plan-evidence commit with plan.md and jr-green-p2-c288c716.log
+tests_run: GREEN exit 0 (4 files); exporter folder exit 0 (7 files); PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; PROJECT_AUDIT exit 0 (0 vulnerabilities); PROJECT_BUILD exit 0; PROJECT_TESTS exit 0 (208 files); PROJECT_COVERAGE exit 0 (html-exporter.ts 100 percent lines)
+files_changed: dashboard/lib/exporters/html-exporter.ts (new); measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/jr-green-p2-c288c716.log
+plan_updates: Task 2 [x] with c288c716 and Green lines citing this log; Task 6 [x] with c288c716 and coverage line citing this log; verification task untouched
+known_failures: none; mutants M1-M10 all killed by predicted guards; scratch captures kept outside the repo
+handoff: Task 2 done (exporter renders the G1-G11 contract, hostile sinks sanitized, inputs never mutated). Task 6 done (coverage above threshold, recorded by log reference). New product file is dashboard/lib/exporters/html-exporter.ts only; the three Phase 1 test files and print files have no diff. Suggested next: phase-acceptance, then the Task 7 browser record at closeout (file:// open, offline, tablet viewport, drag, tap, nav anchors, focus ring, per-lesson score).
+END_MEASURE_AGENT_RESULT
