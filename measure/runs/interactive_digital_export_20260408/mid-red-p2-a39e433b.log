@@ -56,17 +56,30 @@ Files changed by this role:
 - measure/tracks/interactive_digital_export_20260408/plan.md
 - measure/runs/interactive_digital_export_20260408/mid-red-p2-a39e433b.log
 
+Red retry 2026-11-30 (G4 and K4 case 1; Green log jr-green-p2-5e0f7891.log):
+- Orchestrator decisions: A for both handoff questions. Default A keeps native radio groups and the accepted template; option B was not taken.
+- G4: the former assertion demanded one name per radio (16 names). The accepted template emits one shared name per MC question (mc-<lesson>-<number>), which gives native single-select groups. The fixed G4 groups all radios by name and asserts six groups over three lessons, each group with more than one radio, inside exactly one `.mc-question` and one `.digital-export`. Per-option names give 16 groups; a repeated lesson index merges groups across lessons. Both mutants falsify the new assertion.
+- K4 case 1: the former row paired unkeyed word 2 with unkeyed definition b, then demanded the unpaired keyed definition a stay clean. Phase 1 R3-3 (lesson-interactive-template.test.ts:577-581) and spec section 6 pin that an unmatched keyed card gains `.wrong` on Submit. The fixed row uses the pinned R4-1 shape: unkeyed word 2 pairs with keyed definition a before Submit and stays neutral; unmatched keyed word 1 gains `.wrong` and a wrong aria-label. Row 2 keeps definition a wrong after an unkeyed pair made after Submit. Row 3 releases definition a after a re-pair. Each row also pins one visible summary, one scored item and a clean lesson 1.
+- No other test file, fixture, template, schema or product file was edited by the retry.
+- Green's untracked implementation dashboard/lib/exporters/html-exporter.ts was not staged, not committed and not edited. It was moved aside for the no-exporter proof and restored byte-for-byte; sha256 6612e7b8fd378c293fdefd141e4107c6fb48cf559cfc6a7c7be55e352ad86744 before and after.
+- No-exporter proof: with html-exporter.ts absent, a targeted run of the two fixed files exits 1 with two failed suites and zero tests collected; the only error is `Failed to resolve import "../html-exporter"` in each file. Capture: /home/daniebo/.cache/ide-p2-red/red-retry.txt. `git ls-tree HEAD -- dashboard/lib/exporters/html-exporter.ts` is empty, so the committed tree has no exporter.
+- Worktree proof: ONE heavy-run of `CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1` with the implementation present exits 0: 7 files, 69 tests, no skip. Capture: /home/daniebo/.cache/ide-p2-red/green-proof.txt. No lock-wait message.
+- ESLint on both changed test files with `--max-warnings 0`: exit 0.
+- Anti-patterns: no A3 digit-only count, no A4 vacuous check, no A7 broad filter, no A9 archived path. The G4 and K4 assertions have explicit falsification conditions above.
+
 Plan updates:
 - Phase 2 heading tag set to [phase_base_sha: 5421c3aa].
-- Tasks 1, 3, 4 and 5 are [x] with commit a39e433b and indented Red lines citing mid-red-p2-a39e433b.log; no pinned counts in plan.md.
-- Task 2 set [~] as the Green hand-off; one open task in the phase.
+- Tasks 1, 3, 4 and 5 are [x] with a 7-character commit SHA on each line (b7e66c94 for Tasks 1 and 4; a39e433b for Tasks 3 and 5) and indented Red lines citing this log; no pinned counts in plan.md.
+- Tasks 1 and 4 carry the indented Red retry line named above.
+- Task 2 stays [~] as the Green hand-off; one open task in the phase.
 
 Known failures:
-- RED_TEST_COMMAND exits 1 by design: all four exporter test files fail to resolve ../html-exporter. No test body ran, so no other failure is known.
-- Mutants M1 to M10 are not yet recorded because no working exporter exists at this base. This is not a test failure; it is a pending proof for a later Red round after Green.
-- No product file was changed by this role. No unrelated dirty path was staged. Nothing was pushed.
+- At the committed tree RED_TEST_COMMAND and the retry run exit 1 by design on the unresolved ../html-exporter module. No test body ran there, so no other failure is known.
+- Against Green's worktree implementation all 69 exporter tests pass; no known test failure remains.
+- Mutants M1 to M10 are not yet recorded because no mutant was run against a committed exporter. This is not a test failure; it is a pending proof for a later Red round.
+- No product file was committed by this role. No unrelated dirty path was staged. Nothing was pushed.
 
-Handoff: Green implements dashboard/lib/exporters/html-exporter.ts to the G1 to G11 contract and the decisions D1 to D8. Keep all four test files and both support files unchanged. Run GREEN_TEST_COMMAND, the guard suites, PROJECT_LINT, PROJECT_CHECKS, PROJECT_TESTS without --exclude, PROJECT_COVERAGE and the browser record. If a guard fails at Green, record the failing test and the fix in the Green log; do not edit a Red test to make it pass.
+Handoff: Green may reuse its untracked dashboard/lib/exporters/html-exporter.ts as-is. Keep all Red test and support files unchanged. Run GREEN_TEST_COMMAND, the guard suites, PROJECT_LINT, PROJECT_CHECKS, PROJECT_TESTS without --exclude, PROJECT_COVERAGE and the browser record. Fix any new failure in product code and record it, never in a Red test.
 
 MEASURE_AGENT_RESULT
 role: mid-red
@@ -74,10 +87,10 @@ status: pass
 track: interactive_digital_export_20260408
 phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
 baseline_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832
-commits: a39e433b (six test and support files); docs commit with plan.md and mid-red-p2-a39e433b.log
-tests_run: RED_TEST_COMMAND in one heavy-run, exit 1: 4 failed test files, 0 tests collected, all on the unresolved ../html-exporter module, no skip; ESLint on lib/exporters with --max-warnings 0 exit 0; npx tsc --noEmit only TS2307 for ../html-exporter; artifact drag-event grep 0 hits
+commits: a39e433b (six test and support files); b7e66c94 (G4 and K4 case 1 retry in two test files); docs commit with plan.md and mid-red-p2-a39e433b.log
+tests_run: RED_TEST_COMMAND in one heavy-run, exit 1 (4 failed files, 0 tests, all on unresolved ../html-exporter); ESLint on lib/exporters exit 0; npx tsc --noEmit only TS2307; artifact drag-event grep 0 hits. Retry: no-exporter two-file run exit 1 (2 failed suites, 0 tests, only unresolved ../html-exporter; capture red-retry.txt); ONE heavy-run of lib/exporters/__tests__ against Green's worktree exit 0 (7 files, 69 tests, no skip; capture green-proof.txt); ESLint on both changed files exit 0
 files_changed: dashboard/lib/exporters/__tests__/html-exporter.test.ts; dashboard/lib/exporters/__tests__/html-exporter-edge.test.ts; dashboard/lib/exporters/__tests__/html-exporter-keys.test.ts; dashboard/lib/exporters/__tests__/html-exporter-tap.test.ts; dashboard/lib/exporters/__tests__/fixtures/digital-lessons.ts; dashboard/lib/exporters/__tests__/fixtures/load-page.ts; measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/mid-red-p2-a39e433b.log
-plan_updates: phase_base_sha tag corrected to 5421c3aa; Tasks 1, 3, 4, 5 [x] with commit a39e433b and indented Red evidence lines citing the log; Task 2 set [~] for Green
-known_failures: RED_TEST_COMMAND exit 1 by design, four suites unresolved on ../html-exporter; no test body ran; M1 to M10 mutant proofs pending until a working exporter exists; no product file changed
-handoff: Green implements html-exporter.ts to the G1 to G11 contract and D1 to D8, leaves all Red test and support files unchanged, then runs GREEN_TEST_COMMAND, the guard suites and the phase gates; fix a failing guard in product code and record it, never in a Red test
+plan_updates: phase_base_sha tag corrected to 5421c3aa; Tasks 1, 3, 4, 5 [x] with 7-character SHAs on their lines (b7e66c94 for 1 and 4, a39e433b for 3 and 5); indented Red lines cite this log; Tasks 1 and 4 carry the Red retry line; Task 2 stays [~] for Green
+known_failures: committed tree fails by design on unresolved ../html-exporter; Green worktree passes all 69 exporter tests; M1 to M10 mutant proofs pending; no product file committed; nothing pushed
+handoff: Green reuses its untracked html-exporter.ts as-is, leaves all Red test and support files unchanged, then runs GREEN_TEST_COMMAND, the guard suites and the phase gates; fix any failing guard in product code and record it, never in a Red test
 END_MEASURE_AGENT_RESULT
