@@ -762,6 +762,9 @@ describe('lesson-interactive.html round 3 remediation (escalated)', () => {
 
   it('R4-2 (A-F2 / C-F25): an unkeyed pair after Submit and a later re-pair leave no stale wrong state', () => {
     for (const testCase of PARTIAL_KEY_CASES) {
+      // A full key has no unkeyed word. Pairing word 1 with definition a after
+      // Submit is a keyed-correct pair, so it must show matched, not paired.
+      if (testCase.unkeyedWord === null) { continue; }
       const afterSubmit = loadPage(render(partialLesson(testCase)));
       try {
         expect(afterSubmit.errors, testCase.label).toEqual([]);
@@ -781,7 +784,6 @@ describe('lesson-interactive.html round 3 remediation (escalated)', () => {
         afterSubmit.close();
       }
 
-      if (testCase.unkeyedWord === null) { continue; }
       const rePair = loadPage(render(partialLesson(testCase)));
       try {
         expect(rePair.errors, testCase.label).toEqual([]);
