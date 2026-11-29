@@ -395,9 +395,13 @@ describe('lesson-interactive.html live behavior', () => {
   });
 
   it('T9 (C-F7): match cards expose aria-pressed, an instruction, and non-color state markers', () => {
+    const pairs = [
+      ...MATCH_PAIRS,
+      { number: 3, word: 'bird', letter: 'c', definition: 'a small animal with wings' },
+    ];
     const lesson = makeLesson({
-      vocab_match: MATCH_PAIRS,
-      vocab_match_answer_string: '1. a, 2. b',
+      vocab_match: pairs,
+      vocab_match_answer_string: '1. a, 2. b, 3. c',
     });
     const page = loadPage(render(lesson));
     try {
@@ -410,8 +414,16 @@ describe('lesson-interactive.html live behavior', () => {
       const firstWord = wordCard(page.document, 1);
       const firstDefinition = definitionCard(page.document, 'a');
       const secondWord = wordCard(page.document, 2);
-      const secondDefinition = definitionCard(page.document, 'b');
-      const cards = [firstWord, firstDefinition, secondWord, secondDefinition];
+      // Key gives word 2 to definition b, so word 2 with c is a wrong pair.
+      const secondDefinition = definitionCard(page.document, 'c');
+      const cards = [
+        firstWord,
+        firstDefinition,
+        secondWord,
+        definitionCard(page.document, 'b'),
+        secondDefinition,
+        wordCard(page.document, 3),
+      ];
       expect(cards.every(card => card.getAttribute('aria-pressed') === 'false')).toBe(true);
 
       firstWord.click();
