@@ -27,7 +27,7 @@ Run each command inside ONE wrapper and never nest it: `HEAVY_MIN_AVAIL_MB=1500 
 
 ## Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
 
-- [ ] Task: Record `archiver` and its purpose (in-memory zip of the SCORM package) in `measure/tech-stack.md` before any install (workflow Guiding Principle 2).
+- [~] Task: Record `archiver` and its purpose (in-memory zip of the SCORM package) in `measure/tech-stack.md` before any install (workflow Guiding Principle 2).
 - [ ] Task: Add `archiver` and `@types/archiver` to `dashboard/package.json` dependencies. Run `npm install`. Run `npm run build` to confirm zero regressions.
   - Strategy note 2026-11-29: No unit test. Install both packages at major 8. The package `archiver@8.0.0` is ESM-only and has no default export, so use `import { ZipArchive } from 'archiver'`. No code imports it before Phase 3, so the build cannot prove the load. The `PROJECT_CHECKS` import smoke and `PROJECT_AUDIT` are the proof. Stage only `dashboard/package.json` and `dashboard/package-lock.json`.
 - [ ] Task: Study the existing Handlebars templates in `dashboard/` to understand the template compilation pattern and helper registration used in `lib/template-renderer.ts`. Document the pattern in a comment block at the top of the new exporter files.
