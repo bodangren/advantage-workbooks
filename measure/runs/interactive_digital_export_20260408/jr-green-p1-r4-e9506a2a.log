@@ -1,0 +1,65 @@
+Measure jr-green — Phase 1 third remediation round (escalated)
+Track: interactive_digital_export_20260408
+Phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+Date: 2026-11-29
+Route: opencode-go/muse-spark-1.3-contributor#high (same Green route)
+phase_base_sha: a1e5f4837f0d1360c26aad946116504b77dc0255 (confirmed: merge-base --is-ancestor a1e5f483 HEAD exits 0)
+role_base_sha: e9506a2a8b8014b89e9711e3134ecd38af18b93 (git rev-parse HEAD at entry; equals expected e9506a2a)
+HEAD before work: e9506a2a (Red docs commit; Red test commit b0bf968b confirmed inside phase_base_sha..HEAD)
+No coder delegated (bounded template unit; no model-independence gain).
+
+Working tree at entry:
+- git status --short showed only unrelated artifacts (other-track run files, video/render, dashboard/AGENTS.md, dashboard/raw.json). No tracked file in dashboard/lib/exporters, dashboard/templates/digital, or this track was dirty.
+- Unrelated files were left untouched. No lesson JSON was opened. Thai character count: 0.
+
+Fail-first rerun (targeted Red command, direct run):
+- cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1
+- Exit 1. 3 files, 36 tests, 4 failed (R4-1..R4-4), 32 passed. Matches mid-red-p1-r4-b0bf968b.log.
+
+Fix applied (UNCOMMITTED working-tree change, kept for the next Green after the Red retry):
+- dashboard/templates/digital/lesson-interactive.html only. No test file touched. DOM APIs only.
+- (1) Orphan key counts as absent: the parsed match key is filtered to entries that name a rendered .match-word; matchScored (and data-has-key) derive from the filtered key. Fixes R4-4 (data-has-key false, no score, no correctness feedback, exactly one summary) and the R4-3 orphan double-summary.
+- (2) Submit marks only the keyed word wrong, never a definition held in a neutral unkeyed pair (paired class / data-paired skips the partner mark). Unkeyed pairs stay neutral before and after Submit. Fixes R4-1. R3-2 and T1 behavior unchanged (unpaired keyed definitions are still marked).
+- (3) releasePartner clears wrong, data-submit, and the aria-label on both the card and its released partner, so a re-pair leaves no stale Submit state. Fixes R4-2 re-pair cases.
+- No change to shared-styles.ts was needed.
+
+Verification after the fix (direct runs; captures under /home/daniebo/.cache/ide-p1-green4/):
+- GREEN targeted command: exit 1. 3 files, 36 tests, 1 failed, 35 passed (capture green.txt). R4-1, R4-3, R4-4 pass; every R4-2 unkeyed case passes.
+- The single failure is R4-2 first loop, 'two pairs / full key', line 773: isPaired(word1) is false because pairing the keyed-correct pair word1+defA yields matched (green), not paired (neutral blue).
+- PROJECT_LINT (eslint lib/exporters --max-warnings 0): exit 0 (capture eslint.txt).
+- tsc --noEmit: exit 0 (capture tsc.txt).
+- Full PROJECT_TESTS / PROJECT_BUILD / PROJECT_AUDIT were not run: the targeted gate cannot pass (see blocker), so heavy gates would only re-prove the same single Red-side failure.
+
+Blocker (Red test contradicts the specification and pinned behavior; test files immutable, so Green stops):
+- R4-2's first loop iterates ALL of PARTIAL_KEY_CASES including 'two pairs / full key' (key '1. a, 2. b', unkeyedWord null), pairs word1 with its correct definition 'a', and requires isPaired (neutral paired state). A keyed-correct pair is matched by design: spec section 6 ("Matched pairs are highlighted green"), R3-2 lines 531-532 (post-Submit correct pairing yields matched and rescores), and the CSS cascade (.paired at shared-styles.ts:36 overrides .matched at :32, so a paired class would hide the green). Satisfying the expectation needs either a paired class (breaks the green matched rendering, violates spec section 6) or a bare data-paired flag (falsifies DOM state to game the test helper; stale on release). Both corrupt the matched/neutral separation that Review A r3 F2 itself demands.
+- The test's own title scopes it to "an unkeyed pair after Submit"; under a full key no unkeyed pair exists. The re-pair half of the same test already skips the full-key case (if unkeyedWord === null continue); the first loop lacks the matching skip.
+- The mid-red log never observed this case passing: at HEAD the test aborts in case 1's re-pair half (line 806), so the full-key first-loop iteration never ran at the role base. The "guard passes" claim does not cover it.
+- Per the Green role rule, a Red/spec contradiction ends in blocked with a Mid Red retry request, and no Green commit is made. measure/tech-debt.md was NOT edited (A6: F2/F25 stay until the table passes). plan.md tasks untouched (Green task stays [~]).
+
+Commits:
+- None for product code (gate not met). This log is committed alone as evidence with an explicit path.
+
+Files changed by this role (all uncommitted except the log):
+- dashboard/templates/digital/lesson-interactive.html (working tree; the three fixes above)
+- measure/runs/interactive_digital_export_20260408/jr-green-p1-r4-e9506a2a.log (this file, committed)
+
+Plan updates:
+- None. Green round 3 remediation task stays [~]; Phase 1 verification task stays [ ].
+
+Known failures:
+- R4-2 first loop, 'two pairs / full key' only: isPaired false on a keyed-correct (matched) pair. All other 35 exporter tests pass. Root cause is the Red expectation, not the product.
+
+Handoff: orchestrator is asked to run a Mid Red retry on the SAME Red route asking ONLY for the R4-2 first-loop correction below; the working-tree template fix already resolves the three genuine product defects (R4-1, R4-3, R4-4) and the unkeyed R4-2 cases. After the Red retry lands, Green re-runs GREEN_TEST_COMMAND plus the required gates and commits.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits:
+tests_run: GREEN targeted command exit 1: 3 files, 36 tests, 35 passed, 1 failed (R4-2 first loop full-key line 773 only); eslint lib/exporters exit 0; tsc --noEmit exit 0; full PROJECT_TESTS/BUILD/AUDIT not run (blocked on the Red-side failure)
+files_changed: dashboard/templates/digital/lesson-interactive.html (uncommitted fix); measure/runs/interactive_digital_export_20260408/jr-green-p1-r4-e9506a2a.log (committed)
+plan_updates: none (Green task stays [~], verification task stays [ ])
+known_failures: R4-2 first loop 'two pairs / full key' expects neutral paired state on a keyed-correct matched pair; unsatisfiable under spec section 6, the CSS cascade, and R3-2-pinned matched behavior
+handoff: Mid Red retry requested. Question: in R4-2's first loop ("an unkeyed pair after Submit"), how should the full-key case be corrected, given no unkeyed pair exists under a full key and a keyed-correct pair must stay matched (R3-2, spec section 6)? Options: (A) add `if (testCase.unkeyedWord === null) { continue; }` at the top of the first loop, mirroring the re-pair half (recommended default); (B) drive the first loop over PARTIAL_KEY_CASES.filter(c => c.unkeyedWord !== null); (C) Red author proposes an equivalent correction that keeps all 22 existing tests and the R3-2 matched pin intact. Constraint: no other test line changes; product files untouched by Red.
+END_MEASURE_AGENT_RESULT
