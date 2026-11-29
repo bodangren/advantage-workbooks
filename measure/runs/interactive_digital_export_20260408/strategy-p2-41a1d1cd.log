@@ -1,0 +1,106 @@
+Strategy role for Phase 2 of track interactive_digital_export_20260408. Role base 41a1d1cd.
+This file is part of the strategy commit, so it cannot hold that commit's SHA. The orchestrator
+records the new short SHA from `git rev-parse HEAD` after the commit lands (capture_point below).
+
+Read: measure/index.md, tracks.md, workflow.md, anti-patterns.md, AGENTS.md "## Tests",
+dashboard/AGENTS.md (Next.js note), the track spec.md, plan.md, test-strategy.md, metadata.json,
+the tech-debt row of this track, strategy-p1-7385051e.log, jr-green-p1-checkpoint-bfe93c90.log,
+dashboard/templates/digital/lesson-interactive.html, lib/exporters/shared-styles.ts,
+lib/template-renderer.ts, lib/workbook-schema.ts, lib/filesystem.ts (ProjectMetadata),
+lib/lesson-package/build.ts, the three Phase 1 test files (lesson-interactive-template.test.ts in
+part, shared-styles.test.ts in part), vitest.config.ts, next.config.ts, and the Next.js doc
+node_modules/next/dist/docs/01-app/03-api-reference/05-config/01-next-config-js/output.md.
+
+Measured facts (read only, 2026-11-30, role base 41a1d1cd). No vitest run. Each probe printed to the
+terminal and wrote no file in the repository.
+- Raw sink probe: Handlebars.compile of the template with a vocab_fill sentence
+  "</p><script>window.__pwned=1</script><img src=x onerror=window.__pwned=1> & <3" gives output that
+  holds the live text "<script>window.__pwned=1</script>". Result: leaks = true. The lesson title
+  "</title><b>t</b> ..." is escaped (output holds "&lt;/title&gt;"). The template holds 0 id attributes,
+  1 script tag, 1 style tag. No lesson data is embedded in the script; data reaches it by data-* attributes.
+- Real lesson data scan (read only; lesson JSON under primary/ and secondary/ that holds vocab_fill;
+  only tag shapes and counts were printed, no lesson text):
+    files with vocab_fill: 73
+    fill sentences: 292
+    sentences with a tag: 281; every tag is exactly <span class="blank"> with exactly </span>;
+      inner text of every span: empty (281 of 281)
+    sentences with two blanks: 0
+    sentences with another angle bracket after the marker is removed: 0
+    sentences with an ampersand: 0; entity tokens: 0
+  lib/lesson-package/build.ts line 124 emits the marker: f.sentence.replace('___', '<span class="blank"></span>').
+  Conclusion: the sanitizer rule of test-strategy.md D2 changes no real lesson.
+  Repro (read only, run from dashboard/): a node script that walks ../primary and ../secondary,
+  parses each .json that holds an array vocab_fill, and counts the regexes /<[^>]*>/g,
+  /<span class="blank">([^<]*)<\/span>/g, /[<>]/ on the remainder, and /&[#a-zA-Z0-9]+;/g.
+- Render sizes: template source 20713 bytes; render of an empty-activity lesson 17881 bytes;
+  inline script 16474 bytes per lesson; lib/exporters/shared-styles.ts file 4681 bytes (the CSS string is a bit smaller).
+- Next.js: next.config.ts has no output setting and no outputFileTracingIncludes. The Next doc "output"
+  describes outputFileTracingIncludes for traced deployments. template-renderer.ts already loads its templates by
+  process.cwd(). Phase 2 adds no config. The Phase 4 build and route test prove the load under Next.
+- Tooling: tsx 4.23.15 is in dashboard/package.json and node_modules/.bin; node v24.19.0. dashboard/coverage is
+  git-ignored (dashboard/.gitignore line 14). The Vitest coverage reporter list in vitest.config.ts is text, json, html.
+- Mutant templates exist in history: git diff --stat 21c63460~1 21c63460 on the template shows 28 insertions and
+  5 deletions; ccab1781~1 ccab1781 shows 14 insertions and 2 deletions. Both can serve as scratch mutants M6 and M7.
+- Gate block: plan.md fenced block passes `bash -n`. After sourcing, RED_TEST_COMMAND and GREEN_TEST_COMMAND hold the
+  substring filter lib/exporters/__tests__/html-exporter. No file named html-exporter* exists at the role base, so the
+  filter matches nothing until Red creates the test file.
+
+Dispositions of the order:
+- test-strategy.md: section 4 rewritten as a full Phase 2 section (4.1 to 4.12); intro, section 1 (Phase 2 capture
+  point), section 2 (Phase 2 row), section 5 (fixtures), section 6 (one bullet), section 8 (risk rows, Q5 settled, Q7 to Q12).
+- plan.md: Phase 2 RED/GREEN commands, PROJECT_COVERAGE (new), UX_REQUIRED=always, two bullets, Phase 2 heading tag,
+  first Phase 2 task [~], seven Strategy note 2026-11-30 lines (Tasks 1 to 7). Task text: 40 task lines before and after,
+  identical after the marker is stripped (checked with diff).
+- Pinned numbers: Phase 2 lines in plan.md held no test count. The ">80% coverage" in the coverage task text stays: it is
+  the target of workflow.md (Guiding Principle 4 and step 6), not a result. The strategy note says the measured value goes
+  to a log. No number was removed.
+- The task [~] was set as the orchestrator ordered, as the hand-off to Red. This role edits nothing outside measure/.
+- measure-guard: no block occurred in this run. All writes are under measure/.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter
+role_base_sha: 41a1d1cd
+commits: measure(strategy): Phase 2 test strategy and gate commands (track_id: interactive_digital_export_20260408); SHA assigned at commit time
+tests_run: none
+files_changed: measure/tracks/interactive_digital_export_20260408/test-strategy.md; measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/strategy-p2-41a1d1cd.log
+plan_updates: Phase 2 heading gains [phase_base_sha: 41a1d1cd] (role base; the orchestrator replaces it after the commit); Task 1 (Red) is [~]; RED_TEST_COMMAND and GREEN_TEST_COMMAND now name the html-exporter files; PROJECT_COVERAGE added; UX_REQUIRED=always; seven Strategy note 2026-11-30 lines; no task text changed
+known_failures: none
+risk: Phase 2 high. Phases 3 and 4 high. None critical.
+reviews_phase_2: security yes; UX/API yes; adversarial yes; browser yes (file:// record, tablet viewport, real drag)
+anti_patterns: A3, A4, A5, A6, A7, A9 per phase in test-strategy.md 4.11. A2 and A10 do not apply. A1 and A8 are retired. The catalog holds no A11 entry.
+capture_point: right after the commit of this strategy, and before the Task 1 Red role edits a file outside measure/, the orchestrator runs `git rev-parse HEAD` and writes that value into the Phase 2 heading tag in place of 41a1d1cd. Treat it as immutable. Never embed a SHA that predates this commit.
+RED_TEST_COMMAND: cd dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1
+GREEN_TEST_COMMAND: cd dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1
+PROJECT_COVERAGE: set -o pipefail; cd dashboard && CI=true npm run test:coverage -- lib/exporters/__tests__/html-exporter --coverage.include="lib/exporters/*.ts" --coverage.reporter=text --maxWorkers=1
+PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS, PROJECT_AUDIT, PROJECT_BUILD: unchanged. See plan.md "Gate commands (orchestrator environment)".
+facts_changed: none. No price, date, status, number, or name moved.
+handoff: |
+  Task 1 (Red) is [~]. Run it inside ONE heavy-run wrapper, for example:
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "$RED_TEST_COMMAND"
+  RED_TEST_COMMAND is: cd dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1
+  Red gate: exit non-zero, first error names the unresolved ../html-exporter module, no test skipped, no other error,
+  the Red role writes no product file (it writes html-exporter.test.ts, fixtures/digital-lessons.ts, fixtures/load-page.ts).
+  While the Red window is open, run PROJECT_TESTS with --exclude lib/exporters/__tests__/html-exporter.test.ts.
+  Orchestrator steps before the Red role starts: (1) git rev-parse HEAD after this commit; (2) write it into the Phase 2
+  heading tag; (3) commit that tag edit with explicit paths.
+  Defaults the orchestrator may reverse (test-strategy.md section 8, Q7 to Q12):
+  Q7 sanitize vocab_fill[].sentence in the exporter, keep only the exact marker <span class="blank"></span> (a probe showed
+     the raw {{{sentence}}} sink emits a live <script>; real data uses only that marker). If reversed, the sentence rows and
+     mutant M4 drop and the other hostile rows stay.
+  Q8 an empty lesson array returns a valid shell and does not throw; the Phase 4 route owns the HTTP answer.
+  Q9 the fragment repeats an h1 and a "Lesson navigation" landmark per lesson; leave it; Review C may label it D.
+  Q10 the print template holds the same raw sink at primary_template.html:2080; out of scope, print files stay unchanged.
+  Q11 UX_REQUIRED=always with no PROJECT_DEV_URL, because the browser record opens the exported file through file://.
+  Q12 Tasks 3 to 5 write guard tests that pass at the base. Their Red record is "Red: guards only" plus a mutant table
+     (M1 to M10, scratch copy of dashboard/, never a repository file). Task 1 is the true Red. Any test that fails at the base
+     is Red as usual and Green fixes the exporter or the template.
+  PM cap default for later phases: one open round and one review pass; items that are not a wrong result go to
+  measure/tech-debt.md; reviewers label each finding W or D, unless the PM says otherwise.
+  Untested at strategy time: the PROJECT_COVERAGE argument form (the Green role runs it once and falls back to the full
+  npm run test:coverage if it fails) and the Task 7 tsx generate command (the role that runs it adjusts import names).
+  Whole-dashboard npm run lint still fails at the Phase 1 base list (Q2); Phase 2 lints lib/exporters only.
+  Thai count 0 in the three files this role wrote.
+END_MEASURE_AGENT_RESULT
