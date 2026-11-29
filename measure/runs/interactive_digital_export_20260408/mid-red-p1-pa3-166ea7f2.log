@@ -1,0 +1,83 @@
+Measure mid-red — Phase 1 PM cap, wrong-result item PA3
+Track: interactive_digital_export_20260408
+Phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+Date: 2026-11-29
+Route: opencode-go/hy4-flash-free#high (same Red route)
+phase_base_sha: a1e5f4837f0d1360c26aad946116504b77dc0255
+role_base_sha: 25ecebd56a3407cece7142e6fa50fe006dd90c41 (git rev-parse HEAD at entry)
+HEAD before commit: 25ecebd56a3407cece7142e6fa50fe006dd90c41
+Red test commit: 166ea7f2
+
+Inputs:
+- measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-r2-25ecebd5.json (PA3, blocker, wrong-result item).
+- PM cap 2026-11-29 22:30: no round 5; remaining failures go to tech-debt with a repro unless the exported file would be wrong for a user. PA3 qualifies: name that one item and fix only it, then close the phase.
+- Repro fixture in the acceptance JSON: a synthetic English lesson with one fill blank, key `99. cat`. Render with lessonIndex=1, totalLessons=1 and click Submit. Expected only `No scored activities in this lesson.` Actual messages: `All blanks correct` and `No scored activities in this lesson.` No lesson JSON was read by this role.
+
+Working tree at entry:
+- git status --short listed only unrelated untracked storytime_print_r1_20261025 and storytime_week_package_20261022 run artifacts. Those are preserved untouched.
+- No tracked file in dashboard/lib/exporters, dashboard/templates/digital, measure/tracks/interactive_digital_export_20260408, or measure/runs/interactive_digital_export_20260408 was dirty.
+- dashboard/AGENTS.md and dashboard/raw.json were untracked before entry and were not staged.
+
+Board before work:
+- The Phase 1 manual verification task was [~]. It was set back to [ ] so the guard sees exactly one [~].
+- The new Green (PM cap, PA3 only) task was set to [~]; the Red task is recorded [x] with its commit sha.
+
+Root cause observed in the template (read only, not edited by this role):
+- templates/digital/lesson-interactive.html:337 computes `fillKey` from every parsed entry, so `99. cat` survives.
+- templates/digital/lesson-interactive.html:338 sets `fillScored` from `Object.keys(fillKey).length > 0`, so the orphan key marks the fill activity as scored.
+- On Submit, no rendered input carries number 99, so `fillTotal` and `fillOk` stay 0. Line 462 then prints `All blanks correct` because `0 === 0`, while the score box at line 468 prints `No scored activities in this lesson.` The match section already filters orphan entries at lines 205-216; fill does not.
+
+Tests authored (one test appended; all existing tests unchanged):
+- PA3-1: a table with three fill-key cases.
+  - orphan fill key `99. cat`: the fill activity is absent, so exactly one summary message, no fill summary, no fill score, and `data-has-key="false"`.
+  - partial fill key `1. cat` over two blanks: guard that already holds; keyed-only score `Score: 1 / 1` and one fill summary.
+  - full fill key `1. cat, 2. dog` over two blanks: guard that already holds; score `Score: 2 / 2` and one fill summary.
+- The test asserts the message set before the fill summary, the score box, and the key applicability, so the first failure is the PA3 contradiction.
+- All fixtures are English and synthetic. Thai character count: 0.
+
+Commands and evidence:
+- RED_TEST_COMMAND in ONE heavy-run:
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1 2>&1 | tee /home/daniebo/.cache/ide-p1-red5/red.txt'
+  Exit 1. Capture: /home/daniebo/.cache/ide-p1-red5/red.txt.
+  Result: 3 files, 37 tests, 1 failed, 36 passed. No skip. No lock-wait message.
+- Expected failure at HEAD:
+  - PA3-1 `orphan fill key: exactly one summary message` at line 962. Expected `['No scored activities in this lesson.']`; received `['All blanks correct', 'No scored activities in this lesson.']`. This is the stated PA3 wrong result.
+- Guards that pass at HEAD:
+  - `partial fill key`: one fill summary `All blanks correct`, score box `Score: 1 / 1`, `data-has-key="true"`.
+  - `full fill key`: one fill summary `All blanks correct`, score box `Score: 2 / 2`, `data-has-key="true"`.
+- ESLint: `npx eslint lib/exporters/__tests__/lesson-interactive-template.test.ts --max-warnings 0` exit 0 (/home/daniebo/.cache/ide-p1-red5/eslint.txt).
+- TypeScript: `npx tsc --noEmit` exit 0 (/home/daniebo/.cache/ide-p1-red5/tsc.txt).
+- Anti-patterns: no A3 digit-only count, no A4 vacuous marker check, no A7 broad filter, no A9 archived path. tests/_lib is not installed in this project, so no helper was redefined.
+
+Commits:
+- 166ea7f2 — test file only (88 insertions, 0 deletions).
+- Docs commit follows this log with explicit paths: plan.md and this log.
+
+Files changed by this role:
+- dashboard/lib/exporters/__tests__/lesson-interactive-template.test.ts
+- measure/tracks/interactive_digital_export_20260408/plan.md
+- measure/runs/interactive_digital_export_20260408/mid-red-p1-pa3-166ea7f2.log
+
+Plan updates:
+- Red task [x] with commit 166ea7f2 and an indented Red evidence line, placed after the Green round 3 remediation task.
+- Green (PM cap, PA3 only) task [~]: make PA3-1 pass; no other change.
+- Manual verification task returned to [ ].
+
+Known failures:
+- One new test fails at HEAD by design: PA3-1 orphan fill key prints two contradictory messages. No other test failed. The 36 pre-existing exporter tests pass.
+- No product file was changed. The Green role owns the fix.
+
+Handoff: Green role changes only the fill-key applicability in dashboard/templates/digital/lesson-interactive.html so an orphan fill key counts as absent; keep the test file unchanged; run GREEN_TEST_COMMAND and the phase gates; then close Phase 1 under the PM cap. No round 5.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: 166ea7f2 (Red test file only); docs commit with plan.md and mid-red-p1-pa3-166ea7f2.log
+tests_run: RED_TEST_COMMAND in one heavy-run, exit 1: 3 files, 37 tests, 1 failed (PA3-1 orphan fill key double summary) and 36 passed, no skip; ESLint on the test file with --max-warnings 0 exit 0; npx tsc --noEmit exit 0
+files_changed: dashboard/lib/exporters/__tests__/lesson-interactive-template.test.ts; measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/mid-red-p1-pa3-166ea7f2.log
+plan_updates: Red task [x] 166ea7f2 with indented Red evidence; Green (PM cap, PA3 only) task [~]; manual verification returned to [ ]
+known_failures: PA3-1 at HEAD prints ['All blanks correct', 'No scored activities in this lesson.'] for key `99. cat`; no other failure; no product file changed
+handoff: Green role fixes fill-key applicability only in the template, leaves the test file unchanged, runs the gates, and closes Phase 1 under the PM cap; no round 5
+END_MEASURE_AGENT_RESULT
