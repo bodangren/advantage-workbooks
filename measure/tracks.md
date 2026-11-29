@@ -2,6 +2,9 @@
 
 This file tracks all major tracks for the project. Each track has its own detailed plan in its respective folder.
 
+- [x] **Track: Test suite health: one TMPDIR for the whole dashboard suite, and the 3 known failures. Light card.** *(Created: 2026-11-29)* *(Completed: 2026-11-29)*
+  *Link: [./tracks/test_suite_health_20261129/](./tracks/test_suite_health_20261129/)*
+
 - [x] **Track: Vitest 5.1 upgrade of the dashboard, --changed for Red/Green inner loops, full suite for gates. Light card.** *(Created: 2026-11-29)* *(Completed: 2026-11-29)*
   *Link: [./tracks/vitest_5_upgrade_20261129/](./tracks/vitest_5_upgrade_20261129/)*
 
