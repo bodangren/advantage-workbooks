@@ -1,0 +1,64 @@
+Measure jr-green — Phase 2 W2 wrong-output exception (provisional)
+Track: interactive_digital_export_20260408
+Phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+Date: 2026-11-30
+Route: opencode-go/muse-spark-1.3-contributor#high (ra-quota green run 6587, independent of Red hy4)
+phase_base_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832 (immutable, orchestrator-supplied)
+role_base_sha: 1bea7096945f9ab43622c0a38bbadf3f0ca61c9a (immutable, HEAD at entry)
+Red commit: a2758d69 (inside phase_base_sha..HEAD: yes)
+
+Scope (PM cap): fix only W2 viewport obstruction. Bounded responsive sidebar using html-exporter.ts and shared-styles.ts only as required. Wide sidebar beside main with independent scrolling and bounded height; narrow ordinary nonsticky layout; anchor headings visible; preserve 44px links, accessible name, back links, no nav in single lesson. No drag logic change. No Red test change.
+
+Working tree at entry: HEAD 1bea7096; git status shows only unrelated untracked captures under measure/runs/storytime_*; no tracked modification. None staged, read or changed.
+
+Gates so far (captures in ~/.cache/ide-p2-w2-green/):
+- Red rerun (layout file only, direct): exit 1, 4 failed / 4 passed, failures R1 nav.right 1272 vs main.left 8, R2/R3 coveredByNav true, R4 coveredByNav true. Confirms Red before fix.
+- Post-fix layout file (direct): exit 0, 8 passed.
+- Post-fix exporter folder (direct): exit 0, 6 files, 45 passed.
+- GREEN_TEST_COMMAND (heavy-run): exit 0, 6 files, 45 passed. Capture green.txt.
+- PROJECT_LINT (heavy-run eslint lib/exporters --max-warnings 0): exit 0. Capture lint.txt.
+- PROJECT_CHECKS (heavy-run full check string): exit 0. Capture checks.txt (plus tsc.txt PIPE:0).
+- PROJECT_AUDIT (no wrapper): exit 0, 0 vulnerabilities. Capture audit.txt.
+- PROJECT_BUILD (heavy --next-build npm run build): exit 0 (14 pre-existing Turbopack dynamic-fs warnings). Capture build.txt.
+- PROJECT_COVERAGE (heavy-run narrowed): exit 0, html-exporter.ts 100% stmts/funcs/lines, 90% branch (line 83). Capture coverage.txt.
+- PROJECT_TESTS (heavy-run full suite): running in background shell sh_22967d842001yfx144oHCpXzxo, capture project.txt. Commit waits for exit 0.
+
+Implementation (uncommitted):
+- dashboard/lib/exporters/shared-styles.ts only. Base .nav-lessons position static (narrow ordinary flow); new section[id^="lesson-"] scroll-margin-top 1rem; wide @media (min-width:48rem) body flex row, .nav-lessons sticky top 1rem flex 0 0 16rem max-height calc(100vh-2rem) overflow-y auto, main flex 1 min-width 0, ul single-column grid. Preserves nav class, sticky-or-column rule, and 44px link min-height for html-exporter-fix.test.ts W2-1. No html-exporter.ts change needed; shell already has nav id/class, back links, single-lesson no-nav. No Red test changed. Thai count 0.
+
+PROJECT_TESTS retry (TMPDIR=/home/daniebo/.cache/tmp, ONE heavy-run): exit 0, 210 files, 3784 tests passed. First attempt with default TMPDIR failed on disk quota (EDQUOT write errors across unrelated storytime tests plus collateral browser-close failures); retry per repo Temp-dir rule passed. Capture project.txt.
+
+Browser bound results (post-fix probe, real Chrome, captures in ~/.cache/ide-p2-w2-green/browser-bounds.txt):
+- R1 1280x720 30 lessons: nav.right=298 main.left=322 (beside); height=714 scrollH=1344 clientH=712 overflowY=auto position=sticky (bounded via own scroll).
+- R2 820x1180 5 lessons lesson 3: visible=true covered=false exposed=true hit=h1 top=111 bottom=162.
+- R3 1280x720 30 lessons lesson 30: visible=true covered=false exposed=true hit=h1 top=111 bottom=162.
+- R4 720x960 30 lessons lesson 2 article after click+wheel: visible=true covered=false exposed=true hit=p navPosition=static.
+- Guards: narrow 5 minLinkH=44 backLinks=5 linkCount=5; one lesson links=0 hasMain=true.
+
+Anti-pattern check of the diff: no "all checks pass" or pinned counts in plan text; no compliance claim; no weakened rg filter; Thai count 0 in the edited CSS.
+
+Files:
+- Modified: dashboard/lib/exporters/shared-styles.ts (implementation commit c7ac610a).
+- No Red or existing test file changed. No new product file added. No html-exporter.ts change needed (shell already correct).
+- New files added by Red (unchanged by Green): dashboard/lib/exporters/__tests__/html-exporter-layout.test.ts.
+- Green captures: ~/.cache/ide-p2-w2-green/{red-rerun.txt,green.txt,lint.txt,checks.txt,tsc.txt,audit.txt,build.txt,coverage.txt,project.txt,browser-bounds.txt}.
+
+Commits:
+- Implementation: c7ac610a (shared-styles.ts only).
+- Plan evidence: this log plus plan.md update (separate commit; a commit cannot contain its own SHA).
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+phase_base_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832
+role_base_sha: 1bea7096945f9ab43622c0a38bbadf3f0ca61c9a
+green_implementation_sha: c7ac610a
+commits: c7ac610a (implementation); plan-evidence commit with plan.md and this log to follow
+tests_run: RED rerun exit 1 (layout file 4 failed/4 passed, failures R1 nav.right 1272 vs main.left 8, R2/R3 coveredByNav true, R4 coveredByNav true); GREEN_TEST_COMMAND exit 0 (6 files, 45 passed); PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; PROJECT_AUDIT exit 0 (0 vulnerabilities); PROJECT_BUILD exit 0; PROJECT_COVERAGE exit 0 (html-exporter.ts 100% stmts/funcs/lines, 90% branch); PROJECT_TESTS exit 0 (210 files, 3784 passed, TMPDIR=~/.cache/tmp)
+files_changed: dashboard/lib/exporters/shared-styles.ts (modified); dashboard/lib/exporters/__tests__/html-exporter-layout.test.ts (Red-added, unchanged); measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/jr-green-p2-w2-1bea7096.log
+plan_updates: Green W2 task [x] with commit c7ac610a and evidence line pointing to this log; User Manual Verification task [~]
+known_failures: none on this HEAD; first PROJECT_TESTS attempt failed on /tmp disk quota (environmental), retry with TMPDIR=~/.cache/tmp exits 0
+handoff: Green flips the W2 task to [x] (c7ac610a) and hands verification [~] to phase-acceptance. The nav is a bounded sticky sidebar beside main at wide viewports and ordinary non-sticky flow at narrow widths; anchor clicks expose headings, wheel scrolling exposes articles, links keep 44 px targets with back links and no nav for one lesson. Old W2-1 CSS declarations preserved (nav class, sticky-or-column rule, 44 px min-height). No test file was changed. Review scope: shared-styles.ts diff only.
+END_MEASURE_AGENT_RESULT
