@@ -1,0 +1,87 @@
+Measure mid-red — Phase 2 W2 wrong-output exception under the PM cap
+Track: interactive_digital_export_20260408
+Phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+Date: 2026-11-30
+Route: opencode-go/hy4-flash-free#high (ra-quota red run_id 6584; independent of the prior Green muse-spark round)
+phase_base_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832 (orchestrator-supplied, immutable; git rev-parse resolves it)
+role_base_sha: 68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a (orchestrator-supplied, immutable; git rev-parse HEAD at entry)
+Red test commit: a2758d695cc3dfd138316ff91a1bf846a4104c9b
+Resulting HEAD after the test commit: a2758d695cc3dfd138316ff91a1bf846a4104c9b
+
+Inputs:
+- review-a-p2-r2-68e379db.json: F2 blocker. W1 passes; W2 sticky navigation covers headings and nearly the whole viewport. F7 nit says W2-1 accepts any sticky rule and a browser assertion must measure the title and the occupied nav area.
+- review-c-p2-r2-68e379db.json: C-W2-r2 blocker. The sticky list covers the entire screen at 30 lessons and prevents access to the lessons. Verify at 3 and 30 lessons with tablet and desktop viewports.
+- PM cap: only the remaining W2 wrong-output exception. No broad remediation round. W1 passed and was not touched.
+- PM scope: at 5 and 30 lessons, desktop 1280x720 and narrow 720x960 or 820x1180, an ordinary click on a nav anchor must expose the target heading; normal scrolling must expose lesson content; a wide layout must be a sidebar; a narrow layout may use non-sticky navigation; links keep 44 px targets and back links; one lesson has no nav. Pin actual rendered bounds and anchor visibility, not CSS text.
+- Canonical contracts read: measure/index.md, measure/tracks.md, spec.md, plan.md, test-strategy.md sections 4.8 to 4.12, measure/workflow.md and measure/anti-patterns.md A1 to A10. No tests/_lib is installed in this project.
+
+Working tree at entry:
+- git status --short showed only unrelated untracked capture files under measure/runs/storytime_print_r1_20261025/ and measure/runs/storytime_week_package_20261022/. No tracked file was modified. None of those paths was staged, read or changed. All remain untouched.
+- The new provisional log was written under measure/runs/interactive_digital_export_20260408/ before any file outside measure/ was written.
+- The User Manual Verification task was changed from [~] to [ ] and the new narrowly scoped Red task was set to [~] in plan.md before the test file was written.
+
+Scope:
+- One new test file only: dashboard/lib/exporters/__tests__/html-exporter-layout.test.ts. No existing test, fixture, template, stylesheet or exporter was changed. No production file was edited by this role. Nothing was pushed.
+
+Test authoring:
+- Real Chrome through playwright-core with executablePath /usr/bin/google-chrome, headless, --no-sandbox and --disable-dev-shm-usage. One browser for the file; one offline blocked-network context per test; page.setContent of the generated export; two requestAnimationFrame ticks after each navigation or wheel event.
+- English synthetic fixtures only. render(count) spreads fullLesson with distinct titles "Lesson N at the Park" and calls generateStandaloneHtml with makeProjectMeta. No lesson JSON was opened. Thai character count of the new file is 0; Thai filter applied to all captured output before inspection.
+- Assertions use getBoundingClientRect, document.elementFromPoint, location-driven ordinary page.click and mouse.wheel. No assertion reads a CSS declaration from source text.
+- A3 avoided: bounds and counts are numeric values from the DOM, never a digit-only regex. A4 avoided: every probe throws when its element is missing; the exposed, visible and coveredByNav booleans are computed from real elements, and no marker check was written. A7 avoided: no broad exclusion filter. A9 avoided: no archived-track path. A5 and A6 avoided: plan claims cite the commit and this log, and no unrun check is called passing.
+
+Commands and evidence:
+- RED_TEST_COMMAND in ONE heavy-run:
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1 2>&1 | tee /home/daniebo/.cache/ide-p2-w2-red/red.txt'
+  Exit 1. Capture: /home/daniebo/.cache/ide-p2-w2-red/red.txt. Result: 6 test files, 45 tests, 4 failed and 41 passed, no skip. Five pre-existing exporter files passed (37 tests). All four new guards passed (4 tests). No lock-wait message.
+- R1 failure: "wide nav must end beside main instead of spanning the viewport above it: expected 1272 to be less than or equal to 9". At 1280x720 with 30 lessons the nav is top 8, right 1272, height 686; main left is 8. The second assertion also fails: scrollHeight 684 equals clientHeight 684 and computed overflowY is visible, so the list has no independent scroll and is not bounded to half the viewport height.
+- R2 failure: "nav must not cover the clicked lesson heading: expected true to be false". At 820x1180 with 5 lessons an ordinary click on the lesson 3 anchor gives hash #lesson-3, but elementFromPoint at the h1 center hits the nav ul. Nav height 158, heading top 94.8 and bottom 146.0.
+- R3 failure: "nav must not cover the clicked lesson heading: expected true to be false". At 1280x720 with 30 lessons an ordinary click on lesson 30 gives hash #lesson-30, but the h1 center hits a nav anchor. Nav height 686, heading top 94.8 and bottom 146.0.
+- R4 failure: "nav must not cover the lesson article after scrolling: expected true to be false". At 720x960 with 30 lessons the nav is 1346 px high, taller than the 960 px viewport. After an ordinary click on lesson 2 and a 100 px wheel scroll, elementFromPoint inside lesson 2 article hits the nav. A diagnostic probe also showed that an ordinary click on the lesson 30 link times out at this viewport because the link is outside the viewport; the final test uses lesson 2 for a deterministic click.
+- Guards that passed at role base: two lessons at 1280x720 keep the clicked h1 topmost; rendered nav link height is at least 44 px at 820x1180; all five lessons of a five-lesson export hold a back link to #lesson-nav; a one-lesson export has no lesson nav or links and still has main content.
+- ESLint: npx eslint lib/exporters --max-warnings 0 in ONE heavy-run, exit 0. Capture: /home/daniebo/.cache/ide-p2-w2-red/lint.txt.
+- TypeScript: npx tsc --noEmit in ONE heavy-run, exit 0. Capture: /home/daniebo/.cache/ide-p2-w2-red/tsc.txt.
+- Diagnostics before authoring (not gates): /home/daniebo/.cache/ide-p2-w2-red/probe.txt and probe2.txt record measured nav, main and heading bounds and hit tests for 2, 5 and 30 lessons at 1280x720, 820x1180 and 720x960.
+
+Commits:
+- a2758d69 — new Red layout test file only, 310 insertions, 0 deletions. No production file.
+- The docs commit with explicit paths: measure/tracks/interactive_digital_export_20260408/plan.md and measure/runs/interactive_digital_export_20260408/mid-red-p2-w2-68e379db.log.
+
+Files changed by this role:
+- dashboard/lib/exporters/__tests__/html-exporter-layout.test.ts (new)
+- measure/tracks/interactive_digital_export_20260408/plan.md
+- measure/runs/interactive_digital_export_20260408/mid-red-p2-w2-68e379db.log
+
+Plan updates:
+- The new narrow W2 Red task is [x] with commit a2758d69 and an indented evidence line pointing to this log.
+- A Green handoff task is [~] with the exact layout contract below.
+- The User Manual Verification task stays [ ] during this Red window.
+
+Report to parent — existing CSS-text tests constrain the Green fix:
+- dashboard/lib/exporters/__tests__/html-exporter-fix.test.ts W2-1 at lines 173 to 225 still requires a non-empty styling class on the outer nav, at least one CSS rule targeting that class with position: sticky OR a min-width media query with a column declaration, and a declared nav-link min-height of at least 44 px. A fix that removes the class or all of those declarations will fail that test even if the rendered layout is correct. This role did not change that test. Keep the declarations while changing the layout.
+
+Known failures:
+- RED_TEST_COMMAND exits 1 by design. R1 fails because the nav spans the viewport instead of sitting beside main and cannot scroll its own list. R2 and R3 fail because an ordinary anchor click leaves the target h1 behind the nav. R4 fails because the nav covers the lesson article after scrolling. No other known test failure.
+- ESLint and tsc exit 0. No product file was committed by this role. No unrelated dirty path was staged. Nothing was pushed.
+
+Exact Green contract:
+- Keep every Red and existing test file unchanged.
+- At 1280x720 with 30 lessons, nav.right must be at most main.left + 1, and the nav must either be at most 360 px high or expose its own scroll area (scrollHeight greater than clientHeight + 8, or computed overflowY auto or scroll).
+- At 820x1180 with 5 lessons, an ordinary click on the lesson 3 anchor must leave the h1 visible, not covered by the nav, and topmost at its center.
+- At 1280x720 with 30 lessons, the same must hold for lesson 30.
+- At 720x960 with 30 lessons, after an ordinary click on lesson 2 and a 100 px wheel scroll, the lesson 2 article must intersect the viewport, must not be covered by the nav, and must be topmost at the probe point.
+- Nav anchors must keep a rendered height of at least 44 px. Each lesson of a multi-lesson export must keep a back link to #lesson-nav. A one-lesson export must have no lesson nav or links.
+- Preserve the declared class, sticky or min-width column rule, and 44 px min-height required by html-exporter-fix.test.ts W2-1. Run GREEN_TEST_COMMAND and the phase gates. Fix any new failure in product code, never in a Red test.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+baseline_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832
+commits: a2758d69 (new Red layout test file only); docs commit with plan.md and mid-red-p2-w2-68e379db.log
+tests_run: RED_TEST_COMMAND in one heavy-run exit 1 (6 files, 45 tests, 4 failed and 41 passed, no skip); eslint lib/exporters --max-warnings 0 exit 0; npx tsc --noEmit exit 0
+files_changed: dashboard/lib/exporters/__tests__/html-exporter-layout.test.ts; measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/mid-red-p2-w2-68e379db.log
+plan_updates: narrow W2 Red task [x] with commit a2758d69 and evidence line; Green handoff task [~] with the exact contract; User Manual Verification task stays [ ]
+known_failures: R1 wide nav spans viewport and has no independent scroll; R2 and R3 anchor click leaves target h1 behind nav; R4 scroll leaves lesson article behind nav; no product file committed; nothing pushed
+handoff: Green keeps all tests unchanged, makes the four browser assertions pass with a bounded side or non-sticky responsive nav, preserves the W2-1 CSS declarations in html-exporter-fix.test.ts, and runs GREEN_TEST_COMMAND plus the phase gates; the User Manual Verification task stays [ ] until Green and verification are done
+END_MEASURE_AGENT_RESULT
