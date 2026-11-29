@@ -1,0 +1,228 @@
+{
+  "role": "phase-acceptance",
+  "track": "storytime_l2_unit2_20261106",
+  "phase": "Phase 5: Print build (2026-12-01 to 2026-12-08)",
+  "audited_head_sha": "bcd5382cf0b83d8a9fc9ab8f1b1a5871274e4cab",
+  "phase_base_sha": "2217e11ec0ace52b45103df6ed5319b493fae783",
+  "role_base_sha": "bcd5382cf0b83d8a9fc9ab8f1b1a5871274e4cab",
+  "verdict": "FAIL",
+  "gates": [
+    {
+      "name": "PROJECT_CHECKS",
+      "command": "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd dashboard && npx tsx scripts/storytime/check-weeks.ts --level 2 && npx tsc --noEmit\" | Thai filter (pipefail)",
+      "exit": 0,
+      "counts": {
+        "packages": 16,
+        "failed_checks": 0,
+        "warnings": 12
+      }
+    },
+    {
+      "name": "PROJECT_LINT",
+      "command": "cd dashboard && npx eslint lib/storytime scripts/storytime __tests__/storytime-unit2-*.test.ts --no-error-on-unmatched-pattern",
+      "exit": 0,
+      "counts": {
+        "diagnostics": 0
+      }
+    },
+    {
+      "name": "TSC",
+      "command": "cd dashboard && npx tsc --noEmit",
+      "exit": 0,
+      "counts": {
+        "diagnostics": 0
+      }
+    },
+    {
+      "name": "PROJECT_TESTS",
+      "command": "TMPDIR=/tmp; cd dashboard && CI=true npx vitest run __tests__/storytime-*.test.ts __tests__/covers-*.test.ts __tests__/print-pdfx.test.ts",
+      "exit": 0,
+      "counts": {
+        "files_passed": 88,
+        "tests_passed": 2134,
+        "failed": 0
+      }
+    },
+    {
+      "name": "QUEST_WEEK_COUNT",
+      "command": "cd dashboard && CI=true npx vitest run __tests__/quest-cover-template.test.ts __tests__/quest-cover-f3f6.test.ts",
+      "exit": 0,
+      "counts": {
+        "files_passed": 2,
+        "tests_passed": 205,
+        "failed": 0
+      }
+    },
+    {
+      "name": "PRINT_GATE_SPOT",
+      "command": "cd dashboard && npx tsx scripts/print/make-pdfx.ts <final student book, teacher book and A6 kit> --check",
+      "exit": 0,
+      "counts": {
+        "files_passed": 3,
+        "unembedded_fonts": 0,
+        "type3_fonts": 0
+      }
+    },
+    {
+      "name": "FINAL_HASHES",
+      "command": "sha256sum of student book, teacher book and A6 kit; Python hash and size comparison for all PDF rows; sha256sum -c MANIFEST.txt",
+      "exit": 0,
+      "counts": {
+        "pdfs": 22,
+        "manifest_entries": 25,
+        "mismatches": 0
+      }
+    },
+    {
+      "name": "PLAN_REFERENCES",
+      "command": "git cat-file -e and git merge-base --is-ancestor for phase commit references",
+      "exit": 0,
+      "counts": {
+        "completed_tasks": 23,
+        "commit_references": 53,
+        "missing": 0,
+        "nonancestor": 0
+      }
+    },
+    {
+      "name": "QR_COVERAGE",
+      "command": "Parse t57-qr-report.txt; compare with amended Task 5.1, FR-8.8, Task 6.5 and student-book.ts:857-872",
+      "exit": 0,
+      "counts": {
+        "printed_codes_passed": 28,
+        "printed_codes_failed": 0,
+        "distinct_weeks": 7,
+        "required_weeks": 7,
+        "review_week_live_check": "Phase 6, pending"
+      }
+    },
+    {
+      "name": "HEAD_IMMUTABLE",
+      "command": "git rev-parse HEAD at start and end; git status --short --untracked-files=no -- dashboard content/storytime/l2 measure/tracks/storytime_l2_unit2_20261106",
+      "exit": 0,
+      "counts": {
+        "head_equal": true,
+        "tracked_changes_in_product_paths": 0
+      }
+    },
+    {
+      "name": "REMEDIATION_SCOPE",
+      "command": "git diff --name-only a89588d8..HEAD; git show --name-only 7dcb7565 and bcd5382c",
+      "exit": 0,
+      "counts": {
+        "changed_paths": 5,
+        "product_paths": 0,
+        "plan_spec_paths": 2,
+        "run_paths": 3
+      }
+    },
+    {
+      "name": "AUDIT_COPY_MATCH",
+      "command": "cmp both audit copies against their hand-off sources; sha256sum both copies",
+      "exit": 0,
+      "counts": {
+        "files_matched": 2,
+        "mismatches": 0
+      }
+    },
+    {
+      "name": "PREREQUISITE_HEAD",
+      "command": "Compare Review A round 2 audited_head_sha with current HEAD and inspect each intervening commit",
+      "exit": 1,
+      "counts": {
+        "current_head_review_a": 0,
+        "run_only_commits": 1,
+        "other_commits": 1
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "role": "review-a",
+      "file": "review-a-p5-ef2fdb3c.json",
+      "verdict": "FAIL (superseded)"
+    },
+    {
+      "role": "review-a",
+      "file": "review-a-p5-r2-a89588d8.json",
+      "verdict": "PASS at a89588d8; stale for current acceptance because 7dcb7565 changed spec.md and plan.md"
+    },
+    {
+      "role": "review-b",
+      "file": null,
+      "verdict": "NOT REQUIRED: local print makers and data"
+    },
+    {
+      "role": "review-c",
+      "file": null,
+      "verdict": "NOT REQUIRED: local print makers and data"
+    },
+    {
+      "role": "adversarial",
+      "file": null,
+      "verdict": "NOT REQUIRED: precedent, independent print audit and mutation evidence"
+    },
+    {
+      "role": "ux",
+      "file": null,
+      "verdict": "NOT REQUIRED: UX_REQUIRED=never; visual proof audit"
+    }
+  ],
+  "external_audit": {
+    "proof_v4": "PASS WITH FIXES: 0 blockers, 1 major M-5 pending",
+    "proof_v5": "FAIL: 0 blockers, 1 major n-7",
+    "proof_v6": "PM re-check pages 7 and 9 PASS, 0 blockers, 0 majors. Verified 9 of 9 manifest entries. Minor decisions recorded in the plan."
+  },
+  "open_tasks": [
+    "5.8 User Manual Verification: the PM audit supplies the applicable evidence. Only this task is open (23 complete). Close after a fresh Review A and passing acceptance."
+  ],
+  "findings": [
+    {
+      "id": "PA-P5-HEAD",
+      "severity": "blocker",
+      "evidence": "The required Review A result targets a89588d8. Commit 7dcb7565 changes the spec and plan, which are outside the test-only or measure/runs exception. Commit bcd5382c changes run files only and is allowed in isolation.",
+      "fix": "Run Review A against bcd5382c with the corrected QR criteria. Rerun acceptance after the review passes. No product change or full test rerun is necessary for the current diff."
+    }
+  ],
+  "retry_recommendation": "retry_audit",
+  "route": "openai/gpt-6.2-sol#high",
+  "thai_filter": "First command failed before reading source files. The first successful filter gave 0 Thai characters in the plan, spec, round 2 diff and phase diff. All run files read had 0 Thai characters. The live gate output was filtered.",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The amended QR criterion matches student-book.ts:857-872 and the 28 matching printed codes in t57-qr-report.txt."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Round 1 passes 2134 tests; the QR report establishes the printed codes but does not establish the Phase 6 live host result."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only a89588d8..HEAD shows only the two track documents and three run files."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "PROJECT_CHECKS exits 0 and both audit copies match; the prerequisite Review A targets the old HEAD."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "The stale map defect is confirmed by the failing-first F1 tests and the subsequent generator output."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": false,
+      "score": 1,
+      "evidence": "Round 2 correctly closes F1 and F2 but carries a PASS verdict without reconciling Task 5.1 and the seven-week QR report."
+    }
+  ]
+}

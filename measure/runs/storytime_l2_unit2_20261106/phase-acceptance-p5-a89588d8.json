@@ -1,0 +1,51 @@
+{
+  "role": "phase-acceptance",
+  "track": "storytime_l2_unit2_20261106",
+  "phase": "Phase 5: Print build (2026-12-01 to 2026-12-08)",
+  "audited_head_sha": "a89588d838f95f38415a432c3c46f9097deeb974",
+  "phase_base_sha": "2217e11ec0ace52b45103df6ed5319b493fae783",
+  "role_base_sha": "a89588d838f95f38415a432c3c46f9097deeb974",
+  "verdict": "FAIL",
+  "gates": [
+    {"name":"PROJECT_CHECKS","command":"cd dashboard && npx tsx scripts/storytime/check-weeks.ts --level 2 && npx tsc --noEmit","exit":0,"counts":{"packages":16,"failed_checks":0,"warnings":12}},
+    {"name":"PROJECT_LINT","command":"cd dashboard && npx eslint lib/storytime scripts/storytime __tests__/storytime-unit2-*.test.ts --no-error-on-unmatched-pattern","exit":0,"counts":{"diagnostics":0}},
+    {"name":"TSC","command":"cd dashboard && npx tsc --noEmit","exit":0,"counts":{"diagnostics":0}},
+    {"name":"PROJECT_TESTS","command":"TMPDIR=/tmp; cd dashboard && CI=true npx vitest run __tests__/storytime-*.test.ts __tests__/covers-*.test.ts __tests__/print-pdfx.test.ts","exit":0,"counts":{"files_passed":88,"tests_passed":2134,"failed":0}},
+    {"name":"QUEST_WEEK_COUNT","command":"cd dashboard && CI=true npx vitest run __tests__/quest-cover-template.test.ts __tests__/quest-cover-f3f6.test.ts","exit":0,"counts":{"files_passed":2,"tests_passed":205,"failed":0}},
+    {"name":"PRINT_GATE_SPOT","command":"cd dashboard && npx tsx scripts/print/make-pdfx.ts <final student book, teacher book and A6 kit> --check","exit":0,"counts":{"files_passed":3,"unembedded_fonts":0,"type3_fonts":0}},
+    {"name":"FINAL_HASHES","command":"sha256sum of student book, teacher book and A6 kit; Python hash and size comparison for all PDF rows; sha256sum -c MANIFEST.txt","exit":0,"counts":{"pdfs":22,"manifest_entries":25,"mismatches":0}},
+    {"name":"PLAN_REFERENCES","command":"git cat-file -e and git merge-base --is-ancestor for phase commit references","exit":0,"counts":{"completed_tasks":23,"commit_references":53,"missing":0,"nonancestor":0}},
+    {"name":"QR_COVERAGE","command":"awk over the final t57-qr-report.txt; compare with Task 5.1 and student-book.ts:857-867","exit":1,"counts":{"printed_codes_passed":28,"printed_codes_failed":0,"distinct_weeks":7,"required_weeks":8}},
+    {"name":"HEAD_IMMUTABLE","command":"git rev-parse HEAD; git status --short --untracked-files=no -- dashboard content/storytime/l2","exit":0,"counts":{"head_equal":true,"tracked_changes_in_product_paths":0}}
+  ],
+  "reviews": [
+    {"role":"review-a","file":"review-a-p5-ef2fdb3c.json","verdict":"FAIL (superseded)"},
+    {"role":"review-a","file":"review-a-p5-r2-a89588d8.json","verdict":"PASS"},
+    {"role":"review-b","file":null,"verdict":"NOT REQUIRED: local print makers and data"},
+    {"role":"review-c","file":null,"verdict":"NOT REQUIRED: local print makers and data"},
+    {"role":"adversarial","file":null,"verdict":"NOT REQUIRED: precedent, independent print audit and mutation evidence"},
+    {"role":"ux","file":null,"verdict":"NOT REQUIRED: UX_REQUIRED=never; visual proof audit"}
+  ],
+  "external_audit": {
+    "proof_v4":"PASS WITH FIXES: 0 blockers, 1 major M-5 pending",
+    "proof_v5":"FAIL: 0 blockers, 1 major n-7",
+    "proof_v6":"PM re-check pages 7 and 9 PASS, 0 blockers, 0 majors. Verified 9 of 9 manifest entries. Minor decisions recorded in the plan."
+  },
+  "open_tasks": ["5.8 User Manual Verification: the PM audit provides the applicable evidence. Close with the checkpoint after acceptance."],
+  "findings": [
+    {"id":"PA-P5-1","severity":"blocker","evidence":"Task 5.1 requires the eight printed week addresses 9 to 16. Its proof note and t57-qr-report.txt show 28 codes for seven weeks (9 to 15). student-book.ts:857-867 skips homePages for the review week. Spec FR-8.8 and Task 6.5 also specify eight printed addresses.","fix":"Align Task 5.1 with the audited print design. Verify all printed codes for teaching weeks 9 to 15. Define the week 16 live address separately in Phase 6. If a printed week 16 code is required, add it and audit a new proof."}
+  ],
+  "retry_recommendation": "retry_implementation",
+  "route": "openai/gpt-6.2-sol#high",
+  "thai_filter": "The first attempted command used unavailable python. No source output appeared. The first successful filter used perl for all four copies; Thai counts 0 for plan, spec, stat and diff. Test output passed through the same filter. Run evidence was checked for Thai before read.",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"The independent print audit passes, but t57-qr-report.txt covers seven of the eight weeks in Task 5.1."},
+    {"axis":"test_meaning","score":4,"evidence":"PROJECT_TESTS passes 2134 tests, including current map generation and negative-path tests; the QR gate does not enforce eight weeks."},
+    {"axis":"scope_discipline","score":5,"evidence":"The Phase 5 maker changes implement the named audit fixes, and commit 330544ec changes only the unit 2 map."},
+    {"axis":"evidence_quality","score":4,"evidence":"All 22 PDF sizes and hashes match, but the completed Task 5.1 criterion differs from the QR report."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":4,"evidence":"The stale map defect is confirmed by the failing-first F1 tests and the subsequent generator output."},
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.2-sol#high","agreed":false,"score":1,"evidence":"Round 2 correctly closes F1 and F2 but carries a PASS verdict without reconciling Task 5.1 and the seven-week QR report."}
+  ]
+}

@@ -1,0 +1,38 @@
+Review A round 2: PASS
+Phase base: 2217e11ec0ace52b45103df6ed5319b493fae783
+Role base: ef2fdb3ccdcd67928d46f939786910247ce757dc
+Audited head: a89588d838f95f38415a432c3c46f9097deeb974
+
+F1 withdrawn: F1-1 compares the tracked map to generator output byte for byte. F1-2 checks 63 rows, seven D4·D5 entries and page 5. Both pass at HEAD.
+The Red capture reports 2 failures and 10 passes. Both failures report 70 rows against 63. The old map at ef2fdb3c has 70 rows and the recorded old hash.
+A missing unit 2 map cannot pass F1-1 or F1-2: tracked() returns a non-JSON marker that JSON.parse rejects. The unit 1 and icon guards compare literal text.
+F2 withdrawn: F2-1 through F2-7 exercise missing replacement, invalid hash, valid hash, source hash and name mismatch, missing cut, and unlisted row control. All pass.
+Unit 1 map SHA-256 remains 99b60de6f9e2f361d2f03876e121d8b3468be57da5ca783a7b490e2ba8aaf9d2. All seven icons match their generator.
+Unit 2 map SHA-256 is 0bf719f4b53a6cf0f022f827b6d33376f252c78939753ecb49a3fedcd46c4b12. It matches the 10131-byte final print-set map.
+The final hand-off manifest SHA-256 is af00ad1c0637130800772ec0306f74cc69a9cf40172c4942071ded0c3ce20bb7. All 25 entries match, including all 22 PDFs.
+The old proof v4 retains its historical map. The current print set and the Drive link record identify the corrected map. Drive upload bytes were not independently downloaded.
+Tasks 5.5j and 5.5k match the Red and Green captures: Red fails twice, the positive control passes 12, and Green passes 12. The four step-map files pass 86 tests.
+The post-commit Green capture confirms 86 passes. check-weeks reports 16 packages, zero failed checks and 12 warnings. The lint and TypeScript captures are empty. The changed-only command found no tests, as the plan states.
+The remediation diff has no maker, week, PDF, registry, or orchestration script changes. It contains only the map, one test file, and five evidence or plan files.
+No exported symbol changed during remediation. The round 1 caller review remains applicable. The track has no test-strategy.md.
+The full suite belongs to the phase acceptance gate. This round reran only the four focused files.
+Round 1 carried forward: The exact phase diff includes work from other tracks and Phase 6. This review covers the named Phase 5 tasks and their callers.
+Round 1 carried forward: The targeted run reports 5 passing files and 48 passing tests. It is not a full suite run.
+Round 1 carried forward: The keep-with-next fix predates the phase base. The final teacher book has no non-title page with fewer than nine nonempty lines.
+Round 1 carried forward: The unit 1 card and crop guards and the unit 2 letter scale tests pass. student-book.ts:287 calls the crop only for practice-picture. The reader resolver stays unchanged.
+Round 1 carried forward: The numeral tests check the swap set, exact resolved files and unit 1 guard. The card tests check all 15 replacements, elbow v3 and the compiled sheet paths.
+Round 1 carried forward: t57-project-tests.txt ends with 87 passing files and 2122 passing tests. t57-project-tests-f9.txt ends with 3 passing files and 63 passing tests. t57-project-checks.txt reports 16 packages and zero failed checks. t57-print-gate.txt records eight passing PDF/X checks. t57-qr-report.txt confirms 28 decoded codes and zero failures.
+Round 1 carried forward: All eight approval.print records at the audited head match the b869652e records. That commit changes no other parsed week field.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (2026-12-01 to 2026-12-08)
+commits: none
+tests_run: Four focused step-map files via heavy-run; 86 pass, exit 0. Final manifest: 25 OK; map cmp exit 0.
+files_changed: review-a-p5-r2-a89588d8.json and .log only
+plan_updates: none
+known_failures: none
+handoff: PASS at a89588d8. F1 and F2 closed. Round 1 checks carry forward; phase acceptance remains next.
+END_MEASURE_AGENT_RESULT

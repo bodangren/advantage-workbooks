@@ -1,0 +1,62 @@
+Final verdict: FAIL; all live automated gates pass, but the printed QR coverage criterion does not match the delivered book.
+Phase base: 2217e11ec0ace52b45103df6ed5319b493fae783.
+Role base and audited HEAD: a89588d838f95f38415a432c3c46f9097deeb974.
+Thai counts: plan 0, spec 0, diff-stat 0, full scoped diff 0.
+The first attempted filter used unavailable python. The first successful command used python3 and perl. No week file was opened.
+
+Checks performed:
+- PROJECT_CHECKS: 16 packages, zero failed checks, 12 warnings. TypeScript exit 0.
+- PROJECT_LINT: exit 0; no diagnostics.
+- Separate TypeScript: exit 0; no diagnostics.
+- PROJECT_TESTS: TMPDIR=/tmp, exact plan command; exit 0, 88 of 88 files, 2134 of 2134 tests. The F9 rerun is unnecessary.
+- The two quest-cover tests named in the week-count repair are outside PROJECT_TESTS. The separate run exits 0, 205 of 205 tests.
+- Live PRINT_GATE on the final student book, teacher book, and A6 kit exits 0 for all three. The page counts are 136, 233, and 47.
+- All four commands use one heavy-run each. The tool outputs pass through the Thai filter.
+- All 22 final PDF sizes and SHA-256 values match print-files.md. The three requested spot checks also match.
+- Final print-set MANIFEST.txt: 25 of 25 entries match. SHA-256 af00ad1c0637130800772ec0306f74cc69a9cf40172c4942071ded0c3ce20bb7.
+- The unit 2 tracked and delivered step maps have identical SHA-256, 0bf719f4b53a6cf0f022f827b6d33376f252c78939753ecb49a3fedcd46c4b12. The unit 1 map retains its pinned SHA-256.
+- The final card match report has 99 rows and zero none rows.
+- All 53 parsed commit references exist and are ancestors of the audited HEAD. All 23 completed tasks cite a commit or an existing audit result.
+
+Phase evidence:
+- Tasks 5.0 and 5.1: the keep-with-next fix precedes the phase base. The proof folders contain 53 and 61 contact sheets. The final teacher book text gate has zero differences for all eight weeks.
+- Task 5.2: 99 card matches, zero none. The final report and all three kit PDF hashes match the print set.
+- Tasks 5.3 and 5.4: the plan records the PM cover go and commit 2d614b5e. The cover word extraction retains hyphens. The final cover files match their pins.
+- Tasks 5.5 to 5.5i: the independent audit chain closes M-5 and n-7. The production calls select the numeral picture, card replacements, and thumbnail crops. The v6 page compare reports only pages 7 and 9 changed.
+- Tasks 5.5j and 5.5k: Review A round 2 confirms both round 1 findings closed. F1-1/F1-2 compare the actual tracked map and the live generator. F2-1 through F2-7 exercise the card and crop error paths. The delivered map matches the tracked map.
+- Task 5.6: Review A verified the eight approval records. The PM audit decision is recorded and the live package check passes.
+- Task 5.7: the final PDF/X gate capture has eight exits 0, with no unembedded or Type 3 fonts. The 14 office A3 files are sRGB, as the independent audit permits. The final set matches its proof comparison except the explained back-cover word order.
+- Tasks 5.9 and 5.10: the production book maker calls letterPrintData with the week unit. The 600 dpi margin record shows a minimum inner-edge clearance of 2.12 mm. The shared D4/D5 code is used in the student book and map.
+- The week-count repair changes the two readers of unit 1 weeks, not their assertions. The original Red record reports 205 passes after the repair.
+- Task 5.8: the external PM print audit supplies the applicable manual verification. The checkpoint can close this task only after acceptance.
+
+Review scope:
+- Review A round 1 FAIL at ef2fdb3c, round 2 PASS at the audited HEAD. F1 and F2 are closed.
+- Review B and C, a separate adversarial role, and browser UX are not required for the local print scope under the Phase 4 precedent. The independent print audit and prior mutation tests challenge the outputs. UX_REQUIRED=never in the plan.
+- No test strategy file exists for this track. The plan provides the gate commands and the failing-first evidence.
+- The base-to-head diff contains work of other tracks and Phase 6. The Phase 5 production changes and the registry marker are scoped to the named tasks. No Measure contract or filter surface changes for Phase 5. A3, A4, A7 do not apply. The track registry marker changes, but makes no resolved-finding claim for A6.
+- A5: the current package, TypeScript and full test gates agree with the plan. Earlier red and partial gate results are distinguished from passing reruns. The earlier 2122 passes increased to 2134 after the 12 new F1/F2 tests.
+
+External audit:
+- Proof v4 report: PASS WITH FIXES, zero blockers, one major M-5.
+- Proof v5 kit report: FAIL, zero blockers, one major n-7. The PM accepted the minor n-9 decision.
+- PM v6 re-check of pages 7 and 9, 2026-11-29 11:35: PASS, zero blockers and zero majors. The v6 manifest SHA-256 equals e79ed114d3cfb1dda84125848c76785f95534aa76a9e9e249cadac88327b312c, nine of nine entries match.
+
+Finding PA-P5-1 (blocker, plan/acceptance mismatch):
+Task 5.1 requires eight printed week addresses (9 to 16). Its proof record and t57-qr-report.txt show 28 successful decodes across seven weeks (9 to 15). There is no printed review-week QR code: student-book.ts:857-867 bypasses homePages for the review week. FR-8.8 and Task 6.5 also require eight printed addresses. The user-facing print design has passed the external audit. Correct the acceptance text to match the audited print design, with the week 16 live address verified separately. If week 16 must have a printed code, add it and audit the new proof.
+
+Final verification: git rev-parse HEAD returns a89588d838f95f38415a432c3c46f9097deeb974. No tracked dashboard or Level 2 product file is dirty. No commit was made by this role.
+Do not close Task 5.8 until the corrected criterion passes phase acceptance.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (2026-12-01 to 2026-12-08)
+commits: none
+tests_run: PROJECT_CHECKS PASS 16 packages 0 failed 12 warnings; PROJECT_LINT PASS; TSC PASS; PROJECT_TESTS PASS 88 files 2134 tests; quest week-count PASS 205 tests; PRINT_GATE spot PASS 3 files; hashes PASS 22 PDFs 25 manifest entries; QR coverage FAIL 7 of 8 required weeks
+files_changed: measure/runs/storytime_l2_unit2_20261106/phase-acceptance-p5-a89588d8.json; measure/runs/storytime_l2_unit2_20261106/phase-acceptance-p5-a89588d8.log
+plan_updates: none
+known_failures: PA-P5-1 Task 5.1 requires eight printed week addresses but the final report verifies seven; FR-8.8 and Task 6.5 repeat the mismatch.
+handoff: Route PA-P5-1 to the plan owner. Align the QR criterion with the audited book design and verify week 16's live address separately. If eight printed addresses are required, add a review-week code and re-audit. Rerun acceptance at the new HEAD. Task 5.8 can close with the passing checkpoint.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "storytime_l2_unit2_20261106",
+  "phase": "Phase 5: Print build (2026-12-01 to 2026-12-08)",
+  "phase_base_sha": "2217e11ec0ace52b45103df6ed5319b493fae783",
+  "role_base_sha": "a89588d838f95f38415a432c3c46f9097deeb974",
+  "baseline_sha": "a89588d838f95f38415a432c3c46f9097deeb974",
+  "audited_head_sha": "bcd5382cf0b83d8a9fc9ab8f1b1a5871274e4cab",
+  "status": "pass",
+  "verdict": "PASS",
+  "summary": "The QR amendments match the maker and the 28 decoded codes. Both copied audits match their sources. Round 2 PASS remains valid.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "findings": [],
+  "commands": [
+    "git rev-parse HEAD (start and end: bcd5382cf0b83d8a9fc9ab8f1b1a5871274e4cab)",
+    "git diff 2217e11e..HEAD and git diff a89588d8..HEAD (Thai-filtered copies; exact phase and round 3 diffs)",
+    "git diff --name-status and --numstat a89588d8..HEAD; git diff --exit-code a89588d8..HEAD -- dashboard content video (exit 0)",
+    "git merge-base --is-ancestor 2217e11e a89588d8; git merge-base --is-ancestor a89588d8 HEAD (both exit 0)",
+    "Python CSV and URL parsing of t57-qr-report.txt: 28 exact matches, four codes per teaching week, labeled summary matches",
+    "Python SequenceMatcher and Thai character comparison of old and new plan/spec: three inserted lines only; all original lines and Thai characters preserved",
+    "cmp of both copied print audits against original hand-off files (both exit 0); sha256sum of both copies",
+    "git diff --exit-code HEAD -- dashboard/lib/storytime/print/student-book.ts measure/tracks/storytime_l2_unit2_20261106/plan.md measure/tracks/storytime_l2_unit2_20261106/spec.md measure/runs/storytime_l2_unit2_20261106/t57-qr-report.txt (exit 0)",
+    "No test suite ran in round 3. Round 2 commands and results remain recorded in review-a-p5-r2-a89588d8.json."
+  ],
+  "evidence": [
+    "The exact phase diff contains the reviewed round 2 changes plus five changed record files. The round 3 diff changes no production, test, content, registry, orchestration, or print file.",
+    "student-book.ts:857-865 calls reviewPages and continues; lines 868-874 call homePages and readerPages only on the teaching path. Lines 732-749 build review and benchmark pages, not home pages.",
+    "t57-qr-report.txt:2-29 gives 28 exact address matches. Each of weeks 9 to 15 has one song code, two book codes and one decodable code. Line 30 confirms 28 found, 28 expected, 28 pass and 0 fail.",
+    "The amendments at plan.md:319,466 and spec.md:203 match the maker and report. The original requirements remain. Task 6.5 retains live-host checks for all eight weeks, with a browser check for week 16.",
+    "print-audit-proof-v4.md:102 confirms 28 of 28 decoded student codes. Both copied audits match their hand-off sources byte for byte.",
+    "The v4 audit SHA-256 is 227633db23cb6f618025e0168761eafeed978f671797c7d38714f8d20ebd36ba. The kit v5 audit SHA-256 is f3b32dd2cd971231e746d3cad6b298266cd3855b1f95e5e7b83cfba3480797e3.",
+    "The historical v5 kit FAIL remains intact. The plan records the later v6 PASS at Task 5.5e. These copies do not claim a new print check.",
+    "The prior caller review remains applicable because no exported symbol changed. No track or project test-strategy.md exists.",
+    "No new test exit claim appears in the amendments. No test suite ran in this round. The round 2 test and manifest evidence remains valid at this unchanged code and print baseline.",
+    "Round 2 carried forward: F1 withdrawn: F1-1 compares the tracked map to generator output byte for byte. F1-2 checks 63 rows, seven D4·D5 entries and page 5. Both pass.",
+    "Round 2 carried forward: F2 withdrawn: F2-1 through F2-7 exercise missing replacement, invalid hash, valid hash, source hash and name mismatch, missing cut, and unlisted row control. All pass.",
+    "Round 2 carried forward: Four focused files pass 86 tests. All 25 final manifest entries match, including all 22 PDFs. The final map matches the tracked map.",
+    "Round 2 carried forward: All other evidence and commands in review-a-p5-r2-a89588d8.json remain applicable. The Drive upload bytes were not independently downloaded."
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "thai_filter": "The first command filtered the round 3 diff, plan and spec into the requested cache. Each file had zero Thai characters. The exact phase diff and student-book.ts filtered copies also had zero Thai characters. No week JSON file was opened.",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "student-book.ts:857-874 and t57-qr-report.txt:2-30 confirm the teaching-only QR design and all 28 address matches."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "Round 2 F1-1 and F1-2 fail on the old map and pass on the current map; round 3 changes no tests or code."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --numstat a89588d8..HEAD shows five record files with additions only."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The QR report parses to 28 exact matches and both audit copies pass cmp; the prior Drive record was not independently downloaded."
+    }
+  ]
+}

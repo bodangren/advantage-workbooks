@@ -1,0 +1,32 @@
+Phase 5 acceptance round 2. Verdict: FAIL (prerequisite HEAD only).
+Phase base: 2217e11ec0ace52b45103df6ed5319b493fae783.
+Role base and audited HEAD: bcd5382cf0b83d8a9fc9ab8f1b1a5871274e4cab at start and end.
+Route: openai/gpt-6.2-sol#high.
+Thai filter: first command failed before source read (python unavailable). Python3 removed U+0E00 to U+0E7F from the four copies. Each output count was 0. Run files read passed a Thai count of 0. Gate output passed through the Perl filter.
+
+Scope and gate results:
+- 7dcb7565 changes spec.md, plan.md and a run log. bcd5382c changes run files only. The intervening diff has five paths and no maker, test, data or print file changes. Product gates from round 1 at a89588d8 remain valid for this diff.
+- PROJECT_CHECKS rerun once through heavy-run (HEAVY_MIN_AVAIL_MB=1500, HEAVY_PREFLIGHT_WAIT_S=5400), with pipefail and Thai filter. The command is cd dashboard && npx tsx scripts/storytime/check-weeks.ts --level 2 && npx tsc --noEmit. Exit 0. Summary: 16 packages, 0 failed checks, 12 warnings. No TypeScript errors.
+- Carried forward from phase-acceptance-p5-a89588d8.json and .log: PROJECT_LINT exit 0; TSC exit 0; PROJECT_TESTS exit 0 (88 files, 2134 tests); quest week-count exit 0 (205 tests); PDF/X spot gate exit 0 (3 PDFs); all 22 final PDF hashes and sizes, 25 manifest entries and 53 phase commit references match. No full suite rerun.
+- The previous acceptance checked Tasks 5.0 through 5.10, including the audit remediation and step-map repair. No implementation or test changed since that check. No test-strategy.md exists for the track. A5 remains satisfied: the new project check matches the previous result, and amendments add no test claim beyond the verified QR count. No Phase 5 framework contract or filter changes; no registry resolved claim. A3, A4, A6 and A7 do not apply.
+- The QR report contains 28 rows. Each address equals its expected address and each status is PASS. There are 4 codes per teaching week, weeks 9 to 15 inclusive, and none for 16. The maker review branch at student-book.ts:857-867 continues before homePages at line 872. The printed code gate passes under the amended criterion. Task 6.5 separately requires opening the week 16 address on the live host; this remains a later phase check, not a live pass claim.
+- F1 withdrawn: PA-P5-1 is resolved. The amendments under spec item 8, Task 5.1 and Task 6.5 match the maker, QR report, independent audit item I1 and the recorded unit 1 precedent.
+- Both audit copies match the hand-off sources byte for byte (cmp exit 0 both). v4 SHA-256 227633db23cb6f618025e0168761eafeed978f671797c7d38714f8d20ebd36ba; v5 SHA-256 f3b32dd2cd971231e746d3cad6b298266cd3855b1f95e5e7b83cfba3480797e3. v4 I1 confirms 28 of 28 independent decodes. The v6 PM re-check closes the v5 major under the recorded decision.
+- Task markers: 23 complete; Task 5.8 is the sole open task. Tasks 1.14, 3.4 and 4.4 establish the checkpoint precedent. Task 5.8 stays open pending acceptance.
+
+Blocking gate PA-P5-HEAD:
+Review A round 2 passes at a89588d8. It does not target bcd5382c. The explicit prerequisite exception permits only test-file and measure/runs changes. bcd5382c is run-only, but 7dcb7565 also changes spec.md and plan.md. The correction is valid and does not invalidate the product test results. It does invalidate the exact-HEAD prerequisite. Run Review A again against bcd5382c and rerun acceptance. No further product remediation is indicated. Other review roles were not required under the documented local print scope and prior phase precedent.
+Final git rev-parse HEAD confirms bcd5382cf0b83d8a9fc9ab8f1b1a5871274e4cab. No tracked dashboard, Level 2 content or current track plan changes are present. No commit made.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: storytime_l2_unit2_20261106
+phase: Phase 5: Print build (2026-12-01 to 2026-12-08)
+commits: none
+tests_run: PROJECT_CHECKS PASS (rerun: 16 packages, 0 failed, 12 warnings); prior product gates valid (2134 tests, 205 quest tests, 22 PDFs, 25 manifest entries); QR PASS 28 of 28; audit copies PASS 2 of 2; prerequisite HEAD FAIL
+files_changed: measure/runs/storytime_l2_unit2_20261106/phase-acceptance-p5-r2-bcd5382c.json; measure/runs/storytime_l2_unit2_20261106/phase-acceptance-p5-r2-bcd5382c.log
+plan_updates: none
+known_failures: PA-P5-HEAD: required Review A targets a89588d8, not bcd5382c; 7dcb7565 changes spec and plan outside the test-only exception. PA-P5-1 is resolved.
+handoff: Run Review A at bcd5382c to verify the corrected criterion. Rerun acceptance. Close Task 5.8 with the passing checkpoint. No product change is required.
+END_MEASURE_AGENT_RESULT

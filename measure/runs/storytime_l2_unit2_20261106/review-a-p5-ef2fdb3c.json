@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "storytime_l2_unit2_20261106",
+  "phase": "Phase 5: Print build (2026-12-01 to 2026-12-08)",
+  "phase_base_sha": "2217e11ec0ace52b45103df6ed5319b493fae783",
+  "role_base_sha": "ef2fdb3ccdcd67928d46f939786910247ce757dc",
+  "baseline_sha": "ef2fdb3ccdcd67928d46f939786910247ce757dc",
+  "audited_head_sha": "ef2fdb3ccdcd67928d46f939786910247ce757dc",
+  "status": "fail",
+  "verdict": "FAIL",
+  "summary": "The focused tests pass and all 22 final PDFs match their pins. The delivered unit 2 step map does not match the book badge.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: The delivered unit 2 step map is stale. The tracked file and proof v4 hand-off have 70 rows. The generator makes 63 rows, including seven D4·D5 entries. The delivered map names D4 and D5 separately, unlike the printed badge. Regenerate the unit 2 map, update the hand-off, and test the delivered map against the generator."
+  ],
+  "nonblocking_findings": [
+    "F2 [Nit] review-a: The crop and card tests omit the missing-file and invalid-hash error paths. Four independent probes confirm that the current functions throw. Add permanent negative tests in a later test task."
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "file": "content/storytime/l2/step-map-u2.json:1",
+      "evidence": "FR-7.1 and Task 5.5 list the step map. step-pages.ts:113-127 merges D4 and D5 for unit 2. A read-only call to storytimeStepMapFiles(readUnitWeeks(STORYTIME_ROOT,2,2)) returns 63 rows. The tracked map and proof v4 map each have 70 rows. For weeks 9–15, the delivered map has separate D4 and D5 rows instead of the shared code. Week 9 has two rows at page 5. The generator returns [9,D4·D5,[D4,D5],5]. The map did not change in the phase diff.",
+      "fix": "Run the unit 2 step map maker. Commit the generated map and update the internal hand-off. Add a file-to-generator equality test that fails on the old or missing map. Keep the unit 1 map unchanged."
+    },
+    {
+      "id": "F2",
+      "severity": "nit",
+      "file": "dashboard/__tests__/storytime-unit2-ten-card.test.ts:148",
+      "evidence": "The card and crop suites pin paths, hashes, pixel properties and unit scope, but omit missing-file and SHA-256 error cases. Independent in-memory probes gave the expected errors in card-kit.ts:572-578 and picture-crop.ts:63-67.",
+      "fix": "Add negative tests with temporary or in-memory fixtures. No print rebuild is necessary for this test gap."
+    }
+  ],
+  "commands": [
+    "git rev-parse HEAD (start and end: ef2fdb3ccdcd67928d46f939786910247ce757dc)",
+    "git diff 2217e11..ef2fdb3c (whole repository; filtered before review)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && TMPDIR=/home/daniebo/.cache/tmp CI=true npx vitest run __tests__/storytime-unit2-audit-fixes.test.ts __tests__/storytime-unit2-letter-scale.test.ts __tests__/storytime-unit2-ten-numeral.test.ts __tests__/storytime-unit2-readit-thumb-crop.test.ts __tests__/storytime-unit2-ten-card.test.ts --maxWorkers=1' | perl Thai filter; wrapper exit 0",
+    "Python: git cat-file -e <sha>^{commit} for 26 phase commit references; all exist",
+    "Python: SHA-256 and size checks for every PDF in print-files.md; 22 of 22 match",
+    "Python: SHA-256 and file checks for final hand-off MANIFEST.txt; 24 of 24 match",
+    "Read-only tsx call to storytimeStepMapFiles(readUnitWeeks(STORYTIME_ROOT,2,2)); 63 generated vs 70 tracked rows",
+    "Read-only tsx probes for missing card replacement, changed replacement, missing crop and changed crop source; all throw",
+    "repo-graph callers for storytimeCardPictureFile, storytimePictureCropFile, letterPrintData, storytimeStepEntry, storytimeStepMapRows, storytimeStepPage; no results or ambiguous names; verified callers with rg",
+    "Python: parsed JSON comparison of b869652e^ and b869652e excluding approval.print, and approval.print at audited HEAD; 8 of 8 match",
+    "pdftotext -layout final teacher book, counts only; 233 pages, no non-title page under nine nonempty lines",
+    "git merge-base --is-ancestor bd4c687a 2217e11e; exit 0"
+  ],
+  "evidence": [
+    "The role base is the observed start HEAD. The brief names the phase base and the audit head, but has no separate role base field.",
+    "The exact phase diff includes work from other tracks and Phase 6. This review covers the named Phase 5 tasks and their callers.",
+    "The targeted run reports 5 passing files and 48 passing tests. It is not a full suite run.",
+    "The keep-with-next fix predates the phase base. The final teacher book has no non-title page with fewer than nine nonempty lines.",
+    "The unit 1 card and crop guards and the unit 2 letter scale tests pass. student-book.ts:287 calls the crop only for practice-picture. The reader resolver stays unchanged.",
+    "The numeral tests check the swap set, exact resolved files and unit 1 guard. The card tests check all 15 replacements, elbow v3 and the compiled sheet paths.",
+    "The final PDF list has 22 matching file sizes and hashes. The hand-off manifest hash is fa397fc05d44d21c2533fe8c201a263ab321b6a6097b5b49c07901eecb837bcd. All 24 entries match.",
+    "t57-project-tests.txt ends with 87 passing files and 2122 passing tests. t57-project-tests-f9.txt ends with 3 passing files and 63 passing tests. t57-project-checks.txt reports 16 packages and zero failed checks. t57-print-gate.txt records eight passing PDF/X checks. t57-qr-report.txt confirms 28 decoded codes and zero failures.",
+    "All eight approval.print records at the audited head match the b869652e records. That commit changes no other parsed week field.",
+    "The track has no test-strategy.md. The plan records the relevant gates and Red evidence.",
+    "F1 meets the late-finding wrong-result exception: the phase delivers the step map and its badge differs from the printed page. One fix round is appropriate, subject to the track round limit. F2 belongs in tech debt if the late-finding rule applies."
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "thai_filter": "First command: Python copied plan.md, spec.md and git diff 2217e11..ef2fdb3c into /home/daniebo/.cache/u2-p5-review-a, dropped single-line th JSON keys and removed U+0E00–U+0E7F. Printed Thai count 0 for each of the three files. Other Measure files and relevant output were filtered. Week comparisons emitted only metadata and booleans.",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The generator gives 63 rows but content/storytime/l2/step-map-u2.json has 70."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 48 passing focused tests pin paths, image bytes, geometry and unit scope, but miss the stale generated file and negative paths."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "student-book.ts:287 confines the crop to practice-picture and card-kit.ts:568 confines overrides to the selected unit."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The 22 final PDF hashes and 24 hand-off manifest entries match, but the delivered step map is stale."}
+  ]
+}
