@@ -1,0 +1,32 @@
+Jr Green, Task 5.5k (Phase 5: Print build), track storytime_l2_unit2_20261106
+Route: claude-agent/haiku. Deviation: the week files and the plan hold Thai, so the PM Thai rule precedes the ra-quota route trial. Red of this fix: claude-agent/sonnet#high (Task 5.5j, commits 3557b5ce tests and 13d67cdb plan + log). Coder: none.
+role_base_sha: 13d67cdb36819dc6eca1a09d049fe0823ab3c595 (HEAD at start)
+Implementation commit: 330544ec (content/storytime/l2/step-map-u2.json only)
+Input: Red log measure/runs/storytime_l2_unit2_20261106/mid-red-p5f1-3557b5ce.log
+
+Step 1: regenerate the map. `npx tsx scripts/storytime/make-step-map.ts --level 2` in dashboard/ (heavy-run, exit 0). Only step-map-u2.json changed (14 insertions, 98 deletions). It holds 63 rows.
+  step-map-u2.json sha256 old 3d69242b2e1645b292cfb490b43cbc5dd694b140912b33e4836e1fcf28492920 -> new 0bf719f4b53a6cf0f022f827b6d33376f252c78939753ecb49a3fedcd46c4b12
+  step-map-u1.json sha256 99b60de6f9e2f361d2f03876e121d8b3468be57da5ca783a7b490e2ba8aaf9d2 (unchanged)
+  7 step icon files: unchanged (git status shows the map only; sha256 check before and after).
+  Captures: /home/daniebo/.cache/u2-t55k-green/sha-before.txt
+
+GREEN_TEST_COMMAND (the Red file, one heavy-run, --maxWorkers=1, Thai-filtered capture): 12 of 12 pass, exit 0 (/home/daniebo/.cache/u2-t55k-green/green-red-file.txt).
+
+Gates (heavy-run, cache temp folder):
+  PROJECT_CHECKS: `check-weeks.ts --level 2` exit 0, 16 packages, 0 failed checks, 12 warnings (check-weeks.txt); `npx tsc --noEmit` exit 0 (tsc.txt, 0 bytes). Full text: project-checks.txt.
+  PROJECT_LINT: eslint on lib/storytime, scripts/storytime, __tests__/storytime-unit2-*.test.ts exit 0 (lint.txt, 0 lines).
+  Vitest --changed 13d67cdb: exit 0, "No affected test files found" (vitest-changed.txt). The map is read with fs, so --changed does not track it.
+  Step-map test files, named explicitly (the four files that read step-map-u2.json): before the commit, scope test 1 of 86 failed ("the repository content folder is unchanged", dirty content folder); after the commit 86 of 86 pass (vitest-step-map-files-postcommit.txt).
+
+Commit 330544ec: `fix(storytime): unit 2 step map from the generator, D4·D5 rows (Task 5.5k, storytime_l2_unit2)`. Pushed: no.
+
+Step 3: print set. Folder ~/Desktop/handoff/storytime-l2u2-print-set-2026-11-29/ held no step map. Added `step-map-u2.json` (10131 bytes, 63 rows, sha256 0bf719f4...). README line added: "2026-11-29: step map regenerated (D4 and D5 share one row per week, 63 rows; Review A F1)." MANIFEST.txt regenerated: 25 entries; `sha256sum -c` 25 of 25 OK. MANIFEST.txt sha256 af00ad1c0637130800772ec0306f74cc69a9cf40172c4942071ded0c3ce20bb7.
+  Proof v4 folder (~/Desktop/handoff/storytime-l2u2-proof-v4-2026-11-28/): unchanged. Its README copies the old step map from proof v3 but does not claim the map is current. It still holds the old 70-row map. This is a known difference; the proof is a past record.
+
+Step 4: Drive (folder 1_pyBtl_ZNJSDSPOo4G4TEJvXFv7FGMZl; the folder held no step map):
+  step-map-u2.json uploaded, id 1cmdbVAv4dCVv281TBkMxFqYcd48cNHev, 10131 bytes.
+  Old MANIFEST.txt renamed to MANIFEST.txt-superseded-2026-11-29 (id 1TryRuyo27picHpVxzZGwQi3Wn2s1oGDG). New MANIFEST.txt uploaded, id 1l5OjObuY6_uE0tnD-ljJAH3xYPLeIqSj, 3144 bytes.
+  Old README (Google Doc) renamed to README-superseded-2026-11-29 (id 1b4x3nVUe3_C2cpey18ERkMD3AYoLijiYMdwVYDvOguk). New README uploaded as text/markdown named README, id 1I1vUqAHsvZRRGhiabIh5QFafd7h-POB4, 3123 bytes. (The old README was a Google Doc; the new file is plain markdown.)
+  Sizes in Drive equal the local file sizes.
+
+Thai: 0 Thai characters in the map, the README line, MANIFEST.txt, and the logs written here. Plan Thai count: see the plan-evidence commit.

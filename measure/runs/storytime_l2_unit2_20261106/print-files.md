@@ -46,3 +46,13 @@ All other 21 files equal their proofs on every page (pixels at any level and tex
 ```
 summary	codes found 28	codes expected 28	pass 28	fail 0
 ```
+
+## Step map (Task 5.5k, 2026-11-29)
+
+| File | Rows | Size (bytes) | SHA-256 | Source |
+|---|---|---|---|---|
+| `content/storytime/l2/step-map-u2.json` (repository, commit `330544ec`) | 63 | 10131 | `0bf719f4b53a6cf0f022f827b6d33376f252c78939753ecb49a3fedcd46c4b12` | `make-step-map.ts --level 2`; D4 and D5 share one row per week |
+| `~/Desktop/handoff/storytime-l2u2-print-set-2026-11-29/step-map-u2.json` (print set) | 63 | 10131 | `0bf719f4b53a6cf0f022f827b6d33376f252c78939753ecb49a3fedcd46c4b12` | copy of the repository file |
+
+The old map (70 rows, SHA-256 `3d69242b2e1645b292cfb490b43cbc5dd694b140912b33e4836e1fcf28492920`) is not in the print set. The proof v4 folder keeps it as a past record.
+Unit 1 map `step-map-u1.json` stays at `99b60de6f9e2f361d2f03876e121d8b3468be57da5ca783a7b490e2ba8aaf9d2`.

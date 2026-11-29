@@ -31,3 +31,15 @@ Folder (internal Drive, Asset requests, "2026-11-29 Storytime L2 unit 2 print se
 | Storytime-Advantage-L2-W15-look-a-bus-A3-v7.pdf | https://drive.google.com/file/d/1PV_BZF-wUXKZkZq6p3L6IPC7c33EQU_U/view?usp=drivesdk |
 | Storytime-Advantage-L2-W15-the-tag-A3-v7.pdf | https://drive.google.com/file/d/1vk0eA7kPS3lNzqnKtB-HbnGoUSuXKjeH/view?usp=drivesdk |
 | card-picture-match.txt | https://drive.google.com/file/d/1zCeFI1uv3EQr0caLFb-dGt5g_Onn1jC0/view?usp=drivesdk |
+
+## Update 2026-11-29 (Task 5.5k): step map, MANIFEST, README
+
+| File | Link |
+|---|---|
+| step-map-u2.json (new, 63 rows, SHA-256 `0bf719f4…`) | https://drive.google.com/file/d/1cmdbVAv4dCVv281TBkMxFqYcd48cNHev/view?usp=drivesdk |
+| MANIFEST.txt (new, 25 entries, SHA-256 `af00ad1c…`) | https://drive.google.com/file/d/1l5OjObuY6_uE0tnD-ljJAH3xYPLeIqSj/view?usp=drivesdk |
+| README (new, plain markdown) | https://drive.google.com/file/d/1I1vUqAHsvZRRGhiabIh5QFafd7h-POB4/view?usp=drivesdk |
+| MANIFEST.txt-superseded-2026-11-29 (old, kept) | https://drive.google.com/file/d/1TryRuyo27picHpVxzZGwQi3Wn2s1oGDG/view?usp=drivesdk |
+| README-superseded-2026-11-29 (old Google Doc, kept) | https://docs.google.com/document/d/1b4x3nVUe3_C2cpey18ERkMD3AYoLijiYMdwVYDvOguk/edit?usp=drivesdk |
+
+The folder held no step map before this update. The old MANIFEST and README stay in the folder under the new names.
