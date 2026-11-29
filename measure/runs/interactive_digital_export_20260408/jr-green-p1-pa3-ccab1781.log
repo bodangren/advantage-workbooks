@@ -1,0 +1,62 @@
+Measure jr-green — Phase 1 PM cap, PA3 only
+Track: interactive_digital_export_20260408
+Phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+Date: 2026-11-29
+Route: opencode-go/muse-spark-1.3-contributor#high (same Green route). Red: opencode-go/hy4-flash-free#high (commits 166ea7f2 test, 0d9344dc plan + log). Coder: none.
+phase_base_sha: a1e5f4837f0d1360c26aad946116504b77dc0255
+role_base_sha: 0d9344dcfd63a5a342f2dfe2ec95ddb8218c4388 (git rev-parse HEAD at entry)
+HEAD before commit: 0d9344dcfd63a5a342f2dfe2ec95ddb8218c4388
+Green implementation commit: ccab1781
+
+Inputs:
+- measure/runs/interactive_digital_export_20260408/mid-red-p1-pa3-166ea7f2.log (root cause: template lines ~337-338 do not filter orphan fill key numbers, unlike the match section ~205-216).
+- Committed Red change confirmed inside phase_base_sha..HEAD: `git log --oneline a1e5f483..HEAD -- dashboard/lib/exporters/__tests__/lesson-interactive-template.test.ts` lists 166ea7f2.
+- No test file was edited by this role.
+
+Working tree at entry:
+- Only tracked modification in scope: none (template untouched until this role). Unrelated tracked modifications in other tracks (review-b-s5, strategy-s5, video/storytime-song render.mjs) preserved untouched. Untracked storytime run artifacts preserved untouched.
+- dashboard/AGENTS.md and dashboard/raw.json remain uncommitted, as required.
+
+Fix (dashboard/templates/digital/lesson-interactive.html only, 14 insertions, 2 deletions):
+- The fill block now builds fillKey from rendered `.fill-input` numbers only: collect renderedFillNums from the section inputs, parse rawFillKey with parseFill, keep entries that name a rendered number; fillScored follows the filtered key. This mirrors the match section (renderedNums/rawMatchKey). An orphan fill key now counts as absent: data-has-key false, no fill score, one summary message.
+- No other change. No test file changed. No TypeScript file changed, so no build-graph update.
+
+Commands and evidence (captures under /home/daniebo/.cache/ide-p1-green5/):
+- Targeted file rerun after fix: `cd dashboard && CI=true npx vitest run lib/exporters/__tests__/lesson-interactive-template.test.ts --maxWorkers=1` — 1 file, 23 tests pass, including PA3-1. (Foregound; the Red contradiction no longer fails because the filtered key is empty.)
+- GREEN: `cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1` — 3 files, 37 tests pass, no skip.
+- PROJECT_LINT: `npx eslint lib/exporters --max-warnings 0` — exit 0 (capture lint.txt).
+- PROJECT_CHECKS through the heavy-run wrapper (measure-guard blocks bare heavy tsc) — exit 0 (capture checks.txt): tsc, archiver ZipArchive ESM smoke, template precompile and named blocks, no remote URL, no track path in lib/exporters.
+- PROJECT_BUILD through heavy-run --next-build — exit 0 (capture build.txt).
+- PROJECT_TESTS full suite in ONE run through the wrapper — 204 files, 3739 tests pass, exit 0 (capture project.txt).
+- Anti-patterns: no A5 count in plan text (counts live here), no A6 tracks.md change, no A7 filter change.
+
+Commits:
+- ccab1781 — template only.
+- Docs commit follows with explicit paths: plan.md and this log.
+
+Files changed by this role:
+- dashboard/templates/digital/lesson-interactive.html
+- measure/tracks/interactive_digital_export_20260408/plan.md
+- measure/runs/interactive_digital_export_20260408/jr-green-p1-pa3-ccab1781.log
+
+Plan updates:
+- Green (PM cap, PA3 only) task [x] with commit ccab1781 and an indented log cite.
+- Phase 1 verification task [~].
+
+Known failures:
+- None. The PA3-1 orphan case now yields exactly `No scored activities in this lesson.`; partial and full key guards still score.
+
+Handoff: Phase 1 verification (manual user verification) owns the next step under the PM cap; no round 5. Green evidence: template commit ccab1781; gates GREEN 37/37, LINT 0, CHECKS 0, BUILD 0, PROJECT_TESTS 3739/3739.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: ccab1781 (template only); docs commit with plan.md and jr-green-p1-pa3-ccab1781.log
+tests_run: GREEN lib/exporters/__tests__ exit 0, 3 files, 37 tests pass; PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; PROJECT_BUILD exit 0; PROJECT_TESTS exit 0, 204 files, 3739 tests pass
+files_changed: dashboard/templates/digital/lesson-interactive.html; measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/jr-green-p1-pa3-ccab1781.log
+plan_updates: Green (PM cap, PA3 only) task [x] with commit ccab1781 and log cite; Phase 1 verification task [~]
+known_failures: none
+handoff: Phase 1 verification (manual user verification) owns the next step under the PM cap; no round 5. Green evidence: template commit ccab1781; gates GREEN 37/37, LINT 0, CHECKS 0, BUILD 0, PROJECT_TESTS 3739/3739
+END_MEASURE_AGENT_RESULT
