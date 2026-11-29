@@ -23,6 +23,7 @@ Vitest 5.1 runs in `dashboard/`. These two lines are rules (PM order, 2026-11-29
 
 * **Inner loops:** In a Red or Green inner loop, run `npx vitest run --changed <role_base_sha>` (or `--since-last-run`) in `dashboard/`. Vitest then runs only the tests that a change can affect. A test that reads a content file with `fs` is not tracked, so name that test file in the command.
 * **Gates:** A Green gate, a phase acceptance, and `PROJECT_TESTS` keep the full suite. Do not use `--changed` or `--since-last-run` there.
+* **Temp dir:** Run the full suite in ONE run with any `TMPDIR` (`/tmp` or `~/.cache/tmp`). Do not split it. Ghostscript always runs with `TMPDIR=/tmp` (its AppArmor profile allows no other temp dir), and the F9 worktree tests use `~/.cache/workbooks-test-disk`.
 
 ## Critical Agent Knowledge
 * **Schema Truth:** `dashboard/lib/workbook-schema.ts` (Zod) is the definitive data structure.
