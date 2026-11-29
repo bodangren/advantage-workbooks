@@ -73,15 +73,23 @@ Known failures:
 
 Handoff: Green role fixes dashboard/templates/digital/lesson-interactive.html and, if needed, dashboard/lib/exporters/shared-styles.ts; keep the test file unchanged; run GREEN_TEST_COMMAND, PROJECT_LINT, PROJECT_CHECKS, PROJECT_TESTS, PROJECT_AUDIT, PROJECT_BUILD; remove F2/F25 from the track row in measure/tech-debt.md; leave escalation in metadata.json intact.
 
+Red retry 2026-11-29 (R4-2 full-key contradiction, Green log jr-green-p1-r4-e9506a2a.log):
+- Orchestrator decision: option A. Skip cases with no unkeyed word at the top of the R4-2 loop, before loadPage. Remove the now-redundant later skip. Change no other test line.
+- Cause: for the full-key case, the first loop paired word 1 with definition a after Submit. That is a keyed-correct pair and must show matched (R3-2, spec section 6), not neutral paired.
+- Test retry commit: 853b8ec (test file only, 3 insertions and 1 deletion). Green's uncommitted template fix was not staged or committed by this role.
+- Worktree proof in ONE heavy-run with the same RED_TEST_COMMAND: exit 0, 3 files, 36 tests passed. Capture: /home/daniebo/.cache/ide-p1-red4b/red.txt and /home/daniebo/.cache/ide-p1-red4b/heavy-red.txt.
+- Committed-template proof: scratch copy under /home/daniebo/.cache/ide-p1-red4b/probe/ uses the template from `git show HEAD:dashboard/templates/digital/lesson-interactive.html`. Filtered R4-2 run exits 1 with `two pairs / partial key: no stale wrong: expected true to be false` (capture /home/daniebo/.cache/ide-p1-red4b/probe-r42.txt). The full file in the scratch copy: 4 failed, 18 passed (capture /home/daniebo/.cache/ide-p1-red4b/probe-red.txt).
+- ESLint on the test file with --max-warnings 0: exit 0 (/home/daniebo/.cache/ide-p1-red4b/eslint.txt). npx tsc --noEmit: exit 0 (/home/daniebo/.cache/ide-p1-red4b/tsc.txt).
+
 MEASURE_AGENT_RESULT
 role: mid-red
 status: pass
 track: interactive_digital_export_20260408
 phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
-commits: b0bf968b (tests); docs commit with plan.md, metadata.json, this log
-tests_run: RED_TEST_COMMAND in one heavy-run, exit 1: 3 files, 36 tests, 4 failed (R4-1..R4-4), 32 passed; ESLint exit 0; tsc --noEmit exit 0
+commits: b0bf968b (first tests); 853b8ec (R4-2 retry tests); docs commit with plan.md, metadata.json, this log
+tests_run: first RED_TEST_COMMAND in one heavy-run, exit 1: 3 files, 36 tests, 4 failed (R4-1..R4-4), 32 passed; retry heavy-run against worktree, exit 0: 36 passed; committed-template scratch probe, exit 1 for R4-2; ESLint exit 0; tsc --noEmit exit 0
 files_changed: dashboard/lib/exporters/__tests__/lesson-interactive-template.test.ts; measure/tracks/interactive_digital_export_20260408/plan.md; measure/tracks/interactive_digital_export_20260408/metadata.json; measure/runs/interactive_digital_export_20260408/mid-red-p1-r4-b0bf968b.log
-plan_updates: Red task [x] b0bf968b with evidence line; Green task [~]; manual verification [ ]; Phase 2 strategy note amended
-known_failures: R4-1 wrong after Submit on keyed definition; R4-2 stale wrong on released card; R4-3 orphan-key double summary; R4-4 orphan key data-has-key true. All expected at HEAD.
-handoff: Green role fixes the partial-key feedback and removes F2/F25 from measure/tech-debt.md; test file stays unchanged.
+plan_updates: Red task [x] 853b8ec with Red evidence and Red retry sub-line; Green task [~]; manual verification [ ]; Phase 2 strategy note amended
+known_failures: at the committed template, R4-1 wrong after Submit on keyed definition; R4-2 stale wrong on released card; R4-3 orphan-key double summary; R4-4 orphan key data-has-key true. At Green's worktree fix, no failures. The uncommitted template fix stays out of this commit.
+handoff: Green role keeps the partial-key fix, runs the gates, and removes F2/F25 from measure/tech-debt.md; test file stays unchanged. The escalation entry stays in metadata.json.
 END_MEASURE_AGENT_RESULT
