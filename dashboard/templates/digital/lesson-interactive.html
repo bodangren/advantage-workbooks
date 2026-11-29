@@ -1,0 +1,271 @@
+{{! lesson-interactive.html — interactive lesson fragment for the digital export.
+  The exporter owns the document shell; this file renders one lesson section.
+  Context: { lesson, scorm, lessonIndex, totalLessons, css }.
+  Dynamic match states (selected, matched, wrong) are applied by the script below. }}
+<div class="digital-export" data-lesson-index="{{lessonIndex}}" data-total-lessons="{{totalLessons}}">
+  {{#if css}}<style>{{{css}}}</style>{{/if}}
+  <nav class="digital-sidebar" aria-label="Lesson navigation">
+    <span>Lesson {{lessonIndex}} of {{totalLessons}}</span>
+  </nav>
+  <article class="digital-lesson">
+    <h1>{{lesson.lesson_title}}</h1>
+
+    <section class="activity-card" aria-label="Article">
+      {{#each lesson.article_paragraphs}}
+      <p class="article-text">{{text}}</p>
+      {{/each}}
+    </section>
+
+    <section class="activity-card" aria-label="Vocabulary">
+      <h2>Vocabulary</h2>
+      <ul class="vocab-list">
+        {{#each lesson.vocabulary}}
+        <li><strong>{{word}}</strong> — {{definition}}</li>
+        {{/each}}
+      </ul>
+    </section>
+
+    {{#if lesson.comprehension_questions}}
+    <section class="activity-card" aria-label="Comprehension questions" data-mc-section data-has-key="{{#if lesson.mc_answers}}true{{else}}false{{/if}}" data-mc-key="{{#each lesson.mc_answers}}{{number}}:{{letter}};{{/each}}">
+      <h2>Comprehension</h2>
+      {{#each lesson.comprehension_questions}}
+      <fieldset class="mc-question" data-number="{{number}}">
+        <legend>{{number}}. {{question}}</legend>
+        {{#each options}}
+        <label class="mc-option"><input type="radio" name="mc-{{@root.lessonIndex}}-{{../number}}" value="{{@index}}">{{this}}</label>
+        {{/each}}
+        <p class="mc-result" hidden></p>
+      </fieldset>
+      {{/each}}
+    </section>
+    {{/if}}
+
+    {{#if lesson.vocab_match}}
+    <section class="activity-card" aria-label="Vocabulary match" data-match-section data-has-key="{{#if lesson.vocab_match_answer_string}}true{{else}}false{{/if}}" data-match-key="{{lesson.vocab_match_answer_string}}">
+      <h2>Match the Words</h2>
+      <div data-words>
+        {{#each lesson.vocab_match}}
+        <button type="button" class="match-word" draggable="true" data-number="{{number}}">{{word}}</button>
+        {{/each}}
+      </div>
+      <div data-definitions>
+        {{#each lesson.vocab_match}}
+        <button type="button" class="match-definition" draggable="true" data-letter="{{letter}}">{{definition}}</button>
+        {{/each}}
+      </div>
+      <p class="mc-result" hidden></p>
+    </section>
+    {{/if}}
+
+    {{#if lesson.vocab_fill}}
+    <section class="activity-card" aria-label="Fill in the blanks" data-fill-section data-has-key="{{#if lesson.vocab_fill_answer_string}}true{{else}}false{{/if}}" data-fill-key="{{lesson.vocab_fill_answer_string}}">
+      <h2>Fill in the Blanks</h2>
+      {{#each lesson.vocab_fill}}
+      <p>{{number}}. {{{sentence}}} <input type="text" class="fill-input" data-number="{{number}}" aria-label="Blank {{number}}"></p>
+      {{/each}}
+      {{#if lesson.vocab_word_bank}}
+      <p>Word bank:
+        {{#each lesson.vocab_word_bank}}
+        <span>{{this}}</span>
+        {{/each}}
+      </p>
+      {{/if}}
+      <p class="mc-result" hidden></p>
+    </section>
+    {{/if}}
+
+    <section class="activity-card" aria-label="Writing">
+      <h2>Writing</h2>
+      <p class="writing-prompt">{{lesson.writing_prompt}}</p>
+    </section>
+
+    <button type="button" class="submit-button">Submit and Check</button>
+    <div class="score-box" role="status" hidden></div>
+  </article>
+  <script>
+  (function () {
+    var root = document.currentScript ? document.currentScript.closest('.digital-export') : document;
+    if (!root) { return; }
+
+    function parsePairs(text) {
+      var out = {};
+      if (!text) { return out; }
+      var re = /(\d+)\s*\.\s*([a-zA-Z])/g;
+      var m;
+      while ((m = re.exec(text)) !== null) { out[m[1]] = m[2].toLowerCase(); }
+      return out;
+    }
+
+    function parseFill(text) {
+      var out = {};
+      if (!text) { return out; }
+      var parts = text.split(',');
+      for (var i = 0; i < parts.length; i++) {
+        var m = /(\d+)\s*\.\s*(.+)/.exec(parts[i]);
+        if (m) { out[m[1]] = m[2].trim().toLowerCase(); }
+      }
+      return out;
+    }
+
+    function markResult(el, ok, correctText) {
+      el.hidden = false;
+      el.textContent = correctText;
+      el.classList.remove('feedback-correct', 'feedback-incorrect');
+      el.classList.add(ok ? 'feedback-correct' : 'feedback-incorrect');
+    }
+
+    // Vocab match: shuffle the definitions on load, then pair by tap or drag.
+    var matchSection = root.querySelector('[data-match-section]');
+    var matchKey = matchSection ? parsePairs(matchSection.getAttribute('data-match-key')) : {};
+    var matchScored = false;
+    if (matchSection && matchSection.getAttribute('data-has-key') === 'true') {
+      var defBox = matchSection.querySelector('[data-definitions]');
+      var defs = Array.prototype.slice.call(defBox.children);
+      for (var s = defs.length - 1; s > 0; s--) {
+        var j = Math.floor(Math.random() * (s + 1));
+        defBox.appendChild(defs[s]);
+        defBox.insertBefore(defs[j], defs[s]);
+        var tmp = defs[s]; defs[s] = defs[j]; defs[j] = tmp;
+      }
+      var pickedWord = null;
+      var pickedDef = null;
+      function clearPicked() {
+        if (pickedWord) { pickedWord.classList.remove('selected'); pickedWord = null; }
+        if (pickedDef) { pickedDef.classList.remove('selected'); pickedDef = null; }
+      }
+      function tryPair(word, def) {
+        if (!word || !def || word.classList.contains('matched')) { return; }
+        if (matchKey[word.getAttribute('data-number')] === def.getAttribute('data-letter').toLowerCase()) {
+          word.classList.remove('selected'); def.classList.remove('selected');
+          word.classList.add('matched'); def.classList.add('matched');
+        } else {
+          word.classList.add('wrong'); def.classList.add('wrong');
+          window.setTimeout(function () {
+            word.classList.remove('wrong', 'selected');
+            def.classList.remove('wrong', 'selected');
+          }, 1500);
+        }
+        pickedWord = null; pickedDef = null;
+      }
+      function selectCard(card) {
+        if (card.classList.contains('matched')) { return; }
+        var isWord = card.classList.contains('match-word');
+        var picked = isWord ? pickedWord : pickedDef;
+        if (picked === card) {
+          card.classList.remove('selected');
+          if (isWord) { pickedWord = null; } else { pickedDef = null; }
+          return;
+        }
+        if (picked) { picked.classList.remove('selected'); }
+        card.classList.add('selected');
+        if (isWord) { pickedWord = card; } else { pickedDef = card; }
+        if (pickedWord && pickedDef) { tryPair(pickedWord, pickedDef); }
+      }
+      var cards = matchSection.querySelectorAll('.match-word, .match-definition');
+      Array.prototype.forEach.call(cards, function (card) {
+        card.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'touch') { e.preventDefault(); selectCard(card); }
+        });
+        card.addEventListener('click', function () { selectCard(card); });
+        card.addEventListener('dragstart', function (e) {
+          e.dataTransfer.setData('text/plain', card.classList.contains('match-word') ? 'w' : 'd');
+          e.dataTransfer.setData('card-number', card.getAttribute('data-number') || '');
+          e.dataTransfer.setData('card-letter', card.getAttribute('data-letter') || '');
+        });
+        card.addEventListener('dragover', function (e) { e.preventDefault(); });
+        card.addEventListener('drop', function (e) {
+          e.preventDefault();
+          var kind = e.dataTransfer.getData('text/plain');
+          var num = e.dataTransfer.getData('card-number');
+          var letter = e.dataTransfer.getData('card-letter');
+          var isWordTarget = card.classList.contains('match-word');
+          if ((kind === 'd' && isWordTarget) || (kind === 'w' && !isWordTarget)) {
+            var other = null;
+            Array.prototype.forEach.call(cards, function (c) {
+              if (kind === 'd' && c.classList.contains('match-definition') && c.getAttribute('data-letter') === letter) { other = c; }
+              if (kind === 'w' && c.classList.contains('match-word') && c.getAttribute('data-number') === num) { other = c; }
+            });
+            if (other) {
+              clearPicked();
+              if (isWordTarget) { tryPair(card, other); } else { tryPair(other, card); }
+            }
+          }
+        });
+      });
+      matchScored = true;
+    }
+
+    root.querySelector('.submit-button').addEventListener('click', function () {
+      var score = 0;
+      var total = 0;
+
+      var mcSection = root.querySelector('[data-mc-section]');
+      if (mcSection && mcSection.getAttribute('data-has-key') === 'true') {
+        var mcKey = {};
+        var raw = mcSection.getAttribute('data-mc-key') || '';
+        var parts = raw.split(';');
+        for (var i = 0; i < parts.length; i++) {
+          var kv = parts[i].split(':');
+          if (kv.length === 2 && kv[0]) { mcKey[kv[0]] = kv[1].toLowerCase(); }
+        }
+        var questions = mcSection.querySelectorAll('.mc-question');
+        Array.prototype.forEach.call(questions, function (q) {
+          var num = q.getAttribute('data-number');
+          var want = mcKey[num];
+          if (!want) { return; }
+          total++;
+          var checked = q.querySelector('input[type="radio"]:checked');
+          var result = q.querySelector('.mc-result');
+          var ok = !!checked && String.fromCharCode(97 + parseInt(checked.value, 10)) === want;
+          if (ok) { score++; }
+          markResult(result, ok, ok ? 'Correct' : 'Incorrect');
+        });
+      }
+
+      if (matchScored) {
+        var words = matchSection.querySelectorAll('.match-word');
+        Array.prototype.forEach.call(words, function (w) {
+          var num = w.getAttribute('data-number');
+          if (!matchKey[num]) { return; }
+          total++;
+          if (w.classList.contains('matched')) { score++; }
+        });
+        var matchResult = matchSection.querySelector('.mc-result');
+        var allMatched = matchSection.querySelectorAll('.match-word.matched').length === words.length;
+        markResult(matchResult, allMatched, allMatched ? 'All pairs matched' : 'Some pairs are still unmatched');
+      }
+
+      var fillSection = root.querySelector('[data-fill-section]');
+      if (fillSection && fillSection.getAttribute('data-has-key') === 'true') {
+        var fillKey = parseFill(fillSection.getAttribute('data-fill-key'));
+        var inputs = fillSection.querySelectorAll('.fill-input');
+        Array.prototype.forEach.call(inputs, function (input) {
+          var num = input.getAttribute('data-number');
+          var want = fillKey[num];
+          if (!want) { return; }
+          total++;
+          var ok = input.value.trim().toLowerCase() === want;
+          if (ok) { score++; }
+          input.classList.remove('feedback-correct', 'feedback-incorrect');
+          input.classList.add(ok ? 'feedback-correct' : 'feedback-incorrect');
+        });
+      }
+
+      var box = root.querySelector('.score-box');
+      box.hidden = false;
+      if (total === 0) {
+        box.textContent = 'No scored activities in this lesson.';
+      } else {
+        box.textContent = 'Score: ' + score + ' / ' + total;
+      }
+
+      {{#if scorm}}
+      if (typeof SCORM !== 'undefined') {
+        SCORM.setvalue('cmi.core.lesson_status', 'completed');
+        SCORM.setvalue('cmi.core.score.raw', String(score));
+      }
+      {{/if}}
+    });
+  })();
+  </script>
+</div>
