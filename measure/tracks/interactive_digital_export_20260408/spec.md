@@ -1,3 +1,5 @@
+Author model: unknown (2026-04-08); revision 2026-11-29 by claude-agent/sonnet after spec review ca953624.
+
 # Track: Interactive Digital Export (Blended Learning Expansion)
 
 ## Overview
@@ -11,35 +13,41 @@ This track adds a digital export capability to the dashboard. From any compiled 
 
 The export does not replace the print PDF; it is an additional output from the same JSON content source. No new content-authoring steps are required.
 
+The PM ordered this track on 2026-11-29. The export is built in this dashboard. The monorepo's workbook publishing platform (`workbook_content_versioning_20260711`) does not provide SCORM or standalone HTML export (spec review check 3), so this track does not duplicate it.
+
+**Target devices:** desktop browsers and tablets.
+
+**Answer visibility tradeoff:** client-side checking embeds the answers in the exported file, and a student can read them through view-source. The lessons are practice content that is already public in this repository. Secure test items (level tests) are never exported (AGENTS.md Test Items rule).
+
 ## Functional Requirements
 
-### 1. Export UI — Dashboard Project Page
-- Add an "Export Digital" button to the compiled project view (on the compile page: `dashboard/app/projects/[projectId]/render/page.tsx` or the compile result area), rendered alongside the existing "Print" button.
-- Clicking opens a small dropdown (using a Radix UI `Select` or a simple `details`/`summary` element) with two options: "SCORM 1.2 Package" and "Standalone HTML."
+### 1. Export UI — Dashboard Compile Page
+- Add an "Export Digital" button to the compile page `dashboard/app/projects/[projectId]/compile/page.tsx`, rendered alongside the existing "Print" button.
+- Clicking opens a dropdown built with the Radix Select (`@radix-ui/react-select`, as `components/project-settings-dialog.tsx` uses it) with two options: "SCORM 1.2 Package" and "Standalone HTML."
 - Selecting either option fires a request to the export API route and triggers a browser file download via a Blob URL (`URL.createObjectURL`).
 
 ### 2. Export API Route
-- Create `dashboard/app/api/projects/[projectId]/export/route.ts` (POST).
+- Create `dashboard/app/api/projects/[projectId]/export/route.ts` (POST). Follow the pattern of `app/api/projects/[projectId]/compile/route.ts` (Next.js 16 async params).
 - Request body: `{ format: "scorm" | "html", lesson_ids?: string[] }`. If `lesson_ids` is omitted, all lessons in the project are exported.
-- Loads lesson JSON for each requested lesson via `lib/filesystem.ts` (or `lib/db/lessons.ts` after the Cloud Migration track).
+- Loads lesson JSON for each requested lesson through `lib/filesystem.ts` only (`readLesson`, `listLessons`, `readProjectMetadata`).
 - Calls `lib/exporters/scorm-exporter.ts` or `lib/exporters/html-exporter.ts` depending on `format`.
-- Streams the resulting zip (for SCORM) or HTML string (for standalone) back to the client with appropriate `Content-Type` and `Content-Disposition` headers.
+- Returns the resulting zip (for SCORM) or HTML string (for standalone) to the client with appropriate `Content-Type` and `Content-Disposition` headers.
 
 ### 3. SCORM Exporter (`lib/exporters/scorm-exporter.ts`)
 - Export `generateScormPackage(lessons: WorkbookLesson[], projectMeta: ProjectMetadata): Promise<Buffer>`.
-- Uses the built-in Node.js `zlib` and `stream` modules plus the `archiver` npm package (add as a dependency) to build a `.zip` in memory.
+- Uses the `archiver` npm package (add as a dependency) to build a `.zip` in memory.
 - Package structure:
   ```
   imsmanifest.xml
   shared/
-    scorm-api.js       (SCORM 1.2 API wrapper, ~150 lines, bundled inline)
+    scorm-api.js       (SCORM 1.2 API wrapper)
     styles.css         (print-stripped subset of the workbook CSS)
   lessons/
     {lesson_id}/
       index.html       (interactive lesson page for this lesson)
   ```
-- `imsmanifest.xml` conforms to SCORM 1.2 ADL spec: one `<item>` per lesson, each pointing to `lessons/{lesson_id}/index.html`. The manifest `identifier` is derived from the project `seriesName` + `levelNumber`.
-- Each lesson `index.html` renders: article text (paragraphs), vocabulary list, multiple-choice questions (radio buttons), vocab-match activity (drag-and-drop using vanilla JS), fill-in-blank sentences (text inputs), and a "Submit and Check" button that reveals per-question feedback and a total score. On completion, calls `SCORM.setvalue('cmi.core.lesson_status', 'completed')` and `SCORM.setvalue('cmi.core.score.raw', score)`.
+- `imsmanifest.xml` conforms to the SCORM 1.2 content packaging structure: one `<item>` per lesson, each pointing to `lessons/{lesson_id}/index.html`. The manifest `identifier` is derived from the project `seriesName` + `levelNumber`.
+- Each lesson `index.html` renders: article text (paragraphs), vocabulary list, multiple-choice questions (radio buttons), vocab-match activity, fill-in-blank sentences (text inputs), and a "Submit and Check" button that reveals per-question feedback and a total score. On completion, calls `SCORM.setvalue('cmi.core.lesson_status', 'completed')` and `SCORM.setvalue('cmi.core.score.raw', score)`.
 - The vanilla JS interaction layer is generated from a Handlebars template (already a dependency: `handlebars`) so that logic is consistent and testable.
 
 ### 4. Standalone HTML Exporter (`lib/exporters/html-exporter.ts`)
@@ -50,33 +58,38 @@ The export does not replace the print PDF; it is an additional output from the s
 - Uses the same Handlebars template as the SCORM exporter's lesson page, with a `scorm: boolean` flag controlling whether SCORM API calls are emitted.
 
 ### 5. Handlebars Template for Interactive Lesson Page
-- Create `dashboard/templates/digital/lesson-interactive.hbs`.
+- Create `dashboard/templates/digital/lesson-interactive.html` (the `.html` extension follows the loader pattern of `lib/template-renderer.ts`).
 - Template receives: `{ lesson: WorkbookLesson, scorm: boolean, lessonIndex: number, totalLessons: number }`.
-- Renders all activity sections using `{{#each}}` blocks consistent with the existing workbook Handlebars templates in `dashboard/` (examine current template patterns before writing).
+- Renders all activity sections using `{{#each}}` blocks over the schema field names exactly as `dashboard/lib/workbook-schema.ts` defines them (for example `comprehension_questions`, `vocab_match`, `vocab_fill`), consistent with the existing workbook Handlebars templates in `dashboard/` (examine current template patterns before writing).
 - The client-side answer-checking JavaScript is embedded in a `<script>` block within the template.
+- **Absent answer key:** when the answer key of an activity is absent (`mc_answers`, `vocab_match_answer_string`, `vocab_fill_answer_string` are optional in the schema), the exporter renders that activity without answer checking and shows no score for it.
 
-### 6. Drag-and-Drop Vocab Match
-- Implement as a vanilla JS `dragstart`/`dragover`/`drop` event pattern (no external DnD library).
-- A student drags a definition card and drops it onto the matching word card. Matched pairs are highlighted green; wrong drops are highlighted red for 1.5 seconds then reset.
+### 6. Vocab Match
+- Target devices are desktop browsers and tablets. The match works by Pointer Events or by a tap-to-select fallback (tap a word, then tap its definition), in addition to HTML5 drag-and-drop (`dragstart`/`dragover`/`drop`). No external DnD library is used.
+- A student pairs a definition card with the matching word card, by drag or by tap/click. Matched pairs are highlighted green; wrong pairs are highlighted red for 1.5 seconds then reset.
 - On "Submit and Check," un-matched pairs are highlighted red.
 
 ## Non-Functional Requirements
 
-- **No Binary Dependencies Beyond `archiver`:** Only `archiver` is added as a new npm dependency. All other logic uses existing packages.
+- **No Binary Dependencies Beyond `archiver`:** Only `archiver` is added as a new npm dependency. All other logic uses existing packages. `archiver` and its purpose are recorded in `measure/tech-stack.md` before the dependency is installed.
 - **Offline Capable:** The standalone HTML export must function with no internet connection (no CDN links).
-- **SCORM Compliance:** The generated `imsmanifest.xml` must pass validation against the SCORM 1.2 XSD schema. Verify during implementation using the ADL SCORM Test Track tool or equivalent.
-- **Test Coverage:** >80% on `lib/exporters/scorm-exporter.ts` and `lib/exporters/html-exporter.ts`. Tests use mock `WorkbookLesson` fixtures and assert: output is a valid zip (SCORM) or valid HTML string (standalone); manifest contains the correct number of `<item>` elements; HTML contains the expected number of question elements.
+- **SCORM Compliance:** A unit test validates the `imsmanifest.xml` structure against the required elements and attributes of the SCORM 1.2 content package: manifest `identifier`; metadata `schema` and `schemaversion` "1.2"; `organizations`/`organization`/`item` with `identifierref`; `resources`/`resource` with `adlcp:scormtype="sco"` and `href`. The test also runs `xmllint --noout` for well-formedness. Full ADL XSD validation is a manual check in Phase 3 verification: load the zip into SCORM Cloud or the ADL test suite if available, and record the result. No XSD files are vendored.
+- **Test Coverage:** >80% on `lib/exporters/scorm-exporter.ts` and `lib/exporters/html-exporter.ts`, measured with `npm run test:coverage`. Tests use mock `WorkbookLesson` fixtures and assert: output is a valid zip (SCORM) or valid HTML string (standalone); manifest contains the correct number of `<item>` elements; HTML contains the expected number of question elements.
 - **TypeScript Strict:** Zero `tsc` errors on all new files.
 
 ## Acceptance Criteria
 
-- [ ] "Export Digital" button appears on the compile/render page for a compiled project.
+- [ ] "Export Digital" button appears on the compile page for a compiled project.
 - [ ] Clicking "SCORM 1.2 Package" downloads a `.zip` file within 5 seconds for a 5-lesson project.
 - [ ] The downloaded SCORM zip contains `imsmanifest.xml` and one `lessons/{id}/index.html` per lesson.
 - [ ] Opening a lesson `index.html` from the zip in a browser (without a server) displays the article text, MC questions, vocab-match, and fill-in-blank.
 - [ ] Answering all MC questions and clicking "Submit and Check" reveals correct/incorrect feedback and a score.
+- [ ] The vocab match works by tap/click only (no drag): tap a word, then tap its definition.
+- [ ] An activity whose answer key is absent renders without answer checking and shows no score for it.
 - [ ] The SCORM manifest's `<item>` count matches the number of lessons exported.
+- [ ] A unit test validates the `imsmanifest.xml` structure (SCORM 1.2 required elements and attributes) and `xmllint --noout` accepts the manifest. The Phase 3 manual ADL/SCORM Cloud check result is recorded.
 - [ ] Clicking "Standalone HTML" downloads a single `.html` file that opens offline in Chrome/Firefox and functions identically to the SCORM lesson pages.
+- [ ] The exporter reads only `dashboard`-compiled lesson content (through `lib/filesystem.ts`) and no path under `~/Desktop/level-tests/`.
 - [ ] Unit tests for both exporters pass with `npm run test:run`.
 - [ ] `npm run lint` and `npx tsc --noEmit` pass with zero errors.
 - [ ] `npm run build` succeeds.

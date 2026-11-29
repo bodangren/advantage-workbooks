@@ -1,0 +1,62 @@
+# Spec Review: interactive_digital_export_20260408
+
+Author model: unknown (spec.md and plan.md written 2026-04-08; no Author model line)
+Date: 2026-11-29
+Reviewer: measure-spec-review subagent, kimi-code-plan-cn/kimi-for-coding
+Baseline: ca953624a0589ed21b039f8a40f560873c7169ab (equals HEAD; verified with git rev-parse HEAD)
+Standard: ~/.agents/skills/measure/references/spec-review.md
+Thai filter: spec.md and plan.md hold 0 Thai characters. Every content-file check used key-only grep output (no Thai text read).
+
+## Round 1
+
+### What this track proposes
+
+This track adds a digital export capability to the dashboard. From any compiled project, a content team member clicks an Export Digital button and downloads either a SCORM 1.2 package (a zip with imsmanifest.xml, per-lesson interactive HTML pages, and a SCORM API wrapper that reports completion and score to an LMS) or a single self-contained standalone HTML file that works offline in any browser. Both formats render the article, vocabulary list, multiple-choice questions, a drag-and-drop vocab match, fill-in-blank sentences, and a writing prompt, with client-side answer checking and a final score. The export reuses the same lesson JSON as the print pipeline, adds one new npm dependency (archiver), and requires no new content-authoring steps.
+
+### How the current system works, per this spec
+
+Per the spec, the pipeline today compiles project lesson JSON into print-ready PDF workbooks in the dashboard through Handlebars templates and Paged.js. Students use the physical workbooks in class and a companion app outside class, but the workbook content itself has no digital interactive form. The spec names the dashboard compile/render page, lib/template-renderer.ts, and lib/filesystem.ts (with a future lib/db/lessons.ts after the Cloud Migration track) as the existing pieces the export builds on.
+
+### Findings
+
+- F1 [Major] spec.md Functional Requirements 1 and plan.md Phase 4 task 3: the named page dashboard/app/projects/[projectId]/render/page.tsx does not exist; the compile page with the Print button is dashboard/app/projects/[projectId]/compile/page.tsx (Print button at lines 121-123). Rationale: a wrong path misroutes the Green agent; fix: name dashboard/app/projects/[projectId]/compile/page.tsx in spec.md and plan.md.
+- F2 [Major] plan.md Phase 1 task 3: the template binding {{#each questions}} does not match the schema; WorkbookLesson names the field comprehension_questions (dashboard/lib/workbook-schema.ts line 94), and the existing print template uses comprehension_questions. Rationale: as written the multiple-choice section renders zero questions; fix: write {{#each comprehension_questions}} (or the chosen context shape) and name the schema field exactly.
+- F3 [Major] spec.md Functional Requirement 2 and plan.md Phase 4 task 2: the fallback 'lib/db/lessons.ts after the Cloud Migration track' is stale; that track is archived as ARCHIVED, DO NOT IMPLEMENT (measure/tracks.md Archived Tracks), lib/db/lessons.ts does not exist, and the replacement monorepo track workbook_content_versioning_20260711 names print-ready PDF as its primary artifact with no SCORM or standalone-HTML export. Rationale: the outdated platform premise misleads the implementer; fix: delete the parenthetical, name lib/filesystem.ts (readLesson, listLessons, readProjectMetadata) as the loader, and add one overview sentence that the export is built in this dashboard per the PM order of 2026-11-29.
+- F4 [Major] plan.md Phase 1 task 1 vs measure/workflow.md Guiding Principle 2: the plan adds the archiver dependency but has no task to document it in measure/tech-stack.md before implementation. Rationale: the workflow requires tech-stack.md updates before stack changes; fix: add a Phase 1 task that records archiver and its purpose in measure/tech-stack.md.
+- F5 [Major] spec.md section 6 and Acceptance Criteria: the vocab-match drag-and-drop specifies only HTML5 drag events (dragstart/dragover/drop), which do not fire on touch browsers, and the spec never states the target device class; the acceptance criteria name only desktop Chrome and Firefox. Rationale: students self-pacing on a device may use tablets, so the stated mechanism can fail the root requirement on an unstated device class; fix: either add a tap-to-select or pointer-event fallback to the spec, or state that the export targets desktop browsers and record the touch limit as accepted.
+- F6 [Major] spec.md Non-Functional Requirements (SCORM Compliance) vs Acceptance Criteria and plan.md Phase 3: the NFR requires the manifest to pass SCORM 1.2 XSD validation via 'the ADL SCORM Test Track tool or equivalent', but no acceptance criterion and no plan task names the validation method. Rationale: an NFR without a verification step is unverifiable; fix: add an acceptance criterion that names the exact check (for example xmllint against a vendored SCORM 1.2 XSD, or a named manual ADL test step in Phase 3).
+- F7 [Nit] plan.md Phase 1 task 3: the new template is named lesson-interactive.hbs while the existing templates use the .html extension (dashboard/templates/primary_template.html, loaded by lib/template-renderer.ts lines 36-37). Rationale: a consistent extension keeps the loader pattern uniform; fix: rename to lesson-interactive.html or note why .hbs differs.
+- F8 [Nit] spec.md section 3: 'Uses the built-in Node.js zlib and stream modules plus the archiver npm package' and the '~150 lines' size note are implementation-level detail; archiver alone builds the zip. Rationale: the spec should stay at the requirement level; fix: drop the zlib/stream mention and the line count.
+- F9 [Nit] spec.md sections 3-5: client-side answer checking embeds the correct answers (mc_answers, vocab_fill_answer_string) in the exported files, readable through view-source; all 73 current lesson JSONs already carry these fields in this public repository, and the lessons are practice content, not secure test items under the AGENTS.md Test Items rule (level tests live in ~/Desktop/level-tests/). Rationale: the spec should state the answer-visibility tradeoff so the author confirms it is accepted; fix: add one sentence to the spec.
+- F10 [Nit] spec.md sections 3-5: mc_answers, vocab_match, vocab_fill, and the answer strings are optional in WorkbookLessonSchema; all 73 current lessons have them, but the spec does not define export behavior when they are absent (the Phase 2 edge tests cover missing sections, not missing answer keys). Rationale: an undefined edge case; fix: define the fallback (omit checking for that activity, or fail the export with a clear error).
+- F11 [Nit] plan.md Phase 2 task 4 and Phase 3 task 5: 'Run npm run test:run. Verify >80% coverage' names a command that produces no coverage; dashboard/package.json defines test:coverage as vitest run --coverage. Rationale: the named command cannot verify the stated target; fix: use npm run test:coverage.
+- F12 [Nit] plan.md Phase 1 task 4: the shared-styles task bundles the unit test and the implementation in one task, so Phase 1 has no Red-first step. Rationale: the workflow requires failing tests before implementation; fix: split the task into a failing-test task and an implementation task, or record the exception.
+- F13 [Nit] spec.md Functional Requirement 1: the dropdown offers 'a Radix UI Select or a simple details/summary element', an open control choice; @radix-ui/react-select ^2.2.6 is already a dependency and components/project-settings-dialog.tsx uses it. Rationale: the plan should leave no UI design choice open; fix: name the Radix Select.
+- F14 [Nit] plan.md Phase 4 task 2: the route task does not mention the installed Next.js 16 route conventions (async params: Promise<{ projectId: string }>), and dashboard/AGENTS.md warns that this Next.js differs from training data; the sibling route app/api/projects/[projectId]/compile/route.ts shows the current pattern. Rationale: a route written from old conventions fails type check; fix: add 'follow the compile route handler pattern' to the task.
+
+## Review checks (orchestrator brief)
+
+1. Named files: lib/template-renderer.ts exists; lib/filesystem.ts exists; lib/db/lessons.ts missing (stale); dashboard/templates/ exists; app/projects/[projectId]/render/page.tsx missing (real page: compile/page.tsx); export route and lib/exporters/ are new. Fields: questions missing (real: comprehension_questions); vocab_match and vocab_fill exist; seriesName and levelNumber exist on ProjectMetadata (filesystem.ts), matching the spec's projectMeta usage.
+2. Schema truth (dashboard/lib/workbook-schema.ts): the activity fields exist as named, except the plan's questions binding (F2). mc_answers, vocab_match, vocab_fill are optional; all 73 current lessons carry them (F10).
+3. Monorepo overlap: no scorm, standalone-html, or digital-export code in apps/workbooks or packages; the workbook_content_versioning_20260711 track names print-ready PDF as its primary artifact. No duplication (F3 records the stale premise).
+4. Testability: acceptance criteria are falsifiable; Phases 2-4 start Red-first; the >80% coverage target is a threshold, not a pinned count; gate commands exist; per-phase manual verification tasks match workflow.md. Gaps: F6, F11, F12.
+5. Security and privacy: no secrets in spec or plan; the export is offline and adds no network calls; client-side checking embeds answers that are already public in this repository (F9). No level-test items are in scope.
+6. Plan structure: four phases, each with a Measure User Manual Verification task; marker vocabulary [ ] is correct; Red/Green pairs exist in Phases 2-4. Gaps: F4, F12.
+
+## Result
+
+status: pass (no Blocker findings; 6 Major, 8 Nit in nonblocking_findings)
+retry_recommendation: none
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: interactive_digital_export_20260408
+phase: track setup
+commits: none
+tests_run: none (report-only review; no test suite run)
+files_changed: measure/runs/interactive_digital_export_20260408/spec-review-ca953624.json, measure/runs/interactive_digital_export_20260408/spec-review-ca953624.log
+plan_updates: none (report-only role; spec.md and plan.md unchanged)
+known_failures: none
+handoff: Spec review PASS with 0 Blockers, 6 Major (F1-F6), 8 Nit (F7-F14). Author dispositions needed for F1-F6 before Red starts: fix the render/page.tsx path (real page compile/page.tsx), the questions vs comprehension_questions binding, the stale lib/db/lessons.ts Cloud Migration reference, the missing tech-stack.md task for archiver, the touch-device gap in the vocab-match drag-and-drop, and the unverified SCORM XSD-validation NFR. Result JSON: measure/runs/interactive_digital_export_20260408/spec-review-ca953624.json. Audited HEAD ca953624a0589ed21b039f8a40f560873c7169ab equals baseline.
+END_MEASURE_AGENT_RESULT
