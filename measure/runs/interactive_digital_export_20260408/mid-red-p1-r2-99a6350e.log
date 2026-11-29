@@ -1,0 +1,46 @@
+Mid-red Phase 1 remediation round 2, 2026-11-29.
+Role: measure-mid-red. Route: opencode-go/hy4-flash-free#high, run_id 6410.
+phase_base_sha: a1e5f4837f0d1360c26aad946116504b77dc0255 (resolved).
+role_base_sha: bc2ed5ab6914bd176156f4fa61167810a14c2a55 (resolved; HEAD at start and expected).
+Reviews read: review-a-p1-bc2ed5ab.json, review-b-p1-bc2ed5ab.json, review-c-p1-bc2ed5ab.json.
+The immutable Phase 1 Red file shared-styles.test.ts has no change in this round.
+
+Git state at start: 200+ untracked files under measure/runs/storytime_print_r1_20261025/.
+Those files belong to another track and are unrelated user work. This role preserved them and used explicit commit paths.
+
+Command evidence:
+1. RED_TEST_COMMAND, one heavy-run wrapper:
+   HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/lesson-interactive-template.test.ts lib/exporters/__tests__/shared-styles-touch.test.ts --maxWorkers=1 2>&1 | tee /home/daniebo/.cache/ide-p1-red2/red.txt'
+   Exit 1. Test Files 2 failed (2). Tests 12 failed, 3 passed (15). No test skipped.
+2. ESLint on both new files with --max-warnings 0: exit 0.
+3. npx tsc --noEmit in one heavy-run wrapper: exit 0, no output.
+4. Thai characters in both new test files: 0.
+
+Failure reasons, one line per new test:
+T1 A-F1/C-F8: submit counts the unmatched word but never adds the wrong class to that word or its definition.
+T2 C-F2: parsePairs and parseFill accept only the dot grammar. The hyphen forms 1-a, 2-b and 1-A, 2-B give no matched pair and no fill feedback. The dot form 1. a, 2. b passes as a guard.
+T3 A-F2: key garbage leaves data-has-key true. The pair turns wrong, match feedback shows, and the score denominator includes the unkeyed activity.
+T4 A-F3/C-F5: without a match key no tap handler is attached, so word then definition gives no paired state.
+T5 C-F1/A-F6: pointerdown with pointerType touch selects the card, then the click handler deselects it. Word then definition gives no matched pair.
+T6 C-F10: after a wrong pair, the word, the definition and a later re-tapped word all keep selected. Three selected cards, expected one.
+T7 A-F7/C-F3: the fill input renders after the sentence and the empty span.blank remains. The input is not between "The" and "sleeps".
+T8a A-F4: SCORM writes cmi.core.score.raw as 3 for a 3 of 4 score; the integer percent must be 75.
+T8b A-F4: with zero scoreable items SCORM still writes raw 0 and lesson_status completed.
+T9 C-F7: the match section has no instruction, the cards have no aria-pressed, and matched or wrong cards carry no text or icon marker.
+T10 A-F5: guard. Every static class in the template already has a CSS selector at the role base.
+T11 C-F6/C-F4: match-word, match-definition, fill-input and submit-button declare no min-height or min-block-size. The fill font-size of 16px passes as a guard.
+
+Green hand-off: Green keeps both test files unchanged, edits only the template and the CSS for behavior, fixes the npm audit with the override, and records the Review C scope override. Phase 3 owns SCORM init, commit and finish. Phase 2 owns the document shell requirements named in plan.md.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: 99a6350e28d0b786256c2de94f1c8544d66c28be (tests); HEAD (this plan+log commit)
+tests_run: RED_TEST_COMMAND exit 1, 12 failed and 3 passed of 15; ESLint exit 0; tsc --noEmit exit 0
+files_changed: dashboard/lib/exporters/__tests__/lesson-interactive-template.test.ts, dashboard/lib/exporters/__tests__/shared-styles-touch.test.ts, measure/tracks/interactive_digital_export_20260408/plan.md, measure/runs/interactive_digital_export_20260408/mid-red-p1-r2-99a6350e.log
+plan_updates: Red remediation task [x] with commit 99a6350e and one indented Red evidence line; Green remediation task [~] as hand-off; Phase 2 strategy note for Review C F11
+known_failures: T1, T2 hyphen forms, T3, T4, T5, T6, T7, T8a, T8b, T9, T11 min-height. Guards that pass: T2 dot form, T10 class contract, T11 fill font-size.
+handoff: Green role fixes template and CSS and the npm override; Phase 2 pins the document shell; Phase 3 pins SCORM lifecycle. Unrelated storytime run files stay untouched and uncommitted.
+END_MEASURE_AGENT_RESULT
