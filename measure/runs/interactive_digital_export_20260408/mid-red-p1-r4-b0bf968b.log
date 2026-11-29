@@ -1,0 +1,87 @@
+Measure mid-red — Phase 1 third remediation round (escalated)
+Track: interactive_digital_export_20260408
+Phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+Date: 2026-11-29
+Route: opencode-go/hy4-flash-free#high (same Red route)
+phase_base_sha: a1e5f4837f0d1360c26aad946116504b77dc0255
+role_base_sha: 3d407eb7f626dc2c63b62e8588657c502e5a9686 (git rev-parse HEAD at entry)
+HEAD before commit: 3d407eb7f626dc2c63b62e8588657c502e5a9686
+Red test commit: b0bf968b
+
+Inputs:
+- measure/runs/interactive_digital_export_20260408/review-a-p1-r3-6c4df578.json (F2, blocker)
+- measure/runs/interactive_digital_export_20260408/review-c-p1-r3-6c4df578.json (F25, same issue)
+- measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-3d407eb7.json (PA2 recommends the fix)
+- Orchestrator decision 2026-11-29: escalated third round for F2/F25 only.
+
+Working tree at entry:
+- git status --short listed only unrelated untracked storytime_print_r1_20261025 run artifacts.
+- No tracked file in dashboard/lib/exporters, dashboard/templates/digital, measure/tracks/interactive_digital_export, or measure/runs/interactive_digital_export was dirty.
+- Untracked storytime artifacts were left untouched.
+
+Board before work:
+- plan.md: manual verification task was [~]; set back to [ ].
+- New Red task set to [~] before any file outside measure/ changed; Green task added as [ ].
+- Phase 2 strategy note amended to move these tests to the Phase 1 third round.
+
+Tests authored (appended only; all 22 existing tests unchanged):
+- Table PARTIAL_KEY_CASES drives two and three rendered pairs with keys "1. a", "1. a, 2. b", and "99. a".
+- R4-1: unkeyed word paired with keyed definition, before and after Submit: no .wrong, no wrong aria-label, neutral paired state.
+- R4-2: unkeyed pair made after Submit; then re-pairing the unkeyed word from definition a to b: no stale .wrong and no stale aria-label on the released card.
+- R4-3: correct keyed pairs plus an unkeyed pair: score counts only keyed items and one summary message.
+- R4-4: key "99. a" names no rendered word: absent key, no score, no correctness feedback, exactly one summary message.
+- No lesson JSON was read. All fixtures are English and synthetic. Thai character count: 0.
+
+Commands and evidence:
+- RED_TEST_COMMAND in ONE heavy-run:
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1 2>&1 | tee /home/daniebo/.cache/ide-p1-red4/red.txt'
+  Exit 1. Capture: /home/daniebo/.cache/ide-p1-red4/red.txt and /home/daniebo/.cache/ide-p1-red4/heavy-red.txt.
+  Result: 3 files, 36 tests, 4 failed, 32 passed. No lock-wait message; no skip.
+- Expected first failures at HEAD:
+  - R4-1: "two pairs / partial key: no wrong after Submit: expected true to be false" at line 753.
+  - R4-2: "two pairs / partial key: no stale wrong: expected true to be false" at line 798.
+  - R4-3: "two pairs / orphan key: exactly one summary message" — actual ['All pairs matched', 'No scored activities in this lesson.'].
+  - R4-4: "two pairs / orphan key: key absent: expected 'true' to be 'false'" (data-has-key).
+- Guards that pass at HEAD:
+  - R4-1: neutral pair before Submit; keyed-only score.
+  - R4-2: an unkeyed pair made after Submit starts clean; released card loses paired class and data-paired.
+  - R4-3: correct keyed pairs with an unkeyed pair score keyed items only and print one match summary.
+  - R4-4: neutral pair before and after Submit; no correctness feedback; no score.
+- ESLint: `npx eslint lib/exporters/__tests__/lesson-interactive-template.test.ts --max-warnings 0` exit 0 (/home/daniebo/.cache/ide-p1-red4/eslint.txt).
+- TypeScript: `npx tsc --noEmit` exit 0 (/home/daniebo/.cache/ide-p1-red4/tsc.txt).
+- Anti-patterns: no A3 digit-only count, no A4 vacuous marker check, no A7 broad filter, no A9 archived path. tests/_lib is not installed in this project, so no helper was redefined.
+
+Commits:
+- b0bf968b — test file only (225 insertions, 0 deletions).
+- Docs commit follows this log with explicit paths: plan.md, metadata.json, this log.
+
+Files changed by this role:
+- dashboard/lib/exporters/__tests__/lesson-interactive-template.test.ts
+- measure/tracks/interactive_digital_export_20260408/plan.md
+- measure/tracks/interactive_digital_export_20260408/metadata.json
+- measure/runs/interactive_digital_export_20260408/mid-red-p1-r4-b0bf968b.log
+
+Plan updates:
+- Red task [x] with commit b0bf968b and an indented Red evidence line.
+- Green task [~]: make the partial-key table pass and remove F2/F25 from measure/tech-debt.md.
+- Manual verification task returned to [ ].
+- Phase 2 strategy note amended with the escalation and regression-guard sentence.
+
+Known failures:
+- Four new R4 tests fail at HEAD by design. No other test failed. The 32 pre-existing exporter tests pass.
+- No product file was changed. The Green role owns the fix.
+
+Handoff: Green role fixes dashboard/templates/digital/lesson-interactive.html and, if needed, dashboard/lib/exporters/shared-styles.ts; keep the test file unchanged; run GREEN_TEST_COMMAND, PROJECT_LINT, PROJECT_CHECKS, PROJECT_TESTS, PROJECT_AUDIT, PROJECT_BUILD; remove F2/F25 from the track row in measure/tech-debt.md; leave escalation in metadata.json intact.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: b0bf968b (tests); docs commit with plan.md, metadata.json, this log
+tests_run: RED_TEST_COMMAND in one heavy-run, exit 1: 3 files, 36 tests, 4 failed (R4-1..R4-4), 32 passed; ESLint exit 0; tsc --noEmit exit 0
+files_changed: dashboard/lib/exporters/__tests__/lesson-interactive-template.test.ts; measure/tracks/interactive_digital_export_20260408/plan.md; measure/tracks/interactive_digital_export_20260408/metadata.json; measure/runs/interactive_digital_export_20260408/mid-red-p1-r4-b0bf968b.log
+plan_updates: Red task [x] b0bf968b with evidence line; Green task [~]; manual verification [ ]; Phase 2 strategy note amended
+known_failures: R4-1 wrong after Submit on keyed definition; R4-2 stale wrong on released card; R4-3 orphan-key double summary; R4-4 orphan key data-has-key true. All expected at HEAD.
+handoff: Green role fixes the partial-key feedback and removes F2/F25 from measure/tech-debt.md; test file stays unchanged.
+END_MEASURE_AGENT_RESULT
