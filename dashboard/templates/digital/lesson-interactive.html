@@ -127,6 +127,59 @@
       card.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
 
+    // Submit feedback is separate from the wrong-pair flash. A Submit during a
+    // flash cancels the flash (the stale callback returns without touching the
+    // cards) and leaves only the Submit marks. Tapping a Submit-marked card
+    // clears its mark so the student can pair again and rescore.
+    var submitEpoch = 0;
+    var flashTimers = [];
+
+    // Neutral one-to-one pairings (no key, or a pair whose word has no keyed
+    // entry): each card holds at most one partner, and a new pair releases
+    // the old partner of either card.
+    var partnerOf = new Map();
+    function releasePartner(card) {
+      var other = partnerOf.get(card);
+      if (other) {
+        partnerOf.delete(card);
+        partnerOf.delete(other);
+        other.classList.remove('paired');
+        other.removeAttribute('data-paired');
+        unmarkCard(other);
+      }
+      card.classList.remove('paired');
+      card.removeAttribute('data-paired');
+      unmarkCard(card);
+    }
+    function labelPaired(card) {
+      var base = card.getAttribute('data-label') || '';
+      card.setAttribute('aria-label', base + ' — paired ◆');
+    }
+    function neutralPair(word, def) {
+      releasePartner(word);
+      releasePartner(def);
+      word.classList.add('paired');
+      word.setAttribute('data-paired', 'true');
+      labelPaired(word);
+      def.classList.add('paired');
+      def.setAttribute('data-paired', 'true');
+      labelPaired(def);
+      partnerOf.set(word, def);
+      partnerOf.set(def, word);
+    }
+    function isLocked(card) {
+      if (card.classList.contains('matched')) { return true; }
+      if (card.classList.contains('wrong') && !card.hasAttribute('data-submit')) { return true; }
+      return false;
+    }
+    function clearSubmitMark(card) {
+      if (card.hasAttribute('data-submit')) {
+        card.removeAttribute('data-submit');
+        card.classList.remove('wrong');
+        unmarkCard(card);
+      }
+    }
+
     function markCard(card, ok) {
       var base = card.getAttribute('data-label') || '';
       card.setAttribute('aria-label', base + (ok ? ' — matched ✓' : ' — wrong ✗'));
@@ -143,6 +196,9 @@
     var matchKey = matchSection ? parsePairs(matchSection.getAttribute('data-match-key')) : {};
     var matchScored = !!matchSection && Object.keys(matchKey).length > 0;
     if (matchSection) {
+      // data-has-key reflects the parsed entries, so an unparseable key
+      // string counts as absent instead of keeping its rendered value.
+      matchSection.setAttribute('data-has-key', matchScored ? 'true' : 'false');
       var defBox = matchSection.querySelector('[data-definitions]');
       var defs = Array.prototype.slice.call(defBox.children);
       for (var s = defs.length - 1; s > 0; s--) {
@@ -168,16 +224,23 @@
         def.classList.remove('selected');
         setPressed(word, false);
         setPressed(def, false);
+        clearSubmitMark(word);
+        clearSubmitMark(def);
+        releasePartner(word);
+        releasePartner(def);
         if (!matchScored) {
-          word.classList.add('paired');
-          def.classList.add('paired');
-          word.setAttribute('data-paired', 'true');
-          def.setAttribute('data-paired', 'true');
+          neutralPair(word, def);
           return;
         }
         var want = matchKey[word.getAttribute('data-number')];
         var got = (def.getAttribute('data-letter') || '').toLowerCase();
-        if (want && want === got) {
+        if (!want) {
+          // Partial key: this word has no keyed entry, so the pair stays
+          // neutral and out of the feedback, the score, and the summary.
+          neutralPair(word, def);
+          return;
+        }
+        if (want === got) {
           word.classList.add('matched');
           def.classList.add('matched');
           markCard(word, true);
@@ -187,16 +250,20 @@
           def.classList.add('wrong');
           markCard(word, false);
           markCard(def, false);
-          window.setTimeout(function () {
+          var epoch = submitEpoch;
+          var timerId = window.setTimeout(function () {
+            if (epoch !== submitEpoch) { return; }
             word.classList.remove('wrong');
             def.classList.remove('wrong');
             unmarkCard(word);
             unmarkCard(def);
           }, 1500);
+          flashTimers.push(timerId);
         }
       }
       function selectCard(card) {
-        if (card.classList.contains('matched') || card.classList.contains('wrong')) { return; }
+        if (isLocked(card)) { return; }
+        clearSubmitMark(card);
         var isWord = card.classList.contains('match-word');
         var picked = isWord ? pickedWord : pickedDef;
         if (picked === card) {
@@ -226,7 +293,7 @@
         card.addEventListener('dragover', function (e) { e.preventDefault(); });
         card.addEventListener('drop', function (e) {
           e.preventDefault();
-          if (card.classList.contains('matched') || card.classList.contains('wrong')) { return; }
+          if (isLocked(card)) { return; }
           var kind = e.dataTransfer.getData('text/plain');
           var num = e.dataTransfer.getData('card-number');
           var letter = e.dataTransfer.getData('card-letter');
@@ -234,7 +301,7 @@
           if ((kind === 'd' && isWordTarget) || (kind === 'w' && !isWordTarget)) {
             var other = null;
             Array.prototype.forEach.call(cards, function (c) {
-              if (c.classList.contains('matched') || c.classList.contains('wrong')) { return; }
+              if (isLocked(c)) { return; }
               if (kind === 'd' && c.classList.contains('match-definition') && (c.getAttribute('data-letter') || '').toLowerCase() === (letter || '').toLowerCase()) { other = c; }
               if (kind === 'w' && c.classList.contains('match-word') && c.getAttribute('data-number') === num) { other = c; }
             });
@@ -252,6 +319,7 @@
     var fillKey = fillSection ? parseFill(fillSection.getAttribute('data-fill-key')) : {};
     var fillScored = !!fillSection && Object.keys(fillKey).length > 0;
     if (fillSection) {
+      fillSection.setAttribute('data-has-key', fillScored ? 'true' : 'false');
       var fillParas = fillSection.querySelectorAll('p');
       Array.prototype.forEach.call(fillParas, function (para) {
         var input = para.querySelector('input.fill-input');
@@ -265,6 +333,13 @@
     root.querySelector('.submit-button').addEventListener('click', function () {
       var score = 0;
       var total = 0;
+
+      // A Submit during a wrong flash cancels the flash: stale flash
+      // callbacks return without touching the cards, and only Submit marks
+      // remain. A second Submit rescores from the current card state.
+      submitEpoch++;
+      for (var t = 0; t < flashTimers.length; t++) { window.clearTimeout(flashTimers[t]); }
+      flashTimers = [];
 
       var mcSection = root.querySelector('[data-mc-section]');
       var mcKey = {};
@@ -281,6 +356,9 @@
         }
       }
       var mcScored = !!mcSection && Object.keys(mcKey).length > 0;
+      if (mcSection) {
+        mcSection.setAttribute('data-has-key', mcScored ? 'true' : 'false');
+      }
       if (mcScored) {
         var questions = mcSection.querySelectorAll('.mc-question');
         Array.prototype.forEach.call(questions, function (q) {
@@ -297,14 +375,29 @@
       }
 
       if (matchScored) {
+        // Fresh slate: drop flash marks and old Submit marks so a retry and
+        // a second Submit rescore from the current pairs. Neutral one-to-one
+        // pairings stay in place; only keyed items score.
+        var slate = matchSection.querySelectorAll('.match-word, .match-definition');
+        Array.prototype.forEach.call(slate, function (c) {
+          if (c.classList.contains('wrong') || c.hasAttribute('data-submit')) {
+            c.classList.remove('wrong');
+            c.removeAttribute('data-submit');
+            unmarkCard(c);
+          }
+        });
         var words = matchSection.querySelectorAll('.match-word');
+        var keyedTotal = 0;
+        var keyedMatched = 0;
         Array.prototype.forEach.call(words, function (w) {
           var num = w.getAttribute('data-number');
           var want = matchKey[num];
           if (!want) { return; }
+          keyedTotal++;
           total++;
           if (w.classList.contains('matched')) {
             score++;
+            keyedMatched++;
           } else {
             var defsAll = matchSection.querySelectorAll('.match-definition');
             var partner = null;
@@ -312,15 +405,17 @@
               if ((d.getAttribute('data-letter') || '').toLowerCase() === want) { partner = d; }
             });
             w.classList.add('wrong');
+            w.setAttribute('data-submit', 'true');
             markCard(w, false);
             if (partner && !partner.classList.contains('matched')) {
               partner.classList.add('wrong');
+              partner.setAttribute('data-submit', 'true');
               markCard(partner, false);
             }
           }
         });
         var matchResult = matchSection.querySelector('.mc-result');
-        var allMatched = matchSection.querySelectorAll('.match-word.matched').length === words.length;
+        var allMatched = keyedMatched === keyedTotal;
         markResult(matchResult, allMatched, allMatched ? 'All pairs matched' : 'Some pairs are still unmatched');
       }
 
