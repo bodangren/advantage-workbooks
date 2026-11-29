@@ -172,11 +172,26 @@ describe('html-exporter contract', () => {
         const ids = Array.from(page.document.querySelectorAll('[id]'))
           .map(element => element.getAttribute('id') ?? '');
         expect(new Set(ids).size).toBe(ids.length);
-        const names = Array.from(page.document.querySelectorAll('input[type="radio"]'))
-          .map(element => element.getAttribute('name') ?? '');
-        expect(names.length).toBeGreaterThan(0);
-        expect(names.every(name => name.length > 0)).toBe(true);
-        expect(new Set(names).size).toBe(names.length);
+        const radios = Array.from(page.document.querySelectorAll('input[type="radio"]')) as HTMLInputElement[];
+        expect(radios.length).toBeGreaterThan(0);
+        const byName = new Map<string, HTMLInputElement[]>();
+        for (const radio of radios) {
+          const name = radio.name;
+          expect(name.length).toBeGreaterThan(0);
+          const group = byName.get(name) ?? [];
+          group.push(radio);
+          byName.set(name, group);
+        }
+        const questionCount = THREE_LESSONS.reduce(
+          (total, lesson) => total + lesson.comprehension_questions.length, 0,
+        );
+        expect(questionCount).toBe(6);
+        expect(byName.size).toBe(questionCount);
+        for (const group of byName.values()) {
+          expect(group.length).toBeGreaterThan(1);
+          expect(new Set(group.map(radio => radio.closest('.mc-question'))).size).toBe(1);
+          expect(new Set(group.map(radio => radio.closest('.digital-export'))).size).toBe(1);
+        }
       } finally {
         page.close();
       }

@@ -118,36 +118,56 @@ describe('html-exporter answer keys', () => {
   });
 
   it('K4: a partial key never marks an unkeyed card wrong, and lesson 1 stays clean', () => {
+    // The key names only word 1 -> definition a. An unkeyed word paired with
+    // the keyed definition stays neutral (Phase 1 R4-1). An unmatched keyed
+    // card still gains .wrong on Submit (Phase 1 R3-3 and spec section 6).
     const cases = [
-      { name: 'unkeyed pair before Submit', pairBefore: true, pairAgain: false },
-      { name: 'unkeyed pair after Submit', pairBefore: false, pairAgain: false },
-      { name: 'keyed definition re-paired to an unkeyed word', pairBefore: true, pairAgain: true },
+      {
+        name: 'unkeyed word 2 paired with keyed definition a before Submit (R4-1)',
+        before: 'a', after: '', neutral: ['2', 'a', 'b'], wrong: ['1'],
+      },
+      {
+        name: 'unkeyed pair made after Submit (R3-3 keeps definition a wrong)',
+        before: '', after: 'b', neutral: ['2', 'b'], wrong: ['1', 'a'],
+      },
+      {
+        name: 'keyed definition a re-paired to unkeyed word 2 after Submit',
+        before: 'a', after: 'b', neutral: ['2', 'a', 'b'], wrong: ['1'],
+      },
     ];
     for (const testCase of cases) {
       const page = loadPage(render([fullLesson, partialLesson('1. a')]));
       try {
         expect(page.errors).toEqual([]);
+        const word1 = must(page.document, '#lesson-2 .match-word[data-number="1"]') as HTMLElement;
         const word2 = must(page.document, '#lesson-2 .match-word[data-number="2"]') as HTMLElement;
         const defA = must(page.document, '#lesson-2 .match-definition[data-letter="a"]') as HTMLElement;
         const defB = must(page.document, '#lesson-2 .match-definition[data-letter="b"]') as HTMLElement;
+        const cardFor = (token: string): HTMLElement => {
+          if (token === '1') { return word1; }
+          if (token === '2') { return word2; }
+          return token === 'a' ? defA : defB;
+        };
 
-        if (testCase.pairBefore) {
-          (testCase.pairAgain ? defA : defB).click();
+        if (testCase.before) {
+          cardFor(testCase.before).click();
           word2.click();
         }
         submit(page.document, 2);
-        if (!testCase.pairBefore) {
+        if (testCase.after) {
           word2.click();
-          defB.click();
-        }
-        if (testCase.pairAgain) {
-          word2.click();
-          defB.click();
+          cardFor(testCase.after).click();
         }
 
-        for (const card of [word2, defA, defB]) {
-          expect(card.classList.contains('wrong'), card.getAttribute('data-number') ?? card.getAttribute('data-letter') ?? '').toBe(false);
+        for (const token of testCase.neutral) {
+          const card = cardFor(token);
+          expect(card.classList.contains('wrong'), `${testCase.name}: ${token} stays neutral`).toBe(false);
           expect(card.getAttribute('aria-label') ?? '').not.toContain('wrong');
+        }
+        for (const token of testCase.wrong) {
+          const card = cardFor(token);
+          expect(card.classList.contains('wrong'), `${testCase.name}: ${token} is wrong`).toBe(true);
+          expect(card.getAttribute('aria-label') ?? '').toContain('wrong');
         }
         expect(page.document.querySelectorAll('#lesson-2 .mc-result:not([hidden])').length).toBe(1);
         expect(scoreParts(scoreText(page.document, 2)).total).toBe(1);
