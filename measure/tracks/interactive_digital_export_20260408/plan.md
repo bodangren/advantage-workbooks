@@ -25,7 +25,7 @@ Run each command inside ONE wrapper and never nest it: `HEAVY_MIN_AVAIL_MB=1500 
 - Commit with explicit paths. Never stage `dashboard/raw.json` or `dashboard/AGENTS.md`.
 - The commands for Phases 2 to 4 are set when the strategy refresh of each phase runs.
 
-## Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+## Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483] [checkpoint: bfe93c90]
 
 - [x] Task: Record `archiver` and its purpose (in-memory zip of the SCORM package) in `measure/tech-stack.md` before any install (workflow Guiding Principle 2). (commit 45606745)
   - Green 2026-11-29 — route: opencode-go/muse-spark-1.3-contributor#high (ra-quota pick green, run_id 6412). Entry names `archiver@8`/`@types/archiver@8`, the ESM-only `ZipArchive` import, and the in-memory SCORM zip purpose. Thai count stays 0.
@@ -66,7 +66,8 @@ Run each command inside ONE wrapper and never nest it: `HEAVY_MIN_AVAIL_MB=1500 
   - Red 2026-11-29 — route: opencode-go/hy4-flash-free#high (same Red route). phase_base_sha a1e5f483; role_base_sha 25ecebd5. RED_TEST_COMMAND in one heavy-run: exit 1 (capture `/home/daniebo/.cache/ide-p1-red5/red.txt`). PA3-1 appends a table with an orphan fill key `99. cat`, a partial key `1. cat`, and a full key `1. cat, 2. dog`. The orphan case fails: after Submit `allMessages` is `['All blanks correct', 'No scored activities in this lesson.']` instead of one `No scored activities in this lesson.` message. The partial and full key guards pass. Totals: 1 failed, 36 passed (37 tests), no skip. ESLint on the test file with `--max-warnings 0`: exit 0. `npx tsc --noEmit`: exit 0. Thai count 0. No product file changed by this role.
 - [x] Task: Green (PM cap, PA3 only): make PA3-1 pass; no other change. (commit ccab1781)
   - Green 2026-11-29 — route: opencode-go/muse-spark-1.3-contributor#high. Template: fill key entries filtered to rendered `.fill-input` numbers, as the match section does; an orphan fill key counts as absent (data-has-key false, no score, one summary). GREEN exits 0 (3 files, 37 tests); PROJECT_LINT, PROJECT_CHECKS, PROJECT_BUILD, PROJECT_TESTS (204 files, 3739 tests) exit 0; counts in `measure/runs/interactive_digital_export_20260408/jr-green-p1-pa3-ccab1781.log`, not here. No test file changed.
-- [~] Task: Measure — User Manual Verification 'Phase 1: Foundation — Templates & Shared Utilities' (Protocol in workflow.md)
+- [x] Task: Measure — User Manual Verification 'Phase 1: Foundation — Templates & Shared Utilities' (Protocol in workflow.md) (commit bfe93c90)
+  - Phase 1 acceptance PASS 2026-11-30 at 7f3f6a33 (phase-acceptance-p1-r4-7f3f6a33.json); reviews A, B, C PASS at 7f3f6a33 (delta) and 25ecebd5 (full); PM cap 2026-11-29 22:30 applied: PA3 was the one wrong-result item fixed; D items in measure/tech-debt.md.
 
 ## Phase 2: Standalone HTML Exporter
 
