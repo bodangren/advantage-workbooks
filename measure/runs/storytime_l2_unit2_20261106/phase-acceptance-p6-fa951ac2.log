@@ -1,0 +1,50 @@
+Final verdict: PASS.
+Phase base: 2217e11ec0ace52b45103df6ed5319b493fae783.
+Role base and audited HEAD: fa951ac230897d95ddfe542335333716bb827c5d.
+Route: openai/gpt-6.2-sol#high.
+
+Prerequisites and scope:
+- Review A round 2 passes at the audited HEAD. Commit fa951ac2 supersedes round 1. No later commit needs an exception.
+- The supplied phase range has 1073 changed paths. It contains earlier Phase 5 work and several other tracks. The audit checks the Phase 6 task commits and the remediation.
+- Phase 6 changes media, package fields, two test fixtures and a verification helper. It changes no production API, security boundary or UX. Review B/C and browser UX review do not apply; UX_REQUIRED is never.
+- The fixture order mutation and the negative guard cases supply adversarial evidence. Round 2 validates the guard at this HEAD. A separate adversarial role is unnecessary for this phase.
+- No project or track test-strategy.md exists. No applicable Measure framework contract or banned-term filter changed. Registry changes contain no claim that a Phase 6 adversarial finding was resolved.
+- The first filter command used unavailable python. The retry with python3 wrote all four filtered copies with zero Thai characters. Test stdout was filtered. A CLI help line on stderr escaped the filter; no raw week content was displayed.
+
+Fresh gates:
+- PROJECT_CHECKS: exit 0, 16 packages, zero failed checks, 12 warnings. The type check in the same command passes. Capture shell ID sh_2264bd7f5001hKesgsKk9j8HkS.
+- PROJECT_LINT: exit 0, no diagnostics. Capture shell ID sh_2264bef520015b8lnUoL6xfHBp.
+- PROJECT_TESTS: TMPDIR=/tmp, the exact plan command in one heavy-run. Vitest 5.1.2 reports 88 of 88 files and 2134 of 2134 tests passing. Duration 534.72 seconds. No F9 retry is necessary. Capture shell ID sh_2264c1077001i0H0v4IHYOV9gM.
+- Standalone tsc --noEmit: exit 0, no diagnostics. Capture shell ID sh_2264c242c001Or9cB5Kakk1gwY.
+- Top MANIFEST: 642 of 642 entries OK, exit 0. SHA-256 b822afc71de75230c3c4bcd6672c3122724b1feae8cfff9c6db6a84d1c03a014 matches. The entries are unique and cover all files except the top manifest.
+- Plan truthfulness: eight of eight completed Phase 6 task lines cite existing local commits. The Monorepo receipt commit exists in its repository.
+
+Task evidence:
+- 6.1: commit 3dd18358 records the seven songs. The fresh package check passes song media on all seven teaching weeks. The week 12 and 14 warnings name sung omissions. Week 15 has the recorded section-label parser warning.
+- 6.2: commit 367de991 records clip maps and audio approval. Final recognizer records show 252 of 252 book segments, 126 of 126 sentence clips and 84 of 86 new bank words matching. The two homophones are documented. No audio changes follow this commit.
+- 6.2 test recovery: 66f2ba6c pins the 152-row old bank prefix without removing assertions. The current 238-row bank retains that prefix. Its ID hash is 06df4d9e2141855b3dbdf864d9119a2906b34a166a81d7bc3b6a20d0ce76c5df. The full gate passes, including the two fixture files.
+- 6.3 and 6.3b: commits 1fed07d8 and 46ccf50c. The new picture hash lists agree on 133 keys. Four JPEGs and three provenance files changed; 122 JPEGs and four provenance files remain equal. All seven unit 2 teaching weeks pass book-pictures.
+- 6.4: local commits 98eec643 and cd4094e9 and Monorepo 4a1fa894c resolve. Eight package week blobs equal source 46ccf50c. All 610 non-JSON media payloads equal their current source. The only week blob difference at HEAD is the later print approval, which the publication check excludes. The PM confirms receipt and the print-only card picture decision.
+- Review A F5 remains a recorded and accepted helper limitation. The delivered files have no missing named media. No rebuild occurred.
+- 6.5: the final student PDF SHA-256 5406e3ac72c7ca31d17ac4a4c358138643bdb108e1f089b900993511bbc6cedc matches the QR report source. The guard accepts the 28 printed rows and fails on empty input with exit 2. The prior live result covers 22 distinct URLs.
+- Fresh live HEAD requests to all 22 addresses return final 200 with a matching next field. This proves the live host and the address in the sign-in redirect. It does not prove the signed-in page; the first print run retains the phone scan.
+- 6.6: 73572b6d resolves. Both project memory files are at the 50-line limit.
+- 6.7: 53c24fa0 and cd4094e9 resolve. Report, facts-changed list, PM receipt and metadata agree. The metadata actual_tasks is 71, equal to the number of phase task lines.
+- 6.8: the single active task is the checkpoint task. The PM decision gives the acceptance role its verification evidence. Close it with the checkpoint after this PASS.
+
+A5: the plan records the historic failed tests as failures and the successful retries as successes. The current aggregate test command exits 0. No unresolved false passing claim applies.
+
+Final HEAD: fa951ac230897d95ddfe542335333716bb827c5d. No tracked dashboard, content or current track file differs from HEAD. No commit made.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: storytime_l2_unit2_20261106
+phase: Phase 6: Hand-offs (2026-12-01 to 2026-12-09)
+commits: none
+tests_run: PROJECT_CHECKS PASS 16 packages 0 failed 12 warnings; PROJECT_LINT PASS; PROJECT_TESTS PASS 88 files 2134 tests; tsc PASS; manifest PASS 642/642; task references PASS 8/8; live QR HEAD PASS 22/22
+files_changed: measure/runs/storytime_l2_unit2_20261106/phase-acceptance-p6-fa951ac2.json; measure/runs/storytime_l2_unit2_20261106/phase-acceptance-p6-fa951ac2.log
+plan_updates: none
+known_failures: none; the recorded warnings and first-print-run phone check remain as specified
+handoff: Close Task 6.8 with the checkpoint commit per the PM decision and precedent. Continue to final acceptance and closeout.
+END_MEASURE_AGENT_RESULT
