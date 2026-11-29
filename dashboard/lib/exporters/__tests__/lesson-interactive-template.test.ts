@@ -658,3 +658,228 @@ describe('lesson-interactive.html round 2 remediation', () => {
     }
   });
 });
+
+/**
+ * Escalated third remediation round (Review A r3 F2 / Review C r3 F25).
+ * The table drives two and three rendered pairs with a partial key, a full key,
+ * and a key that names no rendered word. Guards that already pass at the role
+ * base are named in each test. Every fixture is English and synthetic.
+ */
+interface PartialKeyCase {
+  label: string;
+  pairCount: 2 | 3;
+  key: string;
+  keyedWord: number | null;
+  unkeyedWord: number | null;
+  keyedDefLetter: string;
+  keyedTotal: number;
+  correctPairs: Array<[number, string]>;
+  extraPair: [number, string] | null;
+}
+
+const PARTIAL_PAIRS = [
+  ...MATCH_PAIRS,
+  { number: 3, word: 'bird', letter: 'c', definition: 'a small animal with wings' },
+];
+
+const PARTIAL_KEY_CASES: PartialKeyCase[] = [
+  { label: 'two pairs / partial key', pairCount: 2, key: '1. a', keyedWord: 1, unkeyedWord: 2, keyedDefLetter: 'a', keyedTotal: 1, correctPairs: [[1, 'a']], extraPair: [2, 'b'] },
+  { label: 'three pairs / partial key', pairCount: 3, key: '1. a', keyedWord: 1, unkeyedWord: 2, keyedDefLetter: 'a', keyedTotal: 1, correctPairs: [[1, 'a']], extraPair: [2, 'b'] },
+  { label: 'two pairs / full key', pairCount: 2, key: '1. a, 2. b', keyedWord: 1, unkeyedWord: null, keyedDefLetter: 'a', keyedTotal: 2, correctPairs: [[1, 'a'], [2, 'b']], extraPair: null },
+  { label: 'three pairs / two-key form', pairCount: 3, key: '1. a, 2. b', keyedWord: 1, unkeyedWord: 3, keyedDefLetter: 'a', keyedTotal: 2, correctPairs: [[1, 'a'], [2, 'b']], extraPair: [3, 'c'] },
+  { label: 'two pairs / orphan key', pairCount: 2, key: '99. a', keyedWord: null, unkeyedWord: 2, keyedDefLetter: 'a', keyedTotal: 0, correctPairs: [], extraPair: [2, 'b'] },
+  { label: 'three pairs / orphan key', pairCount: 3, key: '99. a', keyedWord: null, unkeyedWord: 2, keyedDefLetter: 'a', keyedTotal: 0, correctPairs: [], extraPair: [2, 'b'] },
+];
+
+function partialLesson(testCase: PartialKeyCase): LessonFixture {
+  return makeLesson({
+    vocab_match: PARTIAL_PAIRS.slice(0, testCase.pairCount),
+    vocab_match_answer_string: testCase.key,
+  });
+}
+
+function hasWrongLabel(card: AnyElement): boolean {
+  return /wrong/i.test(card.getAttribute('aria-label') ?? '');
+}
+
+function hasCorrectnessLabel(card: AnyElement): boolean {
+  return /matched|wrong|correct/i.test(card.getAttribute('aria-label') ?? '');
+}
+
+function visibleMessages(doc: Document, selector: string): string[] {
+  return Array.from(doc.querySelectorAll(selector))
+    .filter(element => !(element as AnyElement).hidden)
+    .map(element => ((element as AnyElement).textContent ?? '').trim())
+    .filter(text => text.length > 0);
+}
+
+function matchSummary(doc: Document): string[] {
+  return visibleMessages(doc, '[data-match-section] .mc-result');
+}
+
+function allMessages(doc: Document): string[] {
+  return visibleMessages(doc, '.score-box, .mc-result');
+}
+
+describe('lesson-interactive.html round 3 remediation (escalated)', () => {
+  it('R4-1 (A-F2 / C-F25): an unkeyed word paired with a keyed definition stays neutral before and after Submit', () => {
+    for (const testCase of PARTIAL_KEY_CASES.filter(c => c.unkeyedWord !== null)) {
+      const page = loadPage(render(partialLesson(testCase)));
+      try {
+        expect(page.errors, testCase.label).toEqual([]);
+        const unkeyed = wordCard(page.document, testCase.unkeyedWord!);
+        const keyedDef = definitionCard(page.document, testCase.keyedDefLetter);
+        unkeyed.click();
+        keyedDef.click();
+
+        // Guard that passes at the role base: a pair without correctness feedback.
+        for (const card of [unkeyed, keyedDef]) {
+          expect(isPaired(card), `${testCase.label}: paired before Submit`).toBe(true);
+          expect(card.classList.contains('wrong'), `${testCase.label}: neutral before Submit`).toBe(false);
+          expect(hasWrongLabel(card), `${testCase.label}: no wrong label before Submit`).toBe(false);
+        }
+
+        submit(page.document);
+
+        // Guard that passes at the role base: the score counts rendered words named by the key.
+        expect(scoreText(page.document), `${testCase.label}: keyed-only score`).toBe(
+          testCase.keyedTotal === 0
+            ? 'No scored activities in this lesson.'
+            : `Score: 0 / ${testCase.keyedTotal}`,
+        );
+        // Fails at HEAD for a partial key: Submit marks the keyed definition
+        // that an unkeyed word already holds as a neutral partner.
+        for (const card of [unkeyed, keyedDef]) {
+          expect(card.classList.contains('wrong'), `${testCase.label}: no wrong after Submit`).toBe(false);
+          expect(hasWrongLabel(card), `${testCase.label}: no wrong aria-label after Submit`).toBe(false);
+          expect(isPaired(card), `${testCase.label}: paired after Submit`).toBe(true);
+        }
+      } finally {
+        page.close();
+      }
+    }
+  });
+
+  it('R4-2 (A-F2 / C-F25): an unkeyed pair after Submit and a later re-pair leave no stale wrong state', () => {
+    for (const testCase of PARTIAL_KEY_CASES) {
+      const afterSubmit = loadPage(render(partialLesson(testCase)));
+      try {
+        expect(afterSubmit.errors, testCase.label).toEqual([]);
+        submit(afterSubmit.document);
+        const word = wordCard(afterSubmit.document, testCase.unkeyedWord ?? 1);
+        const def = definitionCard(afterSubmit.document, testCase.unkeyedWord === null ? 'a' : 'b');
+        word.click();
+        def.click();
+        expect(isPaired(word), `${testCase.label}: word paired after Submit`).toBe(true);
+        expect(isPaired(def), `${testCase.label}: definition paired after Submit`).toBe(true);
+        // Guard that passes at the role base: the first tap clears a Submit mark.
+        expect(word.classList.contains('wrong'), `${testCase.label}: no wrong on word`).toBe(false);
+        expect(def.classList.contains('wrong'), `${testCase.label}: no wrong on definition`).toBe(false);
+        expect(hasWrongLabel(word), `${testCase.label}: no wrong label on word`).toBe(false);
+        expect(hasWrongLabel(def), `${testCase.label}: no wrong label on definition`).toBe(false);
+      } finally {
+        afterSubmit.close();
+      }
+
+      if (testCase.unkeyedWord === null) { continue; }
+      const rePair = loadPage(render(partialLesson(testCase)));
+      try {
+        expect(rePair.errors, testCase.label).toEqual([]);
+        const word = wordCard(rePair.document, testCase.unkeyedWord!);
+        const oldDef = definitionCard(rePair.document, testCase.keyedDefLetter);
+        const newDef = definitionCard(rePair.document, 'b');
+        word.click();
+        oldDef.click();
+        submit(rePair.document);
+        // Guard that passes at the role base: the keyed word without its partner is marked.
+        if (testCase.keyedWord !== null) {
+          expect(wordCard(rePair.document, testCase.keyedWord!).classList.contains('wrong'), `${testCase.label}: keyed word marked`).toBe(true);
+        }
+        word.click();
+        newDef.click();
+        expect(isPaired(newDef), `${testCase.label}: new partner paired`).toBe(true);
+        expect(oldDef.classList.contains('paired'), `${testCase.label}: released card unpaired`).toBe(false);
+        expect(oldDef.hasAttribute('data-paired'), `${testCase.label}: released flag gone`).toBe(false);
+        // Fails at HEAD for a partial key: releasePartner removes the label but
+        // leaves the wrong class that Submit added to the keyed definition.
+        expect(oldDef.classList.contains('wrong'), `${testCase.label}: no stale wrong`).toBe(false);
+        expect(hasWrongLabel(oldDef), `${testCase.label}: no stale wrong aria-label`).toBe(false);
+      } finally {
+        rePair.close();
+      }
+    }
+  });
+
+  it('R4-3 (A-F2 / C-F25): a correct keyed pair with an unkeyed pair scores keyed items and yields one summary', () => {
+    for (const testCase of PARTIAL_KEY_CASES) {
+      const page = loadPage(render(partialLesson(testCase)));
+      try {
+        expect(page.errors, testCase.label).toEqual([]);
+        for (const [number, letter] of testCase.correctPairs) {
+          wordCard(page.document, number).click();
+          definitionCard(page.document, letter).click();
+        }
+        if (testCase.extraPair) {
+          wordCard(page.document, testCase.extraPair[0]).click();
+          definitionCard(page.document, testCase.extraPair[1]).click();
+        }
+        submit(page.document);
+        if (testCase.keyedTotal > 0) {
+          // Guard that passes at the role base: the correct keyed pairs score
+          // and an unkeyed pair does not add a scoreable item.
+          expect(scoreText(page.document), `${testCase.label}: keyed-only score`).toBe(
+            `Score: ${testCase.keyedTotal} / ${testCase.keyedTotal}`,
+          );
+          expect(matchSummary(page.document), `${testCase.label}: one match summary`).toEqual(['All pairs matched']);
+          expect(allMessages(page.document).some(m => /no scored activities/i.test(m)), `${testCase.label}: no empty-score message`).toBe(false);
+        } else {
+          // Fails at HEAD: keyedMatched === keyedTotal === 0 still prints
+          // "All pairs matched" beside "No scored activities in this lesson."
+          expect(allMessages(page.document), `${testCase.label}: exactly one summary message`).toEqual([
+            'No scored activities in this lesson.',
+          ]);
+        }
+      } finally {
+        page.close();
+      }
+    }
+  });
+
+  it('R4-4 (A-F2 / C-F25): a key with no rendered word is absent: no score, no feedback, one summary', () => {
+    for (const testCase of PARTIAL_KEY_CASES.filter(c => c.key === '99. a')) {
+      const page = loadPage(render(partialLesson(testCase)));
+      try {
+        expect(page.errors, testCase.label).toEqual([]);
+        const section = page.document.querySelector('[data-match-section]') as AnyElement;
+        // Fails at HEAD: parsePairs accepts "99. a", so the section claims a key.
+        expect(section.getAttribute('data-has-key'), `${testCase.label}: key absent`).toBe('false');
+
+        const word = wordCard(page.document, testCase.unkeyedWord!);
+        const def = definitionCard(page.document, 'a');
+        word.click();
+        def.click();
+        for (const card of [word, def]) {
+          // Guard that passes at the role base: no key means no correctness feedback.
+          expect(card.classList.contains('matched'), `${testCase.label}: no matched`).toBe(false);
+          expect(card.classList.contains('wrong'), `${testCase.label}: no wrong`).toBe(false);
+          expect(hasCorrectnessLabel(card), `${testCase.label}: no correctness label`).toBe(false);
+          expect(isPaired(card), `${testCase.label}: neutral pair`).toBe(true);
+        }
+
+        submit(page.document);
+        expect(scoreText(page.document), `${testCase.label}: no score`).toBe('No scored activities in this lesson.');
+        // Fails at HEAD: the match summary is shown with "All pairs matched".
+        expect(matchSummary(page.document), `${testCase.label}: no match feedback`).toEqual([]);
+        expect(allMessages(page.document), `${testCase.label}: exactly one summary`).toEqual([
+          'No scored activities in this lesson.',
+        ]);
+        for (const card of [word, def]) {
+          expect(card.classList.contains('wrong'), `${testCase.label}: no wrong after Submit`).toBe(false);
+          expect(hasCorrectnessLabel(card), `${testCase.label}: no correctness label after Submit`).toBe(false);
+        }
+      } finally {
+        page.close();
+      }
+    }
+  });
+});
