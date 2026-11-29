@@ -1471,3 +1471,7 @@ _Blast radius: `COVER_BOOKS` (`lib/covers/catalogue.ts`, `schema.ts`, `check.ts`
 - [x] Task: update `measure/tech-debt.md` and `measure/lessons-learned.md` (50 lines or less each). Send the "facts changed" list to the PM session (price, date, status, numbers, names; an empty list is a valid answer).
     - Evidence (2026-11-16, Green role minimax-cn-coding-plan/MiniMax-M3.1-Flash; role base a791b112): measure/tech-debt.md holds 50 lines and measure/lessons-learned.md holds 50 lines, both at or below the 50-line limit; one tech-debt row and one lessons-learned entry were merged to make room, and the new tech-debt row of this track holds the three parked items. Facts changed: date - the print order of 2026-11-25 is off, print after the new year (2027), no date; status - the track is parked until the print order; names - A3 reader list folder storytime-l2-u1-a3-readers-r6-v4 (MANIFEST f57953f3); numbers - none; price - none. The orchestrator sends it to the PM on 2026-11-16.
 - [x] Task: set `actual_tasks` and the deviation notes in `metadata.json` (PM decision 2026-11-27). Final acceptance and closeout run after the print order (2027-01-05 spend gate). Evidence: metadata.json, commit ac2b8b11
+
+## First print run (after the print order, 2027-01-05)
+
+- [ ] Task: at the first print run, a person scans one printed page of each week 9 to 15 of the Storytime Level 2 unit 2 student book with a phone and opens /th/st/2/16 (PM 2026-11-29 14:40; moved from storytime_l2_unit2_20261106 Task 6.5).

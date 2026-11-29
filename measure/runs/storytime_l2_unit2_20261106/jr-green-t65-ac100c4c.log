@@ -1,0 +1,33 @@
+Jr Green, Tasks 6.4, 6.5, 6.7, track storytime_l2_unit2_20261106, Phase 6. Route claude-agent/sonnet#high (the PM Thai rule precedes the ra-quota route trial). 2026-11-29.
+role_base_sha ac100c4c50a17b3af3b18d5c48e86d96ddac9c9c. Commit 1 (runs): 53c24fa0.
+
+Decoder: the repo decoder dashboard/lib/storytime/print/qr-check.ts (jsQR), run with tsx. zbarimg and pyzbar are not installed.
+Source: ~/Desktop/print-ready/storytime/final-l2u2-2026-11-29/student-book/Storytime-Advantage-L2-U2-Student-Book-v7_PDFX-1a.pdf (SHA-256 5406e3ac...).
+Render: pdftoppm -r 300 on the 21 pages of t57-qr-report.txt, one heavy-run (HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400), PNGs under /home/daniebo/.cache/u2-t65/.
+Result: 28 of 28 printed codes decoded (4 for each week 9 to 15). 22 distinct addresses (21 printed, 1 built for week 16). Every address: 307 to /th/sign-in?next=<address>, final 200.
+
+Week | pages | codes | final | match | result
+9  | 7,10,16    | 4 of 4 | 200 x3 | next= of final URL and hidden next field name /th/st/2/9?part=song|book|decodable | PASS
+10 | 25,28,34   | 4 of 4 | 200 x3 | same, week 10 | PASS
+11 | 43,46,52   | 4 of 4 | 200 x3 | same, week 11 | PASS
+12 | 61,64,70   | 4 of 4 | 200 x3 | same, week 12 | PASS
+13 | 79,82,88   | 4 of 4 | 200 x3 | same, week 13 | PASS
+14 | 97,100,106 | 4 of 4 | 200 x3 | same, week 14 | PASS
+15 | 115,118,124| 4 of 4 | 200 x3 | same, week 15 | PASS
+16 | none (no printed code, address built /th/st/2/16) | n/a | 200 | same, week 16 | PASS
+Limit: the control /th/st/2/99 (no such week) gives the same chain and 200, because the sign-in gate answers before any week lookup. The check proves the host and the week in the printed address. It does not prove the signed-in page.
+
+Thai counts: t65-qr-live.txt 0, t65-qr-live.md 0, report.md 0. unit 2 plan.md 5 before, 5 after. print-track plan.md 302 before, 302 after (4 lines added at the end: section "First print run" with the phone-scan task).
+metadata.json: actual_tasks 71 by the Task 6.7 method (task lines of the phase sections, Waits excluded; computed 71); updated_at 2026-11-29 already; no change.
+Task 6.8 untouched ([ ]).
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: storytime_l2_unit2_20261106
+phase: Phase 6: Hand-offs
+tasks: 6.4 [x], 6.5 [x], 6.7 [x]
+route: claude-agent/sonnet#high
+role_base_sha: ac100c4c50a17b3af3b18d5c48e86d96ddac9c9c
+commits: 53c24fa0 (runs); commit 2 (plan) follows, see git log
+END_MEASURE_AGENT_RESULT
