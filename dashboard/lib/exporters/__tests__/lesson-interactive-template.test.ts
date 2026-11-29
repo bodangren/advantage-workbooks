@@ -885,3 +885,91 @@ describe('lesson-interactive.html round 3 remediation (escalated)', () => {
     }
   });
 });
+
+/**
+ * PM cap 2026-11-29, wrong-result item PA3. An orphan fill key names no rendered
+ * blank. The fill activity must then count as absent, like an unparseable key.
+ * The table keeps a partial key and a full key as guards that already hold.
+ * All fixtures are English and synthetic. No lesson JSON file is read.
+ */
+interface FillKeyCase {
+  label: string;
+  blanks: number[];
+  key: string;
+  answers: Record<number, string>;
+  expectedHasKey: string;
+  expectedFillSummary: string[];
+  expectedMessages: string[];
+  expectedScore: string;
+}
+
+const FILL_KEY_CASES: FillKeyCase[] = [
+  {
+    label: 'orphan fill key',
+    blanks: [1],
+    key: '99. cat',
+    answers: { 1: 'cat' },
+    expectedHasKey: 'false',
+    expectedFillSummary: [],
+    expectedMessages: ['No scored activities in this lesson.'],
+    expectedScore: 'No scored activities in this lesson.',
+  },
+  {
+    label: 'partial fill key',
+    blanks: [1, 2],
+    key: '1. cat',
+    answers: { 1: 'cat', 2: 'dog' },
+    expectedHasKey: 'true',
+    expectedFillSummary: ['All blanks correct'],
+    expectedMessages: ['All blanks correct', 'Score: 1 / 1'],
+    expectedScore: 'Score: 1 / 1',
+  },
+  {
+    label: 'full fill key',
+    blanks: [1, 2],
+    key: '1. cat, 2. dog',
+    answers: { 1: 'cat', 2: 'dog' },
+    expectedHasKey: 'true',
+    expectedFillSummary: ['All blanks correct'],
+    expectedMessages: ['All blanks correct', 'Score: 2 / 2'],
+    expectedScore: 'Score: 2 / 2',
+  },
+];
+
+describe('lesson-interactive.html PM cap PA3 (orphan fill key)', () => {
+  it('PA3-1 (wrong-result): an orphan fill key gives one summary and counts as absent; partial and full keys score', () => {
+    for (const testCase of FILL_KEY_CASES) {
+      const lesson = makeLesson({
+        vocab_fill: testCase.blanks.map(number => ({
+          number,
+          sentence: `A <span class="blank"></span> blank ${number}.`,
+        })),
+        vocab_fill_answer_string: testCase.key,
+      });
+      const page = loadPage(render(lesson));
+      try {
+        expect(page.errors, testCase.label).toEqual([]);
+        const inputs = page.document.querySelectorAll('[data-fill-section] .fill-input');
+        for (let i = 0; i < inputs.length; i += 1) {
+          const input = inputs[i] as AnyElement;
+          input.value = testCase.answers[Number(input.getAttribute('data-number'))] ?? '';
+        }
+        submit(page.document);
+
+        // Fails at HEAD for the orphan key: parseFill keeps "99. cat", so
+        // Submit prints "All blanks correct" beside "No scored activities".
+        expect(allMessages(page.document), `${testCase.label}: exactly one summary message`)
+          .toEqual(testCase.expectedMessages);
+        expect(visibleMessages(page.document, '[data-fill-section] .mc-result'), `${testCase.label}: fill summary`)
+          .toEqual(testCase.expectedFillSummary);
+        expect(scoreText(page.document), `${testCase.label}: score box`).toBe(testCase.expectedScore);
+        // An orphan key must count as absent, as the match section already does.
+        const section = page.document.querySelector('[data-fill-section]') as AnyElement;
+        expect(section.getAttribute('data-has-key'), `${testCase.label}: key applicability`)
+          .toBe(testCase.expectedHasKey);
+      } finally {
+        page.close();
+      }
+    }
+  });
+});
