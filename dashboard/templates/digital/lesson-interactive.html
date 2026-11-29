@@ -334,9 +334,21 @@
     // Fill in the blanks: move each input onto its blank marker so the input
     // sits inside the sentence. Sentences without a marker keep the trailing input.
     var fillSection = root.querySelector('[data-fill-section]');
-    var fillKey = fillSection ? parseFill(fillSection.getAttribute('data-fill-key')) : {};
-    var fillScored = !!fillSection && Object.keys(fillKey).length > 0;
+    var fillKey = {};
+    var fillScored = false;
     if (fillSection) {
+      var renderedFillNums = {};
+      var renderedInputs = fillSection.querySelectorAll('.fill-input');
+      Array.prototype.forEach.call(renderedInputs, function (input) {
+        renderedFillNums[input.getAttribute('data-number')] = true;
+      });
+      var rawFillKey = parseFill(fillSection.getAttribute('data-fill-key'));
+      for (var fillNum in rawFillKey) {
+        if (Object.prototype.hasOwnProperty.call(rawFillKey, fillNum) && renderedFillNums[fillNum]) {
+          fillKey[fillNum] = rawFillKey[fillNum];
+        }
+      }
+      fillScored = Object.keys(fillKey).length > 0;
       fillSection.setAttribute('data-has-key', fillScored ? 'true' : 'false');
       var fillParas = fillSection.querySelectorAll('p');
       Array.prototype.forEach.call(fillParas, function (para) {
