@@ -32,15 +32,24 @@ T11 C-F6/C-F4: match-word, match-definition, fill-input and submit-button declar
 
 Green hand-off: Green keeps both test files unchanged, edits only the template and the CSS for behavior, fixes the npm audit with the override, and records the Review C scope override. Phase 3 owns SCORM init, commit and finish. Phase 2 owns the document shell requirements named in plan.md.
 
+Red retry 2026-11-29, T9 contradiction reported by Green in jr-green-p1-r2-51de679f.log.
+Green found that T9 paired word 2 with definition b under key '1. a, 2. b'. That pair is key-correct, so T1 and spec section 6 require matched, not wrong. No implementation can satisfy both. This role changed only T9 inside lesson-interactive-template.test.ts. The fixture now holds three pairs with key '1. a, 2. b, 3. c', and the second attempt pairs word 2 with definition c. The key gives word 2 to b, so word 2 with c is wrong under the key and both cards stay selectable. T9 still pins the instruction text, aria-pressed initial and resolved states, the correct marker on pair 1, and the wrong marker on pair 2. No other test changed.
+
+Retry command evidence:
+1. Both remediation test files in ONE heavy-run against Green's uncommitted worktree, same RED_TEST_COMMAND form, output /home/daniebo/.cache/ide-p1-red3/red3.txt: exit 0, 15 passed of 15, no failure.
+2. Scratch HEAD-template proof. `git show HEAD:dashboard/templates/digital/lesson-interactive.html` wrote /home/daniebo/.cache/ide-p1-red3/lesson-interactive.html. A temporary probe test pointed at that file and ran with `-t T9` in one heavy-run: exit 1, 1 failed and 12 skipped. The failure is the instruction assertion at probe line 411. The committed HEAD template has no instruction paragraph (template line 45 in the committed file holds only the h2), no aria-pressed attribute on its match buttons, and no markCard helper, so the later T9 assertions also hold no Red implementation. The temporary probe file was deleted after the run.
+3. ESLint on the fixed test file with --max-warnings 0: exit 0.
+4. Green's worktree files (template, shared-styles.ts, package.json, package-lock.json) and the unrelated tracked modifications stay unstaged and uncommitted. No push.
+
 MEASURE_AGENT_RESULT
 role: mid-red
 status: pass
 track: interactive_digital_export_20260408
 phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
-commits: 99a6350e28d0b786256c2de94f1c8544d66c28be (tests); HEAD (this plan+log commit)
-tests_run: RED_TEST_COMMAND exit 1, 12 failed and 3 passed of 15; ESLint exit 0; tsc --noEmit exit 0
+commits: 99a6350e28d0b786256c2de94f1c8544d66c28be (first Red tests); f815530b23467d1fc228a1c50be88e84abe49cca (T9 retry test); HEAD (this plan+log commit)
+tests_run: worktree heavy-run exit 0, 15 passed of 15; HEAD-template T9 probe exit 1, 1 failed; ESLint exit 0; original Red run exit 1, 12 failed and 3 passed
 files_changed: dashboard/lib/exporters/__tests__/lesson-interactive-template.test.ts, dashboard/lib/exporters/__tests__/shared-styles-touch.test.ts, measure/tracks/interactive_digital_export_20260408/plan.md, measure/runs/interactive_digital_export_20260408/mid-red-p1-r2-99a6350e.log
-plan_updates: Red remediation task [x] with commit 99a6350e and one indented Red evidence line; Green remediation task [~] as hand-off; Phase 2 strategy note for Review C F11
-known_failures: T1, T2 hyphen forms, T3, T4, T5, T6, T7, T8a, T8b, T9, T11 min-height. Guards that pass: T2 dot form, T10 class contract, T11 fill font-size.
-handoff: Green role fixes template and CSS and the npm override; Phase 2 pins the document shell; Phase 3 pins SCORM lifecycle. Unrelated storytime run files stay untouched and uncommitted.
+plan_updates: Red remediation task keeps [x] and gains a Red retry sub-line for the T9 contradiction; Green remediation task stays [~] as hand-off; Phase 2 strategy note for Review C F11 stays in place
+known_failures: T9 fails at the committed HEAD template at the instruction assertion. All 15 remediation tests pass against Green's uncommitted worktree. The original Red failures (T1 to T8b, T11) are fixed in that worktree but not committed.
+handoff: Green commits the worktree implementation and records the Review C scope override; Phase 2 pins the document shell; Phase 3 pins SCORM lifecycle. Unrelated storytime and primary_v2_look files stay untouched and uncommitted. No question is blocked.
 END_MEASURE_AGENT_RESULT
