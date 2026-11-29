@@ -17,6 +17,13 @@ Use JSDoc for all exported functions. Describe params and returns without repeat
 
 `graph.db` is at the repo root. To rebuild it, run `repo-graph scan . ./graph.db`.
 
+## Tests
+
+Vitest 5.1 runs in `dashboard/`. These two lines are rules (PM order, 2026-11-29).
+
+* **Inner loops:** In a Red or Green inner loop, run `npx vitest run --changed <role_base_sha>` (or `--since-last-run`) in `dashboard/`. Vitest then runs only the tests that a change can affect. A test that reads a content file with `fs` is not tracked, so name that test file in the command.
+* **Gates:** A Green gate, a phase acceptance, and `PROJECT_TESTS` keep the full suite. Do not use `--changed` or `--since-last-run` there.
+
 ## Critical Agent Knowledge
 * **Schema Truth:** `dashboard/lib/workbook-schema.ts` (Zod) is the definitive data structure.
 * **Strict Validation:** The compiler fails on missing fields. Validate every JSON change.
