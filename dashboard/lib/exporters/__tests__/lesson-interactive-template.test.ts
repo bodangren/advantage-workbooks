@@ -467,3 +467,194 @@ describe('template-to-CSS class contract', () => {
     expect(missing).toEqual([]);
   });
 });
+
+/**
+ * Round 2 remediation tests. Each new test below fails at the role base for the
+ * finding named in its title. Fixtures stay English and synthetic. No test
+ * reads a lesson JSON file.
+ */
+describe('lesson-interactive.html round 2 remediation', () => {
+  it('R3-1 (A-F2): a partial key scores and summarises keyed items only; unkeyed pairs stay neutral', () => {
+    const lesson = makeLesson({
+      vocab_match: MATCH_PAIRS,
+      vocab_match_answer_string: '1. a',
+    });
+    const page = loadPage(render(lesson));
+    try {
+      expect(page.errors).toEqual([]);
+      wordCard(page.document, 1).click();
+      definitionCard(page.document, 'a').click();
+      submit(page.document);
+
+      // Guard that already holds at the role base: the keyed pair is the only scoreable item.
+      expect(scoreText(page.document)).toBe('Score: 1 / 1');
+      const matchResult = page.document.querySelector('[data-match-section] .mc-result') as AnyElement;
+      expect(matchResult.hidden).toBe(false);
+      expect((matchResult.textContent ?? '').toLowerCase()).not.toContain('unmatched');
+
+      wordCard(page.document, 2).click();
+      definitionCard(page.document, 'b').click();
+      expect(isPaired(wordCard(page.document, 2))).toBe(true);
+      expect(isPaired(definitionCard(page.document, 'b'))).toBe(true);
+      for (const card of [wordCard(page.document, 2), definitionCard(page.document, 'b')]) {
+        expect(card.classList.contains('wrong')).toBe(false);
+        expect(card.classList.contains('matched')).toBe(false);
+      }
+    } finally {
+      page.close();
+    }
+  });
+
+  it('R3-2 (A-F9, C-F8): a tap clears a Submit mark and lets the student pair and rescore', () => {
+    const lesson = makeLesson({
+      vocab_match: MATCH_PAIRS,
+      vocab_match_answer_string: '1. a, 2. b',
+    });
+    const page = loadPage(render(lesson));
+    try {
+      expect(page.errors).toEqual([]);
+      wordCard(page.document, 1).click();
+      definitionCard(page.document, 'a').click();
+      submit(page.document);
+      // Guard: one right, one open, so the open pair is marked by Submit.
+      expect(scoreText(page.document)).toBe('Score: 1 / 2');
+
+      const w2 = wordCard(page.document, 2);
+      const dB = definitionCard(page.document, 'b');
+      expect(w2.classList.contains('wrong')).toBe(true);
+      expect(dB.classList.contains('wrong')).toBe(true);
+
+      w2.click();
+      dB.click();
+      expect(w2.classList.contains('wrong')).toBe(false);
+      expect(dB.classList.contains('wrong')).toBe(false);
+      expect(w2.classList.contains('matched')).toBe(true);
+      expect(dB.classList.contains('matched')).toBe(true);
+      expect(w2.getAttribute('aria-pressed')).toBe('false');
+
+      submit(page.document);
+      expect(scoreText(page.document)).toBe('Score: 2 / 2');
+      const stillWrong = page.document.querySelectorAll('.match-word.wrong, .match-definition.wrong');
+      expect(stillWrong.length).toBe(0);
+    } finally {
+      page.close();
+    }
+  });
+
+  it('R3-3 (A-F9): Submit during a wrong flash cancels the flash and keeps every Submit mark', () => {
+    const lesson = makeLesson({
+      vocab_match: MATCH_PAIRS,
+      vocab_match_answer_string: '1. a, 2. b',
+    });
+    const timers = new Map<number, () => void>();
+    let nextTimer = 0;
+    const page = loadPage(render(lesson), window => {
+      window.setTimeout = (fn: () => void, ms: number) => {
+        if (ms === 1500) {
+          nextTimer += 1;
+          timers.set(nextTimer, fn);
+          return nextTimer;
+        }
+        return 0;
+      };
+      window.clearTimeout = (id: number) => { timers.delete(id); };
+    });
+    try {
+      expect(page.errors).toEqual([]);
+      const w1 = wordCard(page.document, 1);
+      const dB = definitionCard(page.document, 'b');
+      w1.click();
+      dB.click();
+      expect(w1.classList.contains('wrong')).toBe(true);
+      expect(timers.size).toBe(1);
+
+      submit(page.document);
+      const scoreBeforeFlash = scoreText(page.document);
+      expect(scoreBeforeFlash).toBe('Score: 0 / 2');
+
+      for (const callback of Array.from(timers.values())) { callback(); }
+
+      const w2 = wordCard(page.document, 2);
+      const dA = definitionCard(page.document, 'a');
+      for (const card of [w1, w2, dA, dB]) {
+        expect(card.classList.contains('wrong'), 'a Submit mark survives the flash').toBe(true);
+      }
+      expect(scoreText(page.document)).toBe(scoreBeforeFlash);
+    } finally {
+      page.close();
+    }
+  });
+
+  it('R3-4 (A-F10): with no key, re-pairing a word or a definition releases its previous partner', () => {
+    const lesson = makeLesson({ vocab_match: MATCH_PAIRS });
+
+    const rePairWord = loadPage(render(lesson));
+    try {
+      expect(rePairWord.errors).toEqual([]);
+      const w1 = wordCard(rePairWord.document, 1);
+      const dA = definitionCard(rePairWord.document, 'a');
+      const dB = definitionCard(rePairWord.document, 'b');
+      w1.click();
+      dA.click();
+      expect(isPaired(w1)).toBe(true);
+      expect(isPaired(dA)).toBe(true);
+      w1.click();
+      dB.click();
+      expect(isPaired(dA), 'the old definition is released').toBe(false);
+      expect(isPaired(dB)).toBe(true);
+      expect(isPaired(w1)).toBe(true);
+    } finally {
+      rePairWord.close();
+    }
+
+    const rePairDefinition = loadPage(render(lesson));
+    try {
+      expect(rePairDefinition.errors).toEqual([]);
+      const w1 = wordCard(rePairDefinition.document, 1);
+      const w2 = wordCard(rePairDefinition.document, 2);
+      const dB = definitionCard(rePairDefinition.document, 'b');
+      w2.click();
+      dB.click();
+      expect(isPaired(w2)).toBe(true);
+      w1.click();
+      dB.click();
+      expect(isPaired(w2), 'the old word is released').toBe(false);
+      expect(isPaired(w1)).toBe(true);
+      expect(isPaired(dB)).toBe(true);
+    } finally {
+      rePairDefinition.close();
+    }
+  });
+
+  it('R3-7 (Review C new nit): a focused selected card keeps a marker distinct from the focus ring', () => {
+    const lesson = makeLesson({
+      vocab_match: MATCH_PAIRS,
+      vocab_match_answer_string: '1. a, 2. b',
+    });
+    const page = loadPage(render(lesson));
+    try {
+      expect(page.errors).toEqual([]);
+      const w1 = wordCard(page.document, 1);
+      w1.click();
+      expect(w1.classList.contains('selected')).toBe(true);
+      expect(w1.getAttribute('aria-pressed')).toBe('true');
+
+      // The selected state must carry its own marker when :focus-visible applies.
+      const rules = /([^{}]+)\{([^{}]*)\}/g;
+      const distinct: string[] = [];
+      let rule: RegExpExecArray | null = rules.exec(getDigitalExportCss());
+      while (rule) {
+        const selector = rule[1];
+        if (selector.includes(':focus-visible')
+            && (/\.selected\b/.test(selector) || /aria-pressed/.test(selector))
+            && /(box-shadow|outline)/i.test(rule[2])) {
+          distinct.push(selector.trim());
+        }
+        rule = rules.exec(getDigitalExportCss());
+      }
+      expect(distinct, 'a selected + focus rule defines a distinct marker').not.toEqual([]);
+    } finally {
+      page.close();
+    }
+  });
+});

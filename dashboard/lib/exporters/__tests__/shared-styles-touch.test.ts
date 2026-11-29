@@ -60,4 +60,68 @@ describe('getDigitalExportCss() touch sizes', () => {
     expect(fontSize, 'fill-input font-size is declared').not.toBeNull();
     expect(fontSize!).toBeGreaterThanOrEqual(16);
   });
+
+  it('R3-6 (C-F6): every multiple-choice option label has a min-height of at least 44px', () => {
+    const height = declaredPixels(getDigitalExportCss(), 'mc-option', ['min-height', 'min-block-size']);
+    expect(height, 'mc-option min-height is declared').not.toBeNull();
+    expect(height!, 'mc-option min-height').toBeGreaterThanOrEqual(44);
+  });
+
+  it('R3-5 (C-F4): a submitted fill input keeps a declared font size of at least 16px', () => {
+    const css = getDigitalExportCss();
+    for (const classes of [['fill-input', 'feedback-correct'], ['fill-input', 'feedback-incorrect']]) {
+      const size = winningFontSizePx(css, classes);
+      expect(size, `${classes.join('.')} declares a font-size`).not.toBeNull();
+      expect(size!, `${classes.join('.')} font-size`).toBeGreaterThanOrEqual(16);
+    }
+  });
 });
+
+/**
+ * Resolve the winning font-size for an element that carries the given classes.
+ * A plain "any digit" scan would accept the 0.875rem feedback rule that loses
+ * to the 1rem input rule, so the helper applies class specificity and source
+ * order (anti-pattern A3).
+ */
+function classTokens(selector: string): string[] {
+  const cleaned = selector.replace(/\[[^\]]*\]/g, '').replace(/::?[a-zA-Z-]+(\([^)]*\))?/g, '');
+  return (cleaned.match(/\.[A-Za-z0-9_-]+/g) ?? []).map(token => token.slice(1));
+}
+
+function fontsizeInPixels(value: string): number | null {
+  const parsed = /([0-9]*\.?[0-9]+)\s*(px|rem|em|pt)\b/i.exec(value);
+  if (!parsed) { return null; }
+  const number = Number(parsed[1]);
+  switch (parsed[2].toLowerCase()) {
+    case 'px': return number;
+    case 'rem':
+    case 'em': return number * 16;
+    case 'pt': return number * (96 / 72);
+    default: return null;
+  }
+}
+
+function winningFontSizePx(css: string, classes: string[]): number | null {
+  const rules = /([^{}]+)\{([^{}]*)\}/g;
+  let best: { px: number; specificity: number; order: number } | null = null;
+  let order = 0;
+  let rule: RegExpExecArray | null = rules.exec(css);
+  while (rule) {
+    for (const selector of rule[1].split(',')) {
+      const tokens = classTokens(selector);
+      if (tokens.length === 0 || !tokens.every(token => classes.includes(token))) { continue; }
+      const ids = (selector.match(/#[\w-]+/g) ?? []).length;
+      const specificity = ids * 100 + tokens.length * 10;
+      const match = /(?:^|[;\n])\s*font-size\s*:\s*([^;}\n]+)/i.exec(rule[2]);
+      if (!match) { continue; }
+      const px = fontsizeInPixels(match[1]);
+      if (px === null) { continue; }
+      if (!best || specificity > best.specificity || (specificity === best.specificity && order > best.order)) {
+        best = { px, specificity, order };
+      }
+    }
+    order += 1;
+    rule = rules.exec(css);
+  }
+  return best ? best.px : null;
+}
