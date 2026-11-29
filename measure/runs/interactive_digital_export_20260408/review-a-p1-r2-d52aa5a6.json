@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]",
+  "baseline_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "audited_head_sha": "d52aa5a665a0c7a592291a8a4f3ddd2b5dca0950",
+  "status": "fail",
+  "summary": "All 25 exporter tests pass. Most remediation works, but partial match keys still cause incorrect feedback. Submit also prevents students from correcting unmatched pairs.",
+  "blocking_findings": [
+    "F2 [Blocker] review-a: The partial-key part of the original finding remains at dashboard/templates/digital/lesson-interactive.html:178-195,299-324. With two pairs and key '1. a', a correct first pair gives Score: 1 / 1 but Some pairs are still unmatched. Pairing the unkeyed second word with its definition also gives wrong feedback. T3 tests only garbage, not partial keys. Limit correctness feedback and the match summary to keyed items. Add a partial-key test that exercises both the keyed and unkeyed pairs.",
+    "F9 [Blocker] review-a: The remediation at dashboard/templates/digital/lesson-interactive.html:198-199,229,237,314-319 makes the wrong state permanent after Submit. A student who scores 1 / 2 cannot pair the remaining word and definition, by click or drag. No timer clears the Submit state. If Submit happens during a wrong flash, the existing timer also clears two of the four Submit markers while the score stays 0 / 2. Separate temporary feedback from Submit feedback. Pin retry, repeated Submit and Submit during a flash."
+  ],
+  "nonblocking_findings": [
+    "F8 [Nit] review-a: plan.md:45 still pins the count. Lines 50-53 add more pinned test counts. The current counts match the output, but test-strategy.md:60 and the orchestrator contract require log references instead. Line 50 also cites the missing jr-green-p1-r2-51de679f.log. The committed mid-red-p1-r2-99a6350e.log:35-40 records the retry. Cite that log and the final Green log. This is record drift, not an A5 false pass.",
+    "F10 [Major] review-a: dashboard/templates/digital/lesson-interactive.html:171-176 marks both cards paired but records no relationship or replacement. A no-key student can pair word 1 with a and then with b; both definitions remain paired with only one word. The score stays absent as required. T4 checks just one pair. Pin neutral one-to-one pairing and re-pairing in Phase 2."
+  ],
+  "evidence": [
+    "Phase base a1e5f4837f0d1360c26aad946116504b77dc0255; role base and audited HEAD d52aa5a665a0c7a592291a8a4f3ddd2b5dca0950. HEAD matched at start and end; phase ancestry passed. The reviewed product and plan paths have no worktree diff.",
+    "One independent heavy-run of the exporter test folder exited 0: 3 files and 25 tests passed. No full suite rerun, per the brief.",
+    "F1 withdrawn: T1 checks both unmatched cards and retains both matched cards. The direct probe confirms these markers. The new retry defect is F9.",
+    "F2 partially fixed: T3 proves garbage yields no match or fill feedback and Score: 0 / 1 from MC only. The partial-key probe proves the remaining defect independently.",
+    "F3 withdrawn: T4 confirms no-key pairing and no score. The new repeat-pair behavior is F10.",
+    "F4 withdrawn: T8a and T8b pin percent and zero-item behavior. An independent mixed fixture with nonsequential MC number 4, uppercase letter B, spaced fill input DOG, and hyphen match key gives Score: 3 / 4 and exactly completed plus raw 75.",
+    "F5 withdrawn: T10 reads the live template and checks a nonempty static class list against the CSS. The original CSS test still checks the dynamic state class rules.",
+    "F6 withdrawn: T5 dispatches pointerdown, pointerup and click. An independent Chrome touch emulation at 820 x 1180 gives one selected card after the word tap and two matched cards after the definition tap. No page error.",
+    "F7 withdrawn: T7 asserts the input lies between the sentence text nodes and the empty blank span is gone.",
+    "F8 not fixed: plan.md:45,50-53 contains pinned counts. The independent run and the Green scratch output confirm the counts, not a false pass.",
+    "F9 reproduction: after Submit at Score: 1 / 2, attempts to pair the remaining cards leave both wrong. The timer queue is empty. A separate Submit during a wrong flash has four wrong cards before the timer and two after it. The score stays 0 / 2.",
+    "F10 reproduction: without a key, pairing word 1 first with a and then b leaves one paired word and two paired definitions. Submit shows No scored activities in this lesson.",
+    "Two in-memory template mutants fail independent assertions equivalent to T1 and T8a: remove the unmatched word marker; replace percent with the raw count. Neither mutant changes a repository file. The wrong-pair timer probe confirms 1500 ms, clears the flash, and permits a later Score: 2 / 2.",
+    "The Red log and scratch output show the first remediation run failed 12 tests and passed 3. The T9 retry changes only its fixture and fails at the old template instruction assertion. Both test files have no diff after f815530b. The original shared-styles.test.ts has no diff after 24f67c08.",
+    "A4: the missing-template path fails the exact test -s guard with exit 1. T10 reads the file at import and asserts a nonempty class list. A3: touch-size checks parse named declarations, numbers and units; score checks match labeled text. A5: actual targeted and recorded full suite counts match the plan. No framework-wide scan applies.",
+    "Plan evidence: the stack entry precedes the dependency install. The install commit changes only the package files. The final manifest adds the two packages and the approved override. No pre-phase version line is removed. npm ls confirms archiver and @types/archiver 8.0.0 and readdir-glob 4.0.0. ESM ZipArchive smoke passes.",
+    "The final Green log records lint, checks, audit and build. The full suite scratch output reports 204 files and 3727 tests passed. The first Red scratch output and final Green scratch output match their log summaries. These records do not constitute independent reruns of those gates.",
+    "The phase diff contains 13 paths, no print schema, renderer, print template, registry or orchestration script changes. Nine automated tasks cite commits in the phase range; manual verification remains open. git diff --check passed.",
+    "repo-graph inspect, callers and deps return no matches for getDigitalExportCss because the graph predates the symbol. git grep on audited HEAD finds only its test callers. No production caller or existing contract changes.",
+    "Phase 2 must retain exporter integration tests for multi-lesson isolation, all key cases, both drag directions, real tablet taps, score totals, omission of empty activities, rendering of text and blank placement, output escaping, one CSS block and print isolation. Phase 3 must pin SCORM lifecycle, score bounds and LMS absence."
+  ],
+  "commands": [
+    "git rev-parse HEAD a1e5f483; git diff --name-status a1e5f483..HEAD; git log --oneline a1e5f483..HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1'",
+    "git diff 24f67c08..HEAD -- dashboard/lib/exporters/__tests__/shared-styles.test.ts; git diff f815530b..HEAD -- dashboard/lib/exporters/__tests__",
+    "git diff a1e5f483..HEAD -- dashboard/package.json measure/tech-stack.md measure/tracks/interactive_digital_export_20260408/plan.md; git diff bc2ed5ab..HEAD -- dashboard/package-lock.json",
+    "git show --format=oneline --name-only 45606745 51046be1 070f9d47 32ce989d f815530b; git diff --check a1e5f483..HEAD",
+    "repo-graph inspect graph.db getDigitalExportCss; repo-graph callers graph.db getDigitalExportCss; repo-graph deps graph.db getDigitalExportCss; git grep -n -E 'getDigitalExportCss|DIGITAL_EXPORT_CSS_CLASSES' HEAD -- dashboard",
+    "cd dashboard && node <in-memory Handlebars and jsdom probes: partial key, retry, flash, no-key re-pair, mixed score, two template mutants>",
+    "cd dashboard && node <in-memory Chrome touch probe via playwright-core and Google Chrome>",
+    "cd dashboard && node <in-memory jsdom Submit-during-flash probe>",
+    "cd dashboard && npm ls archiver @types/archiver readdir-glob; node --input-type=module -e 'const m = await import(\"archiver\"); if (typeof m.ZipArchive !== \"function\") process.exit(1); console.log(\"SMOKE_OK\")'; test -s templates/digital/does-not-exist-for-review.html",
+    "grep -E 'Test Files|Tests  |Duration|RUN  ' /home/daniebo/.cache/ide-p1-green2/project-tests.txt; grep -E 'Test Files|Tests  |Duration|RUN  ' /home/daniebo/.cache/ide-p1-green2/green2.txt; grep -E 'Test Files|Tests  |Duration|RUN  ' /home/daniebo/.cache/ide-p1-red2/red.txt",
+    "git diff --stat a1e5f483..HEAD -- dashboard/lib/template-renderer.ts dashboard/templates/primary_template.html dashboard/templates/secondary_template.html dashboard/lib/workbook-schema.ts; git merge-base --is-ancestor a1e5f483 HEAD; git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "dashboard/lib/exporters/__tests__/lesson-interactive-template.test.ts",
+    "dashboard/lib/exporters/__tests__/shared-styles-touch.test.ts",
+    "dashboard/lib/exporters/__tests__/shared-styles.test.ts",
+    "dashboard/lib/exporters/shared-styles.ts",
+    "dashboard/package-lock.json",
+    "dashboard/package.json",
+    "dashboard/templates/digital/lesson-interactive.html",
+    "measure/runs/interactive_digital_export_20260408/jr-green-p1-443dfd25.log",
+    "measure/runs/interactive_digital_export_20260408/jr-green-p1-r2-32ce989d.log",
+    "measure/runs/interactive_digital_export_20260408/mid-red-p1-24f67c08.log",
+    "measure/runs/interactive_digital_export_20260408/mid-red-p1-r2-99a6350e.log",
+    "measure/tech-stack.md",
+    "measure/tracks/interactive_digital_export_20260408/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The mixed score and Chrome touch probes pass, but lesson-interactive.html:299-324 gives incorrect partial-key and retry feedback."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The independent run passes 25 tests, but T1 and T3 omit retry and partial-key behavior."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The 13 changed paths contain only planned product files, tests, dependency changes and Measure records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The targeted run and recorded full suite counts agree with the Green log, but plan.md:50 names a missing log."}
+  ]
+}

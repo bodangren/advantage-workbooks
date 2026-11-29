@@ -1,0 +1,30 @@
+Review A round 2, correctness and architecture. Route: openai/gpt-6.2-sol#high.
+phase_base_sha: a1e5f4837f0d1360c26aad946116504b77dc0255
+role_base_sha: d52aa5a665a0c7a592291a8a4f3ddd2b5dca0950
+audited_head_sha: d52aa5a665a0c7a592291a8a4f3ddd2b5dca0950
+HEAD matches at start and end. The phase diff has 13 paths. No production or plan edits by this role.
+One heavy-run: 3 files, 25 tests passed, exit 0. No full suite rerun.
+Both Red test groups stayed unchanged after their final Red commits.
+F1, F3-F7 resolved. T1, T4, T5, T7, T8a, T8b and T10 pin the changes.
+Chrome touch probe: one selected card after first tap, two matched after second, no page errors.
+Mixed score probe: Score: 3 / 4, SCORM completed and raw 75. A wrong flash requests 1500 ms and resets.
+Two in-memory mutants fail assertions: remove unmatched marker and restore raw count.
+F2 remains: two pairs with key 1. a yield Score: 1 / 1 plus Some pairs are still unmatched. The unkeyed pair gives wrong feedback.
+F9 new remediation defect: after Submit at Score: 1 / 2, the remaining cards stay wrong and cannot pair. Submit during the flash loses two of four markers when the timer runs.
+F10: no-key re-pairing leaves one paired word and two paired definitions. No score.
+F8: plan still pins test counts and cites a missing retry log. The counts agree with actual and recorded runs.
+Green full suite output in scratch confirms 204 files and 3727 tests. The Green log records lint, checks, audit and build.
+ESM smoke and npm ls pass. Missing template presence guard exits 1. No changed existing caller found.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: none
+tests_run: exporter folder in one heavy-run exit 0 (25 passed); Chrome touch and two in-memory mutants pass; jsdom probes confirm F2 and F9
+files_changed: measure/runs/interactive_digital_export_20260408/review-a-p1-r2-d52aa5a6.json, measure/runs/interactive_digital_export_20260408/review-a-p1-r2-d52aa5a6.log
+plan_updates: none
+known_failures: F2 partial-key feedback remains incorrect; F9 Submit prevents retry and flash reset can clear Submit feedback; F8 and F10 nonblocking
+handoff: Audit fails. Route F2 and F9 to Green with Red tests for the exact cases. Keep F8 as record drift and F10 for Phase 2. The independent tests do not cover the two blockers.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]",
+  "baseline_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "phase_base_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "audited_head_sha": "6c4df578b279e7250a2a8e764f5cb51f6bd7ab71",
+  "status": "pass",
+  "summary": "All three round 2 blockers are fixed. The fill input stays 16px after Submit (F4). The multiple-choice option is 44 px high (F6). A tap on a Submit-marked card clears the mark, the student re-pairs, and a second Submit rescores (F8). F11, F22, F23, and F24 are fixed. F9 is moved with a plan line. F21 is partly fixed. One new nit, F25, is a visual clash in the partial-key branch. No shipped lesson has a partial key, so it is nonblocking. Round 3 is late for new findings. No CONTEST item arrived.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F21 [Nit] review-c (round 2, partly fixed): A focused selected card now differs from a focused unselected card. shared-styles.ts:39-40 add a 5px box-shadow #bfdbfe, and the selected background is darker. Pixel probe in Chrome 157 (keyboard focus, row left of the card): unselected shows 3px #1d4ed8 then 2 px white; selected shows 3px #1d4ed8 then 2 px rgb(191, 219, 254). The visible difference is a 2 px ring at 1.42:1 against white, and the background pair is 1.12:1. WCAG 1.4.11 asks 3:1 for a state. aria-pressed is correct. Test R3-7 (lesson-interactive-template.test.ts:629-659) checks only that a rule exists. Late finding: route to measure/tech-debt.md. Fix later: a text marker on aria-pressed true, or a darker ring color.",
+    "F25 [Nit] review-c (new, round 3, late finding): With a partial key, a card can carry both .paired and .wrong, and .paired wins. Probe: key '1. a, 2. b', word 3 paired with definition a (neutral pair), then Submit. Definition a gets class 'match-definition paired wrong', aria-label 'a young dog — wrong ✗', but it shows the blue background, the blue border, and the ◆ mark, because shared-styles.ts:36-37 come after :34-35. The label and the picture disagree for that one card. The keyed word shows red and ✗, and the score and summary are correct (Score: 0 / 2; Some pairs are still unmatched). The line sits in the remediated code (template lines 158-169 and 407-414). Why nonblocking: a survey of content/ and primary/ found 129 lessons with vocab_match and 0 partial, 0 garbage, and 0 no-key match keys, so no shipped lesson reaches this state, and no score is wrong. The orchestrator may reclassify it under the re-review scope rule. Route to measure/tech-debt.md. Fix later: call releasePartner on the partner before Submit adds 'wrong', or order .wrong after .paired.",
+    "F9 [Major, moved to Phase 3] review-c (round 1, plan line added): plan.md:77 now says the SCO page calls SCORM.init() on load, writes cmi.core.score.raw as an integer percent, cmi.core.score.min 0, cmi.core.score.max 100, and cmi.core.lesson_status on Submit only when scoreable items exist, then calls SCORM.commit(), and calls SCORM.finish() on unload. Phase 3 tests pin this. Probe at this HEAD: 1 of 8 right writes lesson_status completed and score.raw 13; no scoreable item writes nothing; a second Submit writes again. The template has no init, commit, finish, score.min, or score.max string, which matches the plan. Residual gap: the note sits under the scorm-exporter.ts Green task, and no Red line lists the new assertions. The Phase 3 Red task still asserts only SCORM.setvalue. The note does not say if the template or the exporter shell holds the init call. Add this when Phase 3 starts.",
+    "F7 [Nit] review-c (round 1, part b still open): lesson-interactive.html:50 and :55 (the word box and the definition box) have no role=group and no aria-label. The cards stay enabled and draggable after a match; the click is inert. The remediation did not touch these lines.",
+    "F12 [Nit] review-c (round 1, still open): lesson-interactive.html:10-12 is a nav landmark with no link. Use a plain header. The Phase 2 exporter owns the navigation list.",
+    "F13 [Nit] review-c (round 1, still open): lesson-interactive.html:6 states that lessonIndex is 1-based. No plan.md line pins the Lesson N of M label in a Phase 2 test.",
+    "F15 [Nit] review-c (round 1, still open): Control borders fail WCAG 1.4.11. The fill input and .mc-option border #cbd5e1 is 1.48:1 against white, and the card border #e2e8f0 is 1.23:1. The probe confirms the fill input border at rest as rgb(203, 213, 225).",
+    "F18 [Nit] review-c (round 1, still open): .score-box changes from hidden to visible with role=status (lesson-interactive.html:87). Result text is 14px: probe shows .mc-result at 14px.",
+    "F19 [Nit] review-c (round 1, still open): Each card is its own Tab stop. Probe order: 2 radio groups, 4 words, 4 definitions, 2 fill inputs, Submit. The state classes .selected, .matched, .wrong, and .paired stay global and unprefixed.",
+    "F20 [Nit] review-c (round 1, still open): The Writing section is a static prompt with no input (lesson-interactive.html:81-84). Default: accept a static prompt. No Phase 2 line records the confirmation. No product stop is needed."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returns 6c4df578b279e7250a2a8e764f5cb51f6bd7ab71 at the start and at the end. git status --porcelain on dashboard/templates, dashboard/lib, dashboard/package.json, and measure/tracks is empty. The brief gave baseline_sha a1e5f483 and no separate role_base_sha. The scope since round 2 (d52aa5a6) covers Red 1f9dc20d, plan commit 0f2f58b2, Green 35dbc71b, and docs commit 6c4df578.",
+    "Round count: round 1 was Reviews A, B, and C on bc2ed5ab. Round 2 was the re-review on d52aa5a6. This is round 3 on 6c4df578, so each new finding is a late finding. F25 is the only new finding. F21 is a residual of a round 2 item. No CONTEST item arrived, so I withdrew nothing and kept nothing as CONTEST.",
+    "Applicability: test-strategy.md section 3.10 marked Review C as No for Phase 1, and plan.md:54 records the scope override. The phase adds no route, endpoint, or dashboard UI. Route parity and error responses are not applicable. The template, the shared CSS, and the SCORM write are the contract surface I audited.",
+    "F4 verified fixed: Chrome 157 (playwright-core), desktop 1280x800 and touch 820x1180. The fill input font is 16px before Submit and 16px after Submit, for both feedback-incorrect and feedback-correct, and after a second Submit. aria-invalid is true and false as expected. The wrong input has a 2px rgb(185, 28, 28) border. shared-styles.ts:46 holds the fix.",
+    "F6 verified fixed: .mc-option measures 926 x 44 at 1280 px and 706 x 44 at 820 px, before and after Submit. Radio 13 x 13 px; the label is the tap target. Other sizes: .match-word 44, .match-definition 44, .fill-input 44, .submit-button 46. All use the system-ui stack. No horizontal scroll at 820 (820/820) or at 1280 (1280/1280).",
+    "F8 verified fixed, touch 820x1180 (Playwright tap): pair 1 and 2 right, pair 3 wrong, wait out the flash, Submit gives 'Score: 2 / 8' with cub, calf, and their two definitions marked wrong with data-submit. Tap the marked word 'cub': it is selected, mark and label cleared, aria-pressed true, the partner stays marked. Tap definition c: matched goes from 4 to 6 cards. Submit gives 'Score: 3 / 8'. Pair calf with its definition and Submit: 'Score: 4 / 8' and 'All pairs matched'. Tapping a marked definition first works the same way (Score 1 / 8 then 2 / 8). The desktop click path and the keyboard path (Enter and Space) give the same results, and HTML5 drag onto a Submit-marked card re-pairs and rescores. No page error.",
+    "Orchestrator decisions verified: (1) a tap on a Submit-marked card clears its mark and selects it (above). (2) A second Submit rescores from the current pairs (above). (3) Submit during a flash cancels the flash: one wrong pair, Submit at once, wait 1.8 s; the word puppy and the definition 'a young cat' still carry the Submit mark and the label '— wrong ✗' (F24 fixed). A new wrong pair after Submit still flashes and clears after 1.5 s. (4) A partial key scores keyed items only: key '1. a, 2. b' with word 3 paired with definition d keeps the pair neutral (paired, ◆, no wrong), Score 2 / 2, and 'All pairs matched'. (5) Pairing is one-to-one with no key: re-pairing word 1 from a to b releases a; re-pairing definition b to word 2 releases word 1. Labels read '— paired ◆' (F22 fixed).",
+    "Touch pass at 820x1180 (hasTouch, isMobile): the event trace on a tap is pointerdown, touchstart, pointerup, touchend, click, and the card stays selected with aria-pressed true. A tap on a flashing card changes nothing, and the flash clears after 1.7 s. The viewport meta gives innerWidth 820.",
+    "Desktop click pass at 1280x800: a click selects (outline 2px rgb(37, 99, 235)), a second click undoes, a correct pair gives 2 matched, a click on a matched card is inert, a wrong pair gives 2 wrong with no outline and resets after 1.5 s. Submit, tap the marked pair, re-pair, and Submit gives 'Score: 1 / 8' then 'Score: 2 / 8'.",
+    "Keyboard pass: Tab order is radio group 1, radio group 2, 4 words, 4 definitions, fill input 1, fill input 2, Submit. Enter and Space both select, undo, and pair. A wrong pair resets after 1.5 s. Submit by Enter, the retry by Enter and Space, and a second Submit by Space give 'Score: 2 / 8' then 'Score: 3 / 8'. Focus versus selected: focused unselected has outline rgb(29, 78, 216) solid 3px, offset 2px, shadow none, background rgb(239, 246, 255). Focused selected has the same outline, shadow rgb(191, 219, 254) 0 0 0 5px, background rgb(219, 234, 254), aria-pressed true. See F21.",
+    "F11 verified fixed: plan.md:65 now names the Phase 2 exporter test and the Phase 3 SCORM page shell. F23 verified fixed for the match and fill sections: with keys 'see teacher' and 'ask me', data-has-key reads false after load, and Submit shows 'No scored activities in this lesson.'. The MC section recomputes data-has-key only inside the Submit handler (template line 360); its key comes from structured mc_answers, so shipped content does not reach the difference. I read this from the source and did not probe a malformed mc_answers entry.",
+    "Two lessons on one page stay isolated: a tap flow and Submit in lesson 2 gives matched 2 and 'Score: 1 / 8' in lesson 2 and matched 0 with a hidden score box in lesson 1.",
+    "Tests: heavy-run.sh with 'cd dashboard && CI=true npx vitest run <3 files> --maxWorkers=1': 3 files, 32 passed. This matches the Green claim in jr-green-p1-r3-35dbc71b.log line 22 (32 passed). The new tests cover each fixed item: R3-2 (lesson-interactive-template.test.ts:508-542) drives Submit, tap, re-pair, Submit; R3-3 (544-586) stubs the 1500 ms timer and checks the Submit marks survive; R3-5 (shared-styles-touch.test.ts:70-77) resolves the winning font size by specificity and source order; R3-6 (64-68) reads .mc-option min-height. R3-7 checks only that a rule exists. No test covers the partial key plus neutral pair on a keyed definition (F25).",
+    "Content survey (read-only, counts only, no text printed): 1486 JSON files under content/ and primary/, 129 lessons with vocab_match, 0 without a key, 0 with an unparseable key, 0 with fewer key entries than words. This bounds F25.",
+    "Scope: git diff d52aa5a6 HEAD (excluding measure/runs) lists 5 files: lesson-interactive-template.test.ts, shared-styles-touch.test.ts, shared-styles.ts, lesson-interactive.html, and plan.md. No print file, no workbook-schema.ts, and no package file changed. The Green commit changed no test file (plan.md:57).",
+    "The measure-guard blocked two of my shell commands because no task is marked [~] in plan.md. I did not edit plan.md and I did not work around the block. I wrote no scratch file: every probe ran as an inline node script with no file write. I made the empty folder /home/daniebo/.cache/ide-p1-review-c3/ with mkdir, and it still holds nothing. The brief named that folder for scratch files. I took no screenshot file. The pixel evidence for F21 came from in-memory screenshots decoded in a blank page. No Thai text was read or written."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline -8; git diff --stat d52aa5a6 HEAD -- . ':!measure/runs'; git status --porcelain dashboard/templates dashboard/lib dashboard/package.json measure/tracks",
+    "git diff d52aa5a6 HEAD -- dashboard/templates dashboard/lib/exporters/shared-styles.ts; git diff d52aa5a6 HEAD -- measure/tracks",
+    "node - <inline: Chrome 157 touch 820x1180 with hasTouch and isMobile: event trace, tap pair, wrong flash, retry flow, Submit during flash, tap on marked word and marked definition> — exit 0, 0 page errors",
+    "node - <inline: Chrome 157 desktop 1280x800 and touch 820x1180: sizes, fonts, fill and MC state before and after Submit, second Submit> — exit 0, 0 page errors",
+    "node - <inline: Chrome 157 desktop click pass incl. Submit then retry> — exit 0, 0 page errors",
+    "node - <inline: Chrome 157 keyboard Tab order, Enter, Space, focus versus selected computed styles, Submit and retry by keyboard> — exit 0, 0 page errors",
+    "node - <inline: no-key one-to-one pairing, partial key, partial key edge, garbage keys, two lessons on one page> — exit 0, 0 page errors",
+    "node - <inline: SCORM stub for keys and no keys, HTML5 drag after Submit, in-memory focus ring pixel sample> — exit 0, 0 page errors",
+    "node - <inline read-only survey of content/ and primary/ for vocab_match key coverage> — exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=600 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts lib/exporters/__tests__/shared-styles-touch.test.ts lib/exporters/__tests__/lesson-interactive-template.test.ts --maxWorkers=1' — 3 files, 32 passed",
+    "git rev-parse HEAD — final confirmation: 6c4df578b279e7250a2a8e764f5cb51f6bd7ab71"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-c-p1-r3-6c4df578.json",
+    "measure/runs/interactive_digital_export_20260408/review-c-p1-r3-6c4df578.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "contract_applicability": "applicable",
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": [
+      "Chrome 157 headless through playwright-core: touch tap at 820x1180 incl. the retry flow (Submit with a wrong pair, tap the marked card, re-pair, Submit again), mouse click at 1280x800, keyboard Tab, Enter, and Space, HTML5 drag after Submit, fill typing, and SCORM stub calls on the rendered template in a minimal shell. No file was written."
+    ]
+  },
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Chrome 157 touch probe: Submit with open pairs, tap the marked card, re-pair, Submit gives Score 2 / 8 then 3 / 8 (lesson-interactive.html:175-181, 264-266, 377-388); a partial key with a neutral pair on a keyed definition shows .paired over .wrong (shared-styles.ts:34-37)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "R3-2 (lesson-interactive-template.test.ts:508-542) drives Submit, tap, re-pair, Submit and R3-5 resolves the font cascade by specificity; R3-7 (629-659) only checks a rule exists while the ring contrast is 1.42:1."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff d52aa5a6 HEAD (excluding measure/runs) lists 5 files: two test files, shared-styles.ts, lesson-interactive.html, and plan.md, all named in the round 2 remediation."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "jr-green-p1-r3-35dbc71b.log line 22 claims 3 files and 32 passed, which I reproduced with heavy-run.sh vitest (3 files, 32 passed); plan.md:57 cites the log and not a pinned count."}
+  ]
+}

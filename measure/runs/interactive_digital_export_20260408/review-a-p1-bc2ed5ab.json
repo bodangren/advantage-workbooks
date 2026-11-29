@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]",
+  "baseline_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "audited_head_sha": "bc2ed5ab6914bd176156f4fa61167810a14c2a55",
+  "status": "fail",
+  "summary": "The shared CSS passes all 10 Red tests. The dependency and template parse checks pass. The match activity does not highlight unmatched pairs on Submit and gives feedback with an invalid key.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: dashboard/templates/digital/lesson-interactive.html:225-235 counts unmatched words but never highlights their cards red on Submit, contrary to spec section 6. A synthetic lesson with one correct match and one unmatched pair shows Score: 3 / 4, but neither unmatched card has the wrong class. Fix both word and definition states and preserve correct matches.",
+    "F2 [Blocker] review-a: dashboard/templates/digital/lesson-interactive.html:119-121,136-149,195,225-235 enables answer checking for any nonempty match key, even if parsing returns no answers. A synthetic lesson with key garbage displays red feedback and Some pairs are still unmatched despite having no scored activities. The strategy section 4 requires an unparseable key to count as absent. A partial key can also display Score: 1 / 1 and Some pairs are still unmatched at the same time. Validate the key and limit feedback to scored pairs.",
+    "F3 [Blocker] review-a: dashboard/templates/digital/lesson-interactive.html:121-196 attaches all word and definition interaction handlers only when a match key exists. Without the key, the cards are inert on tap and drop, although spec sections 5-6 still require the activity to render without checking. Keep the pairing interaction available without giving correctness feedback or a score."
+  ],
+  "nonblocking_findings": [
+    "F4 [Major] review-a: dashboard/templates/digital/lesson-interactive.html:264-265 sends the count of correct answers to SCORM rather than the integer percent in test-strategy.md Q4. The fixture sends raw 3 for Score: 3 / 4. Pin 75 for this case and the zero-scoreable-item behavior in Phase 3 before the SCORM exporter is accepted.",
+    "F5 [Major] review-a: The approved Red sequence deviation leaves the template-to-CSS contract untested. shared-styles.test.ts:9-29,67-74 checks a fixed class list rather than reading the template, as test-strategy.md section 3.2 rule 3 requires. The current template passes a direct class comparison. Add a separate Phase 2 live template contract test rather than changing the immutable Red file.",
+    "F6 [Major] review-a: dashboard/templates/digital/lesson-interactive.html:166-169 has both a touch pointerdown handler and a click handler for the same selection. A browser can dispatch a click after pointerdown, so a single tap can toggle the selection twice. Phase 2 must pin real tablet taps, not just synthetic clicks.",
+    "F7 [Nit] review-a: dashboard/templates/digital/lesson-interactive.html:64 puts an input after the sentence. The existing builder at dashboard/lib/lesson-package/build.ts:124 emits a blank span inside the sentence. Phase 2 should replace that blank with the input and verify its position.",
+    "F8 [Nit] review-a: plan.md:45 pins the test count even though test-strategy.md:60 says counts are not pinned. The current count is correct. Cite the Green log instead."
+  ],
+  "evidence": [
+    "Phase base a1e5f4837f0d1360c26aad946116504b77dc0255; Review A role base at start and audited HEAD bc2ed5ab6914bd176156f4fa61167810a14c2a55. The expected HEAD matches and the final HEAD recheck matches.",
+    "The exact phase diff has nine paths. All seven completed Phase 1 task lines cite existing commits in the phase range. The manual task remains open.",
+    "The stack entry commit 45606745 precedes package commit 51046be1. The install commit changes only the two package files. The package manifest adds exactly archiver and @types/archiver at 8.0.0. The lock diff has no removed version lines.",
+    "npm ls archiver @types/archiver shows 8.0.0 for both. Node ESM ZipArchive import returned SMOKE_OK. Handlebars precompile returned TEMPLATE_PARSE_OK.",
+    "git diff 24f67c08..bc2ed5ab on the Red test is empty. The Red log records exit 1 due to the missing module; the independent Green command exits 0 with 10 tests passed and no skips.",
+    "All 19 Red class names occur in the template, and all 15 distinct static template class names have CSS rules. The CSS is pure, has a 64rem container, and uses font sizes from 0.875rem to 1.125rem.",
+    "The missing-template fixture path fails the exact test -s presence guard with exit 1. The current phase has no bare-digit count assertion or false all-checks-pass claim. No framework-wide check is needed because no orchestration script, registry or contract test changed.",
+    "The synthetic jsdom lesson uses a nonsequential MC number 4 with letter B and selects option index 1. MC feedback is Correct. Fill input '  DOG  ' scores correctly against dog. One correct match gives Score: 3 / 4. The wrong pair receives a 1500 ms timer. Neither unmatched card receives wrong on Submit. The script reports no jsdom errors.",
+    "The same synthetic jsdom probe with all keys absent returns No scored activities in this lesson and no visible activity feedback. The word card does not become selected. With key garbage, the card becomes wrong and the match feedback is visible. With partial key 1. b, one correct pair yields Score: 1 / 1 but feedback says Some pairs are still unmatched.",
+    "The graph database predates the new exports. repo-graph inspect and callers returned no matches. git grep on the audited tree confirms getDigitalExportCss and DIGITAL_EXPORT_CSS_CLASSES have no callers outside the new Red test. No existing production contract changed.",
+    "The print schema, template renderer, and both print templates have no phase diff. The new shared-styles comment matches the renderer's process.cwd(), global helper registration, and cache patterns.",
+    "The Green log reports the full suite, lint, tsc and build passed. These are recorded results, not independent reruns. It also records three moderate npm audit findings versus base zero; the strategy's audit gate remains open for Review B and acceptance. No audit pass is claimed here.",
+    "Phase 2 must test the real template: correct title, article paragraphs, vocabulary, writing prompt and word bank; exact MC counts, distinct groups and correct zero-based indexing; correct, incorrect and unanswered MC feedback; fill inputs in blanks, correct and incorrect feedback, outer whitespace and case handling, internal whitespace policy and answer grammar; tap pairing in both orders, selection reset, wrong state and 1500 ms reset, unmatched red on Submit, matched-state retention, and repeated Submit; no keys, malformed keys, partial keys, and excluded unkeyed items; total aggregation across all activity types and no-score state; empty activity omission; multi-lesson script, radio and state isolation; one CSS block, sidebar visibility and actual class coverage; absence of SCORM calls in standalone HTML, script syntax, offline output, text escaping and print isolation. Use a browser for drag in both directions, tablet touch events, and visual feedback. Phase 3 must pin the SCORM completion and percent score calls, including a missing LMS API."
+  ],
+  "commands": [
+    "git rev-parse HEAD a1e5f483 24f67c08 443dfd25",
+    "git log --oneline a1e5f483..HEAD; git diff --name-status a1e5f483..HEAD",
+    "git diff a1e5f483..bc2ed5ab --stat; git diff 24f67c08..bc2ed5ab -- dashboard/lib/exporters/__tests__/shared-styles.test.ts",
+    "git diff a1e5f483..bc2ed5ab -- dashboard/package.json dashboard/package-lock.json measure/tech-stack.md; git show --format=oneline --name-only 45606745 51046be1 c087c017 443dfd25 24f67c08",
+    "git diff a1e5f483..bc2ed5ab -- measure/tracks/interactive_digital_export_20260408/plan.md",
+    "repo-graph inspect graph.db getDigitalExportCss; repo-graph callers graph.db getDigitalExportCss; repo-graph callers graph.db DIGITAL_EXPORT_CSS_CLASSES",
+    "git grep -n -E 'getDigitalExportCss|DIGITAL_EXPORT_CSS_CLASSES' bc2ed5ab -- dashboard",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts --maxWorkers=1'",
+    "cd dashboard && npm ls archiver @types/archiver && node --input-type=module -e 'const m = await import(\"archiver\"); if (typeof m.ZipArchive !== \"function\") process.exit(1); console.log(\"SMOKE_OK\")'",
+    "cd dashboard && node -e '<Handlebars precompile and static CSS class comparison>'; test -s templates/digital/does-not-exist-for-review.html",
+    "cd dashboard && node -e '<compile the real template with English fixtures and run its script in jsdom; click MC, fill, match, submit; check states, timers, totals, and SCORM calls>'",
+    "git diff a1e5f483..bc2ed5ab -- dashboard/lib/template-renderer.ts dashboard/templates/primary_template.html dashboard/templates/secondary_template.html dashboard/lib/workbook-schema.ts; git diff --check a1e5f483..bc2ed5ab; git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "dashboard/lib/exporters/__tests__/shared-styles.test.ts",
+    "dashboard/lib/exporters/shared-styles.ts",
+    "dashboard/package-lock.json",
+    "dashboard/package.json",
+    "dashboard/templates/digital/lesson-interactive.html",
+    "measure/runs/interactive_digital_export_20260408/jr-green-p1-443dfd25.log",
+    "measure/runs/interactive_digital_export_20260408/mid-red-p1-24f67c08.log",
+    "measure/tech-stack.md",
+    "measure/tracks/interactive_digital_export_20260408/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The jsdom probe shows correct MC and fill scores but incorrect match states at lesson-interactive.html:225-235."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The Green command passes 10 tests, including six CSS mutants, but the template has no behavior tests yet."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff contains only the planned dependency, template, utility, test and Measure records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All completed tasks cite commits and the targeted gate passes independently; the plan omits the live template test by recorded deviation."}
+  ]
+}

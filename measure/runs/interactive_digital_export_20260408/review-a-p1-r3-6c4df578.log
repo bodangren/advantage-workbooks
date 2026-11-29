@@ -1,0 +1,31 @@
+Review A round 3, correctness and architecture. Route: openai/gpt-6.2-sol#high.
+phase_base_sha: a1e5f4837f0d1360c26aad946116504b77dc0255
+role_base_sha: 6c4df578b279e7250a2a8e764f5cb51f6bd7ab71
+audited_head_sha: 6c4df578b279e7250a2a8e764f5cb51f6bd7ab71
+HEAD matches at start and end. The phase diff has 15 paths. No production, test or plan edits by this role.
+One independent heavy-run: 3 files, 32 tests passed. No full suite rerun.
+Red scratch output: 7 failed, 25 passed. No test changes after 1f9dc20d.
+Independent probes pass: disjoint partial key, tap retry, Submit during flash, ordinary flash, both drag retry directions, no-key one-to-one pairing.
+Four in-memory mutants fail independent assertions: summary over all words, no first-tap mark clearing, no stale callback guard, no old partner release.
+F8 resolved: current Phase 1 test evidence lines cite existing logs instead of pinned test counts.
+F9 resolved: first tap clears the mark, repeated Submit rescores, and even a directly invoked stale callback cannot clear Submit marks.
+F10 resolved: changing either partner releases the old partner.
+F2 remains: key 1. a; pair word 2 with a, Submit. Score: 0 / 1. Definition a has both paired and wrong classes and its accessible name says wrong.
+Moving word 2 to b leaves definition a wrong without the accessible name. R3-1 does not cover this order.
+An inapplicable key 99. a reports No scored activities in this lesson and All pairs matched.
+The Green scratch files confirm the recorded full suite, checks, lint, audit and build results. The two retried gates have explicit successful exit records.
+ESM smoke, Handlebars precompile and npm ls pass. Missing template presence guard exits 1. Graph query has no match; git grep shows only test callers.
+Round limit applies to the remaining F2 defect. No new unrelated late finding.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: none
+tests_run: exporter folder in one heavy-run (32 passed); six independent behavior probes pass; four in-memory mutants killed; cross-pair probe confirms F2
+files_changed: measure/runs/interactive_digital_export_20260408/review-a-p1-r3-6c4df578.json, measure/runs/interactive_digital_export_20260408/review-a-p1-r3-6c4df578.log
+plan_updates: none
+known_failures: F2 partial-key feedback gives a neutral definition conflicting paired and wrong states after Submit; inapplicable keys show an incorrect success summary
+handoff: Audit fails. F8, F9 and F10 are resolved. Route F2 to Green only after the orchestrator applies the remediation round limit.
+END_MEASURE_AGENT_RESULT

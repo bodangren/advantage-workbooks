@@ -1,0 +1,83 @@
+Review C (UX and API) — Phase 1: Foundation — Templates & Shared Utilities
+Track: interactive_digital_export_20260408
+Route: claude-agent/sonnet#xhigh
+phase_base_sha / baseline_sha: a1e5f4837f0d1360c26aad946116504b77dc0255
+audited_head_sha: bc2ed5ab6914bd176156f4fa61167810a14c2a55 (confirmed at start and at end)
+Result file: measure/runs/interactive_digital_export_20260408/review-c-p1-bc2ed5ab.json
+Verdict: FAIL (1 Blocker, 10 Major, 9 Nit)
+
+== Applicability ==
+test-strategy.md section 3.10 marks Review C as "No" for Phase 1 (no route, no UI, no rendered page).
+The orchestrator brief orders a review of the student page template and the shared CSS. This audit covers that contract.
+The phase adds no route, endpoint, or dashboard UI. Route parity and error responses are not applicable.
+Print files and workbook-schema.ts have 0 changed files in a1e5f483..HEAD.
+
+== Blocker ==
+F1 Tap-to-select fails on touch devices.
+  lesson-interactive.html:166-169 select on pointerdown (touch) and again on click.
+  A tap still fires click, so the second call clears the selection.
+  Event trace on .match-word with Playwright tap() (Chrome 157, 820x1180, hasTouch):
+    pointerdown(touch) selected=false
+    touchstart         selected=true
+    pointerup(touch)   selected=true
+    touchend           selected=true
+    click(touch)       selected=true
+    after click handlers selected=false
+  Tap word then tap definition: 0 selected, 0 matched (with and without viewport meta).
+  Desktop mouse click works. HTML5 drag works in desktop Chrome.
+  A jsdom test that dispatches only click passes and misses this.
+
+== Probe results (headless Chrome 157, in memory, English fixture) ==
+Desktop 1280x800
+  errors: none
+  heights: match cards 36 px, fill input 32 px, submit 42 px, mc-option 43.6 px, radio 13x13 px
+  container width: 1072 px (max-width 64rem plus content-box padding 3rem)
+  fonts: body Times New Roman, buttons Arial (no font-family in the CSS)
+  span.blank width: 0 px
+  match section: no aria-pressed, no group label, no role, no instruction text
+  click flow: select, undo, wrong pair red then reset after 1.5 s, correct pair green
+  matched card: not disabled, no aria attribute
+  Submit: Score: 3 / 8; MC feedback "Correct" and "Incorrect" as text
+  unmatched cards after Submit: plain classes only (no red)
+  fill feedback: class only; border unchanged, aria-invalid absent, font-size 16px -> 14px
+Hyphen key ("1-b, 2-d" and "1-puppy"): data-has-key true; correct pair gives matched 0, wrong 2; fill blanks get no class; score 0 / 2
+No key: data-has-key false x3; match cards enabled, draggable, cursor pointer, taps change nothing; score box "No scored activities in this lesson."
+SCORM stub: nothing answered -> lesson_status completed, score.raw "0"; 2 right of 5 -> score.raw "2" (count, not percent); SCORM.init is not called
+Flash race: re-tap the wrong word at 300 ms; at 1.5 s the selected class goes, the word stays selected internally, and the next correct tap matches
+Keyboard: Enter and Space pair cards; 4 Tab stops from the first word to the first definition (4 words); focused selected outline = selected outline
+Drag (desktop Chrome): word onto definition and definition onto word both match
+Two-lesson page: radio names mc-1-1 and mc-2-1; isolated state; one style tag; two nav landmarks with the same label and 0 links
+Tablet 820 px: no viewport meta -> innerWidth 980; with meta -> innerWidth 820, container 804 px, no horizontal scroll
+Contrast (WCAG): body 17.4, correct 5.02, incorrect 6.47, submit 5.17, control border 1.48, card border 1.23, matched vs wrong background 1.11
+
+== Real content survey (primary/, content/, secondary/; 73 lessons) ==
+match key: 44 hyphen ("1-b"), 29 dot ("1. b")
+fill key: 2 lessons hyphen, 71 dot
+mc_answers letter: 284 lowercase, 8 uppercase
+fill sentence blank: 281 span.blank, 8 underscores, 3 no marker
+
+== Confirmed OK ==
+Template context names match dashboard/lib/workbook-schema.ts (lines 77-121).
+getDigitalExportCss(): string is a pure constant at shared-styles.ts:45.
+MC radios sit in a fieldset with a legend; each label wraps its radio.
+Text-state colors pass WCAG AA.
+Multi-lesson isolation holds.
+
+== Limits ==
+Shell rules block file writes (redirection and node fs writes), so no screenshot exists.
+Firefox, Safari, and iPadOS drag stay unverified.
+The dedicated UX browser auditor and Phase 4 own the visual review.
+I wrote no product file, test file, plan file, or registry file, and I made no commit.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: none
+tests_run: no repo test suite; 8 headless Chrome 157 probes through playwright-core in memory (desktop, tablet touch, event trace, hyphen key, no key, SCORM stub, keyboard and drag, two-lesson page), all exit 0; 1 real-content survey, exit 0
+files_changed: measure/runs/interactive_digital_export_20260408/review-c-p1-bc2ed5ab.json, measure/runs/interactive_digital_export_20260408/review-c-p1-bc2ed5ab.log
+plan_updates: none
+known_failures: F1 Blocker: tap-to-select clears itself on a touch tap (lesson-interactive.html:166-169); 10 Major and 9 Nit findings are open in the JSON
+handoff: Route F1 to Green with the fix in the JSON (remove the pointerdown handler, add a pointerdown(touch) then click test). Route F2, F3, F9, and F11 to the Phase 2 and Phase 3 strategy refresh, because 44 of 73 shipped lessons use the hyphen key and 281 sentences use span.blank. Test-strategy section 3.10 marked Review C as No for Phase 1; the brief overrode it, so record the override. F20 needs a default confirmed in the Phase 2 strategy refresh (no product stop).
+END_MEASURE_AGENT_RESULT

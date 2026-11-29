@@ -1,0 +1,71 @@
+Review B round 3, Phase 1: Foundation — Templates & Shared Utilities
+Track: interactive_digital_export_20260408
+Route: nvidia/stepfun-ai/step-5-preview#high (Review B)
+Date: 2026-11-29
+Scope: security and data handling, report-only audit (no production edit, no commit)
+
+Provenance
+- git rev-parse HEAD = 6c4df578b279e7250a2a8e764f5cb51f6bd7ab71, which matches the expected audited head.
+- git merge-base --is-ancestor a1e5f4837f0d1360c26aad946116504b77dc0255 HEAD = true.
+- Round 2 audited head: d52aa5a665a0c7a592291a8a4f3ddd2b5dca0950 (round 2 PASS).
+- Commits since round 2: 1f9dc20d (Red round 3 tests), 0f2f58b2 (plan log), 35dbc71b (Green template + CSS), 6c4df578 (plan + log).
+- git status --porcelain on dashboard/ and the track folder shows no dirty tracked path; only unrelated untracked files (dashboard/AGENTS.md, dashboard/raw.json, storytime run logs).
+
+Dependency posture (round 1 blocker carried from round 2)
+- git diff d52aa5a6..HEAD -- dashboard/package.json dashboard/package-lock.json is empty, so nothing changed in the dependency set.
+- cd dashboard && npm audit prints "found 0 vulnerabilities" and exits 0.
+- cd dashboard && npm ls readdir-glob minimatch archiver shows archiver@8.0.0 -> readdir-glob@4.0.0 -> minimatch@11.0.9; 11.0.9 is outside the advisory range for GHSA-g3hv-75wg-m249.
+- Conclusion: the routed option (a) from round 1 stays in force and stays correct; no new dependency review is needed.
+
+Template and CSS delta (35dbc71b)
+- dashboard/templates/digital/lesson-interactive.html: +115/-16 lines. All changes are inside the inline script except a data-has-key assignment in the Match section setup and in the Submit flow.
+- dashboard/lib/exporters/shared-styles.ts: 6 line changes, all CSS property values (mc-option min-height 2.75rem and box-sizing, paired ::after marker, selected and aria-pressed focus-visible shadows, fill-input feedback font-size 1rem).
+- Sink grep on the added lines only:
+  - innerHTML | outerHTML | insertAdjacentHTML | document.write | eval( | new Function -> 0 matches.
+  - setTimeout | setInterval -> 1 match, "var timerId = window.setTimeout(function () {", a function argument and not a string.
+  - Double or triple staches -> 0 new matches.
+- Whole-template stache inventory: the only unescaped staches are line 9 for the trusted getDigitalExportCss constant and line 68 for the vocab_fill sentence (the round 1 and round 2 nit, carried). Line 450 holds the single stache inside the script element (the scorm wrapper).
+- New script logic is DOM-only: Map (partnerOf), classList add/remove/contains, getAttribute, setAttribute, removeAttribute, and the pre-existing blank-node move. labelPaired builds the aria-label from the card data-label attribute through setAttribute. flashTimers holds setTimeout ids whose callbacks are functions, and the epoch counter guards stale callbacks.
+- No remote load check: the CSS delta has no url(), @import, https://, fetch, XMLHttpRequest, WebSocket or sendBeacon.
+
+Hostile-render probe (in-memory, no repo write)
+- Command: node -e in dashboard/, reading the template with fs, compiling with handlebars, rendering one hostile English fixture, printing counts and values.
+- Fixture carried these payload strings in English: a script start tag with alert(1), a quote with an img onerror payload, a script end tag, and a brace payload text, in the lesson title, both article paragraphs, vocabulary word and definition, comprehension question and both options, mc answer letter, match word and definition, match answer string, fill sentence, fill answer string, word bank and writing prompt.
+- Result: every double-stache output is escaped. The title renders inside the h1 with the script text entity-encoded. No raw onerror=alert survives and no raw img open survives. Exactly one raw script-plus-alert occurrence exists in the output, and it is the sentence triple-stache fixture.
+- The three answer-key attributes hold their payload text with quote, greater-than, less-than and equals signs all entity-encoded, so no attribute breakout exists.
+- The inline script section (text after the last script start tag) holds no lesson data: no alert, FILL or WRITE substring.
+
+Tests
+- cd dashboard && TMPDIR=/tmp CI=true npx vitest run lib/exporters --maxWorkers=1 -> Test Files 3 passed (3), Tests 32 passed (32). This matches the Green round 3 log and includes the 7 new R3 tests.
+
+A2 (consent-blind publish gate)
+- git diff d52aa5a6..HEAD | grep -inE 'consent|publish|anonymi|draft' finds nothing. The delta has no draft-to-published gate and no consent or anonymization logic. Not triggered.
+
+A6 (registry overstatement)
+- measure/tracks.md lines 5-8 describe the track purpose only and carry no security claim marked resolved.
+- The Green round 3 log cites mid-red-p1-r3-1f9dc20d.log, jr-green-p1-r3-35dbc71b.log, mid-red-p1-r2-99a6350e.log and jr-green-p1-r2-32ce989d.log; all four exist.
+- The log claims re-run here (npm audit 0, vitest 32/32) match. No overstatement.
+
+Data handling and other checks
+- Secret and path sweep on the delta: grep for level-tests, secret, api key, password, private key and token returns only benign CSS-selector helper identifiers (classTokens). No credential and no secure-test-item path.
+- Thai rule: 0 Thai characters in the template. This audit opened no lesson JSON under primary/, content/ or projects/.
+- No tenant or organization scoping surface exists in this phase (a static Handlebars template plus a CSS constant). No auth or authorization boundary, migration, or persistence semantics apply yet.
+
+Findings
+- Blocking: none.
+- Nonblocking: the carried sentence triple-stache nit; the answer-key data-attribute tradeoff (still escaped, now with data-has-key recomputed from parsed entries); the inert data-has-key markup; the blank-span nuance inside the same trust boundary; and the untracked dashboard/raw.json and dashboard/AGENTS.md scratch files.
+
+Verdict: PASS. Route blockers to Green: none.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: none
+tests_run: dashboard CI=true npx vitest run lib/exporters --maxWorkers=1 -> 3 files, 32 tests passed; npm audit -> 0 vulnerabilities exit 0; npm ls readdir-glob/minimatch/archiver OK; hostile-render Handlebars probe in memory at 6c4df578 -> all double-staches escaped, 1 raw outbound sink (the carried sentence triple-stache), 0 raw onerror, no lesson data in the inline script
+files_changed: measure/runs/interactive_digital_export_20260408/review-b-p1-r3-6c4df578.json, measure/runs/interactive_digital_export_20260408/review-b-p1-r3-6c4df578.log
+plan_updates: none
+known_failures: none
+handoff: Round 3 security delta PASS at 6c4df578. The d52aa5a6..HEAD dependency diff is empty, npm audit stays at 0, npm ls stays archiver@8 -> readdir-glob@4.0.0 -> minimatch@11.0.9, the template delta adds no sink (only a setTimeout with a function argument) and the CSS delta is 6 property lines. The hostile-render confirms escaping everywhere except the carried sentence triple-stache nit. The 7 new R3 tests pass (32/32). A2 not triggered and A6 holds. Five nits stay in the result file for Phase 2 planning. No route to Green.
+END_MEASURE_AGENT_RESULT

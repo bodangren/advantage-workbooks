@@ -1,0 +1,29 @@
+Review A correctness and architecture. Route: openai/gpt-6.2-sol#high.
+phase_base_sha: a1e5f4837f0d1360c26aad946116504b77dc0255
+role_base_sha: bc2ed5ab6914bd176156f4fa61167810a14c2a55
+audited_head_sha: bc2ed5ab6914bd176156f4fa61167810a14c2a55
+HEAD matched the expected SHA at the start and end of the review.
+Independent GREEN_TEST_COMMAND in one heavy-run: exit 0, 1 file, 10 tests passed.
+Red test diff: empty. All seven completed task commit references resolve.
+Dependency check: npm ls shows archiver and @types/archiver 8.0.0. ESM smoke and Handlebars precompile pass.
+Missing template presence guard: exit 1. No static template class lacks a CSS rule.
+Synthetic jsdom probe: MC option index 1 is correct for B; fill "  DOG  " is correct for dog; wrong match timer is 1500 ms.
+Mixed score: 3 / 4. Unmatched word and definition have no red state. SCORM receives raw 3.
+No keys: no score and no feedback, but match cards are inert.
+Malformed key garbage: no score but wrong state and match feedback appear. Partial key 1. b: Score: 1 / 1 plus Some pairs are still unmatched.
+The Green audit deviation is explicit in the plan. Review B and acceptance own the dependency audit decision.
+The graph predates the new files. The audited tree source search finds only test callers.
+The JSON lists the blockers and the Phase 2 and Phase 3 test requirements.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: none
+tests_run: GREEN_TEST_COMMAND via one heavy-run exit 0 (10 passed); ESM import and Handlebars parse pass; synthetic jsdom probe confirms match defects
+files_changed: measure/runs/interactive_digital_export_20260408/review-a-p1-bc2ed5ab.json, measure/runs/interactive_digital_export_20260408/review-a-p1-bc2ed5ab.log
+plan_updates: none
+known_failures: F1 unmatched cards lack red feedback on Submit; F2 invalid or partial match keys give incorrect feedback; F3 no-key match activity is inert
+handoff: Audit fails. Route F1-F3 to Green. Pin the Phase 2 and Phase 3 behavior cases in the JSON. Review B and acceptance handle the recorded npm audit deviation.
+END_MEASURE_AGENT_RESULT

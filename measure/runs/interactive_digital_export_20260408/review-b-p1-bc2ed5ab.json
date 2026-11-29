@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 1: Foundation — Templates & Shared Utilities",
+  "baseline_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "audited_head_sha": "bc2ed5ab6914bd176156f4fa61167810a14c2a55",
+  "status": "issues_found",
+  "summary": "Security audit of the Phase 1 diff (a1e5f483..bc2ed5ab, HEAD confirmed current). The archiver@8.0.0 + @types/archiver@8.0.0 addition is exactly 2 package.json lines and a purely additive lockfile (0 removed lines, no install scripts, integrity fields present, single long-time maintainer). npm audit reports 3 moderate: GHSA-g3hv-75wg-m249 (minimatch 7.0.0 to <11.0.1, globparts amplification DoS) via readdir-glob@3.0.0 <- archiver@8.0.0. Real exposure today is zero: no file imports archiver, and archiver reaches readdir-glob only in glob()/directory(), never in the in-memory append() mode the Phase 3 plan specifies. But test-strategy.md line 127 requires npm audit to stay at 0 and the closeout gate requires PROJECT_AUDIT exit 0, so the phase cannot close as written. One decision is routed: override readdir-glob to ^4.0.0 (recommended; declares the patched minimatch ^11.0.1, static API check passed), accept-with-reason plus strategy amendment, or switch to archiver@7.0.1. Template review: all lesson-content sinks escape except the pre-existing convention triple-stache {{{sentence}}} (matches both print templates); no innerHTML/eval/Function, no lesson data in the inline script, no remote loads. shared-styles.ts is a fixed CSS constant, no remote URL, no @import. No secrets, no level-tests paths. A2 not triggered (no publish gate in diff). A6 clear (tracks.md makes no resolved-security claim; Green disclosed the audit finding honestly).",
+  "blocking_findings": [
+    "[Blocker] npm audit at audited HEAD reports 3 moderate vulnerabilities (GHSA-g3hv-75wg-m249, CVE-2026-118764: minimatch >=7.0.0 <11.0.1, globparts amplification DoS, CVSS 6.9) in minimatch@10.2.6 via readdir-glob@3.0.0 via archiver@8.0.0; base had 0. test-strategy.md:127 ('npm audit stays at 0 vulnerabilities') and the closeout gate ('PROJECT_AUDIT exits 0', test-strategy.md:76) fail as written. Exposure analysis: no file in dashboard/lib or dashboard/app imports archiver (grep empty); archiver calls readdir-glob only from directory() (node_modules/archiver/lib/core.js:632) and glob(); the Phase 3 plan (plan.md:65) is in-memory ZipArchive.append of generated buffers, which never reaches minimatch; exploitation needs an attacker-controlled glob pattern, and no such input exists by design. Decision needed (plan-level): (a) RECOMMENDED — add npm override archiver -> readdir-glob@^4.0.0, which declares minimatch ^11.0.1 (the patched line); static compatibility verified: readdir-glob uses only new Minimatch(pattern, opts) and .match() (dist/index.js:135,145,150), both confirmed working on minimatch@11.0.9 already in this tree; Green must verify with npm install, npm ls minimatch, npm audit, and the ESM ZipArchive import smoke, because the review sandbox denied all out-of-repo writes so the live install test could not run; (b) accept with reason and amend test-strategy.md:127 plus the closeout gate to record the 3 known moderates and the no-reachable-path argument; (c) switch to archiver@7.0.1 (audit-clean via readdir-glob@2/minimatch@5, but CJS default-export from 2024-03 and breaks the planned import { ZipArchive } from 'archiver' contract in tech-stack.md and PROJECT_CHECKS)."
+  ],
+  "nonblocking_findings": [
+    "[Nit] dashboard/templates/digital/lesson-interactive.html:64 renders vocab_fill sentence with triple-stache {{{sentence}}} — the only unescaped lesson-content sink. Render probe: '<script>alert(1)</script>' in a sentence reaches the output raw, while every {{ }} sink (title, paragraphs, vocab, options, writing prompt, data-* keys) escapes it. Consistent with the existing print templates (primary_template.html:2080, secondary_template.html:1616) and content is in-house, so present risk is low; the Phase 2/3 adversarial hostile-fixture test (test-strategy.md:161,193) must cover a hostile sentence.",
+    "[Nit] Answer keys ship inside the exported page as escaped data attributes (data-mc-key line 29, data-match-key line 44, data-fill-key line 61). This is the spec F9 accepted tradeoff for practice content. Confirmed escaped and no </script> breakout path: no lesson data enters the inline script block, which is static except the {{#if scorm}} wrapper, and all DOM writes use textContent (lines 112, 257, 259)."
+  ],
+  "evidence": [
+    "git rev-parse HEAD = bc2ed5ab6914bd176156f4fa61167810a14c2a55 (matches expected audited HEAD); git merge-base --is-ancestor a1e5f483 HEAD = true; git rev-parse a1e5f483 = a1e5f4837f0d1360c26aad946116504b77dc0255",
+    "git diff a1e5f483..HEAD -- dashboard/package.json adds exactly 2 lines: archiver 8.0.0 and @types/archiver 8.0.0; no other manifest change",
+    "git diff a1e5f483..HEAD -- dashboard/package-lock.json has 0 removed lines (grep -cE '^-[^-]' = 0): no existing package version changed, satisfying the lock-diff half of test-strategy.md:127",
+    "Lock entries: archiver@8.0.0 (license MIT, no hasInstallScript, integrity sha512 present, scripts are test/bench only), readdir-glob@3.0.0 -> minimatch@10.2.6 nested, zip-stream@7.0.5, tar-stream@3.3.0; npm view archiver@8.0.0: single maintainer ctalkington, published 2026-05-08, dist-tags.latest 8.0.0",
+    "cd dashboard && npm audit: 'minimatch 7.0.0 - 11.0.0, Severity: moderate, GHSA-g3hv-75wg-m249, node_modules/readdir-glob/node_modules/minimatch ... 3 moderate severity vulnerabilities; fix available via npm audit fix --force will install archiver@7.0.1 (breaking)'",
+    "Advisory GHSA-g3hv-75wg-m249 (fetched): affected >=7.0.0 <11.0.1, patched 11.0.1; readdir-glob@3.0.0 declares minimatch ^10.2.2, so no in-range patched minimatch exists (10.x latest is 10.2.6); readdir-glob@4.0.0 (published 2026-11-09) declares minimatch ^11.0.1",
+    "grep -rn archiver dashboard/lib dashboard/app: no matches — no code path reaches archiver/readdir-glob at this HEAD; archiver/lib/core.js:3,19,632 shows readdirGlob is used only by directory()/glob(), not by append()/file()",
+    "minimatch@11.0.9 probe against the copy already installed under eslint-config-next: exports include Minimatch; new Minimatch('**/*.js').match('a/b.js') === true and .match('a/b.ts') === false — the exact API readdir-glob@3 uses (dist/index.js:135,145,150)",
+    "Live override install test NOT run: write access denied for /home/daniebo/.cache/ide-p1-review-b/ and /tmp/opencode/ (permission.rejected); override compatibility is a static conclusion, Green must verify by install",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts --maxWorkers=1: Test Files 1 passed, Tests 10 passed (10), no skip",
+    "Handlebars render probe (node -e, in-memory): hostile '<script>alert(1)</script>' escaped in lesson_title, article_paragraphs, vocabulary, MC options, writing_prompt and all data-* key attributes; raw only via {{{sentence}}} (lesson-interactive.html:64) and {{{css}}} (line 6, trusted getDigitalExportCss() constant); inline script contains no innerHTML/eval/Function; no lesson data interpolated into the script",
+    "grep -nE 'src=|href=|http|@import|url\\(' on lesson-interactive.html and shared-styles.ts: no matches (exit 1) — no remote resource loads; shared-styles.ts is one fixed CSS constant, getDigitalExportCss() returns it",
+    "git diff a1e5f483..HEAD grep for level-tests|secret|token|api_key|password: hits only in measure/ prose (a heavy-run.sh script path and the negative assertion 'No level-tests string in exporters'); production files hold no secrets and no level-tests path",
+    "A2: the diff contains no draft->published gate or consent logic (files: template, shared-styles, tests, manifests, tech-stack.md, plan.md) — not triggered. A6: measure/tracks.md:6-7 describes purpose only and plan.md:34 keeps the audit finding 'open for acceptance' — no resolved-security overstatement",
+    "measure/tracks/interactive_digital_export_20260408/test-strategy.md:127 ('Security (Review B) | Narrow | npm audit stays at 0 vulnerabilities (base: 0)') and :76 (closeout: PROJECT_AUDIT exits 0) conflict with the measured 3 moderate — routed as the blocking decision"
+  ],
+  "commands": [
+    "git rev-parse HEAD && git status --short && git log --oneline -3",
+    "git rev-parse a1e5f483 && git diff a1e5f483..HEAD --stat",
+    "git diff a1e5f483..HEAD -- dashboard/package.json",
+    "git diff a1e5f483..HEAD -- dashboard/package-lock.json | grep -cE '^-[^-]'  (result: 0)",
+    "node -e (inspect lock.packages entries for archiver, @types/archiver, readdir-glob, minimatch, zip-stream, tar-stream)",
+    "cd dashboard && npm audit",
+    "npm audit --json --prefix dashboard",
+    "npm view minimatch versions / npm view minimatch@10 version / npm view minimatch@11.0.1 engines / npm view readdir-glob versions / npm view readdir-glob@4.0.0 dependencies / npm view archiver@8.0.0 maintainers scripts",
+    "webfetch https://github.com/advisories/GHSA-g3hv-75wg-m249",
+    "cd dashboard && grep -rn archiver lib/ app/ ; grep -n readdir node_modules/archiver/lib/core.js ; sed -n '600,680p' node_modules/archiver/lib/core.js",
+    "node -e (Minimatch API probe on minimatch@11.0.9 under eslint-config-next)",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts --maxWorkers=1",
+    "cd dashboard && node -e (Handlebars compile of templates/digital/lesson-interactive.html with hostile fixture; escaping assertions)",
+    "grep -nE 'src=|href=|http|@import|url\\(' templates/digital/lesson-interactive.html lib/exporters/shared-styles.ts",
+    "git diff a1e5f483..HEAD | grep -inE 'level-tests|secret|token|api[_-]?key|password|Desktop'",
+    "git merge-base --is-ancestor a1e5f483 HEAD"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-b-p1-bc2ed5ab.json",
+    "measure/runs/interactive_digital_export_20260408/review-b-p1-bc2ed5ab.log"
+  ],
+  "test_strategy_violations": [
+    "test-strategy.md:127 requires npm audit to stay at 0 vulnerabilities; measured 3 moderate (GHSA-g3hv-75wg-m249) at audited HEAD — routed as the blocking decision (override, accept-and-amend, or downgrade)"
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high on the exposure analysis and template review; the recommended readdir-glob@^4.0.0 override is verified statically only (sandbox denied out-of-repo writes), so Green must confirm it with a live install before closeout",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    { "axis": "correctness", "score": 4, "evidence": "Dependency add matches the plan exactly (2 package.json lines, additive lock), template escaping verified by render probe; the minimatch edge is disclosed in plan.md:34 but unresolved." },
+    { "axis": "test_meaning", "score": 3, "evidence": "10/10 real shared-styles tests pass (vitest run lib/exporters/__tests__/shared-styles.test.ts); no automated test pins template escaping — the hostile-fixture proof exists only as this audit's probe." },
+    { "axis": "scope_discipline", "score": 5, "evidence": "Diff is exactly the plan: template, shared-styles.ts + its test, 2 dependency lines, tech-stack.md entry, plan.md notes; git diff a1e5f483..HEAD --stat shows nothing else." },
+    { "axis": "evidence_quality", "score": 4, "evidence": "Green's plan notes cite commands and results (plan.md:31-34); base-had-0-audit is reported by Green and implied by the 0-removed-lines lock diff, not re-run against the base lock by this audit." }
+  ]
+}

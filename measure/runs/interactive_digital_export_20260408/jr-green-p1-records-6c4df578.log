@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+role_base: 6c4df578b279e7250a2a8e764f5cb51f6bd7ab71
+commits: none for product or tests (records only); the records commit holds this log, its SHA is named in the orchestrator reply
+tests_run: none (records only; no product or test file changed)
+files_changed: measure/tech-debt.md; measure/tech-debt-archive.md; measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/jr-green-p1-records-6c4df578.log; round 3 review artifacts review-a/b/c-p1-r3-6c4df578.json and .log; earlier round 1 and round 2 review artifacts of this track
+plan_updates: Phase 1 round 3 evidence line under the Green task; Phase 1 user manual verification task set [~]; Phase 2 absent-answer-key Red task gets the partial-key strategy note; Phase 3 SCORM Red task gets the init/finish strategy note
+tech_debt: one row added for interactive_digital_export_20260408 (severity High, status Open, for A-F2 Blocker and C-F25); two closed-track rows moved to measure/tech-debt-archive.md (storytime_week_package_20261022, storytime_covers_20261027)
+dispositions: A-F2=DECLINE(round limit reached; accepted as tech debt by orchestrator decision 2026-11-29, precedent PM 2026-11-26); C-F25=DECLINE(same item as A-F2; Nit; tech debt); C-F21=DECLINE(Nit; tech debt); C-F7(b)=DECLINE(Nit; tech debt); C-F12=DECLINE(Nit; tech debt); C-F13=DECLINE(Nit; tech debt); C-F15=DECLINE(Nit; tech debt); C-F18=DECLINE(Nit; tech debt); C-F19=DECLINE(Nit; tech debt); C-F20=DECLINE(Nit; tech debt); C-F9=FIX(plan note under the Phase 3 SCORM Red task, 2026-11-29)
+known_failures: A-F2 accepted as tech debt (review A Blocker, no third round); C-F25 is the same issue as A-F2
+handoff: Round 3 on 6c4df578: Review B PASS, Review C PASS, Review A FAIL on F2 only. Round limit reached: no third round. F2 and its tests move to Phase 2 (partial-key tests). Next role: phase acceptance for Phase 1. The verification task stays [~] until the checkpoint closes it. Do not treat tests_run as a pass for A-F2. Phase 2 and Phase 3 strategy notes name the new Red assertions.
+END_MEASURE_AGENT_RESULT

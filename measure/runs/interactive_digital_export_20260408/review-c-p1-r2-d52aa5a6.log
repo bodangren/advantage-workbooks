@@ -1,0 +1,118 @@
+Review C round 2 (UX and API) — Phase 1: Foundation — Templates & Shared Utilities
+Track: interactive_digital_export_20260408
+Route: claude-agent/sonnet#xhigh
+phase_base_sha / baseline_sha: a1e5f4837f0d1360c26aad946116504b77dc0255
+audited_head_sha: d52aa5a665a0c7a592291a8a4f3ddd2b5dca0950 (confirmed at start and at end)
+Result file: measure/runs/interactive_digital_export_20260408/review-c-p1-r2-d52aa5a6.json
+Verdict: FAIL (0 Blocker, 3 Major block, 1 Major moved, 9 Nit open or new)
+Round: 2 (re-review on the remediation HEAD). Blocking = kept routed finding or defect in a remediated line.
+
+== Round 1 disposition ==
+F1  Blocker  FIXED   Touch tap selects once, word then definition pairs. Chrome 157, 820x1180, hasTouch.
+F2  Major    FIXED   Dot, hyphen, en-dash, upper and lower case parse. Garbage key counts as absent.
+F3  Major    FIXED   .blank rule exists; the input replaces the empty span at the blank.
+F4  Major    OPEN (part)  aria-invalid and 2px red border added. Input font is 14px after Submit.   -> BLOCKING
+F5  Major    FIXED   No dead controls. Cards pair with no key. (See F22 for what the state shows.)
+F6  Major    OPEN (part)  Cards, fill input, and Submit are 44 px or more. .mc-option is 43.6 px.   -> BLOCKING
+F7  Major    PARTLY FIXED  Instruction, aria-pressed, and text marks added. (b) group role and label absent. Nit now.
+F8  Major    REOPENED  Unmatched pairs turn red, but stay locked after Submit (defect in remediated lines).   -> BLOCKING
+F9  Major    MOVED   Percent and total>0 gate fixed. min and max absent. init, commit, finish not in the template. No Phase 3 plan line names the caller.
+F10 Major    FIXED (core)  Flash state machine works. See F21 and F24 for two residual edges.
+F11 Major    MOVED   plan.md:61 pins lang, charset, viewport under the Phase 2 Green task. Template header states them. Phase 3 page not named.
+F12 Nit      OPEN    nav landmark with 0 links.
+F13 Nit      DOCUMENTED  lessonIndex is 1-based (template line 6). Phase 2 pin not recorded.
+F14 Nit      FIXED   system-ui stack on .digital-export; buttons and inputs inherit.
+F15 Nit      OPEN    Control borders 1.48:1 and 1.23:1.
+F16 Nit      FIXED   Container 1024 px at 1280 px (border-box). No horizontal scroll at 820 px.
+F17 Nit      FIXED   autocomplete off, autocapitalize none, spellcheck false.
+F18 Nit      OPEN    Score box hidden to visible. Result text 14px.
+F19 Nit      OPEN    One Tab stop per card. State classes global.
+F20 Nit      OPEN    Static writing prompt. Default accepted, no recorded confirmation.
+No CONTEST item arrived. I withdrew nothing and kept nothing as CONTEST.
+
+== Blocking findings ==
+F4 Fill input font after Submit
+  shared-styles.ts:41-42 .feedback-correct and .feedback-incorrect set font-size 0.875rem. They follow .fill-input (line 38).
+  template:339-340 add the class to the input. Probe: 16px before Submit, 14px after Submit.
+  iOS Safari zooms a focused input below 16px. T11 reads only the .fill-input rule, so it passes.
+  Fix: keep 1rem on the input when a feedback class is present. Add a test for it.
+F6 mc-option height
+  Probe at 1280 px: .mc-option 926 x 43.6 px; radio 13 x 13 px. Rule at shared-styles.ts:26 has no min-height.
+  Fix: min-height 2.75rem and box-sizing border-box. Add mc-option to the T11 class list.
+F8 Submit locks unmatched cards
+  template:314-319 add 'wrong' with no timeout. selectCard (line 199) ignores 'wrong' cards.
+  Probe: Submit with 2 pairs open, then tap the correct pair: matched stays 2, score stays 4 / 8.
+  MC and fill stay editable and re-score. Default: a tap on a Submit-marked card clears the mark and selects the card.
+  Fix and test: Submit, pair the open pair, Submit again, expect a higher score.
+
+== Probe results (headless Chrome 157, English fixture, scratch folder) ==
+Touch 820x1180 (with and without viewport meta)
+  trace on tap: pointerdown, touchstart, pointerup, touchend, click; card stays selected (aria-pressed true)
+  tap word, tap definition: 2 matched, labels 'puppy — matched ✓' and 'a young dog — matched ✓'
+  wrong pair: 2 wrong, 0 selected; tap on a flashing card: no change; after 1.7 s: 0 wrong, label removed
+  full flow: Score: 6 / 8 (1 MC, 4 match, 1 fill); no page error
+  innerWidth: 820 with meta, 980 without; horizontal scroll 820/820 with meta
+Desktop 1280x800
+  click selects (outline 2px solid rgb(37, 99, 235)); second click undoes; correct pair green with ✓; wrong pair red with ✗ and no selected outline
+  sizes: match cards 44, fill input 44, Submit 46, mc-option 43.6, radio 13 x 13 (px)
+  fonts: all measured controls use the system-ui stack; fill input 16px at rest
+  groups: no role and no aria-label on the word and definition boxes; instruction text present; 1 nav with 0 links
+  matched card: not disabled, draggable true, click inert
+Keyboard
+  Tab order: radio group 1, radio group 2, 4 words, 4 definitions, first fill input
+  Enter and Space select and pair on word and definition cards; wrong pair resets after 1.5 s
+  focused unselected and focused selected card: both 'solid 3px rgb(29, 78, 216)', offset 2px; background rgb(239, 246, 255) vs rgb(219, 234, 254)
+After Submit (keyboard run)
+  unmatched cards: class wrong, label 'kitten — wrong ✗', ✗ mark; score 'Score: 4 / 8'
+  fill inputs: font 14px, aria-invalid false and true, incorrect border 2px rgb(185, 28, 28), no aria-describedby
+  result lines: 14px
+  retry: tap the correct pair for a red card: matched 2, wrong 2; Submit again: 'Score: 4 / 8'
+Keys
+  '1-A, 2-B, 3-C, 4-D' and '1-puppy, 2-kitten': 4 matched, fills correct, Score: 7 / 8
+  '1 – b, 2 – a, 3 . c, 4. d': 4 matched
+  'see teacher': data-has-key true, behaves as unscored, 'No scored activities in this lesson.'
+  no keys: 4 .paired cards after 2 pairs, no marker, no aria; a second pairing of word 1 gives 5 .paired
+SCORM stub (scorm true)
+  4 of 8 right: lesson_status completed, score.raw 50
+  nothing answered with keys: completed, raw 0
+  no keys: no write
+  scorm false: no SCORM.setvalue text; scorm true output holds no SCORM.init, commit, finish, score.min, or score.max string
+Drag (desktop Chrome)
+  word onto definition and definition onto word match; word onto word, onto a matched card, and onto a flashing card change nothing
+Submit during the flash: the timeout clears 'wrong' and the label from the flashing pair; 'puppy' and 'a young cat' end unmarked
+Two lessons on one page: isolated
+Contrast (WCAG): selected outline 5.17, focus ring 6.70, correct text 5.02, incorrect text 6.47, instruction 10.35, matched vs wrong background 1.11, selected background vs word 1.12 and vs definition 1.17, paired background vs word 1.05 and vs definition 1.10, input border 1.48, card border 1.23
+
+== Tests ==
+heavy-run.sh -c 'cd dashboard && CI=true npx vitest run shared-styles.test.ts shared-styles-touch.test.ts lesson-interactive-template.test.ts --maxWorkers=1': 3 files, 25 passed, exit 0.
+Matches the Green claim in plan.md:53. F4, F6, and F8 have no test; T11 reads the .fill-input rule only and omits .mc-option.
+
+== New nonblocking findings ==
+F21 Focused selected card shows no selected outline (shared-styles.ts:37 beats :31).
+F22 No-key paired state has no marker and no undo (background ratio 1.05 and 1.10).
+F23 data-has-key stays true for a garbage key; the script ignores it.
+F24 Submit within 1.5 s of a wrong pair leaves that pair unmarked.
+
+== Orchestrator actions (not Green) ==
+1. Add one strategy note under the Phase 3 scorm-api.js task: who calls SCORM.init, commit, and finish; min 0 and max 100 pinned. (F9)
+2. Add 'and the Phase 3 SCORM page' to the plan.md:61 note. (F11)
+3. F4, F6, and F8 go to Green in one fix round. F21 is a one-line change in the same CSS block.
+
+== Limits ==
+Firefox, Safari, and iPadOS drag stay unverified. Chrome touch emulation is not a physical iPad.
+The dedicated UX browser auditor and Phase 4 own the visual review.
+I wrote no product file, test file, plan file, or registry file, and I made no commit.
+Scratch files (lib.cjs, three screenshots, one test file) are under /home/daniebo/.cache/ide-p1-review-c2/.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: none
+tests_run: heavy-run.sh vitest on 3 remediation test files, 25 passed, exit 0; 7 headless Chrome 157 probe scripts through playwright-core (touch, desktop, keyboard, keys and SCORM, drag and race), all exit 0
+files_changed: measure/runs/interactive_digital_export_20260408/review-c-p1-r2-d52aa5a6.json, measure/runs/interactive_digital_export_20260408/review-c-p1-r2-d52aa5a6.log
+plan_updates: none
+known_failures: F4 (input font 14px after Submit), F6 (.mc-option 43.6 px), F8 (Submit locks unmatched match cards); 1 moved Major (F9) and 9 Nit open or new in the JSON
+handoff: Route F4, F6, and F8 to Green in one fix round with the fixes in the JSON; add a failing-first test for each (CSS test for the feedback font, mc-option in T11, Submit then retry). F1 and F2 and F3 and F5 are fixed. The orchestrator adds two plan lines: a Phase 3 note for SCORM init, commit, finish, min, and max (F9), and the Phase 3 page in the plan.md:61 shell note (F11). F21 is a one-line fix in the same CSS block. No product question is open; F8 uses the retry default.
+END_MEASURE_AGENT_RESULT

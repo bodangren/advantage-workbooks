@@ -1,0 +1,65 @@
+Review B (security) — Phase 1: Foundation — Templates & Shared Utilities
+Track: interactive_digital_export_20260408
+baseline_sha: a1e5f4837f0d1360c26aad946116504b77dc0255
+audited_head_sha: bc2ed5ab6914bd176156f4fa61167810a14c2a55 (confirmed current: git rev-parse HEAD; base is ancestor)
+
+Scope per test-strategy.md:127 (narrow): the new dependency + lockfile, the new template,
+shared-styles.ts, secrets/paths. Verdict: issues_found — one blocking decision routed.
+
+DEPENDENCY
+- package.json diff: exactly +2 lines (archiver 8.0.0, @types/archiver 8.0.0).
+- Lock diff: 0 removed lines — purely additive, no existing version changed.
+- archiver@8.0.0: MIT, no install scripts, integrity present, maintainer ctalkington,
+  latest, published 2026-05-08. No red flags in the package itself.
+- npm audit: 3 moderate — GHSA-g3hv-75wg-m249 (CVE-2026-118764), minimatch >=7.0.0 <11.0.1,
+  globparts amplification DoS, via readdir-glob@3.0.0 -> minimatch@10.2.6.
+- Exposure: none today. No file imports archiver (grep empty). archiver reaches
+  readdir-glob only in directory()/glob() (lib/core.js:632); Phase 3 plans in-memory
+  append of generated buffers, which never touches minimatch. Exploitation needs an
+  attacker-controlled glob pattern; none exists by design.
+- Gate conflict: test-strategy.md:127 wants audit at 0; closeout wants PROJECT_AUDIT
+  exit 0. Both fail as written -> blocking decision.
+- Options routed: (a) RECOMMENDED override archiver -> readdir-glob@^4.0.0 (declares
+  minimatch ^11.0.1, patched line; static check: readdir-glob uses only
+  new Minimatch(pattern, opts) + .match(), verified working on minimatch@11.0.9);
+  (b) accept with reason + amend strategy/closeout; (c) switch to archiver@7.0.1
+  (audit-clean but CJS, breaks the planned ZipArchive named-import contract).
+- Caveat: live override install NOT run — sandbox denied writes outside the repo
+  (~/.cache and /tmp/opencode both permission.rejected). Green must verify by install.
+
+TEMPLATE (lesson-interactive.html)
+- Render probe with hostile fixture: every {{ }} sink escapes; only {{{sentence}}}
+  (line 64) renders raw — pre-existing convention (primary_template.html:2080,
+  secondary_template.html:1616), in-house content; Nit, cover in Phase 2/3
+  adversarial hostile-fixture test.
+- {{{css}}} (line 6) is the trusted getDigitalExportCss() constant.
+- Inline script: no innerHTML/eval/Function; no lesson data interpolated; all DOM
+  writes via textContent; no </script> breakout path.
+- Answer keys in escaped data-* attributes — spec F9 accepted tradeoff (practice only).
+- No remote loads (grep src=/href=/http: no matches).
+
+SHARED-STYLES (shared-styles.ts)
+- One fixed CSS constant; no remote URL, no @import, no url(). Test: 10/10 pass
+  (CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts --maxWorkers=1).
+
+SECRETS / PATHS
+- Diff grep for level-tests|secret|token|api_key|password: only measure/ prose hits
+  (a heavy-run.sh path and the negative assertion). Production files clean.
+
+A2: not triggered (no publish gate in diff). A6: clear — tracks.md claims no resolved
+security state; plan.md:34 keeps the audit finding "open for acceptance" (honest).
+
+tests_run: cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts --maxWorkers=1 -> 10/10 pass; node Handlebars hostile-render probe -> all assertions as expected; npm audit -> 3 moderate (routed)
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: issues_found
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities
+commits: none
+tests_run: CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts --maxWorkers=1 (10/10 pass); node Handlebars hostile-render probe (escaping verified); npm audit (3 moderate, routed); git diff/grep provenance checks
+files_changed: measure/runs/interactive_digital_export_20260408/review-b-p1-bc2ed5ab.json, measure/runs/interactive_digital_export_20260408/review-b-p1-bc2ed5ab.log
+plan_updates: none
+known_failures: npm audit 3 moderate (GHSA-g3hv-75wg-m249, minimatch via readdir-glob via archiver@8) vs test-strategy.md:127 gate of 0 — blocking decision routed: (a) override readdir-glob@^4.0.0 (recommended, Green must verify by live install), (b) accept-with-reason + amend strategy/closeout gate, (c) switch to archiver@7.0.1
+handoff: Decision needed from the user: how to resolve the archiver@8 minimatch advisory against the "npm audit stays at 0" gate. Options: (a) add npm override archiver -> readdir-glob@^4.0.0 and let Green verify with npm install + npm audit + the ESM ZipArchive smoke (recommended: patched minimatch ^11.0.1 line, static API check passed, keeps archiver@8); (b) accept the 3 moderate with the no-reachable-code-path reason and amend test-strategy.md:127 plus the closeout PROJECT_AUDIT gate; (c) downgrade to archiver@7.0.1 (audit-clean, but CJS default-export and breaks the planned import { ZipArchive } from 'archiver' contract).
+END_MEASURE_AGENT_RESULT

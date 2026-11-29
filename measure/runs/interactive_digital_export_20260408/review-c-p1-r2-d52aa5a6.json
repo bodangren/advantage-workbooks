@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]",
+  "baseline_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "phase_base_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "audited_head_sha": "d52aa5a665a0c7a592291a8a4f3ddd2b5dca0950",
+  "status": "fail",
+  "summary": "The F1 blocker is fixed: a touch tap now selects once and pairs. F2, F3, F5, F14, F16, and F17 are fixed. Three items block: the fill input font falls to 14px after Submit (F4), the multiple-choice option is 43.6 px high (F6), and Submit locks the unmatched match cards for good (F8). Round 1 findings F7(b), F9, F11, and nits F12, F15, F18, F19, F20 stay open or moved. No CONTEST item arrived.",
+  "blocking_findings": [
+    "F4 [Major] review-c (round 1, still open in part): The fill input font falls from 16px to 14px after Submit. dashboard/lib/exporters/shared-styles.ts:41-42 set font-size 0.875rem on .feedback-correct and .feedback-incorrect. They come after .fill-input (line 38). lesson-interactive.html:339-340 add those classes to the input. Probe in Chrome 157: the input font reads 16px before Submit and 14px after Submit, for both classes. iOS Safari zooms a focused input below 16px, and a student who retypes a wrong answer hits this. T11 passes because it reads only the .fill-input rule. Fixed in this finding: aria-invalid is set, and the wrong input gets a 2px red border. Fix: scope the feedback font-size away from the input, for example '.fill-input.feedback-correct, .fill-input.feedback-incorrect { font-size: 1rem; }'. Add a CSS test that no rule for the two feedback classes sets a size below 16px on an input. Owner: Green.",
+    "F6 [Major] review-c (round 1, still open in part): .mc-option is 43.6 px high, below the 44 px target. Probe at 1280 px: .mc-option 926 x 43.6 px, the radio 13 x 13 px. The rule at shared-styles.ts:26 has no min-height. Fixed in this finding: .match-word 44 px, .match-definition 44 px, .fill-input 44 px, .submit-button 46 px. The option label is the tap target, so the gap is 0.4 px. The round 1 text named .mc-option, and T11 omits it (shared-styles-touch.test.ts:51). Fix: add 'min-height: 2.75rem; box-sizing: border-box;' to .mc-option and add mc-option to the T11 class list. Owner: Green.",
+    "F8 [Major] review-c (round 1, reopened: defect in the remediated lines): Submit now marks unmatched pairs red, but the mark is permanent and the cards stay locked. lesson-interactive.html:314-319 add 'wrong' with no timeout, and selectCard at line 199 ignores any card with 'wrong'. Probe in Chrome 157: press Submit with 2 pairs open, then tap the correct pair; matched stays 2, the cards stay red, and Submit shows 'Score: 4 / 8' again. Multiple-choice and fill stay editable and re-score on a second Submit, so the three activities differ. A student who presses Submit early cannot finish the match. Default (no product stop needed): let a tap on a Submit-marked card clear the mark and select the card, so retry works like the other activities. Fix and add a test: Submit, pair the open pair, Submit again, expect matched and a higher score. Owner: Green."
+  ],
+  "nonblocking_findings": [
+    "F7 [Nit now] review-c (round 1, partly fixed): Fixed: the instruction line (lesson-interactive.html:49), aria-pressed on every card, the matched and wrong text marks (aria-label and the ✓ and ✗ marks, shared-styles.ts:33,35). Open: part (b). The word box and the definition box (lines 50 and 55) have no role=group and no aria-label. The cards also stay enabled and draggable after a match (probe: disabled false, draggable true). The click is inert, so no wrong result follows. Fix with the next CSS pass.",
+    "F9 [Major, moved to Phase 3] review-c (round 1): The template now writes an integer percent and skips the score when total is 0 (lesson-interactive.html:355-360; probe: 4 of 8 writes raw '50', no keys writes nothing). Still absent: cmi.core.score.min and max (probe: both strings absent), and any call of SCORM.init, commit, or finish. The orchestrator moved the lifecycle to Phase 3, but plan.md Phase 3 (lines 70-71) names no caller for init, commit, and finish and no min and max assertion. test-strategy.md section 6 (lines 183 and 188) holds the raw integer and the range default only. Action for the orchestrator, not Green: add one strategy note under the Phase 3 scorm-api.js task that names who calls init on load and who calls commit and finish after Submit, and pins min 0 and max 100.",
+    "F11 [Nit, moved] review-c (round 1): Moved with a plan line. plan.md:61 holds a strategy note under the Phase 2 Green task that pins lang, charset, and the viewport meta. The template header states all three (lesson-interactive.html:2-3). The note names Phase 2 only. Round 1 asked for the Phase 3 exporter test too, because each lessons/{id}/index.html is its own page. Add the words 'and the Phase 3 SCORM page' to the note.",
+    "F21 [Nit] review-c (new, from the F10 remediation): A focused selected card shows no selected outline. shared-styles.ts:37 ':focus-visible' (3px solid #1d4ed8, offset 2px) beats '.selected' (line 31, 2px #2563eb). Probe with the keyboard: a focused unselected word and a focused selected word report the same outline 'solid 3px rgb(29, 78, 216)'. Only the background differs, with a 1.12:1 ratio against the unselected word and 1.17:1 against a definition. A sighted keyboard user cannot see the pick at that moment. aria-pressed is correct, and the 2px outline returns when focus moves. Fix: add '.selected:focus-visible' with a different outline style, or a marker on '[aria-pressed=true]'.",
+    "F22 [Nit] review-c (new): The no-key pairing state conveys nothing. A tap pairs cards and adds only .paired (shared-styles.ts:36: background #e0f2fe, 1.05:1 against a word and 1.10:1 against a definition). Probe: no marker, no aria-label, no way to see which word pairs with which definition, and a second pairing of the same word adds a fifth .paired card with no undo. Shipped content has a match key in all 73 surveyed lessons, so this path is rare. Add a text marker or accept the state as a placeholder and record the choice.",
+    "F23 [Nit] review-c (new): data-has-key keeps its old meaning. lesson-interactive.html:47 and :65 set data-has-key true for any non-empty key string, and the script ignores the attribute and parses the key. Probe with the key 'see teacher': data-has-key is true, the activity behaves as unscored, and the score box reads 'No scored activities in this lesson.' A Phase 2 test that reads the attribute would see the wrong state. Compute the attribute from the parsed entries or remove it.",
+    "F24 [Nit] review-c (new): A Submit within 1.5 s of a wrong pair leaves that pair unmarked. The flash timeout (lesson-interactive.html:190-195) removes 'wrong' and the aria-label from cards that Submit marked a moment before. Probe: pair word 1 with definition b, press Submit at once, wait 1.7 s; 'puppy' and 'a young cat' end with no mark while the other open pairs stay red. Skip the timeout removal when Submit has run.",
+    "F12 [Nit] review-c (round 1, still open): lesson-interactive.html:10-12 is a nav landmark with 0 links (probe: 1 nav, 0 nav links). Use a plain header. The Phase 2 exporter owns the navigation list.",
+    "F13 [Nit] review-c (round 1, documented): lesson-interactive.html:6 now states that lessonIndex is 1-based. A Phase 2 test for the 'Lesson N of M' label is not recorded in plan.md.",
+    "F15 [Nit] review-c (round 1, still open): Control borders still fail WCAG 1.4.11. Computed ratios against white: fill input and mc-option border #cbd5e1 1.48:1, card border #e2e8f0 1.23:1, word card border #93c5fd 1.80:1.",
+    "F18 [Nit] review-c (round 1, still open): .score-box still changes from hidden to visible with role=status (lesson-interactive.html:87, 348). Result text is 14px: .mc-result and the two feedback classes (shared-styles.ts:41-43) use 0.875rem (probe: 14px on all four result lines).",
+    "F19 [Nit] review-c (round 1, still open): Each card is its own Tab stop (probe: 2 radio groups, 4 words, 4 definitions, then the first fill input). There is no roving tabindex. The state classes .selected, .matched, .wrong, and .paired stay global and unprefixed (shared-styles.ts:31-36). The user-select value computes to none, from the button default and not from a rule.",
+    "F20 [Nit] review-c (round 1, still open): The Writing section is a static prompt with no input (lesson-interactive.html:81-84). Default: accept a static prompt. No Phase 2 note records the confirmation. No product stop is needed."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returns d52aa5a665a0c7a592291a8a4f3ddd2b5dca0950 at the start and at the end. git status --porcelain on dashboard/templates, dashboard/lib, dashboard/package.json, and measure/tracks is empty. The brief gave baseline_sha a1e5f483 and no separate role_base_sha. The re-review scope covers commits 99a6350e, f815530b, 070f9d47, 32ce989d, and d52aa5a6.",
+    "Round 2 count: round 1 was Reviews A, B, and C on bc2ed5ab. This re-review is round 2 on d52aa5a6, so each new finding is not a late finding. Blocking items are kept routed findings and defects in the remediated lines (contracts.md lines 158 and 162). All other new findings are nonblocking.",
+    "Applicability: test-strategy.md section 3.10 marked Review C as No for Phase 1. plan.md:54 now records the scope override. The phase adds no route, no endpoint, and no dashboard UI. Route parity and error responses are not applicable.",
+    "F1 verified fixed. Chrome 157 (playwright-core 1.65.1, 820x1180, hasTouch, isMobile), the new template in a shell with lang, charset, and the viewport meta, English fixture. Event trace on tap: pointerdown, touchstart, pointerup, touchend, click; the card stays selected (1 selected, aria-pressed true). Tap on the matching definition: 0 selected, 2 matched, labels 'puppy — matched ✓' and 'a young dog — matched ✓'. A wrong tap pair gives 2 wrong, 0 selected; a tap on a flashing card changes nothing; after 1.7 s the wrong class and the aria-label are gone. Four pairs by tap, MC by label tap, fill by tap and typing, and Submit by tap give 'Score: 6 / 8' (1 MC, 4 match, 1 fill right). Same result without the viewport meta (innerWidth 980). With the meta: innerWidth 820, no horizontal scroll (820/820), no page error.",
+    "Desktop click pass at 1280x800: click selects (outline 2px solid rgb(37, 99, 235)), a second click undoes, a correct pair gives 2 matched with the ✓ mark, a wrong pair gives 2 wrong with the ✗ mark and no selected outline, and the pair resets after 1.5 s. A click on a matched card is inert. No page error.",
+    "Drag in desktop Chrome (Playwright dragAndDrop): word onto definition and definition onto word both match. Word onto word, word onto a matched definition, and a drop onto a flashing card change nothing. A wrong drag gives 2 wrong and resets. Firefox, Safari, and iPadOS drag stay unverified.",
+    "Keyboard pass: Tab order is radio group 1, radio group 2, 4 words, 4 definitions, first fill input. Enter and Space select and pair (word 1 with definition a; word 3 with definition c); Space and Enter both work on word and definition cards. A wrong pair resets after 1.5 s. aria-pressed follows the pick. Finding F21 comes from this pass.",
+    "Measured sizes at 1280 px: .match-word 44 px, .match-definition 44 px, .fill-input 44 px, .submit-button 46 px, .mc-option 43.6 px, radio 13 x 13 px. Fill input font 16px at rest, 14px after Submit. All controls use the system-ui sans stack (F14 fixed). Container 1024 px wide at 1280 px with border-box (F16 fixed). The fill input has autocomplete off, autocapitalize none, and spellcheck false (F17 fixed).",
+    "F2 verified fixed: key '1-A, 2-B, 3-C, 4-D' with fill key '1-puppy, 2-kitten' gives 4 matched, both fill blanks correct, and 'Score: 7 / 8' with one MC right. An en-dash and spaced form '1 – b, 2 – a, 3 . c, 4. d' matches 4. A garbage key 'see teacher' counts as absent: no score, 'No scored activities in this lesson.'",
+    "F3 verified fixed: .blank has a rule at shared-styles.ts:30 (inline-block, min-width 4rem, 2px bottom border). After the script runs, 0 .blank spans remain and the input sits at the blank: '1. The [input] barks at the cat.' A sentence with underscores keeps its trailing input.",
+    "F5 verified changed: with no keys, cards pair with no disabled control, and the score box reads 'No scored activities in this lesson.' Finding F22 covers what the paired state shows.",
+    "F9 percent half verified: scorm true with 4 of 8 right writes cmi.core.lesson_status completed and cmi.core.score.raw 50; no keys writes nothing; scorm false has no SCORM.setvalue text. With the keyed items all unanswered, Submit writes completed and raw 0, which is a real 0 of 8. No SCORM.init, commit, or finish string appears in the scorm true output.",
+    "F10 core verified fixed: a tap during the flash is ignored, 1 or 0 cards carry selected at each step, and a wrong pair carries no selected outline (computed outline none). Two lessons on one page stay isolated (a tap in lesson 2 gives matched 2 in lesson 2 and 0 in lesson 1).",
+    "Contrast from CSS hex values (WCAG relative luminance): selected outline 5.17:1, focus ring 6.70:1, correct text 5.02:1, incorrect text 6.47:1, instruction text 10.35:1, matched versus wrong background 1.11:1 (the ✓ and ✗ marks now carry the difference), input border 1.48:1, card border 1.23:1.",
+    "Tests: heavy-run.sh with 'CI=true npx vitest run' on shared-styles.test.ts, shared-styles-touch.test.ts, and lesson-interactive-template.test.ts: 3 files, 25 tests passed, exit 0. This matches the Green claim of 25/25 in plan.md:53. The suite passes while F4 (cascade), F6 (.mc-option), and F8 (retry) stay open, so those three have no test. T5 (pointerdown then click) is a real test of F1.",
+    "Scope: git diff bc2ed5ab HEAD (excluding measure/runs) lists 7 files: the two test files, shared-styles.ts, the template, package.json, package-lock.json, and plan.md. The package change is the planned Review B override. No print file and no workbook-schema.ts changed.",
+    "Scratch files stayed under /home/daniebo/.cache/ide-p1-review-c2/ (lib.cjs, three screenshots, one test file). The repo holds no scratch file. No Thai text was read or written. Review limit: the screenshots in the scratch folder are mine; the dedicated UX browser auditor and Phase 4 own the visual review."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline -6; git diff --stat bc2ed5ab HEAD -- . ':!measure/runs'",
+    "git status --porcelain dashboard/templates dashboard/lib dashboard/package.json measure/tracks",
+    "node -e <write lib.cjs into the scratch folder: Handlebars render of the template, shell with lang, charset, viewport meta, CSS from shared-styles.ts> — exit 0",
+    "node -e <Chrome 157 touch 820x1180 with and without viewport meta: event trace, tap word then definition, wrong pair, flash, full flow, Submit> — exit 0, 0 page errors",
+    "node -e <Chrome 157 desktop 1280x800: sizes, fonts, attributes, groups, click pass, matched-card checks> — exit 0",
+    "node -e <Chrome 157 keyboard Tab, Enter, Space; focus ring; Submit state; fill font; retry after Submit> — exit 0",
+    "node -e <hyphen, en-dash, garbage, and no-key probes; SCORM stub for 0, 4 of 8, and no key> — exit 0",
+    "node -e <HTML5 drag paths, Submit during flash, two-lesson page, contrast ratios> — exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=600 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run <3 files> --maxWorkers=1' — exit 0, 25 passed",
+    "git rev-parse HEAD — final confirmation: d52aa5a665a0c7a592291a8a4f3ddd2b5dca0950"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-c-p1-r2-d52aa5a6.json",
+    "measure/runs/interactive_digital_export_20260408/review-c-p1-r2-d52aa5a6.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "F4: The fill input font is 14px after Submit, because the feedback classes override the 1rem input size.",
+    "F6: .mc-option measures 43.6 px, below the 44 px target.",
+    "F8: After Submit, the unmatched match cards stay red and cannot be paired, while MC and fill stay editable."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "contract_applicability": "applicable",
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [
+      "/home/daniebo/.cache/ide-p1-review-c2/touch-820.png",
+      "/home/daniebo/.cache/ide-p1-review-c2/desktop-1280.png",
+      "/home/daniebo/.cache/ide-p1-review-c2/desktop-after-submit.png"
+    ],
+    "accessibility_snapshots": [],
+    "interactions": [
+      "Chrome 157 headless through playwright-core: touch tap at 820x1180 with and without the viewport meta, mouse click, keyboard Tab, Enter, and Space, HTML5 drag, and fill typing on the rendered template in a minimal shell."
+    ]
+  },
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "Chrome 157 touch probe at 820x1180: tap word then definition gives 2 matched (F1 fixed); lesson-interactive.html:199 and 314-319 lock unmatched cards after Submit, and shared-styles.ts:41-42 drop the input to 14px."},
+    {"axis": "test_meaning", "score": 3, "evidence": "lesson-interactive-template.test.ts T5 dispatches pointerdown then click and passes (25 tests, exit 0); shared-styles-touch.test.ts T11 reads only the .fill-input rule and omits .mc-option, so F4 and F6 have no test."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "git diff bc2ed5ab HEAD (excluding measure/runs) lists the template, shared-styles.ts, two test files, two package files, and plan.md; the extra .paired state follows Review A F3."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "plan.md:53 reports 25/25 and exit codes that I reproduced, but it lists C-F6, C-F4, and C-F7 as fixed while .mc-option is 43.6 px, the input is 14px after Submit, and F7(b) is open."}
+  ]
+}

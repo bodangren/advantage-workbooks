@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]",
+  "baseline_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "phase_base_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255",
+  "audited_head_sha": "bc2ed5ab6914bd176156f4fa61167810a14c2a55",
+  "status": "fail",
+  "summary": "One blocker. Tap-to-select never selects or pairs on a touch device, and tablets are a target device. Ten Major findings and nine Nit findings cover real-data key formats, an invisible blank marker, color-only feedback, touch target size, and the SCORM contract. The template field names match workbook-schema.ts, the desktop click and drag paths work, and getDigitalExportCss() has the planned signature.",
+  "blocking_findings": [
+    "F1 [Blocker] review-c: Tap-to-select fails on touch devices. dashboard/templates/digital/lesson-interactive.html:166-169 selects a card on pointerdown (touch) and again on click. A tap still fires click, so the second call clears the selection. Probe in Chrome 157 touch emulation (820x1180, tap()): tap a word, then tap its definition gives 0 selected and 0 matched. The event trace shows pointerdown(touch) then selected=true, then selected=false after the click handlers. This breaks spec.md section 6 (line 68), the acceptance criterion at spec.md line 87, and the plan template task on the target devices. A jsdom test that dispatches only click passes and misses this defect. Fix: remove the pointerdown handler, because click already covers touch, mouse, pen, and keyboard. Add touch-action: manipulation to the cards. Add a test that dispatches pointerdown (pointerType touch) then click and expects one selected card. Owner: Green."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] review-c: The key parsers read only the dot format. lesson-interactive.html:93 (parsePairs) and :104 (parseFill) match '1. b' and '1. puppy'. Shipped content uses '1-b' in 44 of 73 lessons (match key) and '1-puppy' in 2 lessons (fill key); survey of primary/, content/, and secondary/. data-has-key follows a non-empty string, so a hyphen key gives has-key=true with an empty parsed key. Probe: the correct pair turns red (matched 0, wrong 2), fill blanks get no feedback, and the score counts only MC questions. The planned rule 'unparseable counts as absent' would remove checking for the same 44 lessons. Fix: parse both grammars, compute has-key from the parsed entries, and pin both grammars in a Phase 2 test. Owner: Green.",
+    "F3 [Major] review-c: The blank marker is invisible. 281 of 292 shipped fill sentences hold <span class=\"blank\"></span> (dashboard/lib/lesson-package/build.ts:124). getDigitalExportCss() has no .blank rule. Probe: the span measures 0 px wide. The student reads the sentence with no gap, then sees an input after it. Fix: add a .blank rule to dashboard/lib/exporters/shared-styles.ts (inline-block, min-width, bottom border) and add the class to the class contract in shared-styles.test.ts. Owner: Green.",
+    "F4 [Major] review-c: Fill feedback uses text color only. lesson-interactive.html:249-250 adds feedback-correct or feedback-incorrect to the input. shared-styles.ts:34-35 set color and font-size 0.875rem. Probe: the border stays unchanged, aria-invalid is absent, and no text result appears. The input font falls from 16px to 14px, and iOS Safari zooms a focused input below 16px. Fix: add a border or icon and a text result linked with aria-describedby, set aria-invalid, and keep the input font at 1rem or more. Owner: Green.",
+    "F5 [Major] review-c: A match activity with no key renders dead controls. lesson-interactive.html:121-196 attach handlers only when data-has-key is true. Probe with no keys: the buttons stay enabled, draggable is true, the cursor is pointer, and taps change nothing. Spec line 65 allows no checking, not dead controls. Fix: render the activity as a static word and definition list, or set disabled and aria-disabled. Owner: Green.",
+    "F6 [Major] review-c: Touch targets are below 44 px. Probe at 1280 px: .match-word and .match-definition are 36 px high, .fill-input is 32 px, .submit-button is 42 px, .mc-option is 43.6 px, and a radio is 13x13 px. Buttons and inputs reset line-height to normal and the padding is 0.5rem or less (shared-styles.ts:26-28, 32, 38). Fix: set min-height 2.75rem and box-sizing border-box on these controls. Owner: Green.",
+    "F7 [Major] review-c: The match activity has no instruction and no non-color cue. (a) No sentence says to tap a word, then its meaning; the section holds only the h2. (b) The word and definition containers have no label and no role. (c) No aria-pressed, so a screen reader cannot hear the selected state. (d) Matched cards stay enabled and carry no attribute. (e) Matched (green) and wrong (red) differ by hue only; the two backgrounds have a 1.11:1 contrast (shared-styles.ts:29-31). Fix: add one instruction line, role=group with aria-label for each column, aria-pressed, and a check or cross mark on matched and wrong cards. Owner: Green.",
+    "F8 [Major] review-c: Submit does not mark unmatched pairs red. spec.md line 70 says unmatched pairs turn red on Submit. lesson-interactive.html:225-236 only counts them and writes 'Some pairs are still unmatched'. Probe: after Submit, the unmatched word and definition cards keep their plain classes. Owner: Green.",
+    "F9 [Major] review-c: The SCORM output differs from the strategy default and is not wired for an LMS. lesson-interactive.html:262-267 write cmi.core.score.raw as the count of correct answers (probe: 2 of 5 writes '2'). SCORM 1.2 reads raw as 0 to 100, and test-strategy.md Q4 sets an integer percent with min 0 and max 100. Submit with nothing answered writes completed and raw '0' (probe). The template never calls SCORM.init, commit, or finish, and plan.md Phase 3 lists all three. Fix: write a percent with min and max, skip the score when total is 0, and define who calls init, commit, and finish. Pin the choice in the Phase 3 Red tests. Owner: Green (Phase 3).",
+    "F10 [Major] review-c: The selection state desyncs during the 1.5 s wrong flash. lesson-interactive.html:136-149. Probe: tap puppy, tap a wrong definition, re-tap puppy at 300 ms. At 1.5 s the timeout removes the selected class from puppy, but pickedWord still holds it, and the next correct tap matches an unhighlighted word. A wrong pair also keeps the blue selected outline next to the red fill (probe: outline solid rgb(37, 99, 235) on .wrong). A focused selected card has the same outline as an unfocused selected card. Fix: use one state machine. Clear the picked state when a pair resolves, ignore taps on flashing cards, drop selected from wrong cards, and give :focus-visible its own ring. Owner: Green.",
+    "F11 [Major] review-c: The document shell contract is unstated. The template header says the exporter owns the shell but names no requirement. The page needs html lang=\"en\" (the template has no lang). It needs meta charset utf-8, because line 23 holds an em dash. It needs meta viewport width=device-width, initial-scale=1. Probe in an 820 px tablet context without the viewport meta: innerWidth is 980, so 16px text renders near 13px. Fix: state the three requirements in the template header and pin them in the Phase 2 and Phase 3 exporter tests. Owner: Green (Phase 2).",
+    "F12 [Nit] review-c: lesson-interactive.html:7-9 is a nav landmark with no links. In a two-lesson page the probe finds two navs with the same label and 0 links each. The class says sidebar, but the CSS makes a top bar. Use a plain header for 'Lesson N of M'. The Phase 2 exporter owns the real navigation list.",
+    "F13 [Nit] review-c: The base of lessonIndex is unspecified. 'Lesson {{lessonIndex}} of {{totalLessons}}' (line 8) needs a 1-based value, and spec.md section 5 gives no base. A 0-based caller shows 'Lesson 0 of N'. Document the base and pin it in a Phase 2 test.",
+    "F14 [Nit] review-c: shared-styles.ts sets no font-family. Probe: body text renders in Times New Roman and buttons and inputs render in Arial. Set one sans-serif stack on .digital-export and use font: inherit on buttons and inputs.",
+    "F15 [Nit] review-c: Text colors pass WCAG AA (body 17.4:1, correct 5.02:1, incorrect 6.47:1, submit 5.17:1). Control borders do not pass WCAG 1.4.11. The #cbd5e1 border on white gives 1.48:1 and the card border gives 1.23:1; the standard asks 3:1 for input boundaries (.fill-input, .mc-option, match cards).",
+    "F16 [Nit] review-c: .digital-export has max-width 64rem and content-box padding, so the width is 1072 px at a 1280 px view (probe). Add box-sizing border-box. At 820 px with the viewport meta, the container is 804 px and the page has no horizontal scroll (probe).",
+    "F17 [Nit] review-c: Fill inputs (line 64) lack autocomplete=\"off\", autocapitalize=\"none\", and spellcheck=\"false\". Tablet autocorrect can change a typed answer before the lowercase comparison.",
+    "F18 [Nit] review-c: .score-box (line 83) changes from hidden to visible with role=status in one step, and many screen readers do not announce that change. Per-question results are not live, and focus does not move. The Correct and Incorrect text is 14px (shared-styles.ts:34-36), which is small for primary learners. Keep the region visible, update its text, and use 1rem for result text.",
+    "F19 [Nit] review-c: Keyboard use works (Enter and Space pair cards). Probe: with 4 words, the first definition needs 4 Tab stops, so a 12-item set needs 12. The cards lack user-select none. The bare class names .selected, .matched, and .wrong (shared-styles.ts:29-31) are global. Consider a roving tabindex with arrow keys, and prefix the state classes.",
+    "F20 [Nit] review-c: The Writing section (lines 77-80) shows a prompt with no input control. spec.md Overview says 'writing prompt as interactive forms'. The spec.md section 3 list names no writing input. Default: a static prompt is acceptable. Confirm in the Phase 2 strategy refresh. No product stop is needed now."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returns bc2ed5ab6914bd176156f4fa61167810a14c2a55 at the start and at the end. git status --porcelain on dashboard/templates, dashboard/lib/exporters, and workbook-schema.ts is empty. The brief gave no role_base_sha, and baseline_sha equals the phase_base_sha tag a1e5f483.",
+    "Applicability: test-strategy.md section 3.10 marks Review C as No for Phase 1. The orchestrator brief orders a review of the student page template and the CSS, so this audit covers that contract only. The phase adds no route, no endpoint, and no dashboard UI. Route parity and error responses are not applicable.",
+    "git diff a1e5f483 HEAD on workbook-schema.ts, template-renderer.ts, primary_template.html, and secondary_template.html lists 0 files. Print output stays unchanged.",
+    "Context field names match workbook-schema.ts: lesson_title:77, vocabulary:83, article_paragraphs:92, comprehension_questions:94, vocab_match:100, vocab_fill:101, vocab_word_bank:102, writing_prompt:107, mc_answers:119, vocab_match_answer_string:120, vocab_fill_answer_string:121. The template adds an optional css key, documented at template line 3 and in test-strategy.md Q5.",
+    "getDigitalExportCss(): string at shared-styles.ts:45 is a pure constant. It matches the plan signature. Every static template class has a CSS rule, except the data-borne blank class (F3).",
+    "Survey script (in memory, ASCII output only) over primary/, content/, and secondary/ finds 73 lessons. Match keys: 44 hyphen and 29 dot. Fill keys: 2 hyphen lessons and 71 dot lessons. mc_answers letters: 284 lowercase and 8 uppercase. Fill sentences: 281 with span.blank, 8 with underscores, 3 with no marker.",
+    "Handlebars 4.7.10 rendered the template with an English fixture. Headless Chrome 157 (playwright-core 1.65.1) loaded the page with the shared CSS. No page error occurred in any run.",
+    "Desktop probe at 1280x800 passes: click selects, a second click undoes, a wrong pair turns red and resets after 1.5 s, a correct pair turns green, Submit shows 'Score: 3 / 8' for 1 right of each kind, and MC feedback reads Correct or Incorrect as text.",
+    "HTML5 drag probe in desktop Chrome passes: word onto definition and definition onto word both give matched pairs. Firefox and iPadOS drag stay unverified.",
+    "Two-lesson page probe passes: radio names mc-1-1 and mc-2-1 are unique, a match in lesson 2 changes nothing in lesson 1, the score box of lesson 1 stays hidden, and one style tag appears when css is passed once.",
+    "No-key probe: data-has-key is false for all three activities, no result text shows, and the score box reads 'No scored activities in this lesson.' MC radios and fill inputs stay usable. Only the match cards are dead (F5).",
+    "Contrast ratios computed from the CSS hex values (WCAG relative luminance): body 17.4, correct text 5.02, incorrect text 6.47, submit 5.17, control border 1.48, card border 1.23, matched versus wrong background 1.11.",
+    "Review limit: shell rules block file writes, so the probes ran in memory and produced no screenshot. Layout evidence comes from measured boxes and computed styles. The dedicated UX browser auditor and Phase 4 own the visual review."
+  ],
+  "commands": [
+    "git rev-parse HEAD a1e5f483",
+    "git diff --stat a1e5f483 HEAD -- . ':!measure/runs'",
+    "git status --porcelain dashboard/templates dashboard/lib/exporters dashboard/lib/workbook-schema.ts",
+    "git diff --stat a1e5f483 HEAD -- dashboard/lib/workbook-schema.ts dashboard/lib/template-renderer.ts dashboard/templates/primary_template.html dashboard/templates/secondary_template.html",
+    "node --input-type=module -e <survey of answer-key and blank formats over primary, content, secondary; ASCII-normalised output> — exit 0, 73 lessons",
+    "node -e <handlebars render + playwright-core Chrome 157 desktop probe: boxes, fonts, aria, click flow, submit, fill feedback> — exit 0",
+    "node -e <tablet 820x1180 touch probe with and without viewport meta, tap() on word and definition> — exit 0, 0 selected after tap",
+    "node -e <event trace on .match-word with tap(): pointerdown, touchstart, pointerup, touchend, click> — exit 0, selected true then false",
+    "node -e <hyphen key, no key, and SCORM stub probes> — exit 0",
+    "node -e <keyboard, 1.5 s flash, HTML5 dragTo, and contrast probes> — exit 0",
+    "node -e <two-lesson page probe: radio names, navs, headings, isolation> — exit 0",
+    "git rev-parse HEAD — final confirmation: bc2ed5ab6914bd176156f4fa61167810a14c2a55"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-c-p1-bc2ed5ab.json",
+    "measure/runs/interactive_digital_export_20260408/review-c-p1-bc2ed5ab.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "F1: Tap-to-select clears itself on a touch tap in Chrome 157 touch emulation.",
+    "F2: The key parsers read the dot format only, and 44 of 73 shipped lessons use the hyphen format.",
+    "F3: The blank marker of 281 shipped fill sentences has no CSS rule and measures 0 px wide."
+  ],
+  "prod_wiring_violations": [
+    "F9: The template writes a count as the SCORM raw score and never calls SCORM.init, commit, or finish."
+  ],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "contract_applicability": "applicable",
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": [
+      "Chrome 157 headless probes through playwright-core: mouse click, touch tap, keyboard Enter and Space, HTML5 drag, and form fill on a rendered fragment."
+    ]
+  },
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "dashboard/templates/digital/lesson-interactive.html:166-169: a touch tap selects, then clears; the Chrome 157 touch probe leaves 0 selected and 0 matched."},
+    {"axis": "test_meaning", "score": 2, "evidence": "dashboard/lib/exporters/__tests__/shared-styles.test.ts checks CSS strings only; no test runs the template script and no test needs a .blank rule."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "git diff a1e5f483 HEAD lists only the template, shared-styles.ts and its test, two package files, tech-stack.md, and plan.md; the css context key is documented at template line 3."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "plan.md:40 reports a render probe with exact counts, but no recorded command ran the inline script in a browser."}
+  ]
+}

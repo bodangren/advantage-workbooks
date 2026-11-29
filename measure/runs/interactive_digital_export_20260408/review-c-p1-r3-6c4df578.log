@@ -1,0 +1,100 @@
+Review C round 3 (UX and API) — Phase 1: Foundation — Templates & Shared Utilities
+Track: interactive_digital_export_20260408
+Route: claude-agent/sonnet#xhigh
+phase_base_sha / baseline_sha: a1e5f4837f0d1360c26aad946116504b77dc0255
+audited_head_sha: 6c4df578b279e7250a2a8e764f5cb51f6bd7ab71 (confirmed at start and at end)
+Result file: measure/runs/interactive_digital_export_20260408/review-c-p1-r3-6c4df578.json
+Verdict: PASS (0 blocking, 10 nonblocking: 2 new or residual, 8 carried open or moved)
+Round: 3 (re-review on the round 2 remediation HEAD). New findings are late findings.
+
+== Round 2 disposition ==
+F4  Major  FIXED   Fill input font 16px before and after Submit, both feedback classes, desktop and touch (shared-styles.ts:46).
+F6  Major  FIXED   .mc-option 926 x 44 at 1280 px, 706 x 44 at 820 px, before and after Submit. Radio 13 px; the label is the target.
+F8  Major  FIXED   Tap a Submit-marked card: mark clears, card selects. Re-pair, Submit again: Score 2 / 8 then 3 / 8. Click, keyboard, and drag give the same result.
+F9  Major  MOVED   plan.md:77 names init on load, raw, min 0, max 100, lesson_status, commit, finish on unload. Gap: no Red line lists the new assertions; the owner file of the init call is not named.
+F11 Nit    FIXED   plan.md:65 names the Phase 2 exporter test and the Phase 3 SCORM page shell.
+F21 Nit    PARTLY FIXED  Box-shadow ring #bfdbfe, 2 px visible, 1.42:1 against white (pixel-verified). Selected background 1.12:1.
+F22 Nit    FIXED   Paired cards carry the ◆ mark and the label '— paired ◆'. Pairing is one-to-one.
+F23 Nit    FIXED   data-has-key is recomputed for match and fill at load. MC recomputes at Submit only (template line 360); not reachable with shipped data.
+F24 Nit    FIXED   Submit during a flash cancels the flash; puppy and 'a young cat' keep the Submit mark after 1.8 s.
+F7(b), F12, F13, F15, F18, F19, F20: unchanged by the remediation; stay open as Nits.
+No CONTEST item arrived. I withdrew nothing and kept nothing as CONTEST.
+
+== Orchestrator decisions: check ==
+1. A tap on a Submit-marked card clears its mark and lets the student pair again: PASS (touch, click, keyboard, drag).
+2. A second Submit rescores: PASS (Score 2 / 8 -> 3 / 8 -> 4 / 8 with 'All pairs matched').
+3. Submit during a flash cancels the flash: PASS. A new wrong pair after Submit still flashes and clears after 1.5 s.
+4. Partial keys score only keyed items: PASS (key '1. a, 2. b', unkeyed pair neutral, Score 2 / 2, 'All pairs matched').
+5. Pairing one-to-one: PASS (no key; re-pairing a word or a definition releases the old partner).
+
+== Probe results (headless Chrome 157, English fixture, no file written) ==
+Touch 820x1180 (hasTouch, isMobile, viewport meta present)
+  innerWidth 820; no horizontal scroll (820/820)
+  tap trace: pointerdown, touchstart, pointerup, touchend, click; card stays selected, aria-pressed true
+  tap word then definition: 2 matched; labels 'puppy — matched ✓' and 'a young dog — matched ✓'
+  wrong pair: 2 wrong; tap on a flashing card: no change; after 1.7 s: 0 wrong
+  retry flow: pair 1 and 2 right, pair 3 wrong, wait, Submit: 'Score: 2 / 8'; marked cards cub, calf and their two definitions (data-submit)
+    tap 'cub': class 'match-word selected', label cleared, aria-pressed true; partner definition stays marked
+    tap definition c: 6 cards matched; Submit: 'Score: 3 / 8'; pair calf with its definition; Submit: 'Score: 4 / 8', 'All pairs matched'
+    tap a marked definition first: selected and pairs the same way (Score 1 / 8 then 2 / 8)
+  sizes before and after Submit: .mc-option 44, .match-word 44, .match-definition 44, .fill-input 44, .submit-button 46 (px)
+  fill input font 16px before Submit, after Submit (both classes), and after a second Submit
+  no page error
+Desktop 1280x800
+  sizes: same as above; fonts: system-ui stack on all controls; no horizontal scroll (1280/1280)
+  click selects (outline 2px rgb(37, 99, 235)); second click undoes; correct pair 2 matched; click on matched card inert
+  wrong pair: 2 wrong, outline none; reset after 1.7 s wait; Submit 'Score: 1 / 8'; click marked pair, re-pair, Submit 'Score: 2 / 8'
+Keyboard
+  Tab order: radio group 1, radio group 2, 4 words, 4 definitions, fill input 1, fill input 2, Submit
+  Enter and Space select, undo, and pair; wrong pair resets after 1.5 s
+  Submit by Enter, retry by Enter and Space, second Submit by Space: 'Score: 2 / 8' then 'Score: 3 / 8'
+  focus versus selected (computed): focused unselected outline rgb(29, 78, 216) solid 3px, offset 2px, shadow none, bg rgb(239, 246, 255)
+    focused selected: same outline, shadow rgb(191, 219, 254) 0 0 0 5px, bg rgb(219, 234, 254), aria-pressed true
+  focus ring pixels left of the card (outer to card): unselected 5 white, 3 x rgb(29, 78, 216), 2 white; selected 5 white, 3 x rgb(29, 78, 216), 2 x rgb(191, 219, 254)
+  contrast: ring #bfdbfe vs white 1.42, selected bg vs unselected bg 1.12, focus outline vs white 6.70, paired border vs white 4.10, paired bg vs word bg 1.05
+Keys and pairing
+  no key: .paired + ◆ + label '— paired ◆'; re-pair word or definition releases the old partner; Submit with no match key leaves matched at 0
+  partial key '1. a, 2. b': word 3 with definition d stays paired (neutral); Submit 'Score: 2 / 2', 'All pairs matched'
+  partial key edge: word 3 (unkeyed) paired with definition a, Submit: definition a has class 'match-definition paired wrong', label '— wrong ✗', but shows blue background, blue border, ◆ (F25)
+  garbage keys 'see teacher' and 'ask me': data-has-key false for match, fill, and MC; Submit 'No scored activities in this lesson.'
+SCORM stub (scorm true)
+  1 of 8 right: lesson_status completed, score.raw 13; second Submit writes again (4 calls)
+  nothing scoreable: no write
+  template output holds no SCORM.init, commit, finish, score.min, or score.max string
+Drag (desktop Chrome)
+  Submit first (8 cards marked), then drag word 1 onto definition a: 2 matched, 6 still marked; Submit 'Score: 1 / 8'
+Two lessons on one page: isolated (lesson 2 matched 2, 'Score: 1 / 8'; lesson 1 matched 0, score hidden)
+Content survey (read-only, counts only): 1486 JSON files; 129 lessons with vocab_match; 0 no key, 0 unparseable key, 0 partial key
+
+== Tests ==
+heavy-run.sh -c 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts lib/exporters/__tests__/shared-styles-touch.test.ts lib/exporters/__tests__/lesson-interactive-template.test.ts --maxWorkers=1': 3 files, 32 passed.
+Matches jr-green-p1-r3-35dbc71b.log line 22. R3-2, R3-3, R3-5, R3-6 test their claims. R3-7 checks only that a rule exists. No test covers F25.
+
+== Nonblocking findings (detail in the JSON) ==
+F21 residual: ring contrast 1.42:1. Late finding: measure/tech-debt.md.
+F25 new: .paired wins over .wrong on a partner card in a partial-key lesson (shared-styles.ts:34-37). No shipped lesson has a partial key. Late finding: measure/tech-debt.md. The orchestrator may reclassify it under the re-review scope rule (a defect in a remediated line).
+F9 moved: add the Red assertions and the owner of the init call when Phase 3 starts.
+F7(b), F12, F13, F15, F18, F19, F20: open Nits, unchanged.
+
+== Notes for the orchestrator ==
+1. The measure-guard blocked two of my shell commands because no task is marked [~] in plan.md. I did not edit plan.md and did not work around the block. I ran every probe as an inline node script that writes no file. The scratch folder /home/daniebo/.cache/ide-p1-review-c3/ is empty (I made it with mkdir).
+2. F25 needs your call: the contract says a defect in a remediated line blocks. I rated it Nit because 0 of 129 shipped lessons reach it and no score is wrong. Reclassify it if you read the rule more strictly.
+3. Round limit: this is the second remediation round of the base track. A third round needs an escalation key in metadata.json.
+
+== Limits ==
+Firefox, Safari, and iPadOS stay unverified. Chrome touch emulation is not a physical iPad. HTML5 drag was checked in desktop Chrome only.
+The dedicated UX browser auditor and Phase 4 own the visual review. I took no screenshot file.
+I wrote no product file, test file, plan file, or registry file, and I made no commit.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: none
+tests_run: heavy-run.sh vitest on 3 exporter test files, 32 passed; 8 inline headless Chrome 157 probe scripts through playwright-core (touch retry flow, desktop click, keyboard, sizes, keys, SCORM stub, drag, ring pixels), all exit 0, 0 page errors
+files_changed: measure/runs/interactive_digital_export_20260408/review-c-p1-r3-6c4df578.json, measure/runs/interactive_digital_export_20260408/review-c-p1-r3-6c4df578.log
+plan_updates: none
+known_failures: none blocking; F21 residual (ring 1.42:1), F25 (partial-key .paired over .wrong), F9 moved with a plan gap, and 7 open Nits (F7b, F12, F13, F15, F18, F19, F20)
+handoff: F4, F6, and F8 are fixed and the orchestrator decisions hold in Chrome touch, click, keyboard, and drag. Send F21 and F25 to measure/tech-debt.md as late findings (F25 is your call under the re-review scope rule). Add to the Phase 3 plan: a Red line for init, commit, finish, score.min, and score.max, and the owner of the init call (template or exporter shell). No product question is open.
+END_MEASURE_AGENT_RESULT
