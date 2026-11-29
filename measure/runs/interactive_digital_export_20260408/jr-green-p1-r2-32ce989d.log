@@ -1,0 +1,63 @@
+Jr Green Phase 1 remediation round 2, 2026-11-29.
+Role: measure-jr-green. Route: opencode-go/muse-spark-1.3-contributor#high (run_id 6412).
+phase_base_sha: a1e5f4837f0d1360c26aad946116504b77dc0255 (resolved, ancestor of HEAD).
+role_base_sha: 63ca5dae153ff1cfa793aba8f2787c73e06c195e (HEAD at round start).
+Red input: 99a6350e tests, f815530b T9 retry (three-pair fixture, key
+`1. a, 2. b, 3. c`, wrong pair word 2 + definition c), mid-red logs.
+Committed Red change is inside phase_base_sha..HEAD. No Red test file edited.
+Thai rule: non-Claude model; lesson JSON under primary/content untouched
+(Thai count in edited files: 0, verified by grep).
+
+Work:
+1. dashboard/templates/digital/lesson-interactive.html + dashboard/lib/exporters/shared-styles.ts
+   (commit 070f9d47): dot+hyphen key grammars case-insensitive (C-F2);
+   scored state from the parsed key so garbage counts as absent (A-F2);
+   always-on tap pairing with paired state, no feedback or score without a
+   key (A-F3, C-F5); click-only selection, no pointerdown double-toggle
+   (C-F1, A-F6); wrong flash clears selected and picked state, ignores taps
+   on flashing/matched cards (C-F10); fill input moved onto .blank at load
+   (A-F7, C-F3); Submit marks both cards of an unmatched pair wrong, keeps
+   correct pairs matched (A-F1, C-F8); SCORM raw is an integer percent
+   written with completed only when total > 0 (A-F4); match instruction,
+   aria-pressed lifecycle, non-color markers via aria-label and visible
+   check/cross (C-F7); fill border + aria-invalid + section result (C-F4).
+   CSS: min-height 2.75rem on match-word, match-definition, fill-input,
+   submit-button (C-F6, fill 1rem kept); .match-instructions, .blank,
+   .paired rules; touch-action manipulation; focus-visible ring.
+   Vanilla JS, no innerHTML from lesson strings.
+2. dashboard/package.json + package-lock.json (commit 32ce989d):
+   overrides archiver -> readdir-glob@^4.0.0 (Review B). npm install clean.
+   npm ls: readdir-glob@4.0.0 -> minimatch@11.0.9. ESM ZipArchive import
+   smoke SMOKE_OK. In-memory zip smoke (scratch
+   /home/daniebo/.cache/ide-p1-green2/zip-smoke.mjs): ZIP_SMOKE_OK,
+   bytes=139, magic PK\x03\x04. No archiver 7 fallback needed.
+   measure/tech-stack.md untouched (archiver 8 ESM-only still accurate).
+3. plan.md: Green remediation task [x] with commits, Green evidence line,
+   and the Review C scope override line (test-strategy §3.10 listed no
+   Review C for Phase 1; the orchestrator ran it on 2026-11-29 and it
+   found the touch blocker F1).
+
+Gate evidence (each in ONE heavy-run wrapper unless noted):
+- GREEN `cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1`: exit 0, 3 files, 25 passed.
+- PROJECT_LINT: exit 0.
+- PROJECT_CHECKS: exit 0 (tsc, ZipArchive smoke, Handlebars precompile, block greps, no remote URL, no measure/tracks in lib/exporters).
+- PROJECT_AUDIT (no wrapper): 0 vulnerabilities.
+- PROJECT_BUILD (--next-build wrapper): exit 0.
+- PROJECT_TESTS (full suite, one run, ~20 min): 204 files passed, 3727 tests passed.
+- Round history: first GREEN run against the pre-retry T9 failed only the
+  T9 tail (key-correct pair expected wrong, contradicting spec section 6
+  and T1); returned blocked, Mid Red retried T9 at f815530b and proved
+  15/15 against this worktree; re-run GREEN 25/25.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: a1e5f483]
+commits: 070f9d47 (template+CSS), 32ce989d (package override)
+tests_run: GREEN 25/25; PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; PROJECT_AUDIT 0 vulnerabilities; PROJECT_BUILD exit 0; PROJECT_TESTS 204 files 3727 tests pass
+files_changed: dashboard/templates/digital/lesson-interactive.html, dashboard/lib/exporters/shared-styles.ts, dashboard/package.json, dashboard/package-lock.json, measure/tracks/interactive_digital_export_20260408/plan.md
+plan_updates: Green remediation task [x] with commits 070f9d47/32ce989d, Green evidence line, Review C scope override line; verification task untouched
+known_failures: none
+handoff: Green complete. Implementation commits 070f9d47 and 32ce989d; plan-evidence commit follows this log. Next: phase acceptance, then manual verification task (open, unowned). Scratch proofs under /home/daniebo/.cache/ide-p1-green2/ (green2.txt, project-tests.txt, zip-smoke.mjs), not committed. Unrelated worktree changes (dashboard/AGENTS.md, dashboard/raw.json, other tracks) preserved untouched and uncommitted.
+END_MEASURE_AGENT_RESULT
