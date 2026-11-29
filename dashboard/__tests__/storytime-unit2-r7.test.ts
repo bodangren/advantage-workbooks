@@ -2,9 +2,9 @@
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
+import { makeDiskTempDir } from './fixtures/disk-temp-dir';
 import { checkStorytimeWeek, taughtTo } from '../lib/storytime/checks';
 import { readLevelWeeks, readUnitCardPictures } from '../lib/storytime/files';
 import { compileStorytimeManual } from '../lib/storytime/manual';
@@ -237,7 +237,7 @@ describe('F9: the enriched unit 1 inputs at the phase base equal HEAD', () => {
 
     it('the phase-base worktree and HEAD give the same enriched unit 1 hash', () => {
         const phaseBase = '35729287dc615dd9688cb7ddb6179786c23b3f01';
-        const baseRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'u2r7base-'));
+        const baseRoot = makeDiskTempDir('u2r7base-');
         worktrees.push(baseRoot);
         const add = spawnSync('git', ['worktree', 'add', '--detach', baseRoot, phaseBase], { cwd: repoRoot, encoding: 'utf8' });
         expect(add.status, `git worktree add exits 0: ${(add.stderr ?? '').slice(-1000)}`).toBe(0);

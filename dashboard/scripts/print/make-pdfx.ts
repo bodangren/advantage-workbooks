@@ -2,7 +2,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { spawnSync } from 'child_process';
-import { JAPAN_COLOR_2001_COATED, checkPdfx, ghostscriptArgs, pageImages, parsePdffonts, parsePdfimages, parsePdfinfo, pdfxDefinition, type FontRow, type ImageRow, type PdfInfo } from '../../lib/print/pdfx';
+import { JAPAN_COLOR_2001_COATED, checkPdfx, ghostscriptArgs, ghostscriptEnv, pageImages, parsePdffonts, parsePdfimages, parsePdfinfo, pdfxDefinition, type FontRow, type ImageRow, type PdfInfo } from '../../lib/print/pdfx';
 
 const USAGE = `Converts a Chrome PDF of a workbook to PDF/X-1a for the printer and checks the result
 (track print_ready_pdf_20261002).
@@ -164,7 +164,7 @@ async function main(argv: string[]): Promise<number> {
         console.log('Pre-converting to DeviceGray (K-only) ...');
         const grayGs = spawnSync('gs', ['-q', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite', '-dAutoRotatePages=/None',
             '-sColorConversionStrategy=Gray', '-dProcessColorModel=/DeviceGray',
-            `-sOutputFile=${gray}`, input], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+            `-sOutputFile=${gray}`, input], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: ghostscriptEnv() });
         if (grayGs.status !== 0 || !fs.existsSync(gray)) {
             fs.rmSync(tmp, { recursive: true, force: true });
             console.error(`The DeviceGray pre-conversion failed (${grayGs.status}):\n${(grayGs.stderr || grayGs.stdout).trim().split('\n').slice(-5).join('\n')}`);
@@ -177,7 +177,7 @@ async function main(argv: string[]): Promise<number> {
     console.log(`Converting ${source.info.pages} pages with Ghostscript (${outline ? 'text as outlines' : 'fonts kept'}${kOnly ? ', K-only' : ''}) ...`);
     const started = Date.now();
     // The conversion keeps source page orientation; Ghostscript must not rotate pages based on their text direction.
-    const gs = spawnSync('gs', ['-dAutoRotatePages=/None', ...ghostscriptArgs({ input, output, definition, profile, outline })], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const gs = spawnSync('gs', ['-dAutoRotatePages=/None', ...ghostscriptArgs({ input, output, definition, profile, outline })], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: ghostscriptEnv() });
     fs.rmSync(tmp, { recursive: true, force: true });
     const warnings = [...new Set(`${gs.stdout}\n${gs.stderr}`.split('\n').map((l) => l.trim()).filter((l) => /warning|error/i.test(l)))];
     if (gs.status !== 0) {

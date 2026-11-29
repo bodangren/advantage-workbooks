@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
+import { ghostscriptEnv } from '../lib/print/pdfx';
 import { STORYTIME_QR_HOST, STORYTIME_ROOT, storytimeQrUrl, storytimeWeekFile } from '../lib/storytime/files';
 import { StorytimeWeekSchema, type StorytimeWeek } from '../lib/storytime/schema';
 import { READER_PAGE_MM, leafMarkProblems, leafStyleProblems, measureLeafSidesInBrowser, studentReaderProblems } from './fixtures/storytime-reader-leaf';
@@ -1142,7 +1143,7 @@ describe('Storytime student workbook: the shipped week 1', () => {
     it('R31: gives every PDF/X inside page zero CMY coverage and preserves the physical page count', async () => {
         const { html, doc } = await render();
         const file = buildPdfx(html);
-        const output = execFileSync('gs', ['-q', '-o', '-', '-sDEVICE=inkcov', file], { encoding: 'utf8', timeout: 20000 });
+        const output = execFileSync('gs', ['-q', '-o', '-', '-sDEVICE=inkcov', file], { encoding: 'utf8', timeout: 20000, env: ghostscriptEnv() });
         const rows = inkRows(output);
         expect(rows).toHaveLength(pages(doc).length);
         for (const row of rows) expect(row.slice(0, 3)).toEqual(['0.00000', '0.00000', '0.00000']);
@@ -1393,8 +1394,8 @@ describe('Storytime student workbook: the shipped week 1', () => {
         requireHeavyWrapper();
         execFileSync('gs', ['-q', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite', `-sOutputFile=${outputFile}`,
             '-c', '<</EndPage { 2 eq { pop false } { pop gsave 1 0 0 0 setcmykcolor 20 20 100 100 rectfill grestore true } ifelse }>> setpagedevice',
-            '-f', file], { encoding: 'utf8', timeout: 20000 });
-        const output = execFileSync('gs', ['-q', '-o', '-', '-sDEVICE=inkcov', outputFile], { encoding: 'utf8', timeout: 20000 });
+            '-f', file], { encoding: 'utf8', timeout: 20000, env: ghostscriptEnv() });
+        const output = execFileSync('gs', ['-q', '-o', '-', '-sDEVICE=inkcov', outputFile], { encoding: 'utf8', timeout: 20000, env: ghostscriptEnv() });
         const rows = inkRows(output);
         expect(rows.length).toBeGreaterThan(0);
         expect(rows.some((row) => Number(row[0]) > 0)).toBe(true);

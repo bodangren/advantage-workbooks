@@ -78,6 +78,17 @@ export function pdfxDefinition(profilePath: string, title: string, profile: Prof
 }
 
 /**
+ * The environment of every Ghostscript run. The AppArmor profile of /usr/bin/gs (Ubuntu) lets gs
+ * create its temp file only under /tmp and /var/tmp. A TMPDIR elsewhere (for example a cache
+ * folder) makes gs stop with "Could not open temporary file", so gs always gets TMPDIR=/tmp.
+ * @param env The base environment (default: the environment of this process).
+ * @returns A copy of the environment with TMPDIR set to /tmp.
+ */
+export function ghostscriptEnv(env: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
+    return { ...env, TMPDIR: '/tmp' };
+}
+
+/**
  * Ghostscript arguments for the PDF/X-1a conversion.
  * @param o The input PDF, the output PDF, the prefix file from `pdfxDefinition`, the ICC profile,
  *   and whether to draw all text as outlines (no fonts in the output).

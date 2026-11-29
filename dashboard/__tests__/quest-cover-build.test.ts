@@ -1850,9 +1850,15 @@ function launchHook(): string {
     return file;
 }
 
-/** A private TMPDIR for a child build, and the build temp folders that it left. */
+/**
+ * A private TMPDIR for a child build, and the build temp folders that it left.
+ * The folder name is short on purpose. Chrome makes its own folder in the TMPDIR, and the Unix socket
+ * path inside it (`.../com.google.Chrome.XXXXXX/SingletonSocket`) must stay under 107 characters.
+ * A long label broke the launch when TMPDIR was a folder in the cache of the user.
+ * @param label A name for the case. Only its first 3 characters go into the folder name.
+ */
 function privateTmp(label: string): { dir: string; env: Record<string, string>; left: () => string[] } {
-    const dir = fs.mkdtempSync(path.join(TMP_BASE, `${label}-tmp-`));
+    const dir = fs.mkdtempSync(path.join(TMP_BASE, `${label.slice(0, 3)}-`));
     return {
         dir,
         // The tsx loader cache would write into the private TMPDIR, so the test turns it off.

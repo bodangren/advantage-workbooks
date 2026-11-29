@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
+import { makeDiskTempDir } from './fixtures/disk-temp-dir';
 import { checkStorytimeWeek, taughtTo } from '../lib/storytime/checks';
 import {
     readLevelWeeks,
@@ -454,7 +455,7 @@ describe('F8: the makers run on temp roots, and the step map follows the unit 2 
 
 describe('F9: the unit 1 snapshot hashes maker outputs at the phase base and at HEAD', () => {
     it('HEAD code with both units present gives the phase base hashes', () => {
-        const base = fs.mkdtempSync(path.join(os.tmpdir(), 'u2base-'));
+        const base = makeDiskTempDir('u2base-');
         try {
             addWorktree(base);
             fs.symlinkSync(path.join(dashboardRoot, 'node_modules'), path.join(base, 'dashboard', 'node_modules'));
