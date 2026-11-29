@@ -307,11 +307,17 @@
           e.dataTransfer.setData('text/plain', card.classList.contains('match-word') ? 'w' : 'd');
           e.dataTransfer.setData('card-number', card.getAttribute('data-number') || '');
           e.dataTransfer.setData('card-letter', card.getAttribute('data-letter') || '');
+          e.dataTransfer.setData('card-lesson', root.getAttribute('data-lesson-index') || '');
         });
         card.addEventListener('dragover', function (e) { e.preventDefault(); });
         card.addEventListener('drop', function (e) {
           e.preventDefault();
           if (isLocked(card)) { return; }
+          // Lesson boundary: a drop whose source card sits in another lesson
+          // container is ignored, so a cross-lesson drag changes nothing.
+          var srcLesson = e.dataTransfer.getData('card-lesson');
+          var myLesson = root.getAttribute('data-lesson-index') || '';
+          if (srcLesson !== myLesson) { return; }
           var kind = e.dataTransfer.getData('text/plain');
           var num = e.dataTransfer.getData('card-number');
           var letter = e.dataTransfer.getData('card-letter');

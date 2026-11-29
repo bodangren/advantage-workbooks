@@ -135,7 +135,7 @@ export function generateStandaloneHtml(
 
   const nav =
     totalLessons >= 2
-      ? `<nav aria-label="Lessons"><ul>${lessons
+      ? `<nav id="lesson-nav" class="nav-lessons" aria-label="Lessons"><ul>${lessons
           .map(
             (lesson, index) =>
               `<li><a href="#lesson-${index + 1}">${escapeHtml(lesson.lesson_title)}</a></li>`,
@@ -146,7 +146,11 @@ export function generateStandaloneHtml(
   const sections = lessons
     .map((lesson, index) => {
       const n = index + 1;
-      return `<section id="lesson-${n}">${renderLessonFragment(template, lesson, n, totalLessons)}</section>`;
+      const backLink =
+        totalLessons >= 2
+          ? `<p class="back-to-lessons"><a href="#lesson-nav">Back to lessons</a></p>`
+          : '';
+      return `<section id="lesson-${n}">${renderLessonFragment(template, lesson, n, totalLessons)}${backLink}</section>`;
     })
     .join('\n');
 
