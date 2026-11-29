@@ -1,7 +1,10 @@
 {{! lesson-interactive.html — interactive lesson fragment for the digital export.
-  The exporter owns the document shell; this file renders one lesson section.
+  The exporter owns the document shell and must emit lang="en",
+  <meta charset="utf-8">, and <meta name="viewport" content="width=device-width, initial-scale=1">.
+  This file renders one lesson section.
   Context: { lesson, scorm, lessonIndex, totalLessons, css }.
-  Dynamic match states (selected, matched, wrong) are applied by the script below. }}
+  lessonIndex is 1-based for the "Lesson N of M" label.
+  Dynamic match states (selected, matched, wrong, paired) are applied by the script below. }}
 <div class="digital-export" data-lesson-index="{{lessonIndex}}" data-total-lessons="{{totalLessons}}">
   {{#if css}}<style>{{{css}}}</style>{{/if}}
   <nav class="digital-sidebar" aria-label="Lesson navigation">
@@ -43,14 +46,15 @@
     {{#if lesson.vocab_match}}
     <section class="activity-card" aria-label="Vocabulary match" data-match-section data-has-key="{{#if lesson.vocab_match_answer_string}}true{{else}}false{{/if}}" data-match-key="{{lesson.vocab_match_answer_string}}">
       <h2>Match the Words</h2>
+      <p class="match-instructions">Tap a word, then tap its matching definition.</p>
       <div data-words>
         {{#each lesson.vocab_match}}
-        <button type="button" class="match-word" draggable="true" data-number="{{number}}">{{word}}</button>
+        <button type="button" class="match-word" draggable="true" data-number="{{number}}" aria-pressed="false">{{word}}</button>
         {{/each}}
       </div>
       <div data-definitions>
         {{#each lesson.vocab_match}}
-        <button type="button" class="match-definition" draggable="true" data-letter="{{letter}}">{{definition}}</button>
+        <button type="button" class="match-definition" draggable="true" data-letter="{{letter}}" aria-pressed="false">{{definition}}</button>
         {{/each}}
       </div>
       <p class="mc-result" hidden></p>
@@ -61,7 +65,7 @@
     <section class="activity-card" aria-label="Fill in the blanks" data-fill-section data-has-key="{{#if lesson.vocab_fill_answer_string}}true{{else}}false{{/if}}" data-fill-key="{{lesson.vocab_fill_answer_string}}">
       <h2>Fill in the Blanks</h2>
       {{#each lesson.vocab_fill}}
-      <p>{{number}}. {{{sentence}}} <input type="text" class="fill-input" data-number="{{number}}" aria-label="Blank {{number}}"></p>
+      <p>{{number}}. {{{sentence}}} <input type="text" class="fill-input" data-number="{{number}}" aria-label="Blank {{number}}" autocomplete="off" autocapitalize="none" spellcheck="false"></p>
       {{/each}}
       {{#if lesson.vocab_word_bank}}
       <p>Word bank:
@@ -87,10 +91,12 @@
     var root = document.currentScript ? document.currentScript.closest('.digital-export') : document;
     if (!root) { return; }
 
+    // Key grammars: the dot form "1. a" and the shipped hyphen form "1-a",
+    // case-insensitive. Anything else parses to no entries and counts as absent.
     function parsePairs(text) {
       var out = {};
       if (!text) { return out; }
-      var re = /(\d+)\s*\.\s*([a-zA-Z])/g;
+      var re = /(\d+)\s*[.\-–—]\s*([a-zA-Z])/g;
       var m;
       while ((m = re.exec(text)) !== null) { out[m[1]] = m[2].toLowerCase(); }
       return out;
@@ -101,8 +107,11 @@
       if (!text) { return out; }
       var parts = text.split(',');
       for (var i = 0; i < parts.length; i++) {
-        var m = /(\d+)\s*\.\s*(.+)/.exec(parts[i]);
-        if (m) { out[m[1]] = m[2].trim().toLowerCase(); }
+        var m = /(\d+)\s*[.\-–—]\s*(.+)/.exec(parts[i]);
+        if (m) {
+          var val = m[2].trim().toLowerCase();
+          if (val) { out[m[1]] = val; }
+        }
       }
       return out;
     }
@@ -114,11 +123,26 @@
       el.classList.add(ok ? 'feedback-correct' : 'feedback-incorrect');
     }
 
+    function setPressed(card, on) {
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    function markCard(card, ok) {
+      var base = card.getAttribute('data-label') || '';
+      card.setAttribute('aria-label', base + (ok ? ' — matched ✓' : ' — wrong ✗'));
+    }
+
+    function unmarkCard(card) {
+      card.removeAttribute('aria-label');
+    }
+
     // Vocab match: shuffle the definitions on load, then pair by tap or drag.
+    // Pairing stays available without a key; correctness feedback and scoring
+    // run only when the parsed key holds entries.
     var matchSection = root.querySelector('[data-match-section]');
     var matchKey = matchSection ? parsePairs(matchSection.getAttribute('data-match-key')) : {};
-    var matchScored = false;
-    if (matchSection && matchSection.getAttribute('data-has-key') === 'true') {
+    var matchScored = !!matchSection && Object.keys(matchKey).length > 0;
+    if (matchSection) {
       var defBox = matchSection.querySelector('[data-definitions]');
       var defs = Array.prototype.slice.call(defBox.children);
       for (var s = defs.length - 1; s > 0; s--) {
@@ -129,43 +153,70 @@
       }
       var pickedWord = null;
       var pickedDef = null;
-      function clearPicked() {
-        if (pickedWord) { pickedWord.classList.remove('selected'); pickedWord = null; }
-        if (pickedDef) { pickedDef.classList.remove('selected'); pickedDef = null; }
-      }
-      function tryPair(word, def) {
-        if (!word || !def || word.classList.contains('matched')) { return; }
-        if (matchKey[word.getAttribute('data-number')] === def.getAttribute('data-letter').toLowerCase()) {
-          word.classList.remove('selected'); def.classList.remove('selected');
-          word.classList.add('matched'); def.classList.add('matched');
+      function resolvePair(word, def) {
+        if (pickedWord && pickedWord !== word) {
+          pickedWord.classList.remove('selected');
+          setPressed(pickedWord, false);
+        }
+        if (pickedDef && pickedDef !== def) {
+          pickedDef.classList.remove('selected');
+          setPressed(pickedDef, false);
+        }
+        pickedWord = null;
+        pickedDef = null;
+        word.classList.remove('selected');
+        def.classList.remove('selected');
+        setPressed(word, false);
+        setPressed(def, false);
+        if (!matchScored) {
+          word.classList.add('paired');
+          def.classList.add('paired');
+          word.setAttribute('data-paired', 'true');
+          def.setAttribute('data-paired', 'true');
+          return;
+        }
+        var want = matchKey[word.getAttribute('data-number')];
+        var got = (def.getAttribute('data-letter') || '').toLowerCase();
+        if (want && want === got) {
+          word.classList.add('matched');
+          def.classList.add('matched');
+          markCard(word, true);
+          markCard(def, true);
         } else {
-          word.classList.add('wrong'); def.classList.add('wrong');
+          word.classList.add('wrong');
+          def.classList.add('wrong');
+          markCard(word, false);
+          markCard(def, false);
           window.setTimeout(function () {
-            word.classList.remove('wrong', 'selected');
-            def.classList.remove('wrong', 'selected');
+            word.classList.remove('wrong');
+            def.classList.remove('wrong');
+            unmarkCard(word);
+            unmarkCard(def);
           }, 1500);
         }
-        pickedWord = null; pickedDef = null;
       }
       function selectCard(card) {
-        if (card.classList.contains('matched')) { return; }
+        if (card.classList.contains('matched') || card.classList.contains('wrong')) { return; }
         var isWord = card.classList.contains('match-word');
         var picked = isWord ? pickedWord : pickedDef;
         if (picked === card) {
           card.classList.remove('selected');
+          setPressed(card, false);
           if (isWord) { pickedWord = null; } else { pickedDef = null; }
           return;
         }
-        if (picked) { picked.classList.remove('selected'); }
+        if (picked) {
+          picked.classList.remove('selected');
+          setPressed(picked, false);
+        }
         card.classList.add('selected');
+        setPressed(card, true);
         if (isWord) { pickedWord = card; } else { pickedDef = card; }
-        if (pickedWord && pickedDef) { tryPair(pickedWord, pickedDef); }
+        if (pickedWord && pickedDef) { resolvePair(pickedWord, pickedDef); }
       }
       var cards = matchSection.querySelectorAll('.match-word, .match-definition');
       Array.prototype.forEach.call(cards, function (card) {
-        card.addEventListener('pointerdown', function (e) {
-          if (e.pointerType === 'touch') { e.preventDefault(); selectCard(card); }
-        });
+        card.setAttribute('data-label', (card.textContent || '').trim());
         card.addEventListener('click', function () { selectCard(card); });
         card.addEventListener('dragstart', function (e) {
           e.dataTransfer.setData('text/plain', card.classList.contains('match-word') ? 'w' : 'd');
@@ -175,6 +226,7 @@
         card.addEventListener('dragover', function (e) { e.preventDefault(); });
         card.addEventListener('drop', function (e) {
           e.preventDefault();
+          if (card.classList.contains('matched') || card.classList.contains('wrong')) { return; }
           var kind = e.dataTransfer.getData('text/plain');
           var num = e.dataTransfer.getData('card-number');
           var letter = e.dataTransfer.getData('card-letter');
@@ -182,17 +234,32 @@
           if ((kind === 'd' && isWordTarget) || (kind === 'w' && !isWordTarget)) {
             var other = null;
             Array.prototype.forEach.call(cards, function (c) {
-              if (kind === 'd' && c.classList.contains('match-definition') && c.getAttribute('data-letter') === letter) { other = c; }
+              if (c.classList.contains('matched') || c.classList.contains('wrong')) { return; }
+              if (kind === 'd' && c.classList.contains('match-definition') && (c.getAttribute('data-letter') || '').toLowerCase() === (letter || '').toLowerCase()) { other = c; }
               if (kind === 'w' && c.classList.contains('match-word') && c.getAttribute('data-number') === num) { other = c; }
             });
             if (other) {
-              clearPicked();
-              if (isWordTarget) { tryPair(card, other); } else { tryPair(other, card); }
+              if (isWordTarget) { resolvePair(card, other); } else { resolvePair(other, card); }
             }
           }
         });
       });
-      matchScored = true;
+    }
+
+    // Fill in the blanks: move each input onto its blank marker so the input
+    // sits inside the sentence. Sentences without a marker keep the trailing input.
+    var fillSection = root.querySelector('[data-fill-section]');
+    var fillKey = fillSection ? parseFill(fillSection.getAttribute('data-fill-key')) : {};
+    var fillScored = !!fillSection && Object.keys(fillKey).length > 0;
+    if (fillSection) {
+      var fillParas = fillSection.querySelectorAll('p');
+      Array.prototype.forEach.call(fillParas, function (para) {
+        var input = para.querySelector('input.fill-input');
+        var blank = para.querySelector('.blank');
+        if (input && blank && !blank.contains(input)) {
+          blank.parentNode.replaceChild(input, blank);
+        }
+      });
     }
 
     root.querySelector('.submit-button').addEventListener('click', function () {
@@ -200,14 +267,21 @@
       var total = 0;
 
       var mcSection = root.querySelector('[data-mc-section]');
-      if (mcSection && mcSection.getAttribute('data-has-key') === 'true') {
-        var mcKey = {};
+      var mcKey = {};
+      if (mcSection) {
         var raw = mcSection.getAttribute('data-mc-key') || '';
         var parts = raw.split(';');
         for (var i = 0; i < parts.length; i++) {
           var kv = parts[i].split(':');
-          if (kv.length === 2 && kv[0]) { mcKey[kv[0]] = kv[1].toLowerCase(); }
+          if (kv.length === 2) {
+            var num = kv[0].trim();
+            var letter = kv[1].trim().toLowerCase();
+            if (/^\d+$/.test(num) && /^[a-z]$/.test(letter)) { mcKey[num] = letter; }
+          }
         }
+      }
+      var mcScored = !!mcSection && Object.keys(mcKey).length > 0;
+      if (mcScored) {
         var questions = mcSection.querySelectorAll('.mc-question');
         Array.prototype.forEach.call(questions, function (q) {
           var num = q.getAttribute('data-number');
@@ -226,29 +300,48 @@
         var words = matchSection.querySelectorAll('.match-word');
         Array.prototype.forEach.call(words, function (w) {
           var num = w.getAttribute('data-number');
-          if (!matchKey[num]) { return; }
+          var want = matchKey[num];
+          if (!want) { return; }
           total++;
-          if (w.classList.contains('matched')) { score++; }
+          if (w.classList.contains('matched')) {
+            score++;
+          } else {
+            var defsAll = matchSection.querySelectorAll('.match-definition');
+            var partner = null;
+            Array.prototype.forEach.call(defsAll, function (d) {
+              if ((d.getAttribute('data-letter') || '').toLowerCase() === want) { partner = d; }
+            });
+            w.classList.add('wrong');
+            markCard(w, false);
+            if (partner && !partner.classList.contains('matched')) {
+              partner.classList.add('wrong');
+              markCard(partner, false);
+            }
+          }
         });
         var matchResult = matchSection.querySelector('.mc-result');
         var allMatched = matchSection.querySelectorAll('.match-word.matched').length === words.length;
         markResult(matchResult, allMatched, allMatched ? 'All pairs matched' : 'Some pairs are still unmatched');
       }
 
-      var fillSection = root.querySelector('[data-fill-section]');
-      if (fillSection && fillSection.getAttribute('data-has-key') === 'true') {
-        var fillKey = parseFill(fillSection.getAttribute('data-fill-key'));
+      if (fillScored) {
         var inputs = fillSection.querySelectorAll('.fill-input');
+        var fillOk = 0;
+        var fillTotal = 0;
         Array.prototype.forEach.call(inputs, function (input) {
           var num = input.getAttribute('data-number');
           var want = fillKey[num];
           if (!want) { return; }
           total++;
+          fillTotal++;
           var ok = input.value.trim().toLowerCase() === want;
-          if (ok) { score++; }
+          if (ok) { score++; fillOk++; }
           input.classList.remove('feedback-correct', 'feedback-incorrect');
           input.classList.add(ok ? 'feedback-correct' : 'feedback-incorrect');
+          input.setAttribute('aria-invalid', ok ? 'false' : 'true');
         });
+        var fillResult = fillSection.querySelector('.mc-result');
+        markResult(fillResult, fillOk === fillTotal, fillOk === fillTotal ? 'All blanks correct' : 'Some blanks need another look');
       }
 
       var box = root.querySelector('.score-box');
@@ -260,9 +353,9 @@
       }
 
       {{#if scorm}}
-      if (typeof SCORM !== 'undefined') {
+      if (typeof SCORM !== 'undefined' && total > 0) {
         SCORM.setvalue('cmi.core.lesson_status', 'completed');
-        SCORM.setvalue('cmi.core.score.raw', String(score));
+        SCORM.setvalue('cmi.core.score.raw', String(Math.round((score / total) * 100)));
       }
       {{/if}}
     });
