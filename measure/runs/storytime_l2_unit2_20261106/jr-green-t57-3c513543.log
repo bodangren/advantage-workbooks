@@ -1,0 +1,54 @@
+Green, Tasks 5.6, 5.7 (evidence commit), 2026-11-29. Track storytime_l2_unit2_20261106, Phase 5 (Print build).
+Role: measure-jr-green. Route of the finishing session: claude-agent/haiku. Route of the step-limited Green: claude-agent/sonnet#high. Deviation: the week files and the plan hold Thai, so the PM Thai rule precedes the route trial. Coder: none.
+role_base_sha: 3c5135439c74aa4aeb2de7569d99429835cfda86. phase_base_sha: 2217e11 (an ancestor of HEAD).
+
+Implementation commit: b869652e (feat(storytime): approval.print of unit 2). It sets `approval.print` of `content/storytime/l2/w09.json` to `w16.json`.
+- status: approved. date: 2026-11-29.
+- words: the PM decision of 2026-11-27, the PM decision of 2026-11-29 11:35, and the audit result files.
+- JSON check: for each of the 8 files, the parsed JSON equals the value before the change, once `approval.print` is removed. 8 of 8 equal.
+- PROJECT_CHECKS: exit 0 (`check-weeks --level 2`: 16 packages, 0 failed checks, 12 warnings). File: `measure/runs/storytime_l2_unit2_20261106/t57-project-checks.txt`.
+
+Final print set (Task 5.7): folder `~/Desktop/print-ready/storytime/final-l2u2-2026-11-29/`, set version 7.
+- Student book: 136 pages.
+- Teacher book (Thai): 233 pages.
+- Fold test: 84 pages.
+- A3 readers: 14 files, 12 pages each.
+- Card kit: A6 47 pages, A5 10 pages, stickers 1 page.
+- Student cover and teacher cover: 2 pages each.
+- PRINT_GATE: exit 0 on all 8 PDF/X-1a files. File: `t57-print-gate.txt`.
+- QR: 28 of 28 codes pass. File: `t57-qr-report.txt`.
+- Page compare with the last proofs: 21 of 22 files equal on every page. File: `t57-page-compare.txt`.
+- The difference: the student cover page 2 (back panel) lists the same decodable words in another order. The proof cover was built before commit 3720fa79 changed the week texts. The final build holds the correct order.
+- The file list with SHA-256 values: `print-files.md`.
+
+Hand-off folder: `~/Desktop/handoff/storytime-l2u2-print-set-2026-11-29/`.
+- MANIFEST.txt SHA-256: fa397fc05d44d21c2533fe8c201a263ab321b6a6097b5b49c07901eecb837bcd.
+- `sha256sum -c MANIFEST.txt`: 24 of 24 OK.
+- Drive folder (internal): https://drive.google.com/drive/folders/1_pyBtl_ZNJSDSPOo4G4TEJvXFv7FGMZl. 25 entries, sizes equal. Links: `t57-drive-links.md`.
+
+Gates:
+- PROJECT_LINT: exit 0.
+- PROJECT_TESTS (TMPDIR /tmp): exit 0. 87 of 87 files, 2122 of 2122 tests.
+- F9 pair and scope (TMPDIR on the cache disk): exit 0. 63 of 63 tests.
+- Unit 1 hashes unchanged: `song.mp4` 4c88951f, `song-phone.mp4` 74ccefed, printer MANIFEST 042c52e3. 5 of 5 OK.
+
+Task status (Task 5.6 `[x]`, Task 5.7 `[x]`, both with the evidence above):
+- Task 5.8, Phase 5 manual verification: open.
+- Task 6.4 (Monorepo check): in progress. Task 6.4 stays `[~]`.
+- Task 6.5 (person QR scan): open.
+- Task 6.7 (PM receipt): open.
+- Task 6.8: open.
+- Phase 5 and Phase 6 acceptance: open.
+- Final acceptance and closeout: open.
+
+Evidence commit: this commit. It holds `plan.md`, `print-files.md`, this log, `t57-drive-links.md`, and the Thai-free `t57-*` scripts and captures. No file with Thai characters is in the commit.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track: storytime_l2_unit2_20261106
+tasks: Task 5.6 [x] (commit b869652e); Task 5.7 [x] (evidence: print-files.md, this log, commit b869652e); no task moved to [b].
+implementation_commit: b869652e
+phase_base_sha: 2217e11
+role_base_sha: 3c5135439c74aa4aeb2de7569d99429835cfda86
+END_MEASURE_AGENT_RESULT
