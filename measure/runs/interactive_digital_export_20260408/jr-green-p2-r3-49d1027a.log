@@ -1,0 +1,69 @@
+Measure jr-green — Phase 2 fix round (the single round under the PM cap)
+Track: interactive_digital_export_20260408
+Phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+Date: 2026-11-30
+Route: opencode-go/muse-spark-1.3-contributor#high (Green route; Red ran on opencode-go/hy4-flash-free#high)
+phase_base_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832 (orchestrator-supplied, immutable; git rev-parse resolves it)
+role_base_sha: 06f435653bd957ff006bac8b06ef49217a277c11 (orchestrator-supplied, immutable; git rev-parse HEAD at entry)
+Implementation commit: 49d1027a
+Red commits in range: 57b3fd10 (test), 06f43565 (plan + log). Confirmed with git log 5421c3aa..HEAD at entry.
+
+Inputs:
+- Mid-red log measure/runs/interactive_digital_export_20260408/mid-red-p2-r3-0da9e0cf.log and the new Red file dashboard/lib/exporters/__tests__/html-exporter-fix.test.ts (committed, unchanged by this role).
+- Four review files: review-a-p2-0da9e0cf.json, review-b-p2-0da9e0cf.json, review-c-p2-0da9e0cf.json, ux-browser-p2-0da9e0cf.json.
+- Orchestrator order: W1 cross-lesson drag, W2 sidebar navigation; every other finding to measure/tech-debt.md; do not edit tests; keep Phase 1 tests green.
+
+Working tree at entry:
+- git status --short showed unrelated modified tracked files (three under measure/runs/primary_v2_look_20261020/ and video/storytime-song/scripts/render.mjs) and unrelated untracked files (measure/runs/storytime_* captures, dashboard/raw.json, dashboard/AGENTS.md). None was staged or changed by this role.
+- HEAD at entry was 06f43565, the expected role_base_sha.
+
+Fix (commit 49d1027a, 3 files, 18 insertions, 2 deletions; no test file changed):
+- W1 dashboard/templates/digital/lesson-interactive.html: dragstart stores the source lesson index from root data-lesson-index as data-lesson card-lesson; the drop handler returns early when the payload lesson differs from its own lesson. A same-lesson drop proceeds as before.
+- W2 dashboard/lib/exporters/html-exporter.ts: the outer nav gains id lesson-nav and class nav-lessons (aria-label Lessons kept, so G5 and E1/E2 selectors still match); each lesson section of a 2+ lesson export gains a "Back to lessons" link to #lesson-nav. One-lesson and empty exports are unchanged (no nav, no lesson links).
+- W2 dashboard/lib/exporters/shared-styles.ts: .nav-lessons is sticky with top 0; links are block with min-height 2.75rem (44 px); .back-to-lessons rules match; a min-width 48rem media query lays the list in two columns. Every new font-size is 0.875rem or more; no print, import, url, or style-close token; braces stay balanced.
+
+Commands and evidence (captures under /home/daniebo/.cache/ide-p2-green3/; each gate its own heavy-run, sequential in one detached runner):
+- Exporter folder: exit 0. Test Files 8 passed (8); Tests 74 passed (74). The targeted Red command no longer fails because the fix is applied; all 5 fix tests pass and all 69 pre-existing exporter tests still pass.
+- PROJECT_LINT (eslint lib/exporters --max-warnings 0): exit 0.
+- PROJECT_CHECKS (tsc, archiver ZipArchive smoke, template precompile, named blocks, no remote URL, no track path): exit 0.
+- PROJECT_BUILD (npm run build): exit 0.
+- PROJECT_AUDIT (no wrapper, per plan): found 0 vulnerabilities.
+- PROJECT_TESTS (full suite, one run): exit 0. Test Files 209 passed (209); Tests 3776 passed (3776). The 8 "Could not parse CSS stylesheet" stderr lines sit beside unrelated storytime print-tooling output and no file fails.
+- Thai filter: no lesson JSON was opened; the changed files hold 0 characters in U+0E00 to U+0E7F.
+
+Tech debt:
+- measure/tech-debt.md gains one Phase 2 row (2026-11-30): Review A F3 to F6 with repros; Review B F2 to F5; Review C F3 to F6 (F1/F2 fixed by W2, said so); UX F3. File is at 50 lines, 0 Thai characters; no archive move was needed.
+
+Commits:
+- 49d1027a — implementation only (template, exporter, CSS). No test file, no plan, no log.
+- Docs commit follows with explicit paths: measure/tracks/interactive_digital_export_20260408/plan.md, measure/tech-debt.md, and this log.
+
+Files changed by this role:
+- dashboard/templates/digital/lesson-interactive.html
+- dashboard/lib/exporters/html-exporter.ts
+- dashboard/lib/exporters/shared-styles.ts
+- measure/tech-debt.md
+- measure/tracks/interactive_digital_export_20260408/plan.md
+- measure/runs/interactive_digital_export_20260408/jr-green-p2-r3-49d1027a.log
+
+Plan updates:
+- Green fix-round task flipped [~] to [x] with (commit 49d1027a) and an indented line citing this log.
+- Phase 2 User Manual Verification task set [~] (the one open task).
+
+Known failures:
+- None. Every gate exits 0. No product behavior beyond W1/W2 was changed. Nothing was pushed.
+
+Handoff: W1 drag boundary and W2 sidebar nav, class, id, 44 px links, accessible name, and Back to lessons links are implemented in 49d1027a with all 74 exporter tests and the full 3776-test suite passing. Phase 2 D items sit in the new measure/tech-debt.md row. The next role is the Phase 2 User Manual Verification (browser check of one exported file through file://).
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+commits: 49d1027a (implementation: template drag boundary, exporter nav id/class and back links, sidebar CSS); docs commit (tech-debt row, plan evidence, this log)
+tests_run: exporter folder exit 0 (8 files, 74 tests); PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; PROJECT_BUILD exit 0; PROJECT_AUDIT 0 vulnerabilities; PROJECT_TESTS exit 0 (209 files, 3776 tests)
+files_changed: dashboard/templates/digital/lesson-interactive.html; dashboard/lib/exporters/html-exporter.ts; dashboard/lib/exporters/shared-styles.ts; measure/tech-debt.md; measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/jr-green-p2-r3-49d1027a.log
+plan_updates: Green fix-round task [x] with commit 49d1027a and a log cite; verification task [~]
+known_failures: none; nothing pushed
+handoff: W1 and W2 done in 49d1027a with all gates green; D items in tech-debt.md; next is the Phase 2 browser verification
+END_MEASURE_AGENT_RESULT
