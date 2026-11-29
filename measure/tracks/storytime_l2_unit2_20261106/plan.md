@@ -432,7 +432,7 @@ _Blast radius: no code. Print outputs only; the makers are the Phase 4 makers._
 - Record n-4 (audit of proof v2): English home-card parent text: fact-gate-checker PASS 2026-11-27 (claude-agent/sonnet#high, 0 faults); ships as is; PM decision: not a Daniel gate. Open question to the PM: does `approval.thai` of 2026-11-25 cover the Thai letters that name the sounds /d/, /e/, /h/, and /f/ inside the English home-card lines of w09, w11, w12, w14; default yes.
 - Record m-3 and m-7 stay open for Daniel (Thai gate).
 
-## Phase 6: Hand-offs (2026-12-01 to 2026-12-09)
+## Phase 6: Hand-offs (2026-12-01 to 2026-12-09) [checkpoint: 615fb09a]
 
 _Blast radius: no code. Media and package fields of weeks 9 to 16._
 
@@ -475,7 +475,8 @@ _Blast radius: no code. Media and package fields of weeks 9 to 16._
   - Report 2026-11-26: `measure/runs/storytime_l2_unit2_20261106/report.md` (what is done, what waits, the facts-changed list); `metadata.json` holds `actual_tasks` 55 and the deviation notes. Sent to the PM in the orchestrator report of 2026-11-26. Open: the PM receipt.
   - Report 2026-11-29: `report.md` is rewritten to the state of 2026-11-29 (proofs v1 to v4, three audit rounds and their fixes, the real waits, and 13 close-out steps); `metadata.json` holds `actual_tasks` 61 (task lines of the phase sections, Waits excluded) and the new deviation notes. Commit 73bd4d4d (Jr Green, role base ba15ae39, log `measure/runs/storytime_l2_unit2_20261106/jr-green-t67-ba15ae39.log`). Open: the PM receipt.
   - Report 2026-11-29 14:40 (Jr Green): `report.md` is refreshed to the state after the PM decisions (6.4 closed with the Monorepo load, the 6.5 machine check table, what waits, facts changed); 0 Thai characters. PM receipt and order 2026-11-29 14:40 ("Then 6.7 report"); `report.md` at 53c24fa0. `actual_tasks` stays 71 (task lines of the phase sections, Waits excluded; no task line was added). Evidence: peer-report.
-- [~] Task 6.8: Measure - User Manual Verification 'Phase 6: Hand-offs' (Protocol in workflow.md). The phase has no owner gate of its own.
+- [x] Task 6.8: Measure - User Manual Verification 'Phase 6: Hand-offs' (Protocol in workflow.md). The phase has no owner gate of its own. (commit 615fb09a)
+  - Phase 6 acceptance PASS 2026-11-29 at fa951ac2 (phase-acceptance-p6-fa951ac2.json: PROJECT_TESTS 2134 of 2134, MANIFEST 642 of 642, live QR 22 of 22; Review A r2 PASS after the F1 to F4 fixes in fa951ac2, F5 accepted).
 
 ## Waits (board)
 

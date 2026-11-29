@@ -1,0 +1,36 @@
+# Jr Green, Task 6.8 (Phase 6 checkpoint)
+
+role: measure-jr-green
+route: claude-agent/haiku (deviation: the plan holds Thai; the PM Thai rule comes first)
+track: storytime_l2_unit2_20261106
+phase: Phase 6: Hand-offs (2026-12-01 to 2026-12-09)
+role_base_sha: fa951ac230897d95ddfe542335333716bb827c5d
+commit_A: 615fb09a (Phase 6 Review A and phase acceptance artifacts)
+commit_B: plan commit (see git log, message "measure(plan): Phase 6 accepted, Task 6.8 checkpoint (storytime_l2_unit2)")
+
+## Checks
+
+- The 6 artifacts (review-a-p6-cd4094e9 .json/.log, review-a-p6-r2-fa951ac2 .json/.log, phase-acceptance-p6-fa951ac2 .json/.log) hold 0 Thai characters.
+- The acceptance verdict is pass at fa951ac2. PROJECT_TESTS 2134 of 2134, MANIFEST 642 of 642, live QR 22 of 22 (from the acceptance artifact; not rerun here).
+- plan.md holds 5 Thai characters before and after the edit.
+- Task 6.8 flips from [~] to [x] with the Commit A sha. The Phase 6 heading gains the checkpoint suffix. No other plan line changed.
+
+## Changes
+
+- Commit A: 6 artifact files under measure/runs/storytime_l2_unit2_20261106/.
+- Commit B: measure/tracks/storytime_l2_unit2_20261106/plan.md (Task 6.8 and Phase 6 heading), this log.
+
+## Result
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: storytime_l2_unit2_20261106
+phase: Phase 6: Hand-offs (2026-12-01 to 2026-12-09)
+commits: 615fb09a (Commit A, artifacts); Commit B (plan checkpoint, Task 6.8)
+tests_run: none in this task; the acceptance artifact records the gates at fa951ac2
+files_changed: measure/tracks/storytime_l2_unit2_20261106/plan.md; measure/runs/storytime_l2_unit2_20261106/jr-green-t68-615fb09a.log
+plan_updates: Task 6.8 [x] with commit 615fb09a and evidence line; Phase 6 heading checkpoint 615fb09a
+known_failures: none
+handoff: Phase 6 accepted. Final acceptance and closeout follow. No push.
+END_MEASURE_AGENT_RESULT
