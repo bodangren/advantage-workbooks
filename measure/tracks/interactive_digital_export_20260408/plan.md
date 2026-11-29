@@ -1,14 +1,44 @@
 # Implementation Plan: Interactive Digital Export (Blended Learning Expansion)
 
-## Phase 1: Foundation — Templates & Shared Utilities
+Tests: [test-strategy.md](./test-strategy.md).
+
+## Gate commands (orchestrator environment)
+
+```bash
+# Phase 1: the shared-styles test file. RED must fail after Red and before Green. GREEN must pass after Green.
+RED_TEST_COMMAND='cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts --maxWorkers=1'
+GREEN_TEST_COMMAND='cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts --maxWorkers=1'
+PROJECT_TESTS='cd dashboard && CI=true npx vitest run --maxWorkers=1'   # the full dashboard suite in ONE run, any TMPDIR, never --changed
+PROJECT_LINT='set -o pipefail; cd dashboard && npx eslint lib/exporters --max-warnings 0'   # no --no-error-on-unmatched-pattern: an empty path must fail (A4)
+PROJECT_CHECKS='set -o pipefail; cd dashboard && npx tsc --noEmit && node --input-type=module -e "const m = await import(\"archiver\"); if (typeof m.ZipArchive !== \"function\") process.exit(1)" && f=templates/digital/lesson-interactive.html && test -s "$f" && node -e "require(\"handlebars\").precompile(require(\"fs\").readFileSync(process.argv[1], \"utf8\"))" "$f" && grep -Eq "[{][{]#each (lesson[.])?comprehension_questions[}][}]" "$f" && grep -Eq "[{][{]#each (lesson[.])?vocab_match[}][}]" "$f" && grep -Eq "[{][{]#each (lesson[.])?vocab_fill[}][}]" "$f" && grep -Eq "[{][{]#if [^}]*scorm[}][}]" "$f" && ! grep -Eq "(src|href)=\"https?:" "$f" && test -d lib/exporters && ! grep -rn "measure/tracks" lib/exporters'   # tsc, the archiver ESM import (ZipArchive), the template parse and its named blocks, no remote URL, no track path in the exporters (A9)
+PROJECT_AUDIT='cd dashboard && npm audit'   # needs the network; when the registry cannot be reached, report "not run", never "pass"
+PROJECT_BUILD='set -o pipefail; cd dashboard && npm run build'
+UX_REQUIRED=never   # Phase 1 only; Phases 2 to 4 need the browser review of test-strategy.md
+```
+
+Run each command inside ONE wrapper and never nest it: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "$RED_TEST_COMMAND"`. Use the same form for `GREEN_TEST_COMMAND`, `PROJECT_TESTS`, `PROJECT_LINT`, and `PROJECT_CHECKS`. Run the build as `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --next-build -c "$PROJECT_BUILD"`. Run `PROJECT_AUDIT` without a wrapper. Exit 75 means the pre-flight hold lasted longer than its wait. Report a "heavy-run: lock wait over 600 s" line to the PM session.
+
+- While the Phase 1 Red window is open, add `--exclude lib/exporters/__tests__/shared-styles.test.ts` to `PROJECT_TESTS`. Remove it at the Green gate.
+- An inner loop may run `npx vitest run --changed <role_base_sha>` in `dashboard/`. Name the shared-styles test file too, because it reads the template with `fs`. A gate never uses `--changed`.
+- Base `7385051e`: `npx tsc --noEmit` exits 0. `npm run lint` of the whole dashboard exits 1 (2 errors and 4 warnings in 4 files, none in this track). `npm audit` finds 0 vulnerabilities.
+- The tag in the Phase 1 heading holds the role base, as the orchestrator ordered. The orchestrator replaces it with `git rev-parse HEAD` taken right after the strategy commit (test-strategy.md section 1).
+- Commit with explicit paths. Never stage `dashboard/raw.json` or `dashboard/AGENTS.md`.
+- The commands for Phases 2 to 4 are set when the strategy refresh of each phase runs.
+
+## Phase 1: Foundation — Templates & Shared Utilities [phase_base_sha: 7385051e]
 
 - [ ] Task: Record `archiver` and its purpose (in-memory zip of the SCORM package) in `measure/tech-stack.md` before any install (workflow Guiding Principle 2).
 - [ ] Task: Add `archiver` and `@types/archiver` to `dashboard/package.json` dependencies. Run `npm install`. Run `npm run build` to confirm zero regressions.
+  - Strategy note 2026-11-29: No unit test. Install both packages at major 8. The package `archiver@8.0.0` is ESM-only and has no default export, so use `import { ZipArchive } from 'archiver'`. No code imports it before Phase 3, so the build cannot prove the load. The `PROJECT_CHECKS` import smoke and `PROJECT_AUDIT` are the proof. Stage only `dashboard/package.json` and `dashboard/package-lock.json`.
 - [ ] Task: Study the existing Handlebars templates in `dashboard/` to understand the template compilation pattern and helper registration used in `lib/template-renderer.ts`. Document the pattern in a comment block at the top of the new exporter files.
+  - Strategy note 2026-11-29: No test. The only exporter file in this phase is `shared-styles.ts`, so the block goes there. `html-exporter.ts` and `scorm-exporter.ts` get the block when they are created. The block names three facts: the template path uses `process.cwd()`, the helpers register on the global Handlebars object, and the compiled template stays cached outside development.
 - [ ] Task: Create `dashboard/templates/digital/lesson-interactive.html` (the `.html` extension follows the loader pattern of `lib/template-renderer.ts`). Scaffold the full HTML structure: article section, vocabulary list, multiple-choice section (`{{#each comprehension_questions}}`, the schema field name in `dashboard/lib/workbook-schema.ts`), vocab-match section (`{{#each vocab_match}}`), fill-in-blank section (`{{#each vocab_fill}}`), writing prompt, and "Submit and Check" button. Embed client-side vanilla JS answer-checking logic (no external libraries). Build the vocab match with Pointer Events or a tap-to-select fallback (tap a word, then tap its definition) in addition to HTML5 drag. Render an activity without answer checking and without a score when its answer key is absent. Include a `{{#if scorm}}` block for SCORM API calls. Include all CSS inline in a `<style>` block.
+  - Strategy note 2026-11-29: No Red test exists in this phase, because no exporter renders the template yet. Phase 2 Red tests prove its behavior. Phase 1 proves only that the template parses and holds the named blocks (`PROJECT_CHECKS`). Open design points with defaults, the fragment or document shell and the single CSS source, are in test-strategy.md section 8, Q5.
 - [ ] Task: Write a failing Vitest unit test for `getDigitalExportCss()` in `dashboard/lib/exporters/__tests__/shared-styles.test.ts`. Assert the returned string is non-empty and contains the expected class names. Confirm the test fails (Red).
+  - Strategy note 2026-11-29: Write this test after the template task, so it reads the real template with `fs`. The class names come from the template, not from memory. The file holds a local `cssViolations(css)` helper and mutant tests (test-strategy.md section 3.2). Red fails only because `../shared-styles` does not resolve. The Red role writes no product file.
 - [ ] Task: Create `dashboard/lib/exporters/shared-styles.ts` exporting `getDigitalExportCss(): string` — a stripped subset of workbook CSS adapted for interactive screen display (readable font sizes, max-width container, activity card styles). Confirm the test passes (Green).
 - [ ] Task: Run `npm run lint` and `npx tsc --noEmit`. Fix all errors introduced in this phase.
+  - Strategy note 2026-11-29: `npm run lint` of the whole dashboard already fails at base `7385051e`: 2 errors in `vitest-jest-dom.d.ts` and 4 warnings in 4 files. The phase gate lints `lib/exporters` with `--max-warnings 0` instead. `npx tsc --noEmit` exits 0 at base. Do not edit the unrelated files.
 - [ ] Task: Measure — User Manual Verification 'Phase 1: Foundation — Templates & Shared Utilities' (Protocol in workflow.md)
 
 ## Phase 2: Standalone HTML Exporter

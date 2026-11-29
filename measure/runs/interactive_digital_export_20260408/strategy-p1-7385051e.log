@@ -1,0 +1,66 @@
+Strategy role for Phase 1 of track interactive_digital_export_20260408. Role base 7385051e.
+This file is part of the strategy commit, so it cannot hold that commit's SHA. The orchestrator
+records the new short SHA from `git log -1 --format=%h` after the commit lands.
+
+Read: measure/index.md, tracks.md, workflow.md, tech-stack.md, anti-patterns.md, AGENTS.md,
+dashboard/AGENTS.md, the track spec.md, plan.md, metadata.json, the spec review result,
+dashboard/lib/template-renderer.ts, workbook-schema.ts, filesystem.ts, package.json, vitest.config.ts,
+eslint.config.mjs, the compile route and its test, the Next route doc, and the gate form of
+measure/archive/storytime_l2_unit2_20261106/plan.md and reading_content_tags_20261127/plan.md.
+
+Measured facts (read only, 2026-11-29, base 7385051e):
+- archiver 8.0.0 (npm latest): "type": "module", exports "./index.js", named export ZipArchive,
+  no default export, no archiver('zip') factory. @types/archiver 8.0.0 declares ZipArchive.
+  Checked from the npm tarballs in a scratch folder, not by an install in the repo.
+- npm run lint (whole dashboard): exit 1, 2 errors and 4 warnings in 4 files
+  (vitest-jest-dom.d.ts, plan-level-bank-5-9.test.ts, quest-cover-template.test.ts,
+  app/review/sheet/[book]/page.tsx). None is in this track.
+- npx tsc --noEmit --incremental false: exit 0.
+- npm audit: found 0 vulnerabilities.
+- xmllint is not installed (which xmllint is empty). unzip and zipinfo exist.
+- No existing test lists the templates/ folder; no A11 entry exists in measure/anti-patterns.md.
+- The PROJECT_CHECKS import smoke fails now (archiver is not installed), so it can fail.
+  The template greps matched the print template in a dry run, and the scorm if-block grep missed there.
+
+measure-guard note: the guard blocked one scratch-folder probe (a write outside measure/) because no
+task was `[~]`. I did not mark a task I am not doing, and I did not bypass the guard. I wrote only
+the three paths below.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 1: Foundation — Templates & Shared Utilities
+role_base_sha: 7385051e
+commits: measure(strategy): Phase 1 test strategy and gate commands (track_id: interactive_digital_export_20260408); SHA assigned at commit time
+tests_run: no vitest run. Baseline reads only: npm run lint (exit 1, base problems above), npx tsc --noEmit --incremental false (exit 0), npm audit (0 vulnerabilities), a dry run of the PROJECT_CHECKS pieces. No gate ran.
+files_changed: measure/tracks/interactive_digital_export_20260408/test-strategy.md (new); measure/tracks/interactive_digital_export_20260408/plan.md (Gate commands section, phase_base_sha tag in the Phase 1 heading, Strategy notes under Tasks 2, 3, 4, 5, 7 of Phase 1; no task text changed, 32 task lines before and after); measure/runs/interactive_digital_export_20260408/strategy-p1-7385051e.log (this file)
+plan_updates: no task marker changed. Task 1 stays `[ ]`; the orchestrator marks it `[~]` before any role edits a file outside measure/.
+risk: Phase 1 medium. Phases 2, 3, and 4 high. None critical.
+reviews_phase_1: security narrow (npm audit and lock diff only); UX/API no; adversarial no; browser no.
+reviews_phases_2_to_4: security yes; UX/API yes; adversarial yes; browser yes (see test-strategy.md sections 4, 6, 7).
+anti_patterns: A3, A4, A5, A6, A7, A9 are covered per phase in test-strategy.md. A2 and A10 do not apply. A1 and A8 are retired. The catalog file holds no A11 entry.
+capture_point: immediately after the strategy commit, the orchestrator runs `git rev-parse HEAD` and records that value as the immutable phase_base_sha, before the first Phase 1 task edits a file outside measure/. Do not use 7385051e; it predates the strategy commit. The Phase 1 heading holds `[phase_base_sha: 7385051e]` only because the orchestrator ordered the tag. Replace the value after the capture.
+RED_TEST_COMMAND: cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts --maxWorkers=1
+GREEN_TEST_COMMAND: cd dashboard && CI=true npx vitest run lib/exporters/__tests__/shared-styles.test.ts --maxWorkers=1
+PROJECT_TESTS: cd dashboard && CI=true npx vitest run --maxWorkers=1
+PROJECT_LINT: set -o pipefail; cd dashboard && npx eslint lib/exporters --max-warnings 0
+PROJECT_CHECKS, PROJECT_AUDIT, PROJECT_BUILD, and the heavy-run forms: see plan.md "Gate commands (orchestrator environment)".
+known_failures: whole-dashboard npm run lint fails at base (2 errors, 4 warnings, none in this track). It predates this track. See Q2.
+facts_changed: none. No price, date, status, number, or name moved.
+handoff: |
+  Six non-blocking questions, each with a default (test-strategy.md section 8). The orchestrator may reverse any default.
+  Q1. The Phase 1 heading tag holds the role base, as ordered, but the role rule says the phase base must not predate the
+      strategy commit. Default: keep the tag and recapture after the commit.
+  Q2. The spec criterion "npm run lint passes with zero errors" is false at base. Default: lint only this track's files with
+      --max-warnings 0, keep the whole-run problem list equal to base, leave vitest-jest-dom.d.ts alone, record the deviation
+      at closeout. The PM may order a separate fix.
+  Q3. xmllint is absent. Default: the Phase 3 manifest test fails (no skip) when it is absent, and an always-on DOMParser
+      check runs. The orchestrator or PM installs libxml2-utils before the Phase 3 Red, or amends that task to the in-process parse.
+  Q4. The SCORM score unit is not in the spec. Default: an integer percent 0 to 100 with min 0 and max 100.
+  Q5. Template as fragment or full document, and one CSS source. Default: fragment, exporters own the shell, CSS from
+      getDigitalExportCss(). The Phase 2 strategy refresh settles it.
+  Q6. Test location. Default: keep the plan paths under lib/exporters/__tests__/ and keep fixtures next to the tests.
+  Dependency fact for the Green role: install archiver and @types/archiver at major 8 and import { ZipArchive } from 'archiver'.
+  The Phase 1 build cannot prove the load; the PROJECT_CHECKS import smoke does.
+END_MEASURE_AGENT_RESULT
