@@ -1,0 +1,127 @@
+Measure jr-green — Phase 3 bounded fix round (PM cap: one fix round, W1 and W2 only)
+Track: interactive_digital_export_20260408
+Phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+Date: 2026-11-30
+Route: opencode-go/muse-spark-1.3-contributor#high (ra-quota green pick run_id 6743; Red was opencode-go/hy4-flash-free#high)
+phase_base_sha: acde8fd954dd01716b481d4f3da4cc3152fd8d55 (orchestrator-supplied, immutable; confirmed in history via merge-base)
+role_base_sha: 010f74bc8f76a8933344ba6635e6aad824d07cc7 (orchestrator-supplied, immutable; HEAD at entry)
+Red test commit: aede32c958e5bccf1588e10c71fa5174b96cbcfb (inside phase_base_sha..HEAD; test files byte-identical at entry)
+Implementation commit: 23da1c444fa99978b9dc4699ae14edc577426af1 (product code only)
+Plan-evidence commit: separate commit with the explicit plan and log paths below (sha reported in the final handoff)
+No coder delegation. No test file edited. No push.
+
+Working tree at entry:
+- `git status --short --untracked-files=no` showed only unrelated tracked modifications
+  under `measure/runs/primary_v2_look_20261020/` and `video/storytime-song/scripts/render.mjs`.
+  Those paths were preserved untouched and were never staged.
+- `git diff aede32c9 -- dashboard/lib/exporters/__tests__/` was empty: the Red tests
+  were byte-identical to the committed Red at entry and stayed byte-identical throughout.
+
+Inputs read:
+- measure/tracks/interactive_digital_export_20260408/spec.md, plan.md, test-strategy.md (section 6)
+- Red log measure/runs/interactive_digital_export_20260408/mid-red-p3-w1w2-5161217b.log
+- Reviews review-a-p3-5161217b.json (F1, F2 blockers), review-c-p3-5161217b.json (C-P3-W1 blocker),
+  review-b-p3-5161217b.json (PASS, F1 nit is a D item for a later phase)
+- Current product files dashboard/lib/exporters/scorm-exporter.ts and scorm-api.js
+
+Scope (PM cap, product code only):
+- W1: the page shell at lessons/<id>/index.html must reference the wrapper as
+  `../../shared/scorm-api.js` (the zip entry stays at package-root shared/scorm-api.js);
+  fix the wrapper comment in scorm-api.js that named the old path.
+- W2: derive each lesson folder id against the set of ids already used, so Unit, Unit,
+  Unit 2 give unit, unit-2 and another unused suffix; keep the slug / slug-2 behavior
+  for plain duplicates.
+
+Red rerun before the fix (targeted Red command, ONE heavy-run, TMPDIR=/home/daniebo/.cache/tmp):
+- Capture: /home/daniebo/.cache/ide-p3-green-fix/red-rerun.txt. Result: exit 1.
+  3 test files, 23 tests, 8 failed and 15 passed, no skip.
+- W1 signature: Z9 and Z11 see 0 `script[src="../../shared/scorm-api.js"]` tags;
+  the Chrome file:// test reports `typeof window.SCORM` as undefined and the delivered
+  page requests the nonexistent `lessons/shared/scorm-api.js`.
+- W2 signature: `duplicate zip entry lessons/unit-2/index.html` from the test-only
+  central-directory reader.
+- This matches the committed Red record in mid-red-p3-w1w2-5161217b.log. The failure
+  is a product fault, not a stale test.
+
+Fix (implementation commit 23da1c44, product code only):
+- dashboard/lib/exporters/scorm-exporter.ts `renderLessonPage`: the shell now emits
+  `<script src="../../shared/scorm-api.js"></script>`, which resolves from
+  lessons/<id>/index.html to the package-root shared/scorm-api.js entry. No wrapper
+  bytes are inlined into the page.
+- dashboard/lib/exporters/scorm-exporter.ts `lessonEntryIds`: rewritten against a
+  `used` set of ids already assigned in input order. A taken id gains another numeric
+  suffix until it is unused. Plain duplicates keep slug and slug-2; Unit, Unit, Unit 2
+  give unit, unit-2 and unit-2-2 (an unused suffix, accepted by the W2 assertions,
+  which require only uniqueness, the first two pinned ids, and the path pattern).
+  JSDoc updated to state the used-set rule.
+- dashboard/lib/exporters/scorm-api.js file comment: now names
+  `<script src="../../shared/scorm-api.js">`.
+- No test file, fixture, template, stylesheet, or other product file changed.
+
+Gates (one heavy-run per command, TMPDIR=/home/daniebo/.cache/tmp, captures under
+/home/daniebo/.cache/ide-p3-green-fix/; tsc and the full suite used the guard-mandated
+HEAVY_PRIORITY=p1 exact forms):
+- GREEN_TEST_COMMAND (scorm-exporter filter, includes the real Chrome file:// W1 test):
+  exit 0. 3 files, 23 tests, no skip. Capture: green.txt.
+- Whole lib/exporters/__tests__/ folder: exit 0. 12 files, 105 tests, no skip.
+  Capture: exporters-folder.txt.
+- PROJECT_LINT (`npx eslint lib/exporters --max-warnings 0`): exit 0, empty output.
+  Capture: lint.txt.
+- PROJECT_CHECKS + PROJECT_CHECKS_P3 (tsc --noEmit exit 0 in its own guard-mandated run;
+  archiver ESM ZipArchive import smoke, template precompile and named-block greps, no
+  remote URL, no measure/tracks in lib/exporters, node --check scorm-api.js, window.API
+  lookup, five-method greps): exit 0. Capture: checks-p3.txt (rest) with tsc recorded here.
+- PROJECT_AUDIT (`npm audit`, no wrapper): exit 0, 0 vulnerabilities. Capture: audit.txt.
+- PROJECT_BUILD (`npm run build` via --next-build): exit 0. Capture: build.txt.
+- PROJECT_COVERAGE (narrowed scorm-exporter form): exit 0. scorm-exporter.ts text-table row
+  shows line coverage above the 80 threshold (uncovered defensive lines 224 and 243);
+  the html-exporter.ts partial row under this filter is expected (the filter runs the
+  SCORM tests alone, as noted in the Review A audit). Capture: coverage.txt.
+- PROJECT_TESTS (full suite, ONE run, no --changed, no --exclude): exit 0.
+  213 files, 3807 tests, no skip. Capture: project-tests.txt.
+- xmllint: absent on this host; record stays `xmllint: not run (absent)`. ADL XSD /
+  SCORM Cloud: not run. No system package installed, no file uploaded, no paid service used.
+- Anti-pattern self-check before commit: no "all checks pass" or PIN counts in the plan
+  task text (A5); no compliance claim anywhere (A6); no weakened `rg -v` filter (A7);
+  no test file touched; unrelated dirty paths unstaged and preserved.
+
+Files changed by this role:
+- dashboard/lib/exporters/scorm-exporter.ts (page shell path, used-set folder ids, JSDoc)
+- dashboard/lib/exporters/scorm-api.js (comment path only)
+- measure/tracks/interactive_digital_export_20260408/plan.md (Green fix-round task evidence)
+- measure/runs/interactive_digital_export_20260408/jr-green-p3-fix-010f74bc.log (this file)
+
+Plan updates:
+- The Green bounded-fix-round task is [x] with the full implementation commit sha and an
+  indented Green line citing this log. No counts are pinned in plan.md.
+- The Phase 3 User Manual Verification task is left unchanged (still open for phase acceptance).
+- No track registry, metadata, or archive move (closeout-steward owned; not done here).
+
+Known failures and open items:
+- None of the gates fail. The only not-run records are xmllint (absent) and the manual
+  ADL XSD / SCORM Cloud check, both owned by the Phase 3 User Manual Verification task.
+- Review B F1 nit and Review A/C nonblocking D items belong to measure/tech-debt.md in a
+  later phase task; they were not touched in this bounded round.
+
+Handoff:
+- Green is complete at implementation commit 23da1c44. W1 and W2 pass: the emitted page
+  tag resolves to the package-root wrapper entry and every folder id, resource href and
+  item identifierref is unique and resolvable, with each manifest item opening its own
+  titled page.
+- Reviewers can scope the audit to the two product files above; all Red and existing tests
+  are byte-identical to the Red commit aede32c9.
+- Next: phase acceptance with the User Manual Verification task (browser record through
+  file://, unzip -t/-l cross-check, xmllint and ADL XSD records).
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+commits: 23da1c444fa99978b9dc4699ae14edc577426af1 (implementation: scorm-exporter.ts page shell path plus used-set folder ids, scorm-api.js comment); plan-evidence commit with the explicit plan and log paths (sha in the final handoff)
+tests_run: red-rerun exit 1 (8 failed/15 passed, W1 path + W2 collision signatures); GREEN_TEST_COMMAND exit 0 (3 files, 23 tests); exporters folder exit 0 (12 files, 105 tests); PROJECT_LINT exit 0; PROJECT_CHECKS + PROJECT_CHECKS_P3 exit 0 (tsc exit 0); PROJECT_AUDIT exit 0 (0 vulnerabilities); PROJECT_BUILD exit 0; PROJECT_COVERAGE exit 0 (scorm-exporter.ts above 80 lines); PROJECT_TESTS exit 0 (213 files, 3807 tests); xmllint not run (absent); ADL XSD / SCORM Cloud not run
+files_changed: dashboard/lib/exporters/scorm-exporter.ts; dashboard/lib/exporters/scorm-api.js; measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/jr-green-p3-fix-010f74bc.log
+plan_updates: Green bounded fix-round task [x] with commit 23da1c444fa99978b9dc4699ae14edc577426af1 and an indented Green line citing this log; User Manual Verification task unchanged
+known_failures: no gate fails; xmllint not run (absent); ADL XSD / SCORM Cloud not run (manual verification task); Review B F1 nit and Review A/C D items deferred to tech debt
+handoff: W1 page shell now emits ../../shared/scorm-api.js resolving to the package-root entry and the wrapper comment matches; W2 folder ids derive against the used-id set (Unit, Unit, Unit 2 give unit, unit-2, unit-2-2; plain duplicates keep slug/slug-2); all Red and existing tests unchanged; reviewers scope to the two product files; phase acceptance runs the User Manual Verification next
+END_MEASURE_AGENT_RESULT
