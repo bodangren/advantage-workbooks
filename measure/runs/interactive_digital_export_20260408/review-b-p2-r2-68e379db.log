@@ -1,0 +1,49 @@
+Measure Review B — Phase 2 fix round re-review (security and data handling)
+Route: nvidia/stepfun-ai/step-5-preview#high
+phase_base_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832
+role_base_sha: 0da9e0cf6a88307c74ac6a069fee428e39d315b4
+audited_head_sha: 68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a
+Report only. No code, test, plan, registry or dependency file was changed. No commit.
+
+Provenance and entry state:
+- git rev-parse HEAD returns 68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a, the audited HEAD. The phase base 5421c3aa resolves and predates every commit in range.
+- git status --porcelain shows no modified or untracked file under dashboard/lib/exporters, dashboard/templates, dashboard/package.json or dashboard/package-lock.json. The unrelated dirty files of other tracks stay untouched.
+- Reviewed: the delta 0da9e0cf..68e379db, plan.md, spec.md, test-strategy.md section 4, the Red log mid-red-p2-r3-0da9e0cf.log, the Green log jr-green-p2-r3-49d1027a.log and the earlier Review B result review-b-p2-0da9e0cf.json.
+
+Applicability:
+- security_applicability: yes. test-strategy.md line 20 rates the phase high because lesson text goes into HTML through one raw sink and the file leaves the repository. test-strategy.md line 318 lists security for Review B. The delta keeps the raw HTML output path.
+- A2 consent-blind publish gate: not applicable. No added line names publish, draft, consent or anonym, and no test flips a draft to a published status. The exporter renders public practice content and adds no publish path.
+- A6 registry overstatement: not applicable. The track row in measure/tracks.md names no security state as resolved. The plan evidence at plan.md line 102 claims the drag boundary and the nav work, and both are green in this run.
+
+Independent commands (each gate run with no shell redirection, output read from the tool result):
+- cd dashboard && npm audit — found 0 vulnerabilities, exit 0. Run twice.
+- One heavy-run of cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1 — exit 0, 8 test files, 74 tests passed. Run twice.
+- cd dashboard && npx eslint lib/exporters --max-warnings 0 — exit 0, no output.
+- git diff 0da9e0cf..HEAD -- dashboard/package.json dashboard/package-lock.json — no output. The same holds for 5421c3aa..HEAD.
+
+Remediation under review (commit 49d1027a):
+- W1 drag boundary: dragstart stores the source lesson index as card-lesson, and the drop handler returns early when the payload lesson differs from its own lesson index (dashboard/templates/digital/lesson-interactive.html:311-315). My in-memory probe at HEAD leaves the target lesson unchanged in all six directions between three lessons, including the case where lesson 1 and lesson 3 carry the same fixture content. The same-lesson control still pairs lesson 2 word 1 with definition b.
+- W2 sidebar navigation: the exporter adds a nav id and a nav class, a Back to lessons link in each lesson of a 2+ lesson export (dashboard/lib/exporters/html-exporter.ts:138-153), and matching CSS with 2.75rem link targets (dashboard/lib/exporters/shared-styles.ts). All strings are constants; no lesson data reaches them.
+- No new sink: the delta adds no innerHTML, eval, writeFileSync, network call or new raw Handlebars sink. The two new RegExp.exec hits sit in the test helper only.
+
+Findings and items:
+- F1 is closed. The drop handler now binds the drag to its own lesson, so no card of another lesson gets a wrong mark. No kept item and no contest reaches this run.
+- F2 to F5 stay outside this re-review. The orchestrator routed them to measure/tech-debt.md at the fix round, and the fix round touched neither the hostile fixture nor the sanitizer. My earlier probes for F2, F3, F4 and F5 therefore still describe the current HEAD.
+- Round count: this run is round 2 of the phase, so no new finding is a late finding. This run raises no new finding at all, so no item goes to measure/tech-debt.md and no fix round opens.
+- Handoff note: the Phase 2 User Manual Verification task is still [~]. The browser record of test-strategy.md section 4.9 must re-check a real pointer drag after the lesson-boundary change, because no real-browser drag ran after the fix.
+
+Gate result: PASS. blocking_findings empty, all violation arrays empty.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+commits: none
+tests_run: dashboard suite filtered to lib/exporters/__tests__/ through one heavy-run exits 0 (8 files, 74 tests); eslint lib/exporters --max-warnings 0 exits 0; npm audit found 0 vulnerabilities; two in-memory jsdom probes of the three-lesson document
+files_changed: measure/runs/interactive_digital_export_20260408/review-b-p2-r2-68e379db.json and .log
+plan_updates: none
+known_failures: none
+dispositions: none
+handoff: Audit PASS on 68e379db. F1 is fixed and verified in both drag directions and in a three-lesson document with duplicated lesson content. No new finding. Next role: Phase 2 User Manual Verification, which must re-check a real pointer drag after the lesson-boundary change.
+END_MEASURE_AGENT_RESULT

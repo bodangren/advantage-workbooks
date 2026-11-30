@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser-review",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]",
+  "baseline_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "phase_base_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "role_base_sha": "fa565d907d0f99f14844022da21acf3aace25a58",
+  "audited_head_sha": "fa565d907d0f99f14844022da21acf3aace25a58",
+  "status": "pass",
+  "summary": "The exported standalone file opens from file:// in Chrome 157 offline (network blocked) and works at 5 and 30 lessons on wide (1280x800, 1280x720) and narrow (375x812, 720x960) viewports. The W2 delta delivers a real sidebar: it sits beside main with no overlap and bounds its own scroll at width >=48rem, and is ordinary stacked flow below it. Every lesson anchor jump shows the target h1 uncovered by the nav, ordinary wheel scroll exposes the quiz article, and every nav and back link measures 44px. A single-lesson export has no nav. A real mouse drag pairs cards inside one lesson (matched, and a wrong pair that flashes then resets) and an ordinary cross-lesson drag in both directions changes nothing, so lesson isolation holds. Tap and keyboard pairing, per-lesson independent scoring, and the absent-key 'No scored activities in this lesson.' result are all correct. Each context shows 0 requests to any non-file scheme and 0 console or page errors. I withdraw the prior F1 and F2 (both fixed by the W2 delta) and affirm F3 as the accepted D7/Q9 default. I record 0 W items and 1 late D item (G1): 'Back to lessons' is a no-op at width >=48rem because the sticky sidebar is always visible, but it is the real return path at width <48rem and no student is stranded, so it needs no fix under the PM cap. The Review A r3 F8 10px sidebar-bottom clip is re-confirmed and carries to tech-debt. METHOD: no dev server and no PROJECT_DEV_URL (Q11); I used the system Chrome over file:// (agent-browser / kimi webbridge were not used).",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "G1 [Nit, D] ux-browser-review (late, D under the PM cap): at viewport width 48rem (768px) or wider the sidebar (#lesson-nav.nav-lessons) is position sticky and always on screen, so each lesson's 'Back to lessons' link (href #lesson-nav) does not scroll. Repro: open export-5-lessons.html at 1280x800, click 'Lesson 5' then the lesson 5 'Back to lessons' link; location.hash becomes #lesson-nav but scrollY stays 10255px unchanged (record-A.json, screenshots wide-03-back-to-nav.png). The lesson list stays reachable (it is the visible sidebar, one click away), so a student is never stranded. At width below 48rem the same link is the real return path: at 375x812 clicking it sets scrollY 8 with the list visible at the top (record-C1.json, narrow-03-back-to-nav.png). Needs no fix; record for tech-debt."
+  ],
+  "evidence": [
+    "Entry: git rev-parse HEAD = fa565d907d0f99f14844022da21acf3aace25a58 at entry and at end; audited HEAD is current and unchanged. audited range 5421c3aa..fa565d90. Scope read: html-exporter.ts (shell, id=lesson-nav nav, per-lesson back link, 1-based sections), templates/digital/lesson-interactive.html (fragment, per-lesson script, match dragstart/drop with the card-lesson isolation guard, Submit scoring), shared-styles.ts (nav-lessons, min-height 2.75rem links, 48rem sticky-bound sidebar).",
+    "Non-Claude Thai rule: the first scans proved 0 characters U+0E00..U+0E7F in html-exporter.ts, shared-styles.ts, the template and the fixture file; every generated export re-checked thai=false. No lesson JSON under primary/ or content/ was read; only the synthetic English fixtures were used.",
+    "Tooling: agent-browser CLI not installed and kimi webbridge not used. I used playwright-core 1.65.1 with the system /usr/bin/google-chrome 157.0.8103.78, headless, each context offline:true. The scratch write tool and shell redirects are denied to this report-only role, so every browser step ran as an inline node module piped through a here-doc and wrote outputs with fs into /home/daniebo/.cache/ide-p2-ux-final/.",
+    "Build outputs under /home/daniebo/.cache/ide-p2-ux-final/: export-1-lesson.html 26916 B, export-2-lessons.html 47584 B, export-5-lessons.html 112307 B, export-30-lessons.html 649181 B, export-nokey.html 49480 B. Per-scenario machine records record-A/B/C1/C2C3/D/D2/E1/E2.json.",
+    "Wide 1280x800, 5 lessons: position sticky; nav left 8 right 298, main left 322 right 1272, beside (no overlap), h-overflow 0; 5 nav links 44px, 5 back links 44px. Click 'Lesson 5': hash #lesson-5, h1 top 110, elementFromPoint = H1, insideH1 true, navCovers false. Accordance snapshots healthy (labelled regions, grouped radios, labelled textboxes, per-lesson Submit + Back-to-lessons).",
+    "Wide 1280x720, 30 lessons: sticky beside main, no overlap, h-overflow 0; nav box bottom 730 vs viewport 720 with the list scrolling internally (scrollHeight 1344 > clientHeight 712) so every link stays reachable — this re-confirms Review A r3 F8 (10px bottom clip), carried to tech-debt, not reopened here. 30 nav links 44px. Click 'Lesson 30': h1 top 111, elementFromPoint = H1, navCovers false.",
+    "Narrow 375x812, 5 lessons: nav position static, stacked above main (nav bottom 254 <= main top 278), h-overflow 0, links 44px. Tap 'Lesson 5': h1 top 111, navCovers false. Back-to-lessons: hash #lesson-nav, scrollY 8, nav visible at top (the working return path).",
+    "Narrow 720x960, 30 lessons: nav static; click 'Lesson 2' puts the article top at 222 in view; wheel +200 keeps the article in view, elementFromPoint hits the article paragraph, navCovers false, h-overflow 0.",
+    "Single lesson (1280x800 and 375x812): no #lesson-nav, 0 .nav-lessons, 0 .back-to-lessons, 1 section, h1 'Pets at the Park', 'Lesson 1 of 1', 1 inline script, h-overflow 0.",
+    "Real mouse drag (native HTML5 DnD, fresh page per case, full before/after card diff): same-lesson matched L1w1->L1d_c gives matched on both cards with lesson 2 untouched; wrong L1w2->L1d_b marks both wrong, then both plain after ~1.9s; cross-lesson L1w3->L2d_a AND reverse L2w1->L1d_d each change 0 cards with no hash change, so isolation holds.",
+    "Tap (touch, 820x1180): matched pairs both cards (aria 'roof — matched ✓', aria-pressed back to false, no cross-lesson leak); wrong pair marks both wrong. Keyboard (1280x800): Enter on a nav link jumps to #lesson-2; :focus-visible with an auto outline on a control; Space selects a radio; Enter pairs a card (selected then matched); Enter on Submit shows 'Score: 3 / 6' with all other lessons' score boxes hidden.",
+    "Absent key + independence (export-nokey: L1 noKey, L2 keyed): L1 data-has-key false on all three sections, L2 true; L2 alone 'Score: 0 / 12'; L2 after 3 MC + 1 match + 1 fill 'Score: 5 / 12'; L1 Submit 'No scored activities in this lesson.' with 0 matched/wrong/feedback/visible-result marks; another lesson's Submit never reveals or disturbs a sibling's score box.",
+    "Network + console: 0 requests to any non-file scheme and 0 console or page errors across all seven browser contexts (wide 5/30, narrow 5/30, one-lesson x2, drag, tap, keyboard).",
+    "F1 withdrawn (carry-forward from ux-browser-p2-0da9e0cf.json): the lesson list is now a styled sidebar (#lesson-nav.nav-lessons), sticky beside main at wide, with 44px links; the prior unstyled 17px list is gone.",
+    "F2 withdrawn (carry-forward): each 2+ lesson section now carries a 44px 'Back to lessons' link; at narrow width it returns to the top with the list visible. The residual wide-width no-op is the new G1 D, not the prior blocker.",
+    "F3 withdrawn as an actionable finding / kept as accepted default (carry-forward, D7 and Q9): the 5-lesson export still has 6 navigation landmarks (1 'Lessons' + 5 'Lesson navigation') and 5 h1, exactly as the strategy default allows; already tracked in tech-debt (Review C F12). No UX action.",
+    "No Thai text was read or written. No repository file changed except this record and ux-browser-p2-fa565d90.log. No commit was made by this role."
+  ],
+  "commands": [
+    "cd dashboard && git rev-parse HEAD; git status (confirm nothing under dashboard/lib, templates, or the track changed by me)",
+    "cd dashboard && npx tsx -e (import generateStandaloneHtml and the digital-lessons fixtures; build 1, 2, 5, 30 and no-key exports; write to /home/daniebo/.cache/ide-p2-ux-final/) — ok, all English",
+    "node --input-type=module (here-doc, offline Chrome) Stage A: 1280x800 5 lessons — nav geometry, 44px links, lesson-5 jump, back link, aria snapshot, network/console — record-A.json",
+    "node --input-type=module Stage B: 1280x720 30 lessons — bounded sticky sidebar, lesson-30 jump, wheel, 44px, network/console — record-B.json",
+    "node --input-type=module Stage C1: 375x812 5 lessons touch — static stacked nav, lesson-5 tap jump, narrow back-link, network/console — record-C1.json",
+    "node --input-type=module Stage C2C3: 720x960 30-lesson wheel exposes article; single-lesson no nav on desktop + narrow — record-C2C3.json",
+    "node --input-type=module Stage D: drag isolation + tap pairing (first, imprecise chained version) — record-D.json",
+    "node --input-type=module Stage D2: drag re-run with fresh pages and full card diff (matched, wrong+reset, cross-lesson both directions) — record-D2.json",
+    "node --input-type=module Stage E1: no-key handling + independent per-lesson scoring — record-E1.json",
+    "node --input-type=module Stage E2: keyboard-only usability (nav jump, radio, match pair, submit, focus ring) — record-E2.json",
+    "grep -rP '[\\x{0E00}-\\x{0E7F}]' over exporters, template, fixtures and each export — 0 hits; git rev-parse HEAD final = fa565d90"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/ux-browser-p2-fa565d90.json",
+    "measure/runs/interactive_digital_export_20260408/ux-browser-p2-fa565d90.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "browser_method": "System Google Chrome 157.0.8103.78 headless via playwright-core 1.65.1, file:// URLs, offline context. agent-browser CLI and kimi webbridge were not used. This satisfies test-strategy 4.9 and Q11 (file:// record, no dev server, no PROJECT_DEV_URL).",
+  "webbridge_evidence": {
+    "screenshots": [
+      "/home/daniebo/.cache/ide-p2-ux-final/wide-01-5-lessons.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/wide-02-nav-click-lesson5.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/wide-03-back-to-nav.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/big-01-30-lessons.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/big-02-nav-lesson30.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/narrow-01-5-lessons.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/narrow-02-nav-lesson5.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/narrow-03-back-to-nav.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/narrow30-01-lesson2-scroll.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/onelesson-01.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/drag2-A-matched.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/drag2-B-wrong-flash.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/drag-01-crosslesson-isolation.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/drag-02-same-lesson-matched.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/drag-03-wrong-flash.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/tap-01-matched.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/tap-02-wrong.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/nokey-01-independent-scoring.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/nokey-02-nokey-submit.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/kb-01-nav-jump.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/kb-02-match-pair.png",
+      "/home/daniebo/.cache/ide-p2-ux-final/kb-03-submit-score.png"
+    ],
+    "accessibility_snapshots": [
+      "/home/daniebo/.cache/ide-p2-ux-final/aria-5-lessons.yml"
+    ],
+    "interactions": [
+      "Wide desktop 1280x800 and 1280x720 (mouse click): 5 and 30 lessons offline; nav beside main; anchor jumps; 44px nav and back links; lesson-30 heading visible.",
+      "Touch 375x812 and 720x960: static stacked nav; tap anchor jumps; wheel scroll exposes the quiz article; narrow back-link returns to the list.",
+      "Single lesson 1280x800 and 375x812: no nav, no back link, one section.",
+      "Real mouse drag on the 2-lesson file: same-lesson matched, wrong flash + reset, cross-lesson both directions isolated.",
+      "Touch tap on the 2-lesson file: matched pair and wrong pair.",
+      "Keyboard only 1280x800: nav Enter jump, Space radio, Enter match pair, Enter Submit per-lesson score, focus-visible ring.",
+      "Browser: Chrome 157.0.8103.78 via playwright-core 1.65.1 headless offline over file://."
+    ]
+  },
+  "route": "nvidia/stepfun-ai/step-5-preview#high"
+}

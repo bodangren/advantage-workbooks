@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]",
+  "baseline_sha": "fa565d907d0f99f14844022da21acf3aace25a58",
+  "phase_base_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "role_base_sha": "fa565d907d0f99f14844022da21acf3aace25a58",
+  "audited_head_sha": "fa565d907d0f99f14844022da21acf3aace25a58",
+  "status": "pass",
+  "summary": "The W2 delta delivers the sidebar. The nav is a bounded sticky column beside main at 48rem and wider, and ordinary flow below that width. The target heading is the topmost element in every measured case. The prior blocker F2 and nit F7 are withdrawn. Three new nits are late findings of round 3 and go to measure/tech-debt.md.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F8 [Nit] D - dashboard/lib/exporters/shared-styles.ts:27: the sticky sidebar box always ends 10 px below the viewport bottom, so its bottom border and 10 px of bottom padding are never painted. The max-height applies to the content box while the top offset moves the border box, so the border box height is 100vh minus 6 px and it starts at 16 px. Repro: open a 30 lesson export through file:// at 1280x720 in Chrome and read document.getElementById('lesson-nav').getBoundingClientRect().bottom. The value is 730 in a 720 px viewport, 610 in 600 px and 1190 in 1180 px. No text is lost: with the nav list scrolled to its end, the last link text ends 17 px above the fold. Fix with box-sizing: border-box on .nav-lessons or max-height: calc(100vh - 3rem).",
+    "F9 [Nit] D - dashboard/lib/exporters/shared-styles.ts:27: the new media query makes body a flex row, so the Phase 3 SCORM shell must hold a main wrapper. The Phase 3 SCORM page reuses getDigitalExportCss(). Repro: a body with the media query CSS, one section.digital-lesson and no main element gives a paragraph width of 552.8 px inside a 1264 px body at a 1280 px viewport. The standalone shell holds a main element at html-exporter.ts:168, so the delivered Phase 2 export is correct. This is a rule for the Phase 3 shell, not a delivered defect.",
+    "F10 [Nit] D - measure/runs/interactive_digital_export_20260408/jr-green-p2-w2-1bea7096.log:52 and measure/runs/interactive_digital_export_20260408/mid-red-p2-w2-68e379db.log: the two new role logs write status: pass. The contract field allows complete, blocked or partial. Repro: grep -n '^status:' on both files. The class is already recorded at measure/tech-debt.md:39 item 4 for the Phase 1 logs, and this pair repeats it."
+  ],
+  "evidence": [
+    "HEAD matched fa565d907d0f99f14844022da21acf3aace25a58 at entry and before the result. The audited diff is 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832..fa565d907d0f99f14844022da21acf3aace25a58. The W2 delta under review is a2758d69, c7ac610a and fa565d90. git status shows no change under dashboard, the track folder or measure/tech-debt.md.",
+    "F2 withdrawn: the blocker of review-a-p2-r2-68e379db is fixed by c7ac610a. An independent file:// Chrome probe with English synthetic fixtures measured the nav beside main in every case: 30 lessons at 1280x720 give nav left 8 right 298 and main left 322 right 1272 with a 24 px gap and no overlap; 30 lessons at 1024x600, the Review C r2 repro size, give the same beside-main geometry; 30 and 5 lessons at 820x1180 give the same. After an ordinary anchor click the target h1 is the topmost element at its centre in every case, with coveredByNav false. The nav keeps overflow-y auto with scroll height 1344 and client height 712 at 30 lessons, so it bounds its own height. Below 48rem the nav is ordinary non-sticky flow, and after a click and a 100 px wheel scroll the h1 and the article are the topmost elements. The single lesson export has no nav element and no nav link. No case shows a horizontal scroll. The probe counted 0 http or https requests.",
+    "F7 withdrawn: the test gap that review-a-p2-r2-68e379db named is closed by the new file dashboard/lib/exporters/__tests__/html-exporter-layout.test.ts. Its four assertions use rendered rectangles, computed styles, document.elementFromPoint, an ordinary click and a wheel scroll, and no assertion reads CSS text. The saved Red capture at /home/daniebo/.cache/ide-p2-w2-red/red.txt exits 1 with 4 failures and 41 passes, and each failure message names the measured cause: nav.right 1272 against main.left 8, and coveredByNav true in R2, R3 and R4. The old W2-1 CSS-text test still passes, so the declared nav class, the sticky or wide-column rule and the 44 px link min-height remain.",
+    "Independent test runs: one heavy-run of the layout file exits 0 with 1 file and 8 tests. One heavy-run of lib/exporters/__tests__/ exits 0 with 9 files and 82 tests, which covers the 6 Phase 2 exporter files, the 3 Phase 1 files and the W1 drag fix. One heavy-run of the narrowed coverage command exits 0 with 6 files and 45 tests and a table row for html-exporter.ts of 100 percent statements, 100 percent functions, 100 percent lines and 90 percent branch at line 83. These match the saved Green captures. No full suite was run in this audit.",
+    "Scope: the W2 delta changes one product file, shared-styles.ts. The Red adds one test file. The Green commit c7ac610a changes no test file and no template. git diff a2758d69~1..HEAD over the test folder lists only the added layout file. The print renderer, both print templates, the schema and package.json show no diff from the phase base.",
+    "Anti-pattern checks on the new test file: no it.skip, it.todo, describe.skip or .only; no digit-only count; every helper throws on a missing element or a missing nav, so no assertion can pass on an absent deliverable. The Phase 2 plan lines hold no all-checks-pass text and no pinned count, and the Green evidence line points to the log, whose counts match my own runs. measure/tracks.md names no resolved state.",
+    "Contract and callers: the changed contract is the exported document. getDigitalExportCss has the exporter and five test files as callers, and generateStandaloneHtml has only the exporter tests, because the Phase 4 route does not exist yet. The graph database predates Phase 2 and holds no match for either name, so the source search is the caller proof. The new CSS uses the element selectors body, main and section[id^=\"lesson-\"], and the standalone shell holds a main element.",
+    "Round rule: this run is round 3 of Phase 2. Round 1 was the A, B and C set on 0da9e0cf, round 2 the A, B and C set on 68e379db. Each new finding is therefore a late finding and goes to measure/tech-debt.md. None of the three is a user-visible wrong output, so no fix round opens. The orchestrator must write one line per finding under the Phase 2 heading of plan.md: Late finding F8: tech-debt; Late finding F9: tech-debt; Late finding F10: tech-debt.",
+    "The Phase 2 User Manual Verification task stays open at plan.md. The browser record of test-strategy.md section 4.9 must still open one exported file through file:// and check a real pointer drag, because the new layout contract ran in a synthetic page. No lesson data was opened and no Thai text was read."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 5421c3aa..HEAD; git diff --name-status 5421c3aa..HEAD; git diff --name-status a2758d69~1..HEAD -- dashboard/lib/exporters/__tests__/; git diff 5421c3aa..HEAD -- dashboard/lib/template-renderer.ts dashboard/templates/primary_template.html dashboard/templates/secondary_template.html dashboard/lib/workbook-schema.ts dashboard/package.json; git diff --check 5421c3aa..HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && TMPDIR=/home/daniebo/.cache/tmp CI=true npx vitest run lib/exporters/__tests__/html-exporter-layout.test.ts --maxWorkers=1' (exit 0, 1 file, 8 tests)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && TMPDIR=/home/daniebo/.cache/tmp CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1' (exit 0, 9 files, 82 tests)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && TMPDIR=/home/daniebo/.cache/tmp CI=true npm run test:coverage -- lib/exporters/__tests__/html-exporter --coverage.include=\"lib/exporters/*.ts\" --coverage.reporter=text --maxWorkers=1' (exit 0, 6 files, 45 tests)",
+    "cd dashboard && npx tsx -e (write 1, 2, 5 and 30 lesson exports of the English synthetic fixtures to /tmp/opencode/ide-p2-w2); node with playwright-core 1.65.1 and /usr/bin/google-chrome (open each export through file://, block and count every http and https request, measure rendered rectangles, computed styles, elementFromPoint, ordinary anchor clicks, a 100 px wheel scroll and the document scroll width at 1280x720, 1024x600, 820x1180, 720x960, 768x800, 375x667 and 320x640; the probe file was removed after the run)",
+    "grep -rn 'getDigitalExportCss|generateStandaloneHtml|sanitizeFillSentence|loadLessonTemplate' dashboard --include=*.ts --include=*.tsx (only the exporter and five test files); repo-graph callers graph.db getDigitalExportCss (no match, the database predates Phase 2); repo-graph callers graph.db generateStandaloneHtml (no match)",
+    "grep -nE 'it\\.skip|it\\.todo|skipIf|describe\\.skip|\\.only' dashboard/lib/exporters/__tests__/html-exporter-layout.test.ts (no hit); grep -nE 'PASS=[0-9]+|all checks pass|status: pass' over the Phase 2 plan lines (no hit in plan.md); grep -n '^status:' on the two new role logs (both write status: pass)",
+    "Read /home/daniebo/.cache/ide-p2-w2-red/red.txt, /home/daniebo/.cache/ide-p2-w2-green/green.txt, /home/daniebo/.cache/ide-p2-w2-green/project.txt, /home/daniebo/.cache/ide-p2-w2-green/coverage.txt, /home/daniebo/.cache/ide-p2-w2-green/audit.txt, /home/daniebo/.cache/ide-p2-w2-green/browser-bounds.txt, the two new role logs and the prior Review A and Review B results"
+  ],
+  "changed_files": [
+    "dashboard/lib/exporters/__tests__/fixtures/digital-lessons.ts",
+    "dashboard/lib/exporters/__tests__/fixtures/load-page.ts",
+    "dashboard/lib/exporters/__tests__/html-exporter-edge.test.ts",
+    "dashboard/lib/exporters/__tests__/html-exporter-fix.test.ts",
+    "dashboard/lib/exporters/__tests__/html-exporter-keys.test.ts",
+    "dashboard/lib/exporters/__tests__/html-exporter-layout.test.ts",
+    "dashboard/lib/exporters/__tests__/html-exporter-tap.test.ts",
+    "dashboard/lib/exporters/__tests__/html-exporter.test.ts",
+    "dashboard/lib/exporters/html-exporter.ts",
+    "dashboard/lib/exporters/shared-styles.ts",
+    "dashboard/templates/digital/lesson-interactive.html",
+    "measure/runs/interactive_digital_export_20260408/jr-green-p2-c288c716.log",
+    "measure/runs/interactive_digital_export_20260408/jr-green-p2-r3-49d1027a.log",
+    "measure/runs/interactive_digital_export_20260408/jr-green-p2-w2-1bea7096.log",
+    "measure/runs/interactive_digital_export_20260408/mid-red-p2-a39e433b.log",
+    "measure/runs/interactive_digital_export_20260408/mid-red-p2-r3-0da9e0cf.log",
+    "measure/runs/interactive_digital_export_20260408/mid-red-p2-w2-68e379db.log",
+    "measure/tech-debt.md",
+    "measure/tracks/interactive_digital_export_20260408/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The nav sits beside main with no overlap and the clicked heading is the topmost element in 13 measured viewport and lesson-count combinations, but the sidebar border box always ends 10 px below the viewport bottom (F8)."},
+    {"axis": "test_meaning", "score": 5, "evidence": "html-exporter-layout.test.ts measures rendered bounds, elementFromPoint and ordinary clicks, and the saved Red capture shows the four intended failures with the measured cause in each message."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The W2 delta changes one product file, shared-styles.ts, and adds one test file; git diff a2758d69~1..HEAD lists no other test change."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Every plan and log claim matches my own run or file:line, but the two new role logs write status: pass instead of the contract value complete (F10)."}
+  ]
+}

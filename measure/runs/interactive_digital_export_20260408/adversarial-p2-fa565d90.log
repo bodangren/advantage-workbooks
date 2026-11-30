@@ -1,0 +1,69 @@
+Measure — adversarial testing — Phase 2: Standalone HTML Exporter
+Track: interactive_digital_export_20260408
+phase_base_sha: 5421c3aa
+Phase 2 role base: 41a1d1cd
+Audited HEAD: fa565d907d0f99f14844022da21acf3aace25a58
+Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+Scope: test-strategy.md section 4.9 adversarial row — hostile fixtures of section 4.5, lesson counts 0, 1 and 30, duplicate titles, two identical lessons.
+Rules honoured: no production edit, no test edit, no commit, immutable HEAD. All probe artifacts stay outside the repository under /home/daniebo/.cache/ide-adv-p2/.
+
+1. Gates run on the audited HEAD
+   - Exporter folder, one heavy-run, TMPDIR=/home/daniebo/.cache/tmp: exit 0, 9 test files, 82 tests, 0 skipped.
+   - PROJECT_LINT plus PROJECT_CHECKS, one heavy-run: exit 0, PROJECT_CHECKS_OK.
+   - PROJECT_TESTS, full dashboard suite, one heavy-run, TMPDIR=/home/daniebo/.cache/tmp: exit 0, 210 test files, 3784 tests, 0 failed, 964 s.
+   - GREEN_TEST_COMMAND substring filter (lib/exporters/__tests__/html-exporter): exit 0, 6 files, 45 tests.
+   Captures: /home/daniebo/.cache/ide-adv-p2/exporter-folder.txt, heavy-checks.log, heavy-project-tests.log, project-tests.txt.
+
+2. Artifact checks of test-strategy.md section 4.8
+   - print templates and workbook-schema.ts unchanged since 5421c3aa: 0 files.
+   - the three Phase 1 test files unchanged since 5421c3aa: 0 files.
+   - tap test file drag event names: 0 hits.
+   - lib/exporters level-tests paths: 0 hits.
+   - scope 5421c3aa..fa565d90: only the planned phase files.
+
+3. Anti-pattern checks that apply to this phase
+   - A4: 0 hits for it.skip, it.todo, skipIf and describe.skip across the exporter tests; 0 skipped tests in the run; the must helper throws on an empty query.
+   - A5: plan.md lines 80 and 92 pin 7 files and 69 tests; the cited capture /home/daniebo/.cache/ide-p2-red/green-proof.txt reads 7 passed and 69 passed, so the claim was true at its commit. The pin is now stale, which is the known Review A F6 item, not a false claim.
+   - A7: the offline and SCORM scans read the whole output and drop no line; the tap test sends no drag event.
+   - A9: no exporter file holds measure/tracks or level-tests.
+
+4. Independent adversarial probes (jsdom, English synthetic fixtures only)
+   - P-A zero lessons: doctype, one style in head, zero scripts, zero sections, zero nav links, no script error.
+   - P-B one lesson: one section, zero nav links, Submit gives Score: 0 / 12.
+   - P-C thirty lessons: 30 sections, 30 scripts, 31 unique ids of 31, 270 radios in 90 groups, 0 groups spanning two lessons, 30 nav links, 0 unresolved targets.
+   - P-D duplicate titles: two links, distinct hrefs, identical text.
+   - P-E the same lesson twice: unique ids, groups mc-1-N against mc-2-N, a lesson 1 selection survives a lesson 2 selection, a lesson 2 pair leaves 0 wrong cards in lesson 1, Submit in lesson 1 gives Score: 1 / 12 and leaves lesson 2 hidden, a later Submit in lesson 2 gives its own score.
+   - P-F answer feedback: MC results read Correct, Incorrect and Incorrect with the feedback classes, the fill input carries feedback-correct and aria-invalid false, the score reads Score: 2 / 12 of 12.
+   - P-G thirty identical titles: 30 nav links, 1 distinct text, 0 links with a digit.
+   - P-H empty title: two nav links with empty text, which is the known Review C F5 item.
+
+5. Independent browser probes (real Chrome, network blocked)
+   - Ordinary nav click exposes the target h1 as the topmost element at 390 by 844, 700 by 1000, 744 by 1133, 760 by 1024, 767 by 1024, 768 by 1024, 820 by 1180, 1024 by 600 and 1280 by 720.
+   - The back link returns the list into view at 1280 by 720 and at 760 by 1024.
+   - 1280 by 720 with 30 lessons: nav right 298 against main left 322, position sticky, overflow-y auto, scrollHeight 1344 against clientHeight 712, no horizontal scroll.
+   - 820 by 1180: no horizontal scroll at 5 lessons and at 30 lessons; at 30 lessons no element crosses the viewport edge.
+   - Duplicate titles: both links measure 256 px by 44 px; clicking the second link reaches lesson 2 and its heading is the topmost element.
+   - Below 768 px the nav is a static block: at 760 by 1024 with 30 lessons the nav is 1346 px tall and the first lesson heading sits at y=1472, so no lesson content is on screen at open. The threshold at that width is 20 lessons (10 lessons gives y=592, visible; 20 gives y=1032; 30 gives y=1472). The same export at 768 by 1024 shows a sticky nav of 1018 px and the first heading at y=102.
+   - Hostile sanitize bypasses (entity marker, uppercase tag, single-quoted attribute, null byte, attribute break): no live blank element, no on* attribute, no script, no image, no comment node, window.__pwned undefined, no script error.
+
+6. Findings
+   F1 [Major] adversarial-testing: below the 48rem breakpoint the lesson list stays an unbounded static block above the content, so an export of 20 or more lessons opens with no lesson content in view on every viewport under 768 px. Review A r2 F2 and Review C r2 C-W2-r2 named this symptom at 760 by 1024 and 720 by 960; the W2 fix bounded the nav only inside the media query. Nothing is unreachable, and the 5-lesson reference export is unaffected, so this is a first-screen experience gap and not a broken result.
+   F2 [Major] adversarial-testing: the sidebar labels each lesson with its title alone, so lessons that share a title give identical entries. test-strategy.md:320 names duplicate titles and two identical lessons in the adversarial scope of this phase and nothing covers them. The hrefs stay correct and each link still reaches its own lesson, so no value is wrong.
+   No blocking finding. The pass could not disprove the delivered behaviour.
+   Both findings are new in round 4 of the phase, so the Late-finding stop rule sends them to measure/tech-debt.md unless the orchestrator decides that one of them meets the wrong-result exception for a single fix round. The metadata escalation key covers the Phase 1 third round, so a Phase 2 third round needs a new decision.
+
+7. Result
+   Status pass, retry_recommendation escalate_human. No repository file was changed by this role except the two audit artifacts. HEAD stayed fa565d907d0f99f14844022da21acf3aace25a58.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter
+commits: none
+tests_run: exporter folder vitest run in one heavy-run with TMPDIR=/home/daniebo/.cache/tmp -> exit 0 (9 files, 82 tests); PROJECT_LINT plus PROJECT_CHECKS in one heavy-run -> exit 0; PROJECT_TESTS full dashboard suite in one heavy-run with TMPDIR=/home/daniebo/.cache/tmp -> exit 0 (210 files, 3784 tests); GREEN_TEST_COMMAND substring filter -> exit 0 (6 files, 45 tests); independent jsdom probes P-A to P-H and Chrome probes at nine viewport widths on English synthetic fixtures, all outside the repository
+files_changed: measure/runs/interactive_digital_export_20260408/adversarial-p2-fa565d90.json, measure/runs/interactive_digital_export_20260408/adversarial-p2-fa565d90.log
+plan_updates: none
+known_failures: none; no production defect was found and no test failed
+handoff: F1 and F2 are new findings from round 4 of this phase, so the Late-finding stop rule sends both to measure/tech-debt.md unless the orchestrator decides that one meets the wrong-result exception for a single fix round. F1: dashboard/lib/exporters/shared-styles.ts:27 keeps the lesson list an unbounded static block below the 48rem breakpoint, so a 20 or more lesson export opens with no lesson content in view at any viewport under 768 px; measured at 760 by 1024 with 30 lessons the nav is 1346 px tall and the first lesson heading sits at y=1472 in a 1024 px viewport, while the same export at 768 by 1024 shows a sticky nav and the heading at y=102. F2: dashboard/lib/exporters/html-exporter.ts:136-144 labels each sidebar entry with the lesson title alone, so two lessons titled Pets at the Park give two identical 256 px by 44 px links and 30 identical lessons give 30 links with 1 distinct text; the hrefs stay correct and each link still reaches its own lesson. No product file was edited and no test was added, because the two gaps need a product decision, not a test. No commit was made. The orchestrator may open one fix round only after the user decides, because the metadata escalation key names the Phase 1 third round.
+END_MEASURE_AGENT_RESULT

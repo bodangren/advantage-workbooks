@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]",
+  "baseline_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "phase_base_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "role_base_sha": "fa565d907d0f99f14844022da21acf3aace25a58",
+  "audited_head_sha": "fa565d907d0f99f14844022da21acf3aace25a58",
+  "status": "pass",
+  "summary": "Phase 2 passes at fa565d90. Every configured gate passes, all task commits match, and exact-HEAD reviews and browser evidence satisfy the applicable criteria.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "D under the PM cap: Review A F8/F9/F10, Review C C-W2-r3-N1, adversarial F1/F2, and UX G1 go to measure/tech-debt.md after acceptance. No item reports a wrong score or an unreachable lesson."
+  ],
+  "evidence": [
+    "HEAD is fa565d907d0f99f14844022da21acf3aace25a58 at entry and final inspection. The phase base is 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832 and is an ancestor of HEAD.",
+    "Review A, Review B, Review C, adversarial testing, and UX browser review all pass at the exact audited HEAD. Their blocking and violation arrays are empty. No test-only HEAD exception applies.",
+    "The ten completed Phase 2 tasks cite existing ancestor commits. Commit inspection confirms that a39e433b, b7e66c94, 57b3fd10, and a2758d69 are test-only; c288c716 adds only html-exporter.ts; 49d1027a and c7ac610a contain the planned remediation.",
+    "The Red-to-Green diffs preserve the applicable tests. The initial and retry Red captures contain only unresolved ../html-exporter imports. The W1/W2 and bounded-navigation Red captures record the intended behavior failures before their fixes.",
+    "generateStandaloneHtml returns a complete document at dashboard/lib/exporters/html-exporter.ts:127-172. It emits one inline style, one inline script per lesson, 1-based sections, multi-lesson navigation, and no SCORM flag. The filesystem import at line 21 is type-only.",
+    "The exporter sanitizes fill sentences on copied input at html-exporter.ts:98-117. The template scopes interaction state to each lesson and rejects cross-lesson drag payloads at templates/digital/lesson-interactive.html:302-336.",
+    "The UX machine records prove offline Chrome operation, real same-lesson drag, cross-lesson drag isolation, tap pairing, keyboard operation, absent-key handling, independent scoring, navigation, and single-lesson behavior. All 23 cited screenshots and accessibility artifacts exist.",
+    "Artifact guards pass. The print renderer, print templates, schema, dependencies, and three Phase 1 test files have no phase diff. The tap test has no drag event dispatch. The exporter folder has no measure/tracks or level-tests path.",
+    "A5 passes: current Phase 2 claims match the independent gate exits and cited historical captures. The 7-file and 69-test retry claim matches green-proof.txt. A3, A4, A6, and A7 framework surfaces did not change in this phase diff.",
+    "PROJECT_LINT exits 0. PROJECT_CHECKS exits 0, including TypeScript, ZipArchive import, Handlebars parsing, named blocks, offline checks, and path checks. PROJECT_AUDIT exits 0 with 0 vulnerabilities.",
+    "PROJECT_BUILD exits 0 with 14 filesystem-tracing warnings in unchanged files. PROJECT_COVERAGE exits 0; html-exporter.ts has 100 percent statements, functions, and lines, and 90 percent branches.",
+    "The exact exporter filter exits 0 with 6 files and 45 tests. No test is skipped. The filter contains no --changed, --since-last-run, or --exclude option.",
+    "PROJECT_TESTS exits 0 with 210 files and 3784 tests in one heavy-run. TMPDIR is /home/daniebo/.cache/tmp. The command has no exclusion or changed filter. The capture is /home/daniebo/.cache/ide-p2-accept/project-tests.txt.",
+    "The manual verification task remains [~] for the checkpoint, as Phase 1 did. This role changed no implementation, test, plan, or registry file. Four unrelated tracked modifications remain preserved outside the phase scope."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832 HEAD; git log and git diff over the exact phase range (HEAD fa565d907d0f99f14844022da21acf3aace25a58)",
+    "Python JSON validation of review-a-p2-r3-fa565d90.json, review-b-p2-r3-fa565d90.json, review-c-p2-r3-fa565d90.json, adversarial-p2-fa565d90.json, and ux-browser-p2-fa565d90.json (all exact-HEAD pass, no blockers or violations)",
+    "git show --name-status for every Red, Green, and remediation commit; git merge-base --is-ancestor for every completed task commit (all pass)",
+    "git diff --exit-code over protected print, schema, dependency, Phase 1 test, and Red-to-Green test paths (all exit 0); grep for forbidden paths, skipped tests, and tap-test drag events (0 hits)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<plan PROJECT_LINT>' (exit 0; capture /home/daniebo/.cache/ide-p2-accept/lint.txt)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<plan PROJECT_CHECKS>' (exit 0; capture /home/daniebo/.cache/ide-p2-accept/checks.txt)",
+    "cd dashboard && npm audit (exit 0, found 0 vulnerabilities; no wrapper per plan; capture /home/daniebo/.cache/ide-p2-accept/audit.txt)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --next-build -c '<plan PROJECT_BUILD>' (exit 0; capture /home/daniebo/.cache/ide-p2-accept/build.txt)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<plan PROJECT_COVERAGE>' (exit 0; html-exporter.ts 100 percent lines and 90 percent branches; capture /home/daniebo/.cache/ide-p2-accept/coverage.txt)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1' (exit 0, 6 files and 45 tests; capture /home/daniebo/.cache/ide-p2-accept/exporter-tests.txt)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run --maxWorkers=1' (exit 0, 210 files and 3784 tests, 1200.98 seconds; one full run; capture /home/daniebo/.cache/ide-p2-accept/project-tests.txt)",
+    "Python existence check of every UX screenshot and accessibility artifact (23 present, 0 missing); final git rev-parse HEAD (fa565d907d0f99f14844022da21acf3aace25a58)"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/phase-acceptance-p2-fa565d90.json",
+    "measure/runs/interactive_digital_export_20260408/phase-acceptance-p2-fa565d90.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/k3.1-pro#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The exporter, interaction, navigation, and scoring contracts pass, while adversarial F1/F2 record deferred narrow-layout and duplicate-title gaps."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The initial Red captures fail only on the missing exporter and W2 Red fails four real-Chrome contracts, but Review C C-W2-r3-N1 records a remaining assertion gap."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact phase diff contains only the planned exporter, shared CSS, template, Phase 2 tests, role logs, plan, and tech-debt record."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every acceptance gate has an exit-0 capture under /home/daniebo/.cache/ide-p2-accept/, and every completed task commit was checked against HEAD."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash", "agreed": true, "score": 5, "evidence": "The pass verdict matches the current exporter and layout tests, and the F8/F9/F10 late findings are supported by file and log references."},
+    {"reviewer_role": "review-b", "reviewer_route": "nvidia/stepfun-ai/step-5-preview#high", "agreed": true, "score": 5, "evidence": "The security pass agrees with the independent audit, lint, checks, source sinks, and unchanged dependency diff."},
+    {"reviewer_role": "review-c", "reviewer_route": "nvidia/stepfun-ai/step-5-preview#high", "agreed": true, "score": 5, "evidence": "The bounded-navigation pass agrees with the eight real-Chrome layout tests and the UX machine records."},
+    {"reviewer_role": "adversarial", "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash", "agreed": true, "score": 4, "evidence": "The pass agrees with the full suite and browser records; F1/F2 remain nonblocking under the explicit PM cap."}
+  ]
+}

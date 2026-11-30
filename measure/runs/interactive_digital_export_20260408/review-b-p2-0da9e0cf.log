@@ -1,0 +1,42 @@
+Measure Review B — Phase 2 (security and data handling)
+Route: nvidia/stepfun-ai/step-5-preview#high
+phase_base_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832
+role_base_sha: 0da9e0cf6a88307c74ac6a069fee428e39d315b4 (HEAD at entry)
+audited_head_sha: 0da9e0cf6a88307c74ac6a069fee428e39d315b4
+Reviewed the exact phase diff, the plan, the spec, the test strategy (D2, Q7, section 4.5, section 8), the Red retry and the Green log. Report only: no code, test, plan or registry file changed.
+
+Scope and applicability:
+- security_applicability: yes. test-strategy.md rates the phase high because lesson text goes into HTML through one raw sink and the file leaves the repository. The diff adds the raw HTML output path.
+- A2 consent-blind publish gate: not applicable. No line of the diff names publish, draft, consent or anonym, and no test flips a draft to a published status. The exporter renders public practice content and adds no publish path.
+- A6 registry overstatement: not applicable. The track row in measure/tracks.md names no security state as resolved. The Phase 2 claim of a clean PROJECT_AUDIT holds.
+
+Independent test (no wrapper, no shell redirection):
+- cd dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1
+  Exit 0. 4 test files, 32 tests passed.
+- set -o pipefail; cd dashboard && npx eslint lib/exporters --max-warnings 0 — exit 0.
+- cd dashboard && npm audit — found 0 vulnerabilities.
+- git diff 5421c3aa..HEAD -- dashboard/package.json dashboard/package-lock.json — no output.
+
+In-memory probes (node --import tsx --input-type=module -e in dashboard, no repository write):
+- Hostile two-lesson export through generateStandaloneHtml, then jsdom load with the repo loader. Raw sinks in the document: two script elements (one template script per lesson, zero in head), zero img, zero svg, zero elements with an onclick, onerror, onload or onmouseover attribute, zero scripts in the fill section, zero comment nodes in body, and window.__pwned stays undefined after the inline scripts run. Zero remote target, zero file: target, no @import and no url( in the style text.
+- Shell and navigation: the hostile seriesName and levelNumber reach <title> as escaped text; the nav holds only #lesson-1 and #lesson-2; the section ids are lesson-1 and lesson-2, both from a numeric index. No lesson id and no lesson path is used.
+- Sanitizer bypasses: <span class="blank" onclick="..."> and "class='blank'" and <SPAN CLASS="BLANK"> and <span class="blank"><script> and </p><script> and </span></section><script> all come out as escaped text; the exact marker survives, including two markers in one sentence; a 60000-character input escapes fully; an entity-encoded marker stays literal text because the ampersand is escaped first; a null byte passes through into the exported text.
+- Cross-lesson drag: dragstart on lesson 1 word 1 (dog, data-number 1), then drop on lesson 2 definition c (a path for cars). Lesson 2 marks its own word 1 (roof) wrong with the aria-label "roof — wrong ✗" before any Submit. Lesson 1 holds no mark. W, F1.
+- File and path scans: the exporter reads exactly one file and the path is the constant templates/digital/lesson-interactive.html from process.cwd(). No level-tests path, no write, no exec, no eval, no innerHTML, no network.
+
+Gate evidence: the saved Red, retry and Green captures in measure/runs/interactive_digital_export_20260408/ hold the gate claims. Review A's report already routes the cross-lesson drag and the navigation layout to Green; this review confirms the drag item on its own path and leaves the layout item to the UX review.
+
+PM cap disposition: F1 is a W finding and goes to Green in one bounded fix round with Review A's F2. F2 to F5 are D items for measure/tech-debt.md. No product, test, plan or registry file changed by Review B.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+commits: none
+tests_run: dashboard suite filtered to lib/exporters/__tests__/html-exporter exits 0 (4 files, 32 tests); eslint lib/exporters exit 0; npm audit 0 vulnerabilities; in-memory hostile and cross-lesson drag probes
+files_changed: measure/runs/interactive_digital_export_20260408/review-b-p2-0da9e0cf.json and .log
+plan_updates: none
+known_failures: F1 a drag that starts in one lesson marks a card of another lesson wrong before Submit; F2 to F5 are D items
+handoff: Audit FAIL; route F1 to Green with Review A F2 for one bounded fix round, and send F2 to F5 to measure/tech-debt.md. No question for the orchestrator; no blocked status.
+END_MEASURE_AGENT_RESULT

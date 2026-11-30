@@ -1,0 +1,72 @@
+Review C Phase 2 (UX and API contract) — Phase 2: Standalone HTML Exporter
+Track: interactive_digital_export_20260408
+Route: claude-agent/sonnet#xhigh
+phase_base_sha / baseline_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832
+audited_head_sha: 0da9e0cf6a88307c74ac6a069fee428e39d315b4 (confirmed at start and at end)
+Result file: measure/runs/interactive_digital_export_20260408/review-c-p2-0da9e0cf.json
+Verdict: PASS (0 blocking W items; 6 new D items)
+Round: 1 of Phase 2 (the one review pass under the PM cap of 2026-11-29). No CONTEST item arrived. I withdrew nothing and kept nothing.
+
+== Classification ==
+W (an exported file that is wrong for a user): none found.
+New D, each with a repro in the JSON: F1 nav is a bare list with 17px links; F2 no current lesson and no way back to the nav; F3 repeated landmarks (Q9 judgement); F4 browser print layout; F5 JSDoc and input validation; F6 fixture match keys.
+Not re-raised (Phase 1 D items in tech debt): F7b, F12, F13, F15, F18, F19, F20, F21, F26. F3 extends F12 and says so.
+Routing: the orchestrator adds F1 to F6 to measure/tech-debt.md. No item goes to Green.
+
+== Scope ==
+git diff --stat 5421c3aa..HEAD (excluding measure/runs): 8 files. html-exporter.ts (168 lines) is the only product file. The other files are 5 tests and fixtures, and plan.md.
+No template, shared-styles, schema, print, or package file changed. No product file imports html-exporter yet (Phase 4 adds the route).
+Applicability: test-strategy.md section 4.9 marks Review C as Yes. No route in this phase, so route parity does not apply.
+
+== API contract (generateStandaloneHtml) ==
+Signature: generateStandaloneHtml(lessons: WorkbookLesson[], projectMeta: ProjectMetadata): string. It matches spec section 4. It has no options argument.
+Input types: the z.infer type of WorkbookLessonSchema and the ProjectMetadata interface (filesystem.ts:8-15). The function is synchronous, never mutates its input, and gives the same string for the same input.
+Errors: a missing template throws Error 'Digital lesson template not found: <path>' (verified with cwd at the repo root). An empty array gives a valid shell. Schema-invalid input throws an untyped TypeError that does not name the lesson (F5).
+JSDoc: present on each export. The generateStandaloneHtml JSDoc has no @throws line (F5).
+
+== Document a student opens (Chrome 157, headless, offline, file://) ==
+12 loads (6 documents x desktop 1280x800 and touch 820x1180): lang 'en', UTF-8, viewport 'width=device-width, initial-scale=1', title 'Origins 3.1', 1 style, 1 script per lesson, 0 page errors, 0 non-file requests, no horizontal scroll.
+One lesson: no Lessons nav, one text-only 'Lesson 1 of 1' bar. Three lessons: 1 Lessons nav with 3 links, 3 text-only navs, 3 h1, 18 regions. Zero lessons: a blank valid page (3,674 bytes), as strategy D5 says.
+Nav and keyboard: Tab reaches the 3 nav links first, then the lesson. Enter, click, and tap on links 1 to 3 put each lesson h1 in view. Focus moves into the target lesson on the next Tab. Cards show a 3px focus outline; Submit shows the Chrome default ring and gives 'Score: 0 / 12' on Enter.
+Nav look: a Times-font bullet list of default blue links at the top left, 17px per link (F1). No current-lesson cue and no link back (F2).
+Landmarks (10 real lessons): 1 navigation 'Lessons', 10 navigation 'Lesson navigation' with text only, 60 regions, 10 h1 (F3).
+
+== Phase 1 behaviors inside the full document ==
+Full 3-lesson document, touch and desktop: 35 checks, 0 failures. Right pair, wrong flash (clears after 1.5 s), Submit 'Score: 3 / 6', tap on a marked word, retry to 'Score: 6 / 6' and 'All pairs matched', radio isolation (0, 2, 0), lessons 1 and 3 untouched, no-key lesson 'No scored activities in this lesson.', real HTML5 drag on desktop (word to definition, definition to word, drop on a matched card ignored).
+Partial, orphan, and full keys in one document, touch and desktop: 18 checks, 0 failures. Partial key 'Score: 5 / 5' with the unkeyed pair neutral and the unkeyed blank unmarked. Orphan keys score the MC items only ('Score: 0 / 3'). Full key 'Score: 0 / 12' with 4 words marked.
+
+== Print ==
+Chrome print media, A4, default settings: 3 lessons give 7 pages, 10 lessons give 21 pages. All content prints. Cards split across pages, a lesson heading stands alone at the foot of page 4, lessons do not start on a new page, and 'Submit and Check' prints as a ghost label (F4). The spec names screens, so this is D.
+
+== File size ==
+1 lesson 25,557 bytes. 3 lessons 67,467. 10 fixture lessons 217,141. 10 real lessons (primary/origins-3.1-a0) 270,460. Real 14-lesson projects 352,712 to 379,000. Each added lesson costs about 21 KB (mostly the script). Chrome loads the 10-lesson real file in 42 ms. A render takes about 1 ms after the first call.
+
+== Real content survey (read-only, counts only) ==
+6 projects, 73 lessons: 0 schema failures, 0 exporter throws, 0 empty or duplicate titles, 0 text fields with markup or ampersand. Fill sentences: 281 hold the blank marker, 8 hold a literal underscore run (adventures-1.0-a1, lessons 1 and 2), 3 hold no blank. A sentence with underscores shows the underscores and the input after the sentence. The student can answer, so this is not a finding.
+
+== Tests ==
+heavy-run.sh -c 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1': 4 files, 32 passed. This matches jr-green-p2-c288c716.log. I did not re-run the mutants M1 to M10.
+
+== Strategy 4.9 browser record map ==
+(1) offline, both lessons: run. (2) 820x1180 no horizontal scroll: run. (3) real drag: run on desktop Chrome; touch drag not run. (4) tap and click: run. (5) nav anchors: run. (6) keyboard and focus ring: run. (7) score per lesson: run.
+Not run: Firefox (snap Firefox 149 wrote no screenshot), Safari, iPadOS, a physical tablet, a screen reader. Chrome touch emulation is not a real iPad.
+
+== Notes for the orchestrator ==
+1. Add F1 to F6 to measure/tech-debt.md (repros are in the JSON). F3 extends the F12 row item.
+2. The write tool refused a scratch file in /home/daniebo/.cache/ide-p2-review-c/ and in a second folder. The shell refused any command with a greater-than character, also inside =>, >=, and >. I ran inline node -e and tsx -e probes without arrow functions. I did not work around either block.
+3. The probes left html, png, and pdf files in /home/daniebo/.cache/ide-p2-review-c/ (outside the repo). The real-lesson html files hold English lesson text only.
+4. dashboard/AGENTS.md (Next.js rules) needs no action, because I wrote no code. I printed no Thai text.
+5. Audit-only role: no product, test, plan, or registry file changed, and I made no commit. I wrote only the two result files.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+commits: none
+tests_run: heavy-run.sh vitest on lib/exporters/__tests__/html-exporter, 4 files and 32 tests passed; inline headless Chrome 157 probes through playwright-core (12 shell and layout loads, nav and keyboard, 35 full-document behavior checks, 18 key-variant checks, print PDF, ariaSnapshot), 0 failures and 0 page errors; read-only survey of 73 shipped lessons; API error probes
+files_changed: measure/runs/interactive_digital_export_20260408/review-c-p2-0da9e0cf.json, measure/runs/interactive_digital_export_20260408/review-c-p2-0da9e0cf.log
+plan_updates: none
+known_failures: none blocking; 0 W items; D items only: F1 nav bare list and 17px links, F2 no current lesson or way back, F3 repeated landmarks (Q9), F4 browser print layout, F5 JSDoc and input validation, F6 fixture match keys
+handoff: The exported file is correct for a student in Chrome touch and desktop. Add F1 to F6 to measure/tech-debt.md. No W item and no product question is open, so Phase 2 can go to the manual verification checkpoint. Firefox, Safari, iPadOS, touch drag, and a screen reader stay unverified.
+END_MEASURE_AGENT_RESULT

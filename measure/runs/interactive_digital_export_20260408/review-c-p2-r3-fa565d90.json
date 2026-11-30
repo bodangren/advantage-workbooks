@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]",
+  "baseline_sha": "fa565d907d0f99f14844022da21acf3aace25a58",
+  "phase_base_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "role_base_sha": "fa565d907d0f99f14844022da21acf3aace25a58",
+  "audited_head_sha": "fa565d907d0f99f14844022da21acf3aace25a58",
+  "status": "pass",
+  "summary": "Delta review of the W2 layout fix only. The unbounded sticky list is gone. At wide viewports the nav is a 16rem sticky sidebar beside main, bounded to calc(100vh - 2rem) with its own scroll area. Below 48rem the nav is ordinary non-sticky flow above main. Every measured anchor target stays visible, links keep 44 px, each lesson keeps a back link, a one-lesson export has no nav, and no probe shows horizontal clipping. The prior blocker C-W2-r2 is withdrawn.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C-W2-r3-N1 [Nit] D — dashboard/lib/exporters/__tests__/html-exporter-layout.test.ts:218-222: R1 proves the bound with a three-way 'or'. A nav that keeps overflow-y auto but loses its max-height would still pass. The geometry clause and the scrollHeight clause carry the real proof here (measured scrollHeight 1344 against clientHeight 712). Tighten the clause to require scrollHeight greater than clientHeight plus a tolerance at the next change of this file. No wrong exported result."
+  ],
+  "evidence": [
+    "C-W2-r2 withdrawn: I re-measured the exported document myself in real Chrome with English synthetic fixtures. At file:// 1280x720 with 30 lessons the nav ends at x=298 and main starts at x=322, so it sits beside the content. The nav is sticky with overflow-y auto, height 714, scrollHeight 1344 and clientHeight 712, so it has its own scroll area. A click on lesson 3 sets the hash to #lesson-3 and leaves the h1 at y=110.8 to 162 with elementFromPoint returning the h1 itself. A wheel over the nav moves nav scrollTop from 0 to 300 and leaves the document scroll at 4965, which proves the independent scroll. At 820x1180 with 5 lessons the same click exposes the h1. At 1280x720 with 30 lessons a click on lesson 30 exposes the h1. At 720x960 with 30 lessons the nav position is static, its 1346 px height sits in the flow, and the wheel exposes the article of lesson 2 (hit p, not the nav). Every probe reported documentElement.scrollWidth equal to window.innerWidth, so there is no horizontal clipping.",
+    "HEAD equals fa565d907d0f99f14844022da21acf3aace25a58 at entry and at the final result, so the audited HEAD is current. The phase base resolves to 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832. The exact phase diff is 5421c3aa..fa565d90. The delta under review is 68e379db..fa565d90: a2758d69 adds one test file, 1bea7096 and fa565d90 change only Measure records, and c7ac610a changes only dashboard/lib/exporters/shared-styles.ts.",
+    "Applicable: test-strategy.md section 4.9 names Review C for the document shell, the nav, the exported function contract, the activity rules, and the repeated landmark and h1. The delta changes the nav CSS and adds the layout test, so the UX and API contract applies. No route, endpoint, or filesystem surface exists in this phase, and route parity stays a Phase 4 item.",
+    "Guard items all pass in my own probes: 30 links render at 44 px minimum height, 30 back links target #lesson-nav at wide and 5 at 820x1180, a one-lesson export renders no nav element and no back link while main still exists, and an empty export renders no nav. A one-lesson export at 1280x720 keeps main at 1264 px wide with the .digital-export container at 1024 px, so the flex body does not clip or collapse the content.",
+    "Green's Red-first claim holds: /home/daniebo/.cache/ide-p2-w2-red/red.txt records exit 1 with 6 files, 45 tests, 4 failed and 41 passed at the Red base, including R1 nav.right 1272 against main.left 8. The Green log's rerun of the same file at 1bea7096 records 4 failed and 4 passed with the same four named failures.",
+    "Tests I ran at HEAD: the layout file exits 0 with 8 tests passed. The exact Green filter lib/exporters/__tests__/html-exporter exits 0 with 6 files and 45 tests passed, which matches green.txt and coverage.txt. The whole lib/exporters/__tests__ folder exits 0 with 9 files and 82 tests passed, which includes the Phase 1 shared-styles and template contracts. No full suite or coverage rerun.",
+    "Green gate captures in /home/daniebo/.cache/ide-p2-w2-green/ match the plan and the log: green.txt exit 0 (6 files, 45 tests), coverage.txt reports html-exporter.ts at 100 percent statements, functions and lines with 90 percent branches at line 83, project.txt reports 210 files and 3784 tests passed, audit.txt reports 0 vulnerabilities. lint.txt, checks.txt and tsc.txt are empty captures that record exit 0 only. I did not rerun tsc or eslint because measure-guard routes a full tsc through heavy-run.",
+    "The CSS delta keeps the Phase 1 contract: the new rules add no print rule, no remote URL and no import (rg over shared-styles.ts finds no http, url( or @media print). No test file changed after the Red commit (git diff --name-status a2758d69 HEAD -- dashboard/lib/exporters/__tests__ is empty), so the layout test is the Red contract, unchanged.",
+    "Route and wiring scope: the phase diff touches no path under dashboard/app, dashboard/components, dashboard/lib/filesystem.ts, dashboard/lib/workbook-schema.ts, dashboard/lib/template-renderer.ts or the print templates. repo-graph caller queries were not rerun in this delta because the delta adds no new exported symbol. Source search confirms the exporter remains test-only at this phase.",
+    "The prior D items of reviews A, B and C stay in the debt row of measure/tech-debt.md at line 40, which already records that W1 and W2 are fixed by this round. I did not edit that file. The User Manual Verification task at plan.md:109 is still open, and this review does not close it; my probes are offline file:// and setContent checks with synthetic English fixtures.",
+    "No lesson data was opened. Every fixture came from dashboard/lib/exporters/__tests__/fixtures/digital-lessons.ts. The probe output contained zero Thai characters, so the filter held. The working tree carries unrelated changes and untracked files (video/storytime-song/scripts/render.mjs, measure/runs/primary_v2_look_20261020/, dashboard/AGENTS.md, dashboard/raw.json and other Measure run artifacts). None of them is in the delta under review."
+  ],
+  "commands": [
+    "git rev-parse HEAD (fa565d907d0f99f14844022da21acf3aace25a58); git rev-parse 5421c3aa; git log --format='%H %s' 5421c3aa..HEAD; git diff --name-status 5421c3aa HEAD",
+    "git diff 68e379db..HEAD -- dashboard/lib/exporters/shared-styles.ts; for c in a2758d69 1bea7096 c7ac610a fa565d90: git diff --name-status $c~1 $c; git diff --name-status a2758d69 HEAD -- dashboard/lib/exporters/__tests__",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter-layout.test.ts --maxWorkers=1 — exit 0, 1 file, 8 tests passed",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1 — exit 0, 6 files, 45 tests passed",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1 — exit 0, 9 files, 82 tests passed",
+    "cd dashboard && npx tsx -e <playwright-core chromium with executablePath /usr/bin/google-chrome; wrote a 30-lesson export with distinct English titles to /tmp/opencode/w2-r3-probe.html and opened it through file:// with http and https aborted> — file:// 1280x720: nav rect, main rect, nav computed style, click lesson 3, heading hit test, wheel over nav",
+    "cd dashboard && npx tsx -e <same probe with setContent> — 1280x720 with 30 lessons (lesson 30), 820x1180 with 5 lessons (lesson 3), 720x960 with 30 lessons (lesson 2 after wheel), 1280x720 with 2 lessons (lesson 2), 820x1180 with 1 lesson, 1280x720 with 0 and 1 lesson",
+    "rg -n 'http|@media print|url\\(' dashboard/lib/exporters/shared-styles.ts — no match; git diff --name-only 5421c3aa HEAD -- dashboard/app dashboard/components dashboard/lib/filesystem.ts dashboard/lib/workbook-schema.ts dashboard/lib/template-renderer.ts dashboard/templates/primary_template.html dashboard/templates/secondary_template.html — no paths",
+    "cat /home/daniebo/.cache/ide-p2-w2-red/red.txt (tail) — HEAVY_EXIT=1, 4 failed | 41 passed of 45; cat /home/daniebo/.cache/ide-p2-w2-green/{green,coverage,project,audit,browser-bounds}.txt and red-rerun.txt (tail)",
+    "git status --short; sed -n '95,125p' measure/tracks/interactive_digital_export_20260408/plan.md; sed -n '30,55p' measure/tech-debt.md"
+  ],
+  "changed_files": ["measure/runs/interactive_digital_export_20260408/review-c-p2-r3-fa565d90.json", "measure/runs/interactive_digital_export_20260408/review-c-p2-r3-fa565d90.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "contract_applicability": "applicable",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {"screenshots": [], "accessibility_snapshots": [], "interactions": ["Chrome headless through playwright-core with the system binary, offline with http and https aborted, file:// and setContent of synthetic English exports: rendered rects, computed style, ordinary anchor clicks, mouse wheel, and elementFromPoint hit tests at 0, 1, 2, 5 and 30 lessons and viewports 1280x720, 820x1180 and 720x960. No visual inspection and no durable browser test were created."]},
+  "route": "nvidia/stepfun-ai/step-5-preview#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "My file:// and setContent probes show the nav beside main at 1280x720 and 820x1180, its own scroll area with scrollHeight 1344 against clientHeight 712, and every clicked heading and wheel-exposed article unobscured at 2, 5 and 30 lessons."},
+    {"axis": "test_meaning", "score": 4, "evidence": "html-exporter-layout.test.ts measures rendered bounds and hit tests and failed four times before the fix, but R1 proves the height bound with a three-way alternative at lines 218-222."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Commit c7ac610a changes only dashboard/lib/exporters/shared-styles.ts, and no test file changed after the Red commit a2758d69."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The independent Chrome probes, the Red capture with exit 1 at /home/daniebo/.cache/ide-p2-w2-red/red.txt, the Green captures, and my three Vitest runs all agree at HEAD."}
+  ]
+}

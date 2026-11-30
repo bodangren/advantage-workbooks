@@ -1,0 +1,88 @@
+MEASURE ROLE LOG — ux-browser-review (User Manual Verification, Phase 2)
+Track: interactive_digital_export_20260408
+Phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+Route: nvidia/stepfun-ai/step-5-preview#high
+
+HEAD at entry: fa565d907d0f99f14844022da21acf3aace25a58
+HEAD at end:   fa565d907d0f99f14844022da21acf3aace25a58  (audited HEAD current, unchanged)
+
+Method (strategy 4.9, Q11): no dev server, no PROJECT_DEV_URL. Built real
+standalone HTML with generateStandaloneHtml() from the repo synthetic English
+fixtures (__tests__/fixtures/digital-lessons.ts) and opened each file through
+file:// in the system Google Chrome 157.0.8103.78 headless (playwright-core
+1.65.1, node 24.19), network blocked (offline context). agent-browser / kimi
+webbridge were not used; system Chrome over file:// is the required record.
+
+Exports (built in cwd dashboard, written to /home/daniebo/.cache/ide-p2-ux-final/):
+  export-1-lesson.html   26916 bytes  (1 lesson, no nav)
+  export-2-lessons.html  47584 bytes  (L1 fullLesson, L2 secondLesson : drag + tap)
+  export-5-lessons.html 112307 bytes  (5 titled lessons : wide + narrow nav)
+  export-30-lessons.html 649181 bytes (30 titled lessons : sidebar bounding/scroll)
+  export-nokey.html     49480 bytes  (L1 noKeyLesson, L2 keyed : no-key + independence)
+Thai scan: 0 characters (U+0E00..U+0E7F) in every export and in every template,
+exporter, CSS and fixture file I read. No lesson JSON under primary/ or content/
+was read.
+
+RESULT: PASS. 0 W (blocking) items. 1 late D item (G1). Prior F1 and F2 withdrawn
+(W2 delta fixes them); F3 affirmed as the accepted D7/Q9 default.
+
+Measured checks (full values in ux-browser-p2-fa565d90.json):
+  Wide 1280x800, 5 lessons: nav sticky beside main (nav 8..298, main 322..1272, no
+    overlap), h-overflow 0; 5 nav links 44px, 5 back links 44px; click lesson 5 ->
+    h1 top 110px, elementFromPoint = H1, navCovers false; keyboard/labelled semantics ok.
+  Wide 1280x720, 30 lessons: nav sticky beside main, no overlap; nav box bottom 730 vs
+    viewport 720 (re-confirms Review A r3 F8 10px clip, carried); nav list scrolls
+    internally (scrollHeight 1344 > clientHeight 712); 30 links 44px; click lesson 30 ->
+    h1 top 111px, navCovers false.
+  Narrow 375x812, 5 lessons: nav position static, stacked above main (nav bottom 254 <=
+    main top 278), h-overflow 0; links 44px; tap lesson 5 -> h1 top 111px navCovers false;
+    Back-to-lessons -> scrollY 8, list visible (the working return path).
+  Narrow 720x960, 30 lessons: nav static; click lesson 2 then wheel +200 -> article in
+    view, sample hits the article, navCovers false, h-overflow 0.
+  Single lesson (desktop + narrow): no #lesson-nav, 0 .nav-lessons, 0 back links, 1
+    section, 'Lesson 1 of 1', 1 inline script, h-overflow 0.
+  Drag (fresh page per case): same-lesson matched (w1/dc matched, L2 untouched); wrong
+    pair w2/db both wrong then plain after ~1.9s; cross-lesson L1->L2 and L2->L1 each
+    changed 0 cards and no hash change -> isolation holds.
+  Tap: matched (both matched, aria '— matched ✓', aria-pressed back to false, no leak);
+    wrong pair both wrong.
+  No-key + independent scoring: L1 data-has-key all false; L2 true; L2 alone 'Score 0/12';
+    L2 after 3MC+1match+1fill 'Score 5/12'; L1 Submit 'No scored activities in this lesson.'
+    with 0 marks; other lessons' boxes untouched by another lesson's Submit.
+  Keyboard: Enter nav jump -> #lesson-2; :focus-visible with auto outline on a control;
+    Space selects radio; Enter pairs a card (selected then matched); Enter on Submit ->
+    'Score 3/6', other lessons hidden.
+  Network/console: 0 requests to any non-file scheme and 0 console or page errors across
+    all seven browser contexts.
+
+Withdrawals (carry-forward of ux-browser-p2-0da9e0cf.json):
+  F1 withdrawn: the lesson list is now a styled sidebar (#lesson-nav.nav-lessons), sticky
+     beside main, links 44px (the prior unstyled 17px list is gone).
+  F2 withdrawn: each 2+ lesson section now has a 'Back to lessons' link at 44px; at narrow
+     width it returns to the top with the list visible. The residual wide-width no-op is
+     the new G1 D (list still reachable; not a blocker).
+  F3 withdrawn as actionable / kept as accepted default: still 6 nav landmarks and 5 h1 in
+     the 5-lesson export, which is the deliberate D7/Q9 default already in tech-debt
+     (Review C F12); no UX action.
+
+Late finding G1 [D]: 'Back to lessons' is a no-op at width >=48rem (sticky sidebar always
+visible; scrollY unchanged); it is the real return path at width <48rem. No user is
+stranded. Record for tech-debt; no fix under the PM cap.
+Review A r3 F8 (10px sidebar-bottom clip) re-confirmed; carries to tech-debt, not reopened.
+
+Record files: /home/daniebo/.cache/ide-p2-ux-final/record-{A,B,C1,C2C3,D,D2,E1,E2}.json
+Screenshots + aria snapshot under /home/daniebo/.cache/ide-p2-ux-final/.
+No repository file was changed except this log and ux-browser-p2-fa565d90.json. No commit.
+
+MEASURE_AGENT_RESULT
+role: ux-browser-review
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+commits: none
+tests_run: file:// offline Chrome 157 (playwright-core 1.65.1) on generateStandaloneHtml exports of the synthetic English fixtures: wide 1280x800 and 1280x720 at 5 and 30 lessons (nav geometry, no overlap, h-overflow 0, 44px nav and back links, heading visible after anchor click, bounded sticky sidebar scroll); narrow 375x812 and 720x960 at 5 and 30 lessons (static stacked nav, tap anchor jump, wheel scroll exposes article, back-link returns list); single lesson no nav on desktop and narrow; real mouse drag same-lesson matched and wrong-flash-reset plus cross-lesson both directions isolated; touch tap matched and wrong; keyboard nav jump, radio, match pair, submit per-lesson score, focus-visible ring; no-key 'No scored activities in this lesson.' and independent per-lesson scoring; 0 non-file requests and 0 console or page errors across all seven contexts
+files_changed: measure/runs/interactive_digital_export_20260408/ux-browser-p2-fa565d90.json; measure/runs/interactive_digital_export_20260408/ux-browser-p2-fa565d90.log
+plan_updates: none
+known_failures: none; carried D items: G1 (back-to-lessons no-op at width >=48rem, list still reachable), F8 (sticky sidebar border box ends 10px below a 720px viewport, list scrolls internally), F3 (repeated landmarks and h1, the D7/Q9 accepted default)
+handoff: verdict PASS, ux_applicability applicable, gate passes; 0 blocking findings, 1 late D item (G1) for tech-debt; prior F1 and F2 withdrawn (W2 delta fixes them), F3 affirmed as accepted default; no fix opens under the PM cap because no user is blocked and every result is correct; User Manual Verification browser record for Phase 2 is satisfied and the task can be marked done
+END_MEASURE_AGENT_RESULT

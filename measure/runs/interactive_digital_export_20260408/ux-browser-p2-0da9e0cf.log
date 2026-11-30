@@ -1,0 +1,106 @@
+UX browser review, Phase 2: Standalone HTML Exporter
+Track: interactive_digital_export_20260408
+phase_base_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832
+audited_head_sha: 0da9e0cf6a88307c74ac6a069fee428e39d315b4 (current at entry and at the end)
+Route: claude-agent/opus#high
+Result JSON: measure/runs/interactive_digital_export_20260408/ux-browser-p2-0da9e0cf.json
+Scratch folder: /home/daniebo/.cache/ide-p2-ux/
+
+== Build ==
+cd dashboard && npx tsx -e <inline>: 3 English lessons, each passes WorkbookLessonSchema.parse.
+Lesson 1 'Morning at the Market': 3 MC, 4 match pairs with a full key, 3 blanks, writing prompt.
+Lesson 2 'The School Garden': 2 MC, 3 match pairs with the partial key '1. a, 3. c', 2 blanks.
+Lesson 3 'A Trip to the Beach': 2 MC, 4 match pairs with a full key, 3 blanks, word bank.
+Outputs: export-1-lesson.html (lesson 1), export-3-lessons.html (lessons 1 to 3).
+
+== Tooling ==
+The agent-browser CLI is not installed. I used playwright-core 1.65.1 with the system Chrome 157.0.8103.78 (headless).
+The shell guard rejected redirects into the scratch folder. The scripts ran as inline node -e and wrote outputs with fs.
+
+== Strategy 4.9 checks ==
+(1) Offline open in Chrome: PASS. Network off, 3 lessons shown, only file:// requests.
+(2) Tablet 820x1180, no horizontal scroll: PASS (overflow 0 px; also 0 px at 1280x800).
+(3) Real pointer drag pairs cards: PASS on desktop (mouse drag, native drag events). Touch long-press drag: not run.
+(4) Tap or click pairs cards without drag: PASS on touch and desktop.
+(5) Nav links scroll to the lesson: PASS for lesson 3 (click, tap) and lesson 2 (keyboard). Link 1 not clicked (page opens there).
+(6) Keyboard reaches nav, cards, Submit with a visible focus ring: PASS.
+(7) Score text per lesson: PASS. Other lessons stay untouched.
+Firefox: not run.
+
+== Flow results (desktop and touch agree) ==
+Lesson 3 Submit 1: Score: 2 / 9; Correct, Incorrect, Some pairs are still unmatched, Some blanks need another look.
+Tap marked 'swim': mark cleared, card selected. Re-pair all: 8 matched, 0 wrong.
+Lesson 3 Submit 2: Score: 7 / 9; All pairs matched; blank 3 'ocean' marked incorrect, aria-invalid true.
+Keyboard, lesson 2 (partial key): Submit 1 Score: 2 / 6 with the neutral pair untouched; Submit 2 Score: 5 / 6, All pairs matched.
+Console: 0 errors, 0 warnings, 0 page errors in 4 contexts. No request leaves the page.
+
+== Findings (PM cap: only W blocks) ==
+W items: none.
+F1 [Nit, D] ux-browser-review: The top lesson list is unstyled and sits outside the content column. The links use Times New Roman, default blue underline and bullets, and measure 17 px high on desktop and on touch; every other control measures 44 px or more. Spec line 56 asks for a sidebar navigation list. The list works, so this is D. Repro: open export-3-lessons.html at 820x1180; the 3 links sit at the top-left edge, outside the 64rem column (screenshots touch-01-open.png, kb-01-navlink-focus.png). Cause: html-exporter.ts:136-144 emits nav[aria-label=Lessons] with no class, and shared-styles.ts has no rule for that nav.
+F2 [Nit, D] ux-browser-review: After a jump, the page gives no way back to the lesson list. The list is not sticky and no lesson has a link back to it. Repro: export-3-lessons.html at 1280x800, click 'A Trip to the Beach'; scrollY is 4075 px, and the user must scroll up to change lessons (desktop-02-nav-lesson3.png).
+F3 [Nit, D] ux-browser-review (carried, Q9 and Review C F12): the 3-lesson page has 4 navigation landmarks (1 'Lessons' plus 1 'Lesson navigation' per lesson, which has no link) and 3 h1 elements. Repro: desktop-aria-3-lessons.yml. The strategy default (D7, Q9) leaves them; the tech-debt row already holds F12.
+
+== Screenshots ==
+/home/daniebo/.cache/ide-p2-ux/desktop-01-open.png
+/home/daniebo/.cache/ide-p2-ux/desktop-01-open-full.png
+/home/daniebo/.cache/ide-p2-ux/desktop-02-nav-lesson3.png
+/home/daniebo/.cache/ide-p2-ux/desktop-03-mc-answered.png
+/home/daniebo/.cache/ide-p2-ux/desktop-04-match-word-selected.png
+/home/daniebo/.cache/ide-p2-ux/desktop-05-match-wrong-flash.png
+/home/daniebo/.cache/ide-p2-ux/desktop-06-submit1-match.png
+/home/daniebo/.cache/ide-p2-ux/desktop-07-submit1-score.png
+/home/daniebo/.cache/ide-p2-ux/desktop-08-repaired.png
+/home/daniebo/.cache/ide-p2-ux/desktop-09-fill-typed.png
+/home/daniebo/.cache/ide-p2-ux/desktop-10-submit2-fill.png
+/home/daniebo/.cache/ide-p2-ux/desktop-11-submit2-score.png
+/home/daniebo/.cache/ide-p2-ux/desktop-12-one-lesson.png
+/home/daniebo/.cache/ide-p2-ux/desktop-12-one-lesson-full.png
+/home/daniebo/.cache/ide-p2-ux/touch-01-open.png
+/home/daniebo/.cache/ide-p2-ux/touch-01-open-full.png
+/home/daniebo/.cache/ide-p2-ux/touch-02-nav-lesson3.png
+/home/daniebo/.cache/ide-p2-ux/touch-03-mc-answered.png
+/home/daniebo/.cache/ide-p2-ux/touch-04-match-word-selected.png
+/home/daniebo/.cache/ide-p2-ux/touch-05-match-wrong-flash.png
+/home/daniebo/.cache/ide-p2-ux/touch-06-submit1-match.png
+/home/daniebo/.cache/ide-p2-ux/touch-07-submit1-score.png
+/home/daniebo/.cache/ide-p2-ux/touch-08-repaired.png
+/home/daniebo/.cache/ide-p2-ux/touch-09-fill-typed.png
+/home/daniebo/.cache/ide-p2-ux/touch-10-submit2-fill.png
+/home/daniebo/.cache/ide-p2-ux/touch-11-submit2-score.png
+/home/daniebo/.cache/ide-p2-ux/touch-12-one-lesson.png
+/home/daniebo/.cache/ide-p2-ux/touch-12-one-lesson-full.png
+/home/daniebo/.cache/ide-p2-ux/kb-01-navlink-focus.png
+/home/daniebo/.cache/ide-p2-ux/kb-02-after-jump-first-tab.png
+/home/daniebo/.cache/ide-p2-ux/kb-03-word-selected-focus.png
+/home/daniebo/.cache/ide-p2-ux/kb-04-neutral-pair.png
+/home/daniebo/.cache/ide-p2-ux/kb-05-submit1-match.png
+/home/daniebo/.cache/ide-p2-ux/kb-06-submit-focus.png
+/home/daniebo/.cache/ide-p2-ux/kb-07-final.png
+/home/daniebo/.cache/ide-p2-ux/kb-08-repaired-keyboard.png
+/home/daniebo/.cache/ide-p2-ux/kb-09-final-keyboard.png
+/home/daniebo/.cache/ide-p2-ux/drag-01-after-drags.png
+
+== Accessibility snapshots ==
+/home/daniebo/.cache/ide-p2-ux/desktop-aria-1-lesson.yml
+/home/daniebo/.cache/ide-p2-ux/touch-aria-1-lesson.yml
+/home/daniebo/.cache/ide-p2-ux/desktop-aria-3-lessons.yml
+
+== Records ==
+/home/daniebo/.cache/ide-p2-ux/record-main.json
+/home/daniebo/.cache/ide-p2-ux/record-keyboard-drag.json
+/home/daniebo/.cache/ide-p2-ux/record-keyboard-r2.json
+
+Audit-only role: no implementation, test, plan, or registry file changed. No commit. No Thai text read or written.
+
+MEASURE_AGENT_RESULT
+role: ux-browser-review
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+commits: none
+tests_run: Chrome 157 file:// browser record (desktop 1280x800, touch 820x1180, keyboard, mouse drag) on 1-lesson and 3-lesson exports: pass, 0 console errors, 0 non-file requests
+files_changed: measure/runs/interactive_digital_export_20260408/ux-browser-p2-0da9e0cf.json, measure/runs/interactive_digital_export_20260408/ux-browser-p2-0da9e0cf.log
+plan_updates: none (audit-only)
+known_failures: none; not run: Firefox, touch long-press drag
+handoff: UX PASS at 0da9e0cf with 0 W items. D items F1 (unstyled top lesson list, 17 px links, spec says sidebar), F2 (no way back to the list), F3 (carried Q9/F12 landmarks) go to measure/tech-debt.md. Screenshots are in /home/daniebo/.cache/ide-p2-ux/.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+commits: none
+tests_run: HTML exporter Vitest filter via heavy-run.sh: exit 0, 5 files, 37 passed. Two inline Chrome contract probes: exit 0, W2 obstruction reproduced.
+files_changed: review-c-p2-r2-68e379db.json and .log
+plan_updates: none
+known_failures: C-W2-r2 [Blocker/W]: at 1024x600 and 720x960, the unbounded 30-lesson sticky nav covers all lesson content after selecting lesson 2, even on scroll. At 820x1180 a 3-lesson nav partly covers the destination heading.
+handoff: Route C-W2-r2 to Green under the remediation-line defect rule, subject to the round limit. Keep the nav accessible and the lesson visible, with a bounded list or responsive non-sticky layout and correct anchor positioning. Prior D items stay recorded. HEAD and role base 68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a. Phase base 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832.
+END_MEASURE_AGENT_RESULT

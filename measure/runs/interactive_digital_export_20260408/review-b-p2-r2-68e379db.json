@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]",
+  "baseline_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "audited_head_sha": "68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a",
+  "status": "pass",
+  "summary": "Security still applicable, and the remediation passes. The routed blocker is closed: the drop handler now compares the dragged lesson tag with its own lesson index and returns early, so a cross-lesson drag changes no card of the target lesson. No new unsafe sink, no new dependency, no publish gate and no registry overstatement reached this round. The four deferred items F2 to F5 carry forward unchanged, because the fix round touched neither the hostile fixture nor the sanitizer.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "phase_base_sha 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832. role_base_sha is 0da9e0cf6a88307c74ac6a069fee428e39d315b4 and audited_head_sha is 68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a, which git rev-parse HEAD returns. HEAD was unchanged at entry and before this result.",
+    "git status --porcelain shows no modified or untracked file under dashboard/lib/exporters, dashboard/templates, dashboard/package.json or dashboard/package-lock.json, so the audited HEAD is current for the Phase 2 scope.",
+    "security_applicability is yes: test-strategy.md line 20 rates Phase 2 high because lesson text goes into HTML through one raw sink and the file leaves the repository, and test-strategy.md line 318 lists security for Review B. The delta keeps that raw HTML output path.",
+    "git log --oneline 5421c3aa..HEAD lists 10 commits. git diff --stat 0da9e0cf..HEAD lists 8 paths and 435 insertions with 3 deletions. git diff --stat 5421c3aa..HEAD lists 16 paths and 1873 insertions.",
+    "git diff 0da9e0cf..HEAD -- dashboard/package.json dashboard/package-lock.json prints nothing, and the same holds for 5421c3aa..HEAD. Dependency provenance is unchanged from the Phase 1 install of archiver and @types/archiver.",
+    "cd dashboard && npm audit reports found 0 vulnerabilities and exits 0. This role ran the gate twice, both times with no shell redirection, so the record stays compliant.",
+    "F1 verified fixed. dashboard/templates/digital/lesson-interactive.html:311-315 stores the source lesson index as card-lesson on dragstart and returns early from drop when the payload lesson differs from the target lesson index. My in-memory probe at HEAD leaves the target lesson unchanged in all six directions between three lessons, and it holds when lesson 1 and lesson 3 carry the same fixture content.",
+    "The same-lesson path stays correct: the probe pairs lesson 2 word 1 with definition b and both cards get matched. The committed guard for this is dashboard/lib/exporters/__tests__/html-exporter-fix.test.ts:156-171.",
+    "The fix is not a security boundary but a correctness guard, so no finding follows from it. Both sides of the comparison come from one data-lesson-index attribute that the exporter writes from a numeric index. A student who edits the tag by hand gains nothing that a manual click cannot do.",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1 through one heavy-run.sh exits 0 with 8 test files and 74 tests passed, on two runs with no shell redirection. The Red failure text at measure/runs/interactive_digital_export_20260408/mid-red-p2-r3-0da9e0cf.log line 34 records the false wrong mark that this run no longer shows.",
+    "cd dashboard && npx eslint lib/exporters --max-warnings 0 exits 0 with no output.",
+    "grep -n for the triple-stache token in dashboard/templates/digital/lesson-interactive.html returns exactly two raw sinks: line 9 holds the css raw sink behind an if-css block, and line 68 holds the sentence raw sink. No new raw sink entered the delta, because a grep of the added lines for a triple-stache token returns no hit.",
+    "The delta adds no unsafe sink. A grep of the added lines for innerHTML, outerHTML, insertAdjacentHTML, document.write, eval, new Function, srcdoc, javascript:, data:text/html, child_process, spawn, writeFileSync, createWriteStream, fetch, XMLHttpRequest and WebSocket returns only two RegExp.exec hits in the new test helper at html-exporter-fix.test.ts:113 and :122. A grep over lib/exporters and the template finds no innerHTML, eval or writeFileSync.",
+    "F3 carries forward unchanged: the exporter passes no css to the template, so line 9 emits nothing. html-exporter.ts:113 passes scorm false and no css. SanitizeFillSentence at html-exporter.ts:55-57 is byte-identical, so the F5 length point and the F2 fixture point are unchanged as well.",
+    "A2 consent-blind publish gate: not applicable. A grep of the added lines for publish, draft, consent, anonym or is_public returns no hit, and a recursive grep for publish, consent or anonym over dashboard/lib/exporters and dashboard/templates/digital returns no hit. No test flips a draft to a published status.",
+    "A6 registry overstatement: not applicable. measure/tracks.md line 4 to 8 holds the track row and names no security state as resolved. The plan evidence at plan.md line 102 claims the drag boundary and the nav work, and both are green in this run.",
+    "Artifact checks all pass: git diff --stat 5421c3aa on template-renderer.ts, both print templates and workbook-schema.ts lists 0 files; the same check on the three Phase 1 test files lists 0 files; a grep for dragstart, dragover and drop in html-exporter-tap.test.ts returns 0 hits; a grep for measure/tracks and level-tests over lib/exporters returns 0 hits.",
+    "The exporter still reads no lesson file: html-exporter.ts:21 imports ProjectMetadata as a type only, and it reads exactly one file, the constant template path built from process.cwd() at line 70. The fixtures hold no readFileSync and no primary or content path.",
+    "Whole-document probe at HEAD: 3 script elements and 0 in head, 1 style element in head and 0 in body, 0 img, 0 svg, 0 iframe, 0 form, 0 link, 0 elements with an on attribute in the name, 0 matches for a remote src or href, a CSS url call with http or a double slash, or an import, 0 file targets, 0 duplicate ids and 0 broken anchors across 4 anchor targets.",
+    "Error handling carries forward: the missing template throws Digital lesson template not found followed by the path, with no lesson data in the message, and the non-development cache serves later calls. Persistence and migration stay not applicable, because the exporter writes no file and opens no connection.",
+    "Late-finding stop rule: this run is round 2 of the phase, so it raises no new finding at all. No item goes to measure/tech-debt.md in this run, and no fix round opens.",
+    "F2 to F5 stay outside this re-review. The orchestrator sent them to measure/tech-debt.md at the fix round, and the fix round touched neither the hostile fixture nor the sanitizer. My earlier probes for F2, F3, F4 and F5 therefore still describe the current HEAD.",
+    "The Phase 2 User Manual Verification task is still open. The browser record of test-strategy.md section 4.9 must re-check a real pointer drag after the new lesson-boundary code, because no real-browser drag ran after the fix."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 5421c3aa..HEAD; git diff --stat 0da9e0cf..HEAD; git diff --stat 5421c3aa..HEAD",
+    "git status --porcelain",
+    "git diff 0da9e0cf..HEAD -- dashboard/package.json dashboard/package-lock.json; git diff 5421c3aa..HEAD -- dashboard/package.json dashboard/package-lock.json",
+    "cd dashboard && npm audit (twice, both without shell redirection: found 0 vulnerabilities, exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1' (twice, both without shell redirection: exit 0, 8 files, 74 tests)",
+    "cd dashboard && npx eslint lib/exporters --max-warnings 0 (without shell redirection: exit 0, no output)",
+    "grep -n for the triple-stache token in dashboard/templates/digital/lesson-interactive.html (2 hits: line 9 css sink, line 68 sentence sink)",
+    "git diff 0da9e0cf..HEAD then grep the added lines for innerHTML, outerHTML, insertAdjacentHTML, document.write, eval, new Function, srcdoc, javascript:, data:text/html, child_process, spawn, writeFileSync, createWriteStream, fetch, XMLHttpRequest and WebSocket (only 2 RegExp.exec hits in the test helper)",
+    "git diff 0da9e0cf..HEAD then grep the added lines for a triple-stache Handlebars raw sink (0 hits, so no new raw sink)",
+    "git diff 0da9e0cf..HEAD then grep the added lines case-insensitively for publish, draft, consent, anonym or is_public (0 hits); grep -rniE for publish, consent or anonym over dashboard/lib/exporters and dashboard/templates/digital (0 hits)",
+    "grep -niE for resolved, security, sanitiz or xss in measure/tracks.md",
+    "git diff --stat 5421c3aa on template-renderer.ts, both print templates and workbook-schema.ts (0 files); git diff --stat 5421c3aa on the three Phase 1 exporter test files (0 files)",
+    "grep -nE for dragstart, dragover or drop in dashboard/lib/exporters/__tests__/html-exporter-tap.test.ts (0 hits); grep -rn for measure/tracks or level-tests over dashboard/lib/exporters (0 hits)",
+    "node --import tsx --input-type=module -e with generateStandaloneHtml of three lessons in jsdom: drag isolation across all six lesson pairs, the same-lesson control, and a sink and anchor scan (in-memory, no repository write)",
+    "node --import tsx --input-type=module -e with the three-lesson document: duplicate ids, broken anchors, style placement and radio names (in-memory, no repository write)"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-b-p2-r2-68e379db.json",
+    "measure/runs/interactive_digital_export_20260408/review-b-p2-r2-68e379db.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "nvidia/stepfun-ai/step-5-preview#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The routed wrong result is closed: the drop handler at dashboard/templates/digital/lesson-interactive.html:311-315 returns early on a foreign lesson tag, and my three-lesson probe leaves all six cross-lesson directions unchanged."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "dashboard/lib/exporters/__tests__/html-exporter-fix.test.ts:123-154 fails at 0da9e0cf with the false wrong mark recorded at mid-red-p2-r3-0da9e0cf.log line 34 and passes at 68e379db, with the same-lesson guard at :156-171."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 0da9e0cf..HEAD lists 8 paths, and git diff 0da9e0cf..HEAD -- dashboard/package.json dashboard/package-lock.json prints nothing."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim carries a command result or a file line, including the npm audit result, the 74-test heavy-run and the in-memory three-lesson drag probe."
+    }
+  ]
+}

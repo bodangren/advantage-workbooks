@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]",
+  "baseline_sha": "68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a",
+  "phase_base_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "role_base_sha": "68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a",
+  "audited_head_sha": "68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a",
+  "status": "fail",
+  "summary": "W1 passes its regression test. W2 adds named links, touch-sized targets, and return links. But the sticky list can cover the entire screen and prevent access to the lessons. This is a wrong result in the exported HTML.",
+  "blocking_findings": [
+    "C-W2-r2 [Blocker] review-c: W2 [W] does not deliver usable sidebar navigation for a large export. Repro: generate 30 copies of the English fullLesson fixture with distinct titles. Open the output at 1024x600 in Chrome and click lesson 2. The hash changes to #lesson-2, but the sticky nav is 686px high and covers the entire viewport. Two subsequent 1000px scrolls still leave the viewport covered. At 720x960, its single column is 1346px high and also covers the entire viewport. At 820x1180 with 14 lessons, the target heading is completely behind the nav, and even three lessons hide part of it. Cause: shared-styles.ts:21-26 makes a full-width, unbounded sticky list with no scrolling container or anchor offset. html-exporter.ts:167-168 places it above the main content, not beside it (spec.md:56). Rationale: the student cannot see or operate the lesson after a normal navigation action. Keep the nav accessible without covering lesson content, bound its height with its own scrolling or use non-sticky navigation at narrow widths, and ensure each anchor reveals its lesson heading. Verify at 3 and 30 lessons with tablet and desktop viewports."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD at entry and exit is 68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a. The phase base resolves to 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832. The working tree is clean in the exporter, template, and track directories.",
+    "Applicable: test-strategy.md:314-327 names the shell, nav, function contract, activity rules, and navigation scrolling. The phase diff changes html-exporter.ts, shared-styles.ts, lesson-interactive.html, five HTML-exporter test files, two fixture files, and Measure records. The delta from 0da9e0cf changes the three product files and only one test file, html-exporter-fix.test.ts. The phase diff has no app, component, filesystem, schema, or print-template changes. HTTP routes and SCORM parity remain future phases.",
+    "Spec.md:53-58 requires every lesson in sequence with a sidebar navigation list. The actual markup is a full-width top nav before main (html-exporter.ts:136-168). Its CSS makes it sticky and switches the list from one to two columns at 48rem (shared-styles.ts:21-26). The link has a computed height of 44px in every measured viewport.",
+    "Chrome contract probe, offline, setContent of in-memory English fixture exports: 0 and 1 lessons each have 0 outer navs, 0 lesson links, and 0 return links. Two lessons have one nav named Lessons, two lesson links, and two links named Back to lessons. Click lesson 2, then its back link: the final hash is #lesson-nav. Link targets and accessible names work for this case.",
+    "Chrome contract probe after a click on lesson 2: at 1280x800 with 2 lessons the nav is 70px high and h1 starts at y=94px, unobscured. At 820x1180 with 3 lessons the nav is 114px high, and the heading starts at y=94px; elementFromPoint on the heading hits a nav anchor. With 14 lessons the nav is 334px high and covers the entire heading. The hash is #lesson-2 in all cases.",
+    "With 30 lessons, the two-column nav is 686px high. At 1280x800 only 114px of viewport remains for the lesson, and at 1024x768 only 82px remains. At 768x1024, 338px remains. At 720x960 the single-column nav is 1346px high and leaves 0px. Document scroll width equals viewport width in each probe: this is vertical occlusion, not horizontal overflow.",
+    "At 1024x600 with 30 lessons the nav bottom is y=686px after clicking lesson 2 and after two 1000px scrolls. ScrollY changes from 3205 to 4205 to 5205. The hit test at viewport center x and y=590px returns a nav descendant each time. The nav has scrollHeight and clientHeight both 684px, so it has no independent scroll area. This proves the ordinary scroll action cannot reveal the lesson while the nav remains sticky.",
+    "The targeted HTML exporter test command exits 0: 5 files and 37 tests pass. This includes W1 cross-lesson drag in both directions and the same-lesson guard. The W2 test at html-exporter-fix.test.ts:169-229 accepts sticky CSS or a wide column and checks the declared link minimum height; it cannot detect the sticky obstruction. The tests at lines 231-264 pass for one lesson and back-link destinations.",
+    "The prior Review C F1/F2 are partly addressed: the link size and return links now work, but W2 introduced the obstruction described here. F3-F6 stay in the recorded D row of measure/tech-debt.md; no CONTEST items arrived. C-W2-r2 is a defect in the remediation lines themselves, within the re-review scope. It meets the wrong-result exception because the phase delivers an HTML file whose navigation prevents the student from seeing the lesson. The orchestrator must apply the round limit before routing the fix.",
+    "No lesson data was opened. Only English synthetic fixtures were used. A Thai filter removed matching lines from command output before inspection and asserted zero Thai characters remained. No screenshots or durable browser tests were created; the dedicated browser role owns that evidence."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 5421c3aa; git diff --name-only 5421c3aa HEAD; git diff --stat 0da9e0cf HEAD; git diff 0da9e0cf HEAD -- dashboard/lib/exporters dashboard/templates/digital; git status --short dashboard/lib/exporters dashboard/templates/digital measure/tracks/interactive_digital_export_20260408",
+    "cd dashboard && npx tsx -e <inline contract probe using playwright-core chromium.launch with executablePath /usr/bin/google-chrome; page.setContent(generateStandaloneHtml(Array.from({length:n},(_,i)=>({...fullLesson,lesson_title:'Lesson '+(i+1)+' Pets at the Park'})),makeProjectMeta())); click #lesson-nav a:nth lesson 2; measure nav and h1 rects, elementFromPoint, scrollWidth, and scroll after mouse wheel> — exit 0, 7 viewport and count combinations; occlusion reproduced.",
+    "cd dashboard && npx tsx -e <inline contract probe at 1024x600 with 0, 1, 2 and 30 fixtures; query getByRole navigation name Lessons and Back to lessons link; click lesson 2 and back for 2 lessons; click lesson 2 and wheel down 1000px twice for 30 lessons; measure nav rect and hit test> — exit 0; full viewport obstruction reproduced.",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=600 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1' — exit 0, 5 files, 37 tests pass.",
+    "git diff --name-only 5421c3aa HEAD -- dashboard/app dashboard/components dashboard/lib/filesystem.ts dashboard/lib/workbook-schema.ts dashboard/lib/template-renderer.ts dashboard/templates/primary_template.html dashboard/templates/secondary_template.html — no paths; git rev-parse HEAD — final confirmation 68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a."
+  ],
+  "changed_files": ["measure/runs/interactive_digital_export_20260408/review-c-p2-r2-68e379db.json", "measure/runs/interactive_digital_export_20260408/review-c-p2-r2-68e379db.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["C-W2-r2: Sticky navigation covers the selected lesson at large lesson counts. Spec.md:56 requires usable navigation for the full exported sequence."],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "contract_applicability": "applicable",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {"screenshots": [], "accessibility_snapshots": [], "interactions": ["Chrome headless, in-memory English fixture exports, offline: checked accessible role and link names, anchor hashes, viewport geometry, hit testing and scrolling. No visual inspection."]},
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The 30-lesson Chrome probe at 1024x600 confirms that the nav covers the entire viewport after anchor selection and two scroll actions."},
+    {"axis": "test_meaning", "score": 3, "evidence": "All 37 targeted tests pass, but html-exporter-fix.test.ts:169-229 checks for CSS declarations rather than usable layout."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The delta 0da9e0cf..68e379db limits product changes to the exporter, shared CSS, and lesson template."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The Chrome hit tests, scroll measurements, Vitest output, and exact HEAD and diff checks support the finding."}
+  ]
+}

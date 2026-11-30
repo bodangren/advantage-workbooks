@@ -1,0 +1,42 @@
+Measure jr-green — Phase 2 Standalone HTML Exporter (BLOCKED)
+Track: interactive_digital_export_20260408
+Phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+Date: 2026-11-30
+Route: opencode-go/muse-spark-1.3-contributor#high (Green route; Red: opencode-go/hy4-flash-free#high)
+phase_base_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832 (orchestrator-supplied, immutable)
+role_base_sha: 5e0f78910da7ac8a7b8e77d6e9173b2829f5fd71 (git rev-parse HEAD at entry)
+Red commits in phase_base_sha..HEAD: a39e433b (tests + fixtures), 5e0f7891 (plan + log). Confirmed by git log.
+
+Entry state:
+- git status --short showed only unrelated untracked logs under measure/runs/storytime_print_r1_20261025/. Preserved untouched, nothing staged.
+- dashboard/AGENTS.md and dashboard/raw.json untouched.
+- Task 2 was [~] exactly as handed off. No other Phase 2 task open.
+
+Work done:
+- Wrote dashboard/lib/exporters/html-exporter.ts (uncommitted, left in the tree for the Mid Red retry to reuse or discard): Handlebars.create() isolated instance, template resolved from process.cwd()/templates/digital/lesson-interactive.html on first call and cached outside development, scorm: false, vocab_fill[].sentence sanitized on a copy (exact <span class="blank"></span> kept, all else escaped), shell with lang="en", charset first in head, viewport, escaped title with seriesName + levelNumber, one <style> from getDigitalExportCss(), nav[aria-label="Lessons"] only for N>=2, sections id="lesson-n" with 1-based lessonIndex/totalLessons, no css passed to the template. JSDoc on every export. ESLint on the file with --max-warnings 0: exit 0.
+- No Red test or fixture file edited. No template, schema, or Phase 1 file edited.
+
+Gate evidence (all in dashboard/, foreground runs, no heavy-run wrapper used for these short suites):
+- GREEN_TEST_COMMAND (CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1): 2 failed, 30 passed (32 tests, 4 files). The 30 passes prove the implementation satisfies G1-G3, G5-G11, E1-E8, K1-K3, K5, P1-P4.
+- Phase 1 suite (lesson-interactive-template, shared-styles, shared-styles-touch): 3 files, 37 tests, all pass with the exporter present. The template is unchanged and healthy; the deadlock is between committed Red tests, not this code.
+
+Why blocked: two committed Red tests contradict the spec and the accepted Phase 1 template. Neither may be edited by Green.
+1. G4 radio-name uniqueness (html-exporter.test.ts:179): `expect(new Set(names).size).toBe(names.length)` over all 16 radio inputs demands a unique name per radio option. The spec requires MC "radio buttons" and the accepted Phase 1 template emits one shared name per question (mc-<lesson>-<number>), which is the native single-select radio-group pattern. Per-option names let a student check several options in one question. Satisfying G4 as written breaks radio semantics; keeping the template breaks G4.
+2. K4 'unkeyed pair before Submit' (html-exporter-keys.test.ts:126-158): pairs unkeyed word 2 with unkeyed definition b, submits, then demands the keyed-but-unpaired definition a carry no .wrong and no wrong aria-label. The accepted template marks the keyed partner definition of an unmatched keyed word on Submit, and Phase 1 R3-3 (lesson-interactive-template.test.ts:577-581) pins exactly this: after Submit, w1, w2, dA and dB all carry .wrong, where dA is an unpaired keyed definition in the same structural position as K4's defA. No exporter-side change can alter Submit marking (the logic lives in the template script). Satisfying K4 in the template breaks immutable R3-3.
+
+Mutants M1-M10: not run. No passing implementation exists to mutate against, and the two contradictions above must be resolved by a Mid Red retry first (Q12 stays pending).
+
+Commits: none. The implementation file is uncommitted in the working tree. plan.md untouched (Task 2 stays [~], no task flipped, no evidence lines added). Nothing pushed.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+commits: none (implementation held uncommitted; no plan commit without a passing gate)
+tests_run: GREEN_TEST_COMMAND exit non-zero (2 failed, 30 passed over 4 html-exporter files); Phase 1 trio exit 0 (37 passed); ESLint on html-exporter.ts exit 0
+files_changed: dashboard/lib/exporters/html-exporter.ts (new, uncommitted); measure/runs/interactive_digital_export_20260408/jr-green-p2-5e0f7891.log (this log, uncommitted)
+plan_updates: none (Task 2 stays [~]; Tasks 1, 3, 4, 5 stay [x]; Tasks 6, 7 stay [ ])
+known_failures: G4 radio-name uniqueness vs per-question radio groups; K4 defA-clean vs R3-3 pinned Submit marks; M1-M10 pending
+handoff: Requests a Mid Red retry for two contradictions. QUESTION: G4 (html-exporter.test.ts:179) requires a unique radio name per option (16 unique names for 16 radios), but the spec requires MC radio buttons and the accepted template uses one shared name per question for native single-select groups. Should the Red retry (A) relax G4 to one unique name per question with no repeat across questions or lessons, keeping native radio groups, or (B) keep per-option names and accept multi-checkable MC options with first-checked scoring? QUESTION: K4 case 'unkeyed pair before Submit' (html-exporter-keys.test.ts:148-151) requires the unpaired keyed definition a to stay clean after Submit, but Phase 1 R3-3 (lesson-interactive-template.test.ts:577-581) pins that an unpaired keyed definition gains .wrong on Submit. Should the Red retry (A) change K4 case 1 to pair the unkeyed word with the keyed definition (the R4-1 shape, already pinned neutral), or (B) amend R3-3 and the template so Submit marks only the keyed word and never an unpaired definition? Default recommendation: option A in both cases (keeps the accepted template and radio semantics; smallest Red diff; Green implementation already in the tree satisfies that shape). Green default if the retry picks A: reuse dashboard/lib/exporters/html-exporter.ts as-is and run the gates.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,56 @@
+Measure Review B — Phase 2 W2 re-review (security and data handling)
+Route: nvidia/stepfun-ai/step-5-preview#high
+phase_base_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832
+role_base_sha: fa565d907d0f99f14844022da21acf3aace25a58
+audited_head_sha: fa565d907d0f99f14844022da21acf3aace25a58
+Report only. No code, test, plan, registry or dependency file was changed. No commit.
+
+Provenance and entry state:
+- git rev-parse HEAD returns fa565d907d0f99f14844022da21acf3aace25a58, the audited HEAD. The phase base 5421c3aa resolves and predates every commit in range.
+- git status --porcelain shows no modified or untracked file under dashboard/lib/exporters, dashboard/templates, dashboard/package.json or dashboard/package-lock.json. The unrelated dirty files of other tracks stay untouched.
+- Reviewed: the delta 68e379db..fa565d90, plan.md, spec.md, test-strategy.md section 4, the Red log mid-red-p2-w2-68e379db.log, the Green log jr-green-p2-w2-1bea7096.log and the earlier Review B result review-b-p2-r2-68e379db.json.
+
+Applicability:
+- security_applicability: yes. test-strategy.md line 20 rates the phase high because lesson text goes into HTML through one raw sink and the file leaves the repository. test-strategy.md line 318 lists security for Review B. The delta keeps the raw HTML output path.
+- A2 consent-blind publish gate: not applicable. No added line names publish, draft, consent or anonym, and no test flips a draft to a published status.
+- A6 registry overstatement: not applicable. measure/tracks.md lines 4 to 8 holds the track row and names no security state as resolved. The plan evidence at plan.md lines 103 to 108 claims the W2 layout work, and that work is green in this run.
+
+Independent commands (each gate run with no shell redirection, output read from the tool result):
+- cd dashboard && npm audit — found 0 vulnerabilities, exit 0. Run twice.
+- One heavy-run of cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1 — exit 0, 9 test files, 82 tests passed. The count rose from 74 at the previous round because it adds the 8 layout tests.
+- cd dashboard && npx eslint lib/exporters --max-warnings 0 — exit 0, no output.
+- git diff 68e379db..fa565d90 -- dashboard/package.json dashboard/package-lock.json — no output. The same holds for 5421c3aa..fa565d90.
+
+Change under review (commits c7ac610a and fa565d90):
+- The product change is one CSS-only file. git diff on the template and on html-exporter.ts prints nothing. The base .nav-lessons rule becomes ordinary flow, a wide media query makes a bounded sticky sidebar beside main, and one scroll-margin rule covers anchor targets. No selector name, class or attribute in the template changed.
+- External loads: the added lines name no src, href, url(, @import or http address, except two in-document anchor selectors at html-exporter-layout.test.ts:79 and :190.
+- User data into CSS: shared-styles.ts holds one fixed constant, and html-exporter.ts:132 and :164 write that constant into the shell style block. No lesson or project text reaches the stylesheet.
+- The raw css sink still receives nothing, so template line 9 emits nothing. F3 stays a Phase 3 scope rule.
+- No new sink: the added lines hold no innerHTML, eval, writeFileSync or network call, and no new triple-stache raw sink.
+
+Verification of the rendered result:
+- My in-memory probe at HEAD renders 1, 3, 5 and 30 English synthetic lessons through file:// and reports 0 remote src or href values, 0 script elements in head, 0 elements with an on attribute, no data:text/html, no javascript:, no url() with a protocol, no @import and no duplicate ids.
+- html-exporter-layout.test.ts blocks every request in its context, so a real Chrome run proves the layout with no network. The Red capture at mid-red-p2-w2-68e379db.log line 15 records exit 1 with 4 failed, R1 nav.right 1272 against main.left 8, R2 and R3 coveredByNav true and R4 coveredByNav true, and the same line records exit 0 and 8 passed after the fix.
+- A Unicode-range scan of html-exporter-layout.test.ts, shared-styles.ts and fixtures/digital-lessons.ts returns 0 Thai characters for each. The new test opens no lesson file.
+
+Findings and items:
+- No contest reached this run. The previous result holds no open finding, because F1 closed there and F2 to F5 went to measure/tech-debt.md, so no item is kept and none is withdrawn.
+- F2 to F5 stay outside this re-review. The delta touched neither the hostile fixture nor the sanitizer: html-exporter.ts and the fixtures have no diff from 68e379db.
+- Round count: this run is round 3 of the phase, so no new finding is a late finding. This run raises no new finding at all, so no item goes to measure/tech-debt.md and no fix round opens.
+- Handoff note: the Phase 2 User Manual Verification task is still open. Its record of test-strategy.md section 4.9 must open one exported file through file:// and check a real pointer drag, because the new layout contract ran in a synthetic page and not in the dashboard flow.
+
+Gate result: PASS. blocking_findings empty, all violation arrays empty.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+commits: none
+tests_run: exporter suite through one heavy-run exits 0 (9 files, 82 tests); eslint lib/exporters --max-warnings 0 exits 0; npm audit found 0 vulnerabilities, twice; one in-memory jsdom probe of 1, 3, 5 and 30 lessons and a Thai scan of the changed files
+files_changed: measure/runs/interactive_digital_export_20260408/review-b-p2-r3-fa565d90.json and .log
+plan_updates: none
+known_failures: none
+dispositions: none
+handoff: Audit PASS on fa565d90. The W2 change is CSS-only in one constant stylesheet, it adds no external load, no user data into CSS, no dependency change and no new sink, and the four layout contracts and four guards are green in real Chrome. No new finding and no contest. Next role: Phase 2 User Manual Verification, which must open one exported file through file:// and check a real pointer drag after the new sidebar layout.
+END_MEASURE_AGENT_RESULT

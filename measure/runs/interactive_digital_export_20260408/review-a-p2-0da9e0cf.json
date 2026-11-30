@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]",
+  "baseline_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "audited_head_sha": "0da9e0cf6a88307c74ac6a069fee428e39d315b4",
+  "status": "fail",
+  "summary": "The exporter suite passes. Two wrong-result findings remain: a drag between lessons can score an unrelated pair, and the lesson navigation is not a sidebar.",
+  "blocking_findings": [
+    "F1 [Blocker] W — dashboard/lib/exporters/html-exporter.ts:146-151 and dashboard/templates/digital/lesson-interactive.html:306-329: the exported multi-lesson HTML accepts a drag from another lesson. The drop handler resolves the source number against the target lesson. Repro: drag word 1 (dog) of fullLesson onto definition b (water from the sky) of secondLesson. The target lesson marks its own word 1 (roof) and definition b as matched, and Submit reports Score: 1 / 6. No action selected roof. Bind the drag source to its lesson and reject a drop from another lesson. Test both same-lesson and cross-lesson drops.",
+    "F2 [Blocker] W — dashboard/lib/exporters/html-exporter.ts:136-164 and dashboard/lib/exporters/shared-styles.ts:18-50: the exported multi-lesson HTML places the lesson links in a default block above main, not in a sidebar as spec.md:56 and plan.md:81 require. Repro: export fullLesson and secondLesson. The outer nav has no class, no positioning rule and computed display block. Apply a responsive sidebar layout to the outer nav and retain the anchor targets. Verify it in the pending browser check."
+  ],
+  "nonblocking_findings": [
+    "F3 [Major] D — dashboard/lib/exporters/__tests__/html-exporter.test.ts:279-291: G7 cannot detect a sanitizer that escapes the exact blank marker too. Repro: replace the exact marker in the rendered hostile fixture with escaped angle brackets. All six inputs, zero first-paragraph blanks and one first-paragraph input still satisfy the assertions, although the marker appears as text and the input trails the sentence. Assert the input position and the absence of literal marker text. Add the entity and nested-tag cases.",
+    "F4 [Nit] D — dashboard/lib/exporters/__tests__/html-exporter.test.ts:305-314: G8 starts with an unchecked lesson 1 radio and checks lesson 2 only. It cannot prove that a prior selection survives. Repro: run the test without line 313; its final assertion still passes. G4 already checks the separate group names; the live positive control in this review also passes. Select lesson 1 first, then lesson 2, and check both values.",
+    "F5 [Nit] D — dashboard/lib/exporters/__tests__/html-exporter-edge.test.ts:131-142 and plan.md:87: E8 derives its limit from the current implementation files, not a measured export baseline. Repro: increase the template size and the limit grows with it. The Green log does not record the measured export size that E8 and D3 promise. This review measured 662037 bytes for 30 copies of fullLesson. Record the baseline in the log and use a stable gross-growth ceiling.",
+    "F6 [Nit] D — plan.md:80,92 and the Phase 2 Red and Green logs: the retry notes pin the count of 69 tests and the logs use status: pass instead of status: complete. Repro: read those lines and compare with contracts.md:8-24. The counts match the actual current run, so this is record drift risk, not a false claim. Cite the logs without the pinned counts at the next record change."
+  ],
+  "evidence": [
+    "phase_base_sha is 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832; role_base_sha and audited_head_sha are 0da9e0cf6a88307c74ac6a069fee428e39d315b4. HEAD matched at entry and before the result.",
+    "One requested heavy-run of lib/exporters/__tests__/ exited 0: 7 files and 69 tests passed. No full suite rerun.",
+    "The exact phase diff has ten paths and only one new product file. The print files, template, schema and three Phase 1 tests have no diff. The Red test diff from b7e66c94 to c288c716 is empty.",
+    "Graph caller queries for all three new exports returned no matches. The graph predates the phase; source search confirms that only tests call generateStandaloneHtml and only the exporter calls its two helpers. Phase 4 owns Next route wiring.",
+    "The first call from an empty cwd throws an error naming lesson-interactive.html; a subsequent call after a successful load uses the non-development cache. No actual Next route exists in Phase 2.",
+    "Entity and nested-tag probe: literal entity strings remained literal; the nested b tags remained text; the exact marker produced the inline input. A spaced marker and an entity-encoded marker remained text. Two exact markers leave the second blank, which is prior Phase 1 debt.",
+    "The radio positive control retained checked radios in both lessons. Choosing the other option in lesson 2 cleared only the first option of its own question.",
+    "Cross-lesson drag probe dispatched dragstart and drop against the real inline handlers with a DataTransfer recorder: dog -> water from the sky marked roof and the definition as matched; lesson 2 score 1 / 6, no jsdom errors.",
+    "The lesson link list contains the two expected anchors. Its computed display is block, and no CSS selector targets the outer nav.",
+    "The marker-loss mutant kept the six fill inputs, zero first-paragraph blank nodes and one first-paragraph input. The marker appeared literally. The missing-shell mutant caused must() to throw Expected element matching .digital-export.",
+    "The Red captures show the unresolved exporter module, including the two-file retry. The Green captures report 32 Phase 2 tests and 69 exporter tests passing. The full-suite capture ends WRAPPER_EXIT=0 with 208 passed files.",
+    "The Green coverage capture labels html-exporter.ts lines 100%, branches 87.5%. Mutants M1-M10 have nonzero exits in mutants.txt. The audit capture reports zero vulnerabilities; the build capture lists generated routes.",
+    "No workflow scripts, contract tests or registry files changed. No A3 digit-only assertion or A5 false test-exit claim was found in the current phase. The manual browser record remains open as planned."
+  ],
+  "commands": [
+    "git rev-parse HEAD 5421c3aa; git log --oneline 5421c3aa..HEAD; git diff --name-status 5421c3aa..HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1'",
+    "repo-graph callers graph.db generateStandaloneHtml; repo-graph callers graph.db sanitizeFillSentence; repo-graph callers graph.db loadLessonTemplate",
+    "rg -n 'generateStandaloneHtml|sanitizeFillSentence|loadLessonTemplate' dashboard --glob '*.ts' --glob '*.tsx'",
+    "git diff b7e66c94..c288c716 -- dashboard/lib/exporters/__tests__",
+    "git diff 5421c3aa..0da9e0cf --stat; git diff 5421c3aa..HEAD -- measure/tracks/interactive_digital_export_20260408/plan.md",
+    "Read ~/.cache/ide-p2-green/{mutants,coverage,project-tests,green,exporter-folder,audit,build}.txt and ~/.cache/ide-p2-red/red-retry.txt.",
+    "cd dashboard; npx tsx -e (in-memory export probes for cross-lesson drag, radio selection, nav computed style, sentence entities and nested tags, marker-loss and missing-shell mutants, empty array, missing template and 30-lesson byte length).",
+    "git rev-parse HEAD; git status --short -- dashboard/lib/exporters dashboard/templates/digital"
+  ],
+  "changed_files": [
+    "dashboard/lib/exporters/__tests__/fixtures/digital-lessons.ts",
+    "dashboard/lib/exporters/__tests__/fixtures/load-page.ts",
+    "dashboard/lib/exporters/__tests__/html-exporter-edge.test.ts",
+    "dashboard/lib/exporters/__tests__/html-exporter-keys.test.ts",
+    "dashboard/lib/exporters/__tests__/html-exporter-tap.test.ts",
+    "dashboard/lib/exporters/__tests__/html-exporter.test.ts",
+    "dashboard/lib/exporters/html-exporter.ts",
+    "measure/runs/interactive_digital_export_20260408/jr-green-p2-c288c716.log",
+    "measure/runs/interactive_digital_export_20260408/mid-red-p2-a39e433b.log",
+    "measure/tracks/interactive_digital_export_20260408/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The main export works, but the cross-lesson drag probe gives an undeserved score and html-exporter.ts:138 emits an unstyled navigation list."},
+    {"axis": "test_meaning", "score": 3, "evidence": "All ten recorded mutants die, but the marker-loss mutant survives the checks at html-exporter.test.ts:285-288."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff adds only the planned exporter, tests, fixtures and records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The saved suite and coverage captures establish the gate claims, but the Green log omits the promised 30-lesson size."}
+  ]
+}

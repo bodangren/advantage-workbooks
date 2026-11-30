@@ -1,0 +1,37 @@
+Measure Review A — Phase 2
+Route: openai/gpt-6.2-sol#high
+phase_base_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832
+role_base_sha: 0da9e0cf6a88307c74ac6a069fee428e39d315b4 (HEAD at entry)
+audited_head_sha: 0da9e0cf6a88307c74ac6a069fee428e39d315b4
+Reviewed the exact phase diff, plan, spec, strategy, Red retry and Green log.
+
+Independent test:
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1'
+Exit 0. 7 files, 69 tests passed. No full suite run by this role.
+
+Independent probes (npx tsx -e in dashboard, no repository mutations):
+- Cross-lesson drag: dispatch dragstart on lesson 1 word 1 and drop on lesson 2 definition b, with the same DataTransfer recorder. Source dog, target water from the sky, local word roof. Actual result: source class match-word, local word class match-word matched, target class match-definition matched; Submit Score: 1 / 6, errors []. W.
+- Outer navigation: nav[aria-label=Lessons] has no class and computed display block. CSS has no applicable layout rule. The anchors resolve, but the navigation is above the lessons, not a sidebar. W.
+- Blank marker: entities stayed literal; nested b tags stayed text while the exact marker became an input. The spaced marker and entity-encoded marker stayed text. The second exact marker in a sentence remains a blank (existing Phase 1 debt).
+- Marker-loss mutant: escaped angle brackets of the exact marker in the rendered hostile fixture. G7 observes six inputs, zero first-paragraph blanks and one first-paragraph input. Actual text is '1. The <span class="blank"></span> sleeps. ' and the input is the last element. D.
+- Missing-shell mutant: replaced digital-export with missing-export; must() threw 'Expected element matching .digital-export'.
+- Real radio positive control: first and second lesson options remain checked (true, true); alternate option in lesson 2 gives true, false, true. G8 itself starts unchecked. D.
+- Empty array: no script. 30 fullLesson copies: 662037 bytes.
+- Missing template: first call from /tmp/opencode throws 'Digital lesson template not found: /tmp/opencode/templates/digital/lesson-interactive.html'. Cached template works after changing cwd following successful render.
+
+Gate evidence: saved Red and retry captures fail on the unresolved import. Green and full-suite captures show pass; full-suite WRAPPER_EXIT=0. Named coverage row shows 100% lines and 87.5% branches. Mutants.txt reports M1-M10 killed. Audit capture reports zero vulnerabilities. The three Phase 1 tests and print files are unchanged. Graph is stale (three caller queries had no matches); source grep confirms no production caller yet. Phase 4 owns Next route proof. Browser verification is open. HEAD was unchanged before writing the result.
+
+PM cap disposition: W findings F1, F2 to Green in one bounded fix round. D findings F3-F6 to tech debt. No code, tests, plan or registry files changed by Review A.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+commits: none
+tests_run: one heavy-run of lib/exporters/__tests__/ exits 0 (7 files, 69 tests); independent in-memory probes identify F1 and F2
+files_changed: measure/runs/interactive_digital_export_20260408/review-a-p2-0da9e0cf.json and .log
+plan_updates: none
+known_failures: F1 cross-lesson drag mis-scores lesson 2; F2 missing sidebar layout
+handoff: Audit FAIL; route F1 and F2 to Green for one fix round and F3-F6 to tech debt. Browser check remains open.
+END_MEASURE_AGENT_RESULT

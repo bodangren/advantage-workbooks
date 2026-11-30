@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]",
+  "baseline_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "phase_base_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "audited_head_sha": "0da9e0cf6a88307c74ac6a069fee428e39d315b4",
+  "status": "pass",
+  "summary": "I found 0 W items and 6 new D items. The API matches spec section 4. The exported file opens offline in Chrome 157 at 1280x800 and at 820x1180, with no page error and no horizontal scroll. The Phase 1 behaviors (tap, retry, partial keys, orphan keys, drag, per-lesson score) pass 53 checks in the full document, touch and desktop. The nav works but is a bare list. It is not a sidebar, its links are 17px high, and it shows no current lesson. The browser print is readable but not laid out for paper. No wrong score, wrong content, or broken control reaches a student.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit, D] review-c: The Lessons nav is a bare list, not a sidebar, and its links are 17px high. Repro: render fullLesson, secondLesson, and a third lesson with generateStandaloneHtml, then open the file in Chrome 157 at 1280x800 and at 820x1180. A Times-font bullet list of default blue links sits at the top left (left 8px; the lesson column starts at 152px on desktop). Each link is 17px high on touch and on desktop. For 10 lessons (ten-lessons.html) the list is 180px high and lesson 1 starts at y=212. Cause: html-exporter.ts:136-144 emits a bare nav and ul, and shared-styles.ts has no nav rule (.digital-sidebar styles only the per-lesson label). Spec section 4 and plan Task 2 say 'sidebar navigation list'. Why D: each link scrolls to its lesson (links 1 to 3, touch and desktop, h1 in view), so no exported value is wrong. Fix: style the nav and give each link min-height 2.75rem, as the cards have, with a named test.",
+    "F2 [Nit, D] review-c: The nav shows no current lesson, and no lesson links back to it. Repro: open three-lessons.html, press Tab twice, press Enter on link 2. The page holds 0 aria-current attributes, the nav has position static, and 0 links sit inside a lesson. After the jump the nav is 2429px above the view. For 10 real lessons at 820px wide the page is 35,779px high, about 30 screens. Why D: Home and scrolling reach the list, and no exported value is wrong. Fix: a sticky nav, or a 'Back to lessons' link in each lesson, with aria-current set from :target or a script.",
+    "F3 [Nit, D] review-c: Q9 judgement on the repeated h1 and the 'Lesson navigation' landmark. Chrome accessibility tree of 10 real lessons (primary/origins-3.1-a0): 1 navigation 'Lessons', 10 navigations 'Lesson navigation' that hold only the text 'Lesson N of 10', 60 named regions (6 names, 10 times each), 10 h1, and no document-level h1. A one-lesson export keeps 1 text-only 'Lesson navigation' landmark. Verdict: the repeated h1 is acceptable, because each lesson is a section. The text-only nav is not a navigation, and a landmark list gets N dead ends beside the real nav. F12 (Phase 1, in tech debt) names the same line (lesson-interactive.html:10-12). Phase 2 raises its cost to N. Why D: the content stays readable and no value is wrong. Fix: render the label as a p, and name each section#lesson-n with aria-labelledby, with a named test.",
+    "F4 [Nit, D] review-c: The browser print of the page is readable but not laid out for paper. Repro: Chrome 157, print media, A4, default settings (no background graphics), three-lessons.html. The output is 7 pages. The comprehension card splits after question 2 (page 1 to 2). The heading 'Lesson 3 of 3 / Weekend Plans' sits alone at the foot of page 4. Lessons do not start on a new page. 'Submit and Check' prints as a ghost: its text is white (rgb 255,255,255) and Chrome drops the blue background. The unstyled nav list prints at the top. Why D: the spec names desktop and tablet screens, and the print PDF path exists. shared-styles.test.ts:106-113 bans page-break-*, break-before, break-after, and @page, so a page break per lesson needs that test amended first. Fix: a @media print block with break-inside: avoid on .activity-card and a hidden .submit-button and nav.",
+    "F5 [Nit, D] review-c: generateStandaloneHtml validates no input, and its JSDoc omits the errors. The JSDoc (html-exporter.ts:119-126) has no @throws line, no cwd note, and no empty-array note. Verified: with cwd at the repo root, the first call throws 'Digital lesson template not found: <root>/templates/digital/lesson-interactive.html' (a good message, undocumented). readLesson returns unvalidated JSON (filesystem.ts:181). A fill item with no sentence throws 'TypeError: Cannot read properties of undefined (reading split)'. A lesson with no lesson_title in an export of 2 or more lessons throws '(reading replace)'. Neither error names the lesson. A lesson_title of '' (the schema allows it) gives a zero-width nav link that holds a Tab stop. A projectMeta without levelNumber gives '<title>Origins undefined</title>'. Why D: 0 of 73 shipped lessons fail WorkbookLessonSchema, 0 have an empty title, and the types forbid these inputs. Fix: the Phase 4 route runs WorkbookLessonSchema.safeParse and answers 400; add the @throws line.",
+    "F6 [Nit, D] review-c: The match keys of the fullLesson and secondLesson fixtures pair words with the wrong meanings. A manual verifier then sees 'wrong' on a correct pair. Repro: fixtures/digital-lessons.ts:59-64 and :89. The key '1. c, 2. a, 3. d, 4. b' maps dog to 'a place with trees'. A shipped lesson (primary/origins-3.1-a0, lesson 1) has a key that matches the meaning (1-f maps city to 'A large town.'). Why D: fixtures are test tooling, and the data shape is correct. The Task 7 record needs the key, not the meaning. Fix: state in the verification note that the verifier follows the key, or change the key with the Red role, because the K-group tests read letters."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned 0da9e0cf6a88307c74ac6a069fee428e39d315b4 at entry and at the end. git status --porcelain on dashboard/lib, dashboard/templates, dashboard/package.json, and measure/tracks was empty at the end. The brief gave baseline_sha 5421c3aa and no separate role_base_sha, so I read the whole phase delta 5421c3aa..HEAD.",
+    "Scope: git diff --stat 5421c3aa..HEAD (excluding measure/runs) lists 8 files: html-exporter.ts (168 lines, the only product file), 5 test and fixture files, and plan.md. No template, shared-styles, schema, print, or package file changed. No product file imports html-exporter yet (grep: only the test files), which is expected before Phase 4.",
+    "Applicability: test-strategy.md section 4.9 marks Review C as Yes for Phase 2 (shell, nav, exported function contract, activity rules in the full document, Q9). The phase adds no route or endpoint, so route parity and error responses apply only to the function contract. The route belongs to Phase 4.",
+    "Classification under the PM cap of 2026-11-29: W is an exported file that is wrong for a user, and W blocks. D is tech debt with a repro. I found 0 W items. This is round 1 of Phase 2, and no CONTEST item arrived, so I withdrew nothing and kept nothing. I did not re-raise the Phase 1 D items (F7b, F12, F13, F15, F18, F19, F20, F21, F26); F3 extends F12 and says so.",
+    "Fixture render: tsx -e inline code called generateStandaloneHtml on fullLesson, secondLesson, and a third lesson (noKeyLesson, title 'Weekend Plans') and wrote /home/daniebo/.cache/ide-p2-review-c/three-lessons.html. Other files there: one-lesson, zero-lessons, ten-lessons, long-titles, empty-title, key-variants, and 3 files with real lessons. All opened through file:// with the context offline.",
+    "Shell, 12 loads (6 documents, desktop 1280x800 and touch 820x1180 with hasTouch and isMobile): lang 'en', characterSet UTF-8, compatMode CSS1Compat, viewport 'width=device-width, initial-scale=1', title 'Origins 3.1', 1 style, 1 script per lesson, 0 page errors, 0 non-file requests, scrollWidth equals clientWidth. Zero lessons give a blank valid page (3,674 bytes, 0 nav, 0 script), as strategy D5 says.",
+    "Layout: 3 lessons give 1 nav 'Lessons' (3 links) and 3 text-only navs, 3 h1, 18 regions, 6664px page height. 1 lesson gives no Lessons nav, 1 text-only nav 'Lesson 1 of 1', 2429px. The lesson column is 976px wide and centered on desktop (left 152), and 756px at left 32 on touch. The nav list is at left 8 and is 17px per link in a serif font.",
+    "Nav and keyboard, desktop and touch: Tab 1 to 3 reach the nav links, Tab 4 to 6 the 3 radio groups, then the match cards (3px solid focus outline rgb(29,78,216)) and the fill inputs. Enter on link 2 sets #lesson-2 with the section top at 0, focus on BODY, and the next Tab inside lesson 2. Click or tap on links 1, 2, and 3 puts each h1 in view. Submit takes focus after 20 Tab presses (Chrome default ring, 46px high), and Enter shows 'Score: 0 / 12'.",
+    "Phase 1 behaviors in the full 3-lesson document, Chrome touch and desktop: 35 checks, 0 failures. Lesson 2: right pair matched; wrong pair flashes then clears after 1.5 s; Submit 1 gives 'Score: 3 / 6' with 4 marked cards; a tap on a marked word selects it and clears the mark; the retry reaches 'Score: 6 / 6' and 'All pairs matched'. Radio isolation holds (0, 2, 0 checked in lessons 1, 2, 3). Lessons 1 and 3 stay untouched. Lesson 3 without keys pairs neutrally and shows 'No scored activities in this lesson.' Real HTML5 drag in desktop Chrome pairs a word onto a definition and a definition onto a word, and a drop on a matched card does nothing.",
+    "Key variants in one document (partial, orphan, full keys), Chrome touch and desktop: 18 checks, 0 failures. Partial key: 'Score: 5 / 5', the unkeyed pair stays paired, the unkeyed blank carries no aria-invalid. Orphan keys: data-has-key false, no match or fill summary, 'Score: 0 / 3' from the MC items only. Full key: 'Score: 0 / 12' with 4 words marked.",
+    "Print: Chrome 157, emulateMedia print, page.pdf A4 with printBackground false and true. 3 lessons give 7 pages and 10 lessons give 21 pages. The page images (pdftoppm, /home/daniebo/.cache/ide-p2-review-c/print-sheet-3.png) show split cards, a stranded lesson heading, and a ghost Submit label (finding F4). All content prints.",
+    "File size: 1 lesson 25,557 bytes; 3 lessons 67,467; 10 fixture lessons 217,141. Real lessons (read-only, in memory): the first 10 lessons of primary/origins-3.1-a0 give 270,460 bytes, and the 14-lesson projects give 352,712 to 379,000 bytes. Each added lesson costs about 21 KB (20,955 bytes between 1 and 3 fixture lessons), mostly template and script. Chrome loads the 10-lesson real file in 42 ms on touch. A render takes about 1 ms after the first call (21 ms with the template compile).",
+    "Real content survey (counts only, English fields): 6 projects and 73 lessons, 0 schema failures, 0 exporter throws, 0 empty titles, 0 duplicate titles in a project, 0 text fields with markup or ampersand. Fill sentences: 281 hold the blank marker, 8 hold a literal run of underscores (adventures-1.0-a1, lessons 1 and 2), 3 hold no blank. A sentence with underscores shows the underscores and an input after the sentence; the student can answer, so this is not W and not a finding.",
+    "API contract: the signature generateStandaloneHtml(lessons: WorkbookLesson[], projectMeta: ProjectMetadata): string matches spec section 4 and has no options argument. The input types are the z.infer type of WorkbookLessonSchema and the ProjectMetadata interface (filesystem.ts:8-15, imported as a type only). The function is synchronous, never mutates its input (test E6), and returns the same string for the same input. An empty array gives a valid shell. Error probes are in F5.",
+    "Tests: heavy-run.sh with 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1' gave 4 files and 32 tests passed. This matches the Green log jr-green-p2-c288c716.log (GREEN exit 0, 4 files). I did not re-run the mutants M1 to M10; the Green log records them.",
+    "Strategy 4.9 browser record map: check 1 (offline, both lessons) run; check 2 (820x1180, no horizontal scroll) run; check 3 (real drag) run on desktop Chrome, touch drag not run; check 4 (tap and click) run; check 5 (nav anchors) run; check 6 (keyboard to nav, cards, Submit, focus ring) run; check 7 (score per lesson) run. Not run: Firefox (snap Firefox 149 could not write a screenshot), Safari, iPadOS, a physical tablet, a screen reader. Chrome touch emulation is not a real iPad.",
+    "Tooling notes: the write tool refused a scratch file in /home/daniebo/.cache/ide-p2-review-c/ and in a second scripts folder. The shell refused commands with a greater-than character (also inside =>, >= and >). I ran inline node -e and tsx -e probes without arrow functions and wrote no scratch file. I did not work around either block. Files in the cache folder came from the probes (html, png, pdf). dashboard/AGENTS.md (Next.js rules) needs no action, because I wrote no code. I printed no Thai text."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 5421c3aa; git log --oneline 5421c3aa..HEAD; git diff --stat 5421c3aa..HEAD -- . ':!measure/runs'; git status --porcelain dashboard/lib dashboard/templates dashboard/package.json measure/tracks",
+    "cd dashboard && npx tsx -e <inline: generateStandaloneHtml on fixtures, wrote three-lessons, one-lesson, zero-lessons, ten-lessons, long-titles, empty-title .html> — sizes 25,557 / 67,467 / 3,674 / 217,141 bytes",
+    "node -e <inline: Chrome 157 headless via playwright-core, 6 documents x 2 viewports, shell facts, layout, landmarks, screenshots> — 12 loads, 0 errors, 0 non-file requests",
+    "node -e <inline: keyboard order, Enter on nav link, tap and click on nav links, link sizes, Submit focus ring, desktop and touch> — all as in the evidence",
+    "node -e <inline: print media, page.pdf A4 with and without background graphics>; pdfinfo; pdftoppm -r 45; python3 -I PIL contact sheet — 7 and 21 pages",
+    "node -e <inline: full-document behavior probe, 3 lessons, touch and desktop, real HTML5 drag on desktop> — ok=35 fail=0",
+    "cd dashboard && npx tsx -e <inline: key-variants.html with partial, orphan, full keys>; node -e <inline: same probe on it, touch and desktop> — ok=18 fail=0",
+    "cd dashboard && npx tsx -e <inline read-only survey of primary/ and secondary/: schema parse, exporter run, field and sentence counts, project sizes> — 73 lessons, 0 failures",
+    "cd dashboard && npx tsx -e <inline: real lessons exported, size, render time> — 270,460 bytes for 10 lessons; node -e <inline: load time, ariaSnapshot> — 42 ms, landmark counts",
+    "cd dashboard && npx tsx -e <inline: API error probes: empty array, fill item without sentence, no lesson_title, no levelNumber, cwd at repo root>",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=600 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1' — 4 files, 32 passed",
+    "firefox --headless --screenshot <file> — no screenshot written (snap confinement); Firefox not run",
+    "git rev-parse HEAD — final confirmation: 0da9e0cf6a88307c74ac6a069fee428e39d315b4"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-c-p2-0da9e0cf.json",
+    "measure/runs/interactive_digital_export_20260408/review-c-p2-0da9e0cf.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "contract_applicability": "applicable",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [
+      "/home/daniebo/.cache/ide-p2-review-c/three-lessons-desktop-top.png",
+      "/home/daniebo/.cache/ide-p2-review-c/three-lessons-tablet-top.png",
+      "/home/daniebo/.cache/ide-p2-review-c/three-lessons-desktop-full.png",
+      "/home/daniebo/.cache/ide-p2-review-c/three-lessons-tablet-full.png",
+      "/home/daniebo/.cache/ide-p2-review-c/ten-lessons-tablet-top.png",
+      "/home/daniebo/.cache/ide-p2-review-c/long-titles-tablet-top.png",
+      "/home/daniebo/.cache/ide-p2-review-c/three-after-nav3-tablet.png",
+      "/home/daniebo/.cache/ide-p2-review-c/real-adventures-fill.png",
+      "/home/daniebo/.cache/ide-p2-review-c/print-sheet-3.png"
+    ],
+    "accessibility_snapshots": [
+      "Chrome ariaSnapshot of /home/daniebo/.cache/ide-p2-review-c/real-origins-10.html (touch 820x1180): 1 navigation 'Lessons', 10 navigation 'Lesson navigation', 60 regions"
+    ],
+    "interactions": [
+      "Chrome 157 headless through playwright-core, offline, file:// only: touch tap at 820x1180 (hasTouch, isMobile) and mouse click at 1280x800 on the nav links, the match cards, the radios, the fill inputs, and Submit; real keyboard Tab order and Enter; real HTML5 drag on desktop; print media PDF. 53 behavior checks, 0 failures. No repo file was written."
+    ]
+  },
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Chrome 157 probes (53 checks, 0 failures) show the exported document scores and pairs right on touch and desktop; the nav is a bare list (html-exporter.ts:136-144) and invalid input throws an untyped TypeError."},
+    {"axis": "test_meaning", "score": 4, "evidence": "heavy-run.sh vitest on lib/exporters/__tests__/html-exporter gives 4 files and 32 passed, and G5 pins the nav links, but no test reads the nav look, the link size, or the landmark names (jsdom has no layout)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat 5421c3aa..HEAD (excluding measure/runs) lists html-exporter.ts as the only product file, plus 5 test and fixture files and plan.md; no template, CSS, schema, or print file changed."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each claim has a probe count, a size in bytes, a file:line, or a command result, and the print and layout claims have PNG and PDF files in /home/daniebo/.cache/ide-p2-review-c/."}
+  ]
+}

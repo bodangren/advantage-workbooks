@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]",
+  "baseline_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "audited_head_sha": "fa565d907d0f99f14844022da21acf3aace25a58",
+  "status": "pass",
+  "summary": "Security stays applicable and this round passes. The delta 68e379db..fa565d90 is CSS-only product work (commit c7ac610a) plus one browser test file and record files. No external load, no user data into CSS, no dependency change and no new unsafe sink entered. The shared-screen stylesheet remains a fixed constant, so the raw css sink still receives nothing and the raw sentence sink still needs the Phase 3 scope rule. npm audit reports 0 vulnerabilities, and the exporter suite exits 0 with 9 files and 82 tests, which includes the four real-Chrome layout contracts and their four guards. No new finding and no contest reaches this run, so the late-finding stop rule holds.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "phase_base_sha 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832. The supplied role_base_sha equals the audited HEAD, fa565d907d0f99f14844022da21acf3aace25a58, and git rev-parse HEAD returns the same value. HEAD was unchanged at entry and before this result.",
+    "git status --porcelain shows no modified or untracked file under dashboard/lib/exporters, dashboard/templates, dashboard/package.json or dashboard/package-lock.json, so the audited HEAD is current for the Phase 2 scope.",
+    "security_applicability is yes: test-strategy.md line 20 rates Phase 2 high because lesson text goes into HTML through one raw sink and the file leaves the repository, and test-strategy.md line 318 lists security for Review B. The delta keeps that raw HTML output path.",
+    "git log --oneline 5421c3aa..HEAD lists the phase commits. git diff --stat 68e379db..fa565d90 lists 5 paths and 470 insertions with 2 deletions: the new browser test html-exporter-layout.test.ts (310 lines), shared-styles.ts (5 changed lines), two record logs and plan.md. git diff --stat 5421c3aa..fa565d90 lists 19 paths and 2341 insertions.",
+    "External loads: a grep of the added lines for src=, href=, url(, @import or http returns only two nav-anchor CSS selectors at html-exporter-layout.test.ts:79 and :190, which target in-document ids. My in-memory probe at HEAD renders 1, 3, 5 and 30 lessons and reports 0 remote src or href values, 0 script elements in head, 0 elements with an on attribute, no data:text/html, no javascript: and no duplicate ids.",
+    "User data into CSS: dashboard/lib/exporters/shared-styles.ts holds one fixed constant DIGITAL_EXPORT_CSS and getDigitalExportCss() returns it, so no lesson or project text reaches the stylesheet. html-exporter.ts:132 assigns the constant and html-exporter.ts:164 writes it into the shell style block. A grep of shared-styles.ts for url(, @import, http:// or https:// returns no hit.",
+    "The raw css sink still receives nothing: the exporter passes no css to the template, so templates/digital/lesson-interactive.html line 9 emits nothing. This is F3 unchanged, and Phase 3 must keep lesson data out of that slot.",
+    "Dependency changes: git diff 68e379db..fa565d90 -- dashboard/package.json dashboard/package-lock.json prints nothing, and the same holds for 5421c3aa..fa565d90. cd dashboard && npm audit reports found 0 vulnerabilities and exits 0, run twice in this session with no shell redirection.",
+    "No new unsafe sink: a grep of the added lines for innerHTML, outerHTML, insertAdjacentHTML, document.write, eval(, new Function, srcdoc, javascript:, data:text/html, child_process, spawn, writeFileSync, createWriteStream, fetch(, XMLHttpRequest and WebSocket returns no hit. A grep of the added lines for a triple-stache Handlebars raw sink returns no hit, and the only two raw sinks in the template stay at line 9 (css) and line 68 (sentence).",
+    "The product change is one CSS-only file: git diff 68e379db..fa565d90 -- dashboard/templates/digital/lesson-interactive.html prints nothing, and dashboard/lib/exporters/html-exporter.ts has no diff. The base .nav-lessons becomes ordinary flow, a wide media query makes a bounded sticky sidebar beside main, and a scroll-margin rule covers anchor targets. No selector name, class or attribute in the template changed.",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1 through one heavy-run exits 0 with 9 test files and 82 tests passed, with no shell redirection. The count rose from 74 at the previous round because it adds the 8 layout tests.",
+    "The layout test proves a real rendered result: html-exporter-layout.test.ts blocks every request in its context, sets the export HTML into real Chrome, and asserts rendered bounds, elementFromPoint hit tests, ordinary clicks and one wheel event at 1280x720, 820x1180 and 720x960. The Red capture measure/runs/interactive_digital_export_20260408/mid-red-p2-w2-68e379db.log line 15 records exit 1 with 4 failed, R1 nav.right 1272 against main.left 8, R2 and R3 coveredByNav true and R4 coveredByNav true, and the same line records exit 0 and 8 passed after the CSS fix.",
+    "The plan evidence at measure/tracks/interactive_digital_export_20260408/plan.md lines 103 to 108 claims the W2 browser layout work, and the run above is green at HEAD, so no claim outruns the implementation.",
+    "cd dashboard && npx eslint lib/exporters --max-warnings 0 exits 0 with no output.",
+    "A2 consent-blind publish gate: not applicable. A grep of the added lines case-insensitively for publish, draft, consent, anonym or is_public returns no hit, and no test flips a draft to a published status. The exporter renders practice content and adds no publish path.",
+    "A6 registry overstatement: not applicable. measure/tracks.md lines 4 to 8 holds the track row and names no security state as resolved. The security words in measure/tracks.md belong to other tracks and to history rows.",
+    "The new fixtures and the new test file hold 0 Thai characters: a Unicode-range scan of html-exporter-layout.test.ts, shared-styles.ts and fixtures/digital-lessons.ts returns 0 for each. The new test opens no lesson file, because it builds English synthetic lessons from the fixture module.",
+    "Error handling carries forward unchanged: html-exporter.ts has no diff this round, so the missing-template throw with no lesson data and the non-development cache stay as audited. Persistence and migration stay not applicable, because the exporter writes no file and opens no connection.",
+    "F2 to F5 stay outside this re-review. The orchestrator routed them to measure/tech-debt.md at the fix round, and the delta touched neither the hostile fixture nor the sanitizer: html-exporter.ts and the fixtures have no diff from 68e379db. The tech-debt row 2026-11-30 records all four Review B Phase 2 items with their repro paths.",
+    "The Phase 2 User Manual Verification task is still open. Its browser record of test-strategy.md section 4.9 must still check one exported file opened through file:// and a real pointer drag, because the new layout contract ran in a synthetic page and not in the dashboard flow.",
+    "Late-finding stop rule: this run is round 3 of the phase, so it raises no new finding at all. No item goes to measure/tech-debt.md in this run, and no fix round opens.",
+    "No contest reached this run: the previous result review-b-p2-r2-68e379db.json holds no blocking or nonblocking finding, because F1 was closed there and F2 to F5 were routed to tech-debt, so no item is kept and none is withdrawn."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 5421c3aa..HEAD; git diff --stat 68e379db..fa565d90; git diff --stat 5421c3aa..fa565d90",
+    "git status --porcelain",
+    "git diff 68e379db..fa565d90 -- dashboard/package.json dashboard/package-lock.json; git diff 5421c3aa..fa565d90 -- dashboard/package.json dashboard/package-lock.json",
+    "git diff 68e379db..fa565d90 -- dashboard/templates/digital/lesson-interactive.html dashboard/lib/exporters/html-exporter.ts (no output)",
+    "cd dashboard && npm audit (twice, both without shell redirection: found 0 vulnerabilities, exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1' (without shell redirection: exit 0, 9 files, 82 tests)",
+    "cd dashboard && npx eslint lib/exporters --max-warnings 0 (without shell redirection: exit 0, no output)",
+    "git diff 68e379db..fa565d90 -U0 then grep the added lines for src=, href=, url(, @import or http (only 2 in-document anchor selectors at html-exporter-layout.test.ts:79 and :190)",
+    "git diff 68e379db..fa565d90 -U0 then grep the added lines case-insensitively for publish, draft, consent, anonym or is_public (0 hits)",
+    "grep -n for the triple-stache token in dashboard/templates/digital/lesson-interactive.html (2 hits: line 9 css sink, line 68 sentence sink)",
+    "grep -n for css in dashboard/lib/exporters/html-exporter.ts (line 132 assigns getDigitalExportCss(), line 164 writes it into the shell style block); grep for url(, @import, http:// or https:// in dashboard/lib/exporters/shared-styles.ts (0 hits)",
+    "grep -niE for resolved, security or sanitiz in measure/tracks.md",
+    "node --import tsx --input-type=module -e with generateStandaloneHtml of 1, 3, 5 and 30 English synthetic lessons in jsdom over file://: remote src and href count, script placement, on-attribute count, data:text/html, javascript:, url() with a protocol, @import and duplicate ids (in-memory, no repository write)",
+    "node -e Unicode-range scan for U+0E00 to U+0E7F over html-exporter-layout.test.ts, shared-styles.ts and fixtures/digital-lessons.ts (0 Thai characters each)"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-b-p2-r3-fa565d90.json",
+    "measure/runs/interactive_digital_export_20260408/review-b-p2-r3-fa565d90.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "nvidia/stepfun-ai/step-5-preview#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The four layout contracts and their four guards pass at HEAD in real Chrome, and the Red capture at mid-red-p2-w2-68e379db.log line 15 records the same four failing at 68e379db with nav.right 1272 against main.left 8."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "html-exporter-layout.test.ts blocks every request in its context and proves the result from rendered bounds, elementFromPoint and ordinary clicks, not from CSS text."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 68e379db..fa565d90 lists 5 paths, and git diff 68e379db..fa565d90 -- dashboard/package.json dashboard/package-lock.json and over the template and html-exporter.ts print nothing."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim carries a command result or a file line, including the two npm audit runs, the 82-test heavy-run and the in-memory sink scan of the exported document."
+    }
+  ]
+}

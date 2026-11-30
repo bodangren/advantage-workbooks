@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+commits: none
+tests_run: layout file 8 passed; exporter filter lib/exporters/__tests__/html-exporter 6 files 45 passed; whole lib/exporters/__tests__ folder 9 files 82 passed. Two independent offline Chrome probes (file:// and setContent, English synthetic fixtures): exit 0, no horizontal clipping, nav beside main, independent nav scroll, anchors exposed at 2, 5 and 30 lessons and at 1280x720, 820x1180, 720x960. No full suite.
+files_changed: review-c-p2-r3-fa565d90.json and .log
+plan_updates: none
+known_failures: none on this HEAD. C-W2-r2 is withdrawn. One non-blocking nit: html-exporter-layout.test.ts:218-222 proves the nav height bound with a three-way alternative, so a future max-height loss could still pass.
+handoff: W2 is resolved, so route no blocker to Green. At wide viewports the nav is a sticky sidebar 16rem wide beside main, bounded to calc(100vh - 2rem) with overflow-y auto and its own scroll area. Below 48rem the nav is ordinary non-sticky flow above main. Anchor clicks expose the target h1, links keep 44 px, each lesson keeps a back link, a one-lesson and an empty export have no nav, and no probe shows horizontal clipping. Prior D items stay in the debt row at measure/tech-debt.md:40. The User Manual Verification task at plan.md:109 stays open and this review does not close it; my probes use synthetic English fixtures only and no lesson data was read. HEAD, role base and audited head are fa565d907d0f99f14844022da21acf3aace25a58, current at the final result. Phase base 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832.
+END_MEASURE_AGENT_RESULT

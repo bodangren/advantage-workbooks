@@ -1,0 +1,32 @@
+Final verdict: PASS.
+HEAD at entry and final inspection: fa565d907d0f99f14844022da21acf3aace25a58
+Phase base: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832
+Role base: fa565d907d0f99f14844022da21acf3aace25a58
+Review A/B/C, adversarial testing, and UX browser review: PASS at the exact HEAD. No test-only exception.
+All ten completed Phase 2 tasks cite ancestor commits. Commit scopes and Red-to-Green test immutability checks pass.
+PROJECT_LINT_EXIT=0
+PROJECT_CHECKS_EXIT=0
+PROJECT_AUDIT_EXIT=0 (0 vulnerabilities)
+PROJECT_BUILD_EXIT=0 (14 warnings in unchanged files)
+PROJECT_COVERAGE_EXIT=0 (html-exporter.ts: 100 percent lines, 90 percent branches)
+EXPORTER_FILTER_EXIT=0 (6 files, 45 tests)
+PROJECT_TESTS_EXIT=0 (210 files, 3784 tests, 1200.98 seconds, one full run, no exclusions or changed filter)
+Captures: /home/daniebo/.cache/ide-p2-accept/
+Artifact checks: protected print, schema, dependency, and Phase 1 test paths unchanged; forbidden-path and tap-drag scans have 0 hits.
+Browser evidence: 23 cited artifacts exist; machine records prove offline Chrome, drag isolation, tap, keyboard, absent-key, navigation, and per-lesson scoring behavior.
+A5: current Phase 2 claims match the independent gates and cited historical captures. A3/A4/A6/A7 framework surfaces did not change.
+The four unrelated tracked modifications remain preserved. No implementation, test, plan, or registry file changed.
+The checkpoint can close the manual verification task. Route the late D items named in the JSON to tech debt after acceptance.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+commits: none
+tests_run: PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; PROJECT_AUDIT exit 0 (0 vulnerabilities); PROJECT_BUILD exit 0; PROJECT_COVERAGE exit 0 (100 percent lines); exporter filter exit 0 (6 files, 45 tests); PROJECT_TESTS exit 0 (210 files, 3784 tests)
+files_changed: measure/runs/interactive_digital_export_20260408/phase-acceptance-p2-fa565d90.json; measure/runs/interactive_digital_export_20260408/phase-acceptance-p2-fa565d90.log
+plan_updates: none
+known_failures: none in the acceptance gates; deferred D items are listed in the JSON
+handoff: Close Phase 2 with the checkpoint as Phase 1 did. Record Review A F8/F9/F10, Review C C-W2-r3-N1, adversarial F1/F2, and UX G1 in tech debt after acceptance.
+END_MEASURE_AGENT_RESULT

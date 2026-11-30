@@ -1,0 +1,40 @@
+Review A, round 2, 2026-11-30
+Route: openai/gpt-6.2-sol#high
+phase_base_sha: 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832
+role_base_sha: 68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a
+audited_head_sha: 68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a
+HEAD matched at entry and before the final result.
+
+Independent gate: one heavy-run of cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1
+Exit 0. Test Files 8 passed (8); Tests 74 passed (74); no skip.
+No full suite rerun. Saved Green status and test capture match plan.md:102.
+
+W1: pass. Real Chrome same-lesson pointer drag marked both cards matched.
+Cross-lesson DragEvent probes used native DataTransfer. Both word-to-definition and definition-to-word directions left both lessons unchanged.
+The five new tests are unchanged from Red. Red capture has three intended failures.
+
+W2: fail. The following ordinary Chrome anchor clicks used generated English fixtures in offline pages.
+The page.setContent probes do not replace the open file:// manual gate.
+Viewport | lessons | nav height | title top to bottom after click | title covered
+1280x720 | 2 | 70 | 94.39 to 145.58 | no
+820x1180 | 5 | 158 | 94.39 to 145.58 | yes
+1280x720 | 30 | 686 | 94.39 to 145.58 | yes
+760x1024 | 30 | 1346 | 94.39 to 145.58 | yes
+Chrome elementFromPoint confirms the covered titles. No lesson JSON was opened.
+The nav is full width above main. The sticky layout covers the delivered lesson.
+F2 is a wrong result in changed product CSS. It qualifies for the PM wrong-result exception, subject to the round limit.
+F7 is a test gap and goes to debt unless the W2 fix covers it. F3-F6 already have debt records.
+No production, test or plan edit by this role.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]
+commits: none
+tests_run: heavy-run exporter folder exit 0 (8 files, 74 tests); Chrome local drag and anchor probes (drag pass, anchor layout fail)
+files_changed: review result JSON and log only
+plan_updates: none
+known_failures: F2 W2 sticky navigation covers lesson titles and most or all of the viewport with larger exports; the sidebar requirement remains unmet.
+handoff: Route F2 to Green under the wrong-result exception, subject to the round limit. Keep F7 and F6 as debt. W1 passes. Do not close the manual verification task.
+END_MEASURE_AGENT_RESULT

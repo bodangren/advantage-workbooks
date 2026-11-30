@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]",
+  "baseline_sha": "68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a",
+  "phase_base_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "role_base_sha": "68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a",
+  "audited_head_sha": "68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a",
+  "status": "fail",
+  "summary": "W1 passes. All 74 exporter tests pass. W2 still fails the sidebar requirement, and the new sticky navigation covers lesson content in Chrome.",
+  "blocking_findings": [
+    "F2 [Blocker] W — dashboard/lib/exporters/shared-styles.ts:21-26 and html-exporter.ts:138-168: the replacement navigation remains a full-width block above main, not a sidebar (spec.md:56). The sticky block also covers the selected lesson. Repro: export five English fixture lessons and open the document at 820 by 1180. Click the first lesson link. Chrome places the title at y=94.39 to 145.58 and the sticky nav ends at y=158. The title is behind the nav. At 1280 by 720 with 30 lessons, the nav covers 686 px of the 720 px viewport. At 760 by 1024 the nav is 1346 px high and covers the viewport. This is a wrong result in the changed product CSS, not a preference about appearance. Use a bounded, independently scrollable sidebar or a responsive navigation layout that leaves the lesson visible and keeps anchor targets clear. Verify with five and 30 lessons as well as two."
+  ],
+  "nonblocking_findings": [
+    "F7 [Nit] D — dashboard/lib/exporters/__tests__/html-exporter-fix.test.ts:197-203: W2-1 accepts any sticky rule as proof of a sidebar. The actual Chrome layout covers the lesson title while this test passes. Record the test gap as debt, or cover the layout in the W2 wrong-result fix. A browser assertion must measure the target title and the occupied nav area.",
+    "F6 [Nit] D — record drift remains in the new plan line 102 and both new role logs. The counts match the saved captures and the independent run. The logs still use status: pass instead of complete. The existing debt row at measure/tech-debt.md:40 covers the same finding."
+  ],
+  "evidence": [
+    "HEAD matched 68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a at entry and before the final result. The exact phase diff is 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832..68e379dbc549c0ff3f3e6a639c3d9639ae0fcb3a. The exact remediation diff is 0da9e0cf..68e379db.",
+    "The one requested heavy-run exited 0: 8 files, 74 tests, no skipped tests. No full suite or coverage rerun.",
+    "F1 resolved: template lines 310 and 318-320 carry and compare the lesson index. The W1 test runs both cross-lesson directions and the same-lesson guard. Independent Chrome interaction: a real pointer drag of lesson 1 word 1 to definition c marked both cards matched. Four cross-lesson event sequences using the native DataTransfer API (word-to-definition and definition-to-word in both directions) left both lessons' classes and aria-labels unchanged.",
+    "F2 remains open: independent offline Chrome probe with English fixtures and ordinary anchor clicks. Two lessons at 1280x720: nav width 1264, main width 1264, nav height 70, main starts at y=102. The title remains visible after a click. Five lessons at 820x1180: nav height 158; the clicked title is fully behind the nav, confirmed by elementFromPoint(). Thirty lessons at 1280x720: nav height 686. Thirty lessons at 760x1024: nav height 1346. In both cases the title is behind the nav. A separate anchor probe also reproduces the overlay for lesson 30.",
+    "W2 positive controls: the outer nav has a name and id, its anchors resolve, the link rule sets min-height: 2.75rem and each lesson has a Back to lessons link. The one-lesson and empty exports still have no nav links. The bug is layout, not missing markup.",
+    "Red capture ~/.cache/ide-p2-red3/red.txt shows three intended failures and 71 passes. Commit 57b3fd10 adds only the new test file. No test changes between 57b3fd10 and HEAD. Commit 49d1027a changes only the three permitted product files.",
+    "The current Green capture ~/.cache/ide-p2-green3/status.txt records exit 0 for exporter, lint, checks, build, audit and project_tests. project-tests.txt reports 209 files and 3776 tests passed. exporter.txt reports 8 files and 74 tests passed. These match plan.md:102. The earlier coverage evidence applies to the original implementation commit, not a new measurement on this HEAD.",
+    "F3-F6 dispositions: measure/tech-debt.md:40 records all four previous Review A D items and their evidence. The input and tests that caused F3-F5 are unchanged. No extra remediation request for those items.",
+    "The phase diff leaves the print renderer, both print templates, schema and three Phase 1 test files unchanged. The independent exporter test run includes all three Phase 1 files. The new CSS preserves their declared class, font and offline checks.",
+    "repo-graph caller queries for generateStandaloneHtml, sanitizeFillSentence, loadLessonTemplate and getDigitalExportCss returned no matches. The database predates Phase 2. Source search confirms that only tests call the new exporter, its two helpers have internal callers, and the CSS function has the exporter and Phase 1 tests as callers. No route wiring contract changes in this phase.",
+    "No orchestration script, contract test or track registry changed. W2 has nonempty nav, rule and height assertions. The Red capture proves a missing styling class and missing nav id fail. Counts are exact integers or labeled values, not bare digit searches.",
+    "The manual file:// verification task remains open at plan.md:103. The Chrome probes used page.setContent with offline mode, not the file:// gate. They do not replace that gate. No lesson data was opened."
+  ],
+  "commands": [
+    "git rev-parse HEAD 5421c3aa; git log --oneline 5421c3aa..68e379db; git diff --name-status 5421c3aa..68e379db; git diff 0da9e0cf..68e379db -- dashboard",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1' (output through Thai character filter, pipefail set)",
+    "cd dashboard && npx tsx -e (Playwright Chromium executable /usr/bin/google-chrome, page.setContent(generateStandaloneHtml(...)), offline viewport and ordinary anchor-click probes for 2, 5 and 30 synthetic lessons; measure nav and title bounds and document.elementFromPoint)",
+    "cd dashboard && npx tsx -e (Playwright Chromium, same-lesson locator.dragTo and four cross-lesson DragEvent sequences with native DataTransfer; compare card classes and aria-labels before and after)",
+    "repo-graph callers graph.db generateStandaloneHtml; repo-graph callers graph.db sanitizeFillSentence; repo-graph callers graph.db loadLessonTemplate; repo-graph callers graph.db getDigitalExportCss",
+    "rg -n 'generateStandaloneHtml|sanitizeFillSentence|loadLessonTemplate|getDigitalExportCss' dashboard/lib dashboard/app --glob '*.ts' --glob '*.tsx'",
+    "git diff --name-only 57b3fd10..68e379db -- dashboard/lib/exporters/__tests__; git diff 5421c3aa..68e379db -- dashboard/lib/template-renderer.ts dashboard/templates/primary_template.html dashboard/templates/secondary_template.html dashboard/lib/workbook-schema.ts dashboard/lib/exporters/__tests__/lesson-interactive-template.test.ts dashboard/lib/exporters/__tests__/shared-styles.test.ts dashboard/lib/exporters/__tests__/shared-styles-touch.test.ts",
+    "Read ~/.cache/ide-p2-red3/red.txt and ~/.cache/ide-p2-green3/{status,project-tests,exporter}.txt; compare the Red and Green logs and the Phase 2 plan",
+    "git diff --check 5421c3aa..68e379db; git rev-parse HEAD; git status --short -- dashboard/lib/exporters dashboard/templates/digital measure/tracks/interactive_digital_export_20260408 measure/tech-debt.md"
+  ],
+  "changed_files": [
+    "dashboard/lib/exporters/__tests__/fixtures/digital-lessons.ts",
+    "dashboard/lib/exporters/__tests__/fixtures/load-page.ts",
+    "dashboard/lib/exporters/__tests__/html-exporter-edge.test.ts",
+    "dashboard/lib/exporters/__tests__/html-exporter-fix.test.ts",
+    "dashboard/lib/exporters/__tests__/html-exporter-keys.test.ts",
+    "dashboard/lib/exporters/__tests__/html-exporter-tap.test.ts",
+    "dashboard/lib/exporters/__tests__/html-exporter.test.ts",
+    "dashboard/lib/exporters/html-exporter.ts",
+    "dashboard/lib/exporters/shared-styles.ts",
+    "dashboard/templates/digital/lesson-interactive.html",
+    "measure/runs/interactive_digital_export_20260408/jr-green-p2-c288c716.log",
+    "measure/runs/interactive_digital_export_20260408/jr-green-p2-r3-49d1027a.log",
+    "measure/runs/interactive_digital_export_20260408/mid-red-p2-a39e433b.log",
+    "measure/runs/interactive_digital_export_20260408/mid-red-p2-r3-0da9e0cf.log",
+    "measure/tech-debt.md",
+    "measure/tracks/interactive_digital_export_20260408/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The Chrome drag probe passes, but the five-lesson anchor probe at 820 by 1180 places the title behind the navigation."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The Red capture shows three intended failures, but html-exporter-fix.test.ts:203 lets a full-width sticky block satisfy W2-1."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Commit 49d1027a changes only three product files for W1 and W2."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The saved gate exits match plan.md:102 and the independent exporter run, but the W2 layout claim lacks a passing browser check."}
+  ]
+}

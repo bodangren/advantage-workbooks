@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]",
+  "baseline_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "audited_head_sha": "0da9e0cf6a88307c74ac6a069fee428e39d315b4",
+  "status": "fail",
+  "summary": "Security applicable. Injection safety holds: the sanitizer keeps only the exact blank marker and every other lesson field goes through Handlebars double-stache, so a hostile English fixture produces zero script, image, svg, on* and remote sinks. No dependency change and npm audit is clean. One W finding remains routed to Green: a drag that starts in one lesson and ends in another lesson sets a false wrong mark on a card of the target lesson that the student never touched.",
+  "blocking_findings": [
+    "F1 [Blocker] W — dashboard/templates/digital/lesson-interactive.html:306-330 and dashboard/lib/exporters/html-exporter.ts:146-151: the exported multi-lesson standalone HTML lets a drag payload cross the lesson boundary. The drop handler reads data-number from the drag and resolves it against the cards of the target lesson, with no check that the dragged card sits in the same section. Repro: in the memory probe of fullLesson plus secondLesson, dispatch dragstart on lesson 1 word 1 (dog, data-number 1) and drop on lesson 2 definition c (a path for cars). Lesson 2 marks its own word 1 (roof) wrong with the aria-label 'roof — wrong ✗' before any Submit, and the target definition carries wrong. The student never selected roof. Name the output: the standalone HTML that generateStandaloneHtml returns for two or more lessons of Origins 3.1. Bind the drag source to its own section and reject a drop whose target sits in another section. Test a same-lesson drop and a cross-lesson drop."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] D — dashboard/lib/exporters/__tests__/fixtures/digital-lessons.ts:161-168: the hostile fixture pins only six sentence rows, so the sanitizer bypasses named in the Phase 2 strategy (entity-encoded markers, uppercase tags, single-quoted attributes and a null byte) have no test. My in-memory probe shows sanitizeFillSentence survives all four: an entity-encoded marker stays literal text because escapeHtml escapes the ampersand first, '<SPAN CLASS=\"BLANK\"></SPAN>' and \"<span class='blank'></span>\" are escaped to text, and a null byte passes through into the exported text. No live element results. Repro: add the four rows to hostileLesson.vocab_fill and run lib/exporters/__tests__/html-exporter.",
+    "F3 [Major] D — dashboard/templates/digital/lesson-interactive.html:9: the shared template keeps a second raw sink {{{css}}} behind {{#if css}}. No lesson data reaches it today, because the exporter passes no css (test-strategy M4 and M2 pin this) and the exporter owns the one style block. Phase 3 must keep it that way; a lesson-derived value there would break out of the style block. The constraint is documented at dashboard/lib/exporters/html-exporter.ts:13-15. Repro: pass a css value built from a lesson field and reload the document.",
+    "F4 [Nit] D — dashboard/templates/digital/lesson-interactive.html:32,47,65: the exported file carries the answer keys as cleartext data-mc-key, data-match-key and data-fill-key attributes, so a student can read the key from the file. This is the accepted design of the client-side checker and Phase 2 changes nothing here. Repro: open the exported file and search for data-mc-key.",
+    "F5 [Nit] D — dashboard/lib/exporters/html-exporter.ts:55-57: sanitizeFillSentence sets no length limit, so a very long sentence reaches the output. My probe sentence of 60000 characters rendered into a 168860 character document with no error and no truncation. The E8 size guard pins only 30 copies of the ordinary fixture. Repro: the sentence row 13 of the probe in this result."
+  ],
+  "evidence": [
+    "phase_base_sha 5421c3aaa5d1e62a3f2e14518aed7b98dec9d832. role_base_sha and audited_head_sha are 0da9e0cf6a88307c74ac6a069fee428e39d315b4, which git rev-parse HEAD returns. HEAD was unchanged at entry and before this result.",
+    "git status --porcelain shows no modified or untracked file under dashboard/lib/exporters, dashboard/templates, dashboard/package.json or dashboard/package-lock.json, so the audited HEAD is current for the Phase 2 scope.",
+    "security_applicability is yes: test-strategy.md line 20 rates the phase high because lesson text goes into HTML through one raw sink and the file leaves the repository, and test-strategy.md line 318 lists security for Review B. The diff adds the raw HTML output path.",
+    "git log --oneline 5421c3aa..HEAD lists 6 commits. git diff --stat 5421c3aa..HEAD lists 10 paths and 1440 insertions with one new product file, dashboard/lib/exporters/html-exporter.ts. The three Phase 1 test files, the template, dashboard/lib/workbook-schema.ts and the print files have no diff.",
+    "git diff 5421c3aa..HEAD -- dashboard/package.json dashboard/package-lock.json prints nothing. cd dashboard && npm audit reports 'found 0 vulnerabilities'.",
+    "grep -n '{{{' dashboard/templates/digital/lesson-interactive.html returns exactly two raw sinks: line 9 {{{css}}} and line 68 {{{sentence}}}. Every other lesson field in the template uses a double-stache, so Handlebars escapes it.",
+    "In-memory hostile probe (node --import tsx --input-type=module -e, process.chdir to dashboard, no repository write): raw <script> tag count 2 (one template script per lesson, zero in head), zero img elements, zero svg elements, zero elements with an onclick, onerror, onload or onmouseover attribute, zero script elements inside the fill section, zero comment nodes in body, and window.__pwned stays undefined after jsdom runs the inline scripts.",
+    "The same probe by sink: the hostile seriesName '</title><script>...' reaches the title as escaped text; the lesson title and every paragraph, word, definition, question, option and prompt land as textContent equal to the raw string; nav anchors are only '#lesson-1' and '#lesson-2' and the section ids are only lesson-1 and lesson-2, both from a numeric index; data-mc-key and data-match-key decode to the raw hostile key strings and the inline parser rejects them.",
+    "Sanitizer bypass results from the probe: sentence '<span class=\"blank\" onclick=\"window.__pwned=1\"></span>' becomes escaped text; \"<span class='blank'></span>\" becomes escaped text; '<SPAN CLASS=\"BLANK\"></SPAN>' becomes escaped text; '<span class=\"blank\"><script>...' becomes escaped text; '</p><script>...' becomes escaped text; '</span></section><script>...' becomes escaped text; 'x<NUL><script>...' keeps the null byte and escapes the script; 'A<span class=\"blank\"></span>B<span class=\"blank\"></span>C' keeps both markers; a 60000 character '<' input escapes fully; an entity-encoded marker stays literal text because escapeHtml escapes the ampersand first, so the probe returned the marker string unchanged and the document shows no element.",
+    "No remote resource and no local path: the probe counts 0 matches for (src|href)=\"https?:, 0 for file:, and the style text holds no @import and no url(. The exporter reads exactly one file, and the path is the constant path.join(process.cwd(), 'templates', 'digital', 'lesson-interactive.html'). grep of the exporter for level-tests, process.env, writeFileSync, createWriteStream, exec, spawn and eval( returns only readFileSync of that constant path and the NODE_ENV development check.",
+    "A2 consent-blind publish gate: not applicable. git diff 5421c3aa..HEAD matches no line that names publish, draft, consent or anonym, and no test flips a draft to a published status. The exporter renders lesson content that is already public and adds no publish path.",
+    "A6 registry overstatement: not applicable. measure/tracks.md line 7, the track row, names no security state as resolved. The Phase 2 evidence at plan.md line 82 claims the sentence sanitizer and a clean PROJECT_AUDIT; both hold in this review.",
+    "Prod wiring and route parity: not applicable in this phase. dashboard/lib/exporters/html-exporter.ts imports ProjectMetadata as a type only, so no lesson path is read at runtime. Only the new tests call generateStandaloneHtml.",
+    "A2 and A6 provenance check for this phase: no consent artifact and no security claim to verify, so the not-applicable entries rest on the two greps above, not on an empty search.",
+    "Cross-lesson drag probe (jsdom, real inline handlers, DataTransfer recorder): dragged payload {text/plain: w, card-number: 1, card-letter: ''}. Lesson 2 word states after the single drop: 1:roof [match-word wrong] with aria-label 'roof — wrong ✗', 2:rain, 3:road unchanged. Lesson 1 holds no mark. This is F1.",
+    "Independent test: cd dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1 exits 0 with 4 test files and 32 tests passed. Lint: set -o pipefail; cd dashboard && npx eslint lib/exporters --max-warnings 0 exits 0.",
+    "Error handling: the missing template at a foreign cwd throws 'Digital lesson template not found: <path>', and the non-development cache serves later calls. No stack trace or lesson data reaches the thrown message.",
+    "Persistence and migration: not applicable. The exporter writes no file and opens no connection. It mutates no input; the E6 guard of an unchanged input and the E7 guard of equal output on two calls both pass."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 5421c3aa..HEAD; git diff --stat 5421c3aa..HEAD",
+    "git status --porcelain",
+    "git diff 5421c3aa..HEAD -- dashboard/package.json dashboard/package-lock.json",
+    "cd dashboard && npm audit",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1",
+    "set -o pipefail; cd dashboard && npx eslint lib/exporters --max-warnings 0",
+    "grep -n '{{{' dashboard/templates/digital/lesson-interactive.html",
+    "grep -rn 'level-tests|process.cwd|readFileSync|eval(' dashboard/lib/exporters/html-exporter.ts dashboard/lib/exporters/shared-styles.ts",
+    "git diff 5421c3aa..HEAD | grep -nE '^\\+.*(level-tests|~/|/home/|process.env|writeFileSync|createWriteStream|exec|spawn|eval\\(|innerHTML)'",
+    "git diff 5421c3aa..HEAD | grep -inE '^\\+.*(publish|draft|consent|anonym|is_public)'",
+    "grep -n -iE 'publish|draft|consent|anonym|resolved|security|xss|sanitiz' measure/tracks.md",
+    "node --import tsx --input-type=module -e 'process.chdir(\".../dashboard\"); const {generateStandaloneHtml, sanitizeFillSentence} = await import(\"./lib/exporters/html-exporter.ts\"); ...' (in-memory hostile two-lesson export and sanitizer bypass probe, no repository write)",
+    "node --import tsx --input-type=module -e '... loadPage(html) ...' (jsdom sink probe of the hostile document, scripts run)",
+    "node --import tsx --input-type=module -e '... dragstart on lesson 1 word 1, drop on lesson 2 definition c ...' (cross-lesson drag probe of F1)"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-b-p2-0da9e0cf.json",
+    "measure/runs/interactive_digital_export_20260408/review-b-p2-0da9e0cf.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "nvidia/stepfun-ai/step-5-preview#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The injection sinks are correct (jsdom probe of the hostile document: zero script, img, svg, on* and remote sinks), but the cross-lesson drag probe sets a false wrong mark on lesson 2 word 1."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "G7 pins six sentence rows for html-exporter.test.ts:279-302, while the entity, uppercase, single-quote and null-byte bypasses of sanitizeFillSentence have no committed test."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 5421c3aa..HEAD shows 10 paths and one new product file, and dashboard/package.json with dashboard/package-lock.json has no diff."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Each claim in this result carries a command result or a file:line, except the Phase 3 css-sink constraint, which rests on template line 9 and the M2 note only."
+    }
+  ]
+}

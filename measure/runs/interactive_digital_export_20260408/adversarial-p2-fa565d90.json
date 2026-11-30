@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 2: Standalone HTML Exporter [phase_base_sha: 5421c3aa]",
+  "phase_base_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "role_base_sha": "41a1d1cd79663c4e215abb13a1d5cbc94d05c898",
+  "baseline_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832",
+  "audited_head_sha": "fa565d907d0f99f14844022da21acf3aace25a58",
+  "status": "pass",
+  "summary": "Adversarial pass on the immutable HEAD fa565d90. The Phase 2 standalone exporter is correct on every path I attacked: 0, 1 and 30 lessons; two lessons that share a title; the same lesson twice; ordinary nav clicks at nine viewport widths; and the answer feedback path. The exporter folder suite exits 0 (9 files, 82 tests) in one heavy-run, and PROJECT_LINT plus PROJECT_CHECKS exit 0 in one heavy-run. The five hostile sanitize bypasses stay inert: no live element, no on* attribute, no script, no image, no comment node, and window.__pwned stays undefined. Two robustness gaps remain. Below the 48rem breakpoint the lesson list is an unbounded static block, so an export of 20 or more lessons opens with no lesson content on a viewport under 768 px. Lessons that share a title produce identical sidebar entries. Both are report-only here: no production file was edited, no test was added, and no commit was made. The orchestrator routes both under the Late-finding stop rule, because this pass is round 4 of the phase.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] adversarial-testing: dashboard/lib/exporters/shared-styles.ts:27 - below the 48rem breakpoint the lesson list stays an unbounded static block above the content, so an export of 20 or more lessons opens with no lesson content in view on every viewport under 768 px. Repro: export 30 English fixture lessons, open the file in Chrome at 760 by 1024, and do not scroll. The nav measures 1346 px tall with position static and overflow visible, and the first lesson heading sits at y=1472, which is 448 px below the 1024 px viewport. The same export at 768 by 1024 shows the nav sticky with height 1018 and the first heading at y=102. Threshold at 760 by 1024: 10 lessons put the heading at 592 (visible), 20 lessons at 1032 (not visible), 30 lessons at 1472 (not visible). Rationale: Review A r2 F2 and Review C r2 C-W2-r2 named this symptom at 760 by 1024 and 720 by 960, and the W2 fix bounded the nav only inside the media query, so the branch below 768 px is unchanged. Nothing is unreachable. An ordinary anchor click exposes the target heading at 390, 700, 744, 760, 767, 768, 820 and 1024 px widths, the back link returns to the list at 1280 by 720 and 760 by 1024, and the 5-lesson reference export shows lesson 1 at y=372. The gap is the first-screen experience of a large export on a tablet-width viewport, not a broken result.",
+    "F2 [Major] adversarial-testing: dashboard/lib/exporters/html-exporter.ts:136-144 - the sidebar labels each lesson with its title alone, so lessons that share a title give identical entries that a student cannot tell apart. Repro: export two lessons both titled Pets at the Park and open the file in Chrome. The sidebar holds two links with the same text and the hrefs #lesson-1 and #lesson-2, and both measure 256 px by 44 px. Export 30 lessons with the same title: the sidebar holds 30 links with 1 distinct text and 0 links that carry a digit. Rationale: test-strategy.md:320 names duplicate titles and two identical lessons in the adversarial scope of this phase, and no code path or test covers them. The hrefs stay correct and each link still scrolls to its own lesson, so no value is wrong. The document already carries Lesson N of M inside each lesson, so the number that would disambiguate the entries is in the file but absent from the sidebar."
+  ],
+  "evidence": [
+    "Exporter folder suite in one heavy-run with TMPDIR=/home/daniebo/.cache/tmp: 9 test files, 82 tests, exit 0, no skipped test. Capture /home/daniebo/.cache/ide-adv-p2/exporter-folder.txt.",
+    "PROJECT_LINT plus PROJECT_CHECKS in one heavy-run: exit 0 and the trailing PROJECT_CHECKS_OK marker. Capture /home/daniebo/.cache/ide-adv-p2/heavy-checks.log.",
+    "PROJECT_TESTS full dashboard suite in one heavy-run with TMPDIR=/home/daniebo/.cache/tmp: exit 0, 210 test files, 3784 tests, 0 failed, 964 s. Capture /home/daniebo/.cache/ide-adv-p2/project-tests.txt.",
+    "Zero lessons: doctype present, one style in head, zero scripts, zero sections, zero nav links, no jsdomError, empty body text. Probe P-A in /home/daniebo/.cache/ide-adv-p2/probe-jsdom.txt.",
+    "One lesson: one section, zero nav links, Submit and Check gives Score: 0 / 12, no jsdomError. Probe P-B.",
+    "Thirty lessons: 30 sections, 30 inline scripts, 31 unique ids out of 31, 270 radios in 90 name groups, 0 groups spanning two lessons, 30 nav links and 0 unresolved nav targets, no jsdomError. Probe P-C.",
+    "Two lessons with the same title: two nav links, distinct hrefs #lesson-1 and #lesson-2, identical link text. Chrome measured both links at 256 px by 44 px. Clicking the second link scrolls to lesson 2 and its heading is the topmost element at its centre. Probes P-D and B5.",
+    "The same lesson twice in one document: ids unique, radio groups mc-1-1 to mc-1-3 and mc-2-1 to mc-2-3, a lesson 1 selection survives a lesson 2 selection, a match pair in lesson 2 leaves 0 wrong cards in lesson 1, Submit in lesson 1 gives Score: 1 / 12 and leaves the lesson 2 score box hidden, and a later Submit in lesson 2 gives its own Score: 0 / 12. Probe P-E.",
+    "Answer feedback: the MC result paragraphs read Correct, Incorrect and Incorrect with feedback-correct and feedback-incorrect classes, the fill input carries feedback-correct with aria-invalid false, and the score reads Score: 2 / 12 over 12 items. Probe P-F.",
+    "Ordinary navigation: a nav anchor click makes the target h1 the topmost element at its centre at 390 by 844, 700 by 1000, 744 by 1133, 760 by 1024, 767 by 1024, 768 by 1024, 820 by 1180, 1024 by 600 and 1280 by 720. Probe /home/daniebo/.cache/ide-adv-p2/probe-narrow.txt.",
+    "Back to lessons: one back link per lesson, and clicking it returns the list into view at 1280 by 720 (scrollY 24504, nav in view) and at 760 by 1024 (scrollY 8, nav in view). Probe probe-narrow.txt.",
+    "Desktop layout at 1280 by 720 with 30 lessons: nav right 298 against main left 322, position sticky, overflow-y auto, nav scrollHeight 1344 against clientHeight 712, no horizontal scroll. Probe B1.",
+    "Narrow layout at 820 by 1180: no horizontal scroll at 5 lessons and at 30 lessons, and at 30 lessons no element crosses the viewport edge. Probes B2 and B3.",
+    "Hostile sanitize bypasses, entity marker, uppercase tag, single-quoted attribute, null byte and attribute break: every case gives no live blank element, no on* attribute, no script, no image, no comment node, window.__pwned undefined and no jsdomError. Probe /home/daniebo/.cache/ide-adv-p2/probe-3.txt. The null byte stays in the text, which is the known Review B F2 item and not a live-element bypass.",
+    "A4 checks on the Phase 2 suite: 0 hits for it.skip, it.todo, skipIf and describe.skip, 0 skipped tests in the run, and the must helper throws on an empty query so an empty result never passes.",
+    "A5 check on plan.md lines 80 and 92: the pinned claim of 7 files and 69 tests is backed by the cited capture /home/daniebo/.cache/ide-p2-red/green-proof.txt, which reads 7 passed and 69 passed. The claim was true at its commit. The current counts are 6 files and 45 tests for the GREEN filter and 9 files and 82 tests for the exporter folder, so the pin is stale record drift, which is the known Review A F6 item.",
+    "Artifact checks of test-strategy.md section 4.8: the print templates and workbook-schema.ts are unchanged since 5421c3aa, the three Phase 1 test files are unchanged since 5421c3aa, the tap test file holds 0 drag event names, and lib/exporters holds 0 level-tests paths.",
+    "Scope: the diff 5421c3aa..fa565d90 touches only the planned files, the exporter, shared-styles.ts, the template, the Phase 2 test files and fixtures, the role logs, tech-debt.md and plan.md. No unrelated file changed.",
+    "The working tree was not changed by this role. HEAD stayed fa565d907d0f99f14844022da21acf3aace25a58 and the diff of dashboard, measure/tracks and the memory files against HEAD is empty.",
+    "Known open items that this pass confirms and does not reopen: Review A F3 and Review B F2, where a sanitizer that also escapes the exact blank marker passes G7; Review A F4, where G8 starts from an unchecked radio; Review A F5, where the E8 limit derives from the implementation files; Review C r3 N1, where R1 proves the bound with a three-way or; Review A F8, where the sticky sidebar box ends 10 px below the viewport bottom; Review C F5, where an empty title gives a nav link with empty text.",
+    "Repro scripts for F1 and F2 stay outside the repository: /home/daniebo/.cache/ide-adv-p2/probe-narrow.mts covers F1 across nine viewport widths, /home/daniebo/.cache/ide-adv-p2/probe.mts and probe-browser.mts cover F2, and probe-3.mts holds the narrow layout by lesson count. Each runs with cd dashboard and TMPDIR=/home/daniebo/.cache/tmp.",
+    "Round count for the Late-finding stop rule: Reviews A, B and C on 0da9e0cf are round 1, the re-review on 68e379db is round 2, the re-review on fa565d90 is round 3, and this adversarial pass is round 4. F1 and F2 are therefore new late findings.",
+    "The metadata escalation key names the Phase 1 third round, so a Phase 2 third fix round needs a new user decision under the Round limit."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1' -> exit 0, 9 files, 82 tests",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && npx eslint lib/exporters --max-warnings 0 && npx tsc --noEmit && the PROJECT_CHECKS artifact chain' -> exit 0, PROJECT_CHECKS_OK",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run --maxWorkers=1' -> exit 0, 210 files, 3784 tests",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__/html-exporter --maxWorkers=1 -> exit 0, 6 files, 45 tests",
+    "cd dashboard && TMPDIR=/home/daniebo/.cache/tmp npx tsx /home/daniebo/.cache/ide-adv-p2/probe.mts -> jsdom probes P-A to P-H",
+    "cd dashboard && TMPDIR=/home/daniebo/.cache/tmp npx tsx /home/daniebo/.cache/ide-adv-p2/probe-browser.mts -> Chrome probes B1 to B6",
+    "cd dashboard && TMPDIR=/home/daniebo/.cache/tmp npx tsx /home/daniebo/.cache/ide-adv-p2/probe-narrow.mts -> Chrome probes at 390, 700, 744, 760, 767, 768, 820, 1024, 1280 widths and the back link",
+    "cd dashboard && TMPDIR=/home/daniebo/.cache/tmp npx tsx /home/daniebo/.cache/ide-adv-p2/probe-3.mts -> hostile sanitize bypass rows and the narrow layout by lesson count",
+    "git diff --stat 5421c3aa..fa565d90 -> only the planned phase files",
+    "git diff --stat 5421c3aa -- dashboard/lib/template-renderer.ts dashboard/templates/primary_template.html dashboard/templates/secondary_template.html dashboard/lib/workbook-schema.ts -> empty",
+    "git diff --stat 5421c3aa -- dashboard/lib/exporters/__tests__/lesson-interactive-template.test.ts dashboard/lib/exporters/__tests__/shared-styles.test.ts dashboard/lib/exporters/__tests__/shared-styles-touch.test.ts -> empty",
+    "git diff --name-only HEAD -- dashboard/ measure/tracks/ measure/tech-debt.md -> empty"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/adversarial-p2-fa565d90.json",
+    "measure/runs/interactive_digital_export_20260408/adversarial-p2-fa565d90.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The exporter is right on every path I attacked: 0, 1 and 30 lessons, two identical lessons, duplicate titles, and the answer feedback path all match the spec, and every phase gate exits 0. The two remaining gaps sit at the edges of the layout and of the sidebar labels, so the score is 4 and not 5."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The Phase 2 suite runs the real inline script in jsdom and measures real Chrome bounds with no skipped test and no self-referential check, but Review A F3 shows G7 cannot detect an over-escaped marker and Review C r3 N1 shows R1 proves the bound with a three-way or."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 5421c3aa..fa565d90 lists only the exporter, shared-styles.ts, the template, the Phase 2 test files and fixtures, the role logs, tech-debt.md and plan.md."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim in this result carries a command, a measured value or a file:line, and the probe captures stay under /home/daniebo/.cache/ide-adv-p2/."
+    }
+  ]
+}
