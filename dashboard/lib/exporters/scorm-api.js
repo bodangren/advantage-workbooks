@@ -4,7 +4,7 @@
  *
  * The SCORM exporter copies this file verbatim into the zip at
  * `shared/scorm-api.js`, and each lesson page loads it with a relative
- * `<script src="../shared/scorm-api.js">` tag. The page shell owns `init`
+ * `<script src="../../shared/scorm-api.js">` tag. The page shell owns `init`
  * on load and `finish` on unload; the lesson template owns the Submit
  * writes (`cmi.core.lesson_status`, `cmi.core.score.raw`) plus `commit`.
  *

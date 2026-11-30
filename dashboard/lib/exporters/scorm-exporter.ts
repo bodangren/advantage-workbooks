@@ -57,16 +57,23 @@ function slugLessonTitle(title: string): string {
 /**
  * Derive one unique folder id per lesson, in input order.
  * A repeated slug gains a numeric suffix (`slug-2`, `slug-3`).
+ * Each id is derived against the set of ids already used, so a title whose
+ * own slug already equals an earlier suffixed id gains another unused suffix.
  * @param lessons The lessons to export, in order.
  * @returns The folder id of each lesson.
  */
 function lessonEntryIds(lessons: WorkbookLesson[]): string[] {
-  const seen = new Map<string, number>();
+  const used = new Set<string>();
   return lessons.map(lesson => {
     const base = slugLessonTitle(lesson.lesson_title);
-    const count = seen.get(base) ?? 0;
-    seen.set(base, count + 1);
-    return count === 0 ? base : `${base}-${count + 1}`;
+    let id = base;
+    let suffix = 1;
+    while (used.has(id)) {
+      suffix += 1;
+      id = `${base}-${suffix}`;
+    }
+    used.add(id);
+    return id;
   });
 }
 
@@ -185,7 +192,7 @@ function renderLessonPage(
     `</head>\n` +
     `<body>\n` +
     `<main>\n<section id="lesson-${lessonIndex}">${fragment}</section>\n</main>\n` +
-    `<script src="../shared/scorm-api.js"></script>\n` +
+    `<script src="../../shared/scorm-api.js"></script>\n` +
     `<script>if(typeof SCORM!=="undefined"){SCORM.init();window.addEventListener("beforeunload",function(){SCORM.finish();});}</script>\n` +
     `</body>\n` +
     `</html>`
