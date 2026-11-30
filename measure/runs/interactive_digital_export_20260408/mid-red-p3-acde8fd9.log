@@ -91,15 +91,26 @@ Anti-patterns:
 - No A9 archived-track path: no test reads measure/tracks or an archived plan.
 - tests/_lib is not installed in this project, so no canonical helper was redefined.
 
+Red retry 2026-11-30 (Green blockers; commit 09b017ca417a54208c8d348183313dc814abc6c9):
+- Only the three authorized test corrections were made. No product file was edited, staged or committed by this role. Green's scorm-api.js, scorm-exporter.ts and the template diff stay uncommitted in the worktree.
+- Z11 in scorm-exporter.test.ts: the assertion counted script[src] in the jsdom document after loadScormPage had replaced the relative wrapper tag with inline wrapper bytes. The original serialized page is now parsed and checked for one relative script[src="../shared/scorm-api.js"], and the loader result is checked for zero external src scripts. Z9 keeps its separate relative-script contract.
+- S3 in scorm-exporter-structure.test.ts: the scan counted its own marker literals. Disabled-call tokens and the false-claim token are now built at run time from split fragments; all three test files are checked for actual call syntax and the claim.
+- S2 in scorm-exporter-structure.test.ts: availability uses a read-only PATH walk with F_OK and X_OK access checks. Absence or EACCES logs a precise not-run line and the DOMParser rows still run. An invoked xmllint must exit 0; a genuine validation failure is never suppressed. No install and no upload.
+- Retry commands, one heavy-run each with TMPDIR=/home/daniebo/.cache/tmp:
+  RED_TEST_COMMAND 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1' exit 0, three files and 21 tests pass, no skip (capture /home/daniebo/.cache/ide-p3-retry/scorm-suite.txt).
+  'cd dashboard && npx eslint lib/exporters --max-warnings 0' exit 0 (capture /home/daniebo/.cache/ide-p3-retry/eslint.txt).
+  'cd dashboard && npx tsc --noEmit' exit 0 (capture /home/daniebo/.cache/ide-p3-retry/tsc.txt).
+- The original failing-first proof above is unchanged and remains the Red record.
+
 MEASURE_AGENT_RESULT
 role: mid-red
 status: complete
 track: interactive_digital_export_20260408
 phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
-commits: b10d5c5e, 6be39f8d
-tests_run: one heavy-run per command with TMPDIR=/home/daniebo/.cache/tmp — RED_TEST_COMMAND 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1' exit 1, three failed suites, no tests collected, first error Failed to resolve import "../scorm-exporter"; 'cd dashboard && npx eslint lib/exporters --max-warnings 0' exit 0; 'cd dashboard && npx tsc --noEmit' exit 2, four TS2307 lines for ../scorm-exporter only
+commits: b10d5c5e (original Red tests), 6be39f8d (original docs), 09b017ca (three authorized test corrections); plan and log retry commit follows
+tests_run: original one heavy-run per command with TMPDIR=/home/daniebo/.cache/tmp — RED_TEST_COMMAND 'cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1' exit 1, first error Failed to resolve import "../scorm-exporter", no tests collected; 'npx eslint lib/exporters --max-warnings 0' exit 0; 'npx tsc --noEmit' exit 2 with four TS2307 lines for ../scorm-exporter only. Retry against uncommitted Green work with the same commands and TMPDIR: suite exit 0 with three files and 21 tests passing and no skip; eslint exit 0; tsc exit 0.
 files_changed: dashboard/lib/exporters/__tests__/scorm-exporter.test.ts, dashboard/lib/exporters/__tests__/scorm-exporter-manifest.test.ts, dashboard/lib/exporters/__tests__/scorm-exporter-structure.test.ts, measure/tracks/interactive_digital_export_20260408/plan.md, measure/runs/interactive_digital_export_20260408/mid-red-p3-acde8fd9.log
-plan_updates: provisional tag fc05bc45 replaced with acde8fd9; Tasks 1, 4, 5 marked [~] before work and closed [x] with commit b10d5c5e plus indented Red evidence; Task 2 set [~] as the single open Green task; Tasks 3, 6, 7 remain [ ]
-known_failures: expected module-missing failure — ../scorm-exporter does not resolve in all three test files, so RED_TEST_COMMAND exits 1 and tsc reports only TS2307 for that module; no other failure; xmllint not run (absent); ADL XSD / SCORM Cloud not run; mutants P1 to P9 pending until Green
-handoff: Green starts at Task 2 [~], create lib/exporters/scorm-api.js with init, setvalue, getvalue, commit and finish through window.API, min 0 and max 100 at init, no-op without an LMS, byte-identical to the zip entry; then Task 3, implement scorm-exporter.ts with generateScormPackage(lessons, meta): Promise<Buffer>, the ESM import { ZipArchive } from 'archiver', deterministic slug ids with a -2 collision suffix, an escaped manifest and a shell with a main wrapper, reusing loadLessonTemplate and sanitizeFillSentence with scorm: true; orchestrator must exclude all three new test files from PROJECT_TESTS during the Red window
+plan_updates: provisional tag fc05bc45 replaced with acde8fd9; Tasks 1, 4, 5 marked [~] before work and closed [x] with commit b10d5c5e plus indented Red evidence; Task 2 [~] and Green's Task 3 [~] are both open; retry evidence added under Task 1 for Z11 and under Task 5 for S2 and S3, citing commit 09b017ca and the three retry exits; Tasks 6 and 7 remain [ ]
+known_failures: original expected module-missing failure — ../scorm-exporter absent at base, so suite exits 1 and tsc reports only TS2307; retry has no failure; xmllint not run (absent); ADL XSD / SCORM Cloud not run; mutants P1 to P9 pending until Green; Green's implementation stays uncommitted and was not staged by this role
+handoff: Green continues with Task 2 [~] scorm-api.js and Task 3 [~] scorm-exporter.ts; the corrected tests are committed at 09b017ca and the targeted suite now passes with 21 tests; Green's files and template diff were not staged, edited or committed; orchestrator must exclude all three new test files from PROJECT_TESTS during the Red window and remove the exclude at the Green gate; no push
 END_MEASURE_AGENT_RESULT
