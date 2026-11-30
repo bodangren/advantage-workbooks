@@ -1,0 +1,89 @@
+Strategy role for Phase 4 of track interactive_digital_export_20260408. Role base 5af08d07.
+This file is part of the strategy commit, so it cannot hold that commit's SHA. The orchestrator
+records the short SHA from `git rev-parse HEAD` after the commit lands (capture_point below).
+
+Read: measure/index.md, measure/tracks.md (via measure_status), measure/workflow.md,
+measure/anti-patterns.md, AGENTS.md ("## Tests" and "Temp dir"), dashboard/AGENTS.md,
+the track spec.md, plan.md, test-strategy.md, metadata state via measure_status,
+measure/tech-debt.md (this track's Phase 1 to 3 rows), and the canonical agent contracts.
+Read before deciding route and test shapes:
+dashboard/node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/route.md
+(the Web Request and Response contract, params is a Promise, request.json(), non-UI responses),
+.../03-file-conventions/dynamic-routes.md (dynamic value is a string, client pages use use(params)),
+.../01-getting-started/15-route-handlers.md and .../02-guides/local-development.md (next dev).
+Read the sibling files: dashboard/app/api/projects/[projectId]/compile/route.ts,
+dashboard/__tests__/compile-route.test.ts, dashboard/lib/filesystem.ts,
+dashboard/app/projects/[projectId]/compile/page.tsx, dashboard/components/project-settings-dialog.tsx,
+dashboard/lib/exporters/html-exporter.ts and scorm-exporter.ts (export signatures),
+dashboard/__tests__/lesson-from-source-modal.test.tsx (component-test convention),
+dashboard/vitest.config.ts, dashboard/vitest.setup.ts, dashboard/next.config.ts, and
+dashboard/package.json (radix select 2.2.6, next 16.4.6 already installed).
+
+Strategy refresh: section 7 of test-strategy.md replaces the Phase 4 outline in full.
+Route groups R1 to R10 pin async params, both format responses with their headers and bytes,
+invalid format, unknown project, lesson subset and order, filesystem-only lesson loading,
+filename safety, real wiring, and error containment.
+UI groups U1 to U6 pin the control, the POST, the Blob download through a temporary anchor,
+the spinner, the error state, and the filename taken from Content-Disposition.
+Every group has a falsification condition. Guard mutants Q1 to Q10 live in a scratch copy.
+
+Decisions: D16 filenames are built locally from metadata or the project id and sanitized;
+D17 the duplicate tab title stays in tech debt unless a Phase 4 test pins the lesson index;
+D18 lesson_ids keeps request order and an unknown id gives 400;
+D19 async params, 404 for unknown project and empty list, 400 for bad format, generic 500;
+D20 Uint8Array for the zip body with application/zip, text/html for the HTML body;
+D21 a separate digital-export-control component keeps the unit test off Radix pointer internals;
+D22 the route reads lesson JSON only through lib/filesystem and changes no exporter signature.
+Earlier D items that touch Phase 4 are recorded in test-strategy.md 7.10.
+
+Gate commands in plan.md: RED_TEST_COMMAND and GREEN_TEST_COMMAND name
+__tests__/export-route.test.ts; RED_UI_TEST_COMMAND and GREEN_UI_TEST_COMMAND name
+__tests__/export-digital-control.test.tsx; PROJECT_LINT_P4, PROJECT_CHECKS_P4,
+PROJECT_COVERAGE_P4, PROJECT_DEV_URL, and UX_REQUIRED=always are set for this phase.
+PROJECT_BUILD and PROJECT_COVERAGE stay as defined for the earlier phases.
+PROJECT_TESTS runs the full suite in ONE invocation with TMPDIR=/home/daniebo/.cache/tmp.
+While a Phase 4 Red window is open, add only that Red file to --exclude; the Green gate removes it.
+
+No test was run in this role. Bash syntax of the Gate commands block was checked with bash -n.
+Added-line Thai count is 0. All fixtures are synthetic English. No lesson JSON was opened.
+
+facts_changed: none. No price, date, status, number, or name moved.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI
+role_base_sha: 5af08d07
+commits: measure(strategy): Phase 4 test strategy, gate commands and provisional phase base (track_id: interactive_digital_export_20260408); SHA assigned at commit time
+tests_run: none
+files_changed: measure/tracks/interactive_digital_export_20260408/test-strategy.md; measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/strategy-p4-5af08d07.log
+plan_updates: Phase 4 heading gains the provisional [phase_base_sha: 5af08d07]; the first Red task is [~]; RED/GREEN commands for the route and UI test files, PROJECT_LINT_P4, PROJECT_CHECKS_P4, PROJECT_COVERAGE_P4, PROJECT_DEV_URL and UX_REQUIRED=always are set; Strategy notes bind decisions D16 to D22 to the Phase 4 tasks; no task wording was dropped
+known_failures: none
+risk: Phase 4 high (new route, file download, user-controlled project id and format). Phases 1 to 4 are medium, high, high, high. None critical.
+reviews_phase_4: security yes (defensive validation of path and format only, no exploit payload); UX/API yes (route contract and control states); adversarial yes (hostile ids, formats, missing ids, empty list, exporter rejection); browser yes (dev server, real download, offline open, tap/click regression re-check)
+anti_patterns: A3, A4, A5, A6, A7, A9 defended per phase in test-strategy.md 3.9, 4.11, 6.11 and 7.11. A2 and A10 do not apply. A1 and A8 are retired. The catalog holds no A11 entry.
+capture_point: right after this strategy commit lands and before the Task 1 Red role edits a file outside measure/, the orchestrator runs `git rev-parse HEAD` and writes that value into the Phase 4 heading tag in place of 5af08d07. Treat it as immutable. Never embed a SHA that predates this commit.
+RED_TEST_COMMAND: cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts --maxWorkers=1
+GREEN_TEST_COMMAND: cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts --maxWorkers=1
+RED_UI_TEST_COMMAND: cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-digital-control.test.tsx --maxWorkers=1
+GREEN_UI_TEST_COMMAND: cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-digital-control.test.tsx --maxWorkers=1
+handoff: |
+  Task 1 (Red) is [~]. Run it inside ONE heavy-run wrapper, for example:
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "$RED_TEST_COMMAND"
+  The exact RED_TEST_COMMAND is: cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts --maxWorkers=1
+  Red gate: exit non-zero, first error names the unresolved export route module, no test skipped,
+  no other error, and no product file written by this role. The file is dashboard/__tests__/export-route.test.ts.
+  While that Red window is open, run PROJECT_TESTS with --exclude __tests__/export-route.test.ts.
+  Task 3 has a Red half (the UI test file) and a Green half (the control component); open one window at a time.
+  Orchestrator steps before the Red role starts: (1) git rev-parse HEAD after this commit;
+  (2) write it into the Phase 4 heading tag; (3) commit that tag edit with explicit paths.
+  Defaults the orchestrator may reverse: D16 filename rule, D17 leave the lesson-index title as debt,
+  D18 subset and unknown-id rule, D19 status codes, D21 separate control component.
+  PROJECT_COVERAGE_P4 is a labeled row read, not a pinned count. If the narrowed form fails,
+  run the full npm run test:coverage and read the same rows.
+  PROJECT_DEV_URL is http://127.0.0.1:3127. The browser role starts next dev -p 3127 -H 127.0.0.1
+  in one heavy-run job, stops it with a trap, and verifies the port is free. Never leave it running.
+  Whole-dashboard npm run lint keeps the base problem list of 2 errors and 4 warnings in 4 files (Q2).
+  Stage by explicit path. next dev writes untracked dashboard/AGENTS.md; never stage it.
+END_MEASURE_AGENT_RESULT

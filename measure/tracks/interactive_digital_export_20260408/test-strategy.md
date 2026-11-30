@@ -2,7 +2,7 @@
 
 Track: `interactive_digital_export_20260408`. Written 2026-11-29 for the plan of commit `7385051e`. Runner: Vitest 5.1 in `dashboard/` (`CI=true npx vitest run <files>`). Every heavy command runs in ONE `heavy-run.sh` wrapper and never nests. The exact commands are in plan.md, section "Gate commands (orchestrator environment)".
 
-Section 3 covers Phase 1 in full (accepted, checkpoint `bfe93c90`). Section 4 covers Phase 2 in full (refreshed 2026-11-30). Section 6 covers Phase 3 in full (refreshed 2026-11-30 at role base `fc05bc45`). Section 7 is the outline for Phase 4. Section 8 holds the risk list and open questions. The strategy role refreshes each outline before its phase starts.
+Section 3 covers Phase 1 in full (accepted, checkpoint `bfe93c90`). Section 4 covers Phase 2 in full (refreshed 2026-11-30). Section 6 covers Phase 3 in full (refreshed 2026-11-30 at role base `fc05bc45`). Section 7 covers Phase 4 in full (refreshed 2026-11-30 at role base `5af08d07`). Section 8 holds the risk list and open questions. The strategy role refreshes each outline before its phase starts.
 
 ## 1. phase_base_sha capture point
 
@@ -13,6 +13,8 @@ Do not use `7385051e` as the phase base. It is the role base, and it predates th
 Phase 2 follows the same rule. The Phase 2 heading holds the tag `[phase_base_sha: 41a1d1cd]`, which is the Phase 2 role base. It predates the Phase 2 strategy commit, so it is not the phase base. Right after the Phase 2 strategy commit lands, and before the Task 1 Red role edits a file outside `measure/`, the orchestrator runs `git rev-parse HEAD`. The orchestrator writes that value into the tag and treats it as immutable. Never embed a SHA taken before the committed strategy.
 
 Phase 3 follows the same rule. The Phase 3 heading holds the provisional tag `[phase_base_sha: fc05bc45]`, which is the Phase 3 role base (`fc05bc459ef6a66dfe72c3adb8044d4f026791d5`, the Phase 2 checkpoint commit). That SHA predates this strategy commit, so it is not the phase base. The exact capture point is right after this strategy commit lands and before the Task 1 Red role edits a file outside `measure/`. At that point the orchestrator runs `git rev-parse HEAD`, writes the value into the Phase 3 tag, and treats it as immutable. This role never embeds a SHA that predates the committed strategy.
+
+Phase 4 follows the same rule. The Phase 4 heading holds the provisional tag `[phase_base_sha: 5af08d07]`, which is the Phase 4 role base (`5af08d07`, the Phase 3 checkpoint commit). That SHA predates this strategy commit, so it is not the phase base. The exact capture point is right after this Phase 4 strategy refresh commit lands and before the Task 1 Red role edits a file outside `measure/`. At that point the orchestrator runs `git rev-parse HEAD`, writes the value into the Phase 4 tag, and treats it as immutable. This role never embeds a SHA that predates the committed strategy.
 
 ## 2. Phase map
 
@@ -534,24 +536,165 @@ Task 7 manual record also holds: `xmllint: not run (absent)` or its exit code; `
 | A9 | No test reads `measure/tracks`, `primary/`, or `content/`. `PROJECT_CHECKS` fails on `measure/tracks` in `lib/exporters`. |
 | A2, A10 | Not applicable: no publish gate and no generated facts. A1 and A8 are retired. The catalog holds no A11 entry. |
 
-## 7. Phase 4 outline: Route and UI (risk: high)
+## 7. Phase 4: API Route and Dashboard UI (risk: high)
 
-Read `dashboard/AGENTS.md` and `node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/route.md` before the route. The doc confirms `params` is a `Promise`.
+Refreshed 2026-11-30 at role base `5af08d07` (Phase 3 accepted, checkpoint `a18f8657`). This is the last phase. The role base is not the phase base; the orchestrator captures `phase_base_sha` after this strategy commit (section 1). Route tests follow the flat `dashboard/__tests__/` convention of `compile-route.test.ts`. Component tests follow the `@testing-library/react` convention of `lesson-from-source-modal.test.tsx`. Every fixture is synthetic English. No role opens lesson JSON under `primary/`, `content/`, or `~/Desktop/level-tests/`.
+
+Read `dashboard/AGENTS.md` and these guides before choosing route or test shapes:
+
+- `node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/route.md`: route handlers use Web `Request` and `Response`; `context.params` is a Promise; read the body with `await request.json()`; return non-UI content with `new Response(body, { headers })`. The version history dates the promise parameter to `v15.0.0-RC`.
+- `node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/dynamic-routes.md`: a dynamic segment value is a `string`, and a client page reads it with `use(params)`.
+- `node_modules/next/dist/docs/01-app/01-getting-started/15-route-handlers.md` and `02-guides/local-development.md`: `next dev` compiles routes on demand. A route unit test cannot replace one live dev-server run.
+
+### 7.1 Task split and Red order
+
+| Task | File | Kind |
+|---|---|---|
+| 1 Red | `__tests__/export-route.test.ts` | True Red. The route module is absent, so the import does not resolve. It holds groups R1 to R10 (section 7.4). The Red role writes no product file. |
+| 2 Green | none | Implements `app/api/projects/[projectId]/export/route.ts`. |
+| 3 Red and Green | `__tests__/export-digital-control.test.tsx` | Red half: the control module is absent (U1 to U6, section 7.5). Green half: implements `components/digital-export-control.tsx` and wires it into the compile page. One Red window at a time; the orchestrator may split this into two tasks. |
+| 4 Gates | none | Lint, `tsc`, full suite. |
+| 5, 6 Manual | none | Dev-server checks for HTML and SCORM (section 7.9). |
+| 7 Source scan | none | Artifact check (section 7.8). |
+| 8 Build | none | `PROJECT_BUILD`. |
+| 9 Memory | none | `tech-debt.md` and `lessons-learned.md` at or below 50 lines. |
+| 10 Verification | none | Measure closeout (section 7.10). |
+
+Task 1 is the true Red of the phase. Task 3 has a true Red only if the control lives in a new module. If Green inlines the control into the compile page, the Red role renders that page with `next/navigation` mocked; the test then fails on the missing Export Digital control. State the chosen shape in the Red log. A guard that passes at the base records `Red: guards only` with a named mutant, as in section 4.7. No test count is pinned in plan.md.
+
+### 7.2 Decisions
+
+| # | Decision | Reason |
+|---|---|---|
+| D16 | The `Content-Disposition` filename is built from `seriesName` and `levelNumber` when metadata exists, or from the decoded project id otherwise. Lowercase it, replace runs of unsafe characters with `-`, trim leading and trailing `-`, and add `.zip` for SCORM or `.html` for HTML. The name holds no quote, CR, LF, `/`, `\`, or `..`. The route never copies a raw request field into the header. | The UI needs a descriptive file name. A locally built name blocks header injection. Falsified by R8 and U6. |
+| D17 | The Phase 3 `Review C N1` / `UX D1` item stays in `measure/tech-debt.md`. Phase 4 does not change the exporters for the lesson-index title unless a Phase 4 test pins `<title>` with the lesson index. If the orchestrator adds that test, Green may pass the existing `lessonIndex` and `totalLessons` into the title in both exporters, with the test named in plan.md. | The route and UI tasks pin headers and downloads, not the lesson page title. A silent exporter edit would hide a scope change (A6). |
+| D18 | `lesson_ids` filters `listLessons()` by id and keeps the order of the request. An omitted or empty array exports all lessons in `listLessons()` order. A duplicate id is used once. An unknown id returns 400 and calls no exporter. | The spec pins the subset rule. A deterministic order makes the exporter arguments testable. Falsified by R6. |
+| D19 | The route signature is `{ params }: { params: Promise<{ projectId: string }> }` with `const { projectId } = await params`. An unknown project or an empty lesson list returns 404. Missing, malformed, or unknown `format` returns 400. An exporter rejection returns a generic 500 with no path in the body. A traversal id returns 400 or 404, never 500. | The Next.js 16 guide and the sibling compile route set this shape. The route owns the HTTP answer for an empty project (Q8). Falsified by R1, R4, R5, R10. |
+| D20 | SCORM returns `new Uint8Array(buffer)` with `Content-Type: application/zip`. HTML returns the string with `Content-Type: text/html; charset=utf-8`. Both use `Content-Disposition: attachment; filename="..."`. If `tsc` accepts a `Buffer` body, the test still asserts the response bytes. | A `Buffer` body can fail `tsc` (section 8). Falsified by R2 and R3. |
+| D21 | Put the format Select, POST, Blob download, spinner, and error state in `components/digital-export-control.tsx`; the compile page renders it beside Print. The component test imports that module and stubs the Radix Select with a narrow `value` / `onValueChange` stand-in. | The unit test then avoids Radix pointer internals, which jsdom lacks. The browser review covers the real Select. |
+| D22 | The export route calls no exporter when validation fails. It imports `WorkbookLesson` types only and reads lesson JSON through `lib/filesystem.ts` (`listLessons`, `readLesson`, `readProjectMetadata`). No file stem reaches an exporter (Q13). | Keeps the exporter signatures unchanged and the file reads in one module. Falsified by R6 and R7. |
+
+### 7.3 Fixtures, mocks, and live-behavior proof
+
+- Reuse `makeLesson`, `makeProjectMeta`, `fullLesson`, and `secondLesson` from `lib/exporters/__tests__/fixtures/digital-lessons.ts`. Each fixture is English and passes `WorkbookLessonSchema.parse`.
+- Mock `@/lib/exporters/scorm-exporter` (`generateScormPackage`) and `@/lib/exporters/html-exporter` (`generateStandaloneHtml`) with `vi.fn()` for R1 to R8 and R10. Mock `listLessons`, `readLesson`, and `readProjectMetadata` from `@/lib/filesystem` with `vi.fn()`. A sentinel Buffer and sentinel HTML string make an omitted call visible.
+- R9 uses the real exporters and a temporary `WORKBOOKS_ROOT` made with `fs.mkdtemp` under the cache disk. It follows `compile-route.test.ts`. The exporters read the template from `process.cwd()`, so gates run `cd dashboard`.
+- The UI test uses `@testing-library/react`, `screen`, `fireEvent`, `@testing-library/jest-dom`, `vi.mock('next/navigation', ...)`, and a `global.fetch` stub. It stubs `URL.createObjectURL`, `URL.revokeObjectURL`, and `HTMLAnchorElement.prototype.click`. The Select stub keeps the `value` / `onValueChange` contract; it does not replace the POST or download code.
+- Live proof: real `NextRequest` and `Response` objects and a real promise in `params`; real exporter bytes in R9; a real React render with state in U1 to U6; and the dev-server download in section 7.9. A mock returns a sentinel, never a passing answer by itself.
+
+### 7.4 Route groups (`__tests__/export-route.test.ts`, true Red)
+
+Every row uses a `NextRequest` POST and `{ params: Promise.resolve({ projectId }) }` unless stated.
 
 | Group | How | Falsified by |
 |---|---|---|
-| Format and headers | `NextRequest` POST, exporters mocked. `scorm` gives 200, `application/zip`, and an attachment filename. `html` gives 200 and `text/html`. A missing or unknown format gives 400. A bad JSON body gives 400. | A wrong status or header. |
-| Lesson subset | `lesson_ids` passes only those lessons, in that order. An omitted list passes all lessons. | An exporter call with all lessons for a subset. |
-| Errors | An unknown project gives 404. A traversal id (`../x`) gives 400 or 404. The body holds no absolute path. | A 500, a leaked path. |
-| Filename | A hostile project id gives a filename with no quote, CR, or LF. | Header injection. |
-| Real wiring | One test uses the real exporters and a temporary `WORKBOOKS_ROOT` (the pattern of `compile-route.test.ts`). The zip has the magic bytes and the manifest. | A mock that hides a broken call. |
-| Source scan | The route and exporters hold no `level-tests` path. The scan covers whole files and excludes only the test files (A7). | A hit in product code. |
+| R1 Async params | Resolve `params` to a distinct project id and assert `listLessons` receives that id. A plain object shape fails `tsc` and the test. | A route that reads `params` synchronously or hard-codes the id. |
+| R2 SCORM response | Mock returns a Buffer with `PK\x03\x04`. Assert 200, `application/zip`, an attachment `.zip` filename, response bytes equal to the Buffer, and one exporter call with the loaded lessons and metadata. | A wrong status, a JSON body, a dropped byte, a missing filename, two calls. |
+| R3 HTML response | Mock returns a string with a doctype. Assert 200, `text/html`, an attachment `.html` filename, the exact body text, and zero SCORM calls. | A JSON wrapper, a wrong header, a call to the other exporter. |
+| R4 Invalid format | Rows `{}`, `{ format: 'pdf' }`, `{ format: 1 }`, and malformed JSON. Each gives 400 and no exporter call. | A 200 or 500, an exporter call with a bad format. |
+| R5 Unknown project | `listLessons` rejects with `Project 'missing' not found` → 404. An empty list → 404. The body holds no absolute path. | A 500, a leaked path, a 200 with an empty export. |
+| R6 Subset and order | Request ids 2 then 1 → exporter receives exactly those lessons in that order. Omitted and empty arrays → all lessons in `listLessons()` order. A duplicate id is used once. An unknown id → 400 with no call. | All lessons passed for a subset, a sorted or duplicated list, a call after 400. |
+| R7 Filesystem only | Assert one `readLesson` call per requested id with `(decodedProjectId, id)`. Source scan of route, control, and compile page for `fs.readFile`, `level-tests`, `measure/tracks`, and `~/Desktop`. | A direct file read, a level-tests path, a hit in product code. |
+| R8 Filename safety | Hostile project id and metadata with quote, CR, LF, `/`, `\`, and `..`. The parsed filename has none of those, ends with the right extension, and is ASCII-safe. | Header injection, a raw id echoed, a wrong extension. |
+| R9 Real wiring | Real exporters, temporary `WORKBOOKS_ROOT`, two synthetic lessons. SCORM body has the PK magic and holds `imsmanifest.xml` plus one lesson page. HTML body has a doctype and both lesson sections. | A mock that hides a broken call, a missing template, a wrong `process.cwd()`. |
+| R10 Error containment | Exporter rejects → 500, a generic error string, and no path in the body. A `console.error` spy records the cause. | A stack or absolute path in the response body, a swallowed 200. |
 
-Not unit tested: the Radix Select and the Blob download. Jsdom lacks `URL.createObjectURL` and the pointer APIs that Radix needs. The browser review covers them with a screenshot path. If `tsc` rejects a `Buffer` as a response body, copy it with `new Uint8Array(buffer)`.
+Parse status, header values, and filenames exactly. Do not assert that "a digit appears" (A3). A row that passes at the base needs a named mutant before it counts as proof (section 7.6).
 
-Closeout lint: lint the new and changed files with `--max-warnings 0`. The whole-dashboard run must keep the base problem list (2 errors and 4 warnings in 4 files). See Q2. `npm run build` must exit 0. It is the Turbopack proof for the `archiver` import, which Phase 1 cannot give.
+### 7.5 UI groups (`__tests__/export-digital-control.test.tsx`)
 
-Review: security yes (route input, headers, path). UX/API yes (route contract, button flow). Adversarial yes (route inputs). Browser yes (dashboard button, download, tap and drag).
+| Group | How | Falsified by |
+|---|---|---|
+| U1 Control | Export Digital renders beside Print. The Select stand-in exposes the two labels `SCORM 1.2 Package` and `Standalone HTML` and calls `onValueChange`. | A missing control, a wrong label, no value flow. |
+| U2 SCORM download | Select `scorm`. Assert one POST to `/api/projects/<id>/export`, JSON body `{ format: 'scorm' }`, `URL.createObjectURL(blob)`, one anchor with `download` = the header filename and `href` = the object URL, one `click()`, anchor removal, and one `revokeObjectURL`. | A wrong URL or body, no click, a leaked anchor, no revoke. |
+| U3 HTML download | The same flow with `format: 'html'` and an `.html` filename. | A hard-coded `scorm` value, a wrong extension. |
+| U4 Spinner | With a deferred fetch promise, the loading indicator is present while pending and absent after resolve. The control is disabled during the request, so two rapid clicks give one POST. | No spinner, a stuck spinner, two POSTs. |
+| U5 Error state | A non-ok response with `{ error }`, and a rejected fetch, both show the error text. No anchor click occurs. The spinner clears and the control re-enables. A retry POST succeeds. | A silent failure, a download on error, a stuck spinner. |
+| U6 Filename from header | The download name comes from `filename="..."` in `Content-Disposition`. A hostile header name is sanitized (D16). A missing header falls back to a safe local name with the right extension. | A raw header, header injection, an ignored server name. |
+
+Every group has a falsification condition. No `it.skip`, `it.todo`, or `skipIf`. The real Radix Select, its portal, and pointer interaction stay in the browser review (section 7.9).
+
+### 7.6 Guard mutants and Red proof
+
+A mutant lives in a scratch copy of `dashboard/` with a symlinked `node_modules`. It never changes a repository file. The Task 1 Red role writes only tests. The UI Red role writes only the test file.
+
+| Mutant | Change in the scratch copy | First failing row |
+|---|---|---|
+| Q1 | Read `params` as a plain object. | R1, and `tsc`. |
+| Q2 | Return `Response.json({ bytes })` for SCORM. | R2. |
+| Q3 | Call the wrong exporter for `html`. | R3. |
+| Q4 | Accept any `format` string. | R4. |
+| Q5 | Return 200 for an unknown project. | R5. |
+| Q6 | Pass all lessons for a subset. | R6. |
+| Q7 | Read lesson JSON with `fs.readFile` in the route. | R7. |
+| Q8 | Echo the raw project id into the filename. | R8. |
+| Q9 | Skip `URL.revokeObjectURL`. | U2. |
+| Q10 | Show no spinner while the fetch is pending. | U4. |
+
+Run a mutant only after a working route or control exists. Record the mutant, the first failing row, and the exit code in the mid-red log. No counts go into plan.md.
+
+### 7.7 Commands, Red windows, and gates
+
+Exact command text is in plan.md under "Gate commands". Summary:
+
+- `RED_TEST_COMMAND` and `GREEN_TEST_COMMAND` name `__tests__/export-route.test.ts`. `RED_UI_TEST_COMMAND` and `GREEN_UI_TEST_COMMAND` name `__tests__/export-digital-control.test.tsx`. A mistyped name makes Vitest exit 1 with "No test files found"; that is not a valid Red.
+- While the Task 1 Red window is open, `PROJECT_TESTS` runs with `--exclude __tests__/export-route.test.ts`. While the Task 3 Red window is open, it runs with `--exclude __tests__/export-digital-control.test.tsx`. One window at a time. The Green gate removes the exclude.
+- An inner loop may run `npx vitest run --changed <role_base_sha>` in `dashboard/`. Name the route and UI test files too: the route test uses `fs` temp folders, and the UI test imports the control. A gate never uses `--changed`.
+- `PROJECT_TESTS`, `PROJECT_COVERAGE`, and `PROJECT_COVERAGE_P4` set `TMPDIR=/home/daniebo/.cache/tmp` and run in ONE run each (AGENTS.md, "Temp dir").
+
+| Gate | Passes when |
+|---|---|
+| Red gate (Task 1) | `RED_TEST_COMMAND` exits non-zero. The first error names the unresolved export route module. No test is skipped. No other error exists. The Red role wrote no product file. |
+| Green gate (Task 2) | `GREEN_TEST_COMMAND` exits 0 with no skipped test. The Task 1 test file has no diff between the Red and Green commits. `PROJECT_LINT_P4`, `PROJECT_CHECKS_P4`, and `PROJECT_TESTS` exit 0 with no `--exclude`. |
+| Red / Green gate (Task 3) | `RED_UI_TEST_COMMAND` exits non-zero on the missing control (or missing control hooks), then `GREEN_UI_TEST_COMMAND` exits 0. The Red test file has no diff between the Red and Green commits. The route tests stay green. |
+| Gate task (4) | `PROJECT_LINT_P4`, `PROJECT_CHECKS_P4` (includes `tsc`), and `PROJECT_TESTS` exit 0. The whole-dashboard `npm run lint` keeps the base problem list: 2 errors and 4 warnings in 4 files (Q2). |
+| Build gate (8) | `PROJECT_BUILD` exits 0. This is the Turbopack proof for the ESM `archiver` import. |
+| Closeout gate | Every Green gate command exits 0 on the head. `PROJECT_AUDIT` exits 0. The manual records of section 7.9 exist. Every artifact check of section 7.8 passes. `measure/tech-debt.md` and `measure/lessons-learned.md` are at or below 50 lines. |
+
+### 7.8 Guardrails, changed-contract risks, and artifact checks
+
+- Print stays unchanged: `git diff --stat <phase_base_sha> -- dashboard/lib/template-renderer.ts dashboard/templates/primary_template.html dashboard/templates/secondary_template.html dashboard/lib/workbook-schema.ts` lists 0 files.
+- The Phase 1 to 3 test files keep no diff unless the orchestrator orders a remediation.
+- No new npm dependency appears. `@radix-ui/react-select@2.2.6` and `next@16.4.6` are already installed. Stage only explicit paths. `next dev` writes untracked `dashboard/AGENTS.md`; never stage it, and never stage `dashboard/raw.json`.
+- Exporter signatures stay as they are. Real lesson stems reach no exporter (Q13). A change to that contract needs a spec amendment, outside this strategy role.
+- `next.config.ts` still holds no `outputFileTracingIncludes` and no `serverExternalPackages` entry (Phase 3 Review A F6). The route test with real exporters and `PROJECT_BUILD` are the Phase 4 proof. The config gap stays in tech debt unless a Phase 4 test pins it.
+- Artifact checks (all `0 files` or `0 hits` unless noted): the route holds `await params`, `Content-Disposition`, and an import from `@/lib/filesystem`; a source scan of route, control, and compile page finds no `level-tests`, `measure/tracks`, or `~/Desktop`; the coverage rows are read into a log, never into plan.md. The scan excludes no product file and drops no line (A7).
+
+### 7.9 Review applicability and manual records
+
+| Review | Applies | Scope |
+|---|---|---|
+| Security (Review B) | Yes, defensive validation only | `projectId` traversal, format and `lesson_ids` validation, filename header safety, no absolute path in the body, no `level-tests` read. No exploit payload, no vulnerability reproduction, and no offensive workflow is authored. |
+| UX/API (Review C) | Yes | Route status codes, headers, and body shape; the Export Digital control states; the filename rule; keyboard and pointer behavior of the real Radix Select in the browser. |
+| Adversarial testing | Yes | Hostile project id, metadata, and format values; missing and unknown lesson ids; an empty lesson list; an exporter rejection. Every input is synthetic English. |
+| Browser review | Yes | The dev server at `PROJECT_DEV_URL`, a real download, the offline open, and the Radix Select. The vocab tap path is Phase 2 and 3 behavior; re-check it as a regression, and do not present it as new proof. |
+
+`PROJECT_DEV_URL='http://127.0.0.1:3127'`. The browser role starts `next dev -p 3127 -H 127.0.0.1` in the background inside ONE heavy-run job, runs the checks, then stops the server with a trap and verifies port 3127 is free. Never leave the server running. Check the port before the start; if it is taken, pick a free port and record the new URL. `UX_REQUIRED=always`.
+
+Manual record 1 (HTML): set a temporary `WORKBOOKS_ROOT`, put two synthetic English lessons and a `project.json` in a test project, start the dev server, open the compile page, select "Standalone HTML", and confirm a `.html` download. Open that file through `file://` with the network blocked. Record the two lesson sections, one nav, tap pairing, and the score. Record "not run" for a check that did not run (A6).
+
+Manual record 2 (SCORM): select "SCORM 1.2 Package", confirm a `.zip` download, unzip it outside the repository, and open `lessons/<id>/index.html` through `file://`. Record the article, activities, and Submit score. Keep the `unzip -t` cross-check. No file is uploaded and no paid service is used.
+
+### 7.10 Artifact tests, live behavior tests, and closeout
+
+| Class | Phase 4 items |
+|---|---|
+| Artifact or document | The plan task lines, the source scans, the coverage row reads, the filename grep, the `not run` records, and the tech-debt and lessons-learned edits. They prove presence, not behavior. |
+| Live behavior | Route groups R1 to R10 with real `NextRequest` and `Response` objects, R9 with real exporters, UI groups U1 to U6 with a real React render, and both manual browser records. A mock supplies a sentinel; it never supplies the verdict. |
+
+Closeout also records which earlier D items still touch Phase 4: Phase 3 Review A F4 (empty lesson boundary, answered at the route by D19, exporter side stays debt), F6 (Next.js trace and `archiver` config), Review B F1 (control characters in the manifest), Review C N1 and UX D1 (lesson index in the title, D17), Phase 2 Review C F5 (input validation, answered at the route) and Review B F5 (sentence length, untouched). The Phase 1 `status: pass` wording stays out of new logs; use `status: complete`.
+
+### 7.11 Anti-pattern coverage (Phase 4)
+
+| ID | Defense in this phase |
+|---|---|
+| A3 | Status codes and header values are compared as exact strings. The filename is parsed from a labeled `filename="..."` form, not from "any digit". The subset count comes from the fixture array length, not a digit regex. The coverage value is read from the row of a named file. |
+| A4 | Mocked exporters return sentinels, and each row asserts one call with named arguments. U2 asserts one anchor click and one revoke, not "at least none". `must`-style queries fail on an empty result. `PROJECT_LINT_P4` has no `--no-error-on-unmatched-pattern`, so an empty path fails. A guard-only Red needs a mutant from section 7.6. No `it.skip`, `it.todo`, or `skipIf`. |
+| A5 | A task becomes `[x]` only with its commit SHA and an exit code. No count and no coverage value sits in plan.md; both go to a log. |
+| A6 | No note says "download works" or "SCORM compliant" before the matching test or browser record. Manual checks that did not run say "not run". D17 keeps the title fix out of an untested exporter edit. |
+| A7 | The source scan covers whole product files and excludes no product path. It does not filter on bare English words. Test files are outside the product scan. |
+| A9 | No test reads `measure/tracks`, `primary/`, `content/`, or a lesson JSON file. The source scan fails on `measure/tracks` in the new product files. |
+| A2, A10 | Not applicable: no publish gate and no generated facts in this phase. A1 and A8 are retired. This catalog holds no A11 entry; add its defense before closeout if one is published. |
 
 ## 8. Risks and open questions
 
@@ -576,7 +719,13 @@ Review: security yes (route input, headers, path). UX/API yes (route contract, b
 | Whole-dashboard `npm run lint` fails at base. | 1, 4 | Q2. |
 | A new dependency tree enters a public repo. | 1 | `PROJECT_AUDIT` (base: 0 vulnerabilities). The lock diff removes 0 `"version"` lines. |
 | The offline claim breaks if a page links a remote image or font. | 2 | The CSS offline rule. The spec lists no article images. Inline any image as a data URI. |
-| `Buffer` as a `Response` body can fail `tsc` under TypeScript 5.9. | 4 | `new Uint8Array(buffer)`. |
+| `Buffer` as a `Response` body can fail `tsc` under TypeScript 5.9. | 4 | D20: `new Uint8Array(buffer)`. R2 and R3 assert the response bytes in either form. |
+| The export route takes a user-controlled project id, format, and lesson id list. | 4 | D18, D19, and D22: defensive validation only. R4, R5, R6, R8, and R10 pin the status codes, the filename, and the error body. Review B stays defensive; no exploit payload is authored. |
+| A browser download needs the right body type and two response headers. | 4 | D20 and D16. R2, R3, and R8 pin the bytes, `Content-Type`, and `Content-Disposition`; U2, U3, and U6 pin the anchor and filename. |
+| Jsdom lacks pointer APIs, a Radix portal, and URL object methods that the Select and Blob download need. | 4 | D21: the unit test stubs the Select value flow and the URL and anchor methods. The real control is a browser check at `PROJECT_DEV_URL` (section 7.9). |
+| `next dev` writes untracked `dashboard/AGENTS.md` and rewrites `next-env.d.ts`. | 4 | Stage only explicit paths. Never stage `AGENTS.md` or `raw.json` (section 7.8). |
+| The dev-server port can be occupied by another session. | 4 | Check port 3127 before the start. If it is taken, pick a free port and record the new `PROJECT_DEV_URL`. Stop the server with a trap; verify the port is free. |
+| Two lessons with the same title give the same tab title (Phase 3 Review C N1, UX D1). | 3, 4 | D17: leave the exporter title as debt unless a Phase 4 test pins the lesson index. No silent exporter edit. |
 
 ### Open questions (non-blocking, each has a default)
 
@@ -590,7 +739,9 @@ Review: security yes (route input, headers, path). UX/API yes (route contract, b
 - Q8. An empty lesson array. Default: a valid shell and no throw (D5). The Phase 4 route may reject it with 400 or 404 before the call.
 - Q9. The fragment repeats an `h1` and a `Lesson navigation` landmark in each lesson. Default: leave them (D7). Review C may label them D. A fix means a template edit with a named test.
 - Q10. The print template holds the same raw sink at `primary_template.html:2080`. Default: out of scope. The print path renders in-house content to a PDF, and the track must not change print files (guardrail, section 4.8).
-- Q11. `UX_REQUIRED`. Default: `always` for Phase 2. No `PROJECT_DEV_URL` is needed, because the browser record opens the exported file through `file://` (section 4.9). The orchestrator may set `auto`.
+- Q11. `UX_REQUIRED`. Default: `always` for Phase 2. No `PROJECT_DEV_URL` is needed, because the browser record opens the exported file through `file://` (section 4.9). The orchestrator may set `auto`. Phase 3 follows the same `file://` form (section 6.9). Phase 4 is different: `UX_REQUIRED=always` with `PROJECT_DEV_URL='http://127.0.0.1:3127'`, because the Export Digital flow needs the dev server (section 7.9). The browser role starts and stops that server in one job.
 - Q12. The Red gate for guard tasks (3 to 5). Default: a task whose tests all pass at the role base records `Red: guards only` with the mutant table of section 4.7. The orchestrator accepts this form. The plan wording "Confirm the tests fail (Red)" holds for Task 1 and for any test that fails at the base. Phase 3 Tasks 4 and 5 use the same form (section 6.1).
 - Q13. The schema has no `lesson_id`, and `generateScormPackage` receives no file stems. Default: derive the zip folder from a normalized `lesson_title` slug, with a collision suffix (D9). The Phase 4 route knows real stems; passing them would change the signature and the spec. That amendment is outside the strategy role. State it at the Phase 3 handoff.
 - Q14. jsdom does not fetch a relative script `src` with `runScripts: 'dangerously'`. Default: assert the relative `<script src="../../shared/scorm-api.js">` as an artifact (Z9), and run the jsdom lifecycle test with the wrapper source from the zip inlined into the page string (section 6.6). The W1 test of the bounded fix round opens a real extracted page through `file://` in Chrome with no inlining, so the relative load itself has a failing-first proof.
+- Q15. The download filename. SETTLED 2026-11-30 by D16: build the name from metadata or the project id, sanitize it locally, and add the format extension. R8 and U6 pin it. No raw request field reaches the header.
+- Q16. The duplicate tab title of Phase 3 Review C N1 and UX D1. SETTLED 2026-11-30 by D17: keep the item in `measure/tech-debt.md`. Fix it in the exporters only when a Phase 4 test names the lesson index in `<title>`. Record that test in plan.md before any exporter edit.
