@@ -99,7 +99,7 @@ export default function CompilePage({ params }: CompilePageProps) {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button onClick={() => setShowSettings(!showSettings)} variant="ghost" size="icon" title="Compilation Settings">
               <Settings2 className="h-4 w-4" />
             </Button>

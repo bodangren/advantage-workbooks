@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { listLessons, readLesson, readProjectMetadata } from '@/lib/filesystem';
+import type { ProjectMetadata } from '@/lib/filesystem';
 import { generateScormPackage } from '@/lib/exporters/scorm-exporter';
 import { generateStandaloneHtml } from '@/lib/exporters/html-exporter';
 import type { WorkbookLesson } from '@/lib/workbook-schema';
@@ -121,7 +122,19 @@ export async function POST(
     console.error('Failed to read project metadata for digital export:', error);
     metadata = null;
   }
-  const projectMeta = metadata ?? { seriesName: decodedProjectId, levelNumber: '', cefrLevel: '' };
+  const rawMeta: { seriesName?: unknown; levelNumber?: unknown; cefrLevel?: unknown } | null =
+    metadata !== null && typeof metadata === 'object' && !Array.isArray(metadata)
+      ? (metadata as { seriesName?: unknown; levelNumber?: unknown; cefrLevel?: unknown })
+      : null;
+  // Per-field fallback, as the sibling compile route does: an incomplete or
+  // wrong-typed project.json still exports with a named title, never 'undefined'.
+  const seriesName =
+    typeof rawMeta?.seriesName === 'string' && rawMeta.seriesName.trim() !== ''
+      ? rawMeta.seriesName
+      : 'Reading Advantage';
+  const levelNumber = typeof rawMeta?.levelNumber === 'string' ? rawMeta.levelNumber : '';
+  const cefrLevel = typeof rawMeta?.cefrLevel === 'string' ? rawMeta.cefrLevel : 'A1';
+  const projectMeta: ProjectMetadata = { seriesName, levelNumber, cefrLevel };
 
   let lessons: WorkbookLesson[];
   try {
