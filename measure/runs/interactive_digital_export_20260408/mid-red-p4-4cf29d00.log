@@ -1,0 +1,167 @@
+# Mid Red — Phase 4: API Route & Dashboard UI
+
+Run date: 2026-11-30.
+Role: mid-red, opencode-go/hy4-flash-free#high, ra-quota red pick run_id 6789.
+phase_base_sha: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4
+role_base_sha: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4
+HEAD at start: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4
+
+## Dirty paths at start
+
+`git status --short` listed only untracked files under `measure/runs/storytime_print_r1_20261025/`.
+Those files are generated run artifacts from a shelved, unrelated track.
+Classification: generated/ignorable and unrelated user work.
+This role did not edit, stage, or commit any of them.
+
+## Phase base tag fix
+
+The provisional tag `[phase_base_sha: 5af08d07]` predates the strategy commit.
+Plan commit 4f91d9b9 replaced it with `[phase_base_sha: 4cf29d00]` before any file outside `measure/` was edited.
+That commit also marked the route Red task and the UI Red task `[~]`.
+
+## Commits
+
+- 4f91d9b9 — plan only: immutable Phase 4 tag and both Red tasks `[~]`.
+- 89ee4dc7 — the two Red test files only. No product file in either commit.
+
+## Commands and evidence
+
+Each command ran once in its own `heavy-run.sh` wrapper with `HEAVY_MIN_AVAIL_MB=1500`,
+`HEAVY_PREFLIGHT_WAIT_S=5400`, and `TMPDIR=/home/daniebo/.cache/tmp`.
+No command nested a wrapper. No command ran `opencode` or `openchamber`.
+
+1. RED_TEST_COMMAND
+   `cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts --maxWorkers=1`
+   Exit 1. Capture `/home/daniebo/.cache/ide-p4-red/red-route.txt`.
+   First error: `Failed to resolve import "@/app/api/projects/[projectId]/export/route" from "__tests__/export-route.test.ts". Does the file exist?`
+   Vitest reported 1 failed suite, 0 tests, and no skipped test.
+   No other error appeared.
+
+2. RED_UI_TEST_COMMAND
+   `cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-digital-control.test.tsx --maxWorkers=1`
+   Exit 1. Captures `/home/daniebo/.cache/ide-p4-red/red-ui.txt` and `/home/daniebo/.cache/ide-p4-red/red-ui-final.txt`.
+   First error: `Failed to resolve import "@/components/digital-export-control" from "__tests__/export-digital-control.test.tsx". Does the file exist?`
+   Vitest reported 1 failed suite, 0 tests, and no skipped test.
+   The final capture repeats this result after the lint fix in the test file.
+   No other error appeared.
+
+3. ESLint on the new files, PROJECT_LINT_P4 form
+   `set -o pipefail; cd dashboard && npx eslint __tests__/export-route.test.ts __tests__/export-digital-control.test.tsx --max-warnings 0`
+   First run exit 1: two `@typescript-eslint/no-unused-vars` warnings for unused stub parameters.
+   Fix: each stub now uses its parameter as a falsification condition. No rule was disabled.
+   Final run exit 0. Capture `/home/daniebo/.cache/ide-p4-red/lint.txt`.
+
+4. TypeScript
+   `set -o pipefail; cd dashboard && npx tsc --noEmit`
+   Exit 2. Capture `/home/daniebo/.cache/ide-p4-red/tsc.txt`.
+   Exactly two diagnostics, both TS2307 for the absent modules:
+   `__tests__/export-digital-control.test.tsx(4,38): error TS2307: Cannot find module '@/components/digital-export-control' or its corresponding type declarations.`
+   `__tests__/export-route.test.ts(6,22): error TS2307: Cannot find module '@/app/api/projects/[projectId]/export/route' or its corresponding type declarations.`
+   No other diagnostic appeared.
+
+## Red proof (Q12 style)
+
+Both files fail at collection on one unresolved import.
+No test executes at the role base, so every row below is failing-first.
+No row is a passing guard. No `it.skip`, `it.todo`, or `skipIf` appears.
+
+Route file, groups R1 to R10:
+- R1 async params: failing-first. Reads a distinct id from the awaited params.
+- R2 SCORM response: failing-first. Pins status, `application/zip`, `.zip` filename, exact bytes, and one call with loaded lessons and metadata.
+- R3 HTML response: failing-first. Pins status, `text/html`, `.html` filename, exact body, and zero SCORM calls.
+- R4 invalid format: failing-first. Four rows: missing body, `pdf`, numeric format, malformed JSON.
+- R5 unknown project: failing-first. Rejected `listLessons` and an empty list give 404 with no absolute path.
+- R6 subset and order: failing-first. Reordered ids, omitted ids, empty array, duplicate id, and unknown id.
+- R7 filesystem only: failing-first. Asserts `readLesson(projectId, id)` per id and scans three product files.
+- R8 filename safety: failing-first. Parses the labeled filename and checks unsafe characters and the extension.
+- R9 real wiring: failing-first. Real exporters and filesystem against a temporary `WORKBOOKS_ROOT`.
+- R10 error containment: failing-first. Generic 500 body, no leaked path, and a `console.error` spy.
+
+UI file, groups U1 to U6:
+- U1 control: failing-first. Export Digital labels plus a Select value flow.
+- U2 SCORM download: failing-first. One POST, one Blob URL, one anchor click, one revoke.
+- U3 HTML download: failing-first. One POST with `format: 'html'` and an `.html` filename.
+- U4 spinner: failing-first. `role="status"` while pending, gone after resolve, one POST for two clicks.
+- U5 error state: failing-first. `role="alert"` text for a bad response and a rejected fetch, then a retry.
+- U6 filename from header: failing-first. Sanitized name from the header and a safe fallback.
+
+## Mutant notes
+
+Section 7.6 mutants Q1 to Q10 stay pending.
+A mutant runs only after a working route or control exists in a scratch copy with symlinked `node_modules`.
+No working product exists at this base, so no mutant sweep was runnable in this Red round.
+No repository file was mutated.
+
+| Mutant | Change | First failing row |
+|---|---|---|
+| Q1 | Read `params` as a plain object | R1 and `tsc` |
+| Q2 | Return `Response.json({ bytes })` for SCORM | R2 |
+| Q3 | Call the wrong exporter for `html` | R3 |
+| Q4 | Accept any `format` string | R4 |
+| Q5 | Return 200 for an unknown project | R5 |
+| Q6 | Pass all lessons for a subset | R6 |
+| Q7 | Read lesson JSON with `fs.readFile` in the route | R7 |
+| Q8 | Echo the raw project id into the filename | R8 |
+| Q9 | Skip `URL.revokeObjectURL` | U2 |
+| Q10 | Show no spinner while the fetch is pending | U4 |
+
+Green must run the relevant mutants after the product files exist and record the exit code in the Green log.
+
+## Input scope
+
+Every fixture is synthetic English from `digital-lessons.ts` or built in the test file.
+No lesson JSON was opened under `primary/`, `content/`, or `~/Desktop/level-tests/`.
+No exploit payload, no vulnerability reproduction, and no offensive workflow was authored.
+The R8 and U6 rows are defensive validation rows with synthetic quote, CR, LF, slash, backslash, and `..` characters.
+No network request and no paid service was used. Nothing was pushed.
+
+## Known failures
+
+RED_TEST_COMMAND exits 1 by design on the absent route module.
+RED_UI_TEST_COMMAND exits 1 by design on the absent control module.
+`npx tsc --noEmit` exits 2 by design with only the two TS2307 rows.
+ESLint exits 0. No product file was committed by this role.
+
+## Handoff — Green input
+
+Green task 1, route: `dashboard/app/api/projects/[projectId]/export/route.ts`.
+Export `async function POST(request: NextRequest, { params }: { params: Promise<{ projectId: string }> })`.
+Await `params`, decode the id, read the JSON body, and return 400 on missing or malformed body or unknown `format`.
+Load lessons and metadata through `@/lib/filesystem` only (`listLessons`, `readLesson`, `readProjectMetadata`).
+`listLessons` rejection or an empty list gives 404. An unknown `lesson_ids` entry gives 400 with no exporter call.
+Keep request order for `lesson_ids`; a duplicate id is used once; omitted or empty means all lessons.
+Call `generateScormPackage(lessons, metadata)` from `@/lib/exporters/scorm-exporter` for `format: 'scorm'`.
+Return `new Uint8Array(buffer)` with `Content-Type: application/zip` and an attachment `.zip` filename.
+Call `generateStandaloneHtml(lessons, metadata)` from `@/lib/exporters/html-exporter` for `format: 'html'`.
+Return the string with `Content-Type: text/html; charset=utf-8` and an attachment `.html` filename.
+Build `Content-Disposition: attachment; filename="..."` locally from metadata or the decoded id.
+Strip quotes, CR, LF, `/`, `\`, and `..` from the name. Never echo a raw request field.
+An exporter rejection gives a generic 500 body with no path; log the cause with `console.error`.
+The file must hold `await params`, `Content-Disposition`, and an `@/lib/filesystem` import.
+
+Green task 3, control: `dashboard/components/digital-export-control.tsx`.
+Export `DigitalExportControl` with props `{ projectId: string }`.
+Import `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, and `SelectItem` from `@/components/ui/select`.
+Render labels `SCORM 1.2 Package` for `scorm` and `Standalone HTML` for `html` as `SelectItem` values and children.
+On selection, POST once to `/api/projects/${projectId}/export` with JSON body `{ format }`.
+Read the blob and the `content-disposition` header. Parse `filename="..."` and sanitize it as above.
+Call `URL.createObjectURL(blob)`, create a temporary `<a download>`, click it, remove it, and call `URL.revokeObjectURL` once with the same URL.
+Render `role="status"` while the request is pending. Two rapid selections give one POST.
+Render `role="alert"` with the server `{ error }` text on a non-ok response and with the error message on a rejected fetch.
+Clear the spinner after success or failure and allow a retry. Render the control beside Print on the compile page.
+The Green gate removes the `--exclude` flag and runs both Green commands, `PROJECT_LINT_P4`, `PROJECT_CHECKS_P4`, and the full `PROJECT_TESTS`.
+Keep both Red test files unchanged.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+baseline_sha: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4
+commits: 4f91d9b9 (plan tag fix and Red tasks [~]); 89ee4dc7 (both Red test files); docs commit with plan.md and mid-red-p4-4cf29d00.log
+tests_run: RED_TEST_COMMAND exit 1 on the unresolved route import; RED_UI_TEST_COMMAND exit 1 on the unresolved control import; eslint on both new test files exit 0; npx tsc --noEmit exit 2 with only two TS2307 rows; no skipped test
+files_changed: measure/tracks/interactive_digital_export_20260408/plan.md; dashboard/__tests__/export-route.test.ts; dashboard/__tests__/export-digital-control.test.tsx; measure/runs/interactive_digital_export_20260408/mid-red-p4-4cf29d00.log
+plan_updates: Phase 4 tag replaced with 4cf29d00 before any non-measure edit; both Red tasks [x] with commit 89ee4dc7 and indented Red evidence; Green route task [~]; Green control half added as [ ]; first Green task set active
+known_failures: route test suite fails on the missing @/app/api/projects/[projectId]/export/route module; UI test suite fails on the missing @/components/digital-export-control module; tsc shows only those two TS2307 rows; no product file committed; nothing pushed
+handoff: Green implements the exported POST route and DigitalExportControl per the contracts above, keeps both Red test files unchanged, runs both Green commands plus PROJECT_LINT_P4, PROJECT_CHECKS_P4 and the full PROJECT_TESTS, and runs the Q1 to Q10 mutants in a scratch copy after the product files exist
+END_MEASURE_AGENT_RESULT
