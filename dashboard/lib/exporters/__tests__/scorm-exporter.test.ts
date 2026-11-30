@@ -1,8 +1,9 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import Handlebars from 'handlebars';
+import { chromium } from 'playwright-core';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorkbookLesson } from '../../workbook-schema';
 import { generateScormPackage } from '../scorm-exporter';
@@ -288,7 +289,7 @@ function loadScormPage(
   wrapper: string,
   beforeParse?: (window: PageWindow) => void,
 ): LoadedPage {
-  const pattern = /<script\b[^>]*\bsrc=["']\.\.\/shared\/scorm-api\.js["'][^>]*>\s*<\/script>/i;
+  const pattern = /<script\b[^>]*\bsrc=["']\.\.\/\.\.\/shared\/scorm-api\.js["'][^>]*>\s*<\/script>/i;
   if (!pattern.test(html)) { throw new Error('relative scorm-api.js script tag not found'); }
   return loadPage(html.replace(pattern, () => `<script>${wrapper}</script>`), beforeParse);
 }
@@ -425,7 +426,7 @@ describe('scorm-exporter contract', () => {
         expect(styles[0].textContent).toBe(CSS);
         expect(doc.querySelectorAll('body style').length).toBe(0);
         expect(doc.querySelectorAll('main').length).toBe(1);
-        expect(doc.querySelectorAll('script[src="../shared/scorm-api.js"]').length).toBe(1);
+        expect(doc.querySelectorAll('script[src="../../shared/scorm-api.js"]').length).toBe(1);
         expect(html).toContain('SCORM.setvalue');
         for (const attribute of ['src', 'href', 'action', 'srcset']) {
           for (const element of Array.from(doc.querySelectorAll(`[${attribute}]`))) {
@@ -535,7 +536,7 @@ describe('scorm-exporter contract', () => {
       const html = pageText(entries, hostileLesson.lesson_title);
       // The loader replaces the relative script with inline wrapper bytes, so
       // the relative tag is checked on the original page and Z9 keeps its own contract.
-      expect(parseHtml(html).querySelectorAll('script[src="../shared/scorm-api.js"]').length)
+      expect(parseHtml(html).querySelectorAll('script[src="../../shared/scorm-api.js"]').length)
         .toBe(1);
       const page = loadScormPage(
         html,
@@ -624,5 +625,214 @@ describe('scorm-exporter contract', () => {
       expect(text).toContain(method);
     }
     expect(text).toContain('window.API');
+  });
+
+  /**
+   * W1: a real browser must resolve the relative wrapper tag. The page is
+   * written to disk as an ordinary extracted package and no wrapper bytes are
+   * inlined, so a wrong relative path fails to load just as it does in an LMS.
+   * The LMS stub is a plain recording object with no network code.
+   */
+  it('W1: an offline file:// page loads the relative wrapper and reports to a local LMS', async () => {
+    const entries = unzip(await makePackage([fullLesson, secondLesson]));
+    const tempDir = mkdtempSync(path.join(os.tmpdir(), 'ide-p3-w1-browser-'));
+    try {
+      for (const [name, content] of entries) {
+        const target = path.join(tempDir, name);
+        mkdirSync(path.dirname(target), { recursive: true });
+        writeFileSync(target, content);
+      }
+      const pagePath = path.join(tempDir, 'lessons', slug(fullLesson.lesson_title), 'index.html');
+      const browser = await chromium.launch({
+        executablePath: '/usr/bin/google-chrome',
+        headless: true,
+        args: ['--no-sandbox', '--disable-dev-shm-usage'],
+      });
+      try {
+        const context = await browser.newContext();
+        await context.route('**/*', route => {
+          const url = route.request().url();
+          if (url.startsWith('http:') || url.startsWith('https:')) { return route.abort(); }
+          return route.continue();
+        });
+        const page = await context.newPage();
+        const failed: string[] = [];
+        const pageErrors: string[] = [];
+        page.on('requestfailed', request => { failed.push(request.url()); });
+        page.on('pageerror', error => { pageErrors.push(String(error)); });
+        await page.addInitScript(`
+          (function () {
+            var calls = [];
+            function record(method) {
+              return function () {
+                calls.push({ method: method, args: Array.prototype.slice.call(arguments) });
+                return 'true';
+              };
+            }
+            window.__lmsCalls = calls;
+            window.API = {
+              LMSInitialize: record('LMSInitialize'),
+              LMSGetValue: record('LMSGetValue'),
+              LMSSetValue: record('LMSSetValue'),
+              LMSCommit: record('LMSCommit'),
+              LMSFinish: record('LMSFinish'),
+              LMSGetLastError: record('LMSGetLastError'),
+              LMSGetErrorString: record('LMSGetErrorString'),
+              LMSGetDiagnostic: record('LMSGetDiagnostic')
+            };
+          })();
+        `);
+        await page.goto(`file://${pagePath}`);
+
+        expect(await page.evaluate(
+          () => typeof (window as unknown as Record<string, unknown>).SCORM,
+        )).toBe('object');
+        expect(failed.filter(url => url.includes('scorm-api.js'))).toEqual([]);
+        expect(pageErrors).toEqual([]);
+
+        const loaded = await page.evaluate(
+          () => (window as unknown as Record<string, unknown>).__lmsCalls as LmsCall[],
+        );
+        expect(loaded.filter(call => call.method === 'LMSInitialize').length).toBe(1);
+        expect(loaded.find(call => call.method === 'LMSInitialize')?.args[0]).toBe('');
+        const initialWrites = loaded
+          .filter(call => call.method === 'LMSSetValue')
+          .map(call => ({ key: String(call.args[0]), value: String(call.args[1]) }));
+        expect(initialWrites).toContainEqual({ key: 'cmi.core.score.min', value: '0' });
+        expect(initialWrites).toContainEqual({ key: 'cmi.core.score.max', value: '100' });
+
+        const mcCount = (fullLesson.mc_answers ?? []).length;
+        const scoreable = mcCount
+          + pairKey(fullLesson.vocab_match_answer_string ?? '').length
+          + fillKey(fullLesson.vocab_fill_answer_string ?? '').length;
+        await page.evaluate((answers: Array<{ number: number; letter: string }>) => {
+          for (const answer of answers) {
+            const index = answer.letter.charCodeAt(0) - 97;
+            const input = document.querySelector(
+              `[data-mc-section] .mc-question[data-number="${answer.number}"] input[type="radio"][value="${index}"]`,
+            ) as HTMLInputElement | null;
+            if (input) { input.checked = true; }
+          }
+          const button = document.querySelector('.submit-button') as HTMLButtonElement | null;
+          if (button) { button.click(); }
+        }, fullLesson.mc_answers ?? []);
+
+        expect(await page.evaluate(
+          () => document.querySelector('.score-box')?.textContent ?? '',
+        )).toBe(`Score: ${mcCount} / ${scoreable}`);
+        const submitted = await page.evaluate(
+          () => (window as unknown as Record<string, unknown>).__lmsCalls as LmsCall[],
+        );
+        expect(submitted).toContainEqual({
+          method: 'LMSSetValue',
+          args: ['cmi.core.lesson_status', 'completed'],
+        });
+        const expectedPercent = String(Math.round((mcCount / scoreable) * 100));
+        expect(submitted).toContainEqual({
+          method: 'LMSSetValue',
+          args: ['cmi.core.score.raw', expectedPercent],
+        });
+        const rawIndex = submitted.findIndex(
+          call => call.method === 'LMSSetValue' && call.args[0] === 'cmi.core.score.raw',
+        );
+        expect(rawIndex).toBeGreaterThanOrEqual(0);
+        expect(submitted.findIndex(
+          (call, index) => call.method === 'LMSCommit' && index > rawIndex,
+        )).toBeGreaterThan(rawIndex);
+
+        await page.evaluate(() => window.dispatchEvent(new Event('beforeunload')));
+        const finished = await page.evaluate(
+          () => (window as unknown as Record<string, unknown>).__lmsCalls as LmsCall[],
+        );
+        expect(finished.filter(call => call.method === 'LMSFinish').length).toBe(1);
+      } finally {
+        await browser.close();
+      }
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  /**
+   * W2: a later title that collides with an earlier suffixed id must still get
+   * its own zip path, resource and item. Each item is followed to its page and
+   * checked against its own ordinary English content.
+   */
+  it('W2: Unit, Unit and Unit 2 keep unique zip paths and manifest links', async () => {
+    const first = makeLesson({
+      lesson_title: 'Unit',
+      article_paragraphs: [{ number: 1, text: 'UNIT ONE BODY TEXT' }],
+      writing_prompt: 'UNIT ONE WRITING PROMPT',
+    });
+    const second = makeLesson({
+      lesson_title: 'Unit',
+      article_paragraphs: [{ number: 1, text: 'UNIT TWO BODY TEXT' }],
+      writing_prompt: 'UNIT TWO WRITING PROMPT',
+    });
+    const third = makeLesson({
+      lesson_title: 'Unit 2',
+      article_paragraphs: [{ number: 1, text: 'UNIT THREE BODY TEXT' }],
+      writing_prompt: 'UNIT THREE WRITING PROMPT',
+    });
+    const lessons = [first, second, third];
+
+    const entries = unzip(await makePackage(lessons));
+    const names = [...entries.keys()];
+    const lessonPaths = names.filter(name => name.startsWith('lessons/'));
+    expect(lessonPaths.length).toBe(lessons.length);
+    expect(new Set(lessonPaths).size).toBe(lessonPaths.length);
+    for (const name of lessonPaths) {
+      expect(name).toMatch(/^lessons\/[a-z0-9-]+\/index\.html$/);
+    }
+    expect(lessonPaths[0]).toBe('lessons/unit/index.html');
+    expect(lessonPaths[1]).toBe('lessons/unit-2/index.html');
+    expect(lessonPaths[2]).not.toBe('lessons/unit/index.html');
+    expect(lessonPaths[2]).not.toBe('lessons/unit-2/index.html');
+
+    const again = unzip(await makePackage(lessons));
+    expect([...again.keys()].sort()).toEqual([...names].sort());
+    for (const name of names) {
+      expect(again.get(name)?.equals(entries.get(name) ?? Buffer.alloc(0))).toBe(true);
+    }
+
+    const doc = parseXml(entryText(entries, 'imsmanifest.xml'));
+    expect(structureViolations(doc)).toEqual([]);
+    const items = Array.from(doc.getElementsByTagName('item'));
+    const resources = Array.from(doc.getElementsByTagName('resource'));
+    expect(items.length).toBe(lessons.length);
+    expect(resources.length).toBe(lessons.length);
+    const identifiers = resources.map(resource => resource.getAttribute('identifier') ?? '');
+    const hrefs = resources.map(resource => resource.getAttribute('href') ?? '');
+    expect(new Set(identifiers).size).toBe(lessons.length);
+    expect(new Set(hrefs).size).toBe(lessons.length);
+    expect([...hrefs].sort()).toEqual([...lessonPaths].sort());
+    const files = Array.from(doc.getElementsByTagName('file')).map(
+      file => file.getAttribute('href') ?? '',
+    );
+    expect(files.length).toBe(new Set(files).size);
+    expect([...files].sort()).toEqual(
+      [...names].filter(name => name !== 'imsmanifest.xml').sort(),
+    );
+
+    for (let index = 0; index < lessons.length; index++) {
+      const ref = items[index].getAttribute('identifierref') ?? '';
+      const resource = resources.find(item => item.getAttribute('identifier') === ref);
+      expect(resource).toBeTruthy();
+      const href = resource?.getAttribute('href') ?? '';
+      expect(lessonPaths).toContain(href);
+      expect(items[index].getElementsByTagName('title')[0]?.textContent)
+        .toBe(lessons[index].lesson_title);
+      const page = parseHtml(entryText(entries, href));
+      expect(must(page, 'h1').textContent).toBe(lessons[index].lesson_title);
+      expect(page.body.textContent).toContain(lessons[index].article_paragraphs[0].text);
+      for (const other of lessons.filter((_, otherIndex) => otherIndex !== index)) {
+        expect(page.body.textContent).not.toContain(other.article_paragraphs[0].text);
+      }
+    }
+
+    const twins = [fullLesson, makeLesson({ lesson_title: fullLesson.lesson_title })];
+    const twinNames = [...unzip(await makePackage(twins)).keys()].sort();
+    expect(twinNames).toContain(`lessons/${slug(fullLesson.lesson_title)}/index.html`);
+    expect(twinNames).toContain(`lessons/${slug(fullLesson.lesson_title)}-2/index.html`);
   });
 });
