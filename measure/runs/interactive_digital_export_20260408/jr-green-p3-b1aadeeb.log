@@ -1,0 +1,51 @@
+Measure jr-green — Phase 3 SCORM Exporter (complete)
+Track: interactive_digital_export_20260408
+Phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+Date: 2026-11-30
+Route: opencode-go/muse-spark-1.3-contributor#high (ra-quota green pick, run_id 6704; distinct from Red hy4)
+phase_base_sha: acde8fd954dd01716b481d4f3da4cc3152fd8d55 (orchestrator-supplied, immutable)
+role_base_sha: b1aadeeb0244051cfa137ed122d7423060659ae0 (orchestrator-supplied, immutable)
+Red tests: b10d5c5e, corrected by Mid Red retry 09b017ca (Z11 structural assertion, S2/S3 rows). Corrected test files verified unchanged from 6d44f526 (`git diff 6d44f526 -- dashboard/lib/exporters/__tests__/` empty). No Red test edited by this role.
+
+Implementation (commit 22fbac27):
+- dashboard/lib/exporters/scorm-api.js (new): static SCORM 1.2 wrapper. `SCORM.init/setvalue/getvalue/commit/finish` through a bounded `window.API` frame-chain lookup; init runs once with `""` and writes min 0 and max 100; every method is a silent no-op without an LMS and never throws.
+- dashboard/lib/exporters/scorm-exporter.ts (new): `generateScormPackage(lessons, projectMeta): Promise<Buffer>`. ESM `import { ZipArchive } from 'archiver'` in-memory zip; deterministic unique slug folder ids (D9, `-2` suffix); template-literal `imsmanifest.xml` (identifier `{seriesName}-{levelNumber}` spaces to hyphens, organization title `seriesName`, full SCORM 1.2 elements and xmlns declarations, every non-manifest entry in exactly one `<file>`); page shell with doctype, lang, charset-first head, viewport, one style from `getDigitalExportCss()`, `main` wrapper, relative `../shared/scorm-api.js` tag, owned init on load and finish on unload; fragments rendered with `scorm: true` through the isolated Handlebars instance with per-page 1-based indices; reuses `loadLessonTemplate` and `sanitizeFillSentence`; lazy reads from `process.cwd()`, no import-time read. JSDoc on every export.
+- dashboard/templates/digital/lesson-interactive.html (one guarded line, allowed by the Green handoff): `SCORM.commit()` after the Submit writes, only when it is a function, so Phase 1 T8 mocks stay error-free.
+
+Commands and evidence (one heavy-run wrapper per command, never nested, TMPDIR=/home/daniebo/.cache/tmp; captures in /home/daniebo/.cache/ide-p3-green/):
+- GREEN_TEST_COMMAND `cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1`: exit 0, 3 files, 21 tests pass, no skip.
+- Exporter regression `npx vitest run lib/exporters/__tests__ --maxWorkers=1`: exit 0, 12 files, 103 tests pass (Phase 1/2/3 suites green together, template tweak breaks nothing).
+- PROJECT_LINT `npx eslint lib/exporters --max-warnings 0`: exit 0 (six catch params use optional binding; no rule disabled).
+- PROJECT_CHECKS_P3 (PROJECT_CHECKS plus `node --check lib/exporters/scorm-api.js`, `window.API` grep, five method greps): exit 0.
+- PROJECT_AUDIT `cd dashboard && npm audit`: 0 vulnerabilities (run without wrapper).
+- PROJECT_BUILD `npm run build` via `--next-build` wrapper: compiled successfully, static pages generated.
+- PROJECT_COVERAGE (narrowed, text reporter): exit 0; text-table row `scorm-exporter.ts` above the 80 line threshold (uncovered: wrapper-missing rethrow line 217, archive-error rejection line 236); `html-exporter.ts` row below threshold on this filtered run only because the filter runs SCORM tests alone. Labeled values live in this log's capture `coverage.txt`, not in plan.md.
+- PROJECT_TESTS `npx vitest run --maxWorkers=1` in ONE full-suite run: exit 0, 213 files, 3805 tests pass, no skip.
+
+Not run (preserved exactly): `xmllint: not run (absent)`; `ADL XSD / SCORM Cloud: not run`. No system package installed, no file uploaded, no paid service used.
+Graph note: `repo-graph scan . ./graph.db` fails on this repo with `UNIQUE constraint failed: nodes.id` before reading new code; the dirty `graph.db` was restored with `git checkout`, so the graph stays at its committed state (Phase 2 precedent likewise added a structural exporter without a graph refresh).
+
+Plan updates: Tasks 2 and 3 closed [x] with commit 22fbac27 and exit-0 evidence; Task 6 closed [x] after the coverage gate; User Manual Verification left [~] for phase acceptance. No test counts or coverage values in plan.md. Verification of completed SHA references: 22fbac27 resolves (`git rev-parse --short HEAD` at implementation commit).
+
+Files changed by this role:
+- dashboard/lib/exporters/scorm-api.js (new)
+- dashboard/lib/exporters/scorm-exporter.ts (new)
+- dashboard/templates/digital/lesson-interactive.html (guarded commit line only)
+- measure/tracks/interactive_digital_export_20260408/plan.md (Tasks 2, 3, 6 closed [x]; verification [~])
+- measure/runs/interactive_digital_export_20260408/jr-green-p3-b1aadeeb.log (this file)
+
+New files for reviewers to scope: dashboard/lib/exporters/scorm-api.js, dashboard/lib/exporters/scorm-exporter.ts.
+Thai count in new files: 0. No lesson JSON read. No `measure/tracks` or `level-tests` string in product files. No new dependency. Nothing pushed; unrelated dirty work preserved.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+commits: 22fbac27 plus this plan-evidence commit (implementation SHA verified resolvable; this commit holds the plan evidence)
+tests_run: GREEN_TEST_COMMAND exit 0 (3 files, 21 tests pass, no skip); exporter regression exit 0 (12 files, 103 pass); PROJECT_LINT exit 0; PROJECT_CHECKS_P3 exit 0; PROJECT_AUDIT 0 vulnerabilities; PROJECT_BUILD exit 0; PROJECT_COVERAGE exit 0 with scorm-exporter.ts above the 80 line threshold; PROJECT_TESTS exit 0 in ONE full run (213 files, 3805 pass, no skip)
+files_changed: dashboard/lib/exporters/scorm-api.js, dashboard/lib/exporters/scorm-exporter.ts, dashboard/templates/digital/lesson-interactive.html, measure/tracks/interactive_digital_export_20260408/plan.md, measure/runs/interactive_digital_export_20260408/jr-green-p3-b1aadeeb.log
+plan_updates: Tasks 2 and 3 [~] to [x] with commit 22fbac27 and exit-0 gate evidence; Task 6 [ ] to [x] after the coverage gate; User Manual Verification [ ] to [~] for phase acceptance; no counts or coverage values in plan.md; 22fbac27 SHA reference verified resolvable
+known_failures: none on this HEAD; earlier Green block (B1 S3 self-match, B2 Z11 contradiction, B3 S2 EACCES shape) resolved by Mid Red retry 09b017ca; xmllint not run (absent); ADL XSD / SCORM Cloud not run; graph refresh not run (repo-graph scan errors pre-existing, graph.db restored clean)
+handoff: Tasks 2, 3, 6 flipped to [x] with SHA evidence 22fbac27 (implementation) plus the plan-evidence commit for this log and plan; no task flipped to [b], so no deferred owner applies; targeted command output exit 0 with 3 files and 21 tests passing; new files for review scope are dashboard/lib/exporters/scorm-api.js and dashboard/lib/exporters/scorm-exporter.ts; immutable phase_base_sha acde8fd9, Green HEAD advances from 22fbac27 to the plan-evidence commit; open item for acceptance is the [~] User Manual Verification (browser record through file:// with network blocked, unzip -t/-l cross-check, xmllint and ADL XSD records stay not run until performed)
+END_MEASURE_AGENT_RESULT
