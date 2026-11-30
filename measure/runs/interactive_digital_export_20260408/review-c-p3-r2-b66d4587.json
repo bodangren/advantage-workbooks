@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]",
+  "baseline_sha": "5161217bed8f6e99ad3e56d015b3c91fe65dd125",
+  "phase_base_sha": "acde8fd954dd01716b481d4f3da4cc3152fd8d55",
+  "role_base_sha": "b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3",
+  "audited_head_sha": "b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3",
+  "status": "pass",
+  "summary": "Phase 3 delivers a working offline SCORM 1.2 package, and the round 1 blocker is gone. The page shell now emits `../../shared/scorm-api.js`, which resolves from `lessons/<id>/index.html` to the package-root zip entry. My own file:// pass in Chrome on an unzipped English synthetic package shows `window.SCORM` defined, no failed wrapper request and no page error. The full LMS sequence runs: init once with an empty string, `cmi.core.score.min` 0, `cmi.core.score.max` 100, then on Submit `cmi.core.lesson_status` completed, `cmi.core.score.raw` 100, `LMSCommit`, and `LMSFinish` on unload. Tap pairing and the Submit score still work, one `main` wrapper holds the page, and every touch target keeps at least 44 px of height. W2 is also resolved: three lessons titled Unit, Unit and Unit 2 give three unique zip paths and three unique manifest hrefs, and each item opens its own page with its own content. I keep two D items. The page title holds no lesson index, so two lessons with the same title give the same tab title. The shell still registers the finish listener inside the `typeof SCORM` guard. Both items are cosmetic, and neither changes the exported result.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C-P3-N1 [Nit] D - review-c: the page title holds the lesson title, the series name and the level number but no lesson index (scorm-exporter.ts:181-183), so two lessons with the same title in one package give identical `<title>` values while the folder ids differ. Repro: unzip the package built from two lessons titled `Pets at the Park`; both `lessons/pets-at-the-park/index.html` and `lessons/pets-at-the-park-2/index.html` hold `<title>Pets at the Park - Origins 3.1</title>`, and the same holds for the two `Unit` pages of the collision package. A student cannot tell the two lessons apart in a tab list. No wrong exported result. | CONTEST kept: Green changed only the folder ids and the wrapper path; the body still carries the `Lesson n of N` label, so the duplicate tab title stands exactly as reported in round 1.",
+    "C-P3-N4 [Nit] D - review-c: the shell adds the `beforeunload` listener inside the same `typeof SCORM` guard as init (scorm-exporter.ts:196), so a future wrapper load failure drops init and finish silently. Register the listener without the guard and test inside the handler. No user harm today. | CONTEST kept: the remediation left this line unchanged, so the round 1 observation still holds."
+  ],
+  "evidence": [
+    "HEAD equals b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3 at entry and at this result, so the audited HEAD is current. The phase base resolves to acde8fd954dd01716b481d4f3da4cc3152fd8d55. The remediation delta is 5161217b..b66d4587: Red aede32c9 corrects the Z9, Z11 and loadScormPage path and adds the W1 Chrome and W2 collision rows; Green 23da1c44 changes two product files; b66d4587 changes Measure records only.",
+    "Applicable: test-strategy.md 6.9 names Review C for the package contract, the function signature, the page shell, the `main` wrapper and the LMS-present and LMS-absent behavior. The whole phase diff acde8fd9..b66d4587 adds the exporter, the wrapper, three test files and one guarded template line. Route parity stays a Phase 4 item.",
+    "C-P3-W1 withdrawn: the shell now emits `<script src=\"../../shared/scorm-api.js\"></script>` at scorm-exporter.ts:195. From `lessons/<id>/index.html` the two `..` segments resolve to the package root, which is the entry that `unzip -l` lists at `shared/scorm-api.js`. A strict grep for the one-dot form returns 0 hits in `dashboard/` and `measure/tracks/`.",
+    "C-P3-W1 withdrawn: I built three packages from the English synthetic fixtures with tsx, unzipped them outside the repository and opened `lessons/pets-at-the-park/index.html` through `file://` in Chrome with `http:` and `https:` aborted. `typeof window.SCORM` is `object`, the tag resolves to `file:///tmp/opencode/p3r2-a/shared/scorm-api.js`, and the `requestfailed` and `pageerror` lists stay empty.",
+    "C-P3-W1 withdrawn: the same pass with a mock `window.API` records the whole sequence. `LMSInitialize` runs once with an empty string, then `cmi.core.score.min` 0 and `cmi.core.score.max` 100. Tap pairing and Submit give `Score: 12 / 12`, then `cmi.core.lesson_status` completed, `cmi.core.score.raw` 100, `LMSCommit`, and `LMSFinish` once on `beforeunload`.",
+    "C-P3-W1 withdrawn: the committed test `W1: an offline file:// page loads the relative wrapper and reports to a local LMS` passes (1 passed, 388 ms), and the whole filter exits 0 with 3 files and 23 tests. Green recorded the failing-first rerun at exit 1 with 8 failures, including `typeof window.SCORM` as undefined.",
+    "W2 resolved: the used-set rule at scorm-exporter.ts:65-77 gives Unit, Unit and Unit 2 the ids `unit`, `unit-2` and `unit-2-2`. `unzip -l` on my own package lists three unique lesson paths, and the manifest holds three unique `href` values, one `<item>` per lesson and one `<file>` per entry.",
+    "W2 resolved: each manifest item opens its own page. My file:// pass on `lessons/unit-2-2/index.html` shows the title `Unit 2`, holds `UNIT THREE BODY TEXT` and holds neither of the other two bodies. The committed test W2 passes (1 passed, 74 ms).",
+    "No regression: the second lesson page renders, scores and reports with no failed request. The page holds one `main` wrapper, and `main` is 1264 px wide at a 1280 px viewport with `scrollWidth` 1280 equal to `innerWidth` 1280. The `.mc-option`, `.match-word`, `.match-definition` and `.fill-input` targets measure 44 px and the `.submit-button` 46 px.",
+    "Contract: spec.md:37 names `generateScormPackage(lessons: WorkbookLesson[], projectMeta: ProjectMetadata): Promise<Buffer>` and scorm-exporter.ts:214-217 is the same signature with the same argument order. No caller exists outside the tests, which is correct for Phase 3.",
+    "Wiring: the exporter imports `loadLessonTemplate` and `sanitizeFillSentence` from html-exporter.ts, which existed at the phase base, and `getDigitalExportCss` from shared-styles.ts. The shell owns init and finish, the template owns the Submit writes, and the wrapper owns the five methods and the `window.API` lookup. Z10 runs the real wrapper under jsdom with a recording stub.",
+    "Scope: the whole phase diff adds only scorm-exporter.ts, scorm-api.js, the three scorm test files and one guarded template line. package.json and the lock file have no diff, and the Phase 1 and Phase 2 files stay clean.",
+    "C-P3-N2 withdrawn: test-strategy.md:394 (D12), :428 (Z9), :596 (Q14), plan.md and scorm-api.js:7 now name `../../shared/scorm-api.js`. A strict one-dot grep over `dashboard/` and `measure/tracks/` returns 0 hits. The round 1 run logs quote the old path as failure evidence, which is correct history.",
+    "C-P3-N3 withdrawn: loadScormPage at scorm-exporter.test.ts:287-295 still inlines the wrapper bytes for jsdom, and its comment names Z9 as the relative-tag contract. The new W1 Chrome test opens an extracted page with no inlining, so the relative load now has a failing-first browser proof, and the loader regex follows the corrected path.",
+    "The page title still holds the lesson title, the series name and the level number with no lesson index (scorm-exporter.ts:181-183), which is why N1 stays open. The `Lesson n of N` label sits in the body, not in the title.",
+    "The shell registers the finish listener inside the same `typeof SCORM` guard as init (scorm-exporter.ts:196), and the remediation left the line unchanged, which is why N4 stays open.",
+    "Not run: `xmllint` is absent on this host, and the ADL XSD or SCORM Cloud check is not run. No file was uploaded and no paid service was used. The always-on DOMParser rows still pass (S1 to S3). The User Manual Verification task at plan.md stays open for phase acceptance.",
+    "Tests I ran at HEAD: the scorm-exporter filter exits 0 with 3 files and 23 tests, and the whole `lib/exporters/__tests__/` folder exits 0 with 12 files and 105 tests. `npx eslint lib/exporters --max-warnings 0` exits 0. I did not rerun the full suite; Green recorded PROJECT_TESTS at exit 0.",
+    "No lesson data was opened. Every fixture came from dashboard/lib/exporters/__tests__/fixtures/digital-lessons.ts. A scan for U+0E00 to U+0E7F over the exporter, the wrapper, the three test files and the two fixtures returns 0 characters.",
+    "Round status: this is round 2 of the phase. No blocker and no violation array holds an item, so the status is pass. I keep two nonblocking D items, so retry_recommendation is escalate_human."
+  ],
+  "commands": [
+    "git rev-parse HEAD (b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3, at entry and at the result); git log --format='%h %s' acde8fd9..HEAD; git diff --name-status acde8fd9..b66d4587 -- dashboard",
+    "git diff 5161217b..b66d4587 -- dashboard/lib/exporters/scorm-exporter.ts dashboard/lib/exporters/scorm-api.js dashboard/templates/digital/lesson-interactive.html (path line, used-set ids, one comment line)",
+    "git diff --name-only acde8fd9..b66d4587 -- dashboard/package.json dashboard/package-lock.json (no output); git status --porcelain=v1 -- dashboard/lib dashboard/templates (no output)",
+    "grep -rn 'src=\"../shared/scorm-api.js\"' dashboard measure --include=*.ts --include=*.js --include=*.md --include=*.html --include=*.json, excluding measure/runs/ (0 hits); the two-dot grep lists test-strategy.md:394, :428, :596, plan.md, scorm-api.js:7, scorm-exporter.ts:195 and the test rows",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1 (no shell redirection) - exit 0, 3 files, 23 tests passed",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter -t 'W1' --maxWorkers=1 --reporter=verbose - 1 passed, 22 skipped",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter -t 'Unit, Unit and Unit 2' --reporter=verbose - 1 passed, 22 skipped",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1 (no shell redirection) - exit 0, 12 files, 105 tests passed",
+    "cd dashboard && npx eslint lib/exporters --max-warnings 0 (no shell redirection) - exit 0, empty output",
+    "cd dashboard && node --check lib/exporters/scorm-api.js; grep -Fq 'window.API' lib/exporters/scorm-api.js; greps for init, setvalue, getvalue, commit and finish - all pass",
+    "cd dashboard && npx tsx /tmp/opencode/p3-gen.ts (English synthetic fixtures only) - three zips written outside the repository: 16933, 16503 and 21989 bytes",
+    "unzip -t and unzip -l on the three packages - 5, 5 and 6 entries, no errors; unzip -o -q extracted each outside the repository",
+    "unzip -p shared/scorm-api.js compared with dashboard/lib/exporters/scorm-api.js (cmp) - identical",
+    "grep of <title>, src, <item> and <resource> rows in the extracted pages and manifests - the two-dot tag, identical twin titles, three unique lesson paths and hrefs",
+    "node /tmp/opencode/p3-probe.mjs (playwright-core chromium, executablePath /usr/bin/google-chrome, headless, http and https aborted) - one file:// pass per extracted page with a recording mock window.API: typeof window.SCORM, tag resolution, requestfailed, pageerror, LMS call list, tap pairing, Submit score, main wrapper width and touch-target heights",
+    "python scan for U+0E00 to U+0E7F over scorm-exporter.ts, scorm-api.js, the three scorm test files and the two fixtures - 0 characters",
+    "cat measure/runs/interactive_digital_export_20260408/jr-green-p3-fix-010f74bc.log; sed of plan.md Phase 3 tasks and test-strategy.md sections 6.2, 6.4 and 6.9",
+    "which xmllint - absent; no ADL XSD or SCORM Cloud check run; no upload and no paid service"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-c-p3-r2-b66d4587.json",
+    "measure/runs/interactive_digital_export_20260408/review-c-p3-r2-b66d4587.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "contract_applicability": "applicable",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": [
+      "Chrome headless through playwright-core with the system binary, offline with http and https aborted, file:// on unzipped pages of three English synthetic packages. Pass 1 recorded render, typeof window.SCORM, tag resolution, requestfailed and pageerror, three MC answers, four tap pairs, five fill answers, a Submit click and its score text, the full mock LMS call list, main wrapper width and the computed heights of the touch targets. Passes 2 to 4 opened the second lesson page, both same-title twin pages and the collision package pages. No visual inspection and no durable browser test were created by this role."
+    ]
+  },
+  "route": "nvidia/stepfun-ai/step-5-preview#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "My file:// pass on the unzipped package shows window.SCORM defined and the whole init, score-range, status, percent, commit and finish sequence, with tap pairing and Submit giving Score: 12 / 12."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The W1 Chrome test and the W2 collision test both pass at HEAD, and Green recorded the failing-first rerun at exit 1 with 8 failures, so each test fails before the fix."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status acde8fd9..b66d4587 -- dashboard lists only scorm-exporter.ts, scorm-api.js, the three scorm test files and one guarded template line."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every claim cites a command result or a file line: the probe output lists the resolved tag URL and the LMS calls, and unzip -l lists three unique lesson paths."}
+  ]
+}

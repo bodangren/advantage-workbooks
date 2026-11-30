@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]",
+  "baseline_sha": "acde8fd954dd01716b481d4f3da4cc3152fd8d55",
+  "audited_head_sha": "b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3",
+  "status": "pass",
+  "summary": "Security is applicable and the delta is defensively sound. Round 2 of Phase 3 reviews the bounded fix round 5161217b..b66d4587: one product file, dashboard/lib/exporters/scorm-exporter.ts, changed in two places plus a comment in scorm-api.js. The used-set rule in lessonEntryIds (scorm-exporter.ts:65-78) removes the Map-count collision that made Unit, Unit, Unit 2 emit the same zip entry lessons/unit-2/index.html twice; the new ids are unit, unit-2 and unit-2-2. Every id still comes from slugLessonTitle, so each id matches only [a-z0-9-] and I verified this on my own in-memory packages: 19 hostile titles (Unit, Unit, Unit 2, unit-2, shared, .., ..\\..\\evil, /etc/passwd, a/../b, an empty title, spaces, punctuation, three lesson titles, a non-ASCII title, a U+0001 title, a 60-character title and a mixed-case title) give 19 unique zip entries, all matching ^lessons/[a-z0-9-]+/index\\.html$, with no .. segment, no backslash, no leading slash, no duplicate name and byte-identical output on a second call. The relative wrapper tag is a constant at scorm-exporter.ts:195; every page entry sits at lessons/<id>/index.html (scorm-exporter.ts:249-251), so ../../shared/scorm-api.js resolves to the package-root entry that the exporter appends at :247 and the test file unzips. I inflated every page of a nine-title package and each page carries exactly that src and no other external reference. The new relative path is not derived from input and adds no sink: no eval, no new Function, no innerHTML, no document.write, no fetch, no child process and no file write appears in the delta; the only fs call stays readFileSync on a fixed path. No dependency changed (git diff on package.json and package-lock.json prints nothing) and npm audit reports 0 vulnerabilities. Two nonblocking observations follow from unchanged lines, so this is a pass.",
+  "blocking_findings": [],
+  "full_suite_result": "PROJECT_TESTS through one heavy-run wrapper: cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run --maxWorkers=1 exits 0 with 213 test files and 3807 tests passed and no skip, in one run of 1277.71 s. GREEN_TEST_COMMAND through one heavy-run wrapper exits 0 with 3 files and 23 tests passed and no skip; the verbose run names W1 and W2 as passed. The whole lib/exporters/__tests__ folder exits 0 with 12 files and 105 tests passed and no skip. npx eslint lib/exporters --max-warnings 0 exits 0 with empty output and npx tsc --noEmit exits 0. cd dashboard && npm audit exits 0 with found 0 vulnerabilities.",
+  "nonblocking_findings": [
+    "F1 [Nit] D - dashboard/lib/exporters/scorm-exporter.ts:33-40 escapeXml and :49-55 slugLessonTitle: a C0 control character (for example U+0001) in lesson_title or seriesName is not stripped by either function. Round 1 of Phase 3 raised this nit. The delta changed lessonEntryIds only, so both functions are unchanged and the defect stands. My new probe at this HEAD puts U+0001 and U+001F in two lesson titles and U+0002 and U+0007 in seriesName; the package still builds with valid PK magic bytes and every id stays ASCII-safe (lessons/good-title, lessons/bad-title, lessons/path-test, lessons/caf-na-ve, lessons/tail-ctl), but imsmanifest.xml carries 6 raw C0 code points (2, 7, 1, 31) that are neither stripped nor written as character references. XML 1.0 forbids those code points, so a strict parser rejects the manifest while the test-side DOMParser row only tolerates them. Remediation: strip C0 control characters from title and seriesName before XML and slug use, then add a hostile-name test row that holds one. This is a display and parse defect, not a reachable script sink, because the character only enters a text node and an attribute value that is already escaped. Destination is measure/tech-debt.md, per the PM cap for a non-wrong result."
+  ],
+  "evidence": [
+    "phase_base_sha acde8fd954dd01716b481d4f3da4cc3152fd8d55, role_base_sha 5161217bed8f6e99ad3e56d015b3c91fe65dd125 and audited_head_sha b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3 are all supplied. git rev-parse HEAD returns b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3 at entry and again at the time of this result, so the audited HEAD is current.",
+    "git status --porcelain over dashboard/lib and dashboard/templates prints nothing, so no uncommitted work sits inside the Phase 3 scope. git log --oneline 5161217b..b66d4587 lists 4 commits: aede32c9 (Red tests), 010f74bc (Red record), 23da1c44 (the product fix) and b66d4587 (evidence).",
+    "security_applicability is yes. test-strategy.md line 23 rates Phase 3 high because lesson ids become zip paths, titles become XML and the page talks to an LMS API, and the delta changes exactly the first two surfaces: the folder-id derivation and the relative asset path of every page.",
+    "Delta scope: git diff --stat 5161217b..b66d4587 lists 7 paths and 475 insertions with 15 deletions. The product change is scorm-exporter.ts (17 lines) and one comment line of scorm-api.js. Everything else is the test file, two Green and Red logs, plan.md and test-strategy.md.",
+    "Archive path safety holds for every derived id. scorm-exporter.ts:49-55 slugLessonTitle lowercases the title and maps each run of non [a-z0-9] to one hyphen, trims edge hyphens and falls back to 'lesson'. lessonEntryIds at :65-78 adds -N against the set of ids already used. I built real packages with tsx over 19 synthetic titles: the ids are unit, unit-2, unit-2-2, unit-2-3, shared, lesson, evil, etc-passwd, a-b, lesson-2, lesson-3, lesson-4, lesson-5, lesson-6, lesson-2-2, caf-lesson, bad, a 60-character id, and upper-case-score. All 19 zip names match ^lessons/[a-z0-9-]+/index\\.html$, none repeats, none holds '..', a backslash or a leading slash, and two calls give byte-identical buffers. A title of '..', '..\\..\\evil' or '/etc/passwd' yields lesson, evil and etc-passwd.",
+    "The new used-set rule removes a real defect. The old Map counter let a title whose own slug equals an earlier suffixed id reuse that id, so Unit, Unit and Unit 2 all wanted unit-2 and the archive reported a duplicate entry. At HEAD the same three titles give unit, unit-2 and unit-2-2, confirmed by my probe and by the green test W2.",
+    "The relative wrapper path stays inside the package. scorm-exporter.ts:195 emits the constant <script src=\"../../shared/scorm-api.js\"></script> and :249-251 appends every page at lessons/<id>/index.html, while :247 appends the wrapper at shared/scorm-api.js. I inflated each page of a nine-title package; the only src in every page is exactly that tag and POSIX resolution of the page directory against the tag gives shared/scorm-api.js. The string holds no input data, so no title can widen or narrow the traversal.",
+    "The W1 fix is proven by a real run, not by a byte grep. The green test 'W1: an offline file// page loads the relative wrapper and reports to a local LMS' extracts a two-lesson package into a fresh mkdtemp directory, aborts every http and https request, opens one page through file:///, and asserts typeof window.SCORM is object, that no scorm-api.js request failed, that no pageerror fired, one LMSInitialize with '', the score range writes, the Submit writes for completed status and an integer percent, a commit after the raw write, and one LMSFinish on beforeunload.",
+    "No new unsafe sink appears in the delta. A grep of the added lines for eval, new Function, innerHTML, outerHTML, document.write, insertAdjacentHTML, srcdoc, javascript:, data:text/html, child_process, spawn, execFile, createWriteStream, fetch, XMLHttpRequest, WebSocket, localStorage, sessionStorage, process.env and require returns 0 hits in scorm-exporter.ts and scorm-api.js. The only file read in the product file stays readFileSync on path.join(process.cwd(), 'lib', 'exporters', 'scorm-api.js') at :219-225, and the lesson and project data arrive as arguments. The test file adds writeFileSync but only inside a mkdtempSync directory that it removes in a finally block.",
+    "No dependency change: git diff 5161217b..b66d4587 over dashboard/package.json and dashboard/package-lock.json prints nothing, and cd dashboard && npm audit reports found 0 vulnerabilities and exits 0.",
+    "F1 is a carried-forward observation, not a contest and not a new finding. No contest reached this run: review-b-p3-5161217b.json holds one nonblocking nit and no blocking item, and the brief sent no routed finding. F1 concerns escapeXml and slugLessonTitle, which the remediation did not touch, so the item stays for tech debt rather than for Green.",
+    "A2 consent-blind publish gate: not applicable. A grep of the delta case-insensitively for publish, draft, consent, anonym and is_public returns 0 hits, and no test flips a draft to a published status. The exporter builds an in-memory Buffer and calls no publish path.",
+    "A6 registry overstatement: not applicable. measure/tracks.md names no security state as resolved for this track, and the plan lines added by this delta claim only that the wrapper path and the collision rule now pass, with xmllint recorded as not run (absent) and ADL XSD / SCORM Cloud recorded as not run. No note says SCORM compliant.",
+    "Persistence, migration, tenant scoping and error handling stay not applicable or unchanged: the exporter builds an in-memory Buffer, opens no connection, writes no repository file and touches no database, and the two defensive rethrow lines the Green log names as uncovered are identical to round 1.",
+    "The shipped client code is the same static wrapper. I inflated shared/scorm-api.js from a real package and compared it with dashboard/lib/exporters/scorm-api.js: both are 3719 bytes and equal. The file holds init, setvalue, getvalue, commit and finish, looks up window.API, opens with the /* global window */ comment, wraps all six LMS calls in try and catch, and holds no eval, fetch, XMLHttpRequest or localStorage. No lesson page inlines wrapper bytes, so the only wrapper code that runs is this reviewed file.",
+    "The product change regresses nothing: my own PROJECT_TESTS run at this HEAD gives the same result as the Green record, so the corrected relative path and the used-set id rule break no other test in the repository.",
+    "The new W1 browser test writes no unsafe path. It extracts a package into a fresh mkdtempSync directory and joins each entry name to that directory, so the extraction stays inside the temp directory only because every entry name is path-safe. My probe over 19 titles confirms each name matches ^lessons/[a-z0-9-]+/index\\.html$ or is one of the three fixed names, and it removes the directory in a finally block. The test holds no network code and aborts every http and https request.",
+    "No Thai content: the two product files and the test file hold synthetic English only, a U+0E00 to U+0E7F scan over them returns 0 characters, and this role opened no lesson JSON file.",
+    "The green claims in the plan match the code. plan.md records the Green fix round with commit 23da1c444fa99978b9dc4699ae14edc577426af1 and jr-green-p3-fix-010f74bc.log records the same scope; I re-ran the gates myself rather than accept the log.",
+    "Late-finding note: this run is round 2 of Phase 3 (round 1 was the parallel A/B/C review of 5161217b), so a new finding would not yet be late. I raise none."
+  ],
+  "commands": [
+    "PROJECT_TESTS through one heavy-run wrapper: set -o pipefail; cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run --maxWorkers=1 (no shell redirection: exit 0, 213 files, 3807 tests, no skip, 1277.71 s) — matches the Green record jr-green-p3-fix-010f74bc.log line 80",
+    "git rev-parse HEAD (b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3); git rev-parse 5161217bed8f6e99ad3e56d015b3c91fe65dd125",
+    "git log --oneline 5161217b..b66d4587 (4 commits); git diff --stat and --shortstat over the same range (7 paths, 475 insertions, 15 deletions)",
+    "git diff 5161217b..b66d4587 -- dashboard/lib/exporters/scorm-exporter.ts dashboard/lib/exporters/scorm-api.js (17 product lines plus one comment line)",
+    "git diff 5161217b..b66d4587 -- dashboard/package.json dashboard/package-lock.json package.json package-lock.json (no output, so no dependency change)",
+    "git status --porcelain -- dashboard/lib dashboard/templates (no output)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1' (no shell redirection: exit 0, 3 files, 23 tests, no skip)",
+    "the same command with --reporter=verbose (no shell redirection: prints W1 and W2 as passed, and Z1 to Z13, N1, N2, S1, S2, S3)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd dashboard && npx eslint lib/exporters --max-warnings 0 && npx tsc --noEmit && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run lib/exporters/__tests__ --maxWorkers=1' (no shell redirection: exit 0, 12 files, 105 tests, no skip)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run --maxWorkers=1' (no shell redirection: PROJECT_TESTS, exit 0, 213 files, 3807 tests, no skip)",
+    "cd dashboard && npm audit (no shell redirection: found 0 vulnerabilities)",
+    "npx tsx -e with generateScormPackage over 19 synthetic titles, read back through an in-memory central-directory parser with zlib.inflateRawSync, no file written (no shell redirection): 19 unique path-safe entries, all_safe=true, det=true)",
+    "npx tsx -e with a nine-title package, inflating every lessons/<id>/index.html entry and reading its src attributes (no shell redirection): each page carries only ../../shared/scorm-api.js and POSIX resolution gives shared/scorm-api.js)",
+    "npx tsx -e with titles and seriesName that hold U+0001, U+001F, U+0002 and U+0007 (no shell redirection): manifest_c0_count=6, c0_points=[2,7,1,31], the five item titles round-trip raw, and each id stays [a-z0-9-]+",
+    "grep -rn 'shared/scorm-api' dashboard/lib dashboard/templates (only the constant at scorm-exporter.ts:195, the wrapper comment, the manifest list and the test hooks; no stale single-dot path)",
+    "grep of the added delta lines for eval, new Function, innerHTML, outerHTML, document.write, insertAdjacentHTML, srcdoc, javascript:, data:text/html, child_process, spawn, execFile, createWriteStream, fetch, XMLHttpRequest, WebSocket, localStorage, sessionStorage, process.env and require (0 hits)",
+    "grep -rniE for api_key, secret, token, password, credential, private_key and Bearer over the two product files (0 hits); grep -rn 'level-tests' dashboard/lib/exporters (0 hits)",
+    "grep -P over the two product files and the scorm test file for U+0E00 to U+0E7F (0 Thai characters)"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-b-p3-r2-b66d4587.json",
+    "measure/runs/interactive_digital_export_20260408/review-b-p3-r2-b66d4587.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "nvidia/stepfun-ai/step-5-preview#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "My in-memory packages over 19 hostile titles give 19 unique entries that all match ^lessons/[a-z0-9-]+/index\\.html$, are byte-identical on a second call, and the green test W2 plus git diff prove the Unit, Unit, Unit 2 case now yields unit, unit-2 and unit-2-2."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "W1 opened a real extracted package through file:/// in Chrome at executablePath /usr/bin/google-chrome and asserted a live SCORM object, no failed request, no pageerror and the full init, score, commit and finish sequence; W2 asserted each item reaches its own page. Both tests pass at HEAD and both failed at 5161217b."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 5161217b..b66d4587 lists 7 paths and the whole product change is 17 lines of scorm-exporter.ts plus one comment line of scorm-api.js, with an empty diff over package.json and the lock."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim carries a command result or a file line: the three heavy-run test runs, npm audit, the git diff and status outputs, and three tsx probes that read real packages."
+    }
+  ]
+}

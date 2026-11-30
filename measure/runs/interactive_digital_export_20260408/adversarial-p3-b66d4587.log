@@ -1,0 +1,262 @@
+Adversarial robustness pass — Phase 3: SCORM Exporter
+Track: interactive_digital_export_20260408
+phase_base_sha: acde8fd954dd01716b481d4f3da4cc3152fd8d55
+role_base_sha: fc05bc459ef6a66dfe72c3adb8044d4f026791d5 (Phase 3 strategy role base)
+baseline_sha: acde8fd954dd01716b481d4f3da4cc3152fd8d55
+pre-adversarial HEAD and audited_head_sha: b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3
+route: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+role: adversarial-testing
+run date: 2026-11-30
+scratch root: /home/daniebo/.cache/ide-p3-adv/
+Thai rule: every fixture is hand-built English. No lesson JSON was read. No Thai text was read or produced.
+
+1. SCOPE OF THE AUDITED DIFF
+   git diff --stat acde8fd9..b66d4587 lists 12 files: the three Phase 3 test files
+   (scorm-exporter.test.ts, scorm-exporter-manifest.test.ts, scorm-exporter-structure.test.ts),
+   dashboard/lib/exporters/scorm-api.js, dashboard/lib/exporters/scorm-exporter.ts,
+   one added line in dashboard/templates/digital/lesson-interactive.html, four role logs,
+   plan.md and test-strategy.md. No unrelated file changed.
+   This role changed no product file and no test file, made no commit, and left HEAD at
+   b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3. The only tracked change is the plan.md task
+   marker, which measure-guard required before any file outside measure/ was touched.
+
+2. GATES RUN BY THIS ROLE
+   a) Exporter folder, one heavy-run, TMPDIR=/home/daniebo/.cache/tmp:
+      HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp \
+        bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \
+        'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1'
+      exit 0. 3 test files, 23 tests, no skipped test.
+      Capture: /home/daniebo/.cache/ide-p3-adv/exporter-folder.txt
+   b) PROJECT_TESTS, one full-suite run, same wrapper and TMPDIR:
+      'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run --maxWorkers=1'
+      exit 0. 213 test files, 3807 tests passed, 0 failed, 1099.99 s.
+      Capture: /home/daniebo/.cache/ide-p3-adv/project-tests.txt
+   c) PROJECT_COVERAGE, the narrowed form from plan.md, one heavy-run:
+      exit 0. Text-table row: scorm-exporter.ts 96.49 % statements, 75 % branch,
+      94.44 % functions, 96.42 % lines, uncovered lines 224 and 243.
+      All files 82.02 % statements and 81.81 % lines.
+      html-exporter.ts shows 53.33 % lines on this narrowed run because only the SCORM
+      tests run, which the Green log already recorded.
+      Capture: /home/daniebo/.cache/ide-p3-adv/coverage.txt
+      The Green claim in plan.md (line 140) says the row is above the 80 threshold with the
+      wrapper-missing rethrow and the archive-error rejection uncovered. The measured row
+      matches: 96.42 % lines, uncovered 224 and 243.
+
+3. MUTANT SWEEP — test-strategy.md 6.7, rows P1 to P9, plus one new row
+   Method: a scratch copy of dashboard/ at /home/daniebo/.cache/ide-p3-adv/scratch/dashboard
+   with node_modules symlinked to the repository. The pristine copy is
+   /home/daniebo/.cache/ide-p3-adv/pristine/dashboard. No repository file was edited.
+   Each mutant restores the pristine copy, applies one change, then runs
+   CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1
+   Captures: /home/daniebo/.cache/ide-p3-adv/mutants/P1.txt ... P10.txt and P10.txt.
+   Harness: /home/daniebo/.cache/ide-p3-adv/mutants.sh and mutant-p10.sh.
+
+   Mutant  Change                                        First failing row   Result
+   P1      page shell omits the <main> wrapper            Z9                 killed, 1 failed / 22 passed
+   P2      exporter passes scorm:false to the template    Z9, Z10            killed, 4 failed / 19 passed
+   P3a     wrapper never calls LMSCommit                  Z10                killed, 2 failed / 21 passed
+   P3b     template calls SCORM.finish() on Submit        none               SURVIVED, 23 passed
+   P4a     manifest omits xmlns:adlcp                     Z5, S1             killed, 9 failed / 14 passed
+   P4b     manifest omits <schemaversion>                  Z5, S1             killed, 5 failed / 18 passed
+   P5      test unzip helper reads local headers          Z2                 killed, 16 failed / 7 passed
+   P6      exporter skips sanitizeFillSentence            Z11                killed, 1 failed / 22 passed
+   P7      folder id uses the raw title                   Z3, Z8             killed, 11 failed / 12 passed
+   P8      manifest identifier uses seriesName only       Z6, N1             killed, 2 failed / 21 passed
+   P9      exporter rewrites shared/scorm-api.js          Z13                killed, 1 failed / 22 passed
+   P10     exporter writes other bytes to shared/styles.css (new row)  none  SURVIVED, 23 passed
+
+   Planned rows killed: 8 of 9. Two deviations from the strategy table:
+   - Row P3 names two variants. The wrapper-omits-LMSCommit variant is killed by Z10 and
+     W1. The calls-LMSFinish-on-Submit variant is not killed by any test. Detail in
+     finding ADV-P3-1.
+   - Row P1 predicts "Z9; browser record". Z9 fails. The browser record W1 still passes,
+     because a missing <main> wrapper does not stop the wrapper from loading.
+   - Row P5 is a test-side mutant: it edits the test-only unzip helper, not product code.
+     It proves the helper reads the central directory and that the streamed zip carries
+     zero local-header sizes. It protects no product behaviour.
+   This sweep answers Review A F3 (review-a-p3-r2-b66d4587.json), which recorded that the
+   mutant table had never been run.
+
+4. ADV-P3-1 DETAIL — the finish-on-Submit mutant survives
+   Mutation, in the scratch copy of dashboard/templates/digital/lesson-interactive.html,
+   one line added after the commit line at 495:
+       if (typeof SCORM.finish === 'function') { SCORM.finish(); }
+   Probe: /home/daniebo/.cache/ide-p3-adv/probes/probe-p3b.mts, run with the scratch
+   dashboard as cwd so the mutated template and wrapper are the ones that run.
+   Measured call order under the mutant:
+       after load      LMSInitialize() | LMSSetValue(cmi.core.score.min,0) | LMSSetValue(cmi.core.score.max,100)
+       after Submit    ... | LMSSetValue(cmi.core.lesson_status,completed) | LMSSetValue(cmi.core.score.raw,100) | LMSCommit() | LMSFinish()
+       after unload    unchanged, the second finish is suppressed
+   The wrapper flag `finished` at dashboard/lib/exporters/scorm-api.js:132 returns false
+   before the second LMSFinish, so the total LMSFinish count stays 1. The two shipped
+   assertions, scorm-exporter.test.ts:476 (LMSFinish count is 1) and the browser test at
+   scorm-exporter.test.ts:747 (LMSFinish count is 1), both still hold. The mutant run
+   gives 3 files and 23 tests passed.
+   At HEAD the behaviour is correct: 0 LMSFinish calls before unload and 1 after
+   (probe probe-browser.mts, fields M.finishCountBeforeUnload and M.finishCountAfterUnload).
+
+5. ORDINARY USER FLOWS — every value below is measured, not estimated
+   All probes live under /home/daniebo/.cache/ide-p3-adv/probes/ and run with the
+   repository dashboard as cwd, so the product files at HEAD are the ones under test.
+   a) Lesson counts. 0 lessons: 3 zip entries, 0 <item>, 0 <resource>, and the shipped
+      structureViolations helper (scorm-exporter.test.ts:135-164) returns
+      ["organizations/organization/item","resources/resource"]. The two shared entries
+      appear in no <file> element, because the first resource carries them and there is
+      no resource. This confirms Review A F4 (review-a-p3-r2-b66d4587.json) with new
+      measurements. 1 lesson: 4 entries, 1 item, 1 resource, 3 files, no violation.
+      30 lessons: 33 entries, 30 items, 30 resources, 32 files, no violation.
+      Probe probe-main.mts.
+   b) Manifest items against zip entries, one to one. 1, 2 and 30 lessons: the number of
+      <item> elements, the number of <resource> elements, the number of <file> elements
+      and the number of lesson zip entries agree; every item identifierref names a real
+      resource; every resource href and every file href names a real zip entry; the file
+      list equals the non-manifest entry list exactly. Probe probe-one-to-one.mts.
+   c) Duplicate and identical titles. Seven titles: Pets at the Park, pets at the park,
+      Pets  at  the  Park, Unit, Unit, Unit 2, Unit-2. The folder ids are
+      pets-at-the-park, pets-at-the-park-2, pets-at-the-park-3, unit, unit-2, unit-2-2,
+      unit-2-3. Every item title round-trips to the h1 of its own page, and no two items
+      share a page. Probe probe-main.mts, section B.
+   d) Very long titles. A 325-character title gives a 344-character entry name, a
+      325-character manifest item title and a matching h1, with no structure violation.
+      A 500-character series name gives a 515-character page title and a 504-character
+      manifest identifier. Probes probe-main.mts section C and probe-extra.mts section U.
+   e) Empty answer keys. A lesson with no mc_answers, no vocab_match_answer_string and no
+      vocab_fill_answer_string gives the score box "No scored activities in this lesson.".
+      The LMS call list is LMSInitialize, LMSSetValue(cmi.core.score.min,0),
+      LMSSetValue(cmi.core.score.max,100) and nothing else: no cmi.core.lesson_status
+      write, no cmi.core.score.raw write, no LMSCommit, no LMSFinish before unload.
+      Probe probe-main.mts section D.
+   f) A lesson with no MC, no match and no fill. The page renders, the activity counts are
+      0, 0, 0 and 0 radios, one Submit button remains, the score box reads
+      "No scored activities in this lesson." and only the two init writes reach the LMS.
+      No page error and no console error in Chrome. Probe probe-browser.mts section N.
+   g) LMS present and LMS absent. With an LMS: init once with "", score.min 0, score.max
+      100, then on Submit cmi.core.lesson_status completed, cmi.core.score.raw as an
+      integer percent, LMSCommit after the writes, and LMSFinish only on unload.
+      Without an LMS: no script error, the local score still shows, and setvalue, commit,
+      finish and init all return false while getvalue returns an empty string.
+      Probe probe-main.mts sections F, G and H.
+   h) Submit twice. The second Submit re-scores the same state: the score box is
+      unchanged, cmi.core.score.raw is written twice with the same value, LMSCommit runs
+      twice, and no LMSFinish happens before unload. After a wrong answer and a fix, the
+      raw value moves from 0 to 100 and the status is written twice. No script error.
+      Probes probe-main.mts section F and probe-resubmit.mts.
+   i) Finish on unload once. Two beforeunload events give 1 LMSFinish and 1 LMSInitialize.
+      Probe probe-main.mts section G.
+   j) Package opened from a different folder name. The package is extracted to
+      "Unit 7 Export (final copy)" and opened through file:// with http and https
+      blocked. window.SCORM is an object, the failed-request list is empty, the page
+      error list is empty, the console error list is empty, the h1 is the lesson title,
+      init runs once with "", a tap pair puts the matched class and the matched aria-label
+      on both cards, Submit shows "Score: 3 / 4" with cmi.core.score.raw 75 and one
+      LMSCommit, and the unload gives one LMSFinish. Probe probe-browser.mts.
+   k) The SCORM 1.2 LMS topology. The SCO page inside an iframe with the LMS API on the
+      parent window, served same-origin from a local server on 127.0.0.1, finds the parent
+      API: init once, min 0, max 100, then status completed, raw 100, LMSCommit on Submit
+      and LMSFinish on unload. The same shape over file:// finds no API, because Chrome
+      gives every file:// document an opaque origin and the wrapper read of window.parent
+      throws; the wrapper catches that read and returns no API. The file:// result is a
+      browser-origin fact, not a product defect. Probes probe-iframe-http.mts and
+      probe-iframe.mts.
+   l) Archive cross-check. unzip -t on the generated package reports "No errors detected
+      in compressed data". unzip -l lists imsmanifest.xml, shared/scorm-api.js,
+      shared/styles.css and one lessons/<id>/index.html per lesson.
+   m) Unusual titles. Empty, blank, "!!!", "A/B", "..", "Shared", "IMSManifest",
+      "scorm-api.js" and "index.html" all give a path-safe folder id, and no id holds "..",
+      "/" or "\". Probe probe-extra.mts section R.
+   n) Hostile project metadata. A series name of "</title><script>window.__pwned=1</script>"
+      gives an escaped page title, 3 script elements (2 inline, 1 relative src), 2 meta
+      elements and window.__pwned undefined. Probe probe-extra.mts section S.
+   o) Two concurrent exports give the same entry names and the same bytes for every entry.
+      Probe probe-extra.mts section T.
+   p) An LMS that refuses LMSInitialize (returns "false") gets no min and no max write,
+      while the status and raw writes still arrive and the page shows its local score.
+      No script error. Probe probe-api.mts section Z2.
+
+6. ANTI-PATTERN CHECKS
+   A4 vacuous pass: the three Phase 3 test files hold 0 hits for it.skip, it.todo,
+      describe.skip and skipIf. The must() helper throws on an empty query. The mutant
+      sweep in section 3 is the falsification proof, and it found two survivors, so the
+      suite is not vacuous.
+   A5 false-claim text: plan.md holds no "all checks pass", no "PASS=N FAIL=0" and no
+      "SCORM compliant" text. The Phase 3 plan lines claim exit 0 for named commands; the
+      cited logs jr-green-p3-b1aadeeb.log and jr-green-p3-fix-010f74bc.log record those
+      exits, and this role re-ran the exporter folder (exit 0, 3 files, 23 tests),
+      PROJECT_TESTS (exit 0, 213 files, 3807 tests) and PROJECT_COVERAGE (exit 0,
+      scorm-exporter.ts 96.42 % lines). The coverage claim at plan.md:140 is true.
+   A7 over-broad filter: the artifact scan of test-strategy.md 6.8,
+      grep -rn "level-tests\|measure/tracks" dashboard/lib/exporters --include=*.ts --include=*.js
+      gives 0 hits over the whole folder, product and test files. The filter names path
+      fragments only, and no bare English word such as "never" or "do not" is used.
+   Z9 remote-URL loop: not vacuous. One element carries src, the relative wrapper tag;
+      href, action and srcset carry 0 elements. The 31 matches of the pattern https?:|//
+      in a generated page are all inside JavaScript comments in the inline lesson script.
+      The shared CSS holds 0 remote matches and no url(), and the inline style block
+      equals the shared CSS byte for byte. Probe probe-remote.mts and probe-resubmit.mts.
+   S3 false-claim scan: the test builds its disabled-call tokens at run time, so it does
+      not scan itself. It covers the three Phase 3 test files only.
+   getvalue: no behaviour test covers SCORM.getvalue; the only proof is the substring
+      check in Z13 and the method grep in PROJECT_CHECKS_P3. The method itself is correct:
+      with an LMS it returns the LMS value, and without an LMS it returns an empty
+      string. Probe probe-api.mts.
+
+7. NOT RUN
+   xmllint: not run (absent). The host has no xmllint: "which xmllint" exits 1. The
+      shipped S2 row records "xmllint: not run (absent)" and keeps the DOMParser floor on.
+   ADL XSD / SCORM Cloud: not run. No file was uploaded anywhere, no account was used and
+      no paid service was used. This pass makes no SCORM compliance claim.
+   The manifest is checked for well-formedness and for the structure of the plan rows
+      only. No XSD validation of any kind was performed.
+
+8. FINDINGS
+   ADV-P3-1 [Major] adversarial-testing: the "finish on Submit" variant of mutant P3
+     survives the whole Phase 3 suite, so no test pins that SCORM.finish runs on unload
+     and never on Submit. Rationale, repro and measured values in section 4.
+   ADV-P3-2 [Nit] adversarial-testing: the shared/styles.css zip entry has no byte-level
+     or content-level pin, and no lesson page loads it. This extends Review A F7, which
+     recorded only that the entry is unreferenced. Repro in section 3, row P10.
+
+9. ROUND AND ROUTING
+   Phase 3 rounds: reviews A, B and C on 5161217b are round 1. The bounded fix round
+   23da1c44 and the re-reviews A, B and C on b66d4587 are round 2. This adversarial pass
+   on b66d4587 is round 3. Both findings are late findings under the Late-finding stop
+   rule. Neither is a wrong result at HEAD, so neither meets the wrong-result exception
+   and both go to measure/tech-debt.md. No CONTEST item was routed to this pass.
+   The metadata escalation key names the Phase 1 third round, so a Phase 3 third fix round
+   needs a new user decision under the Round limit.
+   The User Manual Verification task stays open. This role ran the browser record through
+   file:// with the network blocked and the same-origin iframe check, but xmllint is absent
+   and the ADL XSD check was not run, so the task is not complete and stays [~].
+
+10. ARTIFACTS OUTSIDE THE REPOSITORY
+   /home/daniebo/.cache/ide-p3-adv/exporter-folder.txt    exporter folder run
+   /home/daniebo/.cache/ide-p3-adv/project-tests.txt      full suite run
+   /home/daniebo/.cache/ide-p3-adv/coverage.txt           coverage run
+   /home/daniebo/.cache/ide-p3-adv/gates.log              gate driver log
+   /home/daniebo/.cache/ide-p3-adv/mutants/P1.txt .. P10.txt   mutant run captures
+   /home/daniebo/.cache/ide-p3-adv/mutants.sh             mutant harness
+   /home/daniebo/.cache/ide-p3-adv/probes/probe-main.mts
+   /home/daniebo/.cache/ide-p3-adv/probes/probe-browser.mts
+   /home/daniebo/.cache/ide-p3-adv/probes/probe-one-to-one.mts
+   /home/daniebo/.cache/ide-p3-adv/probes/probe-extra.mts
+   /home/daniebo/.cache/ide-p3-adv/probes/probe-resubmit.mts
+   /home/daniebo/.cache/ide-p3-adv/probes/probe-remote.mts
+   /home/daniebo/.cache/ide-p3-adv/probes/probe-api.mts
+   /home/daniebo/.cache/ide-p3-adv/probes/probe-iframe.mts
+   /home/daniebo/.cache/ide-p3-adv/probes/probe-iframe-http.mts
+   /home/daniebo/.cache/ide-p3-adv/probes/probe-p3b.mts
+   /home/daniebo/.cache/ide-p3-adv/scratch/dashboard       mutant scratch copy
+   /home/daniebo/.cache/ide-p3-adv/pristine/dashboard      pristine copy
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+commits: none
+tests_run: exporter folder heavy-run 'HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1"' -> exit 0, 3 files, 23 tests; PROJECT_TESTS heavy-run same wrapper with 'CI=true npx vitest run --maxWorkers=1' -> exit 0, 213 files, 3807 tests, 1099.99 s; PROJECT_COVERAGE heavy-run with the narrowed plan form -> exit 0, scorm-exporter.ts 96.42 % lines, uncovered 224 and 243; mutant sweep P1 to P9 plus new row P10 in the scratch copy under /home/daniebo/.cache/ide-p3-adv/scratch/dashboard -> 8 of 9 planned rows killed, P3b and P10 survived with 23 tests passed; 9 probes on English synthetic fixtures -> probe-main, probe-browser, probe-one-to-one, probe-extra, probe-resubmit, probe-remote, probe-api, probe-iframe, probe-iframe-http, all exit 0
+files_changed: measure/runs/interactive_digital_export_20260408/adversarial-p3-b66d4587.json; measure/runs/interactive_digital_export_20260408/adversarial-p3-b66d4587.log; measure/tracks/interactive_digital_export_20260408/plan.md (task marker only, no plan text change)
+plan_updates: none beyond the required [~] marker on the open Phase 3 User Manual Verification task, which stays open because xmllint is absent and the ADL XSD check was not run
+known_failures: ADV-P3-1 and ADV-P3-2; xmllint and ADL XSD not run
+handoff: Adversarial pass on the immutable HEAD b66d4587. The SCORM exporter is correct on every ordinary flow I attacked: 0, 1 and 30 lessons, seven titles with four slug collisions, a 325-character title, empty answer keys, a lesson with no activity, LMS present and absent, Submit twice, a fixed answer resubmitted, finish on unload once, a renamed package folder, the same-origin iframe LMS shape, and manifest items against zip entries one to one. The exporter folder exits 0 with 3 files and 23 tests, PROJECT_TESTS exits 0 with 213 files and 3807 tests, and PROJECT_COVERAGE exits 0 with scorm-exporter.ts at 96.42 % lines, so the plan coverage claim is true. The planned mutant table P1 to P9 had never been run before this pass, so I ran it in a scratch copy: 8 of 9 rows die. Two mutants survive. ADV-P3-1 is the finish-on-Submit variant of P3, which passes all 23 tests because the wrapper flag finished at scorm-api.js:132 keeps the LMSFinish count at 1, so the phase headline contract that the session finishes on unload has no failing-first test. ADV-P3-2 is a new row I added: nothing pins the bytes of the shared/styles.css zip entry and no page loads that file, which extends Review A F7. Both findings are late findings, because this pass is round 3 of Phase 3, and neither is a wrong result at HEAD, so route both to measure/tech-debt.md and start no fix round. The metadata escalation key names the Phase 1 third round, so any Phase 3 third fix round needs a new user decision under the Round limit. The mutant sweep answers Review A F3 and the zero-lesson measurement confirms Review A F4. No CONTEST item was routed to this pass, and the Phase 2 adversarial findings F1 and F2 stay in measure/tech-debt.md without re-raising. xmllint is absent on this host and the ADL XSD or SCORM Cloud check was not run, so this pass makes no compliance claim. No product file and no test file changed, and HEAD stayed b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3. All captures and probes stay outside the repository under /home/daniebo/.cache/ide-p3-adv/.
+END_MEASURE_AGENT_RESULT

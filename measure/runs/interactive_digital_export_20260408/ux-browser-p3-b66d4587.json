@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser-review",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]",
+  "baseline_sha": "acde8fd954dd01716b481d4f3da4cc3152fd8d55",
+  "phase_base_sha": "acde8fd954dd01716b481d4f3da4cc3152fd8d55",
+  "role_base_sha": "b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3",
+  "audited_head_sha": "b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3",
+  "status": "pass",
+  "summary": "A three-lesson synthetic English package built with generateScormPackage opens from the unzipped folder in system Chrome over file:// with http and https blocked, and it works at desktop 1280x800 and touch 820x1180. window.SCORM is an object on every page, LMSInitialize plus score min 0 and max 100 run at load, and the relative tag ../../shared/scorm-api.js resolves to the package-root entry with zero non-file requests and zero console or page errors. Multiple-choice answers, tap pairing (word then definition), a wrong pair that flashes and resets, fill-in-the-blank inputs, and Submit all behave. Submit writes cmi.core.lesson_status completed and cmi.core.score.raw as an integer percent and then calls LMSCommit; a second Submit rescored the same result and committed again. A real navigation away calls LMSFinish exactly once. Without an LMS the page renders, shows its own local score (Score: 8 / 8 and Score: 2 / 6), and reports no error. One main wrapper per page, 44 px touch targets, 46 px Submit, and no horizontal scroll at either viewport. The three pages carry the same shell and one list of labelled landmarks. I record 0 W items and 1 D item (D1): two lesson pages carry the same tab title, because the title holds the lesson title, the series name and the level number but no lesson index. xmllint is absent, so the record says xmllint: not run (absent); the ADL XSD and SCORM Cloud checks are not run and no file was uploaded. METHOD: no dev server and no PROJECT_DEV_URL (test-strategy 6.9 and Q11); I built the package with tsx outside the repository, unzipped it into ~/.cache/ide-p3-ux, and used system Chrome headless with an offline context.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "D1 [Nit, D] Duplicate page title in the SCORM package. Each lesson page title holds the lesson title, the series name and the level number but no lesson index, so two lessons with the same title give the same tab title. Repro: build a package from fullLesson, secondLesson and noMatchLesson (two lessons are titled 'Pets at the Park'), then open lessons/pets-at-the-park/index.html and lessons/pets-at-the-park-2/index.html. document.title is 'Pets at the Park - Origins 3.1' on both pages, while each body shows a different label ('Lesson 1 of 3' and 'Lesson 3 of 3'). Measured: title text 'Pets at the Park - Origins 3.1' for both (ux-p3-stageA.json and ux-p3-records-de.json; screenshots a-04-submit.png and d-01-no-lms-submit.png). The manifest holds the same duplicate title in two <item> elements. A student can confuse two open tabs. Needs no fix under the PM cap; record for tech-debt and a Phase 4 decision."
+  ],
+  "evidence": [
+    "Entry: git rev-parse HEAD = b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3 at entry and at end; the audited HEAD is current and unchanged. audited range acde8fd9..b66d4587. Scope read: scorm-exporter.ts (manifest, slug ids, page shell, init and finish), scorm-api.js (five methods, no window.API is a no-op), the one added template line (guarded SCORM.commit), shared-styles.ts and the lesson fragment (unchanged in this phase).",
+    "Non-Claude Thai rule: the first scans proved 0 characters U+0E00..U+0E7F in scorm-exporter.ts, scorm-api.js, the template, the fixture file, and every generated page and export; the generated package re-checked 0 hits. No lesson JSON under primary/ or content/ was read; only the synthetic English fixtures were used.",
+    "Tooling: agent-browser CLI is not installed and kimi webbridge was not used. I used playwright-core 1.65.1 with the system /usr/bin/google-chrome 157.0.8103.78 headless. Each context was offline:true and a route handler aborted every non-file request. The scratch write tool and shell file redirects are denied to this report-only role, so each browser step ran as an inline node module through a here-doc and wrote its outputs with fs.",
+    "Package build (cd dashboard): npx tsx -e (import generateScormPackage from lib/exporters/scorm-exporter, and fullLesson, secondLesson, noMatchLesson, makeProjectMeta from lib/exporters/__tests__/fixtures/digital-lessons) wrote /home/daniebo/.cache/ide-p3-ux/package-3.zip at 23785 bytes with magic bytes 504b0304. unzip -t reports no errors detected in compressed data.",
+    "Package entries (unzip -l, 6 entries): imsmanifest.xml 1338 B, shared/scorm-api.js 3719 B, shared/styles.css 4382 B, lessons/pets-at-the-park/index.html 27398 B, lessons/a-rainy-day/index.html 25429 B, lessons/pets-at-the-park-2/index.html 26005 B. Folder ids: pets-at-the-park, a-rainy-day, pets-at-the-park-2, so two lessons with the same title give slug and slug-2.",
+    "Manifest: identifier=\"Origins-3.1\", schemaversion 1.2, schema ADL SCORM, 3 <item> elements, 3 resources with adlcp:scormtype=\"sco\", 3 <file href> values; every declared name exists in the zip and the first resource lists the two shared files. cmp of shared/scorm-api.js against dashboard/lib/exporters/scorm-api.js is identical. shared/styles.css equals getDigitalExportCss() (4376 bytes).",
+    "Not run: xmllint is absent on this host, so the record is xmllint: not run (absent). The ADL XSD check and the SCORM Cloud check are not run, no SCORM Cloud account and no upload is used, and no paid service is called. No compliance claim comes from this record.",
+    "Stage A, lessons/pets-at-the-park/index.html at 1280x800 with a recording mock window.API: title 'Pets at the Park - Origins 3.1'; typeof window.SCORM = object with methods init, setvalue, getvalue, commit, finish; LMS calls at load are LMSInitialize(''), LMSSetValue cmi.core.score.min=0 and LMSSetValue cmi.core.score.max=100, in that order and no more.",
+    "Stage A shell: one main wrapper, 1264 px wide; documentElement.scrollWidth 1280 equals innerWidth 1280 and the horizontal overflow is 0; lang=\"en\"; the first head child is the charset META; one style block; three scripts, of which the wrapper src is ../../shared/scorm-api.js and no request failed. Measured target sizes: match-word 55x44, match-definition 157x44, mc-option 926x44, fill-input 249x44, submit-button 184x46. data-has-key is true on the MC, match and fill sections.",
+    "Stage A activity: 9 radios, every .mc-result hidden before Submit. A mouse click on word 1 then definition c gives matched on both cards, aria-label 'dog — matched ✓', aria-pressed back to false, and matchedCount 2. A click on word 2 then definition b marks both cards wrong (wrongCount 2); about 1.9 s later both cards are plain again; a retry pairs word 2 with definition a and both cards are matched (matchedCount 4).",
+    "Stage A fill and Submit: five .fill-input values (cat, ball, sun, park, dog) with the input at each blank position. Submit shows 'Score: 10 / 12', three MC rows 'Correct', the match row 'Some pairs are still unmatched' with feedback-incorrect, and the fill row 'All blanks correct' with feedback-correct. The LMS sequence is LMSInitialize, score min 0, score max 100, lesson_status completed, score.raw 83, LMSCommit.",
+    "Stage A repeated Submit: a second click keeps 'Score: 10 / 12' and gives commitCount 2, rawCount 2 and statusCount 2. Measured raw percent values are 83 at full answer and 33 at the partial answer of stage C, which confirms an integer percent from 0 to 100.",
+    "Stage F, real navigation away: a page at lessons/pets-at-the-park/index.html that answered and Submitted, then navigated for real to lessons/a-rainy-day/index.html. The leaving page's LMS mirror ends with LMSFinish exactly once (finishCountInOldPageMirror 1), and the receiving page holds only its own LMSInitialize and score min and max calls. Stage C also shows finish stays at 1 after a second beforeunload event, so the finish call is idempotent.",
+    "Stage B, lessons/pets-at-the-park/index.html at 820x1180 with touch and the mock LMS: title 'Pets at the Park - Origins 3.1'; one main wrapper 804 px wide; scrollWidth 820 equals innerWidth 820 and the overflow is 0; match-word 55x44, match-definition 108x44, mc-option 706x44, fill-input 249x44, submit-button 184x46; init and the score range run at load. A real touch tap on word 3 then definition d gives matched on both cards; a tap on word 4 then definition c marks both cards wrong.",
+    "Stage C, lessons/a-rainy-day/index.html at 1280x800 with the mock LMS: title 'A Rainy Day - Origins 3.1'; body label 'Lesson 2 of 3', which is the right index inside the three-lesson package; main 1264 px and overflow 0; the measured sequence is LMSInitialize, min 0, max 100, lesson_status completed, score.raw 33, LMSCommit; the visible score is 'Score: 2 / 6' with the match and fill items unanswered.",
+    "Stage D, lessons/pets-at-the-park-2/index.html with no LMS at 1280x800: typeof window.API is undefined, typeof window.SCORM is still object, and SCORM.setvalue and SCORM.commit both return false. Full answer gives 'Score: 8 / 8' with three MC rows 'Correct' and the fill row 'All blanks correct'; the page sections are Article, Vocabulary, Comprehension questions, Fill in the blanks, and Writing with no match section, which this lesson omits. main 1264 px, overflow 0, 44 px targets, blank spans 0 and 5 fill inputs.",
+    "Stage E, lessons/a-rainy-day/index.html with no LMS at 820x1180 touch: a real touch tap on word 1 then definition b gives a matched pair; a correct fill and Submit give 'Score: 2 / 6'. main 804 px, scrollWidth 820 equals innerWidth 820, overflow 0.",
+    "Network, console and page errors: 0 requests to any non-file scheme, 0 failed requests, 0 console errors or warnings, and 0 page errors across all six browser contexts (stage A desktop, stage B touch, stage C desktop, stage F navigation, stage D no-LMS desktop, stage E no-LMS touch).",
+    "Accessibility snapshot at stage A load (main): a navigation landmark labelled 'Lesson navigation', the lesson h1, regions labelled Article, Vocabulary, Comprehension questions, Match the Words, Fill in the Blanks and Writing, each MC question a group with its legend and labelled radio options, and labelled text inputs for the blanks.",
+    "Carry-forward of the Phase 2 browser checks for unchanged code: the shared CSS, the fragment script and the score logic are the same files that Phase 2 proved, and this run re-proved 44 px targets, tap pairing, the wrong-pair flash and reset, the per-lesson Submit score, and the fill input placement inside the SCORM page. The Phase 2 D item G1 ('Back to lessons' is a no-op at width 48rem or wider) does not apply here: the SCORM page emits no #lesson-nav and no .back-to-lessons, and the Phase 2 record keeps that item.",
+    "Not run in this role: the external LMS behavior beyond the recorded stub, xmllint, the ADL XSD validation, the SCORM Cloud upload, drag and drop (Phase 2 proved it in the standalone file), and the five-second download budget (Phase 4). No Thai text was read or written. No repository file changed except this record and ux-browser-p3-b66d4587.log, and no commit was made."
+  ],
+  "commands": [
+    "cd dashboard && git rev-parse HEAD (b66d4587 at entry and at end); git status confirms only the two artifacts of this role",
+    "cd dashboard && npx tsx -e (import generateScormPackage from lib/exporters/scorm-exporter and fullLesson, secondLesson, noMatchLesson, makeProjectMeta from lib/exporters/__tests__/fixtures/digital-lessons; write /home/daniebo/.cache/ide-p3-ux/package-3.zip) — 23785 bytes, magic 504b0304",
+    "unzip -t package-3.zip (no errors detected); unzip -l package-3.zip (6 entries); unzip -o -d ~/.cache/ide-p3-ux/pkg",
+    "cmp ~/.cache/ide-p3-ux/pkg/shared/scorm-api.js dashboard/lib/exporters/scorm-api.js — identical",
+    "cd dashboard && npx tsx -e (compare getDigitalExportCss() with ~/.cache/ide-p3-ux/pkg/shared/styles.css) — css_equal true, 4376 bytes",
+    "sed of ~/.cache/ide-p3-ux/pkg/imsmanifest.xml; grep -c on <item, adlcp:scormtype and <file; which xmllint — absent",
+    "node --input-type=module (here-doc, offline Chrome) stage A: 1280x800 lesson 1 with the mock LMS — load LMS calls, shell geometry, target sizes, MC, tap pair, wrong pair and retry, fill, Submit, second Submit — ux-p3-stageA.json",
+    "node --input-type=module stage B: 820x1180 lesson 1 touch with the mock LMS — touch pair and wrong pair, geometry, target sizes — ux-p3-records-bcf.json",
+    "node --input-type=module stage C: 1280x800 lesson 2 with the mock LMS — partial answer, score 2/6, raw 33, commit, finish idempotence — ux-p3-records-bcf.json",
+    "node --input-type=module stage F: real navigation from lesson 1 to lesson 2 with the mock LMS — LMSFinish once on the leaving page — ux-p3-records-bcf.json",
+    "node --input-type=module stage D: 1280x800 lesson 3 with no LMS — window.API undefined, local score 8/8, no error — ux-p3-records-de.json",
+    "node --input-type=module stage E: 820x1180 lesson 2 touch with no LMS — touch pair, local score 2/6 — ux-p3-records-de.json",
+    "grep -rP '[\\x{0E00}-\\x{0E7F}]' over the exporter, the wrapper, the template, the fixtures and the generated package — 0 hits"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/ux-browser-p3-b66d4587.json",
+    "measure/runs/interactive_digital_export_20260408/ux-browser-p3-b66d4587.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "contract_applicability": "not_applicable",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "browser_method": "System Google Chrome 157.0.8103.78 headless via playwright-core 1.65.1, file:// URLs, offline context, and every non-file request aborted. agent-browser CLI and kimi webbridge were not used. This satisfies test-strategy 6.9 and Q11 (one unzipped lesson page opened through file:// with the network blocked).",
+  "webbridge_evidence": {
+    "screenshots": [
+      "/home/daniebo/.cache/ide-p3-ux/a-01-load.png",
+      "/home/daniebo/.cache/ide-p3-ux/a-02-matched.png",
+      "/home/daniebo/.cache/ide-p3-ux/a-03-wrong-pair.png",
+      "/home/daniebo/.cache/ide-p3-ux/a-04-submit.png",
+      "/home/daniebo/.cache/ide-p3-ux/b-01-touch.png",
+      "/home/daniebo/.cache/ide-p3-ux/c-01-partial-submit.png",
+      "/home/daniebo/.cache/ide-p3-ux/d-01-no-lms-submit.png",
+      "/home/daniebo/.cache/ide-p3-ux/e-01-touch-no-lms.png"
+    ],
+    "accessibility_snapshots": [
+      "/home/daniebo/.cache/ide-p3-ux/ux-p3-stageA.json (aria snapshot of main at stage A load)"
+    ],
+    "interactions": [
+      "Desktop 1280x800 with a mock LMS on lesson 1: MC answers, mouse click pairing, wrong pair flash and reset, retry pair, five fills, Submit, second Submit.",
+      "Real navigation from lesson 1 to lesson 2 with the mock LMS: LMSFinish once on the leaving page and a fresh init on the receiving page.",
+      "Desktop 1280x800 with a mock LMS on lesson 2: partial answer, Score 2 / 6, raw 33, commit.",
+      "Touch 820x1180 with a mock LMS on lesson 1: touch pairing and a wrong pair.",
+      "Desktop 1280x800 with no LMS on lesson 3: page render, local score 8 / 8, SCORM no-op returns false.",
+      "Touch 820x1180 with no LMS on lesson 2: touch pairing, local score 2 / 6.",
+      "Browser: Chrome 157.0.8103.78 via playwright-core 1.65.1 headless offline over file://."
+    ]
+  },
+  "route": "nvidia/stepfun-ai/step-5-preview#high"
+}

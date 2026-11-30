@@ -1,0 +1,79 @@
+Measure Review A, round 2 — Phase 3 bounded fix round (W1 and W2)
+Track: interactive_digital_export_20260408
+Phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+Date: 2026-11-30
+Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash (subscription; independent of Green muse-spark)
+Role: review-a (audit only, report only, no commit)
+
+Provenance:
+- phase_base_sha: acde8fd954dd01716b481d4f3da4cc3152fd8d55 (immutable, orchestrator supplied)
+- role_base_sha: 5161217bed8f6e99ad3e56d015b3c91fe65dd125 (head at the start of this round)
+- audited_head_sha: b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3
+- git rev-parse HEAD reads b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3 at entry and again before this result.
+- The audited diff is acde8fd954dd01716b481d4f3da4cc3152fd8d55..b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3.
+- The bounded fix round inside it is 5161217b..b66d4587: aede32c9 (Red test file), 010f74bc (Red plan and log), 23da1c44 (Green product code), b66d4587 (Green plan evidence).
+- git status --porcelain over dashboard, the track folder and measure/tech-debt.md shows no tracked change. Only untracked review artifacts and the pre-existing untracked dashboard/AGENTS.md and dashboard/raw.json appear.
+- Scope of this round: the one bounded fix round. The brief asks for W1 and W2 only.
+
+Result: PASS. Both round 1 blockers are closed. No blocking finding. Two new D items and five carried-over D items stay open.
+
+W1 — the wrapper path:
+- Product change: dashboard/lib/exporters/scorm-exporter.ts:195 now emits `<script src="../../shared/scorm-api.js"></script>`. The wrapper comment at dashboard/lib/exporters/scorm-api.js:7 names the same path.
+- Path arithmetic: the page sits at lessons/<id>/index.html and the zip entry sits at the package root shared/scorm-api.js. Two `..` segments resolve to the package root. One segment resolved to the nonexistent lessons/shared/scorm-api.js.
+- Real browser proof: a package built from the English synthetic fixtures was written to disk and opened through file:// in Chrome with every http and https request blocked. The page tag reads ../../shared/scorm-api.js and the browser resolves it to the package-root entry shared/scorm-api.js. typeof window.SCORM is object. The failed request list, the console error list and the page error list are empty. The recorded calls are LMSInitialize with an empty argument, LMSSetValue cmi.core.score.min 0 and LMSSetValue cmi.core.score.max 100 at load, then on Submit LMSSetValue cmi.core.lesson_status completed, LMSSetValue cmi.core.score.raw 0 and LMSCommit, then LMSFinish on a beforeunload event.
+- The test is not vacuous. A scratch copy of dashboard/ outside the repository, with only the emitted path changed back to ../shared/scorm-api.js, makes the new W1 test fail with expected 'undefined' to be 'object' at the typeof window.SCORM assertion. Six other rows fail at the same time. The W1 test writes the package to disk and inlines no wrapper bytes, so it does not mask the path.
+
+W2 — the folder id collision:
+- Product change: dashboard/lib/exporters/scorm-exporter.ts:65-78 derives each id against the set of ids already used, not only against the count of its own base slug.
+- Lessons titled Unit, Unit and Unit 2 give the ids unit, unit-2 and unit-2-2. The package holds six entries and no duplicate name.
+- The manifest holds ITEM-1 to RES-1 at lessons/unit/index.html, ITEM-2 to RES-2 at lessons/unit-2/index.html and ITEM-3 to RES-3 at lessons/unit-2-2/index.html. The three resource identifiers and the three hrefs are unique. The five file elements name every non-manifest entry once.
+- Each item opens its own page. Chrome through file:// gave the h1 Unit and the body text UNIT ONE BODY TEXT for the first page, the h1 Unit and the body text UNIT TWO BODY TEXT for the second, and the h1 Unit 2 and the body text UNIT THREE BODY TEXT for the third. No page carries the text of another lesson.
+- Plain duplicates keep slug and slug-2: two lessons titled Pets at the Park give lessons/pets-at-the-park/index.html and lessons/pets-at-the-park-2/index.html.
+- Reverse order stays unique: lessons titled Unit 2, Unit and Unit give lessons/unit-2/index.html, lessons/unit/index.html and lessons/unit-3/index.html.
+- The test is not vacuous. A scratch copy of dashboard/ outside the repository, with only lessonEntryIds changed back to the per base slug count, makes the new W2 test fail with duplicate zip entry lessons/unit-2/index.html and the other 17 rows pass.
+
+Red test review:
+- The only test change in the fix round is aede32c9. It corrects three path statements, the loadScormPage pattern at scorm-exporter.test.ts:292, the Z9 row at :429 and the Z11 row at :539, and it adds the W1 test at :630 and the W2 test at :777.
+- git diff aede32c9..HEAD over dashboard/lib/exporters/__tests__/ is empty and git log aede32c9..HEAD over that folder is empty, so Green changed no test file.
+- The two new tests read only the English synthetic fixtures of lib/exporters/__tests__/fixtures/digital-lessons.ts. The new fixture text is ordinary English. No lesson file under primary or content was read in this audit.
+
+Independent test runs, each in one heavy-run with TMPDIR=/home/daniebo/.cache/tmp:
+- The scorm-exporter filter: exit 0, 3 files, 23 tests, no skip. The verbose run names every row, with W1 at 254 ms and W2 at 24 ms.
+- The whole lib/exporters/__tests__/ folder: exit 0, 12 files, 105 tests, no skip.
+- The narrowed coverage form: exit 0, scorm-exporter.ts at 96.42 percent lines with uncovered lines 224 and 243, above the 80 percent gate.
+- npx eslint lib/exporters --max-warnings 0: exit 0, empty output.
+- npx tsc --noEmit: exit 0, empty output.
+- These numbers match the Green log at jr-green-p3-fix-010f74bc.log lines 64 to 70 and 76 to 79. The Green claims of PROJECT_AUDIT, PROJECT_BUILD and PROJECT_TESTS were not re-measured, because the brief limits this audit to the filter and the folder run and to no full suite.
+
+Anti-pattern checks:
+- A3: every count in the two new tests comes from a fixture length, a DOM query or a labelled method name. The score is a labelled integer pair. No bare digit pattern matches a count.
+- A4: the W1 test fails when the wrapper is missing and the W2 test fails on a duplicate zip entry. Both proofs are in the two scratch mutations above. No "markers consistent" check passes on a missing deliverable.
+- A5: the fix-round plan block holds no PASS=N text, no all-checks-pass text and no pinned test count. The only match of that shape is the Green log self-check at line 84, which states that the plan holds none. Every count in the plan points to a log.
+- A6: no line claims SCORM compliance. The S3 row of the structure test records ADL XSD / SCORM Cloud: not run.
+- A7: the W1 route block excludes only the http: and https: URL schemes.
+- A9: no new test reads measure/tracks, primary, content or level-tests. The source scan of the three Red files holds no hit.
+
+Findings:
+- F1 from review-a-p3-5161217b is withdrawn. The wrong wrapper path is fixed and the fix holds in a real browser.
+- F2 from review-a-p3-5161217b is withdrawn. The folder id collision is fixed and every path, href and item reference is unique.
+- F3 to F7 from review-a-p3-5161217b stay open as D items. They sit outside the remediation and the plan sends them to measure/tech-debt.md.
+- F8 is new: test-strategy.md:391 (D9) still states the old folder id rule. The product and the plan agree, so no delivered behaviour is wrong.
+- F9 is new: plan.md:122, :143 and :144 no longer match the audited HEAD. The line at :122 names 5161217b as the commit that corrected the path, but the product still emitted the old path at 5161217b and at aede32c9. The correction landed in 23da1c44. The lines at :143 and :144 describe the pre-fix state in the present tense.
+
+Environment records:
+- xmllint is absent on this host: xmllint: not run (absent).
+- The ADL XSD and SCORM Cloud check is not run. No file was uploaded and no paid service was used. No claim of SCORM compliance is made in this audit.
+- The Phase 3 User Manual Verification task at plan.md:149 stays open for phase acceptance.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+commits: none (audit only, no commit); audited head b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3; phase base acde8fd954dd01716b481d4f3da4cc3152fd8d55; role base 5161217bed8f6e99ad3e56d015b3c91fe65dd125; audited fix round aede32c9, 010f74bc, 23da1c44, b66d4587
+tests_run: scorm-exporter filter in one heavy-run exit 0 (3 files, 23 tests, no skip); whole lib/exporters/__tests__/ folder in one heavy-run exit 0 (12 files, 105 tests, no skip); narrowed coverage exit 0 (scorm-exporter.ts 96.42 percent lines, uncovered 224 and 243); eslint lib/exporters --max-warnings 0 exit 0; npx tsc --noEmit exit 0; two scratch mutation runs outside the repository (M1 wrapper path: 7 failed and 11 passed with W1 failing at expected 'undefined' to be 'object'; M2 id rule: 1 failed and 17 passed with W2 failing at duplicate zip entry lessons/unit-2/index.html); Chrome file:// browser record of both packages
+files_changed: measure/runs/interactive_digital_export_20260408/review-a-p3-r2-b66d4587.json; measure/runs/interactive_digital_export_20260408/review-a-p3-r2-b66d4587.log
+plan_updates: none (audit role, report only); the plan records the round 1 D items F3 to F7 under the Phase 3 heading and the new items F8 and F9
+known_failures: no gate fails; F3 to F7 from round 1 stay open as D items for measure/tech-debt.md; F8 (test-strategy.md:391 D9 row still states the old folder id rule) and F9 (plan.md:122, :143 and :144 no longer match the audited HEAD) are new D items for measure/tech-debt.md; xmllint not run (absent); ADL XSD and SCORM Cloud not run
+handoff: the audit PASSES at b66d4587 with no blocking finding. F1 and F2 are withdrawn because the wrapper path and the id collision are fixed and proven in a real browser. The orchestrator can run the Phase 3 User Manual Verification task next, which owns the browser record, the unzip cross-check, the xmllint record and the ADL XSD record. The five round 1 D items and the two new D items go to measure/tech-debt.md, one plan line each under the Phase 3 heading. No product file needs a further fix round under the PM cap.
+END_MEASURE_AGENT_RESULT

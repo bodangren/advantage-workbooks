@@ -1,0 +1,64 @@
+Measure review C (UX and API end-to-end contract) — Phase 3 SCORM Exporter, re-review round 2
+Track: interactive_digital_export_20260408
+Phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+Route: nvidia/stepfun-ai/step-5-preview#high (independent of Green)
+Audited HEAD: b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3 (provisional block; see the refined block below)
+
+Scope
+- Provenance: phase_base_sha acde8fd954dd01716b481d4f3da4cc3152fd8d55, role_base_sha and audited_head_sha b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3. `git rev-parse HEAD` returns the audited value at entry and at this result, so the audited HEAD is current.
+- Delta under review: 5161217b..b66d4587. Red aede32c9 corrects the Z9, Z11 and loadScormPage path and adds the W1 Chrome row and the W2 title-collision row. Green 23da1c44 changes scorm-exporter.ts and scorm-api.js only. b66d4587 changes Measure records only.
+- Applicable: test-strategy.md 6.9 names Review C for the package contract, the function signature, the page shell, the `main` wrapper and the LMS-present and LMS-absent behavior. No route and no dashboard UI exist in this phase, so route parity stays a Phase 4 item.
+- PM cap: only a wrong user output blocks. All other items are D items.
+- Offline local browser observations only. xmllint is absent on this host and the ADL XSD or SCORM Cloud check is not run. No file was uploaded and no paid service was used. Every fixture is English and synthetic, and a U+0E00 to U+0E7F scan over the code and fixture files returns 0 characters.
+
+Commands run (no shell redirection)
+- git rev-parse HEAD; git log --format='%h %s' acde8fd9..HEAD; git diff --name-status acde8fd9..b66d4587 -- dashboard
+- git diff 5161217b..b66d4587 over scorm-exporter.ts, scorm-api.js and lesson-interactive.html
+- git diff --name-only acde8fd9..b66d4587 -- dashboard/package.json dashboard/package-lock.json (no output); git status --porcelain=v1 -- dashboard/lib dashboard/templates (no output)
+- grep -rn 'src="../shared/scorm-api.js"' over dashboard and measure, excluding measure/runs/ (0 hits); the two-dot grep lists test-strategy.md:394, :428, :596, plan.md, scorm-api.js:7, scorm-exporter.ts:195 and the test rows
+- cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1 — exit 0, 3 files, 23 tests passed
+- cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter -t 'W1' --maxWorkers=1 --reporter=verbose — 1 passed, 22 skipped
+- cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter -t 'Unit, Unit and Unit 2' --reporter=verbose — 1 passed, 22 skipped
+- cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1 — exit 0, 12 files, 105 tests passed
+- cd dashboard && npx eslint lib/exporters --max-warnings 0 — exit 0
+- cd dashboard && node --check lib/exporters/scorm-api.js; greps for window.API and for init, setvalue, getvalue, commit and finish — all pass
+- cd dashboard && npx tsx /tmp/opencode/p3-gen.ts — three packages from the English synthetic fixtures written outside the repository: 16933, 16503 and 21989 bytes
+- unzip -t and unzip -l on the three packages — 5, 5 and 6 entries, no errors; each extracted outside the repository
+- unzip -p shared/scorm-api.js compared with dashboard/lib/exporters/scorm-api.js (cmp) — identical
+- grep of <title>, src, <item> and <resource> rows in the extracted pages and manifests
+- node /tmp/opencode/p3-probe.mjs — Chrome headless through playwright-core with the system binary, file:// with http and https aborted, one pass per extracted page with a recording mock window.API
+- python scan for U+0E00 to U+0E7F over the exporter, the wrapper, the three scorm test files and the two fixtures — 0 characters
+- cat measure/runs/interactive_digital_export_20260408/jr-green-p3-fix-010f74bc.log; sed of plan.md Phase 3 tasks and test-strategy.md sections 6.2, 6.4 and 6.9
+
+Prior item dispositions
+1 Blocker C-P3-W1 — withdrawn. The shell emits `../../shared/scorm-api.js` at scorm-exporter.ts:195, which resolves from `lessons/<id>/index.html` to the package-root entry. My own unzipped file:// pass shows `window.SCORM` as an object, no failed wrapper request and no page error, and the LMS sequence runs in full.
+2 D item C-P3-N1 — kept. The page title still holds the lesson title, the series name and the level number with no lesson index, so two lessons with the same title give the same `<title>`.
+3 D item C-P3-N2 — withdrawn. test-strategy.md, plan.md and the scorm-api.js comment now name the two-dot path, and a strict one-dot grep returns 0 hits.
+4 D item C-P3-N3 — withdrawn. loadScormPage still inlines the wrapper bytes for jsdom, but its comment names Z9 as the relative-tag contract, and the new W1 Chrome test opens an extracted page with no inlining, so the relative load has a browser proof.
+5 D item C-P3-N4 — kept. The shell still registers the finish listener inside the `typeof SCORM` guard at scorm-exporter.ts:196.
+
+Contract result
+- API signature and callers: spec.md:37 matches scorm-exporter.ts:214-217. No caller exists outside the tests, which is correct for Phase 3.
+- Wrapper path: the emitted tag is `../../shared/scorm-api.js`. The browser resolves it to `file:///.../shared/scorm-api.js`, and `requestfailed` and `pageerror` stay empty.
+- Lifecycle with a mock LMS: `LMSInitialize('')` once, then `cmi.core.score.min` 0 and `cmi.core.score.max` 100. Tap pairing and Submit give `Score: 12 / 12`, then `cmi.core.lesson_status` completed, `cmi.core.score.raw` 100, `LMSCommit`, and `LMSFinish` once on `beforeunload`.
+- LMS absent: the second lesson page renders, scores locally and reports to the mock LMS with no failed request and no script error.
+- Folder ids: Unit, Unit and Unit 2 give `unit`, `unit-2` and `unit-2-2`. The manifest holds three unique `href` values, and each item opens its own page with its own content.
+- Shell and layout: one doctype, `lang="en"`, charset first, one viewport meta, one style equal to the shared CSS, one `main` wrapper. `main` is 1264 px wide at a 1280 px viewport, and `scrollWidth` equals `innerWidth`. The touch targets measure 44 px, and the submit button measures 46 px.
+- Scope: the whole phase diff adds only the exporter, the wrapper, the three test files and one guarded template line. package.json and the lock file have no diff.
+- Not run: xmllint is absent, and the ADL XSD or SCORM Cloud check is not run. The User Manual Verification task at plan.md stays open for phase acceptance.
+
+Refined canonical block
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+commits: none (audit only; no edit, no commit)
+tests_run: cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1 exit 0 (3 files, 23 tests); the W1 row 1 passed and the W2 row 1 passed in their own runs; cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1 exit 0 (12 files, 105 tests); npx eslint lib/exporters --max-warnings 0 exit 0; node --check and the wrapper greps pass; unzip -t and unzip -l pass on three packages built from the English synthetic fixtures; file:// Chrome with http and https aborted on the unzipped lesson pages, the twin pages and the collision pages, with a recording mock window.API
+files_changed: measure/runs/interactive_digital_export_20260408/review-c-p3-r2-b66d4587.json; measure/runs/interactive_digital_export_20260408/review-c-p3-r2-b66d4587.log
+plan_updates: none (audit only; the User Manual Verification task at plan.md stays open for acceptance)
+known_failures: 2 nonblocking D items kept, C-P3-N1 (the page title holds no lesson index) and C-P3-N4 (the finish listener sits inside the typeof SCORM guard); xmllint not run (absent); ADL XSD or SCORM Cloud not run
+dispositions: C-P3-N1=ESCALATE(review-c keeps the duplicate tab title as a D item because the body shows the lesson index but the title does not); C-P3-N4=ESCALATE(review-c keeps the finish listener inside the typeof SCORM guard as a D item because the remediation left that line unchanged)
+handoff: HEAD b66d4587 stays current and the phase diff is clean; C-P3-W1 is withdrawn because the shell emits ../../shared/scorm-api.js and my own offline file:// pass shows window.SCORM defined with the full init, score-range, status, percent, commit and finish sequence, and no failed request; W2 holds because Unit, Unit and Unit 2 give three unique zip paths and manifest hrefs and each item opens its own page; tap pairing, the Submit score, the main wrapper and the 44 px targets show no regression; the two kept D items return to the orchestrator with retry_recommendation escalate_human for a user decision or a tech-debt row; xmllint and the ADL XSD or SCORM Cloud check remain not run and no file was uploaded
+END_MEASURE_AGENT_RESULT

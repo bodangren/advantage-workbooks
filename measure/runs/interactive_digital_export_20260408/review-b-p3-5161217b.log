@@ -1,0 +1,86 @@
+Measure review-b — Phase 3 SCORM Exporter (security and data handling)
+Track: interactive_digital_export_20260408
+Phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+Date: 2026-11-30
+Route: nvidia/stepfun-ai/step-5-preview#high
+
+phase_base_sha: acde8fd954dd01716b481d4f3da4cc3152fd8d55 (immutable, orchestrator-supplied)
+role_base_sha: 5161217bed8f6e99ad3e56d015b3c91fe65dd125 (equals the audited HEAD)
+audited_head_sha: 5161217bed8f6e99ad3e56d015b3c91fe65dd125
+
+Provenance and currency at entry
+- git rev-parse HEAD returns 5161217bed8f6e99ad3e56d015b3c91fe65dd125, which matches the supplied role_base_sha and audited_head_sha. HEAD was unchanged at entry and at this result.
+- git status --porcelain filtered to dashboard/lib/exporters and dashboard/templates lists nothing, so the audited HEAD is current for the Phase 3 scope. Unrelated pre-existing dirty paths elsewhere in the tree were not touched by this role.
+- git log --oneline acde8fd9..HEAD lists 7 commits: b10d5c5e (Red tests and guards), 6be39f8d, b1aadeeb, 09b017ca (Red retry), 6d44f526, 22fbac27 (implementation), 5161217b (plan evidence).
+- git diff --stat acde8fd9..HEAD: 9 paths, 1478 insertions, 8 deletions. The product delta is scorm-api.js (150 new lines), scorm-exporter.ts (248 new lines) and one added line in lesson-interactive.html. The rest is test files, two logs and plan.md.
+
+Applicability
+- security_applicability: yes. test-strategy.md line 23 rates Phase 3 high because lesson ids become zip paths, titles become XML and the page talks to an LMS API. test-strategy.md line 510 gives Review B the scope: entry names, XML escaping, the sentence sanitizer, no eval, no remote URL, no window.API trust beyond the recorded stub. This role is an immutable report-only defensive source review. It wrote no product file, no test file, no plan line and no commit.
+- A2 consent-blind publish gate: not applicable. A grep of the added lines for publish, draft, consent or anonym returns 0 hits, and no test flips a draft to a published status.
+- A6 registry overstatement: not applicable. measure/tracks.md lines 5 to 7 hold the track row and name no security state as resolved. The plan line 135, the Green log line 25 and the S3 test all record the external checks as not run.
+
+Defensive findings
+- F1 [Nit] D - scorm-exporter.ts escapeXml and slugLessonTitle do not strip C0 control characters. A control character in a lesson title still produces a buildable package with a safe id, but the manifest becomes ill-formed for a strict XML parser. Remediation: strip control characters from title and seriesName, then add a hostile-name row. This is round 1 of the phase, so no new finding is capped out.
+
+Files read (no lesson JSON was opened; all inputs were synthetic English)
+- dashboard/lib/exporters/scorm-exporter.ts (248 lines, whole file)
+- dashboard/lib/exporters/scorm-api.js (150 lines, whole file)
+- dashboard/templates/digital/lesson-interactive.html (fragment; the only raw sinks are line 9 css behind an if and line 68 sentence)
+- dashboard/lib/exporters/html-exporter.ts (loadLessonTemplate and sanitizeFillSentence)
+- dashboard/lib/exporters/__tests__/scorm-exporter.test.ts (628 lines), scorm-exporter-manifest.test.ts, scorm-exporter-structure.test.ts
+- dashboard/lib/exporters/__tests__/fixtures/load-page.ts and fixtures/digital-lessons.ts
+- measure/tracks/interactive_digital_export_20260408/{spec.md,plan.md,test-strategy.md}
+- measure/runs/interactive_digital_export_20260408/jr-green-p3-b1aadeeb.log and mid-red-p3-acde8fd9.log
+
+Commands and results (one heavy-run wrapper per command, never nested, no shell redirection anywhere)
+1. GREEN_TEST_COMMAND, through heavy-run.sh:
+   cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1
+   Result: exit 0, 3 test files, 21 tests passed, no skip.
+2. PROJECT_LINT plus PROJECT_CHECKS_P3, through heavy-run.sh:
+   set -o pipefail; cd dashboard && npx eslint lib/exporters --max-warnings 0 && npx tsc --noEmit && node --check lib/exporters/scorm-api.js && grep -Fq window.API lib/exporters/scorm-api.js && for m in init setvalue getvalue commit finish; do grep -Eq ... ; done && echo ALL_CHECKS_OK
+   Result: ALL_CHECKS_OK. The wrapper printed one bash note that an unset m evaluates to an empty string, which is a wrapper quoting artifact and not a test result.
+3. PROJECT_AUDIT: cd dashboard && npm audit. Result: found 0 vulnerabilities, exit 0.
+4. Structure test with the verbose reporter:
+   cd dashboard && npx vitest run lib/exporters/__tests__/scorm-exporter-structure.test.ts --maxWorkers=1 --reporter=verbose
+   Result: exit 0, 3 tests pass, stdout holds "xmllint: not run (absent)" and "ADL XSD / SCORM Cloud: not run". No row is skipped.
+5. Dependency provenance: git diff acde8fd9..HEAD -- dashboard/package.json dashboard/package-lock.json prints nothing, and the version-line count of that diff is 0. package.json still pins archiver 8.0.0 and @types/archiver 8.0.0.
+5b. PROJECT_TESTS, through one heavy-run wrapper, never nested:
+   set -o pipefail; cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run --maxWorkers=1
+   Result: exit 0. 213 test files passed, 3805 tests passed, no skip, in one run of 1139.37 s. The jsdom CSS parse notices in the log come from the jsdom loader and are not test failures.
+6. Real packages built outside the repository with npx tsx -e (synthetic English fixtures, output under /tmp/opencode/scorm-check):
+   - three lessons including a hostile one: 23926 bytes, unzip -t reports OK for 6 entries and no errors.
+   - three identical titles: pets-at-the-park, pets-at-the-park-2, pets-at-the-park-3.
+   - one non-ASCII title: lessons/lesson/index.html (the slug fallback).
+   - one control-character title: lessons/bad-title/index.html.
+   - an empty lesson array: a valid 3049-byte package with only the three fixed entries.
+   - unzip -l on each shows no .. segment, no backslash, no leading slash and no duplicate name.
+7. unzip -p on the three-lesson package:
+   - imsmanifest.xml holds the escaped hostile seriesName and titles, xmlns and xmlns:adlcp, three items and three resources, and the first resource lists its own lesson plus shared/scorm-api.js and shared/styles.css.
+   - shared/scorm-api.js piped to cmp against the repository file reports IDENTICAL; both md5 sums are a24384aa0eaede4b5e64582e6d3c2620.
+   - one lesson page: head holds one charset meta first, one viewport meta, the escaped title and one style block; the only wrapper script tag is the relative ../shared/scorm-api.js at the end of body; no src, href, action or srcset holds https: or //.
+
+Grep evidence (all with 0 hits unless stated)
+- eval, new Function, innerHTML, outerHTML, document.write, insertAdjacentHTML, srcdoc, javascript:, data:text/html, child_process, spawn, writeFileSync, createWriteStream, fetch, XMLHttpRequest, WebSocket, localStorage, sessionStorage over scorm-exporter.ts, scorm-api.js and the template.
+- level-tests and measure/tracks recursively over dashboard/lib/exporters.
+- api_key, secret, token, password, credential, private_key, Bearer over the two product files and the three test files.
+- C0 control characters over fixtures/digital-lessons.ts and the three scorm test files: 0 hits, so no fixture holds a control character today.
+- Thai characters over scorm-exporter.ts, scorm-api.js and the three scorm test files: 0. No lesson JSON file was read by this role.
+
+Thai rule compliance
+This role is a non-Claude model under the Thai filter rule. No lesson JSON file under primary/, secondary/ or content/storytime/ was opened for a test or a check. Every fixture used here came from the synthetic English fixture module fixtures/digital-lessons.ts, and all packages were written outside the repository.
+
+Result
+status: pass. Two nonblocking observations are recorded, one nit-grade D. The Phase 3 User Manual Verification task stays open for phase acceptance: the browser record through file:// with the network blocked, the unzip cross-check, and the not-run records for xmllint and the external XSD check.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: pass
+track: interactive_digital_export_20260408
+phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+commits: 5161217b (audited head), 22fbac27 (implementation), b10d5c5e and 09b017ca (Red tests)
+tests_run: PROJECT_TESTS exit 0 in ONE full-suite run through heavy-run.sh (213 files, 3805 tests, no skip); GREEN_TEST_COMMAND exit 0 (3 files, 21 tests, no skip); PROJECT_LINT plus PROJECT_CHECKS_P3 exit 0 with ALL_CHECKS_OK; npm audit 0 vulnerabilities; the structure test prints xmllint not run (absent) and ADL XSD / SCORM Cloud not run; unzip -t and cmp cross-checks on real packages
+files_changed: none. This role is report-only and wrote only this log and its JSON.
+plan_updates: none. No plan line, no test file, no product file and no commit by this role.
+known_failures: F1 control-character manifest well-formedness (nit, D). xmllint not run (absent). ADL XSD / SCORM Cloud not run. The Phase 3 User Manual Verification record does not exist yet.
+handoff: Route F1 to measure/tech-debt.md as a D item, or let Green add a control-character strip and one Z8 row if the PM prefers a fix. The Phase 3 manual record must still cover one unzipped page through file:// with the network blocked, the unzip -t and unzip -l cross-check, and the two not-run records. No finding blocks the Phase 3 gate.
+END_MEASURE_AGENT_RESULT

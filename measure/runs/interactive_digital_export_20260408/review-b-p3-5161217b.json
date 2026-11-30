@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]",
+  "baseline_sha": "acde8fd954dd01716b481d4f3da4cc3152fd8d55",
+  "audited_head_sha": "5161217bed8f6e99ad3e56d015b3c91fe65dd125",
+  "status": "pass",
+  "summary": "Security is applicable and the defensive surface is sound. The two new product files are dashboard/lib/exporters/scorm-api.js and dashboard/lib/exporters/scorm-exporter.ts, plus one guarded template line. Zip entry names come from a lowercase alphanumeric slug with a numeric collision suffix, so no entry can escape lessons/<id>/index.html, carry a .. segment, a backslash or a leading slash; I verified this against real packages for clean, duplicate-title, non-ASCII and control-character titles. escapeXml escapes the five XML metacharacters and the manifest round-trips hostile seriesName and title text unbroken into DOMParser. The lesson fragment reuses loadLessonTemplate and sanitizeFillSentence from html-exporter.ts, so the raw sentence sink still keeps only the exact blank marker and the css raw sink still receives nothing. scorm-api.js looks up window.API through a bounded frame chain, wraps every LMS call in try/catch and is a silent no-op without an LMS, so the page renders and scores locally. No eval, no innerHTML, no document.write, no fetch, no XHR, no localStorage, no child process, no write of any file to the repository, and no lesson file is read outside the fixed template and wrapper paths. No secret pattern and no level-tests path appears in any product file. No new dependency, the lock diff changes zero version lines, and npm audit reports 0 vulnerabilities. Two nonblocking observations follow from a control character in a lesson title, which makes the manifest ill-formed for a strict XML parser while DOMParser in the test stays tolerant.",
+  "blocking_findings": [],
+  "full_suite_result": "PROJECT_TESTS through one heavy-run wrapper: cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run --maxWorkers=1 exits 0 with 213 test files and 3805 tests passed and no skip, in one run of 1139.37 s.",
+  "nonblocking_findings": [
+    "F1 [Nit] D - dashboard/lib/exporters/scorm-exporter.ts:33-40 escapeXml and :49-55 slugLessonTitle: a C0 control character (for example U+0001) in lesson_title or seriesName is not stripped by either function. My in-memory probe put such a character in one lesson title; the package still built with valid PK magic bytes and the id slug stayed lessons/bad-title/index.html, but a strict XML parse of imsmanifest.xml reported a parsererror and zero items, while the test-side DOMParser row only logs the result. Remediation: strip C0 control characters from title and seriesName before XML and slug use, then add a Z8 hostile-name row that holds one. This is a display defect, not a reachable script sink, because the character only enters a text node and an attribute value that is already escaped."
+  ],
+  "evidence": [
+    "phase_base_sha acde8fd954dd01716b481d4f3da4cc3152fd8d55. The supplied role_base_sha and audited_head_sha are both 5161217bed8f6e99ad3e56d015b3c91fe65dd125, and git rev-parse HEAD returns the same value. HEAD was unchanged at entry and at the time of this result.",
+    "git status --porcelain lists no modified or untracked file under dashboard/lib/exporters or dashboard/templates, so the audited HEAD is current for the Phase 3 scope. (Unrelated pre-existing dirty paths appear elsewhere in the tree and this role touched none of them.)",
+    "security_applicability is yes: test-strategy.md line 23 rates Phase 3 high because lesson ids become zip paths, titles become XML and the page talks to an LMS API, and test-strategy.md line 510 lists security for Review B with the scope entry names, XML escaping, the sentence sanitizer, no eval, no remote URL and no window.API trust beyond the recorded stub.",
+    "git log --oneline acde8fd9..HEAD lists 7 commits. git diff --stat acde8fd9..HEAD lists 9 paths and 1478 insertions with 8 deletions: the three scorm-exporter test files (895 lines), scorm-api.js (150), scorm-exporter.ts (248), one template line, the two Phase 3 logs and plan.md.",
+    "Archive path generation is safe: scorm-exporter.ts:49-55 slugLessonTitle lowercases and maps runs of non [a-z0-9] to a single hyphen and trims edge hyphens, with a fallback to 'lesson'; lessonEntryIds at :63-71 adds a -2/-3 suffix in input order. I built three real packages with tsx: identical titles gave pets-at-the-park, pets-at-the-park-2 and pets-at-the-park-3; a non-ASCII title gave lessons/lesson/index.html; a control-character title gave lessons/bad-title/index.html. unzip -l on each shows no .. segment, no backslash, no leading slash and no duplicate name, and unzip -t reports no errors.",
+    "XML serialization is safe: escapeXml at scorm-exporter.ts:33-40 replaces ampersand, less-than, greater-than, double quote and single quote in that order. Building a package with seriesName '</title><script>window.__pwned=1</script>' and three hostile titles, the unzipped manifest holds <title></title><script>window.__pwned=1</script></title> and each item title escaped, with the xmlns and xmlns:adlcp declarations intact. The DOMParser round trip recovers the raw titles, and no stray element appears.",
+    "Relative offline assets: unzip -p on one lesson page shows the only script tag for the wrapper is <script src=\"../shared/scorm-api.js\"></script> at the end of body, and my Z9-style scan of src, href, action and srcset over the parsed page finds no https: and no //. The single style block sits in head, the code comes from getDigitalExportCss(), and no html element carries an attribute starting with on.",
+    "The sentence raw sink stays guarded: scorm-exporter.ts:161-167 copies the lesson and replaces only vocab_fill[].sentence with sanitizeFillSentence output, so the raw triple-stache at lesson-interactive.html:68 receives the sanitized string, and lesson-interactive.html:9 still emits nothing because the exporter passes no css. In the hostile package, the fill rows render as escaped text with one input placed on the blank marker and no live script, img or on* attribute.",
+    "Static wrapper provenance: unzip -p of shared/scorm-api.js piped to cmp against dashboard/lib/exporters/scorm-api.js reports IDENTICAL and both md5 sums are a24384aa0eaede4b5e64582e6d3c2620. The file opens with /* global window */, walks a frame chain bounded to 500 hops, wraps each LMS call in try/catch with a silent empty-catch fallback, and registers window.SCORM only when window exists.",
+    "Graceful LMS absence: scorm-api.js:26-49 findApi returns null outside a browser or when every hop fails, and init, setvalue, getvalue, commit and finish each return false or an empty string without throwing. The test Z10 'scores locally without an LMS' runs the page with no window.API, submits, asserts page.errors is empty and a local Score: n / m string, so the no-LMS path is proven by a run rather than by a byte grep.",
+    "A2 consent-blind publish gate: not applicable. A grep of the added lines case-insensitively for publish, draft, consent, anonym or is_public returns 0 hits, and no test flips a draft to a published status. The exporter writes an archive in memory and never calls a publish path.",
+    "A6 registry overstatement: not applicable. measure/tracks.md lines 5 to 7 is the track row and names no security state as resolved. plan.md line 135 and jr-green-p3-b1aadeeb.log line 25 both record 'ADL XSD / SCORM Cloud: not run' and 'xmllint: not run (absent)', and scorm-exporter-structure.test.ts S3 logs 'ADL XSD / SCORM Cloud: not run' and scans the three test files for the composed false-claim token, so no note says SCORM compliant before the manual check.",
+    "No dependency change: git diff acde8fd9..HEAD -- dashboard/package.json dashboard/package-lock.json prints nothing, the version line count of that diff is 0, and dashboard/package.json still pins archiver 8.0.0 and @types/archiver 8.0.0. cd dashboard && npm audit reports found 0 vulnerabilities and exits 0, run with no shell redirection.",
+    "No extra unsafe sink: a grep of the added lines for eval, new Function, innerHTML, outerHTML, document.write, insertAdjacentHTML, srcdoc, javascript:, data:text/html, child_process, spawn, writeFileSync, createWriteStream, fetch, XMLHttpRequest, WebSocket, localStorage and sessionStorage returns 0 hits in scorm-exporter.ts and scorm-api.js. A grep of the whole template for the same terms returns 0 hits.",
+    "No data exfiltration and no lesson file read: scorm-exporter.ts imports readFileSync at line 21 and calls it once at line 215 on a constant path built from process.cwd(); the lesson and project data arrive as arguments. No absolute path, no environment variable, no network client and no filesystem write appears in the two product files.",
+    "No secret pattern: a grep of the two product files and the three test files for api_key, secret, token, password, credential, private_key and Bearer returns 0 hits. A recursive grep of dashboard/lib/exporters for level-tests returns 0 hits, so no secure test item path is referenced.",
+    "No Thai content: the new product files and the three test files are synthetic English. A scan for U+0E00 to U+0E7F over scorm-exporter.ts, scorm-api.js and the three scorm test files returns 0 Thai characters. No lesson JSON file was opened by this role.",
+    "GREEN_TEST_COMMAND through one heavy-run wrapper: cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1 exits 0 with 3 test files and 21 tests passed and no skip.",
+    "PROJECT_LINT plus PROJECT_CHECKS_P3 through one heavy-run wrapper: cd dashboard && npx eslint lib/exporters --max-warnings 0 exits 0; npx tsc --noEmit exits 0; node --check lib/exporters/scorm-api.js exits 0; the window.API grep and the five method greps all pass. The combined command prints ALL_CHECKS_OK.",
+    "The always-on DOMParser floor and the not-run records hold: a verbose run of scorm-exporter-structure.test.ts prints 'xmllint: not run (absent)' and 'ADL XSD / SCORM Cloud: not run' and all three tests pass, so the missing optional tool neither skips a row nor is recorded as a pass.",
+    "Manual cross-check with the system unzip, present at /usr/bin/unzip: unzip -t on a real three-lesson package reports OK for all 6 entries and 'No errors detected in compressed data'; unzip -l shows the exact expected entry set of test-strategy.md section 6.3.",
+    "The manifest lists every non-manifest entry exactly once: in the real package the first resource holds its own lesson plus shared/scorm-api.js and shared/styles.css, and each later resource holds only its own lesson, so no dangling reference and no unlisted file. Each item identifierref names a real resource identifier.",
+    "F1 is a new observation, not a contest. No contest reached this run: review-b-p2-r3-fa565d90.json holds no blocking and no nonblocking finding, so there is no earlier item to keep or to withdraw. This run is round 1 of Phase 3, so the late-finding stop rule does not close it.",
+    "Persistence and migration stay not applicable: the exporter builds an in-memory Buffer, opens no connection, writes no repository file and touches no database. Tenant and org scoping stay not applicable because the track has no auth layer and no multi-tenant store (test-strategy.md line 26)."
+  ],
+  "commands": [
+    "PROJECT_TESTS through one heavy-run wrapper: set -o pipefail; cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run --maxWorkers=1 (no shell redirection: exit 0, 213 files, 3805 tests, no skip)",
+    "git rev-parse HEAD (5161217bed8f6e99ad3e56d015b3c91fe65dd125); git rev-parse acde8fd954dd01716b481d4f3da4cc3152fd8d55",
+    "git log --oneline acde8fd954dd01716b481d4f3da4cc3152fd8d55..5161217bed8f6e99ad3e56d015b3c91fe65dd125; git diff --stat and --shortstat over the same range (9 paths, 1478 insertions, 8 deletions)",
+    "git status --porcelain filtered to dashboard/lib/exporters and dashboard/templates (no output)",
+    "git diff acde8fd9..HEAD -- dashboard/templates/digital/lesson-interactive.html (one added line: the guarded SCORM.commit() call)",
+    "git diff acde8fd9..HEAD -- dashboard/package.json dashboard/package-lock.json (no output); that diff's \"version\" line count (0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1' (no shell redirection: exit 0, 3 files, 21 tests)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd dashboard && npx eslint lib/exporters --max-warnings 0 && npx tsc --noEmit && node --check lib/exporters/scorm-api.js && grep -Fq window.API lib/exporters/scorm-api.js && for m in init setvalue getvalue commit finish; do grep -Eq ... ; done && echo ALL_CHECKS_OK' (no shell redirection: ALL_CHECKS_OK)",
+    "cd dashboard && npm audit (no shell redirection: found 0 vulnerabilities)",
+    "cd dashboard && npx vitest run lib/exporters/__tests__/scorm-exporter-structure.test.ts --maxWorkers=1 --reporter=verbose (no shell redirection: prints 'xmllint: not run (absent)' and 'ADL XSD / SCORM Cloud: not run'; 3 tests pass)",
+    "unzip -t, unzip -l and unzip -p on a real three-lesson package built with tsx outside the repository in /tmp/opencode/scorm-check",
+    "unzip -p shared/scorm-api.js | cmp - dashboard/lib/exporters/scorm-api.js (IDENTICAL); md5sum on both (a24384aa0eaede4b5e64582e6d3c2620)",
+    "grep -nE over dashboard/lib/exporters/scorm-exporter.ts, scorm-api.js and templates/digital/lesson-interactive.html for eval, new Function, innerHTML, outerHTML, document.write, insertAdjacentHTML, srcdoc, javascript:, data:text/html, child_process, spawn, writeFileSync, createWriteStream, fetch, XMLHttpRequest, WebSocket, localStorage and sessionStorage (0 hits)",
+    "grep -rn 'level-tests|measure/tracks' dashboard/lib/exporters (0 hits); grep -nEi for api_key, secret, token, password, credential, private_key and Bearer over the two product files and the three test files (0 hits)",
+    "grep -nP '[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]' over fixtures/digital-lessons.ts and the three scorm test files (0 hits, so no fixture holds a control character today)",
+    "git diff acde8fd9..HEAD | grep -niE for publish, draft, consent or anonym (0 hits)",
+    "grep -niE for resolved, security or sanitiz in measure/tracks.md (only this track's row, which names no resolved state)",
+    "npx tsx -e with generateScormPackage over synthetic English fixtures for identical titles, a non-ASCII title and a control-character title, each written outside the repository"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-b-p3-5161217b.json",
+    "measure/runs/interactive_digital_export_20260408/review-b-p3-5161217b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "nvidia/stepfun-ai/step-5-preview#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The three packages I built with tsx give the exact expected entry set under unzip -l, deterministic -2/-3 suffixes for identical titles, and a manifest whose escaped hostile titles round-trip through DOMParser."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Z10 runs the real wrapper under jsdom with a recording LMS and proves the no-LMS path with page.errors empty, but F1 shows that no fixture holds a control character, so the XML well-formedness claim has no failing-first row."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat acde8fd9..HEAD lists 9 paths and the whole product change is scorm-api.js, scorm-exporter.ts and one guarded template line, with no package.json or lock diff."
+    },
+      {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim carries a command result or a file line, including the unzip -t and cmp cross-check, the npm audit output and the ALL_CHECKS_OK run."
+    }
+  ]
+}

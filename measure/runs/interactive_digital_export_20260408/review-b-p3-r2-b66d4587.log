@@ -1,0 +1,59 @@
+Measure review-b (security and data handling) — Phase 3 re-review, round 2
+Track: interactive_digital_export_20260408
+Phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+Date: 2026-11-30
+Route: nvidia/stepfun-ai/step-5-preview#high
+
+Scope
+- phase_base_sha: acde8fd954dd01716b481d4f3da4cc3152fd8d55 (supplied, immutable)
+- role_base_sha: 5161217bed8f6e99ad3e56d015b3c91fe65dd125 (Round 1 audited head)
+- audited_head_sha: b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3 (git rev-parse HEAD, unchanged at entry and at result)
+- Reviewed range: 5161217b..b66d4587 only. Round 1 record review-b-p3-5161217b.json carries forward for unchanged lines.
+- Report-only. This role edited no product file, no test, no plan and no registry file.
+
+Applicability
+- security_applicability: yes. test-strategy.md line 23 rates Phase 3 high because lesson ids become zip paths, titles become XML, and the page talks to an LMS API. The delta changes the id derivation and the relative asset path, so both path surfaces are in scope.
+- This is round 2 of the phase. Round 1 was the parallel A, B and C review of 5161217b.
+
+Delta
+- git diff --stat 5161217b..b66d4587: 7 paths, 475 insertions, 15 deletions.
+- Product change: dashboard/lib/exporters/scorm-exporter.ts (17 lines) and one comment line of scorm-api.js.
+- Test and record change: the scorm-exporter test file (+219/-2), two run logs, plan.md, test-strategy.md.
+- scorm-exporter.ts:65-78 lessonEntryIds now derives each id against a Set of ids already used.
+- scorm-exporter.ts:195 the page shell emits ../../shared/scorm-api.js instead of ../shared/scorm-api.js.
+- scorm-api.js:7 the file comment names the same corrected path.
+
+Findings
+- blocking: none.
+- nonblocking: F1 (carried forward from Round 1, unchanged lines, D item for measure/tech-debt.md).
+- No contest reached this run, so no item was kept or withdrawn under the contest rule.
+- No new finding, so the late-finding stop rule does not apply.
+
+Verification
+- GREEN_TEST_COMMAND through one heavy-run wrapper: exit 0, 3 files, 23 tests, no skip. The verbose run names W1 and W2 as passed and lists Z1 to Z13, N1, N2, S1, S2 and S3.
+- PROJECT_LINT and tsc together with the whole lib/exporters/__tests__ folder through one heavy-run wrapper: exit 0, 12 files, 105 tests, no skip.
+- PROJECT_TESTS through one heavy-run wrapper: exit 0, 213 files, 3807 tests, no skip, in one run of 1277.71 s. The result matches the Green record jr-green-p3-fix-010f74bc.log line 80, so the corrected path and the used-set id rule break no other test in the repository.
+- cd dashboard && npm audit: found 0 vulnerabilities, exit 0.
+- git diff 5161217b..b66d4587 over package.json and the lock: no output, so no dependency change.
+- git status --porcelain over dashboard/lib and dashboard/templates: no output.
+- Own probes with tsx, no file written, no shell redirection:
+  - 19 synthetic titles give 19 unique entries that all match ^lessons/[a-z0-9-]+/index\.html$, with no .., no backslash, no leading slash, no duplicate, and byte-identical buffers on a second call.
+  - Nine-title package: every page entry carries only ../../shared/scorm-api.js, and POSIX resolution from the page directory gives shared/scorm-api.js.
+  - Titles and seriesName that hold U+0001, U+001F, U+0002 and U+0007 give 6 raw C0 code points in imsmanifest.xml while every id stays ASCII-safe.
+
+Result
+- status: pass. retry_recommendation: none.
+- The audited HEAD resolves the two defects of the bounded fix round without opening a path escape, a sink or a dependency change.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+commits: none (report-only; audited HEAD b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3 with role base 5161217bed8f6e99ad3e56d015b3c91fe65dd125)
+tests_run: GREEN_TEST_COMMAND exit 0 (3 files, 23 tests, no skip, W1 real Chrome file:/// lifecycle and W2 collision both green); lib/exporters/__tests__ folder exit 0 (12 files, 105 tests, no skip); PROJECT_TESTS exit 0 (213 files, 3807 tests, no skip, my own run in one heavy-run wrapper, 1277.71 s); npx eslint lib/exporters --max-warnings 0 exit 0; npx tsc --noEmit exit 0; npm audit exit 0 with found 0 vulnerabilities; git diff over package.json and the lock prints nothing
+files_changed: measure/runs/interactive_digital_export_20260408/review-b-p3-r2-b66d4587.json; measure/runs/interactive_digital_export_20260408/review-b-p3-r2-b66d4587.log
+plan_updates: none. This role wrote no plan line and no registry line.
+known_failures: F1 nit only (a C0 control character in a lesson title or seriesName reaches imsmanifest.xml unescaped, which a strict XML parser rejects while the DOMParser row tolerates); destination measure/tech-debt.md. xmllint not run (absent); ADL XSD / SCORM Cloud not run (manual verification task).
+handoff: Phase 3 security surface is sound at b66d4587. The used-set id rule gives unique, ASCII-safe, deterministic zip paths for every derived id, and the two-dot relative wrapper tag resolves from lessons/<id>/index.html to the package-root shared/scorm-api.js entry with no new sink, no new dependency and no file write. Phase acceptance can proceed with the manual verification task (browser record, unzip -t and -l cross-check, xmllint and ADL XSD records) and the F1 tech-debt row.
+END_MEASURE_AGENT_RESULT

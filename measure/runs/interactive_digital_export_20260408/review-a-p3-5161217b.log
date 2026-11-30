@@ -1,0 +1,107 @@
+Measure Review A - Phase 3 SCORM Exporter (correctness and architecture)
+Track: interactive_digital_export_20260408
+Phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+Date: 2026-11-30
+Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash (run 6725; independent of the Green route muse-spark)
+Report only. No code, test, plan, registry or dependency file was changed. No commit.
+
+Provenance:
+- git rev-parse HEAD returns 5161217bed8f6e99ad3e56d015b3c91fe65dd125 at entry and before the result. This is the audited HEAD.
+- phase_base_sha acde8fd954dd01716b481d4f3da4cc3152fd8d55 resolves and predates every commit in the range.
+- role_base_sha equals audited_head_sha 5161217bed8f6e99ad3e56d015b3c91fe65dd125.
+- The audited diff is acde8fd954dd01716b481d4f3da4cc3152fd8d55..5161217bed8f6e99ad3e56d015b3c91fe65dd125.
+- The range holds b10d5c5e and 6be39f8d (Red), 09b017ca and 6d44f526 (the Red retry), 22fbac27 (the Green implementation) and 5161217b (the plan evidence).
+- git status --porcelain shows no change under dashboard, the track folder or measure/tech-debt.md, apart from the pre-existing untracked dashboard/AGENTS.md and dashboard/raw.json and the parallel Review C artifact.
+
+Scope read:
+- Canonical contracts: /home/daniebo/Desktop/measure/skills/measure-orchestrator/references/contracts.md and references/anti-pattern-catalog.md.
+- Track: plan.md Phase 3 section, spec.md section 3 and the acceptance criteria, test-strategy.md section 6, measure/tech-debt.md.
+- Role logs: mid-red-p3-acde8fd9.log and jr-green-p3-b1aadeeb.log.
+- Product files: dashboard/lib/exporters/scorm-exporter.ts, dashboard/lib/exporters/scorm-api.js, dashboard/lib/exporters/html-exporter.ts, dashboard/templates/digital/lesson-interactive.html.
+- Red files: dashboard/lib/exporters/__tests__/scorm-exporter.test.ts, scorm-exporter-manifest.test.ts, scorm-exporter-structure.test.ts, fixtures/digital-lessons.ts, fixtures/load-page.ts.
+- The parallel Review C result review-c-p3-5161217b.json, read after my own findings were formed. Review C found the same wrapper path blocker. Review C did not find the folder id collision, which is finding F2 below.
+
+Round and finding class:
+- This is round 1 of Phase 3 and the first Review A of this phase. No CONTEST item was routed to this run, so no finding is withdrawn and no CONTEST line is due.
+- F1 and F2 are wrong outputs in a product file the plan lists for this phase. Both meet the wrong-result exception and belong to the one bounded fix round.
+- F3 to F7 are D items. They go to measure/tech-debt.md.
+- The external ADL XSD check and xmllint were not run, and no SCORM compliance claim is made.
+
+Commands run (each gate through one heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp, no shell redirection):
+- HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && TMPDIR=/home/daniebo/.cache/tmp CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1'
+  Result: exit 0. 12 test files, 103 tests passed. No skipped test. This matches jr-green-p3-b1aadeeb.log line 17.
+- HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && TMPDIR=/home/daniebo/.cache/tmp CI=true npm run test:coverage -- lib/exporters/__tests__/scorm-exporter --coverage.include="lib/exporters/*.ts" --coverage.reporter=text --maxWorkers=1'
+  Result: exit 0. 3 files, 21 tests passed. The text row for scorm-exporter.ts reads 96.22 percent statements, 87.5 percent branch, 94.44 percent functions and 96.15 percent lines, with uncovered lines 217 and 236. The row for html-exporter.ts reads 53.33 percent lines because the filter runs the SCORM tests alone. Both values match jr-green-p3-b1aadeeb.log line 22. The coverage gate of test-strategy.md:479 holds for the file this phase added. The Green claim of 213 files and 3805 tests for the full suite was not re-measured, because this audit ran no full suite.
+- git rev-parse HEAD; git log --oneline acde8fd9..HEAD; git diff --name-status acde8fd9..HEAD; git diff --check acde8fd9..HEAD; git diff 6d44f526 -- dashboard/lib/exporters/__tests__/; git diff 09b017ca -- dashboard/lib/exporters/__tests__/; git log --oneline 09b017ca..HEAD -- dashboard/lib/exporters/__tests__/; git diff --stat acde8fd9..HEAD -- dashboard/lib/template-renderer.ts dashboard/templates/primary_template.html dashboard/templates/secondary_template.html dashboard/lib/workbook-schema.ts dashboard/package.json.
+  Result: the print renderer, both print templates, the schema and package.json show no diff. The two diffs over the test folder are empty and the log over that folder is empty, so the Red files are unchanged since the retry and the Green role changed no Red test. git diff --check exits 0.
+- HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks && build-graph callers ./graph.db generateScormPackage', then the same form for sanitizeFillSentence and loadLessonTemplate.
+  Result: no match for all three. The graph database predates Phases 2 and 3, so the source search is the caller proof. A source search shows that only the three Phase 3 test files call generateScormPackage, because the Phase 4 route does not exist yet.
+
+Package build and manual record (English synthetic fixtures only, no lesson file under primary or content was read):
+- npx tsx built the package into /tmp/opencode/ide-p3-review outside the repository.
+- unzip -t exits 0 with No errors detected and five OK entries.
+- unzip -l lists imsmanifest.xml, shared/scorm-api.js, shared/styles.css, lessons/pets-at-the-park/index.html and lessons/a-rainy-day/index.html.
+- The manifest holds identifier Origins-3.1, metadata schema ADL SCORM and schemaversion 1.2, the organization title Origins, one item and one SCO resource per lesson, and a file element for every non-manifest entry exactly once.
+- The hostile names of Z8 stay well formed and round trip after the XML parse.
+
+F1, the wrapper never loads (Blocker, W):
+- Cause: dashboard/lib/exporters/scorm-exporter.ts:188 writes <script src="../shared/scorm-api.js">. The lesson page sits at lessons/<id>/index.html and the wrapper sits at the package root shared/scorm-api.js, so the relative path resolves to lessons/shared/scorm-api.js and no zip entry holds it.
+- The wrong string sits in one product place, scorm-exporter.ts:188, and in three test places, scorm-exporter.test.ts:291, :428 and :538, plus the wrapper comment scorm-api.js:7 and the strategy decision D12 at test-strategy.md:391.
+- Real browser proof with the delivered package, opened through file:// with every http and https request blocked: one console error, Failed to load resource: net::ERR_FILE_NOT_FOUND, no page error, and typeof window.SCORM is undefined. With a recording LMS stub installed before load, the LMS call list is empty after load, empty after Submit and empty after a beforeunload event. The local score box still reads Score: 1 / 12.
+- Fix direction proof: the same page, with only the string changed to ../../shared/scorm-api.js inside the extracted copy outside the repository, gives no console error, typeof window.SCORM as object, and the calls LMSInitialize with an empty argument, LMSSetValue cmi.core.score.min 0, LMSSetValue cmi.core.score.max 100, then on Submit LMSSetValue cmi.core.lesson_status completed, LMSSetValue cmi.core.score.raw 8 and LMSCommit, then LMSFinish on unload. The percent is right: 1 of 12 scoreable items gives round(1/12*100) = 8.
+- Effect on a user: the learner sees a local score, and the LMS gradebook records no completion and no score.
+- Why the tests missed it: Z9 asserts the literal string and loadScormPage inlines the wrapper bytes, so no test in the suite resolves a relative script URL. The browser record that would have caught it was left to the open Task 7.
+
+F2, the lesson folder id can repeat (Blocker, W):
+- Cause: dashboard/lib/exporters/scorm-exporter.ts:63-71 counts the duplicate suffix per base slug only, so a later lesson whose own slug already equals a suffixed id reuses that id and breaks the uniqueness its own JSDoc claims.
+- Repro: build a package from three lessons titled Unit, Unit and Unit 2. The ids are unit, unit-2 and unit-2. The zip holds two entries named lessons/unit-2/index.html, with lengths 22992 and 22996. The manifest gives RES-2 and RES-3 the same href. After extraction only one page exists under that folder and its h1 reads Unit 2, so the item titled Unit opens the Unit 2 page.
+- The repo's own zip reader at scorm-exporter.test.ts:84 throws duplicate zip entry on this package, and the Z7 rows for unique file hrefs and one listing per entry would fail. No fixture covers such a title set.
+- The boundary cases that hold: one lesson, two lessons with the same title, which give pets-at-the-park and pets-at-the-park-2, and titles made of punctuation only, which give lesson and lesson-2.
+
+Red test review:
+- The three Red files are unchanged since the retry commit 09b017ca, and no Red test was edited by the Green role.
+- The Z rows are behaviour based. The zip helper reads the central directory and inflates each entry. The manifest is parsed with DOMParser and a parsererror fails the row. The LMS mock records every call, so a missing call fails init and finish. The score is parsed as two labelled integers. The item count comes from the fixture array length.
+- The weak row is Z9, which pins a literal path and therefore passes on a path that holds no file. This is the A4 shape, and F1 shows it.
+- The guard tasks 4 and 5 have no failing-first proof. The mid-red log records that the mutants P1 to P9 stay pending for a post-Green sweep, and the Green log records no such sweep. This is finding F3. No mutant in the table targets the relative wrapper path, so the sweep alone would not have found F1.
+
+Browser record of the delivered page, through file:// with every http and https request blocked:
+- The page renders with the h1 Pets at the Park, 3 MC questions, 9 radios, 4 match words, 4 match definitions, 5 fill inputs, one style in head and none in body, one main element and 0 external requests.
+- A tap on word 1 and then on definition c, the letter from the shipped key 1. c, 2. a, 3. d, 4. b, marks both cards matched. Tap pairing works.
+- Submit shows Score: 1 / 12 and leaves the score box visible. The local score works with no LMS present.
+- Shell geometry holds at 1280x900, where the body is a flex row and main is 1264 px wide with the article at 934 px, at 820x1180 and at 375x667. No size shows a horizontal scroll. The Phase 2 rule that the SCORM shell needs a main wrapper is met.
+
+Anti-pattern checks:
+- A3: no count in the three Red files uses a bare digit pattern. Every count comes from a fixture length, a DOM query or a labelled integer. The coverage value is read from the row of a named file.
+- A4: the vacuous check is the Z9 literal, which passes on a path that resolves to nothing. Every other helper throws on a missing element, a parsererror or a missing LMS call.
+- A5: the Phase 3 plan lines hold no PASS=N text, no all-checks-pass text and no pinned test count. The counts live in the Green log, and my own runs match them.
+- A6: no plan or log line claims SCORM compliance, and the S3 row of the Red file enforces that token.
+- A7: no filter drops lines by an English word.
+- A9: no new test reads measure/tracks, primary or content. The source scan of dashboard/lib/exporters finds no measure/tracks or level-tests string.
+
+Scope and contract:
+- The phase diff adds dashboard/lib/exporters/scorm-api.js and dashboard/lib/exporters/scorm-exporter.ts, adds the three Phase 3 Red files, changes one guarded line of dashboard/templates/digital/lesson-interactive.html, and changes the plan and the role logs. Nothing else changed.
+- The changed contract is the exported package. generateScormPackage has only the three Phase 3 test files as callers.
+- The manifest structure matches every element the plan and the spec pin. The external XSD check was not run, so no XSD verdict is claimed.
+
+Environment records:
+- xmllint: not run (absent). command -v xmllint finds nothing.
+- ADL XSD / SCORM Cloud: not run. No file was uploaded anywhere and no paid service was used.
+- The Phase 3 User Manual Verification task at plan.md:141 stays open.
+
+Conclusion:
+- F1 and F2 are wrong outputs in the product file the plan lists for this phase. They meet the wrong-result exception and go to Green in the one bounded fix round.
+- F3 to F7 are D items for measure/tech-debt.md.
+- The audit result is a fail with 2 blocking findings and 7 nonblocking items in total.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+commits: none
+tests_run: one heavy-run of the exporter folder exits 0 (12 files, 103 tests); one heavy-run of the narrowed coverage command exits 0 (3 files, 21 tests, scorm-exporter.ts 96.15 percent lines, uncovered lines 217 and 236); one independent file:// Chrome probe of the delivered package with every http and https request blocked, plus the same page with the wrapper path corrected in the extracted copy outside the repository; boundary packages for 0, 1 and duplicate lessons; unzip -t and unzip -l exit 0; no full suite was run
+files_changed: measure/runs/interactive_digital_export_20260408/review-a-p3-5161217b.json and .log
+plan_updates: none
+known_failures: F1 the wrapper never loads in a real browser, so the package reports no score and no completion to an LMS; F2 a duplicate lesson folder id can emit two zip entries with one name; xmllint not run (absent); ADL XSD / SCORM Cloud not run; the Phase 3 mutant table P1 to P9 not run
+handoff: Audit FAIL on 5161217b with 2 blocking findings and 5 D items. F1 is the wrong relative wrapper path: scorm-exporter.ts:188 writes ../shared/scorm-api.js, which from lessons/<id>/index.html resolves to lessons/shared/scorm-api.js, a path no zip entry holds, so window.SCORM is never created and no LMS call ever runs. Fix the shell to ../../shared/scorm-api.js and correct the Red rows Z9 at scorm-exporter.test.ts:428 and :538 and the loadScormPage pattern at :291, plus the wrapper comment scorm-api.js:7 and the strategy decision D12 at test-strategy.md:391. The Green role cannot change a Red test, so the orchestrator must open a Red retry for those rows, as it did for Z11 at 09b017ca. F2 is the folder id collision at scorm-exporter.ts:63-71, where lessons titled Unit, Unit and Unit 2 give the ids unit, unit-2 and unit-2, so two zip entries share one name and the item titled Unit opens the Unit 2 page; derive each id against the set of ids already used. The orchestrator must write one line per finding under the Phase 3 heading of plan.md: Late finding F3: tech-debt; Late finding F4: tech-debt; Late finding F5: tech-debt; Late finding F6: tech-debt; Late finding F7: tech-debt. The Phase 3 User Manual Verification task at plan.md:141 stays open, and the ADL XSD check it names stays not run. The parallel Review C found F1 as well; its other nits do not overlap with F3 to F7.
+END_MEASURE_AGENT_RESULT

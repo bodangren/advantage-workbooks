@@ -1,0 +1,63 @@
+Measure review C (UX and API end-to-end contract) — Phase 3 SCORM Exporter
+Track: interactive_digital_export_20260408
+Phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+Route: nvidia/stepfun-ai/step-5-preview#high (run 6727, Sol over quota, independent of Green)
+Audited HEAD: 5161217bed8f6e99ad3e56d015b3c91fe65dd125 (provisional block; see the refined block below)
+
+Scope
+- Provenance: phase_base_sha acde8fd954dd01716b481d4f3da4cc3152fd8d55, role_base_sha and audited_head_sha 5161217bed8f6e99ad3e56d015b3c91fe65dd125. HEAD equals the audited value at entry.
+- Applicable: test-strategy.md 6.9 names Review C for the package contract, the function signature, the page shell, the main wrapper and the LMS-present and LMS-absent behavior. No route exists in this phase, so route parity stays a Phase 4 item.
+- Exact phase diff acde8fd9..5161217: 22fbac27 adds scorm-exporter.ts, scorm-api.js and one guarded template line; 5161217 changes Measure records only. Print files, the schema and the Phase 1 and Phase 2 test files have no diff.
+- PM cap: only a wrong user output blocks. All other findings are D items.
+- Offline local browser observations only. xmllint is absent and the ADL XSD or SCORM Cloud check is not run. No file was uploaded and no paid service was used. No Thai filter trigger: every fixture is English and synthetic.
+
+Commands run (no shell redirection)
+- git log --oneline -3; git rev-parse HEAD; git log --format='%H %s' acde8fd9..HEAD; git diff --name-status acde8fd9..HEAD -- dashboard/lib/exporters dashboard/templates/digital dashboard/package.json
+- git diff --stat acde8fd9..HEAD over template-renderer.ts, both print templates and workbook-schema.ts — 0 files
+- git show acde8fd9:dashboard/lib/exporters/html-exporter.ts | grep -n 'export function' — sanitizeFillSentence, loadLessonTemplate, generateStandaloneHtml already at the phase base
+- cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1 — exit 0, 3 files, 21 tests passed
+- cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1 — exit 0, 12 files, 103 tests passed
+- cd dashboard && npx eslint lib/exporters --max-warnings 0 — exit 0
+- cd dashboard && node --check lib/exporters/scorm-api.js; grep -Fq 'window.API' lib/exporters/scorm-api.js; greps for init, setvalue, getvalue, commit and finish — all pass
+- cd dashboard && npx tsx -e <generateScormPackage([fullLesson, secondLesson], makeProjectMeta()) written to /tmp/opencode/scorm-p3.zip> — 16926 bytes
+- unzip -t /tmp/opencode/scorm-p3.zip — exit 0, 5 entries, no errors; unzip -l — imsmanifest.xml, shared/scorm-api.js, shared/styles.css, lessons/pets-at-the-park/index.html, lessons/a-rainy-day/index.html; which xmllint — absent
+- unzip -o -q into /tmp/opencode/scorm-p3; cat imsmanifest.xml; grep of src and href in one lesson page
+- cd dashboard && npx tsx -e <playwright-core chromium with the system binary, file:// with http and https aborted> — one unzipped lesson page: render, tap pairing, an MC answer, a fill answer, Submit score, console and pageerror and requestfailed lists
+- cd dashboard && npx tsx -e <same browser at 820x1180 on the second lesson page> — scrollWidth 820, main 804, container 804, body display flex
+- node -e <page style text compared with shared/styles.css for both lesson pages> — both equal
+- grep -rn 'generateScormPackage|scorm-exporter' dashboard/app dashboard/components dashboard/lib --include=*.ts --include=*.tsx without __tests__ — only the export line
+- cat measure/runs/interactive_digital_export_20260408/jr-green-p3-b1aadeeb.log; grep -rn 'level-tests|measure/tracks' dashboard/lib/exporters --include=*.ts --include=*.js — 0 hits
+
+Findings
+1 BLOCKER C-P3-W1 — the wrapper script path does not resolve inside the package.
+  Cause: scorm-exporter.ts:188 emits <script src="../shared/scorm-api.js">. From lessons/<id>/index.html that path resolves to lessons/shared/scorm-api.js. The archive stores the file at shared/scorm-api.js (scorm-exporter.ts:240; unzip -l line 3).
+  Observed: the file:// page renders and the offline score works, but Chrome logs ERR_FILE_NOT_FOUND for lessons/shared/scorm-api.js and typeof window.SCORM is undefined.
+  Effect inside an LMS: window.API is present but SCORM is undefined, so LMSInitialize, the score range writes, cmi.core.lesson_status, cmi.core.score.raw, LMSCommit and LMSFinish never run. spec.md:50 and strategy D11/D12 lose the tracking function.
+  Cause in the tests: the same wrong string sits in scorm-exporter.test.ts:428 and 538 and in the loadScormPage regex at line 291, so jsdom inlines the wrapper bytes and never resolves the tag.
+  Route: Green, one bounded fix round under the PM cap.
+2 D item C-P3-N1 — the page title holds no lesson index, so two lessons with the same title give identical titles while the folder ids differ by the -2 suffix (scorm-exporter.ts:174-176, 63-71).
+3 D item C-P3-N2 — test-strategy.md:391 (D12), plan.md:123, scorm-api.js:6-7 and the Green log hold the wrong path string; the records must follow the code fix.
+4 D item C-P3-N3 — loadScormPage replaces the relative tag with inline bytes (scorm-exporter.test.ts:286-294), so no test proves the relative load. The browser record is the only proof.
+5 D item C-P3-N4 — the shell adds the beforeunload listener inside the same typeof SCORM guard as init (scorm-exporter.ts:189). A future wrapper load failure then drops init and finish silently.
+
+Contract result
+- API signature and callers: spec.md:37 matches scorm-exporter.ts:207-210. No caller outside tests, which is correct for Phase 3.
+- Wiring: the exporter reuses loadLessonTemplate and sanitizeFillSentence from html-exporter.ts, which existed at the phase base. The shell owns init and finish, the template owns the Submit writes, the wrapper owns the five methods and the window.API lookup. Lifecycle order is correct.
+- LMS absent: the wrapper is a no-op and the page scores locally with no script error beyond the failed request.
+- Shell and layout: one doctype, lang="en", charset first, one viewport meta, one style equal to shared/styles.css, one main wrapper. At 820x1180 there is no horizontal overflow and main stays 804 px wide.
+- Package and manifest: unzip -t exits 0, and the manifest holds every required element and reference. xmllint and the ADL XSD check stay not run.
+
+Refined canonical block
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: fail
+track: interactive_digital_export_20260408
+phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+commits: none (audit only; no edit, no commit)
+tests_run: cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1 exit 0 (3 files, 21 tests); cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1 exit 0 (12 files, 103 tests); npx eslint lib/exporters --max-warnings 0 exit 0; node --check and the wrapper method greps pass; unzip -t exit 0 on the package built from the English synthetic fixtures; file:// Chrome with http and https aborted on one unzipped lesson page (render, tap pairing, Submit score, request list) and a 820x1180 layout pass
+files_changed: measure/runs/interactive_digital_export_20260408/review-c-p3-5161217b.json; measure/runs/interactive_digital_export_20260408/review-c-p3-5161217b.log
+plan_updates: none (audit only; the User Manual Verification task at plan.md:141 stays open for acceptance)
+known_failures: 1 blocker C-P3-W1 (wrapper script path resolves to lessons/shared/scorm-api.js, so window.SCORM is undefined and no LMS call runs); D items C-P3-N1 to C-P3-N4
+handoff: HEAD 5161217b stays current and the phase diff is clean; the package builds, the manifest parses and the offline page works; one W item blocks the whole LMS tracking path and returns to Green for one bounded fix round (emitter at scorm-exporter.ts:188 plus the test contract at scorm-exporter.test.ts:291, 428, 538); N1 to N4 go to the fix round or measure/tech-debt.md; xmllint and ADL XSD or SCORM Cloud remain not run and no file was uploaded; the User Manual Verification task needs a new browser record after the fix
+END_MEASURE_AGENT_RESULT

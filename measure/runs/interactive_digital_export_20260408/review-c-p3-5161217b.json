@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]",
+  "baseline_sha": "5161217bed8f6e99ad3e56d015b3c91fe65dd125",
+  "phase_base_sha": "acde8fd954dd01716b481d4f3da4cc3152fd8d55",
+  "role_base_sha": "5161217bed8f6e99ad3e56d015b3c91fe65dd125",
+  "audited_head_sha": "5161217bed8f6e99ad3e56d015b3c91fe65dd125",
+  "status": "fail",
+  "summary": "Phase 3 builds a valid in-memory SCORM 1.2 package: `unzip -t` and `unzip -l` pass, the manifest holds every required element, and each lesson page renders, pairs by tap and scores offline. One blocker breaks the LMS path. The page loads the wrapper from `../shared/scorm-api.js`, which resolves to `lessons/shared/scorm-api.js`. The zip and the manifest store the file at `shared/scorm-api.js`, so the request fails and `window.SCORM` stays undefined. Init, the score range, the status and raw writes, commit and finish never run inside an LMS.",
+  "blocking_findings": [
+    "C-P3-W1 [Blocker] review-c: the SCO page loads the wrapper from a relative path that no zip entry holds, so no page ever creates `SCORM` and LMS reporting is absent. Repro: unzip the package from `generateScormPackage([fullLesson, secondLesson], makeProjectMeta())` outside the repository and open `lessons/pets-at-the-park/index.html` through file:// with http and https blocked. The page renders and the offline score works, but Chrome reports `net::ERR_FILE_NOT_FOUND` for `file:///.../lessons/shared/scorm-api.js` and `window.SCORM` is undefined. Cause: scorm-exporter.ts:188 writes `<script src=\"../shared/scorm-api.js\">`. From `lessons/<id>/index.html` that path resolves to `lessons/shared/scorm-api.js`, while the archive stores the file at the package root `shared/scorm-api.js` (scorm-exporter.ts:240; `unzip -l` line 3). The same wrong string sits in the test contract (scorm-exporter.test.ts:428 and 538, and the loadScormPage regex at line 291), so jsdom inlines the wrapper bytes and never resolves the tag. Rationale: inside an LMS the page opens with `window.API` present and `SCORM` undefined, so `LMSInitialize`, the `cmi.core.score.min` and `max` writes, `cmi.core.lesson_status`, `cmi.core.score.raw`, `LMSCommit` and `LMSFinish` never occur. spec.md:50 and strategy D11/D12 lose the whole tracking function. Expected: the tag names a path that resolves to `shared/scorm-api.js` from every `lessons/<id>/index.html` (`../../shared/scorm-api.js`), the tests load or inline that same path, and a file:// open shows `window.SCORM` defined with no failed request."
+  ],
+  "nonblocking_findings": [
+    "C-P3-N1 [Nit] D — scorm-exporter.ts:174-176: the page title holds the lesson title, series name and level number but no lesson index. Two lessons with the same title in one package give identical `<title>` values while the folder ids differ by the `-2` suffix (scorm-exporter.ts:63-71). A student or a gradebook cannot tell the two lessons apart in a tab list. No wrong exported result.",
+    "C-P3-N2 [Nit] D — measure/tracks/interactive_digital_export_20260408/test-strategy.md:391 (D12), plan.md:123, scorm-api.js:6-7 and the Green log hold the wrong `../shared/scorm-api.js` path. The records must follow the code fix. No user harm.",
+    "C-P3-N3 [Nit] D — scorm-exporter.test.ts:286-294: `loadScormPage` replaces the relative tag with inline wrapper bytes, so Z10 proves the wrapper contract but never proves the relative load. The browser record is the only proof of the load path. The Z9 string check at line 428 passed while the real load failed.",
+    "C-P3-N4 [Nit] D — scorm-exporter.ts:189: the shell adds the `beforeunload` listener inside the same `typeof SCORM` guard as init. A future wrapper load failure then drops both init and finish silently. Register the listener without the guard and test inside the handler. No user harm today."
+  ],
+  "evidence": [
+    "HEAD equals 5161217bed8f6e99ad3e56d015b3c91fe65dd125 at entry and at the final result, so the audited HEAD is current. The phase base resolves to acde8fd954dd01716b481d4f3da4cc3152fd8d55. The exact phase diff is acde8fd9..5161217: commit 22fbac27 adds scorm-exporter.ts and scorm-api.js and one guarded template line; commit 5161217 changes only Measure records.",
+    "Applicable: test-strategy.md section 6.9 names Review C for the package contract, the exported function signature, the page shell, the `main` wrapper, and the LMS-present and LMS-absent page behavior. The diff adds the package and the page shell, so the UX and API contract applies. No route, endpoint or dashboard UI exists in this phase, and route parity stays a Phase 4 item.",
+    "The exported signature matches the spec exactly: spec.md:37 names `generateScormPackage(lessons: WorkbookLesson[], projectMeta: ProjectMetadata): Promise<Buffer>`; scorm-exporter.ts:207-210 is the same signature with the same argument order. `grep -rn 'generateScormPackage' dashboard/app dashboard/components dashboard/lib` finds no caller outside the tests, which is correct for Phase 3.",
+    "Wiring is additive and correct: loadLessonTemplate and sanitizeFillSentence already existed at the phase base (`git show acde8fd9:dashboard/lib/exporters/html-exporter.ts` lists both exports), scorm-exporter.ts:25 imports both, and the Phase 2 files have no diff in this phase. The shell owns init on load and finish on unload (scorm-exporter.ts:188-189), the template owns the Submit writes (lesson-interactive.html:491-497), and the wrapper owns the five methods and the `window.API` lookup (scorm-api.js:51-149).",
+    "Lifecycle order is right in the source: the wrapper script precedes the init script, `SCORM.init()` runs once on load with an empty string, the wrapper writes `cmi.core.score.min` 0 and `cmi.core.score.max` 100 after `LMSInitialize` returns true, Submit writes status and the integer percent then commits, and `beforeunload` calls finish once. jsdom Z10 proves this order with the recording stub (21 tests pass at HEAD).",
+    "The wrapper is a no-op with no LMS, so the offline path stays safe: `findApi` returns null when `window.API` is absent and every method returns false or an empty string instead of throwing (scorm-api.js:26-49, 56-144). The file:// probe confirms the page renders, the tap pairs, and Submit shows `Score: 3 / 12` with `Correct` feedback and no script error except the failed wrapper request.",
+    "Page shell and layout: one doctype, `lang=\"en\"`, charset first in head, one viewport meta, one `<style>` in head that equals `shared/styles.css` byte for byte, one `main` wrapper (scorm-exporter.ts:177-193). At 820x1180 through file:// the page has scrollWidth 820 equal to innerWidth 820, main 804 px wide and the container 804 px, so the flex body does not clip or collapse the content.",
+    "Package structure: `unzip -t` exits 0 with five entries and no errors, and `unzip -l` lists imsmanifest.xml, shared/scorm-api.js, shared/styles.css, lessons/pets-at-the-park/index.html and lessons/a-rainy-day/index.html. `xmllint` is absent on this host, so the manifest check stays `xmllint: not run (absent)` and `ADL XSD / SCORM Cloud: not run`. No file was uploaded anywhere and no paid service was used.",
+    "The manifest is well formed and holds every required part: identifier `Origins-3.1`, `schema` ADL SCORM, `schemaversion` 1.2, one organization titled `Origins`, two `<item>` elements with identifierref, two resources with `adlcp:scormtype=\"sco\"` and `href`, the imscp and adlcp namespace declarations, and every non-manifest entry in exactly one `<file>`. Z5, Z6 and Z7 verify the same rows in jsdom.",
+    "Tests I ran at HEAD: the exact Green filter `lib/exporters/__tests__/scorm-exporter` exits 0 with 3 files and 21 tests passed, which matches the Green log. The whole `lib/exporters/__tests__/` folder exits 0 with 12 files and 103 tests passed, so the Phase 1 and Phase 2 contracts stay green. `npx eslint lib/exporters --max-warnings 0` exits 0. `npx tsc --noEmit` is not run by me, because measure-guard routes a full tsc through heavy-run; Green recorded it inside PROJECT_CHECKS_P3.",
+    "Artifact checks: `git diff --stat acde8fd9..HEAD` over template-renderer.ts, both print templates and workbook-schema.ts lists 0 files. The test diff adds only the three new scorm-exporter test files. `grep -rn 'level-tests\\|measure/tracks' dashboard/lib/exporters` finds 0 hits. `node --check lib/exporters/scorm-api.js` exits 0, and the `window.API` and five-method greps pass. package.json gains no new dependency in this phase.",
+    "C-P3-W1 is a wrong user output, so it blocks under the PM cap. N1 to N4 are D items for the bounded fix round or measure/tech-debt.md; no W item has a duplicate here.",
+    "No lesson data was opened. Every fixture came from dashboard/lib/exporters/__tests__/fixtures/digital-lessons.ts. The probe output contained zero Thai characters, so the filter held. The working tree carries only pre-existing untracked files from other tracks, and the delta under review is clean."
+  ],
+  "commands": [
+    "git log --oneline -3; git rev-parse HEAD (5161217bed8f6e99ad3e56d015b3c91fe65dd125); git log --format='%H %s' acde8fd9..HEAD; git diff --name-status acde8fd9..HEAD -- dashboard/lib/exporters dashboard/templates/digital dashboard/package.json",
+    "git diff --stat acde8fd9..HEAD -- dashboard/lib/template-renderer.ts dashboard/templates/primary_template.html dashboard/templates/secondary_template.html dashboard/lib/workbook-schema.ts (no output)",
+    "git show acde8fd9:dashboard/lib/exporters/html-exporter.ts | grep -n 'export function' (sanitizeFillSentence, loadLessonTemplate, generateStandaloneHtml)",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1 — exit 0, 3 files, 21 tests passed",
+    "cd dashboard && CI=true npx vitest run lib/exporters/__tests__/ --maxWorkers=1 — exit 0, 12 files, 103 tests passed",
+    "cd dashboard && npx eslint lib/exporters --max-warnings 0 — exit 0",
+    "cd dashboard && node --check lib/exporters/scorm-api.js; grep -Fq 'window.API' lib/exporters/scorm-api.js; five method greps — all pass",
+    "cd dashboard && npx tsx -e <generateScormPackage of [fullLesson, secondLesson] with makeProjectMeta, written to /tmp/opencode/scorm-p3.zip> — WROTE 16926",
+    "unzip -t /tmp/opencode/scorm-p3.zip (exit 0, 5 entries OK); unzip -l /tmp/opencode/scorm-p3.zip; which xmllint (absent)",
+    "unzip -o -q /tmp/opencode/scorm-p3.zip -d /tmp/opencode/scorm-p3; cat imsmanifest.xml; grep -o 'src=\"[^\"]*\"' lessons/pets-at-the-park/index.html (one tag: ../shared/scorm-api.js)",
+    "cd dashboard && npx tsx -e <playwright-core chromium, executablePath /usr/bin/google-chrome, file:// with http and https aborted> — rendered h1 and title, typeof window.SCORM, radios, match cards, fill inputs, tap pairing, an MC answer and a fill answer, a Submit click, and the console, pageerror and requestfailed lists. Output: scormType undefined, requestfailed file:///tmp/opencode/scorm-p3/lessons/shared/scorm-api.js net::ERR_FILE_NOT_FOUND, score 'Score: 3 / 12'",
+    "cd dashboard && npx tsx -e <same browser, 820x1180 on lessons/a-rainy-day/index.html> — scrollWidth 820, main 804, container 804, body display flex",
+    "node -e <page <style> text compared with shared/styles.css for both lesson pages> — both equal",
+    "grep -rn 'generateScormPackage\\|scorm-exporter' dashboard/app dashboard/components dashboard/lib --include=*.ts --include=*.tsx | grep -v __tests__ (only the export line); grep -n 'interface ProjectMetadata' -A 8 dashboard/lib/filesystem.ts",
+    "cat measure/runs/interactive_digital_export_20260408/jr-green-p3-b1aadeeb.log (Green gate values); grep -rn 'level-tests\\|measure/tracks' dashboard/lib/exporters --include=*.ts --include=*.js (0 hits)"
+  ],
+  "changed_files": ["measure/runs/interactive_digital_export_20260408/review-c-p3-5161217b.json", "measure/runs/interactive_digital_export_20260408/review-c-p3-5161217b.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "C-P3-W1: the exported page requests shared/scorm-api.js from lessons/ instead of the package root, so window.SCORM is undefined in a real browser (file:// probe, ERR_FILE_NOT_FOUND)."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "contract_applicability": "applicable",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {"screenshots": [], "accessibility_snapshots": [], "interactions": ["Chrome headless through playwright-core with the system binary, offline with http and https aborted, file:// on one unzipped lesson page: rendered text and title, typeof window.SCORM, radio/match/fill counts, tap-to-select pairing, one MC answer, one fill answer, a Submit click and its score text, and the console, pageerror and requestfailed lists. A second pass at 820x1180 measured scrollWidth, main width and body display. No visual inspection and no durable browser test were created."]},
+  "route": "nvidia/stepfun-ai/step-5-preview#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "unzip -t and the manifest parse pass and the file:// page scores offline, but scorm-exporter.ts:188 points the wrapper request at lessons/shared/scorm-api.js, which no zip entry holds."},
+    {"axis": "test_meaning", "score": 3, "evidence": "21 tests pass at HEAD and Z10 runs the real wrapper under jsdom, yet scorm-exporter.test.ts:291 inlines the wrapper bytes, so no test resolves the relative src."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status acde8fd9..HEAD adds only scorm-exporter.ts, scorm-api.js, three test files and one guarded template line."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every claim cites a command result or a file line: the file:// probe output shows the failed request and Score: 3 / 12, and unzip -l lists shared/scorm-api.js at the root."}
+  ]
+}
