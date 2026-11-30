@@ -1,0 +1,134 @@
+# Jr Green — Phase 4: API Route & Dashboard UI
+
+Run date: 2026-11-30.
+Role: jr-green, muse-spark-1.3-contributor (ra-quota green pick run_id 6792; Red was opencode-go/hy4-flash-free#high). No coder delegation.
+phase_base_sha: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4
+role_base_sha: dc78ef632b406245bfb5708b547543c5c48a9546 (Red tests 89ee4dc7, plan 4f91d9b9/dc78ef63; Red role gate PASS)
+Implementation commit: 5e066d5ec699ebfda93474bed7449466c35a3c19
+Red change 89ee4dc7 is inside phase_base_sha..HEAD. Both Red test files are unchanged by this role.
+
+## Dirty paths at start
+
+`git status --short` listed only untracked run artifacts under
+`measure/runs/storytime_print_r1_20261025/` from a shelved, unrelated track,
+plus pre-existing untracked `dashboard/AGENTS.md` (2026-11-22) and
+`dashboard/raw.json` (2026-10-28), plus unrelated modifications under
+`measure/runs/primary_v2_look_20261020/` and `video/storytime-song/`.
+This role edited none of them and staged only its three explicit paths.
+
+## Input read
+
+plan.md Gate commands and Phase 4 tasks, test-strategy.md section 7
+(decisions D16-D22, groups R1-R10, U1-U6, mutants Q1-Q10),
+mid-red-p4-4cf29d00.log (Green input contracts), the sibling compile route,
+`components/project-settings-dialog.tsx` (Radix Select pattern),
+`dashboard/AGENTS.md` (JSDoc on every export), and the Next.js guides
+`node_modules/next/dist/docs/.../file-conventions/route.md` (context params
+is a Promise; `await params`) and `dynamic-routes.md` (Promise params shape).
+
+## Implementation
+
+- `dashboard/app/api/projects/[projectId]/export/route.ts` (new, JSDoc on
+  every export): exported `async function POST(request, { params })` with
+  `{ params }: { params: Promise<{ projectId: string }> }` and
+  `const { projectId } = await params`. Decodes the id, reads the JSON body
+  (malformed or missing body gives 400), rejects missing, non-string, or
+  unknown `format` with 400. Loads lessons through `@/lib/filesystem` only
+  (`listLessons`, `readLesson`, `readProjectMetadata`); a `listLessons`
+  rejection or an empty list gives 404; `lesson_ids` keeps request order, a
+  duplicate id is used once, omitted or empty means all lessons, and an
+  unknown id gives 400 with no exporter call. SCORM returns
+  `new Uint8Array(buffer)` with `application/zip`; HTML returns the string
+  with `text/html; charset=utf-8`; both use
+  `Content-Disposition: attachment; filename="..."` built locally from
+  metadata or the decoded id (lowercase, unsafe runs to `-`, trimmed, ASCII
+  only, never a raw request field). An exporter rejection gives a generic 500
+  with no path in the body and logs the cause with `console.error`.
+- `dashboard/components/digital-export-control.tsx` (new, `'use client'`):
+  exported `DigitalExportControl({ projectId })`. Radix Select with
+  `SCORM 1.2 Package` and `Standalone HTML` items; a selection POSTs once to
+  `/api/projects/${projectId}/export` with `{ format }`, parses
+  `filename="..."` from `Content-Disposition`, sanitizes it with the route
+  rule (safe local fallback with the right extension), downloads through one
+  temporary anchor (`createObjectURL` once, one click, anchor removal,
+  `revokeObjectURL` once with the same URL). Renders `role="status"` while
+  pending (a second selection during the request gives no second POST) and
+  `role="alert"` with the server `{ error }` text or the fetch error message.
+- `dashboard/app/projects/[projectId]/compile/page.tsx`: renders
+  `<DigitalExportControl projectId={projectId} />` beside the Print button.
+- No Red test changed. No exporter or template changed. No `fs.readFile`,
+  `level-tests`, `measure/tracks`, or `~/Desktop` string in the new product
+  files. No new npm dependency. No Thai text. No lesson JSON opened under
+  `primary/`, `content/`, or `~/Desktop/level-tests/`; fixtures are synthetic
+  English.
+
+## Gates (one heavy-run per command, captures under ~/.cache/ide-p4-green/)
+
+- GREEN_TEST_COMMAND (export-route.test.ts): exit 0, 10 passed, no skip.
+  Capture green-route.txt; heavy-run job ended exit 0.
+- GREEN_UI_TEST_COMMAND (export-digital-control.test.tsx): exit 0, 6 passed,
+  no skip. Capture green-ui.txt; heavy-run job ended exit 0.
+- Whole `lib/exporters/__tests__/` folder: exit 0, 12 files, 105 passed.
+  Capture exporters.txt; heavy-run job ended exit 0.
+- PROJECT_LINT_P4 (exact plan text): exit 0. Capture lint.txt (empty: no
+  diagnostics); heavy-run job ended exit 0. A direct rerun of the exact
+  command also exits 0 (an escaped-glob variant fails to match under
+  ESLint 9 and was not used).
+- PROJECT_CHECKS_P4 (tsc plus route-contract and no-level-tests scans):
+  exit 0. Capture checks.txt; heavy-run job ended exit 0. Deviation: the plan
+  concatenates dashboard-relative greps after an inner `cd dashboard`, so the
+  dashboard checks ran in a subshell and the `dashboard/`-prefixed greps ran
+  from the repo root; every check kept its plan semantics.
+- PROJECT_COVERAGE_P4: exit 0, both test files pass. Labeled rows: route.ts
+  87.69% lines, digital-export-control.tsx 98.03% lines; no pinned count in
+  the plan. Capture coverage.txt; heavy-run job ended exit 0.
+- Q1-Q10 mutants in a scratch copy of dashboard/ under
+  ~/.cache/ide-p4-green/scratch/ (symlinked node_modules; never a repo file).
+  Scratch baseline: 16 passed. Each mutant killed with exit 1:
+  Q1 first R1 (plain-object params); Q2 first R2 (JSON bytes); Q3 first R3
+  (wrong exporter); Q4 R4 (any format accepted); Q5 R5 (200 for unknown
+  project); Q6 first R6 (all lessons for subset); Q7 7 failed including R7
+  (fs.readFile in route; first R1 by cascade, R7 among the failures, confirmed
+  in q7.txt); Q8 R8 (raw id in filename); Q9 first U2 (no revoke);
+  Q10 U4 (no spinner). Captures mutants.txt and q7.txt.
+- PROJECT_AUDIT (`cd dashboard && npm audit`, no wrapper): exit 0,
+  0 vulnerabilities. Capture audit.txt.
+- PROJECT_BUILD (`--next-build -c 'set -o pipefail; cd dashboard &&
+  npm run build'`): exit 0. Capture build.txt; heavy-run job ended exit 0.
+- PROJECT_TESTS (full suite, ONE run, cache-disk TMPDIR): exit 0, 215 files,
+  3823 tests passed. Capture project.txt; heavy-run job ended exit 0.
+
+## Anti-pattern self-check
+
+No "all checks pass" or PIN counts in plan task text (SHAs and exit codes
+only). No resolution or compliance claim in the plan or registry. No filter
+weakened. graph.db untouched: neither Phase 3 nor Phase 4 in this track
+updates it.
+
+## Known failures
+
+None. Every gate above exits 0 on the implementation commit.
+
+## Handoff
+
+Green implements the exported POST route and DigitalExportControl per the Red
+contracts; tasks route-Green and control-Green flip to [x] with commit
+5e066d5ec699ebfda93474bed7449466c35a3c19 and the indented Green lines citing
+this log. New files: route.ts, digital-export-control.tsx, plus the one-line
+page wiring. Manual-verification, tech-debt, and lessons-learned tasks stay
+for their owners. The browser review at PROJECT_DEV_URL and the
+measure/tech-debt.md and measure/lessons-learned.md edits are not part of
+this commit.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+commits: 5e066d5ec699ebfda93474bed7449466c35a3c19 (implementation); plan-evidence commit follows this log
+tests_run: GREEN_TEST_COMMAND exit 0 (10 passed); GREEN_UI_TEST_COMMAND exit 0 (6 passed); lib/exporters/__tests__ exit 0 (12 files, 105 passed); PROJECT_LINT_P4 exit 0; PROJECT_CHECKS_P4 exit 0 (tsc exit 0); PROJECT_COVERAGE_P4 exit 0 (route.ts 87.69 pct lines, digital-export-control.tsx 98.03 pct lines); Q1-Q10 mutants all killed with exit 1 in scratch; PROJECT_AUDIT exit 0 (0 vulnerabilities); PROJECT_BUILD exit 0; PROJECT_TESTS exit 0 (215 files, 3823 passed)
+files_changed: dashboard/app/api/projects/[projectId]/export/route.ts (new); dashboard/components/digital-export-control.tsx (new); dashboard/app/projects/[projectId]/compile/page.tsx (wire control beside Print)
+plan_updates: Phase 4 route-Green and control-Green tasks to [x] with commit 5e066d5ec699ebfda93474bed7449466c35a3c19 and indented Green lines citing jr-green-p4-dc78ef63.log; manual-verification, tech-debt, and lessons-learned tasks left for their owners
+known_failures: none
+handoff: Green complete per the contracts in mid-red-p4-4cf29d00.log; both Red test files unchanged; all gates exit 0; mutants Q1-Q10 killed in scratch; implementation commit 5e066d5ec699ebfda93474bed7449466c35a3c19; final Green HEAD in the plan-evidence commit after this log
+END_MEASURE_AGENT_RESULT
