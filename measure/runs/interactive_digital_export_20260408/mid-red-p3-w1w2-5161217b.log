@@ -1,0 +1,108 @@
+Measure mid-red — Phase 3 W1 and W2 bounded fix round under the PM cap
+Track: interactive_digital_export_20260408
+Phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+Date: 2026-11-30
+Route: opencode-go/hy4-flash-free#high (ra-quota red pick run_id 6737, independent of Green muse-spark)
+phase_base_sha: acde8fd954dd01716b481d4f3da4cc3152fd8d55 (orchestrator-supplied, immutable; git rev-parse resolves it)
+role_base_sha: 5161217bed8f6e99ad3e56d015b3c91fe65dd125 (orchestrator-supplied, immutable; git rev-parse HEAD at entry)
+Red test commit: aede32c958e5bccf1588e10c71fa5174b96cbcfb
+Resulting HEAD after the test commit: aede32c958e5bccf1588e10c71fa5174b96cbcfb
+
+Inputs:
+- review-a-p3-5161217b.json: F1 blocker. The page loads `../shared/scorm-api.js` from `lessons/<id>/index.html`, so the browser requests `lessons/shared/scorm-api.js`. No zip entry holds that path. `window.SCORM` stays undefined and the LMS receives no init, score, status, commit or finish. F2 blocker. `lessonEntryIds` counts suffixes per base slug, so `Unit`, `Unit`, `Unit 2` give `unit`, `unit-2`, `unit-2`.
+- review-c-p3-5161217b.json: C-P3-W1 blocker. The file:// probe reports `net::ERR_FILE_NOT_FOUND` and `window.SCORM` undefined. The Z9 string check passed while the real load failed. C-P3-N2 names the same stale path in the strategy, the plan and the Green log.
+- review-b-p3-5161217b.json: PASS. No blocking finding. F1 nit concerns a C0 control character and is a D item for a later phase.
+- PM cap: one bounded fix round. Only W1 and W2 are in scope. No vulnerability reproduction, no exploit input and no security payload change.
+
+Working tree at entry:
+- git status --short listed only unrelated untracked capture files under `measure/runs/storytime_print_r1_20261025/` and `measure/runs/storytime_week_package_20261022/`, plus pre-existing untracked `dashboard/AGENTS.md` and `dashboard/raw.json`. No tracked file was modified. This role did not stage, read or change those paths.
+- The provisional log was written before any file outside `measure/` was written.
+- In plan.md the User Manual Verification task moved from `[~]` to `[ ]` and the new narrow Red task was set to `[~]` before the test file was written.
+
+Canonical contracts read:
+- measure/index.md, measure/tracks.md, measure/workflow.md, measure/anti-patterns.md A1 to A10, spec.md, plan.md, test-strategy.md section 6, and the three review JSON files. No `tests/_lib/` is installed in this project, so no shared shell helper was sourced.
+
+Scope:
+- One existing test file changed: `dashboard/lib/exporters/__tests__/scorm-exporter.test.ts`. The change corrects three path statements and adds two tests. No other test, fixture, template, stylesheet or exporter was changed. The plan note and four strategy statements were corrected only where they name the relative wrapper path. No product file was edited by this role. Nothing was pushed.
+
+W1 test authoring:
+- Z9 assertion, Z11 assertion and the `loadScormPage` pattern now name `../../shared/scorm-api.js`. The helper still inlines wrapper bytes for jsdom only, because jsdom does not fetch a relative `src`.
+- The new W1 test writes an ordinary extracted package to a temporary directory. It opens `lessons/pets-at-the-park/index.html` through `file://` in system Chrome with `http:` and `https:` requests aborted. No wrapper bytes are inlined. A local recording `window.API` stub is installed with a script string, so no browser-serialized helper is required.
+- The test pins `typeof window.SCORM`, no failed wrapper request, one init with an empty argument, score min 0 and max 100, status `completed`, the integer percent, a commit after the writes, and one finish on `beforeunload`.
+- All fixture text is hand-built English from `fixtures/digital-lessons.ts`. No lesson JSON was opened. The new fixture text in W2 is synthetic English. No Thai character was written by this role.
+
+W2 test authoring:
+- Three lessons titled `Unit`, `Unit` and `Unit 2` carry distinct article paragraphs and writing prompts. The test asserts unique zip paths, unique resource identifiers and hrefs, unique item references, one file listing per entry, deterministic output on a second call, and the preserved `slug` and `slug-2` ids for two identical titles.
+- The test follows each item to its resource and page. It checks the item title, the page h1, the lesson own body text, and the absence of the other two body texts.
+
+Anti-pattern checks:
+- A3: no digit-only regex asserts a count. Counts come from fixture lengths and DOM queries. The score uses labeled integers.
+- A4: `must()` throws on an empty query. The browser test asserts the `SCORM` type and a recorded call list, so an absent wrapper fails.
+- A5 and A6: plan claims cite commits and this log. No unrun XSD check is called a pass.
+- A7: no filter drops a line by a bare English word. The route block excludes only the `http:` and `https:` URL schemes.
+- A9: no test reads an archived track path, `primary/` or `content/`.
+
+Commands and evidence:
+- RED_TEST_COMMAND in ONE heavy-run with the cache-disk TMPDIR:
+  `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && TMPDIR=/home/daniebo/.cache/tmp CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1 2>&1 | tee /home/daniebo/.cache/ide-p3-w1w2-5161217b/red.txt'`
+  Exit 1. Capture: `/home/daniebo/.cache/ide-p3-w1w2-5161217b/red.txt`. Result: 3 test files, 23 tests, 8 failed and 15 passed, no skip.
+- W1 failure: Z9 expected 1 `script[src="../../shared/scorm-api.js"]` and received 0. Z11 gave the same 0. Z10 rows and the Z11 isolation row raised `relative scorm-api.js script tag not found` from the corrected `loadScormPage` pattern. The new Chrome test raised `expected 'undefined' to be 'object'` at the `typeof window.SCORM` assertion.
+- W2 failure: `duplicate zip entry lessons/unit-2/index.html` from the test-only central-directory reader.
+- The 15 passing tests are Z1 to Z8, Z12, Z13, the two identifier guards and the three manifest structure guards. No other failure.
+- ESLint in ONE heavy-run: `npx eslint lib/exporters --max-warnings 0` with `TMPDIR=/home/daniebo/.cache/tmp`, exit 0. Capture: `/home/daniebo/.cache/ide-p3-w1w2-5161217b/lint.txt` (empty).
+- TypeScript in ONE heavy-run: `npx tsc --noEmit` with `TMPDIR=/home/daniebo/.cache/tmp`, exit 0. Capture: `/home/daniebo/.cache/ide-p3-w1w2-5161217b/tsc.txt` (empty).
+- Harness diagnostics before the Red proof, stored outside the repository:
+  `/home/daniebo/.cache/ide-p3-w1w2-5161217b/chrome-delivered-diagnostic.txt` records the delivered page as `SCORM_TYPE undefined`, `FAILED ["file:///.../lessons/shared/scorm-api.js"]`, `AFTER_LOAD []`, `ALL_CALLS []` and a local `Score: 3 / 12`.
+  A corrected-path copy in `/tmp/opencode/ide-p3-w1w2-probe/probe2.txt` records `SCORM_TYPE object`, `FAILED []`, `PAGE_ERRORS []`, init with `""`, min 0, max 100, then on submit `lesson_status completed`, `score.raw 25`, `LMSCommit`, then `LMSFinish` on unload. This proves the harness detects the intended behavior and that the delivered failure is a product fault.
+
+Commits:
+- aede32c9 — Red test file only. 214 insertions, 4 deletions. No production file.
+- The docs commit with explicit paths: `measure/tracks/interactive_digital_export_20260408/plan.md`, `measure/tracks/interactive_digital_export_20260408/test-strategy.md` and `measure/runs/interactive_digital_export_20260408/mid-red-p3-w1w2-5161217b.log`.
+
+Files changed by this role:
+- dashboard/lib/exporters/__tests__/scorm-exporter.test.ts
+- measure/tracks/interactive_digital_export_20260408/plan.md
+- measure/tracks/interactive_digital_export_20260408/test-strategy.md
+- measure/runs/interactive_digital_export_20260408/mid-red-p3-w1w2-5161217b.log
+
+Plan updates:
+- The narrow W1/W2 Red task is `[x]` with commit aede32c9 and an indented evidence line that points to this log.
+- A narrow Green task is `[~]` with the exact contract below.
+- The User Manual Verification task stays `[ ]` during this Red window.
+- The old retry note now names the corrected package-root path and cites the W1 fix round.
+
+Strategy updates:
+- D12 names the package-root `shared/scorm-api.js` and the `../../shared/scorm-api.js` reference from `lessons/<id>/index.html`. It states that one `..` segment resolves to a nonexistent entry.
+- The Z9 row names the corrected tag and lists a non-resolving relative path as a fault.
+- Q14 records that the jsdom loader still inlines wrapper bytes and that the W1 Chrome test proves the real relative load.
+
+Known failures:
+- RED_TEST_COMMAND exits 1 by design. W1 fails because the emitted relative path does not resolve. W2 fails because the folder id collides. No other test failure.
+- ESLint and tsc exit 0. No product file was committed by this role. No unrelated dirty path was staged. Nothing was pushed.
+
+Exact Green contract:
+- Keep every Red test and every existing test unchanged.
+- Emit `<script src="../../shared/scorm-api.js">` from the page at `lessons/<id>/index.html`, so the path resolves to the package-root `shared/scorm-api.js`. Copy the wrapper verbatim and inline no wrapper bytes into the page.
+- Derive each folder id against the set of ids already used. Two identical titles keep `slug` and `slug-2`. A title whose slug equals an earlier suffixed id gets another unused suffix.
+- Keep every zip path, resource `href` and item `identifierref` unique and resolvable. Each manifest item must open the page with its own title and ordinary content.
+- Run GREEN_TEST_COMMAND and the phase gates. Fix product code only.
+
+Handoff:
+- Green fixes the page shell path and the folder-id collision in `dashboard/lib/exporters/scorm-exporter.ts`. Green does not change any test file, the fixtures, the template or the wrapper.
+- The D items from the three reviews need no fix in this bounded round. Review A F3 to F7, Review B F1 and Review C N1 to N4 go to `measure/tech-debt.md` in a later phase task.
+- The ADL XSD and SCORM Cloud check stays `not run`. `xmllint` stays `not run (absent)`. No file was uploaded and no paid service was used.
+- The User Manual Verification task stays `[ ]` until Green and the phase acceptance finish.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+baseline_sha: acde8fd954dd01716b481d4f3da4cc3152fd8d55
+commits: aede32c958e5bccf1588e10c71fa5174b96cbcfb (Red test file only); docs commit with plan.md, test-strategy.md and mid-red-p3-w1w2-5161217b.log
+tests_run: RED_TEST_COMMAND in one heavy-run exit 1 (3 files, 23 tests, 8 failed, 15 passed, no skip); eslint lib/exporters --max-warnings 0 exit 0; npx tsc --noEmit exit 0
+files_changed: dashboard/lib/exporters/__tests__/scorm-exporter.test.ts; measure/tracks/interactive_digital_export_20260408/plan.md; measure/tracks/interactive_digital_export_20260408/test-strategy.md; measure/runs/interactive_digital_export_20260408/mid-red-p3-w1w2-5161217b.log
+plan_updates: W1/W2 Red task [x] with commit aede32c9 and an evidence line; narrow Green task [~] with the exact contract; User Manual Verification task stays [ ]; old retry note corrected to the package-root path
+known_failures: W1 relative wrapper path does not resolve, so Z9 and Z11 see 0 tags, Z10 and Z11 helpers cannot find the corrected tag, and Chrome reports typeof window.SCORM as undefined; W2 emits duplicate zip entry lessons/unit-2/index.html; no other failure; no product file committed; nothing pushed
+handoff: Green fixes the emitted relative path and the collision against used ids in scorm-exporter.ts, changes no test, and runs GREEN_TEST_COMMAND plus the phase gates; D items go to tech debt later; the ADL XSD check and the User Manual Verification stay open
+END_MEASURE_AGENT_RESULT
