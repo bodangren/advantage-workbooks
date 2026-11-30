@@ -385,6 +385,7 @@ Rules and risks:
 - The manual ADL or SCORM Cloud check result is recorded. When no tool is available, the record says "not run". A closeout note never says "SCORM compliant" beyond the structural test and `xmllint` (A6).
 - `scorm-api.js` is a plain `.js` file under `lib/`. `PROJECT_LINT` covers it, so check the lint result early in Phase 3.
 - Phase 3 reuses the Phase 2 sentence sanitizer (D2) and the three pinned shell facts (`lang`, charset, viewport). A SCORM page must never open the `{{{sentence}}}` sink again. The Phase 3 hostile fixtures include the Phase 2 sentence rows.
+- The Phase 2 shared CSS makes `body` a flex row at `min-width: 48rem`. The Phase 3 SCORM page shell must therefore hold a `main` wrapper around the lesson content. A shell without `main` gives a 552.8 px paragraph inside a 1264 px body at 1280 px wide. This is a rule for the Phase 3 shell, not a defect in the delivered Phase 2 export. Source: `measure/runs/interactive_digital_export_20260408/review-a-p2-r3-fa565d90.json`, finding F9.
 
 Review: security yes (zip names, XML escaping). UX/API yes (package contract and LMS-less page). Adversarial yes (hostile names and ids). Browser yes, light: open an unzipped `index.html` through `file://`.
 
