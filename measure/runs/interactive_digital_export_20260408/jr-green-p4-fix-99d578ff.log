@@ -1,0 +1,101 @@
+Phase 4 bounded fix round, Green evidence. Date 2026-11-30.
+Role: muse-spark-1.3-contributor (ra-quota green pick run_id 6851; Red was opencode-go/hy4-flash-free#high; no coder delegation).
+phase_base_sha: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4 (git rev-parse 4cf29d00).
+role_base_sha: 99d578ff4cf3793b371fa50d6f237401bddb8066 (HEAD at entry).
+PM cap: this is the ONE bounded fix round.
+
+INPUTS READ
+measure/index.md; the track spec.md, plan.md and test-strategy.md (section 7);
+measure/anti-patterns.md; dashboard/AGENTS.md and
+dashboard/node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/route.md
+(params is a Promise and is awaited; the route already follows it);
+measure/runs/interactive_digital_export_20260408/mid-red-p4-fix-f9ac74cd.log;
+adversarial-p4-f9ac74cd.json (W-META repro); ux-browser-p4-f9ac74cd.json (W-TOOLBAR measurements);
+review-a-p4/review-b-p4/review-c-p4 JSON files;
+dashboard/__tests__/export-fix-route.test.ts; dashboard/__tests__/export-fix-ui.test.tsx;
+dashboard/app/api/projects/[projectId]/export/route.ts;
+dashboard/app/api/projects/[projectId]/compile/route.ts (lines 169-171, the per-field fallback model);
+dashboard/components/digital-export-control.tsx; dashboard/app/projects/[projectId]/compile/page.tsx.
+
+DIRTY TREE AT ENTRY
+The working tree held unrelated untracked work under
+measure/runs/storytime_print_r1_20261025/ and measure/runs/storytime_week_package_20261022/,
+plus unrelated modified files (review-b-s5, strategy-s5, video/storytime-song/scripts/render.mjs).
+This role staged only its own explicit paths and left every other file untouched.
+dashboard/AGENTS.md and dashboard/raw.json stay untracked and unstaged.
+
+RED RERUN BEFORE THE FIX
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+-c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp
+npx vitest run __tests__/export-fix-route.test.ts __tests__/export-fix-ui.test.tsx
+__tests__/export-route.test.ts __tests__/export-digital-control.test.tsx --maxWorkers=1'
+-> exit 1. Four files, 21 tests, 2 failed and 19 passed, no skip.
+W-META failed on the HTML title 'undefined undefined' and the SCORM 500 for incomplete
+metadata; W-TOOLBAR failed on toolbar class 'flex items-center gap-2' with no flex-wrap
+and no overflow-x-auto. GAP-WIRING, GAP-ACTION and GAP-BYTES passed at the role base.
+
+WORK
+dashboard/app/api/projects/[projectId]/export/route.ts: replaced the null-only fallback
+with a per-field fallback, as the sibling compile route does at lines 169-171.
+A non-object or array metadata reads as absent; seriesName falls back to
+'Reading Advantage' when absent, non-string or blank; levelNumber falls back to ''
+when non-string; cefrLevel falls back to 'A1' when non-string. The exporters only
+read seriesName and levelNumber, so the fresh object changes no other contract.
+The Content-Disposition filename still builds from the raw metadata, so R8 and U6
+behavior is unchanged. No test file was edited.
+dashboard/app/projects/[projectId]/compile/page.tsx: the toolbar row that holds
+Print, DigitalExportControl and Back to Project is now 'flex flex-wrap items-center
+gap-2', so the Export Digital control wraps into view at narrow widths instead of
+clipping outside the viewport. Print and Back to Project stay reachable. No other
+UI change: the same-format re-pick, the doubled label, the dead button before a
+format is chosen, and the absent success message stay tech debt. No test file edited.
+
+COMMANDS AND RESULTS (each in ONE heavy-run wrapper; TMPDIR=/home/daniebo/.cache/tmp)
+- Four-file targeted run (the two fix files plus both Phase 4 files): exit 0, 4 files, 21 passed, no skip.
+- Exporter folder run (lib/exporters/__tests__): exit 0, 12 files, 105 passed, no skip.
+- PROJECT_LINT_P4 (route, control, compile page, both Phase 4 test files, --max-warnings 0): exit 0.
+- PROJECT_CHECKS_P4 (tsc, archiver ESM import, template parse and named blocks, no remote URL,
+  no track path, plus await params, Content-Disposition, @/lib/filesystem, no level-tests scan): exit 0
+  as a whole. Review A F5 was the only defect and the Red path-prefix correction holds; no other
+  defect found, so no further command text changed.
+- PROJECT_COVERAGE_P4 (route plus control, text reporter): exit 0, 2 files, 16 passed, no skip.
+  Labeled row: route.ts 87.83% statements. Full table in /home/daniebo/.cache/ide-p4-green-fix/coverage.txt.
+- PROJECT_AUDIT (no wrapper): found 0 vulnerabilities.
+- PROJECT_BUILD (--next-build wrapper): exit 0.
+- PROJECT_TESTS (full suite, ONE run, detached with setsid nohup, polled inside the turn): exit 0,
+  217 files passed, 3828 tests passed, 0 FAIL markers. Log: /home/daniebo/.cache/ide-p4-green-fix/project-tests.log.
+- No scripted browser check ran in this role, so no dev server started; port 3127 verified free.
+  The toolbar fix is the class guard W-TOOLBAR pins; the browser re-review measures real bounds.
+
+THAI AND SCOPE CHECK
+All new strings are synthetic English. No lesson or project file under primary/, content/
+or ~/Desktop/level-tests/ was opened. Thai character count across the changed product files
+is 0. Red test files byte-identical to e13e78d8 (git diff e13e78d8..HEAD over dashboard/__tests__ is empty).
+No dependency, exporter, template, schema or print file changed.
+
+PLAN AND DEBT UPDATE
+measure/tech-debt.md: added the 2026-11-30 Phase 4 D row (Review A F4 and F6-F10, Review B F1-F4,
+Review C N1-N6, adversarial F2-F4, UX F2-F5, each with a short repro). The file stays at 50 lines:
+the oldest Resolved row (2026-11-24 SCRAP-3D) moved unchanged to measure/tech-debt-archive.md.
+No pinned counts sit in plan.md (A5); no debt note claims a resolved state (A6);
+the source scan drops no product file (A7).
+
+HANDOFF TO REVIEW
+W-META and W-TOOLBAR pass; GAP-WIRING, GAP-ACTION and GAP-BYTES stay green without any
+Red test change. Delta re-review scope is two modified product files and no new files.
+PROJECT_CHECKS_P4 needs no further correction. The Phase 4 manual-verification, level-tests
+path check, lint/tsc/test run, build and memory tasks stay with their owners; no gate run
+here closes them.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+commits: d8293e41 (implementation: export route per-field metadata fallback, compile toolbar flex-wrap)
+tests_run: four-file targeted exit 0 with 21 passed; exporters folder exit 0 with 12 files and 105 passed; PROJECT_LINT_P4 exit 0; PROJECT_CHECKS_P4 exit 0 as a whole; PROJECT_COVERAGE_P4 exit 0 with 2 files and 16 passed and route.ts 87.83% statements; PROJECT_AUDIT 0 vulnerabilities; PROJECT_BUILD exit 0; PROJECT_TESTS exit 0 with 217 files and 3828 passed and 0 FAIL; no skipped test in any run
+files_changed: dashboard/app/api/projects/[projectId]/export/route.ts; dashboard/app/projects/[projectId]/compile/page.tsx; measure/tech-debt.md; measure/tech-debt-archive.md; measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/jr-green-p4-fix-99d578ff.log
+plan_updates: Green fix-round task [x] with implementation commit d8293e41 and an indented Green line citing this log; no pinned counts; owner tasks for manual verification, level-tests path check, lint/tsc/test run, build and memory left untouched
+known_failures: none in the Green gates; deferred D items recorded in measure/tech-debt.md as listed above
+handoff: Green flipped the fix-round task to [x] with SHA d8293e41; no [b] task was added; the targeted Red command failed 2 of 21 before the fix and passes 21 of 21 after; no new files were added so delta review scopes the two modified product files; the immutable phase_base_sha is 4cf29d00 and the final Green HEAD follows the plan-evidence commit; PROJECT_CHECKS_P4 passes as a whole with no other defect; the browser role re-measures the toolbar at 820x1180 and 375x667
+END_MEASURE_AGENT_RESULT
