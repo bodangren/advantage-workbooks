@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { accessSync, constants as fsConstants, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
@@ -98,6 +98,27 @@ async function validManifest(): Promise<string> {
   return manifest.toString('utf8');
 }
 
+/** Read-only executable lookup; no install and no write to the host. */
+function findXmllint(): { executable: string | null; reason: string | null } {
+  let blocked = '';
+  for (const dir of (process.env.PATH ?? '').split(path.delimiter).filter(Boolean)) {
+    const candidate = path.join(dir, 'xmllint');
+    try {
+      accessSync(candidate, fsConstants.F_OK);
+    } catch {
+      continue;
+    }
+    try {
+      accessSync(candidate, fsConstants.X_OK);
+      return { executable: candidate, reason: null };
+    } catch (error) {
+      blocked = `${(error as NodeJS.ErrnoException).code ?? 'EACCES'}: ${candidate}`;
+    }
+  }
+  if (blocked) { return { executable: null, reason: `xmllint: not run (${blocked})` }; }
+  return { executable: null, reason: 'xmllint: not run (absent)' };
+}
+
 describe('scorm-exporter manifest structure', () => {
   it('S1: the DOMParser rows reject each of three broken manifests', async () => {
     const good = await validManifest();
@@ -119,14 +140,22 @@ describe('scorm-exporter manifest structure', () => {
   it('S2: checks xmllint read only and keeps the DOMParser rows always on', async () => {
     const good = await validManifest();
     expect(violationsFor(good)).toEqual([]);
-    const probe = spawnSync('xmllint', ['--version'], { encoding: 'utf8' });
-    if (probe.error && (probe.error as NodeJS.ErrnoException).code === 'ENOENT') {
-      console.log('xmllint: not run (absent)');
+    const found = findXmllint();
+    if (!found.executable) {
+      console.log(found.reason ?? 'xmllint: not run (absent)');
       expect(violationsFor(good)).toEqual([]);
       return;
     }
-    expect(probe.status).toBe(0);
-    const check = spawnSync('xmllint', ['--noout'], { input: good, encoding: 'utf8' });
+    const check = spawnSync(found.executable, ['--noout'], { input: good, encoding: 'utf8' });
+    if (check.error) {
+      const code = (check.error as NodeJS.ErrnoException).code;
+      if (code === 'EACCES') {
+        console.log(`xmllint: not run (${code}: ${found.executable})`);
+        expect(violationsFor(good)).toEqual([]);
+        return;
+      }
+      throw check.error;
+    }
     expect(check.status).toBe(0);
   });
 
@@ -138,13 +167,19 @@ describe('scorm-exporter manifest structure', () => {
       'scorm-exporter-manifest.test.ts',
       'scorm-exporter-structure.test.ts',
     ];
-    let hits = 0;
+    // Build tokens at run time. Literal tokens in this file would scan themselves.
+    const disabledCalls = [
+      ['it', 'skip'].join('.') + '(',
+      ['it', 'todo'].join('.') + '(',
+      ['describe', 'skip'].join('.') + '(',
+      ['skip', 'If'].join('') + '(',
+    ];
+    const falseClaim = ['SCORM', 'compliant'].join(' ');
     for (const file of files) {
       const source = readFileSync(path.join(folder, file), 'utf8');
-      for (const marker of ['it.skip', 'it.todo', 'skipIf', 'describe.skip', 'SCORM compliant']) {
-        if (source.includes(marker)) { hits++; }
+      for (const token of [...disabledCalls, falseClaim]) {
+        expect(source.includes(token), `${file} must not contain ${token}`).toBe(false);
       }
     }
-    expect(hits).toBe(0);
   });
 });

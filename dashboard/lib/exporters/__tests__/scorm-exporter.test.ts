@@ -532,8 +532,13 @@ describe('scorm-exporter contract', () => {
       const before = Object.keys(Handlebars.helpers).sort();
       const entries = unzip(await makePackage([hostileLesson], hostileMeta));
       expect(Object.keys(Handlebars.helpers).sort()).toEqual(before);
+      const html = pageText(entries, hostileLesson.lesson_title);
+      // The loader replaces the relative script with inline wrapper bytes, so
+      // the relative tag is checked on the original page and Z9 keeps its own contract.
+      expect(parseHtml(html).querySelectorAll('script[src="../shared/scorm-api.js"]').length)
+        .toBe(1);
       const page = loadScormPage(
-        pageText(entries, hostileLesson.lesson_title),
+        html,
         entryText(entries, 'shared/scorm-api.js'),
       );
       try {
@@ -545,7 +550,7 @@ describe('scorm-exporter contract', () => {
           expect(script.textContent ?? '').not.toContain(HOSTILE_TEXT);
           expect(script.textContent ?? '').not.toContain('window.__pwned');
         }
-        expect(page.document.querySelectorAll('script[src]').length).toBe(1);
+        expect(page.document.querySelectorAll('script[src]').length).toBe(0);
         expect(page.document.querySelectorAll('img').length).toBe(0);
         for (const element of Array.from(page.document.querySelectorAll('*'))) {
           for (const attribute of Array.from(element.attributes)) {
