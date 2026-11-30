@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { DigitalExportControl } from '@/components/digital-export-control';
 import { ArrowLeft, Printer, Eye, EyeOff, Loader2, Info, Settings2 } from 'lucide-react';
 import { use } from 'react';
 
@@ -122,6 +123,7 @@ export default function CompilePage({ params }: CompilePageProps) {
               <Printer className="mr-2 h-4 w-4" />
               Print
             </Button>
+            <DigitalExportControl projectId={projectId} />
             <Button onClick={handleBack}>
               Back to Project
             </Button>
