@@ -74,6 +74,7 @@ The PM ordered this track on 2026-11-29. The export is built in this dashboard. 
 - **No Binary Dependencies Beyond `archiver`:** Only `archiver` is added as a new npm dependency. All other logic uses existing packages. `archiver` and its purpose are recorded in `measure/tech-stack.md` before the dependency is installed.
 - **Offline Capable:** The standalone HTML export must function with no internet connection (no CDN links).
 - **SCORM Compliance:** A unit test validates the `imsmanifest.xml` structure against the required elements and attributes of the SCORM 1.2 content package: manifest `identifier`; metadata `schema` and `schemaversion` "1.2"; `organizations`/`organization`/`item` with `identifierref`; `resources`/`resource` with `adlcp:scormtype="sco"` and `href`. The test also runs `xmllint --noout` for well-formedness. Full ADL XSD validation is a manual check in Phase 3 verification: load the zip into SCORM Cloud or the ADL test suite if available, and record the result. No XSD files are vendored.
+  - Amendment 2026-11-30 (orchestrator, Phase 3 acceptance question): the DOMParser structure and well-formedness check is the required floor and always runs; xmllint --noout runs when the tool is present and must exit 0 then; when absent the record reads "xmllint: not run (absent)"; the external ADL XSD / SCORM Cloud check stays a manual check recorded as "not run" unless a user runs it. Original text kept.
 - **Test Coverage:** >80% on `lib/exporters/scorm-exporter.ts` and `lib/exporters/html-exporter.ts`, measured with `npm run test:coverage`. Tests use mock `WorkbookLesson` fixtures and assert: output is a valid zip (SCORM) or valid HTML string (standalone); manifest contains the correct number of `<item>` elements; HTML contains the expected number of question elements.
 - **TypeScript Strict:** Zero `tsc` errors on all new files.
 
@@ -88,6 +89,7 @@ The PM ordered this track on 2026-11-29. The export is built in this dashboard. 
 - [ ] An activity whose answer key is absent renders without answer checking and shows no score for it.
 - [ ] The SCORM manifest's `<item>` count matches the number of lessons exported.
 - [ ] A unit test validates the `imsmanifest.xml` structure (SCORM 1.2 required elements and attributes) and `xmllint --noout` accepts the manifest. The Phase 3 manual ADL/SCORM Cloud check result is recorded.
+  - Amendment 2026-11-30 (orchestrator, Phase 3 acceptance question): the DOMParser structure and well-formedness check is the required floor and always runs; xmllint --noout runs when the tool is present and must exit 0 then; when absent the record reads "xmllint: not run (absent)"; the external ADL XSD / SCORM Cloud check stays a manual check recorded as "not run" unless a user runs it. Original text kept.
 - [ ] Clicking "Standalone HTML" downloads a single `.html` file that opens offline in Chrome/Firefox and functions identically to the SCORM lesson pages.
 - [ ] The exporter reads only `dashboard`-compiled lesson content (through `lib/filesystem.ts`) and no path under `~/Desktop/level-tests/`.
 - [ ] Unit tests for both exporters pass with `npm run test:run`.
