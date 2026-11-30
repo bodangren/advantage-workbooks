@@ -1,0 +1,92 @@
+Measure mid-red — Phase 3 SCORM Exporter
+Track: interactive_digital_export_20260408
+Phase: Phase 3: SCORM Exporter [phase_base_sha: acde8fd9]
+Date: 2026-11-30
+Route: opencode-go/hy4-flash-free#high (ra-quota red pick 6664; Green uses another model family)
+phase_base_sha: acde8fd954dd01716b481d4f3da4cc3152fd8d55 (orchestrator-supplied, immutable)
+role_base_sha: acde8fd954dd01716b481d4f3da4cc3152fd8d55 (orchestrator-supplied, immutable)
+Both SHAs resolve to HEAD acde8fd9 at entry. Phase scope used phase_base_sha; role proof uses role_base_sha.
+
+Inputs:
+- test-strategy.md section 6 (refreshed 2026-11-30 at role base fc05bc45) and section 8 Q3, Q12 to Q14.
+- plan.md Phase 3 gate commands and task notes; spec.md; Phase 1 and Phase 2 code and tests.
+- PM cap default: one bounded fix round plus one review pass. Non-W items go to measure/tech-debt.md.
+
+Working tree at entry:
+- git status --short listed only unrelated untracked generated logs and probe folders under measure/runs/storytime_print_r1_20261025/ and measure/runs/storytime_week_package_20261022/. Those are preserved untouched and were never staged.
+- dashboard/AGENTS.md and dashboard/raw.json were not staged. No lesson JSON, no file under primary/, content/ or ~/Desktop/level-tests/ was read or written.
+- The provisional tag fc05bc45 was replaced with [phase_base_sha: acde8fd9] in plan.md before any file outside measure/ was written.
+- Task 1 was already [~]. Tasks 4 and 5 were set [~] before their test files were written.
+
+Board decisions:
+- Tasks 1, 4 and 5 are [x] with commit b10d5c5e and indented Red evidence lines. No test count or coverage value sits in plan.md (A5).
+- Task 2 (the static SCORM API wrapper, the first Green task) is [~]. Exactly one open task in Phase 3.
+- Tasks 3, 6 and 7 stay [ ]: exporter implementation, coverage and manual verification belong to later roles.
+
+Tests authored (three files, 855 insertions, all English and synthetic; Thai character count 0):
+- scorm-exporter.test.ts, Task 1 true Red: Z1 Buffer and PK\x03\x04 magic; Z2 test-only central-directory unzip with node:zlib inflateRawSync and independent central-size check; Z3 exact path-safe unique entry set; Z4 determinism and duplicate-title suffix -2; Z5 DOMParser XML structure with all required SCORM 1.2 elements, attributes and namespace declarations; Z6 item and SCO counts, identifier from seriesName-levelNumber and organization title; Z7 every resource, item and file reference resolves and every non-manifest entry is listed once; Z8 hostile names round-trip into ASCII-safe ids; Z9 page shell with doctype, lang, charset, viewport, one style, main wrapper, relative wrapper script, SCORM.setvalue and no remote URL; Z10 local mock LMS for init, min 0, max 100, status, integer percent, commit after writes, finish on unload, a percent-not-count case, and the no-LMS path; Z11 hostile rendering and two-lesson isolation with no global Handlebars helper; Z12 missing-template error naming lesson-interactive.html; Z13 byte-for-byte wrapper.
+- scorm-exporter-manifest.test.ts, Task 4: N1 identifier differential for Origins 3.1 and Origins Advanced 4.2; N2 organization title equals each seriesName.
+- scorm-exporter-structure.test.ts, Task 5: S1 three manifest mutants (no xmlns:adlcp, no schemaversion, item without identifierref) rejected by the DOMParser rows; S2 xmllint availability probe and always-on DOMParser rows; S3 manual XSD check recorded as not run and no skipped unit test.
+- Fixtures and loader from Phase 2 are reused unchanged: fixtures/digital-lessons.ts and fixtures/load-page.ts.
+- No new npm dependency. The unzip reader is local to the test files.
+
+Commands and evidence (one heavy-run wrapper per command, never nested, TMPDIR=/home/daniebo/.cache/tmp):
+- RED_TEST_COMMAND:
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1 2>&1 | tee /home/daniebo/.cache/ide-p3-red/red-final.txt'
+  Exit 1. Three failed suites, no tests collected, no skip, no lock-wait message. First error: Failed to resolve import "../scorm-exporter" from "lib/exporters/__tests__/scorm-exporter-manifest.test.ts". The same unresolved import is the only error in all three files. `git ls-tree HEAD -- dashboard/lib/exporters/scorm-exporter.ts dashboard/lib/exporters/scorm-api.js` is empty, so neither product file exists at the committed base.
+- ESLint:
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && TMPDIR=/home/daniebo/.cache/tmp npx eslint lib/exporters --max-warnings 0 2>&1 | tee /home/daniebo/.cache/ide-p3-red/eslint-final.txt'
+  Exit 0. Capture has no output. An earlier run exposed one real TS error, fixed before the commit: page.window.dispatchEvent had type unknown; a local cast now types it. No test assertion was weakened by that fix.
+- TypeScript:
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && TMPDIR=/home/daniebo/.cache/tmp npx tsc --noEmit 2>&1 | tee /home/daniebo/.cache/ide-p3-red/tsc-final.txt'
+  Exit 2. Final diagnostics, all TS2307 and nothing else:
+  lib/exporters/__tests__/scorm-exporter-manifest.test.ts(3,38): Cannot find module '../scorm-exporter' or its corresponding type declarations.
+  lib/exporters/__tests__/scorm-exporter-structure.test.ts(6,38): Cannot find module '../scorm-exporter' or its corresponding type declarations.
+  lib/exporters/__tests__/scorm-exporter.test.ts(8,38): Cannot find module '../scorm-exporter' or its corresponding type declarations.
+  lib/exporters/__tests__/scorm-exporter.test.ts(598,32): Cannot find module '../scorm-exporter' or its corresponding type declarations.
+  The line 598 diagnostic is the dynamic import of Z12. No other diagnostic, including no type error in a test body.
+
+Guard classification:
+- Task 1 is a true Red. Tasks 4 and 5 are failing-first at this base, like the Phase 2 E, K and P groups, because the exporter is absent. Neither is a passing guard yet, and neither can be proven by a mutant before a working exporter exists. Mutants P1 to P9, including P8 and P4, stay pending for a post-Green sweep in a scratch copy with a symlinked node_modules. No repository file was mutated for a mutant run.
+- No `it.skip`, `it.todo` or `skipIf` appears in the three files. S3 checks that artifact.
+
+Environment records:
+- xmllint: not run (absent). `command -v xmllint` finds nothing. S2 logs that line, never skips, and keeps the DOMParser floor. No system package was installed.
+- unzip: /usr/bin/unzip present. The manual unzip -t and unzip -l cross-check belongs to Task 7.
+- ADL XSD / SCORM Cloud: not run. No manifest was uploaded anywhere and no paid service was used.
+- Vitest 5.1.2, jsdom 27.4.0, environment jsdom. DOMParser was checked read only for application/xml and text/html before the assertions were pinned.
+- Thai character count in the three new files: 0.
+
+Strategy note:
+- test-strategy.md 6.3 lists exactly three fixed entries plus one index.html per lesson, but Z3 says "eight entries" for three lessons. The tests follow the explicit entry-set list: three plus the lesson count, so six entries for three lessons. No test count is pinned in plan.md. This is a document inconsistency, not a product decision; no user question was needed.
+
+Commits:
+- b10d5c5e43e81430c39fcf46a9af3550b21aac05 — three new test files only, 855 insertions, 0 deletions. No product file.
+- The docs commit follows this log with explicit paths: measure/tracks/interactive_digital_export_20260408/plan.md and this log. Nothing is pushed.
+
+Files changed by this role:
+- dashboard/lib/exporters/__tests__/scorm-exporter.test.ts
+- dashboard/lib/exporters/__tests__/scorm-exporter-manifest.test.ts
+- dashboard/lib/exporters/__tests__/scorm-exporter-structure.test.ts
+- measure/tracks/interactive_digital_export_20260408/plan.md
+- measure/runs/interactive_digital_export_20260408/mid-red-p3-acde8fd9.log
+
+Green input and handoff:
+- First Green task is [~]: create dashboard/lib/exporters/scorm-api.js, copied verbatim to shared/scorm-api.js. It must implement init, setvalue, getvalue, commit and finish through window.API, write min 0 and max 100 at init, and be a no-op without an LMS. Z13 checks byte identity.
+- Next Green task: implement dashboard/lib/exporters/scorm-exporter.ts with generateScormPackage(lessons, meta): Promise<Buffer>, the ESM import { ZipArchive } from 'archiver', the deterministic slug ids, the escaping manifest, and the page shell with a main wrapper. Reuse loadLessonTemplate and sanitizeFillSentence and pass scorm: true. The template may need a SCORM.commit() call on Submit; Z10 pins the observable call order.
+- RED_TEST_COMMAND and GREEN_TEST_COMMAND both use the substring filter lib/exporters/__tests__/scorm-exporter.
+- Red window: all three new files fail at the base. The orchestrator must exclude all three from PROJECT_TESTS while the window is open, for example with a single --exclude lib/exporters/__tests__/scorm-exporter*.test.ts. Excluding only scorm-exporter.test.ts leaves the two guard suites red. Remove the exclude at the Green gate.
+
+Known failures:
+- At the committed tree RED_TEST_COMMAND exits 1 by design on the unresolved ../scorm-exporter module. No test body ran there, so no other failure is known.
+- npx tsc --noEmit exits 2 by design on the same four TS2307 lines. ESLint exits 0.
+- No product file was committed by this role. No unrelated dirty path was staged. Nothing was pushed.
+
+Anti-patterns:
+- No A3 digit-only count: counts come from fixture lengths and labeled integers.
+- No A4 vacuous check: DOMParser rows fail on parsererror, must() fails on an empty query, and the LMS recorder fails "no call made".
+- No A5 false claim: no pass claim or count sits in plan.md.
+- No A6 overstatement: XSD and xmllint records say "not run".
+- No A7 broad filter: no bare English word is used as an exclusion token.
+- No A9 archived-track path: no test reads measure/tracks or an archived plan.
+- tests/_lib is not installed in this project, so no canonical helper was redefined.
