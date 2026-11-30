@@ -492,6 +492,7 @@
       if (typeof SCORM !== 'undefined' && total > 0) {
         SCORM.setvalue('cmi.core.lesson_status', 'completed');
         SCORM.setvalue('cmi.core.score.raw', String(Math.round((score / total) * 100)));
+        if (typeof SCORM.commit === 'function') { SCORM.commit(); }
       }
       {{/if}}
     });
