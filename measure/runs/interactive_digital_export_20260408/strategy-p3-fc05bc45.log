@@ -1,0 +1,97 @@
+Strategy role for Phase 3 of track interactive_digital_export_20260408. Role base fc05bc45.
+This file is part of the strategy commit, so it cannot hold that commit's SHA. The orchestrator
+records the new short SHA from `git rev-parse HEAD` after the commit lands (capture_point below).
+
+## Read before editing
+
+measure/index.md, measure/tracks.md, measure/workflow.md, measure/anti-patterns.md, AGENTS.md
+("## Tests"), dashboard/AGENTS.md (Next.js note), the track spec.md, plan.md,
+test-strategy.md sections 1, 2, 6 and 8, strategy-p2-41a1d1cd.log, measure/tech-debt.md
+(the 2026-11-30 Phase 2 row), measure/runs/interactive_digital_export_20260408/review-a-p2-r3-fa565d90.json
+(finding F9), dashboard/lib/exporters/html-exporter.ts, shared-styles.ts, dashboard/lib/workbook-schema.ts,
+dashboard/lib/filesystem.ts (ProjectMetadata and readLesson), dashboard/templates/digital/lesson-interactive.html,
+dashboard/lib/exporters/__tests__/fixtures/digital-lessons.ts, fixtures/load-page.ts, dashboard/vitest.config.ts.
+
+## Measured facts (read only, 2026-11-30, role base fc05bc45). No test run by this role.
+
+- HEAD equals fc05bc459ef6a66dfe72c3adb8044d4f026791d5, the Phase 2 checkpoint commit.
+- `command -v xmllint` is empty: xmllint is ABSENT. `command -v unzip` is /usr/bin/unzip.
+- TMPDIR candidates: /home/daniebo/.cache/tmp exists with 481G free; /home/daniebo/.cache/workbooks-test-disk
+  exists with 481G free; /tmp has 9.3G free. The full-suite and coverage gates use the cache disk.
+- The gate block passes `bash -n`. Sourcing it gives the scorm-exporter filter for RED and GREEN,
+  the cache-disk TMPDIR for PROJECT_COVERAGE and PROJECT_TESTS, and PROJECT_CHECKS_P3 with the
+  syntax, method and window.API checks on lib/exporters/scorm-api.js.
+- WorkbookLessonSchema has no lesson_id field. readLesson(projectId, lessonId) takes a JSON file stem,
+  which the exporter signature does not receive. Zip folder ids need a derived, deterministic value.
+- The template renders the Submit SCORM calls only inside `{{#if scorm}}`: status completed and
+  raw integer percent when the total is positive. html-exporter.ts exports loadLessonTemplate and
+  sanitizeFillSentence, so Phase 3 can reuse both without a new sink or a global Handlebars helper.
+- The Phase 2 shared CSS makes body a flex row at min-width 48rem, so the Phase 3 shell needs a main wrapper.
+- The fixtures export fullLesson, secondLesson, noMatchLesson, noFillLesson, noKeyLesson, hostileLesson,
+  hostileMeta and makeProjectMeta. All fixtures pass WorkbookLessonSchema.parse and hold English only.
+- Thai characters in the three committed files: 0. No file outside measure/ was changed.
+
+## Dispositions of the order
+
+- test-strategy.md: section 6 rewritten as the full Phase 3 section (6.1 to 6.11); intro, section 1
+  (Phase 3 capture point), section 2 (Phase 3 row), section 8 (xmllint risk, id risk, LMS risk, Q3 and
+  Q4 settled, Q13 and Q14 added). Sections 3, 4, 5 and 7 stay unchanged except one Q12 cross-reference.
+- plan.md: Phase 3 RED and GREEN commands use the scorm-exporter substring filter. PROJECT_COVERAGE
+  uses that filter and the cache-disk TMPDIR. PROJECT_TESTS uses the cache-disk TMPDIR. PROJECT_CHECKS_P3
+  adds the wrapper checks and runs from the Green gate onward. UX_REQUIRED stays always. The Red window
+  exclude and the inner-loop note name the scorm-exporter files. The Phase 3 heading gains the provisional
+  role-base tag. The first Red task is [~]. Each of the seven Phase 3 tasks gains one Strategy note.
+  Task text is otherwise unchanged: the only changed task line is the [ ] to [~] marker.
+- No pinned test count: counts and coverage values belong in run logs, not in plan.md.
+- The [~] marker is the hand-off to Red. This role edits nothing outside measure/.
+- Thai rule: synthetic English fixtures only. No lesson JSON was read; no Thai string was written.
+
+## Open defaults carried into the handoff
+
+- D9 and Q13: zip folder ids are lowercased lesson_title slugs with a -2, -3 collision suffix.
+  Passing real file stems from the Phase 4 route would change the exporter signature and the spec.
+  That amendment is outside this strategy role.
+- D15 and Q3: xmllint is absent. DOMParser is the always-on structure floor. The tool row records
+  `not run (absent)` and never skips. The external ADL XSD check is `not run`. No install, no upload.
+- D11: the shell owns init and finish; the template owns the Submit writes; the wrapper owns
+  setvalue, getvalue, commit and the window.API lookup. The absence of an LMS is harmless.
+- PM cap default: one bounded fix round plus one review pass. Non-blocking findings go to
+  measure/tech-debt.md. Reviewers label each finding W (wrong result) or D (defer), unless the PM says otherwise.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 3: SCORM Exporter
+role_base_sha: fc05bc45
+commits: measure(strategy): Phase 3 test strategy and gate commands (track_id: interactive_digital_export_20260408); SHA assigned at commit time
+tests_run: none
+files_changed: measure/tracks/interactive_digital_export_20260408/test-strategy.md; measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/strategy-p3-fc05bc45.log
+plan_updates: Phase 3 heading gains provisional [phase_base_sha: fc05bc45]; Task 1 (Red) is [~]; RED_TEST_COMMAND and GREEN_TEST_COMMAND filter lib/exporters/__tests__/scorm-exporter; PROJECT_COVERAGE and PROJECT_TESTS set TMPDIR=/home/daniebo/.cache/tmp; PROJECT_CHECKS_P3 added; UX_REQUIRED=always; Red-window exclude and inner-loop note name the scorm-exporter files; seven Strategy notes added; task text otherwise unchanged
+known_failures: none. xmllint is absent; the tool row is recorded as not run and DOMParser is the always-on floor.
+risk: Phase 3 high. Phases 1 and 2 accepted. Phase 4 high. None critical.
+reviews_phase_3: security yes (defensive validation only, no exploit reproduction or offensive workflow); UX/API yes (package contract and LMS-present/LMS-absent page); adversarial yes (hostile English names, duplicate titles, missing LMS, missing template); browser yes (one unzipped page through file://, network blocked)
+anti_patterns: A3, A4, A5, A6, A7, A9 per phase in test-strategy.md 6.11. A2 and A10 do not apply. A1 and A8 are retired. The catalog holds no A11 entry.
+capture_point: right after the commit of this strategy, and before the Task 1 Red role edits a file outside measure/, the orchestrator runs `git rev-parse HEAD` and writes that value into the Phase 3 heading tag in place of the provisional fc05bc45. Treat it as immutable. Never embed a SHA that predates this commit.
+RED_TEST_COMMAND: cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1
+GREEN_TEST_COMMAND: cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1
+PROJECT_COVERAGE: set -o pipefail; cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npm run test:coverage -- lib/exporters/__tests__/scorm-exporter --coverage.include="lib/exporters/*.ts" --coverage.reporter=text --maxWorkers=1
+PROJECT_TESTS: cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run --maxWorkers=1
+PROJECT_CHECKS_P3: PROJECT_CHECKS plus node --check and method greps on lib/exporters/scorm-api.js. Runs from the Green gate onward, because the file is created by Task 2.
+facts_changed: none. No price, date, status, number, or name moved.
+handoff: |
+  Task 1 (Red) is [~]. Run it inside ONE heavy-run wrapper, for example:
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "$RED_TEST_COMMAND"
+  RED_TEST_COMMAND is: cd dashboard && CI=true npx vitest run lib/exporters/__tests__/scorm-exporter --maxWorkers=1
+  Red gate: exit non-zero, first error names the unresolved ../scorm-exporter module, no test skipped,
+  no other error, no product file written by the Red role. The Red role writes scorm-exporter.test.ts
+  and the two guard files scorm-exporter-manifest.test.ts and scorm-exporter-structure.test.ts.
+  While the Red window is open, run PROJECT_TESTS with --exclude lib/exporters/__tests__/scorm-exporter.test.ts.
+  The Green gate removes the exclude. Tasks 4 and 5 are guards; a guard-only Red records "Red: guards only"
+  plus the mutant table of test-strategy.md 6.7 (P1 to P9). Only one Red window is open at a time.
+  Orchestrator steps before the Red role starts: (1) git rev-parse HEAD after this commit; (2) write it
+  into the Phase 3 heading tag in place of fc05bc45; (3) commit that tag edit with explicit paths.
+  Every gate runs in ONE heavy-run wrapper. PROJECT_COVERAGE and PROJECT_TESTS use TMPDIR=/home/daniebo/.cache/tmp.
+  xmllint is absent and no install is allowed. Record "not run (absent)" and the ADL XSD "not run".
+  No file is uploaded and no paid service is used. Defensive validation review only.
+END_MEASURE_AGENT_RESULT

@@ -2,7 +2,7 @@
 
 Track: `interactive_digital_export_20260408`. Written 2026-11-29 for the plan of commit `7385051e`. Runner: Vitest 5.1 in `dashboard/` (`CI=true npx vitest run <files>`). Every heavy command runs in ONE `heavy-run.sh` wrapper and never nests. The exact commands are in plan.md, section "Gate commands (orchestrator environment)".
 
-Section 3 covers Phase 1 in full (accepted, checkpoint `bfe93c90`). Section 4 covers Phase 2 in full (refreshed 2026-11-30). Sections 6 and 7 are outlines for Phases 3 and 4. Section 8 holds the risk list and open questions. The strategy role refreshes each outline before its phase starts.
+Section 3 covers Phase 1 in full (accepted, checkpoint `bfe93c90`). Section 4 covers Phase 2 in full (refreshed 2026-11-30). Section 6 covers Phase 3 in full (refreshed 2026-11-30 at role base `fc05bc45`). Section 7 is the outline for Phase 4. Section 8 holds the risk list and open questions. The strategy role refreshes each outline before its phase starts.
 
 ## 1. phase_base_sha capture point
 
@@ -12,13 +12,15 @@ Do not use `7385051e` as the phase base. It is the role base, and it predates th
 
 Phase 2 follows the same rule. The Phase 2 heading holds the tag `[phase_base_sha: 41a1d1cd]`, which is the Phase 2 role base. It predates the Phase 2 strategy commit, so it is not the phase base. Right after the Phase 2 strategy commit lands, and before the Task 1 Red role edits a file outside `measure/`, the orchestrator runs `git rev-parse HEAD`. The orchestrator writes that value into the tag and treats it as immutable. Never embed a SHA taken before the committed strategy.
 
+Phase 3 follows the same rule. The Phase 3 heading holds the provisional tag `[phase_base_sha: fc05bc45]`, which is the Phase 3 role base (`fc05bc459ef6a66dfe72c3adb8044d4f026791d5`, the Phase 2 checkpoint commit). That SHA predates this strategy commit, so it is not the phase base. The exact capture point is right after this strategy commit lands and before the Task 1 Red role edits a file outside `measure/`. At that point the orchestrator runs `git rev-parse HEAD`, writes the value into the Phase 3 tag, and treats it as immutable. This role never embeds a SHA that predates the committed strategy.
+
 ## 2. Phase map
 
 | Phase | Tasks | Red | Green | Risk | Why |
 |---|---|---|---|---|---|
 | 1 Foundation | 1 to 4 setup, 5 Red, 6 Green, 7 gate, 8 manual | Task 5 | Task 6 | medium | A new dependency tree enters a public repo. The template holds client JS and has no test until Phase 2. |
 | 2 Standalone HTML | Red, Green, edge, absent key, tap test, coverage, manual | Task 1 (true Red); Tasks 3, 4, 5 (guards, section 4.7) | Task 2; fixes for failing guards in Tasks 3 to 5 | high | Lesson text goes into HTML through one raw sink (`{{{sentence}}}`). The file leaves the repository. A student reads the score. |
-| 3 SCORM | Red, API file, Green, manifest tests, coverage | Tasks 1, 4, 5 | Tasks 2, 3, 5 | high | Lesson ids become zip paths. Titles become XML. Compliance claims need proof. |
+| 3 SCORM | Red, API file, Green, manifest tests, coverage | Task 1 (true Red); Tasks 4, 5 (guards, section 6.1) | Tasks 2, 3; fixes for failing guards in Tasks 4, 5 | high | Lesson ids become zip paths. Titles become XML. The page talks to an LMS API. Compliance claims need proof. |
 | 4 Route and UI | Red, route, UI, manual checks, closeout | Task 1 | Tasks 2, 3 | high | The route takes user input and sets headers. The UI triggers a download. |
 
 No phase is `critical`. The track has no auth, no secret, no money, no database write, and no Thai. Its lesson content is practice content that is already public.
@@ -364,30 +366,173 @@ Location: `dashboard/lib/exporters/__tests__/fixtures/digital-lessons.ts`. The p
 - Key strings follow the shipped format of `lib/lesson-package/build.ts`: match `1. c, 2. a`, fill `1. puppy, 2. cat`. One test pins the supported grammar. Another test shows that `garbage` counts as an absent key.
 - All text is English and synthetic. No fixture copies a real lesson. No role reads lesson JSON under `primary/` or `content/` for a test. The Phase 4 manual check uses a project built from the fixtures in a temporary `WORKBOOKS_ROOT`. A real book needs a Claude role or the Thai filter of AGENTS.md.
 
-## 6. Phase 3 outline: SCORM (risk: high)
+## 6. Phase 3: SCORM 1.2 Exporter (risk: high)
 
-Tests in `lib/exporters/__tests__/scorm-exporter.test.ts`.
+Refreshed 2026-11-30 at role base `fc05bc45` (Phase 2 accepted, checkpoint `6d208f93`). Tests live in `lib/exporters/__tests__/scorm-exporter*.test.ts`. Phase 3 reuses the fixtures of section 5 and the jsdom loader `fixtures/load-page.ts`. Every fixture is English and synthetic. No role reads a lesson JSON file for a test. This phase installs no system package, uploads no file, and uses no paid service. The full-suite and coverage gates set `TMPDIR=/home/daniebo/.cache/tmp`, because `/tmp` has less free space.
+
+### 6.1 Task split and Red order
+
+| Task | File | Kind |
+|---|---|---|
+| 1 Red | `scorm-exporter.test.ts` | True Red. It holds the whole exporter contract, groups Z1 to Z12. Every test fails because `../scorm-exporter` does not resolve. Green builds against this test. The Red role writes no product file. |
+| 2 API wrapper | none | Static `lib/exporters/scorm-api.js`, copied verbatim into the zip. No unit test. `PROJECT_CHECKS` checks its syntax and its five methods. |
+| 3 Green | none | Implements `scorm-exporter.ts` with an in-memory `ZipArchive` and the page shell. |
+| 4 Manifest names | `scorm-exporter-manifest.test.ts` | Guards. The identifier and organization title already pass after Task 3. |
+| 5 Manifest structure | `scorm-exporter-structure.test.ts` | Guards. The DOMParser structure rows and the tool-availability record already pass after Task 3. |
+| 6 Coverage | none | Reads a labeled row (section 6.8). |
+| 7 Manual verification | none | Browser and manual records (section 6.9). |
+
+The plan wording "Confirm the test fails (Red)" applies to Task 1 and to any test that fails at its base. Tasks 4 and 5 write guards, as Phase 2 Tasks 3 to 5 did. A guard-only Red records `Red: guards only` plus the mutant table of section 6.7. Only one Red window is open at a time. If the orchestrator wants Task 5 to be a true Red, it must move groups Z5 and Z7 out of Task 1 and open a second window. That is a scope change, not a default of this strategy.
+
+### 6.2 Decisions
+
+| # | Decision | Reason |
+|---|---|---|
+| D9 | A lesson entry id is the lowercased slug of `lesson_title`: non-alphanumeric runs become `-`, leading and trailing `-` are trimmed. A repeated slug gets `-2`, `-3`, and so on in input order. The id contains no `..`, `/`, or `\`. | The schema has no `lesson_id` field. `readLesson` takes a file stem, which the exporter does not receive. A title slug gives a deterministic, path-safe mapping that a test can derive from a fixture. See Q13. |
+| D10 | The score is an integer percent from 0 to 100. The wrapper writes `cmi.core.score.min` `0` and `cmi.core.score.max` `100` at init. The template writes `cmi.core.score.raw` on Submit, only when scoreable items exist (Q4, settled). | SCORM 1.2 stores a raw score plus its range. Phase 1 pinned the "no scoreable items" branch. |
+| D11 | The page shell owns `SCORM.init()` on load and `SCORM.finish()` on `beforeunload`. The template owns the Submit writes. The wrapper owns `setvalue`, `getvalue`, `commit`, and the `window.API` lookup. | The plan assigns init and finish to the shell, and the writes to the template. One owner per call keeps the Red tests stable. |
+| D12 | `scorm-api.js` is copied verbatim into `shared/scorm-api.js`. The page loads it with a relative `<script src="../shared/scorm-api.js">`. | The package must work offline inside an LMS, with no CDN. |
+| D13 | The exporter imports `loadLessonTemplate` and `sanitizeFillSentence` from `html-exporter.ts`. It renders each fragment with `scorm: true` through the isolated Handlebars instance. It opens no new raw sink and registers no global helper. | Phase 2 proved these exports. A second loader or sanitizer would let the SCORM page drift from the standalone page. |
+| D14 | The SCORM page uses the same shell hooks as Phase 2: `lang="en"`, charset first in `head`, viewport meta, one style from `getDigitalExportCss()`, and a `main` wrapper around the lesson sections. | Review C r2 F11 pinned the first three. Review A r2 F9 found that shared CSS makes `body` a flex row at `min-width: 48rem`; a shell without `main` shrinks the paragraph. |
+| D15 | `xmllint` is absent on this host. The always-on DOMParser check is the well-formedness and structure floor. The test records `xmllint: not run (absent)` and never skips. The external ADL XSD check is optional and manual; the record says `not run` until someone performs it (Q3 settled). | No system package install is allowed in this role. A missing optional tool must not hide the always-on check or fail the suite. |
+
+### 6.3 Zip contract and the test-only unzip helper
+
+The test file holds a local helper. It reads the End of Central Directory signature `PK\x05\x06` from the tail of the Buffer, walks the central headers `PK\x01\x02`, and inflates each entry with `zlib.inflateRawSync`. It never trusts local-header sizes, because `ZipArchive` writes sizes after streamed data. It returns `Map<string, Buffer>`.
+
+The expected entry set for N lessons is exactly:
+
+```
+imsmanifest.xml
+shared/scorm-api.js
+shared/styles.css
+lessons/<id-1>/index.html
+...
+lessons/<id-N>/index.html
+```
+
+An extra entry, a duplicate name, a `..` segment, a leading `/`, or a backslash fails the test. The helper is test-only and adds no npm dependency. A manual `unzip -t` and `unzip -l` cross-check uses the system `unzip`, which is present.
+
+### 6.4 Task 1 groups (true Red)
 
 | Group | How | Falsified by |
 |---|---|---|
-| Zip shape | The test helper parses the central directory with Node `zlib`. It does not trust local headers, because streamed zip entries can carry sizes after the data. The entry list equals exactly `imsmanifest.xml`, `shared/scorm-api.js`, `shared/styles.css`, and one `lessons/<id>/index.html` for each lesson. | An extra entry, a duplicate, a path with `..`, a leading `/`, or a backslash. |
-| Manifest structure | Required elements and attributes of the plan. Parse with jsdom `DOMParser` as `application/xml` (always on). Run `xmllint --noout` too. | A missing element, a `parsererror`. |
-| Counts and names | Three lessons give three `<item>` elements. `identifier` equals `{seriesName}-{levelNumber}` with spaces as hyphens. The organization title equals `seriesName`. | A count that matches by chance. |
-| References | Each `resource@href` and each `<file href>` names a zip entry. Each entry except the manifest sits in a `<file>`. | A dangling or unlisted file. |
-| Hostile names | A series name and a title with `& < > " '`, and a lesson id with a space. The manifest stays well-formed, and titles round-trip after the XML parse. | A broken manifest. |
-| Page behavior | Jsdom runs the lesson page with `scorm-api.js` and a mock `window.API`. After Submit, `cmi.core.lesson_status` is `completed` and `cmi.core.score.raw` is the expected integer. No API present: the page still works, no `jsdomError`, no endless loop. | A wrong score, a crash without an LMS. |
+| Z1 Return and magic | `await generateScormPackage(lessons, meta)` returns a `Buffer`. Its first four bytes are `PK\x03\x04`. | A string return, an empty Buffer. |
+| Z2 Unzip helper | The helper of section 6.3 decodes all entries and returns a Map. A local-header reader with wrong sizes fails this row. | A truncated or wrong-size entry. |
+| Z3 Entry set | Three lessons give exactly eight entries by section 6.3. Every name is unique and path-safe. | An extra entry, a duplicate, `..`, a leading `/`, a backslash. |
+| Z4 Deterministic ids | Two calls give the same entry names and the same bytes for each entry. Two lessons with the same title give `slug` and `slug-2`. | An index-dependent or time-dependent name, an overwritten duplicate. |
+| Z5 Manifest structure | DOMParser parses `imsmanifest.xml` as `application/xml`. No `parsererror`. The required elements and attributes of the plan are present: `manifest@identifier`; `metadata/schema` and `schemaversion` `1.2`; `organizations/organization/item@identifierref`; `resources/resource@adlcp:scormtype="sco"` and `href`; the `xmlns` and `xmlns:adlcp` declarations. | A missing element or attribute, a malformed document. |
+| Z6 Counts and names | Three lessons give three `<item>` elements and three SCO resources. `identifier` equals `{seriesName}-{levelNumber}` with spaces as hyphens. The organization title equals `seriesName`. | A count that matches by chance, a wrong separator, a title from the wrong field. |
+| Z7 References | Every `resource@href` and every `<file href>` names a real zip entry. Every entry except the manifest appears in one `<file>`. Every `item@identifierref` names a real resource. | A dangling reference, an unlisted file. |
+| Z8 Hostile names | `seriesName` and lesson titles hold `& < > " '`; one title holds a space and a dot. The manifest stays well-formed and the text round-trips after the XML parse. The derived ids stay ASCII-safe. | Broken XML, a lost character, an unsafe path. |
+| Z9 Page shell | Every lesson page has one doctype, `lang="en"`, charset first in `head`, a viewport meta, one style from `getDigitalExportCss()`, a `main` wrapper, a relative script tag for `../shared/scorm-api.js`, and the text `SCORM.setvalue`. No remote URL appears. | A missing hook, a style per lesson, no `main`, a CDN link. |
+| Z10 Lifecycle with a mock LMS | The loader of section 4.6 runs the page with `window.API` installed in `beforeParse` as a recording stub (`LMSInitialize`, `LMSGetValue`, `LMSSetValue`, `LMSCommit`, `LMSFinish`). Init runs once on load with `""`. Min `0` and max `100` are written. After all scored items are answered and Submit runs, status is `completed`, raw is the expected integer percent, and commit follows the writes. A `beforeunload` event runs finish once. Without `window.API`, the page loads, Submit shows a local score, and `errors` is `[]`. | A wrong status or score, commit before the writes, finish on Submit, a crash without an LMS. |
+| Z11 Preserved rendering and isolation | The Phase 2 sentence rows of section 4.5 run through `sanitizeFillSentence` in each SCORM page. No live `<script>` beyond the wrapper and lesson script appears. `window.__pwned` stays undefined. `Object.keys(Handlebars.helpers)` is equal before and after the call. Two lessons keep separate radio groups and separate scores. | The raw sink reopened, a global helper, a cross-lesson leak. |
+| Z12 Template load | With `process.cwd` pointed at an empty temporary folder, the call throws an `Error` naming `lesson-interactive.html`. Importing the module reads no file. | A silent empty page, a template read at import. |
+| Z13 Static wrapper bytes | The zip entry `shared/scorm-api.js` equals the file `lib/exporters/scorm-api.js` byte for byte. The file holds `init`, `setvalue`, `getvalue`, `commit`, and `finish`, and looks up `window.API`. | A copied-and-edited wrapper, a missing method. |
 
-Rules and risks:
+The Red author may add a group and may not drop one. The Red author computes expected scores from fixture counts and pins the answer choices. No test counts appear in plan.md.
 
-- `xmllint` is not installed on this host (`which xmllint` is empty, 2026-11-29). The test must fail with a clear message when it is absent. It must not skip (A4). The always-on `DOMParser` check keeps a floor. See section 8, Q3.
-- The score unit is open. Default: an integer percent from 0 to 100, with `cmi.core.score.min` 0 and `max` 100. The test asserts the range. See Q4.
-- Do not assert wall-clock time in a unit test. The 5-second budget is a manual record in Phase 4.
-- The manual ADL or SCORM Cloud check result is recorded. When no tool is available, the record says "not run". A closeout note never says "SCORM compliant" beyond the structural test and `xmllint` (A6).
-- `scorm-api.js` is a plain `.js` file under `lib/`. `PROJECT_LINT` covers it, so check the lint result early in Phase 3.
-- Phase 3 reuses the Phase 2 sentence sanitizer (D2) and the three pinned shell facts (`lang`, charset, viewport). A SCORM page must never open the `{{{sentence}}}` sink again. The Phase 3 hostile fixtures include the Phase 2 sentence rows.
-- The Phase 2 shared CSS makes `body` a flex row at `min-width: 48rem`. The Phase 3 SCORM page shell must therefore hold a `main` wrapper around the lesson content. A shell without `main` gives a 552.8 px paragraph inside a 1264 px body at 1280 px wide. This is a rule for the Phase 3 shell, not a defect in the delivered Phase 2 export. Source: `measure/runs/interactive_digital_export_20260408/review-a-p2-r3-fa565d90.json`, finding F9.
+### 6.5 Groups for Tasks 4 and 5 (guards)
 
-Review: security yes (zip names, XML escaping). UX/API yes (package contract and LMS-less page). Adversarial yes (hostile names and ids). Browser yes, light: open an unzipped `index.html` through `file://`.
+| Group | How | Falsified by |
+|---|---|---|
+| N1 Identifier differential | Two metadata objects, `Origins 3.1` and `Origins Advanced 4.2`, give `Origins-3.1` and `Origins-Advanced-4.2`. | An identifier from one field, a space left in place. |
+| N2 Organization title | The organization title equals each `seriesName`, including the two-word name. | A title from `levelNumber`. |
+| S1 Structure differential | Three manifest mutants fail the DOMParser rows: no `xmlns:adlcp`, no `schemaversion`, and an `<item>` with no `identifierref`. | A structure row that passes a broken manifest. |
+| S2 Tool availability | `xmllint` availability is checked read only. When absent, the test records `xmllint: not run (absent)` and the DOMParser rows still run. When present, `xmllint --noout` receives the manifest on stdin and must exit 0. No `it.skip`, `it.todo`, or `skipIf` appears. | A skipped test, a silent absence, a failure caused only by the absent tool. |
+| S3 XSD record | The manual ADL or SCORM Cloud XSD check is recorded as `not run` until a role performs it. No note says "SCORM compliant" from these tests alone. | An overstated compliance claim (A6). |
+
+No wall-clock assertion appears in a unit test. The five-second download budget is a Phase 4 manual record.
+
+### 6.6 Fixtures and mocks
+
+- Reuse `fullLesson`, `secondLesson`, `hostileLesson`, `hostileMeta`, `makeLesson`, and `makeProjectMeta` from `fixtures/digital-lessons.ts`. Each fixture already passes `WorkbookLessonSchema.parse`.
+- Add no test fixture under `primary/`, `content/`, or `~/Desktop/level-tests/`. All ids and titles stay synthetic English.
+- The LMS mock is a recording stub installed in `beforeParse` of the shared loader. It stores each `LMS*` call with its arguments. It returns standard success strings and holds no network code.
+- The wrapper source comes from the zip entry for the lifecycle test. The test inlines that source into the page string, because jsdom does not fetch a relative `src` with `runScripts: 'dangerously'`. The relative `<script src>` itself is an artifact check in Z9.
+- Live proof: a real Buffer from `ZipArchive`, a real inflate of each entry, a real DOMParser parse, a real inline script run under jsdom, and the manual `unzip -t` cross-check. Byte greps prove presence only.
+
+### 6.7 Mutants for guard tasks
+
+A mutant lives in a scratch copy of `dashboard/` with a symlinked `node_modules`. It never changes a repository file. Each row names the first failing group or guard.
+
+| Mutant | Change in the scratch copy | First failing row |
+|---|---|---|
+| P1 | The page shell omits the `main` wrapper. | Z9; browser record. |
+| P2 | The exporter passes `scorm: false` to the template. | Z9, Z10. |
+| P3 | The wrapper omits `LMSCommit`, or calls `LMSFinish` on Submit. | Z10. |
+| P4 | The manifest omits `xmlns:adlcp` or `schemaversion`. | Z5, S1. |
+| P5 | The unzip helper reads local headers instead of the central directory. | Z2. |
+| P6 | The exporter skips `sanitizeFillSentence`. | Z11. |
+| P7 | The id uses the raw title, with spaces and dots. | Z3, Z8. |
+| P8 | The identifier uses `seriesName` only. | Z6, N1. |
+| P9 | The exporter rewrites `shared/scorm-api.js` after the copy. | Z13. |
+
+### 6.8 Gates, commands, and guardrails
+
+| Gate | Passes when |
+|---|---|
+| Red gate (Task 1) | `RED_TEST_COMMAND` exits non-zero. The first error names the unresolved `../scorm-exporter` module. No test is skipped. No other error, for example a syntax error, exists. The Red role wrote no product file. |
+| Green gate (Task 3) | `GREEN_TEST_COMMAND` exits 0 with no skipped test. The Task 1 test file has no diff between the Red and Green commits. `PROJECT_LINT`, `PROJECT_CHECKS`, and `PROJECT_TESTS` exit 0 with no `--exclude`. `PROJECT_TESTS` runs in ONE full-suite run with the cache-disk `TMPDIR`. |
+| Guard tasks (4, 5) | Red per section 6.1 and section 6.7. Green: `GREEN_TEST_COMMAND` exits 0. A failing guard gets a fix in the exporter or the wrapper. The Phase 1 and Phase 2 tests stay green. |
+| Coverage gate (Task 6) | `PROJECT_COVERAGE` exits 0. The text-table row of `scorm-exporter.ts` and of any new shared exporter module shows line coverage of 80 or more. The labeled values go to a log, not to plan.md (A5). The inline client script is a string, so v8 does not count it; Z10 and Z11 are its proof. |
+| Closeout gate | The Green gate commands exit 0 on the head. `PROJECT_AUDIT` exits 0. `PROJECT_BUILD` exits 0. The browser and manual records of section 6.9 exist. Every artifact check below passes. |
+
+Artifact checks (all `0 files` or `0 hits` unless noted):
+
+- `git diff --stat <phase_base_sha> -- dashboard/lib/template-renderer.ts dashboard/templates/primary_template.html dashboard/templates/secondary_template.html dashboard/lib/workbook-schema.ts` lists 0 files. Print stays unchanged.
+- `git diff --stat <phase_base_sha> -- dashboard/lib/exporters/__tests__/` lists only the new `scorm-exporter*.test.ts` files. The Phase 1 and Phase 2 test files keep no diff.
+- `grep -rn "level-tests\|measure/tracks" dashboard/lib/exporters --include=*.ts --include=*.js` finds 0 hits in product files; test support files are excluded from this scan only (A7).
+- `node --check dashboard/lib/exporters/scorm-api.js` exits 0. `PROJECT_LINT` covers `lib/exporters` with `--max-warnings 0`.
+- `PROJECT_CHECKS` confirms the ESM `ZipArchive` import and the template parse, and it keeps its Phase 2 template greps.
+- No new npm dependency appears. `dashboard/package.json` still adds only `archiver` and `@types/archiver`.
+
+Commands (exact text is in plan.md):
+
+- `RED_TEST_COMMAND` and `GREEN_TEST_COMMAND` use the substring filter `lib/exporters/__tests__/scorm-exporter`. It matches every Phase 3 test file and no other file. A mistyped name makes Vitest exit 1 with "No test files found", which is not a valid Red.
+- While the Task 1 Red window is open, `PROJECT_TESTS` runs with `--exclude lib/exporters/__tests__/scorm-exporter.test.ts`. The Green gate removes the exclude. A guard task opens a window only when one of its tests fails at the base, and then excludes that file.
+- An inner loop may run `npx vitest run --changed <role_base_sha>` and must name the `scorm-exporter` test files too, because the exporter reads the template with `fs`. A gate never uses `--changed`.
+- `PROJECT_COVERAGE` and `PROJECT_TESTS` set `TMPDIR=/home/daniebo/.cache/tmp` and run once each. They are never split by folder.
+
+Guardrails and changed-contract risks:
+
+- The exporter stays pure: it takes `WorkbookLesson[]` and `ProjectMetadata` and returns a `Promise<Buffer>`. Only the Phase 4 route reads lessons, through `lib/filesystem.ts`.
+- `html-exporter.ts` gains no behavior change in this phase. New exports are additive only. The Phase 2 suite must stay green.
+- The `ZipArchive` import stays the ESM form `import { ZipArchive } from 'archiver'`. No default import returns.
+- The wrapper uses browser globals. If `PROJECT_LINT` reports `no-undef` for `window`, Green adds a file-level `/* global window */` comment to `scorm-api.js`. No lint rule is disabled globally.
+- Q13 records the risk that the Phase 4 route knows real lesson file stems. Passing those stems to the exporter would change the signature. That change needs a spec amendment, which is outside this strategy role.
+
+### 6.9 Review applicability and the browser record
+
+| Review | Applies | Scope |
+|---|---|---|
+| Security (Review B) | Yes | Defensive validation only: zip entry names, XML escaping, the sentence sanitizer, no `eval`, no remote URL, no `window.API` trust beyond the recorded stub. No vulnerability reproduction, exploit payload, or offensive workflow is authored. |
+| UX/API (Review C) | Yes | The package contract, the exported function signature, the page shell, the `main` wrapper, and the LMS-present and LMS-absent page behavior. |
+| Adversarial testing | Yes | Hostile names and titles, duplicate titles, a missing LMS, a missing template, and lesson counts 0, 1, and 3. All inputs are synthetic English. |
+| Browser review | Yes, light | Unzip the package outside the repository. Open one `lessons/<id>/index.html` through `file://` with the network blocked. Record: page renders, tap pairing works, Submit shows a score, and no console error appears. Say "not run" for a check that did not run. |
+
+Task 7 manual record also holds: `xmllint: not run (absent)` or its exit code; `ADL XSD / SCORM Cloud: not run`; the `unzip -t` and `unzip -l` result; and the note that no file was uploaded anywhere. No SCORM Cloud account or paid service is used in this phase.
+
+### 6.10 Artifact tests and live behavior tests
+
+| Class | Phase 3 items |
+|---|---|
+| Output shape (byte and string checks) | Z1 magic bytes, Z3 entry set, Z5 to Z8 manifest text, Z9 shell hooks, Z13 wrapper bytes, the artifact greps. They prove presence, not behavior. |
+| Live behavior | Z2 inflate of real entries, Z10 jsdom run of the real wrapper and script with a mock LMS, Z11 hostile rendering and isolation, Z12 real template load, S2 real `xmllint` invocation when present. |
+| Artifact or document | The task lines, the coverage reading, the `not run` records, the print-diff checks. They prove presence, not behavior. |
+
+### 6.11 Anti-pattern coverage (Phase 3)
+
+| ID | Defense in this phase |
+|---|---|
+| A3 | The item count comes from the fixture array length. The raw score is parsed as a labeled integer percent and checked against 0 and 100. The coverage value is read from the row of a named file. Cards are selected by `data-number` or `data-letter`, never by position. No digit-only regex proves a count. |
+| A4 | `must(selector)` fails on an empty query. Z1 checks the Buffer type before its bytes. The LMS mock records calls, so "no call made" fails init and finish. S2 never skips when `xmllint` is absent. A guard-only Red needs the mutant table of section 6.7. No `it.skip`, `it.todo`, or `skipIf`. |
+| A5 | A task becomes `[x]` only with its commit SHA and an exit code. No test count or coverage value sits in plan.md; both go to a log. A `not run` record is never rewritten as a pass. |
+| A6 | No note says "SCORM compliant" before S1 and the manual XSD check. S3 records the XSD check as `not run`. The browser record says `not run` for a check that did not run. |
+| A7 | The manifest, shell, and offline scans cover the whole output. The source scan excludes only named test support files, never bare English words such as "never". |
+| A9 | No test reads `measure/tracks`, `primary/`, or `content/`. `PROJECT_CHECKS` fails on `measure/tracks` in `lib/exporters`. |
+| A2, A10 | Not applicable: no publish gate and no generated facts. A1 and A8 are retired. The catalog holds no A11 entry. |
 
 ## 7. Phase 4 outline: Route and UI (risk: high)
 
@@ -424,9 +569,10 @@ Review: security yes (route input, headers, path). UX/API yes (route contract, b
 | The script is about 16 KB per lesson, so a 30-lesson file carries the script 30 times. | 2 | D3. The Green log records the bytes. E8 is a gross-growth guard, not a budget. |
 | Answer key strings are free text (`1. c, 2. a`, but one test file uses `1-A`). | 2 | A pinned grammar and the "unparseable means absent" rule. |
 | Jsdom runs no inserted script and has no drag, no layout, and no real timers for the window. | 2, 3 | The jsdom rules in section 4.6. Manual browser review for the rest (section 4.9). |
-| `xmllint` is absent on this host. | 3 | Q3. |
-| A zip helper that reads local headers gets wrong sizes. | 3 | Read the central directory. A manual `unzip -t` and `unzip -l` cross-check (both exist here). |
-| A lesson id can hold spaces or `..`, for example `01-First _workbook`. | 3, 4 | The hostile id tests. The manifest `href` resolves to a real entry. |
+| `xmllint` is absent on this host (checked read only 2026-11-30). | 3 | Q3 settled: DOMParser is the always-on floor; the tool row records `not run (absent)` and never skips. The external XSD check stays `not run`. No install, no upload. |
+| A zip helper that reads local headers gets wrong sizes. | 3 | Section 6.3 reads the central directory. A manual `unzip -t` and `unzip -l` cross-check; `unzip` is present. |
+| `WorkbookLesson` has no `lesson_id` field, and the exporter receives no file stems. | 3, 4 | Q13 settled by default: derive a path-safe slug from `lesson_title` and add a collision suffix (D9). Real stems need a signature change and a spec amendment, outside this role. |
+| An LMS API may be absent when a page opens outside an LMS. | 3 | D11 and Z10: the wrapper is a no-op without `window.API`; the page still scores locally, with no `jsdomError`. |
 | Whole-dashboard `npm run lint` fails at base. | 1, 4 | Q2. |
 | A new dependency tree enters a public repo. | 1 | `PROJECT_AUDIT` (base: 0 vulnerabilities). The lock diff removes 0 `"version"` lines. |
 | The offline claim breaks if a page links a remote image or font. | 2 | The CSS offline rule. The spec lists no article images. Inline any image as a data URI. |
@@ -436,8 +582,8 @@ Review: security yes (route input, headers, path). UX/API yes (route contract, b
 
 - Q1. The Phase 1 heading tag holds the role base `7385051e`, as ordered, but the role rule says the phase base must not predate the strategy commit. Default: keep the tag, and recapture after the strategy commit (section 1).
 - Q2. The spec criterion "`npm run lint` passes with zero errors" is false at base: 2 errors in `vitest-jest-dom.d.ts` and 4 warnings in 4 files. Default: scope lint to this track's files with `--max-warnings 0`, keep the whole-run list equal to base, leave the unrelated file alone, and record the deviation at closeout. The PM may order a separate fix.
-- Q3. `xmllint` is absent. Default: the Phase 3 test fails when it is absent and the always-on `DOMParser` check runs. The orchestrator or PM installs `libxml2-utils` before the Phase 3 Red, or amends the task to the in-process parse. This role cannot install a system package.
-- Q4. The SCORM score unit is not in the spec. Default: an integer percent from 0 to 100 with min 0 and max 100.
+- Q3. SETTLED 2026-11-30 (D15). `xmllint` is absent, confirmed read only. The DOMParser check of Z5 and S1 is the always-on well-formedness and structure floor. S2 records `xmllint: not run (absent)` and never skips. The ADL XSD or SCORM Cloud check stays `not run` until a role performs it. No system package is installed and no file is uploaded.
+- Q4. SETTLED 2026-11-30 (D10). The score is an integer percent from 0 to 100, with min 0 and max 100. Phase 1 already pins the "no scoreable items" branch.
 - Q5. SETTLED 2026-11-30 (D1). The template is a fragment with no doctype. The exporter owns the shell, passes no `css`, and puts the one `<style>` in `<head>`.
 - Q6. The plan puts tests in `lib/exporters/__tests__/`, but the repo keeps older tests in the flat `dashboard/__tests__/`. Vitest finds both. Default: keep the plan paths, and keep the fixtures next to the tests.
 - Q7. The raw sink `{{{sentence}}}`: sanitize in the exporter, or trust in-house content. Default: sanitize (D2). If the PM reverses this, the sentence rows of section 4.5 and mutant M4 drop. The title, paragraph, option, and key rows stay.
@@ -445,4 +591,6 @@ Review: security yes (route input, headers, path). UX/API yes (route contract, b
 - Q9. The fragment repeats an `h1` and a `Lesson navigation` landmark in each lesson. Default: leave them (D7). Review C may label them D. A fix means a template edit with a named test.
 - Q10. The print template holds the same raw sink at `primary_template.html:2080`. Default: out of scope. The print path renders in-house content to a PDF, and the track must not change print files (guardrail, section 4.8).
 - Q11. `UX_REQUIRED`. Default: `always` for Phase 2. No `PROJECT_DEV_URL` is needed, because the browser record opens the exported file through `file://` (section 4.9). The orchestrator may set `auto`.
-- Q12. The Red gate for guard tasks (3 to 5). Default: a task whose tests all pass at the role base records `Red: guards only` with the mutant table of section 4.7. The orchestrator accepts this form. The plan wording "Confirm the tests fail (Red)" holds for Task 1 and for any test that fails at the base.
+- Q12. The Red gate for guard tasks (3 to 5). Default: a task whose tests all pass at the role base records `Red: guards only` with the mutant table of section 4.7. The orchestrator accepts this form. The plan wording "Confirm the tests fail (Red)" holds for Task 1 and for any test that fails at the base. Phase 3 Tasks 4 and 5 use the same form (section 6.1).
+- Q13. The schema has no `lesson_id`, and `generateScormPackage` receives no file stems. Default: derive the zip folder from a normalized `lesson_title` slug, with a collision suffix (D9). The Phase 4 route knows real stems; passing them would change the signature and the spec. That amendment is outside the strategy role. State it at the Phase 3 handoff.
+- Q14. jsdom does not fetch a relative script `src` with `runScripts: 'dangerously'`. Default: assert the relative `<script src="../shared/scorm-api.js">` as an artifact (Z9), and run the lifecycle test with the wrapper source from the zip inlined into the page string (section 6.6). The browser record opens a real unzipped page.
