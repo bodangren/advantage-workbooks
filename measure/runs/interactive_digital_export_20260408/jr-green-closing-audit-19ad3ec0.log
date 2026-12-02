@@ -1,0 +1,64 @@
+Green log — Closing (before final acceptance): npm audit advisory GHSA-ghv9-86vm-4v8m
+
+track: interactive_digital_export_20260408
+role: jr-green
+route: minimax-cn-coding-plan/MiniMax-M3.1-Flash (the orchestrator handoff named a ra-quota green pick that is not in this client's model catalog)
+role_base_sha: 19ad3ec0c15c85b4c9468f1e066abaed2eae32d0
+phase_base_sha: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4 (the last immutable phase base of this track; the Closing section carries no own tag)
+date: 2026-12-02
+captures: /home/daniebo/.cache/ide-closing-audit/
+Thai characters in this log: 0
+
+Task
+
+The Closing task in plan.md clears the npm audit advisory GHSA-ghv9-86vm-4v8m on cross-spawn 7.0.6.
+The plan names no Red test for this task (dependency only). The targeted gate is PROJECT_AUDIT.
+
+Findings before the change
+
+- `cd dashboard && npm audit` exits 1 and reports 1 critical severity vulnerability.
+- `npm audit --json` names cross-spawn, vulnerable range >=7.0.0 <7.1.0, node node_modules/cross-spawn, fixAvailable true.
+- `npm ls cross-spawn` shows one path: eslint@9.39.5 -> cross-spawn@7.0.6. eslint is a dev dependency.
+- eslint declares cross-spawn ^7.0.6. That range already admits the patched 7.1.x line.
+- `npm audit --omit=dev` exits 0 before the change.
+- The advisory covers Windows batch files. This host runs Linux.
+
+Change
+
+- Command: `cd dashboard && npm update cross-spawn --no-fund --no-audit`. It reports "changed 1 package in 3s".
+- cross-spawn 7.0.6 -> 7.1.2. That version is the highest one in eslint's declared range ^7.0.6 and sits inside the patched range >=7.1.0.
+- dashboard/package.json: no diff. No override entry is needed, because eslint's declared range already admits the patched 7.1.x line.
+- dashboard/package-lock.json: 1 file changed, 3 insertions(+), 3 deletions(-). The diff holds the version, the resolved URL and the integrity hash of the node_modules/cross-spawn block. No other lock entry changed.
+- eslint and every other package keep their versions. No product file and no test file changed.
+- Commit 1: 270ee22dc1fb849a3f35fc0ca467d455bb4aa2a6
+
+Gates
+
+Each gate ran once. The heavy-run form was `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<cmd>'` with TMPDIR=/home/daniebo/.cache/tmp. No heavy-run lock wait exceeded 600 s.
+
+- PROJECT_AUDIT `cd dashboard && npm audit` -> exit 0, "found 0 vulnerabilities". Capture audit.txt. plan.md line 32 asks for this command without a wrapper.
+- `cd dashboard && npm audit --omit=dev` -> exit 0, "found 0 vulnerabilities". Capture audit-omit-dev.txt.
+- `npm ls cross-spawn` -> exit 0. It shows only cross-spawn@7.1.2 under eslint@9.39.5. Capture npm-ls-cross-spawn.txt.
+- PROJECT_LINT_P4 -> exit 0 with no output. Capture lint-p4.txt.
+- whole-dashboard `npm run lint` -> exit 1 with the base list: 2 errors and 4 warnings in 4 files. None of the four is a Phase 4 file: __tests__/plan-level-bank-5-9.test.ts (warning), __tests__/quest-cover-template.test.ts (warning), app/review/sheet/[book]/page.tsx (warning), vitest-jest-dom.d.ts (2 errors and 1 warning). Capture lint-whole.txt.
+- PROJECT_CHECKS_P4 -> exit 0. The command holds tsc, the archiver ESM import, the template parse and its named blocks, the route contract greps and the no-level-tests scan. Capture checks-p4.txt.
+- PROJECT_BUILD, run as `heavy-run.sh --next-build -c` -> exit 0. The route table lists /api/projects/[projectId]/export. Capture build.txt.
+- PROJECT_TESTS -> exit 0 in one run of the full dashboard suite. The run was launched with setsid nohup and polled inside this role's turn. 217 test files passed and 3828 tests passed. Duration 1262.17s. Capture tests.txt.
+- measure/doctor.sh does not exist in this repository. The copy under ~/Desktop/advantage-pr lints that other repository. The strategy's documented live gate for this task is PROJECT_AUDIT, and it exits 0.
+
+Files left untouched
+
+No product file, no test file, no template and no content file changed. The untracked dashboard/AGENTS.md, dashboard/raw.json, the root files --help and -.png, and the files of other tracks stay unstaged. The working tree holds unrelated modified files from other tracks; they are preserved and not staged.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: interactive_digital_export_20260408
+phase: Closing (before final acceptance)
+commits: 270ee22dc1fb849a3f35fc0ca467d455bb4aa2a6 (implementation: cross-spawn 7.0.6 -> 7.1.2 in dashboard/package-lock.json); the commit that adds this log and the plan evidence is the final HEAD
+tests_run: PROJECT_AUDIT `cd dashboard && npm audit` exit 0, "found 0 vulnerabilities"; `npm audit --omit=dev` exit 0, "found 0 vulnerabilities"; `npm ls cross-spawn` exit 0 with only cross-spawn@7.1.2 under eslint@9.39.5; PROJECT_LINT_P4 exit 0; whole-dashboard `npm run lint` exit 1 with the base list of 2 errors and 4 warnings in 4 files, none of them a Phase 4 file; PROJECT_CHECKS_P4 exit 0; PROJECT_BUILD exit 0; PROJECT_TESTS exit 0 in one run of the full suite, 217 test files and 3828 tests
+files_changed: dashboard/package-lock.json (commit 1); measure/tracks/interactive_digital_export_20260408/plan.md; measure/runs/interactive_digital_export_20260408/jr-green-closing-audit-19ad3ec0.log
+plan_updates: the Closing task in plan.md is [x] with (commit 270ee22dc1fb849a3f35fc0ca467d455bb4aa2a6) and one indented evidence line that cites this log and names no pinned count
+known_failures: the whole-dashboard `npm run lint` exits 1 with the base list of 2 errors and 4 warnings in 4 files (__tests__/plan-level-bank-5-9.test.ts, __tests__/quest-cover-template.test.ts, app/review/sheet/[book]/page.tsx, vitest-jest-dom.d.ts). The same list is at the base and no Phase 4 file sits in it. This change adds no lint finding.
+handoff: The Closing task of plan.md is [x] (commit 270ee22dc1fb849a3f35fc0ca467d455bb4aa2a6). No task is [b] and no deferred owner applies. The task is dependency only, so plan.md names no Red test and the targeted gate is PROJECT_AUDIT: `cd dashboard && npm audit` exits 0 with "found 0 vulnerabilities" before the change it exited 1. The fix is a lockfile change only. `npm update cross-spawn` moved cross-spawn from 7.0.6 to 7.1.2, the highest version inside eslint's declared range ^7.0.6 and inside the patched range >=7.1.0. dashboard/package.json has no diff, because eslint's declared range already admits the patched line and no override entry is needed. The lock diff is 1 file changed, 3 insertions(+), 3 deletions(-): the version, the resolved URL and the integrity hash of the node_modules/cross-spawn block. No other lock entry changed and no other package moved. Review B can read that diff at commit 270ee22dc1fb849a3f35fc0ca467d455bb4aa2a6. `npm ls cross-spawn` shows only cross-spawn@7.1.2 under eslint@9.39.5, so the vulnerable version is gone from the tree. The immutable phase_base_sha of the last phase of this track is 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4; the Closing section carries no own tag, and this role's role_base_sha is 19ad3ec0c15c85b4c9468f1e066abaed2eae32d0. The implementation commit is 270ee22dc1fb849a3f35fc0ca467d455bb4aa2a6 and the plan evidence commit that adds this log is the final HEAD. The gate records sit in /home/daniebo/.cache/ide-closing-audit/ (audit.txt, audit-omit-dev.txt, npm-ls-cross-spawn.txt, lint-p4.txt, lint-whole.txt, checks-p4.txt, build.txt, tests.txt). The new file in this role is measure/runs/interactive_digital_export_20260408/jr-green-closing-audit-19ad3ec0.log. The plan evidence commit stages only measure/tracks/interactive_digital_export_20260408/plan.md and this log, and never dashboard/AGENTS.md, dashboard/raw.json, the root files --help and -.png, or another track's files. One item stays open for the closeout steward: the Low row of measure/tech-debt.md (row of 2026-12-02) still reads Status Open for GHSA-ghv9-86vm-4v8m. It now describes a cleared advisory, because PROJECT_AUDIT exits 0. This role does not edit that registry. The track stays in place and the final closeout metadata is unchanged.
+END_MEASURE_AGENT_RESULT

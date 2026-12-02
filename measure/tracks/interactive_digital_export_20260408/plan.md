@@ -203,7 +203,8 @@ Run each command inside ONE wrapper and never nest it: `HEAVY_MIN_AVAIL_MB=1500 
 
 ## Closing (before final acceptance)
 
-- [ ] Task: clear npm audit advisory GHSA-ghv9-86vm-4v8m (cross-spawn 7.0.6, reached only through eslint; published 2026-12-01 after the Phase 4 gates; npm audit --omit=dev = 0) so PROJECT_AUDIT exits 0 (plan.md closeout condition). Red: none (dependency-only); Green updates the lockfile; Review B checks the lock diff.
+- [x] Task: clear npm audit advisory GHSA-ghv9-86vm-4v8m (cross-spawn 7.0.6, reached only through eslint; published 2026-12-01 after the Phase 4 gates; npm audit --omit=dev = 0) so PROJECT_AUDIT exits 0 (plan.md closeout condition). Red: none (dependency-only); Green updates the lockfile; Review B checks the lock diff. (commit 270ee22dc1fb849a3f35fc0ca467d455bb4aa2a6)
+  - Green 2026-12-02 — route: minimax-cn-coding-plan/MiniMax-M3.1-Flash. cross-spawn 7.0.6 -> 7.1.2 (the patched line, inside eslint's declared range ^7.0.6). The change touches dashboard/package-lock.json only; dashboard/package.json has no diff. PROJECT_AUDIT exits 0 with "found 0 vulnerabilities"; npm audit --omit=dev exits 0; npm ls cross-spawn shows only the patched version; PROJECT_LINT_P4, PROJECT_CHECKS_P4, PROJECT_BUILD and PROJECT_TESTS exit 0. The whole-dashboard npm run lint keeps its base list of findings in files outside this track. Evidence: measure/runs/interactive_digital_export_20260408/jr-green-closing-audit-19ad3ec0.log.
 
 ## Spec review dispositions (2026-11-29)
 
