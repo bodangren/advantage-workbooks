@@ -1,0 +1,42 @@
+Checkpoint log (Phase 2 records, no product or test change)
+Track: advanced_layout_component_customization_20260408
+Phase: Phase 2: Activity Generators [phase_base_sha: 0c1819fe]
+Role: jr-green (records only)
+Route: opencode-go/muse-spark-1.3-contributor#high (ra-quota green pick run_id 7178; records only, no product or test change; Red of this phase ran on this route, Green on minimax-cn-coding-plan/MiniMax-M3.1-Flash)
+phase_base_sha: 0c1819fecb2867e47ebd0e1558a7b260b8f4813c
+role_base_sha at start: f9e16b2c67436c3480c6aac8ea39924249a8cd92 (git rev-parse HEAD, matches the expected value)
+
+1. Commit A (immutable checkpoint)
+- Staged only the six explicit paths under measure/runs/advanced_layout_component_customization_20260408/ (*-p2-f9e16b2c.json and .log for review-a, review-c, and phase-acceptance). No other track file, no dashboard file, and none of the unrelated untracked files (--help, -.png, dashboard/AGENTS.md, dashboard/raw.json, measure/runs/green-s5g7-manifest.txt) was staged.
+- Commit 89c421e69f7cb0a39c74d6391d71cf1a386ea0ea: `measure(runs): Phase 2 reviews and Phase acceptance, PASS at f9e16b2c (track_id: advanced_layout_component_customization_20260408)`.
+
+2. plan.md updates (after commit A, so the task cites the real commit)
+- Phase 2 heading now ends with ` [checkpoint: 89c421e6]`.
+- The Phase 2 Manual Verification task is now `[x] (commit 89c421e69f7cb0a39c74d6391d71cf1a386ea0ea)` with indented evidence lines that cite the acceptance JSON path, the closeout diff checks, the five grep results, the three coverage labels, the ten strategy labels (values live in the acceptance JSON, no pinned counts in the plan), and the largest real crossword sizes for the Phase 3 print check (17 by 18 by area, widest 19 by 10, tallest 16 by 19; the fixture needs up to 19 by 19).
+- The three Red task evidence lines no longer say bare `(see log)`; each now names `measure/runs/advanced_layout_component_customization_20260408/mid-red-p2-0c1819fe.log` (acceptance N4).
+- One indented note sits under the Phase 3 print-check task (task state unchanged): the print fixture uses a crossword of the largest real size (up to 19 by 19), and Phase 3 copy must not promise that every vocabulary word appears in the crossword.
+
+3. tech-debt.md (still 50 lines, 0 Thai characters)
+- Merged this track's two Phase 1 rows (P1-D5 converter rows and Review C Phase 1 nits) into one row.
+- Added one Phase 2 row with (a) test-control gaps (Review A F1-F3, acceptance N1), (b) comment nits (F4), (c) strategy section 9 item 6 inputs, and (d) the unplaced-word rate the spec allows.
+
+4. Verification of this records-only round
+- `git diff --name-status 0c1819fe HEAD -- dashboard` is unchanged by this round (records only; the implementation diff stays the 8 added paths under dashboard/lib/activities/).
+- `git status --short` shows only the intended measure files staged for commit B plus the pre-existing unrelated worktree state, which this round does not touch.
+- `wc -l measure/tech-debt.md` reads 50.
+- `grep -cP '[\x{0E00}-\x{0E7F}]' measure/tech-debt.md` reads 0.
+- The Phase 2 plan section holds no pinned count (grep for N tests, passed, PASS=, FAIL=, all checks: 0 hits).
+- tests_run: none (records only). No test command was needed because no product or test file changed.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 2: Activity Generators [phase_base_sha: 0c1819fe]
+commits: 89c421e69f7cb0a39c74d6391d71cf1a386ea0ea (checkpoint A); records commit on master, message `measure: Phase 2 checkpoint records (track_id: advanced_layout_component_customization_20260408)`
+tests_run: none (records only)
+files_changed: measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p2-f9e16b2c.json; measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p2-f9e16b2c.log; measure/runs/advanced_layout_component_customization_20260408/review-a-p2-f9e16b2c.json; measure/runs/advanced_layout_component_customization_20260408/review-a-p2-f9e16b2c.log; measure/runs/advanced_layout_component_customization_20260408/review-c-p2-f9e16b2c.json; measure/runs/advanced_layout_component_customization_20260408/review-c-p2-f9e16b2c.log; measure/tracks/advanced_layout_component_customization_20260408/plan.md; measure/tech-debt.md; measure/runs/advanced_layout_component_customization_20260408/jr-green-p2-checkpoint-89c421e6.log
+plan_updates: Phase 2 Manual Verification task flipped to [x] with commit 89c421e69f7cb0a39c74d6391d71cf1a386ea0ea and evidence lines; Phase 2 heading carries [checkpoint: 89c421e6]; Red evidence lines name mid-red-p2-0c1819fe.log; Phase 3 print-check task carries the 19-by-19 fixture and copy note
+known_failures: none
+handoff: Phase 2 checkpoint records are complete. Commit A 89c421e69f7cb0a39c74d6391d71cf1a386ea0ea holds the six review and acceptance files. Commit B holds the plan evidence, the tech-debt merge plus the Phase 2 debt row (file stays at 50 lines), and this log. The Manual Verification task is [x] with SHA evidence. The largest real crossword (17 by 18, widest 19 by 10, tallest 16 by 19) and the up-to-19-by-19 fixture need are recorded for the Phase 3 print check, with the warning that Phase 3 copy must not promise full vocabulary placement. No product or test file changed in this round. No push was made.
+END_MEASURE_AGENT_RESULT
