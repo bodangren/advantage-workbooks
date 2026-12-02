@@ -1,0 +1,144 @@
+Adversarial testing pass, Phase 4, track interactive_digital_export_20260408
+Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash (subscription; independent of Green muse-spark and Red hy4)
+Role: measure-adversarial-testing
+Baseline (phase_base_sha): 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4
+Audited HEAD: f9ac74cd5df15917f3071ed18c686183828c7cd5 (confirmed with git rev-parse HEAD at the start and at the end)
+Mode: guard. Immutable, report-only. No production file edited, no test added, no commit made.
+Thai rule: hand-built English fixtures only. No lesson or project data was read. Every observed value is synthetic English.
+
+Scope of this pass
+  Risk-based ordinary-flow robustness QA through the export route handler called directly.
+  No dev server. The route was called with a real NextRequest and a real params promise.
+  The real filesystem and the real exporters were used, so the answers are live behaviour.
+  Test strategy section 7.9 names this role for hostile project id, metadata and format values,
+  missing and unknown lesson ids, an empty lesson list and an exporter rejection.
+
+Method
+  A scratch copy of dashboard/ at /tmp/opencode/adv-p4-scratch with a symlinked node_modules
+  held six probe files. Every probe built a temporary WORKBOOKS_ROOT with fs.mkdtemp and wrote
+  synthetic English lessons and project.json files into it. No mock covered the filesystem or the
+  exporters in probes 1 to 3. Probe 4 wired the control to the real route through fetch.
+
+  Probe 1  route with the real filesystem: 0, 1 and 30 lessons; lesson_ids subset, empty array,
+           duplicate id, unknown id, non-string id; format casing and whitespace; body missing,
+           empty, malformed, form encoded, wrong content type, JSON null, array, string, number;
+           project id with a space, with a dot, empty, and with a percent sign; lessons that fail
+           the schema; a lesson whose JSON does not parse; two concurrent requests; response
+           freshness; the zip central directory; unzip -t; the doctype.
+  Probe 2  metadata shapes against the export route and, for the same projects, against the
+           sibling compile route, for route parity.
+  Probe 3  the SCORM package the route returns: unzip -l, unzip -t, the manifest identifier,
+           the item, file and resource counts, DOMParser well-formedness, the relative script
+           tag, the byte identity of shared/scorm-api.js with the repository file.
+  Probe 4  the control rendered with the real route behind fetch: the download names, the blob
+           sizes, the blob types, the zip magic and the doctype.
+  Probe 5  lesson files that are valid JSON but not valid lessons: {}, null, [], 7.
+  Probe 6  the sibling compile route on a project whose lesson has no title.
+
+Findings
+  F1 [Blocker] adversarial-testing: route.ts:124 hands the raw project.json JSON to the exporters
+    as a complete ProjectMetadata, and the fallback on that line covers only an absent file.
+    readProjectMetadata returns JSON.parse(content) with no shape check (lib/filesystem.ts:214).
+    Measured through the route with the real exporters:
+      project.json {"cefrLevel":"A1"}                -> HTML 200 title "undefined undefined", SCORM 500
+      project.json {"seriesName":"Origins","cefrLevel":"A1"} -> HTML 200 title "Origins undefined",
+                                                          SCORM 200 manifest identifier "Origins-undefined",
+                                                          page title "Pets at the Park - Origins undefined"
+      project.json {"seriesName":2026,"levelNumber":"3.1","cefrLevel":"A1"} -> HTML 200 title "2026 3.1", SCORM 500
+      project.json []                                -> HTML 200 title "undefined undefined", SCORM 500
+    The SCORM 500 comes from escapeXml(undefined) at lib/exporters/scorm-exporter.ts:107.
+    The sibling compile route answers 200 for all four projects because it falls back per field
+    (compile/route.ts:169-171), so the preview works while the export breaks.
+    The condition is reachable from the product: the metadata PUT route checks truthiness only
+    (metadata/route.ts:49-54) and writeProjectMetadata stores the object unvalidated
+    (lib/filesystem.ts:236), so a numeric seriesName reaches project.json.
+    A scratch-only per-field fallback at route.ts:124 removed every "undefined" and every 500
+    across eight metadata conditions, so the defect is local to the product file the phase delivers.
+    Wrong output: the teacher downloads a file whose title reads "undefined undefined", or the
+    SCORM export answers "Export failed", for a project the dashboard previews at 200.
+
+  F2 [Nit] adversarial-testing: route.ts:127-135 wraps every lesson read in one try block, so one
+    unreadable lesson file fails the whole export. A project with one valid lesson and one
+    malformed lesson file answers 500 "Failed to load lessons", while the compile route answers
+    200 with lessonCount 1 of totalLessons 2 because it catches each lesson on its own
+    (compile/route.ts:47-55). The two routes give the same project a different answer.
+
+  F3 [Nit] adversarial-testing: the digital export path never checks a lesson against
+    WorkbookLessonSchema, so a lesson file that is valid JSON but not a valid lesson gives a
+    wrong export at either end. A lesson of {"lesson_title":"Broken Lesson"} exports at 200 with
+    two sections, the second one 337 bytes long with an empty Article activity and no Submit
+    button. A lesson of {} gives a 500 "Export failed" for both formats, because escapeHtml
+    receives undefined at lib/exporters/html-exporter.ts:141 and escapeXml receives undefined at
+    lib/exporters/scorm-exporter.ts:111; null, [] and 7 give the same 500. The compile route
+    answers 200 with 2 lessons for the no-title project because it falls back to "Untitled"
+    (compile/route.ts:48). The throw sites are Phase 2 and Phase 3 exporter files, so the fix is
+    outside the Phase 4 product files and this item is a D item.
+
+  F4 [Nit] adversarial-testing: route.ts:64-76 reads the body with request.json() and never looks
+    at the content type. A body of {"format":"scorm"} sent as text/plain, or with no content type,
+    is accepted and returns the SCORM zip with 200.
+
+Already raised, confirmed, and not re-raised
+  Review A F5: the canonical PROJECT_CHECKS_P4 command in plan.md line 26 names dashboard paths
+    after the inner cd dashboard, so the three greps resolve to dashboard/dashboard and exit 2.
+    The same greps with dashboard-relative paths exit 0.
+  Review B F1: a project folder named "pct%club" answers 400 "Invalid project id" because the
+    route decodes the parameter a second time. Reproduced exactly.
+
+Ordinary flows that hold
+  Zero lessons 404. One lesson 200 with a doctype HTML and a 4-entry valid zip. Thirty lessons 200
+  with 30 sections, 545934 HTML bytes, a 33-entry zip of 192748 bytes, a manifest with 30 items,
+  32 file elements and 30 resources, and a last page that reads "Lesson 30 of 30".
+  lesson_ids keeps the request order, an empty array exports all, a duplicate exports once, an
+  unknown id gives 400, a non-string id gives 400.
+  Every odd format value gives 400. Every bad body gives 400.
+  unzip -t reports no errors on the returned packages. The manifest parses with no parsererror.
+  shared/scorm-api.js in the zip is byte-identical to the repository file.
+  Two concurrent requests both answer 200 with 33 entries. A second response read in full does not
+  disturb the first.
+  The control and the route agree end to end: the download names match the server
+  Content-Disposition values, the blob sizes match the response byte counts, and the blob types
+  match the response content types.
+
+Gate runs
+  GREEN_TEST_COMMAND through heavy-run.sh: exit 0, 1 file, 10 tests passed.
+  GREEN_UI_TEST_COMMAND through heavy-run.sh: exit 0, 1 file, 6 tests passed.
+  Exporters folder through heavy-run.sh: exit 0, 12 files, 105 tests passed.
+  PROJECT_TESTS through heavy-run.sh, detached with setsid nohup and polled inside the turn:
+    exit 0, 215 test files passed, 3823 tests passed, 1167 s, 0 FAIL markers.
+    Log: /home/daniebo/.cache/adv-p4/project-tests.log. The counts match the Green record.
+  Mutants Q5 and Q6 in the scratch copy: Q5 kills R5 with "expected 200 to be 404"; Q6 kills R6,
+    R7 and one more row with 3 failed and 7 passed. The scratch route was restored and diffs
+    identical to the repository file.
+
+Anti-pattern checks
+  A4: not applicable. This project has no markers-consistent phase check; grep for
+    "markers consistent" over the canonical orchestrator script returns only the result-block
+    marker reader.
+  A5: clear. grep for "PASS=N ... FAIL=0", "all checks pass" and "all tests pass" over the track
+    plan.md and measure/tracks.md returns 0 hits.
+  A7: clear. grep for an over-broad rg -v filter with a bare English filter word over the
+    repository shell scripts returns 0 hits. The Phase 4 source scan filters on the literal paths
+    level-tests and measure/tracks only.
+
+Thai count over the two product files and the two test files: 0 characters.
+
+Artifacts
+  measure/runs/interactive_digital_export_20260408/adversarial-p4-f9ac74cd.json
+  measure/runs/interactive_digital_export_20260408/adversarial-p4-f9ac74cd.log
+  Scratch probes: /tmp/opencode/adv-p4-scratch/__tests__/adv-p4-probe*.test.ts(x)
+  Observations: /home/daniebo/.cache/tmp/adv-p4-observations*.json
+  Full suite log: /home/daniebo/.cache/adv-p4/project-tests.log
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+commits: none
+tests_run: GREEN_TEST_COMMAND via heavy-run.sh -> exit 0, 10 passed; GREEN_UI_TEST_COMMAND via heavy-run.sh -> exit 0, 6 passed; exporters folder via heavy-run.sh -> exit 0, 105 passed; PROJECT_TESTS detached via heavy-run.sh -> exit 0, 215 files and 3823 tests passed; scratch mutants Q5 and Q6 -> both killed the Phase 4 route rows; six scratch adversarial probes -> exit 0 each
+files_changed: measure/runs/interactive_digital_export_20260408/adversarial-p4-f9ac74cd.json; measure/runs/interactive_digital_export_20260408/adversarial-p4-f9ac74cd.log
+plan_updates: none; this role is report-only and marked no task
+known_failures: one wrong result at HEAD, F1: dashboard/app/api/projects/[projectId]/export/route.ts:124 passes an unvalidated project.json to the exporters, so an incomplete or non-string metadata gives the HTML title "undefined undefined" or "Origins undefined" and a SCORM export of 500 "Export failed", while the sibling compile route answers 200 for the same project
+handoff: send F1 to Green as the one fix round; the fix belongs in dashboard/app/api/projects/[projectId]/export/route.ts, either a per-field fallback like compile/route.ts:169-171 or a shape check on the metadata. F2, F3 and F4 are D items for measure/tech-debt.md. Review A F5 and Review B F1 were confirmed and are not re-raised. A new test that covers F1 must fail first against the current route.
+END_MEASURE_AGENT_RESULT

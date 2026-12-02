@@ -1,0 +1,89 @@
+Phase 4 re-review, Review A, round 2 (delta re-review). Date 2026-11-30.
+Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash (same as round 1).
+Role: review-a. Immutable, report-only. No commit, no product edit.
+phase_base_sha: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4
+role_base_sha: 99d578ff4cf3793b371fa50d6f237401bddb8066 (the Red fix-round docs commit)
+audited_head_sha: 7045a26137c858853b2d5fb956a7d8a0c9e1ac12 (git rev-parse HEAD)
+PM cap: one bounded fix round, already spent on the W items, the three test gaps and the gate bug.
+
+INPUTS READ
+measure/tracks/interactive_digital_export_20260408/plan.md (Phase 4 heading, gate commands, task lines);
+measure/tracks/interactive_digital_export_20260408/test-strategy.md (sections 7.2 to 7.11);
+measure/tracks/interactive_digital_export_20260408/spec.md (sections 1, 2, 3);
+measure/tech-debt.md (Phase 4 D row of 2026-11-30);
+measure/runs/interactive_digital_export_20260408/review-a-p4-f9ac74cd.json (round 1, this role);
+measure/runs/interactive_digital_export_20260408/mid-red-p4-fix-f9ac74cd.log (Red fix round);
+measure/runs/interactive_digital_export_20260408/jr-green-p4-fix-99d578ff.log (Green fix round);
+dashboard/AGENTS.md and dashboard/node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/route.md;
+the four Phase 4 test files, the export route, the export control and the compile page.
+
+SCOPE OF THIS ROUND
+The remediation changed two product files: the export route (per-field metadata fallback, commit d8293e41)
+and the compile page (toolbar flex-wrap, commit d8293e41). The Red fix round added two test files
+(commit e13e78d8). The Red and Green logs, plan.md, tech-debt.md and tech-debt-archive.md also changed.
+The two original Red test files keep no diff since 89ee4dc7, so Green changed no test.
+
+CHECKS RUN (each heavy command inside ONE heavy-run.sh wrapper; TMPDIR=/home/daniebo/.cache/tmp)
+
+1. Provenance.
+   git rev-parse HEAD -> 7045a26137c858853b2d5fb956a7d8a0c9e1ac12, the audited HEAD of the brief.
+   git rev-parse 4cf29d00 -> 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4, and plan.md:163 holds that tag.
+
+2. Phase 4 gate.
+   Four-file vitest run at HEAD -> exit 0, 4 files, 21 tests passed, no skip.
+   PROJECT_CHECKS_P4 from plan.md:26 as a whole -> exit 0 (PROJECT_CHECKS_P4_EXIT=0).
+   PROJECT_LINT_P4 -> exit 0. The two new fix test files lint clean on their own -> exit 0.
+   npm audit -> found 0 vulnerabilities.
+   The Green captures back the remaining plan claims: the full suite reads 217 files and 3828 tests with
+   0 FAIL markers, the build lists /api/projects/[projectId]/export, the coverage row reads route.ts
+   87.83% statements, and the Red capture reads 2 failed and 19 passed of 21, which matches plan.md:179.
+
+3. My own mutants, in a scratch copy of dashboard/ with a symlinked node_modules at
+   /tmp/opencode/ra-p4r2-scratch. The scratch baseline exits 0 with 21 passed.
+   M1 delete the DigitalExportControl line from the compile page -> exit 1, GAP-WIRING fails (F1).
+   M2 make the button onClick inert -> exit 1, GAP-ACTION fails (F2).
+   M3 pass a dummy blob to URL.createObjectURL -> exit 1, GAP-BYTES fails (F3).
+   M4 restore the pre-fix null-only metadata fallback -> exit 1, W-META fails with 'undefined undefined'.
+   M5 remove flex-wrap from the toolbar class -> exit 1, W-TOOLBAR fails.
+   After the restore the three mutated files match the repository files by sha256 and the scratch run exits 0.
+
+4. Behaviour read of the changed lines.
+   route.ts:131-137 gives seriesName 'Reading Advantage' when the field is absent, not a string or blank,
+   levelNumber '' when it is not a string and cefrLevel 'A1'. That is the fallback the Red handoff asked for
+   and the model at compile/route.ts:169-171. The filename rule is untouched and still reads the raw
+   metadata at route.ts:151.
+   compile/page.tsx gains one class. Print sits at :122, DigitalExportControl at :126 and Back to Project
+   at :127, all inside the flex-wrap div at :102-130. Both buttons keep their onClick handlers, so the
+   wrap cannot break Print or Back to Project.
+
+5. Guardrails. The print files, lib/exporters, package.json, package-lock.json and the compile route keep
+   no diff over the phase. No it.skip, it.todo, skipIf, describe.skip or test.skip appears in the four
+   Phase 4 test files. The Thai character count over the 14 changed files is 0.
+
+FINDINGS DISPOSITION
+F1, F2 and F3 are closed: the three gap guards each fail under a broken scratch copy, so the proof is
+failing-first and not a passing guard.
+F5 is closed: the plan gate command exits 0 as a whole.
+F4 and F6 to F10 stand as tech debt under the orchestrator PM cap. measure/tech-debt.md row 2026-11-30
+records each of them with a short repro.
+Two new Nits come from this round: F11 (the PROJECT_LINT_P4 gate text names five of the seven Phase 4
+files) and F12 (the metadata-null path has no test). Neither gives a wrong user output, so both go to
+measure/tech-debt.md under the PM cap.
+
+VERDICT
+pass. No blocking finding, no strategy violation, no live contract violation, no prod wiring violation
+and no route parity violation. The two wrong-output items of the phase are fixed and proved.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+commits: none
+tests_run: four Phase 4 test files through heavy-run.sh at HEAD exit 0 with 21 passed; PROJECT_CHECKS_P4 as a whole exit 0; PROJECT_LINT_P4 exit 0; npm audit 0 vulnerabilities; scratch baseline exit 0 with 21 passed; five scratch mutants each exit 1 with the named test failing (M1 GAP-WIRING, M2 GAP-ACTION, M3 GAP-BYTES, M4 W-META, M5 W-TOOLBAR); scratch restore exit 0; no full suite and no build run by this role
+files_changed: measure/runs/interactive_digital_export_20260408/review-a-p4-r2-7045a261.json; measure/runs/interactive_digital_export_20260408/review-a-p4-r2-7045a261.log
+plan_updates: none
+known_failures: none in the phase gates; F11 and F12 are open Nits for measure/tech-debt.md under the PM cap
+dispositions: none
+handoff: the orchestrator can accept Phase 4 for the review-a role. F1 to F3 and F5 are closed with failing-first proof; F4 and F6 to F10 stay in measure/tech-debt.md; F11 and F12 go to the same file. The open owner tasks stay with their owners: the lint, tsc and test run task, both manual browser records, the level-tests path check, the build and the memory task
+END_MEASURE_AGENT_RESULT

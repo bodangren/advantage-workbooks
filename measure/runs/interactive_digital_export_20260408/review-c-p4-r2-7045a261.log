@@ -1,0 +1,170 @@
+Measure review C (UX and API end-to-end contract) — Phase 4 API Route and Dashboard UI, round 2
+Track: interactive_digital_export_20260408
+Phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+Route: nvidia/stepfun-ai/step-5-preview#high (same as round 1)
+Audited HEAD: 7045a26137c858853b2d5fb956a7d8a0c9e1ac12
+
+Scope
+- Provenance: phase_base_sha 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4 (immutable),
+  role_base_sha f9ac74cd5df15917f3071ed18c686183828c7cd5 (round 1 head),
+  audited_head_sha 7045a26137c858853b2d5fb956a7d8a0c9e1ac12. HEAD equals the audited value at
+  entry and at this result.
+- Applicable: test-strategy.md 7.9 names Review C for the route status codes, headers, error
+  body shape, the control states and the filename rule. The fix round changes the route
+  metadata branch and the compile toolbar row, so the contract applies.
+- Exact fix diff f9ac74cd..7045a261: e13e78d8 adds two test files, d8293e41 changes route.ts
+  and compile/page.tsx, 99d578ff and 7045a261 change Measure records only. No template, schema,
+  exporter, package.json or Phase 1 to 3 test file has a diff.
+- PM cap (no new round): only a wrong or unusable user-visible output blocks. Everything else
+  is a D item with an ordinary repro.
+- No browser run in this role. The toolbar width re-measurement at 820x1180 and 375x667, the
+  real Radix Select, the real download and the SCORM offline open belong to the browser role
+  of test-strategy.md 7.9. This role started no next dev server and wrote no durable Playwright
+  test. No exploit development.
+- Thai filter: the two fix test files hold 0 Thai characters and use synthetic English
+  fixtures only, so no filter trigger applied.
+
+Commands run (no shell redirection)
+- git rev-parse HEAD (7045a26137c858853b2d5fb956a7d8a0c9e1ac12); git rev-parse 4cf29d00
+  (4cf29d0000ff57be9eaa1f617c3d04db7f9423d4); git rev-parse f9ac74cd
+  (f9ac74cd5df15917f3071ed18c686183828c7cd5); git log --oneline -4
+- git diff --name-status f9ac74cd..7045a261; git show 7045a261 --stat; git show d8293e41 --stat
+- git show d8293e41 -- dashboard/app/projects/[projectId]/compile/page.tsx (one line: the
+  toolbar row takes flex-wrap); git show d8293e41 -- the export route (the per-field metadata
+  branch)
+- read dashboard/app/projects/[projectId]/compile/page.tsx:85-135;
+  read dashboard/components/digital-export-control.tsx (whole file);
+  read dashboard/app/api/projects/[projectId]/export/route.ts (whole file);
+  read dashboard/__tests__/export-fix-ui.test.tsx and export-fix-route.test.ts (whole files)
+- HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400
+  bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-digital-control.test.tsx __tests__/export-fix-ui.test.tsx --maxWorkers=1' — exit 0, 2 test files, 10 tests passed
+- HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400
+  bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts __tests__/export-fix-route.test.ts --maxWorkers=1' — exit 0, 2 test files, 11 tests passed
+- grep -n 'Reading Advantage' over dashboard (compile/route.ts:169, teacher-manual/route.ts:55,
+  template-renderer.ts:113, export/route.ts:134); grep -n seriesName over dashboard/lib/exporters
+  (html-exporter.ts:134 title, scorm-exporter.ts:88 identifier and 107 organization title)
+- read dashboard/lib/filesystem.ts:8-15 and 200-220 (the ProjectMetadata shape;
+  readProjectMetadata returns null); read dashboard/app/api/projects/[projectId]/compile/route.ts:169-171
+- grep -n SelectTrigger -A 20 dashboard/components/ui/select.tsx:40 (flex w-fit, whitespace-nowrap,
+  no shrink-0); grep -n over dashboard/components/ui/button.tsx:8 (shrink-0 on every Button)
+- cat measure/runs/interactive_digital_export_20260408/ux-browser-p4-f9ac74cd.json (blocker F1
+  and D items F2 to F5); cat review-c-p4-f9ac74cd.json; grep -n '2026-11-30' measure/tech-debt.md
+  (row 41 holds the Phase 4 D items); cat jr-green-p4-fix-99d578ff.log
+
+The fix under review
+- Toolbar: compile/page.tsx:102 changes the row from "flex items-center gap-2" to
+  "flex flex-wrap items-center gap-2". Print stays at 122-125, DigitalExportControl at 126 and
+  Back to Project at 127-129, so the DOM order is unchanged.
+- Control root: digital-export-control.tsx:132 stays "flex items-center gap-2" with no fixed
+  width, no shrink-0 and no overflow rule, so the status and error spans grow the control and
+  the parent row wraps instead of clipping a neighbour.
+- Route: route.ts:125-137 adds a per-field metadata fallback. seriesName is always a non-empty
+  string, so html-exporter.ts:134 never prints "undefined" and scorm-exporter.ts:88 never calls
+  .replace on a non-string. levelNumber and cefrLevel default to '' and 'A1'; neither exporter
+  reads cefrLevel, so the default is inert.
+- Filename rule unchanged: route.ts:151 still calls buildExportFilename with the raw metadata,
+  so incomplete project.json gives the decoded project id and never the new default name.
+
+Class analysis of the wrapped toolbar
+- Every toolbar child either shrinks to its text or keeps its width: Button carries shrink-0
+  (button.tsx:8) and SelectTrigger is flex w-fit (select.tsx:40), so no item is squashed.
+- flex-wrap moves an item to the next line when the line is full, so Print, the control and
+  Back to Project stay reachable at 375 px, 768 px and 820x1180. The row grows taller and the
+  header scrolls the page vertically, which is the normal fallback.
+- The status and error text widen the control by about one short line. "Exporting…" and the
+  fixed route messages ("Project not found", "Export failed") stay under 130 px, so the control
+  min-content stays below the widest existing item and Back to Project is not clipped.
+- The unwrapped base row overflowed before Phase 4, so the wrap also repairs the pre-existing
+  overflow, and spec.md names desktop and tablet as the target devices.
+
+Contract result
+- Route contract unchanged: route.ts:50-63 answers 400 for an unresolvable params promise or an
+  undecodable id; route.ts:65-77 answers 400 for a bad body or an unknown format with no
+  exporter call; route.ts:80-89 answers 404 for a listLessons rejection and for an empty lesson
+  list; route.ts:91-116 answers 400 for a bad or unknown lesson id list and keeps request order;
+  route.ts:145-147 answers 500 for a lesson read failure; route.ts:173-176 answers a generic
+  { error: 'Export failed' } 500 with the cause only in the console. No status code and no error
+  body text changes in the fix round.
+- Headers unchanged: application/zip for SCORM, text/html; charset=utf-8 for HTML, both with
+  Content-Disposition attachment and the locally built safe filename (route.ts:150-172,
+  buildExportFilename at 19-33).
+- The only contract change is intended: incomplete or wrong-typed project.json now answers 200
+  with a default series name instead of an error body or an "undefined" title.
+- export-fix-route.test.ts:121-155 drives six project.json shapes through the real route, the
+  real filesystem and the real exporters against a temporary WORKBOOKS_ROOT. Both formats
+  answer 200, the HTML title holds no "undefined", the SCORM zip starts with PK, and the
+  manifest holds a non-empty identifier. Both suites pass in my runs (10 UI tests, 11 route
+  tests).
+- Wiring unchanged: compile/page.tsx:126 renders the control beside Print and before Back to
+  Project, and the page passes the same projectId it uses for the compile fetch at 49.
+- Guards: the Green log jr-green-p4-fix-99d578ff.log records PROJECT_LINT_P4,
+  PROJECT_CHECKS_P4, PROJECT_COVERAGE_P4, PROJECT_AUDIT with 0 vulnerabilities, PROJECT_BUILD
+  and PROJECT_TESTS (217 files, 3828 tests) exit 0 at the fix; HEAD adds only Measure records
+  after d8293e41, so those gates hold at HEAD. No new dependency enters package.json.
+
+Findings
+No blocker. One round-1 D item is withdrawn (N5), five stay open (N1, N2, N3, N4, N6) and one
+new D item appears (N7).
+
+1 Withdrawn C-P4-N5 — the toolbar row does not wrap. compile/page.tsx:102 now carries
+  flex-wrap, the fix UI test pins the class (export-fix-ui.test.tsx:137-156), and the Button and
+  SelectTrigger classes keep every item at its natural width. Withdrawn, not kept.
+
+2 D item C-P4-N1 — the labelled Export Digital button does not start the export.
+  digital-export-control.tsx:142-150 keeps the Button disabled until a format is chosen, and its
+  onClick only repeats the last format. The Select trigger shows the same text
+  (digital-export-control.tsx:135), so two adjacent controls carry one label. spec.md:25 names
+  one control. Repro: open the compile page; the button is dead. The fix round does not touch
+  the control, so the item stands.
+
+3 D item C-P4-N2 — a re-selection of the same format fires no request.
+  digital-export-control.tsx:133 stays a controlled Select, so Radix gives no onValueChange for
+  the same item. After a failed export the retry through that item is a silent no-op; the
+  Export Digital button still recovers. The fix round does not touch this path.
+
+4 D item C-P4-N3 — no success feedback after the download.
+  digital-export-control.tsx:151-152 clear the status text when the request ends and show
+  nothing after it. The only signal is the browser download UI, which invites a second click on
+  a large zip.
+
+5 D item C-P4-N4 — the object URL is revoked in the click tick.
+  digital-export-control.tsx:110 clicks the anchor and line 112 calls revokeObjectURL at once. A
+  browser that has not started the byte read can cancel the download. GAP-BYTES pins the byte
+  sink and the header filename, not the timing, so a real browser download is the proof.
+
+6 D item C-P4-N6 — the status and error text still sit inside the toolbar.
+  The clipping clause is answered by flex-wrap, but the row still wraps or grows while the user
+  points at it, and the error text has no dismiss control (digital-export-control.tsx:151-152).
+
+7 New D item C-P4-N7 — the metadata fallback drops the project id from the tab title.
+  A project with no project.json now titles the page "Reading Advantage" instead of the decoded
+  project id, and the title carries a trailing blank when levelNumber is absent
+  (route.ts:131-137, html-exporter.ts:134). The zip filename keeps the project id
+  (route.ts:151). The default matches compile/route.ts:169, so the text is acceptable and this
+  is a nit, not a wrong output. Route: measure/tech-debt.md.
+
+Judgement of the default series name
+- The text "Reading Advantage" is the product name used by compile/route.ts:169,
+  teacher-manual/route.ts:55 and template-renderer.ts:113, so the export follows the sibling
+  route convention.
+- A user reads "Reading Advantage" or "Reading Advantage <level>" in the browser tab, and the
+  SCORM manifest names the organization "Reading Advantage" with the identifier
+  "Reading-Advantage" or "Reading-Advantage-<level>". No "undefined" and no error text reach
+  the user.
+- The zip filename never carries the default, because buildExportFilename reads the raw
+  metadata and falls back to the decoded project id. So no misleading file name appears.
+
+Refined canonical block
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+commits: none (audit only; no edit, no commit)
+tests_run: heavy-run vitest __tests__/export-digital-control.test.tsx plus __tests__/export-fix-ui.test.tsx exit 0 (2 files, 10 tests passed); heavy-run vitest __tests__/export-route.test.ts plus __tests__/export-fix-route.test.ts exit 0 (2 files, 11 tests passed); git rev-parse HEAD equals 7045a26137c858853b2d5fb956a7d8a0c9e1ac12 at entry and at this result; git diff --name-status f9ac74cd..7045a261 lists two product files, two test files and Measure records; class analysis of compile/page.tsx:102, components/ui/button.tsx:8 and components/ui/select.tsx:40
+files_changed: measure/runs/interactive_digital_export_20260408/review-c-p4-r2-7045a261.json; measure/runs/interactive_digital_export_20260408/review-c-p4-r2-7045a261.log
+plan_updates: none (audit only; the lint and full-suite task, the two manual verification tasks, the source scan, the build, the memory task and the closeout stay open for their owners)
+known_failures: none (no blocker, no wrong user-visible output); D items C-P4-N1, N2, N3, N4, N6 stay open and the new C-P4-N7 joins them in measure/tech-debt.md row 41; C-P4-N5 is withdrawn
+handoff: the fix round answers the browser blocker (the control sat outside the viewport below about 1140 px) by wrapping the compile toolbar, and it answers W-META by the per-field metadata fallback; the route status codes, headers and error bodies are unchanged, and the default series name "Reading Advantage" matches the sibling compile route; the five kept D items are unchanged code and go to tech debt, and the browser role re-measures the toolbar at 820x1180 and 375x667
+END_MEASURE_AGENT_RESULT

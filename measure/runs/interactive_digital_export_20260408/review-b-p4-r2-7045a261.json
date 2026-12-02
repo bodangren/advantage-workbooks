@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]",
+  "baseline_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "role_base_sha": "f9ac74cd5df15917f3071ed18c686183828c7cd5",
+  "audited_head_sha": "7045a26137c858853b2d5fb956a7d8a0c9e1ac12",
+  "status": "pass",
+  "summary": "Security is applicable: the delta changes how user-controlled project.json metadata reaches the HTML title, the SCORM manifest and the download filename of the export route, and it touches the compile toolbar. The delta is defensively sound and it narrows the attack surface. The new per-field fallback (route.ts:125-137) accepts project metadata only as a non-array object and each of seriesName, levelNumber and cefrLevel only as a string, so a wrong-typed or array project.json now yields the static constants 'Reading Advantage', '' and 'A1' instead of an 'undefined' title or a SCORM 500; the guards only narrow types and add no new sink. The three sinks are unchanged and were re-verified at HEAD: the HTML document title passes escapeHtml (dashboard/lib/exporters/html-exporter.ts:134), the SCORM manifest identifier, organization title and page titles pass escapeXml (dashboard/lib/exporters/scorm-exporter.ts:106-107, 181-182), and the Content-Disposition filename still comes from buildExportFilename over the raw metadata with its own typeof guards and the [a-z0-9-] slug reduction (route.ts:19-33, 151-152), so no quote, CR, LF, slash, backslash or dot-run can reach the header. The fallback constants are static ASCII. No new path, header or filesystem use exists in the delta: the route diff adds only the guard block and a type import, and the page diff adds one flex-wrap class. No dependency changed (empty package.json and lock diff) and npm audit reports 0 vulnerabilities. The PROJECT_CHECKS_P4 path correction repairs a gate that could never pass (the old dashboard/-prefixed greps ran from inside dashboard/) without weakening any check. A2 and A6 are satisfied. The four round-1 nits persist on unchanged lines and one new test-shape nit is added; all are nonblocking, so this is a pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] D - carried from review-b-p4-f9ac74cd (unchanged lines): dashboard/app/api/projects/[projectId]/export/route.ts:60 still calls decodeURIComponent on params that Next.js has already decoded, so a project folder whose name holds a percent sign answers 400 Invalid project id; the sibling compile route holds the identical second decode, the failure is graceful, and no unsafe output results. Ordinary repro: create a project whose series name holds %, open its compile page, choose Export Digital, and read the 400. Remediation stays as recorded: drop or conditionalize the second decode at the next change of the route. The item is recorded Open in measure/tech-debt.md (2026-11-30 Phase 4 row, B-F1).",
+    "F2 [Nit] D - carried from review-b-p4-f9ac74cd (unchanged lines): no route test drives a traversal projectId against the real filesystem; the new export-fix-route.test.ts uses a real temporary WORKBOOKS_ROOT but exercises metadata shapes, not traversal ids, and R8 of __tests__/export-route.test.ts still mocks listLessons. Confinement rests on assertSafePath (dashboard/lib/filesystem.ts:51-60), correct by reading and unchanged in this delta. Recorded Open as B-F2 in measure/tech-debt.md.",
+    "F3 [Nit] D - carried from review-b-p4-f9ac74cd (unchanged lines): route.ts:67 still buffers the whole request body with await request.json() and no size limit; on this localhost single-user dashboard the exposure is self-inflicted memory use, not a cross-user attack, and a body limit is a dashboard-wide decision. Recorded Open as B-F3 in measure/tech-debt.md.",
+    "F4 [Nit] D - carried from review-b-p4-f9ac74cd (file unchanged in this delta): dashboard/components/digital-export-control.tsx still creates and revokes its object URL with no try/finally, so an exception between createObjectURL and revokeObjectURL leaks the object URL for the life of the page; a minor memory leak, not unsafe output. Recorded Open as B-F4 in measure/tech-debt.md.",
+    "F5 [Nit] D - new in this delta, dashboard/__tests__/export-fix-route.test.ts:121-155: the six metadata variants share one `it` block, so the first failing variant hides the rest (the same shape as the Phase 1 PA3-1 gap already recorded in measure/tech-debt.md). The failure message names the variant, and a full pass exercises all six, so this is a test-shape nit only. Ordinary repro: in a scratch copy, make the route return 'undefined' for one variant and observe that later variants do not run. Split the loop into one `it` per variant at the next change of this file."
+  ],
+  "evidence": [
+    "phase_base_sha 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4, role_base_sha f9ac74cd5df15917f3071ed18c686183828c7cd5 (the fix-round role base, from mid-red-p4-fix-f9ac74cd.log line 4) and audited_head_sha 7045a26137c858853b2d5fb956a7d8a0c9e1ac12 are all supplied. git rev-parse HEAD returns 7045a26137c858853b2d5fb956a7d8a0c9e1ac12 at entry and again before this result, so the audited HEAD is current.",
+    "security_applicability is yes. The delta modifies the Phase 4 export route, which test-strategy.md line 26 rates high because it takes user input and sets headers, and the metadata fallback changes how user-controlled project.json content reaches the title, the manifest and the filename. The review therefore inspects the new data flow rather than returning not_applicable.",
+    "Delta scope: git diff --name-only f9ac74cd..7045a261 lists 9 paths: the route (15 lines), the compile page (1 class), two new test files, two role logs, plan.md, tech-debt.md and tech-debt-archive.md. git diff over dashboard/package.json and dashboard/package-lock.json prints nothing, so no dependency changed. No exporter, template, schema, filesystem or print file changed, so the round-1 sink verification carries forward for those unchanged lines.",
+    "Metadata guard correctness: route.ts:125-137 accepts metadata only when it is a non-null, non-array object, and each field only when typeof string; seriesName must also be non-blank. The fallbacks are the static constants 'Reading Advantage', '' and 'A1'. The values reach the exporters only as projectMeta at route.ts:156 and :165, the same two call sites as before; the guards add no new path, header or filesystem use. The compile-route parity claim in the comment holds: compile/route.ts:169-171 uses the same three fallback values.",
+    "Sink re-verification at HEAD: html-exporter.ts:134 escapes the document title with escapeHtml and :141 escapes the nav titles; the raw {{{sentence}}} sink of the template is the Phase 2 accepted design already recorded in measure/tech-debt.md and is unchanged. scorm-exporter.ts:106-107 and :181-182 pass the identifier, organization title and page titles through escapeXml. buildExportFilename (route.ts:19-33) still receives the raw metadata at :151, applies its own typeof string guards at :24-25, and reduces the base to [a-z0-9-] plus a fixed extension, so the Content-Disposition value at :152 can hold no quote, CR, LF, slash, backslash or dot-run.",
+    "Filename/title divergence note: buildExportFilename uses the raw metadata while the title uses the guarded projectMeta, so a non-string seriesName gives a filename from the decoded id and a title of 'Reading Advantage'; both sides are safe and this is cosmetic only.",
+    "No forbidden pattern in the delta: git diff f9ac74cd..HEAD piped to grep -inE for publish, draft, consent, anonym, api_key, secret, token, password, passwd, bearer, private_key and BEGIN returns 0 hits; the same diff over dashboard/ for dangerouslySetInnerHTML, innerHTML, eval(, new Function, readFileSync, fs.readFile, level-tests and process.env hits only the new test files (a comment stating no level-tests file is opened, WORKBOOKS_ROOT save/restore, and readFileSync of product source for class assertions). A U+0E00 to U+0E7F scan of the four changed dashboard files returns 0 Thai characters.",
+    "A2 consent-blind publish gate: not applicable. The delta holds no draft-to-published flip and no publish path; the grep above returns 0 hits for publish, draft, consent and anonym. The route returns lesson content to the local dashboard user as a download; it publishes nothing.",
+    "A6 registry overstatement: satisfied. The measure/tracks.md row for this track describes the feature and names no security state as resolved. The new measure/tech-debt.md row records the Phase 4 items, including this role's round-1 F1 to F4 as B-F1 to B-F4, as Open, and the plan.md fix claims (W-META, W-TOOLBAR) are backed by the adversarial fix tests, which this role ran green: 4 files, 21 tests passed, no skip. The marketing copy does not outrun the implementation.",
+    "Gate integrity: PROJECT_CHECKS starts with cd dashboard (plan.md line 15), so the old PROJECT_CHECKS_P4 greps against dashboard/app/... paths could never match and the && chain could never pass; the correction to app/... paths makes the same greps run against the same files. The check strings and scope are unchanged, so the gate is repaired, not weakened.",
+    "Tests run by this role: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts __tests__/export-fix-route.test.ts __tests__/export-digital-control.test.tsx __tests__/export-fix-ui.test.tsx --maxWorkers=1' exits 0 with 4 files and 21 tests passed and no skip, matching the Green record. npm audit --prefix dashboard exits 0 with found 0 vulnerabilities.",
+    "W-META meaningfulness: the test drives the real route, the real filesystem and the real exporters against a temporary WORKBOOKS_ROOT with six project.json shapes (missing fields, non-string seriesName, array document, numeric levelNumber guard), asserts a 200 for both formats, a non-empty title with no 'undefined', the 'Reading Advantage' fallback where pinned, the PK zip magic, and a manifest identifier; the unzip helper reads the central directory. GAP-WIRING, GAP-ACTION and GAP-BYTES prove the compile-page wiring, one POST with the chosen format, and byte-exact Blob delivery with the header-derived anchor name.",
+    "Toolbar change: compile/page.tsx adds flex-wrap to the toolbar div, a presentational class with no security surface; the W-TOOLBAR test is a class-based guard and the real rendered measurement at 820x1180 and 375x667 is deferred to the UX browser re-review per the Green log handoff.",
+    "Round-1 contest handling: this re-review received no CONTEST list, so no earlier finding is withdrawn or kept under the contest rule; the four round-1 nits persist on unchanged lines and are carried forward as F1 to F4 with their tech-debt references.",
+    "No Thai content: this role opened no lesson JSON under primary/, content/ or ~/Desktop/level-tests/; the fixtures and the diff are synthetic English, and the Thai scan above returns 0 characters.",
+    "Late-finding note: the Late-finding stop rule of skills/measure-orchestrator/references/contracts.md governs this phase. F5 is a new nonblocking nit found inside the audited delta during this scheduled round 2, not a late finding after a closed gate, so it is reported here in the normal list."
+  ],
+  "commands": [
+    "git rev-parse HEAD (7045a26137c858853b2d5fb956a7d8a0c9e1ac12, at entry and before this result); git rev-parse --verify f9ac74cd and 4cf29d00 (full SHAs as recorded)",
+    "git diff --stat and --name-only f9ac74cd..HEAD (9 paths, 618 insertions, 4 deletions; no package.json or lock path); git log --oneline f9ac74cd..HEAD (4 commits)",
+    "git diff f9ac74cd..HEAD -- dashboard/app/api/projects/[projectId]/export/route.ts dashboard/app/projects/[projectId]/compile/page.tsx measure/tracks/interactive_digital_export_20260408/plan.md measure/tech-debt.md measure/tech-debt-archive.md (full delta read)",
+    "git diff f9ac74cd..HEAD -- dashboard/package.json dashboard/package-lock.json (empty); npm audit --prefix dashboard (no shell redirection: found 0 vulnerabilities)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts __tests__/export-fix-route.test.ts __tests__/export-digital-control.test.tsx __tests__/export-fix-ui.test.tsx --maxWorkers=1' (no shell redirection: exit 0, 4 files, 21 tests passed, no skip)",
+    "grep -n escapeXml and seriesName over dashboard/lib/exporters/scorm-exporter.ts (escapeXml at :33, applied at :106-107, :111, :124, :181-182); grep -n projectMeta and escapeHtml over dashboard/lib/exporters/html-exporter.ts (escapeHtml at :39, title at :134, nav at :141)",
+    "git diff f9ac74cd..HEAD piped to grep -inE for publish, draft, consent, anonym, api_key, secret, token, password, passwd, bearer, private_key, BEGIN (no shell redirection: 0 hits); git diff f9ac74cd..HEAD -- dashboard/ piped to grep -inE for dangerouslySetInnerHTML, innerHTML, eval(, new Function, readFileSync, fs.readFile, level-tests, process.env (hits only in the two new test files, all benign)",
+    "perl -ne Thai-range scan (U+0E00 to U+0E7F) over the two new test files, route.ts and compile/page.tsx (no shell redirection: 0 characters)",
+    "grep -n role_base_sha over mid-red-p4-fix-f9ac74cd.log (line 4: f9ac74cd5df15917f3071ed18c686183828c7cd5) and jr-green-p4-fix-99d578ff.log (line 4: 99d578ff4cf3793b371fa50d6f237401bddb8066); grep -n PROJECT_CHECKS over plan.md (line 15 starts with cd dashboard)",
+    "grep -n seriesName over dashboard/app/api/projects/[projectId]/compile/route.ts (:169-171 hold the same three fallback values); sed -n 1,10p measure/tracks.md (feature description only, no resolved security state)",
+    "Reads: route.ts at HEAD (177 lines), both new test files in full, the html-exporter title block, the scorm-exporter escape block, review-b-p4-f9ac74cd.json, both fix-round role logs, plan.md Phase 4 section, measure/tech-debt.md 2026-11-30 rows"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-b-p4-r2-7045a261.json",
+    "measure/runs/interactive_digital_export_20260408/review-b-p4-r2-7045a261.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The delta implements exactly the specified per-field fallback with string guards and array rejection (route.ts:125-137), the toolbar flex-wrap, and the gate path repair; the six W-META variants cover the missing, non-string and array edges, and my heavy-run of the four test files exits 0 with 21 passed."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "W-META drives the real route, filesystem and exporters against a temporary WORKBOOKS_ROOT and asserts title, fallback and manifest properties; GAP-WIRING, GAP-ACTION and GAP-BYTES prove wiring, the POST and byte-exact delivery; the gaps are the single shared `it` over six variants (F5) and the class-based W-TOOLBAR guard with browser measurement deferred to the UX role."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only f9ac74cd..HEAD lists exactly the route guard block, one toolbar class, the two fix test files, two role logs, plan.md and the two tech-debt files, with an empty diff over package.json and the lock and no exporter, template or filesystem file touched."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim carries a command result or a file:line: the heavy-run of 21 tests, npm audit, the git diff and grep outputs, and the file:line citations in each finding and evidence entry."
+    }
+  ]
+}

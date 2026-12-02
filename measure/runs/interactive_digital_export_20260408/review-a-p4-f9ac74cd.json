@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]",
+  "phase_base_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "role_base_sha": "f9ac74cd5df15917f3071ed18c686183828c7cd5",
+  "baseline_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "audited_head_sha": "f9ac74cd5df15917f3071ed18c686183828c7cd5",
+  "status": "fail",
+  "summary": "The export route and the Export Digital control do what the spec says on the main paths, and the audit found no wrong-output defect. Six Major findings name gaps in the proof. The compile-page wiring, the Export Digital button path, and the downloaded bytes have no failing-first test, so three mutant probes pass the whole Phase 4 suite. The U5 retry row holds only for the Select stand-in, because the real Radix Select sends no request when the user re-picks the current format. The canonical PROJECT_CHECKS_P4 gate command in plan.md exits 2, so the open gate task cannot pass on the plan's own text. The verdict is fail because test-strategy.md group U1 and the Select stub contract are not met and the plan gate command cannot pass. The product wiring is present: the build output lists the route, and the compile page renders the control. The export route matches the compile route shape and adds a stricter id decode.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] review-a: dashboard/app/projects/[projectId]/compile/page.tsx:126 has no automated check. A scratch copy with the control line deleted passes all 16 Phase 4 tests. Rationale: test-strategy.md:608 row U1 names Export Digital renders beside Print, and no test renders the compile page, so a page that drops the control still passes the phase.",
+    "F2 [Major] review-a: dashboard/components/digital-export-control.tsx:142-147 has no automated check. A scratch copy whose button onClick does nothing passes all 6 control tests. Rationale: the button is the only retry path after a failed export, and no test reaches it.",
+    "F3 [Major] review-a: dashboard/components/digital-export-control.tsx:101-102 leaves the downloaded bytes unpinned. A scratch copy that calls URL.createObjectURL with a dummy blob passes all 6 control tests. Rationale: row U2 asserts only that the argument is a Blob, so a control that saves a wrong file passes the phase.",
+    "F4 [Major] review-a: dashboard/__tests__/export-digital-control.test.tsx:43-58 does not keep the Radix value contract. Radix useControllableState calls onChange only when the new value differs, so the real Select sends no request when the user re-picks the current format. Rationale: after a failed export the dropdown retry does nothing, and the stand-in always fires, so row U5 cannot catch it. This breaks test-strategy.md:582 and decision D21.",
+    "F5 [Major] review-a: measure/tracks/interactive_digital_export_20260408/plan.md:26 holds a gate command that exits 2. The trailing greps use dashboard paths after the inner cd dashboard, so they resolve to dashboard/dashboard. Rationale: the open gate task at plan.md:178 fails on the plan's own command text, and plan.md:170 claims that PROJECT_CHECKS_P4 exits 0. npx tsc --noEmit at HEAD exits 0, so the path prefix is the only defect.",
+    "F6 [Major] review-a: dashboard/components/digital-export-control.tsx:131-153 and dashboard/app/projects/[projectId]/compile/page.tsx:126 show two controls named Export Digital. The Radix trigger shows the placeholder Export Digital and the separate button reads Export Digital, and that button stays disabled until a format is chosen. Rationale: spec.md:25-26 names one Export Digital control that opens the dropdown, a screen reader cannot tell the two apart, and the button gives no reason for its disabled state.",
+    "F7 [Nit] review-a: dashboard/__tests__/export-route.test.ts:134 checks the HTML content type with toContain, so the charset=utf-8 of decision D20 stays unpinned. Rationale: a route that drops the charset still passes the phase.",
+    "F8 [Nit] review-a: dashboard/components/digital-export-control.tsx:110-112 calls URL.revokeObjectURL in the same tick as anchor.click. Rationale: Firefox and Safari can cancel a blob download whose URL is revoked at once, so the browser review should open the download in a second browser or the revoke should move to a later task.",
+    "F9 [Nit] review-a: dashboard/app/api/projects/[projectId]/export/route.ts:79-85 maps every listLessons failure to 404 Project not found. Rationale: an EACCES or I/O fault also reads as a missing project, so the answer hides a server fault.",
+    "F10 [Nit] review-a: dashboard/__tests__/export-route.test.ts:217 matches the string fs.readFile only. Rationale: a route that reads with a named import from node:fs/promises passes the scan, so row R7 proves less than it reads."
+  ],
+  "evidence": [
+    "audited_head_sha equals HEAD: git rev-parse HEAD returned f9ac74cd5df15917f3071ed18c686183828c7cd5, the audited HEAD named in the brief.",
+    "git diff --stat 4cf29d00..f9ac74cd lists 8 files: 2 Red test files, the route, the control, the compile page, plan.md, and the two run logs.",
+    "GREEN_TEST_COMMAND: cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts --maxWorkers=1 through heavy-run.sh exited 0 with 1 file and 10 tests passed.",
+    "GREEN_UI_TEST_COMMAND: cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-digital-control.test.tsx --maxWorkers=1 through heavy-run.sh exited 0 with 1 file and 6 tests passed.",
+    "Scratch baseline at /tmp/opencode/ra-p4-scratch with a symlinked node_modules: 2 files and 16 tests passed, the same count as the Green log.",
+    "Probe A: the scratch compile page lost the DigitalExportControl line; both Phase 4 files still passed with 16 tests. The wiring has no coverage.",
+    "Probe B (mutant Q8): the scratch route echoed the raw project id into the filename; R8 failed with the filename weird/../proj.zip, so the plan claim that Q8 is killed holds.",
+    "Probe C (mutant Q9): the scratch control skipped URL.revokeObjectURL; U2 and U3 failed with 0 revoke calls, so the plan claim that Q9 is killed holds.",
+    "Probe D: the scratch control ignored the Content-Disposition filename; U2 and U3 failed with export.zip and export.html, so the filename-from-header behaviour is pinned.",
+    "Probe E: a scratch test on useControllableState from @radix-ui/react-use-controllable-state with a controlled value of html passed 1 test; onValueChange does not fire for an unchanged value. The Select source at node_modules/@radix-ui/react-select/dist/index.mjs:80 uses that hook for the value state.",
+    "Probe F: the scratch Export Digital button onClick became a no-op; the 6 control tests still passed. The button path has no coverage.",
+    "Probe G: the scratch control called URL.createObjectURL with a dummy blob; the 6 control tests still passed. The downloaded bytes are unpinned.",
+    "PROJECT_CHECKS_P4 shell probe: bash -c 'set -o pipefail; cd dashboard && true && grep -Fq \"await params\" dashboard/app/api/projects/*/export/route.ts' exited 2 with No such file or directory; the same grep with a dashboard-relative path exited 0.",
+    "npx tsc --noEmit at HEAD through heavy-run.sh exited 0 with no output.",
+    "PROJECT_LINT_P4 at HEAD exited 0, and eslint -f json listed 5 linted files with 0 messages, so the lint gate is not vacuous.",
+    "Green artifacts: ~/.cache/ide-p4-green/project.txt ends with 215 passed and 3823 passed tests, and ~/.cache/ide-p4-green/build.txt lists the route /api/projects/[projectId]/export.",
+    "Guardrails: git diff --stat 4cf29d00..f9ac74cd shows no change in the print files, lib/exporters, dashboard/package.json, or dashboard/package-lock.json.",
+    "Artifact scan: grep -rIn 'level-tests|measure/tracks|~/Desktop' over the route, the control, and the compile page gave 0 hits.",
+    "Thai count over the eight changed files is 0.",
+    "Red test files unchanged since 89ee4dc7: git diff --stat 89ee4dc7..f9ac74cd for both test files is empty, and no it.skip, it.todo, skipIf, or only appears in them.",
+    "Next.js 16 route guide at dashboard/node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/route.md names context.params as a promise and Response.json; the route awaits params and NextResponse is not deprecated."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> f9ac74cd5df15917f3071ed18c686183828c7cd5",
+    "git diff --stat 4cf29d00..f9ac74cd -> 8 files",
+    "git diff --stat 89ee4dc7..f9ac74cd -- dashboard/__tests__/export-route.test.ts dashboard/__tests__/export-digital-control.test.tsx -> empty",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts --maxWorkers=1' -> exit 0, 10 passed",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-digital-control.test.tsx --maxWorkers=1' -> exit 0, 6 passed",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /tmp/opencode/ra-p4-scratch && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts __tests__/export-digital-control.test.tsx --maxWorkers=1' -> exit 0, 16 passed (scratch baseline)",
+    "scratch probe A (control removed from the compile page) -> exit 0, 16 passed",
+    "scratch probe B (mutant Q8) -> exit 1, R8 failed",
+    "scratch probe C (mutant Q9) -> exit 1, U2 and U3 failed",
+    "scratch probe D (control ignores the header filename) -> exit 1, U2 and U3 failed",
+    "scratch probe E (Radix controlled value) -> exit 0, 1 passed",
+    "scratch probe F (button onClick inert) -> exit 0, 6 passed",
+    "scratch probe G (dummy blob) -> exit 0, 6 passed",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && npx tsc --noEmit' -> exit 0",
+    "cd dashboard && npx eslint app/api/projects/*/export components/digital-export-control.tsx app/projects/*/compile/page.tsx __tests__/export-route.test.ts __tests__/export-digital-control.test.tsx --max-warnings 0 -> exit 0; the same paths with -f json list 5 files",
+    "bash -c 'set -o pipefail; cd dashboard && true && grep -Fq \"await params\" dashboard/app/api/projects/*/export/route.ts' -> exit 2",
+    "grep -rIn 'level-tests|measure/tracks|~/Desktop' over the route, the control, and the compile page -> 0 hits",
+    "no full suite, no build, and no npm run lint were run by this role"
+  ],
+  "changed_files": [
+    "dashboard/app/api/projects/[projectId]/export/route.ts (new, Green)",
+    "dashboard/components/digital-export-control.tsx (new, Green)",
+    "dashboard/app/projects/[projectId]/compile/page.tsx (Green, 2 lines)",
+    "dashboard/__tests__/export-route.test.ts (new, Red, commit 89ee4dc7)",
+    "dashboard/__tests__/export-digital-control.test.tsx (new, Red, commit 89ee4dc7)",
+    "measure/tracks/interactive_digital_export_20260408/plan.md (evidence lines)",
+    "measure/runs/interactive_digital_export_20260408/mid-red-p4-4cf29d00.log (Red evidence)",
+    "measure/runs/interactive_digital_export_20260408/jr-green-p4-dc78ef63.log (Green evidence)"
+  ],
+  "test_strategy_violations": [
+    "test-strategy.md:608 row U1 requires the Export Digital control to render beside Print. The Red test file renders only the control module, and a scratch copy with the control removed from the compile page passes all 16 tests.",
+    "test-strategy.md:582 and decision D21 require the Select stand-in to keep the value and onValueChange contract. The stand-in always calls onValueChange, and the real Radix Select does not call it for an unchanged value.",
+    "plan.md:26 defines PROJECT_CHECKS_P4 with dashboard-relative greps after an inner cd dashboard. The command exits 2, so the gate at plan.md:178 cannot pass on the plan's own text."
+  ],
+  "live_contract_violations": [
+    "spec.md:83 requires the Export Digital button to appear on the compile page. No test renders the compile page, and a scratch copy with the control line deleted passes every Phase 4 test.",
+    "The download of the response bytes has no failing-first test. A scratch copy that calls URL.createObjectURL with a dummy blob passes every control test, so the control can save a wrong file without a failure.",
+    "The Export Digital button action path has no test. A scratch copy whose button onClick does nothing passes every control test."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "dashboard/app/api/projects/[projectId]/export/route.ts:45-163 awaits params, validates the body, dispatches the format, and sends the right headers; probe B shows R8 fails on a raw id, and probe E shows the one real gap sits in the control retry path."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "Probes A, F, and G pass the whole suite with the compile-page wiring removed, the button inert, and a dummy blob downloaded; probe E shows row U5 holds only for the stand-in."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 4cf29d00..f9ac74cd lists 8 files and no change in the print files, lib/exporters, or the package files."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every finding cites a file:line and a command result, including seven scratch mutant probes and the PROJECT_CHECKS_P4 shell probe that exits 2."
+    }
+  ]
+}

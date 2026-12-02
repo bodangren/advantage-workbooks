@@ -1,0 +1,92 @@
+UX browser review, round 2 - Phase 4: API Route and Dashboard UI
+Track interactive_digital_export_20260408. Role ux-browser-review.
+Route nvidia/stepfun-ai/step-5-preview#high.
+phase_base_sha 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4.
+audited_head_sha 7045a26137c858853b2d5fb956a7d8a0c9e1ac12. git rev-parse HEAD gave that SHA at entry and at the end, so the audited HEAD is current.
+PROJECT_DEV_URL http://127.0.0.1:3127. UX_REQUIRED=always. Result: pass. The round 1 blocking finding F1 is withdrawn and five nonblocking D findings stay.
+
+Scope
+This run re-checks the fix head d8293e41 and 7045a261. The fix adds flex-wrap to the compile toolbar and a per-field project metadata fallback in the export route. The route now reads seriesName, levelNumber and cefrLevel one field at a time, and it falls back to Reading Advantage, an empty levelNumber and A1. The toolbar class changed from flex items-center gap-2 to flex flex-wrap items-center gap-2.
+
+Setup
+The dashboard reads projects from WORKBOOKS_ROOT. A temporary root /tmp/opencode/ux2-wbroot held two synthetic projects under primary/. The first project zz-export-test2-2026-11-30 held project.json with seriesName UX Fixture Series, levelNumber 1.0 and cefrLevel A1, and three hand-built English lessons. The second project zz-export-meta2-2026-11-30 held project.json with cefrLevel A2 only, with the same three lessons. Each lesson holds two multiple-choice questions with mc_answers, a three-pair vocab_match with the key 1-a, 2-b, 3-c, and a three-item vocab_fill with the key 1-sun, 2-river, 3-tree. The fixture holds 0 Thai characters. No lesson or project data under the real primary/, secondary/ or content/ was read or written.
+
+Server
+Five browser runs used one heavy-run job each. The job checked that port 3127 was free, started next dev -p 3127 -H 127.0.0.1 in dashboard/ with WORKBOOKS_ROOT set, polled the port, ran the Playwright script, then stopped the server with killpg SIGTERM and a SIGKILL fallback. ss -ltn showed no 3127 line after every run. Port 3127 was free before every start. A sixth run used port 3128 with a detached worktree at 4cf29d00 for a baseline comparison; that run failed on a Next workspace-root error from the symlinked node_modules, and the worktree was removed. No production build ran.
+
+Toolbar at three widths
+The toolbar class is flex flex-wrap items-center gap-2 in every measured state, and the toolbar scrollWidth equals its clientWidth. At 1280x800 the boxes are: settings x=515.9 right=551.9, Fullscreen Preview x=603.9 right=783.0, Print x=791.0 right=878.6, the Select trigger x=886.6 right=1025.9, the Export Digital button x=886.6 right=1025.9, Back to Project x=515.9 right=645.6, header clientWidth 928 equals scrollWidth 928, document scrollWidth 1280 equals innerWidth 1280. At 820x1180 the boxes are: Print x=450.1 right=537.7, the trigger x=450.1 right=616.3, the button x=624.3 right=745.6, Back to Project x=450.1 right=579.8, header clientWidth 468 equals scrollWidth 468, document scrollWidth 820 equals innerWidth 820. At 375x667 the same boxes sit at x=450.1 (Print right=537.7, the trigger right=616.3, the button right=745.6, Back to Project right=579.8) before a scroll, and at x=79.1 (Print right=166.7, the trigger right=245.3, the button right=374.6, Back to Project right=208.8) after main.scrollLeft was set to main.scrollWidth (main clientWidth 119, scrollWidth 490, overflow-x auto). The wrap order is sensible: row 1 holds the settings, print-instructions and fullscreen buttons, row 2 holds Print, row 3 holds the Select and the Export Digital button, row 4 holds Back to Project.
+
+Labels
+With no format chosen at 1280x800, the combobox has aria-label Export format and visible text Export Digital, and the button has visible text Export Digital with disabled true, opacity 0.5 and cursor default. Two controls carry the visible label. The aria snapshot reads - combobox "Export format": Export Digital then - button "Export Digital" [disabled].
+
+Downloads
+The Standalone HTML export answers 200 with Content-Type text/html; charset=utf-8 and Content-Disposition attachment; filename="ux-fixture-series-1-0.html". The file holds 68325 bytes, starts with <!DOCTYPE html> on line 1, holds <html lang="en">, the viewport meta, the title UX Fixture Series 1.0, one style block, three script blocks, zero external http or https references, three lesson sections, four nav elements and zero occurrences of undefined. The SCORM export answers 200 with Content-Type application/zip and Content-Disposition attachment; filename="ux-fixture-series-1-0.zip". The zip holds 23907 bytes, unzip -t reports no errors, and the manifest holds three item elements and three resource elements with the titles A Morning by the River, The Bird in the Tree and Sunset Walk, so the manifest items equal the lessons.
+
+Offline open
+The HTML file opens through file:// with the context set to offline. The document title is UX Fixture Series 1.0, three h1 titles and three lesson nav links render. A click on the word river gives class match-word selected and aria-pressed true, and a click on its definition gives match-word matched and match-definition matched. The fill inputs sit inside their sentence paragraphs. After Submit and Check the score box reads Score: 6 / 8, the match result reads Some pairs are still unmatched, the fill result reads All blanks correct, and both multiple-choice results read Correct. No console error, no page error and no failed request came from the offline page.
+
+Incomplete metadata
+The compile page of zz-export-meta2-2026-11-30 loads with the toolbar visible and Print enabled. The Standalone HTML export answers 200 with filename zz-export-meta2-2026-11-30.html of 68322 bytes, the title reads Reading Advantage, and the file holds zero occurrences of undefined. The SCORM export answers 200 with filename zz-export-meta2-2026-11-30.zip of 23885 bytes, unzip -t reports no errors, the manifest holds three item elements with the three lesson titles, the organization title is Reading Advantage, and the manifest holds zero occurrences of undefined. The manifest identifier reads Reading-Advantage- with a trailing hyphen, and the document title holds one trailing space.
+
+Error and retry
+An intercepted 500 shows one span role=alert with the text Simulated export failure (audit run). Re-selecting Standalone HTML makes no request and closes the listbox. A click on the Export Digital button makes one request and fails again. After the interception stopped, one more button click downloaded ux-fixture-series-1-0.html and the role=alert count fell to 0, which a separate DOM dump confirmed.
+
+Pending state
+With a response delayed by 1500 ms, the span role=status reads Exporting..., the trigger and the button are disabled, and the button holds one spinner icon. After the 200 response both controls are enabled and the status text is gone.
+
+Keyboard
+Tab 14 reaches the Select trigger; the app shell sidebar holds tab stops 1 to 13. Enter opens the listbox with SCORM 1.2 Package and Standalone HTML. ArrowDown moves the focus to Standalone HTML. Enter fires one POST and downloads the file, the listbox closes, and the button becomes enabled. A focus and Enter on the Export Digital button fires one more POST and downloads the file again. The disabled button is skipped in the tab order while no format is chosen.
+
+Console and network
+No page error and no failed request came from any run. The only console error was the browser line Failed to load resource with status 500 for the intentional intercepted export response.
+
+Findings
+F1 is withdrawn. The fix wraps the toolbar, and every export control is inside the viewport at 1280x800 and 820x1180, and reachable after one main-pane scroll at 375x667. The whole toolbar shares that phone-width limit, so it is page-level behavior that this phase did not introduce.
+F2 stays [D]. Two controls carry the label Export Digital, and the button is dead until a format is chosen.
+F3 stays [D]. After an error, the same format chosen again fires no request.
+F4 stays [D]. Nothing confirms a finished download.
+F5 stays [D] with fresh evidence. The error text no longer clips at 1280x800, and it runs about 9.1 px past the right edge at 820x1180 while every control stays inside.
+F6 is new [D]. The fallback title holds a trailing space and the manifest identifier holds a trailing hyphen when project.json holds no levelNumber.
+
+Cleanup
+The before-delete listing held the eight fixture files, the path asserts passed, and the fixture folder is gone. Port 3127 is free and git worktree list shows only the main checkout.
+
+Repo state
+This role wrote only this log and ux-browser-p4-r2-7045a261.json. No implementation, test, plan or registry file changed. The dev server wrote the untracked dashboard/AGENTS.md, as plan.md Phase 4 records. No commit was made.
+
+Screenshots
+/home/daniebo/.cache/ide-p4-ux2/01-toolbar-1280x800.png
+/home/daniebo/.cache/ide-p4-ux2/02-toolbar-820x1180.png
+/home/daniebo/.cache/ide-p4-ux2/03-toolbar-375x667.png
+/home/daniebo/.cache/ide-p4-ux2/05-offline-initial.png
+/home/daniebo/.cache/ide-p4-ux2/08-error-state.png
+/home/daniebo/.cache/ide-p4-ux2/09-missing-project-404.png
+/home/daniebo/.cache/ide-p4-ux2/10-spinner-during-request.png
+/home/daniebo/.cache/ide-p4-ux2/11a-keyboard-listbox.png
+/home/daniebo/.cache/ide-p4-ux2/11b-keyboard-arrow.png
+/home/daniebo/.cache/ide-p4-ux2/11c-keyboard-after-select.png
+/home/daniebo/.cache/ide-p4-ux2/12-meta-project-page.png
+/home/daniebo/.cache/ide-p4-ux2/13-offline-after-pair.png
+/home/daniebo/.cache/ide-p4-ux2/14-offline-after-submit.png
+/home/daniebo/.cache/ide-p4-ux2/30-main-overflow-375x667.png
+/home/daniebo/.cache/ide-p4-ux2/31-main-overflow-820x1180.png
+/home/daniebo/.cache/ide-p4-ux2/32-error-toolbar-1280x800.png
+/home/daniebo/.cache/ide-p4-ux2/33-error-toolbar-820x1180.png
+/home/daniebo/.cache/ide-p4-ux2/34-error-toolbar-375x667.png
+/home/daniebo/.cache/ide-p4-ux2/40-error-state-1280x800.png
+/home/daniebo/.cache/ide-p4-ux2/41-error-state-820x1180.png
+/home/daniebo/.cache/ide-p4-ux2/42-error-state-375x667.png
+
+MEASURE_AGENT_RESULT
+role: ux-browser-review
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+commits: none
+tests_run: five scripted Playwright runs against next dev -p 3127 inside heavy-run (check-r2.mjs, check-kbd.mjs, check-kbd2.mjs, check-final.mjs, check-err.mjs, check-alert.mjs); no vitest, lint, tsc or build run by this role
+files_changed: none
+plan_updates: none
+known_failures: no blocking finding; five nonblocking D findings F2 to F6
+handoff: Round 1 F1 withdrawn after the flex-wrap fix; F2, F3, F4 and F5 kept with fresh evidence; F6 added for the trailing space and hyphen in the fallback title and manifest identifier. No rerun needed.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]",
+  "baseline_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "audited_head_sha": "f9ac74cd5df15917f3071ed18c686183828c7cd5",
+  "status": "pass",
+  "summary": "Security is applicable: the delta adds an API route that takes a user-controlled projectId, format and lesson_ids, reads lesson JSON through lib/filesystem.ts, and sets download headers, plus a client control that POSTs and downloads. The delta is defensively sound. The route never builds a path itself: the decoded projectId flows into resolveProjectPath, whose assertSafePath (dashboard/lib/filesystem.ts:51-60) resolves both paths and requires a separator prefix, so dot-segment, encoded and absolute ids are rejected or confined to the projects root, and every failure mode maps to a static-string 400/404/500 with no path in the body (R5, R10 pin this). lesson_ids must be an array of strings, is deduplicated, and each id must exist in the listed-lesson id set, so a lesson id reaches readLesson only after membership validation (route.ts:95-114). The Content-Disposition filename is built locally from metadata or the decoded id and reduced to [a-z0-9-] plus a fixed extension (route.ts:18-32), so no quote, CR, LF, slash, backslash or dot-run can reach the header, and no lesson content reaches a header or a path. The client revokes its one object URL, removes its anchor, renders server error text as escaped React text, and re-sanitizes the header filename with a safe fallback. No dependency changed (empty package.json and lock diff) and npm audit reports 0 vulnerabilities. Four nonblocking observations follow, each with an ordinary repro, so this is a pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] D - dashboard/app/api/projects/[projectId]/export/route.ts:59: the route calls decodeURIComponent on params that Next.js has already decoded (dashboard/node_modules/next/dist/shared/lib/router/utils/route-matcher.js:19 decodes each param). A project folder whose name holds a percent sign is then unreachable: generateProjectId (dashboard/lib/filesystem.ts:66-71) replaces only whitespace, so a series name such as 100% Club yields the folder 100%-club-3.1-a1; the URL form 100%25-club-3.1-a1 decodes once in Next to 100%-club-3.1-a1 and the second decode at route.ts:59 throws URIError, so the export answers 400 Invalid project id. The sibling compile route holds the identical second decode, so the behavior is consistent and the failure is graceful; no unsafe output results. Ordinary repro: create a project whose series name holds %, open its compile page, choose Export Digital, and read the 400. Remediation: drop the second decode, or make it conditional, at the next change of the route and align the compile route in the same edit.",
+    "F2 [Nit] D - dashboard/__tests__/export-route.test.ts:221-236: R8 mocks listLessons, so no route test drives a traversal projectId against the real filesystem; the confinement of dot-segment and encoded ids rests on inspection of assertSafePath (dashboard/lib/filesystem.ts:51-60), which is correct by reading, and test-strategy.md D19 states a traversal id returns 400 or 404 and never 500 without naming a falsifier for that sentence. Ordinary repro: point WORKBOOKS_ROOT at a temporary root, POST to the export route with a projectId of %2e%2e%2f, and expect 404 with a path-free body. Add the row at the next change of __tests__/export-route.test.ts.",
+    "F3 [Nit] D - dashboard/app/api/projects/[projectId]/export/route.ts:66: await request.json() buffers the whole request body and no size limit applies; the bundled Next.js docs cap bodies only for Server Actions (serverActions.md:63, 1 MB default) and for proxy buffering (proxyClientMaxBodySize.md:9, 10 MB default), not for route handlers. On this localhost single-user dashboard the exposure is self-inflicted memory use, not a cross-user attack. Ordinary repro: POST a very large JSON body to the export route and observe that the server buffers it before answering 400. A body limit is a dashboard-wide decision, not a Phase 4 change.",
+    "F4 [Nit] D - dashboard/components/digital-export-control.tsx:101-112: the object URL is created and revoked around the anchor click with no try/finally, so an exception between createObjectURL and revokeObjectURL (for example a DOM error in appendChild or click) leaks the object URL for the life of the page. Ordinary repro: stub HTMLAnchorElement.prototype.click to throw and observe that revokeObjectURL is never called. This is a minor memory leak, not unsafe output; wrap the download block in try/finally at the next change of the control."
+  ],
+  "evidence": [
+    "phase_base_sha 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4, role_base_sha dc78ef632b406245bfb5708b547543c5c48a9546 (from jr-green-p4-dc78ef63.log) and audited_head_sha f9ac74cd5df15917f3071ed18c686183828c7cd5 are all supplied. git rev-parse HEAD returns f9ac74cd5df15917f3071ed18c686183828c7cd5 at entry and again before this result, so the audited HEAD is current.",
+    "security_applicability is yes. test-strategy.md line 26 rates Phase 4 high because the route takes user input and sets headers, and section 7.9 scopes Review B to defensive validation of projectId traversal, format and lesson_ids validation, filename header safety, no absolute path in the body, and no level-tests read. The delta adds exactly those surfaces.",
+    "Delta scope: git diff --name-only 4cf29d00..f9ac74cd lists 8 paths: the new route, the new control, a two-line compile-page wiring, the two Red test files, the Green and mid-red logs, and plan.md. git diff over dashboard/package.json and dashboard/package-lock.json prints nothing, so no dependency changed. No exporter, template, schema or print file changed.",
+    "projectId confinement: route.ts:49-62 resolves params and decodes the id; the id then reaches listLessons, readProjectMetadata and readLesson, all of which resolve through resolveProjectPath (dashboard/lib/filesystem.ts:77-98). assertSafePath (:51-60) resolves base and target and requires the target to start with base plus a separator or to equal the base, so dot-segments, encoded dot-segments after one or two decodes, and absolute segments (neutralized by path.join) cannot escape primary/ or secondary/. A rejected id falls through to Project not found, which the route maps to a static 404 (route.ts:82-85).",
+    "lesson_ids validation: route.ts:95-114 requires an array of strings, deduplicates in request order, and rejects any id outside the listed-lesson id set with a 400 before any exporter call; readLesson then receives only ids that exist as content_*.json or *_workbook.json entries in the project folder, and assertSafePath(fullPath, lessonPath) at lib/filesystem.ts:177 re-checks the join. Directory entries cannot contain a slash, so the id set itself is path-safe.",
+    "Error containment: every response body is a static string (Invalid project id, Invalid request body, Unknown export format, Project not found, No lessons found in this project, Invalid lesson id list, Unknown lesson id, Failed to load lessons, Export failed). Errors with paths go only to console.error (route.ts:53, 83, 121, 133, 161). R5 and R10 assert the bodies hold no /home/ or drive-letter path, and my read of the route confirms no template literal interpolates an error or a path into a response.",
+    "Filename safety: buildExportFilename (route.ts:18-32) lowercases the metadata base or the decoded id, replaces every run of non [a-z0-9] with one hyphen, trims edge hyphens, and appends a fixed .zip or .html, so the header value at route.ts:139 can hold no quote, CR, LF, slash, backslash or dot-run. R8 (hostile metadata and a hostile id) and U6 (hostile header, missing header) pin both sides. No lesson content reaches a header or a path; lessons flow only to the exporters.",
+    "Client safety: the control creates one object URL, clicks one temporary anchor, removes it, and revokes the same URL once (digital-export-control.tsx:101-112; U2 pins each count). Server error text renders as a React text child at :152, which escapes markup; a grep of the control and the route for dangerouslySetInnerHTML, innerHTML, eval and new Function returns 0 hits. The download name is re-sanitized client-side with a safe per-format fallback (:35-55).",
+    "No forbidden path and no secret: grep -rIn for level-tests, measure/tracks, ~/Desktop, fs.readFile and readFileSync over the route, the control and the compile page returns 0 hits (R7 asserts the same in-test); a case-insensitive scan of the added dashboard lines for api_key, secret, token, password, passwd, bearer and private_key returns 0 hits; neither product file reads process.env (WORKBOOKS_ROOT is read only inside lib/filesystem.ts).",
+    "Route test re-run by this role: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts --maxWorkers=1' exits 0 with 1 file and 10 tests passed and no skip, matching the Green record. cd dashboard && npm audit exits 0 with found 0 vulnerabilities.",
+    "Red gate validity: mid-red-p4-4cf29d00.log records RED_TEST_COMMAND exit 1 with the first error naming the unresolved @/app/api/projects/[projectId]/export/route import and RED_UI_TEST_COMMAND exit 1 naming the unresolved @/components/digital-export-control import, no skipped test, no other error, and no product file written by the Red role; the Green log records both Red test files unchanged between the Red and Green commits.",
+    "Next.js guide conformance: route.ts follows the bundled guides the AGENTS.md block names: params is a Promise and is awaited (route.md:82-95, dynamic-routes.md:148-149), the body is read with await request.json() (route.md:485-496), and the binary and HTML answers use new Response(body, { headers }) (route.md:153-176). The double decode of F1 is the one deviation from the platform behavior, shared with the sibling compile route.",
+    "A2 consent-blind publish gate: not applicable. The delta holds no draft-to-published flip and no publish path; a case-insensitive grep of the delta for publish, draft, consent and anonym returns 0 hits. The route returns lesson content to the local dashboard user as a download; it publishes nothing.",
+    "A6 registry overstatement: not applicable. The measure/tracks.md row for this track describes the feature and names no security state as resolved; the Phase 3 Review B F1 item (control characters in the manifest) stays recorded as Open in measure/tech-debt.md, and this delta does not touch the exporters, so no record outruns the implementation.",
+    "Persistence, migration and tenant scoping: the route writes nothing, runs no migration, and the dashboard has no auth or tenancy; the export is a read-only operation that uses POST only for body semantics, so no state-changing CSRF consequence exists beyond a local read. This posture matches every existing route and is not introduced by this delta.",
+    "The immediate revoke after the anchor click is the contract U2 pins, and the open manual browser checks of plan.md Tasks 5 and 6 remain the live proof that a real download completes in Chrome; this role ran no browser and claims no download proof.",
+    "No Thai content: this role opened no lesson JSON under primary/, content/ or ~/Desktop/level-tests/; the fixtures and the diff are synthetic English, and a U+0E00 to U+0E7F scan of the two new product files returns 0 characters.",
+    "Late-finding note: this run is round 1 of Phase 4 (the parallel A/B/C review of f9ac74cd), so no finding here is late under the stop rule, and no earlier Review B finding of this phase exists to withdraw or keep."
+  ],
+  "commands": [
+    "git rev-parse HEAD (f9ac74cd5df15917f3071ed18c686183828c7cd5, twice); git rev-parse 4cf29d00 (4cf29d0000ff57be9eaa1f617c3d04db7f9423d4); git log --oneline -5",
+    "git diff --stat and --name-only 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4..f9ac74cd5df15917f3071ed18c686183828c7cd5 (8 paths, 1165 insertions, 5 deletions; no package.json or lock path)",
+    "git diff 4cf29d00..f9ac74cd -- dashboard/app/projects/[projectId]/compile/page.tsx (one import line and one render line)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts --maxWorkers=1' (no shell redirection: exit 0, 1 file, 10 tests passed, no skip)",
+    "cd dashboard && npm audit (no shell redirection: found 0 vulnerabilities)",
+    "grep -rIn 'level-tests|measure/tracks|~/Desktop|fs.readFile|readFileSync' over route.ts, digital-export-control.tsx and compile/page.tsx (no shell redirection: 0 hits)",
+    "grep -nE 'dangerouslySetInnerHTML|innerHTML|eval(|new Function' over the route and the control (no shell redirection: 0 hits); grep -n 'process.env' over the same files (0 hits)",
+    "git diff 4cf29d00..f9ac74cd -- dashboard/ piped to grep -inE for api_key, secret, token, password, passwd, bearer, private_key and BEGIN (no shell redirection: 0 hits)",
+    "grep -rn decodeURIComponent dashboard/node_modules/next/dist/shared/lib/router/utils/route-matcher.js (line 19: Next decodes each param); grep -rn -i bodysizelimit and body size over the bundled docs (limits exist only for Server Actions and proxy buffering)",
+    "grep -rn 'traversal|assertSafePath' over dashboard/__tests__ (no route-level traversal test for the export route; R8 mocks listLessons)",
+    "Reads: route.ts, digital-export-control.tsx, lib/filesystem.ts, both Red test files, the compile route, test-strategy.md section 7, plan.md, jr-green-p4-dc78ef63.log, mid-red-p4-4cf29d00.log, measure/tracks.md, measure/tech-debt.md, and the bundled route.md and dynamic-routes.md guides"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-b-p4-f9ac74cd.json",
+    "measure/runs/interactive_digital_export_20260408/review-b-p4-f9ac74cd.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The route and control implement D16 to D22 as written: my read of route.ts:49-163 maps every input class to the pinned status code, and the heavy-run of __tests__/export-route.test.ts exits 0 with 10 passed; the edges are the double decode at route.ts:59 (F1) and the absent body limit at route.ts:66 (F3)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "R1 to R10 and U1 to U6 carry falsification conditions, mutants Q1 to Q10 were each killed in scratch per jr-green-p4-dc78ef63.log, and R9 runs the real exporters against a temporary WORKBOOKS_ROOT; the gaps are the mocked listLessons in R8 (F2) and the proxy regex of R5."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only 4cf29d00..f9ac74cd lists exactly the route, the control, a two-line page wiring, the two Red test files, two logs and plan.md, with an empty diff over package.json and the lock and no exporter, template or print file touched."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim carries a command result or a file line: the heavy-run route test, npm audit, the git diff and grep outputs, and the file:line citations in each finding."
+    }
+  ]
+}

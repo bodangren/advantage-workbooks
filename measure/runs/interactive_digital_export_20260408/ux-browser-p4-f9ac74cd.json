@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser-review",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]",
+  "baseline_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "phase_base_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "role_base_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "audited_head_sha": "f9ac74cd5df15917f3071ed18c686183828c7cd5",
+  "status": "fail",
+  "summary": "The real flow works at desktop width. A synthetic three-lesson project under a temporary WORKBOOKS_ROOT exported both formats from the dev server: the Standalone HTML download (ux-fixture-series-1-0.html, 69546 bytes) is a valid self-contained document that opens offline through file:// with no network requests, and the tap pairing, fill inputs, multiple choice, and Submit score (Score: 6 / 8 with one pair matched, all blanks correct, both MC correct) all work. The SCORM download (ux-fixture-series-1-0.zip, 24347 bytes) passes unzip -t and its manifest holds three items with the three lesson titles. Keyboard use works: Tab reaches the Select trigger, Enter opens the listbox, ArrowDown and Enter select Standalone HTML and the download fires, and Enter on the Export Digital button re-fires the request. A 500 shows the server error text in a role=alert span and a click on the Export Digital button retries and downloads. A missing project id shows role=alert text 'Project not found' on the same page. One blocking finding: below about 1140 px width the Export Digital control sits outside the visible viewport (trigger x=821, button x=1009 at 820x1180; header clientWidth 71 at 375x667), so a tablet user cannot start an export. Four nonblocking D findings record the duplicated label, the same-format re-selection that fires no request, the absent success confirmation, and the inline status text that widens the toolbar row.",
+  "blocking_findings": [
+    "F1 [W] dashboard/components/digital-export-control.tsx:131-153 rendered by dashboard/app/projects/[projectId]/compile/page.tsx:126: the Export Digital control is unreachable below about 1140 px width. Repro: open http://127.0.0.1:3127/projects/zz-export-test-2026-11-30/compile in Chrome at 820x1180 and at 375x667. Measured at 820x1180: Select trigger x=821 w=181 right=1001, Export Digital button x=1009 w=121 right=1131, Back to Project right=1268, header clientWidth 516 with scrollWidth 988, document scrollWidth 820 equals innerWidth so the page does not scroll. At 375x667 the header clientWidth is 71 and the same control boxes repeat. The Print button stays visible at 820x1180 (right=813), so a user sees the print path and no export path. The toolbar row held about 686 px of content before this phase (988 - 302), so the added Select and button cause the overflow. Evidence /home/daniebo/.cache/ide-p4-ux/08-toolbar-820x1180.png, 09-toolbar-375x667.png, 18-toolbar-820x1180.png, 19-toolbar-375x667.png."
+  ],
+  "nonblocking_findings": [
+    "F2 [D] dashboard/components/digital-export-control.tsx:134-150: two controls show the label Export Digital, and the button is dead until a format is chosen. Measured at 1280x800 with no format: the Radix trigger has the accessible name 'Export format' and shows the placeholder text 'Export Digital'; the Button has the accessible name 'Export Digital' and is disabled with opacity 0.5 and cursor default. A real mouse click on the button fires no request, opens no listbox, and shows no message. The aria snapshot reads '- combobox \"Export format\": Export Digital' then '- button \"Export Digital\" [disabled]'. After a format is chosen the trigger reads 'Standalone HTML' and only one control keeps the label. Repro evidence /home/daniebo/.cache/ide-p4-ux/01-toolbar-desktop-1280x800.png and 20-toolbar-after-format-chosen.png.",
+    "F3 [D] dashboard/components/digital-export-control.tsx:133 with the Radix controlled Select: after an error, picking the same format in the dropdown fires no request. Measured: the first button click after the intercepted 500 made 2 posts and showed role=alert text 'Simulated export failure (audit run)'; re-selecting Standalone HTML left the count at 2 and closed the listbox; the next button click made 3 posts; after the interception stopped, one more button click downloaded ux-fixture-series-1-0.html and cleared the alert. The button retry works, and the dropdown retry is silent. Evidence /home/daniebo/.cache/ide-p4-ux/15-error-state.png.",
+    "F4 [D] dashboard/components/digital-export-control.tsx:151: nothing confirms a finished download. Measured after the download event: the role=status span count is 0 and no success text or icon appears, so the only signal is the browser download bar. A quiet download on the SCORM zip can invite a second click.",
+    "F5 [D] dashboard/components/digital-export-control.tsx:151-152: the status and error text render inside the toolbar row and widen it, which clips the neighbor. Measured at 1280x800 during a request: the row shows 'Exporting…' and Back to Project is cut to the letter B at the right edge; with the error the text wraps to two lines beside Back to Project. The error text has no dismiss control and stays until the next attempt. Evidence /home/daniebo/.cache/ide-p4-ux/02-select-open-desktop.png, 15-error-state.png, 16-missing-project-404.png, 17-spinner-during-request.png."
+  ],
+  "evidence": [
+    "Entry: git rev-parse HEAD = f9ac74cd5df15917f3071ed18c686183828c7cd5 at entry and at the end; the audited HEAD is current and unchanged. Audited range 4cf29d00..f9ac74cd. The user-facing diff is four files: app/api/projects/[projectId]/export/route.ts (164 lines), components/digital-export-control.tsx (155 lines), app/projects/[projectId]/compile/page.tsx (+2 lines, the control beside Print), and two test files. No lesson or project data under primary/, secondary/, or content/ was read.",
+    "Setup: a temporary WORKBOOKS_ROOT /tmp/opencode/ux-p4-wbroot held primary/zz-export-test-2026-11-30 with project.json (seriesName UX Fixture Series, levelNumber 1.0, cefrLevel A1) and three hand-built English lessons content_uxtest_lesson_1..3.json, each with two multiple-choice questions and mc_answers, a three-pair vocab_match with the full key 1-a, 2-b, 3-c, and a three-item vocab_fill with the key 1-sun, 2-river, 3-tree. Thai character count 0. The folder was deleted after the run; the listed before-delete files were the three lesson JSON files and project.json, and the path check passed (path begins with the projects root and holds the exact name zz-export-test-2026-11-30). The real primary/ and secondary/ folders were never written.",
+    "Server: one job per run started next dev -p 3127 -H 127.0.0.1 in dashboard/ with WORKBOOKS_ROOT set, polled http://127.0.0.1:3127/projects/zz-export-test-2026-11-30/compile until 200, ran the checks, and stopped the server with an EXIT trap (kill -TERM then -KILL on the process group). ss -ltn printed PORT_FREE: 3127 after each of the three runs. Port 3127 was free before each start. No production build ran.",
+    "Labels and names at 1280x800, no format chosen: combobox aria-label 'Export format', role combobox, visible text 'Export Digital', one chevron icon; button text 'Export Digital', disabled true, computed opacity 0.5 and cursor default; the number of controls whose visible label reads Export Digital is 2; the number with the accessible name Export Digital is 1. aria snapshot of the control: '- combobox \"Export format\": Export Digital' and '- button \"Export Digital\" [disabled]'.",
+    "Click with no format chosen: the Export Digital button is disabled; a real mouse click on its center fired no POST, opened no listbox, and produced no status or alert text.",
+    "Keyboard: Tab 1 reaches the Select trigger; Enter opens the listbox with the options 'SCORM 1.2 Package' and 'Standalone HTML'; ArrowDown moves the focus to Standalone HTML; Enter selects it and the download fires (ux-fixture-series-1-0.html). After the download the button is enabled; Tab from the closed trigger reaches the Export Digital button and Enter fires the request and the download again. While no format is chosen the disabled button is skipped in the tab order.",
+    "Standalone HTML export: response status 200, Content-Type text/html; charset=utf-8, Content-Disposition attachment; filename=\"ux-fixture-series-1-0.html\"; 69546 bytes; the file starts with <!DOCTYPE html>, has <html lang=\"en\">, the viewport meta, the title 'UX Fixture Series 1.0', one <style> block, three inline <script> blocks, zero external http or https references, the three lesson sections, the id=lesson-nav nav, three nav links, three back links, and the three answer keys (data-mc-key 1:a;2:b;, data-match-key 1-a, 2-b, 3-c, data-fill-key 1-sun, 2-river, 3-tree).",
+    "Offline open of ux-fixture-series-1-0.html through file:// with the context set to offline: the page loads, the document title is 'UX Fixture Series 1.0', three h1 lesson titles render, and three lesson nav links render. Tap pairing works: a click on the word 'river' adds class 'selected' with aria-pressed=true, and the click on the definition 'a large stream of water' marks both cards 'matched' with a check mark. The three fill inputs sit inside the sentences. After Submit and Check the score box shows 'Score: 6 / 8' (one matched pair, three correct blanks, two correct MC), the match result reads 'Some pairs are still unmatched', the fill result reads 'All blanks correct', and both MC results read 'Correct'. No console errors, no page errors, and no failed requests came from the offline page. /home/daniebo/.cache/ide-p4-ux/12-offline-initial.png, 13-offline-match-paired.png, 14-offline-after-submit.png.",
+    "SCORM export: response status 200, Content-Type application/zip, Content-Disposition attachment; filename=\"ux-fixture-series-1-0.zip\"; 24347 bytes. unzip -t reports 'No errors detected'. unzip -l lists imsmanifest.xml, shared/scorm-api.js, shared/styles.css, and lessons/a-morning-by-the-river/index.html, lessons/the-bird-in-the-tree/index.html, lessons/sunset-walk/index.html. unzip -p on imsmanifest.xml gives three item elements with the titles 'A Morning by the River', 'The Bird in the Tree', and 'Sunset Walk', so the manifest items equal the lessons.",
+    "Server error and retry: an intercepted 500 on the export POST shows the span role=alert with the server error text. Picking the same format again in the dropdown fires no request (the post count stayed at 2); a click on the Export Digital button fires the request (3) and the retry after the interception stopped downloads the file and clears the alert. No success message follows the download.",
+    "Missing project id through the UI path: the page /projects/zz-missing-export-2026-11-30/compile keeps the toolbar, shows the card 'Failed to compile project', disables Print, and after the format choice the control shows the span role=alert text 'Project not found' (the export POST answers 404). /home/daniebo/.cache/ide-p4-ux/16-missing-project-404.png.",
+    "Pending state: with a delayed response the span role=status reads 'Exporting…', the Select trigger and the Export Digital button are both disabled, and the button holds a spinner icon. After the response both controls are enabled again and the status text is gone. /home/daniebo/.cache/ide-p4-ux/17-spinner-during-request.png.",
+    "Responsive: at 820x1180 the document scrollWidth equals the innerWidth (820) and the header clientWidth is 516 with a scrollWidth of 988; the Select trigger box is x=821 w=181 right=1001 and the Export Digital button box is x=1009 w=121 right=1131, so both sit outside the viewport; Print ends at right=813 and Back to Project ends at right=1268. At 375x667 the header clientWidth is 71 and the same control boxes repeat, so only a fragment of the toolbar is visible. /home/daniebo/.cache/ide-p4-ux/08-toolbar-820x1180.png, 09-toolbar-375x667.png, 18-toolbar-820x1180.png, 19-toolbar-375x667.png.",
+    "Console and network: no page errors and no failed requests in any run. The only console errors were the browser's own 'Failed to load resource' lines for the audit's intercepted 500 responses and for the intentional missing-project 404. No upload and no external service ran.",
+    "Checks that did not run: the Escape key that closes the listbox, a real touch tap on the match cards (the audit used mouse clicks, which is the same tap-to-select path), the ADL XSD and SCORM Cloud validation, and the file:// open of the SCORM lesson page (Phase 3 record ux-browser-p3-b66d4587.json covers it).",
+    "Repo state: this role wrote only measure/runs/interactive_digital_export_20260408/ux-browser-p4-f9ac74cd.json and .log. git status shows no change to any implementation, test, plan, or registry file by this role. The dev server wrote the untracked dashboard/AGENTS.md, as plan.md Phase 4 records."
+  ],
+  "commands": [
+    "cd /home/daniebo/Desktop/Workbooks && git log --oneline -3; git rev-parse HEAD (f9ac74cd5df15917f3071ed18c686183828c7cd5)",
+    "git diff --stat 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4 f9ac74cd5df15917f3071ed18c686183828c7cd5; git diff --name-only 4cf29d00 f9ac74cd",
+    "Read dashboard/lib/filesystem.ts, dashboard/app/api/projects/[projectId]/export/route.ts, dashboard/components/digital-export-control.tsx, dashboard/app/projects/[projectId]/compile/page.tsx, dashboard/templates/digital/lesson-interactive.html, dashboard/lib/exporters/html-exporter.ts",
+    "python3 heredoc: create /tmp/opencode/ux-p4-wbroot/primary/zz-export-test-2026-11-30 with project.json and three lesson JSON files; report the Thai character count (0)",
+    "ss -ltn (port 3127 free before each of three runs; PORT_FREE: 3127 after each run)",
+    "One job per run: python3 heredoc starts /home/daniebo/Desktop/Workbooks/dashboard/node_modules/.bin/next dev -p 3127 -H 127.0.0.1 with cwd dashboard and WORKBOOKS_ROOT=/tmp/opencode/ux-p4-wbroot in a new session; a curl loop polls the compile page until 200; the EXIT trap kills the process group (kill -TERM then -KILL) and runs ss -ltn",
+    "cd dashboard && node /tmp/opencode/ux-p4-check.mjs (playwright-core 1.65.1, /usr/bin/google-chrome 157.0.8103.78 headless)",
+    "cd dashboard && node /tmp/opencode/ux-p4-check2.mjs",
+    "cd dashboard && node /tmp/opencode/ux-p4-check3.mjs",
+    "unzip -t /tmp/opencode/ux-p4-downloads/ux-fixture-series-1-0.zip; unzip -l /tmp/opencode/ux-p4-downloads/ux-fixture-series-1-0.zip; unzip -p /tmp/opencode/ux-p4-downloads/ux-fixture-series-1-0.zip imsmanifest.xml",
+    "node -e with the manifest regex: count of item elements = 3, titles 'A Morning by the River', 'The Bird in the Tree', 'Sunset Walk'",
+    "python3 heredoc: list and then delete /tmp/opencode/ux-p4-wbroot/primary/zz-export-test-2026-11-30 (path asserts passed; the folder is gone and primary/ is empty)",
+    "git status --porcelain (no change by this role outside measure/runs/)"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "rerun_after_fix",
+  "confidence": "high",
+  "contract_applicability": "applicable",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "browser_method": "System Google Chrome 157.0.8103.78 headless through playwright-core 1.65.1 from dashboard/node_modules, launched with executablePath /usr/bin/google-chrome and --no-sandbox. The dashboard ran on next dev -p 3127 -H 127.0.0.1 with a temporary WORKBOOKS_ROOT that held one synthetic project. The downloaded HTML opened through file:// with context.setOffline(true). Screenshots and downloads live outside the repository (/home/daniebo/.cache/ide-p4-ux and /tmp/opencode/ux-p4-downloads). The agent-browser skill and the kimi webbridge were not used. This satisfies test-strategy 7.9 and the plan.md Phase 4 setup note.",
+  "webbridge_evidence": {
+    "screenshots": [
+      "/home/daniebo/.cache/ide-p4-ux/01-toolbar-desktop-1280x800.png",
+      "/home/daniebo/.cache/ide-p4-ux/02-select-open-desktop.png",
+      "/home/daniebo/.cache/ide-p4-ux/11-select-open-keyboard.png",
+      "/home/daniebo/.cache/ide-p4-ux/12-offline-initial.png",
+      "/home/daniebo/.cache/ide-p4-ux/13-offline-match-paired.png",
+      "/home/daniebo/.cache/ide-p4-ux/14-offline-after-submit.png",
+      "/home/daniebo/.cache/ide-p4-ux/15-error-state.png",
+      "/home/daniebo/.cache/ide-p4-ux/16-missing-project-404.png",
+      "/home/daniebo/.cache/ide-p4-ux/17-spinner-during-request.png",
+      "/home/daniebo/.cache/ide-p4-ux/18-toolbar-820x1180.png",
+      "/home/daniebo/.cache/ide-p4-ux/19-toolbar-375x667.png",
+      "/home/daniebo/.cache/ide-p4-ux/20-toolbar-after-format-chosen.png",
+      "/home/daniebo/.cache/ide-p4-ux/08-toolbar-820x1180.png",
+      "/home/daniebo/.cache/ide-p4-ux/09-toolbar-375x667.png"
+    ],
+    "downloads": [
+      "/tmp/opencode/ux-p4-downloads/ux-fixture-series-1-0.html",
+      "/tmp/opencode/ux-p4-downloads/ux-fixture-series-1-0.zip"
+    ],
+    "notes": "05-error-state.png and 07-spinner-during-request.png are the first-run copies; 15 and 17 are the cleaned measurements. Each of the three runs ended with ss -ltn reporting PORT_FREE: 3127."
+  },
+  "route": "nvidia/stepfun-ai/step-5-preview#high"
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]",
+  "baseline_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "phase_base_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "role_base_sha": "5af08d0777c398a0ea66119b312f35f695e3de8b",
+  "audited_head_sha": "f9ac74cd5df15917f3071ed18c686183828c7cd5",
+  "status": "pass",
+  "summary": "Phase 4 adds the POST export route and the Export Digital control on the compile page, and the endpoint contract holds. The route awaits the async params, reads the JSON body, rejects a missing or unknown format with 400, lists and reads lessons through lib/filesystem only, returns 404 for an unknown project or an empty lesson list, filters lesson_ids in request order with a 400 for an unknown id and no exporter call, and returns the SCORM zip or the standalone HTML with the right Content-Type and a locally built safe attachment filename. Every error body is a generic { error } string with no absolute path, which matches the sibling compile route. Both new test files pass at HEAD (10 route tests, 6 control tests) and the Red test blobs are unchanged. No blocking finding under the PM cap; six D items name the dead-until-selected Export Digital button, the silent no-op on a same-value re-select, the absent success feedback, the revoke inside the click tick, the unwrapped toolbar width, and the inline status and error text.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C-P4-N1 [Nit] D — digital-export-control.tsx:146: the \"Export Digital\" button is disabled until a format is chosen, and clicking it never opens the dropdown, so the flow of spec.md:25 (\"Clicking opens a dropdown ... Selecting either option fires a request\") is not delivered by the labelled button. The Select trigger shows the same \"Export Digital\" text as its placeholder (digital-export-control.tsx:135), so two adjacent controls carry one label and a first-time user cannot tell which control starts the export. Repro: open the compile page for any project. The \"Export Digital\" button is dead. Click the adjacent dropdown and pick a format: the export starts at once and the button then only repeats the last format.",
+    "C-P4-N2 [Nit] D — digital-export-control.tsx:133: re-selecting the same format in the dropdown fires no request. The Select is controlled with value={format}, and Radix useControllableState calls onChange only when the value differs (node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs:36-48; SelectItem handleSelect calls context.onUserSelect at node_modules/@radix-ui/react-select/dist/index.mjs:862-867). After a failed export the retry by the same dropdown item is a silent no-op and the error text stays. Repro: select \"SCORM 1.2 Package\" with the route stopped, get the error, then open the dropdown and pick \"SCORM 1.2 Package\" again: no POST fires and nothing changes. Recovery exists through the \"Export Digital\" button, which stays enabled after a failure. U5 never pins a same-value retry; it retries with the other format (export-digital-control.test.tsx:190-200).",
+    "C-P4-N3 [Nit] D — digital-export-control.tsx:151: nothing confirms a finished download. The role=\"status\" text clears when the request ends and no success message, check mark, or disabled state follows, so the only signal is the browser's own download UI. A quiet download on a large SCORM zip invites a second click and a duplicate file. spec.md sets no success-message rule, so this is a gap, not a contract break.",
+    "C-P4-N4 [Nit] D — digital-export-control.tsx:112: URL.revokeObjectURL(objectUrl) runs in the same tick as anchor.click() (line 110). A browser that has not started the byte read can drop the object URL and cancel the download, and the risk grows with the SCORM zip size. U2 and U6 pin one revoke as the contract, so the dev-server record of test-strategy.md 7.9 must confirm a real 5-lesson download before this is called fixed.",
+    "C-P4-N5 [Nit] D — compile/page.tsx:126 and digital-export-control.tsx:132: the control adds a Select and a Button to a toolbar row that is `flex items-center gap-2` with no flex-wrap and no overflow-x-auto, so the row grows by about 260 px and clips its tail. From a class inspection at a 375 px viewport the row is far past the available width and the Print and Back to Project buttons are unreachable; the base row already overflows before this diff, so the defect predates Phase 4 and spec.md names desktop and tablet as the target devices. The browser role measures the real clipped widths at 375 px and 768 px.",
+    "C-P4-N6 [Nit] D — digital-export-control.tsx:151-152: the pending status text and the error text render inline in the same toolbar row, so \"Exporting…\" and an error message widen the row and move the Print and Back to Project buttons while the user points at them. The error text has no dismiss control and clears only on the next attempt. No wrong output, but the row shifts under the pointer."
+  ],
+  "evidence": [
+    "HEAD equals f9ac74cd5df15917f3071ed18c686183828c7cd5 at entry and at this result, so the audited HEAD is current. The phase base resolves to 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4 and the Phase 4 role base to 5af08d0777c398a0ea66119b312f35f695e3de8b (test-strategy.md section 7 header). The exact phase diff is 4cf29d00..f9ac74cd: 5e066d5e adds the route, the control and the one-line page wiring, f9ac74cd changes Measure records only.",
+    "Applicable: test-strategy.md 7.9 names Review C for route status codes, headers and body shape, the Export Digital control states, the filename rule, and the Radix Select keyboard and pointer behavior in the browser. The diff adds the route and the control, so the contract applies. No export route existed at the phase base: git ls-tree 4cf29d00 dashboard/app/api/projects/[projectId]/ lists only compile, images, lessons, metadata and teacher-manual.",
+    "Route contract: export-route.test.ts R1 to R10 pass at HEAD (10 tests). route.ts:51 awaits the params promise, route.ts:59 decodes the id, route.ts:66 rejects a missing or malformed body with 400, route.ts:70-76 rejects a missing or unknown format with 400 and calls no exporter, route.ts:78-90 returns 404 for a listLessons rejection and for an empty lesson list, route.ts:92-113 keeps lesson_ids in request order, uses a duplicate id once, treats an empty array as all lessons, and returns 400 for an unknown id with no exporter call, route.ts:119-135 reads metadata and lessons through @/lib/filesystem, route.ts:136-162 returns the bytes or the HTML, and route.ts:160-163 returns a generic 500 with no path after logging the cause.",
+    "Headers and filename: route.ts:144-158 sets application/zip for SCORM and text/html; charset=utf-8 for HTML, both with Content-Disposition: attachment; filename=\"...\". buildExportFilename (route.ts:17-33) builds the base from seriesName and levelNumber when metadata exists, or from the decoded project id, then lowercases it, replaces runs of unsafe characters with -, trims leading and trailing -, and falls back to export. R8 passes a hostile project id and metadata with a quote, CR, LF, /, \\ and .. and asserts the parsed filename holds none of them, ends with the right extension and is ASCII printable.",
+    "Route parity with the sibling compile route: both use the async params shape { params }: { params: Promise<{ projectId: string }> }, the { error } JSON error body, and the same 404 message for an empty lesson list (compile/route.ts:36-41, export/route.ts:87). The compile route returns JSON html by design, while the export returns bytes with attachment headers per spec.md:32-34. A traversal id cannot yield 500: listLessons throws through resolveProjectPath and the catch returns 404 (filesystem.ts:77-98, export/route.ts:78-84).",
+    "Control contract: export-digital-control.test.tsx U1 to U6 pass at HEAD (6 tests). U2 and U3 pin one POST to /api/projects/<id>/export with the body { format }, one Blob, one anchor with the header filename and the object URL, one click, anchor removal and one revoke with the same URL. U4 pins the spinner while the fetch is pending, the disabled Select and Button so two rapid selections give one POST, and the cleared spinner after resolve. U5 pins the error text for a non-ok response and a rejected fetch, no anchor click, the re-enabled control and a successful retry. U6 pins the filename from filename=\"...\" with a sanitized hostile header and a safe local fallback with the right extension.",
+    "My runs: TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"$GREEN_UI_TEST_COMMAND\" exits 0 with 1 test file and 6 tests passed. The same wrapper with GREEN_TEST_COMMAND exits 0 with 1 test file and 10 tests passed. Both runs read the output in the tool result and used no shell redirection.",
+    "Red tests unchanged: git rev-parse 89ee4dc7:dashboard/__tests__/export-route.test.ts equals the HEAD blob dd4e54c4933241b4656cc4bb571cb5ea8f431861, and git rev-parse 89ee4dc7:dashboard/__tests__/export-digital-control.test.tsx equals 790b49a837db65df45cc81c7d2a9894acc4367ec at HEAD.",
+    "Source scan: grep -rIn 'level-tests|measure/tracks|~/Desktop|fs.readFile|readFileSync' over app/api/projects/*/export, components/digital-export-control.tsx and app/projects/*/compile/page.tsx returns 0 hits (exit 1). A character scan of the same three files plus both test files counts 0 Thai characters.",
+    "Radix facts for N1 and N2: the installed @radix-ui/react-select is 2.4.1 inside the caret range ^2.2.6 of package.json:19. SelectTrigger renders a button whose accessible name comes from aria-label=\"Export format\" (digital-export-control.tsx:134). useControllableState calls onChange only when the next value differs from the prop (node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs:36-48), so a controlled Select gives no onValueChange for the same item.",
+    "Guardrails: git diff --name-status 4cf29d00..f9ac74cd lists no template, schema, exporter or package.json change; the Phase 1 to 3 test files have no diff; the exporter signatures stay generateScormPackage(lessons, projectMeta) and generateStandaloneHtml(lessons, projectMeta). The Green log jr-green-p4-dc78ef63.log records PROJECT_LINT_P4, PROJECT_CHECKS_P4 with tsc, PROJECT_COVERAGE_P4, PROJECT_AUDIT, PROJECT_BUILD and PROJECT_TESTS exit 0 and mutants Q1 to Q10 killed in a scratch copy; HEAD adds only Measure records after 5e066d5e, so those gates hold at HEAD.",
+    "No browser run in this role: the Export Digital flow at PROJECT_DEV_URL, the real Radix Select keyboard and pointer behavior, the real download and the toolbar widths belong to the browser role of test-strategy.md 7.9. This role started no next dev server and wrote no durable Playwright test."
+  ],
+  "commands": [
+    "git log --oneline -3; git rev-parse HEAD (f9ac74cd5df15917f3071ed18c686183828c7cd5)",
+    "git log --format='%H %s' 4cf29d00..f9ac74cd; git rev-parse 4cf29d00 (4cf29d0000ff57be9eaa1f617c3d04db7f9423d4); git rev-parse 5af08d07; git diff --name-status 4cf29d00..f9ac74cd",
+    "git ls-tree 4cf29d00 'dashboard/app/api/projects/[projectId]/' (compile, images, lessons, metadata, teacher-manual; no export); grep -n DigitalExportControl and Printer in dashboard/app/projects/[projectId]/compile/page.tsx (control at line 126, between Print at 122-125 and Back to Project at 127-129)",
+    "git rev-parse 89ee4dc7:dashboard/__tests__/export-route.test.ts vs HEAD (same blob); git rev-parse 89ee4dc7:dashboard/__tests__/export-digital-control.test.tsx vs HEAD (same blob)",
+    "TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"$GREEN_UI_TEST_COMMAND\" (cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-digital-control.test.tsx --maxWorkers=1) — exit 0, 1 file, 6 tests passed",
+    "TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"$GREEN_TEST_COMMAND\" (cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts --maxWorkers=1) — exit 0, 1 file, 10 tests passed",
+    "cd dashboard && grep -rIn 'level-tests\\|measure/tracks\\|~/Desktop\\|fs.readFile\\|readFileSync' app/api/projects/*/export components/digital-export-control.tsx app/projects/*/compile/page.tsx — 0 hits",
+    "python3 character scan of the three product files and both test files — 0 Thai characters in each",
+    "cd dashboard && node -p require('./node_modules/next/package.json').version (16.4.6); node -p require('./node_modules/@radix-ui/react-select/package.json').version (2.4.1)",
+    "grep -n of the status, header and Response lines in app/api/projects/[projectId]/export/route.ts; grep -n of the role, disabled, aria-label, placeholder, onValueChange and URL lines in components/digital-export-control.tsx",
+    "sed -n '55,135p' node_modules/@radix-ui/react-select/dist/index.mjs; sed -n '845,870p' (SelectItem handleSelect); grep -n 'function useControllableState' -A 40 node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs",
+    "sed -n '1,60p' dashboard/node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/route.md; grep -n of resolveProjectPath and assertSafePath in dashboard/lib/filesystem.ts; sed -n '180,222p' dashboard/app/api/projects/[projectId]/compile/route.ts",
+    "cat measure/runs/interactive_digital_export_20260408/jr-green-p4-dc78ef63.log; sed -n of plan.md Phase 4 and test-strategy.md section 7; cat measure/tracks/interactive_digital_export_20260408/spec.md"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/review-c-p4-f9ac74cd.json",
+    "measure/runs/interactive_digital_export_20260408/review-c-p4-f9ac74cd.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "contract_applicability": "applicable",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": [
+      "no browser run in this role: the Export Digital flow, the real Radix Select and the toolbar widths belong to the UX browser role of test-strategy.md 7.9 at PROJECT_DEV_URL; this role started no next dev server and wrote no durable Playwright test."
+    ]
+  },
+  "route": "nvidia/stepfun-ai/step-5-preview#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "R1 to R10 and U1 to U6 pass at HEAD, and route.ts:50-162 returns the pinned status codes, headers and filename, but the labelled Export Digital button does not open the dropdown of spec.md:25 and a same-value re-select fires no request (digital-export-control.tsx:146, 133)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "export-route.test.ts and export-digital-control.test.tsx use real NextRequest and Response objects and a real React render, and U4 pins one POST for two rapid clicks, yet U5 retries with the other format and no test pins a same-value retry or the after-download feedback."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-status 4cf29d00..f9ac74cd adds only the route, the control, the two test files and the one-line page wiring, plus Measure records; no template, schema, exporter or package.json change appears."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim cites a command result or a file line: two heavy-run vitest runs exit 0 with 10 and 6 tests, the source scan returns 0 hits, and the Radix controlled-value behavior is read at node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs:36-48."
+    }
+  ]
+}

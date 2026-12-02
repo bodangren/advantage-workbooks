@@ -1,0 +1,98 @@
+# Review B — Phase 4: API Route & Dashboard UI (security and data handling)
+
+Run date: 2026-11-30.
+Role: review-b, kimi-code-plan-cn/kimi-for-coding. Independent of Green (muse-spark), Red (hy4-flash-free) and Review A (MiniMax).
+phase_base_sha: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4
+role_base_sha: dc78ef632b406245bfb5708b547543c5c48a9546 (from jr-green-p4-dc78ef63.log)
+audited_head_sha: f9ac74cd5df15917f3071ed18c686183828c7cd5 (git rev-parse HEAD at entry and before this result; current)
+Round: 1 of Phase 4 (parallel A/B/C review of f9ac74cd). No earlier Review B finding of this phase exists.
+
+## Scope and applicability
+
+security_applicability: yes. test-strategy.md section 7 rates Phase 4 high and scopes Review B to
+defensive validation of projectId traversal, format and lesson_ids validation, filename header
+safety, no absolute path in the body, and no level-tests read. The delta adds exactly those
+surfaces. Immutable, report-only review; no product, test, plan or registry file was edited.
+
+Delta (git diff --name-only 4cf29d00..f9ac74cd, 8 paths): the new route
+`dashboard/app/api/projects/[projectId]/export/route.ts`, the new control
+`dashboard/components/digital-export-control.tsx`, a two-line wiring in
+`dashboard/app/projects/[projectId]/compile/page.tsx`, the two Red test files, the Green and
+mid-red logs, and plan.md. Empty diff over `dashboard/package.json` and `dashboard/package-lock.json`.
+No exporter, template, schema or print file changed.
+
+## Inputs read
+
+test-strategy.md section 7 (decisions D16-D22, groups R1-R10 and U1-U6, mutants Q1-Q10),
+plan.md Phase 4, jr-green-p4-dc78ef63.log, mid-red-p4-4cf29d00.log, the route, the control,
+`dashboard/lib/filesystem.ts`, both Red test files, the sibling compile route,
+`measure/tracks.md`, `measure/tech-debt.md`, the canonical contracts
+(`skills/measure-orchestrator/references/contracts.md`), and the bundled Next.js guides
+`route.md`, `dynamic-routes.md` and the config docs named below, per `dashboard/AGENTS.md`.
+
+## Defensive review result
+
+- projectId: decoded at route.ts:59 and confined by `assertSafePath`
+  (dashboard/lib/filesystem.ts:51-60), a resolve-plus-separator-prefix check inside
+  `resolveProjectPath` (:77-98). Dot-segment, encoded and absolute ids cannot escape
+  `primary/` or `secondary/`; a rejected id becomes a static 404. The route builds no path.
+- format: strict equality with `scorm` or `html`; anything else, a missing body or malformed
+  JSON gives 400 with no exporter call (route.ts:64-77; R4).
+- lesson_ids: array-of-strings check, request-order dedupe, membership against the listed
+  lesson id set, unknown id gives 400 with no exporter call (route.ts:95-114; R6). readLesson
+  re-checks the join with assertSafePath (lib/filesystem.ts:177).
+- Errors: every body is a static string; paths go only to console.error (route.ts:53, 83, 121,
+  133, 161). R5 and R10 pin no-path-in-body.
+- Filename: built locally, reduced to `[a-z0-9-]` plus a fixed extension (route.ts:18-32, 139);
+  no quote, CR, LF, slash, backslash or dot-run can reach the header; no lesson content reaches
+  a header or a path (R8, U6).
+- Client: one object URL created and revoked, anchor removed (control :101-112; U2); server
+  error text rendered as escaped React text (:152); 0 hits for dangerouslySetInnerHTML,
+  innerHTML, eval, new Function; client-side filename re-sanitized with a safe fallback (:35-55).
+- No `level-tests`, `measure/tracks`, `~/Desktop`, `fs.readFile` or `process.env` in the new
+  product files (independent grep, 0 hits; R7 asserts the same in-test). Secret scan of the
+  added dashboard lines: 0 hits.
+- Dependencies: no package or lock change; `npm audit` exits 0 with found 0 vulnerabilities.
+- A2: not applicable (no draft-to-published flip; grep of the delta for publish, draft, consent,
+  anonym: 0 hits). A6: not applicable (tracks.md names no resolved security state; Phase 3
+  Review B F1 stays Open in tech-debt.md and this delta does not touch the exporters).
+
+## Commands (no shell redirection anywhere)
+
+- `git rev-parse HEAD` twice: f9ac74cd5df15917f3071ed18c686183828c7cd5 both times.
+- `git diff --stat/--name-only 4cf29d00..f9ac74cd`: 8 paths, 1165 insertions, 5 deletions.
+- `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts --maxWorkers=1'`: exit 0, 1 file, 10 tests passed, no skip. Matches the Green record.
+- `cd dashboard && npm audit`: exit 0, found 0 vulnerabilities.
+- Greps as listed in the JSON `commands` array: all 0 hits; `route-matcher.js:19` confirms Next
+  decodes each param; the bundled docs cap bodies only for Server Actions and proxy buffering.
+
+## Findings
+
+No blocking finding. Four nonblocking observations, each with an ordinary repro, all D class
+under the PM cap (no wrong or unsafe user-visible output in the changed lines):
+
+- F1 [Nit] D: second decodeURIComponent at route.ts:59 (Next already decodes, route-matcher.js:19);
+  a project folder with `%` in its name answers 400. Same pattern as the compile route.
+- F2 [Nit] D: R8 mocks listLessons, so no route test drives a traversal id against the real
+  filesystem; confinement rests on inspection of assertSafePath. D19 names no falsifier for it.
+- F3 [Nit] D: no request body size limit on `await request.json()` (route.ts:66); Next caps
+  bodies only for Server Actions and proxy buffering. Localhost single-user exposure only.
+- F4 [Nit] D: no try/finally between createObjectURL and revokeObjectURL (control :101-112);
+  an exception mid-download leaks the object URL. Minor memory leak, not unsafe output.
+
+Full text and repros are in `review-b-p4-f9ac74cd.json`. The open manual browser checks of
+plan.md Tasks 5 and 6 remain the live proof that a real download completes; this role ran no
+browser and claims no download proof.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+commits: none (audit-only role; audited HEAD f9ac74cd5df15917f3071ed18c686183828c7cd5 confirmed current)
+tests_run: heavy-run route test exit 0 (1 file, 10 passed, no skip); npm audit exit 0 (0 vulnerabilities); independent greps all 0 hits
+files_changed: measure/runs/interactive_digital_export_20260408/review-b-p4-f9ac74cd.json; measure/runs/interactive_digital_export_20260408/review-b-p4-f9ac74cd.log
+plan_updates: none (audit-only role)
+known_failures: none
+handoff: PASS with four nonblocking D-class observations (F1 double decode, F2 no real-filesystem traversal row, F3 no body size limit, F4 object URL leak on exception); full text in review-b-p4-f9ac74cd.json; route to tech-debt at the orchestrator's disposition; the open manual browser checks remain the live download proof
+END_MEASURE_AGENT_RESULT

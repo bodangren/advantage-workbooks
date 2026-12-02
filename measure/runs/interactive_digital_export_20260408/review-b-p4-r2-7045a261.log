@@ -1,0 +1,131 @@
+# Review B — Phase 4 round 2: API Route & Dashboard UI fix delta (security and data handling)
+
+Run date: 2026-11-30.
+Role: review-b, kimi-code-plan-cn/kimi-for-coding (same route as round 1). Independent of Green
+(muse-spark-1.3-contributor), Red (opencode-go/hy4-flash-free#high) and the other Phase 4 reviewers.
+phase_base_sha: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4
+role_base_sha: f9ac74cd5df15917f3071ed18c686183828c7cd5 (the fix-round role base, from
+mid-red-p4-fix-f9ac74cd.log line 4; also this review's delta base)
+audited_head_sha: 7045a26137c858853b2d5fb956a7d8a0c9e1ac12 (git rev-parse HEAD at entry and again
+before this result; current)
+Round: 2 of Phase 4 (delta review of f9ac74cd..7045a261). Round 1
+(review-b-p4-f9ac74cd.json, pass with four nonblocking nits) is carried forward for unchanged
+lines. No CONTEST list was routed with this re-review, so no earlier finding is withdrawn or kept
+under the contest rule.
+
+## Scope and applicability
+
+security_applicability: yes. The delta modifies the Phase 4 export route, which test-strategy.md
+line 26 rates high because it takes user input and sets headers, and the new per-field metadata
+fallback changes how user-controlled project.json content reaches the HTML title, the SCORM
+manifest and the download filename. The review therefore inspects the new data flow. Immutable,
+report-only review; no product, test, plan or registry file was edited, and nothing was committed.
+
+Delta (git diff --name-only f9ac74cd..HEAD, 9 paths, 618 insertions, 4 deletions):
+`dashboard/app/api/projects/[projectId]/export/route.ts` (15 lines: the per-field metadata
+fallback plus a type import), `dashboard/app/projects/[projectId]/compile/page.tsx` (one
+flex-wrap class), the two new fix test files `dashboard/__tests__/export-fix-route.test.ts` and
+`dashboard/__tests__/export-fix-ui.test.tsx`, the Red and Green fix logs, plan.md,
+measure/tech-debt.md and measure/tech-debt-archive.md. Empty diff over `dashboard/package.json`
+and `dashboard/package-lock.json`. No exporter, template, schema, filesystem or print file changed.
+
+## The metadata fallback is safe
+
+route.ts:125-137 accepts project metadata only as a non-null, non-array object and each of
+seriesName, levelNumber and cefrLevel only as a string (seriesName also non-blank). Wrong-typed or
+array project.json content now yields the static constants 'Reading Advantage', '' and 'A1'
+instead of an 'undefined' title or a SCORM 500. The guards only narrow types; they add no new
+sink. The values reach the exporters only through the two existing call sites (route.ts:156 and
+:165), and the sinks are unchanged and re-verified at HEAD:
+
+- HTML document title: escapeHtml at dashboard/lib/exporters/html-exporter.ts:134 (nav titles at
+  :141). The raw {{{sentence}}} sink is the Phase 2 accepted design already in tech-debt, untouched.
+- SCORM manifest identifier, organization title and page titles: escapeXml at
+  dashboard/lib/exporters/scorm-exporter.ts:106-107 and :181-182.
+- Content-Disposition filename: buildExportFilename (route.ts:19-33) still receives the raw
+  metadata at :151, applies its own typeof string guards at :24-25, and reduces the base to
+  [a-z0-9-] plus a fixed extension, so the header value at :152 holds no quote, CR, LF, slash,
+  backslash or dot-run.
+
+No new path, header or filesystem use exists in the delta. The compile-route parity claim in the
+new comment holds: compile/route.ts:169-171 uses the same three fallback values. Cosmetic note:
+the filename uses the raw metadata while the title uses the guarded projectMeta, so the two can
+diverge for a non-string seriesName; both sides are safe.
+
+## Gate integrity, dependencies, scans
+
+The PROJECT_CHECKS_P4 path correction (plan.md) repairs a gate that could never pass: PROJECT_CHECKS
+starts with `cd dashboard` (plan.md line 15), so the old dashboard/-prefixed greps matched nothing
+and the && chain always failed. The corrected greps run against the same files with the same
+strings; the gate is repaired, not weakened. npm audit --prefix dashboard: found 0 vulnerabilities.
+Scans of the delta: 0 hits for publish/draft/consent/anonym and for secret-shaped tokens; the only
+dangerouslySetInnerHTML/readFileSync/process.env/level-tests hits are inside the new test files and
+are benign (a comment, WORKBOOKS_ROOT save/restore, and readFileSync of product source for class
+assertions). Thai scan (U+0E00 to U+0E7F) of the four changed dashboard files: 0 characters.
+
+A2 consent-blind publish gate: not applicable; the delta holds no draft-to-published flip and no
+publish path. A6 registry overstatement: satisfied; the measure/tracks.md row names no resolved
+security state, the new tech-debt row records the Phase 4 items (including this role's round-1
+F1 to F4 as B-F1 to B-F4) as Open, and the plan's W-META and W-TOOLBAR fix claims are backed by
+the adversarial fix tests, which this role ran green.
+
+## Commands
+
+- git rev-parse HEAD (7045a26137c858853b2d5fb956a7d8a0c9e1ac12, twice); git rev-parse --verify
+  f9ac74cd and 4cf29d00.
+- git diff --stat / --name-only f9ac74cd..HEAD (9 paths); git log --oneline f9ac74cd..HEAD
+  (4 commits: e13e78d8, 99d578ff, d8293e41, 7045a261).
+- git diff f9ac74cd..HEAD over the route, the page, plan.md and the two tech-debt files (full read);
+  empty diff over dashboard/package.json and dashboard/package-lock.json.
+- HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash
+  ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard
+  && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts
+  __tests__/export-fix-route.test.ts __tests__/export-digital-control.test.tsx
+  __tests__/export-fix-ui.test.tsx --maxWorkers=1' — no shell redirection; exit 0, 4 files,
+  21 tests passed, no skip. No full suite, per the brief.
+- npm audit --prefix dashboard — no shell redirection; found 0 vulnerabilities.
+- grep scans as listed in the JSON evidence (escaping sinks, forbidden patterns, Thai range,
+  role_base_sha lines, PROJECT_CHECKS prefix, compile-route parity, tracks.md row).
+- Reads: route.ts at HEAD (177 lines), both new test files in full, the exporter escape blocks,
+  review-b-p4-f9ac74cd.json, both fix-round role logs, plan.md Phase 4, measure/tech-debt.md
+  2026-11-30 rows, measure/tracks.md.
+
+## Findings
+
+Blocking: none. The delta narrows the attack surface and adds no unsafe output path.
+
+Nonblocking (all D; details in the JSON):
+- F1 (carried, unchanged lines): route.ts:60 double decodeURIComponent rejects percent-named
+  projects with a graceful 400; same as the sibling compile route. Open as B-F1 in tech-debt.
+- F2 (carried, unchanged lines): no real-filesystem traversal row for the route; R8 still mocks
+  listLessons, and the new fix test exercises metadata shapes only. Open as B-F2 in tech-debt.
+- F3 (carried, unchanged lines): route.ts:67 buffers the whole request body with no size limit;
+  self-inflicted memory use on a localhost single-user dashboard. Open as B-F3 in tech-debt.
+- F4 (carried, file untouched in this delta): the control's object URL revoke has no try/finally;
+  a minor memory leak, not unsafe output. Open as B-F4 in tech-debt.
+- F5 (new, this delta): export-fix-route.test.ts:121-155 runs the six metadata variants in one
+  `it`, so the first failing variant hides the rest; the failure message names the variant and a
+  full pass exercises all six. Split into one `it` per variant at the next change of the file.
+
+Verdict: pass. retry_recommendation: none. confidence: high.
+
+MEASURE_AGENT_RESULT
+schema_version: 1
+role: review-b
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+baseline_sha: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4
+role_base_sha: f9ac74cd5df15917f3071ed18c686183828c7cd5
+audited_head_sha: 7045a26137c858853b2d5fb956a7d8a0c9e1ac12
+status: complete
+result: pass
+summary: The per-field metadata fallback accepts project.json values only as strings with static safe fallbacks, reaches the title, manifest and filename only through the existing escapeHtml, escapeXml and [a-z0-9-] filename sinks, and adds no new path, header, filesystem or dependency surface; the gate path correction repairs a gate that could never pass; A2 not applicable and A6 satisfied; the four round-1 nits persist unchanged and one new test-shape nit is added, all nonblocking.
+blocking_findings: 0
+nonblocking_findings: 5
+security_applicability: yes
+tests_run: heavy-run.sh vitest 4 files 21 passed 0 skipped; npm audit 0 vulnerabilities
+artifact_json: measure/runs/interactive_digital_export_20260408/review-b-p4-r2-7045a261.json
+artifact_log: measure/runs/interactive_digital_export_20260408/review-b-p4-r2-7045a261.log
+retry_recommendation: none
+confidence: high
+END_MEASURE_AGENT_RESULT

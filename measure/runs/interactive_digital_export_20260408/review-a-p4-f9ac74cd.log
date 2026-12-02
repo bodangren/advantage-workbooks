@@ -1,0 +1,90 @@
+# Review A — Phase 4: API Route & Dashboard UI
+
+Run date: 2026-11-30.
+Role: review-a, minimax-cn-coding-plan/MiniMax-M3.1-Flash (subscription). No coder delegation.
+phase_base_sha: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4
+role_base_sha: f9ac74cd5df15917f3071ed18c686183828c7cd5 (HEAD at the start of this role)
+audited_head_sha: f9ac74cd5df15917f3071ed18c686183828c7cd5
+Result JSON: measure/runs/interactive_digital_export_20260408/review-a-p4-f9ac74cd.json
+
+## Scope
+
+The audit covers the exact diff 4cf29d00..f9ac74cd:
+
+- dashboard/app/api/projects/[projectId]/export/route.ts (new)
+- dashboard/components/digital-export-control.tsx (new)
+- dashboard/app/projects/[projectId]/compile/page.tsx (2 lines)
+- dashboard/__tests__/export-route.test.ts (new, Red, unchanged since 89ee4dc7)
+- dashboard/__tests__/export-digital-control.test.tsx (new, Red, unchanged since 89ee4dc7)
+- measure/tracks/interactive_digital_export_20260408/plan.md (evidence lines)
+- measure/runs/interactive_digital_export_20260408/mid-red-p4-4cf29d00.log
+- measure/runs/interactive_digital_export_20260408/jr-green-p4-dc78ef63.log
+
+Input read: plan.md Phase 4 and the gate commands, test-strategy.md section 7 (D16 to D22, R1 to R10, U1 to U6, Q1 to Q10, 7.7 to 7.11), spec.md, the mid-red log, the Green log, the sibling compile route, dashboard/lib/filesystem.ts, dashboard/components/ui/select.tsx, and the Next.js 16 guides at dashboard/node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/route.md.
+
+## Verdict
+
+No wrong-output defect. The route and the control do what the spec says on the main paths. Six Major findings name gaps in the proof, and one gate command in plan.md cannot pass.
+
+The verdict is fail because test-strategy.md group U1 and the Select stub contract are not met, and the canonical gate command exits 2.
+
+## Verification run by this role
+
+Each test command ran once inside heavy-run.sh with TMPDIR=/home/daniebo/.cache/tmp.
+
+- GREEN_TEST_COMMAND (`npx vitest run __tests__/export-route.test.ts --maxWorkers=1`): exit 0, 1 file, 10 tests passed.
+- GREEN_UI_TEST_COMMAND (`npx vitest run __tests__/export-digital-control.test.tsx --maxWorkers=1`): exit 0, 1 file, 6 tests passed.
+- `npx tsc --noEmit` at HEAD: exit 0, no output.
+- PROJECT_LINT_P4 at HEAD: exit 0. `eslint -f json` lists 5 linted files with 0 messages, so the gate is not vacuous.
+- The full suite, the build, and `npm run lint` were not run by this role. The Green artifacts under ~/.cache/ide-p4-green/ show 215 files and 3823 tests passed, and the build output lists the route `/api/projects/[projectId]/export`.
+
+## Scratch probes
+
+The scratch copy is /tmp/opencode/ra-p4-scratch with a symlinked node_modules. No repository file was edited, staged, or committed. The scratch baseline is 16 tests passed.
+
+- Probe A: the compile page lost the DigitalExportControl line. Both Phase 4 files still passed with 16 tests. The wiring has no coverage.
+- Probe B (mutant Q8): the route echoed the raw project id into the filename. R8 failed with the filename `weird/../proj.zip`. The plan claim that Q8 is killed holds.
+- Probe C (mutant Q9): the control skipped URL.revokeObjectURL. U2 and U3 failed with 0 revoke calls. The plan claim that Q9 is killed holds.
+- Probe D: the control ignored the Content-Disposition filename. U2 and U3 failed with `export.zip` and `export.html`. The filename-from-header behaviour is pinned.
+- Probe E: a scratch test on useControllableState from @radix-ui/react-use-controllable-state with a controlled value of `html` passed. onValueChange does not fire for an unchanged value. The Select source at node_modules/@radix-ui/react-select/dist/index.mjs:80 uses that hook for the value state.
+- Probe F: the Export Digital button onClick became a no-op. The 6 control tests still passed. The button path has no coverage.
+- Probe G: the control called URL.createObjectURL with a dummy blob. The 6 control tests still passed. The downloaded bytes are unpinned.
+
+## Gate command check
+
+`PROJECT_CHECKS_P4` at plan.md:26 appends greps with `dashboard/` paths to `PROJECT_CHECKS`, which already runs `cd dashboard`. The inner cd holds for the whole shell, so the trailing paths resolve to `dashboard/dashboard`.
+
+Repro: `bash -c 'set -o pipefail; cd dashboard && true && grep -Fq "await params" dashboard/app/api/projects/*/export/route.ts'` exits 2 with No such file or directory. The same grep with a dashboard-relative path exits 0.
+
+`npx tsc --noEmit` at HEAD exits 0, so the path prefix is the only defect. The Green log at jr-green-p4-dc78ef63.log:78-81 records that Green ran a hand-split variant instead of the plan text. The plan still holds the broken command and the claim at plan.md:170 that PROJECT_CHECKS_P4 exits 0.
+
+## Guardrails checked
+
+- No diff in dashboard/lib/template-renderer.ts, dashboard/templates/primary_template.html, dashboard/templates/secondary_template.html, dashboard/lib/workbook-schema.ts, dashboard/lib/exporters, dashboard/package.json, or dashboard/package-lock.json.
+- The scan for `level-tests`, `measure/tracks`, and `~/Desktop` over the route, the control, and the compile page gave 0 hits.
+- Both Red test files carry no diff since 89ee4dc7. No `it.skip`, `it.todo`, `skipIf`, or `only` appears in them.
+- The Thai count over the eight changed files is 0.
+- The Next.js 16 route guide names `context.params` as a promise. The route awaits it. NextResponse is not deprecated in this version.
+
+## Findings
+
+Blocking findings: none. The shipped code returns the right status, headers, bytes, and filename, and the control downloads the response bytes.
+
+Nonblocking findings F1 to F10 sit in the result JSON. F1 to F4 are test-meaning gaps, F5 is the gate command defect, F6 is the duplicate Export Digital label, and F7 to F10 are Nits.
+
+## Known failures
+
+None in the audited code. The open gate task at plan.md:178 will fail on the plan's own PROJECT_CHECKS_P4 text until the path prefix is fixed.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+commits: none
+tests_run: GREEN_TEST_COMMAND exit 0 (10 passed); GREEN_UI_TEST_COMMAND exit 0 (6 passed); npx tsc --noEmit exit 0; PROJECT_LINT_P4 exit 0 with 5 files linted; scratch baseline 16 passed; probes A and F and G pass the suite with a broken wiring, an inert button, and a dummy blob; probes B and C and D fail as the strategy predicts; probe E passes; PROJECT_CHECKS_P4 shell probe exit 2
+files_changed: measure/runs/interactive_digital_export_20260408/review-a-p4-f9ac74cd.json; measure/runs/interactive_digital_export_20260408/review-a-p4-f9ac74cd.log
+plan_updates: none
+known_failures: none in the audited code; the open gate task at plan.md:178 fails on the plan's own PROJECT_CHECKS_P4 command text, which exits 2 because the trailing greps use dashboard paths after an inner cd dashboard
+handoff: no wrong-output defect was found in the route or the control, so the phase needs no Green product fix. The PM decides whether to order one bounded Red round for the four missing assertions (compile-page wiring, the Export Digital button path, the real downloaded bytes, and the real Radix retry path) and to fix the PROJECT_CHECKS_P4 path prefix in plan.md. The browser review at PROJECT_DEV_URL should open the download in a second browser, because the control revokes the object URL in the same tick as the anchor click.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,50 @@
+Phase 4 acceptance. Track interactive_digital_export_20260408. Phase 4: API Route & Dashboard UI.
+HEAD at entry and exit: 7045a26137c858853b2d5fb956a7d8a0c9e1ac12. Phase base: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4.
+Route: claude-agent/sonnet#xhigh. Canonical record: phase-acceptance-p4-7045a261.json (same folder).
+
+Prerequisites (all at the exact HEAD, status pass): review-a-p4-r2, review-b-p4-r2, review-c-p4-r2,
+adversarial-p4-r2, ux-browser-p4-r2 (suffix 7045a261). No test-only exception applies.
+
+Gates run by this role on the exact HEAD, each in one heavy-run (PROJECT_AUDIT without a wrapper):
+PROJECT_LINT_P4_EXIT=0
+PROJECT_CHECKS_P4_EXIT=0 (whole command; tsc, archiver ZipArchive import, template parse, route greps, level-tests scan)
+FOUR_PHASE4_TEST_FILES_EXIT=0 (4 files, 21 tests, no skip)
+PROJECT_COVERAGE_P4_EXIT=0 (2 files, 16 tests; route.ts 88.4 percent lines, digital-export-control.tsx 98.03 percent lines)
+PROJECT_TESTS_EXIT=0 (ONE run, no --exclude, no --changed: 217 files, 3828 tests, 1148.56 s)
+PROJECT_BUILD_EXIT=0 (route table lists /api/projects/[projectId]/export)
+PROJECT_AUDIT_EXIT=1 (1 critical: cross-spawn 7.0.0 - 7.0.6, GHSA-ghv9-86vm-4v8m, dev only through eslint,
+  published 2026-12-01T02:58Z; npm audit --omit=dev: 0 vulnerabilities; package files have no diff since b66d4587)
+Whole-dashboard npm run lint: exit 1, base list of 2 errors and 4 warnings in 4 files, none in a Phase 4 file.
+ESLint on the two fix test files with --max-warnings 0: exit 0.
+Verbose run of the two route test files: exit 0, 11 tests, R9 real wiring 36 ms, W-META 86 ms.
+
+Source scan (task 'Verify the exporter reads only dashboard-compiled lesson content'), run in dashboard/:
+grep -rIn 'level-tests\|measure/tracks\|~/Desktop\|/Desktop' app/api/projects/*/export components/digital-export-control.tsx app/projects/*/compile/page.tsx
+-> exit 1, 0 hits. The same patterns over lib/exporters and templates/digital -> 0 files. route.ts imports no fs and no path module.
+
+Plan truthfulness: the 6 [x] Phase 4 tasks cite 89ee4dc7, 5e066d5e, e13e78d8 and d8293e41. Each resolves, is an ancestor of HEAD,
+and holds the files its task names. The two original test files have no diff since 89ee4dc7. The two fix test files have no diff
+since e13e78d8. The exporters, the template, the print files, the schema and the package files have no diff since the phase base.
+
+Not run by this role: a dev server, a browser check, an extra file:// SCORM page open. A write of a scratch script under
+~/.cache/ide-p4-accept/ was denied by the permission layer, so no capture files exist there; each result was read from the tool output.
+xmllint: not run (absent, Phase 3 record). ADL XSD / SCORM Cloud: not run.
+
+Findings: 0 blocking. 8 nonblocking (N1 to N8) in the JSON. The three the checkpoint must act on:
+N1 PROJECT_AUDIT exits 1 on a new advisory outside this phase; record it as run, never as exit 0.
+N2 The SCORM manual task needs a split attribution (Phase 4 route download, Phase 3 page open) or a short file:// run on the retained zip.
+N3 The memory task needs real edits: the Phase 4 debt row sits outside the table at measure/tech-debt.md:41, round 2 items are missing,
+   and measure/lessons-learned.md needs the archiver and inlining notes inside 50 lines.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+commits: none
+tests_run: PROJECT_LINT_P4 exit 0; PROJECT_CHECKS_P4 exit 0; four Phase 4 test files exit 0 (21 tests); PROJECT_COVERAGE_P4 exit 0 (route.ts 88.4 percent lines, control 98.03 percent lines); PROJECT_TESTS exit 0 (217 files, 3828 tests); PROJECT_BUILD exit 0; PROJECT_AUDIT exit 1 (new dev-only advisory, not caused by this phase); whole-dashboard npm run lint exit 1 (base list of 2 errors and 4 warnings, none in this phase)
+files_changed: measure/runs/interactive_digital_export_20260408/phase-acceptance-p4-7045a261.json; measure/runs/interactive_digital_export_20260408/phase-acceptance-p4-7045a261.log
+plan_updates: none
+known_failures: PROJECT_AUDIT exit 1 on GHSA-ghv9-86vm-4v8m (cross-spawn 7.0.6 via eslint, dev only, published 2026-12-01, no package file changed in Phase 4; omit-dev audit 0); whole-dashboard lint keeps its base list; SCORM lesson page file:// open not run in Phase 4 (Phase 3 record covers it); real touch tap not run; zip within 5 seconds not timed for 5 lessons; xmllint not run (absent); ADL XSD / SCORM Cloud not run
+handoff: Close Phase 4 with the checkpoint at HEAD 7045a261. Close the lint task with the scoped gates and the base lint list. Close the HTML manual task from ux-browser-p4-r2-7045a261 and write 'real touch tap: not run'. Close the SCORM manual task only with a split attribution (route download from the Phase 4 record, lesson page open from ux-browser-p3-b66d4587 on unchanged exporter bytes), or order a short file:// run on /tmp/opencode/ux2-downloads/ux2-fixture-series-1-0.zip. Close the level-tests task with the scan command and 0 hits, and the build task with this PROJECT_BUILD exit 0. Do the memory edits of N3 and add the audit advisory as a Low debt row. Record PROJECT_AUDIT as exit 1 with its cause and never as exit 0; the orchestrator decides whether a separate dependency fix (npm audit fix, a lockfile commit) runs before or after the checkpoint, and a lockfile commit before it moves HEAD and voids the exact-HEAD results. Stage explicit paths only: not dashboard/AGENTS.md, dashboard/raw.json, the root files '--help' and '-.png', or other tracks' files. The uncommitted plan.md marker change belongs to this track's checkpoint.
+END_MEASURE_AGENT_RESULT
