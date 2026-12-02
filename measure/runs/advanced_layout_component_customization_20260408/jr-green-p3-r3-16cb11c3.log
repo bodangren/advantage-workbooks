@@ -1,0 +1,49 @@
+measure jr-green Phase 3 remediation r3 (role_base_sha 16cb11c32ea2fb1d3303ebedf16e4f6f94e805b0, phase_base_sha 3ad57e68)
+Track advanced_layout_component_customization_20260408. Route opencode-go/muse-spark-1.3-contributor.
+Date 2026-12-03. No coder delegated. This round fixes Review A F7 (W1, fit regression on tall grids) and Review C's print-gate throw (R2), plus Review A F9 (lint wording). Review B passes. F8 (mask overreach) and the Review C nits (bullet plus number, 4.59 mm wide-grid cells) go to tech debt, untouched.
+
+Work (implementation commit 5e266f4db5864df50d648b56175f6fc79d544311)
+Message: fix(templates): crossword always fits one page; print check runs clean (track_id: advanced_layout_component_customization_20260408). 4 files: template-renderer.ts (M), shared/crossword.html (M), print-check script (M), section-order-crossword-fit.test.ts (A).
+
+R1 (Review A F7): fit always wins.
+- crosswordCellMm is replaced by the exported crosswordFit, which returns cell_mm, clue_pt (8 or 7), total_mm, and grid_w_mm. The 5 mm minimum applies only when header, grid, and clue block still fit at 5 mm; otherwise the largest fitting cell wins (no floor below fit). When the clue block alone leaves too little height, the clue text steps from 8pt to 7pt before the cells shrink further. clueLineCount (now exported) estimates lines at 38 chars per line; the height budget is 22 header plus 10 heading plus 5.0 or 3.3 mm per line.
+- The partial renders the computed size: the clue block carries style="font-size: {{crossword.pt}}pt" (8 or 7); the td font fix from r2 stays (rows equal the cell).
+- New test section-order-crossword-fit.test.ts (English only, pure ASCII): Review A's exact input (20 listed words, title Synthetic 254) renders a 26 by 59 grid; the computed total is at most 245 mm and the width at most 170 mm. The same input with 60-char definitions also fits. The rendered partial carries the computed cell size and clue text size in all three looks.
+- No Red test pins the dark fill or the clue placement (verified by grep in r2; unchanged since).
+
+R2 (print-gate throw): cause and fix.
+- Symptom: `page.evaluate: Error: item doesn't belong to list at List.remove ... Breaks.onDeclaration` in Paged.js 0.4.3, always at the secondary project's first pagination, in 3 of 3 review-C attempts and in 1 of my runs (r3-run3).
+- Reproduction: the saved secondary HTML paginated in a loop threw 3 of 12 times with the real network path (loop.mjs), 0 of 8 with fonts blocked, and 0 of 8 with an empty font stylesheet. A 30-iteration control run stayed clean once the trigger was removed.
+- Cause: the secondary template @imports Google Fonts. The fetched font stylesheets arrive over the network at variable times and race Paged.js 0.4.3's stylesheet walk: Breaks.onDeclaration removes an already-removed break declaration (List.remove throw). The cq and classic templates have no @import, so they never throw. The compiled books embed every used family (Merriweather, Open Sans, Sarabun) as data URLs; the only family requested but never used is Caveat. The external CSS is therefore redundant for the measured output.
+- Fix (script only, no product change; the template head cannot change without breaking the byte guard): paginate() aborts fonts.googleapis.com and fonts.gstatic.com, so every run pages the identical embedded fonts deterministically. This hides no real Paged.js error: a failure on product markup still throws and fails the gate. Stage labels (stage:<project>:compile/paginate) were added for attribution, plus a --dump-html diagnostic flag.
+- Result: two consecutive full gate runs pass (r3b-run1, r3b-run2: 84 checks each, K1-K4 fail as expected), then a third consecutive pass, with identical grid measurements across runs.
+
+F9: the gate evidence line now says npm run lint equals the base list (2 errors, 4 warnings outside the track). Pinned test counts were already moved out of plan.md in r2; the r3 evidence lines name only the fix commit.
+
+Gates (each in ONE heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp)
+- GREEN_TEST_COMMAND plus both new test files: exit 0, 8 files, 114 tests, 0 failed, 0 skipped. tsc exit 0 in the same chain. eslint on the renderer, print script, and both new tests: --max-warnings 0, exit 0.
+- GUARD_TEST_COMMAND included above, exit 0.
+- npm run lint: exit 1 with exactly the base list (2 errors, 4 warnings in the same 4 files).
+- PROJECT_TESTS full suite in ONE run on the fix commit, no exclude: exit 0, 230 files, 4050 tests.
+- P3_AFFECTED_TESTS: all 24 files ran inside PROJECT_TESTS and pass.
+- Phase 3 greps (THAI_GREP_P3, ASCII_GREP_P3 now covering both new test files, TRIPLE_GREP, STEP_GREP, SKIP_GREP_P3): all exit 1 with no output. HBS_FIND and RESIDUE_CHECK print nothing.
+- REAL_COMPARE on the fix commit: real_lesson_files 73, real_cases 219, real_errors 0, real_mismatch 0, digests equal (1a73845b911e4bb38c675c1fceb44342c4d6db156443ec0e4c333baeea6a3d12).
+- PRINT_CHECK: three consecutive full passes, exit 0 each. 12 lessons x C1-C7 all pass (84 checks per run). Grid sizes read from the pages: main 22x24 at 158.8x173.2 mm with clues at 8pt, big 26x32 at 141.1x173.6 mm with clues at 7pt, tall 18x35 at 92.8x180.3 mm with clues at 7pt, wide 37x17 at 170.0x78.3 mm with clues at 8pt; content box 170x245 in every project. K1-K4 all fail as expected. checks_failed 0, controls_failed_as_expected 4, port_3127_closed: yes (ss shows nothing after each run). Summary: print-check-p3-summary.json, 8 screenshots per run.
+- No Red file changed since red_sha dc77bda9; guard files unchanged since guard_sha 5f9f5ebc. Thai lines byte-identical: primary line 1556 and secondary line 1236, hashes f1ba30ff374329e1d41df35acefbf1c1b9d59166f55be4d99856aa047cb11e4a and 90b77486238fd1792f3efbc358089f066314281df10f8d416e237a8d315961fb (same as rounds 1 and 2).
+- Moved counts (F2 follow-up): six-file suite 103/103 in round 1 (109 with the mask test; 114 with both new tests in r3); PROJECT_TESTS 228/4039 in round 1 and r2 (229/4040 with the mask test; 230/4050 in r3); REAL_COMPARE 73 files 219 cases mismatch 0 every round; first print check 72 checks 3 controls 55 pages; r2 print check 84 checks 4 controls 48 pages; r3 print check 84 checks 4 controls per run, three consecutive passes.
+
+New files for reviewers: dashboard/__tests__/section-order-crossword-fit.test.ts. Changed: template-renderer.ts (crosswordFit, clueLineCount export, clue_pt), shared/crossword.html (computed clue font size), print-check script (hermetic font abort, C7 non-vacuous when listed but missing, stage labels, --dump-html flag, K4 anchor fix for the new div markup).
+
+Closeout metadata: plan.md Phase 3 tasks keep [x]; r3 evidence lines under the renderer, partials, gate, and print-check tasks name the fix commit; F9 wording fixed. Manual Verification stays [ ] (the [~] marker used during this round is reverted before the result).
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates
+commits: 5e266f4db5864df50d648b56175f6fc79d544311
+tests_run: GREEN 8 files 114 tests; PROJECT_TESTS 230 files 4050 tests; REAL_COMPARE mismatch 0; PRINT_CHECK 84 checks 4 controls x3 consecutive passes
+files_changed: dashboard/lib/template-renderer.ts dashboard/templates/partials/shared/crossword.html dashboard/scripts/print-check-section-order.mjs dashboard/__tests__/section-order-crossword-fit.test.ts
+plan_updates: r3 evidence lines under four Phase 3 tasks naming the fix commit; F9 lint wording fixed; Manual Verification left [ ]
+known_failures: none
+handoff: R1 fixed — fit always wins: the 5 mm floor applies only when everything fits at 5 mm; otherwise the largest fitting cell is used (Synthetic 254: 26x59 at about 2.9 mm cells; tall 35-row at about 5.2 mm with 7pt clues; wide 37 columns at 4.6 mm). Clue text steps 8pt to 7pt first; the partial renders the computed size. The new fit test asserts the 245/170 mm bounds for the review input and its 60-char variant and the wiring in all three looks. R2 fixed and root-caused — the secondary template's Google Fonts @import arrives over the network at variable times and races Paged.js 0.4.3's break processing (List.remove throw), always at the secondary pagination; reproduced in a loop (3/12) and in-gate (r3-run3). The print script now aborts font requests: every used family is embedded as data URLs, so rendering is unchanged and runs are deterministic (three consecutive 84/84 passes, identical grid rects). Stage logs attribute any future throw. Thai lines unchanged (hashes in this log). No Red or guard file changed. The user question from the brief: none; defaults used (fit-wins sizing, abort-based hermetic fonts).
+END_MEASURE_AGENT_RESULT
