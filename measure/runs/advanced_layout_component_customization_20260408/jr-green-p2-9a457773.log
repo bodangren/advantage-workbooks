@@ -1,0 +1,147 @@
+Measure Green log - Phase 2: Activity Generators
+Track: advanced_layout_component_customization_20260408
+Phase: Phase 2: Activity Generators [phase_base_sha: 0c1819fe]
+Role: jr-green (measure Jr Green-phase subagent)
+Role base sha: 9a4577732fcbeffc8420e7726a2c708d69c0b979
+Implementation commit: 98f30edccd4ab5a3b06affed4ca1c77732fd2dd1
+Green HEAD after the plan-evidence commit: see "Green HEAD" below
+Red model of this phase: opencode-go/muse-spark-1.3-contributor#high
+Red commit of the tests: 62d1ec63 (byte-equal to HEAD, verified)
+Coder model: none. The Green role wrote the three modules.
+
+1. Targeted Red rerun before the change (true Red)
+Command: cd dashboard && CI=true npx vitest run lib/activities/__tests__/seeded-random.test.ts
+  lib/activities/__tests__/crossword-generator.test.ts lib/activities/__tests__/word-search-generator.test.ts --maxWorkers=1
+Exit: 1. The three files failed at file level on the unresolved import of ../seeded-random,
+  ../crossword-generator, and ../word-search-generator. No test ran.
+Reason for the failure: the three modules did not exist at the role base. The failure is the
+  expected true Red of the strategy section 5.5, so the implementation proceeded.
+
+2. What the Green role wrote
+- dashboard/lib/activities/seeded-random.ts
+  hashString(text) is FNV-1a 32-bit over the UTF-16 code units and returns an unsigned integer.
+  mulberry32(seed) is the standard algorithm. Each factory keeps its state in its own closure.
+- dashboard/lib/activities/crossword-generator.ts
+  generateCrossword(vocabulary, seed) returns { grid, clues_across, clues_down, width, height }.
+  The longest eligible word goes across the top row. Every next word interlocks at a shared
+  letter, with at most 50 placement attempts per word. A word with no place is skipped.
+  The grid holds one upper-case letter per cell and an empty string per empty cell. The clue is
+  the definition cut at 60 characters, taken raw. The numbering scans the grid row by row and
+  gives one number to a cell that starts an across entry or a down entry.
+- dashboard/lib/activities/word-search-generator.ts
+  generateWordSearch(vocabulary, seed, gridSize = 15) returns { grid, words }. The words run
+  across or down a square grid, with at most 20 positions per word. The cells that no word
+  covers hold a filler letter from the seeded source. A size of zero gives an empty grid.
+- Both generators call mulberry32(hashString(seed)). No generator reads an unseeded source.
+
+Decisions taken inside the strategy:
+- A word is eligible when its trimmed text matches /^[A-Za-z]{2,}$/ (P2-D1). The check runs on
+  the trimmed text before upper-casing, so the letter sharp s is skipped.
+- The empty cell of the crossword grid is an empty string (P2-D2).
+- The export names, the hash, and the mulberry32 source follow P2-D3.
+- The crossword keeps the printed crossword rules: every row of letters and every column of
+  letters is one entry, and no letter touches another entry except at a crossing. The clue
+  lists therefore hold exactly the maximal runs of the grid.
+- A later copy of a word keeps neither the word nor the clue (P2-D5). The clue is the
+  definition cut at 60 characters, without a trim, an escape, or an ellipsis (P2-D6).
+- The word search keeps a fixed square grid and skips a word that is longer than the grid
+  (P2-D7).
+- The eligibility helper is written twice, once per generator, so the phase adds only the
+  three files that the plan names.
+
+3. Gate commands (each in ONE heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp)
+Wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "<cmd>"
+
+GREEN_TEST_COMMAND (the Phase 2 RED_TEST_COMMAND, the same command)
+  cd dashboard && CI=true npx vitest run lib/activities/__tests__/seeded-random.test.ts
+    lib/activities/__tests__/crossword-generator.test.ts
+    lib/activities/__tests__/word-search-generator.test.ts --maxWorkers=1
+  Exit: 0. Test Files 3 passed (3). Tests 54 passed (54). No skipped test.
+
+PROJECT_TSC
+  cd dashboard && npx tsc --noEmit
+  Exit: 0. No error.
+
+PROJECT_LINT, the file list of the phase
+  cd dashboard && npx eslint lib/activities/seeded-random.ts lib/activities/crossword-generator.ts
+    lib/activities/word-search-generator.ts lib/activities/__tests__/seeded-random.test.ts
+    lib/activities/__tests__/crossword-generator.test.ts
+    lib/activities/__tests__/word-search-generator.test.ts --max-warnings 0
+  Exit: 0. No warning and no error.
+
+PROJECT_LINT, the whole project
+  cd dashboard && npm run lint
+  Exit: 1. The problem list equals the base list of test-strategy.md section 2: 2 errors and
+  4 warnings in 4 files (__tests__/plan-level-bank-5-9.test.ts, __tests__/quest-cover-template.test.ts,
+  app/review/sheet/[book]/page.tsx, vitest-jest-dom.d.ts). No file of this track appears in the list.
+
+PROJECT_COVERAGE
+  cd dashboard && CI=true npm run test:coverage
+  Exit: 0. Test Files 222 passed (222). Tests 3936 passed (3936). The run was not narrowed.
+  The run used a wide terminal so the text table shows the whole file name of every file.
+  line coverage of seeded-random.ts: 100
+  line coverage of crossword-generator.ts: 97.32
+  line coverage of word-search-generator.ts: 100
+  The % Lines column of the text-table row that carries each file name. The folder row of
+  lib/activities reads 98.09. Every named module is above the floor of the strategy, so no
+  gap test file was needed and no Red file changed.
+
+PROJECT_TESTS
+  cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run --maxWorkers=1
+  Exit: 0. Test Files 222 passed (222). Tests 3936 passed (3936). One run, no filter, no exclude.
+
+Phase 2 artifact checks (run in dashboard/)
+  RANDOM_GREP:         exit 1, no output. Pass.
+  RANDOM_GREP_CONTROL: exit 0. The one hit sits under lib/activities/__tests__/seeded-random.test.ts. Pass.
+  SKIP_GREP:           exit 1, no output. Pass.
+  ASCII_GREP:          exit 1, no output. Pass.
+  THAI_GREP:           exit 1, no output. Pass.
+
+4. Red test files and the phase diff
+- git diff --stat 62d1ec63 HEAD -- dashboard/lib/activities/__tests__ : 0 files. The Red test
+  files and the Red fixtures are byte-equal to the Red commit.
+- git diff --name-only 0c1819fe HEAD -- dashboard : 8 paths, all under dashboard/lib/activities/.
+  templates/, template-renderer.ts, workbook-schema.ts, lesson-generator.ts, package.json, and
+  package-lock.json have no diff.
+- git diff --stat 0c1819fe HEAD -- dashboard/package.json dashboard/package-lock.json : 0 files.
+  The phase adds no npm dependency.
+- The three new files hold no non-ASCII byte (ASCII_GREP exit 1). No lesson JSON and no template
+  was read. Every full-suite output was filtered for the Thai block before it was read.
+- The worktree of the F9 print test was removed after the run. git worktree list holds one entry.
+
+5. Behaviour probe (a scratch script outside the repo, counts only)
+- Crossword over VOCAB_8 with 25 seeds: at least 7 entries on every seed, mean 7.92 entries,
+  25 distinct grids, largest grid 14 by 14.
+- Crossword over VOCAB_15 with 25 seeds: at least 10 entries on every seed, mean 13.28 entries,
+  25 distinct grids, largest grid 22 by 21.
+- Word search over VOCAB_8 with 25 seeds: all 8 words placed on every seed at size 15, at least
+  7 words at size 10, 25 distinct grids.
+- Two different seeds give two different grids for both generators.
+The floors of CW3 and WS3 of the strategy hold with a margin.
+
+6. Anti-patterns check (measure/anti-patterns.md, before the commit)
+- A5: every command named above exited 0, except npm run lint, which exits 1 with the documented
+  base list. No count is pinned in plan.md. The coverage numbers live in this log only.
+- A6: measure/tracks.md is untouched. No resolution is claimed there.
+- A7: no filter was weakened. The Red exclude of the Red window is gone. The full suite ran with
+  no filter and no exclude.
+- No fabrication: this round has no human-gated task, so no [b] marker is needed.
+
+7. Plan update (commit 2, a separate plan-evidence commit)
+- The Phase 2 implementation task and the Phase 2 coverage task flip [~] and [ ] to [x], each with
+  the implementation commit 98f30edc and one indented evidence line that cites this log.
+- The Phase 2 Manual Verification task stays [ ].
+
+Green HEAD: 98f30edccd4ab5a3b06affed4ca1c77732fd2dd1 plus the plan-evidence commit of this log.
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 2: Activity Generators [phase_base_sha: 0c1819fe]
+commits: 98f30edccd4ab5a3b06affed4ca1c77732fd2dd1 (the three modules under dashboard/lib/activities/); the plan-evidence commit of plan.md and this log follows separately
+tests_run: GREEN_TEST_COMMAND exit 0 (3 files, 54 tests, no skipped test); tsc exit 0; eslint on the three modules and the three Red test files exit 0; npm run lint equals the base list (2 errors, 4 warnings, 4 files outside the track); PROJECT_COVERAGE exit 0 with the full suite and the per-module line coverage recorded above; PROJECT_TESTS exit 0 with the full suite (222 files, 3936 tests, one run, no exclude); RANDOM_GREP exit 1; RANDOM_GREP_CONTROL exit 0 with the one hit under __tests__; SKIP_GREP, ASCII_GREP, and THAI_GREP exit 1
+files_changed: dashboard/lib/activities/seeded-random.ts; dashboard/lib/activities/crossword-generator.ts; dashboard/lib/activities/word-search-generator.ts; measure/tracks/advanced_layout_component_customization_20260408/plan.md; measure/runs/advanced_layout_component_customization_20260408/jr-green-p2-9a457773.log
+plan_updates: the Phase 2 implementation task and the Phase 2 coverage task are [x] with commit 98f30edc and one evidence line each; the Phase 2 Manual Verification task stays [ ]; no other task and no registry changed
+known_failures: none; npm run lint exits 1 with the documented base list of 4 files outside this track, and that is the base state rather than a failure of this phase
+handoff: the three modules of Phase 2 are in place and every gate of the phase passes on commit 98f30edc. The Red tests are byte-equal to 62d1ec63 and the phase adds no test file, so the coverage gap task needed no new file. The phase diff touches only paths under dashboard/lib/activities/. Phase 3 binds to the exports of P2-D3 (generateCrossword, generateWordSearch, CrosswordGrid, WordSearchGrid), to the empty string cell of P2-D2, to the numbering rule of P2-D4, and to the lesson_title seed. The renderer must pass the lesson_title as the seed. phase_base_sha 0c1819fe is immutable. The Green HEAD advances with the plan-evidence commit. The unrelated modified and untracked files of other tracks (measure/runs/primary_v2_look_20261020, video/storytime-song/scripts/render.mjs, dashboard/AGENTS.md, dashboard/raw.json, measure/runs/green-s5g7-manifest.txt) were left untouched and unstaged.
+END_MEASURE_AGENT_RESULT
