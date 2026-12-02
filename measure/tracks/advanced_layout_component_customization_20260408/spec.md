@@ -6,11 +6,10 @@ Author model: unknown (2026-04-08); revision 2026-12-02 by claude-agent/sonnet a
 
 The print templates render 13 numbered lesson sections in a fixed order for every lesson. The templates are `dashboard/templates/primary_template.html` and `dashboard/templates/secondary_template.html`. Each section has a hard-coded number from 1 to 13. A content author cannot reorder or remove a section. A content author cannot add a new activity type without a change to a template.
 
-This track adds a **Section Builder**. The Section Builder is a drag-and-drop panel in the lesson editor. The author uses it to set the section sequence of one lesson. The track also adds three new printable activity types:
+This track adds a **Section Builder**. The Section Builder is a drag-and-drop panel in the lesson editor. The author uses it to set the section sequence of one lesson. The track also adds two new printable activity types:
 
 - **Crossword Puzzle**: generated from the lesson vocabulary.
 - **Word Search Grid**: generated from the lesson vocabulary.
-- **Match-the-Image**: the student draws lines between pictures and vocabulary words. The pictures come from `article_images` in the lesson JSON.
 
 The Section Builder edits a new optional `section_order` array in the lesson schema. A lesson without `section_order` renders exactly as it does today.
 
@@ -55,7 +54,7 @@ The per-book wrapper sections are outside this track. They are the cover, title 
     "deep-reading-notes", "collect-sentences", "comprehension-check", "short-answer",
     "vocabulary-practice", "sentence-practice", "writing-practice",
     "language-questions", "lesson-reflection",
-    "crossword", "word-search", "match-image",
+    "crossword", "word-search",
   ] as const;
 
   section_order: z.array(z.enum(LESSON_SECTION_IDS)).min(1)
@@ -71,10 +70,9 @@ The per-book wrapper sections are outside this track. They are the cover, title 
 - A lesson without `section_order` renders byte-equal to the output of the current templates. A regression test on the existing fixtures proves this.
 - A lesson with `section_order` renders the listed sections in the listed order.
 - Lesson sections that are not listed are omitted.
-- The three new types (`crossword`, `word-search`, `match-image`) render only when they are listed.
+- The two new types (`crossword`, `word-search`) render only when they are listed.
 - The section numbers renumber sequentially from 1 in the rendered order. A listed section keeps its number slot even when its content is empty (for example a lesson with no comprehension questions).
 - The lesson header always renders first. The end pages always render last.
-- The `match-image` section renders nothing when the lesson has too few images or vocabulary items (see requirement 6). The next section takes its number.
 
 ### 3. Compiler Integration (mechanism)
 
@@ -84,13 +82,13 @@ Files that change:
 
 - `dashboard/templates/primary_template.html`: the 13 `<section>` blocks (lines 1551 to 2379) move into partials. The template keeps the `<head>`, the CSS, the lesson header, the end pages, and a loop over the section list.
 - `dashboard/templates/secondary_template.html`: the 13 `<section>` blocks (lines 1189 to 1915) move into partials. The template keeps the same parts as the primary template.
-- `dashboard/lib/template-renderer.ts`: registers the partials. Builds the ordered section list. Calls the generators for the three new types.
+- `dashboard/lib/template-renderer.ts`: registers the partials. Builds the ordered section list. Calls the generators for the two new types.
 
 New files:
 
 - `dashboard/templates/partials/primary/<section-id>.html`, 13 files.
 - `dashboard/templates/partials/secondary/<section-id>.html`, 13 files.
-- `dashboard/templates/partials/shared/crossword.html`, `word-search.html`, and `match-image.html`. Both print variants use these three files.
+- `dashboard/templates/partials/shared/crossword.html` and `word-search.html`. Both print variants use these two files.
 
 Rules for the mechanism:
 
@@ -119,22 +117,14 @@ Rules for the mechanism:
 - Output type `WordSearchGrid`: `{ grid: string[][], words: string[] }`. `words` lists only the words that the generator placed.
 - The partial `shared/word-search.html` renders a monospace table. The word list prints below the grid.
 
-### 6. Match-the-Image Generator (`dashboard/lib/activities/match-image-generator.ts`)
-
-- Export `generateMatchImageActivity(lesson: WorkbookLesson, seed: string): MatchImageActivity | null`.
-- The function returns `null` when the lesson has fewer than 3 `article_images` or fewer than 3 vocabulary items.
-- It selects up to 6 pairs. Each pair is `{ image_url: string, word: string }`. The pairs follow list order (index i of the images with index i of the vocabulary).
-- The word column order comes from a seeded shuffle.
-- The partial `shared/match-image.html` has two columns. The left column shows numbered images about 60 px tall. The right column shows lettered words in the shuffled order. The instruction line reads "Draw a line to match each image with the correct word."
-
-### 7. Seeded random source
+### 6. Seeded random source
 
 - Add `dashboard/lib/activities/seeded-random.ts`. It exports a small seeded PRNG factory (for example mulberry32) and a string hash that turns a seed string into a number.
 - No generator calls `Math.random`.
 - The renderer passes the seed. The lesson JSON has no id field. The seed is therefore the `lesson_title` of the lesson.
 - The same input gives the same grid. A reprint of the same lesson gives the same page.
 
-### 8. Section Builder UI (`SectionBuilder` component)
+### 7. Section Builder UI (`SectionBuilder` component)
 
 - Create `dashboard/components/lesson-editor/SectionBuilder.tsx`. It is a Client Component. Lesson-editor subcomponents live in that folder in PascalCase.
 - Render it in the lesson editor page `dashboard/app/projects/[projectId]/lessons/[lessonId]/page.tsx`.
@@ -147,14 +137,15 @@ Rules for the mechanism:
 - A change updates the in-memory lesson state. The existing "Save" button writes the lesson JSON to disk through `writeLesson` in `dashboard/lib/filesystem.ts`.
 - A "Reset to default" action removes `section_order` from the lesson. The next compile uses the default order.
 
-### 9. Section Builder Preview
+### 8. Section Builder Preview
 
 - A `section_order` change re-triggers the existing compile-and-render flow after a 500 ms debounce. The hook `dashboard/components/lesson-editor/useLessonEditor.ts` already debounces the preview with an `AbortController`. The change reuses that flow.
 
 ## Non-Goals
 
-- **Digital export parity.** The interactive digital export (`dashboard/lib/exporters/`, including `html-exporter.ts`, `scorm-exporter.ts`, and `dashboard/templates/digital/lesson-interactive.html`) ignores `section_order`. It keeps its fixed activity sequence. It does not render `crossword`, `word-search`, or `match-image`. A test pins this behavior.
-- Answer key or teacher guide pages for the three new activities. The teacher guide (`dashboard/lib/document-wrapper/sections/teacher-guide.ts`) does not change.
+- **Digital export parity.** The interactive digital export (`dashboard/lib/exporters/`, including `html-exporter.ts`, `scorm-exporter.ts`, and `dashboard/templates/digital/lesson-interactive.html`) ignores `section_order`. It keeps its fixed activity sequence. It does not render `crossword` or `word-search`. A test pins this behavior: the test compares the names and contents of the extracted entries, not the zip bytes.
+- Answer key or teacher guide pages for the two new activities. The teacher guide (`dashboard/lib/document-wrapper/sections/teacher-guide.ts`) does not change.
+- Match-the-Image is deferred until lesson images carry an author-set vocabulary link.
 - Diagonal word placement in the word search.
 - Duplicate section ids in one lesson.
 - A drag between different lesson editors.
@@ -168,7 +159,7 @@ Rules for the mechanism:
 - **Determinism:** all generators give the same output for the same input.
 - **No external DnD library.**
 - **No new CSS framework.** Use the existing Tailwind classes in the dashboard. The new partials use plain CSS in the style of the existing templates.
-- **Coverage:** `npm run test:coverage` shows more than 80% line coverage on `crossword-generator.ts`, `word-search-generator.ts`, `match-image-generator.ts`, `seeded-random.ts`, and `SectionBuilder.tsx`.
+- **Coverage:** `npm run test:coverage` shows more than 80% line coverage on `crossword-generator.ts`, `word-search-generator.ts`, `seeded-random.ts`, and `SectionBuilder.tsx`.
 - **TypeScript strict:** `npx tsc --noEmit` shows no error.
 
 ## Acceptance Criteria
@@ -180,9 +171,8 @@ Rules for the mechanism:
 - [ ] A drag inside the active column reorders it. After "Save", the lesson JSON holds the new order.
 - [ ] A drag of "Crossword" from the palette, then a compile, gives a page with a crossword grid and across and down clues.
 - [ ] A drag of "Word Search" from the palette, then a compile, gives a 15 by 15 grid with the vocabulary words inside.
-- [ ] A drag of "Match-the-Image" from the palette, then a compile, gives a two-column matching activity when the lesson has enough images.
 - [ ] A removal of a section from the active list, then a compile, omits the section.
-- [ ] The same lesson compiled twice gives the same crossword grid, word search grid, and match order.
+- [ ] The same lesson compiled twice gives the same crossword grid and word search grid.
 - [ ] The digital export of a lesson with `section_order` equals the digital export of the same lesson without it.
-- [ ] A scripted Paged.js print preview of one fixture lesson with `section_order` and the three new pages shows no clipped grid and no broken page break (record in the phase verification).
+- [ ] A scripted Paged.js print preview of one fixture lesson with `section_order` and the two new pages shows no clipped grid, no grid split across two pages, and no broken page break (record in the phase verification).
 - [ ] `npm run lint`, `npx tsc --noEmit`, `npm run test:run`, and `npm run build` pass.

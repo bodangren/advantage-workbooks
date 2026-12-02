@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "track setup",
+  "baseline_sha": "99f6e88d9fb760e43de8ec84eb5b3243882a99e6",
+  "audited_head_sha": "99f6e88d9fb760e43de8ec84eb5b3243882a99e6",
+  "status": "fail",
+  "summary": "The revision resolves the 14 earlier findings, including the recorded deviations. Two new defects can produce incorrect print output. Two other defects concern the tests.",
+  "paraphrase": {
+    "proposes": "Add an optional lesson section order that controls omission, sequence, and numbering in print. The editor lets an author change and save the order. Removing the field restores the previous output. The renderer uses one partial per section and seeded generators for three new activity types. Digital exports and book-level sections keep their current behavior.",
+    "current_system": "Each print template contains 13 inline numbered lesson sections in a fixed sequence. The primary look changes some titles but not the sequence. The lesson header and end pages surround the numbered sections. A separate document wrapper adds the book-level sections. The editor saves lesson JSON and previews changes with a debounced render request."
+  },
+  "blocking_findings": [
+    "F15 [Blocker] plan.md Phase 3 partial split: The instruction to replace every literal section number with {{number}} gives the primary comprehension section the first question number. Rationale: primary_template.html:1936-1945 renders its header inside each comprehension_questions. Use the parent section number for this header. Test the default and reordered primary sections.",
+    "F16 [Blocker] spec.md Requirement 6: The new positional pairing rule can associate an article picture with an unrelated vocabulary word. Rationale: ArticleImageSchema has a URL, caption, and article position, but no vocabulary link. The editor maintains the two lists independently. The printed instruction promises a correct match. Define a verified association rule and omit the activity when fewer than three valid pairs exist."
+  ],
+  "nonblocking_findings": [
+    "F17 [Major] plan.md Phase 3 digital export pin: The SCORM equality test does not distinguish ZIP bytes from entry contents. Rationale: The exporter does not set entry dates, and Archiver supplies the current time. Compare the names and contents of extracted entries as scorm-exporter.test.ts Z4 does.",
+    "F18 [Major] plan.md Phase 3 print check: The script checks grid dimensions but does not explicitly reject a grid that Paged.js splits into separate page fragments. Rationale: Each fragment can fit its page while the grid spans two pages. Check that each activity grid occupies one page, in addition to the dimension checks."
+  ],
+  "evidence": [
+    "HEAD at start and end of review: 99f6e88d9fb760e43de8ec84eb5b3243882a99e6. Revision bf746f25 is an ancestor. The reviewed spec and plan and relevant source files have no local changes.",
+    "The Thai filter counted zero Thai characters in spec.md and plan.md. Filtered in-memory copies of both print templates also contained zero Thai characters. The shell denied the requested cache-file writes. Only filtered in-memory copies reached the reviewer.",
+    "F1 withdrawn: Both filtered templates have STEP comments 1-13. The primary lines are 1551, 1585, 1650, 1822, 1864, 1889, 1933, 1999, 2050, 2095, 2133, 2262, 2291. The secondary lines are 1189, 1223, 1278, 1363, 1405, 1430, 1474, 1538, 1586, 1631, 1669, 1798, 1827. All titles and ids map to these sections. The spec defines omission, numbers, subsections, and end pages. The compile route and document wrapper confirm book-level separation. The new kebab-case ids are consistent with the enum.",
+    "F2 withdrawn: Requirement 3 and Phase 3 name primary/<id>, secondary/<id>, and shared/<id> partials at exact paths. getTemplate currently compiles one file per variant. prepareLessonData is the correct location for the ordered list. The new context defect is F15.",
+    "F3 withdrawn: Requirement 7 and Phase 2 name the seeded source and deterministic tests. The schema has lesson_title and no id. Two lessons can share the seed, but the vocabulary and images remain separate inputs. Repeated layouts for the same input are acceptable for print. Unique layouts across different lessons are not a stated requirement. The teacher guide has no puzzle answers, and the spec excludes them.",
+    "F4 withdrawn: The digital non-goal covers HTML and SCORM and excludes the three new activities. The digital template has fixed activity cards. Phase 3 pins this behavior for both exporters. F17 records a new test precision issue.",
+    "F5 withdrawn: Phase 3 starts with the pre-split hash guard and the renderer, activity, and digital tests before implementation. The SHA-256 approach avoids copying Thai text and is equivalent for the byte-equality guard.",
+    "F6 withdrawn: Phase 3 names a script, a full Paged.js compile, checks, artifact, and one heavy-run job. Phase 4 reuses the script. Phases 1 and 2 change no print layout. F18 records an additional check for page fragments.",
+    "F7 withdrawn: The Light gates section defines one Red/Green round and one review pass per phase, per the supplied PM decision. It keeps the manual verification tasks. The schema-first exception is bounded to Phase 1. Task 3 pins field retention and invalid input.",
+    "F8 withdrawn: Phase 1 names the VocabularyItem export next to VocabularyItemSchema, which exists in workbook-schema.ts.",
+    "F9 withdrawn: The plan and spec use dashboard/components/lesson-editor/SectionBuilder.tsx. That directory contains PascalCase editor components.",
+    "F10 withdrawn: The plan uses test:coverage, defined in dashboard/package.json, and records the changed-test inner-loop rule and full-suite gates.",
+    "F11 withdrawn: lesson-generator.ts:64 embeds WorkbookLessonSchema. ai-augmentor.ts:78 embeds PedagogicalContentSchema. The revision correctly excludes the latter.",
+    "F12 withdrawn: The stale Postgres parenthetical is absent. filesystem.ts:190-197 writes lesson JSON through writeLesson.",
+    "F13 withdrawn: The schema test now compares result.data.section_order with the input and checks invalid ids, duplicates, and empty arrays.",
+    "F14 withdrawn: Phase 3 uses SHA-256 files for byte equality and a separate presence-and-order assertion. No golden HTML or snapshot is required.",
+    "The plan has no pinned volatile test or repository counts. Its section counts, fixture sizes, and grid dimensions are requirements or deliberate test inputs. The template line ranges match the reviewed files.",
+    "F15 proof: primary_template.html:1936-1945 has a nested each context. A Handlebars probe gave section=1, parent=7, question=1 when section number was 7 and the first question number was 1. The literal plan replacement would break the hash guard.",
+    "F16 evidence: workbook-schema.ts:59-73 defines ArticleImageSchema, and VocabularyItemSchema:3-8 has no image reference. ArticleEditor.tsx:29-42 adds and removes article images independently. Valid lesson data does not guarantee a correct positional match.",
+    "F17 evidence: scorm-exporter.ts:246-250 appends entries without dates. Archiver lib/utils.js:29-37 supplies new Date() by default. scorm-exporter.test.ts:329-335 compares extracted entry bytes.",
+    "Zoom-out: The design addresses per-lesson print composition in the existing renderer and editor. It introduces no new library. The existing editor debounce tracks lesson changes (useLessonEditor.ts:140-152)."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor bf746f25 HEAD",
+    "python3: Thai character count in spec.md and plan.md; Thai-filtered in-memory template inspection",
+    "Read the spec review standard, audit contracts, index, product, tech stack, workflow, revised spec and plan, and round 1 result.",
+    "git diff --name-only bf746f25 HEAD -- relevant track and renderer paths; git status --short -- relevant paths",
+    "Filtered source inspection: schema, renderer, lesson generator, augmentor, filesystem, compile route, document wrapper, editor, exporters, digital template, teacher guide, and tests.",
+    "cd dashboard && node -e <Handlebars probe of nested section number context> (section=1, parent=7, question=1)",
+    "Inspect SCORM exporter append calls, Archiver dateify, and scorm-exporter.test.ts Z4."
+  ],
+  "changed_files": [
+    "measure/runs/advanced_layout_component_customization_20260408/spec-review-r2-99f6e88d.json",
+    "measure/runs/advanced_layout_component_customization_20260408/spec-review-r2-99f6e88d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}

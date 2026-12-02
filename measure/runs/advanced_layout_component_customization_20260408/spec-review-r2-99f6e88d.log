@@ -1,0 +1,54 @@
+Spec review round 2
+Model: openai/gpt-6.2-sol
+Baseline and audited HEAD: 99f6e88d9fb760e43de8ec84eb5b3243882a99e6
+Verdict: FAIL
+
+### What this track proposes
+Add an optional lesson section order that controls omission, sequence, and numbering in print. The editor lets an author change and save the order. Removing the field restores the previous output. The renderer uses one partial per section and seeded generators for three new activity types. Digital exports and book-level sections keep their current behavior.
+
+### How the current system works, per this spec
+Each print template contains 13 inline numbered lesson sections in a fixed sequence. The primary look changes some titles but not the sequence. The lesson header and end pages surround the numbered sections. A separate document wrapper adds the book-level sections. The editor saves lesson JSON and previews changes with a debounced render request.
+
+### Findings
+- F15 [Blocker] plan.md Phase 3 partial split: The instruction to replace every literal section number with {{number}} gives the primary comprehension section the first question number. Rationale: primary_template.html:1936-1945 renders its header inside each comprehension_questions. Use the parent section number for this header. Test the default and reordered primary sections.
+- F16 [Blocker] spec.md Requirement 6: The new positional pairing rule can associate an article picture with an unrelated vocabulary word. Rationale: ArticleImageSchema has a URL, caption, and article position, but no vocabulary link. The editor maintains the two lists independently. The printed instruction promises a correct match. Define a verified association rule and omit the activity when fewer than three valid pairs exist.
+- F17 [Major] plan.md Phase 3 digital export pin: The SCORM equality test does not distinguish ZIP bytes from entry contents. Rationale: The exporter does not set entry dates, and Archiver supplies the current time. Compare the names and contents of extracted entries as scorm-exporter.test.ts Z4 does.
+- F18 [Major] plan.md Phase 3 print check: The script checks grid dimensions but does not explicitly reject a grid that Paged.js splits into separate page fragments. Rationale: Each fragment can fit its page while the grid spans two pages. Check that each activity grid occupies one page, in addition to the dimension checks.
+
+Round 1 dispositions
+- F1 withdrawn: All 13 ids map to the STEP comments in both templates. The revised rules cover omission, numbering, subsections, header, and end pages.
+- F2 withdrawn: The named partial paths and renderer list resolve the mechanism. F15 identifies a new context defect.
+- F3 withdrawn: Seeded generation and deterministic tests are specified. The schema has no id. Title collisions are acceptable for reproducible print; unique layouts are not required. Teacher-guide answers are excluded.
+- F4 withdrawn: The print-only rule covers both digital exporters. F17 identifies a test precision issue.
+- F5 withdrawn: The guard and tests precede the partial split. SHA-256 is appropriate because the templates contain Thai text.
+- F6 withdrawn: The named Paged.js script and heavy-run job are in Phase 3. Phase 4 reuses the script. F18 identifies a new test gap.
+- F7 withdrawn: The light-gate rules state one Red/Green round and review pass per phase. The Phase 1 exception is bounded and Task 3 tests the schema.
+- F8 withdrawn: Phase 1 adds the type export.
+- F9 withdrawn: The component path follows the existing convention.
+- F10 withdrawn: The coverage command and changed-test policy are correct.
+- F11 withdrawn: The lesson generator and augmentor claims match their schemas.
+- F12 withdrawn: The filesystem save rule replaces the stale Postgres parenthetical.
+- F13 withdrawn: The valid-case test now asserts retention.
+- F14 withdrawn: The hash guard and presence-and-order assertions replace the snapshot choice.
+
+Evidence
+- The revision is an ancestor of the audited HEAD. Relevant track and source files have no local changes.
+- spec.md and plan.md contain zero Thai characters. The shell denied the requested cache-file writes, so the template review used filtered in-memory copies. They contained zero Thai characters.
+- Both STEP sequences and the line ranges match the revised spec. The plan does not pin volatile test or repository counts.
+- Handlebars probe: section=1, parent=7, question=1. This confirms F15.
+- ArticleImageSchema and VocabularyItemSchema do not link images to words. ArticleEditor.tsx adds and removes images independently. This confirms F16.
+- Archiver supplies new Date() when no date is set. Existing SCORM test Z4 compares extracted entries, not archive bytes.
+- The JSON result lists each finding, the commands, and the detailed evidence.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: blocked
+track: advanced_layout_component_customization_20260408
+phase: track setup
+commits: none
+tests_run: none
+files_changed: measure/runs/advanced_layout_component_customization_20260408/spec-review-r2-99f6e88d.json, measure/runs/advanced_layout_component_customization_20260408/spec-review-r2-99f6e88d.log
+plan_updates: none
+known_failures: F15 primary comprehension section number; F16 unrelated image-word pairs; F17 SCORM equality precision; F18 page-fragment check
+handoff: F15 needs the parent number in the primary comprehension partial. F16 product question: How must Match-the-Image establish correct pairs? Options: A) explicit author-provided vocabulary-to-image links, omit if fewer than three valid pairs; B) match only verified existing image captions to vocabulary words, omit if fewer than three valid pairs; C) defer Match-the-Image. Recommend A. Escalate remaining findings to the orchestrator.
+END_MEASURE_AGENT_RESULT
