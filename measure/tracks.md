@@ -2,6 +2,10 @@
 
 This file tracks all major tracks for the project. Each track has its own detailed plan in its respective folder.
 
+- [~] **Track: Advanced Layout & Component Customization**
+  *Link: [./tracks/advanced_layout_component_customization_20260408/](./tracks/advanced_layout_component_customization_20260408/)*
+  Implement a drag-and-drop Section Builder in the lesson editor that lets content authors reorder, remove, and add activity sections per lesson. Adds three new printable activity types: auto-generated Crossword Puzzle, Word Search Grid, and Match-the-Image activity. All changes are stored in an optional `section_order` field on the lesson JSON; existing lessons without this field compile with the current fixed order unchanged.
+
 - [~] **Track: Interactive Digital Export (Blended Learning Expansion)**
   *Link: [./tracks/interactive_digital_export_20260408/](./tracks/interactive_digital_export_20260408/)*
   Export workbook lesson content to a SCORM 1.2 package (`.zip` with `imsmanifest.xml` and per-lesson interactive HTML pages with client-side answer checking) or a single self-contained standalone HTML file. Both formats render all activities interactively and work offline, bridging the physical workbook with self-paced digital learning.
@@ -157,10 +161,6 @@ This file tracks all major tracks for the project. Each track has its own detail
   *Note: Phase 4 integration tasks (manual browser testing) deferred - Playwright not installed in environment.*
 
 ## Future Roadmap
-
-- [ ] **Track: Advanced Layout & Component Customization**
-  *Link: [./tracks/advanced_layout_component_customization_20260408/](./tracks/advanced_layout_component_customization_20260408/)*
-  Implement a drag-and-drop Section Builder in the lesson editor that lets content authors reorder, remove, and add activity sections per lesson. Adds three new printable activity types: auto-generated Crossword Puzzle, Word Search Grid, and Match-the-Image activity. All changes are stored in an optional `section_order` field on the lesson JSON; existing lessons without this field compile with the current fixed order unchanged.
 
 - [ ] **Track: Localization & Thai-Market Teacher Support**
   *Link: [./tracks/localization_thai_market_20260408/](./tracks/localization_thai_market_20260408/)*

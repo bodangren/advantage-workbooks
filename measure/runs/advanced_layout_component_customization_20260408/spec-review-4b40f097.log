@@ -1,0 +1,73 @@
+spec-review log — advanced_layout_component_customization_20260408
+Round: 1
+baseline_sha: 4b40f0972faea95ab522ee5d13baa95c22514640
+audited_head_sha: 4b40f0972faea95ab522ee5d13baa95c22514640 (verified equal to HEAD at review start)
+Reviewer: measure-spec-review subagent, kimi-code-plan-cn/kimi-for-coding (non-Anthropic family per ra-quota pick; author model unknown, assumed Claude family)
+Thai gate: spec.md, plan.md, metadata.json, and all read files checked with grep -cP '[\x{0E00}-\x{0E7F}]'; primary_template.html and secondary_template.html each had 1 Thai line and were read only through a perl filter to stdout. No Thai text was read. A write of filtered copies to ~/.cache and /tmp/opencode was blocked by measure-guard; reads used filtered stdout instead.
+
+=== What this track proposes ===
+Add an optional section_order array to WorkbookLessonSchema so a content author can reorder, remove, and add activity sections per lesson. A SectionBuilder component in the lesson editor edits this array with vanilla HTML5 drag-and-drop and saves through the existing Save button. Three new printable activity types (crossword, word search, match-the-image) get generators in lib/activities/ and new Handlebars templates. The compiler honors section_order when present and falls back to the current fixed order when absent. A 500ms debounced preview re-render reuses the existing /api/render flow.
+
+=== How the current system works, per this spec ===
+Per the spec, the compiler produces a fixed per-lesson sequence of article, vocabulary, comprehension, vocab-match, vocab-fill, sentence order, and writing prompt, plus automatically generated back-matter (flashcards, spelling practice, self-assessment, teacher guide). The lesson editor edits lesson JSON and saves to disk through one Save button. A preview iframe re-renders through an existing debounced compile flow. Note: the real system differs from this description; see F1.
+
+=== Check 1: named files, modules, routes, functions, fields ===
+- dashboard/lib/workbook-schema.ts: EXISTS. WorkbookLessonSchema line 75; vocabulary line 83; article_images line 90; section_order MISSING (new, planned).
+- VocabularyItem type: MISSING as an export (only VocabularyItemSchema line 3). Finding F8.
+- dashboard/lib/ai-augmentor.ts: EXISTS; embeds PedagogicalContentSchema (line 78), not WorkbookLessonSchema. Finding F11.
+- dashboard/lib/lesson-generator.ts: EXISTS; embeds WorkbookLessonSchema via zodToJsonSchema (line 64).
+- dashboard/lib/template-renderer.ts: EXISTS; getTemplate() compiles ONE delegate from templates/primary_template.html or secondary_template.html; exports renderLessonTemplate, renderMultipleLessons. No per-section templates, no partials.
+- Compile entry points: app/api/projects/[projectId]/compile/route.ts EXISTS (renderMultipleLessons + wrapWorkbookDocument); app/api/render/route.ts EXISTS (single-lesson preview); lib/workbook-document-wrapper.ts EXISTS (per-book sections).
+- dashboard/templates/*.hbs: MISSING. templates/ holds primary_template.html, secondary_template.html, digital/lesson-interactive.html. The three new .hbs files are new AND a new pattern. Finding F2.
+- dashboard/lib/activities/: MISSING (new directory; consistent with lib/ layout).
+- app/projects/[projectId]/lessons/[lessonId]/page.tsx: EXISTS (173 lines; Save via validateAndSave; preview state).
+- components naming: top-level kebab-case; components/lesson-editor/ PascalCase. Finding F9.
+- lucide-react 1.77.0, @testing-library/react 16.3.2, jsdom: present in package.json / vitest.config.ts.
+- lib/document-wrapper/sections/teacher-guide.ts: EXISTS; renders vocabulary, comprehension Q&A, writing prompt; NO crossword answers. Finding F3.
+- lib/exporters/{html-exporter,scorm-exporter,shared-styles}.ts and templates/digital/lesson-interactive.html: EXIST; fixed activity-card order; no section_order. Finding F4.
+
+=== Check 2: fit with print pipeline and digital exporters ===
+The print template knows no section ids. Both print templates hardcode 13 sections with literal icon numbers 1-13. The spec's enum names 10 ids that map onto subsections, not sections. section_order needs a template restructure the spec does not describe (F1, F2). The digital export renders its own fixed activity-card sequence; the spec is silent on parity (F4).
+
+=== Check 3: monorepo overlap ===
+Read-only grep of ~/Desktop/reading-advantage-monorepo apps/ and packages/ for crossword, wordsearch, word_search, section_order, sectionOrder: zero hits. apps/workbooks is the older unused app with no activity generators. No platform feature is duplicated.
+
+=== Check 4: testability ===
+Acceptance criteria are mostly falsifiable. Red-first pairs exist in Phases 2 and 4. Violations: Phase 3 implements before tests (F5); the match-image shuffle test is probabilistic (F3); the Phase 1 compat test asserts only safeParse success (F13). Coverage command wrong (F10). No Paged.js print-preview step for the new templates (F6). Regression check offers an undecided either/or (F14). No fragile pinned counts found; 15x15, 6 pairs, 50 attempts, 60 chars are product parameters.
+
+=== Check 5: determinism and product risk ===
+No seed rule; plan specifies Math.random for word-search fill and Fisher-Yates shuffle; crossword attempt positions unspecified. Reprints of the same lesson would differ; the teacher-guide answer claim is unimplementable with random output (F3). Match-the-image sources only existing lesson article_images; no external fetch; image rights OK. No test items involved; public-repo rule respected.
+
+=== Check 6: plan structure vs workflow.md and PM light gates ===
+Phases, task markers (- [ ] Task:), Red/Green labels, and per-phase manual verification match measure/workflow.md. The 4-phase, 4-gate structure conflicts with the PM order of 2026-12-02 (one Red/Green round, one review pass) (F7). Phase 3 violates Red-first (F5).
+
+=== Findings ===
+- F1 [Blocker] spec.md Overview + FR1: section taxonomy does not match the real 13 hardcoded sections; enum cannot name 7 of them; drop-or-keep behavior for unlisted sections undefined. Fix: rewrite Overview, extend enum or add mapping table, state the behavior.
+- F2 [Blocker] spec.md FR3-FR6 + plan.md Phase 3 Task 4: compiler-integration mechanism undecided ('(or the compile entry point)') against a monolithic template; new .hbs files have no integration path; renumbering unspecified. Fix: pick one mechanism, name exact files, state renumbering.
+- F3 [Major] no determinism rule; probabilistic test; teacher-guide answer claim unimplementable. Fix: seeded RNG, deterministic tests, delete or implement the claim.
+- F4 [Major] digital-export parity undecided. Fix: spec section stating whether section_order and the new activities apply to the digital export.
+- F5 [Major] Phase 3 implements before tests. Fix: write renderer and template tests first (Red).
+- F6 [Major] no Paged.js print-preview verification for new templates. Fix: add a full-workbook print-preview manual step.
+- F7 [Major] 4-phase, 4-gate plan vs PM light-gate order. Fix: restructure to one phase or annotate the reduced gates.
+- F8 [Nit] VocabularyItem type not exported. Fix: export z.infer type or use infer in the generator.
+- F9 [Nit] SectionBuilder placement. Fix: components/lesson-editor/SectionBuilder.tsx.
+- F10 [Nit] coverage command. Fix: npm run test:coverage for coverage; npx vitest run --changed <base> in inner loops.
+- F11 [Nit] ai-augmentor.ts does not embed WorkbookLessonSchema. Fix: name lesson-generator.ts only.
+- F12 [Nit] stale '(or Postgres after the monorepo import)'. Fix: delete.
+- F13 [Nit] compat test asserts only safeParse success. Fix: assert section_order round-trip.
+- F14 [Nit] regression check either/or. Fix: pick the presence check of all 13 default sections.
+
+Verdict: FAIL (2 Blockers, 5 Majors, 7 Nits). retry_recommendation: escalate_human.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: track setup
+commits: none
+tests_run: none
+files_changed: measure/runs/advanced_layout_component_customization_20260408/spec-review-4b40f097.json, measure/runs/advanced_layout_component_customization_20260408/spec-review-4b40f097.log
+plan_updates: none
+known_failures: F1 [Blocker] section taxonomy mismatch (enum vs 13 hardcoded template sections, undefined drop-or-keep behavior); F2 [Blocker] compiler-integration mechanism undecided against monolithic template; F3-F7 [Major] determinism, digital-export parity, Red-first order, Paged.js print check, PM light-gate mismatch; F8-F14 [Nit]
+handoff: fail verdict with 2 Blockers; author to dispose each finding (FIX/CONTEST/ESCALATE/DECLINE); F1 and F2 require spec.md and plan.md changes before Red starts
+END_MEASURE_AGENT_RESULT

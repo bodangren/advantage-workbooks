@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "track setup",
+  "baseline_sha": "4b40f0972faea95ab522ee5d13baa95c22514640",
+  "audited_head_sha": "4b40f0972faea95ab522ee5d13baa95c22514640",
+  "status": "fail",
+  "summary": "The track adds a per-lesson section_order array, a drag-and-drop Section Builder, and three activity generators. Two Blockers: the spec's section taxonomy does not match the real 13 hardcoded template sections, and the compiler-integration mechanism is an unresolved either/or against a monolithic Handlebars template. Five Majors cover determinism, digital-export parity, Red-first order, print verification, and the PM light-gate order. Seven Nits.",
+  "paraphrase": {
+    "proposes": "Add an optional section_order array to WorkbookLessonSchema so a content author can reorder, remove, and add activity sections per lesson. A SectionBuilder component in the lesson editor edits this array with vanilla HTML5 drag-and-drop and saves through the existing Save button. Three new printable activity types (crossword, word search, match-the-image) get generators in lib/activities/ and new Handlebars templates. The compiler honors section_order when present and falls back to the current fixed order when absent. A 500ms debounced preview re-render reuses the existing /api/render flow.",
+    "current_system": "Per the spec, the compiler produces a fixed per-lesson sequence of article, vocabulary, comprehension, vocab-match, vocab-fill, sentence order, and writing prompt, plus automatically generated back-matter (flashcards, spelling practice, self-assessment, teacher guide). The lesson editor edits lesson JSON and saves to disk through one Save button. A preview iframe re-renders through an existing debounced compile flow. Note: the real system differs from this description; see F1."
+  },
+  "blocking_findings": [
+    "F1 [Blocker] spec.md Overview + Functional Requirement 1: The spec misdescribes the current system and the section_order enum cannot address it. Evidence: spec.md line 5 names 7 sections plus back-matter, but templates/secondary_template.html and templates/primary_template.html each render 13 hardcoded sections in fixed order (Before You Read, Key Vocabulary, Read the Article, Collect Vocabulary, Deep Reading Notes, Collect Sentences, Comprehension Check, Short Answer Question, Vocabulary Practice, Sentence Practice, Writing Practice, Language Questions, Lesson Reflection) with hardcoded numbers 1-13. vocab_match and vocab_fill are subsections inside Vocabulary Practice; sentence_order is a subsection inside Sentence Practice. Flashcards, spelling practice, self-assessment, and teacher guide are per-book wrapper sections in lib/document-wrapper/sections/, toggled by query params in app/api/projects/[projectId]/compile/route.ts, not per-lesson sections. The enum omits 7 of the 13 real sections and the spec never says whether unlisted sections render or drop when section_order is present. Rationale: The schema membership and the drop-or-keep behavior are design choices the plan leaves to the implementer. Fix: rewrite the Overview to name the real 13 sections, extend the enum (or define a mapping table) to cover every renderable section, and state the behavior for sections absent from section_order.",
+    "F2 [Blocker] spec.md FR3-FR6 + plan.md Phase 3 Task 4: The compiler-integration mechanism is undecided against a monolithic template. Evidence: plan.md Phase 3 Task 4 says 'Update dashboard/lib/template-renderer.ts (or the compile entry point)'; lib/template-renderer.ts getTemplate() compiles ONE Handlebars delegate from templates/primary_template.html or templates/secondary_template.html, all 13 sections inline in fixed order with literal numbers 1-13; no per-section template or partials mechanism exists (templates/ holds only primary_template.html, secondary_template.html, digital/lesson-interactive.html); the spec's dashboard/templates/crossword.hbs, word-search.hbs, match-the-image.hbs have no stated integration path (partial, pre-rendered injection, or separate render pass). Rationale: File location and API shape of the reorder mechanism are design choices left to the implementer, and section renumbering after a reorder is unspecified. Fix: pick one mechanism in the spec (for example split each section into a Handlebars partial rendered in section_order sequence with computed numbers), name the exact files, and state how the three new templates plug in."
+  ],
+  "nonblocking_findings": [
+    "F3 [Major] spec.md FR4-FR6 + plan.md Phase 2: No determinism rule for randomized generators. Evidence: plan.md Phase 2 Task 4 specifies Math.random() for word-search fill; the crossword placement attempts have no specified position source; Task 5 specifies Fisher-Yates with Math.random and a probabilistic test ('run 10 times and assert it is not always in original order'); no seed rule exists anywhere in spec or plan; spec.md line 95 claims crossword letters 'are shown in the Teacher Guide section', but lib/document-wrapper/sections/teacher-guide.ts renders only vocabulary, comprehension Q&A, and the writing prompt. Rationale: A print product needs reproducible output for reprints and regression tests; a random grid cannot be pre-printed in the teacher guide; a probabilistic assertion is a flaky test by design. Fix: add a seeded RNG (seed derived from lesson id or content hash) to all three generators, make every test deterministic, and delete or implement the teacher-guide answer claim.",
+    "F4 [Major] spec.md (missing section) + plan.md: No decision on the digital export pipeline. Evidence: lib/exporters/html-exporter.ts and templates/digital/lesson-interactive.html render a fixed activity-card sequence (Article, Vocabulary, Comprehension, Vocabulary match, Fill in the blanks, Writing) with no section_order awareness; the spec never mentions the digital export. Rationale: The same lesson JSON feeds print and digital; the author cannot know whether section_order applies there or whether the three new activity types render digitally. Fix: add a spec section stating whether section_order applies to the digital export and whether crossword, word_search, and match_the_image are skipped or rendered there.",
+    "F5 [Major] plan.md Phase 3: Implementation precedes tests. Evidence: Phase 3 Tasks 1-4 create the three templates and update the renderer; Task 5 writes the renderer tests after the fact with 'Confirm tests pass'; the new templates get only 'Visually verify' with no automated render test. Rationale: measure/workflow.md mandates failing tests before implementation (Red phase). Fix: reorder Phase 3 to write the section_order renderer tests and one render test per new template first (Red), then implement (Green).",
+    "F6 [Major] plan.md Phase 3 Tasks 1-3 + Acceptance Criteria: No Paged.js print verification for the new templates. Evidence: the tasks say 'Visually verify by compiling a test lesson' without naming the surface; the lesson preview iframe posts to /api/render which returns lesson HTML without the Paged.js document wrapper; archived track print_layout_audit_20261001 records Paged.js page-break defects of exactly this class. Rationale: Fixed-cell tables are a known Paged.js risk; the acceptance criteria promise printed output. Fix: add a manual step that compiles a project with the new sections and checks the full workbook in the browser print preview with background graphics on.",
+    "F7 [Major] plan.md structure vs PM order 2026-12-02: The plan defines 4 phases, each ending in the full workflow.md manual-verification protocol (4 user gates). The PM ordered light gates for this track: one Red/Green round and one review pass. Rationale: The plan as written demands four times the ordered gate count. Fix: restructure to one phase, or annotate the plan that the four phases run under a single Red/Green round and one review pass per the PM order.",
+    "F8 [Nit] spec.md FR4: The signature uses VocabularyItem[], but lib/workbook-schema.ts exports only VocabularyItemSchema, not a VocabularyItem type. Fix: add 'export type VocabularyItem = z.infer<typeof VocabularyItemSchema>' in plan.md Phase 1, or use the infer type in the generator.",
+    "F9 [Nit] spec.md FR2 + plan.md Phase 4: Component placement breaks convention. Evidence: lesson-editor subcomponents live in dashboard/components/lesson-editor/ in PascalCase (ArticleEditor.tsx, VocabularyEditor.tsx); top-level components are kebab-case. The spec places SectionBuilder.tsx at top level. Fix: place it at dashboard/components/lesson-editor/SectionBuilder.tsx.",
+    "F10 [Nit] plan.md Phase 2 Task 7 + Phase 4 Task 5: 'Run npm run test:run. Verify >80% coverage' names the wrong command; test:run produces no coverage. Fix: use npm run test:coverage (vitest run --coverage); for Red/Green inner loops use npx vitest run --changed <base> per the 2026-11-29 PM rule in AGENTS.md.",
+    "F11 [Nit] plan.md Phase 1 Task 3: lib/ai-augmentor.ts embeds PedagogicalContentSchema (line 78), not WorkbookLessonSchema; only lib/lesson-generator.ts line 64 embeds WorkbookLessonSchema via zodToJsonSchema. Fix: name lesson-generator.ts only.",
+    "F12 [Nit] spec.md FR2: The parenthetical '(or Postgres after the monorepo import)' is stale; the cutover completed 2026-10-20 and this dashboard still persists lesson JSON via lib/filesystem.ts writeLesson. Fix: delete the parenthetical.",
+    "F13 [Nit] plan.md Phase 1 Task 2: The compat test asserts only safeParse success or failure; Zod strips unknown keys by default, so the valid-case assertions pass with or without the schema change. Fix: also assert result.data.section_order round-trips the input array.",
+    "F14 [Nit] plan.md Phase 3 Task 5(b) + spec.md Acceptance Criteria: The regression check offers 'a snapshot or check for presence' (either/or) and no *.snap files exist in the repo. Fix: pick one; a presence check of all 13 default sections is stable and cheap."
+  ],
+  "evidence": [
+    "dashboard/lib/workbook-schema.ts: WorkbookLessonSchema exists (line 75); vocabulary (line 83) and article_images (line 90) exist; section_order missing; VocabularyItemSchema exported (line 3), VocabularyItem type not exported.",
+    "dashboard/lib/template-renderer.ts: getTemplate() compiles one delegate from templates/primary_template.html or secondary_template.html; exports renderLessonTemplate and renderMultipleLessons; no per-section templates or partials.",
+    "templates/secondary_template.html and templates/primary_template.html: 13 hardcoded <h2 class=\"section-title\"> sections each; hardcoded section-icon numbers 1-13 (Thai-filtered read via perl).",
+    "dashboard/lib/document-wrapper/sections/: flashcards.ts, spelling-practice.ts, self-assessment.ts, teacher-guide.ts, answer-key.ts and 6 more; per-book sections assembled by lib/workbook-document-wrapper.ts wrapWorkbookDocument.",
+    "app/api/projects/[projectId]/compile/route.ts: calls renderMultipleLessons then wrapWorkbookDocument; back-matter toggled by query params includeFlashcards, includeTeacherGuide, includeSelfAssessment, includeSpellingPractice.",
+    "app/api/render/route.ts: POST renders one lesson via renderLessonTemplate; components/lesson-editor/useLessonEditor.ts debounces preview 500ms with AbortController (matches spec FR7).",
+    "app/projects/[projectId]/lessons/[lessonId]/page.tsx: exists (173 lines); Save button calls validateAndSave in useLessonEditor.ts; persists via writeLesson in lib/filesystem.ts (JSON, no Postgres).",
+    "dashboard/templates/: contains primary_template.html, secondary_template.html, digital/; no .hbs files; lib/activities/ does not exist (new).",
+    "dashboard/lib/exporters/html-exporter.ts + templates/digital/lesson-interactive.html: fixed activity-card sequence; vanilla HTML5 drag-and-drop precedent confirmed (draggable=true, dragstart/dragover/drop at lines 306-317).",
+    "dashboard/package.json: test:run=vitest run, test:coverage=vitest run --coverage; @testing-library/react 16.3.2 and lucide-react 1.77.0 present; vitest.config.ts uses jsdom.",
+    "dashboard/lib/ai-augmentor.ts line 78 embeds PedagogicalContentSchema; dashboard/lib/lesson-generator.ts line 64 embeds WorkbookLessonSchema via zodToJsonSchema.",
+    "components/: top-level kebab-case; components/lesson-editor/ PascalCase (ArticleEditor.tsx, VocabularyEditor.tsx).",
+    "Monorepo read-only search: no crossword, wordsearch, word_search, or section_order in ~/Desktop/reading-advantage-monorepo apps/ or packages/; apps/workbooks is the unused legacy app; no platform feature duplicated.",
+    "Tests: 217 test files; convention is adjacent __tests__/ (lib/exporters/__tests__/); lib/__tests__/ does not exist yet; no *.snap files; template-renderer.test.ts exists.",
+    "measure/tech-debt.md (49 lines) and measure/lessons-learned.md (50 lines) exist at the 50-line limit; plan Phase 4 Task 8 covers updating them.",
+    "git rev-parse HEAD = 4b40f0972faea95ab522ee5d13baa95c22514640 at review start; audited_head_sha matches HEAD."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "grep -cP '[\\x{0E00}-\\x{0E7F}]' <file> (Thai gate before every read; templates read through perl -CSD -pe 's/[\\x{0E00}-\\x{0E7F}]//g' filter to stdout)",
+    "grep -nE '<h2 class=\"section-title\"' templates/primary_template.html templates/secondary_template.html (filtered)",
+    "grep -rn 'renderMultipleLessons|renderLessonTemplate' --include='*.ts' --include='*.tsx' -l",
+    "grep -rn 'zodToJsonSchema' lib/ app/",
+    "grep -rn 'draggable|onDragStart|dragstart' components/ app/ lib/",
+    "grep -rli 'crossword|wordsearch|word_search|section_order|sectionOrder' ~/Desktop/reading-advantage-monorepo/{apps,packages} (read-only)",
+    "find . -name '*.test.ts*' -not -path './node_modules/*' | wc -l",
+    "cat app/api/projects/[projectId]/compile/route.ts; head -50 app/api/render/route.ts",
+    "grep -nE 'Save|preview|debounce|AbortController' components/lesson-editor/useLessonEditor.ts"
+  ],
+  "changed_files": [
+    "measure/runs/advanced_layout_component_customization_20260408/spec-review-4b40f097.json",
+    "measure/runs/advanced_layout_component_customization_20260408/spec-review-4b40f097.log"
+  ],
+  "test_strategy_violations": [
+    "plan.md Phase 2 Task 5: probabilistic shuffle assertion (run 10 times, assert not always original order) is flaky by design; use a seeded RNG and a deterministic assertion.",
+    "plan.md Phase 3 Tasks 1-4 implement templates and renderer before Task 5 writes tests; workflow.md requires the Red phase first.",
+    "plan.md Phase 1 Task 2: safeParse-only assertions pass with or without the schema change (Zod strips unknown keys); assert section_order retention."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [
+    "spec.md is silent on section_order for the digital export routes: lib/exporters/html-exporter.ts and scorm-exporter.ts render a fixed activity-card sequence while app/api/projects/[projectId]/compile/route.ts would honor section_order; same lesson, two pipelines, no stated parity decision (F4)."
+  ],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}
