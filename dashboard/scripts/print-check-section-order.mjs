@@ -194,6 +194,14 @@ async function paginate(browser, html, pagedSrc, routePattern, mutate) {
   try {
     page.setDefaultTimeout(300000);
     await page.route(routePattern, (route) => route.fulfill({ body: pagedSrc, contentType: 'application/javascript' }));
+    // Hermetic fonts: the compiled books embed every used family as data URLs, so the
+    // Google CSS is redundant. Its arrival over the network races Paged.js 0.4.3's break
+    // processing (Breaks.onDeclaration removes an already-removed declaration and throws
+    // "item doesn't belong to list" in List.remove). Aborting the request makes every run
+    // deterministic. A Paged.js failure on product markup still throws, so no real error
+    // is hidden.
+    await page.route('**/fonts.googleapis.com/**', (route) => route.abort('blockedbyclient'));
+    await page.route('**/fonts.gstatic.com/**', (route) => route.abort('blockedbyclient'));
     await page.addInitScript('window.PagedConfig = { auto: false };');
     await page.setContent(html, { waitUntil: 'load' });
     if (mutate) await page.evaluate(`(${mutate.fn})()`);
@@ -304,6 +312,8 @@ async function main() {
   const pagedSrc = fs.readFileSync(o.paged, 'utf8');
   const out = o.out;
   if (!baseUrl || !root || !o.paged || !out) throw new Error('missing --base-url, --workbooks-root, --paged, or --out');
+  const dumpHtml = o.dumpHtml || null;
+  if (dumpHtml) fs.mkdirSync(dumpHtml, { recursive: true });
   fs.mkdirSync(out, { recursive: true });
   const stamp = 'print-check-p3';
   const summary = { projects: [], controls: {}, checks_failed: 0, controls_failed_as_expected: 0, screenshots: [] };
@@ -324,7 +334,10 @@ async function main() {
       nextTitle: i + 1 < all.length ? (all[i + 1].seed ? all[i + 1].seed : all[i + 1].title) : null,
     }));
     for (const project of PROJECTS) {
+      console.log('stage:' + project.id + ':compile');
       const html = await compile(baseUrl, project.id);
+      if (dumpHtml) fs.writeFileSync(path.join(dumpHtml, `${project.id}.html`), html);
+      console.log('stage:' + project.id + ':paginate:main');
       const look = project.look === 'secondary' ? 'secondary' : project.look;
       const { page, data } = await paginate(browser, html, pagedSrc, '**/unpkg.com/**');
       try {
@@ -420,9 +433,10 @@ async function main() {
           const lessonParts = html.split('<div id="lesson-');
           if (lessonParts.length !== 5) throw new Error('k4: expected 4 lessons, found ' + (lessonParts.length - 1));
           const mainPart = lessonParts[2];
-          const cluesAt = mainPart.indexOf('<div class="crossword-clues">');
+          const cluesAt = mainPart.indexOf('<div class="crossword-clues"');
           if (cluesAt < 0) throw new Error('k4: no clue block in the main lesson');
-          lessonParts[2] = mainPart.slice(0, cluesAt) + '<div class="crossword-clues" data-break-before="page">' + mainPart.slice(cluesAt + '<div class="crossword-clues">'.length);
+          const cluesEnd = mainPart.indexOf('>', cluesAt);
+          lessonParts[2] = mainPart.slice(0, cluesEnd) + ' data-break-before="page"' + mainPart.slice(cluesEnd);
           const k4html = lessonParts.join('<div id="lesson-');
           const { page: kp, data: kd } = await paginate(browser, k4html, pagedSrc, '**/unpkg.com/**');
           const { results } = checkLesson(kd, mainSpec, look);

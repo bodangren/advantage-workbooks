@@ -125,28 +125,56 @@ function maskAnswerInDefinition(word: string, definition: string): string {
 }
 
 /**
- * Size one crossword cell so the section block fits the content box. The block holds the
- * section header, the grid, and the clue lists side by side; the clue height is estimated
- * from the longer of the two lists. The width always fits; the height term keeps a 5 mm
- * minimum for tall grids, capped at 8 mm.
+ * Size one crossword cell so the section block always fits one content page (170 by
+ * 245 mm). The block holds the section header, the grid, and the clue lists side by
+ * side; the clue height is estimated from the longer of the two lists. The width term
+ * caps the cell at 8 mm. The 5 mm minimum applies only when header, grid, and clues
+ * still fit at 5 mm; otherwise the largest fitting cell wins (no floor below fit). When
+ * the clue block alone leaves too little height, the clue text steps down from 8pt to
+ * 7pt before the cells shrink further.
  * @param width The grid width in cells.
  * @param height The grid height in cells.
  * @param acrossLines The estimated clue lines of the across list.
  * @param downLines The estimated clue lines of the down list.
- * @returns The cell size in millimetres.
+ * @returns The cell size in millimetres, the clue text size in points, the estimated
+ * block height in millimetres, and the estimated grid width in millimetres.
  */
-function crosswordCellMm(width: number, height: number, acrossLines: number, downLines: number): number {
+export function crosswordFit(
+  width: number,
+  height: number,
+  acrossLines: number,
+  downLines: number
+): { cell_mm: number; clue_pt: 8 | 7; total_mm: number; grid_w_mm: number } {
   const CONTENT_W_MM = 170;
   const CONTENT_H_MM = 245;
   const HEADER_H_MM = 22;
   const CLUE_HEAD_H_MM = 10;
-  const CLUE_LINE_H_MM = 5;
+  const CLUE_LINE_H_MM: Record<8 | 7, number> = { 8: 5, 7: 3.3 };
   const CELL_MAX_MM = 8;
   const CELL_MIN_MM = 5;
-  const clueH = CLUE_HEAD_H_MM + Math.max(acrossLines, downLines) * CLUE_LINE_H_MM;
+  const clueH = (pt: 8 | 7): number => CLUE_HEAD_H_MM + Math.max(acrossLines, downLines) * CLUE_LINE_H_MM[pt];
+  const fitsAt = (cell: number, pt: 8 | 7): boolean =>
+    HEADER_H_MM + Math.max(height, 1) * cell + clueH(pt) <= CONTENT_H_MM;
   const byWidth = CONTENT_W_MM / Math.max(width, 1);
-  const byHeight = (CONTENT_H_MM - HEADER_H_MM - clueH) / Math.max(height, 1);
-  return Math.min(CELL_MAX_MM, byWidth, Math.max(CELL_MIN_MM, byHeight));
+  const byHeight = (pt: 8 | 7): number => (CONTENT_H_MM - HEADER_H_MM - clueH(pt)) / Math.max(height, 1);
+  let cell_mm: number;
+  let clue_pt: 8 | 7;
+  if (fitsAt(CELL_MIN_MM, 8)) {
+    cell_mm = Math.min(CELL_MAX_MM, byWidth, Math.max(CELL_MIN_MM, byHeight(8)));
+    clue_pt = 8;
+  } else if (fitsAt(CELL_MIN_MM, 7)) {
+    cell_mm = Math.min(CELL_MAX_MM, byWidth, Math.max(CELL_MIN_MM, byHeight(7)));
+    clue_pt = 7;
+  } else {
+    cell_mm = Math.min(byWidth, byHeight(7));
+    clue_pt = 7;
+  }
+  return {
+    cell_mm,
+    clue_pt,
+    total_mm: HEADER_H_MM + Math.max(height, 1) * cell_mm + clueH(clue_pt),
+    grid_w_mm: Math.max(width, 1) * cell_mm,
+  };
 }
 
 /**
@@ -154,7 +182,7 @@ function crosswordCellMm(width: number, height: number, acrossLines: number, dow
  * @param clues The clues with their printed text.
  * @returns The estimated line count.
  */
-function clueLineCount(clues: Array<{ clue: string }>): number {
+export function clueLineCount(clues: Array<{ clue: string }>): number {
   const CHARS_PER_LINE = 38;
   return clues.reduce((total, entry) => total + Math.max(1, Math.ceil(String(entry.clue).length / CHARS_PER_LINE)), 0);
 }
@@ -170,11 +198,13 @@ function crosswordView(lesson: WorkbookLesson) {
   const masked = lesson.vocabulary.map((item) => ({ ...item, definition: maskAnswerInDefinition(item.word, item.definition) }));
   const result = generateCrossword(masked, lesson.lesson_title);
   const numbers = numberCells(result.grid);
-  const cell = crosswordCellMm(result.width, result.height, clueLineCount(result.clues_across), clueLineCount(result.clues_down));
+  const fit = crosswordFit(result.width, result.height, clueLineCount(result.clues_across), clueLineCount(result.clues_down));
+  const cell = fit.cell_mm;
   return {
     width: result.width,
     height: result.height,
     cell_mm: cell,
+    clue_pt: fit.clue_pt,
     rows: result.grid.map((row, r) => row.map((letter, c) => ({ black: letter === '', number: numbers.get(r + ',' + c) }))),
     across: result.clues_across.map(({ number, clue }) => ({ number, clue })),
     down: result.clues_down.map(({ number, clue }) => ({ number, clue })),
