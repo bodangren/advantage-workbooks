@@ -1,4 +1,4 @@
-# Tech Debt Archive: the 26 oldest rows of other tracks, moved unchanged from measure/tech-debt.md on 2026-11-24 (19 rows), 2026-11-25 (2 rows), 2026-11-29 (2 rows), 2026-11-30 (1 row) and 2026-12-02 (2 rows) to hold the live file at 50 lines.
+# Tech Debt Archive: the 27 oldest rows of other tracks, moved unchanged from measure/tech-debt.md on 2026-11-24 (19 rows), 2026-11-25 (2 rows), 2026-11-29 (2 rows), 2026-11-30 (2 rows) and 2026-12-02 (2 rows) to hold the live file at 50 lines.
 
 | Date | Track | Item | Severity | Status | Notes |
 |------|-------|------|----------|--------|-------|

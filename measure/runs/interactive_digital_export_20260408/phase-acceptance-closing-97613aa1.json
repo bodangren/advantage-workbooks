@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]",
+  "phase_base_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "role_base_sha": "97613aa193465d23291635c9b81dcce5b27ea6b8",
+  "baseline_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "audited_head_sha": "97613aa193465d23291635c9b81dcce5b27ea6b8",
+  "status": "pass",
+  "summary": "The Phase 4 window, including the Closing task, passes at 97613aa1. Six gates exit 0: PROJECT_LINT_P4, PROJECT_CHECKS_P4, PROJECT_AUDIT (0 vulnerabilities), PROJECT_BUILD, the four Phase 4 test files (21 tests), and PROJECT_TESTS (217 files, 3828 tests). The diff 7045a261..97613aa1 touches only measure/ files and the 3-line cross-spawn block of dashboard/package-lock.json. Product and test code equal 7045a261. All 14 [x] tasks cite commits that resolve. The records are true, with one mis-cited SHA sentence at plan.md:199 (nonblocking N1). HEAD moved to bf746f25 during the run through a commit of another track; this record audits 97613aa1.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [plan/commit-SHA mismatch, one sentence] plan.md:199 ends with 'This commit holds the change.' The task cites 1b7026008e807f59bd964e741c685fae8af93a46, and that commit holds only 22 files under measure/runs/. The edits of measure/tech-debt.md, measure/lessons-learned.md and the two archives are in 19ad3ec0 and 97613aa1. Repro: git show --stat 1b702600 shows no tech-debt or lessons-learned path; git show --stat 19ad3ec0 shows both. The content is true at HEAD (both files 50 lines, 0 Thai characters, moved rows unchanged). Fix: a plan.md-only edit that cites 19ad3ec0 and 97613aa1 on that line. Judged nonblocking: no gate, no behavior and no pass claim depends on the sentence.",
+    "N2 [HEAD moved during the run] At entry HEAD was 97613aa1. At the end HEAD was bf746f25aa6b03b0b48452c06dfddfc0428688b5, a commit of another session on the track advanced_layout_component_customization_20260408. It touches 6 files: that track's spec, plan, metadata, two spec-review artifacts, and measure/tracks.md. git diff 97613aa1 bf746f25 over dashboard, this track's folders, measure/tech-debt.md and measure/lessons-learned.md is empty, so every gate result holds for both commits. The final acceptance rerun must name bf746f25 as an out-of-track commit or audit the HEAD of that day.",
+    "N3 [prerequisite coverage by content equality] The literal allowance covers only test files and measure/runs/. The later commits also edit measure/ docs (19ad3ec0, 4b40f097, 97613aa1: plan.md, tech-debt, lessons-learned, archives) and the lock (270ee22d). This acceptance names those commits as allowed because dashboard product and test code equal 7045a261 and the lock has its own pass in review-b-closing-4b40f097.json. 97613aa1 differs from 4b40f097 only in measure/ files.",
+    "N4 [record nits, no wrong result] (a) measure/tech-debt-archive.md line 1 says 26 rows, and the file holds 27 data rows. The header was already one short at 7045a261 (24 against 25), after d8293e41 moved the SCRAP-3D row. (b) In the tech-debt row 2026-12-02 for the final acceptance, item N11 says the closing records stay untracked until committed. Commit 97613aa1 committed them, so the sentence is stale.",
+    "N5 [checks not run, inherited] xmllint (absent), the ADL XSD and SCORM Cloud, a real touch tap, the Escape key that closes the listbox, the Phase 4 file:// open of a SCORM lesson page, and an end-to-end timing of the 5-lesson zip. This role also ran no dev server and no browser, as ordered."
+  ],
+  "evidence": [
+    "HEAD at entry: git rev-parse HEAD = 97613aa193465d23291635c9b81dcce5b27ea6b8. HEAD at the end: bf746f25aa6b03b0b48452c06dfddfc0428688b5 (another track, see N2). git diff --stat 97613aa1 -- dashboard (work tree against the audited commit) is empty, so the tested tree equals the audited code. The four tracked M files in git status (primary_v2_look records, video/storytime-song/scripts/render.mjs) predate this run and none lies in dashboard/.",
+    "Scope: git diff --stat 7045a261 97613aa1 lists 34 files. The only non-measure path is dashboard/package-lock.json (3 insertions, 3 deletions: version, resolved URL and integrity of node_modules/cross-spawn, 7.0.6 to 7.1.2). git diff --stat 7045a261 97613aa1 -- dashboard ':!dashboard/package-lock.json' is empty, so product and test code equal 7045a261. dashboard/package.json has no diff. git diff --stat 4cf29d00 97613aa1 -- dashboard/package-lock.json gives the same 3 and 3 lines. The phase diff 4cf29d00..97613aa1 holds eight dashboard files: four test files, route.ts, compile/page.tsx, digital-export-control.tsx and the lock. measure/tracks.md has no diff in 4cf29d00..97613aa1, so A6 does not apply. The phase diff holds no contract test, filter or registry change, so A3, A4 and A7 do not apply.",
+    "Lock proof: the integrity in dashboard/package-lock.json line 5062 equals npm view cross-spawn@7.1.2 dist.integrity (sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==). The lock holds one cross-spawn entry. npm ls cross-spawn exits 0 and lists only cross-spawn@7.1.2 under eslint@9.39.5. The advisory page GHSA-ghv9-86vm-4v8m reads: critical, affected >= 7.0.0 < 7.1.0, Windows batch files, patched in 7.1.0, reviewed in the GitHub Advisory Database on 2026-12-01. This matches the tech-debt row and the plan.",
+    "Gate PROJECT_LINT_P4 in one heavy-run: LINT_EXIT=0, no output. Gate PROJECT_CHECKS_P4 (plan.md lines 15 and 26, pasted unchanged) in one heavy-run: CHECKS_P4_EXIT=0. It holds tsc --noEmit, the archiver ESM import, the template parse and named blocks, the route greps and the no-level-tests scan. Gate PROJECT_AUDIT without a wrapper: found 0 vulnerabilities, AUDIT_EXIT=0. npm audit --omit=dev: found 0 vulnerabilities, exit 0.",
+    "Four Phase 4 test files in one heavy-run (export-route, export-digital-control, export-fix-route, export-fix-ui): 4 files passed, 21 tests passed, exit 0. PROJECT_BUILD through heavy-run.sh --next-build: BUILD_EXIT=0, the route table lists /api/projects/[projectId]/export. The 14 build warnings name lib/document-wrapper/print-fonts.ts, lib/filesystem.ts, lib/image-handler.ts and lib/lesson-package/*. git diff --stat 4cf29d00 97613aa1 over those paths is empty, so no Phase 4 change causes them.",
+    "PROJECT_TESTS, the full suite in ONE completed run in the foreground: 217 test files passed, 3828 tests passed, duration 1206.15 s, PROJECT_TESTS_EXIT=0, no skipped file. An earlier attempt started with setsid nohup ended with heavy-run exit 141 (SIGPIPE) after 656 s, because the detached job lost its output pipe. That attempt gave no test result and is not a run of the suite. The test counts equal the Phase 4 acceptance at 7045a261 (217 files, 3828 tests), as expected for equal code.",
+    "Whole-dashboard npm run lint in one heavy-run: exit 1 with 2 errors and 4 warnings in 4 files (vitest-jest-dom.d.ts, plan-level-bank-5-9.test.ts, quest-cover-template.test.ts, app/review/sheet/[book]/page.tsx). This equals the base list of plan.md:36 and the Closing claim of plan.md:207. No Phase 4 file is in the list.",
+    "Tasks: the window from '## Phase 4' to the spec-review section holds 14 task lines, all [x]: 13 Phase 4 tasks and the Closing task. Each cites a commit. git cat-file -t returns commit for each, and git merge-base --is-ancestor each 97613aa1 exits 0: 89ee4dc7, 5e066d5e, e13e78d8, d8293e41, 1b7026008e807f59bd964e741c685fae8af93a46, 270ee22dc1fb849a3f35fc0ca467d455bb4aa2a6. 270ee22d changes only the lock. The seven tasks that cite 1b702600 rest on the audit artifacts that commit holds (22 files under measure/runs/); only plan.md:199 misattributes a file edit (N1).",
+    "Records: measure/tech-debt.md has 50 lines and 0 Thai characters. The GHSA-ghv9-86vm-4v8m row reads Resolved with 270ee22d, and I reproduced the audit exit 0 that it cites. The two rows moved to measure/tech-debt-archive.md equal the added archive lines byte for byte. measure/lessons-learned.md has 50 lines and 0 Thai characters. The moved 2026-09-30 entry equals the added archive line, and its track sits under measure/archive/. The cap wording (two recorded exceptions: Phase 1 escalated third round with commits 853b8ec5 and 21c63460, Phase 2 W2 round with commits a2758d69 and c7ac610a) matches plan.md lines 75-82 and 115-118; all four commits resolve. package.json holds the readdir-glob override ^4.0.0 that the entry names.",
+    "A5: grep for PASS=N, FAIL=0, 'all checks pass', 'all tests pass' and 'all gates pass' in plan.md finds 0 hits. The Closing line (plan.md:207) claims audit exit 0, npm audit --omit=dev exit 0, one patched cross-spawn, lint P4, checks P4, build and tests exit 0, and the base lint list. I reproduced every claim at this HEAD. The Phase 4 test files have no digit-only count assertion (grep for rg -q and [0-9]+ patterns finds 0 hits).",
+    "Prerequisites: phase-acceptance-p4-7045a261.json is status pass with 0 blocking findings at 7045a261. review-b-closing-4b40f097.json is status pass with 0 findings and covers the lock diff; I re-checked its integrity, lock-diff, npm ls and npm audit claims. jr-green-closing-audit-19ad3ec0.log has a final block with status complete. final-acceptance-4b40f097.json is status fail with one blocker (F1: the latest phase acceptance did not audit HEAD), and this acceptance answers F1. Its nonblocking N1 and N2 are fixed in 97613aa1 (row Resolved, cap wording)."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry 97613aa1; end bf746f25)",
+    "git log --oneline 7045a261..HEAD; git diff --stat / --name-only 7045a261 97613aa1; git diff 7045a261..HEAD -- dashboard/package-lock.json; git diff --stat 7045a261 97613aa1 -- dashboard ':!dashboard/package-lock.json'; git diff --stat 4cf29d00 97613aa1 -- dashboard/package-lock.json; git diff 4cf29d00 97613aa1 -- measure/tracks.md",
+    "git diff --name-only 97613aa1 bf746f25; git diff --stat 97613aa1 bf746f25 -- dashboard measure/tracks/interactive_digital_export_20260408 measure/runs/interactive_digital_export_20260408 measure/tech-debt.md measure/lessons-learned.md (empty)",
+    "heavy-run.sh -c PROJECT_LINT_P4 (exit 0); heavy-run.sh -c PROJECT_CHECKS_P4 with plan.md lines 15 and 26 pasted (exit 0)",
+    "cd dashboard && npm audit (exit 0, 0 vulnerabilities); npm audit --omit=dev (exit 0); npm ls cross-spawn (exit 0); npm view cross-spawn@7.1.2 dist.integrity (equals the lock)",
+    "heavy-run.sh -c 'npx vitest run' on the four Phase 4 test files (exit 0, 4 files, 21 tests)",
+    "heavy-run.sh --next-build -c PROJECT_BUILD (exit 0)",
+    "heavy-run.sh -c 'cd dashboard && npm run lint' (exit 1, base list of 2 errors and 4 warnings in 4 files)",
+    "heavy-run.sh -c PROJECT_TESTS (exit 0, 217 files, 3828 tests, 1206.15 s); an earlier setsid nohup attempt ended with exit 141 (SIGPIPE) and gave no result",
+    "python3 -I scripts (read only): task and commit resolution for the 14 [x] tasks (cat-file and merge-base, all exit 0); archive row and lessons entry byte comparison; archive row count; Thai character count of 0 for tech-debt.md, lessons-learned.md and this record",
+    "webfetch github.com/advisories/GHSA-ghv9-86vm-4v8m (critical, >= 7.0.0 < 7.1.0, patched 7.1.0, Windows batch files)",
+    "grep of plan.md for PASS=N, FAIL=0 and 'all checks pass' claims (0 hits); grep of the Phase 4 test files for digit-only count assertions (0 hits)"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/phase-acceptance-closing-97613aa1.json",
+    "measure/runs/interactive_digital_export_20260408/phase-acceptance-closing-97613aa1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "dashboard/package-lock.json lines 5059-5062 give cross-spawn 7.1.2 with the registry integrity and npm audit exits 0; one record sentence (plan.md:199) names the wrong commit."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The Closing task has no Red test by design, and PROJECT_AUDIT exit 0 with 0 vulnerabilities is the failing-then-passing gate (exit 1 at 7045a261, exit 0 at 97613aa1)."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "git diff --stat 7045a261 97613aa1 shows the lock block plus records; the move of 2 tech-debt rows and 1 lessons entry of other tracks to archives is a small extra to hold 50 lines."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every Closing claim has a command result in this run: PROJECT_TESTS exit 0 at 1206.15 s with 217 files and 3828 tests, npm ls, integrity compare and the 14-task commit check."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-b", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "I re-ran its npm audit (both modes), npm ls cross-spawn and the lock integrity compare against npm view, and all three match its pass on the 3-line lock diff."}
+  ]
+}

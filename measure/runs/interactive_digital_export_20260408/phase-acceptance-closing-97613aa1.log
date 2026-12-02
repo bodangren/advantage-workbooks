@@ -1,0 +1,65 @@
+Phase acceptance of the Closing window of Phase 4: API Route & Dashboard UI
+track: interactive_digital_export_20260408
+route: claude-agent/sonnet#xhigh
+phase_base_sha: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4
+role_base_sha: 97613aa193465d23291635c9b81dcce5b27ea6b8
+audited_head_sha: 97613aa193465d23291635c9b81dcce5b27ea6b8
+HEAD at the end of the run: bf746f25aa6b03b0b48452c06dfddfc0428688b5 (a commit of another track, see N2)
+Thai characters in this log: 0
+Canonical record: measure/runs/interactive_digital_export_20260408/phase-acceptance-closing-97613aa1.json
+
+Result: PASS. 0 blocking findings. 5 nonblocking findings (N1 to N5).
+This acceptance answers blocker F1 of final-acceptance-4b40f097.json: the latest phase acceptance now audits 97613aa1.
+
+Scope checked
+- git diff 7045a261..97613aa1 holds 34 files. The only path outside measure/ is dashboard/package-lock.json.
+- The lock diff is 3 insertions and 3 deletions in the node_modules/cross-spawn block: version 7.0.6 to 7.1.2, resolved URL, integrity.
+- git diff of dashboard without the lock is empty. Product and test code equal 7045a261. dashboard/package.json has no diff.
+- measure/tracks.md has no diff in 4cf29d00..97613aa1. A6 does not apply. The phase diff holds no contract test and no filter. A3, A4 and A7 do not apply.
+
+Gates at 97613aa1 (each in one heavy-run; TMPDIR=/home/daniebo/.cache/tmp)
+- PROJECT_LINT_P4: exit 0, no output.
+- PROJECT_CHECKS_P4 (plan.md lines 15 and 26 pasted unchanged): exit 0.
+- PROJECT_AUDIT (cd dashboard && npm audit, no wrapper): exit 0, found 0 vulnerabilities. npm audit --omit=dev: exit 0.
+- npm ls cross-spawn: exit 0, only cross-spawn@7.1.2 under eslint@9.39.5. The lock integrity equals npm view cross-spawn@7.1.2 dist.integrity.
+- Four Phase 4 test files: exit 0, 4 files, 21 tests.
+- PROJECT_BUILD (heavy-run.sh --next-build): exit 0. The route table lists /api/projects/[projectId]/export.
+  The 14 build warnings come from files outside the phase diff (print-fonts.ts, filesystem.ts, image-handler.ts, lesson-package/*).
+- PROJECT_TESTS (full suite, ONE completed run): exit 0, 217 files, 3828 tests, 1206.15 s, no skipped file.
+  An earlier attempt with setsid nohup ended with heavy-run exit 141 (SIGPIPE) after 656 s. The detached job lost its output pipe.
+  That attempt gave no test result. The completed run ran in the foreground.
+- Whole-dashboard npm run lint (claim check): exit 1 with the base list of 2 errors and 4 warnings in 4 files. No Phase 4 file is in it.
+
+Tasks and records
+- The window holds 14 [x] tasks (13 Phase 4 tasks and the Closing task). Every cited commit resolves and is an ancestor of 97613aa1.
+- measure/tech-debt.md: 50 lines, 0 Thai characters. The GHSA-ghv9-86vm-4v8m row is Resolved with 270ee22d. The audit exit 0 that it cites reproduced.
+- The advisory page confirms: critical, >= 7.0.0 < 7.1.0, Windows batch files only, patched in 7.1.0.
+- measure/lessons-learned.md: 50 lines, 0 Thai characters. The moved entry equals the archive line. The cap wording (two recorded exceptions) matches plan.md and four resolving commits.
+- The two tech-debt rows moved to the archive are unchanged. The archive header counts 26 rows and the file holds 27 (N4).
+- A5: plan.md holds no 'PASS=N, FAIL=0' or 'all checks pass' claim. Every claim of the Closing line reproduced.
+
+Findings
+N1 plan.md:199 says 'This commit holds the change' and cites 1b7026008e, which holds only 22 files under measure/runs/.
+   The edits of tech-debt, lessons-learned and the archives are in 19ad3ec0 and 97613aa1. Fix: a plan.md-only edit that cites both.
+N2 HEAD moved to bf746f25 during the run (another track: advanced layout spec, plan, metadata, two spec-review artifacts, measure/tracks.md).
+   The diff 97613aa1..bf746f25 is empty over dashboard and this track's files. Name bf746f25 as out-of-track in the final acceptance rerun.
+N3 The prerequisite results apply by content equality, not by the literal allowance. Named commits: 1b702600, 19ad3ec0, 270ee22d, 4b40f097, 97613aa1.
+   The lock has its own pass in review-b-closing-4b40f097.json.
+N4 Archive header 26 against 27 rows (stale since d8293e41). Final-acceptance row item N11 is stale after 97613aa1.
+N5 Not run, inherited: xmllint, ADL XSD and SCORM Cloud, a real touch tap, the Escape key, a Phase 4 file:// open of a SCORM page, a 5-lesson zip timing.
+   This role ran no dev server and no browser, as ordered.
+
+Facts changed: none. No code, test, plan or registry file changed by this role.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+commits: none
+tests_run: PROJECT_LINT_P4 exit 0; PROJECT_CHECKS_P4 exit 0; PROJECT_AUDIT exit 0 (0 vulnerabilities); npm audit --omit=dev exit 0; four Phase 4 test files exit 0 (4 files, 21 tests); PROJECT_BUILD exit 0; PROJECT_TESTS exit 0 (217 files, 3828 tests, one completed run); whole-dashboard npm run lint exit 1 (base list of 2 errors and 4 warnings, outside the track)
+files_changed: measure/runs/interactive_digital_export_20260408/phase-acceptance-closing-97613aa1.json; measure/runs/interactive_digital_export_20260408/phase-acceptance-closing-97613aa1.log
+plan_updates: none
+known_failures: whole-dashboard npm run lint exits 1 with the base list of 2 errors and 4 warnings in 4 files outside this track; checks not run: xmllint, ADL XSD and SCORM Cloud, real touch tap, Escape key, Phase 4 file:// open of a SCORM page, 5-lesson zip timing
+handoff: Phase 4 and the Closing task pass at 97613aa1 with 0 blocking findings. Next, fix plan.md:199 in a plan.md-only commit (cite 19ad3ec0 and 97613aa1). Then rerun final acceptance with this record as the latest phase acceptance. HEAD is now bf746f25, a commit of another track (advanced layout); name it as out-of-track or audit the current HEAD. The archive header count (N4) can wait for the next change of that file.
+END_MEASURE_AGENT_RESULT
