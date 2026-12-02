@@ -1,0 +1,97 @@
+Strategy role for track advanced_layout_component_customization_20260408, Phase 3: Partials, Renderer, and New Activity Templates.
+Role base 85f6c01c (HEAD after the Phase 2 checkpoint records; Phase 2 checkpoint 89c421e6, acceptance PASS at f9e16b2c).
+Route: claude-agent/sonnet#xhigh (ra-quota strategy pick run_id 7180).
+
+Read: measure/index.md, measure/tracks.md (head), measure/anti-patterns.md, the track spec.md, plan.md, metadata.json,
+test-strategy.md (all sections), strategy-p2-0f1b7299.log (format precedent), phase-acceptance-p2-f9e16b2c.json (largest real crossword),
+dashboard/lib/template-renderer.ts, both print templates (structure and counts only), lib/filesystem.ts (WORKBOOKS_ROOT), the compile route,
+lib/print/render.ts and scripts/print/make-lesson-pdfs.ts (Paged.js and Chrome precedent), lib/exporters, the scorm and html exporter tests (Z4),
+the existing tests that read template text, vitest and tsconfig and eslint config, the heavy-run.sh header.
+dashboard/AGENTS.md (Next.js rule) arrived as a mid-turn attachment. Phase 3 writes no Next.js app code, so no action beyond one guardrail line
+(test-strategy.md 6.16). No Thai text was copied into any file. The two edited files and this log hold 0 Thai characters.
+The Thai line of each template was printed once to this role's own tool output by an early grep (Claude route). It was not copied anywhere.
+
+measure-guard note: the guard blocked one shell call that wrote scratch files (no plan task is [~]).
+This role did not mark the Phase 3 Task 1 [~]. The Red role owns that task, and a false [~] would make the board untrue.
+Later probes printed to stdout only and wrote no repo file. Scratch files sit outside the repo: ~/.cache/alc-p3-strategy/ (real-hash.ts, section6.md draft)
+and /tmp/alc-p3-nothai.py (a filter that drops Thai characters from probe output).
+Edits inside the repo stayed in measure/tracks/ and measure/runs/. test-strategy.md was spliced from a scratch draft by a python stdin script.
+
+Probes (scratch or stdin calls in dashboard/; no repo file written; no vitest test ran in this role):
+- Template structure: each print template is a full HTML document with one head <style> block, repeated for every lesson by renderMultipleLessons.
+  A CSS edit in the head changes the bytes of every default render. Decision P3-D5 puts the grid CSS inside the shared partials.
+- Section ranges (spec lines): primary 1551-2379, secondary 1189-1915. Blank line before and after each range, end-page comment follows.
+  Trailing spaces in range: primary 6 lines, secondary 4 lines. CRLF 0. Non-Thai non-ASCII lines in range: primary 1, secondary 37.
+- Thai lines per template: 1 (primary line 2384, secondary line 1954), both in the end-page translation header. Thai in the 13 blocks: 0. In head and CSS: 0.
+- Conditions in range: primary 21 distinct if/unless conditions, secondary 16. Only one section-icon sits inside an each (primary line 1939).
+  Every @first and @index sits inside its own each. Triple-stash count in range: 1 per template.
+- Handlebars 4.7.10 probes (scratch): dynamic partial with @root and a hash param works; ../number inside the partial each reads the section number;
+  standalone partial line indents every line; unknown partial throws "The partial <name> could not be found"; trailing spaces stay;
+  recipe B (partial ends with one newline, loop on two lines at column 0) reproduces the original block separators exactly (boolean true);
+  recipe A also works; zero sections give header and end page only.
+- Existing tests that read marker text from primary_template.html and break when the blocks move: chibi-quest-kit.test.ts:59,
+  chibi-quest-page-flow.test.ts:172, chibi-quest-picture-keep.test.ts:106, chibi-quest-step-names.test.ts:133 (4 tests; markers at template lines
+  1974, 1981, 1983, 1893 to 1899, 1720 to 1804 are all inside the primary range). print-transparency.test.ts scans the template for PDF/X rules
+  (2 inline style attributes in the primary range). print-fonts and chibi-quest-hero-row-type read head CSS only and stay valid.
+  Decision P3-D9: the Red role adds fixtures/template-source.ts and switches the 5 tests before the split. Plan Task 5 as written leaves PROJECT_TESTS red.
+- Golden tests of lesson 05 (content/primary/origins-3.2/print/golden) already compare bytes through lessonDocument (classic look). They stay in the suite.
+- Real-lesson probe (scratch script real-hash.ts, stdout only): real_lesson_files=73, real_cases=219 (3 variants), real_errors=0.
+  Two runs gave the same digest. The script prints paths and hashes only and never a lesson field.
+- Environment: WORKBOOKS_ROOT overrides the project root (lib/filesystem.ts:41), so the print job can use a scratch root. The compile route returns JSON with html.
+  Paged.js is loaded from unpkg by the wrapper; node_modules/pagedjs is installed; lib/print/render.ts is the precedent (auto false, preview()).
+  /usr/bin/google-chrome exists; playwright-core and tsx exist; port 3127 has no listener; page is 210 by 285 mm with 20 mm margins (content 170 by 245 mm).
+  .section-icon shows the number as text; no CSS counter draws it.
+- Crossword size probe (stdout only, real generator, 400 titles): 20 long words gave 37 by 17 (Stress 126), 18 by 35 (Stress 254), 26 by 32 (Stress 178);
+  15 long words gave 36 by 17 and 19 by 30; a 15-word mix of normal words gave 14 by 23 and 26 by 9. The real worst case in Phase 2 was 19 by 10 and 16 by 19.
+  A fixed 8 mm cell clips at 22 columns. Decision P3-D14 and the print check stress lessons (wide, tall, big) follow from this.
+- Command probes: P3_AFFECTED_TESTS parses and lists test files; THAI_CONTROL prints a count of 1 for each template; STEP_GREP finds 26 lines at the base
+  (so its pass state is exit 1 after the split); RANDOM_GREP_P3 exits 1 on template-renderer.ts; THAI_GREP_P3 exits 2 while templates/partials is missing
+  and exits 1 on the existing files; HBS_FIND and RESIDUE_CHECK print nothing.
+
+Decisions written (test-strategy.md 6.3): P3-D1 class names and titles; P3-D2 unknown id throws; P3-D3 undefined and null give the default, [] throws;
+P3-D4 two fixture files, guard data frozen; P3-D5 grid CSS inside partials; P3-D6 no answers printed on the crossword page; P3-D7 independent numbering;
+P3-D8 STEP comments stay verbatim; P3-D9 switched template-reading tests; P3-D10 print check with a scratch WORKBOOKS_ROOT and three projects;
+P3-D11 Claude routes for Red and Green; P3-D12 byte-slice split and recipe B; P3-D13 empty grids print a header only; P3-D14 grids fit the page;
+P3-D15 three variants for every real lesson; P3-D16 Green runs the print check.
+
+Plan lines the orchestrator amends (test-strategy.md 6.4, as P1-D3): Task 1, Task 2, Task 3, Task 5, Task 7. The strategy role changed no task line.
+plan.md: only the Gate commands section changed (Source line, Phase 3 command rows, greps, REAL_COMPARE, PRINT_CHECK, inner loop, route rule,
+Phase 3 phase_base_sha note, PROJECT_DEV_URL). No test count is pinned.
+
+Tech-debt candidates for the orchestrator (this role may not edit tech-debt.md; none is wrong output on today's lessons):
+(a) no answer key for the two new pages (spec non-goal); (b) generators have no grid-size cap, the partial scales cells but a huge grid prints tiny cells;
+(c) the PDF/X-1a conversion of the new pages is not run; (d) the secondary per-lesson answer key lists answers for sections that section_order removes;
+(e) the compile route runs no schema check, so a bad hand-edited section_order fails the whole book compile.
+
+facts_changed: none. No price, date, status, number, or name moved.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates
+role_base_sha: 85f6c01cb091673b9cd7f21e1111544aecb947ee
+commits: one commit by explicit path, message `measure(strategy): advanced layout Phase 3 strategy (track_id: advanced_layout_component_customization_20260408)`; a file cannot hold its own commit sha, so the sha is in the reply of this role
+tests_run: none (stdin and scratch probes only: structure counts, Handlebars recipes, a real-lesson render digest, a crossword size search, grep command probes)
+files_changed: measure/tracks/advanced_layout_component_customization_20260408/test-strategy.md; measure/tracks/advanced_layout_component_customization_20260408/plan.md; measure/runs/advanced_layout_component_customization_20260408/strategy-p3-85f6c01c.log
+plan_updates: Gate commands section only (Phase 3 values, greps with controls, REAL_COMPARE, PRINT_CHECK, inner loop, route rule, phase_base_sha note); no task line changed; no pinned count
+known_failures: none in Phase 3 scope; npm run lint exits 1 on the documented base list outside this track; templates/partials does not exist yet
+risk: Phase 3 high; none critical
+reviews_phase_3: review A yes; security (B) yes, narrow (escaping, id allow-list, print job scratch root); UX/API (C) yes (numbering, partial contract, no answer leak, look of the new pages); adversarial no separate role (hostile rows are in Red); browser yes, one run (Green runs the print check, the review pass reruns it and reads the screenshots)
+thai_routing: Red and Green are Claude routes. The 13 section blocks hold 0 Thai characters, so the split moves no Thai byte, and it runs as a byte-slice script verified by hash, byte, and split-report checks. One end-page line per template holds Thai and stays unchanged. All new files and fixtures hold no Thai. Tests compare hashes, booleans, arrays, and integers and never print a template. A non-Claude role may run tests, greps, and count or hash scripts, and never opens a template, a lesson file, or template-renderer.test.ts.
+anti_patterns: A3, A4, A5, A6, A7, A9 defended in test-strategy.md 6.18; A2 and A10 do not apply; A1 and A8 are retired; the catalog holds no A11 entry
+capture_point: right after this strategy commit lands, and before the Red role edits any file outside measure/ (the first edit is dashboard/__tests__/fixtures/section-order-lessons.ts), run `git rev-parse HEAD` and write the value into the Phase 3 heading of plan.md as [phase_base_sha: <sha>]; treat it as immutable; also record guard_sha (the guard commit) and red_sha (the Red commit); never embed 85f6c01c
+red_test_command: cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-print-rules.test.ts lib/exporters/__tests__/section-order-ignored.test.ts --maxWorkers=1
+green_test_command: cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-print-rules.test.ts lib/exporters/__tests__/section-order-ignored.test.ts --maxWorkers=1
+guard_test_command: cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts --maxWorkers=1
+red_tsc_command: cd dashboard && npx tsc --noEmit (expected exit 0 at the Phase 3 Red base; the Red files import only existing modules)
+handoff: |
+  Order for Phase 3: Red makes the guard commit first (fixtures as data, test, hash JSON generated at the unchanged templates; guard mutants P3G1-P3G13 and the
+  branch proof), then the Red commit (renderer, activity, print-rules, pin tests, template-source helper, and the 5 switched tests; scratch reference; mutants
+  P3R1-P3R30 and P3E1-P3E3). Green then does the split (byte-slice script, recipe B), the renderer, the two shared partials, the print check script, and runs
+  REAL_COMPARE and PRINT_CHECK. The review pass covers A, B, C and one browser rerun. Task 8 holds the manual record of test-strategy.md 6.14.
+  Orchestrator actions: (1) amend the 5 plan lines of test-strategy.md 6.4; (2) capture phase_base_sha as stated in capture_point, then guard_sha and red_sha;
+  (3) route Red and Green to Claude (P3-D11); (4) optionally reverse a default P3-D1 to P3-D16 before Red starts; (5) add the five tech-debt candidates above;
+  (6) while the Red window is open run PROJECT_TESTS with RED_WINDOW_EXCLUDE; (7) run each heavy command in ONE heavy-run wrapper and stage by explicit path
+  (never dashboard/AGENTS.md or dashboard/raw.json).
+END_MEASURE_AGENT_RESULT

@@ -13,7 +13,7 @@
 
 ## Gate commands (orchestrator environment)
 
-Source: `test-strategy.md` section 2, section 4.5 (Phase 1), and section 5.5 (Phase 2). Run every command in `dashboard/`.
+Source: `test-strategy.md` section 2, section 4.5 (Phase 1), section 5.5 (Phase 2), and sections 6.7, 6.13, and 6.14 (Phase 3). Run every command in `dashboard/`.
 
 - Run each command in ONE heavy-run wrapper: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "<cmd>"`. Never nest wrappers.
 - Set `TMPDIR=/home/daniebo/.cache/tmp`.
@@ -37,9 +37,23 @@ Source: `test-strategy.md` section 2, section 4.5 (Phase 1), and section 5.5 (Ph
 | `SKIP_GREP` (Phase 2) | `grep -rn -E -e '\.skip' -e '\.todo' -e 'skipIf' -e '\.only' -e 'it\.fails' lib/activities/__tests__`. Pass: exit 1 and no output. |
 | `ASCII_GREP` (Phase 2) | `LC_ALL=C grep -rnP '[^\x00-\x7F]' lib/activities`. Pass: exit 1 and no output. |
 | `THAI_GREP` (Phase 2) | `LC_ALL=C.UTF-8 grep -rnP '[\x{0E00}-\x{0E7F}]' lib/activities`. Pass: exit 1 and no output. |
+| `GUARD_TEST_COMMAND` (Phase 3) | `cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts --maxWorkers=1`. It passes at the Phase 3 base and after the split. |
+| `RED_TEST_COMMAND` (Phase 3) | `cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-print-rules.test.ts lib/exporters/__tests__/section-order-ignored.test.ts --maxWorkers=1`. At the Red base, the guard and pin files pass. The renderer, activity, and print-rules groups that `test-strategy.md` 6.8 to 6.10 mark "Fails" fail on assertions. |
+| `GREEN_TEST_COMMAND` (Phase 3) | The same command as the Phase 3 `RED_TEST_COMMAND`. All five files exit 0. |
+| `P3_AFFECTED_TESTS` | `grep -rl -e 'template-renderer' -e 'primary_template' -e 'secondary_template' -e 'lessonDocument' -e 'print-export' -e 'workbook-document-wrapper' __tests__ lib --include='*.test.ts' --include='*.test.tsx'`. Name every listed file in the Phase 3 inner loop. A role that is not a Claude route runs these files and never opens them. |
+| `RED_WINDOW_EXCLUDE` (Phase 3) | `--exclude '__tests__/section-order-renderer.test.ts' --exclude '__tests__/section-order-activities.test.ts' --exclude '__tests__/section-order-print-rules.test.ts'`. Add them to `PROJECT_TESTS` while the Red window is open and name them in the log. The Green gate removes them. |
+| `REAL_COMPARE` (Phase 3) | One heavy-run job. Render every lesson under `primary/` and `secondary/` with three variants, from `git archive <phase_base_sha>` (before) and from `dashboard/` at HEAD (after), then `cmp` the two outputs. Labels: `real_lesson_files`, `real_cases`, `real_errors`, `real_mismatch`. Spec: `test-strategy.md` 6.7. Pass: `cmp` exit 0, `real_errors` 0, `real_cases` equals 3 times `real_lesson_files`. The output holds paths and hashes only. |
+| `PRINT_CHECK` (Phase 3) | One heavy-run job. Start `next dev -p 3127 -H 127.0.0.1` detached with a scratch `WORKBOOKS_ROOT`, run `node scripts/print-check-section-order.mjs ...`, stop the server with a trap, and print `port_3127_closed: yes`. Spec: `test-strategy.md` 6.13. Pass: every check `pass`, every control `fail (expected)`, and the port closed. Green runs it first. The review pass runs it once more. |
+| `STEP_GREP` (Phase 3) | `grep -rn 'STEP [0-9]' templates/primary_template.html templates/secondary_template.html`. Pass: exit 1 and no output. Control: `grep -rln 'STEP [0-9]' templates/partials` exits 0. |
+| `TRIPLE_GREP` (Phase 3) | `grep -rn '{{{' templates/partials/shared`. Pass: exit 1 and no output. Control: `grep -rn '{{{' templates/partials/primary templates/partials/secondary` exits 0. |
+| `RANDOM_GREP_P3` | `grep -n -E -e 'Math\.random' -e 'Date\.now' -e 'new Date' -e 'performance\.now' -e 'crypto\.' lib/template-renderer.ts`. Pass: exit 1 and no output. Control: `grep -n 'Math.random' __tests__/section-order-activities.test.ts` exits 0. |
+| `SKIP_GREP_P3` | `grep -rn -E -e '\.skip' -e '\.todo' -e 'skipIf' -e '\.only' -e 'it\.fails' __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-print-rules.test.ts lib/exporters/__tests__/section-order-ignored.test.ts`. Pass: exit 1 and no output. |
+| `THAI_GREP_P3` | `LC_ALL=C.UTF-8 grep -rnP '[\x{0E00}-\x{0E7F}]' templates/partials __tests__/section-order-*.ts __tests__/fixtures/section-order-* __tests__/fixtures/template-source.ts lib/exporters/__tests__/section-order-ignored.test.ts scripts/print-check-section-order.mjs lib/template-renderer.ts`. Pass: exit 1 and no output. Control: `LC_ALL=C.UTF-8 grep -cP '[\x{0E00}-\x{0E7F}]' templates/primary_template.html templates/secondary_template.html` prints a count of 1 for each template. |
+| `ASCII_GREP_P3` | `LC_ALL=C grep -rnP '[^\x00-\x7F]' templates/partials/shared __tests__/section-order-*.ts __tests__/fixtures/section-order-* __tests__/fixtures/template-source.ts lib/exporters/__tests__/section-order-ignored.test.ts scripts/print-check-section-order.mjs`. Pass: exit 1 and no output. The moved partials hold non-ASCII symbols, so this grep never covers `partials/primary` or `partials/secondary`. |
+| `HBS_FIND` and `RESIDUE_CHECK` (Phase 3) | `find templates -name '*.hbs'` and `git status --short -- primary secondary content` (run in the repo root). Pass: no output from either. |
 | `PROJECT_BUILD` | `bash <heavy-run.sh> --next-build -c "npm run build"`. Phase 4 closeout only. |
 | `PROJECT_AUDIT` | `npm audit`, without a wrapper. |
-| `PROJECT_DEV_URL` | None. Phase 3 and Phase 4 browser roles start `next dev -p <free port> -H 127.0.0.1` inside ONE heavy-run job and stop it with a trap. |
+| `PROJECT_DEV_URL` | None. Phase 3 uses port 3127 inside `PRINT_CHECK` with a scratch `WORKBOOKS_ROOT`. Phase 4 browser roles start `next dev -p <free port> -H 127.0.0.1` inside ONE heavy-run job and stop it with a trap. |
 
 UX and rules:
 
@@ -47,6 +61,9 @@ UX and rules:
 - Phase 2 inner loop: `cd dashboard && npx vitest run --changed <role_base_sha> lib/activities/__tests__/<each named test file> --maxWorkers=1`.
 - While the Phase 2 Red window is open, run `PROJECT_TESTS` with `--exclude 'lib/activities/__tests__/**'` and name the exclude in the log. The Green gate removes it.
 - A Phase 2 coverage gap closes with a NEW file `lib/activities/__tests__/<module>-gap.test.ts`. The Red files stay unchanged.
+- Phase 3 inner loop: `cd dashboard && npx vitest run --changed <role_base_sha> <the five Phase 3 test files> <each file of P3_AFFECTED_TESTS> --maxWorkers=1`. Every Phase 3 test reads a file, so `--changed` does not track it. Name each file.
+- Phase 3 order: the Red role makes the guard commit first (`guard_sha`), then the Red commit (`red_sha`). The three guard files never change after `guard_sha`. Details: `test-strategy.md` 6.5.
+- Phase 3 Red and Green are Claude routes. A template line holds Thai (`test-strategy.md` 6.17).
 - A test file that Red wrote does not change between the Red commit and the Green commit.
 - Stage by explicit path. Never stage `dashboard/AGENTS.md`, `dashboard/raw.json`, or a file of another track.
 - A phase adds no npm dependency. New files hold no Thai text.
@@ -54,6 +71,8 @@ UX and rules:
 Phase 1 phase_base_sha 8151159cca271e761c5ddd50fa35ab44a9ddf944, captured right after the strategy commit and before Task 1 edits a file outside measure/; immutable.
 
 Phase 2 phase_base_sha: the orchestrator runs `git rev-parse HEAD` right after the Phase 2 strategy commit and before the Red role edits a file outside measure/. It writes the value into the Phase 2 heading as `[phase_base_sha: <sha>]`; immutable (`test-strategy.md` section 5.12).
+
+Phase 3 phase_base_sha: the orchestrator runs `git rev-parse HEAD` right after the Phase 3 strategy commit and before the Red role edits a file outside measure/. The first such edit is `dashboard/__tests__/fixtures/section-order-lessons.ts`. It writes the value into the Phase 3 heading as `[phase_base_sha: <sha>]`; immutable (`test-strategy.md` section 6.20). It also records `guard_sha` and `red_sha` in the Phase 3 notes.
 
 ## Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c] [checkpoint: ff076d32]
 

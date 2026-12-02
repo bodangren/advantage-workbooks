@@ -1,10 +1,10 @@
 # Test strategy: Advanced Layout & Component Customization
 
-Track: `advanced_layout_component_customization_20260408`. Written 2026-12-02 at role base `015c76cb` (product source clean). The spec and plan are the versions of commits `bf746f25` and `015c76cb`. Runner: Vitest 5.1 in `dashboard/`. The Phase 2 refresh (section 5) was written 2026-12-02 at role base `0f1b7299`, after the Phase 1 checkpoint records.
+Track: `advanced_layout_component_customization_20260408`. Written 2026-12-02 at role base `015c76cb` (product source clean). The spec and plan are the versions of commits `bf746f25` and `015c76cb`. Runner: Vitest 5.1 in `dashboard/`. The Phase 2 refresh (section 5) was written 2026-12-02 at role base `0f1b7299`, after the Phase 1 checkpoint records. The Phase 3 refresh (section 6) was written 2026-12-02 at role base `85f6c01c`, after the Phase 2 checkpoint records.
 
 The PM light gates apply (2026-12-02). Each phase gets one Red/Green round and one review pass. Only a wrong-output finding blocks a phase. All other findings go to `measure/tech-debt.md`. Match-the-Image is deferred. It has no test here, except one pin that rejects its id (SO3).
 
-Section 4 covers Phase 1 in full. Section 5 covers Phase 2 in full. Sections 6 and 7 outline Phases 3 and 4. The strategy role refreshes each outline before its phase starts. No test count is pinned. Where this file says "the Red author chooses", the Red log records the choice.
+Section 4 covers Phase 1 in full. Section 5 covers Phase 2 in full. Section 6 covers Phase 3 in full. Section 7 outlines Phase 4. The strategy role refreshes the outline before its phase starts. No test count is pinned. Where this file says "the Red author chooses", the Red log records the choice.
 
 ## 1. phase_base_sha capture point
 
@@ -12,7 +12,7 @@ The orchestrator ordered this role not to commit (HEAD stays at `015c76cb` while
 
 - `015c76cb` is the role base. It predates the strategy commit, so it is not the phase base.
 - Right after the strategy commit lands, and before Task 1 edits `dashboard/lib/workbook-schema.ts`, the orchestrator runs `git rev-parse HEAD`. It writes the value into the Phase 1 heading as `[phase_base_sha: <sha>]` and treats it as immutable.
-- Phases 2 to 4 follow the same rule. The capture point is right after that phase's strategy refresh commit, or, when no refresh runs, right after the previous phase checkpoint commit. It is always before the first edit outside `measure/` in the new phase.
+- Phases 2 to 4 follow the same rule. The capture point is right after that phase's strategy refresh commit, or, when no refresh runs, right after the previous phase checkpoint commit. It is always before the first edit outside `measure/` in the new phase. Section 5.12 gives the Phase 2 point. Section 6.20 gives the Phase 3 point.
 - Never embed a SHA that predates the committed strategy.
 
 ## 2. Shared rules and commands
@@ -44,7 +44,7 @@ Rules for every phase:
 |---|---|---|---|
 | 1 Schema | Guards plus a `tsc` Red (section 4) | low | One additive optional field. No render change. The `.default()` and silent-filter mutants are the real danger, and tests kill them. |
 | 2 Generators | True Red: 3 test files fail at the unresolved import. A scratch reference and a mutant table prove the tests (section 5.4). | medium | A wrong puzzle prints for students. Determinism matters for reprints. |
-| 3 Partials and renderer | Renderer and activity tests. The hash guard and exporter pin are guards. | high | Both print templates for every printed book change. A defect reaches the printer. |
+| 3 Partials and renderer | Renderer, activity, and print-rules tests fail on assertions at the base. The hash guard (first commit), the exporter pin, and five switched template-reading tests are guards that pass at the base (section 6). A scratch reference and a mutant table prove the tests. | high | Both print templates for every printed book change. A defect reaches the printer. Seven wrong-output classes (6.1). |
 | 4 Section Builder UI | `SectionBuilder.test.tsx` | medium | The UI writes lesson JSON through the save route. No auth, no network, no secret. |
 
 No phase is `critical`. The track has no auth, no secret, no money, and no database write. Thai bytes move in Phase 3 but never change.
@@ -440,7 +440,7 @@ While the Red window is open, `PROJECT_TESTS` runs with `--exclude 'lib/activiti
 
 - Phase 2 changes no print output. No template, renderer, schema, exporter, or `package.json` file changes. The closeout diff proves it.
 - Phase 3 consumes this contract. It holds the export names, the `''` empty cell, the numbering rule, upper-case `word` and `words`, raw `clue` text, and the title as seed. A change after Phase 2 breaks the Phase 3 Red tests. The Phase 3 renderer passes `lesson_title` as the seed.
-- The generators do not cap the grid size. The reference gives up to 17 by 17 for 15 words. The Green log records `observed` values of its own. The Phase 3 print check C3 must use the 15-word lesson.
+- The generators do not cap the grid size. The reference gives up to 17 by 17 for 15 words. The Green log records `observed` values of its own. The Phase 3 print check uses a main lesson and three stress lessons, because a Phase 3 probe found grids up to 37 by 17 and 18 by 35 (section 6.13).
 - Two lessons can share a title (72 of 73 titles are unique). Same title and same vocabulary give the same puzzle. This is accepted.
 - The generators import no file-system, DOM, or network module. They import `./seeded-random` and a type from `@/lib/workbook-schema`.
 
@@ -477,98 +477,404 @@ The strategy role commits this file, `plan.md`, and `measure/runs/advanced_layou
 
 ## 6. Phase 3: Partials, renderer, and new activity templates (risk: high)
 
-Task order: the byte-equality guard first, then true Red tests, then the split, then the renderer, then the partials, then the print check.
+Refreshed 2026-12-02 at role base `85f6c01c`. Phase 2 is accepted at checkpoint `89c421e6`. The Phase 2 records sit in `85f6c01c`. Phase 3 changes both print templates and `dashboard/lib/template-renderer.ts`. It adds 28 template files, one print check script, and the Phase 3 tests. The risk is high, because every printed book renders through the two templates. Section 6.1 names the wrong outputs that the tests must catch. Sections 6.2 and 6.3 hold probe facts and decisions. The orchestrator may reverse a decision in 6.3 before the Red role starts. No test count is pinned.
 
-Red files and commands:
+### 6.1 Risk and wrong-output classes
 
-- Guard (passes at the base): `dashboard/__tests__/section-order-regression.test.ts` with `dashboard/__tests__/fixtures/section-order-lessons.ts` and `section-order-hashes.json`.
-- True Red: `__tests__/section-order-renderer.test.ts` and `__tests__/section-order-activities.test.ts`.
-- Pin (passes from the start): `lib/exporters/__tests__/section-order-ignored.test.ts`.
-- `RED_TEST_COMMAND`: `cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts lib/exporters/__tests__/section-order-ignored.test.ts --maxWorkers=1`. The Red gate needs the renderer and activity files to fail and the guard and pin to pass.
-- Name the files that read templates through `fs` in every inner-loop command.
+Phase 3 is not `critical`: it has no auth, no secret, no money, no database write, and no Thai byte moves (6.2).
 
-### 6.1 Hash guard
+| Class | Wrong output | Who sees it | Defense |
+|---|---|---|---|
+| W1 | A lesson without `section_order` prints one byte different. | Every printed book | Hash guard (6.6), real-lesson compare (6.7), existing golden tests of lesson 05 |
+| W2 | A section prints a wrong number: the question number in the primary header, a skipped slot, or a kept digit. | Student, teacher | R2, R3, R12 |
+| W3 | A crossword page prints its answers, a number sits on the wrong cell, or a clue prints its answer word. | Student | T1 |
+| W4 | Clue text breaks the table or runs as markup. | Student | T3 |
+| W5 | A grid clips or splits across pages on paper. | Student | Print check C2, C3, C6 (6.13) |
+| W6 | New CSS adds transparency, and the PDF/X-1a file breaks. | Printer | PR2, PR3 |
+| W7 | A hand-edited bad `section_order` prints a book with a section missing and no error. | Printer | R8, R8b |
 
-- Cases: three fixtures (full, sparse, `section_order` absent) times primary, secondary, and primary with the `chibi-quest` look, plus `headerStrip` on the first lesson. Each case hashes the exact output string (UTF-8) with sha256.
-- The JSON file is keyed `<fixture>/<variant>`. The test fails when a rendered case has no key or a key has no case (A4). Output must contain the lesson title, so an error string cannot match a stored hash.
-- The role generates the hash file from unchanged templates and proves determinism: two generation runs in separate processes give equal files. The file is committed before any template change. `git diff --stat <phase_base_sha> -- dashboard/templates` lists 0 files at that commit.
-- Guard mutants run in a scratch copy of the unsplit templates. Each one fails the matching hashes only:
-  - A changed digit in a primary section icon: the primary and `chibi-quest` hashes fail. The secondary hashes stay green.
-  - One extra space.
-  - A deleted closing tag.
-  - A text change inside a `{{#if chibi_quest}}` branch: only the `chibi-quest` hashes fail.
-  - A text change inside a branch that only the full lesson reaches: the full hashes fail. The sparse hashes stay green.
-- Green may not edit the hash file. The Red-to-Green diff of the hash file, the fixtures, and the guard test lists 0 files (A5, A6). If exact bytes prove unreachable, Green stops. It records the first differing offset and an ASCII-only window (never Thai), and the orchestrator decides. Nobody weakens the guard.
+### 6.2 Probe facts (2026-12-02, HEAD `85f6c01c`, stdin or scratch calls, counts only)
 
-### 6.2 Handlebars facts (probed 2026-12-02 in a scratch call)
+- Each print template is a full HTML document with one `<style>` block in the head. `renderMultipleLessons` repeats the whole document for every lesson. A CSS edit in a template head therefore changes the bytes of every default render (P3-D5).
+- Section ranges (spec lines): primary 1551 to 2379 and secondary 1189 to 1915. The line before each range is blank. The line after each range is blank. The end-page comment follows. Blocks are separated by one blank line. The ranges hold trailing spaces (primary 6 lines, secondary 4 lines) and no CRLF. The split must be byte exact.
+- Thai: one line per template, in the translation header of the end page (primary line 2384, secondary line 1954). The 13 blocks hold 0 Thai characters. The heads and CSS hold 0. The partials will hold no Thai.
+- Non-Thai non-ASCII characters sit in the moved blocks (primary 1 line, U+2013; secondary 37 lines, for example U+23F1 and U+2606). An ASCII grep is valid only for NEW files.
+- The primary range has 21 distinct `if` and `unless` conditions, and the secondary range has 16. The conditions include `chibi_quest`, `@first`, `@index`, `images_*.length`, and the optional text fields. Only one `section-icon` sits inside an `each`: primary line 1939, inside `each comprehension_questions` and `if @first`. Every `@first` and `@index` sits inside its own `each`. One triple-stash `{{{sentence}}}` exists per template (vocabulary practice).
+- Handlebars 4.7.10 (scratch probe). `{{#each lesson_sections}}{{> (lookup . "partial") @root number=number}}\n{{/each}}` works. Inside the partial, `{{../number}}` inside an `each` reads the section number and `{{number}}` reads the item. `../chibi_quest` reads the lesson. A partial tag alone on a line indents every partial line. An unknown partial throws `The partial <name> could not be found`. Trailing spaces in a partial stay. Zero sections give the header and the end page only.
+- Recipe B reproduces the original separators. Each partial file holds the original block (with its leading comment line and indentation) and ends with exactly one newline. The loop sits at column 0 on two lines (`{{#each ...}}{{> ...}}` then `{{/each}}`). The loop body adds the second newline, so blocks join with one blank line, and the end-page comment follows at once. Recipe A (partial ends with a blank line, loop on one line, no newline before the end comment) also works. The hash guard decides.
+- Existing tests that read marker text from `primary_template.html`, text that moves into partials: `chibi-quest-kit.test.ts:59`, `chibi-quest-page-flow.test.ts:172`, `chibi-quest-picture-keep.test.ts:106`, and `chibi-quest-step-names.test.ts:133`. `print-transparency.test.ts` scans the template for PDF/X rules, and the primary range holds 2 inline `style=` attributes. `print-fonts.test.ts` and `chibi-quest-hero-row-type.test.ts` read head CSS only, and the sections hold no `font-family`, so both stay valid. Each of these tests reads files with `fs`, so `--changed` does not track them.
+- Existing golden tests compare lesson 05 of `content/primary/origins-3.2/print/golden/` byte for byte through `lessonDocument` (classic look). They stay in `PROJECT_TESTS`.
+- Real lessons: 73 lesson files under `primary/` and `secondary/`. A scratch script rendered each with three variants (primary classic, primary `chibi-quest`, secondary). It printed 219 lines and 0 errors. Two runs gave the same digest. The script prints paths and hashes only.
+- `WORKBOOKS_ROOT` overrides the project root in `lib/filesystem.ts:41`. The compile route returns JSON `{ html, lessonCount, totalLessons }` and reads `project.json` for `look`. The wrapper loads Paged.js from `unpkg.com`. `node_modules/pagedjs/dist/paged.polyfill.js` is installed. The precedent `lib/print/render.ts` sets `PagedConfig = { auto: false }`, calls `PagedPolyfill.preview()`, and `scripts/print/make-lesson-pdfs.ts` launches `chromium.launch({ channel: 'chrome' })`. `/usr/bin/google-chrome` exists. Port 3127 has no listener. The page is 210 by 285 mm with 20 mm margins, so the content box is 170 by 245 mm.
+- `.section-icon` holds the number as text. No CSS counter draws a number in either look.
+- Crossword size. The Phase 2 acceptance gives the real worst case: 17 by 18 by area, widest 19 by 10, tallest 16 by 19. The generator has no size cap. A scratch search used the 20 long words below. It tried the titles `Stress 1` to `Stress 400`. It found three grids: 37 by 17 (`Stress 126`), 18 by 35 (`Stress 254`), and 26 by 32 (`Stress 178`). A 15-word mix of normal lesson words gave up to 14 by 23 and 26 by 9. A fixed 8 mm cell clips at 22 columns (170 mm), so a fixed cell size can clip a grid.
+  - Stress pool: `ELEPHANT`, `MOUNTAIN`, `BUTTERFLY`, `CHOCOLATE`, `ADVENTURE`, `TELESCOPE`, `UNIVERSE`, `VOLCANO`, `DINOSAUR`, `RAINBOW`, `LIGHTHOUSE`, `PLANET`, `JUNGLE`, `OCEAN`, `DESERT`, `GLACIER`, `HARVEST`, `LANTERN`, `COMPASS`, `TREASURE`.
+- The word search is always 15 by 15 by default (120 mm at 8 mm cells). It fits.
+- The measure-guard hook blocks a shell command that writes a file while no plan task is `[~]`. This role ran stdout-only probes after the block. A Red or Green role marks its own task `[~]` first.
 
-- A partial tag on its own line indents every partial line and changes bytes. The loop must call the partial inline (`{{#each lesson_sections}}...{{/each}}` with the partial tag inside it, no extra whitespace). Use `preventIndent` if needed. Each partial file keeps its original leading whitespace and trailing newline.
-- A partial called with the entry as context makes `../flag` read the entry. A partial called with the lesson as context plus the hash `number=number` makes `../chibi_quest` read the lesson and `../number` read the section number. Inside `{{#each comprehension_questions}}`, `{{number}}` is the question number. The primary comprehension header therefore uses `{{../number}}`.
-- The split is a byte-slicing script that uses the line ranges of the spec and never prints template text. Thai bytes then never enter a role context or a test file. The hash guard proves the result.
+### 6.3 Decisions (defaults, reversible before the Red role starts)
 
-### 6.3 Renderer and activity tests (true Red)
+| # | Decision | Reason |
+|---|---|---|
+| P3-D1 | Class names: table classes `crossword-grid` and `word-search-grid`. Clue lists `crossword-clues-across` and `crossword-clues-down`. Word list `word-search-words`. Section titles `Crossword Puzzle` and `Word Search`, the same in both looks. The Red author may rename with a reason in the Red log. | The tests, the pin test, and the print check need one set of names. |
+| P3-D2 | An id outside the 15 known ids throws an `Error` that names the id. The check uses an own-property-safe lookup (a `Set` or `Array.includes`, never a plain object). It runs before any HTML returns. | W7. The schema rejects the id at save time, but the compile route reads files from disk with no schema check. |
+| P3-D3 | `section_order` states at render time: `undefined` and `null` give the default order. `[]` throws an `Error` that names `section_order`. A valid list renders in order. Duplicates are not tested (spec non-goal). | W7. A literal `[]` would print every lesson with no body and no error. |
+| P3-D4 | Two fixture files. `section-order-lessons.ts` holds the guard lessons and the case table as data only (no renderer import). It is frozen at the guard commit. `section-order-render-lessons.ts` holds the renderer lessons. | A frozen file lets the closeout prove that the guard never changed. Data-only fixtures let scratch scripts render with any renderer copy. |
+| P3-D5 | The grid CSS lives in one `<style>` element inside each shared partial. It never goes into a template head. | A head edit changes the bytes of every default render (6.2). The guard enforces it (P3G6). |
+| P3-D6 | The printed crossword shows no letter in a white cell. A white cell holds its number or nothing. The clue lists print the number and the clue only, never the answer word. The spec has no answer key for the new pages. The renderer passes no letter to the crossword partial. The word search prints its letters and the word list. | W3. A crossword that prints its answers is wrong output. The spec shows numbered entry cells and black cells only. |
+| P3-D7 | The renderer builds the crossword cells with the P2-D4 numbering rule. The tests recompute the numbers from the grid with an independent copy of the rule. | Handlebars cannot count. The test must not trust the renderer for the numbers. |
+| P3-D8 | The `<!-- STEP n: ... -->` comments move into the partials verbatim, with their original digit. A comment names the original step. No test reads these comments to find sections. | One differing line per partial keeps the split report exact. The comment is not visible. |
+| P3-D9 | Four existing tests read marker text out of `primary_template.html`, and `print-transparency.test.ts` scans it. The Red role adds `__tests__/fixtures/template-source.ts` (template text plus the partial files) and switches these five tests to it before the split. Only the read expression changes. | The plan Task 5 as written leaves `PROJECT_TESTS` red after the split. This amends it (6.4). |
+| P3-D10 | The print check uses a scratch `WORKBOOKS_ROOT` for its temporary projects. It runs three projects: primary `chibi-quest`, primary `classic`, and secondary. Each project holds the main lesson and three stress lessons (6.13). | A crash cannot leave a `test-` project in the public `primary/` folder. The partials serve both print types and both looks. |
+| P3-D11 | Phase 3 Red and Green are Claude routes (6.17). | A template line holds Thai, and the roles open templates. |
+| P3-D12 | The split is a byte-slice script that uses the spec line ranges and prints counts only. The loop uses recipe B (6.2). | Thai and the trailing spaces never pass through a role context or a hand edit. |
+| P3-D13 | Empty grids. When the crossword has `width` 0, the section prints its header and no table and no clue list. When the word search has `words` empty, it prints the header and no grid and no list. The section keeps its number slot. | A grid of filler letters with no word to find is wrong output. The header-only look matches the existing empty sections. |
+| P3-D14 | The grid must fit the content box for any grid the generator makes from up to 20 words. In the spec, "fixed-width cells" means one equal cell size inside one grid. The renderer or the partial picks the cell size from the grid size. It may not clip, and it may not split a grid across pages. | W5. Real lessons stay below 20 columns today, but the generator has no cap (6.2). |
+| P3-D15 | The real-lesson compare renders every lesson with three variants (primary classic, primary `chibi-quest`, secondary), whatever the folder of the lesson. | Cheap, and it reaches more branches. |
+| P3-D16 | Green runs the print check and keeps iterating until it passes. The browser role of the review pass reruns it once and reads the screenshots. | The light gates allow one Red/Green round. A print defect found after Green would need a second round. |
+
+### 6.4 Plan lines to amend (orchestrator)
+
+The strategy role edits only `## Gate commands` in `plan.md`. The orchestrator amends these plan task lines, as it did for P1-D3.
+
+| Plan line (Phase 3) | Why it cannot pass as written | Amended wording |
+|---|---|---|
+| Task 1 (guard) | It lists 3 lessons and 4 renders. A multi-lesson render and the secondary header strip are open. | Append: "Cases: each lesson with the primary, secondary, and `chibi-quest` options; the full lesson with `headerStrip` in each of the three options; and `renderMultipleLessons` on two lessons for primary and secondary. The key list is `guard_keys` in the Red log. Fixtures export data only. The guard files stay frozen after the guard commit (P3-D4)." |
+| Task 2 (renderer tests) | It says nothing about a bad `section_order` at render time. | Append: "Assert that an unknown id throws an `Error` that names it, that `[]` throws an `Error` that names `section_order`, and that `undefined` and `null` give the default order (P3-D2, P3-D3). Assert that book-level pages are unchanged and that two lessons in one render do not share a list." |
+| Task 3 (activity tests) | It does not forbid an answer leak. | Append: "Assert that a white crossword cell holds no letter, that no clue prints its answer word, and that the numbers on the cells equal an independent numbering of the grid (P3-D6, P3-D7). Assert that hostile clue text stays text." |
+| Task 5 (split) | Four existing tests read marker text from `primary_template.html`. The split moves that text. `PROJECT_TESTS` stays red. | Prepend: "Before the split, the Red role adds `__tests__/fixtures/template-source.ts` and switches `chibi-quest-kit`, `chibi-quest-page-flow`, `chibi-quest-picture-keep`, `chibi-quest-step-names`, and `print-transparency` to read the template plus the partials. Only the read line changes (P3-D9)." Append: "The loop follows recipe B (6.2). The split is a byte-slice script (P3-D12)." |
+| Task 7 (print check) | "Follow the e2e convention for a temporary test project" would write into the public `primary/` folder. A fixed cell size can clip a grid the generator makes. | Replace the last sentence: "The script creates its temporary projects under a scratch `WORKBOOKS_ROOT` that the dev server uses, and removes them after the run (P3-D10). The fixture set holds one main lesson (crossword up to 19 by 19) and three stress lessons (wide, tall, big), and the grids must fit the content box (P3-D14). Green runs the script until it passes (P3-D16)." |
+
+### 6.5 Order of work, commits, and files
+
+| Step | Role | Commit | Files |
+|---|---|---|---|
+| 1 | Red | Guard commit (`guard_sha`) | `dashboard/__tests__/fixtures/section-order-lessons.ts`, `dashboard/__tests__/fixtures/section-order-hashes.json`, `dashboard/__tests__/section-order-regression.test.ts` |
+| 2 | Red | Red commit (`red_sha`) | `dashboard/__tests__/fixtures/section-order-render-lessons.ts`, `dashboard/__tests__/fixtures/section-order-html.ts`, `dashboard/__tests__/fixtures/template-source.ts`, `dashboard/__tests__/section-order-renderer.test.ts`, `dashboard/__tests__/section-order-activities.test.ts`, `dashboard/__tests__/section-order-print-rules.test.ts`, `dashboard/lib/exporters/__tests__/section-order-ignored.test.ts`, and the five amended tests of P3-D9 |
+| 3 | Green | Green commit | `dashboard/templates/primary_template.html`, `dashboard/templates/secondary_template.html`, `dashboard/templates/partials/**` (28 files), `dashboard/lib/template-renderer.ts`, `dashboard/scripts/print-check-section-order.mjs`; a new helper file under `dashboard/lib/activities/` is allowed for the cell numbering |
+| 4 | Review pass | None | Review A, B, C in one pass, with the browser run (6.19) |
+| 5 | Checkpoint | Task 8 record | Records only |
+
+The guard commit lands first, with no template change before it. The three files of step 1 never change after the guard commit.
+
+### 6.6 Hash guard (Task 1)
+
+Files: the three of step 1 (6.5). The fixtures file exports data only: the lessons and the case table. The test renders each case, hashes the exact output string, and compares it with the JSON.
+
+- Lessons. All text is English. No text is Thai.
+  - `FULL` sets every optional field that the templates read. `article_images` hold the positions `hero`, `vocabulary`, `writing-prompt`, and `inline-para-1` to `inline-para-3`.
+  - `FULL` has at least 3 paragraphs, 2 or more questions with options, and 2 or more items in every list. It has a legacy `article_image_url` string. It has `article_url` and `writing_practice_url`, so both QR codes render. It has `translation_paragraphs` and ASCII markers in `thai_definition`.
+  - `SPARSE` holds the required fields only, an empty `comprehension_questions`, and no optional field.
+  - `ABSENT` is a middle lesson with `section_order` set to `undefined` as an own property.
+- Cases (the Red log gives `guard_keys`; this list is not a count): each lesson times `primary`, `secondary`, and `chibi-quest` (primary template with the look). `FULL` with `headerStrip` in each of those three. `renderMultipleLessons([FULL, SPARSE])` for primary and secondary with `firstLessonNumber` 12 and a `headerStrip`. The case table holds the key `<lesson>/<variant>` or `multi/<variant>`.
+- Test rules. The test fails when a case has no key in the JSON or a key has no case (A4). It asserts that each output is longer than 10000 characters and holds the lesson title, so a thrown message cannot pass. It asserts that `ABSENT` renders equal to `ABSENT` without the key. A failure shows the key and two hex digests, never the HTML. The render order mixes the types (primary, secondary, chibi, primary) in one process, so a global partial clash shows.
+- Generation. A scratch script outside the repo imports the case table, renders at the unchanged templates, and writes the JSON. Two runs in separate processes give equal files (`cmp`). The Red log gives `hash_file_sha256`. At the guard commit, `git diff --stat <phase_base_sha> -- dashboard/templates dashboard/lib/template-renderer.ts` lists 0 files. No test may rewrite the hash file.
+- Branch proof. A scratch script copies the unsplit templates and injects an ASCII marker `<!--B:n-->` after every opening `if`, `unless`, `each`, and `with` tag and after every `else` in the section ranges. It renders every case with the marked copy. Every marker must appear in at least one output. The log gives `branch_total_primary`, `branch_hit_primary`, `branch_total_secondary`, and `branch_hit_secondary`, and the two totals equal their hits. A marker that stays unhit gets a new fixture lesson with its keys. The guard reaches only the branches that the fixtures reach, so this proof is the limit of the guard.
+- Guard mutants run in a scratch copy of the unsplit tree (6.12). Each one must fail the matching keys only.
+- Green may not edit the three files. If exact bytes prove unreachable, Green stops. It records the first differing offset and an ASCII-only window (never Thai). The orchestrator decides. Nobody weakens the guard.
+
+### 6.7 Real-lesson byte compare
+
+The guard covers synthetic lessons. This compare covers the 73 real lessons. It writes no lesson text anywhere.
+
+- One scratch script (the probe `real-hash.ts` of 2026-12-02 is the model) renders every lesson file under `primary/` and `secondary/` with the three variants of P3-D15 through `renderLessonTemplate`. It prints `<path> <variant> <sha256> <length>` and the three labels `real_lesson_files`, `real_cases`, and `real_errors` on stderr. It never prints a lesson field.
+- "Before" comes from `phase_base_sha`, never from a stored list. The job extracts `git archive <phase_base_sha> dashboard/lib dashboard/templates dashboard/package.json dashboard/tsconfig.json` into a scratch folder, links `node_modules`, and runs the script there with `cwd` set to that folder. "After" runs the same script in `dashboard/` at HEAD. Both runs read the same lesson files in one job, so no other track can move the input between them.
+- Pass: `cmp before after` exits 0, `real_errors` is 0, `real_cases` equals 3 times `real_lesson_files`, `real_lesson_files` is more than 0, and a Thai grep of both outputs finds 0 hits. The log gives `real_mismatch` (the count of differing lines) and the two digests.
+- Red runs it at the base (before equals after, and two runs agree) to prove the mechanism. Green runs it after the split. The checkpoint record runs it once more. Only the log holds the output: the repository keeps no list.
+
+### 6.8 Renderer tests (true Red)
+
+File: `dashboard/__tests__/section-order-renderer.test.ts`. The tests run in the default environment (jsdom). They read sections through `DOMParser` helpers in `fixtures/section-order-html.ts` (`parseDoc`, `sectionTitles`, `sectionNumbers`, `splitAnchors`). A title comes from `h2.section-title` inside `.workbook-container`, never from a word in the body (A7). A number comes from the `.section-icon` text (A3). No assertion compares or prints a template-sized string. Use `expect(flag, 'label').toBe(true)` or compare arrays and integers, as `chibi-quest-page-flow.test.ts` does. The 13 titles per look are literals, extracted from the unsplit template by an ASCII-only script.
+
+Fixtures (`section-order-render-lessons.ts`):
+
+- `REORDER`: first question `number: 9`, second `number: 4`. Content in every section. 15 eligible vocabulary words. No definition contains its own word. Title `Seed Title One`.
+- `NO_QUESTIONS`: an empty `comprehension_questions`.
+- `HOSTILE`: hostile definitions (6.9).
+- `TITLE_PAIR`: two lessons that differ only by a trailing space in the title. The generator must give different grids for them.
+
+| Group | Asserts | At base | Falsified by |
+|---|---|---|---|
+| R1 Order and omission | `['read-the-article','comprehension-check']` gives exactly those two titles in that order, in `classic`, `chibi-quest`, and secondary. Every other title is absent. A one-id list gives one title. The default order still gives 13 titles. | Subset rows fail. Default row passes. | P3R1, P3R7 |
+| R2 Numbers | The icon numbers read 1 to k in order. A reversed full list gives 13 titles reversed and numbers 1 to 13. A list with the new types (`key-vocabulary`, `crossword`, `comprehension-check`, `word-search`, `short-answer`) gives 1 to 5. With `NO_QUESTIONS` and `['key-vocabulary','comprehension-check','short-answer']`, the icons read `[1, 3]` for primary (the header sits inside the question loop) and `[1, 2, 3]` for secondary. | Fails | P3R2, P3R3 |
+| R3 Primary comprehension header | `REORDER` with the primary template in both looks: the header number equals the section number in the default order (7), in `['key-vocabulary','comprehension-check']` (2), and in `['comprehension-check']` (1). It never equals 9 or 4. | Subset rows fail. Default row passes. | P3R4 |
+| R4 Header and end pages | `splitAnchors` finds the `</header>` end and the first end-page comment exactly once. The head segment and the tail segment are equal across the default, subset, and reversed renders. The middle segments differ between the default and the reversed render (control). | Control row fails. | P3R5, P3R6 |
+| R5 Default titles | The default order gives the 13 literal titles in order for each look. | Passes | A dropped or swapped section |
+| R6 New types | The default order has no `table.crossword-grid`, no `table.word-search-grid`, and neither title. A list with `crossword` gives one crossword table and no word search table. A list with `word-search` gives the reverse. A list with both gives both. | Control rows fail. | P3R8 |
+| R7 Determinism and cache | Two renders are equal. `clearTemplateCache()` then a render is equal. In a temp copy of `templates/` (`process.cwd` mocked): first assert that the copy holds `partials/primary/before-you-read.html`. Under `NODE_ENV=development`, an appended ASCII marker in that partial shows in the next render. Under production, it does not show after a first render. After `clearTemplateCache()` with `cwd` restored, a render of `FULL` equals the guard hash of the same case. | The precondition fails. | P3R10, P3R11 |
+| R8 Unknown ids | Each hostile list throws an `Error`, and the message holds the id: `intro`, `''`, `Before-You-Read`, `before_you_read`, `primary/before-you-read`, `shared/crossword`, `../shared/crossword`, `constructor`, `__proto__`, `toString`, `hasOwnProperty`, `1`. For `null` and `{}` members, the message holds `section_order`. A valid list with one bad id last still throws and returns no HTML. | Fails (no throw) | P3R12, P3R13 |
+| R8b Absent and empty | `undefined` and `null` give the same string as the default render (compare as a boolean). `[]` throws an `Error` that names `section_order`. | `[]` row fails. | P3R14, P3R15 |
+| R9 Partial files | `templates/partials/primary` and `secondary` each hold exactly the 13 `<id>.html` names. `shared` holds `crossword.html` and `word-search.html`. Each file is not empty, holds a `<section`, and holds no `<html`, `<body`, or `<style` tag (the shared files may hold one `<style>`). No `.hbs` file exists under `templates`. | Fails | A missing or extra file |
+| R10 Book-level pages | Wrap two lesson renders (with and without a list) with `wrapWorkbookDocument` and every `include*` option on, plus glossary, answer key, and spelling data. Cut the lesson div from both. The remaining text is equal. Each of the markers `cover-page`, `section-glossary`, `section-answer-key`, `section-progress-tracker`, `section-spelling-practice`, and `section-certificate` appears. | Passes | P3R17 |
+| R11 Two lessons, one call | In one `renderMultipleLessons` call, lesson 1 with a list and lesson 2 without gives the list titles and then 13 default titles. The swapped call gives the reverse. | Fails | P3R16 |
+| R12 Composition | For each of the 15 ids, `[id]` renders a block (the middle segment) with number 1. For the default order, the reversed order, and three mixed lists (one with both new types), the middle segment equals the blocks joined in order, with the icon digit replaced by the slot number. Each list runs in both templates. | Fails | P3R18, P3R2 |
+
+### 6.9 Activity partial tests
+
+File: `dashboard/__tests__/section-order-activities.test.ts`. The helpers (`fixtures/section-order-html.ts`) read the grid cells through `DOMParser`, and hold an independent copy of the P2-D4 numbering (`numberedCells(grid)`). Each test calls `generateCrossword(vocabulary, lesson_title)` or `generateWordSearch(vocabulary, lesson_title)` itself and compares the page with that result. This also pins the seed.
+
+| Group | Asserts | At base | Falsified by |
+|---|---|---|---|
+| T0 Helper controls | The cell reader returns the right cells for a hand-written table. It flags a white cell that holds a letter. `numberedCells` gives the known numbers for a hand-written `CAT` and `ART` grid. | Passes | A vacuous helper |
+| T1 Crossword | `REORDER` with `['crossword']` in both looks and secondary. One `table.crossword-grid`. The row count equals `height` and every row has `width` cells. The `td.black` positions equal the positions of the `''` cells, and there is at least one. Every white cell text matches `^\d*$` (no letter). The map from cell to number equals `numberedCells(grid)`. The across list equals `clues_across` (number and clue text, in order), and the down list equals `clues_down`. Neither list is empty for the fixture. No clue item holds its answer word (case-insensitive). | Fails | P3R19 to P3R22 |
+| T2 Word search | `['word-search']`. One `table.word-search-grid` with 15 `tr` and 15 `td` in each. Each cell is one upper-case letter, and the cells equal the generator grid. The `word-search-words` items equal `words` in order. A fixture word of 19 letters is eligible but unplaced and is absent from the list. The list follows the table in document order. | Fails | P3R24, P3R25 |
+| T3 Escaping | `HOSTILE` with both new types. The definitions are `<script>alert(1)</script>`, `<img src=x onerror=alert(1)>`, `A & B "q" 'r'`, `</td></tr></table>`, and `{{>x}}`. The `script` element count and the count of elements with an `on*` attribute equal the default render of the same lesson. Each clue text equals the definition cut to 60 characters, character for character. The row and cell counts stay as the generator says. The literal `{{>x}}` prints. | Fails | P3R23 |
+| T4 Seed and reprint | Two renders are equal. A throwing spy on `Math.random` stays uncalled. Two fake system times give equal output. `TITLE_PAIR` gives two different crosswords, and each equals its own generator call (a trim mutant fails). Two lessons with one title and different `lesson_number` give one crossword. | Fails | P3R26, P3R30 |
+| T5 Empty vocabulary | `vocabulary: []` with both new types does not throw. Each section prints its header, has no table and no list, and keeps its number slot (the next section carries the next number). | Fails | P3R27 |
+
+### 6.10 Print-rules test, template-source helper, and the five existing tests
+
+File: `dashboard/__tests__/section-order-print-rules.test.ts`. It protects W6 for the files that the existing scans miss.
+
+| Group | Asserts | At base | Falsified by |
+|---|---|---|---|
+| PR1 Files | The `templates/partials` folder exists and holds 28 files (the first assertion, so a missing folder fails on an assertion, not on `ENOENT`). | Fails | A missing folder |
+| PR2 Print rules | Each partial file passes the rules of `print-transparency.test.ts` that apply to markup and CSS: no `rgba(`, no `opacity` other than 1, no `box-shadow` or `text-shadow`, no `filter`, no gradient, and no dashed or dotted rounded box with a background. The scan skips `@media screen` blocks as the existing test does. | Fails (PR1) | P3R28 |
+| PR3 New files | The two shared partials are ASCII only (so no emoji and no symbol), hold no `{{{`, and hold no `<script`. | Fails (PR1) | P3R28, P3R29 |
+
+`fixtures/template-source.ts` exports `readTemplateSource(type)`. It returns the template text, then the sorted partial files of `partials/<type>` and `partials/shared`, joined with a newline. When the partials folder is absent it returns the template text alone. The five tests switch only the read expression. The check: `git diff -U0 <phase_base_sha> -- <the five files>` shows 0 changed lines that hold `expect(`, `it(`, or `describe(`. These tests pass at the base and after the split.
+
+### 6.11 Exporter pin test
+
+File: `dashboard/lib/exporters/__tests__/section-order-ignored.test.ts`. It passes from the start and pins the non-goal. Fixtures are two English lessons (one with `section_order: ['crossword','word-search','read-the-article']`, one with a reversed subset) and the same lessons without the field. The test calls the real `generateStandaloneHtml` and `generateScormPackage`.
 
 | Group | Asserts | Falsified by |
 |---|---|---|
-| R1 Order and omission | `['read-the-article', 'comprehension-check']` renders those two lesson sections in that order. Unlisted sections are absent. Test by the heading element (`<h2 class="section-title">`), never by a bare word in the body (A3, A7). | `lesson_sections` ignores the field. Hidden-by-CSS sections. |
-| R2 Numbers | The `section-icon` digits are 1 to k in order. A reversed full list gives 1 to 13. A listed section with empty content keeps its slot: with `key-vocabulary`, `comprehension-check` (no questions), and `short-answer` listed, `short-answer` carries 3 in both looks. The sparse fixture of the hash guard already pins how the empty section renders before the split. | The literal STEP digits kept. A skipped slot. |
-| R3 Primary comprehension header | The fixture's first question has `number: 9`. The header number equals the section number in the default order (7) and in a list where the section is second (2). Neither equals 9. | `{{number}}` in the header (the F15 defect). |
-| R4 Header and end pages | The header precedes every section. The end pages follow every section (primary: translation page; secondary: answer key, then translation), in the default, subset, and reversed renders. | An end page inside the loop. A header after the loop. |
-| R5 Default titles | The 13 titles appear in order. The role extracts them for each look from the pre-split template with an ASCII-only script. | A dropped or swapped section. |
-| R6 New types | `table.crossword-grid` and `table.word-search-grid` appear only when listed (default P3-D1). Control: a list that holds them does render them. | New types in the default order. |
-| R7 Determinism and cache | Two renders are equal. After `clearTemplateCache()` a render is equal. With `process.cwd` pointed at a temp copy of `templates/`: under `NODE_ENV=development` a changed partial shows in the next render; under production it does not. | `Math.random`. A stale or always-fresh cache. |
-| R8 Unknown id | An id outside the list throws an `Error` that names the id (default P3-D2). It never drops the section silently. | A silent drop. |
-| R9 Partial files | `templates/partials/primary`, `secondary`, and `shared` hold exactly the expected file names, each not empty, no `.hbs` file. | A missing or extra file. |
-| T1 Crossword partial | A table. `<td class="black">` for empty cells. Numbered entry cells. Across and down clue lists. | A missing black cell or list. |
-| T2 Word search partial | A 15 by 15 table (count `tr` and `td` per row). The word list below it. | A grid of another size. |
-| T3 Escaping | Hostile vocabulary (`<script>`, `&`, quotes) gives no live `<script>`, and the text round-trips. | A triple-stash in a new partial. |
+| E1 Standalone HTML | The output string with `section_order` equals the output without it (compare as a boolean), for one lesson and for two. | P3E1 |
+| E2 SCORM | The sorted entry names equal. Each entry's content is `Buffer.equals` (the zip bytes are not compared, because the entries carry the current time). The test copies a small local unzip helper, as `scorm-exporter.test.ts` Z4 does. | P3E1 |
+| E3 No new type | Neither output holds `crossword-grid`, `word-search-grid`, or `section_order`. Controls: the detector flags a synthetic string that holds `crossword-grid`, and a lesson with another title exports a different string. | P3E2, P3E3 |
 
-- P3-D1 (default): the grid tables carry the classes `crossword-grid` and `word-search-grid`. The Red author may rename them, with a reason in the Red log. The pin test, the renderer tests, and the print check use the same names.
-- P3-D2 (default, reversible): an unknown id at render time throws. The schema already rejects it at save time.
-- Exporter pin: the standalone HTML output strings are equal with and without `section_order`. For SCORM, compare the sorted entry names and the contents of each extracted entry, not the zip bytes (precedent: `scorm-exporter.test.ts` Z4). The test copies a small local unzip helper. Neither output contains `crossword-grid` or `word-search-grid`. Control: the print renderer, given the same lesson, does contain `crossword-grid`.
-- Renderer mutants follow the scratch-copy rule. Each one fails a named test:
-  - The field is ignored.
-  - The literal digits stay.
-  - The primary header uses `{{number}}`.
-  - The end pages sit inside the loop.
-  - The header comes after the loop.
-  - Unlisted sections stay in the output, hidden.
-  - The new types render by default.
-  - The partial cache goes stale.
-  - The seed uses `Math.random`.
-  - `<td class="black">` is missing.
-  - The word list is missing.
-  - The grid is 10 by 10.
-  - A clue uses a triple-stash.
+The print renderer is the control for "the new types exist". R6 holds that control, because it fails at the base and this file must pass there.
 
-### 6.4 Print check (browser role, ONE heavy-run job)
+### 6.12 Red proof protocol and mutants
 
-Script: `dashboard/scripts/print-check-section-order.mjs`. The job starts `next dev -p <free port> -H 127.0.0.1`, runs the script, stops the server with a trap, and verifies the port is free. The script builds a temporary test project (e2e convention, `test-` prefix) and removes it after the run. Never leave the server running.
+All scratch work lives in `~/.cache/alc-p3-red/` (symlink `node_modules`). Nothing in it enters the repo. Run each batch in ONE heavy-run job.
 
-Every check prints `check:<name>: pass|fail`. The script exits non-zero on any fail.
+1. Guard commit. The Red role writes the fixtures, the test, and the hash file. At the base, `GUARD_TEST_COMMAND` exits 0. The hash file comes from two equal runs. The branch proof is complete. The guard mutants P3G1 to P3G13 all exit non-zero, and each fails only the keys of its column.
+2. Red commit. The Red role writes the rest and the helper, and switches the five tests. At the base, the groups marked "Fails" in 6.8 to 6.10 fail on assertions. The log lists the failing test names. The groups marked "Passes" pass. The pin file, the guard, and the five switched tests pass.
+3. Reference. The Red role builds a scratch reference: the split (with the byte-slice script), the renderer change, and the two shared partials. All five Red-command files and the five switched tests exit 0 in the scratch (`reference_exit: 0`). The real compare of the reference against the base gives `real_mismatch: 0`. The reference never enters the repo. The Green role writes its own renderer and partials, and may reuse the split script (a tool). The Red log gives its path and sha256.
+4. Mutants on the reference. The log has one row per mutant: the id, the first failing test, and the exit code (non-zero). A surviving mutant means Red sharpens a test in the same round.
+5. Red log labels: `guard_keys`, `hash_file_sha256`, the four `branch_*` labels, `real_lesson_files`, `real_cases`, `real_errors`, `reference_exit`, `mutant_rows`, `mutants_survived`.
+
+Guard mutants (scratch copy of the unsplit tree):
+
+| Id | Mutant | Fails |
+|---|---|---|
+| P3G1 | Primary: a digit in a section icon changes (3 to 9). | Primary, `chibi-quest`, both strip keys, `multi/primary`. Not secondary. |
+| P3G2 | Secondary: one space is added to a line inside a section. | Secondary keys only. |
+| P3G3 | Primary: a closing `</div>` inside a section is deleted. | Primary-family keys. |
+| P3G4 | Primary: text inside a `{{#if chibi_quest}}` branch changes. | `chibi-quest` keys only. |
+| P3G5 | Primary: text inside the `{{#if discussion_question}}` branch changes. | `FULL` keys. Not `SPARSE` keys. |
+| P3G6 | Primary: one CSS rule is added to the head `<style>`. | Every primary-family key (kills P3-D5). |
+| P3G7 | Primary: one space is added in the lesson header. | Every primary-family key. |
+| P3G8 | Renderer: `id="lesson-${index}"` changes. | `multi/*` keys only. |
+| P3G9 | Hash file: one key is deleted. | The key-set check. |
+| P3G10 | Hash file: one extra key without a case. | The key-set check. |
+| P3G11 | Hash file: two hashes are swapped. | Those two keys. |
+| P3G12 | Fixtures: one word of `FULL` changes. | `FULL` keys. |
+| P3G13 | Renderer: `headerStrip` is ignored. | The strip keys. |
+
+Reference mutants:
+
+| Id | Mutant | First failing group |
+|---|---|---|
+| P3R1 | `lesson_sections` always holds the default list. | R1 |
+| P3R2 | The literal digits stay in the partials. | R2, R12 |
+| P3R3 | The slot count skips a section with empty content. | R2 |
+| P3R4 | The primary comprehension header uses `{{number}}`. | R3 |
+| P3R5 | The end pages sit inside the loop. | R4 |
+| P3R6 | The header renders after the loop. | R4 |
+| P3R7 | Unlisted sections stay in the output, hidden by CSS. | R1 |
+| P3R8 | The default list holds the two new ids. | R6, guard |
+| P3R9 | Partial names have no type prefix (global clash). | Guard |
+| P3R10 | Partials stay cached under `NODE_ENV=development`. | R7 |
+| P3R11 | Partials are re-read in production, or `clearTemplateCache` leaves stale partials. | R7 |
+| P3R12 | An unknown id is dropped silently. | R8 |
+| P3R13 | The allow-list is a plain object (`constructor` passes). | R8 |
+| P3R14 | `[]` renders a lesson with no sections. | R8b |
+| P3R15 | `null` throws or renders nothing. | R8b |
+| P3R16 | The section list is module state shared between lessons. | R11 |
+| P3R17 | The answer key or wrapper reads `section_order`. | R10 |
+| P3R18 | A section block differs by slot beyond the digit. | R12 |
+| P3R19 | The crossword prints cell letters. | T1 |
+| P3R20 | A clue list prints the answer word. | T1 |
+| P3R21 | A number sits on the wrong cell (every cell of the entry, or from 0, or across and down swapped). | T1 |
+| P3R22 | `td.black` is missing, or an empty cell prints white. | T1 |
+| P3R23 | A clue prints through a triple-stash or a safe-string helper. | T3 |
+| P3R24 | The word search grid is 10 by 10. | T2 |
+| P3R25 | The word list is missing, or it holds unplaced words. | T2 |
+| P3R26 | The seed is `Math.random`, a trimmed title, or `lesson_number`. | T4 |
+| P3R27 | An empty vocabulary throws or prints a table. | T5 |
+| P3R28 | A shared partial holds `rgba(` or a symbol character. | PR2, PR3 |
+| P3R29 | A shared partial holds a triple-stash. | PR3 |
+| P3R30 | The renderer seeds from `Date`. | T4 |
+| P3E1 | The standalone exporter drops a section when `section_order` is present. | E1, E2 |
+| P3E2 | The SCORM exporter prints `crossword-grid` for a listed type. | E3 |
+| P3E3 | The detector never flags (control). | E3 |
+
+### 6.13 Print check (Green runs it, the browser role reruns it)
+
+Script: `dashboard/scripts/print-check-section-order.mjs`. It is plain ESM and needs only `playwright-core` and `fetch`. It runs against a dev server, with the compiled workbook from the real compile route. Phase 4 reuses it with `--project <id> --lesson <id>` (it reads the saved `section_order` and checks the same signals, with no fixture projects).
+
+Fixture set. The script holds English lesson JSON for four lessons, with `section_order` on each.
+
+| Lesson | `section_order` | Crossword floor |
+|---|---|---|
+| `main` | A reordered subset with both new pages, for example `key-vocabulary`, `crossword`, `read-the-article`, `word-search`, `comprehension-check`, `short-answer` | 19 columns and 19 rows or more; if no title in 400 gives it, the role records the largest found |
+| `wide` | `crossword`, `word-search` | 30 columns or more |
+| `tall` | `crossword`, `word-search` | 30 rows or more |
+| `big` | `crossword`, `word-search` | Area of 700 or more |
+
+The role finds the titles with a scratch search over `Stress 1` to `Stress 400` and the stress pool of 6.2 (and a normal vocabulary for `main`). It writes the titles and vocabularies into the script. The script reads the real size from the page and logs `crossword_cols` and `crossword_rows` for each lesson. Definitions never contain their own word.
+
+Job. ONE heavy-run job runs a scratch job script (`~/.cache/alc-p3-browser/print-job.sh`):
+
+1. `ROOT` is a new folder under `~/.cache/`. The job makes `ROOT/primary` and `ROOT/secondary`. A trap removes `ROOT`.
+2. In `dashboard/`, start `WORKBOOKS_ROOT=$ROOT setsid npx next dev -p 3127 -H 127.0.0.1` detached, with its log in `ROOT`. Keep the process group id.
+3. Poll `GET /api/projects` until it answers (about 180 s at most).
+4. Run `node scripts/print-check-section-order.mjs --base-url http://127.0.0.1:3127 --workbooks-root $ROOT --paged node_modules/pagedjs/dist/paged.polyfill.js --out <the runs folder>`. The script writes three projects (primary `chibi-quest`, primary `classic`, secondary) with `project.json` and one lesson file per lesson (`content_<name>_workbook.json`). It removes them in `finally`.
+5. The trap kills the process group and waits. It then runs `ss -ltn` and prints `port_3127_closed: yes` or `no`. The job exits with the script exit code. `no` is a fail.
+
+The script serves the compiled HTML to Chrome (`chromium.launch({ channel: 'chrome' })`) with `page.setContent`. It routes `**/unpkg.com/pagedjs/**` to the local polyfill file, sets `PagedConfig = { auto: false }` before load, and awaits `PagedPolyfill.preview()` and `document.fonts.ready`. Every check prints `check:<project>:<lesson>:<name>: pass|fail` and a labeled value. The script exits non-zero on any fail.
+
+Pass signals (every one is needed; "Paged.js finished" and "a screenshot exists" count for nothing):
 
 | Check | Rule |
 |---|---|
-| C1 Order | After Paged.js finishes, the `.section-title` texts follow the `section_order` sequence (reordered subset plus the two new pages). |
-| C2 One page per grid | Each grid table sits inside exactly one `.pagedjs_page`. No element in the grid wrapper carries `data-split-from` or `data-split-to`. Exactly one such table exists in `.pagedjs_pages`. |
-| C3 No clipping | No grid is wider or taller than `.pagedjs_page_content`. |
-| C4 No blank page | No `.pagedjs_page` has an empty content area. |
-| C5 Numbers | The section numbers read 1 to k in order. |
-| Control | A second load injects a style that makes a grid taller than the page area before Paged.js starts. C2 and C3 must report `fail`. The record shows `control: fail (expected)`. A pass on the control means the checks are vacuous (A4). |
+| C1 Order | The `.section-title` texts inside the lesson follow the expected list for the look. Unlisted titles are absent. |
+| C2 One page per grid | The grid table of each new type is inside exactly one `.pagedjs_page`. No ancestor of the table up to the page carries `data-split-from` or `data-split-to`. Exactly one such table exists in `.pagedjs_pages` per lesson and type. |
+| C3 No clipping | The table rectangle sits inside the `.pagedjs_page_content` rectangle on both axes (0.5 px tolerance). The log gives `grid_w_mm`, `grid_h_mm`, `content_w_mm`, and `content_h_mm`. |
+| C4 No blank page | Each page from the lesson header page to the translation page has visible content (text, `img`, `svg`, or `table`). |
+| C5 Numbers | The `.section-icon` texts read 1 to k in order (with the primary header rule of R2 for a section with no content). |
+| C6 Header with grid | The section header and its grid table sit on one `.pagedjs_page`. |
 
-The script saves a screenshot or PDF of the new pages to `measure/runs/advanced_layout_component_customization_20260408/`. Phase 4 runs the same script on the lesson that the builder saved.
+Controls (a control that passes means the checks are vacuous, A4). The script runs them on the `main` lesson of the first project and prints `control:<name>: fail (expected)`:
 
-### 6.5 Gates
+- K1: inject a style that makes grid cells 40 mm tall before Paged.js starts. C2, C3, and C6 must fail.
+- K2: check C1 and C5 against the reversed expected list. Both must fail.
+- K3: inject an empty block with a forced page break before the translation page. C4 must fail.
+
+Artifacts. The script saves a PNG screenshot of each page that holds a new grid. It does this for the `main` lesson of one project and for the `big` lesson of each project. It also saves a JSON summary. Both go into `measure/runs/advanced_layout_component_customization_20260408/` with the prefix `print-check-p3-`. The images show synthetic English text only. The record keeps `pages_total`, `checks_failed`, and `controls_failed_as_expected`.
+
+### 6.14 Commands and gates
+
+Command names in `plan.md` `## Gate commands` hold the values. Each runs in ONE `HEAVY` wrapper.
+
+- `GUARD_TEST_COMMAND`: `cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts --maxWorkers=1`. It passes at the Phase 3 base and after the split.
+- `RED_TEST_COMMAND` and `GREEN_TEST_COMMAND`: `cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-print-rules.test.ts lib/exporters/__tests__/section-order-ignored.test.ts --maxWorkers=1`.
+- Inner loop: `cd dashboard && npx vitest run --changed <role_base_sha> <named files> --maxWorkers=1`. Every Phase 3 test reads a file (templates, partials, or the hash JSON), so `--changed` does not track them. Name the five Red-command files and each file that `P3_AFFECTED_TESTS` lists.
+- `P3_AFFECTED_TESTS`: `grep -rl -e 'template-renderer' -e 'primary_template' -e 'secondary_template' -e 'lessonDocument' -e 'print-export' -e 'workbook-document-wrapper' __tests__ lib --include='*.test.ts' --include='*.test.tsx'`. A file that holds Thai (for example `template-renderer.test.ts`) is run, never opened, by a non-Claude role.
+- While the Red window is open, `PROJECT_TESTS` runs with `--exclude` for the renderer, activity, and print-rules files, and the log names the excludes. The guard, the pin, and the five switched tests stay in the run. The Green gate removes the excludes.
+- `PROJECT_TSC` exits 0 at the Red base (the Red files import only existing modules). `PROJECT_LINT` equals the base list, and `npx eslint <each added file> --max-warnings 0` exits 0, with the five switched tests included (none is in the base list).
+- No coverage floor applies to Phase 3.
+
+Artifact checks (run in `dashboard/`):
+
+```
+STEP_GREP:        grep -rn 'STEP [0-9]' templates/primary_template.html templates/secondary_template.html
+STEP_CONTROL:     grep -rln 'STEP [0-9]' templates/partials
+TRIPLE_GREP:      grep -rn '{{{' templates/partials/shared
+TRIPLE_CONTROL:   grep -rn '{{{' templates/partials/primary templates/partials/secondary
+RANDOM_GREP_P3:   grep -n -E -e 'Math\.random' -e 'Date\.now' -e 'new Date' -e 'performance\.now' -e 'crypto\.' lib/template-renderer.ts
+RANDOM_CONTROL:   grep -n 'Math.random' __tests__/section-order-activities.test.ts
+SKIP_GREP_P3:     grep -rn -E -e '\.skip' -e '\.todo' -e 'skipIf' -e '\.only' -e 'it\.fails' __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-print-rules.test.ts lib/exporters/__tests__/section-order-ignored.test.ts
+THAI_GREP_P3:     LC_ALL=C.UTF-8 grep -rnP '[\x{0E00}-\x{0E7F}]' templates/partials __tests__/section-order-*.ts __tests__/fixtures/section-order-* __tests__/fixtures/template-source.ts lib/exporters/__tests__/section-order-ignored.test.ts scripts/print-check-section-order.mjs lib/template-renderer.ts
+THAI_CONTROL:     LC_ALL=C.UTF-8 grep -cP '[\x{0E00}-\x{0E7F}]' templates/primary_template.html templates/secondary_template.html
+ASCII_GREP_P3:    LC_ALL=C grep -rnP '[^\x00-\x7F]' templates/partials/shared __tests__/section-order-*.ts __tests__/fixtures/section-order-* __tests__/fixtures/template-source.ts lib/exporters/__tests__/section-order-ignored.test.ts scripts/print-check-section-order.mjs
+HBS_FIND:         find templates -name '*.hbs'
+RESIDUE_CHECK:    git status --short -- primary secondary content
+```
+
+- `STEP_GREP`, `TRIPLE_GREP`, `RANDOM_GREP_P3`, `SKIP_GREP_P3`, `THAI_GREP_P3`, and `ASCII_GREP_P3` pass with exit 1 and no output. `HBS_FIND` and `RESIDUE_CHECK` print nothing. Exit 2 is never a pass.
+- `STEP_CONTROL` exits 0 and lists 26 files. `TRIPLE_CONTROL` exits 0 with one hit per template. `RANDOM_CONTROL` exits 0. `THAI_CONTROL` prints a count of 1 for each template (the end-page line stays, and the pattern works). The controls prove the filters match (A7).
+- The templates keep their one Thai line each. A changed count fails the Thai text rule of the spec.
 
 | Gate | Passes when |
 |---|---|
-| Red gate | The renderer and activity files exit non-zero, no skip, and fail on assertions (the template still holds inline sections), not on a syntax error. The guard and the pin pass. The guard-mutant table is complete. The Red role wrote no product file. |
-| Green gate | All four Red-command files exit 0, no skip. `PROJECT_TESTS` exits 0 with no `--exclude`. Lint and tsc as section 2. The guard, fixtures, hash file, and pin have no Red-to-Green diff. |
-| Closeout gate | The Green gate holds on the head. The print check record exists (all checks `pass`, control `fail`). Artifact checks: the templates hold no `STEP` comment and each partial folder holds 13 files plus 2 shared files; `git diff --stat <phase_base_sha> -- dashboard/lib/exporters dashboard/lib/document-wrapper dashboard/lib/workbook-schema.ts dashboard/package.json` lists 0 files; a split report (line numbers and counts only) shows that each partial differs from its original block only in the section number lines and the primary comprehension header; the Thai grep finds 0 hits in new files. |
+| Red gate | The guard commit exists first, and `git diff --stat <phase_base_sha> -- dashboard/templates dashboard/lib/template-renderer.ts` lists 0 files at that commit. At the base, `GUARD_TEST_COMMAND` exits 0, the guard mutants and the branch proof are complete (6.6, 6.12), and the pin file and the five switched tests pass. The renderer, activity, and print-rules groups marked "Fails" fail on assertions, with no skip, and no syntax or import error. `reference_exit` is 0, the real compare of the reference gives `real_mismatch: 0`, and every mutant row is non-zero. `PROJECT_TSC` exits 0. `SKIP_GREP_P3`, `THAI_GREP_P3`, and `ASCII_GREP_P3` pass. The Red role wrote no product file. |
+| Green gate | `GREEN_TEST_COMMAND` exits 0 with no skip. `PROJECT_TESTS` exits 0 with no `--exclude`. `PROJECT_TSC` exits 0. `PROJECT_LINT` equals the base list, and eslint on each added file exits 0. The real compare gives `real_mismatch: 0`. The split report (below) holds. The print check passes with its controls and `port_3127_closed: yes`. The artifact checks pass. No Red-written file changed between the Red commit and the Green commit (`git diff --name-status <red_sha> <green_sha>` lists no `M` or `D` for them), and the guard files have no diff since `guard_sha`. |
+| Closeout gate | The Green gate commands exit 0 on the head. The print check record exists. `git diff --name-status <phase_base_sha> HEAD -- dashboard` lists only the paths of 6.5 (`A` for new files, `M` for the two templates, `template-renderer.ts`, and the five switched tests). `git diff --stat <phase_base_sha> HEAD -- dashboard/package.json dashboard/package-lock.json dashboard/lib/document-wrapper dashboard/lib/workbook-schema.ts dashboard/lib/lesson-generator.ts dashboard/templates/digital dashboard/lib/exporters/html-exporter.ts dashboard/lib/exporters/scorm-exporter.ts dashboard/lib/exporters/shared-styles.ts` lists 0 files. `git diff --name-status <phase_base_sha> HEAD -- dashboard/lib/activities` shows no `M` or `D`. The manual record exists. |
 
-- Aggregate suite: while the Red window is open, `PROJECT_TESTS` runs with `--exclude` for the renderer and activity files. The guard and the pin stay in the run. The Green gate removes the excludes.
-- Live versus artifact: the hash guard, R1 to R8, T1 to T3, and the print check are live behavior. R9, the split report, and the greps are artifact checks.
-- Fixtures: `section-order-lessons.ts` holds the full, sparse, and absent lessons plus one reorder lesson (first question `number: 9`) and one hostile-vocabulary lesson. The first-question number differs from every section position that a test uses.
+Split report (a scratch script that prints labeled integers only). For each of the 26 partials, compare it with its block in `git show <phase_base_sha>:dashboard/templates/<type>_template.html` (the spec line ranges), ignoring the trailing newlines. Labels and expected values:
+
+- `split_partials_checked` is 26.
+- `split_partials_one_line_diff` is 26. The one differing line is the `section-icon` line.
+- `split_partials_other_diff` is 0.
+- `template_head_equal` is 1. The head, up to the line before the range, equals the base bytes.
+- `template_tail_equal` is 1. The end pages, from the end-page comment, equal the base bytes.
+
+Aggregate suite: the Red window exclude is the only intended red state. `PROJECT_TSC` stays green throughout.
+
+Manual record (Task 8) holds these items:
+
+1. The guard result with `guard_keys`, `hash_file_sha256`, and the four `branch_*` labels.
+2. The real compare labels: `real_lesson_files`, `real_cases`, `real_errors`, and `real_mismatch`.
+3. The split report labels.
+4. The print check labels for each project and lesson (`crossword_cols`, `crossword_rows`, `grid_w_mm`, `grid_h_mm`, `checks_failed`, `controls_failed_as_expected`) and `port_3127_closed`, with the screenshot paths. A check that did not run says "not run".
+5. The artifact greps with their controls, and the scope diff checks.
+6. The plan lines of 6.4 that the orchestrator amended.
+7. The tech-debt candidates of section 9 item 8.
+
+### 6.15 Fixtures, mocks, live proof, and artifact tests
+
+- Fixtures are English and synthetic, in the two files of P3-D4 and the print script. No role reads lesson JSON for a test. Only the real compare script opens lesson files, and it prints paths and hashes.
+- The only mocks are `process.cwd` and `NODE_ENV` (R7), `Math.random` and fake time (T4), and the cwd of the temp copy. They restore after each test.
+- Live behavior: the guard, R1 to R12, T1 to T5, E1 to E3, PR1 to PR3, and the print check. Artifact checks: R9, the split report, the greps, and the mutant table. The real compare is a live check of 73 lessons. It proves bytes, not print quality.
+- The browser record is the only proof of page fit. Claims about the look need the screenshots (A6).
+
+### 6.16 Architecture guardrails and changed-contract risks
+
+- The Handlebars registry is global. Names carry the prefix `primary/`, `secondary/`, and `shared/`. `clearTemplateCache()` must clear what the renderer registered, or R7 fails.
+- `lesson_sections` holds `{ id, number, partial }`. The renderer keeps it per lesson, never at module level (R11).
+- A template head and CSS never change in Phase 3 (P3-D5, P3G6). A new style goes into a shared partial.
+- The five switched tests are a changed contract: they read the template plus the partials after the split. A new test that reads template text must use `readTemplateSource`.
+- The exporters, `document-wrapper`, the schema, and `lesson-generator.ts` have no diff. `section_order` reaches the renderer through the lesson object that the compile route reads from disk. The route runs no schema check, so P3-D2 and P3-D3 are the only guard at that point.
+- The end pages always render, and the secondary answer key lists answers for every section even when `section_order` drops a section. The spec fixes this. R4 pins it.
+- `dashboard/AGENTS.md` says this Next.js has breaking changes. Phase 3 writes no Next.js app code: the dev server only serves the existing compile route. A role that edits anything under `dashboard/app/` reads the matching guide in `dashboard/node_modules/next/dist/docs/` first.
+- Stage by explicit path. `next dev` writes untracked `dashboard/AGENTS.md`. Never stage it or `dashboard/raw.json`.
+
+### 6.17 Thai handling and routing (decision)
+
+Decision P3-D11: Phase 3 Red and Green are Claude routes. Reason: both roles open the print templates, and one line in each template holds Thai (the translation header of the end page). A command that prints that line shows Thai to a non-Claude model.
+
+- The split moves no Thai byte. The 13 blocks hold 0 Thai characters (6.2). The split is a byte-slice script that prints counts only. Hash, byte, and split-report checks verify it. No human or model reads the Thai line.
+- All new files hold no Thai: the partials, the tests, the fixtures, the hash JSON, and the print script. `thai_definition` fixtures hold an ASCII marker.
+- A test failure never prints a template. The tests compare hashes, booleans, arrays, and integers. This keeps Thai out of failure output on any route.
+- A non-Claude role may run test commands, the artifact greps, and scripts that print counts or hashes. It never opens a template, a lesson file, or `template-renderer.test.ts` (it holds Thai), and it never runs `cat`, `sed`, or `git diff` on them without `--stat`. Its first command is the Thai filter of `AGENTS.md`.
+- The review roles read tests, logs, the split report, and `git diff --stat`. A review that must read a partial or a template is a Claude route. The browser role is a Claude route because it reads screenshots.
+
+### 6.18 Anti-pattern coverage (Phase 3)
+
+| ID | Defense |
+|---|---|
+| A3 | Section numbers come from the `section-icon` text. Cell numbers are compared as a map from cell to integer, not as any digit on the page. The real compare uses labeled integers. `ABSENT` and the question number 9 differ from every slot that a test uses. |
+| A4 | The guard fails when a key and a case do not match, in both directions. Each output must be long and hold the title. Loop lists are asserted not empty (13 titles, 28 files, the cases). The branch proof needs all markers. The print check has controls K1 to K3. PR1 checks the folder before the scans. Mutants P3G1 to P3G13, P3R1 to P3R30, and P3E1 to P3E3 prove that the tests can fail. |
+| A5 | "Byte-equal" is claimed only after the guard and the real compare pass on the split tree. "Print check passes" needs the record. The Red log says which groups fail at the base and which pass. No claim of "all tests pass" without the full suite run. |
+| A6 | No note says "fits the page" without the print record, "answers are hidden" without T1, or "partials hold no Thai" without `THAI_GREP_P3` and its control. The record says "not run" for a check that did not run. |
+| A7 | Titles come from heading elements. The `STEP` comment is never a section marker. `STEP_CONTROL`, `TRIPLE_CONTROL`, `RANDOM_CONTROL`, and `THAI_CONTROL` prove that each filter matches. |
+| A9 | No test reads `measure/tracks`. The print script gets its output folder as an argument. |
+| A2, A10 | Not applicable. A1 and A8 are retired. The catalog holds no A11 entry. |
+
+### 6.19 Review applicability (Phase 3, one pass)
+
+| Review | Applies | Scope |
+|---|---|---|
+| A (record and spec accuracy) | Yes | Plan evidence, the labeled values, the split report, the real compare, and whether the orchestrator applied 6.4. |
+| Security (B) | Yes, narrow | Escaping in the two new partials (T3). The id allow-list: no partial name or path comes from lesson data (R8). The print job writes only under its scratch root. No dependency, no secret, no network call except the loopback dev server. |
+| UX/API (C) | Yes | The numbering contract. The `lesson_sections` and partial names. The error messages of R8. The printed look of the two new pages in both looks, from the screenshots. The no-answer rule (P3-D6). |
+| Adversarial | No separate role | The hostile rows are in Red: R8 ids, T3 definitions, one-section lists, reversed lists, empty content, and empty vocabulary. The mutant table proves them. |
+| Browser | Yes, one run | Green runs the print check. The browser role reruns it once and reads the screenshots of both looks. No UI click-through (Phase 4). |
+
+### 6.20 phase_base_sha capture point
+
+The strategy role commits `test-strategy.md`, `plan.md`, and `measure/runs/advanced_layout_component_customization_20260408/strategy-p3-85f6c01c.log` in one commit. The role base `85f6c01c` predates that commit, so it is not the phase base.
+
+- Right after that commit lands, and before the Red role edits any file outside `measure/`, the orchestrator runs `git rev-parse HEAD`.
+- The first edit outside `measure/` is `dashboard/__tests__/fixtures/section-order-lessons.ts`.
+- The orchestrator writes the value into the Phase 3 heading of `plan.md` as `[phase_base_sha: <sha>]` and treats it as immutable.
+- The "before" tree of the real compare (6.7) and the guard commit check (6.6) use this value.
+- The orchestrator also records `guard_sha` (the guard commit) and `red_sha` (the Red commit) in the Phase 3 notes.
+- A later commit that touches only `measure/` does not change the rule. Never embed `85f6c01c`.
 
 ## 7. Phase 4: Section Builder UI (risk: medium)
 
@@ -605,13 +911,13 @@ Review A (record and spec accuracy) applies to every phase. The table covers the
 |---|---|---|---|---|
 | 1 | No | Narrow (exports, messages) | No | No |
 | 2 | No (pure functions) | Narrow (the contract Phase 3 binds to, section 5.9) | No separate role (the hostile rows are in Red, section 5.11) | No |
-| 3 | Narrow (escaping in the two new partials) | Yes (section numbering, partial contract) | Light (hostile vocabulary, one section, reversed list, empty content) | Yes (print check) |
+| 3 | Yes, narrow (escaping in the two new partials, the id allow-list, the print job scratch root; section 6.19) | Yes (section numbering, partial contract, no answer leak) | No separate role (hostile rows are in Red: ids, definitions, one-section and reversed lists, empty content and vocabulary) | Yes, one run (the print check, Green first, then the review pass) |
 | 4 | Narrow (save route rejects bad `section_order`) | Yes (builder behavior, last-card rule) | Light (foreign drops, rapid drags) | Yes (browser record) |
 
 | Phase | A3 | A4 | A5 and A6 | A7 and A9 |
 |---|---|---|---|---|
 | 2 | Labeled coverage value. Clue lengths are exact integers. | Loop lists asserted not empty. Helper controls CW0 and WS0. Floors on entries and `words`. 49 mutants listed. | No "deterministic" claim without the equal-output tests. | The `Math.random` grep excludes only `__tests__` and has a control. No test reads `measure/tracks`. |
-| 3 | Section numbers read from the `section-icon` text, not "any digit". Fixture numbers differ from positions. | The hash JSON and the case list match both ways. The print check has a control. Guard mutants exist. | "Byte-equal" is claimed only after the post-split hashes pass. Print claims need the check record. | Titles are found in heading elements, not in body text. |
+| 3 | Section numbers read from the `section-icon` text, not "any digit". Cell numbers compare as a map. Fixture numbers differ from positions. Labeled integers in the real compare. | The hash JSON and the case list match both ways. The branch proof needs every marker. The print check has controls K1 to K3. Guard, reference, and pin mutants exist. | "Byte-equal" is claimed only after the post-split hashes and the real compare pass. Print and answer-hiding claims need the check record and T1. | Titles are found in heading elements, not in body text. Each grep has a control. No test reads `measure/tracks`. |
 | 4 | `onChange` arrays are built by hand, not read back from the component. | UI3 has a control. UI6 asserts no call at 499 ms. | The browser record says "not run" for a skipped check. | No path in a test names `measure/tracks`. |
 
 A2 and A10 do not apply. A1 and A8 are retired. The file holds no A11 entry.
@@ -621,10 +927,19 @@ A2 and A10 do not apply. A1 and A8 are retired. The file holds no A11 entry.
 1. P1-D3: amend the Phase 1 Task 4 line of `plan.md`. Default: the AI1 to AI4 rule of section 4.3 replaces the "embedded schema contains `section_order`" assertion.
 2. P1-D5: write the two tech-debt rows (empty `responseJsonSchema`; omit `section_order` from the AI-facing schema when the converter is fixed).
 3. Copy the command names of section 2 into `plan.md`.
-4. P2-D1 to P2-D9, P3-D1, P3-D2: defaults. The orchestrator may reverse them before the Red role starts. P2-D3 pins the hash algorithm and the export names. P2-D2 pins the `''` empty cell that Phase 3 uses.
+4. P2-D1 to P2-D9 and P3-D1 to P3-D16 (section 6.3): defaults. The orchestrator may reverse them before the Red role starts. P2-D3 pins the hash algorithm and the export names. P2-D2 pins the `''` empty cell that Phase 3 uses. In Phase 3, P3-D11 (Claude routes for Red and Green) and P3-D5 (grid CSS inside the partials) have the largest effect.
 5. Commit this file and the strategy log, then capture `phase_base_sha` (section 1). For Phase 2 the strategy role commits, and section 5.12 gives the capture point.
 6. Phase 2 tech-debt candidates for the orchestrator (this role may not edit `tech-debt.md`): (a) a `gridSize` that is negative, fractional, or NaN is not tested, and `new Array(-1)` would throw; (b) a clue cut can split a surrogate pair if a definition holds an emoji at character 60; (c) the generators have no grid-size cap, so a very large vocabulary prints a very large crossword. The renderer passes no `gridSize`, and real lessons hold 15 eligible words or fewer, so none of the three is wrong output today.
-7. Phase 2 handoff to Phase 3: the Task 6 record gives `crossword_max_width` and `crossword_max_height` for the real lessons. The Phase 3 print-check fixture should use a lesson of that size.
+7. Phase 2 handoff to Phase 3: the Task 6 record gives `crossword_max_width` and `crossword_max_height` for the real lessons. The Phase 3 print-check fixture uses a lesson of that size (section 6.13).
+8. Phase 3 tech-debt candidates for the orchestrator (this role may not edit `tech-debt.md`). None is wrong output on today's lessons.
+   - (a) The two new pages have no answer key (spec non-goal), so a teacher has no key for the crossword or the word search.
+   - (b) The generators have no grid-size cap. The partial scales the cells to the page (P3-D14), but a very large grid prints very small cells. This extends the Phase 2 candidate (c).
+   - (c) The PDF/X-1a conversion of the new pages is not run. PR2 and PR3 check the CSS rules only.
+   - (d) The secondary per-lesson answer key lists answers for sections that `section_order` removes (the spec fixes this).
+   - (e) The compile route runs no schema check on a lesson file. A hand-edited bad `section_order` fails the whole book compile (P3-D2, P3-D3).
+9. Phase 3 plan lines to amend: the five rows of section 6.4.
+10. Phase 3 capture points: section 6.20. The orchestrator also records `guard_sha` and `red_sha`.
+11. The Phase 3 strategy role commits this file, `plan.md`, and its log in one commit (section 6.20).
 
 ## 10. Not tested here, and why
 
@@ -635,5 +950,10 @@ A2 and A10 do not apply. A1 and A8 are retired. The file holds no A11 entry.
 - Duplicate ids at render time: a non-goal. The schema rejects them.
 - Exact grid layouts: Phase 2 pins the hash and the PRNG stream (SR4, SR5), not the placement. A change of the placement algorithm changes old puzzles. The tests accept any layout that meets CW1 to CW4. This is a known limit of "same title, same page" across code changes.
 - Word positions in the output: `CrosswordGrid` and `WordSearchGrid` hold none. The tests read the grid instead (numbered cells, forward reading).
-- Page fit and print quality of a grid: Phase 3 print check.
+- Page fit and print quality of a grid: Phase 3 print check, six signals (6.13).
 - A `gridSize` that is negative, fractional, or NaN, and an emoji at the clue cut: see section 9, item 6.
+- Chrome print-to-PDF and PDF/X-1a output of the new pages: the print check reads the Paged.js screen layout. PR2 and PR3 check the CSS rules only (section 9, item 8c).
+- Browsers other than Chrome: not tested. The print path uses Chrome.
+- Real lessons with `section_order` or with the new types: no real lesson holds the field. The real compare proves the default order only.
+- Type size, contrast, and taste of the new pages: no automated check. The browser role reads the screenshots (6.19).
+- The `/api/render` and compile routes as routes: no route test exists. The print check calls the real compile route, and the renderer tests call the same functions that the routes call.
