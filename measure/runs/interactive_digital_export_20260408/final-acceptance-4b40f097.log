@@ -1,0 +1,67 @@
+Final acceptance log
+track: interactive_digital_export_20260408
+phase: track review
+role: final-acceptance
+route: claude-agent/sonnet#xhigh (ra-quota final-acceptance pick run_id 6963; deviation: no allowed route exists outside the families already used)
+track_base_sha: 98da46f39f7532371e6c4713ff0e9b1b32a9bfe1
+role_base_sha: 4b40f0972faea95ab522ee5d13baa95c22514640
+audited_head_sha: 4b40f0972faea95ab522ee5d13baa95c22514640 (checked at start, after the suite, and after the build)
+date: 2026-12-02
+result artifact: measure/runs/interactive_digital_export_20260408/final-acceptance-4b40f097.json
+Thai characters read or written by this role: 0 (no lesson JSON was opened; fixtures are synthetic English)
+
+Verdict: FAIL on one rule. Every other check passes.
+
+The failing rule: later-commit coverage
+- The latest phase acceptance is phase-acceptance-p4-7045a261.json. It audits 7045a261, and HEAD is 4b40f097.
+- Four commits follow it: 1b702600, 19ad3ec0, 270ee22d, 4b40f097.
+- git diff --name-only 7045a261 HEAD lists dashboard/package-lock.json, measure/tech-debt.md, measure/tech-debt-archive.md, measure/lessons-learned.md, measure/lessons-learned-archive.md, the plan, and 24 files under measure/runs/interactive_digital_export_20260408/.
+- Track commits changed the lockfile (51046be1, 32ce989d) and the tech-debt files (7045a261, 5af08d07, fc05bc45, 68e379db) in 98da46f3..7045a261. These paths belong to the track and are not plan or evidence files.
+- The Closing section is not a phase, so no phase acceptance covers commit 270ee22d.
+- The role rule says a later commit that is not covered blocks final acceptance. This role does not waive the rule.
+
+What passes at HEAD 4b40f097
+- PROJECT_LINT exit 0. PROJECT_LINT_P4 exit 0.
+- PROJECT_CHECKS exit 0. PROJECT_CHECKS_P4 exit 0. The P3 wrapper add-on greps pass.
+- PROJECT_AUDIT exit 0: found 0 vulnerabilities.
+- PROJECT_TESTS exit 0 in ONE run: 217 test files and 3828 tests passed, duration 1372.58 s. The Closing Green log reports the same counts.
+- PROJECT_BUILD exit 0. The route table lists /api/projects/[projectId]/export.
+- Whole-dashboard npm run lint exits 1 with the base list: 2 errors and 4 warnings in 4 files, none in the track.
+- interphase status: incomplete_phases 0, closeout candidate C1.
+- plan.md holds 50 [x] tasks and no [~], [ ] or [b] task. All 35 distinct cited sha strings resolve.
+- Each phase baseline is an ancestor of its audited head, and each audited head is an ancestor of HEAD.
+- Code after the last phase acceptance: dashboard/ has no diff except the lockfile. The lock diff changes cross-spawn 7.0.6 to 7.1.2 (version, resolved, integrity) and nothing else.
+- Exporters and templates: no diff since b66d4587.
+- Strategy artifact checks pass: print files unchanged, earlier-phase test files unchanged, no drag token in the tap test, no skipped test, type-only filesystem imports.
+- Level-tests scan of the new code: 0 hits. Thai scan: 0 characters.
+- A5, A6 and A9 checks: no hit. measure/doctor.sh does not exist, so the configured gates apply.
+- Independent probe: 5 synthetic lessons give a valid zip in 38.4 ms with 5 manifest items, resolvable references, and a byte-equal scorm-api.js.
+
+Findings that go to tech debt (not blocking)
+N1 The tech-debt row of 2026-12-02 (GHSA-ghv9-86vm-4v8m) still reads Open, but 270ee22d fixed it.
+N2 measure/lessons-learned.md:38 item (4) says the PM cap held for four phases. Phase 1 and Phase 2 each ran a recorded exception round.
+N3 The manifest lists the shared files in RES-1 only, and every page loads them. No LMS or ADL check ran.
+N4 to N10 are listed in the JSON: unticked spec boxes, the whole-dashboard lint list, no end-to-end 5-second timing, checks that did not run, the independence deviation, historic pinned counts, and build warnings outside the track.
+
+Criteria map (spec.md lines 83-97)
+- Button on the compile page, and the downloads: route.ts, digital-export-control.tsx, ux-browser-p4-r2-7045a261.json.
+- Zip content and manifest item count: probe above and the scorm-exporter tests.
+- Lesson page content, Submit feedback, tap-only match: ux-browser-p3-b66d4587.json and the html-exporter-tap tests.
+- Absent answer key: the html-exporter-keys tests.
+- Manifest structure test: scorm-exporter-structure.test.ts S1 to S3. xmllint: not run (absent). ADL XSD and SCORM Cloud: not run.
+- Standalone HTML offline: ux-browser-p4-r2-7045a261.json.
+- No level-tests path: the scan above and route test R7.
+- Tests, lint, build: the gates above. The whole-dashboard lint criterion is met only for the scoped paths.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: interactive_digital_export_20260408
+phase: track review
+commits: none
+tests_run: PROJECT_LINT exit 0; PROJECT_LINT_P4 exit 0; PROJECT_CHECKS exit 0; PROJECT_CHECKS_P4 exit 0; PROJECT_AUDIT exit 0 (found 0 vulnerabilities); PROJECT_TESTS exit 0 in one run (217 files, 3828 tests passed); PROJECT_BUILD exit 0; whole-dashboard npm run lint exit 1 with the base list of 2 errors and 4 warnings outside the track
+files_changed: measure/runs/interactive_digital_export_20260408/final-acceptance-4b40f097.json, measure/runs/interactive_digital_export_20260408/final-acceptance-4b40f097.log
+plan_updates: none
+known_failures: later-commit rule not satisfied: the latest phase acceptance audits 7045a261, and the diff 7045a261..HEAD lists dashboard/package-lock.json and measure/tech-debt.md, which are paths of the track and not plan or evidence files
+handoff: status fail, retry_audit. Step 1: in one commit, close the GHSA row of measure/tech-debt.md with commit 270ee22d, and reword item (4) at measure/lessons-learned.md:38 (the PM cap held with two recorded exceptions). Step 2: run measure-phase-acceptance on the new immutable HEAD, so the latest phase result audits HEAD. Step 3: run final acceptance again on that HEAD. Every gate passed at 4b40f097, so the rerun is mechanical. The orchestrator, not this role, may instead record a deviation that accepts Review B closing plus this audit as coverage of 270ee22d. Findings N3 to N10 go to measure/tech-debt.md. Commit review-b-closing-4b40f097.json and .log (untracked at HEAD, finding N11) with the record fixes, by explicit path. Facts changed: none.
+END_MEASURE_AGENT_RESULT

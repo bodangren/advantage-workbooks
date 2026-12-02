@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "interactive_digital_export_20260408",
+  "phase": "track review",
+  "baseline_sha": "98da46f39f7532371e6c4713ff0e9b1b32a9bfe1",
+  "audited_head_sha": "4b40f0972faea95ab522ee5d13baa95c22514640",
+  "status": "fail",
+  "summary": "Final acceptance fails on one process rule. The latest phase acceptance (Phase 4) audits 7045a261, and HEAD is 4b40f097. The four later commits change dashboard/package-lock.json and measure/tech-debt.md. Track commits changed both paths, and neither is a plan or evidence file, so the later commits are not covered. Every other check passes at HEAD: all six configured gates exit 0, all 50 plan tasks are done with resolvable commits, the strategy artifact checks pass, and the code at HEAD equals the audited code except for the lockfile. The retry is mechanical.",
+  "blocking_findings": [
+    "F1 [Blocker] later-commit coverage: The latest phase acceptance (phase-acceptance-p4-7045a261.json) audits 7045a261, not HEAD 4b40f097. The diff 7045a261..HEAD lists dashboard/package-lock.json, measure/tech-debt.md, measure/tech-debt-archive.md, measure/lessons-learned.md and measure/lessons-learned-archive.md. Track commits changed these paths in 98da46f3..7045a261 (51046be1, 32ce989d, 5af08d07, 7045a261), and they are not plan or evidence files. The later commits are not covered, so final acceptance does not pass. The Closing section is not a phase, so no phase acceptance covers commit 270ee22d. Remedy: commit the record fixes of N1 and N2, run measure-phase-acceptance on the new immutable HEAD, then run final acceptance again. The orchestrator, not this role, may record a deviation instead."
+  ],
+  "nonblocking_findings": [
+    "N1 [Major] stale record: The row of 2026-12-02 in measure/tech-debt.md (GHSA-ghv9-86vm-4v8m) still reads Open. Commit 270ee22d fixed it, and npm audit exits 0. Repro: grep -n 'GHSA-ghv9' measure/tech-debt.md. Fix: mark the row Closed with commit 270ee22d.",
+    "N2 [Major] overstatement (anti-A5 class): measure/lessons-learned.md:38, item (4), says the PM cap of one fix round and one review pass held for four phases. Phase 1 ran an escalated third round (metadata.json key escalation; commits 853b8ec and 21c63460) and then the PA3 round. Phase 2 ran a second round for W2 (commits a2758d69 and c7ac610a). Fix: say the cap held with two recorded exceptions.",
+    "N3 [Major] SCORM packaging risk, unverified in a real LMS: imsmanifest.xml lists shared/scorm-api.js and shared/styles.css only in resource RES-1. Each lesson page loads ../../shared/scorm-api.js. Strategy row Z7 pins this design. A strict importer may serve only the files that a resource declares. The wrapper is a no-op without an API, so the page still renders. Repro: unzip -p <zip> imsmanifest.xml. Fix at the next change: one asset resource plus a dependency element on each SCO.",
+    "N4 [Nit] spec.md acceptance boxes (lines 83-97) are all unticked. The plan has no task that ticks them. The log maps each criterion to its evidence.",
+    "N5 [Nit] The literal criterion that npm run lint passes with zero errors fails for the whole dashboard: 2 errors and 4 warnings in 4 files outside the track, the same list as base 7385051e. The scoped gates PROJECT_LINT and PROJECT_LINT_P4 pass. This is a known accepted item.",
+    "N6 [Nit] The criterion of a zip within 5 seconds for a 5-lesson project has no end-to-end timing. The plan says so. This audit measured the in-process exporter: 38.4 ms for 5 synthetic lessons, one run. The HTTP path is not timed.",
+    "N7 [Nit] Checks that did not run, as the plan records: xmllint (absent on this host), the ADL XSD and SCORM Cloud check, a real touch tap (Chrome touch emulation and mouse clicks were used), and the Escape key that closes the listbox.",
+    "N8 [Nit] Independence deviation, recorded by the orchestrator: the Phase 4 phase acceptance ran on claude-agent/sonnet#xhigh, the same route as this audit. Review A ran on openai (Phase 1, Phase 2 rounds 1-2) and MiniMax (Phase 2 round 3, Phases 3 and 4). The phase acceptances ran on openai (Phases 1 and 3), kimi (Phase 2) and claude (Phase 4).",
+    "N9 [Nit] plan.md pins historic test counts on 11 evidence lines (known D item F27 in tech debt). Nine counts that this audit sampled match their logs. This audit found no false count.",
+    "N10 [Nit] Next.js build warnings come from files outside the track diff (lib/filesystem.ts and app/api/render/route.ts appear in the visible trace, and the phase 4 record names lib/lesson-package/files.ts). git diff --stat 4cf29d00 HEAD -- dashboard/lib/lesson-package dashboard/app/api/render is empty.",
+    "N11 [Nit] The Closing Review B result (review-b-closing-4b40f097.json and .log) is untracked at HEAD, and so are the files of this audit. The orchestrator commits these records with explicit paths. Repro: git status --short -- measure/runs/interactive_digital_export_20260408."
+  ],
+  "evidence": [
+    "git rev-parse HEAD = 4b40f0972faea95ab522ee5d13baa95c22514640 at the start, after the suite, and after the build.",
+    "Phase acceptance results, one passing result per phase, none missing: P1 phase-acceptance-p1-r4-7f3f6a33.json (base a1e5f483, head 7f3f6a33); P2 phase-acceptance-p2-fa565d90.json (base 5421c3aa, head fa565d90); P3 phase-acceptance-p3-b66d4587.json (base acde8fd9, head b66d4587); P4 phase-acceptance-p4-7045a261.json (base 4cf29d00, head 7045a261). Failed attempts p1-3d407eb7, p1-r2-25ecebd5 and p1-r3-7f3f6a33 are superseded. Round r3 failed on a stale Review B and C prerequisite, and r4 passed at the same head with exact-head reviews.",
+    "git merge-base --is-ancestor <phase base> <audited head> and <audited head> HEAD: ok for all four phases. git merge-base --is-ancestor 98da46f3 7045a261: ok.",
+    "git log --format='%h %s' 7045a261..HEAD: 4b40f097 (plan and Green log), 270ee22d (dependency fix), 19ad3ec0 (plan, tech debt, lessons), 1b702600 (runs). Command: git diff --name-only 7045a261 HEAD. Output: dashboard/package-lock.json; measure/lessons-learned-archive.md; measure/lessons-learned.md; measure/tech-debt-archive.md; measure/tech-debt.md; measure/tracks/interactive_digital_export_20260408/plan.md; 24 files under measure/runs/interactive_digital_export_20260408/.",
+    "Coverage check, command: git log --format='%h %s' 98da46f3^..7045a261 -- dashboard/package-lock.json (track-tagged: 32ce989d, 51046be1) and the same for measure/tech-debt.md (track-tagged: 7045a261, 5af08d07, fc05bc45, 68e379db) and measure/tech-debt-archive.md (7045a261, 5af08d07, 3d407eb7). These paths are paths of the track and not plan or evidence files, so the later commits are not covered.",
+    "Product code after the last phase acceptance: git diff --stat 7045a261 HEAD -- dashboard ':!dashboard/package-lock.json' is empty. git diff 270ee22d -- dashboard/package-lock.json changes the version, resolved and integrity of node_modules/cross-spawn (7.0.6 to 7.1.2) and nothing else. dashboard/package.json has no diff in that commit.",
+    "Exporter and template bytes: git diff --stat b66d4587 HEAD -- dashboard/lib/exporters dashboard/templates is empty.",
+    "python3 measure_interphase_checks.py status --repo . --track interactive_digital_export_20260408: incomplete_phases: 0; closeout_candidates: 1 [C1] interactive_digital_export_20260408.",
+    "plan.md markers: [~] 0, [ ] 0, [b] 0, [x] 50. Every [x] line cites a commit, except line 61, which cites a tree (gates on tree of commit 443dfd25). git cat-file -e on all 35 distinct cited sha strings: all resolve, 0 unresolved.",
+    "Closeout readiness: measure/doctor.sh does not exist (ls: no such file), so the configured project gates apply. measure/tech-debt.md has 49 lines and measure/lessons-learned.md has 50 lines, both with 0 Thai characters.",
+    "A5: grep -nE 'PASS=[0-9]+.*FAIL=0|all checks pass' plan.md: no hit. A6: grep -nE of the A6 pattern on measure/tracks.md: no hit; the registry entry at lines 5-7 states a description only. A9: the repo has no tests directory, and grep for measure/(tracks|archive)/interactive_digital_export in dashboard/__tests__, lib, app, components, templates and scripts finds no hit.",
+    "Level-tests scan: grep -rInE 'level-tests|measure/tracks|~/Desktop|/Desktop' over dashboard/app/api/projects/[projectId]/export, components/digital-export-control.tsx, app/projects/[projectId]/compile/page.tsx, lib/exporters and templates/digital: exit 1, 0 hits. The two test hits are the R7 assertion (export-route.test.ts:217) and a comment (export-fix-route.test.ts:20). Thai scan of the new code: 0 characters.",
+    "Strategy artifact checks at HEAD: print files (template-renderer.ts, primary and secondary templates, workbook-schema.ts) have no diff since a1e5f483. Test files of Phases 1-4 have no diff since their acceptance heads. No dragstart, dragover or drop token in html-exporter-tap.test.ts. No skip, todo or skipIf in the track tests. html-exporter.ts and scorm-exporter.ts import filesystem as a type only. The comment block sits in the top 30 lines of html-exporter.ts.",
+    "Independent probe (npx tsx in dashboard, synthetic fixtures only): 5 lessons gave a 35973-byte zip with magic 504b0304 in 38.4 ms. unzip -t: no errors. The manifest holds 5 items, 5 resources with adlcp:scormtype=sco, and each identifierref resolves. Each of 5 lesson pages holds 2 SCORM.setvalue calls, 1 relative wrapper tag and 0 remote references. shared/scorm-api.js is byte-equal to lib/exporters/scorm-api.js (cmp). The HTML export is 101670 bytes in 1.2 ms with 1 style tag, 0 script src and 0 remote references.",
+    "Browser records read: ux-browser-p3-b66d4587.json (SCORM lesson page through file:// with the network blocked, mock LMS, Submit writes score and commit, one finish) and ux-browser-p4-r2-7045a261.json (dev server, real HTML and SCORM downloads, offline file:// open, toolbar at three viewports). Both pass.",
+    "Spec criteria map: button on compile page and download (route.ts:150-172, digital-export-control.tsx:131-153, ux-browser-p4-r2); zip content and manifest count (probe above, scorm-exporter tests); lesson page content, Submit feedback and tap-only match (ux-browser-p3, html-exporter-tap tests); absent key (html-exporter-keys tests); manifest structure (scorm-exporter-structure.test.ts S1-S3, DOMParser floor); Standalone HTML offline (ux-browser-p4-r2); no level-tests path (scan above, route test R7); exporter and route tests pass (full suite); lint (scoped gates pass, whole-dashboard base list unchanged); build (exit 0)."
+  ],
+  "commands": [
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd dashboard && npx eslint lib/exporters --max-warnings 0' -> exit 0 (PROJECT_LINT)",
+    "heavy-run.sh -c 'set -o pipefail; cd dashboard && npx eslint app/api/projects/*/export components/digital-export-control.tsx app/projects/*/compile/page.tsx __tests__/export-route.test.ts __tests__/export-digital-control.test.tsx --max-warnings 0' -> exit 0 (PROJECT_LINT_P4)",
+    "heavy-run.sh -c PROJECT_CHECKS (tsc, archiver ZipArchive import, template parse and named blocks, no remote URL, no track path in the exporters) -> exit 0",
+    "heavy-run.sh -c PROJECT_CHECKS_P4 (PROJECT_CHECKS plus await params, Content-Disposition, @/lib/filesystem greps and the level-tests scan) -> exit 0",
+    "node --check lib/exporters/scorm-api.js, grep window.API, and one grep for each of init, setvalue, getvalue, commit, finish in scorm-api.js (the PROJECT_CHECKS_P3 add-on, run as explicit greps) -> exit 0",
+    "cd dashboard && npm audit -> exit 0, found 0 vulnerabilities (PROJECT_AUDIT, no wrapper)",
+    "heavy-run.sh -c 'cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run --maxWorkers=1' -> exit 0 in ONE run; 217 test files passed, 3828 tests passed, duration 1372.58 s (PROJECT_TESTS)",
+    "heavy-run.sh --next-build -c 'set -o pipefail; cd dashboard && npm run build' -> exit 0; the route table lists /api/projects/[projectId]/export (PROJECT_BUILD)",
+    "heavy-run.sh -c 'cd dashboard && npm run lint' -> exit 1 with 2 errors and 4 warnings in __tests__/plan-level-bank-5-9.test.ts, __tests__/quest-cover-template.test.ts, app/review/sheet/[book]/page.tsx and vitest-jest-dom.d.ts; none is a track file; the same list as base 7385051e",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo /home/daniebo/Desktop/Workbooks --track interactive_digital_export_20260408 -> incomplete_phases: 0",
+    "git merge-base --is-ancestor, git diff --name-only 7045a261 HEAD, git diff --stat 7045a261 HEAD -- dashboard ':!dashboard/package-lock.json', git log --format on the track paths, git cat-file -e on cited shas (see evidence)"
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/final-acceptance-4b40f097.json",
+    "measure/runs/interactive_digital_export_20260408/final-acceptance-4b40f097.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh (ra-quota final-acceptance pick run_id 6963; deviation: no allowed route exists outside the families already used)",
+  "phase_acceptances": [
+    {"phase": "Phase 1", "result": "phase-acceptance-p1-r4-7f3f6a33.json", "status": "pass", "baseline_sha": "a1e5f4837f0d1360c26aad946116504b77dc0255", "audited_head_sha": "7f3f6a339ea7f15d1561127687338bcf099edab5", "route": "openai/gpt-6.2-sol#high"},
+    {"phase": "Phase 2", "result": "phase-acceptance-p2-fa565d90.json", "status": "pass", "baseline_sha": "5421c3aaa5d1e62a3f2e14518aed7b98dec9d832", "audited_head_sha": "fa565d907d0f99f14844022da21acf3aace25a58", "route": "kimi-code-plan-cn/k3.1-pro#high"},
+    {"phase": "Phase 3", "result": "phase-acceptance-p3-b66d4587.json", "status": "pass", "baseline_sha": "acde8fd954dd01716b481d4f3da4cc3152fd8d55", "audited_head_sha": "b66d45877bd019045b3a3999fb8d5ebe6aa7bdf3", "route": "openai/gpt-6.2-sol#high"},
+    {"phase": "Phase 4", "result": "phase-acceptance-p4-7045a261.json", "status": "pass", "baseline_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4", "audited_head_sha": "7045a26137c858853b2d5fb956a7d8a0c9e1ac12", "route": "claude-agent/sonnet#xhigh"}
+  ],
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "dashboard/app/api/projects/[projectId]/export/route.ts:46-177 validates and exports correctly, and a 5-lesson probe built a valid zip with 5 manifest items."},
+    {"axis": "test_meaning", "score": 4, "evidence": "scorm-exporter-structure.test.ts:123-138 rejects three broken manifests, and review-a-p4-r2-7045a261.json records five mutant runs that each kill their guard."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "git diff --stat 7045a261 HEAD -- dashboard ':!dashboard/package-lock.json' is empty, so later commits change the lockfile and records only."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All 50 [x] tasks cite resolvable commits and logs, but measure/lessons-learned.md:38 overstates the PM cap and one tech-debt row is stale."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-b", "reviewer_route": "openai/gpt-6.2-sol#high (closing review, review-b-closing-4b40f097.json)", "agreed": true, "score": 4, "evidence": "git show 270ee22d -- dashboard/package-lock.json changes only version, resolved and integrity of cross-spawn, and npm audit exits 0; I did not re-query the registry hash."},
+    {"reviewer_role": "review-a", "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash", "agreed": true, "score": 4, "evidence": "Its F12 title finding matches route.ts:131-137 ('Reading Advantage' with an empty level); I did not re-run its five mutants."},
+    {"reviewer_role": "review-b", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 4, "evidence": "Its F1 double decodeURIComponent finding matches route.ts:60, and resolveProjectPath in lib/filesystem.ts:77-98 blocks traversal before readProjectMetadata runs."},
+    {"reviewer_role": "review-c", "reviewer_route": "nvidia/stepfun-ai/step-5-preview#high", "agreed": true, "score": 4, "evidence": "Its N1 duplicate label matches digital-export-control.tsx:135 and :149, where both controls read Export Digital."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "Its pass agrees with my full suite (217 files, 3828 tests, exit 0) and my 5-lesson probe; I did not replay its hostile inputs."}
+  ]
+}
