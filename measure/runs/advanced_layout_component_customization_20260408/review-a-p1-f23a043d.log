@@ -1,0 +1,37 @@
+Review A, Phase 1: correctness and architecture
+phase_base_sha: 8151159cca271e761c5ddd50fa35ab44a9ddf944
+role_base_sha: f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e
+audited_head_sha: f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e
+
+The exact phase diff contains 12 added schema lines, two new test files and phase records.
+The schema ids match the 13 STEP sections of the Thai-filtered primary template and both new activity ids.
+SO1-SO8 and AI1-AI4 cover the intended schema contract. The missing-field mutant M1 fails 32 tests.
+The Red scratch results confirm that M1-M13 and M15 fail Vitest and M14 fails tsc.
+The save route, editor hook, package builder and AI generator retain their intended behavior.
+The graph predates this phase. Source inspection and git grep supplied the caller check.
+
+Gate: one heavy-run with the specified TMPDIR and Thai-filtered output.
+Vitest: 2 files passed, 54 tests passed, no skipped tests.
+TypeScript: completed without diagnostics.
+Saved Green full-suite output: 219 files and 3882 tests passed.
+The full lint result matches the base list according to the Green log. Review did not rerun lint.
+The Red test diff is empty. The templates, renderer, generator and dependency files have no phase diff.
+HEAD matched the audited SHA at the start and end.
+
+No wrong-output finding.
+F1 D: plan.md:49 records historical test counts despite the no-count rule.
+F2 D: three role result blocks have invalid status values.
+The manual count check and record remain open for the next task.
+Build-graph checkpoint: no-report-warranted.
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c]
+commits: none
+tests_run: requested one heavy-run: targeted Vitest 54 passed; tsc completed without diagnostics
+files_changed: review-a-p1-f23a043d.json, review-a-p1-f23a043d.log
+plan_updates: none
+known_failures: none in the reviewed gate; full lint has the documented base defects
+handoff: PASS. No wrong-output findings. Route F1 and F2 to tech debt, and proceed to manual verification.
+END_MEASURE_AGENT_RESULT

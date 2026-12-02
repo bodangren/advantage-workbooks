@@ -1,0 +1,33 @@
+Review C. HEAD at start and end: f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e.
+Phase base: 8151159cca271e761c5ddd50fa35ab44a9ddf944.
+Role base: f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e.
+Applicability: narrow API contract, per test-strategy.md:176-182. No browser.
+
+The phase diff changes only workbook-schema.ts in product source. The save route writes the parsed data at lines 30-39. The filesystem writes and reads JSON at lines 173-197. The schema tests prove retention, absence, and rejection of invalid values. The API returns 400 with the original Zod issue paths and messages. The compile and export routes and their templates have no phase diff.
+
+One heavy-run command, in dashboard:
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp CI=true bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'npx vitest run __tests__/section-order-schema.test.ts __tests__/section-order-ai-schema.test.ts __tests__/compile-route.test.ts __tests__/export-route.test.ts'
+The Python subprocess merged standard output and standard error and removed Thai characters before printing.
+RUN v5.1.2
+Test Files 4 passed (4)
+Tests 66 passed (66)
+Duration 2.20s
+Exit code 0.
+Vite printed a configLoader native compatibility warning. It did not affect the test result.
+
+The review found no wrong output. The API detail is sufficient for an editor to identify the invalid field. The current editor does not display that detail. Route this feedback improvement to Phase 4 or tech debt. The two new exports match the spec; inline documentation would help future callers. The JSDoc rule applies to functions, not these exports.
+
+The direct save route test is planned for Phase 4. This review checked the real schema and static route wiring. The existing compile and export route tests use temporary fixtures. No browser test ran.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c]
+commits: none
+tests_run: One heavy-run Vitest invocation: 4 files, 66 tests passed, exit 0.
+files_changed: review-c-p1-f23a043d.json and .log
+plan_updates: none
+known_failures: none
+handoff: PASS. No wrong-output findings. Route two nonblocking notes to the orchestrator for Phase 4 or tech debt. HEAD unchanged.
+END_MEASURE_AGENT_RESULT

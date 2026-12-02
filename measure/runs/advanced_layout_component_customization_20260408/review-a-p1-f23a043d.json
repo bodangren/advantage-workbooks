@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c]",
+  "baseline_sha": "8151159cca271e761c5ddd50fa35ab44a9ddf944",
+  "audited_head_sha": "f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e",
+  "status": "pass",
+  "summary": "The Phase 1 schema meets the functional contract. The focused tests and TypeScript check pass. No wrong output was found. Two record defects remain nonblocking.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] (D, record drift): plan.md:49 records 19 files / 187 tests, contrary to the no-count rule at line 21. These are historical counts, not a failing assertion. Keep counts in the role log.",
+    "F2 [Nit] (D, record format): the result blocks use status: pass at jr-green-p1-t1-c9625ba5.log:19 and mid-red-p1-1404e3e5.log:64, and status: done at jr-green-p1-b681f72c.log:75. The contract permits complete, blocked or partial. Use the allowed status in the next role record."
+  ],
+  "evidence": [
+    "The phase base is 8151159cca271e761c5ddd50fa35ab44a9ddf944. The read-only review role base and audited HEAD are f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e. HEAD matched at the start and end of review.",
+    "The exact phase diff adds 12 lines and removes none from workbook-schema.ts. Only the two test files and the phase records also change.",
+    "The Thai-filtered primary_template.html STEP comments at lines 1551, 1585, 1650, 1822, 1864, 1889, 1933, 1999, 2050, 2095, 2133, 2262 and 2291 correspond to the 13 ids in spec.md. The schema at lines 75-82 appends crossword and word-search in that order.",
+    "workbook-schema.ts:134-135 uses an optional enum array, a minimum of one item and a Set-size duplicate check. SO1 to SO7 exercise the real parser. SO8 checks the inferred type through tsc.",
+    "The one requested heavy-run completed. Vitest reported 2 files and 54 tests passed, with no skipped tests. The subsequent tsc command completed without diagnostics.",
+    "Red evidence in ~/.cache/alc-p1-red/exits.txt and mutants-out.txt confirms exits 1 for M1-M13 and M15. M14 has vitest_exit=0 and tsc_exit=2 with TS2305. The scratch mutation code implements the listed changes. This evidence includes the missing-field mutant M1, which fails 32 tests.",
+    "AI1 to AI3 exercise the real generator with a mocked model. AI4 checks the native schema, not the Gemini payload. The unchanged lesson-generator.ts:64 uses zodToJsonSchema. Red and strategy logs record both embedded-schema probe labels as false. Both P1-D5 debt rows exist.",
+    "The save route at lines 30-38 writes parsed data. useLessonEditor.ts:190-208 sends parsed data. filesystem.ts:190-197 serializes that data. The package builder at lines 103-143 emits no section_order, and scripts/build-workbook-json.ts:36-39 validates the result. The generate route at lines 108-118 validates and writes again. The AI augmentor uses its separate schema at line 78.",
+    "repo-graph was available but the graph database dates from November 30, before the phase. The new symbols do not resolve and caller queries return no results. Source inspection and git grep supplied the caller check instead. No graph write was made. Build-graph checkpoint: no-report-warranted.",
+    "The Red-to-HEAD test diff is empty. The phase diff for template-renderer.ts, templates, lesson-generator.ts, package.json and package-lock.json is empty. git grep section_order returns only the schema and two new test files. git diff --check reports no defect.",
+    "The saved Green full-suite output at ~/.cache/alc-p1-green/project-tests.log confirms 219 files and 3882 tests passed. The Green log records tsc and scoped eslint exit 0, with full lint exit 1 on the documented base list. The review did not rerun the full suite or lint.",
+    "The plan cites the actual implementation and test commits. Its focused and full-suite success evidence agrees with the current focused run and the saved Green output. The manual count check is still open and belongs to the next task."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-status 8151159cca271e761c5ddd50fa35ab44a9ddf944..f23a043d",
+    "git diff 8151159cca271e761c5ddd50fa35ab44a9ddf944..f23a043d -- dashboard/lib/workbook-schema.ts dashboard/__tests__/section-order-schema.test.ts dashboard/__tests__/section-order-ai-schema.test.ts measure/tracks/advanced_layout_component_customization_20260408/plan.md",
+    "TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/section-order-schema.test.ts __tests__/section-order-ai-schema.test.ts --maxWorkers=1 && npx tsc --noEmit' (Thai-filtered output, pipefail)",
+    "repo-graph callers ./graph.db WorkbookLessonSchema; repo-graph callers ./graph.db LESSON_SECTION_IDS; repo-graph callers ./graph.db VocabularyItem; repo-graph deps ./graph.db ./dashboard/lib/workbook-schema.ts --downstream --depth 1",
+    "git grep -l WorkbookLessonSchema f23a043d -- 'dashboard/*.ts' 'dashboard/*.tsx'",
+    "git grep -l section_order f23a043d -- 'dashboard/*.ts' 'dashboard/*.tsx'",
+    "git diff --stat 968d423a..f23a043d -- dashboard/__tests__/section-order-schema.test.ts dashboard/__tests__/section-order-ai-schema.test.ts",
+    "git diff --check 8151159cca271e761c5ddd50fa35ab44a9ddf944..f23a043d"
+  ],
+  "changed_files": ["dashboard/__tests__/section-order-ai-schema.test.ts", "dashboard/__tests__/section-order-schema.test.ts", "dashboard/lib/workbook-schema.ts", "measure/runs/advanced_layout_component_customization_20260408/jr-green-p1-b681f72c.log", "measure/runs/advanced_layout_component_customization_20260408/jr-green-p1-t1-c9625ba5.log", "measure/runs/advanced_layout_component_customization_20260408/mid-red-p1-1404e3e5.log", "measure/tracks/advanced_layout_component_customization_20260408/plan.md"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (ra-quota review-a pick run_id 7087, --not-family claude --not-family muse; Red ran on claude-agent/sonnet#high, Green on opencode-go/muse-spark-1.3-contributor#high)",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "SO1-SO7 and AI1-AI4 pass on the exact schema contract."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The saved mutant run kills M1-M15, with SO8 failing under tsc for M14."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff contains only the planned schema additions, tests and records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The focused rerun and saved full-suite output support plan.md:49-55, but the role blocks have invalid status values."}
+  ]
+}

@@ -1,0 +1,36 @@
+Phase 1 acceptance: PASS
+phase_base_sha: 8151159cca271e761c5ddd50fa35ab44a9ddf944
+role_base_sha: f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e
+audited_head_sha: f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e
+HEAD matched at start and end. No dashboard tracked working-tree diff. Review A and C pass at this HEAD. Other reviews do not apply.
+
+Gate results (one heavy-run per gate, except npm audit; TMPDIR=/home/daniebo/.cache/tmp):
+- GREEN_TEST_COMMAND: exit 0, 2 files, 54 tests, no skips.
+- PROJECT_TSC: exit 0.
+- Scoped eslint: exit 0, zero warnings.
+- PROJECT_LINT: exit 1, base list only. Two errors and four warnings in four files outside this track.
+- PROJECT_AUDIT: exit 0, 0 vulnerabilities.
+- PROJECT_TESTS: exit 0, 219 files, 3882 tests, one run with no excludes, duration 1007.54s.
+
+Artifact and Red checks:
+- Red files byte-equal to 968d423a. M1-M13 and M15 fail in Vitest; M14 fails in tsc with TS2305.
+- Schema: 12 insertions, 0 deletions. Exact id list, optional enum array, minimum one item, duplicate rejection, inferred VocabularyItem export.
+- Renderer, templates, AI generator and both package files: zero diff.
+- section_order grep: schema and two tests only. New tests: zero Thai hits, no skipped test markers.
+- All completed tasks cite ancestor commits. git diff --check clean. A5 passes. A3/A4/A6/A7 framework surfaces did not change.
+- Independent converter probe: embedded_schema_has_lesson_title: false; embedded_schema_has_section_order: false; embedded_schema_length: 53; exit 0.
+
+The checkpoint must record the counts-only pass_old and pass_new verification from strategy section 4.6. No lesson JSON was read in this acceptance. It must cite this log and JSON, the probe labels and the two P1-D5 debt rows. Keep the manual task open until that record exists.
+Nonblocking findings: Review A record nits, Review C field-error and documentation nits, and the stale spec sentence about the embedded converter.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c]
+commits: none
+tests_run: GREEN_TEST_COMMAND 54 passed; PROJECT_TESTS 3882 passed; tsc and scoped eslint exit 0; full lint matches base; npm audit exit 0; artifact checks and converter probe pass
+files_changed: phase-acceptance-p1-f23a043d.json, phase-acceptance-p1-f23a043d.log
+plan_updates: none
+known_failures: none for this phase; full lint exit 1 on documented base list only
+handoff: Acceptance passes at f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e. Checkpoint role records pass_old and pass_new equality, the gate artifacts, the converter probe labels and P1-D5 debt rows before closing Manual Verification. Route nonblocking findings to tech debt.
+END_MEASURE_AGENT_RESULT

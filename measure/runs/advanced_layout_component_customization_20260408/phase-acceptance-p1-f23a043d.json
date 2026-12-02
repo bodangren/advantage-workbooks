@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c]",
+  "baseline_sha": "8151159cca271e761c5ddd50fa35ab44a9ddf944",
+  "phase_base_sha": "8151159cca271e761c5ddd50fa35ab44a9ddf944",
+  "role_base_sha": "f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e",
+  "audited_head_sha": "f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e",
+  "status": "pass",
+  "summary": "Phase 1 passes at the audited HEAD. The schema is additive, all 3882 tests pass, TypeScript and scoped lint pass, and full lint matches the base list. No wrong output was found. The checkpoint role must complete the manual record.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "Review A F1/F2: plan.md records historical Task 1 test counts. The earlier Red and Green result blocks use nonstandard status values. The task evidence remains valid.",
+    "Review C: the editor does not display the section_order field error yet. Phase 4 must display it. Add inline descriptions for the two new exports.",
+    "spec.md still says the embedded AI schema updates by itself. The approved strategy and plan Task 4 correct this claim. Update the spec to match the verified converter behavior; the two related debt rows already exist."
+  ],
+  "evidence": [
+    "HEAD matched f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e at the start and end. The tracked dashboard files had no working-tree diff. Review A and C both pass and target this exact HEAD. No prerequisite HEAD exception was necessary.",
+    "The Phase 1 strategy excludes Review B, adversarial review and browser review. Review C has narrow API scope. No development server or build ran.",
+    "Task 1: 099150f891609ac71576b26f14ed67518d15a382 adds the exact 15 ids and the optional enum array with minimum one item and the Set-size duplicate rule. SO1-SO7 prove absence, order retention, exact ids and rejection at the expected issue paths.",
+    "Task 2: b9b3ace3f2f5fe2dceef4aa7ad0dfd39558a57ec adds the inferred VocabularyItem export. The Red log and scratch output show TS2305 when the export is absent. The acceptance tsc run exits 0.",
+    "Task 3: 968d423a4744a6377c5542d996e84c14b5a56950 adds both test files. They are byte-equal at HEAD. The Red scratch exits and failure summaries confirm M1-M13 and M15 fail in Vitest. M14 has a passing Vitest run and the expected TS2305. The Red commit has no product file.",
+    "Task 4: AI1-AI3 run the actual generator with a mocked model and test its parsed return value or rejection. AI4 checks native JSON Schema only. The generator remains unchanged. An independent converter probe returns embedded_schema_has_lesson_title: false, embedded_schema_has_section_order: false, embedded_schema_length: 53, exit 0.",
+    "The save route validates with WorkbookLessonSchema and writes validationResult.data. useLessonEditor.ts uses the same schema before PUT. The direct save route integration test belongs to Phase 4. The acceptance makes no live Gemini claim.",
+    "GREEN_TEST_COMMAND: exit 0, 2 files and 54 tests passed, no skips. The full suite runs once with no excludes, exit 0, 219 files and 3882 tests passed, duration 1007.54 seconds.",
+    "PROJECT_TSC and scoped eslint both exit 0. PROJECT_LINT exits 1 with the same 2 errors and 4 warnings in the four documented base files. PROJECT_AUDIT exits 0, 0 vulnerabilities.",
+    "The schema diff has 12 insertions and 0 deletions. The renderer, templates, generator, package.json and package-lock.json have no diff against the phase base. The grep for section_order lists only the schema and the two new tests.",
+    "Both new test files have zero Thai hits. No skip, todo, skipIf or only call was found. git diff --check reports no issue. All four completed tasks cite resolvable ancestor commits.",
+    "A5: current-phase success claims match the actual command exits. Full lint is explicitly a base-list comparison, not an exit-0 claim. A3/A4/A6/A7 framework surfaces did not change.",
+    "The applicable spec acceptance criterion for the schema passes. The renderer, generators, print, editor and final build criteria belong to later phases. Phase 1 does not claim byte-equality of rendered output from a new renderer.",
+    "The checkpoint role must cite this JSON and log for the gate results and artifact checks. It must also record the labeled pass_old and pass_new counts required by test-strategy.md section 4.6 and confirm equality. This acceptance did not read lesson JSON and did not run that count check. Cite the independent AI probe labels and the existing P1-D5 debt rows at measure/tech-debt.md:39-40. Keep the Manual Verification task open until the checkpoint record exists."
+  ],
+  "commands": [
+    "git rev-parse HEAD (start and end); git diff --name-only HEAD -- dashboard",
+    "git diff --name-status 8151159c..HEAD; git diff --check 8151159c HEAD",
+    "git diff --stat 968d423a HEAD -- dashboard/__tests__/section-order-schema.test.ts dashboard/__tests__/section-order-ai-schema.test.ts",
+    "git diff --stat 8151159c HEAD -- dashboard/lib/template-renderer.ts dashboard/templates dashboard/lib/lesson-generator.ts dashboard/package.json dashboard/package-lock.json; git diff 8151159c HEAD -- dashboard/lib/workbook-schema.ts",
+    "grep -rln section_order dashboard --include='*.ts' --include='*.tsx' --exclude-dir=node_modules --exclude-dir=.next",
+    "git rev-parse and git merge-base --is-ancestor for 099150f8, b9b3ace3, 968d423a and 8151159c",
+    "grep -cP '[\\x{0E00}-\\x{0E7F}]' dashboard/__tests__/section-order{,-ai}-schema.test.ts",
+    "Read Thai-checked Red, Green and reviewer results and ~/.cache/alc-p1-red/{exits.txt,mutants-out.txt}.",
+    "TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/section-order-schema.test.ts __tests__/section-order-ai-schema.test.ts --maxWorkers=1' (exit 0)",
+    "Same wrapper and environment: cd dashboard && npx tsc --noEmit (exit 0)",
+    "Same wrapper and environment: cd dashboard && npx eslint lib/workbook-schema.ts __tests__/section-order-schema.test.ts __tests__/section-order-ai-schema.test.ts --max-warnings 0 (exit 0)",
+    "Same wrapper and environment: cd dashboard && npm run lint (exit 1, base list)",
+    "cd dashboard && npm audit (exit 0, no wrapper)",
+    "Same wrapper and environment: cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run --maxWorkers=1 (one run, exit 0)",
+    "cd dashboard && npx tsx -e <converter probe> (exit 0, three labeled outputs); all test outputs filtered for Thai before reading."
+  ],
+  "changed_files": [
+    "dashboard/__tests__/section-order-ai-schema.test.ts",
+    "dashboard/__tests__/section-order-schema.test.ts",
+    "dashboard/lib/workbook-schema.ts",
+    "measure/runs/advanced_layout_component_customization_20260408/jr-green-p1-b681f72c.log",
+    "measure/runs/advanced_layout_component_customization_20260408/jr-green-p1-t1-c9625ba5.log",
+    "measure/runs/advanced_layout_component_customization_20260408/mid-red-p1-1404e3e5.log",
+    "measure/tracks/advanced_layout_component_customization_20260408/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (ra-quota phase-acceptance pick run_id 7091, --not-family claude --not-family muse --not-family mimo; Red ran on claude-agent/sonnet#high, Green on opencode-go/muse-spark-1.3-contributor#high). Do not use the question tool. Never run the opencode or openchamber CLI.",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "SO1-SO7 and AI1-AI4 pass against the exact additive schema contract."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The Red scratch output records all fifteen mutants failing in the applicable runner, including M14 in tsc."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact phase diff has only the schema additions, two tests and track records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All acceptance gate exits were observed directly; the checkpoint counts remain open and earlier result blocks have record nits."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high (ra-quota review-a pick run_id 7087, --not-family claude --not-family muse; Red ran on claude-agent/sonnet#high, Green on opencode-go/muse-spark-1.3-contributor#high)", "agreed": true, "score": 5, "evidence": "The acceptance reruns confirm the 54 focused tests, TypeScript result, full suite and additive diff."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-sol#high (ra-quota review-c pick run_id 7089, --not-family claude --not-family muse --not-family mimo; Red ran on claude-agent/sonnet#high, Green on opencode-go/muse-spark-1.3-contributor#high)", "agreed": true, "score": 5, "evidence": "The route:30-39 and useLessonEditor.ts:190-208 confirm the parsed data contract and the review distinguishes static wiring from live integration."}
+  ]
+}

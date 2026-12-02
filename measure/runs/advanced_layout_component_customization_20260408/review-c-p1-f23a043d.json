@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c]",
+  "baseline_sha": "8151159cca271e761c5ddd50fa35ab44a9ddf944",
+  "phase_base_sha": "8151159cca271e761c5ddd50fa35ab44a9ddf944",
+  "role_base_sha": "f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e",
+  "audited_head_sha": "f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The Phase 1 API contract passes. The save route retains valid section orders and rejects invalid orders with structured details. The old load, compile, and export paths remain unchanged. No wrong-output finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "[Nit] The API provides usable field details, but the current editor does not display a section_order field error. useLessonEditor.ts:190-199 stops the save and records the field error; app/projects/[projectId]/lessons/[lessonId]/page.tsx:96-102 displays only errors._form. For a hand-edited bad order, the save correctly fails but the user sees no explanation. In Phase 4, display the field error and preserve the API details in the editor. This does not change the Phase 1 data output.",
+    "[Nit] dashboard/lib/workbook-schema.ts:75-81,140 exports the exact names and types in spec.md:50-65, but has no inline documentation for them. Add short descriptions of the stable id list and inferred vocabulary type. AGENTS.md requires JSDoc for exported functions, so this is a documentation improvement, not a JSDoc rule violation."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e at the start and end. The dashboard had no tracked working-tree diff.",
+    "test-strategy.md:159-181 specifies narrow UX/API review and no browser. The exact phase diff adds two test files and changes only the schema in product source.",
+    "dashboard/lib/workbook-schema.ts:75-81,134-135 matches spec.md:50-64. SO1 proves absence and deep equality; SO2 proves exact order retention; SO3-SO7 prove valid ids, invalid member paths, duplicates, empty lists and undefined.",
+    "dashboard/app/api/projects/[projectId]/lessons/[lessonId]/route.ts:30-39 returns 400 with error and details on validation failure, before writeLesson. SO4 proves invalid_value at ['section_order', 0] and ['section_order', 2]. SO5 proves the Duplicate message. The API has indexed details for an unknown member and a field-level issue for a duplicate or empty list.",
+    "dashboard/lib/filesystem.ts:173-197 uses JSON.parse and JSON.stringify. The GET route at lines 5-12 returns the stored object. The PUT route passes the parsed object directly to writeLesson. Valid section_order persists; absent section_order does not introduce a key.",
+    "dashboard/components/lesson-editor/useLessonEditor.ts:154-164,190-208 retains loaded fields and uses the same schema before PUT. The route and local validation agree on accepted input.",
+    "dashboard/app/api/projects/[projectId]/compile/route.ts:41-52,186-214 reads lessons and calls the unchanged renderer. dashboard/lib/template-renderer.ts:143-178,181-194 passes lesson data to the same templates. No section_order references occur in the templates or exporters. The exact phase diff shows no changes to these paths.",
+    "dashboard/app/api/projects/[projectId]/export/route.ts:139-172 uses the unchanged exporters. export-route.test.ts:238-273 checks real disk fixtures for HTML and SCORM. compile-route.test.ts checks the real compile route with temporary fixtures. Both passed.",
+    "dashboard/__tests__/section-order-ai-schema.test.ts:40-84 checks retention, rejection, no default and native JSON Schema. The approved strategy defers the pre-existing empty Gemini converter output at lines 56-70.",
+    "dashboard/lib/workbook-schema.ts:140 exports VocabularyItem exactly as specified. The Green log jr-green-p1-b681f72c.log:25-33 records tsc Red exit 1 and Green exit 0. The Vitest SO8 test alone does not prove the type export.",
+    "One heavy-run invocation in dashboard returned exit 0: 4 files, 66 tests passed. The two new tests and existing compile and export route tests ran. The test output passed through a Thai character filter. No repository lesson JSON was read by the reviewer.",
+    "The direct save route integration test is scheduled for Phase 4 in test-strategy.md:322. The Phase 1 save-route conclusion uses the real schema tests and static route wiring, not a direct HTTP or browser claim."
+  ],
+  "commands": [
+    "git rev-parse HEAD (start and end)",
+    "git diff --name-status 8151159cca271e761c5ddd50fa35ab44a9ddf944 HEAD",
+    "git diff 8151159cca271e761c5ddd50fa35ab44a9ddf944 HEAD -- dashboard/lib/workbook-schema.ts",
+    "git diff --name-only 8151159cca271e761c5ddd50fa35ab44a9ddf944 HEAD -- dashboard/app dashboard/components dashboard/templates dashboard/lib/exporters dashboard/lib/filesystem.ts dashboard/lib/template-renderer.ts",
+    "git diff --name-only HEAD -- dashboard",
+    "grep -cP '[\\x{0E00}-\\x{0E7F}]' on each non-exempt file before reading; filtered compile-route.test.ts with perl -CSD -pe 's/[\\x{0E00}-\\x{0E7F}]//g'",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp CI=true bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'npx vitest run __tests__/section-order-schema.test.ts __tests__/section-order-ai-schema.test.ts __tests__/compile-route.test.ts __tests__/export-route.test.ts' (invoked through Python subprocess to merge and filter output; exit 0)"
+  ],
+  "changed_files": ["dashboard/__tests__/section-order-ai-schema.test.ts", "dashboard/__tests__/section-order-schema.test.ts", "dashboard/lib/workbook-schema.ts", "measure/runs/advanced_layout_component_customization_20260408/jr-green-p1-b681f72c.log", "measure/runs/advanced_layout_component_customization_20260408/jr-green-p1-t1-c9625ba5.log", "measure/runs/advanced_layout_component_customization_20260408/mid-red-p1-1404e3e5.log", "measure/tracks/advanced_layout_component_customization_20260408/plan.md"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (ra-quota review-c pick run_id 7089, --not-family claude --not-family muse --not-family mimo; Red ran on claude-agent/sonnet#high, Green on opencode-go/muse-spark-1.3-contributor#high)",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "SO1-SO7 and the save route at lines 30-39 prove the required additive data contract."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 66 tests passed, but direct save-route integration is scheduled for Phase 4."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status confirms that workbook-schema.ts is the only product file changed."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The one heavy-run returned 66 passing tests, and the API findings identify the exact source lines."}
+  ]
+}
