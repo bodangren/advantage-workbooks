@@ -72,6 +72,14 @@ export const ArticleImageSchema = z.object({
     ]),
 });
 
+export const LESSON_SECTION_IDS = [
+    "before-you-read", "key-vocabulary", "read-the-article", "collect-vocabulary",
+    "deep-reading-notes", "collect-sentences", "comprehension-check", "short-answer",
+    "vocabulary-practice", "sentence-practice", "writing-practice",
+    "language-questions", "lesson-reflection",
+    "crossword", "word-search",
+] as const;
+
 export const WorkbookLessonSchema = z.object({
     lesson_number: z.string().optional(),
     lesson_title: z.string(),
@@ -122,6 +130,9 @@ export const WorkbookLessonSchema = z.object({
     sentence_order_answers: z.array(OrderAnswerSchema).optional(),
 
     translation_paragraphs: z.array(TranslationParagraphSchema).optional(),
+
+    section_order: z.array(z.enum(LESSON_SECTION_IDS)).min(1)
+        .refine((ids) => new Set(ids).size === ids.length, "Duplicate section id").optional(),
 });
 
 export type WorkbookLesson = z.infer<typeof WorkbookLessonSchema>;
