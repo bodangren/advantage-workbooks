@@ -39,7 +39,7 @@ Rules for these sections:
 - `sentence_order_questions` is a subsection inside `sentence-practice`. It is not a section id.
 - The primary template shows different titles for some sections in the `chibi-quest` look (for example "Introduction" for `before-you-read`). The id is the same in every look.
 - The lesson header (the `lesson-header` element and the optional `header_strip`) is not a section. It always renders first.
-- The end pages are not numbered sections and are not section ids. They always render last, after the listed sections. The primary template has the translation page (line 2381). The secondary template has the answer key page (line 1917) and then the translation page (line 1951).
+- The end pages are not numbered sections and are not section ids. They always render last, after the listed sections. The primary template has the translation page (line 2381). The secondary template has the answer key page (line 1917) and then the translation page (line 1951). The secondary answer key page is the one exception: it omits answers of unprinted sections, and the default output stays the same.
 
 The per-book wrapper sections are outside this track. They are the cover, title page, table of contents, flashcards, spelling practice, self-assessment, teacher guide, glossary, progress tracker, and certificate. They live in `dashboard/lib/document-wrapper/sections/` and keep their place in the book. `section_order` does not touch them.
 
@@ -150,7 +150,7 @@ Rules for the mechanism:
 - Duplicate section ids in one lesson.
 - A drag between different lesson editors.
 - Custom activity templates that a user uploads.
-- A change to the per-book wrapper sections.
+- A change to the per-book wrapper sections. The only exception is the answer-key filter (`answerKeyEntry` in `dashboard/lib/document-wrapper/sections/answer-key.ts`): answers of a section that the book does not print do not render, and the default output stays the same. The teacher guide and the teacher's manual stay out of scope.
 - A change to the Thai text of any template.
 
 ## Non-Functional Requirements
