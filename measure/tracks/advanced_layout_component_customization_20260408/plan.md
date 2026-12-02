@@ -41,7 +41,9 @@ UX and rules:
 - Stage by explicit path. Never stage `dashboard/AGENTS.md`, `dashboard/raw.json`, or a file of another track.
 - A phase adds no npm dependency. New files hold no Thai text.
 
-## Phase 1: Schema Extension & Backward Compatibility Guard
+Phase 1 phase_base_sha 8151159cca271e761c5ddd50fa35ab44a9ddf944, captured right after the strategy commit and before Task 1 edits a file outside measure/; immutable.
+
+## Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c]
 
 - [ ] Task: Open `dashboard/lib/workbook-schema.ts`. Add the optional `section_order` field and the `LESSON_SECTION_IDS` list as the spec defines them (13 lesson section ids plus `crossword`, `word-search`; minimum 1 entry; no duplicates). Run `npx tsc --noEmit`.
 - [ ] Task: In the same file, add `export type VocabularyItem = z.infer<typeof VocabularyItemSchema>`.
