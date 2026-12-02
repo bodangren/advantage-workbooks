@@ -1,0 +1,51 @@
+measure jr-green Phase 3 (role_base_sha f9d71ba6825b687ec21e83d45ce27ccc7632870d, phase_base_sha 3ad57e68)
+Track advanced_layout_component_customization_20260408. Route opencode-go/muse-spark-1.3-contributor (Green after Mid-Red).
+Date 2026-12-03. No coder delegated; the work below is the role's own.
+
+Base checks
+- git status --short before edits: only other tracks' files plus the Red test files; no product diff.
+- Confirmed phase_base_sha 3ad57e68 and role_base_sha f9d71ba6. Committed Red change dc77bda9 is inside 3ad57e68..HEAD.
+- Red baseline rerun (GREEN_TEST_COMMAND at f9d71ba6): exit 1, 40 passed / 63 failed over 103 tests, all failures AssertionError, no skip, no import error.
+
+Implementation (commit 808561014c50f33a7c1cb9dc9b4bdf5cddeba7a9)
+Message: feat(templates): per-section partials, section_order renderer, crossword and word-search pages (track_id: advanced_layout_component_customization_20260408). 33 files: the two templates (M), template-renderer.ts (M), answer-key.ts (M), print-check script (A), 28 partials (A).
+
+1. Byte-slice split by a scratch script (~/.cache/alc-p3-green/green-split.mjs, ASCII output only). Never opened a template in an editor; every template edit ran through the script on bytes and line numbers. Thai-line guard: 1 Thai line per template before and after, same sha256 (primary f1ba30ff374329e1d41df35acefbf1c1b9d59166f55be4d99856aa047cb11e4a, secondary 90b77486238fd1792f3efbc358089f066314281df10f8d416e237a8d315961fb). Split report: 13 + 13 partials; one differing line each (the section-icon line); primary comprehension-check uses {{../number}}, all others {{number}}; loop over lesson_sections follows recipe B. Secondary answer-key region: page wrapped in {{#if answer_key_page}}, three blocks in {{#if answer_key_mc|vocab|sentence}} with fixed order, page and comment omitted when no block remains.
+2. template-renderer.ts: partial registration for primary/secondary/shared with the getTemplate dev-reload rule (partialsReady flag), clearTemplateCache clears them; buildLessonSections (own-property-safe Set lookup; undefined/null give the 13 default ids; [] and non-arrays throw naming section_order; unknown ids throw naming the id); per-lesson lists; crosswordView (numbers via the P2-D4 rule, no letters passed) and wordSearchView seeded by lesson_title; cell size min(8, floor(1700/width)/10, floor(1500/height)/10) so grids to 37 wide fit the 170 mm content box; secondary answer-key flags. JSDoc on every new function.
+3. answer-key.ts (the only document-wrapper change): answerKeyEntry filters by section membership (mc for comprehension-check, both vocabulary strings for vocabulary-practice, sentence order for sentence-practice, short-answer hint for short-answer); unknown/empty/non-array lists give today's entry (never throws); null when nothing remains.
+4. Shared partials crossword.html and word-search.html: contract classes (crossword-grid, black cells, cw-num spans, across/down lists; word-search-grid 15x15, word-search-words), titles Crossword Puzzle and Word Search, one <style> each, section/section-header/section-icon/section-title classes, keep-together plus a scoped .activity-keep avoid rule (break-inside/page-break-inside avoid, mirrored from the template rule; secondary has no keep-together rule, so tall grids split there without it). ASCII only, no triple-stash, no script, default Handlebars escaping.
+5. Print script dashboard/scripts/print-check-section-order.mjs (plain ESM, playwright-core + fetch only): three projects (primary chibi-quest, primary classic, secondary) under a scratch WORKBOOKS_ROOT, four English synthetic lessons each (main 6-section order with both new pages; wide/tall/big stress lessons with crossword+word-search), compile route, Chrome + local Paged.js, checks C1-C6 per lesson, controls K1-K3, screenshots of grid pages for the main lesson of the first project and the big lesson of each project, JSON summary, projects removed in finally, ASCII only.
+
+Fixes found while iterating (both are Green-scope product corrections, each re-verified)
+- F1: secondary tall grids (26x32, 18x35) split across pages because the secondary template has no keep-together rule. Fix: scoped .activity-keep avoid rule inside the two shared partials (no template head change, guard-safe). After the fix all 12 lessons pass C1-C6.
+- F2: K3 needed three iterations. Paged.js 0.4.3 honors a forced page break only through a data-break-before attribute; its stylesheet pipeline drops an inline break-before style (proven by probing computed style and the data-break-before code path in the bundled polyfill). The control therefore sets data-break-before="page" on the injected empty block through Node string surgery (inserted before the main lesson's translation marker; the main lesson is the second lesson div in compile sort order). The first K3 variant used in-page DOM queries and hit an unresponsive selector path; string surgery removes in-page queries entirely. K3 now fails as expected (blank 244 mm page, C4 fails).
+
+Gates (each in ONE heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp)
+- GREEN_TEST_COMMAND (six files): exit 0, 6 files, 103 tests, 0 failed, 0 skipped. Re-ran after the activity-keep fix: exit 0 again (log green2.txt).
+- GUARD_TEST_COMMAND: included above, exit 0.
+- npx tsc --noEmit: exit 0 (before and after the split; also chained before the final PROJECT_TESTS).
+- eslint on lib/template-renderer.ts, lib/document-wrapper/sections/answer-key.ts, scripts/print-check-section-order.mjs: --max-warnings 0, exit 0.
+- npm run lint: exit 1 with exactly the base list (2 errors, 4 warnings in plan-level-bank-5-9, quest-cover-template, sheet/[book], vitest-jest-dom.d.ts).
+- PROJECT_TESTS (full suite, one run, no exclude): exit 0, 228 files, 4039 tests. Re-ran on the implementation commit 80856101: exit 0, 228 files, 4039 tests.
+- P3_AFFECTED_TESTS: 24 files listed; all pass inside PROJECT_TESTS.
+- STEP_GREP exit 1 (no output); STEP_CONTROL lists 26 partials. TRIPLE_GREP exit 1; TRIPLE_CONTROL one {{{sentence}}} hit per primary/secondary vocab partial. RANDOM_GREP_P3 exit 1; RANDOM_CONTROL hits the Math.random spy test. SKIP_GREP_P3 exit 1. THAI_GREP_P3 exit 1; THAI_CONTROL prints 1 per template. ASCII_GREP_P3 exit 1. HBS_FIND no output. RESIDUE_CHECK no output.
+- Split report: split_partials_checked 26, one_line_diff 26, other_diff 0, template_head_equal 1, template_tail_equal 1, secondary_key_tag_only_diff 1.
+- REAL_COMPARE: real_lesson_files 73, real_cases 219, real_errors 0, real_mismatch 0, before/after digests equal (1a73845b911e4bb38c675c1fceb44342c4d6db156443ec0e4c333baeea6a3d12). Re-ran on 80856101: same values, exit 0.
+- PRINT_CHECK (one heavy-run job, port 3127, scratch WORKBOOKS_ROOT): exit 0. 12 lessons x C1-C6 all pass (72 checks). Grid sizes read from the pages: main 22x24 (136.6x173.7 mm), wide 37x17 (166.7x116.3), tall 18x35 (75.8x197.8), big 26x32 (119.8x210.3); content box 170x245 in every project. K1/K2/K3 all fail as expected. checks_failed 0, controls_failed_as_expected 3, pages_total 55, 8 screenshots, port_3127_closed: yes. Summary: measure/runs/advanced_layout_component_customization_20260408/print-check-p3-summary.json. Stress titles searched over Stress 1..400 with the 20-word pool: Stress 126 (37x17), Stress 254 (18x35), Stress 178 (26x32, area 832); main vocabulary best is Main 385 (22x24, exceeds the 19x19 floor on both axes). Out-of-scope note kept: copy must not promise every vocabulary word appears in the crossword.
+- No Red file changed since red_sha dc77bda9 (git diff --name-status empty). Guard files unchanged since guard_sha 5f9f5ebc. document-wrapper diff vs phase base is only sections/answer-key.ts. No diff in package.json, package-lock, workbook-schema, lesson-generator, templates/digital, exporters, or activities.
+
+New files for reviewers: dashboard/templates/partials/** (28 files), dashboard/scripts/print-check-section-order.mjs. Modified: the two templates (loop + key filter only), template-renderer.ts, answer-key.ts.
+
+Closeout metadata: plan.md tasks for split, renderer, partials, gates, and print check move to [x] with the implementation commit SHA in the plan-evidence commit; Manual Verification stays [ ].
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates
+commits: 808561014c50f33a7c1cb9dc9b4bdf5cddeba7a9
+tests_run: GREEN_TEST_COMMAND 103/103; PROJECT_TESTS 228 files 4039 tests; REAL_COMPARE mismatch 0; PRINT_CHECK 72 checks 3 controls
+files_changed: dashboard/templates/primary_template.html dashboard/templates/secondary_template.html dashboard/templates/partials (28 files) dashboard/lib/template-renderer.ts dashboard/lib/document-wrapper/sections/answer-key.ts dashboard/scripts/print-check-section-order.mjs
+plan_updates: Phase 3 split/renderer/partials/gate/print-check tasks [x] with commit evidence; Manual Verification left [ ]
+known_failures: none
+handoff: Green is done. Implementation commit 80856101 holds the split, renderer, answer-key filter, shared partials, and print script. All gates pass: six-file suite 103/103, tsc, eslint, lint equals base, full suite 228/4039, real compare mismatch 0, print check 72/72 with K1-K3 failing as expected and port 3127 closed. Thai lines byte-identical (hashes in this log). New files for review: templates/partials/** and scripts/print-check-section-order.mjs. Two review notes: (1) Paged.js 0.4.3 honors forced breaks only via data-break-before attributes, so the K3 control sets it directly; (2) secondary needed the scoped .activity-keep avoid rule for tall grids. Plan-evidence commit with plan.md, this log, the print summary, and screenshots follows in the same turn.
+END_MEASURE_AGENT_RESULT
