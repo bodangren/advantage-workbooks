@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]",
+  "phase_base_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "role_base_sha": "015c76cb064dcf44625408bf7238a2549dcc13d4",
+  "baseline_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "audited_head_sha": "015c76cb064dcf44625408bf7238a2549dcc13d4",
+  "status": "fail",
+  "summary": "The acceptance preflight fails on prerequisite coverage. The five Phase 4 review results target 7045a261, and the closing Review B targets 4b40f097. The later commits change the lockfile and Measure records. The role rule permits only test files and measure/runs/ in this exception. HEAD remains 015c76cb. No new product finding was established because the role cannot start the acceptance gates.",
+  "blocking_findings": [
+    "F1 [Blocker, prerequisite HEAD] Review A, Review B, Review C, adversarial testing and UX browser review target 7045a26137c858853b2d5fb956a7d8a0c9e1ac12. Closing Review B targets 4b40f0972faea95ab522ee5d13baa95c22514640. Neither range to 015c76cb meets the test-only exception. The first range includes dashboard/package-lock.json (270ee22d); both ranges include shared record files and plans. Refresh the required prerequisite results at the same frozen HEAD before acceptance. The previous closing acceptance explicitly identifies this exception mismatch in N3; it does not supply the missing current-HEAD results."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Entry and end: git rev-parse HEAD = 015c76cb064dcf44625408bf7238a2549dcc13d4. The role base is the captured entry HEAD.",
+    "All five Phase 4 prerequisite JSON files report pass at 7045a261. review-b-closing-4b40f097.json reports pass at 4b40f097. phase-acceptance-closing-97613aa1.json N3 records that the lock and records exceed the literal test-only exception.",
+    "git diff --stat 97613aa1 HEAD -- dashboard returns no output. git diff --stat 7045a261 HEAD -- dashboard shows only dashboard/package-lock.json, 3 insertions and 3 deletions. The three changed lock fields are version, resolved URL and integrity of cross-spawn, from 7.0.6 to 7.1.2.",
+    "The commits after 97613aa1 are bf746f25 (other track records and registry), 99f6e88d (this track records and evidence), and 015c76cb (other track records and shared debt files). None changes dashboard/. They do not meet the role exception.",
+    "All 14 Phase 4 and Closing checked tasks cite a commit. git merge-base --is-ancestor returned 0 for each cited commit.",
+    "The record diff corrects the plan.md:199 commit references and the N11 debt wording. measure/tracks.md changes only the other track entry. The other debt changes archive one row and add the other track's deferral. The live debt file and lessons file each have 50 lines and zero Thai characters.",
+    "Prior final-acceptance-99f6e88d.json reports that the seven gates passed at its own audited HEAD. That result is historical evidence, not a fresh run at 015c76cb. A5 and the implementation checks remain unverified in this run."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and end: 015c76cb064dcf44625408bf7238a2549dcc13d4)",
+    "git log --oneline --name-only 7045a261..HEAD",
+    "git diff --name-only 4cf29d00 HEAD",
+    "git diff --name-only 97613aa1 HEAD",
+    "git diff --stat 97613aa1 HEAD -- dashboard (empty)",
+    "git diff --stat 7045a261 HEAD -- dashboard (only lockfile, 3 insertions and 3 deletions)",
+    "git diff --unified=0 7045a261 HEAD -- dashboard/package-lock.json",
+    "git diff --unified=0 97613aa1 HEAD -- measure/tech-debt.md measure/tech-debt-archive.md measure/tracks.md measure/tracks/interactive_digital_export_20260408/plan.md",
+    "git merge-base --is-ancestor <each task commit> HEAD (14 checks, all exit 0)",
+    "PROJECT_LINT_P4, PROJECT_CHECKS_P4, PROJECT_AUDIT, PROJECT_BUILD, PROJECT_TESTS: not run; prerequisite gate failed before the acceptance began."
+  ],
+  "changed_files": [
+    "measure/runs/interactive_digital_export_20260408/phase-acceptance-closing-r2-015c76cb.json",
+    "measure/runs/interactive_digital_export_20260408/phase-acceptance-closing-r2-015c76cb.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (ra-quota phase-acceptance pick run_id 7009, --not-family minimax --not-family anthropic; the closing Green ran on MiniMax, the records commits on Claude)."
+}

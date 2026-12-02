@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "track": "interactive_digital_export_20260408",
+  "role": "closeout",
+  "date": "2026-12-02",
+  "pre_closeout_head": "015c76cb064dcf44625408bf7238a2549dcc13d4",
+  "audits": {
+    "final_acceptance": {
+      "result_file": "measure/runs/interactive_digital_export_20260408/final-acceptance-015c76cb.json",
+      "log_file": "measure/runs/interactive_digital_export_20260408/final-acceptance-015c76cb.log",
+      "status": "pass",
+      "audited_head_sha": "015c76cb064dcf44625408bf7238a2549dcc13d4",
+      "audited_head_equals_pre_closeout_head": true,
+      "role_gate": "PASS: final-acceptance gate passed (run by the orchestrator)",
+      "gates_rerun_by_final_acceptance": "PROJECT_LINT, PROJECT_LINT_P4, PROJECT_CHECKS, PROJECT_CHECKS_P4, PROJECT_AUDIT, PROJECT_BUILD exit 0; PROJECT_TESTS exit 0 in one run (217 files, 3828 tests)"
+    },
+    "superseded_final_acceptances": [
+      "measure/runs/interactive_digital_export_20260408/final-acceptance-4b40f097.json",
+      "measure/runs/interactive_digital_export_20260408/final-acceptance-99f6e88d.json"
+    ],
+    "phase_acceptances": {
+      "phase_1": "measure/runs/interactive_digital_export_20260408/phase-acceptance-p1-r4-7f3f6a33.json (PASS in round 4; rounds p1-3d407eb7, p1-r2-25ecebd5, p1-r3-7f3f6a33 failed); checkpoint bfe93c90",
+      "phase_2": "measure/runs/interactive_digital_export_20260408/phase-acceptance-p2-fa565d90.json (PASS); checkpoint 6d208f93",
+      "phase_3": "measure/runs/interactive_digital_export_20260408/phase-acceptance-p3-b66d4587.json (PASS); checkpoint a18f8657",
+      "phase_4": {
+        "passing_results": [
+          "measure/runs/interactive_digital_export_20260408/phase-acceptance-p4-7045a261.json (PASS at 7045a261)",
+          "measure/runs/interactive_digital_export_20260408/phase-acceptance-closing-97613aa1.json (PASS at 97613aa1)",
+          "measure/runs/interactive_digital_export_20260408/phase-acceptance-closing-r3-015c76cb.json (PASS at 015c76cb)"
+        ],
+        "supersession": "Phase 4 holds three passing phase-acceptance results (7045a261, closing 97613aa1, closing r3 015c76cb). Each is superseded by the later one; the latest, closing r3 at 015c76cb, governs. This is final acceptance nit N1.",
+        "failed_result": "measure/runs/interactive_digital_export_20260408/phase-acceptance-closing-r2-015c76cb.json is a failed (blocked) result: status fail, finding F1 on prerequisite coverage, retry_recommendation escalate_human. It is superseded by phase-acceptance-closing-r3-015c76cb.json, whose five prerequisite results audit HEAD itself.",
+        "checkpoint": "1b70260; closing fix 270ee22d"
+      }
+    },
+    "phase_4_closing_prerequisites_r3": [
+      "measure/runs/interactive_digital_export_20260408/review-a-p4-r3-015c76cb.json",
+      "measure/runs/interactive_digital_export_20260408/review-b-p4-r3-015c76cb.json",
+      "measure/runs/interactive_digital_export_20260408/review-c-p4-r3-015c76cb.json",
+      "measure/runs/interactive_digital_export_20260408/adversarial-p4-r3-015c76cb.json",
+      "measure/runs/interactive_digital_export_20260408/ux-browser-p4-r3-015c76cb.json"
+    ]
+  },
+  "plan_state": {
+    "total_tasks": 50,
+    "checked_tasks": 50,
+    "in_progress_tasks": 0,
+    "space_tasks": 0,
+    "human_gated_tasks": 0,
+    "human_gated_tasks_without_owner": 0,
+    "a5_false_claim_check": "grep for PASS= and all-checks-pass phrases in plan.md: no hit; final acceptance checked A5 clean at 015c76cb",
+    "a6_registry_check": "tracks.md entry carries the metadata description and states the Phase 4 audit state (three passing results, one failed result superseded by r3) without an overstatement"
+  },
+  "commands": [
+    "git rev-parse HEAD -> 015c76cb064dcf44625408bf7238a2549dcc13d4 (equals final acceptance audited_head_sha)",
+    "grep -rIn 'measure/tracks/interactive_digital_export_20260408' (repo, ts tsx sh py mjs js md json) before the move",
+    "git mv measure/tracks/interactive_digital_export_20260408 measure/archive/interactive_digital_export_20260408",
+    "python3 -m json.tool measure/archive/interactive_digital_export_20260408/metadata.json",
+    "TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run --maxWorkers=1' (after the move; summary in closeout-tests-summary.txt)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/Workbooks --role closeout --track interactive_digital_export_20260408 (output in closeout-015c76cb.log)"
+  ],
+  "metadata": {
+    "status": "done",
+    "completed": "2026-12-02",
+    "updated_at": "2026-12-02",
+    "actual_tasks": 50,
+    "note": "The orchestrator order named status 'completed'. The closeout checker (metadata_closeout_feedback) and the closeout contract require status 'done' plus a completed date string. status is done."
+  },
+  "registry": {
+    "removed_from_active": true,
+    "archived_entry": "measure/tracks.md, Archived Tracks, link ./archive/interactive_digital_export_20260408/",
+    "description_equals_metadata": true,
+    "other_entries_changed": false
+  },
+  "record_fixes": [
+    "measure/lessons-learned.md:38 'one inline script' -> 'one inline script per lesson' (Review A r3 F13, final acceptance N3)",
+    "measure/tech-debt.md:39 'npm audit fix' -> 'npm update cross-spawn' (Review A r3 F14, final acceptance N4); the plan path in the same row now reads measure/archive/... (A9)",
+    "measure/lessons-learned.md and measure/tech-debt.md stay at 50 lines each"
+  ],
+  "a9_archived_path_references": {
+    "scan": "grep for the fixed path measure/tracks/interactive_digital_export_20260408 before the move",
+    "hits_in_tests_scripts_support": [],
+    "hits_in_dashboard_tests_or_lib": [],
+    "hits_in_current_records": [
+      "measure/tech-debt.md:39 (prose path of the plan; updated to measure/archive/... in this closeout)",
+      "measure/tracks.md (the link; replaced by the archive link)"
+    ],
+    "hits_in_historical_text": [
+      "measure/runs/interactive_digital_export_20260408/*.json and *.log (audit and role result text, historical)",
+      "measure/review-output.log (historical)"
+    ],
+    "fixes_applied": "none needed in tests: no test, script, or support file reads the plan at the old path. The PROJECT_CHECKS_P4 gate greps product sources for 'measure/tracks' and finds none.",
+    "post_move_test_gate": "PASS after the move: 217 test files, 3828 tests, exit 0 in one run (962.64 s); summary in closeout-tests-summary.txt"
+  },
+  "retained_evidence": [
+    "measure/archive/interactive_digital_export_20260408/ (spec.md, plan.md, metadata.json, test-strategy.md)",
+    "measure/runs/interactive_digital_export_20260408/ (all files; final-acceptance-015c76cb.json and .log; every phase acceptance, review, adversarial, and UX result; closeout-015c76cb.log)"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifacts to delete. Nothing was deleted."
+  },
+  "left_out_of_commit": [
+    "dashboard/AGENTS.md",
+    "dashboard/raw.json",
+    "--help",
+    "-.png",
+    "measure/runs/advanced_layout_component_customization_20260408/",
+    "measure/tracks/advanced_layout_component_customization_20260408/test-strategy.md",
+    "other tracks' files"
+  ],
+  "open_items_outside_the_gate": [
+    "record nits and recorded limits in measure/tech-debt.md",
+    "final acceptance N2: independence deviation (claude-agent/sonnet#xhigh for final acceptance)",
+    "N5 baseline note: track_base_sha 98da46f3 is the April 2026 migration commit",
+    "safe-push runs after closeout; this role did not push"
+  ],
+  "facts_changed": [
+    "Track interactive_digital_export_20260408 moved from active to archived and marked done (2026-12-02)"
+  ]
+}

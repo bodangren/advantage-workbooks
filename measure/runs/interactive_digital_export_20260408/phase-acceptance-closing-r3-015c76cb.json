@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]",
+  "phase_base_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "role_base_sha": "015c76cb064dcf44625408bf7238a2549dcc13d4",
+  "baseline_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "audited_head_sha": "015c76cb064dcf44625408bf7238a2549dcc13d4",
+  "status": "pass",
+  "summary": "Phase 4 and the Closing task pass at frozen HEAD 015c76cb. All five prerequisites pass at this exact HEAD. All five required gates exit 0, and the additional coverage gate exits 0. The full suite passes in one run: 217 files and 3828 tests. All 14 checked tasks cite ancestor commits. No new blocker exists.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Record nit, Review A F13] measure/lessons-learned.md:38 says one inline script. The HTML exporter emits one script per lesson, as the earlier browser record confirms. The single-file offline approach remains correct. Closeout owns the wording correction.",
+    "N2 [Record nit, Review A F14] measure/tech-debt.md:39 calls the closing change an npm audit fix. The Green log names npm update cross-spawn --no-fund --no-audit instead. The resolution commit and the audit outcome are correct. Closeout owns the wording correction.",
+    "N3 [Inherited limitations] Whole-dashboard lint retains the base findings in four files outside this track. No five-lesson end-to-end time exists. The plan records the split SCORM browser evidence and the checks that did not run. The approved amendment covers the absent xmllint and external compliance checks. Existing D items remain in measure/tech-debt.md:35-40 under the PM cap."
+  ],
+  "evidence": [
+    "Entry and end git rev-parse HEAD return 015c76cb064dcf44625408bf7238a2549dcc13d4. The phase base is an ancestor. The role base equals the audited HEAD. The tracked dashboard tree has no diff against HEAD.",
+    "F1 withdrawn: review-a-p4-r3-015c76cb.json, review-b-p4-r3-015c76cb.json, review-c-p4-r3-015c76cb.json, adversarial-p4-r3-015c76cb.json and ux-browser-p4-r3-015c76cb.json each report pass at the exact audited HEAD. Each has zero blocking findings and a complete result block in its matching log. No test-only exception or record-file exception is necessary.",
+    "The exact phase diff names 55 paths. Eight dashboard paths implement the plan: four export test files, route.ts, digital-export-control.tsx, compile/page.tsx and package-lock.json. The other paths are Measure records, including another track's records. The dashboard diff from 97613aa1 is empty. The dashboard diff from 7045a261 changes only the three fields of the cross-spawn lock entry: version, resolved URL and integrity, from 7.0.6 to 7.1.2. package.json, the exporters, schema, print templates and next.config.ts have no phase diff.",
+    "All 14 checked tasks in Phase 4 and Closing cite resolvable ancestor commits: 89ee4dc7, 5e066d5e, e13e78d8, d8293e41, 1b7026008e807f59bd964e741c685fae8af93a46 and 270ee22dc1fb849a3f35fc0ca467d455bb4aa2a6. The Red test files have no diff since 89ee4dc7 and e13e78d8. The checkpoint holds the prior review and acceptance evidence. The plan now correctly attributes the memory edits to 19ad3ec0 and 97613aa1.",
+    "Route contract: route.ts:46-116 awaits params, validates format and selects known lesson ids. Lines 118-147 apply metadata fallbacks and use the filesystem module. Lines 150-176 return the correct format, attachment headers and generic export error. R1-R10 cover the route, including real exporters and a temporary fixture root in R9. W-META covers the metadata fix.",
+    "UI contract: digital-export-control.tsx:77-119 performs the POST, download, pending and error states. Lines 125-152 wire both formats and the button. U1-U6 and GAP-ACTION/GAP-BYTES cover these behaviors. GAP-WIRING and W-TOOLBAR cover the compile page integration. The four files hold no skip, todo or only marker. Review A and Review C r3 each report 21 passing tests. The prior Red and Green records supply the failing-first and guard proofs. The full suite passed again at this HEAD.",
+    "PROJECT_LINT_P4 and PROJECT_CHECKS_P4 exit 0. The latter includes tsc, the ESM import, the digital template parse and the route source checks. The direct full-product source scan finds zero file hits for the forbidden path patterns and exits 1, not an error. No file or line is filtered from that source scan.",
+    "PROJECT_AUDIT exits 0 with found 0 vulnerabilities. npm audit --omit=dev exits 0. npm ls cross-spawn lists the patched 7.1.2 under eslint@9.39.5 only. Review B closing and r3 confirm the lock scope and provenance. The Closing task resolves the historical audit failure.",
+    "PROJECT_BUILD exits 0 and lists /api/projects/[projectId]/export. The 14 Turbopack tracing warnings name files outside the phase diff. PROJECT_TESTS exits 0: 217 files and 3828 tests passed, duration 1262.68 seconds. It ran once, without --changed or --exclude, with the cache-disk TMPDIR.",
+    "PROJECT_COVERAGE_P4 exits 0 (2 files, 16 tests). The current route and HTML exporter labeled rows show 88.4 and 96.66 percent lines. The preceding acceptance at 7045a261 records control 98.03 and SCORM exporter 92.85 percent lines. The product and test sources are byte-equal. Whole-dashboard npm run lint exits 1 with the same historical list: two errors and four warnings in vitest-jest-dom.d.ts, plan-level-bank-5-9.test.ts, quest-cover-template.test.ts and app/review/sheet/[book]/page.tsx. The scoped gate passes.",
+    "Browser and spec criteria: current UX r3 confirms a real zip download, unzip integrity, three manifest items and three resources, keyboard selection and a wrapped toolbar. The prior r2 record on unchanged product code confirms the HTML download and offline click pairing and score. The Phase 3 record confirms the extracted SCORM lesson open and score. The diff of dashboard/lib/exporters and dashboard/templates from b66d4587 is empty. The plan correctly states that the Phase 4 SCORM page open did not run. The exporter tests cover the manifest structure, absent-key behavior and feedback. The browser record does not claim real touch or external LMS compliance.",
+    "Records: measure/tech-debt.md and measure/lessons-learned.md each have 50 lines and zero Thai characters. The archive header and dated row count both equal 28. The advisory row is Resolved at 270ee22d; the N11 row now names the committed closing records. The Phase 4 D items remain Open. The registry diff only moves Advanced Layout to the active section. This track's row is unchanged and remains active before closeout.",
+    "A5: the Phase 4 and Closing window has no PASS=N, FAIL=0 or blanket all checks/tests/gates pass claim. The exit claims match the historical Red/Green artifacts or the current commands. The plan explicitly records the earlier audit exit 1 and whole-lint baseline. The closing audit now passes. A6 applies to the changed tracks registry: the diff changes another track's placement, not a resolution claim. No new framework contract test, count assertion, marker check or banned-term filter changed, so A3, A4 and A7 are not applicable as framework gates.",
+    "The historical phase-acceptance-p4-7045a261.json and phase-acceptance-closing-97613aa1.json supply the earlier task and behavior checks. final-acceptance-99f6e88d.json failed on coverage of later shared records, not gate behavior. This result verifies the present records and the exact frozen HEAD without invoking that exception. No dev server ran in this role. No tracked dashboard file changed."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and end: 015c76cb064dcf44625408bf7238a2549dcc13d4); git merge-base --is-ancestor 4cf29d00 HEAD (0); git diff --stat HEAD -- dashboard (empty)",
+    "git diff --stat 4cf29d00 HEAD; git diff --stat 97613aa1 HEAD -- dashboard (empty); git diff --stat 7045a261 HEAD -- dashboard (lockfile only); git diff --unified=0 7045a261 HEAD -- dashboard/package-lock.json",
+    "git merge-base --is-ancestor <each cited commit> HEAD (14 checks, all exit 0); git diff --stat 89ee4dc7 HEAD -- dashboard/__tests__/export-route.test.ts dashboard/__tests__/export-digital-control.test.tsx (empty); git diff --stat e13e78d8 HEAD -- dashboard/__tests__/export-fix-route.test.ts dashboard/__tests__/export-fix-ui.test.tsx (empty)",
+    "PROJECT_LINT_P4 from plan.md in one heavy-run (exit 0); PROJECT_CHECKS_P4 from plan.md in one heavy-run (exit 0)",
+    "cd dashboard && npm audit (exit 0, zero vulnerabilities)",
+    "PROJECT_BUILD from plan.md in one heavy-run --next-build (exit 0)",
+    "PROJECT_TESTS from plan.md in one foreground heavy-run with TMPDIR=/home/daniebo/.cache/tmp (exit 0, 217 files, 3828 tests, 1262.68 s)",
+    "PROJECT_COVERAGE_P4 from plan.md in one heavy-run (exit 0, 2 files, 16 tests)",
+    "cd dashboard && npm run lint in one heavy-run (exit 1, historical 2 errors and 4 warnings); cd dashboard && npm audit --omit=dev && npm ls cross-spawn (exit 0)",
+    "grep -lE 'level-tests|measure/tracks|~/Desktop|/Desktop' across route, control, compile page, exporter sources and digital template (exit 1, no hits); git diff --stat b66d4587 HEAD -- dashboard/lib/exporters dashboard/templates (empty)",
+    "git diff --unified=0 4cf29d00 HEAD -- measure/tracks.md; Python task, prerequisite, A5, line-count, archive-count and test-marker checks; git status --short -uno; final git rev-parse HEAD"
+  ],
+  "changed_files": ["measure/runs/interactive_digital_export_20260408/phase-acceptance-closing-r3-015c76cb.json", "measure/runs/interactive_digital_export_20260408/phase-acceptance-closing-r3-015c76cb.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (ra-quota phase-acceptance pick run_id 7047, --not-family minimax --not-family anthropic; the closing Green ran on MiniMax, the records commits on Claude).",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The full suite and current UX zip and keyboard checks pass; the five-lesson end-to-end timing remains absent."},
+    {"axis": "test_meaning", "score": 4, "evidence": "R9, W-META and GAP-BYTES test real output, and the original and remediation Red files retain identical bytes."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat 7045a261 HEAD -- dashboard names only the planned closing lockfile change."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All five prerequisites and five required gates cover current HEAD, with two record nits and explicit historical browser limits."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The unchanged source delta, 14 task ancestors and current checks confirm the verdict."},
+    {"reviewer_role": "review-b", "reviewer_route": "openai/gpt-6.2-sol#high (ra-quota review-b pick run_id 7014; independent of the closing Green on MiniMax and the records commits on Claude).", "agreed": true, "score": 5, "evidence": "Both npm audits and the installed cross-spawn version reproduce the reported result."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The route and control inspection, unchanged source delta and full suite confirm the contract verdict."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "The byte-equal tests and current full suite corroborate the reported regression verdict; the separate scratch probe was not independently rerun."},
+    {"reviewer_role": "review-b", "reviewer_route": "openai/gpt-6.2-sol#high (ra-quota review-b pick run_id 6962; independent of Green MiniMax)", "agreed": true, "score": 5, "evidence": "The historical closing dependency review agrees with the current lock diff and both audits."}
+  ]
+}

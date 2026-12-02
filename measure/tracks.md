@@ -6,10 +6,6 @@ This file tracks all major tracks for the project. Each track has its own detail
   *Link: [./tracks/advanced_layout_component_customization_20260408/](./tracks/advanced_layout_component_customization_20260408/)*
   Implement a drag-and-drop Section Builder in the lesson editor that lets content authors reorder, remove, and add activity sections per lesson. Adds three new printable activity types: auto-generated Crossword Puzzle, Word Search Grid, and Match-the-Image activity. All changes are stored in an optional `section_order` field on the lesson JSON; existing lessons without this field compile with the current fixed order unchanged.
 
-- [~] **Track: Interactive Digital Export (Blended Learning Expansion)**
-  *Link: [./tracks/interactive_digital_export_20260408/](./tracks/interactive_digital_export_20260408/)*
-  Export workbook lesson content to a SCORM 1.2 package (`.zip` with `imsmanifest.xml` and per-lesson interactive HTML pages with client-side answer checking) or a single self-contained standalone HTML file. Both formats render all activities interactively and work offline, bridging the physical workbook with self-paced digital learning.
-
 - [x] **Track: Test suite health: one TMPDIR for the whole dashboard suite, and the 3 known failures. Light card.** *(Created: 2026-11-29)* *(Completed: 2026-11-29)*
   *Link: [./tracks/test_suite_health_20261129/](./tracks/test_suite_health_20261129/)*
 
@@ -208,6 +204,11 @@ This file tracks all major tracks for the project. Each track has its own detail
   Specified a Supabase stack that does not exist and was never adopted. The monorepo runs a provider-neutral platform (Postgres + Drizzle via `@reading-advantage/db`, S3-compatible storage via `@reading-advantage/storage`, tRPC via `@reading-advantage/api`, first-party auth via `@reading-advantage/auth`), and direct `@supabase` imports are denylisted by architecture enforcement.
   **Replaced by:** `measure/tracks/workbook_content_versioning_20260711` in the **reading-advantage-monorepo** repo — "Workbook Publishing Platform and Ecosystem Import", which imports this repo as `apps/workbooks`.
   *Status: archived, not implemented (replaced by the monorepo track workbook_content_versioning_20260711); marker [ ] so no tool reads it as active (2026-11-28)*
+
+- [x] **Track: Interactive Digital Export (Blended Learning Expansion)** *(Completed: 2026-12-02)*
+  *Link: [./archive/interactive_digital_export_20260408/](./archive/interactive_digital_export_20260408/)*
+  *Export workbook lesson content to SCORM 1.2 packages and a standalone interactive HTML student app, bridging physical workbooks with self-paced digital learning.*
+  *Note: Final acceptance PASS at 015c76cb (final-acceptance-015c76cb.json; the orchestrator role gate printed "PASS: final-acceptance gate passed" on 2026-12-02). Phase checkpoints bfe93c90 (Phase 1), 6d208f93 (Phase 2), a18f8657 (Phase 3), and 1b70260 (Phase 4); closing fix 270ee22d. Phase 4 holds three passing phase acceptances (7045a261, closing 97613aa1, closing r3 015c76cb), each superseded by the later one; phase-acceptance-closing-r2-015c76cb is a failed result (blocked on prerequisite coverage, F1) superseded by r3. Open items outside the gate are the record nits and recorded limits in measure/tech-debt.md.*
 
 - [x] **Track: Storytime Advantage Level 2 Unit 2 (weeks 9 to 16): the week texts, the picture list for Forge, the Thai parts for Daniel's check, the unit scope change of the makers, the print build with the unit 1 makers, and the hand-offs; unit 1 first; print-ready 2026-12-08 (internal). Series plan: `measure/storytime-series-plan.md`.** *(Completed: 2026-11-29)*
   *Link: [./archive/storytime_l2_unit2_20261106/](./archive/storytime_l2_unit2_20261106/)*

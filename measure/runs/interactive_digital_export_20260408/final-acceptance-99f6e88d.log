@@ -1,0 +1,68 @@
+Final acceptance log, round 2
+track: interactive_digital_export_20260408
+phase: track review
+role: final-acceptance
+route: claude-agent/sonnet#xhigh (ra-quota final-acceptance pick run_id 6985; deviation: no allowed route exists outside the families already used)
+track_base_sha: 98da46f39f7532371e6c4713ff0e9b1b32a9bfe1
+role_base_sha: 99f6e88d9fb760e43de8ec84eb5b3243882a99e6
+audited_head_sha: 99f6e88d9fb760e43de8ec84eb5b3243882a99e6 (HEAD at the start, and after the lint, check, audit and build gates)
+head_at_end: 015c76cb064dcf44625408bf7238a2549dcc13d4 (one commit of advanced_layout_component_customization_20260408, made during the suite run)
+date: 2026-12-02
+result artifact: measure/runs/interactive_digital_export_20260408/final-acceptance-99f6e88d.json
+Thai characters read or written by this role: 0 (no lesson JSON was opened; no test fixture was edited)
+
+Verdict: FAIL on one rule. Every content check passes.
+
+The failing rule: later-commit coverage (a smaller form of F1)
+- The latest phase acceptance is phase-acceptance-closing-97613aa1.json. It audits 97613aa1.
+- Round 1 F1 is resolved for product, test, package and lock files. git diff --stat 97613aa1 HEAD -- dashboard is empty.
+- git diff --name-only 97613aa1 HEAD lists three shared record files: measure/tech-debt.md, measure/tech-debt-archive.md and measure/tracks.md.
+- Track commits changed these files in the track window (tech-debt.md: 97613aa1, 19ad3ec0, 7045a261, 5af08d07 and others; tech-debt-archive.md: 19ad3ec0, 7045a261, 5af08d07, 3d407eb7; tracks.md: 7385051e). They are not plan or evidence files.
+- 99f6e88d changed the first two: one wording of the N3 to N11 row and the archive header count. I checked both and both are true.
+- bf746f25 changed tracks.md for rows of the other track only. 015c76cb changed the first two for rows of the other track only. No row of this track changed.
+- The role rule says a later commit that is not covered blocks final acceptance. This role does not waive the rule.
+- The brief expects 99f6e88d to hold plan and evidence files only. It also holds the two tech-debt files, so the premise is not exact.
+
+Check of the new commit that moved HEAD
+- 015c76cb carries the tag advanced_layout_component_customization_20260408.
+- It changes no dashboard file (git diff --stat 99f6e88d HEAD -- dashboard is empty).
+- It changes no file under measure/tracks/interactive_digital_export_20260408 or measure/runs/interactive_digital_export_20260408.
+- It changes measure/tech-debt.md and measure/tech-debt-archive.md: one storytime_song_video_20261022 row moves to the archive, and one row of the other track is added.
+
+What passes
+- PROJECT_LINT exit 0. PROJECT_LINT_P4 exit 0.
+- PROJECT_CHECKS exit 0. PROJECT_CHECKS_P4 exit 0.
+- PROJECT_AUDIT exit 0: found 0 vulnerabilities. npm audit --omit=dev exit 0.
+- PROJECT_BUILD exit 0 through heavy-run.sh --next-build. The route table lists /api/projects/[projectId]/export.
+- PROJECT_TESTS exit 0 in ONE foreground run: 217 test files and 3828 tests passed in 1104.97 s.
+- Whole-dashboard npm run lint exits 1 with the base list: 2 errors and 4 warnings in 4 files, none in the track.
+- interphase status: incomplete_phases 0, closeout candidate C1.
+- plan.md holds 50 [x] tasks and no [~], [ ] or [b] task. The 33 distinct cited commit strings resolve and are ancestors of HEAD.
+- Phase results: P1 r4 at 7f3f6a33, P2 at fa565d90, P3 at b66d4587, P4 at 7045a261, closing window at 97613aa1. All pass. Each base is an ancestor of its head, and each head is an ancestor of HEAD.
+- Product and test code equal the audited code: only the 3-line cross-spawn block of dashboard/package-lock.json differs from 7045a261.
+- Dashboard scope: 28 planned files, no path outside dashboard/ and measure/ from ca953624 to HEAD.
+- A5: 0 hits for the false-claim phrases in plan.md. Six sampled historic counts match their logs.
+- A6: 0 hits in measure/tracks.md. The registry row of this track holds a description only.
+- A9: tests/*.sh does not exist in this repo. No archived track path is referenced.
+- measure/doctor.sh does not exist. The configured project gates apply and pass.
+- level-tests scan of new product code: 0 hits.
+- Round 1 N1 and N2 are fixed: the GHSA row reads Resolved with 270ee22d, and item (4) of lessons-learned.md names two recorded exceptions.
+
+Nonblocking items (in the JSON)
+- N1 two passing Phase 4 results. N2 same-route deviation. N3 old baseline sha. N4 package.json formatting. N5 SCORM resource declaration risk. N6 known items. N7 HEAD move. N8 registry state before closeout.
+
+Not run, as the plan records
+- xmllint (absent on this host), the ADL XSD and SCORM Cloud check, a real touch tap, the Escape key, and a timed 5-lesson end-to-end zip.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: interactive_digital_export_20260408
+phase: track review
+commits: none
+tests_run: PROJECT_LINT exit 0; PROJECT_LINT_P4 exit 0; PROJECT_CHECKS exit 0; PROJECT_CHECKS_P4 exit 0; PROJECT_AUDIT exit 0 (found 0 vulnerabilities); PROJECT_BUILD exit 0; PROJECT_TESTS exit 0 in one run (217 files, 3828 tests passed); whole-dashboard npm run lint exit 1 with the base list of 2 errors and 4 warnings outside the track
+files_changed: measure/runs/interactive_digital_export_20260408/final-acceptance-99f6e88d.json, measure/runs/interactive_digital_export_20260408/final-acceptance-99f6e88d.log
+plan_updates: none
+known_failures: later-commit rule not satisfied: the latest phase acceptance audits 97613aa1, and the diff 97613aa1..HEAD lists measure/tech-debt.md, measure/tech-debt-archive.md and measure/tracks.md, which are paths of the track and not plan or evidence files
+handoff: status fail, escalate_human. Every gate passed, so the only open item is a rule decision. Option A: the orchestrator records a deviation that accepts this review of the record-file diffs (99f6e88d, bf746f25, 015c76cb change record files only, and no dashboard file changed after 97613aa1), then routes to measure-closeout. Option B: run one new phase acceptance at an immutable HEAD, then final acceptance again, with no commit to tech-debt.md, tech-debt-archive.md or tracks.md between the two results; the other track session edits these files, so it must pause first. Commit final-acceptance-99f6e88d.json and .log by explicit path. Facts changed: none.
+END_MEASURE_AGENT_RESULT

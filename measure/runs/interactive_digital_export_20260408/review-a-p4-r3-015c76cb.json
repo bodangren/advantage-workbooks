@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]",
+  "phase_base_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "role_base_sha": "7045a26137c858853b2d5fb956a7d8a0c9e1ac12",
+  "baseline_sha": "7045a26137c858853b2d5fb956a7d8a0c9e1ac12",
+  "audited_head_sha": "015c76cb064dcf44625408bf7238a2549dcc13d4",
+  "status": "pass",
+  "summary": "The delta review passes at frozen HEAD 015c76cb. No product or test code differs from the accepted Review A baseline 7045a261. The only dashboard change updates the dev dependency cross-spawn to 7.1.2 within the declared range. All 21 Phase 4 tests pass, and the full PROJECT_CHECKS_P4 command exits 0. All 14 checked tasks cite ancestor commits. Two record inaccuracies do not affect user output. No new blocking finding exists under the PM cap.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F13 [Nit] review-a: measure/lessons-learned.md:38 says one inline script per HTML document. The exporter has one script per lesson, as dashboard/lib/exporters/html-exporter.ts:120-122 documents. The browser record ux-browser-p4-r2-7045a261.json confirms three script blocks in the three-lesson export. Correct the lesson record when it next changes. Rationale: this is a new record defect, not a wrong user output. Route to tech debt under the late-finding rule.",
+    "F14 [Nit] review-a: measure/tech-debt.md:39 calls the closing lockfile change an npm audit fix. The actual command in jr-green-closing-audit-19ad3ec0.log is npm update cross-spawn --no-fund --no-audit. The commit and outcome in the row are correct. Rationale: this command attribution is a record defect only. Route to tech debt under the late-finding rule."
+  ],
+  "evidence": [
+    "Entry and end: git rev-parse HEAD returned 015c76cb064dcf44625408bf7238a2549dcc13d4. The phase base and prior review head resolve, and the phase base is an ancestor.",
+    "The exact phase diff 4cf29d00..015c76cb lists 55 files, including eight dashboard files. The baseline review covers the seven source and test files. The delta 7045a261..015c76cb lists 44 files, of which only dashboard/package-lock.json lies outside Measure. The delta excluding that lockfile has no dashboard path.",
+    "The lock diff contains three insertions and three deletions in the cross-spawn block: the version, tarball URL and integrity. The single lock entry is 7.1.2 and dev=true. The only declaring package is eslint, which retains its dependency range ^7.0.6. The installed package also reports 7.1.2. dashboard/package.json has no diff.",
+    "One heavy-run at HEAD, with the four Phase 4 test files followed by the exact PROJECT_CHECKS_P4 value from plan.md lines 15 and 26, exits 0. Vitest 5.1.2 reports 4 files passed and 21 tests passed. The rest of the command completes silently, including tsc, archiver import, template parse and route checks. There was no second wrapper run.",
+    "The tracked dashboard working tree matches HEAD. No dependency or source change occurs between the closing Green commit 270ee22d and the audited head.",
+    "The preceding Review A result at 7045a261 reports pass and five independently verified mutant failures for the Phase 4 fix tests. The source and tests are byte-identical by the empty delta. No new exported symbol, caller or source contract changes in this delta.",
+    "Graph check: repo-graph exists, but graph.db is 53.5 hours old. The callers query for DigitalExportControl returns no matches, and the export route has no nodes in this graph. I did not refresh the graph in an audit-only role. The empty source delta provides the relevant caller-scope evidence.",
+    "Plan lines 165-206: all 14 checked tasks cite commits. For each of the 14, git merge-base --is-ancestor returns 0. The Phase 4 checkpoint 1b702600 contains the review artifacts, and plan.md:199 now correctly attributes the memory edits to 19ad3ec0 and 97613aa1.",
+    "The five prerequisite Phase 4 review records report pass at 7045a261. The Phase 4 acceptance record reports the earlier audit exit 1, and plan.md:202 explicitly records that historical failure. The Closing task then records the lockfile fix separately.",
+    "Historical closing Green captures exist in /home/daniebo/.cache/ide-closing-audit: audit.txt and audit-omit-dev.txt each report found 0 vulnerabilities; npm-ls-cross-spawn.txt reports cross-spawn@7.1.2; tests.txt reports 217 files and 3828 tests passed; build.txt lists the export route; lint-whole.txt reports 2 errors and 4 warnings. The closing Green log reports the respective exit codes. These are historical captures, not fresh full-suite or audit runs by this role.",
+    "Plan.md:187 and :190 match the browser evidence. The HTML download and offline click and score checks ran in Phase 4. The zip and unzip checks ran in Phase 4. The SCORM page open and score use Phase 3 evidence. No exporter or template path differs between b66d4587 and HEAD. The plan explicitly identifies absent checks and the untimed five-lesson zip.",
+    "Both live memory files contain exactly 50 lines each and zero Thai characters. The Phase 4 debt row at line 38 includes F11 and F12 and the accepted round 2 findings. The advisory row at line 39 is Resolved with 270ee22d. The final acceptance N11 text at line 40 now names the committed records. The debt archive header and actual count both read 28 rows.",
+    "A5: no PASS=N, FAIL=0 or blanket all checks, tests or gates pass text occurs in the Phase 4 and Closing task window. The actual test and check exit agrees with its plan claim. The whole-dashboard lint failure is explicitly recorded.",
+    "A3/A4: the registry delta only moves an unrelated track to the active section, with no registry-check logic change. No orchestration script, contract test, count assertion or deliverable check changed since the reviewed baseline. No new missing-deliverable fixture applies to this delta.",
+    "The unrelated track commits bf746f25 and 015c76cb change its spec, plan, metadata and shared Measure records, not the product. The graph skill checkpoint is no-report-warranted: the graph is stale, not evidence of a utility defect."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 4cf29d00 7045a261; git merge-base --is-ancestor 4cf29d00 HEAD",
+    "git diff --stat and --name-only 4cf29d00..HEAD; git diff --stat 7045a261..HEAD; git log --oneline 7045a261..HEAD",
+    "git diff 7045a261..HEAD -- dashboard/package-lock.json; git diff --name-only 7045a261..HEAD -- dashboard ':!dashboard/package-lock.json' (empty)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-fix-route.test.ts __tests__/export-fix-ui.test.tsx __tests__/export-route.test.ts __tests__/export-digital-control.test.tsx --maxWorkers=1 && cd .. && <exact PROJECT_CHECKS_P4 expanded from plan.md:15,26>' (exit 0)",
+    "Python read-only checks of the lock and installed cross-spawn version, task commit ancestry (14 checks), memory line counts, archive row count, Thai character counts, browser and acceptance record status, A5 text and closing Green captures",
+    "repo-graph callers graph.db DigitalExportControl; repo-graph query graph.db for export route nodes (stale graph, no nodes)",
+    "git diff --stat b66d4587..HEAD -- dashboard/lib/exporters dashboard/templates (empty); git diff --stat HEAD -- dashboard (empty); git rev-parse HEAD (unchanged)"
+  ],
+  "changed_files": [
+    "dashboard/package-lock.json",
+    "measure/tracks/interactive_digital_export_20260408/plan.md",
+    "measure/runs/interactive_digital_export_20260408/ (Phase 4 and Closing evidence additions)",
+    "measure/tech-debt.md",
+    "measure/tech-debt-archive.md",
+    "measure/lessons-learned.md",
+    "measure/lessons-learned-archive.md",
+    "measure/tracks.md",
+    "measure/tracks/advanced_layout_component_customization_20260408/ (unrelated spec, plan and metadata)",
+    "measure/runs/advanced_layout_component_customization_20260408/ (unrelated spec-review records)"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The lock update stays within eslint's ^7.0.6 range, the product code has no delta, and the four-file run passes 21 tests."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The four test files remain identical to the baseline whose five named mutants each failed their respective test."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 7045a261..HEAD -- dashboard lists only package-lock.json."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All 14 tasks cite ancestors, the fresh gates exit 0, and the two remaining record defects have file and record citations."}
+  ]
+}

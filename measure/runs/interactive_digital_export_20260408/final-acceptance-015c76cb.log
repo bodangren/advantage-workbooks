@@ -1,0 +1,63 @@
+Final acceptance round 3, track interactive_digital_export_20260408, phase track review.
+Baseline 98da46f39f7532371e6c4713ff0e9b1b32a9bfe1. Audited HEAD 015c76cb064dcf44625408bf7238a2549dcc13d4.
+Route: claude-agent/sonnet#xhigh (ra-quota final-acceptance pick run_id 7054). Deviation, recorded by the orchestrator: no allowed route exists outside the families already used.
+
+Result: status pass, retry_recommendation none, 0 blocking findings.
+
+F1 of round 2 (latest phase acceptance audited 97613aa1 and later commits changed shared record files) is resolved.
+- git rev-parse HEAD = 015c76cb064dcf44625408bf7238a2549dcc13d4 at the start and at the end of the run.
+- The latest phase acceptance, phase-acceptance-closing-r3-015c76cb.json, audits 015c76cb064dcf44625408bf7238a2549dcc13d4. It equals HEAD and my audited HEAD.
+- Command: git diff --name-only 015c76cb HEAD. Output: empty. No later commit exists, so the covered-commit test is not needed.
+
+Phase acceptance results (each base is an ancestor of its head, each head is an ancestor of HEAD, checked with git merge-base --is-ancestor)
+- Phase 1: phase-acceptance-p1-r4-7f3f6a33.json pass (base a1e5f483, head 7f3f6a33).
+- Phase 2: phase-acceptance-p2-fa565d90.json pass (base 5421c3aa, head fa565d90).
+- Phase 3: phase-acceptance-p3-b66d4587.json pass (base acde8fd9, head b66d4587).
+- Phase 4: phase-acceptance-p4-7045a261.json pass (base 4cf29d00, head 7045a261).
+- Phase 4 window with Closing: phase-acceptance-closing-97613aa1.json pass (head 97613aa1).
+- Latest: phase-acceptance-closing-r3-015c76cb.json pass (base 4cf29d00, head 015c76cb).
+- Failed attempts, superseded: p1-3d407eb7, p1-r2-25ecebd5, p1-r3-7f3f6a33, closing-r2-015c76cb.
+- Phase 4 holds three passing results. A literal reading of "exactly one" is not met. Each later pass re-audits the same window, none contradicts another, and the latest governs. This is N1 and the same call as round 2.
+
+Prerequisites at 015c76cb: review-a-p4-r3, review-b-p4-r3, review-c-p4-r3, adversarial-p4-r3 and ux-browser-p4-r3 each pass at the exact HEAD with 0 blocking findings and four empty violation arrays. Each log holds one whole-line start marker and one whole-line end marker.
+
+Plan and closeout readiness
+- plan.md holds 50 task lines, all [x], none [~], [ ] or [b]. The 33 distinct cited commit strings resolve and are ancestors of HEAD. The four checkpoint tags resolve to commits.
+- python3 measure_interphase_checks.py status: incomplete_phases 0, closeout_candidates 1 (interactive_digital_export_20260408).
+- measure/doctor.sh does not exist, so the configured project gates apply.
+- plan.md has no diff since 99f6e88d. measure/tech-debt.md and measure/lessons-learned.md hold 50 lines each. Thai characters: 0 in plan.md, spec.md, tech-debt.md, tech-debt-archive.md and lessons-learned.md.
+
+Gates re-run by this role at 015c76cb (none cited from the phase acceptance)
+- PROJECT_LINT exit 0. PROJECT_LINT_P4 exit 0.
+- PROJECT_CHECKS exit 0 (command length 703). PROJECT_CHECKS_P4 exit 0 (command length 1041, so the route and level-tests add-on greps ran).
+- PROJECT_AUDIT (npm audit, no wrapper): found 0 vulnerabilities, exit 0. npm audit --omit=dev exit 0. npm ls cross-spawn: only 7.1.2 under eslint@9.39.5.
+- PROJECT_BUILD (heavy-run.sh --next-build): exit 0. The route table lists /api/projects/[projectId]/export. 14 Turbopack tracing warnings name files outside the track diff.
+- PROJECT_TESTS, one run, no --changed, no --exclude, no redirection: exit 0. Test Files 217 passed (217). Tests 3828 passed (3828). Duration 1261.02 s.
+- Not re-run by this role: PROJECT_COVERAGE_P4 and the whole-dashboard npm run lint. The latter fails at base 7385051e with 2 errors and 4 warnings in 4 files outside the track (plan.md:36). The closing r3 acceptance records the same list.
+
+Scope and anti-patterns
+- git diff --stat 97613aa1 HEAD -- dashboard: empty. git diff --stat 7045a261 HEAD -- dashboard: package-lock.json only, 3 insertions and 3 deletions (cross-spawn 7.0.6 to 7.1.2). git diff --stat b66d4587 HEAD -- dashboard/lib/exporters dashboard/templates: empty.
+- git diff --name-only ca953624 HEAD lists no path outside dashboard/ and measure/. The dashboard part is 28 planned files.
+- A5: 0 hits for the false-claim patterns in plan.md. Two pinned counts re-matched to their logs (204 files and 3739 tests; 209 files and 3776 tests).
+- A6: 0 hits in measure/tracks.md. The registry row of this track holds a description only.
+- A9: tests/*.sh does not exist in this repo.
+- level-tests, measure/tracks, measure/archive and /Desktop in the product sources: 0 hits. PROJECT_CHECKS_P4 repeats the scan.
+- The catalog commands for A5, A6 and A9 use rg -nE, which ripgrep rejects. The same patterns ran with grep -nE.
+
+Nonblocking items (full text in the JSON)
+- N1 several passing Phase 4 results. N2 same-route deviation. N3 Review A r3 F13: lessons-learned.md:38 says one inline script; the exporter emits one per lesson. N4 Review A r3 F14: tech-debt.md:39 says npm audit fix; the command was npm update cross-spawn. N5 old baseline sha. N6 package.json formatting of the ws line. N7 SCORM resource declaration risk, open in tech-debt. N8 known limits: spec boxes unticked, whole-dashboard lint at base, no timed 5-lesson zip, checks that did not run. N9 registry still [~] until closeout. N10 the result files are untracked and the closeout commit adds them by explicit path.
+
+Not run, as the plan records: xmllint (absent on this host), the ADL XSD and SCORM Cloud check, a real touch tap, the Escape key, and a timed 5-lesson end-to-end zip.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: interactive_digital_export_20260408
+phase: track review
+commits: none
+tests_run: PROJECT_LINT exit 0; PROJECT_LINT_P4 exit 0; PROJECT_CHECKS exit 0; PROJECT_CHECKS_P4 exit 0; PROJECT_AUDIT exit 0 (found 0 vulnerabilities); npm audit --omit=dev exit 0; PROJECT_BUILD exit 0; PROJECT_TESTS exit 0 in one run (217 files, 3828 tests passed, 1261.02 s)
+files_changed: measure/runs/interactive_digital_export_20260408/final-acceptance-015c76cb.json, measure/runs/interactive_digital_export_20260408/final-acceptance-015c76cb.log
+plan_updates: none
+known_failures: none
+handoff: status pass, retry_recommendation none; route to measure-closeout. HEAD stayed 015c76cb064dcf44625408bf7238a2549dcc13d4 from start to end, and git diff --name-only 015c76cb HEAD is empty. Closeout should fix two record nits by wording only (lessons-learned.md:38 one inline script is one per lesson; tech-debt.md:39 npm audit fix is npm update cross-spawn). Closeout commits the untracked results under measure/runs/interactive_digital_export_20260408/ by explicit path: the five r3 prerequisites, phase-acceptance-closing-r2-015c76cb and r3-015c76cb, final-acceptance-99f6e88d and this record. Never stage dashboard/AGENTS.md, dashboard/raw.json, the root files --help and -.png, or the modified files of other work. The role gate re-runs PROJECT_LINT, PROJECT_CHECKS and the full PROJECT_TESTS, which takes about 21 minutes. Phase 4 holds three passing acceptance results (N1); record the supersession in closeout if the literal "exactly one" rule matters. Facts changed: none.
+END_MEASURE_AGENT_RESULT

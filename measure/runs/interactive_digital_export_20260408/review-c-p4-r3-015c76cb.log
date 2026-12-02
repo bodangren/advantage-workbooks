@@ -1,0 +1,31 @@
+Review C round 3: PASS. Report-only delta review.
+Route: openai/gpt-6.2-sol#high (run_id 7013).
+Phase base: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4.
+Role base and delta baseline: 7045a26137c858853b2d5fb956a7d8a0c9e1ac12.
+Audited HEAD at entry and after testing: 015c76cb064dcf44625408bf7238a2549dcc13d4.
+
+git diff --stat 7045a261 HEAD -- dashboard:
+ dashboard/package-lock.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+The lock diff changes only cross-spawn's version, URL and integrity (7.0.6 to 7.1.2). The lock marks cross-spawn and its only consumer, eslint, as development dependencies. Eslint declares ^7.0.6. There is no change to the route, control, compile page, exporters, digital template or test files. The exact phase diff still contains API and UI source changes, so the contract applies under test-strategy.md section 7.9.
+
+The previous review at 7045a261 passes. Its status code, header, attachment filename and generic error contracts remain unchanged. The metadata fallback, toolbar wrap, control states and route wiring also remain unchanged. The plan adds only acceptance records, the checkpoint, and closing dependency work. The spec and test strategy do not change. The prior D items remain recorded in measure/tech-debt.md:38. No new wrong user output was found.
+
+One test invocation, with output filtered to exclude Thai before review:
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts __tests__/export-digital-control.test.tsx __tests__/export-fix-route.test.ts __tests__/export-fix-ui.test.tsx --maxWorkers=1'
+Exit 0. Vitest 5.1.2: 4 files passed (4), 21 tests passed (21), duration 3.13s. The Vite configLoader warning is nonfatal. No shell redirection was used.
+
+No new browser run, dev server or full-suite gate in this role. The separate browser and acceptance roles own those checks. No implementation, test, registry or plan edits. No commits.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+commits: none
+tests_run: one heavy-run of all four Phase 4 Vitest files; exit 0, 4 files and 21 tests passed
+files_changed: measure/runs/interactive_digital_export_20260408/review-c-p4-r3-015c76cb.json, measure/runs/interactive_digital_export_20260408/review-c-p4-r3-015c76cb.log
+plan_updates: none
+known_failures: no new blockers; existing Phase 4 D items remain in measure/tech-debt.md:38
+handoff: Review C PASS at frozen HEAD 015c76cb; use the canonical JSON for the current-HEAD prerequisite. No Green action required.
+END_MEASURE_AGENT_RESULT

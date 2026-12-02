@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "interactive_digital_export_20260408",
+  "phase": "Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]",
+  "baseline_sha": "7045a26137c858853b2d5fb956a7d8a0c9e1ac12",
+  "phase_base_sha": "4cf29d0000ff57be9eaa1f617c3d04db7f9423d4",
+  "role_base_sha": "7045a26137c858853b2d5fb956a7d8a0c9e1ac12",
+  "audited_head_sha": "015c76cb064dcf44625408bf7238a2549dcc13d4",
+  "status": "pass",
+  "summary": "The Phase 4 API and UI contract passes the delta review at HEAD 015c76cb. The route, control, compile page, exporters, digital template and four Phase 4 tests have no diff from the passing review at 7045a261. The only dashboard change updates cross-spawn, a development dependency of eslint. The plan records the prior acceptance and closing dependency update without changing the contract. All four Phase 4 test files pass in one run. No new wrong user output was found.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 015c76cb064dcf44625408bf7238a2549dcc13d4 before and after the tests. The phase base and delta role base resolve to the full SHAs above.",
+    "Applicability: test-strategy.md section 7.9 requires Review C for route status codes, headers, body shape, the filename rule and control states. The exact phase diff 4cf29d00..015c76cb changes the route, compile page, control, four tests and package-lock.json under dashboard. The route and UI contract therefore applies even though the delta has no route or UI source change.",
+    "Delta scope: git diff --stat 7045a261 HEAD -- dashboard reports dashboard/package-lock.json only, with 3 insertions and 3 deletions. The delta outside dashboard contains only Measure records. The targeted name-only diff for the export route, control, compile page, exporters, digital template and four test files is empty. The tracked dashboard and track files also have no worktree changes.",
+    "Lockfile evidence: git diff 7045a261 HEAD -- dashboard/package-lock.json changes only version, resolved URL and integrity of cross-spawn, from 7.0.6 to 7.1.2. Parsing HEAD's packages entries finds only eslint as a direct consumer of cross-spawn. Both entries have dev=true and eslint declares ^7.0.6. The update does not change the production route or UI dependency contract.",
+    "Prior contract evidence: review-c-p4-r2-7045a261.json reports pass with no blockers at the exact delta base. Its route.ts:50-116 and 145-176 evidence covers 400, 404 and generic 500 responses, lesson order, content types and attachment headers. Its route.ts:125-137 evidence covers W-META, the per-field metadata fallback. These source files and the tests have identical committed bytes at this HEAD.",
+    "Prior UI evidence: the same review cites compile/page.tsx:102-129 for the toolbar wrap and the Print, export control and Back to Project order. It cites the controlled POST, Blob download, filename and status/error states in the unchanged control. W-TOOLBAR and W-META remain fixed. The current regression run passes both fix test files.",
+    "Plan and spec: the delta for this track does not change spec.md or test-strategy.md. The plan delta adds acceptance evidence, a checkpoint and the closing lock update. It records separately the Phase 3 offline SCORM open, the Phase 4 downloads and the Phase 4 standalone offline open. It does not claim a new browser run or a measured five-lesson end-to-end time.",
+    "Historical D items N1, N2, N3, N4, N6 and N7 from review-c-p4-r2-7045a261.json remain unchanged and are recorded in measure/tech-debt.md:38. N5 was withdrawn in round 2. These are existing debt, not new delta findings. No new CONTEST item was routed in this brief.",
+    "Current regression: the single heavy-run invocation of Vitest 5.1.2 passes all 4 files and 21 tests in 3.13 seconds. The Vite configLoader warning does not fail the command. No shell redirection was used; the command output was filtered to exclude Thai characters before review.",
+    "Browser scope: no dev server, browser session or durable browser test was started in this role. Real Select interactions and download evidence belong to the browser role. This result does not claim fresh manual proof or full-suite acceptance."
+  ],
+  "commands": [
+    "git rev-parse HEAD 4cf29d00 7045a261; git rev-parse HEAD (same audited SHA after the test run)",
+    "git diff --stat 7045a261 HEAD -- dashboard (only package-lock.json)",
+    "git diff --name-only 4cf29d00 HEAD; git diff --name-only 7045a261 HEAD (phase and delta path evidence)",
+    "git diff 7045a261 HEAD -- dashboard/package-lock.json; parse packages from git show HEAD:dashboard/package-lock.json (eslint and cross-spawn, both dev=true)",
+    "git diff --name-only 7045a261 HEAD -- dashboard/app/api/projects/[projectId]/export/route.ts dashboard/components/digital-export-control.tsx dashboard/app/projects/[projectId]/compile/page.tsx dashboard/lib/exporters dashboard/templates/digital dashboard/__tests__/export-route.test.ts dashboard/__tests__/export-digital-control.test.tsx dashboard/__tests__/export-fix-route.test.ts dashboard/__tests__/export-fix-ui.test.tsx (empty)",
+    "git diff 7045a261 HEAD -- measure/tracks/interactive_digital_export_20260408/plan.md measure/tracks/interactive_digital_export_20260408/spec.md measure/tracks/interactive_digital_export_20260408/test-strategy.md (plan only)",
+    "git status --short --untracked-files=no -- dashboard measure/tracks/interactive_digital_export_20260408 (empty)",
+    "Read the prior Review C JSON, track plan, spec, strategy section 7.9 and measure/tech-debt.md:38 through the Thai output filter",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts __tests__/export-digital-control.test.tsx __tests__/export-fix-route.test.ts __tests__/export-fix-ui.test.tsx --maxWorkers=1' (exit 0; 4 files, 21 tests passed)"
+  ],
+  "changed_files": ["measure/runs/interactive_digital_export_20260408/review-c-p4-r3-015c76cb.json", "measure/runs/interactive_digital_export_20260408/review-c-p4-r3-015c76cb.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "contract_applicability": "applicable",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": ["Not run in Review C; current browser proof belongs to the separate UX browser review."]
+  },
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The four-file Vitest run passes 21 tests, with the prior D items still recorded in measure/tech-debt.md:38."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The passing export-fix-route.test.ts and export-fix-ui.test.tsx cover metadata and toolbar regressions, but the prior same-value Select retry gap remains."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat 7045a261 HEAD -- dashboard reports only the planned closing dependency lock change."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The current four-file command, exact path diffs and lockfile entries support the delta conclusion at the verified HEAD."}
+  ]
+}

@@ -1,0 +1,30 @@
+Closeout of interactive_digital_export_20260408, 2026-12-02, pre-closeout HEAD 015c76cb064dcf44625408bf7238a2549dcc13d4.
+Route: claude-agent/sonnet#high (approved record route; the archive memory files hold Thai text).
+
+Provenance: final-acceptance-015c76cb.json status pass, audited_head_sha 015c76cb064dcf44625408bf7238a2549dcc13d4 equals the pre-closeout HEAD. The orchestrator role gate printed "PASS: final-acceptance gate passed". Latest phase acceptance phase-acceptance-closing-r3-015c76cb.json is PASS.
+
+Steps done:
+1. A9 scan before the move: no test, script, or dashboard source holds the path measure/tracks/interactive_digital_export_20260408. Hits are historical run text, measure/review-output.log, the tracks.md link, and one prose path in measure/tech-debt.md:39 (now measure/archive/...).
+2. git mv measure/tracks/interactive_digital_export_20260408 measure/archive/interactive_digital_export_20260408.
+3. measure/tracks.md: the active entry is removed. An archived [x] entry (Completed 2026-12-02) sits at the top of the completed block of Archived Tracks, before the storytime_l2_unit2 entry. Its description equals the metadata description. No other entry changed.
+4. metadata.json: status done (not 'completed': the closeout checker and contract require done), completed 2026-12-02, updated_at 2026-12-02, actual_tasks 50, closeout_note.
+5. Record fixes (Review A r3 F13, F14): lessons-learned.md one inline script per lesson; tech-debt.md npm update cross-spawn. Both files are 50 lines.
+6. Manifest: measure/runs/interactive_digital_export_20260408/automation-supervisor-closeout-manifest.json, with a copy in the archive folder. It records the Phase 4 results: three passing phase acceptances (7045a261, closing 97613aa1, closing r3 015c76cb), each superseded by the later one, and phase-acceptance-closing-r2-015c76cb as a failed (blocked) result superseded by r3.
+7. Post-move gate: heavy-run vitest, the full dashboard suite in one run: 217 files, 3828 tests, exit 0, 962.64 s (closeout-tests-summary.txt).
+8. closeout checker: PASS: closeout checks passed.
+
+Left out of the commit: dashboard/AGENTS.md, dashboard/raw.json, --help, -.png, measure/runs/advanced_layout_component_customization_20260408/, measure/tracks/advanced_layout_component_customization_20260408/test-strategy.md, and other tracks' files. No push. Nothing deleted.
+Facts changed: track interactive_digital_export_20260408 is done and archived on 2026-12-02. No price, date, or number changed.
+
+MEASURE_AGENT_RESULT
+role: closeout
+status: complete
+track: interactive_digital_export_20260408
+phase: closeout
+commits: the closeout commit "measure: close and archive interactive digital export (track_id: interactive_digital_export_20260408)"
+tests_run: heavy-run vitest full dashboard suite after the move: 217 files, 3828 tests, exit 0; closeout checker: PASS
+files_changed: track folder moved to measure/archive/; measure/tracks.md; measure/tech-debt.md; measure/lessons-learned.md; archive metadata.json; closeout manifest (runs and archive); closeout result JSON and log; closeout-tests-summary.txt; the untracked Phase 4 round 3 and final acceptance result files
+plan_updates: none to the plan text; track archived; registry entry moved to Archived Tracks as [x]
+known_failures: none
+handoff: no push done (safe-push runs after closeout). Open items outside the gate: record nits and recorded limits in measure/tech-debt.md. The orchestrator word 'completed' for the metadata status became done, as the checker requires.
+END_MEASURE_AGENT_RESULT

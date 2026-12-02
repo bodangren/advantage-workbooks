@@ -1,0 +1,26 @@
+Phase acceptance preflight, 2026-12-02.
+Phase base: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4.
+Role base and audited HEAD: 015c76cb064dcf44625408bf7238a2549dcc13d4.
+HEAD at the end: 015c76cb064dcf44625408bf7238a2549dcc13d4.
+
+The preflight fails. The five Phase 4 prerequisite results pass at 7045a261. Closing Review B passes at 4b40f097.
+The role requires the same audited HEAD or intervening commits that change only tests and measure/runs/.
+Commit 270ee22d changes dashboard/package-lock.json. Multiple other commits change plans and shared records.
+The previous closing acceptance names this rule mismatch in N3. Its pass does not supply the missing prerequisite results.
+
+The dashboard diff since 97613aa1 is empty. Since 7045a261, the only dashboard change is the three-line cross-spawn lock block.
+All 14 checked tasks cite ancestor commits. The later record changes are as described in the brief.
+The current HEAD did not move. No acceptance gate ran. No test result at this HEAD is claimed.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+commits: none
+tests_run: none; prerequisite HEAD gate failed
+files_changed: measure/runs/interactive_digital_export_20260408/phase-acceptance-closing-r2-015c76cb.json; measure/runs/interactive_digital_export_20260408/phase-acceptance-closing-r2-015c76cb.log
+plan_updates: none
+known_failures: F1 prerequisite HEAD mismatch; intervening commits change more than tests and measure/runs/
+handoff: Refresh Review A, B, C, adversarial testing and UX browser review at one frozen HEAD. Rerun acceptance at that HEAD and then final acceptance. Keep the results uncommitted until both acceptances finish.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,47 @@
+Adversarial round 3, route openai/gpt-6.2-sol#high, run_id 7016.
+Phase base: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4.
+Role base and delta baseline: 7045a26137c858853b2d5fb956a7d8a0c9e1ac12.
+Audited HEAD: 015c76cb064dcf44625408bf7238a2549dcc13d4.
+Result: pass.
+
+Start and end git rev-parse HEAD return 015c76cb064dcf44625408bf7238a2549dcc13d4. Both base commits resolve and are ancestors.
+The exact Phase 4 dashboard diff has eight files. The delta from 7045a261 has only dashboard/package-lock.json outside Measure. The seven product and test files from Phase 4 have no delta.
+The lock changes only three cross-spawn fields: version, tarball URL and integrity. The dev flag stays true. ESLint is the sole declaring package and uses range ^7.0.6.
+npm ls cross-spawn exits 0 and shows eslint@9.39.5 -> cross-spawn@7.1.2. npm ls cross-spawn --omit=dev exits 1 with (empty). No production dependency path exists.
+git grep for cross-spawn in tracked dashboard TS, TSX, JS, MJS and package.json exits 1 with no matches. No product import references it.
+Graph search returns no results for cross-spawn or DigitalExportControl. The database timestamp is 2026-11-30 09:30; it predates Phase 4. The lock tree and direct source scan supply the relevant dependency evidence.
+One heavy-run exits 0. The four Phase 4 files and the exporter folder pass together: 16 files, 126 tests, Vitest 5.1.2, 13.68 seconds. No file or test is skipped.
+Within the same wrapper, the prior real route probe passes: 1 file, 1 test, 677 ms. The scratch installation resolves to the actual dashboard node_modules. The selected source, config and digital template files match HEAD (150 byte comparisons).
+The real route probe checks both formats for nine metadata variants, missing and empty projects, unknown lesson IDs, order, duplicate elimination, malformed input and concurrent 30-lesson exports.
+Python zipfile and ElementTree verify all 15 synthetic archives: CRCs, XML well-formedness, matching resource, item and page counts, and exact resource hrefs. The two concurrent 30-lesson ZIP files are byte-identical.
+Round 2 mutants Q5, Q6, W-META and W-TOOLBAR change only selection, metadata or toolbar behavior. They do not change dependency resolution. Their source and tests are unchanged, so the round 2 mutant results remain applicable.
+A7: the synthetic line never read level-tests remains a hit under the phase source pattern. A5: no blanket all checks/tests/gates pass or PASS=N, FAIL=0 text appears in the plan. A4: no markers-consistent check applies to this phase.
+Review A, B and C round 3 JSON records report pass at the exact audited HEAD. The earlier D items stay in tech debt. No new W item exists.
+The initial attempt to copy the scratch probe for a separate output directory was blocked by Measure Guard before execution. The original scratch probe ran instead. It generates synthetic archives in its existing scratch directory; no tracked file changed.
+No real lesson or project data or print template was opened for inspection. The test output was filtered for Thai characters before review. No dev server ran.
+git diff --quiet HEAD -- dashboard exits 0. No commit, plan edit or product edit occurred. Graph checkpoint: no-report-warranted; no graph utility defect was observed.
+
+Command evidence:
+git rev-parse HEAD 4cf29d00 7045a261; git merge-base --is-ancestor 4cf29d00 7045a261; git merge-base --is-ancestor 7045a261 HEAD
+git diff --stat 4cf29d00 HEAD -- dashboard; git diff --name-only 7045a261 HEAD; git diff 7045a261 HEAD -- dashboard/package-lock.json
+cd dashboard && npm ls cross-spawn — exit 0; npm ls cross-spawn --omit=dev — exit 1, empty
+git grep -nF cross-spawn HEAD -- 'dashboard/*.ts' 'dashboard/*.tsx' 'dashboard/*.js' 'dashboard/*.mjs' dashboard/package.json — exit 1, no matches
+repo-graph search graph.db cross-spawn; repo-graph search graph.db DigitalExportControl — no results
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -e; cd /home/daniebo/Desktop/Workbooks/dashboard; CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/export-route.test.ts __tests__/export-digital-control.test.tsx __tests__/export-fix-route.test.ts __tests__/export-fix-ui.test.tsx lib/exporters/__tests__ --maxWorkers=1; cd /home/daniebo/.cache/ide-p4-adv2/dashboard; CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run __tests__/adv-p4-r2-probe.test.ts --maxWorkers=1' — exit 0
+Python lock JSON parent scan, 150 byte comparisons, scratch node_modules symlink comparison, zipfile.testzip and ElementTree checks on 15 archives, and concurrent ZIP byte comparison — all assertions pass
+printf '%s\n' 'never read level-tests' | grep -nE 'level-tests|measure/tracks|~/Desktop|/Desktop' — one hit
+grep -nEi 'PASS=[0-9]+.*FAIL=0|all (checks|tests|gates) pass' measure/tracks/interactive_digital_export_20260408/plan.md — no hits
+git diff --quiet HEAD -- dashboard; git rev-parse HEAD — exit 0, frozen HEAD
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+commits: none
+tests_run: one heavy-run exit 0; 16 files and 126 targeted tests pass; real route probe 1 file and 1 test passes; 15 ZIP checks pass
+files_changed: measure/runs/interactive_digital_export_20260408/adversarial-p4-r3-015c76cb.json, measure/runs/interactive_digital_export_20260408/adversarial-p4-r3-015c76cb.log
+plan_updates: none
+known_failures: no new findings; earlier D items remain in tech debt
+handoff: adversarial delta gate passes at 015c76cb064dcf44625408bf7238a2549dcc13d4; proceed to acceptance at this HEAD
+END_MEASURE_AGENT_RESULT

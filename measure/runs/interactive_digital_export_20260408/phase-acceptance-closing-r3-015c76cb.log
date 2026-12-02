@@ -1,0 +1,38 @@
+Acceptance verdict: PASS at 015c76cb064dcf44625408bf7238a2549dcc13d4.
+Phase base: 4cf29d0000ff57be9eaa1f617c3d04db7f9423d4.
+Role base: 015c76cb064dcf44625408bf7238a2549dcc13d4.
+Entry and end HEAD are equal. The tracked dashboard tree matches HEAD.
+
+Prerequisites: Review A, B, C, adversarial testing and UX browser review each pass at this HEAD. The r2 prerequisite blocker F1 is withdrawn. No test-only commit exception applies.
+
+Gate results (exact values from plan.md):
+PROJECT_LINT_P4: exit 0.
+PROJECT_CHECKS_P4: exit 0, including tsc.
+PROJECT_AUDIT: exit 0, found 0 vulnerabilities.
+PROJECT_BUILD: exit 0, export route listed. 14 warnings in files outside the phase diff.
+PROJECT_TESTS: exit 0, 217 files passed, 3828 tests passed, 1262.68 seconds. One full foreground run, no exclusions or changed filter.
+PROJECT_COVERAGE_P4: exit 0, 2 files, 16 tests. Current labeled lines: route.ts 88.4%, html-exporter.ts 96.66%. Prior identical sources: digital-export-control.tsx 98.03%, scorm-exporter.ts 92.85%.
+npm audit --omit=dev: exit 0. npm ls cross-spawn: eslint@9.39.5 uses cross-spawn@7.1.2.
+Whole-dashboard npm run lint: exit 1. The base list remains 2 errors and 4 warnings in 4 files outside this track.
+
+All 14 task citations resolve to ancestors. Both Red test groups are unchanged since their Red commits. The four Phase 4 test files have no skip, todo or only marker. The phase diff leaves print, schema and exporters unchanged. The dashboard diff from 97613aa1 is empty. From 7045a261, only the cross-spawn lock entry differs.
+
+Current UX r3 confirms the zip download, unzip check, manifest counts and keyboard selection. The prior HTML offline check and the Phase 3 extracted page check apply to identical exporter and product bytes. The plan records their attribution and the checks that did not run. No five-lesson end-to-end timing is claimed.
+
+The full source scan has zero forbidden-path hits (grep exit 1). A5 has no false current plan exit claim. A6 registry changes contain no resolution claim. A3, A4 and A7 framework surfaces did not change.
+
+Both live memory files hold 50 lines and zero Thai characters. The archive count equals its 28-row header. The advisory is resolved and the N11 record cites the closing commit. Review A F13 and F14 remain record nits for closeout. They do not change product behavior or the gate claims. Existing D items remain recorded.
+
+No dev server, implementation edit, test edit, plan edit or commit ran in this role.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: interactive_digital_export_20260408
+phase: Phase 4: API Route & Dashboard UI [phase_base_sha: 4cf29d00]
+commits: none
+tests_run: PROJECT_LINT_P4 PASS; PROJECT_CHECKS_P4 PASS; PROJECT_AUDIT PASS; PROJECT_BUILD PASS; PROJECT_TESTS PASS (217 files, 3828 tests); PROJECT_COVERAGE_P4 PASS; omit-dev audit PASS; whole-dashboard lint unchanged baseline
+files_changed: phase-acceptance-closing-r3-015c76cb.json, phase-acceptance-closing-r3-015c76cb.log
+plan_updates: none
+known_failures: Whole-dashboard lint retains the historical two errors and four warnings outside the track. Known D items and unrun checks remain recorded; Review A F13 and F14 are closeout nits.
+handoff: Proceed to final acceptance at exact HEAD 015c76cb064dcf44625408bf7238a2549dcc13d4. Keep HEAD frozen. Closeout owns the two record nits.
+END_MEASURE_AGENT_RESULT

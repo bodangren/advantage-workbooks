@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "interactive_digital_export_20260408",
+  "phase": "closeout",
+  "baseline_sha": "015c76cb064dcf44625408bf7238a2549dcc13d4",
+  "audited_head_sha": "015c76cb064dcf44625408bf7238a2549dcc13d4",
+  "status": "pass",
+  "summary": "Closeout passes at pre-closeout HEAD 015c76cb. Final acceptance passed with audited_head_sha equal to HEAD. The track is archived, the registry holds the metadata description, metadata is done with a completion date, and the closeout manifest is present. The post-move full dashboard suite passed in one run (217 files, 3828 tests).",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] the orchestrator order named metadata status 'completed'. The closeout checker and the closeout contract require status 'done' plus a completed date string, so metadata holds status done and completed 2026-12-02."
+  ],
+  "evidence": [
+    "git rev-parse HEAD 015c76cb064dcf44625408bf7238a2549dcc13d4 equals audited_head_sha of final-acceptance-015c76cb.json (status pass, retry_recommendation none)",
+    "The archived plan has 50 [x] tasks with commit SHA evidence and no [~], [ ] or [b] task",
+    "measure/tracks.md drops the active entry and holds an archived entry whose description equals the metadata description",
+    "metadata.json status done, completed 2026-12-02",
+    "A9 scan: no test, script, or dashboard source reads measure/tracks/interactive_digital_export_20260408; one prose path in measure/tech-debt.md:39 now reads measure/archive/",
+    "Post-move gate: heavy-run vitest full dashboard suite, 217 files, 3828 tests, exit 0 (closeout-tests-summary.txt)",
+    "Record fixes: lessons-learned.md one inline script per lesson; tech-debt.md npm update cross-spawn; both files 50 lines"
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "grep -rIn fixed track path for the A9 scan",
+    "git mv measure/tracks/interactive_digital_export_20260408 measure/archive/interactive_digital_export_20260408",
+    "heavy-run.sh -c 'cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest run --maxWorkers=1'",
+    "python3 measure_interphase_checks.py closeout --repo . --track interactive_digital_export_20260408",
+    "python3 measure_interphase_checks.py role-gate --role closeout --track interactive_digital_export_20260408 --result-file closeout-015c76cb.json --log-file closeout-015c76cb.log"
+  ],
+  "changed_files": [
+    "measure/archive/interactive_digital_export_20260408/ (moved from measure/tracks/; metadata.json updated)",
+    "measure/archive/interactive_digital_export_20260408/automation-supervisor-closeout-manifest.json",
+    "measure/tracks.md",
+    "measure/tech-debt.md",
+    "measure/lessons-learned.md",
+    "measure/runs/interactive_digital_export_20260408/ (untracked audit results and logs, closeout manifest, closeout result, closeout log, closeout-tests-summary.txt)"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}
