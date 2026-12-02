@@ -1,0 +1,78 @@
+Phase acceptance log (Phase 2: Activity Generators)
+Track: advanced_layout_component_customization_20260408
+Phase: Phase 2: Activity Generators [phase_base_sha: 0c1819fe]
+Role: phase-acceptance (gate-only, report-only)
+Route: claude-agent/sonnet#xhigh (ra-quota phase-acceptance pick run_id 7167)
+phase_base_sha: 0c1819fecb2867e47ebd0e1558a7b260b8f4813c
+audited_head_sha: f9e16b2c67436c3480c6aac8ea39924249a8cd92 (git rev-parse HEAD matched at the start, mid-run, and end)
+Result JSON: measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p2-f9e16b2c.json
+
+1. Prerequisites
+- review-a-p2-f9e16b2c.json: status pass, no blocking finding, F1-F4 nonblocking, HEAD f9e16b2c.
+- review-c-p2-f9e16b2c.json: status pass, no blocking finding, two comment nits, HEAD f9e16b2c.
+- Strategy applicability for Phase 2: Review A yes, Review C narrow, Review B no, adversarial no separate role, browser no.
+- Both results target the audited HEAD. No test-only-commit exception was needed.
+- Commits in the phase: 62d1ec63 (Red tests), 994e86eb (Red evidence), 9a457773 (hand-off to Green), 98f30edc (implementation), f9e16b2c (Green evidence).
+
+2. Static checks (test-strategy.md section 5.5 closeout gate)
+- git diff --quiet 62d1ec63 HEAD -- dashboard/lib/activities/__tests__ : exit 0 at the start and at the end. The Red files are byte-equal.
+- git diff --name-status 0c1819fe HEAD -- dashboard : 8 added paths, all under dashboard/lib/activities/. No M or D line.
+- git diff --stat 0c1819fe -- dashboard/package.json dashboard/package-lock.json : 0 files.
+- templates/, template-renderer.ts, workbook-schema.ts, lesson-generator.ts, and the exporters have no diff.
+- RANDOM_GREP exit 1, no output. RANDOM_GREP_CONTROL exit 0, one hit at lib/activities/__tests__/seeded-random.test.ts:203.
+- SKIP_GREP exit 1. ASCII_GREP exit 1. THAI_GREP exit 1. No command returned exit 2.
+- plan.md: [x] tasks cite 62d1ec63 and 98f30edc. Both resolve and are ancestors of HEAD. The section holds no pinned count.
+
+3. Gates at HEAD (each in ONE heavy-run, TMPDIR=/home/daniebo/.cache/tmp, output passed through a Thai-line filter)
+- GREEN_TEST_COMMAND: exit 0. Test Files 3 passed (3). Tests 54 passed (54). No skipped test.
+- PROJECT_TSC (npx tsc --noEmit): exit 0, no output.
+- npx eslint lib/activities --max-warnings 0: exit 0.
+- npm run lint: exit 1. 2 errors and 4 warnings in 4 files. The list equals the base list. No file of this track appears.
+- npm audit (no wrapper): exit 0. found 0 vulnerabilities.
+- PROJECT_COVERAGE: CI=true npm run test:coverage, exit 0. Test Files 222 passed (222). Tests 3936 passed (3936). Duration 1905.10 s.
+  I counted this one full run (no filter, no exclude) as PROJECT_TESTS.
+  The text table hides fully covered rows in an agent shell. I added --coverage.reporter=json-summary and
+  --coverage.reportsDirectory=/home/daniebo/.cache/alc-pa-p2/cov, then read coverage-summary.json (lines.pct).
+  line coverage of seeded-random.ts: 100
+  line coverage of crossword-generator.ts: 97.32
+  line coverage of word-search-generator.ts: 100
+  Each value is above the floor of 80. The values equal the Green log. The folder row lib/activities reads 98.09.
+
+4. Real-data probe (inline tsx script outside the repo, not saved, counts and ASCII paths only)
+- The probe ran the real generators and the Red helpers on every lesson file of primary/ and secondary/. It read lesson_title, word, and definition only.
+  lessons_checked: 73
+  crossword_invalid: 0
+  wordsearch_invalid: 0
+  reprint_mismatch: 0
+  clue_mismatch: 0
+  crossword_min_entries: 3
+  crossword_max_width: 19
+  crossword_max_height: 19
+  wordsearch_min_words: 4
+  eligible_words_total: 739
+  skipped_words_total: 30
+  vocab_items_total: 769
+  crossword_unplaced_words_total: 117
+  wordsearch_unplaced_words_total: 1
+- Largest crossword by area: 306, 17 wide by 18 high, in primary/quest-4-a1/08-One Hundred Steps _workbook.json.
+  Widest: 19 by 10. Tallest: 16 by 19. The Phase 3 print fixture needs a grid of this size, not the 17 by 17 reference estimate.
+
+5. Verdict
+- A5: every plan claim of Phase 2 matches a command that I reran or a log row that I counted.
+- A3, A4, A6, A7: the exact phase diff does not change a contract test framework surface, a filter, or measure/tracks.md. Not applicable.
+- Fake-gate review: the one manufactured control hit (seeded-random.test.ts:203) masks nothing. The spy tests kill P2M42.
+- No wrong-output finding. No blocking finding. Nonblocking findings N1 to N7 go to measure/tech-debt.md.
+- The Manual Verification task stays [ ]. The checkpoint role closes it from the JSON evidence list.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 2: Activity Generators [phase_base_sha: 0c1819fe]
+commits: none
+tests_run: GREEN_TEST_COMMAND exit 0 (3 files, 54 tests, no skip); tsc exit 0; eslint lib/activities --max-warnings 0 exit 0; npm run lint exit 1 equal to the base list (2 errors, 4 warnings, 4 files outside the track); npm audit exit 0 (0 vulnerabilities); PROJECT_COVERAGE exit 0 on the full suite with no filter (222 files, 3936 tests), counted as PROJECT_TESTS; line coverage seeded-random.ts 100, crossword-generator.ts 97.32, word-search-generator.ts 100; RANDOM_GREP exit 1; RANDOM_GREP_CONTROL exit 0 (one hit under __tests__); SKIP_GREP, ASCII_GREP, THAI_GREP exit 1; Red files byte-equal to 62d1ec63; real-data probe on 73 lessons with 0 invalid grids and 0 reprint mismatches
+files_changed: measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p2-f9e16b2c.json; measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p2-f9e16b2c.log
+plan_updates: none
+known_failures: none; npm run lint exits 1 with the documented base list of 4 files outside this track, which is the base state
+handoff: Phase 2 passes at f9e16b2c67436c3480c6aac8ea39924249a8cd92 with no blocking finding. The checkpoint role closes the Manual Verification task and cites this JSON and log, the closeout diff checks (8 added paths under dashboard/lib/activities/, 0 files in package.json and package-lock.json), the RANDOM_GREP result with its control, the three line coverage labels, the ten strategy labels (lessons_checked 73, crossword_invalid 0, wordsearch_invalid 0, reprint_mismatch 0, crossword_min_entries 3, crossword_max_width 19, crossword_max_height 19, wordsearch_min_words 4, eligible_words_total 739, skipped_words_total 30), and the largest real crossword for the Phase 3 print check (area 306, 17 wide by 18 high; widest 19 by 10; tallest 16 by 19). Move nonblocking findings N1 to N7 to measure/tech-debt.md. The Phase 3 role must not promise that every vocabulary word appears in the crossword (117 of 739 eligible words are unplaced on real lessons). Facts changed: none.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 2: Activity Generators [phase_base_sha: 0c1819fe]",
+  "baseline_sha": "0c1819fecb2867e47ebd0e1558a7b260b8f4813c",
+  "phase_base_sha": "0c1819fecb2867e47ebd0e1558a7b260b8f4813c",
+  "role_base_sha": "f9e16b2c67436c3480c6aac8ea39924249a8cd92",
+  "audited_head_sha": "f9e16b2c67436c3480c6aac8ea39924249a8cd92",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The Phase 2 generator contract passes. Both generators return the specified puzzle data. Phase 3 can derive numbered cells, answer lengths, and answer data without casts. No wrong-output finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "[Nit] dashboard/lib/activities/crossword-generator.ts:4 describes the first word as on the top row. The cropped grid can have rows above it (lines 404, 431). Describe the first placement as horizontal instead. The placement meets the spec.",
+    "[Nit] dashboard/lib/activities/seeded-random.ts:20-21 implies that a different length or last code unit always gives a different hash. A 32-bit hash cannot guarantee unique values for all strings. Document that the hash reads every code unit. The specified hash algorithm is correct."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned f9e16b2c67436c3480c6aac8ea39924249a8cd92 at the start and end. The activities directory had no tracked working-tree diff.",
+    "test-strategy.md:439-467 marks Review C narrow and browser review not applicable. The exact phase diff adds only three product modules, five test files, and Measure records. No route, renderer, template, schema, or exporter changes. Phase 3 owns the integration.",
+    "spec.md:104-125 and test-strategy.md:224-230 define the exact output contract. crossword-generator.ts:14-36,480 and word-search-generator.ts:13-19,165-169 export the specified functions and types. Both accept VocabularyItem[] directly. workbook-schema.ts:3-8,85,91,140 confirms the input type and the string title. The Green log at lines 61-63 records a successful tsc run.",
+    "crossword-generator.ts:429-439 emits the tight rows and the empty string marker. CW1 confirms each cell is an empty string or one uppercase letter. This supports the false branch of the planned Handlebars cell check.",
+    "crossword-generator.ts:450-469 assigns a single number per starting cell in row order. Lines 492-517 map actual placed entries to the cropped grid and sort each direction. CW2 at crossword-generator.test.ts:171-181 compares the actual clue lists with the maximal runs from the grid.",
+    "crossword-generator.ts:144-162 emits uppercase unique words with raw definition.slice(0, 60). The number and word fields give the clue number and answer length; the list identifies direction. CW5 at crossword-generator.test.ts:232-272 checks exact clue lengths, raw text, and the source definition.",
+    "crossword-generator.ts:178-220 requires compatible crossings, clear end cells, and clear side cells at new letters. CW3 and CW4 confirm vocabulary membership, the first horizontal entry, and connected grids. CW6 confirms empty and single-word results.",
+    "word-search-generator.ts:69-89,121-137,145-152,165-195 implements forward horizontal and vertical placement, 20 attempts, uppercase filler, a default size of 15, empty output for zero, and a skip for oversized words. WS1-WS3 at word-search-generator.test.ts:78-152 check size, forward reading, and the placed-word list. WS6 checks full filler for empty vocabulary.",
+    "Both exported generator return types use arrays, strings, and numeric dimensions or clue numbers. The return statements at crossword-generator.ts:482-484,512-518 and word-search-generator.ts:170-173,195 expose no internal Map or function. Phase 3 can use the typed values directly; actual template rendering and answer-key pages are not Phase 2 deliverables (spec.md:147).",
+    "seeded-random.ts:25-32,42-49 implements the pinned UTF-16 FNV-1a hash and closure-local mulberry32 stream. Both generators initialize the stream from the seed (crossword-generator.ts:486, word-search-generator.ts:174). SR1-SR7, CW7-CW8, and WS5 prove deterministic output and seeded variation. The renderer will pass lesson_title in Phase 3; no current renderer wiring claim is made.",
+    "Every product export has JSDoc: crossword-generator.ts:14-15,24-25,471-480; word-search-generator.ts:13-14,155-165; seeded-random.ts:18-25,34-42. All four exported functions document the parameters and return values.",
+    "The requested single heavy-run exited 0: 3 test files and 54 tests passed. Vitest reported a config loader warning. No test failed.",
+    "The Red log at lines 28-46 records import failures, a passing scratch reference, and 49 killed mutants. The phase diff from 62d1ec63 to HEAD shows no Red test change. The current review did not rerun the mutant sweep or tsc.",
+    "test-strategy.md:626,636-639 records the out-of-scope size, surrogate-pair, and algorithm-change limits. The implementation floors fractional sizes and returns empty output for nonfinite or nonpositive sizes. The strategy sets no maximum size, and Phase 3 owns print fit. No extra size cap is required."
+  ],
+  "commands": [
+    "git rev-parse HEAD (start and end)",
+    "git diff --name-status 0c1819fecb2867e47ebd0e1558a7b260b8f4813c HEAD",
+    "git diff --name-status 0c1819fecb2867e47ebd0e1558a7b260b8f4813c HEAD -- dashboard",
+    "git diff --name-status 62d1ec63 HEAD -- dashboard/lib/activities/__tests__",
+    "git diff --name-status HEAD -- dashboard/lib/activities",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run lib/activities/__tests__/seeded-random.test.ts lib/activities/__tests__/crossword-generator.test.ts lib/activities/__tests__/word-search-generator.test.ts --maxWorkers=1' (exit 0)",
+    "grep -cP '[\\x{0E00}-\\x{0E7F}]' on non-exempt repository files before reading; no Thai character match"
+  ],
+  "changed_files": [
+    "dashboard/lib/activities/__tests__/crossword-generator.test.ts",
+    "dashboard/lib/activities/__tests__/fixtures/grid-helpers.ts",
+    "dashboard/lib/activities/__tests__/fixtures/vocab.ts",
+    "dashboard/lib/activities/__tests__/seeded-random.test.ts",
+    "dashboard/lib/activities/__tests__/word-search-generator.test.ts",
+    "dashboard/lib/activities/crossword-generator.ts",
+    "dashboard/lib/activities/seeded-random.ts",
+    "dashboard/lib/activities/word-search-generator.ts",
+    "measure/runs/advanced_layout_component_customization_20260408/jr-green-p2-9a457773.log",
+    "measure/runs/advanced_layout_component_customization_20260408/mid-red-p2-0c1819fe.log",
+    "measure/tracks/advanced_layout_component_customization_20260408/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (ra-quota review-c pick run_id 7164, --not-family muse --not-family minimax --not-family mimo; Red ran on opencode-go/muse-spark-1.3-contributor#high, Green on minimax-cn-coding-plan/MiniMax-M3.1-Flash)",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "CW1-CW11 and WS1-WS9 passed and the source matches the specified types and data contract."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The Red log at lines 28-46 records the failing imports and 49 killed mutants, but the type exports depend on static inspection."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status shows the three planned product modules and their tests with no renderer or route changes."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The single requested heavy-run returned 3 passing files and 54 passing tests, and the source evidence names exact lines."}
+  ]
+}
