@@ -1,0 +1,76 @@
+Mid Red, Phase 1, track advanced_layout_component_customization_20260408
+phase_base_sha: 8151159cca271e761c5ddd50fa35ab44a9ddf944
+role_base_sha: 1404e3e591d4e2ce0d3c37b4cff57ae4dd1f273a
+red_kind: guards_plus_tsc_red (Task 1 was Green-first, exception P1-D1; the vitest part passes at HEAD, the tsc part is a true Red)
+
+Dirty paths at start (git status --short):
+- unrelated user work, left alone: measure/runs/primary_v2_look_20261020/* (modified and untracked), video/storytime-song/scripts/render.mjs, `--help`, `-.png`, dashboard/AGENTS.md, dashboard/raw.json, measure/runs/green-s5g7-manifest.txt.
+- relevant: none.
+Product source written by this role: none (git diff --exit-code of dashboard/lib/workbook-schema.ts and dashboard/lib/lesson-generator.ts against HEAD: exit 0).
+
+red_test_command: cd dashboard && CI=true npx vitest run __tests__/section-order-schema.test.ts __tests__/section-order-ai-schema.test.ts --maxWorkers=1
+  run in ONE heavy-run job, TMPDIR=/home/daniebo/.cache/tmp
+  result: exit 0; Test Files 2 passed (2); Tests 54 passed (54); 0 skipped. grep for .skip/.todo/skipIf in the two files: no hit.
+
+red_tsc_command: cd dashboard && npx tsc --noEmit
+  result: exit 2
+  only error line: __tests__/section-order-schema.test.ts(8,15): error TS2305: Module '"../lib/workbook-schema"' has no exported member 'VocabularyItem'.
+  Expected reason: Task 2 (the `VocabularyItem` type export) is not yet done.
+
+eslint: npx eslint __tests__/section-order-schema.test.ts __tests__/section-order-ai-schema.test.ts --max-warnings 0 -> exit 0
+
+Thai grep (grep -nP '[\x{0E00}-\x{0E7F}]') on the two new files: 0 hits.
+
+Probe (zodToJsonSchema(WorkbookLessonSchema), scratch file, removed):
+embedded_schema_has_lesson_title: false
+embedded_schema_has_section_order: false
+embedded_schema_length: 53  (the bare stub; P1-D3 and P1-D5 hold)
+
+Mutant table (scratch copy ~/.cache/alc-p1-red/dashboard, node_modules symlink, one heavy-run job; scripts ~/.cache/alc-p1-red/run-mutants.sh and mutate.mjs; never committed).
+Scratch baseline = the committed schema plus the Task 2 export: vitest exit 0 (54 pass), tsc exit 0.
+| Mutant | Change | vitest exit | First failing test |
+|---|---|---|---|
+| M1 | field removed | 1 | SO2 retention (one id) |
+| M2 | .optional() -> .default(13 ids) | 1 | SO1 control; AI3; AI4 |
+| M3 | word-search removed from list | 1 | SO2 reversed list; SO3 id list |
+| M4 | lesson-reflection -> lesson-reflections | 1 | SO2 reversed list; SO3 id list |
+| M5 | match-image added | 1 | SO3 id list; SO3 rejects match-image |
+| M6 | z.enum -> z.string | 1 | SO3 rejects match-image; SO4 |
+| M7 | unknown ids filtered by transform | 1 | SO3 rejects match-image; SO4 |
+| M8 | duplicate refine removed | 1 | SO5 adjacent |
+| M9 | refine inverted | 1 | SO2 retention (one id) |
+| M10 | refine compares adjacent only | 1 | SO5 non-adjacent; AI2 duplicate |
+| M11 | .min(1) removed | 1 | SO6 empty list; AI2 empty; AI4 |
+| M12 | parse sorts the array | 1 | SO2 subset; AI1; AI4 |
+| M13 | .optional() removed | 1 | SO1 control; SO7 |
+| M14 | export type VocabularyItem removed | 0 (vitest); tsc exit 2 (TS2305 only) | tsc only (SO8) |
+| M15 | .min(1) -> .min(2) | 1 | SO2 one id; SO3 each id; AI4 |
+Every mutant is killed (M14 by tsc, as P1-D2 says). No mutant survived.
+
+Restore proof: git diff --exit-code -- dashboard/lib/workbook-schema.ts dashboard/lib/lesson-generator.ts -> exit 0 (byte-equal to HEAD). git diff --exit-code 1404e3e5 -- dashboard/lib/ -> exit 0.
+
+Commits:
+- 968d423a4744a6377c5542d996e84c14b5a56950 test(schema): section_order guards and VocabularyItem type Red (two test files only)
+- the evidence commit (plan.md and this log) follows.
+
+Notes for Green:
+- Task 2: add `export type VocabularyItem = z.infer<typeof VocabularyItemSchema>` to dashboard/lib/workbook-schema.ts. Then red_tsc_command exits 0.
+- Task 4 line: lesson-generator.ts stays unchanged. Run the full lint (the problem list must equal the base list) and the full suite.
+- Tasks 3 and 4 stay [~] until Green confirms the gates.
+- P1-D5 tech-debt rows (empty responseJsonSchema since zod 4; omit section_order from the AI-facing schema when fixed) stay with the orchestrator.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: advanced_layout_component_customization_20260408
+phase: Phase 1: Schema Extension & Backward Compatibility Guard
+baseline_sha: 8151159cca271e761c5ddd50fa35ab44a9ddf944
+role_base_sha: 1404e3e591d4e2ce0d3c37b4cff57ae4dd1f273a
+red_kind: guards_plus_tsc_red
+commits: 968d423a4744a6377c5542d996e84c14b5a56950 (tests); evidence commit follows
+tests_run: red_test_command exit 0 (2 files, 54 tests, 0 skipped); red_tsc_command exit 2 (only TS2305 for VocabularyItem); eslint two new files --max-warnings 0 exit 0; mutants M1-M13 and M15 vitest exit 1, M14 tsc-only
+files_changed: dashboard/__tests__/section-order-schema.test.ts; dashboard/__tests__/section-order-ai-schema.test.ts; measure/tracks/advanced_layout_component_customization_20260408/plan.md; measure/runs/advanced_layout_component_customization_20260408/mid-red-p1-1404e3e5.log
+plan_updates: Task 3 and Task 4 marked [~] with indented Red evidence lines; Task 2 stays [ ] for Green
+known_failures: red_tsc_command exit 2, error `__tests__/section-order-schema.test.ts(8,15): error TS2305: Module '"../lib/workbook-schema"' has no exported member 'VocabularyItem'` (expected true Red for Task 2). No other failure.
+handoff: Green does Task 2 (one type export line in dashboard/lib/workbook-schema.ts), then runs red_test_command, red_tsc_command (must exit 0), full lint (equal to base list), and the full suite. Do not edit the two test files. red_test_command: cd dashboard && CI=true npx vitest run __tests__/section-order-schema.test.ts __tests__/section-order-ai-schema.test.ts --maxWorkers=1. red_tsc_command: cd dashboard && npx tsc --noEmit. Mutant table is in this log. Probe values: embedded_schema_has_lesson_title false, embedded_schema_has_section_order false.
+END_MEASURE_AGENT_RESULT
