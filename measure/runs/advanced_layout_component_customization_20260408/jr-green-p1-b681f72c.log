@@ -1,0 +1,84 @@
+jr-green log: Phase 1 Schema Extension Green round (Task 2, one-line type export)
+track: advanced_layout_component_customization_20260408
+phase: Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c]
+role: jr-green (model muse-spark-1.3-contributor; coder: none, change is one line)
+role_base_sha: b681f72cc7f3ce36b819d75aa24eef1ee19bde4d (short b681f72c; verified HEAD at start)
+phase_base_sha: 8151159cca271e761c5ddd50fa35ab44a9ddf944 (immutable)
+red_sha: 968d423a (commits 968d423a in 8151159c..HEAD confirmed before editing)
+impl_commit: b9b3ace3f2f5fe2dceef4aa7ad0dfd39558a57ec (dashboard/lib/workbook-schema.ts only, 1 insertion)
+
+scope
+- Task 2 only: appended `export type VocabularyItem = z.infer<typeof VocabularyItemSchema>;`
+  to dashboard/lib/workbook-schema.ts beside the other type exports.
+- The two Red test files were not touched (byte-equal to 968d423a, verified by git diff).
+- dashboard/lib/lesson-generator.ts untouched (worktree diff empty; phase diff empty).
+- Unrelated work preserved: other modified files
+  (measure/runs/storytime_print_r1_20261025/*, video/storytime-song/scripts/render.mjs)
+  and untracked files (dashboard/AGENTS.md, dashboard/raw.json, storytime run logs)
+  were never staged. Explicit paths only.
+
+red rerun (before the fix, HEAD still b681f72c)
+- RED_TEST_COMMAND `cd dashboard && CI=true npx vitest run
+  __tests__/section-order-schema.test.ts __tests__/section-order-ai-schema.test.ts
+  --maxWorkers=1`: exit 0, 2 files passed, 54 tests passed, 0 skipped.
+  Expected: guards only (Task 1 already landed), per strategy P1-D1.
+- red_tsc_command `cd dashboard && npx tsc --noEmit`: exit 1, single error
+  `__tests__/section-order-schema.test.ts(8,15): error TS2305: Module
+  '"../lib/workbook-schema"' has no exported member 'VocabularyItem'.`
+  This is the Task 2 Red (strategy P1-D2: only tsc kills SO8).
+
+green gates (after the fix)
+- GREEN_TEST_COMMAND (same as RED_TEST_COMMAND): exit 0, 2 files passed,
+  54 tests passed, 0 skipped.
+- PROJECT_TSC `npx tsc --noEmit`: exit 0, no output.
+- `npx eslint lib/workbook-schema.ts __tests__/section-order-schema.test.ts
+  __tests__/section-order-ai-schema.test.ts --max-warnings 0`: exit 0, no output.
+- PROJECT_LINT `npm run lint`: exit 1 with the base problem list only:
+  2 errors and 4 warnings in 4 files outside this track
+  (__tests__/plan-level-bank-5-9.test.ts, __tests__/quest-cover-template.test.ts,
+  app/review/sheet/[book]/page.tsx, vitest-jest-dom.d.ts). Equals test-strategy.md
+  section 2 base list. Gate holds.
+- PROJECT_TESTS `cd dashboard && CI=true TMPDIR=/home/daniebo/.cache/tmp npx vitest
+  run --maxWorkers=1`, full suite in ONE run: exit 0, 219 files passed,
+  3882 tests passed. Full output: ~/.cache/alc-p1-green/project-tests.log.
+  (CSS "Could not parse CSS stylesheet" lines are pre-existing jsdom noise.)
+- Every gate command ran in ONE heavy-run wrapper with
+  TMPDIR=/home/daniebo/.cache/tmp. No wrapper nesting.
+
+closeout artifact checks (test-strategy.md section 4.5)
+- `git diff --stat 8151159c -- dashboard/lib/template-renderer.ts dashboard/templates
+  dashboard/lib/lesson-generator.ts dashboard/package.json`: 0 files. Holds.
+- workbook-schema.ts diff vs 8151159c: 12 insertions, 0 deletions (LESSON_SECTION_IDS
+  list plus section_order field from Task 1, VocabularyItem export from this Green).
+  Adds only. Holds.
+- `grep -rln section_order dashboard --include=*.ts --include=*.tsx`
+  (node_modules and .next excluded): only dashboard/lib/workbook-schema.ts and the
+  two new test files. Holds.
+- `git diff 968d423a -- dashboard/__tests__/section-order-schema.test.ts
+  dashboard/__tests__/section-order-ai-schema.test.ts`: 0 files. Holds.
+- New files hold no Thai text (grep 0 hits on schema, both test files, spec, plan,
+  strategy before reading). Full-suite output filtered for Thai before reading;
+  no lesson JSON or templates read.
+
+anti-patterns check (measure/anti-patterns.md, before commit)
+- A5: plan evidence below cites only commands that exited 0; no counts pinned in plan.md.
+- A6: no registry or tracks.md claim written; tracks.md untouched.
+- A7: no test filter weakened; Red tests unchanged.
+- No fabrication: no human-gated action in this round, so no [b] marker needed.
+
+plan update (commit 2, separate plan-evidence commit)
+- Tasks 2, 3, 4 flipped [~] to [x], each with one indented evidence line citing the
+  impl commit b9b3ace3 and the Green gate; Task 4 states lesson-generator.ts unchanged.
+- Manual Verification task stays [ ].
+MEASURE_AGENT_RESULT
+role: jr-green
+status: done
+track: advanced_layout_component_customization_20260408
+phase: Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c]
+commits: b9b3ace3 (implementation, dashboard/lib/workbook-schema.ts only); plan-evidence commit follows separately (plan.md plus this log)
+tests_run: GREEN_TEST_COMMAND exit 0 (2 files, 54 tests, 0 skipped); tsc exit 0; eslint on the 3 touched/new files exit 0; npm run lint matches base list (2 errors, 4 warnings, 4 unrelated files); PROJECT_TESTS exit 0 (219 files, 3882 tests, one run)
+files_changed: dashboard/lib/workbook-schema.ts (+1 line); measure/tracks/advanced_layout_component_customization_20260408/plan.md (task evidence); this log (new)
+plan_updates: Tasks 2, 3, 4 marked [x] with impl commit sha and gate evidence; Task 4 records lesson-generator.ts unchanged; Manual Verification left [ ]
+known_failures: none; npm run lint exit 1 is the documented base list, not a failure of this track
+handoff: Task 2 done via one-line VocabularyItem export (b9b3ace3). Tasks 3 and 4 verified against Red commit 968d423a (tests byte-equal) and the Green gate on this HEAD. Targeted Red rerun before the fix: vitest exit 0 (guards), tsc exit 1 with the single TS2305 for VocabularyItem; after the fix both exit 0. No new source files added; reviewers scope to the 1-line schema diff plus the unchanged Red tests. phase_base_sha 8151159c immutable; Green HEAD advances with the plan-evidence commit. Unrelated modified/untracked files (storytime runs, video render script, dashboard/AGENTS.md, dashboard/raw.json) left untouched and unstaged.
+END_MEASURE_AGENT_RESULT
