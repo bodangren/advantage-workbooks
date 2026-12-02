@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { CHIBI_QUEST_THEME, getChibiQuestStyles } from '../lib/document-wrapper/chibi-quest-styles';
 import { getPrintStyles } from '../lib/document-wrapper/styles';
 import { lessonDocument } from '../lib/print/print-export';
+import { readTemplateSource } from './fixtures/template-source';
 
 // Track primary_v2_look_20261020, Phase S5.R5 (Red): page flow for UX2-3
 // option B (PM 2026-11-20). The hero and paragraph 1 share one two-column
@@ -169,7 +170,7 @@ describe('chibi-quest page flow (S5.R5, UX2-3 option B)', () => {
   });
 
   it('keeps the self-assessment strip with its score box', () => {
-    const tpl = fs.readFileSync(path.join(process.cwd(), 'templates', 'primary_template.html'), 'utf8');
+    const tpl = readTemplateSource('primary');
     expect(tpl.includes('MY SCORE:'), 'score box marker').toBe(true);
     expect(tpl.includes('Excellent (5/5)'), 'strip marker').toBe(true);
     const css = getChibiQuestStyles();

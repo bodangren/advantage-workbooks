@@ -7,6 +7,7 @@ import { LessonPackageSchema } from '../lib/lesson-package/schema';
 import { wrapWorkbookDocument } from '../lib/workbook-document-wrapper';
 import { lessonDocument, type PrintExport } from '../lib/print/print-export';
 import { STEP_MAP } from '../lib/teacher-manual/app-section';
+import { readTemplateSource } from './fixtures/template-source';
 
 // Track primary_v2_look_20261020, story S4: the printed steps use the app names
 // in the chibi-quest look. Classic output stays byte-identical.
@@ -130,10 +131,7 @@ describe('chibi-quest step names in lesson pages', () => {
       const html = await renderMultipleLessons([lesson], { type: 'primary', look });
       expect(html).toContain('Past tense');
     }
-    const tpl = fs.readFileSync(
-      path.join(process.cwd(), 'templates', 'primary_template.html'),
-      'utf8',
-    );
+    const tpl = readTemplateSource('primary');
     expect(tpl).toContain('{{#if grammar_search_term}}');
   });
 });

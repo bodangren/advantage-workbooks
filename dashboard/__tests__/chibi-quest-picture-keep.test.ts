@@ -3,6 +3,7 @@ import path from 'path';
 import { describe, it, expect } from 'vitest';
 import { getChibiQuestStyles } from '../lib/document-wrapper/chibi-quest-styles';
 import { lessonDocument, type PrintExport } from '../lib/print/print-export';
+import { readTemplateSource } from './fixtures/template-source';
 
 // Track primary_v2_look_20261020, story S5 fix round 2 (PM decision 1): the hero
 // prints at full inline width, 84.8 mm, like the other pictures. The hero rule
@@ -103,10 +104,7 @@ describe('chibi-quest picture keep (review A F5, S5 fix round 2)', () => {
   });
 
   it('holds the image and its caption inside the same inline wrapper in the template', () => {
-    const tpl = fs.readFileSync(
-      path.join(process.cwd(), 'templates', 'primary_template.html'),
-      'utf8',
-    );
+    const tpl = readTemplateSource('primary');
     const boxes = tpl.match(/<div class="article-image-box inline-img-box[^"]*">([\s\S]*?)<\/div>/g) ?? [];
     expect(boxes.length).toBeGreaterThan(0);
     for (const box of boxes) {

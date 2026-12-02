@@ -5,11 +5,12 @@ import { ICON_NAMES, icon } from '../lib/document-wrapper/icons';
 import { renderLessonTemplate } from '../lib/template-renderer';
 import { generateSelfAssessmentSection } from '../lib/document-wrapper/sections/self-assessment';
 import { getThemeColors } from '../lib/document-wrapper/utils';
+import { readTemplateSource } from './fixtures/template-source';
 
 // Track print_ready_pdf_20261002: PDF/X-1a has no transparency, and Ghostscript renders a whole
 // page as one image when the page has any. Chrome makes transparency from emoji (bitmap with a
 // soft mask), rgba(), opacity, shadows, and a dashed or dotted border + border-radius + background.
-const read = (...p: string[]) => fs.readFileSync(path.join(process.cwd(), ...p), 'utf8');
+const read = (...p: string[]) => (p.join('/') === 'templates/primary_template.html' ? readTemplateSource('primary') : fs.readFileSync(path.join(process.cwd(), ...p), 'utf8'));
 const SECTIONS = fs.readdirSync(path.join(process.cwd(), 'lib/document-wrapper/sections')).map((f) => ['lib/document-wrapper/sections', f]);
 const SOURCES = [['templates', 'primary_template.html'], ['lib/document-wrapper', 'styles.ts'], ['lib', 'workbook-document-wrapper.ts'], ...SECTIONS];
 const SYMBOLS = /[←-⯿️\u{1F000}-\u{1FAFF}]/u;

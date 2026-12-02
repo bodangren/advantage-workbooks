@@ -7,6 +7,7 @@ import { generateTitlePage } from '../lib/document-wrapper/sections/title-page';
 import { renderMultipleLessons } from '../lib/template-renderer';
 import { buildWorkbookLesson } from '../lib/lesson-package/build';
 import { LessonPackageSchema } from '../lib/lesson-package/schema';
+import { readTemplateSource } from './fixtures/template-source';
 
 // Track primary_v2_look_20261020, story S3: the Chibi Quest print kit. Flat token fills only, so the
 // PDF/X-1a file has no transparency and no image-rendered page.
@@ -56,7 +57,7 @@ describe('chibi-quest print kit', () => {
     it('gives right and wrong the app colors, always with their word', async () => {
         expect(css).toMatch(/\.perf-option:nth-child\(1\) \{[^}]*var\(--cq-right-fill\)/);
         expect(css).toMatch(/\.perf-option:nth-child\(3\) \{[^}]*var\(--cq-wrong-fill\)/);
-        const tpl = fs.readFileSync(path.join(process.cwd(), 'templates', 'primary_template.html'), 'utf8');
+        const tpl = readTemplateSource('primary');
         expect(tpl).toContain('</span> Excellent (5/5)</div>');
         expect(tpl).toContain('</span> Review needed (3 or less)</div>');
     });
