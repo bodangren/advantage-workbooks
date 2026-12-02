@@ -80,7 +80,7 @@ Phase 2 phase_base_sha: the orchestrator runs `git rev-parse HEAD` right after t
   - Evidence: RED_TEST_COMMAND exit 1 at the unresolved import; scratch reference exit 0; crossword mutant rows P2M13-P2M29 and the shared rows all exit non-zero (see log).
 - [x] Task: Write failing tests for `dashboard/lib/activities/word-search-generator.ts` in `dashboard/lib/activities/__tests__/word-search-generator.test.ts`. Assert that the default grid is 15 by 15 with single uppercase letters. Assert that every word in `words` appears in a row or a column. Assert that `words` lists only the placed words. Assert that the same vocabulary and seed give the same grid. Assert that a different seed gives a different filler. (commit 62d1ec63)
   - Evidence: RED_TEST_COMMAND exit 1 at the unresolved import; scratch reference exit 0; word-search mutant rows P2M30-P2M41 and the shared rows all exit non-zero (see log).
-- [ ] Task: Implement `dashboard/lib/activities/seeded-random.ts` (a string hash and a mulberry32 factory). Implement the two generators with the types in the spec. No generator calls `Math.random`. The tests pass.
+- [~] Task: Implement `dashboard/lib/activities/seeded-random.ts` (a string hash and a mulberry32 factory). Implement the two generators with the types in the spec. No generator calls `Math.random`. The tests pass.
 - [ ] Task: Run `npm run test:coverage`. Read the coverage of `seeded-random.ts`, `crossword-generator.ts`, and `word-search-generator.ts`. Each must show more than 80% line coverage. Add tests for any gap.
 - [ ] Task: Measure — User Manual Verification 'Phase 2: Activity Generators' (Protocol in workflow.md)
 
