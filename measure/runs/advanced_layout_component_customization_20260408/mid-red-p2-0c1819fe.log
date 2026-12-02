@@ -1,0 +1,133 @@
+mid-red Phase 2 log (role: mid-red, track advanced_layout_component_customization_20260408)
+phase_base_sha: 0c1819fecb2867e47ebd0e1558a7b260b8f4813c (HEAD right after the Phase 2 strategy commit, before any edit outside measure/)
+role_base_sha: 0c1819fecb2867e47ebd0e1558a7b260b8f4813c (git rev-parse HEAD at role start; both SHAs resolve to commit)
+model family note: Red runs on the orchestrator-picked family for this round; Green runs on another family.
+
+FIRST ACTION (done at role start, before any edit outside measure/):
+- plan.md Phase 2 heading now reads `## Phase 2: Activity Generators [phase_base_sha: 0c1819fe]`.
+- The three Red tasks (seeded-random, crossword-generator, word-search-generator) were marked [~], then [x] after the gates.
+
+Dirty classification at role start (git status --short):
+- relevant (this role): M measure/tracks/advanced_layout_component_customization_20260408/plan.md; new dir dashboard/lib/activities/ (5 files below).
+- generated/ignorable: ?? dashboard/AGENTS.md, ?? dashboard/raw.json (never staged, never read for content).
+- unrelated user work (preserved, never staged): all other M/?? paths (storytime run files, primary_v2_look logs, video/storytime-song script, etc.).
+
+Role-base proof: git diff 0c1819fe..62d1ec63 --stat lists only the 5 Red test files (1231 insertions, 0 deletions). No product file written by this role. dashboard/lib/activities/ holds no .ts file outside __tests__/.
+
+New files (all pure ASCII; non-ASCII seeds built only via String.fromCodePoint/String.fromCharCode):
+- dashboard/lib/activities/__tests__/seeded-random.test.ts
+- dashboard/lib/activities/__tests__/crossword-generator.test.ts
+- dashboard/lib/activities/__tests__/word-search-generator.test.ts
+- dashboard/lib/activities/__tests__/fixtures/vocab.ts (VOCAB_8, VOCAB_15, defOfLength, hostile, vocab500)
+- dashboard/lib/activities/__tests__/fixtures/grid-helpers.ts (readRuns, letterGroups, isTight, findForward)
+Each test file starts with `// @vitest-environment node` and binds its unresolved import to a typed constant (typed binding rule), so tsc reports only TS2307.
+
+Commit 1 holds all 5 files (3 tests plus their 2 fixtures). Rationale recorded: the tests import the fixtures, so the Red state is only coherent with all 5 together; no plan or log file is in that commit.
+
+Gate commands (each in ONE heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp):
+- RED_TEST_COMMAND (Phase 2): cd dashboard && CI=true npx vitest run lib/activities/__tests__/seeded-random.test.ts lib/activities/__tests__/crossword-generator.test.ts lib/activities/__tests__/word-search-generator.test.ts --maxWorkers=1
+  RED_EXIT=1. Test Files: 3 failed (3). Tests: no tests. Each file fails at file level on its unresolved import (3 "Cannot find module" lines, one per file).
+- red_tsc_command: cd dashboard && npx tsc --noEmit
+  TSC_EXIT=2. Exactly 3 errors, all TS2307, one per new module path (../seeded-random, ../crossword-generator, ../word-search-generator). No TS7006 (typed bindings hold).
+- eslint: npx eslint <the 5 new files> --max-warnings 0
+  LINT_EXIT=0, no output.
+- RANDOM_GREP: exit 1, no output.
+- RANDOM_GREP_CONTROL: exit 0. One hit: lib/activities/__tests__/seeded-random.test.ts, the `expect(typeof Math.random)` line in SR7. Every hit sits under __tests__/.
+- SKIP_GREP: exit 1, no output. ASCII_GREP: exit 1, no output. THAI_GREP: exit 1, no output.
+- PROJECT_TESTS with exclude (aggregate rule 5.7): CI=true npx vitest run --exclude 'lib/activities/__tests__/**'
+  PROJECT_EXIT=0. Test Files 219 passed (219). Tests 3882 passed (3882). The exclude is named here; the Green gate removes it.
+
+Scratch reference proof (outside the repo, ~/.cache/alc-p2-red/; never copied into the repo):
+- GREEN_TEST_COMMAND in the scratch copy: reference_exit=0. Test Files 3 passed (3). Tests 54 passed (54).
+- Observed labeled values from the reference: observed_min_entries=4, observed_mean_entries=6.16, observed_min_entries_15=5, observed_min_words_ws=8, observed_distinct_grids_crossword=25, observed_distinct_grids_wordsearch=25, observed_max_width_15=21, observed_max_height_15=17.
+- Floors hold with a margin of 1 or more (CW3 floor 2 entries and mean 4; WS3 floor 5 words; CW8 floor 2 distinct grids; WS5 floor 20 distinct grids).
+- Post-sweep note: after the 49-mutant sweep, one assertion line was added to SR7 (`expect(typeof Math.random).toBe('function')`) so RANDOM_GREP_CONTROL keeps a literal hit under __tests__/. The line asserts only that the global exists and passes under every mutant by construction; it cannot mask a kill. The scratch reference was re-run after the addition: reference_exit=0, 54 passed.
+
+Mutant sweep: one heavy-run job ran run_mutants.py in the scratch copy (49 mutants, P2M1-P2M49, one row per mutant: id, expected group, observed first failing group in result order, all failing groups, exit code). Killed 49 of 49, every exit non-zero.
+
+P2M1 expected=SR5 observed_first=CW7 also=CW7,CW8,SR5,SR6,WS5,WS9 exit=1
+P2M2 expected=SR5 observed_first=SR5 also=SR5,SR6 exit=1
+P2M3 expected=SR5 observed_first=SR5 also=SR5 exit=1
+P2M4 expected=SR5 observed_first=SR5 also=SR5 exit=1
+P2M5 expected=SR6 observed_first=SR6 also=SR6,WS9 exit=1
+P2M6 expected=SR6 observed_first=SR6 also=SR6,WS9 exit=1
+P2M7 expected=SR6 observed_first=SR6 also=SR6 exit=1
+P2M8 expected=SR4 observed_first=SR4 also=SR4 exit=1
+P2M9 expected=SR3 observed_first=CW1 also=CW1,CW2,CW3,CW4,CW5,CW6,CW7,CW8,CW9,CW10,CW11,SR3,SR4,WS1,WS2,WS3,WS4,WS5,WS6,WS7,WS8,WS9 exit=1
+P2M10 expected=SR3~SR2 observed_first=CW3 also=CW3,CW7,CW8,CW9,SR2,SR3,SR4,WS3,WS4,WS5,WS9 exit=1
+P2M11 expected=SR1 observed_first=SR1 also=SR1 exit=1
+P2M12 expected=SR2 observed_first=CW7 also=CW7,CW8,SR2,SR4,WS5,WS9 exit=1
+P2M13 expected=CW2 observed_first=CW2 also=CW2,CW10 exit=1
+P2M14 expected=CW2 observed_first=CW2 also=CW2,CW10 exit=1
+P2M15 expected=CW2 observed_first=CW2 also=CW2,CW10 exit=1
+P2M16 expected=CW1 observed_first=CW1 also=CW1,CW6,CW9,CW10 exit=1
+P2M17 expected=CW1 observed_first=CW1 also=CW1,CW6,CW9,CW10 exit=1
+P2M18 expected=CW5 observed_first=CW5 also=CW5 exit=1
+P2M19 expected=CW5 observed_first=CW5 also=CW5 exit=1
+P2M20 expected=CW5 observed_first=CW5 also=CW5 exit=1
+P2M21 expected=CW5 observed_first=CW5 also=CW5,CW9 exit=1
+P2M22 expected=CW5 observed_first=CW5 also=CW5,CW9 exit=1
+P2M23 expected=CW2 observed_first=CW2 also=CW2,CW6,CW9,CW10 exit=1
+P2M24 expected=CW2 observed_first=CW2 also=CW2,CW3,CW5,CW6,CW9,CW10 exit=1
+P2M25 expected=CW4 observed_first=CW4 also=CW4,CW6 exit=1
+P2M26 expected=CW2 observed_first=CW2 also=CW2,CW6,CW10 exit=1
+P2M27 expected=CW3 observed_first=CW3 also=CW3 exit=1
+P2M28 expected=CW8 observed_first=CW7 also=CW7,CW8 exit=1
+P2M29 expected=CW6 observed_first=CW6 also=CW6 exit=1
+P2M30 expected=WS1 observed_first=WS1 also=WS1,WS6,WS7,WS8 exit=1
+P2M31 expected=WS1 observed_first=WS1 also=WS1,WS4,WS6,WS7,WS8 exit=1
+P2M32 expected=WS2 observed_first=WS2 also=WS2,WS7,WS8 exit=1
+P2M33 expected=WS2 observed_first=WS2 also=WS2,WS6,WS7,WS8 exit=1
+P2M34 expected=WS2 observed_first=WS2 also=WS2,WS6,WS7,WS8 exit=1
+P2M35 expected=WS2 observed_first=WS2 also=WS2,WS6,WS7,WS8 exit=1
+P2M36 expected=WS2~WS3 observed_first=WS2 also=WS2,WS3,WS8 exit=1
+P2M37 expected=WS1 observed_first=WS1 also=WS1,WS3 exit=1
+P2M38 expected=WS1 observed_first=WS1 also=WS1,WS2,WS3,WS4,WS5,WS6,WS7,WS8,WS9 exit=1
+P2M39 expected=WS5 observed_first=WS5 also=WS5,WS9 exit=1
+P2M40 expected=WS4 observed_first=WS4 also=WS4 exit=1
+P2M41 expected=WS6 observed_first=WS6 also=WS6 exit=1
+P2M42 expected=SR7 observed_first=CW7 also=CW7,SR7,WS5 exit=1
+P2M43 expected=CW7 observed_first=CW7 also=CW7,WS5,WS9 exit=1
+P2M44 expected=CW7 observed_first=CW7 also=CW7,WS5 exit=1
+P2M45 expected=CW7 observed_first=CW7 also=CW7,CW11,WS5,WS9 exit=1
+P2M46 expected=CW9/WS7 observed_first=CW9 also=CW9,WS7 exit=1
+P2M47 expected=CW9/WS7 observed_first=CW6 also=CW6,CW9,WS6,WS7 exit=1
+P2M48 expected=CW9/WS7 observed_first=CW9 also=CW9,WS7 exit=1
+P2M49 expected=CW9/WS6 observed_first=CW9 also=CW9,WS6,WS7 exit=1
+
+Reading notes for deviations between expected and observed_first:
+- Vitest completes the crossword suite before the seeded suite, so a seeded-only mutant that also breaks determinism first surfaces as CW7/WS5/CW1/CW3 (P2M1, P2M9, P2M10, P2M12, P2M42). The also column shows the seeded group fails too.
+- P2M28 (crossword seed ignored): the CW7 A/B/A difference assertion runs before CW8, so CW7 is the genuine first failure; CW8 also fails.
+- P2M36 (words list holds unplaced words): the reference leaves one VOCAB_15 word unplaced on some seeds, so WS2 fails before WS3; WS3 also fails on the oversize-word case.
+- P2M47 (no eligibility skip): the CW6 all-skipped case breaks first (an empty word becomes an entry and the exact empty-grid equality fails); CW9 and WS6/WS7 also fail.
+- Every row has a non-zero exit, and the strategy-expected group appears in the also column of every row.
+
+Red gate checklist (strategy 5.5):
+- RED_TEST_COMMAND exits non-zero; all 3 files fail at file level on an unresolved import; no test runs. Pass.
+- PROJECT_TSC exits non-zero; every error is TS2307 for one of the three new module paths. Pass.
+- SKIP_GREP, ASCII_GREP, THAI_GREP pass (exit 1, no output). Pass.
+- eslint on the 5 new files --max-warnings 0 exits 0. Pass.
+- Scratch proof complete (reference_exit 0, labeled values, 49 mutant rows non-zero). Pass.
+- No product file written. Pass.
+
+Handoff for Green:
+- red_test_command: cd dashboard && CI=true npx vitest run lib/activities/__tests__/seeded-random.test.ts lib/activities/__tests__/crossword-generator.test.ts lib/activities/__tests__/word-search-generator.test.ts --maxWorkers=1
+- Implement dashboard/lib/activities/seeded-random.ts (hashString FNV-1a 32-bit unsigned over UTF-16 code units; mulberry32 standard), crossword-generator.ts, and word-search-generator.ts per spec section 4-6 and strategy P2-D1 to P2-D9. No generator calls Math.random (RANDOM_GREP must exit 1). Do not edit the Red test files. A coverage gap closes only with a NEW *-gap.test.ts file.
+- Mutant table result: 49 of 49 killed, every exit non-zero (table above).
+- tsc result at Red base: exit 2 with only the 3 TS2307 errors above; Green must reach exit 0.
+- Contract Green binds to: export names of P2-D3, '' empty cell, P2-D4 numbering, upper-case word/words, raw 60-char clues, lesson_title as seed, gridSize rules of P2-D7. Largest real grid seen: 21 by 17 for 15 words.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: 2
+baseline_sha: 0c1819fecb2867e47ebd0e1558a7b260b8f4813c
+role_base_sha: 0c1819fecb2867e47ebd0e1558a7b260b8f4813c
+commits: 62d1ec6307670a0a7476533e6a648cf7efca83ee (tests plus fixtures); evidence commit with plan.md and this log follows
+tests_run: RED_TEST_COMMAND exit 1 (3 files fail at unresolved imports, no tests run); scratch reference exit 0 (3 files pass); 49 mutant rows all exit non-zero; PROJECT_TESTS with the Red exclude exit 0; tsc exit 2 with only TS2307; eslint exit 0; RANDOM_GREP exit 1; RANDOM_GREP_CONTROL exit 0 with the single hit under __tests__; SKIP/ASCII/THAI greps exit 1
+files_changed: dashboard/lib/activities/__tests__/seeded-random.test.ts; dashboard/lib/activities/__tests__/crossword-generator.test.ts; dashboard/lib/activities/__tests__/word-search-generator.test.ts; dashboard/lib/activities/__tests__/fixtures/vocab.ts; dashboard/lib/activities/__tests__/fixtures/grid-helpers.ts; measure/tracks/advanced_layout_component_customization_20260408/plan.md; measure/runs/advanced_layout_component_customization_20260408/mid-red-p2-0c1819fe.log
+plan_updates: Phase 2 heading carries [phase_base_sha: 0c1819fe]; the three Red tasks are [x] with the test commit and one evidence line each; Green tasks untouched
+known_failures: RED_TEST_COMMAND exit 1 with Cannot find module for ../seeded-random, ../crossword-generator, ../word-search-generator (expected true Red, no product code yet); tsc exit 2 with only those 3 TS2307 errors (expected true Red). No other failure.
+handoff: red_test_command is cd dashboard && CI=true npx vitest run lib/activities/__tests__/seeded-random.test.ts lib/activities/__tests__/crossword-generator.test.ts lib/activities/__tests__/word-search-generator.test.ts --maxWorkers=1. Mutant table: 49 of 49 killed, every exit non-zero (full table in this log). tsc at Red base: exit 2, only TS2307 for the three new module paths. Green implements the three modules per P2-D1 to P2-D9 without editing the Red files and must reach GREEN exit 0, tsc exit 0, and line coverage above 80 on each module.
+END_MEASURE_AGENT_RESULT
