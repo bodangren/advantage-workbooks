@@ -11,12 +11,42 @@
 - A test that reads a file with `fs` is not tracked by `--changed`. Name that test file in the command.
 - Test files carry no Thai text. Hash comparisons replace golden HTML files, because the templates contain Thai text.
 
+## Gate commands (orchestrator environment)
+
+Source: `test-strategy.md` section 2 and section 4.5. Run every command in `dashboard/`.
+
+- Run each command in ONE heavy-run wrapper: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "<cmd>"`. Never nest wrappers.
+- Set `TMPDIR=/home/daniebo/.cache/tmp`.
+- Run `npm audit` without a wrapper.
+- No count is pinned in this plan.
+
+| Name | Value |
+|---|---|
+| `RED_TEST_COMMAND` (Phase 1) | `cd dashboard && CI=true npx vitest run __tests__/section-order-schema.test.ts __tests__/section-order-ai-schema.test.ts --maxWorkers=1` |
+| `GREEN_TEST_COMMAND` (Phase 1) | The same command as `RED_TEST_COMMAND`. |
+| `red_tsc_command` | `cd dashboard && npx tsc --noEmit` |
+| `PROJECT_TESTS` | `CI=true npx vitest run`. The full suite in ONE run. No filter, no `--changed`. `TMPDIR` is `/tmp` or `~/.cache/tmp`. Never split the run. |
+| `PROJECT_TSC` | `npx tsc --noEmit` |
+| `PROJECT_LINT` | `npm run lint`. The gate: the problem list equals the base list, and `npx eslint <each file this phase adds or changes> --max-warnings 0` exits 0. The base list is in `test-strategy.md` section 2. |
+| `PROJECT_CHECKS` | `PROJECT_TSC` and `PROJECT_LINT` as defined here, plus the artifact checks of the phase gate in `test-strategy.md`. The strategy defines no other check command. |
+| `PROJECT_COVERAGE` | `CI=true npm run test:coverage`. Read the text-table row of each named file. The labeled value goes into the Green log, never into this plan. |
+| `PROJECT_BUILD` | `bash <heavy-run.sh> --next-build -c "npm run build"`. Phase 4 closeout only. |
+| `PROJECT_AUDIT` | `npm audit`, without a wrapper. |
+| `PROJECT_DEV_URL` | None. Phase 3 and Phase 4 browser roles start `next dev -p <free port> -H 127.0.0.1` inside ONE heavy-run job and stop it with a trap. |
+
+UX and rules:
+
+- Inner loop: `npx vitest run --changed <role_base_sha> <named test files>`. A gate never uses `--changed`.
+- A test file that Red wrote does not change between the Red commit and the Green commit.
+- Stage by explicit path. Never stage `dashboard/AGENTS.md`, `dashboard/raw.json`, or a file of another track.
+- A phase adds no npm dependency. New files hold no Thai text.
+
 ## Phase 1: Schema Extension & Backward Compatibility Guard
 
 - [ ] Task: Open `dashboard/lib/workbook-schema.ts`. Add the optional `section_order` field and the `LESSON_SECTION_IDS` list as the spec defines them (13 lesson section ids plus `crossword`, `word-search`; minimum 1 entry; no duplicates). Run `npx tsc --noEmit`.
 - [ ] Task: In the same file, add `export type VocabularyItem = z.infer<typeof VocabularyItemSchema>`.
 - [ ] Task: Write a Vitest test in `dashboard/__tests__/section-order-schema.test.ts`. Assert that a lesson without `section_order` parses with success. Assert that a lesson with a valid `section_order` parses and that `result.data.section_order` equals the input array. Assert that an unknown id, a duplicate id, and an empty array each fail.
-- [ ] Task: Confirm that `dashboard/lib/lesson-generator.ts` (it embeds `WorkbookLessonSchema` through `zodToJsonSchema`) picks up the new field with no code change. Add one assertion in a test that the embedded schema text contains `section_order`. Run `npm run lint` and `npx tsc --noEmit`.
+- [ ] Task: Confirm that `dashboard/lib/lesson-generator.ts` stays unchanged. Under zod 4.6.7, `zodToJsonSchema(WorkbookLessonSchema)` returns an empty `$schema` stub, so no assertion on the embedded schema text can pass. Assert tests AI1 to AI4 of `test-strategy.md` in `dashboard/__tests__/section-order-ai-schema.test.ts`: the round trip through the mocked generator, the rejection of bad values, no invented field, and the native `z.toJSONSchema` output. Run `npm run lint` and `npx tsc --noEmit`. The empty schema is a tech-debt row.
 - [ ] Task: Measure — User Manual Verification 'Phase 1: Schema Extension & Backward Compatibility Guard' (Protocol in workflow.md)
 
 ## Phase 2: Activity Generators

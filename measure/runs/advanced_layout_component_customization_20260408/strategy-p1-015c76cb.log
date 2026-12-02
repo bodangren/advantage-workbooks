@@ -1,0 +1,86 @@
+Strategy role for track advanced_layout_component_customization_20260408 (all phases briefly, Phase 1 in full).
+Role base 015c76cb. Route: claude-agent/sonnet#xhigh (ra-quota strategy pick run_id 7010).
+Orchestrator order during this run: do NOT commit. HEAD stays at 015c76cb. The files below are untracked.
+The orchestrator commits them later by explicit path. This file cannot hold the commit SHA.
+
+Read: measure/index.md, measure/tracks.md, measure/workflow.md, measure/anti-patterns.md, AGENTS.md,
+dashboard/AGENTS.md (auto-loaded, Next.js rule; relevant to the Phase 4 Green and browser roles only),
+the track spec.md, plan.md, metadata.json, spec-review-r2-99f6e88d.json and .log,
+the digital export test-strategy.md and its Phase 4 strategy log (format precedent),
+dashboard/lib/workbook-schema.ts, lesson-generator.ts, template-renderer.ts, the lessons PUT route,
+dashboard/__tests__/lesson-generator.test.ts, template-renderer.test.ts, tsconfig.json, vitest.config.ts, package.json.
+No lesson JSON was opened. No Thai text was copied.
+
+Probes (scratch calls through `npx tsx -e` and `node -e` in dashboard/; no repo file written; /tmp probe file removed):
+- zod 4.6.7, zod-to-json-schema 3.25.2.
+- zodToJsonSchema(WorkbookLessonSchema) gives only the bare $schema stub. It has no lesson_title.
+  Result: the plan Task 4 assertion "the embedded schema text contains section_order" cannot pass without a
+  lesson-generator.ts change. Strategy decision P1-D3 replaces it with AI1 to AI4 and records the probe labels.
+  embedded_schema_has_lesson_title: false
+  embedded_schema_has_section_order: false (expected today)
+- z.toJSONSchema(WorkbookLessonSchema) is complete. For a spec-style field it holds section_order with
+  type array, minItems 1, items.enum; required excludes it; no uniqueness keyword.
+- safeParse strips unknown keys. The PUT route writes safeParse(body).data, so Task 1 is what makes a saved
+  section_order survive (Phase 4 depends on it).
+- Issue shapes for the Phase 1 tests: unknown member gives code invalid_value with path [section_order, index];
+  duplicate gives code custom with message "Duplicate section id"; empty gives code too_small.
+  Each error.message names section_order (AI2 relies on it).
+- Handlebars: a standalone partial tag indents every partial line and changes bytes; an inline loop
+  keeps the partial bytes verbatim. A partial called with the lesson as context plus the hash number=number
+  makes ../chibi_quest read the lesson and ../number read the section number (the F15 fix).
+- vitest exports expectTypeOf. The tsconfig includes every **/*.ts file, so tsc checks test files.
+- Base at 015c76cb (run in ONE heavy-run job):
+  npx tsc --noEmit: exit 0.
+  npm run lint: exit 1, 2 errors and 4 warnings in 4 files (__tests__/plan-level-bank-5-9.test.ts,
+  __tests__/quest-cover-template.test.ts, app/review/sheet/[book]/page.tsx, vitest-jest-dom.d.ts).
+  The lint gate in the strategy is "problem list equals the base list" plus clean new files.
+  Raw output: /home/daniebo/.cache/alc-strategy/lint-base.txt and tsc-base.txt (outside the repo).
+
+Strategy: measure/tracks/advanced_layout_component_customization_20260408/test-strategy.md
+- Phase 1 (low): groups SO1 to SO8 and AI1 to AI4, mutants M1 to M15, Red gate "guards only plus a tsc Red for the
+  VocabularyItem export", Green and closeout gates, Task 5 manual record with labeled integers pass_old and pass_new.
+- Phase 2 (medium): seeded-random, crossword, word-search tests, Math.random spy and grep, mutants, coverage rows.
+- Phase 3 (high): sha256 hash guard first (mutants, no Green edit of the hash file), Handlebars facts, renderer and
+  partial tests R1 to R9 and T1 to T3, digital pin by extracted entry names and contents, one-job Paged.js print
+  check with one page per grid and a negative control.
+- Phase 4 (medium): SectionBuilder tests UI1 to UI7 (including the save route and the 500 ms hook), browser record.
+- Review applicability and anti-pattern coverage (A3, A4, A5, A6, A7, A9; A2 and A10 not applicable) per phase.
+
+Defaults the orchestrator may reverse (strategy section 9): P1-D3 (Task 4 wording), P2-D1 (skip non-letter words),
+P3-D1 (grid class names crossword-grid and word-search-grid), P3-D2 (unknown id at render time throws).
+Tech-debt rows for the orchestrator to write (this role may not edit tech-debt.md):
+(a) lesson-generator.ts sends an empty responseJsonSchema since zod 4;
+(b) when (a) is fixed, send WorkbookLessonSchema.omit({ section_order: true }) to the model.
+
+No product file changed. measure/tracks.md, measure/tech-debt.md, measure/tech-debt-archive.md,
+measure/lessons-learned.md, plan.md, and every other track are untouched. Nothing staged, nothing committed, nothing pushed.
+No Vitest test ran in this role (only the probes and the one lint and tsc base run above).
+Added-line Thai count is 0 in both new files. All fixtures named in the strategy are synthetic English.
+
+facts_changed: none. No price, date, status, number, or name moved.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 1: Schema Extension & Backward Compatibility Guard (all phases outlined)
+role_base_sha: 015c76cb
+commits: none (orchestrator order: no commit; HEAD frozen at 015c76cb; files untracked)
+tests_run: none (probes only; base lint and tsc run once in one heavy-run job)
+files_changed: measure/tracks/advanced_layout_component_customization_20260408/test-strategy.md; measure/runs/advanced_layout_component_customization_20260408/strategy-p1-015c76cb.log
+plan_updates: none (this role does not edit plan.md; the orchestrator amends the Phase 1 Task 4 line and copies the command names of strategy section 2)
+known_failures: npm run lint exits 1 at the base (2 errors, 4 warnings, 4 files, none in this track)
+risk: Phase 1 low; Phase 2 medium; Phase 3 high; Phase 4 medium; none critical
+reviews_phase_1: security no; UX/API narrow (exported names and messages); adversarial no; browser no
+anti_patterns: A3, A4, A5, A6, A7, A9 defended per phase in test-strategy.md sections 4.10 and 8; A2 and A10 do not apply; A1 and A8 are retired; the catalog holds no A11 entry
+capture_point: right after the orchestrator commits this strategy and before Task 1 edits dashboard/lib/workbook-schema.ts, run `git rev-parse HEAD` and write the value into the Phase 1 heading as [phase_base_sha: <sha>]. Treat it as immutable. Never embed 015c76cb, which predates the committed strategy.
+red_test_command: cd dashboard && CI=true npx vitest run __tests__/section-order-schema.test.ts __tests__/section-order-ai-schema.test.ts --maxWorkers=1
+green_test_command: cd dashboard && CI=true npx vitest run __tests__/section-order-schema.test.ts __tests__/section-order-ai-schema.test.ts --maxWorkers=1
+red_tsc_command: cd dashboard && npx tsc --noEmit
+handoff: |
+  Order for Phase 1: Task 1 (schema field, the plan exception), then Red (Tasks 3 and 4), then Green (Task 2, lint, tsc), then Task 5.
+  Red is "guards only" for vitest (the schema already holds the field) plus a true Red through tsc: the only tsc error is TS2305 for VocabularyItem.
+  Red must kill mutants M1 to M15 in a scratch copy (strategy 4.4) and log one row per mutant.
+  Orchestrator actions: (1) amend the Phase 1 Task 4 line of plan.md: the "embedded schema contains section_order" assertion cannot pass because zodToJsonSchema returns an empty stub under zod 4; default is AI1 to AI4 of strategy 4.3 with lesson-generator.ts unchanged; (2) write the two tech-debt rows named above; (3) copy the command names of strategy section 2 into plan.md; (4) commit the two untracked files by explicit path with the message `measure(strategy): advanced layout test strategy (track_id: advanced_layout_component_customization_20260408)`; (5) capture phase_base_sha as stated in capture_point.
+  Run each heavy command in ONE heavy-run wrapper. Stage by explicit path. next dev writes untracked dashboard/AGENTS.md and dashboard/raw.json is untracked: never stage either.
+END_MEASURE_AGENT_RESULT
