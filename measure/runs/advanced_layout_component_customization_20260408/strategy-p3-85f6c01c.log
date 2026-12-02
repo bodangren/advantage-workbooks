@@ -65,33 +65,62 @@ Tech-debt candidates for the orchestrator (this role may not edit tech-debt.md; 
 
 facts_changed: none. No price, date, status, number, or name moved.
 
+Addendum, plan amendments (orchestrator decisions on commit 208dfe62, same day).
+Route: same session. Task states stay [ ]. No code change. No Thai text read or copied (answer key probes used line numbers and ASCII filtered output).
+1. Applied the section 6.4 amendments to plan.md Phase 3: rewrote the guard, renderer-test, activity-test, split, renderer, partials, gate, and print-check task lines.
+   Added two task lines: the answer-key tests (R13, AK1-AK6) and the template-source helper with the five switched tests and the print-rules tests (PR1-PR3).
+   The indented note under the print-check task stays. Gate commands now name six Red-command files (the answer-key test file joins the command,
+   the Red-window excludes, and SKIP_GREP_P3). No pinned counts.
+2. Numbering error found and fixed in 6.4: the first table called the print check "Task 7". It was the 9th line; the partials task was the 7th.
+   Another plan error fixed: the split task said {{number}} for the primary comprehension header. Inside the comprehension_questions loop {{number}} is the
+   question number (the F15 defect). The amended line says {{../number}}.
+3. Answer key decision (orchestrator item 3). How the keys are built (grep and line numbers only):
+   - Secondary per-lesson key page, template lines 1917 to 1949, outside the section loop: three blocks that always print, Multiple Choice (1922-1929, mc_answers),
+     Vocabulary Practice (1931-1937, vocab_match_answer_string and vocab_fill_answer_string), Sentence Practice (1939-1947, sentence_order_answers).
+     Each block maps to one section id (comprehension-check, vocabulary-practice, sentence-practice). The primary template has no per-lesson key (0 hits).
+     DECISION: in scope, P3-D17. A block shows only when its section is printed; the page and its comment are omitted when no block remains; default bytes unchanged.
+   - Book answer key: answerKeyEntry in lib/document-wrapper/sections/answer-key.ts:12 copies five lesson fields (the four above and short_answer_hint) with no
+     section awareness. It feeds the compile route (line 98) and lessonDocument in print-export.ts (line 76), and it is the only key of a primary book.
+     It needs no schema or data change, so by the same rule it is in scope: P3-D18. This goes one step past the order (the order named the secondary key only)
+     and makes one exception to the spec non-goal on wrapper sections and to the closeout rule of no document-wrapper diff (only sections/answer-key.ts may change).
+     The orchestrator may reverse P3-D18 before the Red role starts.
+   - Teacher guide data of the compile route (default off) and the teacher's manual: stay as debt (spec keeps them out). Tech-debt item 8 now holds (a), (b), (c),
+     (d) compile route has no schema check, (e) teacher guide and manual. The old answer-key candidate (d) moved into scope.
+   Tests: R13 (secondary key page, eight rows), AK1-AK6 (answerKeyEntry, book key, lessonDocument, bad input). Mutants added: P3G14, P3R31-P3R41. Split report gains
+   secondary_key_tag_only_diff. R4 now compares the head and the translation segment; the key segment follows R13.
+4. Capture point moved: the orchestrator captures phase_base_sha right after the amendment commit (test-strategy.md 6.20, plan.md Phase 3 note).
+   Never embed 85f6c01c or 208dfe62.
+5. spec.md not edited. Spec line 42 (end pages fixed) and the wrapper non-goal conflict with P3-D17 and P3-D18. The orchestrator may align them.
+
+facts_changed: none. No price, date, status, number, or name moved.
+
 MEASURE_AGENT_RESULT
 role: strategy
 status: complete
 track: advanced_layout_component_customization_20260408
 phase: Phase 3: Partials, Renderer, and New Activity Templates
 role_base_sha: 85f6c01cb091673b9cd7f21e1111544aecb947ee
-commits: one commit by explicit path, message `measure(strategy): advanced layout Phase 3 strategy (track_id: advanced_layout_component_customization_20260408)`; a file cannot hold its own commit sha, so the sha is in the reply of this role
+commits: 208dfe62 `measure(strategy): advanced layout Phase 3 strategy (track_id: advanced_layout_component_customization_20260408)`; then one amendment commit by explicit path, message `measure(strategy): Phase 3 plan amendments (track_id: advanced_layout_component_customization_20260408)`; a file cannot hold its own commit sha, so the amendment sha is in the reply of this role
 tests_run: none (stdin and scratch probes only: structure counts, Handlebars recipes, a real-lesson render digest, a crossword size search, grep command probes)
 files_changed: measure/tracks/advanced_layout_component_customization_20260408/test-strategy.md; measure/tracks/advanced_layout_component_customization_20260408/plan.md; measure/runs/advanced_layout_component_customization_20260408/strategy-p3-85f6c01c.log
-plan_updates: Gate commands section only (Phase 3 values, greps with controls, REAL_COMPARE, PRINT_CHECK, inner loop, route rule, phase_base_sha note); no task line changed; no pinned count
+plan_updates: first commit: Gate commands only. Amendment commit: Phase 3 task lines rewritten (guard, renderer tests, activity tests, split, renderer, partials, gate, print check; states stay [ ]), two task lines added (answer-key tests; helper, switched tests, and print-rules tests), Gate commands now name six Red-command files, phase_base_sha note moved to after the amendment commit; no pinned count
 known_failures: none in Phase 3 scope; npm run lint exits 1 on the documented base list outside this track; templates/partials does not exist yet
 risk: Phase 3 high; none critical
 reviews_phase_3: review A yes; security (B) yes, narrow (escaping, id allow-list, print job scratch root); UX/API (C) yes (numbering, partial contract, no answer leak, look of the new pages); adversarial no separate role (hostile rows are in Red); browser yes, one run (Green runs the print check, the review pass reruns it and reads the screenshots)
 thai_routing: Red and Green are Claude routes. The 13 section blocks hold 0 Thai characters, so the split moves no Thai byte, and it runs as a byte-slice script verified by hash, byte, and split-report checks. One end-page line per template holds Thai and stays unchanged. All new files and fixtures hold no Thai. Tests compare hashes, booleans, arrays, and integers and never print a template. A non-Claude role may run tests, greps, and count or hash scripts, and never opens a template, a lesson file, or template-renderer.test.ts.
 anti_patterns: A3, A4, A5, A6, A7, A9 defended in test-strategy.md 6.18; A2 and A10 do not apply; A1 and A8 are retired; the catalog holds no A11 entry
-capture_point: right after this strategy commit lands, and before the Red role edits any file outside measure/ (the first edit is dashboard/__tests__/fixtures/section-order-lessons.ts), run `git rev-parse HEAD` and write the value into the Phase 3 heading of plan.md as [phase_base_sha: <sha>]; treat it as immutable; also record guard_sha (the guard commit) and red_sha (the Red commit); never embed 85f6c01c
-red_test_command: cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-print-rules.test.ts lib/exporters/__tests__/section-order-ignored.test.ts --maxWorkers=1
-green_test_command: cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-print-rules.test.ts lib/exporters/__tests__/section-order-ignored.test.ts --maxWorkers=1
+capture_point: right after the amendment commit lands (not after 208dfe62), and before the Red role edits any file outside measure/ (the first edit is dashboard/__tests__/fixtures/section-order-lessons.ts), run `git rev-parse HEAD` and write the value into the Phase 3 heading of plan.md as [phase_base_sha: <sha>]; treat it as immutable; also record guard_sha (the guard commit) and red_sha (the Red commit); never embed 85f6c01c or 208dfe62
+red_test_command: cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-answer-key.test.ts __tests__/section-order-print-rules.test.ts lib/exporters/__tests__/section-order-ignored.test.ts --maxWorkers=1
+green_test_command: cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-answer-key.test.ts __tests__/section-order-print-rules.test.ts lib/exporters/__tests__/section-order-ignored.test.ts --maxWorkers=1
 guard_test_command: cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts --maxWorkers=1
 red_tsc_command: cd dashboard && npx tsc --noEmit (expected exit 0 at the Phase 3 Red base; the Red files import only existing modules)
 handoff: |
-  Order for Phase 3: Red makes the guard commit first (fixtures as data, test, hash JSON generated at the unchanged templates; guard mutants P3G1-P3G13 and the
-  branch proof), then the Red commit (renderer, activity, print-rules, pin tests, template-source helper, and the 5 switched tests; scratch reference; mutants
-  P3R1-P3R30 and P3E1-P3E3). Green then does the split (byte-slice script, recipe B), the renderer, the two shared partials, the print check script, and runs
+  Order for Phase 3: Red makes the guard commit first (fixtures as data, test, hash JSON generated at the unchanged templates; guard mutants P3G1-P3G14 and the
+  branch proof), then the Red commit (renderer, activity, answer-key, print-rules, pin tests, template-source helper, and the 5 switched tests; scratch reference; mutants
+  P3R1-P3R41 and P3E1-P3E3). Green then does the split (byte-slice script, recipe B), the renderer, the two shared partials, the print check script, and runs
   REAL_COMPARE and PRINT_CHECK. The review pass covers A, B, C and one browser rerun. Task 8 holds the manual record of test-strategy.md 6.14.
-  Orchestrator actions: (1) amend the 5 plan lines of test-strategy.md 6.4; (2) capture phase_base_sha as stated in capture_point, then guard_sha and red_sha;
-  (3) route Red and Green to Claude (P3-D11); (4) optionally reverse a default P3-D1 to P3-D16 before Red starts; (5) add the five tech-debt candidates above;
+  Orchestrator actions: (1) the plan lines of test-strategy.md 6.4 are amended in the amendment commit, and the answer key filter is in scope (P3-D17 secondary key page, P3-D18 answerKeyEntry; reversible before Red); (2) capture phase_base_sha as stated in capture_point, then guard_sha and red_sha;
+  (3) route Red and Green to Claude (P3-D11); (4) optionally reverse a default P3-D1 to P3-D18 before Red starts; (5) the Phase 3 checkpoint role adds the five tech-debt candidates of test-strategy.md section 9 item 8 (the answer-key candidate moved into scope);
   (6) while the Red window is open run PROJECT_TESTS with RED_WINDOW_EXCLUDE; (7) run each heavy command in ONE heavy-run wrapper and stage by explicit path
   (never dashboard/AGENTS.md or dashboard/raw.json).
 END_MEASURE_AGENT_RESULT
