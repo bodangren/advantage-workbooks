@@ -43,17 +43,22 @@ UX and rules:
 
 Phase 1 phase_base_sha 8151159cca271e761c5ddd50fa35ab44a9ddf944, captured right after the strategy commit and before Task 1 edits a file outside measure/; immutable.
 
-## Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c]
+## Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c] [checkpoint: ff076d32]
 
 - [x] Task: Open `dashboard/lib/workbook-schema.ts`. Add the optional `section_order` field and the `LESSON_SECTION_IDS` list as the spec defines them (13 lesson section ids plus `crossword`, `word-search`; minimum 1 entry; no duplicates). Run `npx tsc --noEmit`. (commit 099150f891609ac71576b26f14ed67518d15a382)
-  - Evidence: tsc exit 0; eslint lib/workbook-schema.ts exit 0; vitest --changed c9625ba5 exit 0 (19 files / 187 tests); tsx probe (absent parses deep-equal, ['intro'] invalid_value at ['section_order',0], duplicate fails); log measure/runs/advanced_layout_component_customization_20260408/jr-green-p1-t1-c9625ba5.log.
+  - Evidence: tsc exit 0; eslint lib/workbook-schema.ts exit 0; vitest --changed c9625ba5 exit 0 (test counts in the log); tsx probe (absent parses deep-equal, ['intro'] invalid_value at ['section_order',0], duplicate fails); log measure/runs/advanced_layout_component_customization_20260408/jr-green-p1-t1-c9625ba5.log.
 - [x] Task: In the same file, add `export type VocabularyItem = z.infer<typeof VocabularyItemSchema>`. (commit b9b3ace3)
   - Evidence: impl commit b9b3ace3 (one added line); GREEN_TEST_COMMAND exit 0; `npx tsc --noEmit` exit 0; eslint on the touched schema and the two Red test files exit 0.
 - [x] Task: Write a Vitest test in `dashboard/__tests__/section-order-schema.test.ts`. Assert that a lesson without `section_order` parses with success. Assert that a lesson with a valid `section_order` parses and that `result.data.section_order` equals the input array. Assert that an unknown id, a duplicate id, and an empty array each fail. (commit b9b3ace3)
   - Evidence: Red commit 968d423a holds the guard tests (byte-equal to Green HEAD, verified by git diff); GREEN_TEST_COMMAND exit 0 and PROJECT_TESTS exit 0 on this HEAD. Log: measure/runs/advanced_layout_component_customization_20260408/jr-green-p1-b681f72c.log.
 - [x] Task: Confirm that `dashboard/lib/lesson-generator.ts` stays unchanged. Under zod 4.6.7, `zodToJsonSchema(WorkbookLessonSchema)` returns an empty `$schema` stub, so no assertion on the embedded schema text can pass. Assert tests AI1 to AI4 of `test-strategy.md` in `dashboard/__tests__/section-order-ai-schema.test.ts`: the round trip through the mocked generator, the rejection of bad values, no invented field, and the native `z.toJSONSchema` output. Run `npm run lint` and `npx tsc --noEmit`. The empty schema is a tech-debt row. (commit b9b3ace3)
   - Evidence: Red commit 968d423a holds the AI tests (byte-equal to Green HEAD, verified by git diff); `dashboard/lib/lesson-generator.ts` unchanged (empty diff vs phase base and worktree); GREEN_TEST_COMMAND exit 0, `npx tsc --noEmit` exit 0, and `npm run lint` matches the base problem list. Log: measure/runs/advanced_layout_component_customization_20260408/jr-green-p1-b681f72c.log.
-- [ ] Task: Measure — User Manual Verification 'Phase 1: Schema Extension & Backward Compatibility Guard' (Protocol in workflow.md)
+- [x] Task: Measure — User Manual Verification 'Phase 1: Schema Extension & Backward Compatibility Guard' (Protocol in workflow.md) (commit ff076d32778357d01812a1ed2bded1f293c63d05)
+  - Evidence: phase acceptance PASS at f23a043d, `measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p1-f23a043d.json` (log `.log` beside it).
+  - Evidence: closeout diff checks. 0 files changed in the protected paths (`template-renderer.ts`, `templates/`, `lesson-generator.ts`, `package.json`, `package-lock.json`). The schema diff only adds (12 insertions, 0 deletions). The `section_order` grep lists only the schema and the two Phase 1 tests.
+  - Evidence: `pass_old` equals `pass_new` for the lesson files under `primary/` and `secondary/`. The counts sit in `measure/runs/advanced_layout_component_customization_20260408/jr-green-p1-checkpoint-ff076d32.log`.
+  - Evidence: converter probe labels `embedded_schema_has_lesson_title=false` and `embedded_schema_has_section_order=false` (`measure/runs/advanced_layout_component_customization_20260408/mid-red-p1-1404e3e5.log`).
+  - Evidence: tech-debt row dated 2026-12-02 for `lesson-generator.ts` (P1-D5 rows a and b) in `measure/tech-debt.md`.
 
 ## Phase 2: Activity Generators
 

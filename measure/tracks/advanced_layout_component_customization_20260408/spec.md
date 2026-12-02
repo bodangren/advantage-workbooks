@@ -63,7 +63,7 @@ The per-book wrapper sections are outside this track. They are the cover, title 
 - A lesson JSON file without the field stays valid.
 - An unknown id fails schema validation. A duplicate id fails schema validation. An empty array fails schema validation.
 - Export `export type VocabularyItem = z.infer<typeof VocabularyItemSchema>` from the same file. The generators use this type.
-- `dashboard/lib/lesson-generator.ts` embeds `WorkbookLessonSchema` through `zodToJsonSchema`. The embedded schema updates by itself. `dashboard/lib/ai-augmentor.ts` embeds `PedagogicalContentSchema` and does not change.
+- `dashboard/lib/lesson-generator.ts` embeds `WorkbookLessonSchema` through `zodToJsonSchema`. Under zod 4.6.7, that call returns an empty `$schema` stub. `lesson-generator.ts` is unchanged in this track, so the embedded schema does not gain `section_order`. The converter fix is tracked in `measure/tech-debt.md`. `dashboard/lib/ai-augmentor.ts` embeds `PedagogicalContentSchema` and does not change.
 
 ### 2. Rendering rules
 

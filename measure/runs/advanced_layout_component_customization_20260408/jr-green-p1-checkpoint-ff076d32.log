@@ -1,0 +1,58 @@
+# Phase 1 checkpoint record (User Manual Verification)
+
+role route: claude-agent/haiku
+track: advanced_layout_component_customization_20260408
+phase: Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c]
+phase_base_sha: 8151159cca271e761c5ddd50fa35ab44a9ddf944
+role_base_sha: f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e
+checkpoint commit (A): ff076d32778357d01812a1ed2bded1f293c63d05
+
+## Closeout checks (test-strategy.md section 4.6, item 1)
+
+- Protected paths changed since 8151159c (`template-renderer.ts`, `templates/`, `lesson-generator.ts`, `package.json`, `package-lock.json`): 0 files.
+- Schema diff since 8151159c: 12 insertions, 0 deletions (`dashboard/lib/workbook-schema.ts`).
+- `git grep section_order` on HEAD under `dashboard/`: the schema and the two Phase 1 tests only.
+- `git diff --check 8151159c HEAD`: clean.
+- Tracked `dashboard/` edits outside the phase: 0 files.
+
+## Count check (test-strategy.md section 4.6, item 2)
+
+- Scratch script: `/home/daniebo/.cache/alc-p1-checkpoint/count.ts`. It is outside the repo and prints counts and failing paths only.
+- Schemas: `git show 8151159c:dashboard/lib/workbook-schema.ts` (pass_old) and `git show HEAD:dashboard/lib/workbook-schema.ts` (pass_new). HEAD is ff076d32. The schema file has not changed since f23a043d.
+- Files: `*.json` under `primary/` and `secondary/`, excluding the 6 `project.json` files, which are not lessons.
+- Command (one heavy-run job): `TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && npx tsx /home/daniebo/.cache/alc-p1-checkpoint/count.ts'`
+- Exit: 0.
+- Output:
+
+pass_old=73
+pass_new=73
+total=73
+disagree=0
+
+- No failing paths were printed. pass_old equals pass_new.
+
+## Probe labels (test-strategy.md section 4.3)
+
+- embedded_schema_has_lesson_title: false (`mid-red-p1-1404e3e5.log`)
+- embedded_schema_has_section_order: false (`mid-red-p1-1404e3e5.log`; also `strategy-p1-015c76cb.log` and `phase-acceptance-p1-f23a043d.log`)
+
+## Review follow-ups
+
+- Review A F1 (record drift): the pinned count on plan.md Task 1 evidence is replaced with a log reference. No pinned count remains in plan.md.
+- Review A F2 (status values): earlier logs use `status: pass` (`jr-green-p1-t1-c9625ba5.log:19`, `mid-red-p1-1404e3e5.log:64`) and `status: done` (`jr-green-p1-b681f72c.log:75`). Those logs stay unchanged. This log uses `status: complete`.
+- Review C (2 Nits): one tech-debt row dated 2026-12-02 in `measure/tech-debt.md`. It covers the inline editor error (Phase 4) and the missing descriptions on `LESSON_SECTION_IDS` and `VocabularyItem`.
+- Spec claim: `spec.md` no longer says the embedded AI schema updates by itself. It states the empty zod 4.6.7 stub and points to the tech-debt row.
+- Tech-debt: the two P1-D5 rows are merged into one row dated 2026-12-02. The file has 50 lines.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c]
+commits: ff076d32778357d01812a1ed2bded1f293c63d05 (checkpoint, reviews and phase acceptance); records commit on master, message `measure: Phase 1 checkpoint records (track_id: advanced_layout_component_customization_20260408)`
+tests_run: count script pass_old=73, pass_new=73, total=73, exit 0; no failing paths
+files_changed: measure/runs/advanced_layout_component_customization_20260408/review-a-p1-f23a043d.json, review-a-p1-f23a043d.log, review-c-p1-f23a043d.json, review-c-p1-f23a043d.log, phase-acceptance-p1-f23a043d.json, phase-acceptance-p1-f23a043d.log, jr-green-p1-checkpoint-ff076d32.log; measure/tracks/advanced_layout_component_customization_20260408/plan.md, spec.md; measure/tech-debt.md
+plan_updates: plan.md Manual Verification task [x] with commit ff076d32 and evidence; Phase 1 heading tagged [checkpoint: ff076d32]; Task 1 pinned count replaced with a log reference; spec.md embedded-schema claim corrected
+known_failures: none in Phase 1 scope; full lint exit 1 on the documented base list outside this track; embedded AI schema is an empty zod 4.6.7 stub (tech-debt row 2026-12-02)
+handoff: Phase 1 manual verification is closed. pass_old equals pass_new (73 of 73). Tech-debt has the merged P1-D5 row and the Review C row. Phase 2 starts next under the orchestrator's order.
+END_MEASURE_AGENT_RESULT
