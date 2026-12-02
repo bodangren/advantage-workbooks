@@ -1,0 +1,236 @@
+measure mid-red Phase 3 (role_base_sha 3ad57e68, phase_base_sha 3ad57e68)
+Track advanced_layout_component_customization_20260408, route claude-agent/sonnet. Date 2026-12-03.
+
+Commits
+- marker commit 7055bdf2: phase_base_sha and Red start in plan.md.
+- guard_sha: 5f9f5ebc2149264c324d8b3fb12325338f9a7ee4
+- red_sha: dc77bda9ce6c0f1ea8da8733bfafddb694e02b1b
+- git diff --stat 3ad57e68 guard_sha over dashboard/templates, dashboard/lib/template-renderer.ts and dashboard/lib: 0 files.
+- The three guard files have no diff between guard_sha and red_sha.
+- No product file, template, partial or renderer was written in the repo.
+
+Guard (test-strategy 6.6)
+guard_keys: 17
+hash_file_sha256: 08866406e41f09777d870935c949137a883c939a0b6ca98669da2dc53fe50034
+Hash file made by a scratch script (~/.cache/alc-p3-red/gen-hashes.mts) at the unchanged templates. Two runs in separate processes gave equal files (cmp exit 0).
+Cases: FULL, SPARSE, ABSENT and LEGACY each in primary, secondary, chibi-quest; FULL with headerStrip in each of the three; renderMultipleLessons([FULL, SPARSE]) for primary and secondary (firstLessonNumber 12 and a strip).
+LEGACY was added to the strategy lessons to reach the picture fallback branches (no article_images, a legacy article_image_url string).
+The secondary template has no header_strip tag, so FULL-strip/secondary and FULL/secondary have one hash. This is the base behaviour.
+branch_total_primary: 79
+branch_hit_primary: 79
+branch_total_secondary: 42
+branch_hit_secondary: 42
+GUARD_TEST_COMMAND at the base: exit 0, all tests pass.
+Guard mutants P3G1 to P3G14 (scratch copy of the unsplit tree), each must fail only its keys:
+P3G1 exit=1 failed_keys=11 killed-expected
+P3G2 exit=1 failed_keys=6 killed-expected
+P3G3 exit=1 failed_keys=11 killed-expected
+P3G4 exit=1 failed_keys=5 killed-expected
+P3G5 exit=1 failed_keys=5 killed-expected
+P3G6 exit=1 failed_keys=11 killed-expected
+P3G7 exit=1 failed_keys=11 killed-expected
+P3G8 exit=1 failed_keys=2 killed-expected
+P3G9 exit=1 failed_keys=1 killed-expected
+P3G10 exit=1 failed_keys=0 killed-expected
+P3G11 exit=1 failed_keys=2 killed-expected
+P3G12 exit=1 failed_keys=8 killed-expected
+P3G13 exit=1 failed_keys=3 killed-expected
+P3G14 exit=1 failed_keys=6 killed-expected
+guard_mutant_rows: 14
+guard_mutants_survived: 0
+guard_mutants_wrong_key_set: 0
+
+Red commit
+Files: fixtures section-order-render-lessons.ts, section-order-html.ts, template-source.ts; tests section-order-renderer, section-order-activities, section-order-answer-key, section-order-print-rules; lib/exporters/__tests__/section-order-ignored.test.ts; the five switched tests (chibi-quest-kit, chibi-quest-page-flow, chibi-quest-picture-keep, chibi-quest-step-names, print-transparency).
+The five switched tests change only the read expression and one import line. git diff -U0 3ad57e68 red_sha over them shows 0 changed lines that hold expect(, it( or describe(.
+RED_TEST_COMMAND at the base: exit 1. Every failure is an AssertionError. No skip, no import error, no syntax error.
+Per file at the base (pass / fail): section-order-regression 23 / 0; section-order-ignored 3 / 0; section-order-renderer 5 / 34; section-order-activities 3 / 16; section-order-answer-key 5 / 10; section-order-print-rules 1 / 3.
+Passing groups at the base, as the strategy says: guard, exporter pin, R5, R7 determinism, R10, T0, R13 (a), (f), (h), AK1, and the PR2 control.
+The five switched tests pass at the base (exit 0, 5 files).
+Failing groups at the base (names, each variant counted once):
+- AK answerKeyEntry AK2 gives null when no answer of a printed section remains
+- AK answerKeyEntry AK3 keeps one answer group for each section
+- AK answerKeyEntry AK4 leaves unprinted answers out of the book key
+- AK answerKeyEntry AK5 leaves unprinted answers out of the print path
+- AK answerKeyEntry AK6 does not throw on a bad list
+- R13 secondary answer key page (b) shows only Multiple Choice for the article and the comprehension check
+- R13 secondary answer key page (c) shows Vocabulary and Sentence for the two practice sections, and no MC marker
+- R13 secondary answer key page (d) shows only Sentence Practice for the sentence practice section
+- R13 secondary answer key page (e) omits the key page when no block remains, and keeps the translation page last
+- R13 secondary answer key page (g) keeps the Multiple Choice block for a listed section with empty answer data
+- chibi-quest R1 renders only the listed sections, in the listed order
+- chibi-quest R11 gives each lesson of one renderMultipleLessons call its own list
+- chibi-quest R12 builds a block of one section for each id, with number 1
+- chibi-quest R12 builds a list from its blocks, joined in order, with the slot number
+- chibi-quest R2 keeps the slot of a section with empty content
+- chibi-quest R2 numbers the sections from 1 in the rendered order
+- chibi-quest R4 keeps the lesson header and the end pages in place
+- chibi-quest R6 renders the two new pages only when they are listed
+- chibi-quest R8 throws an Error that names an unknown id, before any HTML returns
+- chibi-quest R8b gives the default order for undefined and null, and throws for an empty list
+- chibi-quest T1 prints the crossword as numbered cells, black cells, and clues, with no answer
+- chibi-quest T2 prints the word search as a 15 by 15 grid with its word list
+- chibi-quest T3 keeps hostile clue text as text
+- chibi-quest T4 gives the same pages for the same lesson, whatever the time or the lesson number
+- chibi-quest T5 prints a header and no grid for an empty vocabulary, and keeps the number slot
+- classic R1 renders only the listed sections, in the listed order
+- classic R11 gives each lesson of one renderMultipleLessons call its own list
+- classic R12 builds a block of one section for each id, with number 1
+- classic R12 builds a list from its blocks, joined in order, with the slot number
+- classic R2 keeps the slot of a section with empty content
+- classic R2 numbers the sections from 1 in the rendered order
+- classic R4 keeps the lesson header and the end pages in place
+- classic R6 renders the two new pages only when they are listed
+- classic R8 throws an Error that names an unknown id, before any HTML returns
+- classic R8b gives the default order for undefined and null, and throws for an empty list
+- classic T1 prints the crossword as numbered cells, black cells, and clues, with no answer
+- classic T2 prints the word search as a 15 by 15 grid with its word list
+- classic T3 keeps hostile clue text as text
+- classic T4 gives the same pages for the same lesson, whatever the time or the lesson number
+- classic T5 prints a header and no grid for an empty vocabulary, and keeps the number slot
+- determinism and cache R7 reloads partials in development, keeps them in production, and clears them
+- partial files R9 holds the expected partial files
+- partial print rules PR1 finds the partials folder with its 28 files
+- partial print rules PR2 keeps every partial free of transparency, shadow, filter, gradient, and dashed rounded boxes
+- partial print rules PR3 keeps the two shared partials ASCII only, with no triple-stash and no script
+- primary comprehension header R3 prints the section number, not the question number: chibi-quest
+- primary comprehension header R3 prints the section number, not the question number: classic
+- secondary R1 renders only the listed sections, in the listed order
+- secondary R11 gives each lesson of one renderMultipleLessons call its own list
+- secondary R12 builds a block of one section for each id, with number 1
+- secondary R12 builds a list from its blocks, joined in order, with the slot number
+- secondary R2 keeps the slot of a section with empty content
+- secondary R2 numbers the sections from 1 in the rendered order
+- secondary R4 keeps the lesson header and the end pages in place
+- secondary R6 renders the two new pages only when they are listed
+- secondary R8 throws an Error that names an unknown id, before any HTML returns
+- secondary R8b gives the default order for undefined and null, and throws for an empty list
+- secondary T1 prints the crossword as numbered cells, black cells, and clues, with no answer
+- secondary T2 prints the word search as a 15 by 15 grid with its word list
+- secondary T3 keeps hostile clue text as text
+- secondary T4 gives the same pages for the same lesson, whatever the time or the lesson number
+- secondary T5 prints a header and no grid for an empty vocabulary, and keeps the number slot
+- the seed is the exact lesson title T4 gives each title its own puzzle, equal to its own generator call
+
+Reference and mutants (scratch, outside the repo)
+Reference path: ~/.cache/alc-p3-red/ref/dashboard (built by make-ref.mjs from a git archive of the phase base; the split by split.mjs, a byte-slice script).
+sha256 prefix of make-ref.mjs: ce34e851b50dba14; split.mjs: fa8755c401ed2eb3; ref-mutants.mjs: f96c38a5f713aac0; guard-mutants.mjs: a5e15c33efe71436.
+The reference split uses recipe B and gives all 17 guard hashes byte-equal at the first run.
+reference_exit: 0 (six Red files and the five switched tests, with the final test files)
+real_lesson_files: 73
+real_cases: 219
+real_errors: 0
+real_mismatch: 0 (base vs base second run, base vs repo HEAD, base vs reference)
+digest of real compare output (base and reference, equal): f5b31613088c7bf166ba1664232eda31fc9c729bca9c2a9eaafe32a999beb893
+Thai hits in the two real compare outputs: 0
+Mutants on the reference (first failing test, --bail 1 run; the first failing test is the first in file order):
+P3R1 exit=1 killed first="section-order-renderer.test.ts: section order renderer: classic R1 renders only the listed sections, in the listed order"
+P3R2 exit=1 killed first="section-order-renderer.test.ts: section order renderer: classic R2 numbers the sections from 1 in the rendered order"
+P3R3 exit=1 killed first="section-order-renderer.test.ts: section order renderer: classic R2 keeps the slot of a section with empty content"
+P3R4 exit=1 killed first="section-order-renderer.test.ts: section order renderer: classic R2 numbers the sections from 1 in the rendered order"
+P3R5 exit=1 killed first="section-order-renderer.test.ts: section order renderer: classic R4 keeps the lesson header and the end pages in place"
+P3R6 exit=1 killed first="section-order-renderer.test.ts: section order renderer: classic R4 keeps the lesson header and the end pages in place"
+P3R7 exit=1 killed first="section-order-renderer.test.ts: section order renderer: classic R1 renders only the listed sections, in the listed order"
+P3R8 exit=1 killed first="section-order-renderer.test.ts: section order renderer: classic R5 renders the 13 titles in order without a list"
+P3R9 exit=1 killed first="section-order-renderer.test.ts: section order renderer: classic R2 numbers the sections from 1 in the rendered order"
+P3R10 exit=1 killed first="section-order-renderer.test.ts: section order renderer: determinism and cache R7 reloads partials in development, keeps them in production, "
+P3R11 exit=1 killed first="section-order-renderer.test.ts: section order renderer: determinism and cache R7 reloads partials in development, keeps them in production, "
+P3R11b exit=1 killed first="section-order-renderer.test.ts: section order renderer: determinism and cache R7 reloads partials in development, keeps them in production, "
+P3R12 exit=1 killed first="section-order-renderer.test.ts: section order renderer: classic R8 throws an Error that names an unknown id, before any HTML returns"
+P3R13 exit=1 killed first="section-order-renderer.test.ts: section order renderer: classic R8 throws an Error that names an unknown id, before any HTML returns"
+P3R14 exit=1 killed first="section-order-renderer.test.ts: section order renderer: classic R8b gives the default order for undefined and null, and throws for an empty "
+P3R15 exit=1 killed first="section-order-renderer.test.ts: section order renderer: classic R8b gives the default order for undefined and null, and throws for an empty "
+P3R16 exit=1 killed first="section-order-renderer.test.ts: section order renderer: classic R11 gives each lesson of one renderMultipleLessons call its own list"
+P3R17 exit=1 killed first="section-order-renderer.test.ts: section order renderer: book-level pages R10 leaves the book pages unchanged by section_order"
+P3R18 exit=1 killed first="section-order-renderer.test.ts: section order renderer: classic R12 builds a list from its blocks, joined in order, with the slot number"
+P3R19 exit=1 killed first="section-order-activities.test.ts: activity pages: classic T1 prints the crossword as numbered cells, black cells, and clues, with no answer"
+P3R20 exit=1 killed first="section-order-activities.test.ts: activity pages: classic T1 prints the crossword as numbered cells, black cells, and clues, with no answer"
+P3R21 exit=1 killed first="section-order-activities.test.ts: activity pages: classic T1 prints the crossword as numbered cells, black cells, and clues, with no answer"
+P3R21b exit=1 killed first="section-order-activities.test.ts: activity pages: classic T1 prints the crossword as numbered cells, black cells, and clues, with no answer"
+P3R21c exit=1 killed first="section-order-activities.test.ts: activity pages: classic T1 prints the crossword as numbered cells, black cells, and clues, with no answer"
+P3R22 exit=1 killed first="section-order-activities.test.ts: activity pages: classic T1 prints the crossword as numbered cells, black cells, and clues, with no answer"
+P3R23 exit=1 killed first="section-order-activities.test.ts: activity pages: classic T3 keeps hostile clue text as text"
+P3R24 exit=1 killed first="section-order-activities.test.ts: activity pages: classic T2 prints the word search as a 15 by 15 grid with its word list"
+P3R25 exit=1 killed first="section-order-activities.test.ts: activity pages: classic T2 prints the word search as a 15 by 15 grid with its word list"
+P3R25b exit=1 killed first="section-order-activities.test.ts: activity pages: classic T2 prints the word search as a 15 by 15 grid with its word list"
+P3R26 exit=1 killed first="section-order-activities.test.ts: activity pages: classic T1 prints the crossword as numbered cells, black cells, and clues, with no answer"
+P3R26b exit=1 killed first="section-order-activities.test.ts: activity pages: the seed is the exact lesson title T4 gives each title its own puzzle, equal to its own ge"
+P3R26c exit=1 killed first="section-order-activities.test.ts: activity pages: classic T1 prints the crossword as numbered cells, black cells, and clues, with no answer"
+P3R27 exit=1 killed first="section-order-activities.test.ts: activity pages: classic T5 prints a header and no grid for an empty vocabulary, and keeps the number slot"
+P3R27b exit=1 killed first="section-order-activities.test.ts: activity pages: classic T5 prints a header and no grid for an empty vocabulary, and keeps the number slot"
+P3R28 exit=1 killed first="section-order-print-rules.test.ts: partial print rules PR2 keeps every partial free of transparency, shadow, filter, gradient, and dashed ro"
+P3R28b exit=1 killed first="section-order-print-rules.test.ts: partial print rules PR3 keeps the two shared partials ASCII only, with no triple-stash and no script"
+P3R29 exit=1 killed first="section-order-print-rules.test.ts: partial print rules PR3 keeps the two shared partials ASCII only, with no triple-stash and no script"
+P3R30 exit=1 killed first="section-order-activities.test.ts: activity pages: classic T1 prints the crossword as numbered cells, black cells, and clues, with no answer"
+P3R31 exit=1 killed first="section-order-answer-key.test.ts: R13 secondary answer key page (b) shows only Multiple Choice for the article and the comprehension check"
+P3R32 exit=1 killed first="section-order-answer-key.test.ts: R13 secondary answer key page (b) shows only Multiple Choice for the article and the comprehension check"
+P3R33 exit=1 killed first="section-order-answer-key.test.ts: R13 secondary answer key page (e) omits the key page when no block remains, and keeps the translation page"
+P3R34 exit=1 killed first="section-order-answer-key.test.ts: R13 secondary answer key page (f) keeps the fixed block order for the reversed full list"
+P3R35 exit=1 killed first="section-order-answer-key.test.ts: R13 secondary answer key page (b) shows only Multiple Choice for the article and the comprehension check"
+P3R36 exit=1 killed first="section-order-answer-key.test.ts: R13 secondary answer key page (g) keeps the Multiple Choice block for a listed section with empty answer d"
+P3R37 exit=1 killed first="section-order-answer-key.test.ts: AK answerKeyEntry AK2 gives null when no answer of a printed section remains"
+P3R38 exit=1 killed first="section-order-answer-key.test.ts: AK answerKeyEntry AK3 keeps one answer group for each section"
+P3R38b exit=1 killed first="section-order-answer-key.test.ts: AK answerKeyEntry AK2 gives null when no answer of a printed section remains"
+P3R39 exit=1 killed first="section-order-answer-key.test.ts: AK answerKeyEntry AK1 gives today's entry without a list, and for undefined and null"
+P3R39b exit=1 killed first="section-order-answer-key.test.ts: AK answerKeyEntry AK1 gives today's entry without a list, and for undefined and null"
+P3R40 exit=1 killed first="section-order-answer-key.test.ts: AK answerKeyEntry AK2 gives null when no answer of a printed section remains"
+P3R41 exit=1 killed first="section-order-answer-key.test.ts: AK answerKeyEntry AK6 does not throw on a bad list"
+P3R41b exit=1 killed first="section-order-answer-key.test.ts: AK answerKeyEntry AK6 does not throw on a bad list"
+P3E1 exit=1 killed first="section-order-ignored.test.ts: digital exports ignore section_order E1 gives the same standalone HTML with and without section_order"
+P3E2 exit=1 killed first="section-order-ignored.test.ts: digital exports ignore section_order E2 gives the same SCORM entries with and without section_order"
+P3E3 exit=1 killed first="section-order-ignored.test.ts: digital exports ignore section_order E3 prints no new activity page and no section_order text"
+mutant_rows: 55
+mutants_survived: 0
+Notes on the table:
+- The first run of P3R11 as first written (remove the early return) survived. It was an equal mutant: the compiled template cache returns before the partial registration. It was rewritten to re-register partials on a cached production render, and it died at R7.
+- P3R13 is killed by an added R8 assertion. A plain-object allow-list lets constructor pass, but Handlebars then fails with its own missing-partial error that names the id. R8 now also requires that the message is not a missing-partial error.
+- Sub-variants have a letter suffix (P3R11b, P3R21b, P3R21c, P3R25b, P3R26b, P3R26c, P3R27b, P3R28b, P3R38b, P3R39b, P3R41b).
+
+Checks
+- PROJECT_TESTS with RED_WINDOW_EXCLUDE: exit 0. Excludes: __tests__/section-order-renderer.test.ts, __tests__/section-order-activities.test.ts, __tests__/section-order-answer-key.test.ts, __tests__/section-order-print-rules.test.ts (plus node_modules and e2e, which the config excludes by default). Full suite in one run. The guard, the exporter pin and the five switched tests ran in it.
+- tsc --noEmit: exit 0 at the Red commit (the Red files import only existing modules).
+- eslint --max-warnings 0 on every new or changed test and fixture file: exit 0.
+- SKIP_GREP_P3: exit 1, no output. THAI_GREP_P3: exit 1, no output. ASCII_GREP_P3: exit 1, no output. RANDOM_CONTROL: exit 0. THAI_CONTROL: 1 for each template. HBS_FIND: no output. RESIDUE_CHECK: no output.
+- npm run lint was not run in this round. The lint gate of the base list stays for Green.
+
+Contract choices of the Red author (P3-D1 names kept)
+- Table classes crossword-grid and word-search-grid; clue lists crossword-clues-across and crossword-clues-down; word list word-search-words; titles Crossword Puzzle and Word Search.
+- Each clue is one li element inside its list. The number leads the text, and a dot or a bracket may follow. The word list holds one li per word. A white crossword cell holds its number or nothing (digits only); a black cell is td.black.
+- Section header: a .section-header element that holds h2.section-title and .section-icon, inside .workbook-container. The new partials must use these classes.
+- The icon number is the only text that the composition test (R12) rewrites. It matches a tag with the class section-icon, then digits, then the next tag. Blocks join with one blank line, as the base template does. The text after the last block is ignored.
+- A thrown error for an unknown id must name the id and must not be the Handlebars missing-partial error. The error for [] or a non-array must name section_order.
+- Guard fixtures keep section_order as an own property set to undefined for ABSENT.
+- renderLessonTemplate and renderMultipleLessons read process.cwd() for templates and partials at call time (R7 mocks process.cwd).
+- R7 expects: development re-reads partials on each render; production keeps the first read; clearTemplateCache() clears partials too.
+- answerKeyEntry keeps all six keys in its default entry. A filtered group is set to undefined.
+
+Red gate checklist (strategy 6.14)
+- Guard commit first, with 0 template or renderer diff: pass.
+- GUARD_TEST_COMMAND exit 0 at the base; guard mutants and branch proof complete; pin and five switched tests pass: pass.
+- Groups marked Fails fail on assertions, no skip, no import or syntax error: pass.
+- reference_exit 0, real_mismatch 0, every mutant row non-zero: pass.
+- PROJECT_TSC exit 0; SKIP, THAI and ASCII greps pass: pass.
+- No product file written by the Red role: pass.
+
+Handoff for Green
+- guard_sha 5f9f5ebc2149264c324d8b3fb12325338f9a7ee4; red_sha dc77bda9ce6c0f1ea8da8733bfafddb694e02b1b. Green may not edit the guard files or any Red test file.
+- red_test_command: cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-answer-key.test.ts __tests__/section-order-print-rules.test.ts lib/exporters/__tests__/section-order-ignored.test.ts --maxWorkers=1
+- Green writes its own partials, renderer and key filter. It may reuse the split script as a tool. The Red reference stays in ~/.cache/alc-p3-red/ and never enters the repo.
+- Green must also run REAL_COMPARE, PRINT_CHECK, the Phase 3 greps and the split report, and remove RED_WINDOW_EXCLUDE.
+- Secondary answer key (P3-D17): the three blocks and the page follow the printed sections; an omitted page leaves no forced page break.
+- The tests cannot prove page fit. The print check (task 9) is the only proof.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: 3
+baseline_sha: 3ad57e6806e8650a13f524502e4d990939af0ff9
+role_base_sha: 3ad57e6806e8650a13f524502e4d990939af0ff9
+commits: 5f9f5ebc2149264c324d8b3fb12325338f9a7ee4 (guard); dc77bda9ce6c0f1ea8da8733bfafddb694e02b1b (Red tests); evidence commit with plan.md and this log follows
+tests_run: GUARD_TEST_COMMAND exit 0; RED_TEST_COMMAND exit 1 (assertion failures only; guard and exporter pin pass); five switched tests exit 0; scratch reference exit 0; 14 guard mutants and 55 reference mutant rows all killed; PROJECT_TESTS with RED_WINDOW_EXCLUDE exit 0; tsc exit 0; eslint on all new and changed test files exit 0
+files_changed: dashboard/__tests__/fixtures/section-order-lessons.ts; dashboard/__tests__/fixtures/section-order-hashes.json; dashboard/__tests__/section-order-regression.test.ts; dashboard/__tests__/fixtures/section-order-render-lessons.ts; dashboard/__tests__/fixtures/section-order-html.ts; dashboard/__tests__/fixtures/template-source.ts; dashboard/__tests__/section-order-renderer.test.ts; dashboard/__tests__/section-order-activities.test.ts; dashboard/__tests__/section-order-answer-key.test.ts; dashboard/__tests__/section-order-print-rules.test.ts; dashboard/lib/exporters/__tests__/section-order-ignored.test.ts; dashboard/__tests__/chibi-quest-kit.test.ts; dashboard/__tests__/chibi-quest-page-flow.test.ts; dashboard/__tests__/chibi-quest-picture-keep.test.ts; dashboard/__tests__/chibi-quest-step-names.test.ts; dashboard/__tests__/print-transparency.test.ts; measure plan.md and this log
+plan_updates: Phase 3 heading carries [phase_base_sha: 3ad57e68]; the six Red tasks are [x] with a commit and one evidence line each; the split task is [~] as the Green handoff
+known_failures: RED_TEST_COMMAND exit 1 on assertion failures in the renderer, activities, answer-key and print-rules files (expected true Red, no partials, no renderer change, no key filter yet); no other failure
+handoff: guard_sha 5f9f5ebc2149264c324d8b3fb12325338f9a7ee4; red_sha dc77bda9ce6c0f1ea8da8733bfafddb694e02b1b; guard_keys 17; red_test_command is the six-file vitest command above; mutant table result 55 of 55 reference rows and 14 of 14 guard rows killed; tsc exit 0 at the Red base; Green must keep the guard and Red test files byte-equal and reach all six files green plus REAL_COMPARE, PRINT_CHECK and the greps
+END_MEASURE_AGENT_RESULT
