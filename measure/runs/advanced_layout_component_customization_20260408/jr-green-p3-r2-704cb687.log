@@ -1,0 +1,53 @@
+measure jr-green Phase 3 remediation r2 (role_base_sha 704cb68760e6b17b0b69692de48c9bf6023e53f3, phase_base_sha 3ad57e68)
+Track advanced_layout_component_customization_20260408. Route opencode-go/muse-spark-1.3-contributor.
+Date 2026-12-03. No coder delegated. The review pass at 704cb687 found two blocking
+wrong-output defects (W1 answer in clue, W2 clues split from the grid); both are fixed below
+in one bounded remediation. Review B passes with no blocking findings.
+
+Work (implementation commit 19b5dd8a666d6b6e950f28e10d6db97fe8c74d2f)
+Message: fix(templates): crossword clues hide the answer and print with the grid (track_id: advanced_layout_component_customization_20260408). 4 files: template-renderer.ts (M), shared/crossword.html (M), print-check script (M), section-order-clue-mask.test.ts (A).
+
+W1 (Review A F1): definition contains its answer word.
+- Fix in crosswordView: each vocabulary item is copied with maskAnswerInDefinition(word, definition) before generateCrossword. The mask replaces every case-insensitive token that starts with the word at a word boundary with `____` (dog, Dog, dogs). The grid depends only on the words, so the grid and the seed stay unchanged; clues still render through escaped {{clue}} and the generator still cuts at 60 characters. No change in dashboard/lib/activities/*.
+- New test dashboard/__tests__/section-order-clue-mask.test.ts (English only, pure ASCII, no template text): in primary, secondary, and chibi-quest, no clue li contains its answer word (case-insensitive), masked clues contain blanks, and the masked grid equals the unmasked grid (same title, clean definitions) by black-cell sets and printed numbers.
+- No Red test pins the dark fill or the clue placement (grep over the Red files shows only the td.black class check and selector-based clue reads). T1 still passes because the REORDER fixture holds no self-mention (masking is a no-op there); T3 still passes for the same reason.
+
+W2 (Review C blocker; spec acceptance: a page with a crossword grid and across and down clues).
+- Shared crossword partial rewritten (byte script, ASCII only, no Thai): the section header, the grid, and both clue lists sit in ONE keep-together activity-keep block; Across and Down print side by side in two table-cell columns. Ink: td.black keeps its class but prints no fill and no border (white entry cells keep their 0.3 mm border). Numbers print at 7pt with an inset. The word-search partial is unchanged. Print-rule scan stays clean (no rgba, opacity, shadow, filter, gradient, transparent keyword).
+- crosswordCellMm sizes the cell from the content box (170 by 245 mm): width term 170/cols capped at 8; height term (245 - 22 header - clue estimate)/rows with a 5 mm floor, where the clue estimate uses the longer list (10 mm heading + 5 mm per line, 38 chars per line). The floor applies only to the height term, so a 37-column grid still fits the width (4.59 mm cells).
+- The td font is 7pt with line-height 1 so rows equal the cell size; measured row heights confirm (tall 35 rows at 175.2 mm).
+
+Print script changes.
+- C7: true only when every clue li of a crossword sits on the same printed page as its grid table (false when the crossword is listed but no table is found). One-line proof that C7 is false on the old HEAD: review-c evidence (main chibi-quest grid page 11, all 15 clues on page 12), reproduced by the K4 control below.
+- C6 tightened (Review A F4): the header on the grid page must carry the crossword or word-search title of that table and sit inside the page content box.
+- K1 now requires !C2 && !C3 && !C7 (C6 correctly passes there: the matching header stays on the grid start page; the breakage is fit and placement).
+- K4 (new): string surgery adds data-break-before="page" to the main lesson's clue block, reproducing the reviewed defect (grid page vs clue page). K4 passes only when C7 fails.
+- Findings while iterating: Paged.js 0.4.3 honors a forced break only through a data-break-before attribute (an inline break-before style is dropped; verified against the bundled polyfill). The secondary template has no keep-together rule, so the shared partials carry a scoped .activity-keep avoid rule. The tall fixture (18x35, 20 clues) needed 8pt clue text to keep header, grid, and clues on one 245 mm page.
+
+Gates (each in ONE heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp)
+- GREEN_TEST_COMMAND plus the new test file: exit 0, 7 files, 109 tests, 0 failed, 0 skipped. tsc exit 0 in the same chain. eslint on the renderer, answer-key, print script, and new test: --max-warnings 0, exit 0.
+- GUARD_TEST_COMMAND included above, exit 0.
+- npm run lint: exit 1 with exactly the base list (2 errors, 4 warnings in the same 4 files).
+- PROJECT_TESTS full suite in ONE run on the fix commit, no exclude: exit 0, 229 files, 4045 tests (r2-final.txt).
+- P3_AFFECTED_TESTS: all 24 files ran inside PROJECT_TESTS and pass.
+- Phase 3 greps: STEP_GREP, TRIPLE_GREP, THAI_GREP_P3 (covers the new test through the section-order-* glob), ASCII_GREP_P3 (same), SKIP_GREP_P3 all exit 1 with no output; HBS_FIND and RESIDUE_CHECK print nothing.
+- REAL_COMPARE on the fix commit: real_lesson_files 73, real_cases 219, real_errors 0, real_mismatch 0, digests equal (1a73845b911e4bb38c675c1fceb44342c4d6db156443ec0e4c333baeea6a3d12).
+- PRINT_CHECK (one heavy-run job, port 3127, scratch WORKBOOKS_ROOT): exit 0. 12 lessons x C1-C7 all pass (84 checks). Grid sizes read from the pages: main 22x24 (158.8x173.2 mm, 15 clues), wide 37x17 (170.0x78.3, 20 clues), tall 18x35 (90.2x175.2, 20 clues), big 26x32 (130.2x160.2, 20 clues); content box 170x245 in every project. K1-K4 all fail as expected. checks_failed 0, controls_failed_as_expected 4, pages_total 48, 8 screenshots, port_3127_closed: yes. Summary: print-check-p3-summary.json.
+- No Red file changed since red_sha dc77bda9; guard files unchanged since guard_sha 5f9f5ebc. Thai lines byte-identical: primary line 1556 and secondary line 1236, hashes f1ba30ff374329e1d41df35acefbf1c1b9d59166f55be4d99856aa047cb11e4a and 90b77486238fd1792f3efbc358089f066314281df10f8d416e237a8d315961fb (same as round 1).
+- Moved counts (Review A F2): six-file suite 103/103 in round 1 (109 with the new mask test in r2); PROJECT_TESTS 228 files 4039 tests in round 1 (229 files 4045 in r2); REAL_COMPARE 73 files 219 cases mismatch 0; first print check 72 checks, 3 controls, 55 pages; r2 print check 84 checks, 4 controls, 48 pages.
+
+New files for reviewers: dashboard/__tests__/section-order-clue-mask.test.ts. Changed: template-renderer.ts (masking, cell sizing, JSDoc on the three exported functions), shared/crossword.html (one-block layout, two clue columns, ink, numbers), print-check script (C7, tightened C6, K1, K4).
+
+Closeout metadata: plan.md Phase 3 tasks keep [x]; r2 evidence lines added under the renderer, partials, gate, and print-check tasks naming the fix commit; pinned test counts removed from the old evidence lines (F2). Manual Verification stays [ ] (the [~] marker used during this remediation round is reverted before the result).
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates
+commits: 19b5dd8a666d6b6e950f28e10d6db97fe8c74d2f
+tests_run: GREEN 7 files 109 tests; PROJECT_TESTS 229 files 4045 tests; REAL_COMPARE mismatch 0; PRINT_CHECK 84 checks 4 controls
+files_changed: dashboard/lib/template-renderer.ts dashboard/templates/partials/shared/crossword.html dashboard/scripts/print-check-section-order.mjs dashboard/__tests__/section-order-clue-mask.test.ts
+plan_updates: r2 evidence lines under four Phase 3 tasks naming the fix commit; pinned counts removed from three evidence lines (F2); Manual Verification left [ ]
+known_failures: none
+handoff: Both review blockers are fixed. W1: clues mask the answer word (____) with the grid unchanged; new regression test passes in all three looks. W2: header, grid, and both clue lists print in one keep-together block in two columns; cells fit the 170x245 box (main 22x24 at 158.8 mm wide, tall 18x35 at 175.2 mm tall, wide 37 columns at exactly 170.0 mm); blocked cells print white without fill; numbers at 7pt. C7 proves clues share the grid page (false on the old layout per review-c evidence and the K4 reproduction). Thai lines unchanged (hashes in this log). Gates: 109/109, full suite 229/4045, real mismatch 0, print 84/84 with K1-K4 failing as expected, port 3127 closed. Plan-evidence commit with plan.md, this log, and the refreshed print artifacts follows in the same turn. The user question from the brief: none; defaults used throughout (orchestrator defaults for W1 and W2).
+END_MEASURE_AGENT_RESULT
