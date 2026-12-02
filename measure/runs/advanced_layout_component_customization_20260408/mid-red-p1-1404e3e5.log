@@ -66,11 +66,10 @@ track: advanced_layout_component_customization_20260408
 phase: Phase 1: Schema Extension & Backward Compatibility Guard
 baseline_sha: 8151159cca271e761c5ddd50fa35ab44a9ddf944
 role_base_sha: 1404e3e591d4e2ce0d3c37b4cff57ae4dd1f273a
-red_kind: guards_plus_tsc_red
 commits: 968d423a4744a6377c5542d996e84c14b5a56950 (tests); evidence commit follows
 tests_run: red_test_command exit 0 (2 files, 54 tests, 0 skipped); red_tsc_command exit 2 (only TS2305 for VocabularyItem); eslint two new files --max-warnings 0 exit 0; mutants M1-M13 and M15 vitest exit 1, M14 tsc-only
 files_changed: dashboard/__tests__/section-order-schema.test.ts; dashboard/__tests__/section-order-ai-schema.test.ts; measure/tracks/advanced_layout_component_customization_20260408/plan.md; measure/runs/advanced_layout_component_customization_20260408/mid-red-p1-1404e3e5.log
 plan_updates: Task 3 and Task 4 marked [~] with indented Red evidence lines; Task 2 stays [ ] for Green
 known_failures: red_tsc_command exit 2, error `__tests__/section-order-schema.test.ts(8,15): error TS2305: Module '"../lib/workbook-schema"' has no exported member 'VocabularyItem'` (expected true Red for Task 2). No other failure.
-handoff: Green does Task 2 (one type export line in dashboard/lib/workbook-schema.ts), then runs red_test_command, red_tsc_command (must exit 0), full lint (equal to base list), and the full suite. Do not edit the two test files. red_test_command: cd dashboard && CI=true npx vitest run __tests__/section-order-schema.test.ts __tests__/section-order-ai-schema.test.ts --maxWorkers=1. red_tsc_command: cd dashboard && npx tsc --noEmit. Mutant table is in this log. Probe values: embedded_schema_has_lesson_title false, embedded_schema_has_section_order false.
+handoff: The failing Red command is red_tsc_command (`cd dashboard && npx tsc --noEmit`, exit 2, TS2305 for VocabularyItem). The vitest file set of red_test_command is guards that pass. Green does Task 2 (one type export line in dashboard/lib/workbook-schema.ts), then runs red_test_command, red_tsc_command (must exit 0), full lint (equal to base list), and the full suite. Do not edit the two test files. red_test_command: cd dashboard && CI=true npx vitest run __tests__/section-order-schema.test.ts __tests__/section-order-ai-schema.test.ts --maxWorkers=1. red_tsc_command: cd dashboard && npx tsc --noEmit. Mutant table is in this log. Probe values: embedded_schema_has_lesson_title false, embedded_schema_has_section_order false.
 END_MEASURE_AGENT_RESULT
