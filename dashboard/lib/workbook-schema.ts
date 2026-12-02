@@ -137,3 +137,4 @@ export const WorkbookLessonSchema = z.object({
 
 export type WorkbookLesson = z.infer<typeof WorkbookLessonSchema>;
 export type ArticleImage = z.infer<typeof ArticleImageSchema>;
+export type VocabularyItem = z.infer<typeof VocabularyItemSchema>;
