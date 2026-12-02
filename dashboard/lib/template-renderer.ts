@@ -110,15 +110,67 @@ function numberCells(grid: string[][]): Map<string, number> {
 }
 
 /**
+ * Blank the answer word in one clue definition. Every case-insensitive token that starts
+ * with the word at a word boundary (`dog`, `Dog`, `dogs`) becomes `____`. The grid depends
+ * only on the words, so the grid and the seed stay unchanged.
+ * @param word The answer word of the entry.
+ * @param definition The clue definition of the entry.
+ * @returns The definition with the answer word blanked.
+ */
+function maskAnswerInDefinition(word: string, definition: string): string {
+  const trimmed = word.trim();
+  if (!trimmed) return definition;
+  const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return definition.replace(new RegExp(`\\b${escaped}\\w*`, 'gi'), '____');
+}
+
+/**
+ * Size one crossword cell so the section block fits the content box. The block holds the
+ * section header, the grid, and the clue lists side by side; the clue height is estimated
+ * from the longer of the two lists. The width always fits; the height term keeps a 5 mm
+ * minimum for tall grids, capped at 8 mm.
+ * @param width The grid width in cells.
+ * @param height The grid height in cells.
+ * @param acrossLines The estimated clue lines of the across list.
+ * @param downLines The estimated clue lines of the down list.
+ * @returns The cell size in millimetres.
+ */
+function crosswordCellMm(width: number, height: number, acrossLines: number, downLines: number): number {
+  const CONTENT_W_MM = 170;
+  const CONTENT_H_MM = 245;
+  const HEADER_H_MM = 22;
+  const CLUE_HEAD_H_MM = 10;
+  const CLUE_LINE_H_MM = 5;
+  const CELL_MAX_MM = 8;
+  const CELL_MIN_MM = 5;
+  const clueH = CLUE_HEAD_H_MM + Math.max(acrossLines, downLines) * CLUE_LINE_H_MM;
+  const byWidth = CONTENT_W_MM / Math.max(width, 1);
+  const byHeight = (CONTENT_H_MM - HEADER_H_MM - clueH) / Math.max(height, 1);
+  return Math.min(CELL_MAX_MM, byWidth, Math.max(CELL_MIN_MM, byHeight));
+}
+
+/**
+ * Count the clue lines of one list for the cell size estimate.
+ * @param clues The clues with their printed text.
+ * @returns The estimated line count.
+ */
+function clueLineCount(clues: Array<{ clue: string }>): number {
+  const CHARS_PER_LINE = 38;
+  return clues.reduce((total, entry) => total + Math.max(1, Math.ceil(String(entry.clue).length / CHARS_PER_LINE)), 0);
+}
+
+/**
  * Build the crossword view of a lesson. The cells carry numbers but no letters (P3-D6).
- * The cell size fits the grid in the content box (P3-D14).
+ * The clue definitions hide their answer word (W1). The cell size fits the header, the
+ * grid, and the clue lists on one content page (P3-D14).
  * @param lesson The workbook lesson. The seed is the exact lesson title.
  * @returns The view for the crossword partial.
  */
 function crosswordView(lesson: WorkbookLesson) {
-  const result = generateCrossword(lesson.vocabulary, lesson.lesson_title);
+  const masked = lesson.vocabulary.map((item) => ({ ...item, definition: maskAnswerInDefinition(item.word, item.definition) }));
+  const result = generateCrossword(masked, lesson.lesson_title);
   const numbers = numberCells(result.grid);
-  const cell = Math.min(8, Math.floor((1700 / Math.max(result.width, 1))) / 10, Math.floor((1500 / Math.max(result.height, 1))) / 10);
+  const cell = crosswordCellMm(result.width, result.height, clueLineCount(result.clues_across), clueLineCount(result.clues_down));
   return {
     width: result.width,
     height: result.height,
@@ -305,6 +357,12 @@ function prepareLessonData(
   };
 }
 
+/**
+ * Render one lesson through its print template.
+ * @param lesson The workbook lesson.
+ * @param options The render options: type, look, series names, and header strip.
+ * @returns The rendered lesson HTML.
+ */
 export async function renderLessonTemplate(
   lesson: WorkbookLesson,
   options: RenderOptions = {}
@@ -314,6 +372,13 @@ export async function renderLessonTemplate(
   return template(lessonData);
 }
 
+/**
+ * Render several lessons through one print template, each wrapped in its own section.
+ * Each lesson keeps its own section list.
+ * @param lessons The workbook lessons in book order.
+ * @param options The render options: type, look, series names, and first lesson number.
+ * @returns The rendered lessons joined in order.
+ */
 export async function renderMultipleLessons(
   lessons: WorkbookLesson[],
   options: RenderOptions = {}
@@ -330,6 +395,10 @@ export async function renderMultipleLessons(
   return fullHtml;
 }
 
+/**
+ * Clear the compiled templates and the registered section partials. The next render
+ * reads every file again.
+ */
 export function clearTemplateCache(): void {
   for (const name of registeredPartials) Handlebars.unregisterPartial(name);
   registeredPartials.clear();

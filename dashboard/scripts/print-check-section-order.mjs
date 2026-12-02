@@ -183,7 +183,8 @@ const COLLECT = `() => {
     }
     const text = (page.innerText || '').replace(/\\s+/g, ' ').trim();
     const hasContent = text.length > 0 || page.querySelector('img,svg,table') !== null;
-    return { text, headers, tables, hasContent, contentRect: contentRectOf(page) };
+    const clues = page.querySelectorAll('.crossword-clues-across li, .crossword-clues-down li').length;
+    return { text, headers, tables, hasContent, clues, contentRect: contentRectOf(page) };
   });
   return { pageCount: pages.length, titles, pages: pageData };
 }`;
@@ -236,11 +237,11 @@ function checkLesson(data, spec, look) {
   results.C1 = JSON.stringify(headers.map((h) => h.title)) === JSON.stringify(titlesInOrder);
   const numbers = headers.map((h) => h.number);
   results.C5 = JSON.stringify(numbers) === JSON.stringify(numbers.map((_, i) => i + 1));
-  const tables = (cls) => range.flatMap((p, i) => p.tables.filter((t) => t.cls === cls).map((t) => ({ ...t, page: start + i })));
+  const tables = (cls, section) => range.flatMap((p, i) => p.tables.filter((t) => t.cls === cls).map((t) => ({ ...t, page: start + i, section })));
   let crossword = null;
   let wordsearch = null;
   if (spec.order.includes('crossword')) {
-    const found = tables('crossword-grid');
+    const found = tables('crossword-grid', 'crossword');
     const box = range.length ? range[0].contentRect : null;
     const one = found.length === 1 && !found[0].split;
     const fit = one && within(found[0].rect, data.pages[found[0].page].contentRect, 0.5);
@@ -248,7 +249,7 @@ function checkLesson(data, spec, look) {
     results.C2xw = one && fit;
   }
   if (spec.order.includes('word-search')) {
-    const found = tables('word-search-grid');
+    const found = tables('word-search-grid', 'word-search');
     const one = found.length === 1 && !found[0].split;
     const fit = one && within(found[0].rect, data.pages[found[0].page].contentRect, 0.5);
     wordsearch = { count: found.length, one, fit, table: one ? found[0] : null };
@@ -259,14 +260,24 @@ function checkLesson(data, spec, look) {
   results.C3 = gridTables.length > 0 && gridTables.every((t) => within(t.rect, data.pages[t.page].contentRect, 0.5));
   results.C4 = range.every((p) => p.hasContent);
   results.C6 = gridTables.length > 0 && gridTables.every((t) => {
+    const expected = titleOf(look, t.section);
     const pageHeaders = data.pages[t.page].headers;
-    return pageHeaders.some((h) => within(h.rect, data.pages[t.page].contentRect, 0.5));
+    return pageHeaders.some((h) => h.title === expected && within(h.rect, data.pages[t.page].contentRect, 0.5));
   });
+  let crosswordClues = 0;
+  let cluesOnGridPage = 0;
+  if (crossword?.table) {
+    range.forEach((p, i) => {
+      crosswordClues += p.clues;
+      if (start + i === crossword.table.page) cluesOnGridPage += p.clues;
+    });
+  }
+  results.C7 = spec.order.includes('crossword') ? (!!crossword?.table && crosswordClues > 0 && cluesOnGridPage === crosswordClues) : true;
   const mm = (px) => Math.round((px / PX_PER_MM) * 10) / 10;
   const detail = {
     section_order: spec.order, titles: titlesInOrder, numbers,
     pages: [start, end],
-    crossword_cols: null, crossword_rows: null,
+    crossword_cols: null, crossword_rows: null, crossword_clues: crosswordClues,
     grid_w_mm: null, grid_h_mm: null, content_w_mm: null, content_h_mm: null,
   };
   if (crossword?.table) {
@@ -283,7 +294,7 @@ function checkLesson(data, spec, look) {
     detail.content_w_mm = mm(page.contentRect.w);
     detail.content_h_mm = mm(page.contentRect.h);
   }
-  return { results: { C1: results.C1, C2: results.C2, C3: results.C3, C4: results.C4, C5: results.C5, C6: results.C6 }, detail, start, end };
+  return { results: { C1: results.C1, C2: results.C2, C3: results.C3, C4: results.C4, C5: results.C5, C6: results.C6, C7: results.C7 }, detail, start, end };
 }
 
 async function main() {
@@ -322,7 +333,7 @@ async function main() {
           const { results, detail, start, end } = checkLesson(data, spec, look);
           for (const [name, pass] of Object.entries(results)) check(project.id, spec.file, name, pass);
           console.log(`value:${project.id}:${spec.file}:pages_total:${end - start + 1}`);
-          console.log(`value:${project.id}:${spec.file}:crossword_cols:${detail.crossword_cols ?? 'none'} crossword_rows:${detail.crossword_rows ?? 'none'} grid_w_mm:${detail.grid_w_mm ?? 'none'} grid_h_mm:${detail.grid_h_mm ?? 'none'} content_w_mm:${detail.content_w_mm ?? 'none'} content_h_mm:${detail.content_h_mm ?? 'none'}`);
+          console.log(`value:${project.id}:${spec.file}:crossword_cols:${detail.crossword_cols ?? 'none'} crossword_rows:${detail.crossword_rows ?? 'none'} crossword_clues:${detail.crossword_clues ?? 'none'} grid_w_mm:${detail.grid_w_mm ?? 'none'} grid_h_mm:${detail.grid_h_mm ?? 'none'} content_w_mm:${detail.content_w_mm ?? 'none'} content_h_mm:${detail.content_h_mm ?? 'none'}`);
           record.lessons.push({ lesson: spec.file, title: spec.title, ...detail, checks: results });
           const shotFor = (project.id === 'print-check-cq' && spec.file === 'content_main_workbook') || spec.file === 'content_big_workbook';
           if (shotFor) {
@@ -345,14 +356,16 @@ async function main() {
         const reversed = [...mainSpec.order].reverse();
         const reversedTitles = reversed.map((id) => titleOf(look, id));
         const reversedNumbers = reversed.map((_, i) => reversed.length - i);
-        // K1: cells 40mm tall.
+        // K1: cells 40mm tall. The grid overflows and splits, so fit (C2, C3) and
+        // clue placement (C7) fail. C6 still passes because the matching header stays
+        // on the grid start page, so K1 no longer requires it.
         {
           const { page: kp, data: kd } = await paginate(browser, html, pagedSrc, '**/unpkg.com/**', {
             fn: `() => { const s = document.createElement('style'); s.textContent = '.crossword-grid td, .word-search-grid td { height: 40mm !important; min-height: 40mm !important; }'; document.head.appendChild(s); }`,
           });
           try {
             const { results } = checkLesson(kd, mainSpec, look);
-            const failed = !results.C2 && !results.C3 && !results.C6;
+            const failed = !results.C2 && !results.C3 && !results.C7;
             console.log(`control:K1: ${failed ? 'fail (expected)' : 'pass (UNEXPECTED)'}`);
             if (failed) summary.controls_failed_as_expected++;
             else failures++;
@@ -398,6 +411,28 @@ async function main() {
             if (failed) summary.controls_failed_as_expected++;
             else failures++;
             summary.controls.K3 = failed ? 'fail (expected)' : 'pass (UNEXPECTED)';
+          }
+        }
+        // K4: clues forced onto the next page. String surgery adds a break before the
+        // main lesson's clue block, which reproduces the reviewed defect (grid on one
+        // page, clues on the next). C7 must fail; the header and grid checks stay green.
+        {
+          const lessonParts = html.split('<div id="lesson-');
+          if (lessonParts.length !== 5) throw new Error('k4: expected 4 lessons, found ' + (lessonParts.length - 1));
+          const mainPart = lessonParts[2];
+          const cluesAt = mainPart.indexOf('<div class="crossword-clues">');
+          if (cluesAt < 0) throw new Error('k4: no clue block in the main lesson');
+          lessonParts[2] = mainPart.slice(0, cluesAt) + '<div class="crossword-clues" data-break-before="page">' + mainPart.slice(cluesAt + '<div class="crossword-clues">'.length);
+          const k4html = lessonParts.join('<div id="lesson-');
+          const { page: kp, data: kd } = await paginate(browser, k4html, pagedSrc, '**/unpkg.com/**');
+          const { results } = checkLesson(kd, mainSpec, look);
+          await kp.close();
+          {
+            const failed = !results.C7;
+            console.log(`control:K4: ${failed ? 'fail (expected)' : 'pass (UNEXPECTED)'}`);
+            if (failed) summary.controls_failed_as_expected++;
+            else failures++;
+            summary.controls.K4 = failed ? 'fail (expected)' : 'pass (UNEXPECTED)';
           }
         }
       }
