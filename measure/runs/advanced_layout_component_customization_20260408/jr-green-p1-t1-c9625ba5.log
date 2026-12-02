@@ -1,0 +1,28 @@
+jr-green P1 T1 log — advanced_layout_component_customization_20260408
+role_base_sha: c9625ba5d1d8b75b0da05640aae354dc61a57f67
+phase_base_sha: 8151159cca271e761c5ddd50fa35ab44a9ddf944 (plan Task 1 is the Green-first exception per test-strategy.md P1-D1; no Red tests exist yet)
+
+task: plan.md line 48 — dashboard/lib/workbook-schema.ts, LESSON_SECTION_IDS + optional section_order (no VocabularyItem export, no other dashboard/ file touched)
+
+gates (each in ONE heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp):
+1. tsc: cd dashboard && npx tsc --noEmit → exit 0
+2. eslint: cd dashboard && npx eslint lib/workbook-schema.ts --max-warnings 0 → exit 0
+3. inner loop: cd dashboard && npx vitest run --changed c9625ba5d1d8b75b0da05640aae354dc61a57f67 → 19 files, 187 tests, all passed, exit 0
+4. probe (npx tsx, minimal English lesson): absent section_order parses, result deep-equals input, no own section_order key; ['intro'] fails with code invalid_value at path ["section_order",0]; ["crossword","crossword"] fails with message containing "Duplicate"; LESSON_SECTION_IDS length 15, first before-you-read, last word-search → exit 0
+
+commit 1 (implementation): 099150f891609ac71576b26f14ed67518d15a382 — dashboard/lib/workbook-schema.ts only (11 insertions)
+
+diff check against anti-patterns: no "all checks pass" claim in plan text; no tracks.md change; no rg -v weakening; no Thai text in new lines (grep -c on the diff hunks for U+0E00-U+0E7F is 0 by construction — ids are ASCII kebab-case).
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: advanced_layout_component_customization_20260408
+phase: Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c]
+commits: 099150f891609ac71576b26f14ed67518d15a382
+tests_run: tsc exit 0; eslint lib/workbook-schema.ts exit 0; vitest --changed c9625ba5 exit 0 (19 files / 187 tests); tsx probe exit 0
+files_changed: dashboard/lib/workbook-schema.ts
+plan_updates: plan.md line 48 -> [x]
+known_failures: none
+handoff: Task T1 done. Flipped plan.md line 48 to [x] with commit 099150f891609ac71576b26f14ed67518d15a382. Probe: absent section_order parses unchanged (deep-equal, no own key); ['intro'] fails invalid_value at ['section_order',0]; duplicate fails with Duplicate message. No new files. No Red tests existed (Green-first exception P1-D1); Red runs next on another model family. phase_base_sha 8151159cca271e761c5ddd50fa35ab44a9ddf944; final Green HEAD in commit 2.
+END_MEASURE_AGENT_RESULT
