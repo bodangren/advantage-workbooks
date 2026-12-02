@@ -1,0 +1,64 @@
+        <!-- STEP 2: Preview Vocabulary -->
+        <section class="section phase-1">
+            <div class="section-header">
+                <div class="section-icon icon-vocab">{{number}}</div>
+                <h2 class="section-title">{{#if chibi_quest}}Preview Vocabulary{{else}}Key Vocabulary{{/if}}</h2>
+                <span class="section-time">{{icon "timer"}} 8 min</span>
+            </div>
+
+            <table class="vocab-table">
+                <colgroup>
+                    <col style="width: 42%">
+                    <col style="width: 58%">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>Word + Meaning</th>
+                        <th>My Translation / Drawing / Sentence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each vocabulary}}
+                    <tr>
+                        <td>
+                            <span class="vocab-word">{{word}}</span>
+                            {{#if phonetic}}<span class="phonetic">{{phonetic}}</span>{{/if}}
+                            <p class="text-sm text-muted mt-2">
+                                <strong>Meaning:</strong>
+                                {{definition}}
+                                {{#if thai_definition}}<br><span class="thai-translation">Thai: {{thai_definition}}</span>{{/if}}
+                            </p>
+                        </td>
+                        <td>
+                            <div class="writing-line writing-line-small"></div>
+                            <div class="writing-line writing-line-small"></div>
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+
+            {{#if images_vocabulary.length}}
+            <div class="vocab-images">
+                {{#each images_vocabulary}}
+                <div class="article-image-box w-45">
+                    <img src="{{url}}" alt="{{caption}}">
+                    <span class="article-image-caption text-center">{{caption}}</span>
+                </div>
+                {{/each}}
+            </div>
+            {{/if}}
+
+            <div class="tip-box mt-3">
+                <div class="tip-label">{{icon "lightbulb"}} Vocabulary Tip</div>
+                Check the words you already know. For new words, write a translation or draw a small picture to help you
+                remember.
+            </div>
+
+            {{#if phonics_focus}}
+            <div class="tip-box mt-3 tip-light-blue">
+                <div class="tip-label">{{icon "letters"}} Phonics Focus</div>
+                <p class="think-text">{{phonics_focus}}</p>
+            </div>
+            {{/if}}
+        </section>

@@ -1,0 +1,47 @@
+        <!-- STEP 8: Short Answer -->
+        <section class="section phase-3">
+            <div class="section-header">
+                <div class="section-icon icon-question">{{number}}</div>
+                <h2 class="section-title">Short Answer Question</h2>
+                <span class="section-time">⏱ 8 min</span>
+                <!-- <span class="phase-label phase-3">Phase 3</span> -->
+            </div>
+
+            <div class="short-answer-box">
+                <div class="question-text">
+                    <span class="question-number">SA</span>
+                    {{short_answer_question}}
+                </div>
+
+                {{#if short_answer_hint}}
+                <div class="tip-box mt-3 tip-white-purple">
+                    <div class="tip-label text-purple">💡 Hint</div>
+                    {{short_answer_hint}}
+                </div>
+                {{/if}}
+
+                {{#if sentence_starters}}
+                <div class="sentence-starters">
+                    <div class="starter-label">💡 Sentence Starters (optional):</div>
+                    {{#each sentence_starters}}
+                    <div class="starter-item">{{this}}</div>
+                    {{/each}}
+                </div>
+                {{/if}}
+
+                <div class="writing-area">
+                    <div class="writing-line"></div>
+                    <div class="writing-line"></div>
+                    <div class="writing-line"></div>
+                    <div class="writing-line"></div>
+                    <div class="writing-line"></div>
+                </div>
+
+                <div class="self-check">
+                    <div class="check-item"><span class="checkbox"></span> I answered the question</div>
+                    <div class="check-item"><span class="checkbox"></span> I used information from the article</div>
+                    <div class="check-item"><span class="checkbox"></span> I gave a reason for my opinion</div>
+                    <div class="check-item"><span class="checkbox"></span> I wrote 2+ complete sentences</div>
+                </div>
+            </div>
+        </section>

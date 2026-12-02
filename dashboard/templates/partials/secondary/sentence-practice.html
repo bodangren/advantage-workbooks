@@ -1,0 +1,37 @@
+        <!-- STEP 10: Sentence Practice -->
+        <section class="section phase-4">
+            <div class="section-header">
+                <div class="section-icon icon-practice">{{number}}</div>
+                <h2 class="section-title">Sentence Practice</h2>
+                <span class="section-time">⏱ 8 min</span>
+                <!-- <span class="phase-label phase-4">Phase 4</span> -->
+            </div>
+
+            <div class="practice-grid">
+                <div class="practice-box">
+                    <div class="practice-title">C. Put the Words in Order</div>
+                    <p class="text-xs text-muted mb-2">Write the sentence in the correct order:</p>
+
+                    {{#each sentence_order_questions}}
+                    <div class="sentence-order {{#if @index}}mt-3{{/if}}">
+                        <div class="order-item">
+                            {{#each words}}
+                            <span class="order-word">{{this}}</span>
+                            {{/each}}
+                        </div>
+                    </div>
+                    <div class="writing-line mt-2"></div>
+                    {{/each}}
+                </div>
+
+                <div class="practice-box">
+                    <div class="practice-title">D. Complete the Sentence</div>
+                    <p class="text-xs text-muted mb-2">Finish these sentences using your own words:</p>
+
+                    {{#each sentence_completion_prompts}}
+                    <p class="text-sm mt-2">{{number}}. {{prompt}}</p>
+                    <div class="writing-line"></div>
+                    {{/each}}
+                </div>
+            </div>
+        </section>

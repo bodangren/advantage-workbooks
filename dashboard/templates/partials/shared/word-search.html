@@ -1,0 +1,26 @@
+        <style>
+            .word-search-grid { border-collapse: collapse; table-layout: fixed; margin: 4mm 0; font-family: monospace; }
+            .word-search-grid td { width: 8mm; height: 8mm; padding: 0; text-align: center; vertical-align: middle; font-size: 12pt; }
+            .word-search-words { margin: 2mm 0; padding-left: 5mm; columns: 3; }
+            .activity-keep { break-inside: avoid; page-break-inside: avoid; }
+        </style>
+        <section class="section phase-4">
+            <div class="keep-together activity-keep">
+                <div class="section-header">
+                    <div class="section-icon icon-practice">{{number}}</div>
+                    <h2 class="section-title">Word Search</h2>
+                </div>
+                {{#if word_search.words.length}}
+                <table class="word-search-grid">
+                    {{#each word_search.rows}}
+                    <tr>{{#each this}}<td>{{this}}</td>{{/each}}</tr>
+                    {{/each}}
+                </table>
+                <ul class="word-search-words">
+                    {{#each word_search.words}}
+                    <li>{{this}}</li>
+                    {{/each}}
+                </ul>
+                {{/if}}
+            </div>
+        </section>

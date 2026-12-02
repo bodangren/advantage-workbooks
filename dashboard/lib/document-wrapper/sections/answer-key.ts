@@ -10,13 +10,16 @@ import type { WorkbookLesson } from '../../workbook-schema';
  * @returns The entry, or null when the lesson has no answers.
  */
 export function answerKeyEntry(lesson: WorkbookLesson, lessonNumber: number): AnswerKeyEntry | null {
+  const order: unknown = (lesson as Record<string, unknown>).section_order;
+  const list: unknown[] | null = Array.isArray(order) && order.length > 0 ? order : null;
+  const keep = (id: string): boolean => list === null || list.includes(id);
   const entry: AnswerKeyEntry = {
     lessonTitle: `Lesson ${lessonNumber}: ${lesson.lesson_title || 'Untitled'}`,
-    mcAnswers: lesson.mc_answers,
-    vocabMatchAnswerString: lesson.vocab_match_answer_string,
-    vocabFillAnswerString: lesson.vocab_fill_answer_string,
-    sentenceOrderAnswers: lesson.sentence_order_answers,
-    shortAnswerHint: lesson.short_answer_hint,
+    mcAnswers: keep('comprehension-check') ? lesson.mc_answers : undefined,
+    vocabMatchAnswerString: keep('vocabulary-practice') ? lesson.vocab_match_answer_string : undefined,
+    vocabFillAnswerString: keep('vocabulary-practice') ? lesson.vocab_fill_answer_string : undefined,
+    sentenceOrderAnswers: keep('sentence-practice') ? lesson.sentence_order_answers : undefined,
+    shortAnswerHint: keep('short-answer') ? lesson.short_answer_hint : undefined,
   };
   const hasAnswers = (entry.mcAnswers && entry.mcAnswers.length > 0) ||
                      entry.vocabMatchAnswerString ||

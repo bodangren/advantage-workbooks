@@ -1,0 +1,39 @@
+        <style>
+            .crossword-grid { border-collapse: collapse; table-layout: fixed; margin: 4mm 0; }
+            .crossword-grid td { border: 0.3mm solid #333333; width: var(--cw-cell, 8mm); height: var(--cw-cell, 8mm); padding: 0; vertical-align: top; text-align: left; background: #ffffff; }
+            .crossword-grid td.black { background: #333333; }
+            .crossword-grid .cw-num { font-size: 6pt; line-height: 1; }
+            .crossword-clues-across, .crossword-clues-down { margin: 2mm 0; padding-left: 5mm; }
+            .activity-keep { break-inside: avoid; page-break-inside: avoid; }
+        </style>
+        <section class="section phase-4">
+            <div class="keep-together activity-keep">
+                <div class="section-header">
+                    <div class="section-icon icon-practice">{{number}}</div>
+                    <h2 class="section-title">Crossword Puzzle</h2>
+                </div>
+                {{#if crossword.width}}
+                <table class="crossword-grid" style="--cw-cell: {{crossword.cell_mm}}mm;">
+                    {{#each crossword.rows}}
+                    <tr>{{#each this}}{{#if black}}<td class="black"></td>{{else}}<td>{{#if number}}<span class="cw-num">{{number}}</span>{{/if}}</td>{{/if}}{{/each}}</tr>
+                    {{/each}}
+                </table>
+                {{/if}}
+            </div>
+            {{#if crossword.width}}
+            <div class="crossword-clues">
+                <h3>Across</h3>
+                <ul class="crossword-clues-across">
+                    {{#each crossword.across}}
+                    <li>{{number}}. {{clue}}</li>
+                    {{/each}}
+                </ul>
+                <h3>Down</h3>
+                <ul class="crossword-clues-down">
+                    {{#each crossword.down}}
+                    <li>{{number}}. {{clue}}</li>
+                    {{/each}}
+                </ul>
+            </div>
+            {{/if}}
+        </section>

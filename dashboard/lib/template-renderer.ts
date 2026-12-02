@@ -5,6 +5,9 @@ import path from 'path';
 import type { ArticleImage, WorkbookLesson } from './workbook-schema';
 import type { WorkbookLook } from './document-wrapper/types';
 import { generateQRCodeDataURL } from './qr-generator';
+import { generateCrossword } from './activities/crossword-generator';
+import { generateWordSearch } from './activities/word-search-generator';
+import { LESSON_SECTION_IDS } from './workbook-schema';
 
 type WorkbookType = 'primary' | 'secondary';
 
@@ -12,6 +15,129 @@ const cachedTemplates: Record<WorkbookType, HandlebarsTemplateDelegate | null> =
   primary: null,
   secondary: null,
 };
+
+const registeredPartials = new Set<string>();
+let partialsReady = false;
+
+/**
+ * Register the section partials of every group with Handlebars.
+ * In development the files load on each render. In production they load once.
+ * @param isDevelopment True when `NODE_ENV` is `development`.
+ */
+async function registerPartials(isDevelopment: boolean): Promise<void> {
+  if (partialsReady && !isDevelopment) return;
+  const base = path.join(process.cwd(), 'templates', 'partials');
+  for (const group of ['primary', 'secondary', 'shared']) {
+    let files: string[] = [];
+    try {
+      files = await fs.readdir(path.join(base, group));
+    } catch {
+      files = [];
+    }
+    for (const file of files) {
+      if (!file.endsWith('.html')) continue;
+      const name = group + '/' + file.slice(0, -'.html'.length);
+      Handlebars.registerPartial(name, await fs.readFile(path.join(base, group, file), 'utf-8'));
+      registeredPartials.add(name);
+    }
+  }
+  partialsReady = true;
+}
+
+/** The section ids that `section_order` may hold: the 13 lesson ids and the two activity ids. */
+const KNOWN_SECTION_IDS: ReadonlySet<string> = new Set<string>(LESSON_SECTION_IDS);
+/** The 13 lesson ids in today's order, for a lesson without `section_order`. */
+const DEFAULT_SECTION_IDS: readonly string[] = LESSON_SECTION_IDS.slice(0, 13);
+
+/** One entry of the `lesson_sections` list that the template loops over. */
+type LessonSection = { id: string; number: number; partial: string };
+
+/**
+ * Build the ordered section list of one lesson render.
+ * `undefined` and `null` give the default order. A bad value throws.
+ * @param lesson The workbook lesson.
+ * @param type The template type, for the partial prefix.
+ * @returns The ids and the numbered entries with their partial names.
+ */
+function buildLessonSections(lesson: WorkbookLesson, type: WorkbookType): { ids: readonly string[]; sections: LessonSection[] } {
+  const order: unknown = (lesson as Record<string, unknown>).section_order;
+  let ids: readonly string[];
+  if (order === undefined || order === null) {
+    ids = DEFAULT_SECTION_IDS;
+  } else if (!Array.isArray(order)) {
+    throw new Error('section_order must be an array of section ids');
+  } else if (order.length === 0) {
+    throw new Error('section_order must hold at least one section id');
+  } else {
+    for (const id of order) {
+      if (typeof id !== 'string' || !KNOWN_SECTION_IDS.has(id)) {
+        throw new Error('section_order holds an unknown section id: ' + String(id));
+      }
+    }
+    ids = order as string[];
+  }
+  const sections = ids.map((id, index) => ({
+    id,
+    number: index + 1,
+    partial: (id === 'crossword' || id === 'word-search' ? 'shared' : type) + '/' + id,
+  }));
+  return { ids, sections };
+}
+
+/**
+ * Number the start cells of a crossword grid, row by row, with the P2-D4 rule.
+ * A cell that starts an across entry or a down entry takes the next number.
+ * @param grid The rows of the grid. An empty string is an empty cell.
+ * @returns The number of each start cell, keyed `row,col`.
+ */
+function numberCells(grid: string[][]): Map<string, number> {
+  const numbers = new Map<string, number>();
+  let next = 1;
+  for (let r = 0; r < grid.length; r += 1) {
+    for (let c = 0; c < grid[r].length; c += 1) {
+      if (grid[r][c] === '') continue;
+      const leftEmpty = c === 0 || grid[r][c - 1] === '';
+      const rightLetter = c + 1 < grid[r].length && grid[r][c + 1] !== '';
+      const aboveEmpty = r === 0 || grid[r - 1][c] === '';
+      const belowLetter = r + 1 < grid.length && grid[r + 1][c] !== '';
+      if ((leftEmpty && rightLetter) || (aboveEmpty && belowLetter)) {
+        numbers.set(r + ',' + c, next);
+        next += 1;
+      }
+    }
+  }
+  return numbers;
+}
+
+/**
+ * Build the crossword view of a lesson. The cells carry numbers but no letters (P3-D6).
+ * The cell size fits the grid in the content box (P3-D14).
+ * @param lesson The workbook lesson. The seed is the exact lesson title.
+ * @returns The view for the crossword partial.
+ */
+function crosswordView(lesson: WorkbookLesson) {
+  const result = generateCrossword(lesson.vocabulary, lesson.lesson_title);
+  const numbers = numberCells(result.grid);
+  const cell = Math.min(8, Math.floor((1700 / Math.max(result.width, 1))) / 10, Math.floor((1500 / Math.max(result.height, 1))) / 10);
+  return {
+    width: result.width,
+    height: result.height,
+    cell_mm: cell,
+    rows: result.grid.map((row, r) => row.map((letter, c) => ({ black: letter === '', number: numbers.get(r + ',' + c) }))),
+    across: result.clues_across.map(({ number, clue }) => ({ number, clue })),
+    down: result.clues_down.map(({ number, clue }) => ({ number, clue })),
+  };
+}
+
+/**
+ * Build the word search view of a lesson.
+ * @param lesson The workbook lesson. The seed is the exact lesson title.
+ * @returns The view for the word search partial.
+ */
+function wordSearchView(lesson: WorkbookLesson) {
+  const result = generateWordSearch(lesson.vocabulary, lesson.lesson_title);
+  return { rows: result.grid, words: result.words };
+}
 
 async function getTemplate(type: WorkbookType = 'secondary'): Promise<HandlebarsTemplateDelegate> {
   // Disable caching in development for hot-reloading
@@ -32,6 +158,8 @@ async function getTemplate(type: WorkbookType = 'secondary'): Promise<Handlebars
     // Slice off the options object at the end
     return args.slice(0, -1).join('');
   });
+
+  await registerPartials(isDevelopment);
 
   const templateFileName = type === 'primary' ? 'primary_template.html' : 'secondary_template.html';
   const templatePath = path.join(process.cwd(), 'templates', templateFileName);
@@ -108,7 +236,8 @@ function prepareLessonData(
   lesson: WorkbookLesson,
   index: number,
   options: RenderOptions = {}
-): PreparedLessonData {
+): PreparedLessonData & Record<string, unknown> {
+  const { ids, sections } = buildLessonSections(lesson, options.type ?? 'secondary');
   const {
     seriesName = 'Reading Advantage',
     seriesLevel = 'A1',
@@ -145,6 +274,13 @@ function prepareLessonData(
     lesson_number: forcedLessonNumber,
     header_strip: index === 0 ? options.headerStrip : undefined,
     look: options.look ?? 'classic',
+    lesson_sections: sections,
+    answer_key_mc: ids.includes('comprehension-check'),
+    answer_key_vocab: ids.includes('vocabulary-practice'),
+    answer_key_sentence: ids.includes('sentence-practice'),
+    answer_key_page: ids.includes('comprehension-check') || ids.includes('vocabulary-practice') || ids.includes('sentence-practice'),
+    crossword: ids.includes('crossword') ? crosswordView(lesson) : undefined,
+    word_search: ids.includes('word-search') ? wordSearchView(lesson) : undefined,
     chibi_quest: options.look === 'chibi-quest',
     series_name: seriesName,
     series_level: seriesLevel,
@@ -195,6 +331,9 @@ export async function renderMultipleLessons(
 }
 
 export function clearTemplateCache(): void {
+  for (const name of registeredPartials) Handlebars.unregisterPartial(name);
+  registeredPartials.clear();
+  partialsReady = false;
   cachedTemplates.primary = null;
   cachedTemplates.secondary = null;
 }

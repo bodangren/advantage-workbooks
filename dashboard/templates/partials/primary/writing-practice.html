@@ -1,0 +1,128 @@
+        <!-- STEP 11: Writing Practice -->
+        <section class="section phase-4 guided-writing-step">
+            <div class="section-header">
+                <div class="section-icon icon-write">{{number}}</div>
+                <h2 class="section-title">Guided Writing</h2>
+                <span class="section-time">{{icon "timer"}} 15 min</span>
+                <!-- <span class="phase-label phase-4">Phase 4</span> -->
+            </div>
+
+            <div class="writing-section guided-writing-section">
+                <div class="writing-header">
+                    <h3>Step-by-step Paragraph</h3>
+                    <p>Use the planner and sentence frames first, then write a short paragraph.</p>
+                </div>
+
+                <div class="prompt-box">
+                    <div class="prompt-label">{{icon "pen"}} Writing Prompt</div>
+                    <p class="prompt-text">
+                        {{writing_prompt}}
+                    </p>
+                </div>
+
+                {{#if images_writing_prompt.length}}
+                    {{#each images_writing_prompt}}
+                    <div class="article-image-box prompt-img-box w-55 max-w-320">
+                        <img src="{{url}}" alt="{{caption}}">
+                        <span class="article-image-caption text-center">{{caption}}</span>
+                    </div>
+                    {{/each}}
+                {{/if}}
+
+                <div class="planning-area">
+                    <div class="prompt-label text-purple">{{icon "plan"}} Plan Your Writing</div>
+                    <div class="planning-grid">
+                        {{#if writing_plan_prompts}}
+                            {{#each writing_plan_prompts}}
+                            <div class="planning-box">
+                                <div class="planning-label">{{this}}</div>
+                                <div class="writing-line writing-line-small"></div>
+                            </div>
+                            {{/each}}
+                        {{else}}
+                            <div class="planning-box">
+                                <div class="planning-label">Main idea / discovery:</div>
+                                <div class="writing-line writing-line-small"></div>
+                            </div>
+                            <div class="planning-box">
+                                <div class="planning-label">Key details to include:</div>
+                                <div class="writing-line writing-line-small"></div>
+                            </div>
+                            <div class="planning-box">
+                                <div class="planning-label">Vocabulary I will use:</div>
+                                <div class="writing-line writing-line-small"></div>
+                            </div>
+                            <div class="planning-box">
+                                <div class="planning-label">Why this discovery matters:</div>
+                                <div class="writing-line writing-line-small"></div>
+                            </div>
+                        {{/if}}
+                    </div>
+                </div>
+
+                {{#if writing_sentence_frames}}
+                <div class="tip-box mt-3 tip-green-grad">
+                    <div class="tip-label">{{icon "lightbulb"}} Sentence Starters to Help You</div>
+                    <ul class="starters-list">
+                        {{#each writing_sentence_frames}}
+                        <li class="mb-4px">{{this}}</li>
+                        {{/each}}
+                    </ul>
+                </div>
+                {{else}}
+                <div class="tip-box mt-3 tip-green-grad">
+                    <div class="tip-label">{{icon "lightbulb"}} Sentence Frames</div>
+                    <ul class="starters-list">
+                        <li>First, I noticed __________.</li>
+                        <li>One important detail is __________.</li>
+                        <li>In conclusion, I learned __________.</li>
+                    </ul>
+                </div>
+                {{/if}}
+
+                <div class="writing-lines">
+                    <div class="prompt-label prompt-label-purple">{{icon "pen"}} Write Your
+                        Draft</div>
+                    
+                    <div class="lined-area">
+                        <div class="writing-line"></div>
+                        <div class="writing-line"></div>
+                        <div class="writing-line"></div>
+                        <div class="writing-line"></div>
+                        <div class="writing-line"></div>
+                        <div class="writing-line"></div>
+                    </div>
+                    
+                    
+                </div>
+
+                <div class="word-count-box">
+                    <div class="check-item"><span class="checkbox"></span> I used at least 3 vocabulary words</div>
+                    <div class="check-item"><span class="checkbox"></span> I organized my ideas in paragraphs</div>
+                    <div class="check-item"><span class="checkbox"></span> I checked my spelling</div>
+                    <span><strong>Word count:</strong> ________</span>
+                </div>
+
+                <div class="writing-digital-integration">
+                    <div class="qr-box digital-qr-box">
+                        <div class="qr-code">
+                            {{#if writing_qr_code_url}}
+                                <img class="qr-img" src="{{writing_qr_code_url}}" alt="Writing Practice QR Code">
+                            {{else}}
+                                <span>{{icon "phone"}}<br>QR</span>
+                            {{/if}}
+                        </div>
+                        <div class="qr-text flex-1">
+                            <div class="qr-label">Step 2: Type and Get AI Feedback</div>
+                            <div class="qr-desc">Scan this QR code to type your draft in the app. The AI will give you a score and suggestions to improve!</div>
+                            <div class="feedback-tracker">
+                                <div class="check-item m-0"><span class="checkbox"></span> I typed my draft in the app</div>
+                                <div class="ai-score-box">
+                                    My AI Score: <span class="ai-score-line"></span> / 100
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>

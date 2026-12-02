@@ -1,0 +1,24 @@
+        <!-- STEP 5: Deep Reading Notes -->
+        <section class="keep-section section phase-2">
+            <div class="section-header">
+                <div class="section-icon icon-read bg-orange">{{number}}</div>
+                <h2 class="section-title">{{#if chibi_quest}}Deep Reading{{else}}Deep Reading Notes{{/if}}</h2>
+                <span class="section-time">{{icon "timer"}} 10 min</span>
+                <!-- <span class="phase-label phase-2">Phase 2</span> -->
+            </div>
+
+            <p class="text-sm text-muted mb-3">Read the article again carefully. Write the main idea of each paragraph.
+            </p>
+
+            <div class="deep-reading-grid">
+                {{#each article_paragraphs}}
+                <div class="para-note">
+                    <span class="para-note-number">{{number}}</span>
+                    <div class="para-note-content">
+                        <div class="para-note-label">Main idea:</div>
+                        <div class="writing-line"></div>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+        </section>

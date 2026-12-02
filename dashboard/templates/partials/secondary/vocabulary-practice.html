@@ -1,0 +1,44 @@
+        <!-- STEP 9: Vocabulary Practice -->
+        <section class="section phase-4">
+            <div class="section-header">
+                <div class="section-icon icon-practice">{{number}}</div>
+                <h2 class="section-title">Vocabulary Practice</h2>
+                <span class="section-time">⏱ 10 min</span>
+                <!-- <span class="phase-label phase-4">Phase 4</span> -->
+            </div>
+
+            <div class="practice-grid">
+                <div class="practice-box">
+                    <div class="practice-title">A. Match the Words</div>
+                    {{#each vocab_match}}
+                    <div class="match-item">
+                        <span class="match-number">{{number}}.</span>
+                        <span class="match-word">{{word}}</span>
+                        <span class="match-blank"></span>
+                        <span class="match-letter">{{letter}}.</span>
+                        <span class="match-def">
+                            {{definition}}
+                            {{#if thai_definition}}<br><span class="thai-translation">Thai: {{thai_definition}}</span>{{/if}}
+                        </span>
+                    </div>
+                    {{/each}}
+                </div>
+
+                <div class="practice-box">
+                    <div class="practice-title">B. Fill in the Blanks</div>
+                    <div class="fill-blank">
+                        {{#each vocab_fill}}
+                        <p>{{number}}. {{{sentence}}}</p>
+                        {{/each}}
+                    </div>
+                    <div class="word-bank">
+                        <div class="word-bank-title">Word Bank:</div>
+                        <div class="bank-words">
+                            {{#each vocab_word_bank}}
+                            <span class="bank-word">{{this}}</span>
+                            {{/each}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>

@@ -1,0 +1,63 @@
+        <!-- STEP 7: Multiple Choice Questions -->
+        <section class="section phase-3">
+            <div class="section-header">
+                <div class="section-icon icon-question">{{number}}</div>
+                <h2 class="section-title">Comprehension Check</h2>
+                <span class="section-time">⏱ 10 min</span>
+                <!-- <span class="phase-label phase-3">Phase 3</span> -->
+            </div>
+
+            <div class="practice-grid">
+                {{#each comprehension_questions}}
+                <div class="question-box">
+                    <div class="question-text">
+                        <span class="question-number">{{number}}</span>
+                        {{question}}
+                    </div>
+                    <div class="options">
+                        {{#each options}}
+                        <div class="option">
+                            <span class="option-circle"></span>
+                            <span>{{this}}</span>
+                        </div>
+                        {{/each}}
+                    </div>
+                    <div class="answer-row">
+                        <div class="answer-field">
+                            <span>My answer:</span>
+                            <span class="answer-box"></span>
+                        </div>
+                        <div class="answer-field">
+                            <span>Correct answer:</span>
+                            <span class="answer-box"></span>
+                        </div>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+
+            <div class="score-box mt-4">
+                <span class="score-label">MY SCORE:</span>
+                <div class="score-circles">
+                    <span class="score-circle"></span>
+                    <span class="score-divider">/ 5</span>
+                </div>
+            </div>
+            <div class="performance-check">
+                <div class="perf-option"><span class="checkbox"></span> Excellent (5/5)</div>
+                <div class="perf-option"><span class="checkbox"></span> Good (4/5)</div>
+                <div class="perf-option"><span class="checkbox"></span> Review needed (3 or less)</div>
+            </div>
+
+            {{#if discussion_question}}
+            <div class="tip-box mt-4 tip-yellow">
+                <div class="tip-label">💬 Turn & Talk</div>
+                <p class="turn-talk-main">{{discussion_question}}</p>
+                <p class="turn-talk-sub">Discuss this question with a partner or write your thoughts below:</p>
+                <div class="writing-lines mt-10px">
+                    <div class="writing-line"></div>
+                    <div class="writing-line"></div>
+                </div>
+            </div>
+            {{/if}}
+        </section>

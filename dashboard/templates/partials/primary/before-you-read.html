@@ -1,0 +1,33 @@
+        <!-- STEP 1: Introduction -->
+        <section class="keep-section section phase-1">
+            <div class="section-header">
+                <div class="section-icon icon-intro">{{number}}</div>
+                <h2 class="section-title">{{#if chibi_quest}}Introduction{{else}}Before You Read{{/if}}</h2>
+                <span class="section-time">{{icon "timer"}} 5 min</span>
+                <!-- <span class="phase-label phase-1">Phase 1</span> -->
+            </div>
+
+            <div class="before-reading">
+                <div class="interest-rating">
+                    <span>How interested are you in this topic?</span>
+                    <div class="stars">
+                        <span class="star">{{icon "star"}}</span>
+                        <span class="star">{{icon "star"}}</span>
+                        <span class="star">{{icon "star"}}</span>
+                        <span class="star">{{icon "star"}}</span>
+                        <span class="star">{{icon "star"}}</span>
+                    </div>
+                </div>
+
+                {{#if connection_question}}
+                <div class="tip-box mt-3 tip-blue">
+                    <div class="tip-label">{{icon "think"}} Think About This</div>
+                    <p class="think-text">{{connection_question}}</p>
+                    <div class="writing-lines mt-10px">
+                        <div class="writing-line"></div>
+                        <div class="writing-line"></div>
+                    </div>
+                </div>
+                {{/if}}
+            </div>
+        </section>
