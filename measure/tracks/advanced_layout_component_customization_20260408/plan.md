@@ -13,7 +13,7 @@
 
 ## Gate commands (orchestrator environment)
 
-Source: `test-strategy.md` section 2 and section 4.5. Run every command in `dashboard/`.
+Source: `test-strategy.md` section 2, section 4.5 (Phase 1), and section 5.5 (Phase 2). Run every command in `dashboard/`.
 
 - Run each command in ONE heavy-run wrapper: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "<cmd>"`. Never nest wrappers.
 - Set `TMPDIR=/home/daniebo/.cache/tmp`.
@@ -24,12 +24,19 @@ Source: `test-strategy.md` section 2 and section 4.5. Run every command in `dash
 |---|---|
 | `RED_TEST_COMMAND` (Phase 1) | `cd dashboard && CI=true npx vitest run __tests__/section-order-schema.test.ts __tests__/section-order-ai-schema.test.ts --maxWorkers=1` |
 | `GREEN_TEST_COMMAND` (Phase 1) | The same command as `RED_TEST_COMMAND`. |
-| `red_tsc_command` | `cd dashboard && npx tsc --noEmit` |
+| `RED_TEST_COMMAND` (Phase 2) | `cd dashboard && CI=true npx vitest run lib/activities/__tests__/seeded-random.test.ts lib/activities/__tests__/crossword-generator.test.ts lib/activities/__tests__/word-search-generator.test.ts --maxWorkers=1`. At the Red base, each file must fail at file level on its unresolved import. |
+| `GREEN_TEST_COMMAND` (Phase 2) | The same command as the Phase 2 `RED_TEST_COMMAND`. |
+| `red_tsc_command` | `cd dashboard && npx tsc --noEmit`. At the Phase 2 Red base, every error must be TS2307 for one of the three new module paths. |
 | `PROJECT_TESTS` | `CI=true npx vitest run`. The full suite in ONE run. No filter, no `--changed`. `TMPDIR` is `/tmp` or `~/.cache/tmp`. Never split the run. |
 | `PROJECT_TSC` | `npx tsc --noEmit` |
 | `PROJECT_LINT` | `npm run lint`. The gate: the problem list equals the base list, and `npx eslint <each file this phase adds or changes> --max-warnings 0` exits 0. The base list is in `test-strategy.md` section 2. |
 | `PROJECT_CHECKS` | `PROJECT_TSC` and `PROJECT_LINT` as defined here, plus the artifact checks of the phase gate in `test-strategy.md`. The strategy defines no other check command. |
-| `PROJECT_COVERAGE` | `CI=true npm run test:coverage`. Read the text-table row of each named file. The labeled value goes into the Green log, never into this plan. |
+| `PROJECT_COVERAGE` | `CI=true npm run test:coverage`. Read the `% Lines` column of the text-table row of each named file. Write `line coverage of <file>: <n>` into the Green log, never into this plan. Phase 2 files: `seeded-random.ts`, `crossword-generator.ts`, `word-search-generator.ts` (each above 80). Do not narrow the run with a filter. |
+| `RANDOM_GREP` (Phase 2) | `grep -rn -E -e 'Math\.random' -e 'Date\.now' -e 'new Date' -e 'performance\.now' -e 'crypto\.' lib/activities --include='*.ts' --exclude-dir=__tests__`. Pass: exit 1 and no output. |
+| `RANDOM_GREP_CONTROL` (Phase 2) | `grep -rn -E -e 'Math\.random' lib/activities --include='*.ts'`. Pass: exit 0 and every hit sits under `lib/activities/__tests__/`. |
+| `SKIP_GREP` (Phase 2) | `grep -rn -E -e '\.skip' -e '\.todo' -e 'skipIf' -e '\.only' -e 'it\.fails' lib/activities/__tests__`. Pass: exit 1 and no output. |
+| `ASCII_GREP` (Phase 2) | `LC_ALL=C grep -rnP '[^\x00-\x7F]' lib/activities`. Pass: exit 1 and no output. |
+| `THAI_GREP` (Phase 2) | `LC_ALL=C.UTF-8 grep -rnP '[\x{0E00}-\x{0E7F}]' lib/activities`. Pass: exit 1 and no output. |
 | `PROJECT_BUILD` | `bash <heavy-run.sh> --next-build -c "npm run build"`. Phase 4 closeout only. |
 | `PROJECT_AUDIT` | `npm audit`, without a wrapper. |
 | `PROJECT_DEV_URL` | None. Phase 3 and Phase 4 browser roles start `next dev -p <free port> -H 127.0.0.1` inside ONE heavy-run job and stop it with a trap. |
@@ -37,11 +44,16 @@ Source: `test-strategy.md` section 2 and section 4.5. Run every command in `dash
 UX and rules:
 
 - Inner loop: `npx vitest run --changed <role_base_sha> <named test files>`. A gate never uses `--changed`.
+- Phase 2 inner loop: `cd dashboard && npx vitest run --changed <role_base_sha> lib/activities/__tests__/<each named test file> --maxWorkers=1`.
+- While the Phase 2 Red window is open, run `PROJECT_TESTS` with `--exclude 'lib/activities/__tests__/**'` and name the exclude in the log. The Green gate removes it.
+- A Phase 2 coverage gap closes with a NEW file `lib/activities/__tests__/<module>-gap.test.ts`. The Red files stay unchanged.
 - A test file that Red wrote does not change between the Red commit and the Green commit.
 - Stage by explicit path. Never stage `dashboard/AGENTS.md`, `dashboard/raw.json`, or a file of another track.
 - A phase adds no npm dependency. New files hold no Thai text.
 
 Phase 1 phase_base_sha 8151159cca271e761c5ddd50fa35ab44a9ddf944, captured right after the strategy commit and before Task 1 edits a file outside measure/; immutable.
+
+Phase 2 phase_base_sha: the orchestrator runs `git rev-parse HEAD` right after the Phase 2 strategy commit and before the Red role edits a file outside measure/. It writes the value into the Phase 2 heading as `[phase_base_sha: <sha>]`; immutable (`test-strategy.md` section 5.12).
 
 ## Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c] [checkpoint: ff076d32]
 

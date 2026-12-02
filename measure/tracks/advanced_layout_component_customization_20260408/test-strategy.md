@@ -1,10 +1,10 @@
 # Test strategy: Advanced Layout & Component Customization
 
-Track: `advanced_layout_component_customization_20260408`. Written 2026-12-02 at role base `015c76cb` (product source clean). The spec and plan are the versions of commits `bf746f25` and `015c76cb`. Runner: Vitest 5.1 in `dashboard/`.
+Track: `advanced_layout_component_customization_20260408`. Written 2026-12-02 at role base `015c76cb` (product source clean). The spec and plan are the versions of commits `bf746f25` and `015c76cb`. Runner: Vitest 5.1 in `dashboard/`. The Phase 2 refresh (section 5) was written 2026-12-02 at role base `0f1b7299`, after the Phase 1 checkpoint records.
 
 The PM light gates apply (2026-12-02). Each phase gets one Red/Green round and one review pass. Only a wrong-output finding blocks a phase. All other findings go to `measure/tech-debt.md`. Match-the-Image is deferred. It has no test here, except one pin that rejects its id (SO3).
 
-Section 4 covers Phase 1 in full. Sections 5 to 7 outline Phases 2 to 4. The strategy role refreshes each outline before its phase starts. No test count is pinned. Where this file says "the Red author chooses", the Red log records the choice.
+Section 4 covers Phase 1 in full. Section 5 covers Phase 2 in full. Sections 6 and 7 outline Phases 3 and 4. The strategy role refreshes each outline before its phase starts. No test count is pinned. Where this file says "the Red author chooses", the Red log records the choice.
 
 ## 1. phase_base_sha capture point
 
@@ -17,7 +17,7 @@ The orchestrator ordered this role not to commit (HEAD stays at `015c76cb` while
 
 ## 2. Shared rules and commands
 
-`plan.md` defines no command variables. This strategy defines them. The orchestrator copies them into `plan.md` (this role does not edit it).
+This strategy defines the command names. `plan.md` holds their values in `## Gate commands`. The strategy role of a phase updates only that section of `plan.md`.
 
 | Name | Command (run in `dashboard/`) |
 |---|---|
@@ -43,7 +43,7 @@ Rules for every phase:
 | Phase | Red (true Red unless noted) | Risk | Why |
 |---|---|---|---|
 | 1 Schema | Guards plus a `tsc` Red (section 4) | low | One additive optional field. No render change. The `.default()` and silent-filter mutants are the real danger, and tests kill them. |
-| 2 Generators | `lib/activities/__tests__/` (3 files) | medium | A wrong puzzle prints for students. Determinism matters for reprints. |
+| 2 Generators | True Red: 3 test files fail at the unresolved import. A scratch reference and a mutant table prove the tests (section 5.4). | medium | A wrong puzzle prints for students. Determinism matters for reprints. |
 | 3 Partials and renderer | Renderer and activity tests. The hash guard and exporter pin are guards. | high | Both print templates for every printed book change. A defect reaches the printer. |
 | 4 Section Builder UI | `SectionBuilder.test.tsx` | medium | The UI writes lesson JSON through the save route. No auth, no network, no secret. |
 
@@ -184,33 +184,296 @@ No vitest file is red in Phase 1, so `PROJECT_TESTS` needs no `--exclude`. If a 
 
 ## 5. Phase 2: Activity generators (risk: medium)
 
-Red: `RED_TEST_COMMAND` is `cd dashboard && CI=true npx vitest run lib/activities/__tests__ --maxWorkers=1`. Every file fails on the unresolved import of its own module. Green uses the same command.
+Refreshed 2026-12-02 at role base `0f1b7299`. Phase 1 is accepted at checkpoint `ff076d32`. Phase 2 adds files under `dashboard/lib/activities/` only. The risk is wrong output: a puzzle that prints with a word that has no clue, or a reprint that differs. Section 5.2 lists defaults that the orchestrator may reverse before the Red role starts.
 
-| Module | Required tests | Falsified by |
+### 5.1 Probe facts (2026-12-02, scratch calls from stdin, no repo file written)
+
+- `VocabularyItem` holds `word`, optional `phonetic`, `definition`, and optional `thai_definition`. The generators read `word` and `definition` only.
+- `dashboard/lib/activities/` does not exist at the role base. `vitest.config.ts` sets `globals: true` and the `jsdom` environment. Coverage uses provider `v8` with reporters `text`, `json`, and `html`, and no `coverage.include`. `@vitest/coverage-v8` is installed. A file under `__tests__/fixtures/` is not a test file.
+- Real data, counts only (one scratch script over `primary/` and `secondary/`; it printed integers and no text):
+  - 73 lesson files hold 769 vocabulary items. Each lesson holds 4 to 15 eligible words, and 0 lessons hold fewer than 2.
+  - The skip rule of P2-D1 drops 30 items: 28 hold a space and 2 hold an apostrophe. That is about 4 percent.
+  - 0 eligible words are longer than 15 letters. 44 definitions are longer than 60 characters and 2 are exactly 60 characters.
+  - 0 of 73 titles hold a non-ASCII character. 72 titles are unique. 10 titles share a 12-character prefix with another title.
+- Known-value anchors from a scratch computation. The Red author re-derives them from an inline reference.
+  - FNV-1a 32-bit: `''` gives 2166136261, `'a'` gives 3826002220, `'foobar'` gives 3214735720.
+  - mulberry32, first three outputs times 2^32, rounded: seed 0 gives 1144304738, 1416247, 958946056. Seed 1 gives 2693262067, 11749833, 2265367787. Seed 4294967295 gives 3850105811, 813802916, 3073704848.
+  - 1000 draws of seed 7 give 1000 distinct values, all in [0, 1). The mean of 10000 draws of seed 8 is 0.5017.
+- A throwaway reference by this role (not the Green implementation) ran the fixtures of 5.3 with 25 seeds. The correct reference failed no check. These numbers show that 25 seeds are enough and that the floors of 5.3 have margin.
+
+| Reference run (25 seeds) | Result |
+|---|---|
+| Crossword, 8 words | Minimum 4 entries, mean 6.32, 25 distinct grids |
+| Crossword, 15 words | Minimum 6 entries, 25 distinct grids, largest grid 17 by 17 |
+| Word search, 8 words | All 8 placed on every seed (size 15), 7 or more at size 10, 25 distinct grids |
+| Crossword mutant: no side-cell check | 24 of 25 seeds fail the run check |
+| Crossword mutant: overwrite | 11 seeds fail (8 words), 20 seeds fail (15 words) |
+| Crossword mutant: no end-cell check | 15 and 16 seeds fail |
+| Crossword mutant: placed apart | 21 seeds fail the connectivity check |
+| Crossword mutant: seed ignored | 1 distinct grid. Only CW8 kills it. |
+| Word search mutant: diagonal | 22 seeds fail |
+| Word search mutant: reversed | 25 seeds fail |
+| Word search mutant: overwrite | 22 seeds fail (8 words), 25 seeds fail (15 words) |
+
+A first draft of the reference built the crossword clue lists by scanning the grid. Its validity check then passed on every mutant. The fixed reference records placed entries. A real implementation must do the same. CW3 also rejects a clue word that is not in the vocabulary.
+
+### 5.2 Decisions (defaults, reversible before the Red role starts)
+
+| # | Decision | Reason |
 |---|---|---|
-| `seeded-random` | Same seed, same first 20 values. Several fixed seed pairs differ. 1000 draws all in [0, 1). The test holds an independent inline mulberry32 reference and compares known values. The string hash is stable and splits two fixed seeds. The empty seed works. | A constant generator, a constant hash, wrong constants. |
-| `crossword-generator` | `grid` has `height` rows of `width`. Each cell is one uppercase letter or the empty marker (the Red author chooses it and records it). Each clue word starts at its numbered cell and reads along its direction. Every clue word is a vocabulary word, never invented. Clue text equals the definition cut to 60. Definitions of 59, 60, and 61 characters hold the boundary. Empty vocabulary returns width 0, height 0, empty lists, no throw. One word works. Two words with no shared letter place one and skip the other. | A word over a conflicting letter, a cut at 59 or 61, a throw on empty input. |
-| `word-search-generator` | The default grid is 15 by 15. Each cell is one letter A to Z. Each placed word reads forward in a row or a column (no reversal, no diagonal). `words` is not empty for the 8-word fixture. A word longer than `gridSize` is absent from `words`. Do not assert that other skipped words are absent from the grid, because filler can spell them. `gridSize` 10 gives 10 by 10. Two fixed seeds give different grids. | A diagonal or reversed word, `words` equal to the whole vocabulary, a lowercase filler, a constant seed. |
-| All generators | A spy on `Math.random` stays uncalled. `grep -rn "Math.random" dashboard/lib/activities` finds 0 hits. The input array and its items stay unchanged. Different fake system times give the same output. Hostile vocabulary (blank, whitespace, emoji, 1-letter, long, duplicate words) never throws. A word with a non-letter character is skipped (default P2-D1). 500 words finish inside the default test timeout. | `Math.random`, `Date.now` seeding, an in-place sort. |
+| P2-D1 | A word is eligible when its trimmed text matches `/^[A-Za-z]{2,}$/`. The generators skip every other word and never throw. The check runs on the trimmed original text, before upper-casing, so the letter sharp s (U+00DF, which upper-cases to `SS`) is skipped. | The spec skips words that do not place. A 1-letter word is no puzzle entry. Real data loses about 4 percent of items and keeps 4 or more words in every lesson. |
+| P2-D2 | The empty cell of `CrosswordGrid.grid` is `''` (an empty string). A letter cell is one uppercase letter A to Z. | Handlebars treats `''` as false, so the Phase 3 partial can use `{{#if this}}` and print `<td class="black">` in the else branch. A `' '` marker is true and breaks it. |
+| P2-D3 | Exact exports: `hashString(text: string): number`, `mulberry32(seed: number): () => number`, `generateCrossword(vocabulary: VocabularyItem[], seed: string): CrosswordGrid`, `generateWordSearch(vocabulary: VocabularyItem[], seed: string, gridSize?: number): WordSearchGrid`, and the two types. `hashString` is FNV-1a 32-bit over the UTF-16 code units, returned as an unsigned integer. `mulberry32` is the standard algorithm. The generators call `mulberry32(hashString(seed))`. | The spec gives no names. Phase 3 binds to them. A pinned hash keeps a reprint of an old lesson equal after a refactor. |
+| P2-D4 | Crossword validity. Every maximal run of 2 or more letters in a row or column is an entry. The lists hold exactly those entries. The letter cells form one connected group. The grid is the tight box of the letters. Numbering: scan the grid row by row, left to right. A letter cell starts an across entry when its left side is empty or outside the grid and its right side holds a letter. A down entry starts the same way with the cells above and below. A cell that starts at least one entry takes the next number, from 1. An across and a down entry that start in one cell share the number. Each list is in ascending number order. | The spec says "intersect correctly" and shows numbered cells. The output type holds no row or column, so the numbers must follow one rule. Phase 3 computes the numbered cells from the grid with the same rule. |
+| P2-D5 | The generators trim each word, upper-case it, and drop a later duplicate (the first item and its definition stay). `word` in the clue lists and `words` in the word search are the upper-case forms. | The grid holds upper-case letters. A word must not print twice. |
+| P2-D6 | `clue` is `definition.slice(0, 60)`. The generator does not trim, escape, or add an ellipsis. It never reads `thai_definition`. | The template escapes once (Phase 3 T3). A second escape prints `&amp;lt;`. |
+| P2-D7 | Word search edge rules. `gridSize` 0 gives `grid: []` and `words: []`. Empty or all-skipped vocabulary gives a full filler grid of `gridSize` by `gridSize` and `words: []`. A word longer than `gridSize` is skipped. | The spec gives a default of 15 and no empty rule. A fixed size keeps the partial simple. |
+| P2-D8 | The Unicode seed test is in. Each non-ASCII seed comes from numbers. A Thai-block title is `String.fromCodePoint(0x0E01 + i)` in a loop. An emoji is `String.fromCodePoint(0x1F600)`. A lone surrogate is `String.fromCharCode(0xD800)`. An accented letter is `String.fromCharCode(0xE9)`. Every new file stays pure ASCII. No test name, assertion message, or `expect` argument prints a seed. A test compares booleans or integers that derive from the seed. `it.each` does not put a seed in a title. | Titles can hold any Unicode in other lesson sets. The probe finds 0 non-ASCII titles in `primary/` and `secondary/`, so the test guards a future case at a low cost. A failing run shows no Thai text to a non-Claude role. |
+| P2-D9 | A coverage gap closes with a NEW test file named `<module>-gap.test.ts`. The Red-written files stay unchanged between the Red and Green commits. | The plan says "add tests for any gap". The Red files may not change. |
 
-- P2-D1 (default, reversible): a vocabulary word that holds a character outside A to Z (after trim and upper-casing) is skipped and never throws. The spec already skips words that do not place.
-- Mutants follow the scratch-copy rule of 4.4. Each one must fail a named test:
-  - The filler calls `Math.random`.
-  - The filler is lowercase.
-  - A word overwrites a different letter.
-  - A clue is cut at 59, at 61, or not at all.
-  - `words` returns all input words.
-  - The seed is ignored.
-  - `vocabulary.sort()` runs in place.
-  - A word is placed on a diagonal.
-  - `width` is off by one.
-  - Empty input throws.
-  - The hash ignores its input.
-- Green gate: `GREEN_TEST_COMMAND` exits 0, no skip. `PROJECT_TESTS` has no `--exclude`. `PROJECT_COVERAGE` shows line coverage above 80 for each of the three source files (labeled values in the Green log). Lint and tsc as section 2.
-- Closeout: the Green gate holds on the head. `git diff --stat <phase_base_sha> -- dashboard/templates dashboard/lib/template-renderer.ts dashboard/lib/workbook-schema.ts` lists 0 files (Phase 2 changes no print output).
-- Aggregate suite: while the Red window is open, `PROJECT_TESTS` runs with `--exclude lib/activities/__tests__`. The Green gate removes it.
-- Live versus artifact: all generator tests are live behavior. The `Math.random` grep and the coverage reading are artifact checks.
-- Fixtures: `lib/activities/__tests__/fixtures/vocab.ts` with the 8-word set (built so words interlock), the three boundary definitions, and the hostile set. English only.
+The plan task lines stay as written. This section sharpens them. Task 2 "every clue word appears in the grid" becomes CW2 (the word reads from its numbered cell). Task 3 "a different seed gives a different filler" becomes WS5.
+
+### 5.3 Red design
+
+New files (all pure ASCII). Each test file starts with `// @vitest-environment node`. Existing tests use the same docblock, for example `lib/exporters/__tests__/html-exporter-layout.test.ts`.
+
+- `dashboard/lib/activities/__tests__/seeded-random.test.ts`
+- `dashboard/lib/activities/__tests__/crossword-generator.test.ts`
+- `dashboard/lib/activities/__tests__/word-search-generator.test.ts`
+- `dashboard/lib/activities/__tests__/fixtures/vocab.ts`
+- `dashboard/lib/activities/__tests__/fixtures/grid-helpers.ts`
+
+Shared rules for every group:
+
+- `SEEDS` is 25 strings: `seed-0` to `seed-24`. Each loop test first asserts that its input list is not empty and that `SEEDS` holds 25 entries (A4).
+- Deep clones use `JSON.parse(JSON.stringify(x))`. Deep freeze is a local helper. No test uses `structuredClone`.
+- A "never throws" test calls the function and asserts on the result. It does not wrap the call in `try` and `catch`.
+- A test never reads the file system, so `--changed` tracks it.
+- Each test file declares local result types and binds the imported function to a typed constant. Example: `const generate: (vocabulary: VocabularyItem[], seed: string) => CrosswordResult = generateCrossword;`. Probe (2026-12-02): an untyped callback over an unresolved import adds TS7006 to TS2307, and a typed binding does not. The binding also fails `tsc` at Green when a signature drifts from the spec.
+
+Fixtures (`fixtures/vocab.ts`). Each item has a fixed ASCII `thai_definition` marker (`not-a-clue-marker`) so that a clue taken from that field fails.
+
+| Name | Content |
+|---|---|
+| `VOCAB_8` | `TELESCOPE`, `ASTEROID`, `PLANET`, `ROCKET`, `ORBIT`, `COMET`, `STAR`, `STONE`, written in mixed case. `TELESCOPE` is the only longest word and is not first in the array. No word is a palindrome. No word is the reverse of another. Every other word shares 2 or more distinct letters with `TELESCOPE`. |
+| `VOCAB_15` | `VOCAB_8` plus `MOON`, `GALAXY`, `SOLAR`, `LIGHT`, `EARTH`, `COSMOS`, `GRAVITY`. This is the largest real lesson size (15 eligible words). |
+| `defOfLength(n)` | The first n characters of the cycle `abcdefghijklmnopqrstuvwxyz`. The characters at positions 59, 60, and 61 differ, so each cut shows. |
+| `HOSTILE` | Items for these raw words: empty, blanks only, `ice cream`, `well-known`, `don't`, `abc123`, `a`, `<script>`, `Uber` with U+00DC as the first letter, `strasse` with U+00DF in place of `ss`, and an emoji (U+1F600), then `  star  `, `Star`, `STAR`, `planet`, `moon`. The test builds each non-ASCII word with `String.fromCharCode` or `String.fromCodePoint`. Eligible results: `STAR`, `PLANET`, `MOON`. |
+| `VOCAB_500` | 500 distinct letters-only words built from a 3-letter base-26 counter. |
+
+Helpers (`fixtures/grid-helpers.ts`, shared with the Phase 2 checkpoint script):
+
+- `readRuns(grid)` returns the across and down entries as `{ number, word }`, with the numbering of P2-D4.
+- `letterGroups(grid)` returns the number of connected letter groups (4-neighbour).
+- `isTight(grid)` checks that the first and last row and column each hold a letter.
+- `findForward(grid, word)` is true when the word reads left to right in a row or top to bottom in a column.
+
+File 1: `seeded-random.test.ts`.
+
+| Group | Asserts | Falsified by |
+|---|---|---|
+| SR1 Stream and isolation | `mulberry32(s)` called twice gives equal first 20 values for seeds 0, 1, 42, and 4294967295. Two generators with one seed, drawn in turn, each give the full sequence of a fresh generator. | P2M11 |
+| SR2 Seeds differ | For the pairs (0, 1), (1, 2), (42, 43), and (2147483648, 2147483649), the first 20 values differ and the first values differ. | P2M12 |
+| SR3 Range and spread | 1000 draws of seed 7 are numbers in [0, 1). At least 990 are distinct. The mean of 10000 draws of seed 8 is between 0.45 and 0.55. | P2M9, P2M10 |
+| SR4 Known values | An inline mulberry32 reference in the test matches the first 100 values of 5 seeds exactly. Literal anchors: `Math.round(value * 4294967296)` equals the 9 integers of 5.1. | P2M8 |
+| SR5 Hash contract | `hashString` returns an integer in [0, 4294967295]. The three FNV-1a vectors of 5.1 match. These pairs differ: `ab` and `ba`, `a` and `b`, `Lesson 1` and `lesson 1`, and `Lesson 1` and `Lesson 1 ` (trailing blank). Two 40-character titles that differ only in the last character differ too. Two calls with one input are equal. | P2M1 to P2M4 |
+| SR6 Unicode | For each seed of P2-D8, `hashString` returns an integer in range and two calls are equal. Hashes differ for these pairs. Two Thai-block titles that differ in one code point. A Thai-block title and `''`. `caf` plus U+00E9, and `cafi`. `caf` plus U+00E9, and `caf`. Two emoji (U+1F600 and U+1F601). Assertions compare booleans. | P2M5 to P2M7 |
+| SR7 No hidden source | A throwing spy on `Math.random` stays uncalled across `hashString` and 100 draws. | P2M42 |
+
+File 2: `crossword-generator.test.ts`. Loop tests run on `VOCAB_8` and `VOCAB_15` for every seed of `SEEDS`.
+
+| Group | Asserts | Falsified by |
+|---|---|---|
+| CW0 Helper control | A hand-written grid of `CAT` across over `ART` down gives across `[1, CAT]` and down `[2, ART]`. A hand-written grid with two parallel words gives down runs that no clue list holds. A grid with two separate letter groups gives 2 groups. A grid with an empty last column fails `isTight`. | A vacuous helper |
+| CW1 Shape | `width` and `height` are integers of 1 or more. `grid` has `height` rows, each of length `width`. Each cell is `''` or one letter A to Z. `isTight` holds. `max(width, height)` is at least the longest placed word. `width` and `height` are at most the sum of the placed word lengths. | P2M16, P2M17 |
+| CW2 Entries match the grid | `readRuns(grid).across` equals `clues_across` mapped to `{ number, word }`, in order. The same holds for down. Numbers are integers from 1 and strictly ascending in each list. Each entry holds a string `word` and a string `clue`. | P2M13 to P2M15, P2M23, P2M24 |
+| CW3 Vocabulary only | Every clue word is an eligible upper-case word of the input. No word appears twice across both lists. `TELESCOPE` is in `clues_across` on every seed. Each seed gives 2 or more entries, and the mean over the 25 seeds is at least 4 (for `VOCAB_8`). When there are 2 or more entries, `clues_down` is not empty. | P2M26, P2M27 |
+| CW4 Connected | `letterGroups(grid)` is 1. | P2M25 |
+| CW5 Clues | One-word vocabularies with `defOfLength` of 59, 60, 61, and 120 give a clue equal to `definition.slice(0, 60)`. The clue length is 59, 60, 60, and 60 as integers. A definition `<b>"A" & 'B'</b>` returns unchanged. A definition `  padded  ` returns unchanged. A definition `''` gives a clue `''`. For every entry of `VOCAB_8`, the clue equals the definition of its item cut to 60, and it never equals the marker. | P2M18 to P2M22 |
+| CW6 Empty and tiny | `[]` returns exactly `{ grid: [], clues_across: [], clues_down: [], width: 0, height: 0 }`. An all-skipped vocabulary returns the same. `planet` alone gives the grid `[['P','L','A','N','E','T']]`, `width` 6, `height` 1, one across entry numbered 1, and no down entry. `planet` and `fudgy` (no shared letter) place `PLANET` only: `FUDGY` is absent from both lists, and every grid letter belongs to `PLANET`. | P2M26, P2M29 |
+| CW7 Determinism | Equal output for two calls, for a deep clone of the input, and for the sequence A, B, A (A repeats). Equal output under fake system times 2001-01-01 and 2041-06-15. A throwing spy on `Math.random` stays uncalled. A deep-frozen input does not throw and equals its snapshot after the call. | P2M42 to P2M45 |
+| CW8 Seeds vary | The 25 seeds give 2 or more distinct grids on `VOCAB_8`. Two different titles may give equal crosswords, so the test checks the set only. | P2M28 |
+| CW9 Hostile | `HOSTILE` does not throw. Every entry word is `STAR`, `PLANET`, or `MOON`. Each of them appears at most once. `  star  ` gives `STAR`. The clue of `STAR` is the definition of the first `STAR` item. CW1, CW2, and CW4 hold on the result. One-word vocabularies `valueOf` and `toString` give the entries `VALUEOF` and `TOSTRING`. A 200-letter word alone does not throw and gives a rectangle. | P2M46 to P2M49 |
+| CW10 Scale | `VOCAB_500` does not throw, CW1 and CW2 hold, and the call ends inside the default test timeout. The test sets no custom timeout. | A loop or blow-up |
+| CW11 Unicode seed | For each seed of P2-D8, two calls give equal grids and do not throw. | P2M5 |
+
+File 3: `word-search-generator.test.ts`. Loop tests run on `VOCAB_8` and `VOCAB_15` for every seed of `SEEDS`.
+
+| Group | Asserts | Falsified by |
+|---|---|---|
+| WS0 Helper control | In a hand-written 3 by 3 grid, `findForward` finds `CAT` across and `ART` down. It does not find `TAC` (reversed) or a word that lies on the diagonal. | A vacuous helper |
+| WS1 Shape | The default grid has 15 rows of 15 cells. Each cell is one letter A to Z. `gridSize` 10 gives 10 by 10. `gridSize` 1 gives 1 by 1. `gridSize` 0 gives `grid: []` and `words: []`. | P2M30, P2M31, P2M37, P2M38 |
+| WS2 Words read forward | Every entry of `words` passes `findForward` on the grid. This runs at size 15 and at size 10 with `VOCAB_8`. | P2M32 to P2M35 |
+| WS3 The `words` list | Every entry is an eligible upper-case word of the input, and no entry repeats. `VOCAB_8` gives 5 or more entries on every seed. `VOCAB_8` plus `extraordinary` at `gridSize` 10 leaves `EXTRAORDINARY` out of `words`, and the grid stays 10 by 10. A 200-letter word at the default size is absent. The test does not assert that other skipped words are absent from the grid, because filler can spell them. | P2M36 |
+| WS4 Filler | Each grid holds 10 or more distinct letters. | P2M40 |
+| WS5 Determinism and seeds | Equal output for two calls, for a deep clone of the input, and for the sequence A, B, A. Equal output under two fake system times. A throwing spy on `Math.random` stays uncalled. A deep-frozen input does not throw and equals its snapshot after the call. The pairs (`lesson-a`, `lesson-b`) and (`''`, `x`) give different grids. The 25 seeds give 20 or more distinct grids. | P2M39, P2M42 to P2M45 |
+| WS6 Empty and tiny | Empty and all-skipped vocabularies return a 15 by 15 grid of letters and `words: []`. `planet` alone gives `words` equal to `['PLANET']`, and it reads forward. One-word vocabularies `valueOf` and `toString` give `['VALUEOF']` and `['TOSTRING']`. | P2M41, P2M49 |
+| WS7 Hostile | `HOSTILE` does not throw. Every entry of `words` is `STAR`, `PLANET`, or `MOON`, at most once. `  star  ` gives `STAR`. WS1 and WS2 hold on the result. | P2M46 to P2M48 |
+| WS8 Scale | `VOCAB_500` does not throw, WS1 and WS2 hold, and the call ends inside the default test timeout. | A loop or blow-up |
+| WS9 Unicode seed | For each seed of P2-D8, two calls give equal grids and do not throw. Two different Thai-block titles give different grids, because the filler differs over 150 or more cells. | P2M5 |
+
+### 5.4 Red proof protocol and mutants
+
+No module exists at Red, so the tests cannot run against product code. The Red role proves them against a scratch reference. Everything below lives outside the repo, for example in `~/.cache/alc-p2-red/`. Symlink `node_modules` there. Copy only `vitest.config.ts`, `vitest.setup.ts`, `vitest.global-teardown.ts`, `tsconfig.json`, `package.json`, `lib/workbook-schema.ts`, the new tests, and the reference modules. The reference never enters the repo. The Green role writes its own implementation from the spec and the tests and does not use the reference.
+
+1. The Red role writes the five new files in the repo.
+2. The Red role writes a scratch reference of the three modules. `GREEN_TEST_COMMAND` run in the scratch copy exits 0 (`reference_exit: 0` in the log). A test that the reference cannot pass is a test bug that Red fixes now.
+3. The Red log records labeled values from the reference: `observed_min_entries`, `observed_mean_entries` (for `VOCAB_8`), `observed_min_words_ws`, `observed_distinct_grids_crossword`, `observed_distinct_grids_wordsearch`, `observed_max_width_15`, and `observed_max_height_15`. The floors of CW3 and WS3 hold with a margin of 1 or more.
+4. The Red role applies each mutant below to the scratch reference. A script in the scratch directory does this in ONE heavy-run job. The log holds one row per mutant: the id, the first failing group, and a non-zero exit code. A mutant that survives means Red sharpens a test in the same round.
+5. In the repo, `RED_TEST_COMMAND` exits non-zero. Each file fails at file level on the unresolved import of one of the three new modules. No test runs.
+
+| Id | Module | Mutant | First failing group |
+|---|---|---|---|
+| P2M1 | seeded-random | `hashString` returns a constant | SR5 |
+| P2M2 | seeded-random | `hashString` returns a signed integer (no `>>> 0`) | SR5 (vector `a`) |
+| P2M3 | seeded-random | `hashString` reads only the first 8 code units | SR5 (long pair) |
+| P2M4 | seeded-random | `hashString` sums the code units | SR5 (`ab`, `ba`) |
+| P2M5 | seeded-random | `hashString` drops non-ASCII characters first | SR6 |
+| P2M6 | seeded-random | `hashString` masks each code unit to 7 bits | SR6 (`caf` plus U+00E9, `cafi`) |
+| P2M7 | seeded-random | `hashString` keeps only the first code unit of each code point | SR6 (emoji pair) |
+| P2M8 | seeded-random | `mulberry32` has one wrong constant | SR4 |
+| P2M9 | seeded-random | `mulberry32` returns an unscaled integer | SR3 |
+| P2M10 | seeded-random | `mulberry32` returns a constant | SR3 |
+| P2M11 | seeded-random | `mulberry32` keeps its state at module level | SR1 |
+| P2M12 | seeded-random | `mulberry32` ignores its seed | SR2 |
+| P2M13 | crossword | A word may overwrite a different letter | CW2 |
+| P2M14 | crossword | No check of the cells beside a new word | CW2 |
+| P2M15 | crossword | No check of the cells before and after a new word | CW2 |
+| P2M16 | crossword | The grid is not cropped | CW1 |
+| P2M17 | crossword | `width` is 1 too large and the grid is unchanged | CW1 |
+| P2M18 | crossword | The clue is cut at 59 | CW5 |
+| P2M19 | crossword | The clue is cut at 61 | CW5 |
+| P2M20 | crossword | The clue is not cut | CW5 |
+| P2M21 | crossword | The clue comes from `thai_definition` | CW5 |
+| P2M22 | crossword | The clue is trimmed or HTML-escaped | CW5 |
+| P2M23 | crossword | Numbers start at 0, or each direction counts alone | CW2 |
+| P2M24 | crossword | The across and down lists are swapped | CW2 |
+| P2M25 | crossword | A word that cannot interlock is placed apart | CW4 |
+| P2M26 | crossword | The lists name every input word, placed or not | CW6, CW2 |
+| P2M27 | crossword | The first input word goes first, not the longest | CW3 |
+| P2M28 | crossword | The seed is ignored | CW8 |
+| P2M29 | crossword | Empty input throws | CW6 |
+| P2M30 | word search | The filler is lowercase | WS1 |
+| P2M31 | word search | The filler can hold a character outside A to Z | WS1 |
+| P2M32 | word search | A word is placed on a diagonal | WS2 |
+| P2M33 | word search | A word is placed reversed | WS2 |
+| P2M34 | word search | A word may overwrite a different letter | WS2 |
+| P2M35 | word search | A word may run off the grid | WS2 |
+| P2M36 | word search | `words` holds every eligible word, placed or not | WS3 |
+| P2M37 | word search | `gridSize` is ignored | WS1 |
+| P2M38 | word search | The grid has 1 row too many | WS1 |
+| P2M39 | word search | The seed is ignored | WS5 |
+| P2M40 | word search | The filler is one constant letter | WS4 |
+| P2M41 | word search | Empty input returns `grid: []` or throws | WS6 |
+| P2M42 | all | The code calls `Math.random` | CW7, WS5, SR7 |
+| P2M43 | both generators | The code seeds from `Date.now` | CW7, WS5 |
+| P2M44 | both generators | `vocabulary.sort()` runs in place | CW7, WS5 |
+| P2M45 | both generators | The PRNG state lives at module level | CW7, WS5 |
+| P2M46 | both generators | Duplicates stay | CW9, WS7 |
+| P2M47 | both generators | A word with a non-letter character is not skipped | CW9, WS7 |
+| P2M48 | both generators | `trim()` is missing | CW9, WS7 |
+| P2M49 | both generators | Words are keys of a plain object (`valueOf` and `toString` break) | CW9, WS6 |
+
+### 5.5 Commands and gates
+
+`RED_TEST_COMMAND` and `GREEN_TEST_COMMAND` (each in ONE `HEAVY` wrapper; "No test files found" is not a valid result):
+
+```
+cd dashboard && CI=true npx vitest run lib/activities/__tests__/seeded-random.test.ts lib/activities/__tests__/crossword-generator.test.ts lib/activities/__tests__/word-search-generator.test.ts --maxWorkers=1
+```
+
+Inner loop for the Red and Green roles (the tests read no file, so `--changed` tracks them):
+
+```
+cd dashboard && npx vitest run --changed <role_base_sha> lib/activities/__tests__/<each named test file> --maxWorkers=1
+```
+
+Phase 2 artifact checks (run in `dashboard/`):
+
+```
+RANDOM_GREP:         grep -rn -E -e 'Math\.random' -e 'Date\.now' -e 'new Date' -e 'performance\.now' -e 'crypto\.' lib/activities --include='*.ts' --exclude-dir=__tests__
+RANDOM_GREP_CONTROL: grep -rn -E -e 'Math\.random' lib/activities --include='*.ts'
+SKIP_GREP:           grep -rn -E -e '\.skip' -e '\.todo' -e 'skipIf' -e '\.only' -e 'it\.fails' lib/activities/__tests__
+ASCII_GREP:          LC_ALL=C grep -rnP '[^\x00-\x7F]' lib/activities
+THAI_GREP:           LC_ALL=C.UTF-8 grep -rnP '[\x{0E00}-\x{0E7F}]' lib/activities
+```
+
+`THAI_GREP` sets `LC_ALL=C.UTF-8`. Probe (2026-12-02): in the `C` locale, `grep -P` rejects the range with "code point value ... too large". A positive control with the bytes of U+0E01 matched under `C.UTF-8`.
+
+- `RANDOM_GREP` passes with exit 1 and no output. A source comment that holds the text `Math.random` is a hit, so the Green role writes "no unseeded random source" in comments.
+- `RANDOM_GREP_CONTROL` passes with exit 0, and every hit sits under `lib/activities/__tests__/`. The control proves the filter does not hide all hits (A7).
+- `SKIP_GREP`, `ASCII_GREP`, and `THAI_GREP` pass with exit 1 and no output. Exit 2 (for example a missing folder) is never a pass.
+- Probe (2026-12-02, run on `lib/exporters`, counts only): `--exclude-dir=__tests__` removed 33 of 33 `describe(` hits. `THAI_GREP` and `ASCII_GREP` matched a file known to hold Thai. All five commands parse. `lib/activities` does not exist yet, so each exits 2 at the role base.
+
+| Gate | Passes when |
+|---|---|
+| Red gate | `RED_TEST_COMMAND` exits non-zero. All 3 files fail at file level on an unresolved import of `../seeded-random`, `../crossword-generator`, or `../word-search-generator`. No test runs. `PROJECT_TSC` exits non-zero and every error is TS2307 for one of those three paths. `SKIP_GREP`, `ASCII_GREP`, and `THAI_GREP` pass. `npx eslint <the 5 new files> --max-warnings 0` exits 0 (if a rule flags an unresolved import, the log names the rule). The scratch proof of 5.4 is complete: `reference_exit: 0`, the labeled values, and all 49 mutant rows non-zero. The Red role wrote no product file. |
+| Green gate | `GREEN_TEST_COMMAND` exits 0 with no skip, and the log shows 3 passed files. `git diff --name-status <red_sha> <green_sha> -- dashboard/lib/activities/__tests__` shows no `M` or `D` line. It may show `A` lines for `*-gap.test.ts` files. `PROJECT_TSC` exits 0. `PROJECT_LINT` equals the base list, and `npx eslint <each file the phase adds> --max-warnings 0` exits 0. `PROJECT_TESTS` exits 0 with no `--exclude`. `PROJECT_COVERAGE` shows `line coverage of <file>: <n>` with n above 80 for `seeded-random.ts`, `crossword-generator.ts`, and `word-search-generator.ts`. `RANDOM_GREP` and `RANDOM_GREP_CONTROL` pass. |
+| Closeout gate | The Green gate commands exit 0 on the head. `git diff --name-only <phase_base_sha> HEAD -- dashboard` lists only paths under `dashboard/lib/activities/`. So `templates/`, `template-renderer.ts`, `workbook-schema.ts`, `lesson-generator.ts`, `package.json`, and `package-lock.json` have no diff. `SKIP_GREP`, `ASCII_GREP`, and `THAI_GREP` pass. The manual record of 5.6 exists. |
+
+`PROJECT_COVERAGE` also runs the full suite. Do not narrow it with a filter. The v8 text table lists a file under its folder row with the columns `% Stmts`, `% Branch`, `% Funcs`, `% Lines`. The role copies the `% Lines` value of the row that carries the file name. It does not match a bare digit (A3).
+
+### 5.6 Fixtures, mocks, and live proof
+
+- Fixtures are inline and synthetic (5.3). There is no mock. The only global spies are `Math.random` and the fake system time, restored after each test.
+- Live proof on real data (Task 6 manual record). A scratch script outside the repo imports the real generators and `fixtures/grid-helpers.ts`. It runs both generators for every lesson file under `primary/` and `secondary/`. It reads only `lesson_title`, `vocabulary[].word`, and `vocabulary[].definition`. It never reads a `thai_*` field. It prints integers and ASCII paths and no lesson text. A non-Claude role never opens a lesson file. The script opens it.
+- The record holds these labeled integers: `lessons_checked`, `crossword_invalid`, `wordsearch_invalid`, `reprint_mismatch`, `crossword_min_entries`, `crossword_max_width`, `crossword_max_height`, `wordsearch_min_words`, `eligible_words_total`, `skipped_words_total`.
+  - `crossword_invalid` counts lessons where CW1, CW2, CW3, or CW4 fails. `wordsearch_invalid` counts lessons where WS1 or WS2 fails. `reprint_mismatch` counts lessons where two runs with the title seed differ.
+  - Pass: all three counts are 0. The other labels inform Phase 3 (the print check needs a lesson with the largest grid) and do not gate.
+- The Task 6 record also holds: the closeout diff check, the `RANDOM_GREP` result with its control, and the three coverage labels.
+
+### 5.7 Intentionally red aggregate suite
+
+While the Red window is open, `PROJECT_TESTS` runs with `--exclude 'lib/activities/__tests__/**'` and the log names the exclude. The Green gate removes it. `PROJECT_TSC` is red between Red and Green (TS2307). It is not part of `PROJECT_TESTS`. No other role relies on `PROJECT_TSC` until Green.
+
+### 5.8 Artifact tests and live behavior tests
+
+| Class | Phase 2 items |
+|---|---|
+| Live behavior | SR1 to SR7, CW1 to CW11, WS1 to WS9. They call the real functions. |
+| Control | CW0 and WS0 prove the helpers. They are not behavior tests. |
+| Compile-time | The typed binding of each generator (5.3). It fails only under `tsc`, never under vitest. The log must not call it a vitest result (A5). |
+| Artifact | The five greps, the coverage rows, the diff checks, and the mutant table. They prove presence, scope, and test strength. They do not prove new behavior. |
+| Real-data check | The Task 6 script. It proves the generators on 73 real vocabularies, not print quality. |
+
+### 5.9 Architecture guardrails and changed-contract risks
+
+- Phase 2 changes no print output. No template, renderer, schema, exporter, or `package.json` file changes. The closeout diff proves it.
+- Phase 3 consumes this contract. It holds the export names, the `''` empty cell, the numbering rule, upper-case `word` and `words`, raw `clue` text, and the title as seed. A change after Phase 2 breaks the Phase 3 Red tests. The Phase 3 renderer passes `lesson_title` as the seed.
+- The generators do not cap the grid size. The reference gives up to 17 by 17 for 15 words. The Green log records `observed` values of its own. The Phase 3 print check C3 must use the 15-word lesson.
+- Two lessons can share a title (72 of 73 titles are unique). Same title and same vocabulary give the same puzzle. This is accepted.
+- The generators import no file-system, DOM, or network module. They import `./seeded-random` and a type from `@/lib/workbook-schema`.
+
+### 5.10 Anti-pattern coverage (Phase 2)
+
+| ID | Defense |
+|---|---|
+| A3 | Clue lengths are exact integers (59, 60, 60, 60). Coverage uses the labeled value `line coverage of <file>: <n>`. The Task 6 record uses labeled integers. No check matches a bare digit. |
+| A4 | Each loop test asserts its list is not empty. `SEEDS` holds 25 entries. CW0 and WS0 control the helpers with known good and bad grids. `words` and the entry counts have floors. `SKIP_GREP` finds no skipped test. The mutant table proves that the tests can fail. |
+| A5 | No "deterministic" claim without the equal-output tests. The Red log says "tests fail at import, and a scratch reference passes them". It does not say "all tests pass". |
+| A6 | No note says "valid crossword" beyond CW1 to CW4, or "fits the page". The page fit is a Phase 3 print check. |
+| A7 | `RANDOM_GREP` excludes only the folder `__tests__`. `RANDOM_GREP_CONTROL` proves the pattern matches. No filter uses a bare English word. |
+| A9 | No test reads `measure/tracks`. No test reads a file. |
+| A2, A10 | Not applicable. A1 and A8 are retired. The catalog holds no A11 entry. |
+
+### 5.11 Review applicability (Phase 2)
+
+| Review | Applies | Scope |
+|---|---|---|
+| A (record and spec accuracy) | Yes | Plan evidence, the labeled values, and the Red log claims. It applies to every phase. |
+| Security (B) | No | Pure functions with no input or output beyond arrays and strings. The escaping boundary is Phase 3 T3. |
+| UX/API (C) | Narrow | The contract of 5.9: names, `''` marker, numbering rule, casing, and the `gridSize` rules. Phase 3 binds to them. |
+| Adversarial | No separate role | The hostile rows (CW9, CW10, WS7, WS8, and the Unicode seeds) are in Red, and the mutant table proves them. |
+| Browser | No | No rendered page. The Phase 3 print check covers print output. |
+
+### 5.12 phase_base_sha capture point
+
+The strategy role commits this file, `plan.md`, and `measure/runs/advanced_layout_component_customization_20260408/strategy-p2-0f1b7299.log` in one commit. The role base `0f1b7299` predates that commit, so it is not the phase base.
+
+- Right after that commit lands, and before the Red role edits any file outside `measure/`, the orchestrator runs `git rev-parse HEAD`.
+- The orchestrator writes the value into the Phase 2 heading of `plan.md` as `[phase_base_sha: <sha>]` and treats it as immutable.
+- A later commit that touches only `measure/` does not change the rule. The value is the head just before the first edit outside `measure/`.
+- Never embed `0f1b7299`.
 
 ## 6. Phase 3: Partials, renderer, and new activity templates (risk: high)
 
@@ -336,16 +599,18 @@ Red: `cd dashboard && CI=true npx vitest run components/lesson-editor/__tests__/
 
 ## 8. Review applicability and anti-pattern coverage
 
+Review A (record and spec accuracy) applies to every phase. The table covers the other reviews.
+
 | Phase | Security (B) | UX/API (C) | Adversarial | Browser |
 |---|---|---|---|---|
 | 1 | No | Narrow (exports, messages) | No | No |
-| 2 | No (pure functions) | Narrow (signatures, types) | Light (hostile and large vocabulary) | No |
+| 2 | No (pure functions) | Narrow (the contract Phase 3 binds to, section 5.9) | No separate role (the hostile rows are in Red, section 5.11) | No |
 | 3 | Narrow (escaping in the two new partials) | Yes (section numbering, partial contract) | Light (hostile vocabulary, one section, reversed list, empty content) | Yes (print check) |
 | 4 | Narrow (save route rejects bad `section_order`) | Yes (builder behavior, last-card rule) | Light (foreign drops, rapid drags) | Yes (browser record) |
 
 | Phase | A3 | A4 | A5 and A6 | A7 and A9 |
 |---|---|---|---|---|
-| 2 | Labeled coverage value. Clue length boundaries are exact integers. | Fixture size asserted not empty. `words` not empty. Mutants listed. | No "deterministic" claim without the equal-grid test. | The `Math.random` grep scans the whole folder. No test reads `measure/tracks`. |
+| 2 | Labeled coverage value. Clue lengths are exact integers. | Loop lists asserted not empty. Helper controls CW0 and WS0. Floors on entries and `words`. 49 mutants listed. | No "deterministic" claim without the equal-output tests. | The `Math.random` grep excludes only `__tests__` and has a control. No test reads `measure/tracks`. |
 | 3 | Section numbers read from the `section-icon` text, not "any digit". Fixture numbers differ from positions. | The hash JSON and the case list match both ways. The print check has a control. Guard mutants exist. | "Byte-equal" is claimed only after the post-split hashes pass. Print claims need the check record. | Titles are found in heading elements, not in body text. |
 | 4 | `onChange` arrays are built by hand, not read back from the component. | UI3 has a control. UI6 asserts no call at 499 ms. | The browser record says "not run" for a skipped check. | No path in a test names `measure/tracks`. |
 
@@ -356,8 +621,10 @@ A2 and A10 do not apply. A1 and A8 are retired. The file holds no A11 entry.
 1. P1-D3: amend the Phase 1 Task 4 line of `plan.md`. Default: the AI1 to AI4 rule of section 4.3 replaces the "embedded schema contains `section_order`" assertion.
 2. P1-D5: write the two tech-debt rows (empty `responseJsonSchema`; omit `section_order` from the AI-facing schema when the converter is fixed).
 3. Copy the command names of section 2 into `plan.md`.
-4. P2-D1, P3-D1, P3-D2: defaults. The orchestrator may reverse them before the Red role starts.
-5. Commit this file and the strategy log, then capture `phase_base_sha` (section 1).
+4. P2-D1 to P2-D9, P3-D1, P3-D2: defaults. The orchestrator may reverse them before the Red role starts. P2-D3 pins the hash algorithm and the export names. P2-D2 pins the `''` empty cell that Phase 3 uses.
+5. Commit this file and the strategy log, then capture `phase_base_sha` (section 1). For Phase 2 the strategy role commits, and section 5.12 gives the capture point.
+6. Phase 2 tech-debt candidates for the orchestrator (this role may not edit `tech-debt.md`): (a) a `gridSize` that is negative, fractional, or NaN is not tested, and `new Array(-1)` would throw; (b) a clue cut can split a surrogate pair if a definition holds an emoji at character 60; (c) the generators have no grid-size cap, so a very large vocabulary prints a very large crossword. The renderer passes no `gridSize`, and real lessons hold 15 eligible words or fewer, so none of the three is wrong output today.
+7. Phase 2 handoff to Phase 3: the Task 6 record gives `crossword_max_width` and `crossword_max_height` for the real lessons. The Phase 3 print-check fixture should use a lesson of that size.
 
 ## 10. Not tested here, and why
 
@@ -366,3 +633,7 @@ A2 and A10 do not apply. A1 and A8 are retired. The file holds no A11 entry.
 - Page-break quality beyond one page per grid: the print check covers the rules above only.
 - The digital export with the new types: a non-goal. The pin test covers only "no change".
 - Duplicate ids at render time: a non-goal. The schema rejects them.
+- Exact grid layouts: Phase 2 pins the hash and the PRNG stream (SR4, SR5), not the placement. A change of the placement algorithm changes old puzzles. The tests accept any layout that meets CW1 to CW4. This is a known limit of "same title, same page" across code changes.
+- Word positions in the output: `CrosswordGrid` and `WordSearchGrid` hold none. The tests read the grid instead (numbered cells, forward reading).
+- Page fit and print quality of a grid: Phase 3 print check.
+- A `gridSize` that is negative, fractional, or NaN, and an emoji at the clue cut: see section 9, item 6.

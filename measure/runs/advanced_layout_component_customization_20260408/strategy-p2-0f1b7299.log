@@ -1,0 +1,92 @@
+Strategy role for track advanced_layout_component_customization_20260408, Phase 2: Activity Generators.
+Role base 0f1b7299 (HEAD after the Phase 1 checkpoint records; Phase 1 checkpoint ff076d32).
+Route: claude-agent/sonnet#xhigh (ra-quota strategy pick run_id 7094).
+
+Read: measure/index.md, measure/tracks.md (head), measure/anti-patterns.md, the track spec.md, plan.md, metadata.json,
+test-strategy.md (Phase 1 in full, Phases 2 to 4 outline), strategy-p1-015c76cb.log (format precedent),
+jr-green-p1-checkpoint-ff076d32.log (count-script precedent), dashboard/lib/workbook-schema.ts (head),
+dashboard/vitest.config.ts, vitest.setup.ts, vitest.global-teardown.ts, tsconfig.json (strict, include), package.json scripts.
+dashboard/AGENTS.md (Next.js rule) arrived as a mid-turn attachment. It applies to the Phase 4 Green and browser roles only.
+Phase 2 writes no Next.js code. No action taken on it.
+No Thai text was copied into any file. Both edited files and the new log hold 0 Thai characters.
+
+measure-guard note: the guard blocked two shell calls that wrote scratch files outside measure/ (no plan task is [~]).
+This role did not mark the Phase 2 Red task [~]. The Red role owns that task, and a false [~] would make the board untrue.
+All later probes ran as stdin scripts and wrote no file. Edits stayed inside measure/tracks/ and measure/runs/.
+
+Probes (scratch stdin calls in dashboard/; no repo file written; no vitest test ran in this role):
+- VocabularyItem fields: word, phonetic?, definition, thai_definition?. The generators read word and definition only.
+- Known-value anchors computed: FNV-1a 32-bit '' 2166136261, 'a' 3826002220, 'foobar' 3214735720 (match the public vectors);
+  mulberry32 first three uint32 outputs for seeds 0, 1, 4294967295; 1000 distinct draws for seed 7; mean 0.5017 for 10000 draws of seed 8.
+- Real data, counts only, over primary/ and secondary/ (the script printed integers and no text):
+  lesson_files=73, vocab_items_total=769, eligible words per lesson 4 to 15, lessons_eligible_lt2=0,
+  words_ineligible_total=30 (28 with a space, 2 with an apostrophe), eligible_words_longer_than_15=0,
+  definitions_over_60=44, definitions_exactly_60=2, titles_with_non_ascii=0, titles_unique=72 of 73,
+  titles_sharing_12_char_prefix=10.
+- Throwaway reference (stdin, not the Green implementation), 25 seeds. First draft built crossword clues by scanning the grid,
+  so its validity check could not fail on any mutant. The fixed reference records placed entries.
+  Correct reference: 0 seeds fail any check. 8 words: min 4 entries, mean 6.32, 25 distinct grids. 15 words: min 6, max grid 17 by 17.
+  Crossword mutants: no side-cell check 24 of 25 seeds fail; overwrite 11 and 20; no end-cell check 15 and 16; placed apart 21 (connectivity);
+  seed ignored gives 1 distinct grid (only the CW8 test kills it).
+  Word search: 8 of 8 words placed at size 15 on every seed; min 7 at size 10; 25 distinct grids.
+  Mutants: diagonal 22 seeds fail, reversed 25, overwrite 22 and 25.
+  Result: 25 seeds are enough, the floors have margin (crossword per-seed 2 and mean 4; word search 5 of 8).
+- tsc probe (typescript API from stdin): an untyped callback over an unresolved import gives TS2307 plus TS7006.
+  A typed binding gives TS2307 only. The strategy requires the typed binding, so the Red tsc gate can say "TS2307 only".
+- grep probes: THAI_GREP fails under LC_ALL=C and works under LC_ALL=C.UTF-8 (positive control matched a known Thai file, count only).
+  --exclude-dir=__tests__ removed 33 of 33 test hits in lib/exporters. A missing folder exits 2.
+- Edit-tool note: the tool decoded the escape text for U+00E9, U+00DC, and U+00DF into real characters in 5 strategy lines.
+  This role found them with LC_ALL=C grep and replaced them with U+XXXX notation and String.fromCharCode instructions.
+  The strategy file holds 0 non-ASCII characters now. plan.md keeps its 4 pre-existing em-dash lines (baseline at HEAD).
+
+Strategy: measure/tracks/advanced_layout_component_customization_20260408/test-strategy.md
+- Section 5 (Phase 2, risk medium) rewritten in full: 5.1 probe facts, 5.2 decisions P2-D1 to P2-D9, 5.3 Red design
+  (SR1 to SR7, CW0 to CW11, WS0 to WS9, fixtures, helpers), 5.4 Red proof protocol (scratch reference outside the repo,
+  labeled observed values, 49 mutants P2M1 to P2M49), 5.5 commands and gates, 5.6 live proof on real lessons,
+  5.7 intentionally red aggregate suite, 5.8 live versus artifact, 5.9 guardrails, 5.10 anti-patterns, 5.11 reviews, 5.12 capture point.
+- Thai-title decision (P2-D8): YES, include the Unicode seed tests. Strings come from numbers (String.fromCodePoint, String.fromCharCode).
+  Every new file stays pure ASCII. No test name, assertion message, or expect argument prints a seed.
+- Other defaults: eligible word is /^[A-Za-z]{2,}$/ on the trimmed original (P2-D1); empty cell is '' (P2-D2);
+  hashString is FNV-1a 32-bit over UTF-16 code units and mulberry32 is the standard one, with exact export names (P2-D3);
+  crossword validity and numbering rule (P2-D4); trim, upper-case, dedupe (P2-D5); clue is definition.slice(0, 60), raw (P2-D6);
+  word search edge rules (P2-D7); coverage gap goes in a new <module>-gap.test.ts (P2-D9).
+- Sections 3, 8, 9, and 10 updated to agree. Section 2 sentence about plan.md updated.
+plan.md: only the Gate commands section and the phase_base_sha note changed. New rows: Phase 2 RED and GREEN commands,
+RANDOM_GREP, RANDOM_GREP_CONTROL, SKIP_GREP, ASCII_GREP, THAI_GREP, the Phase 2 inner loop, the Red-window exclude, the gap-file rule.
+The PROJECT_COVERAGE row now names the three files and the % Lines column. No test count is pinned. No task line changed.
+
+Tech-debt candidates for the orchestrator (this role may not edit tech-debt.md): gridSize negative, fractional, or NaN is untested;
+a clue cut can split a surrogate pair; the generators have no grid-size cap. None is wrong output on today's lessons.
+Handoff to Phase 3: the Task 6 record gives crossword_max_width and crossword_max_height; use a lesson of that size in the print check.
+
+facts_changed: none. No price, date, status, number, or name moved.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 2: Activity Generators
+role_base_sha: 0f1b72994b8502dd766faaa8f69aea8fee3bcc50
+commits: one commit by explicit path, message `measure(strategy): advanced layout Phase 2 strategy (track_id: advanced_layout_component_customization_20260408)`; a file cannot hold its own commit sha, so the sha is in the reply of this role
+tests_run: none (stdin probes only: anchors, a throwaway reference, a tsc API probe, grep probes, a counts-only vocabulary read)
+files_changed: measure/tracks/advanced_layout_component_customization_20260408/test-strategy.md; measure/tracks/advanced_layout_component_customization_20260408/plan.md; measure/runs/advanced_layout_component_customization_20260408/strategy-p2-0f1b7299.log
+plan_updates: Gate commands section only (Phase 2 values, greps, inner loop, exclude rule, gap-file rule, phase_base_sha note); no task line changed; no pinned count
+known_failures: none in Phase 2 scope; npm run lint exits 1 on the documented base list outside this track; lib/activities does not exist yet
+risk: Phase 2 medium; none critical
+reviews_phase_2: review A yes; security no; UX/API narrow (the contract Phase 3 binds to); adversarial no separate role (hostile rows are in Red); browser no
+anti_patterns: A3, A4, A5, A6, A7, A9 defended in test-strategy.md section 5.10; A2 and A10 do not apply; A1 and A8 are retired; the catalog holds no A11 entry
+capture_point: right after this strategy commit lands, and before the Red role edits any file outside measure/, run `git rev-parse HEAD` and write the value into the Phase 2 heading of plan.md as [phase_base_sha: <sha>]; treat it as immutable; never embed 0f1b7299
+red_test_command: cd dashboard && CI=true npx vitest run lib/activities/__tests__/seeded-random.test.ts lib/activities/__tests__/crossword-generator.test.ts lib/activities/__tests__/word-search-generator.test.ts --maxWorkers=1
+green_test_command: cd dashboard && CI=true npx vitest run lib/activities/__tests__/seeded-random.test.ts lib/activities/__tests__/crossword-generator.test.ts lib/activities/__tests__/word-search-generator.test.ts --maxWorkers=1
+red_tsc_command: cd dashboard && npx tsc --noEmit
+handoff: |
+  Order for Phase 2: Red (Tasks 1 to 3), then Green (Tasks 4 and 5), then Task 6 manual record.
+  Red is a true Red: all 3 test files fail at file level on the unresolved import of their own module, and PROJECT_TSC reports TS2307 only.
+  Red must also write a scratch reference outside the repo (for example ~/.cache/alc-p2-red/), prove the tests pass against it (reference_exit 0),
+  log the labeled observed values, and kill mutants P2M1 to P2M49 in ONE heavy-run job (strategy 5.4). The reference never enters the repo.
+  Red tests and fixtures are pure ASCII and English only. The Unicode seed tests build strings from numbers. No assertion prints a seed.
+  Green writes its own implementation from the spec and the tests. A coverage gap goes into a NEW <module>-gap.test.ts file.
+  Orchestrator actions: (1) capture phase_base_sha as stated in capture_point; (2) optionally reverse a default P2-D1 to P2-D9 before Red starts;
+  (3) add the three tech-debt candidates named in section 9 item 6 of the strategy; (4) while Red is open run PROJECT_TESTS with --exclude 'lib/activities/__tests__/**'.
+  Run each heavy command in ONE heavy-run wrapper. Stage by explicit path. Never stage dashboard/AGENTS.md or dashboard/raw.json.
+END_MEASURE_AGENT_RESULT
