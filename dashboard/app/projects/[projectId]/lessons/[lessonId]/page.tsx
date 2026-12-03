@@ -14,6 +14,7 @@ import { PedagogicalConnectorsEditor } from '@/components/lesson-editor/Pedagogi
 import { ComprehensionQuestionsEditor } from '@/components/lesson-editor/ComprehensionQuestionsEditor';
 import { WritingPromptEditor } from '@/components/lesson-editor/WritingPromptEditor';
 import { LessonReflectionEditor } from '@/components/lesson-editor/LessonReflectionEditor';
+import { SectionBuilder } from '@/components/lesson-editor/SectionBuilder';
 
 interface LessonEditorProps {
   params: Promise<{ projectId: string; lessonId: string }>;
@@ -160,6 +161,11 @@ export default function LessonEditor({ params }: LessonEditorProps) {
        <LessonReflectionEditor
          reflection_focus={lesson.reflection_focus}
          onChange={setLessonField}
+       />
+
+       <SectionBuilder
+         section_order={lesson.section_order}
+         onChange={(order) => setLessonField('section_order', order)}
        />
 
        {showPreview && previewHtml && (

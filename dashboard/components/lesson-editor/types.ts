@@ -1,4 +1,12 @@
-import type { WorkbookLesson, ArticleImage } from '@/lib/workbook-schema';
+import type { LESSON_SECTION_IDS, WorkbookLesson, ArticleImage } from '@/lib/workbook-schema';
+
+/** One lesson section id of the schema list. */
+export type LessonSectionId = (typeof LESSON_SECTION_IDS)[number];
+
+export interface SectionBuilderProps {
+  section_order?: readonly LessonSectionId[];
+  onChange: (next: LessonSectionId[] | undefined) => void;
+}
 
 export interface BasicInfoEditorProps {
   lesson_number?: string;
