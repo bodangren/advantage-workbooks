@@ -104,3 +104,78 @@ plan_updates: the Phase 4 memory task is marked [x] with an Evidence line that c
 known_failures: no gate fails and no task is open. The guard reports the [x] task lines whose commit SHA sits inside parentheses as unsha, because its parser wants a bare 7-character SHA at the end of a task line. Every task line of this track carries the SHA inside parentheses, so the same report applies to the Phase 1 to Phase 3 task lines and it is a report, not a gate.
 handoff: phase_base_sha e27a8b69d62b39efdf2375afabcf96b04d82c481; role_base_sha 3a6c0e0bf40f42f6052535c692b2d059d9b907d0; red_sha 8282e4998f4d49d2f9460c8738556cae11ea05c9; the r2 gate results stand unchanged: GREEN_TEST_COMMAND exit 0, PROJECT_TSC exit 0, PROJECT_LINT equals the base list, eslint on every added or changed file exit 0, PROJECT_TESTS exit 0 in ONE run with no exclude, line coverage of SectionBuilder.tsx: 100, PROJECT_BUILD exit 0, BUILDER_CHECK B1 to B7 pass with KB1 to KB3 failing as expected and port_37635_closed: yes, PRINT_DEFAULT_CMP holds with port_36323_closed: yes; the r3 work adds the memory rows only: wc -l measure/lessons-learned.md 50, wc -l measure/tech-debt.md 50, wc -l measure/tech-debt-archive.md 36, and the three files hold 0 Thai characters; the memory commit is the commit that carries this log, so its SHA cannot be inside itself; the checkpoint closes the Manual Verification task, adds the Phase 4 review findings to measure/tech-debt.md, and adds the commit SHA to the memory task line in the track convention
 END_MEASURE_AGENT_RESULT
+
+r5 (remediation, 2026-12-03)
+
+Remediation round r5 at role_base_sha d364137f4fc36b08597ea58372a271c26c1e3c89. The fixes and the gates below are the result of this round.
+
+Findings
+- A-F1 and C-F1 [W, blocker]: sameValue in SectionBuilder.tsx read the length and the entries of the previous prop without checking that it is an array. A stored section_order that is a string of the length of the echoed list made the editor throw a TypeError before Save. The comparison now checks Array.isArray on both sides, and a value that is not an array equals only itself.
+- B-F4 [S, blocker]: the builder check script and the project mode of the print check script accepted an unverified root, an unverified output folder, and unverified identifiers. The root rule, the fixture rule, the identifier rule, and the artifact rule now refuse with exit 2 before any write.
+- A-F2 [D]: the builder check recorded page_errors and react_warnings without letting them change the exit code. Both now make the script exit non-zero.
+
+Fix commit: dba473b1 (dashboard/components/lesson-editor/SectionBuilder.tsx, dashboard/components/lesson-editor/__tests__/SectionBuilder-gap.test.tsx, dashboard/scripts/builder-check-section-order.mjs, dashboard/scripts/print-check-section-order.mjs).
+
+Proof of the defect (scratch copy under ~/.cache/alc-p4-green/scratch, never committed)
+- The scratch copy holds the SectionBuilder.tsx of d364137f and the new gap test file. The run gives 4 failed rows and 4 passed rows (8 rows). The failures are the 13-character string, the 12-character string, the object whose length matches the order, and the page row. Every failure message is "TypeError: a.every is not a function".
+- The 4 rows that pass on the old component are the number, the plain object, null, and the array that holds a non-string. The old comparison crashes only when the stored value has a length that equals the length of the echoed list, so those four values never reached the crash. They stay as the contract rows of the type-safe comparison.
+- After the fix, the same file gives 8 passed rows and 0 failed rows.
+
+Guard rules (labels from the self-checks of the two scripts)
+- node scripts/builder-check-section-order.mjs --self-check: check:builder:guard:root: pass, check:builder:guard:root_marker: pass, check:builder:guard:fixture: pass, check:builder:guard:identifier: pass, check:builder:guard:artifact: pass, check:builder:guard:artifact_absolute: pass (exit 0).
+- node scripts/print-check-section-order.mjs --self-check: check:print:guard:identifier: pass, check:print:guard:artifact: pass, check:print:guard:artifact_absolute: pass (exit 0).
+- Direct refusals: a root outside a safe base gives guard:builder:refused:root and exit 2; a fixture project directory that already exists gives guard:builder:refused:fixture and exit 2; a bad project identifier gives guard:print:refused:identifier and exit 2; a lesson identifier of ../x gives guard:print:refused:identifier and exit 2.
+
+Gates at the r5 code commit dba473b1
+- GREEN_TEST_COMMAND (Phase 4) with the new gap file: exit 0, 5 test files, 0 skipped. Log: ~/.cache/alc-p4-green/r5-green.txt.
+- PROJECT_TESTS: CI=true npx vitest run, one run, no exclude: exit 0 (235 test files). Log: ~/.cache/alc-p4-green/r5-project-tests.txt.
+- PROJECT_COVERAGE: CI=true npm run test:coverage, full suite, one run: exit 0.
+  line coverage of SectionBuilder.tsx: 100
+  The value is the % Lines column of the text-table row (the row reads % Stmts 94.87, % Branch 88, % Funcs 100, % Lines 100) and it is above the floor of 80. Log: ~/.cache/alc-p4-green/r5-coverage.txt.
+- PROJECT_TSC: npx tsc --noEmit: exit 0.
+- PROJECT_LINT: npm run lint: the base problem list (2 errors and 4 warnings in 4 files outside the track).
+- eslint with --max-warnings 0 on every added or changed code file (SectionBuilder.tsx, SectionBuilder-gap.test.tsx, builder-check-section-order.mjs, print-check-section-order.mjs): exit 0.
+- PROJECT_BUILD: heavy-run --next-build, npm run build: exit 0. After the build, git status --short -- dashboard lists only `?? dashboard/AGENTS.md` and `?? dashboard/raw.json`, so no tracked file changed. Log: ~/.cache/alc-p4-green/r5-build.txt.
+- BUILDER_CHECK: ONE heavy-run job with the new safe root: exit 0.
+  check:builder:B1: pass
+  check:builder:B2: pass
+  check:builder:B3: pass
+  check:builder:B4: pass
+  check:builder:B5: pass
+  check:builder:B6: pass
+  check:builder:B7: pass
+  control:KB1: fail (expected)
+  control:KB2: fail (expected)
+  control:KB3: fail (expected)
+  control:K1: fail (expected)
+  control:K2: fail (expected)
+  builder_checks_failed: 0
+  builder_controls_failed_as_expected: 3
+  print_check_exit: 0
+  page_errors: 0
+  react_warnings: 0
+  console_errors: 0
+  port_42821_closed: yes
+  Log: ~/.cache/alc-p4-green/r5-builder-check2.txt.
+- PRINT_DEFAULT_CMP: the Phase 3 print check in its default mode: exit 0, checks_failed 0, controls_failed_as_expected 4, port_39597_closed: yes. `git status --short -- measure/runs/advanced_layout_component_customization_20260408` lists no change to a print-check-p3- file, so the default mode of the script is unchanged. Log: ~/.cache/alc-p4-green/r5-print-default.txt.
+- Artifact checks: DND_LIB_GREP exit 1, DND_LIB_CONTROL exit 0, SECURITY_GREP exit 1, SKIP_GREP_P4 exit 1, THAI_GREP_P4 exit 1, THAI_CONTROL_P4 prints 1, ASCII_GREP_P4 exit 1 (the new gap file included), RESIDUE_CHECK prints nothing.
+- Scope diff: `git diff --name-status e27a8b69 HEAD -- dashboard` lists only the paths of 7.5 plus two named exceptions: dashboard/components/lesson-editor/types.ts (the sibling editors keep their prop types there) and dashboard/components/lesson-editor/__tests__/SectionBuilder-gap.test.tsx (P4-D14, the new file for the malformed-order rows). The protected paths (package.json, package-lock.json, lib, templates, the lesson route, useLessonEditor.ts) list 0 files, and the five Red files stay byte-equal to red_sha 8282e499.
+- The browser artifacts did not change: builder-check-p4-summary.json, print-check-p4-summary.json, and the four PNG files are byte-equal to the committed ones, so no artifact commit was needed. The two JSON summaries hold 0 Thai characters.
+
+Record corrections (Review A F5)
+- The scope list of the r2 block named only the test and component paths of the phase. It omitted dashboard/scripts/builder-check-section-order.mjs, which the phase added. The actual dashboard diff of the phase is the paths of 7.5 plus the two named exceptions above, and the script is one of them.
+- The r3 block said that no task is open. The Manual Verification task of the phase stays [~] as the later-role handoff marker, so one open task remains at every r5 head.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 4: Section Builder UI
+commits: dba473b1 (the r5 code commit: SectionBuilder.tsx, SectionBuilder-gap.test.tsx, builder-check-section-order.mjs, print-check-section-order.mjs), and the r5 records commit that carries this log and the plan update (a commit cannot truthfully contain its own SHA)
+tests_run: green_test_command (the 4 Phase 4 files plus the new gap file), project_tests (full suite, one run, no exclude), project_coverage (full suite, one run), project_tsc, project_lint (base list), eslint (4 added or changed code files), builder_check (B1 to B7, KB1 to KB3, K1, K2), print_check_project_mode, print_default_cmp, the two guard self-checks, and 4 direct refusal runs
+files_changed: dashboard/components/lesson-editor/SectionBuilder.tsx (modified), dashboard/components/lesson-editor/__tests__/SectionBuilder-gap.test.tsx (new), dashboard/scripts/builder-check-section-order.mjs (modified), dashboard/scripts/print-check-section-order.mjs (modified), measure/tracks/advanced_layout_component_customization_20260408/plan.md (modified), measure/runs/advanced_layout_component_customization_20260408/jr-green-p4-3a6c0e0b.log (modified)
+plan_updates: an r5 evidence line sits under the Phase 4 tasks Implement, Integrate, coverage, lint/tsc/build, browser record, and the memory task; every r5 evidence line cites the commit dba473b1, this log, and an exit code; the Manual Verification task stays [~]; no test count is recorded in plan.md
+known_failures: no gate fails. The four new rows that hold a number, a plain object, null, and an array with a non-string pass on the old component too, because the old comparison crashes only when the stored value has a length that equals the length of the echoed list; they stay as the contract rows of the type-safe comparison. The review findings A-F3, A-F4, B-F1, B-F2, B-F3, C-F2, C-F3, and C-F4 are not fixed in this round and stay open for the checkpoint.
+handoff: phase_base_sha e27a8b69d62b39efdf2375afabcf96b04d82c481; role_base_sha d364137f4fc36b08597ea58372a271c26c1e3c89 (the head this round started from); red_sha 8282e4998f4d49d2f9460c8738556cae11ea05c9; the r5 code commit is dba473b1; GREEN_TEST_COMMAND with the gap file exit 0; PROJECT_TESTS exit 0 in ONE run with no exclude; line coverage of SectionBuilder.tsx: 100; PROJECT_TSC exit 0; PROJECT_LINT equals the base list; eslint with --max-warnings 0 on every added or changed code file exit 0; PROJECT_BUILD exit 0 with only ?? dashboard/AGENTS.md and ?? dashboard/raw.json after the build; BUILDER_CHECK exit 0 with B1 to B7 passing, KB1 to KB3 failing as expected, page_errors 0, react_warnings 0, console_errors 0, and port_42821_closed: yes; PRINT_DEFAULT_CMP holds with port_39597_closed: yes and no print-check-p3- file changed; the artifact greps and their controls pass; the scope diff and the two named exceptions are in this log; the Thai filter proof of the r2 block stands, and every file read or written in this round was counted with grep -cP before the read, every output was piped through the perl filter, and no PNG was opened; the checkpoint closes the Manual Verification task, adds the open review findings to measure/tech-debt.md, and adds the r5 commit SHA to the task lines in the track convention
+dispositions: A-F1=FIX, C-F1=FIX, B-F4=FIX, A-F2=FIX
+END_MEASURE_AGENT_RESULT
