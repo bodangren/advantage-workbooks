@@ -151,6 +151,24 @@ const CROSSWORD_ELIGIBLE_WORD = /^[A-Za-z]{2,}$/;
  * then renders the existing header-only block, never an error.
  */
 const CROSSWORD_MAX_WORD_LEN = Math.floor(CROSSWORD_CONTENT_W_MM / (CROSSWORD_CELL_MIN_MM + CROSSWORD_ROW_BORDER_MM));
+/**
+ * The most vocabulary items that reach masking and generation. Real lessons hold
+ * at most 15 items, so this cap changes no real output; it bounds the drop loop
+ * below at 39 regenerations for adversarial lists.
+ */
+const CROSSWORD_MAX_WORDS = 40;
+/**
+ * The most definition characters that reach masking. The generator keeps only the
+ * first 60 characters of a clue, so the tail is irrelevant to the printed page;
+ * slicing it first bounds the per-item regex work. The slice cannot change the
+ * first 60 masked characters for a word of 35 letters or less: masking replaces a
+ * match with the fixed 4-char blank, and a match that starts inside the first 60
+ * input characters is fully present in the 500-char slice (a match reaching past
+ * the slice would need more than 440 removed characters before it, but the most
+ * 35-letter words can remove before position 500 is about 400). Growth-only
+ * two-letter words only push output positions later.
+ */
+const CROSSWORD_MAX_DEF_LEN = 500;
 
 /**
  * Count the printed lines of one clue with a greedy word wrap. The number prefix
@@ -246,12 +264,12 @@ export function crosswordFit(
   if (crosswordBlockFits(width, height, acrossLines, downLines, CROSSWORD_CELL_MIN_MM, 8)) {
     clue_pt = 8;
     cell_mm = Math.min(CROSSWORD_CELL_MAX_MM, byWidth, Math.max(CROSSWORD_CELL_MIN_MM, heightCell(8)));
-  } else if (crosswordBlockFits(width, height, acrossLines, downLines, CROSSWORD_CELL_MIN_MM, 7)) {
-    clue_pt = 7;
-    cell_mm = Math.min(CROSSWORD_CELL_MAX_MM, byWidth, Math.max(CROSSWORD_CELL_MIN_MM, heightCell(7)));
   } else {
+    // crosswordView only passes grids that fit at 4.5 mm, so the 7pt branch always
+    // holds there. Floor unconditionally anyway: no caller ever receives a cell below
+    // the minimum, even for a degenerate direct call.
     clue_pt = 7;
-    cell_mm = Math.min(byWidth, heightCell(7));
+    cell_mm = Math.min(CROSSWORD_CELL_MAX_MM, Math.max(CROSSWORD_CELL_MIN_MM, byWidth), Math.max(CROSSWORD_CELL_MIN_MM, heightCell(7)));
   }
   const clueH = CROSSWORD_CLUE_HEAD_H_MM + Math.max(acrossLines, downLines) * CROSSWORD_LINE_H_MM[clue_pt];
   return {
@@ -287,9 +305,17 @@ function findLastEligibleIndex(words: Array<{ word: string }>): number {
  * @returns The view for the crossword partial.
  */
 export function crosswordView(lesson: WorkbookLesson) {
+  // Bound the work before any per-character work runs: overlong and ineligible
+  // words never reach masking, and at most 40 candidates reach the generator,
+  // so the drop loop below runs at most 39 regenerations. Real lessons hold at
+  // most 15 items, so this changes no real output.
   let words = lesson.vocabulary
-    .map((item) => ({ ...item, definition: maskAnswerInDefinition(item.word, item.definition) }))
-    .filter((item) => item.word.trim().length <= CROSSWORD_MAX_WORD_LEN);
+    .filter((item) => {
+      const word = typeof item.word === 'string' ? item.word.trim() : '';
+      return word.length <= CROSSWORD_MAX_WORD_LEN && CROSSWORD_ELIGIBLE_WORD.test(word);
+    })
+    .slice(0, CROSSWORD_MAX_WORDS)
+    .map((item) => ({ ...item, definition: maskAnswerInDefinition(item.word, typeof item.definition === 'string' ? item.definition.slice(0, CROSSWORD_MAX_DEF_LEN) : item.definition) }));
   let result = generateCrossword(words, lesson.lesson_title);
   let across = clueLineCount(result.clues_across);
   let down = clueLineCount(result.clues_down);

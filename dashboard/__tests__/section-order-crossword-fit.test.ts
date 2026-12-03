@@ -110,4 +110,47 @@ describe('crossword fit', () => {
     expect(kept.cell_mm, 'never below the minimum').toBeGreaterThanOrEqual(4.5);
     expect(kept.total_mm, 'a kept single word fits one page').toBeLessThanOrEqual(245 + 1e-6);
   });
+
+  it('bounds the work for adversarial lists', { timeout: 300000 }, () => {
+    const alphaWord = (i: number): string => {
+      let n = i;
+      let s = '';
+      do {
+        s = String.fromCharCode(97 + (n % 26)) + s;
+        n = Math.floor(n / 26);
+      } while (n > 0);
+      return `w${s}z`;
+    };
+    const words = Array.from({ length: 10000 }, (_, i) => alphaWord(i));
+    expect(new Set(words).size, 'distinct eligible words').toBe(10000);
+    const capped = crosswordView(lessonFor(words, 'Many Word Lesson', 'A word used in an English lesson.'));
+    expect(capped.across.length + capped.down.length, 'never more than 40 clue entries').toBeLessThanOrEqual(40);
+    expect(capped.cell_mm, 'never below the minimum').toBeGreaterThanOrEqual(4.5);
+    expect(capped.total_mm, 'a capped list still fits one page').toBeLessThanOrEqual(245 + 1e-6);
+    const longDef = lessonFor(['harbor'], 'Long Definition Lesson', 'D'.repeat(100000));
+    const longView = crosswordView(longDef);
+    expect(longView.cell_mm, 'never below the minimum').toBeGreaterThanOrEqual(4.5);
+    expect(longView.total_mm, 'a long definition still fits one page').toBeLessThanOrEqual(245 + 1e-6);
+  });
+
+  it('keeps at most the first 40 candidates', () => {
+    const words = PREFIXES.slice(0, 41);
+    expect(words.length).toBe(41);
+    const view = crosswordView(lessonFor(words, 'Forty One Lesson', 'A word used in an English lesson.'));
+    expect(view.across.length + view.down.length, 'at most 40 clue entries').toBeLessThanOrEqual(40);
+    expect(view.cell_mm, 'never below the minimum').toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('masks the same first 60 characters at 500 and 501 definition characters', () => {
+    const base = 'A harbor word used in an English lesson. ';
+    const def500 = base.repeat(20).slice(0, 500);
+    const def501 = base.repeat(20).slice(0, 501);
+    expect(def500).toHaveLength(500);
+    expect(def501).toHaveLength(501);
+    const view500 = crosswordView(lessonFor(['harbor'], 'Harbor Lesson', def500));
+    const view501 = crosswordView(lessonFor(['harbor'], 'Harbor Lesson', def501));
+    expect(view500.across.length).toBeGreaterThan(0);
+    expect(view501.across.map((entry) => entry.clue)).toEqual(view500.across.map((entry) => entry.clue));
+    expect(view500.cell_mm, 'never below the minimum').toBeGreaterThanOrEqual(4.5);
+  });
 });
