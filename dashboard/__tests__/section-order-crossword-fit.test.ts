@@ -89,4 +89,25 @@ describe('crossword fit', () => {
     expect('WWW '.repeat(9) + 'WW').toHaveLength(38);
     expect(clueLineCount([{ number: 12, clue: 'WWW '.repeat(9) + 'WW' }])).toBe(2);
   });
+
+  it('counts unbroken 60-char clues as at least 3 lines', () => {
+    expect('W'.repeat(60)).toHaveLength(60);
+    expect(clueLineCount([{ number: 4, clue: 'W'.repeat(60) }])).toBeGreaterThanOrEqual(3);
+    expect('M'.repeat(60)).toHaveLength(60);
+    expect(clueLineCount([{ number: 4, clue: 'M'.repeat(60) }])).toBeGreaterThanOrEqual(3);
+  });
+
+  it('leaves out words longer than the grid admits', () => {
+    const longLesson = (word: string): WorkbookLesson =>
+      lessonFor([word], 'Long Word Lesson', 'A word used in an English lesson.');
+    for (const length of [800, 38, 37, 36]) {
+      const view = crosswordView(longLesson('W'.repeat(length)));
+      expect(view.width, `${length}-char word gives an empty grid`).toBe(0);
+      expect(view.cell_mm, 'never below the minimum').toBeGreaterThanOrEqual(4.5);
+    }
+    const kept = crosswordView(longLesson('W'.repeat(35)));
+    expect(kept.width, 'a 35-char word is kept').toBe(35);
+    expect(kept.cell_mm, 'never below the minimum').toBeGreaterThanOrEqual(4.5);
+    expect(kept.total_mm, 'a kept single word fits one page').toBeLessThanOrEqual(245 + 1e-6);
+  });
 });

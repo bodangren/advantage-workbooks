@@ -49,6 +49,7 @@ const STRESS_VOCAB = STRESS_WORDS.map((word, i) => ({ word, definition: `a stres
 
 const SYNTHETIC_WORDS = ['internationalization', 'misunderstanding', 'characterization', 'intercommunication', 'environmentalism', 'responsibility', 'experimentation', 'photosynthesis', 'transportation', 'disappointment', 'classification', 'multiplication', 'congratulations', 'pronunciation', 'representation', 'understanding', 'administration', 'reconstruction', 'investigation', 'interpretation'];
 const SYNTHETIC_VOCAB = SYNTHETIC_WORDS.map((word) => ({ word, definition: 'A word used in an English lesson.' }));
+const TOKEN_VOCAB = [{ word: 'signal', definition: 'W'.repeat(60) }];
 
 const MAIN_TITLES = { wide: 'Wide Grid Lesson', main: 'Print Check Main Lesson', tall: 'Tall Grid Lesson', big: 'Big Grid Lesson' };
 
@@ -110,6 +111,7 @@ function lessons() {
     { file: 'content_main_workbook', title: MAIN_TITLES.main, vocab: MAIN_VOCAB, marker: 'PRINTMARK-MAIN', order: MAIN_ORDER, seed: 'Main 385' },
     { file: 'content_synthetic_workbook', title: 'Synthetic 254', vocab: SYNTHETIC_VOCAB, marker: 'PRINTMARK-SYNTH', order: STRESS_ORDER, seed: 'Synthetic 254' },
     { file: 'content_tall_workbook', title: 'Tall Grid Lesson', vocab: STRESS_VOCAB, marker: 'PRINTMARK-TALL', order: STRESS_ORDER, seed: 'Stress 254' },
+    { file: 'content_token_workbook', title: 'Token Check Lesson', vocab: TOKEN_VOCAB, marker: 'PRINTMARK-TOKEN', order: STRESS_ORDER },
     { file: 'content_wide_workbook', title: 'Wide Grid Lesson', vocab: STRESS_VOCAB, marker: 'PRINTMARK-WIDE', order: STRESS_ORDER, seed: 'Stress 126' },
   ];
 }
@@ -413,7 +415,7 @@ async function main() {
 // through a data-break-before attribute; an inline break-before style is dropped, so the
 // control sets the attribute directly. The translation page keeps its own break.
           const lessonParts = html.split('<div id="lesson-');
-          if (lessonParts.length !== 6) throw new Error('k3: expected 5 lessons, found ' + (lessonParts.length - 1));
+          if (lessonParts.length !== 7) throw new Error('k3: expected 6 lessons, found ' + (lessonParts.length - 1));
           const mainPart = lessonParts[2];
           const translationAt = mainPart.indexOf('<!-- Translation');
           if (translationAt < 0) throw new Error('k3: no translation page in the main lesson');
@@ -435,7 +437,7 @@ async function main() {
         // page, clues on the next). C7 must fail; the header and grid checks stay green.
         {
           const lessonParts = html.split('<div id="lesson-');
-          if (lessonParts.length !== 6) throw new Error('k4: expected 5 lessons, found ' + (lessonParts.length - 1));
+          if (lessonParts.length !== 7) throw new Error('k4: expected 6 lessons, found ' + (lessonParts.length - 1));
           const mainPart = lessonParts[2];
           const cluesAt = mainPart.indexOf('<div class="crossword-clues"');
           if (cluesAt < 0) throw new Error('k4: no clue block in the main lesson');

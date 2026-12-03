@@ -127,8 +127,10 @@ function maskAnswerInDefinition(word: string, definition: string): string {
 /**
  * Geometry budget for one crossword page (millimetres, measured in Chrome with the
  * embedded fonts). The content box is 170 by 245 mm; an 8 mm reserve stays free, so
- * the estimate targets 237 mm. A clue column fits about 31 mixed-case characters per
- * line at 8pt and more at 7pt; the wrap uses 28 so the estimate stays conservative.
+ * the estimate targets 237 mm. A 60-char unbroken W token measures 180.06 mm at
+ * 8pt (about 3.0 mm per character in a 77 mm clue column), so a single line fits
+ * at most about 25 such characters; the wrap uses 24 so the estimate stays
+ * conservative for every input at both text sizes.
  * Single-line clue heights measure 3.68 mm at 8pt and 3.21 mm at 7pt; the estimate
  * rounds both up. Rows add one border.
  */
@@ -136,12 +138,19 @@ const CROSSWORD_CONTENT_W_MM = 170;
 const CROSSWORD_BUDGET_H_MM = 237;
 const CROSSWORD_HEADER_H_MM = 18;
 const CROSSWORD_CLUE_HEAD_H_MM = 10;
-const CROSSWORD_CHARS_PER_LINE = 28;
+const CROSSWORD_CHARS_PER_LINE = 24;
 const CROSSWORD_LINE_H_MM: Record<8 | 7, number> = { 8: 4.0, 7: 3.5 };
 const CROSSWORD_CELL_MAX_MM = 8;
 const CROSSWORD_CELL_MIN_MM = 4.5;
 const CROSSWORD_ROW_BORDER_MM = 0.3;
 const CROSSWORD_ELIGIBLE_WORD = /^[A-Za-z]{2,}$/;
+/**
+ * The longest word the grid admits, in characters. A single word at the minimum
+ * cell size must fit the 170 mm content width: floor(170 / (4.5 + 0.3)) = 35.
+ * Longer words are left out before the first generate call; an empty vocabulary
+ * then renders the existing header-only block, never an error.
+ */
+const CROSSWORD_MAX_WORD_LEN = Math.floor(CROSSWORD_CONTENT_W_MM / (CROSSWORD_CELL_MIN_MM + CROSSWORD_ROW_BORDER_MM));
 
 /**
  * Count the printed lines of one clue with a greedy word wrap. The number prefix
@@ -268,7 +277,9 @@ function findLastEligibleIndex(words: Array<{ word: string }>): number {
 
 /**
  * Build the crossword view of a lesson. The cells carry numbers but no letters (P3-D6).
- * The clue definitions hide their answer word (W1). When the puzzle does not fit one
+ * The clue definitions hide their answer word (W1). Words longer than the grid admits
+ * are left out first, so a giant word can never shrink the cells or break the page;
+ * an empty vocabulary gives the header-only block. When the puzzle does not fit one
  * page at 4.5 mm cells with 7pt clues, the last listed eligible word is dropped and the
  * grid regenerates with the same seed, until it fits; one word always fits, so the loop
  * ends (P3-D14).
@@ -276,7 +287,9 @@ function findLastEligibleIndex(words: Array<{ word: string }>): number {
  * @returns The view for the crossword partial.
  */
 export function crosswordView(lesson: WorkbookLesson) {
-  let words = lesson.vocabulary.map((item) => ({ ...item, definition: maskAnswerInDefinition(item.word, item.definition) }));
+  let words = lesson.vocabulary
+    .map((item) => ({ ...item, definition: maskAnswerInDefinition(item.word, item.definition) }))
+    .filter((item) => item.word.trim().length <= CROSSWORD_MAX_WORD_LEN);
   let result = generateCrossword(words, lesson.lesson_title);
   let across = clueLineCount(result.clues_across);
   let down = clueLineCount(result.clues_down);
