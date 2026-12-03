@@ -1,13 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { generateCrossword } from '../lib/activities/crossword-generator';
-import { clearTemplateCache, clueLineCount, crosswordFit, renderLessonTemplate } from '../lib/template-renderer';
+import { clearTemplateCache, clueLineCount, crosswordView, renderLessonTemplate } from '../lib/template-renderer';
 import type { WorkbookLesson } from '../lib/workbook-schema';
 import { VARIANTS, withOrder, type Variant } from './fixtures/section-order-render-lessons';
 
 /**
- * Crossword fit regression test (review A F7, R1). A 20-word lesson can produce a tall
- * grid; the computed header, grid, and clue block must still fit one 170 by 245 mm page.
- * All text is English and synthetic.
+ * Crossword fit regression test (review A F7, R1 then R4). A lesson can produce a grid
+ * that never fits one page at readable cells, so the renderer drops the last listed
+ * eligible word and generates again with the same seed until the block fits. All text
+ * is English and synthetic.
  */
 
 const TITLE = 'Synthetic 254';
@@ -23,13 +24,16 @@ const WORDS = [
 const SHORT_DEF = 'A word used in an English lesson.';
 const LONG_DEF = 'Pupils meet new words in an English lesson each week. Extra.';
 
-function lesson(title: string, definition: string): WorkbookLesson {
+const PREFIXES = ['air', 'back', 'book', 'bread', 'break', 'camp', 'car', 'cat', 'cloth', 'day', 'door', 'down', 'earth', 'fire', 'fish', 'forest', 'gold', 'grass', 'green', 'hand', 'head', 'home', 'horse', 'house', 'key', 'light', 'moon', 'night', 'road', 'rain', 'sea', 'snow', 'star', 'sun', 'tooth', 'tree', 'under', 'up', 'water', 'wind', 'wood', 'work', 'world'];
+const SUFFIXES = ['ball', 'board', 'box', 'case', 'craft', 'field', 'fish', 'ground', 'house', 'light', 'man', 'mark', 'paper', 'place', 'room', 'ship', 'side', 'stone', 'time', 'town', 'walk', 'way', 'work', 'yard'];
+
+function lessonFor(words: string[], title: string, definition: string): WorkbookLesson {
   return {
     lesson_title: title,
     level_name: 'Fit Check',
     cefr_level: 'C1',
     genre: 'Fit Check',
-    vocabulary: WORDS.map((word) => ({ word, definition })),
+    vocabulary: words.map((word) => ({ word, definition })),
     article_paragraphs: [{ number: 1, text: 'The harbor was quiet in the morning.' }],
     comprehension_questions: [{ number: 1, question: 'Where?', options: ['Here', 'There'] }],
     short_answer_question: 'Why?',
@@ -37,46 +41,52 @@ function lesson(title: string, definition: string): WorkbookLesson {
   };
 }
 
-function fitOf(definition: string): { width: number; height: number; cell: number; clue: number; total: number; gridW: number } {
-  const generated = generateCrossword(lesson(TITLE, definition).vocabulary, TITLE);
-  const across = clueLineCount(generated.clues_across);
-  const down = clueLineCount(generated.clues_down);
-  const fit = crosswordFit(generated.width, generated.height, across, down);
-  return { width: generated.width, height: generated.height, cell: fit.cell_mm, clue: fit.clue_pt, total: fit.total_mm, gridW: fit.grid_w_mm };
+function manyWords(): string[] {
+  const out: string[] = [];
+  for (const pre of PREFIXES) {
+    for (const suf of SUFFIXES) {
+      out.push(pre + suf);
+      if (out.length >= 140) return out;
+    }
+  }
+  return out;
 }
 
 afterEach(() => clearTemplateCache());
 
 describe('crossword fit', () => {
-  it('fits the review input on one page', () => {
-    const { width, height, total, gridW } = fitOf(SHORT_DEF);
-    expect(width).toBe(26);
-    expect(height).toBe(59);
-    expect(gridW).toBeLessThanOrEqual(170);
-    expect(total).toBeLessThanOrEqual(245 + 1e-6);
+  it('places the review input on a 26 by 59 grid', () => {
+    const generated = generateCrossword(lessonFor(WORDS, TITLE, SHORT_DEF).vocabulary, TITLE);
+    expect(generated.width).toBe(26);
+    expect(generated.height).toBe(59);
   });
 
-  it('fits the same input with long clues on one page', () => {
-    expect(LONG_DEF.length).toBe(60);
-    const { total, gridW } = fitOf(LONG_DEF);
-    expect(gridW).toBeLessThanOrEqual(170);
-    expect(total).toBeLessThanOrEqual(245 + 1e-6);
-  });
-
-  it.each(VARIANTS.map((variant) => [variant.name, variant] as const))('passes the computed size to the partial: %s', async (_name, variant: Variant) => {
+  it.each(VARIANTS.map((variant) => [variant.name, variant] as const))('fits Synthetic 254 on one page: %s', async (_name, variant: Variant) => {
     for (const definition of [SHORT_DEF, LONG_DEF]) {
-      const html = await renderLessonTemplate(withOrder(lesson(TITLE, definition), ['crossword']), variant.options);
+      const view = crosswordView(withOrder(lessonFor(WORDS, TITLE, definition), ['crossword']));
+      expect(view.cell_mm, 'cells stay readable').toBeGreaterThanOrEqual(4.5);
+      expect(view.grid_w_mm, 'grid fits the width').toBeLessThanOrEqual(170);
+      expect(view.total_mm, 'header, grid, and clues fit the page').toBeLessThanOrEqual(245 + 1e-6);
+      const html = await renderLessonTemplate(withOrder(lessonFor(WORDS, TITLE, definition), ['crossword']), variant.options);
       const match = /<table class="crossword-grid" style="--cw-cell: ([0-9.]+)mm;">/.exec(html);
       expect(match, 'the table carries its cell size').not.toBeNull();
-      const generated = generateCrossword(lesson(TITLE, definition).vocabulary, TITLE);
-      const expected = crosswordFit(
-        generated.width,
-        generated.height,
-        clueLineCount(generated.clues_across),
-        clueLineCount(generated.clues_down),
-      );
-      expect(Number.parseFloat(match![1])).toBeCloseTo(expected.cell_mm, 6);
-      expect(html.includes(`font-size: ${expected.clue_pt}pt;`), 'the clue block carries its text size').toBe(true);
+      expect(Number.parseFloat(match![1])).toBeCloseTo(view.cell_mm, 6);
+      expect(html.includes(`font-size: ${view.clue_pt}pt;`), 'the clue block carries its text size').toBe(true);
     }
+  });
+
+  it('fits the 140-word input on one page', { timeout: 300000 }, () => {
+    const words = manyWords();
+    expect(words.length).toBe(140);
+    const view = crosswordView(lessonFor(words, 'Many English compound words', LONG_DEF));
+    expect(view.cell_mm, 'cells stay readable').toBeGreaterThanOrEqual(4.5);
+    expect(view.grid_w_mm, 'grid fits the width').toBeLessThanOrEqual(170);
+    expect(view.total_mm, 'header, grid, and clues fit the page').toBeLessThanOrEqual(245 + 1e-6);
+    expect(view.across.length + view.down.length, 'unplaced words are left out').toBeLessThan(140);
+  });
+
+  it('counts a 38-char wide-letter clue as 2 lines', () => {
+    expect('WWW '.repeat(9) + 'WW').toHaveLength(38);
+    expect(clueLineCount([{ number: 12, clue: 'WWW '.repeat(9) + 'WW' }])).toBe(2);
   });
 });

@@ -125,13 +125,95 @@ function maskAnswerInDefinition(word: string, definition: string): string {
 }
 
 /**
- * Size one crossword cell so the section block always fits one content page (170 by
- * 245 mm). The block holds the section header, the grid, and the clue lists side by
- * side; the clue height is estimated from the longer of the two lists. The width term
- * caps the cell at 8 mm. The 5 mm minimum applies only when header, grid, and clues
- * still fit at 5 mm; otherwise the largest fitting cell wins (no floor below fit). When
- * the clue block alone leaves too little height, the clue text steps down from 8pt to
- * 7pt before the cells shrink further.
+ * Geometry budget for one crossword page (millimetres, measured in Chrome with the
+ * embedded fonts). The content box is 170 by 245 mm; an 8 mm reserve stays free, so
+ * the estimate targets 237 mm. A clue column fits about 31 mixed-case characters per
+ * line at 8pt and more at 7pt; the wrap uses 28 so the estimate stays conservative.
+ * Single-line clue heights measure 3.68 mm at 8pt and 3.21 mm at 7pt; the estimate
+ * rounds both up. Rows add one border.
+ */
+const CROSSWORD_CONTENT_W_MM = 170;
+const CROSSWORD_BUDGET_H_MM = 237;
+const CROSSWORD_HEADER_H_MM = 18;
+const CROSSWORD_CLUE_HEAD_H_MM = 10;
+const CROSSWORD_CHARS_PER_LINE = 28;
+const CROSSWORD_LINE_H_MM: Record<8 | 7, number> = { 8: 4.0, 7: 3.5 };
+const CROSSWORD_CELL_MAX_MM = 8;
+const CROSSWORD_CELL_MIN_MM = 4.5;
+const CROSSWORD_ROW_BORDER_MM = 0.3;
+const CROSSWORD_ELIGIBLE_WORD = /^[A-Za-z]{2,}$/;
+
+/**
+ * Count the printed lines of one clue with a greedy word wrap. The number prefix
+ * ("12. ") occupies the first line. A word longer than a full line spans whole lines.
+ * @param prefix The number prefix, with its trailing space.
+ * @param text The clue text.
+ * @returns The estimated line count, at least 1.
+ */
+function wrappedLines(prefix: string, text: string): number {
+  const words = text.split(/\s+/).filter((word) => word.length > 0);
+  if (words.length === 0) return 1;
+  let lines = 1;
+  let cur = prefix.length;
+  let first = true;
+  for (const word of words) {
+    const cost = first ? word.length : 1 + word.length;
+    first = false;
+    if (cur + cost <= CROSSWORD_CHARS_PER_LINE) {
+      cur += cost;
+      continue;
+    }
+    if (word.length >= CROSSWORD_CHARS_PER_LINE) {
+      const span = Math.ceil(word.length / CROSSWORD_CHARS_PER_LINE);
+      lines += span;
+      const rest = word.length % CROSSWORD_CHARS_PER_LINE;
+      cur = rest === 0 ? CROSSWORD_CHARS_PER_LINE : rest;
+      continue;
+    }
+    lines += 1;
+    cur = word.length;
+  }
+  return lines;
+}
+
+/**
+ * Count the clue lines of one list for the cell size estimate.
+ * @param clues The clues with their numbers and printed text.
+ * @returns The estimated line count.
+ */
+export function clueLineCount(clues: Array<{ number: number; clue: string }>): number {
+  return clues.reduce((total, entry) => total + wrappedLines(`${entry.number}. `, entry.clue), 0);
+}
+
+/**
+ * Check one crossword block against the page budget.
+ * @param width The grid width in cells.
+ * @param height The grid height in cells.
+ * @param acrossLines The estimated clue lines of the across list.
+ * @param downLines The estimated clue lines of the down list.
+ * @param cell The cell size in millimetres.
+ * @param pt The clue text size in points.
+ * @returns True when the header, the grid, and the clues fit.
+ */
+function crosswordBlockFits(
+  width: number,
+  height: number,
+  acrossLines: number,
+  downLines: number,
+  cell: number,
+  pt: 8 | 7
+): boolean {
+  const clueH = CROSSWORD_CLUE_HEAD_H_MM + Math.max(acrossLines, downLines) * CROSSWORD_LINE_H_MM[pt];
+  const gridH = Math.max(height, 1) * (cell + CROSSWORD_ROW_BORDER_MM);
+  return Math.max(width, 1) * cell <= CROSSWORD_CONTENT_W_MM && CROSSWORD_HEADER_H_MM + gridH + clueH <= CROSSWORD_BUDGET_H_MM;
+}
+
+/**
+ * Size one crossword cell so the section block always fits one content page. The
+ * 5 mm minimum is not a safe floor, so fit always wins here: the 4.5 mm from D1 is
+ * the smallest cell the layout may use, and the drop loop in crosswordView shrinks
+ * the puzzle instead of going below it. The function prefers 8pt clues, then 7pt;
+ * only a degenerate single-word grid that still does not fit falls back further.
  * @param width The grid width in cells.
  * @param height The grid height in cells.
  * @param acrossLines The estimated clue lines of the across list.
@@ -145,66 +227,76 @@ export function crosswordFit(
   acrossLines: number,
   downLines: number
 ): { cell_mm: number; clue_pt: 8 | 7; total_mm: number; grid_w_mm: number } {
-  const CONTENT_W_MM = 170;
-  const CONTENT_H_MM = 245;
-  const HEADER_H_MM = 22;
-  const CLUE_HEAD_H_MM = 10;
-  const CLUE_LINE_H_MM: Record<8 | 7, number> = { 8: 5, 7: 3.3 };
-  const CELL_MAX_MM = 8;
-  const CELL_MIN_MM = 5;
-  const clueH = (pt: 8 | 7): number => CLUE_HEAD_H_MM + Math.max(acrossLines, downLines) * CLUE_LINE_H_MM[pt];
-  const fitsAt = (cell: number, pt: 8 | 7): boolean =>
-    HEADER_H_MM + Math.max(height, 1) * cell + clueH(pt) <= CONTENT_H_MM;
-  const byWidth = CONTENT_W_MM / Math.max(width, 1);
-  const byHeight = (pt: 8 | 7): number => (CONTENT_H_MM - HEADER_H_MM - clueH(pt)) / Math.max(height, 1);
+  const byWidth = CROSSWORD_CONTENT_W_MM / Math.max(width, 1);
+  const heightCell = (pt: 8 | 7): number => {
+    const clueH = CROSSWORD_CLUE_HEAD_H_MM + Math.max(acrossLines, downLines) * CROSSWORD_LINE_H_MM[pt];
+    return (CROSSWORD_BUDGET_H_MM - CROSSWORD_HEADER_H_MM - clueH) / Math.max(height, 1) - CROSSWORD_ROW_BORDER_MM;
+  };
   let cell_mm: number;
   let clue_pt: 8 | 7;
-  if (fitsAt(CELL_MIN_MM, 8)) {
-    cell_mm = Math.min(CELL_MAX_MM, byWidth, Math.max(CELL_MIN_MM, byHeight(8)));
+  if (crosswordBlockFits(width, height, acrossLines, downLines, CROSSWORD_CELL_MIN_MM, 8)) {
     clue_pt = 8;
-  } else if (fitsAt(CELL_MIN_MM, 7)) {
-    cell_mm = Math.min(CELL_MAX_MM, byWidth, Math.max(CELL_MIN_MM, byHeight(7)));
+    cell_mm = Math.min(CROSSWORD_CELL_MAX_MM, byWidth, Math.max(CROSSWORD_CELL_MIN_MM, heightCell(8)));
+  } else if (crosswordBlockFits(width, height, acrossLines, downLines, CROSSWORD_CELL_MIN_MM, 7)) {
     clue_pt = 7;
+    cell_mm = Math.min(CROSSWORD_CELL_MAX_MM, byWidth, Math.max(CROSSWORD_CELL_MIN_MM, heightCell(7)));
   } else {
-    cell_mm = Math.min(byWidth, byHeight(7));
     clue_pt = 7;
+    cell_mm = Math.min(byWidth, heightCell(7));
   }
+  const clueH = CROSSWORD_CLUE_HEAD_H_MM + Math.max(acrossLines, downLines) * CROSSWORD_LINE_H_MM[clue_pt];
   return {
     cell_mm,
     clue_pt,
-    total_mm: HEADER_H_MM + Math.max(height, 1) * cell_mm + clueH(clue_pt),
+    total_mm: CROSSWORD_HEADER_H_MM + Math.max(height, 1) * (cell_mm + CROSSWORD_ROW_BORDER_MM) + clueH,
     grid_w_mm: Math.max(width, 1) * cell_mm,
   };
 }
 
 /**
- * Count the clue lines of one list for the cell size estimate.
- * @param clues The clues with their printed text.
- * @returns The estimated line count.
+ * Find the last listed eligible word, the first candidate to drop. Eligibility mirrors
+ * the generator rule: trimmed letters only, two or more.
+ * @param words The vocabulary items, masked or not.
+ * @returns The index, or -1 when no word is eligible.
  */
-export function clueLineCount(clues: Array<{ clue: string }>): number {
-  const CHARS_PER_LINE = 38;
-  return clues.reduce((total, entry) => total + Math.max(1, Math.ceil(String(entry.clue).length / CHARS_PER_LINE)), 0);
+function findLastEligibleIndex(words: Array<{ word: string }>): number {
+  for (let index = words.length - 1; index >= 0; index -= 1) {
+    if (CROSSWORD_ELIGIBLE_WORD.test(words[index].word.trim())) return index;
+  }
+  return -1;
 }
 
 /**
  * Build the crossword view of a lesson. The cells carry numbers but no letters (P3-D6).
- * The clue definitions hide their answer word (W1). The cell size fits the header, the
- * grid, and the clue lists on one content page (P3-D14).
+ * The clue definitions hide their answer word (W1). When the puzzle does not fit one
+ * page at 4.5 mm cells with 7pt clues, the last listed eligible word is dropped and the
+ * grid regenerates with the same seed, until it fits; one word always fits, so the loop
+ * ends (P3-D14).
  * @param lesson The workbook lesson. The seed is the exact lesson title.
  * @returns The view for the crossword partial.
  */
-function crosswordView(lesson: WorkbookLesson) {
-  const masked = lesson.vocabulary.map((item) => ({ ...item, definition: maskAnswerInDefinition(item.word, item.definition) }));
-  const result = generateCrossword(masked, lesson.lesson_title);
+export function crosswordView(lesson: WorkbookLesson) {
+  let words = lesson.vocabulary.map((item) => ({ ...item, definition: maskAnswerInDefinition(item.word, item.definition) }));
+  let result = generateCrossword(words, lesson.lesson_title);
+  let across = clueLineCount(result.clues_across);
+  let down = clueLineCount(result.clues_down);
+  while (words.length > 1 && !crosswordBlockFits(result.width, result.height, across, down, CROSSWORD_CELL_MIN_MM, 7)) {
+    const at = findLastEligibleIndex(words);
+    if (at < 0) break;
+    words = [...words.slice(0, at), ...words.slice(at + 1)];
+    result = generateCrossword(words, lesson.lesson_title);
+    across = clueLineCount(result.clues_across);
+    down = clueLineCount(result.clues_down);
+  }
   const numbers = numberCells(result.grid);
-  const fit = crosswordFit(result.width, result.height, clueLineCount(result.clues_across), clueLineCount(result.clues_down));
-  const cell = fit.cell_mm;
+  const fit = crosswordFit(result.width, result.height, across, down);
   return {
     width: result.width,
     height: result.height,
-    cell_mm: cell,
+    cell_mm: fit.cell_mm,
     clue_pt: fit.clue_pt,
+    total_mm: fit.total_mm,
+    grid_w_mm: fit.grid_w_mm,
     rows: result.grid.map((row, r) => row.map((letter, c) => ({ black: letter === '', number: numbers.get(r + ',' + c) }))),
     across: result.clues_across.map(({ number, clue }) => ({ number, clue })),
     down: result.clues_down.map(({ number, clue }) => ({ number, clue })),
