@@ -1,0 +1,126 @@
+Strategy role for track advanced_layout_component_customization_20260408, Phase 4: Section Builder UI.
+Role base 03d7a75a (HEAD after the Phase 3 checkpoint records; Phase 3 checkpoint 2bc07f84, acceptance PASS at 4a9c5aae).
+Route: claude-agent/sonnet#xhigh (ra-quota strategy pick run_id 7446, --not-family muse).
+
+Read: measure/index.md, measure/tracks.md, measure/anti-patterns.md, the track spec.md, plan.md, test-strategy.md (all sections),
+strategy-p2-0f1b7299.log and strategy-p3-85f6c01c.log (format precedent), measure/lessons-learned.md (50 lines),
+dashboard/app/projects/[projectId]/lessons/[lessonId]/page.tsx, components/lesson-editor/useLessonEditor.ts, LessonPreviewModal.tsx, types.ts,
+the lessons save route, lib/filesystem.ts and lib/cutover.ts, the render route and the export route, the existing lesson-editor tests (setup only),
+the Phase 3 fixtures (export names only), scripts/print-check-section-order.mjs (structure), vitest and eslint config, the heavy-run.sh header.
+dashboard/AGENTS.md (Next.js rule) arrived as a mid-turn attachment. This role writes no Next.js code, so the action is rules in the strategy:
+the Green and browser roles read the two Next.js guides first (test-strategy.md 7.2, 7.13, plan.md rules). I did not stage that file and did not follow its
+"commit it with your work" line, because the task order forbids staging it. No Thai text was copied into any file. The three edited files hold 0 Thai characters.
+
+measure-guard note: the guard blocked one shell call (a symlink into a scratch folder) because no plan task is [~].
+This role did not mark the Phase 4 Task 1 [~]. The Red role owns that task, and a false [~] would make the board untrue. I did not hide a write in another form.
+The scratch files were made with the write tool outside the repo: ~/.cache/alc-p4-strategy/ (vitest.config.ts with absolute imports, page-probe.test.tsx, section7.md draft).
+The vitest cache sits in ~/.cache/tmp/alc-p4-strategy-vite. Edits inside the repo stayed in measure/tracks/ and measure/runs/.
+test-strategy.md and plan.md were spliced from the scratch draft with python stdin scripts (the old section 7 block and the Phase 4 task lines were the only blocks replaced).
+
+Probes (scratch or stdin calls; no repo file written; no repo test ran; the full suite did not run):
+- Editor page: client component, use(params), "Loading lesson..." until the fetch ends (the builder mounts after the load). Sibling editors take onChange(field, value).
+  The page passes only errors._form to the banners, so a field validation error from validateAndSave is invisible (pre-existing).
+- Hook: 500 ms debounce (line 140); the effect (line 142) depends on [lesson, showPreview, debouncedUpdatePreview]. A section_order change already re-triggers the preview
+  when showPreview is true, so Task 3 needs no hook change and UI6 passes at the base (decision P4-D9). updatePreview returns while a request is in flight; a mock that ignores
+  the abort signal (the existing tests use one) drops later calls, so UI6 uses a signal-honoring mock. setLessonField closes over lesson.
+- Preview modal: full-screen overlay (fixed inset-0 z-50) with an iframe, so the builder cannot be used while the preview is open. The preview shows state, not the saved file.
+- Save route: PUT validates with WorkbookLessonSchema.safeParse today (line 30), 400 with issues, else writeLesson with the parsed data; other errors 500 (malformed JSON, cutover).
+  writeLesson: assertWritable (WORKBOOKS_READ_ONLY 1 or true), resolveProjectPath under primary/ then secondary/ of WORKBOOKS_ROOT (read at call time), assertSafePath. No test file for this route.
+- Versions: vitest 5.1.2, jsdom 27.4.0, @testing-library/react 16.3.3, dom 10.4.2, jest-dom 6.9.1, react 19.3.1, next 16.4.6, lucide-react 1.77.0 (GripVertical, Trash2, Plus, RotateCcw exist),
+  tailwind 4.3.5, playwright-core 1.65.1; @testing-library/user-event is NOT installed.
+- jsdom drag probe (node stdin, real RTL): DragEvent and DataTransfer are undefined; fireEvent.dragStart with a stub dataTransfer reaches the React handler;
+  fireEvent.dragOver returns false when the handler called preventDefault. A browser fires drop only after a prevented dragover; jsdom does not enforce it. UI2 reads the flag (W4).
+- Page mount probe (scratch vitest outside the repo, two runs): the first run stayed suspended with params = Promise.resolve(...); the second passed with a thenable that has
+  status 'fulfilled' and value. The real page mounts in jsdom with a mocked fetch and needs no next/link mock. This makes the page wiring test (UI10) affordable.
+- Lint: eslint-plugin-react-hooks 7.0.1 via eslint-config-next; set-state-in-effect, refs, purity, immutability, and set-state-in-render are errors (severity 2). An effect that copies
+  a prop into state fails lint, so decision P4-D8 uses a render-phase compare. git diff --stat 4a9c5aae HEAD -- dashboard is empty, so the lint base list and tsc state of Phase 3 hold.
+  I did not run lint or tsc in this role.
+- Reusable Phase 3 fixtures (read-only): SECTION_IDS, ALL_IDS, NEW_TITLES, TITLES, titleOf, REORDER, VARIANTS, withOrder, sectionTitles. WorkbookLessonSchema.shape.section_order validates a value.
+- __tests__/responsive-design.test.ts reads page.tsx with fs (needs md:grid-cols-, flex or grid, an icon size). --changed does not track it; the Green inner loop names it.
+- The print check script has no --project mode (6.13 promised one). The default run writes print-check-p3-summary.json; Phase 4 adds an additive mode and proves the default unchanged (PRINT_DEFAULT_CMP).
+- Export route POST /api/projects/<id>/export with {format:'html'} is deterministic (Phase 3 pin E1), so the browser job can compare exports.
+- Thai: 0 Thai characters in components/lesson-editor, the lesson editor page, the lessons API folder, and lib/filesystem.ts. In app/projects only teacher-manual/preview/page.tsx holds Thai
+  (a count probe printed 1). No Phase 4 role opens it. THAI_CONTROL_P4 prints a count only.
+- Command probes: vitest list with a [projectId] filter finds the existing route test (plain text match); --exclude '**/route.test.ts' removes a file in a bracket folder;
+  P4_AFFECTED_TESTS lists responsive-design.test.ts and useLessonEditor.test.tsx; THAI_GREP_P4 exits 1 on the existing paths; the DND grep exits 2 at the base (the file is missing)
+  and its control exits 0 on an existing lucide import; the security grep parses.
+- e2e precedent (lesson-persistence.spec.ts) writes into the real secondary/ folder; Phase 4 uses a scratch WORKBOOKS_ROOT instead.
+- measure/lessons-learned.md holds exactly 50 lines: Task 7 must merge two older lines before it adds an entry.
+
+Decisions written (test-strategy.md 7.3): P4-D1 one-argument onChange contract and file; P4-D2 normalized view (known, unique ids; 13 defaults when none); P4-D3 labels are the secondary titles;
+P4-D4 drop rule (before the target card, end zone appends, no-op emits nothing, index after removal); P4-D5 test-facing names (data-testid and data-section-id, Remove <label>, Reset to default);
+P4-D6 drag payload checks (known id by Set, kind check, preventDefault on over and drop, no throw without dataTransfer); P4-D7 emission rules (never on mount, rerender, or prop change; every value schema-valid);
+P4-D8 local copy with a render-phase resync; P4-D9 hook unchanged, UI6 is a guard; P4-D10 page wiring test; P4-D11 save route test on a temp WORKBOOKS_ROOT (test-workbooks- prefix);
+P4-D12 Green writes and runs the browser script and the additive print-check mode; P4-D13 any route for Red and Green, Claude for the browser role; P4-D14 coverage gap in a new -gap test file.
+
+Wrong-output classes (7.1): W1 mount adds the key; W2 builder and Save disagree; W3 a drop makes a schema-invalid list; W4 drag works in jsdom but not in a browser (dragover without preventDefault);
+W5 a hand-edited bad section_order crashes the page; W6 the save route strips or accepts wrong values; W7 the preview shows another order than Save writes.
+
+Red design (7.6): helper fixtures/section-builder-dnd.ts and four test files. Groups UI1, UI1h, UI2, UI3, UI4, UI5, UI8, UI9 (SectionBuilder.test.tsx); UI6a to UI6j (hook, guard);
+U1 to U8 (route, guard); P1 to P5 (page; P3 is a guard). Mutants (7.7): P4M1 to P4M30 (component), P4H1 to P4H10 (hook), P4R1 to P4R9 (route), P4P1 to P4P5 (page).
+The Red proof uses a scratch reference of the component and the page wiring in ~/.cache/alc-p4-red/ (a copy of dashboard/ without node_modules, .next, coverage).
+
+Self-check found and fixed three mutant gaps before the commit: UI6f (save body) and UI6g (untouched save) had no mutant that fails them (added P4H9, P4H10);
+route row U4 (a removed key stays removed) needed a merge mutant (P4R9); U7 (malformed JSON) is covered by the widened P4R5.
+
+Plan lines amended (test-strategy.md 7.4): Task 1 (kept, extended), three new test task lines (UI6 hook, UI7 route, UI10 page), Task 2 (contract and lint rule), Task 3 (hook unchanged, page wiring),
+Task 4 (gap file and label), Task 5 (the old text said lint must finish with zero errors; lint exits 1 on the base list outside this track, so the line now says the base list), Task 6 (seven checks, script, additive mode),
+Task 7 (the 50-line merge), Task 8 (record items). Task states stay [ ]. No test count is pinned in plan.md or spec.md.
+plan.md Gate commands: Source line, red_tsc_command, PROJECT_COVERAGE, new rows (Phase 4 RED and GREEN commands, P4_AFFECTED_TESTS, RED_WINDOW_EXCLUDE, BUILDER_CHECK, PRINT_DEFAULT_CMP,
+DND_LIB_GREP and control, SECURITY_GREP, SKIP_GREP_P4, THAI_GREP_P4, ASCII_GREP_P4, RESIDUE_CHECK), PROJECT_BUILD, PROJECT_DEV_URL, Phase 4 rules, and the Phase 4 phase_base_sha note.
+
+Commands (7.8): RED_TEST_COMMAND and GREEN_TEST_COMMAND are one vitest run of the four files with --maxWorkers=1. Expected at the Red base: SectionBuilder.test.tsx fails at file level on the unresolved import;
+the page file fails rows P1, P2, P4, P5 and passes row P3; the hook file and the route file pass (guards). PROJECT_TSC at the Red base: only TS2307 for ../SectionBuilder.
+Coverage label: line coverage of SectionBuilder.tsx: <n> (n above 80). PROJECT_BUILD: heavy-run.sh --next-build -c "npm run build" in dashboard/, then git status --short -- dashboard.
+
+Browser record (7.9): ONE heavy-run job runs a scratch job script (scratch WORKBOOKS_ROOT, free port, setsid next dev, a trap kills the group and prints port_<PORT>_closed). Checks B1 to B7:
+default list and real drag; preview of the unsaved order; save and reload; palette inserts, trash, compile; the print check on the saved lesson (additive --project mode, K1 and K2);
+Reset; export equals export without section_order. Controls KB1 to KB3 plus K1 and K2. Fixture: an English lesson inline in the script (marker BUILDERMARK). The script prints labels, ids, titles, and paths only;
+it never screenshots the preview modal or the translation page, because both hold the Thai line.
+
+Reviews (7.16): A yes; Security (B) narrow (save route validation, path safety, cutover guard, no innerHTML); UX/API (C) yes; adversarial light, no separate role (rows are in Red); browser yes (Green first, one rerun).
+Lessons applied from Phase 3: plan evidence cites logs and exit codes, never counts; every applicable review and the browser check re-run at the new HEAD after each fix commit;
+the drop index is computed after the dragged id leaves the list (the cut-before-match class), and UI2 holds upward and downward moves to kill the original-index mutant.
+
+Tech-debt candidates for the orchestrator (this role may not edit tech-debt.md; none is wrong output today; test-strategy.md section 9 item 15):
+(a) no keyboard or touch drag; (b) validateAndSave field errors are invisible on the page (pre-existing); (c) builder labels are secondary titles in every look; (d) the preview modal blocks the builder;
+(e) Reset has no confirmation or undo; (f) an explicit section_order freezes a lesson's order against a later default section; (g) updatePreview drops previews while a request never settles (test-mock risk only);
+(h) setLessonField loses the first of two same-tick changes to different fields; (i) the compile route still has no schema check and the teacher guide still lists answers (Phase 3 items 8d and 8e).
+
+Spec note for the orchestrator (spec.md not edited): the last acceptance bullet says npm run lint passes. Lint exits 1 on the base problem list outside this track (2 errors, 4 warnings in 4 files).
+Phase 3 closed with the rule "equals the base list". Phase 4 uses the same rule (plan.md Task 5, test-strategy.md section 2).
+
+facts_changed: none. No price, date, status, number, or name moved.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 4: Section Builder UI
+role_base_sha: 03d7a75a7d3c807bd78280caf4be843de9054a20
+commits: one commit by explicit path, message `measure(strategy): advanced layout Phase 4 strategy (track_id: advanced_layout_component_customization_20260408)`; a file cannot hold its own commit sha, so the sha is in the reply of this role
+tests_run: none in the repo (stdin and scratch probes only: a jsdom drag probe, a scratch vitest page-mount probe outside the repo, vitest list filter and exclude probes, grep parse probes, a probe of the ESLint rule severities)
+files_changed: measure/tracks/advanced_layout_component_customization_20260408/test-strategy.md; measure/tracks/advanced_layout_component_customization_20260408/plan.md; measure/runs/advanced_layout_component_customization_20260408/strategy-p4-03d7a75a.log
+plan_updates: Phase 4 task lines rewritten (the first sentences stay; three test task lines added: hook UI6, route UI7, page UI10; states stay [ ]); Gate commands gained the Phase 4 rows, rules, and capture note; no pinned test count in plan.md or spec.md
+known_failures: none in Phase 4 scope; npm run lint exits 1 on the documented base list outside this track (spec acceptance wording conflicts, see the spec note); SectionBuilder.tsx and the Phase 4 test files do not exist yet
+risk: Phase 4 medium; none critical
+reviews_phase_4: review A yes; security (B) yes, narrow (save route: schema validation, path safety, cutover guard, no innerHTML); UX/API (C) yes (builder behavior, drop rule, last-card rule, onChange contract); adversarial light with no separate role (hostile rows are in Red); browser yes (Green runs BUILDER_CHECK first, the review pass reruns it once and reads the screenshots)
+thai_routing: Red and Green may use any route (0 Thai characters in every Phase 4 file). The browser role is a Claude route (it reads screenshots). A non-Claude role runs the Thai filter first, never opens a template, a lesson JSON, template-renderer.test.ts, or app/projects/[projectId]/teacher-manual/preview/page.tsx, and never runs a recursive grep over app/projects without -l or -c. The job and the script print labels, ids, titles, and paths only. The fixture lesson is inline English. No screenshot of the preview modal or the translation page.
+anti_patterns: A3, A4, A5, A6, A7, A9 defended in test-strategy.md 7.15 (hand-built onChange literals, an emission check in every test, guard rows with mutant tables, controls KB1 to KB3 and K1 and K2, browser proof for drag claims, filters with controls); A2 and A10 do not apply; A1 and A8 are retired; the catalog holds no A11 entry
+capture_point: right after the strategy commit lands, and before the Red role edits any file outside measure/ (the first edit is dashboard/__tests__/fixtures/section-builder-dnd.ts), run `git rev-parse HEAD` and write the value into the Phase 4 heading of plan.md as [phase_base_sha: <sha>]; treat it as immutable; also record red_sha. If a later commit touches only measure/ (for example a plan amendment), capture after that commit instead. Never embed 03d7a75a or the strategy commit sha.
+red_test_command: cd dashboard && CI=true npx vitest run components/lesson-editor/__tests__/SectionBuilder.test.tsx components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx "app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts" "app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx" --maxWorkers=1
+green_test_command: cd dashboard && CI=true npx vitest run components/lesson-editor/__tests__/SectionBuilder.test.tsx components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx "app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts" "app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx" --maxWorkers=1
+red_tsc_command: cd dashboard && npx tsc --noEmit (expected at the Phase 4 Red base: non-zero, and the only error is TS2307 for ../SectionBuilder)
+project_build: bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --next-build -c "npm run build" (run in dashboard/; then git status --short -- dashboard must list no tracked file except the Green paths)
+coverage_label: line coverage of SectionBuilder.tsx: <n> (n above 80), read from CI=true npm run test:coverage (the full suite, no filter)
+browser_job: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash ~/.cache/alc-p4-browser/builder-job.sh' (Green writes the scratch job script and dashboard/scripts/builder-check-section-order.mjs; checks B1 to B7; a trap stops next dev; port_<PORT>_closed must be yes)
+decisions: P4-D1 one-argument onChange contract; P4-D2 normalized view (known, unique ids, 13 defaults when none); P4-D3 labels are the secondary titles of the Phase 3 fixtures; P4-D4 drop rule (before the target card, end zone appends, no-op emits nothing); P4-D5 test-facing names (data-testid, data-section-id, Remove <label>, Reset to default); P4-D6 drag payload checks and preventDefault; P4-D7 emission rules (never on mount, rerender, or prop change); P4-D8 local copy with a render-phase resync; P4-D9 hook unchanged and UI6 is a guard; P4-D10 page wiring test; P4-D11 save route test on a temp root; P4-D12 Green writes and runs the browser script and the additive print-check mode; P4-D13 any route for Red and Green; P4-D14 gap tests in a new file
+handoff: |
+  Order for Phase 4: Red writes the helper and four test files in one commit (`red_sha`) and proves them with a scratch reference and the mutant rows P4M1 to P4M30, P4H1 to P4H10, P4R1 to P4R9, and P4P1 to P4P5.
+  Green then writes SectionBuilder.tsx, edits page.tsx (the hook stays unchanged unless a UI6 row fails at the base), writes builder-check-section-order.mjs and the additive --project mode of print-check-section-order.mjs,
+  runs coverage, lint, tsc, the build, PRINT_DEFAULT_CMP, and BUILDER_CHECK. The review pass covers A, B (narrow), C and one browser rerun. Task 8 holds the manual record of test-strategy.md 7.8 and 7.9.
+  Orchestrator actions: (1) capture phase_base_sha as stated in capture_point, then record red_sha; (2) optionally reverse a default P4-D1 to P4-D14 before Red starts (P4-D4, P4-D5, P4-D8, and P4-D12 have the largest effect);
+  (3) while the Red window is open run PROJECT_TESTS with RED_WINDOW_EXCLUDE (Phase 4) and name the excludes; (4) run each heavy command in ONE heavy-run wrapper; Red and Green each mark their own task [~] first (measure-guard);
+  (5) stage by explicit path and never stage dashboard/AGENTS.md or dashboard/raw.json; (6) the Phase 4 checkpoint role adds the nine tech-debt candidates of test-strategy.md section 9 item 15 and merges two older lines of lessons-learned.md (it holds 50 lines);
+  (7) every applicable review and the browser check re-run at the new HEAD after any fix commit; (8) the spec acceptance line on lint conflicts with the base lint list; align the wording if you want it exact (spec.md not edited here).
+END_MEASURE_AGENT_RESULT

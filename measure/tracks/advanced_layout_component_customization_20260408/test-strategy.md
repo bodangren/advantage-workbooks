@@ -1,10 +1,10 @@
 # Test strategy: Advanced Layout & Component Customization
 
-Track: `advanced_layout_component_customization_20260408`. Written 2026-12-02 at role base `015c76cb` (product source clean). The spec and plan are the versions of commits `bf746f25` and `015c76cb`. Runner: Vitest 5.1 in `dashboard/`. The Phase 2 refresh (section 5) was written 2026-12-02 at role base `0f1b7299`, after the Phase 1 checkpoint records. The Phase 3 refresh (section 6) was written 2026-12-02 at role base `85f6c01c`, after the Phase 2 checkpoint records.
+Track: `advanced_layout_component_customization_20260408`. Written 2026-12-02 at role base `015c76cb` (product source clean). The spec and plan are the versions of commits `bf746f25` and `015c76cb`. Runner: Vitest 5.1 in `dashboard/`. The Phase 2 refresh (section 5) was written 2026-12-02 at role base `0f1b7299`, after the Phase 1 checkpoint records. The Phase 3 refresh (section 6) was written 2026-12-02 at role base `85f6c01c`, after the Phase 2 checkpoint records. The Phase 4 refresh (section 7) was written 2026-12-03 at role base `03d7a75a`, after the Phase 3 checkpoint records.
 
 The PM light gates apply (2026-12-02). Each phase gets one Red/Green round and one review pass. Only a wrong-output finding blocks a phase. All other findings go to `measure/tech-debt.md`. Match-the-Image is deferred. It has no test here, except one pin that rejects its id (SO3).
 
-Section 4 covers Phase 1 in full. Section 5 covers Phase 2 in full. Section 6 covers Phase 3 in full. Section 7 outlines Phase 4. The strategy role refreshes the outline before its phase starts. No test count is pinned. Where this file says "the Red author chooses", the Red log records the choice.
+Section 4 covers Phase 1 in full. Section 5 covers Phase 2 in full. Section 6 covers Phase 3 in full. Section 7 covers Phase 4 in full. No test count is pinned. Where this file says "the Red author chooses", the Red log records the choice.
 
 ## 1. phase_base_sha capture point
 
@@ -12,7 +12,7 @@ The orchestrator ordered this role not to commit (HEAD stays at `015c76cb` while
 
 - `015c76cb` is the role base. It predates the strategy commit, so it is not the phase base.
 - Right after the strategy commit lands, and before Task 1 edits `dashboard/lib/workbook-schema.ts`, the orchestrator runs `git rev-parse HEAD`. It writes the value into the Phase 1 heading as `[phase_base_sha: <sha>]` and treats it as immutable.
-- Phases 2 to 4 follow the same rule. The capture point is right after that phase's strategy refresh commit, or, when no refresh runs, right after the previous phase checkpoint commit. It is always before the first edit outside `measure/` in the new phase. Section 5.12 gives the Phase 2 point. Section 6.20 gives the Phase 3 point.
+- Phases 2 to 4 follow the same rule. The capture point is right after that phase's strategy refresh commit, or, when no refresh runs, right after the previous phase checkpoint commit. It is always before the first edit outside `measure/` in the new phase. Section 5.12 gives the Phase 2 point. Section 6.20 gives the Phase 3 point. Section 7.17 gives the Phase 4 point.
 - Never embed a SHA that predates the committed strategy.
 
 ## 2. Shared rules and commands
@@ -45,7 +45,7 @@ Rules for every phase:
 | 1 Schema | Guards plus a `tsc` Red (section 4) | low | One additive optional field. No render change. The `.default()` and silent-filter mutants are the real danger, and tests kill them. |
 | 2 Generators | True Red: 3 test files fail at the unresolved import. A scratch reference and a mutant table prove the tests (section 5.4). | medium | A wrong puzzle prints for students. Determinism matters for reprints. |
 | 3 Partials and renderer | Renderer, activity, and print-rules tests fail on assertions at the base. The hash guard (first commit), the exporter pin, and five switched template-reading tests are guards that pass at the base (section 6). A scratch reference and a mutant table prove the tests. | high | Both print templates for every printed book change. A defect reaches the printer. Eight wrong-output classes (6.1). |
-| 4 Section Builder UI | `SectionBuilder.test.tsx` | medium | The UI writes lesson JSON through the save route. No auth, no network, no secret. |
+| 4 Section Builder UI | `SectionBuilder.test.tsx` fails at the unresolved import. The page test fails on assertions. The hook test and the route test are guards that pass at the base. A scratch reference and a mutant table prove all four files (section 7.7). | medium | The UI writes lesson JSON through the save route. No auth, no network, no secret. Seven wrong-output classes (7.1). |
 
 No phase is `critical`. The track has no auth, no secret, no money, and no database write. Thai bytes move in Phase 3 but never change.
 
@@ -920,30 +920,399 @@ The strategy role committed `test-strategy.md`, `plan.md`, and `measure/runs/adv
 
 ## 7. Phase 4: Section Builder UI (risk: medium)
 
-Red: `cd dashboard && CI=true npx vitest run components/lesson-editor/__tests__/SectionBuilder.test.tsx --maxWorkers=1`. The first error is the unresolved `../SectionBuilder` module.
+Refreshed 2026-12-03 at role base `03d7a75a`. Phase 3 is accepted at checkpoint `2bc07f84`. The `dashboard/` tree has no diff since `4a9c5aae`. Phase 4 adds one client component and edits the lesson editor page. It adds four test files, one helper file, and one browser script. The risk is medium, because the UI writes lesson JSON through the existing save route. The phase has no auth, no secret, no money, and no database write. Section 7.3 lists defaults. The orchestrator may reverse a default before the Red role starts. No test count is pinned.
+
+### 7.1 Risk and wrong-output classes
+
+Phase 4 is not `critical`. No Thai byte moves (7.14).
+
+| Class | Wrong output | Who sees it | Defense |
+|---|---|---|---|
+| W1 | Opening a lesson adds `section_order` to its file, because the builder calls `onChange` on mount. | Author, printer | UI1 (mount emits nothing), UI8, page row P3, browser B3 |
+| W2 | The builder shows one order and Save writes another: a stale local copy, a missed prop change, or a Reset that keeps the key. | Author | UI2 rapid row, UI4, UI8, page rows P2, P4, P5, browser B3 and B6 |
+| W3 | A drop makes a list that the schema rejects (a duplicate, an unknown id, or `[]`). Save then fails and the page shows no field error. | Author | The emission check in every test, UI3, UI5 |
+| W4 | A drag works in jsdom and fails in a browser: `dragover` does not call `preventDefault`. | Author | UI2 prevented flags, browser B1 |
+| W5 | A hand-edited lesson with a bad `section_order` crashes the editor page. | Author | UI1 hostile-prop row |
+| W6 | The save route strips a valid list or writes a bad one. | Printer | UI7 rows U1 to U8 |
+| W7 | The preview shows another order than the one that Save writes. | Author | UI6, browser B2 |
+
+### 7.2 Probe facts (2026-12-03, HEAD `03d7a75a`, stdin and scratch calls, no repo file written)
+
+- Editor page. `app/projects/[projectId]/lessons/[lessonId]/page.tsx` is a client component. It calls `use(params)` and `useLessonEditor`. It shows "Loading lesson..." until the fetch ends, so the builder mounts after the load. The sibling editors take `onChange(field, value)` (`components/lesson-editor/types.ts`). The page passes only `errors._form` to the banners. A field error from `validateAndSave` is therefore invisible to the author (pre-existing).
+- Hook. `useLessonEditor.ts` debounces the preview for 500 ms (`useDebounce`, line 140). The effect at line 142 depends on `[lesson, showPreview, debouncedUpdatePreview]`. Any `lesson` change, `section_order` included, re-triggers the preview when `showPreview` is true. The cleanup of that effect aborts the previous request. `updatePreview` returns at once while `renderingPreviewRef` is true. A mock `fetch` that ignores the abort signal keeps the ref true and drops later calls. The existing hook tests use such a mock. UI6 uses a mock that honors the signal.
+- Hook state and save. `setLessonField` is `setLesson({ ...lesson, [field]: value })`. `validateAndSave` parses with `WorkbookLessonSchema` and sends the parsed data. JSON drops an `undefined` field. A failed parse sets `errors` and sends nothing. So Phase 4 needs no hook change, and UI6 passes at the base.
+- Preview. `LessonPreviewModal` is a full-screen overlay (`fixed inset-0 z-50`) with an iframe. The author cannot use the builder while the preview is open. The preview shows the lesson state, not the saved file. The first render after "Show Preview" runs 500 ms later.
+- Save route. `app/api/projects/[projectId]/lessons/[lessonId]/route.ts` validates the PUT body with `WorkbookLessonSchema.safeParse` today (line 30). A bad body gives 400 with the issues. A good body goes to `writeLesson` as the parsed data. Every other error gives 500, including malformed JSON and the cutover guard. No test file exists for this route. `writeLesson` calls `assertWritable` (`WORKBOOKS_READ_ONLY` set to `1` or `true` blocks writes). It resolves the project under `primary/` and then `secondary/` of `WORKBOOKS_ROOT`, which it reads at call time. It calls `assertSafePath`. Zod strips unknown keys, so the route never writes a key that the schema lacks (pre-existing).
+- Test setup. `vitest.config.ts` uses jsdom, `globals: true`, the `@` alias, and `@testing-library/jest-dom`. Editor tests use `render`, `screen`, `fireEvent`, and `vi.fn()`. Hook tests use `renderHook`, fake timers, and `advanceTimersByTimeAsync`. Versions: vitest 5.1.2, jsdom 27.4.0, `@testing-library/react` 16.3.3, `@testing-library/dom` 10.4.2, `@testing-library/jest-dom` 6.9.1, React 19.3.1, Next 16.4.6, `lucide-react` 1.77.0, Tailwind 4.3.5, `playwright-core` 1.65.1. `@testing-library/user-event` is not installed. `GripVertical`, `Trash2`, `Plus`, and `RotateCcw` exist in `lucide-react`.
+- Style. The editors use the shadcn-style parts `Card`, `CardHeader`, `CardTitle`, and `CardContent` (`components/ui/card`) and `Button` (`components/ui/button`). `Button` has the variants `default`, `destructive`, `outline`, `secondary`, `ghost`, and `link`, and the sizes `icon`, `icon-sm`, and `icon-xs`. The layout classes are `grid gap-4 md:grid-cols-2`, `space-y-2`, `space-y-4`, `pt-4 border-t`, and `text-xs text-muted-foreground`. The colors are theme tokens such as `bg-muted` and `border`. `app/globals.css` imports `tailwindcss` (version 4) and `tw-animate-css`. The builder uses these parts: one `Card`, a two-column `grid gap-4 md:grid-cols-2`, and a `ghost` icon `Button` for each remove button. It adds no CSS file and no CSS framework.
+- jsdom drag facts (scratch probe). `DragEvent` and `DataTransfer` are `undefined`. `fireEvent.dragStart(el, { dataTransfer: stub })` hands the stub to the React handler, and the handler can call `setData` and `getData`. `fireEvent.dragOver` returns `false` when the handler called `preventDefault`. A browser fires `drop` only after a prevented `dragover`. jsdom does not enforce this rule. UI2 reads the returned flag.
+- Page mount (scratch vitest probe, outside the repo). The page mounts in jsdom with a mocked `fetch`. The `params` value must be a thenable with `status: 'fulfilled'` and `value`. A plain `Promise.resolve` keeps the page suspended. No `next/link` mock is needed.
+- Lint. `eslint-plugin-react-hooks` 7.0.1 comes with `eslint-config-next`. The rules `set-state-in-effect`, `refs`, `purity`, `immutability`, and `set-state-in-render` are errors. An effect that copies a prop into state fails lint. The dashboard tree has no diff since `4a9c5aae`, so the lint base list of section 2 and a green `tsc` still hold.
+- Schema. `WorkbookLessonSchema` is a plain `z.object`. `WorkbookLessonSchema.shape.section_order` validates a value and accepts `undefined`. The tests use it to check every emitted value.
+- Reusable fixtures (read-only imports). `__tests__/fixtures/section-order-render-lessons.ts` exports `SECTION_IDS` (the 13 ids), `ALL_IDS`, `NEW_TITLES`, `TITLES`, `titleOf`, `REORDER`, `VARIANTS`, and `withOrder`. `__tests__/fixtures/section-order-html.ts` exports `sectionTitles`.
+- A test that reads the page. `__tests__/responsive-design.test.ts` reads `page.tsx` with `fs`. It needs `md:grid-cols-`, `flex` or `grid`, and an icon size such as `h-4 w-4`. `--changed` does not track it. The Green inner loop names it.
+- Print check script. `scripts/print-check-section-order.mjs` has no `--project` mode, although 6.13 said Phase 4 would reuse it that way. The default run writes `print-check-p3-summary.json`. The Phase 3 record compares that file byte for byte.
+- Export route. `POST /api/projects/<id>/export` with `{ "format": "html" }` returns the standalone HTML. The Phase 3 pin E1 shows that the output is deterministic.
+- Thai. The editor components, the lesson editor page, the lessons API folder, and `lib/filesystem.ts` hold 0 Thai characters. In `app/projects`, only `teacher-manual/preview/page.tsx` holds Thai (a count probe printed 1). No Phase 4 role opens it.
+- e2e precedent. `e2e/lesson-persistence.spec.ts` writes a project into the real `secondary/` folder. Phase 4 does not use that convention.
+- Next.js guides. `dashboard/AGENTS.md` says this Next.js has breaking changes. The matching guides are `node_modules/next/dist/docs/01-app/01-getting-started/05-server-and-client-components.md` and `node_modules/next/dist/docs/01-app/03-api-reference/01-directives/use-client.md`.
+- Memory files. `measure/lessons-learned.md` holds exactly 50 lines at the base. Task 7 must merge lines to add an entry.
+
+### 7.3 Decisions (defaults, reversible before the Red role starts)
+
+| # | Decision | Reason |
+|---|---|---|
+| P4-D1 | Component contract. File `components/lesson-editor/SectionBuilder.tsx`, `'use client'`, named export `SectionBuilder`, JSDoc on the export. Props: `section_order?: readonly LessonSectionId[]` and `onChange: (next: LessonSectionId[] \| undefined) => void`. `LessonSectionId` is `(typeof LESSON_SECTION_IDS)[number]`. The page passes `onChange={(order) => setLessonField('section_order', order)}`. | The plan says `onChange` gets the new array or `undefined`. One argument keeps the tests exact. The sibling editors use `(field, value)`, and the page adapts. |
+| P4-D2 | The view. Active ids are the known, unique ids of the prop, in prop order. When none remain (absent, `[]`, or only unknown ids), the active list is the 13 default ids, which are the first 13 of `LESSON_SECTION_IDS`. The palette holds every other id of the 15, in canonical order. An empty palette renders no card. | W5. The GET route runs no schema check, so a hand-edited file can hold any value. |
+| P4-D3 | Labels. A card label is the secondary title of the Phase 3 fixtures: `titleOf('secondary', id)`. The two new labels are `Crossword Puzzle` and `Word Search`. A label is the same in every look. A card shows a `GripVertical` icon and its label. A palette item shows a `Plus` icon and its label. The remove button shows `Trash2`. The reset button may show `RotateCcw`. No test checks an icon. | The spec says "an icon and a label". The Phase 3 titles are literals that came from the unsplit template. Primary books show other titles for some sections. That difference goes to tech debt (section 9). |
+| P4-D4 | The drop rule. A drop on a card puts the dragged id directly before that card. This holds for a reorder and for a palette insert. A drop on the end zone or on the active column appends. A drop that leaves the list unchanged calls nothing. The code computes the index after the dragged id leaves the list. A drop on the palette does nothing: the trash button is the only removal. | The spec says "inserts at the drop position". The index shift after a removal is the same class as the Phase 3 lesson "a cut before a match changes output". A no-op call would turn an absent field into an explicit list. |
+| P4-D5 | Test contract (names). The active column has `data-testid="active-sections"`. Each card has `data-testid="section-card"`, `data-section-id="<id>"`, and `draggable="true"`. The palette has `data-testid="available-sections"`. Each item has `data-testid="palette-item"` and `data-section-id`. The end zone has `data-testid="active-drop-end"` and sits inside the active column. Each card has a `<button>` named `Remove <label>`. The button of a lone card is `disabled`. The reset control is a `<button>` named `Reset to default`. The Red author may rename an item with a reason in the Red log. Green follows the Red tests. | Red writes the tests before the component exists. The names make the Green work exact. Ids come from attributes, never from text. |
+| P4-D6 | Drag payload and checks. `dragstart` stores the id in `dataTransfer` and sets `effectAllowed` to `move`. The payload type is free: the tests share one transfer object for the events of one drag. `drop` accepts an id only when it is known (a `Set` or `Array.includes`, never a plain object) and fits the drag kind. A palette item must be inactive. A card must be active. `dragover` calls `preventDefault` on valid targets, and `drop` calls it too. A `drop` event with no `dataTransfer` does not throw. | W3 and W4. A foreign drop (text, a link, or another page) must not change the list. |
+| P4-D7 | Emission rules. `onChange` runs only after a user action that changes the list: a drop, a trash click, or Reset. It never runs on mount, on a rerender, or on a prop change. Each emitted array is a new array. The code never mutates the prop. Every emitted value passes `WorkbookLessonSchema.shape.section_order`. Reset emits exactly `undefined`. | W1 and W3. The plan says "call `onChange` after each change". A naive `useEffect` on the local copy breaks W1. |
+| P4-D8 | Local copy and resync. The component keeps the local `useState` copy that the plan orders. A change of the prop value gives the local copy the new value and calls nothing. A prop with an equal value keeps the local copy. The comparison is by value. The resync compares the previous prop during render. It does not copy the prop in an effect, because `react-hooks/set-state-in-effect` is an error in this repo. | W2. The page can replace the lesson (Auto-Fill and image generation reload it). A copy that never resyncs shows a stale order. |
+| P4-D9 | The hook stays unchanged. Task 3 wires the preview through the existing effect, which depends on `lesson`. UI6 is a guard test: it passes at the base and has a mutant table. `useLessonEditor.ts` has no diff unless a UI6 row fails at the base. The Red log names such a row. | Probe facts of 7.2. A test that passes at the base must prove that it can fail (A4). |
+| P4-D10 | Page wiring test. New file `app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx`. It mounts the real page with a mocked `fetch` and the real hook and builder. | The page wiring is the one part that the component and hook tests cannot see. |
+| P4-D11 | Save route test. New file `app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts`. It uses the real file system under a temporary `WORKBOOKS_ROOT`. The directory name starts with `test-workbooks-`, so the global teardown removes a stray one. | UI7. The route has no test today, and Review B covers it. |
+| P4-D12 | Browser record owner. Green writes `dashboard/scripts/builder-check-section-order.mjs` and runs it in ONE heavy-run job until it passes. Green also adds an additive `--project` mode to `scripts/print-check-section-order.mjs` (7.9). The browser role of the review pass reruns the job once and reads the screenshots. | The light gates allow one Red/Green round. A drag defect found after Green would need a second round. This follows P3-D16. |
+| P4-D13 | Routes and Thai (7.14). Red and Green may use any route, because no role needs a Thai file. The browser role is a Claude route, because it reads screenshots. A non-Claude role runs the Thai filter first. | The 7.2 probe finds 0 Thai characters in every Phase 4 file. |
+| P4-D14 | A coverage gap closes with a NEW file `components/lesson-editor/__tests__/SectionBuilder-gap.test.tsx`. The Red files stay unchanged between the Red and Green commits. | The same rule as P2-D9. |
+
+### 7.4 Plan lines amended (2026-12-03)
+
+This strategy commit rewrites the Phase 4 task lines of `plan.md`. Task states stay `[ ]`. The first sentence of each old line stays. The table names each line by its old position.
+
+| Plan line (old position) | Why it could not pass or fit as written | Change |
+|---|---|---|
+| Task 1 (component tests) | It names one test file. The hook, the page, and the route need tests too. It misses the mount emission, the foreign drop, the prop change, and the `preventDefault` rows. | It keeps the old rows and adds UI1 to UI5, UI8, and UI9 with the helper file. Three new task lines follow it: UI6 (hook), UI7 (route), and UI10 (page). |
+| Task 2 (implement) | It does not name the contract, the lint rule, or the Next.js guide. | It adds P4-D1 to P4-D8, the two guide files, and the `set-state-in-effect` rule. |
+| Task 3 (integrate) | It says to wire the preview into the hook. The existing effect already does it. | The page passes `setLessonField('section_order', order)`. The hook stays unchanged (P4-D9). |
+| Task 4 (coverage) | A gap needs a new file, because the Red files stay unchanged. | A new file `SectionBuilder-gap.test.tsx` (P4-D14). |
+| Task 5 (lint, tsc, build) | It gives no command lines and no check of tracked files after the build. | It names the commands and the `git status` check. |
+| Task 6 (manual check) | It lists four steps. It does not name the script, the job, the preview, Reset, or the export. The print check has no `--project` mode. | Seven checks B1 to B7, the script, and the additive print-check mode (P4-D12). |
+| Task 7 (memory) | `lessons-learned.md` holds 50 lines. | The line names the merge. |
+
+Evidence lines in `plan.md` cite a log path and an exit code. They never state a test count (a Phase 3 lesson).
+
+### 7.5 Order of work, commits, and files
+
+| Step | Role | Commit | Files |
+|---|---|---|---|
+| 1 | Red | Red commit (`red_sha`) | `dashboard/__tests__/fixtures/section-builder-dnd.ts`, `dashboard/components/lesson-editor/__tests__/SectionBuilder.test.tsx`, `dashboard/components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx`, `dashboard/app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts`, `dashboard/app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx` |
+| 2 | Green | Green commit | `dashboard/components/lesson-editor/SectionBuilder.tsx`, `dashboard/app/projects/[projectId]/lessons/[lessonId]/page.tsx`, `dashboard/scripts/builder-check-section-order.mjs`, `dashboard/scripts/print-check-section-order.mjs` (additive mode). Allowed on a named reason: `SectionBuilder-gap.test.tsx`, `components/lesson-editor/types.ts`, and `useLessonEditor.ts` (P4-D9). |
+| 3 | Review pass | None | Review A, B (narrow), C, and the browser rerun (7.16) |
+| 4 | Checkpoint | Task 8 record | Records only |
+
+No guard commit exists, because Phase 4 freezes no existing output. The four test files are independent, so one Red commit holds them.
+
+### 7.6 Red design
+
+Shared rules:
+
+- `// @vitest-environment node` appears only in the route test. The other files run in jsdom.
+- The helper `fixtures/section-builder-dnd.ts` is pure ASCII and holds no test. It exports `makeTransfer()`, `garbageTransfer(value)`, `drag(source, target, transfer?)`, `dropOnly(target, transfer)`, and `isValidOrder(value)`. `makeTransfer()` stores `setData` values by type, and `getData(type)` returns the stored value or `''`. `garbageTransfer(value)` returns `value` for every type. `drag` fires `dragStart` on the source, `dragOver` and `drop` on the target, and `dragEnd` on the source, all with one transfer. It returns `{ overPrevented, dropPrevented }`, which it takes from the flags that `fireEvent` returns. `isValidOrder` is `WorkbookLessonSchema.shape.section_order.safeParse(value).success`.
+- Each test deep-freezes its prop array, so a mutation of the prop throws.
+- An `afterEach` hook checks that every recorded `onChange` argument passes `isValidOrder` (A4).
+- Expected arrays are literals that the author builds by hand (A3). The drag rows use five ids: `read-the-article` (a), `comprehension-check` (b), `short-answer` (c), `writing-practice` (d), and `lesson-reflection` (e).
+- A test reads ids from `data-section-id` and a label from the card text. No test reads the whole page. No test prints HTML.
+- A loop test asserts that its list is not empty. No test uses `it.skip`, `it.todo`, `skipIf`, `.only`, or `it.fails`.
+- The test files import only the value `SectionBuilder` from `../SectionBuilder`. They import types from `@/lib/workbook-schema`. So the only `tsc` error at the Red base is TS2307 for that path.
+
+File 1: `components/lesson-editor/__tests__/SectionBuilder.test.tsx`. The harness is `renderBuilder(props)`. It returns `onChange` (a `vi.fn()`) and the `rerender` function.
+
+| Group | Asserts | At base | Falsified by |
+|---|---|---|---|
+| UI1 Lists | (a) The prop `['comprehension-check','before-you-read','crossword']` gives these three active ids in this order. The palette holds the other 12 ids in canonical order, as a literal. (b) With no prop, the active ids equal the 13-id literal (not 15), and the palette equals `['crossword','word-search']`. (c) All 15 ids reversed give 15 cards and no palette item. (d) The label of each of the 15 cards equals `titleOf('secondary', id)`. (e) No id sits in both columns in rows a to c. (f) Mount and a `rerender` with the same props call `onChange` zero times. | Fails (import) | P4M1 to P4M5, P4M30 |
+| UI1h Hostile prop | `['intro','crossword','crossword','before-you-read','__proto__']` gives the active ids `['crossword','before-you-read']`. `[]` and `['intro']` give the 13 defaults. No row throws. A spy on `console.error` stays uncalled (no duplicate key warning). No row emits on mount. | Fails (import) | P4M6 |
+| UI2 Drag | Start list a, b, c, d, e. Each row has one `onChange` call with the literal in brackets, and the DOM order equals it. a onto d gives `[b,c,a,d,e]`. e onto b gives `[a,e,b,c,d]`. b onto the end zone gives `[a,c,d,e,b]`. d onto c gives `[a,b,d,c,e]`. Palette `crossword` onto c gives `[a,b,crossword,c,d,e]`. Palette `word-search` onto the end zone is appended. Palette `crossword` onto a gives `crossword` first. A drop on the active column element appends. After a palette insert, the item leaves the palette. With no prop, `lesson-reflection` onto `before-you-read` emits the 13-id list with it first. No-op rows emit nothing: c onto d, a onto a, and e onto the end zone. A card dropped on the palette emits nothing and stays. `dragover` on every card, the end zone, and the active column returns prevented (`overPrevented` is true), and so does `drop` on a handled target. `dragover` on the palette is not prevented. A drop on a card emits exactly once (no double handling). Rapid row: two drags in a row with a fixed prop emit `[b,c,a,d,e]` and then `[e,b,c,a,d]`. The same two drags with a parent that echoes each emission give the same results. A `dragstart` followed by `dragend` emits nothing. | Fails (import) | P4M7 to P4M16, P4M26 |
+| UI3 Trash | Control: a two-card list `['read-the-article','comprehension-check']`. The remove button of the first card emits `['comprehension-check']` once. The card leaves the DOM and the palette gains the id in canonical order. A one-card list: the remove button is `disabled`, a click emits nothing, and the card stays. The default list: removing `short-answer` emits the 12-id literal. With a parent that echoes each emission, removing down to one card leaves the last remove button `disabled`. The button name holds the label (`Remove Short Answer Question`). | Fails (import) | P4M21 to P4M23 |
+| UI4 Reset | A customized prop, then a click on `Reset to default`. `onChange` is called once and its call list equals `[[undefined]]` (strict compare). After the click the DOM shows the 13 default ids in order, although the mock parent does not update the prop. | Fails (import) | P4M24, P4M25 |
+| UI5 Foreign drops | Each transfer drops on the active column, on a card, and on the end zone, with no preceding `dragstart`. `dropOnly` sends these transfers: empty, and `garbageTransfer` of `<script>alert(1)</script>`, `constructor`, `__proto__`, `toString`, `Crossword`, `crossword ` (a trailing blank), ` crossword`, `crossword,word-search`, `intro`, `1`, `{"id":"crossword"}`, and `https://example.com`. None of them emits or changes the DOM. A drop event with no `dataTransfer` does not throw. Replay row: a palette `crossword` drag onto a card, then the same `drop` again with the same transfer. The DOM active ids stay unique, and every emission stays valid. | Fails (import) | P4M17 to P4M20 |
+| UI8 Resync | A `rerender` with a new prop value shows that value, updates the palette, and emits nothing. A `rerender` with `undefined` shows the 13 defaults. A `rerender` with a new array of equal value changes nothing and emits nothing. After a user drag (local list L1), a `rerender` with the old prop value keeps L1. | Fails (import) | P4M27 to P4M29 |
+| UI9 Default order | `renderLessonTemplate(REORDER, <the secondary options of VARIANTS>)` with no `section_order` gives titles. Those titles (from `sectionTitles`) equal the labels of the 13 default cards in order. The two palette labels equal `NEW_TITLES`. Failure output holds arrays of English titles and no HTML. | Fails (import) | P4M30 |
+
+File 2: `components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx`. This file is a guard: it passes at the base. It uses `renderHook`, fake timers, and a `fetch` mock that honors the abort signal. The mock rejects with an `AbortError` when the signal aborts. The loaded lesson is the English `baseLesson` of `useLessonEditor.test.tsx`, copied into the file.
 
 | Group | Asserts | Falsified by |
 |---|---|---|
-| UI1 Lists | The active list renders in the given order. With no `section_order`, it shows the 13 lesson ids (not 15). The palette shows the complement in canonical order (by default `crossword`, `word-search`). | Wrong default. A palette that overlaps the active list. |
-| UI2 Drag | `dragstart`, `dragover`, and `drop` events (jsdom has no `DragEvent`, so a stub `dataTransfer` with `setData` and `getData`) reorder the list. A palette drop inserts at the drop position (the Red author pins before-the-target and records it). The test compares the exact `onChange` array, built by hand. | An append instead of an insert. A mutated prop array. |
-| UI3 Trash | The trash button removes one card and calls `onChange` once with the new array. On a one-card list the card stays and `onChange` stays uncalled. A two-card list is the control. | A removable last card. |
-| UI4 Reset | "Reset to default" calls `onChange` with exactly `undefined`, once. | `null`, `[]`, or the default list. |
-| UI5 Foreign drop | A drop with no data, unknown data (`<script>`), or an id that is already active gives no `onChange`. | A drop handler without validation. |
-| UI6 Hook | New file `components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx`, fake timers: a `section_order` change triggers one compile after 500 ms, none at 499 ms. Two changes inside 500 ms give one call, and the first request aborts. | A dependency list that omits the field. |
-| UI7 Save route | New file `app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts`: a PUT with a valid `section_order` is readable back from the file. A PUT with an unknown id, a duplicate, or `[]` returns 400 and leaves the file unchanged. After "Reset", a PUT holds no `section_order` key. | A route that strips or accepts bad input. |
+| UI6a Debounce | With `showPreview` true, `setLessonField('section_order', LIST)` gives no render call at 499 ms and one call at 500 ms. The body holds `lesson.section_order` equal to `LIST`, in order. | P4H1 to P4H3 |
+| UI6b Burst | Two changes 300 ms apart give one call at 800 ms. The body holds the second list. | P4H1, P4H2 |
+| UI6c In flight | The first call is in flight. A second change 100 ms later aborts the first signal (`aborted` is true). The second call goes out 500 ms after the second change, with the second list. `previewHtml` holds the second response. | P4H4 |
+| UI6d Reset in preview | After `LIST`, `setLessonField('section_order', undefined)` gives a preview body whose `lesson` has no `section_order` key. | P4H5 |
+| UI6e Preview closed | With `showPreview` false, a `section_order` change makes no render call (the control for rows a and b). | P4H8 |
+| UI6f Save | After `setLessonField('section_order', LIST)`, `validateAndSave` sends one PUT. The body `section_order` equals `LIST`, in order. | P4H9 |
+| UI6g Untouched save | `validateAndSave` on the loaded lesson sends one PUT whose body has no `section_order` key. | P4H10 |
+| UI6h Reset then save | After `LIST` and then `undefined`, `validateAndSave` sends one PUT with no `section_order` key. | P4H5 |
+| UI6i Bad value | `['intro']`, `['crossword','crossword']`, and `[]` each make `validateAndSave` send nothing. `errors` holds a key that starts with `section_order`. | P4H7 |
+| UI6j Load keeps it | A GET that returns a lesson with `section_order` leaves `lesson.section_order` equal to it. | P4H6 |
 
-- Green gate: all Phase 4 test files exit 0, no skip. `PROJECT_TESTS` has no `--exclude`. Coverage of `SectionBuilder.tsx` is above 80 (labeled value in the Green log). Lint and tsc as section 2. `PROJECT_BUILD` exits 0.
-- Closeout: the Green gate holds. `git diff --stat <phase_base_sha> -- dashboard/package.json dashboard/package-lock.json dashboard/lib/exporters dashboard/templates` lists 0 files (no DnD library; the templates stay as Phase 3 left them). The component has no `import` of a drag library (grep). The manual record exists.
-- Aggregate suite: while the Red window is open, `PROJECT_TESTS` runs with `--exclude` for the open Red file.
-- The browser record runs in one heavy-run job. A trap stops the dev server, and the role verifies the port is free. It holds five checks:
-  1. A real pointer drag reorders the list.
-  2. After Save and reload, the order persists.
-  3. A Crossword from the palette, then save and compile, shows the crossword.
-  4. The Phase 3 print check on the saved lesson passes, with its control.
-  5. The digital export of that lesson equals the export without `section_order`.
-- Say "not run" for a check that did not run (A6).
-- Live versus artifact: UI1 to UI7 are live behavior in jsdom. Real drag, layout, and focus rings are proven only by the browser record. Keyboard reordering is not in the spec. A review finding on it goes to tech debt.
-- Fixtures: a `section_order` prop array and a `dataTransfer` stub helper in the test file.
+File 3: `app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts`. This file is a guard: it passes at the base. Each test builds a temporary root with `primary/p4-proj/project.json` and `lesson_a_workbook.json` (an English lesson). It sets `WORKBOOKS_ROOT` with `vi.stubEnv` and blanks `WORKBOOKS_READ_ONLY`. It removes the root and unstubs after each test. It calls `PUT` and `GET` with `NextRequest` and `{ params: Promise.resolve(...) }`. It reads the file with `fs`, not through the route.
+
+| Row | Asserts | Falsified by |
+|---|---|---|
+| U1 Valid list | `['read-the-article','crossword','before-you-read']` gives 200 and `{ success: true }`. The file holds `section_order` equal to it, in order. `GET` returns it. An unrelated field (the title) persists. | P4R3, P4R6 |
+| U2 All ids | The 15 ids reversed give 200, and the file keeps them. | P4R3, P4R6 |
+| U3 Bad values | Each of these gives status 400, an `error` string, and a `details` array whose first issue path starts with `section_order`: `['intro']`, `['crossword','crossword']`, `[]`, `['constructor']`, `['__proto__']`, `'crossword'`, `null`, and 16 ids (the 15 plus a repeat). The file bytes stay equal to the bytes before the call. | P4R1, P4R4, P4R5 |
+| U4 Reset payload | The file holds a list. A PUT with no `section_order` key gives 200, and the file has no `section_order` key. | P4R9 |
+| U5 Path safety | A `lessonId` of `../../escape` gives a non-2xx status. The root tree has no new file, and the temporary parent holds no `escape` file. An unknown `projectId` gives a non-2xx status and writes nothing. | P4R7 |
+| U6 Cutover guard | With `WORKBOOKS_READ_ONLY` set to `1`, a valid PUT gives a non-2xx status and the file stays equal. After the variable is blank, the same PUT gives 200. | P4R8 |
+| U7 Malformed JSON | A body of `{` gives a non-2xx status, and the file stays equal. | P4R5 |
+| U8 Parsed data | A body with a valid list and an extra key `evil` gives 200. The file holds the list and no `evil` key. | P4R2 |
+
+File 4 (group UI10): `app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx`. It mounts the real page inside `Suspense`. `params` is a thenable with `status: 'fulfilled'` and `value`. A `fetch` mock answers GET with the English lesson, PUT with `{ ok: true }`, and `/api/render` with `{ html: '<div></div>' }`. The helper `drag` moves the cards. A click on `Save Changes` saves. Each row parses the PUT body from the mock.
+
+| Row | Asserts | At base | Falsified by |
+|---|---|---|---|
+| P1 Mount | After the load, the active column holds the 13 default ids in order and the palette holds `crossword` and `word-search`. One GET ran. No PUT ran. | Fails | P4P1 |
+| P2 Drag then save | `lesson-reflection` onto `before-you-read`, then Save. One PUT. The body `section_order` equals the literal (`lesson-reflection` first, then the other 12 ids in order). The drag itself made no request. | Fails | P4P2, P4P3 |
+| P3 Untouched save | No builder action, then Save. One PUT. `'section_order' in body` is false. | Passes (guard) | P4P4 |
+| P4 Palette, trash, save | `crossword` onto `short-answer`, the trash on `writing-practice`, then Save. The body equals the hand-built 13-id list. | Fails | P4P2, P4P3 |
+| P5 Reset | A drag, then `Reset to default`, then Save. The builder shows the 13 defaults. The PUT body has no `section_order` key. | Fails | P4P5 |
+
+### 7.7 Red proof protocol and mutants
+
+The component does not exist at Red. The Red role proves the component and page tests against a scratch reference. Everything below lives outside the repo, for example in `~/.cache/alc-p4-red/`. Copy `dashboard/` there without `node_modules`, `.next`, and `coverage` (about 39 MB). Symlink `node_modules`. The reference holds `SectionBuilder.tsx` and the page wiring. It never enters the repo. The Green role writes its own component and does not use the reference.
+
+1. The Red role writes the five files in the repo and commits them.
+2. At the Red base, `RED_TEST_COMMAND` exits non-zero. Expected results: `SectionBuilder.test.tsx` fails at file level on the unresolved import, with no test run. The hook file passes. The route file passes. The page file fails on rows P1, P2, P4, and P5 (assertions) and passes row P3. The log lists the failing and the passing test names for the hook, route, and page files.
+3. In the scratch copy with the reference, `GREEN_TEST_COMMAND` exits 0 (`reference_exit: 0`). A test that the reference cannot pass is a test bug that Red fixes now.
+4. The Red role applies each mutant below to the reference (rows P4M and P4P), to a scratch copy of `useLessonEditor.ts` (rows P4H), and to a scratch copy of the route or `filesystem.ts` (rows P4R). One script runs all rows in ONE heavy-run job. The log holds one row per mutant: the id, the first failing group, and a non-zero exit code. A surviving mutant means Red sharpens a test in the same round.
+5. Red log labels: `reference_exit`, `mutant_rows`, `mutants_survived`, and `guard_rows_passing_at_base` (the test names of UI6, UI7, and page row P3).
+
+Component mutants (on the reference):
+
+| Id | Mutant | First failing group |
+|---|---|---|
+| P4M1 | The default list holds all 15 ids. | UI1 |
+| P4M2 | The palette lists every id (it overlaps the active list). | UI1 |
+| P4M3 | The palette order is reversed. | UI1 |
+| P4M4 | One label differs from its print title. | UI1 |
+| P4M5 | `onChange` runs on mount through an effect. | UI1 |
+| P4M6 | The view does not normalize a hostile prop (an unknown or duplicate id). | UI1h |
+| P4M7 | A drop on a card appends. | UI2 |
+| P4M8 | A drop on a card inserts after it. | UI2 |
+| P4M9 | The reorder index comes from before the removal. | UI2 |
+| P4M10 | The code splices or sorts the prop array in place. | UI2 |
+| P4M11 | `dragover` does not call `preventDefault`. | UI2 |
+| P4M12 | `drop` does not call `preventDefault`. | UI2 |
+| P4M13 | A no-op drop emits. | UI2 |
+| P4M14 | The end zone accepts no drop. | UI2 |
+| P4M15 | A card drop also reaches the column handler (two emits). | UI2 |
+| P4M16 | A drop on the palette removes the card. | UI2 |
+| P4M17 | A palette insert of an active id makes a duplicate. | UI5 |
+| P4M18 | A drop accepts any string as an id. | UI5 |
+| P4M19 | The id check uses a plain object (`constructor` and `__proto__` pass). | UI5 |
+| P4M20 | The handler throws when `dataTransfer` is missing. | UI5 |
+| P4M21 | The last card can be removed (it emits `[]`). | UI3 |
+| P4M22 | The trash removes the neighbor card (index off by one). | UI3 |
+| P4M23 | The trash emits twice. | UI3 |
+| P4M24 | Reset emits `null`, `[]`, or the 13-id list. | UI4 |
+| P4M25 | Reset emits `undefined` and keeps the old local list. | UI4 |
+| P4M26 | The second drag reads the stale prop, not the local copy. | UI2 |
+| P4M27 | A changed prop is ignored (no resync). | UI8 |
+| P4M28 | The resync calls `onChange`. | UI8 |
+| P4M29 | A prop with an equal value resets the local change. | UI8 |
+| P4M30 | The default order swaps two ids. | UI1, UI9 |
+
+Hook mutants (guard, on a scratch copy of `useLessonEditor.ts`):
+
+| Id | Mutant | First failing group |
+|---|---|---|
+| P4H1 | The preview effect depends on `lesson.lesson_title` only. | UI6a |
+| P4H2 | The debounce is 0 ms, or 1000 ms. | UI6a |
+| P4H3 | `lessonForPreview` copies an allow-list without `section_order`. | UI6a |
+| P4H4 | The cleanup does not abort the previous request. | UI6c |
+| P4H5 | `setLessonField` turns `undefined` into `[]`. | UI6d, UI6g, UI6h |
+| P4H6 | `fetchLesson` drops `section_order`. | UI6j |
+| P4H7 | `validateAndSave` skips the schema check. | UI6i |
+| P4H8 | The preview ignores `showPreview`. | UI6e |
+| P4H9 | `validateAndSave` sends the parsed lesson without `section_order`. | UI6f |
+| P4H10 | `fetchLesson` fills `section_order` with the 13 defaults when the file has none. | UI6g |
+
+Route mutants (guard, on scratch copies of `route.ts` and `filesystem.ts`):
+
+| Id | Mutant | First failing row |
+|---|---|---|
+| P4R1 | The route does not validate and writes the body. | U3 |
+| P4R2 | The route validates and writes the raw body. | U8 |
+| P4R3 | The route drops `section_order` before the write. | U1, U2 |
+| P4R4 | The route writes before it validates. | U3 |
+| P4R5 | The route answers 200 and writes nothing when the body is invalid or unreadable. | U3, U7 |
+| P4R6 | The route sorts or dedups the list. | U1 |
+| P4R7 | `writeLesson` has no `assertSafePath` call. | U5 |
+| P4R8 | `writeLesson` has no `assertWritable` call. | U6 |
+| P4R9 | The route merges the body into the stored lesson, so a removed key returns. | U4 |
+
+Page mutants (on the reference page):
+
+| Id | Mutant | First failing row |
+|---|---|---|
+| P4P1 | The page does not render the builder. | P1 |
+| P4P2 | The page passes no `section_order` and ignores `onChange`. | P2, P4 |
+| P4P3 | The page keeps the order in its own state, not in the lesson. | P2, P4 |
+| P4P4 | The page sets `section_order` on load (an untouched lesson gains the key). | P3 |
+| P4P5 | The page maps Reset to `[]`. | P5 |
+
+### 7.8 Commands and gates
+
+Command names in `plan.md` `## Gate commands` hold the values. Each runs in ONE `HEAVY` wrapper.
+
+- `RED_TEST_COMMAND` and `GREEN_TEST_COMMAND`:
+
+```
+cd dashboard && CI=true npx vitest run components/lesson-editor/__tests__/SectionBuilder.test.tsx components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx "app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts" "app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx" --maxWorkers=1
+```
+
+- Probe (2026-12-03): a vitest filter with `[projectId]` matches the path as plain text. `vitest list` found the existing `generate/__tests__/route.test.ts` with such a filter. "No test files found" is not a valid result.
+- Inner loop: `cd dashboard && npx vitest run --changed <role_base_sha> <the four test files> <each file of P4_AFFECTED_TESTS> --maxWorkers=1`. The UI9 test and the route test read files, and `responsive-design.test.ts` reads the page, so `--changed` does not track them. Name each file.
+- `P4_AFFECTED_TESTS`: `grep -rl -e 'useLessonEditor' -e 'SectionBuilder' -e 'lessons/\[lessonId\]/page' -e 'lessons/\[lessonId\]/route' __tests__ components app --include='*.test.ts' --include='*.test.tsx'`. At the base it lists `__tests__/responsive-design.test.ts` and `components/lesson-editor/__tests__/useLessonEditor.test.tsx`. The Green edit of `page.tsx` keeps `md:grid-cols-` and the icon sizes that the first test reads.
+- `RED_WINDOW_EXCLUDE` (Phase 4): `--exclude '**/SectionBuilder.test.tsx' --exclude '**/page-section-builder.test.tsx'`. Probe: `--exclude '**/route.test.ts'` removes a file in a folder that has bracket names. A glob with `[projectId]` would read as a character class, so the pattern uses `**`. The hook file and the route file pass at the base and stay in the run.
+- `PROJECT_TSC` at the Red base exits non-zero, and every error is TS2307 for `../SectionBuilder`. `PROJECT_LINT` equals the base list. `npx eslint <each added or changed file> --max-warnings 0` exits 0.
+- `PROJECT_COVERAGE`: the labeled value `line coverage of SectionBuilder.tsx: <n>`, with n above 80.
+- `PROJECT_BUILD`: `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --next-build -c "npm run build"`, run in `dashboard/`. The `--next-build` form sets its own memory floor and wait time. After the build, `git status --short -- dashboard` lists no change to a tracked file except the Green paths. `next-env.d.ts` and `.next` are ignored. `tsconfig.json` is tracked, so a change to it fails the check.
+- `BUILDER_CHECK`: the browser job of 7.9.
+- `PRINT_DEFAULT_CMP`: after Green edits `print-check-section-order.mjs`, run the Phase 3 `PRINT_CHECK` once with `--out` set to the runs folder. Then `git status --short -- measure/runs/advanced_layout_component_customization_20260408` lists no change to a `print-check-p3-` file. This proves that the default mode did not change.
+
+Artifact checks (run in `dashboard/`):
+
+```
+DND_LIB_GREP:      grep -n -E -e "from ['\"](react-dnd|@dnd-kit|react-beautiful-dnd|@hello-pangea/dnd|dragula|sortablejs)" components/lesson-editor/SectionBuilder.tsx
+DND_LIB_CONTROL:   grep -n -E -e "^import .* from ['\"]lucide-react['\"]" components/lesson-editor/SectionBuilder.tsx
+SECURITY_GREP:     grep -n -E -e 'dangerouslySetInnerHTML' -e 'innerHTML' components/lesson-editor/SectionBuilder.tsx
+SKIP_GREP_P4:      grep -rn -E -e '\.skip' -e '\.todo' -e 'skipIf' -e '\.only' -e 'it\.fails' components/lesson-editor/__tests__/SectionBuilder.test.tsx components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx "app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts" "app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx"
+THAI_GREP_P4:      LC_ALL=C.UTF-8 grep -rnP '[\x{0E00}-\x{0E7F}]' components/lesson-editor "app/projects/[projectId]/lessons" "app/api/projects/[projectId]/lessons" __tests__/fixtures/section-builder-dnd.ts scripts/builder-check-section-order.mjs scripts/print-check-section-order.mjs
+THAI_CONTROL_P4:   LC_ALL=C.UTF-8 grep -cP '[\x{0E00}-\x{0E7F}]' "app/projects/[projectId]/teacher-manual/preview/page.tsx"
+ASCII_GREP_P4:     LC_ALL=C grep -rnP '[^\x00-\x7F]' components/lesson-editor/SectionBuilder.tsx components/lesson-editor/__tests__/SectionBuilder.test.tsx components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx "app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts" "app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx" __tests__/fixtures/section-builder-dnd.ts scripts/builder-check-section-order.mjs
+RESIDUE_CHECK:     git status --short -- primary secondary content   (run in the repo root)
+```
+
+- `DND_LIB_GREP`, `SECURITY_GREP`, `SKIP_GREP_P4`, `THAI_GREP_P4`, and `ASCII_GREP_P4` pass with exit 1 and no output. `RESIDUE_CHECK` prints nothing. Exit 2 is never a pass.
+- At the Red gate, run `SKIP_GREP_P4`, `ASCII_GREP_P4`, and `THAI_GREP_P4` on the five Red files only. Drop the paths of `SectionBuilder.tsx` and the two scripts from the command, because they do not exist yet. The Green gate runs the full commands.
+- `DND_LIB_CONTROL` exits 0, so the filter matches an import line (A7). `THAI_CONTROL_P4` prints a count of 1. It prints a count and no Thai text.
+- Probe (2026-12-03): all seven greps parse. `DND_LIB_GREP` exits 2 at the base because the file does not exist. `THAI_GREP_P4` exits 1 on the existing paths.
+
+| Gate | Passes when |
+|---|---|
+| Red gate | The Red commit holds only the five paths of 7.5 under `dashboard/`. `RED_TEST_COMMAND` exits non-zero with the per-file results of 7.7 step 2, with no skip and no error other than the unresolved `../SectionBuilder`. `PROJECT_TSC` exits non-zero with only TS2307 for that path. `SKIP_GREP_P4`, `ASCII_GREP_P4`, and `THAI_GREP_P4` pass. `npx eslint <the five files> --max-warnings 0` exits 0 (if a rule flags the unresolved import, the log names the rule). The scratch proof is complete: `reference_exit: 0`, every mutant row non-zero, and `mutants_survived: 0`. The Red role wrote no product file. |
+| Green gate | `GREEN_TEST_COMMAND` exits 0 with no skip. `git diff --name-status <red_sha> <green_sha>` lists no `M` or `D` for the five Red files. It may list `A` for `SectionBuilder-gap.test.tsx`. `PROJECT_TSC` exits 0. `PROJECT_LINT` equals the base list, and eslint on each added or changed file exits 0. `PROJECT_TESTS` exits 0 with no `--exclude`. `PROJECT_COVERAGE` shows `line coverage of SectionBuilder.tsx: <n>` with n above 80. `PROJECT_BUILD` exits 0 and its `git status` check holds. `BUILDER_CHECK` passes with its controls and a closed port. `PRINT_DEFAULT_CMP` holds. The artifact checks pass. |
+| Closeout gate | The Green gate commands exit 0 on the head, and `BUILDER_CHECK` ran once more in the review pass at the final head. `git diff --name-status <phase_base_sha> HEAD -- dashboard` lists only the paths of 7.5: `A` for new files, and `M` for `page.tsx` and `print-check-section-order.mjs` (and a named exception). `git diff --stat <phase_base_sha> HEAD -- dashboard/package.json dashboard/package-lock.json dashboard/lib dashboard/templates "dashboard/app/api/projects/[projectId]/lessons/[lessonId]/route.ts"` lists 0 files. `dashboard/components/lesson-editor/useLessonEditor.ts` has no diff unless P4-D9 names a reason. `DND_LIB_GREP`, `SECURITY_GREP`, and `RESIDUE_CHECK` pass. The manual record exists. |
+
+### 7.9 Browser record (Green runs it first, the review pass reruns it once)
+
+Script: `dashboard/scripts/builder-check-section-order.mjs`. It is plain ESM and needs only `playwright-core` and `fetch`. It reads the output folder from `--out`.
+
+The additive mode of `print-check-section-order.mjs`: `--project <id> --lesson <file> --look <classic|chibi-quest|secondary> --marker <text>`. It skips `writeProjects` and `removeProjects`. It compiles the project and reads `lesson_title` and `section_order` of the saved lesson from `GET /api/projects/<id>/lessons/<file>`. It runs `checkLesson` and the controls K1 and K2. It writes the prefix `print-check-p4-`. Without `--project`, the script runs as in Phase 3. The saved lesson must hold a crossword or a word search, because C3 needs a grid.
+
+Fixture. The script holds one English lesson inline: the title `Builder Check Lesson`, 12 vocabulary words with ASCII definitions, 3 paragraphs, 2 questions, a short answer, a writing prompt, and translation paragraphs with the ASCII marker `BUILDERMARK`. No role reads lesson JSON under `primary/`, `secondary/`, or `content/`.
+
+Job. ONE heavy-run job runs a scratch job script:
+
+```
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash ~/.cache/alc-p4-browser/builder-job.sh'
+```
+
+1. `ROOT` is a new folder under `~/.cache/alc-p4-browser/`. The job makes `ROOT/primary` and `ROOT/secondary`. `PORT` is a free port that the job picks (for example `node -e` with `net.createServer().listen(0)`). A trap removes `ROOT`.
+2. In `dashboard/`, start `WORKBOOKS_ROOT=$ROOT setsid npx next dev -p $PORT -H 127.0.0.1` detached, with its log in `ROOT`. Keep the process group id. If `next dev` reports another running server, stop and report. Never stop a server of another session.
+3. Poll `GET /api/projects` until it answers (about 180 s at most). The first compile of the editor page can be slow, so the script waits up to 180 s for the builder.
+4. Run `node scripts/builder-check-section-order.mjs --base-url http://127.0.0.1:$PORT --workbooks-root $ROOT --paged node_modules/pagedjs/dist/paged.polyfill.js --out <the runs folder>`. The script writes the project `p4-builder` (primary, look `chibi-quest`) with `project.json` and the lesson `content_builder_workbook.json`. It removes them in `finally`.
+5. The trap kills the process group and waits. It then runs `ss -ltn` and prints `port_<PORT>_closed: yes` or `no`. The job exits with the script exit code. `no` is a fail.
+
+The script drives Chrome (`chromium.launch({ channel: 'chrome' })`) with real pointer drags (`locator.dragTo`). It counts uncaught page errors as `page_errors`, and the count must be 0. It counts console errors that match `unique "key"` or `hydrat` as `react_warnings`, and that count must be 0. It logs the total of console errors and does not gate on it, because the dev server can log a missing favicon. Every check prints `check:builder:<name>: pass|fail` and labeled values. It exits non-zero on any fail.
+
+| Check | Rule |
+|---|---|
+| B1 Default and drag | The builder shows 13 cards in the default order and a palette of `crossword` and `word-search`. A real drag of `read-the-article` onto `before-you-read` puts it first in the DOM. |
+| B2 Preview | Before any save, "Show Preview" opens. The section titles in the preview iframe (read through `h2.section-title`) start with the title of `read-the-article`. The preview closes. The script reads titles only. |
+| B3 Persistence | Before Save, a second tab shows the default order (control KB1). After Save (a PUT answers 200), the lesson file on disk holds the new `section_order`. After a reload, the builder shows the new order. |
+| B4 Palette, trash, compile | A drag of `crossword` onto `comprehension-check`, a drag of `word-search` onto the end zone, and a trash click on `lesson-reflection`. Save. The file holds the hand-built list. The compile route gives section titles equal to that list, with no `Lesson Reflection`. It gives one `table.crossword-grid` with clues. It gives one `table.word-search-grid` of 15 rows and 15 cells per row. |
+| B5 Print check | The additive mode runs on the saved lesson, and C1 to C7 pass. K1 and K2 fail as expected. `print_check_exit` is 0. |
+| B6 Reset | A click on `Reset to default` shows the 13 default cards. After Save, the file has no `section_order` key. The compile titles equal the 13 default titles of the look. |
+| B7 Export | The standalone HTML export before the reset (`export_a`) equals the export after the reset (`export_b`). The log gives both lengths and sha256 values. Control KB3: a PUT that changes the title gives a different export, and a second PUT restores it. |
+
+Script order: B1, B2, B3, B4, B5, then `export_a`, then B6, then `export_b` and the B7 compare. The lesson keeps its `section_order` until B6.
+
+Controls (a control that passes means a check is vacuous, A4). Each prints `control:<name>: fail (expected)`:
+
+- KB1: the second tab opened before Save shows the default order, so B3 does not read the memory of the first tab.
+- KB2: a pointer drag that releases outside the active column leaves the order unchanged, so B1 detects "no change".
+- KB3: the title change in B7.
+- K1 and K2 of the print check, inside B5.
+
+Artifacts. The script saves a PNG of the builder element before and after the drag (B1), and the print-check screenshots of B5. It saves a JSON summary. The prefix is `builder-check-p4-`, in `measure/runs/advanced_layout_component_customization_20260408/`. The images show English text only. The script never screenshots the preview modal or the translation page, because the preview iframe and the compiled book hold the Thai line of the translation page. The script never prints page text, HTML, or an `innerText` value. It prints labeled values, ids, titles, and paths. The record keeps `builder_checks_failed`, `builder_controls_failed_as_expected`, `print_check_exit`, `page_errors`, `react_warnings`, and `port_<PORT>_closed`. A check that did not run says "not run" (A6).
+
+### 7.10 Fixtures, mocks, and live proof
+
+- Fixtures are English and synthetic: the `baseLesson` copy, the five-id literals, and the script lesson. No role reads lesson JSON for a test.
+- Mocks: `fetch` (hook and page tests), fake timers (hook tests only), `vi.stubEnv` and a temporary directory (route tests), and `console.error` as a spy (UI1h). Each restores after its test. The component tests mock nothing.
+- Live behavior: UI1 to UI5, UI8, and UI9 call the real component. UI6 calls the real hook. UI7 calls the real route and file system. UI10 calls the real page, hook, and component. The browser record calls the real app.
+- jsdom has no hit testing, no layout, and no drag enforcement. Only B1 proves a real pointer drag.
+
+### 7.11 Intentionally red aggregate suite
+
+While the Red window is open, `PROJECT_TESTS` runs with `RED_WINDOW_EXCLUDE`, and the log names the excludes. The Green gate removes them. `PROJECT_TSC` is red between Red and Green (TS2307). It is not part of `PROJECT_TESTS`.
+
+### 7.12 Artifact tests and live behavior tests
+
+| Class | Phase 4 items |
+|---|---|
+| Live behavior | UI1 to UI5, UI8, UI9 (component), UI6 (hook), UI7 (route), UI10 (page), and the browser record B1 to B7 |
+| Guard | UI6, UI7, and page row P3 pass at the base. Their mutant tables prove that they can fail. |
+| Control | The helper `isValidOrder`, the two-card row of UI3, the closed-preview row UI6e, and KB1 to KB3 |
+| Artifact | The greps, the coverage row, the scope diffs, the mutant table, and `PRINT_DEFAULT_CMP`. They prove presence, scope, and test strength. |
+
+### 7.13 Architecture guardrails and changed-contract risks
+
+- `SectionBuilder` takes one-argument `onChange`. The sibling editors take `(field, value)`. The page adapts, and the types file keeps its shape.
+- The default order of 13 ids lives in three places: the first 13 ids of `LESSON_SECTION_IDS`, the renderer default, and the builder. UI9 ties the builder to the renderer. A change of the schema order must break a test.
+- An explicit `section_order` freezes the order of a lesson. A new default section in a later track would not appear in such a lesson. This is accepted.
+- The page keeps its responsive classes. `responsive-design.test.ts` reads the page source.
+- The preview modal is full screen, so the builder and the preview never show together. This is not changed.
+- The schema, renderer, templates, exporters, save route, and hook have no diff (P4-D9 names the one exception). The closeout diff proves it.
+- No npm dependency changes, and no drag library exists (`DND_LIB_GREP`).
+- `dashboard/AGENTS.md` says this Next.js has breaking changes. The Green and browser roles read the two guides of 7.2 before they write a Next.js client component or start the dev server. Stage by explicit path. `next dev` writes untracked `dashboard/AGENTS.md`. Never stage it or `dashboard/raw.json`.
+
+### 7.14 Thai handling and routing (decision)
+
+Decision P4-D13: Red and Green may use any route. The 7.2 probe finds 0 Thai characters in every Phase 4 file: the editor components, the page, the lessons API folder, the helper, and the script. The compiled book and the preview hold one Thai line each, in the translation page. The tests do not render a template, except UI9. UI9 prints arrays of English titles and no HTML.
+
+- A non-Claude role runs the Thai filter of `AGENTS.md` as its first command. It never opens a template, a lesson JSON under `primary/`, `secondary/`, or `content/`, `template-renderer.test.ts`, or `app/projects/[projectId]/teacher-manual/preview/page.tsx`. It never runs a recursive `grep` over `app/projects` without `-l` or `-c`.
+- The job and the script print labeled values, ids, titles, and paths. They never print compiled HTML, preview text, or `innerText`.
+- The browser role of the review pass is a Claude route, because it reads screenshots. The screenshots hold the builder element and the grid pages. They never hold the translation page.
+- All new files hold no Thai. `THAI_GREP_P4` and `ASCII_GREP_P4` prove it.
+
+### 7.15 Anti-pattern coverage (Phase 4)
+
+| ID | Defense |
+|---|---|
+| A3 | The expected `onChange` arrays are hand-built literals. Ids come from `data-section-id`, not from "any text". Coverage uses the labeled value `line coverage of SectionBuilder.tsx: <n>`. The record uses labeled values. |
+| A4 | The `afterEach` check makes every test fail on an invalid emission. UI3 has a two-card control. UI6 asserts no call at 499 ms and has the closed-preview control. Each loop list is asserted not empty. Guard rows (UI6, UI7, P3) have mutant tables, because they pass at the base. Page row P3 passes at the base for a vacuous reason, and P4P4 proves it. B1 to B7 have controls KB1 to KB3 and K1 and K2. |
+| A5 | The Red log says which files fail at the base and which pass. No note says "all tests pass" without a full run. "Preview updates" needs UI6 and B2. "Drag works" needs B1. |
+| A6 | No note says "drag works in a browser" from jsdom alone. A check that did not run says "not run". No note says "fits the page" without B5. |
+| A7 | Titles come from `h2.section-title`. Ids come from attributes. `DND_LIB_CONTROL` and `THAI_CONTROL_P4` prove that the filters match. |
+| A9 | No test reads `measure/tracks`. The browser script gets its output folder as an argument. |
+| A2, A10 | Not applicable. A1 and A8 are retired. The catalog holds no A11 entry. |
+
+### 7.16 Review applicability (Phase 4, one pass)
+
+| Review | Applies | Scope |
+|---|---|---|
+| A (record and spec accuracy) | Yes | Plan evidence cites logs, not counts. The labeled values. The guard-versus-Red claims. The Task 3 amendment (no hook change). |
+| Security (B) | Yes, narrow | The save route: schema validation of `section_order` (U3), no write on bad input (U3, U7), path safety of `lessonId` (U5), and the cutover guard (U6). The component renders ids through a label map and holds no `innerHTML` (`SECURITY_GREP`). The browser job writes only under its scratch root and uses the loopback server. No dependency, no secret. |
+| UX/API (C) | Yes | The builder behavior: the drop rule, the last-card rule, the labels, the `onChange` contract with exactly `undefined`, the empty palette, and the screenshots of the builder. Light adversarial rows are in Red (UI1h, UI2 rapid, UI5, U3, U5). |
+| Adversarial | Light, no separate role | The hostile rows are in Red, and the mutant tables prove them. |
+| Browser | Yes, one run | Green runs `BUILDER_CHECK` first. The review pass reruns it once and reads the screenshots. |
+
+If a fix commit lands after the review pass, every applicable review and the browser check run again at the new HEAD (a Phase 3 lesson). A stale result blocks the phase acceptance.
+
+### 7.17 phase_base_sha capture point
+
+The strategy role commits `test-strategy.md`, `plan.md`, and `measure/runs/advanced_layout_component_customization_20260408/strategy-p4-03d7a75a.log` in one commit. The role base `03d7a75a` predates that commit, so it is not the phase base.
+
+- Right after that commit lands, and before the Red role edits any file outside `measure/`, the orchestrator runs `git rev-parse HEAD`.
+- The first edit outside `measure/` is `dashboard/__tests__/fixtures/section-builder-dnd.ts`.
+- The orchestrator writes the value into the Phase 4 heading of `plan.md` as `[phase_base_sha: <sha>]` and treats it as immutable.
+- A later commit that touches only `measure/` (for example a plan amendment) moves the point. The value is the head just before the first edit outside `measure/`.
+- The orchestrator also records `red_sha` in the Phase 4 notes.
+- Never embed `03d7a75a` or the strategy commit.
 
 ## 8. Review applicability and anti-pattern coverage
 
@@ -954,13 +1323,13 @@ Review A (record and spec accuracy) applies to every phase. The table covers the
 | 1 | No | Narrow (exports, messages) | No | No |
 | 2 | No (pure functions) | Narrow (the contract Phase 3 binds to, section 5.9) | No separate role (the hostile rows are in Red, section 5.11) | No |
 | 3 | Yes, narrow (escaping in the two new partials, the id allow-list, the print job scratch root; section 6.19) | Yes (section numbering, partial contract, no answer leak, answer-key filter) | No separate role (hostile rows are in Red: ids, definitions, one-section and reversed lists, empty content and vocabulary) | Yes, one run (the print check, Green first, then the review pass) |
-| 4 | Narrow (save route rejects bad `section_order`) | Yes (builder behavior, last-card rule) | Light (foreign drops, rapid drags) | Yes (browser record) |
+| 4 | Narrow (save route rejects bad `section_order`, path safety, no `innerHTML`; section 7.16) | Yes (builder behavior, drop rule, last-card rule, `onChange` contract) | Light, no separate role (foreign drops, rapid drags, and hostile props are in Red) | Yes (browser record B1 to B7, Green first, then one rerun; section 7.9) |
 
 | Phase | A3 | A4 | A5 and A6 | A7 and A9 |
 |---|---|---|---|---|
 | 2 | Labeled coverage value. Clue lengths are exact integers. | Loop lists asserted not empty. Helper controls CW0 and WS0. Floors on entries and `words`. 49 mutants listed. | No "deterministic" claim without the equal-output tests. | The `Math.random` grep excludes only `__tests__` and has a control. No test reads `measure/tracks`. |
 | 3 | Section numbers read from the `section-icon` text, not "any digit". Cell numbers compare as a map. Fixture numbers differ from positions. Labeled integers in the real compare. | The hash JSON and the case list match both ways. The branch proof needs every marker. The print check has controls K1 to K3. Guard, reference, and pin mutants exist. | "Byte-equal" is claimed only after the post-split hashes and the real compare pass. Print and answer-hiding claims need the check record and T1. | Titles are found in heading elements, not in body text. Each grep has a control. No test reads `measure/tracks`. |
-| 4 | `onChange` arrays are built by hand, not read back from the component. | UI3 has a control. UI6 asserts no call at 499 ms. | The browser record says "not run" for a skipped check. | No path in a test names `measure/tracks`. |
+| 4 | `onChange` arrays are hand-built literals. Ids come from `data-section-id`, not from text. Coverage is a labeled value. | An `afterEach` check rejects any invalid emission. UI3 has a control. UI6 asserts no call at 499 ms. Guard rows have mutant tables. B1 to B7 have controls KB1 to KB3, K1, and K2. | "Drag works" needs B1, not jsdom. A skipped browser check says "not run". | Titles come from `h2.section-title`. `DND_LIB_CONTROL` and `THAI_CONTROL_P4` prove the filters. No path in a test names `measure/tracks`. |
 
 A2 and A10 do not apply. A1 and A8 are retired. The file holds no A11 entry.
 
@@ -982,6 +1351,21 @@ A2 and A10 do not apply. A1 and A8 are retired. The file holds no A11 entry.
 9. Phase 3 plan lines: amended in the commit `measure(strategy): Phase 3 plan amendments` (section 6.4). The orchestrator may align `spec.md` line 42 (end pages) and the wrapper non-goal with P3-D17 and P3-D18. This role did not edit the spec.
 10. Phase 3 capture points: section 6.20 (right after the amendment commit). The orchestrator also records `guard_sha` and `red_sha`.
 11. The Phase 3 strategy role committed this file, `plan.md`, and its log in `208dfe62`, then the amendments in a second commit (section 6.20).
+12. P4-D1 to P4-D14 (section 7.3): defaults. The orchestrator may reverse them before the Red role starts. P4-D4 (the drop rule), P4-D5 (the test-facing names), P4-D8 (local copy and resync), and P4-D12 (Green writes and runs the browser script) have the largest effect.
+13. Phase 4 plan lines: this strategy commit rewrites them (section 7.4). Task states stay `[ ]`. The orchestrator checks that Task 3 now says "the hook stays unchanged" and that three test task lines (UI6, UI7, UI10) follow Task 1.
+14. Phase 4 capture point: section 7.17. The orchestrator also records `red_sha`.
+15. Phase 4 tech-debt candidates for the orchestrator (this role may not edit `tech-debt.md`). None is wrong output today.
+   - (a) The builder has no keyboard reordering and no touch drag. HTML5 drag-and-drop does not work on a touch screen. The spec asks for neither.
+   - (b) `validateAndSave` sets field errors, and the page shows only `errors._form`. A failed validation shows nothing to the author. This was true before Phase 4.
+   - (c) Builder labels are the secondary titles in every look. Primary books print other titles for some sections.
+   - (d) The preview modal is full screen, so the author cannot see the builder and the preview together.
+   - (e) Reset has no confirmation and no undo.
+   - (f) An explicit `section_order` freezes the order of a lesson. A later default section would not appear in it.
+   - (g) `useLessonEditor.updatePreview` returns while a request is in flight. A request that never settles drops later previews. A real `fetch` settles on abort, so this is only a test-mock risk.
+   - (h) `setLessonField` closes over `lesson`. Two calls in one tick that change different fields lose the first change.
+   - (i) The compile route still runs no schema check (item 8d), and the teacher guide still lists answers (item 8e).
+16. Phase 4 memory files: `measure/lessons-learned.md` holds exactly 50 lines. Task 7 must merge two older lines to add the Phase 4 entries (vanilla drag-and-drop, `dragover` needs `preventDefault`, and a mount-time `onChange` writes the key).
+17. Phase 4 browser job: Green writes the scratch job script `~/.cache/alc-p4-browser/builder-job.sh` and the repo script (section 7.9). `next dev` writes untracked `dashboard/AGENTS.md`. The orchestrator never stages it.
 
 ## 10. Not tested here, and why
 
@@ -1000,3 +1384,6 @@ A2 and A10 do not apply. A1 and A8 are retired. The file holds no A11 entry.
 - Real lessons with `section_order` or with the new types: no real lesson holds the field. The real compare proves the default order only.
 - Type size, contrast, and taste of the new pages: no automated check. The browser role reads the screenshots (6.19).
 - The `/api/render` and compile routes as routes: no route test exists. The print check calls the real compile route, and the renderer tests call the same functions that the routes call.
+- Keyboard and touch drag, and screen reader use of the builder: not in the spec. Phase 4 gives each remove button an accessible name and tests nothing more (section 9, item 15a).
+- Firefox and Safari drag behavior: the browser record uses Chrome only. The `preventDefault` rows of UI2 cover the rule that all browsers share.
+- The look of the builder (spacing, contrast, taste): no automated check. The review pass reads the builder screenshots (section 7.9).
