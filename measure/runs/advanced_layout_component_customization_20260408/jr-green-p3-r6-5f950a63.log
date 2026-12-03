@@ -1,0 +1,42 @@
+measure jr-green Phase 3 remediation r6 (role_base_sha 5f950a6346974699778d03a35ebb9a4e1dcd231c, phase_base_sha 3ad57e68)
+Track advanced_layout_component_customization_20260408. Route opencode-go/muse-spark-1.3-contributor.
+Date 2026-12-04. No coder delegated. This narrow security-only round answers review-b-p3-5f950a63 F4 (availability: masking runs before the length limit and the drop loop regenerates without a bound, so an adversarial lesson can force unbounded regex and generation work on the synchronous POST /api/render path). Review A and Review C pass at 5f950a63 with no blocking findings.
+
+Work (implementation commit 4cf969424e44dc2e957b596394fd72ea9e1d5672)
+Message: fix(templates): crossword wraps long clues and drops words until it fits (track_id: advanced_layout_component_customization_20260408). 2 files: dashboard/lib/template-renderer.ts (M), dashboard/__tests__/section-order-crossword-fit.test.ts (M). Scope is the renderer plus tests only; no partial, print script, activity, template, or tech-debt change.
+
+G1 (filter before mask): crosswordView now drops every vocabulary item whose trimmed word is longer than CROSSWORD_MAX_WORD_LEN or fails CROSSWORD_ELIGIBLE_WORD (/^[A-Za-z]{2,}$/) before maskAnswerInDefinition ever runs, so overlong and ineligible words never reach the per-item regex.
+G2 (cap candidates): new CROSSWORD_MAX_WORDS = 40; the filtered list keeps the first 40 candidates in list order before the first generateCrossword call, so the drop loop runs at most 39 regenerations. The cap is a no-op on real lessons (max 15 vocabulary items, at most 15 eligible words).
+G3 (slice definitions): new CROSSWORD_MAX_DEF_LEN = 500; each definition is sliced to 500 characters before masking. The slice cannot change the first 60 masked characters for a word of 35 letters or less: masking replaces a match with the fixed 4-char blank, so output never exceeds input, and a match starting inside the first 60 input characters is fully inside the 500-char slice (a match reaching past the slice would need more than 400 word characters before position 500). Each constant carries JSDoc.
+G4 (tests): the fit file gains three tests. A 10,000-word lesson of distinct alphabetic words and a 100,000-char definition each give a valid view with cell_mm at least 4.5 and at most 40 clue entries (adversarial case runs in 7 ms, far below the 3 s bound). A 41-word lesson keeps at most 40 clue entries. Definitions of 500 and 501 characters mask the same first-60-character clues.
+G5 (record fixes, this log plus plan): this log states role_base_sha 5f950a63, the true parent of the r6 fix commit 4cf96942. Record note: the r5 log's first line names role_base_sha cdf2ce89, which is wrong; the true parent of the r5 fix commit 23ee6246 is c746d4b8b7ad5ca563a85540b139c365d340dfca (per review-a-p3-5f950a63 F13). The r5 log file itself is not edited. The r3 plan claim at plan.md line 133 is corrected by a dated note under that line (F13 second half); the original line is kept.
+
+D4 (real lessons): a scratch script compares the verbatim r3 sizing rule with the new view over all 73 real lesson files, printing counts only, never lesson text. Result: d4_files 73, d4_changed 2, d4_dropped 0. The two changes are the same two as r5 with identical grids (834416f7: 16x19 at 8.00 to 6.70 mm; 23bd4166: 17x18 at 8.00 to 7.98 mm); both keep every clue. No new change, 0 drops. Expected: the 40-word and 500-char caps are no-ops on real content (max 15 items, max real definition 96 chars), and the floored else-branch equals the old branches whenever byWidth is at least 4.5 mm, which holds for every real grid.
+
+Gates (each in ONE heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp, Thai-filtered output)
+- GUARD_TEST_COMMAND exit 0: 1 file, 23 tests passed.
+- GREEN 8-file suite plus tsc plus eslint in one chain exit 0: 8 files, 120 tests, 0 failed, 0 skipped (suite 8.17 s). Fit file verbose: 11 tests passed; the adversarial test takes 7 ms.
+- PROJECT_TESTS full suite in ONE run on the fix commit, no exclude: exit 0, 230 files, 4056 tests, 0 failed.
+- REAL_COMPARE on the fix commit: real_lesson_files 73, real_cases 219, real_errors 0, real_mismatch 0.
+- npm run lint: exit 1 with exactly the base list (2 errors, 4 warnings in the same 4 unrelated files; nothing in a track file).
+- Phase 3 greps: STEP_GREP, TRIPLE_GREP, RANDOM_GREP_P3, SKIP_GREP_P3, THAI_GREP_P3, ASCII_GREP_P3 all exit 1 with no output; HBS_FIND and RESIDUE_CHECK print nothing. Controls: STEP lists 26 files, TRIPLE one hit per template, THAI one line per template.
+- PRINT_CHECK: two consecutive full passes on the fix commit, exit 0 each. 126 checks per run, 0 failed, including the token lesson (6 by 1 grid, 1 clue, 48.3 by 8.3 mm) in all three looks. K1-K4 all fail as expected. port_3127_closed: yes after each run.
+- No Red file changed since red_sha dc77bda9; guard files unchanged since guard_sha 5f9f5ebc. Thai lines byte-identical: primary line 1556 and secondary line 1236, hashes f1ba30ff374329e1d41df35acefbf1c1b9d59166f55be4d99856aa047cb11e4a and 90b77486238fd1792f3efbc358089f066314281df10f8d416e237a8d315961fb (same as rounds 1-5; computed over the line without its newline).
+- Moved counts: this round reports the GUARD run, the 8-file GREEN suite, the full PROJECT_TESTS run, REAL_COMPARE 73 files with 219 cases, and 126 print checks per run; see the r2-r5 logs for their rounds' counts.
+
+New files for reviewers: none (the fit test is extended in place). Changed: dashboard/lib/template-renderer.ts (prefilter before masking, 40-word cap, 500-char definition slice, floored minimum in the crosswordFit fallback), dashboard/__tests__/section-order-crossword-fit.test.ts (three adversarial regression tests).
+
+Closeout metadata: plan.md Phase 3 tasks keep [x]; r6 evidence lines under the renderer, partials, gate, and print-check tasks name the fix commit; the dated correction note sits under the r3 claim; Manual Verification set back to [ ].
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates
+commits: 4cf969424e44dc2e957b596394fd72ea9e1d5672
+tests_run: GUARD 1 file, GREEN 8 files, PROJECT_TESTS full suite, REAL_COMPARE mismatch 0, PRINT_CHECK consecutive passes (counts in log body)
+files_changed: dashboard/lib/template-renderer.ts dashboard/__tests__/section-order-crossword-fit.test.ts
+plan_updates: r6 evidence lines under four Phase 3 tasks naming the fix commit; dated correction note under the r3 claim per F13; Manual Verification set back to [ ]
+known_failures: none
+dispositions: F4=FIX
+handoff: F4 fixed and bounded: ineligible and overlong words are left out before masking, at most 40 candidates reach generation (drop loop at most 39 regenerations), definitions are cut at 500 characters before the regex, and the fit fallback never returns below 4.5 mm. The 10,000-word and 100,000-char adversarial inputs render valid one-page views in milliseconds with at most 40 clues. D4: 73 real lessons, same 2 explained cell changes as r5, 0 drops. Thai lines unchanged (hashes in this log). No Red or guard file changed. The user question from the brief: none; defaults used throughout (40-word cap, 500-char slice, 35-char word bound).
+END_MEASURE_AGENT_RESULT
