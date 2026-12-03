@@ -1,0 +1,47 @@
+measure jr-green Phase 1 checkpoint records (role_base_sha 6266ce3a7c65d25cbbee60b6aa4b0a74133d0899)
+Track: science_p3_book1_lesson1_20261204
+Phase: Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]
+Role: jr-green (records only). Route: claude-agent/sonnet#high.
+phase_base_sha: 19de6eff7e4390fb918f7d9d9cae07c4985a806e
+track_base_sha: 871fd7cacf431f597f77afd00604a086f08b5d92 (the parent of the first track commit)
+role_base_sha at start: 6266ce3a7c65d25cbbee60b6aa4b0a74133d0899 (git rev-parse HEAD, matches the expected value)
+
+1. Commit 1 (immutable checkpoint)
+- Staged only 14 explicit paths under measure/runs/science_p3_book1_lesson1_20261204/: phase-acceptance-p1-6266ce3a.json and .log; review-a, review-b and review-c for 6266ce3a and for 9c3b08bd (json and log each). Each file checked first with `grep -cP '[\x{0E00}-\x{0E7F}]'`: 0 in all 14.
+- Commit 75d98da79a68184460d5805c890778311cf56790: `measure(runs): Phase 1 reviews and phase acceptance, PASS at 6266ce3a (track_id: science_p3_book1_lesson1_20261204)`.
+
+2. plan.md updates (after commit 1, so each line cites the real commit)
+- The Phase 1 heading now ends with `[checkpoint: 75d98da7]`.
+- The Phase 1 Manual Verification task is `[x]` with the commit and one Evidence line: the acceptance JSON (status pass at 6266ce3a), `GREEN_TEST_COMMAND` exit 0, `SCHEMA_DIFF_GUARD` additions only, `RELEASE_VERIFY` exit 0 with Mastery `origin/main` c862e275, `RELEASE_LEAK_CHECK` clean, and the three review JSON files at 6266ce3a. No test count is in plan.md.
+- N2: the Real snapshot task line now names the evidence commit 9c3b08bd.
+- N3: the plan line that defined `track_base_sha` now gives two labels. `track_base_sha` is 871fd7ca. `phase_base_sha` of Phase 1 is 19de6eff. The tree outside measure/ is equal for both (checked with `git diff --stat 871fd7ca 19de6eff -- . ':(exclude)measure'`: 0 lines).
+
+3. measure/tech-debt.md (50 lines, 0 Thai characters)
+- One merged row for Phase 1: N1 (Review A F3 to F8, Review B F3 and F4), N4 (the jr-green role gate and the r2 status word), N5 (RS4 lower bound), N6 (strategy section 5: open field types, limited leak patterns, domain id grammar, AI-facing schema stub).
+- To keep 50 lines, the oldest live row (2026-11-02, storytime_print_r1_20261025) moved unchanged to measure/tech-debt-archive.md. Nothing was deleted. The archive header names the move.
+
+4. measure/lessons-learned.md (50 lines, 0 Thai characters)
+- One line: a route that hits its quota mid-round hands the round to a new route with the exact state, and the new role checks the earlier commit.
+- One line: a snapshot script checks both boundaries (repository and source folder) on real paths before any write.
+- Merged to fit: the "builder resyncs" line joined the Phase 4 row as item (4), and the "remediation brief" line joined the Phase 3 row as item (3). No content was lost.
+
+5. Verification of this records-only round
+- No product, test or template file changed. No gate was re-run.
+- `wc -l measure/tech-debt.md` reads 50. `wc -l measure/lessons-learned.md` reads 50.
+- Thai count 0 for plan.md, tech-debt.md, tech-debt-archive.md, lessons-learned.md and this log.
+- `git grep -n 'th-primary' -- . ':(exclude)measure'` prints nothing.
+- Not staged: dashboard/AGENTS.md, dashboard/raw.json, the root node_modules/, `--help`, `-.png`, measure/runs/primary_v2_look_20261020/, measure/runs/storytime_*, measure/runs/green-s5g7-manifest.txt, video/.
+- No push. Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]
+commits: 75d98da79a68184460d5805c890778311cf56790 (checkpoint, commit 1); the records commit follows with the message `measure: Phase 1 checkpoint records (track_id: science_p3_book1_lesson1_20261204)`
+tests_run: none (records only)
+files_changed: measure/runs/science_p3_book1_lesson1_20261204/phase-acceptance-p1-6266ce3a.json; measure/runs/science_p3_book1_lesson1_20261204/phase-acceptance-p1-6266ce3a.log; the review-a, review-b and review-c json and log files for 6266ce3a and 9c3b08bd; measure/tracks/science_p3_book1_lesson1_20261204/plan.md; measure/tech-debt.md; measure/tech-debt-archive.md; measure/lessons-learned.md; measure/runs/science_p3_book1_lesson1_20261204/jr-green-p1-checkpoint-6266ce3a.log
+plan_updates: Phase 1 heading carries [checkpoint: 75d98da7]; Manual Verification flipped to [x] with the commit and the acceptance evidence; the evidence commit 9c3b08bd on the Real snapshot task; the two base labels distinct on the track_base_sha line
+known_failures: none
+handoff: The Phase 1 checkpoint is complete. Commit 1 75d98da7 holds the 14 review and acceptance files. Commit 2 holds the plan evidence, the tech-debt row and archive move, the lessons-learned lines and this log. Manual Verification is [x] with SHA evidence. No product or test file changed. No push was made. Facts changed: none.
+END_MEASURE_AGENT_RESULT
