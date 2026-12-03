@@ -11,7 +11,7 @@
   "summary": "Phase 3 passes the light gate at the audited HEAD. All behavior gates pass, and the print summary is byte-equal. No wrong user output was found. The lint wording and other nonblocking findings go to tech debt.",
   "blocking_findings": [],
   "nonblocking_findings": [
-    "N1 [D] Plan and strategy lint wording names every changed file. ESLint reports 31 ignored HTML/JSON warnings when those paths are explicit. The 20 supported changed code files pass with zero warnings. Clarify the file types for the scoped ESLint gate.",
+    "N1 [D] Plan and strategy lint wording names every changed file. ESLint reports 31 ignored HTML/JSON warnings when those paths are explicit. The 20 supported changed code files pass with zero warnings. Clarify the file types for the scoped ESLint gate. Literal changed-file lint command includes unsupported HTML and JSON. Code-file lint passes; scope clarification needed. (moved from test_strategy_violations; a plan wording issue, not a test-strategy violation of the implementation)",
     "N2 [D] Review B F1-F3: constrain print script scratch ownership and loopback URL; protect setup cleanup; residual external-request policy. The acceptance wrapper uses a scratch root, stops its server and removes its root. The current script aborts remote font requests.",
     "N3 [D] Review A F11-F12: estimated block height is not a strict measured upper bound, and C7 has no horizontal clue rectangle measurement. The reserve and independent print fixtures pass; add the geometry check with the next tooling change.",
     "N4 [D] Historical role-base label in the r5 log is inaccurate (Review A F13). The r3 plan claim has a correction, and the current fix commits and audits identify the correct HEAD. Review A F16 also notes that the r6 commit subject repeats the r5 subject.",
@@ -40,7 +40,8 @@
     "PROJECT_TSC exit 0. PROJECT_LINT exit 1 with the exact four base paths and 2 errors, 4 warnings. ESLint on all 20 supported changed code files exits 0 with --max-warnings 0. ESLint with every changed dashboard file literally named exits 1 with 31 unsupported HTML/JSON configuration warnings. PROJECT_AUDIT exit 0, found 0 vulnerabilities.",
     "A5: plan has no pinned test counts. All 11 closed tasks cite valid ancestor commits. Manual Verification is the single open task. The prior false r3 fit claim is explicitly corrected in the r7 plan. Current gate claims are supported by independent checks including the full suite.",
     "PROJECT_TESTS: 230 files, 4059 tests, 0 failed, 0 skipped, exit 0; duration 1055.37 seconds. One unfiltered run with TMPDIR=/home/daniebo/.cache/tmp.",
-    "Final HEAD is 4a9c5aaeb85fefaa1a1b9a7ed77130c12379748c; the tracked dashboard and track plan match HEAD. No test-only exception was needed. Port 3127 remains closed."
+    "Final HEAD is 4a9c5aaeb85fefaa1a1b9a7ed77130c12379748c; the tracked dashboard and track plan match HEAD. No test-only exception was needed. Port 3127 remains closed.",
+    "Artifact contract fix on 2026-12-04 at HEAD e27a8b69: N1 moved from test_strategy_violations to nonblocking_findings; no gate re-run; commits since 4a9c5aae touch only measure/ (confirm with git diff --name-only 4a9c5aae HEAD -- dashboard, which must print nothing)."
   ],
   "commands": [
     "git rev-parse HEAD 3ad57e68",
@@ -56,9 +57,7 @@
     "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p3-4a9c5aae.json",
     "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p3-4a9c5aae.log"
   ],
-  "test_strategy_violations": [
-    "Literal changed-file lint command includes unsupported HTML and JSON. Code-file lint passes; scope clarification needed."
-  ],
+  "test_strategy_violations": [],
   "live_contract_violations": [],
   "prod_wiring_violations": [],
   "route_parity_violations": [],
