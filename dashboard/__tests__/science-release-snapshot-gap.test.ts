@@ -85,17 +85,6 @@ describe('GAP1 the verify path checks every release label', () => {
         checkCleanOutput(run.out);
     });
 
-    it('exits 1 when the release folder name differs from the release label', () => {
-        const clean = makeRelease(makeTemp('sci-gap2-clean-'), SCI_LABEL);
-        const release = makeRelease(makeTemp('sci-gap2-'), 'sci-test-20990101-r02');
-        const snapshotFile = writeSnapshot('folder-conflict', buildSnapshot(clean));
-        const run = runScript(['--verify', release, '--snapshot', snapshotFile]);
-        expect(run.status).toEqual(1);
-        expect(run.out.includes('label_check: differs')).toEqual(true);
-        expect(run.out.includes('result: differs')).toEqual(true);
-        checkCleanOutput(run.out);
-    });
-
     it('exits 1 when the id map label differs from the snapshot label', () => {
         const release = makeRelease(makeTemp('sci-gap3-'), SCI_LABEL);
         const idMapPath = path.join(release, 'id-map.json');
@@ -161,15 +150,64 @@ describe('GAP2 the write path refuses the release folder', () => {
         checkCleanOutput(run.out);
     });
 
-    it('refuses a sibling folder whose name starts with the release folder name', () => {
-        const parent = makeTemp('sci-gap8-');
+    it('refuses an existing out file that is a symbolic link into the release folder', () => {
+        const release = makeRelease(makeTemp('sci-gap8-'), SCI_LABEL);
+        const before = fileCount(release);
+        const target = path.join(release, 'id-map.json');
+        const bytes = fs.readFileSync(target, 'utf8');
+        const outFile = path.join(makeTemp('sci-gap8-out-'), 'snapshot.json');
+        fs.symlinkSync(target, outFile);
+        const run = runScript(['--write', release, '--out', outFile]);
+        expect(run.status).toEqual(2);
+        expect(fs.readFileSync(target, 'utf8')).toEqual(bytes);
+        expect(fileCount(release)).toEqual(before);
+        checkCleanOutput(run.out);
+    });
+
+    it('refuses an out path under a symbolic link folder that reaches the release folder, and creates no folder', () => {
+        const release = makeRelease(makeTemp('sci-gap10-'), SCI_LABEL);
+        const before = fileCount(release);
+        const outside = makeTemp('sci-gap10-out-');
+        const link = path.join(outside, 'link');
+        fs.symlinkSync(release, link, 'dir');
+        const run = runScript(['--write', release, '--out', path.join(link, 'new-folder', 'snapshot.json')]);
+        expect(run.status).toEqual(2);
+        expect(fs.existsSync(path.join(release, 'new-folder'))).toEqual(false);
+        expect(fileCount(release)).toEqual(before);
+        checkCleanOutput(run.out);
+    });
+
+    it('refuses an out path that reaches the release folder through a dot-dot step', () => {
+        const parent = makeTemp('sci-gap11-');
+        const release = makeRelease(parent, SCI_LABEL);
+        const before = fileCount(release);
+        const outFile = path.join(parent, 'elsewhere', '..', SCI_LABEL, 'snapshot.json');
+        const run = runScript(['--write', release, '--out', outFile]);
+        expect(run.status).toEqual(2);
+        expect(fileCount(release)).toEqual(before);
+        checkCleanOutput(run.out);
+    });
+
+    it('allows a sibling folder whose name starts with the release folder name', () => {
+        const parent = makeTemp('sci-gap12-');
         const release = makeRelease(parent, SCI_LABEL);
         const sibling = path.join(parent, `${SCI_LABEL}-copy`);
         fs.mkdirSync(sibling, { recursive: true });
         const outFile = path.join(sibling, 'snapshot.json');
         const run = runScript(['--write', release, '--out', outFile]);
-        expect(run.status).toEqual(2);
-        expect(fs.existsSync(outFile)).toEqual(false);
+        expect(run.status).toEqual(0);
+        expect(fs.existsSync(outFile)).toEqual(true);
+        checkCleanOutput(run.out);
+    });
+
+    it('allows an out path under a symbolic link folder that reaches a folder outside both boundaries', () => {
+        const release = makeRelease(makeTemp('sci-gap13-'), SCI_LABEL);
+        const real = makeTemp('sci-gap13-real-');
+        const link = path.join(makeTemp('sci-gap13-link-'), 'link');
+        fs.symlinkSync(real, link, 'dir');
+        const run = runScript(['--write', release, '--out', path.join(link, 'snapshot.json')]);
+        expect(run.status).toEqual(0);
+        expect(fs.existsSync(path.join(real, 'snapshot.json'))).toEqual(true);
         checkCleanOutput(run.out);
     });
 

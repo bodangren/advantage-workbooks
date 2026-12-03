@@ -73,7 +73,6 @@ export type ReleaseLabelAgreement = {
     release: string;
     notice: string;
     snapshot: string;
-    folder: string;
 };
 
 /** A Thai character: the Thai block runs from U+0E00 to U+0E7F. */
@@ -84,9 +83,6 @@ const SHA256_VALUE = /^[0-9a-f]{64}$/;
 
 /** A release node id: `sci` and one or more lowercase segments. */
 const RELEASE_NODE_ID = /^sci(\.[a-z0-9-]+)+$/;
-
-/** The name of a release folder that holds a label: a name, a date, and a revision. */
-const RELEASE_LABEL = /^[a-z0-9]+(?:-[a-z0-9]+)*-\d{8}-r\d+$/;
 
 /** The knowledge-space file of a release folder ends with this text. */
 const KNOWLEDGE_SPACE_FILE = /-knowledge-space\.json$/;
@@ -237,7 +233,6 @@ type ReleaseReading = {
     nodes: Array<{ id: string; kind: string; title: string }>;
     label: string;
     noticeLabel: string;
-    folderLabel: string;
     sourceCommit: string;
     releaseDate: string;
 };
@@ -274,14 +269,12 @@ function readRelease(releaseDir: string): ReleaseReading {
     const label = asText(idMapMeta['label'], 'release label');
     const noticeLabel = readNoticeLabel(readTextFile(path.join(releaseDir, NOTICE_FILE), 'source notice'));
     const pins = readManifestPins(readTextFile(path.join(releaseDir, MANIFEST_FILE), 'manifest'));
-    const folderName = path.basename(path.resolve(releaseDir));
     return {
         knowledgeFileName: path.basename(knowledgePath),
         knowledgeSha256: sha256Of(knowledgeText),
         nodes,
         label,
         noticeLabel,
-        folderLabel: RELEASE_LABEL.test(folderName) ? folderName : '',
         sourceCommit: pins.sourceCommit,
         releaseDate: pins.releaseDate,
     };
@@ -294,15 +287,12 @@ function readRelease(releaseDir: string): ReleaseReading {
  * @returns The label sources and whether they all agree.
  */
 function readLabelAgreement(release: ReleaseReading, snapshotLabel: string): ReleaseLabelAgreement {
-    const sources = [release.label, release.noticeLabel, snapshotLabel];
-    if (release.folderLabel !== '') sources.push(release.folderLabel);
-    const match = sources.every((value) => value === release.label);
+    const match = release.noticeLabel === release.label && snapshotLabel === release.label;
     return {
         match,
         release: release.label,
         notice: release.noticeLabel,
         snapshot: snapshotLabel,
-        folder: release.folderLabel,
     };
 }
 
@@ -451,7 +441,7 @@ export function buildSnapshot(releaseDir: string): ReleaseSnapshot {
     if (!label.match) {
         throw new ReleaseError(
             'bad_data',
-            'The release labels of the id map, the source notice and the folder do not agree.',
+            'The release labels of the id map and the source notice do not agree.',
             'label_mismatch',
         );
     }

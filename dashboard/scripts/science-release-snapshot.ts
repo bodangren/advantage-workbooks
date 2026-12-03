@@ -52,29 +52,39 @@ function parseArgs(argv: string[]): { mode: Mode; release: string; out: string; 
 }
 
 /**
- * Resolves a path and finds the first symbolic link on it.
- * @param target The path to resolve.
- * @returns The resolved path and the first symbolic link, or null.
+ * Resolves an output path through every symbolic link, one component at a time.
+ * @param target The output path.
+ * @returns The real path, or null when a link is dangling or the file itself is a link.
  */
-function resolvePath(target: string): { path: string; symlink: string | null } {
-    const start = path.isAbsolute(target) ? path.parse(target).root : process.cwd();
-    let current = start;
-    for (const part of target.split(path.sep)) {
-        if (part === '' || part === '.') continue;
+function resolveOutPath(target: string): string | null {
+    const parts = target.split(path.sep).filter((part) => part !== '' && part !== '.');
+    let current = path.isAbsolute(target) ? path.parse(target).root : fs.realpathSync(process.cwd());
+    for (let index = 0; index < parts.length; index += 1) {
+        const part = parts[index];
         if (part === '..') {
             current = path.dirname(current);
             continue;
         }
-        current = path.join(current, part);
+        const next = path.join(current, part);
         let stats: fs.Stats;
         try {
-            stats = fs.lstatSync(current);
+            stats = fs.lstatSync(next);
         } catch {
+            current = next;
             continue;
         }
-        if (stats.isSymbolicLink()) return { path: current, symlink: current };
+        if (!stats.isSymbolicLink()) {
+            current = next;
+            continue;
+        }
+        if (index === parts.length - 1) return null;
+        try {
+            current = fs.realpathSync(next);
+        } catch {
+            return null;
+        }
     }
-    return { path: current, symlink: null };
+    return current;
 }
 
 /**
@@ -115,20 +125,6 @@ function isInside(root: string, target: string): boolean {
 }
 
 /**
- * Checks whether an output path may write into a read-only release folder.
- * @param releaseRoot The real path of the release folder.
- * @param outPath The resolved output path.
- * @returns True when the output path lies outside the release data.
- */
-function isOutsideRelease(releaseRoot: string, outPath: string): boolean {
-    if (isInside(releaseRoot, outPath)) return false;
-    const releaseName = path.basename(releaseRoot);
-    const parentName = path.basename(path.dirname(outPath));
-    if (releaseName !== '' && parentName.startsWith(releaseName)) return false;
-    return true;
-}
-
-/**
  * Replaces every character outside the ASCII range.
  * @param value The text to clean.
  * @returns The text with ASCII characters only.
@@ -163,16 +159,12 @@ function reportFailure(error: unknown): number {
  * @returns The exit code of the script.
  */
 function runWrite(releaseDir: string, outFile: string): number {
-    const out = resolvePath(outFile);
-    if (out.symlink !== null) {
-        process.stdout.write('error: refused_symlink_path\n');
-        return 2;
-    }
-    if (isInside(realFolder(findRepoRoot()), out.path)) {
-        process.stdout.write('error: refused_out_path\n');
-        return 2;
-    }
-    if (!isOutsideRelease(realFolder(releaseDir), out.path)) {
+    const outPath = resolveOutPath(outFile);
+    if (
+        outPath === null ||
+        isInside(realFolder(findRepoRoot()), outPath) ||
+        isInside(realFolder(releaseDir), outPath)
+    ) {
         process.stdout.write('error: refused_out_path\n');
         return 2;
     }
@@ -183,8 +175,8 @@ function runWrite(releaseDir: string, outFile: string): number {
         return reportFailure(error);
     }
     try {
-        fs.mkdirSync(path.dirname(out.path), { recursive: true });
-        fs.writeFileSync(out.path, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
+        fs.mkdirSync(path.dirname(outPath), { recursive: true });
+        fs.writeFileSync(outPath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
     } catch {
         process.stdout.write('error: file_error\n');
         return 2;
