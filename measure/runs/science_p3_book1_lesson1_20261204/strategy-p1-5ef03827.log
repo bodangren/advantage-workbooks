@@ -1,0 +1,79 @@
+Measure strategy role, Phase 1, track science_p3_book1_lesson1_20261204
+Date: 2026-12-04. Role base: 5ef03827 (git rev-parse HEAD; product source clean). Route: claude-agent/sonnet.
+Output: measure/tracks/science_p3_book1_lesson1_20261204/test-strategy.md (new). Amended: plan.md, spec.md (one line).
+
+Read first: spec.md, plan.md, spec-review-314de02d.json, spec-review-5ef03827.json, measure/tech-debt.md,
+measure/lessons-learned.md, measure/anti-patterns.md, and sections 1 to 3, 7 and 8 of the archived strategy of
+advanced_layout_component_customization_20260408 (shape only).
+
+Base measurements (labels):
+- project_lint_exit: 1. problems: 6 (2 errors, 4 warnings) in 4 files. The list equals the list of 015c76cb. It is in strategy section 2.1.
+- project_tsc_exit: 0.
+- project_tests: not run in this role. Last full pass: final-acceptance-96e40e58.json (2026-12-03): exit 0, 235 files, 4127 tests, 1086 s, one run.
+- product tree diff 96e40e58 to 5ef03827 outside measure/: empty.
+- release_leak_check at base: clean (exit 1, no output). git ls-files content/science content-internal: empty. control count on spec.md: 8 (old patterns), 10 (amended patterns).
+- thai_grep at base: exit 1, no output. control (primary_template.html): 1 line.
+- ascii_grep at base: exit 1, no output. control (primary_template.html): 3 lines.
+- release layout probe (key names and counts only, no value printed): nodes 116 (skill 46, concept 41, content_group 20, standard 8, domain 1); all title strings 0 Thai; MANIFEST.txt and source-notice.txt 0 Thai lines.
+- handoff folder ~/Desktop/handoff/science-p3-b1 does not exist at the base.
+
+Probe findings that changed the plan or the decisions:
+1. The release node of kind domain has one segment after sci. The objective grammar of the spec needs two or more.
+   A snapshot loader that used the objective grammar would fail on the real release. Decision P1-D8 keeps two grammars.
+2. The domain id has no dot after th-primary, so the old first pattern of RELEASE_LEAK_CHECK did not match it.
+   plan.md now uses the pattern th-primary (0 hits outside measure/ at the base).
+3. Six Primary schema names collide with natural Science names. Every Science export has the prefix Science (P1-D2).
+4. zod 4.6.7: strict objects, tuples, discriminated unions, and superRefine give the issue paths that strategy section 3.1 lists.
+   A superRefine does not run when the base object fails, so each row holds one defect.
+5. Review F10 confirmed in code: workbook-document-wrapper.ts:45 calls brandName, which has no Science case (utils.ts:36-37).
+   Applied in plan.md (Phase 3 Red row, Phase 3 Green renderer task, PRINT_COMPILE Title check) and in one spec.md line.
+6. Review F11 applied: SCHEMA_DIFF_GUARD has a Green-gate form and a positive control in a scratch git repository.
+
+Decisions (defaults; strategy section 3.2):
+P1-D1 order. P1-D2 export names. P1-D3 bilingual field (slot marker or Thai text). P1-D4 strict objects and a 12-tuple of steps.
+P1-D5 step field shapes. P1-D6 answer references and exact failure paths. P1-D7 kind map literal. P1-D8 node id grammars (objective: two or more
+segments; snapshot: one or more). P1-D9 synthetic data (sci.test.*, label sci-test-20990101-r01, file sci-test-knowledge-space.json).
+P1-D10 snapshot API (loadSnapshot, checkNodeId, isReleaseNodeId, verifyAgainstRelease, buildSnapshot). P1-D11 script contract (exit 0, 1, 2; ASCII labels).
+P1-D12 grade is an integer from 1 to 6 (PM question). P1-D13 strict pictures. P1-D14 node test environment, spawn with --import tsx, WORKBOOKS_ROOT in a temporary folder.
+
+Guard event: the measure-guard blocked one scratch write under ~/.cache because the board has no task marked [~].
+This role did not mark the "Record the base" task, because that task is not its task. It ran the zod probe read-only with tsx -e instead.
+No file outside measure/ was written. Scratch files: ~/.cache/tmp/sci-p1-lint.txt, sci-p1-tsc.txt, sci-p1-probe.mts (outside the repository).
+
+Commands run (all read-only on the repository): git rev-parse, git log, git diff, git grep (leak, Thai, ASCII, controls), npm run lint (one run),
+npx tsc --noEmit (one run), tsx -e (zod behaviour probes), python3 -I (release key names and counts), ls. No vitest test ran in this role.
+
+Thai and ASCII counts of the committed files: 0 Thai lines in each file. The strategy file has 0 non-ASCII characters.
+plan.md holds 3 lines with an em dash (U+2014) that existed before this role. They are not Thai.
+
+facts_changed: none. No price, date, status, number, or name moved.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 1: The Science lesson shape in the workbook schema (Phases 2 and 3 have preliminary notes)
+role_base_sha: 5ef03827
+commits: one commit, `measure(strategy): science P3 lesson 1 Phase 1 strategy (track_id: science_p3_book1_lesson1_20261204)`. Its SHA cannot sit in a file of that commit. It is the output of `git rev-parse HEAD` right after the commit, and it is in the final message of this role.
+tests_run: none (probes only). One npm run lint (exit 1, base list of 6 problems) and one npx tsc --noEmit (exit 0). Greps with controls at the base.
+files_changed: measure/tracks/science_p3_book1_lesson1_20261204/test-strategy.md; measure/tracks/science_p3_book1_lesson1_20261204/plan.md; measure/tracks/science_p3_book1_lesson1_20261204/spec.md; measure/runs/science_p3_book1_lesson1_20261204/strategy-p1-5ef03827.log; measure/runs/science_p3_book1_lesson1_20261204/spec-review-314de02d.json; measure/runs/science_p3_book1_lesson1_20261204/spec-review-314de02d.log; measure/runs/science_p3_book1_lesson1_20261204/spec-review-5ef03827.json; measure/runs/science_p3_book1_lesson1_20261204/spec-review-5ef03827.log
+plan_updates: RELEASE_LEAK_CHECK first pattern is th-primary; SCHEMA_DIFF_GUARD Green-gate form and control (review F11); PROJECT_LINT base recorded; PRINT_COMPILE Title check (review F10); phase_base_sha capture point after the strategy commit; Phase 1 routes (Red and Green on different families); Phase 1 task lines name rows, decisions, mutants, and export names; Record the base task uses the captured SHA; Phase 3 Red row and Green renderer line for the document title (review F10). spec.md: one F10 line. No task state changed. No test count in plan.md.
+known_failures: npm run lint exits 1 at the base (2 errors, 4 warnings, 4 files, none in this track). No other failure.
+risk: Phase 1 medium; Phase 2 medium; Phase 3 high; none critical
+reviews_phase_1: Review A yes; security (B) narrow (the --write containment rule, no release data in files, no write in the release folder); UX/API (C) narrow (exported names, issue paths, CLI exit codes and labels); adversarial no separate role (hostile rows are in Red); browser no
+anti_patterns: A3, A4, A5, A6, A7, A9 defended in strategy section 3.11; A2 and A10 do not apply; A1 and A8 are retired; the catalog holds no A11 entry
+red_test_command: cd dashboard && CI=true npx vitest run __tests__/science-lesson-schema.test.ts __tests__/science-release-snapshot.test.ts --maxWorkers=1
+green_test_command: cd dashboard && CI=true npx vitest run __tests__/science-lesson-schema.test.ts __tests__/science-release-snapshot.test.ts --maxWorkers=1
+window_excludes: --exclude '__tests__/science-lesson-schema.test.ts' --exclude '__tests__/science-release-snapshot.test.ts' (only on a PROJECT_TESTS run while the Red window is open; the Green gate has none)
+guards_phase_1: SCHEMA_DIFF_GUARD with control; RELEASE_LEAK_CHECK with control (amended first pattern); THAI_GREP and ASCII_GREP with controls; Review A commands for skipped tests and media calls, each with a control
+routes: Red and Green on different model families, route any (public fixtures are synthetic and ASCII); the real snapshot task is Claude only; a non-Claude role never opens the release folder, a week file, a Primary lesson, the Primary template, or a handoff folder
+capture_point: right after this strategy commit lands (no other commit between), run `git rev-parse HEAD`. That value is phase_base_sha of Phase 1 and track_base_sha. Write it into the Phase 1 heading as [phase_base_sha: <sha>]. It is immutable. Do it before the "Record the base" task, before any folder under ~/Desktop/handoff/, and before the Red role edits a file outside measure/. Never use 5ef03827 as the phase base.
+handoff: |
+  decisions (defaults the orchestrator can reverse before Red starts): P1-D1 to P1-D14 of test-strategy.md section 3.2.
+  Largest effect: P1-D2 (export names that Phase 2 imports), P1-D8 (loose snapshot id grammar from the probe), P1-D12 (grade 1 to 6, not the literal 3; PM question with default yes), P1-D13 (strict pictures).
+  Orchestrator actions: (1) capture phase_base_sha as stated in capture_point; (2) write the debt rows of strategy section 5 item 4 into measure/tech-debt.md (this role may not edit it): review F7 open field types, review F12 leak grep limits, the two node id grammars, the empty responseJsonSchema row that exists; (3) run the Record the base task, which makes ~/Desktop/handoff/science-p3-b1/snapshot and /package; (4) hold every push until the PM answers the publication question.
+  Phase 2 note: the checker row "no file key, no audio key" must read the raw package JSON before the schema parse, because the Phase 1 schema already rejects a file key. Otherwise a skipped row survives.
+  Phase 3 note: review F10 is applied (document title). The renderer replaces the title element of the wrapped HTML; PRINT_COMPILE reads the PDF Title field.
+  Guard event: see the log body. No plan task was marked [~] by this role.
+  Run each gate command in ONE heavy-run wrapper. Stage by explicit path. Never stage dashboard/AGENTS.md, dashboard/raw.json, --help, -.png, measure/runs/primary_v2_look_20261020/, measure/runs/storytime_*, measure/runs/green-s5g7-manifest.txt, or video/.
+END_MEASURE_AGENT_RESULT

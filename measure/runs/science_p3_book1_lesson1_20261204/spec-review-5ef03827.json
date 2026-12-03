@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "science_p3_book1_lesson1_20261204",
+  "phase": "track setup",
+  "baseline_sha": "314de02d020c85c792893a0e43af87f9fae5812e",
+  "audited_head_sha": "5ef03827e6fdc3c483c9e39312fb4576addd6cc9",
+  "status": "fail",
+  "summary": "The amendment closes the three original implementation defects and the command failures. Public push still needs the PM decision. The reused document wrapper also needs a Science document title.",
+  "paraphrase": {
+    "proposes": "Keep the real Science snapshot, tagged package, and lesson outputs internal. Implement a separate Science schema and render path with synthetic public tests. Print the key from explicit answer references. Keep Primary inputs unchanged and compare their render hashes once.",
+    "current_system": "The English schema and templates are unchanged. The existing single-lesson wrapper sets a brand in the document title and accepts a page size. Chrome and the PDF/X conversion remain reusable."
+  },
+  "blocking_findings": [
+    "F1 [Blocker] [W] spec.md Publication rule, Open question 4; plan.md RELEASE_LEAK_CHECK and Push: The real product data is now internal, but the push would still publish release-derived data in the track records and their history. Rationale: The notice has no exception for documentation, and the leak gate excludes measure. Hold the push until the PM records the permitted scope.",
+    "F10 [Blocker] [W] spec.md (d), plan.md Phase 3: The reused print wrapper still writes a Primary Advantage or Reading Advantage document title. Rationale: workbook-document-wrapper.ts:45 calls brandName, which accepts no Science type (utils.ts:36-37). make-pdfx.ts:80,176 preserves the Chrome title. The visible header can be correct while the PDF title has the wrong brand."
+  ],
+  "nonblocking_findings": [
+    "F7 [Major] [D] spec.md (a): Field types not specified in the table remain a recorded debt. Rationale: The amendment delegates these choices to Red; the per-ID kind map, allowed node kinds, and repeated pins now have explicit contracts and tests.",
+    "F11 [Major] [D] plan.md SCHEMA_DIFF_GUARD: The revised guard has no stated positive control for a protected-path change or a deleted schema line. Rationale: Its clean-base behavior is verified, but the plan does not require a control that fails the guard.",
+    "F12 [Nit] [D] plan.md RELEASE_LEAK_CHECK: The pattern check detects specified node prefixes and release labels, not arbitrary source titles or historical blobs. Rationale: The external folders prevent normal staging, but the grep alone cannot prove that every release-derived text is absent."
+  ],
+  "evidence": [
+    "Start and end HEAD: 5ef03827e6fdc3c483c9e39312fb4576addd6cc9. The diff from 314de02d changes only spec.md and plan.md. No product file changed.",
+    "F1 implementation part fixed: spec.md:20-30,117-121,138,148 and plan.md:61-66,75-76,84-86 keep the real data in external folders. Public tests use synthetic IDs, and tests reject a snapshot output path inside the repository. The checker and print jobs on real content run only in the orchestrator environment. The publication part remains open as stated in F1.",
+    "F2 withdrawn: spec.md:100-105 and 144 specify option references, match permutation, fill references, language model answers, and inquiry model or open answers. plan.md:62,73,82 tests missing and dangling references, exact rendered answers, and changed references. The content task requires all references.",
+    "F3 withdrawn: spec.md:145,149 and plan.md:82-83 specify a separate shell with the Science header and no legacy translation section. The render test checks the brand, absence of the Primary string and translation element, and the actual step body. F10 identifies a different defect in the newly chosen wrapper.",
+    "F4 withdrawn: plan.md:36-37 and 89 restrict the Phase 3 guard to tracked workbook lesson inputs, with an immutable base, fixed variant order, same input list and a changed-title hash control. git ls-files returns 73 inputs. The diff guard now sees committed and uncommitted protected paths and checks the write set. The clean-baseline commands produce no output. F11 records the remaining control debt.",
+    "F5 withdrawn: plan.md:17,27-45 specifies command directories. The ASCII git grep with all future paths absent exits 1, not 2. The Phase 1 setup creates both internal directories before the Thai gate. The Phase 2 and Phase 3 gates run after their scripts and data exist.",
+    "F6 withdrawn: plan.md:41,43-45,55 adds controls for Thai, ASCII and release grep; replaces the media and skip grep gates with review checks; and specifies a repeat print text and page-count comparison or explicit debt.",
+    "F7 partly resolved: plan.md:62-63 and 73 add exact kind mapping, ID grammar, disallowed domain, indicator equality, release pin equality and answer reference tests. spec.md:109 records the remaining field choices as debt.",
+    "F8 withdrawn: plan.md:53,66,75,83,85-86 routes raw source, template inspection, vision review, content and Thai drafting to Claude. Automated jobs use filtered outputs. Real slot-list output goes to the internal folder.",
+    "F9 withdrawn: spec.md fact rows F3, F7, F15, F17 and F20 correct the earlier source descriptions.",
+    "RELEASE_LEAK_CHECK at HEAD: grep exits 1 and no matches outside measure; git ls-files for content/science and content-internal returns 0. Its positive control returns 8 matching lines in spec.md. Thai scoped grep exits 1. Its positive control counts 1; the ASCII positive control counts 3 in the Primary template. The missing-path ASCII check exits 1.",
+    "Publication exception is real: the release source notice line 5 remains internal until the PM records the license answer. The prior and amended track commits contain matching release patterns in tracked measure files, and the spec retains a source paraphrase. Neither commit appears in the local remote-tracking branches. Redaction at HEAD alone does not remove prior committed data.",
+    "The wrapper emits a fixed brand in its HTML title, even when the caller supplies a different series name. The Science renderer can set the document title in its own code without modifying protected paths. The PDF/X conversion uses the source title.",
+    "The review did not execute the future schema, snapshot, package, print or hash-probe code. It inspected only filtered text and count output. It did not open a PDF, PNG or lesson file."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only 314de02d HEAD; git diff --numstat 314de02d HEAD -- measure/tracks/science_p3_book1_lesson1_20261204",
+    "grep -cP Thai range for each read; perl Thai filter and line-numbered spec and plan inspection",
+    "git ls-files -- 'primary/*workbook.json' 'secondary/*workbook.json'; git ls-files -- content/science content-internal",
+    "git grep release patterns outside measure and positive control on the spec; git grep Thai and ASCII range controls on the Primary template; scoped Thai grep; ASCII git grep on absent future paths",
+    "git diff --numstat 314de02d HEAD -- dashboard/lib/workbook-schema.ts; git diff --stat 314de02d on protected paths; git status --short on protected inputs; git diff --name-only with write-set exclusions",
+    "Filtered inspection of document-wrapper/utils.ts, types.ts, workbook-document-wrapper.ts, and make-pdfx.ts",
+    "git grep -c release patterns at the two commits on track metadata and documents; git branch -r --contains each commit"
+  ],
+  "changed_files": [
+    "measure/runs/science_p3_book1_lesson1_20261204/spec-review-5ef03827.json",
+    "measure/runs/science_p3_book1_lesson1_20261204/spec-review-5ef03827.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "recommendations": [
+    "Publication question: May the public repository contain the real release pins, node IDs, and English indicator paraphrase in the track records and their history? Option A (default): no; hold all pushes and keep those records internal. Option B: publish only the exact fields for which the PM records permission. If permission is denied, prepare a clean publication history through the orchestrator before any push.",
+    "Internal implementation can proceed under Option A. In the Science-only renderer, set the HTML title to Science Advantage and test the exact title. Check the PDF/X Title field. Keep the existing wrapper and Primary files unchanged.",
+    "Add a positive SCHEMA_DIFF_GUARD control for a changed protected path or a deleted schema line if retained. Keep F7, F11 and F12 as debt under the lightest-gates rule.",
+    "The recorded hold on public pushes is the correct conservative default. The leak grep is supplemental, not authorization to publish."
+  ]
+}

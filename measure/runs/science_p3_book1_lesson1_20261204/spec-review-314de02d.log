@@ -1,0 +1,47 @@
+Final verdict: fail. Round 1.
+HEAD matches 314de02d020c85c792893a0e43af87f9fae5812e at the start and end.
+
+What this track proposes:
+Add a separate 12-step Science lesson schema and package with objectives from the pinned Mastery release. Author P3 lesson 1 with English text, Thai slots, and placeholder pictures. Generate a print PDF/X-1a and check its pages once. Send the Thai draft to Daniel outside the repository.
+
+How the current system works, per this spec:
+The existing workbook schema and renderer support 13 English sections and two optional activities. Primary packages have their own approval and objective validation code. The print tools make book-size or A4 PDFs in Chrome, then convert them to PDF/X-1a. There is no Science shape or Science print entry point.
+
+Findings:
+F1 [Blocker] [W] spec.md (b), Open questions 4; plan.md Phase 1 and Push: The proposed public snapshot contains data from an internal-only release. Rationale: source-notice.txt:5 has no exception for IDs, kinds, or English titles. A public snapshot is not an authorized deliverable without the recorded license answer.
+F2 [Blocker] [W] spec.md step table, (a), (d); plan.md Phases 1 to 3: The schema and package have no specified source for the correct answers. Rationale: The required last page can show an empty or incorrect answer key and still pass the heading test; workbook-schema.ts:127-130 and answer-key.ts:12-29 require answer data.
+F3 [Blocker] [W] spec.md (d); plan.md Phase 3: The default Primary shell contains a fixed Primary Advantage header and an unconditional translation section with Thai text. Rationale: primary_template.html:1541-1565 would give Science the wrong brand and an extra translation page if reused intact. It also conflicts with the zero-Thai render test.
+F4 [Major] [B] plan.md PRIMARY_GUARD and RESIDUE_CHECK: The probe includes non-workbook packages and does not specify how to exclude them or compare committed lesson bytes. Rationale: build.ts:74-84 expects a print set; schema.ts:271 supplies an empty default for banks. git status alone cannot detect committed input changes.
+F5 [Major] [B] plan.md Gate commands, Phase 1: ASCII_GREP names Phase 2 and Phase 3 paths that do not yet exist. Rationale: grep exits 2 for absent files; the gate expects 1. The command directory default also conflicts with the explicit cd dashboard in multiple rows.
+F6 [Major] [D] plan.md Gate commands, spec.md Non-Functional Requirements: Three grep gates have no controls, and the determinism criterion has no named repeat test. Rationale: ASCII_GREP, NO_PAID_GREP and SKIP_GREP can lack coverage; recording one PDF hash does not prove equal text and page count.
+F7 [Major] [D] spec.md (a)-(d); plan.md Phases 1 and 2: The lesson and package contracts omit several exact field types and validation cases. Rationale: The plan tests total kind counts rather than the complete per-ID map; it omits the disallowed domain kind and agreement between repeated indicator pins.
+F8 [Major] [D] plan.md UX and rules, Phases 1 and 3: The role routing omits the snapshot writer, template reader, and page reviewer where they require access to Thai-bearing inputs. Rationale: The release has Thai on 417 lines and the Primary template has Thai on one line; the plan names only the content and Thai draft roles.
+F9 [Nit] [D] spec.md Facts F3, F7, F15, F17; plan.md Phase 1: Some source descriptions are broader than their citations. Rationale: The strategy calls the stop date open; the release label is in source-notice.txt:8; the reading key enforces adult IDs only; the prior equality proof was print HTML, not PDF bytes.
+
+Source verification:
+- Strategy 3.3 and Q-WB-10 substantiate the approved titles, shape, language and order. The D3 list matches all 12 steps. The 8 mapped sections and 5 omissions agree with LESSON_SECTION_IDS. The two activity IDs are additional.
+- Mastery origin/main is c862e2750ed2a638bd79e08a5b2b05e0c0723975. HEAD is 7b5089e83321de531a04b7eb0254c3387e32a340. No diff in science/th-primary. Release commit 4b97811. Source commit 3de4dda0f4e060a93b91ebf441d275255942f330.
+- All four release blob IDs match origin/main. The three manifest SHA256 values match the actual files. Source notice lines 3-5 confirm the limits.
+- ASCII structural extraction confirms 116 nodes, 191 edges, 99 map entries, 7 P3 rows and 25 P3 indicators. The first P3 skill in file order is also the first in strand order. SourceRefs gives page 25. Its row, standard and process edges match. The vocabulary list is empty. No Thai source meaning was inspected.
+- All 13 partials exist for each English group. The Science schema can be additive. The existing Primary schema has no shape discriminator.
+- Chrome, Ghostscript, Poppler and Paged.js are present. The existing renderPagedPdf and wrapSingleLessonDocument functions can support a separate Science render at 210 x 285 mm. The existing lesson CLI is A4. make-pdfx.ts supports the planned conversion and check.
+- The cited byte-compare precedent is real. A new probe is necessary; the review did not run it. The protected input status and baseline schema diff are clean. A direct track-base diff is necessary to prove committed inputs unchanged.
+- Thai grep: matching control count 1, negative count 0. ASCII, media and skip grep: matching control exit 0, negative exit 1. Only the Thai control is in the plan.
+- Acceptance criteria map to the planned tests, package check, print checks, look pass and handoff. The findings name the missing source of answers, print shell conflict, data validation gaps, guard scope and repeat check.
+- The track addresses the root problem without new dependencies or speculative app features. Reuse the wrapper and print functions. Do not copy the Primary lesson body as a Science body.
+- Proportion: retain full project gates, one PDF/X check, one look pass, and the Thai gate. Drop redundant stand-alone media/skip grep gates if review covers them. Consider running the expensive Primary hash compare only in Phase 3 with a direct track-base diff. Send F4-F9 to tech debt per PM order.
+- Route Claude for content, Thai draft, direct raw release or template inspection, and visual review where Thai can be visible. Non-Claude roles can use ASCII fixtures and filtered automated diagnostics.
+- The review used only Thai counts and filtered text. No image, PDF, or Thai draft was opened. No project tests or print jobs ran. No commit or write outside the two artifacts.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: blocked
+track: science_p3_book1_lesson1_20261204
+phase: track setup
+commits: none
+tests_run: HEAD and release pin checks pass; structural source checks pass; grep controls pass; project tests and print not run
+files_changed: measure/runs/science_p3_book1_lesson1_20261204/spec-review-314de02d.json and .log
+plan_updates: none
+known_failures: F1 publication authority absent; F2 answer key source unspecified; F3 wrong output from intact Primary shell; F4-F9 nonblocking
+handoff: May Workbooks publish the pinned release IDs, kinds, generic English titles, and real lesson tags before the license answer is recorded? A (default): keep real snapshot and tagged lesson internal, use synthetic public fixtures, defer publication. B: publish only the exact fields for which the PM records permission. Do not push current track commit until scope is clear. Correct F2 and F3 before their Red tasks. Send F4-F9 to tech debt.
+END_MEASURE_AGENT_RESULT
