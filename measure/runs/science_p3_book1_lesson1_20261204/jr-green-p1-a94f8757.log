@@ -132,3 +132,57 @@ plan_updates: the Real snapshot task [x] with the labels, the snapshot sha256, a
 known_failures: none
 handoff: phase_base_sha 19de6eff7e4390fb918f7d9d9cae07c4985a806e; role_base_sha of this task adbf0fee61d050865d3db0455b53af52f0fc196e; Green code commit 27956fb5. Mastery origin/main c862e2750ed2a638bd79e08a5b2b05e0c0723975; the release folder equals origin/main. Snapshot sha256 5d40120f4ae82a221d39735cb910fc2468300b55aeb7ee78dc1e6a97313f7d3b stays in ~/Desktop/handoff/science-p3-b1/snapshot/. The Phase 1 Manual Verification task is [~] for the review and acceptance roles. Not run here: repo-graph update (the orchestrator can run it in a separate commit). No push. Facts changed: none.
 END_MEASURE_AGENT_RESULT
+
+## Remediation r2
+
+Role base of r2: `9c3b08bd366003b20a1a74859df942261ffcc6f9`. Phase base: `19de6eff7e4390fb918f7d9d9cae07c4985a806e`. Route: claude-agent/sonnet#high. The Red model is opencode-go/muse-spark-1.3-contributor#high. No coder was spawned.
+Code commits: `d0cd6bdc` (earlier Green round) and `59d9ba2a` (this role: `fix(science): complete the snapshot script boundary checks`).
+The synthetic releases came from the fixture module only. No real release file was read. The only access to the handoff folder was the Thai count of the plan (count only).
+
+### Routed findings and review of d0cd6bdc
+
+- `A-F1` and `C-F1` [W] label conflict: `d0cd6bdc` made `verifyAgainstRelease` compare the id map label, the source notice label and the snapshot label. It also compared a folder name. The folder name is not a label source in P1-D10, and a release in a renamed folder would fail. `59d9ba2a` removes the folder source. The verify path now exits 1 with `label_check: differs` and `result: differs` when any of the three labels differs.
+- `A-F2` and `B-F2` [D] release folder as output: `d0cd6bdc` refused the release folder, and also refused a sibling folder whose name starts with the release name. That used a string prefix. P1-D11 and Red RS5 require a segment comparison. `59d9ba2a` removes the prefix rule. The output path is refused when its real path lies inside the release folder (segments).
+- `B-F1` [S] symbolic links: `d0cd6bdc` refused every symbolic link on the path, even a link that reaches a safe folder. `59d9ba2a` resolves the output path one component at a time through every link. It refuses a dangling link and a link at the output file. Then it compares the real path with the real repository and the real release folder. Every check runs before `buildSnapshot`, `mkdir` and the write.
+- A sibling folder with a prefix name and a link folder that reaches a safe folder are now allowed (rows GAP12 and GAP13). They exit 0.
+
+### Gap rows (new file, implementation-owned)
+
+`dashboard/__tests__/science-release-snapshot-gap.test.ts` holds 12 rows (GAP1 verify: notice label, id map label, snapshot label; GAP2 write: inside the release, link into the release, dangling link, file link into the release, link folder into the release with no new folder, dot-dot into the release, sibling prefix allowed, link folder to a safe folder allowed, valid write). The three Red files stay byte-equal to `9811f531`.
+
+Fail-before proof. Scratch copy under `~/.cache/sci-p1-green4/dash/` (the script and `release.ts` of `9c3b08bd`, the gap file, the fixture module, a stub `findRepoRoot`; never committed):
+
+- label: `gap_rows_total=12 gap_rows_failed_on_9c3b08bd=7 gap_rows_passed_on_9c3b08bd=5`
+- failed on the old code: the notice label conflict (GAP1), and the six refusal rows of GAP2 (inside the release, link into the release, dangling link, file link into the release, link folder into the release, dot-dot into the release).
+- passed on the old code (control rows): the id map label conflict, the snapshot label conflict, the sibling prefix, the link folder to a safe folder, the valid write. The first two old-code checks already compared the id map label with the snapshot label.
+- at HEAD `59d9ba2a`: `gap_rows_failed=0` of 12.
+
+### Gates (each in one heavy-run; `HEAVY_MIN_AVAIL_MB=1500`, `TMPDIR=/home/daniebo/.cache/tmp`)
+
+- `GREEN_TEST_COMMAND` with the gap file added: exit 0; 3 files passed; 0 skipped; 112 tests (evidence, not a gate value).
+- `PROJECT_TESTS` (`cd dashboard && CI=true npx vitest run`, one run, no exclude): exit 0; 238 files; 4239 tests; 1070 s.
+- `PROJECT_TSC`: exit 0.
+- `PROJECT_LINT` (`npm run lint`): exit 1; `6 problems (2 errors, 4 warnings)`; the list equals the base list of test-strategy.md section 2.1 (the two `plan-level-bank-5-9` and `quest-cover-template` warnings, the `app/review/sheet/[book]/page.tsx` warning, and the three `vitest-jest-dom.d.ts` entries).
+- Scoped lint of section 3.6 plus the gap file (7 `.ts` paths, `--max-warnings 0`): exit 0, no output.
+- `SCHEMA_DIFF_GUARD` against `19de6eff`: command 1 `added_lines=295 deleted_lines=0` exit 0; command 2 prints nothing and `git status --short -- primary secondary content/primary` prints nothing; command 3 prints nothing. Control in `~/.cache/sci-p1-green4/guard-control/`: a deleted schema line gives `deleted_lines=1` exit 1; a changed `primary/` file gives 2 stat lines; a new file outside the write set is listed. All three trip.
+- `THAI_GREP` at HEAD `59d9ba2a`: exit 1, no output. Control `primary_template.html` count 1. Handoff folders `grep -rcP` count: the snapshot file 0 (the `package` folder holds no file). The work-tree log and plan each count 0.
+- `ASCII_GREP` at HEAD: exit 1, no output. Control count 3.
+- `RELEASE_LEAK_CHECK` at HEAD: `git grep` exit 1 with no output; `git ls-files -- content/science content-internal` prints nothing. Control `spec.md` count 10.
+- `git diff --stat 9811f531 HEAD -- <the 3 Red files>`: 0 lines.
+- Phase diff `19de6eff..HEAD` paths: the three Red files, the gap file, `release.ts`, `workbook-schema.ts`, the snapshot script, two run logs and `plan.md`.
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: done
+track: science_p3_book1_lesson1_20261204
+phase: Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]
+commits: code d0cd6bdc (earlier round) and 59d9ba2a (this role); plan and log evidence commit follows with the message `measure(plan): Phase 1 remediation r2 evidence (track_id: science_p3_book1_lesson1_20261204)`
+tests_run: GREEN_TEST_COMMAND plus the gap file exit 0, 0 skipped; PROJECT_TESTS one run exit 0 with no exclude; PROJECT_TSC exit 0; PROJECT_LINT equals the base list; scoped lint exit 0; SCHEMA_DIFF_GUARD and its control pass; THAI_GREP, ASCII_GREP, RELEASE_LEAK_CHECK and their controls pass; gap rows failed 7 of 12 on 9c3b08bd and 0 of 12 at HEAD; the 3 Red files are byte-equal to 9811f531
+files_changed: dashboard/lib/science/release.ts; dashboard/scripts/science-release-snapshot.ts; dashboard/__tests__/science-release-snapshot-gap.test.ts (new, from d0cd6bdc); the plan and this log in the evidence commit
+plan_updates: one r2 evidence line under the Phase 1 Green gate task; Manual Verification stays [~]; no task flipped; no [b] task
+known_failures: none; PROJECT_LINT exit 1 is the recorded base list, not a new problem
+dispositions: A-F1=FIX; C-F1=FIX; A-F2=FIX; B-F2=FIX; B-F1=FIX
+handoff: phase_base_sha 19de6eff7e4390fb918f7d9d9cae07c4985a806e; role_base_sha of r2 9c3b08bd366003b20a1a74859df942261ffcc6f9; Green HEAD is the plan-evidence commit that follows code commit 59d9ba2a. New file for the audit: dashboard/__tests__/science-release-snapshot-gap.test.ts. Non-blocking findings A-F3 to A-F7 were not routed and stay open. No push. Facts changed: none.
+END_MEASURE_AGENT_RESULT
