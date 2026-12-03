@@ -1,0 +1,81 @@
+role_base_sha: 3a6c0e0bf40f42f6052535c692b2d059d9b907d0; phase_base_sha: e27a8b69d62b39efdf2375afabcf96b04d82c481
+Track advanced_layout_component_customization_20260408, Phase 4 Green (jr-green role).
+Every gate of the Green phase ran and passed. The record below holds the exit codes, the labeled values, the scope diff, and the Thai filter proof.
+
+Base and role
+- role_base_sha (this role's start): 3a6c0e0bf40f42f6052535c692b2d059d9b907d0 (the Green handoff marker commit).
+- phase_base_sha (immutable): e27a8b69d62b39efdf2375afabcf96b04d82c481.
+- red_sha: 8282e4998f4d49d2f9460c8738556cae11ea05c9. The five Red files are byte-equal to that commit: `git diff --name-status 8282e499 -- dashboard/__tests__/fixtures/section-builder-dnd.ts dashboard/components/lesson-editor/__tests__/SectionBuilder.test.tsx dashboard/components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx 'dashboard/app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts' 'dashboard/app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx'` printed nothing (exit 0).
+- Green commits: 210998ec (component, page, types) and ccb7e8fe (browser script, additive print-check mode).
+
+Gates
+- GREEN_TEST_COMMAND (Phase 4): `cd dashboard && CI=true npx vitest run components/lesson-editor/__tests__/SectionBuilder.test.tsx components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx 'app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts' 'app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx' --maxWorkers=1` in ONE heavy-run job: exit 0, 4 test files, no skip.
+- PROJECT_TSC: `npx tsc --noEmit` in ONE heavy-run job: exit 0.
+- PROJECT_LINT: `npm run lint`: exit 1 with the base problem list of test-strategy.md section 2 (2 errors and 4 warnings in 4 files outside the track: __tests__/plan-level-bank-5-9.test.ts, __tests__/quest-cover-template.test.ts, app/review/sheet/[book]/page.tsx, vitest-jest-dom.d.ts).
+- eslint on every file this phase adds or changes, `--max-warnings 0`: exit 0 for components/lesson-editor/SectionBuilder.tsx, components/lesson-editor/types.ts, app/projects/[projectId]/lessons/[lessonId]/page.tsx, scripts/builder-check-section-order.mjs, scripts/print-check-section-order.mjs.
+- PROJECT_TESTS: `CI=true npx vitest run` in ONE heavy-run job, TMPDIR=/home/daniebo/.cache/tmp, no exclude: exit 0 (234 test files, 4119 tests). Log: ~/.cache/alc-p4-green/project-tests.txt.
+- PROJECT_COVERAGE: `CI=true npm run test:coverage` in ONE heavy-run job, full suite, no filter: exit 0 (234 test files, 4119 tests). The text-table row of components/lesson-editor/SectionBuilder.tsx reads: % Stmts 94.59, % Branch 88, % Funcs 100, % Lines 100.
+  line coverage of SectionBuilder.tsx: 100
+  The value is the % Lines column of the text table and it is above the floor of 80, so no gap file was needed and no SectionBuilder-gap.test.tsx was written. Log: ~/.cache/alc-p4-green/project-coverage.txt.
+- PROJECT_BUILD: `bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --next-build -c "npm run build"` in dashboard/: exit 0 (build_exit:0; "Compiled successfully", "Finished TypeScript", the static page summary, and the route table). Log: ~/.cache/alc-p4-green/project-build2.txt.
+  After the build, `git status --short -- dashboard` lists only `?? dashboard/AGENTS.md` and `?? dashboard/raw.json`. Both are untracked files that next dev writes; no tracked file changed, and tsconfig.json and next-env.d.ts have no diff.
+- BUILDER_CHECK: ONE heavy-run job running ~/.cache/alc-p4-browser/builder-job.sh: exit 0. Log: ~/.cache/alc-p4-green/builder-check7.txt.
+  check:builder:B1: pass
+  check:builder:B2: pass
+  check:builder:B3: pass
+  check:builder:B4: pass
+  check:builder:B5: pass
+  check:builder:B6: pass
+  check:builder:B7: pass
+  control:KB1: fail (expected)
+  control:KB2: fail (expected)
+  control:KB3: fail (expected)
+  builder_checks_failed: 0
+  builder_controls_failed_as_expected: 3
+  print_check_exit: 0 (the additive project mode: C1 to C7 pass, control K1 and control K2 fail as expected)
+  page_errors: 0
+  react_warnings: 0
+  console_errors: 0
+  port_37635_closed: yes
+  The builder label of read-the-article and the first title of the preview are the secondary print title "Read the Article"; the preview route renders the secondary template because it passes no type to the renderer (known_failures below).
+  Screenshots (never opened by this role): measure/runs/advanced_layout_component_customization_20260408/builder-check-p4-before.png, measure/runs/advanced_layout_component_customization_20260408/builder-check-p4-after.png, measure/runs/advanced_layout_component_customization_20260408/print-check-p4-p4-builder-content_builder_workbook-p9.png, measure/runs/advanced_layout_component_customization_20260408/print-check-p4-p4-builder-content_builder_workbook-p14.png.
+  Summaries: measure/runs/advanced_layout_component_customization_20260408/builder-check-p4-summary.json and measure/runs/advanced_layout_component_customization_20260408/print-check-p4-summary.json. Both hold 0 Thai characters (`grep -cP '[\x{0E00}-\x{0E7F}]'` prints 0).
+- PRINT_DEFAULT_CMP: ONE heavy-run job running ~/.cache/alc-p4-browser/print-default-job.sh, which runs the Phase 3 print check in its default mode with the runs folder as the output folder. Exit 0 (print_default_job_exit:0). The script reports checks_failed 0 and controls_failed_as_expected 4 for the Phase 3 fixture set. `git status --short -- measure/runs/advanced_layout_component_customization_20260408 | grep print-check-p3-` printed nothing, so no print-check-p3- file changed and the default mode of the script is unchanged. The job printed port_36323_closed: yes. Log: ~/.cache/alc-p4-green/print-default.txt.
+
+Artifact checks (run in dashboard/)
+- DND_LIB_GREP: exit 1, no output.
+- DND_LIB_CONTROL: exit 0 (the lucide-react import line of SectionBuilder.tsx).
+- SECURITY_GREP: exit 1, no output.
+- SKIP_GREP_P4: exit 1, no output.
+- THAI_GREP_P4: exit 1, no output.
+- THAI_CONTROL_P4: prints the count 1 for app/projects/[projectId]/teacher-manual/preview/page.tsx (a count, never the text).
+- ASCII_GREP_P4: exit 1, no output.
+- RESIDUE_CHECK: `git status --short -- primary secondary content` printed nothing.
+
+Scope diff (test-strategy.md 7.8)
+- `git diff --name-status e27a8b69 HEAD -- dashboard` lists only the paths of 7.5: A dashboard/components/lesson-editor/SectionBuilder.tsx, A dashboard/components/lesson-editor/__tests__/SectionBuilder.test.tsx, A dashboard/components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx, A dashboard/app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts, A dashboard/app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx, A dashboard/__tests__/fixtures/section-builder-dnd.ts, M dashboard/app/projects/[projectId]/lessons/[lessonId]/page.tsx, M dashboard/scripts/print-check-section-order.mjs, M dashboard/components/lesson-editor/types.ts.
+- Named exception to 7.5: dashboard/components/lesson-editor/types.ts holds SectionBuilderProps and LessonSectionId. Reason: the sibling lesson editors keep their prop types in that file, so the builder follows the local convention. The file holds no runtime import.
+- `git diff --stat e27a8b69 HEAD -- dashboard/package.json dashboard/package-lock.json dashboard/lib dashboard/templates 'dashboard/app/api/projects/[projectId]/lessons/[lessonId]/route.ts'` lists 0 files.
+- `git diff --stat e27a8b69 HEAD -- dashboard/components/lesson-editor/useLessonEditor.ts` lists 0 files. The hook stays unchanged (P4-D9).
+- No npm dependency was added.
+
+Thai filter proof
+- The first command of this role was `grep -rlP '[\x{0E00}-\x{0E7F}]' dashboard/components dashboard/app dashboard/scripts dashboard/lib dashboard/__tests__ dashboard/templates measure/tracks/advanced_layout_component_customization_20260408 | cat`. It printed file names only.
+- Every repository file read afterwards was counted first with `grep -cP '[\x{0E00}-\x{0E7F}]' <file>`: the mid-red log, test-strategy.md, plan.md, spec.md, dashboard/AGENTS.md, the two Next.js guides under dashboard/node_modules/next/dist/docs/, the five Red files, dashboard/__tests__/fixtures/section-builder-dnd.ts, dashboard/__tests__/fixtures/section-order-render-lessons.ts, dashboard/__tests__/fixtures/section-order-html.ts, dashboard/lib/workbook-schema.ts, dashboard/components/lesson-editor/types.ts, dashboard/components/lesson-editor/useLessonEditor.ts, dashboard/components/ui/button.tsx, dashboard/components/ui/card.tsx, dashboard/components/lesson-editor/LessonReflectionEditor.tsx, dashboard/components/lesson-editor/LessonPreviewModal.tsx, dashboard/components/lesson-preview.tsx, dashboard/app/projects/[projectId]/lessons/[lessonId]/page.tsx, dashboard/app/api/projects/[projectId]/lessons/[lessonId]/route.ts, dashboard/lib/filesystem.ts, dashboard/lib/look.ts, dashboard/lib/template-renderer.ts, dashboard/scripts/print-check-section-order.mjs, dashboard/__tests__/responsive-design.test.ts, dashboard/vitest.config.ts, dashboard/eslint.config.mjs. Every count was 0.
+- Every test, server, build, browser-script, and git output was piped through `perl -CSD -pe 's/[\x{0E00}-\x{0E7F}]//g'`.
+- No PNG or screenshot was opened. The browser script never prints page text, html, or an innerText value, and it never screenshots the preview modal or the translation page.
+- No lesson JSON under primary/, secondary/, or content/ was read. The compiled book and the preview hold one Thai line each in the translation page; the browser script reads only section titles, ids, counts, paths, and hashes.
+- THAI_GREP_P4 exits 1 over the Phase 4 files and THAI_CONTROL_P4 prints 1 for the one file no Phase 4 role opens.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 4: Section Builder UI
+commits: 210998ec (component, page, types), ccb7e8fe (browser script, additive print-check mode), records commit (plan.md, this log, the browser artifacts)
+tests_run: green_test_command (4 files), project_tests (full suite, one run, no exclude), project_coverage (full suite, one run), project_tsc, project_lint (base list), eslint (5 changed or added files), builder_check (B1 to B7, KB1 to KB3), print_check_project_mode (C1 to C7, K1, K2), print_default_cmp (Phase 3 default mode)
+files_changed: dashboard/components/lesson-editor/SectionBuilder.tsx (new), dashboard/components/lesson-editor/types.ts (modified), dashboard/app/projects/[projectId]/lessons/[lessonId]/page.tsx (modified), dashboard/scripts/builder-check-section-order.mjs (new), dashboard/scripts/print-check-section-order.mjs (modified), measure/tracks/advanced_layout_component_customization_20260408/plan.md (modified), measure/runs/advanced_layout_component_customization_20260408/jr-green-p4-3a6c0e0b.log (new), measure/runs/advanced_layout_component_customization_20260408/builder-check-p4-summary.json (new), measure/runs/advanced_layout_component_customization_20260408/print-check-p4-summary.json (new), measure/runs/advanced_layout_component_customization_20260408/builder-check-p4-before.png (new), measure/runs/advanced_layout_component_customization_20260408/builder-check-p4-after.png (new), measure/runs/advanced_layout_component_customization_20260408/print-check-p4-p4-builder-content_builder_workbook-p9.png (new), measure/runs/advanced_layout_component_customization_20260408/print-check-p4-p4-builder-content_builder_workbook-p14.png (new)
+plan_updates: Phase 4 tasks Implement, Integrate, coverage, lint/tsc/build, and browser record are marked [x] with their commit SHA and an Evidence line that cites this log and an exit code; the memory task and Manual Verification stay [ ]; no test count is recorded in plan.md
+known_failures: no gate fails. Two observations for the memory task: the editor preview renders the secondary template, because the /api/render route passes no type to the renderer, so the builder label and the preview title are the secondary print titles; the builder labels use the secondary print titles while the chibi-quest look prints other titles for some sections, which P4-D3 names a tech-debt item. The browser job needed a scroll of the main element before each pointer drag, because the dashboard scrolls the main element and not the window; the script does that itself.
+handoff: phase_base_sha e27a8b69d62b39efdf2375afabcf96b04d82c481; role_base_sha 3a6c0e0bf40f42f6052535c692b2d059d9b907d0; red_sha 8282e4998f4d49d2f9460c8738556cae11ea05c9; final Green HEAD is the records commit of this log; GREEN_TEST_COMMAND exit 0; PROJECT_TSC exit 0; PROJECT_LINT equals the base list (2 errors and 4 warnings in 4 files outside the track); eslint with --max-warnings 0 on every added or changed file exit 0; PROJECT_TESTS exit 0 in ONE run with no exclude; line coverage of SectionBuilder.tsx: 100 (the % Lines column; the row reads % Stmts 94.59, % Branch 88, % Funcs 100); PROJECT_BUILD exit 0 and `git status --short -- dashboard` lists only `?? dashboard/AGENTS.md` and `?? dashboard/raw.json`; BUILDER_CHECK exit 0 with B1 to B7 passing, KB1 to KB3 failing as expected, print_check_exit 0, page_errors 0, react_warnings 0, console_errors 0, and port_37635_closed: yes; the BUILDER_CHECK label lines and the screenshot paths are in this log; PRINT_DEFAULT_CMP holds, no print-check-p3- file changed, port_36323_closed: yes; the scope diff of 7.8 is in this log; the types.ts exception to 7.5 with its reason is in this log; the Thai filter proof is in this log; the five Red files are byte-equal to red_sha 8282e499; no npm dependency was added; the memory task and Manual Verification stay open for the checkpoint; the review pass reruns BUILDER_CHECK once at the final head and reads the screenshots
+END_MEASURE_AGENT_RESULT
