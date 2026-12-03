@@ -134,6 +134,9 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## In Progress
 
+- [~] **Track: Science Advantage P3 Book 1: the Science lesson shape (12 steps: 8 English + 4 inquiry) and lesson 1, bilingual Thai-first, tagged to Mastery sci-th-primary-20261203-r01.** *(Created: 2026-12-04)*
+  *Link: [./tracks/science_p3_book1_lesson1_20261204/](./tracks/science_p3_book1_lesson1_20261204/)*
+
 - [x] **Track: Publisher Font Package**: Package dashboard compile-output fonts for publisher handoff. *(Completed: 2026-05-06)*
   *Link: [./archive/font_package_20260506/](./archive/font_package_20260506/)*
 
