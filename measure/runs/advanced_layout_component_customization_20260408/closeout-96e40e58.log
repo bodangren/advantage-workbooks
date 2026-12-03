@@ -1,0 +1,32 @@
+Closeout of advanced_layout_component_customization_20260408, 2026-12-03, pre-closeout HEAD 96e40e5853fa68b14d8933253bc603bc9361706b.
+Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash (ra-quota record pick run_id 7598; closeout is a record role).
+
+Provenance: final-acceptance-96e40e58.json status pass, audited_head_sha 96e40e5853fa68b14d8933253bc603bc9361706b equals the pre-closeout HEAD. The orchestrator role gate printed "PASS: final-acceptance gate passed" and ran scoped eslint on the track code files, tsc, and the full suite. The binding Phase 4 result is phase-acceptance-p4-96e40e58.json, which supersedes phase-acceptance-p4-84e9b3a1.json.
+
+Steps done:
+1. A9 scan before the move: no test, script, or support file holds the path measure/tracks/advanced_layout_component_customization_20260408. The repository has no tests/ folder and no measure/doctor.sh. The only current record with the old path was one prose path in measure/tech-debt.md line 50.
+2. Plan update: the Phase 4 Manual Verification task carries one new evidence line that names phase-acceptance-p4-96e40e58.json and final-acceptance-96e40e58.json.
+3. git mv measure/tracks/advanced_layout_component_customization_20260408 measure/archive/advanced_layout_component_customization_20260408.
+4. measure/tracks.md: the active entry is removed. An archived [x] entry (Completed 2026-12-03) sits at the top of the completed block of Archived Tracks, before the Interactive Digital Export entry. Its description equals the metadata description. No other entry changed.
+5. metadata.json: status done (not closed or archived: the closeout checker requires done), completed 2026-12-03, updated_at 2026-12-03, actual_tasks 34, closeout_note. The description names the two delivered activity types, so the deferred Match-the-Image activity is out of the description (final acceptance N1).
+6. Record fix: measure/tech-debt.md line 50 now names the binding acceptance 96e40e58 and reads measure/archive/ for the plan path. The file holds 50 lines. measure/lessons-learned.md is unchanged and holds 50 lines.
+7. Manifest: measure/runs/advanced_layout_component_customization_20260408/automation-supervisor-closeout-manifest.json, with a copy in the archive folder.
+8. A9 scan after the move: the remaining hits are historical run records of this track and of the Interactive Digital Export track. No test needs a fix.
+9. Post-move gate: heavy-run vitest, the full dashboard suite in one run: 235 files, 4127 tests, 1092.47 s, exit 0 (closeout-tests-summary.txt).
+10. Closeout checker: PASS: closeout checks passed.
+
+Left out of the commit: dashboard/AGENTS.md, dashboard/raw.json, --help, -.png, measure/runs/primary_v2_look_20261020/, measure/runs/storytime_*, measure/runs/green-s5g7-manifest.txt, video/, and other tracks' files. No push. Nothing deleted.
+Facts changed: track advanced_layout_component_customization_20260408 is done and archived on 2026-12-03. The registry description and the metadata description no longer name the deferred Match-the-Image activity. No price, date, or number changed.
+
+MEASURE_AGENT_RESULT
+role: closeout
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: track
+commits: the closeout commit "measure: close and archive advanced layout and component customization (track_id: advanced_layout_component_customization_20260408)"
+tests_run: post-move full dashboard suite through heavy-run: 235 files, 4127 tests, exit 0; closeout checker: PASS
+files_changed: track folder moved to measure/archive/; measure/tracks.md; measure/tech-debt.md; archive metadata.json; closeout manifest (runs and archive); closeout result JSON and log; closeout-tests-summary.txt; the four phase acceptance JSON edits; the new Phase 4 result and log; the final acceptance result and log
+plan_updates: one evidence line in the Phase 4 Manual Verification task naming phase-acceptance-p4-96e40e58.json and final-acceptance-96e40e58.json; track archived; registry entry moved to Archived Tracks as [x]
+known_failures: none blocking; open record items are in the closeout result JSON and in measure/tech-debt.md
+handoff: no push done (safe-push runs after closeout). Open items outside the gate: the final acceptance record nits N2 and N5, the phase acceptance p4 notes N2 and N3, and the date nit in plan.md line 153. The orchestrator words closed or archived for the metadata status became done, as the checker requires.
+END_MEASURE_AGENT_RESULT

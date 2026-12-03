@@ -1,0 +1,6 @@
+closeout post-move test gate, 2026-12-03, after git mv to measure/archive/advanced_layout_component_customization_20260408
+command: heavy-run.sh -c 'cd dashboard && CI=true TMPDIR=/tmp npx vitest run' (one run, no --changed, no filter, no exclude)
+ Test Files  235 passed (235)
+      Tests  4127 passed (4127)
+   Duration  1092.47s (tests 93%, environment 4%, import 2%, setup 1%)
+exit=0 (vitest reported no failed file; heavy-run.sh propagates the inner exit code, checked with a failing inner command)

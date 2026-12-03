@@ -4,6 +4,7 @@
   "track": "advanced_layout_component_customization_20260408",
   "phase": "Phase 2: Activity Generators [phase_base_sha: 0c1819fe]",
   "baseline_sha": "0c1819fecb2867e47ebd0e1558a7b260b8f4813c",
+  "track_base_sha": "97613aa193465d23291635c9b81dcce5b27ea6b8",
   "phase_base_sha": "0c1819fecb2867e47ebd0e1558a7b260b8f4813c",
   "role_base_sha": "f9e16b2c67436c3480c6aac8ea39924249a8cd92",
   "audited_head_sha": "f9e16b2c67436c3480c6aac8ea39924249a8cd92",
@@ -55,7 +56,8 @@
     "Largest real crossword for the Phase 3 print check: area 306, 17 wide by 18 high, file primary/quest-4-a1/08-One Hundred Steps _workbook.json. The widest crossword is 19 wide by 10 high (primary/quest-4-a1/01-*). The tallest is 16 wide by 19 high (primary/origins-3.1-a0/03-*). The Phase 3 print fixture should use a lesson of 19 by 19 or the 17 by 18 lesson. The strategy handoff said the reference gave up to 17 by 17 for 15 words, so the real grid is larger than that estimate.",
     "Manual Verification evidence for the checkpoint role to cite: (1) this JSON and log as the acceptance record; (2) the closeout diff check (8 added paths under dashboard/lib/activities/, 0 files in package.json and package-lock.json, 0 diff in templates, renderer, schema, generator, and exporters); (3) RANDOM_GREP exit 1 with its control exit 0; (4) SKIP_GREP, ASCII_GREP, and THAI_GREP exit 1; (5) the three line coverage labels above; (6) the ten strategy labels lessons_checked to skipped_words_total above; (7) the largest-grid sizes above for Phase 3. Keep the task [x] only after the checkpoint role writes its record and commits.",
     "Anti-patterns: A5 verified against the plan claims above. A3, A4, A6, and A7 framework surfaces did not change in the exact phase diff (no contract test, no registry, no filter edit). measure/tracks.md has no diff. RANDOM_GREP excludes only __tests__, and its control matches. The coverage values come from a labeled per-file JSON key, not a bare digit.",
-    "No Thai text was printed. Every test output went through a Thai-line filter before I read it. The three new modules and the five test files hold 0 non-ASCII bytes (ASCII_GREP exit 1). The real-data probe read no thai_* field."
+    "No Thai text was printed. Every test output went through a Thai-line filter before I read it. The three new modules and the five test files hold 0 non-ASCII bytes (ASCII_GREP exit 1). The real-data probe read no thai_* field.",
+    "Artifact contract fix on 2026-12-03: track_base_sha added for final acceptance; no gate re-run; verdict unchanged."
   ],
   "commands": [
     "git rev-parse HEAD (start, mid, end)",

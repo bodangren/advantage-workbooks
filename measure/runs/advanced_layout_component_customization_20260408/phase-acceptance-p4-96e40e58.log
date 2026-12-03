@@ -1,0 +1,78 @@
+# Phase 4 acceptance re-check: Section Builder UI
+
+Track: advanced_layout_component_customization_20260408
+Phase: Phase 4: Section Builder UI [phase_base_sha: e27a8b69]
+phase_base_sha: e27a8b69d62b39efdf2375afabcf96b04d82c481
+track_base_sha: 97613aa193465d23291635c9b81dcce5b27ea6b8
+role_base_sha and audited_head_sha: 96e40e5853fa68b14d8933253bc603bc9361706b (HEAD at the start and at the end)
+supersedes: phase-acceptance-p4-84e9b3a1.json
+Route: claude-agent/sonnet#xhigh
+Result: PASS. The JSON file beside this log holds the full evidence.
+
+## Why this run
+
+Final acceptance (final-acceptance-96e40e58.json) blocked on two points about the phase-acceptance results.
+- F2: the four passing results lacked track_base_sha.
+- F3: the checkpoint commits 554d21c8 and 96e40e58 changed spec.md, tech-debt.md, and lessons-learned.md after my 84e9b3a1 audit.
+
+## track_base_sha
+
+- First commit that names the track: bf746f25aa6b03b0b48452c06dfddfc0428688b5 (`git log --reverse --format=%H --grep='track_id: advanced_layout_component_customization_20260408'`).
+- Its parent (`git rev-parse bf746f25~1`): 97613aa193465d23291635c9b81dcce5b27ea6b8. A commit of interactive_digital_export_20260408.
+- This value is track_base_sha.
+- The final-acceptance draft used 8151159c. That commit is the third commit of the track (the strategy commit, also the Phase 1 phase base). The rule gives the parent of the first commit, so the value differs.
+- The choice changes no covered-path outcome. The extra commits (bf746f25, 015c76cb, 8151159c) change only track folders, the memory files that later track commits also change, and measure/tracks.md. No commit after 84e9b3a1 changes tracks.md.
+- The final-acceptance run must use the same value. If you prefer 8151159c, change one key in five files.
+
+## F2: the four earlier results
+
+Each of these files now holds track_base_sha 97613aa193465d23291635c9b81dcce5b27ea6b8 and one last evidence line, "Artifact contract fix on 2026-12-03: track_base_sha added for final acceptance; no gate re-run; verdict unchanged."
+- phase-acceptance-p1-f23a043d.json
+- phase-acceptance-p2-f9e16b2c.json
+- phase-acceptance-p3-4a9c5aae.json
+- phase-acceptance-p4-84e9b3a1.json
+
+Checks per file: Thai count 0 before and after; `python3 -m json.tool` exit 0; a semantic compare against the HEAD copy shows only that key and that line changed; `git diff --numstat` gives 3 added and 1 deleted. The inconclusive phase-acceptance-p3-5f950a63.json is unchanged. No .log file was edited.
+
+## F3: this result audits HEAD
+
+- `git diff --name-only 84e9b3a1 HEAD -- dashboard`: 0 paths. `git diff --name-only HEAD -- dashboard`: 0 paths.
+- Commits after 84e9b3a1: 554d21c8 and 96e40e58. Both touch only measure/ records.
+- Review of the changed files outside the plan and evidence exception:
+  - spec.md line 178 now states the lint base-list rule. This is the fix of N1. The lint run at HEAD agrees with it.
+  - tech-debt.md: the Phase 4 row holds items 11 to 18 (N2 to N9) and the open review findings. 50 lines, 0 Thai characters.
+  - lessons-learned.md: two pairs merged with the full old text kept, and two new lines. 50 lines, 0 Thai characters.
+- plan.md: Manual Verification is [x] with commit 554d21c8 and 7 evidence lines. Every cited value matches my runs. No test count appears.
+
+## Gates at 96e40e58 (each in ONE heavy-run, outputs Thai-filtered)
+
+- PROJECT_TSC: exit 0.
+- GREEN_TEST_COMMAND (Phase 4) plus SectionBuilder-gap.test.tsx: exit 0, 5 files, 0 skipped, 0 failed.
+- `npm run lint`: exit 1 with 2 errors and 4 warnings in the 4 base files. The list equals the base list.
+- Scope: 11 dashboard paths (the 7.5 list plus two named exceptions); five Red files byte-equal to 8282e499; 0 diff in package, lib, templates, save route, hook, and tracks.md; RESIDUE_CHECK exit 0.
+- Cited from phase-acceptance-p4-84e9b3a1.json because no dashboard byte changed: PROJECT_TESTS exit 0, coverage label 100, eslint on 11 code files exit 0, PROJECT_BUILD exit 0, PRINT_DEFAULT_CMP exit 0, the artifact greps with controls, PROJECT_AUDIT exit 0, and BUILDER_CHECK from the UX rerun.
+
+## Nonblocking
+
+- N1: plan.md Manual Verification cites only the 84e9b3a1 result. Add one line that names phase-acceptance-p4-96e40e58.json.
+- N2: the track_base_sha value of the final-acceptance draft differs from this result. Use one value.
+- N3: the carried findings N2 to N9 of the 84e9b3a1 result are already in tech-debt.md items 11 to 18.
+
+## Ports and git state
+
+- This run started no dev server and no browser. It opened no port.
+- `git status --short` shows my 4 edited JSON files, the 2 new files of this result, and 4 older tracked modifications of other work (3 primary_v2_look_20261020 run files and video/storytime-song/scripts/render.mjs).
+- HEAD is unchanged. No commit was made.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 4: Section Builder UI [phase_base_sha: e27a8b69]
+commits: none
+tests_run: PROJECT_TSC exit 0; GREEN_TEST_COMMAND (Phase 4) plus gap file exit 0 (5 files); npm run lint equals the base list (exit 1, 2 errors, 4 warnings in 4 base files); dashboard diff 84e9b3a1..HEAD 0 paths; scope checks and RESIDUE_CHECK pass; the other gates are cited from phase-acceptance-p4-84e9b3a1.json
+files_changed: measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p1-f23a043d.json, phase-acceptance-p2-f9e16b2c.json, phase-acceptance-p3-4a9c5aae.json, phase-acceptance-p4-84e9b3a1.json (each: one track_base_sha key and one evidence line), and the new phase-acceptance-p4-96e40e58.json and .log
+plan_updates: none
+known_failures: none blocking; nonblocking N1 to N3 above
+handoff: Use track_base_sha 97613aa193465d23291635c9b81dcce5b27ea6b8 in the next final-acceptance run (the draft used 8151159c, the third track commit; see the track_base_sha section). Final acceptance binds Phase 4 to phase-acceptance-p4-96e40e58.json, which supersedes phase-acceptance-p4-84e9b3a1.json. Commit the six result files by explicit path. The later commit then changes only paths under measure/runs/<track>/, which the contract covers. Add one evidence line to plan.md Manual Verification that names the 96e40e58 result (a covered plan edit). F1 of the draft (four EDQUOT failures in storytime-print-step-system.test.ts, outside this track) is not part of this result and needs its own decision. No product decision is needed here.
+END_MEASURE_AGENT_RESULT

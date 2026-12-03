@@ -4,6 +4,7 @@
   "track": "advanced_layout_component_customization_20260408",
   "phase": "Phase 4: Section Builder UI [phase_base_sha: e27a8b69]",
   "baseline_sha": "e27a8b69d62b39efdf2375afabcf96b04d82c481",
+  "track_base_sha": "97613aa193465d23291635c9b81dcce5b27ea6b8",
   "phase_base_sha": "e27a8b69d62b39efdf2375afabcf96b04d82c481",
   "role_base_sha": "84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc",
   "audited_head_sha": "84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc",
@@ -44,7 +45,8 @@
     "Rating of the reviews. Review A: agree, 5. It found the stored-order crash (F1) and proved the fix with a failing-first row. I re-ran its gap and page rows. Review B: agree, 4. Its source-based F4 re-rating to nonblocking holds, because no wrong output or data loss is shown. I re-ran both self-checks and two refusals. It did not reproduce a bypass. Review C: agree, 5. Its withdrawal of F1 matches my gap-test run, and the artifacts are unchanged. UX browser: agree, 5. The rerun summary and PNGs match the committed ones, my reading of three PNGs matches its description, and F3 is a real Thai hazard.",
     "Ports. Baseline ports at the start: 22, 53, 631, 3221, 3389, 10086, 31888, 34223, 36609, 37531, 38307, 41497, 42400, 55433. My only server used port 45927, and it closed. At the end the set differs by 42400 gone and 45104 new. Port 45104 belongs to another project (next-server, cwd lending-desk-bench, started after my jobs). No port that I opened remains.",
     "Git state at the end: HEAD is unchanged. `git status --short` shows no tracked change from this phase or from this run. It shows 4 tracked modifications that existed before this run and belong to other work: three primary_v2_look_20261020 run files (review-b-s5-d2c2304c.json and .log, strategy-s5-8b27c9ea.log) and video/storytime-song/scripts/render.mjs. The dashboard shows only the two untracked files `dashboard/AGENTS.md` and `dashboard/raw.json`.",
-    "Thai: every file read was counted or filtered first. Every output passed through the perl Thai filter. No Thai text was printed, copied, or written. The two files that I wrote hold 0 Thai characters."
+    "Thai: every file read was counted or filtered first. Every output passed through the perl Thai filter. No Thai text was printed, copied, or written. The two files that I wrote hold 0 Thai characters.",
+    "Artifact contract fix on 2026-12-03: track_base_sha added for final acceptance; no gate re-run; verdict unchanged."
   ],
   "commands": [
     "git rev-parse HEAD (start and end)",

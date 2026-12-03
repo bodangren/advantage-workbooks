@@ -4,6 +4,7 @@
   "track": "advanced_layout_component_customization_20260408",
   "phase": "Phase 1: Schema Extension & Backward Compatibility Guard [phase_base_sha: 8151159c]",
   "baseline_sha": "8151159cca271e761c5ddd50fa35ab44a9ddf944",
+  "track_base_sha": "97613aa193465d23291635c9b81dcce5b27ea6b8",
   "phase_base_sha": "8151159cca271e761c5ddd50fa35ab44a9ddf944",
   "role_base_sha": "f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e",
   "audited_head_sha": "f23a043d2d737196c9ce78bd3a7c8f0b65ba5b8e",
@@ -29,7 +30,8 @@
     "Both new test files have zero Thai hits. No skip, todo, skipIf or only call was found. git diff --check reports no issue. All four completed tasks cite resolvable ancestor commits.",
     "A5: current-phase success claims match the actual command exits. Full lint is explicitly a base-list comparison, not an exit-0 claim. A3/A4/A6/A7 framework surfaces did not change.",
     "The applicable spec acceptance criterion for the schema passes. The renderer, generators, print, editor and final build criteria belong to later phases. Phase 1 does not claim byte-equality of rendered output from a new renderer.",
-    "The checkpoint role must cite this JSON and log for the gate results and artifact checks. It must also record the labeled pass_old and pass_new counts required by test-strategy.md section 4.6 and confirm equality. This acceptance did not read lesson JSON and did not run that count check. Cite the independent AI probe labels and the existing P1-D5 debt rows at measure/tech-debt.md:39-40. Keep the Manual Verification task open until the checkpoint record exists."
+    "The checkpoint role must cite this JSON and log for the gate results and artifact checks. It must also record the labeled pass_old and pass_new counts required by test-strategy.md section 4.6 and confirm equality. This acceptance did not read lesson JSON and did not run that count check. Cite the independent AI probe labels and the existing P1-D5 debt rows at measure/tech-debt.md:39-40. Keep the Manual Verification task open until the checkpoint record exists.",
+    "Artifact contract fix on 2026-12-03: track_base_sha added for final acceptance; no gate re-run; verdict unchanged."
   ],
   "commands": [
     "git rev-parse HEAD (start and end); git diff --name-only HEAD -- dashboard",

@@ -2,10 +2,6 @@
 
 This file tracks all major tracks for the project. Each track has its own detailed plan in its respective folder.
 
-- [~] **Track: Advanced Layout & Component Customization**
-  *Link: [./tracks/advanced_layout_component_customization_20260408/](./tracks/advanced_layout_component_customization_20260408/)*
-  Implement a drag-and-drop Section Builder in the lesson editor that lets content authors reorder, remove, and add activity sections per lesson. Adds three new printable activity types: auto-generated Crossword Puzzle, Word Search Grid, and Match-the-Image activity. All changes are stored in an optional `section_order` field on the lesson JSON; existing lessons without this field compile with the current fixed order unchanged.
-
 - [x] **Track: Test suite health: one TMPDIR for the whole dashboard suite, and the 3 known failures. Light card.** *(Created: 2026-11-29)* *(Completed: 2026-11-29)*
   *Link: [./tracks/test_suite_health_20261129/](./tracks/test_suite_health_20261129/)*
 
@@ -204,6 +200,11 @@ This file tracks all major tracks for the project. Each track has its own detail
   Specified a Supabase stack that does not exist and was never adopted. The monorepo runs a provider-neutral platform (Postgres + Drizzle via `@reading-advantage/db`, S3-compatible storage via `@reading-advantage/storage`, tRPC via `@reading-advantage/api`, first-party auth via `@reading-advantage/auth`), and direct `@supabase` imports are denylisted by architecture enforcement.
   **Replaced by:** `measure/tracks/workbook_content_versioning_20260711` in the **reading-advantage-monorepo** repo — "Workbook Publishing Platform and Ecosystem Import", which imports this repo as `apps/workbooks`.
   *Status: archived, not implemented (replaced by the monorepo track workbook_content_versioning_20260711); marker [ ] so no tool reads it as active (2026-11-28)*
+
+- [x] **Track: Advanced Layout & Component Customization** *(Completed: 2026-12-03)*
+  *Link: [./archive/advanced_layout_component_customization_20260408/](./archive/advanced_layout_component_customization_20260408/)*
+  *Implement a drag-and-drop Section Builder in the dashboard lesson editor that lets content authors reorder, remove, and add activity sections per lesson. Adds two new printable activity types: an auto-generated Crossword Puzzle and a Word Search Grid. All changes are stored in an optional `section_order` field on the lesson JSON; existing lessons without this field compile with the current fixed order unchanged.*
+  *Note: Final acceptance PASS at 96e40e58 (final-acceptance-96e40e58.json; the orchestrator role gate printed "PASS: final-acceptance gate passed" on 2026-12-03). Phase checkpoints ff076d32 (Phase 1), 89c421e6 (Phase 2), 2bc07f84 (Phase 3), and 554d21c8 (Phase 4). The binding phase acceptances are p1 f23a043d, p2 f9e16b2c, p3 4a9c5aae, and p4 96e40e58; the p4 result 96e40e58 supersedes phase-acceptance-p4-84e9b3a1.json, which stays as historical evidence. The adversarial coverage sits in the Red hostile rows of test-strategy.md section 8; no separate adversarial result file exists. Match-the-Image is deferred and stays in measure/tech-debt.md. Open items outside the gate are the review findings and limits in measure/tech-debt.md.*
 
 - [x] **Track: Interactive Digital Export (Blended Learning Expansion)** *(Completed: 2026-12-02)*
   *Link: [./archive/interactive_digital_export_20260408/](./archive/interactive_digital_export_20260408/)*

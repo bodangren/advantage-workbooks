@@ -1,0 +1,14 @@
+{
+  "track_id": "advanced_layout_component_customization_20260408",
+  "type": "feature",
+  "status": "done",
+  "created_at": "2026-04-08T12:00:00Z",
+  "updated_at": "2026-12-03T00:00:00Z",
+  "description": "Implement a drag-and-drop Section Builder in the dashboard lesson editor that lets content authors reorder, remove, and add activity sections per lesson. Adds two new printable activity types: an auto-generated Crossword Puzzle and a Word Search Grid. All changes are stored in an optional `section_order` field on the lesson JSON; existing lessons without this field compile with the current fixed order unchanged.",
+  "estimated_tasks": 29,
+  "actual_tasks": 34,
+  "deviation_notes": "Revised 2026-12-02 after spec review 4b40f097: real 13-section id list, partial-per-section mechanism, seeded generators, Red-first Phase 3, print check, light gates. Revised again 2026-12-02 after spec review r2 99f6e88d: primary comprehension header uses the parent section number, Match-the-Image deferred (tech-debt row), digital pin compares extracted entries, print check asserts one page per grid.",
+  "closeout_note": "Closeout 2026-12-03: final acceptance PASS at 96e40e58 (final-acceptance-96e40e58.json; the role gate passed). Phase checkpoints ff076d32 (Phase 1), 89c421e6 (Phase 2), 2bc07f84 (Phase 3), 554d21c8 (Phase 4). Binding phase acceptances: p1 f23a043d, p2 f9e16b2c, p3 4a9c5aae, p4 96e40e58; the p4 result 96e40e58 supersedes phase-acceptance-p4-84e9b3a1.json, which stays as historical evidence. The plan holds 34 completed tasks with commit SHA evidence. Match-the-Image stays deferred in measure/tech-debt.md. The open review findings and limits are in measure/tech-debt.md.",
+  "completed": "2026-12-03",
+  "completed_at": "2026-12-03T00:00:00Z"
+}

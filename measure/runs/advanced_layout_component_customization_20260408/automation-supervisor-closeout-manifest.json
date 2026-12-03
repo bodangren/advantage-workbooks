@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "track": "advanced_layout_component_customization_20260408",
+  "role": "closeout",
+  "date": "2026-12-03",
+  "pre_closeout_head": "96e40e5853fa68b14d8933253bc603bc9361706b",
+  "audits": {
+    "final_acceptance": {
+      "result_file": "measure/runs/advanced_layout_component_customization_20260408/final-acceptance-96e40e58.json",
+      "log_file": "measure/runs/advanced_layout_component_customization_20260408/final-acceptance-96e40e58.log",
+      "status": "pass",
+      "audited_head_sha": "96e40e5853fa68b14d8933253bc603bc9361706b",
+      "audited_head_equals_pre_closeout_head": true,
+      "role_gate": "PASS: final-acceptance gate passed (run by the orchestrator)",
+      "gates_rerun_by_final_acceptance": "PROJECT_TESTS retry exit 0, one run, 235 files and 4127 tests; PROJECT_TSC exit 0; PROJECT_LINT equals the base list and scoped ESLint on the 41 changed files exits 0; PROJECT_AUDIT exit 0, zero vulnerabilities; PROJECT_BUILD exit 0; GUARD_TEST_COMMAND exit 0 with 23 tests; REAL_COMPARE exit 0 with 73 files, 219 cases, real_mismatch 0; PRINT_CHECK exit 0 with C1 to C7 passing; BUILDER_CHECK cited from ux-browser-p4-84e9b3a1.json and not repeated"
+    },
+    "phase_acceptances": {
+      "phase_1": "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p1-f23a043d.json (PASS at f23a043d); checkpoint ff076d32",
+      "phase_2": "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p2-f9e16b2c.json (PASS at f9e16b2c); checkpoint 89c421e6",
+      "phase_3": "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p3-4a9c5aae.json (PASS at 4a9c5aae); checkpoint 2bc07f84; the result phase-acceptance-p3-5f950a63.json is inconclusive and is not binding",
+      "phase_4": {
+        "passing_results": [
+          "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p4-84e9b3a1.json (PASS at 84e9b3a1)",
+          "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p4-96e40e58.json (PASS at 96e40e58)"
+        ],
+        "supersession": "The binding Phase 4 result is phase-acceptance-p4-96e40e58.json. It carries the field supersedes = phase-acceptance-p4-84e9b3a1.json and audits the same HEAD. The earlier result 84e9b3a1 stays as historical evidence.",
+        "checkpoint": "554d21c8"
+      }
+    },
+    "track_base_sha": "97613aa193465d23291635c9b81dcce5b27ea6b8",
+    "artifact_contract_fix": "On 2026-12-03 the four earlier passing phase results each gained the field track_base_sha = 97613aa193465d23291635c9b81dcce5b27ea6b8 and one evidence line. No gate was re-run and no verdict changed. The closeout commit holds those four edits.",
+    "phase_4_closing_prerequisites": [
+      "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p4-96e40e58.json",
+      "measure/runs/advanced_layout_component_customization_20260408/final-acceptance-96e40e58.json"
+    ]
+  },
+  "plan_state": {
+    "total_tasks": 34,
+    "checked_tasks": 34,
+    "in_progress_tasks": 0,
+    "space_tasks": 0,
+    "human_gated_tasks": 0,
+    "human_gated_tasks_without_owner": 0,
+    "a5_false_claim_check": "The grep for PASS=, FAIL=0 and all-checks-pass phrases in plan.md has no hit; the final acceptance checked A5 clean at 96e40e58",
+    "a6_registry_check": "The archived registry note names the final acceptance result, the four phase checkpoints, the binding Phase 4 result, the deferred Match-the-Image activity, and the adversarial state (the coverage sits in the Red hostile rows of test-strategy.md section 8; no separate adversarial result file exists). It makes no adversarial-pass claim and no overstatement."
+  },
+  "commands": [
+    "git rev-parse HEAD -> 96e40e5853fa68b14d8933253bc603bc9361706b (equals the final acceptance audited_head_sha)",
+    "grep -rIn 'measure/tracks/advanced_layout_component_customization_20260408' over the repository before the move (A9 scan)",
+    "git mv measure/tracks/advanced_layout_component_customization_20260408 measure/archive/advanced_layout_component_customization_20260408",
+    "python3 -m json.tool measure/archive/advanced_layout_component_customization_20260408/metadata.json",
+    "TMPDIR=/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true TMPDIR=/tmp npx vitest run' (after the move; summary in closeout-tests-summary.txt)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/Workbooks --track advanced_layout_component_customization_20260408",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/Workbooks --role closeout --track advanced_layout_component_customization_20260408 --result-file closeout-96e40e58.json --log-file closeout-96e40e58.log"
+  ],
+  "metadata": {
+    "status": "done",
+    "completed": "2026-12-03",
+    "updated_at": "2026-12-03T00:00:00Z",
+    "actual_tasks": 34,
+    "description_aligned_with_spec": "The description names the two delivered activity types. Match-the-Image is deferred by the spec and stays in measure/tech-debt.md. The same description sits in the archived registry entry.",
+    "note": "The closeout checker (metadata_closeout_feedback) and the closeout contract require status done plus a completed date string. status is done."
+  },
+  "registry": {
+    "removed_from_active": true,
+    "archived_entry": "measure/tracks.md, Archived Tracks, link ./archive/advanced_layout_component_customization_20260408/",
+    "description_equals_metadata": true,
+    "other_entries_changed": false,
+    "in_progress_tracks_after_the_move": 0
+  },
+  "record_fixes": [
+    "measure/tech-debt.md:50 'acceptance PASS at 84e9b3a1' now reads 'acceptance PASS at 96e40e58, the re-check that supersedes 84e9b3a1' (final acceptance N7 and the Phase 4 result N1)",
+    "measure/tech-debt.md:50 the plan path in the source list now reads measure/archive/advanced_layout_component_customization_20260408/test-strategy.md (A9), and the row names the binding Phase 4 result file",
+    "measure/lessons-learned.md is unchanged and holds 50 lines; measure/tech-debt.md holds 50 lines"
+  ],
+  "a9_archived_path_references": {
+    "scan": "grep for the fixed path measure/tracks/advanced_layout_component_customization_20260408 before and after the move",
+    "hits_in_tests_scripts_support": [],
+    "hits_in_dashboard_tests_or_lib": [],
+    "hits_in_current_records": [
+      "measure/tech-debt.md:50 (prose path of the test strategy; updated to measure/archive/... in this closeout)"
+    ],
+    "hits_in_historical_text": [
+      "measure/runs/advanced_layout_component_customization_20260408/*.json and *.log (audit and role result text, historical)",
+      "measure/runs/interactive_digital_export_20260408/*.json (audit text of the other track, historical)",
+      "measure/archive/interactive_digital_export_20260408/automation-supervisor-closeout-manifest.json (the other track's left-out list, historical)"
+    ],
+    "fixes_applied": "none needed in tests: the repository has no tests/ folder and no measure/doctor.sh, so no test or script reads the plan at the old path. The only current record with the old path was the tech-debt prose path, now updated.",
+    "post_move_test_gate": "PASS after the move: 235 test files passed, 4127 tests passed, duration 1092.47 s, one run with no filter and no exclude; exit 0 (summary in closeout-tests-summary.txt)"
+  },
+  "retained_evidence": [
+    "measure/archive/advanced_layout_component_customization_20260408/ (spec.md, plan.md, metadata.json, test-strategy.md)",
+    "measure/runs/advanced_layout_component_customization_20260408/ (all files; final-acceptance-96e40e58.json and .log; every phase acceptance, review, adversarial, and UX result; phase-acceptance-p4-96e40e58.json and .log; closeout-96e40e58.json and .log; closeout-tests-summary.txt)"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifacts to delete. Nothing was deleted. The final acceptance evidence and this closeout evidence are preserved."
+  },
+  "left_out_of_commit": [
+    "dashboard/AGENTS.md",
+    "dashboard/raw.json",
+    "--help",
+    "-.png",
+    "measure/runs/primary_v2_look_20261020/",
+    "measure/runs/storytime_*",
+    "measure/runs/green-s5g7-manifest.txt",
+    "video/",
+    "other tracks' files"
+  ],
+  "open_items_outside_the_gate": [
+    "measure/tech-debt.md holds the open review findings and limits of Phases 1 to 4, the deferred Match-the-Image activity, and the Phase 4 row with the acceptance paths",
+    "final acceptance N2: the Phase 1 historical result blocks use invalid status values, and the old format finding has no debt entry",
+    "final acceptance N5: the chosen final reviewer family is also the Review A family, an independence routing exception",
+    "phase acceptance p4 N2: the track base SHA differs between the earlier and the latest final acceptance records; the corrected value is 97613aa1",
+    "phase acceptance p4 N3: the carried Phase 4 findings N2 to N9 are already in the tech-debt Phase 4 row",
+    "the date nits of 2026-12-04 in plan.md:153 and in one Phase 3 acceptance edit stay open",
+    "safe-push runs after closeout; this role did not push"
+  ],
+  "facts_changed": [
+    "Track advanced_layout_component_customization_20260408 moved from active to archived and is marked done (2026-12-03)",
+    "The registry description and the metadata description no longer name the deferred Match-the-Image activity"
+  ]
+}

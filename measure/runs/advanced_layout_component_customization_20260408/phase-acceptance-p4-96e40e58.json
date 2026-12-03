@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 4: Section Builder UI [phase_base_sha: e27a8b69]",
+  "baseline_sha": "e27a8b69d62b39efdf2375afabcf96b04d82c481",
+  "track_base_sha": "97613aa193465d23291635c9b81dcce5b27ea6b8",
+  "phase_base_sha": "e27a8b69d62b39efdf2375afabcf96b04d82c481",
+  "role_base_sha": "96e40e5853fa68b14d8933253bc603bc9361706b",
+  "audited_head_sha": "96e40e5853fa68b14d8933253bc603bc9361706b",
+  "supersedes": "phase-acceptance-p4-84e9b3a1.json",
+  "status": "pass",
+  "summary": "Phase 4 passes the light gate again at HEAD 96e40e58, the HEAD after both checkpoint commits. No dashboard byte changed since 84e9b3a1. The checkpoint commits change only records, and I reviewed each changed file. The three cheap gates agree with the 84e9b3a1 run. No wrong-output finding remains. This result is the one passing Phase 4 result for final acceptance.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [D] Plan.md Manual Verification evidence cites phase-acceptance-p4-84e9b3a1.json only. The binding result is now phase-acceptance-p4-96e40e58.json. Add one evidence line that names it. Plan.md is a covered evidence file, so the edit needs no new audit.",
+    "N2 [D] Record note: final-acceptance-96e40e58.json used 8151159c as its track_base_sha. That commit is the third commit of this track (the strategy commit and the Phase 1 phase base). The parent of the first commit of the track is 97613aa1, and this result uses that value. Use one value in the next final-acceptance run. The choice changes no covered-path outcome (see evidence).",
+    "N3 [D] The carried findings N2 to N9 of the 84e9b3a1 result are already in measure/tech-debt.md, Phase 4 row, items 11 to 18. They need no new entry. Spec finding N1 is fixed in spec.md line 178."
+  ],
+  "evidence": [
+    "HEAD: git rev-parse HEAD gave 96e40e5853fa68b14d8933253bc603bc9361706b at the start and at the end. The audited HEAD equals HEAD.",
+    "track_base_sha: `git log --reverse --format=%H --grep='track_id: advanced_layout_component_customization_20260408'` gives bf746f25aa6b03b0b48452c06dfddfc0428688b5 as the first commit that names the track (measure(spec) of 2026-12-02 13:45). `git rev-parse bf746f25~1` gives 97613aa193465d23291635c9b81dcce5b27ea6b8 (a commit of interactive_digital_export_20260408). That value is track_base_sha. The Track scope rule counts 99f6e88d and 6d9fabe6 (also interactive_digital_export_20260408) in 97613aa1..8151159c as commits of another track, so they are skipped.",
+    "Why not 8151159c: it is the third track commit (bf746f25, 015c76cb, 8151159c). The three commits change measure/tracks.md, plan.md, spec.md, test-strategy.md, metadata.json, the spec-review runs, tech-debt.md, and tech-debt-archive.md. Every path is under the track folders or was changed by later track commits too, except measure/tracks.md. No commit after 84e9b3a1 changes tracks.md. So the choice does not change the coverage outcome.",
+    "F2 fix: the four earlier passing results now carry `track_base_sha` 97613aa193465d23291635c9b81dcce5b27ea6b8 (phase-acceptance-p1-f23a043d.json, phase-acceptance-p2-f9e16b2c.json, phase-acceptance-p3-4a9c5aae.json, phase-acceptance-p4-84e9b3a1.json). Each edit adds one key after baseline_sha and one last evidence line, 'Artifact contract fix on 2026-12-03: track_base_sha added for final acceptance; no gate re-run; verdict unchanged.' `python3 -m json.tool` exit 0 for each. A semantic compare against the HEAD copy shows only that key and that line changed, and `git diff --numstat` gives 3 added and 1 deleted lines per file. Thai count 0 for each. The inconclusive phase-acceptance-p3-5f950a63.json is unchanged.",
+    "F3 fix: this result audits 96e40e58, which equals HEAD. `git diff --name-only 84e9b3a1 HEAD -- dashboard` lists 0 paths, and `git diff --name-only HEAD -- dashboard` lists 0 tracked changes. `git diff --name-only 84e9b3a1 HEAD` lists lessons-learned.md, tech-debt.md, spec.md, plan.md, and 17 files under measure/runs/<track>/. The three paths outside the plan and evidence exception (lessons-learned.md, tech-debt.md, spec.md) are reviewed below.",
+    "Prerequisites: Review A, Review B, Review C, and the UX browser result target 84e9b3a1. No dashboard byte changed since, so they still apply. The only commits after them are 554d21c8 (measure(runs): reviews, browser review, phase acceptance) and 96e40e58 (measure: checkpoint records). Both touch only measure/ records. This result names both as allowed later commits.",
+    "Checkpoint diff, spec.md: line 178 now reads: `npx tsc --noEmit`, `npm run test:run`, and `npm run build` pass; `npm run lint` lists no problem beyond the base list of `test-strategy.md` section 2 (2 errors and 4 warnings in 4 files outside this track). This is the fix that N1 asked for. `git diff --numstat` shows 1 line added and 1 deleted. The lint run at this HEAD gives exactly that list.",
+    "Checkpoint diff, tech-debt.md: 1 line changed (the Phase 4 row; 1 added, 1 deleted). The row now holds the 10 earlier items plus items 11 to 18, which are N2 to N9 of the 84e9b3a1 result (process note, Thai hazard, weak assertions, script hardening, route and drag coverage, keyboard and states, screenshot framing and labels, record nits). The Sources and Fix lists name the acceptance file and map the new items. `wc -l measure/tech-debt.md` gives 50, Thai count 0. tech-debt-archive.md is unchanged.",
+    "Checkpoint diff, lessons-learned.md: 4 lines added and 4 deleted. The 4 deleted lines are two pairs (the two deps_refresh_20261121 lessons and the two storytime_song_video_20261022 lessons). Each pair is now one merged line that holds the full old text of both lines as items (1) and (2). Nothing is lost. Two new lines are added for this track: the type-safe prop comparison (Review A F1 and Review C F1) and the checker format for dispositions. `wc -l measure/lessons-learned.md` gives 50, Thai count 0. Wording nit: the last new line reads 'the checker own format'.",
+    "Checkpoint diff, plan.md: 9 lines added and 2 deleted. The Phase 4 heading gains [checkpoint: 554d21c8], and phase_base_sha e27a8b69 is unchanged. Manual Verification changes from [~] to [x] with (commit 554d21c8) and 7 evidence lines: the acceptance result, builder-check-p4-summary.json with the PNG paths, ux-browser-p4-84e9b3a1.json with port_38601_closed: yes, the coverage label 100 with PROJECT_BUILD exit 0, DND_LIB_CONTROL exit 0 with THAI_CONTROL_P4 count 1, the 7.8 scope diff (11 paths), and mutant_rows 54 with mutants_survived 0 in the Red log. Every cited value matches my 84e9b3a1 run and this re-check. No evidence line states a test count. 554d21c8 follows the Phase 3 convention (the reviews and acceptance commit is the checkpoint). Every other Phase 4 task still carries [x] with its commit.",
+    "Cheap gates re-run at 96e40e58, each in ONE heavy-run: PROJECT_TSC (`npx tsc --noEmit`) exit 0. GREEN_TEST_COMMAND (Phase 4) plus components/lesson-editor/__tests__/SectionBuilder-gap.test.tsx, --maxWorkers=1: exit 0, 5 files passed, 68 tests passed, no skipped, no failed. `npm run lint` exit 1 with 6 problems (2 errors, 4 warnings) in the 4 base files (plan-level-bank-5-9.test.ts, quest-cover-template.test.ts, app/review/sheet/[book]/page.tsx, vitest-jest-dom.d.ts), so it equals the base list.",
+    "Cited from phase-acceptance-p4-84e9b3a1.json (no dashboard byte changed, so each holds): PROJECT_TESTS exit 0 (235 files, one run, no filter, no exclude); PROJECT_COVERAGE exit 0 with `line coverage of SectionBuilder.tsx: 100`; eslint --max-warnings 0 exit 0 on the 11 added or changed code files; PROJECT_BUILD exit 0 with only `?? dashboard/AGENTS.md` and `?? dashboard/raw.json` in `git status --short -- dashboard`; PRINT_DEFAULT_CMP exit 0 with port_45927_closed: yes and 0 print-check-p3- changes; DND_LIB_GREP, SECURITY_GREP, SKIP_GREP_P4, THAI_GREP_P4, and ASCII_GREP_P4 exit 1 with their controls (DND_LIB_CONTROL exit 0, THAI_CONTROL_P4 count 1); PROJECT_AUDIT exit 0 with 0 vulnerabilities; BUILDER_CHECK from the UX rerun (exit 0, B1 to B7 pass, KB1 to KB3 fail as expected, page_errors 0, react_warnings 0, port_38601_closed: yes). `npm audit` was not repeated, because the checkpoint changed no package file.",
+    "Scope at HEAD: `git diff --name-status e27a8b69 HEAD -- dashboard` lists 11 paths, the 7.5 list plus the two named exceptions (types.ts, SectionBuilder-gap.test.tsx). `git diff --exit-code 8282e499 HEAD` on the five Red files exit 0 (byte-equal to red_sha). The diff of package.json and package-lock.json (root and dashboard), dashboard/lib, dashboard/templates, the save route.ts, useLessonEditor.ts, and measure/tracks.md lists 0 files. RESIDUE_CHECK exit 0 with no output.",
+    "A5: every Phase 4 plan claim, including the 7 new Manual Verification lines, matches reality. A3, A4, A6, A7 are not triggered: the diff since 84e9b3a1 changes no contract test, no filter, and not measure/tracks.md.",
+    "Spec criteria: unchanged from the 84e9b3a1 result, all Phase 4 criteria met. The lint criterion now reads as the plan reads, and the lint run agrees with it.",
+    "Review ratings carry over from the 84e9b3a1 result: Review A agree 5, Review B agree 4, Review C agree 5, and UX browser agree 5. The reviews target 84e9b3a1, and the dashboard is unchanged.",
+    "Ports and git state: this run started no dev server and no browser, so it opened no port. At the end `git status --short` shows my 4 edited JSON files, the 2 new files of this result, and the 4 tracked modifications of other work that existed before (3 primary_v2_look_20261020 run files and video/storytime-song/scripts/render.mjs). HEAD is unchanged and no commit was made.",
+    "Thai: every file read was counted or filtered first, every output passed through the perl Thai filter, and no Thai text was printed, copied, or written. The two files that I wrote hold 0 Thai characters."
+  ],
+  "commands": [
+    "git rev-parse HEAD (start and end)",
+    "git log --reverse --format=%H --grep='track_id: advanced_layout_component_customization_20260408'; git rev-parse bf746f25 bf746f25~1; git log bf746f25~1..8151159c; git diff-tree -r --root --cc --no-renames --no-commit-id --name-only bf746f25 015c76cb 8151159c",
+    "Edit of the four earlier phase-acceptance JSON files; python3 -m json.tool on each; python3 -I semantic compare against git show HEAD:<path>; git diff --numstat; grep -cP Thai range",
+    "git diff --name-only 84e9b3a1 HEAD -- dashboard; git diff --name-only HEAD -- dashboard; git diff --name-status 84e9b3a1 HEAD; git log 84e9b3a1..HEAD",
+    "git diff 84e9b3a1 HEAD for spec.md, plan.md, tech-debt.md (word diff), and lessons-learned.md (deleted and added lines), all Thai-filtered; wc -l and Thai count of both memory files",
+    "export TMPDIR=/home/daniebo/.cache/tmp; export HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400; heavy-run.sh -c 'cd dashboard && npx tsc --noEmit'",
+    "heavy-run.sh -c 'cd dashboard && CI=true npx vitest run <four Phase 4 files> components/lesson-editor/__tests__/SectionBuilder-gap.test.tsx --maxWorkers=1'",
+    "heavy-run.sh -c 'cd dashboard && npm run lint'",
+    "git diff --name-status e27a8b69 HEAD -- dashboard; git diff --exit-code 8282e499 HEAD -- <five Red files>; git diff --name-only e27a8b69 HEAD -- <package, lib, templates, route, hook, tracks.md>; git status --short -- primary secondary content",
+    "ss -ltn; git status --short"
+  ],
+  "changed_files": [
+    "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p1-f23a043d.json",
+    "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p2-f9e16b2c.json",
+    "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p3-4a9c5aae.json",
+    "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p4-84e9b3a1.json",
+    "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p4-96e40e58.json",
+    "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p4-96e40e58.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The GREEN_TEST_COMMAND plus gap file exits 0 at 96e40e58 and `git diff --name-only 84e9b3a1 HEAD -- dashboard` lists 0 paths, so the 84e9b3a1 behavior proof holds."},
+    {"axis": "test_meaning", "score": 4, "evidence": "mid-red-p4-e27a8b69.log keeps mutant_rows 54 with mutants_survived 0, and the weak rows of Review A F3 and F4 are in tech-debt.md item 13."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "This run edited only the four earlier acceptance JSONs and wrote two result files; each edit changed one key and one evidence line (numstat 3 added, 1 deleted)."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every claim has a command result in this file: tsc exit 0, lint equals the base list, 0 dashboard diff, and a semantic JSON compare per edited file."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The gap and page rows still exit 0 at 96e40e58 and the dashboard has 0 diff since its audited HEAD."},
+    {"reviewer_role": "review-b", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "Its F4 re-rating stands; the scripts are unchanged and the findings sit in tech-debt.md item 14."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "Its F1 withdrawal still matches the passing SectionBuilder-gap.test.tsx run at 96e40e58."}
+  ]
+}

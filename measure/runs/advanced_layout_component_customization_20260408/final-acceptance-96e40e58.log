@@ -1,0 +1,42 @@
+Final acceptance audit, second run: 96e40e5853fa68b14d8933253bc603bc9361706b.
+Baseline: 97613aa193465d23291635c9b81dcce5b27ea6b8.
+Role base: 96e40e5853fa68b14d8933253bc603bc9361706b.
+Four binding phase acceptances pass. Each has track_base_sha and role_base_sha. The baseline and audited HEAD ancestry checks pass.
+The first owned commit is bf746f25. Its parent is the corrected track baseline. Scope: 60 owned commits, 2 other-track commits skipped, 195 paths.
+Latest binding result: phase-acceptance-p4-96e40e58.json, which supersedes phase-acceptance-p4-84e9b3a1.json. Its audited HEAD equals current HEAD. The new result reviews the three previously uncovered record paths. No dashboard path changed.
+F2 and F3 are closed. Semantic comparison confirms the four older result edits only add track_base_sha and the evidence line.
+
+Gate results:
+PROJECT_TESTS first run exit 1: 234 files pass, one fails. 4123 tests pass, four fail. X-parity, X-rule, X-fit and X-fit-write fail at storytime-print-step-system.test.ts:729 with write error -122 (EDQUOT). No track test fails.
+PROJECT_TESTS retry exit 0: 235 files pass, 4127 tests pass. One heavy-run, full suite, no filter or exclude. Both output streams were Thai-filtered. F1 is closed.
+df -h /tmp before and after retry: tmpfs 16G size, 12G used, 3.3G available, 79% used.
+Other gates below retain the results of the first run. HEAD and dashboard bytes are unchanged.
+PROJECT_TSC exit 0.
+PROJECT_LINT exit 1, exactly the base list (2 errors, 4 warnings). Scoped ESLint on all 41 changed code paths exit 0.
+PROJECT_AUDIT exit 0, zero vulnerabilities.
+PROJECT_BUILD --next-build exit 0. Dashboard status lists only untracked AGENTS.md and raw.json.
+GUARD_TEST_COMMAND exit 0, 23 tests pass.
+REAL_COMPARE exit 0, 73 files, 219 cases per archive, real_errors 0, real_mismatch 0.
+PRINT_CHECK exit 0, C1-C7 pass, K1-K4 fail as expected, port_3127_closed yes. Summary hash matches a75de91f9ef29c3cc396fcaf6ed4ed9bc70f3c6378e74a8a1528b15de3a264cc.
+BUILDER_CHECK not run again. ux-browser-p4-84e9b3a1.json proves its checks; the dashboard diff from that HEAD is empty.
+
+No pending task. All 34 completed tasks cite a valid ancestral commit.
+No package change. All 185 added paths other than PNGs in the corrected baseline range have zero Thai lines. Both template Thai lines remain byte-equal to the base.
+A5: no matching false-claim pattern. The plan records historical results and the correction to r3.
+A6: the strategy places adversarial coverage in Red hostile rows; the registry makes no adversarial-pass claim. It still names the deferred third activity.
+A9: no tests directory. No doctor script; project gates apply.
+The unrelated tracked changes and supplied four phase JSON edits remain. The audit changes no tracked file.
+HEAD remains unchanged. No port opened by this audit remains.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: track
+commits: none
+tests_run: PROJECT_TESTS retry pass; PROJECT_TSC pass; PROJECT_LINT base list matches; scoped ESLint pass; PROJECT_AUDIT pass; PROJECT_BUILD pass; GUARD_TEST_COMMAND pass; REAL_COMPARE pass; PRINT_CHECK pass; BUILDER_CHECK cited, not repeated
+files_changed: final-acceptance-96e40e58.json, final-acceptance-96e40e58.log
+plan_updates: none
+known_failures: none blocking; record and tech debt items in JSON
+handoff: Route to measure-closeout. Commit the four corrected phase result JSONs, the new Phase 4 JSON and log, and the final JSON and log. Cite the binding Phase 4 result in the plan. Align the registry and metadata description with the current scope, then archive.
+END_MEASURE_AGENT_RESULT
