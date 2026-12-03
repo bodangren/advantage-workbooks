@@ -1,0 +1,20 @@
+Review B narrow F4 re-check. Route openai/gpt-6.2-sol#high.
+Phase base 3ad57e6806e8650a13f524502e4d990939af0ff9; role base 5f950a6346974699778d03a35ebb9a4e1dcd231c; HEAD 641b3e2bff635617f22c416816a9b50db44eb2dd confirmed at start and end.
+The phase diff does not change dashboard/lib/activities or measure/tracks.md. No dashboard working-tree diff exists.
+F4 withdrawn. The renderer filters words before masking. It caps candidates at 40, trimmed word length at 35, and string definitions at 500 code units. The drop loop makes at most 39 regenerations. The unchanged generator limits placement attempts to 50 per entry. The regex has one suffix quantifier and no nested quantifiers.
+The remaining crossword filter and raw text work are linear. Word-search has a fixed grid and a linear scan, deduplication and placement pass, with an additional sort of the unique words.
+Two nonblocking gaps remain. Non-string definitions can still throw at maskAnswerInDefinition, but the render route catches the error and returns a generic 500. The stress test exercises both input sizes but specifies a five-minute timeout and does not assert elapsed time. F1-F3 are unchanged.
+One heavy-run completed with exit 0 using the four supplied focused test files. Vitest 5.1.2: 4 test files, 75 tests passed, 13.59 seconds. No print check ran. No extra probes ran.
+Detailed evidence and caveats are in review-b-p3-641b3e2b.json. No code, test, plan or registry file was edited.
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]
+commits: none
+tests_run: one heavy-run, four focused Vitest files, 75 tests passed, exit 0 (13.59 s); no print check
+files_changed: review-b-p3-641b3e2b.json, review-b-p3-641b3e2b.log
+plan_updates: none
+known_failures: none blocking; invalid definition handling and stress timing proof have nonblocking gaps
+handoff: F4 withdrawn. Pass the narrow security gate. Keep F1-F3 nonblocking and route the two follow-up gaps to debt.
+END_MEASURE_AGENT_RESULT

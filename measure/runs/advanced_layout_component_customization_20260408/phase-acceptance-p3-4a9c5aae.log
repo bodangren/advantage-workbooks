@@ -1,0 +1,58 @@
+Phase acceptance PASS at 4a9c5aaeb85fefaa1a1b9a7ed77130c12379748c
+
+Phase 3 passes the light gate at the audited HEAD. All behavior gates pass, and the print summary is byte-equal. No wrong user output was found. The lint wording and other nonblocking findings go to tech debt.
+
+Evidence:
+- HEAD and phase base confirmed. Reviews A, B and C target HEAD. Strategy 6.19 uses Red hostile rows instead of a separate adversarial role.
+- All three current reviews have status pass and audited_head_sha 4a9c5aaeb85fefaa1a1b9a7ed77130c12379748c. Strategy 6.19 assigns adversarial coverage to the Red hostile rows. The Red log records 55 reference mutants and 14 guard mutants killed.
+- Review C reuses the visual check in review-c-p3-5f950a63.json. The exact intervening diff changes no template, partial, style, print script or answer-key source. Review C independently ran the live print check at HEAD. The prior Thai-free visual inspection covers all 18 crossword pages.
+- GUARD_TEST_COMMAND: 1 file, 23 tests, exit 0. GREEN_TEST_COMMAND with clue-mask and crossword-fit: 8 files, 123 tests, zero skipped, exit 0. P3_AFFECTED_TESTS: 26 files, 350 tests, exit 0. No affected test file was opened.
+- Byte-equality result: guard hash SHA-256 08866406e41f09777d870935c949137a883c939a0b6ca98669da2dc53fe50034. The three guard files equal 5f9f5ebc; all 13 Red files equal dc77bda9. Both git diff --quiet checks exit 0.
+- Red log (historical): guard_keys: 17, branch_total_primary: 79, branch_hit_primary: 79, branch_total_secondary: 42, branch_hit_secondary: 42. Its hash_file_sha256 matches the current file.
+- REAL_COMPARE: before and after exit 0, real_lesson_files: 73, real_cases: 219, real_errors: 0, real_mismatch: 0, cmp_exit: 0. Both render trees are exact Git archives, with shared installed dependencies. Tracked dashboard matches HEAD.
+- Print-check summary signals: PRINT_CHECK exit 0; C1-C7 all true for 18 lessons across three looks (126 checks). checks_failed: 0, controls_failed_as_expected: 4, K1-K4 fail (expected), pages_total: 61, port_3127_closed: yes. Independent ss grep returns 1.
+- Print-check summary byte-equality: cmp exits 0; both summaries SHA-256 a75de91f9ef29c3cc396fcaf6ed4ed9bc70f3c6378e74a8a1528b15de3a264cc. Eight scratch screenshots exist; none were opened. This proves identical measured values, not identical pixels.
+- Print layout: each look has the same crossword dimensions and measured width/height (mm): main 22x24 126.5/138; big 26x32 119.6/147.1; Synthetic 254 21x37 96.6/170.1; tall 15x27 76.3/137.1; token 6x1 48.3/8.3; wide 37x17 170/78.3. The content box is 170x245 in each.
+- Split report rerun: split_partials_checked 26, split_partials_one_line_diff 26, split_partials_other_diff 0, template_head_equal 1, template_tail_equal 1, secondary_key_tag_only_diff 1. The default HTML matches; the new templates move STEP comments and replace the icon numbers.
+- P3-D1 to D3: template-renderer.ts builds numbered, prefixed entries with a Set of known IDs; null and undefined default, empty array throws. Renderer tests cover order, omission, default, negative IDs and number slots. P3-D4 to D9: guard, split report, shared styles, escaping, cell numbering, STEP grep and affected tests pass.
+- P3-D10 to D16: scratch root and loopback server, filtered output, unchanged Thai-line hashes, empty activity behavior, deterministic seeds, three-variant byte comparison and live print checks. Review A verifies the fit and masking remediation independently; D4 real crossword-view comparison is Green-reported (73 files, 0 changed, 0 dropped).
+- P3-D17 and D18: secondary key flags follow the actual membership list. answerKeyEntry filters the five answer fields and returns null when no answer remains. The real compile route and print-export.ts call it unchanged. The answer-key test suite and affected tests pass.
+- Black-cell rule at spec.md:109: shared/crossword.html emits exactly <td class="black"></td> for empty cells. The background is white and the border is absent. White cells hold only numbers or nothing; activity tests and prior visual review verify the no-answer rule. The spec requires the class, not black ink fill.
+- Spec acceptance: schema validation is Phase 1; default bytes, list order and numbering, activity tables, deterministic reprint, digital exporter ignore behavior, and Paged.js print layout have live tests here. Drag, removal via the editor, persistence and preview debounce are Phase 4; the underlying rendering behavior passes now. Build and full track closeout are Phase 4.
+- STEP_GREP, TRIPLE_GREP, RANDOM_GREP_P3, SKIP_GREP_P3, THAI_GREP_P3, ASCII_GREP_P3 each exit 1 with no output. STEP control lists 26 partials; triple control has two existing hits; random control has two lines in the test; Thai control prints 1 for each template. HBS_FIND and RESIDUE_CHECK exit 0 with no output.
+- Thai-line SHA-256 equal at phase base and HEAD: primary 2709b6a3b28c09fc07b6b66d2b039578e847134ed16098fb12b469f64a8e6d07; secondary 298724e57f0b7ba15d5604a34acae02fd78cd9acf9dad5414bc8bff3514b9774. No lesson JSON or PNG opened.
+- Only dashboard/lib/document-wrapper/sections/answer-key.ts changes under document-wrapper. dashboard/lib/activities, exporters implementation, schema, app routes, package.json and package-lock.json have no phase diff. No framework surfaces or tracks registry change. A3, A4, A6, A7 are out of scope for framework checks.
+- PROJECT_TSC exit 0. PROJECT_LINT exit 1 with the exact four base paths and 2 errors, 4 warnings. ESLint on all 20 supported changed code files exits 0 with --max-warnings 0. ESLint with every changed dashboard file literally named exits 1 with 31 unsupported HTML/JSON configuration warnings. PROJECT_AUDIT exit 0, found 0 vulnerabilities.
+- A5: plan has no pinned test counts. All 11 closed tasks cite valid ancestor commits. Manual Verification is the single open task. The prior false r3 fit claim is explicitly corrected in the r7 plan. Current gate claims are supported by independent checks including the full suite.
+- PROJECT_TESTS: 230 files, 4059 tests, 0 failed, 0 skipped, exit 0; duration 1055.37 seconds. One unfiltered run with TMPDIR=/home/daniebo/.cache/tmp.
+- Final HEAD is 4a9c5aaeb85fefaa1a1b9a7ed77130c12379748c; the tracked dashboard and track plan match HEAD. No test-only exception was needed. Port 3127 remains closed.
+
+Nonblocking findings:
+- N1 [D] Plan and strategy lint wording names every changed file. ESLint reports 31 ignored HTML/JSON warnings when those paths are explicit. The 20 supported changed code files pass with zero warnings. Clarify the file types for the scoped ESLint gate.
+- N2 [D] Review B F1-F3: constrain print script scratch ownership and loopback URL; protect setup cleanup; residual external-request policy. The acceptance wrapper uses a scratch root, stops its server and removes its root. The current script aborts remote font requests.
+- N3 [D] Review A F11-F12: estimated block height is not a strict measured upper bound, and C7 has no horizontal clue rectangle measurement. The reserve and independent print fixtures pass; add the geometry check with the next tooling change.
+- N4 [D] Historical role-base label in the r5 log is inaccurate (Review A F13). The r3 plan claim has a correction, and the current fix commits and audits identify the correct HEAD. Review A F16 also notes that the r6 commit subject repeats the r5 subject.
+- N5 [D] P3-D11 specified a Claude Green route. The actual Green route was Muse with explicit orchestrator filtering permission. The Thai hash comparisons pass. Align the routing record with the approved exception.
+
+Commands:
+- git rev-parse HEAD 3ad57e68
+- git diff --name-status 3ad57e68..HEAD; git log --format=%h 3ad57e68..HEAD; git diff --quiet HEAD -- dashboard measure/tracks/advanced_layout_component_customization_20260408
+- All plan Phase 3 commands in individual heavy-run invocations with HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp; output captured, Thai-filtered, and stored under ~/.cache/alc-p3-pa2/. npm audit unwrapped.
+- GUARD_TEST_COMMAND; GREEN_TEST_COMMAND plus section-order-clue-mask.test.ts and section-order-crossword-fit.test.ts; P3_AFFECTED_TESTS grep and explicit run; PROJECT_TSC; PROJECT_LINT; npx eslint all changed dashboard files and repeat on supported code; PROJECT_TESTS full suite.
+- REAL_COMPARE: git archive 3ad57e68 and HEAD dashboard/lib dashboard/templates dashboard/package.json dashboard/tsconfig.json; run scratch real-run.tmp.mts against both; cmp -s the result manifests.
+- PRINT_CHECK: scratch print-job.py starts loopback server on 3127 with scratch WORKBOOKS_ROOT; unchanged node scripts/print-check-section-order.mjs; shutdown in finally; cmp and sha256sum summary; ss -ltn | grep 3127.
+- STEP_GREP, STEP_CONTROL, TRIPLE_GREP, TRIPLE_CONTROL, RANDOM_GREP_P3, RANDOM_CONTROL, SKIP_GREP_P3, THAI_GREP_P3, THAI_CONTROL, ASCII_GREP_P3, HBS_FIND, RESIDUE_CHECK; npm audit.
+- git diff --quiet 5f9f5ebc HEAD -- $(git diff-tree --no-commit-id --name-only -r 5f9f5ebc); same for dc77bda9; Thai-line grep and sha256sum for each template at base and HEAD; node ~/.cache/alc-p3-green/split-report.mjs; Python checks for plan commit ancestry and print summary values.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]
+commits: none
+tests_run: GUARD 23/23; GREEN 123/123; affected 350/350; REAL_COMPARE 219/219 byte-equal; PRINT_CHECK 126/126, K1-K4 fail as expected, summary cmp 0; TSC 0; LINT base 2 errors, 4 warnings; ESLint 20 supported code files exit 0; literal all paths exit 1 (31 unsupported warnings); audit 0 vulnerabilities; artifact greps and controls pass; PROJECT_TESTS 230 files, 4059 tests, exit 0
+files_changed: measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p3-4a9c5aae.json, measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p3-4a9c5aae.log
+plan_updates: none
+known_failures: base lint list and explicit HTML/JSON lint warning only; N1-N5 nonblocking; no wrong user output
+handoff: Checkpoint: cite this JSON and log at 4a9c5aae. Close Manual Verification with GUARD 23/23, REAL_COMPARE 73 files and 219 cases, 0 errors and mismatches, PRINT_CHECK 126/126 and 4 expected control failures, summary cmp exit 0, port closed, and PROJECT_TESTS 230 files/4059 tests exit 0. Record N1-N5 in tech debt (deduplicate existing entries). No product decision required.
+END_MEASURE_AGENT_RESULT

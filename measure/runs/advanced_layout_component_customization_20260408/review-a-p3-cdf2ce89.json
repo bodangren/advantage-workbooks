@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]",
+  "baseline_sha": "16cb11c32ea2fb1d3303ebedf16e4f6f94e805b0",
+  "phase_base_sha": "3ad57e6806e8650a13f524502e4d990939af0ff9",
+  "role_base_sha": "16cb11c32ea2fb1d3303ebedf16e4f6f94e805b0",
+  "audited_head_sha": "cdf2ce89f332a5b57c6632e703e0c34e9809d04b",
+  "status": "fail",
+  "summary": "F7 remains open. The estimate fits the original synthetic grid, but Paged.js splits its clues across two pages. F9 is closed. The targeted tests and type check pass.",
+  "blocking_findings": [
+    "F7 [Blocker] W5: dashboard/lib/template-renderer.ts:142-188 estimates rather than measures the full crossword block. The exact 20-word Synthetic 254 fixture with the short definition produces a 26 by 59 grid and 20 clues. The function reports 245 mm. The primary print render puts the grid and 11 clues on page 2 and the remaining 9 clues on page 3. This violates P3-D14 and the r3 requirement that the grid and clues share a page. The 7 pt number, inset, border, margins, and clue line wrapping can exceed the computed dimensions. The schema also permits enough clues to make cell_mm negative: a valid 140-item synthetic vocabulary emits -3.2775mm. Use a fit calculation or layout that accounts for actual print geometry and handles an input that cannot fit. Add a print regression for the exact 20-word input."
+  ],
+  "nonblocking_findings": [
+    "F10 [Nit] The Google Fonts abort in dashboard/scripts/print-check-section-order.mjs:203-204 makes the test deterministic, not the production network path. The secondary template still imports Google Fonts. The r3 log reproduces the failure with that path active. Record this remaining production risk as tech debt."
+  ],
+  "evidence": [
+    "HEAD at start and end: cdf2ce89f332a5b57c6632e703e0c34e9809d04b. Phase range: 3ad57e6806e8650a13f524502e4d990939af0ff9..cdf2ce89f332a5b57c6632e703e0c34e9809d04b. The prior review covers the phase through 16cb11c3. This review checks the exact remaining diff and the current plan.",
+    "One heavy-run completes with 8 files and 114 tests passed. The chained tsc --noEmit reports no errors. The default hash guard is included.",
+    "F7 arithmetic probe: WorkbookLessonSchema.safeParse succeeds for Synthetic 254 and both definitions from section-order-crossword-fit.test.ts. The grid is 26 by 59, with 12 across and 8 down clues. The short definition gives 2.939 mm cells and the 60-char definition gives 2.268 mm cells. Both use 7 pt and report total_mm=245. The 5 mm floor no longer prevents the estimated fit. A cell of this size is a usability concern for large grids; real lessons reach at most 19 by 19.",
+    "F7 actual print probe: renderMultipleLessons with type primary, wrapSingleLessonDocument with pageSize 210mm 285mm, local Paged.js, embedded fonts, and the same font abort as the gate. Chrome measures a 244.996 mm page area. No server, lesson file, or screenshot is needed.",
+    "Short definition: page index 1 contains the section header at y=0 (17.46 mm high), all 59 table rows at y=21.70 (176.55 mm high), and 11 clue items at y=202.25. The clue fragment ends at 244.11 mm. Page index 2 contains another clue fragment with 9 items (34.23 mm high). The original wrong page output remains.",
+    "Long definition: page index 1 contains the header, all 59 rows (147.75 mm high), and all 20 clue items. The clue block ends at 223.72 mm. This variant fits in primary, but the measured grid is taller than the estimated 133.8 mm.",
+    "clueLineCount is not an upper bound. A synthetic numbered clue with text 'WWW WWW WWW WWW WWW WWW WWW WWW WWW WW' (38 chars) wraps to 2 lines at both 8 pt and 7 pt. Chrome uses the actual embedded Merriweather font and the partial's 77 mm list width. The helper returns 1, because it ignores text width, the number prefix, and word wrapping.",
+    "Many-clue probe: build 140 distinct alphabetic words by concatenating prefixes and suffixes in order, then take the first 140. Prefixes: air back book bread break camp car cat class cloth day door down earth fire fish foot gold grass green hand head home horse house key light moon night rain road sea snow star sun tooth tree under up water wind wood work world. Suffixes: board ball box case coat craft field fish flower ground house light line man mark paper place plant room ship shop side stone time town walk way work yard. Use title Many English compound words and the same long definition. Schema validation succeeds. The actual generator places 138 clues, with 72 across and 66 down, in a 110 by 80 grid. The line counts are 144 and 132. The renderer emits a negative CSS cell size. The 20-word failure already establishes the blocker within P3-D14; this second probe establishes the missing bound for the broader schema.",
+    "The new fit tests at section-order-crossword-fit.test.ts:49-64 compare the estimate to the limit used in its own equation. They do not measure Chrome layout. The remaining tests check the rendered size in three looks. The full print gate fixtures do not include Synthetic 254.",
+    "clue_pt has no lesson-data injection path. crosswordFit assigns literal 8 or 7 at template-renderer.ts:162-172. crosswordView passes that number to the escaped expression at shared/crossword.html:24.",
+    "Default output remains equal: buildLessonSections keeps the default 13 ids, and prepareLessonData at template-renderer.ts:364 evaluates crosswordView only when crossword is listed. This fix changes no default template. The guard passes. The r3 log records REAL_COMPARE: 73 files, 219 cases, 0 errors, 0 mismatches, equal digests.",
+    "Print script: the two abort routes block only Google font hosts. They do not catch Paged.js exceptions from the remaining markup. The production template still requests Google CSS, so the test no longer exercises that race. The stage labels identify compile and main pagination. The optional dump flag writes the compiled HTML to the caller's specified path.",
+    "K4 still targets the clue block. The changed anchor accepts the opening div with its new style attribute, then inserts data-break-before before the closing angle bracket. C7 requires a table and positive clue count on its page; it fails on missing deliverables. The earlier review's missing-table and missing-clue probes apply to the unchanged C7 body. The saved r3 summary records K4 as an expected failure. Review C owns the gate rerun.",
+    "The saved print summary contains 3 projects, 12 lessons, 0 failed checks, 4 expected control failures, 48 pages, and 8 screenshot paths. No images were opened. This evidence applies only to the gate fixtures.",
+    "F9 withdrawn: plan.md:139-141 says lint equals the base list, and the r3 log records lint exit 1 with the same base list. The plan has no pinned test pass totals. The Manual Verification task at line 147 remains [ ]. The r3 plan claim at line 133 that Synthetic 254 fits one page is disproved by the actual browser probe.",
+    "The three guard files are byte-equal to 5f9f5ebc. The diff from dc77bda9 in the test folders shows only two additions, section-order-clue-mask.test.ts and section-order-crossword-fit.test.ts. No Red file changed.",
+    "Prior findings: F2 remains closed (counts in logs); F3 unchanged (main fixture size); F4 and F5 remain closed; F6 remains unchanged and has no new evidence. F8 is unchanged. F1 is already closed and the mask implementation did not change.",
+    "repo-graph callers finds no new fit symbols in the saved graph. Static git grep finds only the renderer and the new test as consumers. No existing export signature changes. Graph checkpoint: no-report-warranted; the graph predates the new symbols.",
+    "No orchestration framework or registry change triggers framework-wide checks. The review changes no tracked product, test, or plan file."
+  ],
+  "commands": [
+    "git rev-parse HEAD 3ad57e68; git diff --name-only 3ad57e68..HEAD; git diff 16cb11c3..HEAD -- dashboard (Thai-filtered); git diff --exit-code 5f9f5ebc..HEAD -- dashboard/__tests__/fixtures/section-order-hashes.json dashboard/__tests__/fixtures/section-order-lessons.ts dashboard/__tests__/section-order-regression.test.ts; git diff --name-status dc77bda9..HEAD -- dashboard/__tests__ dashboard/lib/exporters/__tests__",
+    "TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-answer-key.test.ts __tests__/section-order-print-rules.test.ts __tests__/section-order-clue-mask.test.ts __tests__/section-order-crossword-fit.test.ts lib/exporters/__tests__/section-order-ignored.test.ts --maxWorkers=1 && npx tsc --noEmit' (pipefail and Thai-filtered output)",
+    "dashboard/node_modules/.bin/tsx -e inline English-only schema, generator, sizing, and renderer probes for both Synthetic 254 definitions and the 140-compound input; exact input and outputs in evidence",
+    "dashboard/node_modules/.bin/tsx -e inline Chrome synthetic pagination probe: import chromium from playwright-core, renderMultipleLessons and wrapSingleLessonDocument, route unpkg to node_modules/pagedjs/dist/paged.polyfill.js, abort fonts.googleapis.com and fonts.gstatic.com, set PagedConfig.auto=false before the script, await document.fonts.ready and PagedPolyfill.preview, measure .pagedjs_page .pagedjs_area and .crossword-grid,.crossword-clues,.activity-keep .section-header by getBoundingClientRect and count tr/li (px multiplied by 25.4/96)",
+    "dashboard/node_modules/.bin/tsx -e inline Chrome font probe: use printFontFaceCss(), partial table CSS at width 170mm and Merriweather, measure li height divided by computed line-height at 8pt and 7pt; compare with clueLineCount",
+    "repo-graph callers ./graph.db crosswordFit; repo-graph callers ./graph.db clueLineCount; repo-graph callers ./graph.db renderLessonTemplate; git grep -l -e crosswordFit -e clueLineCount -- dashboard; parse print-check-p3-summary.json; git rev-parse HEAD; git diff --quiet HEAD -- dashboard measure/tracks/advanced_layout_component_customization_20260408"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/section-order-crossword-fit.test.ts",
+    "dashboard/lib/template-renderer.ts",
+    "dashboard/scripts/print-check-section-order.mjs",
+    "dashboard/templates/partials/shared/crossword.html",
+    "measure/runs/advanced_layout_component_customization_20260408/jr-green-p3-r3-16cb11c3.log",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-classic-content_big_workbook-p5.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-cq-content_big_workbook-p5.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-secondary-content_big_workbook-p5.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-secondary-content_big_workbook-p6.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-summary.json",
+    "measure/tracks/advanced_layout_component_customization_20260408/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The Chrome Synthetic 254 short-clue probe puts 9 of 20 clues on the next page."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The fit tests pass at section-order-crossword-fit.test.ts:49-64, but they compare an estimate with its own budget."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The r3 diff changes the four dashboard paths in the brief and their records."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The r3 log records real compare and gate passes, but the plan's Synthetic 254 fit claim contradicts measured pagination."}
+  ]
+}

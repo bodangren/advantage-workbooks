@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]",
+  "baseline_sha": "3ad57e6806e8650a13f524502e4d990939af0ff9",
+  "phase_base_sha": "3ad57e6806e8650a13f524502e4d990939af0ff9",
+  "role_base_sha": "5f950a6346974699778d03a35ebb9a4e1dcd231c",
+  "audited_head_sha": "5f950a6346974699778d03a35ebb9a4e1dcd231c",
+  "status": "inconclusive",
+  "summary": "A required review targets an earlier implementation. Acceptance stopped before the independent gates. This is a prerequisite failure, not a finding of wrong user output.",
+  "blocking_findings": [
+    "F1 [Blocker] prerequisite: Review B targets 704cb68760e6b17b0b69692de48c9bf6023e53f3, not the current HEAD. Four subsequent commits change implementation files in its scope. The test-only exception does not apply."
+  ],
+  "nonblocking_findings": [
+    "Review A reports F11 (fit estimate gap), F12 (missing automatic horizontal clue bounds check), and F13 (incorrect role-base label and historical r3 plan claim). Acceptance did not independently verify these findings.",
+    "Review B reports F1 (scratch root and loopback restrictions), F2 (cleanup on error), and F3 (remote requests) at the prior HEAD. Refresh their status in the required review."
+  ],
+  "evidence": [
+    "git rev-parse confirms the expected HEAD at entry and exit. git diff --quiet HEAD -- dashboard exits 0.",
+    "Review A and Review C target 5f950a6346974699778d03a35ebb9a4e1dcd231c, both with status pass.",
+    "Strategy 6.19 requires Review B and permits the Red hostile rows in place of a separate adversarial role. Review C records the live browser review at the current HEAD.",
+    "Commits 19b5dd8a, 5e266f4d, 1f18b157 and 23ee6246 change dashboard/lib/template-renderer.ts, dashboard/scripts/print-check-section-order.mjs or dashboard/templates/partials/shared/crossword.html.",
+    "The filtered diff from 704cb687 has no changed triple-stash expressions or registration helpers. It does change computed CSS values, clue data preparation and browser request handling. The latter is within the documented Review B scope.",
+    "A5: Review A F13 reports a false historical r3 plan claim. Acceptance must check and resolve this against the test evidence before a pass.",
+    "Print-check summary signals (Review C evidence only): 18 lessons, checks_failed: 0, controls_failed_as_expected: 4, pages_total: 61, port_3127_closed: yes. Acceptance PRINT_CHECK not run.",
+    "REAL_COMPARE (Review A cites Green): real_lesson_files: 73, real_cases: 219, real_errors: 0, real_mismatch: 0. Acceptance REAL_COMPARE not run.",
+    "Byte-equality result (Review A evidence only): hash guard passes, 219 real cases match. Acceptance guard and real comparison not run.",
+    "PROJECT_TESTS (Review A cites Green): 230 files, 4053 tests, exit 0. Acceptance PROJECT_TESTS not run.",
+    "Manual Verification remains [ ]. ss -ltn | grep 3127 returns no match."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 3ad57e68; git diff --quiet HEAD -- dashboard",
+    "git log --oneline 704cb687..HEAD; git diff --name-only 704cb687..HEAD; git diff --name-only 3ad57e68..HEAD",
+    "git diff 704cb687..HEAD -- dashboard/lib/template-renderer.ts dashboard/scripts/print-check-section-order.mjs dashboard/templates/partials/shared/crossword.html (Thai-filtered)",
+    "Read the plan gate table, Phase 3 tasks, spec and strategy 6.19 after Thai checks. Read current Review A and C, and prior Review B JSON after Thai checks.",
+    "ss -ltn | grep 3127; git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p3-5f950a63.json",
+    "measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p3-5f950a63.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (ra-quota phase-acceptance pick run_id 7385, --not-family claude --not-family muse; Red ran on claude-agent/sonnet#high, Green on opencode-go/muse-spark-1.3-contributor#high; Reviews A, B, C on openai/gpt-6.2-sol#high). Do not use the question tool; put any question in your result with your default. Never run the opencode or openchamber CLI.",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "Review C records 126 passing print checks, but acceptance did not run the gates."},
+    {"axis": "test_meaning", "score": 3, "evidence": "Review A records independent boundary probes, but acceptance did not independently run the tests."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The phase diff lists renderer, print templates, test files and Measure records, with no dependency changes."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "Review B targets 704cb687 rather than the required 5f950a63."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "The current HEAD matches the review and its recorded probes support the verdict; acceptance did not rerun them."},
+    {"reviewer_role": "review-b", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": false, "score": 3, "evidence": "The prior review covers 704cb687, but four later fix commits prevent use of its verdict for the current HEAD."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-sol#high (ra-quota review-c pick run_id 7376, --not-family claude --not-family muse --not-family mimo; Red ran on claude-agent/sonnet#high, Green on opencode-go/muse-spark-1.3-contributor#high).", "agreed": true, "score": 3, "evidence": "The current review records two live print runs and a browser inspection, but acceptance did not rerun them."}
+  ]
+}

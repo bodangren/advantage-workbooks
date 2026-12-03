@@ -1,0 +1,27 @@
+Review C remediation r5. Audit-only, with the PM light gate for wrong user output.
+phase_base_sha: 3ad57e6806e8650a13f524502e4d990939af0ff9
+role_base_sha: c746d4b8b7ad5ca563a85540b139c365d340dfca
+audited_head_sha: 5f950a6346974699778d03a35ebb9a4e1dcd231c
+HEAD matches at start and end. The dashboard tree matches HEAD.
+contract_applicability: applicable (strategy 6.19 and phase diff).
+
+PRINT_CHECK run1 and run2: each passes 126 checks across 18 lessons. K1-K4 fail as expected in each run. Both summaries match the committed summary byte for byte (SHA-256 a75de91f9ef29c3cc396fcaf6ed4ed9bc70f3c6378e74a8a1528b15de3a264cc). Each has pages_total 61, checks_failed 0, controls_failed_as_expected 4, and eight screenshots. K3 still requires C4 false after the injected empty page. K4 still requires C7 false after the forced break before the clues. The main lesson remains at the same index.
+
+Look run3: 126 checks pass, 58 lesson pages, 34 screenshots. The scratch script omits translations and saves each page HTML. All 76 saved HTML files have Thai count 0 before screenshot inspection. No committed PNG was opened. All 18 crossword pages have their header, grid and clue lists together. The 60-character token wraps inside the Across column in each look. Normal clues do not break mid-word in these fixtures. The grid and clue numbers remain readable. HTML directional-start comparison passes for all 18 grids. Grid cells contain only numbers or blanks. The minimum cell size is 4.59 mm. The secondary font import and earlier nits are unchanged.
+
+The partial contract remains applicable and passes. Five targeted test files pass 87 tests. Both parent templates and the answer-key implementation match the prior reviewed revision. Green reports full suite and REAL_COMPARE results separately; this review did not rerun those full gates.
+
+port_3127_closed: yes after each of the three jobs. Final ss -ltn | grep 3127 returns no output.
+No blocking or nonblocking findings in this round. The JSON contains the command list, exact screenshot indices and evidence.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates
+commits: none
+tests_run: PRINT_CHECK run1 and run2 each 126 checks pass, K1-K4 fail as expected; look run3 126 checks pass and 18 crossword screenshots inspected; targeted contract tests 87/87 pass
+files_changed: result JSON and log only
+plan_updates: none
+known_failures: none
+handoff: PM light gate passes at 5f950a63; no new wrong user output in tested fixtures; ready for orchestrator closeout
+END_MEASURE_AGENT_RESULT

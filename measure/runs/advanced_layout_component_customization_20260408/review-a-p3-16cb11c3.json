@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]",
+  "baseline_sha": "704cb68760e6b17b0b69692de48c9bf6023e53f3",
+  "phase_base_sha": "3ad57e6806e8650a13f524502e4d990939af0ff9",
+  "role_base_sha": "704cb68760e6b17b0b69692de48c9bf6023e53f3",
+  "audited_head_sha": "16cb11c32ea2fb1d3303ebedf16e4f6f94e805b0",
+  "status": "fail",
+  "summary": "F1 is closed. The targeted suite, type check, default byte guard, and clue placement checks pass. The new height floor can produce a grid taller than the print page.",
+  "blocking_findings": [
+    "F7 [Blocker] W5: dashboard/lib/template-renderer.ts:148-149 applies a 5 mm height floor even when the grid needs smaller cells. A schema-valid C1 synthetic lesson with 20 English vocabulary words and title Synthetic 254 renders a 26 by 59 grid at 5 mm per cell. The grid alone is 295 mm tall, beyond the 245 mm content box, before the header or clues. The pupil cannot receive the complete crossword on one page. This is a regression in the remediation lines and violates P3-D14. Remove the hard height floor when necessary for fit, or use a fit-safe layout. Add a regression for this input and long clues."
+  ],
+  "nonblocking_findings": [
+    "F8 [Nit] dashboard/lib/template-renderer.ts:124 masks unrelated words that start with the answer. For answer cat, A category of pet. becomes A ____ of pet. This can remove useful context, but it does not disclose the answer. Refine the mask to distinguish inflections from unrelated words.",
+    "F9 [Nit] The new plan evidence at the lint gate says lint passes. The r2 Green log records exit 1 with the same two errors and four warnings as the base. State that lint matches the base instead."
+  ],
+  "evidence": [
+    "HEAD at start and end: 16cb11c32ea2fb1d3303ebedf16e4f6f94e805b0. Exact phase range: 3ad57e6806e8650a13f524502e4d990939af0ff9..16cb11c32ea2fb1d3303ebedf16e4f6f94e805b0. The earlier audit covers the phase through 704cb687. This re-check covers the remaining diff.",
+    "One heavy-run exits 0. Seven files, 109 tests pass. The chained tsc --noEmit exits 0.",
+    "F1 withdrawn: the actual primary render of a schema-valid single-word lesson with definition Dog, a dog; (DOG) and dogs. dog prints ____, a ____; (____) and ____. ____. This covers case, inflection, repeated text, punctuation, and both ends.",
+    "Masking precedes generateCrossword at template-renderer.ts:170-171. The generator cuts the clue to 60 characters at crossword-generator.ts:160 and places entries from the words alone. A synthetic long definition confirms the initial answer is blanked before the cut. The same title remains the seed. The tests confirm equal printed cell maps in all three looks. The partial still uses escaped {{clue}}. The entire activities folder diff is empty.",
+    "Default output: buildLessonSections selects the first 13 ids at template-renderer.ts:49,65-66. prepareLessonData calls crosswordView only when ids includes crossword at line 334. The fix changes no other view and no default template. The hash guard passes. The r2 REAL_COMPARE line records 73 files, 219 cases, 0 errors and 0 mismatches, with equal digests.",
+    "The formula caps cells at 8 mm. The 37-column case overrides the 5 mm floor with 170/37 = 4.595 mm; the saved measurement is 170.0 by 78.3 mm. The 7 pt numbers and border fit within that cell, though writing space is small for pupils. The synthetic wide case is acceptable as a stress case, not a preferred size for young pupils.",
+    "F7 reproduction: use title Synthetic 254, CEFR C1, section_order [crossword], and these 20 words in order: internationalization, misunderstanding, characterization, intercommunication, environmentalism, responsibility, experimentation, photosynthesis, transportation, disappointment, classification, multiplication, congratulations, pronunciation, representation, understanding, administration, reconstruction, investigation, interpretation. Give each definition A word used in an English lesson. The schema accepts the lesson. The renderer emits --cw-cell:5mm for a grid with 26 columns, 59 rows, and 20 clues. Grid height is 295 mm; width is 130 mm. The old code at 704cb687 limited grid height to 150 mm.",
+    "A second synthetic probe uses the existing tall fixture words and seed Stress 254, with the 60-character definition A thing that people can often see in a book or in a picture. The 18 by 35 grid renders at 5 mm per cell. It has 20 estimated lines in the longer clue list. The sizing function's own estimate gives 175 + 22 + 10 + 100 = 307 mm. No browser measurement was made for these synthetic probes.",
+    "C6 now checks the title that belongs to the table and its header rectangle (print-check-section-order.mjs:262-265). C7 requires one unsplit crossword table and positive clue count on the grid page (lines 243-249,267-275). Direct synthetic calls to checkLesson: normal C1-C7 all true; missing table C2,C3,C6,C7 false; missing all clues C7 false; wrong header C6 false; clues on next page C7 false while C1-C6 true. C7 checks placement of present clues, not completeness against generator output or clue rectangles.",
+    "K4 injects a forced break before the main clue block at print-check-section-order.mjs:425 and requires C7 false. The synthetic split fixture proves that C7 fails independently. The saved browser summary records K4 fail (expected). K4 does not assert that C1-C6 remain true, but it is a real negative control for C7.",
+    "Print summary parsed independently: 3 projects, 12 lessons, 84 checks, 0 false checks, 4 expected control failures, 48 pages, and 8 screenshot paths exist. No images were opened. Review C owns the independent print rerun.",
+    "Guard files are byte-equal to 5f9f5ebc. The only test path difference from dc77bda9 is the new section-order-clue-mask.test.ts. No Red file changed. Manual Verification remains [ ].",
+    "Prior nonblockers: F2 fixed (pinned test counts removed); F3 unchanged (main fixture is 22 by 24, not 19 by 19); F4 fixed (matching header title required); F5 fixed (JSDoc added to three exports); F6 not demonstrated fixed (r2 log gives correct compare results but no evidence of a change to the scratch wrapper's exit handling). No prior nonblocker is re-raised.",
+    "repo-graph callers returned empty lists for the three documented renderer exports; the graph dates from November 30. Static callers include compile and render routes, print-export, and workbook-document-wrapper. No exported signature changed, and the default guard and type check pass. Graph not modified. Graph checkpoint: no-report-warranted; no utility defect established.",
+    "No orchestration framework or registry changes trigger framework-wide checks. No dev server started. No tracked file changed by this review."
+  ],
+  "commands": [
+    "git rev-parse HEAD 3ad57e68 704cb687; git diff --name-status 3ad57e68..HEAD; git diff 704cb687..HEAD -- dashboard (filtered); git diff --exit-code 5f9f5ebc..HEAD -- guard paths; git diff --name-only dc77bda9..HEAD -- dashboard/__tests__ dashboard/lib/exporters/__tests__; git diff --exit-code 3ad57e68..HEAD -- dashboard/lib/activities",
+    "TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-answer-key.test.ts __tests__/section-order-print-rules.test.ts __tests__/section-order-clue-mask.test.ts lib/exporters/__tests__/section-order-ignored.test.ts --maxWorkers=1 && npx tsc --noEmit' (pipefail, filtered output)",
+    "dashboard/node_modules/.bin/tsx -e synthetic schema-valid renderLessonTemplate and generateCrossword probes for masking and sizing; synthetic word pools and seeds in evidence",
+    "node --input-type=module -e direct checkLesson function probe with normal, missing-table, missing-clue, wrong-header and split-clue page data; Python parse print-check-p3-summary.json and check screenshot path existence",
+    "repo-graph callers for renderLessonTemplate, renderMultipleLessons and clearTemplateCache; git grep -l renderer callers; git rev-parse HEAD at end"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/section-order-clue-mask.test.ts",
+    "dashboard/lib/template-renderer.ts",
+    "dashboard/scripts/print-check-section-order.mjs",
+    "dashboard/templates/partials/shared/crossword.html",
+    "measure/runs/advanced_layout_component_customization_20260408/jr-green-p3-r2-704cb687.log",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-classic-content_big_workbook-p5.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-classic-content_big_workbook-p6.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-cq-content_big_workbook-p5.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-cq-content_big_workbook-p6.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-cq-content_main_workbook-p10.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-cq-content_main_workbook-p12.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-secondary-content_big_workbook-p5.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-secondary-content_big_workbook-p6.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-summary.json",
+    "measure/tracks/advanced_layout_component_customization_20260408/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "A valid 20-word synthetic lesson produces a 295 mm grid because template-renderer.ts:149 imposes a height floor."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The clue-mask tests pass in three looks, but the print fixtures do not cover the 59-row case."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation changes only the four named dashboard paths and their records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The targeted test exit, saved print summary and independent synthetic probes confirm the checks and expose the height defect."}
+  ]
+}

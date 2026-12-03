@@ -1,0 +1,26 @@
+Review A, Phase 3. HEAD matches 704cb68760e6b17b0b69692de48c9bf6023e53f3 at the start and end.
+Phase base 3ad57e6806e8650a13f524502e4d990939af0ff9.
+Green role base f9d71ba6825b687ec21e83d45ce27ccc7632870d.
+The review role base is the audited HEAD.
+One heavy-run: 6 test files, 103 tests pass; tsc exits 0.
+Guard and Red files match their commits. Independent split probe confirms 26 one-line changes and equal heads, tails, Thai lines and key region.
+Saved real compare: 219 lines each, no Thai, equal SHA-256 and cmp exit 0.
+Saved print summary: 3 projects, 12 lessons, 72 checks, 0 failures, 3 expected control failures and 8 screenshot files present.
+Synthetic clue probe: schema_accepts=true; primary_clue_count=1; primary_answer_word_in_clue=true; secondary_clue_count=1; secondary_answer_word_in_clue=true.
+F1 W3: valid source definition includes its own crossword answer. Renderer prints that answer in the clue in both templates. Route to Green.
+F2-F6: plan count pins, stale size claim, loose C6 header control, missing public JSDoc, and misleading REAL_COMPARE wrapper labels. Route to tech debt.
+Graph database stale; static callers checked. Graph checkpoint: no-report-warranted.
+Full findings, commands and evidence are in the adjacent JSON.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates
+commits: none
+tests_run: six-file Vitest gate 103/103, tsc exit 0; synthetic clue probe reproduces W3
+files_changed: review-a-p3-704cb687.json and .log only
+plan_updates: none
+known_failures: F1 valid crossword clue discloses its answer in both templates
+handoff: Green can fix F1 in one bounded round; F2-F6 are tech debt. Review C owns the print rerun.
+END_MEASURE_AGENT_RESULT

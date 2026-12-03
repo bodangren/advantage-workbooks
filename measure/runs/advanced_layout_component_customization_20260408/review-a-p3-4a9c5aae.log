@@ -1,0 +1,28 @@
+Remediation r7 closes F14 and F15. Both templates keep the useful clue after a long masked token. The independent suite and compiler pass. No new blocking finding applies.
+
+HEAD at the start and end is 4a9c5aaeb85fefaa1a1b9a7ed77130c12379748c. The exact phase range is 3ad57e6806e8650a13f524502e4d990939af0ff9..4a9c5aae. The prior review covers the phase through 641b3e2b; this re-check covers the four r7 paths.
+The single requested heavy-run chain passes 8 files and 123 tests, then tsc --noEmit. The test run takes 7.63 seconds. The guard is part of this run.
+F14 withdrawn: the schema-valid 546-character ha definition produces an actual numbered clue of 33 characters in both templates at HEAD and 5f950a63. The r6 clue has 7 characters. JSDOM finds exactly one clue li in each render and confirms the full expected numbered text at HEAD.
+Seven reconstructed definition probes cover separated 35-letter and two-letter repeats, a match crossing position 500 after the printed prefix, unbroken 35-letter and two-letter matches, and two harbor tokens. Each passes schema validation. All seven HEAD clues equal the 5f950a63 clues. Four reproduce the r6 loss, with current clue lengths 25, 20, 33, and 31 versus 4, 4, 6, and 4. The original inline probe source was not retained; these repeat the prior categories.
+The 356 reconstructed bounded fixtures all pass schema validation. All 356 crossword views equal both 641b3e2b and 5f950a63, and all meet the 4.5 mm cell floor, 170 mm width, and 237 mm estimated height. They cover 0 to 40 words, 0 to 500 definition characters, duplicates, whitespace, ineligible words, long words, Synthetic 254, and W/M clues.
+The JSDoc proof at template-renderer.ts:161-169 is valid for eligible words. The fixed literal has at most 35 letters. Each attempted start takes bounded work before the final word-character run. Each successful run consumes its matched text once; no suffix forces it to backtrack. Thus the work is linear in input length. The generator, unchanged since r6, uses definition.slice(0, 60) at crossword-generator.ts:160. Cutting the masked string at 500 preserves that prefix exactly for every retained candidate.
+Six 1,000,000-character definition probes take 0.259, 7.388, 0.911, 0.831, 17.898, and 1.103 ms in crosswordView. Patterns are spaced h, hahb, long h runs, a long ha token, separated ha, and hha. Every input is schema-valid and every result equals 5f950a63. The null definition probe returns an empty clue without an exception.
+F15 withdrawn: the spy at section-order-crossword-fit.test.ts:141-153 checks a nonempty call list and the exact word array from call zero against the first 40 of 41 distinct eligible words. It restores the spy in finally. The assertions at lines 127-136 measure the synchronous calls with Date.now and require each duration to be less than 3000 ms. No fake clock is active in this file. The prior 300-second timeout no longer substitutes for a duration assertion.
+The three guard files equal 5f9f5ebc and all 13 Red files equal dc77bda9. Both git diff --quiet exits are 0. The templates, partials, print script, and generator have no r7 diff. The tracked dashboard and track directory match HEAD. Manual Verification remains [ ] at plan.md:163.
+Plan.md lines 138, 145, 153, and 161 name the actual fix commit 7ace71e8 and Green log. The plan pins no test counts. The r7 scratch logs show 123 targeted tests, 23 guard tests, 4059 project tests, 0 real mismatches across 219 cases, and the base lint list. The print log has 126 passing check lines, 0 failed checks, 4 expected control failures, and port closure. The committed summary hash matches the logged hash. The separate D4 counts are Green-reported; I did not independently open lesson files or rerun print and project jobs.
+The strategy and Green routing log identify the Red and Green routes. The orchestrator permits the non-Claude review with Thai filtering. The template Thai-line counts remain one each at lines 1556 and 1236. No lesson JSON or PNG was opened.
+repo-graph callers finds no crosswordView or renderLessonTemplate symbols in the saved graph. Static git grep locates crosswordView in the renderer and fit test. There is no exported signature change. Graph checkpoint: no-report-warranted; the graph is stale, not defective.
+No framework-wide anti-pattern check applies because r7 changes no orchestration script, contract test, or registry. F16 is a prior historical nit outside r7. The two audit artifacts are the only repository writes by this role.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates
+commits: none
+tests_run: 8 files, 123 tests pass; tsc passes; 356 bounded comparisons, seven definition probes, six timing probes, both template renders pass
+files_changed: measure/runs/advanced_layout_component_customization_20260408/review-a-p3-4a9c5aae.json; measure/runs/advanced_layout_component_customization_20260408/review-a-p3-4a9c5aae.log
+plan_updates: none
+known_failures: none in r7 scope
+handoff: F14 and F15 closed. No new blocker. Manual Verification remains pending. The orchestrator can proceed to the manual gate.
+END_MEASURE_AGENT_RESULT

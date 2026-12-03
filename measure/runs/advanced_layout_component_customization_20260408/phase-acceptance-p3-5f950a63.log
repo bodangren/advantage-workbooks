@@ -1,0 +1,21 @@
+Acceptance prerequisite check: blocked.
+HEAD at entry and exit: 5f950a6346974699778d03a35ebb9a4e1dcd231c.
+Phase base: 3ad57e6806e8650a13f524502e4d990939af0ff9.
+Review B: 704cb68760e6b17b0b69692de48c9bf6023e53f3.
+Review A and C: current HEAD, pass.
+Review B requires a current result. Later changes are not test-only.
+The absence of a new triple-stash expression does not satisfy the prerequisite.
+No acceptance gate ran. No wrong user output was found or ruled out by this run.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]
+commits: none
+tests_run: none; stopped at prerequisite check
+files_changed: measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p3-5f950a63.json, measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p3-5f950a63.log
+plan_updates: none
+known_failures: Review B has a stale audited HEAD; no independent gate results
+handoff: Run Review B at 5f950a63 and rerun acceptance after it passes. Do not close Manual Verification from this artifact. The checkpoint must cite a passing acceptance artifact with print and byte-equality results. Check Review A F11-F13 and Review B F1-F3 before recording the remaining nonblocking findings in tech debt.
+END_MEASURE_AGENT_RESULT

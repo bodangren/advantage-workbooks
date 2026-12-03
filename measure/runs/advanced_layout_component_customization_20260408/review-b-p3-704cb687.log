@@ -1,0 +1,40 @@
+Phase base: 3ad57e6806e8650a13f524502e4d990939af0ff9
+Role base: 704cb68760e6b17b0b69692de48c9bf6023e53f3
+Audited HEAD: 704cb68760e6b17b0b69692de48c9bf6023e53f3
+Route: openai/gpt-6.2-sol#high
+
+HEAD matched at the start and end. The phase base is an ancestor of HEAD. The dashboard worktree diff was empty. Security applies per strategy 6.19 and the 61-path phase diff.
+
+Independent test run: one heavy-run with TMPDIR=/home/daniebo/.cache/tmp.
+CI=true npx vitest run __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-answer-key.test.ts --maxWorkers=1
+Vitest 5.1.2: 3 files passed; 73 tests passed; exit 0.
+R8, T3 and AK6 passed. The Red log records failing assertions at the base. No Red test or fixture changed from f9d71ba6 to HEAD.
+
+Data flow:
+- Both shared partials use escaped expressions. The crossword style value is numeric and quoted. The generators limit words to ASCII letters. The crossword generator passes plain clue strings.
+- template-renderer.ts:47-85 validates all ids against a Set. The renderer overwrites the computed list and generated activity details after spreading the lesson. The templates read this list.
+- Both API routes return fixed JSON errors. No invalid id enters returned HTML. Partial registration reads three fixed directories. All 28 tracked partials are regular files.
+- answer-key.ts:12-29 uses exact membership checks and returns null for unknown-only lists. The default input stays valid.
+- No application route, dependency, schema, generator, registry or lesson content changed in this phase. A2 and A6 have no applicable security-state change.
+
+Print tooling:
+- The recorded Green wrapper uses a scratch WORKBOOKS_ROOT and binds next dev to 127.0.0.1. Its EXIT trap stops the server process group.
+- Green print.txt records exit 0, 0 failed checks, 3 expected control failures and port_3127_closed: yes. The final passive port check found no listener. This review started no server.
+- F1 (nonblocking): the print script trusts its root and base URL arguments.
+- F2 (nonblocking): setup precedes the browser try/finally. The wrapper leaves its scratch root and dev.log.
+- F3 (nonblocking): the browser does not block all external requests. The secondary template imports external fonts.
+
+The canonical JSON contains file and line evidence. No extra scratch payload script was run. The existing defensive regression tests and static review supply the security evidence.
+Thai output filter applied. Each template has one Thai line. No lesson JSON or PNG was opened.
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]
+commits: none
+tests_run: One heavy-run, 3 focused files, 73 tests passed, exit 0; static data-flow and print-wrapper checks complete; no extra scratch payload script or dev server run.
+files_changed: measure/runs/advanced_layout_component_customization_20260408/review-b-p3-704cb687.json; measure/runs/advanced_layout_component_customization_20260408/review-b-p3-704cb687.log
+plan_updates: none
+known_failures: none blocking; F1-F3 are nonblocking print-tool risks.
+handoff: Security PASS at 704cb68760e6b17b0b69692de48c9bf6023e53f3. Route F1-F3 to tech debt. The existing R8, T3 and AK6 tests pass. No new lesson-driven injection path found.
+END_MEASURE_AGENT_RESULT

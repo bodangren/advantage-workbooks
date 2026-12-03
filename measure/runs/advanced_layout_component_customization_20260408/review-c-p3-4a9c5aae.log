@@ -1,0 +1,37 @@
+Review C r7: PASS
+Phase base: 3ad57e6806e8650a13f524502e4d990939af0ff9
+Role base: 641b3e2bff635617f22c416816a9b50db44eb2dd
+HEAD at start and end: 4a9c5aaeb85fefaa1a1b9a7ed77130c12379748c
+Contract applicability: applicable (strategy 6.19 and phase diff).
+The r7 dashboard diff contains only the renderer and crossword fit test. No template, partial, style, print script or route changed.
+PRINT_CHECK ran once in one heavy-run job with the partial contract tests. The scratch output is ~/.cache/alc-p3-rc7/run1/.
+print_check_exit: 0
+all_C1_C7_true: True
+looks: chibi-quest, classic, secondary
+lessons: 18 (including Synthetic 254 and Token Check Lesson in each look)
+checks: 126
+checks_failed: 0
+controls: K1-K4 fail (expected)
+controls_failed_as_expected: 4
+pages_total: 61
+summary SHA-256 (both files): a75de91f9ef29c3cc396fcaf6ed4ed9bc70f3c6378e74a8a1528b15de3a264cc
+cmp_exit: 0
+summary_differing_fields: none
+The measured printed output did not change. This is not a pixel comparison.
+partial_tests_exit: 0 (Vitest 5.1.2; 3 files, 58 tests passed)
+wrapper_exit: 0
+port_3127_closed: yes
+ss -ltn | grep 3127: no output, exit 1.
+The round reused the look evidence in review-c-p3-5f950a63.json. No screenshots were opened or captured separately.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]
+commits: none
+tests_run: PRINT_CHECK (126/126, four expected control failures); partial contract (58/58); summary byte comparison (pass)
+files_changed: review-c-p3-4a9c5aae.json, review-c-p3-4a9c5aae.log
+plan_updates: none
+known_failures: none
+handoff: PASS; no wrong user output found in the tested fixtures. The summary matches the committed bytes. Record the gate result at the audited HEAD.
+END_MEASURE_AGENT_RESULT

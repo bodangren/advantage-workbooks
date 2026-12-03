@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]",
+  "baseline_sha": "704cb68760e6b17b0b69692de48c9bf6023e53f3",
+  "phase_base_sha": "3ad57e6806e8650a13f524502e4d990939af0ff9",
+  "role_base_sha": "704cb68760e6b17b0b69692de48c9bf6023e53f3",
+  "audited_head_sha": "5f950a6346974699778d03a35ebb9a4e1dcd231c",
+  "security_applicability": "applicable",
+  "status": "fail",
+  "summary": "All 72 focused tests pass. The clue and style output remains escaped. The new crossword calculation lacks a resource limit for lesson input.",
+  "blocking_findings": [
+    "F4 [Blocker] (availability): dashboard/lib/template-renderer.ts:120-124,289-303 masks words before it applies the length limit and repeats full crossword generation without a fixed work budget. The vocabulary count and string lengths have no schema limits (workbook-schema.ts:3-8,91). The render POST calls this synchronous calculation with request data (app/api/render/route.ts:8,33). Excessive work can delay other renders or prevent the server from completing a render. Apply input limits before masking and cap the work for grid generation. Return a controlled error or a bounded puzzle if the budget is exhausted."
+  ],
+  "nonblocking_findings": [
+    "F1 [Major] (D, local print tooling): dashboard/scripts/print-check-section-order.mjs:125-159,314-345 still trusts the operator's root and base URL. The new dump option writes fixed filenames to its explicit directory but does not check scratch ownership. Keep the tool restricted to trusted operators and scratch directories.",
+    "F2 [Nit] (D, cleanup): dashboard/scripts/print-check-section-order.mjs:333-335,460-463 still creates fixtures before the protected region. A setup failure can leave fixtures. Move fixture creation into protected cleanup when the tool next changes.",
+    "F3 [Nit] (D, network isolation): dashboard/scripts/print-check-section-order.mjs:202-210 now blocks both Google Fonts hosts and supplies local Paged.js. Other remote requests are not universally blocked. No new remote endpoint was introduced. A complete offline policy remains a tooling improvement."
+  ],
+  "evidence": [
+    "Both phase and role bases are ancestors of HEAD (git merge-base exits 0). HEAD matched 5f950a6346974699778d03a35ebb9a4e1dcd231c at start and end. The dashboard diff against HEAD was empty.",
+    "Security applies: test-strategy.md:900-905 and the actual phase diff (51 dashboard paths, 68 total) cover partial escaping, section selection and print tooling. The five dashboard paths below are the re-check delta.",
+    "One heavy-run completed with exit 0: Vitest 5.1.2, 4 test files, 72 tests passed, 9.17 seconds. T3 and R8 ran with the clue-mask and fit tests. No print check ran.",
+    "template-renderer.ts:120-124 escapes the regex metacharacters before interpolation. Its only quantifier is the fixed word suffix. The escaped literal does not introduce nested quantifiers or regex syntax. However, lesson word size is not limited at regex construction.",
+    "template-renderer.ts:137-153,245-262,304-315 computes the cell size, clue point size and numbers from grid dimensions and counts. Lines 459-470 overwrite lesson-supplied activity data. crossword.html:16-38 uses quoted numeric styles and escaped Handlebars expressions. The partial adds no triple-stash or SafeString.",
+    "The generator limits a clue to 60 code units at crossword-generator.ts:149-160. It also checks the ASCII word rule and removes duplicate words. These checks occur after the new mask function runs.",
+    "For N vocabulary entries after the length filter, the drop loop executes at most N-1 times. Each iteration removes exactly one entry or breaks. The bound is input-dependent, not a fixed work limit. The generator performs up to 50 placement attempts per entry and allocates the full grid before checking fit (crossword-generator.ts:379-438).",
+    "The fit test covers 140 words and word lengths up to 800 characters. It does not establish a fixed resource budget. The schema permits larger arrays and strings. Review B identifies the missing bound by static inspection, not by a stress reproduction.",
+    "The changed print script has no new server or network destination. It aborts the two font routes at :209-210. The compile URL still comes from the CLI at :152-159. The new HTML dump writes to the specified dump directory with a fixed project id at :119-123,321-322,345. The stage labels use fixed project ids.",
+    "No route, schema, generator, dependency, secret source, lesson JSON, migration or registry file changed in the re-check delta. A2 does not apply. The active track entry makes no resolved security claim, and measure/tracks.md has no phase diff.",
+    "The prior audit at 704cb687 recorded three print-tool findings. F1 and F2 remain nonblocking. F3 has a smaller scope because the new font aborts address the known font requests. No CONTEST disposition was supplied.",
+    "The resource finding concerns new product lines in the remediation diff, not an unrelated late finding. It is an input handling concern on the render path. Route it to Green subject to the orchestrator's round limit.",
+    "Thai template line numbers are 1556 and 1236. Template diffs and test output passed through the Thai filter. No lesson JSON or PNG was opened."
+  ],
+  "commands": [
+    "git rev-parse HEAD 704cb687 3ad57e68; git merge-base --is-ancestor 3ad57e68 HEAD; git merge-base --is-ancestor 704cb687 HEAD",
+    "git diff --name-only 704cb687 HEAD -- dashboard; git diff --name-only 3ad57e68 HEAD; git diff --name-only HEAD -- dashboard; git diff 704cb687 HEAD -- dashboard (Thai filter)",
+    "grep -nP Thai range on both templates (Thai filter); grep -cP Thai range before repository reads",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-clue-mask.test.ts __tests__/section-order-crossword-fit.test.ts --maxWorkers=1' (Thai filter, pipefail, exit 0)",
+    "git log --format='%h %s' 704cb687..HEAD -- dashboard (Thai filter); git rev-parse HEAD (end)"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/section-order-clue-mask.test.ts",
+    "dashboard/__tests__/section-order-crossword-fit.test.ts",
+    "dashboard/lib/template-renderer.ts",
+    "dashboard/scripts/print-check-section-order.mjs",
+    "dashboard/templates/partials/shared/crossword.html"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "template-renderer.ts:289-303 meets ordinary fit cases but lacks a fixed work limit."},
+    {"axis": "test_meaning", "score": 4, "evidence": "T3 and the 140-word fit test pass but do not prove a resource budget."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The dashboard re-check diff contains only the renderer, partial, print tool and two tests."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The one heavy-run reports 72 tests passed and the static review identifies the missing input limits."}
+  ]
+}

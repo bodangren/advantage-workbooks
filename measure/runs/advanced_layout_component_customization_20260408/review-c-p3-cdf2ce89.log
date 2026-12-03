@@ -1,0 +1,21 @@
+Audit result: PASS on cdf2ce89f332a5b57c6632e703e0c34e9809d04b.
+Phase base: 3ad57e6806e8650a13f524502e4d990939af0ff9.
+Role base: 16cb11c32ea2fb1d3303ebedf16e4f6f94e805b0.
+PRINT_CHECK run1 and run2: exit 0 each; C1-C7 pass in all 12 lessons; K1-K4 fail as expected; 48 lesson pages each. Summary bytes equal each other and the committed record.
+Look run3: exit 0; 84 checks pass, 47 lesson pages, 24 screenshots. The HTML count is zero Thai characters in each of 65 pages before any screenshot read. All 12 crossword pages contain their full grid, numbered header and both clue lists. Big and tall use 7pt clues and remain readable at screenshot scale. Wide cells remain tight but readable.
+Partial contract: 5 test files, 84 tests pass. No route or dependency files changed. The tracked dashboard tree matches HEAD at the end.
+R2: The network font race explanation is plausible and has Green's controlled reproduction evidence. The script aborts redundant font requests but does not suppress remaining pagination errors. The real secondary preview retains the pre-existing import. Record this risk as tech debt and remove the redundant import in a separate track. No new W blocker.
+port_3127_closed: yes. The final listener check prints nothing.
+Complete evidence is in review-c-p3-cdf2ce89.json. All scratch outputs are under ~/.cache/alc-p3-rc3/.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]
+commits: none
+tests_run: PRINT_CHECK run1 and run2 each 84/84 checks and 4 expected control failures; Thai-free look run3 84/84 checks and 12 crossword screenshots; partial contract 5 files 84/84 tests
+files_changed: measure/runs/advanced_layout_component_customization_20260408/review-c-p3-cdf2ce89.json measure/runs/advanced_layout_component_customization_20260408/review-c-p3-cdf2ce89.log
+plan_updates: none
+known_failures: none blocking; pre-existing secondary network font risk remains outside the gate
+handoff: Accept Review C. Both unchanged print checks pass and their summaries are byte-identical to the committed summary. All inspected grids and clues fit on one page. Record the real secondary preview font risk as tech debt; keep the earlier nits unchanged.
+END_MEASURE_AGENT_RESULT

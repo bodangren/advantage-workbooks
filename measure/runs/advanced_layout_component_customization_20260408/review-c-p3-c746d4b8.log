@@ -1,0 +1,22 @@
+Review C Phase 3 remediation r4. Audited HEAD c746d4b8b7ad5ca563a85540b139c365d340dfca confirmed at start and end. Role base cdf2ce89f332a5b57c6632e703e0c34e9809d04b. Phase base 3ad57e6806e8650a13f524502e4d990939af0ff9. Strategy 6.19 applies.
+
+Both unchanged PRINT_CHECK jobs exit 0 in separate heavy-run wrappers. The scratch job starts the dev server in its own process group and cleans up in finally. Each run has 105 passing checks across 15 lessons, K1-K4 fail as expected, 56 lesson pages, and port_3127_closed: yes. Both summaries match the committed SHA-256 93e85acf1d78baaf4e5001c650d0419540d6b5e5e0c848648925081f950c098c.
+
+Separate look-only run3 exits 0 with 105 checks, 55 lesson pages and 30 screenshots. Controls omitted because both unchanged jobs tested them. All 73 saved page HTML files have zero Thai matches before image inspection. Each of the 15 crossword screenshots shows its complete section header, grid and both clue lists. The printed clues and numbers are readable at screenshot scale. The HTML has only digits or blanks in crossword cells. Every across and down clue matches the grid start in its direction, including eight entries in Synthetic 254.
+
+Cell sizes in mm and clue counts, across/down: main 6.08, 7/8; big 4.73, 12/8; tall 4.53, 10/10; wide 4.59, 15/5; Synthetic 4.59, 4/4. Inline clue sizes are 8pt except Synthetic at 7pt. All results match across the three looks. No clue lists appear on a page without their grid.
+
+Partial contract: targeted Vitest suite passes 85 tests in five files. Section registration, id validation, numbering, partial names and scoped answer keys retain their contract. The compile route and templates retain the wiring. The secondary network font issue and earlier visual nits are unchanged; no new finding is raised. The final port check prints nothing. No implementation edits or commits.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]
+commits: none
+tests_run: PRINT_CHECK twice, 105 checks each, K1-K4 expected failures; look-only run 105 checks and 15 crossword screenshots; targeted contracts 85 tests
+files_changed: review result JSON and log only
+plan_updates: none
+known_failures: none within the remediation gate
+handoff: Pass. Both unchanged gates match the committed summary. Synthetic 254 fits with eight matched clues in every look. No wrong puzzle output was found. No product decision required.
+END_MEASURE_AGENT_RESULT

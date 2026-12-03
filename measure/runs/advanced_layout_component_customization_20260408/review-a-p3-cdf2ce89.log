@@ -1,0 +1,19 @@
+Review A r3: FAIL. HEAD cdf2ce89f332a5b57c6632e703e0c34e9809d04b matches at start and end.
+One heavy-run: 8 files, 114 tests pass. Chained tsc reports no errors.
+F7 remains open. The original 20-word Synthetic 254 short-clue input passes schema validation. The estimate reports 245 mm with 2.939 mm cells. Chrome with actual product markup, embedded fonts, and Paged.js puts 59 rows and 11 clue items on page 2. It puts the last 9 clue items on page 3. The measured page area is 244.996 mm high. The 60-char variant fits in the measured primary render.
+The 38-character line estimate can undercount at 8 pt and 7 pt. A schema-valid 140-item synthetic vocabulary produces 138 clues, and the computed CSS cell size is -3.2775mm. The 20-word case alone meets the wrong-output blocker threshold.
+F9 closed: the plan says lint equals the base list. The guard and Red files are unchanged. Manual Verification is still pending. Default hashes pass, and the r3 REAL_COMPARE records zero mismatches.
+Google Fonts abort and K4 anchor are appropriate for a deterministic gate. The abort leaves the production network path untested. Review C owns the gate rerun.
+No code, tests, plan, registry, or screenshot files changed in this review. No dev server started. The canonical JSON records the probe input and measured values.
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]
+commits: none
+tests_run: one heavy-run, 8 files and 114 tests pass; tsc no errors; synthetic schema, renderer, Chrome and Paged.js probes expose F7
+files_changed: review result and log only
+plan_updates: none
+known_failures: F7 wrong output; original Synthetic 254 short-clue crossword splits clues across pages
+handoff: Route F7 to Green or apply the round-limit escalation. The exact 20-word fixture still fails actual pagination, although the estimate passes. F9 closed. Send the font-network limitation to tech debt. No question for the user from this role.
+END_MEASURE_AGENT_RESULT

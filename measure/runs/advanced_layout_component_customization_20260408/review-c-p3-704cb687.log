@@ -1,0 +1,24 @@
+Audit complete. HEAD 704cb68760e6b17b0b69692de48c9bf6023e53f3 at start and end.
+Phase base 3ad57e6806e8650a13f524502e4d990939af0ff9; contract applicable.
+GREEN_TEST_COMMAND: exit 0; 6 files and 103 tests pass. The fixture hash guard passes.
+Green REAL_COMPARE evidence: 73 lessons, 219 cases, 0 errors, 0 mismatches.
+PRINT_CHECK: unchanged script, one heavy-run job, exit 0. Run1 summary byte-equal to committed summary.
+print_check_rerun: 72 pass, checks_failed 0, controls_failed_as_expected 3 (K1-K3), pages_total 55.
+port_3127_closed: yes after run1 and run2. ss -ltn | grep 3127 prints nothing.
+Run2: separate scratch copy, empty translation paragraphs and translation section removed before pagination because the templates render an unconditional header. Controls ran only in run1. The adjusted final lesson range excludes absent translation markers. Run2 checks 72/72; 54 lesson pages.
+thai_free_html_counts: 72 saved page HTML files, each grep count 0 (classic p0-p24, cq p0-p23, secondary p0-p22). The count check precedes all screenshot reads. No committed or run1 screenshot was opened.
+Scratch evidence: ~/.cache/alc-p3-rc/run1/ and run2/.
+Wrong output: Chibi Quest main printed page 11 has the grid and no clues. Page 12 has all 15 clues. These pages are opposite sides of a duplex sheet, so a learner cannot view the clues and grid together. See run2/print-check-cq-p10.html and p11.html and their matching screenshots. The original print gate records the same grid page index. The word search is readable; every checked grid fits.
+Nonblocking: heavy dark-cell ink, 6pt numbers, orphan clue heading, and print script check gaps.
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]
+commits: none
+tests_run: GREEN_TEST_COMMAND 103/103; PRINT_CHECK 72/72 and 3/3 expected control failures; summary cmp exit 0; Thai-free look run 72/72; 72 HTML counts 0; both ports closed
+files_changed: review-c-p3-704cb687.json, review-c-p3-704cb687.log
+plan_updates: none
+known_failures: W: Chibi Quest main crossword page 11 has no clues and all 15 print on its reverse, page 12.
+handoff: Route the wrong print output to Green. Preserve numbered grid cells and grid fit; make clues accessible with the grid in the printed workbook. Keep the four nonblocking findings for tech debt. No implementation or test edits.
+END_MEASURE_AGENT_RESULT

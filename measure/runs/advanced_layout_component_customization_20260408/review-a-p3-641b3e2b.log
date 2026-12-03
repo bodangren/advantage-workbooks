@@ -1,0 +1,25 @@
+Audit of r6 only. Phase base 3ad57e6806e8650a13f524502e4d990939af0ff9. Role base 5f950a6346974699778d03a35ebb9a4e1dcd231c. HEAD 641b3e2bff635617f22c416816a9b50db44eb2dd confirmed at start and end.
+
+Independent heavy-run: 8 files, 120 tests passed; tsc exit 0. Guard and Red files byte-equal to their commits. No test counts pinned. Manual Verification remains [ ].
+
+356 schema-valid English bounded-input fixtures give equal JSON crossword views at both revisions. All 356 pass fit, independent clue numbering, and answer-key checks. The 140-compound probe equals its first-40-candidate view. The width floor cannot increase a crosswordView grid above its width limit because the accepted grid fits at 4.5 mm.
+
+F14 (W): The 500-character slice changes the clue when a match with a long word-character suffix spans the cut. The schema-valid ha lesson loses its useful clue at HEAD. Both actual templates print only the blank after the clue number. The old renderer prints the meaningful 30-character clue. The defect is in the r6 lines. Three other probes also show lost clue text. The bounded-input parity result does not cover this defect.
+
+F13 withdrawn: the r6 log records the correct r5 parent and the plan retracts the false r3 claim. F15 and F16 are nonblocking test and commit-record nits. See the canonical JSON for the full evidence. The independent probes ran in memory because the role could not write a scratch script. No lesson files or PNGs were opened.
+
+The r6 Green scratch files support the full suite, real comparison, D4, lint baseline, and print claims. These are Green results, not independent reruns. The graph lacks the new fit symbols; static caller inspection shows no changed signatures. Graph checkpoint: no-report-warranted.
+
+Only the audit JSON and this log were written. No commits.
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates
+commits: none
+tests_run: requested heavy-run 8 files and 120 tests pass; tsc pass; 356 parity and fit probes pass; mask and actual clue render probes fail the preservation claim
+files_changed: measure/runs/advanced_layout_component_customization_20260408/review-a-p3-641b3e2b.json and .log
+plan_updates: none
+known_failures: F14 wrong printed clue for a schema-valid long definition
+handoff: Gate FAIL. Route F14 to Green subject to the orchestrator round limit. Send F15 and F16 to tech debt. F13 is corrected. No product decision requested.
+END_MEASURE_AGENT_RESULT

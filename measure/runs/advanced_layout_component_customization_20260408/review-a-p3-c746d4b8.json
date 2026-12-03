@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]",
+  "baseline_sha": "cdf2ce89f332a5b57c6632e703e0c34e9809d04b",
+  "role_base_sha": "cdf2ce89f332a5b57c6632e703e0c34e9809d04b",
+  "phase_base_sha": "3ad57e6806e8650a13f524502e4d990939af0ff9",
+  "audited_head_sha": "c746d4b8b7ad5ca563a85540b139c365d340dfca",
+  "status": "fail",
+  "summary": "The original F7 fixtures now fit. The universal fit claim remains false: valid lessons can print clues and a grid outside the page area. All targeted tests pass.",
+  "blocking_findings": [
+    "F7 [Blocker] W5: dashboard/lib/template-renderer.ts:157-178, 224-247, 278-293 does not guarantee that a crossword fits. A schema-valid two-word lesson with 60-character unbroken W or M clues prints clue text beyond the 170 mm content area. Chrome measures the W token at 180.06 mm at 8pt, versus a 77 mm clue column. The renderer counts four lines, but shared/crossword.html does not permit the token to break. Also, the loop stops with one vocabulary item and the fallback bypasses the 4.5 mm floor. A schema-valid 800-letter single-word fixture produces 0.2125 mm cells and a 213.65 mm printed grid in a 170 mm area. This directly violates P3-D14 and the r4 universal fit requirement. The original Synthetic 254 and 140-word failures are fixed. The remaining failure is wrong printed output, not a test or record defect. Bound eligible word lengths or provide a safe empty-grid fallback, and ensure long clues wrap within their columns. The orchestrator must enforce the round limit."
+  ],
+  "nonblocking_findings": [
+    "The 28-character estimator is not a universal height bound even when the block fits. At 8pt a 25-W token with a one-digit prefix occupies two lines while clueLineCount returns one. The 45-letter English word probe has a measured block height of 39.48 mm versus a 39.08 mm estimate. These cases alone do not prove vertical page overflow.",
+    "plan.md:143 combines the default REAL_COMPARE result with the separate D4 activity comparison. The log confirms zero default mismatches and one correct activity cell change. Clarify the distinction in the next record update. The r3 historical claim at line 133 remains false for r3, although r4 fixes the reported cases.",
+    "The r4 Green log lists shared/crossword.html as changed. The actual fix commit changes only three dashboard files. This record error does not affect the product.",
+    "F10 remains deferred in the new tech-debt row. The print gate aborts the remote font requests; that does not remove the requests from the production template."
+  ],
+  "evidence": [
+    "HEAD at start and end is c746d4b8b7ad5ca563a85540b139c365d340dfca. The exact phase range is 3ad57e6806e8650a13f524502e4d990939af0ff9..c746d4b8b7ad5ca563a85540b139c365d340dfca. Prior audits cover the phase through cdf2ce89; this re-check covers the remaining r4 diff.",
+    "The requested heavy-run completes with 8 test files and 115 tests passed, followed by tsc --noEmit without errors. The hash guard is among the 8 files.",
+    "Independent English-only Chrome probes use the real primary template, the book page size 210mm by 285mm, embedded fonts, and local Paged.js. The measured content area is 170 by 245 mm. No server or screenshot is needed.",
+    "Synthetic 254 short: 21x37, 8 clues, 4.5919 mm cells, 7pt, estimate 237 mm. Chrome prints all 37 rows and 8 clues on page index 1, with a 215.12 mm measured block and no clue overflow.",
+    "Synthetic 254 long: 21x26, 7 clues, 5.8923 mm cells, 8pt, estimate 237 mm. Chrome prints all 26 rows and 7 clues on page index 1, with a 214.81 mm block and no clue overflow.",
+    "The exact 140-compound input from the earlier review yields 24x23, 13 clues, 4.6130 mm cells, 8pt, estimate 237 mm. Chrome prints all 23 rows and 13 clues on page index 0. The block measures 196.99 mm. The changed Green test uses a different compound list, which also passes.",
+    "All six initial probe inputs pass WorkbookLessonSchema. They produce identical views on repeated calls. Every across and down run has a corresponding clue and every clue has a numbered run. The answerKeyEntry result is null for crossword-only lessons. P3-D6 defines no answer key for the two new activities.",
+    "The loop at template-renderer.ts:284-291 removes one item each iteration. It terminates on any finite input if the generator returns. The generator caps clues at 60 characters, including single-token clues. This cap does not limit vocabulary word lengths.",
+    "The single English word pneumonoultramicroscopicsilicovolcanoconiosis yields 45x1 and 3.7778 mm cells. The renderer uses the fallback at line 244. Chrome measures 170 mm grid width and 39.48 mm from header top to final text, against a 39.08 mm estimate. This disproves the floor and strict height-bound claims, without a page split.",
+    "Single-word width probes use a schema-valid vocabulary item with an alphabetic word repeated to 80, 200, and 800 characters. The cell sizes are 2.125, 0.85, and 0.2125 mm. Chrome measures widths of 170, 170, and 213.65 mm respectively. The 800-character grid extends beyond the page area.",
+    "Two-word overflow probes use cat and car, with each definition a 60-character W token or M token. Both forms yield 3x3 grids, 2 clues, 8 mm cells, 8pt and an estimate of 68.9 mm. Chrome reports text outside its clue column and the page area for both forms. The token widths are 180.06 and 171.14 mm.",
+    "Font probe, actual embedded Merriweather and the partial's 77 mm clue column: 28 W and 28 M measure 83.93 and 79.83 mm at 8pt and overflow. At 7pt they measure 73.46 and 73.66 mm including line geometry and fit the column. A 60-W token measures 180.06 mm at 8pt and 157.61 mm at 7pt; a 60-M token measures 171.14 and 149.81 mm. Both long tokens overflow at both sizes.",
+    "The 25-W token with prefix 1. has total character count 28. clueLineCount returns one at both sizes. Chrome reports two printed lines at 8pt and one at 7pt. The measured section header is 17.46 mm, and its estimated 18 mm does not include all adjacent margins.",
+    "D4: Green reports 73 real lessons, no drops, and a single 16x19 grid with unchanged clues and 8pt text. The cell changes from 8.00 to 6.91 mm. The greedy count increases from 11 to 18 lines. The smaller cell is consistent with the new budget and is correct for the stated goal. No lesson JSON was read in this review.",
+    "The separate REAL_COMPARE in the Green log reports 73 files, 219 cases, 0 errors, 0 mismatches, and equal digests. The default list still excludes crossword, and template-renderer.ts:456 calls crosswordView only when explicitly listed. The default byte guard passes independently.",
+    "The three guard files have no diff from 5f9f5ebc. The test-directory diff from dc77bda9 contains only the two added remediation test files. No Phase 3 generator or package file changed.",
+    "The print summary records 15 lessons, C1-C7 true for each, 4 expected control failures, 56 pages and 8 screenshot paths. It includes Synthetic 254 short in every look. The Green log records three consecutive passes. No screenshot was opened.",
+    "The plan has no pinned test totals and Manual Verification stays [ ] at line 150. The lint claim matches the Green report of the base problem list. The new debt row covers earlier nonblocking findings.",
+    "repo-graph callers finds no current fit symbols in the saved graph. Static git grep finds only the renderer and fit test as consumers. The signature change in clueLineCount has no other caller. Graph checkpoint: no-report-warranted, because the graph predates the symbols.",
+    "No orchestration framework or registry changes trigger framework-wide checks. The previous missing-table and missing-clue controls remain unchanged except for the fixture count. No production, test, plan, or registry file was edited during this audit. Port 3127 has no listener."
+  ],
+  "commands": [
+    "git rev-parse HEAD 3ad57e68 cdf2ce89; git diff --name-only 3ad57e68..HEAD; git diff cdf2ce89..HEAD -- dashboard (Thai-filtered); git diff --exit-code 5f9f5ebc..HEAD -- dashboard/__tests__/fixtures/section-order-hashes.json dashboard/__tests__/fixtures/section-order-lessons.ts dashboard/__tests__/section-order-regression.test.ts; git diff --name-status dc77bda9..HEAD -- dashboard/__tests__ dashboard/lib/exporters/__tests__",
+    "TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-answer-key.test.ts __tests__/section-order-print-rules.test.ts __tests__/section-order-clue-mask.test.ts __tests__/section-order-crossword-fit.test.ts lib/exporters/__tests__/section-order-ignored.test.ts --maxWorkers=1 && npx tsc --noEmit' (pipefail and Thai-filtered output)",
+    "cd dashboard; node_modules/.bin/tsx -e (inline synthetic schema, crosswordView, determinism, numbered run, answerKeyEntry and Chrome pagination probes): renderMultipleLessons, wrapSingleLessonDocument with pageSize 210mm 285mm, local Paged.js, abort remote font hosts, await fonts and preview, measure .pagedjs_area, .crossword-grid, .activity-keep .section-header and Range rectangles of .crossword-clues li; convert px by 25.4/96; English-only numeric output",
+    "cd dashboard; node_modules/.bin/tsx -e (inline single-word width and font probes): use printFontFaceCss and actual partial CSS with a 170 mm body and 77 mm clue columns; compare Range width, li line count and clueLineCount at 8pt and 7pt",
+    "repo-graph callers ./graph.db crosswordView; repo-graph callers ./graph.db clueLineCount; repo-graph callers ./graph.db renderLessonTemplate; git grep -l -e crosswordView -e clueLineCount -e crosswordFit -- dashboard; git rev-parse HEAD; git diff --quiet HEAD -- dashboard measure/tracks/advanced_layout_component_customization_20260408; ss -H -ltn 'sport = :3127'"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/section-order-crossword-fit.test.ts",
+    "dashboard/lib/template-renderer.ts",
+    "dashboard/scripts/print-check-section-order.mjs",
+    "measure/runs/advanced_layout_component_customization_20260408/jr-green-p3-r4-cdf2ce89.log",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-classic-content_big_workbook-p5.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-cq-content_big_workbook-p5.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-cq-content_main_workbook-p10.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-secondary-content_big_workbook-p5.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-summary.json",
+    "measure/tech-debt.md",
+    "measure/tracks/advanced_layout_component_customization_20260408/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "Chrome confirms the three original fixtures fit, but the long-token and 800-letter probes overflow the content area."},
+    {"axis": "test_meaning", "score": 3, "evidence": "section-order-crossword-fit.test.ts validates the fit calculation and the original inputs, but misses the single-word fallback and long-token overflow."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The r4 diff changes only the three expected dashboard files and their records."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The r4 print summary proves fixture fit, but the browser probes disprove the log's universal floor and fit claims."}
+  ]
+}

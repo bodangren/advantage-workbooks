@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]",
+  "baseline_sha": "641b3e2bff635617f22c416816a9b50db44eb2dd",
+  "phase_base_sha": "3ad57e6806e8650a13f524502e4d990939af0ff9",
+  "role_base_sha": "641b3e2bff635617f22c416816a9b50db44eb2dd",
+  "audited_head_sha": "4a9c5aaeb85fefaa1a1b9a7ed77130c12379748c",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "F4 stays withdrawn. The r7 change preserves the clue tail, handles non-string definitions, and preserves escaping. All 78 focused tests pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1-F3 (carried): the local print tooling findings in review-b-p3-704cb687.json remain nonblocking. The r7 change does not touch that tooling."
+  ],
+  "evidence": [
+    "HEAD matched 4a9c5aaeb85fefaa1a1b9a7ed77130c12379748c at the start and end. Both bases are ancestors of HEAD. The dashboard has no working-tree diff.",
+    "The r7 implementation commit is 7ace71e8307cbc1358f590f252517999223b04b6. Its diff changes only template-renderer.ts and section-order-crossword-fit.test.ts. HEAD adds the Green record and plan update.",
+    "Security applies: test-strategy.md:900-905 names T3, R8 and scratch writes. The phase diff changes the renderer, templates, answer key, print script and tests.",
+    "F4 withdrawn: template-renderer.ts:146-159,312-323 filters words to 2-35 ASCII letters and takes at most 40 candidates before masking. Lines 324-334 remove one candidate per loop and permit at most 39 regenerations.",
+    "template-renderer.ts:120-124 uses a bounded escaped literal with a word boundary and one terminal greedy quantifier. The expression has no nested quantifier or trailing constraint. It scans the full definition in linear time.",
+    "template-renderer.ts:321-322 caps the masked string at 500 code units. crossword-generator.ts:42,159-160 keeps only the first 60 code units as a clue. The generation loop does not repeat masking.",
+    "An independent crosswordView probe processed 40 synthetic ASCII definitions of exactly 1000000 characters each in 80 ms. The patterns included short near-matches and repeated matching tokens. It returned 19 clues.",
+    "A second probe used 40 synthetic definitions of 999999-1000000 characters, including single long matching runs. It completed in 41 ms and returned 21 clues. Both probes ran in the cache directory and printed only numbers.",
+    "F4 follow-up withdrawn: template-renderer.ts:321-322 bypasses masking for non-string definitions. crossword-generator.ts:159 converts them to empty strings. A probe tested null, undefined, a number, a boolean, an object and two arrays. Each returned one empty clue without an exception.",
+    "Escaping remains intact: shared/crossword.html:30,38 uses double braces for clues. shared/word-search.html:16,21 uses double braces for its cells and words. Neither partial contains triple braces or SafeString.",
+    "template-renderer.ts:372 has an unchanged SafeString for the icon helper only. Line 385 compiles with default escaping. Lines 500-501 pass the activity views as data. The r7 diff changes no template.",
+    "section-order-activities.test.ts:99,150-172 runs T3 for all variants. It compares script and event attribute counts and checks literal clue text. The tests pass on this HEAD.",
+    "F4 timing gap withdrawn: section-order-crossword-fit.test.ts:127-136 measures each crosswordView call with Date.now and asserts less than 3000 ms. The runner timeout does not replace these assertions.",
+    "section-order-crossword-fit.test.ts:141-154 spies on the actual generator call and asserts the exact initial list of 40 words. Lines 156-174 check that the clue retains text after a long masked token.",
+    "One heavy-run completed: Vitest 5.1.2, four files, 78 tests passed, duration 4.92 seconds. The renderer, activity, clue mask and fit tests ran. No print check ran.",
+    "F1-F3 remain nonblocking. A2 does not apply. The phase diff has no measure/tracks.md change for A6. No new blocker is demonstrated in this narrow re-check.",
+    "The template Thai line locations were confirmed through the filter. The other inspected repository files passed the Thai count check. Test and probe output passed through the filter. No lesson JSON or PNG was opened."
+  ],
+  "commands": [
+    "git rev-parse HEAD 3ad57e68 641b3e2b; git merge-base --is-ancestor 3ad57e68 HEAD; git merge-base --is-ancestor 641b3e2b HEAD; git log -2 --format='%H %P'",
+    "git diff --name-status 641b3e2b..HEAD; git diff --name-only 3ad57e68..HEAD; git diff 641b3e2b..HEAD -- dashboard/lib/template-renderer.ts dashboard/__tests__/section-order-crossword-fit.test.ts (Thai filter)",
+    "grep -nP Thai range on both templates (filtered); grep -cP Thai range before repository file reads; grep -nE triple braces or SafeString on both shared partials",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-clue-mask.test.ts __tests__/section-order-crossword-fit.test.ts --maxWorkers=1' (Thai filter, pipefail)",
+    "tsx -e in ~/.cache/alc-p3-rb4: crosswordView on 40 synthetic 1 MB definitions; seven non-string definition checks; second 40-definition check with long tokens (Thai filter, numeric output only)",
+    "git rev-parse HEAD (end); git diff --name-only HEAD -- dashboard; git diff --name-only 641b3e2b..HEAD -- dashboard/templates; git diff --name-only 3ad57e68..HEAD -- measure/tracks.md dashboard/lib/activities"
+  ],
+  "changed_files": ["dashboard/lib/template-renderer.ts", "dashboard/__tests__/section-order-crossword-fit.test.ts", "measure/runs/advanced_layout_component_customization_20260408/jr-green-p3-r7-641b3e2b.log", "measure/tracks/advanced_layout_component_customization_20260408/plan.md"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "template-renderer.ts:312-334 preserves the work limits and the independent large-input and type checks pass."},
+    {"axis": "test_meaning", "score": 4, "evidence": "section-order-crossword-fit.test.ts:127-174 asserts elapsed time, candidate selection and clue preservation, but no committed test covers non-string definitions."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The r7 implementation diff changes only the renderer and its fit test."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The focused heavy-run passes 78 tests, and the two independent 40-definition probes complete in 80 and 41 ms."}
+  ]
+}

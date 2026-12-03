@@ -1,0 +1,17 @@
+Review C re-check at 16cb11c32ea2fb1d3303ebedf16e4f6f94e805b0.
+Phase base 3ad57e6806e8650a13f524502e4d990939af0ff9; role base 704cb68760e6b17b0b69692de48c9bf6023e53f3.
+The old wrong-output finding is closed in the Thai-free look run. All 12 crossword pages have the header, full grid and both clue lists. The 7pt numbers and 8pt clues are readable. The small cells and duplicate bullet markers are nonblocking.
+The exact PRINT_CHECK fails on all three attempts with Paged.js "item doesn't belong to list" before secondary checks. Each attempt passes 56 primary checks and rejects all four controls as expected. No run1 summary exists. The committed summary has all 84 checks and four controls. Run2 independently passes all 84 checks with the same grid metrics as the committed summary. It omits translation paragraphs/sections and controls; it is not a substitute for the exact gate.
+The Thai count is zero for each of 65 page HTML files before screenshot reads. All four jobs close port 3127. Final HEAD matches the brief. No implementation, test, or plan file was changed.
+MEASURE_AGENT_RESULT
+role: review-c
+status: blocked
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]
+commits: none
+tests_run: PRINT_CHECK unchanged three attempts exit 1 after 56 passing primary checks and 4 expected control failures; Thai-free look run 84/84 exit 0; HTML counts and 12 screenshot checks pass; port 3127 closed
+files_changed: review-c-p3-16cb11c3.json and .log
+plan_updates: none
+known_failures: Paged.js page.evaluate throws item doesn't belong to list before secondary checks in the unchanged print gate; no run1 summary
+handoff: The original puzzle placement blocker is closed in the look run; no W finding remains. The independent exact gate is inconclusive after three attempts. Recommend an infrastructure retry or separate diagnosis of the Paged.js exception; do not claim an independent unchanged gate pass. The two new nonblocking nits are for tech debt.
+END_MEASURE_AGENT_RESULT

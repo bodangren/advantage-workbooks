@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]",
+  "baseline_sha": "5f950a6346974699778d03a35ebb9a4e1dcd231c",
+  "role_base_sha": "5f950a6346974699778d03a35ebb9a4e1dcd231c",
+  "phase_base_sha": "3ad57e6806e8650a13f524502e4d990939af0ff9",
+  "audited_head_sha": "641b3e2bff635617f22c416816a9b50db44eb2dd",
+  "status": "fail",
+  "summary": "The r6 filter, list cap, and cell floor preserve the bounded-input output. The definition cap can remove the entire usable clue from a schema-valid lesson. The independent tests and compiler pass, but this wrong printed output blocks the review.",
+  "blocking_findings": [
+    "F14 [Blocker] dashboard/lib/template-renderer.ts:160-171,318: W: The 500-character slice can remove meaningful clue text that follows a single long masked token. A schema-valid crossword lesson for the word ha uses 260 repetitions of ha followed by ' is the sound of laughter.' The previous renderer prints the 30-character masked clue. The new renderer prints only '____' in the numbered clue in both templates. The regex consumes the entire token, not only the answer word. Preserve the meaningful masked prefix while keeping the work bounded."
+  ],
+  "nonblocking_findings": [
+    "F15 [Nit] dashboard/__tests__/section-order-crossword-fit.test.ts:114-155: The cap tests count placed entries after generation and layout drops. They do not prove the first generator call receives only the first 40 eligible items. The definition comparison also cannot catch F14 because the cut occurs long after the printed prefix in both fixtures. The test timeout is 300 seconds, not the 3-second bound that the Green log describes.",
+    "F16 [Nit] Commit 4cf96942 repeats the subject of 23ee6246, although r6 changes eligibility, caps, and the fit floor rather than the clue wrap rule."
+  ],
+  "evidence": [
+    "HEAD at start and end matches 641b3e2bff635617f22c416816a9b50db44eb2dd. The phase range is 3ad57e6806e8650a13f524502e4d990939af0ff9..641b3e2bff635617f22c416816a9b50db44eb2dd. Earlier reviews cover the phase through 5f950a63; this review checks the four paths in the exact r6 diff.",
+    "The requested heavy-run exits 0: 8 files and 120 tests pass, then tsc --noEmit exits 0. The guard is one of the eight files.",
+    "I loaded the exact old renderer source with git show, transpiled it in memory, and used the unchanged dependencies at HEAD. JSON comparisons give 356 of 356 equal crossword views for schema-valid English fixtures. They cover 0 to 40 candidates, definitions of 0 to 500 characters, whitespace, duplicates, ineligible items, and the earlier 35/36/800-letter, Synthetic 254, W/M, and tall-grid inputs.",
+    "All 356 fixtures have a cell size of at least 4.5 mm, a grid width of at most 170 mm, and an estimated block height of at most 237 mm. Independent black-cell scans agree with both numbered clue lists in every case. answerKeyEntry returns null for all 356 crossword-only lessons.",
+    "The 140-compound fixture from the fit test has 17 clues at both revisions in this probe. Its r6 view equals the view for its first 40 candidates, with a 98 mm grid width and a 237 mm estimated block height. Its clue numbers also match the grid.",
+    "The bounded-input parity follows from the unchanged generator rule at crossword-generator.ts:119-139. It skips the same ineligible words and preserves the first copy of each eligible word. Filtering before masking keeps the relative order. The helper findLastEligibleIndex still returns the last eligible candidate, now always the last array item. A single eligible word always fits, so removal of ineligible items cannot cause an extra regeneration.",
+    "The JSDoc proof is false. The regex has an unbounded word-character suffix. A long match can consume more than 35 input characters and collapse to four characters. Therefore the first 60 output characters may depend on input after character 500. Two- and three-letter matches can also grow the text.",
+    "Seven independent definition probes: separated 35-letter repeats (720 chars) and separated two-letter repeats (600 chars) preserve the 60-character clue. A match after the printed prefix that crosses position 500 also preserves it. Unbroken 35-letter repeats (722 chars) change 26 output characters to 4. An unbroken two-letter match (516 chars) changes 18 to 4. Two harbor-token probes change 33 to 6 and 31 to 4. All seven pass schema validation.",
+    "F14 actual render: the ha lesson passes WorkbookLessonSchema.safeParse. The 546-character definition gives a 30-character clue at 5f950a63 and a four-character clue at HEAD. JSDOM reads the actual crossword clue li from both primary and secondary HTML. Both old clues contain the useful definition; both new clues contain only the blank after the number. Both new grids have two cells. This is a new defect in the changed lines, not a hypothetical direct-call problem.",
+    "The width floor is safe for crosswordView. Every passed nonempty grid fits at 4.5 mm and 7pt, or has one word of at most 35 letters. Hence byWidth is at least 4.5 mm. Both fit branches return at most byWidth. Direct calls to crosswordFit with degenerate dimensions are outside this renderer invariant and have no other production caller.",
+    "F13 withdrawn: the r6 Green log names the true r5 parent, c746d4b8b7ad5ca563a85540b139c365d340dfca, and the true r6 parent, 5f950a63. The dated plan correction at line 134 explicitly retracts the false historical r3 fit claim. The previous whole-block estimate limitation remains a separate nonblocking item, not a new r6 change.",
+    "Plan line 159 retains Manual Verification [ ]. The plan pins no test pass counts. The three guard files equal 5f9f5ebc and every named Red file equals dc77bda9. Both git comparison exits are 0. Only the two added remediation tests appear in the test-directory diff from Red.",
+    "The Green scratch records support r6 plan evidence: 230 files and 4056 tests pass; REAL_COMPARE reports 73 files, 219 cases, 0 errors, and 0 mismatches; D4 reports 73 files, 2 explained changes, 0 drops. The lint result reports the base 2 errors and 4 warnings. Both r6c print records show 0 failed checks, 4 expected control failures, and port closure. I did not rerun those separate jobs or open lesson JSON or screenshots.",
+    "repo-graph finds no current crosswordFit or crosswordView symbols in the saved graph. Static git grep identifies the renderer and fit test only. There is no changed exported signature. Graph checkpoint: no-report-warranted; the graph is stale, not defective.",
+    "No framework-wide anti-pattern pass applies because r6 changes no orchestration script, contract test, or registry. The tracked dashboard and track directory match HEAD. The two audit artifacts are the only repository writes by this role."
+  ],
+  "commands": [
+    "git rev-parse HEAD 3ad57e68 5f950a63; git diff --name-only 3ad57e68..HEAD; git diff 5f950a63..HEAD -- dashboard/lib/template-renderer.ts dashboard/__tests__/section-order-crossword-fit.test.ts; git diff 5f950a63..HEAD -- measure/tracks/advanced_layout_component_customization_20260408/plan.md (Thai-filtered)",
+    "TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/section-order-regression.test.ts __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-answer-key.test.ts __tests__/section-order-print-rules.test.ts __tests__/section-order-clue-mask.test.ts __tests__/section-order-crossword-fit.test.ts lib/exporters/__tests__/section-order-ignored.test.ts --maxWorkers=1 && npx tsc --noEmit' (pipefail, Thai-filtered output; exit 0)",
+    "cd dashboard; node_modules/.bin/tsx -e (in-memory old renderer from git show 5f950a63:dashboard/lib/template-renderer.ts, TypeScript transpileModule, Module._compile; 356 JSON parity, fit, clue-number and answer-key probes, 140-compound prefix comparison, seven mask probes; numbers and booleans only)",
+    "cd dashboard; node_modules/.bin/tsx -e (same in-memory revision loader; schema-valid ha fixture, compare both template clue li elements with JSDOM, numbers and booleans only)",
+    "git diff --exit-code 5f9f5ebc..HEAD -- three guard paths; git diff --quiet dc77bda9..HEAD -- named Red paths; git diff --name-status dc77bda9..HEAD -- dashboard/__tests__ dashboard/lib/exporters/__tests__; git show -s --format='%h %p %s' 4cf96942 23ee6246 641b3e2b",
+    "Read r6-d4.txt, r6-final.txt, r6-guard.txt, r6-lint.txt, r6-proj.txt, r6-real.txt, r6c-run1.txt, and r6c-run2.txt under ~/.cache/alc-p3-green after Thai checks; repo-graph callers for crosswordFit, crosswordView and renderLessonTemplate; git grep -l; git diff --quiet HEAD -- dashboard measure/tracks/advanced_layout_component_customization_20260408; git rev-parse HEAD"
+  ],
+  "changed_files": ["dashboard/lib/template-renderer.ts", "dashboard/__tests__/section-order-crossword-fit.test.ts", "measure/tracks/advanced_layout_component_customization_20260408/plan.md", "measure/runs/advanced_layout_component_customization_20260408/jr-green-p3-r6-5f950a63.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The 356 bounded-input comparisons pass, but the actual primary and secondary clue li probes lose the useful clue for ha."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 120 tests pass, but section-order-crossword-fit.test.ts:144 cannot detect the long-match masking regression."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact r6 diff changes only the renderer, fit test, Green log, and plan."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The independent commands confirm parity and the actual rendered defect, while the Green G3 proof conflicts with the regex behavior."}
+  ]
+}

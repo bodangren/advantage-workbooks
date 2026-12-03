@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]",
+  "baseline_sha": "704cb68760e6b17b0b69692de48c9bf6023e53f3",
+  "phase_base_sha": "3ad57e6806e8650a13f524502e4d990939af0ff9",
+  "role_base_sha": "704cb68760e6b17b0b69692de48c9bf6023e53f3",
+  "audited_head_sha": "16cb11c32ea2fb1d3303ebedf16e4f6f94e805b0",
+  "contract_applicability": "applicable",
+  "status": "inconclusive",
+  "summary": "The previous wrong-output finding is closed in all 12 Thai-free fixture lessons. The exact print gate is inconclusive: three attempts pass both primary looks and K1-K4, but Paged.js throws before the secondary checks. No wrong puzzle output is visible.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "[Nit] dashboard/templates/partials/shared/crossword.html:9,29-36: Each clue shows a bullet and its number. Remove the list marker in a future cleanup. The number remains clear.",
+    "[Nit] dashboard/lib/template-renderer.ts:138-149: The wide grid has 37 columns in 170 mm, or approximately 4.59 mm per cell. The digits and clues are readable, but the writing area is tight for young learners. Record this sizing trade-off as tech debt."
+  ],
+  "evidence": [
+    "HEAD is 16cb11c32ea2fb1d3303ebedf16e4f6f94e805b0 at start and end. The tracked dashboard tree matches HEAD. The exact phase diff includes section partials, renderer, answer key, print tooling, tests and records; no endpoint or dependency changes. Strategy 6.19 makes Review C applicable.",
+    "The remediation commit 19b5dd8a changes the shared crossword partial, renderer, print script and adds a clue mask test. The following commit changes evidence only.",
+    "print_check_rerun: three independent attempts of the unchanged script each exit 1. Each has 56 passing C1-C7 checks across 8 primary lessons and expected failures for K1-K4. All three then throw page.evaluate: Error: item doesn't belong to list at List$6.remove and Breaks.onDeclaration in Paged.js before secondary checks. No run1 summary is written; a byte comparison is not possible. The cause of the exception is not established.",
+    "Committed print-check-p3-summary.json has checks_failed 0, controls_failed_as_expected 4, pages_total 48, and 8 screenshots. The primary values from all three run1 attempts match the committed record.",
+    "Run2 is a separate look-only run from the CURRENT script. The scratch copy sets translation_paragraphs to [], removes the remaining translation section header from compile HTML, saves every paginated page HTML, adjusts the final lesson range, and screenshots all grid pages. It omits controls already proven by run1. The run exits 0 with 84 passing C1-C7 checks, 47 lesson pages and 24 screenshots. All 12 lesson grid metrics and check objects equal the committed record. This is not an unchanged gate rerun.",
+    "port_3127_closed: yes after all four jobs. The final ss -ltn | grep 3127 prints nothing.",
+    "thai_free_html_counts: grep -cP '[\\x{0E00}-\\x{0E7F}]' reports 0 for each of 65 saved run2 HTML files: classic p0-p21 (22), cq p0-p21 (22), secondary p0-p20 (21). The proof precedes every screenshot read. No committed or run1 screenshot was opened.",
+    "The original W blocker is closed on all inspected puzzle pages. In run2, the main Chibi Quest grid, header and all 15 clues sit on p10 (printed page 11). The classic main p10 and secondary main p9 also contain both lists and the complete grid. All 12 crossword screenshots show a complete grid and both clue lists on the same page, with no clipped or unreadable puzzle content.",
+    "Run2 HTML checks find crossword-grid, crossword-clues-across, crossword-clues-down, td.black, and one li for each clue. Across/down counts are 7/8 main, 12/8 big, 10/10 tall, 15/5 wide in every look. The nonempty entry cells contain digits only; their number sets equal the clue number sets. All black cells are empty and no clue list occurs on a page without its grid.",
+    "Cell metrics in each look: main 158.8 x 173.2 mm (22 x 24); big 130.2 x 160.2 mm (26 x 32); tall 90.2 x 175.2 mm (18 x 35); wide 170.0 x 78.3 mm (37 x 17). Content box is 170 x 245 mm. The 7.2 mm main cells are comfortable; the 5 mm tall/big and 4.59 mm wide cells are usable but tight. The 7pt inset digits and 8pt clues are distinguishable in all three looks at screenshot scale. This is a visual check, not a physical writing trial.",
+    "Earlier nonblocking ink finding closed: black cells print white without borders and the dark entry borders define a clear crossword shape. Earlier digit finding closed: inset 7pt numbers replace the 6pt digits. Earlier orphan heading finding closed: both columns and their list items share the grid page. Earlier print-check finding partly closed: C6 now checks the matching title and content box; C7 and K4 check clue placement. C2 still checks the table's split marker, not the ancestors. No earlier nonblocking item is raised again.",
+    "Green's r2 log records 109 targeted tests, full suite 4045 tests, and REAL_COMPARE mismatch 0. It also records the mask regression test in all three looks and identical grid shape after masking. These are Green's results, not a new independent full suite or real lesson run."
+  ],
+  "commands": [
+    "git rev-parse HEAD (start and end); git diff --name-only 3ad57e68 HEAD; git diff --name-only 704cb68760e6b17b0b69692de48c9bf6023e53f3 HEAD; git diff --name-status HEAD -- dashboard",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 ~/.cache/alc-p3-rc2/print-job.py scripts/print-check-section-order.mjs run1' (dashboard cwd; Thai-filtered output; three attempts exit 1)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 ~/.cache/alc-p3-rc2/print-job.py ~/.cache/alc-p3-rc2/print-check-section-order.mjs run2' (dashboard cwd; Thai-filtered output; exit 0)",
+    "grep -cP '[\\x{0E00}-\\x{0E7F}]' ~/.cache/alc-p3-rc2/run2/*.html; ss -ltn | grep 3127",
+    "Python JSON comparison of committed summary and run2 metrics/check objects; Python regex count of crossword cells, clue items and numbers in proven Thai-free HTML; visual read of 12 matching scratch screenshots."
+  ],
+  "changed_files": [
+    "dashboard/lib/template-renderer.ts",
+    "dashboard/templates/partials/shared/crossword.html",
+    "dashboard/scripts/print-check-section-order.mjs",
+    "dashboard/__tests__/section-order-clue-mask.test.ts",
+    "measure/runs/advanced_layout_component_customization_20260408/jr-green-p3-r2-704cb687.log",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-classic-content_big_workbook-p5.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-classic-content_big_workbook-p6.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-cq-content_big_workbook-p5.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-cq-content_big_workbook-p6.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-cq-content_main_workbook-p10.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-cq-content_main_workbook-p12.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-secondary-content_big_workbook-p5.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-secondary-content_big_workbook-p6.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-summary.json",
+    "measure/tracks/advanced_layout_component_customization_20260408/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "infrastructure_retry",
+  "confidence": "medium",
+  "route": "openai/gpt-6.2-sol#high (ra-quota review-c pick run_id 7261, --not-family claude --not-family muse --not-family mimo; Red ran on claude-agent/sonnet#high, Green on opencode-go/muse-spark-1.3-contributor#high).",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Run2 has 12 complete crossword pages; the unchanged gate fails to finish its secondary project."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The unchanged gate rejects K4 on every attempt and the look run passes C7 for all 12 lessons."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The diff of 19b5dd8a contains four files within the remediation scope."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All 65 page HTML files pass the Thai count and the 12 crossword screenshots prove the print layout, but the unchanged gate has no summary."}
+  ]
+}

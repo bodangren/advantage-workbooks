@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]",
+  "baseline_sha": "5f950a6346974699778d03a35ebb9a4e1dcd231c",
+  "phase_base_sha": "3ad57e6806e8650a13f524502e4d990939af0ff9",
+  "role_base_sha": "5f950a6346974699778d03a35ebb9a4e1dcd231c",
+  "audited_head_sha": "641b3e2bff635617f22c416816a9b50db44eb2dd",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "F4 is withdrawn. The crossword work limits address the availability defect, and all 75 focused tests pass. The malformed-definition handling and timing proof have nonblocking gaps.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F4 follow-up [Nit]: template-renderer.ts:318 passes non-string definitions into maskAnswerInDefinition. Line 124 calls replace without a type check. Invalid definitions can still throw. The unchanged render route catches the exception and returns a generic 500. Normalize invalid definitions or reject invalid lessons at the input boundary. This does not reintroduce the F4 resource defect.",
+    "F4 test gap [Nit]: section-order-crossword-fit.test.ts:114-134 tests both large inputs, but its timeout is 300000 ms, not 3000 ms. The synchronous test has no elapsed-time assertion. Add one when the test next changes."
+  ],
+  "evidence": [
+    "Both bases are ancestors of HEAD. HEAD matched 641b3e2bff635617f22c416816a9b50db44eb2dd at the start and end. No dashboard working-tree diff exists. The r6 implementation commit is 4cf969424e44dc2e957b596394fd72ea9e1d5672.",
+    "Security applies: test-strategy.md:900-905 names T3, R8 and scratch writes. The phase diff changes the renderer, templates, answer key, print script and tests. No activity generator or registry file changed since the phase base.",
+    "F4 withdrawn: template-renderer.ts:153,159,171,312-329 limits the trimmed word to 35 letters, candidates to 40 and definition text to 500 code units before masking. The drop loop removes one candidate per iteration and makes at most 39 regenerations.",
+    "The word filter at :313-315 rejects non-string words before trim. At :318 the definition slice guards only the slice, not the subsequent replace at :124. The schema requires string definitions, but render/route.ts:8,33 does not parse the schema. Its catch at :36-41 contains the exception. Invalid input handling remains a nonblocking concern, not a demonstrated availability defect.",
+    "crossword-generator.ts:144-163,178-220,315-347,379-420,429-438,480-518 bounds placement work for the capped candidate set. Each call has at most 40 entries, 50 attempts per entry, and 35 letters per entry. Anchor scans and grid area are bounded by the finite number of placed letters. Raw word trimming and the seed hash still take linear time in their input lengths.",
+    "template-renderer.ts:120-124 uses an escaped literal with a word boundary and a single suffix quantifier. The eligibility rule admits only ASCII letters. Each string definition reaches the regex at a maximum of 500 code units. There are no nested or overlapping quantified expressions.",
+    "The crossword filter at :312-317 scans the entire vocabulary once and makes a temporary array. Its cost is linear in the item count and word text length. Raw word trimming and copying remain linear. The expensive generation and clue masking no longer scale with the vocabulary count.",
+    "word-search-generator.ts:39-55,121-138,165-195 keeps the fixed 15 by 15 grid. It scans and deduplicates the full list, sorts the eligible words, and tries at most 20 placements per word that fits. Work is linear in text size plus at most O(U log U) sorting for U unique words. Storage is linear in the list size. This is not a fixed list budget, but it introduces no quadratic grid growth or regeneration loop.",
+    "seeded-random.ts:25-31 hashes the full lesson title in linear time. The crossword can repeat that fixed-cost-per-character operation at most 40 times. No activity generator file changed since 3ad57e68.",
+    "section-order-crossword-fit.test.ts:114-134 creates 10000 distinct eligible words and a separate definition of 100000 characters. It asserts fit and the clue count limit. The test has a five-minute runner timeout, not a three-second elapsed-time check. The Green log reports seven milliseconds for its earlier run.",
+    "One heavy-run returned exit 0: Vitest 5.1.2, four files, 75 tests passed in 13.59 seconds. The focused renderer, activity, clue mask and fit tests ran. No print check or extra probe ran.",
+    "F1-F3 remain unchanged and nonblocking. No CONTEST disposition was supplied. No new blocking security issue is demonstrated in this narrow re-check. A2 does not apply, and measure/tracks.md has no phase diff for A6.",
+    "The template Thai line locations were confirmed through a filter. Other inspected repository files passed the Thai count check. Test and diff output passed through the Thai filter. No lesson JSON or PNG was opened."
+  ],
+  "commands": [
+    "git rev-parse HEAD 3ad57e68 5f950a63; git merge-base --is-ancestor 3ad57e68 HEAD; git merge-base --is-ancestor 5f950a63 HEAD",
+    "git diff --name-status 5f950a63..HEAD; git diff --name-status 3ad57e68..HEAD; git diff --name-only 3ad57e68..HEAD -- dashboard/lib/activities measure/tracks.md",
+    "grep -nP Thai range on both templates (filtered); grep -cP Thai range before reads; git diff 5f950a63..HEAD -- dashboard/lib/template-renderer.ts dashboard/__tests__/section-order-crossword-fit.test.ts (Thai filter)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-clue-mask.test.ts __tests__/section-order-crossword-fit.test.ts --maxWorkers=1' (Thai filter, pipefail, exit 0)",
+    "git rev-parse HEAD (end); git diff --name-only HEAD -- dashboard; git log -2 --format='%H %P'"
+  ],
+  "changed_files": ["dashboard/lib/template-renderer.ts", "dashboard/__tests__/section-order-crossword-fit.test.ts", "measure/runs/advanced_layout_component_customization_20260408/jr-green-p3-r6-5f950a63.log", "measure/tracks/advanced_layout_component_customization_20260408/plan.md"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "template-renderer.ts:312-329 bounds generation, but :318 does not normalize invalid definitions."},
+    {"axis": "test_meaning", "score": 3, "evidence": "section-order-crossword-fit.test.ts:114-134 uses the two large inputs but has no elapsed-time assertion."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The r6 implementation diff changes only the renderer and fit test."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The focused heavy-run passed all 75 tests, and static inspection establishes the generation limits."}
+  ]
+}

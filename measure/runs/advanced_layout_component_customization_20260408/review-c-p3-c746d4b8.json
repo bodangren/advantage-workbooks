@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 3: Partials, Renderer, and New Activity Templates [phase_base_sha: 3ad57e68]",
+  "baseline_sha": "cdf2ce89f332a5b57c6632e703e0c34e9809d04b",
+  "phase_base_sha": "3ad57e6806e8650a13f524502e4d990939af0ff9",
+  "role_base_sha": "cdf2ce89f332a5b57c6632e703e0c34e9809d04b",
+  "audited_head_sha": "c746d4b8b7ad5ca563a85540b139c365d340dfca",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "Both unchanged print checks pass, and all 15 inspected crossword pages fit with readable clues and numbers. Each clue matches a grid entry. The partial contract passes. No new wrong user output was found in the tested fixtures.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD is c746d4b8b7ad5ca563a85540b139c365d340dfca at start and end. The tracked dashboard tree matches HEAD. Strategy 6.19 and the phase diff make Review C applicable. The phase changes templates, partials, the renderer, answer-key wiring, print tooling and tests. No dashboard/app route changes.",
+    "The remediation range changes three dashboard files: the fit test, renderer and print script. The shared crossword partial and both parent templates match the previous audited revision.",
+    "print_check_rerun run1: exit 0; C1-C7 all true across 15 lessons in three looks, including Synthetic 254; 105 checks, checks_failed:0, K1-K4 fail (expected), controls_failed_as_expected:4, pages_total:56, port_3127_closed: yes.",
+    "print_check_rerun run2: exit 0; C1-C7 all true across 15 lessons in three looks, including Synthetic 254; 105 checks, checks_failed:0, K1-K4 fail (expected), controls_failed_as_expected:4, pages_total:56, port_3127_closed: yes.",
+    "Both independent summaries and the committed print-check-p3-summary.json have SHA-256 93e85acf1d78baaf4e5001c650d0419540d6b5e5e0c848648925081f950c098c. Each contains eight screenshot names and 56 lesson pages.",
+    "Run3 uses a copy of the current print script outside the repo. It removes translation paragraphs and their section, saves each paginated page HTML and captures all activity pages. It omits controls that already passed twice. Exit 0, 105 checks pass, 55 lesson pages, 30 screenshots. Every lesson metric and check matches run1 except page offsets.",
+    "thai_free_html_counts: grep -cP '[\\x{0E00}-\\x{0E7F}]' returns 0 for each of the 73 saved HTML files before screenshot inspection: classic p0-p24 (25), cq p0-p24 (25), secondary p0-p22 (23). No committed screenshot or unchanged-gate screenshot was opened.",
+    "All 15 crossword screenshots show the complete section header, grid and both clue lists on the same page. The numbers and clues are readable at screenshot scale. The classic and cq pages are big p5, main p10, Synthetic p16, tall p19 and wide p21. Secondary pages are big p5, main p8, Synthetic p14, tall p17 and wide p19. These indices are zero-based. Physical print and handwriting were not tested.",
+    "Run3 HTML cell sizes and across/down clue counts in every look: main 6.08 mm and 7/8; big 4.73 mm and 12/8; tall 4.53 mm and 10/10; wide 4.59 mm and 15/5; Synthetic 4.59 mm and 4/4. The inline clue sizes are 8pt for main, big, tall and wide and 7pt for Synthetic. The minimum observed cell size is 4.53 mm.",
+    "All 15 crossword grids contain digits or blank cells only. Every printed clue number matches an actual start cell in its own direction. All numbered grid starts also have clues. No clue list occurs on a grid-free page. Tall has 19 distinct start numbers for 20 directional entries; one number starts both directions. Synthetic has eight distinct start numbers for eight entries; no orphan clue remains after dropping words.",
+    "Grid dimensions match across all three looks: main 22x24, 133.9x146 mm; big 26x32, 123.2x151.6 mm; tall 18x35, 81.7x158.7 mm; wide 37x17, 170x78.3 mm; Synthetic 21x37, 96.6x170.1 mm. Content box is 170x245 mm. All fit.",
+    "The secondary font import and earlier nonblocking visual nits are unchanged by this fix. The prior Google Fonts Major is not a new finding. No separate network probe was run.",
+    "Partial contract: template-renderer.ts:27-82 retains registration, allow-listed ids, errors, sequential numbering and shared partial names. Lines 451-456 retain scoped answer keys and conditional activity views. Primary line 1551 and secondary line 1189 retain the dynamic partial call. Five targeted test files pass 85/85 tests, including the changed fit tests.",
+    "Green reports PROJECT_TESTS 230 files and 4051 tests, and REAL_COMPARE 219 cases with mismatch 0. These are Green results, not independent reruns of the full gates.",
+    "port_3127_closed: yes after all three print jobs. Final ss -ltn | grep 3127 prints nothing, exit 1."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 3ad57e68; git diff --name-only cdf2ce89 HEAD; git diff --name-only 3ad57e68 HEAD -- dashboard; git diff --name-status HEAD -- dashboard",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 ~/.cache/alc-p3-rc4/print-job.py scripts/print-check-section-order.mjs run1' (dashboard cwd; Thai-filtered output; exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 ~/.cache/alc-p3-rc4/print-job.py scripts/print-check-section-order.mjs run2' (dashboard cwd; Thai-filtered output; exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 ~/.cache/alc-p3-rc4/print-job.py ~/.cache/alc-p3-rc4/print-check-section-order.mjs run3' (dashboard cwd; Thai-filtered output; exit 0)",
+    "sha256sum ~/.cache/alc-p3-rc4/run{1,2}/print-check-p3-summary.json measure/runs/advanced_layout_component_customization_20260408/print-check-p3-summary.json; grep -cP '[\\x{0E00}-\\x{0E7F}]' ~/.cache/alc-p3-rc4/run3/*.html; Python summary and HTML grid, clue, and directional-start comparisons; 15 scratch screenshot reads",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true npx vitest run __tests__/section-order-renderer.test.ts __tests__/section-order-activities.test.ts __tests__/section-order-clue-mask.test.ts __tests__/section-order-answer-key.test.ts __tests__/section-order-crossword-fit.test.ts --maxWorkers=1' (dashboard cwd; Thai-filtered output; exit 0)",
+    "git diff --quiet cdf2ce89 HEAD -- dashboard/templates/secondary_template.html; git rev-parse HEAD; git diff --name-status HEAD -- dashboard; ss -ltn | grep 3127"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/section-order-crossword-fit.test.ts",
+    "dashboard/lib/template-renderer.ts",
+    "dashboard/scripts/print-check-section-order.mjs",
+    "measure/runs/advanced_layout_component_customization_20260408/jr-green-p3-r4-cdf2ce89.log",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-classic-content_big_workbook-p5.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-cq-content_big_workbook-p5.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-cq-content_main_workbook-p10.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-print-check-secondary-content_big_workbook-p5.png",
+    "measure/runs/advanced_layout_component_customization_20260408/print-check-p3-summary.json",
+    "measure/tech-debt.md",
+    "measure/tracks/advanced_layout_component_customization_20260408/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": ["Local Chrome print screenshots in ~/.cache/alc-p3-rc4/run3/; 15 crossword pages inspected after the Thai-free HTML proof."],
+    "accessibility_snapshots": ["Not run; this is the paginated print contract, not an interactive UI audit."],
+    "interactions": ["Local compile route and Paged.js pagination for three looks in two unchanged gate runs and one look-only run."]
+  },
+  "route": "openai/gpt-6.2-sol#high (ra-quota review-c pick run_id 7334, --not-family claude --not-family muse --not-family mimo; Red ran on claude-agent/sonnet#high, Green on opencode-go/muse-spark-1.3-contributor#high).",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Both unchanged gates pass 105 checks and all 15 inspected crossword pages fit with no orphan clue."},
+    {"axis": "test_meaning", "score": 4, "evidence": "K1-K4 fail as expected twice, and the five-file targeted contract suite passes 85 tests."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only cdf2ce89 HEAD -- dashboard lists only the fit test, renderer and print script."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Both gate summaries match the committed hash and all 73 scratch HTML files pass the Thai count before inspection."}
+  ]
+}
