@@ -1,0 +1,113 @@
+role_base_sha: e27a8b69d62b39efdf2375afabcf96b04d82c481; phase_base_sha: e27a8b69d62b39efdf2375afabcf96b04d82c481
+Track advanced_layout_component_customization_20260408, Phase 4 Red (failing-first round).
+Marker commit 3d2f80fcf1def22135e3cc5254f1196c1a215e05 (plan heading phase_base_sha, task 1 [~], staged phase-acceptance-p3 file by explicit path).
+Red commit 8282e4998f4d49d2f9460c8738556cae11ea05c9 (only the 5 new test/fixture files).
+
+RED_TEST_COMMAND (Phase 4), run at the Red base in ONE heavy-run job, TMPDIR=/home/daniebo/.cache/tmp:
+  cd dashboard && CI=true npx vitest run components/lesson-editor/__tests__/SectionBuilder.test.tsx components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx 'app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts' 'app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx' --maxWorkers=1
+  exit: non-zero. Full output: ~/.cache/alc-p4-red/red-final.txt (Thai-filtered; no Thai present).
+  Per-file results (match test-strategy.md 7.7 step 2):
+  - SectionBuilder.test.tsx fails at file level on the unresolved import, no test runs.
+  - useLessonEditor-section-order.test.tsx passes (guard UI6, all rows).
+  - route.test.ts passes (guard UI7, all rows U1 to U8).
+  - page-section-builder.test.tsx fails rows P1, P2, P4, P5 on assertions and passes row P3 (guard).
+  Exact failure lines:
+  FAIL  components/lesson-editor/__tests__/SectionBuilder.test.tsx [ components/lesson-editor/__tests__/SectionBuilder.test.tsx ]
+  Error: Failed to resolve import "../SectionBuilder" from "components/lesson-editor/__tests__/SectionBuilder.test.tsx". Does the file exist?
+  FAIL  app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx > lesson page section builder (UI10) > shows the 13 defaults with no saved order (P1)
+  FAIL  app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx > lesson page section builder (UI10) > sends the dragged order on save (P2)
+  FAIL  app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx > lesson page section builder (UI10) > sends a palette insert and a trash removal on save (P4)
+  FAIL  app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx > lesson page section builder (UI10) > sends no key after reset then save (P5)
+
+Guard rows passing at the base: UI6a to UI6j, U1 to U8, page row P3.
+Breakage proof for the guard rows: each has a named mutant that fails it (see mutant rows below).
+No test names a count; onChange arrays are hand-built literals; ids come from data-section-id.
+
+Reference proof (scratch copy at ~/.cache/alc-p4-red/work, symlinked node_modules, reference SectionBuilder.tsx plus the wired page; never enters the repo):
+  GREEN_TEST_COMMAND in the scratch copy exits 0. reference_exit: 0.
+  Full output: ~/.cache/alc-p4-red/ref-green-full.txt.
+  The reference follows P4-D1 to P4-D8: one-argument onChange, the view rule, the drop rule (before the target card, end zone appends), the P4-D5 names, preventDefault on dragover and drop, no onChange on mount or prop change, and render-phase resync.
+
+Mutant proof (ONE heavy-run job, driver ~/.cache/alc-p4-red/mutant-driver.py, per-mutant output ~/.cache/alc-p4-red/mutants/<id>.txt):
+  mutant_rows: 54
+  mutants_survived: 0
+  Rows (id, exit, first failing check):
+  mutant P4M1 exit=1 first=FAIL UI1 (default with no prop)
+  mutant P4M2 exit=1 first=FAIL UI1 (palette overlaps the active list)
+  mutant P4M3 exit=1 first=FAIL UI1 (palette order reversed)
+  mutant P4M4 exit=1 first=FAIL UI1 (label differs from its print title)
+  mutant P4M5 exit=1 first=FAIL UI1 (onChange runs on mount)
+  mutant P4M6 exit=1 first=FAIL UI1h (hostile prop not normalized)
+  mutant P4M7 exit=1 first=FAIL UI2 (drop on a card appends)
+  mutant P4M8 exit=1 first=FAIL UI2 (drop inserts after the card)
+  mutant P4M9 exit=1 first=FAIL UI2 (reorder index comes from before the removal)
+  mutant P4M10 exit=1 first=FAIL UI1 (prop array sorted in place; frozen prop throws)
+  mutant P4M11 exit=1 first=FAIL UI2 (dragover without preventDefault)
+  mutant P4M12 exit=1 first=FAIL UI2 (drop without preventDefault)
+  mutant P4M13 exit=1 first=FAIL UI2 (no-op drop emits)
+  mutant P4M14 exit=1 first=FAIL UI2 (end zone accepts no drop)
+  mutant P4M15 exit=1 first=FAIL UI2 (card drop reaches the column handler, two emits)
+  mutant P4M16 exit=1 first=FAIL UI2 (drop on the palette removes the card)
+  mutant P4M17 exit=1 first=FAIL UI2 (insert without removal duplicates)
+  mutant P4M18 exit=1 first=FAIL UI5 (any string accepted as an id)
+  mutant P4M19 exit=1 first=FAIL UI1h (plain-object id check passes constructor and __proto__)
+  mutant P4M20 exit=1 first=TypeError: Cannot read properties of undefined (reading 'getData') (drop without dataTransfer throws)
+  mutant P4M21 exit=1 first=FAIL UI3 (last card removed)
+  mutant P4M22 exit=1 first=FAIL UI3 (trash removes the neighbor card)
+  mutant P4M23 exit=1 first=FAIL UI3 (trash emits twice)
+  mutant P4M24 exit=1 first=FAIL UI4 (reset emits [])
+  mutant P4M25 exit=1 first=FAIL UI4 (reset keeps the old local list)
+  mutant P4M26 exit=1 first=FAIL UI2 (second drag reads the stale prop)
+  mutant P4M27 exit=1 first=FAIL UI8 (changed prop ignored)
+  mutant P4M28 exit=1 first=FAIL UI8 (resync calls onChange)
+  mutant P4M29 exit=1 first=FAIL UI8 (equal-value prop resets the local change)
+  mutant P4M30 exit=1 first=FAIL UI1 (default order swaps two ids)
+  mutant P4H1 exit=1 first=FAIL UI6a (preview effect depends on the title only)
+  mutant P4H2 exit=1 first=FAIL UI6a (debounce 1000 ms)
+  mutant P4H3 exit=1 first=FAIL UI6a (preview body allow-list without section_order)
+  mutant P4H4 exit=1 first=FAIL UI6c (cleanup does not abort the previous request)
+  mutant P4H5 exit=1 first=FAIL UI6d (undefined becomes [])
+  mutant P4H6 exit=1 first=FAIL UI6j (fetch drops section_order)
+  mutant P4H7 exit=1 first=FAIL UI6i (save skips the schema check)
+  mutant P4H8 exit=1 first=FAIL UI6e (preview ignores showPreview)
+  mutant P4H9 exit=1 first=FAIL UI6f (save strips section_order)
+  mutant P4H10 exit=1 first=FAIL UI6g (load fills the 13 defaults)
+  mutant P4R1 exit=1 first=FAIL U3 (route writes without validating)
+  mutant P4R2 exit=1 first=FAIL U8 (route writes the raw body)
+  mutant P4R3 exit=1 first=FAIL U1 (route drops section_order before the write)
+  mutant P4R4 exit=1 first=FAIL U3 (route writes before it validates)
+  mutant P4R5 exit=1 first=FAIL U3 (route answers 200 on invalid input)
+  mutant P4R6 exit=1 first=FAIL U1 (route sorts the list)
+  mutant P4R7 exit=1 first=FAIL U5 (no assertSafePath)
+  mutant P4R8 exit=1 first=FAIL U6 (no assertWritable)
+  mutant P4R9 exit=1 first=FAIL U4 (route merges into the stored lesson)
+  mutant P4P1 exit=1 first=FAIL P1 (page renders no builder)
+  mutant P4P2 exit=1 first=FAIL P2 (page ignores onChange)
+  mutant P4P3 exit=1 first=FAIL P2 (page keeps the order in its own state)
+  mutant P4P4 exit=1 first=FAIL P3 (page sets section_order on load)
+  mutant P4P5 exit=1 first=FAIL P5 (page maps Reset to [])
+  Full row log: ~/.cache/alc-p4-red/mutant-rows.log.
+
+Other gates at the Red base:
+  PROJECT_TSC: exits non-zero; the only error is TS2307 for ../SectionBuilder. Output: ~/.cache/alc-p4-red/red-tsc.txt.
+  PROJECT_LINT equals the base list; eslint on the 5 new files exits 0. Output: ~/.cache/alc-p4-red/red-eslint.txt.
+  PROJECT_TESTS with RED_WINDOW_EXCLUDE (Phase 4) exits 0 in ONE run, TMPDIR=/home/daniebo/.cache/tmp. Excludes named: '**/SectionBuilder.test.tsx' and '**/page-section-builder.test.tsx'. Output: ~/.cache/alc-p4-red/project-tests.txt.
+  SKIP_GREP_P4, ASCII_GREP_P4, THAI_GREP_P4 on the 5 Red files: each exits 1 with no output (run in the repo root dashboard shell; THAI_GREP_P4 control prints a count of 1 for teacher-manual/preview/page.tsx).
+  The Red role wrote no production file: git status shows no change outside measure/ and the 5 new test files.
+
+Green brief (what Green must do; decisions P4-D1 to P4-D14 stand as written):
+  - Write dashboard/components/lesson-editor/SectionBuilder.tsx: 'use client', named export SectionBuilder, JSDoc on the export. Props section_order?: readonly LessonSectionId[] and onChange: (next: LessonSectionId[] | undefined) => void. HTML5 draggable cards, the P4-D5 test names, labels from titleOf('secondary', id) with Crossword Puzzle and Word Search, the drop rule (before the target card; end zone and column append; no-op calls nothing), preventDefault on dragover and drop, no onChange on mount or prop change, render-phase resync by previous-prop compare (react-hooks/set-state-in-effect is an error). lucide-react icons, Tailwind classes of the sibling editors, no new dependency. Read node_modules/next/dist/docs/01-app/01-getting-started/05-server-and-client-components.md and 01-directives/use-client.md first.
+  - Wire dashboard/app/projects/[projectId]/lessons/[lessonId]/page.tsx: pass section_order={lesson.section_order} and onChange={(order) => setLessonField('section_order', order)}. Keep md:grid-cols- and the icon sizes (responsive-design.test.ts reads the page). The preview needs no new wiring (the useLessonEditor effect already depends on lesson). useLessonEditor.ts stays unchanged.
+  - Write dashboard/scripts/builder-check-section-order.mjs and run BUILDER_CHECK in ONE heavy-run job until B1 to B7 pass with controls KB1 to KB3, K1, K2, page_errors 0, react_warnings 0, and a closed port. Add the additive --project mode to scripts/print-check-section-order.mjs and run PRINT_DEFAULT_CMP. Coverage must show SectionBuilder.tsx above 80 (gap file SectionBuilder-gap.test.tsx if needed). PROJECT_TSC, PROJECT_LINT (base list), PROJECT_TESTS (no exclude), and PROJECT_BUILD must exit 0.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 4: Section Builder UI
+commits: marker 3d2f80fcf1def22135e3cc5254f1196c1a215e05, red 8282e4998f4d49d2f9460c8738556cae11ea05c9
+tests_run: red_command (4 files), project_tests (with red_window_exclude), project_tsc, eslint (5 files), reference_green (4 files), mutants (54 rows)
+files_changed: dashboard/__tests__/fixtures/section-builder-dnd.ts (new), dashboard/components/lesson-editor/__tests__/SectionBuilder.test.tsx (new), dashboard/components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx (new), dashboard/app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts (new), dashboard/app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx (new)
+plan_updates: Phase 4 heading carries [phase_base_sha: e27a8b69]; Red test tasks 1-4 marked [x] with the red commit sha; no test counts recorded
+known_failures: SectionBuilder.test.tsx fails at file level on the unresolved ../SectionBuilder import (expected true Red); page-section-builder.test.tsx fails rows P1, P2, P4, P5 on assertions and passes row P3 (expected true Red); PROJECT_TSC reports only TS2307 for ../SectionBuilder (expected Red)
+handoff: red_sha 8282e4998f4d49d2f9460c8738556cae11ea05c9; exact RED_TEST_COMMAND failure lines: FAIL SectionBuilder.test.tsx [file]; Error: Failed to resolve import "../SectionBuilder"; FAIL page P1 shows the 13 defaults; FAIL page P2 sends the dragged order on save; FAIL page P4 sends a palette insert and a trash removal on save; FAIL page P5 sends no key after reset then save; guard rows passing at the base: UI6a-UI6j, U1-U8, page P3; mutants: 54 rows, 0 survived (breakage proof in mutant-rows.log, per-mutant output in mutants/<id>.txt); Green brief: implement SectionBuilder.tsx per P4-D1 to P4-D8, wire page.tsx with setLessonField('section_order', order), keep the hook unchanged, then run coverage, lint, tsc, build, BUILDER_CHECK, and PRINT_DEFAULT_CMP per test-strategy.md 7.8
+END_MEASURE_AGENT_RESULT
