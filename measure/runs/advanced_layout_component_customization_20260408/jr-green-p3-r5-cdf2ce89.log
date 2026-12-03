@@ -1,0 +1,45 @@
+measure jr-green Phase 3 remediation r5 (role_base_sha cdf2ce89b725cd378602c7d53bdbef4cb757ed30, phase_base_sha 3ad57e68)
+Track advanced_layout_component_customization_20260408. Route opencode-go/muse-spark-1.3-contributor.
+Date 2026-12-04. No coder delegated. This round answers review-a-p3-cdf2ce89 F7 (the estimate is not an upper bound; the 60-char token overflows its column; 800-char words break the 4.5 mm floor). Review C passes at cdf2ce89 with no findings.
+
+Work (implementation commit 23ee62461cc74096ec40e7114ee8cce74b1bd7b4)
+Message: fix(templates): crossword wraps long clues and drops words until it fits (track_id: advanced_layout_component_customization_20260408). 4 files: template-renderer.ts (M), shared/crossword.html (M), print-check script (M), section-order-crossword-fit.test.ts (M).
+
+E1 (long clue tokens wrap): shared/crossword.html gains one rule on the clue list items: overflow-wrap anywhere with word-break break-word as the legacy spelling. No property the print-rules scan forbids. The wrap uses a single chars-per-line value of 24 for all text, including a separate path for unbreakable tokens. The value is below the measured single-line W capacity: a 60 W token measures 180.06 mm at 8pt in the 77 mm column (about 3.0 mm per character, so one line fits at most about 25 such characters); at 7pt the capacity is higher, so 24 stays conservative at both sizes. One constant keeps a single code path; the token branch still counts whole lines per token (ceil over 24), which can only overcount, never undercount.
+
+E2 (words longer than the grid admits are left out): crosswordView filters out any vocabulary item whose trimmed word is longer than floor(170 / (4.5 + 0.3)) = 35 characters before the first generateCrossword call. A single remaining word always fits (width at most 157.5 mm, height plus one clue block far below the budget), so the drop loop still terminates. When nothing remains, generateCrossword returns its standard empty grid and the partial renders the existing header-only block; nothing throws. crosswordFit has no path that returns below 4.5 for any grid the drop loop passes it, since the loop only exits when the 4.5 mm fit at 7pt holds.
+
+E3 (tests): the fit file asserts the review contract directly. A 60-char W token and a 60-char M token each count at least ceil(measured width / 77 mm) lines (3 each). An 800-char single word gives an empty grid with cell size 8.0. Words of 38, 37, and 36 characters are left out (empty grid); a 35-char word is kept with a fitting cell. A 38-char wide-letter clue counts as 2 lines.
+
+E4 (record fix): the gate-task evidence line now states REAL_COMPARE on the default output separately from the D4 activity-view check, instead of combining them.
+
+D4 (real lessons): a scratch script compares the verbatim r3 sizing rule with the new fit-until-fits rule over all 73 real lesson files, printing counts only, never lesson text. Result: d4_files 73, d4_changed 2, d4_dropped 0, d4_maxcells 306, d4_widest 19. The two changed lessons keep identical grids and all their clues (834416f7: 16x19 at 8.00 to 6.70 mm; 23bd4166: 17x18 at 8.00 to 7.98 mm). Both changes are correct: the r3 counter misses wrapped lines and the number prefix, so at r3's cell size the conservative block no longer fits the budget, while the new cell size guarantees fit with margin. No other real lesson changes its grid, its clue set, or its cell size, and the drop loop never runs on real content (max placed words 15, largest real grid far below any threshold).
+
+Gates (each in ONE heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp)
+- GUARD_TEST_COMMAND exit 0.
+- GREEN_TEST_COMMAND plus both new test files: exit 0, 8 files, 117 tests, 0 failed, 0 skipped. tsc exit 0 in the same chain. eslint on the renderer, print script, mask test, and fit test: --max-warnings 0, exit 0.
+- npm run lint: exit 1 with exactly the base list (2 errors, 4 warnings in the same 4 files).
+- PROJECT_TESTS full suite in ONE run on the fix commit, no exclude: exit 0, 230 files, 4053 tests, 0 failed.
+- P3_AFFECTED_TESTS: all 24 files ran inside PROJECT_TESTS and pass.
+- Phase 3 greps (THAI_GREP_P3, ASCII_GREP_P3 covering all three section-order test files, TRIPLE_GREP, STEP_GREP, SKIP_GREP_P3): all exit 1 with no output. HBS_FIND and RESIDUE_CHECK print nothing.
+- REAL_COMPARE on the fix commit: real_lesson_files 73, real_cases 219, real_errors 0, real_mismatch 0, digests equal (1a73845b911e4bb38c675c1fceb44342c4d6db156443ec0e4c333baeea6a3d12).
+- PRINT_CHECK: two consecutive full passes on the fix commit, exit 0 each. 18 lessons x C1-C7 all pass (126 checks per run, 0 failed), including the new token lesson (6 by 1 grid, 1 clue, 48.3 by 8.3 mm) in all three looks. Grid sizes read from the pages: main 22x24 at 126.5x138.0 mm, big 26x32 at 119.6x151.6 mm, tall 15x27 with one word dropped at 76.3x137.1 mm, wide 37x17 at 170.0x78.3 mm, synthetic 21x37 at 96.6x170.1 mm; content box 170x245 everywhere. K1-K4 all fail as expected. checks_failed 0, controls_failed_as_expected 4, pages_total 61, 8 screenshots each run, port_3127_closed: yes (ss shows nothing after each run). Summary: print-check-p3-summary.json.
+- No Red file changed since red_sha dc77bda9; guard files unchanged since guard_sha 5f9f5ebc. Thai lines byte-identical: primary line 1556 and secondary line 1236, hashes f1ba30ff374329e1d41df35acefbf1c1b9d59166f55be4d99856aa047cb11e4a and 90b77486238fd1792f3efbc358089f066314281df10f8d416e237a8d315961fb (same as rounds 1-4).
+- The 140-word probe (scratch, not committed): full 73x83 grid with 136 clues drops to a 20x20 grid with 17 placed words at 4.90 mm and 7pt, total 237.0 mm, grid width 98.0 mm.
+- Moved counts: this round reports the 8-file GREEN suite, the full PROJECT_TESTS run, REAL_COMPARE 73 files with 219 cases, and 126 print checks per run; see the r2-r4 logs for their rounds' counts.
+
+New files for reviewers: none (the fit test is extended in place). Changed: template-renderer.ts (W-safe 24-char wrap, 35-char pre-filter, exported crosswordView unchanged in shape), shared/crossword.html (one overflow-wrap rule on clue items), print-check script (token lesson fixture, K3/K4 lesson counts), section-order-crossword-fit.test.ts (assert-style fit tests).
+
+Closeout metadata: plan.md Phase 3 tasks keep [x]; r5 evidence lines under the renderer, partials, gate, and print-check tasks name the fix commit; F9 lint wording verified unchanged; Manual Verification stays [ ].
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates
+commits: 23ee62461cc74096ec40e7114ee8cce74b1bd7b4
+tests_run: GREEN 8 files, PROJECT_TESTS full suite, REAL_COMPARE mismatch 0, PRINT_CHECK consecutive passes (counts in log body)
+files_changed: dashboard/lib/template-renderer.ts dashboard/templates/partials/shared/crossword.html dashboard/scripts/print-check-section-order.mjs dashboard/__tests__/section-order-crossword-fit.test.ts
+plan_updates: r5 evidence lines under four Phase 3 tasks naming the fix commit; E4 record fix separating REAL_COMPARE from D4; Manual Verification left [ ]
+known_failures: none
+handoff: F7 fixed and bounded: the wrap counts whole lines per unbreakable token at a W-safe 24 chars per line (measured 180.06 mm per 60 W at 8pt, so at most about 25 fit; 7pt fits more, so 24 holds for both), long words over 35 characters are left out before generation, and the drop loop guarantees fit at 4.5 mm or more (37-char and 38-char single words give empty grids; a 35-char word is kept). Synthetic 254 prints on one page at 4.6 mm with 8 placed words; the 140-word input fits with 17 placed at 4.90 mm; the token lesson prints its 60-char clue wrapped on the grid page. D4: 73 real lessons, 2 explained cell changes (both keep grids and clues), 0 drops. Thai lines unchanged (hashes in this log). F8, F10, fonts, and clue-bullet nits recorded in tech debt. No Red or guard file changed. The user question from the brief: none; defaults used throughout (single 24-char CPL, 35-char pre-filter, hermetic font abort retained).
+END_MEASURE_AGENT_RESULT
