@@ -36,15 +36,20 @@ export class ReleaseError extends Error {
     /** The reason of the failure. */
     readonly kind: ReleaseErrorKind;
 
+    /** The short reason of the failure, such as `label_mismatch`. */
+    readonly reason: string;
+
     /**
      * Builds the error.
      * @param kind The reason of the failure.
      * @param message The message of the failure.
+     * @param reason The short reason of the failure.
      */
-    constructor(kind: ReleaseErrorKind, message: string) {
+    constructor(kind: ReleaseErrorKind, message: string, reason = 'release_data') {
         super(message);
         this.name = 'ReleaseError';
         this.kind = kind;
+        this.reason = reason;
     }
 }
 
@@ -56,10 +61,19 @@ export type NodeIdCheck =
 /** The result of verifying a snapshot against a release folder. */
 export type ReleaseVerification = {
     ok: boolean;
-    label: { match: boolean };
+    label: ReleaseLabelAgreement;
     sha256: { expected: string; actual: string; match: boolean };
     ids: { expected: number; actual: number; match: boolean; missing: string[]; extra: string[] };
     problems: string[];
+};
+
+/** The label sources of one release, and whether they agree. */
+export type ReleaseLabelAgreement = {
+    match: boolean;
+    release: string;
+    notice: string;
+    snapshot: string;
+    folder: string;
 };
 
 /** A Thai character: the Thai block runs from U+0E00 to U+0E7F. */
@@ -70,6 +84,9 @@ const SHA256_VALUE = /^[0-9a-f]{64}$/;
 
 /** A release node id: `sci` and one or more lowercase segments. */
 const RELEASE_NODE_ID = /^sci(\.[a-z0-9-]+)+$/;
+
+/** The name of a release folder that holds a label: a name, a date, and a revision. */
+const RELEASE_LABEL = /^[a-z0-9]+(?:-[a-z0-9]+)*-\d{8}-r\d+$/;
 
 /** The knowledge-space file of a release folder ends with this text. */
 const KNOWLEDGE_SPACE_FILE = /-knowledge-space\.json$/;
@@ -220,6 +237,7 @@ type ReleaseReading = {
     nodes: Array<{ id: string; kind: string; title: string }>;
     label: string;
     noticeLabel: string;
+    folderLabel: string;
     sourceCommit: string;
     releaseDate: string;
 };
@@ -256,14 +274,35 @@ function readRelease(releaseDir: string): ReleaseReading {
     const label = asText(idMapMeta['label'], 'release label');
     const noticeLabel = readNoticeLabel(readTextFile(path.join(releaseDir, NOTICE_FILE), 'source notice'));
     const pins = readManifestPins(readTextFile(path.join(releaseDir, MANIFEST_FILE), 'manifest'));
+    const folderName = path.basename(path.resolve(releaseDir));
     return {
         knowledgeFileName: path.basename(knowledgePath),
         knowledgeSha256: sha256Of(knowledgeText),
         nodes,
         label,
         noticeLabel,
+        folderLabel: RELEASE_LABEL.test(folderName) ? folderName : '',
         sourceCommit: pins.sourceCommit,
         releaseDate: pins.releaseDate,
+    };
+}
+
+/**
+ * Reads the label sources of a release and a snapshot.
+ * @param release The reading of the release folder.
+ * @param snapshotLabel The label of the snapshot.
+ * @returns The label sources and whether they all agree.
+ */
+function readLabelAgreement(release: ReleaseReading, snapshotLabel: string): ReleaseLabelAgreement {
+    const sources = [release.label, release.noticeLabel, snapshotLabel];
+    if (release.folderLabel !== '') sources.push(release.folderLabel);
+    const match = sources.every((value) => value === release.label);
+    return {
+        match,
+        release: release.label,
+        notice: release.noticeLabel,
+        snapshot: snapshotLabel,
+        folder: release.folderLabel,
     };
 }
 
@@ -381,14 +420,14 @@ export function verifyAgainstRelease(releaseDir: string, snapshot: ReleaseSnapsh
     const missing = releasePairs.filter((pair) => !snapshotSet.has(pair));
     const extra = snapshotPairs.filter((pair) => !releaseSet.has(pair));
     const idsMatch = missing.length === 0 && extra.length === 0;
-    const labelMatch = release.label === snapshot.label;
+    const label = readLabelAgreement(release, snapshot.label);
     const problems: string[] = [];
     if (!shaMatch) problems.push('sha256');
     if (!idsMatch) problems.push('ids');
-    if (!labelMatch) problems.push('label');
+    if (!label.match) problems.push('label');
     return {
-        ok: shaMatch && idsMatch && labelMatch,
-        label: { match: labelMatch },
+        ok: shaMatch && idsMatch && label.match,
+        label,
         sha256: { expected: expectedSha256, actual: actualSha256, match: shaMatch },
         ids: {
             expected: releasePairs.length,
@@ -408,16 +447,21 @@ export function verifyAgainstRelease(releaseDir: string, snapshot: ReleaseSnapsh
  */
 export function buildSnapshot(releaseDir: string): ReleaseSnapshot {
     const release = readRelease(releaseDir);
-    if (release.label !== release.noticeLabel) {
-        throw new ReleaseError('bad_data', 'The release label differs between the id map and the source notice.');
+    const label = readLabelAgreement(release, release.label);
+    if (!label.match) {
+        throw new ReleaseError(
+            'bad_data',
+            'The release labels of the id map, the source notice and the folder do not agree.',
+            'label_mismatch',
+        );
     }
     const seen = new Set<string>();
     const nodes = release.nodes.map((node) => {
         if (THAI_CHARACTER.test(node.title)) {
-            throw new ReleaseError('bad_data', 'A release title holds a Thai character.');
+            throw new ReleaseError('bad_data', 'A release title holds a Thai character.', 'thai_title');
         }
         if (seen.has(node.id)) {
-            throw new ReleaseError('bad_data', `The release holds the node id ${node.id} twice.`);
+            throw new ReleaseError('bad_data', `The release holds the node id ${node.id} twice.`, 'duplicate_node_id');
         }
         seen.add(node.id);
         return { id: node.id, kind: node.kind, title_en: node.title };

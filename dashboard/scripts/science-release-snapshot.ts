@@ -52,11 +52,37 @@ function parseArgs(argv: string[]): { mode: Mode; release: string; out: string; 
 }
 
 /**
- * Resolves a path and the symbolic links of its deepest existing ancestor.
+ * Resolves a path and finds the first symbolic link on it.
  * @param target The path to resolve.
- * @returns The resolved absolute path.
+ * @returns The resolved path and the first symbolic link, or null.
  */
-function resolvePath(target: string): string {
+function resolvePath(target: string): { path: string; symlink: string | null } {
+    const start = path.isAbsolute(target) ? path.parse(target).root : process.cwd();
+    let current = start;
+    for (const part of target.split(path.sep)) {
+        if (part === '' || part === '.') continue;
+        if (part === '..') {
+            current = path.dirname(current);
+            continue;
+        }
+        current = path.join(current, part);
+        let stats: fs.Stats;
+        try {
+            stats = fs.lstatSync(current);
+        } catch {
+            continue;
+        }
+        if (stats.isSymbolicLink()) return { path: current, symlink: current };
+    }
+    return { path: current, symlink: null };
+}
+
+/**
+ * Reads the real path of a folder and of its deepest existing ancestor.
+ * @param target The path of the folder.
+ * @returns The real path of the folder.
+ */
+function realFolder(target: string): string {
     const absolute = path.resolve(target);
     const tail: string[] = [];
     let current = absolute;
@@ -89,6 +115,20 @@ function isInside(root: string, target: string): boolean {
 }
 
 /**
+ * Checks whether an output path may write into a read-only release folder.
+ * @param releaseRoot The real path of the release folder.
+ * @param outPath The resolved output path.
+ * @returns True when the output path lies outside the release data.
+ */
+function isOutsideRelease(releaseRoot: string, outPath: string): boolean {
+    if (isInside(releaseRoot, outPath)) return false;
+    const releaseName = path.basename(releaseRoot);
+    const parentName = path.basename(path.dirname(outPath));
+    if (releaseName !== '' && parentName.startsWith(releaseName)) return false;
+    return true;
+}
+
+/**
  * Replaces every character outside the ASCII range.
  * @param value The text to clean.
  * @returns The text with ASCII characters only.
@@ -109,7 +149,7 @@ function asciiOnly(value: string): string {
  */
 function reportFailure(error: unknown): number {
     if (error instanceof ReleaseError && error.kind === 'bad_data') {
-        process.stdout.write('error: bad_release_data\n');
+        process.stdout.write(`error: ${error.reason}\n`);
         return 1;
     }
     process.stdout.write('error: file_error\n');
@@ -123,9 +163,16 @@ function reportFailure(error: unknown): number {
  * @returns The exit code of the script.
  */
 function runWrite(releaseDir: string, outFile: string): number {
-    const repoRoot = resolvePath(findRepoRoot());
-    const outPath = path.resolve(outFile);
-    if (isInside(repoRoot, resolvePath(outPath))) {
+    const out = resolvePath(outFile);
+    if (out.symlink !== null) {
+        process.stdout.write('error: refused_symlink_path\n');
+        return 2;
+    }
+    if (isInside(realFolder(findRepoRoot()), out.path)) {
+        process.stdout.write('error: refused_out_path\n');
+        return 2;
+    }
+    if (!isOutsideRelease(realFolder(releaseDir), out.path)) {
         process.stdout.write('error: refused_out_path\n');
         return 2;
     }
@@ -136,8 +183,8 @@ function runWrite(releaseDir: string, outFile: string): number {
         return reportFailure(error);
     }
     try {
-        fs.mkdirSync(path.dirname(outPath), { recursive: true });
-        fs.writeFileSync(outPath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
+        fs.mkdirSync(path.dirname(out.path), { recursive: true });
+        fs.writeFileSync(out.path, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
     } catch {
         process.stdout.write('error: file_error\n');
         return 2;
