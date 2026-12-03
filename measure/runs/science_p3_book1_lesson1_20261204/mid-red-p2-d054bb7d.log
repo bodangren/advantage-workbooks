@@ -1,0 +1,177 @@
+role_base_sha: d054bb7d6788a0108717f894728b2ba9bc9693af
+phase_base_sha: d054bb7d6788a0108717f894728b2ba9bc9693af
+track: science_p3_book1_lesson1_20261204
+phase: 2
+status: complete
+
+BASE
+- git rev-parse HEAD at role start: d054bb7d6788a0108717f894728b2ba9bc9693af (Phase 2 strategy commit, immutable phase_base_sha)
+- role_base_sha equals phase_base_sha (expected d054bb7d)
+- marker commit 3c9f1de8: measure(plan): Phase 2 phase_base_sha and Red start (track_id: science_p3_book1_lesson1_20261204)
+- Phase 2 heading set to [phase_base_sha: d054bb7d]; first Red task marked [~]
+- dirty paths at start: unrelated user work preserved (storytime run files, node_modules/, dashboard/AGENTS.md, dashboard/raw.json, --help, -.png, measure/runs/primary_v2_look_20261020/, measure/runs/storytime_*, measure/runs/green-s5g7-manifest.txt, video/); never staged; explicit paths only for every stage and commit
+
+RED COMMIT
+- Red test commit dc816abb: test(science): Phase 2 Red tests for the Science package and checker (track_id: science_p3_book1_lesson1_20261204)
+- files: dashboard/__tests__/science-package-schema.test.ts (new), dashboard/__tests__/science-package-checks.test.ts (new), dashboard/__tests__/science-package-cli.test.ts (new), dashboard/__tests__/fixtures/science-fixtures.ts (+91/-0 versus 9811f531, additions only per P2-D14)
+- git diff --numstat 9811f531 -- dashboard/__tests__/fixtures/science-fixtures.ts: 91 added, 0 deleted
+- git diff --numstat 9811f531 HEAD -- dashboard/__tests__/science-lesson-schema.test.ts dashboard/__tests__/science-release-snapshot.test.ts: empty (byte-equal)
+- gap file dashboard/__tests__/science-release-snapshot-gap.test.ts byte-equal to HEAD (82a499d5); no production file changed
+- no skip, only, todo, fails, skipIf, or write markers in new files; all fixtures English ASCII with sci.test.* ids; Thai built from code points only
+
+RED AT BASE (RED_TEST_COMMAND)
+- command: cd dashboard && CI=true npx vitest run __tests__/science-package-schema.test.ts __tests__/science-package-checks.test.ts __tests__/science-package-cli.test.ts --maxWorkers=1
+- result: exit non-zero; 3 failed files
+- failure classes: schema file fails at suite level on unresolved import ../lib/science/package (Failed to resolve import, Does the file exist); checks file fails at suite level on unresolved import ../lib/science/checks; CLI file runs 27 tests with 24 failed on missing script scripts/check-science-package.ts (spawn tsx exits non-zero, stdout empty or error)
+- exact first lines:
+  - FAIL __tests__/science-package-checks.test.ts [ __tests__/science-package-checks.test.ts ] (Error: Failed to resolve import "../lib/science/checks")
+  - FAIL __tests__/science-package-schema.test.ts [ __tests__/science-package-schema.test.ts ] (Error: Failed to resolve import "../lib/science/package")
+  - FAIL __tests__/science-package-cli.test.ts > PL2 fail > dangling answer reference exits 1 with FAIL answer-refs (expected '' to match /FAIL\s+answer-refs/)
+- rows passing at base: none of the contract rows; only the CLI read-only shape rows reach their assertions before failing on the missing script
+
+REFERENCE PROOF (scratch only, never in the repo)
+- scratch copy: ~/.cache/sci-p2-red/ (dashboard package.json, tsconfig, vitest config/setup/teardown, __tests__, lib, scripts copied; node_modules linked)
+- reference implementation written in scratch only: lib/science/package.ts (SCIENCE_APPROVAL_PARTS, SciencePackageSchema, PackageFileError, readPackageFile, loadSciencePackage), lib/science/checks.ts (SCIENCE_CHECK_IDS, checkSciencePackage, listSlots), scripts/check-science-package.ts (check/slots/json modes, exit 0/1/2, ASCII-only output)
+- RED_TEST_COMMAND in scratch: exit 0; 3 passed files; 140 passed, 0 skipped, 0 failed
+- sharpenings applied to the Red tests in the same round: PL6 Thai-case write-back (value mutations persisted before the normalize rewrite); schema detail names unrecognized keys (non-ASCII key escapes to \u0e01); PC2 release-pin label-only case (release.label and meta.release_label changed together); PC2 answer-refs missing-answer loop over all 4 inquiry steps; indicator-tagged later-step pass case; detail-holds-no-value row; PC5 per-style deviation rows; PC6 unsorted slot order; PC3 null-case branch fix; node-ids/release-pin without-snapshot rows; release-verify with-folder rows
+
+MUTANTS (scratch reference, one edit at a time, --bail=1; MG18 tsc-only)
+- mutant_rows: 107 (MG1-MG22; MC1-MC15; MC16-1 to MC16-10; MC17-MC60; ML1-ML16)
+- mutants_killed: 107
+- mutants_survived: 0
+- table (mutant: exit, first failing row):
+  - MG1: exit 1, PS2 bad book (meta not strict)
+  - MG2: exit 1, PS2 missing meta indicator (indicator optional)
+  - MG3: exit 1, PS2 bad lesson_number (unbounded)
+  - MG4: exit 1, PS2 grade 1 and 6 pass (literal 3)
+  - MG5: exit 1, PS2 bad book (pattern removed)
+  - MG6: exit 1, PS1 approval defaults (no default)
+  - MG7: exit 1, PS1 approval defaults (thai approved)
+  - MG8: exit 1, PS4 partial approval (parts required)
+  - MG9: exit 1, PS4 bad status (free string)
+  - MG10: exit 1, PS4 unknown part (non-strict approval)
+  - MG11: exit 1, PS5 wrapping (lesson unknown)
+  - MG12: exit 1, PS5 unknown top-level key (non-strict top)
+  - MG13: exit 1, PS6 cross-shape (accepts Primary package)
+  - MG14: exit 1, PS7 directory bad_file (accepts directory)
+  - MG15: exit 1, PS7 oversize bad_file (no size cap)
+  - MG16: exit 1, PS7 bad root bad_package (skips schema check)
+  - MG17: exit 1, PS7 message hides value (message holds value)
+  - MG18: tsc-only, vitest exit 0; PROJECT_TSC exit non-zero with TS2724 (test: no exported member SciencePackage) and TS2304 (package.ts: cannot find name SciencePackage)
+  - MG19: exit 1, PS1 approval parts literal (loses one part)
+  - MG20: exit 1, PS3 bad sha256 (accepts upper case)
+  - MG21: exit 1, PS3 unknown key under release (non-strict release)
+  - MG22: exit 1, PS2 Thai title (title accepts Thai)
+  - MC1: exit 1, PC2 schema row (schema always passes)
+  - MC2: exit 1, PC2 steps row (steps always passes)
+  - MC3: exit 1, PC2 kinds row (kinds always passes)
+  - MC4: exit 1, PC2 objectives row (objectives always passes)
+  - MC5: exit 1, PC2 node-ids row (node-ids always passes)
+  - MC6: exit 1, PC2 meta-agree row (meta-agree always passes)
+  - MC7: exit 1, PC2 indicator-tagged row (indicator-tagged always passes)
+  - MC8: exit 1, PC2 release-pin row (release-pin always passes)
+  - MC9: exit 1, PC2 answer-refs row (answer-refs always passes)
+  - MC10: exit 1, PC2 en-text row (en-text always passes)
+  - MC11: exit 1, PC2 th-slots row (th-slots always passes)
+  - MC12: exit 1, PC2 thai-chars row (thai-chars always passes)
+  - MC13: exit 1, PC2 pictures row (pictures always passes)
+  - MC14: exit 1, PC2 raw-keys row (raw-keys always passes)
+  - MC15: exit 1, PC7 release-verify with folder (release-verify always passes)
+  - MC16-1: exit 1, PC5 style-words warns (always passes)
+  - MC16-2: exit 1, PC5 style-paragraphs warns (always passes)
+  - MC16-3: exit 1, PC5 style-mcq warns (always passes)
+  - MC16-4: exit 1, PC5 style-match warns (always passes)
+  - MC16-5: exit 1, PC5 style-fill warns (always passes)
+  - MC16-6: exit 1, PC5 style-language warns (always passes)
+  - MC16-7: exit 1, PC5 style-reflection warns (always passes)
+  - MC16-8: exit 1, PC5 style-pictures warns (always passes)
+  - MC16-9: exit 1, PC5 style-order warns (always passes)
+  - MC16-10: exit 1, PC5 style-numbering warns (always passes)
+  - MC17: exit 1, PC2 steps row (id and number checks neutralized)
+  - MC18: exit 1, PC2 steps row (number check neutralized)
+  - MC19: exit 1, PC2 kinds row (kind check neutralized)
+  - MC20: exit 1, PC2 objectives row (empty allowed on step 12)
+  - MC21: exit 1, PC2 objectives malformed id (one-segment grammar)
+  - MC22: exit 1, PC7 domain tag (kind errors ignored)
+  - MC23: exit 1, PC7 allowed kind concept (non-skill rejected)
+  - MC24: exit 1, PC2 node-ids meta indicator unknown (indicators skipped)
+  - MC25: exit 1, node-ids without snapshot (passes without snapshot)
+  - MC26: exit 1, PC4 distinct count (uses counted, expects 2 gets 4)
+  - MC27: exit 1, PC2 meta-agree grade (grade skipped)
+  - MC28: exit 1, PC2 meta-agree lesson_number (lesson_number skipped)
+  - MC29: exit 1, indicator-tagged later step (step 1 only)
+  - MC30: exit 1, PC2 release-pin sha256 (sha skipped)
+  - MC31: exit 1, PC2 release-pin label-only (label skipped)
+  - MC32: exit 1, PC2 release-pin meta (meta skipped)
+  - MC33: exit 1, release-pin without snapshot (passes without snapshot)
+  - MC34: exit 1, PC2 answer-refs duplicate option ids (uniqueness skipped)
+  - MC35: exit 1, PC2 answer-refs duplicate definition_order (length-only check)
+  - MC36: exit 1, PC2 answer-refs dangling answer_word (membership skipped)
+  - MC37: exit 1, PC2 answer-refs missing model_answer (shape-only check)
+  - MC38: exit 1, PC2 answer-refs missing answer on explain (step skipped)
+  - MC39: exit 1, PC2 en-text spaces (spaces accepted)
+  - MC40: exit 1, PC2 th-slots Thai text (Thai text accepted)
+  - MC41: exit 1, PC2 th-slots 81-char hint (limit 81)
+  - MC42: exit 1, PC4 thai chars (keys ignored, expects 5 gets 3)
+  - MC43: exit 1, PC4 thai chars (strings counted, expects 5 gets 2)
+  - MC44: exit 1, PC2 raw-keys case variant (case-sensitive)
+  - MC45: exit 1, PC2 raw-keys meta/step/picture (top level only)
+  - MC46: exit 1, PC2 raw-keys control (values flagged)
+  - MC47: exit 1, PC2 array cases (arrays skipped)
+  - MC48: exit 1, PC3 empty object en-text (passes with 0 fields)
+  - MC49: exit 1, PC3 malformed input null (throws on null)
+  - MC50: exit 1, PC3 prototype pollution (pollutes Object.prototype)
+  - MC51: exit 1, no detail holds marker (th-slots detail holds th value)
+  - MC52: exit 1, PC5 style deviations (warn returns fail)
+  - MC53: exit 1, PC5 paragraph bounds 35/60 (bounds 36/59)
+  - MC54: exit 1, PC1 release-verify warn (absent release passes)
+  - MC55: exit 1, PC7 release-verify mismatch (mismatch ignored)
+  - MC56: exit 1, PC2 pictures empty brief (empty accepted)
+  - MC57: exit 1, PC6 listSlots order (sorted paths)
+  - MC58: exit 1, PC6 listSlots hint (wrong hint)
+  - MC59: exit 1, PC6 fixture count (slots + 1)
+  - MC60: exit 1, PC1 raw-keys (caption in deny set)
+  - ML1: exit 1, PL2 dangling (exit 0 on FAIL)
+  - ML2: exit 1, PL5 no-arg (usage exits 1)
+  - ML3: exit 1, PL5 missing-snapshot (snapshot check skipped)
+  - ML4: exit 1, PL6 Thai en (slots without Thai refusal)
+  - ML5: exit 1, PL7 non-ASCII key (unescaped output)
+  - ML6: exit 1, PL7 marker (report holds en value)
+  - ML7: exit 1, PL6 tab/newline/backslash (unescaped slots)
+  - ML8: exit 1, PL4 json (extra text key)
+  - ML9: exit 1, PL6 slots count (check label + 1)
+  - ML10: exit 1, PL8 read-only (writes marker file)
+  - ML11: exit 1, PL6 key Thai (slots counter skips key names)
+  - ML12: exit 1, PL5 missing-release (ReleaseError exits 1)
+  - ML13: exit 1, PL5 invalid-json (invalid JSON exits 1)
+  - ML14: exit 1, PL5 two-packages (two packages accepted)
+  - ML15: exit 1, PL1 release-verify PASS (release ignored)
+  - ML16: exit 1, PL5 help (help exits 2)
+
+GATES (each in ONE heavy-run)
+- RED_TEST_COMMAND: exit non-zero (3 failed files) as above
+- PROJECT_TESTS with Phase 2 Red-window excludes: exit 0; 238 passed files; 4239 passed tests; one run with --exclude __tests__/science-package-schema.test.ts --exclude __tests__/science-package-checks.test.ts --exclude __tests__/science-package-cli.test.ts --maxWorkers=2
+- PROJECT_TSC at Red: exit non-zero; errors only TS2307 from unresolved ../lib/science/package (schema test, PS8 type import) and ../lib/science/checks (checks test); allowed codes TS2305, TS2307, TS2339, TS2724; no other file errors
+- scoped eslint: exit 0 with --max-warnings 0 on __tests__/science-package-schema.test.ts __tests__/science-package-checks.test.ts __tests__/science-package-cli.test.ts __tests__/fixtures/science-fixtures.ts (after removing unused failedRows helper and unused _cwd parameter)
+- SCHEMA_DIFF_GUARD: cmd1 added_lines=0 deleted_lines=0 (Red gate form, exit 1 as expected with 0 added); cmd2 protected paths empty; cmd3 write-set empty (Red files live under dashboard/__tests__, excluded from the write-set pattern); control tripped in scratch repo (deleted-line diff, protected change, new outside file each trip)
+- RELEASE_LEAK_CHECK: clean at HEAD (exit 1, no output) and --cached (exit 1, no output); `git ls-files -- content/science content-internal` prints nothing; control spec.md counts 10 hits
+- THAI_GREP: exit 1 with no output at HEAD; --cached exit 1 with no output; control primary_template.html counts 1 line; handoff snapshot file 0 Thai, package folder empty
+- ASCII_GREP: exit 1 with no output at HEAD; --cached exit 1 with no output; control primary_template.html counts 3 lines
+- Review A: skip check exit 1 with control 2 hits on reading-key-integrity.test.ts; media check exit 1 with control 8 hits on cast-sheets.ts; write check exit 1 at HEAD (no Green files yet) with control 2 hits on science-release-snapshot.ts
+
+PLAN
+- Phase 2 Red task 1 [x] with Red dc816abb; Red task 2 [x] with Red dc816abb; first Green task [~] as handoff marker
+- no test counts in plan lines; no push by this role
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: 2
+commits: 3c9f1de8, dc816abb
+tests_run: RED_TEST_COMMAND exit non-zero (3 failed files: schema/checks unresolved imports, CLI 24 failed on missing script); scratch reference exit 0 (3 files, 140 tests); PROJECT_TESTS with Red-window excludes exit 0 (238 files, 4239 tests); PROJECT_TSC exit non-zero (TS2307 only); scoped eslint exit 0
+files_changed: dashboard/__tests__/science-package-schema.test.ts, dashboard/__tests__/science-package-checks.test.ts, dashboard/__tests__/science-package-cli.test.ts, dashboard/__tests__/fixtures/science-fixtures.ts
+plan_updates: Phase 2 Red task schema [x] Red dc816abb; Red task checks/cli [x] Red dc816abb; first Green task [~] handoff marker
+known_failures: RED_TEST_COMMAND fails at base on unresolved ../lib/science/package, ../lib/science/checks, missing scripts/check-science-package.ts (expected Red); PROJECT_TESTS Red-window excludes the three Red files
+handoff: red_sha dc816abb; Green brief: implement dashboard/lib/science/package.ts, dashboard/lib/science/checks.ts, dashboard/scripts/check-science-package.ts per test-strategy.md 4.2.1-4.2.4; keep Phase 1 files frozen (workbook-schema.ts, release.ts, snapshot script, Phase 1 tests byte-equal); keep fixture additions additive (0 deleted); no Thai or release data in repo (synthetic sci.test.* only); no push
+END_MEASURE_AGENT_RESULT
