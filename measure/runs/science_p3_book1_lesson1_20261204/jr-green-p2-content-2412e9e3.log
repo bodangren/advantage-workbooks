@@ -1,0 +1,58 @@
+role_base_sha: 2412e9e348b96c9ed76a8e946364bd9dcf33c603; phase_base_sha: d054bb7d (Phase 2 of track science_p3_book1_lesson1_20261204)
+role: jr-green (claude-agent/sonnet#high), tasks: Content (one round) and Run PACKAGE_CHECK, SLOT_LIST, RELEASE_VERIFY
+date: 2026-12-04
+status: complete (see the result block at the end)
+
+## Task 1: Content (one round)
+
+- Package: ~/Desktop/handoff/science-p3-b1/package/s01.json (internal, outside the repository, never committed).
+- package_sha256: 5015fc1add4bd56797436ee7b4b683de01f42645b54069b88d9fc22cdb9675b1
+- Built by a scratch script in ~/.cache/sci-p2-content/ (build_package.py). `meta` and `release` (label and knowledge-space sha256) are read from the real snapshot by the script, not typed by hand. `meta.book` is science-p3-b1. The `approval` key is absent (all four parts draft by default).
+- Indicator pin: sci.th-primary.indicator.1-2.p3.1. Read in the release (indicator node and row node, Thai stays in the terminal). No Thai and no indicator text copied into any file.
+- Counts (independent walk, python3 -I): steps 12; slots_independent 88; objectives_per_step [1, 1, 1, 1, 2, 2, 1, 2, 1, 1, 1, 2]; pictures 3; approval_parts_draft 4 (key absent); has_file_key False; audio_like_keys 0; paragraph_words [37, 38, 40, 38]; every `th` is a slot marker; hint length min 3 and max 6 words.
+- Thai count of the package: 0.
+- Advisory reading-level script (scratch, not a gate; the 12 fixed step titles are excluded from the word count): sentence_max_words: 12; non_starters_words: 6. The count has no word in this log.
+- Pictures: 3 placeholders (steps 1, 3, 5), each with a bilingual caption, a `step`, and a one-sentence-or-two English `forge_brief` (a school yard, a farm yard, a classroom; no brand, no style name, no text). No `file` key.
+- Science scope: food, water, air only. Food helps the body grow and be strong. Water helps the body work. Air is for breathing. No other claim.
+- Inquiry design: step 5 is a class survey (pupils ask classmates whether a chosen animal needs food, water, air; materials are a pencil, the table of step 6, and classmates; one safety line). Step 6 is a table with 6 blank rows. Steps 5 and 6 carry the flag `open`. Steps 8 and 10 carry a model answer. No picture is needed to do any step.
+
+### Tag map: changes from the default map of spec.md (b), by step number
+
+- Default map applied without change: all 12 steps tag the pin; steps 5, 6, and 8 also tag the process term `describe`; step 12 also tags the reviewed standard node.
+- Changes from the default: none.
+- Reason: each default tag fits its step. Step 5 collects class information and step 6 records it (process term). Step 8 describes the data in claim, evidence, and reasoning frames (process term). Step 12 is the reflection on the whole lesson (standard). A row-node tag on steps 2, 3, and 7 was considered and not added, so the map equals the default and the review can read the default as the contract.
+
+## Task 2: PACKAGE_CHECK, SLOT_LIST, RELEASE_VERIFY
+
+- PACKAGE_CHECK: `check-science-package.ts <package> --snapshot <snapshot> --release <release>`: exit 0.
+  - Labels: steps: 12; unknown_ids: 0; thai_chars: 0; slots: 88; fails: 0; warns: 0; result: pass.
+  - Summary: 25 rows; the 15 rows that can fail all PASS; the 10 style rows all PASS (no WARN, so no note by step number); the row `release-verify` PASS with `--release`.
+  - FAIL lines: 0. WARN lines: 0.
+- slots cross-check: slots 88; slots_independent 88 (python3 -I walk of the real JSON); equal.
+- SLOT_LIST: `check-science-package.ts <package> --slots`, standard output redirected to ~/Desktop/handoff/science-p3-b1/slots.txt: exit 0; standard error label `slots: 88`; line count (wc -l) 88; equals `slots`.
+  - slots.txt sha256: 74d26f0621d6ef759ab56433d2f705f2b93476a9219e50b961d90ca19e3aac60
+  - Thai count of slots.txt: 0. Non-ASCII byte lines of slots.txt: 0.
+- RELEASE_VERIFY: `science-release-snapshot.ts --verify <release> --snapshot <snapshot>`: exit 0. Labels: label sci-th-primary-20261203-r01; nodes_release 116; nodes_snapshot 116; sha256 ok; ids ok; label_check ok; result ok. sha256_release and sha256_snapshot both beb00b7d7c82ef7bc341c15daf02d66ca5691dd168cc46398be6713024e9fdec.
+  - `git -C ~/Desktop/mastery-advantage rev-parse origin/main`: c862e2750ed2a638bd79e08a5b2b05e0c0723975. `git ls-tree origin/main --name-only <release folder>/`: 4 files. No fetch and no write command ran in that repository.
+- Handoff-folder Thai counts (grep -rcP over U+0E00 to U+0E7F): snapshot 0; package 0; slots.txt 0.
+- PACKAGE_PATHS: `git ls-files | grep -ciE '(^|/)s01\.json$|(^|/)slots\.txt$|sci-th-primary|science-p3'` prints 0; `git status --short | grep -ciE 's01\.json|slots\.txt|sci-th-primary|science-p3'` prints 0; the control `printf 'x/s01.json\n' | grep -ciE ...` prints 1.
+- RELEASE_LEAK pattern: `git grep -n 'th-primary' -- . ':(exclude)measure'` prints nothing (exit 1).
+- No package, snapshot, or slot path is in the repository (git status and git ls-files).
+
+## Observations for the review (not blocking, not fixed here)
+
+- The default `definition_order` is the identity order, so the printed definitions column will sit in the same order as the words. Matching in print is then easy. This is the style default of spec (d) and the checker row `style-order` passes. Phase 3 or a later card can shuffle the order and the checker will WARN. Candidate for `measure/tech-debt.md`.
+- Step 6 is a table of 6 blank rows, and its `answer` is the flag `open`. The model answer of step 8 says the class table shows many ticks. That is a model for the frame, because the class data is open.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 2: The Science package, its checker, and lesson 1 in English with Thai slots
+commits: see the final message (plan-evidence commit holds this log and plan.md; no code commit in this role)
+tests_run: PACKAGE_CHECK exit 0 (fails 0, warns 0); SLOT_LIST exit 0 (88 lines); RELEASE_VERIFY exit 0; handoff Thai counts 0, 0, 0; PACKAGE_PATHS 0 and 0; th-primary grep outside measure prints nothing
+files_changed: measure/tracks/science_p3_book1_lesson1_20261204/plan.md; measure/runs/science_p3_book1_lesson1_20261204/jr-green-p2-content-2412e9e3.log; internal and uncommitted: ~/Desktop/handoff/science-p3-b1/package/s01.json and ~/Desktop/handoff/science-p3-b1/slots.txt
+plan_updates: Content task [x] with evidence; PACKAGE_CHECK/SLOT_LIST/RELEASE_VERIFY task [x] with evidence; Phase 2 Green gate task and Manual Verification left [ ]
+known_failures: none
+handoff: package sha256 5015fc1add4bd56797436ee7b4b683de01f42645b54069b88d9fc22cdb9675b1; slots 88; slots.txt sha256 74d26f0621d6ef759ab56433d2f705f2b93476a9219e50b961d90ca19e3aac60. The Phase 2 Green gate task still needs the full-suite gate rows. The content review (test-strategy.md section 4.8) reads the package on a Claude route. The tag map equals the default (no change). No code changed in this role.
+END_MEASURE_AGENT_RESULT
