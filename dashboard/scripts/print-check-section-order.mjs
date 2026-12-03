@@ -12,6 +12,12 @@
  * Usage: node scripts/print-check-section-order.mjs --base-url http://127.0.0.1:3127
  *   --workbooks-root <root> --paged node_modules/pagedjs/dist/paged.polyfill.js --out <dir>
  *
+ * Additive project mode (Phase 4, test-strategy 7.9): add --project <id> --lesson <file>
+ *   --look <classic|chibi-quest|secondary> --marker <text>. The mode checks one lesson that
+ *   another tool saved. It reads the lesson title and the section order from the API, skips
+ *   writeProjects and removeProjects, writes the prefix print-check-p4-, and runs the controls
+ *   K1 and K2.
+ *
  * All fixture text is English and synthetic. Exit code 1 when a check fails or a control passes.
  */
 
@@ -311,6 +317,104 @@ function checkLesson(data, spec, look) {
   return { results: { C1: results.C1, C2: results.C2, C3: results.C3, C4: results.C4, C5: results.C5, C6: results.C6, C7: results.C7 }, detail, start, end };
 }
 
+/**
+ * The additive project mode of the print check (test-strategy 7.9). It checks one lesson that
+ * another tool saved: it reads the lesson title and the section order from the API, compiles the
+ * project, runs the same checks C1 to C7, and runs the controls K1 and K2. It never writes a
+ * project and never removes one, so the caller keeps the saved lesson on disk.
+ *
+ * @param options The run options: the parsed arguments, the base url, the Paged.js source, and the output folder.
+ * @returns Nothing. The function sets the exit code when a check fails.
+ */
+async function runProjectMode({ o, baseUrl, pagedSrc, out }) {
+  const projectId = o.project;
+  const lessonFile = o.lesson;
+  const look = o.look || 'chibi-quest';
+  const marker = o.marker;
+  if (!lessonFile) throw new Error('missing --lesson');
+  if (!marker) throw new Error('missing --marker');
+  const stamp = 'print-check-p4';
+  const summary = { projects: [], controls: {}, checks_failed: 0, controls_failed_as_expected: 0, screenshots: [] };
+  let failures = 0;
+
+  const check = (project, lesson, name, pass) => {
+    console.log(`check:${project}:${lesson}:${name}: ${pass ? 'pass' : 'fail'}`);
+    if (!pass) { failures++; summary.checks_failed++; }
+  };
+
+  const lessonRes = await fetch(`${baseUrl}/api/projects/${projectId}/lessons/${lessonFile}`);
+  if (!lessonRes.ok) throw new Error(`lesson ${lessonFile}: HTTP ${lessonRes.status}`);
+  const lesson = await lessonRes.json();
+  const order = Array.isArray(lesson.section_order) ? lesson.section_order : null;
+  if (!order || order.length === 0) throw new Error(`lesson ${lessonFile}: no section_order`);
+  const title = typeof lesson.lesson_title === 'string' ? lesson.lesson_title : '';
+  const spec = { file: lessonFile, title, marker, order, nextTitle: null };
+
+  const html = await compile(baseUrl, projectId);
+  const browser = await chromium.launch({ channel: 'chrome' });
+  try {
+    const { page, data } = await paginate(browser, html, pagedSrc, '**/unpkg.com/**');
+    try {
+      const { results, detail, start, end } = checkLesson(data, spec, look);
+      for (const [name, pass] of Object.entries(results)) check(projectId, lessonFile, name, pass);
+      console.log(`value:${projectId}:${lessonFile}:pages_total:${end - start + 1}`);
+      console.log(`value:${projectId}:${lessonFile}:crossword_cols:${detail.crossword_cols ?? 'none'} crossword_rows:${detail.crossword_rows ?? 'none'} crossword_clues:${detail.crossword_clues ?? 'none'} grid_w_mm:${detail.grid_w_mm ?? 'none'} grid_h_mm:${detail.grid_h_mm ?? 'none'} content_w_mm:${detail.content_w_mm ?? 'none'} content_h_mm:${detail.content_h_mm ?? 'none'}`);
+      summary.projects.push({ project: projectId, look, lessons: [{ lesson: lessonFile, title, ...detail, checks: results }] });
+      const pages = data.pages.map((p, i) => ({ p, i })).slice(start, end + 1);
+      const gridPages = pages.filter(({ p }) => p.tables.some((t) => t.cls === 'crossword-grid' || t.cls === 'word-search-grid')).map(({ i }) => i);
+      for (const i of gridPages) {
+        const shot = path.join(out, `${stamp}-${projectId}-${lessonFile}-p${i}.png`);
+        await page.locator('.pagedjs_page').nth(i).screenshot({ path: shot });
+        summary.screenshots.push(path.relative(out, shot));
+      }
+    } finally {
+      await page.close();
+    }
+
+    // K1: cells 40mm tall. The grid overflows and splits, so fit (C2, C3) and clue placement
+    // (C7) fail.
+    {
+      const { page: kp, data: kd } = await paginate(browser, html, pagedSrc, '**/unpkg.com/**', {
+        fn: `() => { const s = document.createElement('style'); s.textContent = '.crossword-grid td, .word-search-grid td { height: 40mm !important; min-height: 40mm !important; }'; document.head.appendChild(s); }`,
+      });
+      try {
+        const { results } = checkLesson(kd, spec, look);
+        const failed = !results.C2 && !results.C3 && !results.C7;
+        console.log(`control:K1: ${failed ? 'fail (expected)' : 'pass (UNEXPECTED)'}`);
+        if (failed) summary.controls_failed_as_expected++;
+        else failures++;
+        summary.controls.K1 = failed ? 'fail (expected)' : 'pass (UNEXPECTED)';
+      } finally { await kp.close(); }
+    }
+    // K2: reversed expectations.
+    {
+      const { page: kp, data: kd } = await paginate(browser, html, pagedSrc, '**/unpkg.com/**');
+      try {
+        const { start, end } = lessonRange(kd, spec.title, spec.marker, spec.nextTitle);
+        const headers = kd.pages.slice(start, end + 1).flatMap((p) => p.headers);
+        const reversed = [...spec.order].reverse();
+        const c1 = JSON.stringify(headers.map((h) => h.title)) === JSON.stringify(reversed.map((id) => titleOf(look, id)));
+        const c5 = JSON.stringify(headers.map((h) => h.number)) === JSON.stringify(reversed.map((_, i) => reversed.length - i));
+        const failed = !c1 && !c5;
+        console.log(`control:K2: ${failed ? 'fail (expected)' : 'pass (UNEXPECTED)'}`);
+        if (failed) summary.controls_failed_as_expected++;
+        else failures++;
+        summary.controls.K2 = failed ? 'fail (expected)' : 'pass (UNEXPECTED)';
+      } finally { await kp.close(); }
+    }
+  } finally {
+    await browser.close();
+  }
+
+  summary.pages_total = summary.projects.reduce((n, p) => n + p.lessons.reduce((m, l) => m + (l.pages ? l.pages[1] - l.pages[0] + 1 : 0), 0), 0);
+  const summaryFile = path.join(out, `${stamp}-summary.json`);
+  fs.writeFileSync(summaryFile, JSON.stringify(summary, null, 2));
+  console.log(`summary:${summaryFile}`);
+  console.log(`checks_failed:${summary.checks_failed}`);
+  console.log(`controls_failed_as_expected:${summary.controls_failed_as_expected}`);
+  if (failures) process.exitCode = 1;
+}
+
 async function main() {
   const o = args(process.argv.slice(2));
   const baseUrl = o.baseUrl;
@@ -321,6 +425,10 @@ async function main() {
   const dumpHtml = o.dumpHtml || null;
   if (dumpHtml) fs.mkdirSync(dumpHtml, { recursive: true });
   fs.mkdirSync(out, { recursive: true });
+  if (o.project) {
+    await runProjectMode({ o, baseUrl, pagedSrc, out });
+    return;
+  }
   const stamp = 'print-check-p3';
   const summary = { projects: [], controls: {}, checks_failed: 0, controls_failed_as_expected: 0, screenshots: [] };
   let failures = 0;
