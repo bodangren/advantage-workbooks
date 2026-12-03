@@ -1,0 +1,40 @@
+measure jr-green Phase 3 remediation r7 (role_base_sha 641b3e2bff635617f22c416816a9b50db44eb2dd, phase_base_sha 3ad57e68)
+Track advanced_layout_component_customization_20260408. Route opencode-go/muse-spark-1.3-contributor. Red model claude-agent/sonnet; Green model opencode-go/muse-spark, so the families stay independent.
+Date 2026-12-04. No coder delegated. This round answers review-a-p3-641b3e2b F14 (Blocker, W: slicing the definition before masking removes the usable clue when a long token crosses position 500) and F15 (Nit: timing and first-call proof). Reviews B and C pass at 641b3e2b.
+
+Work (implementation commit 7ace71e8307cbc1358f590f252517999223b04b6)
+Message: fix(templates): crossword masks the full clue before the length cut (track_id: advanced_layout_component_customization_20260408). 2 files: dashboard/lib/template-renderer.ts (M), dashboard/__tests__/section-order-crossword-fit.test.ts (M). Scope is the renderer plus tests only; no tech-debt, template, partial, print-script, or activity change.
+H1 (mask then cut): crosswordView masks the full definition first and slices the masked text to CROSSWORD_MAX_DEF_LEN after. The word filter, the 40-word cap, and the typeof checks stand; a non-string definition passes through unchanged as before.
+H2 (true JSDoc): the false proof is replaced. The escaped literal regex has no nested quantifier and no pattern after the `\w*` tail, so masking is linear in definition length; with at most 40 candidates the total masking work is linear in the input. The cut after masking cannot change the first 60 masked characters, because a cut at 500 keeps every output character before 500.
+H3 (tests): the schema-valid `ha` lesson (260 repetitions plus ' is the sound of laughter.') gives the clue '____ is the sound of laughter.'; a near-100,000-char single-token definition keeps its tail text inside the first 60 characters with the token collapsed to the blank (6 ms and 0 ms in this run). The existing 10,000-word and 100,000-char stress inputs now assert under 3000 ms each (6 ms and 1 ms in this run). A spy on the generator module proves the first generate call receives exactly the first 40 candidates.
+
+D4 (real lessons): a scratch script renders crosswordView at 641b3e2b and at HEAD over all 73 real lesson files, printing counts only, never lesson text. Result: d4_files 73, d4_changed 0, d4_dropped 0. Expected: the r7 change only moves the cut after masking, which is a no-op for definitions of 500 characters or less.
+Parity (review-A style synthetic fixtures, 0 to 40 candidates, definitions of 0 to 500 chars without long tokens): 72 fixtures render, 72 equal between 641b3e2b and HEAD.
+
+Gates (each in ONE heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp, Thai-filtered output)
+- GUARD_TEST_COMMAND exit 0: 1 file, 23 tests passed.
+- GREEN 8-file suite plus tsc plus eslint in one chain exit 0: 8 files, 123 tests, 0 failed, 0 skipped. Fit file verbose: 14 tests passed; adversarial inputs 6 ms, spy proof 3 ms, ha regression 1 ms, long-token tail 0 ms.
+- PROJECT_TESTS full suite in ONE run on the fix commit, no exclude: exit 0, 230 files, 4059 tests, 0 failed.
+- REAL_COMPARE on the fix commit: real_lesson_files 73, real_cases 219, real_errors 0, real_mismatch 0.
+- npm run lint: exit 1 with exactly the base list (2 errors, 4 warnings in the same 4 unrelated files; nothing in a track file).
+- Phase 3 greps: RANDOM_GREP_P3, THAI_GREP_P3, ASCII_GREP_P3, TRIPLE_GREP all exit 1 with no output.
+- PRINT_CHECK ONE full run on the fix commit, exit 0: 126 checks, 0 failed, including the token lesson (6 by 1 grid, 1 clue, 48.3 by 8.3 mm) in all three looks. K1-K4 all fail as expected. port_3127_closed: yes after the run; `ss -ltn | grep 3127` prints nothing at the end. Summary byte-equal to the committed print-check-p3-summary.json (SHA-256 a75de91f9ef29c3cc396fcaf6ed4ed9bc70f3c6378e74a8a1528b15de3a264cc).
+- No Red file changed since red_sha dc77bda9; guard files unchanged since guard_sha 5f9f5ebc. Thai lines byte-identical: primary line 1556 and secondary line 1236, hashes f1ba30ff374329e1d41df35acefbf1c1b9d59166f55be4d99856aa047cb11e4a and 90b77486238fd1792f3efbc358089f066314281df10f8d416e237a8d315961fb (same as rounds 1-6; computed over the line without its newline).
+- Moved counts: this round reports the GUARD run, the 8-file GREEN suite, the full PROJECT_TESTS run, REAL_COMPARE 73 files with 219 cases, and 126 print checks; see the r2-r6 logs for their rounds' counts.
+
+New files for reviewers: none (the fit test is extended in place). Changed: dashboard/lib/template-renderer.ts (mask-then-cut, true JSDoc), dashboard/__tests__/section-order-crossword-fit.test.ts (ha regression, long-token tail, spy proof of the 40-cap, timing assertions on both stress inputs).
+
+Closeout metadata: plan.md Phase 3 tasks keep [x]; r7 evidence lines under the renderer, partials, gate, and print-check tasks name the fix commit; Manual Verification stays [ ].
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates
+commits: 7ace71e8307cbc1358f590f252517999223b04b6
+tests_run: GUARD 1 file, GREEN 8 files, PROJECT_TESTS full suite, REAL_COMPARE mismatch 0, PRINT_CHECK one pass (counts in log body)
+files_changed: dashboard/lib/template-renderer.ts dashboard/__tests__/section-order-crossword-fit.test.ts
+plan_updates: r7 evidence lines under four Phase 3 tasks naming the fix commit; Manual Verification stays [ ]
+known_failures: none
+dispositions: F14=FIX, F15=FIX
+handoff: F14 fixed by masking the full definition before the 500-char cut: the ha lesson prints the 30-char masked clue again, and a near-100,000-char token keeps its tail text in the first 60 chars. F15 fixed with elapsed-time assertions on both stress inputs (6 ms and 1 ms, bound 3000 ms) and a generator spy proving the first call receives exactly the first 40 candidates. D4: 73 real lessons, 0 changed, 0 dropped. Parity: 72 synthetic fixtures, 72 equal. Thai lines unchanged (hashes in this log). No Red or guard file changed. The user question from the brief: none; defaults used throughout (mask-then-cut, linear-regex JSDoc, Date.now timing).
+END_MEASURE_AGENT_RESULT
