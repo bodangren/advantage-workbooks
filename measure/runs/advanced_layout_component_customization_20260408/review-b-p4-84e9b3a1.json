@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 4: Section Builder UI [phase_base_sha: e27a8b69]",
+  "baseline_sha": "d364137f4fc36b08597ea58372a271c26c1e3c89",
+  "phase_base_sha": "e27a8b69d62b39efdf2375afabcf96b04d82c481",
+  "role_base_sha": "d364137f4fc36b08597ea58372a271c26c1e3c89",
+  "audited_head_sha": "84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "Both guard self-checks pass. The remediation adds identifier and lexical path checks. F4 remains open as residual hardening under the track's light gates. The default print branch is unchanged.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [D] Carried Phase 3: the default print CLI still trusts its root and base URL. The default branch is unchanged. r5 improves initial builder root checks but does not validate the base URL.",
+    "F2 [D] Carried Phase 3: setup and launch failures can leave fixture files. r5 adds exclusive root creation and an existing fixture check. The builder still creates files and launches the browser before its protected region (builder-check-section-order.mjs:628-648). The recorded wrapper remains necessary for cleanup.",
+    "F3 [D] Carried Phase 3: browser network isolation remains incomplete. r5 does not change base URL validation, browser request routing or the preview network behavior.",
+    "F4 [S] [D] residual hardening: New CLI filesystem boundary remains incomplete. builder-check-section-order.mjs:81-115 checks the real root but does not establish ownership of its entries. Lines 182-189 and print-check-section-order.mjs:388-395 check lexical artifact containment only. Neither function checks filesystem links. The builder also creates its output directory before the fixture guard (lines 602-604,628-631). The print entry point creates output directories before project validation (lines 511-527). These checks cannot guarantee that writes stay within the intended directories or that refusals occur before writes. Require canonical containment, exclusive scratch ownership, and complete preflight validation before any filesystem write.",
+    "F5 [D] Route guard coverage: the route tests remain unchanged. U3 does not directly cover non-string array items. U5 does not directly cover a hostile project path.",
+    "F6 [D] Drag guard coverage: the original foreign-drop helper returns the same value for both transfer types. r5 improves malformed prop handling but does not change the drag guard coverage."
+  ],
+  "evidence": [
+    "HEAD matched 84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc at start and end. Both phase and remediation bases are ancestors (exit 0). The dashboard has no tracked working-tree diff against HEAD.",
+    "The original test-strategy.md sections 7.16 and 8 and the phase diff make security applicable. The remediation code commit is dba473b1481b98d570c30552606856b4f4e91bbe.",
+    "builder-check-section-order.mjs:52-115 resolves the root and safe bases. It rejects a missing root, non-directory, root outside the safe bases, unexpected top-level entries, and marker text mismatch. Lines 100-114 use stat and readFile operations that do not distinguish filesystem links. The marker is fixed text, and its presence is optional. These checks do not prove that the root and its entries belong exclusively to this script.",
+    "builder-check-section-order.mjs:162-174 uses mkdtemp for the create-root mode. This is an improvement. The regular mode also accepts existing directories and does not require exclusive creation.",
+    "Both scripts use the ASCII identifier pattern with one to 64 characters. The pattern excludes dots, separators, percent signs and non-ASCII characters. The builder uses fixed IDs; the print project mode checks its supplied IDs at lines 425-426 before API requests.",
+    "Both artifactPath functions reject absolute artifact names and parent path steps. They use path.resolve and path.relative, not canonical filesystem containment. The caller-supplied output directory itself has no location or ownership restriction.",
+    "The builder checks an existing fixture at lines 628-630. Its output directory creation occurs earlier at line 604. The print entry point has unconditional directory creation at lines 523-524, before runProjectMode validates identifiers at lines 425-426.",
+    "The builder removes projectDir in finally at line 794 after setup succeeds and the browser launches. Lines 631-648 leave setup and launch outside that protected region. The print project mode never creates or removes fixture projects.",
+    "Independent comparison of committed source reports default_branch_equal: True and default_fixture_helpers_equal: True. The argument parser changes and self-check dispatch precede the default branch. No new filesystem write is present in the default path.",
+    "Independent builder --self-check exits 0. It reports pass for root, root_marker, fixture, identifier, artifact and artifact_absolute. Independent print --self-check exits 0 and reports pass for identifier, artifact and artifact_absolute. No self-check scratch directory remains.",
+    "Self-checks call selected validation helpers directly. They do not establish ownership, link containment, complete preflight ordering or mid-run cleanup. This review relies on source inspection for those properties and does not claim a guard-bypass reproduction.",
+    "Green's log jr-green-p4-3a6c0e0b.log:124-127 records both self-checks and direct refusal labels. Lines 139-160 record BUILDER_CHECK exit 0, port_42821_closed: yes and PRINT_DEFAULT_CMP exit 0. These are prior Green results, not a new browser run in this review.",
+    "SectionBuilder.tsx:71-81 now compares malformed prop values by type. Lines 105,146-153 preserve the ID allow-list. Lines 238 and 278 still render static labels as React text. The independent innerHTML grep exits 1 with no matches.",
+    "The phase diff still contains no changes to the route, dashboard/lib, package manifests, package lockfiles or registry. A2 remains inapplicable. A6 has no new registry security claim.",
+    "Repository file reads used the Thai count check and filter. Command output was filtered. No browser or dev server ran. No lesson JSON or PNG was opened. No new adversarial guard-bypass execution was performed.",
+    "Severity re-rating at the same HEAD: plan.md:3-7 and test-strategy.md:5 specify the PM light gates. The documented job uses a scratch root and writes to the runs directory. Ordinary CLI input cannot select an existing fixture for deletion under the new root and fixture checks. The output path is an explicit operator choice. Without pre-existing filesystem link manipulation, no realistic unintended data-loss path or wrong user output is established. F4 is residual tooling hardening."
+  ],
+  "commands": [
+    "git rev-parse HEAD (start and end); git merge-base --is-ancestor e27a8b69d62b39efdf2375afabcf96b04d82c481 HEAD; git merge-base --is-ancestor d364137f4fc36b08597ea58372a271c26c1e3c89 HEAD",
+    "git log --format='%H %s' d364137f..HEAD; git diff --name-only d364137f..HEAD; git diff d364137f..HEAD -- dashboard/scripts/builder-check-section-order.mjs dashboard/scripts/print-check-section-order.mjs dashboard/components/lesson-editor/SectionBuilder.tsx (Thai filter)",
+    "grep -cP Thai range before reading files; perl Thai filter on source and logs; grep -nE 'innerHTML|dangerouslySetInnerHTML' on SectionBuilder.tsx (exit 1)",
+    "TMPDIR=\"$HOME/.cache/alc-p4-rb2\" node dashboard/scripts/builder-check-section-order.mjs --self-check (Thai filter, exit 0)",
+    "TMPDIR=\"$HOME/.cache/alc-p4-rb2\" node dashboard/scripts/print-check-section-order.mjs --self-check (Thai filter, exit 0)",
+    "find \"$HOME/.cache/alc-p4-rb2\" -maxdepth 1 -type d -name 'alc-p4-self-*' (no output)",
+    "Compare git show d364137f:dashboard/scripts/print-check-section-order.mjs and HEAD version from the default branch marker to EOF, and compare the default fixture helpers (both equal)",
+    "git diff --name-only HEAD -- dashboard; git diff --name-only e27a8b69..HEAD -- dashboard/lib dashboard/package.json dashboard/package-lock.json 'dashboard/app/api/projects/[projectId]/lessons/[lessonId]/route.ts' measure/tracks.md (no output)"
+  ],
+  "changed_files": [
+    "dashboard/components/lesson-editor/SectionBuilder.tsx",
+    "dashboard/components/lesson-editor/__tests__/SectionBuilder-gap.test.tsx",
+    "dashboard/scripts/builder-check-section-order.mjs",
+    "dashboard/scripts/print-check-section-order.mjs",
+    "measure/runs/advanced_layout_component_customization_20260408/jr-green-p4-3a6c0e0b.log",
+    "measure/tracks/advanced_layout_component_customization_20260408/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The guard self-checks pass, but artifactPath at builder-check-section-order.mjs:182-189 checks only lexical containment."},
+    {"axis": "test_meaning", "score": 3, "evidence": "builder-check-section-order.mjs:195-215 checks helper responses without verifying complete CLI preflight."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The default print branch and fixture helpers compare byte-equal against the remediation base."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Both independent self-checks exit 0 and source comparison confirms default branch equality."}
+  ]
+}

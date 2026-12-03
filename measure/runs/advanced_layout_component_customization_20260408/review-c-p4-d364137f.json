@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 4: Section Builder UI [phase_base_sha: e27a8b69]",
+  "baseline_sha": "e27a8b69d62b39efdf2375afabcf96b04d82c481",
+  "phase_base_sha": "e27a8b69d62b39efdf2375afabcf96b04d82c481",
+  "role_base_sha": "d364137f4fc36b08597ea58372a271c26c1e3c89",
+  "audited_head_sha": "d364137f4fc36b08597ea58372a271c26c1e3c89",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The valid-order contract and the recorded print flow pass. One W5 case can crash the editor when an author changes a malformed saved order.",
+  "blocking_findings": [
+    "F1 [W] W5, SectionBuilder.tsx:69-74,117-125,189-195: a hand-edited lesson with section_order set to the 12-character string \"not-an-array\" initially displays the 13 defaults. Remove one card. The page echoes a 12-entry array, so sameValue calls .every on the previous string and throws TypeError. GET returns unvalidated JSON (route.ts:11-12; filesystem.ts:173-181). The editor cannot complete the correction. Green must handle non-array values in the prop comparison and add a regression case with a parent that echoes the change."
+  ],
+  "nonblocking_findings": [
+    "F2 [D] SectionBuilder.tsx:232-255,261-272: the trash and Reset buttons have accessible names and native keyboard controls. Palette items have text but are drag-only divs, so keyboard users cannot add a section. Sibling editors use keyboard-accessible controls. Strategy sections 9 and 10 defer keyboard and touch drag; extend the existing debt item to cover adding as well as reordering.",
+    "F3 [D] app/api/render/route.ts:22-33 and lib/template-renderer.ts:532-538: the primary editor preview uses the secondary template. The phase requires the existing preview flow and the correct order, not a change to template selection. The route is unchanged and the debt is recorded in measure/tech-debt.md:50.",
+    "F4 [D] SectionBuilder.tsx:45-61: primary print titles can differ from builder labels. P4-D3 explicitly selects secondary titles for all looks. The print summary confirms the correct saved IDs and their primary titles. The existing debt item covers this difference."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned d364137f4fc36b08597ea58372a271c26c1e3c89 at start and end. The phase diff adds the builder and wires the lesson page. Strategy sections 7.16 and 8 require Review C.",
+    "types.ts:3-9 and SectionBuilder.tsx:1,107-125,197-200 conform to P4-D1. page.tsx:166-169 adapts the one-argument callback to setLessonField. Reset emits undefined.",
+    "SectionBuilder.tsx:92-105,127-129,149-183 produce unique lists, canonical palette order and the before-target or append drop rule. Lines 189-195 and 232-241 prevent removal of the last card.",
+    "SectionBuilder.test.tsx UI1-UI5, UI8 and UI9 cover lists, labels, drops, resync and reset. page-section-builder.test.tsx P1-P5 cover mounting and save payloads. The focused heavy-run exits 0 (review-c-p4-d364137f.log).",
+    "F1 is a code trace, not an observed browser failure. The hostile-prop tests at SectionBuilder.test.tsx:244-268 exercise invalid array entries and empty arrays, not non-array resync. Strategy section 7.1 W5 explicitly covers a bad hand-edited section_order.",
+    "useLessonEditor.ts:119-124,140-152,186-215,301-303 sends the order to the preview and the validated lesson to PUT. The Green log records GREEN_TEST_COMMAND exit 0 with hook and route tests, plus PROJECT_TESTS exit 0 without exclusions.",
+    "builder-check-p4-summary.json records B1-B7 pass, KB1-KB3 fail (expected), print_check_exit 0, page_errors 0 and react_warnings 0. jr-green-p4-3a6c0e0b.log records BUILDER_CHECK exit 0 and port_37635_closed: yes.",
+    "print-check-p4-summary.json records C1-C7 true for p4-builder/content_builder_workbook (chibi-quest). K1 and K2 fail as expected. The saved list starts with read-the-article, places crossword before comprehension-check, omits lesson-reflection and ends with word-search. The print titles and numbering follow that order.",
+    "jr-green-p4-3a6c0e0b.log records line coverage of SectionBuilder.tsx: 100, PROJECT_BUILD exit 0, PRINT_DEFAULT_CMP exit 0, and port_36323_closed: yes. DND_LIB_GREP, SECURITY_GREP, SKIP_GREP_P4, THAI_GREP_P4 and ASCII_GREP_P4 exit 1; DND_LIB_CONTROL exits 0 and THAI_CONTROL_P4 prints 1. RESIDUE_CHECK is empty.",
+    "mid-red-p4-e27a8b69.log records reference_exit: 0, mutant_rows: 54, mutants_survived: 0.",
+    "Independent phase scope diff matches strategy 7.5. The types.ts exception has a reason in the Green log. Package files, lib, templates, PUT/GET route, render route and useLessonEditor.ts have no diff. The five Red files have no diff from 8282e499 to HEAD. No tracked dashboard or content file is dirty."
+  ],
+  "commands": [
+    "git rev-parse HEAD (start and end; expected SHA)",
+    "git diff --name-status e27a8b69d62b39efdf2375afabcf96b04d82c481 HEAD",
+    "TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run components/lesson-editor/__tests__/SectionBuilder.test.tsx \"app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx\" --maxWorkers=1' (exit 0; output filtered)",
+    "git diff --stat e27a8b69 HEAD -- dashboard/package.json dashboard/package-lock.json dashboard/lib dashboard/templates 'dashboard/app/api/projects/[projectId]/lessons/[lessonId]/route.ts' dashboard/app/api/render/route.ts dashboard/components/lesson-editor/useLessonEditor.ts (empty)",
+    "git diff --name-status 8282e499 HEAD -- dashboard/__tests__/fixtures/section-builder-dnd.ts dashboard/components/lesson-editor/__tests__/SectionBuilder.test.tsx dashboard/components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx 'dashboard/app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts' 'dashboard/app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx' (empty)",
+    "git status --short -- dashboard primary secondary content (only untracked dashboard/AGENTS.md and dashboard/raw.json)"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/fixtures/section-builder-dnd.ts",
+    "dashboard/app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts",
+    "dashboard/app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx",
+    "dashboard/app/projects/[projectId]/lessons/[lessonId]/page.tsx",
+    "dashboard/components/lesson-editor/SectionBuilder.tsx",
+    "dashboard/components/lesson-editor/__tests__/SectionBuilder.test.tsx",
+    "dashboard/components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx",
+    "dashboard/components/lesson-editor/types.ts",
+    "dashboard/scripts/builder-check-section-order.mjs",
+    "dashboard/scripts/print-check-section-order.mjs"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": ["The Claude browser role reads builder-check-p4-before.png and builder-check-p4-after.png, as listed in builder-check-p4-summary.json. This role did not open images."],
+    "accessibility_snapshots": ["The Claude browser role reruns BUILDER_CHECK. This role reviewed source names and controls, not an accessibility snapshot. See builder-check-p4-summary.json."],
+    "interactions": ["The Claude browser role reruns BUILDER_CHECK and reads the screenshots. The committed builder-check-p4-summary.json records B1-B7 pass; this role did not drive the browser."]
+  },
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "SectionBuilder.tsx:69-74 can crash on a non-array previous value during an otherwise valid edit."},
+    {"axis": "test_meaning", "score": 4, "evidence": "SectionBuilder.test.tsx UI1h covers invalid array entries but not non-array resync."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff matches strategy 7.5, including the types.ts exception."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The focused heavy-run exits 0 and the committed browser summaries supply the end-to-end labels."}
+  ]
+}

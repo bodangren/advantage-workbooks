@@ -1,0 +1,35 @@
+Review C remediation audit r5.
+phase_base_sha: e27a8b69d62b39efdf2375afabcf96b04d82c481
+role_base_sha: d364137f4fc36b08597ea58372a271c26c1e3c89
+audited_head_sha: 84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc
+HEAD matches at the start and end. The phase still has builder and page changes. Strategy sections 7.16 and 8 apply.
+
+Focused test command (one heavy-run, TMPDIR=/home/daniebo/.cache/tmp):
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run components/lesson-editor/__tests__/SectionBuilder.test.tsx components/lesson-editor/__tests__/SectionBuilder-gap.test.tsx "app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx" --maxWorkers=1'
+Exit 0. All requested files pass. The Vite configLoader warning does not fail the run. The shell uses pipefail and filters the output.
+
+F1 withdrawn. Code commit dba473b1 checks Array.isArray on both values before comparing lengths or calling every. Non-array values are equal only by identity. The builder still normalizes non-array values to the default list.
+SectionBuilder-gap.test.tsx:186-213 proves the exact 12-character stored string, default view, first removal, echoed array and subsequent drag. The displayed order equals the emitted literal.
+SectionBuilder-gap.test.tsx:305-320 mounts the real page with a 13-character malformed stored string. It checks that a drag corrects the value and Save sends the expected array in one PUT. This complements the remove-first test and the original page save tests.
+The Green r5 log records failing-first scratch proof for both string lengths, the matching-length object and the real page. The new tests pass on the corrected component.
+The builder diff changes only the resync comparison, normalization input type and previousProp state type. Labels, drop rule, last-card rule, Reset and page wiring remain unchanged. The original component and page tests pass.
+
+The two committed summary files and four screenshot files are unchanged from d364137f. The git diff --exit-code for those six paths gives no output and exits 0.
+The Green r5 log at measure/runs/advanced_layout_component_customization_20260408/jr-green-p4-3a6c0e0b.log records BUILDER_CHECK exit 0, B1-B7 pass, KB1-KB3 and K1-K2 fail as expected, print_check_exit 0, page_errors 0, react_warnings 0 and port_42821_closed: yes. The log records PROJECT_TESTS and PROJECT_BUILD exit 0, line coverage of SectionBuilder.tsx: 100, and PRINT_DEFAULT_CMP exit 0.
+The Claude browser role owns the independent rerun and screenshot inspection. This role did not run a server or open an image.
+
+F2-F4 remain nonblocking: keyboard add and reorder, the pre-existing secondary preview template, and the planned secondary builder labels. None is a new defect in the changed code.
+All repository files read in this turn were counted for Thai characters before reading. All git and test output was filtered. No lesson JSON was opened.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 4: Section Builder UI [phase_base_sha: e27a8b69]
+commits: none
+tests_run: SectionBuilder, SectionBuilder-gap and page-section-builder in ONE heavy-run, exit 0
+files_changed: review-c-p4-84e9b3a1.json and .log
+plan_updates: none
+known_failures: F2-F4 [D] remain nonblocking; no blocking findings
+handoff: F1 is fixed and withdrawn. The committed browser and print summaries did not change. Carry F2-F4 into tech debt and continue to the Claude browser role.
+END_MEASURE_AGENT_RESULT

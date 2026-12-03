@@ -1,0 +1,102 @@
+# Phase 4 acceptance: Section Builder UI
+
+Track: advanced_layout_component_customization_20260408
+Phase: Phase 4: Section Builder UI [phase_base_sha: e27a8b69]
+phase_base_sha: e27a8b69d62b39efdf2375afabcf96b04d82c481
+role_base_sha and audited_head_sha: 84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc (HEAD at the start and at the end)
+Route: claude-agent/sonnet#xhigh
+Result: PASS. The JSON file beside this log holds the full evidence.
+
+## Prerequisites (all target 84e9b3a1)
+
+- Review A: pass. review-a-p4-84e9b3a1.json
+- Review B: pass (narrow security). review-b-p4-84e9b3a1.json
+- Review C: pass. review-c-p4-84e9b3a1.json
+- UX browser: pass. ux-browser-p4-84e9b3a1.json (one BUILDER_CHECK rerun at this HEAD)
+- No test-only commit sits between a result and the audited HEAD, so no exception was needed.
+- The d364137f results are history (FAIL, remediated in r5) and are not used.
+
+## Gate labels (each ran in ONE heavy-run; outputs Thai-filtered)
+
+- GREEN_TEST_COMMAND (Phase 4) plus SectionBuilder-gap.test.tsx: exit 0, 5 files, 0 skipped, 0 failed.
+- PROJECT_TESTS (full suite, one run, no filter, no exclude): exit 0, 235 files, 0 failed, 0 skipped.
+- PROJECT_COVERAGE (full suite, one run): exit 0.
+  line coverage of SectionBuilder.tsx: 100
+  Source: coverage/coverage-final.json and the HTML report of the same run. My filtered text-table grep did not show the file row. The Green log reads 100 from the text row.
+- PROJECT_TSC: exit 0.
+- PROJECT_LINT: `npm run lint` exit 1 with 2 errors and 4 warnings in the 4 base files. The list equals the base list.
+  eslint --max-warnings 0 on the 11 added or changed code files: exit 0.
+- PROJECT_BUILD (--next-build form): exit 0. After it, `git status --short -- dashboard` lists only `?? dashboard/AGENTS.md` and `?? dashboard/raw.json`.
+- PRINT_DEFAULT_CMP: job exit 0, checks_failed:0, controls_failed_as_expected:4, port_45927_closed: yes. 0 changes to print-check-p3- files.
+- BUILDER_CHECK: not run by me. Cited from the UX result: exit 0, B1 to B7 pass, KB1 to KB3 fail as expected, print C1 to C7 pass, K1 and K2 fail as expected, page_errors 0, react_warnings 0, console_errors 0, port_38601_closed: yes.
+- PROJECT_AUDIT: exit 0, 0 vulnerabilities.
+
+## Artifact greps (run in dashboard/)
+
+- DND_LIB_GREP exit 1. DND_LIB_CONTROL exit 0.
+- SECURITY_GREP exit 1.
+- SKIP_GREP_P4 exit 1 (four named files, and the gap file and helper).
+- THAI_GREP_P4 exit 1. THAI_CONTROL_P4 count 1.
+- ASCII_GREP_P4 exit 1 (named files, and the gap file).
+- RESIDUE_CHECK exit 0, no output.
+
+## Scope diff checks (test-strategy 7.8 closeout gate)
+
+- `git diff --name-status e27a8b69 HEAD -- dashboard` lists 11 paths: the 7.5 list plus the two named exceptions (types.ts, SectionBuilder-gap.test.tsx).
+- package.json and package-lock.json diff: 0 files. No npm dependency was added.
+- dashboard/lib, dashboard/templates, and the save route.ts diff: 0 files.
+- useLessonEditor.ts diff: 0 (P4-D9). measure/tracks.md diff: 0.
+- The five Red files are byte-equal to red_sha 8282e499 (exit 0).
+
+## Mutant labels (mid-red-p4-e27a8b69.log)
+
+- reference_exit: 0
+- mutant_rows: 54
+- mutants_survived: 0
+
+## Judgement of the plan checks
+
+- A5: every Phase 4 plan claim matched my run. Plan.md pins no test count in Phase 4.
+- A3, A4, A6, A7: the diff touches no contract test, no framework filter, and not measure/tracks.md. Not triggered.
+- Manual Verification is the only open task and carries [~]. Every [x] task cites a real commit.
+- Spec criteria: all Phase 4 criteria met. See the JSON evidence for the list.
+- Orchestrator note: the jr-green role gate fails only with "current phase still has 1 non-deferred incomplete tasks". The open task is Manual Verification. I rate it a process note, not a product defect. Precedent: storytime_print_r1_20261025.
+
+## Rating of the reviews
+
+- Review A: agree, 5.
+- Review B: agree, 4. The F4 re-rating to nonblocking holds.
+- Review C: agree, 5.
+- UX browser: agree, 5. F3 (a Thai heading in a committed PNG) is real and goes to tech debt.
+
+## Ports and git state
+
+- Baseline ports at the start: 22, 53, 631, 3221, 3389, 10086, 31888, 34223, 36609, 37531, 38307, 41497, 42400, 55433.
+- My only server used port 45927 and closed it. At the end, port 45104 is new. It belongs to a lending-desk-bench session. Port 42400 closed on its own. No port that I opened remains.
+- `git status --short` shows no tracked change from this phase or this run. It shows 4 older tracked modifications of other work: three primary_v2_look_20261020 run files and video/storytime-song/scripts/render.mjs.
+- HEAD is unchanged at 84e9b3a1.
+
+## Nonblocking findings (go to tech debt)
+
+- N1 spec.md line 178 lint wording.
+- N2 role-gate pattern for the Manual Verification line (process note).
+- N3 a committed PNG with a Thai heading (page 14).
+- N4 Review A F3 and F4 (weak assertions).
+- N5 Review B F1 to F4 (script hardening).
+- N6 Review B F5 and F6 (route and drag guard coverage).
+- N7 Review C F2 to F4 and UX F4 to F6 (keyboard, labels, preview template, states).
+- N8 UX F1 and F2 (screenshot framing, card labels versus print titles).
+- N9 record nits (a missing literal label, two dates, a Phase 3 record edited in place).
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 4: Section Builder UI [phase_base_sha: e27a8b69]
+commits: none
+tests_run: GREEN_TEST_COMMAND plus gap file exit 0 (5 files); PROJECT_TESTS exit 0 (235 files, 4127 tests, no filter, one run); PROJECT_COVERAGE exit 0, line coverage of SectionBuilder.tsx: 100; PROJECT_TSC exit 0; PROJECT_LINT equals the base list (exit 1, 2 errors, 4 warnings) and eslint on 11 code files exit 0; PROJECT_BUILD exit 0; PRINT_DEFAULT_CMP exit 0, port closed, 0 print-check-p3- changes; artifact greps and controls pass; PROJECT_AUDIT exit 0; both --self-check runs exit 0; BUILDER_CHECK not rerun, cited from ux-browser-p4-84e9b3a1.json
+files_changed: measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p4-84e9b3a1.json, measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p4-84e9b3a1.log
+plan_updates: none
+known_failures: none blocking; nonblocking N1 to N9 listed above; jr-green role gate message is a process note
+handoff: Checkpoint: cite this JSON and log at 84e9b3a1 and close Manual Verification (change [~] to [x], add the checkpoint commit SHA). Evidence lines cite paths and exit codes, never test counts. Cite builder-check-p4-summary.json (B1 to B7 pass, KB1 to KB3 fail as expected, print_check_exit 0, page_errors 0, react_warnings 0, console_errors 0) and the PNG paths builder-check-p4-before.png, builder-check-p4-after.png, print-check-p4-p4-builder-content_builder_workbook-p9.png, and print-check-p4-summary.json. Do not cite the p14 PNG for a non-Claude reader (Thai heading). Cite ux-browser-p4-84e9b3a1.json (port_38601_closed: yes). Cite line coverage of SectionBuilder.tsx: 100 and PROJECT_BUILD exit 0. Cite the artifact greps with controls (DND_LIB_CONTROL exit 0, THAI_CONTROL_P4 count 1), the 7.8 scope diff (11 paths, 0 package or lib or template diff, five Red files byte-equal to 8282e499), and mutant_rows 54 with mutants_survived 0 in measure/runs/advanced_layout_component_customization_20260408/mid-red-p4-e27a8b69.log. Move N2 to N9 and the open review findings to measure/tech-debt.md in one merged row, and merge or archive the oldest row so the file stays at 50 lines (deduplicate row 50 items 1, 3, and 10). Fix spec.md line 178: replace 'npm run lint, ... pass' with 'npx tsc --noEmit, npm run test:run, and npm run build pass; npm run lint lists no problem beyond the base list of test-strategy.md section 2 (2 errors and 4 warnings in 4 files outside this track)'. No product decision is needed.
+END_MEASURE_AGENT_RESULT

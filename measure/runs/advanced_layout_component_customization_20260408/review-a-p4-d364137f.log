@@ -1,0 +1,29 @@
+Review A, Phase 4, route openai/gpt-6.2-sol#high.
+phase_base_sha: e27a8b69d62b39efdf2375afabcf96b04d82c481
+role_base_sha: d364137f4fc36b08597ea58372a271c26c1e3c89
+audited_head_sha: d364137f4fc36b08597ea58372a271c26c1e3c89
+Start and end HEAD match. The exact phase diff was audited. No product or test file changed in the repository.
+
+Prescribed heavy-run: the four files pass (60 tests), and the chained tsc check completes without diagnostics.
+Red file equality: exit 0. Protected path diff: exit 0. The five Green paths and five Red paths are in scope.
+Scratch mutants, applied to the Green copy at ~/.cache/alc-p4-ra/work: P4M24_exit:1 (UI4 and schema check); P4H2_exit:1 (UI6a).
+Scratch regression: component test 'recover from malformed stored order', probe_exit:1. The real page test 'recovers malformed stored order with drag and Save', page_probe_exit:1. Both throw at SectionBuilder.tsx:73 after loading section_order: "not-an-array!" and reordering default cards. F1 is a wrong-output blocker: the editor crashes before Save. The second probe is in the scratch page-section-builder.test.tsx file.
+Missing grid and marker probes: valid synthetic fixture passes C1-C7; remove grid and C2, C3, C6, C7 fail; remove marker and checkLesson throws.
+The named types.ts exception is additive. No existing exported contract changed. The graph predates this phase; git grep shows only the page as a production caller.
+The Green log and scratch output support the coverage label (100 in % Lines), full suite pass, build_exit:0, browser B1-B7, expected controls, and default print check. The four screenshots are nonempty, never opened. Browser rerun not run by Review A.
+Artifact checks: DND_LIB_GREP 1; DND_LIB_CONTROL 0; SECURITY_GREP 1; SKIP_GREP_P4 1; THAI_GREP_P4 1; THAI_CONTROL_P4 count 1; ASCII_GREP_P4 1; RESIDUE_CHECK empty.
+The Phase 4 plan has commit citations for the completed tasks, no test count, and Manual Verification [~]. Both live memory files have 50 lines; the archive row matches the removed row.
+Nonblocking findings F2-F5 are in the JSON. The current successful browser run has no recorded warnings or errors. The test and record gaps do not block under the PM light gates.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 4: Section Builder UI [phase_base_sha: e27a8b69]
+commits: none
+tests_run: prescribed four-file Vitest and tsc pass; scratch mutants P4M24 and P4H2 fail as expected; two malformed-order recovery probes fail; missing grid and marker fixture controls fail as expected
+files_changed: measure/runs/advanced_layout_component_customization_20260408/review-a-p4-d364137f.json and .log only
+plan_updates: none
+known_failures: F1 [W] malformed stored string order causes the editor to crash on a drag; F2-F5 [D] test and record gaps
+handoff: Route F1 to Green with retry_implementation. Add an array-type check in sameValue and a regression for the malformed GET value followed by drag and Save. Keep the Red files unchanged. Record F2-F5 as tech debt.
+END_MEASURE_AGENT_RESULT

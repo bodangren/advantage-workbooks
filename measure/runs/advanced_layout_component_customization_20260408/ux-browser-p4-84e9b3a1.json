@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser-review",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 4: Section Builder UI [phase_base_sha: e27a8b69]",
+  "baseline_sha": "e27a8b69d62b39efdf2375afabcf96b04d82c481",
+  "audited_head_sha": "84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc",
+  "ux_applicability": "applicable",
+  "status": "pass",
+  "summary": "The BUILDER_CHECK rerun passed at HEAD 84e9b3a1: exit 0, B1 to B7 pass, KB1 to KB3 and K1 and K2 fail as expected, page_errors 0, react_warnings 0, port 38601 closed. The rerun summaries and all 6 artifacts are byte-equal to the committed ones. The builder shows the active list and the palette clearly. The after-drag order, the saved order, and the printed order are the same. The crossword prints as section 7 and the word search as section 14, as saved. No wrong-output finding. Six nonblocking [D] items go to tech debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [D] Builder screenshot framing. Both builder PNG files are cut by the 900 px viewport edge, because the card is taller than the viewport. The before file cuts the top of the heading and shows only the top edge of the Reset button. The after file ends inside the end drop zone and shows no Reset button. B6 clicks Reset and passes, so the control works. The screenshots cannot prove that the Reset control is clear and not overlapped. Capture with a taller viewport (for example 1280x1200).",
+    "F2 [D] Builder labels differ from printed headings. 9 of the 14 saved sections print under another title (for example Read the Article prints as First Reading, and Comprehension Check prints as Multiple Choice). The order is right, but a teacher cannot match a card to a printed section by name. Show the look title on the card or add a note.",
+    "F3 [D] A committed PNG holds Thai script. The page 14 print-check PNG shows the tail of the translation box under the word search, and the heading of that box holds the Thai heading label. test-strategy 7.9 says the images show English text only. A non-Claude role must not open this file. Clip the capture above the translation box, or correct the 7.9 sentence.",
+    "F4 [D] Affordance. The dashed borders of the end drop zone and of the palette items are faint on white. The end drop zone text is 12 px muted text. The plus icon on a palette item suggests a click, but a click does nothing, because the item is drag only. The description names only reordering, not the palette.",
+    "F5 [D] Keyboard and screen reader. The cards and the palette items are draggable divs with no role, no tab stop, and no key handler, and the active column is not a list element. Only the remove buttons and Reset take focus. This is a known gap (test-strategy section 9 item 15a) and review-c F2 names it too.",
+    "F6 [D] Not run: loading, save-error, and narrow-viewport states. The record covers one viewport, 1280x900. Below 768 px the palette stacks under about 1000 px of cards, so a drag from the palette to the list needs a scroll during the drag. These states are unrated."
+  ],
+  "evidence": [
+    "HEAD check: git rev-parse HEAD gave 84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc at the start, after the job, and at the end.",
+    "Job form: ONE heavy-run job ran the committed builder-job.sh text with only the OUT line replaced by /home/daniebo/.cache/alc-p4-ux/out. The shell and edit permissions denied a scratch copy of the script (cp, sed, a redirect, a heredoc, and the write tool outside the repo), so the job streamed the edited text with bash -c \"$(sed ...)\" and wrote no script file. The env prefix HEAVY_MIN_AVAIL_MB and HEAVY_PREFLIGHT_WAIT_S was left out, and heavy-run used its defaults (floor 3000 MB, MemAvailable 12363308 kB at the start). The job ran in the foreground, so no detached start and no polling was needed.",
+    "BUILDER_CHECK label lines: job:port:38601; job:server_ready:1; check:builder:B1: pass; check:builder:B2: pass; check:builder:B3: pass; check:builder:B4: pass; check:builder:B5: pass; check:builder:B6: pass; check:builder:B7: pass; control:KB1: fail (expected); control:KB2: fail (expected); control:KB3: fail (expected); check:p4-builder:content_builder_workbook:C1 to C7: pass; control:K1: fail (expected); control:K2: fail (expected); checks_failed:0; controls_failed_as_expected:2; value:builder:B5:print_check_exit:0; builder_checks_failed:0; builder_controls_failed_as_expected:3; page_errors:0; react_warnings:0; console_errors:0; job:builder_exit:0.",
+    "Port line: port_38601_closed: yes. After the job, ss -ltn listed no listener on 38601, /tmp/alc-p4-builder-xgJTvZ and the dev log were gone, and no port opened by this review remained.",
+    "Summary comparison: builder-check-p4-summary.json and print-check-p4-summary.json of the rerun equal the committed files field by field (a parsed JSON diff gave no line) and byte by byte (md5 builder summary 54923d4177fbdbab59c23e112e22f0d4, print summary e55747ea1fcaf0ffb2453e027fd01db6). The 4 PNG files are byte-equal too (before 013ad74f3478b1b0e0127532b50e52c6, after d6ef2e2560d4296e7f8f8465fa35692c, p9 79022f332a209fad1954a15ceaf9ccc3, p14 6a2a4aa27c4f98bfc893b0af9e38dc0c). No difference. The values match: export_a and export_b and export_d are c8ad0706...3d44 (length 25811), export_c is 7b861d77...9241, print_check_exit 0, crossword 21 columns, 13 rows, 12 clues, grid 168.3 x 104.3 mm in a 170 x 245 mm content box.",
+    "Committed folder: git status --short for measure/runs/advanced_layout_component_customization_20260408 lists no tracked change. The untracked files are the review files and the two result files of this role.",
+    "Screenshots read: /home/daniebo/.cache/alc-p4-ux/out/builder-check-p4-before.png, /home/daniebo/.cache/alc-p4-ux/out/builder-check-p4-after.png, /home/daniebo/.cache/alc-p4-ux/out/print-check-p4-p4-builder-content_builder_workbook-p9.png, /home/daniebo/.cache/alc-p4-ux/out/print-check-p4-p4-builder-content_builder_workbook-p14.png. They are byte-equal to the committed files of the same names in measure/runs/advanced_layout_component_customization_20260408/.",
+    "Look item, active list and palette: pass. The before file lists 13 cards in the default order (Before You Read first, Read the Article third) and the palette holds Crossword Puzzle and Word Search. Labels are dark on a light card and readable. A grip handle sits at the left of each card and a trash icon at the right. Spacing is even at about 8 px between cards. No overlap and no clipped label. The column headings are small grey capitals and readable.",
+    "Look item, trash and Reset visible: pass with F1. The trash icon shows on all 13 cards. The Reset button shows in part in the before file and is absent from the after file because of the capture frame. The component places the Reset button below the end drop zone (SectionBuilder.tsx lines 251 to 263), and B6 clicks it.",
+    "Look item, after-drag order is the printed order: pass. The after file lists Read the Article first, then Before You Read, then the other 11 cards in the default order. This equals B3 saved_order (read-the-article, before-you-read, key-vocabulary, ... lesson-reflection). The B4 saved list then adds crossword before comprehension-check and word-search at the end, and removes lesson-reflection. The print summary lists the same 14 ids and 14 titles, numbered 1 to 14. C1 to C7 pass.",
+    "Look item, printed crossword and word search match the saved order: pass. Page 10 (file p9) prints the crossword as section 7, after the collect-sentences section and before section 8 Multiple Choice. Page 15 (file p14) prints the word search as section 14, last. The crossword shows 12 numbered cells with 6 Across and 6 Down clues, equal to crossword_clues 12. The word search shows a 15 by 15 grid and a list of 12 words, equal to B4 (15 rows, 15 cells). The 12 words are the 12 vocabulary words of the fixture. No overlap and no clipped text on either page.",
+    "Look item, print type size: pass. The crossword cell numbers use 7 pt (templates/partials/shared/crossword.html line 5) and read clearly in the screenshot. Clue text is small and readable.",
+    "Static check, Next.js guides: SectionBuilder.tsx starts with 'use client' before its imports and holds useState and event handlers, as 05-server-and-client-components.md and use-client.md require. The remove buttons carry an accessible name (Remove <label>) and the icons carry aria-hidden.",
+    "No wrong-output finding: the order of the builder, the saved lesson, and the print are equal at this HEAD."
+  ],
+  "commands": [
+    "git rev-parse HEAD (start, after the job, end; expected 84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc)",
+    "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash -c \"$(sed -e \"s#^OUT=.*\\$#OUT=/home/daniebo/.cache/alc-p4-ux/out#\" ~/.cache/alc-p4-browser/builder-job.sh)\"' (exit 0)",
+    "ss -ltn (before and after the job)",
+    "md5sum of the 6 artifacts, rerun against committed",
+    "python3 -I parsed-JSON diff of builder-check-p4-summary.json and print-check-p4-summary.json, rerun against committed",
+    "git status --short -- measure/runs/advanced_layout_component_customization_20260408",
+    "Read of 4 PNG files and of SectionBuilder.tsx lines 196 to 286"
+  ],
+  "changed_files": [
+    "measure/runs/advanced_layout_component_customization_20260408/ux-browser-p4-84e9b3a1.json",
+    "measure/runs/advanced_layout_component_customization_20260408/ux-browser-p4-84e9b3a1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [
+      "/home/daniebo/.cache/alc-p4-ux/out/builder-check-p4-before.png (builder, default order, viewport 1280x900)",
+      "/home/daniebo/.cache/alc-p4-ux/out/builder-check-p4-after.png (builder, after the drag of read-the-article onto before-you-read)",
+      "/home/daniebo/.cache/alc-p4-ux/out/print-check-p4-p4-builder-content_builder_workbook-p9.png (printed crossword page)",
+      "/home/daniebo/.cache/alc-p4-ux/out/print-check-p4-p4-builder-content_builder_workbook-p14.png (printed word search page)"
+    ],
+    "accessibility_snapshots": [
+      "No accessibility snapshot was taken, because the job script does not take one. Static read of SectionBuilder.tsx instead: remove buttons have an accessible name, icons have aria-hidden, cards and palette items are draggable divs with no role or key handler (F5)."
+    ],
+    "interactions": [
+      "Browser driver: the Playwright job dashboard/scripts/builder-check-section-order.mjs (Chrome, viewport 1280x900), run inside the heavy-run job. Interactions: a drag outside the active column (KB2), a drag of read-the-article onto before-you-read (B1), Show Preview (B2), Save and reload (B3), a drag of crossword onto comprehension-check, a drag of word-search onto the end zone, a trash click on lesson-reflection (B4), the print check of the saved lesson (B5), a click on Reset to default and Save (B6), and the export compare with the title-change control (B7)."
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+Review C: Phase 4 contract audit.
+phase_base_sha: e27a8b69d62b39efdf2375afabcf96b04d82c481
+role_base_sha: d364137f4fc36b08597ea58372a271c26c1e3c89
+audited_head_sha: d364137f4fc36b08597ea58372a271c26c1e3c89
+HEAD matches at start and end. Strategy 7.16 and section 8 apply to the builder and page changes.
+
+Focused test command (one heavy-run, TMPDIR=/home/daniebo/.cache/tmp):
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run components/lesson-editor/__tests__/SectionBuilder.test.tsx "app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx" --maxWorkers=1'
+Exit 0. Both requested files pass. The Vite configLoader warning does not fail the test run. The shell uses pipefail and filters output with perl to remove Thai characters.
+
+Contract:
+- P4-D1: types.ts:3-9 and SectionBuilder.tsx:116 implement the correct props. page.tsx:166-169 maps the one-argument callback to setLessonField.
+- P4-D2 through D8: normalization, unique disjoint lists, before-target insertion, append, no-op, last-card guard and Reset to undefined work for valid arrays.
+- UI1-UI5, UI8 and UI9 pass. Page test rows P1-P5 pass. Green records the hook and route guard rows passing.
+- F1 [W]: SectionBuilder.tsx:69-74 assumes a previous truthy value has .every when lengths match. A hand-edited 12-character string "not-an-array" reaches the builder through GET without validation. The builder shows 13 defaults. Removing one produces a 12-entry array; the parent echoes it. The previous string has length 12 and no .every function, so the next render throws TypeError. This is a static code trace, not a browser observation. It meets W5 of strategy 7.1 and violates the expected recovery from a bad hand-edited order. Green must guard non-array prop comparisons and add an echo-parent regression case.
+- F2 [D]: trash and Reset use native buttons with accessible names. Palette items have labels but no keyboard add action (SectionBuilder.tsx:261-272). Sibling text inputs are keyboard accessible. Strategy sections 9 and 10 defer keyboard and touch interaction. Extend the existing debt item.
+- F3 [D]: /api/render passes no type to renderLessonTemplate. The preview thus defaults to secondary. This is an existing route behavior; the phase adds order changes to the existing preview. The order checks pass.
+- F4 [D]: labels match secondary titles as P4-D3 requires. Primary titles differ, but the compile respects the IDs and their order. The two Green observations are already in measure/tech-debt.md:50.
+
+Committed evidence (not rerun by this role):
+- measure/runs/advanced_layout_component_customization_20260408/builder-check-p4-summary.json: B1-B7 pass; KB1-KB3 fail (expected); page_errors 0, react_warnings 0, console_errors 0, print_check_exit 0.
+- measure/runs/advanced_layout_component_customization_20260408/print-check-p4-summary.json: p4-builder/content_builder_workbook, chibi-quest; C1-C7 true, K1 and K2 fail (expected). The saved order and print titles agree. The numbers are sequential.
+- measure/runs/advanced_layout_component_customization_20260408/jr-green-p4-3a6c0e0b.log: BUILDER_CHECK exit 0 and port_37635_closed: yes; GREEN_TEST_COMMAND and PROJECT_TESTS exit 0; line coverage of SectionBuilder.tsx: 100; PROJECT_BUILD exit 0; PRINT_DEFAULT_CMP exit 0, port_36323_closed: yes.
+- Artifact checks in the Green log: DND_LIB_GREP, SECURITY_GREP, SKIP_GREP_P4, THAI_GREP_P4, ASCII_GREP_P4 exit 1; DND_LIB_CONTROL exit 0; THAI_CONTROL_P4 count 1; RESIDUE_CHECK empty.
+- measure/runs/advanced_layout_component_customization_20260408/mid-red-p4-e27a8b69.log: reference_exit: 0, mutant_rows: 54, mutants_survived: 0.
+- Screenshot paths in the Green log: measure/runs/advanced_layout_component_customization_20260408/builder-check-p4-before.png, measure/runs/advanced_layout_component_customization_20260408/builder-check-p4-after.png, measure/runs/advanced_layout_component_customization_20260408/print-check-p4-p4-builder-content_builder_workbook-p9.png, measure/runs/advanced_layout_component_customization_20260408/print-check-p4-p4-builder-content_builder_workbook-p14.png.
+- The Claude browser role reruns BUILDER_CHECK and reads those screenshots. This role did not open images, run the dev server, or rerun the browser check.
+
+Independent scope checks (strategy 7.8):
+- git diff --name-status e27a8b69 HEAD -- dashboard matches 7.5, including the named types.ts exception and the new browser script.
+- No diff for package.json, package-lock.json, lib, templates, the save route, the render route, or useLessonEditor.ts.
+- No diff in the five Red files from 8282e499 to HEAD.
+- git status --short -- dashboard primary secondary content lists only untracked dashboard/AGENTS.md and dashboard/raw.json.
+- All repository files read were counted first for Thai characters, then read through the Thai filter. No lesson JSON or PNG was opened.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 4: Section Builder UI [phase_base_sha: e27a8b69]
+commits: none
+tests_run: focused SectionBuilder and page-section-builder Vitest files in ONE heavy-run, exit 0
+files_changed: review-c-p4-d364137f.json and .log
+plan_updates: none
+known_failures: F1 [W] malformed non-array saved order can crash during resync; F2-F4 [D] keyboard add, existing preview template, and label difference
+handoff: Route F1 to Green for bounded remediation and echo-parent regression proof. F2-F4 are tech debt. The Claude browser role owns screenshot inspection and the BUILDER_CHECK rerun.
+END_MEASURE_AGENT_RESULT

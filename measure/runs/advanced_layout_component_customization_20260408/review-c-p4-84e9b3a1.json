@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 4: Section Builder UI [phase_base_sha: e27a8b69]",
+  "baseline_sha": "d364137f4fc36b08597ea58372a271c26c1e3c89",
+  "phase_base_sha": "e27a8b69d62b39efdf2375afabcf96b04d82c481",
+  "role_base_sha": "d364137f4fc36b08597ea58372a271c26c1e3c89",
+  "audited_head_sha": "84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "F1 is fixed. The malformed order can be corrected and saved. The original builder behavior and print records remain unchanged.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F2 [D] The trash and Reset buttons have accessible names and native keyboard controls. Palette items have text but are drag-only divs, so keyboard users cannot add a section. Strategy sections 9 and 10 defer keyboard and touch drag. Extend the existing debt item to cover adding as well as reordering.",
+    "F3 [D] app/api/render/route.ts:22-33 and lib/template-renderer.ts:532-538: the primary editor preview uses the secondary template. The phase requires the existing preview flow and the correct order, not a change to template selection. The route is unchanged and the debt is recorded in measure/tech-debt.md:50.",
+    "F4 [D] SectionBuilder.tsx:45-61: primary print titles can differ from builder labels. P4-D3 explicitly selects secondary titles for all looks. The print summary confirms the correct saved IDs and their primary titles. The existing debt item covers this difference."
+  ],
+  "evidence": [
+    "HEAD matched 84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc at the start and end of the audit. The phase diff still contains the builder and page changes, so strategy sections 7.16 and 8 apply.",
+    "F1 withdrawn: dba473b1 changes sameValue to compare unknown values and check both with Array.isArray before reading array lengths or entries. normalize accepts unknown and keeps the existing defaults for non-array values. SectionBuilder-gap.test.tsx:186-213 tests the exact stored string not-an-array, the default view, the first removal, the echoed 12-entry list and a subsequent drag. The focused test run exits 0.",
+    "SectionBuilder-gap.test.tsx:305-320 mounts the real page with a malformed 13-character stored string and uses the real builder and save hook. A drag corrects the value, then Save sends the expected DRAGGED array in one PUT. This complements the exact 12-character remove-first test and the unchanged page save tests.",
+    "jr-green-p4-3a6c0e0b.log r5 records the scratch proof against the old component. The string rows, matching-length object row and real-page row fail with TypeError before the fix. The corrected tests pass.",
+    "The diff changes only the comparison and normalization types and previousProp state type in the builder. It does not change the drop handlers, remove guard, labels, Reset, props or page wiring. SectionBuilder.test.tsx and page-section-builder.test.tsx pass in the focused run.",
+    "git diff --exit-code d364137f HEAD for the two summaries and four screenshot paths produces no output and exits 0. The committed B1-B7, KB1-KB3, C1-C7 and K1-K2 results are unchanged; no screenshot was opened.",
+    "jr-green-p4-3a6c0e0b.log r5 records BUILDER_CHECK exit 0, B1-B7 pass, KB1-KB3 and K1-K2 fail as expected, print_check_exit 0, page_errors 0, react_warnings 0 and port_42821_closed: yes. The Claude browser role owns the independent rerun.",
+    "jr-green-p4-3a6c0e0b.log r5 records PROJECT_TESTS exit 0, line coverage of SectionBuilder.tsx: 100, PROJECT_BUILD exit 0, PRINT_DEFAULT_CMP exit 0 and port_39597_closed: yes. The script changes do not alter the builder UI.",
+    "The original F2-F4 findings remain nonblocking. They concern unchanged code and the existing debt decision."
+  ],
+  "commands": [
+    "git rev-parse HEAD (start and end; expected SHA)",
+    "git diff --name-status d364137f HEAD",
+    "git diff --name-status e27a8b69 HEAD -- dashboard",
+    "TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run components/lesson-editor/__tests__/SectionBuilder.test.tsx components/lesson-editor/__tests__/SectionBuilder-gap.test.tsx \"app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx\" --maxWorkers=1' (exit 0; output filtered)",
+    "git diff d364137f HEAD -- dashboard/components/lesson-editor/SectionBuilder.tsx dashboard/scripts/builder-check-section-order.mjs dashboard/scripts/print-check-section-order.mjs",
+    "git diff --exit-code d364137f HEAD -- measure/runs/advanced_layout_component_customization_20260408/builder-check-p4-summary.json measure/runs/advanced_layout_component_customization_20260408/print-check-p4-summary.json measure/runs/advanced_layout_component_customization_20260408/builder-check-p4-before.png measure/runs/advanced_layout_component_customization_20260408/builder-check-p4-after.png measure/runs/advanced_layout_component_customization_20260408/print-check-p4-p4-builder-content_builder_workbook-p9.png measure/runs/advanced_layout_component_customization_20260408/print-check-p4-p4-builder-content_builder_workbook-p14.png (exit 0)"
+  ],
+  "changed_files": ["dashboard/components/lesson-editor/SectionBuilder.tsx", "dashboard/components/lesson-editor/__tests__/SectionBuilder-gap.test.tsx", "dashboard/scripts/builder-check-section-order.mjs", "dashboard/scripts/print-check-section-order.mjs", "measure/runs/advanced_layout_component_customization_20260408/jr-green-p4-3a6c0e0b.log", "measure/tracks/advanced_layout_component_customization_20260408/plan.md"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": ["The Claude browser role reads builder-check-p4-before.png and builder-check-p4-after.png, as listed in builder-check-p4-summary.json. Git confirms that the files did not change. This role did not open images."],
+    "accessibility_snapshots": ["The Claude browser role reruns BUILDER_CHECK. This role reviewed code and tests, not an accessibility snapshot. See builder-check-p4-summary.json."],
+    "interactions": ["The Claude browser role reruns BUILDER_CHECK and reads the screenshots. The unchanged builder-check-p4-summary.json records B1-B7 pass. This role did not drive the browser."]
+  },
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "SectionBuilder-gap.test.tsx:186-213 and :305-320 prove recovery and the save payload."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The Green r5 log records failing-first proof for the string, matching-length object and page rows."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff restricts the builder change to the resync comparison and its value types."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The focused heavy-run and the artifact comparison both exit 0; the Green log supplies the browser labels."}
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "advanced_layout_component_customization_20260408",
+  "phase": "Phase 4: Section Builder UI [phase_base_sha: e27a8b69]",
+  "baseline_sha": "d364137f4fc36b08597ea58372a271c26c1e3c89",
+  "audited_head_sha": "84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc",
+  "status": "pass",
+  "summary": "F1 is fixed. The independent page tests save corrected orders for all requested malformed values. Stable non-array props do not cause extra renders or lost local changes. No wrong-output finding remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F2 [D] FIXED: builder-check-section-order.mjs:817 sets exit code 1 if page_errors or react_warnings is nonzero. An independent truth-table probe confirms this condition.",
+    "F3 [D] OPEN: the B4 check counts cells in the first word-search row only; KB1 does not assert the exact defaults, and KB3 does not assert restoration of the export hash. These checks remain unchanged in r5.",
+    "F4 [D] OPEN: SectionBuilder.test.tsx still lacks exact zero-call and one-call assertions for the foreign-drop and replay rows. The five Red files remain unchanged.",
+    "F5 [D] FIXED: the r5 Record corrections section of jr-green-p4-3a6c0e0b.log identifies the missing builder-check path and the open Manual Verification task."
+  ],
+  "evidence": [
+    "Start and end HEAD: 84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc. The immutable phase_base_sha is e27a8b69d62b39efdf2375afabcf96b04d82c481. The prior audited baseline and Green remediation role_base_sha is d364137f4fc36b08597ea58372a271c26c1e3c89. The current review role starts at 84e9b3a1.",
+    "F1 closed: the original independent page test 'recovers malformed stored order with drag and Save' passes on the new HEAD. Independent real-page rows also pass for the 12-character string (trash then drag), the 13-character string, number 42, an object with length 13, null, and an array containing a non-string. All verify the exact corrected PUT body.",
+    "The orchestrator's resync concern does not hold. SectionBuilder.tsx:72 checks strict equality before both array checks. Equal primitives, undefined, null and the same object reference return true. Distinct non-arrays return false. This matches the JSDoc.",
+    "A scratch render counter in the component and a parent that does not echo the change prove one invocation at mount, one for a local drag and one for an unrelated parent rerender. These exact assertions pass for undefined, both malformed strings, number 42, null and the same object reference. The DOM keeps the reordered list and the callback runs once. No loop or lost edit occurs. A newly allocated non-array object has a different identity, so resync is expected.",
+    "The independent scratch job exits 0 (26 tests in 2 files). The probes use only synthetic English data and the existing real-page GET/PUT mock. The scratch path is ~/.cache/alc-p4-ra2/work. Only the render-counter probe instrumented the scratch component.",
+    "The prescribed five-file test and TypeScript command exits 0 in one heavy-run. The output reports five passing files and 68 passing tests.",
+    "Gap-test failing-first spot-check: replace the scratch component with the exact d364137f version and run the new gap page row 'saves the corrected array'. It exits 1 with TypeError: a.every is not a function, at gap test line 312. The new HEAD passes that row. The Green log also records the other three failing-first rows.",
+    "A-F2: an independent Node probe extracts the exact exit condition from builder-check-section-order.mjs:817. Inputs (failures, page errors, React warnings) of (0,0,0), (0,1,0), (0,0,1), (1,0,0) produce exit codes 0,1,1,1.",
+    "The phase scope diff against e27a8b69 includes only the permitted files, the named types.ts exception, and the allowed gap test file. The protected path diff exits 0 with no output. All five Red files remain byte-equal to 8282e499 (exit 0). The remediation diff contains four dashboard files and two Measure records.",
+    "The plan r5 evidence lines name commit dba473b1. They pin no test counts. Manual Verification stays [~]. The Green r5 record contains the routed dispositions and explicit F5 corrections.",
+    "Green log evidence corroborated by scratch output: r5-green.txt green_exit:0; r5-project-tests.txt project_tests_exit:0; r5-coverage.txt coverage_exit:0 and % Lines 100 for SectionBuilder; r5-build.txt build_exit:0; r5-builder-check2.txt builder_job_exit:0, B1-B7 pass, page_errors:0, react_warnings:0, port_42821_closed: yes; r5-print-default.txt print_default_job_exit:0 and port_39597_closed: yes.",
+    "The graph remains older than the phase and reports no SectionBuilder matches. The production page, types and hook are unchanged since the previous audit. No exported contract changed in r5. No graph rebuild or browser run was made in this review."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-status d364137f..84e9b3a1",
+    "git diff d364137f..84e9b3a1 -- dashboard",
+    "git diff --name-status e27a8b69..84e9b3a1 -- dashboard",
+    "git diff --exit-code 8282e499 84e9b3a1 -- <five Red files>",
+    "git diff --exit-code e27a8b69 84e9b3a1 -- dashboard/package.json dashboard/package-lock.json dashboard/lib dashboard/templates 'dashboard/app/api/projects/[projectId]/lessons/[lessonId]/route.ts' dashboard/components/lesson-editor/useLessonEditor.ts",
+    "TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run components/lesson-editor/__tests__/SectionBuilder.test.tsx components/lesson-editor/__tests__/SectionBuilder-gap.test.tsx components/lesson-editor/__tests__/useLessonEditor-section-order.test.tsx \"app/api/projects/[projectId]/lessons/[lessonId]/__tests__/route.test.ts\" \"app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx\" --maxWorkers=1 && npx tsc --noEmit'",
+    "Scratch heavy-run in ~/.cache/alc-p4-ra2/work: CI=true npx vitest run components/lesson-editor/__tests__/SectionBuilder-gap.test.tsx 'app/projects/[projectId]/lessons/[lessonId]/__tests__/page-section-builder.test.tsx' --maxWorkers=1",
+    "Scratch heavy-run with d364137f SectionBuilder.tsx: CI=true npx vitest run components/lesson-editor/__tests__/SectionBuilder-gap.test.tsx -t 'saves the corrected array' --maxWorkers=1",
+    "Node truth-table probe of the exact builder-check final exit condition",
+    "repo-graph callers ./graph.db SectionBuilder"
+  ],
+  "changed_files": [
+    "dashboard/components/lesson-editor/SectionBuilder.tsx",
+    "dashboard/components/lesson-editor/__tests__/SectionBuilder-gap.test.tsx",
+    "dashboard/scripts/builder-check-section-order.mjs",
+    "dashboard/scripts/print-check-section-order.mjs",
+    "measure/runs/advanced_layout_component_customization_20260408/jr-green-p4-3a6c0e0b.log",
+    "measure/tracks/advanced_layout_component_customization_20260408/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The independent real-page malformed-order recovery rows and render-counter rows pass."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The new gap page row fails with the original TypeError at d364137f and passes on 84e9b3a1; F3 and F4 remain open."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff contains only the four routed code paths and two record paths."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Independent tests, the labeled exit condition probe and the Green r5 gate logs agree."}
+  ]
+}
