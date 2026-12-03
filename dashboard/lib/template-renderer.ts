@@ -158,15 +158,15 @@ const CROSSWORD_MAX_WORD_LEN = Math.floor(CROSSWORD_CONTENT_W_MM / (CROSSWORD_CE
  */
 const CROSSWORD_MAX_WORDS = 40;
 /**
- * The most definition characters that reach masking. The generator keeps only the
+ * The most definition characters kept after masking. The generator prints only the
  * first 60 characters of a clue, so the tail is irrelevant to the printed page;
- * slicing it first bounds the per-item regex work. The slice cannot change the
- * first 60 masked characters for a word of 35 letters or less: masking replaces a
- * match with the fixed 4-char blank, and a match that starts inside the first 60
- * input characters is fully present in the 500-char slice (a match reaching past
- * the slice would need more than 440 removed characters before it, but the most
- * 35-letter words can remove before position 500 is about 400). Growth-only
- * two-letter words only push output positions later.
+ * cutting it after masking keeps the per-item downstream work bounded. Masking runs
+ * on the full definition first, so a long token that collapses to the 4-char blank
+ * never removes the meaningful text after it. The escaped literal regex has no
+ * nested quantifier and no pattern after the `\w*` tail, so masking is linear in
+ * definition length; with at most 40 candidates the total masking work is linear
+ * in the input. The cut after masking cannot change the first 60 masked
+ * characters, because a cut at 500 keeps every output character before 500.
  */
 const CROSSWORD_MAX_DEF_LEN = 500;
 
@@ -315,7 +315,12 @@ export function crosswordView(lesson: WorkbookLesson) {
       return word.length <= CROSSWORD_MAX_WORD_LEN && CROSSWORD_ELIGIBLE_WORD.test(word);
     })
     .slice(0, CROSSWORD_MAX_WORDS)
-    .map((item) => ({ ...item, definition: maskAnswerInDefinition(item.word, typeof item.definition === 'string' ? item.definition.slice(0, CROSSWORD_MAX_DEF_LEN) : item.definition) }));
+    .map((item) => {
+      // Mask the full definition first so a long token that collapses to the blank
+      // never removes the meaningful text after it; cut the masked text after.
+      const masked = typeof item.definition === 'string' ? maskAnswerInDefinition(item.word, item.definition) : item.definition;
+      return { ...item, definition: typeof masked === 'string' ? masked.slice(0, CROSSWORD_MAX_DEF_LEN) : masked };
+    });
   let result = generateCrossword(words, lesson.lesson_title);
   let across = clueLineCount(result.clues_across);
   let down = clueLineCount(result.clues_down);

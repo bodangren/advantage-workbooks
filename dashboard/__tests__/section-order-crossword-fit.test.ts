@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { generateCrossword } from '../lib/activities/crossword-generator';
+import * as generatorModule from '../lib/activities/crossword-generator';
 import { clearTemplateCache, clueLineCount, crosswordView, renderLessonTemplate } from '../lib/template-renderer';
 import type { WorkbookLesson } from '../lib/workbook-schema';
 import { VARIANTS, withOrder, type Variant } from './fixtures/section-order-render-lessons';
@@ -123,14 +124,54 @@ describe('crossword fit', () => {
     };
     const words = Array.from({ length: 10000 }, (_, i) => alphaWord(i));
     expect(new Set(words).size, 'distinct eligible words').toBe(10000);
+    const wordsStart = Date.now();
     const capped = crosswordView(lessonFor(words, 'Many Word Lesson', 'A word used in an English lesson.'));
+    expect(Date.now() - wordsStart, 'ten thousand words render in under 3 seconds').toBeLessThan(3000);
     expect(capped.across.length + capped.down.length, 'never more than 40 clue entries').toBeLessThanOrEqual(40);
     expect(capped.cell_mm, 'never below the minimum').toBeGreaterThanOrEqual(4.5);
     expect(capped.total_mm, 'a capped list still fits one page').toBeLessThanOrEqual(245 + 1e-6);
     const longDef = lessonFor(['harbor'], 'Long Definition Lesson', 'D'.repeat(100000));
+    const defStart = Date.now();
     const longView = crosswordView(longDef);
+    expect(Date.now() - defStart, 'a 100,000-char definition renders in under 3 seconds').toBeLessThan(3000);
     expect(longView.cell_mm, 'never below the minimum').toBeGreaterThanOrEqual(4.5);
     expect(longView.total_mm, 'a long definition still fits one page').toBeLessThanOrEqual(245 + 1e-6);
+  });
+
+  it('passes only the first 40 candidates to the first generate call', () => {
+    const words = PREFIXES.slice(0, 41);
+    expect(words.length).toBe(41);
+    const spy = vi.spyOn(generatorModule, 'generateCrossword');
+    try {
+      const view = crosswordView(lessonFor(words, 'Forty One Spy Lesson', SHORT_DEF));
+      expect(spy.mock.calls.length, 'the generator runs at least once').toBeGreaterThan(0);
+      const firstWords = (spy.mock.calls[0][0] as Array<{ word: string }>).map((item) => item.word);
+      expect(firstWords, 'the first call receives the first 40 candidates').toEqual(words.slice(0, 40));
+      expect(view.across.length + view.down.length, 'at most 40 clue entries').toBeLessThanOrEqual(40);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it('keeps the meaningful text after a long masked token', () => {
+    const definition = 'ha'.repeat(260) + ' is the sound of laughter.';
+    expect(definition).toHaveLength(546);
+    const view = crosswordView(lessonFor(['ha'], 'Ha Lesson', definition));
+    const clues = [...view.across, ...view.down].map((entry) => entry.clue);
+    expect(clues, 'the masked clue keeps the text after the blank').toContain('____ is the sound of laughter.');
+    expect(view.cell_mm, 'never below the minimum').toBeGreaterThanOrEqual(4.5);
+    expect(view.total_mm, 'a one-word lesson still fits one page').toBeLessThanOrEqual(245 + 1e-6);
+  });
+
+  it('keeps the tail text in the first 60 characters for a very long token', () => {
+    const tail = ' sailors tell this tale at sea.';
+    const definition = 'ha'.repeat(49980) + tail;
+    const view = crosswordView(lessonFor(['ha'], 'Long Token Lesson', definition));
+    const clues = [...view.across, ...view.down].map((entry) => entry.clue);
+    expect(clues.length, 'the word is placed').toBeGreaterThan(0);
+    expect(clues[0].slice(0, 60), 'the first 60 chars keep the text after the blank').toContain('sailors tell this tale at sea.');
+    expect(clues[0].startsWith('____'), 'the token collapses to the blank').toBe(true);
+    expect(view.cell_mm, 'never below the minimum').toBeGreaterThanOrEqual(4.5);
   });
 
   it('keeps at most the first 40 candidates', () => {
