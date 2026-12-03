@@ -175,4 +175,4 @@ Rules for the mechanism:
 - [ ] The same lesson compiled twice gives the same crossword grid and word search grid.
 - [ ] The digital export of a lesson with `section_order` equals the digital export of the same lesson without it.
 - [ ] A scripted Paged.js print preview of one fixture lesson with `section_order` and the two new pages shows no clipped grid, no grid split across two pages, and no broken page break (record in the phase verification).
-- [ ] `npm run lint`, `npx tsc --noEmit`, `npm run test:run`, and `npm run build` pass.
+- [ ] `npx tsc --noEmit`, `npm run test:run`, and `npm run build` pass; `npm run lint` lists no problem beyond the base list of `test-strategy.md` section 2 (2 errors and 4 warnings in 4 files outside this track).

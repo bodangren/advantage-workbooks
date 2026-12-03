@@ -1,0 +1,51 @@
+measure jr-green Phase 4 checkpoint records (role_base_sha 84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc)
+Track: advanced_layout_component_customization_20260408
+Phase: Phase 4: Section Builder UI [phase_base_sha: e27a8b69]
+Role: jr-green (records only)
+phase_base_sha: e27a8b69d62b39efdf2375afabcf96b04d82c481
+role_base_sha at start: 84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc (git rev-parse HEAD, matches the expected value)
+
+1. Commit A (immutable checkpoint artifacts)
+- Staged only the 16 explicit paths under measure/runs/advanced_layout_component_customization_20260408/: review-a-p4-d364137f json/log; review-a-p4-84e9b3a1 json/log; review-b-p4-d364137f json/log; review-b-p4-84e9b3a1 json/log; review-c-p4-d364137f json/log; review-c-p4-84e9b3a1 json/log; ux-browser-p4-84e9b3a1 json/log; phase-acceptance-p4-84e9b3a1 json/log.
+- Each of the 16 files holds 0 Thai characters: `grep -cP '[\x{0E00}-\x{0E7F}]' <file>` prints 0 for every file.
+- Commit 554d21c84b2f4f4f3c71fbab2f74f5b796e8d298: `measure(runs): Phase 4 reviews, browser review and phase acceptance, PASS at 84e9b3a1 (track_id: advanced_layout_component_customization_20260408)`.
+
+2. plan.md updates (after commit A, so the task cites the real commit)
+- The Phase 4 heading now ends with ` [checkpoint: 554d21c8]`, following the Phase 3 form.
+- The Phase 4 Manual Verification task is now `[x] (commit 554d21c8)` with indented evidence lines that cite the acceptance file phase-acceptance-p4-84e9b3a1.json and the log beside it, the builder-check summary builder-check-p4-summary.json (B1 to B7 pass, KB1 to KB3 fail as expected, print_check_exit 0, page_errors 0, react_warnings 0, console_errors 0) with the image paths builder-check-p4-before.png, builder-check-p4-after.png, print-check-p4-p4-builder-content_builder_workbook-p9.png and print-check-p4-summary.json, the UX browser file ux-browser-p4-84e9b3a1.json with port_38601_closed: yes, the label line coverage of SectionBuilder.tsx: 100, the PROJECT_BUILD exit 0, the artifact greps with their controls (DND_LIB_CONTROL exit 0, THAI_CONTROL_P4 count 1), the scope diff of test-strategy.md 7.8 (11 paths, 0 diff in the package, lib, or template paths, and the five Red files byte-equal to 8282e499), and the mutant labels mutant_rows 54 with mutants_survived 0 in mid-red-p4-e27a8b69.log. No test count is recorded.
+- The image of page 14 is not cited for a non-Claude reader, because it shows a Thai heading.
+
+3. spec.md
+- Line 178 now reads: `npx tsc --noEmit`, `npm run test:run`, and `npm run build` pass; `npm run lint` lists no problem beyond the base list of `test-strategy.md` section 2 (2 errors and 4 warnings in 4 files outside this track).
+- The checkbox state of that bullet is unchanged, and no other line of the file changed.
+
+4. tech-debt.md (50 lines, 0 Thai characters)
+- The Phase 4 row of commit 3f0767a6 is now one merged row that keeps the items 1 to 10 of that row and adds the acceptance items N2 to N9 as the items 11 to 18: N2 the role-gate and acceptance-gate mismatch on the Manual Verification line, N3 the Thai heading in the committed print-check-p4 image of page 14, N4 Review A F3 and F4, N5 Review B F1 to F4 with the residual of F4, N6 Review B F5 and F6, N7 Review C F2 to F4 and UX F4 to F6, N8 UX F1 and F2, and N9 the record nits.
+- The items 3 and 10 are stated once, because the Review C and UX findings restate them.
+- No row was deleted, and no row had to move to measure/tech-debt-archive.md, because the merged row replaces the old one in place and the file holds 50 lines.
+
+5. lessons-learned.md (50 lines, 0 Thai characters)
+- One line: a builder that resyncs from an unvalidated prop must compare the prop by type first (Array.isArray on both sides), because a hand-edited lesson can hold any JSON value (Review A F1 and Review C F1).
+- One line: a remediation brief must use the checker own format, because the dispositions items of a result block are separated by a semicolon and the log holds one dispositions line.
+- Merged to fit: the two 2026-11-22 dependency lessons into one row, and the two 2026-11-24 render lessons into one row. No content lost.
+
+6. Verification of this records-only round
+- `git diff --name-status e27a8b69 HEAD -- dashboard` holds the implementation diff of the phase, and this round changed no file under dashboard/.
+- `wc -l measure/tech-debt.md` reads 50; `wc -l measure/lessons-learned.md` reads 50.
+- The Thai count of both files, of this checkpoint log, of the 16 staged artifacts, of plan.md, and of spec.md is 0.
+- The dashboard tree, measure/tracks.md, and every other track files are untouched.
+- No PNG was opened: the committed print-check-p4 image of page 14 shows a Thai heading, so it was never read, and the image paths are only named.
+- tests_run: none (records only). No test command was needed because no product or test file changed.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 4: Section Builder UI [phase_base_sha: e27a8b69]
+commits: 554d21c84b2f4f4f3c71fbab2f74f5b796e8d298 (checkpoint A); the records commit on master, message `measure: Phase 4 checkpoint records (track_id: advanced_layout_component_customization_20260408)`
+tests_run: none (records only)
+files_changed: measure/runs/advanced_layout_component_customization_20260408/review-a-p4-d364137f.json; measure/runs/advanced_layout_component_customization_20260408/review-a-p4-d364137f.log; measure/runs/advanced_layout_component_customization_20260408/review-a-p4-84e9b3a1.json; measure/runs/advanced_layout_component_customization_20260408/review-a-p4-84e9b3a1.log; measure/runs/advanced_layout_component_customization_20260408/review-b-p4-d364137f.json; measure/runs/advanced_layout_component_customization_20260408/review-b-p4-d364137f.log; measure/runs/advanced_layout_component_customization_20260408/review-b-p4-84e9b3a1.json; measure/runs/advanced_layout_component_customization_20260408/review-b-p4-84e9b3a1.log; measure/runs/advanced_layout_component_customization_20260408/review-c-p4-d364137f.json; measure/runs/advanced_layout_component_customization_20260408/review-c-p4-d364137f.log; measure/runs/advanced_layout_component_customization_20260408/review-c-p4-84e9b3a1.json; measure/runs/advanced_layout_component_customization_20260408/review-c-p4-84e9b3a1.log; measure/runs/advanced_layout_component_customization_20260408/ux-browser-p4-84e9b3a1.json; measure/runs/advanced_layout_component_customization_20260408/ux-browser-p4-84e9b3a1.log; measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p4-84e9b3a1.json; measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p4-84e9b3a1.log; measure/runs/advanced_layout_component_customization_20260408/jr-green-p4-checkpoint-84e9b3a1.log; measure/tracks/advanced_layout_component_customization_20260408/plan.md; measure/tracks/advanced_layout_component_customization_20260408/spec.md; measure/tech-debt.md; measure/lessons-learned.md
+plan_updates: the Phase 4 heading carries [checkpoint: 554d21c8]; the Manual Verification task is [x] (commit 554d21c8) with evidence lines that cite the acceptance file, the builder-check summary and its image paths, the UX browser file, the coverage label, the build exit, the artifact greps with their controls, the scope diff, and the mutant labels, without a test count; spec.md line 178 names the lint base list; the Phase 4 row of measure/tech-debt.md holds the items 1 to 10 and the acceptance items N2 to N9; measure/lessons-learned.md holds the two new lessons and holds 50 lines
+known_failures: none blocking. The acceptance file lists the nonblocking items N1 to N9, and N1 is closed by the spec.md change of this round. The items A-F3, A-F4, B-F1 to B-F3, B-F5, B-F6, C-F2 to C-F4, and the UX items stay open in measure/tech-debt.md. The jr-green role gate message about the Manual Verification line is a known checker mismatch, recorded as N2 in measure/tech-debt.md.
+handoff: phase_base_sha e27a8b69d62b39efdf2375afabcf96b04d82c481; role_base_sha 84e9b3a18b912ae50ce4446bc55d6e4f8b4a6cdc; the checkpoint artifact commit is 554d21c84b2f4f4f3c71fbab2f74f5b796e8d298; the records commit of this log follows; the phase acceptance PASS file is measure/runs/advanced_layout_component_customization_20260408/phase-acceptance-p4-84e9b3a1.json; the browser record is measure/runs/advanced_layout_component_customization_20260408/builder-check-p4-summary.json with the image paths builder-check-p4-before.png, builder-check-p4-after.png, print-check-p4-p4-builder-content_builder_workbook-p9.png, and print-check-p4-summary.json; the UX browser file is measure/runs/advanced_layout_component_customization_20260408/ux-browser-p4-84e9b3a1.json with port_38601_closed: yes; the label line coverage of SectionBuilder.tsx: 100; PROJECT_BUILD exit 0; the artifact greps with DND_LIB_CONTROL exit 0 and THAI_CONTROL_P4 count 1; the scope diff of test-strategy.md 7.8 with 11 paths, 0 diff in the package, lib, or template paths, and the five Red files byte-equal to 8282e499; mutant_rows 54 with mutants_survived 0 in measure/runs/advanced_layout_component_customization_20260408/mid-red-p4-e27a8b69.log; wc -l measure/tech-debt.md reads 50 and wc -l measure/lessons-learned.md reads 50; the Thai count of every file of this round is 0 and no PNG was opened; the phase is closed for the checkpoint and the closeout role takes it from here
+END_MEASURE_AGENT_RESULT
