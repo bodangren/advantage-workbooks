@@ -330,3 +330,94 @@ export function makeSyntheticSnapshot(): {
         fs.rmSync(dir, { recursive: true, force: true });
     }
 }
+
+/**
+ * Builds a fresh valid synthetic Science package on every call.
+ * @returns A plain object with version, meta, release, and lesson.
+ */
+export function buildSciencePackage(): Record<string, unknown> {
+    const snapshot = makeSyntheticSnapshot();
+    const lesson = buildScienceLesson() as Record<string, unknown>;
+    return {
+        version: 1,
+        meta: {
+            book: 'science-p3-synthetic',
+            lesson_number: 1,
+            title: 'Shadows Move When Light Moves',
+            grade: 3,
+            release_label: SCI_LABEL,
+            indicator: SCI_INDICATOR,
+        },
+        release: {
+            label: snapshot.label,
+            knowledge_space_sha256: snapshot.source.knowledge_space_sha256,
+        },
+        lesson,
+    };
+}
+
+/**
+ * Builds a fresh synthetic Science lesson that meets the style defaults.
+ * @returns A plain lesson object with styled counts and identity order.
+ */
+export function buildStyledLesson(): Record<string, unknown> {
+    const lesson = buildScienceLesson() as Record<string, unknown>;
+    const steps = lesson['steps'] as Array<Record<string, unknown>>;
+    const b = (en: string, hint: string): Bilingual => ({ th: `[TH: ${hint}]`, en });
+    const words = ['shadow', 'beam', 'screen', 'block', 'lamp', 'mirror', 'shade', 'glow'];
+    const keyStep = steps[1];
+    keyStep['words'] = words.map((word, index) => ({
+        word,
+        definition: b(`A school word about light number ${index + 1} for class use.`, `word ${index + 1} definition`),
+    }));
+    const forty = Array.from({ length: 40 }, (_, i) => `light${i}`).join(' ');
+    const articleStep = steps[2];
+    articleStep['paragraphs'] = [1, 2, 3, 4].map((number) => ({
+        number,
+        text: b(`${forty}.`, `article para ${number}`),
+    }));
+    const vocabStep = steps[8] as Record<string, unknown>;
+    const matchIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'];
+    const matchWords = ['shadow', 'beam', 'screen', 'block', 'lamp', 'mirror', 'shade', 'glow'];
+    vocabStep['match'] = matchIds.map((id, index) => ({
+        id,
+        number: index + 1,
+        word: matchWords[index],
+        definition: b(`A short line for word ${index + 1} in class.`, `match ${index + 1}`),
+    }));
+    vocabStep['definition_order'] = [...matchIds];
+    const fillWords = ['shadow', 'beam', 'screen', 'lamp'];
+    vocabStep['fill'] = fillWords.map((answer_word, index) => ({
+        number: index + 1,
+        sentence: b(`We see the blank in test ${index + 1} at school.`, `fill ${index + 1}`),
+        answer_word,
+    }));
+    vocabStep['word_bank'] = [...fillWords, 'block'];
+    const langStep = steps[10] as Record<string, unknown>;
+    langStep['questions'] = [1, 2, 3].map((number) => ({
+        number,
+        question: b(`Say line ${number} with a school word.`, `language ${number}`),
+        model_answer: b(`I say line ${number} with a school word.`, `language ${number} answer`),
+    }));
+    return lesson;
+}
+
+/**
+ * Writes a synthetic snapshot JSON file.
+ * @param file Path of the file to write.
+ * @returns The snapshot value that was written.
+ */
+export function writeSyntheticSnapshot(file: string): Record<string, unknown> {
+    const snapshot = makeSyntheticSnapshot() as unknown as Record<string, unknown>;
+    fs.writeFileSync(file, JSON.stringify(snapshot, null, 2));
+    return snapshot;
+}
+
+/**
+ * Writes a package JSON file.
+ * @param file Path of the file to write.
+ * @param pkg Package value to write.
+ */
+export function writeSyntheticPackage(file: string, pkg: unknown): void {
+    fs.writeFileSync(file, JSON.stringify(pkg, null, 2));
+}
