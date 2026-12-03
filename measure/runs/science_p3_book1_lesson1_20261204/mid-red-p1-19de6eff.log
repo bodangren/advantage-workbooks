@@ -1,0 +1,135 @@
+role_base_sha: 19de6eff7e4390fb918f7d9d9cae07c4985a806e
+phase_base_sha: 19de6eff7e4390fb918f7d9d9cae07c4985a806e
+track: science_p3_book1_lesson1_20261204
+phase: 1
+status: complete
+
+BASE
+- git rev-parse HEAD at role start: 19de6eff7e4390fb918f7d9d9cae07c4985a806e
+- git log -1 --format=%s 19de6eff: measure(strategy): science P3 lesson 1 Phase 1 strategy (track_id: science_p3_book1_lesson1_20261204)
+- marker commit 68d8f857: measure(plan): Phase 1 phase_base_sha and Red start (track_id: science_p3_book1_lesson1_20261204)
+- handoff folders made: ~/Desktop/handoff/science-p3-b1/snapshot, ~/Desktop/handoff/science-p3-b1/package
+- PROJECT_LINT base (test-strategy.md 2.1) confirmed with one npm run lint run: exit 1, 6 problems (2 errors, 4 warnings) in 4 files
+  - __tests__/plan-level-bank-5-9.test.ts 7:58 warning no-unused-vars (LEVEL_BOOKS)
+  - __tests__/quest-cover-template.test.ts 1710:15 warning no-unused-vars (quest)
+  - app/review/sheet/[book]/page.tsx 55:19 warning unused eslint-disable directive
+  - vitest-jest-dom.d.ts 7:13 error no-empty-object-type; 7:25 warning no-unused-vars (T); 7:59 error no-explicit-any
+- RELEASE_LEAK_CHECK at base: 0 hits outside measure/ for th-primary, sci.standard., sci-th-primary-2026; git ls-files -- content/science content-internal prints nothing
+- dirty paths at start: modified measure/runs/primary_v2_look_20261025/review-b-s5-d2c2304c.json, review-b-s5-d2c2304c.log, strategy-s5-8b27ce9a.log, video/storytime-song/scripts/render.mjs (unrelated user work, preserved, never staged); untracked storytime_* run files, node_modules/, --help, -.png, dashboard/AGENTS.md, dashboard/raw.json (never staged)
+
+RED AT BASE (RED_TEST_COMMAND)
+- command: cd dashboard && CI=true npx vitest run __tests__/science-lesson-schema.test.ts __tests__/science-release-snapshot.test.ts --maxWorkers=1
+- result: exit non-zero; 2 failed files; schema file 67 failed / 6 passed; snapshot file 0 tests (collection error)
+- failure classes: schema file fails on missing exports of workbook-schema.ts (undefined SCIENCE_STEP_IDS, SCIENCE_STEP_KIND, ScienceLessonSchema, 12 step schemas); snapshot file fails on unresolved import ../lib/science/release
+- exact first lines:
+  - FAIL __tests__/science-lesson-schema.test.ts > SC1 Science step constants > holds the 12 step ids in spec order (expected undefined to deeply equal the 12-id literal)
+  - FAIL __tests__/science-release-snapshot.test.ts [ __tests__/science-release-snapshot.test.ts ] (Error: Cannot find module '../lib/science/release')
+- rows passing at base (guard rows only): SC8 Primary still parses with WorkbookLessonSchema; SC8 Science rejected by Primary schema; SC11 tag defaults; SC5 12-step floor
+- SC10 type row: type-only, erased under vitest
+
+REFERENCE PROOF (scratch only, never in the repo)
+- scratch copy: ~/.cache/sci-p1-red/dashboard (repo files copied; node_modules linked; app/, components/, vitest setup copied)
+- reference implementation written in scratch only: Science additions in lib/workbook-schema.ts, lib/science/release.ts, scripts/science-release-snapshot.ts
+- RED_TEST_COMMAND in scratch: exit 0; 2 passed files; 100 passed, 0 skipped, 0 failed
+- sharpenings applied to the Red tests after the first reference run: RS2 bad ids assert reason unknown_id (kills MR9 plain-object lookup); SC7 missing answer_option_id asserts issue code invalid_type (kills MS20 optional); fixture labelMismatch splits id-map label from notice label; full node-type annotations for Green tsc
+
+MUTANTS (scratch reference, one edit at a time, --bail=1; MS39 under PROJECT_TSC)
+- mutant_rows: 70 (MS1-MS40 schema, MR1-MR30 snapshot; MS39 tsc-only)
+- mutants_killed: 70
+- mutants_survived: 0
+- table (mutant: exit, first failing row):
+  - MS1: exit 1, SC1 holds the 12 step ids in spec order
+  - MS2: exit 1, SC1 holds the 12 step ids in spec order
+  - MS3: exit 1, SC1 maps each of the 12 ids to its spec kind
+  - MS4: exit 1, SC1 exports the step schema ScienceApplyStepSchema
+  - MS5: exit 1, SC4 rejects a copied step id at the step id path
+  - MS6: exit 1, SC4 rejects unknown or miscased step ids at the step id path
+  - MS7: exit 1, SC4 rejects a wrong kind or number at the step kind and number paths
+  - MS8: exit 1, SC4 rejects a wrong kind or number at the step kind and number paths
+  - MS9: exit 1, SC5 rejects empty, missing, or non-array objectives at step 7
+  - MS10: exit 1, SC5 rejects bad node ids at the objectives entry path
+  - MS11: exit 1, SC5 rejects bad node ids at the objectives entry path
+  - MS12: exit 1, SC2 parses and round-trips the valid lesson
+  - MS13: exit 1, SC6 rejects a bad th value at the th path
+  - MS14: exit 1, SC6 rejects a bad th value at the th path
+  - MS15: exit 1, SC6 rejects a bad th value at the th path
+  - MS16: exit 1, SC6 rejects a bad en value at the en path
+  - MS17: exit 1, SC6 rejects a bad en value at the en path
+  - MS18: exit 1, SC2 parses and round-trips the valid lesson
+  - MS19: exit 1, SC6 rejects an extra key in a bilingual field
+  - MS20: exit 1, SC7 rejects a step 7 question without an answer_option_id at the leaf path
+  - MS21: exit 1, SC7 accepts each option id as the answer and rejects a text, a letter, or a missing id
+  - MS22: exit 1, SC7 accepts each option id as the answer and rejects a text, a letter, or a missing id
+  - MS23: exit 1, SC7 rejects duplicate option ids under the question options path
+  - MS24: exit 1, SC7 accepts a reversed and a rotated definition_order and rejects bad orders
+  - MS25: exit 1, SC2 parses and round-trips the valid lesson
+  - MS26: exit 1, SC7 rejects an answer_word that is missing or not in word_bank at the leaf
+  - MS27: exit 1, SC7 rejects an answer_word that is missing or not in word_bank at the leaf
+  - MS28: exit 1, SC7 rejects a language question without a model_answer at the leaf
+  - MS29: exit 1, SC7 requires an answer on every inquiry step at the answer path
+  - MS30: exit 1, SC7 accepts model with text and open, and rejects other answer shapes
+  - MS31: exit 1, SC2 parses and round-trips the valid lesson
+  - MS32: exit 1, SC7 accepts each option id as the answer and rejects a text, a letter, or a missing id
+  - MS33: exit 1, SC3 rejects a missing or wrong lesson_shape at the shape path
+  - MS34: exit 1, SC3 rejects an unknown key in the lesson
+  - MS35: exit 1, SC9 rejects a file key under the picture path
+  - MS36: exit 1, SC3 accepts grade 3 and 4 and rejects grade 0, 7, 3.5, 3, and null
+  - MS37: exit 1, SC8 still parses the Primary FULL lesson with the Primary schema
+  - MS38: exit 1, SC3 rejects a missing or wrong lesson_shape at the shape path
+  - MS39: tsc exit non-zero with TS2305 on the removed ScienceLesson type; vitest exit 0 (SC10 is type-only)
+  - MS40: exit 1, SC2 parses and round-trips the valid lesson
+  - MR1: exit 1, RS1 throws for an empty node list, a node without kind, an unknown key, or a duplicate id
+  - MR2: exit 1, RS1 throws for a Thai code point anywhere in the file
+  - MR3: exit 1, RS1 loads a written synthetic snapshot with its label and node list
+  - MR4: exit 1, RS1 throws for invalid JSON, a missing file, a missing label, or a bad sha256
+  - MR5: exit 1, RS2 accepts every listed id of each allowed kind
+  - MR6: exit 1, RS2 rejects an unknown id and the domain id with the id in the message
+  - MR7: exit 1, RS2 rejects a case variant, a prefix, a padded id, an empty id, and prototype names
+  - MR8: exit 1, RS2 rejects a case variant, a prefix, a padded id, an empty id, and prototype names
+  - MR9: exit 1, RS2 rejects a case variant, a prefix, a padded id, an empty id, and prototype names
+  - MR10: exit 1, RS2 rejects an unknown id and the domain id with the id in the message
+  - MR11: exit 1, RS3 fails naming sha256 for a changed snapshot id list, sha256, or release bytes
+  - MR12: exit 1, RS3 fails naming sha256 for a changed snapshot id list, sha256, or release bytes
+  - MR13: exit 1, RS3 fails for a changed node kind, a renamed id, or a changed label
+  - MR14: exit 1, RS3 fails for a changed node kind, a renamed id, or a changed label
+  - MR15: exit 1, RS3 fails for a changed node kind, a renamed id, or a changed label
+  - MR16: exit 1, RS3 fails naming sha256 for a changed snapshot id list, sha256, or release bytes
+  - MR17: exit 1, RS3 fails both ids and sha256 for a node removed from the release and never writes there
+  - MR18: exit 1, RS4 exits 1 for a changed id list and for a changed sha256
+  - MR19: exit 1, RS4 exits 1 for a changed id list and for a changed sha256
+  - MR20: exit 1, RS5 writes outside the fake repository and round-trips through verify
+  - MR21: exit 1, RS5 refuses an --out path inside the fake repository with exit 2 and no file
+  - MR22: exit 1, RS5 writes outside the fake repository and round-trips through verify
+  - MR23: exit 1, RS5 refuses a symbolic link that points into the fake repository
+  - MR24: exit 1, RS5 writes outside the fake repository and round-trips through verify
+  - MR25: exit 1, RS5 refuses a nested path that does not exist yet and creates no folder
+  - MR26: exit 1, RS5 exits 1 with no file for a Thai title, a duplicate id, or a label mismatch
+  - MR27: exit 1, RS3 returns ok for a matching copy of the synthetic release
+  - MR28: exit 1, RS5 exits 1 with no file for a Thai title, a duplicate id, or a label mismatch
+  - MR29: exit 1, RS4 exits 2 on usage errors and 0 on --help with clean output
+  - MR30: exit 1, RS3 returns ok for a matching copy of the synthetic release
+
+- PROJECT_TSC at Red: exit 2; only TS2305 (ScienceLesson type, schema test line 13), TS2339 (ScienceLessonSchema property, schema test line 728), TS2307 (../lib/science/release module, snapshot test line 27)
+- scoped eslint on the 3 new files: exit 0 (npx eslint --max-warnings 0 on both test files and the fixture module)
+- THAI_GREP at Red: exit 1 with no output on the plan paths (new files plus track and run folders); control primary_template.html counts 1 Thai line
+- ASCII_GREP at Red: exit 1 with no output on the exact plan paths; control primary_template.html counts 3 non-ASCII lines
+- RELEASE_LEAK_CHECK at Red: 0 hits outside measure/ for th-primary, sci.standard., sci-th-primary-2026; git ls-files -- content/science content-internal prints nothing; control spec.md counts 10 hits
+- SCHEMA_DIFF_GUARD command 1 at Red: git diff --numstat phase_base_sha HEAD -- dashboard/lib/workbook-schema.ts prints nothing (added_lines=0 deleted_lines=0)
+- PROJECT_TESTS with Red-window excludes: exit 0, 235 files passed, 4127 tests passed, ONE run (excludes: __tests__/science-lesson-schema.test.ts, __tests__/science-release-snapshot.test.ts)
+
+COMMITS
+- Red test commit 9811f531bda3b0e473576b0e6f721d872d5a7430: test(science): Phase 1 Red tests for the Science lesson shape (track_id: science_p3_book1_lesson1_20261204); exactly the 3 new files (git diff --name-only phase_base_sha HEAD -- dashboard lists only them)
+- records commit: TBD (plan.md Red tasks [x] with Red SHA, first Green task [~], this log)
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: 1
+commits: 68d8f857, 9811f531, records-this-commit
+tests_run: RED_TEST_COMMAND exit 1 (2 files, 67 failed / 6 guard rows pass); PROJECT_TESTS with Red-window excludes exit 0 (235 files, 4127 tests, one run); scratch reference 100 passed; 70 mutants all killed
+files_changed: dashboard/__tests__/fixtures/science-fixtures.ts, dashboard/__tests__/science-lesson-schema.test.ts, dashboard/__tests__/science-release-snapshot.test.ts
+plan_updates: Phase 1 heading phase_base_sha 19de6eff; Record the base [x] (68d8f857); both Red tasks [x] with Red 9811f531; first Green task [~]
+known_failures: none beyond the intended Red failures (missing Science exports, unresolved lib/science/release)
+handoff: red_sha 9811f531bda3b0e473576b0e6f721d872d5a7430; RED_TEST_COMMAND failure lines recorded above; mutant labels MS1-MS40 MR1-MR30 all killed in scratch; Green brief: implement the Science shape in dashboard/lib/workbook-schema.ts as additions only with the export names of test-strategy.md P1-D2 and the field shapes of P1-D5, add dashboard/lib/science/release.ts with the API of P1-D10, add dashboard/scripts/science-release-snapshot.ts with the contract of P1-D11; keep every object strict, steps as a 12-tuple in spec order, answer references at the leaf paths of P1-D6, and ASCII-only CLI output; run SCHEMA_DIFF_GUARD and PROJECT_TSC
+END_MEASURE_AGENT_RESULT
