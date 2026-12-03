@@ -1,0 +1,96 @@
+role_base_sha: a94f87574f5e8e53392f628c0f3d4f0fdc18d2bf
+phase_base_sha: 19de6eff7e4390fb918f7d9d9cae07c4985a806e
+track: science_p3_book1_lesson1_20261204
+phase: 1
+status: complete
+
+# Jr Green log: science_p3_book1_lesson1_20261204, Phase 1
+
+Role: Measure Jr Green (minimax-cn-coding-plan/MiniMax-M3.1-Flash). Red model: opencode-go/muse-spark-1.3-contributor#high. No coder was spawned; the Green role wrote the three files itself.
+Date: 2026-12-04. Repo: /home/daniebo/Desktop/Workbooks.
+
+## Base commits
+
+- `role_base_sha`: `a94f87574f5e8e53392f628c0f3d4f0fdc18d2bf` (HEAD at the start).
+- `phase_base_sha`: `19de6eff7e4390fb918f7d9d9cae07c4985a806e` (the commit before the Red change).
+- `red_sha`: `9811f531bda3b0e473576b0e6f721d872d5a7430`. The Red change is inside `phase_base_sha..HEAD` (`git diff --numstat 19de6eff HEAD` lists the 3 Red files).
+- Green commits, in order:
+  - `27956fb5` feat(science): additive Science lesson shape and release snapshot verifier (track_id: science_p3_book1_lesson1_20261204). The 3 files, by explicit path.
+  - the records commit: plan.md and this log (its SHA is written after the commit).
+- Final Green HEAD: the records commit. HEAD before the records commit: `27956fb53ac2d1727d7d47fa60abf36acc563323`.
+- The 3 Red files are byte-equal to `9811f531`: `git diff --stat 9811f531 HEAD -- dashboard/__tests__/science-lesson-schema.test.ts dashboard/__tests__/science-release-snapshot.test.ts dashboard/__tests__/fixtures/science-fixtures.ts` prints nothing.
+- No npm dependency: `git diff --stat 19de6eff -- dashboard/package.json dashboard/package-lock.json` prints nothing.
+- The release folder, the hand-off folder, the Mastery repository, the lesson JSON folders, and the Primary template were never opened. The Thai filter ran first on every file.
+
+## What the Green role added
+
+### dashboard/lib/workbook-schema.ts (additions only)
+
+295 lines added, 0 lines deleted, 0 lines changed. The 12 step ids, the kind map, the bilingual schema, the inquiry answer union, the node id, the picture schema, the 12 step schemas, the lesson schema, and the types `Bilingual`, `ScienceLesson`, `ScienceStepId`, `ScienceStepKind`. Each export has JSDoc.
+
+- The 12 steps are a `z.tuple` of 12 schemas, so a missing, extra, or moved step fails at the `steps` path, and a moved step fails at its own `id` path.
+- Every object is `z.strictObject`. The Primary schemas strip unknown keys; the Science schemas refuse them.
+- The answer references sit at the leaf paths of P1-D6: `answer_option_id`, `answer_word`, `model_answer`, and the inquiry `answer`.
+- The `th` rule of P1-D3: a slot marker `[TH: <hint>]` with a hint of 1 to 80 characters, no `]` and no Thai character, or Thai text that does not start with `[TH:`.
+- The objective id rule of P1-D8: `sci` and two or more lowercase segments.
+
+### dashboard/lib/science/release.ts (new)
+
+- `RELEASE_ALLOWED_KINDS`, `loadSnapshot`, `checkNodeId`, `isReleaseNodeId`, `verifyAgainstRelease`, `buildSnapshot`, and the `ReleaseError` class with its kind.
+- The knowledge-space file is the single file that matches `*-knowledge-space.json`. The code holds no real release file name, id, title, or label.
+- The node id lookup is exact, case-sensitive, and uses an array search, so the prototype names fail.
+- The snapshot loader applies the loose id grammar of P1-D8, so a one-segment `domain` node loads.
+- `verifyAgainstRelease` compares the label, the sha256 of the knowledge-space bytes, and the set of `id|kind` pairs. Its `problems` name the cause and hold no id and no title. It writes nothing.
+
+### dashboard/scripts/science-release-snapshot.ts (new)
+
+- `--write <release dir> --out <file>`, `--verify <release dir> --snapshot <file>`, and `--help`.
+- Exit codes of P1-D11: 0 for a write or a match, 1 for bad release data or a difference, 2 for a usage or a file error.
+- The repository is `findRepoRoot()` from `lib/lesson-package/files.ts` (read-only use). The containment test resolves `..` and the symbolic links of the deepest existing ancestor, then compares path segments. A refusal writes nothing and creates no folder.
+- The output is ASCII `key: value` lines. It holds no node id and no title. A label outside ASCII is printed with `?`.
+
+## Green gates (each command in one heavy-run)
+
+The heavy-run wrapper ran with `HEAVY_MIN_AVAIL_MB=1500`, `HEAVY_PREFLIGHT_WAIT_S=5400`, and `TMPDIR=/home/daniebo/.cache/tmp`.
+
+| Gate | Result |
+|---|---|
+| `GREEN_TEST_COMMAND` | exit 0. 2 files passed, 100 tests passed, 0 skipped, 0 failed. |
+| `PROJECT_TESTS` | exit 0. 237 files passed, 4227 tests passed, 0 skipped. One run, no `--exclude`. |
+| `PROJECT_TSC` | exit 0. |
+| `PROJECT_LINT` | exit 1 with the base list of `test-strategy.md` section 2.1: 6 problems (2 errors, 4 warnings) in `__tests__/plan-level-bank-5-9.test.ts`, `__tests__/quest-cover-template.test.ts`, `app/review/sheet/[book]/page.tsx`, and `vitest-jest-dom.d.ts`. No new file in the list. |
+| Scoped lint of section 3.6 | exit 0 with `--max-warnings 0` on the 6 named `.ts` paths. |
+| `SCHEMA_DIFF_GUARD` (1) | exit 0: `added_lines=295 deleted_lines=0`. |
+| `SCHEMA_DIFF_GUARD` (2) | exit 0 with no output. `git status --short -- primary secondary content/primary` is empty. |
+| `SCHEMA_DIFF_GUARD` (3) | exit 0 with no output. |
+| `SCHEMA_DIFF_GUARD` control | Each command trips in the scratch repository `~/.cache/sci-p1-guard-control/`: command 1 exits 1 with `deleted_lines=1`, command 2 prints the changed protected path, command 3 prints the new file outside the write set. The scratch repository was removed. |
+| `THAI_GREP` | exit 1 with no output. Control: `dashboard/templates/primary_template.html` counts 1 Thai line. |
+| `ASCII_GREP` | exit 1 with no output. Control: `dashboard/templates/primary_template.html` counts 3 lines outside ASCII. `dashboard/lib/workbook-schema.ts` also holds no character outside ASCII. |
+| `RELEASE_LEAK_CHECK` | exit 1 with no output. `git ls-files -- content/science content-internal` prints nothing. Control: `measure/tracks/science_p3_book1_lesson1_20261204/spec.md` counts 10 hits. |
+| Review A (section 3.7) | The skipped-test grep prints nothing (exit 1); its control on `dashboard/__tests__/reading-key-integrity.test.ts` counts 2. The media grep on `dashboard/lib/science` and `dashboard/scripts/science-release-snapshot.ts` prints nothing (exit 1); its control on `dashboard/scripts/media/cast-sheets.ts` counts 8. The 70 mutants MS1-MS40 and MR1-MR30 are in the mid-red log, each with a non-zero exit. |
+
+The `~/Desktop/handoff/science-p3-b1` Thai count of section 3.7 did not run here: the route forbids any read or run on that folder. The Claude route runs it with the real snapshot task.
+
+## Not run in this role
+
+- `RELEASE_VERIFY` and the real snapshot. The real snapshot task is `Route: Claude` and stays open.
+- The Thai draft, the look check, and the print compile. They belong to later phases.
+
+## Notes for the review roles
+
+- `graph.db` stayed unchanged. The `SCHEMA_DIFF_GUARD` command 3 write set of this track holds the dashboard paths and `measure/` only, so a graph refresh would fail that command. The orchestrator can run `repo-graph update` in a separate commit after the phase.
+- The public code holds no id, title, or label of the real release. The synthetic ids of the Red fixture are the only ids in the tree.
+- The three Red files were not edited. The implementation adds no file under `dashboard/__tests__/`.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: 1
+commits: 27956fb5, records-this-commit
+tests_run: GREEN_TEST_COMMAND exit 0 (2 files, 100 passed, 0 skipped); PROJECT_TESTS exit 0 (237 files, 4227 passed, one run, no exclude); PROJECT_TSC exit 0; PROJECT_LINT equals the base list of test-strategy.md section 2.1; scoped lint of section 3.6 exit 0 with --max-warnings 0; SCHEMA_DIFF_GUARD commands 1, 2, 3 exit 0 with no output and each control trips; THAI_GREP exit 1 with no output and its control counts 1; ASCII_GREP exit 1 with no output and its control counts 3; RELEASE_LEAK_CHECK exit 1 with no output and its control counts 10; Review A skipped-test grep exit 1 with no output and its control counts 2; Review A media grep exit 1 with no output and its control counts 8
+files_changed: dashboard/lib/workbook-schema.ts (additions only); dashboard/lib/science/release.ts (new); dashboard/scripts/science-release-snapshot.ts (new); measure/tracks/science_p3_book1_lesson1_20261204/plan.md; measure/runs/science_p3_book1_lesson1_20261204/jr-green-p1-a94f8757.log
+plan_updates: the first Green task [x] with commit 27956fb5; the second Green task [x] with commit 27956fb5; the Green gate task [x] with commit 27956fb5 and the gate labels; the Real snapshot task stays [ ]; the Manual Verification task stays [ ]
+known_failures: none
+handoff: phase_base_sha 19de6eff7e4390fb918f7d9d9cae07c4985a806e; role_base_sha a94f87574f5e8e53392f628c0f3d4f0fdc18d2bf; red_sha 9811f531bda3b0e473576b0e6f721d872d5a7430; the Red change is inside phase_base_sha..HEAD and the 3 Red files are byte-equal to 9811f531. The Green code commit is 27956fb5. The Real snapshot task is open for the Claude session: it runs science-release-snapshot.ts --write on the live release, runs RELEASE_VERIFY, and writes the labels of test-strategy.md section 3.8 into the Phase 1 log. The Phase 1 Manual Verification task stays [ ]. graph.db was not refreshed, because the SCHEMA_DIFF_GUARD command 3 write set of this track excludes the repository root. The handoff-folder Thai count of section 3.7 was not run, because the route forbids any run on that folder. No push. Facts changed: none.
+END_MEASURE_AGENT_RESULT
