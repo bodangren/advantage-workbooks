@@ -138,3 +138,298 @@ export const WorkbookLessonSchema = z.object({
 export type WorkbookLesson = z.infer<typeof WorkbookLessonSchema>;
 export type ArticleImage = z.infer<typeof ArticleImageSchema>;
 export type VocabularyItem = z.infer<typeof VocabularyItemSchema>;
+
+// ---------------------------------------------------------------------------
+// The Science lesson shape (track science_p3_book1_lesson1_20261204, Phase 1).
+// Additions only. No line above this block changes.
+// ---------------------------------------------------------------------------
+
+/** A Thai character: the Thai block runs from U+0E00 to U+0E7F. */
+const THAI_CHARACTER = /[\u0E00-\u{0E7F}]/u;
+
+/** A Thai slot marker: the text `[TH: `, a hint of 1 to 80 characters, then `]`. */
+const THAI_SLOT_MARKER = /^\[TH: [^\]]{1,80}\]$/;
+
+/** The 12 Science step ids, in the order of the spec table. */
+export const SCIENCE_STEP_IDS = [
+    'before-you-explore', 'key-vocabulary', 'read-the-article', 'collect-vocabulary',
+    'investigate', 'record-data', 'comprehension-check', 'explain',
+    'vocabulary-practice', 'apply', 'language-questions', 'lesson-reflection',
+] as const;
+
+/** The kind of a Science step: an English step or an inquiry step. */
+export type ScienceStepKind = 'english' | 'inquiry';
+
+/** One Science step id. */
+export type ScienceStepId = (typeof SCIENCE_STEP_IDS)[number];
+
+/** The kind of each Science step id. */
+export const SCIENCE_STEP_KIND: Record<ScienceStepId, ScienceStepKind> = {
+    'before-you-explore': 'english',
+    'key-vocabulary': 'english',
+    'read-the-article': 'english',
+    'collect-vocabulary': 'english',
+    'investigate': 'inquiry',
+    'record-data': 'inquiry',
+    'comprehension-check': 'english',
+    'explain': 'inquiry',
+    'vocabulary-practice': 'english',
+    'apply': 'inquiry',
+    'language-questions': 'english',
+    'lesson-reflection': 'english',
+};
+
+/**
+ * Builds an English text field.
+ * @returns A schema that needs one non-space character and holds no Thai character.
+ */
+function englishText() {
+    return z.string()
+        .refine((value) => value.trim().length > 0, 'The text needs one non-space character.')
+        .refine((value) => !THAI_CHARACTER.test(value), 'The English text holds no Thai character.');
+}
+
+/**
+ * Reads a Thai side of a bilingual field.
+ * @param value The Thai side: a slot marker or Thai text.
+ * @returns True when the value is a valid slot marker or holds Thai text.
+ */
+function isThaiSlotOrText(value: string): boolean {
+    if (!value.startsWith('[TH:')) return THAI_CHARACTER.test(value);
+    if (!THAI_SLOT_MARKER.test(value)) return false;
+    return !THAI_CHARACTER.test(value.slice(5, -1));
+}
+
+/** A bilingual field: a Thai slot marker or Thai text, and the English text. */
+export const BilingualSchema = z.strictObject({
+    th: z.string().refine(isThaiSlotOrText, 'The Thai side is a slot marker or Thai text.'),
+    en: englishText(),
+});
+
+/** A Mastery node id: `sci` and two or more lowercase segments. */
+export const ScienceNodeIdSchema = z.string().regex(/^sci\.[a-z0-9-]+(\.[a-z0-9-]+)+$/);
+
+/** The answer of an inquiry step: a model answer, or the open flag. */
+export const InquiryAnswerSchema = z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('model'), text: BilingualSchema }),
+    z.strictObject({ kind: z.literal('open') }),
+]);
+
+/** One placeholder picture of a Science lesson. */
+export const SciencePictureSchema = z.strictObject({
+    slot_id: z.string().regex(/^[a-z0-9-]+$/),
+    step: z.enum(SCIENCE_STEP_IDS),
+    caption: BilingualSchema,
+    forge_brief: englishText(),
+});
+
+/**
+ * Builds the fields that every Science step holds.
+ * @param id The step id.
+ * @param number The step number, from 1 to 12.
+ * @param kind The step kind.
+ * @returns The step fields without the fields of that step.
+ */
+function stepBase(id: ScienceStepId, number: number, kind: ScienceStepKind) {
+    return {
+        id: z.literal(id),
+        number: z.literal(number),
+        kind: z.literal(kind),
+        title: BilingualSchema,
+        objectives: z.array(ScienceNodeIdSchema).min(1),
+    };
+}
+
+/** Step 1: Before You Explore. */
+export const ScienceBeforeYouExploreStepSchema = z.strictObject({
+    ...stepBase('before-you-explore', 1, 'english'),
+    question: BilingualSchema,
+    prediction_prompt: BilingualSchema,
+});
+
+/** Step 2: Key Vocabulary. */
+export const ScienceKeyVocabularyStepSchema = z.strictObject({
+    ...stepBase('key-vocabulary', 2, 'english'),
+    words: z.array(z.strictObject({
+        word: englishText(),
+        definition: BilingualSchema,
+    })).min(1),
+});
+
+/** Step 3: Read the Article. */
+export const ScienceReadTheArticleStepSchema = z.strictObject({
+    ...stepBase('read-the-article', 3, 'english'),
+    paragraphs: z.array(z.strictObject({
+        number: z.number().int().min(1),
+        text: BilingualSchema,
+    })).min(1),
+});
+
+/** Step 4: Collect Vocabulary. */
+export const ScienceCollectVocabularyStepSchema = z.strictObject({
+    ...stepBase('collect-vocabulary', 4, 'english'),
+    prompt: BilingualSchema,
+    rows: z.number().int().min(1),
+});
+
+/** Step 5: Investigate. */
+export const ScienceInvestigateStepSchema = z.strictObject({
+    ...stepBase('investigate', 5, 'inquiry'),
+    materials: z.array(BilingualSchema).min(1),
+    safety: BilingualSchema,
+    procedure: z.array(BilingualSchema).min(1),
+    answer: InquiryAnswerSchema,
+});
+
+/** Step 6: Record Data. */
+export const ScienceRecordDataStepSchema = z.strictObject({
+    ...stepBase('record-data', 6, 'inquiry'),
+    mode: z.enum(['table', 'drawing']),
+    columns: z.array(BilingualSchema),
+    rows: z.number().int().min(1),
+    answer: InquiryAnswerSchema,
+}).superRefine((value, ctx) => {
+    if (value.mode === 'table' && value.columns.length < 1) {
+        ctx.addIssue({ code: 'custom', path: ['columns'], message: 'A table needs one column.' });
+    }
+});
+
+/** Step 7: Comprehension Check. */
+export const ScienceComprehensionCheckStepSchema = z.strictObject({
+    ...stepBase('comprehension-check', 7, 'english'),
+    questions: z.array(z.strictObject({
+        number: z.number().int().min(1),
+        question: BilingualSchema,
+        options: z.array(z.strictObject({
+            id: z.string().regex(/^[a-z0-9-]+$/),
+            text: BilingualSchema,
+        })).min(2),
+        answer_option_id: z.string(),
+    }).superRefine((question, ctx) => {
+        const optionIds = question.options.map((option) => option.id);
+        if (!optionIds.includes(question.answer_option_id)) {
+            ctx.addIssue({
+                code: 'custom',
+                path: ['answer_option_id'],
+                message: 'The answer names no option of this question.',
+            });
+        }
+        if (new Set(optionIds).size !== optionIds.length) {
+            ctx.addIssue({
+                code: 'custom',
+                path: ['options'],
+                message: 'The option ids of one question are unique.',
+            });
+        }
+    })).min(1),
+});
+
+/** Step 8: Explain. */
+export const ScienceExplainStepSchema = z.strictObject({
+    ...stepBase('explain', 8, 'inquiry'),
+    claim_frame: BilingualSchema,
+    evidence_frame: BilingualSchema,
+    reasoning_frame: BilingualSchema,
+    answer: InquiryAnswerSchema,
+});
+
+/** Step 9: Vocabulary Practice. */
+export const ScienceVocabularyPracticeStepSchema = z.strictObject({
+    ...stepBase('vocabulary-practice', 9, 'english'),
+    match: z.array(z.strictObject({
+        id: z.string().regex(/^[a-z0-9-]+$/),
+        number: z.number().int().min(1),
+        word: englishText(),
+        definition: BilingualSchema,
+    })).min(1),
+    definition_order: z.array(z.string()),
+    fill: z.array(z.strictObject({
+        number: z.number().int().min(1),
+        sentence: BilingualSchema,
+        answer_word: englishText(),
+    })).min(1),
+    word_bank: z.array(englishText()).min(1),
+}).superRefine((value, ctx) => {
+    const matchIds = value.match.map((item) => item.id);
+    if (new Set(matchIds).size !== matchIds.length) {
+        ctx.addIssue({ code: 'custom', path: ['match'], message: 'The match ids of one step are unique.' });
+    }
+    const orderIds = new Set(value.definition_order);
+    const isPermutation = value.definition_order.length === matchIds.length
+        && orderIds.size === matchIds.length
+        && matchIds.every((id) => orderIds.has(id));
+    if (!isPermutation) {
+        ctx.addIssue({
+            code: 'custom',
+            path: ['definition_order'],
+            message: 'The definition order is a permutation of the match ids.',
+        });
+    }
+    value.fill.forEach((item, index) => {
+        if (!value.word_bank.includes(item.answer_word)) {
+            ctx.addIssue({
+                code: 'custom',
+                path: ['fill', index, 'answer_word'],
+                message: 'The answer word is not in the word bank.',
+            });
+        }
+    });
+});
+
+/** Step 10: Apply. */
+export const ScienceApplyStepSchema = z.strictObject({
+    ...stepBase('apply', 10, 'inquiry'),
+    question: BilingualSchema,
+    answer: InquiryAnswerSchema,
+});
+
+/** Step 11: Language Questions. */
+export const ScienceLanguageQuestionsStepSchema = z.strictObject({
+    ...stepBase('language-questions', 11, 'english'),
+    questions: z.array(z.strictObject({
+        number: z.number().int().min(1),
+        question: BilingualSchema,
+        model_answer: BilingualSchema,
+    })).min(1),
+});
+
+/** Step 12: Lesson Reflection. */
+export const ScienceLessonReflectionStepSchema = z.strictObject({
+    ...stepBase('lesson-reflection', 12, 'english'),
+    prompts: z.array(BilingualSchema).min(1),
+});
+
+/** A Science lesson: 12 steps in their fixed order, with its pictures. */
+export const ScienceLessonSchema = z.strictObject({
+    lesson_shape: z.literal('science-12'),
+    lesson_number: z.number().int().min(1),
+    lesson_title: BilingualSchema,
+    grade: z.number().int().min(1).max(6),
+    indicator: ScienceNodeIdSchema,
+    steps: z.tuple([
+        ScienceBeforeYouExploreStepSchema,
+        ScienceKeyVocabularyStepSchema,
+        ScienceReadTheArticleStepSchema,
+        ScienceCollectVocabularyStepSchema,
+        ScienceInvestigateStepSchema,
+        ScienceRecordDataStepSchema,
+        ScienceComprehensionCheckStepSchema,
+        ScienceExplainStepSchema,
+        ScienceVocabularyPracticeStepSchema,
+        ScienceApplyStepSchema,
+        ScienceLanguageQuestionsStepSchema,
+        ScienceLessonReflectionStepSchema,
+    ]),
+    pictures: z.array(SciencePictureSchema),
+}).superRefine((value, ctx) => {
+    const slotIds = value.pictures.map((picture) => picture.slot_id);
+    if (new Set(slotIds).size !== slotIds.length) {
+        ctx.addIssue({ code: 'custom', path: ['pictures'], message: 'The picture slot ids of one lesson are unique.' });
+    }
+});
+
+/** A bilingual field. */
+export type Bilingual = z.infer<typeof BilingualSchema>;
+
+/** A Science lesson. */
+export type ScienceLesson = z.infer<typeof ScienceLessonSchema>;
