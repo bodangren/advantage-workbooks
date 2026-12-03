@@ -154,13 +154,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## Future Roadmap
 
-- [ ] **Track: Localization & Thai-Market Teacher Support**
-  *Link: [./tracks/localization_thai_market_20260408/](./tracks/localization_thai_market_20260408/)*
-  Add bilingual English/Thai activity instructions to every workbook section (static Thai strings in `lib/i18n/th.ts`, rendered with Sarabun font). Generate AI-authored Thai-language Instructional Scripts (opening statement, per-activity facilitation notes, debrief) via Gemini and include them as a "Classroom Script" subsection in the Teacher Guide. Both features are opt-in per project via a new `localization` metadata field.
-
-- [ ] [Visual Refresh: Define Unique Identity](tracks/visual_refresh_20260425/)
-
-
 ## Shelved Tracks
 
 - [ ] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Created: 2026-10-07)*
@@ -192,6 +185,16 @@ This file tracks all major tracks for the project. Each track has its own detail
   *Link: [./tracks/primary_v2_look_20261020/](./tracks/primary_v2_look_20261020/)*
   *Status: shelved, not done (PM 2026-11-27)*
   *S6 waits for the Quest 5 articles and cover*
+
+- [ ] **Track: Localization & Thai-Market Teacher Support** *(Created: 2026-04-08)*
+  *Link: [./tracks/localization_thai_market_20260408/](./tracks/localization_thai_market_20260408/)*
+  *Status: shelved, not done (orchestrator 2026-12-03, after the spec review)*
+  *Spec review 2026-12-03 failed (measure/runs/localization_thai_market_20260408/spec-review-96ebbfe5.json): the April spec does not match the code, and strategy v1.26 has no line for it. Reopen when the PM names a product line for static Thai instruction lines; then rewrite spec and plan first. AI Thai scripts need Daniel's money and Thai gates.*
+
+- [ ] **Track: Visual Refresh: Define Unique Identity** *(Created: 2026-04-25)*
+  *Link: [./tracks/visual_refresh_20260425/](./tracks/visual_refresh_20260425/)*
+  *Status: shelved, not done (orchestrator 2026-12-03)*
+  *No strategy line names a dashboard restyle. Reopen on a PM request.*
 
 ## Archived Tracks
 

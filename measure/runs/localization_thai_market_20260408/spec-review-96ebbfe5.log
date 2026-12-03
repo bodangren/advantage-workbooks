@@ -1,0 +1,126 @@
+Spec review of localization_thai_market_20260408, round 1
+Date: 2026-12-03
+Reviewer: spec-review subagent, route claude-agent/sonnet (ra-quota run_id 7607; Claude route because the spec and plan hold Thai)
+role_base_sha = audited_head_sha = 96ebbfe55a08a2fac933c3b8afa536fca5eecadc (HEAD checked equal before the review)
+Result: FAIL. 13 Blocker, 8 Major, 3 Nit. Details and exact one-line findings are in spec-review-96ebbfe5.json.
+
+### What this track proposes
+The track adds two opt-in Thai-market features, switched on by a new `localization` field in the project metadata. Feature 1 prints a static Thai instruction line under the English heading of each activity section. A `TH_INSTRUCTIONS` constant holds the strings, and the Sarabun font loads from Google Fonts. Feature 2 calls Gemini to write a Thai Classroom Script with an opening, notes for each activity and a debrief. The dashboard stores the script in the lesson JSON, shows it in the lesson editor, and prints it in the Teacher Guide.
+
+### How the current system works, per this spec
+Per the spec, the compiler turns lesson JSON into HTML through Handlebars templates, and each activity section has its own template. The Teacher Guide is a Handlebars template named `teacher-guide.hbs`, made by the March 2026 track. Project settings sit in `metadata.json`, typed by `ProjectMetadata` in `dashboard/lib/filesystem.ts`. PDF generation already needs the network for QR images, so a Google Fonts import is an accepted dependency. Gemini calls follow the `GoogleGenAI` pattern of `ai-augmentor.ts`. At HEAD most of these statements are stale or wrong.
+
+## Item-by-item check against the code at HEAD (TRUE / STALE / CONFLICT)
+
+1. Paths and names
+- TRUE: `ProjectMetadata` in dashboard/lib/filesystem.ts:8; `WorkbookLessonSchema` at lib/workbook-schema.ts:83; lesson editor page app/projects/[projectId]/lessons/[lessonId]/page.tsx (179 lines); sibling API folders augment/ and generate-image/.
+- STALE: `metadata.json`. The file is project.json (filesystem.ts:204, :225). writeProjectMetadata keeps only `look` (:229-234). Two more local ProjectMetadata interfaces exist (components/project-settings-dialog.tsx:24, app/projects/[projectId]/page.tsx:19).
+- CONFLICT: dashboard/templates/teacher-guide.hbs does not exist. No .hbs file exists in dashboard. The Teacher Guide is lib/document-wrapper/sections/teacher-guide.ts (generateTeacherGuideSection), fed by TeacherGuideEntry (lib/document-wrapper/types.ts:35) and mapped in the compile route (:102-142).
+- STALE: "activity section templates". Sections are .html partials: 13 in templates/partials/primary, 13 in secondary, crossword.html and word-search.html in shared. The call is `{{> (lookup . ...) @root number=number}}` (primary_template.html:1551, secondary_template.html:1189). crossword.hbs, word-search.hbs and match-the-image.hbs do not exist. Match-the-Image was deferred (tech-debt row 2026-12-02).
+- CONFLICT: section keys. LESSON_SECTION_IDS has 15 ids (workbook-schema.ts:75-81). vocab_match, vocab_fill and sentence_order are subsections of two partials. Eight ids have no key.
+- TRUE (path), but not the only injection point: template-renderer.ts prepareLessonData (:453) and buildLessonSections (:62) build the context. Five call sites build RenderOptions (F3).
+
+2. Thai already printed today, and the overlap
+- Thai in templates: primary_template.html:1556 and secondary_template.html:1236 (translation page header). Thai definition lines (`thai-translation` class) in the key-vocabulary and vocabulary-practice partials. translation_paragraphs in lesson JSON.
+- Thai teacher manual: lib/teacher-manual/i18n/th.ts (17961 Thai characters) holds teacherActions and teacherLanguage lines for all 13 steps. lib/teacher-manual/app-section.ts holds 9204. The manual uses static Sarabun from assets/print-fonts (document-wrapper.ts:119-128), not Google Fonts.
+- Overlap: Feature 2 repeats the per-step Thai facilitation of the manual (F14). Feature 1 sits beside existing Thai lines with no rule for style or wrap (F18). A typed i18n module already exists (F15).
+
+3. Fonts: CONFLICT (F4)
+- Sarabun 400, 400 italic, 600, 700, 700 italic are embedded as data URLs in every compiled document (print-fonts.ts:36-40, :74-80; workbook-document-wrapper.ts:48).
+- The print_ready_pdf_20261002 contract needs static embedded fonts. Chrome writes Google variable fonts as Type 3. The print check aborts fonts.googleapis.com and fonts.gstatic.com (scripts/print-check-section-order.mjs:223-224) and blocks unpkg.com.
+- The claim "QR images already need the network" is false: qr-generator.ts:40-52 returns a data URL.
+- Noto Sans Thai is a cover font only (lib/covers/template.ts:29), not in PRINT_FONT_FACES.
+- Only secondary_template.html:9 still imports Google Fonts (tech-debt row 2026-12-04, item 2).
+
+4. Gemini today
+- SDK: @google/genai 1.52.0, exact pin (package.json:15; installed 1.52.0). Tech-debt row 2026-11-22 defers a major bump and says its endpoint check needs a paid call.
+- Model: process.env.GEMINI_TEXT_MODEL or the preview model gemini-3-flash-preview (ai-augmentor.ts:73, lesson-generator.ts:59).
+- Key: three paths (.env.example names GOOGLE_API_KEY; augment/route.ts:13-14 reads GOOGLE_GENERATIVE_AI_API_KEY or a header; new GoogleGenAI({}) at ai-augmentor.ts:27 uses neither). No key value was printed in this review.
+- Structured output: zodToJsonSchema of the ThaiInstructionalScript shape returns only the $schema stub under zod 4.6.7 (probe, no network). Same defect as tech-debt row 2026-12-02 (P1-D5). z.toJSONSchema returns the full object.
+- Paid: treat every call as paid. No record states the billing tier. The AI orchestration track skipped its live browser test (tracks.md:153). Money gate applies (F7).
+
+5. Thai text gate
+- TH_INSTRUCTIONS (spec.md:32-40) is new printed Thai. The claim of a native review has no record in the track. Daniel checks all Thai (F8).
+- Generated Thai scripts are new Thai text too. The spec drops the review step and has no draft or approved state (F9).
+- spec.md holds 417 Thai characters (lines 32-40, 54, 65). plan.md holds 13 (line 31).
+
+6. Role routing (F21)
+- Thai-bearing files in scope: spec.md, plan.md, both full templates, template-renderer.test.ts (50), workbook-document-wrapper.test.ts (12), compile-route.test.ts (5), lesson-generator.test.ts (12), lib/teacher-manual/i18n/th.ts.
+- Claude routes only: Phase 2 and Phase 4 Red and Green, all reviews, adversarial, browser review, and every edit of the Thai-string file.
+- Any route (Thai filter first, THAI_GREP control, ASCII-only new tests): Phase 1, and the Phase 3 generator if the Thai fixtures are removed.
+
+7. Testability of the acceptance criteria
+- AC1 settings section: testable after F10 and F13.
+- AC2 compile output: testable after F2 and F3.
+- AC3 print preview font: not testable as written. Use pdffonts (F19).
+- AC4 Gemini within 30 s: live paid call, not stable, gate needed (F7, F19).
+- AC5 Teacher Guide script: testable after F1 and F11.
+- AC6 identical to baseline, no Thai, no font imports: false at HEAD (F12).
+- AC7 generator unit tests with mocked Gemini: testable with ASCII fixtures.
+- AC8 renderer test, flag true or false: testable by importing the Thai map.
+- AC9 lint, tsc, tests: lint has a base problem list, so use "no new problem" (F19).
+- AC10 npm run build: testable.
+
+8. Strategy fit (../advantage-pr/08-strategy/product-strategy-2026-2027.md v1.26, read only)
+- Active program: Primary Advantage levels 1 to 9 (A0 to A2, grades 3 to 6). "Nothing above A2 is a priority" (section 3.1). January demo K to 6.
+- Reading Advantage (secondary): app deferred, no school leads. Its books serve Tutor Advantage students first (sections 3.2, 5). The only secondary project in the repo is secondary/origins-3.1-a1.
+- No strategy line names bilingual activity instructions or an AI Thai script for the workbooks. Thai teacher support is already carried by the Thai Teacher's Manual and the Storytime Thai teacher book. A printed bilingual claim would be a new public claim (gate).
+- measure/product.md still lists grade 7 to 12 as end users and Primary as a future segment. That text is older than the strategy.
+- So a Thai-market bilingual workbook is not in plan for the grade 7 to 12 audience of the spec. The nearest live line is Primary Advantage.
+
+## Findings (one line each; the same text is in blocking_findings and nonblocking_findings of the JSON)
+Blockers
+- F1 [Blocker] spec §6 and plan Phase 4 task 1: teacher-guide.hbs does not exist; the Teacher Guide is a TypeScript builder with three named files.
+- F2 [Blocker] spec §2 and plan Phase 1 task 2: the 9 keys do not match the 15 section ids; 8 ids have no key; match_the_image has no partial.
+- F3 [Blocker] spec §2 bullets 3 and 4, plan Phase 2 tasks 2 and 3: no <h3> anchor, .html partials, @root partial call, five RenderOptions call sites.
+- F4 [Blocker] spec §3, NFR Font Loading, plan Phase 2 task 4: the Google Fonts import conflicts with embedded Sarabun and the print gates.
+- F5 [Blocker] spec §4 and plan Phase 3 tasks 1 and 2: the copied zodToJsonSchema pattern gives Gemini an empty schema; model and SDK left open.
+- F6 [Blocker] spec §5 and plan Phase 3 task 4: key source, status mapping and timeout left open; the header key is never used.
+- F7 [Blocker] spec §4, §5, AC4, plan Phase 3 and 4: unguarded paid Gemini calls and no money gate task.
+- F8 [Blocker] spec §2 and plan Phase 1 task 2: TH_INSTRUCTIONS is new printed Thai with no review record and no Thai gate task.
+- F9 [Blocker] spec §4 to §6, Out of Scope bullet 4: AI Thai prints with no draft or approved state.
+- F10 [Blocker] spec §1 and plan Phase 1 tasks 1 and 3: project.json, not metadata.json; a dialog Save deletes localization.
+- F11 [Blocker] spec §4 last bullet and plan Phase 3 task 4: the print JSON is a package build output, so the script is lost at the next build.
+- F12 [Blocker] spec AC6 and NFR Opt-in Only: the baseline holds Thai and a font import, so the criterion is false.
+- F13 [Blocker] spec §5 and plan Phase 4 tasks 2 and 3: the lesson editor never loads project metadata.
+Majors
+- F14 [Major] spec feature 2: the Thai Teacher's Manual already serves the same need.
+- F15 [Major] spec §2: a typed i18n module exists; a third pattern is added.
+- F16 [Major] spec Overview: the grade 7 to 12 target has no product line in strategy v1.26.
+- F17 [Major] spec §1: the Postgres clause is stale; assertWritable is not named.
+- F18 [Major] spec §2 and §6: no rule for the new line beside existing Thai lines and styles.
+- F19 [Major] spec AC3, AC4, AC8, AC9: not testable as written.
+- F20 [Major] plan Phase 3: normal and edge cases not named.
+- F21 [Major] plan: no Thai routing rule.
+Nits
+- F22 [Nit] plan Phase 1 task 3: no Radix checkbox exists in components/ui.
+- F23 [Nit] plan test paths: two folders do not exist.
+- F24 [Nit] metadata.json and plan prose: task count drift, ASD-STE100, Thai in the lessons-learned task.
+
+## Recommendation (defaults the orchestrator can act on without the PM)
+- Narrow and split. Do not start Red on this spec.
+- Keep Feature 1 (static Thai instruction lines) for one named product line. Default: Primary Advantage (type primary, levels 1 to 9). The PM can reverse the choice.
+- Shelve Feature 2 (AI Classroom Script) as a new Future Roadmap track. Board line: [b] deferred:spend and deferred:thai.
+- A build session rewrites spec.md and plan.md with the changes listed in recommendations of the JSON. One round 2 review follows.
+- GATE T1 (Thai strings): one Google Task with a Drive link to a table of section id, English title, Thai line and page crop. Daniel marks each row. The plan records the answer. The check also covers the essay wording of the writing line.
+- GATE M1 (paid generation) and GATE T2 (AI Thai) belong to the shelved track. M1 is a one-page cost note with a cap and a spend log. T2 is an approved flag that the compile step checks.
+- Phase order: Phase 0 rewrite and round 2 review; Phase 1 baseline hash and metadata (any route, no Thai); Phase 2 renderer plumbing with ASCII placeholder lines (Claude route), then STOP at GATE T1; Phase 3 approved strings, proof PDF, pdffonts check, browser review, closeout.
+- Facts changed: none.
+
+## Notes on process
+- The first heredoc write of the provisional artifacts was refused by measure-guard (no track in progress). Both artifacts were written with the write tool. No other file was changed. No commit was made.
+- No secret value was read or printed. The zod probe made no network call. No Gemini call was made.
+- No new Thai text is in this log or in the JSON. Thai strings are cited by file and line only.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: localization_thai_market_20260408
+phase: track setup
+commits: none
+tests_run: none (report-only review; one read-only zod probe from dashboard/ with no network call: zodToJsonSchema returned only the $schema stub)
+files_changed: measure/runs/localization_thai_market_20260408/spec-review-96ebbfe5.json, measure/runs/localization_thai_market_20260408/spec-review-96ebbfe5.log
+plan_updates: none
+known_failures: spec review status fail: 13 Blocker findings (F1 to F13), 8 Major (F14 to F21), 3 Nit (F22 to F24); retry_recommendation escalate_human
+handoff: Default call is narrow and split. Keep only the static Thai instruction lines for one named product line (default Primary Advantage) and shelve the AI Classroom Script as its own track with the spend and Thai gates. Rewrite spec.md and plan.md first, then run round 2. Open GATE T1 (Daniel checks the Thai strings, Google Task with a Drive link) when the renderer phase ends, and stop work there. Use Claude routes for any role that opens a Thai file; the exact file list and the phase order are in the JSON recommendations. Facts changed: none.
+END_MEASURE_AGENT_RESULT
