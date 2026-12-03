@@ -69,6 +69,15 @@ function asciiOnly(text: string): string {
 }
 
 /**
+ * Prints one row of the text report on one line.
+ * @param text The row text.
+ * @returns The text with every character outside the printable ASCII range escaped as a backslash, `u`, and four hex digits.
+ */
+function oneLine(text: string): string {
+    return text.replace(/[^ -~]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`);
+}
+
+/**
  * Escapes the characters that break a slot line.
  * @param text A path, a hint, or an English text.
  * @returns The text with a backslash, a tab, a line feed, and a carriage return as two characters.
@@ -89,10 +98,10 @@ function escapeSlotText(text: string): string {
  * @returns The report lines.
  */
 function formatReport(file: string, report: PackageReport, result: string): string {
-    const lines = [`check: ${file}`];
+    const lines = [oneLine(`check: ${file}`)];
     for (const check of report.checks) {
         const detail = check.detail === undefined ? '' : ` - ${check.detail}`;
-        lines.push(`  ${check.status.toUpperCase().padEnd(4)}  ${check.id.padEnd(17)}  ${check.label}${detail}`);
+        lines.push(oneLine(`  ${check.status.toUpperCase().padEnd(4)}  ${check.id.padEnd(17)}  ${check.label}${detail}`));
     }
     lines.push(
         `steps: ${report.counts.steps}`,

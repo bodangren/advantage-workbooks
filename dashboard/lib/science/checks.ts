@@ -117,7 +117,7 @@ const LABELS: Record<ScienceCheckId, string> = {
     'style-reflection': 'Style: 3 reflection prompts',
     'style-pictures': 'Style: 3 pictures',
     'style-order': 'Style: identity definition order',
-    'style-numbering': 'Style: numbers 1 to n in every list',
+    'style-numbering': 'Style: numbers 1 to n in the five numbered lists',
 };
 
 /**
@@ -728,7 +728,7 @@ function styleOrder(steps: unknown[] | null): Outcome {
 /**
  * Runs the style-numbering row.
  * @param steps The raw step list.
- * @returns Pass when the numbers of every list run from 1 to n in order, else warn.
+ * @returns Pass when the numbers of the five numbered lists run from 1 to n in order, else warn.
  */
 function styleNumbering(steps: unknown[] | null): Outcome {
     const bad: string[] = [];
