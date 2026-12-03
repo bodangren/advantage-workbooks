@@ -17,6 +17,7 @@
  */
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
@@ -31,6 +32,187 @@ const LESSON_FILE = 'content_builder_workbook';
 const LESSON_TITLE = 'Builder Check Lesson';
 const MARKER = 'BUILDERMARK';
 const LOOK = 'chibi-quest';
+
+/** The marker file that names a scratch root this script owns. */
+const ROOT_MARKER = '.alc-p4-builder-root';
+
+/** The content of the marker file. */
+const ROOT_MARKER_TEXT = 'alc-p4-builder-root v1\n';
+
+/** The entries a scratch root may hold: the marker file and the two book folders. */
+const ROOT_ENTRIES = new Set([ROOT_MARKER, 'primary', 'secondary']);
+
+/** The allowed form of a project id and of a lesson id. */
+const ID_PATTERN = /^[a-z0-9][a-z0-9_-]{0,63}$/i;
+
+/**
+ * The bases under which a scratch root may live.
+ * @returns The real paths of the safe bases.
+ */
+function safeBases() {
+  const bases = [os.tmpdir()];
+  const home = os.homedir();
+  if (home) bases.push(path.join(home, '.cache'));
+  return bases.map((base) => {
+    try {
+      return fs.realpathSync(base);
+    } catch {
+      return base;
+    }
+  });
+}
+
+/**
+ * Whether a path lies strictly inside another path.
+ * @param child The inner path.
+ * @param parent The outer path.
+ * @returns True when the child is inside the parent.
+ */
+function isInside(child, parent) {
+  const relative = path.relative(parent, child);
+  return relative !== '' && !relative.startsWith('..') && !path.isAbsolute(relative);
+}
+
+/**
+ * The reason a root is not allowed, or null when it is allowed.
+ * @param root The root path.
+ * @returns The reason, or null.
+ */
+function rootProblem(root) {
+  const resolved = path.resolve(root);
+  let real;
+  try {
+    real = fs.realpathSync(resolved);
+  } catch {
+    return 'the root does not exist';
+  }
+  if (!fs.statSync(real).isDirectory()) return 'the root is not a directory';
+  if (!safeBases().some((base) => isInside(real, base))) return 'the root is not under a safe base';
+  let entries;
+  try {
+    entries = fs.readdirSync(real);
+  } catch {
+    return 'the root cannot be read';
+  }
+  if (entries.some((entry) => !ROOT_ENTRIES.has(entry))) {
+    return 'the root holds a folder that this script does not own';
+  }
+  for (const entry of entries) {
+    if (entry === ROOT_MARKER) continue;
+    if (!fs.statSync(path.join(real, entry)).isDirectory()) {
+      return 'the root holds a file that this script does not own';
+    }
+  }
+  if (entries.includes(ROOT_MARKER)) {
+    let marker;
+    try {
+      marker = fs.readFileSync(path.join(real, ROOT_MARKER), 'utf8');
+    } catch {
+      return 'the marker file cannot be read';
+    }
+    if (marker !== ROOT_MARKER_TEXT) return 'the marker file is not the one this script wrote';
+  }
+  return null;
+}
+
+/**
+ * The reason an identifier is not allowed, or null when it is allowed.
+ * @param id The identifier.
+ * @returns The reason, or null.
+ */
+function identifierProblem(id) {
+  return ID_PATTERN.test(id) ? null : 'the identifier holds a character that is not allowed';
+}
+
+/**
+ * The reason an artifact name is not allowed, or null when it is allowed.
+ * @param name The artifact name.
+ * @returns The reason, or null.
+ */
+function artifactNameProblem(name) {
+  if (path.isAbsolute(name)) return 'the artifact name is an absolute path';
+  if (name.split(/[\\/]/).includes('..')) return 'the artifact name holds a parent step';
+  return null;
+}
+
+/**
+ * The reason a fixture project directory is not allowed, or null when it is allowed.
+ * @param dir The fixture project directory.
+ * @returns The reason, or null.
+ */
+function fixtureProblem(dir) {
+  return fs.existsSync(dir) ? 'the fixture project directory already exists' : null;
+}
+
+/**
+ * Prints a refusal and stops the script with exit code 2.
+ * @param rule The rule that refused.
+ * @param detail The reason.
+ * @returns Nothing. The process stops.
+ */
+function refuse(rule, detail) {
+  console.log(`guard:builder:refused:${rule}:${detail}`);
+  process.exit(2);
+}
+
+/**
+ * Creates a scratch root that this script owns, with the marker file inside it.
+ * @returns The path of the new root.
+ */
+function createOwnRoot() {
+  for (const base of safeBases()) {
+    try {
+      fs.mkdirSync(base, { recursive: true });
+      const created = fs.mkdtempSync(path.join(base, 'alc-p4-builder-'));
+      fs.writeFileSync(path.join(created, ROOT_MARKER), ROOT_MARKER_TEXT);
+      return created;
+    } catch {
+      // The next safe base is tried.
+    }
+  }
+  refuse('root', 'no safe base could hold a scratch root');
+}
+
+/**
+ * The path of an artifact inside the output folder. A name that leaves the folder is refused.
+ * @param outDir The output folder.
+ * @param name The artifact name.
+ * @returns The resolved path of the artifact.
+ */
+function artifactPath(outDir, name) {
+  const problem = artifactNameProblem(name);
+  if (problem) refuse('artifact', problem);
+  const base = path.resolve(outDir);
+  const target = path.resolve(base, name);
+  if (!isInside(target, base)) refuse('artifact', 'the artifact path leaves the output folder');
+  return target;
+}
+
+/**
+ * Runs the guard rules once and prints one label per rule. A rule passes when it refuses.
+ * @returns Nothing. The process exits 1 when a rule does not refuse.
+ */
+function runSelfCheck() {
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'alc-p4-self-'));
+  const fixture = path.join(scratch, 'primary', PROJECT_ID);
+  fs.mkdirSync(fixture, { recursive: true });
+  const cases = [
+    ['root', rootProblem(path.join(os.homedir(), 'Documents', 'p4-self-check'))],
+    ['root_marker', rootProblem(path.join(os.homedir(), '.cache'))],
+    ['fixture', fixtureProblem(fixture)],
+    ['identifier', identifierProblem('../x')],
+    ['artifact', artifactNameProblem('../x')],
+    ['artifact_absolute', artifactNameProblem('/etc/passwd')],
+  ];
+  let failed = 0;
+  for (const [name, reason] of cases) {
+    const pass = reason !== null;
+    console.log(`check:builder:guard:${name}: ${pass ? 'pass' : 'fail'}`);
+    if (!pass) failed++;
+  }
+  fs.rmSync(scratch, { recursive: true, force: true });
+  if (failed) process.exitCode = 1;
+}
 
 const DEFAULT_IDS = [
   'before-you-read', 'key-vocabulary', 'read-the-article', 'collect-vocabulary',
@@ -140,7 +322,15 @@ function builderLesson() {
 function args(argv) {
   const out = {};
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i].startsWith('--')) out[argv[i].slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = argv[++i];
+    if (!argv[i].startsWith('--')) continue;
+    const key = argv[i].slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+    const next = argv[i + 1];
+    if (next === undefined || next.startsWith('--')) {
+      out[key] = true;
+    } else {
+      out[key] = next;
+      i++;
+    }
   }
   return out;
 }
@@ -388,12 +578,30 @@ function runPrintCheck(baseUrl, root, paged, out) {
 
 async function main() {
   const o = args(process.argv.slice(2));
+  if (o.createRoot) {
+    console.log(createOwnRoot());
+    return;
+  }
+  if (o.selfCheck) {
+    runSelfCheck();
+    return;
+  }
   const baseUrl = o.baseUrl;
   const root = o.workbooksRoot;
   const paged = o.paged;
   const out = o.out;
   if (!baseUrl || !root || !paged || !out) throw new Error('missing --base-url, --workbooks-root, --paged, or --out');
-  fs.mkdirSync(out, { recursive: true });
+
+  // The guards run before any write: the root must be a scratch directory this script owns,
+  // the identifiers must hold only allowed characters, and every artifact must stay inside
+  // the output folder.
+  const rootProblemText = rootProblem(root);
+  if (rootProblemText) refuse('root', rootProblemText);
+  const identifierProblemText = identifierProblem(PROJECT_ID) || identifierProblem(LESSON_FILE);
+  if (identifierProblemText) refuse('identifier', identifierProblemText);
+  const outDir = path.resolve(out);
+  artifactPath(outDir, 'builder-check-p4-summary.json');
+  fs.mkdirSync(outDir, { recursive: true });
 
   const checks = {};
   const controls = {};
@@ -418,6 +626,8 @@ async function main() {
   };
 
   const projectDir = path.join(root, 'primary', PROJECT_ID);
+  const fixtureProblemText = fixtureProblem(projectDir);
+  if (fixtureProblemText) refuse('fixture', fixtureProblemText);
   fs.mkdirSync(projectDir, { recursive: true });
   fs.writeFileSync(path.join(projectDir, 'project.json'), JSON.stringify({
     seriesName: 'Builder Check', levelNumber: '1', cefrLevel: 'A1', type: 'primary', look: LOOK,
@@ -448,7 +658,7 @@ async function main() {
     const firstPalette = await paletteIds(page);
     console.log(`value:builder:B1:cards:${firstIds.length}`);
     console.log(`value:builder:B1:palette:${firstPalette.join(',')}`);
-    const beforeShot = path.join(out, 'builder-check-p4-before.png');
+    const beforeShot = artifactPath(outDir, 'builder-check-p4-before.png');
     await builderCard(page).screenshot({ path: beforeShot });
     screenshots.push(path.basename(beforeShot));
 
@@ -463,7 +673,7 @@ async function main() {
     await printDragLog(page, 'B1');
     const draggedIds = ['read-the-article', ...firstIds.filter((id) => id !== 'read-the-article')];
     const draggedOk = await waitForOrder(page, draggedIds);
-    const afterShot = path.join(out, 'builder-check-p4-after.png');
+    const afterShot = artifactPath(outDir, 'builder-check-p4-after.png');
     await builderCard(page).screenshot({ path: afterShot });
     screenshots.push(path.basename(afterShot));
     check('B1', firstIds.length === 13 && firstIds.join(',') === DEFAULT_IDS.join(',')
@@ -596,7 +806,7 @@ async function main() {
     react_warnings: reactWarnings.length,
     console_errors: consoleErrors.length,
   };
-  const summaryFile = path.join(out, 'builder-check-p4-summary.json');
+  const summaryFile = artifactPath(outDir, 'builder-check-p4-summary.json');
   fs.writeFileSync(summaryFile, JSON.stringify(summary, null, 2));
   console.log(`summary:${summaryFile}`);
   console.log(`builder_checks_failed:${failures}`);
@@ -604,7 +814,7 @@ async function main() {
   console.log(`page_errors:${pageErrors.length}`);
   console.log(`react_warnings:${reactWarnings.length}`);
   console.log(`console_errors:${consoleErrors.length}`);
-  if (failures) process.exitCode = 1;
+  if (failures || pageErrors.length > 0 || reactWarnings.length > 0) process.exitCode = 1;
 }
 
 main().catch((e) => { console.error(e instanceof Error ? e.message : e); process.exitCode = 1; });

@@ -131,7 +131,15 @@ const PROJECTS = [
 function args(argv) {
   const out = {};
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i].startsWith('--')) out[argv[i].slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = argv[++i];
+    if (!argv[i].startsWith('--')) continue;
+    const key = argv[i].slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+    const next = argv[i + 1];
+    if (next === undefined || next.startsWith('--')) {
+      out[key] = true;
+    } else {
+      out[key] = next;
+      i++;
+    }
   }
   return out;
 }
@@ -326,6 +334,85 @@ function checkLesson(data, spec, look) {
  * @param options The run options: the parsed arguments, the base url, the Paged.js source, and the output folder.
  * @returns Nothing. The function sets the exit code when a check fails.
  */
+/** The allowed form of a project id and of a lesson id. */
+const ID_PATTERN = /^[a-z0-9][a-z0-9_-]{0,63}$/i;
+
+/**
+ * The reason an identifier is not allowed, or null when it is allowed.
+ * @param id The identifier.
+ * @returns The reason, or null.
+ */
+function identifierProblem(id) {
+  return ID_PATTERN.test(id) ? null : 'the identifier holds a character that is not allowed';
+}
+
+/**
+ * The reason an artifact name is not allowed, or null when it is allowed.
+ * @param name The artifact name.
+ * @returns The reason, or null.
+ */
+function artifactNameProblem(name) {
+  if (path.isAbsolute(name)) return 'the artifact name is an absolute path';
+  if (name.split(/[\\/]/).includes('..')) return 'the artifact name holds a parent step';
+  return null;
+}
+
+/**
+ * Whether a path lies strictly inside another path.
+ * @param child The inner path.
+ * @param parent The outer path.
+ * @returns True when the child is inside the parent.
+ */
+function isInside(child, parent) {
+  const relative = path.relative(parent, child);
+  return relative !== '' && !relative.startsWith('..') && !path.isAbsolute(relative);
+}
+
+/**
+ * Prints a refusal and stops the script with exit code 2.
+ * @param rule The rule that refused.
+ * @param detail The reason.
+ * @returns Nothing. The process stops.
+ */
+function refuse(rule, detail) {
+  console.log(`guard:print:refused:${rule}:${detail}`);
+  process.exit(2);
+}
+
+/**
+ * The path of an artifact inside the output folder. A name that leaves the folder is refused.
+ * @param outDir The output folder.
+ * @param name The artifact name.
+ * @returns The resolved path of the artifact.
+ */
+function artifactPath(outDir, name) {
+  const problem = artifactNameProblem(name);
+  if (problem) refuse('artifact', problem);
+  const base = path.resolve(outDir);
+  const target = path.resolve(base, name);
+  if (!isInside(target, base)) refuse('artifact', 'the artifact path leaves the output folder');
+  return target;
+}
+
+/**
+ * Runs the guard rules of the project mode once and prints one label per rule.
+ * @returns Nothing. The process exits 1 when a rule does not refuse.
+ */
+function runSelfCheck() {
+  const cases = [
+    ['identifier', identifierProblem('../x')],
+    ['artifact', artifactNameProblem('../x')],
+    ['artifact_absolute', artifactNameProblem('/etc/passwd')],
+  ];
+  let failed = 0;
+  for (const [name, reason] of cases) {
+    const pass = reason !== null;
+    console.log(`check:print:guard:${name}: ${pass ? 'pass' : 'fail'}`);
+    if (!pass) failed++;
+  }
+  if (failed) process.exitCode = 1;
+}
+
 async function runProjectMode({ o, baseUrl, pagedSrc, out }) {
   const projectId = o.project;
   const lessonFile = o.lesson;
@@ -333,7 +420,13 @@ async function runProjectMode({ o, baseUrl, pagedSrc, out }) {
   const marker = o.marker;
   if (!lessonFile) throw new Error('missing --lesson');
   if (!marker) throw new Error('missing --marker');
+  // The guards run before any write: the identifiers must hold only allowed characters, and
+  // every artifact must stay inside the output folder.
+  const identifierProblemText = identifierProblem(projectId) || identifierProblem(lessonFile);
+  if (identifierProblemText) refuse('identifier', identifierProblemText);
+  const outDir = path.resolve(out);
   const stamp = 'print-check-p4';
+  artifactPath(outDir, `${stamp}-summary.json`);
   const summary = { projects: [], controls: {}, checks_failed: 0, controls_failed_as_expected: 0, screenshots: [] };
   let failures = 0;
 
@@ -363,7 +456,7 @@ async function runProjectMode({ o, baseUrl, pagedSrc, out }) {
       const pages = data.pages.map((p, i) => ({ p, i })).slice(start, end + 1);
       const gridPages = pages.filter(({ p }) => p.tables.some((t) => t.cls === 'crossword-grid' || t.cls === 'word-search-grid')).map(({ i }) => i);
       for (const i of gridPages) {
-        const shot = path.join(out, `${stamp}-${projectId}-${lessonFile}-p${i}.png`);
+        const shot = artifactPath(outDir, `${stamp}-${projectId}-${lessonFile}-p${i}.png`);
         await page.locator('.pagedjs_page').nth(i).screenshot({ path: shot });
         summary.screenshots.push(path.relative(out, shot));
       }
@@ -407,7 +500,7 @@ async function runProjectMode({ o, baseUrl, pagedSrc, out }) {
   }
 
   summary.pages_total = summary.projects.reduce((n, p) => n + p.lessons.reduce((m, l) => m + (l.pages ? l.pages[1] - l.pages[0] + 1 : 0), 0), 0);
-  const summaryFile = path.join(out, `${stamp}-summary.json`);
+  const summaryFile = artifactPath(outDir, `${stamp}-summary.json`);
   fs.writeFileSync(summaryFile, JSON.stringify(summary, null, 2));
   console.log(`summary:${summaryFile}`);
   console.log(`checks_failed:${summary.checks_failed}`);
@@ -417,6 +510,10 @@ async function runProjectMode({ o, baseUrl, pagedSrc, out }) {
 
 async function main() {
   const o = args(process.argv.slice(2));
+  if (o.selfCheck) {
+    runSelfCheck();
+    return;
+  }
   const baseUrl = o.baseUrl;
   const root = o.workbooksRoot;
   const pagedSrc = fs.readFileSync(o.paged, 'utf8');

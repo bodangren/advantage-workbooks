@@ -61,16 +61,23 @@ const SECTION_LABELS: Record<LessonSectionId, string> = {
 };
 
 /**
- * Whether two prop values hold the same ids in the same order.
+ * Whether two prop values hold the same ids in the same order. The stored value
+ * can be any JSON value, because the GET route returns unvalidated data, so a
+ * value that is not an array equals only itself.
  * @param a The first value.
  * @param b The second value.
  * @returns True when both values hold the same ids in the same order.
  */
-function sameValue(a: readonly unknown[] | undefined, b: readonly unknown[] | undefined): boolean {
+function sameValue(a: unknown, b: unknown): boolean {
   if (a === b) return true;
-  if (!a || !b) return false;
-  if (a.length !== b.length) return false;
-  return a.every((entry, index) => entry === b[index]);
+  const aIsArray = Array.isArray(a);
+  const bIsArray = Array.isArray(b);
+  if (aIsArray !== bIsArray) return false;
+  if (!aIsArray) return false;
+  const left = a as readonly unknown[];
+  const right = b as readonly unknown[];
+  if (left.length !== right.length) return false;
+  return left.every((entry, index) => entry === right[index]);
 }
 
 /**
@@ -89,7 +96,7 @@ function sameList(a: readonly string[], b: readonly string[]): boolean {
  * @param value The prop value.
  * @returns The ids to show.
  */
-function normalize(value: readonly unknown[] | undefined): LessonSectionId[] {
+function normalize(value: unknown): LessonSectionId[] {
   const seen = new Set<string>();
   const known: LessonSectionId[] = [];
   if (Array.isArray(value)) {
@@ -115,7 +122,7 @@ function normalize(value: readonly unknown[] | undefined): LessonSectionId[] {
  */
 export function SectionBuilder({ section_order, onChange }: SectionBuilderProps) {
   const [local, setLocal] = useState<LessonSectionId[]>(() => normalize(section_order));
-  const [previousProp, setPreviousProp] = useState<readonly unknown[] | undefined>(section_order);
+  const [previousProp, setPreviousProp] = useState<unknown>(section_order);
 
   // Resync the local copy when the prop value changes. The comparison happens
   // during render, so no effect copies the prop into the state.
