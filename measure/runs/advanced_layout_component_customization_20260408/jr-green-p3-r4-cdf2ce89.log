@@ -1,0 +1,44 @@
+measure jr-green Phase 3 remediation r4 (role_base_sha cdf2ce89f332a5b57c6632e703e0c34e9809d04b, phase_base_sha 3ad57e68)
+Track advanced_layout_component_customization_20260408. Route opencode-go/muse-spark-1.3-contributor.
+Date 2026-12-04. No coder delegated. This round answers review-a-p3-cdf2ce89 F7 (blocker): the r3 fit estimate is not an upper bound, Synthetic 254 still splits across pages, and a 140-word input emits a negative cell size. Review-c-p3-cdf2ce89 passes with no blocking findings.
+
+Work (implementation commit 1f18b157b725cd378602c7d53bdbef4cb757ed30)
+Message: fix(templates): crossword drops words until it fits one page (track_id: advanced_layout_component_customization_20260408). 4 files: template-renderer.ts (M), shared/crossword.html (M), print-check script (M), section-order-crossword-fit.test.ts (M).
+
+D1 (usable minimum): cells never go below 4.5 mm. The width term still caps at 8 mm and always fits the 170 mm box. D4 below confirms the minimum never binds on real lessons in a way that changes them, except one explained case.
+
+D2 (conservative estimate, measured in Chrome with the embedded fonts, data-URL faces, Paged.js 0.4.3, secondary template): the clue columns measure 291 px (77 mm). A single-line all-W title row fits up to 31 chars at 8pt and more at 7pt, so CHARS_PER_LINE is 28. Single-line clue heights measure 13.9 px (3.68 mm) at 8pt and 12.1 px (3.21 mm) at 7pt, so the estimate uses 4.0 and 3.3 mm. The section header measures 66 px (17.5 mm), estimated at 18. Rows render at cell height plus one shared 0.3 mm border (r2 print summary: 173.2 mm over 24 rows at 7.2 mm cells). The estimate keeps an 8 mm reserve below 245 mm (budget 237 mm). The greedy wrap counts the number prefix ("12. ") on the first line, and a word longer than a line spans whole lines.
+
+D3 (fit by dropping): crosswordView masks the definitions, generates with the exact lesson title, and while the block estimate at 4.5 mm with 7pt clues exceeds the budget, it drops the last listed eligible word (trimmed letters only, two or more, the same rule the generator uses) and generates again. The pool shrinks every iteration, so the loop always ends; one word always fits (a single word needs at most its own row). No file under dashboard/lib/activities/* changed. Unplaced words are already allowed (P3-D14). The old unfloored fallback remains only for a degenerate single-word grid that still does not fit; no real or fixture input reaches it.
+
+D4 (real lessons do not change): a scratch script compares the r3 rule (verbatim from HEAD) with the new rule for all 73 real lesson files, printing counts only. Result: d4_files 73, d4_changed 1, d4_dropped 0, d4_maxcells 306, d4_maxplaced 15. The one changed lesson (hash 834416f7) keeps its 16 by 19 grid and all clues with no words dropped; only its cell size moves 8.00 to 6.91 mm at 8pt. That is correct, not a regression: the r3 estimate counts 11 lines where the greedy count (with prefix and wrapping) finds 18, and at 8 mm the conservative block would exceed the budget, so the new rule keeps the guaranteed fit while r3's need not hold. The lesson still prints on one page with the same content, only slightly smaller cells. No real lesson drops a word (dropped count 0), and no default render changes either way (crosswordView only runs when crossword is listed).
+
+Print fixture: Synthetic 254 (exact review input, short definition) is a fifth stress lesson in every look with section_order [crossword, word-search]. It drops from 26 by 59 with 20 clues to 21 by 37 with 8 clues at about 4.6 mm, and C1-C7 pass on the grid page in all three looks.
+
+Gates (each in ONE heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp)
+- GREEN_TEST_COMMAND plus the clue-mask test and the rewritten fit test: exit 0, 8 files, 115 tests, 0 failed, 0 skipped. tsc exit 0 in the same chain. eslint on the renderer, print script, mask test, and fit test: --max-warnings 0, exit 0.
+- GUARD_TEST_COMMAND included above, exit 0.
+- npm run lint: exit 1 with exactly the base list (2 errors, 4 warnings in the same 4 files).
+- PROJECT_TESTS full suite in ONE run on the fix commit, no exclude: exit 0, 230 files, 4051 tests.
+- P3_AFFECTED_TESTS: all 24 files ran inside PROJECT_TESTS and pass.
+- Phase 3 greps (THAI_GREP_P3, ASCII_GREP_P3 covering both new test files, TRIPLE_GREP, STEP_GREP, SKIP_GREP_P3): all exit 1 with no output. HBS_FIND and RESIDUE_CHECK print nothing.
+- REAL_COMPARE on the fix commit: real_lesson_files 73, real_cases 219, real_errors 0, real_mismatch 0, digests equal (1a73845b911e4bb38c675c1fceb44342c4d6db156443ec0e4c333baeea6a3d12).
+- PRINT_CHECK: three consecutive full passes (r4b run1, r4b run2, final), exit 0 each. 15 lessons x C1-C7 all pass per run (105 checks, 0 failed). Grid sizes read from the pages (cq values; classic and secondary match): main 22x24 with 15 clues at 133.9x146.0 mm and 8pt clues; big 26x32 with 20 clues at 123.2x151.6 mm and 7pt clues; tall 18x35 with 20 clues at 81.7x158.7 mm and 7pt clues; wide 37x17 with 20 clues at 170.0x78.3 mm and 8pt clues; synthetic 21x37 with 8 clues at 96.6x170.1 mm and 7pt clues; content box 170x245 everywhere. 140-word probe (scratch, not committed): full 73x83 grid with 136 clues drops to 20x20 with 17 placed at 4.90 mm and 7pt, total 237.0 mm, grid width 98.0 mm. K1-K4 all fail as expected. checks_failed 0, controls_failed_as_expected 4, pages_total 56, 8 screenshots, port_3127_closed: yes (ss shows nothing after each run). Summary: print-check-p3-summary.json.
+- No Red file changed since red_sha dc77bda9; guard files unchanged since guard_sha 5f9f5ebc. Thai lines byte-identical: primary line 1556 and secondary line 1236, hashes f1ba30ff374329e1d41df35acefbf1c1b9d59166f55be4d99856aa047cb11e4a and 90b77486238fd1792f3efbc358089f066314281df10f8d416e237a8d315961fb (same as rounds 1-3).
+- Moved counts (rounds 1-3 logs hold them): six-file suite 103/103; with mask test 109; with both new tests 114 in r3 and 115 in r4 (the fit file gained one test); PROJECT_TESTS 228/4039, 229/4040 with mask, 230/4051 in r4; REAL_COMPARE 73/219/0/0 every round; r2 print check 72 checks 3 controls 55 pages; r3 print check 84 checks 4 controls 48 pages; r4 print check 105 checks 4 controls 56 pages per run, three consecutive passes.
+
+New files for reviewers: none (the fit test file is extended in place). Changed: template-renderer.ts (greedy wrap, drop loop, exported crosswordView), shared/crossword.html (computed clue font size only), print-check script (Synthetic fixture, stage labels carried over, --dump-html diagnostic flag), section-order-crossword-fit.test.ts (drop-loop bounds, 140-word input, wide-letter wrap).
+
+Closeout metadata: plan.md Phase 3 tasks keep [x]; r4 evidence lines under the renderer, gate, and print-check tasks name the fix commit; F9 wording (lint equals the base list) verified unchanged. Manual Verification stays [ ] (the [~] marker used during this round is reverted before the commit).
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: advanced_layout_component_customization_20260408
+phase: Phase 3: Partials, Renderer, and New Activity Templates
+commits: 1f18b157b725cd378602c7d53bdbef4cb757ed30
+tests_run: GREEN 8 files 115 tests; PROJECT_TESTS 230 files 4051 tests; REAL_COMPARE mismatch 0; PRINT_CHECK 105 checks 4 controls x3 consecutive passes
+files_changed: dashboard/lib/template-renderer.ts dashboard/templates/partials/shared/crossword.html dashboard/scripts/print-check-section-order.mjs dashboard/__tests__/section-order-crossword-fit.test.ts
+plan_updates: r4 evidence lines under three Phase 3 tasks naming the fix commit; Manual Verification left [ ]
+known_failures: none
+handoff: R1 fixed and bounded: the estimator is measured in Chrome (28-char lines with number prefix, 4.0/3.5 mm lines, 18 mm header, 0.3 mm row border, 8 mm reserve) and the drop loop guarantees fit at 4.5 mm or more, so Synthetic 254 and the 140-word input can no longer overflow or go negative. Measured cells: main 6.09 mm with 15/15 words, big 4.74 mm with 20/20, tall 4.54 mm with 20/20, wide 4.59 mm with 20/20, Synthetic 4.6 mm with 8/20 placed, 140-word 4.90 mm with 17/140 placed and a 237.0 mm total. D4: 73 real lessons, 1 cell change (16x19 at 8.00 to 6.91 mm, same grid and clues, still fitting) and 0 drops, which is correct because the r3 estimate undercounts wrapped lines. R2 (print-gate throw) was fixed in r3 and stays fixed: hermetic font abort, three consecutive 105-check passes, stage logs for attribution. Thai lines unchanged (hashes in this log). F8, F10, and the Review C font/ink/nit items go to tech debt as recorded. No Red or guard file changed. The user question from the brief: none; defaults used throughout (fit-wins dropping, hermetic fonts).
+END_MEASURE_AGENT_RESULT
