@@ -94,3 +94,41 @@ plan_updates: the first Green task [x] with commit 27956fb5; the second Green ta
 known_failures: none
 handoff: phase_base_sha 19de6eff7e4390fb918f7d9d9cae07c4985a806e; role_base_sha a94f87574f5e8e53392f628c0f3d4f0fdc18d2bf; red_sha 9811f531bda3b0e473576b0e6f721d872d5a7430; the Red change is inside phase_base_sha..HEAD and the 3 Red files are byte-equal to 9811f531. The Green code commit is 27956fb5. The Real snapshot task is open for the Claude session: it runs science-release-snapshot.ts --write on the live release, runs RELEASE_VERIFY, and writes the labels of test-strategy.md section 3.8 into the Phase 1 log. The Phase 1 Manual Verification task stays [ ]. graph.db was not refreshed, because the SCHEMA_DIFF_GUARD command 3 write set of this track excludes the repository root. The handoff-folder Thai count of section 3.7 was not run, because the route forbids any run on that folder. No push. Facts changed: none.
 END_MEASURE_AGENT_RESULT
+
+## Real snapshot (Claude route)
+
+role_base_sha of this task: adbf0fee61d050865d3db0455b53af52f0fc196e
+
+| Item | Result |
+|---|---|
+| Mastery `origin/main` SHA (read-only `git rev-parse`) | c862e2750ed2a638bd79e08a5b2b05e0c0723975 |
+| Release files on `origin/main` (`git ls-tree`) | 4 files: MANIFEST.txt, id-map.json, the knowledge-space file, source-notice.txt |
+| Working folder equals `origin/main` | yes: the 4 blob ids from `git hash-object` equal the 4 blob ids on `origin/main`; `git status --short` on the release folder is empty |
+| `--write` | exit 0. `nodes: 116`. `sha256_release: beb00b7d7c82ef7bc341c15daf02d66ca5691dd168cc46398be6713024e9fdec`. `result: written` |
+| `RELEASE_VERIFY` | exit 0. `nodes_release: 116`, `nodes_snapshot: 116`, sha256 of release and snapshot equal, `sha256: ok`, `ids: ok`, `label_check: ok`, `result: ok` |
+| Snapshot file sha256 | 5d40120f4ae82a221d39735cb910fc2468300b55aeb7ee78dc1e6a97313f7d3b |
+| `nodes` | 116 (equals the spec) |
+| `sha256_release` | beb00b7d7c82ef7bc341c15daf02d66ca5691dd168cc46398be6713024e9fdec (equals the spec) |
+| `kind_counts` | skill=46 concept=41 content_group=20 standard=8 domain=1 (equals the spec); other_kinds 0 |
+| `pin_ok` | yes (the pin kind is content_group) |
+| `domain_rejected` | yes (1 domain node; `checkNodeId` returns kind_not_allowed; P1-D8 holds on real data) |
+| `unknown_rejected` | yes |
+| Thai count of the snapshot (`grep -cP`) | 0 |
+| Thai count of `~/Desktop/handoff/science-p3-b1` (`grep -rcP`, section 3.7) | 0 in every file (1 file: the snapshot; the `package` folder is empty) |
+| Thai count of the label output | 0 |
+| Snapshot not in the repository | `git status --short` lists no path with `snapshot`; `git ls-files --others --exclude-standard` lists none; `git ls-files` lists 0 paths with the release label |
+
+The labels came from a scratch script outside the repository (`~/.cache/sci-p1-real/real-labels.ts`). It prints counts and yes/no values only. The snapshot file is in `~/Desktop/handoff/science-p3-b1/snapshot/`. No product file was edited. No `git fetch` ran in the Mastery repository.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: 1
+commits: 27956fb5, records-this-commit
+tests_run: --write exit 0 (nodes 116); RELEASE_VERIFY exit 0 (sha256 ok, ids ok, label_check ok); kind_counts skill=46 concept=41 content_group=20 standard=8 domain=1; pin_ok yes; domain_rejected yes; unknown_rejected yes; snapshot Thai count 0; handoff-folder Thai count 0; no snapshot path in git status or git ls-files
+files_changed: measure/tracks/science_p3_book1_lesson1_20261204/plan.md; measure/runs/science_p3_book1_lesson1_20261204/jr-green-p1-a94f8757.log
+plan_updates: the Real snapshot task [x] with the labels, the snapshot sha256, and the Mastery origin/main SHA; the Manual Verification task [~] as the later-role handoff marker
+known_failures: none
+handoff: phase_base_sha 19de6eff7e4390fb918f7d9d9cae07c4985a806e; role_base_sha of this task adbf0fee61d050865d3db0455b53af52f0fc196e; Green code commit 27956fb5. Mastery origin/main c862e2750ed2a638bd79e08a5b2b05e0c0723975; the release folder equals origin/main. Snapshot sha256 5d40120f4ae82a221d39735cb910fc2468300b55aeb7ee78dc1e6a97313f7d3b stays in ~/Desktop/handoff/science-p3-b1/snapshot/. The Phase 1 Manual Verification task is [~] for the review and acceptance roles. Not run here: repo-graph update (the orchestrator can run it in a separate commit). No push. Facts changed: none.
+END_MEASURE_AGENT_RESULT
