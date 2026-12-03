@@ -1,0 +1,125 @@
+# Phase 1 acceptance at 6266ce3a
+
+Date: 2026-12-04. Route: openai/gpt-6.2-sol#high.
+Track: science_p3_book1_lesson1_20261204.
+Phase: Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff].
+phase_base_sha: 19de6eff7e4390fb918f7d9d9cae07c4985a806e
+track_base_sha: 871fd7cacf431f597f77afd00604a086f08b5d92
+role_base_sha: 6266ce3a7c65d25cbbee60b6aa4b0a74133d0899
+audited_head_sha: 6266ce3a7c65d25cbbee60b6aa4b0a74133d0899
+
+Verdict: PASS. No wrong output remains in the specified workflow.
+
+## Prerequisites and scope
+
+- `git rev-parse HEAD` at entry and after the gates gives the audited SHA above.
+- `git log -1 --format=%s 19de6eff` gives the Phase 1 strategy commit.
+- `first=$(git log --reverse --format=%H --grep='track_id: science_p3_book1_lesson1_20261204' | head -1); git rev-parse "$first~1"` gives the track base above. There is no product diff between this base and the Phase 1 base.
+- Review A, B and C each pass at the exact audited SHA. Their JSON and log files are `review-a-p1-6266ce3a`, `review-b-p1-6266ce3a`, and `review-c-p1-6266ce3a` in this run folder.
+- Test strategy 3.12 identifies the hostile Red rows as adversarial proof. There is no separate adversarial role and no page for browser review.
+- Phase history: 68d8f857, 9811f531, a94f8757, 27956fb5, adbf0fee, 9c3b08bd, d0cd6bdc, 59d9ba2a, 6266ce3a.
+- The exact phase diff contains seven TypeScript files and three Measure files. It has no dependency, protected path or framework change. The dashboard worktree has no tracked change.
+- The three Red files are byte-equal to 9811f531. The Red log records 100 passing reference tests and 70 killed mutants. The r2 Green log records seven failing gap rows before the fix and all 12 passing after it.
+
+## Independent gate results
+
+Each heavy command ran in one `heavy-run.sh -c` invocation with HEAVY_MIN_AVAIL_MB=1500, HEAVY_PREFLIGHT_WAIT_S=5400 and TMPDIR=/home/daniebo/.cache/tmp. Shell output passed through the Thai filter. The pipeline preserved the command exit code.
+
+| Gate | Result |
+|---|---|
+| GREEN_TEST_COMMAND plus gap file | exit 0; 3 files, 112 tests passed, 0 skipped; 5.99 s |
+| PROJECT_TESTS | exit 0; 238 files, 4239 tests passed; 942.04 s; one full run, no filter or exclude |
+| PROJECT_TSC | exit 0 |
+| PROJECT_LINT | exit 1, exactly the six base problems in strategy 2.1; no new problems |
+| Scoped lint | exit 0 on all seven changed TypeScript paths, --max-warnings 0 |
+| SCHEMA_DIFF_GUARD | schema exit 0, added_lines=295 deleted_lines=0; protected diff and status empty; write set empty |
+| SCHEMA_DIFF_GUARD control | scratch repository: deleted_lines=1, guard result 1; changed primary/control.txt listed; outside.txt listed. The r2 log also records the exact three control commands. |
+| THAI_GREP | exit 1, no output; control 1 |
+| ASCII_GREP | exit 1, no output; control 3 |
+| RELEASE_LEAK_CHECK | exit 1, no output; control 10; no tracked internal content, snapshot or package path |
+| Review A no-skip grep | exit 1, no output; control 2 |
+| Review A no-media grep | exit 1, no output; control 8 |
+| Red file equality | git diff --exit-code 9811f531 HEAD on the three Red files returns 0 |
+| Dependency manifests | no diff |
+
+Exact lint base list, confirmed in this run:
+
+- `__tests__/plan-level-bank-5-9.test.ts` 7:58 warning @typescript-eslint/no-unused-vars (LEVEL_BOOKS)
+- `__tests__/quest-cover-template.test.ts` 1710:15 warning @typescript-eslint/no-unused-vars (quest)
+- `app/review/sheet/[book]/page.tsx` 55:19 warning unused eslint-disable directive
+- `vitest-jest-dom.d.ts` 7:13 error @typescript-eslint/no-empty-object-type
+- `vitest-jest-dom.d.ts` 7:25 warning @typescript-eslint/no-unused-vars (T)
+- `vitest-jest-dom.d.ts` 7:59 error @typescript-eslint/no-explicit-any
+
+The full suite has expected diagnostic messages from negative CLI tests and CSS parser warnings. The final test summary reports no failed or skipped test.
+
+## Live release verification
+
+RELEASE_VERIFY exit 0 at the audited HEAD. Output:
+
+```
+label: sci-th-primary-20261203-r01
+nodes_release: 116
+nodes_snapshot: 116
+sha256_release: beb00b7d7c82ef7bc341c15daf02d66ca5691dd168cc46398be6713024e9fdec
+sha256_snapshot: beb00b7d7c82ef7bc341c15daf02d66ca5691dd168cc46398be6713024e9fdec
+sha256: ok
+ids: ok
+label_check: ok
+result: ok
+```
+
+Mastery origin/main: c862e2750ed2a638bd79e08a5b2b05e0c0723975. The read-only ls-tree command lists MANIFEST.txt, id-map.json, the knowledge-space file, and source-notice.txt.
+
+The real snapshot task at 9c3b08bd records write exit 0, snapshot file SHA 5d40120f4ae82a221d39735cb910fc2468300b55aeb7ee78dc1e6a97313f7d3b, and the four matching source blob ids. It records kind_counts skill=46 concept=41 content_group=20 standard=8 domain=1, pin_ok yes, domain_rejected yes, unknown_rejected yes. The Claude route records a Thai count of 0 for the snapshot and the handoff folders. The r2 Green log repeats the count. This role ran only the authorized release verification and read-only git commands on the external paths.
+
+## Acceptance criteria and plan tasks
+
+| Spec acceptance item | Phase 1 decision |
+|---|---|
+| 12 ids in order and exact kind map; valid and invalid shapes | Pass: SC1-SC5 and the strict 12-tuple in workbook-schema.ts |
+| Additions-only schema and protected Primary paths | Pass: SCHEMA_DIFF_GUARD and control |
+| Primary rendered hash equality | Phase 3 |
+| Primary and Science cross-shape rejection | Pass: SC8 exercises both real schemas and the unchanged Primary fixture |
+| Bilingual slot and text validation | Pass: SC6 and the bilingual field walk |
+| Answer references | Pass for the schema: SC7. Package and printed answer key proof belong to Phases 2 and 3. |
+| Synthetic snapshot and CLI | Pass: RS1-RS5, GAP1-GAP2, real CLI child processes |
+| Real snapshot | Pass: RELEASE_VERIFY exit 0 and real snapshot task record |
+| Step objectives, node kinds and indicator | Pass for Phase 1 grammar and lookup: SC5, RS2, Claude record. Actual lesson and meta consistency belong to Phase 2. |
+| PACKAGE_CHECK | Phase 2 |
+| Printed lesson, PDF/X and look check | Phase 3 |
+| Thai draft handoff | Later phase. The Phase 1 committed-file and internal snapshot Thai checks pass. |
+| RELEASE_LEAK_CHECK | Pass: no hit and positive control |
+| Project tests, tsc and lint | Pass as defined in plan |
+| Memory size and Thai count | Pass: both files have 50 lines and no Thai line |
+
+All seven [x] Phase 1 tasks have evidence. The base task refers to 68d8f857. The two Red tasks refer to 9811f531. The code tasks refer to 27956fb5. The snapshot is recorded by 9c3b08bd. The Green gate is recorded by adbf0fee and the r2 evidence by 6266ce3a after d0cd6bdc and 59d9ba2a. Manual Verification remains [~].
+
+A5: historic evidence and current commands agree. Counts in the plan are evidence, not gate values. The current full suite exits 0. The exact phase diff changes no framework contract, filter or registry, so A3, A4, A6 and A7 framework checks do not apply. Real function and CLI tests provide behavior proof; artifact checks only prove scope and absence.
+
+## Nonblocking findings and reviewer ratings
+
+- N1: Carry Review A F3-F8 and Review B F3-F4 to tech debt. The current specified workflow passes, with input hardening and test precision gaps. Review A F7 needs a Claude reconciliation of the pin kind record.
+- N2: Add the real snapshot evidence SHA 9c3b08bd to the plan at the checkpoint.
+- N3: Distinguish the historical track base from the Phase 1 base used by the plan's guard. Their non-Measure trees are equal.
+- N4: The jr-green role gate does not recognize the Manual Verification line as a later-role task. The r2 log also uses status: done instead of complete. Neither affects product output.
+- N5: RS4 lines 364-365 compare labeled counts with a lower bound, not the exact synthetic count. Tighten the test in a later gap file.
+- N6: Retain strategy section 5 debt and design notes. The leak patterns supplement the publication hold; they do not grant permission to publish.
+- Review A: agree, 4/5. The targeted run and schema diff confirm its verdict; N5 is an additional test gap.
+- Review B: agree, 4/5. GAP2 passes and the output checks precede the write.
+- Review C: agree, 5/5. GAP1 passes and the current live verification reports all three comparison labels as ok.
+
+No implementation, test, plan or registry edit. No project commit or push. Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]
+commits: none
+tests_run: GREEN_TEST_COMMAND plus gap exit 0 (112 passed, 0 skipped); PROJECT_TESTS exit 0 (4239 passed, 238 files, one run, no exclude); PROJECT_TSC exit 0; PROJECT_LINT equals base; scoped lint exit 0; SCHEMA_DIFF_GUARD and controls pass; THAI_GREP, ASCII_GREP, RELEASE_LEAK_CHECK and controls pass; RELEASE_VERIFY exit 0
+files_changed: measure/runs/science_p3_book1_lesson1_20261204/phase-acceptance-p1-6266ce3a.json; measure/runs/science_p3_book1_lesson1_20261204/phase-acceptance-p1-6266ce3a.log
+plan_updates: none
+known_failures: none beyond the recorded PROJECT_LINT base
+handoff: Close Manual Verification at audited HEAD 6266ce3a7c65d25cbbee60b6aa4b0a74133d0899. Cite this acceptance log, GREEN_TEST_COMMAND exit 0, SCHEMA_DIFF_GUARD added_lines=295 deleted_lines=0 and empty protected/write-set diffs, RELEASE_VERIFY exit 0 with Mastery origin/main c862e2750ed2a638bd79e08a5b2b05e0c0723975, RELEASE_LEAK_CHECK exit 1 with no output, and review-a-p1-6266ce3a.log, review-b-p1-6266ce3a.log, review-c-p1-6266ce3a.log in this run folder. Add real snapshot evidence commit 9c3b08bd. Carry N1-N6 to tech debt or record corrections, keeping the memory limits. Keep the publication hold.
+END_MEASURE_AGENT_RESULT

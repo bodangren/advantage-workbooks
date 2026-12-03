@@ -1,0 +1,42 @@
+Review B: narrow security and data handling.
+Phase base: 19de6eff7e4390fb918f7d9d9cae07c4985a806e.
+Role base and start/end HEAD: 9c3b08bd366003b20a1a74859df942261ffcc6f9.
+Test strategy section 3.12 applies to the release reader and snapshot CLI.
+
+Snapshot test: one heavy-run, exit 0, 27 passed.
+Synthetic scratch checks (no real release):
+root exit 2 refusal True
+nested exit 2 refusal True
+dotdot exit 2 refusal True
+existing_leaf_link exit 2 refusal True
+ancestor_link exit 2 refusal True
+sibling_prefix exit 0 refusal False
+repo_unchanged True
+release_unchanged True
+sibling_written True
+
+RELEASE_LEAK_CHECK: exit 1, no output; tracked internal content paths: none.
+Control: 10 matches, exit 0. Phase history outside measure: 0 matches for th-primary.
+The Red log matches the scan descriptions only. The Green log has no node-ID pattern matches.
+The spec and plan contain the known release references. The PM holds the push on this question. No new blocker for this issue.
+Package and lock file diff: 0. The release code has no network operation.
+A2 does not apply. A6: the relevant registry entry has no resolved security claim.
+
+Findings from static inspection:
+F1 [Blocker] [S] science-release-snapshot.ts:59-75,125-140: The path check does not reliably reject unresolved symbolic links. Refuse ambiguous paths before any write.
+F2 [Blocker] [D] science-release-snapshot.ts:125-140: The write boundary does not protect the release folder. Protect the release and repository boundaries before any write.
+No boundary bypass was executed. The release remained read-only throughout this audit.
+The verify path and the release reader have no write operation.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]
+commits: none
+tests_run: snapshot suite 27 passed; six synthetic checks passed; RELEASE_LEAK_CHECK and control passed; history check 0 matches outside measure
+files_changed: review-b-p1-9c3b08bd.json; review-b-p1-9c3b08bd.log
+plan_updates: none
+known_failures: F1 symbolic link boundary; F2 release folder write protection
+handoff: Green must address F1 and F2. Keep the existing PM push hold. Facts changed: none.
+END_MEASURE_AGENT_RESULT

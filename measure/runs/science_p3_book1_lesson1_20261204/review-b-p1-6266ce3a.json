@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "science_p3_book1_lesson1_20261204",
+  "phase": "Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]",
+  "baseline_sha": "9c3b08bd366003b20a1a74859df942261ffcc6f9",
+  "phase_base_sha": "19de6eff7e4390fb918f7d9d9cae07c4985a806e",
+  "role_base_sha": "6266ce3a7c65d25cbbee60b6aa4b0a74133d0899",
+  "audited_head_sha": "6266ce3a7c65d25cbbee60b6aa4b0a74133d0899",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "The remediation resolves F1 and F2 for the specified local CLI workflow. All 39 tests and nine independent synthetic checks pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F3 [Nit] [S] dashboard/scripts/science-release-snapshot.ts:161-179: The validation and write operations are separate. The checks precede all writes, but they do not provide an atomic filesystem guarantee. No concurrent untrusted directory changes occur in the specified workflow.",
+    "F4 [Nit] [D] dashboard/scripts/science-release-snapshot.ts:69-78,179: The path check does not establish file identity for hard links. The specified snapshot workflow uses a dedicated output directory and does not require hard link support."
+  ],
+  "evidence": [
+    "Start and end HEAD: 6266ce3a7c65d25cbbee60b6aa4b0a74133d0899.",
+    "Test strategy section 3.12 and the phase diff establish applicability.",
+    "F1 withdrawn: resolveOutPath checks each component and refuses a dangling link or any link at the output file. The independent link and dot-dot checks pass.",
+    "F2 withdrawn: runWrite checks both protected directories before building the snapshot or writing. The direct and linked release destination checks pass.",
+    "One heavy-run: two files, 39 tests passed, exit 0.",
+    "Independent synthetic checks in ~/.cache/sci-p1-rb2: repository link, release link, dangling output link, safe output link, dot-dot, repository root and direct release destination exited 2.",
+    "The sibling prefix and safe folder link checks exited 0. Both expected output files exist.",
+    "All protected paths remained unchanged. No rejected path created a directory or a file.",
+    "Static inspection confirms the boundary checks at lines 161-170 precede buildSnapshot, mkdirSync and writeFileSync at lines 173-179.",
+    "The release leak check still returns exit 1 with no output; tracked internal content paths are absent; the control returns 10 matches.",
+    "The remediation history outside measure contains zero th-primary matches. The prior PM publication hold remains in effect."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-only 9c3b08bd..HEAD",
+    "git diff --name-only 19de6eff..HEAD",
+    "cd dashboard; export HEAVY_MIN_AVAIL_MB=1500; export TMPDIR=/home/daniebo/.cache/tmp; export CI=true; ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh npx vitest run __tests__/science-release-snapshot.test.ts __tests__/science-release-snapshot-gap.test.ts --maxWorkers=1",
+    "Nine independent synthetic CLI checks with Python 3 in ~/.cache/sci-p1-rb2",
+    "git grep -n -I -e 'th-primary' -e 'sci\\.standard\\.' -e 'sci-th-primary-2026' HEAD -- . ':(exclude)measure'",
+    "git ls-files -- content/science content-internal",
+    "git grep -c -I -e 'th-primary' -e 'sci\\.standard\\.' -e 'sci-th-primary-2026' HEAD -- measure/tracks/science_p3_book1_lesson1_20261204/spec.md",
+    "git log -p 9c3b08bd..HEAD -- . ':(exclude)measure' | Thai filter | grep -c 'th-primary'"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/science-release-snapshot-gap.test.ts",
+    "dashboard/lib/science/release.ts",
+    "dashboard/scripts/science-release-snapshot.ts",
+    "measure/runs/science_p3_book1_lesson1_20261204/jr-green-p1-a94f8757.log",
+    "measure/tracks/science_p3_book1_lesson1_20261204/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"All nine independent containment checks pass, but the validation and write at science-release-snapshot.ts:161-179 are separate operations."},
+    {"axis":"test_meaning","score":4,"evidence":"GAP2 checks direct and linked release destinations, dangling output links, safe directory links and unchanged release contents."},
+    {"axis":"scope_discipline","score":5,"evidence":"The remediation diff contains only the release implementation, CLI, gap tests and Measure records."},
+    {"axis":"evidence_quality","score":4,"evidence":"The 39 tests, nine independent checks, and start and end HEAD establish the specified behavior."}
+  ]
+}

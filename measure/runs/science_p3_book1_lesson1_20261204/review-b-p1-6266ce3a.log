@@ -1,0 +1,43 @@
+Review B: remediation r2, narrow re-check.
+Phase base: 19de6eff7e4390fb918f7d9d9cae07c4985a806e.
+Prior audited HEAD: 9c3b08bd366003b20a1a74859df942261ffcc6f9.
+Role base and start/end HEAD: 6266ce3a7c65d25cbbee60b6aa4b0a74133d0899.
+
+One heavy-run, exit 0: two files, 39 tests passed.
+Independent synthetic checks in ~/.cache/sci-p1-rb2:
+repo_link exit 2 expected 2 pass True
+release_link exit 2 expected 2 pass True
+dangling_leaf exit 2 expected 2 pass True
+safe_leaf exit 2 expected 2 pass True
+dotdot exit 2 expected 2 pass True
+sibling_prefix exit 0 expected 0 pass True
+safe_folder_link exit 0 expected 0 pass True
+repo_root exit 2 expected 2 pass True
+release_direct exit 2 expected 2 pass True
+protected_paths_unchanged True
+allowed_outputs_written True
+
+F1 withdrawn: resolveOutPath checks each component and refuses unresolved links and links at the output file.
+F2 withdrawn: runWrite protects the repository and release folders before it builds or writes the snapshot.
+The boundary checks at lines 161-170 precede every write at lines 173-179.
+F3 [Nit] [S]: The checks and write are separate operations. The order passes, but the operations are not atomic.
+F4 [Nit] [D]: The path check does not establish file identity for hard links.
+Neither gap blocks the specified local CLI workflow.
+
+RELEASE_LEAK_CHECK: exit 1, no output; no tracked internal content paths. Control: 10 matches.
+Remediation history outside measure: zero th-primary matches.
+The prior PM publication hold remains in effect.
+No real release was opened. No production files changed.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]
+commits: none
+tests_run: 39 passed in one heavy-run; nine independent synthetic checks passed; release leak check and control passed
+files_changed: review-b-p1-6266ce3a.json; review-b-p1-6266ce3a.log
+plan_updates: none
+known_failures: none blocking
+handoff: Withdraw F1 and F2. Record the two nonblocking hardening notes. Retain the PM publication hold. Facts changed: none.
+END_MEASURE_AGENT_RESULT

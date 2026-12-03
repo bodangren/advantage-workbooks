@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "science_p3_book1_lesson1_20261204",
+  "phase": "Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]",
+  "baseline_sha": "9c3b08bd366003b20a1a74859df942261ffcc6f9",
+  "phase_base_sha": "19de6eff7e4390fb918f7d9d9cae07c4985a806e",
+  "role_base_sha": "9c3b08bd366003b20a1a74859df942261ffcc6f9",
+  "audited_head_sha": "6266ce3a7c65d25cbbee60b6aa4b0a74133d0899",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The verifier now rejects conflicting release labels with exit 1. The requested CLI and API contracts remain intact.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD was 6266ce3a7c65d25cbbee60b6aa4b0a74133d0899 at entry and after the probes. The dashboard has no tracked worktree changes.",
+    "F1 withdrawn: the original synthetic reproduction now gives exit 1, label_check: differs, result: differs, sha256: ok and ids: ok. The complete output is ASCII.",
+    "The API probe returned ok: false, label.match: false and problems: [label]. dashboard/lib/science/release.ts:289,413-419 compares the id map, source notice and snapshot labels.",
+    "The synthetic CLI used a release folder named release, distinct from the label. A valid write and verify both exited 0. The folder name is not a label source.",
+    "The synthetic CLI returned exit 1 for independent changes to the snapshot label, id list and sha256. All three outputs have the expected ASCII comparison labels.",
+    "The CLI returned exit 1 and error: label_mismatch for write on the conflicting release. It returned exit 2 for a missing release, a usage error and an output inside the release folder.",
+    "Help exited 0 with all three usage forms. All independent CLI probes had ASCII output.",
+    "P1-D2: dashboard/lib/workbook-schema.ts has no diff from 9c3b08bd. The earlier schema and answer-reference evidence remains applicable.",
+    "P1-D10: all previous exports remain present. ReleaseLabelAgreement, ReleaseError.reason and the extra label fields are additive for the planned consumers.",
+    "GAP1 in dashboard/__tests__/science-release-snapshot-gap.test.ts covers independent conflicts in all three label sources. GAP2 tests the release output boundary.",
+    "The requested two-file heavy-run passed 39 tests, exit 0. The prior audit has no nonblocking findings to carry forward.",
+    "Strategy section 3.12 remains applicable. The phase and remediation diffs have no rendered page or route change. No browser or real release read was necessary."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-status 9c3b08bd366003b20a1a74859df942261ffcc6f9 HEAD",
+    "git diff 9c3b08bd366003b20a1a74859df942261ffcc6f9 HEAD -- dashboard/lib/science/release.ts dashboard/scripts/science-release-snapshot.ts dashboard/__tests__/science-release-snapshot-gap.test.ts",
+    "export HEAVY_MIN_AVAIL_MB=1500; export TMPDIR=/home/daniebo/.cache/tmp; /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/science-release-snapshot.test.ts __tests__/science-release-snapshot-gap.test.ts --maxWorkers=1'",
+    "cd dashboard && node --import tsx -e (synthetic CLI and API probe with makeSyntheticRelease under ~/.cache/sci-p1-rc2/; see log)",
+    "git diff --exit-code 9c3b08bd366003b20a1a74859df942261ffcc6f9 HEAD -- dashboard/lib/workbook-schema.ts",
+    "grep -n '^export ' dashboard/lib/science/release.ts",
+    "git diff --numstat 19de6eff7e4390fb918f7d9d9cae07c4985a806e HEAD -- dashboard",
+    "git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/science-release-snapshot-gap.test.ts",
+    "dashboard/lib/science/release.ts",
+    "dashboard/scripts/science-release-snapshot.ts",
+    "measure/runs/science_p3_book1_lesson1_20261204/jr-green-p1-a94f8757.log",
+    "measure/tracks/science_p3_book1_lesson1_20261204/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": ["No page exists in Phase 1."],
+    "accessibility_snapshots": ["No page exists in Phase 1."],
+    "interactions": ["No page exists in Phase 1."]
+  },
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The original F1 synthetic probe now exits 1 with label_check: differs and both other comparisons still ok."},
+    {"axis": "test_meaning", "score": 4, "evidence": "GAP1 in dashboard/__tests__/science-release-snapshot-gap.test.ts tests conflicts in all three label sources with the real CLI."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff contains only the planned product files, gap tests and Measure records."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The targeted heavy-run passed 39 tests and the independent probe records all three exit codes and ASCII labels."}
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "science_p3_book1_lesson1_20261204",
+  "phase": "Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]",
+  "baseline_sha": "19de6eff7e4390fb918f7d9d9cae07c4985a806e",
+  "audited_head_sha": "9c3b08bd366003b20a1a74859df942261ffcc6f9",
+  "status": "fail",
+  "summary": "The Science schema passes the targeted tests and TypeScript check. Two release script behaviors give incorrect results under the explicit read-only and label contracts.",
+  "blocking_findings": [
+    "F1 [W] dashboard/lib/science/release.ts:372-390: Verification ignores the source notice label. A synthetic release with a changed notice label still returns ok=true and label.match=true. P1-D11 requires exit 1 for a label mismatch. Check agreement between both release labels and the snapshot label.",
+    "F2 [W] dashboard/scripts/science-release-snapshot.ts:125-149: The write command can write a snapshot into its input release folder. A synthetic release outside the repository gained a fifth file and the command returned exit 0. This violates the explicit read-only release contract of spec (b) and P1-D11. Refuse the release folder as an output destination before any write."
+  ],
+  "nonblocking_findings": [
+    "F3 [D] dashboard/lib/science/release.ts:323-332: The Thai check examines raw JSON text, not parsed values. A synthetic escaped Thai code point in title_en loads successfully. The current writer does not produce this encoding. Check decoded snapshot strings as well.",
+    "F4 [D] dashboard/lib/workbook-schema.ts:300-324: Two comprehension questions can have the same number and different answers. The synthetic lesson with duplicate question numbers parses. P1-D5 requires only positive numbers, so this is not a Phase 1 spec failure. Verify unique printed numbering before Phase 3.",
+    "F5 [D] dashboard/lib/workbook-schema.ts:233-240: stepBase widens the inferred id, number, and kind types. Runtime literals are correct, but a generic literal-preserving helper would give downstream renderers a discriminated union. SC10 compares the type only against its own inference.",
+    "F6 [D] dashboard/__tests__/science-release-snapshot.test.ts:318-335,481-495: The read-only test compares file names after changing the input, not file hashes immediately before and after verification. The symbolic link test returns with an unconditional passing assertion if fixture creation fails.",
+    "F7 [D] measure/runs/science_p3_book1_lesson1_20261204/jr-green-p1-a94f8757.log: The real snapshot record calls the pin a content_group, but spec.md F11 calls the indicator a skill. Both kinds are allowed. The Claude role must reconcile the record without printing release data."
+  ],
+  "evidence": [
+    "HEAD at audit start and end: 9c3b08bd366003b20a1a74859df942261ffcc6f9; phase base resolved to the strategy commit.",
+    "Exact phase diff has nine paths. The schema adds 295 lines and deletes zero. The protected paths, out-of-scope paths, dependency manifests, and post-Red test diff are empty.",
+    "The initial heavy-run wait timed out without test output. The replacement heavy-run completed: two files, 100 tests passed, and tsc produced no error.",
+    "Red log: reference exit 0, 100 passed; all 70 unique mutant rows specify non-zero exits. MS39 is explicitly tsc-only.",
+    "Independent scratch mutants: MS21 fails SC7 at line 530; MR15 fails RS3 at line 314. Both exit 1. Restored both scratch files.",
+    "F1 scratch probe: control_verify_ok=true, notice_mismatch_verify_ok=true, label_match=true.",
+    "F2 scratch CLI probe: release_output_exit=0, created=true, release_file_count=5. No real release or repository file was a probe output.",
+    "F3 and F4 scratch probe: control_lesson_ok=true, duplicate_question_number_accepted=true, escaped_thai_loaded=true.",
+    "Review A no-skip and no-media greps exit 1; control counts are 2 and 8. Leak grep exits 1; control count is 10. No fixture literals in Green code.",
+    "Thai and ASCII greps exit 1; primary template count controls are 1 and 3. No handoff folder or forbidden lesson data was read.",
+    "Schema controls in a scratch git repository detect a deleted line, a changed protected path, and a new path outside the write set.",
+    "The Green log records full-suite exit 0, 237 files and 4227 tests; scoped lint exit 0 and project lint equal to base. These are recorded results, not independent reruns.",
+    "The Claude record reports RELEASE_VERIFY exit 0, 116 nodes, matching hashes, and the release folder equal to the recorded origin/main. No independent release access was permitted.",
+    "Graph is stale; repo-graph search failed on a missing documentation column. Direct git grep shows the new API callers are the new CLI and tests only. No existing export changed."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log -1 --format=%s 19de6eff",
+    "git diff --name-only 19de6eff..HEAD; git diff --check 19de6eff..9c3b08bd",
+    "git diff --numstat 19de6eff HEAD -- dashboard/lib/workbook-schema.ts; SCHEMA_DIFF_GUARD protected and write-set commands",
+    "git diff --stat 9811f531 HEAD -- the three Red files; git diff --stat 19de6eff HEAD -- dashboard/package.json dashboard/package-lock.json",
+    "HEAVY wrapper: cd dashboard && CI=true npx vitest run __tests__/science-lesson-schema.test.ts __tests__/science-release-snapshot.test.ts --maxWorkers=1 && npx tsc --noEmit",
+    "Scratch MS21: npx vitest run __tests__/science-lesson-schema.test.ts --maxWorkers=1 --bail=1",
+    "Scratch MR15: npx vitest run __tests__/science-release-snapshot.test.ts --maxWorkers=1 --bail=1 -t RS3",
+    "Synthetic node --import tsx probes of verifyAgainstRelease, loadSnapshot, ScienceLessonSchema, and the CLI write command",
+    "Section 3.7 Review A greps and controls; THAI_GREP, ASCII_GREP, RELEASE_LEAK_CHECK and their public controls",
+    "repo-graph callers ./graph.db WorkbookLessonSchema; repo-graph search ./graph.db ScienceLessonSchema; git grep -l of new API names"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/fixtures/science-fixtures.ts",
+    "dashboard/__tests__/science-lesson-schema.test.ts",
+    "dashboard/__tests__/science-release-snapshot.test.ts",
+    "dashboard/lib/science/release.ts",
+    "dashboard/lib/workbook-schema.ts",
+    "dashboard/scripts/science-release-snapshot.ts",
+    "measure/runs/science_p3_book1_lesson1_20261204/jr-green-p1-a94f8757.log",
+    "measure/runs/science_p3_book1_lesson1_20261204/mid-red-p1-19de6eff.log",
+    "measure/tracks/science_p3_book1_lesson1_20261204/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The 100 targeted tests pass, but release.ts:384 and science-release-snapshot.ts:128 violate two release contracts."},
+    {"axis": "test_meaning", "score": 3, "evidence": "MS21 and MR15 fail real assertions in scratch, but the RS3 read-only row lacks a file hash comparison."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact phase diff has the six planned product and test files plus three record files."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The logs contain all 70 mutant rows and gate results, but the real pin kind conflicts with spec F11."}
+  ]
+}

@@ -1,0 +1,58 @@
+Review A, Phase 1, science_p3_book1_lesson1_20261204
+phase_base_sha: 19de6eff7e4390fb918f7d9d9cae07c4985a806e
+role_base_sha: 9c3b08bd366003b20a1a74859df942261ffcc6f9
+audited_head_sha: 9c3b08bd366003b20a1a74859df942261ffcc6f9
+Route: openai/gpt-6.2-sol#high
+
+The exact phase diff has nine paths. The 12 step ids and kinds agree with the spec. The runtime step schemas enforce the tuple, strict objects, bilingual fields, answer paths, and both node id grammars. The code holds no fixture values or real release values. The Primary schema has 295 added lines and no deleted line. The additions leave existing exports and callers unchanged.
+
+The base commit is the strategy commit. The two Red tasks use the Red commit 9811f531. All three Red files remain byte-equal. The Green tasks use 27956fb5. Both Green records and the real snapshot record agree with the phase plan except F7 below.
+
+The first heavy-run wait timed out without test output (143). A replacement heavy-run completed with 2 files and 100 tests passed. TypeScript produced no error. The full-suite and lint results are from the Green log, not separate review runs. The Green log records 237 files and 4227 tests, exit 0; scoped lint exit 0; project lint equal to base.
+
+Red reference proof: 100 passed, exit 0. The log lists 70 unique mutants and all 70 have a non-zero exit. MS39 is tsc-only. Spot checks under ~/.cache/sci-p1-ra/dashboard:
+- MS21: Disable the option reference check in a scratch copy. SC7 fails at schema test line 530; exit 1.
+- MR15: Set labelMatch to true in a scratch copy. RS3 fails at snapshot test line 314; exit 1.
+Both scratch files were restored.
+
+Section 3.7 checks:
+- Schema diff: added_lines=295 deleted_lines=0; exit 0.
+- Protected paths and out-of-write-set paths: no output.
+- Scratch controls: one deleted line trips (1); protected path appears; new unplanned path appears.
+- No-skip grep exit 1; control count 2.
+- No-media grep exit 1; control count 8.
+- Leak grep exit 1; control count 10; no tracked content/science or content-internal path.
+- Thai and ASCII grep exit 1; controls 1 and 3.
+- No fixture literal grep hits in product code.
+- No package.json or package-lock.json change.
+- No untracked snapshot path.
+
+Real snapshot results: read the Claude record only. It records both commands at exit 0, 116 nodes, matching hashes, and the same release folder as origin/main. The snapshot and handoff folder were not opened. The real pin kind record needs reconciliation (F7).
+
+Graph: stale graph database. The search reported a missing documentation column. Direct git grep lists the new script and tests as the only callers of the new APIs. No existing symbol changes. No graph update in this audit. Build-graph checkpoint: no-report-warranted; the database predates the phase and the role prohibits a refresh.
+
+Blocking wrong-output findings:
+F1 [W] release.ts:372-390. A release label mismatch between the source notice and the id map returns ok=true and label.match=true from verification. The control release verifies true. This contradicts P1-D11.
+F2 [W] science-release-snapshot.ts:125-149. The command writes into the release folder if it is outside the repository. A synthetic release with four files gained a fifth file. The command returned exit 0. The script must keep the release read-only.
+
+Nonblocking findings:
+F3 [D] release.ts:323-332. The loader accepts a JSON-escaped Thai code point in title_en. The synthetic probe prints escaped_thai_loaded=true.
+F4 [D] workbook-schema.ts:300-324. A lesson with duplicate comprehension question numbers parses. P1-D5 specifies positive numbers only. Check numbering in the print phase.
+F5 [D] workbook-schema.ts:233-240. The step base helper widens the inferred literals. The schema still checks the correct literals at runtime.
+F6 [D] science-release-snapshot.test.ts:318-335,481-495. The read-only row compares names, not before and after hashes. The symbolic link row passes if the link fixture cannot be made.
+F7 [D] The real snapshot record calls the pin content_group. Spec F11 calls it skill. The Claude role must reconcile the record.
+
+No real release files, handoff files, lesson JSON, or Thai text were read. No production code, tests, plan, or registry files were changed. HEAD at the end equals the audited HEAD.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]
+commits: none
+tests_run: Targeted heavy-run 100 tests passed and tsc no error; MS21 and MR15 exit 1 in scratch; section 3.7 checks and controls pass.
+files_changed: review-a-p1-9c3b08bd.json, review-a-p1-9c3b08bd.log
+plan_updates: none
+known_failures: F1 verification accepts a conflicting notice label; F2 write command changes the input release folder.
+handoff: Route F1 and F2 to Green for one fix round. Record F3-F7 as debt. No product decision needed. Facts changed: none.
+END_MEASURE_AGENT_RESULT

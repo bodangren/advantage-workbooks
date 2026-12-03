@@ -1,0 +1,81 @@
+Review C: Phase 1 narrow API and CLI contract.
+Route: openai/gpt-6.2-sol#high
+Phase base: 19de6eff7e4390fb918f7d9d9cae07c4985a806e
+Role base and audited head: 9c3b08bd366003b20a1a74859df942261ffcc6f9
+Applicability: applicable, per test-strategy.md section 3.12 and the exact phase diff.
+Browser: not applicable. There is no page or route change.
+
+The phase diff lists the six planned dashboard paths. workbook-schema.ts has 295 additions and zero deletions. The dashboard has no tracked worktree changes.
+I checked Thai counts before reading the source files. I filtered command output. I did not read the real release or its snapshot.
+
+One test run:
+export HEAVY_MIN_AVAIL_MB=1500
+export TMPDIR=/home/daniebo/.cache/tmp
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/science-lesson-schema.test.ts __tests__/science-release-snapshot.test.ts --maxWorkers=1'
+Exit 0. Vitest 5.1.2: 2 files passed, 100 tests passed, 4.32 s. Vite printed a config loader warning.
+
+P1-D2: dashboard/lib/workbook-schema.ts:154-435 has the 19 required value exports and four type exports. The runtime export probe confirmed all value names.
+P1-D6: dashboard/__tests__/science-lesson-schema.test.ts:503-652 proves the paths for missing and dangling answer references. Step 7, step 9, step 11 and all inquiry answer paths have evidence.
+P1-D10: dashboard/lib/science/release.ts:6-63,323-436 has the constant, type and five required functions. The node lookup reasons and comparison fields agree with the strategy.
+P1-D12: grade 4 passes.
+
+Downstream contract proof:
+I parsed buildScienceLesson() with ScienceLessonSchema in an inline node --import tsx probe.
+MC letters: A,C,A,B (option array order, not the option id text).
+Match letters: B,D,A,E,C (index of match id in definition_order).
+Fill words: shadow,beam,screen (fill item order).
+Inquiry answer kinds: model,open,model,open. Language model answers: 2.
+Slot marker accepted: true. Thai text from a code point accepted: true. Grade 4 accepted: true.
+The two phases can use the fixed tuple and its answer references without a schema change. The renderer must use array order for letters and must not treat id text as a printed letter.
+
+P1-D11 independent probe:
+In dashboard, I used node --import tsx with makeSyntheticRelease from __tests__/fixtures/science-fixtures.ts. The synthetic folder was /home/daniebo/.cache/sci-p1-rc/layout-lQ7ZLt.
+The probe called the real script with node --import tsx scripts/science-release-snapshot.ts.
+--write release --out snapshot.json: exit 0, ASCII true.
+label: sci-test-20990101-r01
+nodes: 8
+sha256_release: f0c20efc5b343f4ce34267bb21e658f276680e22e8348a3222fea63a45cd99cb
+result: written
+--verify release --snapshot snapshot.json: exit 0, ASCII true.
+label: sci-test-20990101-r01
+nodes_release: 8
+nodes_snapshot: 8
+sha256_release: f0c20efc5b343f4ce34267bb21e658f276680e22e8348a3222fea63a45cd99cb
+sha256_snapshot: f0c20efc5b343f4ce34267bb21e658f276680e22e8348a3222fea63a45cd99cb
+sha256: ok
+ids: ok
+label_check: ok
+result: ok
+--help: exit 0, ASCII true. It prints all three usage forms.
+--verify release (no --snapshot): exit 2, ASCII true, error: usage.
+
+F1 [W] Wrong verification result on a conflicting release label.
+I called makeSyntheticRelease on the same release folder with {labelMismatch:true}. This changes the source notice label only. I kept the previously written snapshot.
+--verify release --snapshot snapshot.json: exit 0, ASCII true.
+nodes_release: 8
+nodes_snapshot: 8
+sha256: ok
+ids: ok
+label_check: ok
+result: ok
+--write release --out mismatch.json: exit 1, ASCII true, error: bad_release_data.
+P1-D11 requires exit 1 for bad release data, including a label mismatch. The consumer receives an incorrect success result for the same release that the writer rejects.
+dashboard/lib/science/release.ts:257 reads the notice label. Line 384 ignores it during verification. Line 411 checks it only during snapshot creation.
+Green should check the release label sources in verification and add a test that changes only the notice label after writing a valid snapshot.
+The existing RS5 test at dashboard/__tests__/science-release-snapshot.test.ts:526-530 tests this mismatch only during write.
+
+HEAD after probes: 9c3b08bd366003b20a1a74859df942261ffcc6f9.
+Result: fail. One wrong-output finding. No browser session or real release read.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]
+commits: none
+tests_run: Requested two-file heavy-run exit 0 (100 tests); synthetic CLI and schema probes complete; F1 reproduced
+files_changed: review-c-p1-9c3b08bd.json, review-c-p1-9c3b08bd.log only
+plan_updates: none
+known_failures: F1 [W] verification exits 0 for a conflicting source notice label
+handoff: Route F1 to Green. Check the label sources during verification and test the error. Phases 2 and 3 can use the existing lesson schema.
+END_MEASURE_AGENT_RESULT

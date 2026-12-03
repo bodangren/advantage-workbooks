@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "science_p3_book1_lesson1_20261204",
+  "phase": "Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]",
+  "baseline_sha": "9c3b08bd366003b20a1a74859df942261ffcc6f9",
+  "audited_head_sha": "6266ce3a7c65d25cbbee60b6aa4b0a74133d0899",
+  "status": "pass",
+  "summary": "The remediation closes both wrong-output findings. All 112 targeted tests pass and TypeScript exits 0. Six nonblocking findings remain.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F3 [D] dashboard/lib/science/release.ts: The Thai check examines raw JSON text, not parsed values. A synthetic escaped Thai code point in title_en loads successfully. The current writer does not produce this encoding. Check decoded snapshot strings as well.",
+    "F4 [D] dashboard/lib/workbook-schema.ts:300-324: Two comprehension questions can have the same number and different answers. The synthetic lesson with duplicate question numbers parses. P1-D5 requires only positive numbers, so this is not a Phase 1 spec failure. Verify unique printed numbering before Phase 3.",
+    "F5 [D] dashboard/lib/workbook-schema.ts:233-240: stepBase widens the inferred id, number, and kind types. Runtime literals are correct, but a generic literal-preserving helper would help downstream renderers. SC10 compares the type only against its own inference.",
+    "F6 [D] dashboard/__tests__/science-release-snapshot.test.ts:318-335,481-495: The read-only test compares file names after changing the input, not file hashes immediately before and after verification. The symbolic link test returns with an unconditional passing assertion if fixture creation fails.",
+    "F7 [D] measure/runs/science_p3_book1_lesson1_20261204/jr-green-p1-a94f8757.log: The real snapshot record calls the pin a content_group, but spec.md F11 calls the indicator a skill. Both kinds are allowed. The Claude role must reconcile the record without printing release data.",
+    "F8 [D] dashboard/__tests__/science-release-snapshot-gap.test.ts: The dot-dot row uses path.join, which normalizes the path before the CLI receives it. An independent probe with the literal parent segment returned exit 2 and created no file. Keep the test gap as debt."
+  ],
+  "evidence": [
+    "F1 withdrawn: notice, id map, and snapshot conflicts each exit 1 with label.match=false, sha256.match=true, and ids.match=true. A release in a renamed folder verifies with exit 0.",
+    "F2 withdrawn: writing into a new folder under the synthetic release exits 2 before folder creation. All four input file names and hashes remain equal. The outside write control creates the file with exit 0.",
+    "The required heavy-run exits 0: 3 files, 112 tests passed, followed by tsc with no errors.",
+    "The new gap file has 12 rows; all pass at HEAD. The Green log records 7 failures and 5 passes at 9c3b08bd.",
+    "Independent baseline spot check in ~/.cache/sci-p1-ra2/baseline/dashboard: notice conflict fails at line 80 with actual status 0; valid outside write passes. Exit 1, one failed and one passed. The other ten rows were not selected.",
+    "The literal dot-dot path probe returns exit 2 and creates no file.",
+    "The three Red files are byte-equal to 9811f531; git diff --exit-code returns 0. The phase schema diff remains 295 added lines and 0 deleted lines.",
+    "The five remediation paths match the brief. The full phase diff has ten paths. The protected paths, dependency manifests, and paths outside the write set have no changes.",
+    "No-skip, no-media, release leak, Thai, and ASCII greps have zero hits. The leak control count is 10; Thai and ASCII controls count 1 and 3.",
+    "The r2 Green log records full-suite exit 0 with 238 files and 4239 tests, scoped lint exit 0, and project lint equal to base. These are recorded results, not independent review runs.",
+    "The additive ReleaseVerification label fields retain match. Direct caller search shows the CLI and the existing snapshot tests use the verification API. The prior graph limitation remains.",
+    "HEAD at start and end: 6266ce3a7c65d25cbbee60b6aa4b0a74133d0899. No real release data or handoff files were accessed."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only 9c3b08bd..HEAD; git diff 9c3b08bd..6266ce3a -- the five remediation paths",
+    "HEAVY wrapper: cd dashboard && CI=true npx vitest run __tests__/science-lesson-schema.test.ts __tests__/science-release-snapshot.test.ts __tests__/science-release-snapshot-gap.test.ts --maxWorkers=1 && npx tsc --noEmit",
+    "Synthetic node --import tsx probes under ~/.cache/sci-p1-ra2/ for all three label conflicts, renamed folder, inside and outside writes, and literal dot-dot path",
+    "Scratch baseline: npx vitest run __tests__/science-release-snapshot-gap.test.ts --maxWorkers=1 -t 'exits 1 when the source notice label differs|writes a valid out path outside'",
+    "git diff --exit-code 9811f531 HEAD -- the three Red files; git diff --numstat 19de6eff HEAD -- dashboard/lib/workbook-schema.ts",
+    "git diff --name-only 19de6eff HEAD; git diff --check 19de6eff..6266ce3a; SCHEMA_DIFF_GUARD protected and write-set commands",
+    "Section 3.7 no-skip, no-media, release leak, Thai and ASCII greps; git grep -l of the changed API names"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/science-release-snapshot-gap.test.ts",
+    "dashboard/lib/science/release.ts",
+    "dashboard/scripts/science-release-snapshot.ts",
+    "measure/runs/science_p3_book1_lesson1_20261204/jr-green-p1-a94f8757.log",
+    "measure/tracks/science_p3_book1_lesson1_20261204/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All label conflict and release write probes return the required results, with 112 targeted tests passing."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The baseline notice conflict test fails at line 80 and the outside write control passes, though the dot-dot row normalizes its input."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff lists exactly the five paths of the brief and leaves all three Red files unchanged."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The targeted heavy-run exits 0 and the independent probes support the routed fixes, but the real pin kind record remains unresolved."}
+  ]
+}

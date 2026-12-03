@@ -1,0 +1,51 @@
+Review A, remediation r2
+phase_base_sha: 19de6eff7e4390fb918f7d9d9cae07c4985a806e
+role_base_sha: 6266ce3a7c65d25cbbee60b6aa4b0a74133d0899
+baseline_sha: 9c3b08bd366003b20a1a74859df942261ffcc6f9
+audited_head_sha: 6266ce3a7c65d25cbbee60b6aa4b0a74133d0899
+Route: openai/gpt-6.2-sol#high
+
+Reviewed the five remediation paths. The earlier audit covers the unchanged phase diff. The full phase diff has ten paths.
+
+The required heavy-run completed with 3 files and 112 tests passed. TypeScript reported no errors. Combined exit 0.
+
+F1 withdrawn. Independent synthetic probes under ~/.cache/sci-p1-ra2/:
+- renamed_folder_control exit=0 label_match=true sha_match=true ids_match=true result_ok=true
+- notice_conflict exit=1 label_match=false sha_match=true ids_match=true result_ok=false differs_label=true
+- idmap_conflict exit=1 label_match=false sha_match=true ids_match=true result_ok=false differs_label=true
+- snapshot_conflict exit=1 label_match=false sha_match=true ids_match=true result_ok=false differs_label=true
+The folder name is not a label source in P1-D10.
+
+F2 withdrawn. The output boundary checks run before buildSnapshot, mkdir, and the write.
+- release_write_refusal exit=2 output_exists=false folder_exists=false unchanged=true
+- outside_write_control exit=0 created=true unchanged=true
+The independent probe compares all input file names and hashes before and after each command. All 12 current gap rows pass, including the link and sibling controls.
+
+Baseline gap proof. The Green log records 7 failures and 5 passes at 9c3b08bd. Independently ran two selected rows in a scratch copy of the old implementation:
+- GAP1 notice conflict fails at line 80: expected exit 1, actual exit 0.
+- GAP2 valid write outside the release passes.
+- Selected-row result: 1 failed, 1 passed, exit 1.
+The other ten rows were not selected in this spot check.
+
+F8 [D] The new dot-dot test normalizes the path with path.join before the CLI receives it. An independent literal dot-dot probe returned raw_dotdot_exit=2 created=false. This is a test gap, not a wrong output.
+
+The three Red files are byte-equal to 9811f531 (git diff --exit-code exit 0). The schema has 295 added lines and 0 deleted lines. No protected path, dependency manifest, or path outside the write set changed. Diff check exit 0.
+
+The no-skip, no-media, leak, Thai and ASCII greps have zero hits. The leak control counts 10. The Thai and ASCII controls count 1 and 3. The r2 plan and log contain the gate evidence. The full-suite and lint results are recorded Green results, not independent review runs.
+
+F3-F7 remain nonblocking from the previous review. F8 is new debt. The prior graph limitation remains. Direct caller search shows the CLI and existing snapshot tests use the verification API.
+
+The audit did not read the real release or handoff folders. No production code, tests, plan, or registry files were changed. HEAD is unchanged.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]
+commits: none
+tests_run: Required heavy-run exit 0, 112 tests passed and tsc passed; baseline spot check 1 failed and 1 passed; synthetic label and write boundary probes pass.
+files_changed: review-a-p1-6266ce3a.json, review-a-p1-6266ce3a.log
+plan_updates: none
+known_failures: none blocking; F3-F8 remain nonblocking.
+handoff: F1 and F2 are closed. Accept the remediation. Record F3-F8 as debt. Facts changed: none.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "science_p3_book1_lesson1_20261204",
+  "phase": "Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]",
+  "baseline_sha": "19de6eff7e4390fb918f7d9d9cae07c4985a806e",
+  "phase_base_sha": "19de6eff7e4390fb918f7d9d9cae07c4985a806e",
+  "role_base_sha": "9c3b08bd366003b20a1a74859df942261ffcc6f9",
+  "audited_head_sha": "9c3b08bd366003b20a1a74859df942261ffcc6f9",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The schema and answer references support Phases 2 and 3. The CLI reports success for a release with conflicting labels.",
+  "blocking_findings": [
+    "F1 [W] review-c: P1-D11 requires exit 1 for a release label mismatch. The synthetic probe changed only the source notice label. The verifier returned exit 0, label_check: ok, and result: ok. dashboard/lib/science/release.ts:384 compares only the id map label with the snapshot label. Line 411 checks both release labels only during write. Green must reject the conflict during verification and add a regression test."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD was 9c3b08bd366003b20a1a74859df942261ffcc6f9 at entry and after the probes. The dashboard has no tracked worktree changes.",
+    "Strategy section 3.12 requires a narrow contract review. The phase diff adds six dashboard files or blocks and contains no page or route change.",
+    "P1-D2: dashboard/lib/workbook-schema.ts:154-435 contains all 19 required value exports and four type exports. The runtime probe confirmed the value names.",
+    "P1-D6: dashboard/__tests__/science-lesson-schema.test.ts:503-652 tests exact missing and dangling answer paths and the required path prefixes. All rows passed.",
+    "The answer reference probe used the parsed synthetic lesson. It derived MC letters A,C,A,B and match letters B,D,A,E,C from printed array order. It derived fill words shadow,beam,screen in item order.",
+    "The probe read inquiry answer kinds model,open,model,open and two language model answers. These values support the Phase 3 answer key without a schema change.",
+    "The probe accepted a slot marker, Thai text built from a code point, and grade 4. This supports the bilingual flow and Book 2.",
+    "P1-D10: dashboard/lib/science/release.ts:6-63,323-436 provides the required snapshot type, constant, and five functions. The tests cover the lookup reasons and comparison fields.",
+    "P1-D11: the synthetic CLI wrote and verified eight nodes with the required ASCII labels and exit 0. Help exited 0, and missing arguments exited 2.",
+    "F1: the same synthetic release with only the notice label changed gave verify exit 0 and write exit 1. See the log for the observed labels.",
+    "One heavy-run of the requested two test files passed: 100 tests, 2 files, exit 0. No real release file was read."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-status 19de6eff7e4390fb918f7d9d9cae07c4985a806e HEAD",
+    "git diff --numstat 19de6eff7e4390fb918f7d9d9cae07c4985a806e HEAD -- dashboard",
+    "export HEAVY_MIN_AVAIL_MB=1500; export TMPDIR=/home/daniebo/.cache/tmp; /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/science-lesson-schema.test.ts __tests__/science-release-snapshot.test.ts --maxWorkers=1'",
+    "cd dashboard && node --import tsx -e (synthetic CLI probe using makeSyntheticRelease under ~/.cache/sci-p1-rc/; see log)",
+    "cd dashboard && node --import tsx -e (schema export, answer reference, bilingual and grade probe; see log)",
+    "git status --short -uno -- dashboard",
+    "git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/fixtures/science-fixtures.ts",
+    "dashboard/__tests__/science-lesson-schema.test.ts",
+    "dashboard/__tests__/science-release-snapshot.test.ts",
+    "dashboard/lib/science/release.ts",
+    "dashboard/lib/workbook-schema.ts",
+    "dashboard/scripts/science-release-snapshot.ts",
+    "measure/runs/science_p3_book1_lesson1_20261204/jr-green-p1-a94f8757.log",
+    "measure/runs/science_p3_book1_lesson1_20261204/mid-red-p1-19de6eff.log",
+    "measure/tracks/science_p3_book1_lesson1_20261204/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["F1 [W] The CLI reports a matching release when its two label sources conflict."],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": ["No page exists in Phase 1."],
+    "accessibility_snapshots": ["No page exists in Phase 1."],
+    "interactions": ["No page exists in Phase 1."]
+  },
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The synthetic CLI probe passed normal operations but returned exit 0 for a source notice label conflict."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The SC7 tests at dashboard/__tests__/science-lesson-schema.test.ts:503-652 prove reference paths, but RS5 covers the label conflict only during write."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff has the six planned dashboard paths, and the schema diff has 295 additions and zero deletions."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "One heavy-run passed 100 tests, and independent synthetic probes confirmed the schema and the CLI behavior."}
+  ]
+}

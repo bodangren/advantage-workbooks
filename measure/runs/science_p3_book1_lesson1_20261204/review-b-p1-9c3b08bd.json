@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "science_p3_book1_lesson1_20261204",
+  "phase": "Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]",
+  "baseline_sha": "19de6eff7e4390fb918f7d9d9cae07c4985a806e",
+  "phase_base_sha": "19de6eff7e4390fb918f7d9d9cae07c4985a806e",
+  "role_base_sha": "9c3b08bd366003b20a1a74859df942261ffcc6f9",
+  "audited_head_sha": "9c3b08bd366003b20a1a74859df942261ffcc6f9",
+  "security_applicability": "applicable",
+  "status": "fail",
+  "summary": "The 27 tests and the independent checks pass. Static review finds two defects in the write boundary. The leak check passes outside measure.",
+  "blocking_findings": [
+    "F1 [Blocker] [S] dashboard/scripts/science-release-snapshot.ts:59-75,125-140: The path check does not reliably reject unresolved symbolic links. Rationale: The repository containment guarantee is incomplete. Resolve the destination safely and refuse ambiguous paths before any write.",
+    "F2 [Blocker] [D] dashboard/scripts/science-release-snapshot.ts:125-140: The write path checks the repository boundary but does not protect the release folder. Rationale: This violates the read-only release requirement in spec.md:118 and 185. Protect both boundaries before any write."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Start and end HEAD: 9c3b08bd366003b20a1a74859df942261ffcc6f9.",
+    "Test strategy section 3.12 and the phase diff establish applicability: the new CLI handles private release data and writes snapshots.",
+    "One heavy-run of science-release-snapshot.test.ts: exit 0, 27 passed.",
+    "Independent synthetic tests under ~/.cache/sci-p1-rb: root, nested, dot-dot, existing leaf link and ancestor link each exited 2; sibling prefix exited 0. The fake repository and the release remained unchanged.",
+    "F1 and F2 follow from static inspection. The review did not execute a boundary bypass or write into the release.",
+    "RELEASE_LEAK_CHECK: git grep exit 1, no matches; git ls-files content/science content-internal empty; control exit 0 with 10 hits.",
+    "History check: zero th-primary matches outside measure in git log -p 19de6eff..HEAD.",
+    "The committed Red log contains two matches for the scan patterns in its descriptions of the check. The committed Green log contains no node-ID pattern matches.",
+    "The spec and plan hold the known release references. The current PM push hold covers their publication. The check does not establish that arbitrary titles are absent.",
+    "No package or lock file changes. The changed release implementation uses local file and crypto operations only.",
+    "runVerify and readRelease use read operations and emit counts, labels, hashes and status. No new auth, tenant, database, migration or publication interface occurs in the phase diff.",
+    "A2 does not apply: no draft-to-published test. A6: the track registry line does not claim a resolved security state."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-only 19de6eff..HEAD",
+    "cd dashboard; export HEAVY_MIN_AVAIL_MB=1500; export TMPDIR=/home/daniebo/.cache/tmp; export CI=true; ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh npx vitest run __tests__/science-release-snapshot.test.ts --maxWorkers=1",
+    "Synthetic scratch checks with Python 3 and the existing snapshot CLI",
+    "git grep -n -I -e 'th-primary' -e 'sci\\.standard\\.' -e 'sci-th-primary-2026' HEAD -- . ':(exclude)measure'",
+    "git ls-files -- content/science content-internal",
+    "git grep -c -I -e 'th-primary' -e 'sci\\.standard\\.' -e 'sci-th-primary-2026' HEAD -- measure/tracks/science_p3_book1_lesson1_20261204/spec.md",
+    "git log -p 19de6eff..HEAD -- . ':(exclude)measure' | Thai filter | grep -c 'th-primary'",
+    "git diff --name-only 19de6eff..HEAD -- '*package.json' '*lock*'"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/fixtures/science-fixtures.ts",
+    "dashboard/__tests__/science-lesson-schema.test.ts",
+    "dashboard/__tests__/science-release-snapshot.test.ts",
+    "dashboard/lib/science/release.ts",
+    "dashboard/lib/workbook-schema.ts",
+    "dashboard/scripts/science-release-snapshot.ts",
+    "measure/runs/science_p3_book1_lesson1_20261204/jr-green-p1-a94f8757.log",
+    "measure/runs/science_p3_book1_lesson1_20261204/mid-red-p1-19de6eff.log",
+    "measure/tracks/science_p3_book1_lesson1_20261204/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":2,"evidence":"The write boundary in science-release-snapshot.ts:125-140 does not protect the release folder."},
+    {"axis":"test_meaning","score":3,"evidence":"All 27 snapshot tests pass, but RS5 does not prove complete symbolic link handling or release destination protection."},
+    {"axis":"scope_discipline","score":5,"evidence":"The phase diff contains only schema, snapshot code, tests and Measure records."},
+    {"axis":"evidence_quality","score":3,"evidence":"The leak scan passes outside measure, but the known release references remain in the spec and plan pending the PM publication decision."}
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "science_p3_book1_lesson1_20261204",
+  "phase": "Phase 1: The Science lesson shape in the workbook schema [phase_base_sha: 19de6eff]",
+  "baseline_sha": "19de6eff7e4390fb918f7d9d9cae07c4985a806e",
+  "phase_base_sha": "19de6eff7e4390fb918f7d9d9cae07c4985a806e",
+  "track_base_sha": "871fd7cacf431f597f77afd00604a086f08b5d92",
+  "role_base_sha": "6266ce3a7c65d25cbbee60b6aa4b0a74133d0899",
+  "audited_head_sha": "6266ce3a7c65d25cbbee60b6aa4b0a74133d0899",
+  "status": "pass",
+  "summary": "Phase 1 passes at 6266ce3a. All applicable gates meet their conditions. The live snapshot verifies. No wrong output remains in the specified workflow.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1: Carry Review A F3-F8 and Review B F3-F4 into tech debt. They concern input hardening, question numbering, inferred types, test precision, and the pin kind record. The current real snapshot and specified local workflow pass.",
+    "N2: The real snapshot task cites the Green log but does not state its evidence commit 9c3b08bd. Add that SHA at the checkpoint. The commit contains both the plan and the snapshot record.",
+    "N3: The plan defines track_base_sha as the Phase 1 base. The acceptance brief defines it as the parent of the first track commit. Both bases have the same non-Measure tree. Keep the two labels distinct at the checkpoint.",
+    "N4: The jr-green role gate does not recognize the Manual Verification task as a later-role task. The task correctly remains [~] until the checkpoint. The r2 Green result block also uses status: done instead of complete.",
+    "N5: RS4 at science-release-snapshot.test.ts:364-365 compares two labeled counts and sets a lower bound of 8. It does not compare to the exact synthetic node count. The RS5 round trip and the actual release verification provide additional count evidence. Tighten RS4 in a later gap test.",
+    "N6: Strategy section 5 records open field types, the limited leak patterns, the different domain id grammar, and the existing AI-facing schema stub. Retain these as debt or design notes. Do not claim that the leak check grants publication permission."
+  ],
+  "evidence": [
+    "HEAD at entry and exit: 6266ce3a7c65d25cbbee60b6aa4b0a74133d0899. The phase base is the strategy commit 19de6eff7e4390fb918f7d9d9cae07c4985a806e. The parent of the first track commit is 871fd7cacf431f597f77afd00604a086f08b5d92.",
+    "Review A, B and C results at 6266ce3a each have status pass and no blocking finding. Strategy section 3.12 makes the hostile Red rows the adversarial proof and requires no separate adversarial or browser role.",
+    "GREEN_TEST_COMMAND with the gap file: exit 0, 3 files, 112 tests passed, 0 skipped, 5.99 s. SC1-SC9 exercise the actual schema and RS1-RS5 and GAP1-GAP2 exercise the actual API and CLI.",
+    "PROJECT_TESTS: exit 0, 238 files and 4239 tests passed, 942.04 s. One run with no filter or exclude. The suite contains no remaining intentional Red failure.",
+    "PROJECT_TSC: exit 0, including SC10. PROJECT_LINT: exit 1 with the exact six baseline problems at the recorded positions. Scoped lint on all seven changed TypeScript files: exit 0 with --max-warnings 0.",
+    "SCHEMA_DIFF_GUARD: added_lines=295 deleted_lines=0, exit 0; protected diff and status empty; write-set diff empty. Scratch control detects one deleted line, a changed Primary path, and a new outside path. Green r2 also records the exact guard controls.",
+    "The three Red files have no diff from 9811f531. The Red log records the intended failures, reference proof (100 tests), and 70 killed mutants. The gap log records seven failing rows before remediation and all 12 passing after remediation.",
+    "THAI_GREP exit 1 with no output, control 1. ASCII_GREP exit 1 with no output, control 3. The Claude snapshot and r2 records give handoff Thai counts of 0; this role did not open the handoff folders.",
+    "RELEASE_LEAK_CHECK exit 1 with no output, control 10. No tracked internal content, real snapshot or package path. No dependency manifest diff. No skipped-test or media grep hits, controls 2 and 8.",
+    "RELEASE_VERIFY exit 0: nodes_release=116, nodes_snapshot=116, sha256_release and sha256_snapshot both beb00b7d7c82ef7bc341c15daf02d66ca5691dd168cc46398be6713024e9fdec; sha256: ok, ids: ok, label_check: ok, result: ok. Mastery origin/main c862e2750ed2a638bd79e08a5b2b05e0c0723975 lists four release files.",
+    "The Claude record at 9c3b08bd proves write exit 0, snapshot hash 5d40120f4ae82a221d39735cb910fc2468300b55aeb7ee78dc1e6a97313f7d3b, kind_counts, pin_ok, domain_rejected and unknown_rejected. Acceptance verified the live snapshot again with the remediated CLI.",
+    "Spec acceptance criteria: the 12-step map, shape, cross-shape rejection, bilingual fields, schema answer references, synthetic snapshot, real snapshot, objective grammar and lookup API, release leak and project gates pass. Phase 2 owns actual lesson tags and package checks; Phase 3 owns print, answer-key render, Primary hash and look checks; the Thai draft handoff is later.",
+    "All seven [x] Phase 1 tasks have evidence in the plan or its cited logs and commit history. Manual Verification is [~]. A5: current gate results match the plan, and historical test counts are evidence, not thresholds. A3, A4, A6 and A7 framework checks do not apply because the phase changes no framework contract, filter or registry.",
+    "measure/tech-debt.md and measure/lessons-learned.md each have 50 lines and 0 Thai lines. The product tree matches the audited HEAD; unrelated worktree changes remain untouched."
+  ],
+  "commands": [
+    "git rev-parse HEAD; first=$(git log --reverse --format=%H --grep='track_id: science_p3_book1_lesson1_20261204' | head -1); git rev-parse \"$first~1\"",
+    "git log --oneline 19de6eff..HEAD; git diff --name-status 19de6eff HEAD; git diff --numstat 19de6eff HEAD; git diff --check 19de6eff HEAD",
+    "All heavy commands: export HEAVY_MIN_AVAIL_MB=1500; export HEAVY_PREFLIGHT_WAIT_S=5400; export TMPDIR=/home/daniebo/.cache/tmp; bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'; filter output and preserve the exit code",
+    "cd dashboard && CI=true npx vitest run __tests__/science-lesson-schema.test.ts __tests__/science-release-snapshot.test.ts __tests__/science-release-snapshot-gap.test.ts --maxWorkers=1",
+    "cd dashboard && CI=true npx vitest run",
+    "cd dashboard && npx tsc --noEmit",
+    "cd dashboard && npm run lint",
+    "cd dashboard && npx eslint --max-warnings 0 lib/workbook-schema.ts lib/science/release.ts scripts/science-release-snapshot.ts __tests__/science-lesson-schema.test.ts __tests__/science-release-snapshot.test.ts __tests__/fixtures/science-fixtures.ts __tests__/science-release-snapshot-gap.test.ts",
+    "SCHEMA_DIFF_GUARD plan commands 1-3 against 19de6eff, including protected status; Python scratch git control against a deleted schema line, changed protected file and added outside file",
+    "git diff --exit-code 9811f531 HEAD -- dashboard/__tests__/science-lesson-schema.test.ts dashboard/__tests__/science-release-snapshot.test.ts dashboard/__tests__/fixtures/science-fixtures.ts; git diff --stat 19de6eff HEAD -- dashboard/package.json dashboard/package-lock.json",
+    "THAI_GREP, ASCII_GREP, RELEASE_LEAK_CHECK plan commands and controls; Review A no-skip and no-media greps and controls; git ls-files internal-path check",
+    "RELEASE_VERIFY command of plan.md with the specified release and snapshot paths; git -C ~/Desktop/mastery-advantage ls-tree origin/main --name-only science/th-primary/versions/sci-th-primary-20261203-r01/; git -C ~/Desktop/mastery-advantage rev-parse origin/main",
+    "git diff --name-only 871fd7ca 19de6eff -- . ':(exclude)measure'; git diff --name-only HEAD -- dashboard; git show --stat --oneline 9c3b08bd; wc -l measure/tech-debt.md measure/lessons-learned.md; git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/fixtures/science-fixtures.ts",
+    "dashboard/__tests__/science-lesson-schema.test.ts",
+    "dashboard/__tests__/science-release-snapshot-gap.test.ts",
+    "dashboard/__tests__/science-release-snapshot.test.ts",
+    "dashboard/lib/science/release.ts",
+    "dashboard/lib/workbook-schema.ts",
+    "dashboard/scripts/science-release-snapshot.ts",
+    "measure/runs/science_p3_book1_lesson1_20261204/jr-green-p1-a94f8757.log",
+    "measure/runs/science_p3_book1_lesson1_20261204/mid-red-p1-19de6eff.log",
+    "measure/tracks/science_p3_book1_lesson1_20261204/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The 112 targeted tests and RELEASE_VERIFY exit 0 establish the specified output, with residual input hardening in Review A F3 and Review B F3-F4."},
+    {"axis": "test_meaning", "score": 4, "evidence": "SC4-SC7 and RS3-RS5 exercise actual behavior, but RS4 at line 364 does not pin the exact synthetic count."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact phase diff adds seven planned TypeScript paths and changes three Measure records, with no protected or dependency changes."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Independent gates, the real verification labels, and three final review results support acceptance, with record nits N2-N4."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "The targeted 112-test run and schema diff confirm the verdict, while RS4 count precision remains an additional minor gap."},
+    {"reviewer_role": "review-b", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "The GAP2 tests pass and the CLI performs the output checks before writes at lines 161-179."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "GAP1 passes and RELEASE_VERIFY returns all three comparison labels as ok on the real snapshot."}
+  ]
+}
