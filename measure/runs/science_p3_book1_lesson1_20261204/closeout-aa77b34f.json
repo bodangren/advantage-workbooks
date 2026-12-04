@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "science_p3_book1_lesson1_20261204",
+  "phase": "closeout",
+  "baseline_sha": "aa77b34facb03b73990cd816cddddd3c75d2f092",
+  "audited_head_sha": "aa77b34facb03b73990cd816cddddd3c75d2f092",
+  "status": "pass",
+  "summary": "Closeout passes at pre-closeout HEAD aa77b34f. Final acceptance passed with audited_head_sha equal to HEAD. The track is archived, the registry holds the metadata description, metadata is done with a completion date, and the closeout manifest is present in the archive folder and in measure/runs. The plan holds 24 [x] tasks, no [~] task, no [ ] task, and 2 [b] tasks with owners. The move breaks no test reference. No push was made.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] The closeout commit 172d0600 lacked the closeout result JSON, the manifest and the registry description. The closeout gate reported three failures. This commit 7 fixes them and adds no product code.",
+    "N2 [D] The two [b] waits stay open and visible in the archived plan.md: Thai Task SDE3XzVYWFI1aTVaazBPRQ and publication Task R2hqbW5pYmI1YUxKRU52Sw. No closeout role can close them.",
+    "N3 [D] The Phase 3 phase-acceptance-p3-363ee64e.json is superseded by phase-acceptance-p3-aa77b34f.json and stays as history.",
+    "N4 [D] The open review findings and limits sit in measure/tech-debt.md and do not block the closeout."
+  ],
+  "evidence": [
+    "git rev-parse HEAD aa77b34facb03b73990cd816cddddd3c75d2f092 equals audited_head_sha of final-acceptance-aa77b34f-r2.json (status pass, no blocking finding, four empty violation lists)",
+    "The archived plan holds 24 [x] tasks with commit SHA evidence, 0 [~], 0 [ ] and 2 [b] tasks with Task ids",
+    "measure/tracks.md drops the active entry and holds an archived [x] entry whose description line equals the metadata description after whitespace normalization",
+    "metadata.json status done, completed 2026-12-05, actual_tasks 26",
+    "A5 scan: the grep for PASS= values, FAIL=0 and all-checks-pass phrases in plan.md has no hit",
+    "A6 check: the archived registry note names the adversarial state (the proof sits in the hostile Red rows of test-strategy.md and no separate adversarial result file exists) and makes no adversarial-pass claim",
+    "A9 scan: no test, script or support file reads measure/tracks/science_p3_book1_lesson1_20261204. The repository has no tests/ folder and no measure/doctor.sh. The grep outside measure/ prints nothing",
+    "Thai scan: every committed file holds 0 Thai characters. git grep -n 'th-primary' -- . ':(exclude)measure' prints nothing (exit 1)",
+    "Closeout checker and closeout role gate are rerun at this commit; their output is in the reply"
+  ],
+  "commands": [
+    "git rev-parse HEAD -> aa77b34facb03b73990cd816cddddd3c75d2f092",
+    "grep -rn 'measure/tracks/science_p3_book1_lesson1_20261204' over the repository outside .git and node_modules (A9 scan, before the move)",
+    "git mv measure/tracks/science_p3_book1_lesson1_20261204 measure/archive/science_p3_book1_lesson1_20261204",
+    "python3 -m json.tool measure/archive/science_p3_book1_lesson1_20261204/metadata.json",
+    "git add by explicit path; git commit -m 'measure: close and archive science P3 book 1 lesson 1 (track_id: science_p3_book1_lesson1_20261204)' -> 172d0600",
+    "grep -cP '[\\x{0E00}-\\x{0E7F}]' on every committed file (all 0); git grep -n 'th-primary' -- . ':(exclude)measure' (no output, exit 1)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/Workbooks --track science_p3_book1_lesson1_20261204",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/Workbooks --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --role closeout --track science_p3_book1_lesson1_20261204 --result-file measure/runs/science_p3_book1_lesson1_20261204/closeout-aa77b34f.json --log-file measure/runs/science_p3_book1_lesson1_20261204/closeout-aa77b34f.log"
+  ],
+  "changed_files": [
+    "measure/archive/science_p3_book1_lesson1_20261204/ (moved from measure/tracks/; metadata.json updated to done)",
+    "measure/archive/science_p3_book1_lesson1_20261204/automation-supervisor-closeout-manifest.json",
+    "measure/tracks.md",
+    "measure/runs/science_p3_book1_lesson1_20261204/closeout-aa77b34f.json",
+    "measure/runs/science_p3_book1_lesson1_20261204/closeout-aa77b34f.log",
+    "measure/runs/science_p3_book1_lesson1_20261204/automation-supervisor-closeout-manifest.json",
+    "measure/runs/science_p3_book1_lesson1_20261204/phase-acceptance-p3-aa77b34f.json and .log",
+    "measure/runs/science_p3_book1_lesson1_20261204/final-acceptance-aa77b34f.json and .log",
+    "measure/runs/science_p3_book1_lesson1_20261204/final-acceptance-aa77b34f-r2.json and .log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

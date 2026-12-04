@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "track": "science_p3_book1_lesson1_20261204",
+  "role": "closeout",
+  "date": "2026-12-05",
+  "pre_closeout_head": "aa77b34facb03b73990cd816cddddd3c75d2f092",
+  "audits": {
+    "final_acceptance": {
+      "result_file": "measure/runs/science_p3_book1_lesson1_20261204/final-acceptance-aa77b34f-r2.json",
+      "log_file": "measure/runs/science_p3_book1_lesson1_20261204/final-acceptance-aa77b34f-r2.log",
+      "status": "pass",
+      "audited_head_sha": "aa77b34facb03b73990cd816cddddd3c75d2f092",
+      "audited_head_equals_pre_closeout_head": true,
+      "role_gate": "PASS: final-acceptance gate passed (orchestrator role gate on the r2 result at aa77b34f)",
+      "gates_rerun_by_final_acceptance": "PROJECT_TESTS one heavy-run, full suite, one run, no filter and no exclude: vitest exit 0, 244 files and 4439 tests; PROJECT_TSC exit 0; PROJECT_LINT equals the base list; SCHEMA_DIFF_GUARD 295 added and 0 deleted with tripping controls; PHASE12_FROZEN empty with a tripping control; THAI_GREP, ASCII_GREP and RELEASE_LEAK_CHECK clean with controls; PRIMARY_GUARD real_mismatch 0, real_errors 0, real_cases 219, control differs; PACKAGE_CHECK result pass with steps 12, unknown_ids 0, slots 88; PRINT_COMPILE 7 pages, titles 12 in order, key on page 7"
+    },
+    "phase_acceptances": {
+      "phase_1": "measure/runs/science_p3_book1_lesson1_20261204/phase-acceptance-p1-6266ce3a.json (PASS at 6266ce3a); checkpoint 75d98da7",
+      "phase_2": "measure/runs/science_p3_book1_lesson1_20261204/phase-acceptance-p2-88cc0bc8.json (PASS at 88cc0bc8); checkpoint 16258713",
+      "phase_3": {
+        "passing_results": [
+          "measure/runs/science_p3_book1_lesson1_20261204/phase-acceptance-p3-363ee64e.json (PASS at 363ee64e)",
+          "measure/runs/science_p3_book1_lesson1_20261204/phase-acceptance-p3-aa77b34f.json (PASS at aa77b34f)"
+        ],
+        "supersession": "The binding Phase 3 result is phase-acceptance-p3-aa77b34f.json. It audits the current HEAD and covers the checkpoint commit. The earlier result at 363ee64e stays as historical evidence.",
+        "checkpoint": "3846cd4f"
+      }
+    },
+    "track_base_sha": "871fd7cacf431f597f77afd00604a086f08b5d92"
+  },
+  "plan_state": {
+    "total_tasks": 26,
+    "checked_tasks": 24,
+    "in_progress_tasks": 0,
+    "space_tasks": 0,
+    "human_gated_tasks": 2,
+    "human_gated_tasks_without_owner": 0,
+    "a5_false_claim_check": "The grep for PASS= values, FAIL=0 and all-checks-pass phrases in plan.md has no hit; the final acceptance checked A5 clean at aa77b34f",
+    "a6_registry_check": "The archived registry note names the final acceptance result, the three phase checkpoints, the binding Phase 3 result, the two open waits and the adversarial state (the proof sits in the hostile Red rows of test-strategy.md; no separate adversarial result file exists). It makes no adversarial-pass claim and no overstatement."
+  },
+  "commands": [
+    "git rev-parse HEAD -> aa77b34facb03b73990cd816cddddd3c75d2f092 (equals the final acceptance audited_head_sha)",
+    "grep -rn 'measure/tracks/science_p3_book1_lesson1_20261204' over the repository outside .git and node_modules before the move (A9 scan; no hit outside measure/)",
+    "git mv measure/tracks/science_p3_book1_lesson1_20261204 measure/archive/science_p3_book1_lesson1_20261204",
+    "python3 -m json.tool measure/archive/science_p3_book1_lesson1_20261204/metadata.json",
+    "git add by explicit path; git commit -m 'measure: close and archive science P3 book 1 lesson 1 (track_id: science_p3_book1_lesson1_20261204)' -> 172d0600",
+    "grep -cP on every committed file (0 Thai); git grep -n 'th-primary' -- . ':(exclude)measure' (no output, exit 1)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/Workbooks --track science_p3_book1_lesson1_20261204",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/Workbooks --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --role closeout --track science_p3_book1_lesson1_20261204 --result-file measure/runs/science_p3_book1_lesson1_20261204/closeout-aa77b34f.json --log-file measure/runs/science_p3_book1_lesson1_20261204/closeout-aa77b34f.log"
+  ],
+  "metadata": {
+    "status": "done",
+    "completed": "2026-12-05",
+    "updated_at": "2026-12-05T00:00:00Z",
+    "actual_tasks": 26,
+    "description_aligned_with_spec": "The description names the Science lesson shape, the tagged step node ids of the pinned release, and lesson 1 with English text and marked Thai slots. The same description sits in the archived registry entry.",
+    "note": "The closeout checker and the closeout contract require status done plus a completed date string. status is done."
+  },
+  "registry": {
+    "removed_from_active": true,
+    "archived_entry": "measure/tracks.md, Archived Tracks, link ./archive/science_p3_book1_lesson1_20261204/",
+    "description_equals_metadata": true,
+    "other_entries_changed": false,
+    "in_progress_tracks_after_the_move": 0
+  },
+  "record_fixes": [],
+  "a9_archived_path_references": {
+    "scan": "grep for the fixed path measure/tracks/science_p3_book1_lesson1_20261204 before the move",
+    "hits_in_tests_scripts_support": [],
+    "hits_in_dashboard_tests_or_lib": [],
+    "hits_in_current_records": [],
+    "hits_in_historical_text": [
+      "measure/runs/science_p3_book1_lesson1_20261204/*.json and *.log (role and audit result text, historical)"
+    ],
+    "fixes_applied": "none needed: the repository has no tests/ folder and no measure/doctor.sh, so no test or script reads the plan at the old path",
+    "post_move_test_gate": "Not rerun. This closeout changes no code and no test reference reads the moved folder, so the move cannot change a test result."
+  },
+  "retained_evidence": [
+    "measure/archive/science_p3_book1_lesson1_20261204/ (spec.md, plan.md, metadata.json, test-strategy.md)",
+    "measure/runs/science_p3_book1_lesson1_20261204/ (all files; phase-acceptance-p3-aa77b34f.json and .log; final-acceptance-aa77b34f.json and .log; final-acceptance-aa77b34f-r2.json and .log; closeout-aa77b34f.json and .log; this manifest)"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifacts to delete. Nothing was deleted. The final acceptance evidence and this closeout evidence are preserved."
+  },
+  "left_out_of_commit": [
+    "dashboard/AGENTS.md",
+    "dashboard/raw.json",
+    "the root node_modules/",
+    "--help",
+    "-.png",
+    "measure/runs/primary_v2_look_20261020/",
+    "measure/runs/storytime_*",
+    "measure/runs/green-s5g7-manifest.txt",
+    "video/",
+    "other tracks' files"
+  ],
+  "open_items_outside_the_gate": [
+    "Thai pass Task SDE3XzVYWFI1aTVaazBPRQ (deferred:thai) stays open in the archived plan.md",
+    "Publication Task R2hqbW5pYmI1YUxKRU52Sw (deferred:public) stays open; the orchestrator runs safe-push only after Daniel answers the publication question",
+    "measure/tech-debt.md holds the open review findings and limits of Phases 1 to 3",
+    "this role did not push"
+  ],
+  "facts_changed": [
+    "Track science_p3_book1_lesson1_20261204 moved from active to archived and is marked done (2026-12-05)"
+  ]
+}
