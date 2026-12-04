@@ -1,0 +1,45 @@
+role_base_sha=a439b079 phase_base_sha=4739df88 track=science_p3_book1_lesson1_20261204 phase=3 role=jr-green task=look-check
+status: blocked - LOOK_CHECK one pass and one fix round done; blocking finding F3 remains (step 11 item 2 write-in area split across pages 6 and 7); needs an orchestrator decision on a second fix round
+
+## Commits
+- 40bf196f fix(science): look check, the record step stays on one page and steps 11 and 12 have write-in rows (fix round 1)
+- records: look-check.md, this log, and plan.md (measure(plan): Phase 3 look check)
+
+## Labels
+- pages_listed: 7
+- blocking_first_look: 2 (F1 resolved, F2 partly resolved)
+- blocking_after_fix_round: 1 (F3, open)
+- nonblocking_open: 4 (N1, N5, N6, N7); resolved by the layout change: 3 (N2, N3, N4)
+- changed_pages: 3-7 (from layout; first PDF overwritten, no per-page hash of the first compile)
+- fix_round: 1 (of 1 allowed)
+
+## Gates after the fix
+- GREEN_TEST_COMMAND (dashboard/__tests__/science-render.test.ts, dashboard/__tests__/science-render-cli.test.ts, --maxWorkers=1): exit 0
+- PHASE12_FROZEN (git diff --stat 4739df88 HEAD -- ...): prints nothing, exit 0
+- PRIMARY_GUARD: not run. Changed files are Science-only, and no Primary file imports them. The second fix decision should include it if the orchestrator wants it.
+- PRINT_COMPILE (one heavy-run, dry run then job): exit 0. pages 7, page_size_ok yes, chrome_type3 0, pdfx_type3 0, pdfx_fonts_embedded yes, make_pdfx_check_exit 0, title_ok yes, titles_found 12, titles_in_order yes, key_heading_count 1, key_start_page 7, thai_chars 0, pdf_node_ids 0, th_marker_occurrences 88 equal to th_marker_distinct 88, repeat_text_equal yes, repeat_pages_equal yes, job_done.
+- PDF/X-1a sha256 (after fix round 1): 1f5bef28a3060e259591799220ab4f2627a1baae8b7545d2a9b9c3ac4d6708bd (418221 bytes)
+- Port 3127 listeners after the job: 0
+- Environment: TMPDIR=/tmp for the heavy run (the repository rule for Ghostscript); HEAVY_MIN_AVAIL_MB=1500; HEAVY_PREFLIGHT_WAIT_S=5400
+
+## Package
+- Package not changed by the fix. Package sha256 5015fc1add4bd56797436ee7b4b683de01f42645b54069b88d9fc22cdb9675b1 (same as the last passing PACKAGE_CHECK). PACKAGE_CHECK not rerun.
+
+## Handoff
+- Blocking finding F3 is open. Fix proposal: in dashboard/lib/science/styles.ts, add break-after: avoid to the language item and break-inside: avoid to the write-in row. Then run PRINT_COMPILE and look at pages 6 and 7.
+- Debt row for the card: Phase 3 look, F3, step 11 item 2 write-in area split across pages 6 and 7; open until a second fix round.
+- Nonblocking findings N1, N5, N6, N7 are in look-check.md for the orchestrator to move to tech debt.
+- Decision needed: allow a second fix round (F3 only), or accept F3 as a [b] line with the debt row.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+track: science_p3_book1_lesson1_20261204
+phase: 3
+task: look-check
+status: blocked
+role_base_sha: a439b079
+phase_base_sha: 4739df88
+fix_commit: 40bf196f
+evidence: measure/runs/science_p3_book1_lesson1_20261204/look-check.md
+handoff: F3 (blocking) remains after the one fix round: step 11 item 2 write-in area split across pages 6 and 7. Decision needed: allow a second fix round (F3 only, the fix proposal is in look-check.md), or accept F3 as a [b] line with the debt row.
+END_MEASURE_AGENT_RESULT
