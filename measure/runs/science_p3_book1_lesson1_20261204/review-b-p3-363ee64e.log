@@ -1,0 +1,93 @@
+role: review-b
+phase: Phase 3: Print compile, look check, Thai draft, and closeout
+track: science_p3_book1_lesson1_20261204
+baseline_sha: 4739df88f6532ed8204c254452ff09eef83917db
+phase_base_sha: 4739df88f6532ed8204c254452ff09eef83917db
+role_base_sha: 4739df88f6532ed8204c254452ff09eef83917db
+audited_head_sha: 363ee64e29edd1f0c7dcd1c607da62915996b020
+security_applicability: applicable (narrow, test-strategy.md 7.14)
+status: complete
+
+# Review B (narrow security and data handling), Phase 3
+
+HEAD at the start and the end: 363ee64e29edd1f0c7dcd1c607da62915996b020. No working-tree change in the audited files.
+
+## Scope
+dashboard/lib/science/render.ts, answer-key.ts, styles.ts, output-path.ts;
+dashboard/scripts/print/make-science-lesson-pdf.ts; the 16 partials in
+dashboard/templates/partials/science/; the Phase 3 records.
+
+## Escaping and the shell markers (pass)
+- grep '{{{' and grep '{{&' in the partials and lib/science both exit 1. Every bilingual,
+  text, title, option and key field uses double-stash.
+- escapeHtml (dashboard/lib/document-wrapper/utils.ts:50) escapes & < > " '.
+- render.ts:158 escapes the title through escapeHtml; RN12 proves one title element and raw-text
+  hostile titles.
+- render.ts:151-152 replace STYLE_MARKER and KEY_MARKER with function replacements, so a '$' in
+  the style or key text stays literal. Escaped data can hold no marker.
+
+## Containment of --out (pass)
+- output-path.ts resolves each segment through existing links, refuses a path inside the repository
+  by segment compare, a folder, an unresolvable path and a dangling link, and makes no folder.
+- The CLI (make-science-lesson-pdf.ts:118-130) runs the check before any mkdir or write; --dry-run
+  writes nothing.
+- Probe: inside, '..', symlink-into-repo and a dangling final link are refused; a sibling name
+  prefix passes; a nonexistent middle segment passes and creates no folder.
+
+## No node id or label in output (pass)
+- RN14: no indicator, no label, no sha and no 'sci.' token in the document.
+- print log pdf_node_ids: 0 (jr-green-p3-print-fb6c6ea7.log:38).
+- The view passes only pkg.lesson and pkg.meta.title to the document title.
+
+## Isolation, dependency, network (pass)
+- Handlebars.create() in render.ts:126 and answer-key.ts:104; env.registerPartial only. No
+  Handlebars.register in the new files. RN15 asserts clean globals.
+- No package.json or lockfile diff. No fetch or http in lib/science or the partials.
+- The only remote reference is the wrapper's unpkg script, stripped by the CLI at line 71 before
+  the temp HTML is written; downloadPictures is not imported by the Science script.
+
+## Leak check and records (pass)
+- RELEASE_LEAK_CHECK: git grep for 'th-primary', 'sci\.standard\.' and 'sci-th-primary-2026' on
+  HEAD outside measure/ prints nothing (exit 1). Control on spec.md counts 10.
+- git ls-files -- content/science content-internal prints nothing.
+- git log -p 4739df88..HEAD outside measure/ has 0 matches. git grep 'th-primary' in dashboard
+  has 0 matches.
+- The only real node id in measure/ is the pin sci.th-primary.indicator.1-2.p3.1; the Phase 3
+  commits add no 'sci.' id. The only real label is sci-th-primary-20261203-r01.
+- Thai-draft log: one drive-review upload to one folder (2 files), one Task sent once
+  (task_id SDE3XzVYWFI1aTVaazBPRQ, gate thai, due 2026-12-07), no other recipient,
+  node_ids_in_sheet 0.
+
+## Probe
+- Hostile text in th and en of every bilingual field printed as escaped text; braces stayed
+  literal ('{{evil}}'); quotes became &quot;; no script or img element. One check flagged the
+  substring 'onerror'; it is inside escaped text ('&lt;img src=x onerror=2&gt;'), not an attribute.
+
+## Tests
+- One heavy-run: cd dashboard && CI=true npx vitest run __tests__/science-render.test.ts
+  __tests__/science-render-cli.test.ts --maxWorkers=1
+- Result: 2 files passed, 47 tests passed.
+
+## Nonblocking
+- F1 [S] make-science-lesson-pdf.ts:71 strips the remote script by exact tag match. A future
+  wrapper tag change would silently miss the strip. No network call happens today. Recommend
+  removing all remote tags in the render path.
+
+## Findings
+- Blocking: none.
+- Nonblocking: F1.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: 3
+baseline_sha: 4739df88f6532ed8204c254452ff09eef83917db
+phase_base_sha: 4739df88f6532ed8204c254452ff09eef83917db
+audited_head_sha: 363ee64e29edd1f0c7dcd1c607da62915996b020
+security_applicability: applicable
+blocking_findings: 0
+nonblocking_findings: 1
+tests_run: 2 files, 47 tests passed (heavy-run, --maxWorkers=1)
+result: pass
+END_MEASURE_AGENT_RESULT

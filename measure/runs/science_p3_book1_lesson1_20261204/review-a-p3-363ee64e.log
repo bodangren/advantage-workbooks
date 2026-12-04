@@ -1,0 +1,43 @@
+role=review-a track=science_p3_book1_lesson1_20261204 phase=3
+baseline_sha=4739df88f6532ed8204c254452ff09eef83917db audited_head_sha=363ee64e29edd1f0c7dcd1c607da62915996b020
+status: pass. The Phase 3 work at HEAD 363ee64e has no wrong-output finding. The JSON result is review-a-p3-363ee64e.json.
+
+## Checks
+- HEAD equals the expected 363ee64e. The phase base 4739df88 is the parent of the phase start 27661831. The heading value matches.
+- The diff 4739df88..HEAD holds 42 paths. Outside measure/ are exactly the 25 Phase 3 write-set paths: 2 Red test files, the fixture (75 added, 0 deleted), the section-order test with the dated plan note, 4 lib/science modules, the print script, and 16 Science partials.
+- PHASE12_FROZEN is empty. The Red files of a9914557 are byte-equal (sha256 19317217, 53b8d449, 68ba6468, 610876ac). No protected path changed.
+- SCHEMA_DIFF_GUARD commands 2 and 3 print nothing. PHASE3_WRITE_SET is the expected 25.
+- No-hard-coding: the renderer and partials hold none of the fixture values; only the fixed design labels are literal.
+- look-check.md lists 7 page rows, pages_listed equals pages 7, and blocking is 0 after round 2. PRINT_COMPILE labels hold in both runs (pages 7, titles 12, key page 7, thai 0, markers 88 equal to slots, repeat equal). PRIMARY_GUARD 73 files, 219 cases, 0 errors, 0 mismatch.
+- The handoff draft is 35 lines, 0 Thai, pin only. The Thai draft log matches the plan. tech-debt.md and lessons-learned.md are 49 lines each, 0 Thai.
+
+## Two Green edits judged
+- section-order-print-rules.test.ts PR1: accepted. It filters only the science group, still pins 28 for primary, secondary, and shared, and PR2 and PR3 still scan Science. The plan has the dated note.
+- mid-red-p3-project.txt Thai redaction: accepted as a record fix. It replaced 4 Thai page-label lines with [TH], kept 402 lines, and the Green log records the before and after sha256. The Red log claim that THAI_GREP was clean before the Red commit is false (F2).
+
+## Findings
+- No blocking finding.
+- F1 [D] the Green gate is [x] while PROJECT_TESTS exited 1 (storytime R2-15). No Phase 3 file can cause it; the orchestrator rerun must clear it.
+- F2 [D] the Red log's THAI_GREP claim against the committed record, fixed by the disclosed redaction.
+- F3 [D] the Red log lacks the promised per-mutant rows; the aggregate is supported by the scratch spot-check.
+- F4 [D] the look check ran a second fix round past the one-round design; it closed the blocking F3.
+- F5 [D] the PDF_PATHS strict pattern counts 48 other-track files; the gate used the Science-scoped form.
+- F6 [D] the print-compile line cites the pre-look hash 7b4d51c1; the final file is 1cc9226b, recorded by the look check and the handoff.
+
+## Tests run
+- One heavy run: vitest on the two Phase 3 files gives 2 passed, 47 tests passed, 0 skipped; tsc --noEmit is clean.
+- Scratch copy under ~/.cache/sci-p3-ra: baseline 29 of 29 pass; the id-derived key-letter mutant fails RN6 (['C','A','C','B'] vs ['A','C','A','B']); the skipped-title mutant fails RN11 ('Primary Advantage' remains).
+- R2-15 of storytime-package-family imports only lib/storytime and sharp, its file is unchanged since 61bfe060, and it fails alone; it is outside this track.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 3: Print compile, look check, Thai draft, and closeout [phase_base_sha: 4739df88]
+commits: none
+tests_run: heavy-run vitest on science-render.test.ts and science-render-cli.test.ts (47 passed, 0 skipped) and npx tsc --noEmit (clean); two scratch mutants under /home/daniebo/.cache/sci-p3-ra (both fail as expected); guard greps with controls
+files_changed: measure/runs/science_p3_book1_lesson1_20261204/review-a-p3-363ee64e.json; measure/runs/science_p3_book1_lesson1_20261204/review-a-p3-363ee64e.log
+plan_updates: none
+known_failures: PROJECT_TESTS exits 1 on storytime-package-family R2-15 (Playwright Page.captureScreenshot protocol error) at this HEAD; no Phase 3 file can cause it; the orchestrator rerun alone must clear it. Nonblocking findings F1 to F6 are for tech debt.
+handoff: status pass with nonblocking findings F1 to F6. No wrong-output finding, so no retry to Green. The orchestrator must clear R2-15 with the single-file rerun before the phase acceptance cites the full suite, and record the new review result paths.
+END_MEASURE_AGENT_RESULT

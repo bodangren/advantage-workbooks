@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "science_p3_book1_lesson1_20261204",
+  "phase": "Phase 3: Print compile, look check, Thai draft, and closeout [phase_base_sha: 4739df88]",
+  "baseline_sha": "4739df88f6532ed8204c254452ff09eef83917db",
+  "phase_base_sha": "4739df88f6532ed8204c254452ff09eef83917db",
+  "role_base_sha": "363ee64e29edd1f0c7dcd1c607da62915996b020",
+  "audited_head_sha": "363ee64e29edd1f0c7dcd1c607da62915996b020",
+  "contract_applicability": "applicable",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": ["No browser tool exists in Phase 3. The look check is the visual review of the printed pages."],
+    "accessibility_snapshots": ["No browser tool exists in Phase 3. The look check is the visual review of the printed pages."],
+    "interactions": ["No browser tool exists in Phase 3. The look check is the visual review of the printed pages."]
+  },
+  "status": "pass",
+  "summary": "The Science render API, the answer key, the document title, and the PDF CLI match the Phase 3 contract. On the permuted synthetic fixture the printed key equals the references by position, the 12 steps print in order, Thai prints before English, and a picture without a file prints a labeled placeholder. No blocking finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "[D] The key-number row dashboard/__tests__/science-render.test.ts:179-186 compares data-key-n only for comprehension-check. The match and fill key numbers are not cross-checked against the printed item numbers. The implementation is correct (dashboard/lib/science/answer-key.ts:73-78 numbers by position), so this is a coverage gap only."
+  ],
+  "evidence": [
+    "HEAD is 363ee64e29edd1f0c7dcd1c607da62915996b020 at the start and the end of inspection. The audited dashboard paths have no tracked worktree change.",
+    "Phase base 4739df88f6532ed8204c254452ff09eef83917db. The exact phase diff adds or edits 24 dashboard paths (the render, key, output-path, styles, CLI, 16 partials, the two tests, the fixture, and one print-rules test) plus Measure records. test-strategy.md:1136 lists UX/API (C) as Yes.",
+    "dashboard/templates/partials/science/shell.html:8-19 renders steps.[0] to steps.[11] in spec order, then the key. dashboard/lib/science/render.ts:124-135 replaces the style and key markers. The independent render shows the 12 step ids in order and the key last.",
+    "dashboard/lib/science/render.ts:73-97 letters options by position and prints definitions in definition_order with letters A to E. dashboard/lib/science/answer-key.ts:63-82 derives each key letter from the option position and from the definition_order index.",
+    "Independent permuted render under ~/.cache/sci-p3-rc/permuted.html: expected comprehension letters A,C,A,B equal the key; expected match letters D,B,E,A,C equal the key; expected fill words shadow,beam,screen equal the key; key step order is investigate,record-data,comprehension-check,explain,vocabulary-practice,apply,language-questions.",
+    "Same independent render: printed numbers are 1 to n for paragraph, question, match, fill, language, and procedure; every step heading has bl-th before bl-en; three pictures print labels Picture pic-1, Picture pic-2, Picture pic-3 with no img element.",
+    "dashboard/templates/partials/science/bilingual.html:1 prints the Thai side before the English side. answer-key.html:8,10 uses the same partial for model answers.",
+    "dashboard/templates/partials/science/picture.html:1-4 prints a labeled placeholder from slot_id and the caption, and never prints forge_brief. dashboard/lib/science/render.ts:51 filters pictures by step.",
+    "dashboard/lib/science/render.ts:142-144,162-163 builds 'Science Advantage Workbook - Lesson <lesson_number>: <meta.title>' and escapes it. RN12 pins the title and the hostile title cases.",
+    "The Phase 2 checker blocks a silent wrong key: dashboard/lib/science/checks.ts:350-356 enforces the step id order and the step number 1 to 12; checks.ts:525-542 enforces unique option ids, an answer id inside the option ids, unique match ids, and definition_order as a permutation. A package that passes the checker cannot shift a letter or a number.",
+    "CLI: dashboard/scripts/print/make-science-lesson-pdf.ts:37-62 requires --out and parses --dry-run; :98-129 returns 2 for a usage, file, schema, or path error, 0 for --help and a dry run, and 1 on a render failure. A dry-run probe under ~/.cache/sci-p3-rc/ exited 0 with 'package: ok', 'out: ok', 'result: dry-run' and wrote no PDF.",
+    "Scoped heavy-run exited 0: 2 test files, 47 tests passed. science-render.test.ts covers RN1 to RN17, and science-render-cli.test.ts covers RX1 to RX4 with the real script and a fake repository.",
+    "No browser tool exists in Phase 3, so webbridge was not run. The look check is the visual review. This role read no real package, no PDF, and no handoff folder."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git rev-parse 4739df88",
+    "git diff --name-status 4739df88..HEAD",
+    "git status --porcelain -- dashboard/lib/science dashboard/scripts/print dashboard/templates/partials/science dashboard/__tests__/science-render.test.ts dashboard/__tests__/science-render-cli.test.ts dashboard/__tests__/fixtures/science-fixtures.ts",
+    "export HEAVY_MIN_AVAIL_MB=1500; export TMPDIR=/home/daniebo/.cache/tmp; bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/science-render.test.ts __tests__/science-render-cli.test.ts --maxWorkers=1'",
+    "cd dashboard && node --import tsx --input-type=module -e <render buildPermutedScienceLesson with jsdom and compare key letters and words to the printed references; write ~/.cache/sci-p3-rc/permuted.html>",
+    "cd dashboard && node --import tsx --input-type=module -e <write buildSciencePackage to ~/.cache/sci-p3-rc/pkg.json and spawn make-science-lesson-pdf.ts --dry-run with WORKBOOKS_ROOT at the cache folder>",
+    "git rev-parse HEAD"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/deepseek-v4.1-flash#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The independent permuted render equals the printed references: comp A,C,A,B; match D,B,E,A,C; fill shadow,beam,screen; steps and key in order."},
+    {"axis": "test_meaning", "score": 4, "evidence": "science-render.test.ts:273-287 uses a hand oracle on the permuted fixture, but the key-number row at :179-186 checks only comprehension-check."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status 4739df88..HEAD holds only the planned Science render, key, CLI, partials, tests, fixture, and Measure records."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The scoped heavy-run passed 47 tests, and the dry-run CLI probe printed package: ok, out: ok, result: dry-run with exit 0 and no PDF."}
+  ]
+}

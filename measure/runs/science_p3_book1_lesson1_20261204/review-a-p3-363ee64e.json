@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "science_p3_book1_lesson1_20261204",
+  "phase": "Phase 3: Print compile, look check, Thai draft, and closeout [phase_base_sha: 4739df88]",
+  "baseline_sha": "4739df88f6532ed8204c254452ff09eef83917db",
+  "audited_head_sha": "363ee64e29edd1f0c7dcd1c607da62915996b020",
+  "status": "pass",
+  "summary": "The Phase 3 plan evidence matches the audited head. The 25 files outside measure/ are exactly the Phase 3 write set, the fixture adds 75 lines and deletes none, Phases 1 and 2 are frozen, and the Red files of a9914557 are byte-equal. In one heavy run the two Phase 3 test files give 47 passed and 0 skipped, and tsc --noEmit is clean. Two independent mutants in a scratch copy (id-derived key letters; title replacement skipped) each fail the suite, so the renderer and answer-key tests are not shallow. The renderer holds no fixture value; only the fixed labels of the design are literal. look-check.md lists 7 pages with pages_listed 7 and blocking 0 after round 2; the PRINT_COMPILE labels of both runs hold (pages 7, titles 12, key page 7, thai 0, th_markers 88 equal to slots, repeat equal). I found no package that the checker passes and the renderer prints wrong, so no wrong-output finding blocks. The two Green edits are accepted: the PR1 test now counts the Primary groups only and still pins 28, with PR2 and PR3 still scanning Science, and the Thai redaction of the Red evidence file is disclosed with before and after sha256 and unchanged counts. The only open gate item is the unrelated storytime R2-15 failure of PROJECT_TESTS, which no Phase 3 file can cause; the orchestrator rerun must clear it before acceptance cites the full suite.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [D] plan.md:105 and jr-green-p3-gate-dc74375f.log:12-16: the Green gate task is [x] while PROJECT_TESTS exited 1, and test-strategy.md 7.6 requires exit 0. The single failure is storytime-package-family R2-15 (Playwright Page.captureScreenshot protocol error). No Phase 3 file can cause it: the test imports only lib/storytime and sharp, its file is unchanged since 61bfe060, it has no science import, and it fails alone. The orchestrator's single-file rerun must pass before the phase acceptance cites the full suite as green.",
+    "F2 [D] mid-red-p3-4739df88.log:37 against 4b66d909 and fb6c6ea7: the Red claim 'greps_before_commit: THAI_GREP exit 1 no output' does not match the committed record. mid-red-p3-project.txt in 4b66d909 held 4 Thai page-label lines, replaced by [TH] in fb6c6ea7. The redaction is disclosed in jr-green-p3-4b66d909.log:35-41 with before and after sha256, the same 402 lines, and unchanged counts and exit codes. A later Red log must run THAI_GREP after the last evidence file is written.",
+    "F3 [D] test-strategy.md 7.4 and 7.5 against mid-red-p3-4739df88.log:13-31: the committed Red log gives aggregate sweep lines and family labels, not the promised row per mutant ID with its first failing test. The aggregate (81 of 81 killed) is plausible: the scratch spot-check killed the id-derived key-letter mutant at RN6 (expected A,C,A,B; got C,A,C,B) and the skipped-title mutant at RN11. Keep the per-mutant table with the next Red round.",
+    "F4 [D] test-strategy.md 7.8.2 ('One fix round') against jr-green-p3-look-a439b079.log:1-45: the look check ran a second fix round. The first block is status blocked with 'Decision needed' on F3; the plan records the round-2 close at dff9a690. The second round closed the only blocking wrong-output finding, so the exception is reasonable, but the review record should name the grant.",
+    "F5 [D] plan.md:45 (PDF_PATHS row) against jr-green-p3-gate-dc74375f.log:71-78: the row expects the tracked strict pattern to print 0, but it prints 48 tracked matches, all from other tracks. The gate substituted Science-scoped counts of 0 and recorded both. Reword the guard to a Science-prefixed pattern, or state the scoped form, so the next gate does not have to deviate.",
+    "F6 [D] plan.md:97 against look-check.md:5: the print-compile evidence cites PDF/X-1a sha256 7b4d51c1, but the file at the named path is 1cc9226b after the look fixes. The look-check line and the handoff draft record the final hash, so the trail is complete, but the print line should say it is superseded by look-check round 2 to prevent a stale-hash citation."
+  ],
+  "evidence": [
+    "HEAD resolves to 363ee64e29edd1f0c7dcd1c607da62915996b020 (expected 363ee64e); the phase base 4739df88f6532ed8204c254452ff09eef83917db is the parent of the phase start 27661831 and the heading value matches.",
+    "The diff 4739df88..HEAD has 42 paths. The 25 paths outside measure/ are the two Red test files, the fixture, section-order-print-rules.test.ts (dated plan note at plan.md:91), lib/science/render.ts, answer-key.ts, styles.ts, output-path.ts, scripts/print/make-science-lesson-pdf.ts, and 16 files under templates/partials/science. The fixture numstat is 75 added and 0 deleted; every other code file is new.",
+    "PHASE12_FROZEN (git diff --stat 4739df88 HEAD over workbook-schema.ts, lib/science/release.ts, package.ts, checks.ts, the two scripts, and the Phase 1 and 2 tests) is empty. The Red files of a9914557 are byte-equal: sha256 of science-render.test.ts 19317217..., science-render-cli.test.ts 53b8d449..., fixtures/science-fixtures.ts 68ba6468..., real-hash.ts 610876ac....",
+    "SCHEMA_DIFF_GUARD command 2 (protected paths) and command 3 (write set outside the track paths) print nothing; command 1 shows additions only. PHASE3_WRITE_SET lists the 25 expected paths.",
+    "The no-hard-coding check: lib/science and the science partials hold none of the fixture values (shadow, beam, screen, block, lamp, pic-1..3, fixture titles). Only the fixed design labels are literal (Step, Picture, Materials, Safety, Claim, Evidence, Reasoning, Word bank, Answer Key, Answers vary).",
+    "Test run (one heavy run, TMPDIR=/home/daniebo/.cache/tmp, HEAVY_MIN_AVAIL_MB=1500): science-render.test.ts and science-render-cli.test.ts give 2 files passed, 47 tests passed, 0 skipped; npx tsc --noEmit reports no error.",
+    "Scratch mutant check under /home/daniebo/.cache/sci-p3-ra (git archive of HEAD plus assets, node_modules linked; baseline 29 of 29 passed): the id-derived key-letter mutant fails RN6 with ['C','A','C','B'] against ['A','C','A','B']; the skipped-title mutant fails RN11 because the wrapper title still holds 'Primary Advantage'.",
+    "The guards of section 7.7 pass in the logs: file-write, triple-stash, skip, and media greps exit 1 with their controls; PRIMARY_GUARD gives cmp 0, real_mismatch 0, real_errors 0, real_cases 219 (3 times 73), and a differing control.",
+    "look-check.md lists 7 rows for pages 1 to 7, pages_listed 7, blocking first 2 then 1 then 0, changed pages 6 and 7 in round 2. The final PDF/X-1a is 1cc9226b... at the named handoff path.",
+    "PRINT_COMPILE labels hold in both runs: pages 7, page_size_ok yes, chrome_type3 0, pdfx_type3 0, fonts embedded, title_ok yes, titles_found 12 in order, key heading 1 on page 7, thai_chars 0, pdf_node_ids 0, th_markers 88 equal to slots 88, repeat text and pages equal, port 3127 closed.",
+    "The handoff draft (35 lines, 0 Thai) holds the pin only, the Mastery request, the PDF path, sha256 and 7 pages, the license question with Option A, the Thai Task and Drive folder, and the facts changed.",
+    "Project memory: tech-debt.md and lessons-learned.md are 49 lines each with 0 Thai and one merged row per track.",
+    "storytime-package-family.test.ts imports lib/storytime and sharp only; git log shows its last change at 61bfe060, before this track; the gate log records the same failure alone, so no Phase 3 file can cause R2-15."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 363ee64e; git rev-parse 4739df88; git status --porcelain",
+    "git log --oneline 4739df88..HEAD; git diff --name-only 4739df88 HEAD; git diff --numstat 4739df88 HEAD",
+    "git diff --stat 4739df88 HEAD -- dashboard/lib/workbook-schema.ts dashboard/lib/science/release.ts dashboard/lib/science/package.ts dashboard/lib/science/checks.ts dashboard/scripts/science-release-snapshot.ts dashboard/scripts/check-science-package.ts 'dashboard/__tests__/science-lesson-schema.test.ts' 'dashboard/__tests__/science-release-snapshot*.test.ts' 'dashboard/__tests__/science-package-*.test.ts'",
+    "git diff --name-only 4739df88 HEAD -- . ':(exclude)measure' ':(exclude)dashboard/lib/science' ':(exclude)dashboard/lib/workbook-schema.ts' ':(exclude)dashboard/scripts' ':(exclude)dashboard/templates/partials/science' ':(exclude)dashboard/__tests__'",
+    "git show a9914557:<red file> | sha256sum against sha256sum of the four Red files at HEAD",
+    "export HEAVY_MIN_AVAIL_MB=1500; export TMPDIR=/home/daniebo/.cache/tmp; bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/science-render.test.ts __tests__/science-render-cli.test.ts --maxWorkers=1 && npx tsc --noEmit' (exit 0; output filtered of Thai code points)",
+    "git grep for file writes in render/answer-key/styles, '{{{' in the science partials, skip markers in science tests, and media calls (each exit 1 with the logged control)",
+    "Scratch copy: git archive HEAD (lib, templates, __tests__, scripts/print, configs, assets) into /home/daniebo/.cache/sci-p3-ra/src; baseline vitest run 29 passed; mutant A and mutant B each run with --bail=1 and both fail",
+    "grep for fixture values in lib/science, templates/partials/science, and the print script; wc -l and Thai counts on measure/tech-debt.md and measure/lessons-learned.md",
+    "grep and read of look-check.md rows, jr-green-p3-look-a439b079.log, jr-green-p3-print-fb6c6ea7.log, jr-green-p3-gate-dc74375f.log, jr-green-p3-thai-7c48f563.log, mid-red-p3-4739df88.log, and the handoff draft"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/fixtures/science-fixtures.ts",
+    "dashboard/__tests__/science-render.test.ts",
+    "dashboard/__tests__/science-render-cli.test.ts",
+    "dashboard/__tests__/section-order-print-rules.test.ts",
+    "dashboard/lib/science/render.ts",
+    "dashboard/lib/science/answer-key.ts",
+    "dashboard/lib/science/styles.ts",
+    "dashboard/lib/science/output-path.ts",
+    "dashboard/scripts/print/make-science-lesson-pdf.ts",
+    "dashboard/templates/partials/science/shell.html and 15 other Science partials",
+    "measure/tracks/science_p3_book1_lesson1_20261204/plan.md",
+    "measure/runs/science_p3_book1_lesson1_20261204/ (logs, look-check.md, handoff-pm-p3.md, real-hash.ts, mid-red files)",
+    "measure/tech-debt.md",
+    "measure/lessons-learned.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/deepseek-v4.1-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "render.ts:124-164 and answer-key.ts:58-108 print the 12 steps, position numbers, position letters, and the key order the spec pins; the scratch mutants fail RN6 and RN11, and the real print labels show 12 titles, 88 markers, and the key on page 7."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "science-render.test.ts:112-120 checks the badge text against index+1, RN6 uses a hand literal, and the independent mutants fail; the Red log is missing the promised per-mutant rows (F3)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The 25 files outside measure/ are the planned write set; the fixture adds 75 lines and deletes none; the two extra edits (section-order-print-rules.test.ts and the Red evidence redaction) are disclosed and recorded in plan.md:91."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "Every gate has a log with labels, but mid-red-p3-4739df88.log:37 makes a THAI_GREP claim the committed file contradicts, the per-mutant rows are absent, and the PDF_PATHS row needed a scoped substitution."
+    }
+  ]
+}

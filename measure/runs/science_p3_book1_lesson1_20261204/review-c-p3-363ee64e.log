@@ -1,0 +1,57 @@
+Review C, Phase 3. UX and API end-to-end contract. Report only.
+
+Audited HEAD at entry: 363ee64e29edd1f0c7dcd1c607da62915996b020.
+Phase base: 4739df88f6532ed8204c254452ff09eef83917db.
+The audited dashboard paths have no tracked worktree change. HEAD is the same at the end.
+
+Applicability. test-strategy.md:1136 lists UX/API (C) as Yes for Phase 3. The exact phase diff adds or edits the render modules, the CLI, 16 Science partials, the two render tests, the fixture, and one print-rules test. Contract applicability: applicable. No browser tool exists in Phase 3. The look check is the visual review. webbridge_status: not_run.
+
+Scope checked.
+1. Render API of P3-D2: renderScienceLesson, renderScienceDocument, scienceDocumentTitle, SCIENCE_PAGE_SIZE, scienceAnswerKey.
+2. The markup hooks of test-strategy.md 7.2.1.
+3. The answer key text and order: option letter by position, match letter from definition_order, fill words in item order, model answers, Answers vary for the open flag.
+4. The document title and its escaping.
+5. CLI make-science-lesson-pdf.ts exit codes and labels, with --out required and --dry-run.
+
+Run. One heavy-run, output filtered:
+export HEAVY_MIN_AVAIL_MB=1500; export TMPDIR=/home/daniebo/.cache/tmp;
+bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/science-render.test.ts __tests__/science-render-cli.test.ts --maxWorkers=1'
+Result: 2 test files passed, 47 tests passed, exit 0.
+
+Independent synthetic probe. Files under ~/.cache/sci-p3-rc/. Dry run only, no Chrome.
+Renderer, buildPermutedScienceLesson, jsdom read of the output:
+- stepOrderOk: true, the 12 step ids in spec order.
+- keyStepOrderOk: true, investigate, record-data, comprehension-check, explain, vocabulary-practice, apply, language-questions.
+- compOk: true, printed options and key both A,C,A,B.
+- matchOk: true, printed definitions and key both D,B,E,A,C.
+- fillOk: true, key shadow,beam,screen in item order.
+- blBad: [], every step heading prints bl-th before bl-en.
+- Pictures: Picture pic-1, Picture pic-2, Picture pic-3, each with no img element.
+- Numbers 1 to n for paragraph, question, match, fill, language, and procedure.
+CLI dry run on buildSciencePackage under the same cache folder:
+- exit 0, stdout package: ok / out: ok / result: dry-run, stderr empty, no PDF written.
+
+Phase 2 checker cannot yield a silent wrong key. checks.ts:350-356 enforces step id order and step number 1 to 12. checks.ts:525-542 enforces unique option ids, the answer id inside the option ids, unique match ids, and definition_order as a permutation of the match ids.
+
+Answer key and title. answer-key.ts:63-82 derives each letter from position. render.ts:142-144,162-163 builds Science Advantage Workbook - Lesson <lesson_number>: <meta.title> and escapes it. RN12 pins the title and the hostile title cases.
+
+CLI. make-science-lesson-pdf.ts:37-62 requires --out and parses --dry-run. :98-129 returns 2 for a usage, file, schema, or path error, 0 for --help and a dry run, and 1 on a render failure. The written-path labels pages and result: written are not asserted by the tests because no test launches Chrome (P3-D17). PRINT_COMPILE covers that path.
+
+One nonblocking coverage gap. science-render.test.ts:179-186 compares data-key-n only for comprehension-check. The match and fill key numbers are not cross-checked against the printed item numbers. The implementation numbers them by position, so this is a coverage gap only.
+
+No blocking finding. The printed key equals the references for the permuted fixture. A package that passes the Phase 2 checker cannot print a wrong key or numbering. The 12 steps print in order. Thai prints before English. A picture without a file prints a labeled placeholder.
+
+No implementation edit, no commit, no real package, no PDF text, no handoff folder, no browser.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 3: Print compile, look check, Thai draft, and closeout [phase_base_sha: 4739df88]
+commits: none
+tests_run: scoped heavy-run exit 0 (2 files, 47 tests); independent synthetic render and CLI dry-run exit 0
+files_changed: audit JSON and log only
+plan_updates: none
+known_failures: none
+handoff: no blocking finding; one nonblocking coverage note on the key-number row. The UX and API contract passes.
+END_MEASURE_AGENT_RESULT
