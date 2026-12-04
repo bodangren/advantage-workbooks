@@ -1,6 +1,6 @@
 # Test strategy: Science Advantage P3 Book 1, the Science lesson shape and lesson 1
 
-Track: `science_p3_book1_lesson1_20261204`. Written 2026-12-04 at role base `5ef03827` (product source clean). The spec and plan are the versions of commits `314de02d`, amended in `5ef03827`. Runner: Vitest 5.1 in `dashboard/`. This file covers Phase 1 (section 3) and Phase 2 (section 4, written 2026-12-04 at role base `bb3417e0`) in full. Phase 3 holds preliminary notes only (section 7). Its strategy role refreshes this file.
+Track: `science_p3_book1_lesson1_20261204`. Written 2026-12-04 at role base `5ef03827` (product source clean). The spec and plan are the versions of commits `314de02d`, amended in `5ef03827`. Runner: Vitest 5.1 in `dashboard/`. This file covers Phase 1 (section 3), Phase 2 (section 4, written at role base `bb3417e0`), and Phase 3 (section 7, written at role base `5642fcd1`) in full. All three phases are written on 2026-12-04.
 
 The PM light gates apply (2026-12-03, plan.md line 3). Each phase gets one Red/Green round and one review pass. Only a wrong-output finding blocks a phase. All other findings go to `measure/tech-debt.md`.
 
@@ -17,19 +17,19 @@ No test count is pinned in `plan.md`. Where this file says "the Red role chooses
 | Goal | A Science lesson shape in `workbook-schema.ts` (12 steps), a snapshot verifier for the Mastery release, a package, and a print PDF of lesson 1. |
 | Publication | The release is internal (spec, publication rule). Option A is in force. All pushes are held until the PM records the license answer. No role of this track pushes. |
 | Where real data lives | `~/Desktop/handoff/science-p3-b1/` (`snapshot/`, `package/`). It does not exist at the base. The "Record the base" task makes it. No test reads it. |
-| Review findings in force | `spec-review-314de02d` F1 to F9 and `spec-review-5ef03827` F1, F7, F10, F11, F12. F10 is applied in section 7 and in `plan.md`. F11 is applied in section 3.7. F7 and F12 stay debt. |
+| Review findings in force | `spec-review-314de02d` F1 to F9 and `spec-review-5ef03827` F1, F7, F10, F11, F12. F10 is applied in section 7 (P3-D9) and in `plan.md`. F11 is applied in section 3.7. F7 and F12 stay debt. |
 | New npm dependency | None allowed in any phase. |
 | Thai in files | 0 in every file this track commits. Thai in a test comes from code points in memory. |
 
 ### 1.2 Phase map, risk, and review applicability
 
-Phase 1 and Phase 2 are firm. The Phase 3 row is preliminary.
+All three phase rows are firm.
 
 | Phase | Risk | Why | Security (B) | UX/API (C) | Adversarial | Browser |
 |---|---|---|---|---|---|---|
 | 1 Schema and snapshot verifier | medium | Every later phase binds to the schema API. A wrong answer-reference rule prints a wrong key in Phase 3. The `--write` guard protects internal data from the public repository. | Narrow: the `--write` containment rule (symlinks, `..`, sibling folder) and the leak checks | Narrow: exported names, issue paths, CLI exit codes and labels | No separate role. The hostile rows are in Red. | No. No rendered page. |
 | 2 Package, checker, lesson 1 | medium | The checker is the only automated gate on the content, and the content has no other oracle. A skipped row passes a wrong lesson. A wrong answer reference prints a wrong key in Phase 3. | Narrow: the CLI arguments, no write, no lesson text or Thai in the output, the Thai refusal of `--slots` | Yes: check ids, labels, exit codes, `--slots` format. A content review (Claude) reads the meaning. | No separate role. The hostile rows are in Red, with a mutant for each FAIL row. | No |
-| 3 Print compile and look check | high | A wrong brand, document title, or answer key goes to a printer. The Primary template and its Handlebars registry are shared. | Narrow: escaping of lesson text in the 12 partials, the `--out` path, the print scratch folder | Yes: key content, step numbers, title | No separate role | No browser tool. The look check is a vision pass over page images (`LOOK_CHECK`). |
+| 3 Print compile, look check, Thai draft | high | A wrong brand, document title, or answer key goes to a printer. The Primary template and its Handlebars registry are shared. The Thai draft and the Task leave the machine. | Narrow: escaping in the 12 partials, the `--out` containment, no node id in the PDF, the one upload and one Task | Yes: render API, hooks, key text, title, CLI exit codes. The look check reads the pages. | No separate role. The hostile rows are in Red. | No browser tool. The look check is the visual pass over the page images (`LOOK_CHECK`). |
 
 No phase is `critical`. The track has no auth, no secret, no money, and no database write.
 
@@ -40,7 +40,7 @@ No phase is `critical`. The track has no auth, no secret, no money, and no datab
 - The value is `phase_base_sha` of Phase 1, and `track_base_sha` of the whole track. The orchestrator writes it into the Phase 1 heading as `[phase_base_sha: <sha>]`. It is immutable.
 - The heading edit changes only `plan.md`. Commit it with a later record. It does not move the base.
 - The capture comes before the "Record the base" task, before any folder under `~/Desktop/handoff/`, and before the Red role edits a file outside `measure/`.
-- Phase 2 and Phase 3 capture right after the previous checkpoint commit (or after that phase's strategy refresh commit, when it runs). Each capture is before the first edit outside `measure/` of that phase. Phase 2 uses the Phase 2 strategy commit (section 4.15).
+- Phase 2 and Phase 3 capture right after the previous checkpoint commit (or after that phase's strategy refresh commit, when it runs). Each capture is before the first edit outside `measure/` of that phase. Phase 2 uses the Phase 2 strategy commit (section 4.15). Phase 3 uses the Phase 3 strategy commit (section 7.16).
 
 ## 2. Shared rules, commands, and base state
 
@@ -806,6 +806,12 @@ A non-Claude role never opens: the release folder, a handoff folder (the real sn
 12. Phase 2 debt candidates for the orchestrator (this role may not edit `tech-debt.md`), none of them wrong output today: (a) the Science check ids are a new report format that the Primary checker does not share; (b) the package schema is strict, so a later change of `ScienceLessonSchema` needs a package update; (c) the style rows are WARN defaults of the spec and carry no proof that a lesson is good text.
 13. Content note for the orchestrator: the Phase 1 debt N1 F4 (two questions can share a number) is covered for lesson 1 by the WARN row `style-numbering` and by the content rule of section 4.8. Phase 3 must still check the printed numbering.
 14. Phase 2 capture point: section 4.15 (right after this strategy commit).
+15. Phase 3: P3-D1 to P3-D18 are defaults. The ones with the largest effect: P3-D3 (an isolated Handlebars environment and its own CSS), P3-D6 (numbers and letters from position), P3-D9 (the title string), P3-D10 (the PDF folder), and section 7.9 (the Claude role uploads and opens the Task).
+16. Phase 3 `plan.md` edits of this role (the commit holds them): the Phase 3 `RED_TEST_COMMAND` and `GREEN_TEST_COMMAND` name 2 files (a new `science-render-cli.test.ts`); `PRIMARY_GUARD` names the Red probe; `PRINT_COMPILE` uses the handoff `pdf/` folder and the new labels, and its route changes from `any` to `Claude`; `LOOK_CHECK` names its design; the Phase 3 task lines name rows, decisions, and the Thai draft design; a dated note records the PDF folder.
+17. PM questions with defaults (Phase 3): (a) P3-D10, the PDFs stay in `~/Desktop/handoff/science-p3-b1/pdf/` and not in `print-ready` (the PM order of this phase; the spec text names `print-ready/science`); (b) P3-D9, the title is `Science Advantage Workbook - Lesson <n>: <meta.title>`; (c) section 7.9, the Claude role runs `drive-review` and `jobslib.tasks_send` once (fallback: the orchestrator and the PM do it); (d) section 7.10, the Mastery request date needed is 2027-01-09.
+18. Phase 3 debt candidates for the orchestrator (this role may not edit `tech-debt.md`), none of them wrong output today: (a) the fixed English labels of the shell and key (`Step`, `Picture`, `Answer Key`, `Answers vary`) are not bilingual; (b) the Science CSS is a separate base that the Primary template does not share, so two print styles exist; (c) the renderer reads its partials from `process.cwd()`, so a later route needs the folder lookup of `lib/lesson-package/files.ts`; (d) the real hash probe lives under `measure/runs/` and is not a test.
+19. Phase 3 record note: the Phase 1 strategy (section 3.3) says the answer ids of the fixture are `b`, `c`, `a`, `b`. The fixture holds `a`, `c`, `a`, `b`. Section 7.3 uses the fixture value, and no test changed.
+20. Phase 3 capture point: section 7.16 (right after this strategy commit).
 
 ## 6. Not tested here, and why
 
@@ -821,13 +827,335 @@ A non-Claude role never opens: the release folder, a handoff folder (the real sn
 - Thai quality and the Thai draft: Phase 3. The package holds slot markers only.
 - The approval flow (who sets `approved`): not wired. Every part stays draft in this track.
 - A package field that the later renderer needs but the schema lacks: Phase 3 finds it. A schema change then needs a dated plan note.
+- The page layout, the clipping, the size of a write-in area, and the taste of the pages: no automated test. The look check (section 7.8.2) is the only check.
+- The embedded fonts and the PDF/X-1a conversion: `PRINT_COMPILE` (`pdffonts`, `make-pdfx.ts --check`), not a test. RN16 proves only that the forbidden CSS tokens are absent.
+- The Thai text itself: the sheet is a draft that Daniel checks. No test judges Thai.
+- Google Drive and Google Tasks behavior: the role uses the existing tools once, and the log records links and ids. No test calls them.
+- Print on other browsers or with another print path: not tested. The print path uses system Chrome.
 
-## 7. Phase 3 preliminary notes (risk: high; the Phase 3 strategy role refreshes them)
+## 7. Phase 3: Print compile, look check, Thai draft, and closeout (risk: high)
 
-- Review F10: `wrapSingleLessonDocument` writes the document title as `<brandName(type)> Workbook - <series>` (`lib/workbook-document-wrapper.ts:45`). `brandName` (`lib/document-wrapper/utils.ts:36-37`) returns `Primary Advantage` or `Reading Advantage`, with no Science case. `make-pdfx.ts` keeps the Chrome title (`:80`, `:176`). The wrapper and `utils.ts` are protected paths, so the Science renderer cannot edit them.
-- Default fix: the Science renderer replaces the `<title>` element of the wrapped HTML after wrapping. The default title is `Science Advantage Workbook - <book title>`. The Phase 3 strategy role confirms the string.
-- Red row for `science-render.test.ts` (added to `plan.md`): the `<title>` element of the full Science document equals the pinned string, and holds neither `Primary Advantage` nor `Reading Advantage`. The row reads the `<title>` element, not the page text, because the Science brand is also in the header (A7). Mutant: the renderer skips the replacement, and the title reads `Reading Advantage Workbook - ...`.
-- `PRINT_COMPILE` (plan.md row, amended): `pdfinfo` of the Chrome PDF and of the PDF/X-1a file shows a `Title:` line that contains `Science Advantage` and holds neither `Primary Advantage` nor `Reading Advantage`.
-- Isolation risk: Handlebars partials register in a shared registry. The Phase 3 Red row "Primary render before and after a Science render in one process gives equal output" is the guard. The isolated environment is the default of the spec.
-- Phase 3 reads `slots.txt` (format of section 4.2.3) for the Thai draft, and `PACKAGE_CHECK` is in the Phase 3 Green gate. The package is strict, so a renderer field that the schema lacks needs a dated plan note.
-- Review A F4 of Phase 1 (two questions can share a number): lesson 1 is covered by `style-numbering` (WARN). The Phase 3 render test still pins the printed numbering.
+Written 2026-12-04 at role base `5642fcd1`, after the Phase 2 checkpoint records (`16258713`, `5642fcd1`). Sections 3 and 4 stay valid. The package API of section 4.2.1 is the input of this phase. The notes of the old preliminary section 7 (review F10, the isolation risk) are folded in.
+
+### 7.1 Probe facts (2026-12-04, HEAD `5642fcd1`; scratch calls, no repository file written)
+
+- Phase 2 is accepted (`phase-acceptance-p2-88cc0bc8.json`). Its product code, the real package, and the real slot list exist. Real package labels that matter for print: 12 steps, 88 slots, 4 fill sentences that hold a blank run, 8 match items in identity order, 3 pictures (steps 1, 3, 5), step 6 in `table` mode with 4 columns and 6 rows, step 4 with 4 rows, step 5 and 6 answers `open`, step 8 and 10 answers `model`. `slots.txt` has 88 lines.
+- The wrapper `wrapSingleLessonDocument(lessonHtml, answerKey, options)` (`lib/workbook-document-wrapper.ts`) forces `lessonsOnly`. The page defaults to A4 (`210mm 297mm`) unless `pageSize` is set. `getPrintStyles` defaults to the book page `210mm 285mm`. The head holds the title `<brandName(type)> Workbook - <series>` (line 45), the unpkg Paged.js script tag, the print font faces, the print CSS, and, for `look: 'chibi-quest'`, the look font faces, `getChibiQuestStyles()`, and the body class `look-chibi-quest`. With a `null` answer key no key section prints.
+- `brandName` (`lib/document-wrapper/utils.ts:36-37`) returns `Primary Advantage` or `Reading Advantage`, and only `utils.ts` holds those two strings. Its callers are the head title (line 45), the title page, and the certificate, and the last two are skipped in `lessonsOnly` mode. So the head title is the only leak of the brand in a single-lesson document (review F10). The wrapper and `utils.ts` are protected paths.
+- The Chibi Quest CSS is a delta on the classic template CSS (rules such as `.look-chibi-quest div.section-header` with `!important`). It is not self-contained. The Science markup therefore needs its own base CSS (P3-D3).
+- The Primary renderer (`lib/template-renderer.ts`) uses the global `Handlebars`: `registerHelper` for `icon` and `concat`, `registerPartial` for the groups `primary`, `secondary`, and `shared` (read from `process.cwd()/templates/partials`), and module caches (`cachedTemplates`, `registeredPartials`, `partialsReady`). `renderMultipleLessons` wraps each lesson in `div.lesson-section`. The Primary template output is a complete HTML document (DOCTYPE, head with its own `<title>`, about 1,200 lines of CSS) and ends with a fixed `Primary Advantage` header and a translation section (F21). `Handlebars.create()` gives an isolated environment with its own helpers and partials.
+- Thai in templates: only `primary_template.html` holds Thai (1 line). The partial folders `primary`, `secondary`, and `shared`, and every file of `lib/document-wrapper`, hold 0 Thai lines. No `templates/partials/science` folder exists. `{{{` appears in `templates/partials/primary/vocabulary-practice.html` (1 line), which serves as the `TRIPLE_GREP` control.
+- `renderPagedPdf(browser, htmlFile, pdfFile, pagedSrc)` loads a `file://` URL: no server and no port. `scripts/print/make-lesson-pdfs.ts` is the pattern: build the document, strip the unpkg script tag, write a temporary HTML file, `chromium.launch({ channel: 'chrome' })`, `renderPagedPdf`. System tools exist: Chrome, `pdfinfo`, `pdffonts`, `pdftotext`, `pdftoppm`, `pdfimages`, `gs`, `unzip`. The ICC profile is cached. No listener holds port 3127.
+- `make-pdfx.ts` takes the PDF title from the `Title` field of its input. When the input has a Type 3 font, it converts the text to outlines unless `--keep-fonts` is set. That would hide a Type 3 font behind outlines, so `PRINT_COMPILE` checks the fonts of the Chrome PDF first. Ghostscript runs with `TMPDIR=/tmp` inside `make-pdfx.ts`.
+- The Phase 1 fixture lesson has option ids `a`, `b`, `c` in position order, answer ids `a`, `c`, `a`, `b`, match ids `m1` to `m5` with `definition_order` `m3, m1, m5, m2, m4`, fill answers `shadow`, `beam`, `screen`, and no blank run in the fill sentences. Position letters equal id letters in that fixture, so a permuted builder is needed to kill an id-derived letter.
+- Real Primary lessons for `PRIMARY_GUARD`: 73 files match `git ls-files -- 'primary/*workbook.json' 'secondary/*workbook.json'`. The probe pattern is section 6.7 of the archived strategy of `advanced_layout_component_customization_20260408`.
+- Thai hand-off tools: `~/Desktop/advantage-pr/scripts/jobs/drive-review "<name>" <dir> --json` uploads the files of a directory (not recursive) to a dated sub-folder of the Drive folder "Asset requests" and prints the links. `jobslib.tasks_send(cfg, title, notes, due, parent, gate)` creates one Google Task (the title gets the Bangkok date stamp; `gate` names the human gate, and without it a decision line raises). `scripts/jobs/tasks-open` lists the open tasks (read-only). Precedent: the Storytime unit 2 Thai check of 2026-11-25 (one Drive folder, one Google Task with a due date 3 days later).
+- Memory files: `measure/tech-debt.md` and `measure/lessons-learned.md` hold exactly 50 lines each. The track has 2 rows in the first file (lines 49 and 50).
+- At the base: `PROJECT_LINT` and `PROJECT_TSC` as in section 4.1 (lint exit 1 with the base list, tsc exit 0). The last full pass is in `phase-acceptance-p2-88cc0bc8.json` (evidence, not a gate value).
+
+### 7.2 Decisions (defaults; the orchestrator can reverse them before the Red role starts)
+
+| # | Decision | Reason |
+|---|---|---|
+| P3-D1 | Order: one Red commit (2 test files, the fixture additions, the `PRIMARY_GUARD` probe), one Green round (Claude: renderer, partials, CSS, key, script), `PRINT_COMPILE` (Claude), `LOOK_CHECK` (Claude), the Thai draft (Claude), the `[b]` Thai line, the hand-off to the PM, the Green gate, project memory, the manual verification, the push (orchestrator). | Light gates: one Red/Green round. The plan order is kept. |
+| P3-D2 | Modules: `lib/science/render.ts` (`SCIENCE_PAGE_SIZE`, `scienceDocumentTitle`, `renderScienceLesson`, `renderScienceDocument`), `lib/science/answer-key.ts` (`scienceAnswerKey`), `lib/science/styles.ts` (`getScienceStyles`), `lib/science/output-path.ts` (`checkOutputPath`), and `scripts/print/make-science-lesson-pdf.ts`. `renderScienceDocument(pkg: SciencePackage): Promise<string>` returns the full HTML document. `renderScienceLesson(lesson: ScienceLesson): Promise<string>` returns the fragment of P3-D3. | The tests import these names. Pure parts stay testable without Chrome. |
+| P3-D3 | The renderer uses `Handlebars.create()` and reads `templates/partials/science/` from `process.cwd()`. The folder holds 12 step partials named by step id (`before-you-explore.html` and so on), `shell.html`, `picture.html`, and `answer-key.html`; Green may add helper partials. The fragment holds no DOCTYPE, head, or `<title>`. It starts with one `<style data-science>` block from `getScienceStyles()`, because the wrapper has no CSS hook. The Science CSS is a complete base for the Science classes. It may use `CHIBI_QUEST_TOKENS` for colors. | The Primary registry stays untouched. The Chibi Quest delta is not self-contained. The wrapper owns the title. |
+| P3-D4 | Brand and shell: the header shows `Science Advantage` and holds no `Primary Advantage` and no `Reading Advantage`. There is no translation section anywhere. Fixed labels of the shell and key (`Step`, `Picture`, `Safety`, `Answer Key`, `Answers vary`, and the like) are English only. The document has the body class `look-chibi-quest`, the page size `210mm 285mm` (explicit), `lang="en"`, `type: 'primary'`, and an empty tagline. | Spec (d) and F3. The A4 default of the wrapper is a trap (P3 row RN12). |
+| P3-D5 | The markup hooks of section 7.2.1. Tests read these hooks, never a CSS class. | Green keeps freedom of design. A hook cannot hide in a CSS rename. |
+| P3-D6 | Numbers and letters come from position. Every numbered list prints 1 to n by position and ignores the `number` field: article paragraphs, step 7 questions, match items, fill items, step 11 questions, procedure steps. Options print as A, B, C by position. The match definitions column prints in `definition_order` and is lettered A, B, C by position. Option ids and match ids never print. | Phase 1 and Phase 2 debt: two items can share a `number`. Position numbering makes the printed numbers unique and makes the key agree with the page (N1). |
+| P3-D7 | The answer key follows the hooks of 7.2.1. Order: the graded steps in step order (5, 6, 7, 8, 9, 10, 11). Step 7: each question number and the letter of the option whose id is `answer_option_id`, by position. Step 9: the match items in item order with the letter of the definition of that item (the position of its id in `definition_order`), then the fill items in item order with `answer_word`. Step 11: each `model_answer`, bilingual. Steps 5, 6, 8, 10: the model answer (bilingual) for `model`, or the exact text `Answers vary` for `open`. A step with no graded item has no entry. The key is the last section of the lesson fragment and starts a new page. | Review F2 and spec (d). |
+| P3-D8 | A picture prints as a labeled placeholder box inside the section of its `step`: the text `Picture`, the `slot_id`, and the bilingual caption. It has no `img` element. The `forge_brief` does not print. | Spec (d). The brief is production text. |
+| P3-D9 | The document title (review F10) is `Science Advantage Workbook - Lesson <lesson_number>: <meta.title>` (a title in the form of the Primary template title). `renderScienceDocument` replaces the first `<title>` element of the wrapped HTML after wrapping, with escaped text. The document has exactly one `<title>`. | `meta.title` is the only English title in the package, and the wrapper series name is a series, not a lesson. |
+| P3-D10 | Output location under Option A: the PDFs go to `~/Desktop/handoff/science-p3-b1/pdf/` (`chrome/s01.pdf`, `chrome/s01-repeat.pdf`, and `Science-Advantage-P3-Book-1-Lesson-1_PDFX-1a.pdf`). This is the PM order of 2026-12-04 and it replaces the folder `~/Desktop/print-ready/science/` of the spec. A dated note in `plan.md` records it. The folder moves to `print-ready` only on a later PM word. | The lesson is internal until the license answer. |
+| P3-D11 | The script contract: section 7.2.2. | Spec (d), plan row `PRINT_COMPILE`. |
+| P3-D12 | Print-safe CSS for PDF/X-1a: no `rgba(`, `hsla(`, `opacity`, `box-shadow`, `text-shadow`, `gradient`, `filter`, `backdrop-filter`, or `mix-blend-mode`; no `@import` and no remote `url(`; every `font-family` names only registered static faces; no rule combines a dashed or dotted border with `border-radius` and a background. A write-in row is at least 9 mm high. The test strips CSS comments first. | Lessons-learned 2026-10-20 and 2026-10-02. |
+| P3-D13 | Isolation: a Science render registers no partial and no helper in the global `Handlebars`, uses no partial name of another group, and never calls `clearTemplateCache`. The guard is a global-state test and an output test (section 7.3). | The Primary output must stay byte-equal. |
+| P3-D14 | `PRIMARY_GUARD` (plan row): the Red role writes the probe `measure/runs/science_p3_book1_lesson1_20261204/real-hash.ts` and proves the mechanism at the base. Its model is section 6.7 of the archived strategy. It is a Red file for the freeze rule. | One exact guard, built before Green. |
+| P3-D15 | The Thai draft, the upload, and the Task: section 7.9. | Spec (f), N4, N9. |
+| P3-D16 | The hand-off defaults: section 7.10. | Plan task line. |
+| P3-D17 | Test environment: `science-render.test.ts` runs in the default jsdom environment and reads the output with `DOMParser`. `science-render-cli.test.ts` has `// @vitest-environment node` and spawns `process.execPath` with `['--import', 'tsx', script, ...args]`, `cwd` set to `dashboard/`, and `WORKBOOKS_ROOT` set to a temporary fake repository. No test launches Chrome. | Phase 1 and Phase 2 precedent. |
+| P3-D18 | Fixture additions are additive only: `buildPermutedScienceLesson()` (option ids in reverse of position order, a `definition_order` that is not the identity, duplicate and zero `number` values), `hostileScienceLesson(text)` (every bilingual `en` set to the text), and `buildSciencePackage` stays as in Phase 2. | The Phase 1 and Phase 2 tests import the file. |
+
+#### 7.2.1 Markup hooks (the contract between the tests and the partials)
+
+| Hook | Meaning |
+|---|---|
+| `div.science-lesson[data-lesson-shape="science-12"]` | The root of the fragment. It holds `style[data-science]` first, then the header, the 12 steps, and the key last. |
+| `header.science-lesson-header` with `[data-brand]`, `[data-lesson-number]`, and an `h1` | `[data-brand]` has the exact text `Science Advantage`. The `h1` holds the bilingual lesson title. |
+| `section.science-step[data-step-id][data-step-number][data-step-kind]` | One section for each step, in order. The `h2` of the section holds `[data-step-badge]` (the printed number) and the bilingual title. |
+| `span.bl` with `span.bl-th` then `span.bl-en` | A bilingual field. The DOM order is Thai side first. |
+| `[data-item][data-item-type]` with `[data-item-number]` | A numbered item. `data-item-type` is `paragraph`, `question`, `match`, `fill`, `language`, or `procedure`. |
+| `[data-option]` with `[data-option-letter]`; `[data-definition]` with `[data-definition-letter]` | Options (step 7) and the definitions column (step 9). |
+| `table[data-record-table]` or `[data-record-drawing]`; `[data-write-row]` | Step 6 in `table` or `drawing` mode. A `tbody` row and a step 4 write-in line are `[data-write-row]`. |
+| `[data-safety]` | The safety line of step 5. |
+| `figure[data-picture-slot]` with `[data-picture-label]` | A placeholder box. The label holds `Picture` and the slot id. |
+| `section[data-answer-key]` with `[data-key-step]`, `[data-key-item][data-key-n]`, and `[data-key-part]` | The key. `data-key-part` is `match` or `fill` for step 9. The text of a letter or word item is the letter or word only. |
+
+#### 7.2.2 The script contract (`scripts/print/make-science-lesson-pdf.ts`)
+
+- Usage: `make-science-lesson-pdf.ts <package.json> --out <file.pdf> [--dry-run]`. `--out` is required, and there is no default path. `--help` prints the usage and exits 0.
+- The script loads the package with `loadSciencePackage` (schema only; no snapshot, because the print holds no id), builds the document with `renderScienceDocument`, strips the unpkg script tag, renders it with `renderPagedPdf` and local Paged.js, and writes the PDF. It prints `pages: <n>` and `result: written`.
+- `--dry-run` validates the package and the `--out` path, launches no browser, writes nothing, prints `package: ok`, `out: ok`, `result: dry-run`, and exits 0.
+- `checkOutputPath` resolves `..` and symbolic links through the deepest existing ancestor and compares path segments, not string prefixes. It refuses a path inside the repository (`findRepoRoot()`), and it creates no folder before the check passes.
+- Exit codes: 0 success. 2 for a usage error, a `PackageFileError`, a schema failure, or a refused `--out`. 1 for a render failure. On exit 2, standard output is empty and standard error holds the reason (`path: code` items for a schema failure; no value).
+- Output is ASCII and holds no lesson text and no node id. The script writes only the PDF (and a temporary folder that it removes). It never changes the package.
+
+### 7.3 Red design
+
+Files: `dashboard/__tests__/science-render.test.ts`, `dashboard/__tests__/science-render-cli.test.ts` (new; the plan names the first, and the CLI contract needs its own node-environment file), the additions to `dashboard/__tests__/fixtures/science-fixtures.ts`, and the probe `measure/runs/science_p3_book1_lesson1_20261204/real-hash.ts`. The Red role writes only these files.
+
+**Helpers.** `parse(html)` returns a `DOMParser` document. `steps(doc)` returns the `section[data-step-id]` list. `text(el)` normalizes white space. A number comes from `[data-step-badge]` or `[data-item-number]` text (A3), a title from the `h2`, a letter from `[data-option-letter]`, never from a word of the body (A7).
+
+#### 7.3.1 `science-render.test.ts`
+
+| Group | Asserts | Falsified by |
+|---|---|---|
+| RN1 Structure | 12 `section.science-step` in the order of `SCIENCE_STEP_IDS`. The badge text of step k is k. `data-step-kind` equals the literal kind map. The heading holds the step title (the `en` of the fixture) with `bl-th` before `bl-en`. | MN1 to MN5 |
+| RN2 Bodies | A walk over the fixture lesson finds each bilingual field outside `answer` and `model_answer` (floor: the count measured on the fixture, written in the test). Each field's `en` is in its own step section, inside a `span.bl` whose first child is `bl-th` and whose second child is `bl-en`, and `bl-th` holds the `th` of the fixture. | MN6 to MN8 |
+| RN3 Numbers | The permuted fixture (duplicate and zero `number` values): the printed numbers of paragraphs, step 7 questions, match items, fill items, step 11 questions, and procedure steps are 1 to n in order. The numbers of the key items equal the numbers of the printed questions. | MN9, MN13 |
+| RN4 Letters | Options print A, B, C by position. The definitions column prints the `definition_order` texts in that order, lettered A to E. The match items print in item order. On the permuted fixture (reverse option ids), the letters still follow position. | MN10 to MN12 |
+| RN5 Key structure | `section[data-answer-key]` is the last child of `div.science-lesson`. In the full document, nothing follows it in the body. `data-key-step` ids are exactly `investigate`, `record-data`, `comprehension-check`, `explain`, `vocabulary-practice`, `apply`, `language-questions`, in that order. The key starts a new page (a page-break rule on the section is present in the Science CSS). | MN20 to MN23 |
+| RN6 Key values | The oracle is a hand-made literal for the Phase 1 fixture: step 7 letters `A`, `C`, `A`, `B`. Step 9 match letters by item `1:B 2:D 3:A 4:E 5:C`, and fill words `shadow`, `beam`, `screen`. Step 11 model answers (the `en` of the fixture, `th` first). Steps 5 and 6 `Answers vary`. Steps 8 and 10 the model answer. The same table for the permuted fixture is the literal that the Red role derives by hand. | MN14 to MN19, MN24 |
+| RN7 Key against the page | For each step 7 question, the option whose text equals the text of the correct option (found in the data) carries the printed letter that the key shows. For each match item, the printed definition that equals the definition of that item carries the letter that the key shows. | MN14, MN15 |
+| RN8 Changed reference | One reference is changed per case, in two renders of one process: `answer_option_id` of question 1 (the key letter changes and the other lines stay equal), two entries of `definition_order` swapped (two letters swap), one `answer_word`, one `model_answer`, `open` changed to `model` and back. | MN24 |
+| RN9 Inquiry fields | Step 6 in `table` mode: the header cell count equals `columns.length` and the `[data-write-row]` count equals `rows`. In `drawing` mode: a `[data-record-drawing]` and no table. Step 4: the `[data-write-row]` count equals `rows`. Step 5: one `[data-safety]`, the materials, and the procedure in order. | MN50 to MN52 |
+| RN10 Pictures | Each picture gives exactly one `figure[data-picture-slot]` in the section of its `step`. The label holds `Picture` and the slot id. The caption is bilingual. The document holds no `img` element and no `forge_brief` text. A lesson with no pictures renders. | MN25 to MN28, MN41, MN55 |
+| RN11 Shell and brand | `[data-brand]` text is exactly `Science Advantage`. The document holds neither `Primary Advantage` nor `Reading Advantage`, no `translation-section` element or class, no Thai code point, and no `translation` word in an element class. | MN29, MN30 |
+| RN12 Document | Exactly one `<title>` element, and `document.title` equals the pinned string of P3-D9. Hostile titles (`&`, `<`, a quote, `</title><script>`) equal the raw text and give no `script` element. The body has the class `look-chibi-quest`. The CSS holds `size: 210mm 285mm` and no `210mm 297mm`. `style[data-science]` appears once. Two renders of one package are equal strings. | MN31 to MN35, MN53, MN54 |
+| RN13 Escaping | The hostile lesson (every `en` is `<img src=x onerror=1>` with `&` and quotes): the document has no `img` and no `script` element, and each walked field shows the text literally. | MN36, MN37 |
+| RN14 No leak | The document holds none of: `meta.indicator`, any objective id, `release.label`, `release.knowledge_space_sha256`, the substring `sci.`. No model answer text sits in a step section (only in the key). No option carries a marker of the correct answer (no `checked`, no `aria-checked`, no `data-correct`). | MN38 to MN40 |
+| RN15 Isolation | A Primary fixture (`FULL`, type `primary`, look `chibi-quest`, and type `secondary`) rendered before and after a Science render in one process gives equal strings. The keys of `Handlebars.partials` and `Handlebars.helpers` of the global are equal before and after a Science render. With `vi.resetModules()`: Primary after Science equals Primary alone. | MN42 to MN45 |
+| RN16 CSS safety | `getScienceStyles()` without comments: none of the tokens of P3-D12, every `font-family` name is in the registered face list or a generic family, no dashed or dotted border with `border-radius` and a background in one rule, a write-in row rule of at least 9 mm. | MN46 to MN49 |
+| RN17 Type export | `expectTypeOf` on the return type of `renderScienceDocument` (`Promise<string>`). It runs only under `tsc`. | MN56 (tsc only) |
+
+#### 7.3.2 `science-render-cli.test.ts`
+
+Each row spawns the real script (P3-D17). No row launches Chrome.
+
+| Group | Asserts | Falsified by |
+|---|---|---|
+| RX1 Exit 2 | No argument; an unknown flag; a missing package; a directory; invalid JSON; a package that fails the schema (the message holds `path: code` items and no value); a missing `--out`. Each exits 2 with empty standard output. `--help` exits 0. | MX1, MX2, MX8, MX12, MX13 |
+| RX2 Output path | `--out` inside the fake repository, in a nested folder that does not exist yet, through `..` segments, and through a symbolic link into the fake repository: each exits 2, writes no file, and creates no folder. A sibling folder whose name starts with the fake repository name passes (`--dry-run` exit 0). | MX3 to MX7 |
+| RX3 Dry run | `--dry-run` on a good synthetic package and a good `--out`: exit 0, labels `package: ok`, `out: ok`, `result: dry-run`, no file and no folder created, no browser process. | MX9 |
+| RX4 Hygiene | Output of every run is ASCII, holds no lesson text (a unique marker of a lesson field), and holds no node id of the package. The package, and the folders around it, have equal sha256 and listing before and after. | MX10, MX11, MX14 |
+
+#### 7.3.3 The `PRIMARY_GUARD` probe
+
+The Red role writes `real-hash.ts` (the plan row and section 6.7 of the archived strategy give the inputs, the three variants, the labels, and the control). It runs the mechanism at the Phase 3 base and logs: `cmp before after` exit 0, `real_mismatch: 0`, `real_errors: 0`, `real_cases` equal to 3 times `real_lesson_files`, `real_lesson_files` above 0, a second run that agrees with the first, and the control run that prints a different hash. The probe prints paths and hashes only, never a lesson field.
+
+### 7.4 Mutants the Red role must kill
+
+Each mutant is one edit of the scratch reference (section 7.5). `MN` runs only `science-render.test.ts`, `MX` only the CLI file. The Red log holds one row per mutant ID with the first failing test and a non-zero exit. A grouped line lists its mutants in order, and each gets its own row. A survivor means Red sharpens a test in the same round. A scripted loop makes the families.
+
+| Mutants | Edits | Expected first failure |
+|---|---|---|
+| MN1 to MN5 | a step partial missing; two step partials swapped; badge is the index, not index plus 1; `data-step-kind` wrong; the title `en` not printed | RN1 |
+| MN6 to MN8 | one bilingual field prints `en` before `th`; one prints `th` only; for each of the 12 partials, one field is omitted (family MN8-1 to MN8-12) | RN2 |
+| MN9, MN13 | numbered lists print the data `number`; match items print the data `number` | RN3 |
+| MN10 to MN12 | options lettered by id; options lettered from `B`; the definitions column printed in item order | RN4 |
+| MN14 to MN19 | the key letter comes from the id; the match letters ignore `definition_order`; the fill words follow `word_bank` order; the key prints a model answer for `open`; `Answers vary` omitted; the step 11 `model_answer` omitted | RN6, RN7 |
+| MN20 to MN23 | the key entries are not in step order; an element follows the key; the key sits before the last step; the key has an entry for step 1 (a step with no graded item) | RN5 |
+| MN24 | the key is cached across renders | RN8 |
+| MN25 to MN28 | a picture box omitted; a box in the wrong step; a box prints an `img`; the label lacks the slot id | RN10 |
+| MN29, MN30 | the header says `Primary Advantage`; a translation section is present | RN11 |
+| MN31 to MN35 | the title replacement skipped (the title reads `Reading Advantage Workbook - ...`); two `<title>` elements; the title not escaped; `pageSize` omitted (A4); the look is `classic` | RN12 |
+| MN36, MN37 | one partial uses `{{{ }}}`; a helper returns `SafeString` for text | RN13 |
+| MN38 to MN41 | a model answer sits in a step body; the correct option is marked; an objective id is in a data attribute; the `forge_brief` prints | RN14, RN10 |
+| MN42 to MN45 | the renderer registers a global partial `science/...`; a global helper; a partial named like a Primary partial; it calls `clearTemplateCache` | RN15 |
+| MN46 to MN49 | the CSS has `rgba(`; has `box-shadow`; names an unregistered font; has a dashed border with radius and background | RN16 |
+| MN50 to MN52 | the table prints the wrong row count; `drawing` mode prints a table; step 4 ignores `rows` | RN9 |
+| MN53, MN54 | the markup holds a time or random value; the CSS block is emitted twice | RN12 |
+| MN55 | a lesson with 0 pictures throws | RN10 |
+| MN56 | the return type of `renderScienceDocument` changes | `PROJECT_TSC` only |
+| MX1 to MX2 | a usage error exits 1; a missing `--out` is accepted | RX1 |
+| MX3 to MX7 | `--out` inside the repository is accepted; the containment uses a string prefix; skips symbolic links; skips `..`; a folder is created before the refusal | RX2 |
+| MX8 | the schema check is skipped | RX1 |
+| MX9 | `--dry-run` writes a file or starts a browser | RX3 |
+| MX10, MX11 | the output holds lesson text; the output holds a non-ASCII character | RX4 |
+| MX12 to MX14 | `--help` exits 2; an unknown flag is accepted; the script writes into the package | RX1, RX4 |
+
+### 7.5 Red proof protocol
+
+Section 3.5 holds, with these changes.
+
+1. The Red role writes only the files of section 7.3. `git diff --name-only <phase_base_sha> HEAD -- dashboard` lists exactly the two test files and the fixture. The fixture diff has no deleted line. The probe sits under `measure/`.
+2. Red at the base: `RED_TEST_COMMAND` exits non-zero. Each file fails at suite level (an unresolved import of `lib/science/render`, `answer-key`, or `styles`, or a missing script). The log lists any row that passes at the base. Only the read-only rows of RX4 may pass.
+3. Reference proof: a scratch copy of `dashboard/` under `~/.cache/sci-p3-red/`. The reference adds `lib/science/render.ts`, `answer-key.ts`, `styles.ts`, `output-path.ts`, the partial folder, and the script. It is never committed. `RED_TEST_COMMAND` in the scratch exits 0 with no skipped test.
+4. Mutants of section 7.4, one edit at a time, `--bail=1`, each against its own file. Partial mutants edit the scratch partials. Each exits non-zero.
+5. The `PRIMARY_GUARD` probe proves its mechanism (section 7.3.3), and the reference render leaves `real_mismatch` at 0.
+6. `PROJECT_TSC` at the Red commit exits non-zero. Every error comes from an unresolved import or a missing export of the new modules (TS2305, TS2307, TS2339, TS2724). The log lists the codes and files.
+7. `THAI_GREP`, `ASCII_GREP`, and `RELEASE_LEAK_CHECK` with `--cached` pass before the commit.
+8. One commit by explicit path: `measure(red): science P3 lesson 1 Phase 3 tests (track_id: science_p3_book1_lesson1_20261204)`.
+
+### 7.6 Commands and gates
+
+`RED_TEST_COMMAND` and `GREEN_TEST_COMMAND` of Phase 3 (`plan.md` now names two files; one `HEAVY` wrapper at a gate):
+
+```
+cd dashboard && CI=true npx vitest run __tests__/science-render.test.ts __tests__/science-render-cli.test.ts --maxWorkers=1
+```
+
+Window excludes. While the Phase 3 Red window is open, a `PROJECT_TESTS` run adds these flags and names them in its log:
+
+```
+--exclude '__tests__/science-render.test.ts' --exclude '__tests__/science-render-cli.test.ts'
+```
+
+The Red gate does not run the full suite. The Green gate runs it with no `--exclude`.
+
+Scoped lint (the Green gate, in `dashboard/`, `.ts` paths only):
+
+```
+npx eslint --max-warnings 0 lib/science/render.ts lib/science/answer-key.ts lib/science/styles.ts lib/science/output-path.ts scripts/print/make-science-lesson-pdf.ts __tests__/science-render.test.ts __tests__/science-render-cli.test.ts __tests__/fixtures/science-fixtures.ts
+```
+
+| Gate | Passes when |
+|---|---|
+| Red gate | Section 7.5, items 1 to 7, hold. The mutant table is complete and every row is non-zero. |
+| Green gate | `GREEN_TEST_COMMAND` exits 0 with no skipped test. `PROJECT_TESTS` exits 0 with no `--exclude`. `PROJECT_TSC` exits 0. `PROJECT_LINT` equals the base list of section 2.1, and the scoped lint exits 0. The guards of section 7.7 pass, with `PRIMARY_GUARD` giving `real_mismatch: 0`. `PACKAGE_CHECK` exits 0 on the real package. `git diff --stat <red_sha> <green_sha> -- <the 2 test files, the fixture, and the probe>` lists 0 files. |
+| Closeout (manual verification task) | The Green gate commands exit 0 at the head. The `PRINT_COMPILE` labels, the `LOOK_CHECK` result, the Thai Task id (or its `[b]` reason), the hand-off receipt, and the review pass logs are recorded by path. |
+
+### 7.7 Guards that run in Phase 3
+
+- **`SCHEMA_DIFF_GUARD`** (plan row; `<track_base_sha>` is `19de6eff`). Commands 1 to 3 and the F11 control as in section 3.7, at the Green gate. Command 3 now holds the whole track write set, and the new folder `dashboard/templates/partials/science` and the new files under `dashboard/lib/science` and `dashboard/scripts` are inside it.
+- **`PRIMARY_GUARD`** (plan row; exact inputs): the list file from `git ls-files -- 'primary/*workbook.json' 'secondary/*workbook.json'`, written once. The probe `real-hash.ts` renders each file with `renderLessonTemplate` in the fixed variant order primary, secondary, chibi-quest. Before: `git archive 19de6eff dashboard/lib dashboard/templates dashboard/package.json dashboard/tsconfig.json` into a scratch folder with `node_modules` linked, run with `cwd` set to its `dashboard/`. After: the same probe in `dashboard/` at HEAD. Pass: `cmp` exits 0, `real_errors` is 0, `real_cases` equals 3 times `real_lesson_files`, `real_lesson_files` is above 0, every output length is above 10000, and the Thai grep of both outputs finds 0 hits. Control: a third run appends one ASCII character to one title in memory and must print another hash. The new partial folder is ignored by the Primary renderer, so the outputs stay equal.
+- **`PHASE12_FROZEN`**: `git diff --stat <phase_base_sha> HEAD -- dashboard/lib/workbook-schema.ts dashboard/lib/science/release.ts dashboard/lib/science/package.ts dashboard/lib/science/checks.ts dashboard/scripts/science-release-snapshot.ts dashboard/scripts/check-science-package.ts 'dashboard/__tests__/science-lesson-schema.test.ts' 'dashboard/__tests__/science-release-snapshot*.test.ts' 'dashboard/__tests__/science-package-*.test.ts'` prints nothing. Control: the same command in a scratch repository where one of those files has a changed line prints a line. A Phase 1 or Phase 2 defect that Green finds goes to the orchestrator.
+- **`PHASE3_WRITE_SET`**: `git diff --name-only <phase_base_sha> HEAD -- . ':(exclude)measure'` lists only: the two test files, the fixture, `dashboard/lib/science/render.ts`, `answer-key.ts`, `styles.ts`, `output-path.ts`, `dashboard/scripts/print/make-science-lesson-pdf.ts`, and files under `dashboard/templates/partials/science/` (at least the 15 named in P3-D3). A gap test file needs a dated plan note. Control: the same command with an extra file in a scratch repository lists it. The fixture has no deleted line (`git diff --numstat`, awk form of section 3.7).
+- **`RELEASE_LEAK_CHECK`** (plan row, with control and `--cached` form), `PACKAGE_PATHS` (section 4.7), and `PDF_PATHS`: `git status --short | grep -ciE 'science.*\.pdf|look-page|page-[0-9]+\.png|real-package'` prints 0, and `git ls-files | grep -ciE 'science.*\.pdf|look-page'` prints 0. Control: `printf 'x/science-a.pdf\n' | grep -ciE 'science.*\.pdf|look-page|page-[0-9]+\.png|real-package'` prints 1.
+- **`THAI_GREP`** and **`ASCII_GREP`** (plan text, with controls). The handoff counts: `grep -rcP` on `~/Desktop/handoff/science-p3-b1/snapshot` and `package`, and `grep -cP` on `slots.txt`: every count 0. The Thai check sheet lives outside this folder (P3-D15) and is the only place with Thai.
+- **Review A commands** (each with its control): skipped tests and media calls as in section 4.7, with the Phase 3 files; file writes: `git grep -n -I -E 'writeFile|appendFile|mkdir|createWriteStream|rmSync|unlinkSync|renameSync' HEAD -- dashboard/lib/science/render.ts dashboard/lib/science/answer-key.ts dashboard/lib/science/styles.ts` prints nothing (control: the same pattern with `-c` on `dashboard/scripts/print/make-science-lesson-pdf.ts` counts 1 or more); `TRIPLE_GREP`: `git grep -n -F '{{{' HEAD -- dashboard/templates/partials/science` prints nothing (control: the same pattern with `-c` on `dashboard/templates/partials/primary/vocabulary-practice.html` counts 1).
+
+### 7.8 `PRINT_COMPILE` and `LOOK_CHECK` (route: Claude)
+
+#### 7.8.1 `PRINT_COMPILE` (one heavy-run, amended from `Route: any`)
+
+The role reads the real package, so the route is Claude (P3-D10 gives the folder). It never prints PDF text. A scratch script prints labels only.
+
+1. Preflight, with labels: `PACKAGE_CHECK` exit 0 with `result: pass`. `make-science-lesson-pdf.ts <package> --out <chrome pdf> --dry-run` exit 0. `ss -ltn` shows 0 listeners on port 3127.
+2. One `HEAVY` job runs a scratch script `~/.cache/sci-p3-print/job.sh` with `set -e`, in `dashboard/`: (a) the print script writes `~/Desktop/handoff/science-p3-b1/pdf/chrome/s01.pdf`; (b) `make-pdfx.ts` converts it to `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-1_PDFX-1a.pdf`; (c) `make-pdfx.ts <that file> --check`; (d) the print script writes `chrome/s01-repeat.pdf`. The folders `pdf/` and `pdf/chrome/` are outside the repository. No port opens, because Chrome loads a `file://` URL.
+3. Labels, each from `pdfinfo`, `pdffonts`, and `pdftotext` through a scratch script:
+   - `pages: <n>` and `page_size_ok: yes` (every page 595.28 x 807.87 pt within 2 pt, from `pdfinfo -f 1 -l <n> -box`).
+   - `chrome_type3: 0` (the Chrome PDF, before conversion), `pdfx_type3: 0`, `pdfx_fonts_embedded: yes`, `make_pdfx_check_exit: 0`.
+   - `title_ok: yes` for both PDFs: the `Title:` line holds `Science Advantage` and neither `Primary Advantage` nor `Reading Advantage` (review F10).
+   - `titles_found: 12` and `titles_in_order: yes`: the `title.en` of each step, read from the package by the script, found in order in the text of the PDF/X file.
+   - `key_heading_count: 1` and `key_start_page` equal to `pages` (the answer key is on the last page). A key that needs two pages is a Green layout fault to fix in the same round.
+   - `thai_chars: 0` and `pdf_node_ids: 0` (no string of the form `sci.` with two more dotted segments) in the text.
+   - `th_markers: <n>` equal to the `slots` label of `PACKAGE_CHECK` (`th_markers_equal_slots: yes`). Every bilingual field prints once, so a missing slot is a wrong output.
+   - `pdf_sha256`, the file size, `repeat_text_equal: yes` and `repeat_pages_equal: yes` (the `pdftotext` outputs of the two Chrome PDFs are equal by `cmp`, and the page counts are equal). A repeat render that is not cheap goes to `measure/tech-debt.md` instead.
+   - `pdf_paths_in_repo: 0` (`PDF_PATHS`) and `port_3127_closed: yes` after the job.
+4. The log holds labels, counts, hashes, and paths. It holds no lesson text and no node id.
+
+#### 7.8.2 `LOOK_CHECK` (one vision pass)
+
+- Input: the PDF/X-1a file that `PRINT_COMPILE` passed. `pdftoppm -r 110 -png <file> ~/.cache/sci-p3-look/page` writes the images outside the repository. They hold the lesson text and never go into a commit.
+- One Claude review role looks at every page image once, with the checklist of spec (e): the 12 steps in order with the right numbers; no clipped or overlapping text; every placeholder box has its label; every write-in area has room to write; the Thai slot markers are visible and before the English; the answer key is last. It also checks that the header reads `Science Advantage` and that no page is blank.
+- The result file `measure/runs/science_p3_book1_lesson1_20261204/look-check.md` has a table with one row for each page (page number, step numbers seen, finding ids or `ok`, blocking yes or no) and the label `pages_listed` equal to `pages`. It holds findings by page and step number, no lesson text, and no node id.
+- Blocking (a wrong output): a missing or misplaced step; a wrong step number; clipped or overlapping text; a placeholder box without its label; a slot marker that is missing or after the English; the answer key not last; a blank page; a write-in area with no height. Everything else (spacing, taste, an orphan heading, a tight write-in area) goes to `measure/tech-debt.md`.
+- One fix round. For a blocking finding, the role fixes the package (then `PACKAGE_CHECK` runs again and the new package sha256 is recorded) or the partials and CSS (then `GREEN_TEST_COMMAND`, `PHASE12_FROZEN`, `PHASE3_WRITE_SET`, and `PRIMARY_GUARD` run again). `PRINT_COMPILE` runs again. The role looks only at the changed pages: the pages whose `pdftotext` hash differs from the first compile (label `changed_pages`) and their neighbours. A blocking finding that remains becomes a `[b]` line with its reason and a debt row. The card goes on.
+- If the fix changes the meaning of package text, the Claude content review of section 4.8 reads the changed items inside the same review pass.
+
+### 7.9 The Thai draft, the upload, and the Task (route: Claude, one round)
+
+**Preconditions (labels in the log).** (1) The look check has no open package finding. (2) `PACKAGE_CHECK` on the current package: exit 0, `result: pass`, and `slots: <n>` with n above 0 (review note N4: slots mode accepts an empty object, so the check comes first). (3) `SLOT_LIST` runs again now into `slots.txt`, because the look fix can change the package: the line count equals n, the Thai count is 0, and the log records `package_sha256` and `slots_sha256`. (4) The sheet uses only this `slots.txt`.
+
+**The sheet.** The folder is `~/Desktop/handoff/science-p3-b1-l1-thai-<date>/`. It is outside `science-p3-b1/`, so the zero-Thai counts of that folder stay true. It holds two files.
+
+- `check-sheet.tsv`: UTF-8, LF, tab-separated, one header line (`path`, `hint`, `english`, `thai_draft`, `thai_alt`, `note`), and one row for each slot of `slots.txt`, in its order. `path`, `hint`, and `english` are copied unchanged. `thai_alt` holds a full translation for `lesson.steps[2].paragraphs[0..3].text` only (there `thai_draft` is the short support line), and is empty elsewhere. `note` is an ASCII code of the review advice (`D12a` to `D12g`) or empty.
+- `MANIFEST.txt` (handoff README rule 2): the source (repository `Workbooks`, the HEAD sha, `package_sha256`, `slots_sha256`), the files with their sha256, the date, the sender, and the slot count. It holds no release label and no node id.
+
+**Drafting rules** (Daniel decides the open items). Thai-first classroom instructions for P3 pupils (D5). English science words and quoted target words stay in English (D5, D12e). Numbers and counts of the English stay (D12d). A fill sentence gets a hint that does not translate the blank (D12a). One Thai term for a word, in step 2 and step 9 (D12f). Options stay short (D12c). Match definitions get a draft marked `D12b` for Daniel. Paragraphs follow D12g. The role never changes the English and never edits the package. Applying the Thai is a later card.
+
+**Checks** (a scratch script, labels only): `sheet_rows` equals the `slots` label; `paths_equal: yes` (paths equal the `slots.txt` paths in order, no duplicate); `english_equal: yes`; `thai_filled: yes` (each `thai_draft` has a Thai code point and no `[TH:`); `thai_alt_rows: 4`; `node_ids_in_sheet: 0`. After the task, `THAI_GREP` finds 0 in the repository.
+
+**Upload and Task (default: the role does both once, with the tools that exist).** The plan and spec (f) assign one upload and one Task for Daniel.
+
+1. Duplicate guard (read-only): `~/Desktop/advantage-pr/scripts/jobs/tasks-open` lists no open task with the title start `Thai check: Science P3 Book 1 lesson 1`. Label `existing_thai_task: 0`.
+2. Upload: `~/Desktop/advantage-pr/scripts/jobs/drive-review "Science P3 Book 1 lesson 1 Thai check" ~/Desktop/handoff/science-p3-b1-l1-thai-<date> --json`. It prints the folder link and one link for each file. The log records `drive_folder_link` and `drive_files: 2`.
+3. Task: `jobslib.tasks_send(cfg, title, notes, due=<RFC 3339, 3 days later>, parent=None, gate="thai")`, run once with `python3` from `~/Desktop/advantage-pr/scripts/jobs` (`cfg` from `jobslib.load_config()`). The title is `Thai check: Science P3 Book 1 lesson 1 (<n> slots), by <MM-DD>`. The notes hold the Drive folder link, one line that names the `note` column, and the counts. They hold no lesson text and no node id. After an error, `tasks-open` runs first, and an existing task is used and never sent again. The Task id goes into the plan line.
+4. Fallback (the PM default): if a tool is missing or fails twice with no result, the role does not loop. It writes `[b] deferred:thai` with the reason. The orchestrator reports the folder path to the PM for the Drive link and the one Task.
+
+### 7.10 The hand-off to the PM
+
+The orchestrator sends it through the PM session. A role (route any) drafts the text into `measure/runs/science_p3_book1_lesson1_20261204/handoff-pm-p3.md`: labels, counts, hashes, and paths only, no lesson text, and no real id other than the pin. It holds:
+
+1. The Mastery request (what, why, done when, date needed). What: vocabulary nodes of strand 1 for the 8 key words of lesson 1 (the words are in the internal package). Why: the Key Vocabulary and Vocabulary Practice steps tag only the indicator, and the words stay untagged (gap F12). Done when: a later release lists those nodes. Default date needed: 2027-01-09, six days before the Science stop-rule date of the capacity note (2027-01-15, an internal date).
+2. The path of the PDF/X-1a file, its sha256, and its page count. The folder is `~/Desktop/handoff/science-p3-b1/pdf/` (P3-D10), not `print-ready`.
+3. The license question of the plan line, with Option A in force. The lesson and the snapshot go public only after the answer.
+4. The Thai Task id and the Drive folder link, or the fallback.
+5. The "facts changed" list. Default: none. Candidate: the PDF sits in the handoff folder, not in `print-ready`.
+
+The orchestrator records the PM receipt word for word in the plan line (lessons-learned, 2026-11-09).
+
+### 7.11 Project memory
+
+`measure/tech-debt.md` and `measure/lessons-learned.md` hold exactly 50 lines each. The memory role merges and never drops a fact.
+
+- `tech-debt.md`: merge the two existing rows of this track (Phase 1 and Phase 2) and the Phase 3 items into one row of this track id, numbered by phase. Keep the file at 50 lines or less.
+  - Phase 3 items: the non-blocking findings of the review pass and the look check.
+  - The open style defaults: the identity `definition_order` makes the match a copy task (D1).
+  - Review F7: field types beyond P1-D5 stay open.
+  - The repeat render, if it did not run.
+  - The fixed English labels of the shell, which a later card makes bilingual.
+  - The Phase 3 debt candidates of section 5.
+- `lessons-learned.md`: one merged entry for this track, and two older lines merged to make room. Topics:
+  - The Science shape: strict, additive, an explicit answer reference for every graded item, the key by position.
+  - The internal snapshot pattern: Option A, the handoff folder, a script that refuses a path inside the repository, the `th-primary` leak pattern, the one-segment domain id.
+  - A checker whose rows read the raw JSON, so a strict schema cannot hide a skipped row.
+  - The Thai slot rule: `[TH: hint]`, `th` first, the slot list only after a passing check.
+  - The shared wrapper writes the brand into the document title, and an isolated Handlebars environment needs a global-state test.
+- Each file has 0 Thai characters, no real id other than the pin, no test count, and no lesson text.
+
+### 7.12 Fixtures, mocks, live behavior, and guardrails
+
+- Fixtures are synthetic and ASCII. There is no mock. The render rows run the real renderer, the real partials, and the real wrapper. The CLI rows run the real script without Chrome. Chrome runs only in `PRINT_COMPILE`.
+- Live behavior: RN1 to RN15 on the real render. Artifact checks: the greps, the diff guards, the scoped lint, and RN16 (a string check of the CSS: it proves that the forbidden tokens are absent, not that the PDF/X-1a conversion works; `make-pdfx.ts --check` proves that). Compile-time check: RN17 under `PROJECT_TSC` only.
+- Not proven by a test: the page layout (the look check), the embedded fonts (`pdffonts`), and the PDF/X-1a conversion (`PRINT_COMPILE`).
+- Guardrails: the Primary templates, partials, renderer, wrapper, and `lib/lesson-package` do not change (`SCHEMA_DIFF_GUARD` command 2). Science code never imports `primary_template.html`, a Next.js module, or a media module. `render.ts`, `answer-key.ts`, and `styles.ts` write no file. The partial folder is read from `process.cwd()`, which is right for the script and the tests. A later route that uses the renderer must find the folder as `lib/lesson-package/files.ts` does.
+- Changed-contract risks: the markup hooks, the exact key texts (`Answers vary`), the `th`-first order, the title string, and the PDF folder. Phase 3 is the last phase, so the risk is a later card that applies Thai to the slots: a Thai `th` still prints first, and the Thai fonts are in the print font faces.
+
+### 7.13 Anti-pattern coverage (Phase 3)
+
+| ID | Defense in Phase 3 |
+|---|---|
+| A3 | Numbers come from the badge and item-number elements, not from "any digit". The key oracle is a hand-made literal. `th_markers` equals the `slots` label by integer comparison. The `PRIMARY_GUARD` labels are labeled integers. The walk floors are measured integers. |
+| A4 | Every walk and loop has a floor. The permuted fixture and the reversed option ids make a position-derived letter differ from an id-derived one. A skipped partial field, a skipped picture, and a skipped key entry each kill a row. The Red log names rows that pass at the base. No `it.skip`, `it.todo`, `skipIf`, `.only`, or `it.fails`. |
+| A5 | A task becomes `[x]` only with its SHA and an exit code. The PDF is not called "checked" without the `PRINT_COMPILE` labels, and not "looked at" without `look-check.md` listing every page. `plan.md` holds no count. |
+| A6 | No claim of "print-ready", "published", or "Thai approved". The PDF stays in the handoff folder. The Thai draft is a draft until Daniel answers. |
+| A7 | The title row reads the `<title>` element, because the brand also sits in the header. Brand rows read `[data-brand]`, not the page text. The leak rows read exact ids and the `sci.` pattern, each with a control. The `{{{` grep has a control. |
+| A9 | No test reads `measure/tracks`, a handoff folder, the real package, a PDF, or a page image. |
+| A2, A10 | Not applicable. A1 and A8 are retired. The catalog holds no A11 entry. |
+
+### 7.14 Review applicability (Phase 3)
+
+One review pass covers the following (light gates). Only a wrong-output finding blocks.
+
+| Review | Applies | Scope |
+|---|---|---|
+| A (record and spec accuracy) | Yes | The plan evidence, the Red log (reference proof, mutants, probe), the guards of section 7.7, the freeze of Phases 1 and 2, the no-hard-coding check (Green holds no value taken from a fixture), the `look-check.md` coverage (every page listed), and the `PRINT_COMPILE` labels. |
+| Security (B) | Narrow | The escaping of every field in the partials (RN13 and `TRIPLE_GREP`), the title escaping, the `--out` containment (`..`, symbolic links, sibling prefix, no folder created), no node id or label in the PDF, no write outside the output path, no real data in a committed file or a log, and the handoff and Drive actions of section 7.9 (one upload, one Task, no other recipient). |
+| UX/API (C) | Yes | The render API of P3-D2, the hooks, the key text and order, the document title, and the CLI exit codes and labels. |
+| Browser | No | No browser tool. The look check is the visual review of the printed pages. |
+| Adversarial testing | No separate role | The hostile rows are in Red (RN12 to RN15, RX2). |
+| Content review | Only on a text change | If the look fix changes package text, a Claude role applies the blocking set of section 4.8 to the changed items. |
+
+### 7.15 Roles and routes (Phase 3)
+
+| Task | Route | Rule |
+|---|---|---|
+| Red | any, a family different from Green (so not Claude) | Synthetic and ASCII. It opens: the spec, the plan, this file, `lib/science/*`, the Science block of `workbook-schema.ts`, `lib/workbook-document-wrapper.ts` and `lib/document-wrapper/*` (0 Thai), `lib/template-renderer.ts`, the Primary partial folders (0 Thai), the existing tests, and the fixtures. It never opens `primary_template.html` (1 Thai line), a handoff folder, the release, the package, a PDF, or a page image. It runs the Thai filter first on any other file. |
+| Green (renderer, partials, CSS, key, script) | Claude (the plan) | May read `primary_template.html` for class vocabulary only. Writes no Thai. Tests with the synthetic package only. Never opens the real package. |
+| `PRINT_COMPILE`, `LOOK_CHECK`, the Thai draft, the upload and Task | Claude | They read the real package, the PDF, and the slot list. |
+| Hand-off text | any | Labels only. The orchestrator sends it. |
+| Green gate | any | Commands on synthetic files. `PRIMARY_GUARD` prints hashes only. The handoff greps print counts. |
+| Project memory | any | Labels only. |
+| Review pass: A, B, C | any independent role | Reads logs and the committed diff. Never opens the real package or the PDF text. |
+
+A non-Claude role never opens: the release folder, a handoff folder, a week file, a Primary lesson, `primary_template.html`, `lib/lesson-package/checks.ts`, or `lib/lesson-package/reading-objectives-l1-6.snapshot.json`.
+
+### 7.16 phase_base_sha capture point
+
+- `5642fcd1` is the role base. It predates the strategy commit. Never embed it as the phase base.
+- This role commits `test-strategy.md`, `plan.md`, and its log in one commit. The orchestrator runs `git rev-parse HEAD` right after it lands, with no other commit between.
+- That value is `phase_base_sha` of Phase 3. The orchestrator writes it into the Phase 3 heading as `[phase_base_sha: <sha>]`. It is immutable, and the heading edit changes `plan.md` only.
+- The capture comes before the Red role edits a file outside `measure/`.
+- `track_base_sha` stays `19de6eff` for `SCHEMA_DIFF_GUARD` and `PRIMARY_GUARD`.

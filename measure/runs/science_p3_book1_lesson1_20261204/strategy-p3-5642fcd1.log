@@ -1,0 +1,71 @@
+Measure strategy role, Phase 3, track science_p3_book1_lesson1_20261204
+Date: 2026-12-04. Role base: 5642fcd1 (git rev-parse HEAD; Phase 2 accepted: phase-acceptance-p2-88cc0bc8.json PASS, checkpoint 16258713, records 5642fcd1). Route: claude-agent/sonnet#xhigh.
+Output: measure/tracks/science_p3_book1_lesson1_20261204/test-strategy.md (section 7 is now the full Phase 3 section; sections 1, 5, 6 updated). Amended: plan.md.
+
+Read first: spec.md, plan.md, the Phase 1 and Phase 2 sections of test-strategy.md, phase-acceptance-p2-88cc0bc8.json, review-content-p2-88cc0bc8.json (D12), the Phase 2 row of measure/tech-debt.md, and section 6.7 of the archived strategy of advanced_layout_component_customization_20260408.
+
+Probe facts (labels; strategy section 7.1 holds the full list):
+- print wrapper: wrapSingleLessonDocument forces lessonsOnly, defaults to A4 unless pageSize is set, and writes the title as <brandName(type)> Workbook - <series> (workbook-document-wrapper.ts:45). Only utils.ts holds the strings Primary Advantage and Reading Advantage; the head title is the only caller that lessonsOnly reaches.
+- the Chibi Quest CSS is a delta on the classic template CSS, not self-contained: the Science markup needs its own base CSS.
+- the Primary renderer uses the global Handlebars (registerHelper, registerPartial for primary, secondary, shared; module caches). The Primary template output is a whole HTML document with its own title. Handlebars.create() gives an isolated environment.
+- only primary_template.html holds Thai (1 line); the partial folders and lib/document-wrapper hold 0. {{{ appears in templates/partials/primary/vocabulary-practice.html (the control for the triple-stache grep).
+- renderPagedPdf loads a file URL: no server, no port. System tools present: Chrome, pdfinfo, pdffonts, pdftotext, pdftoppm, pdfimages, gs, unzip; the ICC profile is cached; no listener on port 3127.
+- make-pdfx.ts takes the PDF title from the Title field of its input, and converts a Type 3 font to outlines unless --keep-fonts: PRINT_COMPILE checks the Chrome PDF fonts first.
+- the real package (labels): 12 steps, 88 slots, 4 fill sentences with a blank run, 8 match items in identity order, 3 pictures (steps 1, 3, 5), step 6 table mode with 4 columns and 6 rows, step 4 with 4 rows, steps 5 and 6 answers open, steps 8 and 10 model.
+- fixture: option ids a, b, c in position order; answer ids a, c, a, b; match ids m1 to m5 with definition_order m3, m1, m5, m2, m4; fill answers shadow, beam, screen. A permuted builder is needed to kill an id-derived letter.
+- 73 real Primary and secondary lesson files for PRIMARY_GUARD.
+- Thai hand-off tools exist: scripts/jobs/drive-review (uploads a directory to a dated Asset requests sub-folder and prints links), jobslib.tasks_send (one Google Task, gate names the human gate), scripts/jobs/tasks-open (read-only list). Precedent: the Storytime unit 2 Thai check of 2026-11-25.
+- memory files: tech-debt.md and lessons-learned.md hold exactly 50 lines each.
+
+Design findings that shaped the decisions:
+1. N1: the schema does not make question numbers unique, and style-numbering only warns. P3-D6: every numbered list prints by position, and the key and the option letters follow position. A permuted fixture (reverse option ids, non-identity definition_order, duplicate numbers) kills an id-derived letter and a data-number print.
+2. F10: the renderer replaces the first title element after wrapping; the title is Science Advantage Workbook - Lesson <n>: <meta.title>. A row reads the title element (the brand is also in the header), and PRINT_COMPILE reads the Title field of both PDFs.
+3. Isolation: a global-state test (Handlebars.partials and Handlebars.helpers) and an output test, in both module orders.
+4. N4: the Thai draft first runs PACKAGE_CHECK and runs SLOT_LIST again after the last package change, because the look fix can change the package.
+5. PRINT_COMPILE: th_markers equal to the slots label proves that every slot prints once; chrome_type3 is read before the conversion; the key must start on the last page; the PDF holds no node id.
+6. The dashboard/AGENTS.md block that appeared during this turn is the auto-loaded Next.js note. This role writes no Next.js code and did not stage the file.
+
+Decisions (defaults; strategy section 7.2):
+P3-D1 order. P3-D2 modules and exports (render.ts, answer-key.ts, styles.ts, output-path.ts, the script). P3-D3 isolated Handlebars, 12 step partials plus shell, picture, and answer-key partials, own CSS in one style block. P3-D4 brand and shell, English-only fixed labels, no translation section. P3-D5 markup hooks (data attributes). P3-D6 numbers and letters by position. P3-D7 the answer key content and order. P3-D8 the placeholder box. P3-D9 the title string. P3-D10 the PDF folder (handoff pdf/, PM order of this phase, replaces print-ready/science of the spec). P3-D11 the script contract (--out required, --dry-run, checkOutputPath). P3-D12 print-safe CSS. P3-D13 isolation rules. P3-D14 the PRIMARY_GUARD probe is written and proven by Red. P3-D15 the Thai draft (section 7.9). P3-D16 the hand-off (section 7.10). P3-D17 test environment. P3-D18 additive fixture builders.
+
+Guard event: none in this role. No plan task was marked [~] by this role. The measure-guard banner at the start named the Phase 3 Red task as the next task; this role writes strategy files under measure/ only and no product file.
+Edits went through the edit tool, python scripts that write only files under measure/, and cat heredocs into ~/.cache/tmp (scratch).
+
+Commands run (read-only on the repository): git rev-parse, git log, git diff, git grep with controls, tsx -e probes (fixture values), python3 -I (real package labels: counts only, release key names), gws --help and gws schema (read-only), ls and grep on ~/Desktop/advantage-pr/scripts/jobs. No vitest test, no lint, no tsc, no Chrome run, no upload, and no Task call in this role.
+
+Counts of the committed files: 0 Thai lines in each; test-strategy.md has 0 non-ASCII characters. Table check: 36 tables, 0 column mismatches. Mutant ids of Phase 3: 70 defined (MN1 to MN56 and MX1 to MX14); every id a row names is defined, and every defined id is named by a row.
+
+facts_changed: none. No price, date, status, number, or name moved. One default for the PM: the Phase 3 PDFs stay in the handoff folder, not in print-ready (spec text names print-ready/science).
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 3: Print compile, look check, Thai draft, and closeout
+role_base_sha: 5642fcd1
+commits: one commit, `measure(strategy): science P3 lesson 1 Phase 3 strategy (track_id: science_p3_book1_lesson1_20261204)`. Its SHA cannot sit in a file of that commit. It is the output of `git rev-parse HEAD` right after the commit, and it is in the final message of this role.
+tests_run: none (probes only). Greps with controls at the base.
+files_changed: measure/tracks/science_p3_book1_lesson1_20261204/test-strategy.md; measure/tracks/science_p3_book1_lesson1_20261204/plan.md; measure/runs/science_p3_book1_lesson1_20261204/strategy-p3-5642fcd1.log
+plan_updates: Phase 3 RED_TEST_COMMAND and GREEN_TEST_COMMAND name 2 files (new science-render-cli.test.ts); PRIMARY_GUARD names the Red probe; PRINT_COMPILE uses the handoff pdf folder, the Claude route, and the labels of strategy 7.8.1; LOOK_CHECK names its design; the routes bullet adds PRINT_COMPILE and the Thai draft; a dated note records the PDF folder; the Phase 3 task lines name rows, decisions, hooks, the confirmed title, and the Thai draft design; the hand-off line names the handoff pdf path and the drafting role; the Green gate adds the Phase 3 guards; the memory task names the merge; the manual verification names the review pass parts. No task state changed. No test count in plan.md.
+known_failures: none in this role. Base known failure (not run here): npm run lint exits 1 with the 6-problem base list of strategy section 2.1.
+risk: Phase 1 medium (accepted); Phase 2 medium (accepted); Phase 3 high; none critical
+reviews_phase_3: Review A yes; security (B) narrow (escaping, --out containment, no node id in the PDF, one upload and one Task); UX/API (C) yes (render API, hooks, key text, title, CLI exit codes); browser no (the look check is the visual review); adversarial no separate role; content review only if the look fix changes package text
+anti_patterns: A3, A4, A5, A6, A7, A9 defended in strategy section 7.13; A2 and A10 do not apply; A1 and A8 are retired; the catalog holds no A11 entry
+red_test_command: cd dashboard && CI=true npx vitest run __tests__/science-render.test.ts __tests__/science-render-cli.test.ts --maxWorkers=1
+green_test_command: cd dashboard && CI=true npx vitest run __tests__/science-render.test.ts __tests__/science-render-cli.test.ts --maxWorkers=1
+window_excludes: --exclude '__tests__/science-render.test.ts' --exclude '__tests__/science-render-cli.test.ts' (only on a PROJECT_TESTS run while the Phase 3 Red window is open; the Green gate has none)
+guards_phase_3: SCHEMA_DIFF_GUARD with control (track base 19de6eff); PRIMARY_GUARD with exact inputs and control (probe written and proven by Red); PHASE12_FROZEN and PHASE3_WRITE_SET with controls; RELEASE_LEAK_CHECK with control, PACKAGE_PATHS and PDF_PATHS with controls; THAI_GREP (including the handoff counts) and ASCII_GREP with controls; Review A commands for skipped tests, media calls, file writes, and triple-stache, each with a control
+print_compile: one heavy-run job on the real package, Claude route, PDFs in ~/Desktop/handoff/science-p3-b1/pdf/, labels in strategy 7.8.1, port_3127_closed recorded (the print path opens no port)
+look_check: one vision pass by a Claude review role over every page image at 110 dpi, result file look-check.md with one row per page, blocking set and one fix round in strategy 7.8.2
+thai_draft: Claude role, one round; preconditions PACKAGE_CHECK pass and a fresh SLOT_LIST; check-sheet.tsv plus MANIFEST.txt in ~/Desktop/handoff/science-p3-b1-l1-thai-<date>/; upload with scripts/jobs/drive-review and one Task with jobslib.tasks_send(gate thai), duplicate guard first; fallback is a [b] deferred:thai line and the orchestrator reports the folder path to the PM
+routes: Red on a family different from Green (so not Claude); Green (renderer, partials, CSS, key, script) on Claude per the plan; PRINT_COMPILE, LOOK_CHECK, the Thai draft, and the upload and Task on Claude; non-Claude roles only on synthetic fixtures and never open primary_template.html, a handoff folder, the package, a PDF, or a page image
+capture_point: right after this strategy commit lands (no other commit between), run `git rev-parse HEAD`. That value is phase_base_sha of Phase 3. Write it into the Phase 3 heading as [phase_base_sha: <sha>]. It is immutable, and the heading edit changes plan.md only. Do it before the Red role edits a file outside measure/. Never use 5642fcd1 as the phase base. track_base_sha stays 19de6eff for SCHEMA_DIFF_GUARD and PRIMARY_GUARD.
+handoff: |
+  decisions (defaults the orchestrator can reverse before Red starts): P3-D1 to P3-D18 of test-strategy.md section 7.2.
+  Largest effect: P3-D3 (isolated Handlebars and its own CSS), P3-D6 (numbers and letters from position), P3-D9 (the title string), P3-D10 (PDF folder: handoff pdf, not print-ready; PM order), section 7.9 (the Claude role uploads and opens the Task; fallback ready).
+  PM questions with defaults: (a) PDFs stay in handoff pdf/; (b) title is Science Advantage Workbook - Lesson <n>: <meta.title>; (c) the Claude role runs drive-review and tasks_send once; (d) Mastery request date needed 2027-01-09.
+  Orchestrator actions: (1) capture phase_base_sha as stated in capture_point; (2) write the debt rows of strategy section 5 item 18 into measure/tech-debt.md (this role may not edit it); (3) the Phase 3 Red role writes 2 test files, additive fixture builders, and the PRIMARY_GUARD probe, then proves them with the scratch reference and the mutant table of section 7.4; (4) the memory task merges the track rows first, because both memory files hold exactly 50 lines; (5) hold every push until the PM answers the publication question.
+  Record note: the Phase 1 strategy text gave answer ids b, c, a, b for the fixture; the fixture holds a, c, a, b. Section 7.3 uses the fixture value. No test changed.
+  Guard event: none. No plan task was marked [~] by this role.
+  Run each gate command in ONE heavy-run wrapper. Stage by explicit path. Never stage dashboard/AGENTS.md, dashboard/raw.json, the root node_modules/, --help, -.png, measure/runs/primary_v2_look_20261020/, measure/runs/storytime_*, measure/runs/green-s5g7-manifest.txt, or video/.
+END_MEASURE_AGENT_RESULT
