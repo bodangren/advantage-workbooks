@@ -1,0 +1,89 @@
+role_base_sha=4b66d909bcb46fa3db62653d673e8871c1936ce6 phase_base_sha=4739df88f6532ed8204c254452ff09eef83917db track=science_p3_book1_lesson1_20261204 phase=3 role=jr-green
+status: complete - first Phase 3 Green task (renderer, partials, CSS, answer key, script) done; later Phase 3 tasks not run
+red_sha: a9914557 (Red files unchanged since it: git diff --stat empty)
+dirty_paths_preserved: M measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.json, M measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.log, M measure/runs/primary_v2_look_20261020/strategy-s5-8b27c9ea.log, M video/storytime-song/scripts/render.mjs, ?? --help, ?? -.png, ?? dashboard/AGENTS.md, ?? dashboard/raw.json, ?? measure/runs/green-s5g7-manifest.txt (never staged)
+mid_turn_note: dashboard/AGENTS.md (untracked Next.js note) arrived during the task. This task writes no Next.js code. The file stayed unstaged.
+
+## Commits
+- code: 6988774b feat(science): Science renderer, partials and lesson PDF script
+- records: this log and plan.md (message measure(plan): Phase 3 Green evidence and handoff); one redaction of a Red evidence file (see Thai redaction below)
+
+## Files written (code commit, explicit paths)
+- dashboard/templates/partials/science/: 16 files: shell.html, bilingual.html (helper), picture.html, 12 step partials (named by step id), answer-key.html
+- dashboard/lib/science/render.ts: SCIENCE_PAGE_SIZE, scienceDocumentTitle, renderScienceLesson, renderScienceDocument
+- dashboard/lib/science/answer-key.ts: scienceAnswerKey
+- dashboard/lib/science/styles.ts: getScienceStyles (one style block, no page rule except the key page break)
+- dashboard/lib/science/output-path.ts: checkOutputPath, scienceRepoRoot
+- dashboard/scripts/print/make-science-lesson-pdf.ts: --out required, --dry-run, --help, exit codes 0/1/2
+- dashboard/__tests__/section-order-print-rules.test.ts: PR1 count scoped to the Primary groups (see PR1 change)
+
+## Choices made (defaults, reversible)
+- Handlebars.create() per render. The renderer loads 12 step partials, bilingual, and picture from process.cwd(). No global registration.
+- Shell markers `<!--science:style-->` and `<!--science:key-->` are replaced after rendering. Triple-stash is not used, because the Science CSS holds `>` characters.
+- Numbers, letters, and key values come from position in the view builder (P3-D6). Partials print only the view values.
+- Step partials are called by fixed index from the shell (`steps.[n]`).
+- Title: the head title of the wrapper is replaced with the escaped Science title (P3-D9). The replacement uses a function, so `$` in a title stays literal.
+- Output path: each segment is resolved, and a symbolic link is followed where it exists. A broken link is refused. A path inside the repository is refused. A sibling with the same name prefix passes.
+- The repository root uses WORKBOOKS_ROOT, or the parent of dashboard/ (the same rule as lib/lesson-package/files.ts). It is copied, not imported, so the CLI loads no lesson-package module.
+- The CLI writes the PDF only after the output check passes. It creates the output folder only then.
+
+## PR1 change (cross-track test edit, disclosed)
+- `section-order-print-rules.test.ts` test PR1 counted every file under templates/partials. It expected 28. The new science folder made 44, and the first full run failed on it.
+- Now PR1 filters out files under `science/`. It still expects 28 Primary-group files. PR2 and PR3 still scan the science group.
+- The write set changed. The plan has a dated note for this file.
+
+## Thai redaction (Red evidence file, disclosed)
+- File: measure/runs/science_p3_book1_lesson1_20261204/mid-red-p3-project.txt (committed by the Red record commit).
+- Cause: THAI_GREP over measure/runs/science_p3_book1_lesson1_20261204 found 4 lines. Each line held a Thai page label copied from captured Primary test output.
+- Fix: each Thai run became `[TH]`. Line count stayed 402. Thai lines now 0.
+- Hash before: 3b951f3871bc29488a2a28e0ed6ff3402840323e855fada5e22ad8f9dd9c2597
+- Hash after: 7847995149e414f8eff3413f1ae86c381e919273e840a088024fc283b121d339
+- The Red evidence values (counts, exit codes, mutant rows) do not change.
+
+## Gates (labels only)
+- GREEN_TEST_COMMAND (cd dashboard; vitest run two Phase 3 files, maxWorkers 1): exit 0; 2 files passed; tests 47 passed; 0 skipped. Run in heavy-run.
+- PROJECT_TSC (npx tsc --noEmit, after the final code edit): exit 0. Before the fix there were 4 errors, all from narrowing the step union. The fix narrows by `in` checks and tuple-position casts. The schema file stays unchanged.
+- Scoped lint (eslint --max-warnings 0 on the 7 new or changed ts files and the 2 Red test files plus fixture): exit 0.
+- PROJECT_TESTS (vitest run, full suite, one run, no exclude, output in the temp folder): first run vitest exit 1 with 2 failed files: PR1 (fixed as above) and storytime-package-family R2-15 (Playwright screenshot; not related to this phase). Second run vitest exit 0: 244 files passed, 4439 tests passed. R2-15 passed in the second run, so no single-file rerun was needed.
+- PROJECT_LINT (npm run lint): exit 1, 6 problems (2 errors, 4 warnings), in the same 4 files as the base list (test-strategy section 2.1). Equal to the base.
+- SCHEMA_DIFF_GUARD: command 1 (schema numstat from 19de6eff): added_lines=295 deleted_lines=0, exit 0. Command 2 (protected paths, and status): empty. Command 3 (write set outside the track paths): empty.
+  - Control (scratch repository, not this repository): command 1 gives deleted_lines=1, exit 1 (trips). Command 2 gives a stat line (trips). Command 3 lists the new outside file (trips).
+- PHASE12_FROZEN (git diff --stat 4739df88 over the frozen list): empty in committed and work-tree forms. Control: a changed line in release.ts gives a stat line (trips).
+- Red files: git diff --stat a9914557 HEAD over the 3 Red test files and the probe: empty.
+- Fixture: numstat from 4739df88 is 75 added, 0 deleted.
+- THAI_GREP: the committed Phase 3 files hold 0 Thai characters. The first check found 4 lines in the Red evidence file, now redacted. Control (primary_template.html, cached): 1 hit.
+- ASCII_GREP (cached, science paths): exit 1, no output. Control (primary_template.html): 3 hits.
+- RELEASE_LEAK_CHECK (cached, outside measure): exit 1, no output. `git ls-files -- content/science content-internal`: empty. Control (spec.md): 10 hits.
+- Review A (section 7.7), HEAD forms:
+  - file writes in render.ts, answer-key.ts, styles.ts: none. Control (make-science-lesson-pdf.ts): 3 hits.
+  - TRIPLE_GREP (`{{{`) in the science partials: none. Control (primary vocabulary-practice partial): 1 hit.
+  - skip patterns in the Phase 3 test files: none. The Phase 2 file science-package-checks.test.ts matches the property `report.fails`, not a skip (known false positive, recorded in Phase 2). Control (reading-key-integrity test): 2 hits.
+  - media calls in the science library and the new script: none. Control (cast-sheets.ts): 8 hits.
+- PHASE3_WRITE_SET (git diff --name-only 4739df88 HEAD outside measure): the 2 Red test files, the fixture, the 5 science modules, the script, the 16 science partials, and the gap test file (dated note in plan.md).
+
+## Not run in this task (by brief)
+- PRIMARY_GUARD real probe, PRINT_COMPILE, LOOK_CHECK, the Thai draft, the Phase 3 Green gate task, PACKAGE_PATHS, PDF_PATHS. The orchestrator runs them.
+- No PDF was made. No real package was read. No Chrome was started.
+
+## Known failures and notes
+- storytime-package-family R2-15 failed once in the first full run and passed in the second run. It is unrelated to this phase.
+- The skip pattern hit on `report.fails` in the Phase 2 checks test is a known false positive.
+- The Thai redaction above changes a Red evidence file. The orchestrator can reverse it if the Red audit needs the original bytes.
+
+## Plan updates
+- Phase 3 Green task: [x] with code SHA 6988774b and an evidence line.
+- Dated note for the gap test file (write set).
+- No other task changed. Print compile, look check, Thai draft, hand-off, and gate remain [ ].
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: 3
+commits: 6988774b (code); records commit adds this log and plan.md
+tests_run: GREEN_TEST_COMMAND exit 0, 47 passed, 0 skipped; PROJECT_TESTS vitest exit 0 on the second full run (244 files, 4439 tests; first run exit 1 on PR1, fixed); PROJECT_TSC exit 0; scoped lint exit 0; PROJECT_LINT equals base (exit 1, 6 problems, same 4 files); SCHEMA_DIFF_GUARD and its control pass; PHASE12_FROZEN and control pass; THAI_GREP, ASCII_GREP, RELEASE_LEAK_CHECK and controls pass after the redaction
+files_changed: dashboard/templates/partials/science/ (16 files); dashboard/lib/science/render.ts; dashboard/lib/science/answer-key.ts; dashboard/lib/science/styles.ts; dashboard/lib/science/output-path.ts; dashboard/scripts/print/make-science-lesson-pdf.ts; dashboard/__tests__/section-order-print-rules.test.ts (PR1 scope); measure/runs/science_p3_book1_lesson1_20261204/mid-red-p3-project.txt (Thai redaction); measure/tracks/science_p3_book1_lesson1_20261204/plan.md; measure/runs/science_p3_book1_lesson1_20261204/jr-green-p3-4b66d909.log
+plan_updates: Phase 3 Green task [x] with code SHA 6988774b and evidence line; dated note for the gap test file; no other task changed
+known_failures: storytime-package-family R2-15 failed once (first full run), passed on rerun of the full suite; Phase 2 skip-pattern false positive on report.fails; PRIMARY_GUARD, PRINT_COMPILE, LOOK_CHECK, Thai draft, and the Phase 3 gate task not run (not in this task)
+handoff: Next Claude route tasks: PRIMARY_GUARD real probe (orchestrator), PRINT_COMPILE, LOOK_CHECK, Thai draft. Disclosed decisions for review: PR1 scope edit in section-order-print-rules.test.ts; Thai redaction of mid-red-p3-project.txt (hashes in this log). Output mechanics: partials use shell markers for style and key; key renders through its own Handlebars environment.
+END_MEASURE_AGENT_RESULT
