@@ -1,0 +1,104 @@
+role_base_sha: 00592306f53fc7f6506f00948e2730f842c57a06
+track: science_p3_book1_lessons_2_14_20261205
+phase: 1
+role: strategy
+status: complete
+
+TASK
+- Write the Phase 1 section of measure/tracks/science_p3_book1_lessons_2_14_20261205/test-strategy.md for the shared lesson harness of lessons 2 to 6.
+- Amend plan.md only where the strategy needs exact file names and commands. No test counts in plan.md.
+- This role writes no product code and no lesson content.
+
+PROBES (source reads and folder listings only; no file written outside measure/)
+- dashboard/lib/science/render.ts: the renderer registers the 12 step partials plus bilingual and picture, then reads shell and answer-key. The document title is `Science Advantage Workbook - Lesson <n>: <title>`.
+- dashboard/templates/partials/science/: 16 files, 12 step partials plus bilingual, picture, answer-key and shell.
+- dashboard/lib/science/package.ts: SciencePackageSchema is strict; readPackageFile caps the file at 1 MiB; loadSciencePackage parses it. The lesson number is written twice, in meta and in lesson.
+- dashboard/lib/science/checks.ts: 25 row ids in a fixed order, the first 15 can fail and the 10 style rows only warn. Every row reads the raw JSON. The counts are steps, unknown_ids, thai_chars and slots. The release-verify row warns when no release is given.
+- dashboard/scripts/check-science-package.ts: the flags are --snapshot, --release, --slots, --json and --help. Exit 0 when no row fails, 1 when a row fails, 2 on a usage or file error. The output is ASCII with escapes.
+- dashboard/scripts/print/make-science-lesson-pdf.ts: --out is required, --dry-run writes nothing, a path inside the repository is refused with exit 2, and Chrome starts only after the path check.
+- dashboard/lib/science/output-path.ts: checkOutputPath resolves links and refuses a path inside the repository. scienceRepoRoot finds the root.
+- dashboard/scripts/print/make-pdfx.ts: the flags are --out, --outline, --keep-fonts, --k-only and --check.
+- dashboard/__tests__/fixtures/science-fixtures.ts: the synthetic ids all start with `sci.test.`, and the module exports the package, snapshot and writer helpers.
+- dashboard/__tests__/science-package-cli.test.ts and science-render-cli.test.ts: the CLI pattern is spawnSync(process.execPath, ['--import', 'tsx', SCRIPT, ...args]).
+- The archived lesson 1 logs: 12 steps, 88 slots, 25 rows PASS, 7 pages, the print labels and the look check blocking set.
+- repo-graph files graph.db science returns 0 rows. The graph was built on 2025-11-30 and holds no Science symbol, so the strategy uses direct source reads.
+- Tool check: pdftoppm, pdfinfo, pdftotext, pdffonts and gs are on PATH. No Chrome, no PDF and no dev server was used.
+
+DECISIONS (defaults; the orchestrator can reverse them before the Red role starts)
+- P1-D1 The harness shape: three new files and no other new file. The Red test file is dashboard/__tests__/science-lesson-batch.test.ts. The batch print script is dashboard/scripts/print/make-science-lessons-pdf.ts. The look input script is dashboard/scripts/print/science-look-inputs.ts. No npm dependency.
+- P1-D2 The lesson list: one exported constant SCIENCE_LESSON_NUMBERS holds 2 to 14 in order, and the CLI prints it with --list.
+- P1-D3 The batch print script contract: --list, --packages <dir>, --out <dir>, --dry-run. The plan mode prints one line per package in lesson order and writes nothing. The real run writes chrome/sNN.pdf and Science-Advantage-P3-Book-1-Lesson-NN_PDFX-1a.pdf through the two existing print scripts. The lesson number comes from meta.lesson_number and the number in the file name must equal it. A path inside the repository is refused.
+- P1-D4 The look input script contract: <pdf> --out <dir> [--pages <n> --dry-run]. The real run reads the page count with pdfinfo and writes page-<n>.png images at 110 dpi. The plan mode takes --pages only with --dry-run. A path inside the repository is refused. The script never reads the PDF text.
+- P1-D5 The internal topic list: ~/Desktop/handoff/science-p3-b1/topics/lessons-2-14.tsv, one line per lesson, never tracked.
+- P1-D6 The internal slot list: ~/Desktop/handoff/science-p3-b1/slots/sNN.txt, written only after a passing package check, never tracked.
+- P1-D7 The PDF and look check file names: Science-Advantage-P3-Book-1-Lesson-NN_PDFX-1a.pdf in the internal pdf folder, and measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-N.md.
+- P1-D8 The node id rule: no tracked file of this track holds a real node id and no lesson text. The second clause of RELEASE_LEAK_CHECK is the guard.
+- P1-D9 The lesson task template: the five steps of plan.md.
+- P1-D10 The reading level and the science scope: one idea per sentence, 12 words or fewer, an instruction of 10 words or fewer, a question stem of 12 words or fewer, a choice of 6 words or fewer, and the content stays inside the row of the indicator.
+- P1-D11 The Thai slot rule: the th field comes first, every th holds a [TH: <hint>] marker with a hint of 2 to 8 English words, and the package holds 0 Thai characters.
+- P1-D12 The answer reference rule: step 7 holds answer_option_id, step 9 holds definition_order and answer_word, step 11 holds model_answer, and steps 5, 6, 8 and 10 hold answer.
+
+RED DESIGN
+- Seven rows, B1 to B7, in the one new test file. Every count is read from a labeled line and parsed as a labeled integer.
+- The test needs no Chrome, no PDF, no release and no real lesson. It drives the plan mode of both scripts and uses synthetic fixtures with made-up node ids.
+- Eleven mutants, MB1 to MB11, one per row, plus the reference proof and the mutant proof of section 3.5.
+- The exact RED_TEST_COMMAND and GREEN_TEST_COMMAND are in plan.md and in test-strategy.md section 3.6. The command window runs one file. The change window and its excludes sit in section 3.6.
+
+GUARDS WITH CONTROLS (section 3.7)
+- SCHEMA_DIFF_GUARD: the Science contract files did not change in the phase. Control: the new batch print script gives a count above 0.
+- RELEASE_LEAK_CHECK: two clauses. The second clause now prints track_files first, and a count of 0 gives `not applicable`, never `pass`. This closes the vacuous pass noted in section 1.3.
+- THAI_GREP: the two new script paths were added to the plan command. The guard fails on any exit other than 1. Control: primary_template.html prints a count above 0.
+- The handoff Thai counts: one labeled count per folder of package, topics and slots, and every count is 0.
+- PACKAGE_PATHS and PDF_PATHS: the package and the PDF of lesson N sit in the internal folder, and the tracked count of each is 0. Control: the same probe on a tracked file of this track prints a count above 0.
+
+ANTI-PATTERN COVERAGE (section 3.13)
+- A3 is defended by a labeled-integer parse of every count.
+- A4 is defended by the track_files label, the exit rule of THAI_GREP, and a control on every tracked-count probe.
+- A5 is defended by a command and an exit code on every log line, and by the red state of the aggregate suite.
+- A6 is defended by the board entry and the review note naming the open findings.
+- A7 is defended by path globs and code point ranges in every filter, never by English words.
+- A2 is defended by the open publication task and by the leak check, since no publish gate runs.
+- A9 is defended by the archive-or-tracks rule for every lesson 1 path.
+- A10 does not apply. The project holds no measure/generate.sh and no measure/generated/ folder.
+- A1 and A8 are retired. No action.
+
+CHECKS RUN BY THIS ROLE
+- Thai counts: plan.md 0, test-strategy.md 0, this log 0.
+- RELEASE_LEAK_CHECK second clause over the track folder at HEAD: exit 1, no output.
+- track_files count over the track folder: 4, above 0.
+- Control of the second clause on measure/archive/science_p3_book1_lesson1_20261204/spec.md: a count of 6, above 0.
+- Control of the first clause on the same file: a count of 10, above 0.
+- The same guards on the staged index: THAI_GREP exit 1 with no output, the first clause exit 1 with no output, the second clause exit 1 with no output, and `git ls-files -- content/science content-internal` printed nothing.
+- Guard flag order: `git grep --cached` needs the flag right after `git grep`. Any other position reads `--cached` as a revision and exits 128. The finding is in the probe facts of the strategy and in the plan rows of `THAI_GREP` and `RELEASE_LEAK_CHECK`.
+- No vitest run. This role writes no code, and the inner loop of the Red role covers the test file.
+
+FILES CHANGED
+- measure/tracks/science_p3_book1_lessons_2_14_20261205/test-strategy.md: the Phase 1 section is new. Section 3 holds the probe facts, the decisions, the Red rows, the mutants, the proof protocol, the commands, the window and the excludes, the guards with their controls, the per-lesson contract, the fixtures and the live-behavior proof, the guardrails and the changed-contract risks, the red aggregate suite, the artifact and live behavior note, the anti-pattern coverage, the review applicability, the routes, and the phase_base_sha capture point. The intro and section 6 now point at section 3.4 for the mutants. Section 1.3 records the vacuous pass that section 3.7 closes.
+- measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md: the exact file names and commands of the strategy.
+  - THAI_GREP: the two new script paths were added to the command.
+  - RELEASE_LEAK_CHECK: the second clause prints track_files first and never passes on a count of 0.
+  - New gate rows: SCHEMA_DIFF_GUARD, PACKAGE_PATHS, PDF_PATHS.
+  - The lesson task template: step 4 runs PACKAGE_PATHS, step 5 runs PDF_PATHS.
+  - The Red task line names the two new script paths and the plan mode. The Green task line names the two new script paths and the decision ids.
+  - The phase heading was left as it is. The orchestrator writes the SHA into it after this strategy commit.
+- measure/runs/science_p3_book1_lessons_2_14_20261205/strategy-p1-00592306.log: this log.
+
+PHASE_BASE_SHA CAPTURE POINT
+- The orchestrator runs `git rev-parse HEAD` right after the Phase 1 strategy commit lands, with no other commit between.
+- That value is the phase_base_sha of Phase 1. The orchestrator writes it into the Phase 1 heading as [phase_base_sha: <sha>]. The value is immutable.
+- The capture comes before the base task of the phase, before the Red role edits a file outside measure/, and before any folder under ~/Desktop/handoff/ is created.
+- The heading edit changes plan.md only. It does not move the base.
+- No SHA is written in test-strategy.md. The role base of this strategy role is 00592306, which serves the inner loop only.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: science_p3_book1_lessons_2_14_20261205
+phase: 1
+commits: records-this-commit
+tests_run: none (this role writes no code); probes only: source reads, folder listings and 2 guard checks; RELEASE_LEAK_CHECK second clause exit 1 with no output over the track folder; track_files 4; controls 6 and 10
+files_changed: measure/tracks/science_p3_book1_lessons_2_14_20261205/test-strategy.md, measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md, measure/runs/science_p3_book1_lessons_2_14_20261205/strategy-p1-00592306.log
+plan_updates: THAI_GREP path list; RELEASE_LEAK_CHECK second clause with the track_files label; new gate rows SCHEMA_DIFF_GUARD, PACKAGE_PATHS and PDF_PATHS; lesson task template steps 4 and 5; the Red task line and the Green task line with the exact script paths; no test counts added; the phase heading left for the orchestrator SHA
+known_failures: none
+handoff: The Phase 1 strategy is in measure/tracks/science_p3_book1_lessons_2_14_20261205/test-strategy.md section 3, risk medium. Decisions P1-D1 to P1-D12 are defaults. P1-D1 the harness shape is one Red test file dashboard/__tests__/science-lesson-batch.test.ts, one batch print script dashboard/scripts/print/make-science-lessons-pdf.ts and one look input script dashboard/scripts/print/science-look-inputs.ts, with no npm dependency. P1-D2 the lesson list constant holds 2 to 14 in order and the CLI prints it with --list. P1-D3 the batch print script takes --list, --packages <dir>, --out <dir> and --dry-run, writes nothing in the plan mode, names one PDF/X-1a output per package from meta.lesson_number, and refuses an output path inside the repository. P1-D4 the look input script takes <pdf> --out <dir> and --pages <n> only with --dry-run, writes page-<n>.png images at 110 dpi in the real run, and refuses an output path inside the repository. P1-D5 the topic list is ~/Desktop/handoff/science-p3-b1/topics/lessons-2-14.tsv, one line per lesson, never tracked. P1-D6 the slot list is ~/Desktop/handoff/science-p3-b1/slots/sNN.txt, written only after a passing package check, never tracked. P1-D7 the PDF is Science-Advantage-P3-Book-1-Lesson-NN_PDFX-1a.pdf in the internal pdf folder and the look check file is measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-N.md. P1-D8 no tracked file of this track holds a real node id, and the second clause of RELEASE_LEAK_CHECK is the guard. P1-D9 the five steps of the lesson task template of plan.md. P1-D10 one idea per sentence, 12 words or fewer, an instruction of 10 words or fewer, a question stem of 12 words or fewer, a choice of 6 words or fewer, and the content stays inside the row of the indicator. P1-D11 the th field comes first, every th holds a [TH: <hint>] marker with a hint of 2 to 8 English words, and the package holds 0 Thai characters. P1-D12 step 7 holds answer_option_id, step 9 holds definition_order and answer_word, step 11 holds model_answer, and steps 5, 6, 8 and 10 hold answer. The Red design covers the shared harness only: rows B1 to B7, mutants MB1 to MB11, the reference proof and the mutant proof. The test is deterministic and needs no Chrome, no PDF, no release and no real lesson. RED_TEST_COMMAND and GREEN_TEST_COMMAND are the same command in plan.md, and section 3.6 holds the command window, the change window and the excludes. The guards with controls are in section 3.7: SCHEMA_DIFF_GUARD, the two clauses of RELEASE_LEAK_CHECK, THAI_GREP, the handoff Thai counts, PACKAGE_PATHS and PDF_PATHS. The per-lesson contract for lessons 2 to 6 is in section 3.8, with the labels of PACKAGE_CHECK and PRINT_COMPILE and the LOOK_CHECK checklist and blocking set in section 4. The review applicability for the card is one Review A, a narrow Review B, Review C, no separate adversarial role, no browser review, and one content review on a Claude route over lessons 2, 8 and 14. The routes are in section 3.15: Red and Green on different model families, every lesson task and every role that reads the release or the real packages on Claude, and non-Claude roles only on synthetic or ASCII inputs. The anti-pattern coverage of Phase 1 is in section 3.13: A2, A3, A4, A5, A6, A7 and A9 are defended, A10 does not apply, and A1 and A8 are retired. The phase_base_sha capture point is in section 3.16: the orchestrator runs `git rev-parse HEAD` right after the Phase 1 strategy commit lands, with no other commit between, and writes the value into the Phase 1 heading as [phase_base_sha: <sha>]. The capture comes before the base task of the phase, before the Red role edits a file outside measure/, and before any folder under ~/Desktop/handoff/ is created. No SHA is embedded in test-strategy.md.
+END_MEASURE_AGENT_RESULT
