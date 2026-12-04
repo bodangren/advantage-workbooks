@@ -25,3 +25,53 @@ project_tests_fail2=__tests__/storytime-package-raster.test.ts R1-11 two renders
 project_tests_note=counts are evidence, not gate values; the run reproduces the transient capture fault of spec.md F1/F7
 diff_stat_cmd=git diff --stat 9166eab4f2cd275c3cd52b66e7d913c394e63282 -- dashboard/__tests__/storytime-package-family.test.ts dashboard/__tests__/storytime-package-raster.test.ts
 diff_stat_output=empty (prints nothing)
+red_cmd=cd dashboard && CI=true npx vitest run __tests__/storytime-package-render-retry.test.ts --maxWorkers=1 (ONE heavy-run, same env)
+red_exit=non-zero
+red_result=Test Files 1 failed (1); Tests 4 failed (4)
+red_fail1=TypeError: renderFamilyCardJpegWithCapture is not a function at __tests__/storytime-package-render-retry.test.ts:100:30
+red_fail2=TypeError: renderFamilyCardJpegWithCapture is not a function at __tests__/storytime-package-render-retry.test.ts:108:32
+red_fail3=TypeError: renderFamilyCardJpegWithCapture is not a function at __tests__/storytime-package-render-retry.test.ts:127:13
+red_fail4=TypeError: renderFamilyCardJpegWithCapture is not a function at __tests__/storytime-package-render-retry.test.ts:141:13
+red_note=fails on the missing seam exports of spec.md (FamilyCardCapture, renderFamilyCardJpegOnce, renderFamilyCardJpegWithCapture do not exist at the Red base); no production code written
+red_sha=48c3b0b68b6eec9fd8a3599afdab79d0c1dc7596
+red_commit=test(storytime): Red test for the transient capture retry (track_id: storytime_test_flake_20261205); files: dashboard/__tests__/storytime-package-render-retry.test.ts only
+reference_dir=/home/daniebo/.cache/sci-flake-red (never in the repo)
+reference_files=set-family-pictures.reference.ts; set-family-pictures.mutant-M1-no-retry.ts; set-family-pictures.mutant-M2-no-transient-check.ts; set-family-pictures.mutant-M3-unbounded.ts; set-family-pictures.mutant-M3b-bound6.ts
+reference_proof_cmd=same as red_cmd, run with the reference applied over the repo file then reverted
+reference_proof_result=Test Files 1 passed (1); Tests 4 passed (4)
+reference_pass_count=4
+mutant_rows=4
+mutant_M1=no retry (WithCapture calls Once once): 3 failed 1 passed; first failure Error page.screenshot protocol Unable to capture screenshot at test line 88
+mutant_M2=retry without the transient check (non-transient retried): 1 failed 3 passed; failure expected 4 to be 1 at test line 130
+mutant_M3=unbounded attempts (no attempt bound, infinite loop): run terminated by timeout 90 with no pass summary; row 4 never resolves
+mutant_M3b=unbounded-attempts class (attempt bound 6): 1 failed 3 passed; failure expected 6 to be 4 at test line 144
+mutants_killed=4
+mutants_survived=0
+production_revert=git checkout -- dashboard/scripts/storytime/set-family-pictures.ts; git diff --stat -- the file prints nothing
+tsc_cmd=cd dashboard && npx tsc --noEmit (ONE heavy-run, same env)
+tsc_result=3 errors only, all in the new file: TS2724 renderFamilyCardJpegOnce, TS2305 renderFamilyCardJpegWithCapture, TS2305 FamilyCardCapture (the missing-export errors the strategy allows)
+eslint_cmd=cd dashboard && npx eslint __tests__/storytime-package-render-retry.test.ts --max-warnings 0 (ONE heavy-run, same env)
+eslint_result=clean, no output, exit 0
+thai_grep_cmd=LC_ALL=C.UTF-8 git grep -n -I -P pattern HEAD -- dashboard/scripts/storytime/set-family-pictures.ts measure/tracks/storytime_test_flake_20261205 measure/tech-debt.md measure/lessons-learned.md
+thai_grep_result=exit 1, no output (clean)
+thai_grep_newfile=grep -cP on dashboard/__tests__/storytime-package-render-retry.test.ts prints 0
+thai_grep_control=git grep -c -P pattern HEAD -- dashboard/templates/primary_template.html prints HEAD:dashboard/templates/primary_template.html:1
+role_proof=git diff --stat 9166eab4f2cd275c3cd52b66e7d913c394e63282 HEAD -- dashboard lists only dashboard/__tests__/storytime-package-render-retry.test.ts (146 insertions)
+scope_proof=git diff --stat 9166eab4f2cd275c3cd52b66e7d913c394e63282 HEAD -- dashboard/__tests__/storytime-package-family.test.ts dashboard/__tests__/storytime-package-raster.test.ts prints nothing; git diff --stat -- dashboard/scripts/storytime/set-family-pictures.ts prints nothing
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: storytime_test_flake_20261205
+phase: 1
+baseline_sha: 9166eab4f2cd275c3cd52b66e7d913c394e63282
+role_base_sha: 9166eab4f2cd275c3cd52b66e7d913c394e63282
+phase_base_sha: 9166eab4f2cd275c3cd52b66e7d913c394e63282
+marker_sha: 5f7b1b16e38712125d7d3b31e7afc734c82da828
+red_sha: 48c3b0b68b6eec9fd8a3599afdab79d0c1dc7596
+commits: 5f7b1b16 measure(plan) Phase 1 phase_base_sha and Red start; 48c3b0b6 test(storytime) Red test for the transient capture retry
+tests_run: RED_TEST_COMMAND 4 failed (missing seam, as intended); PROJECT_TESTS base 2 failed 4437 passed of 4439 (R2-15 plus R1-11, same protocol fault); reference proof 4 passed; mutants M1 M2 M3 M3b all killed; tsc 3 allowed missing-export errors; eslint new file clean; THAI_GREP clean with control 1
+files_changed: dashboard/__tests__/storytime-package-render-retry.test.ts (new, Red commit only); measure/tracks/storytime_test_flake_20261205/plan.md; measure/runs/storytime_test_flake_20261205/mid-red-p1-9166eab4f2cd275c3cd52b66e7d913c394e63282.log
+plan_updates: Record the base [x] with lint list and exit; Write the Red test [x] with Red SHA; Green [~] as handoff marker
+known_failures: R2-15 the live run of the color patches of week 3 writes seven pictures fails with page.screenshot Protocol error Unable to capture screenshot; R1-11 two renders of the card of seven give the same bytes fails with the same fault; R1-7 did not fail in this run but is the same fault class per spec.md F1
+handoff: Green lands the validated fix in dashboard/scripts/storytime/set-family-pictures.ts from scratch reference /home/daniebo/.cache/sci-flake-red/set-family-pictures.reference.ts: add RENDER_ATTEMPTS=4 and RENDER_RETRY_DELAY_MS=500 after PAGE_TIMEOUT_MS; add type FamilyCardCapture=(page: Page)=>Promise<Buffer>; add isTransientRenderError covering protocol error, target closed, target crashed, unable to capture screenshot, browser closed (case-insensitive); rename body to renderFamilyCardJpegOnce(source, capture?) with settle line requestAnimationFrame double-raf after document.fonts.ready; add renderFamilyCardJpegWithCapture(source, capture) retrying up to 4 times with fresh browser each try, wait 500ms times attempt number, rethrowing non-transient at once and the last error after the final attempt; keep renderFamilyCardJpeg(source) API calling WithCapture with the default clipped screenshot. Exact RED_TEST_COMMAND failure lines: TypeError renderFamilyCardJpegWithCapture is not a function at test lines 100, 108, 127, 141. Mutant labels: M1 no retry; M2 retry without the transient check; M3 unbounded attempts; M3b attempt bound 6. Do not change the two Storytime test files (byte-equal gate) and do not change the Red test file between Red and Green. Never push.
+END_MEASURE_AGENT_RESULT
