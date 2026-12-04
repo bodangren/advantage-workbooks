@@ -1,0 +1,88 @@
+role_base_sha=fb6c6ea7d7e3751fe74cb7092f36a2dabb75bd23 phase_base_sha=4739df88f6532ed8204c254452ff09eef83917db track=science_p3_book1_lesson1_20261204 phase=3 role=jr-green task=print-compile
+status: complete - PRINT_COMPILE labels pass after three Green fixes; PRIMARY_GUARD probe passes; LOOK_CHECK and later tasks not run
+
+## Commits (code fixes first, then this record)
+- bf6a791f fix(science): print layout, no blank page after page 1 (Science CSS: the Paged.js pages container padding is 0)
+- 34244dac fix(science): the answer key starts its own page (inline break on the key section in the partial; the step sections keep their headings)
+- 217ead05 fix(science): ligatures off in the Science text (the PDF/X text layer keeps every fi and fl letter)
+- records: this log and plan.md (measure(plan): Phase 3 print compile labels)
+
+## Step 1, preflight (labels)
+- PACKAGE_CHECK (package with snapshot and release): exit 0, steps 12, unknown_ids 0, thai_chars 0, slots 88, fails 0, warns 0, result pass.
+- Package sha256 5015fc1add4bd56797436ee7b4b683de01f42645b54069b88d9fc22cdb9675b1 (matches).
+- Print dry run: exit 0 (package ok, out ok, result dry-run).
+- Port 3127 listeners before the job: 0.
+- Pre-task guard note: the plan line of the Green task already carries `6988774b`. The guard message said it had no SHA. No edit was made for that message.
+
+## Step 2, the heavy job (7.8.1 step 2)
+- Job script: ~/.cache/sci-p3-print/job.sh (set -e), run in one heavy-run.
+- a: Chrome render to pdf/chrome/s01.pdf, exit 0.
+- b: make-pdfx to pdf/Science-Advantage-P3-Book-1-Lesson-1_PDFX-1a.pdf, exit 0.
+- c: make-pdfx --check, exit 0.
+- d: Chrome repeat render to pdf/chrome/s01-repeat.pdf, exit 0.
+- No PDF was written into the repository. Diagnostic PDFs from the fixes were removed from pdf/diag.
+
+## Step 3, labels of the final job (7.8.1 step 3)
+- pages: 7
+- page_size_ok: yes (every page 595.28 x 807.87 pt within 2 pt)
+- chrome_type3: 0
+- pdfx_type3: 0
+- pdfx_fonts_embedded: yes
+- make_pdfx_check_exit: 0
+- title_ok: yes (the Title field of both PDFs holds the Science title)
+- titles_found: 12
+- titles_in_order: yes
+- key_heading_count: 1
+- key_start_page: 7 (equal to pages)
+- thai_chars: 0 (the slot markers are ASCII text)
+- pdf_node_ids: 0
+- th_markers: 88 occurrences, 88 distinct, equal to slots 88
+- repeat_text_equal: yes
+- repeat_pages_equal: yes
+- pdf_paths_in_repo: 0
+- port_3127_closed: yes
+- pdfx_sha256: 7b4d51c16dc6106c6a947c9036d971c1f0e3591b85b137cf98cba48785e301d6 (418165 bytes)
+- chrome_sha256: 12ba25e50add2c3e46d844ccf599dcd5ef14970c841c226dd4aaa381b4b5f9db (s01.pdf, 48343 bytes)
+- repeat_sha256: af003cb49a46c085ca0eefe2928e35434be80a9e7a056e90f4856337748eeb1a (s01-repeat.pdf, 48343 bytes)
+- Folder (outside the repository): ~/Desktop/handoff/science-p3-b1/pdf/
+
+## Step 4, PRIMARY_GUARD real probe
+- List: 73 real workbook files (git ls-files pattern of 7.7), written once to a cache file outside the repository. Absolute paths; no lesson field printed.
+- Before: git archive 19de6eff (dashboard lib, templates, package.json, tsconfig.json) in a scratch folder, node_modules linked, the probe in that folder.
+- After: the probe in dashboard/ at HEAD.
+- cmp before after: exit 0.
+- real_mismatch: 0.
+- real_lesson_files: 73; real_cases: 219 (3 times 73); real_errors: 0.
+- Every output length: at least 75341 (above 10000).
+- Thai characters in the before and after outputs: 0 and 0.
+- Control (one ASCII character appended in memory to the first lesson title): 6 output lines differ from the after run. The control changes the hash, so the probe can detect a change.
+
+## Step 5, faults found and fixed (Green files only)
+- Fault A: a blank page after page 1 in the Chrome PDF (10 Paged.js pages became 11 printed pages on the first render). Cause: the Paged.js pages container keeps 20 px of vertical padding, and print keeps it too. The minimal probe showed the same extra page with the wrapper print CSS. Fix: `.pagedjs_pages { padding: 0 !important }` in the Science CSS (bf6a791f).
+- Fault B: the answer key did not start on a new page. Paged.js ignored the break rule on the key section when the rule sat in the body style, and it ignored the break when the step sections used break-inside avoid. Fix: inline `break-before: page` on the key section in answer-key.html, and step headings keep with their content through `break-after: avoid` on the heading (34244dac). The step sections no longer use break-inside avoid.
+- Fault C: the key needed two pages with the larger key type. Fix: key type 8.5 pt and tighter key spacing (in bf6a791f).
+- Fault D: titles_found 11 of 12 and titles_in_order no. Cause: the Ghostscript PDF/X conversion dropped the fi and fl ligature letters from the text layer (Chrome text had them, PDF/X text had none). The glyphs still draw. Fix: `font-variant-ligatures: none` in the Science CSS (217ead05). Labels then pass.
+- Label fix (not a product change): the label script read the text with -layout, which split markers and titles. The script now reads the default text order.
+- GREEN_TEST_COMMAND after each fix: exit 0 (47 passed, 0 skipped, last run before the final commit). Eslint on styles.ts: exit 0. PHASE12_FROZEN: empty.
+- No package change. The package is unchanged (sha256 above).
+
+## Not run in this task
+- LOOK_CHECK, the Thai draft, the Thai Task, hand-off, the Phase 3 Green gate task, and the later tasks. These stay open.
+- Diagnostic page renders were viewed to find faults (pages 1 to 3 and 8 to 9 of intermediate renders). No look-check file was written.
+
+## Plan updates
+- Print compile task: [x] with commit 217ead05 and an evidence line (labels, hashes, paths, no lesson text, no node id).
+- No other task changed.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: 3
+commits: bf6a791f, 34244dac, 217ead05 (code fixes); records commit adds this log and plan.md
+tests_run: GREEN_TEST_COMMAND exit 0 (47 passed, 0 skipped) after the last CSS change; eslint styles.ts exit 0; PHASE12_FROZEN empty; PRIMARY_GUARD cmp exit 0, real_mismatch 0, real_errors 0, real_cases 219, control differs; PACKAGE_CHECK exit 0 result pass
+files_changed: dashboard/lib/science/styles.ts; dashboard/templates/partials/science/answer-key.html; measure/tracks/science_p3_book1_lesson1_20261204/plan.md; measure/runs/science_p3_book1_lesson1_20261204/jr-green-p3-print-fb6c6ea7.log
+plan_updates: Print compile task [x] with commit 217ead05 and evidence line
+known_failures: none in the print labels; LOOK_CHECK, Thai draft, hand-off and the Phase 3 gate task not run (not in this task)
+handoff: PDF/X-1a at ~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-1_PDFX-1a.pdf (sha256 7b4d51c1..., 7 pages); next open task is LOOK_CHECK (Claude route); Print fixes change the layout, so the look check reads the PDF of the final job
+END_MEASURE_AGENT_RESULT
