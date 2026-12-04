@@ -188,6 +188,12 @@ export function getScienceStyles(): string {
   min-height: 10mm;
   border-bottom: 0.6pt solid #6b7280;
 }
+.item[data-item-type="language"] {
+  break-after: avoid;
+}
+[data-write-row] {
+  break-inside: avoid;
+}
 .write-row {
   margin: 0 0 1mm;
 }
