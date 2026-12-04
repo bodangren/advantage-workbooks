@@ -1,0 +1,45 @@
+role_base_sha=443cbd76ee7ef2191bda0c419d8f18eb482a47af phase_base_sha=9166eab4f2cd275c3cd52b66e7d913c394e63282
+track=storytime_test_flake_20261205 phase=1 role=jr-green
+red_sha=48c3b0b68b6eec9fd8a3599afdab79d0c1dc7596
+red_in_phase=git merge-base --is-ancestor 48c3b0b6 HEAD prints yes; the Red commit is inside phase_base_sha..HEAD
+dirty_before=M measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.json; M measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.log; M measure/runs/primary_v2_look_20261020/strategy-s5-8b27c9ea.log; M video/storytime-song/scripts/render.mjs; untracked dashboard/AGENTS.md, dashboard/raw.json, and other-track run logs; all unrelated, preserved untouched
+red_rerun_cmd=cd dashboard && CI=true npx vitest run __tests__/storytime-package-render-retry.test.ts --maxWorkers=1 (ONE heavy-run)
+red_rerun_exit=1
+red_rerun_result=Test Files 1 failed (1); Tests 4 failed (4); every row fails TypeError renderFamilyCardJpegWithCapture is not a function at test lines 100 108 127 141 (missing seam, as intended at the Red base)
+fix=cp of the coder-scratch reference /home/daniebo/.cache/sci-flake-red/set-family-pictures.reference.ts over dashboard/scripts/storytime/set-family-pictures.ts; diff vs HEAD is five hunks only (78 insertions, 6 deletions): RENDER_ATTEMPTS=4 and RENDER_RETRY_DELAY_MS=500 after PAGE_TIMEOUT_MS; exported type FamilyCardCapture; isTransientRenderError; renderFamilyCardJpegOnce with the double requestAnimationFrame settle after document.fonts.ready; renderFamilyCardJpegWithCapture with 4 fresh-browser tries, 500 ms times the attempt, immediate rethrow of a non-transient error, last error after the final try; renderFamilyCardJpeg keeps its name, one argument and return type
+product_file_thai_count=0
+green_test_cmd=cd dashboard && CI=true npx vitest run __tests__/storytime-package-render-retry.test.ts --maxWorkers=1 (ONE heavy-run)
+green_test_exit=0
+green_test_result=Test Files 1 passed (1); Tests 4 passed (4); 0 skipped
+project_tsc_cmd=cd dashboard && npx tsc --noEmit (ONE heavy-run)
+project_tsc_exit=0
+project_lint_cmd=cd dashboard && npm run lint (ONE heavy-run)
+project_lint_exit=1
+project_lint_result=6 problems (2 errors, 4 warnings) in 4 files; __tests__/plan-level-bank-5-9.test.ts 7:58 unused-vars LEVEL_BOOKS; __tests__/quest-cover-template.test.ts 1710:15 unused-vars quest; app/review/sheet/[book]/page.tsx 55:19 unused eslint-disable; vitest-jest-dom.d.ts 7:13 no-empty-object-type, 7:25 unused-vars T, 7:59 no-explicit-any; equals the base list of spec.md F13
+scoped_eslint_cmd=cd dashboard && npx eslint scripts/storytime/set-family-pictures.ts __tests__/storytime-package-render-retry.test.ts --max-warnings 0
+scoped_eslint_exit=0 (no output)
+thai_grep_precommit=LC_ALL=C.UTF-8 git grep -n -I --cached -P pattern -- dashboard/scripts/storytime/set-family-pictures.ts dashboard/__tests__/storytime-package-render-retry.test.ts measure/tracks/storytime_test_flake_20261205 measure/tech-debt.md measure/lessons-learned.md; exit 1, no output
+thai_grep_control=git grep -c --cached -P pattern -- dashboard/templates/primary_template.html prints 1
+code_commit=3e8a9d9216eca61d716754458f219f8c07e85f7f fix(storytime): retry the transient card capture and settle the compositor (track_id: storytime_test_flake_20261205); files: dashboard/scripts/storytime/set-family-pictures.ts only (1 file changed, 78 insertions, 6 deletions)
+scope_proof=two Storytime test files dashboard/__tests__/storytime-package-family.test.ts and dashboard/__tests__/storytime-package-raster.test.ts and the Red test file show no diff vs base and vs HEAD
+project_tests_run1_cmd=cd dashboard && CI=true npx vitest run (ONE heavy-run, no filter, no exclude, TMPDIR=/home/daniebo/.cache/tmp)
+project_tests_run1_exit=1
+project_tests_run1_result=Test Files 1 failed | 245 passed (246); Tests 1 failed | 4451 passed (4452); the only failure is the OTHER track's test __tests__/science-lesson-batch.test.ts, which the peer science track committed at e4de66d2 during this run; fail1 assertion of that peer file at the time: expected [ Array(1) ] to deeply equal [] with the peer scratch script token sci.coverage.marker; the Storytime capture fault R2-15/R1-11 did not appear; both Storytime files passed inside this run
+peer_block_check=cd dashboard && CI=true npx vitest run __tests__/science-lesson-batch.test.ts --maxWorkers=1; exit 1; Error: Cannot find module ../scripts/print/make-science-lessons-pdf imported from the peer test at line 26 (the peer Red base by design; a committed Red test is immutable for this role)
+project_tests_run2=not run; the peer Red test fails deterministically on a missing module, so a second full run cannot exit 0; the shared full-suite gate must run after the peer science Green lands (HEAD past e4de66d2)
+fallback_storytime_pair_cmd=cd dashboard && CI=true npx vitest run __tests__/storytime-package-family.test.ts __tests__/storytime-package-raster.test.ts (ONE heavy-run)
+fallback_storytime_pair_exit=0
+fallback_storytime_pair_result=Test Files 2 passed (2); Tests 49 passed (49); the original flaking pair under two-file load passes with the fix
+records_commit=this commit holds plan.md and this log; its SHA is not knowable before it exists
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: storytime_test_flake_20261205
+phase: 1
+commits: 3e8a9d9216eca61d716754458f219f8c07e85f7f fix(storytime): retry the transient card capture and settle the compositor (track_id: storytime_test_flake_20261205); plus this measure(records) commit with plan.md and this log
+tests_run: RED_TEST_COMMAND rerun 4 failed on the missing seam; GREEN_TEST_COMMAND exit 0 (0 skipped); PROJECT_TSC exit 0; PROJECT_LINT equals the base list and scoped eslint exit 0; THAI_GREP clean with control 1; PROJECT_TESTS run 1 exit 1 with the only failure in the peer science test (4451 passed, 245 of 246 files passed); peer science test alone fails on a missing module; the two Storytime files together exit 0 with 49 passed
+files_changed: dashboard/scripts/storytime/set-family-pictures.ts (code commit only); measure/tracks/storytime_test_flake_20261205/plan.md; measure/runs/storytime_test_flake_20261205/jr-green-p1-443cbd76.log
+plan_updates: Green [x] with code SHA 3e8a9d9216eca61d716754458f219f8c07e85f7f; gate task [b] (deferred:orchestrator) because the shared full-suite gate is blocked by the peer committed Red test; Manual Verification stays [ ]
+known_failures: the peer committed Red test dashboard/__tests__/science-lesson-batch.test.ts at e4de66d2 fails with Cannot find module ../scripts/print/make-science-lessons-pdf; this blocks PROJECT_TESTS twice in a row; the Storytime capture fault R2-15/R1-11 did not appear and the fix's target tests pass
+handoff: The code fix is landed at 3e8a9d92 and every phase-local gate passes. The only unmet gate is PROJECT_TESTS twice in a row, blocked by the concurrent science track's committed Red test (e4de66d2), which this role must not edit. Default: re-dispatch this Green gate step (or phase acceptance) after the science Green lands so HEAD passes that file, then run the two full suite heavy-runs; the code needs no change. Alternative: the orchestrator may authorise a clean-worktree run at 3e8a9d92, which excludes the peer commit. The two Storytime files together already pass with the fix.
+END_MEASURE_AGENT_RESULT
