@@ -1,0 +1,132 @@
+role_base_sha=e077ab8a2e354e8ede4cc69103bde41576fe01ae phase_base_sha=e077ab8a2e354e8ede4cc69103bde41576fe01ae
+mid-red-p1 log for track science_p3_book1_lessons_2_14_20261205, Phase 1 harness Red.
+Role: mid-red (family opencode-go/muse-spark, different family from Green).
+
+1. Base record (plan.md Phase 1 base task, marked [x] in marker commit 1b0e3c4e)
+base_HEAD: e077ab8a2e354e8ede4cc69103bde41576fe01ae (git rev-parse HEAD at role start; equals phase_base_sha; orchestrator captured with no commit in between)
+lint_base: test-strategy.md 1.3 (exit 1, 6 problems: 2 errors, 4 warnings, in 4 files, measured 2026-12-04 at 5ef03827)
+tsc_base: exit 0 at base (test-strategy.md 1.3)
+suite_base: measure/runs/science_p3_book1_lesson1_20261204/final-acceptance-aa77b34f-r2.json (last full-suite pass; no rerun in this role, per test-strategy.md 1.3 and 3.7)
+dirty_paths: untracked storytime_print_r1_20261025 run files and node_modules are unrelated user work, preserved untouched; dashboard/AGENTS.md, dashboard/raw.json untracked, never staged (test-strategy.md 1.3)
+
+2. Marker commit
+marker_sha: 1b0e3c4e
+marker_msg: measure(plan): Phase 1 phase_base_sha and Red start (track_id: science_p3_book1_lessons_2_14_20261205)
+marker_files: measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md only
+marker_change: Phase 1 heading carries [phase_base_sha: e077ab8a]; base task [x] with evidence; Red task [~]
+
+3. Red test file
+test_file: dashboard/__tests__/science-lesson-batch.test.ts (324 lines, new file)
+design: plan.md Phase 1 Red task; test-strategy.md section 3 (P1-D1 to P1-D12, rows B1 to B7, mutants MB1 to MB11, proof protocol, commands, excludes)
+rows:
+  B1: --list prints 2..14 in order, line_count: 13, and the exported SCIENCE_LESSON_NUMBERS equals the same list (P1-D2)
+  B2: lessons 2, 8, 14 synthetic packages pass check-science-package.ts: exit 0, steps: 12, unknown_ids: 0, thai_chars: 0, fails: 0, result: pass, slots above 0, 25 row ids in fixed order
+  B3: --packages --out --dry-run prints one planned line per package in lesson order; each line holds lesson, package, chrome_out, pdfx_out; chrome basename sNN.pdf; pdfx basename Science-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf; out dir stays empty
+  B4: --out inside the repository exits non-zero, names the refusal (inside the repository), writes nothing
+  B5: file number differing from meta.lesson_number exits non-zero, names s03.json, writes nothing
+  B6: look inputs --pages 3 --dry-run prints page: 1..3 with image page-1.png..page-3.png in order, writes nothing; --out inside the repository exits non-zero, names the refusal, writes nothing
+  B7: this test file and the two new scripts hold no node id outside the synthetic sci.test. grammar
+counts: every count is read from a labeled line and parsed as a labeled integer; no bare-digit count (A3)
+leak: no real node id, no lesson text, no Thai in the test file (THAI_GREP clean at Red HEAD)
+
+4. Reference proof (scratch implementation outside the repository)
+scratch_batch: /home/daniebo/.cache/sci-l24-red/make-science-lessons-pdf.ts
+scratch_look: /home/daniebo/.cache/sci-l24-red/science-look-inputs.ts
+proof_mirror: /home/daniebo/.cache/sci-l24-red/proof/ (copies of both scripts, byte-identical copy of the test file, symlinks to check-science-package.ts, fixtures, node_modules)
+proof_identity: cmp of proof test copy vs repo test file exits 0 (identical)
+correction: an earlier draft briefly staged the reference under dashboard/scripts/print/; per orchestrator correction the files were moved out (rm in repo), renamed to product names in scratch, and the proof reran from the scratch mirror. The repo test file keeps importing the product paths (the seam Green fills).
+reference_run: /tmp/opencode/sci-hr.sh npx vitest run __tests__/science-lesson-batch.test.ts --maxWorkers=1 with workdir proof
+reference_result: Test Files 1 passed (1); Tests 9 passed (9)
+mutant_rows: B1 B2 B3 B4 B5 B6 B7 all pass on the reference
+mutants_killed: 11
+mutants_survived: 0
+mutant_table:
+  MB1 (list skips 9) -> B1 fails (expected 13-item list, received list without 9)
+  MB2 (list holds 1) -> B1 fails (received list starts with 1)
+  MB3 (list runs 2..13) -> B1 fails (received 12 items)
+  MB4 (plans folder order, descending) -> B3 fails (received lessons [14, 8, 2], expected [2, 8, 14])
+  MB5 (every output named after first package) -> B3 fails (expected s08.pdf, received s02.pdf)
+  MB6 (no output for second package) -> B3 fails (expected 3 lines, received 2)
+  MB7 (skips output path check) -> B4 fails (expected non-zero exit, received 0)
+  MB8 (accepts file/meta mismatch) -> B5 fails (expected non-zero exit, received 0)
+  MB9 (drops last page) -> B6 fails (expected 3 lines, received 2)
+  MB10 (skips out check, writes inside repo) -> B6 fails (expected non-zero exit, received 0)
+  MB11 (probe id sci.coverage.marker.alpha in script) -> B7 fails (bad list holds the probe id)
+mutant_src: /home/daniebo/.cache/sci-l24-red/mb1-batch.ts, mb2-batch.ts, mb3-batch.ts, mb4-batch.ts, mb5-batch.ts, mb6-batch.ts, mb7-batch.ts, mb8-batch.ts, mb9-look.ts, mb10-look.ts, mb11-batch.ts
+mutant_runs: each mutant copied over the matching proof script, then the matching row run with -t (B1..B7); scratch restored to reference afterwards
+
+5. Gates (each in ONE heavy-run: HEAVY_MIN_AVAIL_MB=1500, HEAVY_PREFLIGHT_WAIT_S=5400, TMPDIR=/home/daniebo/.cache/tmp)
+RED_TEST_COMMAND: cd dashboard && CI=true npx vitest run __tests__/science-lesson-batch.test.ts --maxWorkers=1
+red_exit: 1
+red_failure_lines:
+  FAIL  __tests__/science-lesson-batch.test.ts [ __tests__/science-lesson-batch.test.ts ]
+  Error: Cannot find module '../scripts/print/make-science-lessons-pdf' imported from /home/daniebo/Desktop/Workbooks/dashboard/__tests__/science-lesson-batch.test.ts
+  Test Files  1 failed (1)
+  Tests  no tests
+  (first failure names the missing module of the harness)
+PROJECT_TSC: cd dashboard && npx tsc --noEmit
+tsc_exit: 2
+tsc_lines:
+  __tests__/science-lesson-batch.test.ts(26,40): error TS2307: Cannot find module '../scripts/print/make-science-lessons-pdf' or its corresponding type declarations.
+  (only the missing-module error of the new test file; no other error)
+PROJECT_LINT scoped: cd dashboard && npx eslint __tests__/science-lesson-batch.test.ts --max-warnings 0
+lint_exit: 0 (no output)
+SCHEMA_DIFF_GUARD: git diff --name-only e077ab8a HEAD -- dashboard/lib/workbook-schema.ts dashboard/lib/science dashboard/templates/partials/science dashboard/scripts/check-science-package.ts dashboard/scripts/print/make-science-lesson-pdf.ts
+schema_diff_files: 0 (empty output)
+schema_control: same command with dashboard/scripts/print/make-science-lessons-pdf.ts added prints nothing at Red (file absent; expected). Mechanism check: same diff over plan.md prints 1 path (count 1), so the diff is not vacuous.
+RELEASE_LEAK_CHECK first clause: git grep -n -I -e th-primary -e 'sci\.standard\.' -e sci-th-primary-2026 HEAD -- . ':(exclude)measure'
+leak1_exit: 1 (no output; clean outside measure/)
+leak1_control: same patterns with -c on measure/archive/science_p3_book1_lesson1_20261204/spec.md prints count 10 (trips)
+RELEASE_LEAK_CHECK second clause: git ls-files -- measure/tracks/science_p3_book1_lessons_2_14_20261205
+track_files: 4 (metadata.json, plan.md, spec.md, test-strategy.md; n above 0)
+nodeid_grep: git grep -n -I -E '\bsci\.[a-z0-9-]+\.[a-z0-9-]+' HEAD -- measure/tracks/science_p3_book1_lessons_2_14_20261205 exits 1 with no output (clean)
+nodeid_control: same pattern with -c on measure/archive/science_p3_book1_lesson1_20261204/spec.md prints count 6 (trips)
+nodeid_redfile: same pattern over HEAD with dashboard/__tests__/science-lesson-batch.test.ts added exits 1 with no output (Red file holds no node id)
+THAI_GREP: plan.md command with the two new script paths added, at Red HEAD (test file now tracked)
+thai_exit: 1 (no output; 0 Thai)
+thai_control: same command with -c on dashboard/templates/primary_template.html prints count 1 (trips; count only, no Thai seen)
+handoff_counts: grep -rcP Thai-range over /home/daniebo/Desktop/handoff/science-p3-b1/package prints s01.json:0; grep -cP over slots.txt prints 0; topics/ absent (expected pre-lesson). Counts only, no content opened.
+handoff_control: release-folder control not run by this role (route constraint: never open the release). Substitute: code-point probe in /tmp (String.fromCodePoint(0x0E01,0x0E02), ASCII escapes only, never viewed) greps count 1, proving the grep mechanism detects Thai-range points; probe files removed afterwards.
+PACKAGE_PATHS tracked probe: git ls-files -- '*s02.json' prints nothing (package_tracked: 0). Handoff existence labels stay with the Claude lesson tasks (route constraint).
+PDF_PATHS tracked probe: git ls-files -- '*Science-Advantage-P3-Book-1-Lesson-02*' prints nothing (pdf_tracked: 0). Handoff existence labels stay with the Claude lesson tasks.
+paths_control: git ls-files -- measure/tracks/science_p3_book1_lessons_2_14_20261205/metadata.json prints the path (count 1; trips)
+PROJECT_TESTS: not run in this role (test-strategy.md: base state comes from the last pass; Red gate is RED_TEST_COMMAND)
+Chrome/PDF: not run in this role (plan mode only)
+
+6. Commits
+marker_commit: 1b0e3c4e (plan.md only)
+red_sha: e4de66d2
+red_msg: test(science): Phase 1 harness Red test for the lesson batch scripts (track_id: science_p3_book1_lessons_2_14_20261205)
+red_files: dashboard/__tests__/science-lesson-batch.test.ts only
+records_commit: this log plus plan.md (Red task [x] with red e4de66d2; Green task [~] as handoff marker)
+concurrent_work: storytime_test_flake_20261205 commits 5f7b1b16..3e8a9d92 landed during this role; chain verified (1b0e3c4e ancestor intact); no reset; unrelated files untouched
+phase_scope_check: git diff --name-only 1b0e3c4e HEAD lists no script under dashboard/scripts/print/ (only storytime files of the other role)
+push: none (this role never pushes)
+
+7. Known failures
+known_failures: none in scope. Full suite not run per strategy (Red gate is RED_TEST_COMMAND). The Storytime capture fault (spec.md F23) belongs to another track.
+
+8. Handoff to Green (route: any, family different from Red)
+green_task: plan.md Phase 1 Green task [~]: land the harness the 13 lesson tasks reuse
+green_files: dashboard/scripts/print/make-science-lessons-pdf.ts (P1-D3) and dashboard/scripts/print/science-look-inputs.ts (P1-D4) only; do not change the Red test file (byte rule: git diff --stat e4de66d2 HEAD -- dashboard/__tests__/science-lesson-batch.test.ts must stay empty)
+green_contract:
+  - export SCIENCE_LESSON_NUMBERS = [2..14]; --list prints one per line, exit 0
+  - scripts must be import-safe: the test statically imports the constant, so guard the CLI entry (run main only when executed directly, e.g. argv[1] resolves to the script); never run on import
+  - batch plan line shape: lesson: <n> package: <path> chrome_out: <path> pdfx_out: <path>; lesson order ascending; chrome basename sNN.pdf; pdfx basename Science-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf; --dry-run writes nothing
+  - batch refusals exit 2 with messages naming inside the repository (B4) and the mismatched sNN.json file (B5); write nothing
+  - look plan line shape: page: <i> image: <out>/page-<i>.png; --pages only with --dry-run; refusal names inside the repository; write nothing in plan mode
+  - ASCII only; no real node id, no lesson text, no Thai; no new npm dependency; reuse checkOutputPath/scienceRepoRoot, make-science-lesson-pdf.ts, make-pdfx.ts, loadSciencePackage (test-strategy.md 3.10)
+green_gates: GREEN_TEST_COMMAND (same as RED_TEST_COMMAND) exits 0; PROJECT_TSC exits 0; scoped eslint --max-warnings 0 exits 0; THAI_GREP and leak guards with the two new paths
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: science_p3_book1_lessons_2_14_20261205
+phase: 1
+baseline_sha: e077ab8a2e354e8ede4cc69103bde41576fe01ae
+commits: 1b0e3c4e, e4de66d2
+tests_run: RED_TEST_COMMAND (exit 1, missing module), tsc (exit 2, one TS2307), eslint (exit 0), scratch reference 9 passed, mutants 11 killed 0 survived, guards listed in section 5
+files_changed: dashboard/__tests__/science-lesson-batch.test.ts; measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md; measure/runs/science_p3_book1_lessons_2_14_20261205/mid-red-p1-e077ab8a.log
+plan_updates: Phase 1 heading phase_base_sha; base task [x]; Red task [x] with red e4de66d2; Green task [~] handoff
+known_failures: none in scope
+handoff: red_sha e4de66d2; Green lands the two scripts per section 8; Red test file byte-frozen; Green runs GREEN_TEST_COMMAND and PROJECT_TSC; no push
+END_MEASURE_AGENT_RESULT
