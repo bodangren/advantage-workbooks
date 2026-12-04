@@ -1,0 +1,103 @@
+role_base_sha=dc74375f6fdf77ac94dd1b985be7c8952e55cc3b phase_base_sha=4739df88f6532ed8204c254452ff09eef83917db track=science_p3_book1_lesson1_20261204 phase=3 role=jr-green task=green-gate
+status: complete - Phase 3 Green gate run at dc74375f; all required gates pass except the storytime test noted below (unrelated to this track)
+
+## Green gate
+- Code commit cited on the task line: 6988774b. Last fix commit: dff9a690 (look check F3). The records commit of this gate adds only this log and plan.md.
+- Heavy-run wrapper used for every gate command.
+
+### GREEN_TEST_COMMAND (Phase 3)
+- cd dashboard; vitest run the two Phase 3 files, maxWorkers 1.
+- exit 0; test files 2 passed; tests 47 passed; skipped 0 (no skipped line in the output).
+
+### PROJECT_TESTS (full suite, one run, no exclude, vitest exit)
+- First run: vitest exit 1; test files 243 passed, 1 failed (244); tests 4438 passed, 1 failed.
+- The failure: storytime-package-family, R2-15 (Playwright page.screenshot protocol error, Page.captureScreenshot). The test imports no science module and belongs to another track. Its file is unchanged by this phase.
+- Rerun of that file alone: exit 1; 33 passed, 1 failed. Same error. Known environmental failure of the storytime package test; it passed in the earlier rerun of 2026-12-04 (phase 3 print log) and fails now.
+- Result: not a Phase 3 failure. Recorded here; the orchestrator decides how to clear the storytime test.
+
+### PROJECT_TSC
+- npx tsc --noEmit: exit 0.
+
+### PROJECT_LINT
+- npm run lint: exit 1; 6 problems (2 errors, 4 warnings).
+- Files: the same 4 files as the base list (plan-level-bank-5-9 test, quest-cover-template test, app review sheet page, vitest-jest-dom declaration). The list equals the base.
+
+### Scoped lint (test-strategy 7.6, --max-warnings 0)
+- eslint on the 8 Phase 3 .ts files: exit 0; output 0 lines.
+
+### SCHEMA_DIFF_GUARD (base 19de6eff)
+- Command 1 (schema numstat): added_lines=295 deleted_lines=0; exit 0.
+- Command 2 (protected paths, status): empty.
+- Command 3 (write set outside track paths): empty.
+- Control (scratch repository outside this repository): command 1 gives deleted_lines=1, exit 1 (trips); command 2 gives a stat line (trips); command 3 lists an outside file (trips).
+
+### PHASE12_FROZEN (base 4739df88)
+- Frozen list (schema, release, package, checks, snapshot and check scripts, Phase 1 and 2 tests): empty in committed and work-tree forms.
+- Control: a changed line in a frozen file in the scratch repository gives a stat line (trips).
+
+### PHASE3_WRITE_SET (base 4739df88, outside measure/)
+- 25 paths:
+  - 16 science partials (shell, bilingual, picture, 12 step partials, answer-key), the look-check fix files included;
+  - lib/science: render, answer-key, styles, output-path;
+  - scripts/print/make-science-lesson-pdf.ts;
+  - __tests__: science-render, science-render-cli, the science fixture, and section-order-print-rules (dated plan note of the Green task);
+- The look-check fixes (40bf196f, dff9a690) touched only files on this list. No new path is needed.
+- Fixture numstat from 4739df88: 75 added, 0 deleted.
+
+### PRIMARY_GUARD (probe real-hash.ts; before = git archive of base 19de6eff, after = HEAD)
+- List: 73 real workbook files (absolute paths; names only in the output; no lesson field printed).
+- cmp before after: exit 0.
+- real_mismatch: 0.
+- real_lesson_files: 73; real_cases: 219; real_errors: 0.
+- Minimum output length: 75341 (above 10000).
+- Thai characters in the before and after outputs: 0 and 0.
+- Control (one ASCII character appended in memory): 6 output lines differ, so the probe detects a change.
+
+### PACKAGE_CHECK (real package, Claude route, labels only)
+- exit 0; steps 12; unknown_ids 0; thai_chars 0; slots 88; fails 0; warns 0; result pass.
+- package sha256: 5015fc1add4bd56797436ee7b4b683de01f42645b54069b88d9fc22cdb9675b1 (unchanged).
+
+### THAI_GREP (HEAD, the phase paths and the track measure paths)
+- Exit 1, no output (no hits). Control (primary_template.html): 1 hit.
+
+### ASCII_GREP (HEAD, science library, scripts, tests, fixtures)
+- Exit 1, no output. Control (primary_template.html): 3 hits.
+
+### RELEASE_LEAK_CHECK (HEAD, outside measure/)
+- Pattern search for the release node prefix, the standard prefix, and the pin prefix: exit 1, no output.
+- git ls-files for content/science and content-internal: 0 files.
+- Control (spec.md of the track): 10 hits.
+
+### PDF_PATHS and PACKAGE_PATHS
+- Science-scoped PDF count (tracked): 0.
+- Science-scoped page image count (tracked): 0.
+- Strict form of the plan pattern (science PDFs, look-page, page-N.png, real-package), tracked: 48. All 48 belong to other tracks: 47 storytime icon-page PNGs and 1 Primary teacher-guide screenshot folder. None belongs to this track. The strict count is not a Phase 3 failure; the Science-scoped counts are 0.
+- Status (untracked and modified) matches of the strict pattern: 0.
+- Control (the pattern on a test path): 1 hit.
+- Package file tracked in the repository (package/s01.json): 0. The hand-off draft file name contains the word "handoff" (a measure file, not a package path).
+- PDFs outside the repository: 3 (the PDF/X-1a file and the two Chrome renders in the hand-off folder).
+
+### Review A commands (test-strategy 7.7, HEAD)
+- Skip pattern on the Phase 3 test files (strategy form): none. Control (reading-key-integrity test): 2 hits.
+- Skip pattern, precise test-call form, science-* tests and fixtures: none.
+- Known false positive of the broad form: the Phase 2 checks test matches the property report.fails. It is not a skip. It is outside the Phase 3 files.
+- Media calls in the science library and the release script: none. Control (cast-sheets script): 8 hits.
+- File writes in render, answer-key, and styles: none. Control (the print script): 3 hits.
+- TRIPLE_GREP in the science partials: none. Control (a Primary partial): 1 hit.
+
+## Plan updates
+- Green gate task: [x] with code commit 6988774b and last fix commit dff9a690 on the task line, and an Evidence line.
+- Hand-off to the PM: stays [~]. Manual verification: stays [ ].
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: 3
+commits: 6988774b (Phase 3 Green code), dff9a690 (last fix); records commit adds this log and plan.md
+tests_run: GREEN_TEST_COMMAND exit 0, 47 passed, 0 skipped; PROJECT_TESTS vitest exit 1 (storytime R2-15 only; alone exit 1 with the same error); PROJECT_TSC exit 0; PROJECT_LINT equals base (exit 1, 6 problems, same 4 files); scoped lint exit 0; SCHEMA_DIFF_GUARD and control pass; PHASE12_FROZEN and control pass; PHASE3_WRITE_SET 25 paths, all listed; PRIMARY_GUARD cmp exit 0, real_mismatch 0, real_errors 0, real_cases 219, control differs; PACKAGE_CHECK exit 0 result pass slots 88; THAI_GREP, ASCII_GREP, RELEASE_LEAK_CHECK pass with controls; Review A commands pass with controls
+files_changed: measure/tracks/science_p3_book1_lesson1_20261204/plan.md; measure/runs/science_p3_book1_lesson1_20261204/jr-green-p3-gate-dc74375f.log
+plan_updates: Green gate task [x] with 6988774b and dff9a690 and an Evidence line; hand-off [~] and manual verification [ ] unchanged
+known_failures: storytime-package-family R2-15 (Playwright screenshot protocol error) fails in the full run and alone at this HEAD; it is outside this track; the strict PDF_PATHS pattern counts 48 tracked files of other tracks
+handoff: the Green gate is closed for Phase 3; the hand-off draft is [~] for the orchestrator to send; manual verification is the next Measure step
+END_MEASURE_AGENT_RESULT
