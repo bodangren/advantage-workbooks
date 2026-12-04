@@ -137,6 +137,9 @@ This file tracks all major tracks for the project. Each track has its own detail
 - [~] **Track: Storytime test flake: the R2-15 and R1-7 Playwright capture fault that breaks the full suite.** *(Created: 2026-12-05)*
   *Link: [./tracks/storytime_test_flake_20261205/](./tracks/storytime_test_flake_20261205/)*
 
+- [~] **Track: Science Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-05)*
+  *Link: [./tracks/science_p3_book1_lessons_2_14_20261205/](./tracks/science_p3_book1_lessons_2_14_20261205/)*
+
 - [x] **Track: Publisher Font Package**: Package dashboard compile-output fonts for publisher handoff. *(Completed: 2026-05-06)*
   *Link: [./archive/font_package_20260506/](./archive/font_package_20260506/)*
 
