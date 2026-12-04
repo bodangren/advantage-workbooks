@@ -1,0 +1,6 @@
+<section class="science-step" data-step-id="before-you-explore" data-step-number="{{number}}" data-step-kind="{{kind}}">
+  <h2><span data-step-badge>{{number}}</span> {{> science/bilingual title}}</h2>
+  <p class="prompt">{{> science/bilingual question}}</p>
+  <p class="prompt">{{> science/bilingual prediction_prompt}}</p>
+  {{#each pictures}}{{> science/picture}}{{/each}}
+</section>

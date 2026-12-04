@@ -1,0 +1,11 @@
+<section class="science-step" data-step-id="investigate" data-step-number="{{number}}" data-step-kind="{{kind}}">
+  <h2><span data-step-badge>{{number}}</span> {{> science/bilingual title}}</h2>
+  <p class="label">Materials</p>
+  <ul class="plain-list">
+    {{#each materials}}<li data-item data-item-type="material">{{> science/bilingual}}</li>{{/each}}
+  </ul>
+  <p class="safety" data-safety><span class="label">Safety</span> {{> science/bilingual safety}}</p>
+  <p class="label">Procedure</p>
+  {{#each procedure}}<div class="item" data-item data-item-type="procedure"><span class="item-number" data-item-number>{{pos}}</span> {{> science/bilingual}}</div>{{/each}}
+  {{#each pictures}}{{> science/picture}}{{/each}}
+</section>

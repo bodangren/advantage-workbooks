@@ -1,0 +1,7 @@
+<section class="science-step" data-step-id="explain" data-step-number="{{number}}" data-step-kind="{{kind}}">
+  <h2><span data-step-badge>{{number}}</span> {{> science/bilingual title}}</h2>
+  <p class="frame"><span class="label">Claim</span> {{> science/bilingual claim_frame}}</p>
+  <p class="frame"><span class="label">Evidence</span> {{> science/bilingual evidence_frame}}</p>
+  <p class="frame"><span class="label">Reasoning</span> {{> science/bilingual reasoning_frame}}</p>
+  {{#each pictures}}{{> science/picture}}{{/each}}
+</section>

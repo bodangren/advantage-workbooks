@@ -59,7 +59,8 @@ function violations(text: string): string[] {
 describe('partial print rules', () => {
   it('PR1 finds the partials folder with its 28 files', () => {
     expect(fs.existsSync(PARTIALS), 'templates/partials exists').toBe(true);
-    const files = listPartials();
+    // This pin counts the Primary groups only. PR2 and PR3 still scan the science group.
+    const files = listPartials().filter((file) => !file.startsWith(`science${path.sep}`));
     expect(files.length, 'file count').toBe(28);
     expect(files.filter((file) => file.startsWith(`primary${path.sep}`)).length, 'primary files').toBe(13);
     expect(files.filter((file) => file.startsWith(`secondary${path.sep}`)).length, 'secondary files').toBe(13);

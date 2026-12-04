@@ -1,0 +1,11 @@
+<section class="science-step" data-step-id="comprehension-check" data-step-number="{{number}}" data-step-kind="{{kind}}">
+  <h2><span data-step-badge>{{number}}</span> {{> science/bilingual title}}</h2>
+  {{#each questions}}
+  <div class="item question-item" data-item data-item-type="question"><span class="item-number" data-item-number>{{pos}}</span> {{> science/bilingual question}}
+    <ul class="options">
+      {{#each options}}<li data-option><span data-option-letter>{{letter}}</span> {{> science/bilingual text}}</li>{{/each}}
+    </ul>
+  </div>
+  {{/each}}
+  {{#each pictures}}{{> science/picture}}{{/each}}
+</section>

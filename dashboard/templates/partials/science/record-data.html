@@ -1,0 +1,14 @@
+<section class="science-step" data-step-id="record-data" data-step-number="{{number}}" data-step-kind="{{kind}}">
+  <h2><span data-step-badge>{{number}}</span> {{> science/bilingual title}}</h2>
+  {{#if isTable}}
+  <table data-record-table>
+    <thead><tr>{{#each columns}}<th>{{> science/bilingual}}</th>{{/each}}</tr></thead>
+    <tbody>
+      {{#each rowCells}}<tr data-write-row>{{#each cells}}<td><span class="write-space"></span></td>{{/each}}</tr>{{/each}}
+    </tbody>
+  </table>
+  {{else}}
+  <div class="drawing-space" data-record-drawing></div>
+  {{/if}}
+  {{#each pictures}}{{> science/picture}}{{/each}}
+</section>

@@ -1,0 +1,16 @@
+<section class="science-step" data-step-id="vocabulary-practice" data-step-number="{{number}}" data-step-kind="{{kind}}">
+  <h2><span data-step-badge>{{number}}</span> {{> science/bilingual title}}</h2>
+  <p class="label">Match each word to its definition.</p>
+  {{#each matchRows}}
+  <div class="item match-item" data-item data-item-type="match"><span class="item-number" data-item-number>{{pos}}</span> <span class="match-word">{{word}}</span> <span class="match-blank"></span></div>
+  {{/each}}
+  <ul class="definitions">
+    {{#each definitions}}<li data-definition><span data-definition-letter>{{letter}}</span> {{> science/bilingual definition}}</li>{{/each}}
+  </ul>
+  <p class="label">Fill in each blank with a word from the word bank.</p>
+  {{#each fill}}
+  <div class="item fill-item" data-item data-item-type="fill"><span class="item-number" data-item-number>{{pos}}</span> {{> science/bilingual sentence}}</div>
+  {{/each}}
+  <p class="word-bank"><span class="label">Word bank</span> {{#each wordBank}}<span class="word-bank-word">{{word}}</span> {{/each}}</p>
+  {{#each pictures}}{{> science/picture}}{{/each}}
+</section>

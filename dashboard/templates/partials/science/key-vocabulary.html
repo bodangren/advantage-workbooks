@@ -1,0 +1,7 @@
+<section class="science-step" data-step-id="key-vocabulary" data-step-number="{{number}}" data-step-kind="{{kind}}">
+  <h2><span data-step-badge>{{number}}</span> {{> science/bilingual title}}</h2>
+  <ul class="plain-list">
+    {{#each words}}<li class="word-row"><span class="word">{{word}}</span> {{> science/bilingual definition}}</li>{{/each}}
+  </ul>
+  {{#each pictures}}{{> science/picture}}{{/each}}
+</section>

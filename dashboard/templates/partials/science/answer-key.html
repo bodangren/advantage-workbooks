@@ -1,0 +1,14 @@
+<section class="science-key" data-answer-key>
+  <h2>Answer Key</h2>
+  {{#each entries}}
+  <div class="key-entry">
+    <h3 class="key-step-label">Step {{number}}</h3>
+    <div data-key-step="{{step}}">
+      {{#if open}}<span class="key-open">Answers vary</span>{{/if}}
+      {{#if model}}{{> science/bilingual model}}{{/if}}
+      {{#each items}}<span class="key-item" data-key-item data-key-n="{{n}}"{{#if part}} data-key-part="{{part}}"{{/if}}>{{value}}</span>{{/each}}
+      {{#each models}}<div class="key-model" data-key-item data-key-n="{{n}}">{{> science/bilingual model}}</div>{{/each}}
+    </div>
+  </div>
+  {{/each}}
+</section>
