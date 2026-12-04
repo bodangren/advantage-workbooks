@@ -1,0 +1,184 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/Desktop/Workbooks/dashboard
+
+ ❯ __tests__/science-render-cli.test.ts (18 tests | 15 failed) 1419ms
+   ❯ RX1 exit 2 (8)
+     × no-arg exits 2 with empty stdout 69ms
+     × unknown-flag exits 2 with empty stdout 63ms
+     × missing-package exits 2 with empty stdout 68ms
+     × directory exits 2 with empty stdout 62ms
+     × invalid-json exits 2 with empty stdout 67ms
+     × schema-fail exits 2 with empty stdout 64ms
+     × missing-out exits 2 with empty stdout 66ms
+     × --help exits 0 63ms
+   ❯ RX2 output path (6)
+     × inside refuses with exit 2 and writes nothing 68ms
+     × nested refuses with exit 2 and writes nothing 64ms
+     × dotdot refuses with exit 2 and writes nothing 67ms
+     × symlink refuses with exit 2 and writes nothing 68ms
+     × sibling prefix passes the dry run 60ms
+     × default root refuses a path inside the real repository 75ms
+   ❯ RX3 dry run (1)
+     × good package and out prints labels and writes nothing 77ms
+ ❯ __tests__/science-render.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/science-render.test.ts [ __tests__/science-render.test.ts ]
+Error: Failed to resolve import "../lib/science/render" from "__tests__/science-render.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/daniebo/Desktop/Workbooks/dashboard/__tests__/science-render.test.ts:4:100
+  2  |  import { SCIENCE_STEP_IDS } from "../lib/workbook-schema";
+  3  |  import { scienceAnswerKey } from "../lib/science/answer-key";
+  4  |  ...Document, renderScienceLesson, scienceDocumentTitle } from "../lib/science/render";
+     |                                                                 ^
+  5  |  import { getScienceStyles } from "../lib/science/styles";
+  6  |  import { renderLessonTemplate } from "../lib/template-renderer";
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8865:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8862:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:26552:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:26651:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:26624:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8636:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20112:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/science-render-cli.test.ts > RX1 exit 2 > no-arg exits 2 with empty stdout
+ FAIL  __tests__/science-render-cli.test.ts > RX1 exit 2 > unknown-flag exits 2 with empty stdout
+ FAIL  __tests__/science-render-cli.test.ts > RX1 exit 2 > missing-package exits 2 with empty stdout
+ FAIL  __tests__/science-render-cli.test.ts > RX1 exit 2 > directory exits 2 with empty stdout
+ FAIL  __tests__/science-render-cli.test.ts > RX1 exit 2 > invalid-json exits 2 with empty stdout
+ FAIL  __tests__/science-render-cli.test.ts > RX1 exit 2 > schema-fail exits 2 with empty stdout
+ FAIL  __tests__/science-render-cli.test.ts > RX1 exit 2 > missing-out exits 2 with empty stdout
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ __tests__/science-render-cli.test.ts:77:34
+     75|                 } else args = [pkg];
+     76|                 const run = runCli(args, repo);
+     77|                 expect(run.exit).toBe(2);
+       |                                  ^
+     78|                 expect(run.out).toBe('');
+     79|                 if (kind === 'schema-fail') {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  __tests__/science-render-cli.test.ts > RX1 exit 2 > --help exits 0
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ __tests__/science-render-cli.test.ts:92:30
+     90|         try {
+     91|             const run = runCli(['--help'], repo);
+     92|             expect(run.exit).toBe(0);
+       |                              ^
+     93|         } finally {
+     94|             fs.rmSync(dir, { recursive: true, force: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  __tests__/science-render-cli.test.ts > RX2 output path > inside refuses with exit 2 and writes nothing
+ FAIL  __tests__/science-render-cli.test.ts > RX2 output path > nested refuses with exit 2 and writes nothing
+ FAIL  __tests__/science-render-cli.test.ts > RX2 output path > dotdot refuses with exit 2 and writes nothing
+ FAIL  __tests__/science-render-cli.test.ts > RX2 output path > symlink refuses with exit 2 and writes nothing
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ __tests__/science-render-cli.test.ts:120:30
+    118|             const beforeRepo = fs.readdirSync(repo).sort();
+    119|             const run = runCli([pkg, '--out', target, '--dry-run'], re…
+    120|             expect(run.exit).toBe(2);
+       |                              ^
+    121|             expect(run.out).toBe('');
+    122|             expect(fs.readdirSync(dir).sort()).toEqual(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  __tests__/science-render-cli.test.ts > RX2 output path > sibling prefix passes the dry run
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ __tests__/science-render-cli.test.ts:134:30
+    132|             const target = path.join(`${repo}-sibling`, 'out.pdf');
+    133|             const run = runCli([pkg, '--out', target, '--dry-run'], re…
+    134|             expect(run.exit).toBe(0);
+       |                              ^
+    135|             expect(fs.existsSync(target)).toBe(false);
+    136|         } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  __tests__/science-render-cli.test.ts > RX2 output path > default root refuses a path inside the real repository
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ __tests__/science-render-cli.test.ts:145:30
+    143|         try {
+    144|             const run = runCli([pkg, '--out', target, '--dry-run']);
+    145|             expect(run.exit).toBe(2);
+       |                              ^
+    146|             expect(fs.existsSync(target)).toBe(false);
+    147|         } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  __tests__/science-render-cli.test.ts > RX3 dry run > good package and out prints labels and writes nothing
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ __tests__/science-render-cli.test.ts:159:30
+    157|         try {
+    158|             const run = runCli([pkg, '--out', out, '--dry-run'], repo);
+    159|             expect(run.exit).toBe(0);
+       |                              ^
+    160|             expect(run.out).toMatch(/^package: ok$/m);
+    161|             expect(run.out).toMatch(/^out: ok$/m);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  15 failed | 3 passed (18)
+   Start at  20:11:43
+   Duration  2.12s (tests 76%, environment 19%, setup 4%, worker 1%, import 1%)
+
+    Isolate  2 workers spawned · ~269ms startup each (spawn + environment, per file)
+             at least ~269ms faster with isolate: false — reuses workers across files instead of one per file
+

@@ -1,18 +1,52 @@
 role_base_sha=4739df88f6532ed8204c254452ff09eef83917db phase_base_sha=4739df88f6532ed8204c254452ff09eef83917db track=science_p3_book1_lesson1_20261204 phase=3 role=mid-red
-status: partial - marker commit pending; Phase 3 Red work starting
-dirty_paths_at_start: M measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.json, M measure/runs/primary_v2_look_20261025/review-b-s5-d2c2304c.log, M measure/runs/primary_v2_look_20261020/strategy-s5-8b27c9ea.log, M video/storytime-song/scripts/render.mjs (unrelated user work, preserved; never staged)
-thai_filter: non-Claude role; no Thai opened; all reads grep-checked 0 before open
-plan_heading: set to [phase_base_sha: 4739df88]; first Red task marked [~]
+status: complete - Red test commit a9914557 done; records commit next
+dirty_paths_at_start: M measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.json, M measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.log, M measure/runs/primary_v2_look_20261020/strategy-s5-8b27c9ea.log, M video/storytime-song/scripts/render.mjs (unrelated user work, preserved; never staged)
+marker_commit: 27661831447dc370da476a9b99bff9b1222b7d1a (plan heading set to phase_base_sha 4739df88, first Red task [~])
+red_files:
+- dashboard/__tests__/science-render.test.ts (new, 29 tests, RN1-RN17)
+- dashboard/__tests__/science-render-cli.test.ts (new, 18 tests, RX1-RX4)
+- dashboard/__tests__/fixtures/science-fixtures.ts (additions only: buildPermutedScienceLesson, hostileScienceLesson; git diff --numstat 4739df88: 75 added, 0 deleted)
+- measure/runs/science_p3_book1_lesson1_20261204/real-hash.ts (new, PRIMARY_GUARD probe)
+red_at_base: RED_TEST_COMMAND exits non-zero; science-render.test.ts fails at suite level (unresolved import lib/science/answer-key); science-render-cli.test.ts 15 failed (missing script, exit 1 vs expected 2), 3 RX4 read-only rows pass (allowed by strategy 7.5 item 2)
+reference_proof: scratch copy at ~/.cache/sci-p3-red/dashboard (node_modules symlinked, never committed); reference adds lib/science/render.ts, answer-key.ts (stub for RN17 type row), styles.ts, output-path.ts, partials-equivalent string builders, scripts/print/make-science-lesson-pdf.ts; RED_TEST_COMMAND in scratch exits 0, 47 passed, 0 skipped
+probe_proof (synthetic inputs only, never real lessons): /tmp/sci-probe/lessons.txt with 2 synthetic FULL lessons; before/after runs identical (cmp exit 0); real_lesson_files: 2, real_cases: 6, real_errors: 0, every length above 10000; --mutate control run prints a different hash; Thai grep of all three outputs 0
+mutant_sweep_round1: 81 mutants, 77 killed, 4 survived (MN42, MN43 global partial/helper registration invisible when earlier tests pre-pollute globals; MX6 dotdot path normalized by path.join in test so mutant never triggers; MX7 repo/a/b creation invisible to temp-dir listing check)
+sharpening (same round): RN15 first test now resets modules for a pristine baseline (keeps clearTemplateCache spy); RX2 dotdot target uses raw string concat so '..' reaches the script; RX2 asserts repo listing unchanged; removed unused afterEach and Handlebars static imports (lint)
+reference_reproof_after_sharpening: RED_TEST_COMMAND in scratch exits 0, 47 passed, 0 skipped
+mutant_sweep_round2: 81 mutants, 79 killed, 2 survived (MN42, MN43: a global science partial/helper registered during an EARLIER test pre-pollutes the globals, so RN15 set-equality against its in-test baseline passes; the registration persists and is the evidence)
+sharpening_round2: RN15 first test now also asserts no partial name starts with 'science/' and no helper name matches /science/i (order-independent content check; strategy P3-D13 forbids global registration, so a legitimate Green never trips it); verified by hand that MN42 and MN43 each fail the full-file RN15 with the strengthened test
+mutant_sweep_round3: 81/81 killed (final pre-r3 state)
+r3_edits (duplicate session, landed during round 3; adjudicated on merits, all KEPT):
+- test file: expectTypeOf import + RN17 type assertions (required by RN17 row) KEPT
+- test file: RN14 [checked]/[aria-checked]/[data-correct] element assertions (required by RN14/MN39) KEPT
+- test file: RN15 clearTemplateCache spy + not-called assertion (required by MN45) KEPT
+- real-hash.ts: top-level await main() replaced by void main() (avoids CJS transform failure) KEPT
+- real-hash.ts: appendOne targets lesson_title first (deterministic control) KEPT
+final_state_reproof: repo and scratch test files byte-equal; RED_TEST_COMMAND in scratch exits 0, 47 passed, 0 skipped
+probe_reproof (void-main version, synthetic inputs only): exit 0, output identical to first proof; labels 2/6/0; --mutate control differs on the first lesson
+project_tests_note: PROJECT_TESTS with Red-window excludes gives 1 failed / 4391 passed; the failure is storytime-package-family R2-15 (Playwright page.screenshot protocol error), with no import path to any file this phase changed (science-fixtures.ts is imported only by science-* tests, which all pass); recorded as unrelated/environmental
+mutant_sweep_final: 81/81 killed, runner exit 0, on byte-verified final files (repo scratch identical); MN42/MN43 killed by the science-name content assertions in RN15; MX6 killed by the raw dotdot path; MX7 killed by the repo-listing assertion
+mutant_rows: MN1-MN56 (incl 12 MN8 family rows) first-fail in science-render.test.ts rows RN1-RN17; MX1-MX14 first-fail in science-render-cli.test.ts rows RX1-RX4
+mutants_killed: 81
+mutants_survived: 0
+tsc_final (heavy-run, --incremental false): exit 2 with ONLY 4 TS2307 unresolved-import errors for the not-yet-existing Science modules (answer-key, render, styles); zero disallowed codes
+eslint_final (heavy-run, scoped, --max-warnings 0): exit 0
+f11_controls: all three trip in scratch repo (deleted-line numstat, protected-path stat, out-of-set status)
+red_commit_files: dashboard/__tests__/science-render.test.ts, dashboard/__tests__/science-render-cli.test.ts, dashboard/__tests__/fixtures/science-fixtures.ts (additions only, 75+/0-), measure/runs/science_p3_book1_lesson1_20261204/real-hash.ts (Red file per P3-D14 and 7.5 item 1; Green gate checks it unchanged at red_sha)
+records_commit_files: plan.md (Red task [x] with Red SHA; first Green task [~] handoff marker), mid-red-p3-4739df88.log, evidence files mid-red-p3-red.txt, mid-red-p3-project.txt, mid-red-p3-tsc.txt, mid-red-p3-lint.txt, mid-red-p3-guards.txt, mid-red-p3-guards2.txt
+greps_before_commit: THAI_GREP exit 1 no output; ASCII_GREP exit 1 no output; RELEASE_LEAK_CHECK exit 1 no output (all with --cached where supported); new-file direct greps 0 Thai, 0 non-ASCII; git ls-files content-science empty
+remaining: records commit (plan task [x] + log) after this log finalization; no push
+commit_placement: real-hash.ts goes with the Red test commit (test-strategy.md 7.5 item 1: the probe sits under measure/ and is a Red file for the freeze rule; 7.3.3 and P3-D14 name it a Red file)
 
 MEASURE_AGENT_RESULT
 role: mid-red
-status: partial
+status: complete
 track: science_p3_book1_lesson1_20261204
 phase: 3
-commits: none yet
-tests_run: none yet
-files_changed: measure/tracks/science_p3_book1_lesson1_20261204/plan.md
-plan_updates: Phase 3 heading set to phase_base_sha 4739df88; first Red task marked [~]
-known_failures: none yet
-handoff: marker commit next; then Red test files, fixture additions, real-hash.ts probe
+commits: 27661831, a9914557
+tests_run: RED_TEST_COMMAND at base (fail, expected) and in scratch reference (47 passed, 0 skipped); mutant sweep final (81/81 killed); PRIMARY_GUARD probe mechanism proven on synthetic inputs (before/after identical, 2/6/0, control differs)
+files_changed: dashboard/__tests__/science-render.test.ts, dashboard/__tests__/science-render-cli.test.ts, dashboard/__tests__/fixtures/science-fixtures.ts, measure/runs/science_p3_book1_lesson1_20261204/real-hash.ts, measure/runs/science_p3_book1_lesson1_20261204/mid-red-p3-4739df88.log
+plan_updates: Phase 3 heading set to phase_base_sha 4739df88; Red task [x] with Red SHA a9914557; first Green task [~] as handoff marker
+known_failures: RED_TEST_COMMAND fails at base for the expected reason (missing Science render modules and script); PROJECT_TESTS with Red-window excludes has 1 unrelated pre-existing failure (storytime-package-family R2-15 Playwright screenshot protocol error, no import path to this phase)
+handoff: Green role (Claude) implements the Science renderer, partials, CSS, key, and script per test-strategy.md 7.2; Red SHA a9914557; RED_TEST_COMMAND must exit 0 with no skipped tests after Green; no push by this role
 END_MEASURE_AGENT_RESULT
