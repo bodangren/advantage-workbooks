@@ -4,7 +4,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { chromium } from '@playwright/test';
+import { chromium, type Page } from '@playwright/test';
 import { STORYTIME_ROOT } from '../../lib/storytime/files';
 import { StorytimeWeekSchema } from '../../lib/storytime/schema';
 import {
@@ -59,6 +59,18 @@ const PAGE_BACKGROUND = '#FFFFFF';
 
 /** The timeout of one page load, in milliseconds. */
 const PAGE_TIMEOUT_MS = 120_000;
+
+/** The largest count of browser tries of one render (spec requirement a). */
+const RENDER_ATTEMPTS = 4;
+
+/** The wait between two tries, times the attempt number, in milliseconds. */
+const RENDER_RETRY_DELAY_MS = 500;
+
+/**
+ * The screenshot step of one render. It receives the Playwright page and
+ * returns the PNG bytes.
+ */
+export type FamilyCardCapture = (page: Page) => Promise<Buffer>;
 
 /** The width and the height of one source picture, in pixels (decision H8, rule S15). */
 const PNG_SIZE = 1500;
@@ -376,16 +388,43 @@ async function encodePngSource(file: string): Promise<RenderedFamilyCard> {
 }
 
 /**
+ * The transient fault rule of the retry (spec requirement b, messages F10).
+ * A transient fault is a Playwright protocol error, a closed or crashed
+ * target, a failed capture, or a closed browser.
+ * @param error The error of one try.
+ * @returns True when another try may help.
+ */
+function isTransientRenderError(error: unknown): boolean {
+    const message = error instanceof Error ? error.message : String(error);
+    const lower = message.toLowerCase();
+    return lower.includes('protocol error')
+        || lower.includes('target closed')
+        || lower.includes('target crashed')
+        || lower.includes('unable to capture screenshot')
+        || lower.includes('browser closed');
+}
+
+/** The default screenshot step: one clipped screenshot of the page. */
+const defaultFamilyCardCapture: FamilyCardCapture = async (page: Page): Promise<Buffer> => {
+    return await page.screenshot({
+        clip: { x: 0, y: 0, width: PAGE_SIZE, height: PAGE_SIZE },
+        type: 'png',
+    });
+};
+
+/**
  * Renders one color patch or one number card as a JPEG (decisions H5 and H6). The page is 400 x 400
  * CSS pixels and the screenshot has 2x device pixels, so the JPEG is 800 x 800 pixels. Two renders
  * of the same source give the same bytes.
  * @param source The color patch or the number card.
+ * @param capture The screenshot step. The default takes one clipped screenshot.
  * @returns The JPEG and the quality of the encode.
  */
-export async function renderFamilyCardJpeg(source: PatchOrDotsSource): Promise<RenderedFamilyCard> {
+export async function renderFamilyCardJpegOnce(source: PatchOrDotsSource, capture?: FamilyCardCapture): Promise<RenderedFamilyCard> {
     const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'storytime-family-picture-'));
     const htmlFile = path.join(folder, 'picture.html');
     fs.writeFileSync(htmlFile, familyCardPageHtml(source));
+    const runCapture = capture ?? defaultFamilyCardCapture;
     let png: Buffer = Buffer.alloc(0);
     try {
         const browser = await chromium.launch({ channel: 'chrome' });
@@ -397,10 +436,8 @@ export async function renderFamilyCardJpeg(source: PatchOrDotsSource): Promise<R
             try {
                 await page.goto(`file://${htmlFile}`, { waitUntil: 'load', timeout: PAGE_TIMEOUT_MS });
                 await page.evaluate('document.fonts.ready');
-                png = await page.screenshot({
-                    clip: { x: 0, y: 0, width: PAGE_SIZE, height: PAGE_SIZE },
-                    type: 'png',
-                });
+                await page.evaluate('new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
+                png = await runCapture(page);
             } finally {
                 await page.close();
             }
@@ -412,6 +449,41 @@ export async function renderFamilyCardJpeg(source: PatchOrDotsSource): Promise<R
     }
     if (png.length === 0) throw new Error('family picture: the screenshot is empty');
     return await encodeJpeg(png);
+}
+
+/**
+ * Renders one color patch or one number card with a bounded retry of a
+ * transient capture failure (spec requirements a and b). Each try starts a
+ * new browser and a new page. A non-transient error is rethrown at once. The
+ * last error of the final attempt is thrown.
+ * @param source The color patch or the number card.
+ * @param capture The screenshot step.
+ * @returns The JPEG and the quality of the encode.
+ */
+export async function renderFamilyCardJpegWithCapture(source: PatchOrDotsSource, capture: FamilyCardCapture): Promise<RenderedFamilyCard> {
+    let lastError: unknown;
+    for (let attempt = 1; attempt <= RENDER_ATTEMPTS; attempt += 1) {
+        try {
+            return await renderFamilyCardJpegOnce(source, capture);
+        } catch (error) {
+            lastError = error;
+            if (!isTransientRenderError(error)) throw error;
+            if (attempt === RENDER_ATTEMPTS) throw error;
+            await new Promise((resolve) => setTimeout(resolve, RENDER_RETRY_DELAY_MS * attempt));
+        }
+    }
+    throw lastError;
+}
+
+/**
+ * Renders one color patch or one number card as a JPEG (decisions H5 and H6). The page is 400 x 400
+ * CSS pixels and the screenshot has 2x device pixels, so the JPEG is 800 x 800 pixels. Two renders
+ * of the same source give the same bytes.
+ * @param source The color patch or the number card.
+ * @returns The JPEG and the quality of the encode.
+ */
+export async function renderFamilyCardJpeg(source: PatchOrDotsSource): Promise<RenderedFamilyCard> {
+    return await renderFamilyCardJpegWithCapture(source, defaultFamilyCardCapture);
 }
 
 /**
