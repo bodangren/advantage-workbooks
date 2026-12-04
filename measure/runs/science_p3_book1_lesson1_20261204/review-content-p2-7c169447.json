@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "review-a (content)",
+  "route": "claude-agent/opus#high",
+  "track": "science_p3_book1_lesson1_20261204",
+  "phase": "Phase 2: The Science package, its checker, and lesson 1 in English with Thai slots",
+  "baseline_sha": "d054bb7d6788a0108717f894728b2ba9bc9693af",
+  "audited_head_sha": "7c16944783d233af97e2c1ac6321d08f5d50ff85",
+  "status": "pass",
+  "summary": "Content review of test-strategy.md section 4.8 on the real package s01.json (sha256 5015fc1a...75b1, confirmed). All 6 items of the blocking set pass: every answer reference is right and fits its question, every statement is inside the row, every step is doable, the activity is safe, the package holds 0 Thai characters, and every tag fits its step. PACKAGE_CHECK exits 0 (fails 0, warns 0, slots 88). The nonblocking [D] findings are wording, reading-level, and Thai-pass notes for measure/tech-debt.md and Daniel.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "[D] D1 step 9 match (items 1 to 8): definition_order is the identity order, so each definition prints on the line of its word and the match becomes a copy task. Fix: a later card sets a shuffled order and changes the style default of spec (d) and the style-order row; record in measure/tech-debt.md. The printed key is then a to h for items 1 to 8, which is correct for the identity order.",
+    "[D] D2 step 2 item 1 and step 9 item 1: the definition of the word repeats the verb 'have' twice, and a P3 learner can misread it. Fix: a form such as 'If you need it, you must have it.'",
+    "[D] D3 step 2 item 7 and step 9 item 7: the definition of 'strong' is vague and uses the non-Starters phrase 'a lot'. Fix: a concrete form, for example that a strong body can lift and run.",
+    "[D] D4 step 2 item 8 and step 9 item 8: the definition of 'body' lists four parts and omits the trunk. Fix: add the trunk, or use 'all of you, head to feet'.",
+    "[D] D5 step 5 procedure item 6: the instruction to repeat comes last, after the cycle for one classmate, so pupils can repeat only the last action. Fix: 'Do steps 2 to 5 with 6 classmates.' Teacher note: the survey collects opinions of classmates, which the indicator allows as collected information.",
+    "[D] D6 step 3 paragraphs 2 and 4: the article names a fish as food (paragraph 2) and says that animals breathe air (paragraph 4). The statement is the row core content, so it is in scope, but a pupil can ask about fish. Fix: a teacher-book note; the survey animals of step 5 item 2 are land animals, which is correct.",
+    "[D] D7 step 10: the new situation uses a dog, and the article uses a dog in paragraphs 1, 2, and 4, so the task repeats the article. Fix (optional): use a Starters animal that the article does not use, for example a duck or a goat, and change the model answer to match.",
+    "[D] D8 reading level (advisory recount by this reviewer, scratch script, no gate): sentence max 12 words (step 8 model answer); instruction max 10 words (step 5 procedure item 2); about 6 non-Starters word types outside the glossed words and animal names, in steps 2 and 9 items 5 and 7, step 4 prompt, step 5 materials item 2 and procedure item 1, step 8 evidence frame and model answer, and picture captions 2 and 3. This agrees with the content log value non_starters_words 6. No fix needed beyond D3.",
+    "[D] D9 picture pic-1 (step 1): the forge_brief puts a pet dog in a school yard. Fix (optional): a home yard.",
+    "[D] D10 step 7 question 1 repeats the step 1 question word for word. Acceptable as a check of the opening question; optional rephrase.",
+    "[D] D11 tags of steps 5 and 6: the process-term tag fits step 8 well and steps 5 and 6 loosely (collect and record, not describe). The edge from the process term to the pin is draft and derived (weight 0.5), and the process-term node is reviewed. This is the spec (b) default map, so it does not block.",
+    "[D] D12 Daniel's Thai pass, by slot path: (a) lesson.steps[8].fill[0..3].sentence.th: a Thai translation of the sentence gives away the answer word; write a hint that does not translate the blank. (b) lesson.steps[8].match[0..7].definition.th: a Thai definition gives the Thai of the word, so the match becomes a translation check; Daniel decides. (c) lesson.steps[6].questions[*].question.th and options[*].text.th: Thai options let pupils answer without the English article; accept under D5 or keep them short. (d) lesson.steps[4].materials[1].th and materials[2].th: keep the step number 6 and the count 6 of the English text (the hints drop the count). (e) lesson.steps[10].questions[0..2].question.th: keep the quoted target word in English. (f) lesson.steps[1].words[*].definition.th and lesson.steps[8].match[*].definition.th: use one Thai term for each word in both places. (g) lesson.steps[2].paragraphs[0..3].text.th: D5 asks for a Thai support line; Daniel decides between a summary and a full translation."
+  ],
+  "evidence": [
+    "git rev-parse HEAD at start: 7c16944783d233af97e2c1ac6321d08f5d50ff85 (equals the expected audited HEAD).",
+    "sha256sum of the real package: 5015fc1add4bd56797436ee7b4b683de01f42645b54069b88d9fc22cdb9675b1 (equals the brief and the content log line 9).",
+    "Release read: only the pin sci.th-primary.indicator.1-2.p3.1, the row node, and their direct edges (4 contains from the row, 1 contains to the row, 1 aligned_to_standard, 1 supports from the process term, status draft). Thai stayed in the terminal.",
+    "Blocking item 1, answers: step 7 questions 1 to 4 each have answer_option_id in its option ids, and each referenced option is the one correct option against the row (b, a, c, a). Step 9: definition_order is a permutation of the match ids (identity); each match definition fits its word; fill items 1 to 4 have answer_word in word_bank, word_bank has no duplicate, and each blank has one grammatical bank word. Step 8 and step 10 model answers state only the row core content and fill the frames. Step 11 model answers 1 to 3 each use the target word correctly. Steps 5 and 6 carry open, as section 4.8 requires.",
+    "Blocking item 2, scope: every science statement in steps 1 to 12 and the 3 captions is a form of the row core content (food, water, and air; food for growth and strength; water for body work; air for breathing). No sunlight, shelter, medical, or life-cycle claim. The animal facts in step 3 (diet and drinking of the named animals) are true.",
+    "Blocking item 3, doable: step 5 materials (pencil, the step 6 table, 6 classmates) cover every procedure item; the step 6 table has 4 columns that match the survey questions and 6 rows that match the 6 classmates; no step needs a picture; step 12 prompt 3 needs a drawing space, which is a Phase 3 render matter.",
+    "Blocking item 4, safety: step 5 is a classroom survey with one safety line (walk, do not run); no food, liquid, tool, or animal contact; the pic-3 brief says no food or drink on desks.",
+    "Blocking item 5, Thai: grep -cP for U+0E00 to U+0E7F on s01.json prints 0; checker label thai_chars: 0; every th is a slot marker (checker row th-slots PASS).",
+    "Blocking item 6, tags: all 12 steps tag the pin, which is the topic of every step; steps 5, 6, and 8 add the process term (the pin's lead verb); step 12 adds the standard the pin aligns to (reviewed edge). Every tag is in the snapshot with kind skill, concept, or standard. The map equals the spec (b) default, as the content log says.",
+    "PACKAGE_CHECK run once by this reviewer: exit 0; steps: 12; unknown_ids: 0; thai_chars: 0; slots: 88; fails: 0; warns: 0; result: pass; 25 rows PASS including release-verify.",
+    "Scratch check (python3 -I, no file written): mcq refs valid 4 of 4; definition_order permutation true and identity true; fill answers in bank 4 of 4; longest sentence 12 words."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "sha256sum ~/Desktop/handoff/science-p3-b1/package/s01.json ~/Desktop/handoff/science-p3-b1/snapshot/sci-th-primary-20261203-r01.snapshot.json",
+    "python3 -I -c (print the pin node, the row node, and their direct edges from the release knowledge space; read-only)",
+    "python3 -I -c (look up the 3 tagged ids in the real snapshot)",
+    "cd dashboard && npx tsx scripts/check-science-package.ts <package> --snapshot <snapshot> --release <release> (exit 0)",
+    "grep -cP '[\\x{0E00}-\\x{0E7F}]' ~/Desktop/handoff/science-p3-b1/package/s01.json (0)",
+    "python3 -I -c (answer-reference, permutation, word bank, and sentence-length checks)",
+    "python3 -I -c (advisory non-Starters recount against the Cambridge inventory, pre-a1-starters 495 entries)"
+  ],
+  "changed_files": [
+    "measure/runs/science_p3_book1_lesson1_20261204/review-content-p2-7c169447.json",
+    "measure/runs/science_p3_book1_lesson1_20261204/review-content-p2-7c169447.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Step 7 refs b, a, c, a and step 9 fill answers 1 to 4 are each the one correct choice, and every statement matches the row core content."},
+    {"axis": "test_meaning", "score": 4, "evidence": "PACKAGE_CHECK exit 0 with 25 PASS rows proves form; meaning rests on this review, as test-strategy.md 4.10 says."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The package stays inside the row and the tag map equals the spec (b) default (content log lines 19 to 23)."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The content log gives the package sha256, labels, and counts, and this reviewer reproduced sha256, slots 88, and exit 0."}
+  ]
+}

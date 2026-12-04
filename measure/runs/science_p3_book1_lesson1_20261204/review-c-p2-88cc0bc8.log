@@ -1,0 +1,41 @@
+Review C: Phase 2 remediation r2.
+Phase base: d054bb7d6788a0108717f894728b2ba9bc9693af.
+Prior audited HEAD: 7c16944783d233af97e2c1ac6321d08f5d50ff85.
+Role base and audited HEAD: 88cc0bc84f573e6975d8fa0f72fb5b6a5ff10fd9.
+HEAD at start and end of inspection is the same.
+The exact phase diff has eight dashboard paths. The plan has a dated note for the added regression file (plan.md:83).
+The dashboard diff from c9553be5 to HEAD and the dashboard working tree diff are empty.
+
+GREEN_TEST_COMMAND: one heavy-run, HEAVY_MIN_AVAIL_MB=1500, TMPDIR=/home/daniebo/.cache/tmp.
+cd dashboard && CI=true npx vitest run __tests__/science-package-schema.test.ts __tests__/science-package-checks.test.ts __tests__/science-package-cli.test.ts __tests__/science-package-gap.test.ts --maxWorkers=1
+Exit 0. Test files 4 passed. Tests 153 passed. Duration 8.48 seconds.
+
+Independent synthetic probe: ~/.cache/sci-p2-rc2/case-i7hb51.
+Build packages, snapshot, and release from the fixture. Run the real CLI in text and JSON mode.
+Good: text_exit=0, json_exit=0, rows=25, physical_lines=33, fails=0, warns=0, result=pass.
+Invalid key with a separator: text_exit=1, json_exit=1, rows=25, physical_lines=33, fails=1, warns=0, result=fail.
+C-F1: detail escaped in text, raw key preserved in parsed JSON.
+Warn only: text_exit=0, json_exit=0, rows=25, physical_lines=33, fails=0, warns=6, result=pass.
+Usage: exit 2, stdout empty, stderr non-empty. Help: exit 0.
+The probe asserts all 25 row ids and labels, the six JSON keys, four count keys, and matching text and JSON values.
+Slots: exit 0; 67 lines; exact TSV match; original escape format retained; non-ASCII English text retained.
+oneLine applies to the text report header and rows only (check-science-package.ts:76-78,100-115).
+runSlots uses the unchanged escapeSlotText (check-science-package.ts:85-90,123-134).
+C-F2: the corrected label names the five numbered lists (checks.ts:120,735-741). The probe asserts the corrected label.
+Both routed findings are fixed. No nonblocking item remains.
+The package API and Phase 3 answer order have no remediation diff.
+Browser review: not applicable, no rendered page exists in Phase 2.
+No real data, no implementation edits.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 2: The Science package, its checker, and lesson 1 in English with Thai slots
+commits: none
+tests_run: scoped heavy-run exit 0 (153 tests); independent synthetic CLI probe exit 0
+files_changed: audit JSON and log only
+plan_updates: none
+known_failures: none
+handoff: C-F1 and C-F2 fixed; the API contract passes. Proceed to the phase gate.
+END_MEASURE_AGENT_RESULT

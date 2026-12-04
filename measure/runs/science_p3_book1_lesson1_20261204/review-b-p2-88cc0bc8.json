@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "science_p3_book1_lesson1_20261204",
+  "phase": "Phase 2: The Science package, its checker, and lesson 1 in English with Thai slots",
+  "baseline_sha": "7c16944783d233af97e2c1ac6321d08f5d50ff85",
+  "phase_base_sha": "d054bb7d6788a0108717f894728b2ba9bc9693af",
+  "role_base_sha": "88cc0bc84f573e6975d8fa0f72fb5b6a5ff10fd9",
+  "audited_head_sha": "88cc0bc84f573e6975d8fa0f72fb5b6a5ff10fd9",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "The remediation preserves the read-only CLI and does not expose lesson text in check mode. The two prior nonblocking findings remain open.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [S] dashboard/lib/science/package.ts:84-105: The reader checks the initial file size but does not bound the actual read to 1 MiB. Enforce the limit on the actual read. The static oversized file test passes. Concurrent growth was not exercised, so no demonstrated wrong output supports a blocker under this review gate.",
+    "F2 [D] measure/runs/science_p3_book1_lesson1_20261204/jr-green-p2-content-2412e9e3.log:13-25: The public log includes summaries of the lesson design beyond the counts and labels. Limit future logs to the planned labels, counts and hashes. No verbatim lesson text or additional real node id was established."
+  ],
+  "evidence": [
+    "HEAD at the start and end: 88cc0bc84f573e6975d8fa0f72fb5b6a5ff10fd9. No working tree diff in the audited code.",
+    "Phase 2 security applicability remains narrow per test-strategy.md section 4.13.",
+    "Commit c9553be5 adds oneLine to the text report, changes one label and its comment, and adds synthetic gap tests. It adds no production file write, network call or dependency.",
+    "One heavy-run returned exit 0: 2 files passed, 40 tests passed. GAP-C1 verifies single-line text rows and valid JSON; PL5 to PL8 preserve the CLI behavior.",
+    "Independent synthetic package probe put Thai code points in the title and two bilingual text fields. Text and JSON check modes each exited 1, reported 9 Thai characters and had empty stderr. Neither mode printed the marker, literal Thai or escaped Thai. The parsed JSON also contained no Thai.",
+    "RELEASE_LEAK_CHECK exit 1, no output; tracked paths under content/science and content-internal empty; positive control count 10. New commit history outside measure/ has 0 matches for all three leak patterns.",
+    "No manifest, lockfile or registry change. No publish action is introduced.",
+    "F1 and F2 are carried forward from the prior 7c169447 audit. Their files are unchanged in this remediation."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-only 7c16944783d233af97e2c1ac6321d08f5d50ff85..HEAD",
+    "git diff 7c169447..HEAD -- dashboard/scripts/check-science-package.ts dashboard/lib/science/checks.ts dashboard/__tests__/science-package-gap.test.ts",
+    "export HEAVY_MIN_AVAIL_MB=1500; export TMPDIR=/home/daniebo/.cache/tmp; bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/science-package-cli.test.ts __tests__/science-package-gap.test.ts --maxWorkers=1'",
+    "Synthetic CLI text and JSON probe with code-point-generated text; exact command and count-only result in the review log.",
+    "git grep -n -I -e 'th-primary' -e 'sci\\.standard\\.' -e 'sci-th-primary-2026' HEAD -- . ':(exclude)measure'",
+    "git ls-files -- content/science content-internal",
+    "git grep -c -I -e 'th-primary' -e 'sci\\.standard\\.' -e 'sci-th-primary-2026' HEAD -- measure/tracks/science_p3_book1_lesson1_20261204/spec.md",
+    "git log -p 7c169447..HEAD -- . ':(exclude)measure' | grep -cE 'th-primary|sci\\.standard\\.|sci-th-primary-2026'",
+    "git diff --name-only 7c169447..HEAD -- '*package.json' '*lock*' measure/tracks.md"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Both check modes returned the expected failure count without emitting the synthetic text marker or Thai text."},
+    {"axis": "test_meaning", "score": 4, "evidence": "GAP-C1 asserts 25 rows and valid JSON across six separator types."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff changes only report formatting, one label, gap tests and Measure records."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The heavy-run returned 40 passes and the independent probe and leak control returned the expected results."}
+  ]
+}

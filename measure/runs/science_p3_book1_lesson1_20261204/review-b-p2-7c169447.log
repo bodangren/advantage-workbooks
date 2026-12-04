@@ -1,0 +1,64 @@
+Review B started at 7c16944783d233af97e2c1ac6321d08f5d50ff85.
+Phase base: d054bb7d6788a0108717f894728b2ba9bc9693af.
+Scope: test-strategy.md section 4.13.
+Role base: 7c16944783d233af97e2c1ac6321d08f5d50ff85 (read-only role start).
+Security applicability: applicable, narrow.
+
+Tests (one heavy-run):
+export HEAVY_MIN_AVAIL_MB=1500; export TMPDIR=/home/daniebo/.cache/tmp; bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/science-package-cli.test.ts __tests__/science-package-checks.test.ts --maxWorkers=1'
+Exit 0, 2 files passed, 87 tests passed. PL5, PL6, PL7 and PL8 pass. No real package opened.
+
+Independent synthetic CLI probe in dashboard:
+node --import tsx -e 'const fs=require("node:fs"),p=require("node:path"),os=require("node:os"),cp=require("node:child_process"),crypto=require("node:crypto");const f=require("./__tests__/fixtures/science-fixtures.ts");const root=p.join(os.homedir(),".cache/sci-p2-rb");fs.mkdirSync(root,{recursive:true});const dir=fs.mkdtempSync(p.join(root,"case-"));const pkg=p.join(dir,"package.json"),snap=p.join(dir,"snapshot.json"),sub=p.join(dir,"sub"),link=p.join(dir,"link.json"),bad=p.join(dir,"bad.json"),big=p.join(dir,"big.json");fs.mkdirSync(sub);f.writeSyntheticPackage(pkg,f.buildSciencePackage());f.writeSyntheticSnapshot(snap);fs.symlinkSync(pkg,link);fs.writeFileSync(bad,"{SYNTHETIC_PARSE_MARKER");fs.writeFileSync(big,JSON.stringify("x".repeat(1048576)));const hash=()=>JSON.stringify(fs.readdirSync(dir).sort().map(n=>[n,fs.statSync(p.join(dir,n)).isFile()?crypto.createHash("sha256").update(fs.readFileSync(p.join(dir,n))).digest("hex"):null]));const pre=hash();const cli=p.resolve("scripts/check-science-package.ts");for(const [name,args] of [["normal",[pkg,"--snapshot",snap]],["parent-component",[sub+"/../package.json","--snapshot",snap]],["symlink",[link,"--snapshot",snap]],["directory",[dir,"--snapshot",snap]],["unknown",[pkg,"--snapshot",snap,"--unknown"]],["missing-value",[pkg,"--snapshot"]],["missing-release-value",[pkg,"--snapshot",snap,"--release"]],["malformed",[bad,"--snapshot",snap]],["oversized",[big,"--snapshot",snap]],["json",[pkg,"--snapshot",snap,"--json"]],["slots",[pkg,"--slots"]],["help",["--help"]]]){const r=cp.spawnSync(process.execPath,["--import","tsx",cli,...args],{encoding:"utf8",timeout:10000});const out=String(r.stdout),err=String(r.stderr);console.log(name,"exit="+r.status,"stdout_bytes="+Buffer.byteLength(out),"marker_present="+(out+err).includes("SYNTHETIC_PARSE_MARKER"),"stack_present="+/\n\s+at\s/.test(err),"ascii="+! /[^\x00-\x7F]/.test(out+err));}console.log("unchanged="+(hash()===pre));'
+Scratch path: ~/.cache/sci-p2-rb/case-TWmQNi.
+normal exit=0 stdout_bytes=1975 marker_present=false stack_present=false ascii=true
+parent-component exit=0 stdout_bytes=1975 marker_present=false stack_present=false ascii=true
+symlink exit=0 stdout_bytes=1972 marker_present=false stack_present=false ascii=true
+directory exit=2 stdout_bytes=0 marker_present=false stack_present=false ascii=true
+unknown exit=2 stdout_bytes=0 marker_present=false stack_present=false ascii=true
+missing-value exit=2 stdout_bytes=0 marker_present=false stack_present=false ascii=true
+missing-release-value exit=2 stdout_bytes=0 marker_present=false stack_present=false ascii=true
+malformed exit=2 stdout_bytes=0 marker_present=false stack_present=false ascii=true
+oversized exit=2 stdout_bytes=0 marker_present=false stack_present=false ascii=true
+json exit=0 stdout_bytes=3523 marker_present=false stack_present=false ascii=true
+slots exit=0 stdout_bytes=5009 marker_present=false stack_present=false ascii=true
+help exit=0 stdout_bytes=249 marker_present=false stack_present=false ascii=true
+unchanged=true
+
+The regular-file contract permits the parent path and symlink cases. No directory sandbox is specified.
+The initial oversized file is rejected. The concurrent-growth case was not exercised.
+F1 [S] package.ts:84-105 checks the initial size but does not limit the actual read. Enforce the size limit on the actual read. No demonstrated wrong output supports a blocker.
+
+Release leak checks:
+git grep -n -I -e 'th-primary' -e 'sci\.standard\.' -e 'sci-th-primary-2026' HEAD -- . ':(exclude)measure'
+Exit 1, no output.
+git ls-files -- content/science content-internal
+No output.
+git grep -c -I -e 'th-primary' -e 'sci\.standard\.' -e 'sci-th-primary-2026' HEAD -- measure/tracks/science_p3_book1_lesson1_20261204/spec.md
+Count 10, positive control.
+git log -p d054bb7d..HEAD -- . ':(exclude)measure' | grep -c 'th-primary'
+Count 0, grep exit 1.
+git log -p d054bb7d..HEAD -- measure/runs/science_p3_book1_lesson1_20261204 | grep -oE 'sci\.(th-primary|standard)(\.[a-zA-Z0-9_-]+)*' | sort | uniq -c
+One match, the permitted pin only.
+F2 [D] The content log includes lesson design summaries beyond the labels and counts. Limit future logs to labels, counts and hashes. No verbatim lesson text or additional real node id was established.
+
+git diff --name-only d054bb7d..HEAD -- '*package.json' '*lock*'
+No output. No new dependency.
+The CLI and its imports use local reads, checks and hashing. No network call or write was found.
+A2: no publish gate in this phase. A6: no registry change in the phase diff.
+No change to authorization, tenant scoping, secret storage or migration is present.
+Final git rev-parse HEAD: 7c16944783d233af97e2c1ac6321d08f5d50ff85.
+No working tree diff in the audited code.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 2: The Science package, its checker, and lesson 1 in English with Thai slots
+commits: none
+tests_run: one heavy-run, 87 passed; synthetic CLI checks pass; release leak check and control pass
+files_changed: review-b-p2-7c169447.json and review-b-p2-7c169447.log only
+plan_updates: none
+known_failures: none demonstrated; actual read size enforcement remains a nonblocking finding
+handoff: Audit pass under narrow gate; F1 and F2 are nonblocking. Concurrent growth was not exercised. The real package remains in the Claude content review scope.
+END_MEASURE_AGENT_RESULT

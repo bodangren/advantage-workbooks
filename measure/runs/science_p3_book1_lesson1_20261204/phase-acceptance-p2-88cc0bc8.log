@@ -1,0 +1,35 @@
+Final Phase 2 acceptance record. PASS at 88cc0bc8.
+HEAD confirmed before and after the server restart: 88cc0bc84f573e6975d8fa0f72fb5b6a5ff10fd9.
+GREEN_TEST_COMMAND plus gap (one heavy-run, 06:45): exit 0, 4 files and 153 tests passed, 0 skipped.
+First PROJECT_TESTS attempt before restart: exit 137 (process killed), no completed suite summary.
+PROJECT_TESTS retry (one heavy-run, 06:51, --maxWorkers=2): exit 0, 242 files and 4392 tests passed, 0 skipped, 548.12 seconds. No filter, no exclude, no --changed. The underlying Vitest exit is 0.
+PROJECT_TSC (one heavy-run): exit 0, no diagnostics.
+PROJECT_LINT (one heavy-run): exit 1, six base diagnostics in four files; equal to test-strategy.md 2.1.
+Scoped lint (one heavy-run): all eight TypeScript paths, exit 0 with --max-warnings 0.
+SCHEMA_DIFF_GUARD (one heavy-run for diff guards): schema +295/-0; protected paths and track write-set empty. Control: +2/-1, primary/x.txt changed, outside.txt and extra dashboard path listed.
+PHASE1_FROZEN: exit 0, no diff. Control: release.ts and schema diff present.
+PHASE2_WRITE_SET: exact eight dashboard paths, with the dated gap file note. Control: extra.ts present.
+Four Red files diff against dc816abb: exit 0. No dependency or registry diff.
+PACKAGE_PATHS: tracked 0, status 0; control 1.
+THAI_GREP exit 1, control 1; ASCII_GREP exit 1, control 3; RELEASE_LEAK_CHECK exit 1, no path, control 10. Tracked content/science and content-internal empty.
+Narrow test-marker grep and production write grep exit 1; snapshot write control 2.
+All three Phase 2 logs and the four current review JSON/log pairs have zero Thai lines and zero non-pin real node id matches.
+Plan: six complete tasks, six SHA task lines, one Manual Verification [~]. Test counts in evidence only. A5 agrees with actual command exits.
+Memory: both files are 50 lines and have zero Thai lines.
+All four review JSON files pass and target the exact HEAD. Section 4.13 assigns the hostile tests to Red; browser review does not apply. Red log reports 107 mutant kills, including MG18 by tsc. The 153 focused passes include 13 regression cases for C-F1.
+Claude evidence (content log and current content review, not rerun here): PACKAGE_CHECK exit 0; steps 12; unknown_ids 0; thai_chars 0; slots 88; fails 0; warns 0; result pass; 25 PASS rows. Independent slots 88; SLOT_LIST exit 0, 88 lines. RELEASE_VERIFY exit 0; sha256, ids, label ok. Handoff Thai counts 0,0,0. Current Mastery origin/main equals c862e2750ed2a638bd79e08a5b2b05e0c0723975. The package hash agrees with the content review at HEAD. All six content blocking items pass.
+The applicable Phase 2 spec criteria pass. The printed key, render, print check, look check, real Primary hash guard and Thai draft belong to Phase 3.
+Nonblocking findings: Review A F1-F9, Review B F1-F2, content D1-D12 and the later-role marker process defect. See JSON N1-N10. No wrong-output finding on the inspected outputs.
+HEAD at end: 88cc0bc84f573e6975d8fa0f72fb5b6a5ff10fd9. No dashboard or track-plan working-tree diff. Phase diff check is clean.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 2: The Science package, its checker, and lesson 1 in English with Thai slots [phase_base_sha: d054bb7d]
+commits: none
+tests_run: GREEN_TEST_COMMAND plus gap exit 0 (4 files, 153 tests, 0 skipped); PROJECT_TESTS retry exit 0 (242 files, 4392 tests, no exclude); PROJECT_TSC exit 0; PROJECT_LINT equals base; scoped lint exit 0; guards and controls pass
+files_changed: measure/runs/science_p3_book1_lesson1_20261204/phase-acceptance-p2-88cc0bc8.json and .log
+plan_updates: none
+known_failures: none in the phase gate. The first full-suite attempt exited 137; the complete retry passed. The project lint exit 1 equals the base list.
+handoff: Close Manual Verification at audited HEAD 88cc0bc8. Cite this acceptance JSON and log, the Claude content log jr-green-p2-content-2412e9e3.log, and review-{a,b,c,content}-p2-88cc0bc8.json. Record PACKAGE_CHECK exit 0, steps 12, unknown_ids 0, thai_chars 0, slots 88, fails 0, warns 0, result pass; SLOT_LIST 88 lines and independent count 88; GREEN_TEST_COMMAND exit 0; RELEASE_LEAK_CHECK exit 1 with no hits; four review passes. Carry N1-N10 to tech debt, with N9 also for Phase 3 Thai handoff. Keep pushes held.
+END_MEASURE_AGENT_RESULT

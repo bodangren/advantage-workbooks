@@ -1,0 +1,31 @@
+Review A, remediation r2, report only.
+phase_base_sha: d054bb7d6788a0108717f894728b2ba9bc9693af
+baseline_sha: 7c16944783d233af97e2c1ac6321d08f5d50ff85
+role_base_sha: 88cc0bc84f573e6975d8fa0f72fb5b6a5ff10fd9
+audited_head_sha: 88cc0bc84f573e6975d8fa0f72fb5b6a5ff10fd9
+Route: openai/gpt-6.2-sol#high
+
+Verdict: PASS. No new wrong-output defect.
+Independent targeted gate: one heavy-run, four files and 153 tests pass, no skips; tsc completes without diagnostics.
+Scratch baseline: the checks, CLI, and fixture hashes match 7c169447. The line-feed gap fails at line 62 with 36 lines instead of 33. The clean control passes. Exit 1, one fail, one pass, 11 unselected.
+The six text separator cases check 25 rows, 33 lines, two FAIL row ids, exact fails label, and no raw carriage return or tab. The six JSON cases check 25 rows, ASCII, parsability, and raw key retention. The clean control checks the line count.
+The oneLine helper escapes non-printable ASCII on report rows and the filename. JSON and slots mode are unchanged. The style label names the five lists that the checker reads.
+The code commit c9553be5 changes only the named three dashboard paths. The records commit 88cc0bc8 changes only plan.md and the Green log.
+Phase 1 and the four Red files remain byte-equal, exit 0. The phase write set has eight dashboard paths; the dated plan note justifies the gap file under section 4.7. The schema guard reports 295 added and zero deleted lines. The track write-set diff is empty.
+THAI_GREP, ASCII_GREP, RELEASE_LEAK_CHECK, and narrow skip check have no hits. PACKAGE_PATHS counts 0 and 0. The r2 log records the controls.
+The Green r2 log records full-suite exit 0 directly: 242 files, 4392 tests, no filter. It records scoped lint exit 0 and project lint equal to base. The earlier F8 pipe-exit issue is historical only.
+F1-F8 carry forward as debt. F9 records the dispositions line outside the final result block. It is a record-format defect, not a wrong-output defect.
+HEAD confirmed at the end: 88cc0bc84f573e6975d8fa0f72fb5b6a5ff10fd9. No prohibited file or handoff folder was opened.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: Phase 2: The Science package, its checker, and lesson 1 in English with Thai slots [phase_base_sha: d054bb7d]
+commits: none
+tests_run: targeted gate 153/153 pass; tsc pass; scratch baseline one expected failure and one passing control; freeze and write-set checks pass
+files_changed: measure/runs/science_p3_book1_lesson1_20261204/review-a-p2-88cc0bc8.json and .log only
+plan_updates: none
+known_failures: no wrong-output blocker; F1-F8 carried forward; F9 record-format debt
+handoff: Record PASS at 88cc0bc8. Retain the earlier debt. Note the dispositions line is outside the Green result block if the role gate reads it.
+END_MEASURE_AGENT_RESULT
