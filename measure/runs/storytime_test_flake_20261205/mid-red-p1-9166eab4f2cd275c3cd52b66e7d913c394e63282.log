@@ -1,0 +1,27 @@
+role_base_sha=9166eab4f2cd275c3cd52b66e7d913c394e63282 phase_base_sha=9166eab4f2cd275c3cd52b66e7d913c394e63282
+track=storytime_test_flake_20261205 phase=1 role=mid-red
+base_HEAD=9166eab4f2cd275c3cd52b66e7d913c394e63282
+base_note=phase_base_sha is HEAD at role start; role_base_sha is the same HEAD (no prior role commits); both resolve via git cat-file -e.
+dirty_tracked=M measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.json; M measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.log; M measure/runs/primary_v2_look_20261020/strategy-s5-8b27c9ea.log; M video/storytime-song/scripts/render.mjs
+dirty_class=all four tracked dirty paths are unrelated user work (another track logs; video render script); none are in phase scope; preserved untouched.
+lint_cmd=cd dashboard && npm run lint (ONE heavy-run, HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp)
+lint_exit=1
+lint_problems=6 problems (2 errors, 4 warnings) in 4 files
+lint_row1=__tests__/plan-level-bank-5-9.test.ts 7:58 warning @typescript-eslint/no-unused-vars LEVEL_BOOKS
+lint_row2=__tests__/quest-cover-template.test.ts 1710:15 warning @typescript-eslint/no-unused-vars quest
+lint_row3=app/review/sheet/[book]/page.tsx 55:19 warning unused eslint-disable directive (@next/next/no-img-element)
+lint_row4=vitest-jest-dom.d.ts 7:13 error @typescript-eslint/no-empty-object-type
+lint_row5=vitest-jest-dom.d.ts 7:25 warning @typescript-eslint/no-unused-vars T
+lint_row6=vitest-jest-dom.d.ts 7:59 error @typescript-eslint/no-explicit-any
+lint_match=equals spec.md F13 base list measured 2026-12-04
+project_tests_cmd=cd dashboard && CI=true npx vitest run (ONE heavy-run, same env; TMPDIR=/home/daniebo/.cache/tmp)
+project_tests_exit=non-zero (2 failed)
+project_tests_files=244
+project_tests_tests=4439
+project_tests_passed=4437
+project_tests_failed=2
+project_tests_fail1=__tests__/storytime-package-family.test.ts R2-15 the live run of the color patches of week 3 writes seven pictures: page.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot
+project_tests_fail2=__tests__/storytime-package-raster.test.ts R1-11 two renders of the card of seven give the same bytes: page.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot (same fault class as R1-7 rows; R1-7 itself did not fail in this run)
+project_tests_note=counts are evidence, not gate values; the run reproduces the transient capture fault of spec.md F1/F7
+diff_stat_cmd=git diff --stat 9166eab4f2cd275c3cd52b66e7d913c394e63282 -- dashboard/__tests__/storytime-package-family.test.ts dashboard/__tests__/storytime-package-raster.test.ts
+diff_stat_output=empty (prints nothing)
