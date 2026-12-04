@@ -57,9 +57,9 @@ export function getScienceStyles(): string {
   margin: 0 0 4mm;
   padding: 2mm 0 0;
   border-top: 0.6pt solid #d1d5db;
-  break-inside: avoid;
 }
 .science-step h2 {
+  break-after: avoid;
   display: flex;
   gap: 2mm;
   align-items: flex-start;
