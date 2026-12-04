@@ -1,0 +1,82 @@
+role_base_sha=7c48f5639e4471c2b816404cc72a9c42b5e1ebcb phase_base_sha=4739df88f6532ed8204c254452ff09eef83917db track=science_p3_book1_lesson1_20261204 phase=3 role=jr-green task=thai-draft
+status: complete - Thai draft sheet built, checked, uploaded; one Google Task sent for Daniel; Daniel's pass deferred (thai)
+
+## Scope notes
+- The sheet holds Thai. Thai appears only in the sheet folder, outside the repository. This log, the plan, and the manifest hold no Thai.
+- Step 0: the Thai draft task is [~] in plan.md. The guard had blocked a shell edit of the plan; the edit tool was used.
+- The brief's expected HEAD was 7c48f563. HEAD matched at the start.
+- The plan line of the draft task cites source commit 7c48f563. The sheet has no repository commit of its own.
+
+## Step 1, preconditions (labels)
+- PACKAGE_CHECK (package with snapshot and release): exit 0; steps 12; unknown_ids 0; thai_chars 0; slots 88; fails 0; warns 0; result pass.
+- package_sha256: 5015fc1add4bd56797436ee7b4b683de01f42645b54069b88d9fc22cdb9675b1 (matches).
+- SLOT_LIST into ~/Desktop/handoff/science-p3-b1/slots.txt: exit 0; lines 88; Thai count 0.
+- slots_sha256: 74d26f0621d6ef759ab56433d2f705f2b93476a9219e50b961d90ca19e3aac60 (equal to the Phase 2 value).
+- The look check is closed (commit 7c48f563).
+
+## Step 2, the sheet
+- Folder: ~/Desktop/handoff/science-p3-b1-l1-thai-20261204/ (outside the repository).
+- The Thai drafts were written into check-sheet.tsv as three fields per row (draft, alternate, note), one row per slot in slots.txt order.
+- A build script (~/.cache/sci-p3-thai/build.py, no Thai in it) copied path, hint, and English from slots.txt and wrote the six columns: path, hint, english, thai_draft, thai_alt, note.
+- Drafting rules applied (review advice D12 of the Phase 2 content review):
+  - Thai-first classroom lines; English science words stay English where they name the science word in an instruction.
+  - Counts stay (the 6 in the material and the procedure rows).
+  - Fill hints keep the blank and do not translate the missing word (note D12a, 4 rows).
+  - One Thai term per word in step 2 definitions (note D12f, 8 rows).
+  - Match definitions are drafts for Daniel's decision (note D12b, 8 rows).
+  - Options are short (note D12c, 12 rows).
+  - Quoted target words in step 11 stay English (note D12e, 3 rows).
+  - The article paragraphs hold a short support line in thai_draft and a full translation in thai_alt (note D12g, 4 rows).
+  - The step 5 materials keep the step and count (note D12d, 2 rows).
+- MANIFEST.txt: source, the package and slots hashes, the sheet hash, the date, the sender, and the slot count. No release label and no node id.
+
+## Step 3, checks (labels)
+- slot_lines: 88
+- draft_lines: 88
+- fields_ok: yes
+- sheet_rows: 88
+- paths_equal: yes
+- english_equal: yes (the English is copied from slots.txt, not typed)
+- thai_filled: yes
+- thai_alt_rows: 4
+- note_codes_ok: yes
+- note_D12b_rows: 8
+- node_ids_in_sheet: 0
+- check-sheet.tsv sha256: 1ba8618c424274fe1afcd20967e590a97ae70c56f569c9891d3d03302f3bc66a
+- THAI_GREP on the repository (the tracked science paths and measure paths): no hits. The control (primary_template.html) has 1 hit.
+- Thai in MANIFEST.txt: 0
+
+## Step 4, duplicate guard
+- tasks-open exit 0. existing_thai_task (title start `Thai check: Science P3 Book 1 lesson 1`): 0.
+
+## Step 5, upload
+- drive-review exit 0.
+- drive_folder_link: https://drive.google.com/drive/folders/1fk3r7Yt8zeUSIdf0hkyjvwQsbmM9wjQ4
+- drive_files: 2 (MANIFEST.txt, check-sheet.tsv)
+
+## Step 6, Task (one send)
+- jobslib.tasks_send, gate thai, due 2026-12-07 (12:00 Bangkok time). Title as given; the tool adds the Bangkok date prefix.
+- task_sent: yes (once). task_id: SDE3XzVYWFI1aTVaazBPRQ
+- Notes: the Drive folder link, one line naming the note column, the counts, and a line that says nothing is applied to the package.
+- After the send, tasks-open shows existing_thai_task 1.
+
+## Plan updates
+- Thai draft task: [x] with source commit 7c48f563 and an evidence line.
+- Daniel's Thai pass: [b] deferred:thai with Task SDE3XzVYWFI1aTVaazBPRQ.
+
+## Not run
+- Nothing was applied to the package. The package is unchanged (sha256 above).
+- No repository commit for the sheet. No push.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: 3
+commits: none (the sheet is outside the repository); records commit adds this log and plan.md
+tests_run: PACKAGE_CHECK exit 0 result pass; SLOT_LIST 88 lines; sheet checks sheet_rows 88, paths_equal yes, english_equal yes, thai_filled yes, thai_alt_rows 4, node_ids_in_sheet 0; THAI_GREP no hits on the repository
+files_changed: measure/tracks/science_p3_book1_lesson1_20261204/plan.md; measure/runs/science_p3_book1_lesson1_20261204/jr-green-p3-thai-7c48f563.log; outside the repository: ~/Desktop/handoff/science-p3-b1/slots.txt (regenerated), ~/Desktop/handoff/science-p3-b1-l1-thai-20261204/check-sheet.tsv, ~/Desktop/handoff/science-p3-b1-l1-thai-20261204/MANIFEST.txt
+plan_updates: Thai draft task [x] (source commit 7c48f563, evidence line); Daniel Thai pass [b] deferred:thai with Task SDE3XzVYWFI1aTVaazBPRQ
+known_failures: none in the draft checks; the guard blocked one shell edit of plan.md (fixed with the edit tool)
+handoff: Drive folder https://drive.google.com/drive/folders/1fk3r7Yt8zeUSIdf0hkyjvwQsbmM9wjQ4 (2 files); Task SDE3XzVYWFI1aTVaazBPRQ (gate thai, due 2026-12-07); the later card applies Daniel's Thai to the package slots (PM names it)
+END_MEASURE_AGENT_RESULT
