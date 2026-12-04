@@ -134,9 +134,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## In Progress
 
-- [~] **Track: Science Advantage P3 Book 1: the Science lesson shape (12 steps: 8 English + 4 inquiry) and lesson 1, bilingual Thai-first, tagged to Mastery sci-th-primary-20261203-r01.** *(Created: 2026-12-04)*
-  *Link: [./tracks/science_p3_book1_lesson1_20261204/](./tracks/science_p3_book1_lesson1_20261204/)*
-
 - [x] **Track: Publisher Font Package**: Package dashboard compile-output fonts for publisher handoff. *(Completed: 2026-05-06)*
   *Link: [./archive/font_package_20260506/](./archive/font_package_20260506/)*
 
@@ -200,6 +197,10 @@ This file tracks all major tracks for the project. Each track has its own detail
   *No strategy line names a dashboard restyle. Reopen on a PM request.*
 
 ## Archived Tracks
+
+- [x] **Track: Science Advantage P3 Book 1: the Science lesson shape (12 steps: 8 English + 4 inquiry) and lesson 1, bilingual Thai-first, tagged to Mastery sci-th-primary-20261203-r01.** *(Completed: 2026-12-05)*
+  *Link: [./archive/science_p3_book1_lesson1_20261204/](./archive/science_p3_book1_lesson1_20261204/)*
+  *Note: Final acceptance PASS at aa77b34f (final-acceptance-aa77b34f-r2.json; status pass, no blocking finding, four empty violation lists). Phase checkpoints 75d98da7 (Phase 1), 16258713 (Phase 2), 3846cd4f (Phase 3). The binding phase acceptances are p1 6266ce3a, p2 88cc0bc8 and p3 aa77b34f; the earlier Phase 3 result at 363ee64e is superseded and stays as history. The adversarial proof sits in the hostile Red rows of test-strategy.md; no separate adversarial result file exists. The Thai Task SDE3XzVYWFI1aTVaazBPRQ and the publication Task R2hqbW5pYmI1YUxKRU52Sw stay open; the push waits for Daniel's publication answer. Open review findings and limits are in measure/tech-debt.md.*
 
 - [ ] **Track: Cloud Migration & Multi-User Collaboration** — *ARCHIVED, DO NOT IMPLEMENT*
   *Link: [./archive/cloud_migration_multi_user_20260408/](./archive/cloud_migration_multi_user_20260408/)*

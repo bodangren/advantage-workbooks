@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "science_p3_book1_lesson1_20261204",
+  "phase": "Phase 3: Print compile, look check, Thai draft, and closeout [phase_base_sha: 4739df88]",
+  "baseline_sha": "4739df88f6532ed8204c254452ff09eef83917db",
+  "phase_base_sha": "4739df88f6532ed8204c254452ff09eef83917db",
+  "track_base_sha": "871fd7cacf431f597f77afd00604a086f08b5d92",
+  "role_base_sha": "aa77b34facb03b73990cd816cddddd3c75d2f092",
+  "audited_head_sha": "aa77b34facb03b73990cd816cddddd3c75d2f092",
+  "status": "pass",
+  "summary": "Phase 3 passes at audited HEAD aa77b34f. GREEN_TEST_COMMAND exits 0 with 47 passed and 0 skipped. The full PROJECT_TESTS suite in one run gives 4438 of 4439, and the only failure is a Storytime Playwright Page.captureScreenshot protocol error of another track, which wanders between storytime-package-raster R1-7 and storytime-package-family R2-15 across two runs; R1-7 passes alone and no Phase 3 file can reach either test. PROJECT_TSC exits 0; PROJECT_LINT equals the base list and the scoped lint exits 0; SCHEMA_DIFF_GUARD, PHASE12_FROZEN, PHASE3_WRITE_SET, PACKAGE_PATHS, PDF_PATHS, THAI_GREP, ASCII_GREP and RELEASE_LEAK_CHECK pass with tripping controls. The phase diff outside measure/ is exactly the 25 planned write-set paths; the Phase 1 and Phase 2 code is frozen; the four Red files are byte-equal to a9914557; workbook-schema.ts is additions only; no dependency changed. The Claude-route gates are judged from their logs: PRINT_COMPILE labels all pass, look-check.md lists 7 of 7 pages with 0 blocking, PRIMARY_GUARD gives real_mismatch 0 and real_errors 0, the Thai handoff holds the Drive link and Task SDE3XzVYWFI1aTVaazBPRQ, and every committed file has 0 Thai. The checkpoint commit aa77b34f is an ancestor of HEAD and changes only plan.md, the two memory files and its own log; both memory files hold 50 lines and 0 Thai. No wrong-output finding exists, so nothing blocks under the PM lightest gates.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 (PROJECT_TESTS): vitest exits 1 at aa77b34f. Run 1 fails storytime-package-raster R1-7 and run 2 fails storytime-package-family R2-15, both with the same Playwright Page.captureScreenshot protocol error in a Storytime test that has no diff against the phase base and imports no science. R1-7 passes alone (15 of 15). R2-15 fails alone in this environment and passed on a clean worktree of 5642fcd1 in the earlier acceptance. This is the environment fault of the Storytime track that the PM order and the brief name as non-blocking; it is not a wrong output of this phase.",
+    "N2 (docs): git diff --check 4739df88 HEAD flags a blank line at EOF in two committed Red evidence files, mid-red-p3-project.txt:402 and mid-red-p3-red.txt:184. Cosmetic only, measure logs only.",
+    "N3 (environment): the worktree holds four pre-existing modified tracked files of other tracks (measure/runs/primary_v2_look_20261020 three files, dates 2026-11-19 to 2026-11-20, and video/storytime-song/scripts/render.mjs, date 2026-10-26). None is under dashboard or this track; the audited tree is HEAD aa77b34f and these changes predate this run.",
+    "N4 (docs): plan.md line 107 evidence records 49 lines for tech-debt.md and lessons-learned.md at content commit b3efc30d, while checkpoint aa77b34f later raised each file to 50 lines as its log records. The current files are 50 lines each and 0 Thai, so the limit holds; the plan line is a historical record, not a current count.",
+    "N5 (process, known): the jr-green role gate does not treat the Manual Verification line as a later-role task. The plan marker is correct.",
+    "N6 (process, known): the look check ran a second fix round that the orchestrator granted; plan.md line 98 and jr-green-p3-look-a439b079.log record the grant and the close at dff9a690.",
+    "N7 (process, known): the review-b Phase 3 result block carries non-standard extra keys (phase_base_sha, role_base_sha, security_applicability). Format note for the reviewer role contract.",
+    "N8 (carried debt): Review A F1 to F6 (the Green [x] next to a PROJECT_TESTS exit 1, the Red Thai redaction, the aggregate mutant sweep, the second look round, the PDF_PATHS wording, the superseded print-compile hash), Review B F1 (the exact-tag strip of the remote pagedjs script) and Review C (the match and fill key numbers are not cross-checked) are the non-blocking items already merged into the tech-debt row of this track. None is a wrong output."
+  ],
+  "evidence": [
+    "HEAD confirmed at start and end: aa77b34facb03b73990cd816cddddd3c75d2f092 (expected aa77b34f). Phase base 4739df88f6532ed8204c254452ff09eef83917db is the parent of the phase start 27661831. Track base 871fd7cacf431f597f77afd00604a086f08b5d92. aa77b34f is an ancestor of HEAD and is HEAD.",
+    "The checkpoint commit aa77b34f changes exactly four paths: measure/tracks/science_p3_book1_lesson1_20261204/plan.md, measure/tech-debt.md, measure/lessons-learned.md and measure/runs/science_p3_book1_lesson1_20261204/jr-green-p3-checkpoint-363ee64e.log. It changes no product, test or template file.",
+    "The prerequisite review results (review-a, review-b, review-c at 363ee64e) and the earlier phase acceptance at 363ee64e all target audited_head_sha 363ee64e. The two commits after it, 3846cd4f and aa77b34f, are measure-only (git diff --name-only 363ee64e aa77b34f lists 11 paths, all under measure/), so the reviewed implementation content is unchanged and this acceptance covers the checkpoint at aa77b34f.",
+    "GREEN_TEST_COMMAND (one heavy-run): exit 0, 2 test files, 47 tests passed, 0 skipped.",
+    "PROJECT_TESTS (one heavy-run, full suite, no filter, no exclude): run 1 vitest exit 1, 244 files, 4439 tests, 1 failed (storytime-package-raster R1-7, Page.captureScreenshot). Run 2 vitest exit 1, 1 failed (storytime-package-family R2-15, the same protocol error). storytime-package-raster alone: exit 0, 15 of 15 passed. storytime-package-family alone: exit 1, 33 of 34 passed, the same error. Both files have no diff against 4739df88 and import no science module.",
+    "PROJECT_TSC (one heavy-run): exit 0, no diagnostics.",
+    "PROJECT_LINT (one heavy-run): exit 1 with exactly the base list of test-strategy.md 2.1 (6 problems, 2 errors, 4 warnings, the same 4 files). Scoped lint of 7.6 on the 8 Phase 3 .ts paths: exit 0 with --max-warnings 0.",
+    "SCHEMA_DIFF_GUARD: command 1 awk form added_lines=295 deleted_lines=0 exit 0 against 871fd7ca; command 2 (protected paths, worktree) and command 3 (write set outside the track paths) print nothing; git status --short -- primary secondary content/primary prints nothing. Controls trip on historical pairs: the deleted-line schema pair 49a81c47 gives deleted_lines=1 and awk exit 1; the protected-path pair 4cf96942 prints a stat line; the out-of-set pair 210998ec lists 3 dashboard paths.",
+    "PHASE12_FROZEN (git diff --stat 4739df88 HEAD over the frozen list) is empty; the control at 19de6eff..27956fb5 trips with 3 files. PHASE3_WRITE_SET lists exactly the 25 planned paths outside measure/ (the 2 Red test files, the fixture, section-order-print-rules.test.ts with its dated plan note, 4 lib/science modules, the print script, and 16 partials); the historical control lists other paths.",
+    "Red files byte-equal to a9914557: science-render.test.ts sha256 19317217, science-render-cli.test.ts 53b8d449, the fixture (additions 75, deleted 0), and the probe real-hash.ts 610876ac. The Phase 1 tests are byte-equal to 9811f531 and the Phase 2 tests to dc816abb. The Phase 1 and Phase 2 code paths have no diff against 4739df88.",
+    "workbook-schema.ts: git diff --numstat 871fd7ca HEAD is 295 added and 0 deleted. No package.json or package-lock.json change in the phase, so no new npm dependency.",
+    "PACKAGE_PATHS: tracked 0, status 0, control 1. PDF_PATHS: tracked 0 and status 0, control 1. No package, snapshot, slots, PDF or page image of this track is tracked.",
+    "THAI_GREP: exit 1, no output, control count 1 on primary_template.html. ASCII_GREP: exit 1, no output, control count 3. RELEASE_LEAK_CHECK: exit 1, no output outside measure/; git ls-files -- content/science content-internal empty; control counts 10 on spec.md and 5 on plan.md. The measure/ logs name the pin id only; the spec, plan and test-strategy design text are the only files that name the other release ids.",
+    "Claude-route gates judged from logs: PACKAGE_CHECK exit 0 with steps 12, unknown_ids 0, thai_chars 0, slots 88, fails 0, warns 0, result pass, package sha256 5015fc1a. PRINT_COMPILE job exit 0 with pages 7, page_size_ok yes, chrome_type3 0, pdfx_type3 0, pdfx_fonts_embedded yes, make_pdfx_check_exit 0, title_ok yes, titles_found 12 in order, key_heading_count 1, key_start_page 7 equal to pages, thai_chars 0, pdf_node_ids 0, th_markers 88 equal to slots 88, repeat_text_equal yes, repeat_pages_equal yes, pdf_paths_in_repo 0, port_3127_closed yes. PRIMARY_GUARD real probe: cmp exit 0, real_mismatch 0, real_errors 0, real_cases 219 equal to 3 times real_lesson_files 73, control differs.",
+    "look-check.md: pages_listed 7 of 7 pages, blocking 2 then 1 then 0 after fix round 2; fixes 40bf196f and dff9a690; final PDF/X-1a sha256 1cc9226bda268b9bc901d449cd2b2b6546e3f929d23d9758c6c07a5669e25bf3. The Thai sheet folder is outside the repository with check-sheet.tsv sha256 1ba8618c and MANIFEST.txt; one Google Task SDE3XzVYWFI1aTVaazBPRQ (gate thai, due 2026-12-07); the Drive folder link is recorded. The publication Task R2hqbW5pYmI1YUxKRU52Sw is recorded on the Push [b] line. The hand-off line is [x] with the PM receipt.",
+    "Memory: measure/tech-debt.md and measure/lessons-learned.md are 50 lines each with 0 Thai. The tech-debt row of this track records the Phase 1, Phase 2 and Phase 3 acceptance items (N2 to N10 of the earlier acceptance merged) and the look-check items; the Storytime row records R2-15 as an environment fault that fails in the suite and alone and passed on a clean worktree of 5642fcd1. Both agree with the earlier phase acceptances.",
+    "Plan hygiene: every [x] Phase 3 task line carries a SHA (a9914557, 6988774b, 217ead05, dff9a690, 7c48f563, 3846cd4f, 6988774b and dff9a690, b3efc30db4, 3846cd4f). The two [b] wait lines carry their Task id and a SHA (SDE3XzVYWFI1aTVaazBPRQ with eef21b82; R2hqbW5pYmI1YUxKRU52Sw with 3846cd4f). plan.md pins no test count; no 'all checks pass' or PASS=N claim appears. The Phase 3 heading adds the checkpoint 3846cd4f to the required heading.",
+    "Reviews A, B and C are PASS at audited_head_sha 363ee64e with baseline 4739df88. Their key claims re-verified here: the Red byte equality, the guard results, the redaction of the Red evidence file, the final PDF trail and the leak and Thai checks.",
+    "measure/tracks.md leaves this track [~] In Progress and claims no resolution. The phase changed no contract test, no filter and no tracks registry, so A3, A4, A6 and A7 do not apply; A5 holds."
+  ],
+  "commands": [
+    "git rev-parse HEAD (start and end); git show --stat aa77b34f; git merge-base --is-ancestor aa77b34f HEAD; git diff --name-only 363ee64e aa77b34f; git log -1 27661831",
+    "export HEAVY_MIN_AVAIL_MB=1500; export HEAVY_PREFLIGHT_WAIT_S=5400; export TMPDIR=/home/daniebo/.cache/tmp; bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/science-render.test.ts __tests__/science-render-cli.test.ts --maxWorkers=1' (exit 0)",
+    "same wrapper with 'cd dashboard && CI=true npx vitest run' (run 1 exit 1 on storytime-package-raster R1-7; run 2 exit 1 on storytime-package-family R2-15), then 'cd dashboard && CI=true npx vitest run __tests__/storytime-package-raster.test.ts --maxWorkers=1' (exit 0, 15 of 15), then 'cd dashboard && CI=true npx vitest run __tests__/storytime-package-family.test.ts --maxWorkers=1' (exit 1, 33 of 34)",
+    "same wrapper with 'cd dashboard && npx tsc --noEmit' (exit 0), 'cd dashboard && npm run lint' (exit 1, base list), 'cd dashboard && npx eslint --max-warnings 0 <8 Phase 3 paths>' (exit 0)",
+    "git diff --numstat 871fd7ca HEAD -- dashboard/lib/workbook-schema.ts with the awk gate form; git diff --stat 871fd7ca over the protected list; git status --short -- primary secondary content/primary; git diff --name-only 871fd7ca HEAD with the write-set excludes; the three controls on 49a81c47, 4cf96942 and 210998ec",
+    "git diff --stat 4739df88 HEAD over the frozen list with the 19de6eff..27956fb5 control; git diff --name-only 4739df88 HEAD -- . ':(exclude)measure' with the 19de6eff..d054bb7d control",
+    "git show a9914557:<file> | sha256sum against the work tree for the 4 Red files; git diff --stat 9811f531 HEAD and dc816abb HEAD for the Phase 1 and Phase 2 tests; git diff --stat 4739df88 HEAD for the frozen code",
+    "git diff --stat 4739df88 HEAD -- dashboard/package.json dashboard/package-lock.json; git diff --name-only 4739df88 HEAD -- '*package.json' '*package-lock.json' '*.lock'",
+    "git ls-files and git status --short count forms for PACKAGE_PATHS and PDF_PATHS with their controls",
+    "git grep forms of THAI_GREP (filtered), ASCII_GREP, RELEASE_LEAK_CHECK, PACKAGE_PATHS and PDF_PATHS with count-only controls; the Review A skip, media, file-write and triple-stash greps with controls",
+    "git diff --check 4739df88 HEAD; wc -l measure/tech-debt.md measure/lessons-learned.md; grep -cP Thai on plan.md, tech-debt.md, lessons-learned.md and the phase log files"
+  ],
+  "changed_files": [
+    "measure/runs/science_p3_book1_lesson1_20261204/phase-acceptance-p3-aa77b34f.json",
+    "measure/runs/science_p3_book1_lesson1_20261204/phase-acceptance-p3-aa77b34f.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/deepseek-v4.1-flash#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Every gate re-run at aa77b34f exits as the strategy demands except the known Storytime environment fault; the print and look labels hold (7 pages, 12 titles, key on page 7, 88 markers, 0 Thai, 0 blocking)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 47 render and CLI tests use hand oracles, hostile fixtures and an independent permuted render, but the Red log holds aggregate mutant sweeps and the match and fill key numbers are not cross-checked (Review C)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff outside measure/ is exactly the 25 planned write-set paths; the frozen Phase 1 and Phase 2 code and the four Red files are byte-equal to their bases; no dependency changed."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Every synthetic-input gate has a log label and tripping controls and this acceptance re-ran it, but the Claude-route gates are log-verified by route constraint and the PDF_PATHS row needed a scoped interpretation."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "opencode/deepseek-v4.1-flash#high", "agreed": true, "score": 5, "evidence": "Its six findings re-verified: the Red files are byte-equal, the redacted evidence file holds 0 Thai at HEAD, the PDF trail ends at 1cc9226b, and the guards trip; the pass verdict is right."},
+    {"reviewer_role": "review-b", "reviewer_route": "opencode/deepseek-v4.1-flash#high", "agreed": true, "score": 5, "evidence": "Its escaping, title, marker and no-node-id claims re-verified with the same greps; its single exact-tag strip note is a real hardening item; the pass verdict is right."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/deepseek-v4.1-flash#high", "agreed": true, "score": 5, "evidence": "Its independent permuted render agrees with the 47-test suite and the design hooks, and its match and fill key-number coverage gap is real; the pass verdict is right."}
+  ]
+}

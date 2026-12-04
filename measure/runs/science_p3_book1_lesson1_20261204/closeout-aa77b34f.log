@@ -1,0 +1,29 @@
+Closeout of science_p3_book1_lesson1_20261204, 2026-12-05. role_base_sha aa77b34facb03b73990cd816cddddd3c75d2f092 (git rev-parse HEAD at closeout start).
+Route: opencode/deepseek-v4.1-flash#low (ra-quota pick record run_id 7905).
+
+Provenance: measure/runs/science_p3_book1_lesson1_20261204/final-acceptance-aa77b34f-r2.json has status pass, audited_head_sha aa77b34facb03b73990cd816cddddd3c75d2f092, no blocking finding and four empty violation lists. The audited head equals the pre-closeout HEAD. The three phase acceptances pass: p1 6266ce3a, p2 88cc0bc8, p3 aa77b34f.
+
+Steps done:
+1. Pre-closeout state check. The plan holds no [~] line and no [ ] line. It holds 24 [x] tasks with commit SHA evidence and 2 [b] tasks. A5 finds no false-claim text in plan.md. A6 finds no adversarial overstatement in measure/tracks.md. A9 finds no test or source path for this track outside measure/.
+2. Thai and leak checks. Each committed file holds 0 Thai characters. `git grep -n 'th-primary' -- . ':(exclude)measure'` prints nothing (exit 1). No test under tests/ references measure/tracks/<track>/.
+3. git mv measure/tracks/science_p3_book1_lesson1_20261204 measure/archive/science_p3_book1_lesson1_20261204. The folder holds spec.md, plan.md, test-strategy.md and metadata.json.
+4. metadata.json: status done, completed 2026-12-05, completed_at 2026-12-05, updated_at 2026-12-05, actual_tasks 26, deviation_notes and closeout_note. The field set matches measure/archive/advanced_layout_component_customization_20260408/metadata.json.
+5. measure/tracks.md: the In Progress row is removed. An archived [x] row with the same title, Completed 2026-12-05, a Link to ./archive/science_p3_book1_lesson1_20261204/ and a closeout Note sits at the top of Archived Tracks. No other line changed.
+6. The two waits stay open and visible in the archived plan.md, unchanged: [b] deferred:thai Task SDE3XzVYWFI1aTVaazBPRQ and [b] deferred:public Task R2hqbW5pYmI1YUxKRU52Sw.
+7. The six still-untracked track artifacts are committed: phase-acceptance-p3-aa77b34f.json and .log, final-acceptance-aa77b34f.json and .log, final-acceptance-aa77b34f-r2.json and .log. No bulky artifact was deleted.
+8. Committed by explicit path. Left out: dashboard/AGENTS.md, dashboard/raw.json, --help, -.png, measure/runs/primary_v2_look_20261020/, measure/runs/storytime_*, measure/runs/green-s5g7-manifest.txt, video/, and other tracks' files. No push. Nothing deleted.
+
+Tests: none. This closeout changes no code and no test path references the moved track. Closeout gates are structural checks, recorded above and in the final message.
+
+MEASURE_AGENT_RESULT
+role: closeout
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: track
+commits: "measure: close and archive science P3 book 1 lesson 1 (track_id: science_p3_book1_lesson1_20261204)"
+tests_run: none (no code changed; the move breaks no test reference)
+files_changed: measure/tracks.md; the track folder moved to measure/archive/science_p3_book1_lesson1_20261204 (metadata.json updated); six tracked run artifacts under measure/runs/science_p3_book1_lesson1_20261204; this closeout log
+plan_updates: none to the plan text; the track is archived with two open [b] waits
+known_failures: none
+handoff: two waits stay open. Thai pass Task SDE3XzVYWFI1aTVaazBPRQ (deferred:thai). Push Task R2hqbW5pYmI1YUxKRU52Sw (deferred:public); the orchestrator runs safe-push only after Daniel answers the publication question.
+END_MEASURE_AGENT_RESULT
