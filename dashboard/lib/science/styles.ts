@@ -13,6 +13,7 @@ export function getScienceStyles(): string {
 }
 .science-lesson {
   font-family: "Open Sans", Sarabun, sans-serif;
+  font-variant-ligatures: none;
   font-size: 10.5pt;
   line-height: 1.4;
   color: #1f2937;
