@@ -421,3 +421,78 @@ export function writeSyntheticSnapshot(file: string): Record<string, unknown> {
 export function writeSyntheticPackage(file: string, pkg: unknown): void {
     fs.writeFileSync(file, JSON.stringify(pkg, null, 2));
 }
+
+/**
+ * Builds a permuted synthetic Science lesson for position-based rows.
+ * Option ids run in reverse of position order, the definition order is
+ * not the identity, and number values hold duplicates and zeros.
+ * @returns A plain object with the same shape as buildScienceLesson.
+ */
+export function buildPermutedScienceLesson(): Record<string, unknown> {
+    const lesson = buildScienceLesson();
+    const steps = lesson['steps'] as Array<Record<string, unknown>>;
+    const comp = steps[6] as Record<string, unknown>;
+    const questions = comp['questions'] as Array<Record<string, unknown>>;
+    for (const q of questions) {
+        const options = q['options'] as Array<Record<string, unknown>>;
+        const current = options.find((o) => o['id'] === q['answer_option_id']) as Record<string, unknown>;
+        const correctEn = (current['text'] as Bilingual).en;
+        const ids = options.map((o) => o['id'] as string).reverse();
+        options.forEach((o, i) => {
+            o['id'] = ids[i];
+        });
+        const correct = options.find((o) => (o['text'] as Bilingual).en === correctEn) as Record<string, unknown>;
+        q['answer_option_id'] = correct['id'] as string;
+    }
+    const duplicateNumbers = [2, 2, 0, 0];
+    questions.forEach((q, i) => {
+        q['number'] = duplicateNumbers[i];
+    });
+    const article = steps[2] as Record<string, unknown>;
+    const paragraphs = article['paragraphs'] as Array<Record<string, unknown>>;
+    paragraphs.forEach((p) => {
+        p['number'] = 0;
+    });
+    const vocab = steps[8] as Record<string, unknown>;
+    const match = vocab['match'] as Array<Record<string, unknown>>;
+    match.forEach((m) => {
+        m['number'] = 0;
+    });
+    vocab['definition_order'] = ['m4', 'm2', 'm5', 'm1', 'm3'];
+    const fill = vocab['fill'] as Array<Record<string, unknown>>;
+    fill.forEach((f) => {
+        f['number'] = 1;
+    });
+    const lang = steps[10] as Record<string, unknown>;
+    const langQuestions = lang['questions'] as Array<Record<string, unknown>>;
+    langQuestions.forEach((q) => {
+        q['number'] = 0;
+    });
+    return lesson;
+}
+
+/**
+ * Builds a hostile synthetic Science lesson with every bilingual en set to text.
+ * @param text The hostile text for every English field.
+ * @returns A plain object with the same shape as buildScienceLesson.
+ */
+export function hostileScienceLesson(text: string): Record<string, unknown> {
+    const lesson = buildScienceLesson();
+    const walk = (value: unknown): void => {
+        if (Array.isArray(value)) {
+            for (const entry of value) walk(entry);
+            return;
+        }
+        if (value !== null && typeof value === 'object') {
+            const record = value as Record<string, unknown>;
+            const keys = Object.keys(record);
+            if (keys.length === 2 && typeof record['th'] === 'string' && typeof record['en'] === 'string') {
+                record['en'] = text;
+                return;
+            }
+            for (const key of keys) walk(record[key]);
+        }
+    };
+    walk(lesson);
+    return lesson;
+}
