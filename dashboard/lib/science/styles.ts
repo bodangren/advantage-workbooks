@@ -191,6 +191,9 @@ export function getScienceStyles(): string {
 .write-row {
   margin: 0 0 1mm;
 }
+section[data-step-id="record-data"] {
+  break-inside: avoid;
+}
 table[data-record-table] {
   width: 100%;
   margin: 1mm 0 2mm;
