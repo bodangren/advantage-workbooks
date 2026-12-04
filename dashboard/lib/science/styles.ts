@@ -6,6 +6,11 @@
  */
 export function getScienceStyles(): string {
     return `
+/* Paged.js keeps 20px of padding on its pages container. In print that padding pushed an empty
+   page after page 1 (print check, 2026-12-04). The science print removes it. */
+.pagedjs_pages {
+  padding: 0 !important;
+}
 .science-lesson {
   font-family: "Open Sans", Sarabun, sans-serif;
   font-size: 10.5pt;
@@ -228,19 +233,29 @@ section[data-answer-key] {
   page-break-before: always;
   break-before: page;
 }
+.science-key {
+  font-size: 8.5pt;
+  line-height: 1.25;
+}
+.science-key .bl-th {
+  font-size: 8pt;
+}
+.science-key .bl-en {
+  font-size: 8.5pt;
+}
 .science-key h2 {
-  margin: 0 0 3mm;
+  margin: 0 0 2mm;
   font-family: Merriweather, serif;
-  font-size: 15pt;
+  font-size: 13pt;
 }
 .key-entry {
-  margin: 0 0 3mm;
+  margin: 0 0 1.5mm;
   break-inside: avoid;
 }
 .key-step-label {
-  margin: 0 0 1mm;
+  margin: 0 0 0.5mm;
   font-family: Fredoka, sans-serif;
-  font-size: 10pt;
+  font-size: 9pt;
   color: #5c391a;
 }
 [data-key-item] {
