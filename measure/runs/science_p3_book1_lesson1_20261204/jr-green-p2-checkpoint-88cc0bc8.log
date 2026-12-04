@@ -1,0 +1,42 @@
+measure jr-green Phase 2 checkpoint records (role_base_sha 88cc0bc84f573e6975d8fa0f72fb5b6a5ff10fd9)
+Track: science_p3_book1_lesson1_20261204
+Phase: Phase 2: The Science package, its checker, and lesson 1 in English with Thai slots [phase_base_sha: d054bb7d]
+Role: jr-green (records only). Route: claude-agent/sonnet#high.
+phase_base_sha: d054bb7d6788a0108717f894728b2ba9bc9693af
+track_base_sha: 871fd7cacf431f597f77afd00604a086f08b5d92
+role_base_sha at start: 88cc0bc84f573e6975d8fa0f72fb5b6a5ff10fd9 (git rev-parse HEAD, matches the expected value)
+
+1. Commit 1 (immutable checkpoint)
+- Staged only 18 explicit paths under measure/runs/science_p3_book1_lesson1_20261204/: phase-acceptance-p2-88cc0bc8.json and .log; review-a, review-b, review-c and review-content for 7c169447 and for 88cc0bc8 (json and log each). Each file checked first with `grep -cP '[\x{0E00}-\x{0E7F}]'`: 0 in all 18.
+- Commit 16258713b4c2b068ad638f0d9b7c260f4504c729: `measure(runs): Phase 2 reviews and phase acceptance, PASS at 88cc0bc8 (track_id: science_p3_book1_lesson1_20261204)`.
+
+2. plan.md updates (after commit 1, so each line cites the real commit)
+- The Phase 2 heading now ends with `[checkpoint: 16258713]`.
+- The Phase 2 Manual Verification task is `[x]` with `(commit 16258713)` on the task line and one Evidence line: phase-acceptance-p2-88cc0bc8.json status pass, the PACKAGE_CHECK labels, the SLOT_LIST count 88, GREEN_TEST_COMMAND exit 0, RELEASE_LEAK_CHECK clean, and the four review JSON files at 88cc0bc8. No test count is in plan.md.
+- N1 and N4: the Phase 3 renderer Green task now says to check the printed numbers and the answer order, and to require a passing PACKAGE_CHECK and a matching slot count before the slot list is used.
+- N9: the Phase 3 Thai draft task now says to use the slot advice of review-content-p2-88cc0bc8.json D12.
+
+3. measure/tech-debt.md (50 lines, 0 Thai characters)
+- One merged row for Phase 2: N2, N3, N5, N6, N7, N8 (content D1 to D11), and N10 (named as the same defect as item (2) of the Phase 1 row, kept in the Phase 2 row).
+- To keep 50 lines, the oldest live row (2026-11-05, storytime_print_r1_20261025) moved unchanged to measure/tech-debt-archive.md. Nothing was deleted. The archive header names the move.
+
+4. measure/lessons-learned.md (50 lines, 0 Thai characters)
+- One Phase 2 line with two lessons: the jr-green gate reads the SHA only on the top-level task line, so a task with evidence on an indented line also carries the SHA on its task line; after a server restart, resume the same role session with "rerun every gate you have not recorded" and have it update its provisional files after each gate.
+- Merged to fit: the two Phase 1 science lines joined into one line with items (1) and (2). No content was lost.
+
+5. Verification of this records-only round
+- No product, test or template file changed. No gate was re-run.
+- `git grep -n 'th-primary' -- . ':(exclude)measure'` printed nothing.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: science_p3_book1_lesson1_20261204
+phase: 2
+commits: 16258713b4c2b068ad638f0d9b7c260f4504c729 (artifacts); the records commit follows this log
+tests_run: none (records only)
+files_changed: measure/tracks/science_p3_book1_lesson1_20261204/plan.md, measure/tech-debt.md, measure/tech-debt-archive.md, measure/lessons-learned.md, measure/runs/science_p3_book1_lesson1_20261204/jr-green-p2-checkpoint-88cc0bc8.log
+plan_updates: Phase 2 heading checkpoint 16258713; Manual Verification [x] with the commit and an Evidence line; one sentence each on the Phase 3 renderer task (N1, N4) and the Phase 3 Thai draft task (N9)
+known_failures: none
+handoff: Phase 2 is closed. Next: Phase 3 (Red test task for science-render.test.ts first). Open debt is in measure/tech-debt.md (one Phase 2 row).
+END_MEASURE_AGENT_RESULT
