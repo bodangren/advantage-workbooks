@@ -1,0 +1,82 @@
+role_base_sha=394d43e71883a2aaddfd6d0165687b931a0acc42 phase_base_sha=e077ab8a2e354e8ede4cc69103bde41576fe01ae
+jr-green-p1 log for track science_p3_book1_lessons_2_14_20261205, Phase 1 harness Green (rows B1 to B7).
+Role: jr-green on opencode/deepseek-v4.1-flash (family deepseek-v4.1-flash; the Red role ran on opencode-go/muse-spark, a different family).
+
+1. Base check
+- phase_base_sha e077ab8a2e354e8ede4cc69103bde41576fe01ae is an ancestor of HEAD (git merge-base --is-ancestor exit 0).
+- The Red commit e4de66d2 is an ancestor of HEAD, so the committed Red change sits inside e077ab8a..HEAD.
+- role_base_sha 394d43e71883a2aaddfd6d0165687b931a0acc42 (git rev-parse HEAD at role start).
+- HEAD moved during the role by orchestrator commits only: 476f21d4 (strategy fix, deferral), 7bdfd983 (look card created), 6f501e7a (this card shelved behind the look card). No reset was run.
+- Dirty tree at start, preserved untouched and never staged: untracked measure/runs/storytime_print_r1_20261025/ files, measure/runs/storytime_week_package_20261022/ folders, measure/runs/storytime_cover_options_20261106/, measure/runs/storytime_l2_unit2_20261106/, measure/runs/primary_v2_look_20261020/ proof files, modified measure/runs/primary_v2_look_20261020/ files, modified video/storytime-song/scripts/render.mjs, dashboard/AGENTS.md, dashboard/raw.json, --help, -.png and the root node_modules/.
+
+2. Targeted Red rerun before the change
+- Command: cd dashboard && CI=true npx vitest run __tests__/science-lesson-batch.test.ts --maxWorkers=1
+- Exit 1. FAIL __tests__/science-lesson-batch.test.ts [ __tests__/science-lesson-batch.test.ts ]; Error: Cannot find module '../scripts/print/make-science-lessons-pdf' imported from dashboard/__tests__/science-lesson-batch.test.ts (line 26). Test Files 1 failed (1); Tests no tests.
+- The committed Red contract still failed on the missing harness module, so the Red test was not edited and no Red-test contradiction was found.
+
+3. Implementation (two new files, no other product change)
+- dashboard/scripts/print/make-science-lessons-pdf.ts (P1-D2, P1-D3):
+  - export const SCIENCE_LESSON_NUMBERS = [2..14] in order; --list prints one number per line, exit 0.
+  - --packages <dir> --out <dir> [--dry-run]: the plan mode prints one line per package in lesson order with the labels lesson, package, chrome_out and pdfx_out; chrome_out is <out>/chrome/sNN.pdf; pdfx_out is <out>/Science-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf. It writes nothing.
+  - The lesson number comes from meta.lesson_number through loadSciencePackage (no hand parse). A file whose number differs from meta exits 2 and names the sNN.json file.
+  - The output path check reuses checkOutputPath and scienceRepoRoot from dashboard/lib/science/output-path.ts. The check refuses a folder, so it runs on a file name inside the --out folder and the folder is that file's parent. An --out inside the repository exits 2 with the reason "the output path is inside the repository".
+  - The real run (no --dry-run) reuses the two existing print scripts through process.execPath --import tsx: make-science-lesson-pdf.ts for chrome/sNN.pdf, then make-pdfx.ts for the PDF/X-1a file. It prints one summary line per lesson with pages and sha256, and exits 1 on the first failure.
+  - The CLI entry is guarded (process.argv[1] equals the module path), so the static import in the test runs nothing.
+- dashboard/scripts/print/science-look-inputs.ts (P1-D4):
+  - science-look-inputs <pdf> --out <dir> [--pages <n> --dry-run]: --pages is accepted only with --dry-run, and --dry-run needs --pages. The plan mode prints page: i image: <out>/page-i.png for i = 1..n and writes nothing.
+  - The real run reads the page count with pdfinfo and writes page-<i>.png at 110 dpi with pdftoppm (-r 110 -png -f i -l i -singlefile), one line per page, then exits 0.
+  - The same output path check (checkOutputPath on page-1.png, scienceRepoRoot) refuses an --out inside the repository with exit 2. The script never reads the text of the PDF.
+  - ASCII-only error output; no real node id, no lesson text, no Thai; no new npm dependency.
+- The Red test file is byte-equal: git diff --stat e4de66d2 HEAD -- dashboard/__tests__/science-lesson-batch.test.ts prints nothing.
+- JSDoc sits on every exported symbol and every function of the two files.
+- The indicator order work stays out: no --order flag, no order check, no rows B8 and B9. It is recorded as a dated deferral in plan.md and test-strategy.md.
+- The Gate commands table already carried both new script paths in THAI_GREP and in the scoped PROJECT_LINT eslint list at the role start, so no gate-command edit was needed; the run below uses those lists.
+
+4. Gates (each command in ONE heavy-run; HEAVY_MIN_AVAIL_MB=1500, HEAVY_PREFLIGHT_WAIT_S=5400, TMPDIR=/home/daniebo/.cache/tmp)
+- GREEN_TEST_COMMAND: cd dashboard && CI=true npx vitest run __tests__/science-lesson-batch.test.ts --maxWorkers=1. Exit 0. Test Files 1 passed (1); Tests 9 passed (9); 0 skipped.
+  - Rows passed: B1 lesson list 2..14 in order (13 lines); B2 synthetic package passes the checker for lessons 2, 8, 14 (9 tests in all, 3 of them B2); B3 plan names s02, s08, s14 in order with the lesson in each output name; B4 refusal inside the repository; B5 refusal of s03.json against meta 4; B6 look plan page-1..page-3 and the refusal; B7 no node id outside the sci.test. grammar.
+- PROJECT_TSC: cd dashboard && npx tsc --noEmit. Exit 0, no output.
+- PROJECT_LINT: cd dashboard && npm run lint. Exit 1 with the base list of test-strategy.md 1.3: 6 problems (2 errors, 4 warnings) in 4 files. Files and lines match the base list: __tests__/plan-level-bank-5-9.test.ts 7:58 warning; __tests__/quest-cover-template.test.ts 1710:15 warning; app/review/sheet/[book]/page.tsx 55:19 warning; vitest-jest-dom.d.ts 7:13 error, 7:25 warning, 7:59 error. No new problem.
+- Scoped eslint: cd dashboard && npx eslint __tests__/science-lesson-batch.test.ts scripts/print/make-science-lessons-pdf.ts scripts/print/science-look-inputs.ts --max-warnings 0. Exit 0, no output.
+- Smoke of the import-safe entry: cd dashboard && npx tsx scripts/print/make-science-lessons-pdf.ts --list prints 2 3 4 5 6 7 8 9 10 11 12 13 14 and exits 0; --help exits 0.
+- PROJECT_TESTS: not run in this role. The brief reserves the two full-suite runs for the orchestrator after this landing, because the peer Storytime card needs them.
+
+5. Guards at the code HEAD (one heavy-run, after the code commit; controls must trip)
+- SCHEMA_DIFF_GUARD: schema_diff_files: 0 over workbook-schema.ts, lib/science, templates/partials/science, check-science-package.ts and make-science-lesson-pdf.ts. Control with make-science-lessons-pdf.ts added: schema_control_files: 1 (trips).
+- RELEASE_LEAK_CHECK first clause: git grep of th-primary, sci.standard. and sci-th-primary-2026 over HEAD outside measure/ exits 1 with no output; content_files: 0. Control on measure/archive/science_p3_book1_lesson1_20261204/spec.md prints count 10 (trips).
+- RELEASE_LEAK_CHECK second clause: track_files: 4; the node id grep over the track folder exits 1 with no output. Control on the lesson 1 archive spec prints count 6 (trips).
+- THAI_GREP: the plan command with both new script paths exits 1 with no output (0 Thai). Control on dashboard/templates/primary_template.html prints count 1 (trips).
+- Handoff Thai counts: handoff_package: 0; handoff_topics and handoff_slots absent before the lesson work. No content was opened; counts only.
+- PACKAGE_PATHS tracked probe: package_tracked: 0; control on the track metadata.json prints 1 (trips).
+- PDF_PATHS tracked probe: pdf_tracked: 0; control on a tracked file of this track prints 1 (trips).
+- Red byte rule: git diff --stat e4de66d2 HEAD -- dashboard/__tests__/science-lesson-batch.test.ts prints nothing.
+- No Chrome and no PDF were run (plan mode only).
+
+6. Commits
+- code commit: 3af9695b feat(science): lesson batch print planner and look input script (track_id: science_p3_book1_lessons_2_14_20261205). Files: dashboard/scripts/print/make-science-lessons-pdf.ts and dashboard/scripts/print/science-look-inputs.ts only, staged by explicit path. 421 insertions, no other file.
+- records commit: this log plus plan.md (Green task [x] with code 3af9695b on the task line). That commit is the final Green HEAD.
+- Concurrent work: orchestrator commits 476f21d4, 7bdfd983 and 6f501e7a landed during the role; other roles' untracked and modified files were left untouched; no reset.
+
+7. Known failures
+- None in scope. The full suite was not run here by design. The Storytime capture fault (spec.md F23) belongs to another track.
+
+8. Handoff to the review roles
+- Tasks flipped to [x]: the Phase 1 Green task, evidence code 3af9695b and this log. No task was flipped to [b]; the lesson tasks, the deferred indicator-order tasks and Manual Verification stay as they are.
+- Targeted Red command output before the change: exit 1, missing module ../scripts/print/make-science-lessons-pdf (line 26 of the test); after the change the same command exits 0 with 9 passed and 0 skipped.
+- New files: dashboard/scripts/print/make-science-lessons-pdf.ts, dashboard/scripts/print/science-look-inputs.ts. No other product file changed.
+- Immutable phase_base_sha: e077ab8a2e354e8ede4cc69103bde41576fe01ae. Code commit: 3af9695b. Final Green HEAD: the records commit that holds this log.
+- The harness holds no real node id, no lesson text and no Thai; rows B1 to B7 pass; the indicator order check remains deferred to the reopened lessons card.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: science_p3_book1_lessons_2_14_20261205
+phase: 1
+baseline_sha: e077ab8a2e354e8ede4cc69103bde41576fe01ae
+commits: 3af9695b, plus the records commit of this log
+tests_run: GREEN_TEST_COMMAND (exit 0, 9 passed, 0 skipped); PROJECT_TSC (exit 0); PROJECT_LINT (exit 1, base list of 6 in 4 files); scoped eslint (exit 0); guards with controls in section 5
+files_changed: dashboard/scripts/print/make-science-lessons-pdf.ts; dashboard/scripts/print/science-look-inputs.ts; measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md; measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p1-394d43e7.log
+plan_updates: Phase 1 Green task [x] with code 3af9695b; no other plan line changed
+known_failures: none in scope; full suite not run in this role
+handoff: B1 to B7 green at 3af9695b; Red test byte-equal; indicator order stays deferred; orchestrator runs the two full-suite gates after this landing; no push
+END_MEASURE_AGENT_RESULT
