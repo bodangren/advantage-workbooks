@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "track": "storytime_test_flake_20261205",
+  "role": "closeout",
+  "date": "2026-12-05",
+  "pre_closeout_head": "a7e5140bd3e7cc7f10b9a9683a5fb7d4ca664731",
+  "audits": {
+    "review_a": {
+      "result_file": "measure/runs/storytime_test_flake_20261205/review-a-p1-863ecd73.json",
+      "log_file": "measure/runs/storytime_test_flake_20261205/review-a-p1-863ecd73.log",
+      "status": "pass",
+      "audited_head_sha": "863ecd737abadf2cdd195724e52f19934297fded",
+      "role_gate": "Review A status pass, no blocking finding and four empty violation lists; the orchestrator names Review A PASSED at 863ecd73",
+      "light_lane": "No final acceptance, no phase acceptance and no adversarial role: metadata.json lane light and the PM lightest gates of 2026-12-05."
+    }
+  },
+  "plan_state": {
+    "total_tasks": 5,
+    "checked_tasks": 5,
+    "in_progress_tasks": 0,
+    "space_tasks": 0,
+    "human_gated_tasks": 0,
+    "human_gated_tasks_without_owner": 0,
+    "a5_false_claim_check": "The grep for PASS= values, FAIL=0 and all-checks-pass phrases in plan.md has no hit; the plan lines hold exit codes and gate labels, and the counts sit in the run log.",
+    "a6_registry_check": "The archived registry note names the Review A result and the two clean full-suite runs. The light lane has no adversarial role, and the note makes no adversarial claim."
+  },
+  "commands": [
+    "git rev-parse HEAD -> a7e5140bd3e7cc7f10b9a9683a5fb7d4ca664731 at closeout start",
+    "grep -rn 'measure/tracks/storytime_test_flake_20261205' over the repository outside .git and node_modules (A9 scan, before the move)",
+    "git mv measure/tracks/storytime_test_flake_20261205 measure/archive/storytime_test_flake_20261205",
+    "python3 -m json.tool measure/archive/storytime_test_flake_20261205/metadata.json",
+    "git add by explicit path; git commit -m 'measure: close and archive storytime test flake (track_id: storytime_test_flake_20261205)'",
+    "grep -cP on every committed file (0 Thai)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/Workbooks --track storytime_test_flake_20261205"
+  ],
+  "metadata": {
+    "status": "done",
+    "completed": "2026-12-05",
+    "updated_at": "2026-12-05T00:00:00Z",
+    "actual_tasks": 5,
+    "description_aligned_with_spec": "The description names the R2-15 and R1-7 capture fault, the renderFamilyCardJpeg cause, the bounded retry, the settle and the unchanged bytes. The same description sits in the archived registry entry.",
+    "note": "The closeout checker and the closeout contract require status done plus a completed date string. status is done."
+  },
+  "registry": {
+    "removed_from_active": true,
+    "archived_entry": "measure/tracks.md, Archived Tracks, link ./archive/storytime_test_flake_20261205/",
+    "description_equals_metadata": true,
+    "other_entries_changed": false,
+    "in_progress_tracks_after_the_move": 0
+  },
+  "record_fixes": [],
+  "a9_archived_path_references": {
+    "scan": "grep for the fixed path measure/tracks/storytime_test_flake_20261205 before the move",
+    "hits_in_tests_scripts_support": [],
+    "hits_in_dashboard_tests_or_lib": [],
+    "hits_in_current_records": [
+      "measure/tracks/storytime_test_flake_20261205/plan.md line 30 (the THAI_GREP row; the path moves with the track)"
+    ],
+    "hits_in_historical_text": [
+      "measure/runs/storytime_test_flake_20261205/jr-green-p1-443cbd76.log (the role log commands, historical)",
+      "measure/runs/storytime_test_flake_20261205/mid-red-p1-9166eab4f2cd275c3cd52b66e7d913c394e63282.log (the role log commands, historical)",
+      "measure/runs/storytime_test_flake_20261205/review-a-p1-863ecd73.json (the review record, historical)",
+      "measure/tracks/science_p3_book1_lessons_2_14_20261205/test-strategy.md line 51 and measure/runs/science_p3_book1_lessons_2_14_20261205/spec-review-e077ab8a.json line 60 (peer track text)"
+    ],
+    "fixes_applied": "none needed: the repository has no measure/doctor.sh, and no test or script reads the plan at the old path",
+    "post_move_test_gate": "Not rerun. This closeout changes no code and no test reference reads the moved folder, so the move cannot change a test result."
+  },
+  "retained_evidence": [
+    "measure/archive/storytime_test_flake_20261205/ (spec.md, plan.md, metadata.json)",
+    "measure/runs/storytime_test_flake_20261205/ (mid-red log, jr-green Phase 1 log, review-a json and log, closeout result and log, this manifest copy)"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifacts to delete. Nothing was deleted. The gate and review evidence and this closeout evidence are preserved."
+  },
+  "left_out_of_commit": [
+    "dashboard/AGENTS.md",
+    "dashboard/raw.json",
+    "the root node_modules/",
+    "measure/runs/primary_v2_look_20261020/",
+    "measure/runs/storytime_*",
+    "measure/runs/green-s5g7-manifest.txt",
+    "video/",
+    "other tracks' files"
+  ],
+  "open_items_outside_the_gate": [
+    "measure-guard reports the Phase 1 gate task line lacks a commit SHA by its rule. The line carries the code SHA 3e8a9d92 and the gate exit labels; the gate records commit is 863ecd73. The closeout checker reads the line as covered. No plan edit was made for this note.",
+    "The five Review A nonblocking findings F1 to F5 sit in one merged row of measure/tech-debt.md for this track.",
+    "This role did not push. The push waits for the PM publication gate."
+  ],
+  "facts_changed": [
+    "Track storytime_test_flake_20261205 moved from active to archived and is marked done (2026-12-05)",
+    "The full dashboard suite no longer fails on the transient capture fault; the bounded retry keeps the rendered JPEG bytes",
+    "The 2026-12-04 storytime_print_r1 screenshot-fault debt row is resolved by 3e8a9d92"
+  ]
+}

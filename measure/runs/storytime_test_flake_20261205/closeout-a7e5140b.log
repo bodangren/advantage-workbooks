@@ -1,0 +1,28 @@
+Closeout of storytime_test_flake_20261205, 2026-12-05. role_base_sha a7e5140bd3e7cc7f10b9a9683a5fb7d4ca664731 (git rev-parse HEAD at closeout start).
+Route: opencode/deepseek-v4.1-flash#high (ra-quota pick record run_id 7996).
+
+Provenance: the light lane of metadata.json (no final acceptance, no phase acceptance, no adversarial role). Review A PASSED at 863ecd73 (measure/runs/storytime_test_flake_20261205/review-a-p1-863ecd73.json; status pass, no blocking finding, four empty violation lists). The Phase 1 gate passed at role_base_sha 6f501e7a; the checkpoint records sit in 0458ea71.
+
+Steps done:
+1. Pre-closeout state check. The plan holds five [x] tasks with a commit SHA on each line and no [~], [ ] or [b] task. A5 finds no false-claim text in plan.md. A6 finds no adversarial overstatement in measure/tracks.md. A9 finds no test or script path for this track outside measure/.
+2. Thai and leak checks. Each committed file holds 0 Thai characters.
+3. git mv measure/tracks/storytime_test_flake_20261205 measure/archive/storytime_test_flake_20261205. The folder holds spec.md, plan.md and metadata.json.
+4. metadata.json: status done, completed 2026-12-05, updated_at 2026-12-05T00:00:00Z, actual_tasks 5, closeout_note.
+5. measure/tracks.md: the In Progress row is removed. An archived [x] row with the same title, Completed 2026-12-05, a Link to ./archive/storytime_test_flake_20261205/, the metadata description and a closeout Note sits at the top of Archived Tracks. No other line changed.
+6. The closeout manifest sits in the archive folder and in measure/runs/storytime_test_flake_20261205/.
+7. Committed by explicit path. Left out: dashboard/AGENTS.md, dashboard/raw.json, --help, -.png, measure/runs/primary_v2_look_20261020/, the other measure/runs/storytime_* folders, measure/runs/green-s5g7-manifest.txt, video/, and other tracks' files. No push. Nothing deleted.
+
+Tests: none. This closeout changes no code and no test path references the moved track. Closeout gates are structural checks, recorded above and in the final message.
+
+MEASURE_AGENT_RESULT
+role: closeout
+status: complete
+track: storytime_test_flake_20261205
+phase: track
+commits: "measure: close and archive storytime test flake (track_id: storytime_test_flake_20261205)" (this commit holds the archive move, the registry, the metadata, the manifests and this log); checkpoint records 0458ea71
+tests_run: none (no code changed; the move breaks no test reference)
+files_changed: measure/tracks.md; the track folder moved to measure/archive/storytime_test_flake_20261205 (metadata.json updated); measure/runs/storytime_test_flake_20261205/closeout-a7e5140b.json and .log; the closeout manifest in the archive and in measure/runs
+plan_updates: none to the plan text; the track is archived with five [x] tasks
+known_failures: none; measure-guard reports the gate task line lacks a commit SHA by its rule, and the line carries 3e8a9d92 and 863ecd73 (recorded as N1 in the closeout result)
+handoff: the track is closed and archived. No open wait; no push. The push waits for the PM publication gate. Review A F1 to F5 sit in measure/tech-debt.md.
+END_MEASURE_AGENT_RESULT

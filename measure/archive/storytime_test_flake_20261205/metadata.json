@@ -1,0 +1,14 @@
+{
+  "track_id": "storytime_test_flake_20261205",
+  "type": "bug",
+  "lane": "light",
+  "status": "done",
+  "created_at": "2026-12-05T00:00:00+07:00",
+  "completed": "2026-12-05",
+  "updated_at": "2026-12-05T00:00:00Z",
+  "description": "Storytime test flake: the R2-15 and R1-7 Playwright capture fault that breaks the full dashboard suite. The cause is renderFamilyCardJpeg in dashboard/scripts/storytime/set-family-pictures.ts: it starts one Chrome per render and takes one clipped screenshot with no retry. This track adds a bounded retry of a transient capture failure (4 attempts, a wait of 500 ms times the attempt), a settle of two animation frames after document.fonts.ready, and no change to the rendered JPEG bytes. The two Storytime test files stay byte-equal. No Storytime content changes.",
+  "estimated_tasks": 5,
+  "actual_tasks": 5,
+  "deviation_notes": "Light card (PM card of 2026-12-05 02:35): one Red test, one Green round, the full suite twice in a row, one review pass, then closeout. The lane field follows the light lane of measure/archive/deps_refresh_20261121/metadata.json. The coder who diagnosed the fault changed no file; the findings sit in the PM card.",
+  "closeout_note": "Delivered the bounded transient-capture retry in dashboard/scripts/storytime/set-family-pictures.ts (4 attempts with a fresh browser each try, a wait of 500 ms times the attempt, an immediate rethrow of a non-transient error, and a settle of two animation frames) at commit 3e8a9d92; the rendered JPEG bytes stay the same. The full dashboard suite passed twice in a row (246 files and 4452 tests each, no capture fault). Review A PASSED at 863ecd73 with no blocking finding and four empty violation lists. The five nonblocking findings F1 to F5 sit in one merged row of measure/tech-debt.md for this track, and the 2026-12-04 storytime_print_r1 screenshot-fault row is resolved."
+}
