@@ -1,0 +1,107 @@
+# Strategy log: Math P3 Book 1 lesson 1, Phase 1 (track_id: math_p3_b1_lesson1_20261205)
+
+- role: strategy
+- track: math_p3_b1_lesson1_20261205 (short id math_p3_b1_lesson1)
+- phase: 1, the Math lesson shape in the schema and the Math package checker
+- role_base_sha: c10b1e0b21626ad973d5af6e197f797fd722b261 (git rev-parse HEAD at start)
+- track_base_sha: 278a77e1f0be2fa7ec86253d7c48f1475009df7c (parent of c10b1e0b; product trees equal)
+- date: 2026-12-05
+- route: opencode/deepseek-v4.1-flash (non-Claude; Thai filter applied to every file before reading)
+
+## Files read (each with 0 Thai code points, checked with a perl count before the read)
+
+- measure/index.md, measure/tracks.md, measure/anti-patterns.md, measure/workflow.md
+- measure/tracks/math_p3_b1_lesson1_20261205/spec.md, plan.md, test-strategy.md
+- measure/archive/science_p3_book1_lesson1_20261204/spec.md, plan.md, test-strategy.md (section 3 in full)
+- dashboard/lib/workbook-schema.ts
+- dashboard/lib/science/package.ts, checks.ts, release.ts, render.ts, output-path.ts
+- dashboard/scripts/check-science-package.ts
+- dashboard/scripts/print/make-science-lesson-pdf.ts, make-pdfx.ts
+- dashboard/__tests__/fixtures/science-fixtures.ts, section-order-lessons.ts
+- dashboard/lib/lesson-package/schema.ts (grep only)
+- dashboard/templates/partials/science/ (listing only; 16 files)
+
+No release file, no handoff file and no PNG, JPEG or PDF was opened. No Thai text was read.
+
+## Probe facts written into the strategy (section 3.1)
+
+- workbook-schema.ts: 435 lines. Primary block 3 to 140; Science block 154 to 435; BilingualSchema 204; ScienceNodeIdSchema 210; InquiryAnswerSchema 213; SciencePictureSchema 219; 12 step schemas 244 to 401; ScienceLessonSchema 403; types 432 and 435. No Math export.
+- lib/science/package.ts: approval parts 6; 1 MiB 9; schema 38; error kinds 60; reader 84; loader 113.
+- lib/science/checks.ts: 25 row ids 8 to 15; types 20 to 45; labels 95 to 121; countThaiChars 766; listSlots 775; dispatcher 792.
+- scripts/check-science-package.ts: usage and exit codes 7 to 16; slots rule 57; snapshot rule 58; main 160; exit code 182.
+- lib/science/render.ts: page size 12; partial read 114; fragment 124; title 142; document 152; 16 partials on disk.
+- print path: make-science-lesson-pdf.ts 13 to 17 (flags and exit), 118 (checkOutputPath), 138 (exit 1); output-path.ts 13 and 59; make-pdfx.ts 22 (--check) and 35 (exit 1).
+- fixtures: science-fixtures.ts 498 lines with the export list; section-order-lessons.ts FULL at 11.
+- Primary package schema: lib/lesson-package/schema.ts:264.
+
+## Decisions recorded as defaults (P1-D1 to P1-D16)
+
+1. P1-D1: base, one Red commit (3 test files and the fixture), one Green round, the real snapshot (Claude), the Green gate.
+2. P1-D2: additions only after line 435; MATH_STEP_IDS, MATH_STEP_KIND, MathNodeIdSchema, MathPictureSchema, 12 Math<Pascal>StepSchema, MathLessonSchema; types MathLesson, MathStepId, MathStepKind; JSDoc on each.
+3. P1-D3: reuse BilingualSchema and InquiryAnswerSchema by import; no change to them.
+4. P1-D4: every Math object strict; 12-tuple; literal id, number and kind; unknown keys fail with the object path.
+5. P1-D5: the step field table (3.2.1) is the schema minimum.
+6. P1-D6: answer reference leaf paths (3.2.2).
+7. P1-D7: the 12-kind literal map.
+8. P1-D8: MathNodeIdSchema is 2 or more segments; the loader accepts the domain node and checkNodeId rejects kind domain with the id.
+9. P1-D9: lib/math/package.ts copies the Science package contract, 1 MiB cap, 4 approval parts in draft.
+10. P1-D10: 25 row ids, same order and label style as SCIENCE_CHECK_IDS; 15 fail and 10 warn; raw JSON; style-match, style-fill, style-order and style-numbering warn "not applicable in the Math shape" and never fail.
+11. P1-D11: the CLI flags, 0/1/2 exit codes, ASCII output, escaped control characters.
+12. P1-D12: lib/math/release.ts and scripts/math-release-snapshot.ts; write and verify; refusal exit 2; verify exit 1; ASCII labels; imports generic helpers without changing lib/science.
+13. P1-D13: synthetic data starts with math.test.; label math-test-20990101-r01; SYNTH-TITLE-<n>; never the real label patterns.
+14. P1-D14: Option A paths under ~/Desktop/handoff/math-p3-b1/ (snapshot, package/m01.json, slots/m01.txt, topics, pdf).
+15. P1-D15: Math or MATH_ prefix on every new export; no collision with Primary or Science names.
+16. P1-D16: node test environment; spawn with --import tsx; cwd dashboard; bounded timeout; WORKBOOKS_ROOT a temporary fake repository.
+
+## Red design (section 3.3)
+
+- Files: dashboard/__tests__/math-lesson-schema.test.ts, math-package-checks.test.ts, math-package-cli.test.ts, fixtures/math-fixtures.ts.
+- Rows: MS1 to MS12 and MC1 to MC8, each with a falsification condition.
+- Mutants: MM1 to MM38, one edit of the scratch reference each.
+- Proof protocol: 8 items (Red commit scope, Red base failure classes, reference proof, mutant proof, tsc errors, staged greps, Red byte rule, Green exit 0 with 0 skipped).
+
+## Commands (section 3.4)
+
+- RED_TEST_COMMAND and GREEN_TEST_COMMAND: cd dashboard && CI=true npx vitest run __tests__/math-lesson-schema.test.ts __tests__/math-package-checks.test.ts __tests__/math-package-cli.test.ts --maxWorkers=1
+- Window excludes: the three test files are excluded from any PROJECT_TESTS run while the Red window is open, and named in the log; the Green gate runs the full suite with no --exclude.
+- Scoped lint: npx eslint --max-warnings 0 over the 4 Red files at Red, and over every file the phase adds at Green.
+
+## Guards, review and routes (sections 4, 5, 6)
+
+- SCHEMA_DIFF_GUARD: three commands (numstat zero deleted, base-line compare, protected-path diff empty) plus a scratch-repository control for each.
+- RELEASE_LEAK_CHECK: first clause outside measure/ and second clause over the track folder; the second clause uses a negative lookahead so a `<` placeholder does not count as a real id; control on spec.md and on a scratch file with one real-looking id. Probe finding: the loose prefix pattern hit spec.md line 35 on the `math.th-primary.term.g<nn>` grammar line, so the guard pattern was tightened before the commit.
+- THAI_GREP: Math paths; pass is exit 1 and no output; control on primary_template.html; handoff counts all 0.
+- PACKAGE_PATHS: tracked and untracked paths hold no m01.json, no slots/m01.txt, no math-th-primary, no math-p3-b1; control prints 1.
+- Review A; Review B narrow; Review C on the step ids and kinds, the row ids and labels; no separate adversarial or browser role; content review on Claude.
+- Routes: Red and Green on different model families, synthetic and ASCII only; every release or real-package task on Claude.
+
+## Open question with a default (for the orchestrator)
+
+- The spec (b) style list names style-match with 8 match items and 4 fill items, and style-order, but the 12-step table has no match item, fill item or numbered list. Default in P1-D10: the four rows warn "not applicable in the Math shape" and never fail; a style row never fails by contract. The PM can reverse it by changing the step table.
+
+## phase_base_sha capture point
+
+- c10b1e0b is the role base and is never the phase base.
+- This role commits test-strategy.md, the Phase 1 amendments of plan.md and this log in one commit. The commit runs on 2026-12-05.
+- The orchestrator runs `git rev-parse HEAD` immediately after that commit lands. No other commit may come between. That value is Phase 1 phase_base_sha, immutable. The subject check starts with `measure(strategy): math P3 book 1 lesson 1 Phase 1 strategy`.
+- The capture comes before the "Record the base" task, before any write under ~/Desktop/handoff/math-p3-b1/, and before any edit outside measure/. The heading edit is a later measure-only commit and does not move the base.
+
+## Checks before the commit
+
+- Thai count of the three committed files: 0 each (perl count of U+0E00 to U+0E7F).
+- RELEASE_LEAK_CHECK second clause over the track folder: no output (exit 1).
+- No test run: this role ran no vitest command, because the strategy needed read-only probes only. No file outside measure/ changed.
+
+status: complete
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: math_p3_b1_lesson1_20261205
+phase: 1
+commits: 1 (this commit; subject: measure(strategy): math P3 book 1 lesson 1 Phase 1 strategy (track_id: math_p3_b1_lesson1_20261205))
+tests_run: none (read-only probes; no vitest command needed)
+files_changed: measure/tracks/math_p3_b1_lesson1_20261205/test-strategy.md, measure/tracks/math_p3_b1_lesson1_20261205/plan.md, measure/runs/math_p3_b1_lesson1_20261205/strategy-p1-c10b1e0b.log
+plan_updates: Phase 1 task 1 subject prefix changed to the real strategy commit subject; Phase 1 Green gate adds PACKAGE_PATHS with its control and the anti-pattern and review references
+known_failures: none
+handoff: decisions P1-D1 to P1-D16 are in test-strategy.md section 3.2 (exports, strict objects, answer reference paths, kind map, node id grammar, package contract, 25 checker rows, CLI, snapshot code, synthetic data, Option A paths, Math export prefix, node test environment). phase_base_sha capture: the orchestrator runs git rev-parse HEAD immediately after this strategy commit, and no commit may come between. Open question with default: the spec style list names style-match, style-fill, style-order and style-numbering, but the step table has no match, fill or numbered list; default is WARN "not applicable in the Math shape", never FAIL.
+END_MEASURE_AGENT_RESULT
