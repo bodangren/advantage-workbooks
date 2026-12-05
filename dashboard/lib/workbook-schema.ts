@@ -433,3 +433,239 @@ export type Bilingual = z.infer<typeof BilingualSchema>;
 
 /** A Science lesson. */
 export type ScienceLesson = z.infer<typeof ScienceLessonSchema>;
+
+// ---------------------------------------------------------------------------
+// The Math lesson shape (track math_p3_b1_lesson1_20261205, Phase 1).
+// Additions only. No line above this block changes.
+// ---------------------------------------------------------------------------
+
+/** The 12 Math step ids, in the order of the spec table. */
+export const MATH_STEP_IDS = [
+    'warm-up', 'key-words', 'learn', 'try-together', 'practice', 'read-the-problem',
+    'explain-your-thinking', 'check', 'play', 'challenge', 'language-questions',
+    'lesson-reflection',
+] as const;
+
+/** The kind of a Math step. */
+export type MathStepKind =
+    | 'opening' | 'vocabulary' | 'teaching' | 'guided' | 'practice' | 'problem'
+    | 'explain' | 'check' | 'game' | 'challenge' | 'language' | 'reflection';
+
+/** One Math step id. */
+export type MathStepId = (typeof MATH_STEP_IDS)[number];
+
+/** The kind of each Math step id. */
+export const MATH_STEP_KIND: Record<MathStepId, MathStepKind> = {
+    'warm-up': 'opening',
+    'key-words': 'vocabulary',
+    'learn': 'teaching',
+    'try-together': 'guided',
+    'practice': 'practice',
+    'read-the-problem': 'problem',
+    'explain-your-thinking': 'explain',
+    'check': 'check',
+    'play': 'game',
+    'challenge': 'challenge',
+    'language-questions': 'language',
+    'lesson-reflection': 'reflection',
+};
+
+/** A Mastery node id of the Math domain: `math` and two or more lowercase segments. */
+export const MathNodeIdSchema = z.string().regex(/^math\.[a-z0-9-]+(\.[a-z0-9-]+)+$/);
+
+/**
+ * Builds the fields that every Math step holds.
+ * @param id The step id.
+ * @param number The step number, from 1 to 12.
+ * @param kind The step kind.
+ * @returns The step fields without the fields of that step.
+ */
+function mathStepBase(id: MathStepId, number: number, kind: MathStepKind) {
+    return {
+        id: z.literal(id),
+        number: z.literal(number),
+        kind: z.literal(kind),
+        title: BilingualSchema,
+        objectives: z.array(MathNodeIdSchema).min(1),
+    };
+}
+
+/** Step 1: Warm-Up. A talk prompt, not graded. */
+export const MathWarmUpStepSchema = z.strictObject({
+    ...mathStepBase('warm-up', 1, 'opening'),
+    prompt: BilingualSchema,
+    items: z.array(z.strictObject({
+        id: z.string().regex(/^[a-z0-9-]+$/),
+        text: BilingualSchema,
+    })).min(1),
+});
+
+/** Step 2: Key Words. The bilingual math vocabulary. */
+export const MathKeyWordsStepSchema = z.strictObject({
+    ...mathStepBase('key-words', 2, 'vocabulary'),
+    words: z.array(z.strictObject({
+        word: englishText(),
+        definition: BilingualSchema,
+    })).min(1),
+});
+
+/** Step 3: Learn. The worked example and its steps. */
+export const MathLearnStepSchema = z.strictObject({
+    ...mathStepBase('learn', 3, 'teaching'),
+    worked_example: BilingualSchema,
+    steps: z.array(BilingualSchema).min(1),
+});
+
+/** Step 4: Try Together. A guided task, graded by the answer of each item. */
+export const MathTryTogetherStepSchema = z.strictObject({
+    ...mathStepBase('try-together', 4, 'guided'),
+    prompt: BilingualSchema,
+    items: z.array(z.strictObject({
+        id: z.string().regex(/^[a-z0-9-]+$/),
+        text: BilingualSchema,
+        answer: BilingualSchema,
+    })).min(1),
+});
+
+/** Step 5: Practice. The printed items, graded by the answer of each item. */
+export const MathPracticeStepSchema = z.strictObject({
+    ...mathStepBase('practice', 5, 'practice'),
+    items: z.array(z.strictObject({
+        id: z.string().regex(/^[a-z0-9-]+$/),
+        prompt: BilingualSchema,
+        answer: BilingualSchema,
+    })).min(1),
+});
+
+/** Step 6: Read the Problem. A short story problem, graded by its answer. */
+export const MathReadTheProblemStepSchema = z.strictObject({
+    ...mathStepBase('read-the-problem', 6, 'problem'),
+    problem: BilingualSchema,
+    question: BilingualSchema,
+    answer: BilingualSchema,
+});
+
+/** Step 7: Explain Your Thinking. The frames, graded by the model or open answer. */
+export const MathExplainYourThinkingStepSchema = z.strictObject({
+    ...mathStepBase('explain-your-thinking', 7, 'explain'),
+    claim_frame: BilingualSchema,
+    evidence_frame: BilingualSchema,
+    reasoning_frame: BilingualSchema,
+    answer: InquiryAnswerSchema,
+});
+
+/** Step 8: Check. The three-option items, graded by the answer option of each item. */
+export const MathCheckStepSchema = z.strictObject({
+    ...mathStepBase('check', 8, 'check'),
+    items: z.array(z.strictObject({
+        id: z.string().regex(/^[a-z0-9-]+$/),
+        prompt: BilingualSchema,
+        options: z.tuple([
+            z.strictObject({
+                id: z.string().regex(/^[a-z0-9-]+$/),
+                text: BilingualSchema,
+            }),
+            z.strictObject({
+                id: z.string().regex(/^[a-z0-9-]+$/),
+                text: BilingualSchema,
+            }),
+            z.strictObject({
+                id: z.string().regex(/^[a-z0-9-]+$/),
+                text: BilingualSchema,
+            }),
+        ]),
+        answer_option_id: z.string(),
+    }).superRefine((item, ctx) => {
+        const optionIds = item.options.map((option) => option.id);
+        if (!optionIds.includes(item.answer_option_id)) {
+            ctx.addIssue({
+                code: 'custom',
+                path: ['answer_option_id'],
+                message: 'The answer names no option of this item.',
+            });
+        }
+        if (new Set(optionIds).size !== optionIds.length) {
+            ctx.addIssue({
+                code: 'custom',
+                path: ['options'],
+                message: 'The option ids of one item are unique.',
+            });
+        }
+    })).min(1),
+});
+
+/** Step 9: Play. A game, not graded. */
+export const MathPlayStepSchema = z.strictObject({
+    ...mathStepBase('play', 9, 'game'),
+    prompt: BilingualSchema,
+    items: z.array(z.strictObject({
+        id: z.string().regex(/^[a-z0-9-]+$/),
+        text: BilingualSchema,
+    })).min(1),
+});
+
+/** Step 10: Challenge. A hard task, graded by the answer of each item. */
+export const MathChallengeStepSchema = z.strictObject({
+    ...mathStepBase('challenge', 10, 'challenge'),
+    prompt: BilingualSchema,
+    items: z.array(z.strictObject({
+        id: z.string().regex(/^[a-z0-9-]+$/),
+        text: BilingualSchema,
+        answer: BilingualSchema,
+    })).min(1),
+});
+
+/** Step 11: Language Questions. The English math words, graded by each model answer. */
+export const MathLanguageQuestionsStepSchema = z.strictObject({
+    ...mathStepBase('language-questions', 11, 'language'),
+    questions: z.array(z.strictObject({
+        question: BilingualSchema,
+        model_answer: BilingualSchema,
+    })).min(1),
+});
+
+/** Step 12: Lesson Reflection. The prompts, not graded. */
+export const MathLessonReflectionStepSchema = z.strictObject({
+    ...mathStepBase('lesson-reflection', 12, 'reflection'),
+    prompts: z.array(BilingualSchema).min(1),
+});
+
+/** One placeholder picture of a Math lesson. */
+export const MathPictureSchema = z.strictObject({
+    slot_id: z.string().regex(/^[a-z0-9-]+$/),
+    step: z.enum(MATH_STEP_IDS),
+    caption: BilingualSchema,
+    forge_brief: englishText(),
+});
+
+/** A Math lesson: 12 steps in their fixed order, with its pictures. */
+export const MathLessonSchema = z.strictObject({
+    lesson_shape: z.literal('math-12'),
+    lesson_number: z.number().int().min(1),
+    lesson_title: BilingualSchema,
+    grade: z.literal(3),
+    indicator: MathNodeIdSchema,
+    steps: z.tuple([
+        MathWarmUpStepSchema,
+        MathKeyWordsStepSchema,
+        MathLearnStepSchema,
+        MathTryTogetherStepSchema,
+        MathPracticeStepSchema,
+        MathReadTheProblemStepSchema,
+        MathExplainYourThinkingStepSchema,
+        MathCheckStepSchema,
+        MathPlayStepSchema,
+        MathChallengeStepSchema,
+        MathLanguageQuestionsStepSchema,
+        MathLessonReflectionStepSchema,
+    ]),
+    pictures: z.array(MathPictureSchema),
+}).superRefine((value, ctx) => {
+    const slotIds = value.pictures.map((picture) => picture.slot_id);
+    if (new Set(slotIds).size !== slotIds.length) {
+        ctx.addIssue({ code: 'custom', path: ['pictures'], message: 'The picture slot ids of one lesson are unique.' });
+    }
+});
+
+/** A Math lesson. */
+export type MathLesson = z.infer<typeof MathLessonSchema>;
