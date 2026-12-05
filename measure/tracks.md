@@ -134,6 +134,16 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## In Progress
 
+- [ ] **Track: Science Advantage P3 Book 1 lesson 1 look v2: the Thai cast and the larger type, as a v2 of the two mock spreads. Light card.** *(Created: 2026-12-05)*
+  *Link: [./tracks/science_p3_look_v2_20261205/](./tracks/science_p3_look_v2_20261205/)*
+  *Status: in progress (PM card 2026-12-05 14:40)*
+  *Light card: no spec, no review and no gates. One phase, 5 tasks, one task per result. The result is a v2 of the two mock spreads of lesson 1 with the fixed cast drawn as Thai children and a Thai teacher, and with the body text at least 14 pt. The v2 files go into the same Drive folder as the v1 spreads: https://drive.google.com/drive/folders/1MgXvhTAiLx4QuQS2ap-ZG0VJTVRP0ubF. The card changes the mock only: the repository keeps no look change, the real Science partials and CSS stay untouched, and no Thai, release, publish or lesson work happens.*
+
+- [ ] **Track: Math Advantage P3 Book 1: the Math lesson shape in the workbook schema, the Math package checker, and lesson 1 in English with the Thai slots marked.** *(Created: 2026-12-05)*
+  *Link: [./tracks/math_p3_b1_lesson1_20261205/](./tracks/math_p3_b1_lesson1_20261205/)*
+  *Status: in progress (PM card 2026-12-05 14:40)*
+  *Light gates: one Red/Green round per phase, one review pass and a closeout. Only a wrong-output finding blocks; every other finding goes to measure/tech-debt.md. The shape holds the 12 steps of decision M2, as additions only, so the Primary shape and the Science shape stay byte-unchanged. The Mastery release math-th-primary-20261205-r01 stays internal, the Thai slots stay marked, the Thai draft for Daniel is a later card, and no release id goes into a tracked file.*
+
 - [x] **Track: Publisher Font Package**: Package dashboard compile-output fonts for publisher handoff. *(Completed: 2026-05-06)*
   *Link: [./archive/font_package_20260506/](./archive/font_package_20260506/)*
 
