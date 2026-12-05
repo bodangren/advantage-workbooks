@@ -138,7 +138,7 @@ This file tracks all major tracks for the project. Each track has its own detail
   *Link: [./tracks/storytime_test_flake_20261205/](./tracks/storytime_test_flake_20261205/)*
 
 - [x] **Track: Science Advantage P3 Book 1 lesson 1 look: two full-colour mock spreads for Daniel's look pick.** *(Created: 2026-12-05)* *(Completed: 2026-12-05)*
-  *Link: [./tracks/science_p3_look_20261205/](./tracks/science_p3_look_20261205/)*
+  *Link: [./archive/science_p3_look_20261205/](./archive/science_p3_look_20261205/)*
 
 - [x] **Track: Publisher Font Package**: Package dashboard compile-output fonts for publisher handoff. *(Completed: 2026-05-06)*
   *Link: [./archive/font_package_20260506/](./archive/font_package_20260506/)*
