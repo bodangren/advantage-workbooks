@@ -140,9 +140,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 - [~] **Track: Science Advantage P3 Book 1 lesson 1 look: two full-colour mock spreads for Daniel's look pick.** *(Created: 2026-12-05)*
   *Link: [./tracks/science_p3_look_20261205/](./tracks/science_p3_look_20261205/)*
 
-- [~] **Track: Science Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-05)*
-  *Link: [./tracks/science_p3_book1_lessons_2_14_20261205/](./tracks/science_p3_book1_lessons_2_14_20261205/)*
-
 - [x] **Track: Publisher Font Package**: Package dashboard compile-output fonts for publisher handoff. *(Completed: 2026-05-06)*
   *Link: [./archive/font_package_20260506/](./archive/font_package_20260506/)*
 
@@ -164,6 +161,11 @@ This file tracks all major tracks for the project. Each track has its own detail
 ## Future Roadmap
 
 ## Shelved Tracks
+
+- [ ] **Track: Science Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-05)*
+  *Link: [./tracks/science_p3_book1_lessons_2_14_20261205/](./tracks/science_p3_book1_lessons_2_14_20261205/)*
+  *Status: shelved, not done (PM 2026-12-05)*
+  *Replaced by the look card science_p3_look_20261205: Daniel's look review of the lesson 1 PDF (small black type, grey Picture pic-1 placeholders, no colour, the answer key inside the student book) means the lesson look comes first. Reopen when Daniel picks the look. The Phase 1 shared harness (the batch print planner and the look input script) lands first, because the committed Red test at e4de66d2 fails the full suite until its Green fills dashboard/scripts/print/, and that blocks the Storytime test flake gate. The indicator order check is deferred to this card; its design is in test-strategy.md as P1-D13 to P1-D16.*
 
 - [ ] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Created: 2026-10-07)*
   *Link: [./tracks/book_covers_20261007/](./tracks/book_covers_20261007/)*
