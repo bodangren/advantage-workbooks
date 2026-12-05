@@ -1,0 +1,122 @@
+# Strategy log, Phase 2, track math_p3_b1_lesson1_20261205
+
+Role: strategy (Measure Strategy). Route: opencode/deepseek-v4.1-flash#high, run 8344, family deepseek (non-Claude).
+Date: 2026-12-06. Role base: 3ce75d2d, `git rev-parse HEAD` at the start. Branch: master.
+Thai rule: the Thai filter ran before each read of a file whose count was unknown. Every file read here holds 0 Thai code points. No release file, handoff file, real package, Primary lesson, week file, `primary_template.html`, `lib/lesson-package/checks.ts` or `lib/lesson-package/reading-objectives-l1-6.snapshot.json` was opened.
+
+## 1. The gap this phase closes
+
+Phase 2 of `plan.md` listed 5 tasks and none created the print path. `PRINT_COMPILE` runs `dashboard/scripts/print/make-math-lesson-pdf.ts`, which did not exist. `spec.md` (d) requires the Math partials, the Math CSS and the Math print script. Phase 2 had no Red round. This refresh adds the round.
+
+New Phase 2 order, written into `plan.md`:
+
+1. Red: the failing tests of the Math render and the Math print CLI.
+2. Green: the Math partials, the Math CSS, the render module and the print script.
+3. The content of lesson 1 (Claude).
+4. `PACKAGE_CHECK`, `SLOT_LIST` and `RELEASE_VERIFY` (Claude).
+5. `PRINT_COMPILE` (Claude).
+6. `LOOK_CHECK` (Claude).
+7. The Green gate.
+
+## 2. Probe facts with file and line (2026-12-06)
+
+- `dashboard/lib/math/` holds 3 files (package.ts, checks.ts, release.ts). No render.ts, no styles.ts, no output-path.ts. `dashboard/templates/partials/` holds no math folder. `dashboard/scripts/print/make-math-lesson-pdf.ts` is absent.
+- `dashboard/lib/science/render.ts`: page size at line 12, template read at 114, `renderScienceLesson` at 124, private `Handlebars.create()` at 125, partial register at 126-128, shell compile at 129, style element at 133, marker replace at 134, `scienceDocumentTitle` at 142, `renderScienceDocument` at 152, title replace at 162-163.
+- `dashboard/templates/partials/science/` holds 16 files, `answer-key.html` among them. `bilingual.html:1` is `span.bl` with `bl-th` then `bl-en`. `picture.html:1-4` is a figure with a placeholder label and a caption.
+- `dashboard/lib/science/styles.ts`: `getScienceStyles` at 7, body 10.5pt at 17, `.bl-en` 10.5pt at 55, `[data-write-row] .write-space` at 186, `min-height: 10mm` at 188.
+- `dashboard/lib/science/output-path.ts`: `scienceRepoRoot` at 13, `checkOutputPath` at 59, prefix compare at 69, folder refusal at 72.
+- `dashboard/lib/lesson-package/files.ts`: `findRepoRoot` at 12.
+- `dashboard/scripts/print/make-science-lesson-pdf.ts`: usage 11-18, `parseArgs` 37, `writePdf` 70, Chrome 78, mkdir 79, `renderPagedPdf` 80, catch to 1 at 84-86, `main` 98, path check 118, exit 2 at 119-122, dry run 123-128.
+- `dashboard/lib/workbook-document-wrapper.ts`: `documentHead` at 42, title element at 45, `wrapSingleLessonDocument` at 64. It reads no template file.
+- `dashboard/__tests__/science-render.test.ts`: rows at 108, 451, 467, 500, 520, 546, 577. `dashboard/__tests__/science-render-cli.test.ts`: rows at 49, 96, 151, 168.
+- `dashboard/__tests__/fixtures/math-fixtures.ts`: `buildMathLesson` at 91, `lesson_shape` at 247, pictures at 253, `buildMathPackage` at 359, `slot` at 34, `thaiText` at 43, constants 14-25. Blob hash 5566e937 in the work tree and at 5b441122.
+- `dashboard/lib/math/package.ts`: schema at 38, error kinds at 60, loader at 113. `dashboard/lib/math/checks.ts`: `checkMathPackage` at 735, `countThaiChars` at 709, `listSlots` at 718.
+- `measure/archive/science_p3_look_20261205/look-check-rules.md`: rule 4 at 39, rule 9 at 44, rule 11 at 46, rules 8 at 43.
+
+## 3. Decisions
+
+Phase 2 decisions P2-D1 to P2-D14 are in `test-strategy.md` section 3A.2. The load-bearing ones:
+
+- P2-D1 order: Red, Green, content, package checks, print, look, gate.
+- P2-D2: the output path rule is `dashboard/lib/math/output-path.ts`, and it composes `findRepoRoot` and `checkOutputPath` by import. No protected file changes, no second copy of the symlink walk.
+- P2-D3: the render names follow Science: `MATH_PAGE_SIZE`, `renderMathLesson`, `mathDocumentTitle`, `renderMathDocument`, `getMathStyles`.
+- P2-D4: the title is `Math Advantage Workbook - Lesson <lesson_number>: <meta.title>`, in the one title element.
+- P2-D5: 15 partials, private Handlebars environment, one style marker, no key marker.
+- P2-D6: a labeled placeholder box, no img, no src.
+- P2-D8: no answer text; sentinel `ANSWER-ONLY-<n>` in the render fixture.
+- P2-D10: the CLI contract, exit 0, 1 and 2, refusal of an out path inside the repository.
+- P2-D13: the look check applies 10 of 11 rules; rule 9 is `not applicable` with the reason of `spec.md` (c).
+- P2-D14: the body rules at 14pt or more, per look rule 11.
+
+## 4. Rows and mutants
+
+- Rows MR1 to MR12 in `math-render.test.ts`, rows MX1 to MX5 in `math-render-cli.test.ts`. `test-strategy.md` section 3A.3.
+- Mutants MM39 to MM58, one per row or more, all in section 3A.3.3. MM52 is `PROJECT_TSC` only.
+- The proof protocol is section 3A.3.4: 3 Red files only, the Red base failure class, the scratch reference under `~/.cache/math-p2-red/`, the mutant sweep, `PROJECT_TSC`, the staged greps, the byte rule, the Green head.
+- The Phase 2 fixture module is `dashboard/__tests__/fixtures/math-render-fixtures.ts`. The frozen module `math-fixtures.ts` stays byte-equal to blob 5566e937.
+
+## 5. Commands
+
+- `RED_TEST_COMMAND` (Phase 2): `cd dashboard && CI=true npx vitest run __tests__/math-render.test.ts __tests__/math-render-cli.test.ts --maxWorkers=1`.
+- `GREEN_TEST_COMMAND` (Phase 2): the same command.
+- Exit-1 probe (Green task): `cd dashboard && npx tsx scripts/print/make-math-lesson-pdf.ts <synthetic package under ~/.cache/math-p2-exit1> --out ~/.cache/math-p2-exit1/blocked/out.pdf`, with `blocked` a regular file. Exit 1, nothing written.
+- Scoped lint (Green): `npx eslint --max-warnings 0 lib/math/render.ts lib/math/styles.ts lib/math/output-path.ts scripts/print/make-math-lesson-pdf.ts __tests__/math-render.test.ts __tests__/math-render-cli.test.ts __tests__/fixtures/math-render-fixtures.ts`.
+- New guard rows: `RENDER_GUARD` (15 partial names, no Primary or Science template path) and `FIXTURE_FREEZE` (the frozen blob hash). Each has a control.
+- Intentionally-red suite: while the Red window is open, `PROJECT_TESTS` excludes the 2 Red files and names them in its log. The Green gate runs the full suite with no exclude.
+
+## 6. Lint base, confirmed live
+
+Command, one heavy-run wrapper, one command, `TMPDIR=/home/daniebo/.cache/tmp`:
+`HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=3000 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && npm run lint"`
+
+Result: exit 1, 6 problems (2 errors, 4 warnings) in 4 files. Same as the base list of section 2:
+
+- `__tests__/plan-level-bank-5-9.test.ts:7:58`, warning, no-unused-vars (`LEVEL_BOOKS`).
+- `__tests__/quest-cover-template.test.ts:1710:15`, warning, no-unused-vars (`quest`).
+- `app/review/sheet/[book]/page.tsx:55:19`, warning, unused eslint-disable (`@next/next/no-img-element`).
+- `vitest-jest-dom.d.ts:7:13`, error, no-empty-object-type.
+- `vitest-jest-dom.d.ts:7:25`, warning, no-unused-vars (`T`).
+- `vitest-jest-dom.d.ts:7:59`, error, no-explicit-any.
+
+The base did not change and no base file was touched.
+
+## 7. Spec correction (narrow)
+
+- F9 rewritten: the id map holds 71 entries (skill 50, concept 13, standard 5, content_group 3). The false sentence about an indicator of strand 3, standard 1, grade 4, number 1 is gone.
+- F25 added: 84 nodes (skill 50, content_group 15, concept 13, standard 5, domain 1), every node id and title ASCII, 71 id map entries, an indicator is a node of kind `skill`.
+- F13 and the F10 grammar line stay. Nothing else changed.
+
+## 8. Routes (picked 2026-12-06)
+
+| Role | Route | Run | Family |
+|---|---|---|---|
+| Strategy | opencode/deepseek-v4.1-flash#high | 8344 | deepseek |
+| Red of Phase 2 | opencode/deepseek-v4.1-flash#high | 8349 | deepseek |
+| Green of Phase 2 | claude-agent/haiku | 8350 | claude |
+| Content | claude-agent/haiku | 8355 | claude |
+| PACKAGE_CHECK, SLOT_LIST, PRINT_COMPILE, LOOK_CHECK | Claude | | claude |
+| Acceptance of Phase 2 | volcengine-agent-plan/glm-5.3-flash | 8354 | glm |
+
+Red and Green sit in different families. The acceptance family is neither.
+
+## 9. Commits and immutables
+
+- Commit 1: `measure(strategy): math P3 book 1 lesson 1 Phase 2 strategy (track_id: math_p3_b1_lesson1_20261205)`.
+- Commit 2: `measure(plan): Phase 2 phase_base_sha (track_id: math_p3_b1_lesson1_20261205)`.
+- The Phase 2 `phase_base_sha` is the SHA of commit 1. The orchestrator captures `git rev-parse HEAD` right after commit 1. No commit comes between commit 1 and the capture.
+- Phase 1 immutables for the Red role: `phase_base_sha` 837ff81f, code commit d2719eb5, the 4 Phase 1 Red files, and the frozen fixture blob 5566e937.
+
+## 10. Result
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: math_p3_b1_lesson1_20261205
+phase: Phase 2: Lesson 1 in English with the Thai slots marked, the print and the look check
+commits: 1 (this commit; subject: measure(strategy): math P3 book 1 lesson 1 Phase 2 strategy (track_id: math_p3_b1_lesson1_20261205)); 2 (the next commit; subject: measure(plan): Phase 2 phase_base_sha (track_id: math_p3_b1_lesson1_20261205), plan.md only). The Phase 2 heading holds the SHA of commit 1.
+tests_run: npm run lint in one heavy-run wrapper (exit 1, 6 problems, 2 errors, 4 warnings, 4 files, equal to the base list); no product test run, this role writes no product code
+files_changed: measure/tracks/math_p3_b1_lesson1_20261205/test-strategy.md, measure/tracks/math_p3_b1_lesson1_20261205/plan.md, measure/tracks/math_p3_b1_lesson1_20261205/spec.md, measure/runs/math_p3_b1_lesson1_20261205/strategy-p2-3ce75d2d.log
+plan_updates: Phase 2 gains the Red render test task and the Green render task before the content task; the Phase 2 gate task cites PACKAGE_CHECK and SLOT_LIST instead of running them; the gate table gains RED_TEST_COMMAND (Phase 2), GREEN_TEST_COMMAND (Phase 2), RENDER_GUARD and FIXTURE_FREEZE; the write set gains dashboard/__tests__/fixtures/math-render-fixtures.ts; the Phase 2 heading keeps its text and takes the phase_base_sha of commit 1
+known_failures: none
+handoff: The Red role of Phase 2 (run 8349, deepseek) writes only dashboard/__tests__/math-render.test.ts, dashboard/__tests__/math-render-cli.test.ts and dashboard/__tests__/fixtures/math-render-fixtures.ts. It never opens the release, a handoff folder or a real package, and it runs the Thai filter first on any other file. The frozen module math-fixtures.ts is blob 5566e937 and must stay byte-equal; the render variants go in the new module. The phase_base_sha is the SHA of commit 1 of this role; the orchestrator captures it right after commit 1 and no commit may come between. Phase 1 immutables: phase_base_sha 837ff81f, code commit d2719eb5, 4 frozen Red files, schema additions 236/0 after line 435. The Green role (run 8350, claude) runs the exit-1 probe once, because vitest cannot prove it without Chrome.
+END_MEASURE_AGENT_RESULT

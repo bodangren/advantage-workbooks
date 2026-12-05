@@ -1,17 +1,17 @@
 # Test strategy: Math Advantage P3 Book 1, the Math lesson shape and lesson 1
 
-Track: `math_p3_b1_lesson1_20261205`. Written 2026-12-05 at role base `c10b1e0b` (product source clean). Runner: Vitest 5.1 in `dashboard/`. This file covers Phase 1 in full (section 3), the guards and their controls (section 4), the roles and routes (section 5), and the review applicability and blocking set (section 6). Phase 2 and Phase 3 get their own refresh at their base. Section 1.3 gives the phase base capture point.
+Track: `math_p3_b1_lesson1_20261205`. Written 2026-12-05 at role base `c10b1e0b` (product source clean). Refreshed 2026-12-06 at role base `3ce75d2d` for Phase 2. Runner: Vitest 5.1 in `dashboard/`. This file covers Phase 1 in full (section 3), Phase 2 in full (section 3A), the guards and their controls (section 4), the roles and routes (section 5), and the review applicability and blocking set (section 6). Phase 3 gets its own refresh at its base. Section 1.3 gives the phase base capture point.
 
 The PM light gates apply (PM card of 2026-12-05 14:40, `plan.md` line 3). One Red/Green round per phase. One review pass at the end of the card. Only a wrong-output finding blocks the card. All other findings go to `measure/tech-debt.md`.
 
-No test count is pinned in `plan.md`. Where this file says "the Red role chooses", the Red log records the choice. Every row has a falsification condition: a mutant of section 3.3.3, or a named control.
+No test count is pinned in `plan.md`. Where this file says "the Red role chooses", the Red log records the choice. Every row has a falsification condition: a mutant of section 3.3.3 or 3A.3.3, or a named control.
 
 ## 1. Track facts
 
 | Item | Value |
 |---|---|
 | Track and short id | `math_p3_b1_lesson1_20261205`; `math_p3_b1_lesson1` |
-| Role base | `c10b1e0b` (`git rev-parse HEAD`). It predates this strategy commit, so it is not the phase base. |
+| Role base | `3ce75d2d` (`git rev-parse HEAD` at the Phase 2 refresh). `c10b1e0b` was the Phase 1 role base. Neither predates its own strategy commit, so neither is a phase base. |
 | Track base | `278a77e1`, the parent of `c10b1e0b`. The product trees of the two labels are equal. |
 | Goal | A Math lesson shape in the workbook schema, a Math package schema and checker, and lesson 1 of Math Advantage P3 Book 1 in English with the Thai slots marked. |
 | The shape | The 12 steps of decision M2 (`spec.md` F5), with its own step ids and its own kinds. The Science shape and the Primary shape stay byte-unchanged. |
@@ -22,28 +22,28 @@ No test count is pinned in `plan.md`. Where this file says "the Red role chooses
 | New npm dependency | None allowed in any phase. |
 | Thai in files | 0 in every file this track commits. Thai in a test comes from code points in memory. |
 | Routes | Every role that reads the release or a real package runs on a Claude route. The Red and Green roles run on synthetic and ASCII fixtures only. |
-| Card state | The card follows the archived Science lesson 1 card. The look v2 mock card runs beside it. The look pick of Daniel is still open, so the Math print uses its own partials and its own CSS. |
+| Card state | The card follows the archived Science lesson 1 card. The look v2 mock card runs beside it. The look pick of Daniel is still open, so the Math print uses the default conventions of the archived look card (`spec.md` F21), with the guide character convention left out. The Math print uses its own partials and its own CSS. |
 
 ### 1.1 The phase map, the risk and the review applicability
 
 | Phase | Risk | Why | Security (B) | UX/API (C) | Adversarial | Browser |
 |---|---|---|---|---|---|---|
 | 1 The Math shape and the Math package checker | medium | The checker is the only automated gate on the content, and the content has no other oracle. A skipped row passes a wrong lesson. | Narrow: the CLI argument handling, the output path rule of the snapshot script, no write inside the repository, and no real data in a committed file | Yes: the step ids, the row ids, the labels, the CLI exit codes and the slot format | No separate role. The hostile rows are mutants in Red. | No browser tool. No page is rendered in Phase 1. |
-| 2 Lesson 1, the print and the look check | high | A wrong brand, a wrong document title or a wrong step order goes to a printer. The release and the package leave the machine. | Narrow: the `--out` containment, no node id in the PDF, the one upload of a later Thai card | Yes: the render labels, the title, the CLI exit codes and the check labels | No separate role. The hostile rows are mutants in Red. | No browser tool. The look check is the vision pass over the page images. |
+| 2 Lesson 1, the print and the look check | high | The phase adds a new renderer, a new CSS and a new print CLI. A wrong brand, a wrong document title, a wrong step order or a missing slot marker goes to a printer. The release and the package leave the machine. | Narrow: the `--out` containment, no node id in the HTML or the PDF, no read of `primary_template.html`, no real data in a committed file, and the one upload of a later Thai card | Yes: the document title, the brand, the step order and numbers, the `th` before `en` order, the picture boxes, the CSS body type, the CLI exit codes and the print labels | No separate role. The hostile rows are mutants MM39 to MM52 in Red. | No browser tool. The look check is the vision pass over the page images; the render test parses the HTML only. |
 | 3 The memory, the review pass and the closeout | low | The phase writes no product code. | Narrow: the review never opens a real package. | Yes: the closeout evidence. | No separate role. | No |
 
 No phase is `critical`. The track has no auth, no secret, no money and no database write.
 
-Phase 1 holds the only Red window of the card. `plan.md` names no new unit-test file for Phase 2 or Phase 3: Phase 2 adds content and print evidence, and Phase 3 adds records and a review. Their gates are the plan rows, and their refresh names the exact command set before their first edit outside `measure/`.
+Phase 1 and Phase 2 each hold one Red window. Phase 3 holds none: it adds records and a review. Section 3 covers the Phase 1 round and section 3A covers the Phase 2 round.
 
 ### 1.2 Anti-pattern coverage by phase
 
-`measure/anti-patterns.md` holds A1 to A10. A1 and A8 are retired. The tables below say what each phase's tests must defend against and how.
+`measure/anti-patterns.md` holds A1 to A10. A1 and A8 are retired. The header reserves A11 for a project entry, and the file holds no A11 entry today, so no phase claims an A11 defense. The tables below say what each phase's tests must defend against and how.
 
 | Phase | A-classes the tests must defend | The defense |
 |---|---|---|
 | 1 | A3, A4, A5, A6, A7, A9 | Section 3.7. Literal id lists, labeled-integer parses, non-empty lists, issue-path reads, controls for every grep, and no test that reads real data. |
-| 2 | A3, A4, A5, A6, A7, A9, and the A2 class as a no-upload rule | The checker rows are the same shape as Phase 1. The content review blocks a publish claim. The print labels are labeled integers. The upload stays out of the track. The Phase 2 refresh names each row. |
+| 2 | A3, A4, A5, A6, A7, A9, and the A2 class as a no-upload rule | Section 3A.7. Rows MR1 to MR12 and MX1 to MX5, each with a falsification condition. Literal step and partial lists. Anchored integer parses of every print and CLI count. Every static scan has a control. No test reads a real package or a handoff folder. The PDFs and the release stay internal. |
 | 3 | A5, A6, A9, and A4 on the review pass | A task is `[x]` only with a commit SHA and a command exit. The review result counts its findings. A review pass with no evidence cannot pass. The closeout reads the logs only. |
 
 A10 (generated-facts drift) does not apply: this track generates no `measure/generated/` file. A2 (consent-blind publish gate) has no publish gate in Phase 1; Phase 2 holds the analogue as a no-upload rule.
@@ -55,11 +55,19 @@ A10 (generated-facts drift) does not apply: this track generates no `measure/gen
 - The orchestrator runs `git rev-parse HEAD` immediately after that commit lands. No other commit may come between. The subject check starts with `measure(strategy): math P3 book 1 lesson 1 Phase 1 strategy`.
 - That value is Phase 1 `phase_base_sha`. It is immutable. The "Record the base" task writes it into the Phase 1 heading as `[phase_base_sha: <sha>]`. That heading edit is a later `measure/`-only commit and does not move the base.
 - The capture comes before the "Record the base" task, before any write in `~/Desktop/handoff/math-p3-b1/`, and before any edit outside `measure/`.
-- `track_base_sha` is `278a77e1`, the parent of `c10b1e0b`. The two labels have equal product trees, so `SCHEMA_DIFF_GUARD` gives the same result with either. Phase 2 and Phase 3 capture after their own strategy refresh commit, before their first edit outside `measure/`.
+- `track_base_sha` is `278a77e1`, the parent of `c10b1e0b`. The two labels have equal product trees, so `SCHEMA_DIFF_GUARD` gives the same result with either.
+
+### 1.3.1 The Phase 2 capture point (exact)
+
+- The Phase 2 strategy role commits `test-strategy.md`, the Phase 2 amendments of `plan.md`, the F9 and F25 correction of `spec.md` and its log in one commit with the subject `measure(strategy): math P3 book 1 lesson 1 Phase 2 strategy (track_id: math_p3_b1_lesson1_20261205)`.
+- The orchestrator runs `git rev-parse HEAD` immediately after that commit lands. No other commit may come between. The subject check starts with `measure(strategy): math P3 book 1 lesson 1 Phase 2 strategy`.
+- That value is the Phase 2 `phase_base_sha`. It is immutable.
+- The strategy role then writes the value into the Phase 2 heading as `[phase_base_sha: <sha>]`, in a second commit with the subject `measure(plan): Phase 2 phase_base_sha (track_id: math_p3_b1_lesson1_20261205)`. That commit holds `plan.md` only.
+- The capture comes before the Phase 2 Red task, before any write in `~/Desktop/handoff/math-p3-b1/`, and before any edit outside `measure/`. The Phase 2 heading keeps the placeholder until the second commit writes the value. No SHA that predates the strategy commit is ever written there.
 
 ## 2. The base state
 
-The base was measured 2026-12-04 at `5ef03827` and confirmed on 2026-12-05 at `c10b1e0b`. `c10b1e0b` changed `measure/` only, so the product tree is equal to `278a77e1`.
+The base was measured 2026-12-04 at `5ef03827` and confirmed on 2026-12-05 at `c10b1e0b`. `c10b1e0b` changed `measure/` only, so the product tree is equal to `278a77e1`. It was confirmed again on 2026-12-06 at `3ce75d2d`, after the Phase 1 code, in one heavy-run wrapper: same exit 1, same 6 problems (2 errors, 4 warnings), same 4 files, same lines. The list below is still the live base.
 
 - **`PROJECT_LINT`**: exit 1, `6 problems (2 errors, 4 warnings)` in 4 files. It is the base list:
 
@@ -75,7 +83,7 @@ The base was measured 2026-12-04 at `5ef03827` and confirmed on 2026-12-05 at `c
 The list is the base of the lint gate of this card. The Phase 1 log copies the list and confirms it with one `npm run lint` run.
 
 - **`PROJECT_TSC`**: exit 0 at the base.
-- **`PROJECT_TESTS`**: the last full pass is `measure/runs/storytime_test_flake_20261205/closeout-a7e5140b.json` (2026-12-05, `a7e5140b`): exit 0, 246 test files and 4452 tests passed, in one run. The earlier pass of the archived lesson 1 card is `measure/runs/science_p3_book1_lesson1_20261204/final-acceptance-aa77b34f-r2.json` (2026-12-05, `aa77b34f`): exit 0, 244 test files and 4439 tests passed. The counts are evidence, not gate values.
+- **`PROJECT_TESTS`**: the last full pass is `measure/runs/math_p3_b1_lesson1_20261205/jr-green-p1-c3c684fa.log`: exit 0, 249 test files and 4536 tests passed, in one run, at the Phase 1 Green gate. The earlier pass of the archived lesson 1 card is `measure/runs/science_p3_book1_lesson1_20261204/final-acceptance-aa77b34f-r2.json` (2026-12-05, `aa77b34f`): exit 0, 244 test files and 4439 tests passed. The counts are evidence, not gate values.
 - **Leak and Thai greps at the base:** `RELEASE_LEAK_CHECK` is clean outside `measure/`. `THAI_GREP` exits 1 with no output. The node id clause prints nothing over the track folder, because the folder holds only `measure/` prose with angle-bracket placeholders. Section 4 replaces the vacuous pass with a `track_files` label.
 - Untracked, never staged: `dashboard/AGENTS.md`, `dashboard/raw.json`, `--help`, `-.png`, and the paths of other tracks.
 
@@ -328,6 +336,184 @@ At the Red gate, the scoped list holds only the four Red files, because the Gree
 | A9 | No test reads `measure/tracks`, the handoff folders or the real release. |
 | A2, A10 | Not applicable: no publish gate and no generated-facts file. A1 and A8 are retired. |
 
+## 3A. The Phase 2 design (risk: high)
+
+Phase 2 holds one Red/Green round, which this refresh adds to `plan.md`. The Red role writes two test files and one new fixture module. The Green role writes the renderer, the CSS, the output path rule, the 15 partials and the print CLI. Both roles run on synthetic and ASCII fixtures only.
+
+### 3A.1 Probe facts (2026-12-06, HEAD `3ce75d2d`; read-only; each file below holds 0 Thai code points)
+
+- `dashboard/lib/math/` holds 3 files: `package.ts`, `checks.ts` and `release.ts`. It holds no `render.ts`, no `styles.ts` and no `output-path.ts`. `dashboard/templates/partials/` holds no `math` folder. `dashboard/scripts/print/make-math-lesson-pdf.ts` does not exist. Phase 2 adds all of these.
+- The Science renderer is the model: `dashboard/lib/science/render.ts`. Page size `SCIENCE_PAGE_SIZE` at line 12. `readScienceTemplate` at 114 reads `templates/partials/science/<name>.html`. `renderScienceLesson` at 124 builds a private `Handlebars.create()` environment (125), registers `[...SCIENCE_STEP_IDS, 'bilingual', 'picture']` (126-128), compiles the shell (129), renders the body (131), builds `<style data-science>` (133) and replaces the style and key markers (134). `scienceDocumentTitle` at 142. `renderScienceDocument` at 152 calls `wrapSingleLessonDocument` and replaces the `<title>` (162-163).
+- The Math set has 15 partials, not 16: the 12 step partials, `shell.html`, `bilingual.html` and `picture.html`. There is no `answer-key.html` (`spec.md` (c), (d)). The Science folder holds 16 names, including `answer-key.html`.
+- `dashboard/templates/partials/science/bilingual.html:1` is one `span.bl` holding `span.bl-th` then `span.bl-en`. `picture.html:1-4` is a `figure.picture-box` with `data-picture-slot`, a `div.picture-placeholder` holding `Picture {{slot_id}}` and a `figcaption` with the bilingual caption. The Math partials copy the element names with the `math-` prefix.
+- `dashboard/lib/science/styles.ts:7` exports `getScienceStyles()`. The body rule is 10.5pt at line 17, and `.bl-en` is 10.5pt at line 55. The write space rule is `[data-write-row] .write-space` at 186 with `min-height: 10mm` at 188.
+- Rule 11 of the look check requires the body rules at 14pt or more (`measure/archive/science_p3_look_20261205/look-check-rules.md:46`). The Math CSS must set `.math-lesson` and `.bl-en` at 14pt or more. This is a deliberate divergence from the Science 10.5pt body, and it is the reason for MR10.
+- Rule 4 blocks a placeholder box without its label (`look-check-rules.md:39`). Rule 9 blocks the placeholder string `Picture <slot_id>` in the page text (`:44`). `spec.md` (c) makes every Math picture a labeled placeholder, and the non-goals forbid paid generation. The two rules conflict for this card, and P2-D13 records the resolution.
+- `dashboard/lib/science/output-path.ts:13` is `scienceRepoRoot`, `:59` is `checkOutputPath`, `:69` is the prefix compare (a sibling with the same prefix passes) and `:72` is the folder refusal. `dashboard/lib/lesson-package/files.ts:12` exports the generic `findRepoRoot`.
+- `dashboard/scripts/print/make-science-lesson-pdf.ts` is the CLI model: `USAGE` 11-18, `parseArgs` 37, `writePdf` 70 (Chrome launch 78, folder create 79, `renderPagedPdf` 80, exit 1 in the catch 84-86), `main` 98, the path check 118, exit 2 on a refusal 119-122 and the dry-run labels 123-128.
+- `dashboard/lib/workbook-document-wrapper.ts:64` `wrapSingleLessonDocument` builds the head in code. `documentHead` at 42 writes `<title>` at 45 from `brandName(type)` and `seriesName`. It reads no template file, so the Math render inherits no `primary_template.html` read.
+- `dashboard/__tests__/science-render.test.ts` is the row model: RN1 structure 108, RN11 brand 451, RN12 document 467, RN13 escaping 500, RN14 no leak 520, RN15 isolation 546, RN16 CSS safety 577. `dashboard/__tests__/science-render-cli.test.ts`: RX1 exit 2 at 49, RX2 output path 96, RX3 dry run 151, RX4 hygiene 168. The Science CLI suite proves exit 0 and 2 only; it does not prove exit 1, because that path launches Chrome.
+- The frozen fixture module `dashboard/__tests__/fixtures/math-fixtures.ts` is blob `5566e937` at `5b441122` and in the work tree. `buildMathLesson` at 91 fills every step field, `lesson_shape: 'math-12'` sits at 247, the 3 pictures at 253, `buildMathPackage` at 359, `slot` at 34, `thaiText` at 43 and the `MATH_*` constants at 14 to 25. Phase 2 imports these builders and adds only the render variants.
+- `dashboard/lib/math/package.ts:38` is `MathPackageSchema`, `:113` `loadMathPackage` and `:60` the error kinds. `dashboard/lib/math/checks.ts:735` is `checkMathPackage`, `:709` `countThaiChars` and `:718` `listSlots`. The render imports the package type and the loader only.
+- The release folder, the real package, the topic file and the PDFs stay outside the repository. No Phase 2 test reads them. `PACKAGE_CHECK`, `SLOT_LIST`, `PRINT_COMPILE` and `LOOK_CHECK` run on a Claude route (section 5).
+
+### 3A.2 Decisions (defaults; the orchestrator can reverse them before the Red role starts)
+
+| # | Decision | Reason |
+|---|---|---|
+| P2-D1 | Order: one Red commit (2 test files and the new fixture module), then one Green round (render, styles, output path, 15 partials, print CLI), then the content (Claude), then `PACKAGE_CHECK`/`SLOT_LIST`/`RELEASE_VERIFY`, then `PRINT_COMPILE`, then `LOOK_CHECK`, then the Green gate. | Light gates: one Red/Green round per phase. The render and the print CLI have no oracle other than a test. |
+| P2-D2 | The output path rule lives in `dashboard/lib/math/output-path.ts`. It exports `mathRepoRoot()` and `checkMathOutputPath(raw)`, and it composes `findRepoRoot` of `lib/lesson-package/files.ts` with `checkOutputPath` of `lib/science/output-path.ts` by import. It changes no protected file and copies no symlink logic. | `dashboard/lib/science` is protected, and an import changes nothing. A second copy of the symlink walk is a place for a containment bug. The Phase 1 pattern already imports a Science helper (`spec.md` (b)). |
+| P2-D3 | The render exports `MATH_PAGE_SIZE = '210mm 285mm'`, `renderMathLesson(lesson)`, `mathDocumentTitle(pkg)` and `renderMathDocument(pkg)`, in the shape of the Science names. The style module exports `getMathStyles()`. | The same contract as Science, so the print code and the tests read the same way. |
+| P2-D4 | The document title is `Math Advantage Workbook - Lesson ${pkg.lesson.lesson_number}: ${pkg.meta.title}`, in one `<title>` element and therefore in the PDF `Title`. The brand text is `Math Advantage`. The document holds no `Primary Advantage` and no `Reading Advantage` string. | `spec.md` (d) and the `PRINT_COMPILE` label `title_ok`. |
+| P2-D5 | The render uses the 15 Math partials only, through a private `Handlebars.create()` environment. It registers the 12 step partials plus `bilingual` and `picture`, and it compiles `shell`. The shell holds one `<!--math:style-->` marker and no key marker. | The Science render leaks no partial into the global environment (RN15). Math does the same, and the student book holds no key. |
+| P2-D6 | `picture.html` prints a `figure.math-picture` with `data-picture-slot`, a `div.math-picture-placeholder` holding `Picture <slot_id>`, and a `figcaption` with the bilingual caption. It emits no `img`, no `src` and no `url(`, and it reads no file. | `spec.md` (c): the pictures are placeholders and the print shows a labeled box. Rule 10 then cannot trip. |
+| P2-D7 | The render prints the `th` slot before the `en` in every bilingual field, through the one `bilingual` partial. No partial prints `en` before `th`. | Look rule 5 reads the order in the text layer. |
+| P2-D8 | The student document prints no answer: no answer partial, no `data-answer-key`, no `answer` or `model_answer` text. The render fixture sets every answer to a sentinel `ANSWER-ONLY-<n>`, so one string search proves the absence. | `spec.md` (c), rule 6 and the print label `key_heading_count: 0`. |
+| P2-D9 | The document prints no node id, no release label and no sha256. The `objectives` and `indicator` fields stay in the package and never enter the view. | `spec.md` (f), `RELEASE_LEAK_CHECK` and the print label `pdf_node_ids: 0`. |
+| P2-D10 | The print CLI is `make-math-lesson-pdf.ts`: one package file, `--out`, `--dry-run`, `--help`; exit 0 on success, 1 on a render or write failure, 2 on a usage, file or output path error. It refuses an `--out` inside the repository and writes nothing. Its output is ASCII. | `spec.md` (d), in the shape of `make-science-lesson-pdf.ts`. |
+| P2-D11 | The render surface names no `primary_template`, no `partials/primary` and no `partials/science`. It reads only `templates/partials/math/`. | `spec.md` (d): the Math print does not reuse the Primary template, and the Science partials stay Science. |
+| P2-D12 | Synthetic data only: the frozen Math fixtures (`math.test.` ids, `math-test-20990101-r01`). The new module adds `buildRenderLesson()` (sentinel answers, every field filled, 3 pictures in 3 steps), `buildRenderPackage()`, `buildHostileLesson(text)` and `answerSentinels(lesson)`. | The Phase 1 fixture stays byte-equal, and the render variants need their own file. |
+| P2-D13 | The look check applies 10 of the 11 blocking rules. Rule 9 is recorded as `not applicable`, with the reason of `spec.md` (c) and the paid-generation non-goal. Its bound is MR5: every placeholder is labeled, sits in its step and holds its caption and slot id. Rule 4 still passes. | A labeled placeholder is the specified output, so it is not a wrong-output finding. The check records the deviation, and it does not call it a pass. |
+| P2-D14 | The Math CSS sets `.math-lesson` and `.bl-en` at 14pt or more (rule 11) and gives every write space a `min-height` above 0 (rule 8). It adds no `@import`, no remote `url(`, no `filter`, no shadow, no gradient and no transparency. | Rules 8 and 11 block, and PDF/X-1a rejects transparency and remote files. |
+
+### 3A.3 Red design
+
+Files: `dashboard/__tests__/math-render.test.ts`, `dashboard/__tests__/math-render-cli.test.ts` and the new fixture module `dashboard/__tests__/fixtures/math-render-fixtures.ts`. The Red role writes only these 3 files. The frozen module `math-fixtures.ts` stays byte-equal to blob `5566e937`.
+
+The new fixture module exports `buildRenderLesson()` (a deep clone of `buildMathLesson()` with every `answer` and `model_answer` replaced by `{ th: slot('answer <n>'), en: 'ANSWER-ONLY-<n>' }`), `buildRenderPackage()`, `buildHostileLesson(text)` (every `en` set to `text`) and `answerSentinels(lesson)` (the collected sentinels, so the row asserts a non-empty list). The module holds no Thai character and no real id.
+
+Helpers in the render test: `parse`, `textOf`, `mathSections` (`section.math-step`), `walkBilingual(lesson)` (walks every bilingual object and skips the keys `answer`, `model_answer` and `answer_option_id`) and `bilingualFloor()` (the measured walk count, written as an integer).
+
+#### 3A.3.1 `math-render.test.ts`
+
+| Row | Assert | Falsified by |
+|---|---|---|
+| MR1 | `renderMathLesson` prints exactly 12 `section.math-step`, in the 12-id literal order of `MATH_STEP_IDS`, with `data-step-id`, `data-step-number` 1 to 12, `data-step-kind` equal to the step kind and a badge text 1 to 12. | MM39, MM40 |
+| MR2 | Every bilingual field prints one `span.bl` with children `bl-th` then `bl-en`; the `th` text equals the slot marker and the `en` text equals the field `en`; the walk count is at least `bilingualFloor()`, and the floor is above 0. No `span.bl` puts `bl-en` first. | MM41, MM42 |
+| MR3 | `[data-brand]` holds `Math Advantage`. The document holds no `Primary Advantage` and no `Reading Advantage`. Exactly one `style[data-math]` element. The document holds no Thai code point. | MM43 |
+| MR4 | `MATH_PAGE_SIZE` is `210mm 285mm`. `mathDocumentTitle(pkg)` is `Math Advantage Workbook - Lesson 1: Counting Pebbles To Ten` from the synthetic fixture. Exactly one `<title>`, `doc.title` equals it, the HTML holds `size: 210mm 285mm` and not `210mm 297mm`. Two renders are byte-equal. A hostile title stays text with no inline script. | MM44, MM45 |
+| MR5 | Each of the 3 pictures prints exactly one `figure[data-picture-slot="<slot_id>"]` inside its step; the label holds the slot id; the caption holds `th` before `en`; the `forge_brief` does not print. The document holds no `img`, no `src=`, no `url(` and no `data:image`. | MM46 |
+| MR6 | The document holds no `[data-answer-key]`, no `Answer Key` heading, no sentinel `ANSWER-ONLY` string, no `data-correct`, no `aria-checked` and no `[checked]`. The `dashboard/templates/partials/math/` folder holds no `answer-key.html`. | MM47 |
+| MR7 | The document holds no `math.test.` string, no indicator value, no release label, no sha256 and no `objectives` text. The search strings come from the fixture object, never from the real release. | MM48 |
+| MR8 | The render surface (render, styles, the 15 partial sources, the print script) holds no `primary_template`, no `partials/primary` and no `partials/science`. The render reads only `templates/partials/math/`. | MM49 |
+| MR9 | A Primary render is byte-equal before and after a Math render, and the global Handlebars partial names are unchanged. The Math render adds no partial to the global environment. | MM50 |
+| MR10 | `getMathStyles()` holds `.math-lesson` and `.bl-en` at 14pt or more; a write-space rule holds `min-height` above 0; it holds no `@import`, no `url(http`, no `filter:`, no `box-shadow`, no `gradient` and no transparency. The CSS holds 0 Thai code points. | MM51 |
+| MR11 | `renderMathDocument` holds exactly one `<title>`, one `style[data-math]` and the 12 sections. `expectTypeOf` holds for `mathDocumentTitle` and `renderMathDocument`. | MM52 (tsc only) |
+| MR12 | A hostile English string (`<img src=x onerror=1> & "quotes"`) prints as text in every `bl-en` box; the HTML holds `&lt;img` and `&amp;`, no `img` element and no inline script. | MM53 |
+
+#### 3A.3.2 `math-render-cli.test.ts`
+
+| Row | Assert | Falsified by |
+|---|---|---|
+| MX1 | `--help` exits 0. The usage names the script, `--out`, `--dry-run` and the exit codes 0, 1 and 2, and it is ASCII. | MM54 |
+| MX2 | No argument, an unknown flag, a missing package, a directory, bad JSON, a schema failure and a missing `--out` each exit 2, with empty stdout and nothing written. | MM55 |
+| MX3 | `--dry-run` with a good package and a good `--out` prints `package: ok`, `out: ok`, `result: dry-run`, exits 0 and writes no file. The package sha256 and the folder listings do not change. | MM56 |
+| MX4 | An `--out` inside a fake `WORKBOOKS_ROOT` repository (direct, nested, `..` traversal, symlink) exits 2 and writes nothing. A sibling folder with the same prefix passes the dry run. The default root refuses a path inside the real repository. | MM57 |
+| MX5 | Every run output is ASCII (no code point above 0x7F) and holds no lesson text, no `math.test.` id and no release label. A package holding Thai text keeps every output ASCII. | MM58 |
+
+#### 3A.3.3 The mutants the Red role must kill
+
+Each mutant is one change to the scratch reference implementation of 3A.3.4. The matching row must fail.
+
+| Id | Mutant | Row that must fail |
+|---|---|---|
+| MM39 | The shell omits the Practice step partial. | MR1 |
+| MM40 | The badge prints the array index, so it starts at 0. | MR1 |
+| MM41 | `bilingual.html` prints `bl-en` before `bl-th`. | MR2 |
+| MM42 | `bilingual.html` prints the `en` only. | MR2 |
+| MM43 | The shell brand is `Primary Advantage`. | MR3 |
+| MM44 | `mathDocumentTitle` returns the Science title form. | MR4 |
+| MM45 | `MATH_PAGE_SIZE` is `210mm 297mm`. | MR4 |
+| MM46 | `picture.html` emits `img src="pic-1.png"` instead of the labeled box. | MR5 |
+| MM47 | The shell adds a key marker, and the render fills it with the answers. | MR6 |
+| MM48 | The view passes the `objectives` list into the header. | MR7 |
+| MM49 | The render reads `templates/partials/primary/...`. | MR8 |
+| MM50 | The render registers the partials on the global `Handlebars`. | MR9 |
+| MM51 | `getMathStyles` sets `.math-lesson` at 10.5pt. | MR10 |
+| MM52 | `mathDocumentTitle` drops its return type. | MR11 (`PROJECT_TSC` only) |
+| MM53 | The `bilingual` partial uses `{{{en}}}`. | MR12 |
+| MM54 | `--help` exits 2. | MX1 |
+| MM55 | A usage error exits 1. | MX2 |
+| MM56 | `--dry-run` writes the PDF. | MX3 |
+| MM57 | The containment check compares a plain string prefix, so `<repo>-sibling` is refused. | MX4 |
+| MM58 | The CLI echoes the raw schema message, which holds a lesson value and a Thai code point. | MX5 |
+
+#### 3A.3.4 The proof protocol
+
+1. The Red commit holds the 2 test files and the new fixture module, and no other product change. `git diff --name-only <phase_base_sha> HEAD -- dashboard` lists exactly those 3 files.
+2. At the Red base, the Phase 2 `RED_TEST_COMMAND` exits 1. The log lists the failure class per file: the render file fails on the unresolved imports of `../lib/math/render`, `../lib/math/styles` and `../lib/math/output-path`; the CLI file fails because the spawned script does not exist. "No test files found" is not a valid result. The log names every row that passes at the base; only guard rows may pass.
+3. Reference proof: a scratch copy of `dashboard/` under `~/.cache/math-p2-red/` (one symbolic link to the real `node_modules`) holds a small reference implementation of the render, the styles, the output path, the 15 partials and the CLI. The reference is never committed. The Phase 2 `RED_TEST_COMMAND` in the scratch copy exits 0 with 0 skipped. The proof prints one label per row.
+4. Mutant proof: each mutant MM39 to MM58 is applied to the scratch copy in turn with `--bail=1`. Each run exits non-zero and the first failure is the matching row. MM52 is proven by `PROJECT_TSC` in the scratch copy. A survivor means Red sharpens a row in the same round. A survivor that no test can kill goes to the log with the reason.
+5. `PROJECT_TSC` at the Red commit exits non-zero, and every error comes from a missing Math render export or an unresolved `lib/math/` import.
+6. The staged greps of section 4 pass before the Red commit: `THAI_GREP`, `RELEASE_LEAK_CHECK`, `PACKAGE_PATHS`, `FIXTURE_FREEZE` and `RENDER_GUARD` clause 2. Clause 1 of `RENDER_GUARD` needs the partials, so it applies at the Green gate.
+7. The Red files do not change between the Red commit and the Green commit: `git diff --stat <red_sha> HEAD -- dashboard/__tests__/math-render.test.ts dashboard/__tests__/math-render-cli.test.ts dashboard/__tests__/fixtures/math-render-fixtures.ts` prints nothing. The frozen module stays byte-equal: `git hash-object dashboard/__tests__/fixtures/math-fixtures.ts` prints `5566e937…`.
+8. At the Green head, the Phase 2 `GREEN_TEST_COMMAND` exits 0 with 0 skipped, and the exit-1 probe prints `render_failure_exit: 1`.
+
+### 3A.4 The commands and the window
+
+| Name | Command |
+|---|---|
+| `RED_TEST_COMMAND` (Phase 2) | `cd dashboard && CI=true npx vitest run __tests__/math-render.test.ts __tests__/math-render-cli.test.ts --maxWorkers=1` |
+| `GREEN_TEST_COMMAND` (Phase 2) | The same command as the Phase 2 `RED_TEST_COMMAND`. |
+| Exit-1 probe (Green task) | `cd dashboard && npx tsx scripts/print/make-math-lesson-pdf.ts <synthetic package under ~/.cache/math-p2-exit1> --out ~/.cache/math-p2-exit1/blocked/out.pdf`, where `blocked` is a regular file. It exits 1 and writes nothing. |
+
+The command window runs exactly the 2 test files. It excludes the rest of the suite and the browser. The full suite is the gate, and it never uses `--changed`.
+
+While the Red window is open, the full suite is intentionally red on the 2 Red files. Any `PROJECT_TESTS` run in that window adds `--exclude '__tests__/math-render.test.ts' --exclude '__tests__/math-render-cli.test.ts'` and names the 2 files in its log. The Green gate runs the full suite in one run with no `--exclude`.
+
+Scoped lint (the Green gate, in `dashboard/`; only `.ts` paths):
+
+```
+npx eslint --max-warnings 0 lib/math/render.ts lib/math/styles.ts lib/math/output-path.ts scripts/print/make-math-lesson-pdf.ts __tests__/math-render.test.ts __tests__/math-render-cli.test.ts __tests__/fixtures/math-render-fixtures.ts
+```
+
+At the Red gate the scoped list holds only the 3 Red files, because the Green modules do not exist yet.
+
+- The Red role adds the 2 test files and the new fixture module.
+- The Green role adds `dashboard/lib/math/render.ts`, `dashboard/lib/math/styles.ts`, `dashboard/lib/math/output-path.ts`, the 15 partials under `dashboard/templates/partials/math/` and `dashboard/scripts/print/make-math-lesson-pdf.ts`.
+- Neither role changes the Red files of its round, `math-fixtures.ts`, `dashboard/package.json`, `dashboard/package-lock.json`, a file of `dashboard/lib/science/`, `dashboard/lib/lesson-package/`, a Primary path or a file of another track.
+- The inner loop of a role runs `npx vitest run --changed <role_base_sha> <named test files>` in `dashboard/`. The tests read files with `fs`, so the file names stay in the command.
+- `TMPDIR` is `/home/daniebo/.cache/tmp` for every run of the phase.
+
+| Gate | Passes when |
+|---|---|
+| Red gate | Section 3A.3.4, items 1 to 7. The mutant table is complete and every row exits non-zero. |
+| Green gate | `GREEN_TEST_COMMAND` exits 0 with 0 skipped; the exit-1 probe prints `render_failure_exit: 1`; `PROJECT_TESTS` exits 0 in one run with no `--exclude`; `PROJECT_TSC` exits 0; `PROJECT_LINT` equals the base list of section 2 and the scoped lint exits 0; `SCHEMA_DIFF_GUARD`, `THAI_GREP`, `RELEASE_LEAK_CHECK`, `PACKAGE_PATHS`, `FIXTURE_FREEZE` and `RENDER_GUARD` pass with their controls; the byte rule of 3A.3.4 item 7 holds; `PACKAGE_CHECK` and `SLOT_LIST` are cited from the Claude log by label and path. |
+| Closeout (manual verification task) | The Green gate commands exit 0 at the head. The `PRINT_COMPILE` and `LOOK_CHECK` labels exist. The review pass result exists. |
+
+### 3A.5 Fixtures, mocks and live-behavior proof
+
+- Fixtures: the render variants import the frozen Phase 1 builders. There is no mock of the renderer, the CSS or the CLI. The bilingual floor and the picture count are measured integers written in the test.
+- Live behavior: MR1 to MR12 run the real renderer, the real partials, the real CSS and the real isolated environment. MX1 to MX5 spawn the real CLI script as a child process with `WORKBOOKS_ROOT` set to a temporary folder.
+- Not live in the unit suite: the exit-1 path, because it launches Chrome. The Green task proves it once with the exit-1 probe. The log never claims that vitest proves it.
+- Artifact and documentation checks: `RENDER_GUARD` (the 15 partial names and the render surface), `FIXTURE_FREEZE`, `SCHEMA_DIFF_GUARD`, `THAI_GREP`, `RELEASE_LEAK_CHECK`, `PACKAGE_PATHS` and the scoped lint. They prove presence and absence, not behavior.
+- Documentation test versus live test: MR8 and MR10 read the source and the CSS as text. They prove that a string or a rule is absent or present, not that a page looks right. MR1 to MR7 and MR9 to MR12 parse the rendered HTML. `PRINT_COMPILE` and `LOOK_CHECK` are the only proof of the printed page. The log names every static row as a static row.
+- The real package is read once, by the content task, `PACKAGE_CHECK`, `SLOT_LIST`, `PRINT_COMPILE` and `LOOK_CHECK`, all on a Claude route. No test reads it.
+- The fixture module and the 2 test files hold 0 Thai code points. Thai input for the ASCII row comes from code points in memory.
+
+### 3A.6 Architecture guardrails and changed-contract risks
+
+- `lib/math/render.ts` imports `MATH_STEP_IDS` and the `MathLesson` type from `../workbook-schema`, `escapeHtml` from `../document-wrapper/utils`, `wrapSingleLessonDocument` from `../workbook-document-wrapper`, `getMathStyles` from `./styles` and the `MathPackage` type from `./package`. It imports no Next.js module, no media module and no Science template path.
+- `lib/math/styles.ts` exports one function and adds no page rule of its own. The print wrapper adds the page rule from `MATH_PAGE_SIZE`.
+- `lib/math/output-path.ts` imports `findRepoRoot` and `checkOutputPath` only.
+- `scripts/print/make-math-lesson-pdf.ts` imports `renderPagedPdf` from `../../lib/print/render` and the Math modules. It imports no Science module.
+- No file of `dashboard/lib/science/`, `dashboard/lib/lesson-package/`, `dashboard/templates/partials/primary`, `dashboard/templates/partials/secondary`, `dashboard/templates/partials/shared` or a Primary template changes. `SCHEMA_DIFF_GUARD` (3) and `RENDER_GUARD` prove it.
+- Changed-contract risk: Phase 2 imports `MATH_STEP_IDS`, `MathLesson`, `MathPackage` and `loadMathPackage`. A rename breaks the render and the CLI. The names are fixed in P1-D2, P1-D9 and P1-D15. The second contract is the Phase 1 fixture: `math-fixtures.ts` is frozen at blob `5566e937`, so a render variant goes in the new module, never in the frozen one.
+- The global Handlebars stays clean, so a Math render never changes a Primary render (MR9).
+
+### 3A.7 Anti-pattern coverage (Phase 2)
+
+| ID | The defense in Phase 2 |
+|---|---|
+| A3 | The 12 step ids and the 15 partial names are compared as literals, never as bare counts. Every `PRINT_COMPILE` label (`pages`, `titles_found`, `key_heading_count`, `pdf_node_ids`, `th_markers_equal_slots`) is parsed with an anchored pattern, never "any digit". The bilingual floor and the picture count are measured integers. |
+| A4 | Every row list is asserted non-empty, and the floor is above 0. No `it.skip`, `it.todo`, `skipIf`, `.only` or `it.fails` (Review A command, section 6). MR1 asserts exactly 12 sections, so an empty render fails. The reference proof shows that each row can pass. |
+| A5 | A task becomes `[x]` only with its commit SHA and a command exit. No plan line says "all checks pass". `plan.md` holds no test count. The exit-1 path is named as a probe, never as a vitest result. |
+| A6 | No log or line says "published", "resolved" or "verified" for the release. The PDFs stay in the internal folder, and `spec.md` (f) keeps the release internal. |
+| A7 | The static scans match exact strings (`primary_template`, `partials/primary`, `math.test.`), never a bare English word. `THAI_GREP` uses a code-point range. Every scan has a control. |
+| A9 | No test reads `measure/tracks`, a handoff folder or the real release. Every fixture id starts with `math.test.`. |
+| A2 | The analogue is a no-upload rule: no role uploads, pushes or generates a paid asset. `PRINT_COMPILE` writes only under `~/Desktop/handoff/math-p3-b1/pdf/`, and `port_3127_closed: yes` proves that no server stayed up. |
+| A10 | Not applicable: the track generates no `measure/generated/` file. A1 and A8 are retired. The catalog holds no A11 entry today. |
+
 ## 4. The guards with controls
 
 Each guard has a control that must trip. A guard without a control is not a guard. `<base>` is `phase_base_sha`.
@@ -341,24 +527,30 @@ Each guard has a control that must trip. A guard without a control is not a guar
 | `RELEASE_LEAK_CHECK` (second clause, the rule of this card) | Repo root. `git ls-files -- measure/tracks/math_p3_b1_lesson1_20261205` gives `track_files: <n>` with n above 0. Then `git grep -n -I -P '\bmath\.[a-z0-9-]+\.[a-z0-9-]+\.[a-z0-9-]+(?![a-z0-9<-])' HEAD -- measure/tracks/math_p3_b1_lesson1_20261205` prints nothing. The negative lookahead rejects a match that runs into a `<` placeholder, so the F10 grammar line of `spec.md` (`math.th-primary.term.g<nn>`) does not trip the guard. When `track_files` is 0, the result is `not applicable`, never `pass`. | The same pattern with `-c` on a scratch file outside the repository that holds one real-looking math node id prints a count of 1 or more. |
 | `THAI_GREP` | Repo root. The command of `plan.md`, over the Math paths of this track. Pass: exit 1 and no output. A path that does not exist yet is not an error, and a pathspec error exits 128, so the guard fails on any exit other than 1. The `--cached` flag goes right after `git grep`. | The same command with `-c` on `dashboard/templates/primary_template.html` prints a count of 1 or more. Also `LC_ALL=C.UTF-8 grep -rcP '[\x{0E00}-\x{0E7F}]' ~/Desktop/handoff/math-p3-b1/snapshot ~/Desktop/handoff/math-p3-b1/package ~/Desktop/handoff/math-p3-b1/slots`: every count is 0; at the Phase 1 base the folders are empty. |
 | `PACKAGE_PATHS` | Repo root. `git ls-files | grep -ciE '(^|/)m01\.json$|(^|/)slots/m01\.txt$|math-th-primary|math-p3-b1'` prints 0, and `git status --short | grep -ciE '(^|/)m01\.json$|(^|/)slots/m01\.txt$|math-th-primary|math-p3-b1'` prints 0. | `printf 'x/m01.json\n' | grep -ciE '(^|/)m01\.json$|(^|/)slots/m01\.txt$|math-th-primary|math-p3-b1'` prints 1. |
+| `FIXTURE_FREEZE` | Repo root. `git hash-object dashboard/__tests__/fixtures/math-fixtures.ts` prints `5566e937dd89d367af250728d0fb9109c21e88a1`, the blob of commit `5b441122`. | A scratch copy outside the repository with one appended byte gives a different hash. |
+| `RENDER_GUARD` | Repo root. Clause 1: `ls dashboard/templates/partials/math/*.html` lists exactly 15 names, the 12 step ids of `MATH_STEP_IDS` plus `shell`, `bilingual` and `picture`, and no `answer-key.html`. Clause 2: `grep -rn -e 'primary_template' -e 'partials/primary' -e 'partials/science' dashboard/lib/math dashboard/templates/partials/math dashboard/scripts/print/make-math-lesson-pdf.ts` prints nothing. At the Red gate, clause 1 is `not applicable` and clause 2 runs over `dashboard/lib/math` and the Red files. | A scratch folder outside the repository with one extra `answer-key.html` trips clause 1. A scratch file holding `primary_template` trips clause 2. |
 | `PROJECT_TESTS` | The full suite in one run, no filter. | A run with the Storytime capture fault of the full suite is a fault of that track, and the log names it. |
-| `PROJECT_LINT` | The problem list equals the base list of section 2. The scoped eslint of section 3.4 exits 0 with `--max-warnings 0`. | The scoped eslint of a file with one warning exits non-zero. |
+| `PROJECT_LINT` | The problem list equals the base list of section 2. The scoped eslint of section 3.4 or 3A.4 exits 0 with `--max-warnings 0`. | The scoped eslint of a file with one warning exits non-zero. |
 | `PROJECT_TSC` | Exit 0. | A scratch file with one type error exits non-zero. |
-| The Red byte rule | `git diff --stat <red_sha> HEAD -- <the 4 Red files>` prints nothing. | A scratch commit that changes one byte of one Red file prints a line. |
-| The no-real-data rule | The three test files and the fixture module hold no id outside the `math.test.` grammar and no lesson text. | The same scan on a scratch copy with one real-looking id prints a count above 0. |
+| The Red byte rule | `git diff --stat <red_sha> HEAD -- <the Red files of the round>` prints nothing: 4 files in Phase 1, 3 in Phase 2. | A scratch commit that changes one byte of one Red file prints a line. |
+| The no-real-data rule | The Phase 1 test files, the two Phase 2 test files and both fixture modules hold no id outside the `math.test.` grammar, no real release label and no lesson text. | The same scan on a scratch copy with one real-looking id prints a count above 0. |
 
 ## 5. Roles and routes
 
 | Task | Route | Rule |
 |---|---|---|
 | The base task | any | It reads the board and the lint list. It writes no file outside `measure/`. |
+| The strategy role of Phase 2 | opencode/deepseek-v4.1-flash#high, run 8344, family deepseek | It writes `test-strategy.md`, `plan.md`, `spec.md` and its log. It opens no release file, no handoff folder and no real package. |
 | The Red role of Phase 1 | any, a family different from the Green role | Synthetic and ASCII only. It opens this file, `plan.md`, `spec.md`, `workbook-schema.ts`, `lib/science/*`, the existing Science tests and the fixture modules. It never opens the release folder, a handoff folder or a real package. |
 | The Green role of Phase 1 | any, a family different from the Red role | The same file rule. It never opens the release folder, a handoff folder or a real package. |
 | The real snapshot task | Claude | It reads the release folder, which holds Thai. It writes the snapshot and the topic file in the internal folder. |
-| The content task of Phase 2 | Claude | It reads the release row of the indicator and writes the marked Thai slots. |
+| The Red role of Phase 2 | opencode/deepseek-v4.1-flash#high, run 8349, family deepseek | The same file rule as Phase 1. It writes the 2 render test files and the new fixture module. It is a different family from the Green role. |
+| The Green role of Phase 2 | claude-agent/haiku, run 8350, family claude | The same file rule. It writes the render, the styles, the output path rule, the 15 partials and the print CLI. It is a different family from the Red role, so a shared blind spot of one family cannot pass both rounds. |
+| The content task of Phase 2 | claude-agent/haiku, run 8355, family claude | It reads the release row of the indicator and writes the marked Thai slots. The Thai rule needs a Claude route. |
 | `PACKAGE_CHECK`, `SLOT_LIST`, `PRINT_COMPILE`, `LOOK_CHECK` | Claude | A FAIL detail names real node ids. The slot list holds the lesson text. The page images hold the lesson text. |
-| The content review of the card | Claude | It reads the real package of lesson 1. |
-| The review pass of the card | any, an independent role | It reads the logs and the committed diff. It never opens a real package. |
+| The acceptance role of Phase 2 | volcengine-agent-plan/glm-5.3-flash, run 8354, family glm | It reads the logs and the committed diff only. Its family is neither the Red family nor the Green family, so it does not share their blind spot. |
+| The content review of the card | Claude | It reads the real package of lesson 1, inside the one review pass. |
+| The review pass of the card | any, an independent role, in 3 parallel roles | It reads the logs and the committed diff. It never opens a real package. |
 | The project memory task | any | It writes the two memory files. |
 
 A non-Claude role never opens the release folder, a handoff folder, the real snapshot, a real package, the topic list, a slot list, a week file, a Primary lesson, `primary_template.html`, `lib/lesson-package/checks.ts` or `lib/lesson-package/reading-objectives-l1-6.snapshot.json`. It runs the Thai filter first on any other file it opens.
@@ -367,15 +559,23 @@ The release holds Thai text, so every role that reads it runs on a Claude route.
 
 ## 6. Review applicability and the blocking set
 
-One review pass covers all of the following (light gates). One pass, no second round. Only a wrong-output finding blocks the card.
+One review pass covers all of the following (light gates). One pass, no second round. The three review roles run in parallel on one HEAD, and each role writes one result file. Only a wrong-output finding blocks the card.
+
+The three roles and their files, under `measure/runs/math_p3_b1_lesson1_20261205/`:
+
+- Review A (record and spec accuracy): `review-a-<head_sha>.md`.
+- Review B (security): `review-b-<head_sha>.md`.
+- Review C (UX/API): `review-c-<head_sha>.md`.
+- The content review runs on a Claude route inside the same pass: `review-content-<head_sha>.md`. It is the fourth role and it shares the one HEAD. No second round follows any of them.
 
 | Review | Applies | Scope |
 |---|---|---|
 | A (record and spec accuracy) | Yes | The plan evidence, the Red log (reference proof, mutant table), the guards of section 4 with their controls, the answer reference rule of the content, and the no-real-data rule of the test files. The 25 row ids and the 12 step ids are contracts. A real node id or lesson text is data. |
-| Security (B) | Narrow | The CLI argument handling, the output path rule of the snapshot script, no write inside the repository, no real data in a committed file or a log, and no node id in the PDF. The snapshot and the topic file stay internal. |
-| UX/API (C) | Yes | The step ids and kinds, the row ids, the labels, the exit codes, the `--json` keys, the `--slots` format, the file names and the document title. |
-| Adversarial testing | No separate role | The hostile rows are the mutants of section 3.3.3, and they run in Red. |
-| Browser | No | The Phase 1 test files open no browser. The Phase 2 look check is the vision pass over the page images. |
+| Security (B) | Narrow | The CLI argument handling, the output path rule of the snapshot script and of the print CLI, no write inside the repository, no real data in a committed file or a log, and no node id in the HTML or the PDF. The snapshot, the package and the PDFs stay internal. |
+| UX/API (C) | Yes | The step ids and kinds, the row ids, the labels, the exit codes, the `--json` keys, the `--slots` format, the file names, the document title, the brand, the step order and numbers, the `th` before `en` order and the picture boxes. |
+| The Phase 2 render | Yes, inside Review C and Review A | MR1 to MR12 and the source of the render, the styles, the 15 partials and the print CLI. `PRINT_COMPILE` and `LOOK_CHECK` are the printed-page proof, and their labels are part of the record. |
+| Adversarial testing | No separate role | The hostile rows are the mutants of sections 3.3.3 and 3A.3.3, and they run in Red. |
+| Browser | No separate review | The test files open no browser. `PRINT_COMPILE` launches Chrome inside the print script, and the look check is the vision pass over the page images. |
 | Content review | Yes, on a Claude route, in the review pass at the end of the card | It reads the real package of lesson 1 and checks the math content against the row of the indicator in the release. |
 
-The review pass of the card covers the Phase 1 scope of sections 3 and 4, the Phase 2 content on a Claude route, and the Phase 3 evidence. A wrong-output finding blocks the card, and the fix runs in the same pass. Every other finding goes to `measure/tech-debt.md`.
+The review pass of the card covers the Phase 1 scope of sections 3 and 4, the Phase 2 render and content of sections 3A and 4, and the Phase 3 evidence. A wrong-output finding blocks the card, and the fix runs in the same pass on the same HEAD rule. Every other finding goes to `measure/tech-debt.md`.
