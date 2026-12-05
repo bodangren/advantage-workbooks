@@ -86,3 +86,14 @@ known_failures: none; the peer committed Red test passes after the peer Green 3a
 handoff: Phase 1 gate is complete on role_base_sha 6f501e7a. Phase acceptance may read this log and plan.md. The code at 3e8a9d92 is unchanged. Manual Verification stays [ ]. No push.
 END_MEASURE_AGENT_RESULT
 
+## Manual Verification 2026-12-05 (records commit 863ecd73)
+manual_verification=The capture fault no longer breaks the full suite, and the render still produces the same JPEG bytes.
+mv_green_test=GREEN_TEST_COMMAND exit 0; 4 tests passed; 0 skipped
+mv_project_tests=run 1 exit 0 and run 2 exit 0; 246 files and 4452 tests each; the capture fault appeared in neither
+mv_tsc=PROJECT_TSC exit 0
+mv_lint=PROJECT_LINT equals the base list of 6 problems in 4 files; scoped eslint exit 0
+mv_thai=THAI_GREP clean with its control
+mv_scope=Red test byte-equal to 48c3b0b6; the two older Storytime test files byte-equal to the base; product file equal to 3e8a9d92
+mv_review=review-a-p1-863ecd73.json PASS; no blocking finding; four empty violation lists
+
+

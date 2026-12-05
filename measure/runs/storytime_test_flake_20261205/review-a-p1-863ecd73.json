@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "storytime_test_flake_20261205",
+  "phase": "Phase 1: The transient capture retry [phase_base_sha: 9166eab4f2cd275c3cd52b66e7d913c394e63282]",
+  "baseline_sha": "9166eab4f2cd275c3cd52b66e7d913c394e63282",
+  "audited_head_sha": "863ecd737abadf2cdd195724e52f19934297fded",
+  "status": "pass",
+  "summary": "Phase 1 implements the bounded transient-capture retry as the spec requires. renderFamilyCardJpeg keeps its name, one argument and return type; the only production call site and the two named test files keep their contracts. The Red test injects the capture failure and passes 4/4; the two older Storytime files pass with it (3 files, 53 tests, 19.04 s, ONE heavy-run). The Red base reproduced the fault, and mutants M1-M3b were killed. The gate log shows two full-suite runs exit 0 (246 files, 4452 tests each), the lint list equals the base list, and the Thai grep is clean with its control. No wrong-output case was found. The five findings are nonblocking [D].",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    {
+      "id": "F1",
+      "severity": "D",
+      "file": "dashboard/__tests__/storytime-package-render-retry.test.ts:105-117",
+      "finding": "The byte-equality test compares renderFamilyCardJpegWithCapture(source, flaky) with renderFamilyCardJpegOnce(source), and both are the new code with the two-animation-frame settle. It proves determinism across two renders and that the retry does not change the bytes, but it does not compare the bytes with the pre-fix implementation, so spec requirement (c) 'the same bytes as the current implementation' is unproven. The spec seam section itself names renderFamilyCardJpegOnce as the byte-check reference, so the test follows the plan. Suggested debt item: compare one render with a checked-in hash of a base render.",
+      "blocking": false
+    },
+    {
+      "id": "F2",
+      "severity": "D",
+      "file": "dashboard/__tests__/storytime-package-render-retry.test.ts:108-110",
+      "finding": "Test 2 calls renderFamilyCardJpegOnce(source) at line 109, which takes one live screenshot with no retry. If that single capture hits the original protocol fault under full-suite load, the new test fails. The rows also assert calls.count === 2 (lines 101, 110), so a transient failure of a later real screenshot would retry and raise the count, failing the row with a count mismatch. This is a residual, lower-probability instance of the flake the track fixes. The gate ran twice without the fault, so it is nonblocking.",
+      "blocking": false
+    },
+    {
+      "id": "F3",
+      "severity": "D",
+      "file": "dashboard/scripts/storytime/set-family-pictures.ts:465-473",
+      "finding": "No test covers the 500 ms times the attempt delay of requirement (a), and no test directly proves that each try starts a fresh browser; the rows only count capture calls. The implementation and the mutant evidence (M3/M3b) cover the attempt bound and the transient rule, but the delay constant could change without a failing test.",
+      "blocking": false
+    },
+    {
+      "id": "F4",
+      "severity": "D",
+      "file": "dashboard/scripts/storytime/set-family-pictures.ts:463-476",
+      "finding": "On a persistent fault the retry multiplies the failure time: up to 4 page loads of PAGE_TIMEOUT_MS (120 s) plus 3 s of waits before it throws. A caller with a fixed timeout (the live Storytime test rows) would see a timeout instead of the underlying error. No caller depends on the old single-attempt behaviour, and the normal path adds one call per render, so this is nonblocking.",
+      "blocking": false
+    },
+    {
+      "id": "F5",
+      "severity": "D",
+      "file": "measure/tracks/storytime_test_flake_20261205/plan.md:41",
+      "finding": "The raw phase_base_sha..audited_head_sha diff also holds the peer science track product files (dashboard/scripts/print/make-science-lessons-pdf.ts, dashboard/scripts/print/science-look-inputs.ts, dashboard/__tests__/science-lesson-batch.test.ts), because the two tracks share master and the base predates the peer commits. The storytime track's own commits touch only its two dashboard files plus measure records, so this is a provenance note, not a scope breach.",
+      "blocking": false
+    }
+  ],
+  "evidence": [
+    "audited_head: `git rev-parse HEAD` = 863ecd737abadf2cdd195724e52f19934297fded at start; the brief expected 863ecd73.",
+    "head drift after the audit: at the end `git rev-parse HEAD` = a7e5140bd3e7cc7f10b9a9683a5fb7d4ca664731. The two new peer commits 398429b2 and a7e5140b are science look-card measure records; `git diff --stat 863ecd73..HEAD` touches only measure/tracks.md and measure/tracks/science_p3_look_20261205/, and neither commit names a dashboard file, so the audited product diff still holds.",
+    "scope: `git show --stat 48c3b0b6` = the new Red test only (146 insertions); `git show --stat 3e8a9d92` = dashboard/scripts/storytime/set-family-pictures.ts only (78 insertions, 6 deletions); the four measure(records) commits touch plan.md and the run log only.",
+    "older tests: `git diff --stat 9166eab4..HEAD -- dashboard/__tests__/storytime-package-family.test.ts dashboard/__tests__/storytime-package-raster.test.ts` prints nothing.",
+    "red test frozen: `git diff --stat 48c3b0b6..3e8a9d92 -- dashboard/__tests__/storytime-package-render-retry.test.ts` prints nothing.",
+    "production frozen after Green: `git diff --stat 3e8a9d92..HEAD -- dashboard/scripts/storytime/set-family-pictures.ts` prints nothing.",
+    "post-gate product freeze: `git diff --stat 6f501e7a..HEAD -- dashboard/` prints nothing, so the gate evidence at role_base_sha 6f501e7a still holds at HEAD.",
+    "callers: `grep -rn renderFamilyCardJpeg dashboard` gives only the definition and default capture in set-family-pictures.ts, the default in setFamilyPictures at line 623, the raster test live calls (lines 214, 571-572), and the family test type at line 121; the family test rows inject `render: fakeRender` at line 768 and R2-15 calls the setter with no render option (live path, lines 1471-1477). No other production caller exists.",
+    "contract: setFamilyPictures keeps `const render = options.render ?? renderFamilyCardJpeg` (line 623); encodePngSource and RenderedFamilyCard are untouched by the diff.",
+    "test run (this review): ONE heavy-run, `cd dashboard && CI=true npx vitest run __tests__/storytime-package-render-retry.test.ts __tests__/storytime-package-family.test.ts __tests__/storytime-package-raster.test.ts --maxWorkers=1`; exit 0; Test Files 3 passed (3); Tests 53 passed (53); Duration 19.04 s; no capture fault.",
+    "Red base: measure/runs/storytime_test_flake_20261205/mid-red-p1-9166eab4f2cd275c3cd52b66e7d913c394e63282.log lines 18-30: full suite 2 failed / 4437 passed of 4439 with R2-15 and R1-11 on the protocol error; the new test 4 failed on the missing seam exports; mutants M1 no-retry, M2 no-transient-check, M3 unbounded, M3b bound-6 all killed (lines 43-49).",
+    "gate: measure/runs/storytime_test_flake_20261205/jr-green-p1-443cbd76.log lines 67-74: project_tests_run1 exit 0 and run2 exit 0 (246 files, 4452 tests each), no capture fault; project_tsc exit 0; lint 6 problems (2 errors, 4 warnings) in 4 files equal to spec F13; scoped eslint exit 0; thai grep exit 1 no output with control 1; scope_proof empty for the two older tests, the Red test and the product file.",
+    "lint base: measure/archive/science_p3_book1_lesson1_20261204/test-strategy.md section 2.1 (lines 59-68) lists the same 6 problems in 4 files, so the plan claim equals the base list.",
+    "anti-pattern checks A3/A4/A5: this phase changes no orchestration script, contract-test harness or registry, so the framework-wide checks do not apply; the plan's gate [x] claims (plan.md lines 45-46) match the log and my run, and no 'PASS=N, FAIL=0' style claim appears.",
+    "wrong-output search: isTransientRenderError matches only message substrings and never returns bytes, so a permanent error whose message matches is retried and then rethrown, not hidden; a transient error always leads to a full fresh render, and the JPEG encode path is unchanged."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --stat 9166eab4f2cd275c3cd52b66e7d913c394e63282..863ecd737abadf2cdd195724e52f19934297fded",
+    "git diff --stat 3e8a9d92..863ecd73 -- dashboard/scripts/storytime/set-family-pictures.ts dashboard/__tests__/storytime-package-render-retry.test.ts",
+    "git diff 9166eab4..863ecd73 -- dashboard/scripts/storytime/set-family-pictures.ts",
+    "git diff --stat 48c3b0b6..3e8a9d92 -- dashboard/__tests__/storytime-package-render-retry.test.ts",
+    "git diff --stat 6f501e7a..863ecd73 -- dashboard/",
+    "git rev-parse HEAD (final: a7e5140b after two peer measure-only commits)",
+    "git diff --stat 863ecd73..HEAD",
+    "grep -rn renderFamilyCardJpeg --include=*.ts dashboard",
+    "bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run __tests__/storytime-package-render-retry.test.ts __tests__/storytime-package-family.test.ts __tests__/storytime-package-raster.test.ts --maxWorkers=1' (exit 0)"
+  ],
+  "changed_files": [
+    "dashboard/scripts/storytime/set-family-pictures.ts",
+    "dashboard/__tests__/storytime-package-render-retry.test.ts",
+    "measure/tracks/storytime_test_flake_20261205/plan.md",
+    "measure/runs/storytime_test_flake_20261205/jr-green-p1-443cbd76.log",
+    "measure/runs/storytime_test_flake_20261205/mid-red-p1-9166eab4f2cd275c3cd52b66e7d913c394e63282.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/deepseek-v4.1-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "All five requirements hold; the retry, immediate non-transient rethrow and two-rAF settle are in set-family-pictures.ts:397-487 and 53 tests pass."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "Mutants M1-M3b are killed (mid-red log lines 43-49), but the byte check compares two new paths (test lines 105-117) and the 500 ms delay has no test."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The storytime commits touch only set-family-pictures.ts, the new Red test, plan.md and the run log (git show --stat of each commit)."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The gate log gives labels, counts and exits, and this review re-ran the retry test plus both older files (3 files, 53 tests, exit 0); the full-suite runs were not reproduced here."
+    }
+  ]
+}

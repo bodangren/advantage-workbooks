@@ -1,0 +1,82 @@
+# Review A, Phase 1: the transient capture retry
+
+- role: review-a (immutable, report-only)
+- track: storytime_test_flake_20261205
+- phase: Phase 1: The transient capture retry [phase_base_sha: 9166eab4f2cd275c3cd52b66e7d913c394e63282]
+- baseline_sha: 9166eab4f2cd275c3cd52b66e7d913c394e63282
+- audited_head_sha: 863ecd737abadf2cdd195724e52f19934297fded (git rev-parse HEAD at the start; the product tree I audited and tested)
+- head drift: at the end git rev-parse HEAD = a7e5140bd3e7cc7f10b9a9683a5fb7d4ca664731. The two new peer commits 398429b2 and a7e5140b are science look-card measure records; `git diff --stat 863ecd73..HEAD` touches only measure/tracks.md and measure/tracks/science_p3_look_20261205/, and neither commit names a dashboard file, so the audited product diff still holds.
+- verdict: PASS, no wrong-output finding
+
+## Scope check
+
+- The Red commit 48c3b0b6 adds only dashboard/__tests__/storytime-package-render-retry.test.ts (146 lines).
+- The Green commit 3e8a9d92 changes only dashboard/scripts/storytime/set-family-pictures.ts (78 insertions, 6 deletions).
+- The four measure(records) commits touch plan.md and the run log only.
+- `git diff --stat 9166eab4..HEAD -- dashboard/__tests__/storytime-package-family.test.ts dashboard/__tests__/storytime-package-raster.test.ts` prints nothing.
+- `git diff --stat 48c3b0b6..3e8a9d92 -- dashboard/__tests__/storytime-package-render-retry.test.ts` prints nothing (the Red test is frozen).
+- `git diff --stat 3e8a9d92..HEAD -- dashboard/scripts/storytime/set-family-pictures.ts` prints nothing.
+- `git diff --stat 6f501e7a..HEAD -- dashboard/` prints nothing, so the gate run at role_base_sha 6f501e7a still applies at HEAD.
+- The raw phase diff also holds the peer science track product files. The two tracks share master and the base predates the peer commits. No storytime commit touches another product file. This is provenance, not a scope breach.
+
+## Caller check (spec requirement e)
+
+- `renderFamilyCardJpeg` keeps its name, one argument and return type (set-family-pictures.ts:485-487).
+- The only production call is `options.render ?? renderFamilyCardJpeg` in setFamilyPictures (line 623). RenderedFamilyCard and encodePngSource are untouched.
+- The raster test calls the live renderer (lines 214, 571-572). The family test injects `render: fakeRender` (line 768) except row R2-15, which calls the setter with no render option and so takes the live default (lines 1471-1477).
+- No other production caller exists in the repository.
+
+## Requirement check
+
+- (a) 4 attempts with a fresh browser each try, 500 ms times the attempt delay, last error thrown: set-family-pictures.ts:463-476. A new browser and page start on each call of renderFamilyCardJpegOnce (lines 423-449).
+- (b) A non-transient error is rethrown at once (line 470). The message list matches spec F10 (lines 397-405).
+- (c) The bytes are unchanged: the encode path is untouched; the retry reuses renderFamilyCardJpegOnce; the Red test compares two paths of the new code.
+- (d) Two animation frames after document.fonts.ready, before the capture: line 439.
+- (e) Callers keep their contracts (see the caller check).
+
+## Test evidence
+
+- This review: ONE heavy-run, `cd dashboard && CI=true npx vitest run __tests__/storytime-package-render-retry.test.ts __tests__/storytime-package-family.test.ts __tests__/storytime-package-raster.test.ts --maxWorkers=1`; exit 0; Test Files 3 passed (3); Tests 53 passed (53); Duration 19.04 s; no capture fault.
+- Red base (mid-red log lines 18-35): full suite 2 failed / 4437 passed of 4439 with R2-15 and R1-11 on the protocol error; the new test 4 failed on the missing seam exports.
+- Mutants (mid-red log lines 43-49): M1 no retry, M2 retry without the transient check, M3 unbounded, M3b attempt bound 6; all killed, none survived.
+- Gate (jr-green log lines 67-74): project_tests_run1 exit 0, project_tests_run2 exit 0, 246 files and 4452 tests each, no capture fault; project_tsc exit 0; lint 6 problems (2 errors, 4 warnings) in 4 files, equal to spec F13; scoped eslint exit 0; Thai grep exit 1 with no output and control 1; the two older tests, the Red test and the product file show no diff.
+- Lint base: measure/archive/science_p3_book1_lesson1_20261204/test-strategy.md section 2.1 (lines 59-68) lists the same 6 problems.
+
+## Anti-pattern checks
+
+- A3 (digit-only count): not applicable; this phase changes no count gate, and the log counts are labeled.
+- A4 (vacuous pass): the new test is not vacuous; M1-M3b are killed and the Red base fails on the missing exports.
+- A5 (false-claim text): plan.md lines 45-46 match the gate log and this run; no bare "PASS=N, FAIL=0" claim.
+- Framework-wide checks are limited because the phase changes no orchestration script, contract-test harness or registry.
+
+## Findings (all nonblocking [D])
+
+- F1 [D] The byte check (test lines 105-117) compares two paths of the new code, not the pre-fix bytes; the settle's effect against the base is unproven. Spec seam names Once as the reference.
+- F2 [D] Test 2 line 109 calls renderFamilyCardJpegOnce live with no retry, and the rows assert calls.count === 2; a later real-screenshot transient failure would fail the row. Residual low-probability instance of the fixed flake.
+- F3 [D] The 500 ms times attempt delay and the fresh-browser claim have no test; only the attempt count is asserted.
+- F4 [D] On a persistent fault the retry multiplies failure time (up to 4 x 120 s plus 3 s); a caller with a fixed timeout sees a timeout instead of the error. No caller depends on single-attempt behaviour.
+- F5 [D] The shared phase base puts the peer science product files in the raw diff; no storytime commit touches them.
+
+## Wrong-output search
+
+- I found no case where the fix hides a real error. isTransientRenderError only inspects messages and rethrows after the bound; a permanent fault with a matching message is delayed, not hidden.
+- I found no caller that depends on the old single-attempt behaviour.
+- The only wrong-output risk is F1: the settle's byte effect against the pre-fix renderer is not measured. The page is static, fonts.ready is already awaited, and the coder measured byte-identical renders, so I rate it [D], not [W].
+
+## Files written by this review
+
+- measure/runs/storytime_test_flake_20261205/review-a-p1-863ecd73.json
+- measure/runs/storytime_test_flake_20261205/review-a-p1-863ecd73.log
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: storytime_test_flake_20261205
+phase: Phase 1: The transient capture retry [phase_base_sha: 9166eab4f2cd275c3cd52b66e7d913c394e63282]
+commits: none
+tests_run: ONE heavy-run of __tests__/storytime-package-render-retry.test.ts plus __tests__/storytime-package-family.test.ts and __tests__/storytime-package-raster.test.ts with --maxWorkers=1; exit 0; 3 files passed; 53 tests passed; 19.04 s; no capture fault
+files_changed: none (report only); wrote review-a-p1-863ecd73.json and review-a-p1-863ecd73.log
+plan_updates: none
+known_failures: none in the audited code; nonblocking findings F1 to F5 (byte check vs the new path, one un-retried live render in test 2, the delay untested, failure-time multiplication, the shared-base provenance note)
+handoff: PASS with no wrong-output finding; the phase gate evidence in jr-green-p1-443cbd76.log matches plan.md and this run; the phase may proceed to Manual Verification and closeout; the five [D] items go to measure/tech-debt.md; HEAD moved to a7e5140b after the audit by two peer measure-only commits, and no dashboard file changed.
+END_MEASURE_AGENT_RESULT
