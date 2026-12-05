@@ -1,0 +1,35 @@
+# Mid-red role log
+
+role: mid-red
+track: math_p3_b1_lesson1_20261205
+phase: Phase 1: The Math lesson shape in the schema and the Math package checker
+phase_base_sha: 837ff81f
+role_base_sha: a773646e
+route: opencode/subq-savant-1.4-free (family subq)
+date: 2026-12-05
+
+## What this role did
+
+- Task 1: recorded the base (lint base list confirmed, handoff folders made, SCHEMA_DIFF_GUARD and RELEASE_LEAK_CHECK pass at the base).
+- Task 2: finished and proved the Math shape Red tests (MS1 to MS12).
+- Task 3: finished and proved the Math package checker and CLI Red tests (MC1 to MC8).
+- Red base: RED_TEST_COMMAND exits 1 (55 failed | 4 passed; the 4 passing are the MS8 and MS9 guard rows).
+- Reference proof: 84 passed, 0 skipped, in the scratch copy (~/.cache/math-p1-red, never committed).
+- Mutant proof: MM1 to MM38 all killed, no survivor (MM11 fails first at MS7, where the table names MS6).
+- PROJECT_TSC at the Red base: exit 2, 4 errors, every one a missing Math export or an unresolved lib/math import.
+- The staged greps (THAI_GREP, RELEASE_LEAK_CHECK, PACKAGE_PATHS) pass before the Red commit.
+- The evidence is in measure/runs/math_p3_b1_lesson1_20261205/phase1-p1-837ff81f.log.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: math_p3_b1_lesson1_20261205
+phase: Phase 1: The Math lesson shape in the schema and the Math package checker
+baseline_sha: 837ff81f
+commits: two commits of this round; the Red commit SHA is in the plan evidence (the second commit records it)
+tests_run: RED_TEST_COMMAND at the Red base: exit 1 (55 failed | 4 passed); the reference proof: 84 passed, 0 skipped; the mutant table: 38 of 38 killed
+files_changed: dashboard/__tests__/math-lesson-schema.test.ts, dashboard/__tests__/math-package-checks.test.ts, dashboard/__tests__/math-package-cli.test.ts, dashboard/__tests__/fixtures/math-fixtures.ts; measure/tracks/math_p3_b1_lesson1_20261205/plan.md; measure/tracks.md; the two logs
+plan_updates: tasks 1, 2 and 3 are [x] with their evidence
+known_failures: none beyond the intended Red base (the Math production code does not exist yet)
+handoff: The Green role adds the Math production code, and the Red files must not change between the Red and Green commits. MM11 is the only mutant whose first failure row differs from the table (MS7 instead of MS6); the reason is in the log. PROJECT_TSC at the Red base shows only the 4 Math errors. The handoff folders ~/Desktop/handoff/math-p3-b1/{snapshot,package,slots,pdf} exist and are empty.
+END_MEASURE_AGENT_RESULT

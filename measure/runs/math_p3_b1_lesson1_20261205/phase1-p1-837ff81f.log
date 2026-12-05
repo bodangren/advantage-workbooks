@@ -1,0 +1,136 @@
+# Phase 1 log: Math shape and Math package checker
+
+track: math_p3_b1_lesson1_20261205
+phase: Phase 1: The Math lesson shape in the schema and the Math package checker
+phase_base_sha: 837ff81f
+role: mid-red
+route: opencode/subq-savant-1.4-free (family subq; the Green role of this phase uses a different family)
+
+## Task 1: Record the base
+
+- phase base subject: `measure(strategy): math P3 book 1 lesson 1 Phase 1 strategy (track_id: math_p3_b1_lesson1_20261205)` (starts with the required prefix)
+- track base: 278a77e1 (the strategy says the product trees of 278a77e1 and 837ff81f are equal)
+- PROJECT_LINT base list copy (test-strategy.md section 2), confirmed by `npm run lint` in dashboard/ (exit 1):
+  - 6 problems (2 errors, 4 warnings) in 4 files
+    - __tests__/plan-level-bank-5-9.test.ts 7:58 warning @typescript-eslint/no-unused-vars (LEVEL_BOOKS)
+    - __tests__/quest-cover-template.test.ts 1710:15 warning @typescript-eslint/no-unused-vars (quest)
+    - app/review/sheet/[book]/page.tsx 55:19 warning unused eslint-disable directive (@next/next/no-img-element)
+    - vitest-jest-dom.d.ts 7:13 error @typescript-eslint/no-empty-object-type
+    - vitest-jest-dom.d.ts 7:25 warning @typescript-eslint/no-unused-vars (T)
+    - vitest-jest-dom.d.ts 7:59 error @typescript-eslint/no-explicit-any
+  - live list equals the base list: yes (no drift)
+- handoff folders made (empty): ~/Desktop/handoff/math-p3-b1/snapshot, ~/Desktop/handoff/math-p3-b1/package, ~/Desktop/handoff/math-p3-b1/slots, ~/Desktop/handoff/math-p3-b1/pdf
+- SCHEMA_DIFF_GUARD at the base (base 837ff81f): pass
+  - (1) `git diff --numstat 837ff81f HEAD -- dashboard/lib/workbook-schema.ts`: empty (deleted column 0)
+  - (2) base-line compare: base_lines_unchanged: yes, added_lines: 0
+  - (3) `git diff --stat 837ff81f -- <protected paths>`: empty; `git status --short -- primary secondary content/primary`: empty
+- RELEASE_LEAK_CHECK at the base: pass
+  - first clause: exit 1, no output; `git ls-files -- content/math content-internal`: empty
+  - second clause: track_files: 4; node id grep: exit 1, no output
+  - control: 1 match on a scratch file outside the repository
+
+## Task 2 and Task 3: the Red files
+
+- files (final line counts, 0 Thai code points each):
+  - dashboard/__tests__/math-lesson-schema.test.ts (519 lines, rows MS1 to MS12)
+  - dashboard/__tests__/math-package-checks.test.ts (327 lines, rows MC1 to MC7)
+  - dashboard/__tests__/math-package-cli.test.ts (334 lines, row MC8 and the snapshot rows)
+  - dashboard/__tests__/fixtures/math-fixtures.ts (440 lines, the synthetic builders)
+- synthetic ids only: `math.test.*`; label `math-test-20990101-r01`; no real node id and no lesson text.
+- Red base: RED_TEST_COMMAND exits 1. `cd dashboard && CI=true npx vitest run __tests__/math-lesson-schema.test.ts __tests__/math-package-checks.test.ts __tests__/math-package-cli.test.ts --maxWorkers=1`
+  - result: Test Files 3 failed (3); Tests 55 failed | 4 passed (59)
+  - math-lesson-schema.test.ts: 42 failed | 4 passed (46)
+    - failure class: `undefined` exports of workbook-schema.ts (MathLessonSchema, MATH_STEP_IDS, MATH_STEP_KIND, MathNodeIdSchema and the 12 step schema names)
+    - rows that pass at the base (guard rows only): MS8 rejects the Math lesson with the Primary schema; MS8 rejects the Math lesson with the Science schema; MS9 parses the Primary fixture with the Primary schema; MS9 parses the Science fixture with the Science schema
+  - math-package-checks.test.ts: failure class: unresolved imports `../lib/math/checks` and `../lib/math/package` (Failed to resolve import)
+  - math-package-cli.test.ts: 13 failed (13). failure class: the spawned CLI `scripts/check-math-package.ts` does not exist, so the child exits 1 where the row expects 0; the snapshot script `scripts/math-release-snapshot.ts` does not exist either
+  - "No test files found" did not occur.
+
+## The reference proof
+
+- scratch copy: ~/.cache/math-p1-red/dashboard (one symbolic link to the real node_modules). The reference implementation lives only there and is never committed.
+- RED_TEST_COMMAND run in the scratch copy: exit 0, Test Files 3 passed (3), Tests 84 passed (84), 0 skipped.
+- one label per row (PASS, tests per row):
+  - MS1: PASS (2)
+  - MS2: PASS (2)
+  - MS3: PASS (2)
+  - MS4: PASS (8)
+  - MS5: PASS (4)
+  - MS6: PASS (3)
+  - MS7: PASS (6)
+  - MS8: PASS (4)
+  - MS9: PASS (2)
+  - MS10: PASS (8)
+  - MS11: PASS (3)
+  - MS12: PASS (2)
+  - MC1: PASS (3)
+  - MC2: PASS (3)
+  - MC3: PASS (3)
+  - MC4: PASS (2)
+  - MC5: PASS (3)
+  - MC6: PASS (3)
+  - MC7: PASS (8)
+  - MC8: PASS (13)
+
+## The mutant proof
+
+Each mutant applied to the scratch copy in turn, then `npx vitest run <the file of the matching row> --maxWorkers=1 --bail=1`. Every run exits non-zero and the first failure is the row below.
+
+MM1: killed, exit 1, MS1 (holds the 12 Math ids in order)
+MM2: killed, exit 1, MS1 (holds the 12 Math ids in order)
+MM3: killed, exit 1, MS2 (maps each id to its kind)
+MM4: killed, exit 1, MS3 (parses and round-trips)
+MM5: killed, exit 1, MS4 (fails on a missing step)
+MM6: killed, exit 1, MS4 (fails on a duplicate step id)
+MM7: killed, exit 1, MS4 (fails on a wrong kind)
+MM8: killed, exit 1, MS4 (fails on an unknown key in a step)
+MM9: killed, exit 1, MS5 (fails on an empty objectives list)
+MM10: killed, exit 1, MS5 (fails on a bad objective id)
+MM11: killed, exit 1, MS7 (fails on an empty th). Note: the mutant table names MS6. MS6 holds only positive bilingual assertions by the row table, so the first negative th rule is MS7. No test can make this mutant fail at MS6 without duplicating MS7 in MS6.
+MM12: killed, exit 1, MS7 (fails on an empty th)
+MM13: killed, exit 1, MS7 (fails on an en with a Thai character)
+MM14: killed, exit 1, MS7 (fails on an unknown key in a bilingual field)
+MM15: killed, exit 1, MS8 (rejects a Primary lesson as Math)
+MM16: killed, exit 1, MS8 (rejects a Science lesson as Math)
+MM17: killed, exit 1, MS8 (rejects the Math lesson with the Primary schema)
+MM18: killed, exit 1, MS10 (fails when a practice item has no answer)
+MM19: killed, exit 1, MS10 (fails when answer_option_id names no option)
+MM20: killed, exit 1, MS10 (rejects an unknown answer kind)
+MM21: killed, exit 1, MS10 (fails when answer_option_id names no option)
+MM22: killed, exit 1, MS11 (fails when a picture has a file key)
+MM23: tsc only. vitest exits 0 (46 passed); `npx tsc --noEmit` fails with TS2305: no exported member 'MathLesson'.
+MM24: killed, exit 1, MC1 (fails on an unknown key under meta)
+MM25: killed, exit 1, MC1 (parses a valid Math package with meta, release pin, and draft approvals)
+MM26: killed, exit 1, MC2 (holds the 25 row ids in order)
+MM27: killed, exit 1, MC3 (fails the kinds row on a wrong kind)
+MM28: killed, exit 1, MC3 (fails the objectives row on an empty list)
+MM29: killed, exit 1, MC4 (fails on an unknown id and names it)
+MM30: killed, exit 1, MC5 (fails indicator-tagged when no step tags the indicator)
+MM31: killed, exit 1, MC6 (fails th-slots on a plain English th)
+MM32: killed, exit 1, MC6 (counts thai-chars above zero when Thai is present)
+MM33: killed, exit 1, MC7 (fails raw-keys on an audio key)
+MM34: killed, exit 1, MC7 (fails answer-refs on a missing practice answer)
+MM35: killed, exit 1, MC8 (exits 1 on a FAIL row)
+MM36: killed, exit 1, MC8 (exits 2 on a usage error)
+MM37: killed, exit 1, MC8 (prints one line per slot with path, hint, and English)
+MM38: killed, exit 1, MC8 (exits 0 with exact labels and row order)
+
+Survivors: none. Row-label deviation: MM11 (see above).
+
+## PROJECT_TSC at the Red base
+
+`cd dashboard && npx tsc --noEmit`: exit 2, 4 errors, every one from a missing Math export or an unresolved lib/math import:
+- __tests__/math-lesson-schema.test.ts(15,15): TS2305 no exported member 'MathLesson'
+- __tests__/math-lesson-schema.test.ts(517,64): TS2339 Property 'MathLessonSchema' does not exist
+- __tests__/math-package-checks.test.ts(9,8): TS2307 Cannot find module '../lib/math/checks'
+- __tests__/math-package-checks.test.ts(79,30): TS2307 Cannot find module '../lib/math/package'
+
+## Scoped lint at the Red gate
+
+`npx eslint --max-warnings 0 __tests__/math-lesson-schema.test.ts __tests__/math-package-checks.test.ts __tests__/math-package-cli.test.ts __tests__/fixtures/math-fixtures.ts`: exit 0.
+
+## The staged greps before the Red commit
+
+- THAI_GREP (--cached, the paths of plan.md): exit 1, no output. Control: 1 on dashboard/templates/primary_template.html. The handoff folders: grep -rcP prints no line (no file, every count 0).
+- RELEASE_LEAK_CHECK (--cached): first clause exit 1, no output; `git ls-files -- content/math content-internal` empty; track_files: 4; node id grep exit 1, no output; control: 1 match on a scratch file outside the repository.
+- PACKAGE_PATHS: `git ls-files` count 0; `git status --short` count 0; control: 1.

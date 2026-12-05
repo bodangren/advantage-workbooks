@@ -134,7 +134,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## In Progress
 
-- [ ] **Track: Math Advantage P3 Book 1: the Math lesson shape in the workbook schema, the Math package checker, and lesson 1 in English with the Thai slots marked.** *(Created: 2026-12-05)*
+- [~] **Track: Math Advantage P3 Book 1: the Math lesson shape in the workbook schema, the Math package checker, and lesson 1 in English with the Thai slots marked.** *(Created: 2026-12-05)*
   *Link: [./tracks/math_p3_b1_lesson1_20261205/](./tracks/math_p3_b1_lesson1_20261205/)*
   *Status: in progress (PM card 2026-12-05 14:40)*
   *Light gates: one Red/Green round per phase, one review pass and a closeout. Only a wrong-output finding blocks; every other finding goes to measure/tech-debt.md. The shape holds the 12 steps of decision M2, as additions only, so the Primary shape and the Science shape stay byte-unchanged. The Mastery release math-th-primary-20261205-r01 stays internal, the Thai slots stay marked, the Thai draft for Daniel is a later card, and no release id goes into a tracked file.*
