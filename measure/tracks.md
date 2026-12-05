@@ -137,9 +137,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 - [~] **Track: Storytime test flake: the R2-15 and R1-7 Playwright capture fault that breaks the full suite.** *(Created: 2026-12-05)*
   *Link: [./tracks/storytime_test_flake_20261205/](./tracks/storytime_test_flake_20261205/)*
 
-- [x] **Track: Science Advantage P3 Book 1 lesson 1 look: two full-colour mock spreads for Daniel's look pick.** *(Created: 2026-12-05)* *(Completed: 2026-12-05)*
-  *Link: [./archive/science_p3_look_20261205/](./archive/science_p3_look_20261205/)*
-
 - [x] **Track: Publisher Font Package**: Package dashboard compile-output fonts for publisher handoff. *(Completed: 2026-05-06)*
   *Link: [./archive/font_package_20260506/](./archive/font_package_20260506/)*
 
@@ -208,6 +205,11 @@ This file tracks all major tracks for the project. Each track has its own detail
   *No strategy line names a dashboard restyle. Reopen on a PM request.*
 
 ## Archived Tracks
+
+- [x] **Track: Science Advantage P3 Book 1 lesson 1 look: two full-colour mock spreads for Daniel's look pick.** *(Completed: 2026-12-05)*
+  *Link: [./archive/science_p3_look_20261205/](./archive/science_p3_look_20261205/)*
+  *Science Advantage P3 Book 1 lesson 1 look: two full-colour mock spreads for Daniel's look pick. Spread 1 is the opening spread, steps 1 to 4. Spread 2 is the investigate and record spread, steps 5 to 7. The look conventions are the ones of a write-in primary science activity book: a big opening picture with one question; a guide character from the Advantage cast; few words per page and body type of at least 14 pt; real pictures, never a placeholder; colour-coded step bands with icons (observe, predict, test, record); big write-in boxes; drawing boxes; label-the-picture and tick tables; numbered picture steps for the investigation; a small vocabulary box with pictures; a smiley self-check at the end; the answer key moves to the teacher book. The look check gains three blocking rules: a placeholder picture, a missing picture, and body text under 14 pt. The two spreads go to the PM, and Daniel picks the look.*
+  *Note: Light card (PM card of 2026-12-05 06:20): no spec, no review, no gates and no final acceptance. Two results: the opening spread for steps 1 to 4 and the investigate and record spread for steps 5 to 7, each a 5-page PDF with its 5 page images. The two PDFs and the 10 page images sit in the Drive folder 2026-12-05 Science P3 Book 1 lesson 1 look mock spreads: https://drive.google.com/drive/folders/1MgXvhTAiLx4QuQS2ap-ZG0VJTVRP0ubF. The look check holds 11 blocking rules: the 8 rules of the archived set 7.8.2 and 3 new rules for a placeholder picture, a missing picture file and body text under 14 pt. Four items stay open: the look pick waits for Daniel; Forge owes 10 pictures; the smiley self-check of step 12 sits outside the two spreads; two reading pages of spread 1 hold 87 and 92 body words against the guide of 80, because the reading passage holds 153 words. The closeout manifest and the closeout result sit in measure/runs/science_p3_look_20261205/.*
 
 - [x] **Track: Science Advantage P3 Book 1: the Science lesson shape (12 steps: 8 English + 4 inquiry) and lesson 1, bilingual Thai-first, tagged to Mastery sci-th-primary-20261203-r01.** *(Completed: 2026-12-05)*
   *Link: [./archive/science_p3_book1_lesson1_20261204/](./archive/science_p3_book1_lesson1_20261204/)*
