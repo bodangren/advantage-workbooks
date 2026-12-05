@@ -126,3 +126,23 @@ No push happened. The push waits for the publication gate of the PM.
 | `look-spreads.md` | The two output files, the picture of each slot, the word counts and the two findings |
 | `answer-key-placement.md` | Where the answer key lives now and what the teacher book needs |
 | `look-check-rules.md` | The blocking set of the look check, the 11 rules and the 5 notes |
+
+## Where Daniel can see the spreads
+
+The Drive folder: https://drive.google.com/drive/folders/1MgXvhTAiLx4QuQS2ap-ZG0VJTVRP0ubF
+The folder name: `2026-12-05 Science P3 Book 1 lesson 1 look mock spreads`. It sits under the Drive folder `Asset requests`.
+The folder holds 12 files: 2 PDFs and 10 page images.
+
+| File | sha256 |
+|---|---|
+| `spread-1-opening.pdf` | `7c24b657fa63196b641eace15be99e45f7d9ae7c3e392f033a7ea64b57d00b26` |
+| `spread-2-investigate.pdf` | `b5eefe0f81652e14aa8fca57eef9468d6f289d9cda062717db8e1a7271bbb683` |
+
+The two page-image folders on this machine, and the names their images carry in Drive:
+
+| Folder | The images in Drive |
+|---|---|
+| `~/Desktop/handoff/science-p3-b1/look/spread-1-opening/` | `spread-1-opening-page-1.png` to `spread-1-opening-page-5.png` |
+| `~/Desktop/handoff/science-p3-b1/look/spread-2-investigate/` | `spread-2-investigate-page-1.png` to `spread-2-investigate-page-5.png` |
+
+The upload came from the copy in `~/Desktop/handoff/science-p3-b1/look-handoff/`. The originals stayed in place.
