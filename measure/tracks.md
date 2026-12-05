@@ -134,9 +134,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## In Progress
 
-- [~] **Track: Storytime test flake: the R2-15 and R1-7 Playwright capture fault that breaks the full suite.** *(Created: 2026-12-05)*
-  *Link: [./tracks/storytime_test_flake_20261205/](./tracks/storytime_test_flake_20261205/)*
-
 - [x] **Track: Publisher Font Package**: Package dashboard compile-output fonts for publisher handoff. *(Completed: 2026-05-06)*
   *Link: [./archive/font_package_20260506/](./archive/font_package_20260506/)*
 
@@ -162,7 +159,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 - [ ] **Track: Science Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-05)*
   *Link: [./tracks/science_p3_book1_lessons_2_14_20261205/](./tracks/science_p3_book1_lessons_2_14_20261205/)*
   *Status: shelved, not done (PM 2026-12-05)*
-  *Replaced by the look card science_p3_look_20261205: Daniel's look review of the lesson 1 PDF (small black type, grey Picture pic-1 placeholders, no colour, the answer key inside the student book) means the lesson look comes first. Reopen when Daniel picks the look. The Phase 1 shared harness (the batch print planner and the look input script) lands first, because the committed Red test at e4de66d2 fails the full suite until its Green fills dashboard/scripts/print/, and that blocks the Storytime test flake gate. The indicator order check is deferred to this card; its design is in test-strategy.md as P1-D13 to P1-D16.*
+  *Replaced by the Science P3 lesson 1 look card, now archived: Daniel's look review of the lesson 1 PDF (small black type, grey Picture pic-1 placeholders, no colour, the answer key inside the student book) means the lesson look comes first. Reopen when Daniel picks the look. The Phase 1 shared harness (the batch print planner and the look input script) lands first, because the committed Red test at e4de66d2 fails the full suite until its Green fills dashboard/scripts/print/, and that blocks the Storytime test flake gate. The indicator order check is deferred to this card; its design is in test-strategy.md as P1-D13 to P1-D16.*
 
 - [ ] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Created: 2026-10-07)*
   *Link: [./tracks/book_covers_20261007/](./tracks/book_covers_20261007/)*
@@ -205,6 +202,11 @@ This file tracks all major tracks for the project. Each track has its own detail
   *No strategy line names a dashboard restyle. Reopen on a PM request.*
 
 ## Archived Tracks
+
+- [x] **Track: Storytime test flake: the R2-15 and R1-7 Playwright capture fault that breaks the full suite.** *(Completed: 2026-12-05)*
+  *Link: [./archive/storytime_test_flake_20261205/](./archive/storytime_test_flake_20261205/)*
+  *Storytime test flake: the R2-15 and R1-7 Playwright capture fault that breaks the full dashboard suite. The cause is renderFamilyCardJpeg in dashboard/scripts/storytime/set-family-pictures.ts: it starts one Chrome per render and takes one clipped screenshot with no retry. This track adds a bounded retry of a transient capture failure (4 attempts, a wait of 500 ms times the attempt), a settle of two animation frames after document.fonts.ready, and no change to the rendered JPEG bytes. The two Storytime test files stay byte-equal. No Storytime content changes.*
+  *Note: Light card closeout. Fix 3e8a9d92 (bounded transient-capture retry with a fresh browser each try, 500 ms times the attempt and a two-animation-frame settle). The full dashboard suite passed twice in a row (246 files and 4452 tests each) with no capture fault. Review A PASS at 863ecd73. Review A F1 to F5 sit in one merged row of measure/tech-debt.md; the 2026-12-04 storytime_print_r1 row is resolved. No push.*
 
 - [x] **Track: Science Advantage P3 Book 1 lesson 1 look: two full-colour mock spreads for Daniel's look pick.** *(Completed: 2026-12-05)*
   *Link: [./archive/science_p3_look_20261205/](./archive/science_p3_look_20261205/)*
