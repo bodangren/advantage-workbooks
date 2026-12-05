@@ -1,0 +1,115 @@
+role_base_sha: e077ab8a2e354e8ede4cc69103bde41576fe01ae
+phase_base_sha: e077ab8a2e354e8ede4cc69103bde41576fe01ae
+track: science_p3_book1_lessons_2_14_20261205
+phase: 1
+role: strategy
+status: complete
+
+TASK
+- Fix the two [W] findings of the plan check of e077ab8a, and apply the two [D] items that close a hole.
+- Then apply the PM decision of 2026-12-05 06:05 and 06:20: the card is replaced and shelved, the Phase 1 Green scope is the committed rows B1 to B7, and the indicator order work moves to a dated deferral line.
+- Keep the light gates and the plan size proportionate. No product code and no lesson content.
+
+THE PLAN CHECK
+- measure/runs/science_p3_book1_lessons_2_14_20261205/spec-review-e077ab8a.json and .log. Verdict: fail, two [W] findings.
+- W1: the PDF/X-1a name carried a leading zero in plan.md and test-strategy.md, while spec.md, all 13 task lines and the lesson 1 file use no leading zero. The gate would have looked for a file that no task writes.
+- W2: the Nth-indicator rule had no check. The checker rows node-ids and indicator-tagged pass when two lessons reuse one indicator or when a lesson takes a wrong but existing indicator.
+
+W1 THE FIX, ONE NAME FORM
+- The PDF/X-1a file of lesson N is Science-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf, where N is 2 to 14 with no leading zero, because the lesson 1 file carries none.
+- The package file stays sNN.json with two digits, from s02.json to s14.json, because that is the lesson 1 form.
+- Changed in plan.md: the definitions line (<pdf-NN> became <pdf-N>), the PDF_PATHS row, the PRINT_COMPILE row and the LOOK_CHECK row.
+- Changed in test-strategy.md: P1-D3, the PDF_PATHS guard of section 3.7, and the print compile of section 4.2.
+- P1-D7 now holds one table of every artifact name, so no gate can use another form.
+- spec.md already agrees and was left alone. The lesson task lines already agree and their PDF names were left alone.
+- No Lesson-NN and no pdf-NN remain in the two files.
+
+THE PM DECISION OF 2026-12-05
+- Daniel's look review of the lesson 1 PDF found the pages not engaging enough for a primary science book: small black type, grey "Picture pic-1" placeholders, no colour, and the answer key inside the student book.
+- The PM replaced this card. The new light card science_p3_look_20261205 comes first and it picks the look. This track is shelved after its Phase 1 harness lands, and it reopens when Daniel picks the look.
+- The harness lands now, so the committed Red test stops failing the full suite.
+- The dated notes sit on the Phase 1 heading area of plan.md.
+
+THE DATED DEFERRAL LINE
+- "Deferral 2026-12-05. The indicator order work is not Phase 1 scope. It moves to the reopened lessons card, because it belongs to the lessons card and because the ordered list needs the release, which a Claude route reads. The three parts are the Claude pre-flight task that writes the ordered P3 indicator list to ~/Desktop/handoff/science-p3-b1/topics/p3-indicator-order.txt, the --order <file> flag on dashboard/scripts/print/make-science-lessons-pdf.ts, and the Red rows B8 and B9 with the mutants MB12 to MB16. The design stays in test-strategy.md as the decisions P1-D13 to P1-D16. The gate row and the lesson template step return with the card. The command of the order check is cd dashboard && npx tsx scripts/print/make-science-lessons-pdf.ts --packages ~/Desktop/handoff/science-p3-b1/package --order ~/Desktop/handoff/science-p3-b1/topics/p3-indicator-order.txt. It writes nothing, it needs no Chrome and no PDF, and it prints indicator_order: ok per lesson."
+- The three task lines of the pre-flight, the Red round 2 and the Green round 2 are out of the plan. The INDICATOR_ORDER gate row is out of the Phase 1 gate table. The lesson template step 4 no longer runs it. The Manual Verification no longer records it.
+
+THE DECISIONS P1-D13 TO P1-D16
+- P1-D13 The indicator order pre-flight. A Claude-route task and the first task of the reopened card, before any lesson task. It reads the release and the real snapshot and writes the ordered P3 indicator ids of strand order to ~/Desktop/handoff/science-p3-b1/topics/p3-indicator-order.txt, one id per line, ASCII, never tracked. The log holds p3_indicators, p3_indicators_after_lesson_1, order_file_sha256 and lessons_that_can_be_written. No id goes into a tracked file or a log.
+- P1-D14 The mechanical indicator order check. The batch print script gains the flag --order <file>. It reads the meta.indicator of each package of --packages and compares it with the entry for its lesson number in the order file. It prints indicator_order: ok for a lesson and indicator_order_result: pass at the end. A wrong indicator prints indicator_order: mismatch, a repeated indicator prints indicator_order: repeated, and a missing entry prints indicator_order: missing. Each case exits non-zero. The check mode needs --packages and --order only, takes no --out, writes nothing, and needs no Chrome and no PDF. It prints the lesson number and the label, never an id.
+- P1-D15 The Red round 2 rows. The Red round 2 of the reopened card extends the existing test file dashboard/__tests__/science-lesson-batch.test.ts with rows B8 and B9 of section 3.3 and the mutants MB12 to MB16 of section 3.4. The order file of the test holds synthetic ids only. The scratch reference gains the same behaviour. The test file does not change after the Red round 2 commit, and the Green round 2 commit does not change it.
+- P1-D16 The lesson count and a shortfall. The pre-flight confirms the lesson count before lesson 2. When p3_indicators_after_lesson_1 is below 13, the lesson tasks stop at the last available indicator, and the card records the shortfall in its closeout note. The count never comes from a tracked file.
+
+THE PHASE 1 GREEN SCOPE
+- Exactly the committed Red rows B1 to B7 of dashboard/__tests__/science-lesson-batch.test.ts, from the Red commit e4de66d2.
+- B1: the lesson list of the card holds the numbers 2 to 14, in order, with no gap and no repeat.
+- B2: a synthetic package of any lesson of the list passes the checker with 0 FAIL, and the counts hold steps: 12, unknown_ids: 0, thai_chars: 0.
+- B3: the batch print script plans one PDF/X-1a output per package, in lesson order, and the name of each planned output holds the number of its lesson.
+- B4: the batch print script refuses an output path inside the repository, exits non-zero, and writes nothing.
+- B5: the batch print script refuses a package whose file number differs from its meta lesson number, exits non-zero, and writes nothing.
+- B6: the look input script lists one image per page, in order, and refuses an output path inside the repository.
+- B7: the harness files hold no node id outside the synthetic sci.test. grammar.
+- The Green role adds only dashboard/scripts/print/make-science-lessons-pdf.ts and dashboard/scripts/print/science-look-inputs.ts. It does not add the --order flag, and it does not change the Red test file.
+- The mutants of the Phase 1 scope are MB1 to MB11.
+
+THE RED r2 ROWS FOR THE REOPENED CARD
+- B8: with an order file whose entry for the lesson number of a package holds the indicator of that package, make-science-lessons-pdf.ts --packages <dir> --order <file> exits 0 and prints indicator_order: ok for that lesson.
+- B9: with an order file whose entry for the lesson number of a package holds a different indicator, holds an indicator that another lesson already holds, or holds no entry at all, the same command exits non-zero and prints indicator_order: mismatch, indicator_order: repeated or indicator_order: missing. It writes nothing.
+- The mutants: MB12 ignores the --order flag and prints ok for every package, killed by B9. MB13 compares every package with the first entry of the order file, killed by B8. MB14 compares the package with the entry one position after its lesson number, killed by B8. MB15 passes when the order file holds no entry for a lesson, killed by B9. MB16 passes when the order file holds the same indicator twice, killed by B9.
+
+THE TWO TASK LINES THAT NEEDED A SHA
+- The base task cites the marker commit 1b0e3c4e8ac20b7db99c8f21cc28e3ac9a9a8244.
+- The Red task cites the Red commit e4de66d2c9745a5125ccbef2649d0cb5a45254d3, and it keeps its Red SHA.
+
+PLAN AMENDMENTS
+- The definitions line: <pdf-N> carries no leading zero, and the package keeps two digits.
+- The PDF_PATHS row, the PRINT_COMPILE row and the LOOK_CHECK row: the PDF name without a leading zero.
+- The lesson task template: each lesson task writes measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-NN.log with the labels of its package check, slot list, print compile and look check.
+- All 13 lesson task lines: the log path of that lesson.
+- PROJECT_LINT: the scoped eslint command names the three files of the harness.
+- THAI_GREP: the two new script paths were already in the list.
+- The Manual Verification task: it reads the labels of each lesson from the log of that lesson.
+- The Green task line: the scope is the committed rows B1 to B7, and the indicator order work stays out of it.
+- The dated notes of 2026-12-05 on the Phase 1 heading area, and the dated deferral line.
+
+STRATEGY CHANGES
+- The header records the revision after the plan check and after the PM decision.
+- Section 1.1 holds a new row for the card state.
+- Section 3 holds a dated scope note: the Phase 1 scope is the harness alone, and the Green scope is the committed rows B1 to B7.
+- P1-D3 and P1-D7 hold the W1 name fix. P1-D13 to P1-D16 hold the deferred design, with a lead-in that names the deferral.
+- Section 3.3 marks rows B8 and B9 as deferred. Section 3.4 marks the mutants MB12 to MB16 as deferred.
+- Section 3.5 holds the mutant range MB1 to MB11 and the Red SHA of this card.
+- Section 3.6 holds the change window of the Phase 1 scope and the deferral of the two later rounds.
+- Section 3.7 marks the INDICATOR_ORDER guard row as deferred.
+- Section 3.8 marks the order check as a task of the reopened card.
+- Section 3.13, 3.14 and 3.15 mark the deferred rows, the deferred proof and the deferred routes.
+- Section 3.16 holds the captured phase base e077ab8a and the rule that the fix lands inside the phase, so the base does not move.
+- Section 4.2 holds the PDF name. Section 5 marks the INDICATOR_ORDER row as deferred.
+
+CHECKS RUN BY THIS ROLE
+- Thai counts: plan.md 0, test-strategy.md 0, this log 0.
+- The node id clause of RELEASE_LEAK_CHECK over the track folder at HEAD: exit 1, no output.
+- track_files over the track folder: 4, above 0.
+- The control of the second clause on the archived lesson 1 spec: a count of 6, above 0.
+- A grep over the two files for Lesson-NN and pdf-NN: no hit.
+- A grep over the two files for INDICATOR_ORDER: the hits sit in the strategy only, in the deferred design, and in the dated deferral of the plan.
+- No vitest run. This role writes no code.
+
+KNOWN FAILURES
+- none
+
+TECH DEBT LEFT OPEN
+- The other [D] items of the plan check stay open as tech debt: the phase-end gate, the capacity rate wording, the two harness scripts with no caller, the per-lesson repeat render, the RELEASE_VERIFY caller, the task count in metadata.json, the grade 3 claim in spec.md F3, and the look file text rule in plan.md.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: science_p3_book1_lessons_2_14_20261205
+phase: 1
+commits: records-this-commit
+tests_run: none (this role writes no code); guard probes: Thai count 0 in all three files, the node id clause of RELEASE_LEAK_CHECK exit 1 with no output over the track folder, track_files 4, the archived control 6, no Lesson-NN or pdf-NN left in the two files
+files_changed: measure/tracks/science_p3_book1_lessons_2_14_20261205/test-strategy.md, measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md, measure/runs/science_p3_book1_lessons_2_14_20261205/strategy-p1-fix-e077ab8a.log
+plan_updates: the PDF name without a leading zero in the definitions line, the PDF_PATHS row, the PRINT_COMPILE row and the LOOK_CHECK row; the dated notes of 2026-12-05 on the Phase 1 heading area for the replaced and shelved card; the dated deferral line of 2026-12-05 for the indicator order work; the INDICATOR_ORDER gate row, the lesson template step 4 and the Manual Verification entry of that check are out of the Phase 1 scope; the per-lesson log path lesson-NN.log in the template and in all 13 lesson task lines; the scoped PROJECT_LINT file list; the Green task line names the committed rows B1 to B7 as its scope; the two done task lines carry the commits 1b0e3c4e and e4de66d2
+known_failures: none
+handoff: The two [W] findings of the plan check of e077ab8a are fixed, and the PM decision of 2026-12-05 is applied. W1 gives one name form: the PDF/X-1a file of lesson N is Science-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf with no leading zero, because the lesson 1 file carries none, and the package file stays sNN.json with two digits. P1-D7 of the strategy now holds one table of every artifact name, and no Lesson-NN or pdf-NN remains in plan.md or test-strategy.md. The card is shelved: Daniel's look review of the lesson 1 PDF found small black type, grey Picture pic-1 placeholders, no colour and the answer key inside the student book, so the PM replaced this card, the new light card science_p3_look_20261205 comes first, and this track reopens when Daniel picks the look. The dated notes of 2026-12-05 sit on the Phase 1 heading area of plan.md. The Phase 1 Green scope is exactly the committed Red rows B1 to B7 of dashboard/__tests__/science-lesson-batch.test.ts from the Red commit e4de66d2: B1 the lesson list holds 2 to 14 in order with no gap and no repeat, B2 a synthetic package of any lesson of the list passes the checker with 0 FAIL and the counts steps: 12, unknown_ids: 0, thai_chars: 0, B3 the batch print script plans one PDF/X-1a output per package in lesson order and each name holds its lesson number, B4 the batch print script refuses an output path inside the repository, B5 it refuses a package whose file number differs from its meta lesson number, B6 the look input script lists one image per page in order and refuses an output path inside the repository, and B7 the harness files hold no node id outside the synthetic sci.test. grammar. The Green role adds only the two new scripts, it does not add the --order flag, and it does not change the Red test file. The mutants of the Phase 1 scope are MB1 to MB11. The dated deferral line reads: the indicator order work is not Phase 1 scope, it moves to the reopened lessons card because it belongs to the lessons card and because the ordered list needs the release, which a Claude route reads. The three parts are the Claude pre-flight task, the --order <file> flag on the batch print script, and the Red rows B8 and B9 with the mutants MB12 to MB16. The design stays in test-strategy.md as the decisions P1-D13 to P1-D16: P1-D13 the pre-flight, a Claude-route task and the first task of the reopened card, writes the ordered P3 indicator ids of strand order to ~/Desktop/handoff/science-p3-b1/topics/p3-indicator-order.txt, one id per line, ASCII and never tracked, and its log holds p3_indicators, p3_indicators_after_lesson_1, order_file_sha256 and lessons_that_can_be_written only. P1-D14 the order check, the flag --order <file> on the batch print script, compares the meta.indicator of each package with the entry for its lesson number, prints indicator_order: ok per lesson and indicator_order_result: pass at the end, and prints indicator_order: mismatch, indicator_order: repeated or indicator_order: missing with a non-zero exit; it takes no --out, writes nothing, needs no Chrome and no PDF, and prints no id. P1-D15 the Red round 2 of the reopened card extends the existing test file with rows B8 and B9 and the mutants MB12 to MB16, and the scratch reference gains the same behaviour. P1-D16 the pre-flight confirms the lesson count before lesson 2, and below 13 remaining indicators the lesson tasks stop at the last available one and the card records the shortfall in its closeout note. The Red r2 rows for the reopened card are B8, a package whose indicator equals the entry for its lesson number gives indicator_order: ok and exit 0, and B9, a wrong, a repeated or a missing indicator gives a non-zero exit and a clear label and writes nothing, with the mutants MB12 ignores the flag, MB13 compares with the first entry, MB14 compares one position after the lesson number, MB15 passes when an entry is missing, and MB16 passes when an indicator repeats. The two done task lines now carry their commits: the base task cites 1b0e3c4e8ac20b7db99c8f21cc28e3ac9a9a8244 and the Red task cites e4de66d2c9745a5125ccbef2649d0cb5a45254d3. The phase_base_sha capture point is unchanged: the Phase 1 base stays e077ab8a2e354e8ede4cc69103bde41576fe01ae, this fix lands inside the phase, and every commit of the phase sits in e077ab8a..HEAD. The other [D] items of the plan check stay open as tech debt: the phase-end gate, the capacity rate wording, the two harness scripts with no caller, the per-lesson repeat render, the RELEASE_VERIFY caller, the task count in metadata.json, the grade 3 claim in spec.md F3, and the look file text rule in plan.md.
+END_MEASURE_AGENT_RESULT

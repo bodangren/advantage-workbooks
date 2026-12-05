@@ -1,6 +1,6 @@
 # Test strategy: Science Advantage P3 Book 1, lessons 2 to 14, in English with the Thai slots marked
 
-Track: `science_p3_book1_lessons_2_14_20261205`. Written 2026-12-05. Runner: Vitest 5.1 in `dashboard/`. This file covers the shared harness of Phase 1 (section 3) and the per-lesson checks of every lesson task (section 4).
+Track: `science_p3_book1_lessons_2_14_20261205`. Written 2026-12-05. Revised 2026-12-05 after the plan check of `e077ab8a`, which found two wrong-output defects, and after the PM decision of 2026-12-05, which shelved the card behind a look pick. Runner: Vitest 5.1 in `dashboard/`. This file covers the shared harness of Phase 1 (section 3) and the per-lesson checks of every lesson task (section 4).
 
 The PM light gates apply (PM card of 2026-12-05 04:05, plan.md line 3). One Red/Green round for the shared harness, then one content task per lesson with its package check, print compile and look check, one review pass at the end of the card, and a closeout. Only a wrong-output finding blocks the card. All other findings go to `measure/tech-debt.md`.
 
@@ -22,6 +22,8 @@ No test count is pinned in `plan.md`. Where this file says "the Red role chooses
 | New npm dependency | None allowed in any phase. |
 | Thai in files | 0 in every file this track commits. Thai in a test comes from code points in memory. |
 | Routes | Every lesson task is Claude, because a lesson reads the release topic and writes the marked Thai slots. The harness tasks are any, because their fixtures are synthetic and ASCII. |
+| Plan check | The spec review of `e077ab8a` found two wrong-output defects: the PDF name with a leading zero, and no check of the Nth-indicator rule. This revision fixes both. | `measure/runs/science_p3_book1_lessons_2_14_20261205/spec-review-e077ab8a.json` |
+| Card state | The PM replaced this card on 2026-12-05. The card waits for a look pick, the new light card `science_p3_look_20261205` comes first, and this track reopens after its Phase 1 harness lands. | the dated notes of `plan.md`, Phase 1 |
 
 ### 1.2 Phase map, risk, and review applicability
 
@@ -66,6 +68,8 @@ The list is the base of the lint gate of this card. The Storytime card of 2026-1
 
 Phase 1 holds one Red/Green round for the harness, then one lesson task for each of lessons 2 to 6. The harness is the only automated check of the batch print and look tooling that all 13 lessons of the card use. A batch tool that writes into the repository publishes real lesson data. The risk of this phase is `medium`, as section 1.2 holds.
 
+**Scope note 2026-12-05.** The PM replaced this card, because Daniel's look review of the lesson 1 PDF found the pages not engaging enough for a primary science book. The new light card `science_p3_look_20261205` comes first. This track is shelved after its Phase 1 harness lands, and it reopens when Daniel picks the look. The Phase 1 scope is therefore the harness alone, and the Green scope is exactly the committed rows B1 to B7. The lesson tasks of every phase wait for the reopening. The indicator order work is deferred with them, as P1-D13 to P1-D16 and as the dated deferral of `plan.md`.
+
 ### 3.1 Probe facts (measured 2026-12-05, HEAD `00592306`; source reads and folder listings only)
 
 | Fact | Value | Source |
@@ -98,7 +102,7 @@ Phase 1 holds one Red/Green round for the harness, then one lesson task for each
 
 **P1-D2 The lesson list.** Default: one exported constant `SCIENCE_LESSON_NUMBERS` in the batch print script. It holds the numbers 2 to 14 in order. The constant is the only list of the card, so a lesson cannot drop out of the batch by accident. The CLI prints it with `--list`, so the test reads it as a black box.
 
-**P1-D3 The batch print script contract.** Default: `make-science-lessons-pdf --list` and `make-science-lessons-pdf --packages <dir> --out <dir> [--dry-run]`. `--list` prints the lesson numbers, one per line, and exits 0. The plan mode prints one line per package of the folder, in lesson order, and writes nothing. Each planned line holds `lesson`, `package`, `chrome_out` and `pdfx_out`. The real run writes `chrome/sNN.pdf` and `Science-Advantage-P3-Book-1-Lesson-NN_PDFX-1a.pdf` per package through the two existing print scripts. It prints one summary line per lesson with the page count and the sha256. The lesson number of a package comes from `meta.lesson_number`, and the number in the file name must equal it. The script refuses an `--out` path inside the repository, and it prints no lesson text and no node id.
+**P1-D3 The batch print script contract.** Default: `make-science-lessons-pdf --list` and `make-science-lessons-pdf --packages <dir> --out <dir> [--dry-run]`. `--list` prints the lesson numbers, one per line, and exits 0. The plan mode prints one line per package of the folder, in lesson order, and writes nothing. Each planned line holds `lesson`, `package`, `chrome_out` and `pdfx_out`. The real run writes `chrome/sNN.pdf` and `Science-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf` per package through the two existing print scripts. The PDF name carries no leading zero, because the lesson 1 file carries none. The script prints one summary line per lesson with the page count and the sha256. The lesson number of a package comes from `meta.lesson_number`, and the number in the file name must equal it. The script refuses an `--out` path inside the repository, and it prints no lesson text and no node id.
 
 **P1-D4 The look input script contract.** Default: `science-look-inputs <pdf> --out <dir> [--pages <n> --dry-run]`. The real run reads the page count with `pdfinfo` and writes the images with `pdftoppm` at 110 dpi into `--out`. It prints one line per page with the page number and the image path. The image names are `page-<n>.png`. The plan mode takes `--pages <n>` with `--dry-run`, prints the same lines for that count, and writes nothing. The script accepts `--pages` only with `--dry-run`. It refuses an `--out` path inside the repository, and it never reads the text of the PDF.
 
@@ -106,7 +110,18 @@ Phase 1 holds one Red/Green round for the harness, then one lesson task for each
 
 **P1-D6 The internal slot list.** Default: `~/Desktop/handoff/science-p3-b1/slots/sNN.txt`, where NN is the lesson number with a leading zero. The orchestrator writes it only after the package check of that lesson passes. It stays outside the repository.
 
-**P1-D7 The PDF and the look check file names.** Default: the PDF/X-1a file of lesson N is `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf`. The look check file of lesson N is `measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-N.md`. The look check file is the one tracked file of a lesson, and it holds no lesson text and no node id.
+**P1-D7 The PDF and the look check file names.** Default: one name form per artifact, and every gate, task line and file uses it.
+
+| Artifact | Name | Form |
+|---|---|---|
+| The package of lesson N | `~/Desktop/handoff/science-p3-b1/package/sNN.json` | NN with two digits, from `s02.json` to `s14.json`. |
+| The slot list of lesson N | `~/Desktop/handoff/science-p3-b1/slots/sNN.txt` | NN with two digits. |
+| The Chrome PDF of lesson N | `~/Desktop/handoff/science-p3-b1/pdf/chrome/sNN.pdf` | NN with two digits. |
+| The PDF/X-1a file of lesson N | `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf` | N with no leading zero, from 2 to 14. |
+| The look check file of lesson N | `measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-N.md` | N with no leading zero. |
+| The log of lesson N | `measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-NN.log` | NN with two digits. |
+
+The PDF name carries no leading zero, because the lesson 1 file carries none. The look check file is the one tracked file of a lesson, and it holds no lesson text and no node id.
 
 **P1-D8 The node id rule.** Default: no tracked file of this track holds a real node id and no lesson text. The second clause of `RELEASE_LEAK_CHECK` is the guard, and it runs over the track folder after every phase commit. The harness files sit outside that folder, so row B7 of section 3.3 covers them.
 
@@ -117,6 +132,16 @@ Phase 1 holds one Red/Green round for the harness, then one lesson task for each
 **P1-D11 The Thai slot rule.** Default: the `th` field comes first in every bilingual field, and every `th` holds a `[TH: <hint>]` marker. The hint runs 2 to 8 English words and names the role of the Thai line. It is not a translation. The package holds 0 Thai characters.
 
 **P1-D12 The answer reference rule.** Default: step 7 holds `answer_option_id`, which names one option of its question. Step 9 holds `definition_order`, a permutation of the match ids, and `answer_word`, an entry of `word_bank`. Step 11 holds `model_answer`. Steps 5, 6, 8 and 10 hold `answer`, which is a model or the flag `open`.
+
+**P1-D13 to P1-D16 are the design of the reopened lessons card.** They are deferred from Phase 1 on 2026-12-05, and the dated deferral sits in `plan.md`. The Green role of Phase 1 implements the committed rows B1 to B7 only.
+
+**P1-D13 The indicator order pre-flight.** Default: a Claude-route task, the first task of the reopened card, before any lesson task. It reads the release and the real snapshot, and it writes the ordered P3 indicator ids of strand order to `~/Desktop/handoff/science-p3-b1/topics/p3-indicator-order.txt`, one id per line, ASCII, never tracked. The log holds labels and counts only: `p3_indicators`, `p3_indicators_after_lesson_1`, `order_file_sha256` and `lessons_that_can_be_written`. No id goes into a tracked file or a log.
+
+**P1-D14 The mechanical indicator order check.** Default: the batch print script gains the flag `--order <file>`. With the flag, the script reads the `meta.indicator` of each package of `--packages` and compares it with the entry for its lesson number in the order file. It prints `indicator_order: ok` for a lesson, and it prints `indicator_order_result: pass` at the end. A wrong indicator prints `indicator_order: mismatch`, a repeated indicator prints `indicator_order: repeated`, and a missing entry prints `indicator_order: missing`. Each case exits non-zero. The check mode needs `--packages` and `--order` only. It takes no `--out`, writes nothing, and needs no Chrome and no PDF. The script prints the lesson number and the label, never an id.
+
+**P1-D15 The Red round 2 rows.** Default: the Red round 2 extends the existing test file `dashboard/__tests__/science-lesson-batch.test.ts` with rows B8 and B9 of section 3.3 and the mutants MB12 to MB16 of section 3.4. The order file of the test holds synthetic ids only. The scratch reference gains the same behaviour. The test file does not change after the Red round 2 commit, and the Green round 2 commit does not change it.
+
+**P1-D16 The lesson count and a shortfall.** Default: the pre-flight confirms the lesson count before lesson 2. When `p3_indicators_after_lesson_1` is below 13, the lesson tasks stop at the last available indicator, and the card records the shortfall in its closeout note. The count never comes from a tracked file.
 
 ### 3.3 The Red rows
 
@@ -131,6 +156,10 @@ One new file: `dashboard/__tests__/science-lesson-batch.test.ts`. The Red role w
 | B5 | The same command refuses a package whose file number differs from its `meta.lesson_number`, exits non-zero, and writes nothing. |
 | B6 | `science-look-inputs.ts <pdf> --out <dir> --pages 3 --dry-run` prints 3 image paths in order, named `page-1.png` to `page-3.png`, and the folder sits outside the repository. The same command with an `--out` path inside the repository exits non-zero and writes nothing. |
 | B7 | The harness files hold no node id of the grammar `sci.<segment>.<segment>`, except the synthetic ids that start with `sci.test.`. The row scans this test file and the two new scripts. |
+| B8 | With an order file whose entry for the lesson number of a package holds the indicator of that package, `make-science-lessons-pdf.ts --packages <dir> --order <file>` exits 0 and prints `indicator_order: ok` for that lesson. |
+| B9 | With an order file whose entry for the lesson number of a package holds a different indicator, holds an indicator that another lesson already holds, or holds no entry at all, the same command exits non-zero and prints `indicator_order: mismatch`, `indicator_order: repeated` or `indicator_order: missing`. It writes nothing. |
+
+Rows B8 and B9 are deferred to the reopened card on 2026-12-05, as P1-D15. They are not part of the Phase 1 scope, and the Green role of Phase 1 does not implement them. They extend the same test file, and they use the same helpers. The order file of the test holds synthetic ids only, and it sits in a temp folder.
 
 Every count in a row is read from a labeled line and parsed as a labeled integer. A pattern that matches any digit is banned (A3).
 
@@ -153,14 +182,21 @@ Each mutant is a change to the scratch reference implementation of the harness. 
 | MB9 | The look input script drops the last page. | B6 |
 | MB10 | The look input script writes its image folder inside the repository. | B6 |
 | MB11 | The harness holds one node id outside the `sci.test.` grammar. | B7 |
+| MB12 | The script ignores the `--order` flag and prints `indicator_order: ok` for every package. | B9 |
+| MB13 | The script compares every package with the first entry of the order file. | B8 |
+| MB14 | The script compares the package with the entry one position after its lesson number. | B8 |
+| MB15 | The script passes when the order file holds no entry for a lesson. | B9 |
+| MB16 | The script passes when the order file holds the same indicator twice. | B9 |
+
+The mutants MB12 to MB16 are deferred to the reopened card on 2026-12-05. The Phase 1 scope is the mutants MB1 to MB11.
 
 ### 3.5 The proof protocol
 
 1. The Red commit holds the new test file and no other change to the product tree.
 2. At the Red base, `RED_TEST_COMMAND` exits 1, and the first failure names a missing export or a missing command of the harness.
 3. The reference proof: a scratch implementation of the harness, outside the repository, passes every row. The proof prints one label per row.
-4. The mutant proof: each mutant MB1 to MB11 is applied to the scratch copy in turn, and the matching row fails. The proof prints one line per mutant.
-5. The Red file does not change between the Red commit and the Green commit: `git diff --stat <red_sha> HEAD -- dashboard/__tests__/science-lesson-batch.test.ts` prints nothing.
+4. The mutant proof: each mutant MB1 to MB11 is applied to the scratch copy in turn, and the matching row fails. The proof prints one line per mutant. The mutants MB12 to MB16 come with the reopened card.
+5. The Red file does not change between the Red commit and the Green commit of the same round: `git diff --stat <red_sha> HEAD -- dashboard/__tests__/science-lesson-batch.test.ts` prints nothing. The Red commit of this card is `e4de66d2`, and the Phase 1 Green commit does not change the file.
 6. At the Green head, `GREEN_TEST_COMMAND` exits 0 with 0 skipped.
 
 ### 3.6 The commands, the window, and the excludes
@@ -174,9 +210,10 @@ The command window runs exactly one test file. It excludes the rest of the suite
 
 The change window and its excludes:
 
-- The Red role adds only `dashboard/__tests__/science-lesson-batch.test.ts`.
+- The Red role adds only `dashboard/__tests__/science-lesson-batch.test.ts`. Its commit of this card is `e4de66d2`.
 - The Green role adds only `dashboard/scripts/print/make-science-lessons-pdf.ts` and `dashboard/scripts/print/science-look-inputs.ts`.
-- Neither role changes the Red file, the contract files of section 3.10, `dashboard/package.json`, `dashboard/package-lock.json`, or a file of another track.
+- Neither role changes the Red file of its round, the contract files of section 3.10, `dashboard/package.json`, `dashboard/package-lock.json`, or a file of another track.
+- The Red round 2 and the Green round 2 of the indicator order work are deferred to the reopened card, as P1-D15.
 - The inner loop of a role runs `npx vitest run --changed <role_base_sha> __tests__/science-lesson-batch.test.ts` in `dashboard/`. The test reads files with `fs`, so the file name must stay in the command.
 - `TMPDIR` is `/home/daniebo/.cache/tmp` for every run of the phase.
 
@@ -192,7 +229,8 @@ Each guard has a control that must trip. A guard without a control is not a guar
 | `THAI_GREP` | Repo root. The command of `plan.md` with the two new script paths added. Pass: exit 1 and no output. A pathspec error exits 128, so the guard fails on any exit other than 1. The `--cached` flag goes right after `git grep`. | The same command with `-c` on `dashboard/templates/primary_template.html` prints a count of 1 or more. |
 | The handoff Thai counts | `LC_ALL=C.UTF-8 grep -rcP '[\x{0E00}-\x{0E7F}]' ~/Desktop/handoff/science-p3-b1/package ~/Desktop/handoff/science-p3-b1/topics ~/Desktop/handoff/science-p3-b1/slots`. The log holds one labeled count per folder. Every count is 0. | The same command with `-c` on a file of the release holds Thai. The count is above 0, so the probe can see a hit. |
 | `PACKAGE_PATHS` | Orchestrator environment, Claude route. The package of lesson N is `~/Desktop/handoff/science-p3-b1/package/sNN.json`. The log holds `package_path`, `package_exists: yes`, `package_bytes: <n>` and `package_tracked: 0`. The tracked count comes from `git ls-files -- '*.json'` piped to a count of the names that hold `sNN.json`. | The same tracked-count probe on `measure/tracks/science_p3_book1_lessons_2_14_20261205/metadata.json` prints a count of 1 or more. |
-| `PDF_PATHS` | Orchestrator environment, Claude route. The PDF of lesson N is `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-NN_PDFX-1a.pdf`. The log holds `pdf_path`, `pdf_exists: yes`, `pdf_bytes: <n>` and `pdf_tracked: 0`. | The same tracked-count probe on a tracked file of this track prints a count of 1 or more. |
+| `PDF_PATHS` | Orchestrator environment, Claude route. The PDF of lesson N is `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf`, where N carries no leading zero. The log holds `pdf_path`, `pdf_exists: yes`, `pdf_bytes: <n>` and `pdf_tracked: 0`. | The same tracked-count probe on a tracked file of this track prints a count of 1 or more. |
+| `INDICATOR_ORDER` | Orchestrator environment, Claude route. Deferred to the reopened card on 2026-12-05. `npx tsx scripts/print/make-science-lessons-pdf.ts --packages <package folder> --order <order file>` writes nothing and needs no Chrome and no PDF. Pass: exit 0, `indicator_order: ok` for every lesson of the folder, and `indicator_order_result: pass`. A wrong indicator prints `indicator_order: mismatch`, a repeated indicator prints `indicator_order: repeated`, and a missing entry prints `indicator_order: missing`. Each case exits non-zero. The log holds the lesson number and the label, never an id. | The same command on a package whose indicator differs from the entry for its lesson number exits non-zero and names the lesson. |
 | `PROJECT_TESTS` | The full suite in one run, no filter. | A run with the storytime capture fault of the full suite is a fault of that track (`spec.md` F23), not a fault of this card. The log names the fault. |
 | `PROJECT_LINT` | The problem list equals the base list of section 1.3. The scoped eslint of each file this phase adds exits 0 with `--max-warnings 0`. | The scoped eslint of a file with one warning exits non-zero. |
 | `PROJECT_TSC` | Exit 0. | A scratch file with one type error exits non-zero. |
@@ -207,8 +245,12 @@ Every lesson task of this phase runs the same contract. The detail of each step 
 | 1 Find the indicator | Read the release row of the indicator, then write one line of the topic list. | One line in `~/Desktop/handoff/science-p3-b1/topics/lessons-2-14.tsv`, outside the repository. | 4.1, P1-D5 |
 | 2 Write the English package | Write `~/Desktop/handoff/science-p3-b1/package/sNN.json`. | 12 steps in order, the kinds of F2, a slot marker in every `th`, the answer references of P1-D12, and 3 pictures with a `forge_brief`. | 4.1 |
 | 3 Add the node tags | Read the snapshot only. | Every id is in the snapshot, and at least 1 step tags the indicator. | 4.1 |
-| 4 Check the package | `PACKAGE_CHECK`, then `PACKAGE_PATHS`, then `SLOT_LIST`. | Exit 0, 0 FAIL, `steps: 12`, `unknown_ids: 0`, `thai_chars: 0`, `slots` above 0, and `package_tracked: 0`. | 3.7, 4.1 |
+| 4 Check the package | `PACKAGE_CHECK`, then `INDICATOR_ORDER`, then `PACKAGE_PATHS`, then `SLOT_LIST`. | Exit 0, 0 FAIL, `steps: 12`, `unknown_ids: 0`, `thai_chars: 0`, `slots` above 0, `indicator_order: ok`, and `package_tracked: 0`. | 3.7, 4.1 |
 | 5 Compile and look | `PRINT_COMPILE`, then `PDF_PATHS`, then `LOOK_CHECK`. | Every label of section 4.2 holds, `pdf_tracked: 0`, every page is listed, and no blocking finding stays open. | 3.7, 4.2, 4.3 |
+
+Each lesson task writes its labels to `measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-NN.log`, where NN carries two digits. The log holds the labels of the package check, the slot list, the print compile and the look check. It holds no lesson text and no node id. The review pass reads that log, so it never opens a real package.
+
+The indicator of lesson N comes from the order file of the pre-flight task, and `INDICATOR_ORDER` proves it. The pre-flight and the order check return with the reopened lessons card, so neither is a Phase 1 gate. When the pre-flight reports fewer than 13 P3 indicators after the indicator of lesson 1, the lesson tasks stop at the last available indicator, and the card records the shortfall in its closeout note.
 
 The English of a lesson follows P1-D10. The science content stays inside the row of its indicator. The checker proves the form. The content review of section 4.4 is the acceptance test for the meaning.
 
@@ -216,7 +258,7 @@ Every lesson task of this phase must satisfy these guard rows of section 3.7: `P
 
 ### 3.9 Fixtures, mocks, and the live-behavior proof
 
-- **Fixtures:** `dashboard/__tests__/fixtures/science-fixtures.ts` stays unchanged. The Red test builds a package with `buildSciencePackage()`, then sets `meta.lesson_number` and `lesson.lesson_number` to the lesson number under test, and writes the file with `writeSyntheticPackage()`. The snapshot comes from `writeSyntheticSnapshot()`.
+- **Fixtures:** `dashboard/__tests__/fixtures/science-fixtures.ts` stays unchanged. The Red test builds a package with `buildSciencePackage()`, then sets `meta.lesson_number` and `lesson.lesson_number` to the lesson number under test, and writes the file with `writeSyntheticPackage()`. The snapshot comes from `writeSyntheticSnapshot()`. The order file of rows B8 and B9 holds synthetic ids of the `sci.test.` grammar, one per line, and it sits in a temp folder.
 - **Mocks:** none. The test spawns the real scripts as child processes, the pattern of `science-package-cli.test.ts`. No module is stubbed, and no network call runs.
 - **Temp files:** every fixture file goes to a folder made with `fs.mkdtempSync(path.join(os.tmpdir(), ...))`, and the test removes it at the end. The `--out` folder of the batch print script is a temp folder outside the repository. Nothing is written inside the repository.
 - **The look input script** is tested in its plan mode, so the test holds no PDF and no page image.
@@ -235,7 +277,8 @@ Every lesson task of this phase must satisfy these guard rows of section 3.7: `P
 
 **Changed-contract risks.**
 
-- The batch print script adds a new CLI contract. Its flags and its labels are fixed by P1-D3. A lesson task that calls it by another name fails.
+- The batch print script adds a new CLI contract. Its flags and its labels are fixed by P1-D3, and the `--order` flag is fixed by P1-D14. A lesson task that calls it by another name fails.
+- The indicator order file can drift from the topic list. `INDICATOR_ORDER` compares the package with the order file, and the content review reads the release row of the indicator. A wrong indicator stops the card.
 - The lesson list can drift from the plan. Row B1 and the `--list` output catch the drift at the test. The board of `measure/tracks.md` catches it at the plan.
 - A package whose file number differs from its meta lesson number puts a lesson in the wrong file name. Row B5 catches it before any render.
 - The look input script can drift from the look check method. The strategy fixes 110 dpi and the `page-<n>.png` names, and `spec.md` F13 stays the source.
@@ -266,7 +309,7 @@ Every row of section 3.3 and every guard of section 3.7 defends against a named 
 | Id | Class | The defense of Phase 1 | Where |
 |---|---|---|---|
 | A3 | Digit-only as a labeled count | Every count is read from a labeled line and parsed as a labeled integer. The test parses `steps: 12` with an anchored pattern and compares the integer. The look check compares `pages_listed` with `pages` as two labeled integers. A pattern that matches any digit is banned. | B2, 3.7, 3.8, 4.3 |
-| A4 | Vacuous pass on nothing done | Every guard prints a labeled count and passes only on the expected value. The second clause of `RELEASE_LEAK_CHECK` prints `track_files` first, and a count of 0 gives `not applicable`, never `pass`. The `THAI_GREP` guard fails on any exit other than 1, so a pathspec error never passes. Row B1 fails on an empty list. The tracked-count probes of `PACKAGE_PATHS` and `PDF_PATHS` have a control that prints a count above 0. | B1, 3.7 |
+| A4 | Vacuous pass on nothing done | Every guard prints a labeled count and passes only on the expected value. The second clause of `RELEASE_LEAK_CHECK` prints `track_files` first, and a count of 0 gives `not applicable`, never `pass`. The `THAI_GREP` guard fails on any exit other than 1, so a pathspec error never passes. Row B1 fails on an empty list. The tracked-count probes of `PACKAGE_PATHS` and `PDF_PATHS` have a control that prints a count above 0. The indicator order check fails on an order file with no entry for a lesson, and it fails on an empty list. | B1, B8, B9 (deferred), 3.7 |
 | A5 | False-claim text vs test reality | Every log line names its command and the exit code of that command. The lint base list of section 1.3 is copied by one run. The red state of section 3.11 is never called a pass. | 1.3, 3.11 |
 | A6 | Registry-note overstatement | The board entry and the review note name the open findings. A wrong-output finding blocks the card. Every other finding is a debt row. | 3.14, 6 |
 | A7 | Over-broad filter swallowing real hits | The filters of the guards are path globs and code point ranges. The first clause of `RELEASE_LEAK_CHECK` excludes by path, never by English words. The Thai filter is a code point range, not a word list. Each guard has a control that prints a count above 0. | 3.7 |
@@ -279,9 +322,9 @@ Every row of section 3.3 and every guard of section 3.7 defends against a named 
 
 | Review | Applies | Scope of Phase 1 |
 |---|---|---|
-| A (record and spec accuracy) | Yes | The Red log of the harness, the reference proof and the mutants of section 3.4, the guards of section 3.7 with their controls, and the no-hard-coding check of the harness. The harness hard-codes contracts, not data: the 25 row ids and the 12 step ids are contracts, and a real node id or lesson text is data. |
-| Security (B) | Narrow | The output path rule of the batch print script, the image path rule of the look input script, the CLI argument handling, no write inside the repository, and no real data in a committed file or a log. |
-| UX/API (C) | Yes | The lesson list, the file names, the CLI flags, the labels, the exit codes, the `--json` keys and the `--slots` format. |
+| A (record and spec accuracy) | Yes | The Red log of the harness, the reference proof and the mutants of section 3.4, the guards of section 3.7 with their controls, and the no-hard-coding check of the harness. The harness hard-codes contracts, not data: the 25 row ids and the 12 step ids are contracts, and a real node id or lesson text is data. The proof of rows B8 and B9 comes with the reopened card. |
+| Security (B) | Narrow | The output path rule of the batch print script, the image path rule of the look input script, the CLI argument handling, no write inside the repository, and no real data in a committed file or a log. The order file is internal, and the order check prints no id. |
+| UX/API (C) | Yes | The lesson list, the file names, the CLI flags, the labels, the exit codes, the `--json` keys and the `--slots` format. The `--order` flag and its labels are part of the contract. |
 | Adversarial testing | No separate role | The hostile rows are the mutants of section 3.4, and they run in Red. |
 | Browser | No | The harness test opens no browser. The look check is the visual pass over the page images. |
 | Content review | Yes, on a Claude route, in the review pass at the end of the card | Section 4.4. It reads the real packages of lessons 2, 8 and 14. |
@@ -292,8 +335,11 @@ Every row of section 3.3 and every guard of section 3.7 defends against a named 
 |---|---|---|
 | Harness Red | any, family A | Synthetic and ASCII. It opens the spec, the plan, this file, the Science block of `workbook-schema.ts`, `lib/science/*`, the existing Science tests and the fixture module. |
 | Harness Green | any, a family different from Red | The same file rule. The Green role never opens the release folder, a handoff folder or a real package. |
+| Harness Red round 2 | any, a family different from the Green round 2 role | Deferred to the reopened card on 2026-12-05. The order file of the test holds synthetic ids only. |
+| Harness Green round 2 | any, a family different from the Red round 2 role | Deferred to the reopened card on 2026-12-05. The `--order` flag reads a file that the role receives as a path. |
+| The indicator order pre-flight | Claude | Deferred to the reopened card on 2026-12-05. It reads the release and the real snapshot, and it writes the order file in the internal folder. |
 | Lessons 2 to 6 | Claude | Reads the release row of its indicator and writes the real package, the topic list line and the slot list. |
-| `PACKAGE_CHECK`, `SLOT_LIST`, `PACKAGE_PATHS`, `PRINT_COMPILE`, `PDF_PATHS`, `LOOK_CHECK` | Claude | A FAIL detail names real node ids. The slot list holds the lesson text. The page images hold the lesson text. |
+| `PACKAGE_CHECK`, `SLOT_LIST`, `INDICATOR_ORDER`, `PACKAGE_PATHS`, `PRINT_COMPILE`, `PDF_PATHS`, `LOOK_CHECK` | Claude | A FAIL detail names real node ids. The slot list holds the lesson text. The page images hold the lesson text. |
 | The review pass | any independent role | Reads the logs and the committed diff. It never opens a real package. |
 | The content review | Claude | Reads the real packages of the sample. |
 
@@ -301,11 +347,12 @@ A non-Claude role never opens the release folder, a handoff folder, the real sna
 
 ### 3.16 The phase_base_sha capture point
 
-- The orchestrator runs `git rev-parse HEAD` right after the Phase 1 strategy commit lands, with no other commit between.
-- That value is `phase_base_sha` of Phase 1. The orchestrator writes it into the Phase 1 heading as `[phase_base_sha: <sha>]`. It is immutable.
-- The capture comes before the base task of the phase, before the Red role edits a file outside `measure/`, and before any folder under `~/Desktop/handoff/` is created.
+- The Phase 1 base was captured at `e077ab8a2e354e8ede4cc69103bde41576fe01ae`, right after the Phase 1 strategy commit landed, with no other commit between.
+- That value is `phase_base_sha` of Phase 1. The orchestrator wrote it into the Phase 1 heading as `[phase_base_sha: <sha>]`. It is immutable.
+- The fix of the plan check lands inside the phase, so the base does not move. Every commit of this phase sits in `e077ab8a..HEAD`.
+- The capture came before the base task of the phase, before the Red role edited a file outside `measure/`, and before any folder under `~/Desktop/handoff/` was created.
 - The heading edit changes `plan.md` only. It does not move the base.
-- This file holds no phase base value. The role base of the strategy role is `00592306`, which is the base of an inner loop only.
+- The role base of the Red round 2 is the head after the Green round 1 commit. The orchestrator captures it in the same way, and it is separate from the phase base.
 
 ## 4. The per-lesson check design
 
@@ -329,7 +376,7 @@ The run happens in the orchestrator environment, after the package is written. I
 The role reads the real package, so the route is Claude. It never prints PDF text. A scratch script prints labels only.
 
 1. Preflight, with labels: `PACKAGE_CHECK` exit 0 with `result: pass`. `make-science-lesson-pdf.ts <package-NN> --out <chrome pdf> --dry-run` exit 0. `ss -ltn` shows 0 listeners on port 3127.
-2. One heavy-run job runs a scratch script with `set -e`, in `dashboard/`: (a) the print script writes `~/Desktop/handoff/science-p3-b1/pdf/chrome/sNN.pdf`; (b) `make-pdfx.ts` converts it to `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-NN_PDFX-1a.pdf`; (c) `make-pdfx.ts <that file> --check`; (d) the print script writes `chrome/sNN-repeat.pdf`. The folders are outside the repository. No port opens, because Chrome loads a `file://` URL.
+2. One heavy-run job runs a scratch script with `set -e`, in `dashboard/`: (a) the print script writes `~/Desktop/handoff/science-p3-b1/pdf/chrome/sNN.pdf`; (b) `make-pdfx.ts` converts it to `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf`; (c) `make-pdfx.ts <that file> --check`; (d) the print script writes `chrome/sNN-repeat.pdf`. The folders are outside the repository. No port opens, because Chrome loads a `file://` URL.
 3. Labels, each from `pdfinfo`, `pdffonts` and `pdftotext` through a scratch script:
    - `pages: <n>` and `page_size_ok: yes` (every page 595.28 x 807.87 pt within 2 pt, from `pdfinfo -f 1 -l <n> -box`).
    - `chrome_type3: 0` (the Chrome PDF, before conversion), `pdfx_type3: 0`, `pdfx_fonts_embedded: yes`, `make_pdfx_check_exit: 0`.
@@ -373,6 +420,7 @@ Each guard has a control that must trip. A guard without a control is not a guar
 | `SCHEMA_DIFF_GUARD` | The Science contract files did not change in the phase. | The same command over the new batch print script prints a count of 1 or more. |
 | `PACKAGE_PATHS` | The package of the lesson sits in the internal folder and no tracked file holds it. | The same tracked-count probe on a tracked file of this track prints a count of 1 or more. |
 | `PDF_PATHS` | The PDF of the lesson sits in the internal folder and no tracked file holds it. | The same tracked-count probe on a tracked file of this track prints a count of 1 or more. |
+| `INDICATOR_ORDER` | The indicator of each package is the entry for its lesson number in the order file of the pre-flight. Deferred to the reopened card on 2026-12-05. | The same command on a package whose indicator differs from the entry for its lesson number exits non-zero. |
 | `RELEASE_VERIFY` | The snapshot still matches the release. | The same command with a copy of the release that holds one changed id exits 1. |
 | `PACKAGE_CHECK` | The package of the lesson has no FAIL row. | The same command on a copy of the package with one step removed exits 1 and names the step. |
 | `SLOT_LIST` | The slot list of the lesson holds one line per bilingual field, and no Thai. | The same command on a package with one Thai code point exits 1 and prints nothing. |
