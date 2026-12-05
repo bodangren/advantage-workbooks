@@ -4,6 +4,9 @@
   "role": "closeout",
   "date": "2026-12-05",
   "pre_closeout_head": "8b0b121ee0bf86d4cfce1f4feca94387a9ea7ce9",
+  "closeout_commit": "124f512a483b99ddc142af359c0944b06bb00584",
+  "closeout_commit_subject": "measure: close and archive the Science P3 look v2 card (track_id: science_p3_look_v2_20261205)",
+  "closeout_commit_note": "The closeout commit holds the archive move, the metadata change, the manifest, the run files and the board row. The index held only the paths of this card, so the board row change of the other track stayed out of it.",
   "audits": {
     "final_acceptance": {
       "result_file": null,
@@ -112,7 +115,8 @@
     "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track science_p3_look_v2_20261205",
     "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py audit-result --file measure/runs/science_p3_look_v2_20261205/closeout-8b0b121e.json --role closeout",
     "grep -cP for the range U+0E00 to U+0E7F on every file of this closeout (all 0)",
-    "git add by explicit path; git commit -m 'measure: close and archive the Science P3 look v2 card (track_id: science_p3_look_v2_20261205)'"
+    "git add by explicit path; git commit -m 'measure: close and archive the Science P3 look v2 card (track_id: science_p3_look_v2_20261205)'",
+    "git commit -m 'measure: close and archive the Science P3 look v2 card (track_id: science_p3_look_v2_20261205)' -> 124f512a"
   ],
   "metadata": {
     "status": "done",
@@ -141,7 +145,8 @@
   "record_fixes": [
     "The 5 task lines of the archived plan.md now name the commit of their result: 56bf52ae on each line. The closeout checker reads the commit on the task line, so the SHA sits on the line and not only in the evidence line under it. The evidence lines stayed as they were.",
     "The metadata file of the archive holds status done, the completed date 2026-12-05, completed_at, the new updated_at, actual_tasks 5 and the closeout note.",
-    "The board row of this card moved from the In Progress section to the top of the Archived Tracks section and took the metadata description line and a Note line, in the style of the sibling rows."
+    "The board row of this card moved from the In Progress section to the top of the Archived Tracks section and took the metadata description line and a Note line, in the style of the sibling rows.",
+    "The closeout record names the closeout commit 124f512a. The second commit of the closeout adds that SHA to the log, to the result JSON and to both copies of the manifest, in the style of the card commit 8b0b121e."
   ],
   "a9_archived_path_references": {
     "scan": "grep for the fixed path measure/tracks/science_p3_look_v2_20261205/ over the repository without .git and node_modules, before and after the move",

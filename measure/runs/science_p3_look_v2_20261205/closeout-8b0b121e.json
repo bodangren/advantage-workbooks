@@ -39,7 +39,8 @@
     "A6 check: the board row names the 10 held conventions and the 2 that did not hold. It claims no final acceptance, no review and no gate",
     "A9 scan: the grep for measure/tracks/science_p3_look_v2_20261205/ over the repository without .git and node_modules has 5 hits before the move and 5 hits after the move. Every hit sits in the plan of this card. No test, script or support file reads the plan of this card",
     "Thai scan: every file of this closeout holds 0 Thai characters (the range U+0E00 to U+0E7F)",
-    "The move breaks no test reference, because the card changed no code in any of its 5 tasks"
+    "The move breaks no test reference, because the card changed no code in any of its 5 tasks",
+    "The closeout commit 124f512a holds the archive move, the metadata change, the manifest, the run files and the board row. The index held only the paths of this card, so the board row change of the Math session stayed out of the commit"
   ],
   "commands": [
     "git rev-parse HEAD -> 8b0b121ee0bf86d4cfce1f4feca94387a9ea7ce9",
@@ -52,7 +53,8 @@
     "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/Workbooks --track science_p3_look_v2_20261205",
     "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py audit-result --file measure/runs/science_p3_look_v2_20261205/closeout-8b0b121e.json --role closeout",
     "grep -cP for the range U+0E00 to U+0E7F on every file of this closeout (all 0)",
-    "git add by explicit path; git commit -m 'measure: close and archive the Science P3 look v2 card (track_id: science_p3_look_v2_20261205)'"
+    "git add by explicit path; git commit -m 'measure: close and archive the Science P3 look v2 card (track_id: science_p3_look_v2_20261205)'",
+    "git commit -m 'measure: close and archive the Science P3 look v2 card (track_id: science_p3_look_v2_20261205)' -> 124f512a"
   ],
   "changed_files": [
     "measure/archive/science_p3_look_v2_20261205/ (moved from measure/tracks/; metadata.json updated to done; the 5 task lines of plan.md name the commit 56bf52ae)",
