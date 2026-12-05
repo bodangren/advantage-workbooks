@@ -1,0 +1,163 @@
+jr-green log: math_p3_b1_lesson1_20261205, Phase 1, role base c3c684fa
+
+## Base commits
+
+| Item | Value |
+|---|---|
+| `track_base_sha` | 278a77e1 |
+| `phase_base_sha` | 837ff81f |
+| `role_base_sha` | c3c684fa |
+| `red_sha` | 5b441122 |
+| Green code commit | d2719eb545f474a747ccc10c6e276e480256a33d |
+
+The Red commit 5b441122 sits inside `phase_base_sha..HEAD`. The command `git merge-base --is-ancestor 5b441122 HEAD` exits 0.
+
+## Thai filter
+
+The Thai filter ran before any file was read. Every file of this role holds 0 Thai code points. The filter command was `LC_ALL=C.UTF-8 grep -cP '[\x{0E00}-\x{0E7F}]' <file>`. The count was 0 for each file below.
+
+- `dashboard/lib/workbook-schema.ts`
+- `dashboard/lib/math/package.ts`
+- `dashboard/lib/math/checks.ts`
+- `dashboard/lib/math/release.ts`
+- `dashboard/scripts/check-math-package.ts`
+- `dashboard/scripts/math-release-snapshot.ts`
+- `dashboard/lib/science/release.ts`
+- `dashboard/lib/science/checks.ts`
+- `dashboard/lib/lesson-package/files.ts`
+- The 4 Red files and the 3 track files of `measure/tracks/math_p3_b1_lesson1_20261205/`
+
+This role never opened the release folder, a handoff folder, the real snapshot, a real package, a slot list, a week file, a Primary lesson, `primary_template.html`, `lib/lesson-package/checks.ts` or `lib/lesson-package/reading-objectives-l1-6.snapshot.json`.
+
+## What changed
+
+- `dashboard/lib/workbook-schema.ts`: 236 added lines after line 435, 0 deleted lines. The block holds `MATH_STEP_IDS`, `MATH_STEP_KIND`, `MathNodeIdSchema`, `MathPictureSchema`, the 12 step schemas, `MathLessonSchema`, and the types `MathStepKind`, `MathStepId` and `MathLesson`. The block reuses `BilingualSchema` and `InquiryAnswerSchema`. It changes no other export.
+- `dashboard/lib/math/package.ts` (new, 127 lines): `MathPackageSchema`, `MathPackage`, `MathPackageFileError` and `readMathPackageFile`, `loadMathPackage`. The reader refuses a file above 1 MiB. The 4 approval parts default to `draft`.
+- `dashboard/lib/math/checks.ts` (new, 797 lines): `MATH_CHECK_IDS` with the 25 row ids in report order, `checkMathPackage`, `countThaiChars`, `listSlots`. The 15 fail rows read the raw JSON. The 10 style rows only warn. The 4 style rows with no field in the Math step table warn `not applicable in the Math shape`.
+- `dashboard/lib/math/release.ts` (new, 170 lines): the Math snapshot loader and the Math types. It imports the generic helpers `ReleaseError`, `buildSnapshot`, `checkNodeId` and `verifyAgainstRelease` of `dashboard/lib/science/release.ts`. It changes no file of `dashboard/lib/science/`. Only the node id grammar of the snapshot loader is its own.
+- `dashboard/scripts/check-math-package.ts` (new, 182 lines): the CLI. The exit codes are 0 with no FAIL row, 1 with a FAIL row and 2 on a usage or a file error. The output is ASCII.
+- `dashboard/scripts/math-release-snapshot.ts` (new, 243 lines): the snapshot script. It writes and verifies a snapshot. It refuses an output path inside the repository or inside the release folder with exit 2, and it writes nothing then.
+
+No new npm dependency. The command `git diff --stat 837ff81f -- dashboard/package.json dashboard/package-lock.json` prints nothing.
+
+No implementation-owned test file was added. The 3 Red test files and the fixture module of the Red role cover every row.
+
+## Task 4 result: the Math shape in the schema
+
+- The code commit is d2719eb545f474a747ccc10c6e276e480256a33d.
+- `SCHEMA_DIFF_GUARD` passes. The three commands and the control follow.
+- `PROJECT_TSC` exits 0.
+
+## Task 5 result: the Math package, the checker and the release snapshot
+
+- The code commit is d2719eb545f474a747ccc10c6e276e480256a33d.
+- The Phase 1 `GREEN_TEST_COMMAND` exits 0.
+- `PROJECT_TSC` exits 0.
+
+## Task 7 result: the Green gate of Phase 1
+
+Every gate command ran in one heavy-run wrapper: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=3000 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "<cmd>"`. The temp dir was `TMPDIR=/home/daniebo/.cache/tmp`.
+
+| Gate | Command | Exit | Labels |
+|---|---|---|---|
+| `GREEN_TEST_COMMAND` | `cd dashboard && CI=true npx vitest run __tests__/math-lesson-schema.test.ts __tests__/math-package-checks.test.ts __tests__/math-package-cli.test.ts --maxWorkers=1` | 0 | 3 test files, 84 tests passed, 0 skipped |
+| `PROJECT_TESTS` | `cd dashboard && CI=true npx vitest run` | 0 | 249 test files, 4536 tests passed, one run, no filter |
+| `PROJECT_TSC` | `cd dashboard && npx tsc --noEmit` | 0 | no error |
+| `PROJECT_LINT` | `cd dashboard && npm run lint` | 1 | 6 problems, 2 errors, 4 warnings, 4 files. The list equals the base list of `test-strategy.md` section 2 |
+| scoped lint | `cd dashboard && npx eslint --max-warnings 0 lib/workbook-schema.ts lib/math/package.ts lib/math/checks.ts lib/math/release.ts scripts/check-math-package.ts scripts/math-release-snapshot.ts __tests__/math-lesson-schema.test.ts __tests__/math-package-checks.test.ts __tests__/math-package-cli.test.ts __tests__/fixtures/math-fixtures.ts` | 0 | no problem |
+| `SCHEMA_DIFF_GUARD` (1) | `git diff --numstat 278a77e1 HEAD -- dashboard/lib/workbook-schema.ts` piped into the awk of the plan | 0 | `added_lines=236 deleted_lines=0` |
+| `SCHEMA_DIFF_GUARD` (2) | a scratch script compares the base file and the head file line by line | 0 | `base_lines_unchanged: yes`, `added_lines: 236` |
+| `SCHEMA_DIFF_GUARD` (3) | `git diff --stat 278a77e1 -- <the protected paths>` and `git status --short -- primary secondary content/primary` | 0 | no output |
+| `THAI_GREP` | the command of `plan.md` over the Math paths of this track | 1 | no output |
+| `RELEASE_LEAK_CHECK` | the three clauses of `plan.md` | 1 | no output; `track_files: 4` |
+| `PACKAGE_PATHS` | `git ls-files` and `git status --short` with the pattern of the plan | 1 | 0 and 0 |
+
+### The `PROJECT_LINT` base list
+
+| File | Line:col | Level | Rule |
+|---|---|---|---|
+| `__tests__/plan-level-bank-5-9.test.ts` | 7:58 | warning | `@typescript-eslint/no-unused-vars` (`LEVEL_BOOKS`) |
+| `__tests__/quest-cover-template.test.ts` | 1710:15 | warning | `@typescript-eslint/no-unused-vars` (`quest`) |
+| `app/review/sheet/[book]/page.tsx` | 55:19 | warning | unused `eslint-disable` directive (`@next/next/no-img-element`) |
+| `vitest-jest-dom.d.ts` | 7:13 | error | `@typescript-eslint/no-empty-object-type` |
+| `vitest-jest-dom.d.ts` | 7:25 | warning | `@typescript-eslint/no-unused-vars` (`T`) |
+| `vitest-jest-dom.d.ts` | 7:59 | error | `@typescript-eslint/no-explicit-any` |
+
+The live list equals this list. The 10 files of this phase hold no problem.
+
+### The controls
+
+| Control | Result |
+|---|---|
+| `SCHEMA_DIFF_GUARD` (1) in the scratch repository `~/.cache/math-p1-guard-control/` with one deleted line | `added_lines=0 deleted_lines=1`, exit 1 |
+| `SCHEMA_DIFF_GUARD` (2) on the same scratch copy with one changed base line | `base_line_changed: 435`, exit 1 |
+| `SCHEMA_DIFF_GUARD` (3) in the same scratch repository with a changed Science file and a changed file under a protected path | 2 files changed, 3 insertions |
+| `THAI_GREP` with `-c` on `dashboard/templates/primary_template.html` | count 1 |
+| `THAI_GREP` second clause on the 3 internal folders | no output, the folders hold no file |
+| `RELEASE_LEAK_CHECK` first clause with `-c` on the track `spec.md` | count 5 |
+| `RELEASE_LEAK_CHECK` second clause with `-c` on a scratch file outside the repository | count 1 |
+| `PACKAGE_PATHS` control | count 1 |
+
+The scratch repositories sit outside this repository. The commands wrote nothing inside this repository.
+
+### The Red byte rule and the no-real-data rule
+
+- `git diff --stat 5b441122 HEAD -- dashboard/__tests__/math-lesson-schema.test.ts dashboard/__tests__/math-package-checks.test.ts dashboard/__tests__/math-package-cli.test.ts dashboard/__tests__/fixtures/math-fixtures.ts` prints nothing.
+- Every node id of the 4 Red files starts with `math.test.`. The count of other ids is 0.
+- `THAI_GREP` holds 0 Thai characters in the 4 Red files.
+
+## Anti-pattern coverage of `test-strategy.md` section 3.7
+
+| ID | The defense in this phase | Result |
+|---|---|---|
+| A3 | The step id list and the kind map are literals of the test. The CLI counts are labeled integers. The 25 row ids are a literal. | holds |
+| A4 | No `it.skip`, no `it.todo`, no `.only`, no `it.fails`. Every list is asserted not empty. The 15 fail rows read the raw JSON, so a skipped row cannot hide behind the schema. | holds |
+| A5 | This task becomes `[x]` only with the code commit SHA and the command exits. This log names no test count as a gate value. | holds |
+| A6 | This log says `published`, `resolved` or `verified` for nothing. The release stays internal. | holds |
+| A7 | The failure rows read the issue path. The leak greps name exact patterns, and each has a control. No `rg -v` filter was weakened. | holds |
+| A9 | No test of this phase reads `measure/tracks`, the internal folders or the real release. | holds |
+
+## Review applicability of `test-strategy.md` section 6
+
+- Review A: the plan evidence of tasks 4, 5 and 7, the guards of section 4 with their controls, the answer reference rule of the schema and the no-real-data rule of the 4 Red files. The 25 row ids and the 12 step ids are contracts.
+- Security B: narrow. The CLI argument handling, the output path rule of the snapshot script, and no write inside the repository. The refusal ran in the CLI test with `WORKBOOKS_ROOT` set to a temporary folder.
+- UX and API C: the 12 step ids, the 12 kinds, the 25 row ids, the labels, the exit codes, the `--json` keys and the `--slots` format.
+- Adversarial: no separate role. The hostile rows are the mutants of the Red role.
+- Browser: no. No page is rendered in Phase 1.
+
+## Tasks flipped
+
+- Task 4 became `[x]`. The evidence is the code commit d2719eb545f474a747ccc10c6e276e480256a33d, the `SCHEMA_DIFF_GUARD` result `base_lines_unchanged: yes` and the `PROJECT_TSC` exit 0.
+- Task 5 became `[x]`. The evidence is the code commit d2719eb545f474a747ccc10c6e276e480256a33d, the `GREEN_TEST_COMMAND` exit 0 and the `PROJECT_TSC` exit 0.
+- Task 7 became `[x]`. The evidence is this log, the exit codes above and the guard results.
+- Task 6 stays open. It runs on a Claude route, and it writes the real snapshot. This role wrote no release data.
+- Tasks 1, 2 and 3 keep their state.
+- No task became `[b]`. No task holds a `deferred:` marker.
+
+## New files
+
+- `dashboard/lib/math/package.ts`
+- `dashboard/lib/math/checks.ts`
+- `dashboard/lib/math/release.ts`
+- `dashboard/scripts/check-math-package.ts`
+- `dashboard/scripts/math-release-snapshot.ts`
+- `measure/runs/math_p3_b1_lesson1_20261205/jr-green-p1-c3c684fa.log`
+
+## Notes
+
+- Residual risk: the phase adds no browser code and no template. The print path of the Math lesson belongs to Phase 2.
+- The other dirty paths of other owners were not staged: `measure/runs/storytime_*`, `measure/runs/primary_v2_look_20261020/`, `measure/runs/green-s5g7-manifest.txt`, `video/`, `dashboard/AGENTS.md`, `dashboard/raw.json`, `--help`, `-.png`, `node_modules/`.
+- Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: math_p3_b1_lesson1_20261205
+phase: Phase 1: The Math lesson shape in the schema and the Math package checker
+commits: d2719eb545f474a747ccc10c6e276e480256a33d
+tests_run: GREEN_TEST_COMMAND: cd dashboard && CI=true npx vitest run __tests__/math-lesson-schema.test.ts __tests__/math-package-checks.test.ts __tests__/math-package-cli.test.ts --maxWorkers=1 (exit 0, 3 files, 84 passed, 0 skipped); PROJECT_TESTS: cd dashboard && CI=true npx vitest run (exit 0, 249 files, 4536 passed, one run, no filter); PROJECT_TSC: cd dashboard && npx tsc --noEmit (exit 0); PROJECT_LINT: cd dashboard && npm run lint (exit 1, 6 problems, 2 errors, 4 warnings, 4 files, the list equals the base list of test-strategy.md section 2); scoped eslint of the 10 files of this phase with --max-warnings 0 (exit 0); SCHEMA_DIFF_GUARD (1) added_lines=236 deleted_lines=0 (exit 0), (2) base_lines_unchanged: yes, added_lines: 236 (exit 0), (3) no output (exit 0), controls: deleted_lines=1 (exit 1), base_line_changed: 435 (exit 1), 2 files changed; THAI_GREP exit 1 and no output, control count 1, the 3 internal folders hold no file; RELEASE_LEAK_CHECK first clause exit 1 and no output, git ls-files content/math content-internal empty, track_files: 4, node id clause exit 1 and no output, controls count 5 and count 1; PACKAGE_PATHS 0 and 0, control count 1; Red byte rule git diff --stat 5b441122 HEAD over the 4 Red files prints nothing
+files_changed: dashboard/lib/workbook-schema.ts (additions only, 236 added lines, 0 deleted); dashboard/lib/math/package.ts (new); dashboard/lib/math/checks.ts (new); dashboard/lib/math/release.ts (new); dashboard/scripts/check-math-package.ts (new); dashboard/scripts/math-release-snapshot.ts (new); measure/tracks/math_p3_b1_lesson1_20261205/plan.md (tasks 4, 5 and 7); measure/runs/math_p3_b1_lesson1_20261205/jr-green-p1-c3c684fa.log (new)
+plan_updates: Task 4 marked [x] with the code commit d2719eb545f474a747ccc10c6e276e480256a33d, the SCHEMA_DIFF_GUARD result base_lines_unchanged: yes and the PROJECT_TSC exit 0; Task 5 marked [x] with the code commit d2719eb545f474a747ccc10c6e276e480256a33d, the GREEN_TEST_COMMAND exit 0 and the PROJECT_TSC exit 0; Task 7 marked [x] with the log path measure/runs/math_p3_b1_lesson1_20261205/jr-green-p1-c3c684fa.log, the gate exit codes and the guard results; Task 6 stays open; Tasks 1, 2 and 3 unchanged; no task marked [b]; no deferred marker; no test count pinned in the plan
+known_failures: none
+handoff: phase_base_sha 837ff81f (immutable), role_base_sha c3c684fa, red_sha 5b441122 (inside phase_base_sha..HEAD), track_base_sha 278a77e1. The Green code commit is d2719eb545f474a747ccc10c6e276e480256a33d. The final Green HEAD is the plan-evidence commit that follows this log. Tasks flipped to [x]: 4, 5 and 7, each with the code commit SHA and the command exits above. No task flipped to [b] and no deferred marker was written. The targeted Red command output: GREEN_TEST_COMMAND exits 0 with 3 test files and 84 tests passed and 0 skipped. New files for the review scope: dashboard/lib/math/package.ts, dashboard/lib/math/checks.ts, dashboard/lib/math/release.ts, dashboard/scripts/check-math-package.ts, dashboard/scripts/math-release-snapshot.ts. The changed file dashboard/lib/workbook-schema.ts holds 236 added lines and 0 deleted lines after line 435. dashboard/lib/science/ and dashboard/lib/lesson-package/ hold no change; the Math release module imports the generic helpers of dashboard/lib/science/release.ts. Task 6 stays open for a Claude route; this role wrote no release data and opened no release folder, no internal folder, no Primary lesson and no template. No npm dependency was added. The tracked dirty paths of other owners were not staged. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
