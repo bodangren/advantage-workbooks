@@ -161,3 +161,88 @@ plan_updates: Task 4 marked [x] with the code commit d2719eb545f474a747ccc10c6e2
 known_failures: none
 handoff: phase_base_sha 837ff81f (immutable), role_base_sha c3c684fa, red_sha 5b441122 (inside phase_base_sha..HEAD), track_base_sha 278a77e1. The Green code commit is d2719eb545f474a747ccc10c6e276e480256a33d. The final Green HEAD is the plan-evidence commit that follows this log. Tasks flipped to [x]: 4, 5 and 7, each with the code commit SHA and the command exits above. No task flipped to [b] and no deferred marker was written. The targeted Red command output: GREEN_TEST_COMMAND exits 0 with 3 test files and 84 tests passed and 0 skipped. New files for the review scope: dashboard/lib/math/package.ts, dashboard/lib/math/checks.ts, dashboard/lib/math/release.ts, dashboard/scripts/check-math-package.ts, dashboard/scripts/math-release-snapshot.ts. The changed file dashboard/lib/workbook-schema.ts holds 236 added lines and 0 deleted lines after line 435. dashboard/lib/science/ and dashboard/lib/lesson-package/ hold no change; the Math release module imports the generic helpers of dashboard/lib/science/release.ts. Task 6 stays open for a Claude route; this role wrote no release data and opened no release folder, no internal folder, no Primary lesson and no template. No npm dependency was added. The tracked dirty paths of other owners were not staged. Facts changed (company-facing): none.
 END_MEASURE_AGENT_RESULT
+
+## The real snapshot
+
+Role: the Green snapshot role of Phase 1. The plan marks this task `Route: Claude`, because the release holds Thai text. Every Claude plan is WAIT until Tuesday 14:59, so the orchestrator routed this task on the canonical `record` pick. This role read the release through a Thai filter script and printed ASCII only.
+
+The task brief gave the release folder as `/home/daniebo/mastery-advantage/...`. That path does not exist. The path of `spec.md` F6 exists, and the commands below ran with it: `~/Desktop/mastery-advantage/math/th-primary/versions/math-th-primary-20261205-r01`.
+
+| Item | Value |
+|---|---|
+| `--write` exit code | 0 |
+| `--write` labels | `label: math-th-primary-20261205-r01`, `nodes: 84`, `sha256_release: 8fa824711c631c2c3ce6afe107bffa0324c8466f8ee65ec0bb2347cbc86aa1a1`, `result: written` |
+| `RELEASE_VERIFY` exit code | 0 |
+| `RELEASE_VERIFY` labels | `label: math-th-primary-20261205-r01`, `nodes_release: 84`, `nodes_snapshot: 84`, `sha256_release: 8fa824711c631c2c3ce6afe107bffa0324c8466f8ee65ec0bb2347cbc86aa1a1`, `sha256_snapshot: 8fa824711c631c2c3ce6afe107bffa0324c8466f8ee65ec0bb2347cbc86aa1a1`, `sha256: ok`, `ids: ok`, `label_check: ok`, `result: ok` |
+| Snapshot node count | 84 |
+| Snapshot file path | `~/Desktop/handoff/math-p3-b1/snapshot/math-th-primary-20261205-r01.snapshot.json` |
+| Snapshot file sha256 | `59f2ab5bf6c8a85573d38931a645fc5e6e9273c224c8f1a0350fb6557e34615e` |
+| Mastery `origin/main` SHA | `4a23b6a04f8842de3a827f88d6fc9c97b0de9aab` |
+| Mastery working folder | clean; `git status --short -- math/th-primary/versions/math-th-primary-20261205-r01` prints nothing |
+| Release folder equals `origin/main` | yes; the 4 blob hashes of the working folder equal the 4 blob hashes on `origin/main`, and `git diff --stat origin/main -- math/th-primary/versions/math-th-primary-20261205-r01` prints nothing |
+| Thai count of the snapshot file | 0 |
+| Thai count of the internal folders | 0; `snapshot` holds 1 file, `package` holds 0 files and `slots` holds 0 files |
+| No snapshot path in the repository | 0, 0 and 0; `git status --short` with the filter `snapshot` counts 0, `git ls-files --others --exclude-standard` with the filter `snapshot` counts 0, and `git ls-files` with the filter `math-th-primary` counts 0 |
+| `PACKAGE_PATHS` | 0 and 0; the control prints 1 |
+| Red byte rule | `git diff --stat 5b441122 HEAD` over the 4 Red files prints nothing |
+| `SCHEMA_DIFF_GUARD` | `added_lines=236`, `deleted_lines=0`; the awk form exits 0 |
+
+The snapshot script wrote nothing into the repository and nothing into the release folder. The script refuses an output path inside the repository with exit 2.
+
+### The strand-order probe
+
+The probe ran outside the repository, in `~/.cache/math-p3-snapshot/`. It read the knowledge-space file of the release, followed the `contains` edges from the strand nodes and printed ASCII only. Every printed value carried its Thai count. The output held 0 Thai code points.
+
+| Item | Value |
+|---|---|
+| Strands found | 3, in the order of the id form `math.th-primary.strand.<n>`, with n = 1, 2, 3 |
+| Rows under the first strand | 4 |
+| Standard codes of the first strand | `1-1` and `1-2` |
+| First standard of the first strand | `1-1` |
+| P3 rows of that standard | 1 |
+| Kind of that row node | `content_group` |
+| Grade of that row node | 3 |
+| P3 indicators under that row | 11, with the numbers 1 to 11 |
+| The first P3 indicator | number 1 in the id, kind `skill`, grade 3, strand 1, standard code `1.1` |
+| The row node that holds it | found in the release; 1 containment parent; kind `content_group` |
+| English topic source | the node title; 0 Thai code points; ASCII only; 5 words; sha256 `a7db2f34138cc1fa5d7bad6bc05d3c4bb8a3f7fa0e48eebc45a8d510219d44ce` |
+| Topic file | `~/Desktop/handoff/math-p3-b1/topics/lesson-01.tsv`; 1 line; 3 tab-separated fields; 0 Thai code points; sha256 `61665308e5d6971b117a9d9702466925d3ccdd59c04f8278496cfac498f5d811` |
+
+The indicator id, the row id and the English topic stay in the topic file only. This log holds no node id, no release title and no indicator text. The strand order, the standard codes and the counts above stand in for the ASCII ids of the probe.
+
+### The drift of the spec
+
+Two facts of `spec.md` do not match the release. The Green role does not edit the spec. The review pass and the project memory task must record this drift.
+
+| Spec fact | The release |
+|---|---|
+| F9: the id map holds 12 entries | the id map holds 71 entries, with the kinds concept 13, content_group 3, skill 50 and standard 5 |
+| F9: one entry is an indicator, of strand 3, standard 1, grade 4, number 1 | the kind `indicator` does not exist in the release; an indicator is a node of kind `skill` |
+| F11: the graph holds 84 nodes and 177 edges | 84 nodes and 177 edges; the counts match |
+
+The release holds 84 nodes: skill 50, content_group 15, concept 13, standard 5 and domain 1. Every node holds a title, no title holds Thai, no node id holds Thai and no node id repeats. The id map holds 71 entries, because the map holds only the nodes that received a new id. The label of the id map and of the source notice agree: `math-th-primary-20261205-r01`. The Thai counts of the 4 release files are 0 for `MANIFEST.txt`, 63 for `id-map.json`, 322 for the knowledge-space file and 0 for `source-notice.txt`.
+
+### The files outside the repository
+
+- `~/Desktop/handoff/math-p3-b1/snapshot/math-th-primary-20261205-r01.snapshot.json`
+- `~/Desktop/handoff/math-p3-b1/topics/lesson-01.tsv`
+
+Neither file sits in the repository, and neither file was staged. The Thai count of the topic file is 0.
+
+### The route of this role
+
+This role ran on the canonical `record` pick, because every Claude plan is WAIT until Tuesday 14:59. The route is not a Claude route, so this role ran the Thai filter first and read the release only through scripts that print ASCII. The filter replaced every Thai string with the literal `<omitted-thai>` and proved 0 Thai code points in its own output. This role wrote no Thai and saw no Thai character.
+
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: math_p3_b1_lesson1_20261205
+phase: Phase 1: The Math lesson shape in the schema and the Math package checker
+commits: 113ae7e5 (marker), the records commit that carries this log, subject `measure(snapshot): the real Math release snapshot and the lesson-01 topic file (track_id: math_p3_b1_lesson1_20261205)`; a commit cannot hold its own sha, so the orchestrator reads the second sha with `git rev-parse HEAD`
+tests_run: `--write`: `cd dashboard && npx tsx scripts/math-release-snapshot.ts --write ~/Desktop/mastery-advantage/math/th-primary/versions/math-th-primary-20261205-r01 --out ~/Desktop/handoff/math-p3-b1/snapshot/math-th-primary-20261205-r01.snapshot.json` (exit 0; label: math-th-primary-20261205-r01; nodes: 84; sha256_release: 8fa824711c631c2c3ce6afe107bffa0324c8466f8ee65ec0bb2347cbc86aa1a1; result: written); `RELEASE_VERIFY`: `cd dashboard && npx tsx scripts/math-release-snapshot.ts --verify ~/Desktop/mastery-advantage/math/th-primary/versions/math-th-primary-20261205-r01 --snapshot ~/Desktop/handoff/math-p3-b1/snapshot/math-th-primary-20261205-r01.snapshot.json` (exit 0; label: math-th-primary-20261205-r01; nodes_release: 84; nodes_snapshot: 84; sha256_release: 8fa824711c631c2c3ce6afe107bffa0324c8466f8ee65ec0bb2347cbc86aa1a1; sha256_snapshot: 8fa824711c631c2c3ce6afe107bffa0324c8466f8ee65ec0bb2347cbc86aa1a1; sha256: ok; ids: ok; label_check: ok; result: ok); `sha256sum` of the snapshot file (1 file, 59f2ab5bf6c8a85573d38931a645fc5e6e9273c224c8f1a0350fb6557e34615e); `git -C ~/Desktop/mastery-advantage rev-parse origin/main` (4a23b6a04f8842de3a827f88d6fc9c97b0de9aab); `git -C ~/Desktop/mastery-advantage status --short -- math/th-primary/versions/math-th-primary-20261205-r01` (exit 0, no output, the working folder is clean); `git -C ~/Desktop/mastery-advantage ls-tree origin/main -- math/th-primary/versions/math-th-primary-20261205-r01` (1 tree entry, 4 files, the 4 blob hashes equal the 4 blob hashes of the working folder); the strand-order probe outside the repository (exit 0, 3 strands in order, first standard 1-1, grade 3, 11 P3 indicators under that row, first number 1, the row node found in the release, the topic from the node title with 0 Thai code points, 0 Thai code points in the whole probe output); the Thai count of the snapshot file (0); the Thai counts of the 3 internal folders (0, the snapshot folder holds 1 file, the package folder holds 0 files, the slots folder holds 0 files); the Thai count of the topic file (0); `git status --short` with the filter `snapshot` (0), `git ls-files --others --exclude-standard` with the filter `snapshot` (0), `git ls-files` with the filter `math-th-primary` (0); `PACKAGE_PATHS` (0 and 0, the control prints 1); `git diff --stat 5b441122 HEAD` over the 4 Red files (no output); `git diff --numstat 837ff81f HEAD -- dashboard/lib/workbook-schema.ts` (236 added, 0 deleted, the awk guard form exits 0)
+files_changed: measure/tracks/math_p3_b1_lesson1_20261205/plan.md; measure/runs/math_p3_b1_lesson1_20261205/jr-green-p1-c3c684fa.log. The snapshot and the topic file stay outside the repository, in ~/Desktop/handoff/math-p3-b1/
+plan_updates: The Phase 1 task 6 line flipped to [x]. It holds the `--write` exit 0 with its 4 labels, the `RELEASE_VERIFY` exit 0 with its 9 labels, the snapshot node count 84, the snapshot file sha256 59f2ab5bf6c8a85573d38931a645fc5e6e9273c224c8f1a0350fb6557e34615e, the release sha256 8fa824711c631c2c3ce6afe107bffa0324c8466f8ee65ec0bb2347cbc86aa1a1, the Mastery origin/main sha 4a23b6a04f8842de3a827f88d6fc9c97b0de9aab, the Thai counts of 0, the counts of 0 for the 3 repository checks, the PACKAGE_PATHS counts of 0 and 0, the strand-order probe result and the log path. Every other task line of the track is unchanged. No task was marked [b] and no deferred marker was written
+known_failures: none
+handoff: phase_base_sha 837ff81f (immutable), role_base_sha d70cd9cd, red_sha 5b441122 (inside phase_base_sha..HEAD), the Green code commit d2719eb5. The marker commit of this task is 113ae7e5 and the records commit is the commit that carries this log. The final Green HEAD is the records commit. The task 6 line flipped to [x]; no task flipped to [b]. The snapshot path is ~/Desktop/handoff/math-p3-b1/snapshot/math-th-primary-20261205-r01.snapshot.json, its sha256 is 59f2ab5bf6c8a85573d38931a645fc5e6e9273c224c8f1a0350fb6557e34615e, and its node count is 84. The topic file path is ~/Desktop/handoff/math-p3-b1/topics/lesson-01.tsv, its sha256 is 61665308e5d6971b117a9d9702466925d3ccdd59c04f8278496cfac498f5d811, and it holds 1 line with 3 tab-separated fields and 0 Thai code points. The Phase 2 content role reads the topic file for the indicator id, the row id and the English topic. The release path in the task brief was missing the Desktop segment; the path of spec.md F6 exists and every command ran with it. Two facts of spec.md do not match the release, and the Green role did not edit the spec. F9 says the id map holds 12 entries, and the release holds 71 entries. F9 names one entry of the kind `indicator`, and that kind does not exist in the release, where an indicator is a node of kind `skill`. The review pass and the project memory task must record this drift. The log holds no node id, no release title and no indicator text, because the task rule keeps the indicator id, the row id and the topic in the topic file only; the strand order, the standard codes and the counts stand in for the ASCII ids of the probe. The route was the canonical `record` pick because every Claude plan is WAIT until Tuesday 14:59; the plan still marks this task `Route: Claude`, and the orchestrator owns that decision. This role ran the Thai filter first and read the release only through scripts that print ASCII. No Thai character entered the output. No file under dashboard/ changed, no npm dependency was added, and the track was not archived. measure/tracks.md was not updated. The dirty paths of other owners were not staged. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
