@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "track": "science_p3_look_v2_20261205",
+  "role": "closeout",
+  "date": "2026-12-05",
+  "pre_closeout_head": "8b0b121ee0bf86d4cfce1f4feca94387a9ea7ce9",
+  "audits": {
+    "final_acceptance": {
+      "result_file": null,
+      "log_file": null,
+      "status": "skipped",
+      "lane": "light",
+      "audited_head_sha": "8b0b121ee0bf86d4cfce1f4feca94387a9ea7ce9",
+      "audited_head_equals_pre_closeout_head": true,
+      "role_gate": "Not applicable. The light lane skips the final acceptance, the reviews and the gates. The closeout checker prints INFO: light lane, no final acceptance.",
+      "lane_note": "The PM card of 2026-12-05 14:40 sets the light lane for this card: no spec, no review, no gates and no final acceptance. The closeout rests on the 5 task lines of the plan and their evidence.",
+      "head_note": "The role captured git rev-parse HEAD itself at the start of the closeout. It read 8b0b121ee0bf86d4cfce1f4feca94387a9ea7ce9, the same SHA as the pre-closeout head of the assignment. Another session works in this repository at the same time, so a later HEAD move is not an error for this card."
+    },
+    "phase_evidence": {
+      "phase": "Phase 1: The v2 mock spreads",
+      "plan_task_lines": [
+        "Task 1 Find the Thai cast art. Commit 56bf52ae. Evidence: measure/tracks/science_p3_look_v2_20261205/look-cast.md. The seven fixed sheets exist. Only May and Teacher Kim read Thai. Tom, Lily, Mia, Ben and Leo read Western. Eight Thai scene pictures are named for the two spreads.",
+        "Task 2 Record the type sizes for v2. Commit 56bf52ae. Evidence: measure/tracks/science_p3_look_v2_20261205/look-type.md. Current body 10.5pt, target 14pt. Current step heading 12pt, target step title 18pt and step subtitle 15pt. The file gives one measurable test per size.",
+        "Task 3 Build the v2 opening spread for steps 1 to 4. Commit 56bf52ae. Evidence: ~/Desktop/handoff/science-p3-b1/look/spread-1-opening-v2.pdf, 5 pages, sha256 07afa4750b0187fef4f0448a3640d0b68acf4aba0d6563255830ef249566c8cc. The page images spread-1-opening-v2/page-1.png to page-5.png.",
+        "Task 4 Build the v2 investigate and record spread for steps 5 to 7. Commit 56bf52ae. Evidence: ~/Desktop/handoff/science-p3-b1/look/spread-2-investigate-v2.pdf, 5 pages, sha256 18f959c097a4194d5f43ed5f984e60ee4c94bdcbc01682c326fc19f3a5e8f0c6. The page images spread-2-investigate-v2/page-1.png to page-5.png.",
+        "Task 5 Put the v2 spreads beside the v1 in the same Drive folder. Commit 56bf52ae. Evidence: measure/tracks/science_p3_look_v2_20261205/drive-files.md. The v1 folder 1MgXvhTAiLx4QuQS2ap-ZG0VJTVRP0ubF holds 24 files after the upload. The tool created no second folder."
+      ],
+      "task_line_note": "The closeout added the commit SHA to each of the 5 task lines. The card commit 56bf52ae holds the 5 results. The second commit 8b0b121e adds the SHA of the card to the plan.",
+      "card_files": [
+        "measure/archive/science_p3_look_v2_20261205/plan.md",
+        "measure/archive/science_p3_look_v2_20261205/look-cast.md",
+        "measure/archive/science_p3_look_v2_20261205/look-type.md",
+        "measure/archive/science_p3_look_v2_20261205/drive-files.md",
+        "measure/archive/science_p3_look_v2_20261205/metadata.json"
+      ],
+      "card_files_note": "The card holds 4 task files and metadata.json. The metadata file sits in the archive folder too.",
+      "pdf_sha256": {
+        "spread-1-opening-v2.pdf": "07afa4750b0187fef4f0448a3640d0b68acf4aba0d6563255830ef249566c8cc",
+        "spread-2-investigate-v2.pdf": "18f959c097a4194d5f43ed5f984e60ee4c94bdcbc01682c326fc19f3a5e8f0c6"
+      },
+      "pdf_sha256_check": "sha256sum and pdfinfo read both files in the internal folder on 2026-12-05 during the closeout. Both hashes match the task evidence and both files hold 5 pages.",
+      "drive_folder": "https://drive.google.com/drive/folders/1MgXvhTAiLx4QuQS2ap-ZG0VJTVRP0ubF",
+      "drive_folder_name": "2026-12-05 Science P3 Book 1 lesson 1 look mock spreads",
+      "drive_folder_note": "The folder is the v1 folder reused. It holds 24 files after the upload: the 12 v1 files and the 12 v2 files. The upload created no second folder.",
+      "internal_folder": "~/Desktop/handoff/science-p3-b1/look/",
+      "internal_folder_note": "The 2 PDFs and the 10 page images sit in this internal folder. No PDF and no picture was copied into this public repository.",
+      "counts": {
+        "plan_tasks": 5,
+        "plan_tasks_done": 5,
+        "phase_count": 1,
+        "pdf_files": 2,
+        "pdf_pages_each": 5,
+        "page_images": 10,
+        "drive_files_after_upload": 24,
+        "drive_v2_files": 12,
+        "look_conventions": 12,
+        "look_conventions_held": 10,
+        "look_conventions_not_held": 2,
+        "card_commits": 2
+      },
+      "conventions_held": [
+        "1 a big opening picture with one question",
+        "2 a guide character from the Advantage cast, Pip",
+        "4 real pictures, never a placeholder",
+        "5 colour-coded step bands with icons for observe, predict, test and record",
+        "6 big write-in boxes",
+        "7 drawing boxes",
+        "8 label-the-picture and tick tables",
+        "9 numbered picture steps for the investigation",
+        "10 a small vocabulary box with pictures",
+        "12 the answer key goes to the teacher book"
+      ],
+      "conventions_not_held": [
+        "3 few words per page and body type of at least 14 pt. The type part holds: the body is 14 pt, the step title rule is 18 pt and the step subtitle is 15 pt. The word part does not hold: pages 4 and 5 of the opening spread hold 87 and 93 body words against the guide of 80.",
+        "11 a smiley self-check at the end. The smiley self-check belongs to step 12, which sits outside the two spreads of steps 1 to 7."
+      ],
+      "convention_check_method": "The 12 conventions of measure/archive/science_p3_look_20261205/look-conventions.md were read against the two v2 PDFs and their page images. pdftotext gave the words of every page: 25, 27, 70, 87 and 93 on the opening spread, and 55, 39, 11, 68 and 28 on the investigate spread. The scratch CSS of the compiled page sets .science-lesson and .bl-en at 14pt, .science-step h2 at 18pt, and .step-band .band-title and .prompt at 15pt.",
+      "cast_sheets": 7,
+      "cast_sheets_note": "look-cast.md names the 7 fixed sheets of Tom, Lily, Mia, Ben, Leo, May and Teacher Kim. Only May and Teacher Kim read Thai. Tom, Lily, Mia, Ben and Leo read Western.",
+      "missing_pictures": 10,
+      "missing_pictures_note": "look-cast.md names the 10 pictures that no folder holds, so the PM can ask Forge for them."
+    },
+    "track_base_sha": "c10b1e0b"
+  },
+  "plan_state": {
+    "total_tasks": 5,
+    "checked_tasks": 5,
+    "in_progress_tasks": 0,
+    "space_tasks": 0,
+    "human_gated_tasks": 0,
+    "human_gated_tasks_without_owner": 0,
+    "deferred_tasks": 0,
+    "phase_count": 1,
+    "phase_1_tasks": "5 of 5 done. Each task line names the commit 56bf52ae of its result.",
+    "a5_false_claim_check": "The grep for PASS= values, FAIL=0, all-checks-pass and resolved phrases over the archived plan.md and the 4 card files has 0 hits (exit 1). The light lane runs no gate, and the plan claims none.",
+    "a6_registry_check": "The registry row of this card names the 10 held conventions and the 2 that did not hold. It claims no final acceptance, no review and no gate. The grep for resolved and all-pass phrases over measure/tracks.md hits only the rows of other tracks.",
+    "plan_edit_note": "The closeout added the commit SHA to each of the 5 task lines. The evidence lines under them stayed as they were."
+  },
+  "commands": [
+    "git rev-parse HEAD -> 8b0b121ee0bf86d4cfce1f4feca94387a9ea7ce9 (the pre-closeout head, captured by this role)",
+    "git log --oneline -- measure/tracks/science_p3_look_v2_20261205/ (the 3 commits of the card: c10b1e0b, 56bf52ae and 8b0b121e)",
+    "grep -cE on the plan markers: 5 [x], 0 [~], 0 [ ] and 0 [b] task lines",
+    "grep -rn 'measure/tracks/science_p3_look_v2_20261205/' over the repository without .git and node_modules (A9 scan before the move: 5 hits, all in the plan of the card)",
+    "sha256sum ~/Desktop/handoff/science-p3-b1/look/spread-1-opening-v2.pdf ~/Desktop/handoff/science-p3-b1/look/spread-2-investigate-v2.pdf",
+    "pdfinfo on both PDFs (5 pages each, page size 594.96 x 808.08 pts)",
+    "pdftotext -layout on both PDFs, then a word count per page",
+    "grep -oE 'font-size: ...' over the scratch CSS of the compiled page in ~/.cache/sci-look-v2/last-spread-spread1.html (body 14pt, step title 18pt, step subtitle 15pt)",
+    "git mv measure/tracks/science_p3_look_v2_20261205 measure/archive/science_p3_look_v2_20261205",
+    "grep -rn 'measure/tracks/science_p3_look_v2_20261205/' over the repository without .git and node_modules (A9 scan after the move: 5 hits, all in the archived plan of the card)",
+    "grep -rnE 'measure/tracks/([a-z_0-9-]+)/plan\\.md' over tests/ and the code folders (0 hits; the repo holds no tests folder and no check reads a track plan path)",
+    "python3 -m json.tool on the archived metadata and on the archived manifest",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track science_p3_look_v2_20261205",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py audit-result --file measure/runs/science_p3_look_v2_20261205/closeout-8b0b121e.json --role closeout",
+    "grep -cP for the range U+0E00 to U+0E7F on every file of this closeout (all 0)",
+    "git add by explicit path; git commit -m 'measure: close and archive the Science P3 look v2 card (track_id: science_p3_look_v2_20261205)'"
+  ],
+  "metadata": {
+    "status": "done",
+    "completed": "2026-12-05",
+    "completed_at": "2026-12-05T00:00:00Z",
+    "updated_at": "2026-12-05T00:00:00Z",
+    "actual_tasks": 5,
+    "lane": "light",
+    "description_aligned_with_spec": "The description names the v2 of the two mock spreads, the fixed cast of the workbook books, the raise of the body type from 10.5 pt to at least 14 pt, the internal folder and the Drive folder. The description did not change in this closeout.",
+    "closeout_note_contents": "The closeout note names the two delivered results (the v2 opening spread for steps 1 to 4 and the v2 investigate and record spread for steps 5 to 7), the Drive folder link, the two PDF sha256 values, the 10 held conventions, the 2 conventions that did not hold and the 3 open product items.",
+    "note": "The closeout checker requires status done and a completed date string. Both are in place."
+  },
+  "registry": {
+    "removed_from_active": true,
+    "archived_entry": "measure/tracks.md, the Archived Tracks section, the first [x] row with Created 2026-12-05 and Completed 2026-12-05, link ./archive/science_p3_look_v2_20261205/",
+    "row_lines": "the title line with the Completed date, the Link line, the metadata description as an italic line and a Note line",
+    "description_equals_metadata": true,
+    "description_note": "The row carries the metadata description as an italic line, in the style of the sibling rows science_p3_look_20261205 and science_p3_book1_lesson1_20261204.",
+    "drive_link": "https://drive.google.com/drive/folders/1MgXvhTAiLx4QuQS2ap-ZG0VJTVRP0ubF",
+    "drive_link_note": "The Drive link sits in the plan, in drive-files.md, in the closeout note of the metadata and in the Note line of the board row.",
+    "other_entries_changed": false,
+    "other_entries_change_note": "No other row of measure/tracks.md changed. The Math row of the other session and the Shelved Tracks rows stayed as they were.",
+    "in_progress_tracks_after_the_move": 1,
+    "in_progress_tracks_note": "The Math track of the other session holds the [~] row."
+  },
+  "record_fixes": [
+    "The 5 task lines of the archived plan.md now name the commit of their result: 56bf52ae on each line. The closeout checker reads the commit on the task line, so the SHA sits on the line and not only in the evidence line under it. The evidence lines stayed as they were.",
+    "The metadata file of the archive holds status done, the completed date 2026-12-05, completed_at, the new updated_at, actual_tasks 5 and the closeout note.",
+    "The board row of this card moved from the In Progress section to the top of the Archived Tracks section and took the metadata description line and a Note line, in the style of the sibling rows."
+  ],
+  "a9_archived_path_references": {
+    "scan": "grep for the fixed path measure/tracks/science_p3_look_v2_20261205/ over the repository without .git and node_modules, before and after the move",
+    "hits_in_tests_scripts_support": [],
+    "hits_in_dashboard_tests_or_lib": [],
+    "hits_in_current_records": [],
+    "hits_in_historical_text": [
+      "measure/archive/science_p3_look_v2_20261205/plan.md, 5 hits in the task lines and the evidence lines that name the old active path (historical text of the card)"
+    ],
+    "fixes_applied": "none needed. No test, script or support file reads the plan of this card. The archived plan of the sibling card science_p3_book1_lesson1_20261204 keeps 2 references to its own old active path, so the house style leaves this text as it is.",
+    "post_move_test_gate": "Not rerun. This closeout changes no code, and no check path references the moved folder. The card changed no code in any of its 5 tasks. The project test gate of this repository is the vitest suite of dashboard/ (npm run test:run)."
+  },
+  "retained_evidence": [
+    "measure/archive/science_p3_look_v2_20261205/ (the 4 card files: plan.md, look-cast.md, look-type.md, drive-files.md)",
+    "measure/archive/science_p3_look_v2_20261205/metadata.json",
+    "measure/archive/science_p3_look_v2_20261205/automation-supervisor-closeout-manifest.json",
+    "measure/runs/science_p3_look_v2_20261205/automation-supervisor-closeout-manifest.json",
+    "measure/runs/science_p3_look_v2_20261205/closeout-8b0b121e.json",
+    "measure/runs/science_p3_look_v2_20261205/closeout-8b0b121e.log"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "not_copied_in": [
+      "the 2 PDFs of the v2 spreads (they sit in the internal folder ~/Desktop/handoff/science-p3-b1/look/ and in the Drive folder, never in this public repository)",
+      "the 10 page images of the v2 spreads (they sit in the internal folder and in the Drive folder, never in this public repository)",
+      "the 12 staged v2 files of the upload folder ~/Desktop/handoff/science-p3-b1/look-handoff-v2/ (the upload tool reads them there)",
+      "the picture files of the cast inventory (the card names their paths, it copies no picture file)",
+      "the scratch build files of ~/.cache/sci-look-v2/ (the build role wrote them there)"
+    ],
+    "note": "The orchestrator named no bulky run artifact to delete. Nothing was deleted. The closeout evidence stays in the archive folder and in measure/runs."
+  },
+  "left_out_of_commit": [
+    "dashboard/AGENTS.md",
+    "dashboard/raw.json",
+    "the root node_modules/",
+    "measure/runs/primary_v2_look_20261020/",
+    "measure/runs/storytime_*",
+    "measure/runs/green-s5g7-manifest.txt",
+    "video/storytime-song/scripts/render.mjs",
+    "measure/tracks/math_p3_b1_lesson1_20261205/plan.md (the change of the other track)",
+    "the untracked run files of the other tracks",
+    "the untracked test files of the Math Red session: dashboard/__tests__/math-lesson-schema.test.ts, dashboard/__tests__/math-package-checks.test.ts, dashboard/__tests__/math-package-cli.test.ts and dashboard/__tests__/fixtures/math-fixtures.ts",
+    "--help",
+    "-.png"
+  ],
+  "open_items_outside_the_gate": [
+    "The look pick waits for Daniel. The PM sends the 2 v2 spreads from the Drive folder.",
+    "Forge redraws the 5 fixed sheets of Tom, Lily, Mia, Ben and Leo, because they read Western. The redraw comes before the real book change.",
+    "The real book splits the article over three pages.",
+    "Pip stays the approved brown puppy sheet, not a Thai child.",
+    "Convention 3 does not hold: pages 4 and 5 of the opening spread hold 87 and 93 body words against the guide of 80.",
+    "Convention 11 does not hold: the smiley self-check belongs to step 12, which sits outside the two spreads.",
+    "Two minor layout notes stay open: white space under the predict box on spread 1 page 2 and under the label task on spread 2 page 5, and the article band cuts the top of the teacher's hair.",
+    "One nit of the type: the rule .science-step h2 holds 18pt, but the visible title text sits in a .bl-en span, so the printed title takes 14pt from that span. The measurable test of look-type.md reads the rule, and the rule holds 18pt.",
+    "10 pictures are missing. look-cast.md names each of them.",
+    "This role did not push."
+  ],
+  "facts_changed": []
+}

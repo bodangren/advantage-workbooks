@@ -134,11 +134,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## In Progress
 
-- [~] **Track: Science Advantage P3 Book 1 lesson 1 look v2: the Thai cast and the larger type, as a v2 of the two mock spreads. Light card.** *(Created: 2026-12-05)*
-  *Link: [./tracks/science_p3_look_v2_20261205/](./tracks/science_p3_look_v2_20261205/)*
-  *Status: in progress (PM card 2026-12-05 14:40)*
-  *Light card: no spec, no review and no gates. One phase, 5 tasks, one task per result. The result is a v2 of the two mock spreads of lesson 1 with the fixed cast drawn as Thai children and a Thai teacher, and with the body text at least 14 pt. The v2 files go into the same Drive folder as the v1 spreads: https://drive.google.com/drive/folders/1MgXvhTAiLx4QuQS2ap-ZG0VJTVRP0ubF. The card changes the mock only: the repository keeps no look change, the real Science partials and CSS stay untouched, and no Thai, release, publish or lesson work happens.*
-
 - [ ] **Track: Math Advantage P3 Book 1: the Math lesson shape in the workbook schema, the Math package checker, and lesson 1 in English with the Thai slots marked.** *(Created: 2026-12-05)*
   *Link: [./tracks/math_p3_b1_lesson1_20261205/](./tracks/math_p3_b1_lesson1_20261205/)*
   *Status: in progress (PM card 2026-12-05 14:40)*
@@ -212,6 +207,11 @@ This file tracks all major tracks for the project. Each track has its own detail
   *No strategy line names a dashboard restyle. Reopen on a PM request.*
 
 ## Archived Tracks
+
+- [x] **Track: Science Advantage P3 Book 1 lesson 1 look v2: the Thai cast and the larger type, as a v2 of the two mock spreads. Light card.** *(Created: 2026-12-05)* *(Completed: 2026-12-05)*
+  *Link: [./archive/science_p3_look_v2_20261205/](./archive/science_p3_look_v2_20261205/)*
+  *Science Advantage P3 Book 1 lesson 1 look v2: a second version of the two mock spreads of lesson 1. The v1 spreads break the imagery rule of Daniel: the mother on the opening page 1 and several children look like white Western adults. The v2 spreads use the fixed cast of the workbook books, Tom, Lily, Mia, Ben, Leo, May and Teacher Kim, drawn as Thai children and a Thai teacher. The v2 spreads also raise the body text from 10.5 pt to at least 14 pt, with a step title of 18 pt and a step subtitle of 15 pt. The v2 files sit in the internal folder ~/Desktop/handoff/science-p3-b1/look/ beside the v1 files, and they go into the same Drive folder as the v1 spreads so that the two versions sit side by side. The card changes the mock only. The repository keeps no look change, the real Science partials and the Science CSS stay untouched, no Thai text is written, no release is read, nothing is published and no lesson is built.*
+  *Note: Light card closeout. No spec, no review, no gates and no final acceptance. The card commits are 56bf52ae and 8b0b121e. The 12 look conventions of the archived look card hold 10: the numbers 1, 2, 4, 5, 6, 7, 8, 9, 10 and 12. Two do not hold. Convention 3 does not hold, because pages 4 and 5 of the opening spread hold 87 and 93 body words against the guide of 80. The type part of convention 3 holds: the body is 14 pt, the step title rule is 18 pt and the step subtitle is 15 pt. Convention 11 does not hold, because the smiley self-check belongs to step 12, which sits outside the two spreads. The 2 v2 PDFs and the 10 page images sit in the Drive folder 2026-12-05 Science P3 Book 1 lesson 1 look mock spreads, which is the v1 folder reused and holds 24 files: https://drive.google.com/drive/folders/1MgXvhTAiLx4QuQS2ap-ZG0VJTVRP0ubF. The 2 PDF sha256 values are 07afa4750b0187fef4f0448a3640d0b68acf4aba0d6563255830ef249566c8cc for the opening spread and 18f959c097a4194d5f43ed5f984e60ee4c94bdcbc01682c326fc19f3a5e8f0c6 for the investigate and record spread. Open items outside the gate: Forge redraws the five fixed sheets of Tom, Lily, Mia, Ben and Leo, because they read Western; the real book splits the article over three pages; Pip stays the approved brown puppy sheet, not a Thai child. Two minor layout notes stay open: white space under the predict box on spread 1 page 2 and under the label task on spread 2 page 5, and the article band cuts the top of the teacher's hair. The closeout manifest and the closeout result sit in measure/runs/science_p3_look_v2_20261205/.*
 
 - [x] **Track: Storytime test flake: the R2-15 and R1-7 Playwright capture fault that breaks the full suite.** *(Completed: 2026-12-05)*
   *Link: [./archive/storytime_test_flake_20261205/](./archive/storytime_test_flake_20261205/)*
