@@ -58,3 +58,31 @@ plan_updates: gate task back to [ ] with the dated ordering note; Green [x] with
 known_failures: the peer committed Red test dashboard/__tests__/science-lesson-batch.test.ts at e4de66d2 fails with Cannot find module ../scripts/print/make-science-lessons-pdf until its Green lands; PROJECT_TESTS twice in a row waits for that point
 handoff: The orchestrator re-dispatches this Green gate step right after the peer science Green lands. Then run PROJECT_TESTS twice in a row in heavy-runs, no filter and no exclude, one run each, and record both exits; the code at 3e8a9d92 needs no change. Do not edit the peer Red test. No push.
 END_MEASURE_AGENT_RESULT
+
+## Gate turn 2026-12-05 (role_base_sha 6f501e7a)
+gate_role_base_sha=6f501e7a92d05037253f6a19785425e7a6366876
+peer_green=3af9695b fills dashboard/scripts/print/make-science-lessons-pdf.ts and dashboard/scripts/print/science-look-inputs.ts
+peer_test_check=cd dashboard && CI=true npx vitest run __tests__/science-lesson-batch.test.ts --maxWorkers=1; exit 0; Test Files 1 passed (1); Tests 9 passed (9); the shared suite is unblocked
+green_test_exit=0; Test Files 1 passed (1); Tests 4 passed (4); 0 skipped
+project_tests_run1_exit=0; Test Files 246 passed (246); Tests 4452 passed (4452); no capture fault; the peer science harness test passes; ran on role_base_sha 6f501e7a
+project_tests_run2_exit=0; Test Files 246 passed (246); Tests 4452 passed (4452); no capture fault; two full runs in a row both exit 0 on role_base_sha 6f501e7a
+project_tsc_exit=0
+project_lint_exit=1; 6 problems (2 errors, 4 warnings) in 4 files; equals the base list of spec.md F13; __tests__/plan-level-bank-5-9.test.ts 7:58 unused-vars LEVEL_BOOKS; __tests__/quest-cover-template.test.ts 1710:15 unused-vars quest; app/review/sheet/[book]/page.tsx 55:19 unused eslint-disable; vitest-jest-dom.d.ts 7:13 no-empty-object-type, 7:25 unused-vars T, 7:59 no-explicit-any
+scoped_eslint_exit=0 (no output)
+thai_grep_exit=1, no output; control 1 hit
+scope_proof=two Storytime test files vs 9166eab4 empty; Red test vs 48c3b0b6 empty; product file vs 3e8a9d92 empty
+gate_summary=all Phase 1 gate labels pass on role_base_sha 6f501e7a; the capture fault appeared in neither full run
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: storytime_test_flake_20261205
+phase: 1
+commits: 3e8a9d9216eca61d716754458f219f8c07e85f7f code; 394d43e7 earlier records; this records commit holds plan.md and this log
+tests_run: GREEN_TEST_COMMAND exit 0 (Test Files 1 passed; Tests 4 passed; 0 skipped); PROJECT_TESTS run 1 exit 0 (Test Files 246 passed; Tests 4452 passed); PROJECT_TESTS run 2 exit 0 (Test Files 246 passed; Tests 4452 passed); PROJECT_TSC exit 0; PROJECT_LINT equals the base list; scoped eslint exit 0; THAI_GREP clean with control 1; the capture fault appeared in neither full run
+files_changed: measure/tracks/storytime_test_flake_20261205/plan.md and measure/runs/storytime_test_flake_20261205/jr-green-p1-443cbd76.log (records only; no product file change)
+plan_updates: Phase 1 gate task [x] with code SHA 3e8a9d92 and the gate labels; Green [x] kept; Manual Verification stays [ ]
+known_failures: none; the peer committed Red test passes after the peer Green 3af9695b
+handoff: Phase 1 gate is complete on role_base_sha 6f501e7a. Phase acceptance may read this log and plan.md. The code at 3e8a9d92 is unchanged. Manual Verification stays [ ]. No push.
+END_MEASURE_AGENT_RESULT
+
