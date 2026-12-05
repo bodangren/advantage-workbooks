@@ -134,7 +134,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## In Progress
 
-- [ ] **Track: Science Advantage P3 Book 1 lesson 1 look v2: the Thai cast and the larger type, as a v2 of the two mock spreads. Light card.** *(Created: 2026-12-05)*
+- [~] **Track: Science Advantage P3 Book 1 lesson 1 look v2: the Thai cast and the larger type, as a v2 of the two mock spreads. Light card.** *(Created: 2026-12-05)*
   *Link: [./tracks/science_p3_look_v2_20261205/](./tracks/science_p3_look_v2_20261205/)*
   *Status: in progress (PM card 2026-12-05 14:40)*
   *Light card: no spec, no review and no gates. One phase, 5 tasks, one task per result. The result is a v2 of the two mock spreads of lesson 1 with the fixed cast drawn as Thai children and a Thai teacher, and with the body text at least 14 pt. The v2 files go into the same Drive folder as the v1 spreads: https://drive.google.com/drive/folders/1MgXvhTAiLx4QuQS2ap-ZG0VJTVRP0ubF. The card changes the mock only: the repository keeps no look change, the real Science partials and CSS stay untouched, and no Thai, release, publish or lesson work happens.*
