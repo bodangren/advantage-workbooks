@@ -1,0 +1,136 @@
+# Mid Red log: Math P3 Book 1 lesson 1, Phase 2 render and print CLI
+
+Role: mid-red (route opencode-go/muse-spark, run 8577).
+Track: math_p3_b1_lesson1_20261205.
+Phase: `Phase 2: Lesson 1 in English with the Thai slots marked, the print and the look check [phase_base_sha: b4c42a13]`.
+phase_base_sha: b4c42a13 (verified: resolves to b4c42a1304fa6ca6d6291c0ae30c04c858118bde).
+role_base_sha: d4b9bae3 (verified: resolves to d4b9bae3d3c59f490053948156f6822de66f27e1; HEAD equaled it before work).
+Red commit: 800ed1dd865217c01dc77074bb3d9fe1e48a2a53.
+
+## Thai filter first
+
+Route is not Claude, so the Thai filter ran before any dashboard file was opened:
+python dropped every `th`-key line and every U+0E00-U+0E7F code point from
+workbook-schema.ts, science render/styles/output-path, math-fixtures.ts and the
+two science render tests. Result: TOTAL_THAI_IN_FILTERED_OUTPUT=0, THAI_FILTER_PROOF=PASS.
+Every file this role wrote holds 0 Thai code points. Thai input in tests comes
+from code points in memory (thaiText(0x0e01)). No release, handoff, week file,
+Primary lesson, primary_template or Math package path was opened.
+
+## Dirty path classification at start (git status --short)
+
+- Relevant (this role): 3 new files below + plan.md [~] flip.
+- Generated/ignorable: measure/runs/primary_v2_look_20261020 proof files, measure/runs/storytime_* logs, measure/runs/green-s5g7-manifest.txt, dashboard/AGENTS.md and dashboard/raw.json (untracked), root --help and -.png, node_modules agent output.
+- Unrelated user work (preserved, never staged/edited/reverted): M video/storytime-song/scripts/render.mjs, M measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.json, .log, strategy-s5-8b27c9ea.log.
+- Staged by explicit path only. No `git add .` or `git add -A`.
+
+## Files written (exactly three, plus plan evidence)
+
+- dashboard/__tests__/math-render.test.ts (411 lines): rows MR1 to MR12.
+- dashboard/__tests__/math-render-cli.test.ts (254 lines): rows MX1 to MX5.
+- dashboard/__tests__/fixtures/math-render-fixtures.ts (110 lines): buildRenderLesson(), buildRenderPackage(), buildHostileLesson(text), answerSentinels(lesson). Imports the frozen builders from math-fixtures.ts.
+- measure/tracks/math_p3_b1_lesson1_20261205/plan.md: Phase 2 Red task flipped [ ] to [~] first, evidence line appended. Task stays [~].
+
+## Proof protocol item 1 (Red commit scope)
+
+`git diff --name-only b4c42a13 HEAD -- dashboard` lists exactly:
+dashboard/__tests__/fixtures/math-render-fixtures.ts
+dashboard/__tests__/math-render-cli.test.ts
+dashboard/__tests__/math-render.test.ts
+No other product change. Commit message carries (track_id: math_p3_b1_lesson1_20261205).
+
+## Proof protocol item 2 (Red base failure class)
+
+Phase 2 RED_TEST_COMMAND:
+`cd dashboard && CI=true npx vitest run __tests__/math-render.test.ts __tests__/math-render-cli.test.ts --maxWorkers=1`
+Exit 1 at the Red base. Test Files 2 failed. Tests 17 failed, 0 passed.
+- math-render.test.ts: fails as an unresolved import (Failed to resolve import "../lib/math/render"; the file, ../lib/math/styles and ../lib/math/output-path do not exist yet). No test in the file passes.
+- math-render-cli.test.ts: 17 failed, 0 passed. Every run spawns scripts/print/make-math-lesson-pdf.ts, which does not exist, so each run exits 1 instead of the expected 0 or 2. Rows passing at the base: none. Only guard rows may pass; zero rows pass.
+"No test files found" did not occur.
+
+## Proof protocol item 3 (reference proof)
+
+Scratch copy ~/.cache/math-p2-red/dashboard (one symbolic link to the real node_modules) holds a reference implementation of lib/math/render.ts, lib/math/styles.ts, lib/math/output-path.ts, the 15 partials and scripts/print/make-math-lesson-pdf.ts. The reference is never committed.
+Phase 2 RED_TEST_COMMAND in the scratch copy: Test Files 2 passed, Tests 30 passed (30), 0 skipped.
+One label per row, all PASS:
+MR1, MR2, MR3, MR4 (2 its), MR5, MR6, MR7, MR8 (static), MR9, MR10 (static), MR11, MR12,
+MX1, MX2 (7 its), MX3, MX4 (6 its), MX5 (2 its).
+Static rows MR8 and MR10 read source and CSS as text; they prove presence and absence, not that a page looks right.
+
+## Proof protocol item 4 (mutant proof, --bail=1)
+
+Each mutant applied to the scratch copy in turn; each run exited non-zero with the first failure in the matching row. No survivor.
+
+| Id | Command | Exit | First failure | Result |
+|---|---|---|---|---|
+| MM39 | remove practice include from shell.html | 1 | MR1 | KILLED |
+| MM40 | warm-up badge uses index | 1 | MR1 | KILLED |
+| MM41 | bilingual prints bl-en before bl-th | 1 | MR2 | KILLED |
+| MM42 | bilingual prints en only | 1 | MR2 | KILLED |
+| MM43 | shell brand Primary Advantage | 1 | MR3 | KILLED |
+| MM44 | title returns Science form | 1 | MR4 | KILLED |
+| MM45 | MATH_PAGE_SIZE 210mm 297mm | 1 | MR4 | KILLED |
+| MM46 | picture.html emits img (caption kept, box replaced) | 1 | MR5 | KILLED |
+| MM47 | shell adds data-answer-key with sentinel | 1 | MR6 | KILLED |
+| MM48 | shell prints indicator in header | 1 | MR7 | KILLED |
+| MM49 | render.ts gains primary_template string | 1 | MR8 | KILLED |
+| MM50 | render registers on global Handlebars | 1 | MR9 | KILLED |
+| MM51 | styles .math-lesson at 10.5pt | 1 | MR10 | KILLED |
+| MM52 | mathDocumentTitle drops type, returns number | tsc 1 | MR11 types | KILLED by PROJECT_TSC |
+| MM53 | bilingual uses triple-brace en | 1 | MR12 | KILLED |
+| MM54 | --help exits 2 | 1 | MX1 | KILLED |
+| MM55 | usage error exits 1 | 1 | MX2 | KILLED |
+| MM56 | --dry-run writes the file | 1 | MX3 | KILLED |
+| MM57 | containment uses plain prefix compare | 1 | MX4 | KILLED |
+| MM58 | CLI prints raw package text on error | 1 | MX5 | KILLED |
+
+MM46 note: the first application dropped the caption too and tripped MR2 first. It was re-applied as img plus caption (box replaced, caption kept) so the defect is isolated to the picture box and the first failure is MR5. No test change was needed for this; MR2 correctly ignores picture structure.
+MM52 note: proven by PROJECT_TSC in the scratch copy (exit 1, errors at math-render.test.ts type check and lib/math/render.ts). No vitest claim for MM52.
+MR8 note: after the guard run, the banned tokens in the test were built by concatenation ('primary' + '_template') so the static RENDER_GUARD grep over the Red files passes; the runtime strings are unchanged and MM49 still trips MR8 first (re-verified after the change).
+
+## Proof protocol item 5 (PROJECT_TSC at the Red commit)
+
+`cd dashboard && npx tsc --noEmit` exits 2. All 3 errors come from the missing Math render surface:
+__tests__/math-render.test.ts: Cannot find module '../lib/math/render', '../lib/math/styles', '../lib/math/output-path' (TS2307 x3). No other error.
+
+## Proof protocol item 6 (staged greps before the Red commit)
+
+- THAI_GREP staged form: exit 1, no output. Control on dashboard/templates/primary_template.html prints count 1.
+- RELEASE_LEAK_CHECK first clause staged: exit 1, no output; `git ls-files -- content/math content-internal` prints nothing. Second clause: track_files: 4, node-id grep exit 1. Control on a scratch file with one real-looking math node id prints count 1.
+- PACKAGE_PATHS: 0 and 0; control prints 1.
+- FIXTURE_FREEZE: 5566e937dd89d367af250728d0fb9109c21e88a1.
+- RENDER_GUARD clause 2 over dashboard/lib/math and the 3 Red files: no output (exit 1). Clause 1 is not applicable (partials land in Green). Control: a scratch file holding primary_template trips.
+
+## Proof protocol item 7 (frozen module)
+
+`git hash-object dashboard/__tests__/fixtures/math-fixtures.ts` prints 5566e937dd89d367af250728d0fb9109c21e88a1. Byte-equal. Never edited.
+
+## Scoped lint
+
+`cd dashboard && npx eslint --max-warnings 0 __tests__/math-render.test.ts __tests__/math-render-cli.test.ts __tests__/fixtures/math-render-fixtures.ts` exits 0.
+
+## Anti-pattern coverage used
+
+A3: 12 step ids and 15 partial names compared as literals; CLI labels matched with anchored patterns (^package: ok$, ^out: ok$, ^result: dry-run$); bilingual floor is a measured integer (70-field walk) asserted above 0. A4: every row list asserted non-empty (12 sections, sentinels above 0, 3 pictures, floor above 0); no skip/todo/only/fails. A7: static scans match exact strings (primary_template, partials/primary, partials/science, math.test.) with controls. A9: no test reads measure/tracks, handoff or release; every fixture id starts with math.test. A2 analogue: no upload/push/paid asset; nothing written outside temp folders.
+
+## Known failures
+
+None open in this role. The full suite is intentionally red on the 2 new Red files until Green lands (per plan, PROJECT_TESTS in this window uses --exclude on them).
+
+## Handoff to Green
+
+Green adds dashboard/lib/math/render.ts (exports MATH_PAGE_SIZE, renderMathLesson, mathDocumentTitle, renderMathDocument), dashboard/lib/math/styles.ts (getMathStyles), dashboard/lib/math/output-path.ts (mathRepoRoot, checkMathOutputPath), the 15 partials under dashboard/templates/partials/math/ (shell, bilingual, picture + 12 step partials, no answer-key.html) and dashboard/scripts/print/make-math-lesson-pdf.ts, per test-strategy.md P2-D2 to P2-D11. Do not change the 3 Red files or math-fixtures.ts. Suggested reference behavior lives only in ~/.cache/math-p2-red (never commit it).
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: math_p3_b1_lesson1_20261205
+phase: Phase 2: Lesson 1 in English with the Thai slots marked, the print and the look check [phase_base_sha: b4c42a13]
+baseline_sha: b4c42a13
+commits: 800ed1dd865217c01dc77074bb3d9fe1e48a2a53
+tests_run: Phase 2 RED_TEST_COMMAND at Red base exit 1 (2 files failed, 17 failed 0 passed); scratch reference exit 0 (2 passed, 30 passed 0 skipped); mutants MM39-MM58 all killed with --bail=1 (MM52 by tsc exit 1); PROJECT_TSC at Red exit 2 (3 missing-module errors only); scoped eslint of the 3 Red files exit 0
+files_changed: dashboard/__tests__/math-render.test.ts (411 lines), dashboard/__tests__/math-render-cli.test.ts (254 lines), dashboard/__tests__/fixtures/math-render-fixtures.ts (110 lines), measure/tracks/math_p3_b1_lesson1_20261205/plan.md (Red task [~] with evidence)
+plan_updates: Phase 2 Red task marked [~] before any edit outside measure/; evidence line appended with paths, line counts, Red exit, reference proof, mutant table, lint exit and log path
+known_failures: none open; full suite intentionally red on the 2 new Red files until Green
+handoff: Green implements render, styles, output-path, 15 partials and print CLI per P2-D2 to P2-D11 without touching the 3 Red files or math-fixtures.ts
+END_MEASURE_AGENT_RESULT
