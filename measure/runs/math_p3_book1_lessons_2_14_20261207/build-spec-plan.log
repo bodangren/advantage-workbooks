@@ -1,0 +1,26 @@
+Build role log: Math P3 Book 1 lessons 2 to 14 track files.
+Route: opencode/tinsel-alpha-free (run_id 8868).
+Action: authored spec.md, plan.md and metadata.json for track math_p3_book1_lessons_2_14_20261207. Added one board entry in measure/tracks.md after the Science lessons 2 to 14 entry.
+Thai filter: every source file counted 0 Thai code points before the first read.
+Checks: Thai grep over the new files and measure/tracks.md printed 0 for each file. Node id grep over the track folder printed no hit. json.load read metadata.json and printed the track id, the capacity outcome and the task counts. The plan holds 35 open task lines and 1 deferred archive line.
+
+Defaults taken where the archived Math lesson 1 card holds no name:
+- Package names extend m01.json to mNN.json. Slot lists extend m01.txt to mNN.txt.
+- The topic list follows the Science card: topics/lessons-2-14.tsv.
+- Look check files and lesson logs follow the Science card: look-check-lesson-N.md and lesson-NN.log.
+- The batch script size limit is 1 MiB for the order file and for each package file.
+- The lint base list stays unpinned in the plan. The Phase 1 base task records the live list in its log.
+- The capacity outcome workbooks-print comes from the PM card of 2026-12-07 18:40. No measure/portfolio.json file exists in this repository worktree.
+
+MEASURE_AGENT_RESULT
+role: build
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: track
+commits: see git log
+tests_run: none (track authoring only; Thai grep, node id grep and json.load checks ran)
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/spec.md, measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md, measure/tracks/math_p3_book1_lessons_2_14_20261207/metadata.json, measure/tracks.md, measure/runs/math_p3_book1_lessons_2_14_20261207/build-spec-plan.log
+plan_updates: new track plan with 4 phases and 35 tasks; board entry added after the Science entry in measure/tracks.md
+known_failures: none
+handoff: strategy role writes test-strategy.md next. Open questions sit in spec.md section "Open questions for the PM", each with the default that the plan already uses. Package, topic, slot and look file name defaults sit in the build notes above. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
