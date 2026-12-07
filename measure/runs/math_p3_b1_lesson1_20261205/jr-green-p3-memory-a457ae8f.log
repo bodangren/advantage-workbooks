@@ -1,0 +1,81 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: in-progress (provisional block; the final block at the end of this log supersedes it)
+track: math_p3_b1_lesson1_20261205
+phase: Phase 3: The memory, the review pass and the closeout [phase_base_sha: a457ae8f]
+commits: pending
+tests_run: pending
+files_changed: pending
+plan_updates: Project memory marked [~]; [x] follows in the records commit
+known_failures: none yet
+handoff: provisional; refine after the commits
+END_MEASURE_AGENT_RESULT
+
+# Jr Green log: Phase 3, task 1 (Project memory)
+
+Role: jr-green (Measure Jr Green). Route: opencode/tinsel-alpha-free, run 8672.
+Track: math_p3_b1_lesson1_20261205.
+Phase base: a457ae8f. Role base: a457ae8f.
+Commit 1 (phase base): e4e1de56304e811924c11fd61622f9f4e152bdee.
+Subject check: `git log -1 --format=%s a457ae8f` starts with `measure(print): print compile task line`.
+This log holds labels, counts, hashes and paths only.
+It holds no real node id, no release title and no lesson text.
+
+## Thai filter (first command)
+
+`LC_ALL=C.UTF-8 grep -cP '[\x{0E00}-\x{0E7F}]' <file>` printed 0 for each file opened:
+measure/tech-debt.md, measure/lessons-learned.md, the 3 track files, measure/anti-patterns.md,
+every log in this run folder, and look-check.md.
+No release folder, handoff folder, real package, snapshot, slot list, PDF, page image,
+Primary lesson, week file, primary_template.html or lib/lesson-package/checks.ts was opened.
+
+## Line counts
+
+| File | Before | After |
+|---|---|---|
+| measure/tech-debt.md | 51 lines | 50 lines |
+| measure/lessons-learned.md | 50 lines | 50 lines |
+
+Thai count after the edit: 0 in measure/tech-debt.md and 0 in measure/lessons-learned.md.
+
+## What changed
+
+- measure/tech-debt.md: the Math look row (2026-12-07, rules 12, 14, 15, 16) merged into the Science row of 2026-12-04 as a dated Math addendum. No fact from that row was deleted. The addendum keeps the page lists, the word counts, the bound and the four fixes.
+- measure/tech-debt.md addendum M1: style-paragraphs reads paragraph.text.en under a key the Math schema does not use. It counts -1 words and warns on Learn paragraphs of 37 to 43 words. style-match, style-fill, style-order and style-numbering warn as fixed not applicable rows. Fix later: make the 5 rows read the Math fields, or pass them as not applicable.
+- measure/tech-debt.md addendum M3: the indicator text names Thai numerals. A 0-Thai package cannot show them. The Thai card decides that form. Open question.
+- measure/tech-debt.md addendum M4: dashboard/__tests__/section-order-print-rules.test.ts (PR1 pin) needed a one-line change for the math partials group. A new partials group changes that pin again.
+- measure/tech-debt.md addendum M5: the release names no process node for the lesson 1 row. No step tags a process node. The source notice defers those links.
+- measure/tech-debt.md addendum M6: th_markers_equal_slots expects slots minus the answer-reference slots (113 minus 21, 92 printed). The student book prints no answer text.
+- measure/tech-debt.md addendum M7: spec.md facts F9 and F25 drifted. The Phase 2 strategy corrected them. A spec fact needs a probe of the live release.
+- measure/tech-debt.md addendum M8: the first Phase 2 Green session ended on a provider limit after it staged the work. The replacement continued from the index. Stage often. Commit small.
+- measure/lessons-learned.md: the Science merged lesson (2026-12-04) gained a dated Math lesson. It holds the Math shape, the Math package pattern, the answer reference rule, the Thai slot rule and the byte-unchanged schema rule. It also holds the spec probe lesson, the th_markers_equal_slots rule, the Thai numeral limit, the PR1 pin lesson, the process node lesson and the provider quota lesson.
+- plan.md: the Project memory task gained [x] with Phase base commit e4e1de56304e811924c11fd61622f9f4e152bdee on the first line, the line counts, the Thai count 0 and this log path.
+
+## Thai grep
+
+Before the records commit, with --cached right after git grep:
+`LC_ALL=C.UTF-8 git grep --cached -n -I -P '[\x{0E00}-\x{0E7F}]' -- measure/tech-debt.md measure/lessons-learned.md measure/tracks/math_p3_b1_lesson1_20261205 measure/runs/math_p3_b1_lesson1_20261205`
+Result: exit 1, no output. The HEAD form runs after the records commit.
+
+## Commits
+
+| Commit | Subject |
+|---|---|
+| e4e1de56304e811924c11fd61622f9f4e152bdee | measure(plan): Phase 3 phase_base_sha (track_id: math_p3_b1_lesson1_20261205) |
+| the records commit (this log) | measure(memory): math P3 book 1 lesson 1 project memory (track_id: math_p3_b1_lesson1_20261205) |
+| the plan-evidence commit that follows | measure(memory): math P3 book 1 lesson 1 project memory (track_id: math_p3_b1_lesson1_20261205) |
+
+Facts changed (company-facing): none
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: math_p3_b1_lesson1_20261205
+phase: Phase 3: The memory, the review pass and the closeout [phase_base_sha: a457ae8f]
+commits: e4e1de56304e811924c11fd61622f9f4e152bdee (Phase 3 phase base); records commit and plan-evidence commit follow (read with git rev-parse HEAD)
+tests_run: Thai filter 0 on every opened file; wc -l tech-debt.md 50, lessons-learned.md 50; thai grep --cached exit 1 no output (recorded after staging, see log body)
+files_changed: measure/tech-debt.md; measure/lessons-learned.md; measure/tracks/math_p3_b1_lesson1_20261205/plan.md; measure/runs/math_p3_b1_lesson1_20261205/jr-green-p3-memory-a457ae8f.log
+plan_updates: Phase 3 heading [phase_base_sha: a457ae8f] in commit e4e1de56304e811924c11fd61622f9f4e152bdee; Project memory [x] with Phase base commit SHA, line counts 50 and 50, Thai count 0 and log path; Records commit SHA appended in the next commit
+known_failures: none
+handoff: Final HEAD is the plan-evidence commit (read with git rev-parse HEAD). phase_base_sha a457ae8f; role_base_sha a457ae8f; Phase base commit e4e1de56304e811924c11fd61622f9f4e152bdee. Tasks flipped: Project memory [x]. No task flipped to [b]. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
