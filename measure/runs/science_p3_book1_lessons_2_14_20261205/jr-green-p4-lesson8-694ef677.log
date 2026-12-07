@@ -1,0 +1,89 @@
+# Jr Green role log: Phase 4, Lesson 8
+
+Track: science_p3_book1_lessons_2_14_20261205. Phase: Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]. Role base: 694ef677 (the HEAD at the start, the lesson 7 records commit, a commit of this track). Route: claude-agent/haiku (family claude, the quota fallback of run 8753).
+This log holds labels, counts, hashes, lesson numbers and file paths. It holds no lesson text and no node id.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pending
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]
+handoff: provisional block, written before the lesson work. The final block is the last block of this file.
+END_MEASURE_AGENT_RESULT
+
+## 1. Start checks
+
+- `git rev-parse HEAD` at the start: 694ef677714f953da3a541310c29cc52c7b7f493e. It is the lesson 7 records commit of this track. No other track commit moved HEAD.
+- `git status --short` at the start: dirty paths of other owners only (`measure/runs/primary_v2_look_20261020/*`, `measure/runs/green-s5g7-manifest.txt`, `video/storytime-song/scripts/render.mjs`, `dashboard/AGENTS.md`, `dashboard/raw.json`, `--help`, `-.png`). None of them was staged.
+- The Lesson 8 task was marked `[~]` before any file outside `measure/` changed.
+
+## 2. Find the indicator (step 1)
+
+- Lesson 8 takes order line 8 of the ordered P3 list. The line names an indicator of standard 2.2, strand 2, grade 3. It is the second indicator of its row.
+- The release gives the lead verb of this indicator as compare, through a derived edge (review status draft). The lead verb rule gave identify for lesson 7.
+- Process term: compare, on steps 5, 6, 8 and 10 (the same steps as lesson 7).
+- Standard tag: standard 2.2, on step 12.
+- Topic line appended to `~/Desktop/handoff/science-p3-b1/topics/lessons-2-14.tsv` (line 8, 0 non-ASCII bytes).
+
+## 3. Write the English package (step 2)
+
+- Package: `~/Desktop/handoff/science-p3-b1/package/s08.json`, 21403 bytes, sha256 `9f420ab792898cab9814f7beb3b34571c94a356256ae47d7f5162ca78840ef90`.
+- Built by a scratch script outside the repository, `~/.cache/sci-p4/build-s08.py`. The script copies the lesson 7 shape: 12 steps in the kinds of spec F2, `th` first, a `[TH: hint]` marker in every `th`, answer references (F5), 3 placeholder pictures with a forge brief, no `file` key, no audio key, no paid-media key.
+- Cast: Tom, Mia, Ben, Leo and Teacher Kim only.
+- Thai code points in the package: 0. Non-ASCII bytes: 0 (the JSON writes ASCII escapes).
+- Key word choice: the key word `distance` replaces a hyphenated term. The audit counts a key word as one token. The sentences still use the term non-contact.
+- Safety line of step 5: 8 words, under the 10-word limit. Procedure lines: 7 or 8 words each.
+- Language audit (scratch, outside the repository): `fail_count: 0`, `max_sentence_words: 12`, `max_instruction_words: 9`, `max_choice_words: 6`, `key_word_count: 8`. No wording change after the audit.
+- Fact check by hand: each answer key value, each model answer and each paragraph fact passes (see `lesson-08.log`).
+- Duplicate audit against lessons 1 to 7 (scratch, outside the repository): `duplicate_exact_strings_vs_earlier: 0`, `duplicate_case_insensitive_vs_earlier: 0`. Fixed instruction frames allowed: 0. The frame `Use the word '<word>' in a sentence.` repeats as a pattern in lessons 2 to 7. No whole string repeats.
+
+## 4. Checks (step 4)
+
+- `PACKAGE_CHECK`: exit 0. `steps: 12`, `unknown_ids: 0`, `thai_chars: 0`, `slots: 87`, `fails: 0`, `warns: 0`, `result: pass`. No FAIL, so no fix round ran on the package.
+- `RELEASE_VERIFY`: exit 0. `sha256 ok`, `ids ok`, `label_check ok`, `result ok`. Nodes 116 of 116.
+- `SLOT_LIST`: exit 0. 87 lines, equal to `slots`. 0 non-ASCII bytes. File `~/Desktop/handoff/science-p3-b1/slots/s08.txt`, sha256 `014052df3e8a609e07f9296590e7cdaf0e1481e2679e1d371cee747760912e3a`.
+- `INDICATOR_ORDER`: exit 0. Lessons 1 to 8 print `indicator_order: ok`. `indicator_order_result: pass`.
+- `PACKAGE_PATHS`: `package_exists: yes`, `package_tracked: 0`, control 1.
+
+## 5. Compile (step 5)
+
+- `PRINT_COMPILE`: one heavy-run job, scratch script `~/.cache/sci-p4/print-s08.sh` with `set -e`, then `~/.cache/sci-p4/labels-s08.py`. Every command exits 0. 11 pages. All labels hold (see `lesson-08.log`).
+- The compile ran once. No wording or CSS change followed.
+- `PDF_PATHS`: final PDF `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-8_PDFX-1a.pdf`, sha256 `586a824836a84e618aa8199204ac0049f1db8fda8a19387faa65bc62ef094b6f`, 426572 bytes, `pdf_tracked: 0`, control 1.
+
+## 6. Look check (step 5)
+
+- `pdftoppm -r 110 -png` into `~/.cache/sci-p3-look/lesson-08/`. Every page (11 of 11) read as an image.
+- Result: `look-check-lesson-8.md`. `pages_listed: 11`, `blocking_open: 0`, `changed_pages: 0`, 9 notes open (N-01 to N-09). Rules 9 and 10 read `not applicable`.
+- The notes repeat the patterns of lesson 7: a picture alone on a page, marker splits across a page break, and the apply step with no write field. The word count note covers pages 2, 3 and 9.
+- No fix round ran. No CSS or partial changed since the phase base.
+
+## 7. Guards
+
+- Thai scan of the committed files: 0 Thai code points.
+- Node id scan of the committed files: no `sci.` token. The lesson records hold labels and paths only.
+- No code file changed. No test file changed. No coder was spawned.
+- No push, no publish, no paid generation, no `opencode` command, no `openchamber` command.
+
+## 8. Commits
+
+- Commit 1: plan.md (Lesson 8 `[x]` with evidence), `lesson-08.log`, `look-check-lesson-8.md`, and this role log with its final block last.
+- Commit 2: the records line on the first line of the Lesson 8 task in plan.md (`Lesson commit: <sha of commit 1>. Records commit: <sha of commit 1>`). The sha is in `git log`.
+
+## 9. Findings outside lesson 8
+
+- Non-blocking findings N-01 to N-09 stay in `look-check-lesson-8.md`. They are for the review pass. `measure/tech-debt.md` is at its limit, so no row was added there.
+- The measure guard reports that Phase 3 has no checkpoint. This note is informational. The orchestrator handles that checkpoint.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]
+commits: commit 1 holds the Lesson 8 plan evidence, lesson-08.log, look-check-lesson-8.md and this role log; commit 2 holds the records line on the Lesson 8 task. The shas are in git log.
+tests_run: PACKAGE_CHECK exit 0 (0 FAIL, 25 rows pass); RELEASE_VERIFY exit 0; SLOT_LIST exit 0 (87 lines); INDICATOR_ORDER exit 0 (lessons 1 to 8 ok); PRINT_COMPILE exit 0 (11 pages); PDF_PATHS ok; LOOK_CHECK 0 blocking open. No code gate ran: no code file changed.
+files_changed: measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md; measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-08.log; measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-8.md; measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p4-lesson8-694ef677.log. Outside the repository: package s08.json, slots s08.txt, topic line 8, chrome and final PDF of lesson 8. No new code file, no CSS change, no test change.
+plan_updates: Lesson 8 [x] with evidence on indented lines; records line on the Lesson 8 task in commit 2.
+known_failures: none blocking. Notes N-01 to N-09 stay open in look-check-lesson-8.md (non-blocking). The word count note covers pages 2, 3 and 9.
+handoff: final HEAD is the records commit (see git log). Lesson 8 labels: package sha256 9f420ab792898cab9814f7beb3b34571c94a356256ae47d7f5162ca78840ef90; slots 87; warns 0; PDF sha256 586a824836a84e618aa8199204ac0049f1db8fda8a19387faa65bc62ef094b6f; pages 11; blocking_open 0; duplicates 0 exact and 0 case-insensitive (0 frames allowed). Process term compare on steps 5, 6, 8 and 10; standard 2.2 on step 12. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT

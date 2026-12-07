@@ -1,0 +1,160 @@
+# Lesson 8 labels: Science Advantage P3 Book 1, lesson 8
+
+Track: science_p3_book1_lessons_2_14_20261205. Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]. Route: claude-agent/haiku.
+This log holds labels, counts, hashes, lesson numbers and file paths. It holds no lesson text and no node id.
+
+## Indicator
+
+- lesson_number: 8
+- order_file_line: 8 (1-based)
+- order_file_sha256: ece4e22b3932dc257bc708759574f7ce928d7fd2d2e3d2b65ed8ec36c1f1e37c (unchanged)
+- topic_line: `~/Desktop/handoff/science-p3-b1/topics/lessons-2-14.tsv`, the last line (line 8), 0 non-ASCII bytes
+- strand_and_standard: the indicator belongs to standard 2.2, strand 2, grade 3. It is the second indicator of its row.
+- process_term_tag: compare, on steps 5, 6, 8 and 10. The release names compare as the lead verb of this indicator, through its derived edge (review status draft). The lead verb rule gave identify for lesson 7 and explain for lessons 5 and 6.
+- standard_tag: standard 2.2, on step 12. The indicator is aligned to standard 2.2.
+- step_tags: the same steps as lesson 7 (process term on steps 5, 6, 8 and 10, standard on step 12). No release reason to change them.
+- indicator_standard_check: the indicator, the process term and the standard are in the snapshot. The checker holds `unknown_ids: 0`.
+- key_word_change: the key word `non-contact` is not used. It holds a hyphen, so it counts as two tokens. The key word `distance` takes its place. The sentences still use the term non-contact.
+
+## Content fact check (manual, by the Claude role)
+
+Each fact is checked against the row of this indicator. The row names contact forces, where objects touch, and non-contact forces, such as the pull of a magnet. The row names magnets that attract magnetic materials.
+
+- A contact force needs two objects that touch: pass.
+- A magnet attracts a steel object from a short distance, without touching it: pass.
+- Both kinds of force can change how an object moves: pass.
+- Each answer key value of the comprehension check, the match, the fill, the model answers and the apply answer: pass (checked by hand).
+- No fact outside the row (no gravity, no friction, no units, no pole rule): pass.
+
+## Language audit (scratch script, outside the repository)
+
+Run on the package before the first compile of this package.
+
+- strings_checked: 109
+- max_sentence_words: 12 (limit 12)
+- max_instruction_words: 9 (limit 10)
+- max_choice_words: 6 (limit 6)
+- key_word_count: 8
+- paragraph_word_range: 35 to 60 (checked by the audit, no fail)
+- passive scan (is, are, was, were, be, been, being with a past participle): 0 fails
+- fail_count: 0
+
+No wording change was needed after the audit.
+
+## Duplicate audit against lessons 1 to 7 (scratch script, outside the repository)
+
+- Compared: every English string of lesson 8, except the fixed step titles, against every English string of packages 1 to 7.
+- duplicate_exact_strings: 0
+- duplicate_case_insensitive_strings: 0
+- Fixed instruction frames allowed: 0. No string repeats verbatim.
+- Pattern note (not a string repeat): the language question frame `Use the word '<word>' in a sentence.` repeats as a pattern in lessons 2 to 7. Each whole string differs.
+
+## PACKAGE_PATHS
+
+- package_path: ~/Desktop/handoff/science-p3-b1/package/s08.json
+- package_exists: yes
+- package_bytes: 21403
+- package_sha256: 9f420ab792898cab9814f7beb3b34571c94a356256ae47d7f5162ca78840ef90
+- package_non_ascii_bytes: 0
+- package_thai_chars: 0
+- package_tracked: 0
+- package_tracked_control: 1 (the track metadata file, count of 1 or more)
+
+## PACKAGE_CHECK
+
+Command: `npx tsx scripts/check-science-package.ts <package> --snapshot <snapshot> --release <release>`, one heavy-run wrapper. Output file outside the repository.
+
+- exit: 0
+- check_rows_pass: 25
+- steps: 12
+- unknown_ids: 0
+- thai_chars: 0
+- slots: 87
+- fails: 0
+- warns: 0
+- result: pass
+
+## RELEASE_VERIFY
+
+- exit: 0
+- labels: sha256 ok, ids ok, label_check ok, result ok
+- nodes_release: 116, nodes_snapshot: 116
+
+## SLOT_LIST
+
+- exit: 0
+- lines: 87 (equals slots)
+- non_ascii_bytes: 0
+- file: ~/Desktop/handoff/science-p3-b1/slots/s08.txt
+- sha256: 014052df3e8a609e07f9296590e7cdaf0e1481e2679e1d371cee747760912e3a
+
+## INDICATOR_ORDER
+
+Command: `npx tsx scripts/print/make-science-lessons-pdf.ts --packages <package folder> --order <order file>`, one heavy-run wrapper.
+
+- exit: 0
+- lesson 1 to lesson 8: indicator_order: ok
+- indicator_order_result: pass
+
+## PRINT_COMPILE
+
+One heavy-run job, a scratch script with `set -e` (outside the repository), with TMPDIR=/tmp for Ghostscript. Scripts: `~/.cache/sci-p4/print-s08.sh` and `~/.cache/sci-p4/labels-s08.py`.
+
+- preflight_dry_run_exit: 0
+- print_exit: 0 (chrome/s08.pdf)
+- pdfx_exit: 0
+- make_pdfx_check_exit: 0
+- repeat_exit: 0 (chrome/s08-repeat.pdf)
+- port_3127_before: 0 listeners
+- port_3127_after: 0 listeners
+- pages: 11
+- pages_chrome: 11
+- pages_repeat: 11
+- page_size_ok: yes
+- chrome_type3: 0
+- pdfx_type3: 0
+- pdfx_fonts_embedded: yes
+- title_ok: yes
+- titles_found: 12
+- titles_in_order: yes
+- key_heading_count: 0
+- thai_chars: 0
+- pdf_node_ids: 0
+- answer_reference_slots: 5
+- printable_slots: 82
+- th_markers: 82
+- th_markers_equal_printable_slots: yes
+- repeat_text_equal: yes
+- repeat_pages_equal: yes
+- pdf_paths_in_repo: 0
+- port_3127_closed: yes
+
+## PDF_PATHS
+
+- pdf_path: ~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-8_PDFX-1a.pdf
+- pdf_exists: yes
+- pdf_bytes: 426572
+- pdf_sha256: 586a824836a84e618aa8199204ac0049f1db8fda8a19387faa65bc62ef094b6f
+- pages: 11
+- repeat_sha256: 237f40dfd3083a74c962f4f4664ca6ca12a321aaf71814f00687d134cfaafa3d (chrome/s08-repeat.pdf, not the final file)
+- pdf_tracked: 0
+- pdf_tracked_control: 1 (a tracked file of this track, count of 1 or more)
+
+## LOOK_CHECK
+
+- result file: measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-8.md
+- pages: 11
+- pages_listed: 11
+- blocking_found: 0
+- blocking_open: 0
+- changed_pages: 0 (no fix round)
+- notes_open: 9
+- rule_9: not applicable
+- rule_10: not applicable
+- pages_over_80_english_body_words: 3 (pages 2, 3 and 9; the bound is 80, note N-09)
+
+## Role gates
+
+- Dirty paths of other owners stayed untouched. Staging used explicit paths only.
+- The CSS and the partials hold 0 changed files since the phase base (`git diff --name-only d438643b HEAD -- dashboard/lib/science dashboard/templates/partials/science`).
+- No code file changed. No test file changed.
