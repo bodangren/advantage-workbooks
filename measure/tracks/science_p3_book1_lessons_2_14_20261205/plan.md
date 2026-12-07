@@ -199,7 +199,7 @@ Step 1 takes the indicator of the order file of the pre-flight task. When the pr
   - Finding F-P3-DUP-1 (non-blocking, open): 22 English strings repeat verbatim across lesson packages. Listed by step name and lesson set in the log, section 6. The orchestrator decides the disposition.
   - The publication gate (Task R2hqbW5pYmI1YUxKRU52Sw) stays open. Nothing here says the material is verified for publication or published.
 
-## Phase 4: Lessons 7 to 10 [phase_base_sha: <sha>]
+## Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]
 
 **Note 2026-12-07.** The risk of this phase is `medium`, as `test-strategy.md` section 1.2 holds.
 
