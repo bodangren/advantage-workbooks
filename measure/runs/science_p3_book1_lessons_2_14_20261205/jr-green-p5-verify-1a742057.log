@@ -1,0 +1,248 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: provisional
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: pending
+tests_run: pending
+files_changed: pending
+plan_updates: pending
+known_failures: pending
+handoff: pending
+END_MEASURE_AGENT_RESULT
+
+# Phase 5 verification log: manual verification and review pass
+
+Track: science_p3_book1_lessons_2_14_20261205
+Role: jr-green (Measure Jr Green), verification round after the review pass.
+Route: claude-agent/haiku, route run_id 8796 (family claude). No coder was spawned. No question tool. No push. No publish. No paid generation.
+Role base: 1a742057, checked with `git rev-parse HEAD` at the start.
+Phase base: c2eedb43, from the phase heading.
+This log holds labels, counts, hashes, lesson numbers and file paths. It holds no lesson text and no node id. It holds no Thai text.
+Dirty paths of other owners were not staged or edited.
+
+## 1. Review pass table
+
+The audited HEAD of every artifact is 42d05073. The status is the status field of the artifact.
+
+| Reviewer | Artifact | Status | Blocking | Non-blocking | Disposition summary |
+|---|---|---|---|---|---|
+| Review A | `review-a-42d05073.json` | fail | 2 | 6 | A-F1 fixed. A-F2 fixed for the cited lines, with residual copies (section 10). |
+| Review B | `review-b-42d05073.json` | fail | 1 | 5 | B-F1 (same class as A-F2) fixed for the cited lines, with residual copies. B-F2 to B-F6 not all recorded in the debt row (section 11). |
+| Review C | `review-c-42d05073.json` | fail | 1 | 3 | C-F1 fixed in 5edcb967. C-F2 to C-F4 merged into the debt row. |
+| Content A | `review-content-a-42d05073.json` | pass | 0 | 12 | Blocking set of spec F15 fixed (CA-F1, F2, F3, F4, F5, F6, F9). Nits: 5 open, not all in the debt row. |
+| Content B | `review-content-b-42d05073.json` | pass | 0 | 14 | Blocking set of spec F15 fixed (CB-F1 to CB-F5). Nits: 9 open, not all in the debt row. |
+
+The five artifact files are untracked. The closeout role commits them.
+
+### 1a. Disposition of each blocking finding
+
+| Finding | Disposition | Evidence |
+|---|---|---|
+| A-F1 (plan line naming the Red commit as the full-suite head) | FIX, commit b713a44c | Plan line 145 now names 18e972ee. The Green log names 18e972ee. |
+| A-F2 (answer values in the lesson logs) | FIX for the cited lines, commit b713a44c. Residual copies open. | Lesson-11 line 20, lesson-12 line 20, lesson-13 line 22 and lesson-14 line 21 now hold labels only (read this role). The copy scan found more lines (section 10). |
+| B-F1 (same class as A-F2) | Same as A-F2 | Same evidence. |
+| C-F1 (printed step title at 14 pt) | FIX, commit 5edcb967 | Fix log `jr-green-p5-fix-title-42d05073.log`. The new test failed first (14 against 18), then passed. The targeted gate at HEAD passes (section 9). |
+| Content F15 set (CA-F1, CA-F2, CA-F3, CA-F4, CA-F9, CB-F1 to CB-F5, and CA-F5, CA-F6) | FIX in the real packages, commit b96df68f | Fix log `jr-green-p5-fix-packages-e222835c.log`. Seven packages changed: lessons 2, 3, 6, 7, 11, 12 and 14. Gates pass for each (section 2). |
+| Content F15 self-found items (SF-3a, SF-6a, SF-7a, SF-7b) | FIX | Same fix log, section 3. |
+| Reprint of the 14 PDFs after the fixes | Done | Commits 88b2a51f (lessons 1 to 5), 1a742057 (lessons 6 to 10), 334bdd24 (lessons 11 to 14). Reprint logs listed in section 4. |
+
+### 1b. Non-blocking findings
+
+- Review A F3 to F8, Review C F2 to F4: merged into row 48 of `measure/tech-debt.md` (commit b713a44c).
+- Review B F2 and F3: covered by item (3), F-V1, of row 48.
+- Review B F4, F5 and F6: not in row 48. See section 11.
+- Content A F7, F8, F10, F11, F12 and content B F6 to F14: not in row 48. See section 11.
+
+## 2. Package checks, lessons 1 to 14 (labels)
+
+The check ran with the plan command, once per lesson, with `--snapshot` and `--release`. One script ran in one heavy-run wrapper. The script and its output stay outside the repository.
+
+| Lesson | exit | steps | unknown_ids | thai_chars | slots | fails | warns | result | slot file lines | package sha256 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0 | 12 | 0 | 0 | 88 | 0 | 0 | pass | 88 | 5015fc1add4bd56797436ee7b4b683de01f42645b54069b88d9fc22cdb9675b1 |
+| 2 | 0 | 12 | 0 | 0 | 87 | 0 | 0 | pass | 87 | aaf2628431778db0b2a2ac9fcf77f9c2fab5469500c155f707200eb2496f9fdd |
+| 3 | 0 | 12 | 0 | 0 | 88 | 0 | 0 | pass | 88 | 05e43bcdbae921f1488c7416404b1030f7104d16bf67f6572902ac8f03725744 |
+| 4 | 0 | 12 | 0 | 0 | 87 | 0 | 0 | pass | 87 | 2f9f9e2a9c3fdf8e5bf87aa67b35b28baf4ce1dff85c5c4cfc8596f30cecd260 |
+| 5 | 0 | 12 | 0 | 0 | 87 | 0 | 0 | pass | 87 | 275b295cfa1b314911173bf4d6dfb41704616398bf09348f9688c0a10ba50a7a |
+| 6 | 0 | 12 | 0 | 0 | 89 | 0 | 0 | pass | 89 | 90a14134bee02d2a4a2c403b647bc6f46b531fe3998c81a5441fafc05ef6c951 |
+| 7 | 0 | 12 | 0 | 0 | 87 | 0 | 0 | pass | 87 | 50c7f6d54805a16da768957179c1e91aa87f3b979483c598cf12be3b0bd3e1fd |
+| 8 | 0 | 12 | 0 | 0 | 87 | 0 | 0 | pass | 87 | 9f420ab792898cab9814f7beb3b34571c94a356256ae47d7f5162ca78840ef90 |
+| 9 | 0 | 12 | 0 | 0 | 87 | 0 | 0 | pass | 87 | 1b9628c95a97f4750608fc6d9e234ecd580b0d90edd50264588f16a01f69042f |
+| 10 | 0 | 12 | 0 | 0 | 86 | 0 | 0 | pass | 86 | 26e7f4edff21041b024e03aef0124e62d565c74d6fe1f90b3eebe78897f4586a |
+| 11 | 0 | 12 | 0 | 0 | 88 | 0 | 0 | pass | 88 | ce43cf8418085135f5fa411c8162ce55294b3ebe55a009de78db8a7e183cbe60 |
+| 12 | 0 | 12 | 0 | 0 | 91 | 0 | 0 | pass | 91 | c9b89d206c2bfe1a595c7da76594e14fcfd512b79f5e68360084d0f011a68fb6 |
+| 13 | 0 | 12 | 0 | 0 | 87 | 0 | 0 | pass | 87 | 9862b96204bddd10d553eb2fe4fa3157f1050d1feca87359b3cc71de320b7d94 |
+| 14 | 0 | 12 | 0 | 0 | 88 | 0 | 0 | pass | 88 | d86332680e710ef470f3369b1082a902da394b920ac38ac1f600d1bac7125e5e |
+
+- The slot file line count equals the `slots` label for all 14 lessons.
+- The package sha256 values of lessons 2, 3, 6, 7, 11, 12 and 14 equal the values in fix log `jr-green-p5-fix-packages-e222835c.log`. The values of lessons 1, 4, 5, 8, 9, 10 and 13 equal the values in their lesson logs or the phase 2 reprint log.
+- The packages are not tracked by git. The PDF files are not tracked by git.
+
+## 3. Thai and order checks (labels)
+
+- `LC_ALL=C.UTF-8 grep -rcP` over the package folder, the topic folder and the slot folder: `thai_total_package: 0`, `thai_total_topics: 0`, `thai_total_slots: 0`.
+- INDICATOR_ORDER: exit 0, `indicator_order: ok` for 14 of 14 lessons, `indicator_order_result: pass`.
+
+## 4. PDF labels, lessons 1 to 14 (labels)
+
+Labels recomputed from the PDF files on disk, with the scratch script `labels.py` of the reprint round (outside the repository). The old lesson logs hold the pre-fix PDF hashes. The reprint logs supersede them.
+
+| Lesson | pages | PDF sha256 | page size ok | chrome Type 3 | PDF/X Type 3 | fonts embedded | title ok | titles found | key headings | thai | node ids | slots | answer refs | printable | markers equal | repeat text equal | repeat pages equal |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 11 | 131d79343131cafbdd998db80fdb0b5641fa595ea13a435002f1e9500be46d03 | yes | 0 | 0 | yes | yes | 12 | 0 | 0 | 0 | 88 | 5 | 83 | yes | yes | yes |
+| 2 | 11 | c33b45d971bc375ba92138c9a87619f80b87ab96a6897422dec87694a618051d | yes | 0 | 0 | yes | yes | 12 | 0 | 0 | 0 | 87 | 5 | 82 | yes | yes | yes |
+| 3 | 11 | 2c6a51a9be5463a3b353c4eee19a20c7f78209470fa3b2db804f59cace8754ec | yes | 0 | 0 | yes | yes | 12 | 0 | 0 | 0 | 88 | 5 | 83 | yes | yes | yes |
+| 4 | 11 | 9cc5bbd19bdeddcfcdf2184bdf42cab9db1dabf7cc5a8c3a21ce08732fc2a471 | yes | 0 | 0 | yes | yes | 12 | 0 | 0 | 0 | 87 | 5 | 82 | yes | yes | yes |
+| 5 | 11 | 375726242f50a605f9be999adb7d8f70502df7f572d24b444d4b469730d784df | yes | 0 | 0 | yes | yes | 12 | 0 | 0 | 0 | 87 | 5 | 82 | yes | yes | yes |
+| 6 | 11 | 5412af06ca56d419d9a5edc2910366802900750628e00aed2358c2024343feb3 | yes | 0 | 0 | yes | yes | 12 | 0 | 0 | 0 | 89 | 5 | 84 | yes | yes | yes |
+| 7 | 11 | d75880eeda684607cea94233871a10f5182ad8809e5c4dfb9e2df9d1ef8eeb39 | yes | 0 | 0 | yes | yes | 12 | 0 | 0 | 0 | 87 | 5 | 82 | yes | yes | yes |
+| 8 | 11 | 86575edec1a07e98cc740f94aebc63f444fd808a217d753870800188e4b45488 | yes | 0 | 0 | yes | yes | 12 | 0 | 0 | 0 | 87 | 5 | 82 | yes | yes | yes |
+| 9 | 10 | f2c00d6074c86338450ce1636ca032a21726e68ed4b436fdbef1939bda7e3bfc | yes | 0 | 0 | yes | yes | 12 | 0 | 0 | 0 | 87 | 5 | 82 | yes | yes | yes |
+| 10 | 10 | ca497dec0d8a4e98347a087306cb113366d74ece384d6c3fc830de7a647a2aa3 | yes | 0 | 0 | yes | yes | 12 | 0 | 0 | 0 | 86 | 5 | 81 | yes | yes | yes |
+| 11 | 10 | 21a4c21226fc92e356bb8ac01c2543f6c6d33be1cf1fa17e76d16a04a6230051 | yes | 0 | 0 | yes | yes | 12 | 0 | 0 | 0 | 88 | 5 | 83 | yes | yes | yes |
+| 12 | 11 | dc3115abd44018f6f713dc96ffc69ff2a8ba0a2888565e00578b523ee9a98146 | yes | 0 | 0 | yes | yes | 12 | 0 | 0 | 0 | 91 | 5 | 86 | yes | yes | yes |
+| 13 | 10 | d2e32930dd7807e587a8f195fd9674117b1b0432d9464ee37cadb84a0fc7ca0b | yes | 0 | 0 | yes | yes | 12 | 0 | 0 | 0 | 87 | 5 | 82 | yes | yes | yes |
+| 14 | 10 | 8d4162919962b59ace90458575b375c542008efaf3f9c9aad1934963be5ef63c | yes | 0 | 0 | yes | yes | 12 | 0 | 0 | 0 | 88 | 5 | 83 | yes | yes | yes |
+
+- Each PDF sha256 equals the value of the reprint log that holds that lesson: `jr-green-p5-reprint-1-5-b96df68f.log` (lessons 1 to 5), `jr-green-p5-reprint-6-10-88b2a51f.log` (lessons 6 to 10) and `jr-green-p5-reprint-11-14-88b2a51f.log` (lessons 11 to 14).
+- Each PDF has the page count of its reprint log.
+- Page size is 595.28 by 807.87 pt within 2 pt on every page.
+- The titles appear in order. The title line of each PDF names the Science Advantage title only.
+
+## 5. Look checks (labels)
+
+The reprint look files list every page of every lesson.
+
+| File | Lessons | pages equal pages_listed | blocking_open | notes |
+|---|---|---|---|---|
+| `look-check-reprint-lessons-1-5.md` | 1 to 5 | 11 of 11 in each lesson | 0 | 6, 5, 6, 6, 5 (28) |
+| `look-check-reprint-lessons-6-10.md` | 6 to 10 | 11, 11, 11, 10, 10 | 0 | 9, 7, 9, 8, 5 (38) |
+| `look-check-reprint-lessons-11-14.md` | 11 to 14 | 10, 11, 10, 10 | 0 | 5, 5, 6, 6 (22) |
+
+- Blocking found in the reprint look files: 0. No fix round ran in the reprint.
+- Rules 9 and 10 read `not applicable` in each file.
+- The original look files `look-check-lesson-N.md` hold the look of the pre-fix PDFs. The reprint look files supersede them.
+
+## 6. Duplicate check across the 14 current packages (labels)
+
+Scratch script, outside the repository. Counts by lesson pair and step kind.
+
+- Whole-value repeats (normalised): 33 values repeat across two or more lessons, in 182 lesson pairs. Most are structural labels and fixed frames.
+- Sentence-level repeats of 4 or more words: 16 sentences repeat across lessons, in 26 lesson pairs.
+- Of the 16 sentences, 15 are frames or instructions (the collect frame, the table reference, the partner instruction, the key-word instruction). The rewritten sentences of the fix round do not repeat.
+- Not a fixed frame: 1 content sentence (lessons 8 and 9). 2 short example lists (lessons 1 and 2). These stay open as debt. No wrong output.
+- The fix-round audit reports 0 exact repeats of its rewritten sentences. The repeats of this scan are the frames above, so they confirm that audit for lessons 2, 3, 6, 7, 11, 12 and 14.
+
+## 7. Prose scan of the committed Phase 5 logs (labels)
+
+- Files scanned: 41 committed files (lesson logs, look checks and Phase 5 role logs).
+- Lines with a run of more than 14 plain English words (generic scan): 196. Most are prose claims and task titles. The generic scan does not separate copied text from prose.
+- Copy scan: each line was checked against the 4-word and 5-word shingles of the 14 packages and the slot lists.
+  - 4,672 lines scanned. 27 lines share a 4-word run with lesson text. 10 lines share a 5-word run.
+  - The residual copies are in section 10.
+- Thai in the committed logs: 0 (section 8).
+
+## 8. Guards at HEAD (labels, with controls)
+
+| Guard | Command | Result | Control |
+|---|---|---|---|
+| THAI_GREP | `git grep -n -I -P` over the gate list at HEAD | exit 1, no output | `-c` on the primary template: count 1 |
+| RELEASE_LEAK_CHECK clause 1 | `git grep` for the release markers outside `measure` | exit 1, no output | `git ls-files` of the content folders: no output |
+| RELEASE_LEAK_CHECK clause 2 | `track_files: 4`; node-id grep over the track folder | exit 1, no output | `-c` on the archived spec: count 6 |
+| SCHEMA_DIFF_GUARD | names of changed guarded files since 74bb6f51 and since c2eedb43 | 0 files for both bases | `styles.ts` since e077ab8a: 1 file |
+| LOOK_CONTRACT_GUARD | changed files since 74bb6f51 in the four look paths | `look_contract_files_changed: 4`, `look_contract_files_expected: 4` | Control of 5edcb967 (cited, not rerun): 4 changed against 5 expected fails. |
+| Red byte rule | `git diff --stat 236ab8ef HEAD` over the four Red files | no output | none needed |
+| Node-id pattern over Phase 5 run files | `git grep` over lesson logs, look checks and Phase 5 role logs | exit 1, no output | none needed |
+
+- The Thai grep control and the clause 2 control ran at HEAD with `-c`, so they printed counts only.
+- The LOOK_CONTRACT_GUARD control is an equality check on two counts. It was not rerun in this role.
+
+## 9. Code gates (labels)
+
+- No code changed after 5edcb967: `git diff --stat 5edcb967 HEAD -- dashboard` prints nothing.
+- Full suite, cited from `jr-green-p5-fix-title-42d05073.log`, not rerun here: exit 0, 254 test files, 4594 tests, 0 failed.
+- `PROJECT_TSC`, cited from the same log: exit 0.
+- `PROJECT_LINT`, cited from the same log: 6 problems, 2 errors, 4 warnings, 4 files. The list equals the base list of test-strategy section 1.3. The scoped lint of the two changed paths exits 0.
+- Targeted gate, run once at HEAD in one heavy-run wrapper: `CI=true npx vitest run` of the four science files with `--maxWorkers=1`: 4 test files passed, 58 tests passed, 0 failed.
+
+## 10. Residual copies of lesson text in committed logs
+
+The committed logs must hold labels only. The copy scan found lines that still hold lesson wording or named items. These lines are the candidate set of a scrub round. This role did not edit them. Each line is listed by file and line number.
+
+- Named materials, card items, procedure wording or verbatim answer phrases (judged as copies):
+  - `jr-green-p5-fix-packages-e222835c.log:33` (a procedure step phrase, lesson 6)
+  - `jr-green-p5-fix-packages-e222835c.log:43` (a material line, lesson 12)
+  - `jr-green-p5-fix-packages-e222835c.log:46` (a verbatim replacement phrase, lesson 3)
+  - `jr-green-p5-fix-packages-e222835c.log:48` (a verbatim quoted phrase, lesson 7)
+  - `jr-green-p5-lesson13-fda3f78d.log:35` (the card list, lesson 13)
+  - `jr-green-p5-lesson14-e1073423.log:35` (the investigation wording, lesson 14)
+  - `look-check-lesson-12.md:72` (a material description, lesson 12)
+  - `lesson-09.log:51` (two option strings, lesson 9)
+  - `lesson-10.log:21` (a restatement of an indicator row, lesson 10)
+- Fact-check verdict lines that repeat a lesson sentence of 4 or more words (judged as copies, short):
+  - `lesson-07.log:23`, `lesson-07.log:24`
+  - `lesson-08.log:21`, `lesson-08.log:23`, `lesson-08.log:24`, `lesson-08.log:25`
+  - `lesson-09.log:24`, `lesson-09.log:25`, `lesson-09.log:27`
+  - `lesson-10.log:24`, `lesson-10.log:25`, `lesson-10.log:159`
+- Not counted as copies: generic table references such as "the step 6 table" and generic science claims with no lesson wording.
+
+Default for the orchestrator: scrub these lines to labels, with item numbers and pass results, in one commit. Then rerun the copy scan. The expected result is 0 copied lines of the named classes.
+
+## 11. Debt rows not recorded
+
+The non-blocking findings of the review pass are not all in row 48 of `measure/tech-debt.md`. The file holds 50 lines, so the rows must merge into existing rows.
+
+- Review B F4: `readOrderEntries` reads the whole order file with no size limit.
+- Review B F5: the dry-run plan lines and the summary line print the user paths through raw output.
+- Review B F6: the output check resolves only `plan.pdf` and `page-1.png`.
+- Content A F7, F8, F10, F11 and F12 (Nits): a frame equal to lesson 1, future-tense model answers, a circular definition, a tick instruction with no tick box, and a procedure with no next step for a pupil with no classmate pet.
+- Content B F6 to F14 (Nits): hints of 9 words against the 2 to 8 word limit, a repeated item, two process tag choices, a model answer that ends on the sunrise, a clause on the spin and the orbit, a touch gloss, and repeat counts.
+- Physical LED check of lesson 12 (CB-F5): open until a teacher check. Not recorded in the debt file.
+- Row 48, item (5): the lesson 6 safety line and the lesson 6 frame are now fixed. The item still says they wait for the review pass decision.
+
+## 12. Content judgement point for the orchestrator
+
+- Content A F12 (lesson 2, no next step when a classmate has no pet) is a Nit in the artifact. Spec F15 names a step that pupils cannot do as blocking. This role did not change lesson 2 for it. The fix log judged the step not blocked. The orchestrator decides. The default is to record it as debt.
+
+## 13. Counts for the closeout note (labels)
+
+- Slots per lesson, lessons 1 to 14: 88, 87, 88, 87, 87, 89, 87, 87, 87, 86, 88, 91, 87, 88. Lessons 3 and 6 changed to 88 and 89 after the package edits, as the fix log states. Lesson 12 changed from 88 to 91, and lesson 10 holds 86 in its current package.
+- Pages per lesson, lessons 1 to 14: 11, 11, 11, 11, 11, 11, 11, 11, 10, 10, 10, 11, 10, 10.
+- Note counts of the three reprint look files: 28 (lessons 1 to 5), 38 (lessons 6 to 10), 22 (lessons 11 to 14). The total is 88 open notes, none blocking.
+- Lessons written: 13 lessons of the plan (lessons 2 to 14). Shortfall against the plan: 0.
+
+## 14. Commands and exits
+
+| Step | Result |
+|---|---|
+| `git rev-parse HEAD` | 1a742057 |
+| PACKAGE_CHECK, lessons 1 to 14, one script in one wrapper | exit 0 each; loop fail 0 |
+| SLOT line count against the slots label | equal for 14 of 14 |
+| INDICATOR_ORDER | exit 0; 14 of 14 ok; pass |
+| Thai count, three folders | 0, 0, 0 |
+| PDF labels, 14 lessons (labels.py) | exit 0 each |
+| THAI_GREP, RELEASE_LEAK_CHECK, SCHEMA_DIFF_GUARD, LOOK_CONTRACT_GUARD, Red byte rule, node-id pattern | as section 8 |
+| `git diff --stat 5edcb967 HEAD -- dashboard` | no output |
+| Targeted gate at HEAD, 4 files | exit 0; 58 tests passed |
+| Full suite, PROJECT_TSC, PROJECT_LINT | cited from `jr-green-p5-fix-title-42d05073.log`; not rerun |
+
+## 15. Files changed in this role
+
+- `measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p5-verify-1a742057.log` (new, tracked in commit 1).
+- `measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md` (the two task lines only).
+- Outside the repository: `~/.cache/sci-verify/` (scripts and output of this role).
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: partial
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: commit 1 holds this log and the plan lines; commit 2 holds the plan records line (see git log)
+tests_run: PACKAGE_CHECK x14 (exit 0, fails 0, warns 0); SLOT line counts x14 (equal); INDICATOR_ORDER (exit 0, 14 of 14 ok); Thai count (0 in package, topic and slot folders); PDF labels x14 (type3 0, titles 12, key headings 0, thai 0, node ids 0); reprint look files (pages listed equal pages, blocking open 0); duplicate check; prose and copy scans; guards with controls (section 8); targeted gate at HEAD (4 files, 58 tests, exit 0)
+files_changed: this log (new); plan.md (two task lines); outside the repository only: scratch scripts and output in ~/.cache/sci-verify/
+plan_updates: review-pass task stays [~], with fix commits and evidence lines; verification task set to [x] with the verification commit and evidence lines; no other plan line changed
+known_failures: (1) copy residuals in committed logs (section 10, about 19 lines); A-F2 and B-F1 are not fully fixed. (2) Non-blocking findings missing from the debt row (section 11). (3) Content A F12 judgement (section 12). (4) Lesson 12 physical LED check open. (5) Sentence repeats not fixed frames: 1 content sentence (lessons 8 and 9) and 2 example lists (lessons 1 and 2).
+dispositions: A-F1=FIX; A-F2=FIX(cited lines), RESIDUAL(section 10); B-F1=FIX(cited lines), RESIDUAL(section 10); C-F1=FIX; content F15 set=FIX; Nits=DECLINE to debt (section 11)
+handoff: Review pass table result: review pass NOT closed. Open: copy residuals in logs (section 10). Default: one scrub commit of those lines to labels, then rerun the copy scan. Debt rows: merge the missing items of section 11 into row 48 (keep the file at 50 lines). Final HEAD of the Green work: 1a742057 (verification commit 1a742057). The 14-lesson labels: section 2 and section 4 (all pass). Duplicate count: section 6 (33 whole-value repeats in 182 lesson pairs; 16 sentence repeats in 26 lesson pairs; 1 content sentence and 2 example lists are not fixed frames). Facts changed (company-facing): none. Publication Task R2hqbW5pYmI1YUxKRU52Sw stays open. Nothing is verified for publication.
+END_MEASURE_AGENT_RESULT
