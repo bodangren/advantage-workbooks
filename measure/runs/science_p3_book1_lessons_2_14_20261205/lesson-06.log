@@ -1,0 +1,141 @@
+# Lesson 6 labels: Science Advantage P3 Book 1, lesson 6
+
+Track: science_p3_book1_lessons_2_14_20261205. Phase 3: Lessons 2 to 6 [phase_base_sha: 940d9a80]. Route: claude-agent/haiku.
+This log holds labels, counts, hashes, lesson numbers and file paths. It holds no lesson text and no node id.
+
+## Indicator
+
+- lesson_number: 6
+- order_file_line: 6
+- order_file_sha256: ece4e22b3932dc257bc708759574f7ce928d7fd2d2e3d2b65ed8ec36c1f1e37c (unchanged)
+- topic_line: `~/Desktop/handoff/science-p3-b1/topics/lessons-2-14.tsv`, the line of lesson 6 (last line), 0 Thai characters
+- process_term_tag: explain, on steps 5, 6, 8 and 10. The release names explain as the lead verb of this indicator, through its derived edge (review status draft). The same term as lesson 5, because this indicator belongs to the same strand and the same lead verb.
+- standard_tag: standard 2.1, on step 12. The indicator belongs to standard 2.1, the same standard as lesson 5.
+- indicator_standard_check: the indicator and the standard tag are in the snapshot (2 of 2 present). The checker holds `unknown_ids: 0`.
+
+## PACKAGE_PATHS
+
+- package_path: ~/Desktop/handoff/science-p3-b1/package/s06.json
+- package_exists: yes
+- package_bytes: 20876
+- package_sha256: 919a9c1ffd879c9c7c5f911b48adb50d793c1fef029548cae101baf34ceda9f8
+- package_tracked: 0
+- package_tracked_control: 1 (metadata.json of the track, count of 1 or more)
+
+## Language audit (scratch script, outside the repository)
+
+Run on the package before the first compile of this package.
+
+- sentences: 94, max_sentence: 11 words (limit 12)
+- instructions: 10, max_instruction: 10 words (limit 10)
+- choices: 12, max_choice: 5 words (limit 6)
+- paragraph_words: 37, 42, 40, 41 (range 35 to 60)
+- passive scan (was, were, been, being, is or are with a past participle): 0 matches
+- fail_count: 0
+
+## Package draft history
+
+- The first draft used line 5 of the order file, which is the wrong line. Lesson 6 holds line 6. The first draft passed `PACKAGE_CHECK` and failed `INDICATOR_ORDER` with `indicator_order: mismatch` on lesson 6. That draft was never compiled and never committed. The package was rebuilt for line 6, and the labels below belong to the rebuilt package only.
+
+## PACKAGE_CHECK
+
+Command: `npx tsx scripts/check-science-package.ts <package> --snapshot <snapshot> --release <release>`, one heavy-run wrapper.
+
+- exit: 0
+- steps: 12
+- unknown_ids: 0
+- thai_chars: 0
+- slots: 87
+- fails: 0
+- warns: 0
+- result: pass
+
+## RELEASE_VERIFY
+
+- exit: 0
+- labels: sha256_snapshot ok, sha256 ok, ids ok, label_check ok, result ok
+
+## SLOT_LIST
+
+- exit: 0
+- lines: 87 (equals slots)
+- non_ascii_lines: 0
+- file: ~/Desktop/handoff/science-p3-b1/slots/s06.txt
+- sha256: 435c47389f3c3e321c250c781f1f206dbcc049a99c11cb7482f124f29ef943c4
+
+## INDICATOR_ORDER
+
+Command: `npx tsx scripts/print/make-science-lessons-pdf.ts --packages <package folder> --order <order file>`.
+
+- exit: 0
+- lesson 1: indicator_order: ok
+- lesson 2: indicator_order: ok
+- lesson 3: indicator_order: ok
+- lesson 4: indicator_order: ok
+- lesson 5: indicator_order: ok
+- lesson 6: indicator_order: ok
+- indicator_order_result: pass
+
+## PRINT_COMPILE
+
+One heavy-run job, a scratch script with `set -e` (outside the repository), with TMPDIR=/tmp for Ghostscript. Scripts: `~/.cache/sci-p3-l6/print-s06.sh` and `~/.cache/sci-p3-l6/labels-s06.py`.
+
+- preflight_dry_run_exit: 0
+- print_exit: 0 (chrome/s06.pdf)
+- pdfx_exit: 0
+- make_pdfx_check_exit: 0
+- repeat_exit: 0 (chrome/s06-repeat.pdf)
+- port_3127_before: 0 listeners
+- port_3127_after: 0 listeners
+- pages: 11
+- pages_chrome: 11
+- pages_repeat: 11
+- page_size_ok: yes
+- chrome_type3: 0
+- pdfx_type3: 0
+- pdfx_fonts_embedded: yes
+- title_ok: yes
+- titles_found: 12
+- titles_in_order: yes
+- key_heading_count: 0
+- thai_chars: 0
+- pdf_node_ids: 0
+- answer_reference_slots: 5
+- printable_slots: 82
+- th_markers: 82
+- th_markers_equal_printable_slots: yes
+- repeat_text_equal: yes
+- repeat_pages_equal: yes
+- pdf_paths_in_repo: 0
+- port_3127_closed: yes
+
+## PDF_PATHS
+
+- pdf_path: ~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-6_PDFX-1a.pdf
+- pdf_exists: yes
+- pdf_bytes: 424929
+- pdf_sha256: 7556ad8ea971736bcd0f85bbad466fde3aaca609d9eb6fc5438f2a85b446f788
+- repeat_sha256: c8643db1fc12f44bbabde1bbc644f11331ff0694d55533f6baf9213e75c35c3d (chrome/s06-repeat.pdf, not the final file)
+- pdf_tracked: 0
+- pdf_tracked_control: 1 (a tracked file of this track, count of 1 or more)
+
+## LOOK_CHECK
+
+- result file: measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-6.md
+- pages: 11
+- pages_listed: 11
+- blocking_found: 0
+- blocking_open: 0
+- changed_pages: 0 (no fix round)
+- notes_open: 8
+- rule_9: not applicable
+- rule_10: not applicable
+
+## Advisory reading counts (labels only)
+
+- sentence_max_words: 11
+- instruction_max_words: 10
+- choice_max_words: 5
+- key_word_count: 8
+- answer_reference_slots: 5
+- pages_over_80_body_words: 2 (pages 2 and 9; the bound is 80, note N-08)

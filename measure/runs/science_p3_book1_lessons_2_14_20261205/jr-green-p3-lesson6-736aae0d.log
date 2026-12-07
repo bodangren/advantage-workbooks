@@ -1,0 +1,70 @@
+# Jr Green log: Phase 3, Lesson 6
+
+Track: science_p3_book1_lessons_2_14_20261205. Phase: Phase 3: Lessons 2 to 6 [phase_base_sha: 940d9a80]. Route: claude-agent/haiku (family claude, quota fallback, run 8748). Task: "Lesson 6". No other task.
+Role base: 736aae0d (HEAD at start, checked with `git rev-parse HEAD`). HEAD was the lesson 5 records commit of this track. No commit of another track moved HEAD.
+
+MEASURE_AGENT_RESULT (provisional, replaced by the final block at the end of this log)
+role: jr-green
+status: pending
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 3: Lessons 2 to 6 [phase_base_sha: 940d9a80]
+commits: pending
+tests_run: pending
+files_changed: pending
+plan_updates: pending
+known_failures: pending
+handoff: pending
+END_MEASURE_AGENT_RESULT
+
+## Steps
+
+1. Task marked `[~]` before any file outside `measure/` changed.
+2. Indicator: line 6 of `~/Desktop/handoff/science-p3-b1/topics/p3-indicator-order.txt` (sha256 ece4e22b3932dc257bc708759574f7ce928d7fd2d2e3d2b65ed8ec36c1f1e37c, unchanged). The release row and the snapshot were read only. The row text is in Thai and is not copied. The English topic is written by this role.
+3. Error and correction: the first draft of the package used line 5 of the order file. Its indicator was not lesson 6. `PACKAGE_CHECK` passed on that draft, and `INDICATOR_ORDER` then failed with `indicator_order: mismatch` for lesson 6. The draft was never compiled and never committed. The package was rebuilt for line 6, and the process term and standard were checked again for that indicator.
+4. Topic line for lesson 6 appended to `~/Desktop/handoff/science-p3-b1/topics/lessons-2-14.tsv` (0 Thai). It was written after the package was checked, not before, which differs from the template order. The content of the line matches the rebuilt package.
+5. Package `~/Desktop/handoff/science-p3-b1/package/s06.json`, the lesson 5 shape. 12 steps, the kinds of F2, `th` first, `[TH: hint]` in every `th`, F5 answer references, 3 pictures with `forge_brief`, no `file` key. Names: Ben, Tom, Lily, Mia, Leo, Teacher Kim. Never committed.
+6. Language audit (`~/.cache/sci-p3-l3/audit.py`, outside the repository) ran on the rebuilt package before the first compile: fail_count 0. A passive-form scan with a regular expression found 0 matches. One passive phrase ("is made from") was found by reading and changed before the audit.
+7. Fact check by reading: heat warms a material, a melt is a change from solid to liquid, a freeze is a change from liquid to solid, ice in warm air melts, water in a freezer turns into ice, cold firms clay, a magnet pulls a metal clip without contact (not used in this lesson). The 4 answer keys of step 7 match the article text. The model answers of steps 8 and 10 match the article and the frames. The language questions use the key words.
+8. Node tags: the lesson holds the indicator on every step. Process term explain on steps 5, 6, 8 and 10. The release names explain as the lead verb of this indicator, through its derived edge (review status draft). The same term as lesson 5, because the same strand and the same verb apply. Step 10 carries the process term, as in lesson 5. Step 12 carries the standard 2.1 tag, the standard of this indicator, as in lesson 5. All tags exist in the snapshot. No tag is new.
+9. `PACKAGE_CHECK` exit 0 on the rebuilt package: steps 12, unknown_ids 0, thai_chars 0, slots 87, fails 0, warns 0, result pass.
+10. `RELEASE_VERIFY` exit 0. `SLOT_LIST` exit 0, 87 lines, every line ASCII (`~/Desktop/handoff/science-p3-b1/slots/s06.txt`). `INDICATOR_ORDER` exit 0: lessons 1 to 6 `indicator_order: ok`, `indicator_order_result: pass`.
+11. `PACKAGE_PATHS`: package_tracked 0, control 1.
+12. `PRINT_COMPILE`: one heavy-run job, scratch script `~/.cache/sci-p3-l6/print-s06.sh` with `set -e`. Every step exit 0. Port 3127 closed before and after. Labels parsed by `~/.cache/sci-p3-l6/labels-s06.py`. Labels are in `lesson-06.log`.
+13. `PDF_PATHS`: pdf_tracked 0, control 1.
+14. `LOOK_CHECK`: 11 page images, every page viewed with the read tool. Blocking open 0. No fix round. Notes open 8. Result file `look-check-lesson-6.md`.
+
+## Decisions of this role
+
+- The English title, the 8 key words and the topic line are this role's own English choice from the indicator text. No Thai text was copied.
+- The new examples are an ice cube, a cup of water in a freezer, a piece of clay in cold water, a warm stone and a toy car. No sentence repeats a sentence of lessons 1 to 5. The only exact repeats are the 12 fixed step titles and one evidence frame that the shape holds. The distractor option "A cloud" of lesson 5 is not used here.
+- The article holds 4 paragraphs. The paragraph counts are 37, 42, 40 and 41 words (range 35 to 60).
+- The checker style rows pass with 0 warns. The lesson holds 4 questions with 3 options each (F18). Every choice holds 5 words or fewer.
+- `definition_order` is the identity order, as in lessons 1 to 5 (F18 default).
+- The process term and the standard tag follow lesson 5, because this indicator has the same strand and the same lead verb. The release names explain as the lead verb through a draft edge, the same basis as lesson 5.
+- `tech-debt.md` is not changed. The look notes of lesson 6 stay in `look-check-lesson-6.md`, as lessons 2 to 5 did.
+- No `[b]` task. No Thai text was written. No push. No publish. No paid generation. No `opencode` or `openchamber` command. No code file changed. No coder was spawned.
+- No CSS change. Lesson 6 uses the CSS of lessons 2 to 5 (unchanged since the phase base). Earlier lessons keep the same look.
+
+## Thai and node id checks
+
+- Thai code points: `lesson-06.log` 0, `look-check-lesson-6.md` 0, this role log 0, package 0, topic file 0, slot list 0.
+- Node id pattern in the tracked files of this lesson: checked with `git grep --cached` before the commit (see the plan evidence).
+- No release title in a tracked file.
+
+## Commits
+
+- Commit 1 (lesson): `plan.md` (Lesson 6 `[x]`), `lesson-06.log`, `look-check-lesson-6.md`, this role log. Subject `measure(lesson): science P3 book 1 lesson 6 (track_id: science_p3_book1_lessons_2_14_20261205)`.
+- Commit 2 (records): the lesson sha and the records sha on the first line of the Lesson 6 task.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 3: Lessons 2 to 6 [phase_base_sha: 940d9a80]
+commits: lesson commit (Lesson 6 `[x]`, the lesson log, the look check, this role log); records commit (the lesson sha and the records sha on the first line of the Lesson 6 task). The final HEAD is the records commit.
+tests_run: PACKAGE_CHECK exit 0 (steps 12, unknown_ids 0, thai_chars 0, slots 87, fails 0, warns 0, pass); language audit fail_count 0; RELEASE_VERIFY exit 0; SLOT_LIST exit 0 (87 lines, all ASCII); INDICATOR_ORDER exit 0 (lessons 1 to 6 ok, pass); PRINT_COMPILE exit 0 at every step (11 pages, every label as the plan row); PDF_PATHS and PACKAGE_PATHS with controls (tracked 0, controls 1 and 1); LOOK_CHECK 11 of 11 pages, blocking_open 0. No code test ran: this lesson changes no code file. PROJECT_TESTS, PROJECT_TSC and PROJECT_LINT are phase-end gates (Phase 3 Measure verification task), not run here.
+files_changed: measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md (Lesson 6 task line and evidence); measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-06.log (new); measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-6.md (new); measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p3-lesson6-736aae0d.log (new). Outside the repository (not tracked): ~/Desktop/handoff/science-p3-b1/package/s06.json, topics/lessons-2-14.tsv (lesson 6 line), slots/s06.txt, pdf/Science-Advantage-P3-Book-1-Lesson-6_PDFX-1a.pdf and pdf/chrome/s06*.pdf. No code file changed. No new npm dependency.
+plan_updates: Lesson 6 `[x]` with evidence lines; the first line carries the lesson sha and the records sha after commit 2.
+known_failures: (1) Look notes N-01 to N-08 stay in look-check-lesson-6.md, not in tech-debt.md (file at its limit; the closeout merges them). (2) Lesson 6 uses the same CSS as lessons 2 to 5; no CSS change in this task. (3) Phase-end gates (PROJECT_TESTS, PROJECT_TSC, PROJECT_LINT, THAI_GREP, RELEASE_LEAK_CHECK) run in the Phase 3 verification task. (4) A first package draft used the wrong order line; it failed INDICATOR_ORDER and was never compiled or committed. The rebuilt package passes every gate of this task. (5) Page 5 holds only the picture of step 5, the same as lesson 5 (note N-01).
+handoff: Final HEAD: the records commit (see git log). Lesson 6 labels: package sha256 919a9c1ffd879c9c7c5f911b48adb50d793c1fef029548cae101baf34ceda9f8; slots 87; warns 0; fails 0; PDF sha256 7556ad8ea971736bcd0f85bbad466fde3aaca609d9eb6fc5438f2a85b446f788; pages 11; blocking_open 0; look check measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-6.md. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
