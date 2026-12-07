@@ -1,0 +1,60 @@
+# Jr Green log: Phase 2 base and indicator order pre-flight
+
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 2: The new look and the indicator order [phase_base_sha: 74bb6f51]
+route: claude-agent/haiku (family claude, route run_id 8735)
+phase_base_sha: 74bb6f51 (strategy commit, HEAD at start, verified)
+commit_1_plan_heading: 613b2e12
+
+## Labels: base task
+
+- lint_base_match: yes (6 problems, 2 errors, 4 warnings, 4 files; lint exit 1 at base, as section 1.3 holds)
+- tsc_base_exit: 0
+- full_suite_base_exit: 0
+- full_suite_files: 252
+- full_suite_tests: 4574
+- full_suite_run: one heavy-run, no filter, TMPDIR=/home/daniebo/.cache/tmp
+- full_suite_output: /home/daniebo/.cache/sci-p3-p2/full-base.txt (outside repository)
+- release_verify_exit: 0 (label, node count 116, sha256 of knowledge space equal)
+
+## Labels: ORDER_PREFLIGHT
+
+- p3_indicators: 25
+- snapshot_equals_release_set: yes
+- order_unique: yes
+- snapshot_order_is_strand_order: yes
+- release_order_is_strand_order: yes
+- lesson_1_position: 1
+- p3_indicators_after_lesson_1: 24
+- lessons_that_can_be_written: 13
+- shortfall: 0
+- order_file_sha256: ece4e22b3932dc257bc708759574f7ce928d7fd2d2e3d2b65ed8ec36c1f1e37c
+- order_file_bytes: 850
+- order_file_ascii: yes
+- order_file_thai_chars: 0
+- order_file_lines: 25
+- order_file_in_repository: no
+- order_file_tracked: 0
+
+## Guards
+
+- THAI_GREP (HEAD, track and harness paths): exit 1, no output
+- THAI_GREP control (primary_template.html): 1
+- THAI_GREP topics folder: 0
+- track_files: 4
+- control_metadata_tracked: 1
+- sNN_tracked: 0
+
+## MEASURE_AGENT_RESULT
+
+role: jr-green
+status: done
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 2: The new look and the indicator order [phase_base_sha: 74bb6f51]
+commits: 613b2e12 (plan heading, phase base); commit 2 (plan base and pre-flight tasks, this log); commit 3 (records sha on the task lines)
+tests_run: PROJECT_TESTS base (npx vitest run, full, one run): exit 0, 252 files, 4574 tests passed; PROJECT_TSC: exit 0; PROJECT_LINT: base list matched; RELEASE_VERIFY: exit 0; ORDER_PREFLIGHT: labels above
+files_changed: measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md; measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p2-preflight-74bb6f51.log; outside the repository: ~/Desktop/handoff/science-p3-b1/topics/p3-indicator-order.txt (new folder topics/)
+plan_updates: Phase 2 heading; base task [x]; pre-flight task [x]
+known_failures: none in these two tasks. The guard printed a note that Phase 1 has no checkpoint; this role did not act on it.
+handoff: Facts changed (company-facing): none. Final HEAD is the commit 3 of this role. Labels: as above. Lessons that can be written: 13 (lessons 2 to 14). Shortfall: 0. The order file is outside the repository.
+END_MEASURE_AGENT_RESULT
