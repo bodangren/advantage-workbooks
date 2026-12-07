@@ -1,0 +1,129 @@
+jr-green log: math_p3_b1_lesson1_20261205, Phase 2 content round, role base 796cfd94
+
+This round writes the content of lesson 1 (task 3) and runs the package checks (task 4).
+Tasks 5 (print compile), 6 (look check) and 7 (Green gate) stay open for a later round.
+This log holds labels, counts, hashes, paths and the lesson number only.
+It holds no real node id, no release title and no lesson text.
+
+## Base commits
+
+| Item | Value |
+|---|---|
+| `phase_base_sha` | b4c42a13 |
+| `role_base_sha` | 796cfd94 |
+| Render code commit (print path that reads the package) | 40826b77 |
+
+The Red commit 800ed1dd and the render Green commit 40826b77 sit inside `phase_base_sha..HEAD`.
+
+## Inputs read (route claude, family claude)
+
+- The internal topic file: 1 line (indicator, row, topic).
+- The internal snapshot and the release folder (read only, never written, no git command in that repository).
+- The indicator node: its Thai text, its 2 linked vocabulary terms, and the row and Thai standard it sits in.
+- Fixed rules read: `spec.md` (c) and (f), `plan.md` Phase 2, `test-strategy.md` sections 3A.1 and 4.
+- Code read for exact field names: `dashboard/lib/workbook-schema.ts` (Math block), `dashboard/lib/math/package.ts` and `dashboard/lib/math/checks.ts`.
+
+No file in the release folder changed. The Mastery repository got no git write command.
+
+## Task 3: content of lesson 1
+
+| Item | Value |
+|---|---|
+| Package path | `~/Desktop/handoff/math-p3-b1/package/m01.json` (outside the repository) |
+| Package sha256 | fd35b7c67fd2e25c034d65d66d74c8ceb4b9589cd5ebc19f81d69b85e3f80454 |
+| Steps | 12, in the order and the kinds of the spec table |
+| Slots | 113 (one slot for each bilingual field) |
+| Pictures | 3 placeholders, each with slot id, step, bilingual caption and English `forge_brief`, no `file` key |
+| Thai count | 0 (grep `U+0E00` to `U+0E7F`) |
+| Build | A scratch generator in `~/.cache/math-p2-gen/`, outside the repository and outside the data folder |
+
+Style defaults of the lesson that hold: 8 key words, 4 Learn paragraphs (37, 43, 40 and 37 words), 10 practice items, 6 check items with 3 options, 3 language questions, 3 reflection prompts, 3 pictures.
+The 3 Try Together items, the 3 Challenge items, the 3 Warm-Up talk items and the 5 Play rules are lesson choices, with no default in the spec.
+Language audit: a script split every `en` text into sentences. No sentence has more than 12 words.
+Math audit: a script wrote every number as English words, and every numeral and word pair in the package equals it.
+Every place-value answer, every check answer and every challenge answer was recomputed by hand and by script.
+
+### Tag map record (changes from the default map, with reasons)
+
+The default map: every step tags the indicator; Learn, Try Together, Practice and Explain also tag the process node when the release names one; Lesson Reflection also tags the Thai standard.
+
+| Change | Count | Reason |
+|---|---|---|
+| Process nodes tagged: none | 0 process nodes | The release names no process node for the row or the indicator. The source notice defers the links from skills and processes to indicators. The writer invented no link. Learn, Try Together, Practice and Explain tag the indicator only. |
+| Key Words tags 2 vocabulary term nodes, in addition to the indicator | 2 term nodes (kind `concept`), 1 step | The release links these 2 glossary terms to the indicator with term-match edges (status draft). The Key Words step teaches the words `number` and `numeral`, which these 2 terms name. |
+| Lesson Reflection tags the Thai standard of the row (default, no change) | 1 Thai standard | The default map. |
+
+Totals: the indicator is tagged by 12 of 12 steps. No step tags a node of kind `domain`. Every tagged id is in the snapshot (`unknown_ids: 0`).
+
+### Content note for the Thai draft card
+
+The indicator text names three forms: Hindu-Arabic numerals, Thai numerals and words.
+Thai numerals are Thai-block characters, so a package with 0 Thai characters cannot show them.
+The English lesson teaches Hindu-Arabic numerals and English number words.
+The Thai draft card decides how to teach the Thai numeral form.
+
+## Task 4: checks
+
+All commands ran in one heavy-run wrapper each, with `TMPDIR=/home/daniebo/.cache/tmp`.
+
+### PACKAGE_CHECK (exit 0)
+
+| Label | Value |
+|---|---|
+| steps | 12 |
+| unknown_ids | 0 |
+| thai_chars | 0 |
+| slots | 113 |
+| fails | 0 |
+| warns | 5 |
+| result | pass |
+
+The 25 rows print in the table order. The 15 rows that can fail all pass, including `release-verify`.
+
+Warn rows (5), by row id:
+
+- `style-match`, `style-fill`, `style-order` and `style-numbering`: 4 rows. The checker prints "not applicable in the Math shape" for them on every package. They cannot pass.
+- `style-paragraphs`: 1 row. The Learn step holds 4 paragraphs of 37, 43, 40 and 37 words, so the default holds. The row still warns, because `dashboard/lib/math/checks.ts` (the function `styleParagraphs`, about line 677) reads `paragraph.text.en`. The Math schema holds each Learn paragraph as a bilingual field with `en` at the top (`dashboard/lib/workbook-schema.ts` about line 516). The row counts -1 words. This is a checker defect, not a package defect. It does not block. The orchestrator adds it to `measure/tech-debt.md` in Phase 3.
+
+The writer changed no code, because code is outside this round. A warn is not a block.
+
+### SLOT_LIST
+
+| Label | Value |
+|---|---|
+| exit | 0 |
+| path | `~/Desktop/handoff/math-p3-b1/slots/m01.txt` (outside the repository) |
+| line count | 113 (equals the `slots` label) |
+| sha256 | ef2ab429e90d89308df81aeebb7130f7595a9c16428e65e602c50f9a57fd2b0d |
+
+### RELEASE_VERIFY (exit 0)
+
+Labels: `nodes_release: 84`, `nodes_snapshot: 84`, `sha256: ok`, `ids: ok`, `label_check: ok`, `result: ok`.
+
+### Thai counts
+
+`LC_ALL=C.UTF-8 grep -rcP '[\x{0E00}-\x{0E7F}]'` over the package folder and the slots folder: package file 0, slot list 0.
+
+### Repository guards
+
+- `PACKAGE_PATHS`: `git ls-files | grep -ciE ...` printed 0. The same on `git status --short` printed 0.
+- `RELEASE_LEAK_CHECK` second clause: the node id pattern run over the staged plan and log of this round printed nothing (exit 1). This log and the plan lines hold no real node id.
+- The commits of this round hold only `plan.md` and this log. The package, the slot list, the snapshot and the PDFs stay outside the repository.
+- Dirty paths of other owners stayed unstaged and untouched.
+
+## Commits
+
+Filled in at the end of the round (see the result block).
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pending
+track: math_p3_b1_lesson1_20261205
+phase: Phase 2: Lesson 1 in English with the Thai slots marked, the print and the look check [phase_base_sha: b4c42a13]
+commits: pending
+tests_run: pending
+files_changed: pending
+plan_updates: pending
+known_failures: pending
+handoff: pending
+END_MEASURE_AGENT_RESULT
