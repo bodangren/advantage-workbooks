@@ -90,7 +90,7 @@ Option A is in force, as in lesson 1 (F16). The rule of this card adds two items
 The 13 lessons of this card are lessons 2 to 14 of Math Advantage P3 Book 1.
 
 - Lesson N takes the Nth P3 indicator in the strand order of the release `math-th-primary-20261205-r01`. Lesson 1 took the first, so lesson 2 takes the second and lesson 14 takes the fourteenth.
-- **Strand order** means this sort key: strand 1, then strand 2, then strand 3. Inside a strand, the standard order comes next. Inside a standard, the row order comes next. Inside a row, the indicator number `n` comes last. The release holds three strands (`measure/archive/math_p3_b1_lesson1_20261205/spec.md:118-119`). The pre-flight reads strand, standard and row membership from the release graph. It sorts the P3 indicators by that key. The same sort gave lesson 1 its first indicator, so the order file and lesson 1 agree on line 1.
+- **Strand order** means this sort key: strand 1, then strand 2, then strand 3. Inside a strand, the standard order comes next. Inside a standard, the row order comes next. Inside a row, the indicator number `n` comes last. The release holds three strands (`measure/archive/math_p3_b1_lesson1_20261205/spec.md:37`). The first standard of strand 1 holds the first P3 indicator (`measure/archive/math_p3_b1_lesson1_20261205/spec.md:38`). **Standard order** means the numeric order of the Thai standard code. **Row order** means ascending P grade, then ascending row number inside the standard. The pre-flight reads strand, standard and row membership from the release graph. It sorts the P3 indicators by that key. The same sort gave lesson 1 its first indicator, so the order file and lesson 1 agree on line 1.
 - If the release holds fewer P3 indicators than the plan needs, the lesson tasks stop at the last available indicator. The `ORDER_PREFLIGHT` counts the indicators before any lesson task. The closeout records the shortfall.
 - The topic list holds one line for each lesson: the lesson number, the indicator id, the row id, the English topic, and the key English words. It lives in `~/Desktop/handoff/math-p3-b1/topics/lessons-2-14.tsv`. It never enters a tracked file.
 - The ordered P3 indicator list is a second internal file. It lives at `~/Desktop/handoff/math-p3-b1/topics/p3-indicator-order.txt`, one id per line, in ASCII. A Claude pre-flight writes it before the first lesson task.
@@ -135,6 +135,7 @@ The 13 lessons of this card are lessons 2 to 14 of Math Advantage P3 Book 1.
 - The English is for P3 Thai learners of English. Each sentence holds one idea and 12 words or fewer (F7).
 - An instruction is an imperative of 10 words or fewer. A choice is 6 words or fewer.
 - The text uses the present simple, no passive and no idiom.
+- **Fixed frame** means an instruction sentence that the lesson template fixes verbatim. Every lesson holds the fixed frames word for word. A fixed frame holds no lesson-specific word. The duplicate audit lists a fixed frame by step id, item number and count only. It holds no frame text in a log.
 - A model answer that states a count names the set of objects in the materials and in the student text.
 - A procedure that needs a named set of objects names that set in the materials and in the student text.
 
@@ -156,6 +157,7 @@ The 13 lessons of this card are lessons 2 to 14 of Math Advantage P3 Book 1.
 - The archived look card for Math is `measure/archive/math_p3_b1_lesson1_20261205/`. Its rules file is `measure/archive/science_p3_look_20261205/look-check-rules.md`. The look check uses the blocking rules of that file. The placeholder rule is rule 9 of that file. It reads `not applicable`, never as a pass (F20).
 - The look verdict belongs to the independent content review role of the phase. The lesson writer does not give the verdict on the lesson that the writer wrote.
 - A wrong-output finding is fixed, the file is compiled again, and the changed pages are looked at again. One fix round runs per lesson.
+- After a fix round, the content review role of the phase looks again at every page of each changed lesson. It writes the look check file again for that lesson. It records the label `changed_pages` in its result log. The fix role gives no look verdict.
 
 ### (f) The Thai text is not written here
 

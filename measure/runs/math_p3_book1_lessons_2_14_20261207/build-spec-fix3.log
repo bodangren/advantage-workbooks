@@ -1,0 +1,30 @@
+Build role log: spec review fix round 3 for Math P3 Book 1 lessons 2 to 14.
+Route: opencode/tinsel-alpha-free (run_id 8881).
+Source: measure/runs/math_p3_book1_lessons_2_14_20261207/spec-review-c40bf59d.json (3 Blockers, 3 Majors, 5 Nits).
+Action: edited spec.md, plan.md and metadata.json of the track only. Task count is now 36 and equals estimated_tasks in metadata.json.
+
+Findings fixed:
+- F4: the ORDER_PREFLIGHT control needs no script of this card (distinct lines, ASCII bytes, line count equals p3_indicators). The moved-line control sits in the Phase 1 verification task and in the Green synthetic rows.
+- F8: new Phase 1 task "The audit scripts" after the Green round. It writes language_audit.py, duplicate_audit.py and log_copy_scan.py to ~/.cache/math-p3-audit/ with argument inputs, proves each control on synthetic math.test. packages in controls/, and never reads the handoff folder. Gate rows carry the run lines. LOG_COPY_SCAN takes --extra-root.
+- F18: the strand citation now reads line 37 (verified with sed -n 37p: fact F12, three strands) and line 38 (verified: first standard). The wrong 118-119 citation is gone.
+- F6: stale look text removed. The template paragraph holds no look labels. Verification tasks read look paths from the content review logs. The 13 lesson task lines hold no look check file path.
+- F19: after a fix round, the phase content review role reads every page of each changed lesson again, writes the look file again and records changed_pages. The fix role gives no look verdict.
+- F20: the Logs rule states the Claude-route condition for LOG_COPY_SCAN. A non-Claude role leaves logs unscanned; the Claude phase verification scans them and a hit is fixed in the phase.
+- F13: metadata.json now says the outcome comes from the PM card of 2026-12-07 18:40 and that no local measure/portfolio.json exists.
+- F21: solved by --extra-root in LOG_COPY_SCAN. The th-primary control now uses the archived lesson 1 spec in the repository (verified count 2); no control file stands outside the repository.
+- F22: the first RELEASE_LEAK_CHECK clause gained a control: the same patterns without the exclude over the track folder print hits (verified).
+- F23: standard order, row order and fixed frame are defined in the spec. The lesson template lists fixed frames by step id, item number and count, with no frame text.
+- F24: the families rule states that Red and Review A exclude Claude families when the pick can, and that the final acceptance waits for the next pick with no Claude route free.
+
+MEASURE_AGENT_RESULT
+role: build
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: track
+commits: see git log
+tests_run: none (spec fix only; Thai grep, node-id grep, citation line checks and json.load ran)
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/spec.md, measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md, measure/tracks/math_p3_book1_lessons_2_14_20261207/metadata.json, measure/runs/math_p3_book1_lessons_2_14_20261207/build-spec-fix3.log
+plan_updates: F4, F6, F8, F13, F18, F19, F20, F21, F22, F23 and F24 applied as listed above; one task added, count now 36
+known_failures: none
+handoff: findings F4, F6, F8, F13, F18, F19, F20, F21, F22, F23 and F24 fixed; none left open. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
