@@ -483,7 +483,9 @@ describe('RN14 no leak', () => {
         expect(doc.querySelector('[aria-checked]')).toBeNull();
         expect(doc.querySelector('[data-correct]')).toBeNull();
         const keyText = textOf(doc.querySelector('section[data-answer-key]'));
-        expect(keyText).toContain(INVESTIGATE_EN);
+        expect(doc.querySelector('section[data-answer-key]')).toBeNull();
+        expect(keyText).toBe('');
+        expect(html).not.toContain('Answers vary');
     });
 });
 

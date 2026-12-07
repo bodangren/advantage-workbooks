@@ -227,3 +227,52 @@ plan_updates: Phase 2 Red round 2 task [~] with file paths, line counts, RED exi
 known_failures: intended Red (gate exit 1 as above); RN14 out-of-scope survivor needs orchestrator ruling (Option A recommended); full suite intentionally red on the window files until Green
 handoff: Red commits carry the 3 test files + plan evidence (no production change); render blob before c81a0cee1419185c990b08beea21b189f4b7f072 after d1c1c670cf6febd501342132c04f12342e76cede; Green builds the --order flag and the new look per above without touching the Red files or the frozen fixture; scope question: RN14 tail (Option A amend to no-key, Option B retarget to builder); Facts changed (company-facing): none
 END_MEASURE_AGENT_RESULT
+
+## Option A amendment (orchestrator ruling, 2026-12-07)
+
+Ruling: Option A. Amend the one final line of RN14 to assert the student document
+holds no key text (the 10th amended row). No other row changes.
+Change (`dashboard/__tests__/science-render.test.ts`, RN14 tail):
+before: `expect(keyText).toContain(INVESTIGATE_EN);`
+after: `expect(doc.querySelector('section[data-answer-key]')).toBeNull();`
+  `expect(keyText).toBe('');`
+  `expect(html).not.toContain('Answers vary');`
+(`Answers vary` is key-open text that never appears in the student body; every
+earlier amended row already passes on a document that holds it nowhere, so only
+RN14 trips on it. The `keyText` binding stays, so no unused variable.)
+Blob after the amendment: b43a0946d77f9cfda3756e613354258e511275fe
+(before: d1c1c670cf6febd501342132c04f12342e76cede; original frozen: c81a0cee...).
+Thai filter before the edit: 0 code points. File holds 0 Thai code points.
+
+RED gate at the amended base (same 3-file command): exit 1,
+Test Files 3 failed (3), Tests 24 failed | 31 passed (55). RN14 is now in the
+failing list (`expected <section ...> to be null`, the key still printed).
+Failure class per file: batch 4 fail (unknown --order), look 10 fail (old body
+type first), render 10 fail (the 10 no-key rows).
+Scoped lint of the three test files: exit 0. `npx tsc --noEmit`: exit 0
+(no missing exports; the amendment is test-only).
+
+Scratch reference (amended render test synced in; implementation untouched):
+gate exit 0, Test Files 3 passed (3), Tests 55 passed (55), 0 skipped.
+Re-verified after the MV14 restore: same 55/55 exit 0.
+
+New mutant MV14 (reference prints the key-open text into the student document:
+append `<p>Answers vary</p>` to the rendered body): render file with --bail=1
+exits 1, first failure is the RN14 row (1 failed | 23 passed). KILLED.
+No other mutant rerun: the amendment touches only the RN14 tail, which runs
+after every other row in each proof file, so no earlier first-failure changes.
+MB12-MB16 (batch file) and MV1-MV13 (look file) first failures stand as proven.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 2: The new look and the indicator order [phase_base_sha: 74bb6f51]
+baseline_sha: 74bb6f51
+commits: 0b7163fa (red: order + look Red tests), 8ce8cb70 (red-log), plus the Option A amendment commit below
+tests_run: amended RED gate exit 1 (3 files failed; 24 failed | 31 passed of 55; RN14 in the failing list); amended scratch reference exit 0 (3 passed; 55 passed, 0 skipped); MV14 killed (first failure RN14 under --bail=1); no other mutant reruns needed (amendment is RN14-tail-only); PROJECT_TSC exit 0; scoped eslint of the 3 files exit 0
+files_changed: dashboard/__tests__/science-render.test.ts (RN14 tail amended; blob d1c1c670.. -> b43a0946..), measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md (evidence only, task text unchanged), measure/runs/science_p3_book1_lessons_2_14_20261205/mid-red-p2-74bb6f51.log (this section)
+plan_updates: new-look Red task evidence extended (10 amended rows by orchestrator ruling 2026-12-07, new blob, new proof results); task text unchanged; both Red tasks stay [~] for Green
+known_failures: intended Red (gate exit 1 as above); no out-of-scope survivor remains — the reference is 55/55
+handoff: amendment commit carries the render test + plan + log (explicit paths only, no production change); Green builds the --order flag and the new look without touching the 3 Red files or the frozen fixture; LOOK_GREEN_TEST_COMMAND can now pass (RN14 asserts no key); Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
