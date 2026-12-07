@@ -1,0 +1,202 @@
+# Jr Green log: Phase 1 manual verification
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 1: The batch harness and the indicator order [phase_base_sha: d4ede943]
+route: claude-agent/sonnet#high (family claude, route run_id 8937)
+phase_base_sha: d4ede943
+role_base_sha: 5ccde611ea2341f87c60915344b6519d688d63a9 (HEAD at start, verified)
+task: Measure - User Manual Verification 'Phase 1: The batch harness and the indicator order'. Marked `[~]` before any run.
+scratch_folder: ~/.cache/math-p3-verify/ (outside the repository)
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: in_progress
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 1: The batch harness and the indicator order [phase_base_sha: d4ede943]
+commits: none yet
+tests_run: none yet in this block
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md (verification task marked in progress)
+plan_updates: verification task marked [~]
+known_failures: none yet
+handoff: provisional block. The final block is the last block of this log. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
+
+## 1. Phase range
+
+- phase_range_commits: 9 (830d2833 to 5ccde611)
+- red_commit_fe2431bf_in_range: yes (ancestor of HEAD, child of the phase base)
+- code_changed_files_outside_measure: 2 (`git diff --name-only d4ede943 HEAD | grep -v '^measure/'`)
+- code_files: dashboard/__tests__/math-lesson-batch.test.ts (new, Red); dashboard/scripts/print/make-math-lessons-pdf.ts (new, Green)
+- `git diff --stat d4ede943 HEAD -- dashboard`: those 2 files only (1302 insertions)
+- code_changed_since_green_commit_80ac5763: 0 files (`git diff --stat 80ac5763 HEAD -- dashboard` is empty)
+
+## 2. Cited results (not rerun, by plan task text)
+
+Sources: `jr-green-p1-preflight-d4ede943.log`, `mid-red-p1-5341f1c7.log`, `jr-green-p1-e47c6073.log`, `jr-green-p1-audit-da08228d.log`.
+
+- RED_TEST_COMMAND at the Red base: exit 1. 65 failed, 3 passed. Failure class: missing exports and missing script. The 3 passes are the B2 guard (synthetic packages pass the checker). Source: Green log, `red_rerun_at_base`.
+- GREEN_TEST_COMMAND at the Green head: exit 0. 68 passed, 0 skipped. Source: Green log, `green_targeted`.
+- PROJECT_TESTS: exit 0, one run with no filter. 255 files, 4662 tests. Source: Green log, `project_tests`. No code changed since (section 1).
+- PROJECT_TSC: exit 0. Source: Green log, `project_tsc`.
+- PROJECT_LINT: exit 1. 6 problems, 2 errors, 4 warnings, 4 files. The list equals the base list copied in the pre-flight log (same files and rules). Source: Green log, `project_lint`; pre-flight log, lint base list.
+- Scoped lint of the 2 added files: exit 0 with `--max-warnings 0`. Source: Green log.
+- Full-suite base: exit 0, 254 files, 4594 tests. Source: pre-flight log.
+- ORDER_PREFLIGHT labels (pre-flight log): p3_indicators 28; p3_indicators_after_lesson_1 27; lessons_that_can_be_written 13; shortfall 0; lesson_1_position 1; lesson_1_indicator_matches_line_1 yes; order_file_ascii yes; order_file_thai_chars 0.
+- order_file_sha256 logged: 9bdf99211515b566782ce62bb341d840658cb20343fe7ae5762a90b55d01e651
+- order_file_sha256 on disk now (`sha256sum`): 9bdf99211515b566782ce62bb341d840658cb20343fe7ae5762a90b55d01e651
+- order_file_sha256_equals_logged: yes
+
+## 3. Gates rerun at HEAD 5ccde611
+
+One heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp.
+
+- green_targeted_at_head: `cd dashboard && CI=true npx vitest run __tests__/math-lesson-batch.test.ts --maxWorkers=1` exit 0. Test Files 1 passed. Tests 68 passed (68). 0 skipped.
+- tsc_at_head: `cd dashboard && npx tsc --noEmit` exit 0, no output.
+
+## 4. Guards at HEAD 5ccde611
+
+### THAI_GREP
+
+- Command: the plan command at HEAD (`git grep -n -I -P` over the plan paths).
+- Result: exit 1, no output.
+- Control: the same pattern with `-c` on `dashboard/templates/primary_template.html`: count 1. The control trips.
+
+### RELEASE_LEAK_CHECK
+
+- Clause 1: three release patterns over HEAD, `measure` excluded: exit 1, no output.
+- Clause 1, content folders: `git ls-files -- content/math content-internal`: 0 files.
+- Clause 1 controls on the archived lesson 1 spec, `-c` for each pattern: first release pattern 6; second 1; third 2. Each trips.
+- Clause 2: `track_files: 13` (above 0).
+- Clause 2, release-id ERE on the track and runs folders at HEAD: exit 1, no output.
+- Clause 2, lookahead pattern on the same folders at HEAD: exit 1, no output.
+- Clause 2 controls: lookahead pattern with `-c` on `dashboard/__tests__/fixtures/math-fixtures.ts`: 7. first release pattern with `-c` on the archived lesson 1 spec: 6. Each trips.
+
+### SCHEMA_DIFF_GUARD
+
+- `schema_diff_files: 0`
+- `track_files: 13`
+- Control: in a scratch git repository outside this repository (created and removed under ~/.cache/math-p3-verify/), one file of the list changed. The same diff command printed `dashboard/lib/math/package.ts`. The control trips.
+
+### LOOK_CONTRACT_GUARD (frozen renderer)
+
+- `look_contract_files_changed: 0` for `dashboard/lib/math/styles.ts`, `dashboard/lib/math/render.ts` and `dashboard/templates/partials/math` since d4ede943.
+- Control: in the scratch repository, `dashboard/lib/math/styles.ts` changed. The same diff command printed `dashboard/lib/math/styles.ts`. The control trips.
+
+### Red byte rule
+
+- `git diff --stat fe2431bf HEAD -- dashboard/__tests__/math-lesson-batch.test.ts dashboard/__tests__/fixtures/math-fixtures.ts` prints nothing (0 lines).
+
+## 5. PACKAGE_PATHS and PDF_PATHS
+
+- package folder holds: `m01.json` only (lesson 1). Files for lessons 2 to 14: 0.
+- package_path: ~/Desktop/handoff/math-p3-b1/package/m01.json
+- package_exists: yes
+- package_bytes: 25593
+- package_tracked: 0
+- package control (tracked-count probe on the track `metadata.json`): 1. The control trips.
+- pdf folder holds: `Math-Advantage-P3-Book-1-Lesson-1_PDFX-1a.pdf` (lesson 1) and a `chrome` folder with `m01.pdf` and `m01-repeat.pdf`.
+- pdf_path: ~/Desktop/handoff/math-p3-b1/pdf/Math-Advantage-P3-Book-1-Lesson-1_PDFX-1a.pdf
+- pdf_exists: yes
+- pdf_bytes: 424742
+- pdf_tracked: 0
+- pdf control (tracked files of this track, same pipe): 13. The control trips.
+- slots folder holds: `m01.txt`. topics folder holds: `lesson-01.tsv` and `p3-indicator-order.txt`.
+
+## 6. INDICATOR_ORDER
+
+### On the real folder
+
+- Command: `cd dashboard && npx tsx scripts/print/make-math-lessons-pdf.ts --packages ~/Desktop/handoff/math-p3-b1/package --order ~/Desktop/handoff/math-p3-b1/topics/p3-indicator-order.txt`
+- exit: 0
+- lesson: 1 indicator_order: ok
+- indicator_order_result: pass
+- The real folder holds `m01.json` only. The script takes it (P1-D11 of `test-strategy.md`: every `mNN.json`, `m01.json` included; line 1 of the order file is the indicator of lesson 1). The script did not refuse lesson 1. That is the specified behaviour.
+
+### Controls on scratch copies under ~/.cache/math-p3-verify/
+
+Scratch folder A: a copy of the real `m01.json`. Scratch folder B: A plus a scratch `m02.json` that carries lesson number 2 and the indicator of line 2 of the order file. Scratch folder C: A plus a scratch `m02.json` copied from `m01.json` (it carries lesson 1). The order files are a copy of the real order file, and a copy with lines 1 and 2 swapped.
+
+| Control | Folder | Order file | Exit | Labels |
+|---|---|---|---|---|
+| A1 | A (lesson 1) | real copy | 0 | lesson 1 ok; result pass |
+| A2 moved line | A (lesson 1) | lines 1 and 2 swapped | 1 | lesson 1 mismatch; result fail |
+| B1 | B (lessons 1, 2) | real copy | 0 | lesson 1 ok; lesson 2 ok; result pass |
+| B2 moved line | B (lessons 1, 2) | lines 1 and 2 swapped | 1 | lesson 1 mismatch; lesson 2 mismatch; result fail |
+| C1 file-number rule | C (file m02 carries lesson 1) | real copy | 2 | `error: file_number_mismatch lesson: 2`; no order line |
+
+- moved_line_control: the script prints `mismatch` and exits non-zero (exit 1) in A2 and B2. The control trips with one package and with two packages.
+- file_number_control: the scratch `m02` that carries lesson 1 is refused with exit 2 and a fixed error kind, as the Red rows B5 require.
+- Output holds lesson numbers and labels only. No id was printed.
+
+## 7. Audit scripts on the real lesson 1 package
+
+Scripts: `~/.cache/math-p3-audit/language_audit.py`, `duplicate_audit.py`, `log_copy_scan.py`, run with `python3 -I`. The folder holds `m01.json` only.
+
+### LANGUAGE_AUDIT
+
+- exit: 1
+- sentences_over_limit: 3
+- imperatives_over_limit: 0
+- choices_over_limit: 0
+- Findings (lesson 1, field paths only): `lesson.pictures[0].forge_brief`, `lesson.pictures[1].forge_brief`, `lesson.pictures[2].forge_brief`. The script reports package lines 784, 793 and 802, and each line holds one `forge_brief` value above the 12 word limit.
+- Class: the `forge_brief` is an internal art note of a placeholder picture. The renderer and the print partials never read `forge_brief` (the only source reference is the package check in `dashboard/lib/math/checks.ts` that tests it is not empty). It is not printed text and not student text. It was written under the Math lesson 1 card. Not a wrong-output finding. Open, non-blocking, for `measure/tech-debt.md`. Default: the lesson tasks of this card write each `forge_brief` at 12 words or fewer, so the audit stays 0 for lessons 2 to 14.
+- A role can rewrite lesson 1 only under a lesson 1 fix card. No package file changed here.
+
+### DUPLICATE_AUDIT
+
+- exit: 0
+- duplicate_whole_values: 0
+- duplicate_sentence_runs_4plus: 0
+- fixed_frames_listed: 0
+- Note: one package in the folder, so no earlier package exists to repeat. The labels hold as a baseline only.
+
+### LOG_COPY_SCAN
+
+- Run line of the gate row, with the 4 roots (`measure/runs/math_p3_book1_lessons_2_14_20261207`, `measure/tracks/math_p3_book1_lessons_2_14_20261207`, `measure/tech-debt.md`, `measure/lessons-learned.md`).
+- log_copy_files_scanned: 19
+- log_copy_hits: 0
+- log_copy_fixed_frames: 0
+- Scan before this log was written. The scan over the staged files runs again before the commit (section 9).
+
+## 8. Thai counts in the handoff folder
+
+`LC_ALL=C.UTF-8 grep -rcP '[\x{0E00}-\x{0E7F}]'` over `topics`, `package` and `slots`:
+
+- topics/p3-indicator-order.txt: 0
+- topics/lesson-01.tsv: 0
+- package/m01.json: 0
+- slots/m01.txt: 0
+- lesson-01.tsv: untouched (modification date 2026-12-06, before this card).
+
+## 9. Hygiene on this commit
+
+- staged_files: 2 (`plan.md`, this log)
+- staged_thai_grep (`git grep --cached`): exit 1, no output
+- staged_node_id_patterns (ERE and lookahead, `--cached`): exit 1, no output
+- log_copy_scan_over_roots_with_this_log: log_copy_hits 0
+- every committed line holds 0 Thai code points, no lesson text, no node id and no release title.
+
+## 10. Findings
+
+- F-P1-LANG-1: lesson 1, `lesson.pictures[0..2].forge_brief`, 3 values above the 12 word limit of the language audit. Open, non-blocking. Not printed text. For `measure/tech-debt.md`.
+- No wrong-output finding. No blocking finding in Phase 1.
+
+## 11. Plan update
+
+- Task `Measure - User Manual Verification 'Phase 1: The batch harness and the indicator order'` is `[x]`. Its first line ends with ` Verification commit: 5ccde611`. The records commit adds its own sha to the same line.
+- This is a recording of existing results plus the checks that read the real folder. It makes no claim of publication. The publication gate (Task R2hqbW5pYmI1YUxKRU52Sw) stays open.
+
+Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 1: The batch harness and the indicator order [phase_base_sha: d4ede943]
+commits: commit 1 holds plan.md and this log (subject `measure(verify): math P3 Phase 1 manual verification (track_id: math_p3_book1_lessons_2_14_20261207)`); commit 2 holds the records sha on the task line (plan.md only). The verified HEAD is 5ccde611.
+tests_run: cited, not rerun: RED_TEST_COMMAND at the Red base (exit 1; 65 failed, 3 passed), GREEN_TEST_COMMAND (exit 0; 68 passed, 0 skipped), PROJECT_TESTS (exit 0; 255 files, 4662 tests), PROJECT_TSC (exit 0), PROJECT_LINT (exit 1; list equals the base list). Rerun at HEAD: targeted gate exit 0 (68 passed, 0 skipped); tsc exit 0; THAI_GREP exit 1 with control 1; RELEASE_LEAK_CHECK clause 1 exit 1, clause 2 exit 1 with track_files 13 and controls 6, 1, 2, 7; SCHEMA_DIFF_GUARD schema_diff_files 0 with control; frozen-renderer guard 0 files with control; Red byte rule 0 lines; PACKAGE_PATHS and PDF_PATHS probes with controls; INDICATOR_ORDER on the real folder exit 0 (lesson 1 ok, result pass); moved-line control exit 1 (mismatch) with one and with two packages; file-number control exit 2; LANGUAGE_AUDIT exit 1 (sentences_over_limit 3, imperatives_over_limit 0, choices_over_limit 0); DUPLICATE_AUDIT exit 0 (0, 0, 0); LOG_COPY_SCAN exit 0 (19 files, 0 hits); handoff Thai counts all 0.
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md (verification task); measure/runs/math_p3_book1_lessons_2_14_20261207/jr-green-p1-verify-5ccde611.log (new). Outside the repository: scratch files in ~/.cache/math-p3-verify/ only. No code changed.
+plan_updates: Phase 1 verification task `[x]` with Verification commit 5ccde611 and the Records commit added in commit 2.
+known_failures: none blocking. Finding F-P1-LANG-1 (lesson 1, `forge_brief` of pictures 0, 1, 2: 3 values above 12 words) is open, non-blocking, for `measure/tech-debt.md`. The publication gate stays open.
+handoff: Verified HEAD 5ccde611; final HEAD is the records commit (commit 2, sha in the final message). INDICATOR_ORDER on the real folder: exit 0, lesson 1 ok, result pass. Moved-line control: exit 1, mismatch (one package and two packages). File-number control: exit 2. Audit labels on lesson 1: sentences_over_limit 3 (`forge_brief` of pictures 0 to 2), imperatives_over_limit 0, choices_over_limit 0, duplicate_whole_values 0, duplicate_sentence_runs_4plus 0, fixed_frames_listed 0, log_copy_files_scanned 19, log_copy_hits 0. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
