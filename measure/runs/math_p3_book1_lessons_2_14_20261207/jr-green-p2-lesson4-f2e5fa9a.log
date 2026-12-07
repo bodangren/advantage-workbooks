@@ -1,0 +1,72 @@
+# Jr Green role log: Phase 2, Lesson 4
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 2: Lessons 2 to 6 [phase_base_sha: 4e095dd4]
+role: jr-green on route claude-agent/sonnet#high (family claude, route run_id 8948)
+phase_base_sha: 4e095dd417746bded957e86e1c852ed5f601fff5
+role_base_sha: f2e5fa9a38e9c8863babcb4baf54a3d10f1d8994 (HEAD at the start; the last commit is of this track)
+task: Lesson 4 (marked `[~]` first, then `[x]` with evidence)
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+## MEASURE_AGENT_RESULT
+
+role: jr-green
+status: in_progress
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 2: Lessons 2 to 6 [phase_base_sha: 4e095dd4]
+commits: pending
+tests_run: pending
+files_changed: pending
+plan_updates: pending
+known_failures: pending
+handoff: provisional block; the final block below replaces it as the last block
+END_MEASURE_AGENT_RESULT
+
+## Work record
+
+- Lesson task: the five steps of the lesson task template, for lesson 4. The full labels are in `measure/runs/math_p3_book1_lessons_2_14_20261207/lesson-04.log`.
+- Lessons 2 and 3 were the model: the same shape, the same checks, the same print path, the same scratch scripts (copied and adapted under ~/.cache/math-p3-p2/). No lesson text came from another package.
+- Order file line read before the package was written: 4. `INDICATOR_ORDER` printed `lesson: 4 indicator_order: ok` right after the package, and again as the gate of step 4.
+- PACKAGE_CHECK: steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 4, result pass, exit 0. RELEASE_VERIFY exit 0. SLOT_LIST exit 0, 113 lines, 0 bytes above 0x7F.
+- PRINT_COMPILE: every label of the plan row and of the test strategy holds on the final compile (11 pages). The first compile gave `titles_found: 11` (a split step 11 heading) and 3 more headings at a page foot; the one fix round changed the package text of steps 1, 5, 6, 8 and 10 and repeated the checks. Two trial renders of candidate text ran in ~/.cache first; the real package and the handoff PDF changed once.
+- LANGUAGE_AUDIT on the whole folder exits 1 for the 3 known m01.json forge brief lines. The scratch folder with m04.json alone gives 0, 0, 0 and exit 0.
+- DUPLICATE_AUDIT: duplicate_whole_values 0, duplicate_sentence_runs_4plus 0, fixed_frames_listed 4 (the first run had 2 repeats and 1 extra frame, rewritten before any compile).
+- No look verdict was given and no look check file was written.
+
+## Guards (staged files, before the commit)
+
+- THAI_GREP (staged form, the gate path list): exit 1, no output
+- THAI_GREP control (primary_template.html, staged form with -c): 1 (above 0)
+- node-id guard 1 (the real-id ERE over the runs and track folders, staged form): exit 1, no output
+- node-id guard 2 (the lookahead pattern over the runs and track folders, staged form): exit 1, no output
+- RELEASE_LEAK_CHECK clause 1 (staged form): exit 1, no output; `git ls-files -- content/math content-internal`: 0 lines
+- RELEASE_LEAK_CHECK track_files: 20 (above 0)
+- SCHEMA_DIFF_GUARD: `schema_diff_files: 0`; LOOK_CONTRACT_GUARD: `look_contract_files_changed: 0` (`git diff --name-only 4e095dd4 HEAD` over the guarded paths prints nothing)
+- LOG_COPY_SCAN: log_copy_hits: 0 (the exact run line of the gate row, before the commit)
+- files outside measure/ changed by this role: 0
+- dirty paths of other owners: left untouched and unstaged
+
+## Notes for the review roles
+
+- Choices of process: the package came from a scratch generator outside the repository. Each graded answer was recomputed by script with exact fractions and by hand. The four learn paragraphs and the worked example were reread for a wrong statement.
+- The indicator row lists no glossary term, so step 2 holds the indicator tag only. Step 12 also holds the standard tag.
+- The F-P1-LANG-1 hits stay in m01.json. This role does not edit the package of lesson 1.
+- Layout: the first compile put the headings of steps 2, 6 and 9 at a page foot and split the step 11 heading. The fix round gave each of those steps its own page start. Page 10 shows a double rule above the step 11 heading (the closing rule of the page and the rule of the step). It is a renderer detail for the content review role to judge.
+- A page holds Thai text later. The Thai fill will change line lengths, so the page breaks need a new check at the Thai card.
+- New tracked files: lesson-04.log and this log, both under measure/runs/math_p3_book1_lessons_2_14_20261207/.
+- New files outside the repository: m04.json, slots/m04.txt, the third line of topics/lessons-2-14.tsv, the lesson 4 PDF/X-1a, chrome/m04.pdf and chrome/m04-repeat.pdf, all under ~/Desktop/handoff/math-p3-b1/. None is tracked.
+- Lesson 5 was not started.
+
+## MEASURE_AGENT_RESULT
+
+role: jr-green
+status: done
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 2: Lessons 2 to 6 [phase_base_sha: 4e095dd4]
+commits: commit 1 (plan Lesson 4 [x] with evidence, lesson-04.log, this log); commit 2 (adds the commit shas to the first line of the Lesson 4 task)
+tests_run: LANGUAGE_AUDIT (whole folder exit 1 for the 3 known m01.json lines; m04.json alone 0, 0, 0 exit 0); DUPLICATE_AUDIT (0, 0, frames 4, exit 0); INDICATOR_ORDER (lesson: 4 indicator_order: ok, twice, pass); PACKAGE_CHECK (steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 4, pass, exit 0); RELEASE_VERIFY (exit 0, ok); PACKAGE_PATHS (exists yes, tracked 0); SLOT_LIST (113 lines, ASCII); PRINT_COMPILE (11 pages, every label holds, one fix round); PDF_PATHS (exists yes, tracked 0); LOG_COPY_SCAN (log_copy_hits: 0); THAI_GREP, node-id guards, RELEASE_LEAK_CHECK, SCHEMA_DIFF_GUARD and LOOK_CONTRACT_GUARD (all clean, staged form)
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md; measure/runs/math_p3_book1_lessons_2_14_20261207/lesson-04.log; measure/runs/math_p3_book1_lessons_2_14_20261207/jr-green-p2-lesson4-f2e5fa9a.log; outside the repository (untracked, in ~/Desktop/handoff/math-p3-b1/): package/m04.json, slots/m04.txt, topics/lessons-2-14.tsv (line 3), pdf/Math-Advantage-P3-Book-1-Lesson-4_PDFX-1a.pdf, pdf/chrome/m04.pdf, pdf/chrome/m04-repeat.pdf
+plan_updates: Lesson 4 [~] then [x] with package, audit and print evidence; commit 2 adds the commit shas to the first line
+known_failures: none in this task. LANGUAGE_AUDIT on the whole folder still shows sentences_over_limit 3, all in m01.json (F-P1-LANG-1, open, not a lesson 4 value). The first compile found a split step 11 heading and 3 headings at a page foot; the one fix round cleared them.
+handoff: Final HEAD is commit 2 of this role (its sha is in the final message). phase_base_sha 4e095dd417746bded957e86e1c852ed5f601fff5; role_base_sha f2e5fa9a38e9c8863babcb4baf54a3d10f1d8994. Lesson 4 labels: package_sha256 8e1a3ec5ea2570f9b07e6898c9e109faee842def33a56b239f77ce841765a7f1; steps 12; slots 113; fails 0; warns 4 (the 4 fixed not-applicable rows); PDF sha256 0539852d8e618b76d0ab9b27fb58eadb1e7cf98791486738c299db04103f241c; pages 11; language audit (m04 alone) 0, 0, 0; duplicate audit 0, 0, frames 4; log_copy_hits 0; lesson: 4 indicator_order: ok. No look verdict given; the content review role of the phase owns it. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
