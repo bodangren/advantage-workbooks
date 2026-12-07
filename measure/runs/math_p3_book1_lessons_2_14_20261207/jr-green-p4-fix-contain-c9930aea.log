@@ -1,0 +1,101 @@
+# Review pass fix round, part 2 (the batch script containment), Phase 4: Math Advantage P3 Book 1
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+role: jr-green on route claude-agent/sonnet#high (family claude, route run_id 9052)
+phase_base_sha: 9d163f59
+role_base_sha: c9930aea440466b8ef7941c3ac64db7bd571afb1 (git rev-parse HEAD at the start equals it; 0 moved commits)
+findings_source: review-b-cbf359db.json (F1, F2, F3, F4, F5, F7), review-a-cbf359db.json (F1, F2, F12), review-c-cbf359db.json (F5), read only
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: c879044b (implementation); records commits follow
+tests_run: provisional, see the final block
+files_changed: dashboard/scripts/print/make-math-lessons-pdf.ts, dashboard/__tests__/math-lesson-batch-containment.test.ts (new)
+plan_updates: provisional
+known_failures: none known at this point
+dispositions: provisional
+handoff: pending
+END_MEASURE_AGENT_RESULT
+
+## Start
+
+- `git status --short` read first. Dirty paths of other owners (primary_v2_look_20261020, storytime_*, green-s5g7-manifest, video render script, dashboard/AGENTS.md, dashboard/raw.json, root --help and -.png, root node_modules) were not staged and not touched.
+- The notice from `dashboard/AGENTS.md` (Next.js rules) has no bearing on this task. The file is untracked and was left alone.
+- Written with the edit and write tools, because the measure guard reads the Science track as active.
+
+## Failing-first test
+
+- New file `dashboard/__tests__/math-lesson-batch-containment.test.ts`: 27 rows in groups C1 to C7. Fixtures are synthetic ASCII ids of the test grammar, built by import from `fixtures/math-fixtures.ts` (not edited). Each run of the script gets its own TMPDIR. Each run compares the names, sizes and sha256 of the watched folders, and of that TMPDIR, before and after. The tsx runtime folder (`tsx-<uid>`) in the child TMPDIR is the only entry that the compare skips. The child gets the tsx loader by absolute URL, so a working folder outside the dashboard works.
+- Against the original script (`git show HEAD:` copy put in place, then restored): exit 1, `Tests 18 failed | 9 passed (27)`. The 9 passing rows are guards of behaviour that already held: the same-prefix sibling, a link to a file inside the folder, a link to a folder inside the folder, a link with no target, a package folder that is a link, and the C7 control.
+- Failed rows by label: C1 chrome link (plan and print), C1 relative link with `..` segments, C1 PDF/X link; C2 file link outside (plan and order), folder link outside, upper-case extension (plan and order); C3 relative plan paths, C3 child arguments (`planBatch` not exported); C4 working folder outside the repository (refusal row and pass row); C5 write failure (stack trace on stderr), C5 ASCII paths; C6 bounded read (three rows, `readBounded` not exported).
+- Against the fixed script: exit 0, `Tests 27 passed (27)`, 0 skipped.
+
+## The fixes (all in `dashboard/scripts/print/make-math-lessons-pdf.ts`)
+
+1. Review B F1 (output containment): `containOutputs` runs `checkMathOutputPath` on the Chrome PDF path and the PDF/X-1a path of every lesson, in plan mode (also `--dry-run`) and in print mode, before any write. Print mode runs the check again right before each lesson. The children get the checked, resolved paths. A link in the output folder, a `..` link, and `--out` equal to the repository root exit 2 with `error: out_in_repo`, empty stdout, and no write.
+2. Review B F2 (package entries): each entry is resolved with `realpath`. A package whose real path is not inside the real `--packages` folder exits 2 with the new fixed kind `package_outside lesson: N`. A link inside the folder to a file inside the folder passes. A link to a folder inside the folder is `bad_file`. A link with no target is `missing_file`. The check is in the batch script, before any read. `dashboard/lib/math/package.ts` is not changed.
+3. Review A F1 and Review B F7: `--packages`, `--order` and `--out` are resolved to absolute paths before any step; `planBatch` also resolves its inputs; `childArgs` (exported) builds the child arguments from absolute paths and the real path of the checked package. A relative `--packages` works from another working folder.
+4. Review A F2: the repository root comes from `mathRepoRoot(<parent of the dashboard folder>)`: WORKBOOKS_ROOT when set, else the place of the script. The working folder no longer moves it.
+5. Review B F3 and Review C F5: `writeBatch` catches every exception and prints the fixed line `error: write_failed` (with `lesson: N` when a lesson is current), exit 1, no path. Every printed path (plan lines and the print result line) passes through `asciiOnly`.
+6. Review B F4: `readBounded` (exported) opens the file, checks the opened file with `fstat`, and reads at most the limit plus one byte. It serves the order file and each package. The package is parsed from the bytes that were read, with `MathPackageSchema`; the package loader is not called, so its size check and the read cannot differ. The package open uses `O_NOFOLLOW` on the real path.
+7. Review B F5: the new test isolates the child TMPDIR and compares names, sizes and content hashes (row C7 holds a control: a same-size content change changes the snapshot).
+8. Review A F12: a name that ends in `.json` in any letter case is a package name. `m03.JSON` and other bad names give `bad_name`, exit 2, in plan, print and order mode. No Phase 1 row broke.
+- Small extra: an empty value of `--packages`, `--out` or `--order` is a usage error (exit 2). Without it, the new `path.resolve` would turn an empty value into the working folder.
+
+## Note for the P1-D9 list (test-strategy.md is not edited)
+
+- New fixed error kinds: `write_failed` (print mode, exit 1; the P1-D4 exit rule for a write failure is unchanged) and `package_outside` (exit 2). The kind `bad_name` now also covers an upper-case `.JSON` name, a small change of P1-D6, which ignored such a name.
+
+## By-hand probes (synthetic packages under ~/.cache/math-p4-contain/, labels and exit codes only)
+
+- Symlinked package outside the folder, plan mode: exit 2, stdout 0 lines, `error: package_outside lesson: 3`. Order mode: the same.
+- Symlinked chrome output folder into the fake repository: plan exit 2, print exit 2, both `error: out_in_repo`, stdout 0 lines; 0 files created in the output folder and the fake repository.
+- Relative `--packages` and `--out` from a working folder outside the repository, plan mode: exit 0, 1 line, the package and both outputs absolute.
+- Working folder outside the repository, no WORKBOOKS_ROOT, `--out` inside the real repository: plan exit 2 and print exit 2, `error: out_in_repo`; the probe folder was not created in the repository.
+- No print run reached Chrome. No real package, no handoff folder.
+
+## Gates (each through heavy-run.sh, one wrapper per command, TMPDIR=/home/daniebo/.cache/tmp)
+
+- New file: before the fix exit 1 (18 failed, 9 passed); after the fix exit 0 (27 passed, 0 skipped).
+- Phase 1 batch command (`math-lesson-batch`, `math-lesson-batch-containment`, `math-look-title`, `--maxWorkers=1`): exit 0, 3 files, 98 passed (68 + 27 + 3), 0 skipped.
+- `PROJECT_TESTS` (full suite, one run, `CI=true npx vitest run`): exit 0, 257 files, 4692 tests passed.
+- `PROJECT_TSC` (`npx tsc --noEmit -p .` in dashboard): exit 0.
+- `PROJECT_LINT` (`npm run lint`): exit 1 with `6 problems (2 errors, 4 warnings)`, the same files as the base list of `jr-green-p1-preflight-d4ede943.log`. Scoped lint of the script and the new test with `--max-warnings 0`: exit 0.
+- `THAI_GREP` staged form: exit 1, 0 lines; control on `primary_template.html`: 1. At HEAD after commit 1: exit 1, 0 lines.
+- `RELEASE_LEAK_CHECK` staged form: clause 1 exit 1; `git ls-files -- content/math content-internal` 0 lines; the release-id ERE exit 1; the lookahead pattern over the two staged files exit 1; `track_files: 79`.
+- `SCHEMA_DIFF_GUARD` (since d4ede943): `schema_diff_files: 0`.
+- `LOOK_CONTRACT_GUARD` (since 9d163f59): `look_contract_files_changed: 1`, `look_contract_files_expected: 1`; the changed file is `dashboard/lib/math/styles.ts`.
+- Red byte rule (`git diff --stat fe2431bf HEAD` on the Red test and the fixture): prints nothing.
+- Dependency rule (package.json and package-lock.json, root and dashboard): prints nothing.
+- Changed under `dashboard/` by this round: the script and the new test only.
+
+## Findings left open
+
+- Review B F6 (a legacy key in `review-content-p2.json`), Review A F3 to F11 and F13, and Review C F1 to F4 (Major, not routed here): tech-debt or a later records round, as the plan says.
+- The print-mode write path still has no unit test that reaches Chrome (D-1). The containment, the path and the write-failure branches that come before Chrome now have tests.
+- A file can still be swapped between the real-path check and the read by the child script (the child reads by path). The batch checks the file that it reads itself; the child read is out of reach without a change of `make-math-lesson-pdf.ts`.
+- The reprint of all 14 lessons and the re-read of every page by the review role follow this round.
+
+## Commits
+
+- Commit 1 (implementation): c879044bc7d288d9e44dd77a1b565ab1fa49c4e2, `fix(math): contain batch script outputs and package entries`, 2 files, 697 insertions, 61 deletions.
+- Commit 2 (records): plan.md and this log. Commit 3 writes the sha of commit 2 into plan.md.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: c879044b (fix(math): contain batch script outputs and package entries); records commit and plan sha commit follow (see handoff)
+tests_run: math-lesson-batch-containment.test.ts before the fix exit 1 (18 failed, 9 passed), after the fix exit 0 (27 passed, 0 skipped); Phase 1 batch command with the new test and the title test exit 0 (3 files, 98 passed, 0 skipped); PROJECT_TESTS full suite one run exit 0 (257 files, 4692 tests); PROJECT_TSC exit 0; PROJECT_LINT exit 1 with the 6 base problems, scoped lint exit 0 with --max-warnings 0; THAI_GREP exit 1 (control 1); RELEASE_LEAK_CHECK exit 1 (clause 1 and 2, track_files 79); SCHEMA_DIFF_GUARD schema_diff_files 0; LOOK_CONTRACT_GUARD look_contract_files_changed 1 and look_contract_files_expected 1; Red byte rule empty; dependency rule empty; by-hand probes exit 2 or 0 as recorded above
+files_changed: dashboard/scripts/print/make-math-lessons-pdf.ts, dashboard/__tests__/math-lesson-batch-containment.test.ts (new), measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md, this log
+plan_updates: the task "The review pass fix round" closed [x] with the fix commit and the records commit on its first line, and evidence lines for part 2
+known_failures: none in this round; PROJECT_LINT exit 1 is the known base list of 6 problems
+dispositions: B-F1=FIX; B-F2=FIX; A-F1=FIX; A-F2=FIX; B-F3=FIX; B-F4=FIX; B-F5=FIX; B-F7=FIX; C-F5=FIX; A-F12=FIX
+handoff: Fix commit c879044b. New test file dashboard/__tests__/math-lesson-batch-containment.test.ts (27 rows; the Phase 1 file and the fixture are byte-equal). Failing-first: 18 failed, 9 passed before the fix; 27 passed after. role_base_sha c9930aea. phase_base_sha 9d163f59. The final HEAD is in the last message. New exports of the script: readBounded, planBatch, childArgs. New fixed kinds: package_outside, write_failed (note for P1-D9, test-strategy.md not edited). Findings left open: Review B F6, Review A F3 to F11 and F13, Review C F1 to F4 (not routed here); the print write path has no unit test that reaches Chrome (D-1). Next: reprint all 14 lessons and the re-read of every page by the review role. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
