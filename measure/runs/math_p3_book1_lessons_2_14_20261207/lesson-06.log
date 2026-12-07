@@ -1,0 +1,164 @@
+# Lesson 6 log: Math Advantage P3 Book 1
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 2: Lessons 2 to 6 [phase_base_sha: 4e095dd4]
+role: jr-green on route claude-agent/sonnet#high (family claude, route run_id 8956)
+phase_base_sha: 4e095dd417746bded957e86e1c852ed5f601fff5
+role_base_sha: 8b4b5f21
+lesson: 6
+look_verdict: none (the content review role of the phase owns it)
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+## Step 1: find the indicator
+
+- order_file_line_read: 6 (line number checked before the package was written; the order file holds 28 lines)
+- topic_rows: 1
+- topic_list: ~/Desktop/handoff/math-p3-b1/topics/lessons-2-14.tsv (fifth line appended, outside the repository, 0 Thai, untracked)
+- topic_list_lines: 5 (lessons 2, 3, 4, 5 and 6)
+- lesson_01_tsv: untouched
+- release_row_read: yes (read only; no write command and no fetch in the release repository)
+- row_scope_used: the unknown of a multiplication sentence; a 1-digit number times a number of up to 4 digits; a 2-digit number times a 2-digit number; the unknown stands as the product or as one factor; checking an answer by multiplying again; the two glossary terms of the row (the unknown and number)
+- row_scope_not_used: division as an operation, mixed operations, two-step sentences, fractions, decimals, letters as unknowns, negative numbers, a factor above 4 digits, a 3-digit number times a 2-digit or larger number
+- unknown_factor_items: solved by the times table and by checking, with no division wording (division belongs to the next indicator row)
+- glossary_term_tags: 2 (both terms are listed by the row of the indicator in the snapshot; both sit on step 2, where the matching key words stand)
+- unknown_symbol: an ASCII empty box written as a bracket pair; the multiplication sign is the ASCII letter x, and the key words define it; the language audit counts 0 words for the box
+
+## Step 2: the English package
+
+- package_path: ~/Desktop/handoff/math-p3-b1/package/m06.json
+- package_sha256: 3bd720b39e77446dbd5d41f29eb2f9d7a92106ee1e0dc26d37cba4b211030b11
+- package_bytes: 25961
+- package_thai_chars: 0
+- package_non_ascii_bytes: 0
+- generator: scratch script outside the repository (~/.cache/math-p3-p2/build_m06.py); written for this indicator; no lesson text copied from another package
+- shape: 12 steps in the kind order of spec F2; bilingual fields with `th` first and a slot marker in every `th`
+- hint_words_per_marker: 2 to 8 (checked by script; 2 hints of 9 and 10 words were shortened before the first audit)
+- sentence_limits_checked_by_script_at_build: 12 words or fewer for every English sentence and every forge brief sentence; 10 words or fewer for every instruction field, every item prompt and every learn paragraph sentence
+- learn_paragraph_word_counts: 49, 50, 41, 42 (all inside 35 to 60, whitespace count as the checker counts)
+- cast_used: 6 of the 7 allowed names (Tom, Lily, Mia, Ben, Leo, May) and Teacher Kim; no other named child; no Western adult
+- answers_checked_by_computation_and_by_hand: 24 of 24 correct (step 4: 3, step 5: 10, step 6: 1, step 7 model: 1, step 8: 6, step 10: 3). The script solved each multiplication sentence by search over 0 to 100,000 and proved that each has exactly one solution; the story items were checked by hand against their number sentences.
+- language_model_answers_checked_by_reading: 3 of 3 correct (step 11)
+- learn_paragraphs_reread_for_wrong_statements: 4 of 4 and the worked example correct, 0 wrong
+- answers_wrong: 0
+- check_item_answer_spread: a, b, c, a, b, c (step 8 items 1 to 6); each item holds exactly one correct option (checked by script; item 5 checked by solving each option sentence)
+- named_set_of_objects: given in the materials and the student text for step 1 items 1 and 2 (crayons, books), step 3 worked example (stickers), step 5 items 9 and 10 (pens, cakes), step 6 (beads), step 8 items 3 and 4 (shells, apples), step 9 (the 12 cards), step 10 item 3 (chairs)
+- statements_beyond_the_row: 0 (every statement concerns an unknown in a multiplication sentence, a multiplication of the sizes of the row, or a word of that topic)
+- defects_found_before_first_audit: 2 hint lengths (fixed)
+- art_notes: 3 forge briefs, each at 12 words or fewer per sentence (the F-P1-LANG-1 rule), all new wording (no sentence shared with lessons 1 to 5)
+- fixed_frames_in_package: 4 (listed below)
+
+### LANGUAGE_AUDIT (real packages folder, before the first compile)
+
+- run: `python3 -I ~/.cache/math-p3-audit/language_audit.py --packages ~/Desktop/handoff/math-p3-b1/package`
+- run on the whole folder: sentences_over_limit: 3 (exit 1), imperatives_over_limit: 0, choices_over_limit: 0
+- hits_in_m01_json: 3 (the three forge briefs of lesson 1, the open finding F-P1-LANG-1)
+- hits_in_m02_json: 0
+- hits_in_m03_json: 0
+- hits_in_m04_json: 0
+- hits_in_m05_json: 0
+- hits_in_m06_json: 0
+- m06_only_run (scratch folder ~/.cache/math-p3-p2/scratch-only06 with m06.json alone): sentences_over_limit 0, imperatives_over_limit 0, choices_over_limit 0, exit 0
+- the scratch run ran on the final package (same as the package of the first handoff compile)
+
+### DUPLICATE_AUDIT (real packages folder, before the first compile)
+
+- run: `python3 -I ~/.cache/math-p3-audit/duplicate_audit.py --packages ~/Desktop/handoff/math-p3-b1/package`
+- first run (on a scratch copy of the folder with the first draft): duplicate_whole_values 0, duplicate_sentence_runs_4plus 0, fixed_frames_listed 4, exit 0
+- run on the real folder, final package: duplicate_whole_values: 0, duplicate_sentence_runs_4plus: 0, fixed_frames_listed: 4, exit 0
+- fixed frames (path, step id, item number, count; no frame text):
+  - warm-up prompt, count 6
+  - try-together prompt, count 6
+  - challenge prompt, count 6
+  - lesson-reflection prompts, item 3, count 6
+- the fixed-frame style sentences (a challenge sentence and a language question) were written with lesson-specific words: no rewrite was needed
+
+## Step 3: node tags
+
+- tags_in_package: the indicator on all 12 steps, 2 glossary terms on step 2, 1 standard on step 12
+- tag_source: the real snapshot only
+- INDICATOR_ORDER (right after the package was written): exit 0
+- lesson: 6 indicator_order: ok
+- indicator_order_result: pass
+
+## Step 4: package check
+
+- run: `cd dashboard && npx tsx scripts/check-math-package.ts ~/Desktop/handoff/math-p3-b1/package/m06.json --snapshot <snapshot> --release <release>`
+- steps: 12
+- unknown_ids: 0
+- thai_chars: 0
+- slots: 113
+- fails: 0
+- warns: 4
+- result: pass
+- exit: 0
+- warn_rows: style-match, style-fill, style-order, style-numbering (the four fixed not-applicable rows of debt item M1, the same 4 as lessons 1 to 5); 0 other style rows warn
+- style_rows_that_pass: words 8, paragraphs 4 of 35 to 60 words, check 6 items with 3 options, language 3, reflection 3, pictures 3
+- RELEASE_VERIFY: exit 0, result ok, nodes_release 84, nodes_snapshot 84, sha256 ok, ids ok, label_check ok
+- PACKAGE_PATHS: package_exists: yes, package_bytes: 25961, package_tracked: 0, control probe on the track metadata file: 1 (above 0)
+- SLOT_LIST: written to ~/Desktop/handoff/math-p3-b1/slots/m06.txt, exit 0
+- slot_list_lines: 113 (equals the slots label)
+- slot_list_non_ascii_bytes: 0
+- slot_list_thai_chars: 0
+- slots_independent: 113 (a scratch python3 -I count of the bilingual objects of the real JSON)
+- INDICATOR_ORDER (again, as the gate of this step): exit 0, lesson: 6 indicator_order: ok, indicator_order_result: pass
+- handoff_folder_thai_counts (package, topics, slots): every file 0
+- note: a first run of the step 4 script used a wrong release label from a bad scratch edit and exited 2 with file_error on the check and the release verify (no output about the package); the script was corrected and every step 4 command ran again; the labels above come from the corrected run
+
+## Step 5: compile and hand over
+
+One heavy-run job for the compile (a `set -e` scratch script, ~/.cache/math-p3-p2/run-print-06.sh). Ghostscript ran with TMPDIR=/tmp.
+
+### Layout work before the compile
+
+- shortened first, at write time: 2 hint markers (9 and 10 words to 8 or fewer); every learn sentence was written at 10 words or fewer; the key word definitions and practice items were kept to one or two lines
+- scratch trial renders: 6, under ~/.cache/math-p3-p2/trial06 (outside the handoff folder and the repository). Each trial ran in one heavy-run job and went through the layout scan.
+- trial 1 found: the step 6 heading at a page foot, the step 9 heading at a page foot, and the label of check item 4 at the foot of page 7 (a heading or an item label cut from its body)
+- text changes after the trials (before any handoff compile): practice items 8, 9 and 10 gained words (longer stories and one extra sentence); check item 2 gained one sentence; check items 3, 4, 5 and 6 gained words or a sentence; check item 5 was then corrected to end with a full stop. The last trial held 12 titles in order, 0 headings at a page foot, 0 blank pages.
+- the first handoff compile ran on the final package
+- fix_round_in_handoff: 0 (the first handoff compile had no wrong-output finding)
+
+### Final compile (the first handoff compile)
+
+- render exit: 0 (pages: 11)
+- make-pdfx exit: 0 (PDF/X-1a:2001, 3 fonts)
+- make_pdfx_check_exit: 0
+- repeat render exit: 0 (pages: 11)
+- pages: 11
+- pages_pdfx: 11
+- pages_repeat: 11
+- page_size_ok: yes (11 of 11 pages within 2 pt of 595.28 x 807.87 pt)
+- chrome_type3: 0
+- pdfx_type3: 0
+- pdfx_fonts_embedded: yes
+- title_ok: yes
+- titles_expected: 12
+- titles_found: 12
+- titles_in_order: yes
+- key_heading_count: 0
+- thai_chars: 0
+- pdf_node_ids: 0
+- answer_reference_slots: 21
+- printable_slots: 92 (113 less 21)
+- th_markers_pdf: 92
+- th_markers_equal_printable_slots: yes
+- repeat_text_equal: yes
+- repeat_pages_equal: yes
+- pdf_paths_in_repo: 0
+- port_3127_closed: yes (no listener before the job and after the job)
+- blank_pages: 0 (a text-per-page scan lists no empty page)
+- heading_at_page_foot: 0 and orphan_item_labels: 0 (a scan of the last lines of every page; the one flag on page 7 is an option value at the last line, confirmed by page text: item 4 starts at the top of page 8)
+- layout_note_for_the_review_role: page 4 holds the try-together step alone (14 lines) because the practice step starts on page 5; the step 6 and step 7 pages hold the picture box between the problem and the explain frames
+- pdf_path: ~/Desktop/handoff/math-p3-b1/pdf/Math-Advantage-P3-Book-1-Lesson-6_PDFX-1a.pdf
+- pdf_sha256: 566a001479a83c83474b7b95dc978a51fdd66744af0fc124b0db1e3bae6aa30f
+- pdf_bytes: 427641
+- pdf_pages: 11
+- chrome_pdf: ~/Desktop/handoff/math-p3-b1/pdf/chrome/m06.pdf, sha256 ab67416e0ea9f29d55bd8cedb1c3556624881a66ffce0f6fd482f8b7bb3e95f9
+- repeat_pdf: ~/Desktop/handoff/math-p3-b1/pdf/chrome/m06-repeat.pdf, sha256 2d365ddc105ce21ba99ff63bdecafc87535cfe0d99c994eeab74dfe4d7e6a863
+- PDF_PATHS: pdf_exists: yes, pdf_bytes: 427641, pdf_tracked: 0, control probe with the track folder name: 22 (above 0)
+- look_verdict: not given by this role; no look check file written
+
+## Process notes
+
+- The renderer files held no diff: this task changed no file outside measure/ and ran no renderer fix.
+- The package, the slot list, the topic list and the PDFs stay in ~/Desktop/handoff/math-p3-b1/. No tracked file holds them.
+- Nothing was published and nothing was pushed.
