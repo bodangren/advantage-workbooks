@@ -1,0 +1,50 @@
+jr-green Phase 3 verification, track math_p3_b1_lesson1_20261205.
+role_base_sha: b856a2b80b7b6520d0a4be67efb25daef9708154
+phase_base_sha: a457ae8f
+Route: claude-agent/haiku, run 8720. No coder was spawned. No push ran. No publish ran.
+Mode: recheck of the real package on a Claude route, after the review-pass fix commit 41438b5c.
+
+## Step 1: real-package recheck at b856a2b8
+
+- Package hash: sha256 of m01.json equals fd35b7c67fd2e25c034d65d66d74c8ceb4b9589cd5ebc19f81d69b85e3f80454. Unchanged.
+- PACKAGE_CHECK: exit 0. Labels: steps 12; unknown_ids 0; thai_chars 0; slots 113; fails 0; warns 4; result pass. Rows: answer-refs pass; style-paragraphs pass (real counts 37, 43, 40, 37). The 4 warn rows are the fixed not-applicable rows: style-match, style-fill, style-order, style-numbering.
+- SLOT_LIST: exit 0; 113 lines. The new output sha256 equals the stored file: ef2ab429e90d89308df81aeebb7130f7595a9c16428e65e602c50f9a57fd2b0d. The stored file stays unchanged. Bytes above 0x7F in the new output: 0.
+- RELEASE_VERIFY: exit 0. Labels: sha256 ok; ids ok; label_check ok; result ok; nodes_release 84; nodes_snapshot 84.
+- Thai counts: 0 in the package file and 0 in the slot list. Scratch output stays in a folder outside the repository.
+- PDF/X-1a file sha256 7c104e4c2958b77eef0067596a21fe01321a4db4954497a8923889c8005b92c7. Unchanged. The fix touched only the checker, not the render. No recompile ran.
+
+## Step 2: review-pass task
+
+- Task set to [x]. Fix commit 41438b5c appended to the first line. Recheck evidence line added.
+- Blocking result: 0 open Blockers after the fix (3 fixed: A-F1, C-F1, C-F2).
+
+## Step 3: manual verification task
+
+- Task set to [x] with Verification commit 41438b5c.
+- Labels and results cited from the logs named in the plan task. This log records no new gate run except Step 1.
+- Publication gate of the PM stays open.
+
+## Reviewer evidence
+
+- Review A: measure/runs/math_p3_b1_lesson1_20261205/review-a-72a5692c.json (fail; 1 blocker; fixed).
+- Review B: measure/runs/math_p3_b1_lesson1_20261205/review-b-72a5692c.json (pass; 0 blockers).
+- Review C: measure/runs/math_p3_b1_lesson1_20261205/review-c-72a5692c.json (fail; 2 blockers; fixed).
+- Content review: measure/runs/math_p3_b1_lesson1_20261205/review-content-72a5692c.json (pass; 0 blockers).
+- Fix log: measure/runs/math_p3_b1_lesson1_20261205/jr-green-p3-fix-72a5692c.log.
+
+## Guard notes
+
+- The guard reports that Phase 2 has no checkpoint sha. The orchestrator closes that item. This role does not edit the Phase 2 heading.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: math_p3_b1_lesson1_20261205
+phase: Phase 3: The memory, the review pass and the closeout [phase_base_sha: a457ae8f]
+commits: commit 1 holds plan.md and this log, subject measure(verify): math P3 book 1 lesson 1 recheck and manual verification (track_id: math_p3_b1_lesson1_20261205); commit 2 records the commit 1 sha in the manual verification task line
+tests_run: PACKAGE_CHECK exit 0 (steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 4, result pass); SLOT_LIST exit 0 (113 lines, sha256 unchanged); RELEASE_VERIFY exit 0 (all ok)
+files_changed: measure/tracks/math_p3_b1_lesson1_20261205/plan.md; measure/runs/math_p3_b1_lesson1_20261205/jr-green-p3-verify-b856a2b8.log
+plan_updates: review-pass task [x] with Fix commit 41438b5c and the recheck line; manual verification task [x] with Verification commit 41438b5c and the cited results
+known_failures: none in the recheck. PROJECT_LINT exit 1 remains the base list (cited, not rerun)
+handoff: final HEAD is the records commit (read with git rev-parse HEAD); role_base_sha b856a2b8; phase_base_sha a457ae8f; recheck labels above; Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
