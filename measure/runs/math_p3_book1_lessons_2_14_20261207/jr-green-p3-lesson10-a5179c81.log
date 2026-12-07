@@ -1,0 +1,76 @@
+# Jr Green role log: Phase 3, Lesson 10
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 3: Lessons 7 to 10 [phase_base_sha: a32fb19d]
+role: jr-green on route claude-agent/sonnet#high (family claude, route run_id 8987)
+phase_base_sha: a32fb19d7a0d51d798dc1a59afc0327a23fda5fb
+role_base_sha: a5179c81a47fb82dfe3eb84f0500666b1aae275f (git rev-parse HEAD at the start; the last commit is of this track)
+task: Lesson 10 (marked `[~]` first, then `[x]` with evidence)
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+## MEASURE_AGENT_RESULT
+
+role: jr-green
+status: in_progress
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 3: Lessons 7 to 10 [phase_base_sha: a32fb19d]
+commits: pending
+tests_run: pending
+files_changed: pending
+plan_updates: pending
+known_failures: pending
+handoff: provisional block; the final block below replaces it as the last block
+END_MEASURE_AGENT_RESULT
+
+## Start
+
+- `git status --short` read first. Dirty paths of other owners (primary_v2_look, storytime_*, green-s5g7-manifest, the video render script, dashboard/AGENTS.md, dashboard/raw.json, root --help and -.png) were not touched and not staged.
+- `git rev-parse HEAD` at the start: a5179c81, equal to the role base (0 moved commits).
+- The Lesson 10 task was marked `[~]` in plan.md before any file outside measure/ changed.
+
+## Lesson 10
+
+- The full labels are in `measure/runs/math_p3_book1_lessons_2_14_20261207/lesson-10.log`.
+- Lessons 8 and 9 were the shape model: the same 12 steps, the same checks, the same print path, the same scratch scripts (copied and adapted under ~/.cache/math-p3-p6/). No lesson text came from another package.
+- Order file line read before the package was written: 10. `INDICATOR_ORDER` printed `lesson: 10 indicator_order: ok` right after the package, and again as the gate of step 4.
+- The topic list got its ninth line (outside the repository). The package, the slot list and the PDFs are outside the repository.
+- PACKAGE_CHECK: steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 4, result pass, exit 0. RELEASE_VERIFY exit 0. SLOT_LIST exit 0, 113 lines, 0 bytes above 0x7F.
+- PRINT_COMPILE: every label of the plan row and of the test strategy holds on the first handoff compile (11 pages). Five single scratch trials tuned the layout first; no fix round ran in the handoff folder.
+- LANGUAGE_AUDIT on the whole folder exits 1 for the 3 known m01.json forge brief lines. The scratch folder with m10.json alone gives 0, 0, 0 and exit 0.
+- DUPLICATE_AUDIT: duplicate_whole_values 0, duplicate_sentence_runs_4plus 0, fixed_frames_listed 4. A stricter scratch scan (2-word sentences and 4-word runs, against lessons 1 to 9) drove 4 rewrite rounds before the package entered the real folder.
+- The rule of the Phase 2 review applied: `answers_logic_checked: 27 of 27` and `clue_items_unique: 2 of 2`, with every item text, answer reference, reason and Thai hint read together and recomputed by script, then recomputed again by an independent script on the real JSON (44 of 44 checks).
+- Design choices: the text names the two numbers of a fraction numerator and denominator and never top or bottom, because the print shows a slash; the lesson holds no multiply and no divide sign, so the slash means a fraction only; every graded answer is in lowest terms, so no equivalent-fraction idea enters the lesson; the explain step reuses the story of the problem step with the classic wrong move (the denominators added).
+- Row boundary note: the problem step of the shape needs a story, so the lesson holds one short bar or ribbon story in the problem step and a few one-step stories in the items. It teaches no word problem method (that is the next row).
+- No look verdict was given and no look check file was written.
+
+## Guards (staged files, before the commit)
+
+- Filled in at commit time: see the final block and the final message. The guards that ran: THAI_GREP (staged form, the gate path list) with its control, the node-id guards (the real-id ERE and the lookahead pattern over the runs and track folders, staged form), RELEASE_LEAK_CHECK clause 1 (staged form) and `git ls-files -- content/math content-internal`, SCHEMA_DIFF_GUARD and LOOK_CONTRACT_GUARD against the phase base, and LOG_COPY_SCAN.
+- files outside measure/ changed by this role: 0
+- dirty paths of other owners: left untouched and unstaged
+
+## Notes for the review roles
+
+- Row scope: sums and differences of fractions that share one denominator; a sum limit of 1; a difference above 0; denominators 2 to 10. A script asserted the limits for every item.
+- Look at the two clue items of step 10: the unique answer of each was enumerated by script.
+- Tags: the indicator on all 12 steps and the standard on step 12. The snapshot ties no glossary term to this indicator, so no term tag exists.
+- Layout: page 1 ends after the picture because the step 2 heading starts page 2; page 4 starts with the learn picture; pages 10 and 11 hold one short step each.
+- The Thai fill will change line lengths, so the page breaks need a new check at the Thai card.
+- The F-P1-LANG-1 hits stay in m01.json. This role does not edit the package of lesson 1.
+- New tracked files: lesson-10.log and this log, both under measure/runs/math_p3_book1_lessons_2_14_20261207/.
+- New files outside the repository: m10.json, slots/m10.txt, the ninth line of topics/lessons-2-14.tsv, the lesson 10 PDF/X-1a and 2 chrome PDFs, all under ~/Desktop/handoff/math-p3-b1/. None is tracked.
+- The Phase 3 content review was not started by this role.
+
+## MEASURE_AGENT_RESULT
+
+role: jr-green
+status: done
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 3: Lessons 7 to 10 [phase_base_sha: a32fb19d]
+commits: commit 1 (plan.md: Lesson 10 [x] with evidence, lesson-10.log, this log); commit 2 (adds the commit 1 sha to the first line of the Lesson 10 task as Lesson commit and Records commit)
+tests_run: LANGUAGE_AUDIT (whole folder exit 1 for the 3 known m01.json lines; m10.json alone 0, 0, 0 exit 0); DUPLICATE_AUDIT (0, 0, frames 4, exit 0); INDICATOR_ORDER (lesson: 10 indicator_order: ok, twice, pass); PACKAGE_CHECK (steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 4, pass, exit 0); RELEASE_VERIFY (exit 0, ok); PACKAGE_PATHS (exists yes, tracked 0); SLOT_LIST (113 lines, ASCII); PRINT_COMPILE (11 pages, every label holds, no fix round in the handoff folder); PDF_PATHS (exists yes, tracked 0); LOG_COPY_SCAN (log_copy_hits: 0); THAI_GREP, node-id guards, RELEASE_LEAK_CHECK, SCHEMA_DIFF_GUARD and LOOK_CONTRACT_GUARD (all clean, staged form)
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md; measure/runs/math_p3_book1_lessons_2_14_20261207/lesson-10.log; measure/runs/math_p3_book1_lessons_2_14_20261207/jr-green-p3-lesson10-a5179c81.log; outside the repository (untracked, in ~/Desktop/handoff/math-p3-b1/): package/m10.json, slots/m10.txt, topics/lessons-2-14.tsv (line 9), pdf/Math-Advantage-P3-Book-1-Lesson-10_PDFX-1a.pdf, pdf/chrome/m10.pdf, pdf/chrome/m10-repeat.pdf
+plan_updates: Lesson 10 [~] then [x] with package, audit and print evidence; commit 2 adds the commit shas to the first line
+known_failures: none in this task. LANGUAGE_AUDIT on the whole folder still shows sentences_over_limit 3, all in m01.json (F-P1-LANG-1, open, not a lesson 10 value).
+handoff: Final HEAD is commit 2 of this role (its sha is in the final message; a file cannot hold the sha of the commit that contains it). phase_base_sha a32fb19d7a0d51d798dc1a59afc0327a23fda5fb; role_base_sha a5179c81a47fb82dfe3eb84f0500666b1aae275f. Lesson 10 labels: package_sha256 3cf781ee1bcba9b970a461d2d6ee52043d8a201d39af1fd851d5f41ffff6bd25; steps 12; slots 113; fails 0; warns 4 (the 4 fixed not-applicable rows); PDF sha256 54a7966f71469bb570b961e9b3f88863dfb694af3468f89438c8ec32330571e1; pages 11; language audit (m10 alone) 0, 0, 0; duplicate audit 0, 0, frames 4; answers_logic_checked: 27 of 27; clue_items_unique: 2 of 2; log_copy_hits 0; lesson: 10 indicator_order: ok. Task flipped to [x]: Lesson 10 (evidence in the plan and in lesson-10.log). Tasks flipped to [b]: none. New files outside the repository: m10.json, m10.txt slot list, the PDF/X-1a and 2 chrome PDFs. No look verdict given; the content review role of the phase owns it. Phase 3 now holds lessons 7 to 10; the content review of lessons 7 to 10 is the next task. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT

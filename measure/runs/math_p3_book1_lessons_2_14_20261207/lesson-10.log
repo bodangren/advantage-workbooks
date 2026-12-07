@@ -1,0 +1,169 @@
+# Lesson 10 log: Math Advantage P3 Book 1
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 3: Lessons 7 to 10 [phase_base_sha: a32fb19d]
+role: jr-green on route claude-agent/sonnet#high (family claude, route run_id 8987)
+phase_base_sha: a32fb19d7a0d51d798dc1a59afc0327a23fda5fb
+role_base_sha: a5179c81 (git rev-parse HEAD at the start: a5179c81a47fb82dfe3eb84f0500666b1aae275f)
+lesson: 10
+look_verdict: none (the content review role of the phase owns it)
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+## Step 1: find the indicator
+
+- order_file_line_read: 10 (line number checked before the package was written; the order file holds 28 lines)
+- topic_rows: 1
+- topic_list: ~/Desktop/handoff/math-p3-b1/topics/lessons-2-14.tsv (ninth line appended, outside the repository, 0 Thai, 0 non-ASCII bytes, untracked)
+- topic_list_lines: 9 (lessons 2, 3, 4, 5, 6, 7, 8, 9 and 10)
+- lesson_01_tsv: untouched
+- release_row_read: yes (read only; no write command and no fetch in the release repository)
+- row_scope_used: sums up to 1 of fractions that share one denominator; differences of such fractions; the rule that the numerators change and the denominator stays; a sum that equals 1 whole, written as a fraction with equal numerator and denominator; the numbers of a fraction named as numerator and denominator
+- row_scope_not_used: a sum above 1, mixed numbers, different denominators, equivalent fractions and simplifying, a difference of 0, a whole number minus a fraction, comparing and ordering as the main idea (the earlier lessons), word problems as the main idea (the next row; only short one-step bar and ribbon stories and the required problem step), multiplying or dividing fractions, the content of the next row
+- row_limits_checked_by_script: every fraction of every worked or graded item (26 solved problems and 2 clue puzzles) was computed with the limits denominator 2 to 10, numerator 1 up to the denominator, sum not above 1, difference above 0. Every graded answer is in lowest terms (or a whole), so no answer needs simplifying. 0 items broke a limit.
+- glossary_term_tags: 0 (the snapshot graph ties no glossary term to this indicator)
+- sign_choice: ASCII only. A fraction is written n/d. The plus sign and the minus sign. The package holds no multiply and no divide sign, so the slash always means a fraction in this lesson.
+- term_choice: the text names the two numbers of a fraction numerator and denominator and never says top or bottom, because the print shows a slash and no fraction line (the open finding on fraction print of lessons 3 and 4 is not repeated here).
+- voice_choice: active verbs for actions (cuts, colors, erases, empties, washes); no "is painted" style passive.
+
+## Step 2: the English package
+
+- package_path: ~/Desktop/handoff/math-p3-b1/package/m10.json
+- package_sha256: 3cf781ee1bcba9b970a461d2d6ee52043d8a201d39af1fd851d5f41ffff6bd25
+- package_bytes: 25965
+- package_thai_chars: 0
+- package_non_ascii_bytes: 0
+- generator: scratch script outside the repository (~/.cache/math-p3-p6/build_m10.py); written for this indicator; no lesson text copied from another package
+- shape: 12 steps in the kind order of spec F2; bilingual fields with `th` first and a slot marker in every `th`
+- hint_rules_checked_by_script: every hint holds 2 to 8 words and holds no digit (only the paragraph and rule numbers are allowed); no hint names an answer or a value
+- sentence_limits_checked_by_script_at_build: 12 words or fewer for every English sentence and every forge brief sentence; 10 words or fewer for every instruction field, every item prompt, every game rule and every learn paragraph sentence; 6 words or fewer for every choice; a passive-voice probe and a top-or-bottom wording probe found 0 hits in the final text
+- learn_paragraph_word_counts: 39, 41, 41, 46 (all inside 35 to 60, whitespace count as the checker counts)
+- cast_used: 5 of the 6 allowed child names (Tom, Lily, Mia, Ben, Leo; May is not used; Teacher Kim is not used) and no other named child, no Western adult
+- answers_logic_checked: 27 of 27 (step 4: 3, step 5: 10, step 6: 1, step 7 model answer: 1, step 8: 6, step 10: 3, step 11 model answers: 3). Each item text, its answer reference, its reason and its Thai hint were read together as a child and as a translator would. Every number was recomputed by script at build, and the final real package was recomputed again by an independent script that reads the JSON (44 checks: the answers of 3 + 10 + 1 + 3 items, the wrong claim of step 7 against the right sum, the explain model, the 6 check items with the count of right options, the model answers, the worked example, the learn paragraph sums, the key word examples and the 2 game examples).
+- clue_items_unique: 2 of 2 (step 10 items 1 and 2). Each states its limit in the clue (the shared denominator, that both fractions are less than 1, the sum and the difference; the 4 cards, that 2 different cards are picked and the sum limit). A script enumerated every pair of numerators from 1 to 9 for item 1: exactly 1 pair fits. A script enumerated all 6 pairs of cards for item 2: only 3 pairs keep the sum at 1 or less, and the greatest sum is reached by exactly 1 pair. The check items hold exactly 1 right option each (6 of 6 by script).
+- wrong_move_distractors: the check items use the common wrong moves as wrong options (the denominators added, a numerator off by one, the sum read for the difference). Each wrong option differs in value from the right option by script, and no option has a numerator above its denominator.
+- language_model_answers_checked_by_reading: 3 of 3 correct (step 11, included in the 27)
+- learn_paragraphs_reread_for_wrong_statements: 4 of 4 and the worked example correct, 0 wrong; the key word examples (sum, difference, numerator, denominator, whole) correct, 0 wrong
+- answers_wrong: 0
+- check_item_answer_spread: c, a, b, a, c, b (step 8 items 1 to 6; no cyclic pattern, and different from lessons 8 and 9)
+- named_set_of_objects: given in the materials and the student text for every story and model: step 1 (a paper bar, a ribbon), step 3 (a ribbon of 9 equal parts), step 4 (a scarf with 8 equal stripes), step 5 (a garden of 10 equal beds, a box of 8 equal sections, one cake shared by two children), step 6 (a fence of 10 equal boards), step 8 (a chocolate bar), step 9 (one bar drawn on paper and split into 10 equal parts), step 10 (4 cards, a paper strip of 10 equal parts).
+- statements_beyond_the_row: 0 (every statement concerns adding or subtracting fractions with the same denominator, the sum limit of 1, a sum of 1 whole, or a word of that topic)
+- thai_hints_checked_for_the_review_classes: 0 hint names an answer or a value; the claim of the explain step names the denominator error in general words only
+- art_notes: 3 forge briefs, each at 12 words or fewer per sentence, no file, audio or paid-media key, all new wording; the learn picture matches the worked example (a ribbon of 9 equal parts); the problem picture matches the fence story
+- fixed_frames_in_package: 4 (listed below)
+- defects_found_before_first_compile: the build script flagged 4 hints of 9 words, 1 forge brief sentence of 14 words and 1 paragraph of 33 words (all fixed at once). A stricter scratch scan (every sentence of 2 or more words, and every 4-word run, against lessons 1 to 9) then found repeats of lesson 3 to 9 wording in the warm-up, the key words, the worked example, the try-together, the practice, the problem question, the challenge, the language questions, the game rules and all 3 picture briefs. All were reworded in 4 rounds before the package entered the real folder. The final scan finds only the 4 fixed frames and the 4-word run of the topic phrase of the indicator (fractions with the same ...), which lesson 4 shares for its own topic.
+
+### LANGUAGE_AUDIT (before the first compile)
+
+- run: `python3 -I ~/.cache/math-p3-audit/language_audit.py --packages ~/Desktop/handoff/math-p3-b1/package`
+- run on the whole folder: sentences_over_limit: 3 (exit 1), imperatives_over_limit: 0, choices_over_limit: 0
+- hits_in_m01_json: 3 (the three forge briefs of lesson 1, the open finding F-P1-LANG-1)
+- hits_in_m02_json to m10_json: 0
+- m10_only_run (scratch folder ~/.cache/math-p3-p6/only10 with m10.json alone, byte-equal to the real package): sentences_over_limit: 0, imperatives_over_limit: 0, choices_over_limit: 0, exit 0
+- the scratch run ran on the final package (same bytes as the package of the handoff compile)
+
+### DUPLICATE_AUDIT (before the first compile)
+
+- run: `python3 -I ~/.cache/math-p3-audit/duplicate_audit.py --packages ~/Desktop/handoff/math-p3-b1/package`
+- run on the real folder, final package: duplicate_whole_values: 0, duplicate_sentence_runs_4plus: 0, fixed_frames_listed: 4, exit 0
+- fixed frames (path, step id, item number, count; no frame text):
+  - warm-up prompt, count 10
+  - try-together prompt, count 10
+  - challenge prompt, count 10
+  - lesson-reflection prompts, item 3, count 10
+- the fixed-frame style sentences were not reused in any other field
+
+## Step 3: node tags
+
+- tags_in_package: the indicator on all 12 steps, 1 standard on step 12, 0 glossary terms
+- tag_source: the real snapshot only
+- INDICATOR_ORDER (right after the package was written): exit 0
+- lesson: 10 indicator_order: ok
+- indicator_order_result: pass
+
+## Step 4: package check
+
+- run: `cd dashboard && npx tsx scripts/check-math-package.ts ~/Desktop/handoff/math-p3-b1/package/m10.json --snapshot <snapshot> --release <release>`
+- steps: 12
+- unknown_ids: 0
+- thai_chars: 0
+- slots: 113
+- fails: 0
+- warns: 4
+- result: pass
+- exit: 0
+- warn_rows: style-match, style-fill, style-order, style-numbering (the four fixed not-applicable rows of debt item M1, the same 4 as lessons 1 to 9); 0 other style rows warn
+- style_rows_that_pass: words 8, paragraphs 4 of 35 to 60 words, check 6 items with 3 options, language 3, reflection 3, pictures 3
+- RELEASE_VERIFY: exit 0, result ok, nodes_release 84, nodes_snapshot 84, sha256 ok, ids ok, label_check ok
+- PACKAGE_PATHS: package_exists: yes, package_bytes: 25965, package_tracked: 0, control probe on the track metadata file: 1 (above 0)
+- SLOT_LIST: written to ~/Desktop/handoff/math-p3-b1/slots/m10.txt, exit 0
+- slot_list_lines: 113 (equals the slots label)
+- slot_list_non_ascii_bytes: 0
+- slot_list_thai_chars: 0
+- INDICATOR_ORDER (again, as the gate of this step): exit 0, lesson: 10 indicator_order: ok, indicator_order_result: pass
+- handoff_folder_thai_counts (package, topics, slots): every file 0
+
+## Step 5: compile and hand over
+
+One heavy-run job for the compile (a `set -e` scratch script, ~/.cache/math-p3-p6/run-print-10.sh). Ghostscript ran with TMPDIR=/tmp.
+
+### Layout work before the compile
+
+- scratch trial renders: 5 single renders under ~/.cache/math-p3-p6 (outside the handoff folder and the repository). Each ran in one heavy-run job and went through the layout scan, which also scans every equation, fraction, box and sign for a line break inside it.
+- the first trial gave 11 pages and found: the Read the Problem heading at the foot of page 5, the label of check item 4 alone at the foot of page 7, the Play heading at the foot of page 8, and then the last line of challenge item 3 on the next page
+- shortened first: challenge clue item 1 (from 3 lines to 2; its limit now reads that both fractions are less than 1); lengthened: practice item 10 (now a short one-step story of 2 lines), check item 2 and check item 6 (2 lines each)
+- the last trial held 12 titles in order, 0 headings at a page foot, 0 orphan item labels, 0 equation splits and 0 blank pages
+- the first handoff compile ran on the final package; its text equals the text of the last trial (the package bytes equal the trial bytes)
+- fix_round_in_handoff: 0 (the first handoff compile had no wrong-output finding)
+
+### Final compile (the first handoff compile)
+
+- render exit: 0 (pages: 11)
+- make-pdfx exit: 0 (PDF/X-1a:2001, 3 fonts)
+- make_pdfx_check_exit: 0
+- repeat render exit: 0 (pages: 11)
+- pages: 11
+- pages_pdfx: 11
+- pages_repeat: 11
+- page_size_ok: yes (11 of 11 pages within 2 pt of 595.28 x 807.87 pt)
+- chrome_type3: 0
+- pdfx_type3: 0
+- pdfx_fonts_embedded: yes
+- title_ok: yes
+- titles_expected: 12
+- titles_found: 12
+- titles_in_order: yes
+- key_heading_count: 0
+- thai_chars: 0
+- pdf_node_ids: 0
+- answer_reference_slots: 21
+- printable_slots: 92 (113 less 21)
+- th_markers_pdf: 92
+- th_markers_equal_printable_slots: yes
+- repeat_text_equal: yes
+- repeat_pages_equal: yes
+- pdf_paths_in_repo: 0
+- port_3127_closed: yes (no listener before the job and after the job)
+- blank_pages: 0 (a text-per-page scan lists no empty page)
+- heading_at_page_foot: 0, orphan_item_labels: 0 and eq_or_box_splits: 0 (a scan of the last lines and of every equation, fraction and box on the handoff Chrome PDF)
+- layout_note_for_the_review_role: page 4 starts with the learn picture and holds the try-together step (the practice step starts on page 5); page 1 ends with the picture and blank space because the step 2 heading starts page 2; page 10 holds the language step alone and page 11 the reflection alone; each fraction prints on one line with a slash
+- pdf_path: ~/Desktop/handoff/math-p3-b1/pdf/Math-Advantage-P3-Book-1-Lesson-10_PDFX-1a.pdf
+- pdf_sha256: 54a7966f71469bb570b961e9b3f88863dfb694af3468f89438c8ec32330571e1
+- pdf_bytes: 427542
+- pdf_pages: 11
+- chrome_pdf: ~/Desktop/handoff/math-p3-b1/pdf/chrome/m10.pdf, sha256 1efc0630a37df2262458f5866e8dc0fe1bea0b55334c2b85ff56d9c4c108ba5c
+- repeat_pdf: ~/Desktop/handoff/math-p3-b1/pdf/chrome/m10-repeat.pdf, sha256 1c92b891236fd264085256455d762cfacafa55c95aa55312caff2916fde9807e
+- PDF_PATHS: pdf_exists: yes, pdf_bytes: 427542, pdf_tracked: 0, control probe with the track folder name: 45 (above 0)
+- look_verdict: not given by this role; no look check file written
+
+## LOG_COPY_SCAN (before the commit)
+
+- run: `python3 -I ~/.cache/math-p3-audit/log_copy_scan.py --packages ~/Desktop/handoff/math-p3-b1/package --roots measure/runs/math_p3_book1_lessons_2_14_20261207 measure/tracks/math_p3_book1_lessons_2_14_20261207 measure/tech-debt.md measure/lessons-learned.md`
+- first run: log_copy_hits: 2 (a 6-word run of the row-scope label, a run of the clue label and a run of the role log label matched package strings); the three labels were reworded
+- final run: log_copy_files_scanned: 49, log_copy_hits: 0, log_copy_fixed_frames: 0, exit 0
+- log_copy_hits: 0
+
+## Process notes
+
+- The renderer files held no diff: this task changed no file outside measure/ and ran no renderer fix.
+- The package, the slot list, the topic list and the PDFs stay in ~/Desktop/handoff/math-p3-b1/. No tracked file holds them.
+- Nothing was published and nothing was pushed.
