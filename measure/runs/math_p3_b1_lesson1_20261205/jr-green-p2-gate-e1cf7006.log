@@ -1,0 +1,151 @@
+jr-green gate log: math_p3_b1_lesson1_20261205, Phase 2 Green gate, role base e1cf7006
+
+This log records the labels of the Green gate of Phase 2.
+The gate wrote no code, no test, no fixture, no partial and no CSS.
+Each heavy command ran in one heavy-run wrapper. No wrapper nested.
+`TMPDIR` was `/home/daniebo/.cache/tmp` in each heavy run.
+This log holds labels, counts, hashes and paths only.
+It holds no lesson text, no real id and no Thai character.
+
+## Base commits
+
+| Item | Value |
+|---|---|
+| `phase_base_sha` | b4c42a13 |
+| `role_base_sha` | e1cf7006 |
+| `track_base_sha` | 278a77e1 |
+| Red commit | 800ed1dd |
+| Render code commit | 40826b77 |
+
+The Red commit sits inside `phase_base_sha..HEAD`.
+The render code commit sits inside `phase_base_sha..HEAD`.
+
+## Heavy gate commands
+
+| Gate | Command | Exit | Evidence label |
+|---|---|---|---|
+| Phase 2 `GREEN_TEST_COMMAND` | `cd dashboard && CI=true npx vitest run __tests__/math-render.test.ts __tests__/math-render-cli.test.ts --maxWorkers=1` | 0 | 2 test files passed, 30 tests passed, 0 skipped |
+| `PROJECT_TESTS` | `cd dashboard && CI=true npx vitest run` | 0 | 251 test files passed, 4566 tests passed, one run, no filter |
+| `PROJECT_TSC` | `cd dashboard && npx tsc --noEmit` | 0 | no output |
+| `PROJECT_LINT` | `cd dashboard && npm run lint` | 1 | 6 problems, 2 errors, 4 warnings, 4 files |
+| Scoped lint | `cd dashboard && npx eslint --max-warnings 0 lib/math/render.ts lib/math/styles.ts lib/math/output-path.ts scripts/print/make-math-lesson-pdf.ts __tests__/math-render.test.ts __tests__/math-render-cli.test.ts __tests__/fixtures/math-render-fixtures.ts` | 0 | no output |
+
+The full suite ran in one run. The run used no filter and no `--exclude` flag.
+The targeted run named the 2 Phase 2 test files only.
+
+## `PROJECT_LINT` equality proof
+
+The live problem list equals the base list of `test-strategy.md` section 2.
+A scratch parser compared the live list with the base list.
+The parser compared the file path and the rule of each problem.
+The parser also compared the line, the column and the level.
+Both comparisons gave equal results. The live count was 6 rows.
+The file and rule rows were these:
+
+| File | Line:col | Level | Rule |
+|---|---|---|---|
+| `__tests__/plan-level-bank-5-9.test.ts` | 7:58 | warning | `@typescript-eslint/no-unused-vars` |
+| `__tests__/quest-cover-template.test.ts` | 1710:15 | warning | `@typescript-eslint/no-unused-vars` |
+| `app/review/sheet/[book]/page.tsx` | 55:19 | warning | `@next/next/no-img-element` |
+| `vitest-jest-dom.d.ts` | 7:13 | error | `@typescript-eslint/no-empty-object-type` |
+| `vitest-jest-dom.d.ts` | 7:25 | warning | `@typescript-eslint/no-unused-vars` |
+| `vitest-jest-dom.d.ts` | 7:59 | error | `@typescript-eslint/no-explicit-any` |
+
+Exit 1 is the base exit. The gate passes on equality with the base list.
+
+## Guards at the gate head
+
+The guard head was `e1cf7006` for the `HEAD` forms.
+The schema base was `track_base_sha` 278a77e1.
+The scratch controls ran outside the repository only.
+
+| Guard | Result | Control result |
+|---|---|---|
+| `SCHEMA_DIFF_GUARD` (1) | `added_lines=236`, `deleted_lines=0`, awk exit 0 | Scratch copy with one deleted line: `added_lines=0`, `deleted_lines=1`, exit 1 |
+| `SCHEMA_DIFF_GUARD` (2) | `base_lines_unchanged: yes`, `added_lines: 236`, exit 0 | Scratch copy with one changed base line: `base_line_changed: 435`, exit 1 |
+| `SCHEMA_DIFF_GUARD` (3) | No output for the track base form, exit 0 | Scratch protected paths: 2 files changed in the diff stat |
+| `SCHEMA_DIFF_GUARD` (3), phase form | No output for the phase base form, exit 0 | Same scratch run as the part 3 control |
+| `SCHEMA_DIFF_GUARD` (3), status part | No output for the primary status paths, exit 0 | Not applicable. The status form lists paths only |
+| `THAI_GREP` | Exit 1, no output at `HEAD` | Count form on the named template path: count 1 |
+| `RELEASE_LEAK_CHECK`, clause 1 | Exit 1, no output outside `measure/` | Count form on the track spec file: count 6 |
+| `RELEASE_LEAK_CHECK`, file list part | No output for the internal content paths | Not applicable. The list form prints paths only |
+| `RELEASE_LEAK_CHECK`, clause 2 | `track_files: 4`, exit 1, no output | Scratch file outside the repository: count 1 |
+| `RENDER_GUARD`, clause 1 | 15 partial names, no answer-key name | Scratch folder with one extra answer-key name: count 16 |
+| `RENDER_GUARD`, clause 2 | Exit 1, no output on the render surface | Scratch file with the named string: count 1 |
+| `FIXTURE_FREEZE` | Blob `5566e937dd89d367af250728d0fb9109c21e88a1` | Scratch copy with one appended byte: blob `cc25d679d639e8697e64624716083a1084584269` |
+| `PACKAGE_PATHS` | Counts 0 and 0 for tracked files and status lines | Scratch line form: count 1 |
+| Red byte rule | No output, exit 0 | Not applicable. The diff form prints a stat line on a change |
+
+The part 1 command was the green-gate awk form of `plan.md`.
+The part 2 script compared the base file and the head file.
+The script printed `base_lines_unchanged: yes`.
+The part 3 command used the protected path list of `plan.md`.
+
+### `RENDER_GUARD` clause 1 names
+
+The folder held 15 names. The names were the 12 step ids.
+The folder also held `shell`, `bilingual` and `picture`.
+The sorted base names were these:
+
+`bilingual`, `challenge`, `check`, `explain-your-thinking`, `key-words`,
+`language-questions`, `learn`, `lesson-reflection`, `picture`, `play`,
+`practice`, `read-the-problem`, `shell`, `try-together`, `warm-up`.
+
+No `answer-key.html` name stood in the folder.
+
+### Thai counts cited from the Claude logs
+
+This role did not open an internal folder or a real package.
+The content log recorded a Thai count of 0 for the package file.
+The content log recorded a Thai count of 0 for the slot list file.
+The print log recorded the label `thai_chars: 0`.
+Both counts come from the Claude route logs named below.
+
+## Cited Claude results, by label and log path
+
+This role ran none of the four commands in this section.
+
+| Gate | Cited labels | Log path |
+|---|---|---|
+| `PACKAGE_CHECK` | exit 0, `steps: 12`, `unknown_ids: 0`, `thai_chars: 0`, `slots: 113`, `fails: 0`, `warns: 5`, `result: pass` | `measure/runs/math_p3_b1_lesson1_20261205/jr-green-p2-content-796cfd94.log` |
+| `SLOT_LIST` | exit 0, 113 lines, sha256 `ef2ab429e90d89308df81aeebb7130f7595a9c16428e65e602c50f9a57fd2b0d` | `measure/runs/math_p3_b1_lesson1_20261205/jr-green-p2-content-796cfd94.log` |
+| `PRINT_COMPILE` | 4 commands exit 0, `pages: 11`, `title_ok: yes`, `titles_found: 12`, `key_heading_count: 0`, `thai_chars: 0`, `pdf_node_ids: 0`, `port_3127_closed: yes` | `measure/runs/math_p3_b1_lesson1_20261205/jr-green-p2-print-8a7d19b1.log` |
+| `LOOK_CHECK` | `pages: 11`, `pages_listed: 11`, `blocking_open: 0`, rule 9 not applicable | `measure/runs/math_p3_b1_lesson1_20261205/look-check.md` |
+
+The print log also recorded the PDF/X-1a sha256.
+The sha256 was `7c104e4c2958b77eef0067596a21fe01321a4db4954497a8923889c8005b92c7`.
+The look result path was the file named in the table.
+The look log path was `measure/runs/math_p3_b1_lesson1_20261205/jr-green-p2-look-be1f47b6.log`.
+
+## Anti-pattern coverage check, section 3A.7
+
+The check used the committed Phase 2 diff only.
+The diff from `b4c42a13` to `e1cf7006` held 31 files.
+The diff held the 3 Red files and the render code files.
+The diff also held one change to `dashboard/__tests__/section-order-print-rules.test.ts`.
+The scratch grep for skip markers held 0 hits in the 3 Red files.
+The grep covered the skip, todo, conditional, only and expected-fail forms.
+The broader grep for the skip word held 0 hits in the 3 Red files.
+No test in the 3 Red files reads a track folder or a handoff folder.
+The count pins in `plan.md` stand in cited evidence lines only.
+The count pin in `spec.md` stands in one cited evidence row only.
+No gate value in `plan.md` or `spec.md` pins a test count.
+The diff held no new false-claim line and no weakened filter line.
+This check fixed no code. The finding list above is the full result.
+
+## Facts changed (company-facing)
+
+none
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: math_p3_b1_lesson1_20261205
+phase: Phase 2: Lesson 1 in English with the Thai slots marked, the print and the look check [phase_base_sha: b4c42a13]
+commits: this commit (gate records: plan.md and this log); a second plan-evidence commit appends `Records commit: <gate records sha>` to the task line
+tests_run: Phase 2 GREEN_TEST_COMMAND exit 0 (2 files, 30 passed, 0 skipped); PROJECT_TESTS exit 0 (251 files, 4566 passed, one run); PROJECT_TSC exit 0; PROJECT_LINT exit 1 with the base list equal by file and rule (6 problems, 2 errors, 4 warnings, 4 files) and scoped lint exit 0; SCHEMA_DIFF_GUARD pass (added_lines=236, deleted_lines=0, base_lines_unchanged: yes, part 3 no output) with controls trip; THAI_GREP exit 1 no output, control count 1, internal counts cited 0 and 0; RELEASE_LEAK_CHECK pass (track_files: 4, both clauses exit 1 no output) with controls count 6 and count 1; RENDER_GUARD pass (15 names, clause 2 exit 1) with controls trip; FIXTURE_FREEZE blob equal, control differs; PACKAGE_PATHS 0 and 0, control count 1; Red byte rule no output; cited PACKAGE_CHECK exit 0, SLOT_LIST exit 0, PRINT_COMPILE labels, LOOK_CHECK labels by log path
+files_changed: measure/tracks/math_p3_b1_lesson1_20261205/plan.md; measure/runs/math_p3_b1_lesson1_20261205/jr-green-p2-gate-e1cf7006.log
+plan_updates: Green gate of Phase 2 [x] with the exits, the guard results, the cited labels and their log paths, and the Records commit sha in the second commit
+known_failures: none. PROJECT_LINT exit 1 is the base exit and the live list equals the base list. Cited warns and not-applicable rows stand in the Claude logs.
+handoff: Final Green HEAD is the plan-evidence commit after the gate records commit (read with git rev-parse HEAD). role_base_sha e1cf7006; phase_base_sha b4c42a13; track_base_sha 278a77e1; Red commit 800ed1dd; render code commit 40826b77. Phase 2 diff holds 31 files from b4c42a13 to e1cf7006. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
