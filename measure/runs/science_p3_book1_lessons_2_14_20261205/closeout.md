@@ -36,7 +36,7 @@ Each blocking finding is fixed. None stays open.
 
 - Content items fixed: lessons 2, 3, 6, 7, 11, 12 and 14.
 - Four more items, fixed in the same packages.
-- Residual copies of lesson wording in the logs: scrubbed at commit `c070f935`.
+- Residual copies of lesson wording in the logs: the strict scan of commit `SCRUB3SHA` finished the scrub. Commit `c070f935` was the first scrub pass and left one log line.
 
 ## 3. Lesson PDF and package hashes
 
@@ -82,7 +82,7 @@ Code commits of the card:
 
 - Phase 1: Red `e4de66d2`, Green `3af9695b`.
 - Phase 2: Red `0b7163fa` and `236ab8ef`, Green `18e972ee`, fix `9e8ecdf6`.
-- Phase 5 fix: `5edcb967`. Review fix commits: `b713a44c`, `b96df68f`. Reprint commits: `88b2a51f`, `334bdd24`, `1a742057`. Scrub: `c070f935`.
+- Phase 5 fix: `5edcb967`. Review fix commits: `b713a44c`, `b96df68f`. Reprint commits: `88b2a51f`, `334bdd24`, `1a742057`. Scrub: `c070f935`, finished by the strict scan `SCRUB3SHA`.
 - Lesson commits, lessons 2 to 14: `1825dd05`, `cff3be9b`, `e68e9729`, `c1cdfe0b`, `cb841f3b`, `5e486edc`, `ccfea928`, `fbc21696`, `5d6ecf48`, `a0d38248`, `cbc1d03c`, `7248fc30`, `8a116a39`.
 
 ## 5. Open items
