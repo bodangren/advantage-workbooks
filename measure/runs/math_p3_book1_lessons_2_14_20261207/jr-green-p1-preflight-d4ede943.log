@@ -1,0 +1,93 @@
+# Jr Green log: Phase 1 base and indicator order pre-flight
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 1: The batch harness and the indicator order [phase_base_sha: d4ede943]
+route: claude-agent/sonnet#high (family claude, route run_id 8895)
+phase_base_sha: d4ede943ded118ed183c20c0a431917db0475911 (HEAD at start, verified)
+role_base_sha: d4ede943
+commit_1_plan_heading: 830d2833a5ad4456b1fb486031c3a5ff18d32927
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: in_progress
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 1: The batch harness and the indicator order [phase_base_sha: d4ede943]
+commits: 830d2833 (plan heading)
+tests_run: none yet in this block
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md
+plan_updates: Phase 1 heading
+known_failures: none
+handoff: provisional block. The final block is the last block of this log.
+END_MEASURE_AGENT_RESULT
+
+## Labels: base task
+
+- base_head: d4ede943ded118ed183c20c0a431917db0475911
+- lint_base_exit: 1 (one `npm run lint` run at the base, through the heavy-run wrapper)
+- lint_base_summary: 6 problems, 2 errors, 4 warnings, 4 files
+- tsc_base_exit: 0
+- full_suite_base_exit: 0
+- full_suite_files: 254
+- full_suite_tests: 4594
+- full_suite_run: one heavy-run wrapper, `CI=true npx vitest run`, no filter, no --changed, TMPDIR=/home/daniebo/.cache/tmp
+- full_suite_output: /home/daniebo/.cache/math-p3-p1/full-base.txt (outside repository)
+- release_verify_exit: 0 (label ok, nodes_release 84, nodes_snapshot 84, sha256 ok, ids ok, label_check ok)
+
+### Lint base list (by file, line, rule; this is the base list of the card)
+
+- dashboard/__tests__/plan-level-bank-5-9.test.ts 7:58 warning @typescript-eslint/no-unused-vars
+- dashboard/__tests__/quest-cover-template.test.ts 1710:15 warning @typescript-eslint/no-unused-vars
+- dashboard/app/review/sheet/[book]/page.tsx 55:19 warning unused eslint-disable directive (rule @next/next/no-img-element)
+- dashboard/vitest-jest-dom.d.ts 7:13 error @typescript-eslint/no-empty-object-type
+- dashboard/vitest-jest-dom.d.ts 7:25 warning @typescript-eslint/no-unused-vars
+- dashboard/vitest-jest-dom.d.ts 7:59 error @typescript-eslint/no-explicit-any
+
+## Labels: ORDER_PREFLIGHT
+
+- p3_indicators: 28
+- membership_agrees_with_metadata: yes (strand, standard, row and indicator number from the release graph agree with the skill metadata)
+- snapshot_equals_release_set: yes
+- order_unique: yes
+- release_file_order_is_strand_order: no (the release file lists the indicators in id text order, so number 10 stands before number 2; the order file uses the numeric key of the spec)
+- sort_key: strand, standard (numeric), row (P grade, then row), indicator number (numeric)
+- lesson_1_position: 1
+- lesson_1_indicator_matches_line_1: yes
+- p3_indicators_after_lesson_1: 27
+- lessons_that_can_be_written: 13
+- shortfall: 0
+- order_file_sha256: 9bdf99211515b566782ce62bb341d840658cb20343fe7ae5762a90b55d01e651
+- order_file_bytes: 986
+- order_file_lines: 28
+- order_file_sort_u_count: 28
+- order_file_ascii: yes (LC_ALL=C grep for a byte above 0x7F counts 0)
+- order_file_thai_chars: 0
+- order_file_in_repository: no
+- order_file_tracked: 0
+- independent_order_check: yes (a second script reads only the order file and checks a non-decreasing numeric key)
+- moved_line_control_detects: yes (two lines swapped in a scratch copy under ~/.cache; the independent check fails)
+- release_verify_exit: 0
+
+## Guards
+
+- THAI_GREP control (primary_template.html, HEAD, -c): 1
+- topics folder Thai count (every file): 0
+- track_files: 9
+- control_metadata_tracked: 1
+- mNN_package_tracked (m02 to m14 pattern): 0
+- handoff_path_tracked: 0
+- lesson-01.tsv: untouched
+- note: the plan text says the base commit lands before any change under ~/Desktop/handoff/. The brief merged both tasks into commit 2, so the order file was written before commit 2. The heading commit 830d2833 came first, before any file outside measure/.
+
+## MEASURE_AGENT_RESULT
+
+role: jr-green
+status: done
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 1: The batch harness and the indicator order [phase_base_sha: d4ede943]
+commits: 830d2833 (plan heading, phase base); commit 2 (plan base and pre-flight tasks, this log); commit 3 (records sha on the task lines)
+tests_run: lint base (npm run lint, one run): exit 1, list copied to this log; PROJECT_TSC: exit 0; PROJECT_TESTS base (CI=true npx vitest run, full, one run): exit 0, 254 files, 4594 tests; RELEASE_VERIFY: exit 0; ORDER_PREFLIGHT: labels above, control passed
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md; measure/runs/math_p3_book1_lessons_2_14_20261207/jr-green-p1-preflight-d4ede943.log; outside the repository: ~/Desktop/handoff/math-p3-b1/topics/p3-indicator-order.txt (new, untracked)
+plan_updates: Phase 1 heading; base task [x]; pre-flight task [x]
+known_failures: none in these two tasks. Lint exits 1 at the base with the 6 listed problems; that list is the base list of the card.
+handoff: Final HEAD is the commit 3 of this role. p3_indicators 28; p3_indicators_after_lesson_1 27; lesson_1_position 1; lessons_that_can_be_written 13; shortfall 0; order_file_sha256 9bdf99211515b566782ce62bb341d840658cb20343fe7ae5762a90b55d01e651; order_file_ascii yes; order_file_thai_chars 0; lesson_1_indicator_matches_line_1 yes. The release file lists the indicators in text order, so a lesson task must take the indicator from the order file, never from the release file order. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
