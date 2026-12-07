@@ -1,0 +1,140 @@
+# Lesson 2 log: Math Advantage P3 Book 1
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 2: Lessons 2 to 6 [phase_base_sha: 4e095dd4]
+role: jr-green on route claude-agent/sonnet#high (family claude, route run_id 8938)
+phase_base_sha: 4e095dd417746bded957e86e1c852ed5f601fff5
+role_base_sha: 4e095dd4
+lesson: 2
+look_verdict: none (the content review role of the phase owns it)
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+## Step 1: find the indicator
+
+- order_file_line_read: 2 (line number checked before the package was written)
+- topic_rows: 1
+- topic_list: ~/Desktop/handoff/math-p3-b1/topics/lessons-2-14.tsv (new, 1 line, outside the repository, 0 Thai, untracked)
+- topic_list_lines: 1
+- lesson_01_tsv: untouched
+- release_row_read: yes (read only; no write command and no fetch in the release repository)
+- row_scope_used: reading and comparing counting numbers up to the range limit of the row, place value, comparing signs, ordering
+- row_scope_not_used: rounding, estimating, operations, fractions, numbers above the row limit, money
+
+## Step 2: the English package
+
+- package_path: ~/Desktop/handoff/math-p3-b1/package/m02.json
+- package_sha256: ef712dce8a31af3438d36a701b2cfb21a68deb4673741279b867adbaa9cff89e
+- package_bytes: 25952
+- package_thai_chars: 0
+- package_non_ascii_bytes: 0
+- generator: scratch script outside the repository (~/.cache/math-p3-p2/build_m02.py); the package was never copied from another package
+- shape: 12 steps in the kind order of spec F2; bilingual fields with `th` first and a slot marker in every `th`
+- hint_words_per_marker: 2 to 8 (checked by script, 0 outside the range)
+- cast_used: 3 of the 7 allowed names (Tom, Lily, Mia); no other named child; no adult in the text
+- answers_checked_by_computation_and_by_hand: 24 of 24 correct (step 4: 3, step 5: 10, step 6: 1, step 7 model: 1, step 8: 6, step 10: 3)
+- language_model_answers_checked_by_reading: 3 of 3 correct (step 11)
+- answers_wrong: 0
+- check_item_answer_spread: a, b, c, a, b, c (step 8 items 1 to 6)
+- named_set_of_objects: given in the materials and student text for step 9 (cards) and step 10 item 3 (cards), and for step 6 (people)
+- defect_found_before_first_compile: 1 (step 3, paragraph 2, a digit count that the worked numbers contradict; found by the hand check; fixed before the first audit run)
+- art_notes: 3 forge briefs, each at 12 words or fewer per sentence (the F-P1-LANG-1 rule)
+
+### LANGUAGE_AUDIT (real packages folder, before the first compile)
+
+- run: `python3 -I ~/.cache/math-p3-audit/language_audit.py --packages ~/Desktop/handoff/math-p3-b1/package`
+- sentences_over_limit: 3 (exit 1)
+- imperatives_over_limit: 0
+- choices_over_limit: 0
+- hits_in_m01_json: 3 (the three forge briefs of lesson 1, the open finding F-P1-LANG-1)
+- hits_in_m02_json: 0
+- m02_only_run (scratch folder with m02.json alone): sentences_over_limit 0, imperatives_over_limit 0, choices_over_limit 0, exit 0
+
+### DUPLICATE_AUDIT (real packages folder, before the first compile)
+
+- run: `python3 -I ~/.cache/math-p3-audit/duplicate_audit.py --packages ~/Desktop/handoff/math-p3-b1/package`
+- first run: duplicate_whole_values 0, duplicate_sentence_runs_4plus 1 (a repeated art-note sentence in the learn picture brief, m01 against m02), exit 1; rewritten before any compile
+- final run: duplicate_whole_values: 0, duplicate_sentence_runs_4plus: 0, fixed_frames_listed: 4, exit 0
+- fixed frames (path, step id, item number, count; no frame text):
+  - warm-up prompt, count 2
+  - try-together prompt, count 2
+  - challenge prompt, count 2
+  - lesson-reflection prompts, item 3, count 2
+
+## Step 3: node tags
+
+- tags_in_package: indicator on all 12 steps, 1 glossary term on step 2, 1 standard on step 12
+- tag_source: the real snapshot only
+- INDICATOR_ORDER (right after the package was written): exit 0
+- lesson: 2 indicator_order: ok
+- indicator_order_result: pass
+
+## Step 4: package check
+
+- run: `cd dashboard && npx tsx scripts/check-math-package.ts ~/Desktop/handoff/math-p3-b1/package/m02.json --snapshot <snapshot> --release <release>`
+- steps: 12
+- unknown_ids: 0
+- thai_chars: 0
+- slots: 113
+- fails: 0
+- warns: 4
+- result: pass
+- exit: 0
+- warn_rows: style-match, style-fill, style-order, style-numbering (the four fixed not-applicable rows of debt item M1, the same 4 as lesson 1); 0 other style rows warn
+- style_rows_that_pass: words 8, paragraphs 4 of 35 to 60 words (47, 52, 43, 45 words), check 6 items with 3 options, language 3, reflection 3, pictures 3
+- RELEASE_VERIFY: exit 0, result ok, nodes_release 84, nodes_snapshot 84, sha256 ok, ids ok, label_check ok
+- PACKAGE_PATHS: package_exists: yes, package_bytes: 25952, package_tracked: 0, control probe on the track metadata file: 77 (above 0)
+- SLOT_LIST: written to ~/Desktop/handoff/math-p3-b1/slots/m02.txt, exit 0
+- slot_list_lines: 113 (equals the slots label)
+- slot_list_non_ascii_bytes: 0
+- slot_list_thai_chars: 0
+- slots_independent: 113 (a scratch python3 -I count of the bilingual objects of the real JSON)
+- INDICATOR_ORDER (again, as the gate of this step): exit 0, lesson: 2 indicator_order: ok, indicator_order_result: pass
+- handoff_folder_thai_counts (package, topics, slots): every file 0
+
+## Step 5: compile and hand over
+
+One heavy-run job (a `set -e` scratch script, ~/.cache/math-p3-p2/run-print.sh). Ghostscript ran with TMPDIR=/tmp.
+
+- render exit: 0 (pages: 11)
+- make-pdfx exit: 0 (PDF/X-1a:2001, 3 fonts)
+- make_pdfx_check_exit: 0
+- repeat render exit: 0 (pages: 11)
+- pages: 11
+- pages_pdfx: 11
+- pages_repeat: 11
+- page_size_ok: yes (11 of 11 pages within 2 pt of 595.28 x 807.87 pt, read with -f 1 -l 11)
+- chrome_type3: 0
+- pdfx_type3: 0
+- pdfx_fonts_embedded: yes
+- title_ok: yes
+- titles_expected: 12
+- titles_found: 12
+- titles_in_order: yes
+- key_heading_count: 0
+- thai_chars: 0
+- pdf_node_ids: 0
+- answer_reference_slots: 21
+- printable_slots: 92 (113 less 21)
+- th_markers_pdf: 92
+- th_markers_equal_printable_slots: yes
+- repeat_text_equal: yes
+- repeat_pages_equal: yes
+- pdf_paths_in_repo: 0
+- port_3127_closed: yes (no listener before the job and after the job)
+- entity_leaks_in_pdf_text: 0 (the sign characters print as characters)
+- pdf_path: ~/Desktop/handoff/math-p3-b1/pdf/Math-Advantage-P3-Book-1-Lesson-2_PDFX-1a.pdf
+- pdf_sha256: f80f0bed1afddfa12791468b96d3f5b231c8d3a34cb4cc3b4e319b6896c2059f
+- pdf_bytes: 426507
+- pdf_pages: 11
+- chrome_pdf: ~/Desktop/handoff/math-p3-b1/pdf/chrome/m02.pdf, sha256 90cdd537a247a6a2371baa16ac0c6cfdc7c4d51bd8a83a39c5c605e3527600bb
+- repeat_pdf: ~/Desktop/handoff/math-p3-b1/pdf/chrome/m02-repeat.pdf, sha256 97d7a1f15d34d90d94de54982d83249df2a1615fdc20a5b1a41626f82614e385
+- PDF_PATHS: pdf_exists: yes, pdf_bytes: 426507, pdf_tracked: 0, control probe with the track folder name: 14 (above 0)
+- fix_rounds_used: 0 (every label held on the first compile)
+- changed_pages: not applicable (no fix round)
+- look_verdict: not given by this role; no look check file written
+
+## Process notes
+
+- The renderer files held no diff: this task changed no file outside measure/ and ran no renderer fix.
+- The package, the slot list, the topic list and the PDFs stay in ~/Desktop/handoff/math-p3-b1/. No tracked file holds them.
+- Nothing was published and nothing was pushed.
