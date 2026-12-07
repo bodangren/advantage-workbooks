@@ -41,7 +41,15 @@ repeat_pages_equal: yes
 pdf_paths_in_repo: 0
 port_3127_closed: yes (no listener before the run and after the run)
 
-## Label not met as written: th_markers_equal_slots
+## Decision (2026-12-07)
+
+Orchestrator option (a). The expected value of `th_markers_equal_slots` is the `slots` label (113) minus the answer-reference slots (21), so 92. The PRINT_COMPILE row of plan.md now states this rule. The render, the package and the spec did not change.
+
+`th_markers_equal_slots: yes (92 printed = 113 slots minus 21 answer-reference slots)`
+
+Task status: Print compile `[x]`. Print-records commit: e27322ca.
+
+## Label corrected by decision: th_markers_equal_slots
 
 | Label | Value | Result |
 |---|---|---|
@@ -79,3 +87,16 @@ No render, partial, CSS, print script or package change was made. No commit to t
 ## Facts changed (company-facing)
 
 none
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: math_p3_b1_lesson1_20261205
+phase: Phase 2: Lesson 1 in English with the Thai slots marked, the print and the look check [phase_base_sha: b4c42a13]
+commits: e27322ca (print records); this commit (plan and log, decision)
+tests_run: PRINT_COMPILE: render exit 0; PDF/X-1a exit 0; PDF/X-1a --check exit 0; repeat render exit 0. Labels hold; th_markers_equal_slots yes (92 printed = 113 slots minus 21 answer-reference slots).
+files_changed: measure/tracks/math_p3_b1_lesson1_20261205/plan.md; measure/runs/math_p3_b1_lesson1_20261205/jr-green-p2-print-8a7d19b1.log
+plan_updates: Print compile [x] with the PDF/X-1a path, sha256, 11 pages, labels, log path and print-records commit e27322ca. PRINT_COMPILE row: th_markers_equal_slots rule corrected by orchestrator decision.
+known_failures: none
+handoff: PDF/X-1a ~/Desktop/handoff/math-p3-b1/pdf/Math-Advantage-P3-Book-1-Lesson-1_PDFX-1a.pdf, sha256 7c104e4c2958b77eef0067596a21fe01321a4db4954497a8923889c8005b92c7, 11 pages. Chrome PDF ~/Desktop/handoff/math-p3-b1/pdf/chrome/m01.pdf, sha256 02ece3c5404cbf7686e67d78809f4e4f83261dfbdf79fc833ffc9b60fe46c4d3. Look-check images: ~/.cache/math-p3-look/page-01.png to page-11.png (11 images). Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
