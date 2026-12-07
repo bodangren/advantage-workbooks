@@ -246,7 +246,7 @@ Step 1 takes the indicator of the order file of the pre-flight task. When the pr
   - Findings, non-blocking, for the review pass: F-P4-LANG-1 and F-P4-REP-1 (lesson 6 control: an 11-word safety line, and an evidence frame equal to lesson 5); F-P4-DUP-2 (5 repeats across lessons 7 to 10). Log section 11.
   - The publication gate (Task R2hqbW5pYmI1YUxKRU52Sw) stays open. Nothing here closes it.
 
-## Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: <sha>]
+## Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
 
 **Note 2026-12-07.** The risk of this phase is `high`, as `test-strategy.md` section 1.2 holds.
 
