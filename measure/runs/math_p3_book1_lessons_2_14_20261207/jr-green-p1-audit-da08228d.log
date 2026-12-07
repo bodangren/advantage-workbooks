@@ -1,0 +1,151 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: provisional
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 1: The batch harness and the indicator order [phase_base_sha: d4ede943]
+commits: none yet
+tests_run: none yet
+files_changed: none yet
+plan_updates: task marked [~]
+known_failures: none
+handoff: provisional block; final block is the last block of this file
+END_MEASURE_AGENT_RESULT
+
+# Math P3 audit scripts and controls (Phase 1 audit task, route run_id 8933)
+
+Role base: da08228d (verified with `git rev-parse HEAD`).
+Phase base: d4ede943 (immutable). Red change inside phase range: yes
+(`git log d4ede943..HEAD` holds the Red commit fe2431bf and the Green
+commit 80ac5763 of the batch harness round).
+`git status --short` before edits: only other-owner dirty paths, none
+touched by this role (primary_v2 look logs, storytime runs, video
+render script, dashboard/AGENTS.md, dashboard/raw.json, --help,
+-.png, spec-review json/log files). This role stages only plan.md and
+this log.
+
+## Sources read (Thai filter first, count 0 each)
+
+- measure/anti-patterns.md
+- measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md
+- measure/tracks/math_p3_book1_lessons_2_14_20261207/spec.md
+- measure/tracks/math_p3_book1_lessons_2_14_20261207/test-strategy.md
+- measure/archive/math_p3_b1_lesson1_20261205/spec.md (section c)
+- dashboard/lib/math/package.ts (schema paths of English text)
+- dashboard/__tests__/fixtures/math-fixtures.ts (synthetic package shape)
+
+Never opened: mastery-advantage, handoff, real packages, snapshots,
+slot lists, order files, PDFs, page images, Primary lessons, week
+files, primary_template.html, lesson-package/checks.ts.
+
+## Limits used (spec.md F7, archived lesson 1 spec section c)
+
+- sentence: 12 words or fewer
+- instruction (imperative): 10 words or fewer
+- choice: 6 words or fewer
+
+## Extraction contract (from dashboard/lib/math/package.ts)
+
+Every `en` value, plus `meta.title`, key-words `word`, picture
+`forge_brief`. Instruction fields: `prompt`, `claim_frame`,
+`evidence_frame`, `reasoning_frame`, entries of a `steps` array.
+Choice fields: option texts under `options`. All else: sentences.
+
+## Frame contract conflict (plan vs strategy) and resolution
+
+- plan DUPLICATE_AUDIT row: frames list by count and step name.
+- strategy P1-D16: frames list by path and count only.
+- Resolution: follow the plan row; each frame line holds path, step
+  name and count, which also satisfies the strategy form.
+
+## Scripts (outside the repository)
+
+- ~/.cache/math-p3-audit/language_audit.py
+  sha256: 9c3f7616318d2490a81d8ba1dbc24dc4383bd5cb3691c92aa1e2dab35f448544
+- ~/.cache/math-p3-audit/duplicate_audit.py
+  sha256: b14bbea02bce3ecc7c8d6b18f5b49902223f6795d1b13cda736a44c4ee6bcf07
+- ~/.cache/math-p3-audit/log_copy_scan.py
+  sha256: c6c6164af89b402f0c9226e3b6e4cf7f1690f97c2425d4b8548449af1758cf28
+
+Shared rules: `python3 -I`, standard library only, `--packages`
+folder of mNN.json files, `key: value` ASCII output, file names and
+line numbers only, never text. Exit 0 pass, 1 hit, 2 usage/file error.
+Duplicate whole-value scope: strings of 4 or more words. Fixed frame:
+same text at same JSON path in 2 or more packages; path uses the step
+`id` and the item `id`/`slot_id` where present, so the step name
+shows. Whole-value hits take precedence over sentence runs. Log scan:
+6-word runs, punctuation-insensitive, case-insensitive; hits count
+files with a non-frame run; frame-only files count separately.
+
+## Stub-first proof (strategy 5.2 step 2)
+
+Stub scripts print zero labels and exit 0. Controls that fail their
+expected value against the stub (the controls can trip):
+
+- CL2 stub: sentences 0, exit 0 (expected 1, exit 1): FAIL as expected
+- CL4 stub: imperatives 0, exit 0 (expected 1, exit 1): FAIL as expected
+- CL5 stub: choices 0, exit 0 (expected 1, exit 1): FAIL as expected
+- CD2 stub: sentence runs 0, exit 0 (expected above 0, exit 1): FAIL
+- CD3 stub: whole values 0, exit 0 (expected 1, exit 1): FAIL
+- CS1 stub: files scanned 0 (expected above 0): FAIL
+- CS2 stub: hits 0, exit 0 (expected 1, exit 1): FAIL
+- CX1 stub no-arg and missing-folder: exit 0 (expected 2): FAIL
+- CL1, CL3, CD1, CD4, CS3, CS4 stubs match their zero expectations.
+
+Stub outputs: 0 sentinel copies, 0 non-ASCII bytes.
+
+## Control proof with real scripts (strategy 5.2 step 3)
+
+Synthetic ASCII packages in ~/.cache/math-p3-audit/controls/, ids of
+the grammar math.test. only. Control text holds the sentinel word;
+every script output below holds 0 copies of it and 0 non-ASCII bytes.
+
+- CL1 lang-clean: sentences 0, imperatives 0, choices 0, exit 0
+- CL2 lang-sentence: sentences_over_limit 1, exit 1
+- CL3 lang-boundary (12 words): all labels 0, exit 0
+- CL4 lang-imperative (11 words): imperatives_over_limit 1, exit 1
+- CL5 lang-choice (7 words): choices_over_limit 1, exit 1
+- CD1 dup-clean: whole 0, sentence 0, frames 0, exit 0
+- CD2 dup-sentence: duplicate_sentence_runs_4plus 1, exit 1
+- CD3 dup-whole (5 words): duplicate_whole_values 1, exit 1
+- CD4 dup-frame: fixed_frames_listed 1, others 0, exit 0
+  frame line: lesson.steps.warm-up.prompt.en step warm-up count 2
+- CS1 real roots, no extra root: files_scanned 18, hits 0, exit 0
+- CS2 extra root with 6-word run: files_scanned 6, hits 1, exit 1
+  hit: scratch-roots/hit.log line 1
+- CS3 extra root with 5-word run only: hits 0, exit 0 (boundary)
+- CS4 no extra root: files_scanned 4, hits 0, exit 0
+- CX1: no argument exit 2; missing packages folder exit 2;
+  unreadable scan root exit 2
+
+Control file sha256 (18 files): dup-clean/m02 d4de409d...;
+dup-clean/m03 396af45d...; dup-frame/m02 17daf62c...; dup-frame/m03
+d6bdbb90...; dup-sentence/m02 cc1bdac5...; dup-sentence/m03 490968dd...;
+dup-whole/m02 74554a21...; dup-whole/m03 73c1126a...; lang-boundary
+1f3f8d68...; lang-choice 2b6fc5ba...; lang-clean eeaa2680...;
+lang-imperative 97d618b9...; lang-sentence 0debdc68...; scan-pkgs
+fc6ef508...; clean.log 420682b9... (both folders); hit.log 7d67092e...
+Full values recorded in the shell history of this session; prefixes
+above disambiguate each file.
+
+No real package held, handoff folder never read. Real runs happen in
+the lesson tasks and the phase verification tasks on a Claude route.
+
+## Hygiene checks on every captured output
+
+- sentinel count (`zebracontrol`): 0 in all proof outputs
+- non-ASCII bytes: 0 in all proof outputs
+- The one tracked copy of the sentinel word is the pre-existing
+  strategy definition, not a control leak.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 1: The batch harness and the indicator order [phase_base_sha: d4ede943]
+commits: records commit (plan.md and this log, commit 1); plan-evidence commit (plan.md only, commit 2)
+tests_run: 14 audit controls CL1-CL5 CD1-CD4 CS1-CS4 CX1, stub-first trip proof, sentinel and ASCII checks on all outputs
+files_changed: ~/.cache/math-p3-audit/language_audit.py, ~/.cache/math-p3-audit/duplicate_audit.py, ~/.cache/math-p3-audit/log_copy_scan.py (new, outside repository); measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md (task mark); this log (new)
+plan_updates: task The audit scripts marked [x] with Code commit and Records commit evidence
+known_failures: none
+handoff: Final HEAD is the plan-evidence commit (commit 2), directly after the records commit. Scripts and sha256: language_audit.py 9c3f7616..., duplicate_audit.py b14bbea0..., log_copy_scan.py c6c6164a..., all under ~/.cache/math-p3-audit/. Control result: 14 of 14 controls hold their expected labels and exit codes; stub-first trip recorded; outputs hold 0 package strings and 0 non-ASCII bytes. Plan/strategy frame-listing conflict resolved for the plan row (path, step name and count). Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
