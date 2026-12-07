@@ -1,0 +1,89 @@
+# Content review, Phase 2 (lessons 2 to 6): Math Advantage P3 Book 1
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 2: Lessons 2 to 6 [phase_base_sha: 4e095dd4]
+role: review-b (content review and look verdict), route claude-agent/sonnet#xhigh, route run_id 8961
+phase_base_sha: 4e095dd4
+role_base_sha: not named in the brief; the diff base is the phase base 4e095dd4
+audited_head_sha: a469674495131cd8ab6b8f14f00fa7388e786c26 (a4696744); git rev-parse HEAD at the start equals it
+result_json: measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p2.json
+look_check_files: look-check-lesson-2.md to look-check-lesson-6.md in the same folder
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+## Verdict
+
+- status: fail (1 open Blocker)
+- blocking_found: 1
+- blocking_open: 1
+- major: 6
+- nit: 12
+- retry_recommendation: retry_implementation
+- changed_pages: lesson 2 none; lesson 3 none; lesson 4 none; lesson 5 none; lesson 6 none (first pass)
+
+## Blocking finding
+
+- F1 [Blocker] lesson 4, step 10 (challenge), item 3, path lesson.steps[9].items[2]: the answer reference is wrong, because the item text makes both bars fully colored. Machine check: 6/6 equals 5/5. The Thai hint of the item also disagrees with the text.
+
+## Major findings (debt rows)
+
+- F2 lesson 4, step 10, item 1: no stated numerator limit; 1 answer inside the row limit, 3 answers without it. Fix it in the same round as F1.
+- F3 lessons 3 and 4: fractions print on one line with a slash; the text uses top and bottom.
+- F4 lesson 5, step 3, paragraph 3 (page 3): the box sign splits across two lines; an equation also breaks.
+- F5 lesson 5, step 10, item 3: the Thai hint has a wrong meaning.
+- F6 lesson 5, step 8, item 6: the Thai hint names the answer value.
+- F7 lesson 5, step 9, item 1: an instruction of 12 words with two ideas.
+
+## Nit findings (debt rows)
+
+F8 imperatives of 11 words (lesson 2 step 4 item 3; lesson 6 step 9 item 1). F9 passive forms (lesson 3 steps 1, 4, 5, 8; lesson 4 step 10 item 3). F10 ASCII x in lesson 6. F11 equations break at a sign (lesson 5 page 2; lesson 6 pages 3 and 8). F12 layout notes (splits, lone labels, double rule on page 10 of lessons 4, 5, 6, write space 12 mm, pages above 80 words). F13 lesson 2 compare definition. F14 lesson 5 rule precision. F15 lesson 6 equal-sharing stories (record, no defect). F16 game rule gaps (lessons 3 to 6). F17 picture brief notes (lessons 2 and 5). F18 check answer positions a, b, c, a, b, c. F19 Thai hint notes (lessons 5 and 6).
+
+## Checks by item of the brief
+
+1. Math correctness: every graded answer of lessons 2 to 6 recomputed by hand; machine check on lesson 5 (13 items), lesson 6 (13 items), lesson 4 (10 items) and lesson 2 comparisons. 1 wrong reference (F1), 1 ambiguous item (F2). Check items: exactly one right option in each. No false statement in any Learn paragraph, key word or model answer.
+2. Fit to the row: no statement outside its row; 0 hits for division wording in lesson 6 and for any sign of the next row in lessons 2 to 5.
+3. Shape: 12 steps in kind order; 113 slots; 8 words, 4 paragraphs, 10 practice items, 6 check items, 3 language questions, 3 reflection prompts, 3 pictures in each lesson; every graded item holds its reference.
+4. Language sample (sentences, all 12 steps): lesson 2, 166; lesson 3, 178; lesson 4, 202; lesson 5, 198; lesson 6, 196. Over 12 words: 0. Choices over 6 words: 0. Imperatives over 10 words: F7 and F8. Passive: F9. Project audit: lessons 2 to 6 give 0, 0, 0; the 3 hits are in lesson 1 (F-P1-LANG-1).
+5. Thai slot markers: 113 slots in each lesson; every th holds a marker of 2 to 8 words; hint defects F5, F6, F19 and the hint part of F1.
+6. Pictures: 3 per lesson with slot id, step, caption and English brief; no file key; cast limited to the 7 names; F17 holds art notes only.
+7. Thai and symbols: 0 Thai code points in each package and each PDF text; 0 non-ASCII bytes; no file, audio or media key; print of the signs judged in F3, F4, F10 and F11.
+8. Tags: all tags fit their steps; no better tag exists in the release (13 concept nodes, none for fractions, compare or product).
+9. Cross-lesson: 15 pairs of lessons 1 to 6; shared whole values 0; shared sentences of 5 or more words 0; duplicate_audit gives 0, 0 and 4 fixed frames.
+10. Look check: 55 pages viewed (11 per PDF, lessons 2 to 6). pages 11 and pages_listed 11 in each file. blocking_open 0 in each file. Rule 9: not applicable in each file. notes_open: lesson 2, 11; lesson 3, 11; lesson 4, 9; lesson 5, 10; lesson 6, 10.
+- A2 (consent-blind publish gate): not applicable; no draft to published flip in this scope.
+- A6 (registry overstatement): not applicable; this role claims no resolved security state.
+- Security applicability: not applicable to this phase. The diff from the phase base holds only measure/ paths, so no input, auth, tenant, secret or migration surface changed.
+
+## Commands
+
+- git rev-parse HEAD; git diff --name-only 4e095dd4 a4696744 with a filter for the 3 frozen renderer paths (0 changed)
+- LC_ALL=C.UTF-8 grep -cP for the Thai range and for non-ASCII on 5 packages, 5 PDF text layers and the 6 files written by this role (every count 0)
+- python3 -I inline readers (shape, language, hints, tags, answers, cross-lesson); python3 -I of duplicate_audit.py and language_audit.py; python3 -I of log_copy_scan.py over the 6 files written by this role (log_copy_hits 0)
+- pdftoppm -r 110 -png for 5 PDFs; the read tool on 55 images; pdftotext -layout for text, word counts and key-heading counts; sha256sum of 5 PDFs and 5 packages (PDF values equal the lesson task records)
+
+## Tests
+
+No test file ran. This role is report only. The gates it read are the lesson logs of the 5 lessons.
+
+## Notes for the orchestrator
+
+- The task line was not marked [~] in plan.md, because the brief forbids a plan change.
+- The one fix round (spec (e)) covers F1 and F2, and the Thai hint of F1. After the fix round this role reads every page of lesson 4 again, writes look-check-lesson-4.md again and records changed_pages.
+- F3 to F19 go to measure/tech-debt.md. Keep that file at 50 lines or fewer.
+- No push. Task R2hqbW5pYmI1YUxKRU52Sw stays open.
+
+### Facts changed (company-facing)
+
+None.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 2: Lessons 2 to 6
+commits: none
+tests_run: none (content and look review only); looked at 55 page images; project language and duplicate audits and the log copy scan ran with counts as in the log
+files_changed: measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p2.json, measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p2.log, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-2.md, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-3.md, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-4.md, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-5.md, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-6.md
+plan_updates: none
+known_failures: verdict fail; 1 open Blocker F1 (lesson 4, step 10, item 3, wrong answer reference); 6 Major (F2 to F7); 12 Nit (F8 to F19); look rules hold 0 open blocking in lessons 2 to 6; look check of lesson 4 is written again after the fix round
+handoff: Route F1 and F2 (lesson 4 step 10 items 3 and 1, with the Thai hint of item 3) to Green for the one fix round. Green reruns PACKAGE_CHECK, SLOT_LIST, INDICATOR_ORDER and PRINT_COMPILE for lesson 4 only. Then this role reads all 11 pages of the new lesson 4 PDF and writes look-check-lesson-4.md again. Lessons 2, 3, 5 and 6 need no fix. Send F3 to F19 to measure/tech-debt.md. F4 and F6 fit the lesson 5 text and hint, so Green can fix them in the same round if the orchestrator allows it. No product question is open. No push.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,102 @@
+# Spec review (plan check), round 2: Math Advantage P3 Book 1, lessons 2 to 14
+
+- Track: math_p3_book1_lessons_2_14_20261207
+- Route: claude-agent/sonnet#xhigh, run_id 8878, role spec-review
+- Gate baseline (role_base_sha): b5fa64e35fb5b7812248e5ba4a758709235151eb. Round 1 audited e5ce3dc0.
+- audited_head_sha: c40bf59dccd143a964f83cc0967a694ee1fc73af. HEAD equals it at the start and at the end.
+- Delta read: git diff e5ce3dc0 c40bf59d (spec.md, plan.md, metadata.json, build-spec-fix.log).
+- Result JSON: measure/runs/math_p3_book1_lessons_2_14_20261207/spec-review-c40bf59d.json
+- Round 1 files are unchanged.
+- Verdict: fail. 3 Blockers, 3 Majors, 5 Nits. No test ran.
+
+### What this track proposes
+
+This track writes 13 more lessons, 2 to 14, of Math Advantage P3 Book 1 as English packages in the lesson 1 shape: 12 fixed steps, bilingual fields with a [TH: hint] marker, answer references and 3 placeholder pictures. Lesson N takes the Nth P3 indicator in a defined strand order, passes the package check, compiles to its own PDF/X-1a with the frozen Math renderer, and gets a look check over every page from the independent content review role of its phase. Phase 1 adds a Math batch script with plan, print, list and order modes, and a Red and Green test for the Nth indicator rule, the file number rule and the refusals. Audit scripts for language, duplicates and copied log text guard the lesson text. Real packages, lists and PDFs stay in the internal handoff folder, and nothing is pushed.
+
+### How the current system works, per this spec
+
+Lesson 1 exists. It fixed the Math shape, the package schema, the checker, the single lesson print script and the v2 renderer, which already prints the v2 look. The checker takes a package with --snapshot, --release, --slots and --json, and the print script needs an --out path outside the repository. The Science batch script has an order mode, but it accepts a package whose file number differs from its lesson number. No Math batch script exists, and the audit scripts of this plan do not exist yet. The release data stays in the handoff folder because the repository is public.
+
+### Status of the round 1 findings
+
+| Id | Round 1 level | Round 2 status | Evidence |
+|---|---|---|---|
+| F1 | Blocker | fixed | Fact F1 and the Overview say 28 lessons for P3 and P4 together, with no per-book split. The out of scope line reads "The rest of Math P3 Book 1 after lesson 14". No "28 each" text remains. |
+| F2 | Blocker | fixed | The control uses dashboard/__tests__/fixtures/math-fixtures.ts. git grep -c with the lookahead pattern gives 7 at c40bf59d. |
+| F3 | Blocker | fixed | The second clause scans the runs folder and the track folder, with the release id ERE and the lookahead pattern. Both exit 1 with no output at HEAD. track_files over both folders is 5. Spec (g) names the runs folder. |
+| F4 | Major | open, raised to Blocker | The strand order key is defined and the control exists, but the control runs a script that lands later, and it trips only for line 1 (finding F4 below). |
+| F5 | Major | fixed | The spec and the Red and Green tasks name the export, the modes, --dry-run and the exit codes of line 30 of the Science script. |
+| F6 | Major | partly fixed, open | The owner is the content review role of each phase. Stale references remain (finding F6 below). |
+| F7 | Major | fixed | The PDF probe gives 0 at HEAD. The control with the track folder name gives 5. |
+| F8 | Major | partly fixed, open, raised to Blocker | Labels, limits and controls exist. The scripts do not exist and no task writes them (finding F8 below). |
+| F9 | Major | fixed | The final acceptance says Route: Claude, with the non-Claude families excluded. |
+| F10 | Nit | fixed | PACKAGE_CHECK expects a slots count above 0. |
+| F11 | Nit | fixed | Lesson step 1 holds topic_rows: 1. |
+| F12 | Nit | fixed | The INDICATOR_ORDER row and step 3 require the ok line for the lesson of the task. |
+| F13 | Nit | partly fixed, open | The spec is right. metadata.json still says "ranked in measure/portfolio.json". |
+| F14 | Nit | fixed | No "safety" word remains in plan.md or spec.md. |
+| F15 | Nit | fixed | The review results are review-content-p2, p3 and p4 (json and log). Each base task names ra-quota pick green. |
+| F16 | Nit | fixed | Spec (e) names the rules file and rule 9. |
+| F17 | Nit | fixed | Spec and plan say that the print mode has no unit test and that PRINT_COMPILE is its proof. |
+
+### Findings
+
+Blockers:
+
+- F4 [Blocker] plan.md Gate commands, ORDER_PREFLIGHT Control; plan.md Phase 1 pre-flight task: PARTLY FIXED. The strand order key is now defined in spec.md, and the control has a sort -u count and an ASCII check. The third part of the control runs INDICATOR_ORDER, but make-math-lessons-pdf.ts lands in the Green round, after the pre-flight task. The text says 'one line moved', but only m01.json exists at that time, so only a move of line 1 trips the control. Rationale: a control that cannot run or cannot trip gives no proof for the order file. Fix: keep the sort -u and ASCII parts in the pre-flight task. Run the moved line control in the Phase 1 verification task, after Green, with lines 1 and 2 swapped.
+- F8 [Blocker] plan.md Gate commands, LANGUAGE_AUDIT, DUPLICATE_AUDIT and LOG_COPY_SCAN: PARTLY FIXED. Labels, limits and controls now exist. The three scripts stand at ~/.cache/math-p3-audit/, but that folder does not exist, and no task of the plan writes the scripts. LOG_COPY_SCAN has no run line, and its control file lies outside the folders that the scan reads. Rationale: lesson step 2, lesson step 5 and every verification task call these scripts, so the first role that runs one stops, or it writes its own variant. Fix: add one Claude task in Phase 1 that writes the three scripts, gives LOG_COPY_SCAN a run line with an extra path argument, runs the controls, and records the sha256 of each script in the log.
+- F18 [Blocker] spec.md The lesson list and the internal topic list, Strand order bullet: The text cites measure/archive/math_p3_b1_lesson1_20261205/spec.md lines 118-119 for 'the release holds three strands'. Those lines hold checker rows (release-verify and the style rows). The strands are fact F12, at line 37 of that file. Rationale: a wrong cited line is a wrong cited fact. The author copied the line numbers of the Mastery source that F12 cites. Fix: cite line 37 for the strands and line 38 for the first standard.
+
+Majors:
+
+- F6 [Major] plan.md The lesson task template, the verification tasks of Phases 2 to 4 and the 13 lesson task lines: PARTLY FIXED. The look verdict owner is now the content review role in spec (e), in LOOK_CHECK and in the three review tasks, and each review task reads every page. Stale text remains: the paragraph after step 5 says that the lesson log holds the look check labels; each verification task reads the look check path 'from the log lesson-NN.log'; each lesson task line still lists the look check file as a path of the writer. Rationale: the writer cannot write look labels, and the lesson log exists before the review. A role can follow the old text and give the verdict. Fix: remove the look labels from the lesson log paragraph, read the look path from the review log, and name the look check file as a path of the review role.
+- F19 [Major] plan.md The content review fix round tasks; spec.md requirement (e): Each fix round task has the green pick. It 'looks at the changed pages and updates the look check file'. LOOK_CHECK says the review role owns the verdict and that the look check reads every page, also after a fix round. Rationale: the role that changed the pages now gives the verdict on them, and it reads only the changed pages. Fix: the review role of the phase reads every page again after the fix round and updates the look check file, or the spec names the fix round role as the owner.
+- F20 [Major] plan.md Gate commands, LOG_COPY_SCAN; plan.md Routes and Logs rules: The Logs rule and the LOG_COPY_SCAN row say that every role runs the scan before a commit that holds a log. The row says Claude route, and the plan says that a non-Claude role never opens a real package or a handoff folder. The roles with Route: any (the base tasks, Red, Green, the memory task, the review pass, the closeout) can be on a non-Claude route. Rationale: two rules contradict, and a non-Claude role cannot follow the first one. The phase verification task runs the scan over the phase, so the risk is low, and the level is Major. Fix: say that the orchestrator runs the scan on a Claude route for the logs of non-Claude roles.
+
+Nits:
+
+- F13 [Nit] metadata.json deviation_notes: PARTLY FIXED. spec.md names the PM card as the source and says that no measure/portfolio.json exists. metadata.json still says that the outcome is 'ranked in measure/portfolio.json'. Rationale: spec.md and metadata.json disagree. Fix: use the spec wording in metadata.json.
+- F21 [Nit] plan.md Gate commands, RELEASE_LEAK_CHECK Controls: The scratch file control for the th-primary pattern uses git grep, which cannot read a file outside the repository (the error says 'is outside the directory tree'). The regex works: grep -cE gives 1 on a made-up id. An in-repo control exists: the same pattern with -c on measure/archive/math_p3_b1_lesson1_20261205/spec.md gives count 2. Rationale: the role must find the command form alone. Also, a text that quotes the id grammar with a dot after th-primary trips the clause, so test-strategy.md must not quote it.
+- F22 [Nit] plan.md Gate commands, RELEASE_LEAK_CHECK first clause: The first clause has no control. The same patterns without the exclude part give hits over the track folder (counts 1, 3 and 5 at HEAD). Rationale: a clause that prints nothing cannot show that it works. Fix: add that probe as the control.
+- F23 [Nit] spec.md The lesson list and the internal topic list, Strand order bullet; plan.md DUPLICATE_AUDIT and LOG_COPY_SCAN: Comprehension gap: 'standard order' and 'row order' name no key (code order or release listing order). The plan counts 'a listed fixed frame' in two rows but lists none. Rationale: the pre-flight role and the audit scripts each choose the key and the frame list alone.
+- F24 [Nit] plan.md Routes, families; plan.md Phase 4 final acceptance task: The final acceptance now needs a Claude route, and no acceptance route may use the family of Red or Review A. The Red and Review A picks are Route: any, so a Claude pick for one of them leaves the acceptance with no route. Rationale: the step then waits with no way out. Fix: state that the Red and Review A picks exclude the Claude family, or name the rule for the case.
+
+### Checks that passed in round 2
+
+1. RELEASE_LEAK_CHECK at c40bf59d. The first clause exits 1 with no output. content/math and content-internal list nothing. The release id ERE and the lookahead pattern over the runs folder and the track folder both exit 1. The lookahead control on math-fixtures.ts gives 7. The ERE gives 0 on math-fixtures.ts, so the author's note is right, and the regex gives 1 on a made-up id.
+2. PDF_PATHS. The probe gives 0 at HEAD, and its control gives 5, so it can trip.
+3. THAI_GREP at c40bf59d exits 1 with no output. Both round 2 files hold 0 Thai code points.
+4. New rows against the tools. The PACKAGE_CHECK row matches the checker labels. The audit rows name labels, limits and controls. They rest on scripts that do not exist (F8).
+5. Look verdict move. Phases 2, 3 and 4 each have a content review task that reads every page of every PDF of the phase and writes look-check-lesson-N.md. The review results have the names review-content-p2, p3 and p4. The look verdict has no owner conflict in spec (e) and in LOOK_CHECK. The stale text is in F6, and the fix round is in F19.
+6. Counts. plan.md holds 35 task lines and 1 [b] line. metadata.json says 35. No task line was added or removed in the fix commit.
+7. Phase 1. The Red task and the Green task still hold the order mode, the file number check in plan, print and order mode, the 1 MiB limits, the refusal of a repository output path in plan and print mode, and exit codes 2 and 1.
+8. Leftovers. No '28 each', no deferred:pm, no 'safety' word and no fixed model name remain. The [b] owner is deferred:public Task R2hqbW5pYmI1YUxKRU52Sw.
+9. Board. measure/tracks.md has no diff between e5ce3dc0 and c40bf59d.
+
+### Commands
+
+- git rev-parse HEAD; git diff --stat and git diff e5ce3dc0 c40bf59d over the track files
+- RELEASE_LEAK_CHECK clauses and controls with git grep at HEAD; grep -cE on stdin for the scratch control; git ls-tree and git ls-files counts
+- THAI_GREP over the plan path list at HEAD
+- grep for leftovers in the track files; grep -cE for task lines (35); sed on make-science-lessons-pdf.ts line 30 and the archived Math spec lines 37, 38, 118, 119; ls of ~/.cache/math-p3-audit (absent)
+
+### Tests
+
+No test ran. The role is report only and the card has no code yet.
+
+### Facts changed (company-facing)
+
+None.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: track setup
+commits: none
+tests_run: none (plan check only); guard probes at c40bf59d: RELEASE_LEAK_CHECK clauses exit 1 and the lookahead control gives 7; PDF probe 0 with control 5; THAI_GREP exit 1; task count 35 equals metadata.json
+files_changed: measure/runs/math_p3_book1_lessons_2_14_20261207/spec-review-c40bf59d.json, measure/runs/math_p3_book1_lessons_2_14_20261207/spec-review-c40bf59d.log
+plan_updates: none
+known_failures: verdict fail; round 1 F1, F2, F3, F5, F7, F9, F10, F11, F12, F14, F15, F16, F17 fixed; open Blockers: F4 (ORDER_PREFLIGHT control runs a script that lands in the Green round and trips only for line 1), F8 (the three audit scripts do not exist, no task writes them, LOG_COPY_SCAN has no run line), F18 (strand order cites lines 118-119 of the archived spec, which hold checker rows); open Majors: F6, F19, F20; open Nits: F13, F21, F22, F23, F24
+handoff: This was the one allowed re-review. The remaining Blockers and Majors go to the user for the Accepted Risks decision, or to the author for one more fix commit. Each fix is a short text change. F18: cite line 37. F4: move the moved line control to the Phase 1 verification task and swap lines 1 and 2. F8: add one Phase 1 Claude task that writes the three scripts and records their sha256. No push.
+END_MEASURE_AGENT_RESULT

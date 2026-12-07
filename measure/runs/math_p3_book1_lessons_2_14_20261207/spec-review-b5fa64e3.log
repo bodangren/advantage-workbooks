@@ -1,0 +1,87 @@
+# Spec review (plan check), round 1: Math Advantage P3 Book 1, lessons 2 to 14
+
+- Track: math_p3_book1_lessons_2_14_20261207
+- Route: claude-agent/sonnet#xhigh, run_id 8874, role spec-review
+- role_base_sha (baseline): b5fa64e35fb5b7812248e5ba4a758709235151eb
+- audited_head_sha: e5ce3dc085ea0cc6f43487bbea42e79447d7b604. HEAD equals it at the start and at the end.
+- Result JSON: measure/runs/math_p3_book1_lessons_2_14_20261207/spec-review-b5fa64e3.json
+- Standard: ~/.agents/skills/measure/references/spec-review.md. The role read no file of the handoff folder and no file of the Mastery repository.
+- Verdict: fail. 3 Blockers, 6 Majors, 8 Nits. No test ran.
+
+### What this track proposes
+
+The track writes 13 more lessons, 2 to 14, of Math Advantage P3 Book 1. Each lesson is an English package in the lesson 1 shape: 12 fixed steps, bilingual fields with a `[TH: hint]` marker, answer references and 3 placeholder pictures. Lesson N takes the Nth P3 indicator in release strand order, passes the package check, compiles to its own PDF/X-1a with the frozen Math renderer, and gets one look check over every page. Phase 1 adds a Math batch script with an `--order` mode and a Red and Green test for the Nth indicator rule and the file number rule. Real packages, lists and PDFs stay in the internal handoff folder, and nothing is pushed.
+
+### How the current system works, per this spec
+
+Lesson 1 exists. It fixed the Math shape, the package schema, the checker, the single lesson print script and the v2 renderer, which already prints the v2 look. The checker takes a package with `--snapshot`, `--release`, `--slots` and `--json`. The print script needs an `--out` path outside the repository. The Science batch script has an order mode, but it accepts a package whose file number differs from its lesson number. No Math batch script exists. The release data stays in the handoff folder because the repository is public.
+
+### Findings
+
+Blockers:
+
+- F1 [Blocker] spec.md Facts and sources F1 and Out of scope: Fact F1 says Math P3 and P4 Book 1 hold 28 lessons each, and it cites the capacity file line 29. That line lists 28 lessons for the two books together, at 75 minutes each, which is 35 hours; the source gives no per-book split. The out of scope line "Lessons 15 to 28 of Math P3 Book 1" repeats the same reading. Rationale: a cited fact that its source does not state is a wrong cited fact, and the copy comes from F4 of the archived lesson 1 spec. Fix: say "28 lessons for P3 and P4 Book 1 together" and reword the out of scope line.
+- F2 [Blocker] plan.md Gate commands, RELEASE_LEAK_CHECK Control: The control says that the node id pattern run with -c on measure/archive/math_p3_b1_lesson1_20261205/spec.md prints a count of 1 or more. At HEAD that command prints nothing and exits 1; grep -cP on the file gives 0. Rationale: the control cannot trip, so a role that follows the plan fails its own control, or it cannot prove that the node id guard works. Fix: use dashboard/__tests__/fixtures/math-fixtures.ts, which gives a count of 7 at HEAD.
+- F3 [Blocker] plan.md Gate commands, RELEASE_LEAK_CHECK second clause; spec.md The publication rule and requirement (g): The node id scan names only measure/tracks/math_p3_book1_lessons_2_14_20261207. The first clause excludes measure. Every lesson log, look check file, content review result and review pass result is committed under measure/runs/math_p3_book1_lessons_2_14_20261207, and no gate scans that folder for a node id. PACKAGE_CHECK says that a FAIL detail names real node ids, so a copied detail can leak. Rationale: spec (g) and the publication rule say that no tracked file of the track and no log holds a real node id, and the repository is public. Fix: add the runs folder to the pathspec of the second clause, count track_files over both folders, and state the no lesson text and no node id rule for look-check-lesson-N.md.
+
+Majors:
+
+- F4 [Major] spec.md The lesson list and the internal topic list; plan.md ORDER_PREFLIGHT: The strand order has no definition in this spec. The snapshot holds only id, kind and English title per node, and the id scheme of the archived spec F10 has no strand segment. The plan does not say which key orders the indicators (strand, standard, indicator number or release file order) or where the pre-flight reads strand membership. ORDER_PREFLIGHT has no control that trips. Rationale: the pre-flight role can write an order that differs from the order of lesson 1, and INDICATOR_ORDER only compares with that file. Fix: define the sort key with its source, and add a control: line 1 of the order file equals meta.indicator of m01.json, and the count of distinct ids equals the line count.
+- F5 [Major] plan.md Phase 1 Red task and Green task; spec.md The indicator order check: The plan names a plan mode and a print mode with the same flags, --packages and --out. It does not name the switch. The Science twin uses --dry-run for the plan mode, and the spec says print mode takes --packages and --out only, which leaves no place for --dry-run. The plan also names no export name for the lesson numbers and no exit code for a refusal. Rationale: the CLI shape is a design choice that Red and Green would make alone, and the Red test cannot pin a refusal with "not zero" only. Fix: name --dry-run as the plan switch, name the export MATH_LESSON_NUMBERS, and pin exit 2 for each refusal and exit 1 for a failed order check.
+- F6 [Major] plan.md Gate commands, LOOK_CHECK; plan.md The lesson task template step 5: LOOK_CHECK says one vision pass of a Claude review role. Step 5 of each lesson task gives LOOK_CHECK to the green role that wrote the package, and no separate look check task exists. Rationale: the owner of the look check is unclear, and a role that writes and looks at its own lesson is not an independent check. Fix: name the owner. Keep the green role and delete the words "review role", or add one look check task per phase that a review role owns.
+- F7 [Major] plan.md Gate commands, PDF_PATHS: PDF_PATHS takes pdf_tracked from the same probe as PACKAGE_PATHS, which is git ls-files with the pathspec '*.json'. That probe never lists a PDF, so pdf_tracked is 0 for any input. The control uses a tracked file of the track, so it does not test the PDF probe. Rationale: A4 class, a check that passes on nothing. Fix: use git ls-files -- '*.pdf' for the PDF probe, and use a control that finds a tracked PDF from the repository.
+- F8 [Major] plan.md The lesson task template step 2; plan.md Gate commands: The language audit and the duplicate audit have no command, no label names and no control. The spec acceptance criterion says that both pass before the first compile, and the log only "holds the labels" of them. Rationale: each role writes its own scratch audit, and nothing proves that the audit can fail. Fix: name the labels with a value of 0 (sentences over 12 words, instructions over 10, choices over 6, whole value repeats, sentence repeats of 4 words or more) and require a control sentence that trips each one.
+- F9 [Major] plan.md Phase 4 final acceptance task; spec.md Acceptance Criteria: The final acceptance has Route: any. Several criteria need real files: the package in the handoff folder, the Thai count of the package, node ids in the snapshot, the PDF check, the page count. The plan says that a non-Claude role never opens a handoff folder, a real package or a PDF. Rationale: a non-Claude acceptance role cannot check those criteria itself, and the plan does not say that it reads logs only. Fix: pick a Claude route for the final acceptance with the other families excluded, or state that the role reads labels from the logs only.
+
+Nits:
+
+- F10 [Nit] plan.md Gate commands, PACKAGE_CHECK; spec.md Acceptance Criteria: The acceptance criterion needs a slots count above 0. The PACKAGE_CHECK row expects the steps, unknown_ids and thai_chars labels only. Rationale: the criterion has no matching gate text.
+- F11 [Nit] spec.md Acceptance Criteria; plan.md The lesson task template step 1: The criterion "the topic list holds one line for lesson N" has no check. Step 1 writes the line, and no label in the lesson log counts it. Rationale: a task that writes a record does not prove it. Fix: add a topic_rows label to the lesson log.
+- F12 [Nit] plan.md The lesson task template step 3 and step 4; plan.md Gate commands, INDICATOR_ORDER: The pass rule is ok for every lesson of the folder. A package that is missing from the folder gives a pass for the older lessons only. Rationale: A4 class. Fix: require the line "lesson: N indicator_order: ok" for the lesson of the task in its log.
+- F13 [Nit] spec.md Facts and sources F20 and F21; spec.md Overview: F20 cites the Science spec line 63, which cites the Math look check. The primary source measure/runs/math_p3_b1_lesson1_20261205/look-check.md line 54 exists. F21 and the Overview name measure/portfolio.json as the ranking file for workbooks-print, but that file does not exist in this repository, and the build log says so. Rationale: the portfolio file is outside this repository, so the ranking claim cannot be checked here.
+- F14 [Nit] plan.md The lesson task template step 2: The duplicate audit list names safety lines. The Math shape has no safety field; safety is a field of the Science step (dashboard/lib/workbook-schema.ts line 279). Rationale: the word comes from the Science card.
+- F15 [Nit] plan.md Phase 2 to Phase 4 content review tasks and phase base tasks: The content review tasks say the result and the log are "named for this review" and give no name. The phase base tasks and the closeout give Route: any and name no ra-quota pick. Rationale: the names of the result files differ from the other named files, and the orchestrator must invent them. Fix: name the files, for example content-review-p2.json and content-review-p2.log, and name the pick of each base task.
+- F16 [Nit] spec.md Functional Requirements (e); plan.md LOOK_CHECK: Comprehension gap: the spec says "the archived look card" and "the placeholder rule" and names neither. Only the plan names the rules file measure/archive/science_p3_look_20261205/look-check-rules.md. Rationale: the spec reader cannot find the rule set, and the placeholder rule is rule 9 of that file.
+- F17 [Nit] plan.md Phase 1 Green task; spec.md The indicator order check: The print mode writes PDFs through two scripts. No task of this card runs it on a real folder, and the Red test needs no Chrome, so the print mode has no caller and no test. The PM default 8 asks for the harness, so this is a Nit. Rationale: dead code adds review load for Review B.
+
+### Checks that passed
+
+1. Facts. Cited paths and lines F2 to F9, F11 to F19, F22 and F23 match: archived spec lines 62-76, 85-87, 88-94, 130-131, 134-135, 159-160; archived plan lines 21, 38, 39, 40, 61; workbook-schema.ts lines 150-151 and 186-206; make-math-lesson-pdf.ts lines 16-23 and 131-135; render.ts line 139; styles.ts lines 19, 43 and 78; the 15 partial files; tech-debt.md line 48 items M1 and M6; Science spec line 43, plan line 149, closeout line 93; science-lesson-batch.test.ts lines 368 and 392. F1 does not match (finding F1).
+2. Commands. check-math-package.ts has the flags --snapshot, --release, --slots, --json and the labels steps, unknown_ids, thai_chars, slots, fails, warns, result. Exit codes 0, 1, 2 match. --slots takes no other flag and exits 1 with empty output on a Thai code point. math-release-snapshot.ts --verify <release> --snapshot <file>, make-pdfx.ts --out and --check, and make-math-lesson-pdf.ts --out and --dry-run exist with the stated codes. lib/math/package.ts has the 1 MiB package limit, meta.lesson_number, meta.indicator and loadMathPackage.
+3. Names. The 13 lesson task lines hold the matching mNN.json, Lesson-N_PDFX-1a.pdf with no leading zero, look-check-lesson-N.md and lesson-NN.log. The grep for "Lesson-0" in both track folders gives no hit. The Science finding about the leading zero is not repeated.
+4. Gates with a control that trips: THAI_GREP (exit 1 at HEAD, control count 1), RELEASE_LEAK_CHECK first clause (exit 1, track_files 3). The SCHEMA_DIFF_GUARD and LOOK_CONTRACT_GUARD file lists exist. The Nth indicator rule has INDICATOR_ORDER and the Red rows for mismatch, repeated and missing. The file number check and the size limits are in the order mode of the plan (Science F-V1 is not repeated). The print mode refuses an --out inside the repository.
+5. Phases. Each of the 4 phases has a base task, its work and a manual verification task. Red and Green are separate tasks with different families. The content reviews are separate read-only review roles. The fix rounds run only on a recorded blocking finding. The [b] line has the owner deferred:public Task R2hqbW5pYmI1YUxKRU52Sw, and no deferred:pm appears anywhere.
+6. Counts. plan.md holds 35 task lines and 1 [b] line. metadata.json says 35 and its breakdown sums to 35. The plan pins no count as a gate value.
+7. Routes. Every role takes its route from ra-quota pick. The plan names no fixed model. Lesson, pre-flight and content review tasks take a Claude route with the other families excluded. The family rules for Red and Green, Review A and Review B, and the acceptance route are in the plan.
+8. Board. git diff b5fa64e3 e5ce3dc0 -- measure/tracks.md shows 5 added lines and no removed line. The entry sits under In Progress after the Science entry.
+9. Design rules of the Science card are in the lesson task template, except the audit commands (finding F8).
+
+### Commands
+
+- git rev-parse HEAD; git show --stat HEAD; git diff b5fa64e3 e5ce3dc0 -- measure/tracks.md
+- sed -n on the capacity file, the archived spec and plan, tech-debt.md, the Science spec, plan, closeout and batch test, the Math scripts and lib/math files
+- THAI_GREP over the plan path list at HEAD (exit 1) and its control (count 1)
+- RELEASE_LEAK_CHECK first clause (exit 1); node id pattern over both track folders (exit 1); control on the archived spec (no match, exit 1); control on math-fixtures.ts (count 7)
+- grep for Thai code points in both track folders (0 in each file); grep -cE task lines (35) and [b] lines (1)
+- ls of measure/portfolio.json (absent), wc -l of tech-debt.md and lessons-learned.md (50 each)
+
+### Tests
+
+No test ran. The role is report only and the card has no code yet.
+
+### Facts changed (company-facing)
+
+None.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: track setup
+commits: none
+tests_run: none (plan check only); guard probes: THAI_GREP exit 1 with control count 1; RELEASE_LEAK_CHECK first clause exit 1; node id grep over both track folders exit 1; node id control on the archived lesson 1 spec gave no match (finding F2)
+files_changed: measure/runs/math_p3_book1_lessons_2_14_20261207/spec-review-b5fa64e3.json, measure/runs/math_p3_book1_lessons_2_14_20261207/spec-review-b5fa64e3.log
+plan_updates: none
+known_failures: verdict fail; 3 Blockers: F1 (fact F1 says 28 lessons each, the source gives 28 for P3 and P4 together), F2 (the RELEASE_LEAK_CHECK node id control gives count 0 and cannot trip), F3 (no node id scan covers measure/runs for the track); 6 Majors (F4 to F9) and 8 Nits (F10 to F17) in nonblocking_findings
+handoff: Route the 3 Blockers and the 6 Majors to the author of spec.md and plan.md. Fix F1 to F3 first, then re-run this review (round 2) at the new head; each fix is a short text change. Use the fixture file math-fixtures.ts as the control of F2. No user decision is needed, except F9 (acceptance route) if the author wants a log-only acceptance. No push.
+END_MEASURE_AGENT_RESULT

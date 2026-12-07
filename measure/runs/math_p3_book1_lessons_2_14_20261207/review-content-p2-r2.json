@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Phase 2 content re-review of lessons 2 to 6 at HEAD 857b97e9758089955c225822cdeb353562f23c8f. The Blocker F1 of the first pass is fixed and verified. 0 open Blocker. Fixed and verified: F1 (lesson 4, step 10, item 3), F2 (lesson 4, step 10, item 1), F4, F5, F6 and F7 (lesson 5). Open as debt rows: 1 Major (F3, lessons 3 and 4, fraction print) and 14 Nit (F8 to F21). The look check of every page of the new lesson 4 and lesson 5 PDFs holds 0 open blocking rule. Lessons 2, 3 and 6 did not change, so their look check files stay as written in the first pass.",
+  "route": "claude-agent/sonnet#xhigh",
+  "blocking_found_first_pass": 1,
+  "blocking_open": 0,
+  "major_open": 1,
+  "nit_open": 14,
+  "fixed_findings": [
+    "F1 lesson 4, step 10, item 3: fixed. Exact fractions: bar A is 5/5 and bar B is 5/8; one right answer; the text, the answer reference, its reason and both Thai hints agree.",
+    "F2 lesson 4, step 10, item 1: fixed. One clue states the numerator limit. Enumeration gives 1 answer inside the limit.",
+    "F4 lesson 5, step 3, paragraph 3: fixed. The box sign and every equation stay whole on the printed page 3. The scan of the text layer finds 0 lines that start or end with a sign or a bracket.",
+    "F5 lesson 5, step 10, item 3: fixed. The Thai hint names the role of the puzzle and no value.",
+    "F6 lesson 5, step 8, item 6: fixed. The Thai hint names the role of the question and no value.",
+    "F7 lesson 5, step 9, item 1: fixed. The instruction is split into short sentences of 3, 10, 5, 4 and 7 words.",
+    "F11 lesson 5 part: fixed (pages 2 and 3). F11 stays open for lesson 6.",
+    "F9 lesson 4 part (step 10, item 3): gone with the F1 rewrite. F9 stays open for lesson 3 and the other parts."
+  ],
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F3 [Major] lessons 3 and 4, fraction print: lesson 3 steps 2, 3, 5, 8 and 9 and lesson 4 step 2. The student book prints every fraction on one line with a slash, but the text names a top number and a bottom number. Carried as a debt row; the fix log sets the disposition DEBT. Rationale: the Learn text gives a worked case that lets a pupil decode the print, and the renderer is frozen. Add a stacked fraction in the renderer, or one wording change across lessons 3 and 4, in a later card.",
+    "F8 [Nit] imperatives of 11 words: lesson 2 step 4 item 3 (lesson.steps[3].items[2].text.en); lesson 6 step 9 item 1 (lesson.steps[8].items[0].text.en). Carried unchanged. Rationale: limit 10; the project audit does not test the text field of an item as an instruction.",
+    "F9 [Nit] passive forms: lesson 3 step 1 item 2 (a true passive question), step 4 item 1, step 5 item 1 and step 8 item 3 (short stative forms). The lesson 4 part is gone. Rationale: spec F7 allows no passive.",
+    "F10 [Nit] lesson 6, all steps: the ASCII letter x is the multiplication sign and prints as a lowercase letter. Carried unchanged. Rationale: debt row for a multiplication sign in the renderer.",
+    "F11 [Nit] equations break across lines at a sign: lesson 6 page 3 (step 3, worked example) and lesson 6 page 8 (step 8, item 6). The lesson 5 part is fixed. Rationale: readability. A no-break rule for equations fits a later renderer card.",
+    "F12 [Nit] layout notes for tech-debt, detail in the look check files: key words split over pages 1 and 2 (lessons 2 and 3); the Play heading and its Thai marker at the foot of page 8 (lessons 2 and 3); item 4 of step 8 alone at the foot of page 7 (lessons 2 and 3); challenge item 3 alone at the head of page 10 (lesson 5, unchanged after the fix); a double rule above the step 11 heading on page 10 because the write space of step 10 moves to that page (lessons 4, 5 and 6, unchanged after the fix); write space of 12 mm; pages with more than 80 body words. Rationale: no rule makes any of these a block.",
+    "F13 [Nit] lesson 2, step 2, key word 1 (lesson.steps[1].words[0].definition) and step 11, question 1 (lesson.steps[10].questions[0].model_answer): the word compare is defined as finding the greater number only. Carried unchanged. Rationale: incomplete, not false.",
+    "F14 [Nit] lesson 5, step 3 (learn), paragraph 3 (lesson.steps[2].steps[2].en): the rule for an unknown part taken away does not name the number to subtract from. The fix did not change the rule. The example beside it shows the right order. Rationale: precision of the rule.",
+    "F15 [Nit] lesson 6, steps 1 (item 2), 5 (item 10) and 8 (item 4): equal-sharing stories ask for the unknown factor. They use no division word and no division sign, so they stay inside the row. Carried unchanged. Rationale: record for the review of lesson 7, where division is the row.",
+    "F16 [Nit] game rules: lesson 3 step 9 item 4 does not say who scores the point; lesson 4 step 9 items 1 and 5 do not say who makes the cards, and a 2 to 2 split of the 4 rounds has no tie rule; lessons 5 and 6 step 9 item 1 do not say if each player or one player makes the cards. Carried unchanged. Rationale: clarity.",
+    "F17 [Nit] picture briefs: lesson 2 picture warm-up asks for big numbers and for no text in one brief; lesson 2 picture learn shows rows that differ in one place, but the Learn examples differ in two places; lesson 5 picture learn asks for an exact count of 25 objects. The pictures of lessons 4 and 5 did not change. Rationale: art notes for the Forge step.",
+    "F18 [Nit] check answer positions follow a, b, c, a, b, c in all five lessons. Carried unchanged. Rationale: a pupil can guess the pattern.",
+    "F19 [Nit] Thai hints: lessons 5 and 6, step 8 options hold the hint option: a number only; lesson 6 step 1 item 3 says times where the English holds the sign x; lesson 5 picture warm-up caption hint names an open pencil bag where the English names pencils and a bag. Carried unchanged. Rationale: a hint should say what to keep.",
+    "F20 [Nit] short non-frame sentences repeat across lessons: the claim frame of lesson 4 step 7 and of lesson 6 step 7 (5 words); the question in lesson 5 step 5 item 8 and in lesson 6 step 5 item 8 (4 words); the reasoning frame end of lessons 5 and 6 step 7 (4 words); the game end sentence of lesson 2 and lesson 5 step 9 item 5 (6 words). The fix did not add any of them. The project duplicate audit gives 0 whole values and 0 runs. Rationale: wording variety only.",
+    "F21 [Nit] lesson 5, step 2, key word 2 (lesson.steps[1].words[1].definition.en): the shortened definition no longer names the add and subtract signs. It stays true, and the example still shows a plus sign. Rationale: the fix shortened the line so that the example fits one printed line. The definition is less complete."
+  ],
+  "evidence": [
+    "provenance: git rev-parse HEAD equals 857b97e9758089955c225822cdeb353562f23c8f. a4696744 to HEAD holds 2 commits (6c289b2b and 857b97e9) and 0 paths outside measure/. The 3 frozen renderer paths hold 0 changed files from the phase base 4e095dd4. phase_base_sha 4e095dd4. role_base_sha: the first-pass HEAD a4696744, as in the fix log.",
+    "diff of the packages: the field by field comparison of package-before-review and package shows 3 changed fields in lesson 4 (step 10, item 1 text, item 3 text, item 3 answer) and 5 changed fields in lesson 5 (step 2 key word 2, step 3 paragraph 3, step 8 item 6 hint, step 9 item 1, step 10 item 3 hint). Every other field, the objectives, the indicator, the pictures and the top-level keys are equal. The slot list diff shows 3 changed lines for lesson 4 and 5 for lesson 5.",
+    "F1 verification: exact fractions give bar A 5/5 equal to 1 and bar B 5/8, so bar A has more color, and nothing else is defensible. The numerator 5 is not above 5 or 8, so the item stays inside the row limit. The text hint says compare the color in two bars; the answer hint says bar A with the reason; the reference reason compares 5/5 with 5/8. A child and a translator read one consistent item.",
+    "F2 verification: enumeration of the denominators of lesson 4 step 10 item 1 gives 1 value inside the stated limit and 3 values without it. The text now states the limit in 1 sentence of 8 words. Item 2 (challenge) has 1 answer.",
+    "answers_logic_checked lesson 4: try-together 3 of 3; practice 10 of 10; read-the-problem 1 of 1; explain model answer 1 of 1; check 6 of 6 (exactly 1 right option each); challenge 3 of 3; language model answers 3 of 3. Total 27 of 27. answers_wrong 0. answers_ambiguous 0. Each item was read as a child reads it, then recomputed with exact fractions (20 comparison items by script, the rest by explicit values).",
+    "answers_logic_checked lesson 5: try-together 3 of 3; practice 10 of 10; read-the-problem 1 of 1; explain model answer 1 of 1; check 6 of 6 (exactly 1 right option each); challenge 3 of 3; language model answers 3 of 3. Total 27 of 27. answers_wrong 0. answers_ambiguous 0. 13 sentence items solved by brute force with a unique solution, 5 check items by option solving, the stories and the two-sentence puzzle by explicit values.",
+    "F5 and F6 verification: the new Thai hints of lesson 5 step 10 item 3 and step 8 item 6 name the role (an unknown in a subtraction; a question about the box). A check of every changed or touched hint finds no value or answer named in a printable hint. Hint length stays 2 to 8 words.",
+    "F7 verification: the 12-word instruction is now two short sentences. All sentences of the new text are 12 words or fewer and every imperative is 10 words or fewer. The language sample is 185 sentences in lesson 4 and 181 in lesson 5 across all 12 steps. 0 over 12 words. 0 choices over 6 words. 0 imperatives over 10 words. The project language audit on the real folder gives sentences_over_limit 3 (all in m01.json, lesson 1), imperatives_over_limit 0, choices_over_limit 0.",
+    "no new defect from the fix: no new wrong statement, no statement outside the row, no passive form, 0 non-ASCII characters in the packages, the slot lists and the PDF text layers, 0 Thai code points in the packages, slot lists, PDF text layers and the files of this role. The tag map is unchanged (objectives equal for all 12 steps). The slots label is 113 and the slot lists hold 113 lines each. The step order and kinds are unchanged. The learn paragraphs hold 49, 41, 42 and 47 words (lesson 4) and 44, 50, 59 and 52 words (lesson 5).",
+    "audits on the real folder: duplicate_audit gives duplicate_whole_values 0, duplicate_sentence_runs_4plus 0 and fixed_frames_listed 4. A script over lessons 1 to 6 finds 0 repeats of a learn paragraph, a worked example or a practice, check or challenge item, and the shared sentences of 4 or more words are the fixed frames and the 4 short sentences of F20.",
+    "F4 verification on the printed pages: the text layer of lesson 5 holds 0 lines that start or end with a sign or a bracket. Page 3 holds the box on one line in the 4 paragraphs and in the worked example. The same scan on lesson 4 gives 0.",
+    "student book: 0 answer key headings and 0 answer strings of 4 or more words in the text layers of the new PDFs of lessons 4 and 5. 92 Thai markers each.",
+    "look check: all 11 pages of the new lesson 4 PDF and all 11 pages of the new lesson 5 PDF were viewed with the read tool (22 images in ~/.cache/math-p3-look-r2/). pages_listed equals pages (11) in both files. blocking_open 0 in both files. Rule 9 reads not applicable in both files. notes_open: lesson 4, 9; lesson 5, 9.",
+    "changed pages: lesson 4 page 9; lesson 5 pages 2, 3, 8, 9 and 10. Two independent per-page text hash comparisons agree (the fix log, and my own pdftotext hashes of pdf/before-review against pdf).",
+    "unchanged lessons: the package and PDF sha256 values of lessons 2, 3 and 6 equal the first-pass values, so look-check-lesson-2.md, look-check-lesson-3.md and look-check-lesson-6.md were not changed. The new sha256 values: lesson 4 package 6c46f91b and PDF 669ec134; lesson 5 package 716c87c2 and PDF 7fc7993f; both PDFs have 11 pages.",
+    "plan note: the brief forbids a plan change, so this role did not mark a task [~] in plan.md. This role wrote only the 2 look check files, this JSON and the r2 log. The first files review-content-p2.json and review-content-p2.log are unchanged."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log and git diff --name-only between a4696744 and HEAD, and from 4e095dd4 over the 3 frozen renderer paths",
+    "python3 -I inline readers: field by field package diff, exact-fraction and integer checks of every graded item, enumerations for F1 and F2, language sample, hint checks, tag and shape checks, cross-lesson repeat scripts",
+    "python3 -I of the project duplicate_audit.py and language_audit.py on the package folder",
+    "pdftoppm -r 110 -png into ~/.cache/math-p3-look-r2/lesson-04 and lesson-05; the read tool on all 22 page images",
+    "pdftotext -layout of the old and new PDFs for per-page hashes, the sign-break scan, word counts, answer-string scan and marker counts",
+    "LC_ALL=C.UTF-8 grep -cP for the Thai range and for non-ASCII on the packages, slot lists and text layers; sha256sum of the PDFs and packages; wc of the slot lists"
+  ],
+  "changed_files": [
+    "measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-4.md",
+    "measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-5.md",
+    "measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p2-r2.json",
+    "measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p2-r2.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "answers_logic_checked": {
+    "lesson_4": "27 of 27",
+    "lesson_5": "27 of 27"
+  },
+  "changed_pages": {"2": "none", "3": "none", "4": "9", "5": "2, 3, 8, 9, 10", "6": "none"},
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All 27 graded items of lesson 4 and of lesson 5 recomputed after the fix with 0 wrong and 0 ambiguous (lesson 4 step 10 items 1 and 3 now have one answer); the open F3 print note keeps it below 5."},
+    {"axis": "test_meaning", "score": 3, "evidence": "PACKAGE_CHECK and the audits still report 0 FAIL on text that held a wrong reference before the fix, so no gate tests answer logic; the exact-fraction scripts of this review do."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The package diff shows 3 changed fields in lesson 4 and 5 in lesson 5, the pictures and tags are equal, and git diff a4696744 HEAD lists 0 paths outside measure/."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The fix log gives labels, hashes and per-page changed pages that my own pdftotext hashes reproduce, but its 27 of 27 claim was first made for a lesson 4 that had one wrong reference."}
+  ]
+}
