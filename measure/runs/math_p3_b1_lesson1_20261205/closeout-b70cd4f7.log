@@ -15,6 +15,20 @@ Steps done:
 9. No Thai text was written. Nothing was published. Nothing was pushed by this role. The Thai fill stays open. The publication gate stays open with Daniel's Task.
 10. Left out of the commit: measure/runs/primary_v2_look_20261020/, measure/runs/storytime_*, measure/runs/green-s5g7-manifest.txt, video/storytime-song/scripts/render.mjs, dashboard/AGENTS.md, dashboard/raw.json, the root --help and -.png, node_modules/ and all other tracks' files.
 
-Closeout check: provisional. The checker output is added after the first closeout commit, in the records commit.
-
 Facts changed (company-facing): none.
+Closeout check after the first closeout commit 2fea7e95:
+INFO: no measure/generated folder, skipping the generated freshness check
+PASS: closeout checks passed (exit 0)
+
+MEASURE_AGENT_RESULT
+role: closeout
+status: complete
+track: math_p3_b1_lesson1_20261205
+phase: track closeout
+commits: 5b441122 (Phase 1 Red); d2719eb5 (Phase 1 Green); 800ed1dd (Phase 2 Red); 40826b77 (Phase 2 Green); 41438b5c (review-pass fix); 90f01522 (final acceptance HEAD); b70cd4f7 (pre-closeout HEAD); 2fea7e95 (closeout archive commit)
+tests_run: PROJECT_TESTS after the move through heavy-run.sh, exit 0, Test Files 252 passed (252), Tests 4574 passed (4574), Duration 966.31s; closeout check exit 0 (INFO: no measure/generated folder, skipping the generated freshness check; PASS: closeout checks passed); audit-result check on closeout-b70cd4f7.json PASS
+files_changed: measure/archive/math_p3_b1_lesson1_20261205/ (moved from measure/tracks/; metadata.json done; automation-supervisor-closeout-manifest.json added); measure/tracks.md; measure/runs/math_p3_b1_lesson1_20261205/automation-supervisor-closeout-manifest.json; measure/runs/math_p3_b1_lesson1_20261205/closeout-b70cd4f7.json; measure/runs/math_p3_b1_lesson1_20261205/closeout-b70cd4f7.log; measure/runs/math_p3_b1_lesson1_20261205/review-a-72a5692c.json and .log; measure/runs/math_p3_b1_lesson1_20261205/review-b-72a5692c.json and .log; measure/runs/math_p3_b1_lesson1_20261205/review-c-72a5692c.json and .log; measure/runs/math_p3_b1_lesson1_20261205/review-content-72a5692c.json and .log; measure/runs/math_p3_b1_lesson1_20261205/final-acceptance-90f01522.json and .log
+plan_updates: none
+known_failures: none; no phase acceptance result exists (light plan has no such task); Thai fill and publication gate stay open outside the gate
+handoff: commits 5b441122, d2719eb5, 800ed1dd, 40826b77, 41438b5c, 90f01522, b70cd4f7, 2fea7e95. Closeout check output: INFO: no measure/generated folder, skipping the generated freshness check; PASS: closeout checks passed (exit 0). Track archived at measure/archive/math_p3_b1_lesson1_20261205/. Thai fill stays open. Publication gate stays with Daniel's Task. Nothing was published and nothing was pushed. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT

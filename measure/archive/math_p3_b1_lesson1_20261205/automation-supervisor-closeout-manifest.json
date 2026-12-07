@@ -4,8 +4,8 @@
   "role": "closeout",
   "date": "2026-12-07",
   "pre_closeout_head": "b70cd4f7718f04f382e9a7562786bef5c5b9f36b",
-  "closeout_commit": null,
-  "closeout_commit_note": "Provisional at the first closeout commit. A records commit adds the SHA, the closeout check output and the test summary.",
+  "closeout_commit": "2fea7e9578ff91367f740bb41869d42c07022bb8",
+  "closeout_commit_note": "The first closeout commit holds the archive move, metadata.json, tracks.md, the manifest, this result, the log and the untracked review and final acceptance files of this track. A records commit adds this SHA and the closeout check output.",
   "audits": {
     "final_acceptance": {
       "result_file": "measure/runs/math_p3_b1_lesson1_20261205/final-acceptance-90f01522.json",
@@ -66,7 +66,7 @@
     "git mv measure/tracks/math_p3_b1_lesson1_20261205 measure/archive/math_p3_b1_lesson1_20261205",
     "heavy-run.sh -c \"cd dashboard && export TMPDIR=/home/daniebo/.cache/tmp && CI=true npx vitest run\" (exit 0; summary in tests_run_after_move)",
     "python3 -m json.tool on the archived metadata, the manifest and the closeout result",
-    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track math_p3_b1_lesson1_20261205 (output in closeout_check_output after the first commit)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track math_p3_b1_lesson1_20261205 (exit 0; output in closeout_check_output)",
     "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py audit-result --file measure/runs/math_p3_b1_lesson1_20261205/closeout-b70cd4f7.json --role closeout"
   ],
   "tests_run_after_move": {
@@ -79,7 +79,7 @@
     ],
     "note": "Only the summary lines are kept here. The full test output stays outside the repository."
   },
-  "closeout_check_output": null,
+  "closeout_check_output": "INFO: no measure/generated folder, skipping the generated freshness check\nPASS: closeout checks passed (exit 0)",
   "metadata": {
     "status": "done",
     "completed": "2026-12-07",
@@ -171,5 +171,6 @@
     "Nothing was published and nothing was pushed by this role.",
     "The open review findings and limits sit in measure/tech-debt.md."
   ],
-  "facts_changed": []
+  "facts_changed": [],
+  "closeout_commit_subject": "measure(closeout): math P3 book 1 lesson 1 archived (track_id: math_p3_b1_lesson1_20261205)"
 }

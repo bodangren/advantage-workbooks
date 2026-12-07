@@ -29,7 +29,7 @@
     "Package labels from the plan and the final acceptance: steps 12, slots 113, PACKAGE_CHECK fails 0 and warns 4, PDF/X-1a 11 pages with sha256 7c104e4c2958b77eef0067596a21fe01321a4db4954497a8923889c8005b92c7, look check pages 11 and blocking_open 0.",
     "PROJECT_TESTS after the archive move: one heavy-run job, exit 0. Test Files 252 passed (252). Tests 4574 passed (4574). Duration 966.31s.",
     "Thai scan: every file opened or written in this closeout holds 0 Thai code points in the range U+0E00 to U+0E7F.",
-    "The closeout check output is added to the log and the manifest in the records commit after the first closeout commit."
+    "Closeout checker after the first commit 2fea7e95: INFO: no measure/generated folder, skipping the generated freshness check; PASS: closeout checks passed (exit 0)."
   ],
   "commands": [
     "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo .",
@@ -41,7 +41,8 @@
     "heavy-run.sh -c \"cd dashboard && export TMPDIR=/home/daniebo/.cache/tmp && CI=true npx vitest run\" (exit 0, 252 files, 4574 tests)",
     "python3 -m json.tool on the archived metadata, the manifest and this result",
     "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track math_p3_b1_lesson1_20261205",
-    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py audit-result --file measure/runs/math_p3_b1_lesson1_20261205/closeout-b70cd4f7.json --role closeout"
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py audit-result --file measure/runs/math_p3_b1_lesson1_20261205/closeout-b70cd4f7.json --role closeout",
+    "git commit -> 2fea7e9578ff91367f740bb41869d42c07022bb8"
   ],
   "changed_files": [
     "measure/archive/math_p3_b1_lesson1_20261205/ (moved from measure/tracks/; metadata.json updated to done; automation-supervisor-closeout-manifest.json added)",
