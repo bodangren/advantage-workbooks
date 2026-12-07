@@ -1,0 +1,146 @@
+# Final acceptance log: Math Advantage P3 Book 1, lessons 2 to 14
+
+track: math_p3_book1_lessons_2_14_20261207
+role: final-acceptance on route claude-agent/sonnet#xhigh (route run_id 9141, family claude)
+audited_head_sha: 3c2073fd87b38779483066a9f971f5c709ee823b (immutable; HEAD did not move during the audit)
+track_base_sha: b5fa64e35fb5b7812248e5ba4a758709235151eb (parent of the first track commit e5ce3dc0)
+role_base_sha: 3c2073fd87b38779483066a9f971f5c709ee823b
+phase bases: 1 d4ede943, 2 4e095dd4, 3 a32fb19d, 4 9d163f59 (all ancestors of HEAD)
+result file: measure/runs/math_p3_book1_lessons_2_14_20261207/final-acceptance-3c2073fd.json
+This log holds labels, counts, hashes, paths and step names only: no lesson text, no node id, no release title, 0 Thai code points.
+
+## 1. Verdict
+
+verdict: pass
+blocking_findings: 0
+nonblocking_findings: 4 (F1 Nit, F2 Nit, F3 Nit, F4 Major)
+route_parity_violations: 0 listed (see the limit in section 8)
+confidence: medium
+
+## 2. Limits of this audit
+
+- Route family: this route is in the family of Review A (claude-agent/opus#medium) and of Review C (claude-agent/opus#high). The plan row Routes, families forbids an acceptance route in the Review A family, and the plan also requires a Claude route for final acceptance. The pick had no other route. The orchestrator ruled it in the brief. I compensated by verifying both review-pass fixes myself (sections 5 and 6). Recorded as finding F1 (Nit), not as a route_parity violation.
+- Tool limits: the write tool is open only for the two result files. My first attempt to write them with a shell redirect was refused (the shell rules of this role deny redirection, and measure-guard answered with the Science card as the active track). The write tool then worked for both files. In scratch, ln -s was blocked by measure-guard and truncate was denied. So I made no symlink, no exact 1 MiB file and no valid synthetic package by myself.
+- Consequence: the symlinked package, the symlinked output folder, the file number mismatch and the 1 MiB boundary were not probed live by me. They rest on rows C1, C2, B5 and B7 of the two repo test files, which passed in my run (98 passed, 0 skipped) and which compare names, sizes and sha256 before and after each child run.
+- The full suite (PROJECT_TESTS) was not run, by order. The orchestrator gate runs it after this audit.
+- No file of the repository was changed by me except the two result files. The scratch folder is ~/.cache/math-final-accept (page images, probe inputs).
+
+## 3. Guards at HEAD
+
+- Red byte rule: git diff --stat fe2431bf HEAD for math-lesson-batch.test.ts and math-fixtures.ts prints nothing. git log of the test: fe2431bf only. git log of the fixtures: 5b441122 (the lesson 1 card) only. Nothing changed since.
+- schema_diff_files: 0 (d4ede943 to HEAD). Control: git diff d2719eb5^ HEAD for math/package.ts prints 1 file.
+- look_contract_files_changed: 1 (dashboard/lib/math/styles.ts, 7 lines). render.ts and the partials: 0 files. Control: git diff 40826b77^ HEAD for styles.ts prints 1 file.
+- Files changed outside measure/ since the track base: 5 (make-math-lessons-pdf.ts, styles.ts, math-lesson-batch.test.ts, math-lesson-batch-containment.test.ts, math-look-title.test.ts). No dependency file changed.
+- THAI_GREP: exit 1, no output; control 1; handoff package, topics and slots: 31 files, sum 0.
+- RELEASE_LEAK_CHECK clause 1: exit 1; content/math and content-internal: 0 files; controls 6, 1, 2. Clause 2: track_files: 93; release-id ERE exit 1; lookahead exit 1; control 7.
+- git ls-files probe for package, slot, PDF and order names of this card: 0. PACKAGE_PATHS tracked 0 (control 1). PDF_PATHS tracked 0 (control 93).
+- LOG_COPY_SCAN (exact run line): log_copy_files_scanned: 95, log_copy_hits: 0, log_copy_fixed_frames: 0. Control (scan-pkgs with --extra-root): hits 2, exit 1.
+- Independent scan (jq and awk, 14 packages, th fields and [TH: markers left out): 6-word runs: 9891 grams, 0 hit lines over the 95 files; control with one package file added: 78 hit lines. 5-word runs: 45 lines in 26 files (finding F2).
+- Lines with 9 or more plain words in a row (backtick spans removed): look checks 216, review results 300. Judged by sampling: method and finding prose, not lesson text.
+
+## 4. Product behaviour and gates
+
+- Targeted tests through heavy-run.sh (3 files): exit 0, 98 passed, 0 skipped. The plan Evidence for the review pass fix round quotes the same numbers.
+- tsc --noEmit: exit 0.
+- npm run lint: exit 1, 6 problems (2 errors, 4 warnings), the same list as the Phase 1 base list by file, line and rule. No problem in a file of this card.
+- PACKAGE_CHECK, lessons 1 to 14: each exit 0, steps: 12, unknown_ids: 0, thai_chars: 0, slots: 113, fails: 0, warns: 4 (style-match, style-fill, style-order, style-numbering), result: pass.
+- INDICATOR_ORDER on the real folder: exit 0, lessons 1 to 14 ok, indicator_order_result: pass. The output holds lesson numbers and labels only.
+- Order file: 28 unique ASCII lines, sha256 equal to the pre-flight log. My recompute from the release graph (28 grade 3 skill nodes sorted by strand, standard, row, number) gives the same 28 lines in the same order. Lesson 1 equals line 1.
+
+## 5. Fix (a): the step title size
+
+- Cascade at HEAD: rule .math-step h2 .bl-th, .math-step h2 .bl-en sets 18pt with specificity (0,2,1). It beats .bl-th and .bl-en (0,1,0, 14pt). Effective size of the visible title spans: 18 pt.
+- Cascade at cbf359db: no h2 span rule. The spans read their own 14pt rules. Effective size: 14 pt.
+- Test logic (math-look-title.test.ts, TL1): it parses getMathStyles() into rules, computes the winner by specificity and order for each title span of a rendered synthetic lesson, and expects 18. On the old CSS it reads 14 and fails (the fix log records expected 14 to be 18). TL2 keeps body text and badge at 14 pt.
+- Measured on real PDFs (pdftotext -bbox word box heights): lessons 3, 7, 10, 12 new PDFs: 76 words at 20.2 pt, body 15.5 pt, ratio 1.30. The before-title-fix PDFs of the same lessons: 0 words at 20.2, the same 76 words at 15.7 pt (ratio 1.01). 20.2 over 15.7 is 1.29 (18 over 14 is 1.286).
+
+## 6. Fix (b): batch script containment
+
+- Code read of make-math-lessons-pdf.ts at HEAD: bounded read of the opened file; package path resolved and refused outside the real package folder (package_outside); upper-case .JSON refused (bad_name); file number must equal meta.lesson_number and lesson.lesson_number (file_number_mismatch); the --out folder and each final chrome and PDF/X path pass checkMathOutputPath before any write and again before each lesson; fixed error kinds only; printed paths ASCII only; order mode prints lesson numbers and labels only.
+- Live probes (synthetic empty or touched inputs, one stderr line, empty stdout, nothing written):
+  - out_equals_repo_root: exit 2, out_in_repo
+  - out_inside_repo_from_outside_cwd, plan mode: exit 2, out_in_repo; folder not created
+  - out_inside_repo_from_outside_cwd, print mode: exit 2, out_in_repo; folder not created
+  - relative_packages_found: exit 2, packages_empty
+  - relative_packages_missing: exit 2, packages_unreadable
+  - upper_case_JSON_plan: exit 2, bad_name
+  - upper_case_JSON_order: exit 2, bad_name
+  - oversize_order_file: exit 2, order_too_large
+  - missing_order_file: exit 2, order_unreadable
+  - order_with_out: exit 2, usage
+  - list: prints 2 to 14
+- No-write proof: the hash of the repo status (1277 entries) and the hash of the probe folder listing (type, name, size, link) are equal before and after the probes.
+- Not probed live by me (section 2): symlinked package, symlinked output folder, file number mismatch, 1 MiB boundary. Covered by passing rows C1, C2, B5, B7.
+
+## 7. Acceptance criteria against evidence
+
+One set for each lesson, lessons 2 to 14:
+
+- A1 package in the handoff folder, not tracked: 14 files present, outside the repo, 0 tracked (sections 3 and 4).
+- A2 12 steps in order with the F2 kinds: PACKAGE_CHECK rows steps and kinds PASS; ids and kinds listed for m03; all 14 pass.
+- A3 PACKAGE_CHECK exit 0, 0 FAIL, labels: 14 of 14 (section 4).
+- A4 every th a slot marker, 0 Thai: row th-slots and thai-chars PASS; handoff Thai count 0.
+- A5 every graded item has its answer reference: row answer-refs PASS; step 8 of all 14 lessons holds a valid answer id; edited items recomputed by hand.
+- A6 node ids in the snapshot, indicator is the Nth in strand order: row node-ids PASS, unknown_ids 0; independent order recompute equals the order file.
+- A7 three placeholder pictures with forge_brief and no file key: 3 pictures per lesson, 0 file keys, 0 audio or paid keys.
+- A8 INDICATOR_ORDER ok and file number agrees: lessons 1 to 14 ok; B5 rows pass.
+- A9 language audit and duplicate audit: lessons 2 to 14 give 0, 0, 0 (the real-folder run exits 1 only for 3 lesson 1 picture-brief lines, F-P1-LANG-1); duplicate_whole_values 0, duplicate_sentence_runs_4plus 0, fixed_frames_listed 4 (count 14 each). Finding F3 (audit blind spot) is Nit.
+- A10 own PDF/X-1a file and make-pdfx --check exit 0: 14 of 14.
+- A11 one [TH: marker per printable slot: 92 in each PDF equals 113 minus 21.
+- A12 look check lists every page, pages_listed equals pages, no open blocking finding: 14 files, 11 and 11, blocking_open 0.
+- A13 placeholder rule not applicable, never pass: 14 files.
+- A14 topic list holds one line for lesson N, outside the repo: lessons-2-14.tsv holds 13 lines; untracked.
+- A15 slot list written after the package check, outside the repo: 14 lists equal by hash to the live --slots output; untracked.
+- A16 content review holds no open F15 finding: final status pass and blocking_open 0 in p2-r2, p3, p4-r2, r3a, r3b, r3c; my spot check (section 9) found none.
+
+The set for the card:
+
+- B1 Red test exists, fails at the Red base, passes at the Green head: script absent and test present at fe2431bf; 80ac5763 adds the script; current run passes.
+- B2 batch script refuses a file number that differs, in order mode and print mode: rows B5 (plan, print, order) pass.
+- B3 frozen renderer files hold no diff: the one rule in styles.ts is the declared wrong-output fix round (spec (d)); the guard expects exactly that set; render.ts and the partials hold 0 diff.
+- B4 PROJECT_TESTS, PROJECT_TSC, PROJECT_LINT at the end of every phase: phase logs cite exit 0 (257 files, 4692 tests) for the suite, tsc exit 0, lint equal to the base list; I reran tsc and lint and the targeted tests. The full suite follows in the orchestrator gate.
+- B5 THAI_GREP clean with its control: yes (section 3).
+- B6 RELEASE_LEAK_CHECK clean with its control, node id check clean: yes (section 3).
+- B7 order pre-flight reported the P3 count before any lesson task: p3_indicators 28, lessons_that_can_be_written 13, shortfall 0 (jr-green-p1-preflight-d4ede943.log).
+- B8 review pass gives no wrong-output finding: read as no open wrong-output finding after the fix round and reprint (spec (d)); the first pass found one wrong output (the 14 pt title) and two containment blockers; all three are fixed and re-read.
+- B9 tech-debt.md and lessons-learned.md at 50 lines or fewer, 0 Thai: 50 and 50, 0 and 0.
+- B10 publication Task R2hqbW5pYmI1YUxKRU52Sw stays open and no push happened: no remote branch contains e5ce3dc0 or HEAD.
+- B11 archive line names owner deferred:public Task R2hqbW5pYmI1YUxKRU52Sw: yes, as the only [b] line.
+
+## 8. plan.md, registry and records
+
+- 35 [x] tasks, each first line holds a real commit sha. 1 [ ] (this task, closed by a records role after this audit). 1 [b] archive line with its owner. 0 deferred:pm.
+- Gate rows pin no count. Evidence lines hold counts as evidence.
+- metadata.json: estimated_tasks 36 equals the 36 Task lines; actual_tasks 37 equals the 37 checkbox lines.
+- Anti-pattern A5 grep on plan.md: 0 hits. A6 grep on tracks.md: 0 hits and the Math Status line is accurate. A9: no tests/*.sh exists. No measure/doctor.sh exists, so the configured project gates apply.
+- closeout.md: counts agree with the files (look_check_files 14, pages listed 154, notes_open sum 155, hashes of all 14 PDFs and packages equal to disk).
+- Dirty paths of other owners (primary_v2_look, storytime_*, green-s5g7-manifest, render.mjs, dashboard/AGENTS.md, dashboard/raw.json, root --help and -.png) are not part of the track and were not touched.
+
+## 9. Content spot check (labels only)
+
+- Read old against new, field by field, with by-hand recomputation: Phase 2 fix (lesson 4 step 10 items 1 and 3; lesson 5 steps 1, 2, 9), Phase 4 fix (lesson 11 step 1 item 3, step 8 items 4 and 5, step 10 item 3, step 11 model answer 1; lesson 13 step 5 item 3), reprint edits (lessons 3 to 14, 30 fields).
+- Result: every answer and answer reference is right; each clue item has one answer; each edited check item has one right option; no statement outside its row; no false statement found.
+- Step 8 of all 14 lessons: 6 items, 3 options, a valid answer id, distinct option texts. Step 8 of lessons 12 and 14 recomputed by hand: 12 of 12 right. Step 6 of lessons 4, 5, 6, 8, 10, 12: every given kept, answer right.
+- Remaining wording findings (by lesson, step, field path) are in finding F4: lesson 13 step 7 claim_frame; lesson 14 step 5 item 10 prompt; lesson 12 step 6 problem; lesson 4 step 6 problem; lesson 8 step 9 item 3 text; hint class F7. None is in the F15 blocking set.
+- Known debt not re-blocked: fraction print (F3 of Phase 2), hint class F7, step 8 option split, V1 to V3, answer position cycle in lessons 2 to 6 (Phase 2 F18).
+
+## 10. Page images
+
+- Viewed at 110 dpi: lesson 13 pages 1, 7, 8, 10; lesson 3 pages 4, 7, 10; lesson 8 pages 6, 9, 11. Title visibly larger than the body; labelled picture placeholder boxes; no answer key; no clipped text; no blank page. The step 8 option split between pages 7 and 8 of lesson 13 is the known note family. The hairlines at the top of lesson 3 page 10 are recorded as F-12c in its look check.
+
+## 11. Facts changed (company-facing)
+
+none
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: pass
+track: math_p3_book1_lessons_2_14_20261207
+phase: track final
+commits: none
+tests_run: heavy-run.sh vitest run of math-lesson-batch.test.ts, math-lesson-batch-containment.test.ts, math-look-title.test.ts (3 files, 98 passed, 0 skipped, exit 0); tsc --noEmit exit 0; npm run lint exit 1 with the 6 base problems; PACKAGE_CHECK lessons 1 to 14 exit 0; INDICATOR_ORDER exit 0; make-pdfx --check 14 of 14 exit 0; THAI_GREP, RELEASE_LEAK_CHECK, LOG_COPY_SCAN, schema and look guards with controls; 9 live refusal probes of the batch script. The full suite was not run (PROJECT_TESTS gate follows).
+files_changed: measure/runs/math_p3_book1_lessons_2_14_20261207/final-acceptance-3c2073fd.json; measure/runs/math_p3_book1_lessons_2_14_20261207/final-acceptance-3c2073fd.log
+plan_updates: none
+known_failures: none blocking; non-blocking F1 route family equals Review A, F2 short lesson fragments in records, F3 audit blind spot for 11-word imperatives in item text, F4 carried wording and hint debt; not probed live by me: symlinked package, symlinked output folder, file number mismatch, 1 MiB boundary (rows C1, C2, B5, B7 pass)
+handoff: Acceptance passes at 3c2073fd with 0 blocking findings. Next: run the PROJECT_TESTS gate, close the plan task The final acceptance of the card in a records round, add F1 to F4 to measure/tech-debt.md (50-line limit: merge into row 48), keep the track unarchived until Task R2hqbW5pYmI1YUxKRU52Sw closes, and do not push.
+END_MEASURE_AGENT_RESULT

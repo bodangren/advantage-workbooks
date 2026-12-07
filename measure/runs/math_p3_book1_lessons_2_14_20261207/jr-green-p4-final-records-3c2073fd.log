@@ -1,0 +1,83 @@
+# Jr Green log: Phase 4 final acceptance records (the final acceptance task of the card)
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+route: minimax-cn-coding-plan/MiniMax-M3.1-Flash (family minimax, route run_id 9145)
+phase_base_sha: 9d163f59
+role_base_sha: 3c2073fd87b38779483066a9f971f5c709ee823b (HEAD at start, verified with `git rev-parse HEAD`; the last two commits are of this track, 3c2073fd and d3ba0fe7, both the closeout note round)
+task: "The final acceptance of the card". It stood at `[ ]`, moved to `[~]` first, and moves to `[x]` in commit 1. The closeout task and the `[b]` archive line stay unchanged.
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: in_progress
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: none yet
+tests_run: none yet in this block
+files_changed: none yet
+plan_updates: none yet (the task stands at [x] with its evidence lines)
+known_failures: none yet
+handoff: provisional block. The final block is the last block of this log. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
+
+## 1. Scope
+
+- A records round. No code change, no archive move, no push, no publish, no paid call.
+- Owned paths: the task line "The final acceptance of the card" and its evidence lines in `measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md`, the Math row of `measure/tech-debt.md`, the route row of `measure/lessons-learned.md`, the two acceptance result files, and this log.
+- The dirty paths of other owners stay unstaged: `measure/runs/primary_v2_look_20261020/*`, `measure/runs/storytime_*`, `measure/runs/green-s5g7-manifest.txt`, `video/storytime-song/scripts/render.mjs`, `dashboard/AGENTS.md`, `dashboard/raw.json`, the root `--help` and `-.png` files.
+- No coder was spawned. No `opencode` and no `openchamber` command ran.
+
+## 2. The Thai gate
+
+- The Thai filter ran first on every file, before any read: `LC_ALL=C.UTF-8 grep -cP '[\x{0E00}-\x{0E7F}]' <file>`. Every count printed 0.
+- Counts read: `plan.md` 0, `spec.md` 0, `test-strategy.md` 0, `measure/tech-debt.md` 0, `measure/lessons-learned.md` 0, `measure/tracks.md` 0, `final-acceptance-3c2073fd.json` 0, `final-acceptance-3c2073fd.log` 0.
+- Never opened: a real package, a snapshot, a slot list, a PDF, a page image, a Primary lesson, a week file, `~/Desktop/mastery-advantage/`, `~/Desktop/handoff/`.
+- Every line this role wrote holds 0 Thai code points, no node id, no release title and no lesson text.
+
+## 3. Provenance
+
+- `git rev-parse HEAD` gave 3c2073fd87b38779483066a9f971f5c709ee823b, the role base. The two last commits are of this track (the closeout note round). HEAD did not move during this round.
+- The phase base is 9d163f59, as the Phase 4 heading states.
+
+## 4. The acceptance result read by this role
+
+- Files read: `measure/runs/math_p3_book1_lessons_2_14_20261207/final-acceptance-3c2073fd.json` and `measure/runs/math_p3_book1_lessons_2_14_20261207/final-acceptance-3c2073fd.log`.
+- The JSON reads `status: pass`, `blocking_findings: 0`, `nonblocking_findings: 4` (F1 Nit, F2 Nit, F3 Nit, F4 Major), `route_parity_violations: 0`, `test_strategy_violations: 0`, `live_contract_violations: 0`, `prod_wiring_violations: 0`, `retry_recommendation: none`, `confidence: medium`, `audited_head_sha: 3c2073fd87b38779483066a9f971f5c709ee823b`.
+- The acceptance route run id is 9141. This records round has run id 9145.
+- The log records two limits. First, the acceptance route family equals the Review A family. The log records that limit as finding F1 (Nit), not as a route parity violation. Second, four live probes did not run, because the sandbox blocked `ln -s` and denied `truncate`. The symlinked package, the symlinked output folder, the file number mismatch and the 1 MiB boundary therefore rest on rows C1, C2, B5 and B7 of the two repo test files, which passed in the acceptance run (98 passed, 0 skipped).
+
+## 5. The plan task
+
+- The task line moved from `[ ]` to `[~]` first, then to `[x]` with five indented evidence lines: the result files and their counts, the two limits of the log, the audit at the immutable HEAD, the memory merge, and the checks.
+- No other task line changed. The closeout task and the `[b]` archive line are unchanged.
+
+## 6. The memory merge
+
+- `measure/tech-debt.md`: F1 to F4 merged into the Math closeout segment of row 48, one short phrase each and fewer than 13 words. No row was deleted and no row with a different fact changed. The file holds 50 lines and 0 Thai code points.
+- `measure/lessons-learned.md`: the acceptance route conflict is new, so it merged into the existing route row as item (f) of the Math closeout segment. No line was added. The file holds 50 lines and 0 Thai code points.
+
+## 7. The checks
+
+- JSON load check: `python3 -I -c "import json,sys; json.load(open(sys.argv[1]))" measure/runs/math_p3_book1_lessons_2_14_20261207/final-acceptance-3c2073fd.json` exits 0. Neither result file was edited.
+- Staged Thai grep (`--cached` right after `git grep`) over the four paths of the track: exit 1, no output.
+- Staged release label grep over the track folder and the run folder: exit 1, no output.
+- `wc -l`: `measure/tech-debt.md` 50, `measure/lessons-learned.md` 50.
+- 6-word scan of the 7 new text blocks over the 96 committed files of the track folder: 4 distinct hits, all of them structural record prose that the track logs already hold (a file path fragment, a check name and a line count phrase). No lesson text is introduced. The packages sit outside the repository and this role did not read them, so a package share is not counted here.
+- No test ran: no code changed, and `git diff --stat HEAD -- dashboard` prints nothing. The full suite exit 0 at the last code commit is cited in the verification log of this phase.
+- Commit 1 holds the 6 paths of section 1 by explicit path. Commit 2 holds `plan.md` only, with ` Acceptance commit: <sha of commit 1>` and ` Records commit: <sha of commit 1>` appended to the first line of the task. The shas are in the final message, because a commit cannot hold its own sha.
+
+Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: see git log
+tests_run: no code changed, so no test run (git diff --stat HEAD -- dashboard prints nothing; the full suite exit 0 at the last code commit is cited in the verification log of this phase). The result JSON loads: exit 0. Staged Thai grep exit 1 with no output. Staged release label grep exit 1 with no output. wc -l tech-debt.md 50, lessons-learned.md 50. 6-word scan of the new text over the 96 committed track files: 4 distinct hits, all structural record prose.
+files_changed: measure/runs/math_p3_book1_lessons_2_14_20261207/final-acceptance-3c2073fd.json (new); measure/runs/math_p3_book1_lessons_2_14_20261207/final-acceptance-3c2073fd.log (new); measure/tech-debt.md; measure/lessons-learned.md; measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md; this log (new)
+plan_updates: the task "The final acceptance of the card" moved from [ ] to [~] and then to [x] with five evidence lines, and (commit 2) the Acceptance commit and Records commit shas. The closeout task and the [b] archive line are unchanged. No task was flipped to [b] by this role.
+known_failures: none. The acceptance result reads status pass with 0 blocking findings and 4 non-blocking findings (F1 Nit, F2 Nit, F3 Nit, F4 Major). The four findings now sit in the debt rows.
+handoff: phase_base_sha 9d163f59; role_base_sha 3c2073fd; the final Green HEAD is commit 2 (sha in the final message). The acceptance audited the immutable HEAD 3c2073fd with route run id 9141. The limits of the acceptance log: the acceptance route family equals the Review A family (recorded as finding F1, a Nit), and four live probes did not run because the sandbox blocked ln -s and denied truncate, so the containment rows C1, C2, B5 and B7 of the two repo test files cover them (98 passed, 0 skipped). Line counts: tech-debt.md 50, lessons-learned.md 50, 0 Thai code points in each. New files for the audit scope: final-acceptance-3c2073fd.json, final-acceptance-3c2073fd.log, jr-green-p4-final-records-3c2073fd.log. The track stays unarchived until the publication Task R2hqbW5pYmI1YUxKRU52Sw closes. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
