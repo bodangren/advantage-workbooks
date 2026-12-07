@@ -1,0 +1,90 @@
+# Jr Green role log: Phase 4, Lesson 9
+
+Track: science_p3_book1_lessons_2_14_20261205. Phase: Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]. Role base: 77c813c6 (the HEAD at the start, the lesson 8 records commit, a commit of this track). Route: claude-agent/haiku (family claude, the quota fallback of run 8756).
+This log holds labels, counts, hashes, lesson numbers and file paths. It holds no lesson text and no node id.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pending
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]
+handoff: provisional block, written before the lesson work. The final block is the last block of this file.
+END_MEASURE_AGENT_RESULT
+
+## 1. Start checks
+
+- `git rev-parse HEAD` at the start: 77c813c670b735c0e6f075c667ef81245d73b744. It is the lesson 8 records commit of this track. No other commit moved HEAD.
+- `git status --short` at the start: dirty paths of other owners only (`measure/runs/primary_v2_look_20261020/*`, `measure/runs/green-s5g7-manifest.txt`, `video/storytime-song/scripts/render.mjs`, `dashboard/AGENTS.md`, `dashboard/raw.json`, `--help`, `-.png`). None of them was staged.
+- The Lesson 9 task was marked `[~]` before any file outside `measure/` changed.
+- Lesson 9 takes order line 9 of the ordered P3 list (the indicator id is in the order file, not in this log).
+
+## 2. Find the indicator (step 1)
+
+- The line names an indicator of standard 2.2, strand 2, grade 3. It is the third indicator of its row.
+- The release gives the lead verb of this indicator as classify, through a derived edge (review status draft). The rationale of the edge says the indicator text starts with the glossary term. The lead verb rule gave compare for lesson 8.
+- Process term: classify, on steps 5, 6, 8 and 10.
+- Standard tag: standard 2.2, on step 12.
+- Topic line appended to `~/Desktop/handoff/science-p3-b1/topics/lessons-2-14.tsv` (line 9, 0 non-ASCII bytes).
+- The release and the snapshot were read only. No write command ran in the release repository.
+
+## 3. Write the English package (step 2)
+
+- Package: `~/Desktop/handoff/science-p3-b1/package/s09.json`, 20966 bytes, sha256 `1b9628c95a97f4750608fc6d9e234ecd580b0d90edd50264588f16a01f69042f`.
+- Built by a scratch script outside the repository, `~/.cache/sci-p4/build-s09.py`. The script copies the lesson 8 shape: 12 steps in the kinds of spec F2, `th` first, a `[TH: hint]` marker in every `th`, answer references (F5), 3 placeholder pictures with a forge brief, no `file` key, no audio key, no paid-media key.
+- Cast: Tom, Mia, Ben, Leo and Teacher Kim only.
+- Thai code points in the package: 0. The JSON writes ASCII escapes.
+- Key words: 8. None matches a key word of lessons 1 to 8.
+- Language audit (scratch, outside the repository): `fail_count: 0`, `max_sentence_words: 11`, `max_instruction_words: 9`, `max_choice_words: 5`, `key_word_count: 8`. Two picture briefs were shortened before the audit passed.
+- Fact check by hand: each answer key value, each model answer and each paragraph fact passes (see `lesson-09.log`). Three fact fixes ran after the first checker run and before the final checker run.
+- Duplicate audit against lessons 1 to 8 (scratch, outside the repository): `duplicate_exact_strings: 0`, `duplicate_case_insensitive_strings: 0` for the listed categories. Fixed instruction frames allowed: 0. The three material names repeat from earlier lessons; materials are not a listed category.
+
+## 4. Checks (step 4)
+
+- `PACKAGE_CHECK`: exit 0 on the first run and on the wrapped rerun. `steps: 12`, `unknown_ids: 0`, `thai_chars: 0`, `slots: 87`, `fails: 0`, `warns: 0`, `result: pass`. The first run ran without the wrapper; the wrapped rerun ran through `heavy-run.sh`.
+- `RELEASE_VERIFY`: exit 0. `sha256 ok`, `ids ok`, `label_check ok`, `result ok`. Nodes 116 of 116.
+- `SLOT_LIST`: exit 0. 87 lines, equal to `slots`. 0 non-ASCII bytes. File `~/Desktop/handoff/science-p3-b1/slots/s09.txt`, sha256 `bf81623136b2ba38d1cb08251cc17eac835f08ac17ff617eaab31b1871ae2571`.
+- `INDICATOR_ORDER`: exit 0. Lessons 1 to 9 print `indicator_order: ok`. `indicator_order_result: pass`.
+- `PACKAGE_PATHS`: `package_exists: yes`, `package_tracked: 0`, control 1.
+
+## 5. Compile (step 5)
+
+- `PRINT_COMPILE`: one heavy-run job, scratch script `~/.cache/sci-p4/print-s09.sh` with `set -e`, then `~/.cache/sci-p4/labels-s09.py`. Every command exits 0. 10 pages. All labels hold (see `lesson-09.log`).
+- The compile ran once on the final package. No wording or CSS change followed.
+- `PDF_PATHS`: final PDF `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-9_PDFX-1a.pdf`, sha256 `0a4fabccacde83a9dcde655367129e715b563008b60b6f31ed31ffa84c8264ff`, 424622 bytes, `pdf_tracked: 0`, control 4.
+
+## 6. Look check (step 5)
+
+- `pdftoppm -r 110 -png` into `~/.cache/sci-p3-look/lesson-09/`. Every page (10 of 10) read as an image.
+- Result: `look-check-lesson-9.md`. `pages_listed: 10`, `blocking_open: 0`, `changed_pages: 0`, 10 notes open (N-01 to N-10). Rules 9 and 10 read `not applicable`.
+- The notes repeat the patterns of lesson 8: a marker or a number split across a page break, a list split across pages, and steps 5 and 10 with no write-in area. The word count note covers pages 2, 3 and 8.
+- No fix round ran. No CSS or partial changed since the phase base.
+
+## 7. Guards
+
+- Thai scan of the committed files: 0 Thai code points (see the commit check below).
+- Node id scan of the committed files: no node id token. The lesson records hold labels and paths only.
+- No code file changed. No test file changed. No coder was spawned.
+- No push, no publish, no paid generation, no `opencode` command, no `openchamber` command.
+
+## 8. Commits
+
+- Commit 1: plan.md (Lesson 9 `[x]` with evidence), `lesson-09.log`, `look-check-lesson-9.md`, and this role log with its final block last.
+- Commit 2: the records line on the first line of the Lesson 9 task in plan.md (`Lesson commit: <sha of commit 1>. Records commit: <sha of commit 1>`). The sha is in `git log`.
+
+## 9. Findings outside lesson 9
+
+- Non-blocking findings N-01 to N-10 stay in `look-check-lesson-9.md`. They are for the review pass. `measure/tech-debt.md` is at its limit, so no row was added there.
+- The shape has no write-in area for steps 5 and 10. The lesson 8 log recorded the same shape. This is a shape question for the review pass, not a Lesson 9 fix.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]
+commits: commit 1 holds the Lesson 9 plan evidence, lesson-09.log, look-check-lesson-9.md and this role log; commit 2 holds the records line on the Lesson 9 task. The shas are in git log.
+tests_run: PACKAGE_CHECK exit 0 (0 FAIL, 25 rows pass), run twice; RELEASE_VERIFY exit 0; SLOT_LIST exit 0 (87 lines); INDICATOR_ORDER exit 0 (lessons 1 to 9 ok); PRINT_COMPILE exit 0 (10 pages); PDF_PATHS ok; LOOK_CHECK 0 blocking open. No code gate ran: no code file changed.
+files_changed: measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md; measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-09.log; measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-9.md; measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p4-lesson9-77c813c6.log. Outside the repository: package s09.json, slots s09.txt, topic line 9, chrome and final PDF of lesson 9. No new code file, no CSS change, no test change.
+plan_updates: Lesson 9 [x] with evidence on indented lines; records line on the Lesson 9 task in commit 2.
+known_failures: none blocking. Notes N-01 to N-10 stay open in look-check-lesson-9.md (non-blocking). The word count note covers pages 2, 3 and 8. Steps 5 and 10 have no write-in area (shape, same as lesson 8).
+handoff: final HEAD is the records commit (see git log). Lesson 9 labels: package sha256 1b9628c95a97f4750608fc6d9e234ecd580b0d90edd50264588f16a01f69042f; slots 87; warns 0; PDF sha256 0a4fabccacde83a9dcde655367129e715b563008b60b6f31ed31ffa84c8264ff; pages 10; blocking_open 0; duplicates 0 exact and 0 case-insensitive for the listed categories (0 frames allowed; 3 material names repeat, not a listed category). Process term classify on steps 5, 6, 8 and 10; standard 2.2 on step 12. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT

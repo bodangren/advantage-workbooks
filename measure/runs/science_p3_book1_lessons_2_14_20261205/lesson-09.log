@@ -1,0 +1,165 @@
+# Lesson 9 labels: Science Advantage P3 Book 1, lesson 9
+
+Track: science_p3_book1_lessons_2_14_20261205. Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]. Route: claude-agent/haiku (family claude, run 8756).
+This log holds labels, counts, hashes, lesson numbers and file paths. It holds no lesson text and no node id.
+
+## Indicator
+
+- lesson_number: 9
+- order_file_line: 9 (1-based)
+- order_file_sha256: ece4e22b3932dc257bc708759574f7ce928d7fd2d2e3d2b65ed8ec36c1f1e37c (unchanged)
+- topic_line: `~/Desktop/handoff/science-p3-b1/topics/lessons-2-14.tsv`, the last line (line 9), 0 non-ASCII bytes
+- strand_and_standard: the indicator belongs to standard 2.2, strand 2, grade 3. It is the third indicator of its row.
+- process_term_tag: classify, on steps 5, 6, 8 and 10. The release names classify as the lead verb of this indicator, through its derived edge (review status draft). The indicator text starts with the glossary term. The lead verb rule gave compare for lesson 8, and the same rule gives classify here.
+- standard_tag: standard 2.2, on step 12. The indicator is aligned to standard 2.2 (reviewed edge).
+- step_tags: the same steps as lesson 8 (process term on steps 5, 6, 8 and 10, standard on step 12). No release reason to change them.
+- indicator_standard_check: the indicator, the process term and the standard are in the snapshot. The checker holds `unknown_ids: 0`.
+- key_word_change: none. The eight key words are new: no key word of lessons 1 to 8 matches one of them.
+
+## Content fact check (manual, by the Claude role)
+
+Each fact is checked against the row of this indicator. The row names magnets that attract magnetic materials, and a magnetic force that needs no contact.
+
+- A magnet pulls some metals, such as steel: pass.
+- A magnet pulls a steel object from a short distance, without touching it: pass.
+- Wood and plastic are not magnetic, so a magnet does not pull them: pass.
+- Each answer key value of the comprehension check, the match, the fill, the model answers, the explain answer, the apply answer and the language answers: pass (checked by hand).
+- No fact outside the row. The wording of the definitions and the paragraphs uses only the magnet and the groups of the row.
+
+Three fact fixes ran in the scratch builder after the first checker run and before the final checker run. They changed two definitions and one question, so that no claim stays outside the row. The checker reran after the fixes and passed with the same labels. No fix ran before the compile.
+
+## Language audit (scratch script, outside the repository)
+
+Run on the package before the first compile of this package.
+
+- max_sentence_words: 11 (limit 12)
+- max_instruction_words: 9 (limit 10)
+- max_choice_words: 5 (limit 6)
+- key_word_count: 8
+- paragraph_word_range: 35 to 42 (limit 35 to 60)
+- passive scan (is, are, was, were, be, been, being, am with a past participle): 0 fails
+- thai_code_points_in_file: 0
+- fail_count: 0
+
+Before the audit passed, two picture briefs had a sentence of 15 and 13 words. The scratch builder shortened them. The fix ran before the audit, and no compile had run.
+
+## Duplicate audit against lessons 1 to 8 (scratch script, outside the repository)
+
+- Compared: every English text of the listed categories of lesson 9 (question, option, prompt, paragraph, key word, definition, frame, model answer, caption and forge brief), against every English text of packages 1 to 8.
+- duplicate_exact_strings: 0
+- duplicate_case_insensitive_strings: 0
+- Two option strings repeated in the first build (a wooden block; a steel nail). The builder changed both options before the audit passed.
+- Fixed instruction frames allowed: 0. No string repeats verbatim.
+- Not in the listed categories: the three material names `A wooden block`, `A steel nail` and `A magnet` repeat from earlier lessons (3 fields). The audit does not count them.
+- Pattern note (not a string repeat): the language question frame `Use the word '<word>' in a sentence.` repeats as a pattern in lessons 2 to 8. Each whole string differs.
+
+## PACKAGE_PATHS
+
+- package_path: ~/Desktop/handoff/science-p3-b1/package/s09.json
+- package_exists: yes
+- package_bytes: 20966
+- package_sha256: 1b9628c95a97f4750608fc6d9e234ecd580b0d90edd50264588f16a01f69042f
+- package_tracked: 0
+- package_tracked_control: 1 (the track metadata file, count of 1 or more)
+
+## PACKAGE_CHECK
+
+Command: `npx tsx scripts/check-science-package.ts <package> --snapshot <snapshot> --release <release>`, through one heavy-run wrapper. Output file outside the repository.
+
+- exit: 0
+- check_rows_pass: 25
+- fails: 0
+- steps: 12
+- unknown_ids: 0
+- thai_chars: 0
+- slots: 87
+- warns: 0
+- result: pass
+- Earlier runs: the first checker run gave the same labels, without the wrapper. The package was not changed between the first run and the wrapped run.
+
+## RELEASE_VERIFY
+
+- exit: 0
+- labels: sha256 ok, ids ok, label_check ok, result ok
+- nodes_release: 116, nodes_snapshot: 116
+
+## SLOT_LIST
+
+- exit: 0
+- lines: 87 (equals slots)
+- non_ascii_bytes: 0
+- file: ~/Desktop/handoff/science-p3-b1/slots/s09.txt
+- sha256: bf81623136b2ba38d1cb08251cc17eac835f08ac17ff617eaab31b1871ae2571
+
+## INDICATOR_ORDER
+
+Command: `npx tsx scripts/print/make-science-lessons-pdf.ts --packages <package folder> --order <order file>`, through one heavy-run wrapper.
+
+- exit: 0
+- lesson 1 to lesson 9: indicator_order: ok
+- indicator_order_result: pass
+
+## PRINT_COMPILE
+
+One heavy-run job, a scratch script with `set -e` (outside the repository), with TMPDIR=/tmp for Ghostscript. Scripts: `~/.cache/sci-p4/print-s09.sh` and `~/.cache/sci-p4/labels-s09.py`.
+
+- preflight_dry_run_exit: 0
+- print_exit: 0 (chrome/s09.pdf)
+- pdfx_exit: 0
+- make_pdfx_check_exit: 0
+- repeat_exit: 0 (chrome/s09-repeat.pdf)
+- port_3127_before: 0 listeners
+- port_3127_after: 0 listeners
+- pages: 10
+- pages_chrome: 10
+- pages_repeat: 10
+- page_size_ok: yes (594.96 x 808.08 pt)
+- chrome_type3: 0
+- pdfx_type3: 0
+- pdfx_fonts_embedded: yes
+- title_ok: yes
+- titles_found: 12
+- titles_in_order: yes
+- key_heading_count: 0
+- thai_chars: 0
+- pdf_node_ids: 0
+- answer_reference_slots: 5
+- printable_slots: 82
+- th_markers: 82
+- th_markers_equal_printable_slots: yes
+- repeat_text_equal: yes
+- repeat_pages_equal: yes
+- pdf_paths_in_repo: 0
+- port_3127_closed: yes
+- Page count note: lesson 9 prints 10 pages, and lesson 8 printed 11. The page count is a label, and the layout holds the same rules.
+
+## PDF_PATHS
+
+- pdf_path: ~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-9_PDFX-1a.pdf
+- pdf_exists: yes
+- pdf_bytes: 424622
+- pdf_sha256: 0a4fabccacde83a9dcde655367129e715b563008b60b6f31ed31ffa84c8264ff
+- pages: 10
+- repeat_sha256: 56210b26a96d258431dfec2bceea9e923d7bafee714d0f3d7800331323275fc9 (chrome/s09-repeat.pdf, not the final file)
+- pdf_tracked: 0
+- pdf_tracked_control: 4 (tracked files of this track, count of 1 or more)
+
+## LOOK_CHECK
+
+- result file: measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-9.md
+- pages: 10
+- pages_listed: 10
+- blocking_found: 0
+- blocking_open: 0
+- changed_pages: 0 (no fix round)
+- notes_open: 10
+- rule_9: not applicable
+- rule_10: not applicable
+- pages_over_80_english_body_words: 3 (pages 2, 3 and 8; the bound is 80, note N-09)
+
+## Role gates
+
+- Dirty paths of other owners stayed untouched. Staging used explicit paths only.
+- The CSS and the partials hold 0 changed files since the phase base (`git diff --name-only d438643b HEAD -- dashboard/lib/science dashboard/templates/partials/science`).
+- No code file changed. No test file changed.
+- No coder was spawned. No `opencode` or `openchamber` command ran. No push, no publish, no paid generation.
