@@ -1,0 +1,115 @@
+# Jr Green role log: Phase 4, step 0 (Phase 3 fix round), heading, base task and Lesson 11
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+role: jr-green on route claude-agent/sonnet#high (family claude, route run_id 8996)
+phase_base_sha: 9d163f59c10f0ccf678e834edf2ea058b53196a5
+role_base_sha: 0551ec88c8870488c84b838e5e8d397d431a53d1 (git rev-parse HEAD at the start; the last commit was of this track)
+tasks: close the Phase 3 conditional fix round task; write the Phase 4 heading; Record the Phase 4 base; Lesson 11 (each marked `[~]` first, then `[x]` with evidence)
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+## MEASURE_AGENT_RESULT
+
+role: jr-green
+status: in_progress
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: pending
+tests_run: pending
+files_changed: pending
+plan_updates: pending
+known_failures: pending
+handoff: provisional block; the final block below replaces it as the last block
+END_MEASURE_AGENT_RESULT
+
+## Start
+
+- `git status --short` read first. Dirty paths of other owners (primary_v2_look, storytime_*, green-s5g7-manifest, the video render script, dashboard/AGENTS.md, dashboard/raw.json, root --help and -.png) were not touched and not staged.
+- `git rev-parse HEAD` at the start: 0551ec88, equal to the role base (0 moved commits; the last commit was of this track).
+- Process note: the measure guard printed its Phase 3 checkpoint reminder on each plan edit; it changed no file. The edit tool edited the plan.md of this track. tracks.md was not edited.
+
+## Step 0: the Phase 3 fix round task
+
+- The task text says: when the content review records no blocking finding, the log of the task records `blocking_found: 0` and no package changes.
+- review_result_read: `measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p3.json` (read from disk by this role): status pass, `blocking_found: 0`, `blocking_open: 0`, route run id 8991.
+- blocking_found: 0
+- package_changes: none (0 files)
+- commit 1 = fc4b12038b2f06c4998c7caa69725ca545da4dcd (plan.md only: the task marked `[x]`, first line ends `Fix commit: not run, no Blocker;`, evidence on the indented lines)
+- commit 1b = 9d163f59c10f0ccf678e834edf2ea058b53196a5 (plan.md only: `Records commit:` with the sha of commit 1 on the first line)
+- The HEAD after commit 1b is the Phase 4 phase_base_sha: 9d163f59c10f0ccf678e834edf2ea058b53196a5.
+
+## Step 1: the Phase 4 heading
+
+- commit 2a = ff8820447b4b2b52cb905f84b70f505902ac8e4e (plan.md only: the Phase 4 heading with `[phase_base_sha: 9d163f59]`, nothing else)
+- The base task was marked `[~]` after that commit.
+
+## Step 2: Record the Phase 4 base
+
+- base_head: 9d163f59 (the phase base)
+- lint_base_exit: 1 (one `npm run lint` run through the heavy-run wrapper)
+- lint_problems: 6 (2 errors, 4 warnings, 4 files)
+- lint_list_equals_phase_1_base_list: yes (checked by script, by file, line and severity)
+- tsc_base_exit: 0
+- targeted_gate: `cd dashboard && CI=true npx vitest run __tests__/math-lesson-batch.test.ts --maxWorkers=1`, exit 0, 68 passed
+- full_suite: not rerun; `git diff --stat 80ac5763 HEAD -- dashboard` prints 0 lines (no product code changed since the Phase 1 Green run). The Phase 1 Green full run is cited: exit 0, 255 files, 4662 tests (log jr-green-p1-e47c6073.log).
+- phase_base_commit: ff8820447b4b2b52cb905f84b70f505902ac8e4e
+
+## Step 3: Lesson 11
+
+- The full labels are in `measure/runs/math_p3_book1_lessons_2_14_20261207/lesson-11.log`.
+- Lessons 9 and 10 were the shape model: the same 12 steps, the same checks, the same print path, the same scratch scripts (copied and adapted under ~/.cache/math-p3-p4/). No lesson text came from another package.
+- Order file line read before the package was written: 11. `INDICATOR_ORDER` printed `lesson: 11 indicator_order: ok` right after the package, and again as the gate of step 4.
+- The topic list got its tenth line (outside the repository). The package, the slot list and the PDFs are outside the repository.
+- PACKAGE_CHECK: steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 4, result pass, exit 0. RELEASE_VERIFY exit 0. SLOT_LIST exit 0, 113 lines, 0 bytes above 0x7F.
+- PRINT_COMPILE: every label of the plan row and of the test strategy holds on the first handoff compile (11 pages). Nine single scratch trials tuned the layout first; no fix round ran in the handoff folder.
+- LANGUAGE_AUDIT on the whole folder exits 1 for the 3 known m01.json forge brief lines. The scratch folder with m11.json alone gives 0, 0, 0 and exit 0.
+- DUPLICATE_AUDIT: duplicate_whole_values 0, duplicate_sentence_runs_4plus 0, fixed_frames_listed 4. A stricter scratch scan (2-word sentences and 4-word runs, against lessons 1 to 10) drove 6 rewrite rounds before the package entered the real folder.
+- The rules of the Phase 2 and Phase 3 reviews applied: `answers_logic_checked: 27 of 27` and `clue_items_unique: 2 of 2`, with every item text, answer reference, reason and Thai hint read together and recomputed by script, then recomputed again by an independent script on the real JSON (70 of 70 checks). The Phase 3 finding classes were checked on purpose: 0 division signs, 0 lone signs named in running text, 0 challenge items that need a rule on brackets, 8 of 8 key words true against their own examples, 0 items that read two ways, a tie rule in the game, and 0 statements beyond the row.
+- Design choices: this row is the word-problem row, so the lesson teaches the method itself (read, find the question, join or take away, draw a bar model, write the number sentence, solve, check). The stories join, take away, or ask how much more; every story names its whole. The explain step uses the story of the problem step with the classic wrong move (the operation chosen against the story). The sum limit of 1 and a difference above 0 hold for every item.
+- Row boundary note: the learn step teaches one-step stories only; no two-step problem and no mixed number appears. A sum of 1 whole appears in two items (practice item 6 and check item 4).
+- No look verdict was given and no look check file was written.
+
+## LOG_COPY_SCAN (before the commit)
+
+- run: `python3 -I ~/.cache/math-p3-audit/log_copy_scan.py --packages ~/Desktop/handoff/math-p3-b1/package --roots measure/runs/math_p3_book1_lessons_2_14_20261207 measure/tracks/math_p3_book1_lessons_2_14_20261207 measure/tech-debt.md measure/lessons-learned.md`
+- first run: log_copy_hits: 1 (a 6-word run of an object phrase in lesson-11.log); the phrase was reworded
+- final run: log_copy_files_scanned: 58, log_copy_hits: 0, log_copy_fixed_frames: 0, exit 0
+- log_copy_hits: 0
+
+## Guards (staged files, before the commit)
+
+- THAI_GREP (staged form, the gate path list): exit 1, no output; control on the Primary template: count 1
+- node-id guards (the real-id ERE and the lookahead pattern over the runs and track folders, staged form): exit 1 and exit 1, no output
+- RELEASE_LEAK_CHECK clause 1 (staged form): exit 1, no output; `git ls-files -- content/math content-internal`: 0 files
+- release title and lesson title probe on the two new logs (staged form): exit 1, no output
+- SCHEMA_DIFF_GUARD against the phase base: `schema_diff_files: 0`
+- LOOK_CONTRACT_GUARD against the phase base: `look_contract_files_changed: 0`
+- staged files outside measure/: 0
+- files outside measure/ changed by this role: 0
+- dirty paths of other owners: left untouched and unstaged
+
+## Notes for the review roles
+
+- Row scope: word problems with fractions that share one denominator; the sum limit of 1; a difference above 0; denominators 2 to 10. A script asserted the limits for every item.
+- Look at the two clue items of step 10: the unique answer of each was enumerated by script. Item 3 of step 10 is a number sentence item, not a clue item.
+- Tags: the indicator on all 12 steps and the standard on step 12. The snapshot ties no glossary term to this indicator, so no term tag exists.
+- Layout: page 1 ends after the picture because the step 2 heading starts page 2; page 4 starts with the learn picture; page 6 holds steps 6 and 7 and is full to the foot; check item 4 starts page 8; pages 10 and 11 hold one short step each.
+- The Thai fill will change line lengths, so the page breaks need a new check at the Thai card.
+- The F-P1-LANG-1 hits stay in m01.json. This role does not edit the package of lesson 1.
+- New tracked files: lesson-11.log and this log, both under measure/runs/math_p3_book1_lessons_2_14_20261207/.
+- New files outside the repository: m11.json, slots/m11.txt, the tenth line of topics/lessons-2-14.tsv, the lesson 11 PDF/X-1a and 2 chrome PDFs, all under ~/Desktop/handoff/math-p3-b1/. None is tracked.
+- The Phase 4 content review was not started by this role. Lessons 12 to 14 are not started.
+
+## MEASURE_AGENT_RESULT
+
+role: jr-green
+status: done
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: commit 1 = fc4b12038b2f06c4998c7caa69725ca545da4dcd (Phase 3 fix round task closed as not needed, plan.md only); commit 1b = 9d163f59c10f0ccf678e834edf2ea058b53196a5 (its records sha, plan.md only; this is the Phase 4 phase_base_sha); commit 2a = ff8820447b4b2b52cb905f84b70f505902ac8e4e (the Phase 4 heading, plan.md only; the Phase 4 base commit); commit 2 (plan.md: base task [x] and Lesson 11 [x] with evidence, lesson-11.log, this log); commit 3 (adds the commit 2 sha to the first lines of the Lesson 11 task and of the base task)
+tests_run: base: PROJECT_LINT (exit 1, 6 problems equal to the Phase 1 base list), PROJECT_TSC (exit 0), targeted gate math-lesson-batch (exit 0, 68 passed), full suite cited from the Phase 1 Green run (no product code changed); lesson 11: LANGUAGE_AUDIT (whole folder exit 1 for the 3 known m01.json lines; m11.json alone 0, 0, 0 exit 0); DUPLICATE_AUDIT (0, 0, frames 4, exit 0); INDICATOR_ORDER (lesson: 11 indicator_order: ok, twice, pass); PACKAGE_CHECK (steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 4, pass, exit 0); RELEASE_VERIFY (exit 0, ok); PACKAGE_PATHS (exists yes, tracked 0); SLOT_LIST (113 lines, ASCII); PRINT_COMPILE (11 pages, every label holds, no fix round in the handoff folder); PDF_PATHS (exists yes, tracked 0); LOG_COPY_SCAN (log_copy_hits: 0); THAI_GREP, node-id guards, RELEASE_LEAK_CHECK, SCHEMA_DIFF_GUARD and LOOK_CONTRACT_GUARD (all clean, staged form)
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md; measure/runs/math_p3_book1_lessons_2_14_20261207/lesson-11.log; measure/runs/math_p3_book1_lessons_2_14_20261207/jr-green-p4-base-lesson11-0551ec88.log; outside the repository (untracked, in ~/Desktop/handoff/math-p3-b1/): package/m11.json, slots/m11.txt, topics/lessons-2-14.tsv (line 10), pdf/Math-Advantage-P3-Book-1-Lesson-11_PDFX-1a.pdf, pdf/chrome/m11.pdf, pdf/chrome/m11-repeat.pdf
+plan_updates: Phase 3 fix round task [x] with blocking_found 0 and its records sha (commits 1 and 1b); Phase 4 heading holds the phase base (commit 2a); base task [~] then [x] with evidence and the phase base commit; Lesson 11 [~] then [x] with package, audit and print evidence; commit 3 adds the commit shas to the first lines
+known_failures: none in these tasks. LANGUAGE_AUDIT on the whole folder still shows sentences_over_limit 3, all in m01.json (F-P1-LANG-1, open, not a lesson 11 value). PROJECT_LINT exits 1 at the base with the 6 listed problems (the base list of the card).
+handoff: Final HEAD is commit 3 of this role (its sha is in the final message; a file cannot hold the sha of the commit that contains it). phase_base_sha 9d163f59c10f0ccf678e834edf2ea058b53196a5; role_base_sha 0551ec88c8870488c84b838e5e8d397d431a53d1; Phase 4 heading as written: `## Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]`; Phase 4 base commit ff8820447b4b2b52cb905f84b70f505902ac8e4e. Tasks flipped to [x]: The content review fix round of lessons 7 to 10 (blocking_found 0, no package change; Fix commit: not run, no Blocker; Records commit fc4b1203), Record the Phase 4 base, Lesson 11 (evidence in the plan and in lesson-11.log). Tasks flipped to [b]: none. Lesson 11 labels: package_sha256 7a3f42b0a26fe19b8b45419391d678dacef69edb22cbcbfe2a22e32bf47a8d50; steps 12; slots 113; fails 0; warns 4 (the 4 fixed not-applicable rows); PDF sha256 abdb97b5b16a66c0ce64f42e22fc0fdc867c0bed748279c4e952b6001b67ab1f; pages 11; language audit (m11 alone) 0, 0, 0; duplicate audit 0, 0, frames 4; answers_logic_checked: 27 of 27; clue_items_unique: 2 of 2; log_copy_hits 0; lesson: 11 indicator_order: ok. New files outside the repository: m11.json, m11.txt slot list, the PDF/X-1a and 2 chrome PDFs, the tenth line of the topic list. No look verdict given; the content review role of the phase owns it. Lessons 12 to 14 are not started. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
