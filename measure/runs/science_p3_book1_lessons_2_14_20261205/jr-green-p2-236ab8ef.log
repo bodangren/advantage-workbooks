@@ -1,0 +1,179 @@
+# Jr Green log: Science P3 Book 1 lessons 2-14, Phase 2 Green (order flag and new look)
+
+Role: jr-green (route minimax-cn-coding-plan/MiniMax-M3.1-Flash, family minimax, run 8737).
+Track: science_p3_book1_lessons_2_14_20261205.
+Phase: `Phase 2: The new look and the indicator order [phase_base_sha: 74bb6f51]`.
+
+The Red round of this phase ran on opencode-go/muse-spark-1.3-contributor#high (family muse). The
+two families differ, so the Red and Green rounds of the phase are independent.
+
+## Base commits
+
+| Item | Value |
+|---|---|
+| `phase_base_sha` | 74bb6f51 (immutable, from the phase heading) |
+| `role_base_sha` | 236ab8ef95e3ffb8ed511d349e5960d2a47d1dea |
+| Red commit, order and look rows | 0b7163fa |
+| Red commit, Red log | 8ce8cb70 |
+| Red commit, RN14 amendment | 236ab8ef |
+| Marker commit, Green tasks in progress | 8e7013d2 |
+| Green code commit | 18e972ee9127be1705addb85b8d692dbfe61f112 |
+
+The three Red commits sit inside `phase_base_sha..HEAD`. The command
+`git log --oneline 74bb6f51..236ab8ef` lists 6 commits, and 3 of them are the Red commits.
+
+## Thai filter
+
+The Thai filter ran before any file was read outside the Red set. The command was
+`LC_ALL=C.UTF-8 grep -cP '[\x{0E00}-\x{0E7F}]' <file>`. Each file printed 0.
+
+- The 3 track files: `spec.md`, `plan.md`, `test-strategy.md`.
+- `measure/index.md` and `measure/anti-patterns.md`.
+- The 3 Red test files and `dashboard/__tests__/fixtures/science-fixtures.ts`.
+- `dashboard/lib/science/render.ts`, `styles.ts`, `package.ts`, `answer-key.ts` and `output-path.ts`.
+- `dashboard/scripts/print/make-science-lessons-pdf.ts` and `dashboard/scripts/check-science-package.ts`.
+- The 16 files under `dashboard/templates/partials/science/`.
+- The 15 files under `dashboard/templates/partials/math/` and `dashboard/lib/math/styles.ts`.
+- `measure/archive/science_p3_look_20261205/` and `measure/archive/science_p3_look_v2_20261205/`.
+- The 5 files this round changed, the `plan.md` of the track and this log.
+
+## Task 1: the harness, Green round 2
+
+The batch print script gained the flag `--order <file>`. The check mode needs `--packages` and
+`--order` only. It takes no `--out`, writes nothing, and needs no Chrome and no PDF.
+
+| Label | Value |
+|---|---|
+| `ORDER_GREEN_TEST_COMMAND` exit | 0 |
+| `ORDER_GREEN_TEST_COMMAND` test files passed | 1 |
+| `ORDER_GREEN_TEST_COMMAND` tests passed | 13 |
+| `ORDER_GREEN_TEST_COMMAND` tests failed | 0 |
+
+The rows B8 and B9 of `dashboard/__tests__/science-lesson-batch.test.ts` pass. The order file holds
+one indicator id per line, and lesson N takes line N. The script prints
+`lesson: N indicator_order: ok|mismatch|repeated|missing` per lesson and
+`indicator_order_result: pass|fail` at the end. The script never prints an indicator id.
+
+The repeat label covers both cases of a repeat: an order-file entry that an earlier lesson already
+used, and a package indicator that an earlier lesson already used.
+
+## Task 2: the new look, Green round
+
+The CSS of `dashboard/lib/science/styles.ts` holds the v2 type sizes, the 12 band colours, the
+write space of 18 mm, the drawing space of 70 mm and the picture box. The partial
+`dashboard/templates/partials/science/shell.html` drops the marker of the key. The partial
+`dashboard/templates/partials/science/picture.html` prints the labelled box. The renderer
+`dashboard/lib/science/render.ts` stops inserting the key. The key builder and the key partial
+stay in the repository and are not used by the student render.
+
+| Label | Value |
+|---|---|
+| `LOOK_GREEN_TEST_COMMAND` exit | 0 |
+| `LOOK_GREEN_TEST_COMMAND` test files passed | 2 |
+| `LOOK_GREEN_TEST_COMMAND` tests passed | 42 |
+| `LOOK_GREEN_TEST_COMMAND` tests failed | 0 |
+| Combined 3-file gate exit | 0 |
+| Combined 3-file gate test files passed | 3 |
+| Combined 3-file gate tests passed | 55 |
+| Combined 3-file gate tests failed | 0 |
+
+The measured values of the new look, read from the CSS and from one rendered student document:
+
+| Item | Value |
+|---|---|
+| Body type of `.science-lesson` and `.bl-en` | 14pt |
+| Step title of `.science-step h2` | 18pt |
+| Step subtitle of `.step-subtitle` and `.prompt` | 15pt |
+| Step badge of `[data-step-badge]` | 14pt |
+| Rules under 14pt | 5, and every one of them is a key rule |
+| Band rules keyed by `[data-step-id]` | 12 |
+| Distinct band colours | 12 |
+| Grey band colours | 0 |
+| Write space of `[data-write-row] .write-space` | 18mm |
+| Drawing space of `.drawing-space` | 70mm |
+| `data-answer-key` elements in the student document | 0 |
+| Answer Key heading in the student document | 0 |
+| Picture boxes and picture labels | 3 and 3 |
+| `img` elements in the student document | 0 |
+
+The rule `.step-subtitle` is a CSS hook of the v2 look. The 12 step partials are outside the write
+set of this phase, so no step markup carries the class yet. The rule `.prompt` carries the same
+15pt and is in the markup.
+
+## Gates
+
+| Gate | Exit | Labels |
+|---|---|---|
+| `ORDER_GREEN_TEST_COMMAND` | 0 | test files 1, tests 13, failed 0 |
+| `LOOK_GREEN_TEST_COMMAND` | 0 | test files 2, tests 42, failed 0 |
+| Combined 3-file gate | 0 | test files 3, tests 55, failed 0 |
+| Science and print neighbouring suites | 0 | test files 12, tests 321, failed 0 |
+| `PROJECT_TSC` | 0 | no output |
+| `PROJECT_LINT` | 1 | `problems: 6`, `errors: 2`, `warnings: 4`, `files: 4` |
+| `PROJECT_LINT` scoped | 0 | 4 paths, `--max-warnings 0` |
+| `PROJECT_TESTS` | 0 | test files 253, tests 4591, failed 0, duration 987.91s |
+
+The problem list of `PROJECT_LINT` equals the base list of `test-strategy.md` section 1.3. The 4
+files and the 6 rows are the base rows: `__tests__/plan-level-bank-5-9.test.ts`,
+`__tests__/quest-cover-template.test.ts`, `app/review/sheet/[book]/page.tsx` and
+`vitest-jest-dom.d.ts`. No row of the base list changed, and no row of the changed files is new.
+
+The scoped lint of the 4 paths of the phase exits 0:
+`__tests__/science-look-v2.test.ts lib/science/styles.ts lib/science/render.ts scripts/print/make-science-lessons-pdf.ts`.
+
+`PROJECT_TESTS` ran in ONE run with no filter, no `--changed` and no `--exclude`, in the folder
+`dashboard/`, with `TMPDIR=/home/daniebo/.cache/tmp`.
+
+## Guards
+
+| Guard | Result |
+|---|---|
+| `THAI_GREP` | exit 1, output lines 0 |
+| `THAI_GREP` control | exit 0, count 1 |
+| `RELEASE_LEAK_CHECK` clause 1 | exit 1, output lines 0 |
+| `RELEASE_LEAK_CHECK` clause 1, tracked content folders | `git ls-files -- content/science content-internal` prints nothing |
+| `RELEASE_LEAK_CHECK` clause 2 | `track_files: 4`, node id grep exit 1, output lines 0 |
+| `RELEASE_LEAK_CHECK` clause 2 control | exit 0, count 6 |
+| `SCHEMA_DIFF_GUARD` | `schema_diff_files: 0` |
+| `SCHEMA_DIFF_GUARD` control | count 1 |
+| `LOOK_CONTRACT_GUARD` | `look_contract_files_changed: 4`, `look_contract_files_expected: 4` |
+| Red byte rule | `git diff --stat 236ab8ef HEAD` over the 3 Red files and the fixture prints nothing |
+| Package dependency rule | `git diff --stat 74bb6f51 HEAD` over `dashboard/package.json` and `dashboard/package-lock.json` prints nothing |
+
+The controls ran on the file the plan names for each guard. The control of `RELEASE_LEAK_CHECK`
+clause 2 needs one change of the command: the plan names the file
+`measure/archive/science_p3_b1_lesson1_20261204/spec.md`, and that folder is not in the working
+tree, because the closeout of the lesson 1 card emptied it from the disk. The blobs stay in HEAD.
+`git grep` skips a path that is not in the working tree, so the control was run with the folder
+pathspec `measure/archive` and it printed a count of 6 for the archived spec.md. The same pattern
+on a tracked file of the runs folder printed a count of 1. The pattern is not vacuous.
+
+## Files changed
+
+| Path | Change |
+|---|---|
+| `dashboard/scripts/print/make-science-lessons-pdf.ts` | The flag `--order <file>` and the check mode |
+| `dashboard/lib/science/styles.ts` | The v2 type sizes, the 12 band colours, the spaces and the picture box |
+| `dashboard/lib/science/render.ts` | The renderer stops inserting the answer key |
+| `dashboard/templates/partials/science/shell.html` | The marker of the key is gone |
+| `dashboard/templates/partials/science/picture.html` | The labelled picture box |
+
+New files: none. The log of this round is the only new file of the round, and it sits under
+`measure/runs/`.
+
+No npm dependency. No change to the schema, the package shape, the checker rows, the key builder,
+the key partial or any file of another track. The dirty paths of other owners were never staged.
+
+## Commits
+
+| Commit | Subject |
+|---|---|
+| 8e7013d2 | `measure(plan): mark the Phase 2 Green tasks in progress` |
+| 18e972ee | `feat(science): new look and --order flag` |
+
+## Known limits
+
+- The lesson 1 reprint, the look check of that reprint and the 13 lesson tasks of Phase 3 to
+  Phase 5 are out of this round. They wait for the next roles.
+- The teacher book has no Science path today, so the key builder and the key partial stay unused.
+- The rule `.step-subtitle` waits for a phase that may change a step partial.
