@@ -127,7 +127,7 @@ function readSnapshotValue(raw: unknown): MathReleaseSnapshot {
         hasExactKeys(node, ['id', 'kind', 'title_en'], 'snapshot node');
         const id = asText(node['id'], 'node id');
         if (!RELEASE_NODE_ID.test(id)) throw new ReleaseError('bad_file', 'A node id breaks the release id grammar.');
-        if (seen.has(id)) throw new ReleaseError('bad_file', `The snapshot holds the node id ${id} twice.`);
+        if (seen.has(id)) throw new ReleaseError('bad_file', 'The snapshot holds a duplicate node id.');
         seen.add(id);
         const kind = asText(node['kind'], 'node kind');
         const titleEn = asText(node['title_en'], 'node title', true);

@@ -180,6 +180,15 @@ function isBilingual(value: unknown): boolean {
 }
 
 /**
+ * Tells whether a value is a bilingual field with text on both sides.
+ * @param value The value to read.
+ * @returns True for a bilingual field with a non-space `th` and `en`.
+ */
+function isTextBilingual(value: unknown): boolean {
+    return isBilingual(value) && hasText(field(value, 'th')) && hasText(field(value, 'en'));
+}
+
+/**
  * Writes the path of a walked value.
  * @param node The last link of the path.
  * @returns The path in dot notation, with array indexes.
@@ -318,7 +327,7 @@ function findStep(steps: unknown[] | null, id: string): FoundStep | null {
 }
 
 /**
- * Tells whether an inquiry answer is `open` alone or `model` with a text object.
+ * Tells whether an inquiry answer is `open` alone or `model` with a bilingual text.
  * @param answer The raw answer.
  * @returns True for a valid answer shape.
  */
@@ -327,7 +336,7 @@ function isAnswerShape(answer: unknown): boolean {
     const keys = Object.keys(answer);
     const kind = field(answer, 'kind');
     if (kind === 'open') return keys.length === 1;
-    if (kind === 'model') return keys.length === 2 && isRecord(field(answer, 'text'));
+    if (kind === 'model') return keys.length === 2 && isTextBilingual(field(answer, 'text'));
     return false;
 }
 
@@ -506,14 +515,18 @@ function checkAnswerRefs(steps: unknown[] | null): Outcome {
         if (found === null) bad.push(`${id} missing`);
         return found;
     };
+    const learn = need('learn');
+    if (learn !== null && !isTextBilingual(field(learn.step, 'worked_example'))) {
+        bad.push(`${learn.prefix}.worked_example`);
+    }
     for (const id of ['try-together', 'practice', 'challenge']) {
         const found = need(id);
         if (found === null) continue;
         bad.push(...itemProblems(found, 'items', (item, prefix) =>
-            isBilingual(field(item, 'answer')) ? [] : [`${prefix}.answer`]));
+            isTextBilingual(field(item, 'answer')) ? [] : [`${prefix}.answer`]));
     }
     const problem = need('read-the-problem');
-    if (problem !== null && !isBilingual(field(problem.step, 'answer'))) {
+    if (problem !== null && !isTextBilingual(field(problem.step, 'answer'))) {
         bad.push(`${problem.prefix}.answer`);
     }
     const explain = need('explain-your-thinking');
@@ -539,7 +552,7 @@ function checkAnswerRefs(steps: unknown[] | null): Outcome {
     const language = need('language-questions');
     if (language !== null) {
         bad.push(...itemProblems(language, 'questions', (question, prefix) =>
-            isBilingual(field(question, 'model_answer')) ? [] : [`${prefix}.model_answer`]));
+            isTextBilingual(field(question, 'model_answer')) ? [] : [`${prefix}.model_answer`]));
     }
     return failOn(bad);
 }
@@ -674,9 +687,9 @@ function styleParagraphs(steps: unknown[] | null): Outcome {
     const bad: string[] = [];
     if (paragraphs.length !== 4) bad.push(`${base}: count ${paragraphs.length}, expected 4`);
     paragraphs.forEach((paragraph, index) => {
-        const en = field(field(paragraph, 'text'), 'en');
+        const en = field(paragraph, 'en');
         const words = typeof en === 'string' ? wordCount(en) : -1;
-        if (words < 35 || words > 60) bad.push(`${base}.${index}.text.en: ${words} words`);
+        if (words < 35 || words > 60) bad.push(`${base}.${index}.en: ${words} words`);
     });
     return warnOn(bad);
 }

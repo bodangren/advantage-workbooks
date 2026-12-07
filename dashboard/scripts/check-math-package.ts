@@ -80,14 +80,15 @@ function oneLine(text: string): string {
 /**
  * Escapes the characters that break a slot line.
  * @param text A path, a hint, or an English text.
- * @returns The text with a backslash, a tab, a line feed, and a carriage return as two characters.
+ * @returns ASCII text. Controls use two characters. Other non-ASCII uses four hex digits.
  */
 function escapeSlotText(text: string): string {
-    return text.replace(/[\\\t\n\r]/g, (char) => {
+    const escaped = text.replace(/[\\\t\n\r]/g, (char) => {
         if (char === '\\') return '\\\\';
         if (char === '\t') return '\\t';
         return char === '\n' ? '\\n' : '\\r';
     });
+    return asciiOnly(escaped);
 }
 
 /**
@@ -171,8 +172,12 @@ function main(argv: string[]): number {
         const raw = readMathPackageFile(args.pkg);
         return args.mode === 'slots' ? runSlots(raw) : runCheck(args, raw);
     } catch (error) {
-        if (error instanceof MathPackageFileError || error instanceof ReleaseError) {
+        if (error instanceof MathPackageFileError) {
             console.error(asciiOnly(`error: ${error.message}`));
+            return 2;
+        }
+        if (error instanceof ReleaseError) {
+            console.error('error: file_error');
             return 2;
         }
         throw error;
