@@ -1,0 +1,70 @@
+role_base_sha: 00903db3ded22a8568f0eac55f7883541f2159f5
+phase_base_sha: the orchestrator writes the Phase 2 value after this commit lands, with no commit in between
+track: science_p3_book1_lessons_2_14_20261205
+phase: track setup
+role: strategy
+status: complete
+
+TASK
+- Refresh the spec, the plan, the test strategy and the metadata of the reopened card, and move the card on the board out of the shelved list.
+- The PM took the card off the shelf on 2026-12-07 at 09:35 ICT. The new look and the indicator order come first.
+- No product code, no test, no lesson content, no push, no publish.
+
+WHAT CHANGED
+- spec.md: refreshed. The facts run F1 to F49. The new look section holds the type, the colour, the picture box and the key rule. The convention table holds the 12 conventions of the look card and reads each one as pass, partial or not applicable. The requirements run (a) to (g), and (d) holds the changed-contract rows and the answer-reference exclusion. The acceptance criteria name the 9 amended rows of the frozen test file.
+- plan.md: 5 phases. Phase 1 keeps its heading and its phase_base_sha byte-identical, and its 3 done task lines keep their commit SHAs. The lesson tasks of lessons 2 to 6 moved to Phase 3 in a dated note. Phase 2 holds the order pre-flight, the second harness round, the new-look round, the lesson 1 reprint and the look check of that reprint. Phase 3 holds lessons 2 to 6, Phase 4 holds lessons 7 to 10, Phase 5 holds lessons 11 to 14, the memory, the review pass and the closeout.
+- test-strategy.md: 5-phase map with the risk of each phase and the review applicability. Section 3 holds the Phase 1 decisions P1-D1 to P1-D16, the rows B1 to B9, the mutants MB1 to MB16, the proof protocol, the guards with their controls and the anti-pattern coverage. Section 5 holds the Phase 2 decisions N2-D1 to N2-D14, the rows LV1 to LV13, the mutants MV1 to MV13, the guardrails, the changed-contract risks and the anti-pattern coverage. Section 9 holds the phase_base_sha capture points.
+- metadata.json: status in_progress, updated_at 2026-12-07, estimated_tasks 34, actual_tasks 3, and one sentence on the reopen.
+- measure/tracks.md: the card moved from the shelved list to the in-progress list, marked [~], with the reopen date and the reason.
+- The plan check of e077ab8a is committed with this change. It holds 2 blocking findings and 11 non-blocking findings. Both blocking findings are fixed in the refreshed files: the PDF name carries no leading zero, and the Nth-indicator rule has the mechanical order check.
+
+THE DECISIONS AGAINST A DEFAULT
+1. The card reopens with 5 phases, and the new look and the indicator order come before the lesson phases. The default was to fold the new look into the lesson phases. The reason: the Science renderer still prints the old look, so a lesson printed today would be wrong, and the indicator order work was deferred to this card on 2026-12-05.
+2. The Phase 1 heading and its phase_base_sha stay byte-identical, and the lesson 2 to 6 task lines moved to Phase 3 instead of being rewritten in place. The default was to renumber Phase 1. The reason: a landed phase base never moves, so the move sits in a dated note.
+3. The new phase headings carry the literal placeholder [phase_base_sha: <sha>]. The default was to write a predicted sha. The reason: the orchestrator writes the real value right after this strategy commit, and a sha that predates that commit would be wrong.
+4. The new look changes 4 files: dashboard/lib/science/styles.ts, dashboard/lib/science/render.ts, dashboard/templates/partials/science/shell.html and dashboard/templates/partials/science/picture.html. The default was to add new partials. The reason: the Science shape carries no field for the parts the conventions name, so a new partial would have nothing to print.
+5. The key builder and the key partial stay in the repository, unused by the student render. The default was to delete them. The reason: the teacher book needs them later, and a test calls the builder directly.
+6. Nine rows of the frozen file dashboard/__tests__/science-render.test.ts change, and no other row of that file changes. The default was to rewrite the file. The reason: the student document contract changes on purpose, so the rows that pin the key inside the student book must change and the rest must stay.
+7. Rule 9 and rule 10 of the look check read not applicable, never pass. The default was to mark them as a pass. The reason: the Science shape holds no file key, so a labelled placeholder is the specified output, and a rule that cannot pass is never recorded as a pass.
+8. The printable slot count is the slots label less the answer-reference slots, computed by a scratch script over the real JSON. The default was to use the slots label of the checker. The reason: the student book prints no answer, so the answer markers are gone with the key, and the checker rows change in no line. This is the Math finding M6, carried over.
+9. The Nth-indicator rule gets a mechanical check with the flag --order and the rows B8 and B9. The default was to leave the rule to the content review. The reason: the plan check of e077ab8a found that the checker rows node-ids and indicator-tagged pass when two lessons reuse one indicator or when a lesson takes a wrong but existing indicator.
+10. The order pre-flight is a Claude task, and the order file stays in the internal handoff folder. The default was any route. The reason: the pre-flight reads the release and the real snapshot, and the release holds Thai.
+11. The Red round of the new look writes the new file and amends the frozen file in one commit. The default was two commits. The reason: the Red base must fail for both reasons at once, and the byte rule then holds for both files.
+12. metadata.json holds estimated_tasks 34, the real count of task lines in plan.md. The default was the 18 of the shelved card. The reason: the reopen adds 5 phase base tasks, 4 manual verification tasks, 2 new-look tasks, 2 order tasks, the preprint, the look check of the preprint and the closeout.
+13. The risk of Phase 2 and of Phase 5 is high, the risk of Phase 1, Phase 3 and Phase 4 is medium, and no phase is critical. The default was one risk for the card. The reason: Phase 2 changes the printed book of every lesson and the CLI contract of the batch print script, and Phase 5 sends the PDFs to a printer.
+14. The spec fact F22 no longer holds the counts of the last full-suite pass. The default was to keep them. The reason: no test count may sit in plan.md or spec.md, and the counts stay in the evidence file that F22 names.
+15. The lesson template step 4 names RELEASE_VERIFY. The default was to leave it in the gate table only. The reason: the plan check of e077ab8a found that the row had no caller in plan.md while test-strategy.md section 4.1 step 4 requires it.
+
+THE 12 OPEN QUESTIONS AND THEIR DEFAULTS
+1. The lesson count of the card. Default: 13 lessons, 2 to 14, at about 4 a week over 9 weeks.
+2. The indicator order. Default: the strand order of the snapshot. Lesson N takes the Nth P3 indicator.
+3. The topic list. Default: one internal file, ~/Desktop/handoff/science-p3-b1/topics/lessons-2-14.tsv, with one line per lesson. It never enters a tracked file.
+4. The package file names. Default: s02.json to s14.json, in the package folder of lesson 1.
+5. The PDF file names. Default: Science-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf, with no leading zero, in the pdf folder of the handoff.
+6. The look check files. Default: one file per lesson, measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-N.md.
+7. The Thai card. Default: one later card for the Thai draft of all 13 lessons. This card does not write it.
+8. The shared harness. Default: one Red test file, one batch print script, one look input script. The harness holds no real data.
+9. The review pass. Default: one pass at the end of the card, on the harness and on a sample of the lessons, plus one content review on a Claude route.
+10. The push. Default: no push. The orchestrator runs the leak check after the closeout and waits for the publication answer.
+11. The teacher book. Default: out of scope. The student book holds no key, the key builder stays in the repository, and the teacher book arrives in a later card.
+12. The new-look scope. Default: the new look changes the CSS, the partial markup and the student document. It adds no lesson field and no new partial.
+
+THE CHECKS
+- check_1 thai_grep: LC_ALL=C.UTF-8 git grep --cached -n -I -P '[\x{0E00}-\x{0E7F}]' -- measure/tracks/science_p3_book1_lessons_2_14_20261205 measure/tracks.md. The --cached flag goes right after git grep, or the command exits 128. Result: exit 1, no output.
+- check_1_control thai_grep: the same command with -c on dashboard/templates/primary_template.html. Result: exit 0 and the count 1, so the probe can see a hit.
+- check_2 staged_paths: git diff --cached --name-only. Result: 8 paths, the 8 named in this log, and no path of another owner.
+- check_3 phase_1_heading: the heading line of Phase 1 in the staged plan.md against the line at HEAD. Result: cmp reports no difference. The staged diff touches only the Phase 2 and Phase 3 headings of the old plan, and the Phase 1 heading is not one of the changed lines.
+- check_4 no_test_count: a grep for a digit count of tests in the staged plan.md and the staged spec.md. Result: no match in plan.md, and no match in spec.md after the fix of F22.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: science_p3_book1_lessons_2_14_20261205
+phase: track setup
+commits: see git log
+tests_run: none (this role writes no code and no test)
+files_changed: measure/tracks.md, measure/tracks/science_p3_book1_lessons_2_14_20261205/spec.md, measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md, measure/tracks/science_p3_book1_lessons_2_14_20261205/test-strategy.md, measure/tracks/science_p3_book1_lessons_2_14_20261205/metadata.json, measure/runs/science_p3_book1_lessons_2_14_20261205/spec-review-e077ab8a.json, measure/runs/science_p3_book1_lessons_2_14_20261205/spec-review-e077ab8a.log, measure/runs/science_p3_book1_lessons_2_14_20261205/strategy-00903db3.log
+plan_updates: the card sits in the in-progress list of measure/tracks.md, marked [~], with the reopen date and the reason. plan.md holds 5 phases: Phase 1 keeps its heading and its phase_base_sha e077ab8a byte-identical with its 3 done task lines and their commit SHAs, and a dated note moves the lesson 2 to 6 task lines to Phase 3. Phase 2 holds the order pre-flight, the harness Red round 2 and Green round 2, the new-look Red round and Green round, the lesson 1 reprint, the look check of that reprint and the manual verification. Phase 3 holds lessons 2 to 6, Phase 4 holds lessons 7 to 10, Phase 5 holds lessons 11 to 14, the memory, the review pass, the manual verification and the closeout. The gate table holds RED_TEST_COMMAND, GREEN_TEST_COMMAND, ORDER_TEST_COMMAND, ORDER_GREEN_TEST_COMMAND, LOOK_TEST_COMMAND, LOOK_GREEN_TEST_COMMAND, PROJECT_TESTS, PROJECT_TSC, PROJECT_LINT, THAI_GREP, RELEASE_LEAK_CHECK, SCHEMA_DIFF_GUARD, LOOK_CONTRACT_GUARD, RELEASE_VERIFY, PACKAGE_CHECK, SLOT_LIST, PACKAGE_PATHS, PDF_PATHS, PRINT_COMPILE, LOOK_CHECK, ORDER_PREFLIGHT and INDICATOR_ORDER. The 4 new phase headings carry the placeholder [phase_base_sha: <sha>]. metadata.json holds status in_progress, updated_at 2026-12-07T00:00:00+07:00, estimated_tasks 34, actual_tasks 3 and the reopen note.
+known_failures: none in the code. Open guard item: measure-guard asks for a 7-character commit SHA on the 3 done Phase 1 task lines of plan.md. This role did not change those lines, because the guard note says to wait for the order.
+handoff: The card reopened on 2026-12-07 at 09:35 ICT on the PM order, and it now runs in 5 phases. The HEAD this role started from is 00903db3ded22a8568f0eac55f7883541f2159f5. The 5 phase headings are: "## Phase 1: The shared lesson harness and lessons 2 to 6 [phase_base_sha: e077ab8a]", "## Phase 2: The new look and the indicator order [phase_base_sha: <sha>]", "## Phase 3: Lessons 2 to 6 [phase_base_sha: <sha>]", "## Phase 4: Lessons 7 to 10 [phase_base_sha: <sha>]", "## Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: <sha>]". Phase 2 is the first phase that needs a phase_base_sha. The orchestrator writes that value after this strategy commit lands, with no commit in between, and the value must not be a sha that predates this commit. The capture comes before the base task of the phase, before any file outside measure/ changes and before any folder under ~/Desktop/handoff/ changes. The decisions against a default are the 15 lines above. The 12 open questions and their defaults are the 12 lines above. The plan check of e077ab8a is committed with this change and holds 2 blocking findings and 11 non-blocking findings. Both blocking findings are fixed in the refreshed files: the PDF name carries no leading zero, and the Nth-indicator rule has the mechanical order check with the rows B8 and B9 and the mutants MB12 to MB16. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT

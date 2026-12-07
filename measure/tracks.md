@@ -134,6 +134,11 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## In Progress
 
+- [~] **Track: Science Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-05)* *(Reopened: 2026-12-07)*
+  *Link: [./tracks/science_p3_book1_lessons_2_14_20261205/](./tracks/science_p3_book1_lessons_2_14_20261205/)*
+  *Status: in progress (PM 2026-12-07 09:35: off the shelf; the new look and the indicator order come first)*
+  Science Advantage P3 Book 1: write lessons 2 to 14 in English. Each lesson is a package in the lesson 1 shape: 12 steps in order, the same bilingual fields with the th field first and a [TH: hint] marker in every th, an answer reference for every graded item, and three placeholder pictures with a forge_brief and no paid generation. Each lesson takes the next P3 indicator in the strand order of the Mastery release, and its node tags come only from the real snapshot. Each lesson passes its package check, compiles to its own PDF/X-1a, and gets one look check over every page. The card reopens with a new-look phase first, because the Science renderer still prints the old look: body 10.5 pt, grey Picture placeholders, no colour, and the answer key inside the student book. That phase follows the 12 look conventions and the 11 blocking rules of the archived look cards, with the v2 type sizes. The deferred indicator order work returns with the card: a Claude pre-flight, the --order flag on the batch print script, and the Red rows B8 and B9. The Thai text is not written here: the Thai slots stay marked, and the Thai fill is Daniel's own later task. The real lesson packages, the topic list, the slot lists and the PDFs stay outside the public repository. Nothing is published and no push happens.
+
 - [x] **Track: Publisher Font Package**: Package dashboard compile-output fonts for publisher handoff. *(Completed: 2026-05-06)*
   *Link: [./archive/font_package_20260506/](./archive/font_package_20260506/)*
 
@@ -155,11 +160,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 ## Future Roadmap
 
 ## Shelved Tracks
-
-- [ ] **Track: Science Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-05)*
-  *Link: [./tracks/science_p3_book1_lessons_2_14_20261205/](./tracks/science_p3_book1_lessons_2_14_20261205/)*
-  *Status: shelved, not done (PM 2026-12-05)*
-  *Replaced by the Science P3 lesson 1 look card, now archived: Daniel's look review of the lesson 1 PDF (small black type, grey Picture pic-1 placeholders, no colour, the answer key inside the student book) means the lesson look comes first. Reopen when Daniel picks the look. The Phase 1 shared harness (the batch print planner and the look input script) lands first, because the committed Red test at e4de66d2 fails the full suite until its Green fills dashboard/scripts/print/, and that blocks the Storytime test flake gate. The indicator order check is deferred to this card; its design is in test-strategy.md as P1-D13 to P1-D16.*
 
 - [ ] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Created: 2026-10-07)*
   *Link: [./tracks/book_covers_20261007/](./tracks/book_covers_20261007/)*

@@ -1,0 +1,63 @@
+# Spec review (plan check) - Science Advantage P3 Book 1, lessons 2 to 14
+
+- Track: science_p3_book1_lessons_2_14_20261205
+- Phase under check: track setup and Phase 1
+- baseline_sha: e077ab8a2e354e8ede4cc69103bde41576fe01ae (supplied role_base_sha and the plan's Phase 1 base)
+- audited_head_sha: 443cbd76ee7ef2191bda0c419d8f18eb482a47af (equals HEAD at the end of the audit; HEAD was 5f7b1b16 at the start, and the two later commits are storytime-only)
+- Result JSON: measure/runs/science_p3_book1_lessons_2_14_20261205/spec-review-e077ab8a.json
+- Verdict: fail - two [W] findings. No vitest run in this role; this is a plan check.
+
+## What the diff holds
+
+git diff e077ab8a..HEAD --name-only lists 4 files: this track's plan.md (5 lines: the Phase 1 phase_base_sha tag, the base task marked [x], the Red task marked [~]), the storytime plan.md, one storytime log, and the new storytime test. HEAD moved from 5f7b1b16 to 443cbd76 while the audit ran; git diff 5f7b1b16..443cbd76 over this track prints no file, and the new storytime test holds 0 Thai and no node id, so the plan under check is unchanged and the leak check stays clean.
+
+## Blocking findings (wrong output)
+
+1. [W] The PDF/X-1a name is defined with a leading zero in plan.md:20 (and used by PDF_PATHS/PRINT_COMPILE at plan.md:38-39 and test-strategy:195/332), but spec.md:97, all 13 lesson task lines (plan.md:69-87), test-strategy P1-D7:109 and the delivered lesson 1 file use no leading zero. A role that follows its task writes Lesson-2; the gate probes Lesson-02 and reports pdf_exists: no. Fix the gate text to Lesson-N.
+
+2. [W] The Nth-indicator rule (spec.md:63/82/138) has no check. checks.ts:400-470 checks that ids exist and that the indicator is tagged, not that lesson N takes the Nth indicator or that no indicator repeats. The topic list line (plan.md:58) is the only record and no gate reads it. Needed: a Claude-route, labels-only pre-flight before lesson 2 and after the topic list is complete, printing p3_indicators (>=14), strand_order_ok, lesson_2_indicator_ok, lesson_14_indicator_exists, topic_rows: 13, distinct_indicators: 13, no_duplicate_indicator. That also confirms the count, which is sourced only to measure/archive/science_p3_book1_lesson1_20261204/spec.md:48 (7 rows, 25 indicators) and was not re-counted here, because the release holds Thai.
+
+## Non-blocking findings
+
+- [B] No phase-end gate task: spec.md:113/148 require the leak and suite gates at the end of every phase; only the final Manual Verification (plan.md:90) names them.
+- [B] No named per-lesson log for the PACKAGE_CHECK, PACKAGE_PATHS, SLOT_LIST, PRINT_COMPILE and PDF_PATHS labels.
+- [D] The 13 task lines reference the five steps instead of naming them.
+- [D] Capacity: spec.md:15 says 13 lessons at about 4 a week "fill" the 9-week window (capacity file line 28); 13 at 4 a week is about 3.3 weeks, and the plan states no rate. The phases fit.
+- [D] make-science-lessons-pdf.ts and science-look-inputs.ts have no real caller; PRINT_COMPILE and LOOK_CHECK use the lesson 1 tooling.
+- [D] The per-lesson repeat render and port_3127_closed catch no wrong output; PACKAGE_PATHS and PDF_PATHS can fold into the two main gates.
+- [D] RELEASE_VERIFY has no caller in the plan, while test-strategy 4.1 step 4 requires it.
+- [D] plan.md has 19 task lines; metadata.json says 18 and omits the base task.
+- [D] Spec F3 says the grade is 3; the schema allows 1 to 6 (workbook-schema.ts:407) and no row pins 3.
+- [D] plan.md:40 does not repeat the look-image rule (never tracked) or the no-lesson-text rule for the look file.
+- [D] Current worktree: the two Green scripts are untracked inside dashboard/scripts/print/ while the Red task is in progress (test-strategy 3.5 puts the reference copy outside the repository).
+
+## Checks that passed
+
+- The 13 lesson tasks exist (2 to 14), each with its package, PDF and look-check path.
+- The gate commands exist today: check-science-package.ts flags, make-pdfx.ts --out/--check, make-science-lesson-pdf.ts --out/--dry-run and the inside-repository refusal, science-release-snapshot.ts --verify/--snapshot.
+- Internal paths: package/, topics/, slots/, snapshot/, pdf/ and ~/.cache/sci-p3-look are all named; no lesson task writes a package, PDF, topic list or slot list into a tracked path.
+- The Thai rule: no lesson task needs Thai text; the Thai draft is a later card; the 13 lessons do not wait.
+- The look check names the image folder and the result file under measure/runs/.
+- Guards are non-vacuous: THAI_GREP exit 1 with a control count of 1; the leak check exit 1; node-id check exit 1 with track_files 4 above 0 and a control count of 6; a missing track folder prints 0, so the not-applicable rule holds.
+
+## Commands summary
+
+- git rev-parse HEAD, git merge-base --is-ancestor, git diff --stat and --name-only, git show.
+- Thai count on every file before reading it (0 in all).
+- LC_ALL=C.UTF-8 git grep -c over the plan's path list (exit 1) and the primary template control (count 1).
+- git grep leak check outside measure (exit 1), node-id check over the track (exit 1), archive control (6).
+- git ls-files on a missing track folder (0).
+- Source reads: spec.md, plan.md, test-strategy.md, metadata.json, check-science-package.ts, make-science-lesson-pdf.ts, make-pdfx.ts, output-path.ts, science-release-snapshot.ts, workbook-schema.ts, checks.ts, the archive spec/plan and the capacity file.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: science_p3_book1_lessons_2_14_20261205
+phase: track setup
+commits: none
+tests_run: none; guard probes: Thai scoped count 0 (exit 1), leak check exit 1, node-id check exit 1 with track_files 4, controls 1 and 6, missing-folder probe 0
+files_changed: measure/runs/science_p3_book1_lessons_2_14_20261205/spec-review-e077ab8a.json, measure/runs/science_p3_book1_lessons_2_14_20261205/spec-review-e077ab8a.log
+plan_updates: none
+known_failures: two [W] plan defects (PDF name leading zero; no Nth-indicator check); no vitest run in this role
+handoff: none. No user decision needed; the two [W] fixes go to the planner before Green, then a re-check at the new head.
+END_MEASURE_AGENT_RESULT

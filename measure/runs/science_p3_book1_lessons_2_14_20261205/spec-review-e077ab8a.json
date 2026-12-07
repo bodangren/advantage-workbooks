@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "science_p3_book1_lessons_2_14_20261205",
+  "phase": "track setup",
+  "baseline_sha": "e077ab8a2e354e8ede4cc69103bde41576fe01ae",
+  "audited_head_sha": "443cbd76ee7ef2191bda0c419d8f18eb482a47af",
+  "status": "fail",
+  "summary": "Plan review of the exact e077ab8a..443cbd76 diff (this track's plan.md plus three storytime files; HEAD advanced twice during the audit and neither new commit touches this track, so 5f7b1b16..443cbd76 changes 0 files of this track and the supplied base is still the right baseline). The plan is sound in scope, routes, internal paths and the Thai rule, and its gate commands exist today. Two wrong-output defects block: (1) the PDF/X-1a name is defined with a leading zero in plan.md:20/38/39 and test-strategy 3.7/4.2, while spec.md:97, all 13 lesson task lines and the delivered lesson 1 file use no leading zero; (2) the Nth-indicator rule (spec F20, acceptance criterion at spec.md:138) has no check at all, so a wrong or duplicate indicator passes every gate. The 13-lesson count is sourced from the ASCII archive (25 P3 indicators) but is not re-counted in this track, because the release holds Thai and was not read here. Both defects are cheap to fix before Green; the remaining findings are [B]/[D] and go to measure/tech-debt.md under the PM's lightest-gates rule.",
+  "blocking_findings": [
+    "[W] PDF/X-1a file name contradiction. plan.md:20 defines `<pdf-NN>` as `Science-Advantage-P3-Book-1-Lesson-NN_PDFX-1a.pdf` with `NN` equal to the lesson number with a leading zero, and PDF_PATHS and PRINT_COMPILE (plan.md:38-39) use `<pdf-NN>`; test-strategy 3.7:195 and 4.2:332 repeat the same form. But spec.md:97, all 13 lesson task lines (plan.md:69-87), test-strategy P1-D7:109 and the delivered lesson 1 file use `Science-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf` with no leading zero. A role that follows its task line writes `Lesson-2`; PDF_PATHS then probes `Lesson-02`, prints `pdf_exists: no`, and the gate stops on a false FAIL. A role that follows the gate writes a name the spec calls wrong. Fix plan.md:20/38/39 and test-strategy:195/332 to `Lesson-N_PDFX-1a.pdf`.",
+    "[W] The Nth-indicator rule has no check, so a wrong or duplicate indicator passes every gate. spec.md:63/82 and acceptance criterion spec.md:138 require lesson N to take the Nth P3 indicator in strand order. The only related checker rows are `node-ids` (every id is in the snapshot) and `indicator-tagged` (the lesson indicator is tagged) in dashboard/lib/science/checks.ts:400-470, and both pass when two lessons reuse one indicator or a lesson takes a wrong but existing indicator. The topic list line (plan.md:58) is the only record of the choice, no gate reads it, and acceptance criterion spec.md:142 has no command even though spec.md:129 says every criterion has one. The content review samples lessons 2, 8 and 14 only (test-strategy:399). Needed before lesson 2 and again after the topic list is complete, on a Claude route because the snapshot is internal: a labels-only pre-flight that prints `p3_indicators: <n>` (>=14), `strand_order_ok: yes`, `lesson_2_indicator_ok: yes`, `lesson_14_indicator_exists: yes`, then `topic_rows: 13`, `distinct_indicators: 13`, `no_duplicate_indicator: yes`. The log holds no id. That pre-flight also confirms the 13-lesson count, which today is sourced only to the ASCII archive measure/archive/science_p3_book1_lesson1_20261204/spec.md:48 (7 rows, 25 indicators) and was not re-counted here because the release holds Thai."
+  ],
+  "nonblocking_findings": [
+    "[B] No phase-end gate task. spec.md:113 and spec.md:148 require THAI_GREP and RELEASE_LEAK_CHECK, and PROJECT_TESTS, PROJECT_TSC and PROJECT_LINT, at the end of every phase. No plan task runs them at the end of Phase 1 or Phase 2; the only caller is the final Manual Verification (plan.md:90), and Phases 2 and 3 have no gate task or phase-commit task. test-strategy 3.8:215 says the leak checks run after the phase commit, but no task says so. Add one gate task per phase, or amend spec.md:113/148.",
+    "[B] No named per-lesson proof location. Lesson steps 2 to 5 name artifacts (package, slot list, PDF, look file) but the labels of PACKAGE_CHECK, PACKAGE_PATHS, SLOT_LIST, PRINT_COMPILE and PDF_PATHS have no log path. The plan's log rule (plan.md:52) defines content, not a path, and plan.md:90 records `the PACKAGE_CHECK labels of each of the 13 lessons` with no source. Add `measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-N.log` to each lesson task, so the review pass can read the labels without opening a real package.",
+    "[D] The 13 lesson task lines (plan.md:69-87) reference the five steps instead of naming them. If the orchestrator copies only the task line into a role brief, the steps and their labels are lost. Restate the five step names in each line (find indicator, package, node tags, PACKAGE_CHECK then SLOT_LIST, PRINT_COMPILE then LOOK_CHECK).",
+    "[D] Capacity wording and absent rate. spec.md:15 says 13 lessons at about 4 a week `fill` the Dec-Jan 9-week window; the capacity file (../reading-advantage-monorepo/measure/subject-programs-2027-capacity.md:28) gives 28 lessons over 9 weeks at 3.9 review hours a week. Thirteen lessons at 4 a week is about 3.3 weeks, and the plan phases (5+4+4 lessons) fit the window with room, so no schedule is over-promised, but the plan should state the rate as a constraint and say `fit`, not `fill`.",
+    "[D] Two new scripts have no real caller. PRINT_COMPILE uses the existing make-science-lesson-pdf.ts and LOOK_CHECK calls pdftoppm directly (plan.md:39-40), so make-science-lessons-pdf.ts and science-look-inputs.ts are exercised only by their own test. Use the batch script for the Phase 3 re-render of the 13 PDFs and the look-input script in LOOK_CHECK, or drop the harness round; the wrong-output catches already exist in the lesson 1 tooling.",
+    "[D] Per-lesson cost that catches no wrong output. The repeat render (`repeat_text_equal`, `repeat_pages_equal`) doubles Chrome and Ghostscript work for every lesson to prove determinism that lesson 1 already proved; run it once on lesson 2 only. `port_3127_closed` is hygiene, not a wrong-output catch. Fold `PACKAGE_PATHS` and `PDF_PATHS` into the PACKAGE_CHECK and PRINT_COMPILE logs (keep `package_tracked: 0` and `pdf_tracked: 0`) instead of running two extra gates per lesson, and drop the redundant independent slots walk (test-strategy 4.1 step 2).",
+    "[D] RELEASE_VERIFY has no caller in plan.md (only the gate table at plan.md:35), while test-strategy 4.1 step 4 requires it; part of the check already runs inside PACKAGE_CHECK with `--release`. Add it to a lesson step or remove it from the plan table.",
+    "[D] Task count drift. plan.md holds 19 task lines (plan.md:66-90) but metadata.json says `estimated_tasks: 18`, and its deviation_notes lists 18 and omits the `Record the Phase 1 base` task (plan.md:66). Update metadata or merge the base task into the Green task.",
+    "[D] Spec F3 grade claim is inaccurate. spec.md:25 says `the grade is 3` and cites dashboard/lib/workbook-schema.ts:239, but the grade is `z.number().int().min(1).max(6)` at dashboard/lib/workbook-schema.ts:407, and no checker row pins 3 (dashboard/lib/science/checks.ts:443-457 compares meta and lesson only). Correct the fact, or add `grade: 3` to the PACKAGE_CHECK expected labels.",
+    "[D] Look-artifact publication wording. plan.md:40 names the image folder and the result path but not that the images hold lesson text and are never tracked, nor that the result file holds no lesson text and no node id; test-strategy 4.3:347-349 holds both sentences. Copy them into plan.md:40.",
+    "[D] Current worktree observation. The two Green scripts sit untracked in dashboard/scripts/print/ (4422 and 3127 bytes, 0 Thai, no real node id) while the Red task is in progress. test-strategy 3.3:123 and 3.6:177 allow the Red role to add only the test file, and 3.5:161 puts the reference implementation outside the repository. Move or delete them before the Red commit, so a stray `git add` cannot publish them."
+  ],
+  "evidence": [
+    "plan.md:20 (PDF path definition, leading zero), plan.md:38-39 (PDF_PATHS, PRINT_COMPILE use `<pdf-NN>`), plan.md:69 (Lesson-2 task line, no leading zero), spec.md:97 (no leading zero), test-strategy:109 (P1-D7, no leading zero), test-strategy:195/332 (leading zero).",
+    "spec.md:129 (every criterion has a command), spec.md:138 and spec.md:142 (indicator order, topic list line), plan.md:58 (topic list write only), plan.md:66-90 (task list, no topic-list or indicator-order gate).",
+    "dashboard/lib/science/checks.ts:400-470: `node-ids`, `indicator-tagged` and `meta-agree`; no row compares the lesson number to a P3 indicator position or pins grade 3.",
+    "dashboard/lib/workbook-schema.ts:154-180 (step ids and kinds), :210 (node id regex), :403-408 (12-step tuple), :407 (grade range 1..6).",
+    "dashboard/scripts/check-science-package.ts:98-115 prints steps, unknown_ids, thai_chars, slots, fails, warns, result; :119-138 slots mode exits 1 with no stdout when the package holds a Thai code point.",
+    "dashboard/scripts/print/make-pdfx.ts:7-22 has --out and --check; dashboard/scripts/print/make-science-lesson-pdf.ts:11-16 has --out and --dry-run; dashboard/lib/science/output-path.ts:59-70 refuses a path inside the repository; dashboard/scripts/science-release-snapshot.ts:13 has --verify and --snapshot.",
+    "measure/archive/science_p3_book1_lesson1_20261204/spec.md:48: 7 P3 rows, 25 indicators; :69 names later rows. The archive files hold 0 Thai.",
+    "../reading-advantage-monorepo/measure/subject-programs-2027-capacity.md:28: Science P3 and P4 Book 1, 28 lessons, Dec to Jan (9 weeks), 3.9 hours a week; the file holds 0 Thai and was read whole.",
+    "measure/runs/science_p3_book1_lesson1_20261204/final-acceptance-aa77b34f-r2.json:26: full suite exit 0, 244 files and 4439 tests (the plan's PROJECT_TESTS base evidence; 0 Thai).",
+    "git diff e077ab8a..443cbd76 --name-only: this track's plan.md, the storytime plan.md, one storytime log, and the new storytime test file; HEAD moved from 5f7b1b16 to 443cbd76 during the audit, and git diff 5f7b1b16..443cbd76 over this track prints no file. The new storytime test holds 0 Thai and no node id; the leak check stays clean at 443cbd76.",
+    "THAI_GREP scoped count over the plan's path list: exit 1, no output. Control dashboard/templates/primary_template.html: count 1.",
+    "RELEASE_LEAK_CHECK first clause: exit 1, no output. Node-id check over the track folder: exit 1, with track_files 4 above 0 (non-vacuous). Control on the archive lesson 1 spec: count 6.",
+    "git ls-files on a nonexistent track folder prints 0, so the plan's `not applicable, never pass` rule (plan.md:33) is non-vacuous for the missing-deliverable case (A4).",
+    "Untracked: dashboard/__tests__/science-lesson-batch.test.ts (12326 bytes, 0 Thai, no real node id), dashboard/scripts/print/make-science-lessons-pdf.ts, dashboard/scripts/print/science-look-inputs.ts. Not in the audited diff."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 443cbd76ee7ef2191bda0c419d8f18eb482a47af (HEAD at the end of the audit; 5f7b1b16 at the start; supplied base e077ab8a is HEAD-4, and all four later commits are other-track or measure-only)",
+    "git merge-base --is-ancestor e077ab8a HEAD -> 0",
+    "git diff --stat e077ab8a 5f7b1b16 -> 3 files, 33 insertions, 5 deletions; git diff --name-only 5f7b1b16 443cbd76 -- this track -> 0 files",
+    "git diff e077ab8a 5f7b1b16 -- measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md",
+    "grep -cP '\\p{Thai}' on every file read before reading it (the track files, the archive spec and plan, the capacity file, the storytime log, the Red test and the two untracked scripts all returned 0)",
+    "LC_ALL=C.UTF-8 git grep -c -I -P 'Thai code point range' over the plan's THAI_GREP path list -> exit 1, no output",
+    "LC_ALL=C.UTF-8 git grep -c -I -P 'Thai code point range' HEAD -- dashboard/templates/primary_template.html -> count 1 (control)",
+    "git grep -n -I -e 'th-primary' -e 'sci\\.standard\\.' -e 'sci-th-primary-2026' HEAD -- . ':(exclude)measure' -> exit 1, no output",
+    "git grep -n -I -E 'node-id regex' HEAD -- measure/tracks/science_p3_book1_lessons_2_14_20261205 -> exit 1, no output; track_files 4",
+    "git grep -c -I -E 'node-id regex' HEAD -- measure/archive/science_p3_book1_lesson1_20261204/spec.md -> count 6 (control)",
+    "git ls-files -- measure/tracks/no-such-track-xyz | wc -l -> 0 (A4 missing-deliverable fixture)",
+    "grep -c '^- [.] Task' plan.md -> 19; metadata.json estimated_tasks -> 18",
+    "git grep -n -I -P 'x' HEAD -- no/such/path -> exit 1 (nonexistent pathspec is not an error)"
+  ],
+  "changed_files": [
+    "measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md",
+    "measure/tracks/storytime_test_flake_20261205/plan.md",
+    "measure/runs/storytime_test_flake_20261205/mid-red-p1-9166eab4f2cd275c3cd52b66e7d913c394e63282.log",
+    "dashboard/__tests__/storytime-package-render-retry.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "recommendations": [
+    "Fix the two [W] items before Green: redefine `<pdf-NN>` to `Science-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf` in plan.md:20/38/39 and test-strategy:195/332, and add the labels-only indicator pre-flight named in the second blocking finding.",
+    "Add one phase-end gate task per phase (full suite, TSC, lint, THAI_GREP, RELEASE_LEAK_CHECK, SCHEMA_DIFF_GUARD), or narrow spec.md:113/148 to the card end and say so.",
+    "Add `measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-N.log` to each lesson task and say which labels it holds.",
+    "Drop or rewire the two harness scripts and the per-lesson repeat render; keep PACKAGE_CHECK, PRINT_COMPILE, LOOK_CHECK and the Claude content review as the four wrong-output catches.",
+    "Route the plan edits back to the planner, then re-run this plan check at the new head; no implementation change is needed."
+  ],
+  "route": "opencode/deepseek-v4.1-flash#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "plan.md:20 vs spec.md:97 disagree on the PDF name, and checks.ts:400-470 has no Nth-indicator or grade-3 row."},
+    {"axis": "test_meaning", "score": 3, "evidence": "test-strategy 3.3-3.5 has 7 rows, 11 mutants and labeled-integer rules, but spec.md:138 has no test at all."},
+    {"axis": "scope_discipline", "score": 3, "evidence": "The plan stays in the Science card, but make-science-lessons-pdf.ts and science-look-inputs.ts have no real caller."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "plan.md:66 cites the full base sha and the archive acceptance JSON, but no per-lesson log path exists for the gate labels."}
+  ]
+}
