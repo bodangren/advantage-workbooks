@@ -177,3 +177,16 @@ the key partial or any file of another track. The dirty paths of other owners we
   Phase 5 are out of this round. They wait for the next roles.
 - The teacher book has no Science path today, so the key builder and the key partial stay unused.
 - The rule `.step-subtitle` waits for a phase that may change a step partial.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 2: The new look and the indicator order [phase_base_sha: 74bb6f51]
+commits: 8e7013d2 plan marker; 18e972ee code commit; a9a17eee records commit; 9e8ecdf6 look fix of one CSS rule in dashboard/lib/science/styles.ts; bc1e6b0a reprint records; 86369b28 reprint records; 2fbdc2ab verification records; c629109a verification records
+tests_run: ORDER_GREEN_TEST_COMMAND exit 0 (1 test file passed, 13 tests passed, 0 failed); LOOK_GREEN_TEST_COMMAND exit 0 (2 test files passed, 42 tests passed, 0 failed); combined 3-file gate exit 0 (3 test files passed, 55 tests passed, 0 failed); Science and print neighbouring suites exit 0 (12 test files passed, 321 tests passed, 0 failed); PROJECT_TSC exit 0 (no output); PROJECT_LINT exit 1 (problems 6, errors 2, warnings 4, files 4, equal to the base list of test-strategy.md 1.3); PROJECT_LINT scoped exit 0 (4 paths, --max-warnings 0); PROJECT_TESTS exit 0 (253 test files passed, 4591 tests passed, one run, no filter, 987.91s); THAI_GREP exit 1 (output lines 0, control count 1); RELEASE_LEAK_CHECK clause 1 exit 1 (output lines 0), track_files 4, clause 2 exit 1 (output lines 0, control count 6); SCHEMA_DIFF_GUARD schema_diff_files 0 (control count 1); LOOK_CONTRACT_GUARD look_contract_files_changed 4 and look_contract_files_expected 4; Red byte rule prints nothing; package dependency rule prints nothing
+files_changed: dashboard/scripts/print/make-science-lessons-pdf.ts; dashboard/lib/science/styles.ts; dashboard/lib/science/render.ts; dashboard/templates/partials/science/shell.html; dashboard/templates/partials/science/picture.html; measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md; measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p2-236ab8ef.log
+plan_updates: Task 'The harness, Green round 2' and task 'The new look, Green round' marked [x] with Code commit 18e972ee and an evidence line; task 'The harness, Red round 2' marked [x] with Red commit 0b7163fa; task 'The new look, Red round' marked [x] with Red commit 0b7163fa and 236ab8ef; the records commit is a9a17eee
+known_failures: none
+handoff: Code commit 18e972ee; phase_base_sha 74bb6f51; role_base_sha 236ab8ef; remaining open finding F-V1: the order check accepts a package whose file number differs from its meta lesson number, and it needs a Red row later; Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
