@@ -1,0 +1,92 @@
+# Jr Green log: Phase 4 closeout note and memory (card closeout)
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+route: claude-agent/sonnet#high (family claude, route run_id 9142)
+phase_base_sha: 9d163f59
+role_base_sha: d2642f788e22d5db94b157061c1fffc99238ad8f (HEAD at start, verified with `git rev-parse HEAD`; the last two commits are of this track)
+task: "The closeout of the card". It stood at `[ ]`, moved to `[~]` first, and moves to `[x]` in commit 1. The final acceptance task and the `[b]` archive line stay unchanged.
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: in_progress
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: none yet
+tests_run: none yet in this block
+files_changed: none yet
+plan_updates: none yet (the task stands at [~])
+known_failures: none yet
+handoff: provisional block. The final block is the last block of this log. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
+
+## 1. Start state
+
+- `git status --short` read first. Dirty paths of other owners are not touched and not staged: measure/runs/primary_v2_look_20261020/*, measure/runs/storytime_*, measure/runs/green-s5g7-manifest.txt, video/storytime-song/scripts/render.mjs, dashboard/AGENTS.md, dashboard/raw.json, root `--help`, root `-.png`, root `node_modules/`.
+- The measure guard named two `[~]` cards at the start (Science and Math). The edit of the closeout task to `[~]` made the Math card the active track.
+- Inputs read: `measure/anti-patterns.md` rules A5, A6 and A7 (no rule is needed by this task: no "all checks pass" claim, no resolved claim without a test, no filter change); `plan.md`; `jr-green-p4-verify-fac39a77.log`; the six review result files and the re-read JSON files (labels only); both memory files; the Science closeout.
+
+## 2. Values read from disk (not copied from a log)
+
+- For lessons 1 to 14: `sha256sum` of the PDF/X file and of the package file, `pdfinfo` page count, line count of the slot list.
+- Result: each PDF 11 pages, each slot list 113 lines.
+- Compare script (read-only, `python3 -I`): the 14 rows of the table in `jr-green-p4-verify-fac39a77.log` (12-character prefixes, byte sizes) against the files on disk: `table_equal: True`.
+- The full 64-character values are in `closeout.md` section 3.
+- Look check files, read from disk: `pages: 11` and `blocking_open: 0` in each of the 14 files. `notes_open`: 11, 12, 11, 11, 10, 11, 12, 11, 13, 11, 11, 11, 11, 9 (sum 155).
+- Commit ids of the closeout note were checked with `git rev-parse --verify`: fe2431bf, 80ac5763, 204bfa5b, c879044b, d4ede943, 4e095dd4, a32fb19d, 9d163f59, d2642f78 exist.
+- Plan task lines: 36 lines with `Task:` and 1 `[b]` archive line (37 checkbox lines). `metadata.json` `actual_tasks` is 37.
+
+## 3. Files written
+
+| File | Change |
+|---|---|
+| `measure/runs/math_p3_book1_lessons_2_14_20261207/closeout.md` | new, 146 lines |
+| `measure/tech-debt.md` | Math text of row 48 extended (open re-read findings, Nit ids by review, V1 to V3, option split, batch script debt, guard note, hint class scan); the subtitle wording corrected |
+| `measure/lessons-learned.md` | Math text of row 36 extended (renderer-after-lessons rule, layout-after-renderer rule, scratch folders, guard note, metered route) |
+| `measure/tracks.md` | the `Status:` line of the Math entry only |
+| `measure/tracks/math_p3_book1_lessons_2_14_20261207/metadata.json` | `actual_tasks`, `updated_at`, `deviation_notes` |
+| `measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md` | the closeout task `[x]` with evidence lines |
+| this log | new |
+
+## 4. Memory
+
+- `wc -l measure/tech-debt.md`: 50. `wc -l measure/lessons-learned.md`: 50.
+- No row was deleted. The new text sits inside the existing Math text of the same rows, so the line counts did not change.
+- The new text is ASCII, one short phrase for each sentence.
+- Open ids written: r3a F1, F2 (Major), F3 to F8 (Nit); r3b F4 (Major), F1 to F3 and F5 to F8 (Nit); r3c F2, F3, F6 (Major), F1, F4, F5, F7, F8 (Nit); Review A F4 to F6 (Major), F7 to F11 and F13 (Nit); Review B F6 (Major); Review C F2, F3 (Major), F4, F6, F7 (Nit); V1 to V3.
+- Review A F3 (board status) is closed by this commit. Review A F13 (the Math memory sits inside the Science row) stays open, because the merge rule of the brief keeps the text in the existing row.
+
+## 5. Checks (run line of each gate; the final numbers are in section 6)
+
+- LOG_COPY_SCAN: `python3 -I ~/.cache/math-p3-audit/log_copy_scan.py --packages ~/Desktop/handoff/math-p3-b1/package --roots measure/runs/math_p3_book1_lessons_2_14_20261207 measure/tracks/math_p3_book1_lessons_2_14_20261207 measure/tech-debt.md measure/lessons-learned.md`
+- Thai grep (staged): `LC_ALL=C.UTF-8 git grep -n -I -P '[\x{0E00}-\x{0E7F}]' --cached -- measure/tech-debt.md measure/lessons-learned.md measure/tracks.md measure/tracks/math_p3_book1_lessons_2_14_20261207 measure/runs/math_p3_book1_lessons_2_14_20261207`
+- Release label grep (staged): `git grep -n -I -E 'math\.th-primary\.' --cached -- measure/tracks/math_p3_book1_lessons_2_14_20261207 measure/runs/math_p3_book1_lessons_2_14_20261207 measure/tech-debt.md measure/lessons-learned.md`
+- `closeout.md` word-run scan: no line outside tables holds more than 8 plain English words in a row after labels and paths are removed (first run found 4 lines; they were shortened and the scan ran again).
+- `python3 -I -c "import json,sys; json.load(open(sys.argv[1]))" measure/tracks/math_p3_book1_lessons_2_14_20261207/metadata.json`: exit 0.
+
+## 6. Results
+
+- LOG_COPY_SCAN (run line of section 5, after all files existed): `log_copy_files_scanned: 95`, `log_copy_hits: 0`, `log_copy_fixed_frames: 0`, exit 0.
+- Thai grep on the staged files (`--cached` right after `git grep`): exit 1, no output.
+- Release label grep on the staged files: exit 1, no output.
+- Staged node-id pattern (8-4-4 hex groups) over the added lines: 0.
+- `metadata.json` loads: exit 0.
+- `wc -l`: `measure/tech-debt.md` 50, `measure/lessons-learned.md` 50. `closeout.md` 146 lines.
+- No code changed. No test run was needed: `git diff --stat c879044b HEAD -- dashboard` printed nothing at the start (the verification log records the full suite exit 0 at the last code commit). No push. No paid generation. No Thai text written. No `opencode` or `openchamber` command run. No coder spawned.
+- Commit 1 holds the 7 paths of section 3 (explicit paths). Commit 2 holds `plan.md` only: ` Closeout note commit: <sha of commit 1>` and ` Records commit: <sha of commit 1>` appended to the first line of the closeout task. The shas are in the final message because a commit cannot hold its own sha.
+
+Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: see git log
+tests_run: no code changed, so no test run (git diff --stat c879044b HEAD -- dashboard prints nothing; full suite exit 0 at c879044b per the verification log). LOG_COPY_SCAN log_copy_files_scanned 95, log_copy_hits 0. Staged Thai grep exit 1. Staged release label grep exit 1. metadata.json loads. wc -l tech-debt.md 50, lessons-learned.md 50.
+files_changed: measure/runs/math_p3_book1_lessons_2_14_20261207/closeout.md (new); measure/tech-debt.md; measure/lessons-learned.md; measure/tracks.md (the Math Status line only); measure/tracks/math_p3_book1_lessons_2_14_20261207/metadata.json; measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md; this log (new)
+plan_updates: the task "The closeout of the card" moved from [~] to [x] with evidence lines, the Archive line, and (commit 2) the Closeout note commit and Records commit shas. The final acceptance task and the [b] archive line are unchanged.
+known_failures: none. Open items for the next roles are in closeout.md section 5: the publication Task R2hqbW5pYmI1YUxKRU52Sw stays open (Daniel's gate), the archive is deferred:public, the Thai fill, the F7 hint class scan, the Forge pictures and the look check after the Thai fill.
+handoff: phase_base_sha 9d163f59; role_base_sha d2642f78; final Green HEAD is commit 2 (sha in the final message). Note counts: lessons_written 13, shortfall 0, look_check_files 14 (154 pages listed, notes_open_total 155), blocking_findings_open 0, debt rows of this card 1 merged row, slots 113 each, 14 PDF and 14 package hashes read from disk and equal to the verification log table. Line counts: closeout.md 146, tech-debt.md 50, lessons-learned.md 50. No task flipped to [b] by this role. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
