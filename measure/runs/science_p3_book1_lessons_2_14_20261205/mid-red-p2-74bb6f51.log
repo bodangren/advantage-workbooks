@@ -1,0 +1,229 @@
+# Mid Red log: Science P3 Book 1 lessons 2-14, Phase 2 Red rounds (order + new look)
+
+Role: mid-red (route opencode-go/muse-spark-1.3-contributor, run 8736, family muse).
+Track: science_p3_book1_lessons_2_14_20261205.
+Phase: `Phase 2: The new look and the indicator order [phase_base_sha: 74bb6f51]`.
+phase_base_sha: 74bb6f51 (verified: resolves to 74bb6f514a70b7cd61411eeb98863d959c29eaa4).
+role_base_sha: 84cbb5bb (verified: resolves to 84cbb5bbbdc0d97b16125ebecd2cf7105b71ac2b; HEAD equaled it before work).
+Red commit: (this role) one or two commits below; HEAD at log time still 84cbb5bb.
+
+## Thai filter first
+
+Route is not Claude, so the Thai filter ran before any dashboard file was opened:
+`LC_ALL=C.UTF-8 grep -cP '[\x{0E00}-\x{0E7F}]'` printed 0 for every file opened
+(batch test, render test, science fixtures, render.ts, styles.ts, answer-key.ts,
+workbook-schema.ts, batch print script, shell.html, picture.html, the Math model
+tests and fixtures, the archived look type/rules/conventions files). Every file
+this role wrote holds 0 Thai code points. No Thai literal appears anywhere; no
+test builds Thai input (no Thai row exists in this round). No release, handoff,
+snapshot, real package, week file, Primary lesson, primary_template, or
+lesson-package checks file was opened.
+
+## Dirty paths at start (git status --short)
+
+- Relevant (this role): the 3 Red files below + plan.md [~] flips.
+- Generated/ignorable: measure/runs/primary_v2_look_20261020/*, measure/runs/storytime_*,
+  measure/runs/green-s5g7-manifest.txt, dashboard/AGENTS.md, dashboard/raw.json,
+  root --help and -.png, node_modules. Never staged, edited, reverted or deleted.
+- Unrelated user work (preserved): M video/storytime-song/scripts/render.mjs and the
+  primary_v2 review/strategy logs. Untouched.
+- Staged by explicit path only. No `git add .` or `git add -A`.
+
+## Files written (exactly three, plus plan evidence)
+
+- dashboard/__tests__/science-lesson-batch.test.ts (444 lines): extended with rows
+  B8 and B9. The B1-B7 rows stay byte-identical in meaning (header comment now
+  names P1-D13 to P1-D16 and MB12-MB16; only appended code after B7).
+- dashboard/__tests__/science-look-v2.test.ts (359 lines, new): rows LV1 to LV13.
+- dashboard/__tests__/fixtures/science-fixtures.ts: unchanged (frozen).
+  `git hash-object` prints 9db0d6286df8a1ae1e6e38cffd855bf6961d9312, the value of
+  spec.md F38. `git diff --name-only 74bb6f51` over it is empty.
+- dashboard/__tests__/science-render.test.ts (582 lines): amended ONLY the 9 rows
+  of test-strategy.md 5.3 (second row of RN3, both rows of RN5, both rows of RN6,
+  RN7, three rows of RN8). Every amended row now asserts the student document
+  holds no answer key. Blob before c81a0cee1419185c990b08beea21b189f4b7f072
+  (verified against `git show HEAD:` before the edit); blob after
+  d1c1c670cf6febd501342132c04f12342e76cede.
+- measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md: both Phase 2 Red
+  tasks flipped [ ] to [~] first (B-round before any edit outside measure/, LV-round
+  before the look file was written); evidence lines appended. Tasks stay [~];
+  Green flips them with the Red sha.
+
+## Proof protocol item 1 (Red commit scope)
+
+`git diff --name-only 74bb6f51 HEAD -- dashboard` at the Red commit lists exactly:
+dashboard/__tests__/science-lesson-batch.test.ts
+dashboard/__tests__/science-look-v2.test.ts
+dashboard/__tests__/science-render.test.ts
+No production change: no lib, script, template, package file, or other track file.
+`git diff --name-only 84cbb5bb` shows the same set, proving this role's work.
+Commit message carries (track_id: science_p3_book1_lessons_2_14_20261205).
+
+## Proof protocol item 2 (Red base failure class)
+
+Gate command (both rounds, one command):
+`cd dashboard && CI=true npx vitest run __tests__/science-lesson-batch.test.ts __tests__/science-look-v2.test.ts __tests__/science-render.test.ts --maxWorkers=1`
+Exit 1 at the Red base. Test Files 3 failed (3). Tests 23 failed | 32 passed (55).
+"No test files found" did not occur.
+- Batch file: 9 pass (B1-B7, incl. 3 its of B2), 4 fail (B8, 3x B9). Failure class:
+  exit 2, `Unknown argument: --order` (the flag does not exist yet).
+- Look file: 3 pass, 10 fail. Passing rows at the base: LV7 (no forbidden token,
+  already clean), LV10 (picture box already labelled), LV12 (builder stays).
+  These three are guard rows: they pin invariants that hold in both looks and
+  each kills a mutant (MV8, MV11, MV12). Failing rows: LV1 (10.5pt body under the
+  14pt floor), LV2 (12pt h2, no .step-subtitle), LV3 (small non-key type incl. the
+  10pt badge), LV4 (0 band colours), LV5 (vacuous with 0 bands, fails on the
+  12-count first), LV6 (10mm/45mm spaces), LV8 (key in the student document),
+  LV9 (key values in the document), LV11 (1+1 science:key markers), LV13
+  (markers equal slots, not printable_slots). First failure names the old body type.
+- Render file: 9 fail (exactly the 9 amended no-key rows), 20 pass (RN1, RN2,
+  first row of RN3, RN4, RN9, RN10, RN11, RN12, RN13, RN14, RN15, RN16, RN17,
+  thai slot order). First failure names the key still in the student document.
+
+## Proof protocol item 3 (reference proof)
+
+Scratch copy ~/.cache/sci-p2-red/dashboard (full dashboard tree minus node_modules,
+one symbolic link to the real node_modules). Reference implementation, never
+committed: --order flag with mismatch/repeated/missing labels and pass/fail
+summary; v2 type sizes (14pt body, 18pt h2, 15pt subtitle, 14pt badge/header),
+18mm write space, 70mm drawing space, 12 distinct non-grey band colours keyed by
+data-step-id; shell without the marker; renderer without the key insertion.
+Gate command in the scratch copy: 54 passed, 1 failed (55).
+- Every row LV1-LV13 passes. Every row B8-B9 passes. All 9 amended render rows pass.
+- The single failure is RN14 `document holds no ids...` final line
+  (`expect(keyText).toContain(INVESTIGATE_EN)`): it pins the OLD key text in the
+  student document and is NOT among the 9 amended rows, so the reference (no key)
+  fails it. See the scope question in the handoff: Green cannot pass
+  LOOK_TEST_COMMAND with RN14 unchanged. One label per row was printed during the
+  proof runs; the RN14 line is the known exception, recorded here, not hidden.
+Static rows (source/CSS reads, no browser): LV1-LV7 read getScienceStyles text,
+LV11 reads shell.html and render.ts text.
+
+## Proof protocol item 4 (mutant proof, --bail=1)
+
+Each mutant applied to the scratch copy in turn; each run exited non-zero and the
+first failure was the matching row. No survivor. MV2 and MV8 were re-run after a
+patch fix; the rerun rows below are the corrected ones.
+| Id | Mutant | First failure | Result |
+|---|---|---|---|
+| MB12 | ignore --order, always ok | B9 mismatch row | KILLED |
+| MB13 | compare every package with the first entry | B8 | KILLED |
+| MB14 | compare with the entry one after the lesson | B8 | KILLED |
+| MB15 | missing entry passes | B9 missing row | KILLED |
+| MB16 | repeated entry passes | B9 repeated row | KILLED |
+| MV1 | .bl-en 10.5pt | LV1 | KILLED |
+| MV2 | h2 12pt | LV2 | KILLED |
+| MV3 | badge 10pt | LV3 | KILLED |
+| MV4 | two step ids share one band colour | LV4 | KILLED |
+| MV5 | one band colour grey | LV5 | KILLED |
+| MV6 | write space 10mm | LV6 | KILLED |
+| MV7 | drawing space 45mm | LV6 | KILLED |
+| MV8 | box-shadow added | LV7 | KILLED |
+| MV9 | renderer still inserts the key | LV8 | KILLED |
+| MV10 | shell keeps the marker | LV11 | KILLED |
+| MV11 | picture drops the caption | LV10 | KILLED |
+| MV12 | key builder returns empty | LV12 | KILLED |
+| MV13 | extra answer markers in the student body | LV13 | KILLED |
+Driver: ~/.cache/sci-p2-red/run-mutants.sh (outside the repo). Reference restored
+clean afterwards (0 science:key markers in scratch render/shell).
+
+## Proof protocol item 5 (PROJECT_TSC at the Red commit)
+
+`cd dashboard && npx tsc --noEmit` exits 0 at the Red commit. All imports resolve;
+the --order flag is runtime-only, so no new type error exists for Green. No
+missing-export error: the new look file imports only existing modules. Named
+source of the earlier 3 errors (fixed in this role, not Green scope): the B9
+tests first used `result.stderr` instead of the `RunResult.err` field (TS2339 x3).
+
+## Proof protocol item 6 (staged guards, --cached, HEAD dropped before commit)
+
+- THAI_GREP staged form: exit 1, no output. Control on
+  dashboard/templates/primary_template.html prints count 1 (trips).
+- RELEASE_LEAK_CHECK first clause staged: exit 1, no output; `git ls-files --
+  content/science content-internal` prints nothing. Control on the lesson-1
+  archive spec prints count 10 (trips).
+- RELEASE_LEAK_CHECK second clause: track_files: 4 (metadata, plan, spec,
+  test-strategy; n above 0, never `not applicable`). Node-id grep over the track
+  folder staged: exit 1, no output. Control on the lesson-1 archive spec prints
+  count 6 (trips).
+- SCHEMA_DIFF_GUARD: `git diff --name-only 74bb6f51 HEAD -- <5 schema paths>`
+  empty (schema_diff_files: 0). Control (`git diff --name-only e077ab8a HEAD --
+  dashboard/lib/science/styles.ts`) prints nothing AT RED because Green has not
+  landed yet; it trips after the Green commit, same mechanism as the Phase 1
+  Red log. Track_files: 4.
+- LOOK_CONTRACT_GUARD Red clause: `git diff --name-only 74bb6f51 HEAD --
+  dashboard/lib/science/styles.ts dashboard/lib/science/render.ts
+  dashboard/templates/partials/science` empty (no production file changed).
+  The equality check runs at Green.
+- Frozen files: B1-B7 code unchanged (diff shows only the header comment and the
+  appended B8/B9 block); fixtures/science-fixtures.ts byte-equal (hash above).
+- No `it.skip/todo/skipIf/only/fails`. No row list asserted empty (band counts
+  expect 12/12, slots/printable above 0). Literal lists compared (lesson numbers,
+  step ids, KEY_STEPS, check ids untouched). No bare-digit count (A3: labeled
+  integers via anchored patterns; line-count expects mirror B3). No bare English
+  word in any filter (A7: exact marker/code-point strings only). No test reads
+  measure/tracks, handoff, or release (A9).
+
+## Scoped lint
+
+`cd dashboard && npx eslint --max-warnings 0 __tests__/science-lesson-batch.test.ts __tests__/science-look-v2.test.ts __tests__/science-render.test.ts` exits 0.
+(The render file needed one fix in this role: LANG2_EN unused after the RN6
+amendment, so both LANG sentinels are now asserted absent in amended RN6.)
+
+## Anti-pattern coverage used
+
+A3: labeled integers only (pt/mm minima, band counts, slots/printable/markers,
+marker counts, indicator ok-count 3). A4: band 12/12 (0 bands fail), small-type
+faults with rules-above-0, printable above 0, order fails on empty folder/file,
+RN14-style vacuous keyText not added. A5: every log line names command + exit;
+red state never called a pass. A6: board entry unchanged by this role; no
+resolved-claim. A7: path/code-point filters only. A2: no publish gate; leak check
++ open publication task. A9: no track/handoff/release reads; synthetic
+sci.test.* ids only.
+
+## Known failures
+
+- Intended Red: the gate above (23 failed / 32 passed). Full PROJECT_TESTS is
+  intentionally red on these files until Green lands; the window run adds
+  --exclude for the two files of this window (batch is modified in place, so the
+  exclude names science-lesson-batch.test.ts and science-look-v2.test.ts).
+- Out-of-scope survivor: RN14 final line pins old key text (see item 3). It
+  passes at Red and fails in the no-key reference. Green needs the orchestrator
+  ruling in the handoff; Green must not invent scope.
+
+## Handoff to Green (two Green roles, different families from Red)
+
+1. Green round 2 (order): add `--order <file>` to
+   dashboard/scripts/print/make-science-lessons-pdf.ts per P1-D14. Check mode
+   needs --packages and --order only, takes no --out, writes nothing, needs no
+   Chrome/PDF. Prints `lesson: N indicator_order: ok|mismatch|repeated|missing`
+   per lesson and `indicator_order_result: pass|fail`. Lesson N takes the Nth
+   line (1-based); repeated = entry already seen. Do not change the Red test file
+   (byte rule). Run ORDER_TEST_COMMAND and PROJECT_TSC.
+2. New-look Green: per N2-D1/D2/D4-D6 (14pt body, 18pt h2, 15pt subtitle+badge,
+   12 distinct non-grey band colours by data-step-id, 18mm/70mm spaces, no
+   forbidden tokens, shell without marker, renderer without key; builder+partial
+   stay for the teacher book). Do not change the 3 Red files or the frozen fixture.
+   Run LOOK_TEST_COMMAND and PROJECT_TSC.
+3. Scope question for the orchestrator (product decision, does not block Red):
+   RN14 final line (`expect(keyText).toContain(INVESTIGATE_EN)`) still pins the
+   key in the student document. Option A: amend that one line to assert no key
+   text (10th row, same no-key contract; reference then passes 55/55). Option B:
+   retarget it to the key builder (`await scienceAnswerKey(...)`, like RN17).
+   Without A or B, LOOK_GREEN_TEST_COMMAND fails at the Green head through no
+   fault of Green. Recommended: A.
+Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 2: The new look and the indicator order [phase_base_sha: 74bb6f51]
+baseline_sha: 74bb6f51
+commits: 0b7163fa (red: 3 test files + plan evidence) and the red-log commit carrying this file
+tests_run: RED gate exit 1 (3 files failed; 23 failed | 32 passed of 55; batch 9/4, look 3/10, render 20/9); scratch reference 54 passed 1 failed (RN14 out-of-scope, see handoff); mutants MB12-MB16 + MV1-MV13 all killed with --bail=1, first failure is the matching row; PROJECT_TSC exit 0; scoped eslint of the 3 files exit 0
+files_changed: dashboard/__tests__/science-lesson-batch.test.ts (444 lines, +B8/B9), dashboard/__tests__/science-look-v2.test.ts (359 lines, new, LV1-LV13), dashboard/__tests__/science-render.test.ts (582 lines, 9 rows amended; blob c81a0cee.. -> d1c1c670..), measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md ([~] + evidence), measure/runs/science_p3_book1_lessons_2_14_20261205/mid-red-p2-74bb6f51.log (this file)
+plan_updates: Phase 2 Red round 2 task [~] with file paths, line counts, RED exits + failure classes, reference proof, mutant table, lint exit, log path; new-look Red task [~] with the same plus blob before/after; tasks stay [~] for Green
+known_failures: intended Red (gate exit 1 as above); RN14 out-of-scope survivor needs orchestrator ruling (Option A recommended); full suite intentionally red on the window files until Green
+handoff: Red commits carry the 3 test files + plan evidence (no production change); render blob before c81a0cee1419185c990b08beea21b189f4b7f072 after d1c1c670cf6febd501342132c04f12342e76cede; Green builds the --order flag and the new look per above without touching the Red files or the frozen fixture; scope question: RN14 tail (Option A amend to no-key, Option B retarget to builder); Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
