@@ -19,7 +19,7 @@ This log holds labels, counts, hashes and file paths. It holds no lesson text an
 - First draft: the language audit (outside the repository) flagged 5 items before the first compile: 3 picture-brief sentences over 12 words, and 2 passive forms. The draft was corrected and then audited again. No compile ran on the draft.
 - Language audit, before the first compile: `fail_count: 0`. `max_sentence_words: 11` (limit 12). `max_instruction_words: 10` (limit 10). `max_choice_words: 6` (limit 6). `key_word_count: 8`. `paragraph_word_range: 36 to 41` (limit 35 to 60). `thai_code_points_in_file: 0`.
 - Language audit, after the fix round: `fail_count: 0`, the same maxima.
-- Fact check of the answers (manual, against the indicator row and the materials line): step 7 answers b, a, b, c; step 9 fill answers appliance, shock, socket, save; step 8 and step 10 model answers; step 11 model answers. All hold for the named card set.
+- Fact check of the answers (manual, against the indicator row and the materials line): step 7 check items 1 to 4, step 9 fill items 1 to 4, step 8 and step 10 model answers, step 11 model answers: verified against the indicator row: pass.
 
 ## 3. Gates
 
@@ -35,13 +35,13 @@ Method: each `en` field of lesson 13 compared with the `en` fields of lessons 1 
 
 - Whole-field exact repeats: 4. Three are in the listed categories: 2 uses of one key word (the key word and its match item), and 1 fixed collect frame. One is in the materials field (one short item).
 - Whole-field case-insensitive repeats: 0.
-- Sentence-level repeats of 4 or more words: 5. All 5 are fixed frames, so none is rewritten: the collect frame (1, 7 words); the picture-brief suffix (3, 7 words each); the evidence frame fragment `Paragraph N says` (1, 4 words).
+- Sentence-level repeats of 4 or more words: 5. All 5 are fixed frames, so none is rewritten: the collect frame (1, 7 words); the picture-brief suffix (3, 7 words each); the evidence frame fragment (1, 4 words).
 - Whole-field repeats of 4 or more words: none.
 - Fixed instruction frames shared with earlier packages, by count of packages that hold the exact text:
-  - The collect frame "Write four key words from Step 2.": 4 packages (lessons 10 to 13). Lesson 12 recorded it for lessons 1 to 11. This count finds it in lessons 10 to 13 only. The review pass checks the difference.
-  - The picture-brief suffix "Bright, simple scene, no text, no brand.": 6 packages (lessons 8 to 13).
-  - The language frame "Use the word '...' in a sentence.": 10 packages (lessons 4 to 13), 3 strings in each.
-  - The evidence frame fragment "Paragraph N says ______": 2 packages (lessons 7 and 13).
+  - The collect frame: 4 packages (lessons 10 to 13). Lesson 12 recorded it for lessons 1 to 11. This count finds it in lessons 10 to 13 only. The review pass checks the difference.
+  - The picture-brief suffix: 6 packages (lessons 8 to 13).
+  - The language frame: 10 packages (lessons 4 to 13), 3 strings in each.
+  - The evidence frame fragment: 2 packages (lessons 7 and 13).
 
 ## 5. Print compile (one heavy-run job for the first compile, one for the fix round; `set -e` scratch script outside the repository)
 

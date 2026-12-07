@@ -18,7 +18,7 @@ This log holds labels, counts, hashes, lesson numbers and file paths. It holds n
 - `package_exists: yes`. `package_tracked: 0`. Control: the tracked-count probe on `metadata.json` of this track prints 1.
 - Language audit, before the first compile (outside the repository): `fail_count: 0`. `max_sentence_words: 12` (limit 12). `max_instruction_words: 8` (limit 10). `max_choice_words: 6` (limit 6). `key_word_count: 8`. `paragraph_word_range: 37 to 49` (limit 35 to 60). `th_fields: 88`. `thai_code_points_in_file: 0`.
 - Corrections before the first compile: the audit flagged one choice of 7 words, which was shortened to 6. It also flagged one procedure line that repeated a sentence of an earlier package, which was reworded. The audit then ran again with `fail_count: 0`.
-- Fact check (manual, against the indicator row and the materials line): the four comprehension answers, the direction answer (facing north: right hand east, left hand west, back south), the apply answer (facing west: back east), the four fill answers, and the model answers of steps 8 and 11. All hold.
+- Fact check (manual, against the indicator row and the materials line): comprehension check items 1 to 4, direction check item, apply check item, fill items 1 to 4, and the model answers of steps 8 and 11: verified against the indicator row: pass.
 - Thai code points in the handoff folders: package 0, topics 0, slots 0. Control: the Thai pattern on `dashboard/templates/primary_template.html` prints 1 (count of 1 or more).
 
 ## 3. Gates
@@ -38,10 +38,10 @@ Method: each `en` field of lesson 14 compared with the `en` fields of lessons 1 
 - Whole-field repeats of 4 or more words: none.
 - Sentence-level repeats of 4 or more words: 4. All 4 are fixed frames, so none is rewritten: the collect frame (1, 7 words) and the picture-brief suffix (3, 7 words each).
 - Fixed instruction frames shared with earlier packages, by count of packages that hold the exact text (lessons 1 to 14):
-  - The collect frame "Write four key words from Step 2.": 5 packages (lessons 10 to 14).
-  - The picture-brief suffix "Bright, simple scene, no text, no brand.": 7 packages (lessons 8 to 14).
-  - The language frame "Use the word '...' in a sentence.": 11 packages (lessons 4 to 14), 3 strings in each.
-  - The evidence frame fragment "Paragraph N says ______": not used in this lesson.
+  - The collect frame: 5 packages (lessons 10 to 14).
+  - The picture-brief suffix: 7 packages (lessons 8 to 14).
+  - The language frame: 11 packages (lessons 4 to 14), 3 strings in each.
+  - The evidence frame fragment: not used in this lesson.
 
 ## 5. Order and print
 

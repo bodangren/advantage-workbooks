@@ -1,0 +1,42 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: provisional
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: see git log
+tests_run: provisional - Thai filter first on all files to open: 0 in every file listed in the scan below
+files_changed: provisional - none yet
+plan_updates: provisional - none yet
+known_failures: provisional - none yet
+dispositions: A-F1=FIX; A-F2=FIX
+handoff: provisional - work in progress; facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
+role_base_sha: b96df68f verified against git rev-parse HEAD at start
+phase_base_sha: c2eedb43 from the phase heading
+Thai filter first: LC_ALL=C.UTF-8 grep -cP with U+0E00 to U+0E7F printed 0 for review-a, review-c, mid-red-p2, jr-green-p2, plan.md, spec.md, test-strategy.md, tech-debt.md, lesson-02 to lesson-14 logs, look-check-lesson-1 to 14, and all jr-green-p*-lesson*.log files.
+Evidence (records remediation, run 8777):
+- A-F1: plan.md line 145 named the Red commit as the Green head for the full-suite run. The Green log jr-green-p2-236ab8ef.log names 18e972ee as the code commit and records the full suite exit 0 (253 files, 4591 tests). The Red log mid-red-p2-74bb6f51.log records the Red window exit 1. Line 145 now names 18e972ee. No other word on the line changed. The full suite was not rerun.
+- Scan method: for each in-scope file, count lines with more than 14 words. Then judge each counted line. A hit is a line that copies a student-facing value: an answer value, a named key word or topic word, a named material or card item, a verbatim frame or picture-brief string, or a verbatim option or phrase. Audit claim sentences with no named value are not hits. Task-title quotes are not hits.
+- Counts (lines over 14 words, before edits), lesson logs: lesson-02: 8, lesson-03: 2, lesson-04: 2, lesson-05: 5, lesson-06: 7, lesson-07: 14, lesson-08: 16, lesson-09: 26, lesson-10: 21, lesson-11: 25, lesson-12: 26, lesson-13: 31, lesson-14: 31.
+- Counts, look checks: lesson-1: 27, lesson-2: 28, lesson-3: 23, lesson-4: 25, lesson-5: 25, lesson-6: 25, lesson-7: 24, lesson-8: 26, lesson-9: 27, lesson-10: 27, lesson-11: 28, lesson-12: 32, lesson-13: 41, lesson-14: 28.
+- Counts, role logs: p3 base lesson2: 26, p3 lesson3: 25, p3 lesson4: 29, p3 lesson5: 29, p3 lesson6: 31, p4 base lesson7: 28, p4 lesson8: 33, p4 lesson9: 33, p4 lesson10: 38, p5 base lesson11: 24, p5 lesson12: 14, p5 lesson13: 29, p5 lesson14: 30.
+- Judged not hits: the fact-claim sections of lesson-07 to lesson-10 and fact lines of the p3 role logs (audit claims with pass results, no named answer or key value); cast name lists in p3 role logs (series labels); task-title quotes; count-only content notes.
+- Changed lines, lesson logs: lesson-08.log:17,50; lesson-09.log:53,54; lesson-10.log:50; lesson-11.log:20,40; lesson-12.log:20,37,38,41; lesson-13.log:22,38,41,42,43,44; lesson-14.log:21,41,42,43,44. Each copied value is replaced by item references and a pass result, or by a frame label with counts.
+- Changed lines, look checks: look-check-lesson-2.md:81; look-check-lesson-4.md:79; look-check-lesson-5.md:79; look-check-lesson-9.md:63; look-check-lesson-11.md:62; look-check-lesson-12.md:62; look-check-lesson-13.md:29,70; look-check-lesson-14.md:62. Each named word is replaced by a last-term or last-word reference. The lesson 13 card list is replaced by a count and a package reference.
+- Changed lines, role logs: jr-green-p3-lesson6-736aae0d.log:26,39; jr-green-p4-lesson8-694ef677.log:34,38; jr-green-p5-lesson14-e1073423.log:36. Each copied value is replaced by an item reference and a pass result, or by a label with counts.
+- Each file was re-read right before its edit. Mtimes showed no parallel write during this role. Staging uses explicit paths only.
+- Tech debt: Review A F3 to F8 and Review C F2 to F4 are merged into the Science row of measure/tech-debt.md line 48. Review C F2 and F3 merge into the F-09 and badge items. Review-A F6 merges into the badge item. Review-A F7 and Review C F4 merge into F-V1. Items (10) to (13) hold F3, F4, F5 and F8. The file holds 50 lines after the merge.
+- Plan: only line 145 changes in this role. The pre-existing uncommitted review-pass task marker ([~]) is kept and committed with this edit, as instructed.
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: see git log
+tests_run: Thai filter first on every file opened (0 in all files, before reading and after edits); post-edit pattern rescan clean (no named word, frame quote or answer value lines remain; only task-title quotes remain); wc -l measure/tech-debt.md = 50; staged Thai grep with git grep --cached (flag immediately after git grep) exit 1, no output; staged node-id grep on track files exit 1, no output; full suite not rerun (A-F1 instruction)
+files_changed: measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md (line 145 only, plus pre-existing review-pass [~] marker); measure/tech-debt.md (line 48); lesson-08.log, lesson-09.log, lesson-10.log, lesson-11.log, lesson-12.log, lesson-13.log, lesson-14.log; look-check-lesson-2.md, look-check-lesson-4.md, look-check-lesson-5.md, look-check-lesson-9.md, look-check-lesson-11.md, look-check-lesson-12.md, look-check-lesson-13.md, look-check-lesson-14.md; jr-green-p3-lesson6-736aae0d.log, jr-green-p4-lesson8-694ef677.log, jr-green-p5-lesson14-e1073423.log; this log (21 files total)
+plan_updates: plan.md line 145 Green head for the full-suite run corrected to 18e972ee (nothing else on the line; pre-existing [~] marker on the review-pass task kept and committed); measure/tech-debt.md line 48 merges Review A F3 to F8 and Review C F2 to F4 (Review C F2 + Review A F6 + Review C F3 into the F-09/badge item with 5edcb967 title-size fix noted; Review A F7 + Review C F4 into F-V1 stays open; F3, F4, F5, F8 as items 10 to 13); tech-debt holds 50 lines; no task flipped to [x] or [b] in this role, the review-pass task stays [~]
+known_failures: none blocking in this role; F-V1 stays open and badge/top-rule placement stays open (both recorded in tech-debt); partial Phase 2 role-log blocks stay recorded as debt item (10)
+dispositions: A-F1=FIX; A-F2=FIX
+handoff: A-F1 fixed at plan.md:145 (18e972ee, per jr-green-p2-236ab8ef.log full-suite exit 0, 253 files 4591 tests; Red window exit 1 in mid-red-p2-74bb6f51.log). A-F2 fixed: 36 copied-value lines scrubbed to item references, labels and pass results (lesson logs 22 lines in 7 files, look checks 9 lines in 8 files, role logs 5 lines in 3 files; full file:line list in the evidence above, no copied text in this log). Scan counts and not-hit judgements are in the evidence above. Line counts: measure/tech-debt.md 50 lines; this log 42 lines with this block. phase_base_sha c2eedb43, role_base_sha b96df68f. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT

@@ -26,7 +26,7 @@ Reviewer: jr-green role, one vision pass over every page image. Route: claude-ag
 
 ## Fix round
 
-- F-L13-1 (wrong output, blocking for the card, found on the first compile). The step 8 model answer says the card sort shows four items that can be switched off. The student book named no card set, so the teacher could not check the answer. Fix: the materials line of step 5 names the five cards: lamp, fan, fridge, kettle, radio. The package was rewritten and checked again.
+- F-L13-1 (wrong output, blocking for the card, found on the first compile). The step 8 model answer counts four of the five card items. The student book named no card set, so the teacher could not check the answer. Fix: the materials line of step 5 names the five card items (listed in the package). The package was rewritten and checked again.
 - After the fix: `PACKAGE_CHECK` exit 0 with `fails: 0`, `warns: 0`. `PRINT_COMPILE` exit 0. Per-page text hashes: only page 4 differs.
 - Pages 3, 4 and 5 were looked at again. Page 4 shows the new materials line with no clipped text. Pages 3 and 5 are unchanged.
 - Pages 1, 2 and 6 to 10 hold the same text as the first compile. Their images are unchanged.
@@ -67,7 +67,7 @@ The body word count leaves out the Thai hint markers, the page header, the page 
 
 ## Notes
 
-- **N-01, pages 1 and 2, step 2 (rule 14, note).** The key word `socket` sits at the foot of page 1. Its definition starts on page 2. The word `appliance` and its definition sit on page 1 as well.
+- **N-01, pages 1 and 2, step 2 (rule 14, note).** The last key word of step 2 sits at the foot of page 1. Its definition starts on page 2. One other word of step 2 and its definition sit on page 1 as well.
 - **N-02, pages 2 and 3, step 3 (rule 14, note).** The marker of paragraph 3 sits at the foot of page 2. Its English text starts on page 3.
 - **N-03, pages 3 and 4, step 4 (rule 14, note).** The write rows of step 4 continue on page 4 as an empty band at the top. No text is lost.
 - **N-04, pages 4 and 5, step 5 (rule 14, note).** The marker of procedure instruction 7 sits at the foot of page 4. Its English text starts on page 5.

@@ -17,7 +17,7 @@ This log holds labels, counts, hashes and file paths. It holds no lesson text an
 - Package: `~/Desktop/handoff/science-p3-b1/package/s12.json`, sha256 `e696cf489934a355986818bf6a580ddfcd5519dadd6a4a8779b1f9381d9bb87e`, 21260 bytes.
 - `package_exists: yes`. `package_tracked: 0`. Control: the tracked-count probe on `metadata.json` of this track prints 1.
 - Language audit (outside the repository), before the first compile: `fail_count: 0`. `max_sentence_words: 12` (limit 12). `max_instruction_words: 10` (limit 10). `max_choice_words: 3` (limit 6). `key_word_count: 8`. `paragraph_word_range: 35 to 46` (limit 35 to 60). `thai_code_points_in_file: 0`.
-- Fact check of the answers (manual, against the indicator row): step 7 answers b, a, c, a; step 9 fill answers electricity, wind, source, movement; step 8 and step 10 model answers; step 11 model answers. All hold. The row names generators and their energy sources (wind, water, natural gas). The investigation uses a hand-crank model with a small light.
+- Fact check of the answers (manual, against the indicator row): step 7 check items 1 to 4, step 9 fill items 1 to 4, step 8 and step 10 model answers, step 11 model answers: verified against the indicator row: pass.
 
 ## 3. Gates
 
@@ -34,11 +34,11 @@ This log holds labels, counts, hashes and file paths. It holds no lesson text an
 
 Method: each `en` field of lesson 12 compared with the `en` fields of lessons 1 to 11, skipping the titles of the steps and the structural keys. A second pass compared each sentence of 4 or more words.
 
-- Whole-field exact repeats: 3. One is the fixed collect frame (shared by lessons 1 to 11). Two are the topic word `water` (one key word, one match item).
-- Whole-field case-insensitive repeats: 3. Two are the topic word `movement` (one key word, one match item). One is a short option (one word).
+- Whole-field exact repeats: 3. One is the fixed collect frame (shared by lessons 1 to 11). Two are uses of one topic word (one key word, one match item).
+- Whole-field case-insensitive repeats: 3. Two are uses of one topic word (one key word, one match item). One is a short option (one word).
 - Other fields (table headings): 1 exact. One short column heading, shared with earlier lessons.
 - Sentence-level repeats of 4 or more words: 9, each of 4 to 7 words. Classes: the collect frame (1); the forge-brief suffix of the picture briefs (3, a fixed frame); two explain frame fragments (2, from the frames of lesson 11); the apply question sentence (1, the same sentence as lesson 11); two reading sentences of the last paragraph (2, the same sentences as lesson 11). No edit is made, as the lesson 11 method holds.
-- Fixed frames shared with earlier lessons: the collect frame (1, exact), the language frame "Use the word ... in a sentence." (3 strings, the same frame as lessons 10 and 11; the word differs).
+- Fixed frames shared with earlier lessons: the collect frame (1, exact), the language frame (3 strings, the same frame as lessons 10 and 11; the word differs).
 - Repeats of 4 or more words in a whole field: none.
 
 ## 6. Print compile (one heavy-run job, `set -e`, scratch script outside the repository)

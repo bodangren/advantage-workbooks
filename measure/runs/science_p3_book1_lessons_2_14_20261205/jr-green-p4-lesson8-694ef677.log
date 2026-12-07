@@ -31,11 +31,11 @@ END_MEASURE_AGENT_RESULT
 - Built by a scratch script outside the repository, `~/.cache/sci-p4/build-s08.py`. The script copies the lesson 7 shape: 12 steps in the kinds of spec F2, `th` first, a `[TH: hint]` marker in every `th`, answer references (F5), 3 placeholder pictures with a forge brief, no `file` key, no audio key, no paid-media key.
 - Cast: Tom, Mia, Ben, Leo and Teacher Kim only.
 - Thai code points in the package: 0. Non-ASCII bytes: 0 (the JSON writes ASCII escapes).
-- Key word choice: the key word `distance` replaces a hyphenated term. The audit counts a key word as one token. The sentences still use the term non-contact.
+- Key word choice: a one-token key word replaces a hyphenated term. The audit counts a key word as one token. The sentences still use the hyphenated term.
 - Safety line of step 5: 8 words, under the 10-word limit. Procedure lines: 7 or 8 words each.
 - Language audit (scratch, outside the repository): `fail_count: 0`, `max_sentence_words: 12`, `max_instruction_words: 9`, `max_choice_words: 6`, `key_word_count: 8`. No wording change after the audit.
 - Fact check by hand: each answer key value, each model answer and each paragraph fact passes (see `lesson-08.log`).
-- Duplicate audit against lessons 1 to 7 (scratch, outside the repository): `duplicate_exact_strings_vs_earlier: 0`, `duplicate_case_insensitive_vs_earlier: 0`. Fixed instruction frames allowed: 0. The frame `Use the word '<word>' in a sentence.` repeats as a pattern in lessons 2 to 7. No whole string repeats.
+- Duplicate audit against lessons 1 to 7 (scratch, outside the repository): `duplicate_exact_strings_vs_earlier: 0`, `duplicate_case_insensitive_vs_earlier: 0`. Fixed instruction frames allowed: 0. The language question frame repeats as a pattern in lessons 2 to 7. No whole string repeats.
 
 ## 4. Checks (step 4)
 

@@ -78,7 +78,7 @@ No blocking finding. The fix round did not run.
 Note findings. None of them blocks the card.
 
 - **N-01, page 5, step 5 (rule 12, note).** The picture and caption of step 5 sit alone on page 5. The rest of the page is empty. Same pattern as lesson 1, finding F-06.
-- **N-02, pages 1 and 2, step 2 (rule 14, note).** The vocabulary term `clean` sits at the foot of page 1. Its definition starts on page 2.
+- **N-02, pages 1 and 2, step 2 (rule 14, note).** The last vocabulary term of step 2 sits at the foot of page 1. Its definition starts on page 2.
 - **N-03, pages 2 and 3, step 3 (rule 14, note).** Paragraph 3 of the article starts at the foot of page 2. Its text continues on page 3.
 - **N-04, pages 3 and 4, step 4 (rule 12, note).** The box of step 4 continues on page 4 as an empty strip above step 5.
 - **N-05, pages 7 and 8, step 7 (rule 14, note).** The marker of option C of question 4 sits at the foot of page 7. Its English text starts on page 8.

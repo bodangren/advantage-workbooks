@@ -60,7 +60,7 @@ The body word count leaves out the Thai hint markers, the page header and the pa
 ## Notes by rule
 
 - **N-01, pages 2 and 3, step 3 (rule 14, note).** The marker of paragraph 3 sits at the foot of page 2. Its English text starts on page 3. Same pattern as lesson 8, finding N-02.
-- **N-02, pages 1 and 2, step 2 (rule 14, note).** The key word `magnet` sits at the foot of page 1. Its definition starts on page 2.
+- **N-02, pages 1 and 2, step 2 (rule 14, note).** The last key word of step 2 sits at the foot of page 1. Its definition starts on page 2.
 - **N-03, pages 3 and 4, step 4 (rule 14, note).** The write rows of step 4 continue on page 4 as an empty band at the top. No text is lost. Same pattern as lesson 8, finding N-03.
 - **N-04, pages 4 and 5, step 5 (rule 14, note).** The marker of procedure instruction 5 sits at the foot of page 4. Its English text starts on page 5.
 - **N-05, pages 6 and 7, step 7 (rule 14, note).** The number and the marker of question 4 sit at the foot of page 6. Its English text starts on page 7.
