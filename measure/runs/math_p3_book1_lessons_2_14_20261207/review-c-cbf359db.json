@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Review C at cbf359db: the batch script contract (export, modes, flags, stdout labels, exit codes, refusals) matches spec, plan and test-strategy, and holds parity with the Science twin on every label, flag and exit code. The frozen renderer and schema paths hold no diff since d4ede943. The targeted gate passes (68 of 68). No contract break and no wrong output. Three Major and four Nit findings go to measure/tech-debt.md: the Math step title prints at 14 pt while spec F22 and (d) claim the 18 pt v2 title; 12 role logs open their result block with a markdown heading that the gate parser does not read, and no lesson log ends with a result block; the F7 hint class list for the Thai card covers lessons 11 to 14 only.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] renderer print contract (spec.md F22 and (d); dashboard/lib/math/styles.ts): the step title text prints at 14 pt, not at the 18 pt of the v2 look. `.math-step h2` sets 18pt (styles.ts:64-72), but the title text sits in the bilingual spans (templates/partials/math/bilingual.html:1), and `.bl-th` and `.bl-en` set an explicit 14pt (styles.ts:49-58). No `.math-step h2 .bl-th` or `.math-step h2 .bl-en` rule overrides them, so the spans do not inherit 18pt. The Science renderer had the same defect and fixed it in 5edcb967 with dashboard/__tests__/science-look-title.test.ts. Spec F22 also cites styles.ts:43 as the step title rule, but line 43 is the lesson header h1. The 13 look check files record 'step title 18pt' as the rule 11 basis. Rationale: the spec claims a print feature that the print lacks. Rule 11 blocks only body text under 14 pt, the F15 blocking set holds no type size, and no acceptance criterion names the 18 pt title, so this is a Major look defect, not a wrong output. This defect is not in the known debt list. A later card fixes it with a failing-first test and reprints all 14 lessons.",
+    "F2 [Major] log rules (plan.md:60 and :82): 12 role logs open their result block with the line `## MEASURE_AGENT_RESULT`, and `agent_result_feedback` of ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py returns 'missing MEASURE_AGENT_RESULT block' for each: jr-green-p2-lesson3, -lesson4, -lesson5, -lesson6, jr-green-p3-base-lesson7, -lesson8, -lesson9, -lesson10, jr-green-p4-base-lesson11, -lesson12, -lesson13, -lesson14. Also, plan.md:82 says each lesson-NN.log ends with the result block of the role, but 0 of 13 lesson logs hold a result block. Rationale: the role gate reads the log file, and a re-run of the presence check on these 12 logs fails. The gates of those roles already passed, and no later card reads these logs, so this is a records defect, not a wrong output.",
+    "F3 [Major] Thai card handoff (measure/tech-debt.md, the Math rows; review-content-p4-r2.json F7): the F7 class (a claim frame hint that names the verdict, at the JSON path lesson.steps[6].claim_frame.th) is recorded for lessons 11, 12 and 14 only. The debt row says 'Scan lessons 2 to 10 for this class', so no per-lesson list exists for lessons 2 to 10. The debt row names the lessons, but not the step or the JSON path. Every lesson holds a step 7 claim frame, and the student book prints the [TH: hint] text today. Rationale: the Thai fill reads the slot lists and needs the full per-lesson list of hints to rewrite. The list is incomplete, so a translator can carry a verdict hint into the Thai text. Fix: scan lessons 2 to 10 on a Claude route before the Thai card starts, and record the path in the debt row.",
+    "F4 [Nit] debt record accuracy (measure/tech-debt.md, the Math rows): the row says 'Math print shows no step subtitle'. render.ts:51 sets the subtitle 'Step N of 12', 12 of 12 step partials print `data-step-subtitle`, and styles.ts:76-81 sets it at 15pt. Rationale: the record names a missing feature that the print holds. The open gap is the badge colour and possibly a descriptive subtitle, so a later look card can read the row wrongly. Reword the row.",
+    "F5 [Nit] batch script against test-strategy P1-D9 and section 3.10 (dashboard/scripts/print/make-math-lessons-pdf.ts): the dry-run plan lines print the --packages and --out paths raw (line 370), with no asciiOnly as P1-D9 states. The print-mode error kind `write_failed` (lines 317, 322, 327) is not in the fixed-kind list of P1-D9. The refusal of a repeated flag (lines 98, 104) and the bare `error: usage` line with no usage text (line 344) differ from the Science twin outside the five intended differences of section 3.10, but P1-D3 does declare the repeated-flag rule. Rationale: these are documentation gaps. The stdout labels (`lesson: N indicator_order: ok|mismatch|repeated|missing`, `indicator_order_result: pass|fail`), the flag spelling (--list, --packages, --out, --dry-run, --order, --help, -h) and the exit codes 0, 1 and 2 match the Science twin, so a shared tool does not trip.",
+    "F6 [Nit] lesson log labels (plan.md:80, test-strategy.md 4.1): the LOG_COPY_SCAN labels (`log_copy_files_scanned`, `log_copy_hits`, `log_copy_fixed_frames`) are absent from lesson-02.log to lesson-08.log and lesson-11.log. lesson-11.log:162 holds the placeholder 'filled in at commit time (see the role log)'. The values sit in the role logs. The cross-check label `slots_independent` is absent from lesson-09.log to lesson-14.log. `slot_list_lines: 113` is present in all 13 logs. Rationale: the label set of a lesson log differs between lessons. The proof exists elsewhere, so this is a records gap.",
+    "F7 [Nit] review result gate shape (measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p2.json): the first-pass content review carries a `findings` key that holds 19 objects. The `read_audit` function of measure_interphase_checks.py rejects it with 'legacy findings must be a list of non-empty strings'. The other 9 result JSON files of the folder carry the gate shape. Rationale: the re-review review-content-p2-r2.json supersedes the file and holds the gate shape, so no gate reads the first pass now."
+  ],
+  "evidence": [
+    "git rev-parse HEAD = cbf359db94410bcb5b7694c9e4b1ae75a82ee68f (audited HEAD is current)",
+    "git diff --name-only d4ede943 cbf359db -- dashboard/lib dashboard/templates dashboard/scripts/check-math-package.ts dashboard/scripts/math-release-snapshot.ts: empty",
+    "git diff --name-only d4ede943 cbf359db -- dashboard: dashboard/__tests__/math-lesson-batch.test.ts and dashboard/scripts/print/make-math-lessons-pdf.ts only; git diff --name-only a8a598db d4ede943 -- dashboard: empty",
+    "Targeted gate: Test Files 1 passed, Tests 68 passed (68), exit 0",
+    "make-math-lessons-pdf.ts:13 exports MATH_LESSON_NUMBERS 2 to 14; modes help, list, plan or print, order at :85-129; order mode refuses --out and --dry-run at :124; exit codes 0, 1, 2 at :249-277 and :341-375; size limit 1 MiB at :34 and :223; file-number check against meta.lesson_number and lesson.lesson_number at :182",
+    "Science twin parity: stdout order labels, flag spelling and exit codes are equal (make-science-lessons-pdf.ts:256-259 against make-math-lessons-pdf.ts:274-277; USAGE lines :16-30 equal except names)",
+    "SLOT_LIST contract: check-math-package.ts:131-134 prints path, tab, hint (or -), tab, English text per slot, and slots: N on stderr; equal to plan.md:40",
+    "13 of 13 lesson logs hold every PRINT_COMPILE label of test-strategy.md 4.2, the PACKAGE_CHECK labels, PACKAGE_PATHS and PDF_PATHS labels, two lines 'lesson: N indicator_order: ok' for their own N, and slot_list_lines: 113",
+    "13 of 13 look check files hold pages: 11, pages_listed: 11, and rule 9 as not applicable",
+    "Role log result blocks: each of the 35 role logs written before this pass (jr-green, mid-red, review-content, spec-review, strategy and build logs) ends with END_MEASURE_AGENT_RESULT as its last non-blank line; 12 of them open the block with '## MEASURE_AGENT_RESULT' only (F2)",
+    "measure/tech-debt.md and measure/lessons-learned.md: 50 lines each, 0 Thai code points",
+    "styles.ts:49-58 sets .bl-th and .bl-en at 14pt; styles.ts:64-75 sets .math-step h2 at 18pt and adds no font-size for its .bl children; 5edcb967 adds '.science-step h2 .bl-th, .science-step h2 .bl-en { font-size: 18pt; }' for Science only (F1)"
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-only d4ede943 cbf359db -- dashboard/lib dashboard/templates dashboard/scripts/check-math-package.ts dashboard/scripts/math-release-snapshot.ts",
+    "git diff --name-only a8a598db d4ede943 -- dashboard",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=3000 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd dashboard && CI=true npx vitest run __tests__/math-lesson-batch.test.ts --maxWorkers=1\" (TMPDIR=/home/daniebo/.cache/tmp)",
+    "python3 -I -c (import measure_interphase_checks; agent_result_feedback over the role logs and lesson logs)",
+    "python3 -I -c (gate-shape scan of the result JSON files of the runs folder)",
+    "grep label scans over lesson-02.log to lesson-14.log and look-check-lesson-2.md to look-check-lesson-14.md",
+    "git show --stat 5edcb967; grep of dashboard/lib/math/styles.ts and dashboard/templates/partials/math/"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {"screenshots": [], "accessibility_snapshots": [], "interactions": []},
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The batch script meets every mode, label and exit code of spec.md:102-111 (68 of 68 passed), but the print lacks the 18 pt step title that spec F22 claims (styles.ts:49-58, F1)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Rows B1 to B16 pin the labels as literal stdout and the mutant table MB1 to MB34 shows each row can fail; the print-mode write path stays untested (debt D-1)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only d4ede943 cbf359db -- dashboard lists only the two planned files of Phase 1."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "13 of 13 lesson logs carry the PRINT_COMPILE and PACKAGE_CHECK labels, but 12 role logs fail the block presence check and 8 lesson logs omit the LOG_COPY_SCAN labels (F2, F6)."}
+  ]
+}

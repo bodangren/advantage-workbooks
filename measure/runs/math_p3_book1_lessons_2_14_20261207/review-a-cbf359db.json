@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Review A at cbf359db: no Blocker. The targeted gate (68 passed) and tsc pass, every git-side guard passes with a tripping control, the 13 lesson logs and look checks agree (11 pages, 92 printable slots, blocking_open 0, rule 9 not applicable), and the fix-round PDF hashes match the later logs. Six Major and seven Nit findings go to measure/tech-debt.md: two cwd defects in the untested batch print path, a stale board status, a findings key in one review file, and lesson-log record gaps.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] dashboard/scripts/print/make-math-lessons-pdf.ts:174,315 print mode: a relative --packages path breaks the print run. The child scripts run with cwd dashboard/ (runScript line 288), but pkgPath stays relative to the caller cwd. Probe from ~/.cache/math-review-a with --packages cases/good: dry run exit 0, print run 'error: write_failed lesson: 2' exit 1; the child alone prints missing_file. Rationale: no task of this card calls the batch print mode (PRINT_COMPILE uses the single-lesson script), so no wrong output; this is debt D-1 (untested write path). Fix: path.resolve the package path before the spawn.",
+    "F2 [Major] dashboard/scripts/print/make-math-lessons-pdf.ts:149,313 the --out refusal depends on the caller cwd. mathRepoRoot() falls back to the parent of the cwd, so from a cwd outside the repository with no WORKBOOKS_ROOT the plan mode accepts an --out inside the real repository (probe: exit 0 with 2 plan lines; the same run from the repository root exits 2 out_in_repo). In print mode writeBatch runs mkdirSync on that folder before the child script refuses it, so an empty folder lands in the repository and the run exits 1 (code reading; not run, to keep the repository clean). Rationale: P1-D8 says a path inside the repository exits 2; the rows B4 always set WORKBOOKS_ROOT, so no test pins the cwd case. No wrong output: every real run started in dashboard/. Fix: derive the root from DASHBOARD_DIR, or call mathRepoRoot(path.dirname(DASHBOARD_DIR)).",
+    "F3 [Major] measure/tracks.md:143-145 and the track metadata.json: the board status of this card at cbf359db still reads 'spec and plan written 2026-12-07; strategy next', while 13 lessons are written, checked and printed. metadata.json holds actual_tasks 0 and updated_at 2026-12-07T00:00. Rationale: a claim that the evidence contradicts (brief scope 7; AGENTS rule that the board stays true). Not a wrong printed output.",
+    "F4 [Major] measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p2.json holds a top-level key named 'findings' (a list of 19 entries). The other review result files hold none. Rationale: the audit JSON contract bans that key; a gate that reads blocking_findings and nonblocking_findings sees nothing in this file. The r2 file supersedes it and is clean.",
+    "F5 [Major] lesson-02.log to lesson-14.log: none of the 13 lesson logs ends with a MEASURE_AGENT_RESULT block (plan.md line 82 says the lesson log ends with the block of the role). lesson-02 to lesson-08 and lesson-11 hold no log_copy_hits label (plan step 5 says the log holds log_copy_hits: 0); lesson-11.log holds the placeholder 'filled in at commit time (see the role log)'. The role logs jr-green-*-lesson* hold log_copy_hits: 0 and the final blocks. Rationale: records gap, the values exist in the role logs; no wrong output.",
+    "F6 [Major] lesson-09.log to lesson-14.log hold no slots_independent label. test-strategy.md section 4.1 asks for the step 4 cross-check (an independent count of the bilingual objects equal to slots). Lessons 2 to 8 record slots_independent: 113. Rationale: the slot list line count (113) equals slots in every lesson, so the count is still proven once; the independent second proof is missing for 6 lessons.",
+    "F7 [Nit] Role log format: the 12 lesson role logs (jr-green-p2-lesson3 to jr-green-p4-lesson14, the base-lesson7 and base-lesson11 logs) and the final block of jr-green-p1-preflight-d4ede943.log open the block with '## MEASURE_AGENT_RESULT', not the whole line MEASURE_AGENT_RESULT. The lesson logs print the order line as '- lesson: N indicator_order: ok', so the anchored pattern of test-strategy.md 4.1 does not match the line literally. Rationale: a strict gate parser misses the block and the line; the content is complete and last in every file.",
+    "F8 [Nit] plan.md lines 98, 137 and 168: 'Verification commit' names 5ccde611, 857b97e9 and 2352f27f, which are the role bases (the audit-scripts records commit, the Phase 2 fix records commit and the lesson 10 records commit), not verification commits; the verification logs landed in f62c7192, 56755c6b and 4ffdebff. Line 201 gives 'Phase base commit: 9d163f59' on the memory task, which is no commit of that task. Rationale: label drift in the records.",
+    "F9 [Nit] plan.md line 133 says the Nit findings F8 to F19 of Phase 2 stay open; line 131 and review-content-p2-r2.json (nit_open 14) say F8 to F21. Rationale: the fix-round line predates the r2 review; the memory row records F8 to F21.",
+    "F10 [Nit] plan.md lines 197-198: the Phase 4 fix round task text says it runs only for a finding of the blocking set; it ran with blocking_found 0 for Major F1 and Nits F2 to F4 and changed the packages and PDFs of lessons 11 and 13. Rationale: the plan text and the run differ; the log records the run honestly and the r2 review reread every page of both lessons.",
+    "F11 [Nit] PACKAGE_PATHS control: the lesson logs record three different control probes (value 77 in lessons 2, 3, 12 and 14; 5 in lesson 9; 1 in the others). Every value is above 0. Rationale: the plan names one probe form; the mixed forms make the control hard to compare.",
+    "F12 [Nit] dashboard/scripts/print/make-math-lessons-pdf.ts:164: a package named with an upper-case .JSON extension is ignored with no message (probe: m02.json plus m03.JSON gives exit 0 with lesson 2 only). Rationale: P1-D6 ignores names that do not end in .json, so this follows the spec, but a renamed package drops out of the batch silently.",
+    "F13 [Nit] measure/tech-debt.md: the Math card memory (Phase 2 F3 and F8 to F21, Phase 3 F1 to F14, Phase 4 F5 to F7, F-P1-LANG-1, D-1, D-2) is appended inside the 2026-12-04 science_p3_book1_lesson1_20261204 row, so the track column of that row does not name this card. Rationale: a lookup by track misses the rows; the content is complete and the file holds 50 lines and 0 Thai."
+  ],
+  "evidence": [
+    "git rev-parse HEAD = cbf359db94410bcb5b7694c9e4b1ae75a82ee68f (equals the audited HEAD).",
+    "git diff --stat d4ede943 cbf359db -- dashboard: 2 files, the test file and the batch script only; the same holds from b5fa64e3 for the whole tree outside measure/.",
+    "Targeted gate through heavy-run: vitest math-lesson-batch.test.ts exit 0, Test Files 1 passed, Tests 68 passed.",
+    "PROJECT_TSC through heavy-run (HEAVY_PRIORITY=p1): exit 0.",
+    "THAI_GREP at cbf359db: exit 1, 0 lines; control on primary_template.html: 1.",
+    "RELEASE_LEAK_CHECK clause 1: exit 1, 0 lines; content/math and content-internal tracked: 0; controls on the archived lesson 1 spec: 6, 1, 2.",
+    "RELEASE_LEAK_CHECK clause 2: track_files 72; release-id ERE exit 1; lookahead pattern exit 1; control on math-fixtures.ts: 7.",
+    "Frozen renderer: git diff --name-only 4e095dd4 cbf359db -- dashboard prints 0 files; styles.ts, render.ts and partials/math diff from d4ede943: 0 files; in-repo control 40826b77^: 1 file.",
+    "SCHEMA_DIFF_GUARD from b5fa64e3: 0 files; in-repo control d2719eb5^ on package.ts: 1 file.",
+    "git ls-tree cbf359db | grep -ciE package, slot list, PDF, order file pattern: 0; control with the track id: 72.",
+    "Fixture math-fixtures.ts blob equal at b5fa64e3 and cbf359db (5566e937); package.json and lock: 0 diff; Red byte rule fe2431bf..cbf359db: 0 lines.",
+    "Probes on synthetic ASCII packages in ~/.cache/math-review-a: meta.lesson_number mismatch and lesson.lesson_number mismatch each exit 2 file_number_mismatch lesson: 3 in order, plan and print mode; CRLF, trailing space, no final newline and a final blank CRLF line each pass with ok; an inserted blank line gives missing then mismatch, exit 1; a non-package notes.json gives bad_name exit 2 in order and plan mode; m00.json gives bad_package exit 2; two packages with one indicator give mismatch then repeated, exit 1.",
+    "MATH_LESSON_NUMBERS is the literal 2 to 14 in order (script line 13); the order check takes entry index lesson-1, so lesson N reads line N; no off-by-one found.",
+    "Plan [x] task lines: every cited sha resolves and is an ancestor of cbf359db; the [b] archive line holds deferred:public Task R2hqbW5pYmI1YUxKRU52Sw; 0 deferred:pm in plan.md.",
+    "Lesson logs 2 to 14: pages 11, titles_found 12, printable_slots 92, answer_reference_slots 21, slots 113, fails 0, warns 4, unknown_ids 0, thai_chars 0, pdf_tracked 0, package_tracked 0, the lesson order line present; answers_logic_checked present from lesson 7 on, clue_items_unique 2 of 2 (7 to 11) and 3 of 3 (12 to 14).",
+    "Look checks 2 to 14: pages 11, pages_listed 11, 11 page rows, blocking_open 0, rule 9 not applicable in each file.",
+    "Fix-round PDF hashes: lesson 4 669ec134 and lesson 5 7fc7993f are in the fix log, both verification logs and the look checks; lesson 11 7cdc4f94 and lesson 13 9d4a8b9a are in the Phase 4 fix log and the look checks (the Phase 4 verification has not run yet).",
+    "Role logs: every non-lesson role log ends with a complete final block; the review result files load as JSON; only review-content-p2.json holds a findings key.",
+    "Memory: tech-debt.md 50 lines, lessons-learned.md 50 lines, 0 Thai (THAI_GREP covers both); the open findings Phase 2 F3, F8 to F21, Phase 3 F1 to F14, Phase 4 F5 to F7, F-P1-LANG-1, D-1 and D-2 are recorded.",
+    "spec.md states 13 lessons, the frozen renderer, the Thai fill as Daniel's later task and no publication; no pinned test count as a gate value in plan.md or spec.md (counts sit in evidence lines only)."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --stat d4ede943 cbf359db -- dashboard",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=3000 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd dashboard && CI=true npx vitest run __tests__/math-lesson-batch.test.ts --maxWorkers=1\" (TMPDIR=/home/daniebo/.cache/tmp)",
+    "HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd dashboard && npx tsc --noEmit\"",
+    "LC_ALL=C.UTF-8 git grep -n -I -P '[\\x{0E00}-\\x{0E7F}]' cbf359db -- <THAI_GREP path list>",
+    "git grep -n -I -e 'th-primary' -e 'math\\.standard\\.' -e 'math-th-primary-2026' cbf359db -- . ':(exclude)measure'",
+    "git grep -n -I -E 'math\\.th-primary\\.[a-z0-9.-]+' and the lookahead pattern over the track and runs folders at cbf359db",
+    "git diff --name-only 4e095dd4 cbf359db -- dashboard; git diff --name-only <base> cbf359db -- <frozen and schema files>",
+    "git ls-tree -r --name-only cbf359db | grep -ciE '(^|/)m[0-9]{2}\\.json$|(^|/)slots/m[0-9]{2}\\.txt$|Math-Advantage-P3-Book-1|p3-indicator-order'",
+    "npx tsx -e <fixture builder> (synthetic packages into ~/.cache/math-review-a/cases)",
+    "node --import tsx scripts/print/make-math-lessons-pdf.ts <probe arguments> (order, plan, print modes on synthetic folders)",
+    "python3 -I label scans of lesson-NN.log, look-check-lesson-N.md, role logs and result JSON files"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/math-lesson-batch.test.ts",
+    "dashboard/scripts/print/make-math-lessons-pdf.ts",
+    "measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md",
+    "measure/runs/math_p3_book1_lessons_2_14_20261207/ (logs, look checks, review results)",
+    "measure/tech-debt.md",
+    "measure/lessons-learned.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/opus#medium",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "Probes of the order, plan and file-number checks all give the specified labels and exits, but print mode fails on a relative --packages path and the --out refusal depends on the cwd (make-math-lessons-pdf.ts:149,174)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "math-lesson-batch.test.ts pins literal stdout and exits for B1 to B16 (68 passed) with a 34-mutant proof in mid-red-p1-5341f1c7.log; no row covers a relative package path or a cwd outside the repository."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat b5fa64e3 cbf359db outside measure/ lists only the 2 planned files; frozen renderer, schema and fixture diffs are 0."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "Plan lines cite logs and hashes that exist, but tracks.md still says 'strategy next', lesson logs lack their result blocks and some log_copy_hits and slots_independent labels, and three 'Verification commit' values name role bases."
+    }
+  ]
+}

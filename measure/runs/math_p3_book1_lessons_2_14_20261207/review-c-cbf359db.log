@@ -1,0 +1,59 @@
+review-c cbf359db: contracts of the batch script, the renderer, the checker and print labels, the log rules, the package schema and the Thai handoff
+track: math_p3_book1_lessons_2_14_20261207
+route: claude-agent/opus#high, route run_id 9035
+audited_head_sha: cbf359db94410bcb5b7694c9e4b1ae75a82ee68f (git rev-parse HEAD equal)
+phase_base_sha: 9d163f59 (Phase 4); phase bases 1 to 3: d4ede943, 4e095dd4, a32fb19d
+role_base_sha: cbf359db
+contract_applicability: applicable (test-strategy.md 1.2, Phase 1 and Phase 4 rows; the batch script is a new CLI contract)
+ux_applicability: not_applicable (the lesson print is a PDF; no browser UI ships)
+webbridge_status: not_run
+result_json: measure/runs/math_p3_book1_lessons_2_14_20261207/review-c-cbf359db.json
+
+## Commands and results
+
+- git rev-parse HEAD: cbf359db94410bcb5b7694c9e4b1ae75a82ee68f
+- frozen_paths_diff (d4ede943..cbf359db, dashboard/lib, dashboard/templates, check-math-package.ts, math-release-snapshot.ts): 0 files
+- dashboard_diff (d4ede943..cbf359db): 2 files, math-lesson-batch.test.ts and make-math-lessons-pdf.ts
+- dashboard_diff (a8a598db..d4ede943): 0 files
+- targeted_gate: heavy-run, vitest run __tests__/math-lesson-batch.test.ts --maxWorkers=1, TMPDIR=/home/daniebo/.cache/tmp: exit 0, 1 file, 68 passed of 68
+- science_parity: stdout labels equal, flag spelling equal, exit codes 0, 1, 2 equal, USAGE text equal except the names
+- slot_list_format: path, tab, hint, tab, English text (check-math-package.ts:131-134), equal to plan.md:40
+- lesson_logs_with_all_print_compile_labels: 13 of 13
+- lesson_logs_with_own_indicator_order_ok_line: 13 of 13
+- lesson_logs_with_slot_list_lines_113: 13 of 13
+- lesson_logs_with_log_copy_labels: 5 of 13 (missing: 02, 03, 04, 05, 06, 07, 08, 11)
+- lesson_logs_with_slots_independent: 7 of 13 (missing: 09 to 14)
+- lesson_logs_with_result_block: 0 of 13
+- role_logs_failing_block_presence_check: 12 (the block opens with a markdown heading)
+- look_check_files_pages_listed_equal_pages: 13 of 13 (11 and 11)
+- look_check_files_rule_9_not_applicable: 13 of 13
+- result_json_files_with_findings_key: 1 (review-content-p2.json, superseded)
+- tech_debt_lines: 50; lessons_learned_lines: 50; thai_chars: 0 and 0
+- step_title_printed_size: 14pt (bilingual spans), rule 18pt on .math-step h2 only
+
+## Findings
+
+- blocking: 0
+- major: 3 (F1 step title 14 pt against the 18 pt claim; F2 result block form in 12 role logs and 0 of 13 lesson logs; F3 F7 hint class list covers lessons 11 to 14 only)
+- nit: 4 (F4 subtitle debt wording; F5 P1-D9 and twin documentation gaps; F6 lesson log label gaps; F7 legacy findings key in the first content review)
+- wrong_output_findings: 0
+- The full finding text is in the result JSON. Every finding goes to measure/tech-debt.md.
+
+## Scope notes
+
+- No real package, slot list, order file, topic list, PDF, snapshot or release was opened. No file under ~/Desktop/handoff/ or ~/Desktop/mastery-advantage/ was read.
+- This log holds labels, counts, hashes and paths only: no lesson text, no node id, no release title, 0 Thai.
+- No file outside this log and the result JSON was changed. No commit. No push.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: none
+tests_run: targeted gate math-lesson-batch.test.ts through heavy-run: exit 0, 68 passed of 68; frozen path diff d4ede943..cbf359db: 0 files; block presence check over the role logs: 12 fail
+files_changed: measure/runs/math_p3_book1_lessons_2_14_20261207/review-c-cbf359db.json; measure/runs/math_p3_book1_lessons_2_14_20261207/review-c-cbf359db.log
+plan_updates: none
+known_failures: none blocking; 3 Major (F1 step title prints at 14 pt; F2 result block form in 12 role logs and no block in the 13 lesson logs; F3 F7 hint class list for the Thai card covers lessons 11 to 14 only) and 4 Nit (F4 to F7), all for measure/tech-debt.md
+handoff: Review C passes at cbf359db with 0 blocking findings and 0 wrong-output findings. The review pass fix round can log blocking_found: 0 for Review C. Send F1 to F7 to measure/tech-debt.md. F1 is new: the Math step title spans hold 14 pt, the same defect that 5edcb967 fixed for Science; a later card fixes it with a failing-first test and a reprint. F3 needs a Claude-route scan of the lesson 2 to 10 claim frame hints before the Thai card starts.
+END_MEASURE_AGENT_RESULT

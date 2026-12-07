@@ -1,0 +1,80 @@
+# Review pass fix round, part 1 (the step title size), Phase 4: Math Advantage P3 Book 1
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+role: jr-green on route claude-agent/sonnet#high (family claude, route run_id 9042)
+phase_base_sha: 9d163f59
+role_base_sha: cbf359db94410bcb5b7694c9e4b1ae75a82ee68f (git rev-parse HEAD at the start equals it; 0 moved commits)
+findings_source: review-a-cbf359db.json, review-b-cbf359db.json, review-c-cbf359db.json (read only, committed unedited in the records commit)
+look_verdict: none (a later round reprints all 14 lessons and the review role reads every page)
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: provisional (the final block at the end of this log replaces it)
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: pending
+tests_run: pending
+files_changed: pending
+plan_updates: pending
+known_failures: none known at this point
+handoff: pending
+END_MEASURE_AGENT_RESULT
+
+## Start
+
+- `git status --short` read first. Dirty paths of other owners (primary_v2_look, storytime_*, green-s5g7-manifest, video render script, dashboard/AGENTS.md, dashboard/raw.json, root --help and -.png) were not staged and not touched. `make-math-lessons-pdf.ts` was not touched (Review B containment is a later round).
+- plan.md: the task "The review pass fix round" marked `[~]` with the edit tool (the shell write was blocked by the guard, which read the Science track as active).
+- Review pass result files read: review-a `status: pass`, 0 blocking; review-b `status: fail`, 2 blocking (F1 output containment, F2 package folder containment); review-c `status: pass`, 0 blocking, 3 Major. 0 Thai code points in each file; each loads as JSON.
+
+## Failing-first test
+
+- New file `dashboard/__tests__/math-look-title.test.ts` (3 tests: TL1 step title size, TL2 body guard, TL2 badge guard). It renders the synthetic lesson of `math-render-fixtures.ts`, reads `getMathStyles()`, and computes the effective font size of the two title spans by cascade order and specificity. Model: `science-look-title.test.ts` of commit 5edcb967.
+- Before the fix (`bash heavy-run.sh -c "cd dashboard && CI=true npx vitest run __tests__/math-look-title.test.ts --maxWorkers=1"`): exit 1, `Tests 1 failed | 2 passed (3)`. The failing row is TL1 with `expected 14 to be 18`. The two guard rows passed (body text 14 pt, badge 14 pt).
+- After the fix: exit 0, `Tests 3 passed (3)`.
+
+## The fix
+
+- File: `dashboard/lib/math/styles.ts`. One rule added after `.math-step h2 .bl`: selector `.math-step h2 .bl-th, .math-step h2 .bl-en`, property `font-size: 18pt`. It follows the `.bl-th` and `.bl-en` rules in source order and has a higher specificity. Nothing else changed. The 12 step partials and `render.ts` are untouched.
+
+## Gates (each through heavy-run.sh, one wrapper per command, TMPDIR=/home/daniebo/.cache/tmp)
+
+- new test: exit 0, 1 file, 3 passed.
+- Phase 1 batch command (`math-lesson-batch`, `math-render`, `math-render-cli`, `math-look-title`, `--maxWorkers=1`): exit 0, 4 files, 101 passed, 0 skipped.
+- `PROJECT_TESTS` (full suite, one run, `CI=true npx vitest run`): exit 0, 256 files, 4665 tests passed. No test pins the old size.
+- `PROJECT_TSC`: exit 0.
+- `PROJECT_LINT` (`npm run lint`): exit 1, `6 problems (2 errors, 4 warnings)`; the list equals the base list of `jr-green-p1-preflight-d4ede943.log` by file and severity (plan-level-bank-5-9, quest-cover-template, review/sheet/[book]/page, vitest-jest-dom.d.ts). Scoped lint of the new test and `styles.ts` with `--max-warnings 0`: exit 0.
+- `THAI_GREP` staged form (`git grep --cached ...`): exit 1, 0 lines; control on `primary_template.html`: 1. At HEAD after commit 1: exit 1, 0 lines.
+- `RELEASE_LEAK_CHECK` staged form: clause 1 exit 1; clause 2 release-id ERE exit 1 and lookahead pattern exit 1 (also over the two new files); `track_files: 72`.
+- `SCHEMA_DIFF_GUARD` (since d4ede943, schema file list): `schema_diff_files: 0`, `track_files: 72`.
+- `LOOK_CONTRACT_GUARD` (since 9d163f59): `look_contract_files_changed: 1`, `look_contract_files_expected: 1`, `track_files: 72`. The changed file is `dashboard/lib/math/styles.ts`. From this round on the guard expects exactly this set (spec (d) renderer fix rule).
+- Red byte rule (`git diff --stat fe2431bf HEAD -- math-lesson-batch.test.ts fixtures/math-fixtures.ts`): prints nothing.
+- Dependency rule (package.json and package-lock.json, root and dashboard, since 9d163f59): prints nothing.
+- Files changed in `dashboard/` since 9d163f59: `dashboard/lib/math/styles.ts` and `dashboard/__tests__/math-look-title.test.ts` only.
+- No lesson was reprinted in this round. No look verdict. The reprint of all 14 lessons follows the batch script round.
+
+## Dispositions of the review pass findings
+
+- To the review pass fix round, part 1 (this part): Review C F1 (the title size). Fixed in commit 204bfa5b.
+- To the review pass fix round, part 2 (the batch script containment, the next round): Review B F1 (output containment) and F2 (package folder containment); Review A F1 (relative package path) and F2 (the `--out` check depends on the working folder).
+- Every other finding goes to `measure/tech-debt.md` in the closeout or to a later records round.
+
+## Commits
+
+- Commit 1 (implementation): 204bfa5bfc0e1e3faf03c34a95fc67eb23c6fa08, `fix(math): step title prints at 18 pt`, 2 files, 302 insertions.
+- Commit 2 (records): plan.md, this log, and the 6 review pass artifacts. Its sha is written into plan.md by commit 3.
+- Commit 3 (records): the review commit sha on the first line of the review pass task.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: 204bfa5b (fix(math): step title prints at 18 pt); records commit and plan sha commit follow (see handoff)
+tests_run: math-look-title.test.ts before the fix exit 1 (1 failed, expected 14 to be 18), after the fix exit 0 (3 passed); Phase 1 batch command exit 0 (4 files, 101 passed, 0 skipped); PROJECT_TESTS full suite exit 0 (256 files, 4665 tests); PROJECT_TSC exit 0; PROJECT_LINT exit 1 with the 6 base problems, scoped lint exit 0; THAI_GREP exit 1 (control 1); RELEASE_LEAK_CHECK exit 1 (clause 1 and 2); SCHEMA_DIFF_GUARD schema_diff_files 0; LOOK_CONTRACT_GUARD look_contract_files_changed 1 and look_contract_files_expected 1; Red byte rule empty; dependency rule empty
+files_changed: dashboard/lib/math/styles.ts, dashboard/__tests__/math-look-title.test.ts (new), measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md, this log, review-a, review-b and review-c artifacts (json and log, committed unedited)
+plan_updates: the task "The review pass of the card" closed [x] with evidence; the task "The review pass fix round" stays [~] with evidence lines for part 1
+known_failures: none in this round; PROJECT_LINT exit 1 is the known base list of 6 problems; the batch script containment (Review B F1 and F2, Review A F1 and F2) is part 2, not done here
+handoff: Fix commit 204bfa5b. CSS rule: selector `.math-step h2 .bl-th, .math-step h2 .bl-en`, property `font-size: 18pt`. New test file dashboard/__tests__/math-look-title.test.ts. role_base_sha cbf359db. phase_base_sha 9d163f59. The final HEAD is in the last message. Next round: batch script containment (make-math-lessons-pdf.ts), then reprint all 14 lessons and a re-read of every page. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT

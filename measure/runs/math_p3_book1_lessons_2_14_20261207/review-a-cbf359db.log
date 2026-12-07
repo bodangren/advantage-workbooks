@@ -1,0 +1,34 @@
+Review A log, track math_p3_book1_lessons_2_14_20261207, audited HEAD cbf359db94410bcb5b7694c9e4b1ae75a82ee68f.
+Route: claude-agent/opus#medium (route run_id 9034). Bases: track b5fa64e3, phases d4ede943, 4e095dd4, a32fb19d, 9d163f59.
+HEAD check: git rev-parse HEAD equals cbf359db.
+
+Gates run:
+- targeted gate (heavy-run): exit 0, Test Files 1 passed, Tests 68 passed
+- PROJECT_TSC (heavy-run, p1): exit 0
+- full suite: not run (the final acceptance owns it)
+
+Guards at cbf359db (each with its control):
+- THAI_GREP: exit 1, 0 lines; control 1
+- RELEASE_LEAK_CHECK clause 1: exit 1; content paths tracked 0; controls 6, 1, 2
+- RELEASE_LEAK_CHECK clause 2: track_files 72; ERE exit 1; lookahead exit 1; control 7
+- frozen renderer diff from 4e095dd4 over dashboard: 0 files; control 1
+- SCHEMA_DIFF_GUARD from b5fa64e3: 0 files; control 1
+- tracked package, slot list, PDF or order file: 0; control 72
+
+Probes: ~/.cache/math-review-a (synthetic ASCII packages from math-fixtures.ts). See evidence in review-a-cbf359db.json.
+
+Findings: 0 Blocker, 6 Major (F1 to F6), 7 Nit (F7 to F13). Full text in review-a-cbf359db.json.
+Every finding is nonblocking and goes to measure/tech-debt.md. The log holds labels, counts, hashes and paths only; 0 Thai; no node id.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: pass
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: none
+tests_run: targeted gate math-lesson-batch.test.ts exit 0 (68 passed); npx tsc --noEmit exit 0; git-side guards THAI_GREP, RELEASE_LEAK_CHECK both clauses, frozen renderer, SCHEMA_DIFF_GUARD, ls-files probe, each with a tripping control; script probes on synthetic packages
+files_changed: measure/runs/math_p3_book1_lessons_2_14_20261207/review-a-cbf359db.json; measure/runs/math_p3_book1_lessons_2_14_20261207/review-a-cbf359db.log
+plan_updates: none
+known_failures: none; 0 Blocker; 6 Major and 7 Nit nonblocking findings for measure/tech-debt.md (F1 relative --packages breaks print mode; F2 --out refusal depends on the cwd; F3 stale tracks.md status and metadata.json; F4 findings key in review-content-p2.json; F5 lesson logs lack result blocks and some log_copy_hits labels; F6 lessons 9 to 14 lack slots_independent)
+handoff: Review A passes with no wrong-output finding, so the review pass fix round records blocking_found 0. Route F1 to F13 to measure/tech-debt.md; fix F3 (board status) in the next records commit. retry_recommendation none.
+END_MEASURE_AGENT_RESULT

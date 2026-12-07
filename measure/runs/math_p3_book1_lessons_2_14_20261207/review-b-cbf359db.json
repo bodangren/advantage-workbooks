@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "status": "fail",
+  "summary": "The 68 targeted tests pass. Source inspection identifies two file containment failures. The order mode has no write or browser path. The committed data scan has zero matches.",
+  "blocking_findings": [
+    "F1 [Blocker] output containment: dashboard/scripts/print/make-math-lessons-pdf.ts:148-151,200-205,312-324 does not check containment of each final output. The PDF/X converter has no repository containment check at dashboard/scripts/print/make-pdfx.ts:154-180. Rationale: A check on the temporary planning name does not establish containment of the actual write destinations. Apply the output check to all actual destinations before any write.",
+    "F2 [Blocker] package folder containment: dashboard/scripts/print/make-math-lessons-pdf.ts:164-185 and dashboard/lib/math/package.ts:84-98 follow symbolic links when they load package entries. Rationale: The package name check does not establish that the file is inside the selected folder. Enforce containment of each package and refuse external symbolic links."
+  ],
+  "nonblocking_findings": [
+    "F3 [Major] output hygiene: dashboard/scripts/print/make-math-lessons-pdf.ts:313,330,379 has no fixed-error handler for write exceptions. Lines 331 and 370 also print unchecked path strings. Rationale: File errors can expose path details, and success output does not guarantee ASCII. Apply fixed error labels and ASCII filtering at the batch boundary.",
+    "F4 [Major] file size: dashboard/scripts/print/make-math-lessons-pdf.ts:218-229 and dashboard/lib/math/package.ts:87-98 check file sizes before separate reads. Rationale: The limit is valid for stable files only. Bound the read itself and validate the opened file.",
+    "F5 [Major] tests: dashboard/__tests__/math-lesson-batch.test.ts:124-170,817-831 compares names and sizes inside ROOT only. It does not isolate the child TMPDIR or check file content changes. Rationale: B14 is meaningful but cannot establish the full no-write claim. The refusal rows also use substring checks on stderr, not exact fixed lines.",
+    "F6 [Major] record contract: measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p2.json:33 has the prohibited legacy key. Rationale: The review record does not meet the current shape rule. No other review JSON had this key at scan time.",
+    "F7 [Major] package path consistency: dashboard/scripts/print/make-math-lessons-pdf.ts:174,286-291,315 passes the unresolved package path to a child with a fixed working directory. Rationale: Relative paths can refer to different files when the working directories differ. Resolve the validated package path before passing it to the child."
+  ],
+  "evidence": [
+    "audited_head_sha: cbf359db94410bcb5b7694c9e4b1ae75a82ee68f; current HEAD at start and end agrees.",
+    "phase_base_sha: 9d163f59c10f0ccf678e834edf2ea058b53196a5; phase 1 base: d4ede943; phase 2 base: 4e095dd4; phase 3 base: a32fb19d.",
+    "role_base_sha: cbf359db94410bcb5b7694c9e4b1ae75a82ee68f (read-only review start).",
+    "security_applicability: applicable. Strategy section 1.2 requires the final security review. Phase 4 changes 21 Measure paths and no dashboard path. The review covers the cumulative two-file code change.",
+    "Cumulative dashboard diff: 2 files, 1302 insertions. Phase 2 base to audited HEAD: 0 dashboard changes. Renderer path diff from b5fa64e3: 0 files.",
+    "Targeted Vitest: 1 test file, 68 passed, 0 skipped. The wrapper returned normally.",
+    "Batch source:161-188 validates the name, both lesson numbers and package schema before any result. B5 and B6 check actual process exit, empty stdout and refusal labels.",
+    "Batch source:215-235 rejects missing files, folders, oversize files and non-ASCII order bytes for stable input. Package loader:84-126 checks regular files, size, JSON and schema.",
+    "Batch source:247-278,355-357 returns from the order path before output planning or spawning. It prints fixed labels. No server, Chrome or write call exists in that path.",
+    "Batch source:286-305 uses spawnSync argument arrays. The single-lesson and PDF/X tools also use argument arrays. No shell command construction in the batch.",
+    "B4 covers the repository root, child, ordinary parent segments, directory symbolic link and sibling prefix. The shared check compares resolved path segments. F1 concerns the actual output destinations, which B4 does not cover.",
+    "B14 checks all B3-B13 row groups and non-empty run records. B15 checks actual captured output for synthetic values and non-ASCII characters. B16 is a static guard. These rows are not vacuous.",
+    "No authorization, tenant scope, secret storage, database migration or publish operation changes. A2 is not applicable. The current card registry has no claim of resolved security.",
+    "Committed tree release-pattern scan outside measure: exit 1, 0 lines. Tracked card data file name scan: 0. Tracked content/math and content-internal: 0.",
+    "Track and run file scan: 78 text files, 0 skipped for Thai, 0 release node-pattern matches. All inspected source files passed the Thai count check.",
+    "Sample maximum five line lengths: lesson-02.log [183,169,168,154,150]; lesson-08.log [719,564,445,440,403]; lesson-14.log [986,985,769,734,626].",
+    "Sample maximum five line lengths: look-check-lesson-2.md [205,185,185,175,168]; look-check-lesson-8.md [338,286,267,205,203]; look-check-lesson-14.md [544,268,261,205,203].",
+    "Recorded LOG_COPY_SCAN labels in lesson-14.log: log_copy_hits: 0; log_copy_files_scanned: 64. The earlier logs include nonzero counts and subsequent zero counts.",
+    "Ten review JSON records parsed at scan time, including three provisional review records. One legacy key match. The length and pattern scans and recorded copy check support hygiene, but cannot independently prove absence of lesson text. No real data file was opened.",
+    "The print write path was not executed in this audit. The strategy declares this path untested by the harness. F1 and F2 are source-based containment findings."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --stat d4ede943 cbf359db -- dashboard",
+    "git diff --name-only 4e095dd4 cbf359db -- dashboard",
+    "git diff --name-only 9d163f59 cbf359db -- dashboard",
+    "git diff --name-only b5fa64e3 cbf359db -- dashboard/lib/math/styles.ts dashboard/lib/math/render.ts dashboard/templates/partials/math",
+    "git diff --name-only cbf359db -- dashboard",
+    "LC_ALL=C.UTF-8 grep -cP <Thai code point range> <each inspected file>",
+    "TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=3000 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd dashboard && CI=true npx vitest run __tests__/math-lesson-batch.test.ts --maxWorkers=1\"",
+    "git grep -n -I -e <release subject pattern> -e <standard pattern> -e <release label prefix> cbf359db -- . ':(exclude)measure' | wc -l",
+    "git ls-files | grep -ciE <card artifact file name patterns>",
+    "git ls-files -- content/math content-internal | wc -l",
+    "python3 metadata-only scans of track and run text files: Thai prefilter, node-pattern count, line lengths, JSON keys, and copy scan labels."
+  ],
+  "changed_files": [
+    "dashboard/__tests__/math-lesson-batch.test.ts",
+    "dashboard/scripts/print/make-math-lessons-pdf.ts"
+  ],
+  "test_strategy_violations": [
+    "B14 does not isolate or compare the child TMPDIR as required by strategy section 3.3."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "create_remediation_track",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The shared output check at batch source:148-151 does not check the final destinations at lines 200-205."},
+    {"axis": "test_meaning", "score": 3, "evidence": "B14 compares the listing at test source:142-170, but it does not check the child TMPDIR."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The cumulative dashboard diff has exactly the two planned files."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The targeted command returned 68 passes, and the containment findings have source locations."}
+  ]
+}
