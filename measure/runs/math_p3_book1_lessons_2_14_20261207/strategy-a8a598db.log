@@ -1,0 +1,80 @@
+MEASURE_AGENT_RESULT
+role: strategy
+status: partial
+track: math_p3_book1_lessons_2_14_20261207
+phase: track setup
+commits: none yet
+tests_run: none yet
+files_changed: none yet
+plan_updates: none
+known_failures: provisional block, written before the checks and the commit
+handoff: the final block is the last block of this file
+END_MEASURE_AGENT_RESULT
+
+role_base_sha: a8a598dba27f012db85c3a1801bcbc0318945a10
+phase_base_sha: the orchestrator writes the Phase 1 value after this commit lands, with no commit in between
+track: math_p3_book1_lessons_2_14_20261207
+phase: track setup
+role: strategy
+route: claude-agent/opus#medium, run_id 8882
+
+TASK
+- Write test-strategy.md for the whole card. No product code, no test, no lesson content, no push, no publish.
+- This role opened no real package, snapshot, release, handoff folder, PDF or Primary lesson.
+
+WHAT CHANGED
+- test-strategy.md: new. Section 1 holds the risk and the review applicability per phase: Phase 1 high, Phases 2 and 3 medium, Phase 4 high, none critical.
+- Section 3 holds the Phase 1 probe facts with paths and lines, the decisions P1-D1 to P1-D14, the Red rows B1 to B16, the mutants MB1 to MB34, the proof protocol, the gates, the red-window rule, the fixtures, the guardrails and the anti-pattern coverage A2 to A10.
+- Section 4 holds the per-lesson contract, the PRINT_COMPILE labels, the LOOK_CHECK table (11 blocking rules, note rules 12 to 16, rule 9 not applicable), the lesson phase gates and the anti-pattern coverage.
+- Section 5 holds the audit script contract P1-D15 to P1-D17 and the controls CL1 to CL5, CD1 to CD4, CS1 to CS4 and CX1, with the stub-first proof.
+- Section 6 holds every guard of plan.md with its control and the value measured at HEAD a8a598db.
+- Sections 7 to 11 hold the phase_base_sha capture point, the reviews and routes, the content rubric, the debt lines D-1 to D-6 and 6 open questions.
+- plan.md: unchanged. spec.md: unchanged.
+
+MEASURED AT HEAD a8a598db (counts are evidence, not gate values)
+- thai_grep_main: exit 1, no output. thai_grep_control primary_template.html: 1.
+- leak_first_clause_main: exit 1, no output. content_math_files: 0.
+- leak_first_clause_control over the track folder: th-primary 3 files, math-th-primary-2026 3 files, the standard-id pattern 0 files.
+- leak_second_clause: track_files 6. release-id ERE exit 1. lookahead exit 1.
+- lookahead_control math-fixtures.ts: 7. th-primary_control archived lesson 1 spec: 6. standard-id pattern on the archived lesson 1 spec: 1.
+- package_probe m01 m02 m08 m14: 0 each. package_probe_control metadata.json: 1.
+- pdf_probe: 0. pdf_probe_control: 6.
+- schema_diff in-repo control (d2719eb5^ to HEAD, lib/math/package.ts): 1 file. look_contract in-repo control (40826b77^ to HEAD, lib/math/styles.ts): 1 file.
+- make-math-lessons-pdf.ts: absent. math-lesson-batch.test.ts: absent. ~/.cache/math-p3-audit: absent.
+
+FINDINGS ON plan.md AND spec.md (not fixed here; the orchestrator decides)
+- S1 (control cannot trip): the RELEASE_LEAK_CHECK first-clause control of plan.md says the three patterns print hits over the track folder. The standard-id pattern prints 0 files there. Recommendation: run that pattern with -c on measure/archive/math_p3_b1_lesson1_20261205/spec.md (count 1) and record it in each verification log. Severity: Nit, because the other two patterns trip and the main clause runs.
+- S2: the PACKAGE_PATHS probe grep -c 'mNN.json' is not anchored, and the dot matches any character. It can only over-count, so it fails safe. Recommendation: (^|/)mNN\.json$. Severity: Nit. Debt D-2.
+- S3: no task of the card runs the batch print mode, because PRINT_COMPILE uses the single-lesson script. The print-mode write path and its exit 1 have no proof. Severity: Nit. Debt D-1, and open question 4.
+- S4: the audit scripts task names no exit codes. The strategy sets 0, 1 and 2 in P1-D15. Severity: Nit.
+- S5: DUPLICATE_AUDIT counts duplicate_whole_values over answers too. Short answers such as numbers repeat by nature, so a strict reading fails every lesson. The strategy limits the label to strings of 4 or more words in P1-D17. Severity: Major for the audit role, closed by the default.
+- Spec review nits: F13, F21, F22 and F24 are fixed at HEAD. F23 is closed by P1-D16 (the fixed frame path rule). F21 also binds this file: it does not quote the id grammar.
+
+THE DECISIONS AGAINST A DEFAULT
+1. The batch script also refuses a package whose lesson.lesson_number differs from its file number. The spec names meta.lesson_number only. The reason: the PDF title uses lesson.lesson_number.
+2. The order mode refuses --dry-run. The Science parser accepts it and ignores it.
+3. Error lines hold a fixed kind and the lesson number only, never a file name. The Science twin echoes the name through asciiOnly.
+4. The order file must be ASCII, with a 1 MiB limit. The Science twin has neither.
+5. Row B1 loads the export with a dynamic import, so the Red file collects at the Red base and each row fails on its own.
+6. The print-mode write path is a debt line, not a test (spec review F17 asked for a choice).
+
+THE CHECKS
+- check_1 thai_grep: LC_ALL=C.UTF-8 git grep --cached -n -I -P '[\x{0E00}-\x{0E7F}]' -- measure/tracks/math_p3_book1_lessons_2_14_20261207 measure/runs/math_p3_book1_lessons_2_14_20261207. Result: exit 1, no output.
+- check_1_control: the same pattern with -c on dashboard/templates/primary_template.html at HEAD. Result: 1.
+- check_2 node_id_grep: git grep --cached -n -I -E 'math\.th-primary\.' over the same two folders. Result: exit 1, no output. The release-id ERE and the lookahead pattern of plan.md over the same folders: exit 1 each.
+- check_3 leak_first_clause: the three patterns over the staged tree outside measure/. Result: exit 1.
+- check_4 staged_paths: git diff --cached --name-only lists 2 paths, test-strategy.md and this log. No spec-review file and no path of another owner.
+- check_5 sentence_length: a scratch scan of test-strategy.md found the prose sentences above 25 words, and this role split them. The remaining long lines are list cells in tables (row asserts and review scopes).
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: track setup
+commits: see git log; the commit subject is measure(strategy): math P3 lessons 2 to 14 test strategy (track_id: math_p3_book1_lessons_2_14_20261207)
+tests_run: none (this role writes no code and no test); guard probes only, listed above
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/test-strategy.md, measure/runs/math_p3_book1_lessons_2_14_20261207/strategy-a8a598db.log
+plan_updates: none; plan.md and spec.md unchanged; the phase_base_sha placeholders stay untouched
+known_failures: none in code. Findings S1 to S5 on plan.md stay open for the orchestrator.
+handoff: Capture the Phase 1 phase_base_sha with git rev-parse HEAD right after this commit lands, with no commit in between, before the Phase 1 base task, before any file outside measure/ changes and before any folder under ~/Desktop/handoff/ changes. The value must not be a8a598db or any earlier sha. The Red role writes rows B1 to B16 and kills mutants MB1 to MB34 (test-strategy.md section 3). The Phase 1 base task records the lint base list; this strategy pins none. Six open questions sit in section 11, each with a default that the work follows. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
