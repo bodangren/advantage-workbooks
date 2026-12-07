@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkMathOutputPath, mathRepoRoot } from '../../lib/math/output-path';
-import { MathPackageFileError, loadMathPackage, type MathPackage } from '../../lib/math/package';
+import { MathPackageSchema, type MathPackage } from '../../lib/math/package';
 
 /**
  * The lessons of this card, in order. The list is the single source of the batch: a lesson cannot
@@ -21,8 +21,10 @@ const USAGE = [
     '--list prints the lesson numbers of the card, one per line.',
     '--dry-run plans one Chrome PDF and one PDF/X-1a file per package, in lesson order, and writes nothing.',
     'The real run writes chrome/mNN.pdf and Math-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf per package.',
-    '--out is required for the print run. It never goes inside the repository.',
+    '--out is required for the print run. No output file goes inside the repository, and the check runs on each output path.',
     'The lesson number of a package comes from meta.lesson_number, and the file name mNN.json must agree.',
+    'A package that is a link must point to a file inside the --packages folder.',
+    'A relative path is resolved to an absolute path before any other step.',
     '--order is the indicator order file, one indicator id per line. Lesson N takes line N of the file.',
     'The order check needs --packages and --order only. It takes no --out, writes nothing, and needs no Chrome and no PDF.',
     'It prints "lesson: N indicator_order: ok|mismatch|repeated|missing" per lesson, then "indicator_order_result: pass|fail".',
@@ -36,6 +38,12 @@ const MAX_ORDER_BYTES = 1024 * 1024;
 /** The folder of the dashboard, the working directory of the two print scripts. */
 const DASHBOARD_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
+/** The repository root when WORKBOOKS_ROOT is not set. It comes from the place of this script, never from the working folder. */
+const REPO_DIR = path.dirname(DASHBOARD_DIR);
+
+/** The largest package file that the batch accepts: 1 MiB, the limit of the package loader. */
+const MAX_PACKAGE_BYTES = 1024 * 1024;
+
 /** The single-lesson renderer, reused by the real run. */
 const LESSON_SCRIPT = path.join(DASHBOARD_DIR, 'scripts', 'print', 'make-math-lesson-pdf.ts');
 
@@ -43,10 +51,10 @@ const LESSON_SCRIPT = path.join(DASHBOARD_DIR, 'scripts', 'print', 'make-math-le
 const PDFX_SCRIPT = path.join(DASHBOARD_DIR, 'scripts', 'print', 'make-pdfx.ts');
 
 /** A package of the planned batch, with its resolved output paths. */
-type Planned = { lesson: number; pkg: string; chromeOut: string; pdfxOut: string };
+type Planned = { lesson: number; pkg: string; pkgReal: string; chromeOut: string; pdfxOut: string };
 
 /** One package read from the folder, with its lesson number and its indicator id. */
-type LoadedPackage = { lesson: number; indicator: string; pkgPath: string };
+type LoadedPackage = { lesson: number; indicator: string; pkgPath: string; pkgReal: string };
 
 /** The parsed arguments of a run. */
 type Args =
@@ -66,6 +74,15 @@ type ReadFailure = { ok: false; kind: string; lesson?: number };
  */
 function pad2(n: number): string {
     return String(n).padStart(2, '0');
+}
+
+/**
+ * Keeps only ASCII characters, so that no other character reaches the terminal.
+ * @param text The text to print.
+ * @returns The text, with every other character shown as a question mark.
+ */
+function asciiOnly(text: string): string {
+    return text.replace(/[^\x00-\x7F]/g, '?');
 }
 
 /**
@@ -104,7 +121,7 @@ function parseArgs(argv: string[]): Args {
             if (seen) return { error: `The flag ${arg} is repeated.` };
             index += 1;
             const value = argv[index];
-            if (value === undefined || value.startsWith('--')) return { error: `The flag ${arg} needs a path.` };
+            if (value === undefined || value.startsWith('--') || value.trim() === '') return { error: `The flag ${arg} needs a path.` };
             if (arg === '--packages') {
                 packages = value;
                 seenPackages = true;
@@ -140,28 +157,105 @@ function outErrorKind(reason: string): string {
 }
 
 /**
+ * Finds the repository root: WORKBOOKS_ROOT, or the parent of the dashboard folder. The place of
+ * this script decides, so the working folder of the caller never moves the root.
+ * @returns The absolute path of the repository root.
+ */
+function repoRoot(): string {
+    return mathRepoRoot(REPO_DIR);
+}
+
+/**
  * Resolves the output folder through the Math output path check. The check refuses a folder, so
  * it runs on a file name inside the folder, and the folder is the parent of that file.
  * @param out The `--out` value.
  * @returns The resolved folder, or the fixed error kind of the refusal.
  */
 function resolveOutDir(out: string): { ok: true; dir: string } | { ok: false; kind: string } {
-    const check = checkMathOutputPath(path.join(out, 'plan.pdf'), mathRepoRoot());
+    const check = checkMathOutputPath(path.join(path.resolve(out), 'plan.pdf'), repoRoot());
     if (!check.ok) return { ok: false, kind: outErrorKind(check.reason) };
     return { ok: true, dir: path.dirname(check.file) };
 }
 
+/** The reason that a bounded read fails. */
+type BoundedKind = 'missing' | 'not_file' | 'too_large' | 'unreadable';
+
 /**
- * Reads and checks every package of the folder. The file name must be a lesson name, and its
- * number must agree with both lesson number fields of the package. Files that do not end in
- * `.json` are ignored. The whole folder is read before any result line prints.
+ * Reads a file with the limit on the read itself. The function opens the file, checks the opened
+ * file with `fstat`, and reads at most the limit plus one byte. A file that grows after a size
+ * check, or a file that reports no size, still stops at the limit.
+ * @param file The path of the file.
+ * @param limit The largest size in bytes that passes.
+ * @param followLinks False opens the last path segment with no link allowed.
+ * @returns The bytes, or the reason of the refusal.
+ */
+export function readBounded(
+    file: string,
+    limit: number,
+    followLinks = true,
+): { ok: true; bytes: Buffer } | { ok: false; kind: BoundedKind } {
+    let fd: number;
+    try {
+        const flags = fs.constants.O_RDONLY | fs.constants.O_NONBLOCK | (followLinks ? 0 : fs.constants.O_NOFOLLOW);
+        fd = fs.openSync(file, flags);
+    } catch (error) {
+        return { ok: false, kind: (error as NodeJS.ErrnoException).code === 'ENOENT' ? 'missing' : 'unreadable' };
+    }
+    try {
+        if (!fs.fstatSync(fd).isFile()) return { ok: false, kind: 'not_file' };
+        const chunks: Buffer[] = [];
+        let total = 0;
+        while (total <= limit) {
+            const chunk = Buffer.allocUnsafe(Math.min(65536, limit + 1 - total));
+            const count = fs.readSync(fd, chunk, 0, chunk.length, null);
+            if (count === 0) break;
+            chunks.push(chunk.subarray(0, count));
+            total += count;
+        }
+        if (total > limit) return { ok: false, kind: 'too_large' };
+        return { ok: true, bytes: Buffer.concat(chunks, total) };
+    } catch {
+        return { ok: false, kind: 'unreadable' };
+    } finally {
+        fs.closeSync(fd);
+    }
+}
+
+/**
+ * Reads and checks one package file. The file is read with a bounded read of its real path, and
+ * the read parses the bytes that it got, so the file that is checked is the file that is read.
+ * @param real The real path of the package file.
+ * @returns The package, or the fixed error kind of the refusal.
+ */
+function loadPackage(real: string): { ok: true; pkg: MathPackage } | { ok: false; kind: string } {
+    const read = readBounded(real, MAX_PACKAGE_BYTES, false);
+    if (!read.ok) return { ok: false, kind: read.kind === 'missing' ? 'missing_file' : 'bad_file' };
+    let raw: unknown;
+    try {
+        raw = JSON.parse(read.bytes.toString('utf8'));
+    } catch {
+        return { ok: false, kind: 'bad_json' };
+    }
+    if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return { ok: false, kind: 'bad_package' };
+    const parsed = MathPackageSchema.safeParse(raw);
+    return parsed.success ? { ok: true, pkg: parsed.data } : { ok: false, kind: 'bad_package' };
+}
+
+/**
+ * Reads and checks every package of the folder. The file name must be a lesson name, the real
+ * path of the file must lie inside the real folder, and its number must agree with both lesson
+ * number fields of the package. A name that ends in `.json` in any letter case is a package name.
+ * Other files are ignored. The whole folder is read before any result line prints.
  * @param packages The `--packages` folder.
  * @returns The packages in lesson order, or the fixed error kind of the refusal.
  */
 function readPackages(packages: string): { ok: true; items: LoadedPackage[] } | ReadFailure {
+    const folder = path.resolve(packages);
     let entries: string[];
+    let base: string;
     try {
-        entries = fs.readdirSync(packages).filter((file) => file.endsWith('.json'));
+        entries = fs.readdirSync(folder).filter((file) => /\.json$/i.test(file));
+        base = fs.realpathSync(folder);
     } catch {
         return { ok: false, kind: 'packages_unreadable' };
     }
@@ -171,39 +265,77 @@ function readPackages(packages: string): { ok: true; items: LoadedPackage[] } | 
         const match = /^m(\d{2})\.json$/.exec(file);
         if (!match) return { ok: false, kind: 'bad_name' };
         const fileNumber = Number(match[1]);
-        const pkgPath = path.join(packages, file);
-        let pkg: MathPackage;
+        const pkgPath = path.join(folder, file);
+        let pkgReal: string;
         try {
-            pkg = loadMathPackage(pkgPath);
-        } catch (error) {
-            if (error instanceof MathPackageFileError) return { ok: false, kind: error.kind, lesson: fileNumber };
-            return { ok: false, kind: 'bad_file', lesson: fileNumber };
+            pkgReal = fs.realpathSync(pkgPath);
+        } catch {
+            return { ok: false, kind: 'missing_file', lesson: fileNumber };
         }
+        if (!pkgReal.startsWith(base + path.sep)) return { ok: false, kind: 'package_outside', lesson: fileNumber };
+        const loaded = loadPackage(pkgReal);
+        if (!loaded.ok) return { ok: false, kind: loaded.kind, lesson: fileNumber };
+        const pkg = loaded.pkg;
         if (pkg.meta.lesson_number !== fileNumber || pkg.lesson.lesson_number !== fileNumber) {
             return { ok: false, kind: 'file_number_mismatch', lesson: fileNumber };
         }
-        items.push({ lesson: fileNumber, indicator: pkg.meta.indicator, pkgPath });
+        items.push({ lesson: fileNumber, indicator: pkg.meta.indicator, pkgPath, pkgReal });
     }
     items.sort((a, b) => a.lesson - b.lesson);
     return { ok: true, items };
 }
 
 /**
- * Plans one output per package of the folder, in lesson order.
+ * Plans one output per package of the folder, in lesson order. Every path is made absolute here,
+ * so a child process with another working folder reads and writes the same files.
  * @param packages The `--packages` folder.
- * @param outDir The resolved `--out` folder.
+ * @param outDir The `--out` folder.
  * @returns The planned lessons, or the fixed error kind of the refusal.
  */
-function planBatch(packages: string, outDir: string): { ok: true; lessons: Planned[] } | ReadFailure {
+export function planBatch(packages: string, outDir: string): { ok: true; lessons: Planned[] } | ReadFailure {
     const read = readPackages(packages);
     if (!read.ok) return read;
+    const out = path.resolve(outDir);
     const lessons: Planned[] = read.items.map((item) => ({
         lesson: item.lesson,
         pkg: item.pkgPath,
-        chromeOut: path.join(outDir, 'chrome', `m${pad2(item.lesson)}.pdf`),
-        pdfxOut: path.join(outDir, `Math-Advantage-P3-Book-1-Lesson-${item.lesson}_PDFX-1a.pdf`),
+        pkgReal: item.pkgReal,
+        chromeOut: path.join(out, 'chrome', `m${pad2(item.lesson)}.pdf`),
+        pdfxOut: path.join(out, `Math-Advantage-P3-Book-1-Lesson-${item.lesson}_PDFX-1a.pdf`),
     }));
     return { ok: true, lessons };
+}
+
+/**
+ * Checks every final output path of the lessons against the repository root: the Chrome PDF and
+ * the PDF/X-1a file. The check resolves `..` and links, so a link inside the output folder is seen.
+ * @param lessons The planned lessons.
+ * @returns The lessons with each output as the checked, resolved path, or the fixed error kind.
+ */
+function containOutputs(lessons: Planned[]): { ok: true; lessons: Planned[] } | { ok: false; kind: string } {
+    const root = repoRoot();
+    const checked: Planned[] = [];
+    for (const lesson of lessons) {
+        const chrome = checkMathOutputPath(lesson.chromeOut, root);
+        if (!chrome.ok) return { ok: false, kind: outErrorKind(chrome.reason) };
+        const pdfx = checkMathOutputPath(lesson.pdfxOut, root);
+        if (!pdfx.ok) return { ok: false, kind: outErrorKind(pdfx.reason) };
+        checked.push({ ...lesson, chromeOut: chrome.file, pdfxOut: pdfx.file });
+    }
+    return { ok: true, lessons: checked };
+}
+
+/**
+ * Builds the arguments of the two print scripts for one lesson. Every path is absolute, and the
+ * package is the real path that the folder check approved.
+ * @param lesson The planned lesson.
+ * @returns The arguments of the single-lesson renderer and of the PDF/X-1a converter.
+ */
+export function childArgs(lesson: Planned): { chrome: string[]; pdfx: string[] } {
+    return {
+        chrome: [path.resolve(lesson.pkgReal), '--out', path.resolve(lesson.chromeOut)],
+        pdfx: [path.resolve(lesson.chromeOut), '--out', path.resolve(lesson.pdfxOut)],
+    };
 }
 
 /**
@@ -213,20 +345,9 @@ function planBatch(packages: string, outDir: string): { ok: true; lessons: Plann
  * @returns The trimmed lines of the file, or the fixed error kind of the refusal.
  */
 function readOrderEntries(file: string): { ok: true; entries: string[] } | { ok: false; kind: string } {
-    let stats: fs.Stats;
-    try {
-        stats = fs.statSync(file);
-    } catch {
-        return { ok: false, kind: 'order_unreadable' };
-    }
-    if (!stats.isFile()) return { ok: false, kind: 'order_unreadable' };
-    if (stats.size > MAX_ORDER_BYTES) return { ok: false, kind: 'order_too_large' };
-    let bytes: Buffer;
-    try {
-        bytes = fs.readFileSync(file);
-    } catch {
-        return { ok: false, kind: 'order_unreadable' };
-    }
+    const read = readBounded(path.resolve(file), MAX_ORDER_BYTES);
+    if (!read.ok) return { ok: false, kind: read.kind === 'too_large' ? 'order_too_large' : 'order_unreadable' };
+    const bytes = read.bytes;
     for (const byte of bytes) {
         if (byte > 0x7f) return { ok: false, kind: 'order_not_ascii' };
     }
@@ -306,31 +427,45 @@ function pdfPages(file: string): number | null {
 
 /**
  * Writes one Chrome PDF and one PDF/X-1a file per planned lesson through the two print scripts.
- * @param lessons The planned lessons, in lesson order.
- * @returns The exit code: 0 when every lesson is written, 1 on the first failure.
+ * The output paths pass the repository check again right before each lesson, and any exception
+ * ends the run with the fixed write_failed line, so no path reaches the output.
+ * @param lessons The planned lessons, in lesson order, with checked output paths.
+ * @returns The exit code: 0 when every lesson is written, 1 on the first failure, 2 on a refused path.
  */
 function writeBatch(lessons: Planned[]): number {
-    fs.mkdirSync(path.dirname(lessons[0].pdfxOut), { recursive: true });
-    for (const lesson of lessons) {
-        const chrome = runScript(LESSON_SCRIPT, [lesson.pkg, '--out', lesson.chromeOut]);
-        if (chrome.exit !== 0) {
-            console.error(`error: write_failed lesson: ${lesson.lesson}`);
-            return 1;
+    let current: number | undefined;
+    try {
+        fs.mkdirSync(path.dirname(lessons[0].pdfxOut), { recursive: true });
+        for (const planned of lessons) {
+            current = planned.lesson;
+            const contained = containOutputs([planned]);
+            if (!contained.ok) {
+                printError(contained.kind, planned.lesson);
+                return 2;
+            }
+            const lesson = contained.lessons[0];
+            const args = childArgs(lesson);
+            if (runScript(LESSON_SCRIPT, args.chrome).exit !== 0) {
+                printError('write_failed', lesson.lesson);
+                return 1;
+            }
+            if (runScript(PDFX_SCRIPT, args.pdfx).exit !== 0) {
+                printError('write_failed', lesson.lesson);
+                return 1;
+            }
+            const pages = pdfPages(lesson.pdfxOut);
+            if (pages === null) {
+                printError('write_failed', lesson.lesson);
+                return 1;
+            }
+            const sha256 = createHash('sha256').update(fs.readFileSync(lesson.pdfxOut)).digest('hex');
+            console.log(asciiOnly(`lesson: ${lesson.lesson} pages: ${pages} sha256: ${sha256} pdfx_out: ${lesson.pdfxOut}`));
         }
-        const pdfx = runScript(PDFX_SCRIPT, [lesson.chromeOut, '--out', lesson.pdfxOut]);
-        if (pdfx.exit !== 0) {
-            console.error(`error: write_failed lesson: ${lesson.lesson}`);
-            return 1;
-        }
-        const pages = pdfPages(lesson.pdfxOut);
-        if (pages === null) {
-            console.error(`error: write_failed lesson: ${lesson.lesson}`);
-            return 1;
-        }
-        const sha256 = createHash('sha256').update(fs.readFileSync(lesson.pdfxOut)).digest('hex');
-        console.log(`lesson: ${lesson.lesson} pages: ${pages} sha256: ${sha256} pdfx_out: ${lesson.pdfxOut}`);
+        return 0;
+    } catch {
+        printError('write_failed', current);
+        return 1;
     }
-    return 0;
 }
 
 /**
@@ -353,7 +488,7 @@ function main(argv: string[]): number {
         return 0;
     }
     if (args.mode === 'order') {
-        return runOrderCheck(args.packages, args.order);
+        return runOrderCheck(path.resolve(args.packages), path.resolve(args.order));
     }
     const resolved = resolveOutDir(args.out);
     if (!resolved.ok) {
@@ -365,13 +500,18 @@ function main(argv: string[]): number {
         printError(planned.kind, planned.lesson);
         return 2;
     }
+    const contained = containOutputs(planned.lessons);
+    if (!contained.ok) {
+        printError(contained.kind);
+        return 2;
+    }
     if (args.dryRun) {
-        for (const lesson of planned.lessons) {
-            console.log(`lesson: ${lesson.lesson} package: ${lesson.pkg} chrome_out: ${lesson.chromeOut} pdfx_out: ${lesson.pdfxOut}`);
+        for (const lesson of contained.lessons) {
+            console.log(asciiOnly(`lesson: ${lesson.lesson} package: ${lesson.pkg} chrome_out: ${lesson.chromeOut} pdfx_out: ${lesson.pdfxOut}`));
         }
         return 0;
     }
-    return writeBatch(planned.lessons);
+    return writeBatch(contained.lessons);
 }
 
 const here = fileURLToPath(import.meta.url);
