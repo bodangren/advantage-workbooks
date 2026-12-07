@@ -1,0 +1,69 @@
+# Lesson 12 log: Science Advantage P3 Book 1
+
+Track: `science_p3_book1_lessons_2_14_20261205`. Phase 5, task "Lesson 12". Route: Claude (claude-agent/haiku, run 8763, family claude, over-pace fallback).
+This log holds labels, counts, hashes and file paths. It holds no lesson text and no node id.
+
+## 1. Indicator and tags
+
+- Order position: 12. The order check reads the same position for lesson 12 (section 4).
+- Process term: describe. It is the lead verb of the indicator text, through the derived edge of the release (review status draft). The release links the describe term to this indicator's row. Steps 5, 6, 8 and 10 carry it. Lesson 11 used give examples, the lead verb of its own indicator.
+- Standard: standard 2.3, the standard of this indicator's row. Step 12 carries it.
+- Tagged steps: steps 1 to 4, 7, 9 and 11 carry the indicator. Steps 5, 6, 8 and 10 carry the indicator and the process term. Step 12 carries the indicator and the standard. The same steps as lesson 11.
+- Every tag comes from the real snapshot. `unknown_ids: 0`.
+- Topic line 12 of the topic list: appended, 0 Thai characters.
+
+## 2. Package
+
+- Package: `~/Desktop/handoff/science-p3-b1/package/s12.json`, sha256 `e696cf489934a355986818bf6a580ddfcd5519dadd6a4a8779b1f9381d9bb87e`, 21260 bytes.
+- `package_exists: yes`. `package_tracked: 0`. Control: the tracked-count probe on `metadata.json` of this track prints 1.
+- Language audit (outside the repository), before the first compile: `fail_count: 0`. `max_sentence_words: 12` (limit 12). `max_instruction_words: 10` (limit 10). `max_choice_words: 3` (limit 6). `key_word_count: 8`. `paragraph_word_range: 35 to 46` (limit 35 to 60). `thai_code_points_in_file: 0`.
+- Fact check of the answers (manual, against the indicator row): step 7 answers b, a, c, a; step 9 fill answers electricity, wind, source, movement; step 8 and step 10 model answers; step 11 model answers. All hold. The row names generators and their energy sources (wind, water, natural gas). The investigation uses a hand-crank model with a small light.
+
+## 3. Gates
+
+- `PACKAGE_CHECK` (`--snapshot` and `--release`): exit 0. Labels: `steps: 12`, `unknown_ids: 0`, `thai_chars: 0`, `slots: 88`, `fails: 0`, `warns: 0`, `result: pass`. Every row prints PASS. Log: `~/.cache/sci-p5/pkgcheck-s12.txt` (outside the repository).
+- `RELEASE_VERIFY`: exit 0. `nodes_release: 116`, `nodes_snapshot: 116`. The sha256 of the release file equals the release pin of the package. Result `ok`.
+- `SLOT_LIST`: exit 0. The output holds 88 lines, equal to the `slots` label. Every byte is at most 0x7F (non-ASCII line count 0). The file is `~/Desktop/handoff/science-p3-b1/slots/s12.txt`.
+- `PACKAGE_PATHS`: `package_exists: yes`, `package_bytes: 21260`, `package_tracked: 0`. Control 1.
+
+## 4. Order check
+
+- `INDICATOR_ORDER` on the package folder: exit 0. Lessons 1 to 12 each print `indicator_order: ok`. `indicator_order_result: pass`.
+
+## 5. Duplicate audit (against lessons 1 to 11, every `en` field)
+
+Method: each `en` field of lesson 12 compared with the `en` fields of lessons 1 to 11, skipping the titles of the steps and the structural keys. A second pass compared each sentence of 4 or more words.
+
+- Whole-field exact repeats: 3. One is the fixed collect frame (shared by lessons 1 to 11). Two are the topic word `water` (one key word, one match item).
+- Whole-field case-insensitive repeats: 3. Two are the topic word `movement` (one key word, one match item). One is a short option (one word).
+- Other fields (table headings): 1 exact. One short column heading, shared with earlier lessons.
+- Sentence-level repeats of 4 or more words: 9, each of 4 to 7 words. Classes: the collect frame (1); the forge-brief suffix of the picture briefs (3, a fixed frame); two explain frame fragments (2, from the frames of lesson 11); the apply question sentence (1, the same sentence as lesson 11); two reading sentences of the last paragraph (2, the same sentences as lesson 11). No edit is made, as the lesson 11 method holds.
+- Fixed frames shared with earlier lessons: the collect frame (1, exact), the language frame "Use the word ... in a sentence." (3 strings, the same frame as lessons 10 and 11; the word differs).
+- Repeats of 4 or more words in a whole field: none.
+
+## 6. Print compile (one heavy-run job, `set -e`, scratch script outside the repository)
+
+- `make-science-lesson-pdf.ts` (dry-run) exit 0, then the render exit 0, `make-pdfx.ts` exit 0, `make-pdfx.ts --check` exit 0, and the repeat render exit 0. The port 3127 is closed before and after the job.
+- Labels: `pages: 10`, `pages_chrome: 10`, `pages_repeat: 10`, `page_size_ok: yes`, `chrome_type3: 0`, `pdfx_type3: 0`, `pdfx_fonts_embedded: yes`, `make_pdfx_check_exit: 0`, `title_ok: yes`, `titles_found: 12`, `titles_in_order: yes`, `key_heading_count: 0`, `thai_chars: 0`, `pdf_node_ids: 0`, `printable_slots: 83`, `answer_reference_slots: 5`, `th_markers: 83`, `th_markers_equal_printable_slots: yes`, `repeat_text_equal: yes`, `repeat_pages_equal: yes`, `pdf_paths_in_repo: 0`, `port_3127_closed: yes`.
+- Final PDF: `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-12_PDFX-1a.pdf`, sha256 `f38c15096ec142345a01c6eaa03a694d8db99e46df06fb666b853e01e8dced14`, 425012 bytes, 10 pages.
+- Repeat render: `chrome/s12-repeat.pdf`, sha256 `58535f83d69425079a266ddedf01cedd6d759e2713050bcf16325c1d1f25a70a`, 10 pages. Its text equals the first render.
+- `PDF_PATHS`: `pdf_exists: yes`, `pdf_bytes: 425012`, `pdf_tracked: 0`. Control: the tracked-count probe on `metadata.json` prints 1.
+- Thai text of the PDF text layer: 0 code points.
+
+## 7. Look check
+
+- `LOOK_CHECK`: `pdftoppm -r 110 -png` into `~/.cache/sci-p3-look/lesson-12/`. One vision pass over 10 pages.
+- Labels: `pages: 10`, `pages_listed: 10`, `blocking_found: 0`, `blocking_open: 0`, `changed_pages: 0` (no fix round), `notes_open: 13`. Rules 9 and 10 read `not applicable`.
+- Result file: `measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-12.md`.
+
+## 8. Thai and node-id guards (before the commit)
+
+- Thai code points in the handoff folders `package`, `topics` and `slots`: 0, 0 and 0.
+- Thai code points in this log, the look check, the role log and the plan: 0 (see the counts in section 9).
+- Control: the Thai pattern on `dashboard/templates/primary_template.html` prints 1 (count of 1 or more).
+- Control: the tracked-count probe on `metadata.json` prints 1.
+
+## 9. Guard counts at the commit
+
+- Thai code points in the tracked files of this commit (plan, this log, the look check, the role log): 0, 0, 0 and 0.
+- Node-id pattern on the tracked files of this commit: 0, 0, 0 and 0.

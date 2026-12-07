@@ -1,0 +1,47 @@
+# Jr Green role log: Phase 5 Lesson 12
+
+Track: `science_p3_book1_lessons_2_14_20261205`. Role: Measure Jr Green. Route: claude-agent/haiku (run 8763, family claude, over-pace fallback). Role base: 434e025c (HEAD at the start, verified with `git rev-parse HEAD`). Phase base: c2eedb43, an ancestor of HEAD. Commits between the two are the Phase 5 base, the lesson 11 commit and the lesson 11 record: all of this track.
+Phase: `Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]`.
+
+Scope of this role: lesson 12 only. No coder was spawned. No push and no paid generation. No Thai text was written. The package, the slot list, the topic line and the PDF stay in the handoff folder, outside the repository.
+
+Work steps, in order:
+1. Marked Lesson 12 `[~]` in `plan.md`.
+2. Read the indicator of order line 12 and its release row (read only). Its lead verb sets the process term.
+3. Appended the topic line 12 to the topic list (outside the repository).
+4. Wrote the package `s12.json` with the lesson 11 build script adapted (scratch, outside the repository).
+5. Ran the language audit (fail_count 0) and the duplicate audit (report only).
+6. Ran `PACKAGE_CHECK`, `RELEASE_VERIFY`, `SLOT_LIST`, `INDICATOR_ORDER` and `PACKAGE_PATHS`. All pass.
+7. Ran `PRINT_COMPILE` (one heavy-run job), then `PDF_PATHS`.
+8. Ran `LOOK_CHECK` on 10 of 10 pages. No blocking finding. No fix round.
+9. Wrote `lesson-12.log` and `look-check-lesson-12.md`. Ran the Thai and node-id guards on the tracked files of this commit.
+
+Provisional block (replaced by the final block at the end of this file):
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pending
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: pending
+tests_run: pending
+files_changed: pending
+plan_updates: pending
+known_failures: pending
+handoff: pending
+END_MEASURE_AGENT_RESULT
+
+## Final result
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: commit 1 holds plan.md (Lesson 12 `[x]` with its evidence), lesson-12.log, look-check-lesson-12.md and this role log. Commit 2 appends the sha of commit 1 to the first line of the Lesson 12 task in plan.md. The shas of both commits are in the final message of this role, because a commit cannot hold its own sha.
+tests_run: PACKAGE_CHECK exit 0 (fails 0, warns 0, steps 12, unknown_ids 0, thai_chars 0). RELEASE_VERIFY exit 0 (116 nodes, pins equal). SLOT_LIST exit 0 (88 lines, all ASCII). INDICATOR_ORDER exit 0 (lessons 1 to 12 ok). PRINT_COMPILE exit 0 (10 pages, PDF/X-1a check exit 0, repeat render equal). PDF_PATHS and PACKAGE_PATHS tracked 0 with control 1. LOOK_CHECK 10 of 10 pages, blocking_open 0. Language audit fail_count 0. THAI_GREP-style counts on the handoff folders 0, 0, 0; on the tracked files of this commit 0; the Thai control prints 1. Node-id pattern on the tracked files of this commit 0. PROJECT_TESTS, PROJECT_TSC and PROJECT_LINT not rerun: no dashboard file changed since the Phase 3 base (`git diff --stat 940d9a80 HEAD -- dashboard` prints nothing), and the cited full run of the Phase 3 base is exit 0.
+files_changed: measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md (modified); measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-12.log (new); measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-12.md (new); measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p5-lesson12-434e025c.log (new). Outside the repository: package s12.json, topic line 12, slot list s12.txt, the PDF and its repeat render, and the scratch scripts under ~/.cache/sci-p5/. No file of another owner was staged.
+plan_updates: Lesson 12 `[x]` with its evidence on indented lines (commit 1); the sha of commit 1 on the first line of the task (commit 2).
+known_failures: none blocking. Non-blocking: 13 notes open in the look check (rules 12, 13, 14 and 16, the shape question of steps 5, 9 and 10, and one content note on the hand-crank model, N-11). Duplicate audit: 3 exact whole-field repeats (1 fixed collect frame, 2 uses of one topic word), 3 case-insensitive whole-field repeats (1 topic word in two fields, 1 short option), 1 short table heading; 9 sentence-level repeats of 4 to 7 words, reported in lesson-12.log section 5 and not edited. No routed finding. No Thai text written.
+handoff: final HEAD is the HEAD after commit 2 (reported in the final message). Lesson 12 labels: package sha256 e696cf489934a355986818bf6a580ddfcd5519dadd6a4a8779b1f9381d9bb87e; slots 88; warns 0; fails 0; PDF sha256 f38c15096ec142345a01c6eaa03a694d8db99e46df06fb666b853e01e8dced14; pages 10; blocking_open 0; duplicates: 3 exact and 3 case-insensitive whole-field repeats (fixed frame and topic words), 0 whole-field repeats of 4 or more words, 9 sentence-level repeats of 4 to 7 words. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
