@@ -41,9 +41,9 @@ track: science_p3_book1_lessons_2_14_20261205
 phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
 commits: see git log
 tests_run: strict scan (N=6, 5, 4); json.load of 5 reviewer artifacts; Thai grep checks
-files_changed: provisional
-plan_updates: provisional
+files_changed: jr-green-p3-lesson5-6069bf63.log, lesson-09.log, closeout.md, jr-green-p5-scrub3-6e4fbde4.log, plan.md (tracked); review-content-a-42d05073.json, review-content-b-42d05073.json (untracked, edited in place)
+plan_updates: one new [b] task at the end of Phase 5 (Lesson 12 model check, deferred:public); scrub claims corrected to name commit a3e50f72 (plan.md 2 lines, closeout.md 2 lines)
 known_failures: none
 dispositions: F1=FIX; F2=FIX; F7=FIX
-handoff: provisional
+handoff: Commit 1 a3e50f72 (strict scrub), commit 2 writes that sha in the claims. Strict scan, 86 files: N=6 hits before 1, after 0 (no frames ignored); N=5 before 3, after 1 (a plan slot label, not a real hit); the lines changed are lesson5 log line 26, lesson-09.log line 23, review-content-a json lines 8 and 9, review-content-b json line 9. All 5 reviewer JSON files stay valid with the same status, counts and ids; Thai count 0 in all 10 artifacts and in the cached tracked files. The 10 reviewer artifacts stay untracked for the closeout role. The final acceptance files are untouched. The other findings (F3 to F6, F8, F9, F11, F12) were not routed here. Facts changed (company-facing): none
 END_MEASURE_AGENT_RESULT
