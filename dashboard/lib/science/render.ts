@@ -4,7 +4,6 @@ import Handlebars from 'handlebars';
 import { escapeHtml } from '../document-wrapper/utils';
 import { wrapSingleLessonDocument } from '../workbook-document-wrapper';
 import { SCIENCE_STEP_IDS, type ScienceLesson } from '../workbook-schema';
-import { scienceAnswerKey } from './answer-key';
 import { getScienceStyles } from './styles';
 import type { SciencePackage } from './package';
 
@@ -16,9 +15,6 @@ const SERIES_NAME = 'Science Advantage';
 
 /** The marker that the shell holds where the Science style block goes. */
 const STYLE_MARKER = '<!--science:style-->';
-
-/** The marker that the shell holds where the answer key goes. */
-const KEY_MARKER = '<!--science:key-->';
 
 /** The lesson step, as the schema types it. */
 type Step = ScienceLesson['steps'][number];
@@ -115,9 +111,10 @@ async function readScienceTemplate(name: string): Promise<string> {
 }
 
 /**
- * Renders the fragment of one Science lesson: the style block, the header, the 12 steps in order,
- * and the answer key last. It uses its own Handlebars environment, so the global Handlebars keeps
- * its partials and helpers. The fragment has no document head and no title element.
+ * Renders the fragment of one Science lesson: the style block, the header, and the 12 steps in
+ * order. The student book holds no answer key, so the fragment ends with the last step. It uses
+ * its own Handlebars environment, so the global Handlebars keeps its partials and helpers. The
+ * fragment has no document head and no title element.
  * @param lesson The Science lesson, schema-checked.
  * @returns The HTML fragment, with one `style[data-science]` element.
  */
@@ -129,9 +126,8 @@ export async function renderScienceLesson(lesson: ScienceLesson): Promise<string
     const shell = env.compile(await readScienceTemplate('shell'));
     const view = { ...lesson, steps: lesson.steps.map((step) => stepView(step, lesson)) };
     const body = shell(view);
-    const key = await scienceAnswerKey(lesson);
     const style = `<style data-science>\n${getScienceStyles()}\n</style>`;
-    return body.replace(STYLE_MARKER, () => style).replace(KEY_MARKER, () => key);
+    return body.replace(STYLE_MARKER, () => style);
 }
 
 /**

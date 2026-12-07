@@ -17,12 +17,17 @@ const USAGE = [
     'Usage:',
     '  make-science-lessons-pdf --list',
     '  make-science-lessons-pdf --packages <dir> --out <dir> [--dry-run]',
+    '  make-science-lessons-pdf --packages <dir> --order <file>',
     '--list prints the lesson numbers of the card, one per line.',
     '--dry-run plans one Chrome PDF and one PDF/X-1a file per package, in lesson order, and writes nothing.',
     'The real run writes chrome/sNN.pdf and Science-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf per package.',
-    '--out is required. It never goes inside the repository.',
+    '--out is required for the print run. It never goes inside the repository.',
     'The lesson number of a package comes from meta.lesson_number, and the file name sNN.json must agree.',
-    'Exit code: 0 on success, 1 on a write failure, 2 on a usage, file, or output path error.',
+    '--order is the indicator order file, one indicator id per line. Lesson N takes line N of the file.',
+    'The order check needs --packages and --order only. It takes no --out, writes nothing, and needs no Chrome and no PDF.',
+    'It prints "lesson: N indicator_order: ok|mismatch|repeated|missing" per lesson, then "indicator_order_result: pass|fail".',
+    'The script prints the lesson number and the label. It never prints an indicator id.',
+    'Exit code: 0 on success, 1 on a write failure or a failed order check, 2 on a usage, file, or output path error.',
 ].join('\n');
 
 /** The folder of the dashboard, the working directory of the two print scripts. */
@@ -37,11 +42,15 @@ const PDFX_SCRIPT = path.join(DASHBOARD_DIR, 'scripts', 'print', 'make-pdfx.ts')
 /** A package of the planned batch, with its resolved output paths. */
 type Planned = { lesson: number; pkg: string; chromeOut: string; pdfxOut: string };
 
+/** One package of the order check, with its lesson number and its indicator id. */
+type OrderPackage = { lesson: number; indicator: string };
+
 /** The parsed arguments of a run. */
 type Args =
     | { mode: 'help' }
     | { mode: 'list' }
     | { mode: 'plan'; packages: string; out: string; dryRun: boolean }
+    | { mode: 'order'; packages: string; order: string }
     | { error: string };
 
 /**
@@ -72,6 +81,7 @@ function parseArgs(argv: string[]): Args {
     if (argv.length === 1 && argv[0] === '--list') return { mode: 'list' };
     let packages = '';
     let out = '';
+    let order = '';
     let dryRun = false;
     for (let index = 0; index < argv.length; index += 1) {
         const arg = argv[index];
@@ -79,17 +89,22 @@ function parseArgs(argv: string[]): Args {
             dryRun = true;
             continue;
         }
-        if (arg === '--packages' || arg === '--out') {
+        if (arg === '--packages' || arg === '--out' || arg === '--order') {
             index += 1;
             const value = argv[index];
             if (value === undefined || value.startsWith('--')) return { error: `The flag ${arg} needs a path.` };
             if (arg === '--packages') packages = value;
-            else out = value;
+            else if (arg === '--out') out = value;
+            else order = value;
             continue;
         }
         return { error: `Unknown argument: ${arg}.` };
     }
     if (packages === '') return { error: '--packages is required.' };
+    if (order !== '') {
+        if (out !== '') return { error: 'The order check takes no --out.' };
+        return { mode: 'order', packages, order };
+    }
     if (out === '') return { error: '--out is required.' };
     return { mode: 'plan', packages, out, dryRun };
 }
@@ -156,6 +171,92 @@ function planBatch(packages: string, outDir: string): { ok: true; lessons: Plann
     }
     lessons.sort((a, b) => a.lesson - b.lesson);
     return { ok: true, lessons };
+}
+
+/**
+ * Reads the indicator order file: one indicator id per line, in the order of the lessons.
+ * Lesson N takes line N of the file, counting from 1. A blank line counts as no entry.
+ * @param file The path of the order file.
+ * @returns The trimmed lines of the file.
+ */
+function readOrderEntries(file: string): string[] {
+    const text = fs.readFileSync(file, 'utf8');
+    const lines = text.split('\n');
+    if (lines.length > 0 && lines[lines.length - 1].trim() === '') lines.pop();
+    return lines.map((line) => line.trim());
+}
+
+/**
+ * Reads the lesson number and the indicator of every package of the folder.
+ * @param packages The `--packages` folder.
+ * @returns The packages in lesson order, or the reason why the folder is refused.
+ */
+function readOrderPackages(packages: string): { ok: true; items: OrderPackage[] } | { ok: false; reason: string } {
+    let entries: string[];
+    try {
+        entries = fs.readdirSync(packages).filter((file) => file.endsWith('.json'));
+    } catch {
+        return { ok: false, reason: `cannot read the package folder ${packages}` };
+    }
+    if (entries.length === 0) return { ok: false, reason: `the package folder ${packages} holds no package` };
+    const items: OrderPackage[] = [];
+    for (const file of entries.sort()) {
+        try {
+            const pkg = loadSciencePackage(path.join(packages, file));
+            items.push({ lesson: pkg.meta.lesson_number, indicator: pkg.meta.indicator });
+        } catch (error) {
+            return {
+                ok: false,
+                reason: error instanceof PackageFileError ? `${file}: ${error.message}` : `cannot read the package file ${file}`,
+            };
+        }
+    }
+    items.sort((a, b) => a.lesson - b.lesson);
+    return { ok: true, items };
+}
+
+/**
+ * Compares the indicator of every package with the entry of the order file for its lesson number.
+ * Lesson N takes line N of the order file. A wrong indicator is a mismatch, an indicator that an
+ * earlier lesson already used is a repeat, and a lesson with no line is missing. The check writes
+ * nothing, and it prints the lesson number and the label, never an indicator id.
+ * @param packages The `--packages` folder.
+ * @param orderFile The `--order` file.
+ * @returns The exit code: 0 when every lesson matches, 1 on a wrong, repeated or missing entry.
+ */
+function runOrderCheck(packages: string, orderFile: string): number {
+    let entries: string[];
+    try {
+        entries = readOrderEntries(orderFile);
+    } catch {
+        console.error(asciiOnly(`error: cannot read the order file ${orderFile}`));
+        return 2;
+    }
+    const read = readOrderPackages(packages);
+    if (!read.ok) {
+        console.error(asciiOnly(`error: ${read.reason}`));
+        return 2;
+    }
+    const usedEntries: string[] = [];
+    const usedIndicators: string[] = [];
+    let failed = false;
+    for (const item of read.items) {
+        const entry = entries[item.lesson - 1];
+        let label: string;
+        if (entry === undefined || entry === '') {
+            label = 'missing';
+        } else if (usedEntries.includes(entry) || usedIndicators.includes(item.indicator)) {
+            label = 'repeated';
+        } else {
+            usedEntries.push(entry);
+            usedIndicators.push(item.indicator);
+            label = entry === item.indicator ? 'ok' : 'mismatch';
+        }
+        if (label !== 'ok') failed = true;
+        console.log(`lesson: ${item.lesson} indicator_order: ${label}`);
+    }
+    console.log(`indicator_order_result: ${failed ? 'fail' : 'pass'}`);
+    return failed ? 1 : 0;
 }
 
 /**
@@ -232,6 +333,9 @@ function main(argv: string[]): number {
     if (args.mode === 'list') {
         for (const lesson of SCIENCE_LESSON_NUMBERS) console.log(String(lesson));
         return 0;
+    }
+    if (args.mode === 'order') {
+        return runOrderCheck(args.packages, args.order);
     }
     const resolved = resolveOutDir(args.out);
     if (!resolved.ok) {
