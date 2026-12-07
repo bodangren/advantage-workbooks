@@ -108,13 +108,13 @@ Step 1 takes the indicator of the order file of the pre-flight task. When the pr
 
 **Note 2026-12-07.** The Science renderer still prints the old look, so no lesson of this card can be written until the new look lands. This phase has the order pre-flight, the second harness round, the new-look round, the lesson 1 reprint and the look check of that reprint. The risk of this phase is `high`, as `test-strategy.md` section 1.2 holds.
 
-- [x] Task: Record the Phase 2 base. Evidence: base HEAD, the lint base list of `test-strategy.md` section 1.3, the `PROJECT_TSC` base exit code, and the full-suite base state. The commit lands before any file outside `measure/` changes, and before any folder under `~/Desktop/handoff/` changes. Phase base commit: 613b2e12.
+- [x] Task: Record the Phase 2 base. Evidence: base HEAD, the lint base list of `test-strategy.md` section 1.3, the `PROJECT_TSC` base exit code, and the full-suite base state. The commit lands before any file outside `measure/` changes, and before any folder under `~/Desktop/handoff/` changes. Phase base commit: 613b2e12. Records commit: d15709d6.
   - Base HEAD: 74bb6f51, the strategy commit. Commit 613b2e12 changes the Phase 2 heading only.
   - Lint: the problem list equals the base list of section 1.3 (6 problems, 2 errors and 4 warnings, in 4 files).
   - `PROJECT_TSC`: exit 0 at the base.
   - `PROJECT_TESTS` base: exit 0 in one run with no filter. The counts are in the log only.
   - `RELEASE_VERIFY`: exit 0. The release and the snapshot agree.
-- [x] Task: The indicator order pre-flight. Route: Claude. Run `ORDER_PREFLIGHT`. It reads the release and the real snapshot, and it writes the ordered P3 indicator ids of strand order to `~/Desktop/handoff/science-p3-b1/topics/p3-indicator-order.txt`, one id per line, in ASCII. The file never enters the repository. The log holds `p3_indicators`, `p3_indicators_after_lesson_1`, `order_file_sha256` and `lessons_that_can_be_written`. When `lessons_that_can_be_written` is below 13, the lesson tasks stop at the last available indicator, and the card records the shortfall in its closeout note. Phase base commit: 613b2e12.
+- [x] Task: The indicator order pre-flight. Route: Claude. Run `ORDER_PREFLIGHT`. It reads the release and the real snapshot, and it writes the ordered P3 indicator ids of strand order to `~/Desktop/handoff/science-p3-b1/topics/p3-indicator-order.txt`, one id per line, in ASCII. The file never enters the repository. The log holds `p3_indicators`, `p3_indicators_after_lesson_1`, `order_file_sha256` and `lessons_that_can_be_written`. When `lessons_that_can_be_written` is below 13, the lesson tasks stop at the last available indicator, and the card records the shortfall in its closeout note. Phase base commit: 613b2e12. Records commit: d15709d6.
   - Labels: `p3_indicators: 25`, `p3_indicators_after_lesson_1: 24`, `lesson_1_position: 1`, `lessons_that_can_be_written: 13`, `shortfall: 0`.
   - `order_file_sha256: ece4e22b3932dc257bc708759574f7ce928d7fd2d2e3d2b65ed8ec36c1f1e37c`.
   - `order_file_thai_chars: 0`, `order_file_in_repository: no`, `order_file_tracked: 0`.
