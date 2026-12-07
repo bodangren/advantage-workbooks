@@ -1,0 +1,147 @@
+Measure jr-green log: remediation round of the review pass (Phase 5)
+Track: science_p3_book1_lessons_2_14_20261205
+Phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+Role base (HEAD at start): e222835c
+Route: claude-agent/haiku, run_id 8775 (family claude)
+Scope: fix the blocking findings of the two content reviews in the real packages outside the repository. No PDF compile in this round.
+
+MEASURE_AGENT_RESULT (provisional, replaced by the final block at the end of this file)
+role: jr-green
+status: pending
+END_MEASURE_AGENT_RESULT
+
+== 1. Preflight ==
+
+- HEAD at start: e222835c. Expected value: e222835c. Match: yes.
+- Commits after the Phase 5 base belong to the track.
+- Dirty paths of other owners were not staged or edited: measure/runs/primary_v2_look_20261020/*, measure/runs/storytime_*, measure/runs/green-s5g7-manifest.txt, video/storytime-song/scripts/render.mjs, dashboard/AGENTS.md, dashboard/raw.json, root --help and -.png.
+- Guard: the measure guard blocked the first edit outside measure/. The review-pass task was then marked [~] in plan.md. This was the only plan.md edit. It is not committed (see section 7).
+- Guard warning (not part of this round): the Phase 4 heading has no checkpoint sha.
+
+== 2. Backups ==
+
+- Folder: ~/Desktop/handoff/science-p3-b1/package-before-review/ (outside the repository).
+- Copied before any edit: packages of lessons 2, 3, 6, 7, 11, 12 and 14.
+- The sha256 of each copy equals the sha256 of its package before this round (section 5, old values).
+
+== 3. Findings routed and disposition ==
+
+Reviewer artifacts: review-content-a-42d05073.json (CA-F1 to CA-F12) and review-content-b-42d05073.json (CB-F1 to CB-F14).
+
+Fixed (blocking set of spec F15, or a Major named in the brief):
+- CA-F1 (lesson 2, model answer states a table result): FIXED. The answer now states what the table shows, not a result.
+- CA-F2 (lesson 6, clay claim and missing re-press): FIXED. The clay claim is removed from the paragraph, from comprehension item 4, from fill item 3 and from the explain answer. Comprehension item 4 keeps its answer at option b, and that option matches the new paragraph. The procedure gains two steps: take the clay out of the water, press the clay again.
+- CA-F3 (lesson 7, non-contact statement): FIXED. The clause that states no contact is removed.
+- CA-F4 (lesson 3, process tag on steps that build no model): FIXED. The build-model term is removed from the investigate and record-data steps. The explain step now holds the describe term. Reason: the three steps do not build a model. The two other steps carry the indicator tag only.
+- CA-F5 (lesson 6, safety line of 11 words): FIXED. The line is now 7 words.
+- CA-F6 (lesson 6, evidence frame equal to lesson 5): FIXED. The frame now reads "in each test" and "Paragraph 3".
+- CA-F9 (lesson 3, three stage columns for four stages): FIXED. A stage column is added. The record table holds four stage columns.
+- CB-F1 (lesson 11, Learn text outside the row): FIXED. The generator sentences and the safe-home sentence are replaced with method text.
+- CB-F2 (lesson 12, Learn text outside the row, safe home use): FIXED. The safe-home sentences are replaced with method text. The energy sources stay, because the row names them.
+- CB-F3 (lesson 14, Learn text outside the row, energy for living things): FIXED. The living-things sentences are replaced with method text.
+- CB-F4 (lesson 12, count asked but no count column): FIXED. A "How many turns?" column is added. The record table holds four columns.
+- CB-F5 (lesson 12, no LED terminal or turn direction): FIXED. The procedure names the LED terminals and the turn direction. A material line states that the teacher checks the LED first. The model cannot be checked on paper, so the physical check stays open.
+
+Self-found, same class (a statement that depends on pupil data, or a claim beyond the row). Labels only:
+- SF-3a (lesson 3, explain answer): the count of animals in the table is replaced by "the animals we studied".
+- SF-6a (lesson 6, language answer): the sentence with a clay claim is replaced with a sentence about a pillow.
+- SF-7a (lesson 7, explain answer): the result the table shows is replaced by "what changed when we pushed the ball".
+- SF-7b (lesson 7, paragraph 3): one sentence added. The paragraph had 33 words, which gave the style warn. It holds 38 words now.
+
+Left open (wording Nits, or no blocking set item). The orchestrator routes each to measure/tech-debt.md:
+- CA-F7 (lesson 2, evidence frame equal to lesson 1): open.
+- CA-F8 (future-tense model answers in lessons 3, 6 and 7; the text rule is present simple): open.
+- CA-F10 (lesson 1, circular definition): open. Lesson 1 is not in this round.
+- CA-F11 (lessons 1 and 2, tick instruction with no tick box column): open.
+- CA-F12 (lesson 2, no next step when a classmate has no pet): open. Pupils can still follow the procedure, so the step is not blocked. Residual risk: a pupil may skip a row.
+- CB-F6 (lesson 13, hint of 9 words; the spec limit is 8): open.
+- CB-F7 (lesson 14, two hints of 9 words): open.
+- CB-F8 (lesson 9, two comprehension items with the same question): open. Lesson 9 is not in this round.
+- CB-F9 (lesson 13, process tag choice): open.
+- CB-F10 (lesson 8, process tag choice): open.
+- CB-F11 (lesson 14, explain answer ends on the sunrise): open.
+- CB-F12 (lesson 14, one clause joins the spin and the orbit): open.
+- CB-F13 (lesson 8, touch glossed as hand only): open.
+- CB-F14 (lessons 8 to 14, repeat counts): open, counts only.
+
+== 4. Per-lesson record (labels only) ==
+
+Hashes of each lesson are in section 5.
+
+- Lesson 2. Slots: 87. Warns: 0. Fixed: CA-F1. Open: CA-F7, CA-F11, CA-F12.
+- Lesson 3. Slots: 88. Warns: 0. Fixed: CA-F4, CA-F9, SF-3a. Open: CA-F8.
+- Lesson 6. Slots: 89. Warns: 0. Fixed: CA-F2, CA-F5, CA-F6, SF-6a. Open: CA-F8.
+- Lesson 7. Slots: 87. Warns: 0. Fixed: CA-F3, SF-7a, SF-7b. Open: CA-F8.
+- Lesson 11. Slots: 88. Warns: 0. Fixed: CB-F1. Open: none in this lesson.
+- Lesson 12. Slots: 91. Warns: 0. Fixed: CB-F2, CB-F4, CB-F5. Open: the physical check of CB-F5 (residual).
+- Lesson 14. Slots: 88. Warns: 0. Fixed: CB-F3. Open: CB-F7, CB-F11, CB-F12.
+
+Lessons 1, 4, 5, 8, 9, 10 and 13 are unchanged in this round.
+
+== 5. Hashes (sha256, labels only) ==
+
+old s02 3798c12136fe51981700e01bae03f10f92ca7ed93034616a4325b0c52e1160b6
+new s02 aaf2628431778db0b2a2ac9fcf77f9c2fab5469500c155f707200eb2496f9fdd
+old s03 53b7c9ddaeeeacfeddadd35f003c2f8a57d80cb483198af426df1cf21d0e3823
+new s03 05e43bcdbae921f1488c7416404b1030f7104d16bf67f6572902ac8f03725744
+old s06 919a9c1ffd879c9c7c5f911b48adb50d793c1fef029548cae101baf34ceda9f8
+new s06 90a14134bee02d2a4a2c403b647bc6f46b531fe3998c81a5441fafc05ef6c951
+old s07 9e280d7b1a02befac04488f2050f9369790b9b234b5bd00959450af0e9e09808
+new s07 50c7f6d54805a16da768957179c1e91aa87f3b979483c598cf12be3b0bd3e1fd
+old s11 1c4611af1226848ffb6c6b8028bbfee5ba71d7b0b8f69d1f8549c581327682a1
+new s11 ce43cf8418085135f5fa411c8162ce55294b3ebe55a009de78db8a7e183cbe60
+old s12 e696cf489934a355986818bf6a580ddfcd5519dadd6a4a8779b1f9381d9bb87e
+new s12 c9b89d206c2bfe1a595c7da76594e14fcfd512b79f5e68360084d0f011a68fb6
+old s14 686c18bfa1dce5dd1263f8b66718cc3d535c656a9a87c2e0c069805a73350ad8
+new s14 d86332680e710ef470f3369b1082a902da394b920ac38ac1f600d1bac7125e5e
+
+The old s11, s12 and s14 values equal the sha256 values in the content-B review artifact.
+
+== 6. Gates (run at the final file state) ==
+
+Package check, through the heavy-run wrapper, one script (outside the repository):
+- L02: exit 0. steps 12, unknown_ids 0, thai_chars 0, slots 87, fails 0, warns 0, result pass.
+- L03: exit 0. steps 12, unknown_ids 0, thai_chars 0, slots 88, fails 0, warns 0, result pass.
+- L06: exit 0. steps 12, unknown_ids 0, thai_chars 0, slots 89, fails 0, warns 0, result pass.
+- L07: exit 0. steps 12, unknown_ids 0, thai_chars 0, slots 87, fails 0, warns 0, result pass.
+- L11: exit 0. steps 12, unknown_ids 0, thai_chars 0, slots 88, fails 0, warns 0, result pass.
+- L12: exit 0. steps 12, unknown_ids 0, thai_chars 0, slots 91, fails 0, warns 0, result pass.
+- L14: exit 0. steps 12, unknown_ids 0, thai_chars 0, slots 88, fails 0, warns 0, result pass.
+
+SLOT_LIST: exit 0 for each of the 7 lessons. The line count equals the slots label in each lesson. Each slot file holds 0 non-ASCII lines. The slot files are in ~/Desktop/handoff/science-p3-b1/slots/ (outside the repository).
+
+PACKAGE_PATHS: each package exists. package_tracked 0 for each lesson. Control (tracked count of the metadata file of this track): 76, which is 1 or more.
+
+INDICATOR_ORDER: exit 0. Lessons 1 to 14: indicator_order ok (14 of 14). indicator_order_result pass.
+
+Language audit (outside the repository, 7 fixed packages, every en field): sentences checked 641, failures over 12 words: 0. Imperatives checked 89, failures over 10 words (safety lines included): 0. Choices checked 84, failures over 6 words: 0.
+
+Duplicate audit (rewritten sentences of the 7 fixed packages against the other 13 packages): rewritten sentences 38. Exact repeats of 4 or more words in other packages: 0. Frames with a blank are excluded.
+
+Thai code points in each fixed package: 0 (grep with the UTF-8 range U+0E00 to U+0E7F).
+
+Not run: PRINT_COMPILE, PDF_PATHS, LOOK_CHECK. This round does not compile PDFs. A later round reprints all 14 lessons.
+
+== 7. Notes for the orchestrator ==
+
+- The changed packages are outside the repository. No package is committed. The log is the only tracked file of this round.
+- plan.md holds one [~] marker on the review-pass task. The marker is not committed in this round. The brief said no plan.md change, but the measure guard required the marker before the first edit outside measure/.
+- The physical LED check (CB-F5) is open. The teacher check line is in the materials of the lesson 12 package.
+- No Thai text is in this log, in any package edit, or in any slot file.
+- No publish, no push, no paid generation, and no company-facing fact changed.
+
+END OF PROVISIONAL BLOCK NOTES
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: one commit of this round, the log only (its sha is in the final message, not in this file; a commit cannot hold its own sha)
+tests_run: PACKAGE_CHECK x7 (exit 0, fails 0, warns 0); SLOT_LIST x7 (exit 0, line counts equal the slots labels); PACKAGE_PATHS x7 (package_tracked 0) and control (76); INDICATOR_ORDER (exit 0, 14 of 14 ok); language audit (0 fails); duplicate audit (0 exact repeats); Thai count (0 in each fixed package)
+files_changed: measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p5-fix-packages-e222835c.log (tracked, the one commit); ~/Desktop/handoff/science-p3-b1/package/s02, s03, s06, s07, s11, s12, s14 .json (outside the repository, not committed); ~/Desktop/handoff/science-p3-b1/slots/s02, s03, s06, s07, s11, s12, s14 .txt (outside the repository); ~/Desktop/handoff/science-p3-b1/package-before-review/ (outside the repository, 7 copies)
+plan_updates: one [~] marker on the review-pass task in plan.md (measure guard requirement). Not committed. No evidence line.
+known_failures: none in the gates. Open for orchestrator routing (see section 3): CA-F7, CA-F8, CA-F10, CA-F11, CA-F12, CB-F6 to CB-F14. Residual: CB-F5 physical LED check is open until a teacher check; the PDFs of the changed lessons are not compiled or looked at in this round.
+dispositions: CA-F1=FIX; CA-F2=FIX; CA-F3=FIX; CA-F4=FIX; CA-F5=FIX; CA-F6=FIX; CA-F7=DECLINE(wording Nit, open); CA-F8=DECLINE(wording Nit, open); CA-F9=FIX; CA-F10=DECLINE(wording Nit, lesson 1, open); CA-F11=DECLINE(wording Nit, open); CA-F12=DECLINE(wording Nit, open); CB-F1=FIX; CB-F2=FIX; CB-F3=FIX; CB-F4=FIX; CB-F5=FIX(physical check open); CB-F6=DECLINE(wording Nit); CB-F7=DECLINE(wording Nit); CB-F8=DECLINE(wording Nit); CB-F9=DECLINE(wording Nit); CB-F10=DECLINE(wording Nit); CB-F11=DECLINE(wording Nit); CB-F12=DECLINE(wording Nit); CB-F13=DECLINE(wording Nit); CB-F14=DECLINE(counts only)
+handoff: Lessons changed, with the new sha256 of each: s02 aaf2628431778db0b2a2ac9fcf77f9c2fab5469500c155f707200eb2496f9fdd; s03 05e43bcdbae921f1488c7416404b1030f7104d16bf67f6572902ac8f03725744; s06 90a14134bee02d2a4a2c403b647bc6f46b531fe3998c81a5441fafc05ef6c951; s07 50c7f6d54805a16da768957179c1e91aa87f3b979483c598cf12be3b0bd3e1fd; s11 ce43cf8418085135f5fa411c8162ce55294b3ebe55a009de78db8a7e183cbe60; s12 c9b89d206c2bfe1a595c7da76594e14fcfd512b79f5e68360084d0f011a68fb6; s14 d86332680e710ef470f3369b1082a902da394b920ac38ac1f600d1bac7125e5e. Findings left open: section 3 (CA-F7, CA-F8, CA-F10, CA-F11, CA-F12, CB-F6 to CB-F14). Final HEAD: the log commit on top of e222835c (its sha is in the final message). Lessons 1, 4, 5, 8, 9, 10 and 13 are unchanged in this round. Phase 4 has no checkpoint (guard warning). Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
