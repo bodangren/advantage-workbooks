@@ -1,0 +1,58 @@
+# Jr Green log: Phase 3 base and Lesson 2
+
+Track: science_p3_book1_lessons_2_14_20261205. Phase: Phase 3: Lessons 2 to 6 [phase_base_sha: 940d9a80]. Route: claude-agent/haiku (family claude, quota fallback run 8743). Tasks: "Record the Phase 3 base" and "Lesson 2". No other task.
+Tracked commits of this role: 241713b1 (the phase base, heading only), then the lesson commit and the records commit.
+
+## Step 1: phase base
+
+- Base HEAD (`git rev-parse HEAD` before any change): 940d9a8087fd58c667329d602328dae97c1d3f70 (short 940d9a80). It matched the brief.
+- Heading changed in `plan.md` only: `## Phase 3: Lessons 2 to 6 [phase_base_sha: 940d9a80]`.
+- Commit 241713b1, subject `measure(plan): Phase 3 phase_base_sha (track_id: science_p3_book1_lessons_2_14_20261205)`. Parent 940d9a80. One file, one line changed.
+- measure-guard message at the heading edit: the Phase 2 heading has no `[checkpoint: <sha>]`. Phase 1 has none either. The brief does not ask for a checkpoint, so this role did not add one. The orchestrator owns the checkpoint of Phase 2.
+
+## Step 2: base task
+
+- Working tree before the base task: `git status --short` showed only paths of other owners (measure/runs/primary_v2_look_20261020/*, measure/runs/storytime_*, dashboard/AGENTS.md, dashboard/raw.json, root `--help` and `-.png`, `measure/runs/green-s5g7-manifest.txt`, `video/storytime-song/scripts/render.mjs`). None was staged.
+- `PROJECT_LINT` (`cd dashboard && npm run lint`, one heavy-run wrapper): exit 1, `6 problems (2 errors, 4 warnings)`. The problem list equals the base list of `test-strategy.md` section 1.3:
+  - `__tests__/plan-level-bank-5-9.test.ts` 7:58 warning `no-unused-vars`
+  - `__tests__/quest-cover-template.test.ts` 1710:15 warning `no-unused-vars`
+  - `app/review/sheet/[book]/page.tsx` 55:19 warning unused eslint-disable
+  - `vitest-jest-dom.d.ts` 7:13 error `no-empty-object-type`
+  - `vitest-jest-dom.d.ts` 7:25 warning `no-unused-vars`
+  - `vitest-jest-dom.d.ts` 7:59 error `no-explicit-any`
+- `PROJECT_TSC` (`cd dashboard && npx tsc --noEmit`, one heavy-run wrapper): exit 0, no output.
+- `PROJECT_TESTS` base (`cd dashboard && CI=true npx vitest run`, ONE run, one heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp): exit 0. Test files 253 passed (253). Tests 4591 passed (4591). Duration 989.37 s.
+- Base task marked `[x]` with `Phase base commit: 241713b1`.
+
+## Step 3: Lesson 2, the five steps
+
+1. Indicator: lesson 2 takes line 2 of the order file `~/Desktop/handoff/science-p3-b1/topics/p3-indicator-order.txt` (sha256 ece4e22b3932dc257bc708759574f7ce928d7fd2d2e3d2b65ed8ec36c1f1e37c, unchanged). The snapshot holds the id as a skill node with a generic English title. The release row is read-only. Its text is in Thai and is not copied. The topic line is in `~/Desktop/handoff/science-p3-b1/topics/lessons-2-14.tsv` (new file, 1 line, 0 Thai).
+2. Package: `~/Desktop/handoff/science-p3-b1/package/s02.json`, written in the lesson 1 shape (the lesson 1 package `s01.json` is the shape model, same file name form). 12 steps, F2 kinds, `th` first, `[TH: hint]` in every `th`, F5 answer references, 3 pictures with `forge_brief`, no `file` key. The cast names Mia and Ben appear in the article only. Never committed.
+3. Node tags: the lesson holds the order-file indicator, and the lesson tags it from step 1 on. Inquiry steps 5, 6 and 8 add the snapshot process term that lesson 1 used. Step 12 adds the snapshot standard, as lesson 1 did. No tag is new.
+4. Checks: `PACKAGE_CHECK` exit 0 on the first run. A choice of 7 words failed the spec (c) choice rule, found by the advisory count. The choice was fixed to 5 words, and the checks ran again. `SLOT_LIST` 87 lines. `RELEASE_VERIFY` exit 0. `INDICATOR_ORDER` exit 0 with lesson 1 and lesson 2 `ok`.
+5. Print and look: one heavy-run job, `set -e`, scratch script in `~/.cache/sci-p3-base/print-s02.sh`. Labels in `lesson-02.log`. Look check `look-check-lesson-2.md`: 11 pages, 0 blocking open, one changed page (page 7) after the choice fix, neighbours viewed, 8 notes open.
+
+## Deviations and decisions of this role
+
+- The brief named 6 check items. The checker row `style-mcq` expects 4 questions with 3 options, and spec F18 gives the same 4. The lesson holds 4 questions, so the row passes with 0 warns. Choice: 4, the checker default.
+- `tech-debt.md` is not changed. It holds 50 lines (the limit), and it holds no Science look row for this card. The look notes N-01 to N-08 stay in `look-check-lesson-2.md`. The closeout merges them, or the PM names a row. This role did not add a row, to keep the file at 50 lines.
+- `THAI_GREP` and `RELEASE_LEAK_CHECK` are phase-end gates. They run in the Phase 3 verification task, not in this role. This role ran the Thai count on the handoff files and on the staged files of this commit (see the Thai check below).
+- No push. No publish. No paid generation. No `opencode` or `openchamber` command.
+
+## Thai and node id checks of the commit
+
+- Thai code points in the handoff files: package, topic list and slot list each 0. Recorded in `lesson-02.log` and in the plan evidence.
+- Thai code points and node id pattern in the staged files: recorded after `git add` below, before commit.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 3: Lessons 2 to 6 [phase_base_sha: 940d9a80]
+commits: 241713b1 (phase base, heading only); the lesson commit (Lesson 2 and the base task); the records commit (Records commit line of the base task and the Lesson 2 task). The final HEAD is the records commit; its sha is in the role's final message.
+tests_run: PROJECT_LINT exit 1 with the base list (6 problems, 2 errors, 4 warnings, 4 files); PROJECT_TSC exit 0; PROJECT_TESTS base exit 0 in one run (253 files, 4591 tests passed); PACKAGE_CHECK exit 0 (2 runs, the second after the choice fix); RELEASE_VERIFY exit 0; SLOT_LIST exit 0 (87 lines); INDICATOR_ORDER exit 0 (lesson 2 ok, indicator_order_result pass); PRINT_COMPILE exit 0 (2 runs); PDF_PATHS and PACKAGE_PATHS with controls; LOOK_CHECK 0 blocking open.
+files_changed: measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md (phase heading, base task, Lesson 2); measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-02.log (new); measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-2.md (new); measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p3-base-lesson2-940d9a80.log (new). Outside the repository (not tracked): ~/Desktop/handoff/science-p3-b1/package/s02.json, topics/lessons-2-14.tsv, slots/s02.txt, pdf/Science-Advantage-P3-Book-1-Lesson-2_PDFX-1a.pdf and pdf/chrome/s02*.pdf. No code file changed. No new npm dependency.
+plan_updates: Phase 3 heading with phase_base_sha 940d9a80; base task [x] with Phase base commit 241713b1; Lesson 2 [x] with evidence lines.
+known_failures: (1) measure-guard: the Phase 2 heading has no checkpoint; orchestrator to run the Phase 2 checkpoint. (2) tech-debt.md not changed: at its 50-line limit, no Science look row; look notes N-01 to N-08 kept in look-check-lesson-2.md for the closeout merge. (3) THAI_GREP and RELEASE_LEAK_CHECK not run at phase end (phase-end gates). (4) The brief's 6 check items were not used; the checker's 4 are used, 0 warns.
+handoff: Final HEAD: the records commit (see the final message). Lesson 2 labels: package sha256 3798c12136fe51981700e01bae03f10f92ca7ed93034616a4325b0c52e1160b6; slots 87; warns 0; fails 0; PDF sha256 ae8b5744a059d8d66e732061e6009fc9cf5318227d5089f261f6476dd216a5a6; pages 11; blocking_open 0; look check measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-2.md. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT

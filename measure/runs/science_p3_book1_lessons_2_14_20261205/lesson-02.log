@@ -1,0 +1,120 @@
+# Lesson 2 labels: Science Advantage P3 Book 1, lesson 2
+
+Track: science_p3_book1_lessons_2_14_20261205. Phase 3: Lessons 2 to 6 [phase_base_sha: 940d9a80]. Route: claude-agent/haiku.
+This log holds labels, counts, hashes, lesson numbers and file paths. It holds no lesson text and no node id.
+
+## PACKAGE_PATHS
+
+- package_path: ~/Desktop/handoff/science-p3-b1/package/s02.json
+- package_exists: yes
+- package_bytes: 20603
+- package_sha256: 3798c12136fe51981700e01bae03f10f92ca7ed93034616a4325b0c52e1160b6
+- package_sha256_first_compile: 128b4581fb7d940b1fc422369a8a231a96d15e3da524ea90427b9c386a2c61ab (replaced by the choice fix, see LOOK_CHECK)
+- package_tracked: 0
+- package_tracked_control: 76 (metadata.json of the track, count of 1 or more)
+
+## PACKAGE_CHECK
+
+Command: `npx tsx scripts/check-science-package.ts <package> --snapshot <snapshot> --release <release>`, one heavy-run wrapper.
+
+- exit: 0
+- steps: 12
+- unknown_ids: 0
+- thai_chars: 0
+- slots: 87
+- fails: 0
+- warns: 0
+- result: pass
+- rows: 25 rows, all pass (schema, steps, kinds, objectives, node-ids, meta-agree, indicator-tagged, release-pin, answer-refs, en-text, th-slots, thai-chars, pictures, raw-keys, release-verify, and the 10 style rows)
+- slots_independent: 87 (scratch walk of the real JSON; equals slots)
+- Run 1 (before the choice fix): exit 0, steps 12, unknown_ids 0, thai_chars 0, slots 87, fails 0, warns 0, result pass.
+- Run 2 (after the choice fix): exit 0, the same labels.
+
+## RELEASE_VERIFY
+
+- exit: 0
+- labels: sha256_snapshot ok, sha256 ok, ids ok, label_check ok, result ok
+
+## SLOT_LIST
+
+- exit: 0
+- lines: 87 (equals slots)
+- thai_chars: 0
+- non_ascii_lines: 0
+- file: ~/Desktop/handoff/science-p3-b1/slots/s02.txt
+- sha256: 32e6dd58f8dae910a7b89cfc97fc94351778d93623e5ad3ebfbb876d3f58f697
+
+## INDICATOR_ORDER
+
+Command: `npx tsx scripts/print/make-science-lessons-pdf.ts --packages <package folder> --order <order file>`.
+
+- exit: 0
+- lesson 1: indicator_order: ok
+- lesson 2: indicator_order: ok
+- indicator_order_result: pass
+- order_file_sha256: ece4e22b3932dc257bc708759574f7ce928d7fd2d2e3d2b65ed8ec36c1f1e37c (unchanged)
+
+## PRINT_COMPILE
+
+One heavy-run job, a scratch script with `set -e` (outside the repository). Ghostscript ran with TMPDIR=/tmp.
+
+- preflight_dry_run_exit: 0
+- print_exit: 0 (chrome/s02.pdf)
+- pdfx_exit: 0
+- make_pdfx_check_exit: 0
+- repeat_exit: 0 (chrome/s02-repeat.pdf)
+- pages: 11
+- page_size_ok: yes (every page 595.28 x 807.87 pt within 2 pt; the final PDF reads 594.96 x 808.08 pt on page 1, inside the tolerance)
+- chrome_type3: 0
+- pdfx_type3: 0
+- pdfx_fonts_embedded: yes
+- title_ok: yes (both PDFs)
+- titles_found: 12
+- titles_in_order: yes
+- key_heading_count: 0
+- thai_chars: 0
+- pdf_node_ids: 0
+- answer_reference_slots: 5
+- printable_slots: 82
+- th_markers: 82
+- th_markers_equal_printable_slots: yes
+- repeat_text_equal: yes
+- repeat_pages_equal: yes
+- pdf_paths_in_repo: 0
+- port_3127_closed: yes (0 listeners before and after the job)
+- Run 1 (before the choice fix): 11 pages, same labels.
+- Run 2 (after the choice fix): 11 pages, same labels. Final PDF sha256 below.
+
+## PDF_PATHS
+
+- pdf_path: ~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-2_PDFX-1a.pdf
+- pdf_exists: yes
+- pdf_bytes: 424890
+- pdf_sha256: ae8b5744a059d8d66e732061e6009fc9cf5318227d5089f261f6476dd216a5a6 (final)
+- pdf_sha256_first_compile: 33ad335fd1bfe0c59a6d38fe67e6b8248ed1d08e66595f31e93203f70988d324
+- chrome_sha256: c1c80add2e6fc1f2302fb8183458e1b140e90512b75f650e7d2176a37e80b1ad
+- repeat_sha256: 4fc103cc6f56059b43f6759fb794b0ba3c4ec487237a836e2cd2c6a3cb9e5b1f (the bytes differ from the chrome PDF; the text and the page count are equal)
+- pdf_tracked: 0
+- pdf_tracked_control: 4 (files of the track, count of 1 or more)
+
+## LOOK_CHECK
+
+- result file: measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-2.md
+- pages: 11
+- pages_listed: 11
+- blocking_found: 0
+- blocking_open: 0
+- changed_pages: 1 (page 7); neighbours 6 and 8 viewed
+- fix_rounds: 1 (one choice of 7 words, where spec (c) allows 6; not blocking)
+- notes_open: 8
+- rule_9: not applicable
+- rule_10: not applicable
+
+## Advisory reading counts (test-strategy 4.4, labels only)
+
+- sentence_max_words_article_questions: 9
+- article_sentences: 28
+- paragraph_words: 40, 43, 40, 42 (the range is 35 to 60)
+- instruction_max_words: 10
+- choice_max_words: 6 (after the fix)
+- key_word_count: 8
