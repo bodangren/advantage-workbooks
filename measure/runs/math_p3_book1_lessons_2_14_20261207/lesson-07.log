@@ -1,0 +1,163 @@
+# Lesson 7 log: Math Advantage P3 Book 1
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 3: Lessons 7 to 10 [phase_base_sha: a32fb19d]
+role: jr-green on route claude-agent/sonnet#high (family claude, route run_id 8972)
+phase_base_sha: a32fb19d7a0d51d798dc1a59afc0327a23fda5fb
+role_base_sha: a32fb19d
+lesson: 7
+look_verdict: none (the content review role of the phase owns it)
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+## Step 1: find the indicator
+
+- order_file_line_read: 7 (line number checked before the package was written; the order file holds 28 lines)
+- topic_rows: 1
+- topic_list: ~/Desktop/handoff/math-p3-b1/topics/lessons-2-14.tsv (sixth line appended, outside the repository, 0 Thai, untracked)
+- topic_list_lines: 6 (lessons 2, 3, 4, 5, 6 and 7)
+- lesson_01_tsv: untouched
+- release_row_read: yes (read only; no write command and no fetch in the release repository)
+- row_scope_used: the unknown of a division sentence; a dividend of up to 4 digits; a divisor of 1 digit; the unknown stands as the quotient, as the divisor or as the dividend; checking an answer by multiplying; the one glossary term that the snapshot graph ties to this indicator (the unknown)
+- row_scope_not_used: division with a remainder, a divisor of 2 or more digits, a dividend above 4 digits, mixed operations (the next row), two-step problems, fractions, decimals, letters as unknowns, division by zero
+- row_limits_checked_by_script: every division sentence of the package (items, worked example, learn paragraphs, key word examples, challenge) was parsed. The dividend is at most 9,999, the divisor is 1 to 9, and the division is exact. 0 sentences broke a limit. This closes the open record that lesson 6 left for this lesson (the equal-sharing stories there ended at the times table).
+- glossary_term_tags: 1 (the unknown; the other term of lesson 6 and lesson 5 is tied to another row, so it is not tagged here and its key word is not in this lesson)
+- sign_choice: the ASCII slash is the division sign, the ASCII letter x is the multiplication sign for the check step, and an ASCII bracket pair is the box; the package holds 0 non-ASCII bytes. The key words define the sign. The review role should judge how the slash prints, because lessons 3 and 4 print a fraction with the same slash.
+
+## Step 2: the English package
+
+- package_path: ~/Desktop/handoff/math-p3-b1/package/m07.json
+- package_sha256: 9e1d331ab73bc3e563614c3d6435b96827d4f175df0aff957db928f1a04fb2e1
+- package_bytes: 26127
+- package_thai_chars: 0
+- package_non_ascii_bytes: 0
+- generator: scratch script outside the repository (~/.cache/math-p3-p3/build_m07.py); written for this indicator; no lesson text copied from another package
+- shape: 12 steps in the kind order of spec F2; bilingual fields with `th` first and a slot marker in every `th`
+- hint_rules_checked_by_script: every hint holds 2 to 8 words and holds no digit (only the paragraph and rule numbers are allowed); no hint names an answer value
+- sentence_limits_checked_by_script_at_build: 12 words or fewer for every English sentence and every forge brief sentence; 10 words or fewer for every instruction field, every item prompt, every game rule and every learn paragraph sentence
+- learn_paragraph_word_counts: 45, 43, 38, 43 (all inside 35 to 60, whitespace count as the checker counts)
+- cast_used: 5 of the 6 allowed child names (Tom, Lily, Mia, Ben, Leo; May is not used) and Teacher Kim; no other named child; no Western adult
+- answers_logic_checked: 27 of 27 (step 4: 3, step 5: 10, step 6: 1, step 7 model answer: 1, step 8: 6, step 10: 3, step 11 model answers: 3). Each item text, its answer reference and its Thai hint were read together as a child and as a translator would, and every number was recomputed by script (a search over 0 to 100,000 for the one box value, with exact fractions).
+- clue_items_unique: 2 of 2 (step 10 items 1 and 2; each states its row limit, and a script enumeration inside the limit gives exactly one answer). The check items hold exactly 1 right option each (6 of 6 by script, item 5 by solving each option sentence). The story items give an exact division (0 remainders).
+- language_model_answers_checked_by_reading: 3 of 3 correct (step 11, included in the 27)
+- learn_paragraphs_reread_for_wrong_statements: 4 of 4 and the worked example correct, 0 wrong
+- answers_wrong: 0
+- check_item_answer_spread: b, c, a, c, a, b (step 8 items 1 to 6; the cyclic pattern of lessons 2 to 6 is gone, as the Phase 2 review asked)
+- named_set_of_objects: given in the materials and the student text for step 1 items 1 and 2 (marbles, flowers), step 3 worked example (tickets), step 5 items 9 and 10 (stickers, balloons), step 6 (rulers), step 8 item 4 (marbles), step 9 (the 12 cards), step 10 item 3 (pencils)
+- statements_beyond_the_row: 0 (every statement concerns an unknown in a division sentence, a division inside the row limits, the check by multiplying, or a word of that topic)
+- thai_hints_checked_for_the_review_classes: 0 hint names an answer or a value; the hints of the sign items say to keep the sign
+- art_notes: 3 forge briefs, each at 12 words or fewer per sentence, no file, audio or paid-media key, all new wording
+- fixed_frames_in_package: 4 (listed below)
+- defects_found_before_first_compile: the first draft passed both audits (0, 0, 0 and 0, 0). A stricter scratch scan (every sentence of 2 or more words, and every 4-word run, against lessons 1 to 6) found a set of short repeats in the frames, the check prompts, the learn paragraphs, the key word definitions, the game rules, a picture caption and a picture brief. All were reworded in 2 rounds before the package entered the real folder. The final scan finds only the 4 fixed frames, the common frame opener of the language question and the can-do opener.
+- hint_defect_fixed: 1 hint of the explain claim frame was changed to match its English text
+
+### LANGUAGE_AUDIT (before the first compile)
+
+- run: `python3 -I ~/.cache/math-p3-audit/language_audit.py --packages ~/Desktop/handoff/math-p3-b1/package`
+- run on the whole folder: sentences_over_limit: 3 (exit 1), imperatives_over_limit: 0, choices_over_limit: 0
+- hits_in_m01_json: 3 (the three forge briefs of lesson 1, the open finding F-P1-LANG-1)
+- hits_in_m02_json to m07_json: 0
+- m07_only_run (scratch folder ~/.cache/math-p3-p3/only07 with m07.json alone): sentences_over_limit: 0, imperatives_over_limit: 0, choices_over_limit: 0, exit 0
+- the scratch run ran on the final package (same bytes as the package of the handoff compile)
+
+### DUPLICATE_AUDIT (before the first compile)
+
+- run: `python3 -I ~/.cache/math-p3-audit/duplicate_audit.py --packages ~/Desktop/handoff/math-p3-b1/package`
+- run on the real folder, final package: duplicate_whole_values: 0, duplicate_sentence_runs_4plus: 0, fixed_frames_listed: 4, exit 0
+- fixed frames (path, step id, item number, count; no frame text):
+  - warm-up prompt, count 7
+  - try-together prompt, count 7
+  - challenge prompt, count 7
+  - lesson-reflection prompts, item 3, count 7
+- the fixed-frame style sentences were not reused in any other field
+
+## Step 3: node tags
+
+- tags_in_package: the indicator on all 12 steps, 1 glossary term on step 2, 1 standard on step 12
+- tag_source: the real snapshot only
+- INDICATOR_ORDER (right after the package was written): exit 0
+- lesson: 7 indicator_order: ok
+- indicator_order_result: pass
+
+## Step 4: package check
+
+- run: `cd dashboard && npx tsx scripts/check-math-package.ts ~/Desktop/handoff/math-p3-b1/package/m07.json --snapshot <snapshot> --release <release>`
+- steps: 12
+- unknown_ids: 0
+- thai_chars: 0
+- slots: 113
+- fails: 0
+- warns: 4
+- result: pass
+- exit: 0
+- warn_rows: style-match, style-fill, style-order, style-numbering (the four fixed not-applicable rows of debt item M1, the same 4 as lessons 1 to 6); 0 other style rows warn
+- style_rows_that_pass: words 8, paragraphs 4 of 35 to 60 words, check 6 items with 3 options, language 3, reflection 3, pictures 3
+- RELEASE_VERIFY: exit 0, result ok, nodes_release 84, nodes_snapshot 84, sha256 ok, ids ok, label_check ok
+- PACKAGE_PATHS: package_exists: yes, package_bytes: 26127, package_tracked: 0, control probe on the track metadata file: 1 (above 0)
+- SLOT_LIST: written to ~/Desktop/handoff/math-p3-b1/slots/m07.txt, exit 0
+- slot_list_lines: 113 (equals the slots label)
+- slot_list_non_ascii_bytes: 0
+- slot_list_thai_chars: 0
+- slots_independent: 113 (a scratch python3 -I count of the bilingual objects of the real JSON)
+- INDICATOR_ORDER (again, as the gate of this step): exit 0, lesson: 7 indicator_order: ok, indicator_order_result: pass
+- handoff_folder_thai_counts (package, topics, slots): every file 0
+
+## Step 5: compile and hand over
+
+One heavy-run job for the compile (a `set -e` scratch script, ~/.cache/math-p3-p3/run-print-07.sh). Ghostscript ran with TMPDIR=/tmp.
+
+### Layout work before the compile
+
+- scratch trial renders: 4 single renders and 1 job of 5 variants of one paragraph, all under ~/.cache/math-p3-p3 (outside the handoff folder and the repository). Each ran in one heavy-run job and went through the layout scan, which also scans every equation, box and sign for a line break inside it.
+- trial 1 found: the step 2 heading, the step 6 heading and the step 9 heading at a page foot, and one equation of the worked example split across two lines
+- shortened first: the 2 clue items of step 10 (2 lines to 1 line each), to keep the play and challenge steps on one page after the Play heading moved
+- lengthened: the third warm-up item, practice items 7, 8 and 9, check items 1, 4, 5 and 6 (so the headings of steps 2, 6 and 9 move to the next page with their body)
+- worked example: 5 wording variants were rendered in one job; the variant with no split equation was chosen (0 equation splits, the picture stays on the page of the learn step)
+- the last trial held 12 titles in order, 0 headings at a page foot, 0 equation splits and 0 blank pages
+- the first handoff compile ran on the final package; its text equals the text of the last trial
+- fix_round_in_handoff: 0 (the first handoff compile had no wrong-output finding)
+
+### Final compile (the first handoff compile)
+
+- render exit: 0 (pages: 11)
+- make-pdfx exit: 0 (PDF/X-1a:2001, 3 fonts)
+- make_pdfx_check_exit: 0
+- repeat render exit: 0 (pages: 11)
+- pages: 11
+- pages_pdfx: 11
+- pages_repeat: 11
+- page_size_ok: yes (11 of 11 pages within 2 pt of 595.28 x 807.87 pt)
+- chrome_type3: 0
+- pdfx_type3: 0
+- pdfx_fonts_embedded: yes
+- title_ok: yes
+- titles_expected: 12
+- titles_found: 12
+- titles_in_order: yes
+- key_heading_count: 0
+- thai_chars: 0
+- pdf_node_ids: 0
+- answer_reference_slots: 21
+- printable_slots: 92 (113 less 21)
+- th_markers_pdf: 92
+- th_markers_equal_printable_slots: yes
+- repeat_text_equal: yes
+- repeat_pages_equal: yes
+- pdf_paths_in_repo: 0
+- port_3127_closed: yes (no listener before the job and after the job)
+- blank_pages: 0 (a text-per-page scan lists no empty page)
+- heading_at_page_foot: 0, orphan_item_labels: 0 and eq_or_box_splits: 0 (a scan of the last lines and of every equation; the one flag on page 7 is an option value at the last line, confirmed by page text: item 4 starts at the top of page 8)
+- layout_note_for_the_review_role: page 4 holds the try-together step alone (14 lines) because the practice step starts on page 5; page 10 shows a double rule above the step 11 heading because the write space of step 10 moves to that page (the known note of lessons 4 to 6); page 1 ends with the picture and blank space because the step 2 heading starts page 2
+- pdf_path: ~/Desktop/handoff/math-p3-b1/pdf/Math-Advantage-P3-Book-1-Lesson-7_PDFX-1a.pdf
+- pdf_sha256: 409d2e5a417e725a75ce2d51e9da0cada7652a68231221be113812c79667b3cc
+- pdf_bytes: 427615
+- pdf_pages: 11
+- chrome_pdf: ~/Desktop/handoff/math-p3-b1/pdf/chrome/m07.pdf, sha256 e027ded937f817fca384d84d3da1e11cd5d600a630c06bac2f105ebd1e2d7047
+- repeat_pdf: ~/Desktop/handoff/math-p3-b1/pdf/chrome/m07-repeat.pdf, sha256 2a467c454b8feff4dc12d1dda872fc1862d9eca8cf360c95cb8b000c73570736
+- PDF_PATHS: pdf_exists: yes, pdf_bytes: 427615, pdf_tracked: 0, control probe with the track folder name: 39 (above 0)
+- look_verdict: not given by this role; no look check file written
+
+## Process notes
+
+- The renderer files held no diff: this task changed no file outside measure/ and ran no renderer fix.
+- The package, the slot list, the topic list and the PDFs stay in ~/Desktop/handoff/math-p3-b1/. No tracked file holds them.
+- Nothing was published and nothing was pushed.
