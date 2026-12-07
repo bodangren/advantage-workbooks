@@ -1,0 +1,71 @@
+jr-green-p1 log for track math_p3_book1_lessons_2_14_20261207, Phase 1 harness Green.
+role_base_sha: e47c6073882f8007406af4377397126fa01aad6b
+phase_base_sha: d4ede943ded118ed183c20c0a431917db0475911
+red_model_family: muse
+route: opencode/tinsel-alpha-free (run_id 8916)
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: in_progress
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 1: The batch harness and the indicator order [phase_base_sha: d4ede943]
+commits: none yet
+tests_run: none yet in this block
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md (Green task marked in progress)
+plan_updates: Green task marked in progress before any file outside measure changed
+known_failures: none yet
+handoff: provisional block. The final block is the last block of this log. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
+
+## Start record
+- head_at_start: e47c6073882f8007406af4377397126fa01aad6b
+- phase_range_files: dashboard/__tests__/math-lesson-batch.test.ts; measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md; measure/runs/math_p3_book1_lessons_2_14_20261207/jr-green-p1-preflight-d4ede943.log; measure/runs/math_p3_book1_lessons_2_14_20261207/mid-red-p1-5341f1c7.log
+- thai_counts_at_open: all opened files 0
+- dirty_paths_other_owners: preserved, never staged
+
+## Green runs
+- red_rerun_at_base: GREEN_TEST_COMMAND exit 1, 65 failed, 3 passed (same counts as the mid-red log)
+- green_targeted: GREEN_TEST_COMMAND exit 0, Test Files 1 passed, Tests 68 passed, 0 skipped
+- inner_loop: vitest run with --changed e47c6073 and the named test file, exit 0, no affected test files found
+- inner_loop_note: GREEN_TEST_COMMAND above is the gate run with all 68 tests
+- project_tsc: exit 0
+- scoped_lint: exit 0 with --max-warnings 0 for the script and the test file
+- project_lint: exit 1, 6 problems, 2 errors, 4 warnings, same files and rules as the base list in the preflight log
+- project_tests: exit 0, one run with no filter, Test Files 255 passed, Tests 4662 passed
+- probes: synthetic folder outside the repository at ~/.cache/math-p1-green/probe
+- probe_exit_0: 0
+- probe_exit_1: 1
+- probe_exit_2: 2
+- inside_probe_exists: no
+
+## Guards
+- thai_grep_cached_exit: 1 (no output)
+- thai_control_count: 1
+- release_first_cached_exit: 1 (no output)
+- release_content_math_tracked_count: 0
+- release_first_controls: 6, 1, 2 (one count per pattern on the archived lesson 1 spec)
+- track_files: 12
+- release_ere_cached_exit: 1 (no output)
+- release_lookahead_cached_exit: 1 (no output)
+- lookahead_control_count: 7
+- th_primary_control_count: 6
+- schema_diff_files: 0
+- schema_control: scratch diff outside the repository prints dashboard/lib/math/package.ts
+- look_contract_files_changed: 0
+- frozen_control: scratch diff outside the repository prints dashboard/lib/math/styles.ts
+- red_byte_diff: empty for the test file and the fixtures file at the code commit
+- handoff_thai_counts: not run by this role (non-Claude route; deferred to the Phase 1 verification task)
+- code_commit: 80ac5763763fecdf6fea39baac0af3af37651928
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 1: The batch harness and the indicator order [phase_base_sha: d4ede943]
+commits: 80ac5763 (implementation, script only); records commit (plan.md and this log)
+tests_run: red rerun at base (exit 1; 65 failed, 3 passed); GREEN_TEST_COMMAND (exit 0; 68 passed, 0 skipped); PROJECT_TSC (exit 0); scoped eslint (exit 0); PROJECT_LINT (exit 1; 6 problems equal to the base list); PROJECT_TESTS (exit 0; one run; 255 files, 4662 tests); probes (exit codes 0, 1, 2); guards with tripping controls
+files_changed: dashboard/scripts/print/make-math-lessons-pdf.ts (new); measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md (markers and evidence); measure/runs/math_p3_book1_lessons_2_14_20261207/jr-green-p1-e47c6073.log (new)
+plan_updates: Red task flipped to [x] with Red commit fe2431bf on its first line; Green task flipped to [x] with Code commit 80ac5763 on its first line and evidence lines under it; no other task line changed
+known_failures: none in scope; the print-mode write path has no unit test (strategy debt D-1); handoff Thai counts not run on this route
+handoff: code commit 80ac5763; final Green HEAD is the records commit (plan.md and this log) directly after the code commit; phase_base_sha d4ede943; role_base_sha e47c6073; Red model family muse (run 8909); new file dashboard/scripts/print/make-math-lessons-pdf.ts; Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
