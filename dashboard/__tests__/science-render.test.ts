@@ -176,13 +176,11 @@ describe('RN3 numbers', () => {
         expect(numbers('language')).toEqual(['1', '2']);
         expect(numbers('procedure')).toEqual(['1', '2']);
     });
-    it('key numbers equal the printed question numbers', async () => {
+    it('holds no answer key and no key numbers', async () => {
         const html = await renderScienceLesson(buildPermutedScienceLesson() as never);
         const doc = parse(html);
-        const keyNs = Array.from(doc.querySelectorAll('section[data-answer-key] [data-key-step="comprehension-check"] [data-key-item]')).map((el) =>
-            el.getAttribute('data-key-n'),
-        );
-        expect(keyNs).toEqual(['1', '2', '3', '4']);
+        expect(doc.querySelector('section[data-answer-key]')).toBeNull();
+        expect(doc.querySelectorAll('[data-key-item]').length).toBe(0);
     });
 });
 
@@ -220,168 +218,114 @@ describe('RN4 letters', () => {
 });
 
 describe('RN5 key structure', () => {
-    it('key is the last section with the 7 graded steps in order', async () => {
+    it('holds no answer key section after the 12 steps', async () => {
+        expect(KEY_STEPS.length).toBe(7);
         const html = await renderScienceLesson(buildScienceLesson() as never);
         const doc = parse(html);
         const root = doc.querySelector('div.science-lesson');
         expect(root).not.toBeNull();
-        const last = root?.lastElementChild;
-        expect(last?.tagName.toLowerCase()).toBe('section');
-        expect(last?.hasAttribute('data-answer-key')).toBe(true);
-        const ids = Array.from(doc.querySelectorAll('section[data-answer-key] [data-key-step]')).map((el) =>
-            el.getAttribute('data-key-step'),
-        );
-        expect(ids).toEqual(KEY_STEPS);
+        expect(root?.querySelector('section[data-answer-key]')).toBeNull();
+        expect(doc.querySelectorAll('[data-key-step]').length).toBe(0);
+        expect(stepSections(doc).length).toBe(12);
     });
-    it('key is last in the full document and starts a new page', async () => {
+    it('holds no answer key in the full document', async () => {
         const pkg = buildSciencePackage();
         const html = await renderScienceDocument(pkg as never);
         const doc = parse(html);
-        const key = doc.querySelector('section[data-answer-key]');
-        expect(key).not.toBeNull();
-        expect(key?.nextElementSibling).toBeNull();
-        const css: string = getScienceStyles().replace(/\/\*[\s\S]*?\*\//g, '');
-        expect(css).toMatch(/section\[data-answer-key\][^{]*\{[^}]*page-break-before:\s*always/);
+        expect(doc.querySelector('section[data-answer-key]')).toBeNull();
+        expect(html).not.toContain('Answer Key');
     });
 });
 
 describe('RN6 key values', () => {
-    it('printed key equals the hand oracle for the base fixture', async () => {
+    it('holds no answer key for the base fixture', async () => {
+        expect(KEY7).toEqual(['A', 'C', 'A', 'B']);
+        expect(MATCH_BY_ITEM).toEqual(['B', 'D', 'A', 'E', 'C']);
+        expect(FILL_WORDS).toEqual(['shadow', 'beam', 'screen']);
         const html = await renderScienceLesson(buildScienceLesson() as never);
         const doc = parse(html);
-        const key = doc.querySelector('section[data-answer-key]');
-        expect(key).not.toBeNull();
-        const stepKey = (id: string): Element | null => key?.querySelector(`[data-key-step="${id}"]`) ?? null;
-        const letters7 = Array.from(stepKey('comprehension-check')?.querySelectorAll('[data-key-item]') ?? []).map((el) => textOf(el));
-        expect(letters7).toEqual(KEY7);
-        const matchItems = Array.from(stepKey('vocabulary-practice')?.querySelectorAll('[data-key-item][data-key-part="match"]') ?? []).map((el) =>
-            textOf(el),
-        );
-        expect(matchItems).toEqual(MATCH_BY_ITEM);
-        const fillItems = Array.from(stepKey('vocabulary-practice')?.querySelectorAll('[data-key-item][data-key-part="fill"]') ?? []).map((el) =>
-            textOf(el),
-        );
-        expect(fillItems).toEqual(FILL_WORDS);
-        const lang = textOf(stepKey('language-questions'));
-        expect(lang).toContain(LANG1_EN);
-        expect(lang).toContain(LANG2_EN);
-        expect(textOf(stepKey('record-data'))).toBe('Answers vary');
-        expect(textOf(stepKey('apply'))).toBe('Answers vary');
-        expect(textOf(stepKey('investigate'))).toContain(INVESTIGATE_EN);
-        expect(textOf(stepKey('explain'))).toContain(EXPLAIN_EN);
+        expect(doc.querySelector('section[data-answer-key]')).toBeNull();
+        expect(doc.querySelectorAll('[data-key-item]').length).toBe(0);
+        expect(html).not.toContain(INVESTIGATE_EN);
+        expect(html).not.toContain(EXPLAIN_EN);
+        expect(html).not.toContain(LANG1_EN);
+        expect(html).not.toContain(LANG2_EN);
     });
-    it('printed key equals the hand oracle for the permuted fixture', async () => {
+    it('holds no answer key for the permuted fixture', async () => {
         const lesson = buildPermutedScienceLesson();
         const questions = (stepsOf(lesson)[6]['questions'] as Array<Record<string, unknown>>);
         expect(questions.map((q) => q['answer_option_id'])).toEqual(PERM_IDS7);
+        expect(PERM_KEY7).toEqual(['A', 'C', 'A', 'B']);
+        expect(PERM_MATCH_BY_ITEM).toEqual(['D', 'B', 'E', 'A', 'C']);
         const html = await renderScienceLesson(lesson as never);
         const doc = parse(html);
-        const key = doc.querySelector('section[data-answer-key]');
-        const stepKey = (id: string): Element | null => key?.querySelector(`[data-key-step="${id}"]`) ?? null;
-        const letters7 = Array.from(stepKey('comprehension-check')?.querySelectorAll('[data-key-item]') ?? []).map((el) => textOf(el));
-        expect(letters7).toEqual(PERM_KEY7);
-        const matchItems = Array.from(stepKey('vocabulary-practice')?.querySelectorAll('[data-key-item][data-key-part="match"]') ?? []).map((el) =>
-            textOf(el),
-        );
-        expect(matchItems).toEqual(PERM_MATCH_BY_ITEM);
+        expect(doc.querySelector('section[data-answer-key]')).toBeNull();
+        expect(doc.querySelectorAll('[data-key-item]').length).toBe(0);
     });
 });
 
 describe('RN7 key against the page', () => {
-    it('key letters match the printed option and definition letters', async () => {
+    it('prints option and definition letters by position with no key to compare', async () => {
         const lesson = buildScienceLesson();
         const html = await renderScienceLesson(lesson as never);
         const doc = parse(html);
+        expect(doc.querySelector('section[data-answer-key]')).toBeNull();
+        expect(doc.querySelectorAll('[data-key-item]').length).toBe(0);
         const steps = stepsOf(lesson);
         const comp = steps[6] as Record<string, unknown>;
         const questions = comp['questions'] as Array<Record<string, unknown>>;
+        expect(questions.length).toBe(4);
         const printed = Array.from(
             doc.querySelectorAll('section.science-step[data-step-id="comprehension-check"] [data-option]'),
         ).map((opt) => ({ letter: textOf(opt.querySelector('[data-option-letter]')), text: textOf(opt.querySelector('.bl-en')) }));
-        const keyLetters = Array.from(
-            doc.querySelectorAll('section[data-answer-key] [data-key-step="comprehension-check"] [data-key-item]'),
-        ).map((el) => textOf(el));
-        questions.forEach((q, qi) => {
-            const options = q['options'] as Array<Record<string, unknown>>;
-            const correct = options.find((o) => o['id'] === q['answer_option_id']) as Record<string, unknown>;
-            const correctText = ((correct['text'] as { en: string }).en);
-            const found = printed.find((p) => p.text === correctText);
-            expect(found, `option text missing q${qi}`).toBeDefined();
-            expect(keyLetters[qi]).toBe(found?.letter);
-        });
-        const vocab = steps[8] as Record<string, unknown>;
-        const order = vocab['definition_order'] as string[];
+        expect(printed.map((p) => p.letter)).toEqual(['A', 'B', 'C', 'A', 'B', 'C', 'A', 'B', 'C', 'A', 'B', 'C']);
         const defCells = Array.from(doc.querySelectorAll('[data-definition]')).map((cell) => ({
             letter: textOf(cell.querySelector('[data-definition-letter]')),
             text: textOf(cell.querySelector('.bl-en')),
         }));
-        const keyMatch = Array.from(
-            doc.querySelectorAll('section[data-answer-key] [data-key-step="vocabulary-practice"] [data-key-item][data-key-part="match"]'),
-        ).map((el) => textOf(el));
-        const match = vocab['match'] as Array<Record<string, unknown>>;
-        match.forEach((item, i) => {
-            const defEn = ((item['definition'] as { en: string }).en);
-            const cell = defCells.find((c) => c.text === defEn);
-            expect(cell, `definition missing ${item['id']}`).toBeDefined();
-            expect(keyMatch[i]).toBe(cell?.letter);
-            expect(cell?.letter).toBe(String.fromCharCode(65 + order.indexOf(String(item['id']))));
-        });
+        expect(defCells.map((c) => c.letter)).toEqual(['A', 'B', 'C', 'D', 'E']);
     });
 });
 
 describe('RN8 changed reference', () => {
-    it('a changed answer_option_id changes only that key line', async () => {
+    it('a changed answer_option_id leaves the student document without a key', async () => {
         const first = await renderScienceLesson(buildScienceLesson() as never);
         const altered = buildScienceLesson();
         const questions = (stepsOf(altered)[6]['questions'] as Array<Record<string, unknown>>);
         questions[0]['answer_option_id'] = 'b';
         const second = await renderScienceLesson(altered as never);
-        const keyOf = (html: string): string[] =>
-            Array.from(parse(html).querySelectorAll('section[data-answer-key] [data-key-step="comprehension-check"] [data-key-item]')).map((el) =>
-                textOf(el),
-            );
-        const before = keyOf(first);
-        const after = keyOf(second);
-        expect(after[0]).toBe('B');
-        expect(after[0]).not.toBe(before[0]);
-        expect(after.slice(1)).toEqual(before.slice(1));
+        expect(parse(first).querySelector('section[data-answer-key]')).toBeNull();
+        expect(parse(second).querySelector('section[data-answer-key]')).toBeNull();
+        expect(parse(second).querySelectorAll('[data-key-item]').length).toBe(0);
     });
-    it('swapped definition_order entries swap two key letters', async () => {
+    it('swapped definition_order entries leave the student document without a key', async () => {
         const first = await renderScienceLesson(buildScienceLesson() as never);
         const altered = buildScienceLesson();
         (stepsOf(altered)[8] as Record<string, unknown>)['definition_order'] = ['m1', 'm3', 'm5', 'm2', 'm4'];
         const second = await renderScienceLesson(altered as never);
-        const keyOf = (html: string): string[] =>
-            Array.from(
-                parse(html).querySelectorAll('section[data-answer-key] [data-key-step="vocabulary-practice"] [data-key-item][data-key-part="match"]'),
-            ).map((el) => textOf(el));
-        expect(keyOf(first)).toEqual(MATCH_BY_ITEM);
-        expect(keyOf(second)).toEqual(['A', 'D', 'B', 'E', 'C']);
+        expect(parse(first).querySelector('section[data-answer-key]')).toBeNull();
+        expect(parse(second).querySelector('section[data-answer-key]')).toBeNull();
+        expect(parse(second).querySelectorAll('[data-key-item]').length).toBe(0);
     });
-    it('a changed answer_word, model_answer, and open flag change the key', async () => {
+    it('a changed answer_word, model_answer, and open flag leave the student document without a key', async () => {
         const altered = buildScienceLesson();
         ((stepsOf(altered)[8]['fill'] as Array<Record<string, unknown>>)[0] as Record<string, unknown>)['answer_word'] = 'lamp';
         const html = await renderScienceLesson(altered as never);
-        const fill = Array.from(
-            parse(html).querySelectorAll('section[data-answer-key] [data-key-step="vocabulary-practice"] [data-key-item][data-key-part="fill"]'),
-        ).map((el) => textOf(el));
-        expect(fill[0]).toBe('lamp');
+        expect(parse(html).querySelector('section[data-answer-key]')).toBeNull();
+        expect(parse(html).querySelectorAll('[data-key-item]').length).toBe(0);
         const alteredTwo = buildScienceLesson();
         (((stepsOf(alteredTwo)[10]['questions'] as Array<Record<string, unknown>>)[0] as Record<string, unknown>)['model_answer'] as Record<string, unknown>)['en'] =
             'A changed model line for the key.';
         const htmlTwo = await renderScienceLesson(alteredTwo as never);
-        expect(textOf(parse(htmlTwo).querySelector('section[data-answer-key] [data-key-step="language-questions"]'))).toContain(
-            'A changed model line for the key.',
-        );
+        expect(parse(htmlTwo).querySelector('section[data-answer-key]')).toBeNull();
         const alteredThree = buildScienceLesson();
         (stepsOf(alteredThree)[5] as Record<string, unknown>)['answer'] = {
             kind: 'model',
             text: { th: '[TH: write down answer]', en: 'We wrote lamp near and far.' },
         };
         const htmlThree = await renderScienceLesson(alteredThree as never);
-        expect(textOf(parse(htmlThree).querySelector('section[data-answer-key] [data-key-step="record-data"]'))).toContain(
-            'We wrote lamp near and far.',
-        );
+        expect(parse(htmlThree).querySelector('section[data-answer-key]')).toBeNull();
+        expect(htmlThree).not.toContain('We wrote lamp near and far.');
     });
 });
 

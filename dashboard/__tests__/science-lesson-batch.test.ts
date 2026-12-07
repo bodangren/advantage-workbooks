@@ -3,8 +3,8 @@
  * Phase 1 Red test for the shared lesson batch harness.
  *
  * Track: science_p3_book1_lessons_2_14 (lessons 2 to 14).
- * Design: test-strategy.md section 3. Decisions P1-D1 to P1-D12.
- * Rows: B1 to B7. Mutants: MB1 to MB11 (each mutant must fail its row).
+ * Design: test-strategy.md section 3. Decisions P1-D1 to P1-D16.
+ * Rows: B1 to B9. Mutants: MB1 to MB16 (each mutant must fail its row).
  * Proof protocol: Red commit holds only this file; RED_TEST_COMMAND fails here;
  * a scratch reference implementation outside the repo passes every row; each
  * mutant MB1 to MB11 fails its matching row; the file is byte-equal at Green.
@@ -13,7 +13,11 @@
  * no change to the contract files, package files, or another track.
  *
  * Mutant map: MB1,MB2,MB3 -> B1; MB4,MB5,MB6 -> B3; MB7 -> B4; MB8 -> B5;
- * MB9,MB10 -> B6; MB11 -> B7.
+ * MB9,MB10 -> B6; MB11 -> B7; MB12,MB13,MB14,MB15,MB16 -> B8,B9.
+ *
+ * Phase 2 adds B8 and B9 with the --order flag (P1-D14 to P1-D16). The order
+ * file holds synthetic ids of the sci.test. grammar only, one per line, in a
+ * temp folder. Lesson N takes the Nth line of the file (1-based).
  *
  * All fixtures are synthetic with made-up ids. No real node id, no lesson
  * text, no Thai. Plan mode only: no Chrome, no PDF, no release.
@@ -320,5 +324,121 @@ describe('B7 harness holds no real node id', () => {
       }
     }
     expect(bad).toEqual([]);
+  });
+});
+
+const ORDER_IND_2 = 'sci.test.order.lesson2';
+const ORDER_IND_8 = 'sci.test.order.lesson8';
+const ORDER_IND_14 = 'sci.test.order.lesson14';
+const ORDER_FILL_PREFIX = 'sci.test.order.fill';
+
+function setPackageIndicator(pkg: Record<string, unknown>, id: string): void {
+  const meta = pkg['meta'] as Record<string, unknown>;
+  const lesson = pkg['lesson'] as Record<string, unknown>;
+  meta['indicator'] = id;
+  lesson['indicator'] = id;
+}
+
+function writeOrderedPackage(file: string, n: number, id: string): void {
+  const pkg = buildSciencePackage();
+  const meta = pkg['meta'] as Record<string, unknown>;
+  const lesson = pkg['lesson'] as Record<string, unknown>;
+  meta['lesson_number'] = n;
+  lesson['lesson_number'] = n;
+  setPackageIndicator(pkg, id);
+  writeSyntheticPackage(file, pkg);
+}
+
+function writeOrderFile(file: string, entries: Record<number, string>, lines = 14): void {
+  const out: string[] = [];
+  for (let i = 1; i <= lines; i += 1) {
+    out.push(entries[i] ?? `${ORDER_FILL_PREFIX}.${i}`);
+  }
+  fs.writeFileSync(file, `${out.join('\n')}\n`);
+}
+
+function listFiles(dir: string): string[] {
+  return fs.readdirSync(dir).sort();
+}
+
+function countLabel(text: string, label: string): number {
+  return text.split('\n').filter((line) => line.includes(label)).length;
+}
+
+describe('B8 order check passes on the matching entry', () => {
+  it('exits 0 with indicator_order ok for lessons 2, 8 and 14', { timeout: 120000 }, () => {
+    const pkgsDir = makeTemp('sci-batch-b8pkgs-');
+    try {
+      writeOrderedPackage(path.join(pkgsDir, 's02.json'), 2, ORDER_IND_2);
+      writeOrderedPackage(path.join(pkgsDir, 's08.json'), 8, ORDER_IND_8);
+      writeOrderedPackage(path.join(pkgsDir, 's14.json'), 14, ORDER_IND_14);
+      const orderFile = path.join(pkgsDir, 'order.txt');
+      writeOrderFile(orderFile, { 2: ORDER_IND_2, 8: ORDER_IND_8, 14: ORDER_IND_14 });
+      const before = listFiles(pkgsDir);
+      const result = runCli(BATCH_SCRIPT, ['--packages', pkgsDir, '--order', orderFile]);
+      expect(result.exit).toBe(0);
+      expect(result.out).toContain('lesson: 2');
+      expect(result.out).toContain('lesson: 8');
+      expect(result.out).toContain('lesson: 14');
+      expect(countLabel(result.out, 'indicator_order: ok')).toBe(3);
+      expect(result.out).toContain('indicator_order_result: pass');
+      expect(listFiles(pkgsDir)).toEqual(before);
+    } finally {
+      removeForce(pkgsDir);
+    }
+  });
+});
+
+describe('B9 order check refuses a wrong, repeated or missing entry', () => {
+  it('a wrong indicator exits non-zero with mismatch and writes nothing', { timeout: 120000 }, () => {
+    const pkgsDir = makeTemp('sci-batch-b9mis-');
+    try {
+      writeOrderedPackage(path.join(pkgsDir, 's02.json'), 2, ORDER_IND_2);
+      writeOrderedPackage(path.join(pkgsDir, 's08.json'), 8, ORDER_IND_8);
+      const orderFile = path.join(pkgsDir, 'order.txt');
+      writeOrderFile(orderFile, { 2: ORDER_IND_2, 8: 'sci.test.order.wrong' });
+      const before = listFiles(pkgsDir);
+      const result = runCli(BATCH_SCRIPT, ['--packages', pkgsDir, '--order', orderFile]);
+      expect(result.exit).not.toBe(0);
+      expect(`${result.out}\n${result.err}`).toContain('indicator_order: mismatch');
+      expect(result.out).not.toContain('indicator_order_result: pass');
+      expect(listFiles(pkgsDir)).toEqual(before);
+    } finally {
+      removeForce(pkgsDir);
+    }
+  });
+  it('a repeated indicator exits non-zero with repeated and writes nothing', { timeout: 120000 }, () => {
+    const pkgsDir = makeTemp('sci-batch-b9rep-');
+    try {
+      writeOrderedPackage(path.join(pkgsDir, 's02.json'), 2, ORDER_IND_2);
+      writeOrderedPackage(path.join(pkgsDir, 's08.json'), 8, ORDER_IND_2);
+      const orderFile = path.join(pkgsDir, 'order.txt');
+      writeOrderFile(orderFile, { 2: ORDER_IND_2, 8: ORDER_IND_2 });
+      const before = listFiles(pkgsDir);
+      const result = runCli(BATCH_SCRIPT, ['--packages', pkgsDir, '--order', orderFile]);
+      expect(result.exit).not.toBe(0);
+      expect(`${result.out}\n${result.err}`).toContain('indicator_order: repeated');
+      expect(result.out).not.toContain('indicator_order_result: pass');
+      expect(listFiles(pkgsDir)).toEqual(before);
+    } finally {
+      removeForce(pkgsDir);
+    }
+  });
+  it('a missing entry exits non-zero with missing and writes nothing', { timeout: 120000 }, () => {
+    const pkgsDir = makeTemp('sci-batch-b9miss-');
+    try {
+      writeOrderedPackage(path.join(pkgsDir, 's02.json'), 2, ORDER_IND_2);
+      writeOrderedPackage(path.join(pkgsDir, 's08.json'), 8, ORDER_IND_8);
+      const orderFile = path.join(pkgsDir, 'order.txt');
+      writeOrderFile(orderFile, { 2: ORDER_IND_2 }, 2);
+      const before = listFiles(pkgsDir);
+      const result = runCli(BATCH_SCRIPT, ['--packages', pkgsDir, '--order', orderFile]);
+      expect(result.exit).not.toBe(0);
+      expect(`${result.out}\n${result.err}`).toContain('indicator_order: missing');
+      expect(result.out).not.toContain('indicator_order_result: pass');
+      expect(listFiles(pkgsDir)).toEqual(before);
+    } finally {
+      removeForce(pkgsDir);
+    }
   });
 });
