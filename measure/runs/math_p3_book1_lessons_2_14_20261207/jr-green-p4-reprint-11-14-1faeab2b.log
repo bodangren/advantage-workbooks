@@ -1,0 +1,199 @@
+# Jr Green role log: Phase 4 reprint of lessons 11 to 14 after the title fix (part 11-14 of 3)
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+role: jr-green on route claude-agent/sonnet#high (family claude, route run_id 9127)
+phase_base_sha: 9d163f59c10f0ccf678e834edf2ea058b53196a5
+role_base_sha: 1faeab2b (HEAD moved by 1 commit of this track before the first write: 04f46ae4, the Phase 4 verification marker; `git diff --stat 1faeab2b HEAD -- dashboard` is empty)
+reason: the Math print CSS changed in commit 204bfa5b (the printed step title is 18 pt, it was 14 pt). This role reprints lessons 11, 12, 13 and 14. It gives no look verdict.
+This log holds labels, counts, hashes, lesson numbers and file paths. It holds no lesson text, no node id, no release title and 0 Thai code points.
+
+## MEASURE_AGENT_RESULT
+
+role: jr-green
+status: in_progress
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: pending
+tests_run: pending
+files_changed: pending
+plan_updates: none
+known_failures: pending
+handoff: provisional block; the final block at the end of this file replaces it
+END_MEASURE_AGENT_RESULT
+
+## Start
+
+- First run of this brief stopped at the measure guard (active track resolved to the Science card). The orchestrator marked the Phase 4 verification task `[~]` in the Math plan (commit 04f46ae4). This role did not edit plan.md.
+- `git status --short` read first. Dirty paths of other owners (primary_v2_look, storytime_*, green-s5g7-manifest, the video render script, dashboard/AGENTS.md, dashboard/raw.json, root `--help` and `-.png`) are not touched and not staged.
+
+## Step 1: old PDFs kept (before-title-fix)
+
+Copies in `~/Desktop/handoff/math-p3-b1/pdf/before-title-fix/`. Each copy is byte-equal to the live PDF at the copy time. Per-page text hashes: `~/.cache/math-reprint/old-pagehash-N.txt`.
+
+| Lesson | Old PDF sha256 | Old bytes | Old pages | Package sha256 (before) |
+|---|---|---|---|---|
+| 11 | 7cdc4f9498c3a24358d8fbd855327f497b4dfdee531e2e0f33cda92b6f5e761b | 429643 | 11 | d02cacf65fd9b450b32f573dbabee38a77b14306c416caa8c9f5d958b8a3ecbd |
+| 12 | fb2c16b8fba0ee6d88996f71492cdc52592ca113856f06cf173080d3445dad22 | 428524 | 11 | 706aa45a840ec0424c2cd095270b5a187759e0bd0266b6f5194f4062423c0ee1 |
+| 13 | 9d4a8b9a205bc56dcc643bcd6b4e86187f182f5806204b36dcd2bf4559ca0c21 | 428843 | 11 | 1c15bb20ba3429fd91966ea0318a3277d33fb872035c14fa0163cdbcf8554cd6 |
+| 14 | 92d93f88535e4c45a07b5506d399aac49d7eac1d371ccbc2b5fa17ccc11bcfc7 | 428370 | 11 | c26e77154ae919d4a719205d45667d586f7341d11d7e14b23ceea330757bc5d6 |
+
+Old PDF bytes are equal to the live PDF bytes at the copy time (`live_equals_backup: yes` for all 4). The folder `before-title-fix/` holds the copies; no copy was deleted or moved.
+
+## Step 2: first PRINT_COMPILE on the unchanged packages (before any fix)
+
+One heavy-run job (`set -e` scratch script `~/.cache/math-reprint/print-11-14.sh`), TMPDIR `~/.cache/tmp`, Ghostscript with TMPDIR `/tmp`. Every command exited 0 for all 4 lessons (render, make-pdfx, make-pdfx --check, repeat). `port_3127` was closed before and after.
+
+| Label | L11 | L12 | L13 | L14 |
+|---|---|---|---|---|
+| pages | 11 | 12 | 11 | 11 |
+| titles_found (of 12) | 11 | 11 | 10 | 10 |
+| titles_in_order | no | no | no | no |
+| title_to_body_height_ratio | 1.30 | 1.30 | 1.30 | 1.30 |
+
+Findings of the first compile (all from the 18 pt step title; the packages were unchanged):
+- `heading_split_page_1`: step 2 heading, the number badge and its marker line stand at the foot of page 1 and the English title line starts page 2 (lessons 11, 12, 13, 14). This is why `titles_found` fell below 12.
+- `heading_split_page_5`: step 6 heading, the same split at the foot of page 5 (lessons 13, 14).
+- `orphan_item_label_page_9`: step 10 challenge item 2, label and marker at the foot of page 9 with its text on page 10 (lessons 13, 14).
+- `blank_page`: page 7 held 0 text lines (lesson 12). The step 6 and step 7 page ended low and the next step started a new page. The page count went from 11 to 12.
+- All four findings are wrong output by the brief (a step heading cut from its first line, a blank page).
+
+## Step 5: the one fix round (real packages, outside the repository)
+
+- Old packages copied first to `~/Desktop/handoff/math-p3-b1/package-before-review/mNN-p4t.json` (and the old slot lists to `mNN-p4t.txt`), for NN 11, 12, 13, 14. They are kept.
+- Trial renders ran in scratch (`~/.cache/math-reprint/trial/<variant>/`, never in the handoff folder): 10 variants A to J, each in one heavy-run job. Variants A to H came before the handoff compile. Variants I and J came after it, for the open label of step 4. The final package text equals the scratch text of the chosen variants byte for byte (`pkg_equals_scratch_final: yes`).
+- Method: shorten or lengthen a body line so that a page break falls between steps. The tag map, the step order, the 12 steps and the 113 slots are unchanged. 0 `th` field was edited. Every edit is ASCII English.
+- Changes (labels only; the path names the step and the item):
+
+| Lesson | Strings changed | Where |
+|---|---|---|
+| 11 | 1 | step 1 item 3 text: 1 sentence added (push the step 2 heading to page 2) |
+| 12 | 2 | step 1 item 1 text: 1 sentence added; step 6 problem: reworded to one line (the blank page) |
+| 13 | 4 | step 1 item 3 text: 2 sentences added; step 5 item 10 prompt: 1 sentence added; step 7 claim frame: reworded to one line; step 9 rule 1: reworded to one line |
+| 14 | 4 | step 1 item 1 text: 2 sentences added; step 5 item 10 prompt: 2 sentences added; step 7 reasoning frame: reworded to one line; step 9 rule 1: reworded to one line |
+
+- Every changed sentence holds 12 words or fewer, every imperative 10 or fewer (read by script before the package entered the folder, then by `LANGUAGE_AUDIT`). Every changed answer reference, reason and number stays correct: no item answer, no option and no number of the check, practice or challenge items changed.
+- Package sha256 and bytes, old to new:
+
+| Lesson | Old package sha256 | New package sha256 | New bytes |
+|---|---|---|---|
+| 11 | d02cacf65fd9b450b32f573dbabee38a77b14306c416caa8c9f5d958b8a3ecbd | c2939bb62bea438b7c2f797b923425129d2727579d66a0327770ec6c4982ea30 | 26971 |
+| 12 | 706aa45a840ec0424c2cd095270b5a187759e0bd0266b6f5194f4062423c0ee1 | f28c615f32be7f72db9fe2cba2459bb61cb134ca8afe42f002ef48bb7e668d63 | 26579 |
+| 13 | 1c15bb20ba3429fd91966ea0318a3277d33fb872035c14fa0163cdbcf8554cd6 | f41cca9ee7749da450935e3062e05b204447809a6e0cefd5c0e68b3b96b74a10 | 26685 |
+| 14 | c26e77154ae919d4a719205d45667d586f7341d11d7e14b23ceea330757bc5d6 | 2dcbf4102b79bda590376f8caebb06cc7a4d9ca59afa9d3f4577be2a1b211aa4 | 26954 |
+
+- `LANGUAGE_AUDIT` (scratch folder with that package alone, one run for each lesson): `sentences_over_limit: 0`, `imperatives_over_limit: 0`, `choices_over_limit: 0`, exit 0, for lessons 11, 12, 13, 14.
+- `DUPLICATE_AUDIT` (whole folder, run on a scratch copy before the change and on the real folder after): `duplicate_whole_values: 0`, `duplicate_sentence_runs_4plus: 0`, `fixed_frames_listed: 4`, exit 0.
+- `PACKAGE_CHECK` (the new packages; this also proves that the package is the one that was printed): lessons 11, 12, 13, 14 each exit 0, `steps: 12`, `unknown_ids: 0`, `thai_chars: 0`, `slots: 113`, `fails: 0`, `warns: 4` (the 4 fixed style rows), `result: pass`.
+- `RELEASE_VERIFY`: exit 0, `nodes_release: 84`, `nodes_snapshot: 84`, the two sha256 values equal.
+- `SLOT_LIST`: exit 0 for all 4; `slots/m11.txt` to `slots/m14.txt` rewritten; each holds 113 lines (equal to the `slots` label) and 0 non-ASCII bytes.
+- `PACKAGE_PATHS`: `package_exists: yes` and `package_tracked: 0` for all 4 (control on the track `metadata.json`: 1).
+- `INDICATOR_ORDER` on the whole folder (see step 6).
+
+## Step 2: PRINT_COMPILE after the fix (the handoff compile)
+
+One heavy-run job (`set -e`), the same script. Every command exited 0 for all 4 lessons: render, make-pdfx, make-pdfx --check (`All checks pass`), repeat. `port_3127_closed: yes`. The PDFs are in `~/Desktop/handoff/math-p3-b1/pdf/` (`Math-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf`), the Chrome PDFs and the repeat PDFs in `pdf/chrome/`. Labels come from `~/.cache/math-reprint/labels-mNN.mjs` (the lesson 14 label script, copied and adapted; integers parsed with anchored patterns).
+
+| Label | L11 | L12 | L13 | L14 |
+|---|---|---|---|---|
+| pages | 11 | 11 | 11 | 11 |
+| page_size_ok | yes | yes | yes | yes |
+| chrome_type3 | 0 | 0 | 0 | 0 |
+| pdfx_type3 | 0 | 0 | 0 | 0 |
+| pdfx_fonts_embedded | yes | yes | yes | yes |
+| make_pdfx_check_exit | 0 | 0 | 0 | 0 |
+| title_ok | yes | yes | yes | yes |
+| titles_found | 12 | 12 | 12 | 12 |
+| titles_in_order | yes | yes | yes | yes |
+| key_heading_count | 0 | 0 | 0 | 0 |
+| thai_chars | 0 | 0 | 0 | 0 |
+| pdf_node_ids | 0 | 0 | 0 | 0 |
+| printable_slots | 92 | 92 | 92 | 92 |
+| answer_reference_slots | 21 | 21 | 21 | 21 |
+| th_markers_equal_printable_slots (92 markers) | yes | yes | yes | yes |
+| repeat_text_equal | yes | yes | yes | yes |
+| repeat_pages_equal | yes | yes | yes | yes |
+| pdf_paths_in_repo | 0 | 0 | 0 | 0 |
+| port_3127_closed | yes | yes | yes | yes |
+| title_to_body_height_ratio | 1.30 | 1.30 | 1.30 | 1.30 |
+
+`PDF_PATHS`: `pdf_exists: yes`, `pdf_tracked: 0` for all 4 (control with the track name: 81). `find` of the repository for `Math-Advantage-P3-Book-1*`: 0.
+
+Old and new PDF/X-1a, per lesson:
+
+| Lesson | Old sha256 | Old pages | New sha256 | New bytes | New pages |
+|---|---|---|---|---|---|
+| 11 | 7cdc4f9498c3a24358d8fbd855327f497b4dfdee531e2e0f33cda92b6f5e761b | 11 | bd411f48be997c5aeb546f43095975e3b5249b75889a3f5f9935c38f2a804a8f | 429050 | 11 |
+| 12 | fb2c16b8fba0ee6d88996f71492cdc52592ca113856f06cf173080d3445dad22 | 11 | f4c24aa4e855767b930c12f74ced9c8e0c7f1eafe1330461b2ccf99b4f9179a4 | 427755 | 11 |
+| 13 | 9d4a8b9a205bc56dcc643bcd6b4e86187f182f5806204b36dcd2bf4559ca0c21 | 11 | 1e1cf869f10b6fb825d01fd624a29f35a3351292375a401bfe85ddaf8a7dc256 | 428197 | 11 |
+| 14 | 92d93f88535e4c45a07b5506d399aac49d7eac1d371ccbc2b5fa17ccc11bcfc7 | 11 | d1ef7a3a27e841103864dcea04e3262a207d9d0c61c51c84f0cf1b37860505bf | 427776 | 11 |
+
+## Step 3: comparison with the old PDF
+
+- `changed_pages` (per-page `pdftotext -layout` hash differs from the old PDF): lesson 11: 1 to 11; lesson 12: 1 to 11; lesson 13: 1 to 11; lesson 14: 1 to 11. No page is unchanged: the bigger title moves text on every page, and the fix text changed pages 1, 5, 6 and 9 in some lessons. New per-page hashes: `~/.cache/math-reprint/new-pagehash-N.txt`.
+- `title_to_body_height_ratio`: 1.30 for all 4 lessons (bounding box of the step 1 title words against the median word of page 1; expected 18 / 14 = 1.29). The step title is bigger than the body text.
+- `pages_gained_or_lost` against the old PDF: 0 for all 4 (lesson 12 went to 12 pages in the first compile and back to 11 after the fix).
+
+## Step 4: layout scan of the new PDFs (labels, no text)
+
+Scan method of the lesson 4 role (`analyze14.py`: heading at a page foot, orphan item label or hint, nearly blank page, equation, box, sequence, time, unit and amount splits) plus a foot and head classifier of my own (`feet.py`) for the first and last line of every page.
+
+| Label | L11 | L12 | L13 | L14 |
+|---|---|---|---|---|
+| blank_pages | 0 | 0 | 0 | 0 |
+| heading_at_page_foot | 0 | 0 | 0 | 0 |
+| orphan_item_label_or_hint (not an option) | 0 | 0 | 0 | 0 |
+| equation_box_sequence_splits | 0 | 0 (1 false positive, see below) | 0 | 0 |
+| amount_time_unit_splits | 0 | 0 | 0 | 0 |
+| orphan_option_label_page_foot | 1 | 1 | 1 | 1 |
+| lone_sign_or_equation_split | 0 | 0 | 0 | 0 |
+
+- `orphan_option_label_page_foot` (open, NOT fixed in this role): in all 4 lessons, step 8 (Check) item 3, option C: the label and its marker line are the last lines of page 7, and the option value is the first line of page 8. In the old PDF the whole item stood on page 7. The first lines of page 8 are then the value of option C, then the label of item 4. This is a layout defect of the 18 pt title. It is not one of the wrong-output classes of the brief (no blank page, `titles_found` is 12, no clipped text), and each lesson already used its one fix round. It stays a label.
+- Scratch-verified fix for the label above (not applied): variant J in `~/.cache/math-reprint/trial/J/` (packages `m11.json` to `m14.json`). Variant J changes, on top of the current packages, step 8 item 3 (lesson 11, 12) or item 1 (lesson 13, 14) to one line (saves 1 line on page 7) and one other check item on page 8 to 2 lines (so page 8 keeps its length and the step 9 heading does not split). Result in scratch: 11 pages, `titles_found: 12`, 0 flags, option C stands with its value on page 7, in all 4 lessons. J package sha256: lesson 11 6c10560cb81ca0c7851c276e8fbd5991a65eb30469d4a2521981a0e5f04ee8a2; lesson 12 30dc87de3b15e5675fe424058e43bad7c88b200fb88f0eda7f85b68647900075; lesson 13 d40d752b275dd9f2892a18d4a4ecb2d75c8f8ae1dbbce2cf3f856807779ffd55; lesson 14 ce4c22058b479b5628910cc6192799b14291e6094eb12dbea917466d97f64bff. Applying J needs a second fix round per lesson (copy, the package gates, one recompile). A trial that saved only the page 7 line (variant I) re-created the step 9 heading split at the foot of page 8, so the pair of edits is needed.
+- `false_positive` (lesson 12): the sequence scan prints 1 hit on page 7, an option value that is a list of numbers followed by the label of the next item on the next line. It is not a split of a sequence.
+- Page notes for the review role: page 1 ends with the warm-up picture and caption in all 4 lessons, and step 2 starts page 2; page 8 starts with the value of option C (see above); page 10 starts with step 10 item 3 in lessons 13 and 14; page 11 holds the reflection alone.
+- The Thai fill will change line lengths, so the page breaks need a new check at the Thai card.
+
+## Step 6: whole-folder checks
+
+- `INDICATOR_ORDER` on the whole folder (exit 0): `lesson: N indicator_order: ok` for N = 1 to 14, `indicator_order_result: pass`.
+- Thai code points (`LC_ALL=C.UTF-8 grep -rcP '[\x{0E00}-\x{0E7F}]'` over `package`, `slots`, `topics`): 0 files with a nonzero count. Thai in the 4 new PDFs (`pdftotext`): 0 each.
+- `git diff --stat 1faeab2b HEAD -- dashboard`: empty (HEAD 2f797c44 at the end of the compile). No file outside `measure/` changed in this role. This role changed no plan.md, tech-debt.md, lesson log, look-check file or log of another part.
+
+## LOG_COPY_SCAN (before the commit)
+
+- run: `python3 -I ~/.cache/math-p3-audit/log_copy_scan.py --packages ~/Desktop/handoff/math-p3-b1/package --roots measure/runs/math_p3_book1_lessons_2_14_20261207 measure/tracks/math_p3_book1_lessons_2_14_20261207 measure/tech-debt.md measure/lessons-learned.md`
+- log_copy_hits: 0
+- The final run is in the Guards section below (run after the last edit of this log).
+
+## Notes for the review roles
+
+- Read every page of lessons 11 to 14 again. The package text changed in the places of the fix table above, and every page moved.
+- Look at: the foot of page 1 (the step 2 heading must stand whole on page 2), the foot of page 5 and the head of page 6 (lessons 13, 14), page 6 to page 7 (lesson 12, no blank page), page 9 to page 10 (the challenge items, lessons 13, 14), and the page 7 to page 8 break of step 8 (the open `orphan_option_label_page_foot` label).
+- New files in the repository: this log only. Files outside the repository (all untracked, all in `~/Desktop/handoff/math-p3-b1/`): the 4 new packages `package/m11.json` to `m14.json`, the 4 slot lists, the 4 new PDF/X-1a files, the 8 Chrome PDFs of `pdf/chrome/`, the 4 old PDF/X-1a copies in `pdf/before-title-fix/`, and the 8 old package and slot copies `package-before-review/m1N-p4t.*`. Scratch work is in `~/.cache/math-reprint/`.
+- No look verdict is given by this role. Nothing was published, pushed or generated with paid tools.
+- Facts changed (company-facing): none.
+
+## Guards (staged file, before the commit)
+
+- THAI_GREP (staged form on this log): exit 1, no output; control on the Primary template: count 1
+- node-id guards (the real-id ERE and the lookahead pattern, staged form): exit 1 and exit 1, no output
+- release title and leak probes (`math-th-primary-2026`, `math.standard.`, `th-primary`, staged form): exit 1, no output; the lesson titles and the long package strings do not appear in this log
+- LOG_COPY_SCAN after the last edit of the log: `log_copy_files_scanned: 85`, `log_copy_hits: 0`, `log_copy_fixed_frames: 0`
+- staged files: 1 (this log). Files outside `measure/` changed by this role: 0. plan.md, tech-debt.md, the lesson logs and the look check files: not touched.
+- Non-ASCII characters in this log: 0
+
+## MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: done
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: see git log
+tests_run: PRINT_COMPILE (first compile: 4 lessons exit 0, titles_found 11, 11, 10, 10 of 12, one blank page in lesson 12; after the one fix round: 4 lessons exit 0, 11 pages each, every plan and strategy label holds, titles_found 12, titles_in_order yes, thai_chars 0, pdf_node_ids 0, th markers 92 equal to printable slots 92, repeat_text_equal yes, repeat_pages_equal yes, pdf_paths_in_repo 0, port_3127_closed yes); PACKAGE_CHECK (exit 0, steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 4, pass, for 11 to 14); RELEASE_VERIFY exit 0; SLOT_LIST (113 lines each, rewritten); PACKAGE_PATHS and PDF_PATHS (exists yes, tracked 0, controls 1 and 81); LANGUAGE_AUDIT on scratch folders (0, 0, 0 for each lesson); DUPLICATE_AUDIT (0, 0, frames 4); INDICATOR_ORDER on the whole folder (lessons 1 to 14 ok, pass); Thai counts of package, slots, topics (0 nonzero files) and of the 4 PDFs (0); title_to_body_height_ratio 1.30 for each lesson; layout scan; LOG_COPY_SCAN (log_copy_hits: 0); staged Thai, node-id and release title guards (exit 1, no output)
+files_changed: measure/runs/math_p3_book1_lessons_2_14_20261207/jr-green-p4-reprint-11-14-1faeab2b.log (the only repository file). Outside the repository (untracked, in ~/Desktop/handoff/math-p3-b1/): package/m11.json to m14.json (changed), slots/m11.txt to m14.txt (rewritten), the 4 PDF/X-1a files and 8 Chrome PDFs (rewritten), pdf/before-title-fix/ copies of the 4 old PDFs, package-before-review/m11-p4t.* to m14-p4t.* (old package and slot copies)
+plan_updates: none
+known_failures: Open layout label in all 4 lessons: step 8 (Check) item 3, option C, label and marker at the foot of page 7 with the value on page 8 (not one of the wrong-output classes, and the one fix round per lesson is used). A scratch-verified fix exists (variant J, packages in ~/.cache/math-reprint/trial/J/, sha256 in the log): it needs a second fix round per lesson. Default: leave it as a note for the look check unless the orchestrator orders the second round.
+handoff: Reprint of lessons 11 to 14 after the 18 pt title fix (part 11-14 of 3). phase_base_sha 9d163f59c10f0ccf678e834edf2ea058b53196a5; role_base_sha 1faeab2b; dashboard unchanged since (git diff --stat empty). Wrong output found and fixed in the one fix round (heading split at the foot of page 1 in all 4, heading split at the foot of page 5 and challenge item label at the foot of page 9 in lessons 13 and 14, a blank page 7 in lesson 12); the fix is a text change in the 4 real packages (old copies kept as m1N-p4t). Per lesson, old PDF sha256 to new PDF sha256, old pages to new pages, changed pages, package sha256 old to new: L11 7cdc4f94...5e761b to bd411f48be997c5aeb546f43095975e3b5249b75889a3f5f9935c38f2a804a8f, 11 to 11, changed 1 to 11, package d02cacf6...bd to c2939bb62bea438b7c2f797b923425129d2727579d66a0327770ec6c4982ea30. L12 fb2c16b8...dad22 to f4c24aa4e855767b930c12f74ced9c8e0c7f1eafe1330461b2ccf99b4f9179a4, 11 to 11, changed 1 to 11, package 706aa45a...ee1 to f28c615f32be7f72db9fe2cba2459bb61cb134ca8afe42f002ef48bb7e668d63. L13 9d4a8b9a...a0ca21 to 1e1cf869f10b6fb825d01fd624a29f35a3351292375a401bfe85ddaf8a7dc256, 11 to 11, changed 1 to 11, package 1c15bb20...cd6 to f41cca9ee7749da450935e3062e05b204447809a6e0cefd5c0e68b3b96b74a10. L14 92d93f88...bcfc7 to d1ef7a3a27e841103864dcea04e3262a207d9d0c61c51c84f0cf1b37860505bf, 11 to 11, changed 1 to 11, package c26e7715...5d6 to 2dcbf4102b79bda590376f8caebb06cc7a4d9ca59afa9d3f4577be2a1b211aa4 (full hashes in the log tables). Layout labels (new PDFs): blank_pages 0, heading_at_page_foot 0, orphan item labels other than options 0, equation, box, sequence, time, unit and amount splits 0 (one false positive in lesson 12), pages gained or lost 0; open: orphan_option_label_page_foot 1 in each lesson (page 7 to page 8, step 8 item 3). title_to_body_height_ratio 1.30 in all 4 lessons. Step 6: indicator_order ok for lessons 1 to 14, indicator_order_result pass; Thai count of package, slots and topics 0. PACKAGE_CHECK for 11 to 14: exit 0, 0 FAIL, the four fixed warns, 113 slots. No look verdict given; the review role reads every page again. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
