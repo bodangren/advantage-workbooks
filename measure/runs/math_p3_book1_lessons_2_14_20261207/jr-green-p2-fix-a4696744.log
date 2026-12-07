@@ -1,0 +1,177 @@
+# Content review fix round, Phase 2 (lessons 2 to 6): Math Advantage P3 Book 1
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 2: Lessons 2 to 6 [phase_base_sha: 4e095dd4]
+role: jr-green on route claude-agent/sonnet#high (family claude, route run_id 8965)
+phase_base_sha: 4e095dd417746bded957e86e1c852ed5f601fff5
+role_base_sha: a469674495131cd8ab6b8f14f00fa7388e786c26 (git rev-parse HEAD at the start equals it; 0 moved commits)
+findings_source: measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p2.json and review-content-p2.log (read only, not edited, not staged)
+look_verdict: none (the content review role of the phase reads every page of lessons 4 and 5 again)
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: provisional (the final block at the end of this log replaces it)
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 2: Lessons 2 to 6 [phase_base_sha: 4e095dd4]
+commits: pending
+tests_run: pending
+files_changed: pending
+plan_updates: pending
+known_failures: none known at this point
+dispositions: F1=FIX; F2=FIX; F3=DEBT; F4=FIX; F5=FIX; F6=FIX; F7=FIX
+handoff: pending
+END_MEASURE_AGENT_RESULT
+
+## Start
+
+- git status --short read first. Dirty paths of other owners (primary_v2_look, storytime_*, green-s5g7-manifest, video render script, dashboard/AGENTS.md, dashboard/raw.json, root --help and -.png) and the untracked review-content-p2 and look-check-lesson files: not touched, not staged.
+- plan.md: the task "The content review fix round of lessons 2 to 6" marked [~] before any file outside measure/ changed.
+- Old packages, old slot lists and old PDFs copied first to ~/Desktop/handoff/math-p3-b1/package-before-review/ and ~/Desktop/handoff/math-p3-b1/pdf/before-review/ (outside the repository).
+- The packages were edited by a scratch script outside the repository (~/.cache/math-p3-fix/apply_edits.py). Each edit asserted its old value first. The JSON format of the packages is unchanged (indent 2, final newline).
+- 1 scratch trial render of both packages under ~/.cache/math-p3-fix/trial before the real packages changed: 11 pages each and the layout held; the final handoff compile equals the trial text (checked, equal).
+
+## Fixes by finding (labels only)
+
+- F1 [Blocker] lesson 4, step 10 (challenge), item 3: redesigned. The item holds 2 same-size bars with different part counts and an equal colored count in each bar. The colored count is not above either part count. The answer reference, its reason and both Thai hints (puzzle and answer) now agree. The reason compares two fractions that share one numerator, and the numerator stays inside both denominators. The old item text said all parts of both bars are colored (both bars show the whole), so its answer reference was wrong.
+- F2 [Major] lesson 4, step 10, item 1: one clue sentence added. It states the numerator limit in plain words. Sentences of the item: 3, 8, 6, 5, 4 words. Exact-fraction enumeration: solutions inside the limit 1; without the limit 3. The answer reference is unchanged and unique.
+- F3 [Major] lessons 3 and 4, fraction print: DEBT. The words top number and bottom number (key words, learn text and Thai hints of lessons 3 and 4) describe a stacked print. The print is one line with a slash. A short wording change would reach lesson 3 (outside the 2 lessons of this round), 3 key-word hints and many steps, and would make the two lessons use different words. The renderer stays frozen. The finding goes to measure/tech-debt.md as a debt row for a stacked fraction in the renderer, or one wording change across lessons 3 and 4 in a later round.
+- F4 [Major] lesson 5, step 3 (learn), paragraph 3: the 2 equations after the Look lines now start with the words Then add and Then subtract. After the trial render, no box sign and no equation breaks across a line on page 3 (the box sign stays whole in all 4 paragraphs and the worked example). A line break still falls inside a phrase (between 2 words) but never inside a sign or an equation. Paragraph words: 59 (inside 35 to 60). Sentence lengths 9, 10, 8, 7, 10, 8, 7 words.
+- F4 and F11 part, lesson 5, step 2, key word 2: the definition was shortened so the example equation fits one line (it broke after a sign before). The Thai hint of the word was changed to match the shorter definition. No other key word changed. F11 stays open for lesson 6 pages 3 and 8.
+- F5 [Major] lesson 5, step 10 (challenge), item 3: the Thai hint now names the role of the puzzle (an unknown in a subtraction sentence). It names no value and no answer.
+- F6 [Major] lesson 5, step 8 (check), item 6: the Thai hint now names the role of the question (a box question, no value). It names no value and no answer.
+- F7 [Major] lesson 5, step 9 (play), item 1: the 12-word instruction with two ideas is split into 2 sentences of 4 and 7 words. The other sentences of the item: 3, 10, 5 words.
+- Other Thai hints re-read for the same defect (those of the items touched, and every hint of lesson 4 step 10): 0 value or answer named in a printable hint. The answer-reference hints of lesson 4 step 10 name the answer on purpose (answer slots are not printed).
+- Findings left open for measure/tech-debt.md: F3 (debt), F8, F10, F12, F13, F14, F15, F16, F17, F18, F19 (all Nit except F3), and F11 for lesson 6. F9 part (lesson 4 step 10 item 3 stative form) went away with the F1 rewrite; its other parts stay open. F14: the rule text of lesson 5 paragraph 3 was not changed in meaning, so F14 stays open.
+
+## answers_logic_checked (lesson 4, every graded item)
+
+Each item text was read against its answer reference as a child would read it, then recomputed with exact fractions by script (a script cannot catch a false statement in the text; the reading step did the logic).
+
+- step 4 (try-together): answers_logic_checked: 3 of 3
+- step 5 (practice): answers_logic_checked: 10 of 10
+- step 6 (read-the-problem): answers_logic_checked: 1 of 1
+- step 7 (explain-your-thinking, model answer): answers_logic_checked: 1 of 1
+- step 8 (check): answers_logic_checked: 6 of 6 (each item holds exactly one right option; checked by script and by reading)
+- step 10 (challenge): answers_logic_checked: 3 of 3 (item 1 unique inside the row limit; item 2 unique; item 3 new and unique)
+- step 11 (language questions, model answers): answers_logic_checked: 3 of 3
+- answers_logic_checked: 27 of 27 (24 graded items by script and by reading, and 3 model answers by reading)
+- answers_wrong: 0
+- steps 1, 2, 3, 9 and 12 (no graded item): text read for a false statement or a statement outside the row: 0 found
+- other_defects_found_lesson_4: 0 new. The known game-rule gap (a 2 to 2 tie in step 9) stays in F16 (Nit).
+- lesson 5 re-check (same fix round, graded items): 24 of 24 recomputed by script (exact integers; the check items hold 1 right option each) and the 3 model answers read again. answers_wrong: 0
+
+## Audits after the edits
+
+- LANGUAGE_AUDIT, real folder: sentences_over_limit: 3 (all 3 in m01.json, open finding F-P1-LANG-1), imperatives_over_limit: 0, choices_over_limit: 0, exit 1 (the 3 hits are lesson 1, unchanged).
+- LANGUAGE_AUDIT, scratch folder with only the changed package, run twice: ~/.cache/math-p3-fix/scratch-only04 (m04.json alone) sentences_over_limit: 0, imperatives_over_limit: 0, choices_over_limit: 0, exit 0; ~/.cache/math-p3-fix/scratch-only05 (m05.json alone) 0, 0, 0, exit 0.
+- Extra manual limit check (the audit does not test the text field of an item as an instruction): every new or changed sentence is 12 words or fewer and every new imperative is 10 words or fewer. 0 over.
+- DUPLICATE_AUDIT, whole folder: duplicate_whole_values: 0, duplicate_sentence_runs_4plus: 0, fixed_frames_listed: 4 (warm-up, try-together, challenge, lesson-reflection prompts; count 6 each).
+
+## Package checks (final packages)
+
+- INDICATOR_ORDER (first run, after the edits): exit 0, lesson: 4 indicator_order: ok, lesson: 5 indicator_order: ok, indicator_order_result: pass (lessons 1 to 6 all ok).
+- PACKAGE_CHECK lesson 4: exit 0, steps: 12, unknown_ids: 0, thai_chars: 0, slots: 113, fails: 0, warns: 4, result: pass.
+- PACKAGE_CHECK lesson 5: exit 0, steps: 12, unknown_ids: 0, thai_chars: 0, slots: 113, fails: 0, warns: 4, result: pass.
+- warn_rows (both lessons): style-match, style-fill, style-order, style-numbering (the 4 fixed not-applicable rows of debt item M1); 0 other style rows warn.
+- RELEASE_VERIFY: exit 0, nodes_release: 84, nodes_snapshot: 84, sha256 ok, ids ok, label_check ok, result: ok.
+- PACKAGE_PATHS: lesson 4: package_exists: yes, package_bytes: 26747, package_tracked: 0; lesson 5: package_exists: yes, package_bytes: 26169, package_tracked: 0. A repository ls-files probe for m04.json and m05.json: 0. Control probe on the track metadata file: 1.
+- SLOT_LIST: rewritten ~/Desktop/handoff/math-p3-b1/slots/m04.txt and m05.txt, exit 0 for both. slot_list_lines: 113 and 113 (equal the slots label). slots_independent: 113 and 113. non-ASCII bytes 0 and 0. Thai code points 0 and 0.
+- handoff folder Thai counts (package folder and slots folder, every file): total 0.
+- INDICATOR_ORDER (again, as the gate of this step): exit 0, lesson: 4 indicator_order: ok, lesson: 5 indicator_order: ok, indicator_order_result: pass.
+
+## PRINT_COMPILE (one heavy-run job for both lessons, ~/.cache/math-p3-fix/run-print-fix.sh; Ghostscript with TMPDIR=/tmp)
+
+port_3127_before_open: 0. port_3127_after_close: 0 (port_3127_closed: yes).
+
+### Lesson 4
+
+- pages: 11, pages_pdfx: 11, pages_repeat: 11
+- page_size_ok: yes (11 of 11 pages)
+- chrome_type3: 0, pdfx_type3: 0, pdfx_fonts_embedded: yes
+- make_pdfx_check_exit: 0
+- title_ok: yes
+- titles_found: 12, titles_in_order: yes
+- key_heading_count: 0
+- thai_chars: 0
+- pdf_node_ids: 0
+- answer_reference_slots: 21, printable_slots: 92
+- th_markers_pdf: 92, th_markers_equal_printable_slots: yes
+- repeat_text_equal: yes, repeat_pages_equal: yes
+- pdf_paths_in_repo: 0
+- port_3127_closed: yes
+- layout scan on the first compile (the trial text equals the final text): headings at a page foot 0, orphan item labels 0, blank pages 0. Page 10 keeps the double rule above the step 11 heading (the write space of step 10 on page 10, as before the fix; known note F12).
+
+### Lesson 5
+
+- pages: 11, pages_pdfx: 11, pages_repeat: 11
+- page_size_ok: yes (11 of 11 pages)
+- chrome_type3: 0, pdfx_type3: 0, pdfx_fonts_embedded: yes
+- make_pdfx_check_exit: 0
+- title_ok: yes
+- titles_found: 12, titles_in_order: yes
+- key_heading_count: 0
+- thai_chars: 0
+- pdf_node_ids: 0
+- answer_reference_slots: 21, printable_slots: 92
+- th_markers_pdf: 92, th_markers_equal_printable_slots: yes
+- repeat_text_equal: yes, repeat_pages_equal: yes
+- pdf_paths_in_repo: 0
+- port_3127_closed: yes
+- layout scan on the first compile (the trial text equals the final text): headings at a page foot 0, blank pages 0, orphan item labels 0 (the scan flags the option values at the foot of pages 7 and 8 as labels; they are the last option of an item and these pages kept their structure; page 7 text is unchanged). Challenge item 3 stays alone at the head of page 10 and check item 4 at the head of page 8 (known notes F12, unchanged by this round).
+- no trial tuning was needed beyond the first trial: 1 scratch trial render of both packages (~/.cache/math-p3-fix/trial), then the handoff compile.
+
+## Hashes, pages and changed pages
+
+| item | old sha256 | new sha256 |
+|---|---|---|
+| package lesson 4 | 8e1a3ec5ea2570f9b07e6898c9e109faee842def33a56b239f77ce841765a7f1 | 6c46f91ba24fef01b0991b2bcd0eb90ca6ee723c901e9bbf3de20395d532f21a |
+| package lesson 5 | e831d7871e282425920f6d3f358f341403611ee23aa095f261cc30c720a00ab3 | 716c87c2a3c99babc5e4498436b37730f4fb948d50c181aa03c87f5a0f996cad |
+| PDF/X lesson 4 | 0539852d8e618b76d0ab9b27fb58eadb1e7cf98791486738c299db04103f241c | 669ec134d6c76cc1df856d2e461a2e6d326f858f55f9189b1a545cdd8a13b9c7 |
+| PDF/X lesson 5 | 4efa7a8a99e1ebb24ca320da0300889e8e55aaeaec988b8661909b0f05579e1e | 7fc7993f9e0dbc0d56f30b2f4095b4f9c09508ef397eb207a50d567878be4e6c |
+| Chrome PDF lesson 4 | f6215a3195b0ecc26201e75510ca81fedff7944b28faec54071e87c0863b9b25 | a5cabccd64df73423a1cff83b49fc177ef021207e73e0b4b78a7be03aec04029 |
+| Chrome PDF lesson 5 | 1a669cebceca8223076566f99e1e426356dd03e9410a66f25d4933bd8e3933c9 | 77b8c7ec83a32f259c2ba8097d62da2c059abf0daeeb39e3e03a88e3be90ee1d |
+| slot list lesson 4 | 2ba0755effd5cc4a28c46feab9f4d9b4931a3c83b2eba7204e233964a66028a0 | daf095e40586bf3b64daf8066b0296221f452a4bfe76cd25f04de3ee56056799 |
+| slot list lesson 5 | ed50ce9ebad3cf2df59bc2bccb78312768cc9e3e274fdc2156dcac2d031dae74 | 7f8ee0e1079b65c892ff972054f2aea147ec464a25f04dccc9cb4544786a470a |
+
+- pdf_bytes new: lesson 4: 428383; lesson 5: 427298.
+- pages old and new: lesson 4: 11 and 11; lesson 5: 11 and 11.
+- changed_pages (per-page text hashes, old PDF in ~/Desktop/handoff/math-p3-b1/pdf/before-review/ against the new PDF, PDF/X and Chrome agree): lesson 4: page 9 (step 10 items 1 and 3; step 9 stays on the page). Unchanged: pages 1 to 8, 10 and 11. Lesson 5: pages 2 (step 2, key word 2 and its hint), 3 (step 3, paragraph 3), 8 (step 8, item 6 hint), 9 (step 9 item 1) and 10 (step 10 item 3 hint). Unchanged: pages 1, 4, 5, 6, 7 and 11.
+- The page images of the changed pages were looked at in the trial render (lesson 4 pages 9 and 10; lesson 5 pages 2, 3, 8, 9 and 10) to check the layout only. No look verdict is given.
+- PDF_PATHS: lesson 4: pdf_exists: yes, pdf_bytes: 428383, pdf_tracked: 0; lesson 5: pdf_exists: yes, pdf_bytes: 427298, pdf_tracked: 0. Control probe with the track folder name: 24 (above 0).
+
+## Guards before the commit
+
+- LOG_COPY_SCAN (run before the commit, over the runs and track folders and the memory files): log_copy_files_scanned: 38, log_copy_hits: 0, log_copy_fixed_frames: 0. The first scan found 1 hit (4 lines of this log held a run of 6 or more words from a package string); the lines were reworded and the scan ran again.
+- THAI_GREP on the staged files (the plan path list): exit 1, no output. Control on the primary template: count 1. Handoff folder Thai counts (package, topics, slots): nonzero_files: 0.
+- RELEASE_LEAK_CHECK, first clause (staged): exit 1, no output. Tracked files under content/math and content-internal: 0.
+- RELEASE_LEAK_CHECK, second clause: track_files: 25 (above 0). Staged node id pattern, ERE: exit 1, no output. Staged node id pattern, lookahead: exit 1, no output. Controls: lookahead pattern on the math fixtures file 7; th-primary pattern on the archived lesson 1 spec 6.
+- SCHEMA_DIFF_GUARD and LOOK_CONTRACT_GUARD: files changed under dashboard/ since the phase base: 0 (schema_diff_files: 0, look_contract_files_changed: 0).
+- Staged files: this log and plan.md of the track only. 0 Thai code points in this log (non-ASCII bytes 0).
+
+## Process notes
+
+- The renderer files, the schema file and the Math look contract files hold no diff: this round changed no file under dashboard/.
+- The packages, slot lists, PDFs and old copies stay in ~/Desktop/handoff/math-p3-b1/. No tracked file holds them. Nothing was published or pushed. No paid generation. No Thai text written.
+- The generator scripts of the lessons (~/.cache/math-p3-p2/build_m04.py and build_m05.py) are now older than the packages. The packages are the source of truth.
+- Facts changed (company-facing): none.
+
+## Closing labels
+
+- blocking_found_before_round: 1 (F1); blocking_open_after_round: 0 by this role's checks, to be confirmed by the content review role after it reads every page of lessons 4 and 5.
+- findings_fixed: F1, F2, F4, F5, F6, F7. findings_left_open: F3 (debt), F8 to F19 (Nit), F11 for lesson 6.
+- Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 2: Lessons 2 to 6 [phase_base_sha: 4e095dd4]
+commits: commit 1 (plan.md and this log; subject: measure(fix): math P3 Phase 2 content review fixes to the real packages (track_id: math_p3_book1_lessons_2_14_20261207)) and commit 2 (plan.md only; appends the Records commit and Fix commit sha to the first line of the task). The shas are on the task line of plan.md and in the final message, because a commit cannot hold its own sha.
+tests_run: LANGUAGE_AUDIT (real folder: 3 hits, all in lesson 1; scratch folders with m04 only and m05 only: 0, 0, 0); DUPLICATE_AUDIT (0, 0, frames 4); INDICATOR_ORDER twice (lessons 4 and 5 ok, result pass); PACKAGE_CHECK lessons 4 and 5 (exit 0, fails 0, warns 4, slots 113); RELEASE_VERIFY (ok); PACKAGE_PATHS (package_tracked 0); SLOT_LIST (113 lines each); PRINT_COMPILE lessons 4 and 5 (11 pages each, every label as the plan row, port 3127 closed); PDF_PATHS (pdf_tracked 0); LOG_COPY_SCAN (log_copy_hits 0); exact-fraction and integer answer scripts (lesson 4: 24 of 24 graded items; lesson 5: 24 of 24); THAI_GREP, RELEASE_LEAK_CHECK, SCHEMA_DIFF_GUARD and LOOK_CONTRACT_GUARD on the staged files (all as expected, with controls)
+files_changed: measure/runs/math_p3_book1_lessons_2_14_20261207/jr-green-p2-fix-a4696744.log, measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md. Outside the repository: ~/Desktop/handoff/math-p3-b1/package/m04.json, package/m05.json, slots/m04.txt, slots/m05.txt, pdf/Math-Advantage-P3-Book-1-Lesson-4_PDFX-1a.pdf, pdf/Math-Advantage-P3-Book-1-Lesson-5_PDFX-1a.pdf, pdf/chrome/m04.pdf, m04-repeat.pdf, m05.pdf, m05-repeat.pdf; old copies in package-before-review/ and pdf/before-review/
+plan_updates: the task "The content review fix round of lessons 2 to 6" went from [ ] to [~] to [x] with evidence on 4 indented lines; no other task line changed
+known_failures: none in this round. LANGUAGE_AUDIT on the whole folder still reports the 3 lesson 1 hits (F-P1-LANG-1, open since Phase 1). Open findings: F3 (debt) and the Nits F8 to F19. No look verdict given.
+dispositions: F1=FIX; F2=FIX; F3=DEBT; F4=FIX; F5=FIX; F6=FIX; F7=FIX
+handoff: Lesson 4 package sha256 6c46f91ba24fef01b0991b2bcd0eb90ca6ee723c901e9bbf3de20395d532f21a (old 8e1a3ec5ea2570f9b07e6898c9e109faee842def33a56b239f77ce841765a7f1); PDF/X sha256 669ec134d6c76cc1df856d2e461a2e6d326f858f55f9189b1a545cdd8a13b9c7 (old 0539852d8e618b76d0ab9b27fb58eadb1e7cf98791486738c299db04103f241c), 11 pages; changed_pages 9. Lesson 5 package sha256 716c87c2a3c99babc5e4498436b37730f4fb948d50c181aa03c87f5a0f996cad (old e831d7871e282425920f6d3f358f341403611ee23aa095f261cc30c720a00ab3); PDF/X sha256 7fc7993f9e0dbc0d56f30b2f4095b4f9c09508ef397eb207a50d567878be4e6c (old 4efa7a8a99e1ebb24ca320da0300889e8e55aaeaec988b8661909b0f05579e1e), 11 pages; changed_pages 2, 3, 8, 9, 10. Lessons 2, 3 and 6 unchanged. The content review role must read every page of lessons 4 and 5 again and write look-check-lesson-4.md and look-check-lesson-5.md again with changed_pages. Findings left open for measure/tech-debt.md: F3 (debt: stacked fraction print versus the words top and bottom, lessons 3 and 4), F8 to F19 (Nit), F11 for lesson 6. No push. No publication. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
