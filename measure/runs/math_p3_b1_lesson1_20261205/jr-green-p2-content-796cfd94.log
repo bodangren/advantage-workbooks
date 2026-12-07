@@ -113,17 +113,23 @@ Labels: `nodes_release: 84`, `nodes_snapshot: 84`, `sha256: ok`, `ids: ok`, `lab
 
 ## Commits
 
-Filled in at the end of the round (see the result block).
+| Commit | Subject | Paths |
+|---|---|---|
+| b20dd01172d09eec22b85c7af83ad1c7e415298c | measure(content): math P3 book 1 lesson 1 package and checks | `plan.md`, this log |
+| the plan-evidence commit that follows it | measure(content): record the records commit SHA in the plan (track_id: math_p3_b1_lesson1_20261205) | `plan.md`, this log |
+
+Final HEAD of this round: the plan-evidence commit (read `git log -1`).
+No push. No publish. No paid generation. No subagent.
 
 MEASURE_AGENT_RESULT
 role: jr-green
-status: pending
+status: complete
 track: math_p3_b1_lesson1_20261205
 phase: Phase 2: Lesson 1 in English with the Thai slots marked, the print and the look check [phase_base_sha: b4c42a13]
-commits: pending
-tests_run: pending
-files_changed: pending
-plan_updates: pending
-known_failures: pending
-handoff: pending
+commits: b20dd01172d09eec22b85c7af83ad1c7e415298c (content records: plan.md and this log); a second plan-evidence commit appends the records commit SHA to the two task lines
+tests_run: PACKAGE_CHECK exit 0 (steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 5, result pass); SLOT_LIST exit 0 (113 lines); RELEASE_VERIFY exit 0 (sha256 ok, ids ok, label_check ok); Thai counts 0 and 0; PACKAGE_PATHS 0 and 0; RELEASE_LEAK_CHECK second clause exit 1 (no hit) on the staged files
+files_changed: measure/tracks/math_p3_b1_lesson1_20261205/plan.md; measure/runs/math_p3_b1_lesson1_20261205/jr-green-p2-content-796cfd94.log; outside the repository: ~/Desktop/handoff/math-p3-b1/package/m01.json and ~/Desktop/handoff/math-p3-b1/slots/m01.txt
+plan_updates: Phase 2 task "Content of lesson 1" [x] and task "Run PACKAGE_CHECK, SLOT_LIST and RELEASE_VERIFY" [x], each with evidence and the records commit SHA. Tasks 5, 6 and 7 stay [ ].
+known_failures: none blocking. 5 warns: style-match, style-fill, style-order and style-numbering are fixed not-applicable rows; style-paragraphs warns because checks.ts reads the paragraph text under a key the Math schema does not hold (the 4 Learn paragraphs hold 37, 43, 40 and 37 words). Checker defect for measure/tech-debt.md in Phase 3.
+handoff: Package ~/Desktop/handoff/math-p3-b1/package/m01.json, sha256 fd35b7c67fd2e25c034d65d66d74c8ceb4b9589cd5ebc19f81d69b85e3f80454. Slot list ~/Desktop/handoff/math-p3-b1/slots/m01.txt, sha256 ef2ab429e90d89308df81aeebb7130f7595a9c16428e65e602c50f9a57fd2b0d, 113 slots. Warn rows: style-match, style-fill, style-order, style-numbering, style-paragraphs. Tag map changes: no process node tagged (the release names none); Key Words also tags the 2 linked vocabulary terms. Thai numerals cannot show in a 0-Thai-character package; the Thai card decides that form. Next round: PRINT_COMPILE (task 5), look check (task 6), Green gate (task 7). phase_base_sha b4c42a13; Green code commit 40826b77. Facts changed (company-facing): none
 END_MEASURE_AGENT_RESULT
