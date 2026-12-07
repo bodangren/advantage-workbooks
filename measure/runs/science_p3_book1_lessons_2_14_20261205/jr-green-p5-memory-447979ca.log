@@ -1,0 +1,83 @@
+# Jr Green role log: Phase 5, Project memory
+
+Role: jr-green. Route: opencode/tinsel-alpha-free (run 8766, family tinsel). Track: `science_p3_book1_lessons_2_14_20261205`. Role base: 447979ca. Phase base: c2eedb43.
+This log holds labels, counts and paths. It holds no lesson text and no node id.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pending
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: pending
+tests_run: pending
+files_changed: pending
+plan_updates: pending
+known_failures: pending
+handoff: pending
+END_MEASURE_AGENT_RESULT
+
+## 1. Steps run
+
+1. Verified HEAD with `git rev-parse HEAD`. HEAD was 447979ca. The role base matched.
+2. Ran the Thai filter first on every file to open. Each count printed 0. Files: tech-debt, lessons-learned, anti-patterns, spec, plan and test-strategy. Files: every log and look file in the run folder.
+3. Marked "Project memory" `[~]` in plan.md first. Then read the task text and the Science rows.
+4. Checked the working tree for this track. Other owners held dirty paths only. None was staged.
+5. Read the look checks and the phase logs. Confirmed notes counts, duplicate findings and content findings. Confirmed F-08, F-09 and F-V1 in the logs.
+6. Merged tech findings 1 to 9 into the existing Science row. The row is line 48 of tech-debt.md. The merge sits in the Notes cell.
+7. Merged lesson findings a to g into the existing Science row. The row is line 36 of lessons-learned.md.
+8. Deleted no row. Each merge kept the row count unchanged. Each file stays at 50 lines.
+9. Marked the task `[x]` in plan.md. The first line ends with the phase base commit. Evidence lines hold counts, Thai count and log path.
+10. No code file changed. No lesson file was opened. Nothing was pushed or published.
+
+## 2. Findings recorded
+
+Tech-debt, in the Science row notes:
+
+1. Look notes lessons 1 to 14: 8 to 14 notes per lesson. Files `look-check-lesson-N.md` in the run folder. Kinds: split items, orphan headings, tight write areas, crowded pages and empty space.
+2. F-08: step 12 prompt 3 splits across pages. Fix: `break-inside: avoid` on `.reflect-line`. F-09: no printed step shows the 15 pt subtitle. No partial uses `.step-subtitle`. The 12 step partials sat outside the Phase 2 write set.
+3. F-V1: the order check accepts a wrong file number. A Red row must pin the numbers.
+4. F-P3-DUP-1 and F-P4-DUP-2: 27 repeats in lessons 1 to 10. No repeat above 10 words. Lessons 12 and 13 hold fixed-frame repeats. Fix later with one shared-frame list.
+5. F-P4-LANG-1: lesson 6 safety line holds 11 words. F-P4-REP-1: lesson 6 step 8 frame equals lesson 5 frame. The review pass decides any fix.
+6. Steps 5 and 10 hold no write-in rows. A step 10 write area needs a shape change.
+7. Lesson 11 note N-11 needs a bright lamp in materials. Lesson 13 step 8 count holds for the named set only.
+8. Tag map differs by lesson from release terms. Steps 5, 6, 8 and 10 carry the indicator conditionally.
+9. Phase 2 and later headings lack checkpoint SHAs. The Phase Completion protocol did not run.
+
+Lessons-learned, in the Science and Math row:
+
+a. A lesson print needs a new-look phase first. Science printed the old look until Phase 2.
+b. Run `INDICATOR_ORDER` right after each package. Lesson 6 first wrote line 5 by mistake.
+c. Audit duplicates across every English field. Include whole values and sentence repeats.
+d. A count answer needs the named set in materials and student text.
+e. Claude plans exceeded weekly pace throughout. Lesson tasks used a smaller Claude fallback model.
+f. List amended rows for older test changes. Keep one ruling for stray row RN14.
+g. Put final result blocks inside log files. Role gates read files, not chat replies.
+
+## 3. Gate results
+
+- Line counts: `measure/tech-debt.md` 50 lines. `measure/lessons-learned.md` 50 lines.
+- Thai filter first: 0 on every file opened.
+- Thai grep on the work tree: exit 1, no output. Scope: both memory files and the track folder.
+- Sentence check: every new sentence holds fewer than 13 words.
+- Cached Thai grep: runs after staging, before commit 1. Result recorded below.
+- No product code changed. Project tests did not rerun.
+
+Cached Thai grep result: exit 1, no output. Command form: `git grep --cached` right after `git grep`.
+
+## 4. Commit record
+
+- Commit 1: tech-debt.md, lessons-learned.md, plan.md and this log. Subject names this track. Its sha is reported in the final message.
+- Commit 2: appends the Records commit sha to the first line of the task. The sha is the sha of commit 1.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: Commit 1 holds measure/tech-debt.md, measure/lessons-learned.md, measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md and this log. Commit 2 appends the Records commit sha to the first line of the Project memory task in plan.md. Both shas are reported in the final message of this role.
+tests_run: Thai filter first printed 0 on every file opened. wc -l printed 50 for measure/tech-debt.md and 50 for measure/lessons-learned.md. Thai git grep on the work tree exited 1 with no output. Thai git grep --cached on the staged files exited 1 with no output. Sentence check: every new sentence holds fewer than 13 words. No product code changed, so project tests did not rerun.
+files_changed: measure/tech-debt.md (modified, Science row notes merged); measure/lessons-learned.md (modified, Science and Math row merged); measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md (modified, Project memory [x]); measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p5-memory-447979ca.log (new). No file of another owner was staged.
+plan_updates: Project memory [x] in commit 1; first line ends with Phase base commit: c2eedb43; evidence lines hold line counts 50 and 50, Thai count 0 and the log path. Commit 2 appends Records commit with the sha of commit 1 to the first line.
+known_failures: none blocking. Recorded findings stay open in tech-debt.md: look notes lessons 1 to 14, F-08, F-09, F-V1, F-P3-DUP-1, F-P4-DUP-2, F-P4-LANG-1, F-P4-REP-1, step 5 and 10 write rows, lesson 11 and 13 look notes, tag map rule and missing checkpoint SHAs. No routed finding. No Thai text written.
+handoff: final HEAD is the HEAD after commit 2 (reported in the final message). Line counts: tech-debt.md 50, lessons-learned.md 50. Thai characters 0. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
