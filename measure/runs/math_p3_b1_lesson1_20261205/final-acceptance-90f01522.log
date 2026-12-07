@@ -1,0 +1,52 @@
+Final acceptance log, track math_p3_b1_lesson1_20261205, audited HEAD 90f0152276bba4c7b1c200768b6158a0137cb040.
+Route: claude-agent/sonnet#xhigh. Result file: measure/runs/math_p3_b1_lesson1_20261205/final-acceptance-90f01522.json.
+This log holds labels, counts, hashes and paths only. It holds no lesson text, no real node id, no release title and 0 Thai.
+
+Provenance
+- track_base_sha 278a77e1. role_base_sha 90f01522. audited_head_sha 90f01522. current HEAD 90f01522 (checked at the start and at the end).
+- Phase bases 837ff81f, b4c42a13, a457ae8f. Each is an ancestor of HEAD.
+- Phase-acceptance results: none exist for any phase (finding F1, Major, non-blocking, with precedent).
+- Review results audited 72a5692c. Four later commits change product paths (finding F2, Major, non-blocking): this role audited them.
+
+Later-commit path diff
+- git diff --name-only 72a5692c HEAD: 4 dashboard paths (math-checker-fixes.test.ts, lib/math/checks.ts, lib/math/release.ts, scripts/check-math-package.ts), 2 run logs, measure/tech-debt.md and plan.md.
+- git diff --name-only 41438b5c HEAD -- dashboard: empty.
+
+Commands and results
+- Targeted gate (heavy-run wrapper, one run): 6 files passed, 122 tests passed, 0 skipped, VITEST_EXIT=0.
+- tsc --noEmit: exit 0.
+- npm run lint: exit 1, equal to the base list (6 problems, 2 errors, 4 warnings, 4 files). Scoped eslint, --max-warnings 0, 19 track files: exit 0.
+- Fix probes (inline Node, synthetic ASCII data, no file written in the repository): 60 checks, 59 OK. The 1 miss was my wrong expectation: release-verify warns without --release, by spec. All answer-refs, style-paragraphs, slot ASCII, exit code and row order checks are OK.
+- Snapshot script probe: write 0, verify 0, changed sha256 gives 1, write inside repository gives 2, write inside release folder gives 2. Checker release-verify row fails for a label mismatch, a changed sha256 and a changed id list.
+- Real PACKAGE_CHECK at HEAD: exit 0, steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 4, result pass.
+- SLOT_LIST regenerated: sha256 equals the stored file (ef2ab429...), 113 lines, Thai 0. RELEASE_VERIFY: exit 0, sha256 ok, ids ok, label_check ok, result ok.
+- PDF/X-1a: 11 pages, 594.96 x 808.08 pt, 0 Type 3 fonts, all fonts embedded, make-pdfx --check exit 0, 92 printed [TH: markers = 113 slots - 21 answer-reference slots, key_heading_count 0, Thai 0, node ids 0, repeat text hash equal, repeat pages equal.
+- THAI_GREP exit 1 no output (control 1). RELEASE_LEAK_CHECK clause 1 exit 1, clause 2 track_files 4 and exit 1, controls trip. PACKAGE_PATHS 0 and 0 (control 1). RENDER_GUARD 15 names, no answer-key.html, clause 2 empty. FIXTURE_FREEZE 5566e937dd89d367af250728d0fb9109c21e88a1.
+- Red byte rules: both git diff --stat commands print nothing. Schema numstat 236 0. Base file is an exact prefix of the head file. Protected path stat prints nothing.
+- Memory files: tech-debt.md 50 lines, lessons-learned.md 50 lines, Thai 0 and 0. Math addendum M1 to M9 present.
+- plan.md: 17 task lines, all [x], each with a track commit SHA. No [~] or [ ] task. A5, A6 and A9 checks: no hit.
+- Nothing pushed: master is ahead of origin/master by 115 commits, and no remote branch holds a track commit.
+
+Not done by this role
+- The full suite (PROJECT_TESTS): the brief assigns it to the orchestrator gate after this role.
+- The pre-fix run of the new test file: the guard blocks a scratch copy. The failing-first claim rests on jr-green-p3-fix-72a5692c.log and on the pre-fix probes of review A and review C.
+- doctor.sh: the repository has no measure/doctor.sh, so the project gates apply.
+
+Findings
+- Blockers: 0.
+- Major: F1 (no phase-acceptance result), F2 (fix commit not re-audited by a reviewer), F3 (no committed test for a changed sha256 on --verify or for the release-verify fail path).
+- Nit: F4 (ReleaseError prints a fixed label), F5 (stale [~] sentence at plan.md:84), F6 (task lines 61 and 62 cite no result commit), F7 (review-b JSON holds the release label under measure/).
+- The orchestrator adds F3 to F7 to measure/tech-debt.md. This role does not edit that file.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: pass
+track: math_p3_b1_lesson1_20261205
+phase: track final
+commits: none
+tests_run: targeted gate 6 files 122 passed 0 skipped exit 0; tsc --noEmit exit 0; npm run lint exit 1 equal to the base list; scoped eslint exit 0; real PACKAGE_CHECK exit 0 fails 0 warns 4; make-pdfx --check exit 0; RELEASE_VERIFY exit 0; fix probes 59 of 60 OK (1 wrong expectation of mine); full suite not run by this role
+files_changed: measure/runs/math_p3_b1_lesson1_20261205/final-acceptance-90f01522.json, measure/runs/math_p3_b1_lesson1_20261205/final-acceptance-90f01522.log
+plan_updates: none
+known_failures: none in the product; PROJECT_LINT exit 1 equals the base list; process deviations F1 and F2 are Major and non-blocking
+handoff: Route to closeout. Decide two points first. (1) No phase-acceptance result exists for any phase (F1, same Major as the precedent final-acceptance-f0c4c929 and final-acceptance-7cf413db). (2) No reviewer re-audited fix commit 41438b5c (F2): a strict reading of the later-commit coverage rule would not allow a pass, and this role audited the fix as the brief asked. Then run the PROJECT_TESTS gate. Add F3 to F7 to measure/tech-debt.md. Commit the 8 untracked review files and these 2 result files in the closeout commit. The release stays internal and nothing is pushed.
+END_MEASURE_AGENT_RESULT

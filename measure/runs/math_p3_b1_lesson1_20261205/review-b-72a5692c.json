@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Security review (narrow) of math_p3_b1_lesson1_20261205 at 72a5692c. The --out containment of both writer scripts holds against symlink, .., sibling-prefix, inside-repository and inside-release probes (all exit 2, nothing written). No script writes inside the repository. The render escapes every bilingual value and the document title; no package field can inject HTML, script, an image, a CSS url() context or a remote path; the printed document holds no node id, release label, sha256 or answer text. The print script drives Chrome on a file:// page with zero remote references after the unpkg strip and starts no server. Committed files and logs hold no Thai and no real node id; the real release label, release sha256 and handoff paths appear only under measure/, which the RELEASE_LEAK_CHECK first clause deliberately excludes. MX2 to MX5 are real spawned-CLI tests and pass. Four nits, no blocker.",
+  "phase_base_sha": "a457ae8f",
+  "role_base_sha": "72a5692c08a9a1dac7290d814998155364f6b061",
+  "audited_head_sha": "72a5692c08a9a1dac7290d814998155364f6b061",
+  "audited_head_current": true,
+  "security_applicability": "applicable_narrow: the Phase 3 diff a457ae8f..72a5692c is measure-only (4 files), but the review pass of the card covers the whole track diff 278a77e1..72a5692c, which holds the CLI scripts, the output-path rule, the render surface and the run logs (test-strategy.md section 6, Security row)",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] dashboard/scripts/check-math-package.ts:175: the catch prints error.message of a ReleaseError, and loadSnapshot (dashboard/lib/math/release.ts:130) builds the duplicate-id message with the id, so a malformed snapshot makes the CLI echo a node id to stderr (probed: `error: The snapshot holds the node id math.test.dup.node twice.`, exit 2). Rationale: the echo is ASCII-only (the id grammar ^math(\\.[a-z0-9-]+)+$ admits no Thai and no title), it reflects the operator's own input file, the snapshot CLI prints only `error: file_error` for the same failure (probed), and the machine-built real snapshot can never trigger it; but a hand-edited snapshot would put a node id into a Claude-route log, so the fixed-message pattern of make-math-lesson-pdf.ts (PACKAGE_ERRORS) is the safer shape.",
+    "F2 [Nit] dashboard/scripts/check-math-package.ts:85-91,130-132: the --slots lines are escaped for backslash, tab, CR and LF only, so a non-Thai non-ASCII character in an en value reaches stdout raw (probed: en `café markerqxqzx` exits 0 with non-ASCII in the slot output). Rationale: Thai is refused before listing (countThaiChars gate, exit 1), the check and json modes are ASCII-clean (oneLine + asciiOnly), and the slot list is an internal handoff artifact, so this is an ASCII-hygiene gap in one mode against the P1-D11 output contract, not a Thai or id leak.",
+    "F3 [Nit] dashboard/__tests__/math-package-cli.test.ts:274-334: the snapshot-script rows cover write, verify and the inside-repository refusal, but no row pins the inside-release-folder refusal or the symlink and .. refusals of resolveOutPath (dashboard/scripts/math-release-snapshot.ts:60-89,162-171). Rationale: manual probes of all five refusal classes exit 2 with nothing written, and the print CLI equivalents are tested (MX4), so the behavior is correct today and the gap is a missing pin, not a defect; the print CLI guards only the repository by design (P2-D10), so an --out inside the release folder passes its dry run (probed, exit 0), which matches the Science CLI contract.",
+    "F4 [Nit] measure/tracks/math_p3_b1_lesson1_20261205/test-strategy.md:21: the line says no tracked file of this track holds a real release label, yet line 18 of the same file, spec.md F6 and the committed run logs (for example jr-green-p1-c3c684fa.log:174-176) hold the real label math-th-primary-20261205-r01, the release sha256 and handoff/Mastery paths. Rationale: the RELEASE_LEAK_CHECK first clause deliberately excludes measure/ (my git grep at 72a5692c confirms the label appears only under measure/ and nowhere in dashboard/ or the product tree), the node-id clause over the track folders is clean, and the archived Science card set the same precedent, so the exposure is a name, a hash and paths rather than lesson content; the prose overstates the rule and the record should say what the guard actually enforces."
+  ],
+  "evidence": [
+    "git rev-parse HEAD = 72a5692c08a9a1dac7290d814998155364f6b061 (audited HEAD current); phase heading carries [phase_base_sha: a457ae8f]",
+    "Phase 3 diff a457ae8f..72a5692c: measure-only (lessons-learned.md, tech-debt.md, plan.md, jr-green-p3-memory-a457ae8f.log); card diff 278a77e1..72a5692c adds the math surface (33 files)",
+    "Snapshot script probes (synthetic release under ~/.cache/math-review-b/work, WORKBOOKS_ROOT=fake repo): --out inside repo, inside release folder, via intermediate symlink, via final-component symlink, via .. all exit 2 with `error: refused_out_path` and nothing written; sibling-prefix and new nested outside paths exit 0 and write",
+    "Print CLI probes (--dry-run): --out inside fake repo, via intermediate symlink, via final-component symlink, via .. all exit 2 with empty stdout; sibling prefix exits 0; default root refuses a path inside the real repository (exit 2, nothing written); --out inside the release folder exits 0 (repo-only guard by design, P2-D10)",
+    "Echo probes: snapshot --verify with a duplicate-id snapshot prints `error: file_error` (no id); check CLI with the same snapshot prints the id on stderr (F1); check --slots with non-ASCII en emits raw non-ASCII (F2); check with a Thai object key prints it escaped as \\u0e01 (ASCII-safe)",
+    "Render probes: renderMathDocument holds exactly one <title> with the Math title, no Primary/Reading brand, no node id, no release label, no answer sentinel; the unpkg script tag is present before and absent after the print script strip (make-math-lesson-pdf.ts:84); after the strip the document holds no http(s) reference, no img and no script element",
+    "Hostile probe (buildHostileLesson with <img src=x onerror=1>, quotes, url(http://...), <script>): 0 img, 0 script, 0 event attributes, escaped forms present; a hostile meta.title stays escaped text inside the one <title>; a url( string in an en value prints as inert page text with no CSS context",
+    "Partials: grep over dashboard/templates/partials/math finds no triple-stash; bilingual.html uses {{th}}/{{en}}; picture.html attributes use {{slot_id}} with schema grammar ^[a-z0-9-]+$ (workbook-schema.ts:635); the shell prints no answer and no objectives",
+    "Chrome path: renderPagedPdf (dashboard/lib/print/render.ts:54-69) loads file:// only, injects the local paged.polyfill.js, starts no server; the math surface holds no http/url(/@import/fetch (grep); fonts are data: URIs (print-fonts.ts:64); PRINT_COMPILE labels include port_3127_closed: yes and pdf_node_ids: 0 (jr-green-p2-gate-e1cf7006.log:112); exit-1 probe render_failure_exit: 1 with nothing written (jr-green-p2-b82bdb28.log:53)",
+    "Leak greps at 72a5692c: git grep -e th-primary -e math\\.standard\\. -e math-th-primary-2026 over the tree excluding measure/ prints nothing (exit 1); the node-id pattern of RELEASE_LEAK_CHECK clause 2 over measure/tracks and measure/runs of this track prints nothing (track_files: 4); THAI_GREP over all track paths exits 1 with no output; PACKAGE_PATHS counts 0 tracked and 0 in git status",
+    "Committed logs hold the real release label, release sha256 and handoff paths only under measure/ (jr-green-p1-c3c684fa.log:174-247, jr-green-p2-print-8a7d19b1.log:69-71); no node id, no release title, no indicator text (log line 247 claim verified by the clause-2 grep)",
+    "Targeted tests: CI=true npx vitest run __tests__/math-package-cli.test.ts __tests__/math-render-cli.test.ts __tests__/math-render.test.ts --maxWorkers=1 exits 0, 3 files, 43 passed, 0 skipped (heavy-run wrapper)",
+    "MX2 (math-render-cli.test.ts:74-123) spawns the real CLI for 7 usage-error kinds and asserts exit 2, empty stdout and unchanged directory listings; MX3 asserts the dry-run labels and an unchanged package sha256; MX4 covers inside/nested/dotdot/symlink refusals, the sibling-prefix pass and the real-repository default; MX5 asserts ASCII output, no marker, no math.test. id and no release label; MR12 (math-render.test.ts:392-410) asserts the hostile string prints as text in every bl-en box",
+    "A2 analogue: no draft-to-published flip and no publish gate exists; the math surface holds no fetch, upload or push code; the release stays internal (test-strategy.md section 1)",
+    "A6: measure/tracks.md:138 is a plain link; the tech-debt math row keeps M1-M8 Open; lessons-learned.md records patterns, not security resolutions; no resolved claim without a green test"
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --stat a457ae8f..72a5692c; git diff --stat 278a77e1..72a5692c -- dashboard",
+    "git grep -n -I -e 'th-primary' -e 'math\\.standard\\.' -e 'math-th-primary-2026' 72a5692c -- . ':(exclude)measure' (exit 1, no output)",
+    "git grep -n -I -P '\\bmath\\.[a-z0-9-]+\\.[a-z0-9-]+\\.[a-z0-9-]+(?![a-z0-9<-])' 72a5692c -- measure/tracks/math_p3_b1_lesson1_20261205 measure/runs/math_p3_b1_lesson1_20261205 (exit 1, no output; track_files: 4)",
+    "git grep -n -I -P '[\\x{0E00}-\\x{0E7F}]' 72a5692c -- <all track paths> (exit 1, no output)",
+    "git ls-files | grep -ciE '(^|/)m01\\.json$|(^|/)slots/m01\\.txt$|math-th-primary|math-p3-b1' (0); git status --short | grep -ciE <same> (0)",
+    "LC_ALL=C.UTF-8 grep -cP '[\\x{0E00}-\\x{0E7F}]' <every file opened> (0 for each)",
+    "grep -rn '{{{' dashboard/templates/partials/math (no match); grep -rn 'http://|https://|url(|@import|fetch(' dashboard/lib/math dashboard/templates/partials/math dashboard/scripts/<math scripts> (no match)",
+    "npx tsx -e <snapshot containment probe> (7 cases; refusals exit 2, allowed paths exit 0)",
+    "npx tsx -e <print CLI + echo probe> (7 containment cases, 4 echo cases)",
+    "npx tsx -e <renderMathDocument + hostile injection probe> (title, brand, strip, injection assertions)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=3000 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/Workbooks/dashboard && CI=true npx vitest run __tests__/math-package-cli.test.ts __tests__/math-render-cli.test.ts __tests__/math-render.test.ts --maxWorkers=1\" (exit 0, 43 passed, 0 skipped)"
+  ],
+  "changed_files": [
+    "measure/runs/math_p3_b1_lesson1_20261205/review-b-72a5692c.json",
+    "measure/runs/math_p3_b1_lesson1_20261205/review-b-72a5692c.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    { "axis": "correctness", "score": 4, "evidence": "Every security behavior the spec names works under direct probe (containment, refusal, escaping, ASCII in check mode); two edge deviations remain: the --slots raw non-ASCII path (check-math-package.ts:130-132) against the P1-D11 ASCII contract, and the duplicate-id echo (release.ts:130 via check-math-package.ts:175)." },
+    { "axis": "test_meaning", "score": 4, "evidence": "MX2-MX5 and MC8 spawn the real CLIs with filesystem assertions and pass 43/43; the snapshot script's release-folder, symlink and .. refusals have no test row (math-package-cli.test.ts:274-334) and are proven only by my probes." },
+    { "axis": "scope_discipline", "score": 5, "evidence": "git diff --stat 278a77e1..72a5692c -- dashboard lists exactly the files the strategy names; the one extra test edit (section-order-print-rules.test.ts PR1 pin) is recorded as tech-debt M4." },
+    { "axis": "evidence_quality", "score": 5, "evidence": "Every claim above carries a command result, a probe output or a file:line; the guards were re-run at the audited HEAD rather than cited from logs." }
+  ]
+}

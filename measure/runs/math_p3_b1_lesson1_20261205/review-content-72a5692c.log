@@ -1,0 +1,63 @@
+review-content log: math_p3_b1_lesson1_20261205, content review of lesson 1 at HEAD 72a5692c (Phase 3 review pass, one Claude route, run 8682).
+
+## Scope
+
+Reads only: the spec (c), the 12-step table, test-strategy sections 3A.1 and 6, the Phase 2 content log, the topic file, the snapshot, the release row of the first P3 indicator (read only), and the real package. No write outside the two result files.
+
+## Inputs and checks
+
+| Item | Value |
+|---|---|
+| Audited HEAD | 72a5692c |
+| Package sha256 | fd35b7c67fd2e25c034d65d66d74c8ceb4b9589cd5ebc19f81d69b85e3f80454 (equal to the pinned value) |
+| Thai characters in the package | 0 |
+| Thai characters in the slot list | 0 |
+| Steps | 12, kinds in table order |
+| Bilingual fields and slots | 113 |
+| Pictures | 3, each with slot id, step, caption and forge_brief, no file key |
+| Raw media or paid keys | none |
+| Math recomputed | 16 of 16 numeral and words pairs match; every place-value, check, challenge and explain answer matches |
+| Check items | 6, each with 3 options and one correct answer_option_id; no ambiguous item |
+| Sentences sampled | 158 across all 12 steps and the title and captions; step counts in the result JSON |
+| Language limits | no sentence over 12 words; no instruction over 10 words; no choice over 4 words; no passive form found |
+| Tag map | indicator on 12 of 12 steps; Key Words also tags its 2 linked terms; Lesson Reflection tags the Thai standard; no process tag, because the release links no process node to the indicator |
+| Answer-reference slots | 21; printed student book slots 92 (113 minus 21); this is not a finding |
+
+## Commands
+
+1. `sha256sum` on the package: equal to the pinned value.
+2. `LC_ALL=C.UTF-8 grep -cP '[\x{0E00}-\x{0E7F}]'` on the package and the slot list: 0 and 0.
+3. Scratch audit scripts outside the repository, run with `python3 -I`: math recompute, bilingual walk, sentence and instruction lengths, raw keys, choice lengths, picture fields.
+4. Read-only probe of the release knowledge-space file with `python3 -I`: the indicator, its edges and its standard. No write in the release folder.
+5. `cd dashboard && TMPDIR=/home/daniebo/.cache/tmp node --import tsx scripts/check-math-package.ts <package> --snapshot <snapshot> --release <release folder>`: exit 0; steps 12; unknown_ids 0; thai_chars 0; slots 113; fails 0; warns 5; result pass.
+
+## Findings
+
+Blocking findings: none. No wrong output was found.
+
+Non-blocking findings (Major or Nit). Each one goes to `measure/tech-debt.md` in the Phase 3 closeout, because this role holds one write scope:
+
+- F1 [Major] Read the Problem: the story name and the picture name sit outside the fixed series cast.
+- F2 [Major] Warm-Up picture brief: asks for numbers on a board while it says no text; state that no digit is readable.
+- F3 [Major] Indicator scope: Thai numerals are not in the English package; the Thai card must teach that form.
+- F4 [Nit] Place-value items: read as covered by the row's representation scope, confidence medium.
+- F5 [Major] Checker row style-paragraphs (dashboard/lib/math/checks.ts line 679) reads `text.en`; the row always warns with -1 words. True counts 37, 43, 40 and 37 are inside 35 to 60.
+- F6 [Nit] Four permanent not-applicable warns (style-match, style-fill, style-order, style-numbering), by design under P1-D10.
+- F7 [Nit] Play rule 3: a set phrase; the one-word form keeps the meaning.
+
+## Scratch files
+
+The audit scripts and one checker output sat in a scratch folder outside the repository. The review deleted that folder after the checks. The scratch write is a deviation from the two-file scope: no file in the repository or in another repository changed.
+
+MEASURE_AGENT_RESULT
+role: review-content
+status: pass
+track: math_p3_b1_lesson1_20261205
+phase: Phase 3: The memory, the review pass and the closeout [phase_base_sha: a457ae8f]
+commits: none
+tests_run: PACKAGE_CHECK rerun exit 0 (steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 5, result pass); package sha256 equal to the pinned value; Thai counts 0 and 0; math recompute 16 of 16 pairs match; language audit 158 sentences, 0 over the limits
+files_changed: measure/runs/math_p3_b1_lesson1_20261205/review-content-72a5692c.json; measure/runs/math_p3_b1_lesson1_20261205/review-content-72a5692c.log
+plan_updates: none
+known_failures: none blocking. Seven non-blocking findings (F1 to F7 in the result JSON) go to measure/tech-debt.md. F5 is a checker defect: style-paragraphs always warns.
+handoff: Result JSON measure/runs/math_p3_b1_lesson1_20261205/review-content-72a5692c.json, status pass, blocking_findings 0, nonblocking_findings 7, every violation array empty. Package at ~/Desktop/handoff/math-p3-b1/package/m01.json, sha256 fd35b7c67fd2e25c034d65d66d74c8ceb4b9589cd5ebc19f81d69b85e3f80454. Open for the Thai card: Thai numerals (F3), the Read the Problem name (F1). Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT

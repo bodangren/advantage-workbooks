@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "math_p3_b1_lesson1_20261205",
+  "phase": "Phase 3: The memory, the review pass and the closeout [phase_base_sha: a457ae8f]",
+  "baseline_sha": "a457ae8f4f334fb146332d3710504f3bdf176d53",
+  "phase_base_sha": "a457ae8f4f334fb146332d3710504f3bdf176d53",
+  "role_base_sha": "72a5692c08a9a1dac7290d814998155364f6b061",
+  "audited_head_sha": "72a5692c08a9a1dac7290d814998155364f6b061",
+  "status": "fail",
+  "summary": "The targeted suite passes. The checker gives an incorrect answer-reference row on two synthetic invalid packages. The other findings concern test coverage and records. The real package and PDF remain outside this review scope.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: dashboard/lib/math/checks.ts:325 and :502 omit the Learn reference and accept an empty model answer object. Rationale: A synthetic package without worked_example and a second with answer.kind=model and text={} each produce schema=fail but answer-refs=pass. P1-D5, P1-D10 and spec (b) require the raw answer-reference row to report the defect. The checker output incorrectly declares this row passing even though the aggregate result fails. Check the Learn reference and the bilingual model text in this row."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] review-a: The guard records omit controls required by test-strategy.md section 4. Rationale: The Phase 1 and 2 Green logs have no scoped-lint warning control, TSC error control, or no-real-data control. The Phase 2 gate marks the Red byte control not applicable, although section 4 requires a changed-byte scratch commit. The positive guard results and the executed controls remain valid.",
+    "F3 [Major] review-a: The Phase 1 Red proof does not cover each independent FAIL row as plan.md:58 requires. Rationale: MM24-MM38 show representative mutations, but the record lacks separate row-skip controls for meta-agree, en-text, pictures and release-verify. MC7 tests a missing practice answer and a dangling option, not the Learn or malformed model paths.",
+    "F4 [Major] review-a: The snapshot task route in plan.md:61 differs from the recorded route. Rationale: The Phase 1 Green log explicitly records the orchestrator's quota substitution and its ASCII filter. This is a documented exception, not a claim of Claude execution. Record the exception on the task line and in section 5.",
+    "F5 [Nit] review-a: The Phase 2 lint record omits the unused-directive qualifier for the warning in app/review/sheet/[book]/page.tsx. Rationale: The base list names an unused directive. The Phase 2 gate table names the underlying rule alone, so the table does not prove literal rule equality. The scoped lint list also omits the existing PR1 test that changed.",
+    "F6 [Nit] review-a: MR2 in dashboard/__tests__/math-render.test.ts:134 omits the lesson header from its bilingual comparison and uses an existence check for each pair. Rationale: The test can miss an incorrect multiplicity or placement of identical pairs. The current shell contains the bilingual title, and the print record supplies the actual marker count.",
+    "F7 [Nit] review-a: The metadata task count and Phase 2 description do not include the two added Red and Green tasks. Rationale: metadata.json lists 15 tasks with five in Phase 2; plan.md now lists seven, seven and three tasks. The Phase 3 project memory task also labels the marker commit as a phase base commit. The actual phase base is correct in the heading and in the log."
+  ],
+  "evidence": [
+    "HEAD matched 72a5692c08a9a1dac7290d814998155364f6b061 at start and after the checks. The Phase 3 diff contains four paths; the broader card diff was examined from 278a77e1. Peer Science closeout commits are outside this review scope.",
+    "The five targeted Vitest files passed: 114 tests, exit 0. The first invocation had a one-second tool timeout; the same command completed successfully with a longer timeout.",
+    "The Phase 1 and Phase 2 Red records report reference passes of 84 and 30 tests and mutant tables MM1-MM38 and MM39-MM58. MM11 has a recorded row deviation; MM23 and MM52 use TSC. Both Red file sets are unchanged from their respective Red commits.",
+    "The Phase 1 and Phase 2 gate logs record full unfiltered runs with exit 0 and TSC exit 0. The lint exit is 1, as at the base. The targeted commands match the plan. The PR1 diff only excludes the new Math partial group; the existing 28 total and the two 13-file assertions stay unchanged.",
+    "Schema numstat is 236 additions, 0 deletions. The base file is an exact byte prefix of the audited file, with 435 base lines. Protected product paths and npm dependencies have no diff.",
+    "The 12 step ids, corresponding kinds and 25 checker ids match the literal contract lists and the targeted tests. The Math render uses 15 partials, a private Handlebars environment, the expected page size and the shared wrapper. The partials print the slot before the English side and omit the answer fields.",
+    "The raw checker probe with the full step list removed reports steps=fail, kinds=fail and answer-refs=fail. The probe with a missing worked example and the probe with an empty model text expose F1.",
+    "The Phase 2 content log records PACKAGE_CHECK exit 0, 12 steps, 0 unknown ids, 0 Thai characters, 113 slots, 0 failures and 5 warnings. SLOT_LIST exit 0 with 113 lines and RELEASE_VERIFY exit 0 agree with the plan. The underlying real files were not opened.",
+    "The five warnings are not failures. The style-paragraphs row at checks.ts:668 uses paragraph.text.en instead of paragraph.en. Four fixed not-applicable rows use status warn. The Phase 3 memory addendum M1 records all five.",
+    "The print log records four zero exits, matching hashes and 11 pages. The corrected marker rule gives 92 printed markers from 113 slots less 21 answer-reference slots. The look record lists 11 pages and zero open blockers; rule 9 is not applicable. The PDF evidence is cited only.",
+    "The Phase 3 memory task cites records commit 956479ea and its log. Both memory files have 50 lines, and both have zero Thai code points. The planned memory additions are present.",
+    "The committed Thai scan and both release leak scans exit 1 with no output on the audited paths. Four track files exist, and PACKAGE_PATHS prints 0 and 0. The seven new test and fixture files hold zero Thai code points and no non-synthetic node-like token. The synthetic domain fixture is intentional.",
+    "No false-pass phrase occurs in plan.md. The plan does not pin a test-suite count. The CLI uses labeled integer parsing in math-package-cli.test.ts:115. MR8 asserts the exact partial list. The Phase 1 and 2 logs record the primary schema, leak, Thai and path controls.",
+    "repo-graph exists, but graph.db is dated 2026-11-30 and has no Math symbols. Its affected query lists 28 existing tests for the additive schema path. The committed source search shows the new Math schema, checker and render callers in their modules, scripts and tests; no existing export changed. No graph rebuild was made in this report-only role. Build-graph checkpoint: no-report-warranted."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff a457ae8f 72a5692c",
+    "git diff --stat 278a77e1 72a5692c",
+    "git diff --numstat 278a77e1 72a5692c -- dashboard/lib/workbook-schema.ts",
+    "git diff --stat 5b441122 72a5692c -- <Phase 1 Red files>; git diff --stat 800ed1dd 72a5692c -- <Phase 2 Red files>",
+    "git hash-object dashboard/__tests__/fixtures/math-fixtures.ts",
+    "LC_ALL=C.UTF-8 grep -cP '[\\x{0E00}-\\x{0E7F}]' <each opened file>",
+    "wc -l measure/tech-debt.md measure/lessons-learned.md",
+    "git grep -c -I -P '[\\x{0E00}-\\x{0E7F}]' 72a5692c -- <Math track paths>",
+    "git grep -c -I <release leak patterns> 72a5692c -- <guard paths>",
+    "git ls-files and git status --short with the PACKAGE_PATHS pattern",
+    "TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=3000 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/math-lesson-schema.test.ts __tests__/math-package-checks.test.ts __tests__/math-package-cli.test.ts __tests__/math-render.test.ts __tests__/math-render-cli.test.ts --maxWorkers=1'",
+    "cd dashboard && node --import tsx -e <synthetic checkMathPackage probes; removed worked_example, empty model text, missing steps and unknown step>",
+    "repo-graph stats ./graph.db; repo-graph callers ./graph.db renderMathDocument; repo-graph callers ./graph.db checkMathPackage; repo-graph callers ./graph.db MathLessonSchema; repo-graph affected ./graph.db dashboard/lib/math/render.ts dashboard/lib/math/checks.ts dashboard/lib/workbook-schema.ts --tests-only",
+    "git grep -l -I -e MathLessonSchema -e checkMathPackage -e renderMathDocument 72a5692c -- dashboard"
+  ],
+  "changed_files": [
+    "measure/lessons-learned.md",
+    "measure/runs/math_p3_b1_lesson1_20261205/jr-green-p3-memory-a457ae8f.log",
+    "measure/tech-debt.md",
+    "measure/tracks/math_p3_b1_lesson1_20261205/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The synthetic probes expose an incorrect answer-refs row in checks.ts:502 despite a correct aggregate failure."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 114 targeted tests pass, but MC7 omits a missing Learn reference and an empty model answer."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The schema diff adds 236 lines with no deletion, and protected product paths have no diff."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The Phase 2 gate log records command exits and most guard controls, but omits some section 4 controls."}
+  ]
+}

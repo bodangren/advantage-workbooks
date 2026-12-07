@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: math_p3_b1_lesson1_20261205
+phase: Phase 3: The memory, the review pass and the closeout [phase_base_sha: a457ae8f]
+commits: none
+tests_run: Five targeted Vitest files through heavy-run: exit 0, 114 passed. Synthetic checker probes expose F1. Schema byte prefix, Red byte freeze, Thai scan, release leak scan, package path counts and memory line counts verified. Full suite and real package gates cited from the Green logs only.
+files_changed: review-a-72a5692c.json, review-a-72a5692c.log
+plan_updates: none
+known_failures: F1 incorrect answer-reference row output; six nonblocking findings F2-F7.
+handoff: Route F1 to Green for the one wrong-output fix round. Route F2-F7 to project memory as debt. The real package and PDF were not opened. phase_base_sha a457ae8f; role_base_sha and audited_head_sha 72a5692c; JSON review result at measure/runs/math_p3_b1_lesson1_20261205/review-a-72a5692c.json. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT

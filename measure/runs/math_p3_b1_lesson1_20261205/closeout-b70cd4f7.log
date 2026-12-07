@@ -1,0 +1,20 @@
+Closeout of math_p3_b1_lesson1_20261205, 2026-12-07. role_base_sha b70cd4f7718f04f382e9a7562786bef5c5b9f36b (git rev-parse HEAD at closeout start).
+Route: opencode/tinsel-alpha-free (route run_id 8733).
+
+Provenance: final-acceptance-90f01522.json holds status pass, 0 Blockers and empty violation lists. Its log names audited_head_sha 90f0152276bba4c7b1c200768b6158a0137cb040. The pre-closeout HEAD is b70cd4f7. That commit is one records commit after 90f01522. It changes measure/tech-debt.md, the plan and one run log. The dashboard diff from 90f01522 to b70cd4f7 is empty. Phase bases are 837ff81f, b4c42a13 and a457ae8f. The track base is 278a77e1.
+
+Steps done:
+1. Pre-closeout state check. The plan holds 17 [x] tasks, no [~] task, no [ ] task and no [b] task. Each top-level task line carries a commit SHA. The A5 grep for PASS= values, FAIL=0 and all-checks-pass phrases has no hit.
+2. A9 scan before the move. The grep for the fixed old path over the repository hits historical measure text only. No dashboard test, script or library file holds the path. The repository has no tests folder.
+3. git mv measure/tracks/math_p3_b1_lesson1_20261205 measure/archive/math_p3_b1_lesson1_20261205. The folder holds spec.md, plan.md, test-strategy.md and metadata.json.
+4. metadata.json: status done, completed 2026-12-07, completed_at 2026-12-07T00:00:00+07:00, updated_at 2026-12-07T00:00:00+07:00 and actual_tasks 17. The description stays unchanged. The deviation notes keep their text and add one sentence on the review pass and the missing phase acceptances.
+5. measure/tracks.md: the active row is removed. An archived [x] row with Completed 2026-12-07 sits at the top of Archived Tracks. It carries the Link line, the metadata description line and a Note line. The Note names the card commits, the package labels, the internal folder and the two open gates.
+6. PROJECT_TESTS after the move: one heavy-run job in dashboard. Exit 0. Test Files 252 passed (252). Tests 4574 passed (4574). Duration 966.31s. Only the summary lines are kept in the manifest.
+7. The closeout manifest sits in the archive folder and in measure/runs/math_p3_b1_lesson1_20261205/. This log and closeout-b70cd4f7.json sit in measure/runs/math_p3_b1_lesson1_20261205/. The four review pairs and the final acceptance pair are committed with the archive.
+8. Package labels: steps 12, slots 113, PACKAGE_CHECK fails 0 and warns 4, PDF/X-1a 11 pages with sha256 7c104e4c2958b77eef0067596a21fe01321a4db4954497a8923889c8005b92c7, look check pages 11 and blocking_open 0. The real snapshot, the tagged package, the slot list and the PDFs stay in the internal folder outside the public repository.
+9. No Thai text was written. Nothing was published. Nothing was pushed by this role. The Thai fill stays open. The publication gate stays open with Daniel's Task.
+10. Left out of the commit: measure/runs/primary_v2_look_20261020/, measure/runs/storytime_*, measure/runs/green-s5g7-manifest.txt, video/storytime-song/scripts/render.mjs, dashboard/AGENTS.md, dashboard/raw.json, the root --help and -.png, node_modules/ and all other tracks' files.
+
+Closeout check: provisional. The checker output is added after the first closeout commit, in the records commit.
+
+Facts changed (company-facing): none.

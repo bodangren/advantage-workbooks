@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "track": "math_p3_b1_lesson1_20261205",
+  "role": "closeout",
+  "date": "2026-12-07",
+  "pre_closeout_head": "b70cd4f7718f04f382e9a7562786bef5c5b9f36b",
+  "closeout_commit": null,
+  "closeout_commit_note": "Provisional at the first closeout commit. A records commit adds the SHA, the closeout check output and the test summary.",
+  "audits": {
+    "final_acceptance": {
+      "result_file": "measure/runs/math_p3_b1_lesson1_20261205/final-acceptance-90f01522.json",
+      "log_file": "measure/runs/math_p3_b1_lesson1_20261205/final-acceptance-90f01522.log",
+      "status": "pass",
+      "audited_head_sha": "90f0152276bba4c7b1c200768b6158a0137cb040",
+      "audited_head_equals_pre_closeout_head": false,
+      "head_relationship": "The pre-closeout HEAD b70cd4f7 is one records commit after the audited HEAD 90f01522. That commit changes only measure/tech-debt.md, the plan and a run log. The dashboard diff from 90f01522 to b70cd4f7 is empty.",
+      "role_gate": "The final-acceptance role gate exited 0 (orchestrator report in the closeout brief).",
+      "blocking_findings": 0
+    },
+    "reviews": {
+      "review_a": "measure/runs/math_p3_b1_lesson1_20261205/review-a-72a5692c.json (fail at 72a5692c, 1 Blocker, fixed at 41438b5c)",
+      "review_b": "measure/runs/math_p3_b1_lesson1_20261205/review-b-72a5692c.json (pass at 72a5692c, 0 Blockers)",
+      "review_c": "measure/runs/math_p3_b1_lesson1_20261205/review-c-72a5692c.json (fail at 72a5692c, 2 Blockers, fixed at 41438b5c)",
+      "review_content": "measure/runs/math_p3_b1_lesson1_20261205/review-content-72a5692c.json (pass at 72a5692c, 0 Blockers)"
+    },
+    "phase_acceptances": "No phase acceptance result exists for any phase. The light plan has no such task. Final acceptance finding F1 records this as a Major, non-blocking item.",
+    "track_base_sha": "278a77e1f0be2fa7ec86253d7c48f1475009df7c",
+    "phase_bases": {
+      "phase_1": "837ff81f5d4ec365b00b7f16b03ea3a4e1808d6d",
+      "phase_2": "b4c42a1304fa6ca6d6291c0ae30c04c858118bde",
+      "phase_3": "a457ae8f4f334fb146332d3710504f3bdf176d53"
+    }
+  },
+  "commits": {
+    "track_base": "278a77e1f0be2fa7ec86253d7c48f1475009df7c",
+    "phase_1_red": "5b4411227f110655a5d016e64e83a13ae0218641",
+    "phase_1_green": "d2719eb545f474a747ccc10c6e276e480256a33d",
+    "phase_2_red": "800ed1dd865217c01dc77074bb3d9fe1e48a2a53",
+    "phase_2_green": "40826b77e19df7897e2c701c188d64e5442e2ebe",
+    "review_pass_fix": "41438b5c10952d10e7dea9745a833153a1a6e2ef",
+    "final_acceptance_head": "90f0152276bba4c7b1c200768b6158a0137cb040",
+    "pre_closeout_head": "b70cd4f7718f04f382e9a7562786bef5c5b9f36b"
+  },
+  "plan_state": {
+    "total_tasks": 17,
+    "checked_tasks": 17,
+    "in_progress_tasks": 0,
+    "space_tasks": 0,
+    "human_gated_tasks": 0,
+    "phase_1_tasks": "7 of 7 done",
+    "phase_2_tasks": "7 of 7 done",
+    "phase_3_tasks": "3 of 3 done",
+    "a5_false_claim_check": "The grep for PASS= values, FAIL=0 and all-checks-pass phrases in the archived plan.md has no hit.",
+    "a6_registry_check": "The archived registry note names the final acceptance result and the open gates. It makes no resolved claim and no published claim.",
+    "evidence_note": "Each of the 17 top-level task lines carries a commit SHA or a log path with a SHA. The closeout checker confirms the SHA rule."
+  },
+  "commands": [
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo .",
+    "git rev-parse HEAD -> b70cd4f7718f04f382e9a7562786bef5c5b9f36b",
+    "LC_ALL=C.UTF-8 grep -cP Thai range on every file opened (all 0)",
+    "grep task markers in plan.md: 17 [x], 0 [~], 0 [ ], 0 [b]",
+    "grep for PASS= values, FAIL=0 and all-checks-pass phrases in plan.md (A5, no hit)",
+    "grep -rn 'measure/tracks/math_p3_b1_lesson1_20261205/' over the repository without .git and node_modules (A9 scan before the move)",
+    "grep -rn 'measure/tracks/math_p3_b1_lesson1_20261205/' over dashboard/__tests__, dashboard/lib and dashboard/scripts (no hit)",
+    "git diff --name-only 90f01522 b70cd4f7 -- dashboard (empty)",
+    "git mv measure/tracks/math_p3_b1_lesson1_20261205 measure/archive/math_p3_b1_lesson1_20261205",
+    "heavy-run.sh -c \"cd dashboard && export TMPDIR=/home/daniebo/.cache/tmp && CI=true npx vitest run\" (exit 0; summary in tests_run_after_move)",
+    "python3 -m json.tool on the archived metadata, the manifest and the closeout result",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track math_p3_b1_lesson1_20261205 (output in closeout_check_output after the first commit)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py audit-result --file measure/runs/math_p3_b1_lesson1_20261205/closeout-b70cd4f7.json --role closeout"
+  ],
+  "tests_run_after_move": {
+    "command": "heavy-run.sh -c \"cd dashboard && export TMPDIR=/home/daniebo/.cache/tmp && CI=true npx vitest run\"",
+    "exit": 0,
+    "summary_lines": [
+      "Test Files 252 passed (252)",
+      "Tests 4574 passed (4574)",
+      "Duration 966.31s"
+    ],
+    "note": "Only the summary lines are kept here. The full test output stays outside the repository."
+  },
+  "closeout_check_output": null,
+  "metadata": {
+    "status": "done",
+    "completed": "2026-12-07",
+    "completed_at": "2026-12-07T00:00:00+07:00",
+    "updated_at": "2026-12-07T00:00:00+07:00",
+    "actual_tasks": 17,
+    "estimated_tasks": 15,
+    "description_unchanged": true,
+    "deviation_notes_added_sentence": "The card ran one review pass, three wrong-output Blockers of the checker were fixed in the same pass, and no phase acceptance result exists because the light plan has no such task.",
+    "note": "The checker requires status done and a completed date string. Both fields are present."
+  },
+  "registry": {
+    "removed_from_active": true,
+    "archived_entry": "measure/tracks.md, Archived Tracks, first entry, link ./archive/math_p3_b1_lesson1_20261205/, Completed 2026-12-07",
+    "description_equals_metadata": true,
+    "description_note": "The line after the Link line carries the metadata description exactly. The closeout checker compares the collapsed text.",
+    "other_entries_changed": false
+  },
+  "record_fixes": [
+    "metadata.json holds status done, the completion date 2026-12-07, updated_at 2026-12-07 and actual_tasks 17.",
+    "The board row moved from In Progress to Archived Tracks. It carries the description line and a Note line.",
+    "The closeout commit holds the archive move and the untracked review and final acceptance files of this track."
+  ],
+  "file_hashes_sha256": {
+    "measure/archive/math_p3_b1_lesson1_20261205/metadata.json": "d72209cfc5ec7ba611a1920c4d39be579ef7babb7a86207ff50df25f871b9fa1",
+    "measure/archive/math_p3_b1_lesson1_20261205/plan.md": "1234ae7908134cd0d105b5e64c9a0d2288720d9a2d0301fabb9267fd9ccf2632",
+    "measure/archive/math_p3_b1_lesson1_20261205/spec.md": "fffac9c706c1af46db55bce9faa6be165526adea8fde93d20f5629b3395c2204",
+    "measure/archive/math_p3_b1_lesson1_20261205/test-strategy.md": "1999c6530eb4b24eb87419d9a20ef1ccee21d07c88ebadef9c173371cacfe111",
+    "measure/runs/math_p3_b1_lesson1_20261205/final-acceptance-90f01522.json": "2eaf827bc71ea14c88689d888f6d199458665c941154f6d7b165640a949d26e3",
+    "measure/runs/math_p3_b1_lesson1_20261205/final-acceptance-90f01522.log": "7c65907fe9743f138e6ee04239830acfe433251857ea4074a93d907f27513c52",
+    "measure/runs/math_p3_b1_lesson1_20261205/review-a-72a5692c.json": "3b6c9a5047c81b2b2bb68324d86562d6104b94f999c072b31347226e0d675637",
+    "measure/runs/math_p3_b1_lesson1_20261205/review-b-72a5692c.json": "166af4f2989b0967d45227f3121c4e35a3044db1167f339219996a1dc30df6b5",
+    "measure/runs/math_p3_b1_lesson1_20261205/review-c-72a5692c.json": "a49b8e5406d6aaae4d3a731758337e2d09f86c7cd933c30e101236dad4264549",
+    "measure/runs/math_p3_b1_lesson1_20261205/review-content-72a5692c.json": "260754ca713e86acbe13a29582d4317e351a9e047e604f4278013367ab7b2540",
+    "measure/runs/math_p3_b1_lesson1_20261205/look-check.md": "532acc9f0c1405149cbd51805e2547f345d66ca12d18d5ec3b3b6e92c666dab3",
+    "note": "The manifest does not hash itself. The tracks.md hash changes in the records commit. The closeout result hash changes in the records commit."
+  },
+  "a9_archived_path_references": {
+    "scan": "grep for the fixed path measure/tracks/math_p3_b1_lesson1_20261205/ before the move, over the repository without .git and node_modules",
+    "hits_in_tests_scripts_support": [],
+    "hits_in_dashboard_tests_or_lib": [],
+    "hits_in_historical_text": [
+      "measure/tracks/math_p3_b1_lesson1_20261205/plan.md line 52 and the run logs of this track (historical text)",
+      "measure/runs/math_p3_b1_lesson1_20261205/review-a-72a5692c.json, review-b-72a5692c.json, review-c-72a5692c.json and final-acceptance-90f01522.json (historical audit text)",
+      "measure/archive/science_p3_look_v2_20261205/automation-supervisor-closeout-manifest.json (one historical mention)"
+    ],
+    "fixes_applied": "none needed. The repository has no tests folder. No dashboard test, script or library file reads the plan of this track at the old path.",
+    "post_move_test_gate": "One full PROJECT_TESTS run through the heavy-run wrapper after the move. Exit 0. Test Files 252 passed. Tests 4574 passed. The summary lines sit in tests_run_after_move."
+  },
+  "package_labels": {
+    "steps": 12,
+    "slots": 113,
+    "package_check_fails": 0,
+    "package_check_warns": 4,
+    "pdfx_1a_pages": 11,
+    "pdfx_1a_sha256": "7c104e4c2958b77eef0067596a21fe01321a4db4954497a8923889c8005b92c7",
+    "look_check_pages": 11,
+    "look_check_blocking_open": 0,
+    "note": "Labels and counts only. The real snapshot, the tagged package, the slot list and the PDFs stay in the internal folder outside the public repository."
+  },
+  "retained_evidence": [
+    "measure/archive/math_p3_b1_lesson1_20261205/ (spec.md, plan.md, test-strategy.md, metadata.json, automation-supervisor-closeout-manifest.json)",
+    "measure/runs/math_p3_b1_lesson1_20261205/ (all run logs, look-check.md, the four review result pairs, final-acceptance-90f01522.json and .log, closeout-b70cd4f7.json and .log, the manifest copy)",
+    "measure/runs/math_p3_b1_lesson1_20261205/automation-supervisor-closeout-manifest.json"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "not_copied_in": [
+      "the real snapshot, the tagged package and the slot list (internal folder outside the repository)",
+      "the lesson 1 PDFs (internal folder outside the repository)",
+      "the full PROJECT_TESTS output (only the summary lines are kept)"
+    ],
+    "note": "The orchestrator named no bulky run artifact to delete. Nothing was deleted. Final acceptance and closeout evidence stay in place."
+  },
+  "left_out_of_commit": [
+    "measure/runs/primary_v2_look_20261020/",
+    "measure/runs/storytime_*",
+    "measure/runs/green-s5g7-manifest.txt",
+    "video/storytime-song/scripts/render.mjs",
+    "dashboard/AGENTS.md",
+    "dashboard/raw.json",
+    "root --help and -.png",
+    "node_modules/",
+    "all other tracks' files"
+  ],
+  "open_items_outside_the_gate": [
+    "The Thai fill stays open. No Thai text was written in this card.",
+    "The publication gate stays open. It stays with Daniel's Task.",
+    "Nothing was published and nothing was pushed by this role.",
+    "The open review findings and limits sit in measure/tech-debt.md."
+  ],
+  "facts_changed": []
+}

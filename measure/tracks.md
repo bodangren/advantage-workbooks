@@ -134,11 +134,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## In Progress
 
-- [~] **Track: Math Advantage P3 Book 1: the Math lesson shape in the workbook schema, the Math package checker, and lesson 1 in English with the Thai slots marked.** *(Created: 2026-12-05)*
-  *Link: [./tracks/math_p3_b1_lesson1_20261205/](./tracks/math_p3_b1_lesson1_20261205/)*
-  *Status: in progress (PM card 2026-12-05 14:40)*
-  *Light gates: one Red/Green round per phase, one review pass and a closeout. Only a wrong-output finding blocks; every other finding goes to measure/tech-debt.md. The shape holds the 12 steps of decision M2, as additions only, so the Primary shape and the Science shape stay byte-unchanged. The Mastery release math-th-primary-20261205-r01 stays internal, the Thai slots stay marked, the Thai draft for Daniel is a later card, and no release id goes into a tracked file.*
-
 - [x] **Track: Publisher Font Package**: Package dashboard compile-output fonts for publisher handoff. *(Completed: 2026-05-06)*
   *Link: [./archive/font_package_20260506/](./archive/font_package_20260506/)*
 
@@ -207,6 +202,11 @@ This file tracks all major tracks for the project. Each track has its own detail
   *No strategy line names a dashboard restyle. Reopen on a PM request.*
 
 ## Archived Tracks
+
+- [x] **Track: Math Advantage P3 Book 1: the Math lesson shape in the workbook schema, the Math package checker, and lesson 1 in English with the Thai slots marked.** *(Completed: 2026-12-07)*
+  *Link: [./archive/math_p3_b1_lesson1_20261205/](./archive/math_p3_b1_lesson1_20261205/)*
+  *Math Advantage P3 Book 1: add the Math lesson shape to the workbook schema as its own shape, with additions only, so the Primary shape and the Science shape stay byte-unchanged. The Math shape holds the 12 steps of decision M2: Warm-Up, Key Words, Learn, Try Together, Practice, Read the Problem, Explain Your Thinking, Check, Play, Challenge, Language Questions and Lesson Reflection. The track adds a Math package schema and a Math package checker in the same style as the Science checker, with the same 25 rows. It writes lesson 1 of Math Advantage P3 Book 1 in English with the Thai slots marked, on the first P3 indicator in the strand order of the Mastery release math-th-primary-20261205-r01, and it takes every node tag only from the real snapshot. The lesson prints in the new look of the archived look card and gets one look check over every page with the 11 blocking rules of that card. No Thai text is written and nothing is published. The real snapshot, the tagged package, the slot list and the PDFs stay in the internal folder, outside the public repository.*
+  *Note: Light card closeout. Final acceptance passed at 90f01522 (final-acceptance-90f01522.json, status pass, 0 Blockers). The card commits are Phase 1 Red 5b441122 and Green d2719eb5, Phase 2 Red 800ed1dd and Green 40826b77, the review-pass fix 41438b5c and the final acceptance HEAD 90f01522. The lesson 1 package labels are steps 12, slots 113, PACKAGE_CHECK fails 0 and warns 4, PDF/X-1a 11 pages with sha256 7c104e4c2958b77eef0067596a21fe01321a4db4954497a8923889c8005b92c7, and the look check pages 11 with blocking_open 0. The real snapshot, the tagged package, the slot list and the PDFs stay in the internal folder outside the public repository. No Thai text was written and nothing was published. The Thai fill and the publication gate stay open. The publication gate stays with Daniel's Task.*
 
 - [x] **Track: Science Advantage P3 Book 1 lesson 1 look v2: the Thai cast and the larger type, as a v2 of the two mock spreads. Light card.** *(Created: 2026-12-05)* *(Completed: 2026-12-05)*
   *Link: [./archive/science_p3_look_v2_20261205/](./archive/science_p3_look_v2_20261205/)*

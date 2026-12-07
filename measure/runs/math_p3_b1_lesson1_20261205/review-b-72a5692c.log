@@ -1,0 +1,16 @@
+Security review (narrow) of math_p3_b1_lesson1_20261205 at audited HEAD 72a5692c08a9a1dac7290d814998155364f6b061 (confirmed current with git rev-parse HEAD; phase_base_sha a457ae8f; role_base_sha 72a5692c). The Phase 3 diff is measure-only; the audit covers the whole card diff 278a77e1..72a5692c per test-strategy.md section 6.
+
+Probes (synthetic ASCII fixtures under ~/.cache/math-review-b/work, never the real package): both writer scripts refuse an --out inside the repository, inside the release folder (snapshot script), through an intermediate symlink, through a final-component symlink and through .. with exit 2 and nothing written; a sibling folder with the same prefix passes by design; the print CLI default root refuses a path inside the real repository. The render escapes every bilingual value (no triple-stash in any partial), the document title is escaped, attributes are schema-constrained, a hostile package field cannot inject HTML, script, an image, a CSS url() context or a remote path, and the printed document holds no node id, release label, sha256 or answer text. The print script strips the inherited unpkg tag, so Chrome loads a file:// page with zero remote references, no server and no leftover port (PRINT_COMPILE port_3127_closed: yes). Leak greps at 72a5692c: no Thai, no real node id, no label outside measure/; the real label, release sha256 and handoff paths sit only under measure/, which the guard excludes by design.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: pass
+track: math_p3_b1_lesson1_20261205
+phase: Phase 3: The memory, the review pass and the closeout
+commits: none
+tests_run: CI=true npx vitest run __tests__/math-package-cli.test.ts __tests__/math-render-cli.test.ts __tests__/math-render.test.ts --maxWorkers=1 (heavy-run wrapper; exit 0, 3 files, 43 passed, 0 skipped); tsx probes of the snapshot and print CLI containment (14 cases) and echo behavior (4 cases); render and hostile-injection probes; leak greps at 72a5692c (RELEASE_LEAK_CHECK both clauses, THAI_GREP, PACKAGE_PATHS)
+files_changed: measure/runs/math_p3_b1_lesson1_20261205/review-b-72a5692c.json, measure/runs/math_p3_b1_lesson1_20261205/review-b-72a5692c.log
+plan_updates: none
+known_failures: none. 0 blocking findings; 4 nit findings (F1 duplicate-id echo in the check CLI error path; F2 raw non-ASCII in --slots output; F3 missing test pins for the snapshot script release-folder and symlink refusals; F4 strategy prose overstates the no-real-label rule that the guard scopes to outside measure/)
+handoff: Result JSON: measure/runs/math_p3_b1_lesson1_20261205/review-b-72a5692c.json (status pass, confidence high, retry_recommendation none). Blocking set empty; the 4 nits route to measure/tech-debt.md. provenance: phase_base_sha a457ae8f, role_base_sha 72a5692c08a9a1dac7290d814998155364f6b061, audited_head_sha 72a5692c08a9a1dac7290d814998155364f6b061 (current). security_applicability: applicable_narrow (Phase 3 diff measure-only; the card diff holds the security surface). route: kimi-code-plan-cn/kimi-for-coding (run_id 8678, family kimi). No real package, release file, handoff file or Thai file was opened; every opened file passed the Thai filter first; scratch fixtures are synthetic and live outside the repository.
+END_MEASURE_AGENT_RESULT

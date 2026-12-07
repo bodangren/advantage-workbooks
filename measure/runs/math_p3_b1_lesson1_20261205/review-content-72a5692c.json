@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Content review of lesson 1 at HEAD 72a5692c. No wrong output found. The 16 numeral and words pairs, the place-value answers, the 6 check items, the 3 challenge answers and the 3 language answers match the math. The package holds 113 slots, 0 Thai characters and no raw media keys. The checker reproduces fails 0, warns 5, result pass. Seven non-blocking findings (F1 to F7) go to measure/tech-debt.md.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] Read the Problem, field problem and the picture for Read the Problem, field forge_brief: the story name and the picture name use a person outside the fixed series cast (Tom, Lily, Mia, Ben, Leo, May, Teacher Kim). Rationale: the cast rule of the series names seven people. The owner confirms the name or swaps it for a cast name in the story and the picture together.",
+    "F2 [Major] Picture for Warm-Up, field forge_brief: the brief asks for big numbers on a price board and a bus number, and it also says no text. Rationale: the brief does not state that the digits are blank or unreadable. A picture generator can then write digits that the lesson does not teach or check. Fix: state that the board and the sign show no readable digits.",
+    "F3 [Major] Scope of the lesson against the indicator, all steps: the indicator also asks for reading and writing Thai numerals. The English package holds Hindu-Arabic numerals and English number words only. Rationale: an English package with 0 Thai characters cannot show Thai numerals. No English answer is wrong. The Thai card must teach that form before the lesson is complete.",
+    "F4 [Nit] Try Together item 3, Practice item 10, Check items 4 and 5 and Challenge item 2, field text: these ask for the value of one digit. Rationale: the indicator names reading and writing numbers, and the Thai standard of the row names number representations. Place value fits that scope. The reviewer reads it as covered with medium confidence.",
+    "F5 [Major] Checker row style-paragraphs, dashboard/lib/math/checks.ts line 679: the row reads the key text.en, but the Math package holds each Learn paragraph as a direct bilingual object. Rationale: the row warns with -1 words on every package, so the paragraph length style never gives a real count. The real counts are 37, 43, 40 and 37 words, which sit inside 35 to 60. No child-facing output is wrong. Record this checker defect in measure/tech-debt.md.",
+    "F6 [Nit] Checker rows style-match, style-fill, style-order and style-numbering: each row warns with the text not applicable in the Math shape on every package. Rationale: this is by design under P1-D10. Record the 4 permanent warns in measure/tech-debt.md so that they stay visible.",
+    "F7 [Nit] Play, rule 3, field en: the phrase out loud is a set phrase. Rationale: the lesson rule of spec (c) says no idiom. The one-word form aloud keeps the same meaning."
+  ],
+  "evidence": [
+    "sha256 of the package ~/Desktop/handoff/math-p3-b1/package/m01.json is fd35b7c67fd2e25c034d65d66d74c8ceb4b9589cd5ebc19f81d69b85e3f80454, equal to the pinned value.",
+    "Thai character count of the package is 0. Thai character count of the slot list is 0.",
+    "Structure: 12 steps, kinds in table order, 113 bilingual fields, 113 slots, 3 pictures with slot id, step, caption and forge_brief, no file key, no key matching audio, media, image, url, paid, voice, speech or video.",
+    "Th fields: 113 of 113 are slot markers, with th before en, and each hint is 1 to 80 characters with no closing bracket inside.",
+    "Math recomputed by script: 16 numeral and words pairs match, including the worked example, the try together, practice, read the problem and challenge answers.",
+    "Check items: 6 items with 3 options each. Each answer_option_id names one option, and each answer is the only correct option (item 5 has one option with a 0 in the tens place).",
+    "Language audit: 158 sentences across the 12 steps and the title and picture captions. Step counts: Warm-Up 6, Key Words 15, Learn 32, Try Together 8, Practice 21, Read the Problem 6, Explain 9, Check 25, Play 8, Challenge 12, Language Questions 8, Lesson Reflection 4. No sentence has more than 12 words. No instruction sentence has more than 10 words. No choice has more than 4 words. No passive form was found.",
+    "Release row of the first P3 indicator (read only): its Thai text asks for reading and writing Hindu-Arabic numerals, Thai numerals and words, up to 100,000 and 0. Grade 3, standard 1.1. Linked vocabulary: 2 terms (numeral and number), both used by Key Words. Aligned to the Thai standard of the row. No process node links to it, so no process tag is possible.",
+    "Tag map: indicator on 12 of 12 steps; Key Words also tags the 2 linked terms; Lesson Reflection tags the Thai standard. Every tag matches an edge of the release.",
+    "PACKAGE_CHECK rerun (read only, check mode with --snapshot and --release): exit 0; steps 12; unknown_ids 0; thai_chars 0; slots 113; fails 0; warns 5 (style-paragraphs, style-match, style-fill, style-order, style-numbering); result pass.",
+    "Answer-reference slots: 21 (Try Together 3, Practice 10, Read the Problem 1, Explain 1, Challenge 3, Language Questions 3). Slots in the printed student book: 113 minus 21 = 92, which matches the print label. Not a finding."
+  ],
+  "commands": [
+    "sha256sum ~/Desktop/handoff/math-p3-b1/package/m01.json",
+    "LC_ALL=C.UTF-8 grep -cP '[\\x{0E00}-\\x{0E7F}]' on the package and on the slot list (both 0)",
+    "python3 -I audit script (scratch, outside the repository): math recompute, bilingual walk, sentence and instruction lengths, passive scan",
+    "python3 -I audit script (scratch, outside the repository): raw keys, choice lengths, instruction lengths, picture fields",
+    "python3 -I read of the release knowledge-space file (read only): indicator, edges and standard",
+    "cd dashboard && TMPDIR=/home/daniebo/.cache/tmp node --import tsx scripts/check-math-package.ts <package> --snapshot <snapshot> --release <release folder> (exit 0, result pass)"
+  ],
+  "changed_files": [
+    "measure/runs/math_p3_b1_lesson1_20261205/review-content-72a5692c.json",
+    "measure/runs/math_p3_b1_lesson1_20261205/review-content-72a5692c.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium"
+}
