@@ -1,0 +1,81 @@
+# Phase 2 print compile log, math_p3_b1_lesson1_20261205
+
+Role: jr-green (Measure Jr Green). Task 5 of Phase 2: Print compile.
+Route: Claude (reads the real package). Route run_id: 8646.
+Lesson: 1. Phase base: b4c42a13. Role base: 8a7d19b1. Render code commit: 40826b77.
+Package: ~/Desktop/handoff/math-p3-b1/package/m01.json, sha256 fd35b7c67fd2e25c034d65d66d74c8ceb4b9589cd5ebc19f81d69b85e3f80454 (unchanged in this task).
+Job: one heavy-run job (`bash ~/.cache/math-p2-print/run.sh`, `set -e`, outside the repository).
+
+## Commands and exit codes
+
+| Step | Command | Exit |
+|---|---|---|
+| 1 | `npx tsx scripts/print/make-math-lesson-pdf.ts <package> --out ~/Desktop/handoff/math-p3-b1/pdf/chrome/m01.pdf` | 0 (`pages: 11`, `result: written`) |
+| 2 | `npx tsx scripts/print/make-pdfx.ts <chrome pdf> --out ~/Desktop/handoff/math-p3-b1/pdf/Math-Advantage-P3-Book-1-Lesson-1_PDFX-1a.pdf` | 0 (`PDF/X-1a:2001`, 3 fonts, `All checks pass.`) |
+| 3 | `npx tsx scripts/print/make-pdfx.ts <PDF/X-1a file> --check` | 0 (`All checks pass.`) |
+| 4 | `npx tsx scripts/print/make-math-lesson-pdf.ts <package> --out ~/Desktop/handoff/math-p3-b1/pdf/chrome/m01-repeat.pdf` | 0 (`pages: 11`, `result: written`) |
+
+`make_pdfx_check_exit: 0`.
+
+## Labels (measured with pdfinfo, pdffonts, pdftotext and sha256)
+
+pages: 11
+pages_pdfx: 11
+pages_repeat: 11
+page_size_ok: yes (all 11 pages within 2 pt of 595.28 x 807.87 pt)
+chrome_type3: 0
+pdfx_type3: 0
+pdfx_fonts_embedded: yes
+make_pdfx_check_exit: 0
+chrome_title_ok: yes
+pdfx_title_ok: yes
+title_ok: yes
+titles_expected: 12
+titles_found: 12
+titles_in_order: yes
+key_heading_count: 0
+thai_chars: 0
+pdf_node_ids: 0
+repeat_text_equal: yes
+repeat_pages_equal: yes
+pdf_paths_in_repo: 0
+port_3127_closed: yes (no listener before the run and after the run)
+
+## Label not met as written: th_markers_equal_slots
+
+| Label | Value | Result |
+|---|---|---|
+| `th_markers_pkg` (every `[TH:` marker in the package) | 113 | equals the `slots` label of the content log |
+| `th_markers_pdf` (every `[TH:` marker in the PDF text, whitespace collapsed, so line wraps do not split a marker) | 92 | |
+| `th_markers_answer_only` (markers in answer-reference fields: `answer`, `answer.text`, `model_answer`) | 21 | |
+| `th_markers_printed_expected` (113 minus 21) | 92 | |
+| `th_markers_printed_equal_expected` | yes | |
+| `th_markers_equal_slots` (as written, expects 113) | no | |
+
+Cause: the student book does not print answer text. Spec requirement (c) and the look card convention 12 move the answer key to the teacher book. The 21 answer-reference slots therefore print no marker. All 92 markers of printed fields appear in the PDF. The render does not fail. The gate expectation of 113 does not fit the spec. The orchestrator must decide the expected value. This task stays `[~]`.
+
+## Hashes and paths
+
+| File | sha256 |
+|---|---|
+| `~/Desktop/handoff/math-p3-b1/pdf/Math-Advantage-P3-Book-1-Lesson-1_PDFX-1a.pdf` (11 pages) | 7c104e4c2958b77eef0067596a21fe01321a4db4954497a8923889c8005b92c7 |
+| `~/Desktop/handoff/math-p3-b1/pdf/chrome/m01.pdf` (11 pages) | 02ece3c5404cbf7686e67d78809f4e4f83261dfbdf79fc833ffc9b60fe46c4d3 |
+| `~/Desktop/handoff/math-p3-b1/pdf/chrome/m01-repeat.pdf` (11 pages) | ba91091a103ff48525c620b17947f2c6a350ab6ee00cc25006738b04e6147077 |
+
+The PDFs stay outside the repository.
+
+## Diagnosis of the first labels run
+
+- `page_size_ok`: a bug in the label script. It read the page sizes without `-f 1 -l N`. A second read with per-page sizes gave 11 of 11 pages in tolerance. The render was not changed.
+- `titles_in_order`: a false result of the first label script. A short English title also appears in body text. The label now matches each step number badge with its English title. Result: 12 of 12 found, in order.
+- `th_markers_equal_slots`: see above.
+
+No render, partial, CSS, print script or package change was made. No commit to the code paths was made.
+
+## Look-check input
+
+`pdftoppm -r 110 -png <PDF/X-1a file> ~/.cache/math-p3-look/page` ran. It wrote 11 images (`page-01.png` to `page-11.png`) outside the repository.
+
+## Facts changed (company-facing)
+
+none
