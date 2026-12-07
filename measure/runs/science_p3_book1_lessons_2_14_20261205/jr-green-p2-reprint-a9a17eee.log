@@ -1,0 +1,156 @@
+# Phase 2 reprint log, science_p3_book1_lessons_2_14_20261205, lesson 1
+
+Role: jr-green (Measure Jr Green). Tasks: "The lesson 1 reprint" and "The look check of the lesson 1 reprint".
+Route: claude-agent/haiku. Route run_id: 8740. No coder. No push. No publish. No paid generation.
+Phase: `Phase 2: The new look and the indicator order [phase_base_sha: 74bb6f51]`.
+Role base: a9a17eee (HEAD at the start). Green code commit: 18e972ee. Fix commit (look check): 9e8ecdf6.
+Package: `~/Desktop/handoff/science-p3-b1/package/s01.json` (the lesson 1 package; the archived card used the same name). sha256 `5015fc1add4bd56797436ee7b4b683de01f42645b54069b88d9fc22cdb9675b1`, 20657 bytes, unchanged in this phase.
+Heavy job: one wrapper job per run (`heavy-run.sh -c "bash ~/.cache/sci-p2-print/run-s01.sh"`), `set -e`, outside the repository. TMPDIR `~/.cache/tmp`; Ghostscript with TMPDIR `/tmp`.
+
+## Provisional MEASURE_AGENT_RESULT (superseded by the block at the end)
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pending
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 2: The new look and the indicator order [phase_base_sha: 74bb6f51]
+commits: pending
+END_MEASURE_AGENT_RESULT
+
+## Task 1: the lesson 1 reprint
+
+### Old PDF (before the overwrite)
+
+| Item | Value |
+|---|---|
+| Path | `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-1_PDFX-1a.pdf` |
+| Copy kept | `~/Desktop/handoff/science-p3-b1/pdf/old-look/Science-Advantage-P3-Book-1-Lesson-1_PDFX-1a.pdf` |
+| sha256 | `1cc9226bda268b9bc901d449cd2b2b6546e3f929d23d9758c6c07a5669e25bf3` |
+| Bytes | 418266 |
+| Pages | 7 |
+
+### Commands and exit codes (PRINT_COMPILE, lesson 1)
+
+| Step | Command | Exit |
+|---|---|---|
+| 1 | `npx tsx scripts/check-science-package.ts <package> --snapshot <snapshot> --release <release>` (PACKAGE_CHECK) | 0 |
+| 2 | `npx tsx scripts/print/make-science-lesson-pdf.ts <package> --out <chrome pdf> --dry-run` | 0 (`result: dry-run`) |
+| 3 | `npx tsx scripts/print/make-science-lesson-pdf.ts <package> --out pdf/chrome/s01.pdf` | 0 (`pages: 11`, `result: written`) |
+| 4 | `TMPDIR=/tmp npx tsx scripts/print/make-pdfx.ts pdf/chrome/s01.pdf --out <pdf-1>` | 0 (PDF/X-1a:2001, 3 fonts, `All checks pass.`) |
+| 5 | `TMPDIR=/tmp npx tsx scripts/print/make-pdfx.ts <pdf-1> --check` | 0 (`All checks pass.`) |
+| 6 | `npx tsx scripts/print/make-science-lesson-pdf.ts <package> --out pdf/chrome/s01-repeat.pdf` | 0 (`pages: 11`, `result: written`) |
+
+The first compile of this task ran with commit 18e972ee. The sha256 of that compile is `a6f4bb5963449c04a102e0defa5ce9cb12d11c44e758401909c379af4b7a7eb6`. It is kept in `~/Desktop/handoff/science-p3-b1/pdf/first-compile/`. The look check found one blocking finding in it (rule 7). Commit 9e8ecdf6 fixed it. The compile ran again with that commit. The second compile is the final PDF.
+
+### PACKAGE_CHECK (lesson 1, before the compile)
+
+| Label | Value |
+|---|---|
+| steps | 12 |
+| unknown_ids | 0 |
+| thai_chars | 0 |
+| slots | 88 |
+| fails | 0 |
+| warns | 0 |
+| result | pass |
+| slots_independent | 88 (a walk of every `[TH:` marker in the package, scratch script with `python3 -I`) |
+
+### PRINT_COMPILE labels (final PDF)
+
+| Label | Value |
+|---|---|
+| pages | 11 (Chrome 11, PDF/X-1a 11, repeat 11) |
+| page_size_ok | yes (all 11 pages of each file within 2 pt of 595.28 x 807.87 pt; checked per page with `pdfinfo -f i -l i`) |
+| chrome_type3 | 0 |
+| pdfx_type3 | 0 |
+| pdfx_fonts_embedded | yes (3 fonts, every row `emb yes`) |
+| make_pdfx_check_exit | 0 |
+| title_ok | yes (both PDFs hold `Science Advantage` and neither `Primary Advantage` nor `Reading Advantage`) |
+| titles_found | 12 |
+| titles_with_number | 12 (the step number sits before its `[TH:` marker and its English title) |
+| titles_in_order | yes |
+| key_heading_count | 0 |
+| thai_chars | 0 |
+| pdf_node_ids | 0 |
+| printable_slots | 83 |
+| answer_reference_slots | 5 (the markers under the `answer` and `model_answer` keys of the package) |
+| th_markers_pdf | 83 (whitespace collapsed before the count) |
+| th_markers_equal_printable_slots | yes (83 = 88 - 5) |
+| repeat_text_equal | yes (`cmp` of the page text of both Chrome PDFs) |
+| repeat_pages_equal | yes |
+| pdf_paths_in_repo | 0 |
+| port_3127_closed | yes (`ss -ltn` shows no listener before and after the job) |
+
+The slot list (`SLOT_LIST`) did not run in this task. The slots folder holds no file for lesson 1, and the PRINT_COMPILE row does not need one.
+
+### Final hashes and sizes
+
+| File | sha256 | Bytes | Pages |
+|---|---|---|---|
+| Final PDF/X-1a, `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-1_PDFX-1a.pdf` | `d2cd60b6feb283623a814afbaded57e6456890f13ecaf6f46e239ef31be81ce4` | 423779 | 11 |
+| First compile (kept), `pdf/first-compile/` | `a6f4bb5963449c04a102e0defa5ce9cb12d11c44e758401909c379af4b7a7eb6` | 423694 | 11 |
+| Chrome PDF, `pdf/chrome/s01.pdf` | `a8f9cee589c010d1933959378ba681c3e907a91311a1b64ab6f477fd69195cb3` | 50491 | 11 |
+| Chrome repeat, `pdf/chrome/s01-repeat.pdf` | `1ec18521a267b8f17dc3a09ef6d7ff0a854056f6315e2cc7d8f229375d8688b1` | 50491 | 11 |
+| Old PDF (before the overwrite) | `1cc9226bda268b9bc901d449cd2b2b6546e3f929d23d9758c6c07a5669e25bf3` | 418266 | 7 |
+
+### PDF_PATHS and PACKAGE_PATHS (lesson 1)
+
+| Label | Value |
+|---|---|
+| pdf_path | `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-1_PDFX-1a.pdf` |
+| pdf_exists | yes |
+| pdf_bytes | 423779 |
+| pdf_tracked | 0 (`git ls-files \| grep -c 'Lesson-1_PDFX'` prints 0; `find` of the repository for `Science-Advantage-P3*` prints 0) |
+| pdf_control | 1 (`git ls-files -- measure/tracks/science_p3_book1_lessons_2_14_20261205 \| grep -c 'plan.md'`) |
+| package_path | `~/Desktop/handoff/science-p3-b1/package/s01.json` |
+| package_exists | yes |
+| package_bytes | 20657 |
+| package_tracked | 0 (`git ls-files -- '*.json' \| grep -c 's01.json'` prints 0) |
+| package_control | 76 (`git ls-files -- '*.json' \| grep -c 'metadata.json'`) |
+
+### Thai counts (handoff folders)
+
+| Folder | Count |
+|---|---|
+| `package/` | 0 |
+| `topics/` | 0 |
+| `slots/` | no file (the folder is empty) |
+
+## Task 2: the look check of the reprint
+
+- Images: `pdftoppm -r 110 -png` into `~/.cache/sci-p3-look/lesson-01/` (page-01.png to page-11.png). Outside the repository.
+- Pass 1 (first compile): 11 pages viewed. Rule 7 blocking on page 11 (write-in area with no text).
+- Fix round (one): commit 9e8ecdf6, `dashboard/lib/science/styles.ts`, 3 lines added (`.reflect-line { break-after: avoid; }`). Gate: `CI=true npx vitest run __tests__/science-lesson-batch.test.ts __tests__/science-look-v2.test.ts __tests__/science-render.test.ts --maxWorkers=1`: 3 test files passed, 55 tests passed, exit 0. `npx tsc --noEmit` exit 0. Guards after the fix commit: `LOOK_CONTRACT_GUARD` `look_contract_files_changed: 4`, `look_contract_files_expected: 4`. `SCHEMA_DIFF_GUARD` `schema_diff_files: 0`. The Red files and the fixture of the phase are unchanged by the fix commit (`red_files_changed_by_fix_commit: 0`). `THAI_GREP` over the code paths prints nothing, exit 1.
+- Recompile: the same job ran again with commit 9e8ecdf6. All commands exited 0. Labels as above.
+- Changed pages (text hash of `pdftotext` per page, compared with the first compile): pages 10 and 11. Pages 1 to 9 are unchanged. Re-look: pages 9, 10 and 11.
+- Look check file: `measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-1.md`.
+
+| Label | Value |
+|---|---|
+| pages | 11 |
+| pages_listed | 11 |
+| blocking_found | 1 (rule 7, page 11, before the fix) |
+| blocking_open | 0 |
+| changed_pages | 2 |
+| fix_commits | 9e8ecdf6 |
+| notes_open | 9 (F-01, F-02, F-03, F-04, F-05, F-06, F-08, F-09, F-10) |
+| rule_9 | not applicable |
+| rule_10 | not applicable |
+
+## Facts changed (company-facing)
+
+none
+
+## MEASURE_AGENT_RESULT
+
+role: jr-green
+status: complete
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 2: The new look and the indicator order [phase_base_sha: 74bb6f51]
+commits: 18e972ee (Green code, the render that the reprint compiles); 9e8ecdf6 (look-check fix, styles.ts); commit 1 of the records (plan, look check, debt row, this log); commit 2 (records sha on the task lines)
+tests_run: PACKAGE_CHECK exit 0 (steps 12, unknown_ids 0, thai_chars 0, slots 88, fails 0, warns 0, result pass); PRINT_COMPILE exit 0 (twice: first compile, final compile); PDF/X-1a --check exit 0; repeat render exit 0; the fix gate `vitest run` of 3 files exit 0 (55 tests passed); `npx tsc --noEmit` exit 0; THAI_GREP exit 1 with no output; LOOK_CONTRACT_GUARD 4 of 4; SCHEMA_DIFF_GUARD 0
+files_changed: dashboard/lib/science/styles.ts (commit 9e8ecdf6); measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md; measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-1.md (new); measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p2-reprint-a9a17eee.log (new); measure/tech-debt.md (one row merged)
+plan_updates: "The lesson 1 reprint" [x] with code commit 18e972ee, sha256 old and new, labels; "The look check of the lesson 1 reprint" [x] with code commit 9e8ecdf6, blocking count 0, changed pages 2, notes 9, look check path
+known_failures: none in the gates. The note findings F-08 (a split prompt of step 12) and F-09 (no step subtitle printed) stay open as debt. F-08 needs a second fix round, so it is not in this phase.
+handoff: pages 11; blocking_open 0; old PDF sha256 1cc9226bda268b9bc901d449cd2b2b6546e3f929d23d9758c6c07a5669e25bf3 (7 pages); new PDF sha256 d2cd60b6feb283623a814afbaded57e6456890f13ecaf6f46e239ef31be81ce4 (11 pages); first compile sha256 a6f4bb5963449c04a102e0defa5ce9cb12d11c44e758401909c379af4b7a7eb6 (11 pages, before the fix); fix commit 9e8ecdf6; findings by count: blocking 1 found and fixed, notes 9 (rule 12: 1, rule 13: 2, rule 14: 4, rule 16: 2); Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
