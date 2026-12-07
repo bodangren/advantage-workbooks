@@ -1,0 +1,207 @@
+# Phase 5 remediation log: reprint of lessons 11 to 14, science_p3_book1_lessons_2_14_20261205
+
+Role: jr-green (Measure Jr Green). Route: claude-agent/haiku. Route run_id: 8794. No coder. No push. No publish. No paid generation.
+Phase: `Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]`.
+Role base: `88b2a51f` (HEAD at the start and at the end of the compile). `git diff --stat 88b2a51f HEAD -- dashboard` printed nothing before the compile, so the dashboard did not change.
+Reason for the reprint: the step title size changed in commit `5edcb967` (18 pt). The content of lessons 2, 3, 6, 7, 11, 12 and 14 changed outside the repository. This job reprints lessons 11 to 14 (part 3 of 3). Part 1 (lessons 1 to 5) is done. Lessons 6 to 10 run in parallel in another role.
+This log holds labels, counts, hashes, lesson numbers, page numbers and file paths. It holds no lesson text and no node id.
+
+## Provisional MEASURE_AGENT_RESULT (superseded by the block at the end)
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pending
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: pending
+END_MEASURE_AGENT_RESULT
+
+## 1. Inputs
+
+| Lesson | Package | Package change in this job |
+|---|---|---|
+| 11 | `~/Desktop/handoff/science-p3-b1/package/s11.json` | none |
+| 12 | `~/Desktop/handoff/science-p3-b1/package/s12.json` | none |
+| 13 | `~/Desktop/handoff/science-p3-b1/package/s13.json` | none |
+| 14 | `~/Desktop/handoff/science-p3-b1/package/s14.json` | none |
+
+No blocking finding came from a package, so no package fix ran. `package-before-review/` was not changed by this job. No CSS file changed. No file under `dashboard/` changed.
+
+## 2. Step 1: old PDFs kept
+
+Copies in `~/Desktop/handoff/science-p3-b1/pdf/before-title-fix/`. Per-page text hashes of the old PDFs are in `~/.cache/sci-reprint/old-pagehash-lesson-N.txt`.
+
+| Lesson | Old PDF sha256 | Old bytes | Old pages |
+|---|---|---|---|
+| 11 | `914d4c86846017b1f8e26b508df6c8b84f13250e055c5458410af1220d2ee55a` | 424326 | 10 |
+| 12 | `f38c15096ec142345a01c6eaa03a694d8db99e46df06fb666b853e01e8dced14` | 425012 | 10 |
+| 13 | `4a2dd2a9ea8f821cbd669a8f8987848914f2f41ccaee3d6bc33387880eae09db` | 425298 | 10 |
+| 14 | `d039964eae9146aab2b2bed0c7689deef95d9a8d98b164ce318559d865445d93` | 423745 | 10 |
+
+## 3. Step 2: PACKAGE_CHECK per lesson (labels only)
+
+Command: `cd dashboard && npx tsx scripts/check-science-package.ts <package> --snapshot <snapshot> --release <release>`. Run for each lesson in this job, on a Claude route.
+
+| Lesson | exit | steps | unknown_ids | thai_chars | slots | fails | warns | result |
+|---|---|---|---|---|---|---|---|---|
+| 11 | 0 | 12 | 0 | 0 | 88 | 0 | 0 | pass |
+| 12 | 0 | 12 | 0 | 0 | 91 | 0 | 0 | pass |
+| 13 | 0 | 12 | 0 | 0 | 87 | 0 | 0 | pass |
+| 14 | 0 | 12 | 0 | 0 | 88 | 0 | 0 | pass |
+
+## 4. Step 2: PRINT_COMPILE (one heavy-run job, `set -e`, outside the repository)
+
+Command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=3000 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "bash ~/.cache/sci-reprint/print-11-14.sh"`. The script ran per lesson: `make-science-lesson-pdf.ts` to `chrome/sNN.pdf`, then `make-pdfx.ts` to the PDF/X-1a path, then `make-pdfx.ts --check`, then the repeat render to `chrome/sNN-repeat.pdf`. Log: `~/.cache/sci-reprint/print-11-14.log`.
+
+| Step | Result for each of lessons 11 to 14 |
+|---|---|
+| print | exit 0 |
+| make-pdfx | exit 0 |
+| make-pdfx --check | exit 0 (`make_pdfx_check_exit: 0`) |
+| repeat | exit 0 |
+| job | `port_3127_before=0`, `port_3127_after=0`, `job_done`, job exit 0 |
+
+## 5. Step 2: labels per lesson (scratch script `~/.cache/sci-reprint/labels.py`, `python3 -I`)
+
+| Label | L11 | L12 | L13 | L14 |
+|---|---|---|---|---|
+| pages | 10 | 11 | 10 | 10 |
+| pages_chrome | 10 | 11 | 10 | 10 |
+| pages_repeat | 10 | 11 | 10 | 10 |
+| page_size_ok | yes | yes | yes | yes |
+| chrome_type3 | 0 | 0 | 0 | 0 |
+| pdfx_type3 | 0 | 0 | 0 | 0 |
+| pdfx_fonts_embedded | yes | yes | yes | yes |
+| title_ok | yes | yes | yes | yes |
+| titles_found | 12 | 12 | 12 | 12 |
+| titles_in_order | yes | yes | yes | yes |
+| key_heading_count | 0 | 0 | 0 | 0 |
+| thai_chars | 0 | 0 | 0 | 0 |
+| pdf_node_ids | 0 | 0 | 0 | 0 |
+| slots_total | 88 | 91 | 87 | 88 |
+| answer_reference_slots | 5 | 5 | 5 | 5 |
+| printable_slots | 83 | 86 | 82 | 83 |
+| th_markers | 83 | 86 | 82 | 83 |
+| th_markers_equal_printable_slots | yes | yes | yes | yes |
+| repeat_text_equal | yes | yes | yes | yes |
+| repeat_pages_equal | yes | yes | yes | yes |
+| title_to_body_height_ratio | 1.3 | 1.3 | 1.3 | 1.3 |
+
+Notes on the labels:
+- `slots_total` counts the `[TH:` markers in the package JSON. `answer_reference_slots` counts the markers under the keys `answer` and `model_answer`. `printable_slots` equals the total minus the answer references. `th_markers` counts the `[TH:` markers of the PDF text.
+- `slots_total` equals the `slots` label of `PACKAGE_CHECK` for each lesson (section 3).
+- `title_to_body_height_ratio` compares the bounding-box height of the first word of step 1 with the median word height of page 1. The expected value is 18 / 14 = 1.29. The measured value is 1.3.
+- The title line of both PDFs holds `Science Advantage`. Neither `Primary Advantage` nor `Reading Advantage` appears.
+- The page count of lesson 12 moved from 10 to 11. The other lessons keep their page count.
+
+## 6. Step 2: new hashes and sizes
+
+| Lesson | Old sha256 | New PDF sha256 | Old bytes | New bytes | Old pages | New pages |
+|---|---|---|---|---|---|---|
+| 11 | `914d4c86...220d2ee55a` | `21a4c21226fc92e356bb8ac01c2543f6c6d33be1cf1fa17e76d16a04a6230051` | 424326 | 424058 | 10 | 10 |
+| 12 | `f38c15096ec142345a01c6eaa03a694d8db99e46df06fb666b853e01e8dced14` | `dc3115abd44018f6f713dc96ffc69ff2a8ba0a2888565e00578b523ee9a98146` | 425012 | 426518 | 10 | 11 |
+| 13 | `4a2dd2a9ea8f821cbd669a8f8987848914f2f41ccaee3d6bc33387880eae09db` | `d2e32930dd7807e587a8f195fd9674117b1b0432d9464ee37cadb84a0fc7ca0b` | 425298 | 424874 | 10 | 10 |
+| 14 | `d039964eae9146aab2b2bed0c7689deef95d9a8d98b164ce318559d865445d93` | `8d4162919962b59ace90458575b375c542008efaf3f9c9aad1934963be5ef63c` | 423745 | 423210 | 10 | 10 |
+
+The new PDF files are at `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf`.
+
+## 7. Step 3: changed pages
+
+Changed pages are the pages whose per-page text hash (`pdftotext -layout`) differs from the old PDF.
+
+| Lesson | changed_pages | Unchanged pages |
+|---|---|---|
+| 11 | 10 of 10 (1 to 10) | none |
+| 12 | 11 of 11 (1 to 11) | none |
+| 13 | 10 of 10 (1 to 10) | none |
+| 14 | 10 of 10 (1 to 10) | none |
+
+The title change moves the text on every page. The look check reads all 41 pages, not only the changed pages.
+
+## 8. PDF_PATHS (per lesson, with the controls)
+
+| Label | Value |
+|---|---|
+| pdf_exists | yes (all 4) |
+| pdf_bytes | 424058, 426518, 424874, 423210 (lessons 11 to 14) |
+| pdf_tracked | 0 (`git ls-files \| grep -c 'Science-Advantage-P3-Book-1-Lesson'`) |
+| pdf_tracked_control | 1 (`git ls-files -- measure/tracks/science_p3_book1_lessons_2_14_20261205 \| grep -c 'plan.md'`) |
+| pdf_paths_in_repo | 0 (`find` of the repository for `Science-Advantage-P3-Book-1-Lesson-*`, `.git` pruned) |
+| port_3127_closed | yes (no listener before and after the job) |
+
+## 9. Step 4: look check (see `look-check-reprint-lessons-11-14.md`)
+
+Every page of every lesson was read as a 110 dpi image, 41 pages in all.
+
+| Lesson | pages | pages_listed | changed_pages | blocking_found | blocking_open | notes_open | title_to_body_height_ratio |
+|---|---|---|---|---|---|---|---|
+| 11 | 10 | 10 | 10 | 0 | 0 | 5 | 1.3 |
+| 12 | 11 | 11 | 11 | 0 | 0 | 5 | 1.3 |
+| 13 | 10 | 10 | 10 | 0 | 0 | 6 | 1.3 |
+| 14 | 10 | 10 | 10 | 0 | 0 | 6 | 1.3 |
+
+- Blocking findings: none in any lesson. No fix round ran.
+- Rules 9 and 10 read `not applicable`. Rules 15 and 16 are not counted.
+- Lesson 12, the record table of step 6: four columns, and the table fits the step box. Rule 3 reads pass.
+- Text edge check (`pdftotext -bbox`): the largest text x of every page is at most 538.6 pt. The page is 595.28 pt wide. Lessons 12 (pages 2 and 3) and 13 (page 2) have body lines that reach the right edge of the step box. Note L12-05 and L13-06 hold these lines.
+
+## 10. Step 5: fix round
+
+Not run. No blocking finding in any lesson. No package changed and no CSS changed.
+
+## 11. Step 6: notes
+
+Notes stay in the look file and go to the closeout merge: 22 notes in all (lesson 11: 5, lesson 12: 5, lesson 13: 6, lesson 14: 6). Most notes are write rows or match items that continue on the next page, or a Thai line that ends one page while the English line starts the next.
+
+## 12. Step 7: checks after the four lessons
+
+| Check | Result |
+|---|---|
+| `INDICATOR_ORDER` (`make-science-lessons-pdf.ts --packages ... --order topics/p3-indicator-order.txt`) | exit 0. `indicator_order: ok` for lessons 1 to 14. `indicator_order_result: pass`. |
+| Thai code points in `package`, `slots` and `topics` (`LC_ALL=C.UTF-8 grep -rcP '[\x{0E00}-\x{0E7F}]'`) | 0 in every file. Sum 0. |
+| `PACKAGE_CHECK` for lessons 1 to 14 | exit 0 for each. `steps: 12`, `unknown_ids: 0`, `thai_chars: 0`, `fails: 0`, `warns: 0`, `result: pass` for each. |
+| `SLOT_LIST` line count equals the `slots` label | yes for each of lessons 1 to 14 (88, 87, 88, 87, 87, 89, 87, 87, 87, 86, 88, 91, 87, 88). |
+
+Slot files: `~/Desktop/handoff/science-p3-b1/slots/sNN.txt` for lessons 1 to 14. The files were rewritten with the current packages. The content was equal to the previous files (`cmp`), so no slot list changed. The previous files are in `~/.cache/sci-reprint/slots-old/`.
+
+Observed for the closeout, not checked in this job: the slot count of lesson 3 is 88 and of lesson 6 is 89. The Phase 3 records show 87 for both. The packages changed after those records, in the content review of this track (task provenance). The cause is not checked here.
+
+## 13. Commands and exit codes
+
+| Command | Exit |
+|---|---|
+| `git diff --stat 88b2a51f HEAD -- dashboard` | empty (no change) |
+| `PACKAGE_CHECK` for lessons 11 to 14 | 0 each |
+| heavy job, `print-11-14.sh` (four lessons, `set -e`) | 0 |
+| labels, lessons 11 to 14 (`python3 -I labels.py N`) | 0 each |
+| `PDF_PATHS` probes (section 8) | as printed |
+| `PACKAGE_CHECK` for lessons 1 to 14 (`package-labels.sh`) | 0 each |
+| `SLOT_LIST` for lessons 1 to 14 | 0 each |
+| `INDICATOR_ORDER` | 0 |
+
+## 14. Files changed
+
+- `measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-reprint-lessons-11-14.md` (new)
+- `measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p5-reprint-11-14-88b2a51f.log` (new)
+
+Not touched: `plan.md`, `tech-debt.md`, `lesson-NN.log`, `look-check-lesson-N.md`, the reprint files of lessons 1 to 10, and the dirty paths of other owners.
+Outside the repository, new: `~/.cache/sci-reprint/` (scripts and scratch files), `~/Desktop/handoff/science-p3-b1/pdf/before-title-fix/` (the old PDFs of lessons 11 to 14), and the four new PDF/X-1a files of lessons 11 to 14 and their `chrome/` renders.
+
+## 15. Facts changed (company-facing)
+
+Facts changed (company-facing): none
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: see git log
+tests_run: PACKAGE_CHECK for lessons 1 to 14 (exit 0 each, 0 FAIL, 0 warns); PRINT_COMPILE for lessons 11 to 14 (exit 0 each); labels per lesson in section 5; PDF_PATHS per lesson in section 8; LOOK_CHECK of 41 pages in look-check-reprint-lessons-11-14.md; SLOT_LIST for lessons 1 to 14; INDICATOR_ORDER (lessons 1 to 14 ok); Thai count 0 in package, slots and topics
+files_changed: measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-reprint-lessons-11-14.md (new); measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p5-reprint-11-14-88b2a51f.log (new)
+plan_updates: none
+known_failures: none. Notes only (22, rules 12 and 14), listed in the look file for the closeout merge. Observed: slot counts of lessons 3 (88) and 6 (89) differ from the Phase 3 records (87); not checked here.
+handoff: Lesson 11: old sha256 914d4c86846017b1f8e26b508df6c8b84f13250e055c5458410af1220d2ee55a, new sha256 21a4c21226fc92e356bb8ac01c2543f6c6d33be1cf1fa17e76d16a04a6230051, pages 10 to 10, changed pages 1 to 10, blocking_open 0, notes 5, title ratio 1.3. Lesson 12: old sha256 f38c15096ec142345a01c6eaa03a694d8db99e46df06fb666b853e01e8dced14, new sha256 dc3115abd44018f6f713dc96ffc69ff2a8ba0a2888565e00578b523ee9a98146, pages 10 to 11, changed pages 1 to 11, blocking_open 0, notes 5, title ratio 1.3. Lesson 13: old sha256 4a2dd2a9ea8f821cbd669a8f8987848914f2f41ccaee3d6bc33387880eae09db, new sha256 d2e32930dd7807e587a8f195fd9674117b1b0432d9464ee37cadb84a0fc7ca0b, pages 10 to 10, changed pages 1 to 10, blocking_open 0, notes 6, title ratio 1.3. Lesson 14: old sha256 d039964eae9146aab2b2bed0c7689deef95d9a8d98b164ce318559d865445d93, new sha256 8d4162919962b59ace90458575b375c542008efaf3f9c9aad1934963be5ef63c, pages 10 to 10, changed pages 1 to 10, blocking_open 0, notes 6, title ratio 1.3. 14-package labels: PACKAGE_CHECK exit 0 for lessons 1 to 14 (steps 12, unknown_ids 0, thai_chars 0, fails 0, warns 0, result pass); slots 88, 87, 88, 87, 87, 89, 87, 87, 87, 86, 88, 91, 87, 88; SLOT_LIST line counts equal the slots labels; INDICATOR_ORDER indicator_order ok for lessons 1 to 14 and indicator_order_result pass; Thai count 0 in package, slots and topics. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
