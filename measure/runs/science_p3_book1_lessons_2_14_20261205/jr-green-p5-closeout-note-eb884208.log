@@ -1,0 +1,74 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: provisional
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: pending
+tests_run: pending
+files_changed: pending
+plan_updates: pending
+known_failures: pending
+handoff: pending
+END_MEASURE_AGENT_RESULT
+
+# Phase 5 closeout note: role log
+
+Track: science_p3_book1_lessons_2_14_20261205
+Role: jr-green (Measure Jr Green), the last task of Phase 5, "The closeout of the card".
+Route: claude-agent/haiku, route run_id 8800 (family claude). No coder was spawned. No question tool. No push. No publish. No paid generation. No archive move.
+Role base: eb884208, checked with `git rev-parse HEAD` at the start.
+Phase base: c2eedb43, from the phase heading.
+This log holds labels, counts, hashes, lesson numbers and file paths. It holds no lesson text and no node id. It holds no Thai text.
+Dirty paths of other owners were not staged or edited.
+
+## 1. Inputs read
+
+- `measure/anti-patterns.md`, `plan.md` (Phase 5 tasks and their evidence), `measure/tech-debt.md`.
+- `jr-green-p5-verify-1a742057.log` (sections 2 to 5 and 13: package labels, PDF labels, look files, slot counts).
+- The three reprint logs: `jr-green-p5-reprint-1-5-b96df68f.log`, `jr-green-p5-reprint-6-10-88b2a51f.log`, `jr-green-p5-reprint-11-14-88b2a51f.log`.
+- The review artifacts `review-a-42d05073.json`, `review-b-42d05073.json`, `review-c-42d05073.json`, `review-content-a-42d05073.json`, `review-content-b-42d05073.json` (blocking and non-blocking counts).
+- `jr-green-p5-fix-packages-e222835c.log` (the F15 fix set and the open items).
+- `jr-green-p5-scrub2-0c8d54f8.log` (the scrub commit `c070f935`).
+
+## 2. Checks made in this role
+
+| Check | Result |
+|---|---|
+| `git rev-parse HEAD` | eb884208 (equal to the role base) |
+| Phase 5 heading | `[phase_base_sha: c2eedb43]`, present once |
+| Lesson count written | 13 (lessons 2 to 14) |
+| Shortfall against the 13 planned lessons | 0 |
+| PDF sha256 of lessons 1 to 14, on disk | equal to the verify table and to the reprint logs (14 of 14, each matched in two reprint-log lines) |
+| PDF page counts, on disk | 11, 11, 11, 11, 11, 11, 11, 11, 10, 10, 10, 11, 10, 10 |
+| Package sha256 of lessons 1 to 14, on disk | equal to verify section 2 (14 of 14) |
+| Slot line counts, on disk | 88, 87, 88, 87, 87, 89, 87, 87, 87, 86, 88, 91, 87, 88 (equal to verify section 13) |
+| Look files | 14 lesson files and 3 reprint files, 17 in all |
+| Blocking open | 0 |
+| Debt rows of this card | 1 (row 48), file length 50 lines |
+| Review blocking counts | A 2, B 1, C 1, content 0 reported; content F15 set fixed: 12 (A 7, B 5) |
+
+## 3. Work log
+
+- Step 1: task `[~]` set in `plan.md`.
+- Step 2: `closeout.md` written with labels, counts, hashes and the open items.
+- Step 3: the stale evidence line of the Phase 5 verification task changed to the scrub commit `c070f935` and the verification gates at `1a742057`. No other task line of that task changed.
+- Step 4: archive evidence line added under the closeout task. The track folder did not move. `tracks.md` did not change.
+- Step 5: the closeout task set to `[x]` with the first line ending `Closeout note commit: pending`. The sha is written in the second commit.
+
+## 4. Pending
+
+- Commit 1: `closeout.md`, `plan.md` and this log.
+- Commit 2: the commit 1 sha is written into the closeout task first line, after ` Closeout note commit: `, and appended as ` Records commit: <sha>`.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: commit 1 holds closeout.md, plan.md and this log; commit 2 holds the plan records line (see git log)
+tests_run: PDF sha256 x14 (on disk, equal to reprint logs); package sha256 x14 (on disk); slot line counts x14 (on disk); page counts x14 (pdfinfo); debt row count (grep, 1 row, 50 lines); blocking count (review artifacts); Thai grep and node-id grep on the staged files (see section 5)
+files_changed: measure/runs/science_p3_book1_lessons_2_14_20261205/closeout.md (new); measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md (closeout task, Phase 5 verification evidence line); measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p5-closeout-note-eb884208.log (new)
+plan_updates: closeout task [~] then [x] with archive evidence line; Phase 5 verification evidence line updated to the scrub commit c070f935 and the gates at 1a742057; no other plan line changed
+known_failures: none in the gates; archive not done (deferred:public Task R2hqbW5pYmI1YUxKRU52Sw); lesson 12 physical LED check open (teacher); Thai fill of the 14 lessons open (Daniel); Forge pictures open (42)
+handoff: final HEAD is the commit 2 sha (see git log). Counts in closeout.md: lessons written 13; shortfall 0; look files 14 lesson plus 3 reprint (17); blocking open 0; blocking fixed in review A 2, B 1, C 1, content F15 set 12; debt rows 1 of 50 lines; PDF sha256 of lessons 1 to 14 in section 3 of closeout.md. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
