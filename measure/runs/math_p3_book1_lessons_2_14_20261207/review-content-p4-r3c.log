@@ -1,0 +1,134 @@
+# Review B part C (content and look), Phase 4 reprint after the title size fix, lessons 11 to 14
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+role: review-b on route claude-agent/sonnet#xhigh (route run_id 9137, family claude)
+phase_base_sha: 9d163f59c10f0ccf678e834edf2ea058b53196a5
+audited_head: fac39a77c91a37517c88d22f2b2ed541c613e982 (git rev-parse HEAD equal at the start and at the end)
+role_base_sha: 1faeab2b (the reprint role base; dashboard unchanged since, see the JSON evidence)
+scope: lessons 11, 12, 13 and 14. The brief overrides the security-only wording of the role file. This part reads content and look only.
+This log holds labels, counts, hashes, lesson numbers and file paths. It holds no lesson text, no node id, no release title and 0 Thai code points.
+
+## Verdict
+
+- verdict: PASS. blocking_found 0. blocking_open 0.
+- major 3 (F2, F3 new; F6 carried), nit 5 (F1, F4, F5 new; F7, F8 carried). All nonblocking.
+- changed_pages: all 11 pages of each lesson changed by layout (the step title grew from 14 pt to 18 pt on every page). Pages that also changed by words: lesson 11: 1, 7, 8; lesson 12: 1, 6, 7, 8; lesson 13: 1, 5, 6, 7, 8, 9; lesson 14: 1, 5, 6, 7, 8, 9.
+
+## 1. Look check (I own the verdict)
+
+| Label | L11 | L12 | L13 | L14 |
+|---|---|---|---|---|
+| pages | 11 | 11 | 11 | 11 |
+| pages_listed | 11 | 11 | 11 | 11 |
+| pages viewed with the read tool | 11 | 11 | 11 | 11 |
+| blocking_open | 0 | 0 | 0 | 0 |
+| notes_open | 11 | 11 | 11 | 9 |
+| rule_9 | not applicable | not applicable | not applicable | not applicable |
+| title_to_body_ratio (pdftotext -bbox) | 1.30 | 1.30 | 1.30 | 1.30 |
+| step titles found, in order (of 12) | 12 | 12 | 12 | 12 |
+| blank pages | 0 | 0 | 0 | 0 |
+| step heading alone at a page foot | 0 | 0 | 0 | 0 |
+| heading cut from its first line | 0 | 0 | 0 | 0 |
+| dark pixels in the 20 px edge bands | 0 | 0 | 0 | 0 |
+| least gap, last body line to page number (pt) | 16.1 | 24.2 | 14.6 | 14.6 |
+| thai code points in the text layer | 0 | 0 | 0 | 0 |
+| non-ASCII characters in the text layer | 0 | 0 | 0 | 0 |
+| [TH: markers (equal to 92 printable slots) | 92 | 92 | 92 | 92 |
+| answer key headings | 0 | 0 | 0 | 0 |
+| images | 0 | 0 | 0 | 0 |
+| Type 3 fonts, unembedded fonts | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| option C of step 8 item 3 split, page 7 to page 8 | yes | yes | yes | yes |
+
+- Title check: 20.18 pt for the English step title word against 15.5 pt for the modal body word, on 48 of 48 step headings. The old PDFs read 15.69 pt (ratio 1.01). The step title is visibly larger on every page image.
+- Rules 1 to 8, 10 and 11 pass in each look check file. Rule 9 reads not applicable. The note rules 12, 13, 15 and 16 are listed by page. Rule 14 (orphan heading): 0.
+- The split of option C of step 8 item 3 (F1): the label and marker end page 7, the value starts page 8. It is a Nit. It is not clipped text, not a blank page and not a cut heading. A scratch fix exists in the reprint log (variant J). I did not ask for it: the Thai fill moves every page break again, so the look check runs again at the Thai card.
+- Badges 10, 11 and 12 hold their digits inside the circle (220 dpi crops in ~/.cache/math-p3-review-r3c/zoom).
+
+## 2. Content re-verification
+
+### The 11 changed fields (leaf diff against the -p4t copies)
+
+| Lesson | Fields changed | Leaves new/old | Added/removed | th changed | Tag map |
+|---|---|---|---|---|---|
+| 11 | 1 | 364/364 | 0/0 | 0 | unchanged |
+| 12 | 2 | 366/366 | 0/0 | 0 | unchanged |
+| 13 | 4 | 364/364 | 0/0 | 0 | unchanged |
+| 14 | 4 | 364/364 | 0/0 | 0 | unchanged |
+
+- Each edit holds only a statement inside its row, in active present simple, ASCII, with sentences of 12 words or fewer and imperatives of 10 words or fewer. No edit changed an answer, an option, a number or a reference.
+- Four edits weakened wording (not truth): F2 (lesson 13 step 7 claim frame lost its purpose clause), F3 (lesson 14 step 5 item 10 calls two durations times), F4 (lesson 12 step 6 problem is now cryptic fragments), F5 (lesson 14 step 1 item 1 padding; step 7 reasoning frame cut). All four are Major or Nit, none blocks: each item keeps one defensible answer.
+
+### Graded items (answers_logic_checked)
+
+| Lesson | try-together | practice | read | explain | check | challenge | language | total | wrong | ambiguous |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 11 | 3 of 3 | 10 of 10 | 1 of 1 | 1 of 1 | 6 of 6 | 3 of 3 | 3 of 3 | 27 of 27 | 0 | 0 |
+| 12 | 3 of 3 | 10 of 10 | 1 of 1 | 1 of 1 | 6 of 6 | 3 of 3 | 3 of 3 | 27 of 27 | 0 | 0 |
+| 13 | 3 of 3 | 10 of 10 | 1 of 1 | 1 of 1 | 6 of 6 | 3 of 3 | 3 of 3 | 27 of 27 | 0 | 0 |
+| 14 | 3 of 3 | 10 of 10 | 1 of 1 | 1 of 1 | 6 of 6 | 3 of 3 | 3 of 3 | 27 of 27 | 0 | 0 |
+
+- Script checks passed: lesson 11, 29 of 29; lesson 12, 29 of 29; lesson 13, 28 of 28; lesson 14, 28 of 28. Each value comes from the numbers in the package text.
+- Check answer positions: lesson 11 b c a c b a; lesson 12 a c b c a b; lesson 13 c b a c a b; lesson 14 b a c b c a. All four differ. None is a cycle.
+- Phase 4 fixes still hold in lesson 11: 92 printable hints name the role of the question and hold no value or result; challenge item 3 has 1 answer; the positions are b c a c b a.
+- Earlier Major F7 (claim frame hints name the verdict, lessons 11, 12 and 14): still open, reported as F6, not re-blocked.
+- Rows: each indicator at line N of the order file equals meta.indicator and lesson.indicator; every statement stays inside its row.
+
+### Audits and counts
+
+- language_audit on the real folder: sentences_over_limit 3 (all in m01.json, unchanged, outside this part), imperatives_over_limit 0, choices_over_limit 0.
+- duplicate_audit on the real folder: duplicate_whole_values 0, duplicate_sentence_runs_4plus 0, fixed_frames_listed 4 (count 14 each).
+- All-14 cross-lesson counts (my own script): whole values of 4 or more words shared by 2 or more packages, 4 frames and 0 non-frame; sentences of 4 or more words shared, 7 frame sentences and 0 non-frame; learn paragraphs shared 0 of 56; worked examples shared 0 of 14; practice questions shared 0 of 140 (0 after digit masking); non-frame shares that involve lessons 11 to 14: 0.
+- Slots: 113 bilingual objects and 113 slot list lines in each of the 4 packages; the slot lists equal the packages (113 of 113 each: path, hint, English). 12 steps each. Thai code points in package and slots: 0 files. Non-ASCII bytes in m11 to m14 and in the slot lists: 0.
+- Provenance of hashes: the 4 package and 4 PDF/X-1a sha256 values equal the reprint log; the -p4t copies and the before-title-fix PDFs equal the values of the earlier re-review.
+
+## 3. Open findings (nonblocking, for tech-debt)
+
+- F1 [Nit] option C of step 8 item 3 splits between page 7 and page 8 in lessons 11 to 14 (rule 12 family).
+- F2 [Major] lesson 13 step 7 claim frame lost its purpose clause in the reprint edit.
+- F3 [Major] lesson 14 step 5 item 10 uses times for durations.
+- F4 [Nit] lesson 12 step 6 problem is cut to cryptic fragments; its hint names a noun the English dropped.
+- F5 [Nit] lesson 14 step 1 item 1 padding; step 7 reasoning frame says the hour, the hint says the next hour.
+- F6 [Major, carried] claim frame hints name the verdict in lessons 11, 12 and 14 (F7 of the earlier pass).
+- F7 [Nit, carried] picture briefs of lessons 11 and 12 (F5 of the earlier pass; 0 picture field changed).
+- F8 [Nit, carried] layout notes, updated for the reprint (F6 of the earlier pass).
+
+## 4. Security applicability and registry claims
+
+- This part gives no security verdict: the brief sets content and look as the scope. The diff from the phase base holds 4 paths outside measure/ (2 test files, dashboard/lib/math/styles.ts, dashboard/scripts/print/make-math-lessons-pdf.ts). The review pass roles cover the batch script. The renderer diff is the 7 line title rule of commit 204bfa5b.
+- A2: no draft to published flip exists in these lessons; the approval block of each package reads draft in text, thai, pictures and lesson. A6: this part reads no registry claim of a resolved security state.
+
+## 5. Commands and tests
+
+- No test file ran (report only). Commands: git rev-parse HEAD; sha256sum; pdfinfo; pdffonts; pdftoppm -r 110 for the 44 pages and -r 220 for the badge crops; pdftotext -layout and -bbox per page; python3 -I readers (leaf diff, hints, slot lists, recomputation of every graded item, cross-lesson counts, title ratio, edge bands); the project language_audit.py and duplicate_audit.py on the real folder; LC_ALL=C.UTF-8 grep -cP for the Thai range.
+- The shell of this role denies redirection, so the result files were written with the write tool.
+
+## 6. Notes for the orchestrator
+
+- No further fix round is needed. The three Major findings and the Nits go to measure/tech-debt.md (keep that file at 50 lines or fewer). F2 and F3 are one-field rewrites that can wait for the Thai card, where every page break moves anyway.
+- The look check of lessons 11 to 14 must run again after the Thai fill.
+- No push. No plan change by this role.
+
+### Facts changed (company-facing)
+
+None.
+
+## Guards (after the last edit of the files of this role)
+
+- Thai code points in the 6 files: 0. Non-ASCII characters in the 6 files: 0.
+- node-id ERE and release-title probes over the 6 files: 0 hits each.
+- JSON check of the result file: it parses, it has no key named findings, every finding string has the form F<n> [class], and the four violation lists are empty.
+- LOG_COPY_SCAN over the 6 files, first run: log_copy_hits 1 (a lesson title echoed in the row check line of the JSON). I reworded that line. Final run: log_copy_files_scanned 6, log_copy_hits 0, log_copy_fixed_frames 0, exit 0.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: none
+tests_run: none (content and look review only); viewed 44 page images (11 per lesson, lessons 11 to 14); title ratio 1.30 on 48 of 48 step headings; leaf diff of the 4 packages against the -p4t copies (11 changed English fields, 0 paths added or removed); recomputation of every graded item (27 of 27 per lesson, script checks 29, 29, 28, 28, all passed); language_audit and duplicate_audit on the real folder (language 3 hits all in lesson 1; duplicate 0, 0, 4 frames); all-14 cross-lesson counts (0 non-frame repeats, 0 shared learn paragraphs, 0 shared practice questions)
+files_changed: measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p4-r3c.json, measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p4-r3c.log, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-11.md, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-12.md, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-13.md, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-14.md
+plan_updates: none
+known_failures: none in the blocking set; verdict pass; blocking_open 0; 3 open Major (F2, F3 new; F6 carried) and 5 open Nit (F1, F4, F5 new; F7, F8 carried), all nonblocking; changed_pages 1 to 11 in each lesson (all by layout); the option C split of step 8 item 3 in lessons 11 to 14 is a Nit (F1)
+handoff: Part C of the Phase 4 content review passes. All 44 pages of lessons 11 to 14 were viewed; the step title is 1.30 times the body on every heading; 0 blank page, 0 cut or orphan heading, 0 clipped text; 0 wrong or ambiguous answer in 108 graded items. Send F1 to F8 to measure/tech-debt.md. F2 (lesson 13 claim frame purpose clause) and F3 (lesson 14 step 5 item 10 uses times for durations) are one-field rewrites that can wait for the Thai card; repeat the look check there, because the Thai fill moves every page break. No product question is open. No push.
+END_MEASURE_AGENT_RESULT

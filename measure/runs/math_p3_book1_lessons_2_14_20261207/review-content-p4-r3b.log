@@ -1,0 +1,168 @@
+# Review B content and look, Phase 4 reprint re-review r3b, lessons 6 to 10
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+role: review-b (content and look reviewer, read only; the brief overrides the security wording of the role file)
+route: claude-agent/sonnet#xhigh (route run_id 9136)
+phase_base_sha: 9d163f59c10f0ccf678e834edf2ea058b53196a5
+role_base_sha: 1faeab2b0cc3e7c9f6a954c52a717102ce6f030e (reprint role base); this review starts at HEAD
+audited_head: fac39a77c91a37517c88d22f2b2ed541c613e982 (git rev-parse HEAD equals it; no later commit)
+result file: measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p4-r3b.json
+verdict: pass
+This log holds labels only: no lesson text, no real node id, no release title, 0 Thai code points.
+
+## Scope
+
+- Lessons 6, 7, 8, 9 and 10. The Math print CSS now prints the step title at 18 pt (commit 204bfa5b). The reprint role printed the 5 PDFs again and edited 13 English fields.
+- The reprint role of lessons 6 to 10 ran in log jr-green-p4-reprint-6-10-1faeab2b.log. I read it and I checked its claims.
+- Other parts (lessons 2 to 5 and 11 to 14) are outside this role.
+- No CONTEST item was routed to this run.
+
+## Provenance checks
+
+| Item | Result |
+|---|---|
+| git rev-parse HEAD | fac39a77c91a37517c88d22f2b2ed541c613e982 |
+| Package sha256 prefix, lessons 6 to 10 | 60da9a7d3151, 5e4f69d5b356, bf8404982f79, b0bd68ff840d, 3b46f24390df (equal to the brief) |
+| PDF sha256, lesson 6 | a61fda348f907f747e4b4470866e0fc5a9db0c4eeba43c3c8484ddc3c52b499a |
+| PDF sha256, lesson 7 | 13a9a994409e5f7417e7cce29e6c671acd57b3b55f655c09464595e91ba4d882 |
+| PDF sha256, lesson 8 | 156bf226f901d87492fb441807778b8b2be068bcf9dee8906411028aff430fce |
+| PDF sha256, lesson 9 | 0a0cbe7398b847ed8fcb8480118c14c4f9d97d904644b782a9d407ac6968d934 |
+| PDF sha256, lesson 10 | c0267fde518add5901f096c043a3344f28c70779853482b0090dad966e0d947d |
+| Pages | 11 in each PDF (equal to the reprint log) |
+
+The PDF sha256 values equal the reprint log. The old PDFs are in pdf/before-title-fix/.
+
+## Step 1: look check (this role owns the verdict)
+
+- Method: `pdftoppm -r 110 -png` for each PDF into ~/.cache/math-p3-look-r3b/lesson-NN/. The read tool opened every page image: 55 of 55.
+- Look files rewritten: look-check-lesson-6.md to look-check-lesson-10.md in this folder.
+- Rule 9 reads `not applicable` (spec F20). Rules 1 to 8, 10 and 11 pass in all five lessons.
+- Title size: the title word box is 20.18 pt and the median body word box is 15.46 pt (ratio 1.3, measured with `pdftotext -bbox`). The CSS has 18 pt and 14 pt. Every page image shows the title larger than the body.
+- Text layer in each PDF: 92 Thai markers, 0 Thai code points, 0 answer key lines, 0 node id strings, 3 picture box labels, 12 `Step n of 12` lines, 0 Type 3 fonts.
+- The heading cases that the reprint fixed hold: the step 2 heading (all five lessons) and the step 6 heading (lessons 8 and 10) start whole on one page.
+
+| Lesson | pages | pages_listed | blocking_open | notes_open | changed_pages (layout) | changed_pages (text) |
+|---|---|---|---|---|---|---|
+| 6 | 11 | 11 | 0 | 11 | all 11 | 1, 3, 4, 6, 7, 8, 9, 10 |
+| 7 | 11 | 11 | 0 | 12 | all 11 | 1, 3, 4, 7, 8, 9, 10 |
+| 8 | 11 | 11 | 0 | 11 | all 11 | 1, 5, 6, 7, 8, 9, 10 |
+| 9 | 11 | 11 | 0 | 13 | all 11 | 1, 7, 8, 9, 10 |
+| 10 | 11 | 11 | 0 | 11 | all 11 | 1, 5, 6, 7, 8, 9, 10 |
+
+- changed_pages by layout: the per-page `pdftotext` sha256 of every page differs from the old PDF, because the 18 pt title moves every following line. All 55 pages count as changed by layout.
+- The text-collapsed lists equal the lists of the reprint log.
+- Reprint scan labels confirmed by my own reading: blank pages 0, headings at a page foot 0, option splits 8 (lesson 6: 2, lesson 7: 2, lesson 8: 1, lesson 9: 2, lesson 10: 1), equation splits 2 (lesson 6, also in the old PDF).
+- New label of this review: lesson 10 step 10 item 3 splits inside its prompt across pages 9 and 10 (F2).
+
+## Step 2: content re-verification
+
+### Edited fields (13 in all)
+
+| Lesson | Changed fields | Kind of edit |
+|---|---|---|
+| 6 | 3: warm-up item 1; step 6 problem; challenge item 2 | 2 added sentences (draw and count; test your number), 1 shortening |
+| 7 | 1: warm-up item 1 | 1 added sentence (draw) |
+| 8 | 5: warm-up item 1; practice item 10; step 6 problem; game rules 1 and 3 | 4 added sentences, 1 shortening |
+| 9 | 1: warm-up item 1 | 1 added sentence (draw) |
+| 10 | 3: warm-up item 1; practice item 10; step 6 problem | 2 added sentences, 1 shortening |
+
+- Leaf diff (old -p4t copy against the real package): every changed path ends in `.en`. 0 changed th, objectives, id, slot or answer path. The tag map is unchanged. Slots: 113 in each lesson.
+- Bytes above 0x7F: 0 in each package. Thai code points: 0. No new non-ASCII symbol.
+- Sentences: the longest sentence of any edit has 11 words (lesson 10 step 1 item 1). 0 sentence has more than 12 words.
+- Imperatives: all added imperatives have 10 words or fewer, except lesson 10 step 1 item 1 with 11 words (F6). Lesson 6 step 9 item 1 has 11 words too, from before (F8 of review p2).
+- Each shortened step 6 problem keeps every given value. The answer references, the explain claims and the hints are unchanged and still right.
+- Row scope (release rows read only): every edit stays inside its row (multiplication unknowns, division unknowns, mixed operations, two-step problems, same-denominator fractions).
+- Hints: the printable Thai hints of the 5 lessons name no computed result. The hints of the 13 changed fields still fit their English.
+
+### answers_logic_checked
+
+| Lesson | Graded items read and recomputed |
+|---|---|
+| 6 | 24 of 24 |
+| 7 | 24 of 24 |
+| 8 | 24 of 24 |
+| 9 | 24 of 24 |
+| 10 | 24 of 24 |
+
+- Per lesson: step 4 has 3 items, step 5 has 10, step 6 has 1, step 7 model answer has 1, step 8 has 6 and step 10 has 3.
+- 120 script assertions (integer and exact fraction) found 0 wrong answer reference and 0 wrong option. Each check item has exactly one correct option.
+- The clue puzzles have a unique answer: lesson 6 challenge 2; lesson 7 challenges 1 and 2; lesson 8 challenges 1 and 2 (greatest 14, least 17, by enumeration); lesson 9 challenge 2; lesson 10 challenges 1 and 2 (greatest sum 8/9, by enumeration).
+
+### Audits on the real folder
+
+| Command | Labels |
+|---|---|
+| `python3 -I ~/.cache/math-p3-audit/language_audit.py --packages <package folder>` | sentences_over_limit: 3 (lesson 1 only, the known forge brief lines), imperatives_over_limit: 0, choices_over_limit: 0, exit 1 for lesson 1 only; 0 hits in m06 to m10 |
+| `python3 -I ~/.cache/math-p3-audit/duplicate_audit.py --packages <package folder>` | duplicate_whole_values: 0, duplicate_sentence_runs_4plus: 0, fixed_frames_listed: 4, exit 0 |
+| PACKAGE_CHECK, m06 to m10 | steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 4, result pass (each) |
+| INDICATOR_ORDER | `lesson: 6` to `lesson: 10 indicator_order: ok`, `indicator_order_result: pass` |
+
+- My own scan of sentences with 4 words or more across the 14 packages found 0 new shared sentence in an edited field. The shared ones are the 4 fixed frames and 2 same-path 4-word sentences from before.
+- The exit codes of the two heavy-run jobs did not print, because the wrapper left the shell variable empty. The labels show `result: pass` and `indicator_order_result: pass`.
+
+### The reprint role note on lesson 8
+
+- The note: the step 6 picture caption and brief name a child that the shortened problem no longer names.
+- Judgment: Nit (F5), not a Major. The brief still shows every object and number of the step: one pen, one notebook and six notebooks in a stack. Only the named person has no partner in the problem. The answer (14) and the numbers are not affected.
+- Lesson 6 has the same class: the caption and brief name Teacher Kim, and the shortened problem names only May and Leo. The reprint role did not note it. It is a Nit too (F5).
+- Lesson 10 matches in full.
+
+## Findings
+
+Blocking: none. Nonblocking: 1 Major and 7 Nit. The result JSON holds the full text.
+
+| Id | Class | Where | Short label |
+|---|---|---|---|
+| F1 | Nit | lessons 6 to 10, step 8 | 8 option rows split from their value across pages |
+| F2 | Nit | lesson 10, step 10 item 3 | prompt split across pages 9 and 10 |
+| F3 | Nit | lesson 6, pages 3 and 8 | 2 equation splits at a sign (also in the old PDF) |
+| F4 | Major | lesson 8, step 9 rule 3 | the sentence added by the reprint is unclear |
+| F5 | Nit | lessons 6 and 8, step 6 | picture caption and brief name a person the shortened problem no longer names |
+| F6 | Nit | lesson 10, step 1 item 1 | imperative of 11 words; the audit cannot see it; the reprint log claim is one word off |
+| F7 | Nit | lessons 6 to 10, step 1 item 1 | added draw instruction, no drawing area (12 mm write space) |
+| F8 | Nit | lessons 8 and 10, step 6 | word choice after shortening |
+
+Classification notes:
+
+- F1 and F2: no blocking look rule applies. The value and the sentence are whole and readable, as in the Science card. The 18 pt title moved the breaks. The old PDFs had no such split. A later CSS card can clear all of them with one `break-inside: avoid` rule on the check option row.
+- F4 is a Major class because it is an unclear pupil instruction. It does not block: no fact and no answer is wrong, and a game rule has no answer.
+- Carried layout notes (rules 12, 13, 15 and 16) are in the five look files. They are not blocking.
+
+## Tests
+
+No test file ran. This role is report only. The gates it read are the reprint log, the lesson logs, the audits and the page images.
+
+## Guards on this role's files
+
+- The files written: 5 look files, this log and the result JSON. Nothing else changed.
+- Scratch folder: ~/.cache/math-p3-review-r3b/ and ~/.cache/math-p3-look-r3b/ (page images). A scratch write with a shell redirection was refused by the role shell rules, so the checks ran inline with `python3 -I -c`.
+- Port 3127: no listener (the heavy jobs ran no Chrome).
+- LOG_COPY_SCAN over the phase folders after my files were written (`python3 -I ~/.cache/math-p3-audit/log_copy_scan.py` with the reprint roots): log_copy_files_scanned: 92, log_copy_hits: 1, log_copy_fixed_frames: 0, exit 1. The one hit is in review-content-p4-r3a.json (lines 30 and 35), the file of review part A. It is not a file of this role, and I did not change it. My 7 files hold 0 hits.
+- Bytes above 0x7F in my 7 files: 0. Thai code points: 0. Node id strings: 0. Release id strings: 0.
+
+## Notes for the orchestrator
+
+- The reprint of lessons 6 to 10 holds no blocking finding. No further fix round is needed.
+- Send F1 to F8 to measure/tech-debt.md (keep that file at 50 lines or fewer). F1 and F2 can share one debt row (the option row CSS).
+- F4 (lesson 8 step 9 rule 3) and F5 (lessons 6 and 8 picture notes) are cheap to fix at the Forge or the Thai step, because the text of lesson 8 will change anyway.
+- The reprint log of lessons 6 to 10 says that every item imperative has 10 words or fewer. Lesson 10 step 1 item 1 has 11. The claim is one word off, and the language audit cannot see it. See F6.
+- LOG_COPY_SCAN over the phase reports 1 hit, in review-content-p4-r3a.json (review part A), lines 30 and 35. The hit is not in a file of this role. The owner of part A or the orchestrator must clear it before the phase closeout, which needs log_copy_hits: 0.
+- No push.
+
+### Facts changed (company-facing)
+
+None.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: none
+tests_run: none (content and look review only); 55 page images viewed; 120 answer assertions (0 wrong); PACKAGE_CHECK pass and INDICATOR_ORDER pass for lessons 6 to 10; language_audit (3 hits, lesson 1 only), duplicate_audit (0, 0, frames 4) and the leaf diff, byte, slot and hint scans
+files_changed: measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p4-r3b.json, measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p4-r3b.log, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-6.md, look-check-lesson-7.md, look-check-lesson-8.md, look-check-lesson-9.md, look-check-lesson-10.md (same folder)
+plan_updates: none
+known_failures: none in the blocking set; verdict pass; blocking_open 0 in all five look files; 1 open Major (F4, lesson 8 step 9 rule 3, nonblocking) and 7 open Nit (F1 to F3, F5 to F8) for tech-debt; all 55 pages changed by layout (changed_pages in the log table)
+handoff: Lessons 6 to 10 pass at HEAD fac39a77 with 0 blocking finding and pages_listed 11 equal to pages in each look file. The step title is visibly larger than the body (ratio 1.3). Send F1 to F8 to measure/tech-debt.md. The lesson 8 step 6 picture note is a Nit, and the same class holds in lesson 6 (Teacher Kim). The 8 option splits of step 8 are Nit by the Science card precedent. No product question is open. No push.
+END_MEASURE_AGENT_RESULT

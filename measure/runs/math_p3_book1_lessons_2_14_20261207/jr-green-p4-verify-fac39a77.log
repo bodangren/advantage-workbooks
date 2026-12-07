@@ -1,0 +1,218 @@
+# Jr Green log: Phase 4 manual verification after the reprint (lessons 1 to 14)
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+route: claude-agent/sonnet#high (family claude, route run_id 9139)
+phase_base_sha: 9d163f59
+role_base_sha: fac39a77c91a37517c88d22f2b2ed541c613e982 (HEAD at start, verified with `git rev-parse HEAD`)
+task: "Measure - User Manual Verification 'Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout'". It stood at `[~]` from the part 1 reprint role. It moves to `[x]` in commit 2.
+scratch_folder: ~/.cache/math-p4-verify/ (outside the repository)
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: in_progress
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: none yet
+tests_run: none yet in this block
+files_changed: none yet
+plan_updates: none yet (the task stands at [~])
+known_failures: none yet
+handoff: provisional block. The final block is the last block of this log. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
+
+## 1. Start state
+
+- `git status --short` read first. Dirty paths of other owners are not touched and not staged: measure/runs/primary_v2_look_20261020/*, measure/runs/storytime_*, measure/runs/green-s5g7-manifest.txt, video/storytime-song/scripts/render.mjs, dashboard/AGENTS.md, dashboard/raw.json, root `--help`, root `-.png`, root `node_modules/`.
+- Records of this card, committed unchanged by explicit path in commit 1 (20 files): `look-check-lesson-1.md` (new), `look-check-lesson-2.md` to `look-check-lesson-14.md` (modified), and `review-content-p4-r3a.json`, `.log`, `r3b.json`, `.log`, `r3c.json`, `.log` (new).
+- Hygiene of these 20 files on disk before staging: Thai code points 0, bytes above 0x7F 0, node-id patterns 0 (ERE and lookahead), release patterns 0. Each JSON loads. No file was edited. The log-copy fix of point 4 was not needed.
+
+## 2. Phase range and code
+
+- phase_range: 9d163f59 to fac39a77. Code commits of the phase: 204bfa5b (`dashboard/lib/math/styles.ts`, one rule) and c879044b (`dashboard/scripts/print/make-math-lessons-pdf.ts`). New tests: `math-look-title.test.ts`, `math-lesson-batch-containment.test.ts`.
+- `git log --oneline 9d163f59..HEAD -- dashboard` lists exactly those 2 commits.
+- `git diff --stat c879044b HEAD -- dashboard`: prints nothing. No code changed after the last code commit.
+
+## 3. Hash table, 14 lessons (re-read from disk at HEAD fac39a77)
+
+Each package sha256, PDF/X sha256, byte size and page count equals the final value in the reprint logs. Lesson 1: reprint log of part 1-5 (package unchanged, PDF printed again). Lessons 2 to 5: part 1-5 log. Lessons 6 to 10: part 6-10 log. Lessons 11 to 14: part 11-14 log. Check script: `~/.cache/math-p4-verify/hashcmp.py`. Result: `all_equal_logged: yes`. No disk value equals an old (before the title fix) value.
+
+| Lesson | package sha256 (12) | PDF/X sha256 (12) | pages | PDF bytes | package bytes |
+|---|---|---|---|---|---|
+| 1 | fd35b7c67fd2 | 938a04d63cd4 | 11 | 424032 | 25593 |
+| 2 | ef712dce8a31 | 877aac962a9d | 11 | 425657 | 25952 |
+| 3 | 10c020676a2d | 831d7cacb9e8 | 11 | 425780 | 25765 |
+| 4 | e8b87ccc89d0 | 704912906b66 | 11 | 427644 | 26703 |
+| 5 | 51dff2697476 | 5a899e47a23b | 11 | 426469 | 26181 |
+| 6 | 60da9a7d3151 | a61fda348f90 | 11 | 427215 | 26002 |
+| 7 | 5e4f69d5b356 | 13a9a994409e | 11 | 427201 | 26177 |
+| 8 | bf8404982f79 | 156bf226f901 | 11 | 427735 | 26401 |
+| 9 | b0bd68ff840d | 0a0cbe7398b8 | 11 | 428958 | 27010 |
+| 10 | 3b46f24390df | c0267fde518a | 11 | 427070 | 26049 |
+| 11 | c2939bb62bea | bd411f48be99 | 11 | 429050 | 26971 |
+| 12 | f28c615f32be | f4c24aa4e855 | 11 | 427755 | 26579 |
+| 13 | f41cca9ee774 | 1e1cf869f10b | 11 | 428197 | 26685 |
+| 14 | 2dcbf4102b79 | d1ef7a3a27e8 | 11 | 427776 | 26954 |
+
+Full 64-character values are in the reprint logs (`jr-green-p4-reprint-1-5-1faeab2b.log`, `jr-green-p4-reprint-6-10-1faeab2b.log`, `jr-green-p4-reprint-11-14-1faeab2b.log`) and equal the values on disk.
+
+## 4. PACKAGE_CHECK, slot lists and PDF recompute (one heavy-run wrapper, one `set -e` script, TMPDIR ~/.cache/tmp; wrapper exit 0)
+
+Script: `~/.cache/math-p4-verify/p4-check.sh`. The exact plan command, once for each package m01 to m14. Lesson 1 runs the same command on `m01.json`.
+
+| Lesson | exit | steps | unknown_ids | thai_chars | slots | fails | warns | result | slot list lines |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 to 14 (each) | 0 | 12 | 0 | 0 | 113 | 0 | 4 | pass | 113 |
+
+- Warn rows, each lesson: style-match, style-fill, style-order, style-numbering (the four fixed rows). No other row warns.
+- The slot list line count of each of the 14 lists equals the `slots` label (113).
+
+PDF recompute (read-only scratch script `pdf_recompute_p4.py`, on the 14 PDF/X files), one row each for lessons 1 to 14 with the same result:
+
+| Label | Value (each of 14) |
+|---|---|
+| pages | 11 |
+| page_size_ok (every page within 2 pt of 595.28 x 807.87) | yes |
+| pdf_type3 | 0 |
+| title_ok | yes |
+| titles_found / titles_in_order | 12 / yes |
+| key_heading_count | 0 |
+| thai_chars | 0 |
+| pdf_node_ids | 0 |
+| answer_reference_slots / printable_slots | 21 / 92 |
+| th_markers_pdf / th_markers_equal_printable_slots | 92 / yes |
+
+`recompute_all_ok: yes`.
+
+Handoff folder Thai counts (`grep -rcP` over `package`, `topics`, `slots`): 14 package files 0, 3 topic files 0, 14 slot files 0. `thai_total: 0`.
+
+Title-to-body ratio (`pdftotext -bbox`, page 1; the tallest word box against the median lower-case body word box): lesson 3: title 20.18 pt, body 15.46 pt, ratio 1.30. Lesson 12: title 20.18 pt, body 15.46 pt, ratio 1.30. The CSS value gives 18 / 14 = 1.29.
+
+## 5. INDICATOR_ORDER on the real folder
+
+- Command: `cd dashboard && npx tsx scripts/print/make-math-lessons-pdf.ts --packages ~/Desktop/handoff/math-p3-b1/package --order ~/Desktop/handoff/math-p3-b1/topics/p3-indicator-order.txt`
+- exit 0. `lesson: N indicator_order: ok` for N = 1 to 14. `indicator_order_result: pass`.
+
+## 6. Audits on the real folder
+
+### LANGUAGE_AUDIT
+- exit 1. `sentences_over_limit: 3`, `imperatives_over_limit: 0`, `choices_over_limit: 0`.
+- The 3 hits are the known lesson 1 picture brief fields (`m01.json` lines 784, 793, 802; finding F-P1-LANG-1). Lessons 2 to 14 hold 0 hits.
+- Blind spot, label only: lesson 10, step 1 (warm-up), item 1, sentence 4 is an imperative of 11 words. The limit for an instruction is 10. The audit cannot see it, because it reads an item `text` field as a sentence field (limit 12), and it reads only a `prompt` or frame field as an instruction. Part B of the re-read found the same item (r3b F6, Nit). New Nit V1 for the debt file: widen the audit so that an imperative inside an item text counts against the limit of 10. Other warm-up item 1 sentence word counts, lessons 1 to 14, are 12 or fewer (lesson 4 has one sentence of exactly 12).
+
+### DUPLICATE_AUDIT
+- exit 0. `duplicate_whole_values: 0`, `duplicate_sentence_runs_4plus: 0`, `fixed_frames_listed: 4`.
+- Frame lines (count 14 each, one per lesson): warm-up prompt, try-together prompt, challenge prompt, lesson-reflection prompt 3.
+- Sentence runs of 4 or more words by lesson pair and step, from a read-only scratch scan of lessons 1 to 14 (`pair_runs_p4.py`; sentences split at full stops; labels only):
+  - Shared by all 14 lessons: 4 sentences. They are the 4 fixed frames of the audit: warm-up prompt, try-together prompt, challenge prompt and lesson-reflection prompt 3.
+  - Shared by fewer than 14 lessons in student-facing English text: 3, all same-path: lessons 2 and 5 (step game, items text); lessons 4 and 6 (step explain, claim frame); lessons 5 and 6 (step practice, item prompt). None involves lessons 7 to 14.
+  - Teacher-side `objectives[]` lines shared by several lessons: 4 sentences. Vocabulary step: lessons 1, 2, 5, 6, 8, 9, 12 (one sentence) and lessons 5, 6, 7 (one sentence). Reflection step: lessons 1 to 11 (one sentence) and lessons 13 and 14 (one sentence). Not student-facing text and not a whole value.
+- Agreement with the re-read counts, by part: part A (lessons 1 to 5) reports "0 shares at different paths, 3 same-path shares outside the frames": agrees with my 3 same-path pairs. Part C (lessons 11 to 14) reports 0 non-frame shares that involve lessons 11 to 14: agrees. Part B (lessons 6 to 10) reports "2 same-path 4-word sentences from before": my scan holds 3 same-path pairs in all, 2 of which involve lesson 6 (pair 4-6 and pair 5-6). The count differs by 1 and part B names no pair, so this is a note and not a conflict. No re-read counts the teacher-side objective lines (Nit F14 of Phase 3 now spans lessons 1 to 14).
+
+## 7. LOG_COPY_SCAN over the whole phase (exact run line of the gate row)
+
+Run line: `python3 -I ~/.cache/math-p3-audit/log_copy_scan.py --packages ~/Desktop/handoff/math-p3-b1/package --roots measure/runs/math_p3_book1_lessons_2_14_20261207 measure/tracks/math_p3_book1_lessons_2_14_20261207 measure/tech-debt.md measure/lessons-learned.md`
+
+- Before this log and before the commit (the working folder, 20 records included): `log_copy_files_scanned: 92`, `log_copy_hits: 0`, `log_copy_fixed_frames: 0`, exit 0.
+- The two disagreeing reports: part B (`review-content-p4-r3b.log`) reported 1 hit in `review-content-p4-r3a.json` (lines about 30 and 35). Part A (`review-content-p4-r3a.log`) records that it reworded the 2 evidence lines after its first run, and its second run gave 0. The scan of this role runs on the current files and gives 0 hits. The part B run happened before the part A rewrite finished (a race between two parallel roles). No card file holds a hit. No rewrite was needed in this role.
+- After this log and the plan.md evidence were written (run again after the last edit of both): `log_copy_files_scanned: 93`, `log_copy_hits: 0`, `log_copy_fixed_frames: 0`, exit 0.
+- A last run after commit 1 is in the final message.
+
+## 8. Code gates at HEAD fac39a77
+
+- Targeted gate (one heavy-run wrapper, script `p4-gates.sh`): `cd dashboard && CI=true npx vitest run __tests__/math-lesson-batch.test.ts __tests__/math-lesson-batch-containment.test.ts __tests__/math-look-title.test.ts --maxWorkers=1`: exit 0; Test Files 3 passed (3); Tests 98 passed (98); skipped: 0 (the output holds no skipped or todo label).
+- `cd dashboard && npx tsc --noEmit` (same wrapper): exit 0.
+- `PROJECT_TESTS`: cited, not rerun (by the brief). `jr-green-p4-fix-contain-c9930aea.log` records the full suite in one run, `CI=true npx vitest run`: exit 0, 257 files, 4692 tests passed, taken at the last code commit c879044b. No dashboard file changed since (section 2), so the result holds at HEAD.
+- `PROJECT_LINT`: cited. The same fix log records `npm run lint` exit 1 with `6 problems (2 errors, 4 warnings)`, the same files as the base list of `jr-green-p1-preflight-d4ede943.log`, and the scoped lint of the changed script and test with `--max-warnings 0` at exit 0. No dashboard file changed since.
+- Dependency rule: `git diff --stat 9d163f59 HEAD -- dashboard/package.json dashboard/package-lock.json` prints nothing (0 lines).
+
+## 9. Guards at HEAD fac39a77 (script `guards.sh`, each with its control)
+
+| Guard | Result | Control |
+|---|---|---|
+| THAI_GREP (plan command at HEAD) | exit 1, no output | `-c` on the Primary template: 1 (trips) |
+| THAI_GREP, handoff folders | thai_total 0 (section 4) | the Primary template control above |
+| RELEASE_LEAK_CHECK clause 1 (3 patterns, `measure` excluded) | exit 1, no output; tracked files under `content/math` and `content-internal`: 0 | the 3 patterns with `-c` on the archived lesson 1 spec: 6, 1 and 2 (each trips; the standard-id pattern trips, finding S1 closed) |
+| RELEASE_LEAK_CHECK clause 2 | `track_files: 83` (above 0); release-id ERE on the runs and track folders: exit 1, no output; lookahead pattern on the same folders: exit 1, no output | lookahead pattern with `-c` on the math fixture file: 7; first release pattern on the archived lesson 1 spec: 6 |
+| SCHEMA_DIFF_GUARD | `schema_diff_files: 0` since d4ede943 and since 9d163f59 | scratch git repository (created and removed): one listed file changed, the diff printed it |
+| LOOK_CONTRACT_GUARD | since 9d163f59 the changed frozen files are exactly `dashboard/lib/math/styles.ts`: `look_contract_files_changed: 1`, `look_contract_files_expected: 1` | scratch git repository: `styles.ts` changed, the diff printed it |
+| Red byte rule | `git diff --stat fe2431bf HEAD -- dashboard/__tests__/math-lesson-batch.test.ts dashboard/__tests__/fixtures/math-fixtures.ts`: prints nothing (0 lines) | scratch git repository (created and removed): one changed byte in the test file, the same stat command printed 2 lines (trips); with no change it printed 0 lines |
+| PACKAGE_PATHS | `package_exists: yes` for m01 to m14; `package_tracked: 0` for each | probe on the track `metadata.json`: 77 |
+| PDF_PATHS | `pdf_exists: yes` for lessons 1 to 14; `pdf_tracked: 0`; `find` of the repository for the PDF name: 0 | probe with the track folder name: 83 |
+
+The scratch repository was removed (`scratch_repo_removed: yes`).
+
+## 10. The review pass and the re-read, by result file (labels read from the JSON by this role)
+
+| Result file | Audited HEAD | Route | Status | Blocking found | Blocking open | Non-blocking (Major / Nit) |
+|---|---|---|---|---|---|---|
+| review-a-cbf359db.json | cbf359db | claude-agent/opus#medium | pass | 0 | 0 | 13 (6 / 7) |
+| review-b-cbf359db.json | cbf359db | openai/gpt-6.2-sol#high | fail | 2 | 2 at review time, 0 now | 5 (5 / 0) |
+| review-c-cbf359db.json | cbf359db | claude-agent/opus#high | pass | 0 | 0 | 7 (3 / 4) |
+| review-content-p4-r3a.json (lessons 1 to 5) | fac39a77 | claude-agent/sonnet#xhigh | pass | 0 | 0 | 8 (2 / 6) |
+| review-content-p4-r3b.json (lessons 6 to 10) | fac39a77 | claude-agent/sonnet#xhigh | pass | 0 | 0 | 8 (1 / 7) |
+| review-content-p4-r3c.json (lessons 11 to 14) | fac39a77 | claude-agent/sonnet#xhigh | pass | 0 | 0 | 8 (3 / 5) |
+
+Logs sit next to each JSON (`.log`). Review B listed 1 test strategy violation (the test isolation of the child TMPDIR, its F5). The fix round c879044b closed it.
+
+Disposition of each blocking finding (the dispositions come from the fix logs and the plan evidence; the JSON files were not edited):
+
+| Finding | Class | Disposition |
+|---|---|---|
+| Review B F1 (output containment) | Blocker | fixed by c879044b (each final output path is checked before any write) |
+| Review B F2 (package folder containment) | Blocker | fixed by c879044b (a package that is a link out of the folder gives `package_outside`, exit 2) |
+| Review C F1 (step title size) | Major | fixed by 204bfa5b (one rule, 18 pt); all 14 lessons reprinted; ratio 1.30 on 48 of 48 headings read by part C |
+| Review A F1, F2 (relative package path; `--out` check depends on the working folder) | Major | fixed by c879044b |
+| Also fixed by c879044b (plan evidence) | Major and Nit | Review B F3, F4, F5, F7; Review A F12; Review C F5 |
+
+The reprint of all 14 lessons ran at role base 1faeab2b (three logs). The three re-reads at fac39a77 read every page: lessons 1 to 5 (55 pages), lessons 6 to 10 (55 pages), lessons 11 to 14 (44 pages), 154 pages in all. Each reports `pass` and 0 Blocker. No finding blocks Phase 4.
+
+## 11. Findings that stay open, for measure/tech-debt.md (this task does not edit that file; the closeout role merges)
+
+By review (ids as in each result JSON; classes from the JSON):
+
+- Review A (cbf359db), open: F3, F4, F5, F6 (Major); F7, F8, F9, F10, F11, F13 (Nit). F12 (Nit) is fixed by c879044b. The brief lists F3 to F13 as open. The plan evidence names F12 as fixed, so this log keeps F12 out of the open list.
+- Review B (cbf359db), open: F6 (Major; the legacy `findings` key in `review-content-p2.json`).
+- Review C (cbf359db), open: F2, F3 (Major); F4, F6, F7 (Nit). F5 (Nit) is fixed by c879044b. F1 (Major) is fixed by 204bfa5b.
+- Re-read part A (r3a), open: F1, F2 (Major); F3 to F8 (Nit).
+- Re-read part B (r3b), open: F4 (Major); F1, F2, F3, F5, F6, F7, F8 (Nit).
+- Re-read part C (r3c), open: F2, F3, F6 (Major); F1, F4, F5, F7, F8 (Nit).
+- Hint class (Major): F7 of the Phase 4 content review (`review-content-p4-r2.json`). It is now also seen in lesson 3 (r3a F1) and in lessons 11, 12 and 14 (r3c F6). The scan of lessons 2 to 10 for this class belongs before the Thai fill.
+- Option rows split across a page break in step 8 (check), lessons 4 to 14 (r3a F3, r3b F1, r3c F1; Nit). Root fix, not done: keep each option row with its value in the check-step CSS. The Thai fill changes the line lengths, so the page breaks need a new look check at the Thai card.
+- New from this task: V1 (Nit) the language audit does not count an imperative inside an item text against the limit of 10 (lesson 10, step 1, item 1; also r3b F6). V2 (Nit) teacher-side objective lines repeat across lessons 1 to 14 (4 sentences; also Nit F14 of Phase 3). V3 (Nit) the duplicate scan counts 3 same-path student-facing shares among lessons 2, 4, 5 and 6 while re-read part B counts 2.
+- Carried from the memory task and earlier phases (already in the debt file or listed in the earlier logs): Phase 2 F3 (Major) and F8 to F21 (Nit); Phase 3 F1 to F14; Phase 4 content review F5, F6 (Nit); F-P1-LANG-1 (3 lesson 1 picture briefs); D-1 (the batch print-mode write path has no unit test that reaches Chrome).
+
+Per-lesson open look check notes (`notes_open`, read from the 14 look-check files; each holds `pages: 11`, `pages_listed: 11`, 11 page rows, `blocking_open: 0`, rule 9 `not applicable (spec F20)`, and the PDF/X sha256 of the file on disk):
+
+| Lesson | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| notes_open | 11 | 12 | 11 | 11 | 10 | 11 | 12 | 11 | 13 | 11 | 11 | 11 | 11 | 9 |
+
+Look check result path of each lesson: `measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-N.md`, N = 1 to 14.
+
+## 12. Hygiene on the commits
+
+- Staged files, commit 1: plan.md, this log and the 20 records, by explicit path (22 paths). Commit 2: plan.md only.
+- Staged Thai grep (`git grep --cached`, the flag right after `git grep`): exit 1, no output. Staged node-id patterns (ERE and lookahead): exit 1, no output. Staged release patterns (clause 1, `measure` excluded): exit 1, no output.
+- No publication claim. The publication gate (Task R2hqbW5pYmI1YUxKRU52Sw) stays open. No push. No paid generation. No Thai text written. No `opencode` or `openchamber` command run. No coder spawned.
+
+## 13. Plan update and final scan
+
+- Task "Measure - User Manual Verification 'Phase 4 ...'": `[~]` to `[x]`. The first line ends with ` Verification commit: fac39a77` and, in commit 2, ` Records commit: <sha of commit 1>`. Evidence on indented lines. No other task line changed.
+- LOG_COPY_SCAN after this log and plan.md were written: `log_copy_files_scanned: 93`, `log_copy_hits: 0` (section 7).
+
+Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: commit 1 holds plan.md (the task, `[x]` and Verification commit), this log and the 20 records (look-check-lesson-1.md to look-check-lesson-14.md, review-content-p4-r3a/b/c .json and .log), by explicit path; commit 2 holds plan.md only (Records commit sha on the first line of the task). Subject of both: `measure(verify): math P3 Phase 4 manual verification after the reprint (track_id: math_p3_book1_lessons_2_14_20261207)`. The shas are in the final message and on the plan task line, because a commit cannot hold its own sha.
+tests_run: cited, not rerun: PROJECT_TESTS full suite (exit 0; 257 files, 4692 tests; jr-green-p4-fix-contain-c9930aea.log; no dashboard file changed since c879044b), PROJECT_LINT (exit 1; the base list of 6 problems). Run at HEAD fac39a77: PACKAGE_CHECK for lessons 1 to 14 (exit 0, steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 4, result pass); slot lists 113 lines each; hash and page table of 14 lessons equal to the reprint logs; PDF recompute for 14 PDFs (11 pages, page size ok, 0 Type 3, 12 titles in order, 0 key headings, 0 Thai, 0 node ids, 92 markers equal 92 printable slots); title ratio 1.30 on lessons 3 and 12; INDICATOR_ORDER (exit 0, lessons 1 to 14 ok, pass); LANGUAGE_AUDIT (3 known lesson 1 hits only); DUPLICATE_AUDIT (0, 0, 4 frames); LOG_COPY_SCAN (92 files, 0 hits before the commit); targeted gate exit 0 (3 files, 98 passed, 0 skipped); tsc exit 0; THAI_GREP, RELEASE_LEAK_CHECK, SCHEMA_DIFF_GUARD, LOOK_CONTRACT_GUARD, Red byte rule, PACKAGE_PATHS and PDF_PATHS with controls; handoff Thai counts all 0
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md; measure/runs/math_p3_book1_lessons_2_14_20261207/jr-green-p4-verify-fac39a77.log (new); the 20 records committed unchanged. Outside the repository: scratch files in ~/.cache/math-p4-verify/ only. No code changed. No package or PDF changed.
+plan_updates: the Phase 4 verification task `[~]` to `[x]` with Verification commit fac39a77 and a Records commit sha; no other task line changed
+known_failures: none blocking Phase 4. Open for measure/tech-debt.md: see section 11 (Review A F3 to F11 and F13; Review B F6; Review C F2, F3, F4, F6, F7; re-read r3a F1 to F8, r3b F1 to F8, r3c F1 to F8; the hint class Major; new V1 to V3). The publication gate stays open.
+handoff: Final HEAD is commit 2 (sha in the final message); verified HEAD fac39a77; phase_base_sha 9d163f59. Order check: INDICATOR_ORDER exit 0, lessons 1 to 14 ok, indicator_order_result pass. Audit labels: sentences_over_limit 3 (lesson 1 picture briefs only), imperatives_over_limit 0, choices_over_limit 0 (one 11-word imperative in lesson 10 step 1 item 1 is invisible to the audit, V1), duplicate_whole_values 0, duplicate_sentence_runs_4plus 0, fixed_frames_listed 4 (count 14 each), student-facing same-path shares 3 (lessons 2/5, 4/6, 5/6), teacher-side objective lines 4 sentences. Hashes (12 hex, package / PDF/X): L1 fd35b7c67fd2 / 938a04d63cd4; L2 ef712dce8a31 / 877aac962a9d; L3 10c020676a2d / 831d7cacb9e8; L4 e8b87ccc89d0 / 704912906b66; L5 51dff2697476 / 5a899e47a23b; L6 60da9a7d3151 / a61fda348f90; L7 5e4f69d5b356 / 13a9a994409e; L8 bf8404982f79 / 156bf226f901; L9 b0bd68ff840d / 0a0cbe7398b8; L10 3b46f24390df / c0267fde518a; L11 c2939bb62bea / bd411f48be99; L12 f28c615f32be / f4c24aa4e855; L13 f41cca9ee774 / 1e1cf869f10b; L14 2dcbf4102b79 / d1ef7a3a27e8; every PDF has 11 pages and each value equals the reprint logs. Log copy labels: before: log_copy_files_scanned 92, log_copy_hits 0; after: log_copy_files_scanned 93, log_copy_hits 0. Review pass: Review A pass (0 blocking, 13 non-blocking), Review B fail at cbf359db (2 blocking, F1 and F2, both fixed by c879044b), Review C pass (0 blocking, 3 Major, 4 Nit; F1 fixed by 204bfa5b), re-reads r3a, r3b, r3c pass with 0 Blocker (154 pages read). Look check files 1 to 14: pages_listed 11, blocking_open 0, notes_open 11, 12, 11, 11, 10, 11, 12, 11, 13, 11, 11, 11, 11, 9. Open finding ids are in section 11. Task R2hqbW5pYmI1YUxKRU52Sw (publication) stays open; no verified-for-publication claim; no push. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT

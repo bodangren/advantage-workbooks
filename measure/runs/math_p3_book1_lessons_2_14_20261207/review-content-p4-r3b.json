@@ -1,0 +1,214 @@
+{
+ "schema_version": 1,
+ "status": "pass",
+ "summary": "Phase 4 content and look review, part B (lessons 6 to 10), after the title size reprint, at audited HEAD fac39a77c91a37517c88d22f2b2ed541c613e982. Verdict: pass with 0 Blocker. The step title prints at 18 pt. The title word box is 20.18 pt and the median body word box is 15.46 pt (ratio 1.3). The title is visibly larger than the body on all 55 page images. All 55 pages were viewed. 0 page is blank, 0 text is clipped, 0 heading is cut from its first line and 0 heading stands alone at a page foot. Each lesson holds 12 step badges and 92 Thai markers, and each marker sits before its English. pages_listed is 11 for each lesson and equals pages. The 13 edited English fields were read against the old packages. 0 non-ASCII byte, 0 Thai code point and no sentence over 12 words. No th, tag, id or answer path changed. Each lesson keeps 113 slots. PACKAGE_CHECK passes and INDICATOR_ORDER prints ok for lessons 6 to 10. Every graded item (24 in each lesson) was recomputed: 120 script assertions, 0 wrong, 0 ambiguous. Option rows split from their value across pages in step 8 (8 splits) are Nit, as the Science card treated split items. The lesson 8 step 6 picture note is a Nit, not a Major. 1 Major (an unclear sentence that the reprint added to a game rule of lesson 8) and 7 Nit are nonblocking and go to measure/tech-debt.md.",
+ "route": "claude-agent/sonnet#xhigh",
+ "audited_head": "fac39a77c91a37517c88d22f2b2ed541c613e982",
+ "phase_base_sha": "9d163f59c10f0ccf678e834edf2ea058b53196a5",
+ "blocking_found": 0,
+ "blocking_open": 0,
+ "major": 1,
+ "nit": 7,
+ "major_open": 1,
+ "nit_open": 7,
+ "blocking_findings": [],
+ "nonblocking_findings": [
+  "F1 [Nit] lessons 6, 7, 8, 9 and 10, step 8 (check), option rows split across a page break: lesson 6 (page 7 to 8 item 3; page 8 to 9 item 6), lesson 7 (the same two), lesson 8 (page 7 to 8 item 3), lesson 9 (the same two as lesson 6), lesson 10 (page 7 to 8 item 3). That makes 8 splits. Option letter C and its hint end the page, and its value starts the next page. The value is whole and readable, so no blocking look rule applies. The old PDFs had none: the 18 pt title moved each break. Rationale: rule 12 family; the Science card counted split items as Nit. One CSS rule (break-inside: avoid on the check option row) would clear all 8 in a later card, because the renderer is frozen here.",
+  "F2 [Nit] lesson 10, step 10 (challenge), item 3 (lesson.steps[9].items[2].text.en), prompt split across pages 9 and 10: two sentences end page 9 and the question sentence starts page 10. The reprint role did not list it. Every word is whole and readable. Rationale: rule 12 family, the same class as F1.",
+  "F3 [Nit] lesson 6, pages 3 and 8, two equations break across a line at a sign: the step 3 worked example (page 3) and step 8 item 6 (page 8). Both exist in the old PDF. Rationale: rule 13 note; the break leaves each sign and each number readable.",
+  "F4 [Major] lesson 8, step 9 (play), game rule 3 (lesson.steps[8].items[2].text.en): the last sentence that the reprint added is unclear. After the papers swap, the words the other paper can mean the paper in hand or the paper handed over. Rule 4 then tells the pupil at once to solve the paper in hand. No fact is wrong, and a game rule has no answer, so it does not block. Rationale: instruction clarity; the sentence exists only to move a page break. Fix at the next reprint of lesson 8: delete the sentence or name the partner's sheet.",
+  "F5 [Nit] lessons 6 and 8, step 6 (read the problem), picture notes after the shortened problem text. Lesson 8 (the note of the reprint role): the caption and the brief of the problem picture name Mia, and the problem names no child now. Lesson 6 (the role did not note it): the caption and the brief name Teacher Kim, and the shortened problem names only May and Leo. Lesson 10 still matches in full. Judgment: Nit, not Major. Each brief still shows every object and number of its step (lesson 8: one pen, one notebook, six notebooks in a stack; lesson 6: May, Leo, seven boxes, beads), and only a named person has no partner in the text. The answers and numbers are not affected. Rationale: art notes for the Forge step; drop the name from the caption and brief, or name the person in the problem, before the pictures are made.",
+  "F6 [Nit] lesson 10, step 1 (warm-up), item 1 (lesson.steps[0].items[0].text.en): the imperative that the reprint added has 11 words. The limit is 10 (spec F7). The project language audit reads an item text field as a sentence field (limit 12), so its label stays 0. The reprint log says every item imperative holds 10 words or fewer, and this one is the exception. Lesson 6 step 9 item 1 holds the same class (11 words, carried from review p2 F8). Rationale: the precedent of review p2 F8 and review p4 F4 is Nit.",
+  "F7 [Nit] lessons 6 to 10, step 1 (warm-up), item 1: the added instruction asks the pupil to draw, and page 1 has no drawing area. The write space of step 1 is 12 mm high, so the pupil draws on other paper. Plain paper and a pencil are enough, so no material is missing and the step stays possible. Rationale: rule 15 family (a tight write space) and debt row D-5.",
+  "F8 [Nit] lessons 8 and 10, step 6 (read the problem), word choice in the shortened problems. Lesson 8 says equal about the notebooks where the old text said that every notebook costs the same. Lesson 10 leaves out the noun after the verb in the second sentence. Both read right in context, every given value stays, and the answers are not affected. Rationale: word choice; the pupil must infer one fact in each."
+ ],
+ "finding_entries": [
+  {
+   "id": "F1",
+   "lesson": "6,7,8,9,10",
+   "step": "check",
+   "item": "3 and 6",
+   "class": "Nit",
+   "rule": "12 family, option label split from its value"
+  },
+  {
+   "id": "F2",
+   "lesson": 10,
+   "step": "challenge",
+   "item": "3",
+   "class": "Nit",
+   "rule": "12 family, prompt split across pages"
+  },
+  {
+   "id": "F3",
+   "lesson": 6,
+   "step": "learn and check",
+   "item": "worked example, check 6",
+   "class": "Nit",
+   "rule": "13, equation split at a sign"
+  },
+  {
+   "id": "F4",
+   "lesson": 8,
+   "step": "play",
+   "item": "rule 3",
+   "class": "Major",
+   "rule": "unclear added sentence"
+  },
+  {
+   "id": "F5",
+   "lesson": "6,8",
+   "step": "read-the-problem",
+   "item": "picture caption and brief",
+   "class": "Nit",
+   "rule": "art note, a named person without a text partner"
+  },
+  {
+   "id": "F6",
+   "lesson": 10,
+   "step": "warm-up",
+   "item": "1",
+   "class": "Nit",
+   "rule": "language, imperative of 11 words"
+  },
+  {
+   "id": "F7",
+   "lesson": "6,7,8,9,10",
+   "step": "warm-up",
+   "item": "1",
+   "class": "Nit",
+   "rule": "15 family, draw instruction without a drawing area"
+  },
+  {
+   "id": "F8",
+   "lesson": "8,10",
+   "step": "read-the-problem",
+   "item": "problem",
+   "class": "Nit",
+   "rule": "word choice after shortening"
+  }
+ ],
+ "evidence": [
+  "No CONTEST item was routed to this run. No earlier finding of this role is withdrawn or kept.",
+  "git rev-parse HEAD equals fac39a77c91a37517c88d22f2b2ed541c613e982. The package sha256 prefixes equal the brief: 60da9a7d3151, 5e4f69d5b356, bf8404982f79, b0bd68ff840d, 3b46f24390df. The PDF sha256 of lessons 6 to 10 equal the reprint log.",
+  "security_applicability: not a security card for this role. This brief overrides the security wording of the role file: the work is a content and look review. Review B (security) of the batch script is the separate pass of section 9.3 of the test strategy.",
+  "Package leaf diff (python3 -I, old -p4t copy against the real package): changed fields 3, 1, 5, 1 and 3 for lessons 6 to 10 (13 in all). Every changed path ends in .en. The count of changed th, objectives, id, slot and answer paths is 0. The th list, the tag and id list and the answer list are equal to the old copy in all five lessons.",
+  "Byte and slot scan of the real packages: bytes above 0x7F: 0; Thai code points: 0; slots: 113 in each lesson. Sentence length of every changed field: the longest sentence has 11 words (lesson 10 step 1 item 1) and none has more than 12.",
+  "Project audits (python3 -I): language_audit.py over the real folder printed sentences_over_limit: 3 (the three known lesson 1 forge brief lines in m01.json), imperatives_over_limit: 0, choices_over_limit: 0, exit 1 because of lesson 1 only; 0 hits in files m06 to m10. duplicate_audit.py printed duplicate_whole_values: 0, duplicate_sentence_runs_4plus: 0, fixed_frames_listed: 4, exit 0. An own scan of sentences of 4 words or more across the 14 packages found 0 new shared sentence in an edited field (the only shared ones are 4 fixed frames and 2 same-path 4-word sentences that were there before).",
+  "PACKAGE_CHECK (check-math-package.ts with the real snapshot and release, through heavy-run.sh) for m06 to m10: steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 4, result pass for each. The exit code did not print, because the shell variable of the wrapper was empty; the result label is pass. INDICATOR_ORDER over the real folder: lesson 6 to 10 indicator_order: ok and indicator_order_result: pass.",
+  "answers_logic_checked: 24 of 24 graded items in each of lessons 6 to 10 (step 4: 3, step 5: 10, step 6: 1, step 7 model answer: 1, step 8: 6, step 10: 3). A script of 120 assertions (integer and exact fraction recomputation of every answer reference, the correct option of every check item, the distractors of the sentence items) found 0 wrong. The clue puzzles are unique: lesson 6 challenge 2, lesson 7 challenges 1 and 2, lesson 8 challenges 1 and 2 (greatest 14, least 17 by enumeration), lesson 9 challenge 2, lesson 10 challenges 1 and 2 (greatest sum 8/9 by enumeration). Each check item has exactly one correct option.",
+  "Hints: the printable Thai hints of lessons 6 to 10 were scanned for numbers and number words. The hints name no computed result. The hints of the 13 changed fields still fit their English.",
+  "Release rows (read only): the rows of lessons 6 to 10 cover multiplication unknowns (1 digit by up to 4 digits, 2 digits by 2 digits), division unknowns (dividend up to 4 digits, 1-digit divisor), mixed operations up to 100,000 and 0, two-step problems up to 100,000 and 0, and same-denominator fraction sums up to 1 with differences. Every edited field stays inside its row.",
+  "Look check: pdftoppm -r 110 for the 5 PDFs into ~/.cache/math-p3-look-r3b/; the read tool on 55 images (11 pages each). Rule results: 1, 2, 3, 4, 5, 6, 7, 8, 10, 11 pass; rule 9 not applicable (spec F20). Rule 8: min-height 12mm. Rule 11: body 14pt, step title 18pt (styles.ts). pdftotext counts: 92 TH markers, 0 Thai code points, 0 answer key lines, 0 node id strings, 3 picture box labels, 12 Step n of 12 lines, 0 Type 3 fonts in each PDF.",
+  "Reprint labels confirmed: blank_pages 0, heading_at_page_foot 0 (also no cut heading: all 12 headings start whole), option_value_split 8 (F1), equation splits 2 in lesson 6 (F3). New to this review: the prompt split of F2.",
+  "Per-page text hashes: all 11 pages of each lesson differ from the old PDF by per-page pdftotext sha256. By whitespace-collapsed text the changed pages equal the reprint log: lesson 6: 1, 3, 4, 6, 7, 8, 9, 10; lesson 7: 1, 3, 4, 7, 8, 9, 10; lesson 8: 1, 5, 6, 7, 8, 9, 10; lesson 9: 1, 7, 8, 9, 10; lesson 10: 1, 5, 6, 7, 8, 9, 10.",
+  "Math renderer files since the phase base: git diff --name-only 9d163f59 HEAD over dashboard lists styles.ts (the title rule of commit 204bfa5b, the reviewed fix), the title test, the batch containment test and the batch script. 0 partial file changed.",
+  "LOG_COPY_SCAN over the phase folders after my files were written: log_copy_files_scanned 92, log_copy_hits 1, exit 1. The one hit is in review-content-p4-r3a.json lines 30 and 35 (review part A, not a file of this role). My 7 files hold 0 hits, 0 bytes above 0x7F, 0 node id strings and 0 release id strings. The orchestrator must clear the part A hit before the phase closeout."
+ ],
+ "commands": [
+  "git rev-parse HEAD; git log --oneline 9d163f59..HEAD; git diff --name-only 9d163f59 HEAD -- dashboard",
+  "sha256sum of m06 to m10 and of the 5 PDFs; pdfinfo; pdffonts",
+  "pdftoppm -r 110 -png for the 5 PDFs into ~/.cache/math-p3-look-r3b/lesson-06 to lesson-10; the read tool on 55 images",
+  "pdftotext (plain, -layout, -bbox) with per-page sha256, collapsed-text comparison, word counts, marker counts and bbox height ratio",
+  "python3 -I inline readers: leaf diff of the old -p4t and the real packages; byte and slot scan; sentence length; hint scan; 120 answer assertions; cross-lesson sentence scan; release row scope read",
+  "python3 -I ~/.cache/math-p3-audit/language_audit.py and duplicate_audit.py --packages ~/Desktop/handoff/math-p3-b1/package",
+  "heavy-run.sh: check-math-package.ts for m06 to m10 (labels only) and make-math-lessons-pdf.ts --order (INDICATOR_ORDER)",
+  "python3 -I ~/.cache/math-p3-audit/log_copy_scan.py over the files written by this role"
+ ],
+ "changed_files": [
+  "measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p4-r3b.json",
+  "measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p4-r3b.log",
+  "measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-6.md",
+  "measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-7.md",
+  "measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-8.md",
+  "measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-9.md",
+  "measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-10.md"
+ ],
+ "test_strategy_violations": [],
+ "live_contract_violations": [],
+ "prod_wiring_violations": [],
+ "route_parity_violations": [],
+ "retry_recommendation": "none",
+ "confidence": "high",
+ "pages": {
+  "6": 11,
+  "7": 11,
+  "8": 11,
+  "9": 11,
+  "10": 11
+ },
+ "pages_listed": {
+  "6": 11,
+  "7": 11,
+  "8": 11,
+  "9": 11,
+  "10": 11
+ },
+ "look_blocking_open": {
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 0,
+  "10": 0
+ },
+ "look_notes_open": {
+  "6": 11,
+  "7": 12,
+  "8": 11,
+  "9": 13,
+  "10": 11
+ },
+ "changed_pages": {
+  "note": "All 11 pages of each lesson changed by layout: the per-page pdftotext sha256 of every page differs from the old PDF, because the 18 pt title moves each following line. The text-collapsed list below is the subset whose words changed.",
+  "6": {
+   "layout": "all 11 pages",
+   "text": "1, 3, 4, 6, 7, 8, 9, 10"
+  },
+  "7": {
+   "layout": "all 11 pages",
+   "text": "1, 3, 4, 7, 8, 9, 10"
+  },
+  "8": {
+   "layout": "all 11 pages",
+   "text": "1, 5, 6, 7, 8, 9, 10"
+  },
+  "9": {
+   "layout": "all 11 pages",
+   "text": "1, 7, 8, 9, 10"
+  },
+  "10": {
+   "layout": "all 11 pages",
+   "text": "1, 5, 6, 7, 8, 9, 10"
+  }
+ },
+ "answers_logic_checked": {
+  "lesson_6": "24 of 24",
+  "lesson_7": "24 of 24",
+  "lesson_8": "24 of 24",
+  "lesson_9": "24 of 24",
+  "lesson_10": "24 of 24"
+ },
+ "title_to_body_ratio": 1.3,
+ "ratings": [
+  {
+   "axis": "correctness",
+   "score": 4,
+   "evidence": "120 script assertions and a hand read of 24 graded items per lesson found 0 wrong answer; the one Major is the unclear sentence added to lesson 8 step 9 rule 3 (lesson.steps[8].items[2].text.en)."
+  },
+  {
+   "axis": "test_meaning",
+   "score": 3,
+   "evidence": "PRINT_COMPILE titles_found 12 and blank_pages 0 now prove the cut heading and the blank page are gone, but no gate sees an option split or an 11-word imperative in an item text (language_audit.py treats item text as a sentence field)."
+  },
+  {
+   "axis": "scope_discipline",
+   "score": 4,
+   "evidence": "The leaf diff shows 13 changed .en fields in 5 packages and 0 th, tag, id or answer path; 10 of the 13 edits add a sentence and 3 shorten a problem, and all stay inside the row."
+  },
+  {
+   "axis": "evidence_quality",
+   "score": 4,
+   "evidence": "Package and PDF sha256 equal the reprint log and the PACKAGE_CHECK labels reproduce for m06 to m10 (result: pass, slots 113); one log claim is one word off (the 10-word imperative claim, lesson 10 step 1 item 1)."
+  }
+ ]
+}
