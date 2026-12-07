@@ -1,0 +1,78 @@
+# Jr Green role log: Phase 5, Lesson 14
+
+Role: jr-green. Route: claude-agent/haiku (run 8765, family claude, over-pace fallback). Track: `science_p3_book1_lessons_2_14_20261205`. Role base: e1073423.
+This log holds labels, counts, hashes and paths. It holds no lesson text and no node id.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pending
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: pending
+tests_run: pending
+files_changed: pending
+plan_updates: pending
+known_failures: pending
+handoff: pending
+END_MEASURE_AGENT_RESULT
+
+## 1. Steps run
+
+1. Checked HEAD: e1073423, the lesson 13 records commit, on top of the phase base c2eedb43. The working tree held other owners' dirty paths only. None was staged.
+2. Marked "Lesson 14" `[~]` in plan.md before any file outside `measure/` changed.
+3. Read the plan, the spec, the lesson 13 records, the lesson 13 package build script and the release row. The release row was read only. No git write command ran in the release repository.
+4. Wrote the topic line 14 and the package s14.json. The build script, the language audit, the duplicate audit and the sentence audit ran outside the repository.
+5. Fixed two items before the first compile (one choice of 7 words; one procedure line that repeated an earlier package sentence). The audits then ran again with `fail_count: 0`.
+6. Ran PACKAGE_CHECK (exit 0, 0 fails, 0 warns), RELEASE_VERIFY, SLOT_LIST, INDICATOR_ORDER and the path probes. Each ran through the heavy-run wrapper.
+7. Ran PRINT_COMPILE in one wrapper job, then PDF_PATHS.
+8. Ran LOOK_CHECK on 10 of 10 pages. No wrong-output finding. No fix round ran.
+9. Wrote the lesson 14 log, the look check and this log. Plan evidence goes to plan.md in commit 1. The records commit follows.
+
+## 2. Decisions
+
+- Process term: explain. The release holds a derived draft edge from the explain process term to the indicator of this lesson. Steps 5, 6, 8 and 10 carry it with the indicator. This follows the rule of lesson 9.
+- Standard tag on step 12: standard 3.1, from the aligned edge of the indicator.
+- Investigation: a lamp stands for the Sun and a ball stands for the Earth. The pupil marks a note on the ball and turns the ball half a turn. The model stays within the row: the Earth spins, and parts of the Earth have day and night at different times.
+- Directions: the facing-north example. Facing north, the right hand points east and the back faces south. The check of the answer holds.
+- No Thai text was written in any file. The Thai slots keep the marker form.
+- Nothing was published, pushed or paid for.
+
+## 3. Gate results
+
+- PACKAGE_CHECK: exit 0. Labels `steps: 12`, `unknown_ids: 0`, `thai_chars: 0`, `slots: 88`, `fails: 0`, `warns: 0`, `result: pass`. Log `~/.cache/sci-p5/pkgcheck-s14.txt`.
+- RELEASE_VERIFY: exit 0. 116 nodes in the release and in the snapshot. The pins are equal.
+- SLOT_LIST: exit 0. 88 lines, all ASCII. File `~/Desktop/handoff/science-p3-b1/slots/s14.txt`.
+- INDICATOR_ORDER: exit 0. Lessons 1 to 14 `indicator_order: ok`. `indicator_order_result: pass`.
+- PACKAGE_PATHS: `package_tracked: 0`, control 1. PDF_PATHS: `pdf_tracked: 0`, control 1.
+- PRINT_COMPILE: exit 0 for every command. Labels hold (lesson 14 log, section 5).
+- LOOK_CHECK: 10 of 10 pages listed. `blocking_open: 0`. Rules 9 and 10 `not applicable`. Notes open: 11.
+- Language audit: `fail_count: 0`, before the first compile.
+
+## 4. Thai and node-id guards
+
+- Thai code points: package 0, topic list 0, slot list 0.
+- Controls: the Thai pattern on `primary_template.html` prints 1. The tracked-count probe on `metadata.json` prints 1.
+- Port 3127 closed before and after each render.
+- Node-id pattern and Thai pattern on the tracked files of the commit: counted before commit 1 (section 5).
+
+## 5. Guards at the commit
+
+Counted on the tracked files of commit 1 before the commit ran. Result on the final check: see section 6.
+
+## 6. Commit record
+
+- Commit 1: plan.md (Lesson 14 `[x]` with its evidence), `lesson-14.log`, `look-check-lesson-14.md` and this role log. Its sha is reported in the final message, because a commit cannot hold its own sha.
+- Commit 2: the sha of commit 1, appended to the first line of the Lesson 14 task in plan.md.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: Commit 1 holds plan.md (Lesson 14 `[x]` with its evidence), lesson-14.log, look-check-lesson-14.md and this role log. Commit 2 appends the sha of commit 1 to the first line of the Lesson 14 task in plan.md. Both shas are reported in the final message of this role.
+tests_run: PACKAGE_CHECK exit 0 (fails 0, warns 0, steps 12, unknown_ids 0, thai_chars 0, slots 88). RELEASE_VERIFY exit 0 (116 nodes, pins equal). SLOT_LIST exit 0 (88 lines, all ASCII). INDICATOR_ORDER exit 0 (lessons 1 to 14 ok). PRINT_COMPILE exit 0 (10 pages, PDF/X-1a check exit 0, repeat render equal). PDF_PATHS and PACKAGE_PATHS tracked 0 with control 1. LOOK_CHECK 10 of 10 pages, blocking_open 0, wrong-output findings 0. Language audit fail_count 0. Thai counts on the handoff folders 0, 0, 0; the Thai control prints 1. Node-id pattern on the tracked files of commit 1: 0. PROJECT_TESTS, PROJECT_TSC and PROJECT_LINT not rerun: no dashboard file changed since the Phase 3 base (`git diff --stat c2eedb43 HEAD -- dashboard` prints nothing).
+files_changed: measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md (modified); measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-14.log (new); measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-14.md (new); measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p5-lesson14-e1073423.log (new). Outside the repository: package s14.json, topic line 14, slot list s14.txt, the final PDF and its repeat render, the look images, and the scratch scripts under ~/.cache/sci-p5/. No file of another owner was staged.
+plan_updates: Lesson 14 `[x]` with its evidence on indented lines (commit 1); the sha of commit 1 on the first line of the task (commit 2).
+known_failures: none blocking. Look check notes open: 11 (rules 12, 13, 14 and 16, and the shape question of steps 5, 8 and 10). The split prompt and option lines are the same class as the notes of lessons 12 and 13. Duplicate audit: 2 exact whole-field repeats (1 fixed collect frame, 1 short option), 2 case-insensitive short option repeats (the direction answers), 0 whole-field repeats of 4 or more words, 4 sentence-level repeats of 7 words (all fixed frames). No routed finding. No Thai text written.
+handoff: final HEAD is the HEAD after commit 2 (reported in the final message). Lesson 14 labels: package sha256 686c18bfa1dce5dd1263f8b66718cc3d535c656a9a87c2e0c069805a73350ad8; slots 88; warns 0; fails 0; PDF sha256 d039964eae9146aab2b2bed0c7689deef95d9a8d98b164ce318559d865445d93; pages 10; blocking_open 0; duplicates: 2 exact whole-field repeats (1 fixed collect frame, 1 short option), 2 case-insensitive (short option values), 0 whole-field of 4 or more words, 4 sentence-level repeats (fixed frames). Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
