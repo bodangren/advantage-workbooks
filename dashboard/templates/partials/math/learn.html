@@ -1,0 +1,11 @@
+<section class="math-step" data-step-id="learn" data-step-number="{{number}}" data-step-kind="{{kind}}" data-break-before="page">
+  <h2><span data-step-badge>{{number}}</span> {{> math/bilingual title}}</h2>
+  <p class="step-subtitle" data-step-subtitle>{{subtitle}}</p>
+  <div class="example-box">
+    <p class="prompt">{{> math/bilingual worked_example}}</p>
+  </div>
+  <ol class="plain-list">
+    {{#each steps}}<li class="item"><span data-item-number>{{pos}}</span>{{> math/bilingual}}</li>{{/each}}
+  </ol>
+  {{#each pictures}}{{> math/picture}}{{/each}}
+</section>

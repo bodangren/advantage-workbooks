@@ -1,0 +1,160 @@
+import fs from 'fs/promises';
+import path from 'path';
+import Handlebars from 'handlebars';
+import { escapeHtml } from '../document-wrapper/utils';
+import { wrapSingleLessonDocument } from '../workbook-document-wrapper';
+import { MATH_STEP_IDS, type MathLesson } from '../workbook-schema';
+import { getMathStyles } from './styles';
+import type { MathPackage } from './package';
+
+/** The CSS page size of a Math lesson: the 210 mm by 285 mm book page. */
+export const MATH_PAGE_SIZE = '210mm 285mm';
+
+/** The series name of the Math book. */
+const SERIES_NAME = 'Math Advantage';
+
+/** The marker that the shell holds where the Math style block goes. */
+const STYLE_MARKER = '<!--math:style-->';
+
+/** The lesson step, as the schema types it. */
+type Step = MathLesson['steps'][number];
+
+/**
+ * Gives the capital letter of a position: 0 is A, 1 is B.
+ * @param index The zero-based position.
+ * @returns The letter, one ASCII capital.
+ */
+function letterOf(index: number): string {
+    return String.fromCharCode(65 + index);
+}
+
+/**
+ * Adds the 1-based position of each item, so a numbered list prints 1 to n.
+ * @param items The items of one list.
+ * @returns A copy of each item with its `pos` field.
+ */
+function withPos<T extends object>(items: T[]): Array<T & { pos: number }> {
+    return items.map((item, index) => ({ ...item, pos: index + 1 }));
+}
+
+/**
+ * Builds the view of one step: its fields, its pictures, and the values that a partial prints.
+ * The answer fields of the step stay out of the view, because the student book holds no key.
+ * @param step The step of the lesson.
+ * @param lesson The lesson, for its pictures.
+ * @returns The view of the step.
+ */
+function stepView(step: Step, lesson: MathLesson): Record<string, unknown> {
+    const base: Record<string, unknown> = {
+        ...step,
+        pictures: lesson.pictures.filter((picture) => picture.step === step.id),
+        subtitle: `Step ${step.number} of ${MATH_STEP_IDS.length}`,
+    };
+    switch (step.id) {
+        case 'warm-up': {
+            const warmUp = step as MathLesson['steps'][0];
+            return { ...base, items: withPos(warmUp.items) };
+        }
+        case 'key-words': {
+            const keyWords = step as MathLesson['steps'][1];
+            return { ...base, words: withPos(keyWords.words) };
+        }
+        case 'learn': {
+            const learn = step as MathLesson['steps'][2];
+            return { ...base, steps: withPos(learn.steps) };
+        }
+        case 'try-together': {
+            const tryTogether = step as MathLesson['steps'][3];
+            return { ...base, items: withPos(tryTogether.items) };
+        }
+        case 'practice': {
+            const practice = step as MathLesson['steps'][4];
+            return { ...base, items: withPos(practice.items) };
+        }
+        case 'check': {
+            const check = step as MathLesson['steps'][7];
+            return {
+                ...base,
+                items: withPos(check.items).map((item) => ({
+                    ...item,
+                    options: item.options.map((option, index) => ({ ...option, letter: letterOf(index) })),
+                })),
+            };
+        }
+        case 'play': {
+            const play = step as MathLesson['steps'][8];
+            return { ...base, items: withPos(play.items) };
+        }
+        case 'challenge': {
+            const challenge = step as MathLesson['steps'][9];
+            return { ...base, items: withPos(challenge.items) };
+        }
+        case 'language-questions': {
+            const language = step as MathLesson['steps'][10];
+            return { ...base, questions: withPos(language.questions) };
+        }
+        case 'lesson-reflection': {
+            const reflection = step as MathLesson['steps'][11];
+            return { ...base, prompts: withPos(reflection.prompts) };
+        }
+        default:
+            return base;
+    }
+}
+
+/**
+ * Reads one partial or the shell of the Math folder.
+ * @param name The file name without the `.html` suffix.
+ * @returns The template source.
+ */
+async function readMathTemplate(name: string): Promise<string> {
+    return fs.readFile(path.join(process.cwd(), 'templates', 'partials', 'math', `${name}.html`), 'utf8');
+}
+
+/**
+ * Renders the fragment of one Math lesson: the style block, the header, and the 12 steps in order.
+ * It uses its own Handlebars environment, so the global Handlebars keeps its partials and helpers.
+ * The fragment has no document head and no title element.
+ * @param lesson The Math lesson, schema-checked.
+ * @returns The HTML fragment, with one `style[data-math]` element.
+ */
+export async function renderMathLesson(lesson: MathLesson): Promise<string> {
+    const env = Handlebars.create();
+    for (const id of [...MATH_STEP_IDS, 'bilingual', 'picture']) {
+        env.registerPartial(`math/${id}`, await readMathTemplate(id));
+    }
+    const shell = env.compile(await readMathTemplate('shell'));
+    const view = { ...lesson, steps: lesson.steps.map((step) => stepView(step, lesson)) };
+    const body = shell(view);
+    const style = `<style data-math>\n${getMathStyles()}\n</style>`;
+    return body.replace(STYLE_MARKER, () => style);
+}
+
+/**
+ * Builds the title of a Math lesson document, the text of its title element.
+ * @param pkg The Math package, with its meta and its lesson.
+ * @returns The title, with the lesson number and the English lesson title.
+ */
+export function mathDocumentTitle(pkg: MathPackage): string {
+    return `Math Advantage Workbook - Lesson ${pkg.lesson.lesson_number}: ${pkg.meta.title}`;
+}
+
+/**
+ * Renders the full HTML document of one Math lesson for Paged.js. The print wrapper builds the
+ * head, and this function replaces its title with the Math title.
+ * @param pkg The Math package, schema-checked.
+ * @returns The HTML document, with one title element.
+ */
+export async function renderMathDocument(pkg: MathPackage): Promise<string> {
+    const lessonHtml = await renderMathLesson(pkg.lesson);
+    const html = wrapSingleLessonDocument(lessonHtml, null, {
+        seriesName: SERIES_NAME,
+        seriesLevel: `Grade ${pkg.lesson.grade}`,
+        seriesTagline: '',
+        type: 'primary',
+        look: 'chibi-quest',
+        pageSize: MATH_PAGE_SIZE,
+    });
+    const title = `<title>${escapeHtml(mathDocumentTitle(pkg))}</title>`;
+    return html.replace(/<title>[\s\S]*?<\/title>/, () => title);
+}

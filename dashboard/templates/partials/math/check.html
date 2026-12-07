@@ -1,0 +1,13 @@
+<section class="math-step" data-step-id="check" data-step-number="{{number}}" data-step-kind="{{kind}}" data-break-before="page">
+  <h2><span data-step-badge>{{number}}</span> {{> math/bilingual title}}</h2>
+  <p class="step-subtitle" data-step-subtitle>{{subtitle}}</p>
+  {{#each items}}
+  <div class="question-item" data-item-id="{{id}}">
+    <p class="prompt"><span data-item-number>{{pos}}</span>{{> math/bilingual prompt}}</p>
+    <ul class="options">
+      {{#each options}}<li data-option><span data-option-letter>{{letter}}</span>{{> math/bilingual text}}</li>{{/each}}
+    </ul>
+  </div>
+  {{/each}}
+  {{#each pictures}}{{> math/picture}}{{/each}}
+</section>

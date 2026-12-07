@@ -1,0 +1,6 @@
+<section class="math-step" data-step-id="lesson-reflection" data-step-number="{{number}}" data-step-kind="{{kind}}" data-break-before="page">
+  <h2><span data-step-badge>{{number}}</span> {{> math/bilingual title}}</h2>
+  <p class="step-subtitle" data-step-subtitle>{{subtitle}}</p>
+  {{#each prompts}}<p class="reflect-line">{{> math/bilingual}}</p><div class="write-row" data-write-row><span class="write-space"></span></div>{{/each}}
+  {{#each pictures}}{{> math/picture}}{{/each}}
+</section>

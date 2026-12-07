@@ -1,0 +1,8 @@
+<section class="math-step" data-step-id="read-the-problem" data-step-number="{{number}}" data-step-kind="{{kind}}">
+  <h2><span data-step-badge>{{number}}</span> {{> math/bilingual title}}</h2>
+  <p class="step-subtitle" data-step-subtitle>{{subtitle}}</p>
+  <p class="story">{{> math/bilingual problem}}</p>
+  <p class="question">{{> math/bilingual question}}</p>
+  <div class="write-row" data-write-row><span class="write-space"></span></div>
+  {{#each pictures}}{{> math/picture}}{{/each}}
+</section>

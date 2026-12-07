@@ -1,0 +1,10 @@
+<section class="math-step" data-step-id="warm-up" data-step-number="{{number}}" data-step-kind="{{kind}}">
+  <h2><span data-step-badge>{{number}}</span> {{> math/bilingual title}}</h2>
+  <p class="step-subtitle" data-step-subtitle>{{subtitle}}</p>
+  <p class="prompt">{{> math/bilingual prompt}}</p>
+  <ul class="plain-list">
+    {{#each items}}<li class="item"><span data-item-number>{{pos}}</span>{{> math/bilingual text}}</li>{{/each}}
+  </ul>
+  <div class="write-row" data-write-row><span class="write-space"></span></div>
+  {{#each pictures}}{{> math/picture}}{{/each}}
+</section>
