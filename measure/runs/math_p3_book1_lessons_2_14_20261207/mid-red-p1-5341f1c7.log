@@ -1,0 +1,144 @@
+role_base_sha=5341f1c7a84085c188a74ad8816e81479efe44aa phase_base_sha=d4ede943ded118ed183c20c0a431917db0475911
+mid-red-p1 log for track math_p3_book1_lessons_2_14_20261207, Phase 1 harness Red.
+Role: mid-red (family opencode-go/muse-spark, different family from Green).
+
+1. Base record
+role_base: 5341f1c7a84085c188a74ad8816e81479efe44aa (git rev-parse HEAD at role start; HEAD~1 of the Red commit, so this role committed the new Red work)
+phase_base: d4ede943ded118ed183c20c0a431917db0475911 (immutable; orchestrator-captured; used for phase scope, never for role proof)
+dirty_paths at role start: measure/runs/primary_v2_look_20261020/*, measure/runs/storytime_*, measure/runs/green-s5g7-manifest.txt, video/storytime-song/scripts/render.mjs, dashboard/AGENTS.md, dashboard/raw.json, root --help and -.png, node_modules. Class: unrelated user work of other owners. Preserved untouched: never staged, edited or deleted. Staged by explicit path only: dashboard/__tests__/math-lesson-batch.test.ts and the track plan.md.
+plan marker: Red task [~] set BEFORE any file outside measure/ changed. Left [~] at gate end: Green flips it to [x] with the Red sha.
+
+2. Red test file
+test_file: dashboard/__tests__/math-lesson-batch.test.ts (922 lines, new file)
+design: plan.md Phase 1 Red task; test-strategy.md section 3 (decisions P1-D1 to P1-D17, rows B1 to B16, mutants MB1 to MB34, proof protocol section 3.6).
+rows:
+  B1: dynamic import of the script module inside the row asserts MATH_LESSON_NUMBERS deep-equals the literal list 2 to 14, prints nothing, sets no exit code; --list exits 0 with the literal 13 lines.
+  B2 (guard): synthetic packages of lessons 2, 8, 14 pass check-math-package.ts --snapshot --json: exit 0, steps 12, unknown_ids 0, thai_chars 0, slots above 0, fails 0, result pass, 25 row ids in fixed literal order.
+  B3: plan --dry-run over m14, m02, m08 prints exactly 3 lines in lesson order 2, 8, 14; each line names chrome/mNN.pdf and the PDF/X-1a name with no leading zero; the --out folder does not exist after the run.
+  B4: plan and print each refuse --out at the root, a child, a dotdot path and a symlink into a fake root: exit 2, empty stdout, stderr error out_in_repo, root listing unchanged; a sibling root passes plan with exit 0.
+  B5: m05.json with meta.lesson_number 6, and with meta 5 but lesson.lesson_number 6, each exit 2 in plan, print and order mode with error file_number_mismatch and lesson 5, empty stdout.
+  B6: plan and order modes refuse m2.json, m002.json and lesson-02.json (bad_name), a folder named m04.json (bad_file), malformed JSON (bad_json), {} and [] (bad_package), an empty folder (packages_empty) and a missing folder (packages_unreadable), each exit 2 with empty stdout.
+  B7: a package of 1048577 bytes exits 2 with bad_file in plan and order mode; an order file of 1048577 bytes exits 2 with order_too_large; an order file of exactly 1048576 bytes passes order mode with exit 0.
+  B8: order mode over m02, m08, m14 with line N holding the indicator of lesson N exits 0 with the literal 4 lines (ok, ok, ok, pass); a CRLF copy gives the same result.
+  B9: line 8 holding a different id exits 1 with the literal 4 lines (ok, mismatch, ok, fail).
+  B10: two cases, each exit 1 with repeated on the later lesson: two packages holding one indicator with distinct order lines; one order id on lines 2 and 8 with distinct package indicators.
+  B11: three cases, each exit 1 with missing: order file ending at line 13; blank line 8; empty order file.
+  B12: order refusals, each exit 2 with empty stdout: folder or missing order path (order_unreadable); non-ASCII order file (order_not_ascii); --out or --dry-run added (usage).
+  B13: six usage cases, each exit 2 with empty stdout (no argument, unknown flag, --list with --packages, flag with no value, repeated --packages, plan with no --out); --help exits 0 with ASCII usage naming the modes and the three exit codes.
+  B14: for every recorded run of B3 to B13 the directory tree is unchanged and no order-mode stdout holds a pages, sha256 or pdfx_out label; the row also needs one exit-0 run in the record (liveness).
+  B15: every spawned stdout and stderr is ASCII and holds no fixture id, order-file id, lesson title or slot marker; the row also needs one order ok line observed (liveness); a non-ASCII package name is refused without echo (no question mark in output); a package whose en holds Thai from code points is refused with bad_package without echo.
+  B16 (static row, source read): the test file and the script exist, are non-empty, and hold no math id outside the math.test grammar.
+counts: every count is parsed from a labeled line with an anchored pattern or compared as a literal list in order; no bare-digit count (A3). No it.skip, it.todo, skipIf, .only or it.fails (A4). No bare English word in an exclusion list (A7). The test reads no measure/tracks file and no handoff folder (A9).
+leak: no real node id, no lesson text, no Thai code point in the test file (THAI_GREP clean over the staged set). Thai input built from code points in memory only.
+
+3. Reference proof (implementation outside the repository, never committed)
+scratch: ~/.cache/math-p3-batch-red/dashboard (full dashboard copy; one symbolic link to the real node_modules). Note: ~/.cache/math-p1-red/ already holds another card's scratch artifacts from an earlier track; preserved untouched, so this role used a fresh sibling folder and records it here.
+reference: scratch scripts/print/make-math-lessons-pdf.ts, a faithful Math twin of the Science script with the section 3 decisions (export, modes, exit codes, fixed error kinds, 1 MiB limits, file-number check in all three modes, lesson.lesson_number clause, CRLF-tolerant order read, ASCII-only outputs).
+proof_identity: cmp of the scratch test copy against the repo test file exits 0 (identical). The pristine reference is kept at scratch pristine/make-math-lessons-pdf.ts and restored after every mutant.
+reference_run: RED_TEST_COMMAND in the scratch copy.
+reference_result: Test Files 1 passed (1); Tests 68 passed (68); 0 skipped.
+row labels, one per row: B1 2 passed; B2 3 passed; B3 1 passed; B4 9 passed; B5 6 passed; B6 18 passed; B7 4 passed; B8 2 passed; B9 1 passed; B10 2 passed; B11 3 passed; B12 5 passed; B13 7 passed; B14 1 passed; B15 3 passed; B16 1 passed.
+static row: B16 passes on source reads in the reference, proving the reference script holds no id outside the math.test grammar.
+
+4. Mutant proof (each mutant applied to the pristine scratch reference in turn; full-file --bail=1 run except where noted; each run exits non-zero and the first failure is the named row)
+protocol_note: full-file --bail=1 for MB1 to MB19, MB22 to MB26 and MB28 to MB34. MB20, MB21 and MB27 run with a -t row filter (B8, B8, B12): the B7 exact-size pass case shares their order-compare path and would fail first unfiltered; the filter isolates the row under test, as in the Science proof. MB31 runs unfiltered so the B14 row observes the written file.
+mutant_table (id, exit, first failing row, match):
+  MB1 (list skips 9): exit 1, B1, yes
+  MB2 (list holds 1): exit 1, B1, yes
+  MB3 (list runs 2 to 13): exit 1, B1, yes
+  MB4 (import guard gone): exit 1, B1, yes
+  MB5 (plan sorts descending): exit 1, B3, yes
+  MB6 (PDF/X name with two digits): exit 1, B3, yes
+  MB7 (every output takes the first package name): exit 1, B3, yes
+  MB8 (plan drops the last package): exit 1, B3, yes
+  MB9 (plan skips the out check): exit 1, B4, yes
+  MB10 (prefix compare with no separator): exit 1, B4, yes
+  MB11 (print skips the out check): exit 1, B4, yes
+  MB12 (order skips the file-number check): exit 1, B5, yes
+  MB13 (plan and print skip the file-number check): exit 1, B5, yes
+  MB14 (check ignores lesson.lesson_number): exit 1, B5, yes
+  MB15 (order prints ok lines before refusing): exit 1, B5, yes
+  MB16 (non-mNN name accepted): exit 1, B6, yes
+  MB17 (non-package JSON passes as empty): exit 1, B6, yes
+  MB18 (order file has no size limit): exit 1, B7, yes
+  MB19 (size check uses >=): exit 1, B7, yes
+  MB20 (order compares every package with line 1): exit 1, B8, yes
+  MB21 (order compares lesson N with line N+1): exit 1, B8, yes
+  MB22 (order ignores --order, prints ok): exit 1, B9, yes
+  MB23 (failed order check exits 2): exit 1, B9, yes
+  MB24 (no package-indicator repeat check): exit 1, B10, yes
+  MB25 (no order-entry repeat check): exit 1, B10, yes
+  MB26 (missing entry passes): exit 1, B11, yes
+  MB27 (order refusal exits 1): exit 1, B12, yes
+  MB28 (order accepts a non-ASCII byte): exit 1, B12, yes
+  MB29 (order accepts --dry-run): exit 1, B12, yes
+  MB30 (--list ignores a second argument): exit 1, B13, yes
+  MB31 (order also runs the print path): exit 1, B14, yes
+  MB32 (mismatch case prints the indicator id to stderr): exit 1, B15, yes
+  MB33 (refusal echoes the file name): exit 1, B15, yes
+  MB34 (script holds an id outside the math.test grammar): exit 1, B16, yes
+mutants_killed: 34. mutants_survived: 0.
+notes: the MB9 row label in the runner script read B3 at first; the run itself reported B4, and the label is fixed to B4 with the run repeated (exit 1, B4). The MB13 mutant first broke the module braces and failed at B1 on load; reshaped to a balanced skip, it fails at B5. Both corrections are recorded here, not hidden.
+
+5. Gates (each heavy command in ONE heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp)
+RED_TEST_COMMAND: cd dashboard && CI=true npx vitest run __tests__/math-lesson-batch.test.ts --maxWorkers=1
+red_exit: 1
+red_summary: Test Files 1 failed (1); Tests 65 failed | 3 passed (68)
+red_passes: only the 3 B2 guard its pass (synthetic packages pass the checker at the base, as the strategy predicts).
+red_failure_classes: B1 dynamic import fails module-not-found and the --list spawn exits non-zero; B3 to B15 spawns exit non-zero on the missing script; B14 additionally fails its liveness guard (no exit-0 run recorded); B15 fails its liveness guard (no order ok line observed) and its two live cases on the missing script; B16 fails on the missing script file.
+PROJECT_TSC: cd dashboard && npx tsc --noEmit
+tsc_exit: 2
+tsc_lines: __tests__/math-lesson-batch.test.ts(220,39): error TS2307: Cannot find module '../scripts/print/make-math-lessons-pdf' or its corresponding type declarations. (the only error: the unresolved import of the new script)
+PROJECT_LINT scoped: cd dashboard && npx eslint --max-warnings 0 __tests__/math-lesson-batch.test.ts
+lint_exit: 0 (no output)
+THAI_GREP staged form: LC_ALL=C.UTF-8 git grep --cached -n -I -P Thai-range -- <plan paths>
+thai_exit: 1 (no output; clean). control: same command with -c on dashboard/templates/primary_template.html prints count 1. untracked spec-review files of this track: counts 0, 0, 0, 0. handoff counts: NOT RUN by this role (route constraint: a non-Claude role never opens the handoff folder; deferred to the Phase 1 verification task on a Claude route).
+RELEASE_LEAK_CHECK staged forms: first clause git grep --cached over . excluding measure exits 1 (clean); git ls-files -- content/math content-internal prints nothing.
+track_files: 10 (4 track files and 6 run logs; above 0, so no not-applicable verdict).
+second clause: the release-id ERE over the runs and track folders exits 1; the lookahead pattern over the same folders exits 1.
+controls: the three first-clause patterns with -c on the archived lesson 1 spec print counts 6, 1 and 2 (each trips); the lookahead with -c on dashboard/__tests__/fixtures/math-fixtures.ts prints 7; the th-primary pattern with -c on the archived lesson 1 spec prints 6.
+SCHEMA_DIFF_GUARD at the Red head: git diff --name-only d4ede943 HEAD -- <the five guarded files> prints nothing.
+LOOK_CONTRACT (frozen renderer) at the Red head: git diff --name-only d4ede943 HEAD -- dashboard/lib/math/styles.ts dashboard/lib/math/render.ts dashboard/templates/partials/math prints nothing.
+phase_scope: git diff --name-only d4ede943 HEAD -- dashboard lists exactly dashboard/__tests__/math-lesson-batch.test.ts.
+PROJECT_TESTS: not run in this role (Red gate is RED_TEST_COMMAND; the red window names the new file per test-strategy.md 3.8).
+
+6. Commits
+red_sha: fe2431bfbc34a975877c576c403c2a26e23b65c6
+red_msg: measure(red): math P3 batch harness failing tests (track_id: math_p3_book1_lessons_2_14_20261207)
+red_files: dashboard/__tests__/math-lesson-batch.test.ts (new, 922 lines); measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md (Red task [~] with evidence lines)
+log_commit: this log (to be recorded at commit time).
+push: none (this role never pushes).
+
+7. Known failures
+known_failures: none in scope. Full suite not run per strategy (Red gate is RED_TEST_COMMAND). No survivor in the mutant table.
+
+8. Handoff to Green (route: any, a model family different from Red)
+green_task: plan.md Phase 1 Green task, still [~]: land dashboard/scripts/print/make-math-lessons-pdf.ts as the Math twin of dashboard/scripts/print/make-science-lessons-pdf.ts. Do not change the Red test file (byte rule: git diff --stat fe2431bf HEAD -- dashboard/__tests__/math-lesson-batch.test.ts must print nothing at the Green head).
+green_contract (exact names the script must carry):
+  - export MATH_LESSON_NUMBERS: readonly number[] = [2..14]; import-safe: run main only when process.argv[1] resolves to the script file.
+  - modes: --help/-h (usage ASCII, exit 0); --list alone (13 lines, exit 0; with any other argument exit 2); plan --packages <dir> --out <dir> --dry-run (one line per package in lesson order, exit 0, writes nothing); print --packages <dir> --out <dir> (writes chrome/mNN.pdf and Math-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf per package through make-math-lesson-pdf.ts and make-pdfx.ts; exit 0, 1 on write failure); order --packages <dir> --order <file> (no --out, no --dry-run; exit 0, 1 on mismatch/repeated/missing, 2 on file errors).
+  - plan line shape: lesson: N package: <path> chrome_out: <path> pdfx_out: <path>. order lines: lesson: N indicator_order: ok|mismatch|repeated|missing, then indicator_order_result: pass|fail.
+  - error lines on stderr: error: <kind>, plus lesson: N when the file name parses as mNN; exit-2 runs print nothing on stdout. Kinds: usage, out_in_repo, out_unresolved, out_folder, packages_unreadable, packages_empty, bad_name, file_number_mismatch, missing_file, bad_file, bad_json, bad_package, order_unreadable, order_too_large, order_not_ascii.
+  - usage errors print an error: usage line on stderr and exit 2; --help usage on stdout names Usage, --list, --packages, --order, --out, --dry-run and the three exit codes 0, 1, 2.
+  - the --out check calls checkMathOutputPath on <out>/plan.pdf with mathRepoRoot(); a repeated flag, an unknown argument, a flag with no value, a missing required flag or a repeated --packages is a usage error.
+  - the file-number check (name, meta.lesson_number and lesson.lesson_number) runs in plan, print and order mode over the whole folder before any result line prints; files not ending in .json are ignored.
+  - size limit 1 MiB for each package file (via readMathPackageFile) and for the order file (via statSync before the read); exactly 1048576 bytes passes.
+  - order file: one id per line, ASCII only, trimmed lines, blank line means no entry, lines after the last lesson ignored; missing, folder or unreadable order path exits 2.
+  - outputs are ASCII only and never carry an id, a path in an error line, a lesson title or a slot marker.
+  - lib use: checkMathOutputPath and mathRepoRoot from dashboard/lib/math/output-path.ts; loadMathPackage and MathPackageFileError from dashboard/lib/math/package.ts; no hand parsing, no own path check, no Science import. No new npm dependency. No change to dashboard/lib/, dashboard/templates/ or dashboard/__tests__/fixtures/.
+green_gates: GREEN_TEST_COMMAND (same command) exits 0 with 0 skipped; PROJECT_TSC exits 0; PROJECT_TESTS exits 0 in one run with no filter; scoped eslint of the test file and the new script exits 0 with --max-warnings 0; THAI_GREP and leak guards with the new script path; Red byte rule holds.
+open_questions: none needs an orchestrator ruling. The strategy defaults stand: the lesson.lesson_number clause (P1-D6), the order ASCII refusal (P1-D7), the fixed error kinds with no file name (P1-D9), the print write path as debt D-1 (P1-D14), the 4-word duplicate scope (P1-D17), and the S1 control on the archived lesson 1 spec.
+Facts changed (company-facing): none.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 1: The batch harness and the indicator order [phase_base_sha: d4ede943]
+baseline_sha: d4ede943
+commits: fe2431bf
+tests_run: RED_TEST_COMMAND (exit 1; 65 failed, 3 passed; only B2 passes), reference gate in scratch (exit 0; 68 passed, 0 skipped; labels B1-B16), mutants MB1-MB34 (each exit non-zero; first failure on the named row; 0 survivors), PROJECT_TSC (exit 2; one TS2307 on the new script), scoped eslint (exit 0), THAI_GREP and RELEASE_LEAK_CHECK staged forms with tripping controls, SCHEMA_DIFF_GUARD and frozen-renderer guard empty at the Red head
+files_changed: dashboard/__tests__/math-lesson-batch.test.ts (new); measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md (Red task [~] with evidence)
+plan_updates: Red task marked [~] before edits and left [~]; evidence lines for the Red command, tsc, lint, reference and mutant proofs; Green task untouched for the Green role
+known_failures: none in scope
+handoff: red_sha fe2431bf; Green lands dashboard/scripts/print/make-math-lessons-pdf.ts per section 8 with the exact export, modes, flags, exit codes and label lines; Red test file stays byte-equal; Green runs GREEN_TEST_COMMAND, PROJECT_TSC, PROJECT_TESTS and the scoped lint; no orchestrator ruling needed; Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
