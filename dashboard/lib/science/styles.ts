@@ -74,6 +74,13 @@ export function getScienceStyles(): string {
 .science-step h2 .bl {
   flex: 1 1 auto;
 }
+/* The visible title text sits in two spans, and the rules .bl-th and .bl-en set 14 pt on both of
+   them. The step title needs 18 pt, so these two rules win over the general bilingual rules.
+   The body text outside a heading keeps its 14 pt. */
+.science-step h2 .bl-th,
+.science-step h2 .bl-en {
+  font-size: 18pt;
+}
 .step-subtitle {
   margin: 0 0 3mm;
   font-family: "Open Sans", Sarabun, sans-serif;
