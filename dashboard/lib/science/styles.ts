@@ -85,6 +85,9 @@ export function getScienceStyles(): string {
   font-size: 15pt;
   line-height: 1.4;
 }
+.reflect-line {
+  break-after: avoid;
+}
 .frame,
 .reflect-line {
   margin: 0 0 3mm;
