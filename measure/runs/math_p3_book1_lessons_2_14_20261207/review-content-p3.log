@@ -1,0 +1,86 @@
+# Content review, Phase 3 (lessons 7 to 10): Math Advantage P3 Book 1
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 3: Lessons 7 to 10 [phase_base_sha: a32fb19d]
+role: review-b (content review and look verdict), route claude-agent/sonnet#xhigh, route run_id 8991
+phase_base_sha: a32fb19d
+role_base_sha: not named in the brief; the diff base is the phase base a32fb19d
+audited_head_sha: 2352f27fe1d1d15a206e9bfa6d348c4a08f888a1 (2352f27f); git rev-parse HEAD at the start equals it; 0 paths outside measure/ since the phase base
+result_json: measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p3.json
+look_check_files: look-check-lesson-7.md to look-check-lesson-10.md in the same folder
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+## Verdict
+
+- status: pass (0 Blocker)
+- blocking_found: 0
+- blocking_open: 0
+- major: 2 (F1, F2)
+- nit: 11 (F3 to F13)
+- retry_recommendation: none
+- changed_pages: lesson 7 none; lesson 8 none; lesson 9 none; lesson 10 none (first pass)
+
+## Major findings (debt rows)
+
+- F1 lessons 7 and 8 (and lesson 9 step 3 paragraph 3): the division sign prints as the ASCII slash. The lesson 7 step 11 question asks which sign shows division and its model answer names the slash. Every sentence computes right and the lesson defines the sign, so it is not a block. Renderer frozen; debt row.
+- F2 lesson 8, step 10, items 1 and 2: the signs are named inside running text (a lone minus sign and a lone letter x). Write them in words.
+
+## Nit findings (debt rows)
+
+F3 lesson 8 step 10 item 1 does not exclude brackets (14 without; 20 with). F4 lesson 9 key word total says we add, but the example multiplies. F5 lesson 9 step 5 item 4 wording (shares with 4 friends; future tense). F6 lesson 9 step 9 item 5 has no tie rule. F7 passive or stative forms (lesson 7 step 9 item 4; lesson 9 several; lesson 8 two; lesson 10 step 9 item 4). F8 formal or unclear wording (In my view; I say that; takes its place; exact). F9 lesson 7 step 5 item 8 clue does not fit the method. F10 record: story items of lessons 8 and 10 resemble the next rows; no method taught. F11 lesson 10 step 3 general claims hold only above zero. F12 picture briefs ask for exact counts. F13 layout notes.
+
+## Checks by item of the brief
+
+1. Math correctness: every graded item of lessons 7 to 10 read with its reference, reason and Thai hints together, then recomputed. 0 wrong, 0 ambiguous inside the row.
+2. Fit to the row: no statement leaves its row. The neighbour rows were checked: lesson 7 has no mixed sentence; lesson 8 has no brackets and no negative result; lesson 9 has no fraction; lesson 10 has no unlike denominator and no sum above 1. Story items of lessons 8 and 10 are recorded in F10.
+3. Shape: 12 steps in kind order; 113 slots; 8 words, 4 paragraphs (38 to 56 words), 10 practice items, 6 check items, 3 language questions, 3 reflection prompts, 3 pictures in each lesson; every graded item holds its reference.
+4. Language sample (sentences, all 12 steps): lesson 7, 183; lesson 8, 181; lesson 9, 211; lesson 10, 173, plus 18 choices each. Over 12 words: 0. Choices over 6 words: 0. Imperatives over 10 words: 0. Project audit: lessons 7 to 10 give 0, 0, 0 (the 3 hits are lesson 1). One future tense (F5).
+5. Thai slot markers: 113 slots in each lesson; every th holds a marker of 3 to 8 words; no hint gives a wrong meaning and no printable hint names an answer.
+6. Pictures: 3 per lesson with slot id, step, caption and English brief; no file key; cast limited to the 7 names; F12 holds art notes only.
+7. Thai and symbols: 0 Thai code points in each package and each PDF text; 0 non-ASCII bytes; no file, audio or media key. The division slash is F1. Lesson 10 prints fractions on one line with a slash and never says top or bottom, so the print matches the words.
+8. Tags: all tags fit their steps; the glossary term unknown (lesson 7) and number (lessons 8 and 9) sit on the key-words step; lesson 10 has no term; no better tag exists.
+9. Cross-lesson: 45 pairs of lessons 1 to 10; whole-value repeats 0; shared sentences of 5 or more words 0; non-frame sentences of 4 or more words shared by lessons 7 to 10 with another lesson 0; duplicate_audit gives 0, 0 and 4 fixed frames.
+10. Look check: 44 pages viewed (11 per PDF, lessons 7 to 10). pages 11 and pages_listed 11 in each file. blocking_open 0 in each file. Rule 9: not applicable in each file. notes_open: lesson 7, 9; lesson 8, 10; lesson 9, 10; lesson 10, 8.
+- Security applicability: not applicable to this phase. The diff from the phase base holds only measure/ paths, so no input, auth, tenant, secret or migration surface changed. A2 (consent-blind publish gate) and A6 (registry overstatement): not applicable.
+
+## answers_logic_checked
+
+- lesson 7: try-together 3 of 3; practice 10 of 10; read-the-problem 1 of 1; explain 1 of 1; check 6 of 6; challenge 3 of 3; language 3 of 3. answers_logic_checked: 27 of 27. answers_wrong: 0. answers_ambiguous: 0.
+- lesson 8: 27 of 27. answers_wrong: 0. answers_ambiguous: 0.
+- lesson 9: 27 of 27. answers_wrong: 0. answers_ambiguous: 0.
+- lesson 10: 27 of 27. answers_wrong: 0. answers_ambiguous: 0.
+- Method: lesson 7 by brute force (13 sentence items with a unique solution) and explicit values; lesson 8 by evaluation with the normal order and explicit values; lesson 9 by explicit values and an enumeration of the 3 pairs of challenge item 2; lesson 10 with exact fractions (47 checks). The clue puzzles (lesson 7 challenge items 1 and 2; lesson 8 challenge items 1 and 2; lesson 9 challenge item 2; lesson 10 challenge items 1 and 2) each have one answer.
+
+## Commands
+
+- git rev-parse HEAD; git diff --name-only a32fb19d HEAD with a filter for paths outside measure/; frozen renderer paths from 4e095dd4 (0 changed)
+- python3 -I inline readers (release rows, packages, answers, enumerations, shape, tags, hints, language, tense, cross-lesson); python3 -I of duplicate_audit.py and language_audit.py; python3 -I of log_copy_scan.py over the files written by this role
+- pdftoppm -r 110 -png for 4 PDFs; the read tool on 44 images; pdftotext -layout for text, word counts, sign-break scan, key-heading and answer-string counts; grep -cP for the Thai range and non-ASCII; sha256sum (PDF and package values equal the lesson task records)
+
+## Tests
+
+No test file ran. This role is report only. The gates it read are the lesson logs of the 4 lessons.
+
+## Notes for the orchestrator
+
+- The task line was not marked [~] in plan.md, because the brief forbids a plan change.
+- No fix round is needed. F1 to F13 go to measure/tech-debt.md (keep that file at 50 lines or fewer). F1 and F2 are the only Majors.
+- For the final review: the Phase 2 Nits F8 to F21 are not part of this file. The next phase reviews lessons 11 to 14; row 11 is the fraction word problems and row 12 starts the pattern rows.
+- No push. Task R2hqbW5pYmI1YUxKRU52Sw stays open.
+
+### Facts changed (company-facing)
+
+None.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 3: Lessons 7 to 10 [phase_base_sha: a32fb19d]
+commits: none
+tests_run: none (content and look review only); looked at 44 page images; exact-fraction, brute-force and enumeration scripts (27 of 27 items per lesson); project language and duplicate audits and the log copy scan ran with counts as in the log
+files_changed: measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p3.json, measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p3.log, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-7.md, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-8.md, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-9.md, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-10.md
+plan_updates: none
+known_failures: none in the blocking set; verdict pass; blocking_open 0; 2 open Major (F1 division sign print, F2 lone signs in lesson 8 step 10) and 11 open Nit (F3 to F13) for tech-debt; look check of lessons 7 to 10 holds 0 open blocking rule; changed_pages none
+handoff: Phase 3 can close with no fix round. Send F1 to F13 to measure/tech-debt.md. F1 needs a renderer debt row for the division sign or a wording change in lessons 7 and 8 later; F2 is a short text change in lesson 8 step 10 that can wait for the final review. Lessons 7 to 10 hold no open blocking finding. No product question is open. No push.
+END_MEASURE_AGENT_RESULT

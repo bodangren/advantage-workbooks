@@ -1,0 +1,220 @@
+# Jr Green log: Phase 3 content review record and manual verification (lessons 7 to 10)
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 3: Lessons 7 to 10 [phase_base_sha: a32fb19d]
+route: claude-agent/sonnet#high (family claude, route run_id 8994)
+phase_base_sha: a32fb19d
+role_base_sha: 2352f27fe1d1d15a206e9bfa6d348c4a08f888a1 (HEAD at start, verified with `git rev-parse HEAD`)
+tasks: "The content review of lessons 7 to 10" and "Measure - User Manual Verification 'Phase 3: Lessons 7 to 10'". Both marked `[~]` in turn before the closing edits.
+scratch_folder: ~/.cache/math-p3-verify/ (outside the repository)
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: in_progress
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 3: Lessons 7 to 10 [phase_base_sha: a32fb19d]
+commits: none yet
+tests_run: none yet in this block
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md (tasks marked in progress)
+plan_updates: content review task and verification task marked [~]
+known_failures: none yet
+handoff: provisional block. The final block is the last block of this log. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
+
+## 1. Start state
+
+- git status --short read first. Dirty paths of other owners not touched and not staged: measure/runs/primary_v2_look_20261020/*, measure/runs/storytime_*, measure/runs/green-s5g7-manifest.txt, video/storytime-song/scripts/render.mjs, dashboard/AGENTS.md, dashboard/raw.json, root `--help` and `-.png`.
+- Untracked files of the review role in this card's runs folder, committed by explicit path in commit 1 (not edited): review-content-p3.json, review-content-p3.log, look-check-lesson-7.md, look-check-lesson-8.md, look-check-lesson-9.md, look-check-lesson-10.md (6 files).
+- Hygiene on these 6 files before staging: Thai code points 0, non-ASCII bytes 0, node id pattern hits 0 (ERE and lookahead), release pattern hits 0 in each file. `review-content-p3.json` loads (`status: pass`, `blocking_found: 0`, `major_open: 2`, `nit_open: 11`).
+
+## 2. Phase range
+
+- phase_range: a32fb19d to 2352f27f
+- files changed outside measure/ since the phase base: 0 (`git diff --name-only a32fb19d HEAD | grep -vc '^measure/'` prints 0)
+- `git diff --stat a32fb19d HEAD -- dashboard` prints nothing. No product code changed in Phase 3.
+
+## 3. The content review: facts read from the review files
+
+Files read: review-content-p3.json and .log, look-check-lesson-7.md to look-check-lesson-10.md.
+
+- Result file: review-content-p3.json; route claude-agent/sonnet#xhigh, route run_id 8991 (named in the review log and in each look check file); `status: pass`; `blocking_found: 0`; `blocking_open: 0`; `major_open: 2` (F1, F2); `nit_open: 11` (F3 to F13); `retry_recommendation: none`; audited head 2352f27f (equals the HEAD of this task).
+- `nonblocking_findings` holds 13 rows (2 Major + 11 Nit). `blocking_findings` is an empty list.
+- `answers_logic_checked`: lesson 7 27 of 27; lesson 8 27 of 27; lesson 9 27 of 27; lesson 10 27 of 27 (`answers_wrong: 0`, `answers_ambiguous: 0` in the log).
+- `changed_pages`: none for all 4 lessons (first pass; no fix round ran).
+- `test_strategy_violations`, `live_contract_violations`, `prod_wiring_violations`, `route_parity_violations`: empty lists.
+- No fix round ran, because no Blocker was found. The task "The content review fix round of lessons 7 to 10" stays `[ ]` and runs only when a Blocker exists; the `blocking_found: 0` record is in the review result.
+- Look check files (read by this role from disk, not rewritten): each file holds `pages: 11`, `pages_listed: 11`, `blocking_open: 0`, 11 page rows, `changed_pages: none`, and `rule_9: not applicable (spec F20)`.
+
+| lesson | pages | pages_listed | blocking_open | notes_open | changed_pages | look check file |
+|---|---|---|---|---|---|---|
+| 7 | 11 | 11 | 0 | 9 | none | measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-7.md |
+| 8 | 11 | 11 | 0 | 10 | none | measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-8.md |
+| 9 | 11 | 11 | 0 | 10 | none | measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-9.md |
+| 10 | 11 | 11 | 0 | 8 | none | measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-10.md |
+
+- The look verdict belongs to the content review role. This role records it and gives no verdict of its own.
+- Result path: measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p3.json (and review-content-p3.log).
+
+## 4. Cited labels (not rerun; read from the lesson logs lesson-07.log to lesson-10.log)
+
+| lesson | PACKAGE_CHECK | INDICATOR_ORDER | PRINT_COMPILE |
+|---|---|---|---|
+| 7 | steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 4, result pass | lesson: 7 indicator_order: ok; indicator_order_result pass | pages 11, page_size_ok yes, chrome_type3 0, pdfx_type3 0, pdfx_fonts_embedded yes, make_pdfx_check_exit 0, title_ok yes, titles_found 12, titles_in_order yes, key_heading_count 0, thai_chars 0, pdf_node_ids 0, printable_slots 92, answer_reference_slots 21, th_markers_equal_printable_slots yes, repeat_text_equal yes, repeat_pages_equal yes, pdf_paths_in_repo 0, port_3127_closed yes, blank_pages 0 |
+| 8 | same labels | lesson: 8 indicator_order: ok; result pass | same labels, 11 pages |
+| 9 | same labels | lesson: 9 indicator_order: ok; result pass | same labels, 11 pages |
+| 10 | same labels | lesson: 10 indicator_order: ok; result pass | same labels, 11 pages |
+
+- None of the 4 lessons had a fix round in the handoff folder (scratch trial renders under ~/.cache tuned the layout first, per each lesson log).
+- Code gates cited, not rerun: `PROJECT_TESTS` full suite exit 0 in one run, 255 files, 4662 tests (Phase 1 Green log jr-green-p1-e47c6073.log; the Phase 3 base log jr-green-p3-base-lesson7-a32fb19d.log repeats that no code changed). `git diff --stat a32fb19d HEAD -- dashboard` is empty (section 2), so the result holds at HEAD. The full suite was not rerun in this task, by the brief.
+- `PROJECT_LINT`: exit 1 with the base list of 6 problems (2 errors, 4 warnings); the list equals the Phase 1 base list. Cited from the Phase 3 base log. No product code changed, so the list is the same at HEAD.
+
+## 5. Re-verified from disk at HEAD 2352f27f
+
+One heavy-run wrapper, one `set -e` script (~/.cache/math-p3-verify/p3-check.sh), TMPDIR=/home/daniebo/.cache/tmp. Exit of the wrapper: 0.
+
+### PACKAGE_CHECK (exact plan command, each lesson)
+
+| lesson | exit | steps | unknown_ids | thai_chars | slots | fails | warns | result | warn rows |
+|---|---|---|---|---|---|---|---|---|---|
+| 7 | 0 | 12 | 0 | 0 | 113 | 0 | 4 | pass | style-match, style-fill, style-order, style-numbering |
+| 8 | 0 | 12 | 0 | 0 | 113 | 0 | 4 | pass | same 4 |
+| 9 | 0 | 12 | 0 | 0 | 113 | 0 | 4 | pass | same 4 |
+| 10 | 0 | 12 | 0 | 0 | 113 | 0 | 4 | pass | same 4 |
+
+- Each warn set is the 4 fixed not-applicable style rows of debt item M1 (no other style row warns).
+- slot_list_lines (`wc -l` of slots/mNN.txt): 113, 113, 113, 113 for lessons 7 to 10. Each equals the `slots` label.
+
+### Hashes (equal to the logged values: yes for all 4 lessons)
+
+| lesson | package sha256 | PDF/X sha256 | pages | pdf_bytes | package_bytes | source of the logged value |
+|---|---|---|---|---|---|---|
+| 7 | 9e1d331ab73bc3e563614c3d6435b96827d4f175df0aff957db928f1a04fb2e1 | 409d2e5a417e725a75ce2d51e9da0cada7652a68231221be113812c79667b3cc | 11 | 427615 | 26127 | lesson-07.log |
+| 8 | 013d7b86c0e4ae26560dc7c02f48ae9c1471bba4c84b2e727c0e5bb085043aa9 | c924963737cb4ad29de7661822e18e88ba79256cf686d752dfd7478f4682c439 | 11 | 428004 | 26269 | lesson-08.log |
+| 9 | 556415ba9ad20a62eb552cb7fa76caecfaae1cd70f09de3289854321afac03ed | 18c9c068a021b75e288504dea716c4391b160fab6eddcc8a876f82ab255f914a | 11 | 429398 | 26962 | lesson-09.log |
+| 10 | 3cf781ee1bcba9b970a461d2d6ee52043d8a201d39af1fd851d5f41ffff6bd25 | 54a7966f71469bb570b961e9b3f88863dfb694af3468f89438c8ec32330571e1 | 11 | 427542 | 25965 | lesson-10.log |
+
+- The pdf_bytes, package_bytes and page counts also equal the lesson logs.
+
+### Lessons 2 to 6 unchanged since Phase 2 (package / PDF/X sha256 equal the values of jr-green-p2-verify-857b97e9.log: yes for all 5)
+
+| lesson | package sha256 | PDF/X sha256 |
+|---|---|---|
+| 2 | ef712dce8a31af3438d36a701b2cfb21a68deb4673741279b867adbaa9cff89e | f80f0bed1afddfa12791468b96d3f5b231c8d3a34cb4cc3b4e319b6896c2059f |
+| 3 | 38d58012379352e5af1d968cd051dd12a9146e5f034af71442fb088fd5b41184 | a74c035542ecad47bd7da7c4fa4057190afdb9e63662793a62716e5e77f01a9d |
+| 4 | 6c46f91ba24fef01b0991b2bcd0eb90ca6ee723c901e9bbf3de20395d532f21a | 669ec134d6c76cc1df856d2e461a2e6d326f858f55f9189b1a545cdd8a13b9c7 |
+| 5 | 716c87c2a3c99babc5e4498436b37730f4fb948d50c181aa03c87f5a0f996cad | 7fc7993f9e0dbc0d56f30b2f4095b4f9c09508ef397eb207a50d567878be4e6c |
+| 6 | 3bd720b39e77446dbd5d41f29eb2f9d7a92106ee1e0dc26d37cba4b211030b11 | 566a001479a83c83474b7b95dc978a51fdd66744af0fc124b0db1e3bae6aa30f |
+
+### Package paths and PDF paths
+
+- `package_exists: yes` and `pdf_exists: yes` for lessons 7 to 10; `package_tracked: 0` and `pdf_tracked: 0` for each; PDF probe `git ls-files | grep -c Math-Advantage-P3-Book-1` is 0; package probe is 0 for each of m07 to m10. Controls: the probe on the track `metadata.json` counts 77 for the name and 1 for the exact track path (above 0); the PDF pipe with the track folder name counts 47 (above 0).
+
+### PDF recompute (scratch script ~/.cache/math-p3-verify/pdf_recompute_p3.py, read-only, on the 4 PDF/X files)
+
+| lesson | pages | page_size_ok | pdf_type3 | title_ok | titles_found | titles_in_order | key_heading_count | thai_chars | pdf_node_ids | printable_slots | th_markers_pdf | th_markers_equal_printable_slots |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 7 | 11 | yes | 0 | yes | 12 | yes | 0 | 0 | 0 | 92 | 92 | yes |
+| 8 | 11 | yes | 0 | yes | 12 | yes | 0 | 0 | 0 | 92 | 92 | yes |
+| 9 | 11 | yes | 0 | yes | 12 | yes | 0 | 0 | 0 | 92 | 92 | yes |
+| 10 | 11 | yes | 0 | yes | 12 | yes | 0 | 0 | 0 | 92 | 92 | yes |
+
+- Page size: every page of every PDF within 2 pt of 595.28 x 807.87 pt.
+- answer_reference_slots: 21 in each package; printable slots = 113 minus 21 = 92. `recompute_all_ok: yes`.
+
+### Thai counts of the handoff folder (`LC_ALL=C.UTF-8 grep -rcP '[\x{0E00}-\x{0E7F}]'`)
+
+- package (m01 to m10): 0 for each file. topics (3 files): 0 for each file. slots (m01 to m10): 0 for each file. thai_total: 0.
+
+### INDICATOR_ORDER on the real folder
+
+- Command: `cd dashboard && npx tsx scripts/print/make-math-lessons-pdf.ts --packages ~/Desktop/handoff/math-p3-b1/package --order ~/Desktop/handoff/math-p3-b1/topics/p3-indicator-order.txt`
+- exit: 0
+- lesson: 1 indicator_order: ok; lesson: 2 ok; lesson: 3 ok; lesson: 4 ok; lesson: 5 ok; lesson: 6 ok; lesson: 7 ok; lesson: 8 ok; lesson: 9 ok; lesson: 10 ok
+- indicator_order_result: pass
+
+## 6. Audits on the real folder
+
+### LANGUAGE_AUDIT
+
+- Command: `python3 -I ~/.cache/math-p3-audit/language_audit.py --packages ~/Desktop/handoff/math-p3-b1/package`
+- exit 1; sentences_over_limit: 3; imperatives_over_limit: 0; choices_over_limit: 0
+- The 3 hits: m01.json lines 784, 793 and 802, the `forge_brief` fields of the 3 lesson 1 pictures (finding F-P1-LANG-1, open since Phase 1). Lessons 2 to 10 hold 0 hits. Only the 3 known lesson 1 hits appear.
+
+### DUPLICATE_AUDIT
+
+- Command: `python3 -I ~/.cache/math-p3-audit/duplicate_audit.py --packages ~/Desktop/handoff/math-p3-b1/package`
+- exit 0; duplicate_whole_values: 0; duplicate_sentence_runs_4plus: 0; fixed_frames_listed: 4
+- Frame lines (count 10 each, one per lesson): warm-up prompt, try-together prompt, challenge prompt, lesson-reflection prompt 3.
+- Sentence runs of 4 or more words by lesson pair and step, from a read-only scratch scan of lessons 1 to 10 (~/.cache/math-p3-verify/pair_runs_p3.py; sentences split at full stops; labels only):
+  - Shared by all 10 lessons: 5 sentences. 4 are student-facing frame sentences (warm-up prompt, 2 sentences; try-together prompt; lesson-reflection prompt 3). 1 is a teacher-side `objectives[]` line of the reflection step.
+  - Shared by fewer than 10 lessons in student-facing English text: 3, all among lessons 2 to 6 (pair 2 and 5: step game; pair 4 and 6: step explain claim frame; pair 5 and 6: step practice). Same 3 as Phase 2 (Nit F20). None involves lessons 7 to 10.
+  - Shared in `objectives[]` fields (teacher-side lines, not student-facing text) by fewer than 10 lessons: 2. One in lessons 1, 2, 5, 6, 8, 9 and one in lessons 5, 6, 7 (step vocabulary). Lessons 7 to 10 hold 0 student-facing non-frame repeats; the only repeat of lesson 7 to 10 with another lesson is a teacher-side objective line (lessons 7, 8, 9).
+  - The review reports 0 repeats across 45 pairs. My count agrees for student-facing text: 0 non-frame repeats of 4 or more words involve lessons 7 to 10. It differs only for the teacher-side `objectives[]` lines (2 lines now also shared by lessons 7, 8 and 9), which the review did not count. New Nit F14 (teacher-side objective lines repeat in lessons 7 to 9) is added for the debt file. No whole value repeats.
+
+### LOG_COPY_SCAN (the exact run line of the gate row, before this log was written)
+
+- Command: `python3 -I ~/.cache/math-p3-audit/log_copy_scan.py --packages ~/Desktop/handoff/math-p3-b1/package --roots measure/runs/math_p3_book1_lessons_2_14_20261207 measure/tracks/math_p3_book1_lessons_2_14_20261207 measure/tech-debt.md measure/lessons-learned.md`
+- exit 0; log_copy_files_scanned: 55; log_copy_hits: 0; log_copy_fixed_frames: 0
+- The scan reads the working folder, so it covered the 6 untracked review-role files too. No file needed a rewrite.
+- Scan after this log was written: see section 10.
+
+## 7. Code gates at HEAD 2352f27f
+
+- `git diff --stat a32fb19d HEAD -- dashboard`: prints nothing. No product code changed in Phase 3.
+- Targeted gate (one heavy-run wrapper, script ~/.cache/math-p3-verify/p3-gates.sh): `cd dashboard && CI=true npx vitest run __tests__/math-lesson-batch.test.ts --maxWorkers=1`: exit 0; Test Files 1 passed; Tests 68 passed (68).
+- `cd dashboard && npx tsc --noEmit` (same wrapper, same script): exit 0.
+- Full suite: not rerun (by the brief). Cited in section 4.
+
+## 8. Guards at HEAD 2352f27f (each with its control)
+
+- THAI_GREP: the plan command at HEAD: exit 1, no output. Control: the same pattern with `-c` on `dashboard/templates/primary_template.html`: count 1 (above 0). The handoff folder Thai counts are in section 5 (total 0).
+- RELEASE_LEAK_CHECK, clause 1 (three release patterns, `measure` excluded): exit 1, no output. `git ls-files -- content/math content-internal`: 0 files. Controls on the archived lesson 1 spec, `-c` for each of the 3 patterns: 6, 1 and 2. Each trips.
+- RELEASE_LEAK_CHECK, clause 2: `track_files: 47` (above 0). Release-id ERE on the track and runs folders at HEAD: exit 1, no output. Lookahead pattern on the same folders at HEAD: exit 1, no output. Controls: lookahead pattern with `-c` on `dashboard/__tests__/fixtures/math-fixtures.ts`: 7; first release pattern on the archived lesson 1 spec: 6. Each trips. The 6 files to commit were also checked on disk (section 1) and are checked again when staged (section 10).
+- SCHEMA_DIFF_GUARD: `schema_diff_files: 0`; `track_files: 47`. Control (scratch git repository under ~/.cache/math-p3-verify/, created and removed): one file of the list changed; the same diff printed `dashboard/lib/math/package.ts`. It trips.
+- LOOK_CONTRACT_GUARD: `look_contract_files_changed: 0`; `track_files: 47`. Control (scratch repository): `dashboard/lib/math/styles.ts` changed; the same diff printed it. It trips.
+- PACKAGE_PATHS and PDF_PATHS probes: tracked 0 for lessons 7 to 10, controls 77 and 47 (section 5).
+
+## 9. Findings for the closeout and for measure/tech-debt.md
+
+This task does not edit measure/tech-debt.md. The memory task of the last phase merges the rows. Labels only.
+
+- Blocking set (spec F15): none found, none open. No fix round ran.
+- F1 [Major, debt]: lessons 7 and 8 (and lesson 9 step 3 paragraph 3): the division sign prints as the ASCII slash. Fix path: print the usual division sign in the renderer (frozen, a later card) or word the sign question with the words divided by.
+- F2 [Major, debt]: lesson 8, step 10, items 1 and 2: signs named in running text. Fix path: write the signs in words.
+- F3 to F13 [Nit], open: F3 lesson 8 step 10 item 1 brackets not excluded. F4 lesson 9 key word total says add. F5 lesson 9 step 5 item 4 wording and future tense. F6 lesson 9 step 9 item 5 no tie rule. F7 passive or stative forms (lessons 7 to 10). F8 formal or unclear wording (claim frames, a few words). F9 lesson 7 step 5 item 8 clue does not fit the method. F10 record: story items of lessons 8 and 10 resemble the next rows. F11 lesson 10 step 3 general claims hold only above zero. F12 picture briefs ask for exact counts. F13 layout notes (double rule on page 10, page 4 mostly empty, page 3 of lessons 8 and 9, write space 12 mm, pages above 80 words).
+- F14 [Nit], new from this task: teacher-side `objectives[]` lines repeat across lessons (lessons 1, 2, 5, 6, 8, 9 and lessons 5, 6, 7); not student-facing text, not a whole value.
+- Carried from Phase 2 and still open: F3 [Major] (Phase 2 id; fractions print on one line, lessons 3 and 4), F8 to F21 [Nit] (Phase 2 ids). The Phase 3 ids F1 to F13 restart the count in `review-content-p3.json`; the debt file must label them by phase.
+- F-P1-LANG-1 [non-blocking], open since Phase 1: 3 `forge_brief` values of lesson 1 above 12 words.
+- Per-lesson open look check notes (`notes_open`): lesson 7: 9; lesson 8: 10; lesson 9: 10; lesson 10: 8. Rules named in the files: 12, 13, 15, 16 (notes only; rule 9 is not applicable).
+- Record for later lessons (from the review): lesson 11 is the fraction word-problem row; row 12 starts the pattern rows.
+
+## 10. Hygiene on the commits
+
+- log_copy_scan_over_roots_with_this_log: `log_copy_hits: 0` (run again after this log existed; see the final block).
+- staged files: the 6 review-role files, this log and plan.md (8 paths, by explicit path).
+- staged_thai_grep (`git grep --cached`, flag right after `git grep`): exit 1, no output.
+- staged_node_id_patterns (ERE and lookahead, `--cached`): exit 1, no output.
+- staged_release_pattern_clause_1 (`--cached`, `measure` excluded): exit 1, no output.
+
+## 11. Plan update
+
+- Task "The content review of lessons 7 to 10": `[~]` then `[x]`. First line ends with ` Review commit: <sha of commit 1>` (added in commit 2). Evidence on indented lines.
+- Task "Measure - User Manual Verification 'Phase 3: Lessons 7 to 10'": `[~]` then `[x]`. First line ends with ` Verification commit: 2352f27f`, then ` Records commit: <sha of commit 1>` (added in commit 2). Evidence on indented lines.
+- Task "The content review fix round of lessons 7 to 10": stays `[ ]`. It runs only for a blocking finding; the review found none (`blocking_found: 0`).
+- This task records existing results and runs the checks that read the real packages and PDFs. It makes no claim of publication. The publication gate (Task R2hqbW5pYmI1YUxKRU52Sw) stays open. No push. No paid generation. No Thai text written.
+
+Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 3: Lessons 7 to 10 [phase_base_sha: a32fb19d]
+commits: commit 1 holds plan.md (both tasks), this log and the 6 untracked review-role files, by explicit path (subject `measure(verify): math P3 Phase 3 content review and manual verification (track_id: math_p3_book1_lessons_2_14_20261207)`); commit 2 holds plan.md only (the Review commit and Records commit shas on the first lines of both tasks). The verified HEAD is 2352f27f. The shas are in the final message and on the plan task lines, because a commit cannot hold its own sha.
+tests_run: cited, not rerun: PROJECT_TESTS full suite (exit 0; 255 files, 4662 tests; Phase 1 Green log, no code changed since), PROJECT_LINT (exit 1; list equals the base list), the lesson PACKAGE_CHECK, INDICATOR_ORDER and PRINT_COMPILE labels of lessons 7 to 10 (lesson logs), the content review result (pass with 0 Blocker). Rerun at HEAD: PACKAGE_CHECK lessons 7 to 10 (exit 0, 0 fails, slots 113, 4 fixed warns); slot list line counts 113 each; package and PDF/X sha256 equal the logged values for lessons 7 to 10; lessons 2 to 6 sha256 equal the Phase 2 values; PDF recompute (11 pages, page size ok, 0 Type 3, 12 titles in order, 0 key headings, 0 Thai, 0 node ids, 92 markers equal 92 printable slots); INDICATOR_ORDER (exit 0; lessons 1 to 10 ok; result pass); LANGUAGE_AUDIT (3 known lesson 1 hits only); DUPLICATE_AUDIT (0 whole values, 0 runs, 4 frames); LOG_COPY_SCAN (55 files, 0 hits); targeted gate exit 0 (68 passed); tsc exit 0; THAI_GREP, RELEASE_LEAK_CHECK, SCHEMA_DIFF_GUARD, LOOK_CONTRACT_GUARD with controls; PACKAGE_PATHS and PDF_PATHS probes with controls; handoff Thai counts all 0
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md; measure/runs/math_p3_book1_lessons_2_14_20261207/jr-green-p3-verify-2352f27f.log (new); the 6 review-role files committed unchanged: review-content-p3.json, review-content-p3.log, look-check-lesson-7.md to look-check-lesson-10.md. Outside the repository: scratch files in ~/.cache/math-p3-verify/ only. No code changed. No package changed.
+plan_updates: content review task [~] to [x] with evidence on indented lines and a Review commit sha; verification task [~] to [x] with Verification commit 2352f27f and a Records commit sha; fix round task stays [ ] (no Blocker)
+known_failures: none blocking. Open for measure/tech-debt.md: Phase 3 F1 and F2 (Major), F3 to F14 (Nit), Phase 2 F3 (Major) and F8 to F21 (Nit), F-P1-LANG-1 (lesson 1 forge_brief, 3 values). The publication gate stays open.
+handoff: Verified HEAD 2352f27f; the final HEAD is commit 2 (sha in the final message). Phase range a32fb19d to 2352f27f; 0 files outside measure/ changed, 0 lines under dashboard/. Order check: INDICATOR_ORDER exit 0, lessons 1 to 10 ok, indicator_order_result pass. Audit labels: sentences_over_limit 3 (lesson 1 forge_brief only), imperatives_over_limit 0, choices_over_limit 0, duplicate_whole_values 0, duplicate_sentence_runs_4plus 0, fixed_frames_listed 4, student-facing non-frame repeats involving lessons 7 to 10: 0 (my count agrees with the review; teacher-side objective lines repeat, Nit F14), log_copy_files_scanned 55, log_copy_hits 0. Hashes (first 12 characters of sha256, package / PDF/X, all equal to the logged values): lesson 7 9e1d331ab73b / 409d2e5a417e; lesson 8 013d7b86c0e4 / c924963737cb; lesson 9 556415ba9ad2 / 18c9c068a021; lesson 10 3cf781ee1bcb / 54a7966f7146; every PDF has 11 pages; lessons 2 to 6 unchanged since Phase 2. Review result: pass (blocking_open 0, 2 Major and 11 Nit open as debt rows, no fix round); look check files 7 to 10 hold pages_listed 11 and blocking_open 0, notes_open 9, 10, 10, 8. Task R2hqbW5pYmI1YUxKRU52Sw (publication) stays open; no verified-for-publication claim, no push. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
