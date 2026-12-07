@@ -1,0 +1,19 @@
+Build role log: plan fix S1 for the RELEASE_LEAK_CHECK first-clause control.
+Route: opencode/tinsel-alpha-free (run_id 8893).
+Source: measure/runs/math_p3_book1_lessons_2_14_20261207/strategy-a8a598db.log, finding S1.
+Action: changed only the first-clause control sentence of the RELEASE_LEAK_CHECK row in plan.md. The control now runs on measure/archive/math_p3_b1_lesson1_20261205/spec.md.
+Verification before the edit: git grep -c on that file gave count 6 for th-primary, count 1 for the standard-id pattern, and count 2 for math-th-primary-2026. Each pattern prints a count of 1 or more, so no scratch control file stands necessary.
+No task line and no phase heading changed. spec.md and metadata.json hold no change.
+
+MEASURE_AGENT_RESULT
+role: build
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: track
+commits: see git log
+tests_run: none (plan fix only; Thai grep, control count probes and node-id grep ran)
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md, measure/runs/math_p3_book1_lessons_2_14_20261207/build-plan-s1.log
+plan_updates: first-clause control of RELEASE_LEAK_CHECK moved to the archived lesson 1 spec; nothing else changed
+known_failures: none
+handoff: finding S1 fixed. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
