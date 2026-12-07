@@ -149,7 +149,7 @@ Step 1 takes the indicator of the order file of the pre-flight task. When the pr
   - Finding F-V1 (non-blocking, open): the order path accepts a package whose file number differs from `meta.lesson_number`. The real folder holds one matching file. Recorded in the log; not in `measure/tech-debt.md` (file at its 50-line limit).
   - Publication gate Task R2hqbW5pYmI1YUxKRU52Sw stays open. Nothing here marks the material as verified for publication or published.
 
-## Phase 3: Lessons 2 to 6 [phase_base_sha: <sha>]
+## Phase 3: Lessons 2 to 6 [phase_base_sha: 940d9a80]
 
 **Note 2026-12-07.** These 5 tasks moved here from Phase 1 on 2026-12-07, because the new look lands first. The risk of this phase is `medium`, as `test-strategy.md` section 1.2 holds.
 
