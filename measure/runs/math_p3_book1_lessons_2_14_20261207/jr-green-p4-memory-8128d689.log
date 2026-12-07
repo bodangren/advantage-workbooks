@@ -1,0 +1,82 @@
+# Phase 4 memory and content review close: Math Advantage P3 Book 1
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+role: jr-green on route opencode/tinsel-alpha-free (route run_id 9031)
+phase_base_sha: 9d163f59
+role_base_sha: 8128d68921568b561a87a599c2f8d79bdf875b11
+This log holds labels only. It holds no lesson text and no node id.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: in_progress
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: none yet
+tests_run: pending
+files_changed: pending
+plan_updates: pending
+known_failures: none known at this point
+handoff: provisional block. The final block is the last block of this log. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
+
+## Start
+
+- git status --short was read first. Dirty paths of other owners stay unstaged.
+- git rev-parse HEAD printed 8128d68921568b561a87a599c2f8d79bdf875b11.
+- HEAD equals the role base from the brief.
+- Thai filter first gave count 0 for each file opened.
+- Files opened stay in the allowed list from the brief.
+- No code file changed in this role.
+
+## Content review close
+
+- Task marked [~] first. Task then closed [x] with evidence.
+- review-content-p4.json reads status pass. Counts are blocking 0, major 1 and nit 5.
+- review-content-p4.json route run id is 9022.
+- review-content-p4-r2.json reads status pass. Counts are blocking 0, major 1 and nit 2.
+- review-content-p4-r2.json route run id is 9025.
+- Fix round records commit is e4563c6c. Findings F1 to F4 were fixed there.
+- Open Phase 4 items are F5, F6 and new Major F7.
+- look-check-lesson-11.md holds pages 11 and pages_listed 11. Blocking open is 0.
+- look-check-lesson-12.md holds pages 11 and pages_listed 11. Blocking open is 0.
+- look-check-lesson-13.md holds pages 11 and pages_listed 11. Blocking open is 0.
+- look-check-lesson-14.md holds pages 11 and pages_listed 11. Blocking open is 0.
+- Lesson 11 changed_pages are 1, 5, 7, 8 and 9.
+- Lesson 13 changed_pages is 5.
+- Lessons 12 and 14 hold no changed page.
+
+## Project memory
+
+- Task marked [~] first. Task then closed [x] with evidence.
+- measure/tech-debt.md holds 50 lines after the merge.
+- measure/lessons-learned.md holds 50 lines after the merge.
+- Thai count is 0 in measure/tech-debt.md.
+- Thai count is 0 in measure/lessons-learned.md.
+- New Math text merged into the existing merged Math rows.
+- No row with a different fact was deleted.
+- Phase 2, Phase 3 and Phase 4 finding ids stay labelled by phase.
+- Look notes for lessons 2 to 14 point to the look-check folder.
+
+## Checks
+
+- Thai grep on staged files gives exit 1 with no output.
+- Release pattern grep on staged files gives exit 1 with no output.
+- wc -l gives 50 lines for measure/tech-debt.md.
+- wc -l gives 50 lines for measure/lessons-learned.md.
+- Both review JSON files load with status pass.
+
+Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: commit 1 holds measure/tech-debt.md, measure/lessons-learned.md, plan.md (both tasks), this log and the eight untracked Phase 4 review-role files, by explicit path (subject measure(memory): math P3 lessons 2 to 14 project memory and Phase 4 content review (track_id: math_p3_book1_lessons_2_14_20261207)); commit 2 holds plan.md only and appends the Records commit sha to both task lines and the Review commit sha to the content review task line. The shas are in the final message and on the plan task lines, because a commit cannot hold its own sha.
+tests_run: Thai grep -cP on each opened file (0 each); wc -l on both memory files (50 and 50); JSON load of review-content-p4.json and review-content-p4-r2.json (both status pass); staged Thai git grep with --cached (exit 1, no output); staged release pattern git grep (exit 1, no output)
+files_changed: measure/tech-debt.md, measure/lessons-learned.md, measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md, measure/runs/math_p3_book1_lessons_2_14_20261207/jr-green-p4-memory-8128d689.log (new), review-content-p4.json, review-content-p4.log, review-content-p4-r2.json, review-content-p4-r2.log, look-check-lesson-11.md, look-check-lesson-12.md, look-check-lesson-13.md, look-check-lesson-14.md (review-role files committed unchanged)
+plan_updates: content review task [~] to [x] with evidence on indented lines; Project memory task [~] to [x] with evidence on indented lines; commit shas appended in commit 2
+known_failures: none blocking. Open for measure/tech-debt.md: Phase 2 F3 and F8 to F21, Phase 3 F1, F2, F3 to F14, Phase 4 F5, F6 and F7, F-P1-LANG-1, strategy debt D-1 and D-2. No push and no publication in this role.
+handoff: role base 8128d689; final HEAD is commit 2 (sha in the final message). Line counts: measure/tech-debt.md 50, measure/lessons-learned.md 50. Thai count 0 in both files. Content review close: both JSON files pass with blocking 0; fix records commit e4563c6c; run ids 9022 and 9025; look files pages_listed 11 and blocking_open 0; changed_pages lesson 11 pages 1, 5, 7, 8, 9 and lesson 13 page 5. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT

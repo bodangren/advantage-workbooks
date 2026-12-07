@@ -1,0 +1,90 @@
+# Content re-review, Phase 4 (lessons 11 to 14): Math Advantage P3 Book 1
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+role: review-b (content re-review and look verdict), route claude-agent/sonnet#xhigh, route run_id 9025
+phase_base_sha: 9d163f59
+role_base_sha: not named in the brief; the diff base is the phase base 9d163f59 (the fix round started at a2600c74)
+audited_head_sha: 8128d68921568b561a87a599c2f8d79bdf875b11 (8128d689); git rev-parse HEAD at the start and at the end equals it; 0 paths outside measure/ since the phase base; 2 fix commits (e4563c6c, 8128d689)
+first_pass: review-content-p4.json and review-content-p4.log (HEAD a2600c74, route run_id 9022), not changed
+fix_log: jr-green-p4-fix-a2600c74.log (read only)
+result_json: measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p4-r2.json
+look_check_files: look-check-lesson-11.md and look-check-lesson-13.md rewritten in place; look-check-lesson-12.md and look-check-lesson-14.md not changed (their PDFs did not change)
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+## Verdict
+
+- status: pass (0 Blocker)
+- blocking_found: 0
+- blocking_open: 0
+- fixed and verified: F1, F2, F3, F4
+- open Major (new, nonblocking): 1 (F7)
+- open Nit (carried): 2 (F5, F6)
+- retry_recommendation: none
+- changed_pages: lesson 11 pages 1, 5, 7, 8, 9; lesson 13 page 5; lessons 12 and 14 none (PDF unchanged)
+
+## Fixed findings (verified)
+
+- F1 [Major] lesson 11, Thai hints: FIXED. The 92 printable hints of lesson 11 (88 in the 12 steps, the lesson title, 3 picture captions; the 21 answer-reference hints are not printed) were read again with the English of each field. Each names the role of its question or the scene. A script found 0 digits, 0 unit words that the English lacks and 0 answer values in any hint. The 5 rewritten hints (practice items 6, 8 and 9; check items 3 and 4) name the role as two parts of one object. The same scan on the 92 printable hints of lesson 13 gives the same result.
+- F2 [Nit] lesson 11, step 10 item 3: FIXED. The item now says that the crossed parts are colored parts. 1 colored part remains. The reference and the reason are right. An enumeration gives 1 answer.
+- F3 [Nit] lesson 11, step 8 check: FIXED. The answer positions are b c a c b a. Items 4 and 5 hold the moved options and the moved answer option id (c and b). A script gives exactly 1 option equal to the computed value in each of the 6 items. No cycle remains, and the list differs from lessons 12, 13 and 14.
+- F4 [Nit] language forms: FIXED. Lesson 11 step 1 item 3 is an imperative of 9 words. Lesson 11 step 11 model answer 1 is an active present simple sentence. Lesson 13 step 5 item 3 is an active present simple question. Scans for passive or stative forms and for other tenses give 0 hits in lessons 11 and 13. 0 sentences over 12 words, 0 imperatives over 10 words, 0 choices over 6 words.
+
+## Open findings (nonblocking, for tech-debt)
+
+- F5 [Nit] picture briefs (lessons 11 and 12): exact counts and a child with scissors. Carried, no picture text changed.
+- F6 [Nit] layout notes (lessons 11 to 14): page 4 about a fifth empty; page 10 about 50 to 65 percent empty with a double rule in lessons 11, 13 and 14; challenge item 3 of lessons 13 and 14 alone on page 10; a lone blank on lesson 14 page 6; write space of 12 mm; pages over 80 body words (lesson 11, 6; lesson 12, 7; lesson 13, 7; lesson 14, 5). Carried. The fix round opened no new layout note.
+- F7 [Major, new, nonblocking] lessons 11, 12 and 14, step 7, claim frame hint: the hint tells the translator the verdict of the claim (lesson 11: the correct move that Leo did not use; lesson 12: the error of May; lesson 14: the answer of Tom is wrong). The Thai text prints before the English, so the pupil sees the answer of the blank. Lesson 13 is neutral. The English, the model answers and the references are right. The first pass did not see this class, because it scanned numbers, number words and unit words. The lesson 11 hint was not changed by the fix, so the re-review scope makes the finding nonblocking. Rewrite the 3 hints as a neutral label such as the one in lesson 13.
+
+## Checks by item of the brief
+
+1. Hints of lesson 11: 92 printable hints read (see F1). F7 holds the one hint class that still names a verdict.
+2. Graded items: every graded field of lessons 11 and 13 was read again (text, reference, reason and Thai hint together) and recomputed. Lesson 11 by exact fractions (78 script assertions), lesson 13 by integer money arithmetic (24 script assertions). 0 wrong, 0 ambiguous.
+3. Changed lines: the leaf diff of old and new packages holds 14 changed values of 364 in lesson 11 and 1 of 364 in lesson 13. No path was added or removed. The changed lines hold no false statement and nothing outside the row. No objectives or tag path changed, so the tag map is unchanged.
+4. Language: 195 sentences in lesson 11 (longest 12) and 209 in lesson 13 (longest 11). Project audit on the real folder: sentences_over_limit 3 (all in m01.json, unchanged), imperatives_over_limit 0, choices_over_limit 0.
+5. Repeats: duplicate_audit gives 0, 0 and 4 fixed frames (count 14 each). The cross-lesson script over 91 pairs of lessons 1 to 14 gives whole-value repeats 0 and sentence repeats of 5 or more words 0; 4 non-frame shares of 4 or more words sit in lessons 2 to 6 only. The 4 changed or new sentences appear in no other lesson. Each of the 14 indicators appears once in the 28 unique lines of the order file, at line N.
+6. Thai and symbols: 0 Thai code points and 0 non-ASCII bytes in m11 to m14, in the 2 new PDF text layers and in my files. 92 markers in each new PDF text layer.
+7. Slots: 113 slots and 113 slot list lines in lessons 11 and 13. The slot list diff (12 changed lines in lesson 11, 1 in lesson 13) equals the package diff.
+8. Hashes: package and PDF sha256 of lessons 12 and 14 equal the first-pass values. The new values of lessons 11 and 13 equal the fix log (package d02cacf6 and 1c15bb20; PDF 7cdc4f94 and 9d4a8b9a; 11 pages each).
+9. Look check: 22 pages viewed (11 per new PDF, lessons 11 and 13). pages 11 and pages_listed 11 in each file. blocking_open 0 in each file. Rule 9: not applicable in each file. notes_open: lesson 11, 9; lesson 13, 10. changed_pages equal my own comparison of the old and new text layers. 0 sign or unit splits, 0 answer strings in the student book, 0 images, 0 dark pixels in the side bands.
+- Security applicability: not applicable to this phase. The diff from the phase base holds only measure/ paths, so no input, auth, tenant, secret or migration surface changed. A2 (consent-blind publish gate) and A6 (registry overstatement): not applicable.
+
+## answers_logic_checked
+
+- lesson 11: try-together 3 of 3; practice 10 of 10; read-the-problem 1 of 1; explain 1 of 1; check 6 of 6; challenge 3 of 3; language 3 of 3. answers_logic_checked: 27 of 27. answers_wrong: 0. answers_ambiguous: 0. clue_items_unique: 3 of 3.
+- lesson 13: 27 of 27. answers_wrong: 0. answers_ambiguous: 0. clue_items_unique: 3 of 3.
+
+## Commands
+
+- git rev-parse HEAD; git diff --name-only 9d163f59 HEAD and a2600c74 HEAD with a filter for paths outside measure/; git diff over the Math CSS and partials (0 lines)
+- sha256sum of packages and PDFs against the fix log and the first-pass values; grep -cP for the Thai range and non-ASCII
+- python3 -I inline readers (leaf diff, hints, exact-fraction and money recomputation, enumerations, option scans, language and tense scans, cross-lesson, slot list diff); python3 -I of duplicate_audit.py and language_audit.py; python3 -I of log_copy_scan.py over the files written by this role
+- pdftoppm -r 110 -png for the 2 new PDFs; the read tool on 22 images; pdftotext -layout (new and old) with a page-by-page comparison, word counts, sign-break and unit-break scans, key-heading and answer-string counts; pdfimages -list; PIL scan of empty space and side bands
+
+## Tests
+
+No test file ran. This role is report only. The gates it read are the fix log and the lesson logs.
+
+## Notes for the orchestrator
+
+- The task line was not marked [~] in plan.md, because the brief forbids a plan change.
+- No further fix round is needed. F5, F6 and F7 go to measure/tech-debt.md (keep that file at 50 lines or fewer). F7 is a Major class but nonblocking by the Re-review scope. Its 3 hints are a short rewrite that can wait for the final review or the Thai step.
+- review-content-p4.json and review-content-p4.log are not changed.
+- No push.
+
+### Facts changed (company-facing)
+
+None.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: none
+tests_run: none (content and look review only); looked at 22 page images; exact-fraction and money scripts (27 of 27 items per lesson, clue_items_unique 3 of 3); 92 hints of lesson 11 read; project language and duplicate audits and the log copy scan ran with counts as in the log
+files_changed: measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p4-r2.json, measure/runs/math_p3_book1_lessons_2_14_20261207/review-content-p4-r2.log, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-11.md, measure/runs/math_p3_book1_lessons_2_14_20261207/look-check-lesson-13.md
+plan_updates: none
+known_failures: none in the blocking set; verdict pass; blocking_open 0; F1 to F4 fixed and verified; 1 open Major (F7 claim frame hints of lessons 11, 12 and 14, new, nonblocking by the re-review scope) and 2 open Nit (F5, F6) for tech-debt; look check of lessons 11 and 13 holds 0 open blocking rule; changed_pages lesson 11 pages 1, 5, 7, 8, 9 and lesson 13 page 5
+handoff: Phase 4 content review can close with no further fix round. Send F5, F6 and F7 to measure/tech-debt.md. F7 is a new class that the first pass missed: the claim frame hints of lessons 11, 12 and 14 name the verdict, and lesson 13 is the neutral model. Lessons 11 to 14 hold no open blocking finding at HEAD 8128d689. No product question is open. No push.
+END_MEASURE_AGENT_RESULT
