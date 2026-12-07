@@ -1,0 +1,55 @@
+# Jr Green log: Phase 3, Lesson 4
+
+Track: science_p3_book1_lessons_2_14_20261205. Phase: Phase 3: Lessons 2 to 6 [phase_base_sha: 940d9a80]. Route: claude-agent/haiku (family claude, quota fallback, run 8746). Task: "Lesson 4". No other task.
+Role base: aefe53e1 (HEAD at start, checked with `git rev-parse HEAD`). HEAD was the lesson 3 records commit of this track. HEAD moved by no other track commit.
+
+## Steps
+
+1. Task marked `[~]` before any file outside `measure/` changed.
+2. Indicator: line 4 of `~/Desktop/handoff/science-p3-b1/topics/p3-indicator-order.txt` (sha256 ece4e22b3932dc257bc708759574f7ce928d7fd2d2e3d2b65ed8ec36c1f1e37c, unchanged). The release row is read-only. Its text is in Thai and is not copied. The English topic is written by this role.
+3. Topic line for lesson 4 appended to `~/Desktop/handoff/science-p3-b1/topics/lessons-2-14.tsv` (0 Thai).
+4. Package `~/Desktop/handoff/science-p3-b1/package/s04.json`, the lesson 3 shape. 12 steps, the kinds of F2, `th` first, `[TH: hint]` in every `th`, F5 answer references, 3 pictures with `forge_brief`, no `file` key. Names: Mia, Lily, Ben, Leo, May, Teacher Kim. Never committed.
+5. Language audit (scratch script `~/.cache/sci-p3-l3/audit.py`, outside the repository) ran before the first compile: fail_count 0.
+6. Fact check by reading: the bird nest, turtle sand, fish oxygen and ladybug aphid facts match general biology for Grade 3. The 4 answer keys of step 7 match the article text. The model answers of steps 8, 10 and 11 match the article and the frames.
+7. Node tags: the lesson holds the indicator id on every step. Inquiry steps 5, 6 and 8 add the process term describe (the lesson 2 map). Step 12 adds the standard 1.2 tag (the lesson 2 and 3 map). Every tag comes from the snapshot. No tag is new.
+8. `PACKAGE_CHECK` exit 0 on the first run: steps 12, unknown_ids 0, thai_chars 0, slots 87, fails 0, warns 0, result pass.
+9. `RELEASE_VERIFY` exit 0. `SLOT_LIST` exit 0, 87 lines, every line ASCII (`~/Desktop/handoff/science-p3-b1/slots/s04.txt`). `INDICATOR_ORDER` exit 0: lessons 1 to 4 `indicator_order: ok`.
+10. `PACKAGE_PATHS`: package_tracked 0, control 76.
+11. `PRINT_COMPILE`: one heavy-run job, scratch script `~/.cache/sci-p3-l4/print-s04.sh` with `set -e`. Every step exit 0. Port 3127 closed before and after. Labels parsed by `~/.cache/sci-p3-l4/labels-s04.py`. Labels are in `lesson-04.log`.
+12. `PDF_PATHS`: pdf_tracked 0, control 1.
+13. `LOOK_CHECK`: 11 page images, every page viewed. Blocking open 0. No fix round. Notes open 9. Result file `look-check-lesson-4.md`.
+
+## Decisions of this role
+
+- The English title, the 8 key words and the topic line are this role's own English choice from the indicator text. No Thai text was copied.
+- The new examples are a bird nest, a turtle on sand, a fish in clean water and a ladybug with aphids. No sentence repeats a sentence of lesson 1, 2 or 3.
+- The article holds 4 paragraphs. The paragraph counts are 43, 44, 41 and 40 words (range 35 to 60).
+- The checker style rows pass with 0 warns. The lesson holds 4 questions with 3 options each (F18). Every choice holds 4 words or fewer.
+- The 5 answer-reference slots equal the lesson 2 and 3 structure: 1 model answer in step 8, 1 in step 10, and 3 in step 11.
+- The process term of steps 5, 6 and 8 is describe, as in lesson 2. Lesson 3 used another term. The tag map of lesson 2 is kept, and no new tag is added.
+- `tech-debt.md` is not changed. The look notes of lesson 4 stay in `look-check-lesson-4.md`, as lessons 2 and 3 did.
+- No `[b]` task. No Thai text was written. No push. No publish. No paid generation. No `opencode` or `openchamber` command.
+
+## Thai and node id checks
+
+- Thai code points: `lesson-04.log` 0, `look-check-lesson-4.md` 0, this role log 0, package 0, topic file 0, slot list 0.
+- Node id pattern (`sci.` followed by a dotted id) in the tracked files of this lesson: no hit.
+- No release title in a tracked file.
+
+## Commits
+
+- Commit 1 (lesson): `plan.md` (Lesson 4 `[x]`), `lesson-04.log`, `look-check-lesson-4.md`, this role log. Subject `measure(lesson): science P3 book 1 lesson 4 (track_id: science_p3_book1_lessons_2_14_20261205)`.
+- Commit 2 (records): the lesson sha and the records sha in the first line of the Lesson 4 task.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 3: Lessons 2 to 6 [phase_base_sha: 940d9a80]
+commits: lesson commit (Lesson 4 `[x]`, the lesson log, the look check, this role log); records commit (the lesson sha and the records sha on the first line of the Lesson 4 task). The final HEAD is the records commit.
+tests_run: PACKAGE_CHECK exit 0 (steps 12, unknown_ids 0, thai_chars 0, slots 87, fails 0, warns 0, pass); language audit fail_count 0; RELEASE_VERIFY exit 0; SLOT_LIST exit 0 (87 lines, all ASCII); INDICATOR_ORDER exit 0 (lessons 1 to 4 ok, pass); PRINT_COMPILE exit 0 at every step (11 pages, every label as the plan row); PDF_PATHS and PACKAGE_PATHS with controls (tracked 0, controls 76 and 1); LOOK_CHECK 11 of 11 pages, blocking_open 0. No code test ran: this lesson changes no code file. PROJECT_TESTS, PROJECT_TSC and PROJECT_LINT are phase-end gates (Phase 3 Measure verification task), not run here.
+files_changed: measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md (Lesson 4 task line and evidence); measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-04.log (new); measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-4.md (new); measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p3-lesson4-aefe53e1.log (new). Outside the repository (not tracked): ~/Desktop/handoff/science-p3-b1/package/s04.json, topics/lessons-2-14.tsv (lesson 4 line), slots/s04.txt, pdf/Science-Advantage-P3-Book-1-Lesson-4_PDFX-1a.pdf and pdf/chrome/s04*.pdf. No code file changed. No new npm dependency.
+plan_updates: Lesson 4 `[x]` with evidence lines; the first line carries the lesson sha and the records sha after commit 2.
+known_failures: (1) Look notes N-01 to N-09 stay in look-check-lesson-4.md, not in tech-debt.md (file at its limit; the closeout merges them). (2) Lessons 1 to 3 PDFs keep the same look; no CSS change in this task. (3) Phase-end gates (PROJECT_TESTS, PROJECT_TSC, PROJECT_LINT, THAI_GREP, RELEASE_LEAK_CHECK) run in the Phase 3 verification task. (4) The Phase 2 heading still has no checkpoint (orchestrator item from the lesson 2 run). (5) Lesson 4 uses the process term describe on steps 5, 6 and 8, the lesson 2 map; lesson 3 used another term. The orchestrator may ask for one term across the phase.
+handoff: Final HEAD: the records commit (see git log). Lesson 4 labels: package sha256 2f9f9e2a9c3fdf8e5bf87aa67b35b28baf4ce1dff85c5c4cfc8596f30cecd260; slots 87; warns 0; fails 0; PDF sha256 360062b878d166424ff4a165720c17960430244da1f0870781c4ef156c7755a8; pages 11; blocking_open 0; look check measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-4.md. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
