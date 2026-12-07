@@ -1,0 +1,218 @@
+# Jr Green log: Phase 4 manual verification, science P3 Book 1 lessons 7 to 10
+
+Role: jr-green (Measure Jr Green, the verification task of Phase 4). Route: claude-agent/haiku, route run_id 8759.
+Track: science_p3_book1_lessons_2_14_20261205.
+Phase: `Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]`.
+Role base: 70801c0a (HEAD at the start of this role, checked with `git rev-parse HEAD`). The phase base d438643b is an ancestor of HEAD.
+No coder. No push. No publish. No `opencode` or `openchamber` command.
+The publication gate (Task R2hqbW5pYmI1YUxKRU52Sw) stays open.
+This log holds labels, counts, hashes, lesson numbers and file paths. It holds no lesson text, no node id and no release title.
+Scratch scripts and outputs stay outside the repository, in `~/.cache/sci-p4-verify/`.
+
+## Provisional MEASURE_AGENT_RESULT (superseded by the block at the end)
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pending
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]
+commits: pending
+END_MEASURE_AGENT_RESULT
+
+## Index of the Phase 4 gates
+
+| Gate | Result | Source |
+|---|---|---|
+| Scope: product code since the phase base | no change (`git diff --stat d438643b HEAD -- dashboard` prints nothing) | section 1 |
+| `PROJECT_TESTS` | exit 0 at the phase base, 253 files, 4591 tests (cited, not rerun) | `jr-green-p3-base-lesson2-940d9a80.log` |
+| `PROJECT_TSC` | exit 0 at the phase base (cited, not rerun) | `jr-green-p4-base-lesson7-d438643b.log` |
+| `PROJECT_LINT` | exit 1, problem list equal to the base list of 6 problems (cited) | `jr-green-p4-base-lesson7-d438643b.log` |
+| Targeted gate, 3 science files | exit 0, 3 files, 55 tests (cited) | `jr-green-p4-base-lesson7-d438643b.log` |
+| `INDICATOR_ORDER` | exit 0, lessons 1 to 10 `indicator_order: ok`, `indicator_order_result: pass` (rerun) | section 2 |
+| `PACKAGE_CHECK`, lessons 7 to 10 | exit 0 each, 0 FAIL, labels equal the lesson logs (rerun) | section 4 |
+| Package, PDF hashes and page counts | equal the lesson logs for lessons 7 to 10 (rerun) | section 3 |
+| Slot lists | line counts equal the `slots` label (rerun) | section 3 |
+| Look checks | every page listed, 0 blocking open, lessons 7 to 10 (checked) | section 3 |
+| `PRINT_COMPILE` labels | hold for lessons 7 to 10 (cited from the lesson logs) | section 5 |
+| Thai count, package, topic list and slot lists | 0 (rerun) | section 3 |
+| Duplicate check, English strings across lessons 1 to 10 | 27 repeats, 5 involve lessons 7 to 10, finding, non-blocking (rerun) | section 6 |
+| Language limits, lessons 7 to 10 | within limits; lesson 6 control holds 1 over-limit line (rerun) | section 7 |
+| `THAI_GREP` | exit 1, no output, control count 1 (rerun at HEAD) | section 8 |
+| `RELEASE_LEAK_CHECK` | clause 1 exit 1, no output; clause 2 exit 1, no output, `track_files: 4`, control count 6 (rerun at HEAD) | section 8 |
+| Node-id pattern, Phase 4 run files | exit 1, no output (rerun at HEAD) | section 8 |
+
+## 1. Scope check
+
+- `git diff --stat d438643b HEAD -- dashboard` printed nothing. No product code changed in this phase.
+- The full suite is not rerun in this role. The cited evidence is the Phase 3 base run: `PROJECT_TESTS` exit 0 in one run, 253 files, 4591 tests passed. Source: `jr-green-p3-base-lesson2-940d9a80.log`.
+- Commits in `d438643b..HEAD`: 2b2b7148, 5e486edc, 694ef677, ccfea928, 77c813c6, fbc21696, d6d6eab0, 5d6ecf48, 70801c0a.
+- The dirty paths of other owners stay untouched. This role stages explicit paths only.
+
+## 2. INDICATOR_ORDER on the real package folder
+
+Command, one heavy-run wrapper, one scratch script outside the repository:
+`cd dashboard && npx tsx scripts/print/make-science-lessons-pdf.ts --packages <package folder> --order <order file>`.
+
+| Label | Value |
+|---|---|
+| Exit | 0 |
+| Lessons 1 to 10 | `indicator_order: ok` each |
+| Result | `indicator_order_result: pass` |
+
+The order file sha256 is `ece4e22b3932dc257bc708759574f7ce928d7fd2d2e3d2b65ed8ec36c1f1e37c`. It equals the value in every lesson log.
+
+## 3. Lessons 7 to 10: files, hashes, page counts and look checks
+
+Hashes and page counts are rerun from disk with `sha256sum` and `pdfinfo`. Each row equals the value in the lesson log.
+
+| Lesson | Package sha256 | PDF sha256 | Pages | Slot lines | Look check | pages_listed | blocking_open | notes_open |
+|---|---|---|---|---|---|---|---|---|
+| 7 | 9e280d7b1a02befac04488f2050f9369790b9b234b5bd00959450af0e9e09808 | a4b03cf58066e7a83ec540c67c02a3d79d1c96b47a0f176f26ec65385e247a7f | 11 | 87 | `look-check-lesson-7.md` | 11 | 0 | 8 |
+| 8 | 9f420ab792898cab9814f7beb3b34571c94a356256ae47d7f5162ca78840ef90 | 586a824836a84e618aa8199204ac0049f1db8fda8a19387faa65bc62ef094b6f | 11 | 87 | `look-check-lesson-8.md` | 11 | 0 | 9 |
+| 9 | 1b9628c95a97f4750608fc6d9e234ecd580b0d90edd50264588f16a01f69042f | 0a4fabccacde83a9dcde655367129e715b563008b60b6f31ed31ffa84c8264ff | 10 | 87 | `look-check-lesson-9.md` | 10 | 0 | 10 |
+| 10 | 26e7f4edff21041b024e03aef0124e62d565c74d6fe1f90b3eebe78897f4586a | b4d426b4eeefc4245a4cd6f0889b197424d2480e626a2a51666bf30523e39820 | 10 | 86 | `look-check-lesson-10.md` | 10 | 0 | 10 |
+
+- Each look check file exists. Its `pages_listed` equals its `pages`. Its `blocking_open` is 0.
+- Page size: `pdfinfo` of page 1 reads 594.96 x 808.08 pt in each PDF. The lesson logs hold `page_size_ok: yes`, within 2 pt of 595.28 x 807.87 pt. The differences are 0.32 pt and 0.21 pt.
+- Each PDF holds a `Title:` line with `Science Advantage`.
+- Slot lists: a fresh `SLOT_LIST` run gives 87, 87, 87 and 86 lines for lessons 7 to 10. Each count equals the `slots` label and the line count of the handoff slot file. Every slot line is ASCII.
+- Thai count: `LC_ALL=C.UTF-8 grep -rcP '[\x{0E00}-\x{0E7F}]'` over the package, topic and slot folders gives 0 for every file.
+- The PDFs stay in the handoff folder. Each lesson log holds `pdf_paths_in_repo: 0`.
+
+## 4. PACKAGE_CHECK rerun, lessons 7 to 10
+
+Command: `cd dashboard && npx tsx scripts/check-science-package.ts <package-NN> --snapshot <snapshot> --release <release>`. One heavy-run wrapper, one scratch script. The output stays outside the repository.
+
+| Lesson | Exit | steps | unknown_ids | thai_chars | slots | fails | warns | result |
+|---|---|---|---|---|---|---|---|---|
+| 7 | 0 | 12 | 0 | 0 | 87 | 0 | 0 | pass |
+| 8 | 0 | 12 | 0 | 0 | 87 | 0 | 0 | pass |
+| 9 | 0 | 12 | 0 | 0 | 87 | 0 | 0 | pass |
+| 10 | 0 | 12 | 0 | 0 | 86 | 0 | 0 | pass |
+
+`RELEASE_VERIFY` ran in each lesson role (exit 0). The checker output holds no id in this log.
+
+## 5. PRINT_COMPILE labels, lessons 7 to 10 (cited from the lesson logs, not rerun)
+
+Source: `lesson-07.log` to `lesson-10.log`.
+
+- `pages`: 11, 11, 10, 10 (lessons 7 to 10). `printable_slots`: 82, 82, 82, 81.
+- Every lesson holds: `make_pdfx_check_exit: 0`, `page_size_ok: yes`, `chrome_type3: 0`, `pdfx_type3: 0`, `pdfx_fonts_embedded: yes`, `title_ok: yes`, `titles_found: 12`, `titles_in_order: yes`, `key_heading_count: 0`, `thai_chars: 0`, `pdf_node_ids: 0`, `answer_reference_slots: 5`, `th_markers_equal_printable_slots: yes`, `repeat_text_equal: yes`, `repeat_pages_equal: yes`, `pdf_paths_in_repo: 0`, `port_3127_closed: yes`.
+
+## 6. Duplicate check across lessons 1 to 10 (quality check, labels only)
+
+Method: a scratch script outside the repository. It counts every English value (the `en` fields and the plain English list fields `objectives`, `definition_order` and `word_bank`). It skips the step titles. It prints counts, lesson sets and step labels only.
+
+Calibration: the same method on lessons 1 to 6 gives 633 strings and 22 repeats. Both equal the Phase 3 record.
+
+| Label | Lessons 1 to 6 | Lessons 1 to 10 |
+|---|---|---|
+| `strings_compared` | 633 | 1060 |
+| `duplicate_en_strings_between_lessons` | 22 | 27 |
+| Repeats above 10 words | 0 | 0 |
+| Repeats that involve lessons 7 to 10 | not applicable | 5 |
+
+The 5 new repeats, each by lesson set and step label:
+
+- Lessons 7 and 10: one 1-word string, inquiry steps 5, 6, 8 and 10.
+- Lessons 7, 8, 9 and 10: one 1-word string, english step 12.
+- Lessons 8 and 9: one 3-word string, inquiry step 5.
+- Lessons 8 and 9: one 3-word string, inquiry step 5.
+- Lessons 8 and 9: one 2-word string, inquiry step 5.
+
+The lesson roles reported 0 repeats in their own audit categories. This check finds 5 repeats across lessons 7 to 10. Each repeat holds 1 to 3 words. None holds more than 10 words, so no Learn paragraph repeats. The 22 repeats among lessons 1 to 6 are carried from Phase 3 (F-P3-DUP-1).
+
+## 7. Language limits, lessons 6 to 10 (word counts, labels only)
+
+Method: a scratch script outside the repository. It splits each English value into sentences at `.`, `!` and `?`. The imperative fields are `procedure`, `safety`, `prompt` and `prompts`. The choice fields are the option texts. Lesson 6 is the control.
+
+| Lesson | Longest sentence (limit 12) | Longest imperative (limit 10) | Longest choice (limit 6) | Lines over limit |
+|---|---|---|---|---|
+| 6 (control) | 11 words, step 3 paragraph | 11 words, step 5 safety line | 5 words, step 7 option | 1 imperative |
+| 7 | 11 words, step 3 paragraph | 10 words, step 4 prompt | 6 words, step 7 option | 0 |
+| 8 | 12 words, step 2 definition | 9 words, step 4 prompt | 6 words, step 7 option | 0 |
+| 9 | 10 words, step 2 definition | 9 words, step 5 procedure | 5 words, step 7 option | 0 |
+| 10 | 11 words, step 2 definition | 9 words, step 5 procedure | 3 words, step 7 option | 0 |
+
+Lessons 7 to 10 stay within the limits. No sentence, imperative or choice of lessons 7 to 10 is over its limit.
+
+The lesson 6 control holds one line over its limit. Step 5 holds the safety line of 11 words, against the limit of 10 words. The lesson 6 step 8 evidence frame has 8 words. It is equal to the lesson 5 step 8 evidence frame.
+
+## 8. Guards at HEAD 70801c0a
+
+### THAI_GREP
+
+- Command: the plan command, run at HEAD with `git grep -n -I -P` and the paths of the plan.
+- Result: exit 1, no output. The Thai count of the code, track, run and note paths is 0.
+- Control: the same pattern with `-c` on `dashboard/templates/primary_template.html` gives count 1. The control trips.
+
+### RELEASE_LEAK_CHECK
+
+- Clause 1: `git grep -n -I` for the release terms over HEAD, excluding `measure`, gives exit 1, no output.
+- Clause 1, content folders: `git ls-files -- content/science content-internal` prints nothing.
+- Clause 2: `git ls-files -- measure/tracks/science_p3_book1_lessons_2_14_20261205` gives `track_files: 4` (above 0).
+- Clause 2, node-id pattern on the track folder at HEAD: exit 1, no output.
+- Clause 2 control: the same pattern with `-c` on the archived spec of the lesson 1 card gives count 6. The control trips.
+
+### Node-id pattern on the Phase 4 run files
+
+- Scope: `lesson-*.log`, `look-check-lesson-*.md` and `jr-green-p4-*.log` in the Phase 4 run folder.
+- Result: exit 1, no output. No node id sits in the Phase 4 run files.
+
+## 9. Cited project gates (not rerun)
+
+No product code changed since the phase base, so these gates are cited.
+
+- `PROJECT_TESTS`: exit 0 in one run, 253 test files, 4591 tests passed. Source: `jr-green-p3-base-lesson2-940d9a80.log`.
+- `PROJECT_TSC`: exit 0 at the phase base. Source: `jr-green-p4-base-lesson7-d438643b.log`.
+- `PROJECT_LINT`: exit 1. The problem list equals the base list of `test-strategy.md` section 1.3: 6 problems, 2 errors and 4 warnings, in 4 files. Source: `jr-green-p4-base-lesson7-d438643b.log`.
+- Targeted gate: exit 0, 3 test files, 55 tests passed. Source: `jr-green-p4-base-lesson7-d438643b.log`.
+
+## 10. Look-check notes per lesson (labels only)
+
+The notes stay in the look check files. The closeout reads them there.
+
+| Lesson | Notes open | Rules 9 and 10 |
+|---|---|---|
+| 7 | 8 | not applicable |
+| 8 | 9 | not applicable |
+| 9 | 10 | not applicable |
+| 10 | 10 | not applicable |
+
+Total: 37 notes open across lessons 7 to 10. The page table of each look check names the note ids: N-01 to N-08 (lesson 7), N-01 to N-09 (lesson 8), and N-01 to N-10 (lessons 9 and 10).
+
+## 11. Findings
+
+No wrong-output finding. No blocking finding is open in lessons 7 to 10.
+
+Routed to the review pass. None of these blocks the card.
+
+- F-P4-LANG-1: lesson 6, step 5 (inquiry), safety line. 11 words, limit 10. Open, non-blocking. Source: section 7.
+- F-P4-REP-1: lesson 6, step 8 (inquiry), evidence frame. Equal to the lesson 5 step 8 evidence frame. Open, non-blocking. Source: section 7.
+- F-P4-DUP-2: 5 repeats across lessons 7 to 10 (section 6). Each holds 1 to 3 words. Open, non-blocking.
+
+Carried, not changed here:
+
+- F-P3-DUP-1: 22 repeats across lessons 1 to 6. Open, non-blocking.
+- F-V1: the order path accepts a package whose file number differs from `meta.lesson_number`. Open, non-blocking, from Phase 2.
+- Measure guard note: the Phase 3 heading holds no `[checkpoint: <sha>]`. The orchestrator runs the Phase 3 checkpoint.
+
+## 12. Plan update
+
+- Task `Measure - User Manual Verification 'Phase 4: Lessons 7 to 10'` is `[x]`. Its first line ends with `Verification commit: 70801c0a`. The records commit adds its own sha to the same line.
+- The publication gate (Task R2hqbW5pYmI1YUxKRU52Sw) stays open. Nothing here closes it.
+
+Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]
+commits: commit 1 holds plan.md and this log (subject `measure(verify): science P3 Phase 4 manual verification (track_id: science_p3_book1_lessons_2_14_20261205)`); commit 2 holds the records sha on the task line (plan.md only). The verified HEAD is 70801c0a.
+tests_run: PACKAGE_CHECK exit 0 for lessons 7 to 10 (0 FAIL, rerun); INDICATOR_ORDER exit 0 (lessons 1 to 10 ok, rerun); duplicate check, 633 strings and 22 repeats on lessons 1 to 6 (calibration equal to Phase 3), 1060 strings and 27 repeats on lessons 1 to 10 (rerun); language limits, lessons 7 to 10 within limits (rerun); SLOT_LIST line counts equal the slots label (rerun); THAI_GREP exit 1 with control 1 (rerun at HEAD); RELEASE_LEAK_CHECK clause 1 exit 1, clause 2 exit 1 with track_files 4 and control 6 (rerun at HEAD); node-id pattern on the Phase 4 run files exit 1 (rerun at HEAD); PROJECT_TESTS exit 0 (253 files, 4591 tests), PROJECT_TSC exit 0, PROJECT_LINT exit 1 with the base list (cited from the phase base logs, not rerun).
+files_changed: measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md (verification task); measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p4-verify-70801c0a.log (new). Outside the repository: scratch scripts and outputs in ~/.cache/sci-p4-verify/ only.
+plan_updates: Phase 4 verification task `[x]` with Verification commit 70801c0a and the Records commit line added in commit 2.
+known_failures: none blocking. Findings F-P4-LANG-1, F-P4-REP-1 and F-P4-DUP-2 are open and non-blocking, for the review pass. Carried: F-P3-DUP-1 and F-V1, open and non-blocking. The Phase 3 checkpoint is missing (measure-guard note), for the orchestrator.
+handoff: Verified HEAD 70801c0a; final HEAD is the records commit (sha in the final message). Order check: lessons 1 to 10 indicator_order ok, indicator_order_result pass. Duplicate check: duplicate_en_strings_between_lessons 27 across lessons 1 to 10 (22 on lessons 1 to 6, 5 involve lessons 7 to 10), strings compared 1060. Look checks: pages_listed equals pages, blocking_open 0, lessons 7 to 10. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
