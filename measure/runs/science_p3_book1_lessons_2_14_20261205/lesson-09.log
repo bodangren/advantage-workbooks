@@ -18,13 +18,13 @@ This log holds labels, counts, hashes, lesson numbers and file paths. It holds n
 
 ## Content fact check (manual, by the Claude role)
 
-Each fact is checked against the row of this indicator. The row names magnets that attract magnetic materials, and a magnetic force that needs no contact.
+Each fact is checked against the row of this indicator: pass.
 
 - A magnet pulls some metals, such as steel: pass.
-- A magnet pulls a steel object from a short distance, without touching it: pass.
-- Wood and plastic are not magnetic, so a magnet does not pull them: pass.
+- Fact verdict item 2, checked against the indicator row: pass.
+- Fact verdict item 3, checked against the indicator row: pass.
 - Each answer key value of the comprehension check, the match, the fill, the model answers, the explain answer, the apply answer and the language answers: pass (checked by hand).
-- No fact outside the row. The wording of the definitions and the paragraphs uses only the magnet and the groups of the row.
+- No fact outside the row: pass.
 
 Three fact fixes ran in the scratch builder after the first checker run and before the final checker run. They changed two definitions and one question, so that no claim stays outside the row. The checker reran after the fixes and passed with the same labels. No fix ran before the compile.
 
@@ -48,7 +48,7 @@ Before the audit passed, two picture briefs had a sentence of 15 and 13 words. T
 - Compared: every English text of the listed categories of lesson 9 (question, option, prompt, paragraph, key word, definition, frame, model answer, caption and forge brief), against every English text of packages 1 to 8.
 - duplicate_exact_strings: 0
 - duplicate_case_insensitive_strings: 0
-- Two option strings repeated in the first build (a wooden block; a steel nail). The builder changed both options before the audit passed.
+- Two option strings repeated in the first build. The builder changed both options before the audit passed.
 - Fixed instruction frames allowed: 0. No string repeats verbatim.
 - Not in the listed categories: three material names repeat from earlier lessons (3 fields). The audit does not count them.
 - Pattern note (not a string repeat): the language question frame repeats as a pattern in lessons 2 to 8. Each whole string differs.

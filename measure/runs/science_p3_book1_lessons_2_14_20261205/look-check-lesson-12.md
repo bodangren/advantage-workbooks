@@ -69,7 +69,7 @@ The body word count leaves out the Thai hint markers, the page header, the page 
 - **N-08, page 10 (rule 12, note).** Page 10 holds 14 body words. The rest of the page is empty.
 - **N-09, pages 2, 3 and 8 (rule 16, note).** The count of body words is 119 on page 2, 104 on page 3 and 94 on page 8. The bound is 80 words. The count is a note only.
 - **N-10, pages 4, 7, 8 and 9, steps 5, 9 and 10 (rule 13, note; shape question).** Step 5 and step 10 hold no write-in area, as in lesson 11 (N-10 of that look check). Step 9 holds a match list and fill lines and has no separate write area. The spec does not require one.
-- **N-11, page 4, step 5 (content note for the review pass; not a look rule).** The investigation uses a hand-crank generator model with an LED light. The teacher checks that the model lights before the lesson. The look check does not test the experiment.
+- **N-11, page 4, step 5 (content note for the review pass; not a look rule).** Step 5 model: material description in the package. Teacher check before the lesson: required. The look check does not test the experiment.
 - **N-12, page 8 (rule 13, note).** The word bank line prints with wide word gaps, because the line is justified.
 - **N-13, pages 2, 3 and 4 (rule 13, note).** Some lines run to the right edge of the step card. No text is cut.
 

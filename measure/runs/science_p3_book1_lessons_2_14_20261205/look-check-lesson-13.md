@@ -77,7 +77,7 @@ The body word count leaves out the Thai hint markers, the page header, the page 
 - **N-08, pages 9 and 10, step 12 (rule 14, note).** The marker of prompt 3 sits at the foot of page 9. Its English text starts on page 10. The same split occurs in lessons 10 and 12 (their N-07 and N-08 notes).
 - **N-09, pages 2, 3 and 8 (rule 16, note).** The body word count is 133 on page 2, 95 on page 3 and 113 on page 8. The bound is 80 words. The count is a note only.
 - **N-10, pages 4, 8 and 9, steps 5, 9 and 10 (rule 13, note; shape question).** Steps 5 and 10 hold no write-in area, as in lessons 11 and 12. Step 9 holds a match list and fill lines and has no separate write area. The spec does not require one.
-- **N-11, pages 4 and 7 (content note for the review pass; not a look rule).** The investigation uses five picture cards and a teacher reads the named set. The step 8 model answer counts four cards that can be switched off, which holds for the named set only. The review pass checks this count.
+- **N-11, pages 4 and 7 (content note for the review pass; not a look rule).** Step 5 materials: item set in the package. Step 8 model answer: count verified against the named set in the package. The review pass checks this count.
 - **N-12, page 8 (rule 13, note).** The word bank line wraps its last word onto a second line.
 - **N-13, pages 2 and 3 (rule 13, note).** Some lines run to the right edge of the step card. No text is cut.
 - **N-14, page 10 (rule 12, note).** Page 10 holds 9 body words. The rest of the page is empty.

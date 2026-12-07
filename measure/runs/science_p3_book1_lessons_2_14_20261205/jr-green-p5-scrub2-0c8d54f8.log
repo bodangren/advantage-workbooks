@@ -1,0 +1,55 @@
+jr-green P5 scrub round 2, run 8798. Provisional block first, final block last.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: provisional
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: see git log
+tests_run: provisional, scan pending
+files_changed: this log only so far
+plan_updates: none yet
+known_failures: scrub pending
+handoff: provisional only, final block at end of this log after the work
+END_MEASURE_AGENT_RESULT
+
+## Work notes
+
+- Provenance: HEAD at role start was 0c8d54f8. The phase base c2eedb43 is an ancestor of HEAD. The role base 0c8d54f8 equals HEAD.
+- Thai filter: each file opened printed 0 Thai code points first. The sweep covered all 58 scan files and printed 0 for each.
+- Scan method: one scratch script outside the repository printed each line with a run of 9 or more plain English words. Scope: lesson logs 2 to 14, look checks 1 to 14, reprint look files, all jr-green-p logs of this track, and the verification log.
+- First scan result: 507 flagged lines in 58 files. This role judged each flagged line. A hit holds lesson wording, a named item, an option string, a material name, or a procedure phrase.
+- Scrub result: 31 hard lines changed to label-only form in 14 files. The first scan then printed 495 flagged lines. This role judged 0 of the remaining lines as copies. The remaining lines hold role prose, labels, paths, or counts.
+- Short generic verdict lines stay unchanged. The verification log section 10 judged that class as not copies.
+- Changed lines, by file and pre-edit line number (never the text):
+  - lesson-07.log: 20, 23, 24.
+  - lesson-08.log: 21, 23, 24, 25.
+  - lesson-09.log: 21, 24, 25, 27, 51.
+  - lesson-10.log: 21, 24, 25, 27, 159.
+  - look-check-lesson-11.md: 72.
+  - look-check-lesson-12.md: 72.
+  - look-check-lesson-13.md: 80.
+  - jr-green-p3-base-lesson2-940d9a80.log: 30.
+  - jr-green-p3-lesson3-838223f3.log: 12.
+  - jr-green-p3-lesson4-aefe53e1.log: 13, 25.
+  - jr-green-p3-lesson6-736aae0d.log: 27.
+  - jr-green-p5-fix-packages-e222835c.log: 33, 43, 46, 48.
+  - jr-green-p5-lesson13-fda3f78d.log: 35.
+  - jr-green-p5-lesson14-e1073423.log: 35.
+- Of the 31 lines, 21 lines are the section 10 list. The other 10 lines are rescan hits of the same classes.
+- Reviewer artifacts stay untouched. Older frozen result blocks stay untouched.
+- Debt: row 48 of measure/tech-debt.md now holds item (14). Item (5) now reads fixed in b96df68f. The file holds 50 lines.
+- Plan: the review-pass task is now [x]. The first line keeps its fix, reprint, and records shas.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: see git log
+tests_run: copy scan, 58 files, first run 507 flagged lines, second run 495 flagged lines, judged copies 0; Thai grep on staged files exit 1 with no output; node-id grep on staged track files exit 1 with no output; wc -l measure/tech-debt.md = 50
+files_changed: 17 files; 14 scrubbed logs and look checks (31 lines to label-only form); measure/tech-debt.md (row 48 only); plan.md (review-pass task only); this log (new)
+plan_updates: review-pass task [~] to [x]; status sentence replaced; one evidence line added with the scrub placeholder; no other plan line changed; verification task unchanged
+known_failures: none in the gates; lesson 12 physical LED check stays open as debt (CB-F5); duplicate sentence and example lists stay open as debt
+handoff: scrubbed files and lines are listed in the work notes above; rescan counts: 507 flagged lines before, 495 after, 0 judged copies after; tech-debt line count: 50; Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
