@@ -1,0 +1,77 @@
+# Jr Green role log: Phase 5 base and Lesson 11
+
+Track: `science_p3_book1_lessons_2_14_20261205`. Role: Measure Jr Green. Route: claude-agent/haiku (run 8760, family claude, over-pace fallback).
+Phase: `Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]`.
+Role base: c2eedb43. The Phase 4 verification record is the base HEAD. No file outside this track and outside the handoff folder changed.
+This log holds labels and paths only. It holds no lesson text and no node id.
+
+## Steps
+
+1. Phase base. Commit 917d433e changes the Phase 5 heading only, with the heading `[phase_base_sha: c2eedb43]`.
+2. Base task. `PROJECT_TSC` exit 0. `PROJECT_LINT`: exit 1 with 6 problems (2 errors, 4 warnings) in 4 files, equal to the base list. The targeted gate of the three science files exits 0 (3 files, 55 tests). `PROJECT_TESTS` was not rerun: no dashboard code changed since the Phase 3 base (`git diff --stat 940d9a80 HEAD -- dashboard` prints nothing), and the Phase 3 full run of exit 0 (253 files, 4591 tests) is cited from `jr-green-p3-base-lesson2-940d9a80.log`.
+3. Lesson 11. Order line 11 of the indicator order file gives the indicator. The release row of that indicator, the real snapshot and the lesson 10 package were read (read only). The package, the topic line and the slot list are outside the repository. Labels are in `lesson-11.log`.
+   - Process term: give examples. Standard: standard 2.3. Both come from the release for this indicator, as `lesson-11.log` section 1 holds.
+   - `PACKAGE_CHECK` exit 0 with `fails: 0`, `warns: 0`, `unknown_ids: 0`, `thai_chars: 0`, `slots: 88`, `steps: 12`.
+   - `PRINT_COMPILE` in one heavy-run job: exit 0, 10 pages, `make-pdfx.ts --check` exit 0, the repeat render equal to the first.
+   - `LOOK_CHECK`: 10 of 10 pages listed, `blocking_found: 0`, `blocking_open: 0`, no fix round. 11 notes open.
+   - Duplicate audit: no repeat of 4 or more words. The exact repeats are one fixed frame and four short fields, and one option differs only in case. The two repeated topic words belong to the row. Log section 5.
+
+## Commits
+
+- 917d433e: `measure(plan): Phase 5 phase_base_sha (track_id: science_p3_book1_lessons_2_14_20261205)`. The heading only.
+- Commit 2 holds `plan.md` (base task `[x]`, Lesson 11 `[x]` with its evidence), `lesson-11.log`, `look-check-lesson-11.md` and this role log.
+- Commit 3 holds `plan.md` only. It appends the lesson commit sha and the records commit sha to the first lines of the two tasks. A commit cannot hold its own sha, so this log names no sha after commit 2.
+
+## Guards
+
+- `THAI_GREP`: the Thai pattern over the staged lesson files prints nothing. Thai code points in the handoff folders `package`, `topics` and `slots`: 0, 0 and 0. Control: the primary template holds 1.
+- `RELEASE_LEAK_CHECK`: clause 1 exit 1 with no output. Clause 2 exit 1 with no output, `track_files: 4`. Control: the archived spec of the Phase 1 card holds 6 matches (count of 1 or more).
+- Node-id pattern on this log and on the look check: 0 matches.
+- `SCHEMA_DIFF_GUARD`: `schema_diff_files: 0` from the phase base c2eedb43. Control on the fixed base e077ab8a: the Science styles file counts 1.
+- `LOOK_CONTRACT_GUARD`: `look_contract_files_changed: 0` from c2eedb43. No look file changed in this phase.
+- `dashboard` diff since the Phase 3 base: empty.
+
+## Gates run in this role
+
+| Gate | Result |
+|---|---|
+| `PROJECT_TSC` (base and no code change) | exit 0 |
+| `PROJECT_LINT` (base) | exit 1, 6 problems, base list |
+| Targeted gate (3 files, 55 tests) | exit 0 |
+| `PACKAGE_CHECK` lesson 11 | exit 0, `fails: 0`, `warns: 0` |
+| `RELEASE_VERIFY` lesson 11 | 116 nodes equal, pins equal |
+| `SLOT_LIST` lesson 11 | exit 0, 88 lines |
+| `INDICATOR_ORDER` (lessons 1 to 11) | exit 0, `indicator_order_result: pass` |
+| `PRINT_COMPILE` lesson 11 | exit 0 |
+| `PDF_PATHS`, `PACKAGE_PATHS` | tracked 0, controls 1 |
+| `LOOK_CHECK` lesson 11 | `blocking_open: 0` |
+
+## Provisional result (replaced by the final block below)
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pending
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: 917d433e (phase base); commit 2 and commit 3 pending
+tests_run: pending
+files_changed: pending
+plan_updates: pending
+known_failures: pending
+handoff: pending
+END_MEASURE_AGENT_RESULT
+
+## Final result
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: 917d433e (Phase 5 base); commit 2 (plan, lesson-11.log, look-check-lesson-11.md, this role log); commit 3 (records lines in plan.md only). The shas of commits 2 and 3 are in the final message of this role, because a commit cannot hold its own sha.
+tests_run: PROJECT_TSC exit 0; PROJECT_LINT exit 1 with the base list (6 problems, 4 files); targeted gate of the three science files exit 0 (55 tests); PACKAGE_CHECK lesson 11 exit 0 (fails 0, warns 0); RELEASE_VERIFY exit 0; SLOT_LIST exit 0 (88 lines); INDICATOR_ORDER exit 0 (lessons 1 to 11 ok); PRINT_COMPILE exit 0 (10 pages); LOOK_CHECK 10 of 10 pages, blocking_open 0; THAI_GREP and the handoff Thai counts 0; node-id pattern 0. PROJECT_TESTS not rerun (no dashboard change since the Phase 3 base, cited full run exit 0).
+files_changed: measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md; measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-11.log (new); measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-11.md (new); measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p5-base-lesson11-c2eedb43.log (new). Outside the repository: package s11.json, slot list s11.txt, the topic line 11, the PDF and its repeat render. No file of another owner was staged.
+plan_updates: base task `[x]` with phase base commit 917d433e; Lesson 11 `[x]` with its evidence; the records lines are added by commit 3.
+known_failures: none blocking. Non-blocking: 11 notes open in the look check (rules 12, 13, 14 and 16, and one content note on the solar fan, N-11); duplicate audit repeats listed in lesson-11.log section 5 (two topic words of the row, one material, one table heading, one option, one fixed frame). No routed finding. No Thai text written.
+handoff: final HEAD is the HEAD after commit 3 (reported in the final message). Lesson 11 labels: package sha256 1c4611af1226848ffb6c6b8028bbfee5ba71d7b0b8f69d1f8549c581327682a1; slots 88; warns 0; fails 0; PDF sha256 914d4c86846017b1f8e26b508df6c8b84f13250e055c5458410af1220d2ee55a; pages 10; blocking_open 0; duplicates: 1 exact fixed frame, 4 exact short-field repeats, 1 case-insensitive short repeat, no repeat of 4 or more words. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
