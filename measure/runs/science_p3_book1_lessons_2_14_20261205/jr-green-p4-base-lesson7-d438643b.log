@@ -1,0 +1,83 @@
+# Jr Green role log: Phase 4 base and Lesson 7
+
+Track: science_p3_book1_lessons_2_14_20261205. Phase: Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]. Role base: d438643b. Route: claude-agent/haiku (family claude, the quota fallback of run 8750).
+This log holds labels, counts, hashes, lesson numbers and file paths. It holds no lesson text and no node id.
+
+## 1. Phase base (commit 2b2b7148)
+
+- Git check at start: HEAD was d438643b, the Phase 3 verification record. The brief named the same HEAD. No other track commit moved HEAD.
+- The change: the Phase 4 heading only, `[phase_base_sha: <sha>]` changed to `[phase_base_sha: d438643b]`. One line changed in `plan.md`.
+
+## 2. Base task: Record the Phase 4 base
+
+- `PROJECT_LINT` (`cd dashboard && npm run lint`, one heavy-run wrapper): exit 1, 6 problems (2 errors, 4 warnings) in 4 files. The list equals the base list of `test-strategy.md` section 1.3.
+- `PROJECT_TSC` (`cd dashboard && npx tsc --noEmit`, one heavy-run wrapper): exit 0.
+- Full-suite state: `git diff --stat 940d9a80 HEAD -- dashboard` prints nothing. No product code changed since the Phase 3 base. The full run of the Phase 3 base is cited from `jr-green-p3-base-lesson2-940d9a80.log`: exit 0, 253 test files, 4591 tests. The full suite did not rerun in this role.
+- Targeted gate (one run, `--maxWorkers=1`, heavy-run wrapper): `CI=true npx vitest run __tests__/science-lesson-batch.test.ts __tests__/science-look-v2.test.ts __tests__/science-render.test.ts`. Exit 0. 3 test files, 55 tests passed.
+
+## 3. Lesson 7
+
+### 3.1 Find the indicator
+
+- Lesson 7 takes order line 7 of the ordered P3 list. The line names an indicator of standard 2.2 in strand 2. The indicator id is in the topic list only, outside the repository.
+- The topic line is appended to `~/Desktop/handoff/science-p3-b1/topics/lessons-2-14.tsv` (7 lines, 0 non-ASCII bytes).
+- Process term: identify, on steps 5, 6, 8 and 10. Reason: the release names identify as the lead verb of this indicator (its derived edge, review status draft). Lessons 5 and 6 used explain because their indicator has a different lead verb.
+- Standard tag: standard 2.2, on step 12.
+
+### 3.2 Write the English package
+
+- Package: `~/Desktop/handoff/science-p3-b1/package/s07.json`, 20919 bytes, sha256 `9e280d7b1a02befac04488f2050f9369790b9b234b5bd00959450af0e9e09808`. Built by a scratch script outside the repository. It follows the lesson 6 shape: 12 steps in the F2 kinds, `th` first, a `[TH: hint]` marker in every `th`, answer references (F5), 3 placeholder pictures with `forge_brief`, no `file` key, no audio or paid-media key.
+- Cast: Tom, Lily, Mia, Ben, Leo, May and Teacher Kim only. Pictures: Tom, Lily and Teacher Kim with Leo.
+- Thai code points in the package: 0. Non-ASCII bytes in the package: 0.
+- Language audit (scratch, outside the repository): fail_count 0 (see `lesson-07.log`).
+- Duplicate audit against lessons 1 to 6: 0 exact repeats and 0 case-insensitive repeats. Fixed instruction frames allowed: 0.
+- Three wording changes came from the duplicate audit before the first compile.
+
+### 3.3 Node tags
+
+- Every tag comes from the snapshot. The indicator and the standard are present (2 of 2). The checker holds `unknown_ids: 0`.
+
+### 3.4 Checks and compile
+
+- `PACKAGE_CHECK`: exit 0. `steps: 12`, `unknown_ids: 0`, `thai_chars: 0`, `slots: 87`, `fails: 0`, `warns: 0`, `result: pass`.
+- `RELEASE_VERIFY`: exit 0. `sha256 ok`, `ids ok`, `label_check ok`, `result ok`.
+- `SLOT_LIST`: exit 0. 87 lines, 0 non-ASCII bytes, `~/Desktop/handoff/science-p3-b1/slots/s07.txt`.
+- `PACKAGE_PATHS`: package exists, `package_tracked: 0`, control 1.
+- `INDICATOR_ORDER`: exit 0. Lessons 1 to 7 `indicator_order: ok`. `indicator_order_result: pass`.
+- `PRINT_COMPILE`: one heavy-run job, scratch script `set -e` outside the repository. Exit 0 for every step. 11 pages. All labels hold (see `lesson-07.log`).
+- `PDF_PATHS`: final PDF `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-7_PDFX-1a.pdf`, sha256 `a4b03cf58066e7a83ec540c67c02a3d79d1c96b47a0f176f26ec65385e247a7f`, 424986 bytes. `pdf_tracked: 0`, control 1.
+
+### 3.5 Look check
+
+- `LOOK_CHECK`: `pdftoppm -r 110`, every page (11 of 11) read as an image. Result: `look-check-lesson-7.md`. `pages_listed: 11`, `blocking_open: 0`, no fix round, 8 notes open (N-01 to N-08). Rules 9 and 10 read `not applicable`.
+
+### 3.6 Findings outside lesson 7
+
+- Control run of the same audit on the lesson 6 package (unchanged): one instruction of 11 words (the step 5 safety line, limit 10). One exact repeat (the step 8 evidence frame repeats the lesson 5 frame). Both are non-blocking. Recorded for the review pass. Not written to `measure/tech-debt.md`, which is at its limit.
+- The `measure-guard` reports that Phase 3 has no checkpoint. This is informational. The orchestrator handles the Phase 3 checkpoint.
+
+## 4. Commits
+
+- Commit 1: `2b2b7148` (`measure(plan): Phase 4 phase_base_sha`). Heading only.
+- Commit 2: plan base task `[x]`, Lesson 7 `[x]` with evidence, `lesson-07.log`, `look-check-lesson-7.md`, this log.
+- Commit 3: the records line on the first line of the base task and of the Lesson 7 task. The commit sha is in `git log`.
+
+## 5. Guards
+
+- Dirty paths of other owners stayed unstaged and untouched. Staging used explicit paths only.
+- Thai scan of the committed files: 0 Thai code points.
+- Node id scan of the committed files: 0 matches.
+- No push, no publish, no paid generation, no coder, no `opencode` or `openchamber` command.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]
+commits: 2b2b7148 (Phase 4 heading); the commit of plan base task and Lesson 7 with the records of this log; the records commit (see git log)
+tests_run: PROJECT_LINT exit 1 with the base list (6 problems, 2 errors, 4 warnings, 4 files); PROJECT_TSC exit 0; targeted gate of 3 science test files exit 0 (3 files, 55 tests); PACKAGE_CHECK exit 0 with 0 FAIL; RELEASE_VERIFY exit 0; INDICATOR_ORDER exit 0; PRINT_COMPILE exit 0 (11 pages); LOOK_CHECK 0 blocking open; full suite not rerun (cited Phase 3 base run, exit 0)
+files_changed: measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md; measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-07.log; measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-7.md; measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p4-base-lesson7-d438643b.log. Outside the repository: package s07.json, slots s07.txt, topic line 7, chrome and final PDF of lesson 7. No new code file, no CSS change, no test change.
+plan_updates: Phase 4 heading (phase_base_sha d438643b); Record the Phase 4 base [x]; Lesson 7 [x] with evidence; records lines appended in commit 3
+known_failures: none blocking. Notes N-01 to N-08 stay open in look-check-lesson-7.md (non-blocking). Lint base list (6 problems) stays as the base. Control findings on the lesson 6 package (one 11-word instruction, one repeated evidence frame) are recorded for the review pass.
+handoff: final HEAD is the records commit (see git log). Lesson 7 labels: package sha256 9e280d7b1a02befac04488f2050f9369790b9b234b5bd00959450af0e9e09808; slots 87; warns 0; PDF sha256 a4b03cf58066e7a83ec540c67c02a3d79d1c96b47a0f176f26ec65385e247a7f; pages 11; blocking_open 0; duplicates 0 exact and 0 case-insensitive (0 frames allowed). Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
