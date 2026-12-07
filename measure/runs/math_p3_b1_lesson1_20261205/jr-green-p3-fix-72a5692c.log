@@ -1,0 +1,84 @@
+jr-green review-pass fix round, track math_p3_b1_lesson1_20261205.
+role_base_sha: 72a5692c08a9a1dac7290d814998155364f6b061
+phase_base_sha: a457ae8f
+HEAD at start: 72a5692c08a9a1dac7290d814998155364f6b061.
+Route: opencode/tinsel-alpha-free, run 8713. No coder was spawned. No push ran.
+
+## Reviewer evidence
+
+- Review A: measure/runs/math_p3_b1_lesson1_20261205/review-a-72a5692c.json.
+- Review B: measure/runs/math_p3_b1_lesson1_20261205/review-b-72a5692c.json.
+- Review C: measure/runs/math_p3_b1_lesson1_20261205/review-c-72a5692c.json.
+- Content review: measure/runs/math_p3_b1_lesson1_20261205/review-content-72a5692c.json.
+- Blockers: 3 findings. The dispositions give 3 FIX for the blockers. The round also fixes B-F2 and B-F1.
+
+## Pre-fix proof
+
+The new test file ran first on the code of 72a5692c.
+Result: 7 failed and 1 passed of 8 tests.
+The passing test was the Thai refusal guard for the slots mode.
+The failing tests covered the Learn reference, the empty model text, the paragraph counts, the slot ASCII and the duplicate id echo.
+
+## Fixes
+
+- A-F1: `checkAnswerRefs` now reads the Learn `worked_example`. Each answer reference needs text on both sides. The model answer needs a bilingual text with text. An empty object fails. An empty English side fails.
+- C-F1: `styleParagraphs` reads `paragraph.en`. The schema defines each Learn paragraph as a bilingual object. The warn detail names the `.en` path and the real word count.
+- C-F2 and B-F2: `escapeSlotText` now passes through `asciiOnly`. Each non-ASCII code point prints as four hex digits. The slot line keeps three tab columns. The Thai refusal stays in place before the listing.
+- B-F1: the check CLI prints `error: file_error` for a `ReleaseError`. The snapshot loader prints a fixed duplicate message. No node id reaches the error line. No frozen test pinned the old message text.
+
+## Commands
+
+- Pre-fix: `npx vitest run __tests__/math-checker-fixes.test.ts --maxWorkers=1` gave 7 failed and 1 passed.
+- Post-fix: the same command gave 8 passed and exit 0.
+- Inner loop: `npx vitest run --changed 72a5692c __tests__/math-checker-fixes.test.ts __tests__/math-package-checks.test.ts __tests__/math-package-cli.test.ts` gave 2 files and 33 tests, exit 0.
+- Targeted gate: the six Math test files gave 122 passed, 0 skipped, exit 0.
+- PROJECT_TESTS: `CI=true npx vitest run` in one run gave 252 files and 4574 tests, exit 0.
+- PROJECT_TSC: `npx tsc --noEmit` gave exit 0.
+- PROJECT_LINT: `npm run lint` gave exit 1 with the base list. The list holds 6 problems, 2 errors and 4 warnings in 4 files. File and rule match test-strategy.md section 2.
+- Scoped lint: `npx eslint --max-warnings 0 lib/math/checks.ts scripts/check-math-package.ts lib/math/release.ts __tests__/math-checker-fixes.test.ts` gave exit 0.
+- Heavy jobs ran through one heavy-run wrapper per command. TMPDIR was /home/daniebo/.cache/tmp.
+
+## Guards and controls
+
+Scratch controls sat outside the repository under /tmp/opencode/math-p3-fix-controls.
+
+- SCHEMA_DIFF_GUARD: track-base numstat gave added_lines=236 and deleted_lines=0, exit 0. The round schema diff printed nothing. The compare script gave `base_lines_unchanged: yes` and added_lines 236. Part 3 printed nothing. Controls: a deleted line gave a deleted count of 1 and exit 1. A changed line gave exit 1 at line 11. A scratch Science change printed stat lines.
+- THAI_GREP: the cached form gave exit 1 with no output. Each changed file gave a Thai count of 0. Control: the template count gave 1.
+- RELEASE_LEAK_CHECK: the cached first clause gave exit 1 with no output. Track files gave `track_files: 4`. The cached second clause gave exit 1 with no output. Controls: the spec count was 6. A scratch id count was 1. The no-real-data scan on the changed files gave a count of 0.
+- RENDER_GUARD: clause 1 listed 15 partial names. Clause 2 gave grep exit 1 with no output. Controls: an extra scratch file tripped the count rule. A scratch string tripped clause 2.
+- FIXTURE_FREEZE: the hash gave 5566e937dd89d367af250728d0fb9109c21e88a1. A scratch copy with one added byte gave a different hash.
+- PACKAGE_PATHS: the tracked count was 0. The status count was 0. Control: the printf probe gave 1.
+- Red byte rules: the Phase 1 diff from 5b441122 printed nothing. The Phase 2 diff from 800ed1dd printed nothing. Control: a scratch byte change printed one stat line.
+- Lint control: a stdin file with one warning gave exit 1 under `--max-warnings 0`.
+- TSC control: a scratch type error gave tsc exit 2.
+- The real package did not run in this round. The orchestrator re-runs PACKAGE_CHECK on a Claude route. A valid package keeps fails at 0. The style-paragraphs warn closes on a valid package.
+- measure/doctor.sh does not exist in this repository. The strategy gates above stand in its place.
+
+## Records
+
+- measure/tech-debt.md stays at 50 lines with 0 Thai characters. The style-paragraphs row closed. The 4 fixed not applicable rows stay as one row. Review A F2, F3, F4, F5, F6 and F7 sit in addendum M9. Review B F3 and F4 sit in addendum M9. Content F1, F2, F4 and F7 sit in addendum M9. Content F3 joins addendum M3. Content F5 closed with C-F1. Content F6 stays in addendum M1.
+- plan.md: the review-pass task reads [~]. Evidence lines list the 4 reviewer paths. The lines list 3 blocker FIX items. The lines list the fix commit SHA and the gate exits. The task does not read [x].
+- Anti-pattern check: no task line claims a pass without an exit. No registry line claims a resolution without the new test. No guard filter changed in this diff.
+
+## Commits
+
+| Commit | Subject |
+|---|---|
+| 41438b5c10952d10e7dea9745a833153a1a6e2ef | fix(math): checker answer-refs, style-paragraphs and slot ASCII (track_id: math_p3_b1_lesson1_20261205) |
+| the records commit (this log) | measure(records): math P3 book 1 lesson 1 review-pass fix records (track_id: math_p3_b1_lesson1_20261205) |
+
+Facts changed (company-facing): none
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: math_p3_b1_lesson1_20261205
+phase: Phase 3: The memory, the review pass and the closeout [phase_base_sha: a457ae8f]
+commits: 41438b5c10952d10e7dea9745a833153a1a6e2ef (fix); records commit follows with this log; final HEAD is the records commit (read with git rev-parse HEAD)
+tests_run: pre-fix new file 7 failed and 1 passed of 8; post-fix new file 8 passed; inner --changed run 33 passed; targeted gate 122 passed and 0 skipped, exit 0; PROJECT_TESTS 252 files and 4574 tests, exit 0; PROJECT_TSC exit 0; PROJECT_LINT exit 1 with the base list equal; scoped lint exit 0
+files_changed: dashboard/lib/math/checks.ts; dashboard/scripts/check-math-package.ts; dashboard/lib/math/release.ts; dashboard/__tests__/math-checker-fixes.test.ts; measure/tech-debt.md; measure/tracks/math_p3_b1_lesson1_20261205/plan.md; measure/runs/math_p3_b1_lesson1_20261205/jr-green-p3-fix-72a5692c.log
+plan_updates: review-pass task set to [~] with evidence lines for the 4 reviewer paths, 3 blocker FIX items, fix commit 41438b5c10952d10e7dea9745a833153a1a6e2ef and gate exits; task stays [~] for orchestrator closeout
+known_failures: none; PROJECT_LINT exit 1 equals the base list
+dispositions: A-F1=FIX; C-F1=FIX; C-F2=FIX; B-F2=FIX; B-F1=FIX
+handoff: fix commit 41438b5c10952d10e7dea9745a833153a1a6e2ef; final HEAD is the records commit (read with git rev-parse HEAD); new test file dashboard/__tests__/math-checker-fixes.test.ts; role_base_sha 72a5692c08a9a1dac7290d814998155364f6b061; phase_base_sha a457ae8f; the orchestrator re-runs PACKAGE_CHECK on the real package on a Claude route; Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
