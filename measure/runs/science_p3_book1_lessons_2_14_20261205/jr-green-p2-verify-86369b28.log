@@ -1,0 +1,188 @@
+# Jr Green log: Phase 2 manual verification, science P3 Book 1 lessons 2 to 14
+
+Role: jr-green (Measure Jr Green, verification task). Route: claude-agent/haiku, route run_id 8740.
+Track: science_p3_book1_lessons_2_14_20261205.
+Phase: `Phase 2: The new look and the indicator order [phase_base_sha: 74bb6f51]`.
+Role base: 86369b28 (HEAD at the start of this role). No coder. No push. No publish.
+The publication gate (Task R2hqbW5pYmI1YUxKRU52Sw) stays open.
+
+## Provisional MEASURE_AGENT_RESULT (superseded by the block at the end)
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pending
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 2: The new look and the indicator order [phase_base_sha: 74bb6f51]
+commits: pending
+END_MEASURE_AGENT_RESULT
+
+## Index of the Phase 2 gates
+
+| Gate | Result | Source |
+|---|---|---|
+| `INDICATOR_ORDER` (real folder) | exit 0, pass | this log, section 1 |
+| `INDICATOR_ORDER` controls | mismatch exit 1, repeated exit 1 | this log, section 1 |
+| `ORDER_TEST_COMMAND` | exit 0, 13 tests (cited) | `jr-green-p2-236ab8ef.log` |
+| `LOOK_TEST_COMMAND` | exit 0, 42 tests (cited) | `jr-green-p2-236ab8ef.log` |
+| Targeted gate of the 3 files at HEAD | exit 0, 3 files, 55 tests (rerun) | this log, section 2 |
+| `PROJECT_TESTS` | exit 0, 253 files, 4591 tests (cited) | `jr-green-p2-236ab8ef.log` |
+| `PROJECT_TSC` | exit 0 (rerun at HEAD) | this log, section 2 |
+| `PROJECT_LINT` | exit 1, base list equal, 6 problems (cited) | `jr-green-p2-236ab8ef.log` |
+| Scoped eslint, 4 paths | exit 0 (rerun at HEAD) | this log, section 2 |
+| `THAI_GREP` | exit 1, no output (rerun at HEAD) | this log, section 3 |
+| `RELEASE_LEAK_CHECK` | clause 1 exit 1; clause 2 exit 1 (rerun) | this log, section 3 |
+| `SCHEMA_DIFF_GUARD` | `schema_diff_files: 0` (rerun at HEAD) | this log, section 3 |
+| `LOOK_CONTRACT_GUARD` | 4 of 4 (rerun at HEAD) | this log, section 3 |
+| `ORDER_PREFLIGHT` labels | 25, 24, 13, shortfall 0 (cited) | `jr-green-p2-preflight-74bb6f51.log` |
+| Reprint of lesson 1 | 11 pages, sha256 verified on disk | this log, section 4 |
+| Look check of the reprint | 11 pages listed, 0 blocking open | `look-check-lesson-1.md` |
+
+## 1. INDICATOR_ORDER on the real packages
+
+Command, one heavy-run job, in `dashboard/`:
+`npx tsx scripts/print/make-science-lessons-pdf.ts --packages <handoff package folder> --order <handoff topic file>`.
+The package folder holds one file, the lesson 1 package. The order file holds 25 lines.
+
+| Label | Value |
+|---|---|
+| Exit | 0 |
+| Lesson 1 | `indicator_order: ok` |
+| Result | `indicator_order_result: pass` |
+| Files the script does not accept | none |
+
+Order file sha256 (verified on disk): `ece4e22b3932dc257bc708759574f7ce928d7fd2d2e3d2b65ed8ec36c1f1e37c`.
+
+### Negative controls, scratch copies outside the repository
+
+Scratch folder: `~/.cache/sci-p3-p2/order-control/`. The package and the order files are copies.
+The script of the controls is `~/.cache/sci-p3-p2/order-control/run.sh`.
+
+| Control | Setup | Label | Exit |
+|---|---|---|---|
+| Mismatch | Order file line 1 holds the id of line 2 of the real order file | `indicator_order: mismatch`, `indicator_order_result: fail` | 1 |
+| Repeated | Order file lines 1 and 2 hold the same id. Package folder holds a copy as the second file | `indicator_order: ok`, then `indicator_order: repeated`, `indicator_order_result: fail` | 1 |
+
+The labels match the label table of `plan.md`. No indicator id was printed to this log.
+
+### Finding F-V1 (non-blocking, not fixed in this role)
+
+The repeated control printed `lesson: 1` for both packages. The second file is named `s02.json`,
+and its content holds `meta.lesson_number` 1.
+- `planBatch` in `dashboard/scripts/print/make-science-lessons-pdf.ts` refuses a file whose
+  number differs from `meta.lesson_number` (line 162).
+- The order check printed no refusal for the same file. The order path accepts the mismatch.
+- The real folder holds one file, `s01.json`, which agrees. The output is correct for this folder.
+- Action for the orchestrator: a Green round adds a Red row for the order path. It checks that the
+  order path refuses a file number that differs from `meta.lesson_number`.
+- Not added to `measure/tech-debt.md`: the file holds 50 lines, the limit.
+
+## 2. Gates rerun at HEAD 86369b28
+
+| Gate | Exit | Labels |
+|---|---|---|
+| Targeted gate, 3 files, `--maxWorkers=1` | 0 | 3 test files passed, 55 tests passed, 0 failed |
+| `npx tsc --noEmit` | 0 | no output |
+| Scoped eslint, `--max-warnings 0`, 4 paths | 0 | no output |
+
+The full suite ran at the Green HEAD 236ab8ef (cited, see the gate index above). The one CSS rule added
+after that commit (commit 9e8ecdf6, `dashboard/lib/science/styles.ts`) is covered by the targeted
+gate above. The full suite was not rerun in this role.
+
+Cited values from `jr-green-p2-236ab8ef.log`:
+`ORDER_TEST_COMMAND` 13 tests, exit 0. `LOOK_TEST_COMMAND` 42 tests, exit 0. Combined 55, exit 0.
+`PROJECT_TESTS` exit 0, 253 files, 4591 tests. `PROJECT_LINT` exit 1, 6 problems, 2 errors,
+4 warnings, 4 files, equal to the base list of `test-strategy.md` section 1.3.
+
+## 3. Guards at HEAD
+
+### THAI_GREP
+
+| Probe | Result |
+|---|---|
+| Code, track and harness paths at HEAD | exit 1, no output |
+| Control, `dashboard/templates/primary_template.html` | count 1 |
+| Handoff folders `package/` and `topics/`, Thai lines | 0 |
+
+### RELEASE_LEAK_CHECK
+
+| Clause | Result |
+|---|---|
+| Clause 1, `git grep` on the release terms, outside `measure` | exit 1, no output |
+| Clause 1, `git ls-files` of the content folders | prints nothing |
+| Clause 2 `track_files` | 4 (above 0) |
+| Clause 2, `git grep` of the real-id pattern on the track folder at HEAD | exit 1, no output |
+| Clause 2 control, archived spec of the lesson 1 card at HEAD | count 6, exit 0 |
+
+Verdict on the synthetic probe in the Phase 1 Red log (`mid-red-p1-e077ab8a.log`, line 54):
+the pattern matches one token in mutant MB11. The token is a synthetic probe of the Red mutant,
+not a real node id.
+- Check: a fixed-string count of that token in the real snapshot prints 0.
+- The tracked count of that token at HEAD is 1, and it sits in the Phase 1 Red log only.
+- Verdict: **false positive**. No real id sits in any tracked file. The Phase 1 Red log is not edited.
+
+### SCHEMA_DIFF_GUARD
+
+| Probe | Result |
+|---|---|
+| Changed files of the five schema and check paths, `74bb6f51..HEAD` | `schema_diff_files: 0` |
+| Control, `styles.ts` from the fixed base `e077ab8a` | count 1 |
+
+### LOOK_CONTRACT_GUARD
+
+| Label | Value |
+|---|---|
+| `look_contract_files_changed` | 4 |
+| `look_contract_files_expected` | 4 |
+| Files | `dashboard/lib/science/render.ts`, `dashboard/lib/science/styles.ts`, `dashboard/templates/partials/science/picture.html`, `dashboard/templates/partials/science/shell.html` |
+
+### Track files
+
+`track_files: 4`. The track holds four tracked files.
+
+## 4. ORDER_PREFLIGHT labels (cited)
+
+Source: `jr-green-p2-preflight-74bb6f51.log`.
+
+| Label | Value |
+|---|---|
+| `p3_indicators` | 25 |
+| `p3_indicators_after_lesson_1` | 24 |
+| `lesson_1_position` | 1 |
+| `lessons_that_can_be_written` | 13 |
+| `shortfall` | 0 |
+| `order_file_sha256` | `ece4e22b3932dc257bc708759574f7ce928d7fd2d2e3d2b65ed8ec36c1f1e37c` |
+| `order_file_in_repository` | no |
+
+## 5. The lesson 1 reprint
+
+| Item | Value |
+|---|---|
+| File | the lesson 1 PDF/X-1a in the handoff `pdf/` folder |
+| sha256 (verified on disk, final file) | `d2cd60b6feb283623a814afbaded57e6456890f13ecaf6f46e239ef31be81ce4` |
+| Pages (verified with `pdfinfo`) | 11 |
+| Old look sha256, 7 pages | `1cc9226bda268b9bc901d449cd2b2b6546e3f929d23d9758c6c07a5669e25bf3` |
+| First compile sha256, before the fix, 11 pages | `a6f4bb5963449c04a102e0defa5ce9cb12d11c44e758401909c379af4b7a7eb6` |
+
+The sha256 of the final file equals the value of the reprint record, so the final compile is the
+file on disk.
+
+## 6. Look check of the reprint
+
+Path: `measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-1.md`.
+Labels: pages 11, pages_listed 11, blocking_found 1 (fixed in 9e8ecdf6), blocking_open 0,
+notes_open 9, rule 9 and rule 10 `not applicable`.
+
+## 7. Notes
+
+- F-08 (step 12 prompt split across pages 10 and 11) and F-09 (no printed step shows the 15 pt
+  subtitle) are rows of `measure/tech-debt.md`, in the row dated 2026-12-07 of the Science
+  lesson 1 reprint. No edit was needed. The file holds 50 lines and 0 Thai characters.
+- The publication gate stays open. Nothing here says the material is verified for publication
+  or published.
+
+## 8. Plan
+
+Task `Measure - User Manual Verification 'Phase 2'` set to `[x]` with the verification commit
+9e8ecdf6 on its first line. The records commit adds its own SHA to the same line.
+
+Facts changed (company-facing): none.

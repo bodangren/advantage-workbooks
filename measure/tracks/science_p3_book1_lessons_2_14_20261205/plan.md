@@ -140,7 +140,14 @@ Step 1 takes the indicator of the order file of the pre-flight task. When the pr
   - Evidence: fix gate `vitest run` of 3 files exit 0 (55 tests passed), `npx tsc --noEmit` exit 0, LOOK_CONTRACT_GUARD 4 of 4, SCHEMA_DIFF_GUARD 0.
   - Evidence: look check `measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-1.md`.
 
-- [ ] Task: Measure - User Manual Verification 'Phase 2: The new look and the indicator order' (protocol in `measure/workflow.md`). Record the `ORDER_TEST_COMMAND` and the `LOOK_TEST_COMMAND` exit codes, the `PROJECT_TESTS`, `PROJECT_TSC` and `PROJECT_LINT` exits, the `THAI_GREP`, the `RELEASE_LEAK_CHECK`, the `SCHEMA_DIFF_GUARD` and the `LOOK_CONTRACT_GUARD` results, the `ORDER_PREFLIGHT` labels, the `INDICATOR_ORDER` result, the sha256 and the page count of the reprint, and the path of the look check of the reprint.
+- [x] Task: Measure - User Manual Verification 'Phase 2: The new look and the indicator order' (protocol in `measure/workflow.md`). Record the `ORDER_TEST_COMMAND` and the `LOOK_TEST_COMMAND` exit codes, the `PROJECT_TESTS`, `PROJECT_TSC` and `PROJECT_LINT` exits, the `THAI_GREP`, the `RELEASE_LEAK_CHECK`, the `SCHEMA_DIFF_GUARD` and the `LOOK_CONTRACT_GUARD` results, the `ORDER_PREFLIGHT` labels, the `INDICATOR_ORDER` result, the sha256 and the page count of the reprint, and the path of the look check of the reprint. Verification commit: 9e8ecdf6
+  - Evidence: `INDICATOR_ORDER` exit 0, lesson 1 `indicator_order: ok`, `indicator_order_result: pass`. Controls: mismatch exit 1, repeated exit 1. Log `measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p2-verify-86369b28.log`.
+  - Evidence: `ORDER_TEST_COMMAND` exit 0 (13 tests), `LOOK_TEST_COMMAND` exit 0 (42 tests), targeted gate at HEAD 86369b28 exit 0 (55 tests). `PROJECT_TESTS` exit 0 (4591 tests, at the Green HEAD 236ab8ef). `PROJECT_TSC` exit 0. `PROJECT_LINT` exit 1 with the base list (6 problems).
+  - Evidence: `THAI_GREP` exit 1 with no output. `RELEASE_LEAK_CHECK` clause 1 exit 1, clause 2 exit 1 with `track_files: 4`. `SCHEMA_DIFF_GUARD` `schema_diff_files: 0`. `LOOK_CONTRACT_GUARD` 4 of 4. Log as above.
+  - Evidence: `ORDER_PREFLIGHT` 25 P3 indicators, 24 after lesson 1, 13 lessons can be written, shortfall 0, order file sha256 `ece4e22b3932dc257bc708759574f7ce928d7fd2d2e3d2b65ed8ec36c1f1e37c`.
+  - Evidence: reprint of lesson 1, 11 pages, sha256 `d2cd60b6feb283623a814afbaded57e6456890f13ecaf6f46e239ef31be81ce4` (verified on disk). Look check `measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-1.md`, 0 blocking open.
+  - Finding F-V1 (non-blocking, open): the order path accepts a package whose file number differs from `meta.lesson_number`. The real folder holds one matching file. Recorded in the log; not in `measure/tech-debt.md` (file at its 50-line limit).
+  - Publication gate Task R2hqbW5pYmI1YUxKRU52Sw stays open. Nothing here marks the material as verified for publication or published.
 
 ## Phase 3: Lessons 2 to 6 [phase_base_sha: <sha>]
 
