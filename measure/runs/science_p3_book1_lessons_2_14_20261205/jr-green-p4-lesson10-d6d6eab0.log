@@ -1,0 +1,89 @@
+# Jr Green log: Phase 4, Lesson 10
+
+Track: science_p3_book1_lessons_2_14_20261205. Phase: Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]. Role base: d6d6eab0 (HEAD at the start, verified with `git rev-parse HEAD`). Route: claude-agent/haiku (family claude, run 8758).
+This log holds labels, counts, hashes and file paths. It holds no lesson text and no node id.
+
+## 1. Start
+
+- `git status --short` run first. The dirty paths of other owners stayed untouched: `measure/runs/primary_v2_look_20261020/*`, `measure/runs/storytime_*`, `measure/runs/green-s5g7-manifest.txt`, `video/storytime-song/scripts/render.mjs`, `dashboard/AGENTS.md`, `dashboard/raw.json`, `--help` and `-.png`.
+- HEAD was d6d6eab0, the Lesson 9 record commit. It is a descendant of the Phase 4 base d438643b. The commits since the base are the Lesson 7, 8 and 9 commits of this track.
+- The Lesson 10 task was marked `[~]` before any file outside `measure/` changed.
+- The guard note about the Phase 3 checkpoint is outside this task. It is reported in the final message.
+
+## 2. Indicator (step 1)
+
+- Lesson 10 takes order line 10. The indicator is the fourth indicator of the standard 2.2, grade 3 row.
+- Its release text names magnetic poles and the result of two poles near each other, from evidence.
+- Process term: identify. The release names identify as the lead verb of this indicator, through its derived edge (review status draft). The same rule gave classify for lesson 9.
+- Standard: standard 2.2, on step 12. The indicator is aligned to standard 2.2.
+- Step tags: the same steps as lesson 9. The release gives no reason to change them.
+- Topic line 9 appended to `~/Desktop/handoff/science-p3-b1/topics/lessons-2-14.tsv`. 0 non-ASCII bytes.
+- The row content holds two poles per magnet. Same poles repel, and different poles attract. The magnetic force needs no contact. The package stays inside these facts.
+
+## 3. Package (step 2)
+
+- Package `~/Desktop/handoff/science-p3-b1/package/s10.json`, 20691 bytes, sha256 `26e7f4edff21041b024e03aef0124e62d565c74d6fe1f90b3eebe78897f4586a`.
+- Built by a scratch script outside the repository, `~/.cache/sci-p4/build-s10.py`. The script copies the lesson 9 shape: 12 steps in the kinds of spec F2, `th` first, a `[TH: hint]` marker in every `th`, answer references (F5), 3 placeholder pictures with a forge brief, no `file` key, no audio key, no paid-media key.
+- Cast: Tom, Lily, Mia, Ben and Teacher Kim only.
+- Thai code points in the package: 0. The JSON writes ASCII escapes.
+- Language audit (scratch, outside the repository): `fail_count: 0`, `max_sentence_words: 12` (limit 12), `max_instruction_words: 9` (limit 10), `max_choice_words: 3` (limit 6), `key_word_count: 8`, paragraphs 38 to 44 words.
+- Fact check by hand: each answer value, each model answer and each paragraph fact passes against the row (see `lesson-10.log`).
+- Duplicate audit against lessons 1 to 9 (scratch, outside the repository): 0 exact and 0 case-insensitive repeats for the listed categories, 0 repeats in other fields. Fixed instruction frames allowed: 3 (the language question frame, one string per question).
+- Four strings changed before the first compile, for the language audit and the duplicate audit. The changes are in the scratch builder only.
+
+## 4. Checks (step 4)
+
+- `PACKAGE_CHECK`: exit 0 on the first run through `heavy-run.sh`. `steps: 12`, `unknown_ids: 0`, `thai_chars: 0`, `slots: 86`, `fails: 0`, `warns: 0`, `result: pass`.
+- `RELEASE_VERIFY`: exit 0. `sha256 ok`, `ids ok`, `label_check ok`, `result ok`. Nodes 116 of 116.
+- `SLOT_LIST`: exit 0. 86 lines, equal to `slots`. 0 non-ASCII bytes. File `~/Desktop/handoff/science-p3-b1/slots/s10.txt`, sha256 `c29b6a8152cd2dbfa7622f32676e4c2b09589acd0e107763f0ecb2bd81b7c835`.
+- `INDICATOR_ORDER`: exit 0. Lessons 1 to 10 print `indicator_order: ok`. `indicator_order_result: pass`.
+- `PACKAGE_PATHS`: `package_exists: yes`, `package_tracked: 0`, control 1.
+
+## 5. Compile (step 5)
+
+- `PRINT_COMPILE`: one heavy-run job, scratch script `~/.cache/sci-p4/print-s10.sh` with `set -e`, then `~/.cache/sci-p4/labels-s10.py`. Every command exits 0. 10 pages. All labels hold (see `lesson-10.log`). Port 3127 closed before and after.
+- The compile ran once on the final package. No wording or CSS change followed.
+- `PDF_PATHS`: final PDF `~/Desktop/handoff/science-p3-b1/pdf/Science-Advantage-P3-Book-1-Lesson-10_PDFX-1a.pdf`, sha256 `b4d426b4eeefc4245a4cd6f0889b197424d2480e626a2a51666bf30523e39820`, 424092 bytes, `pdf_tracked: 0`, control 1.
+
+## 6. Look check (step 5)
+
+- `pdftoppm -r 110 -png` into `~/.cache/sci-p3-look/lesson-10/`. Every page (10 of 10) read as an image.
+- Result: `look-check-lesson-10.md`. `pages_listed: 10`, `blocking_open: 0`, `changed_pages: 0`, 10 notes open (N-01 to N-10). Rules 9 and 10 read `not applicable`.
+- The notes repeat the patterns of lessons 8 and 9: a marker or a number split across a page break, a list split across pages, and steps 5 and 10 with no write-in area.
+- No fix round ran.
+
+## 7. Answer to the shape question (steps 5 and 10)
+
+- The shape does not require write-in rows on steps 5 and 10. Spec F2 names the kinds only. Steps 5 and 10 hold no rows field in the package. The partials `investigate.html` and `apply.html` print no write row.
+- Step 5 results go in the Step 6 table. Step 10 holds a model answer for the teacher.
+- A write area on step 10 needs a shape change. The card changes no shape. This is a question for the review pass.
+
+## 8. Guards
+
+- Thai scan of the committed files: checked before commit 1 and before commit 2 (see section 9).
+- No node id in the committed files: checked before each commit.
+- No code file changed. No test file changed. No CSS or partial changed (`git diff --name-only d438643b HEAD -- dashboard/lib/science dashboard/templates/partials/science` prints 0 files).
+- No coder was spawned. No `opencode` or `openchamber` command ran. No push, no publish, no paid generation.
+
+## 9. Commits
+
+- Commit 1: `plan.md` (Lesson 10 `[x]` with the evidence on indented lines), `lesson-10.log`, `look-check-lesson-10.md`, and this role log with its final block last.
+- Commit 2: the records line on the first line of the Lesson 10 task in `plan.md` (`Lesson commit: <sha of commit 1>. Records commit: <sha of commit 1>`). The sha is in `git log`.
+
+## 10. Findings outside lesson 10
+
+- Non-blocking findings N-01 to N-10 stay in `look-check-lesson-10.md`. They are for the review pass. `measure/tech-debt.md` is at its limit, so no row was added there.
+- The shape question of section 7 is for the review pass.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 4: Lessons 7 to 10 [phase_base_sha: d438643b]
+commits: commit 1 holds the Lesson 10 plan evidence, lesson-10.log, look-check-lesson-10.md and this role log; commit 2 holds the records line on the Lesson 10 task. The shas are in git log.
+tests_run: PACKAGE_CHECK exit 0 (0 FAIL, 25 rows pass); RELEASE_VERIFY exit 0; SLOT_LIST exit 0 (86 lines); INDICATOR_ORDER exit 0 (lessons 1 to 10 ok); PRINT_COMPILE exit 0 (10 pages); PDF_PATHS ok; LOOK_CHECK 0 blocking open. No code gate ran: no code file changed.
+files_changed: measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md; measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-10.log; measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-10.md; measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p4-lesson10-d6d6eab0.log. Outside the repository: package s10.json, slots s10.txt, topic line 9, chrome and final PDF of lesson 10. No new code file, no CSS change, no test change.
+plan_updates: Lesson 10 [x] with evidence on indented lines; records line on the Lesson 10 task in commit 2.
+known_failures: none blocking. Notes N-01 to N-10 stay open in look-check-lesson-10.md (non-blocking). Steps 5 and 10 have no write-in area (shape question, section 7 of this log).
+handoff: final HEAD is the records commit (see git log). Lesson 10 labels: package sha256 26e7f4edff21041b024e03aef0124e62d565c74d6fe1f90b3eebe78897f4586a; slots 86; warns 0; PDF sha256 b4d426b4eeefc4245a4cd6f0889b197424d2480e626a2a51666bf30523e39820; pages 10; blocking_open 0; duplicates 0 exact and 0 case-insensitive for the listed categories, 0 in other fields (3 frames allowed, the language question frame). Process term identify on steps 5, 6, 8 and 10; standard 2.2 on step 12. Shape answer: steps 5 and 10 need no write-in rows under spec F2, and a write area there needs a shape change (not made). Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
