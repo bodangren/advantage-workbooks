@@ -1,0 +1,66 @@
+# Jr Green log: Phase 2, task 6 (Look check)
+
+role: jr-green
+track: math_p3_b1_lesson1_20261205
+phase: Phase 2: Lesson 1 in English with the Thai slots marked, the print and the look check [phase_base_sha: b4c42a13]
+route: claude-agent/haiku (route run_id 8646)
+phase_base_sha: b4c42a13
+role_base_sha: be1f47b6
+render_code_commit: 40826b77
+pdf_x1a_sha256: 7c104e4c2958b77eef0067596a21fe01321a4db4954497a8923889c8005b92c7
+pdf_x1a_pages: 11
+pdf_x1a_page_size: 594.96 x 808.08 pt (within 2 pt of 595.28 x 807.87)
+package_sha256: fd35b7c67fd2e25c034d65d66d74c8ceb4b9589cd5ebc19f81d69b85e3f80454 (read only, not changed)
+
+## Steps taken
+
+1. Marked the Look check task `[~]` in plan.md before any file outside measure/ changed.
+2. Checked the PDF/X-1a sha256 against the Phase 2 record: equal.
+3. Ran `pdftoppm -r 110 -png` on the PDF/X-1a file into ~/.cache/math-p3-look/ (11 images, page-01 to page-11).
+4. Ran `pdftotext -layout` into ~/.cache/math-p3-look/text.txt (rules 5 and 6).
+5. Read every page image (11 of 11).
+6. Read the CSS source (dashboard/lib/math/styles.ts) and the partials (dashboard/templates/partials/math/) for rules 8, 10 and 11. Rule 9 is not applicable (P2-D13).
+7. Counted English body words per page with the text layer, with the Thai slot hints and the page footers removed (rule 16).
+
+## Labels
+
+- pages: 11
+- pages_listed: 11
+- steps_seen: 12
+- step_badges_on_pages: 12
+- blocking_open: 0
+- changed_pages: none (no fix round, no code change, no recompile)
+- fix_commits: none
+- notes_open: 4 (rules 12, 14, 15, 16; one merged row in measure/tech-debt.md)
+- rule_9: not applicable (P2-D13; labeled placeholders by spec (c); paid-generation non-goal)
+- key_heading_count: 0 (student book holds no answer key)
+- img_elements_in_render_surface: 0
+- write_space_min_height_mm: 12 (CSS rule [data-write-row] .write-space)
+- body_text_pt: 14 (.math-lesson, .bl-en)
+- step_title_pt: 18 (.math-step h2)
+- step_subtitle_pt: 15 (.step-subtitle)
+- thai_chars_in_result_and_log: 0 (checked before commit)
+
+## Commands and exits
+
+- `git status --short` before any edit: dirty paths of other owners only (not staged, not touched).
+- `sha256sum <PDF/X-1a>`: 7c104e4c2958b77eef0067596a21fe01321a4db4954497a8923889c8005b92c7.
+- `pdfinfo <PDF/X-1a>`: Pages 11.
+- `pdftoppm -r 110 -png`: exit 0, 11 images.
+- `pdftotext -layout`: exit 0, 316 lines of text.
+- `perl` and `awk` body word count: exit 0.
+
+## Provisional MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: math_p3_b1_lesson1_20261205
+phase: Phase 2: Lesson 1 in English with the Thai slots marked, the print and the look check [phase_base_sha: b4c42a13]
+commits: pending
+tests_run: none (look check, no code change; the Phase 2 Green test command is not part of this task)
+files_changed: measure/runs/math_p3_b1_lesson1_20261205/look-check.md, measure/runs/math_p3_b1_lesson1_20261205/jr-green-p2-look-be1f47b6.log, measure/tech-debt.md, measure/tracks/math_p3_b1_lesson1_20261205/plan.md
+plan_updates: Look check `[x]` with evidence; Records commit appended in a second commit
+known_failures: none blocking
+handoff: pending
+END_MEASURE_AGENT_RESULT
