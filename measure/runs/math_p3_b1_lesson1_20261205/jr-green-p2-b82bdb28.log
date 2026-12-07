@@ -1,0 +1,84 @@
+jr-green log: math_p3_b1_lesson1_20261205, Phase 2, role base b82bdb28
+
+This round is a continuation. The first session staged the work and stopped.
+This session inspected the staged files and finished the round.
+
+## Base commits
+
+| Item | Value |
+|---|---|
+| `track_base_sha` | 278a77e1 |
+| `phase_base_sha` | b4c42a13 |
+| `role_base_sha` | b82bdb28 |
+| Red commit | 800ed1dd |
+| Green code commit | 40826b77e19df7897e2c701c188d64e5442e2ebe |
+
+The Red commits sit inside `phase_base_sha..HEAD`.
+
+## Thai filter
+
+The Thai filter ran before any file was read outside the Red set.
+The command was `LC_ALL=C.UTF-8 grep -cP '[\x{0E00}-\x{0E7F}]' <file>`.
+Each file below printed 0.
+
+- The 3 track files and the 3 Red files.
+- `dashboard/lib/math/render.ts`, `styles.ts` and `output-path.ts`.
+- `dashboard/scripts/print/make-math-lesson-pdf.ts`.
+- The 15 files under `dashboard/templates/partials/math/`.
+- `dashboard/lib/science/render.ts` and `output-path.ts` (read only).
+- `dashboard/lib/workbook-schema.ts` and `dashboard/lib/lesson-package/files.ts` (read only).
+
+This role opened no release folder, no handoff folder and no real package.
+This role wrote no Thai character.
+
+## What changed
+
+- `dashboard/lib/math/render.ts` (new): `MATH_PAGE_SIZE`, `renderMathLesson`, `mathDocumentTitle` and `renderMathDocument`.
+- `dashboard/lib/math/styles.ts` (new): `getMathStyles` with the 14 pt body rules.
+- `dashboard/lib/math/output-path.ts` (new): `mathRepoRoot` and `checkMathOutputPath` by import only.
+- `dashboard/templates/partials/math/` (new): 15 files (shell, bilingual, picture and the 12 step ids).
+- `dashboard/scripts/print/make-math-lesson-pdf.ts` (new): one package, `--out`, `--dry-run`, `--help`.
+- `dashboard/__tests__/section-order-print-rules.test.ts` (the one existing test touched): the PR1 pin now also excludes the `math` group.
+- Completion fix in this session: the picture loop now also stands in the check, practice, language-questions and lesson-reflection partials.
+
+No other existing test changed. The 3 Red files did not change.
+
+## Gate results
+
+| Gate | Result |
+|---|---|
+| `GREEN_TEST_COMMAND` (Phase 2) | exit 0; 2 files; 30 passed; 0 skipped |
+| `PROJECT_TSC` | exit 0 |
+| Scoped lint (7 files) | exit 0 |
+| Exit-1 probe | `render_failure_exit: 1`; nothing written |
+| `PROJECT_TESTS` | exit 0; 251 files; 4566 tests |
+| `PROJECT_LINT` | exit 1; 6 problems (2 errors, 4 warnings) in 4 files; equals the base list |
+
+## Guard results
+
+- `SCHEMA_DIFF_GUARD`: part 1 `added_lines=236`, `deleted_lines=0`, exit 0.
+- `SCHEMA_DIFF_GUARD` part 2: `base_lines_unchanged: yes`, `added_lines: 236`.
+- `SCHEMA_DIFF_GUARD` part 3: no output; the status of the protected content paths is empty.
+- `SCHEMA_DIFF_GUARD` controls: the deleted-line copy exits 1; the changed protected file prints a line; the changed base line exits 1.
+- `THAI_GREP` (HEAD form): exit 1, no output. The control prints a count of 1.
+- `RELEASE_LEAK_CHECK`: clause 1 exit 1; `track_files: 4`; clause 2 exit 1. Each control prints a count of 1 or more.
+- `RENDER_GUARD`: clause 1 lists 15 names and no answer-key file; clause 2 prints nothing. Each control trips.
+- `FIXTURE_FREEZE`: `5566e937dd89d367af250728d0fb9109c21e88a1`. The appended-byte control prints a different hash.
+- `PACKAGE_PATHS`: 0 and 0. The control prints 1.
+- Red byte rule: `git diff --stat 800ed1dd HEAD` over the 3 Red files prints nothing.
+
+`PACKAGE_CHECK`, `SLOT_LIST`, `PRINT_COMPILE` and `LOOK_CHECK` did not run here.
+Those tasks run later on a Claude route.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: math_p3_b1_lesson1_20261205
+phase: Phase 2: Lesson 1 in English with the Thai slots marked, the print and the look check [phase_base_sha: b4c42a13]
+commits: code commit 40826b77e19df7897e2c701c188d64e5442e2ebe; the plan-evidence commit that carries this log (a commit cannot hold its own sha, so read it with `git rev-parse HEAD`)
+tests_run: `GREEN_TEST_COMMAND` exit 0 (30 passed, 0 skipped); `PROJECT_TSC` exit 0; scoped lint exit 0; exit-1 probe `render_failure_exit: 1` with nothing written; `PROJECT_TESTS` exit 0 (251 files, 4566 tests, one run, no `--exclude`); `PROJECT_LINT` exit 1 with the base list (6 problems, 2 errors, 4 warnings, 4 files); `SCHEMA_DIFF_GUARD` pass with controls; `THAI_GREP` exit 1 with no output and control 1; `RELEASE_LEAK_CHECK` pass with controls; `RENDER_GUARD` pass with controls; `FIXTURE_FREEZE` `5566e937dd89d367af250728d0fb9109c21e88a1` with control; `PACKAGE_PATHS` 0 and 0 with control 1; Red byte rule prints nothing; `PACKAGE_CHECK`, `SLOT_LIST`, `PRINT_COMPILE` and `LOOK_CHECK` not run here (Claude route tasks, cited by label only)
+files_changed: dashboard/lib/math/render.ts; dashboard/lib/math/styles.ts; dashboard/lib/math/output-path.ts; dashboard/scripts/print/make-math-lesson-pdf.ts; dashboard/templates/partials/math/shell.html; dashboard/templates/partials/math/bilingual.html; dashboard/templates/partials/math/picture.html; dashboard/templates/partials/math/warm-up.html; dashboard/templates/partials/math/key-words.html; dashboard/templates/partials/math/learn.html; dashboard/templates/partials/math/try-together.html; dashboard/templates/partials/math/practice.html; dashboard/templates/partials/math/read-the-problem.html; dashboard/templates/partials/math/explain-your-thinking.html; dashboard/templates/partials/math/check.html; dashboard/templates/partials/math/play.html; dashboard/templates/partials/math/challenge.html; dashboard/templates/partials/math/language-questions.html; dashboard/templates/partials/math/lesson-reflection.html; dashboard/__tests__/section-order-print-rules.test.ts (the one existing test touched); measure/tracks/math_p3_b1_lesson1_20261205/plan.md; measure/runs/math_p3_b1_lesson1_20261205/jr-green-p2-b82bdb28.log
+plan_updates: Phase 2 Red task flipped to [x] with `Red commit: 800ed1dd` appended. Phase 2 Green task flipped to [x] with code commit 40826b77e19df7897e2c701c188d64e5442e2ebe, the gate exits and the log path. No task flipped to [b]; no deferred marker was written
+known_failures: none
+handoff: code commit 40826b77e19df7897e2c701c188d64e5442e2ebe; final Green HEAD is the plan-evidence commit that carries this log; new files are the 3 lib/math modules, the print script and the 15 math partials listed in files_changed; phase_base_sha b4c42a13; role_base_sha b82bdb28; Red commit 800ed1dd; the one existing test touched is dashboard/__tests__/section-order-print-rules.test.ts; PACKAGE_CHECK, SLOT_LIST, PRINT_COMPILE and LOOK_CHECK are pending Claude-route tasks and were not run here; Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
