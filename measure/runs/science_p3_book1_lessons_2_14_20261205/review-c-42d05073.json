@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "status": "fail",
+  "summary": "The CLI contracts and the printable slot count pass. The printed step titles use 14 pt instead of 18 pt. The subtitle markup is absent, and the badges do not use the step colours.",
+  "phase_base_sha": "c2eedb43adf9ee6f0d3507a7e4050f01d3c0978e",
+  "role_base_sha": "9166eab4f2cd275c3cd52b66e7d913c394e63282",
+  "audited_head_sha": "42d050730d10f5f61e86399fd2cce8cde46398bf",
+  "contract_applicability": "applicable",
+  "blocking_findings": [
+    "F1 [Blocker] Printed step title size: dashboard/lib/science/styles.ts:49-58 sets both bilingual spans to 14 pt. The 18 pt rule on h2 at lines 64-76 does not override these sizes. Rationale: The synthetic document reports 18 pt on the heading container but 14 pt on both visible text lines. The acceptance set in spec.md:245 requires an 18 pt step title, not only an 18 pt container. Correct the heading text styles and check the affected printed output."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] Step subtitle and Math parity (look-check F-09): dashboard/lib/science/styles.ts:77-86 declares 15 pt, but render.ts:46-47 and the Science step partials supply no subtitle markup. Math render.ts:48-52 and math/warm-up.html:3 supply a subtitle and the data-step-subtitle hook. Rationale: A shared subtitle counter for Math and Science returns 12 for Math and 0 for Science. The v2 look-type.md:22-38 describes a visible subtitle. The card's explicit CSS acceptance and LV2 require the rule only, so this is a Major rather than a Blocker. The existing Science prompts also use 14 pt text inside their 15 pt containers.",
+    "F3 [Major] Step colour placement: test-strategy.md N2-D4 specifies the colour on the top rule and badge for each step. dashboard/lib/science/styles.ts:95-108 and 263-311 instead use one badge colour and 12 distinct left borders. Rationale: The synthetic render proves 12 band colours but one badge colour. The acceptance set for distinct bands holds, but the badge and top-rule decision does not.",
+    "F4 [Nit] Order-mode argument and filename consistency: dashboard/scripts/print/make-science-lessons-pdf.ts:104-106 silently accepts --dry-run with --order. Lines 194-215 read any JSON filename, unlike the print plan at lines 149-164. Rationale: The normal plan contract requires the package filename to agree with its lesson number. The order-only contract checks the meta fields and refuses --out, but does not check print readiness."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matches 42d050730d10f5f61e86399fd2cce8cde46398bf at the start and end of the audit. The role base is the parent of track creation, as test-strategy.md section 1.1 specifies.",
+    "The exact Phase 5 diff changes the plan, memory and lesson 11-14 records only. test-strategy.md sections 1.2 and 7 require Review C across the card, so the contract review applies.",
+    "Phase 1 harness commits e4de66d2 and 3af9695b add the batch tests and the two scripts. Phase 2 commits 0b7163fa, 236ab8ef, 18e972ee and 9e8ecdf6 change the look and order contract. git diff --name-only 940d9a80 HEAD -- dashboard is empty.",
+    "The targeted Vitest command exits 0 with 3 files and 55 tests passed. B1-B9 cover the list, plan names, image lines, and order results. The command does not open a real package.",
+    "make-science-lessons-pdf.ts:13 and 140-173 list lessons 2-14 and plan one PDF/X-1a name per package without a leading zero. Lines 294-315 reuse the single print CLI and the PDF/X converter.",
+    "make-science-lessons-pdf.ts:104-106, 227-259 and plan.md:58 agree on the --out refusal, order labels and nonzero failure exits. The four order cases run in the targeted suite. A separate scratch CLI command did not run because the task guard refused it; the --out refusal is source evidence.",
+    "science-look-inputs.ts:105-119 and 146-150 give one page image line per page, with the same names in plan and real mode. The real mode uses 110 dpi. B6 passes for three synthetic paths.",
+    "Synthetic HTML probe exits 0: sections 12, badges 12 in order, bilingual fields 63 in marker-first order, picture boxes 3 with labels and captions, write spaces 15, write minimum 18 mm, drawing minimum 70 mm, band colours 12, picture background rgb(255, 253, 247). No image or answer element appears.",
+    "The synthetic probe reports 67 slots, 4 answer-reference slots, 63 markers, zero answer text hits and 7 graded key steps from the separate builder. render.ts:121-130 and shell.html:8-20 do not call or insert the key. The print CLI calls renderScienceDocument only.",
+    "The synthetic DOM reports h2 18 pt, heading English and marker text 14 pt, prompt container 15 pt, prompt text 14 pt, subtitle elements 0 and badge colours 1. LV2 checks rules but not the rendered text or subtitle element. Both Math and Science have the same heading-span size issue; Math does print the subtitle hook.",
+    "The Science and Math single-lesson print CLIs have the same flags, successful dry-run labels and exit code classes. Their render wrappers use the same 210 by 285 mm page size. Math uses fixed package error messages while Science prints the package error kind and paths; the error kinds and exit codes remain aligned.",
+    "The spec convention table explicitly exempts conventions 1, 2, 4, 8, 10 and 11. Conventions 5 and 9 are partial. The synthetic output supports conventions 3, 6, 7 and 12, except the title-size issue. The look logs record page density and spacing as notes.",
+    "All 14 look check files have consecutive page rows, equal pages and pages_listed labels, zero blocking_open, and rules 9 and 10 recorded not applicable. The old lesson 1 had 7 pages; the reprint and lessons 2-8 have 11 each. Lessons 9-14 have 10 each. The old lesson 1 is the page-count outlier; lesson 9 is the first shorter new-look lesson.",
+    "The lesson 2-14 logs record indicator order pass, title found count 12, key heading count 0 and printable slot equality. Lesson 14 records 88 slots = 83 printable + 5 answer references. These are recorded print results, not a direct inspection of the PDFs.",
+    "The archived first-look folder has no look-type.md. The v2 folder has the type contract, and this audit used it. The Thai filter reports 0 on the files read and on the synthetic HTML."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse c2eedb43; git log --all --format='%H %P %s' --diff-filter=A -- measure/tracks/science_p3_book1_lessons_2_14_20261205/spec.md",
+    "git diff --name-status c2eedb43 42d05073; git diff --name-only 74bb6f51 940d9a80 -- dashboard; git diff --name-only 940d9a80 HEAD -- dashboard",
+    "LC_ALL=C.UTF-8 grep -cP '[\\x{0E00}-\\x{0E7F}]' on each opened file, then scoped cat, grep, nl or sed",
+    "cd dashboard && npx tsx /home/daniebo/.cache/sci-review-c/probe.ts",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=3000 TMPDIR=/home/daniebo/.cache/tmp bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/science-lesson-batch.test.ts __tests__/science-look-v2.test.ts __tests__/science-render.test.ts --maxWorkers=1'"
+  ],
+  "changed_files": [
+    "measure/lessons-learned.md",
+    "measure/tech-debt.md",
+    "measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p5-base-lesson11-c2eedb43.log",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p5-lesson12-434e025c.log",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p5-lesson13-fda3f78d.log",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p5-lesson14-e1073423.log",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p5-memory-447979ca.log",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-11.log",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-12.log",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-13.log",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-14.log",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-11.md",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-12.md",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-13.md",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/look-check-lesson-14.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["F1: The synthetic student document gives the visible step titles 14 pt rather than the specified 18 pt."],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ux_applicability": "not_applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {"screenshots": [], "accessibility_snapshots": [], "interactions": []},
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The synthetic DOM proves the slot and section contracts but reports heading text at 14 pt instead of 18 pt."},
+    {"axis": "test_meaning", "score": 3, "evidence": "LV2 at science-look-v2.test.ts:185-193 checks CSS values without checking the text size or subtitle element."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The Phase 2 product diff contains the planned Science files, but styles.ts:263-311 differs from N2-D4."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The targeted run passes 55 tests, and the 14 look check files record every page."}
+  ]
+}

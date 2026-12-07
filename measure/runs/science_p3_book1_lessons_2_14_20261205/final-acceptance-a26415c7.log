@@ -1,0 +1,61 @@
+Final acceptance log, delta re-audit: Science Advantage P3 Book 1, lessons 2 to 14
+Track: science_p3_book1_lessons_2_14_20261205
+Role: Measure final acceptance. Route: claude-agent/sonnet#xhigh (family claude).
+Audited HEAD: a26415c7f33d6fee7fbda5ce662e4564882f2b55 (checked with git rev-parse HEAD at the start).
+Delta base: 6e4fbde4 (the head of my first audit, final-acceptance-6e4fbde4.json and .log, kept unchanged).
+Track base: 9166eab4. This log holds labels, counts, hashes and paths only: no lesson text, no node id, no Thai.
+No code, test, plan or doc was changed. Nothing was committed. No push.
+
+== 1. Verdict ==
+
+status: pass. blocking_findings: 0. The first audit failed on F1 (Blocker), F2 and F7 (Major). All three are fixed, and so is F10 (Nit).
+Result file: final-acceptance-a26415c7.json.
+
+== 2. Checks of this round ==
+
+| Step | Check | Result |
+|---|---|---|
+| 1 | git diff --name-only 6e4fbde4 HEAD | 5 files, all under measure/ (closeout.md, the lesson 5 role log, the scrub3 log, lesson-09.log, plan.md) |
+| 1 | git diff --stat 6e4fbde4 HEAD -- dashboard | empty: no code, test, partial or CSS change |
+| 1 | sha256 of 14 PDFs and 14 packages against closeout.md | 14 of 14 and 14 of 14 equal |
+| 2 | copy scan, 6-word runs, 89 files, 21 package files | 0 lines with a shared run (0 real hits) |
+| 2 | copy scan, 5-word runs | 5 lines, all fixed frames, 0 real hits |
+| 2 | copy scan, 4-word runs (sensitivity) | 25 lines: 12 frames, 13 short generic phrases, judged not copies |
+| 3 | five reviewer JSON files load, status, counts, finding ids | all equal to the first read |
+| 3 | content-a F2 and F3, content-b F3 | labels only now |
+| 3 | old claim fragments across the card | 0 (two process phrases of a Red log only) |
+| 4 | plan.md [b] line, owner | line 305, Lesson 12 model check, owner deferred:public Task R2hqbW5pYmI1YUxKRU52Sw |
+| 4 | task line counts | 34 [x], 1 [b], 0 [~] or [ ]; every [x] first line has a resolving 7+ hex sha |
+| 5 | closeout.md and plan.md scrub claims | name a3e50f72 as the strict scan that finished the scrub; c070f935 is the first pass |
+| 5 | a3e50f72 | a commit, subject strict scrub of text shared with the packages, 5 files |
+| 6 | THAI_GREP at HEAD | exit 1, no output; control 1; internal Thai count 0 over 30 files |
+| 6 | RELEASE_LEAK_CHECK | clause 1 exit 1; track_files 4; clause 2 exit 1; control 6 |
+| 6 | node-id pattern over the tracked runs folder | 1 line: the synthetic probe id of the first Red log (F14) |
+| 6 | targeted gate, tsc, lint | not rerun: no code change since 5edcb967 (and none since 6e4fbde4) |
+| 6 | push check | no remote ref contains a track commit |
+
+== 3. Open items (non-blocking) ==
+
+Major: F3 (no printed step subtitle), F4 (one badge colour), F5 (split step headings in lessons 3, 9, 11), F6 (order check file number).
+Nit: F8, F9, F11, F12, F13, F14.
+Judgement on the known gaps is unchanged: F3 and F4 are not unmet acceptance criteria.
+The archive step stays open on purpose: the card rule moves the track after Task R2hqbW5pYmI1YUxKRU52Sw closes.
+
+== 4. Notes ==
+
+- The ten reviewer artifacts are still untracked; the closeout role commits them. My result files for 6e4fbde4 and a26415c7 are untracked too.
+- Dirty paths of other owners were not touched.
+- The scratch work ran inline and wrote no file outside measure/runs/ of this track.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: track final
+commits: none
+tests_run: delta check (5 files under measure/, 0 under dashboard/); sha256 of 14 PDFs and 14 packages (14 and 14 equal); copy scan at 6, 5 and 4 words over 89 files (6-word hits 0); json.load of 5 reviewer artifacts (status, counts, ids equal); plan.md task-line and sha checks (34 [x], 1 [b], 0 [~] or [ ]); closeout and plan claim check (a3e50f72); THAI_GREP exit 1 (control 1); RELEASE_LEAK_CHECK exit 1 on both clauses (track_files 4, control 6); leak probe 0; push check empty; targeted gate, tsc and lint not rerun because no code changed
+files_changed: measure/runs/science_p3_book1_lessons_2_14_20261205/final-acceptance-a26415c7.json; measure/runs/science_p3_book1_lessons_2_14_20261205/final-acceptance-a26415c7.log
+plan_updates: none
+known_failures: none blocking; open non-blocking: F3 no printed step subtitle, F4 one badge colour, F5 split step headings in lessons 3, 9 and 11, F6 order check file number, F8 to F14 nits (F10 fixed)
+handoff: Orchestrator: final acceptance passes at a26415c7 (audited_head_sha a26415c7f33d6fee7fbda5ce662e4564882f2b55). Route the card to measure-closeout: commit the ten untracked reviewer artifacts and the result files, update metadata.json and the registry note (F11), and keep the track unarchived until Task R2hqbW5pYmI1YUxKRU52Sw closes. Run PROJECT_TESTS (the full suite) in the orchestrator gate as planned: no code changed since the run at 5edcb967. Move F3, F4, F5, F6, F8, F9, F12, F13 and F14 to measure/tech-debt.md only if the file has room (it holds 50 lines). Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT

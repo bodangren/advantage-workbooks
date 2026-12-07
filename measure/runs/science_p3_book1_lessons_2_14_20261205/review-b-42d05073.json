@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "fail",
+  "summary": "Security audit of 42d05073 (Science P3 Book 1 lessons 2-14, phase_base_sha c2eedb43, card window e077ab8a..42d05073). The harness is sound: the --order flag reads its inputs safely, error messages carry only lesson numbers and fixed labels (verified non-ASCII-free), the check mode writes nothing and starts no Chrome, the print and look scripts refuse --out inside the repository via a symlink- and ..-resolving, segment-aware path check (sibling prefix correctly allowed), external tools run with argument arrays and no shell, the render escapes every bilingual value (no triple-stache anywhere in the science partials, no img/src/url( entry points), and the student document cannot print answer text, key markers, node ids or release labels (code-verified and LV8/LV9/LV11/LV13 green). The committed tree is clean of release ids, real node ids, packages, slot lists, PDFs and order files. One Blocker: the Phase 5 lesson logs of lessons 11 to 14 record real answer content (graded letters and fill answers) in tracked files, against the card rule that logs hold labels, counts, hashes, lesson numbers and file paths only. Independent confirmation of review-a F2. All other findings are a Major and four Nits.",
+  "blocking_findings": [
+    "F1 [Blocker] measure/runs/science_p3_book1_lessons_2_14_20261205 lesson-11.log:20, lesson-12.log:20, lesson-13.log:22, lesson-14.log:21: tracked logs of the Phase 5 lessons record real answer content of their lessons (the graded multiple-choice letters and the fill-in answers in 11-13; answer fragments of the direction and apply items in 14). Rationale: test-strategy.md 3.8 and spec.md (the log rule and F at spec line 208) require every track log to hold labels, counts, hashes, lesson numbers and file paths only, with no lesson text and no node id. The repository is public and Option A keeps the real packages out of the tracked tree until publication, so answer key content in a tracked log leaks the same data the card walls off. Verified by direct read of the four logs (content intentionally not reproduced in this artifact); the logs of lessons 2 to 10 hold no fact-check content, so the breach was introduced by the Phase 5 lesson tasks. Fix before closeout: rewrite the four fact-check lines to labels-only and land the redaction in the same pass. Independent confirmation of review-a F2."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] dashboard/scripts/print/make-science-lessons-pdf.ts:194-215: readOrderPackages loads every *.json of --packages with no sNN.json name check and no file-number/meta agreement check, unlike planBatch at :140-174. Verified with synthetic fixtures under /tmp/opencode/sci-review-b: a folder of packages named q1/q2/q3.json passes '--packages --order' with exit 0 and indicator_order_result: pass, and a file s02.json with meta.lesson_number 5 prints 'lesson: 5 indicator_order: ok'. Rationale: row B5's identity protection does not extend to the order gate, so INDICATOR_ORDER can pass on a folder that is not the sNN convention and proves less than its control claims. The real workflow uses the controlled handoff folder, so exposure is operator error, not an external attacker; still, the order mode should enforce the same identity rule as plan mode (same defect as review-a F7).",
+    "F3 [Nit] dashboard/scripts/print/make-science-lessons-pdf.ts:88-90: parseArgs silently accepts --dry-run together with --order and the order check runs anyway (verified: exit 0). The usage text says the check mode takes --packages and --order only. Same observation as review-c F4.",
+    "F4 [Nit] dashboard/scripts/print/make-science-lessons-pdf.ts:182-187: readOrderEntries reads the whole order file with no size limit, unlike package reads, which a 1 MiB cap guards (dashboard/lib/science/package.ts:92). A pathological order file can exhaust memory in this local CLI.",
+    "F5 [Nit] dashboard/scripts/print/make-science-lessons-pdf.ts:313 and :352: the dry-run plan lines and the real-run summary line print the user-supplied --packages/--out paths through raw console.log, while every error path passes through asciiOnly (:61). A non-ASCII path echoes non-ASCII to the terminal. No lesson data can reach these lines; only paths.",
+    "F6 [Nit] dashboard/scripts/print/make-science-lessons-pdf.ts:118-122 and dashboard/scripts/print/science-look-inputs.ts:80-84: the output check resolves '<out>/plan.pdf' or '<out>/page-1.png' only; the actual PDF/X target and the page-<n>.png images are not re-resolved, and make-pdfx.ts holds no checkOutputPath call. A pre-existing symlink planted at an exact output file name inside an approved --out folder would be followed by Ghostscript or pdftoppm. The Chrome single-lesson path re-checks its own --out (make-science-lesson-pdf.ts:118). Local and low severity; noted for hardening."
+  ],
+  "evidence": [
+    "HEAD provenance: git rev-parse HEAD prints 42d050730d10f5f61e86399fd2cce8cde46398bf; phase bases P1 e077ab8a, P2 74bb6f51, P3 940d9a80, P4 d438643b, P5 c2eedb43 (plan.md headings).",
+    "Targeted gate through the heavy wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=3000 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/science-lesson-batch.test.ts __tests__/science-look-v2.test.ts __tests__/science-render.test.ts --maxWorkers=1' -> 3 test files passed, 55 tests passed, 0 failed.",
+    "Release leak clause 1: git grep -n -I -e 'th-primary' -e 'sci\\.standard\\.' -e 'sci-th-primary-2026' 42d05073 -- . ':(exclude)measure' prints nothing (exit 1).",
+    "Node-id pattern over the track folder: git grep -n -I -E '\\bsci\\.[a-z0-9-]+\\.[a-z0-9-]+' 42d05073 -- measure/tracks/science_p3_book1_lessons_2_14_20261205 prints nothing; track_files 4.",
+    "Node-id pattern over the runs folder of this track: one hit, mid-red-p1-e077ab8a.log line 54, the documented MB11 probe token (shape SEG.SEG.SEG, 19 chars, redacted); no real node id anywhere under measure/runs/<this track>.",
+    "Tracked-artifact probe: git ls-files | grep -ciE '(^|/)s[0-9]{2}\\.json$|(^|/)slots/s[0-9]{2}\\.txt$|Science-Advantage-P3-Book-1|p3-indicator-order' prints 0.",
+    "Thai: git grep -cP '[\\x{0E00}-\\x{0E7F}]' 42d05073 over the track folder, the runs folder, the two new scripts, dashboard/lib/science, the science partials and the three science test files exits 1 (0 hits); the working-tree files I opened each printed 0.",
+    "Log and look-check text sampling (lengths only): lesson logs 02/08/14 max line 216/242/510 chars (the 510-char line is the PRINT_COMPILE label line); look checks 2/8/14 max line 308/214/259; quoted strings longer than 25 chars exist only in lesson logs 11-14 and are fixed product frames, not lesson content; look checks 4 and 5 quote one 7-8 char label word each.",
+    "F1 proof: lesson-11.log:20, lesson-12.log:20, lesson-13.log:22 each hold one fact-check line with graded answer letters and fill answers; lesson-14.log:21 holds answer fragments; lesson-02.log through lesson-10.log hold no fact-check content (grep count 0).",
+    "--order experiments (synthetic packages from the frozen fixtures, scratch under /tmp/opencode/sci-review-b): matching order file exits 0 with three indicator_order: ok; an order file that is a directory exits 2; a non-package JSON in the folder exits 2 with 'bad_package' and zod paths/codes only; '--order ... --out' exits 2 with usage; '--order ... --dry-run' runs silently (F3).",
+    "F2 proof: a folder of three valid synthetic packages renamed q1/q2/q3.json passes the order check exit 0 'indicator_order_result: pass'; a file s02.json with meta.lesson_number 5 prints 'lesson: 5 indicator_order: ok'.",
+    "Output containment (dry-run, writes nothing): --out inside the repository exits 2 'inside the repository'; --out as a symlink to a repository folder exits 2 ('cannot be resolved' when the target is missing, 'inside the repository' when it exists); --out with a '..' climb into the repository exits 2; --out at a sibling folder with the same name prefix is allowed (exit 0, dry-run wrote nothing). Same refusals verified for science-look-inputs.ts.",
+    "Error hygiene: a package with non-ASCII unknown keys and values fails with a message of zod paths and codes only and 0 non-ASCII output lines; a package file named with a non-ASCII character prints 's0?.json' (ASCII filter); a malformed JSON prints 'bad_json: the package file is not JSON.'; all error exits are 2.",
+    "Check mode writes nothing: the packages folder listing is byte-identical before and after a passing --order run; the code path of runOrderCheck spawns nothing.",
+    "Render data flow: no triple-stache in dashboard/templates/partials/science or dashboard/lib/science at 42d05073; bilingual.html prints {{th}}/{{en}}; no img, src= or url( in the science partials; styles.ts holds no url(, no http, no @import; answer-key.html is neither registered by renderScienceLesson (render.ts:123) nor referenced by shell.html; the shell prints brand, lesson number and title only; the document title passes through escapeHtml (render.ts:158).",
+    "External tools run as argument arrays, no shell: make-science-lessons-pdf.ts:269 and :283, science-look-inputs.ts:92 and :109, make-pdfx.ts:40/:57/:165/:180 all use spawnSync with an argument list; science-look-inputs.ts:63 rejects a positional PDF path starting with '-'.",
+    "A2: no publish gate exists in this card; the publication task stays open and no role pushes (test-strategy.md 3.13 A2 row and tracks.md board line).",
+    "A6: the tracks.md board row claims the real packages stay outside the public repository; that remains true, but the Phase 5 log headers claim 'no lesson text', contradicted by F1 (same contradiction as review-a F2)."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --stat e077ab8a 42d05073 -- dashboard",
+    "git grep -n -I -e 'th-primary' -e 'sci.standard.' -e 'sci-th-primary-2026' 42d05073 -- . ':(exclude)measure'",
+    "git grep -n -I -E '\\\\bsci\\\\.[a-z0-9-]+\\\\.[a-z0-9-]+' 42d05073 -- measure/tracks/science_p3_book1_lessons_2_14_20261205",
+    "git ls-files | grep -ciE '(^|/)s[0-9]{2}\\\\.json$|(^|/)slots/s[0-9]{2}\\\\.txt$|Science-Advantage-P3-Book-1|p3-indicator-order'",
+    "git grep -cP '[\\\\x{0E00}-\\\\x{0E7F}]' 42d05073 -- measure/runs/science_p3_book1_lessons_2_14_20261205 measure/tracks/science_p3_book1_lessons_2_14_20261205 dashboard/scripts/print/make-science-lessons-pdf.ts dashboard/scripts/print/science-look-inputs.ts dashboard/lib/science dashboard/templates/partials/science dashboard/__tests__/science-lesson-batch.test.ts dashboard/__tests__/science-look-v2.test.ts dashboard/__tests__/science-render.test.ts",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=3000 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/science-lesson-batch.test.ts __tests__/science-look-v2.test.ts __tests__/science-render.test.ts --maxWorkers=1'",
+    "scratch probes under /tmp/opencode/sci-review-b with npx tsx scripts/print/make-science-lessons-pdf.ts and scripts/print/science-look-inputs.ts (order ok/mismatch/repeated/missing, directory order file, non-package JSON, --out containment direct/symlink/dotdot/sibling, non-ASCII package and file name, malformed JSON, misnamed and renamed package folders, before/after folder listings)",
+    "wc -L over lesson-02/08/14.log and look-check-lesson-2/8/14.md",
+    "git grep -n '{{{' 42d05073 -- dashboard/templates/partials/science/ dashboard/lib/science/",
+    "git grep -n 'src=\\|<img\\|url(' 42d05073 -- dashboard/templates/partials/science/"
+  ],
+  "changed_files": [
+    "dashboard/scripts/print/make-science-lessons-pdf.ts",
+    "dashboard/scripts/print/science-look-inputs.ts",
+    "dashboard/lib/science/render.ts",
+    "dashboard/lib/science/styles.ts",
+    "dashboard/templates/partials/science/shell.html",
+    "dashboard/templates/partials/science/picture.html",
+    "dashboard/__tests__/science-lesson-batch.test.ts",
+    "dashboard/__tests__/science-look-v2.test.ts",
+    "dashboard/__tests__/science-render.test.ts",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-11.log (F1 content)",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-12.log (F1 content)",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-13.log (F1 content)",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-14.log (F1 content)"
+  ],
+  "test_strategy_violations": [
+    "The per-lesson log rule of test-strategy.md 3.8 ('The log holds no lesson text and no node id') has no guard and no control; the Phase 5 lesson tasks wrote answer content into four logs and no gate tripped. The RELEASE_LEAK_CHECK greps cover release ids and node-id grammar only, not generic lesson text. See blocking finding F1."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The harness, order check, path containment and render escaping behave per spec in normal and hostile probes (scratch runs under /tmp/opencode/sci-review-b), but the order mode omits the filename check (F2) and four logs breach the log-content rule (F1)."},
+    {"axis": "test_meaning", "score": 3, "evidence": "Refusal paths B4, B5, B9 and LV8-LV11 are real black-box tests with a mutant map, but no test guards the lesson-text log rule or the order-mode filename rule (F1, F2)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat e077ab8a 42d05073 -- dashboard shows the science change set is exactly the planned files; other files in the window belong to different tracks."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every claim carries a command result or a file:line, e.g. make-science-lessons-pdf.ts:194-215 for F2 and the 55-test heavy-run pass."}
+  ]
+}

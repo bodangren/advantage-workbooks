@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "track_base_sha": "9166eab4f2cd275c3cd52b66e7d913c394e63282",
+  "role_base_sha": "6e4fbde4ba177c12149a888750c707b40a90a566",
+  "audited_head_sha": "a26415c7f33d6fee7fbda5ce662e4564882f2b55",
+  "summary": "Delta re-audit PASS at HEAD a26415c7. The first audit (final-acceptance-6e4fbde4.json) failed on F1 (Blocker) with F2 and F7 (Major). F1 is fixed: my copy scan finds 0 lines with a 6-word shared run over 89 text files, and the residual line of jr-green-p3-lesson5-6069bf63.log is label-only now. F2 is fixed: the three claim phrases in the untracked content artifacts are labels, and the five reviewer JSON files keep the same status, counts and finding ids. F7 is fixed: plan.md holds the [b] line 'Lesson 12 model check' with the owner deferred:public Task R2hqbW5pYmI1YUxKRU52Sw, no [~] or [ ] task remains, and 34 [x] tasks carry a sha. F10 (lesson-09.log fact line) is fixed too. The delta from 6e4fbde4 is 5 files under measure/ and nothing under dashboard/, so every code, test, package and PDF result of the first audit still holds. 4 Majors (F3 to F6) and 6 Nits remain as non-blocking debt. Judgement on the known gaps is unchanged: F-09 and N2-D4 are not unmet criteria.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F3 [Major] spec.md known gap (a), the step subtitle (review C F2, look finding F-09): the 15 pt rule exists (dashboard/lib/science/styles.ts:84-89) and LV2 pins it, but no partial prints a subtitle. Rationale: the acceptance criterion asks the Science CSS to hold the rule, the shape holds no subtitle field, and the look contract set excludes the 12 step partials. Not an unmet criterion. Debt row 48 item (2) holds it. Unchanged since the first audit.",
+    "F4 [Major] spec.md known gap (b), the badge colour (review A F6, review C F3): N2-D4 asks for the step colour on the top rule and the badge; the CSS (styles.ts:102-115 and 270-317) uses one badge colour and 12 distinct left borders. Rationale: the criteria ask for 12 different non-grey band colours, and that holds. N2-D4 is a design default. Debt row 48 item (2) holds it. Unchanged.",
+    "F5 [Major] print layout, lessons 3 (step 10), 9 (step 7) and 11 (step 7): the step badge and Thai title line end one page and the English title starts the next page. Rationale: test-strategy 4.3 names an orphan heading as non-blocking, the reprint look files record the three splits as rule 14 notes, and the PDFs on disk are unchanged. Debt row 48 holds the layout splits.",
+    "F6 [Major] dashboard/scripts/print/make-science-lessons-pdf.ts:194-215 (readOrderPackages): the order check accepts any JSON file name and omits the file-number check of the print plan (F-V1). Rationale: the real folder holds matching numbers, so INDICATOR_ORDER is honest today; the code is unchanged since the first audit. Debt row 48 item (3) holds it.",
+    "F8 [Nit] plan.md task lines: evidence lines cite test counts and the lesson task lines keep the pre-fix PDF and package hashes, page counts and slot counts of lessons 2, 3, 6, 7, 11, 12 and 14 with no 'superseded' note. Rationale: closeout.md section 3 holds the final hashes (re-checked in this audit: 14 of 14 PDFs and 14 of 14 packages equal).",
+    "F9 [Nit] look-check-lesson-12.md lists 10 pages (pre-fix) while the final PDF holds 11, and the file is not marked superseded; the reprint look files hold 3 of the 5 note rules. Rationale: the reprint file covers lesson 12 with 11 pages, so the criterion is met through it.",
+    "F11 [Nit] registry and metadata lag: metadata.json holds actual_tasks 3 against 34 [x] task lines (plus 1 [b] line), and measure/tracks.md still says the new look comes first. Rationale: the closeout owner updates both; no overstatement is claimed.",
+    "F12 [Nit] lessons 1 (2 of 3 items) and 14 (1 of 3 items), step 11: the model answer repeats a sentence of the reading article word for word. Rationale: a copy task, not a key leak; the printed PDFs hold no answer reference text.",
+    "F13 [Nit] dashboard/__tests__/science-look-title.test.ts landed in the same commit as its fix (5edcb967), so git shows no failing state. Rationale: the fix log records 14 against 18 and my first-audit cascade on the code of 42d05073 reproduced it.",
+    "F14 [Nit] two out-of-scope observations: the archived file measure/archive/science_p3_look_20261205/look-conventions.md (an earlier card) holds the real title of lesson 1, and measure/runs/science_p3_book1_lessons_2_14_20261205/mid-red-p1-e077ab8a.log:54 holds a synthetic probe id (0 hits in the real snapshot). Rationale: neither is a real node id of this track; the PM owns the first file."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD -> a26415c7f33d6fee7fbda5ce662e4564882f2b55. The commits after the first audit head 6e4fbde4 are a3e50f72 (measure(fix): strict scrub of text shared with the packages) and a26415c7 (measure(records): strict scrub commit sha in plan and closeout). 6e4fbde4 and every base of the first audit are ancestors of HEAD. The light card has no phase-acceptance results by its own rule.",
+    "Delta path-diff: git diff --name-only 6e4fbde4 HEAD -> 5 files, all under measure/: runs/<track>/closeout.md, runs/<track>/jr-green-p3-lesson5-6069bf63.log, runs/<track>/jr-green-p5-scrub3-6e4fbde4.log, runs/<track>/lesson-09.log, tracks/<track>/plan.md. These are the plan file and evidence files of the track, so the later commits are covered. git diff --stat 6e4fbde4 HEAD -- dashboard -> empty (no change to code, tests, partials or CSS). git diff --stat 5edcb967 HEAD -- dashboard -> empty.",
+    "Carried by reference from final-acceptance-6e4fbde4.json (still valid because dashboard/ has no delta): the Red byte rule, the schema guard and the look contract guard, the targeted vitest gate (4 files, 58 tests, 0 skipped, exit 0), tsc exit 0, lint equal to the base list (6 problems), the title proof (14 pt at 42d05073, 18 pt at HEAD, bbox ratio 1.30), PACKAGE_CHECK x14, INDICATOR_ORDER 14 of 14, make-pdfx --check x14, the PDF label audit x14, the page images of lessons 3, 9 and 11, the reprint look files, and the content spot check of 8 lessons. They were not rerun, because no code, package or PDF changed.",
+    "Hash pass in one script against closeout.md section 3: 14 of 14 PDF sha256 equal and 14 of 14 package sha256 equal; the internal package, topics and slots folders hold 0 Thai code points over 30 files.",
+    "F1 check (my own copy scan, the method of the first audit): 5-word shingles became 6-word runs of every string of the 14 current packages and the 7 pre-fix backups, tested against 89 text files (tracked and untracked: the runs folder, the track notes, measure/tech-debt.md, measure/lessons-learned.md). 6-word runs: 0 lines with a shared run, 0 frame-only, 0 non-frame. 5-word runs: 5 lines, all fixed frames (the run appears in 3 or more packages). 4-word runs (sensitivity): 25 lines, 12 frames and 13 short generic phrases (a release process-term name, rule sentences of the plan and test-strategy, the book title); I read 6 of them again and judged them generic, and the first audit judged the other 7. jr-green-p3-lesson5-6069bf63.log:26 now holds a label-only pass line, and lesson-09.log:23 holds 'Fact verdict item 1'. No lesson text is printed in this result.",
+    "F2 check: the five reviewer JSON files load with the same status, counts and finding ids as the first read: review-a fail 2 and 6 (F1-F2; F3-F8), review-b fail 1 and 5 (F1; F2-F6), review-c fail 1 and 3 (F1; F2-F4), review-content-a pass 0 and 12 (F1-F12), review-content-b pass 0 and 14 (F1-F14). Content-a F2 and F3 and content-b F3 now read as labels (lesson, step, field path, defect class). A grep for the old claim fragments across the card prints only two process phrases of a Red log ('without touching the Red files'). Thai code points in all card files: 0. The ten artifacts are still untracked.",
+    "F7 check: plan.md line 305 is '- [b] Task: Lesson 12 model check. ... Owner: deferred:public Task R2hqbW5pYmI1YUxKRU52Sw. Source: review-content-b-42d05073.json (CB-F5).' and sits after the closeout task, at the end of Phase 5. Counts: 34 [x] task lines, 1 [b] task line, 0 [~] or [ ] task lines. Every [x] task line carries a 7+ hex sha on its first line, and every sha resolves with git cat-file -e.",
+    "Claim check: closeout.md lines 39 and 85 and plan.md lines 295 and 301 now say that the strict scan of commit a3e50f72 finished the scrub and that c070f935 was the first pass that left one log line. a3e50f72 is a commit (git cat-file -t -> commit) with the subject 'measure(fix): science P3 strict scrub of text shared with the packages' and 5 files under measure/. a26415c7 only writes that sha into the claims (3 files).",
+    "Guards at HEAD a26415c7: THAI_GREP -> exit 1, no output; control -c on primary_template.html -> 1. RELEASE_LEAK_CHECK clause 1 -> exit 1, no output; git ls-files -- content/science content-internal -> 0 lines; track_files: 4; clause 2 -> exit 1, no output; control -> 6. Node-id pattern over the tracked runs folder -> 1 line, the synthetic probe id of mid-red-p1-e077ab8a.log:54 (F14, 0 snapshot hits). The git ls-files leak probe for packages, slot lists, PDFs and the order file -> 0. git branch -r --contains 00592306 -> empty (nothing pushed).",
+    "Gate state: no code changed, so the targeted gate, tsc and lint are unchanged and were not rerun. The full suite stays with the orchestrator gate (cited from the first audit: exit 0, 254 files, 4594 tests at 5edcb967). measure/doctor.sh does not exist; tests/*.sh does not exist (A9 not applicable). A5: the one false claim of the first audit is corrected. A6: no overstatement.",
+    "The first result files final-acceptance-6e4fbde4.json and .log are unchanged (the JSON still loads with status fail, 1 blocking, 13 non-blocking)."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline -n 4; git diff --name-only 6e4fbde4 HEAD; git diff --stat 6e4fbde4 HEAD -- dashboard; git diff --stat 5edcb967 HEAD -- dashboard",
+    "python3 -I scratch script (no file written): sha256 of 14 PDFs and 14 packages against closeout.md section 3",
+    "git ls-files (tracked) plus git ls-files --others --exclude-standard (untracked) piped into a python3 -I scratch copy scan at 6, 5 and 4 words over 89 files against 21 package files",
+    "python3 -I: json.load of the five reviewer artifacts, status, counts and finding ids; print of the three reworded findings",
+    "grep over the card for the old claim fragments, Thai code points and the node-id pattern",
+    "grep and git cat-file over plan.md: [x], [b], [~] and [ ] task lines, first-line shas and their resolution; git diff 6e4fbde4 HEAD on plan.md and closeout.md",
+    "git cat-file -t a3e50f72; git log -1 a3e50f72; git show --stat a3e50f72; git show --stat a26415c7",
+    "THAI_GREP, RELEASE_LEAK_CHECK clauses 1 and 2 with controls, leak probe, git branch -r --contains 00592306",
+    "sha256sum and json.load of the first result files"
+  ],
+  "changed_files": [
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/final-acceptance-a26415c7.json",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/final-acceptance-a26415c7.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "No code changed since 5edcb967 (git diff --stat 5edcb967 HEAD -- dashboard is empty), and the first-audit proofs hold: title 18 pt in dashboard/lib/science/styles.ts:80-83 and 14 of 14 PDFs equal their closeout hashes; the gap is edge layout (F5)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The 4 science test files gave 58 passed and 0 skipped in the first audit and none changed in the delta; LV4 and LV5 read only the first hex of each band rule, and N2-D4 has no pinning row."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The delta of a3e50f72 and a26415c7 holds 5 files under measure/ and nothing under dashboard/, and each changed line maps to F1, F2, F7 or F10."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The 0-copies claim now holds: my 6-word scan over 89 files prints 0 hits and the claims name a3e50f72; the lesson task lines still keep pre-fix hashes without a superseded note (F8)."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Its F2 (lesson text copied into logs) was real, and the strict scrub plus my 6-word rescan (0 hits) now closes it; the artifact still loads as fail with 2 and 6 findings."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "kimi-code-plan-cn/kimi-for-coding",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Its F1 Blocker (answer content in logs) is the same class and is now closed; its F2 still matches readOrderPackages at make-science-lessons-pdf.ts:194-215 (open as F6)."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Its F1 Blocker (title at 14 pt) reproduced in my first-audit cascade and is fixed in 5edcb967, with no dashboard change in the delta."
+    },
+    {
+      "reviewer_role": "review-content-a",
+      "reviewer_route": "unknown",
+      "agreed": false,
+      "score": 3,
+      "evidence": "Its F2 and F3 findings were real and are fixed in the packages, and now read as labels; status pass with 0 blocking still conflicts with spec F15."
+    },
+    {
+      "reviewer_role": "review-content-b",
+      "reviewer_route": "unknown",
+      "agreed": false,
+      "score": 4,
+      "evidence": "Its F1 to F5 were real and are fixed, and its F3 now reads as a label; it named the conflict with spec F15 in its summary, but status pass with 0 blocking still conflicts with F15."
+    }
+  ]
+}

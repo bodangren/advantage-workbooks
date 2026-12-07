@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "status": "fail",
+  "summary": "Final acceptance FAIL at HEAD 6e4fbde4 on 1 Blocker. The code, the 14 packages and the 14 PDFs pass every check I ran. One tracked log (jr-green-p3-lesson5-6069bf63.log line 26) still copies lesson 5 text, so the claim '0 copies after the scrub' in plan.md and closeout.md is false for that line. The fix is one line plus a rescan. Judgement on the two known gaps: F-09 (no printed step subtitle) and N2-D4 (one badge colour) are not unmet acceptance criteria; both are Major and already sit in debt row 48.",
+  "blocking_findings": [
+    "F1 [Blocker] measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p3-lesson5-6069bf63.log:26: This tracked log restates the lesson 5 article facts in one 68-word fact-check line. My copy scan finds 12 non-frame 4-word and 5-word runs shared with the lesson 5 package. The scrub commit c070f935 changed the sibling logs of lessons 3, 4 and 6 but not this file. Rationale: Review A F2 and Review B F1 blocked the card on this class, and the publication rule with spec (g) keeps lesson text out of tracked files. The claims 'scrubbed at commit c070f935' (closeout.md:39) and 'the review pass closed at the scrub commit' (plan.md, Phase 5 verification task) are false for this line (anti-pattern A5). Fix: replace line 26 with a label-only line, rerun the copy scan, and fix the same class in F2 before the closeout commit."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] measure/runs/science_p3_book1_lessons_2_14_20261205/review-content-a-42d05073.json (findings F2 and F3) and review-content-b-42d05073.json (finding F3): these untracked artifacts quote claims of the pre-fix lesson text of lessons 6, 7 and 14 in short phrases. The closeout will commit them. Rationale: the same publication rule as F1. Reword these findings to labels (lesson, step, field path) before the closeout commits the five artifacts.",
+    "F3 [Major] spec.md known gap (a), the step subtitle (review C F2, look finding F-09): the 15 pt rule exists (dashboard/lib/science/styles.ts:84-89) and LV2 pins it, but no partial prints a subtitle. Rationale: the acceptance criterion says the Science CSS holds the step subtitle at 15 pt; it does not say a subtitle prints. The Science shape holds no subtitle field, spec open question 12 adds no field or partial, and the look contract set (4 files) excludes the 12 step partials. Not an unmet criterion. Debt row 48 item (2) holds it.",
+    "F4 [Major] spec.md known gap (b), the badge colour (review A F6, review C F3): test-strategy N2-D4 asks for the step colour on the top rule and the badge. The CSS (styles.ts:102-115 and 270-317) uses one badge colour and 12 distinct left borders. Rationale: the acceptance criteria ask for 12 different non-grey band colours. That holds (12 distinct hex values, LV4 and LV5 read the first hex of each data-step-id rule). N2-D4 is a design default, not a criterion. Three step pairs read near alike (look note F-10). Debt row 48 item (2) holds it.",
+    "F5 [Major] print layout, lessons 3 (step 10), 9 (step 7) and 11 (step 7): the step badge and Thai title line sit at the foot of one page and the English title starts the next page. Rationale: seen in the page images and in a pdftotext scan of all 14 PDFs. The reprint look files record them as rule 14 notes L03-05, L09-03 and L11-02. test-strategy 4.3 names an orphan heading as non-blocking. The h2 keeps break-after: avoid but Paged.js still splits its two spans. Debt row 48 holds the layout splits.",
+    "F6 [Major] dashboard/scripts/print/make-science-lessons-pdf.ts:194-215 (readOrderPackages): the order check accepts any JSON file name and omits the file-number check of the print plan (F-V1; review A F7, review B F2, review C F4). Rationale: the real folder holds matching numbers, so INDICATOR_ORDER is honest today (14 of 14 ok). A Red row must pin the file number to the lesson number. Debt row 48 item (3) holds it.",
+    "F7 [Major] lesson 12, steps 5 to 6 (review content B F5): the fix names the LED terminals and the turn direction, but the procedure was never run on the physical model. Rationale: the reviewer asked for a check on the physical model before the print. closeout.md:94 and the debt row record it, but plan.md holds no [b] line with an owner. Add a [b] line with an owner before the print.",
+    "F8 [Nit] plan.md task lines: evidence lines cite test counts (for example 13, 42, 55, 58 and 4591 tests) and the lesson task lines keep the pre-fix PDF and package hashes, page counts and slot counts of lessons 2, 3, 6, 7, 11, 12 and 14 with no 'superseded' note. Rationale: the gate rows pin no count and closeout.md holds the final hashes, but a reader of a lesson line gets the old value. Add a superseded note or point each line to closeout.md section 3.",
+    "F9 [Nit] look-check-lesson-12.md and the reprint look files: the file of lesson 12 lists 10 pages (pre-fix) while the final PDF holds 11, and the file is not marked superseded (only look-check-lesson-13.md mentions it). The reprint files list the 3 sets of pages correctly but say rules 15 and 16 are not counted, so they hold 3 of the 5 note rules. Rationale: the verification log section 5 names the supersede rule, so the criterion is met through the reprint file.",
+    "F10 [Nit] measure/runs/science_p3_book1_lessons_2_14_20261205/lesson-09.log:22: a 6-word fact verdict line restates a generic lesson sentence. Rationale: the same class as F1 but short and generic, and the verification log section 10 left that class alone. Scrub it with F1 for one consistent rule.",
+    "F11 [Nit] registry and metadata lag: metadata.json holds actual_tasks 3 against 34 [x] task lines, and measure/tracks.md line 135 still says the new look comes first. Rationale: A6 finds no overstatement and no adversarial state is claimed; the closeout owner updates both. This role does not edit them.",
+    "F12 [Nit] lessons 1 (2 of 3 items) and 14 (1 of 3 items), step 11: the model answer repeats a sentence of the reading article word for word, so the printed article already holds the model. Rationale: I confirmed that no answer reference text prints from the answer fields (marker count equals slots minus 5 in all 14 PDFs); this is a copy task, not a key leak.",
+    "F13 [Nit] dashboard/__tests__/science-look-title.test.ts: the test landed in the same commit as the fix (5edcb967), so git history shows no failing state. Rationale: the fix log records 14 against 18 at the role base, and my independent cascade on the code of 42d05073 gives 14 pt and on HEAD gives 18 pt, so the test fails first.",
+    "F14 [Nit] two out-of-scope observations: the archived file measure/archive/science_p3_look_20261205/look-conventions.md (an earlier card) holds the real title of lesson 1, and measure/runs/science_p3_book1_lessons_2_14_20261205/mid-red-p1-e077ab8a.log:54 holds a synthetic probe id (0 hits in the real snapshot). Rationale: neither is a real node id of this track; the PM owns the first file."
+  ],
+  "evidence": [
+    "git rev-parse HEAD -> 6e4fbde4ba177c12149a888750c707b40a90a566 (the audited HEAD). git rev-parse 00592306^ -> 9166eab4f2cd275c3cd52b66e7d913c394e63282 (track base). git merge-base --is-ancestor exit 0 for 9166eab4, e077ab8a, 74bb6f51, 940d9a80, d438643b, c2eedb43, 42d05073, 5edcb967, c070f935 and c4a2d718 against HEAD. The light card has no phase-acceptance results by its own rule, and the audited HEAD equals the current HEAD, so no later commit needs a path-diff cover.",
+    "git diff --name-only 42d05073 HEAD -- dashboard -> dashboard/__tests__/science-look-title.test.ts and dashboard/lib/science/styles.ts only (the C-F1 fix 5edcb967: one 7-line CSS rule plus the new test). git diff --stat 5edcb967 HEAD -- dashboard -> empty (no code change after the full-suite run of the fix log).",
+    "Red byte rule: git diff --stat e4de66d2 HEAD -- dashboard/__tests__/science-lesson-batch.test.ts -> 123 insertions and 3 deletions; the 3 deleted lines are header comments, and the file last changed in 0b7163fa (Red round 2 adds B8 and B9). git diff --stat 0b7163fa HEAD on that file -> empty. git diff --stat 236ab8ef HEAD -- science-look-v2.test.ts science-render.test.ts science-lesson-batch.test.ts fixtures/science-fixtures.ts -> empty. The render test diff since the track base touches only RN3, RN5, RN6, RN7, RN8 and the RN14 tail (the 10 amended rows named in plan.md).",
+    "git diff --name-only 74bb6f51 HEAD -- workbook-schema.ts package.ts checks.ts release.ts check-science-package.ts -> empty. git diff --stat 74bb6f51 HEAD -- dashboard -> exactly 9 files: styles.ts, render.ts, shell.html, picture.html, make-science-lessons-pdf.ts, and the tests science-lesson-batch, science-look-title, science-look-v2, science-render. LOOK_CONTRACT_GUARD -> 4 changed files (styles.ts, render.ts, picture.html, shell.html). answer-key.ts and answer-key.html: no diff since 74bb6f51. The control (git diff --name-only e077ab8a HEAD -- styles.ts) prints 1.",
+    "plan.md: 34 [x] task lines, each with a 7+ hex sha on its first line, and every sha resolves with git cat-file -e. No [~], [ ] or [b] task line remains. The archive step is a sub-bullet with owner deferred:public Task R2hqbW5pYmI1YUxKRU52Sw (on purpose, not a finding).",
+    "THAI_GREP at HEAD (exact plan text) -> exit 1, no output; control -c on dashboard/templates/primary_template.html -> 1. Thai count over the internal package, topics and slots folders -> 0 over 30 files; 0 Thai code points in measure/runs of this track.",
+    "RELEASE_LEAK_CHECK clause 1 -> exit 1, no output; git ls-files -- content/science content-internal -> 0 lines; track_files: 4; clause 2 -> exit 1, no output; control -c on the archived lesson 1 spec -> 6. git ls-files probe for packages, slot lists, PDFs and the order file -> 0. git grep for the 14 real lesson titles at HEAD -> 0 tracked files of this track (1 hit in an archived file of an earlier card, see F14). git branch -r --contains 00592306 -> empty (nothing pushed).",
+    "Heavy-run vitest (science-lesson-batch, science-look-v2, science-render, science-look-title; --maxWorkers=1; CI=true) -> exit 0, 4 test files passed, 58 tests passed, 0 skipped. npx tsc --noEmit -> exit 0. npm run lint -> 6 problems (2 errors, 4 warnings), 4 files, equal to the base list; scoped eslint --max-warnings 0 over 5 paths -> exit 0. Full suite not run (the brief reserves it for the orchestrator gate); the fix log reports exit 0, 254 files, 4594 tests at 5edcb967, and no dashboard code changed after that commit.",
+    "Title fix proof: a scratch cascade (tsx --eval, no file written, code of 42d05073 read with git show) over the rendered synthetic lesson gives title spans 14 pt at 42d05073 and 18 pt at HEAD; the badge stays 14 pt and the body stays 14 pt. The new test asserts 18, so it fails on 42d05073. Print proof: pdftotext -bbox on lessons 2, 3, 8, 11 and 14 gives a step 1 title word height of 20.18 against a body median of 15.46 (ratio 1.30, expected 1.29 for 18 over 14).",
+    "PACKAGE_CHECK for lessons 1 to 14, one script, one wrapper, set -eo pipefail -> exit 0 each: steps 12, unknown_ids 0, thai_chars 0, fails 0, warns 0, result pass; slots 88, 87, 88, 87, 87, 89, 87, 87, 87, 86, 88, 91, 87, 88. Slot file line counts equal the slots labels. INDICATOR_ORDER -> exit 0, 14 of 14 'indicator_order: ok', 'indicator_order_result: pass'. The topic list holds 13 lines; the order file holds 25 lines.",
+    "Package shape, 14 of 14: 12 step ids in order with the kinds english and inquiry as F2 holds, steps 5 and 6 carry kind open, steps 8 and 10 carry a model answer with text, 4 comprehension items with an answer option inside the options, every fill answer inside the word bank, 3 pictures with a forge_brief and no file key, no audio or media key.",
+    "PDFs, 14 of 14: make_pdfx --check -> 'All checks pass' for each; PDF/X-1a:2001; pages 11, 11, 11, 11, 11, 11, 11, 11, 10, 10, 10, 11, 10, 10; every page within 2 pt of 595.28 x 807.87; Type 3 fonts 0; the Title line holds 'Science Advantage'; 12 step markers numbered 1 to 12 in order (3 lessons have a heading split across a page break, see F5); answer key heading count 0; Thai code points 0; node id pattern 0; Picture label count 3; the [TH: marker count equals the package slot count minus 5; sha256 of every PDF and every package equals closeout.md section 3; none is tracked.",
+    "Page images of lessons 3, 9 and 11 at 110 dpi (12 pages, ~/.cache/sci-final-look/) were viewed: the step title is clearly larger than the body, the 12 band colours differ, every picture box carries its Picture label with the caption below, no answer key, no clipped text, no blank page. Some pages hold large empty areas (look notes).",
+    "Reprint look files: look-check-reprint-lessons-1-5.md, -6-10.md and -11-14.md hold page rows equal to the final page count of each of the 14 lessons (11 rows for 1 to 8 and 12; 10 for 9, 10, 11, 13, 14), blocking_open 0, rules 9 and 10 'not applicable'. They record the heading splits of F5 (L03-05, L09-03, L11-02).",
+    "Content spot check from the real packages against the release rows: lesson 6 (heat and cool changes of materials), lesson 11 (examples of energy changes) and lesson 12 (generator working and energy sources), and also lessons 2, 3, 7 and 14: no statement outside the row, no false statement, each Check item has one correct option, the record tables hold the columns the procedures ask for. The removed claims of the review are gone. Only the physical LED check of lesson 12 stays open (F7).",
+    "Copy scan (scratch script, no file written): 5-word shingles of every string of the 14 current packages and the 7 pre-fix backups against 86 files (80 tracked, 5 untracked reviewer artifacts, plus my own). 7 lines share a 5-word run: 6 are the book title, a process-term name or a fixed frame, and 1 is a copy (F1). A 3-word scan over lesson logs, look checks and role logs adds one short generic line (F10). The untracked content artifacts hold 3 claim phrases (F2).",
+    "debt and memory: measure/tech-debt.md 50 lines and measure/lessons-learned.md 50 lines, 0 Thai code points in each. measure/doctor.sh does not exist in this repository, so the project gates apply. tests/*.sh does not exist, so A9 is not applicable. A5: one false claim found (F1); A6: no overstatement (F11)."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 00592306^; git merge-base --is-ancestor <sha> HEAD (10 shas)",
+    "git diff --stat e4de66d2 HEAD -- dashboard/__tests__/science-lesson-batch.test.ts; git log --oneline -- that file; git diff --stat 0b7163fa HEAD -- that file",
+    "git diff --stat 236ab8ef HEAD -- science-look-v2.test.ts science-render.test.ts science-lesson-batch.test.ts fixtures/science-fixtures.ts",
+    "git diff --name-only 74bb6f51 HEAD -- <schema, package, checks, release, check-science-package>; git diff --stat 74bb6f51 HEAD -- dashboard",
+    "git diff --name-only 42d05073 HEAD -- dashboard; git diff --stat 5edcb967 HEAD -- dashboard",
+    "plan.md scan: grep of [x] task lines, 7+ hex sha test on each first line, git cat-file -e for each sha",
+    "THAI_GREP, RELEASE_LEAK_CHECK clauses 1 and 2 with controls, git ls-files leak probe, git grep -F for the 14 lesson titles",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=3000 bash heavy-run.sh -c 'cd dashboard && CI=true npx vitest run <4 science test files> --maxWorkers=1' -> exit 0, 58 passed",
+    "heavy-run.sh -c 'cd dashboard && npx tsc --noEmit' -> exit 0",
+    "heavy-run.sh -c 'cd dashboard && npm run lint ...; npx eslint --max-warnings 0 <5 paths>' -> 6 problems (base list); scoped exit 0",
+    "npx tsx --eval <scratch cascade over the rendered synthetic lesson with the CSS of 42d05073 and of HEAD> -> 14 pt and 18 pt",
+    "heavy-run.sh -c 'set -eo pipefail; ... check-science-package.ts s01..s14 --snapshot --release; make-science-lessons-pdf.ts --packages --order' -> exit 0",
+    "heavy-run.sh -c 'set -eo pipefail; ... make-pdfx.ts <pdf> --check' for lessons 1 to 14 -> All checks pass",
+    "python3 -I scratch scripts (no file written): PDF label audit with pdfinfo, pdffonts, pdftotext and pdftotext -bbox; hashes against closeout.md; package shape audit; copy scans",
+    "pdftoppm -r 110 -png of 12 pages of lessons 3, 9 and 11 into ~/.cache/sci-final-look/, then the read tool on each image",
+    "git branch -r --contains 00592306; git status --porcelain"
+  ],
+  "changed_files": [
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/final-acceptance-6e4fbde4.json",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/final-acceptance-6e4fbde4.log"
+  ],
+  "test_strategy_violations": [
+    "F1: the log rule of test-strategy 3.8 and 4.4 (labels only, no lesson text) is broken at measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p3-lesson5-6069bf63.log:26"
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "dashboard/lib/science/styles.ts:80-83 prints the title at 18 pt (cascade 14 pt at 42d05073, 18 pt at HEAD; PDF bbox ratio 1.30), and all 14 packages pass PACKAGE_CHECK and all 14 PDFs pass make-pdfx --check; the gap is edge layout (F5)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The 4 science test files give 58 passed, 0 skipped, and my scratch cascade reproduces the 14 against 18 failure of science-look-title.test.ts TL1; LV4 and LV5 read only the first hex of each band rule, and N2-D4 has no pinning row."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 74bb6f51 HEAD -- dashboard lists exactly the 5 planned product files plus 4 test files, and the schema, checker and key builder show no diff."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "The plan task lines carry shas, hashes and log paths that I re-checked, but the claim of 0 copies after the scrub (closeout.md:39) is false for jr-green-p3-lesson5-6069bf63.log:26 and the lesson lines keep pre-fix hashes."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Its F2 (lesson text copied into logs) class is real: my copy scan still finds one residual line, and its F6 (one badge colour) matches styles.ts:102-115."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "kimi-code-plan-cn/kimi-for-coding",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Its F1 Blocker (answer content in logs) is the same class that I confirmed, and its F2 matches readOrderPackages at make-science-lessons-pdf.ts:194-215; I did not rerun its synthetic probes."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Its F1 Blocker (title printed at 14 pt) reproduced exactly in my scratch cascade on the code of 42d05073, and the fixed PDFs show a title to body ratio of 1.30."
+    },
+    {
+      "reviewer_role": "review-content-a",
+      "reviewer_route": "unknown",
+      "agreed": false,
+      "score": 3,
+      "evidence": "Its findings are right (F2 and F3 were real and are fixed in the lesson 6 and lesson 7 packages), but status pass with 0 blocking conflicts with spec F15, which blocks a statement outside the row and a step pupils cannot do."
+    },
+    {
+      "reviewer_role": "review-content-b",
+      "reviewer_route": "unknown",
+      "agreed": false,
+      "score": 4,
+      "evidence": "Its F1 to F5 were real and are fixed in lessons 11, 12 and 14, and it named the conflict between its brief and spec F15 in its summary, but status pass with 0 blocking still conflicts with F15."
+    }
+  ]
+}

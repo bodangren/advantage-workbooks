@@ -1,0 +1,66 @@
+Final acceptance log: Science Advantage P3 Book 1, lessons 2 to 14
+Track: science_p3_book1_lessons_2_14_20261205
+Role: Measure final acceptance. Route: claude-agent/sonnet#xhigh (run_id 8799, family claude).
+Audited HEAD: 6e4fbde4ba177c12149a888750c707b40a90a566 (checked with git rev-parse HEAD at the start).
+Track base: 9166eab4 (parent of 00592306). Phase bases: e077ab8a, 74bb6f51, 940d9a80, d438643b, c2eedb43. All are ancestors of HEAD.
+This log holds labels, counts, hashes and paths only. It holds no lesson text, no node id and no Thai.
+No code, test, plan or doc was changed. No push. No question tool. No opencode or openchamber command.
+
+== 1. Verdict ==
+
+status: fail. One Blocker (F1). Result file: final-acceptance-6e4fbde4.json.
+F1: measure/runs/science_p3_book1_lessons_2_14_20261205/jr-green-p3-lesson5-6069bf63.log line 26 copies lesson 5 text (68 words, 12 non-frame shared runs).
+The scrub commit c070f935 did not touch that file. The claims of 0 copies (closeout.md line 39, plan.md Phase 5 verification) are false for that line.
+Fix: one label-only line, a rescan, and the F2 reword of the two untracked content artifacts before the closeout commits them.
+
+== 2. Known gaps judged ==
+
+- (a) Step subtitle (F-09): not an unmet criterion. The criterion asks the CSS to hold the 15 pt rule (styles.ts lines 84 to 89, pinned by LV2). The shape holds no subtitle field and the look contract set excludes the 12 step partials. Major, in debt row 48.
+- (b) Badge colour (N2-D4): not an unmet criterion. The criterion asks for 12 different non-grey band colours (12 distinct border colours, LV4 and LV5). N2-D4 is a design default. Major, in debt row 48.
+
+== 3. Gates and guards at HEAD (labels) ==
+
+| Check | Result |
+|---|---|
+| Targeted vitest, 4 science files, heavy-run, maxWorkers 1 | exit 0, 4 files, 58 tests, 0 skipped |
+| PROJECT_TSC | exit 0 |
+| PROJECT_LINT | 6 problems, 2 errors, 4 warnings, 4 files (equals the base list); scoped lint exit 0 |
+| PROJECT_TESTS (full suite) | not run here (the brief reserves it for the orchestrator); cited: exit 0, 254 files, 4594 tests at 5edcb967; no dashboard change since |
+| THAI_GREP | exit 1, no output; control 1; internal Thai count 0 over 30 files |
+| RELEASE_LEAK_CHECK | clause 1 exit 1; track_files 4; clause 2 exit 1; control 6 |
+| Leak probe (git ls-files) | 0 |
+| SCHEMA_DIFF_GUARD | 0 files; control 1 |
+| LOOK_CONTRACT_GUARD | 4 of 4 |
+| Red byte rule | prints nothing (the batch file changed only in 0b7163fa, rows B8 and B9) |
+| PACKAGE_CHECK x14 | exit 0, steps 12, unknown_ids 0, thai_chars 0, fails 0, warns 0 |
+| INDICATOR_ORDER | exit 0, 14 of 14 ok, pass |
+| make-pdfx --check x14 | All checks pass |
+| PDF labels x14 | size ok, Type 3 0, title ok, 12 step markers in order, key headings 0, Thai 0, node ids 0, markers = slots minus 5, sha256 = closeout.md |
+| Title proof | cascade 14 pt at 42d05073, 18 pt at HEAD; bbox ratio 1.30 |
+| Push check | no remote ref contains a track commit |
+
+== 4. Findings (by id; the text is in the result file) ==
+
+Blocker: F1. Major: F2, F3, F4, F5, F6, F7. Nit: F8 to F14.
+
+== 5. Dirty paths of other owners ==
+
+Not part of the track and not touched: measure/runs/primary_v2_look_20261020/*, video/storytime-song/scripts/render.mjs, dashboard/AGENTS.md, dashboard/raw.json, the root --help and -.png, and the other untracked run files.
+The five untracked reviewer artifacts are waiting for the closeout commit (see F2).
+
+== 6. Scratch work outside the repository ==
+
+~/.cache/sci-final-look/ holds 12 page images of lessons 3, 9 and 11. The cascade proof and the scans ran inline and wrote no file.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: fail
+track: science_p3_book1_lessons_2_14_20261205
+phase: track final
+commits: none
+tests_run: vitest 4 science files exit 0 (4 files, 58 tests, 0 skipped); tsc exit 0; lint 6 problems equal to base, scoped lint exit 0; PACKAGE_CHECK x14 exit 0 (0 fails, 0 warns); INDICATOR_ORDER 14 of 14 ok; make-pdfx --check x14 pass; THAI_GREP exit 1 (control 1); RELEASE_LEAK_CHECK exit 1 on both clauses (track_files 4, control 6); SCHEMA_DIFF_GUARD 0; LOOK_CONTRACT_GUARD 4 of 4; Red byte rule empty; title cascade 14 pt at 42d05073 and 18 pt at HEAD; PDF audit x14; copy scan (1 residual copy)
+files_changed: measure/runs/science_p3_book1_lessons_2_14_20261205/final-acceptance-6e4fbde4.json; measure/runs/science_p3_book1_lessons_2_14_20261205/final-acceptance-6e4fbde4.log
+plan_updates: none
+known_failures: F1 Blocker: jr-green-p3-lesson5-6069bf63.log line 26 copies lesson 5 text and the 0-copies claim is false for it; open nonblocking: F2 reviewer artifacts quote pre-fix claims (reword before the closeout commit), F3 no printed step subtitle, F4 one badge colour, F5 split step headings in lessons 3, 9 and 11, F6 order check file number, F7 lesson 12 physical LED check has no [b] owner line, F8 to F14 nits
+handoff: Orchestrator: fix F1 (replace line 26 of jr-green-p3-lesson5-6069bf63.log with a label-only line; consider lesson-09.log line 22 as F10), reword the lesson claim phrases in review-content-a-42d05073.json (F2, F3) and review-content-b-42d05073.json (F3) before the closeout commits the five artifacts, correct the 0-copies claims in closeout.md line 39 and the plan.md verification evidence if the rescan finds any other line, then rerun the copy scan and send this card back to final acceptance. No code change is needed: the product, the 14 packages and the 14 PDFs pass. Add a [b] line with an owner for the lesson 12 physical LED check (F7). The archive step stays open on purpose. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT

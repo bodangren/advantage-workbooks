@@ -1,0 +1,30 @@
+review-b (security) log for the review pass of science_p3_book1_lessons_2_14_20261205 at audited HEAD 42d050730d10f5f61e86399fd2cce8cde46398bf.
+
+Provenance: HEAD verified with git rev-parse HEAD (42d050730d10f5f61e86399fd2cce8cde46398bf). Phase bases from plan.md headings: P1 e077ab8a, P2 74bb6f51, P3 940d9a80, P4 d438643b, P5 c2eedb43. Audit window e077ab8a..42d05073 for dashboard; narrow security scope per test-strategy.md sections 1, 3, 5, 6, 7.
+
+Thai rule: the Thai filter ran first on every file opened; every opened file printed 0. No real package, snapshot, slot list, PDF, page image, Primary lesson, week file, primary_template.html or lib/lesson-package/checks.ts was opened. No Thai code point, no real node id and no lesson text is written in this log.
+
+What was checked:
+1. Batch script make-science-lessons-pdf.ts: --order parsing, order file read, non-package file handling, error message hygiene (ASCII-only, zod paths/codes only), check mode writes nothing and spawns nothing, --out containment (direct, symlink, .., sibling prefix) in both dry-run plan mode and the look script.
+2. science-look-inputs.ts: output containment, fixed page-<n>.png names, pdfinfo/pdftoppm called with argument arrays, no shell.
+3. Render: no triple-stache in science partials or lib, bilingual values escaped, no img/src/url( entry, answer-key partial unregistered and unreferenced, shell prints brand/lesson number/title only, title escaped.
+4. Committed tree: release-id leak grep clean; node-id pattern clean over the track folder; one documented synthetic probe token in mid-red-p1-e077ab8a.log:54 (redacted, 19 chars, shape SEG.SEG.SEG, known per brief); git ls-files artifact probe 0; Thai grep 0 over all in-scope paths.
+5. Logs and look checks: line-length sampling (lesson-02/08/14 max 216/242/510; look checks 2/8/14 max 308/214/259). The 510-char line is the PRINT_COMPILE label line. Direct read of lesson-14.log found the fact-check answer content also present in lesson-11/12/13 logs; lessons 2-10 logs hold no fact-check content.
+6. Targeted gate: heavy-run.sh, 3 test files, 55 tests passed.
+
+Scratch work lived under /tmp/opencode/sci-review-b (synthetic fixtures from the frozen fixture module only). The repo probe folders created for the symlink and sibling-prefix tests were removed; git status shows no new files from this role.
+
+Verdict: FAIL. One Blocker (F1: answer content in four tracked lesson logs, confirming review-a F2), one Major (F2: order mode has no filename check, confirming review-a F7), four Nits (F3-F6). A2 not applicable (no publish gate). A6: the board row stays true on packages; the Phase 5 log headers overstate.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: fail
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: none
+tests_run: heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/science-lesson-batch.test.ts __tests__/science-look-v2.test.ts __tests__/science-render.test.ts --maxWorkers=1' -> 3 files, 55 tests passed
+files_changed: none (only this log and the result JSON)
+plan_updates: none
+known_failures: F1 Blocker answer content in lesson-11/12/13/14.log (fix: labels-only rewrite of the four fact-check lines in the same pass); F2 Major order mode filename check missing (fix: enforce the sNN.json name and file-number agreement in readOrderPackages, matching planBatch); F3-F6 Nits recorded in the result JSON
+handoff: Route F1 to Green before closeout: redact the four fact-check lines to labels-only and re-commit; the log-content rule has no guard, so add a leak-grep for answer-shaped log lines or keep the rule to labels at the template level. F2 goes to tech-debt or the same pass at PM discretion; it matches review-a F7 and review-c F4. Independent confirmation of review-a F2; no contest items were supplied to this pass.
+END_MEASURE_AGENT_RESULT

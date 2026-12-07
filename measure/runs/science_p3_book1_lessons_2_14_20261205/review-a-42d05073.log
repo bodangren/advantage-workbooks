@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: fail
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: c2eedb43]
+commits: none
+tests_run: targeted Vitest gate exit 0 (3 files, 55 tests); two missing-input probes exit 2; independent missing-look-row control fails as expected
+files_changed: review-a-42d05073.json, review-a-42d05073.log
+plan_updates: none
+known_failures: F1 wrong full-suite commit attribution; F2 lesson-content record claim conflicts with the logs; F3-F8 nonblocking findings in the result JSON
+handoff: Green corrects the two record blockers in the same pass. Record the other findings as debt. Keep the publication gate open. No second review round requested.
+END_MEASURE_AGENT_RESULT

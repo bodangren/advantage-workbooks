@@ -1,0 +1,40 @@
+review-content-b log, track science_p3_book1_lessons_2_14_20261205, audited HEAD 42d05073. Route: claude-agent/haiku, route run 8771. Scope: lessons 8 to 14 (package files s08 to s14). Report only.
+
+Checks run (inline, no file written except the two result files):
+- Release rows for the seven indicators of lessons 8 to 14: read, 7 of 7 found.
+- Package shape: 12 step ids and kinds in order, 7 of 7 lessons.
+- Indicator: meta indicator equals line N of the ordered P3 list, 7 of 7.
+- Tags: 20 references, 20 found in the snapshot.
+- Comprehension items: 28 checked, 28 correct options, 0 ambiguous.
+- Definition order and fill answers: 0 errors. Model answers present: 0 missing.
+- Sentence rules over 12 steps: 0 flags. Sentence-like fields: 112 to 116 per lesson.
+- Thai characters: 0 in each package. Control hit: 1.
+- Forbidden audio, file and media keys: 0.
+- Pictures: 3 per lesson, cast limited to the approved names.
+- Cross-lesson repeats: 4 short within lessons 8 to 14, 0 above 10 words, 0 practice repeats.
+
+Findings (non-blocking): 5 Major, 9 Nit. Blocking findings: 0.
+- F1 to F3: Learn text outside the indicator row (lessons 11, 12, 14). The review brief classes it as Major. Spec F15 lists it as blocking. PM decision requested.
+- F4: lesson 12 counts turns with no count column in the record table.
+- F5: lesson 12 LED wiring not named. Not verified on the physical model.
+- F6 to F14: hint lengths, one duplicate check item, tag wording, one model answer, one clause, one definition, short repeats.
+
+Known notes:
+- Lesson 11 solar-fan investigation: the materials name a bright lamp. Holds.
+- Lesson 13 step 8 count: the materials name the five cards and the count of four holds. Holds.
+- Lesson 12 hand-crank model with LED: see F5.
+
+Result: pass with 0 blocking findings. Retry: none. Confidence: medium.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: pass
+track: science_p3_book1_lessons_2_14_20261205
+phase: Phase 5: Lessons 11 to 14, the memory, the review pass and the closeout
+commits: none
+tests_run: none. Inline package checks only, listed in the JSON commands.
+files_changed: 2 (this log and review-content-b-42d05073.json)
+plan_updates: none
+known_failures: none blocking. F1 to F5 Major and F6 to F14 Nit stay open for measure/tech-debt.md. F5 needs a check on the physical lesson 12 model.
+handoff: content review of lessons 8 to 14 passed with 0 blocking findings. PM to decide whether F1 to F3 block under spec F15.
+END_MEASURE_AGENT_RESULT

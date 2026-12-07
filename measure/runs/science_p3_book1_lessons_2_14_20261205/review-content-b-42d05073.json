@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Lessons 8 to 14 pass the content review with no blocking finding. Each package has 0 Thai characters, no audio, file or media key, 3 pictures and the 12 steps in order. Every comprehension item has one correct option and a correct reference. No wrong output found. Five Major and nine Nit findings stay non-blocking. Open decision for the PM: spec F15 lists a statement outside the indicator row as blocking, but the review brief classes it as Major. This review follows the brief. The PM can reverse F1 to F3.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] lesson 11, read-the-article paragraphs[3].text.en: the Learn text names generator energy sources and safe home use, which the indicator row does not name. Rationale: the row covers energy change examples only. The review brief classes a claim beyond the row as Major. Spec F15 lists it as blocking; the PM decides.",
+    "F2 [Major] lesson 12, read-the-article paragraphs[3].text.en: the Learn text names safe home use, which the indicator row does not name. Rationale: same as F1. The row covers how a generator works and its energy sources.",
+    "F3 [Major] lesson 14, read-the-article paragraphs[3].text.en: the Learn text states a claim about the Sun and living things that the row does not name. Rationale: the row covers the sunrise and sunset path only. Same severity rule as F1.",
+    "F4 [Major] lesson 12, investigate procedure[5] and record-data columns[2]: the procedure asks pupils to count the turns, but the record table has no count column. Rationale: a pupil cannot record the count that the procedure asks for. No comprehension item depends on it, so the finding is Major, not Blocker.",
+    "F5 [Major] lesson 12, investigate procedure[0] and materials[1]: the procedure names no LED terminal or turning direction, and the model type is not named. Rationale: the procedure cannot be confirmed on the named model from the text alone. The explain model answer depends on the light turning on. No comprehension item depends on it. Confirm on the physical model before the print.",
+    "F6 [Nit] lesson 13, apply question.th: the hint has 9 words. Rationale: the spec sets 2 to 8 words for a hint. Meaning is correct.",
+    "F7 [Nit] lesson 14, investigate materials[0].th and materials[1].th: each hint has 9 words. Rationale: the spec sets 2 to 8 words for a hint. Meaning is correct.",
+    "F8 [Nit] lesson 9, comprehension-check questions[0] and questions[1]: two items ask the same question with the same answer. Rationale: no ambiguity, but the second item adds no check.",
+    "F9 [Nit] lesson 13, objectives on every step: the steps tag the indicator only. Rationale: the release process term for presenting fits the row wording better. Tag change is optional.",
+    "F10 [Nit] lesson 8, objectives on every step: the steps tag the compare process term only. Rationale: the row also asks for examples, and the release has a give-examples process term.",
+    "F11 [Nit] lesson 14, explain answer.text.en: the model answer ends on the sunrise, not on day and night named in the reasoning frame. Rationale: pupils may read the model as a mismatch to the frame.",
+    "F12 [Nit] lesson 14, read-the-article paragraphs[1].text.en: one clause joins the spin of the Earth with its movement around the Sun. Rationale: the wording may blur two different motions. Both facts are true.",
+    "F13 [Nit] lesson 8, key-vocabulary words[2].definition.en: the definition limits touch to a hand. Rationale: touch can use any part of the body. A wider gloss would fit.",
+    "F14 [Nit] lessons 8 to 14, Learn and practice text against lessons 1 to 14: 4 short sentence repeats inside lessons 8 to 14 (4 pairs), 0 against lessons 1 to 7, 0 practice repeats, 0 repeats above 10 words. Rationale: short repeats do not block. Counts only."
+  ],
+  "evidence": [
+    "sha256 s08.json 9f420ab792898cab9814f7beb3b34571c94a356256ae47d7f5162ca78840ef90",
+    "sha256 s09.json 1b9628c95a97f4750608fc6d9e234ecd580b0d90edd50264588f16a01f69042f",
+    "sha256 s10.json 26e7f4edff21041b024e03aef0124e62d565c74d6fe1f90b3eebe78897f4586a",
+    "sha256 s11.json 1c4611af1226848ffb6c6b8028bbfee5ba71d7b0b8f69d1f8549c581327682a1",
+    "sha256 s12.json e696cf489934a355986818bf6a580ddfcd5519dadd6a4a8779b1f9381d9bb87e",
+    "sha256 s13.json 9862b96204bddd10d553eb2fe4fa3157f1050d1feca87359b3cc71de320b7d94",
+    "sha256 s14.json 686c18bfa1dce5dd1263f8b66718cc3d535c656a9a87c2e0c069805a73350ad8",
+    "Thai grep, LC_ALL=C.UTF-8 grep -cP on s08 to s14: 0 hits each. Control on a Thai test string: 1 hit.",
+    "Forbidden key scan (audio, mp3, wav, file, src, url, media, image, voice): 0 hits in s08 to s14.",
+    "Indicator check: the meta indicator of lessons 8 to 14 equals line N of the ordered P3 list, for N = 8 to 14. The release row was read for each of the seven indicators (read only).",
+    "Step check: the 12 step ids and kinds match the shape in every lesson. Step 7 holds 4 items with 3 options each, in 7 lessons (28 items).",
+    "Answer check: 28 comprehension answers match their correct option. Step 9 definition order holds all 8 match ids in every lesson. Every fill answer word is in the word bank. Steps 8 and 10 carry a model text. Step 11 carries 3 model answers per lesson.",
+    "Sentence check: sentence-like fields per lesson, all 12 steps: L8 113, L9 115, L10 113, L11 116, L12 116, L13 113, L14 112. Rule flags: 0 sentence over 12 words, 0 instruction over 10 words, 0 choice over 6 words, 0 passive by pattern.",
+    "Marker check: every th field is a [TH: hint] marker, and every th comes before its en. Hints over 8 words: 3 (see F6 and F7).",
+    "Picture check: 3 pictures per lesson, each with the four fields. Named people in captions and briefs: Tom, Lily, Mia, Ben, Leo, May, Teacher Kim only.",
+    "Tag check: 20 node tag references in lessons 8 to 14. All 20 exist in the snapshot. Each step tags the lesson indicator. The process terms fit their steps.",
+    "Repeat check: Learn sentence repeats and practice repeats, lessons 8 to 14 against lessons 1 to 14. Counts only in F14."
+  ],
+  "commands": [
+    "python3 -I -c (inline, no file written): read the ordered P3 list, the release knowledge space and the snapshot; flatten packages s08 to s14; check shape, answer references, tags, pictures, marker hints, sentence and instruction lengths, passive pattern and repeats.",
+    "LC_ALL=C.UTF-8 grep -cP '[\\x{0E00}-\\x{0E7F}]' on s08.json to s14.json, and on a Thai control string.",
+    "sha256sum on s08.json to s14.json.",
+    "grep -ciE on s08.json to s14.json for audio, file, media, image and voice keys."
+  ],
+  "changed_files": [
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/review-content-b-42d05073.json",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/review-content-b-42d05073.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium"
+}

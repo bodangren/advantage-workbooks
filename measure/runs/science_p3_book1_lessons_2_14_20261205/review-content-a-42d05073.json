@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Content review part 1 of 2, lessons 1 to 7. No wrong fact, wrong answer, ambiguous check item, or unsafe step found. Every structural, tag, Thai, key, picture and answer-reference check passes. Three Major findings and nine Nit findings are non-blocking. The Major findings go to measure/tech-debt.md.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] lesson 2, explain step, model answer: the answer states a class table result (ticks for two of the three needs). The classmates' pet data cannot guarantee that result, and the model omits the third need that the procedure tests. Rationale: a model answer must not state a result that the materials do not support. No check item depends on it.",
+    "F2 [Major] lesson 6, read-the-article paragraph 4, investigate procedure, explain model answer: the temperature claim of the paragraph is not a reliable Grade 3 fact across material types. The procedure also has no step to repeat the test after the cooling step, so pupils cannot compare before and after. Rationale: the test cannot show the claim as written. Check item 4 relies on the paragraph, not on the test, so this is Major and not Blocker.",
+    "F3 [Major] lesson 7, read-the-article paragraph 3: the non-contact statement of the paragraph is a claim beyond the row. Non-contact forces belong to the contact and non-contact row of lesson 8. Rationale: a claim beyond the row is Major under the content rules. The fact itself is true, and no check item asks for the non-contact idea.",
+    "F4 [Nit] lesson 3, investigate, record-data and explain steps: the process tag is the lead verb of the row, as the lesson template sets. These steps read, sequence and write stage names and build no model. A better process tag is available (describe, or compare). Rationale: the tag follows the template, so it does not meet the tag-fit blocker. The tag overstates the step content.",
+    "F5 [Nit] lesson 6, investigate safety line: the line holds 11 words, and the instruction limit is 10 words. Rationale: word count rule. Wording change only.",
+    "F6 [Nit] lesson 6, explain evidence frame: the frame equals the evidence frame of lesson 5. Rationale: repeated frame across lessons. Confirmed by the cross-lesson check.",
+    "F7 [Nit] lesson 2, explain evidence frame: the frame equals the evidence frame of lesson 1. Rationale: repeated frame across lessons. The cross-lesson check found this pair.",
+    "F8 [Nit] lessons 3, 6 and 7, language-questions model answers (one each): each model answer uses a future-tense verb. The text rule is present simple. Rationale: language rule of the text. Wording change only.",
+    "F9 [Nit] lesson 3, record-data columns: the table has three stage columns, but the butterfly life cycle in the text has four stages. A pupil must drop one stage. Rationale: the table does not fit the material in full. Column change only.",
+    "F10 [Nit] lesson 1, key-vocabulary, definition of the word need: the wording is circular. Rationale: a definition must use plain words that explain the meaning. Wording change only.",
+    "F11 [Nit] lessons 1 and 2, investigate procedure, tick instruction: the record table has no tick box column. Rationale: the instruction does not match the table. Wording change only.",
+    "F12 [Nit] lesson 2, investigate procedure, write instruction: when a classmate has no pet, the procedure gives no next step, and the table may stay empty. Rationale: a procedure step must give a next action for each result. Wording change only."
+  ],
+  "evidence": [
+    "Packages s01 to s07 read in full. Release rows for order lines 1 to 7 read. Snapshot P3 indicator order equals the order file (25 of 25).",
+    "Structure: each package holds 12 steps in the F1 order with the F2 kinds, step numbers 1 to 12, and lesson_shape science-12.",
+    "Tags: every objective tag exists in the snapshot. Each lesson holds its indicator id on at least 1 step. The standard tag matches the strand of its row.",
+    "Answer references: step 7 holds 4 questions with 3 options each and a valid answer_option_id. Step 9 definition_order is a permutation of the 8 match ids, and every fill answer_word is in word_bank. Steps 5 and 6 are open. Steps 8, 10 and 11 hold model answers.",
+    "Language rules: 99 to 119 sentences per lesson, with all 12 steps sampled. One violation (lesson 6, investigate safety line, 11 words). No choice over 6 words. No stem over 12 words. The one passive candidate was a false positive after manual check. Future-tense model answers in lessons 3, 6 and 7.",
+    "Style defaults (F18): 8 key words, 4 paragraphs of 37 to 51 words, 8 match items, 4 fill items, 3 language questions, 3 reflection prompts, 3 pictures, identity definition_order in every lesson.",
+    "Thai markers: every th field starts with the marker form and holds th before en. No en field holds a Thai character.",
+    "Thai characters in each package: 0 for lessons 1 to 7. No audio, file, source, media, image or paid key in any package.",
+    "Pictures: 3 per lesson, with slot ids pic-1 to pic-3, valid step ids, a caption and a forge_brief of 2 to 3 sentences, and no file key. Named people are the cast only (Tom, Lily, Mia, Ben, Leo, May, Teacher Kim).",
+    "Cross-lesson: 0 repeated Learn paragraphs, 0 repeated comprehension questions, 0 repeated apply questions, 0 repeated match definitions across lessons 1 to 7. Two evidence frames repeat (lessons 1 and 2, and lessons 5 and 6).",
+    "Rows: the first 7 indicators of the order file match the release rows. Each lesson standard tag matches its strand."
+  ],
+  "commands": [
+    "Read-only Python scripts run from stdin with -I. No file was written by the review.",
+    "Read tool on the 7 packages, the spec.md and the plan.md lesson template section of the track.",
+    "No test suite run. No git command. No opencode or openchamber command. No push."
+  ],
+  "changed_files": [
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/review-content-a-42d05073.json",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/review-content-a-42d05073.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium"
+}
