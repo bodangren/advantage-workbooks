@@ -1,0 +1,36 @@
+Build role log: spec review fix round for Math P3 Book 1 lessons 2 to 14.
+Route: opencode/tinsel-alpha-free (run_id 8877).
+Source: measure/runs/math_p3_book1_lessons_2_14_20261207/spec-review-b5fa64e3.json (3 Blockers, 6 Majors, 8 Nits).
+Action: edited spec.md, plan.md and metadata.json of the track only. Task count stays 35 and equals estimated_tasks in metadata.json.
+
+Findings fixed:
+- F1: fact F1 now reads 28 lessons for Math P3 and P4 Book 1 together. The out of scope line no longer counts lessons 15 to 28 of the P3 book. Debt note: the archived Math lesson 1 spec (F4) and the Science spec carry the same together-wording source; this fix does not edit those files.
+- F2: the RELEASE_LEAK_CHECK control now uses dashboard/__tests__/fixtures/math-fixtures.ts. Verified before the edit: the lookahead node-id pattern with -c on that file prints count 7.
+- F3: RELEASE_LEAK_CHECK now scans the runs folder too, with the th-primary pattern and the lookahead pattern, and counts track_files over both folders. Adaptation: the th-primary pattern on math-fixtures.ts prints count 0 (verified), so its control is a scratch file outside the repository; the fixtures control trips the lookahead pattern. LOG_COPY_SCAN is a new gate row. The lesson template and each phase verification run it.
+- F4: strand order is defined in the spec (strand, then standard, then row, then indicator number). ORDER_PREFLIGHT gained a control: distinct lines equal line count, ASCII lines, moved-line scratch copy prints mismatch.
+- F5: modes named in spec and Phase 1 tasks: MATH_LESSON_NUMBERS export, --list, plan mode with --dry-run, print mode without the switch, order mode without --out. Exit codes 0, 1 and 2 follow the Science batch script line 30.
+- F6: the look verdict moved to the per-phase content review role. The lesson writer compiles and hands over. Content review tasks write the look check file per lesson.
+- F7: PDF_PATHS uses its own probe over git ls-files names that hold Math-Advantage-P3-Book-1, with a track-file control on the same pipe.
+- F8: LANGUAGE_AUDIT and DUPLICATE_AUDIT are gate rows with scripts under ~/.cache/math-p3-audit/, named labels and scratch controls. Limits follow the archived Math lesson 1 content rules (spec F7).
+- F9: the final acceptance task is Route: Claude with a final-acceptance pick that excludes non-Claude families. No route means the step waits.
+- F10: PACKAGE_CHECK expects a slots count above 0.
+- F11: the lesson log holds topic_rows: 1 per lesson.
+- F12: INDICATOR_ORDER requires the ok line for the lesson of the task. A missing package fails the lesson task.
+- F13: F20 now cites the primary Math look check file. F21 records the outcome as taken from the PM card and notes that no local measure/portfolio.json exists.
+- F14: safety lines left the duplicate audit list. The Math shape holds no safety field.
+- F15: content review results are named review-content-p2, review-content-p3 and review-content-p4 (json and log). Each base task names its pick.
+- F16: spec requirement (e) names the archived look card folder, its rules file and rule 9.
+- F17: the print mode is declared untested in spec and plan. It needs Chrome; PRINT_COMPILE is its proof. The Red test covers plan mode, order mode and all refusals.
+
+MEASURE_AGENT_RESULT
+role: build
+status: complete
+track: math_p3_book1_lessons_2_14_20261207
+phase: track
+commits: see git log
+tests_run: none (spec fix only; Thai grep, node-id grep, fixture control probes and json.load ran)
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/spec.md, measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md, measure/tracks/math_p3_book1_lessons_2_14_20261207/metadata.json, measure/runs/math_p3_book1_lessons_2_14_20261207/build-spec-fix.log
+plan_updates: F1 to F17 applied as listed above; task count unchanged at 35
+known_failures: none
+handoff: findings F1 to F17 fixed per the list above; none left open. One adaptation: the F3 th-primary control uses a scratch file outside the repository, because the pattern prints count 0 on math-fixtures.ts (verified). Debt note: archived Math lesson 1 spec F4 and the Science spec carry the same capacity wording source; no edit there. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT

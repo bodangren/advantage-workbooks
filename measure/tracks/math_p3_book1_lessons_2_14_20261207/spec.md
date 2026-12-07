@@ -16,7 +16,7 @@ The English text is written here. The Thai is not. Every Thai field keeps a `[TH
 
 The real packages, the topic list, the slot lists, the ordered indicator list and the PDFs stay outside the public repository. Nothing is published and nothing is pushed while the publication question stays with Daniel (Task R2hqbW5pYmI1YUxKRU52Sw).
 
-The capacity plan gives Math P3 and P4 Book 1 from January to mid-March, over 9 weeks (F1). Thirteen lessons fit that window, with room. The capacity outcome of this card is `workbooks-print`, ranked in `measure/portfolio.json` (F21).
+The capacity plan gives Math P3 and P4 Book 1 together from January to mid-March, over 9 weeks (F1). Thirteen lessons fit that window, with room. The capacity outcome of this card is `workbooks-print`, taken from the PM card (F21). No `measure/portfolio.json` file exists in this repository.
 
 ## Facts and sources
 
@@ -24,7 +24,7 @@ Each fact has a path and a line. Paths that start with `../` are read-only sourc
 
 | Id | Fact | Source |
 |---|---|---|
-| F1 | Math P3 and P4 Book 1 hold 28 lessons each, in a lane of 9 weeks from January to mid-March. | `../reading-advantage-monorepo/measure/subject-programs-2027-capacity.md:29` |
+| F1 | The capacity file lists 28 lessons for Math P3 and P4 Book 1 together, in a lane of 9 weeks from January to mid-March. The source gives no per-book split. This card sets no total for the P3 book. | `../reading-advantage-monorepo/measure/subject-programs-2027-capacity.md:29` |
 | F2 | The Math lesson shape has 12 step ids in a fixed order, from `warm-up` to `lesson-reflection`. Each id has one fixed kind, from `opening` to `reflection`. | `measure/archive/math_p3_b1_lesson1_20261205/spec.md:62-76` |
 | F3 | Steps 4, 5, 6 and 10 carry an `answer` per item. Step 7 carries an `answer` of kind `model` or `open`. Step 8 carries an `answer_option_id` per item. Step 11 carries a `model_answer` per question. | `measure/archive/math_p3_b1_lesson1_20261205/spec.md:88-94` |
 | F4 | Every step holds `objectives`, a list of at least 1 node id. The lesson holds `lesson_shape` `math-12`, `grade` 3, the indicator, exactly 12 steps and the pictures. | `measure/archive/math_p3_b1_lesson1_20261205/spec.md:85-87` |
@@ -43,8 +43,8 @@ Each fact has a path and a line. Paths that start with `../` are read-only sourc
 | F17 | The Science batch script is the model of the Math batch script. Its order mode prints `lesson: N indicator_order: ok` per lesson and `indicator_order_result: pass` at the end. A wrong case exits non-zero. | `dashboard/scripts/print/make-science-lessons-pdf.ts:18-31` |
 | F18 | The Science order mode accepts a package whose file number differs from its lesson number. Finding F-V1 records that gap. This card does not repeat that gap. | `measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md:149`; `measure/runs/science_p3_book1_lessons_2_14_20261205/closeout.md:93` |
 | F19 | The Science batch test holds the rows B8 and B9 for the order check: a matching entry passes, and a wrong, repeated or missing entry exits non-zero. | `dashboard/__tests__/science-lesson-batch.test.ts:368`, `:392` |
-| F20 | The Math look check of lesson 1 recorded the placeholder rule as `not applicable`, because a labelled placeholder is the specified output and paid generation is out of scope. | `measure/tracks/science_p3_book1_lessons_2_14_20261205/spec.md:63` |
-| F21 | The capacity outcome of this card is `workbooks-print`. The PM card of 2026-12-07 18:40 ranks that outcome in `measure/portfolio.json`. | PM card of 2026-12-07 18:40 |
+| F20 | The Math look check of lesson 1 recorded the placeholder rule as `not applicable`, because a labelled placeholder is the specified output and paid generation is out of scope. | `measure/runs/math_p3_b1_lesson1_20261205/look-check.md:54` |
+| F21 | The capacity outcome of this card is `workbooks-print`. The PM card of 2026-12-07 18:40 ranks that outcome. No `measure/portfolio.json` file exists in this repository. | PM card of 2026-12-07 18:40 |
 | F22 | The Math renderer holds the v2 type sizes already: the body rules are `14pt`, the step title rule is `18pt` and the step subtitle rule is `15pt`. The partials folder holds 15 files: 12 step partials, `bilingual`, `picture` and `shell`. | `dashboard/lib/math/styles.ts:19`, `:43`, `:78`; the listing of `dashboard/templates/partials/math/` |
 | F23 | Four Math style rows warn as fixed `not applicable` rows. The warns stay visible in the checker output. | `measure/tech-debt.md:48` (item M1) |
 
@@ -90,6 +90,7 @@ Option A is in force, as in lesson 1 (F16). The rule of this card adds two items
 The 13 lessons of this card are lessons 2 to 14 of Math Advantage P3 Book 1.
 
 - Lesson N takes the Nth P3 indicator in the strand order of the release `math-th-primary-20261205-r01`. Lesson 1 took the first, so lesson 2 takes the second and lesson 14 takes the fourteenth.
+- **Strand order** means this sort key: strand 1, then strand 2, then strand 3. Inside a strand, the standard order comes next. Inside a standard, the row order comes next. Inside a row, the indicator number `n` comes last. The release holds three strands (`measure/archive/math_p3_b1_lesson1_20261205/spec.md:118-119`). The pre-flight reads strand, standard and row membership from the release graph. It sorts the P3 indicators by that key. The same sort gave lesson 1 its first indicator, so the order file and lesson 1 agree on line 1.
 - If the release holds fewer P3 indicators than the plan needs, the lesson tasks stop at the last available indicator. The `ORDER_PREFLIGHT` counts the indicators before any lesson task. The closeout records the shortfall.
 - The topic list holds one line for each lesson: the lesson number, the indicator id, the row id, the English topic, and the key English words. It lives in `~/Desktop/handoff/math-p3-b1/topics/lessons-2-14.tsv`. It never enters a tracked file.
 - The ordered P3 indicator list is a second internal file. It lives at `~/Desktop/handoff/math-p3-b1/topics/p3-indicator-order.txt`, one id per line, in ASCII. A Claude pre-flight writes it before the first lesson task.
@@ -98,13 +99,16 @@ The 13 lessons of this card are lessons 2 to 14 of Math Advantage P3 Book 1.
 
 ## The indicator order check
 
-- The batch print script `dashboard/scripts/print/make-math-lessons-pdf.ts` is the Math twin of the Science batch script (F17). It gains the flag `--order <file>`.
+- The batch print script `dashboard/scripts/print/make-math-lessons-pdf.ts` is the Math twin of the Science batch script (F17). It exports the constant `MATH_LESSON_NUMBERS`.
+- The script modes are these: `--list` prints the lesson numbers of this card. The plan mode takes `--packages <folder>`, `--out <folder>` and the switch `--dry-run`. The print mode takes `--packages <folder>` and `--out <folder>` only. The order mode takes `--packages <folder>` and `--order <file>` only.
+- The exit codes follow the Science script (`dashboard/scripts/print/make-science-lessons-pdf.ts:30`): 0 on success, 1 on a write failure or a failed order check, and 2 on a usage, file or output path error. A refused file number, a refused size and a refused repository path exit 2. A wrong, repeated or missing order entry exits 1.
+- The print mode has no unit test in this card. It needs Chrome. Its proof is `PRINT_COMPILE` in each lesson task. The Red test covers the plan mode, the order mode and every refusal.
 - With the flag, the script reads the `meta.indicator` of each package of `--packages` and compares it with the entry for its lesson number in the order file.
 - The script prints `lesson: N indicator_order: ok` for a lesson and `indicator_order_result: pass` at the end. A wrong indicator prints `mismatch`, a repeated indicator prints `repeated`, and a missing entry prints `missing`. Each wrong case exits non-zero.
 - The script also refuses a package whose file number differs from its `meta.lesson_number`, in order mode and in print mode. Finding F-V1 of the Science card records that gap (F18). This card closes that gap in the Red test.
 - The script refuses an order file above the size limit and a package file above the size limit. The plan names the limits. The test pins the refusal cases.
 - The check needs `--packages` and `--order` only. It takes no `--out`, writes nothing, and needs no Chrome and no PDF. The script prints the lesson number and the label, never an id.
-- Print mode takes `--packages` and `--out` only. The `--out` folder sits outside every repository path. The script writes one PDF name per package, in lesson order.
+- The `--out` folder sits outside every repository path. The script writes one PDF name per package, in lesson order.
 
 ## Functional Requirements
 
@@ -149,7 +153,8 @@ The 13 lessons of this card are lessons 2 to 14 of Math Advantage P3 Book 1.
 - The lesson compiles to its own PDF/X-1a file in `~/Desktop/handoff/math-p3-b1/pdf/`. The file of lesson N is named `Math-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf`, with no leading zero.
 - `make-pdfx.ts --check` exits 0 on that file.
 - The lesson gets one look check pass over every page. The look check reads every page of the PDF, not only the changed pages.
-- The look check uses the blocking rules of the archived look card. The placeholder rule reads `not applicable`, never as a pass (F20).
+- The archived look card for Math is `measure/archive/math_p3_b1_lesson1_20261205/`. Its rules file is `measure/archive/science_p3_look_20261205/look-check-rules.md`. The look check uses the blocking rules of that file. The placeholder rule is rule 9 of that file. It reads `not applicable`, never as a pass (F20).
+- The look verdict belongs to the independent content review role of the phase. The lesson writer does not give the verdict on the lesson that the writer wrote.
 - A wrong-output finding is fixed, the file is compiled again, and the changed pages are looked at again. One fix round runs per lesson.
 
 ### (f) The Thai text is not written here
@@ -162,7 +167,7 @@ The 13 lessons of this card are lessons 2 to 14 of Math Advantage P3 Book 1.
 ### (g) Nothing is published
 
 - No push happens while the publication question stays with Daniel (Task R2hqbW5pYmI1YUxKRU52Sw).
-- No tracked file of this track holds a real node id, a real title or a lesson text.
+- No tracked file of this track holds a real node id, a real title or a lesson text. This rule covers the track folder and the runs folder. The look check files and the review results sit in the runs folder, so the rule covers them too.
 - The `RELEASE_LEAK_CHECK` of the plan passes at the end of every phase.
 
 ## Non-functional requirements
@@ -182,7 +187,7 @@ The 13 lessons of this card are lessons 2 to 14 of Math Advantage P3 Book 1.
 - Paid generation of any kind: images, speech, music, or text.
 - The Forge Math assets and the guide character.
 - The teacher book, and the teacher book Math path.
-- Lessons 15 to 28 of Math P3 Book 1, Book 2 (P4), and every other subject.
+- The rest of Math P3 Book 1 after lesson 14, Book 2 (P4), and every other subject.
 - The app import, the injector, the tags export, and the Tutor Advantage import.
 - The publication of any release id, of the real node tags, of the topic list, or of any lesson package.
 - A change to the Math lesson shape, the Math package schema, or the Math checker rows.
