@@ -1,0 +1,171 @@
+# Lesson 14 log: Math Advantage P3 Book 1
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+role: jr-green on route claude-agent/sonnet#high (family claude, route run_id 9016)
+phase_base_sha: 9d163f59c10f0ccf678e834edf2ea058b53196a5
+role_base_sha: ee8b3452 (git rev-parse HEAD at the start: ee8b345298340fbe0ec8fd402ee3e565270ec255; the last commit was of this track)
+lesson: 14
+look_verdict: none (the content review role of the phase owns it)
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+## Step 1: find the indicator
+
+- order_file_line_read: 14 (line number checked before the package was written; the order file holds 28 lines)
+- topic_rows: 1
+- topic_list: ~/Desktop/handoff/math-p3-b1/topics/lessons-2-14.tsv (thirteenth line appended, outside the repository, 0 Thai, 0 non-ASCII bytes, untracked)
+- topic_list_lines: 13 (lessons 2 to 14)
+- lesson_01_tsv: untouched
+- release_row_read: yes (read only; no write command and no fetch in the release repository)
+- row_scope_used: word problems about clock time and duration in hours and minutes: reading and writing a time as hours, a colon and minutes; the end time from a start time and a duration (add); the start time from an end time and a duration (count back); the duration between two times (count on); adding two durations; 1 hour equals 60 minutes; comparing durations by changing them to minutes; a short record of activities with their times
+- row_scope_not_used: money, length, weight, volume and capacity (the other parts of the same row and the next indicators), seconds, days and weeks, a.m. and p.m., the 24-hour clock, dot notation for time, crossing 12:00, the content of any later row
+- row_limits_checked_by_script: every time of every worked, graded and example item is a time of day from 1:00 to 11:55 with minutes in steps of 5, written with a colon; the single non-time (a minutes number of 60 or more) stands in the explain claim as the mistake to explain; every duration is a whole number of minutes up to 4 hours; no time crosses 12:00; no hour above 4 in a duration; no a.m. or p.m.; no second, day or week
+- glossary_term_tags: 0 (the snapshot ties no glossary term to this indicator; lessons 3, 4, 10, 11 and 13 hold none either)
+- standard_tag: 1 (on step 12)
+- sign_choice: ASCII only. A sign appears only inside a number sentence with a number on each side. The text names every operation in words (add, count on, count back). The package holds no multiply and no divide sign, so the slash never appears. No lone sign is printed or named.
+- time_notation_choice: a time is written with a colon (for example hour, colon, two digits of minutes); a duration is written in words (hours, minutes); the unit is written in every duration answer; the plural is right for 1 and for more than 1
+- term_choice: the lesson uses start, end, duration, later and record for the five time ideas, and names no other word for them
+- voice_choice: active verbs for actions; a probe for passive forms found 0 hits; no modal verb (the fixed can-do prompts of the reflection are the only form with can)
+- review_findings_applied (Phase 2 and Phase 3 review classes): no challenge item whose text contradicts its answer reference; every clue item has exactly one answer, with its limits stated in the text (the count of lessons and the two lengths, the whole minutes, the no-break rule); every key word checked against its own example (8 of 8 true); no Thai hint that names an answer or a value; no lone sign printed or named; no sign or equation that breaks across a line in the handoff compile; no unit split from its number; no two-idea instruction; the game holds a tie rule; no short repeated non-frame sentence inside the lesson for the question forms (reworded) and none repeated from lessons 1 to 13 beyond the 4 fixed frames; no story that strays into another row.
+
+## Step 2: the English package
+
+- package_path: ~/Desktop/handoff/math-p3-b1/package/m14.json
+- package_sha256: c26e77154ae919d4a719205d45667d586f7341d11d7e14b23ceea330757bc5d6
+- package_bytes: 26863
+- package_thai_chars: 0
+- package_non_ascii_bytes: 0
+- generator: scratch script outside the repository (~/.cache/math-p3-p4/build_m14.py); written for this indicator; no lesson text copied from another package
+- shape: 12 steps in the kind order of spec F2; bilingual fields with `th` first and a slot marker in every `th`
+- hint_rules_checked_by_script: every hint holds 2 to 8 words, holds no digit and no bracket (only the paragraph and rule numbers are allowed); no hint names an answer or a value; the three model answer hints of the language step and the explain step name the role of the line, not its content
+- sentence_limits_checked_by_script_at_build: 12 words or fewer for every English sentence and every forge brief sentence; 10 words or fewer for every instruction field, every item prompt, every game rule and every learn paragraph sentence; 6 words or fewer for every choice; a passive-voice probe, a modal probe, a multiply or divide sign probe, a lone sign probe, a decimal probe, a number-of-1000 probe and a top-or-bottom wording probe found 0 hits in the final text
+- learn_paragraph_word_counts: 48, 45, 56, 50 (all inside 35 to 60, whitespace count as the checker counts)
+- cast_used: all 7 allowed names (the 6 children in the text; Teacher Kim in one picture brief) and no other named child, no Western adult
+- answers_logic_checked: 27 of 27 (step 4: 3, step 5: 10, step 6: 1, step 7 model answer: 1, step 8: 6, step 10: 3, step 11 model answers: 3). Each item text, its answer reference, its reason and its Thai hint were read together as a child and as a translator would. Every time and duration was recomputed by script at build, and the final real package was recomputed again by an independent script that parses the times and durations from the JSON (111 of 111 checks: the answer of every try-together and practice item against its question kind, the answer on the right side of the times, the problem answer and both parts of its reason, the explain mistake against the right time, the 6 check items with exactly 1 right option each and the wrong options as wrong moves with no clash against a graded answer, the three challenge enumerations, every equation of the learn paragraphs, the worked example and the key words, the game tie rule and the end time under 12:00, the row limits).
+- clue_items_unique: 3 of 3 (step 10 items 1 to 3). Item 1 states the count of lessons, the two lengths, the no-break rule and the end time; a script enumerated every split of the 2 lessons (exactly 1 fits) and, as a second proof, every count of lessons from 1 to 5 (exactly 1 count and split fits the total). Item 2 states the total, the difference and whole minutes; a script enumerated every whole-minute value of the shorter part from 1 to 69 (exactly 1 fits). Item 3 states the start, the first duration and the end; a script enumerated every second duration from 1 to 300 minutes (exactly 1 fits). Each text states its limit. The check items hold exactly 1 right option each (6 of 6 by script). No item needs a rule on brackets.
+- wrong_move_distractors: the check items use common wrong moves as wrong options (an hour added to the start, the start taken back, the digits joined, the minutes not changed to the same unit, the longest-looking number, the durations subtracted). Each wrong option fails its test by script.
+- language_model_answers_checked_by_reading: 3 of 3 correct (step 11, included in the 27)
+- learn_paragraphs_reread_for_wrong_statements: 4 of 4 and the worked example correct, 0 wrong; the key word examples (8 of 8) correct, 0 wrong; the key words start and end share one event with the same times
+- answers_wrong: 0
+- check_item_answer_spread: b, a, c, b, c, a (step 8 items 1 to 6; different from lessons 1 to 13)
+- named_set_of_objects: given in the materials and the student text for every story and model: step 1 (homework, a walk to school), step 2 (a lesson, a song, a class, our clock), step 3 (a film, a band, a bus, a show), steps 4 and 5 (a puppet show, a walk, reading and drawing, a club, a game, a bus trip, a class, a film, homework, running and swimming, two cakes, two children who play), step 6 (a club record with art and music), step 8 (art in the club room, a trip, a science class, a game of play and rest), step 9 (start cards and jump cards), step 10 (two lessons of a class, reading and drawing, reading then drawing)
+- statements_beyond_the_row: 0 (every statement concerns the time of day, a duration, the 60 minutes of an hour, a comparison of durations, or a word of that topic)
+- thai_hints_checked_for_the_review_classes: 0 hint names an answer or a value
+- art_notes: 3 forge briefs, each at 12 words or fewer per sentence, no file, audio or paid-media key, all new wording; the warm-up picture holds a plain clock with hands and no numbers; the learn picture holds the clock and Teacher Kim; the problem picture matches the record story with no words in the notebook; no number is printed in a picture
+- fixed_frames_in_package: 4 (listed below)
+- defects_found_before_first_compile: the build script flagged 7 hints of 9 to 12 words, 1 learn sentence of 11 words, 1 learn sentence of 12 words and 1 claim hint of 12 words (all fixed at once). A wrong check item (a longest-duration test where the intended right option was not the longest) was caught by the build assertion and rebuilt. A stricter scratch scan (every sentence of 2 or more words, and every 4-word run, against lessons 1 to 13) found repeats of earlier wording in warm-up and check questions, the language question, a play rule, a reflection prompt, a key word and a picture brief. All were reworded in 4 rounds before the package entered the real folder. The final scan finds only the 4 fixed frames and no 4-word run. A within-lesson scan found repeated question forms (reworded); two short sentences repeated from lessons 2 and 13 were also reworded. The first draft of the learn plan did not teach the start time; learn paragraphs 1 and 3 now teach count back.
+
+### LANGUAGE_AUDIT (before the first compile)
+
+- run: `python3 -I ~/.cache/math-p3-audit/language_audit.py --packages ~/Desktop/handoff/math-p3-b1/package`
+- run on the whole folder: sentences_over_limit: 3 (exit 1), imperatives_over_limit: 0, choices_over_limit: 0
+- hits_in_m01_json: 3 (the three forge briefs of lesson 1, the open finding F-P1-LANG-1)
+- hits_in_m02_json to m14_json: 0
+- m14_only_run (scratch folder ~/.cache/math-p3-p4/only14 with m14.json alone, byte-equal to the real package): sentences_over_limit: 0, imperatives_over_limit: 0, choices_over_limit: 0, exit 0
+- the scratch run ran on the final package (same bytes as the package of the handoff compile)
+
+### DUPLICATE_AUDIT (before the first compile)
+
+- run: `python3 -I ~/.cache/math-p3-audit/duplicate_audit.py --packages ~/Desktop/handoff/math-p3-b1/package`
+- run on the real folder, final package: duplicate_whole_values: 0, duplicate_sentence_runs_4plus: 0, fixed_frames_listed: 4, exit 0
+- fixed frames (path, step id, item number, count; no frame text):
+  - warm-up prompt, count 14
+  - try-together prompt, count 14
+  - challenge prompt, count 14
+  - lesson-reflection prompts, item 3, count 14
+- the fixed-frame style sentences were not reused in any other field
+
+## Step 3: node tags
+
+- tags_in_package: the indicator on all 12 steps, 1 standard on step 12, 0 glossary terms
+- tag_source: the real snapshot only
+- INDICATOR_ORDER (right after the package was written): exit 0
+- lesson: 14 indicator_order: ok
+- indicator_order_result: pass
+
+## Step 4: package check
+
+- run: `cd dashboard && npx tsx scripts/check-math-package.ts ~/Desktop/handoff/math-p3-b1/package/m14.json --snapshot <snapshot> --release <release>`
+- steps: 12
+- unknown_ids: 0
+- thai_chars: 0
+- slots: 113
+- fails: 0
+- warns: 4
+- result: pass
+- exit: 0
+- warn_rows: style-match, style-fill, style-order, style-numbering (the four fixed not-applicable rows of debt item M1, the same 4 as lessons 1 to 13); 0 other style rows warn
+- style_rows_that_pass: words 8, paragraphs 4 of 35 to 60 words, check 6 items with 3 options, language 3, reflection 3, pictures 3
+- RELEASE_VERIFY: exit 0, result ok, nodes_release 84, nodes_snapshot 84, sha256 ok, ids ok, label_check ok
+- PACKAGE_PATHS: package_exists: yes, package_bytes: 26863, package_tracked: 0, control probe on the track metadata file: 77 (above 0)
+- SLOT_LIST: written to ~/Desktop/handoff/math-p3-b1/slots/m14.txt, exit 0
+- slot_list_lines: 113 (equals the slots label)
+- slot_list_non_ascii_bytes: 0
+- slot_list_thai_chars: 0
+- INDICATOR_ORDER (again, as the gate of this step): exit 0, lesson: 14 indicator_order: ok, indicator_order_result: pass
+- handoff_folder_thai_counts (package, topics, slots): every file 0
+
+## Step 5: compile and hand over
+
+One heavy-run job for the compile (a `set -e` scratch script, ~/.cache/math-p3-p4/run-print-14.sh). Ghostscript ran with TMPDIR=/tmp.
+
+### Layout work before the compile
+
+- scratch trial renders: 8 single renders (t1 to t8) and 4 jobs of variants (15 variants) under ~/.cache/math-p3-p4 (outside the handoff folder and the repository). Each ran in one heavy-run job and went through the layout scan, which also scans every equation, box, sign, number sequence, amount, time and unit for a line break inside it. One trial ran the previous text after an edit script stopped; its result was discarded.
+- the first trial gave 12 pages and found: a number split from its unit in 4 places, a nearly blank page 7 (the explain step spilled one frame), an orphan item label at the foot of page 8 and the step 9 heading at the foot of page 9. Later trials showed a stray step border on a blank page after page 5 grew too full (the border moved onto page 6), an equation that broke at a line end in learn paragraph 4, and an item label and hint at the foot of page 9 with its text on page 10.
+- shortened first: practice items 2, 3, 5, 7 and 8 (one line each), the step 6 record (one line), the explain claim frame (one line), the evidence frame (one line); lengthened: check items 1 and 4, play rules 1 and 4 (to move check item 4, step 9 and challenge item 3 to a new page); reworded to stop a number from splitting from its unit: key word 6, learn paragraphs 2 and 4
+- the last trial held 12 titles in order, 0 headings at a page foot, 0 orphan item labels or hints, 0 equation, time or unit splits and 0 blank pages
+- the first handoff compile ran on the final package; its text equals the text of the last trial (the package bytes equal the trial bytes)
+- fix_round_in_handoff: 0 (the first handoff compile had no wrong-output finding)
+
+### Final compile (the first handoff compile)
+
+- render exit: 0 (pages: 11)
+- make-pdfx exit: 0 (PDF/X-1a:2001, 3 fonts)
+- make_pdfx_check_exit: 0
+- repeat render exit: 0 (pages: 11)
+- pages: 11
+- pages_pdfx: 11
+- pages_repeat: 11
+- page_size_ok: yes (11 of 11 pages within 2 pt of 595.28 x 807.87 pt)
+- chrome_type3: 0
+- pdfx_type3: 0
+- pdfx_fonts_embedded: yes
+- title_ok: yes
+- titles_expected: 12
+- titles_found: 12
+- titles_in_order: yes
+- key_heading_count: 0
+- thai_chars: 0
+- pdf_node_ids: 0
+- answer_reference_slots: 21
+- printable_slots: 92 (113 less 21)
+- th_markers_pdf: 92
+- th_markers_equal_printable_slots: yes
+- repeat_text_equal: yes
+- repeat_pages_equal: yes
+- pdf_paths_in_repo: 0
+- port_3127_closed: yes (no listener before the job and after the job)
+- blank_pages: 0 (a text-per-page scan lists no empty page)
+- heading_at_page_foot: 0, orphan_item_labels: 0, orphan_item_hints: 0, eq_box_or_seq_splits: 0 and amount_or_unit_splits: 0 (a scan of the last lines and of every equation, box, sequence, time, amount and unit on the handoff Chrome PDF)
+- layout_note_for_the_review_role: page 1 ends with the picture and its caption because the step 2 heading starts page 2; page 4 starts with the learn picture and holds the try-together step; page 6 holds the read-the-problem and explain steps and its picture and is full to the foot; page 7 holds check items 1 to 3 and page 8 holds check items 4 to 6 and is half empty; step 9 starts page 9 and challenge items 1 and 2 end it; page 10 starts with challenge item 3 and holds the language step; page 11 holds the reflection alone; every time, equation and duration prints on one line
+- pdf_path: ~/Desktop/handoff/math-p3-b1/pdf/Math-Advantage-P3-Book-1-Lesson-14_PDFX-1a.pdf
+- pdf_sha256: 92d93f88535e4c45a07b5506d399aac49d7eac1d371ccbc2b5fa17ccc11bcfc7
+- pdf_bytes: 428370
+- pdf_pages: 11
+- chrome_pdf: ~/Desktop/handoff/math-p3-b1/pdf/chrome/m14.pdf, sha256 3d433298692ae94d730e3d97c2fc5260e6fa2cfdeb0e2c709e85d22d34b955dd
+- repeat_pdf: ~/Desktop/handoff/math-p3-b1/pdf/chrome/m14-repeat.pdf, sha256 5ad52c502150f5d7dce19c918b4213e5e8ca0663d028cc06d02a20a93453c212
+- PDF_PATHS: pdf_exists: yes, pdf_bytes: 428370, pdf_tracked: 0, control probe with the track folder name: 60 (above 0)
+- look_verdict: not given by this role; no look check file written
+
+## LOG_COPY_SCAN (before the commit)
+
+- run: `python3 -I ~/.cache/math-p3-audit/log_copy_scan.py --packages ~/Desktop/handoff/math-p3-b1/package --roots measure/runs/math_p3_book1_lessons_2_14_20261207 measure/tracks/math_p3_book1_lessons_2_14_20261207 measure/tech-debt.md measure/lessons-learned.md`
+- final run: log_copy_files_scanned: 64, log_copy_hits: 0, log_copy_fixed_frames: 0, exit 0 (a first run found 1 hit in the role log, a design note that shared a 6-word run with a learn paragraph; it was reworded and the scan ran again)
+- log_copy_hits: 0
+
+## Process notes
+
+- The renderer files held no diff: this task changed no file outside measure/ and ran no renderer fix.
+- The package, the slot list, the topic list and the PDFs stay in ~/Desktop/handoff/math-p3-b1/. No tracked file holds them.
+- Nothing was published and nothing was pushed.

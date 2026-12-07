@@ -1,0 +1,92 @@
+# Jr Green role log: Phase 4, Lesson 14
+
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+role: jr-green on route claude-agent/sonnet#high (family claude, route run_id 9016)
+phase_base_sha: 9d163f59c10f0ccf678e834edf2ea058b53196a5
+role_base_sha: ee8b345298340fbe0ec8fd402ee3e565270ec255 (git rev-parse HEAD at the start; the last commit was of this track)
+task: Lesson 14 (marked `[~]` first, then `[x]` with evidence)
+This log holds labels only: no lesson text, no node id, no release title, 0 Thai code points.
+
+## MEASURE_AGENT_RESULT
+
+role: jr-green
+status: in_progress
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: pending
+tests_run: pending
+files_changed: pending
+plan_updates: pending
+known_failures: pending
+handoff: provisional block; the final block below replaces it as the last block
+END_MEASURE_AGENT_RESULT
+
+## Start
+
+- `git status --short` read first. Dirty paths of other owners (primary_v2_look, storytime_*, green-s5g7-manifest, the video render script, dashboard/AGENTS.md, dashboard/raw.json, root --help and -.png) were not touched and not staged.
+- `git rev-parse HEAD` at the start: ee8b3452, equal to the role base (0 moved commits; the last commit was of this track).
+- Process note: the measure guard printed its Phase 3 checkpoint reminder on the plan edit; it changed no file. The edit tool edited the plan.md of this track. tracks.md and the Science plan were not edited.
+- The plan task was marked `[~]` before any file outside measure/ changed.
+
+## Lesson 14
+
+- The full labels are in `measure/runs/math_p3_book1_lessons_2_14_20261207/lesson-14.log`.
+- Lessons 11, 12 and 13 were the shape model: the same 12 steps, the same checks, the same print path, the same scratch scripts (copied and adapted under ~/.cache/math-p3-p4/). No lesson text came from another package.
+- Order file line read before the package was written: 14. `INDICATOR_ORDER` printed `lesson: 14 indicator_order: ok` right after the package, and again as the gate of step 4.
+- The topic list got its thirteenth line (outside the repository). The package, the slot list and the PDFs are outside the repository.
+- PACKAGE_CHECK: steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 4, result pass, exit 0. RELEASE_VERIFY exit 0. SLOT_LIST exit 0, 113 lines, 0 bytes above 0x7F.
+- PRINT_COMPILE: every label of the plan row and of the test strategy holds on the first handoff compile (11 pages). Eight single trials and 15 variants with new text tuned the layout first; no fix round ran in the handoff folder.
+- LANGUAGE_AUDIT on the whole folder exits 1 for the 3 known m01.json forge brief lines. The scratch folder with m14.json alone gives 0, 0, 0 and exit 0.
+- DUPLICATE_AUDIT: duplicate_whole_values 0, duplicate_sentence_runs_4plus 0, fixed_frames_listed 4. A stricter scratch scan against lessons 1 to 13 drove 4 rewrite rounds before the package entered the real folder.
+- Review rules applied: `answers_logic_checked: 27 of 27` and `clue_items_unique: 3 of 3`, with every item text, answer reference, reason and Thai hint read together and recomputed by script, then recomputed again by an independent script on the real JSON (111 of 111 checks). The Phase 2 and Phase 3 finding classes were checked on purpose.
+- Design choices: this row is the time and duration word problem row, so the lesson teaches a plan for time stories: a story has a start, an end and a duration, and two of the three are known. The three moves are: add for an end, count back for a start, and count on for a duration. The change of 60 minutes into 1 hour and the comparison of durations in minutes complete the lesson. The explain step shows the common mistake of keeping 60 or more in the minutes place. The challenge clues use two lessons of two lengths and a total with a difference, both with every case enumerated.
+- Tags: the indicator on all 12 steps and 1 standard on step 12, from the real snapshot; 0 glossary term tags (the snapshot ties none to this indicator).
+- Row boundary note: no money, no length, no weight, no volume, no seconds, no days, no a.m. or p.m. and no 24-hour clock appears; every time stays between 1:00 and 11:55.
+- No look verdict was given and no look check file was written.
+
+## LOG_COPY_SCAN (before the commit)
+
+- run: `python3 -I ~/.cache/math-p3-audit/log_copy_scan.py --packages ~/Desktop/handoff/math-p3-b1/package --roots measure/runs/math_p3_book1_lessons_2_14_20261207 measure/tracks/math_p3_book1_lessons_2_14_20261207 measure/tech-debt.md measure/lessons-learned.md`
+- first run: log_copy_files_scanned: 64, log_copy_hits: 1 (the design note of this log shared a 6-word run with a learn paragraph; it was reworded)
+- final run: log_copy_files_scanned: 64, log_copy_hits: 0, log_copy_fixed_frames: 0, exit 0
+- log_copy_hits: 0
+
+## Guards (staged files, before the commit)
+
+- THAI_GREP (staged form, the gate path list): exit 1, no output; control on the Primary template: count 1
+- node-id guards (the real-id ERE and the lookahead pattern over the runs and track folders, staged form): exit 1 and exit 1, no output
+- RELEASE_LEAK_CHECK clause 1 (staged form): exit 1, no output; `git ls-files -- content/math content-internal`: 0 files; clause 2: `track_files: 62` (above 0)
+- release title probe on the two new logs (the exact lesson title, the node title forms and the standard row forms, staged form): exit 1, 0 hits; the lesson title does not appear in either log
+- SCHEMA_DIFF_GUARD against the phase base: `schema_diff_files: 0`
+- LOOK_CONTRACT_GUARD against the phase base: `look_contract_files_changed: 0`
+- staged files outside measure/: 0
+- files outside measure/ changed by this role: 0
+- dirty paths of other owners: left untouched and unstaged
+
+## Notes for the review roles
+
+- Row scope: time of day and duration word problems on a 12-hour clock with minutes in steps of 5; end time from start and duration, start time from end and duration, the duration between two times, adding two durations, 60 minutes in an hour, and comparing durations in minutes. A script asserted the limits for every item.
+- Look at the three challenge items of step 10: items 1 and 2 are clue items (every case enumerated by script); item 3 finds the second duration from a start, a first duration and an end (every value from 1 to 300 minutes enumerated).
+- Look at the explain step: the claim keeps 75 in the minutes place; the model answer names the mistake, reaches the next hour and adds the rest.
+- Look at check items 2 and 5: the wrong options are wrong moves (the minutes subtracted wrongly, the longest-looking number).
+- Layout: page 1 ends after the picture because the step 2 heading starts page 2; page 4 starts with the learn picture; page 6 is full to the foot with steps 6 and 7; page 8 is half empty after check item 6; step 9 starts page 9; challenge item 3 starts page 10; page 11 holds the reflection alone.
+- The Thai fill will change line lengths, so the page breaks need a new check at the Thai card.
+- The F-P1-LANG-1 hits stay in m01.json. This role does not edit the package of lesson 1.
+- New tracked files: lesson-14.log and this log, both under measure/runs/math_p3_book1_lessons_2_14_20261207/.
+- New files outside the repository: m14.json, slots/m14.txt, the thirteenth line of topics/lessons-2-14.tsv, the lesson 14 PDF/X-1a and 2 chrome PDFs, all under ~/Desktop/handoff/math-p3-b1/. None is tracked.
+- The Phase 4 content review was not started by this role. This is the last lesson of the card.
+
+## MEASURE_AGENT_RESULT
+
+role: jr-green
+status: done
+track: math_p3_book1_lessons_2_14_20261207
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 9d163f59]
+commits: commit 1 (adds plan.md with Lesson 14 [x] and its evidence, lesson-14.log and this log; subject `measure(lesson): math P3 book 1 lesson 14 (track_id: math_p3_book1_lessons_2_14_20261207)`); commit 2 (plan.md only: adds ` Lesson commit: <sha of commit 1>. Records commit: <sha of commit 1>` to the first line of the Lesson 14 task). The real shas are in the final message and in `git log`, because a file cannot hold the sha of the commit that contains it.
+tests_run: LANGUAGE_AUDIT (whole folder exit 1 for the 3 known m01.json lines; m14.json alone 0, 0, 0 exit 0); DUPLICATE_AUDIT (0, 0, frames 4, exit 0); INDICATOR_ORDER (lesson: 14 indicator_order: ok, twice, pass); PACKAGE_CHECK (steps 12, unknown_ids 0, thai_chars 0, slots 113, fails 0, warns 4, pass, exit 0); RELEASE_VERIFY (exit 0, ok); PACKAGE_PATHS (exists yes, tracked 0); SLOT_LIST (113 lines, ASCII); PRINT_COMPILE (11 pages, every label holds, no fix round in the handoff folder); PDF_PATHS (exists yes, tracked 0); answers_logic_checked 27 of 27 (independent script 111 of 111); clue_items_unique 3 of 3; LOG_COPY_SCAN (log_copy_hits: 0); THAI_GREP, node-id guards, RELEASE_LEAK_CHECK, SCHEMA_DIFF_GUARD and LOOK_CONTRACT_GUARD (all clean, staged form)
+files_changed: measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md; measure/runs/math_p3_book1_lessons_2_14_20261207/lesson-14.log; measure/runs/math_p3_book1_lessons_2_14_20261207/jr-green-p4-lesson14-ee8b3452.log; outside the repository (untracked, in ~/Desktop/handoff/math-p3-b1/): package/m14.json, slots/m14.txt, topics/lessons-2-14.tsv (line 13), pdf/Math-Advantage-P3-Book-1-Lesson-14_PDFX-1a.pdf, pdf/chrome/m14.pdf, pdf/chrome/m14-repeat.pdf
+plan_updates: Lesson 14 [~] then [x] with package, audit and print evidence; commit 2 adds the commit 1 sha to the first line of the Lesson 14 task
+known_failures: none in this task. LANGUAGE_AUDIT on the whole folder still shows sentences_over_limit 3, all in m01.json (F-P1-LANG-1, open, not a lesson 14 value).
+handoff: Final HEAD is commit 2 of this role (its real sha is in the final message). phase_base_sha 9d163f59c10f0ccf678e834edf2ea058b53196a5; role_base_sha ee8b345298340fbe0ec8fd402ee3e565270ec255. Lesson 14 labels: package_sha256 c26e77154ae919d4a719205d45667d586f7341d11d7e14b23ceea330757bc5d6; steps 12; slots 113; fails 0; warns 4 (the 4 fixed not-applicable rows); PDF sha256 92d93f88535e4c45a07b5506d399aac49d7eac1d371ccbc2b5fa17ccc11bcfc7; pages 11; language audit (m14 alone) 0, 0, 0; duplicate audit 0, 0, frames 4; answers_logic_checked: 27 of 27; clue_items_unique: 3 of 3; log_copy_hits 0; lesson: 14 indicator_order: ok. Task flipped to [x]: Lesson 14 (evidence in the plan and in lesson-14.log). Tasks flipped to [b]: none. New files outside the repository: m14.json, m14.txt slot list, the PDF/X-1a and 2 chrome PDFs, the thirteenth line of the topic list. No look verdict given; the content review role of the phase owns it. Lesson 14 is the last lesson of the card; the Phase 4 content review is next. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
