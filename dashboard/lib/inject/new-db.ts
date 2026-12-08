@@ -19,6 +19,12 @@ const MAP_TABLES = {
     flashcard: 'sentencs_and_words_for_flashcard',
 } as const;
 
+/**
+ * The article columns the package does not own. An insert leaves them to the database default, and an
+ * update leaves the stored value. The package carries no value for them (Phase 7 of the track).
+ */
+export const UNOWNED_ARTICLE_COLUMNS = ['topic', 'sub_genre', 'words', 'author_id', 'is_public'] as const;
+
 /** Legacy ids to new uuids, keyed `<legacy table>:<legacy id>`. */
 export type IdMap = Map<string, string>;
 
@@ -140,8 +146,9 @@ export function newRows(pkg: LessonPackage, plan: IdPlan, now: Date) {
         sentences: a.sentences,
         words: null,
         is_approved: true,
-        is_draft: false,
-        is_published: true,
+        // Phase 7: every article stays hidden until the link backfill publishes it.
+        is_draft: true,
+        is_published: false,
     };
     const mcq = pkg.bank.mcq.map((q, i) => {
         const correct = q.options.indexOf(q.answer);
@@ -178,6 +185,17 @@ export function newRows(pkg: LessonPackage, plan: IdPlan, now: Date) {
 }
 
 export type NewRows = ReturnType<typeof newRows>;
+
+/**
+ * The article row without the columns the package does not own. An insert then keeps the database
+ * defaults, and an update keeps the stored values.
+ * @param article The article row of `newRows`.
+ * @returns The same row without the unowned columns.
+ */
+function ownedArticleRow(article: NewRows['article']): Record<string, unknown> {
+    const unowned = new Set<string>(UNOWNED_ARTICLE_COLUMNS);
+    return Object.fromEntries(Object.entries(article).filter(([key]) => !unowned.has(key)));
+}
 
 /**
  * A hash of the rows' content, so a second run can tell whether anything changed.
@@ -265,7 +283,8 @@ export function newStatements(rows: NewRows, plan: IdPlan, now: Date): Statement
     const id = rows.article.id;
     return [
         // The printed text is locked; some app passages break lines inside a paragraph, and the app shows them.
-        write('articles', rows.article, plan.article.action, ['sentences', 'words', 'translated_passage', 'translated_summary'], ['passage', 'content']),
+        // The unowned columns stay out of the statement: an insert keeps the database default, an update keeps the stored value.
+        write('articles', ownedArticleRow(rows.article), plan.article.action, ['sentences', 'translated_passage', 'translated_summary'], ['passage', 'content']),
         deleteOthersNewSql('multiple_choice_questions', id, rows.mcq.map((q) => q.id)),
         deleteOthersNewSql('short_answer_questions', id, rows.saq.map((q) => q.id)),
         deleteOthersNewSql('long_answer_questions', id, rows.laq.map((q) => q.id)),
@@ -314,15 +333,17 @@ const canon = (v: unknown): unknown =>
 const norm = (v: unknown) => JSON.stringify(canon(v ?? null));
 const flat = (v: unknown) => String(v ?? '').replace(/\s+/g, ' ').trim();
 
-function compare(label: string, expected: Record<string, unknown>, actual: Record<string, unknown> | undefined, sameText: string[] = []): string[] {
+function compare(label: string, expected: Record<string, unknown>, actual: Record<string, unknown> | undefined, sameText: string[] = [], omit: string[] = []): string[] {
     if (!actual) return [`${label}: missing`];
     return Object.entries(expected)
+        .filter(([k]) => !omit.includes(k))
         .filter(([k, v]) => (sameText.includes(k) ? flat(actual[k]) !== flat(v) : norm(actual[k]) !== norm(v)))
         .map(([k]) => `${label}.${k} differs`);
 }
 
 /**
- * Compares the new database with the rows the package makes.
+ * Compares the new database with the rows the package makes. The columns the package does not own are
+ * not compared: an insert leaves them to the database default, and an update leaves the stored value.
  * @param client A connected client of the new database.
  * @param rows The output of `newRows`.
  * @returns The differences; empty when the database matches.
@@ -330,7 +351,7 @@ function compare(label: string, expected: Record<string, unknown>, actual: Recor
 export async function verifyNew(client: Queryable, rows: NewRows): Promise<string[]> {
     const id = rows.article.id;
     const one = async (table: string, rowId: string) => (await client.query(`SELECT * FROM "${table}" WHERE id = $1`, [rowId])).rows[0];
-    const diffs = compare('articles', rows.article, await one('articles', id), ['passage', 'content']);
+    const diffs = compare('articles', rows.article, await one('articles', id), ['passage', 'content'], [...UNOWNED_ARTICLE_COLUMNS]);
     for (const [table, list] of [
         ['multiple_choice_questions', rows.mcq],
         ['short_answer_questions', rows.saq],
