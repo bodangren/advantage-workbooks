@@ -136,7 +136,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 - [~] **Track: Primary injector: write lesson packages into the live and cutover Primary databases, and verify them (task C10).** *(Created: 2026-10-01)*
   *Link: [./tracks/primary_injector_20261001/](./tracks/primary_injector_20261001/)*
-  *Status: reopened 2026-12-08 (PM, outcome primary-levels-5-9, rank 5): dry runs and local copies only; a production write and any deletion of old articles are Daniel's gates*
+  *Status: Phase 5 accepted 2026-12-08 at 7b0e9477 (dry runs and local rehearsal of the 550 packages pass). Open: approval per level (deferred:levels_5_9) and the first real write with the old-row deletions (deferred:deletion); Daniel's gates. No role writes to production.*
   *E12 real write: no write (decision 2026-11-27); C10 verified 248 of 250*
 
 - [~] **Track: Science Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-05)* *(Reopened: 2026-12-07)*
