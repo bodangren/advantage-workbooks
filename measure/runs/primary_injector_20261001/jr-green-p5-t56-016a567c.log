@@ -1,0 +1,37 @@
+Task 5.6 (Green, pair C). Route claude-agent/sonnet#high (Red model: opencode/tinsel-alpha-free). No coder delegated.
+Task 5.6 marked [~] before any file outside measure/ changed; closed [x] after the Green commit. Only that plan line changed.
+Red rerun before work: the two modules were missing and the SUMMARY line was absent, so the 9 RED rows failed (see mid-red-p5-t55-2ea91269.log).
+Changed: dashboard/scripts/inject-lessons.ts (SUMMARY line, fixed id <new uuid> in a dry run only). New: dashboard/lib/inject/rehearse.ts, dashboard/scripts/rehearse-inject-new.ts. Red tests and rehearsal-schema.sql not edited.
+GREEN_TEST_COMMAND_C exit 0: 2 files, 17 passed, 0 failed (includes row H7 on the real data slice).
+REGRESSION_TESTS exit 0: 6 files, 82 passed. GREEN_TEST_COMMAND_A exit 0: 15 passed. GREEN_TEST_COMMAND_B exit 0: 14 passed.
+PROJECT_LINT: eslint on the 3 changed .ts files exit 0.
+PROJECT_CHECKS: tsc --noEmit in one heavy-run, exit 0, 0 errors (the earlier TS1501 in the Red test is fixed at 2ea91269).
+PROJECT_TESTS, run 1 (one heavy-run, pipefail form): exit 1, 261 files, 4737 passed, 1 failed: apply-rebuild-map.test.ts, M3 "a dry run on the committed map prints mapped=229 and problems=0", TestTimeoutError 5000 ms under full-suite load (1563 s run). The file does not touch any changed file. Alone it passes 3 times (14 passed, under 1 s).
+PROJECT_TESTS, run 2 (same command, after the Green commit): exit 0, 261 files, 4738 passed, 0 failed. So the gate passed without a baseline name.
+Baseline file: baseline-project-tests-71f223b9.txt did not exist at any time of the run; the failure of run 1 is not at phase_base_sha either, because apply-rebuild-map.test.ts was added in pair B. No archive baseline run was needed after run 2 passed.
+Mutants M-C1 to M-C13 on a scratch copy under ~/.cache/tmp (removed after; the repo was not touched): each caught, see green-5-6-mutants-964c2f13.txt (19 lines: the clean copy, 13 mutants, and the extra forms M-C1b, M-C6b, M-C7b, M-C11b, M-C11c, M-C11d). No mutant escaped.
+Design notes for review:
+- The dry run uses a fixed id only when --dry-run is set; a real run still plans with random uuids and then re-plans through planNewLesson.
+- SUMMARY counts rows_update and rows_insert from the plan (a replaced article gives 1 update; its children insert). failed counts files that gave no plan. It prints after the loop, so an uncaught exception prints no SUMMARY.
+- The dry run of a replaced package still prints the backup path with the run time (the "first: the old objects" line), so two runs of such a package differ in that one line. Rows D2 uses packages without replaces. Not changed.
+- rehearse.ts seeds with INSERT text and reads with SELECT text. It has no UPDATE or DELETE text. All writes of packages go through writeNewLesson.
+- rehearseNew returns { lines, db, problems }; problems is the sum of the counts that must be 0. verify_diffs counts diffs of verifyPackageNew (after each write, and in pass 2 for every package).
+- The script reads the 16 book folders in level order, the inventory (raLevel, else level), and the map (package to keepId). The map fills meta.replaces in memory when it is absent; a different value counts as mismatch.
+- The 5.9 run over the real 550 files is not done here.
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track: primary_injector_20261001
+phase: Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)
+phase_base_sha: 71f223b9cadaf701cd6646730b6cff8492373064
+role_base_sha: 016a567c61fc3d771c4fb0cd622f073f36385413
+commits: 964c2f13 feat(inject): dry-run summary and the local PGlite rehearsal; plan-evidence commit follows (see green_head)
+green_head: the plan-evidence commit after 964c2f13 (git log -1 -- measure/tracks/primary_injector_20261001/plan.md)
+tests_run: GREEN_TEST_COMMAND_C exit 0 (17 passed); REGRESSION_TESTS exit 0 (82 passed); GREEN_TEST_COMMAND_A exit 0 (15 passed); GREEN_TEST_COMMAND_B exit 0 (14 passed); eslint exit 0; tsc --noEmit exit 0; full suite run 2 exit 0 (4738 passed); run 1 had 1 load timeout (apply-rebuild-map M3), passes alone
+files_changed: dashboard/scripts/inject-lessons.ts; dashboard/lib/inject/rehearse.ts (new); dashboard/scripts/rehearse-inject-new.ts (new); measure/tracks/primary_injector_20261001/plan.md (Task 5.6 line only); measure/runs/primary_injector_20261001/green-5-6-mutants-964c2f13.txt (new); measure/runs/primary_injector_20261001/jr-green-p5-t56-016a567c.log (new)
+plan_updates: Task 5.6 [~] then [x] with SHA 964c2f1 and evidence; no [b] tasks
+known_failures: none in the final gates; M-C1 to M-C13 all caught
+handoff: Reviewer scope is the 3 product files. The PROJECT_TESTS baseline file was not available; run 2 of the full suite passed with 0 failures. Possible Mid Red note: apply-rebuild-map.test.ts M3 uses the default 5000 ms timeout and reads 550 files; it timed out once under full-suite load. Task 5.9 runs the rehearsal over the real files with scripts/rehearse-inject-new.ts.
+END_MEASURE_AGENT_RESULT

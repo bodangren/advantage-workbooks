@@ -1,0 +1,20 @@
+clean scratch copy: exit 0
+M-C1 caught by D1, D3 (exit 1); draft counts approved packages
+M-C1b caught by H1, H2, H5, H6, H7, H8 (exit 1); rehearsal refuses a draft
+M-C2 caught by D2, D4 (exit 1); random uuids in the dry run
+M-C3 caught by D6 (exit 1); dry run writes an inject log line
+M-C4 caught by D1, D3, D4, D7 (exit 1); SUMMARY changes the order of two labels
+M-C5 caught by H3 (exit 1); rehearse.ts imports pg
+M-C6 caught by H4 (exit 1); rehearse.ts holds its own UPDATE text
+M-C6b caught by H1, H2, H4, H5, H6, H7 (exit 1); rehearse.ts does not call writeNewLesson
+M-C7 caught by H1, H2, H6, H7, H8 (exit 1); rehearsal ignores meta.replaces
+M-C7b caught by D1, D4 (exit 1); dry run ignores meta.replaces
+M-C8 caught by H6 (exit 1); rehearsal skips the verify
+M-C9 caught by H1, H5, H6 (exit 1); pass 2 writes every package again
+M-C10 caught by D9 (exit 1); legacy dry run prints a SUMMARY line
+M-C11 caught by D7 (exit 1); a failed package exits 0 (inject-lessons)
+M-C11b caught by H6, H8 (exit 1); a failed rehearsal exits 0 (script)
+M-C11c caught by H8 (exit 1); a run with 0 packages exits 0 (script)
+M-C11d caught by H8 (exit 1); rehearseNew does not reject 0 packages
+M-C12 caught by D5 (exit 1); dry run prints a database variable
+M-C13 caught by D8 (exit 1); dry run prints a thai string
