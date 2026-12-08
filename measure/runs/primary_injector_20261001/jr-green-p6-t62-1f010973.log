@@ -1,0 +1,46 @@
+Task 6.2 Green (pair D). Two new source files hold the render function and the CLI.
+Each test file stays unchanged. The Red tests stay immutable.
+
+Red rerun (one heavy-run, before the implementation):
+- RED_TEST_COMMAND_D exit 1, failed=26, passed=0.
+- Each failure stops at the file-exists assert.
+
+Green gates (one heavy-run):
+- GREEN_TEST_COMMAND_D exit 0, 26 passed, 0 failed.
+- REGRESSION_TESTS exit 0, 131 passed, 0 failed.
+- PROJECT_CHECKS (tsc) exit 0, 0 errors.
+- PROJECT_LINT exit 0 on the 2 source files and the 2 test files.
+- Thai character count: 0 in each new source file.
+
+Mutant gate M-D1 to M-D45 (one heavy-run, scratch copy outside the repo):
+- The clean scratch copy passes the 2 test files with exit 0.
+- Each mutant run exits 1 at its named row. The capture holds 45 lines.
+- Capture file: measure/runs/primary_injector_20261001/green-6-2-mutants-8e754f9e.txt.
+- M-D19 note: the direct packages-sort form passes TR7.
+- A frozen one-package array sort writes nothing in this runtime.
+- The splice-sort form is caught by TR7. The books-sort form is caught by TR3.
+- Missing row for the direct form: a frozen input with two packages in one book.
+
+Design notes:
+- rowPrefix takes the text after the first dash index.
+- A book id with no dash gives the whole book text after the first letter.
+- All real book ids of this phase hold a dash.
+- Each lesson table holds a Glossary part row, also with no entries.
+- The closed file list holds no graph artifact. The code commit holds no graph file.
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: primary_injector_20261001
+phase: Phase 6: Thai-check pages for the 550 packages
+baseline_sha: 1faaa80a5f75f78e1920489773d76be9ad091b25
+role_base_sha: 1f01097360ab10819f45fb27be261cc4a2c6edd9
+commits: 8e754f9e74bc526139cbaf0a236f771752d7a32c (Green); the plan commit that holds this log (evidence)
+tests_run: RED_TEST_COMMAND_D exit 1, failed=26 before implementation; GREEN_TEST_COMMAND_D exit 0, 26 passed; REGRESSION_TESTS exit 0, 131 passed; PROJECT_LINT exit 0; tsc exit 0; mutants M-D1 to M-D45 each caught by a named row at exit 1 (clean scratch exit 0)
+files_changed: dashboard/lib/thai-check/render.ts, dashboard/scripts/make-thai-check-page.ts, measure/tracks/primary_injector_20261001/plan.md (Task 6.2 line only), measure/runs/primary_injector_20261001/green-6-2-mutants-8e754f9e.txt, measure/runs/primary_injector_20261001/jr-green-p6-t62-1f010973.log
+plan_updates: Task 6.2 [x] with evidence and Green commit 8e754f9
+known_failures: M-D19 direct packages-sort form passes TR7 (exit 0); splice-sort form caught by TR7 and books-sort form caught by TR3. No other known failure.
+handoff: Review roles check the 2 new source files, the 2 test files, the mutant capture, and this log. No page of a real level exists. Facts changed: none.
+END_MEASURE_AGENT_RESULT
