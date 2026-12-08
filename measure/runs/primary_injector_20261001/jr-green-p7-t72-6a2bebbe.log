@@ -1,0 +1,55 @@
+Green · P7 T7.2 · primary_injector (Task 7.2, implementation)
+
+Base and scope:
+- phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078. role_base_sha: 6a2bebbe8d835d907fa02fd1a6c235344277af31 (verified with git rev-parse HEAD at the start). The Red commits a6f13574, 51458192, and 6a2bebbe sit inside phase_base_sha..HEAD. The Red commit 434a698b of Task 7.3 also sits inside that range; this task did not read, run, or change it.
+- The route was a non-Claude one (MiniMax-M3.1-Flash). This role read no file under content/ or docs/content-plans/, and it read no shared fixture and no checks.ts. It did not run the CLI on a real package.
+- No production database was opened. No database URL was read, printed, or written. The dry run of the 550 packages belongs to Task 7.5; this task did not run it.
+
+The change (one file: dashboard/lib/inject/new-db.ts):
+- The new constant UNOWNED_ARTICLE_COLUMNS names the five article columns the package does not own: topic, sub_genre, words, author_id, is_public.
+- newRows keeps the five values out of the statements. The helper ownedArticleRow drops them from the article row, so an insert keeps the database default and an update leaves the stored value. The articles statement no longer lists words as a jsonb column.
+- newRows stages every article: is_draft true and is_published false. The published column stays true, as the Red test of Task 7.1 states.
+- verifyNew does not compare the five unowned columns. The compare function gained an omit list, and the articles comparison names the five columns.
+- The package-owned columns keep their old behaviour: the passage and the content keep their stored text when they differ only in spaces, and the verification still reports a hand change of a package-owned value.
+
+The gates (one heavy-run each, exit 0):
+1. Focused Red file: `cd dashboard && CI=true npx vitest run __tests__/inject-preserve-update.test.ts`
+   Test Files 1 passed (1); Tests 10 passed (10); exit 0.
+2. Phase 5 regression set: `cd dashboard && CI=true npx vitest run __tests__/inject-new-db.test.ts __tests__/inject-integration.test.ts __tests__/inject-legacy.test.ts __tests__/inject-sql.test.ts __tests__/inject-gcloud-retry.test.ts __tests__/rebuild-map.test.ts __tests__/inject-new-run.test.ts __tests__/apply-rebuild-map.test.ts __tests__/inject-dry-run.test.ts __tests__/rehearse-inject-new.test.ts`
+   Test Files 10 passed (10); Tests 131 passed (131); exit 0.
+3. Lint: `cd dashboard && npx eslint lib/inject/new-db.ts` exit 0.
+4. Types: `cd dashboard && npx tsc --noEmit` in heavy-run, exit 0, no output.
+
+No Phase 5 row conflicts with the staged contract. The row N9 of inject-new-run.test.ts expects NULL in the five columns after an insert, and the rehearsal schema gives those columns no default, so the insert keeps NULL. The row N1 of inject-new-db.test.ts was changed by the Red role of Task 7.1 to the staged values. The Phase 6 files thai-check-render.test.ts and make-thai-check-page.test.ts do not touch the injector and were not run.
+
+The mutants (11, one heavy-run, the scratch copy outside the repository):
+- The scratch copy is at ~/.cache/tmp/green-7-2-mutants-646700fb/repo. The driver script and the table of mutations are outside the repository.
+- The control run of the row U1 on the clean copy exited 0.
+- U-M1 to U-M11 each exited 1 on their named row. The file `measure/runs/primary_injector_20261001/green-7-2-mutants-646700fb.txt` names the row of each mutant.
+- The staged state has two mutants of its own: U-M8 (the update keeps is_published true) and U-M9 (the insert keeps is_published true). The strategy names U-M1 to U-M7 only.
+- U-M5 writes false into is_public instead of NULL, because the column is NOT NULL. The row U5 catches it in the same way.
+
+Deviations and points for the next roles:
+- The plan bullet of Phase 7 keeps `sub_genre` and `words` in the list of the values that newRows carries. This task keeps them in the row and leaves them out of the statements, so an insert keeps the database default and an update keeps the stored value. The verification does not compare them. The Red test U6 and U9 pass with that form.
+- verifyNew compares the staged publication state. A verify run after the publish step of Task 7.4 therefore reports the published state as a difference. The publish verification of Task 7.4 must compare the published state.
+
+Commits:
+- The implementation sits in the commit with subject "feat(inject): updates keep unowned columns and articles are staged unpublished (track_id: primary_injector_20261001)".
+- This log, the mutant file, and the plan line sit in the commit with subject "measure(plan): Task 7.2 Green evidence (track_id: primary_injector_20261001)".
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: primary_injector_20261001
+phase: Phase 7: Preserve update values and publish only after links
+baseline_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+role_base_sha: 6a2bebbe8d835d907fa02fd1a6c235344277af31
+commits: 646700fb (the implementation of dashboard/lib/inject/new-db.ts); then the plan evidence commit with the subjects "feat(inject): updates keep unowned columns and articles are staged unpublished (track_id: primary_injector_20261001)" and "measure(plan): Task 7.2 Green evidence (track_id: primary_injector_20261001)"
+tests_run: the focused file exits 0 (10 passed, 0 failed); the Phase 5 regression set exits 0 (10 files, 131 tests); eslint exits 0 on lib/inject/new-db.ts; tsc --noEmit exits 0 in heavy-run; the Red file of Task 7.3 was not run
+files_changed: dashboard/lib/inject/new-db.ts, measure/runs/primary_injector_20261001/green-7-2-mutants-646700fb.txt, measure/runs/primary_injector_20261001/jr-green-p7-t72-6a2bebbe.log, measure/tracks/primary_injector_20261001/plan.md (the Task 7.2 line only)
+plan_updates: Task 7.2 [x] with the commit SHA 646700f and the counts
+known_failures: none
+handoff: Task 7.2 is closed with the SHA in the plan line. The update omits topic, sub_genre, words, author_id, and is_public from the SET, and the insert keeps the database default of the five. Every insert and every update stages the article as is_published false and is_draft true. The verification does not compare the five unowned columns and still reports a hand change of a package-owned value. The 11 mutants each fail their named row (file measure/runs/primary_injector_20261001/green-7-2-mutants-646700fb.txt). No Phase 5 row conflicts with the staged contract. Task 7.4 must compare the published state in its publish verification, because verifyNew compares the staged state. Facts changed: none.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,14 @@
+clean scratch copy: exit 0
+U-M1 caught by U1 (exit 1); the update writes NULL into topic
+U-M2 caught by U2 (exit 1); the update writes NULL into sub_genre
+U-M3 caught by U3 (exit 1); the update writes NULL into words
+U-M4 caught by U4 (exit 1); the update writes NULL into author_id
+U-M5 caught by U5 (exit 1); the update writes false into is_public (the column is NOT NULL, so NULL cannot be written)
+U-M6 caught by U6 (exit 1); the insert writes NULL over the non-NULL default of sub_genre
+U-M7 caught by U9 (exit 1); the verification compares the five preserved values as NULL
+U-M8 caught by U7 (exit 1); the update keeps is_published true
+U-M9 caught by U8 (exit 1); the insert keeps is_published true
+U-M10 caught by U2 (exit 1); the guard is missing and the update writes every column of the article row (U3 fails too)
+U-M11 caught by U1 (exit 1); the update writes a wrong value into topic
+
+The scratch copy is at ~/.cache/tmp/green-7-2-mutants-646700fb/repo, outside the repository. The driver script and the table of mutations are outside the repository too. Every mutant run named one row of dashboard/__tests__/inject-preserve-update.test.ts: 1 failed, 9 skipped. The control run of the same row on the clean copy exited 0. The failure of each mutant is a value assertion, not a load error.
