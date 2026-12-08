@@ -128,10 +128,11 @@ describe('new rows', () => {
             image: 'uuid-1',
             audio_url: '/audios/articles/uuid-1.mp3',
             audio_word_url: '/audios/words/uuid-1.mp3',
+            // Phase 7 stages every insert and update until the link backfill.
             published: true,
-            is_published: true,
+            is_published: false,
             is_approved: true,
-            is_draft: false,
+            is_draft: true,
             rating: 5,
         });
         expect(a.content).toBe(a.passage);
