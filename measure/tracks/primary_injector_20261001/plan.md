@@ -218,12 +218,13 @@ Phase 7 implements the 2026-12-09 decisions. It does not approve content, write 
   Mutants: P1/P-M1; P2/P-M2; P3/P-M3; P4/P-M4; P5/P-M1 to P-M4; P6/P-M5; P7/P-M9; P8/P-M8; P9/P-M7; P10/P-M6.
 - [x] Task 7.4 (Green): implement an explicit publish function and verification in `new-run.ts`; it publishes only the requested articles satisfying all three link gates. Green gate: focused tests, Phase 5 regression set, lint, and tsc pass. Closeout: mutants that publish without article objectives, word nodes, question links, all question rows linked, or correct ids are caught. Risk: critical. Owner: Green. 01d5cea
   Green evidence (01d5cea): the focused Red file of Task 7.3 exits 0 (10 passed, 0 failed, 0 skipped); the focused file of Task 7.1 exits 0 (10 passed); the Phase 5 regression set exits 0 (10 files, 131 tests); eslint exits 0 on `lib/inject/new-run.ts`; `tsc --noEmit` exits 0 in heavy-run; the mutants P-M1 to P-M9 each fail their named row and P-M10 fails no row (file `measure/runs/primary_injector_20261001/green-7-4-mutants-01d5cea7.txt`); the publish update carries the four link gates of `plan.md` and writes the two publication columns only; the function runs in one transaction and writes no link table; log `measure/runs/primary_injector_20261001/jr-green-p7-t74-fbcb3e76.log`.
-- [ ] Task 7.4a (Red): append P11 to `dashboard/__tests__/inject-publish-last.test.ts`. Risk: critical. Owner: Red.
+- [x] Task 7.4a (Red): append P11 to `dashboard/__tests__/inject-publish-last.test.ts`. Risk: critical. Owner: Red. 6120eb7
   Test several linked articles. Make a later UPDATE fail through a Queryable wrapper or rejecting trigger.
   Assert the call throws and publishes no article in the batch. Retry cleanly and assert all articles publish.
   Keep P1-P10 byte-equal. P11 must pass on Green and fail on scratch mutant P-M10.
   Gate command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/inject-publish-last.test.ts'`.
   Done when 11 tests pass on the repository and P11 fails on scratch P-M10.
+  Red evidence: commit `6120eb76` adds only P11. The gate command exited 0 with 11 passed and 0 skipped. ESLint exited 0. P1-P10 are byte-equal to the parent. A scratch copy without `BEGIN` exited 1: P11 failed because the batch stayed published after verification failed, and the other 10 tests passed. Scratch path: `~/.cache/tmp/mid-red-p7-t74a-1796756017-2815980` (removed).
 - [ ] Task 7.4b (Red): append H9-H14 and add link-table DDL. Risk: high. Owner: Red.
   Add DDL to `dashboard/lib/inject/rehearsal-schema.sql`. Copy it read-only from `packages/db/src/schema/primary-mastery.ts` and migration `0070_primary_objective_tags.sql`.
   Add rows to `dashboard/__tests__/rehearse-inject-new.test.ts`. Keep H1-H8 byte-equal; no existing row asserts full report order.

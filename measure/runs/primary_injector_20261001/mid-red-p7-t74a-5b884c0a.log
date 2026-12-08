@@ -1,0 +1,39 @@
+# Mid Red P7 Task 7.4a
+
+Role: measure-mid-red.
+Track: primary_injector_20261001.
+Phase: Phase 7, Preserve update values and publish only after links.
+Task: 7.4a, P11 batch rollback.
+phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+role_base_sha: 5b884c0a467ebd988bf8daeebdd9959966baee15
+
+## Scope and starting state
+
+The role base matched HEAD before edits. The phase base resolved. The initial worktree had unrelated dirty paths. Existing `measure/runs/storytime_print_r1_20261025/` and `measure/runs/storytime_week_package_20261022/` artifacts and `node_modules/` were generated or ignorable. The modified `video/storytime-song/scripts/render.mjs`, `dashboard/raw.json`, and untracked `dashboard/AGENTS.md` were unrelated user work. They remain untouched.
+
+The initial `[ ]` marker changed to `[~]` before the test edit. Commit `6120eb76` added only `dashboard/__tests__/inject-publish-last.test.ts`. P1-P10 were byte-equal to the parent.
+
+## Evidence
+
+- Targeted gate: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/inject-publish-last.test.ts'` — exit 0; 11 passed, 0 failed, 0 skipped.
+- ESLint: `cd dashboard && npx eslint __tests__/inject-publish-last.test.ts` — exit 0.
+- Mutant proof: scratch copy at `~/.cache/tmp/mid-red-p7-t74a-1796756017-2815980` removed `await db.query('BEGIN');`. The test file exited 1 with 10 passed and P11 failed on the unpublished-state assertion after the synthetic verification error. This proves P-M10 detection. The scratch copy was removed.
+- An initial scratch invocation used a missing Vitest path and exited 127. The corrected scratch invocation produced the proof above.
+- An initial target run exposed duplicate synthetic question IDs because the fixture helper supports two IDs. P11 now uses two linked articles. The final targeted run passes.
+- `git diff --check` passed. The P11 commit contains only the test file.
+
+## MEASURE_AGENT_RESULT
+
+status: complete
+role: measure-mid-red
+track: primary_injector_20261001
+phase: Phase 7
+phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+role_base_sha: 5b884c0a467ebd988bf8daeebdd9959966baee15
+baseline_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+resulting_head_before_evidence_commit: 6120eb76
+commits: 6120eb76 (P11 test); evidence commit is this log and plan update
+files: dashboard/__tests__/inject-publish-last.test.ts; measure/tracks/primary_injector_20261001/plan.md; measure/runs/primary_injector_20261001/mid-red-p7-t74a-5b884c0a.log
+tests: targeted Vitest 11 passed, 0 failed, 0 skipped; ESLint exit 0; P-M10 scratch 10 passed and P11 failed, exit 1
+remaining_failures: none
+facts_changed: none
