@@ -103,3 +103,49 @@ CREATE TABLE "primary_legacy_id_map" (
 );
 
 CREATE UNIQUE INDEX "primary_legacy_id_map_new_id_idx" ON "primary_legacy_id_map" USING btree ("table_name", "new_id");
+
+-- Objective-link tables copied on 2026-12-09 from reading-advantage-monorepo commit
+-- f3a447ea9f7c2c7b3da9196c7ed2219e376a8923: packages/db/src/schema/primary-mastery.ts
+-- and packages/db/drizzle/0070_primary_objective_tags.sql.
+CREATE TABLE "primary_article_objectives" (
+    "id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+    "article_id" uuid NOT NULL,
+    "short_id" text NOT NULL,
+    "node_id" text NOT NULL,
+    "role" text NOT NULL,
+    "graph_release" text NOT NULL,
+    "created_at" timestamp DEFAULT now() NOT NULL,
+    CONSTRAINT "primary_article_objectives_unique" UNIQUE ("article_id", "short_id", "role"),
+    CONSTRAINT "primary_article_objectives_article_id_articles_id_fk" FOREIGN KEY ("article_id") REFERENCES "articles" ("id") ON DELETE CASCADE
+);
+
+CREATE TABLE "primary_article_word_nodes" (
+    "id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+    "article_id" uuid NOT NULL,
+    "word" text NOT NULL,
+    "pos" text NOT NULL,
+    "node_id" text NOT NULL,
+    "role" text NOT NULL,
+    "graph_release" text NOT NULL,
+    "created_at" timestamp DEFAULT now() NOT NULL,
+    CONSTRAINT "primary_article_word_nodes_unique" UNIQUE ("article_id", "node_id"),
+    CONSTRAINT "primary_article_word_nodes_article_id_articles_id_fk" FOREIGN KEY ("article_id") REFERENCES "articles" ("id") ON DELETE CASCADE
+);
+
+CREATE TABLE "primary_question_objectives" (
+    "id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+    "article_id" uuid NOT NULL,
+    "question_id" uuid NOT NULL,
+    "question_type" text NOT NULL,
+    "short_id" text NOT NULL,
+    "node_id" text NOT NULL,
+    "graph_release" text NOT NULL,
+    "created_at" timestamp DEFAULT now() NOT NULL,
+    CONSTRAINT "primary_question_objectives_unique" UNIQUE ("question_id", "question_type", "short_id"),
+    CONSTRAINT "primary_question_objectives_article_id_articles_id_fk" FOREIGN KEY ("article_id") REFERENCES "articles" ("id") ON DELETE CASCADE
+);
+
+CREATE INDEX "primary_article_objectives_node_idx" ON "primary_article_objectives" USING btree ("node_id");
+CREATE INDEX "primary_article_word_nodes_node_idx" ON "primary_article_word_nodes" USING btree ("node_id");
+CREATE INDEX "primary_question_objectives_article_idx" ON "primary_question_objectives" USING btree ("article_id");
+CREATE INDEX "primary_question_objectives_node_idx" ON "primary_question_objectives" USING btree ("node_id");

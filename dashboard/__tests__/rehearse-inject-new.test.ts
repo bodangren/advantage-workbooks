@@ -452,3 +452,327 @@ describe('rehearse-inject-new (rows H1 to H8)', () => {
 function occurrencesOfMapRows(n: number): number {
     return n * 8;
 }
+
+interface Phase7OldSeed extends OldSeed {
+    sub_genre: string;
+    words: string[];
+    topic: string;
+    author_id: string;
+    is_public: boolean;
+}
+
+interface Phase7RehearseInput extends RehearseInput {
+    afterLinkSeed?: (db: PGlite, articleIds: string[]) => void | Promise<void>;
+}
+
+interface Phase7RehearseModule extends RehearseModule {
+    rehearseNew(input: Phase7RehearseInput): Promise<RehearseResult & { problems: number }>;
+}
+
+interface Phase7PublishModule {
+    formatPublishLine(result: { requested: number; linked: number; published: number; blocked: number }): string;
+}
+
+function phase7Olds(): Phase7OldSeed[] {
+    return Array.from({ length: 271 }, (_, index) => ({
+        id: `cP7OLD${String(index + 1).padStart(12, '0')}`,
+        level: 5,
+        title: `Phase 7 old ${index + 1}`,
+        sub_genre: `sub-genre-${index + 1}`,
+        words: [`word-${index + 1}`],
+        topic: `topic-${index + 1}`,
+        author_id: `phase7-user-${index + 1}`,
+        is_public: true,
+    }));
+}
+
+function phase7Specs(): Spec[] {
+    return Array.from({ length: 550 }, (_, index) => {
+        const bank = index % 2 === 1;
+        const book = bank ? 'bank-5' : 'quest-5';
+        const file = `${bank ? 'b' : 'l'}${String(Math.floor(index / 2) + 1).padStart(3, '0')}`;
+        const old = index < 229 ? phase7OldId(index) : undefined;
+        return {
+            id: `${book}/${file}`,
+            book,
+            file,
+            role: bank ? 'bank' : 'workbook',
+            title: `Phase 7 package ${index + 1}`,
+            ...(old ? { replaces: old } : {}),
+            mcq: 1,
+            saq: 1,
+            laq: 1,
+        };
+    });
+}
+
+function phase7OldId(index: number): string {
+    return `cP7OLD${String(index + 1).padStart(12, '0')}`;
+}
+
+function phase7Items(specs = phase7Specs()): RehearseItem[] {
+    return specs.map((spec) => ({ id: spec.id, pkg: readyPackage(spec) }));
+}
+
+function phase7Input(overrides: Partial<Phase7RehearseInput> = {}): Phase7RehearseInput {
+    const olds = phase7Olds();
+    const specs = phase7Specs();
+    return {
+        items: phase7Items(specs),
+        olds,
+        map: Object.fromEntries(specs.filter((spec) => spec.replaces).map((spec) => [spec.id, spec.replaces as string])),
+        now: NOW,
+        ...overrides,
+    };
+}
+
+const TASK_5_9_LINES = [
+    MARKER,
+    'PASS 1 packages=550 written=550 unchanged=0 refused=0 failed=0 article_update=229 article_insert=321 verify_diffs=0',
+    'PASS 2 packages=550 written=0 unchanged=550 refused=0 failed=0 article_update=0 article_insert=0 verify_diffs=0',
+    'DB articles=592 seeded_old=271 replaced=229 untouched_old=42 untouched_old_changed=0 children_wrong=0 old_children_left=0 map_rows_before=2168 map_rows_after=2168 map_rows_changed=0 created_at_changed=0',
+    'MAP mapped=229 matched=229 mismatch=0',
+];
+
+describe('rehearse-inject-new (rows H9 to H14)', () => {
+    it('H9 schema pin has the three link tables, required columns and article foreign keys', async () => {
+        const mod = (await import('../lib/inject/rehearse')) as unknown as Phase7RehearseModule;
+        const result = await mod.rehearseNew({
+            items: [{ id: 'quest-5/l01', pkg: readyPackage(rehearsalSpecs()[0]) }],
+            olds: [],
+            now: NOW,
+        });
+        try {
+            const { rows: columns } = await result.db.query<{ table_name: string; column_name: string }>(
+                `SELECT table_name, column_name
+                 FROM information_schema.columns
+                 WHERE table_schema = 'public'
+                   AND table_name = ANY($1::text[])
+                 ORDER BY table_name, ordinal_position`,
+                [['primary_article_objectives', 'primary_article_word_nodes', 'primary_question_objectives']],
+            );
+            const columnNames = new Set(columns.map((row) => `${row.table_name}.${row.column_name}`));
+            expect([...columnNames]).toEqual(
+                expect.arrayContaining([
+                    'primary_article_objectives.article_id',
+                    'primary_article_objectives.short_id',
+                    'primary_article_objectives.node_id',
+                    'primary_article_objectives.role',
+                    'primary_article_objectives.graph_release',
+                    'primary_article_word_nodes.article_id',
+                    'primary_article_word_nodes.word',
+                    'primary_article_word_nodes.pos',
+                    'primary_article_word_nodes.node_id',
+                    'primary_article_word_nodes.role',
+                    'primary_article_word_nodes.graph_release',
+                    'primary_question_objectives.article_id',
+                    'primary_question_objectives.question_id',
+                    'primary_question_objectives.question_type',
+                    'primary_question_objectives.short_id',
+                    'primary_question_objectives.node_id',
+                    'primary_question_objectives.graph_release',
+                ]),
+            );
+            const { rows: foreignKeys } = await result.db.query<{ table_name: string; column_name: string; foreign_table: string }>(
+                `SELECT tc.table_name, kcu.column_name, ccu.table_name AS foreign_table
+                 FROM information_schema.table_constraints tc
+                 JOIN information_schema.key_column_usage kcu
+                   ON tc.constraint_name = kcu.constraint_name AND tc.table_schema = kcu.table_schema
+                 JOIN information_schema.constraint_column_usage ccu
+                   ON ccu.constraint_name = tc.constraint_name AND ccu.table_schema = tc.table_schema
+                 WHERE tc.constraint_type = 'FOREIGN KEY'
+                   AND tc.table_schema = 'public'
+                   AND tc.table_name = ANY($1::text[])
+                   AND kcu.column_name = 'article_id'
+                   AND ccu.table_name = 'articles'`,
+                [['primary_article_objectives', 'primary_article_word_nodes', 'primary_question_objectives']],
+            );
+            expect(foreignKeys).toHaveLength(3);
+            expect(new Set(foreignKeys.map((row) => row.table_name))).toEqual(
+                new Set(['primary_article_objectives', 'primary_article_word_nodes', 'primary_question_objectives']),
+            );
+        } finally {
+            await result.db.close().catch(() => undefined);
+        }
+    }, 120_000);
+
+    it('H10 seeds 271 old articles with five non-NULL values and valid users (falsified by R-M1)', async () => {
+        const mod = (await import('../lib/inject/rehearse')) as unknown as Phase7RehearseModule;
+        let seededRows: {
+            legacy_id: string;
+            sub_genre: string;
+            words: string[];
+            topic: string;
+            author_id: string;
+            author_exists: boolean;
+            is_public: boolean;
+        }[] = [];
+        const olds = phase7Olds();
+        const spec: Spec = { ...rehearsalSpecs()[0], replaces: olds[0].id };
+        const result = await mod.rehearseNew({
+            items: [{ id: spec.id, pkg: readyPackage(spec) }],
+            olds,
+            now: NOW,
+            afterPass1: async (db) => {
+                const { rows } = await db.query<(typeof seededRows)[number]>(
+                    `SELECT m.legacy_id, a.sub_genre, a.words, a.topic, a.author_id,
+                            (u.id IS NOT NULL) AS author_exists, a.is_public
+                     FROM primary_legacy_id_map m
+                     JOIN articles a ON a.id = m.new_id
+                     LEFT JOIN users u ON u.id = a.author_id
+                     WHERE m.table_name = 'article' AND m.legacy_id = ANY($1::text[])
+                     ORDER BY m.legacy_id`,
+                    [olds.map((old) => old.id)],
+                );
+                seededRows = rows;
+            },
+        });
+        try {
+            expect(seededRows).toHaveLength(271);
+            expect(seededRows).toEqual(
+                olds.map((old) => ({
+                    legacy_id: old.id,
+                    sub_genre: old.sub_genre,
+                    words: old.words,
+                    topic: old.topic,
+                    author_id: old.author_id,
+                    author_exists: true,
+                    is_public: old.is_public,
+                })),
+            );
+        } finally {
+            await result.db.close().catch(() => undefined);
+        }
+    }, 180_000);
+
+    it('H11 computes preservation and staged counts from pass-one database state (falsified by R-M2, R-M3, R-M12)', async () => {
+        const mod = (await import('../lib/inject/rehearse')) as unknown as Phase7RehearseModule;
+        let stagedBeforePublish = 0;
+        const olds = phase7Olds();
+        const replacementIds = olds.slice(0, 229).map((old) => old.id);
+        const input = phase7Input({
+            afterPass1: async (db) => {
+                const { rows } = await db.query<{ staged: number }>(
+                    `SELECT count(*)::int AS staged
+                     FROM primary_legacy_id_map m
+                     JOIN articles a ON a.id = m.new_id
+                     WHERE m.table_name = 'article'
+                       AND m.legacy_id = ANY($1::text[])
+                       AND a.is_published = false AND a.is_draft = true`,
+                    [replacementIds],
+                );
+                stagedBeforePublish = rows[0].staged;
+                const { rows: first } = await db.query<{ id: string }>(
+                    `SELECT new_id AS id FROM primary_legacy_id_map
+                     WHERE table_name = 'article' AND legacy_id = $1`,
+                    [replacementIds[0]],
+                );
+                await db.query('UPDATE articles SET sub_genre = NULL WHERE id = $1', [first[0].id]);
+            },
+        });
+        const result = await mod.rehearseNew(input);
+        try {
+            expect(stagedBeforePublish).toBe(229);
+            expect(result.lines).toContain(
+                'PRESERVED replaced=229 sub_genre=228 words=229 topic=229 author_id=229 is_public=229 staged_unpublished=229',
+            );
+        } finally {
+            await result.db.close().catch(() => undefined);
+        }
+    }, 300_000);
+
+    it('H12 seeds every article and question link and publishes all 550 (falsified by R-M4 to R-M7, R-M11)', async () => {
+        const mod = (await import('../lib/inject/rehearse')) as unknown as Phase7RehearseModule;
+        const publish = (await import('../lib/inject/new-run')) as unknown as Phase7PublishModule;
+        const input = phase7Input();
+        const result = await mod.rehearseNew(input);
+        try {
+            const articleIds = input.items.map((item) => (item.pkg.db as { new: { articleId: string } }).new.articleId);
+            const { rows: articles } = await result.db.query<{ total: number; published: number }>(
+                `SELECT count(*)::int AS total,
+                        count(*) FILTER (WHERE is_published = true AND is_draft = false)::int AS published
+                 FROM articles WHERE id = ANY($1::uuid[])`,
+                [articleIds],
+            );
+            const { rows: questionCounts } = await result.db.query<{ total: number; linked: number }>(
+                `WITH current_questions AS (
+                    SELECT id, article_id FROM multiple_choice_questions WHERE article_id = ANY($1::uuid[])
+                    UNION ALL
+                    SELECT id, article_id FROM short_answer_questions WHERE article_id = ANY($1::uuid[])
+                    UNION ALL
+                    SELECT id, article_id FROM long_answer_questions WHERE article_id = ANY($1::uuid[])
+                 )
+                 SELECT count(*)::int AS total,
+                        count(*) FILTER (WHERE pqo.question_id IS NOT NULL)::int AS linked
+                 FROM current_questions q
+                 LEFT JOIN primary_question_objectives pqo
+                   ON pqo.article_id = q.article_id AND pqo.question_id = q.id`,
+                [articleIds],
+            );
+            const { rows: missingArticleLinks } = await result.db.query<{ c: number }>(
+                `SELECT count(*)::int AS c FROM articles a
+                 WHERE a.id = ANY($1::uuid[])
+                   AND NOT EXISTS (SELECT 1 FROM primary_article_objectives x WHERE x.article_id = a.id)`,
+                [articleIds],
+            );
+            const { rows: missingWordLinks } = await result.db.query<{ c: number }>(
+                `SELECT count(*)::int AS c FROM articles a
+                 WHERE a.id = ANY($1::uuid[])
+                   AND NOT EXISTS (SELECT 1 FROM primary_article_word_nodes x WHERE x.article_id = a.id)`,
+                [articleIds],
+            );
+            expect(articles[0]).toEqual({ total: 550, published: 550 });
+            expect(questionCounts[0].linked).toBe(questionCounts[0].total);
+            expect(missingArticleLinks[0].c).toBe(0);
+            expect(missingWordLinks[0].c).toBe(0);
+            expect(await totalRows(result.db, 'primary_article_objectives')).toBe(550);
+            expect(await totalRows(result.db, 'primary_article_word_nodes')).toBe(550);
+            expect(result.lines).toContain('PUBLISH requested=550 linked=550 published=550 blocked=0');
+            expect(result.lines).toContain(publish.formatPublishLine({ requested: 550, linked: 550, published: 550, blocked: 0 }));
+        } finally {
+            await result.db.close().catch(() => undefined);
+        }
+    }, 300_000);
+
+    it('H13 keeps the original five lines first, then PRESERVED and PUBLISH (falsified by R-M8, R-M9)', async () => {
+        const mod = (await import('../lib/inject/rehearse')) as unknown as Phase7RehearseModule;
+        const publish = (await import('../lib/inject/new-run')) as unknown as Phase7PublishModule;
+        const result = await mod.rehearseNew(phase7Input());
+        try {
+            expect(result.lines.slice(0, 5)).toEqual(TASK_5_9_LINES);
+            expect(result.lines[5]).toBe(
+                'PRESERVED replaced=229 sub_genre=229 words=229 topic=229 author_id=229 is_public=229 staged_unpublished=229',
+            );
+            const expectedPublish = publish.formatPublishLine({ requested: 550, linked: 550, published: 550, blocked: 0 });
+            expect(result.lines[6]).toBe(expectedPublish);
+        } finally {
+            await result.db.close().catch(() => undefined);
+        }
+    }, 300_000);
+
+    it('H14 blocks one article when its link seed is omitted (falsified by R-M10, R-M11)', async () => {
+        const mod = (await import('../lib/inject/rehearse')) as unknown as Phase7RehearseModule;
+        const publish = (await import('../lib/inject/new-run')) as unknown as Phase7PublishModule;
+        let blockedId = '';
+        const result = await mod.rehearseNew(
+            phase7Input({
+                afterLinkSeed: async (db, articleIds) => {
+                    blockedId = articleIds[0];
+                    await db.query('DELETE FROM primary_article_objectives WHERE article_id = $1', [blockedId]);
+                },
+            }),
+        );
+        try {
+            expect(result.lines).toContain('PUBLISH requested=550 linked=549 published=549 blocked=1');
+            expect(result.lines).toContain(publish.formatPublishLine({ requested: 550, linked: 549, published: 549, blocked: 1 }));
+            expect(result.problems).toBe(1);
+            const { rows } = await result.db.query<{ is_published: boolean; is_draft: boolean }>(
+                'SELECT is_published, is_draft FROM articles WHERE id = $1',
+                [blockedId],
+            );
+            expect(rows).toEqual([{ is_published: false, is_draft: true }]);
+        } finally {
+            await result.db.close().catch(() => undefined);
+        }
+    }, 300_000);
+});
