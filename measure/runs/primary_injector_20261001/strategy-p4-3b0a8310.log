@@ -35,3 +35,15 @@ Notes for the orchestrator:
 - measure-guard printed: the heading of "Phase 3: Implement" has no [checkpoint: <sha>]. This is an old gap, outside this role.
 - A temporary [~] stub line was needed to pass measure-guard while Phase 5 was written; it is removed before the commit.
 - The PM question list and the Red brief are in the final message of this role.
+
+MEASURE_AGENT_RESULT
+role: measure-strategy
+track: primary_injector_20261001
+status: complete
+commit: c706b9ae
+phase_base_sha: capture with `git rev-parse HEAD` right after commit c706b9ae, before Task 5.1 starts (gate baseline of the role: 3b0a831060e763f62e725f667e7d76cb282f3782)
+artifacts: plan.md, test-strategy.md, strategy-p4-3b0a8310.log, state-p4-20261208.txt, inject-dry-run-new-levels-5-9-baseline-20261208.txt
+handoff: PM approves or reverses DC1 to DC3 and relays questions 4 to 8; next role is Red for Task 5.1 (Task 5.3 may run in parallel)
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
