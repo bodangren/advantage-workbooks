@@ -1,0 +1,42 @@
+Green (records only), Phase 7, Task 7.6 (Review, one pass), track primary_injector_20261001.
+Session: Green · P7 T7.6 · primary_injector · records. Route: claude-agent/haiku (ra-quota pick green, run_id 9633).
+
+Scope: records only. No code, no test, no test run. The review artifacts are from Review A (deepseek/deepseek-flash#high, run_id 9631).
+
+Steps:
+1. Checked review-a-p7-e9dcf1ae.json and review-a-p7-e9dcf1ae.log: 0 Thai characters and 0 postgres(ql):// hits in each file.
+2. Set Task 7.6 to [~] in plan.md (one line), so the guard allowed shell writes.
+3. Committed the two review artifacts with explicit paths: 1980b10 "measure(runs): Review A of Phase 7 (track_id: primary_injector_20261001)".
+4. Added the Phase 7 closed-list bullet for the Task 7.8 files: docs/content-plans/primary-db-field-map.md, measure/tech-debt.md, measure/tech-debt-archive.md, measure/lessons-learned.md, measure/lessons-learned-archive.md.
+5. Added measure/tracks/primary_injector_20261001/metadata.json and measure/tracks.md to the track-files bullet. Both were not named before.
+6. Closed Task 7.6 [x] with SHA 1980b10 and the Review A evidence.
+
+Review result (from the review file, not re-run here):
+- Verdict PASS at e9dcf1a. 0 blocking findings. 7 nonblocking: F1 (Major, closed list; fixed in this commit), F2 to F7 (Nit).
+- 14 named test files, 189 tests passed, 0 failed, 0 skipped.
+
+Deviations:
+1. Tech-debt: F2 to F7 are not added to measure/tech-debt.md. The file holds 50 lines, which is the limit. The acceptance records them. The memory files are not changed.
+2. The guard reported a Phase 6 checkpoint note when Phase 7 started. It is informational here. Not changed.
+3. The evidence text names F2 to F7 as tech-debt entries. This commit states the tech-debt gap instead.
+
+Files changed in this task:
+- measure/runs/primary_injector_20261001/review-a-p7-e9dcf1ae.json (committed in 1980b10)
+- measure/runs/primary_injector_20261001/review-a-p7-e9dcf1ae.log (committed in 1980b10)
+- measure/tracks/primary_injector_20261001/plan.md
+- measure/runs/primary_injector_20261001/jr-green-p7-t76-records.log
+
+Not staged: dashboard/AGENTS.md, dashboard/raw.json, video/**.
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+status: complete
+task: 7.6
+role: green-records
+review_commit: 1980b10
+plan_commit: (see the git log for measure(plan): Task 7.6 closed)
+review_verdict: PASS at e9dcf1a; 0 blockers; 7 nonblocking
+tests_run_here: none
+tech_debt: not changed (50 lines; F2 to F7 recorded by acceptance)
+END_MEASURE_AGENT_RESULT

@@ -252,7 +252,8 @@ Phase 7 implements the 2026-12-09 decisions. It does not approve content, write 
   Append `PUBLISH requested=550 linked=550 published=550 blocked=0` after PRESERVED.
   Done when the dry run is deterministic, rehearsal exits 0, lines and counts match, and output contains no Thai or database URL.
   Evidence: dry run exit 0 twice, stderr 0, cmp 0, SUMMARY byte-equal to Task 5.8, NOT APPROVED 550; rehearsal exit 0, Task 5.9 lines byte-equal, PRESERVED and PUBLISH lines as above; files `inject-dry-run-new-levels-5-9-p7-20261209.txt`, `rehearsal-new-levels-5-9-p7-20261209.txt`, log `jr-green-p7-t75-529b6a7b.log`. c26eafd
-- [ ] Task 7.6 (Review, one pass): choose a model family other than Red and Green. Blocking only for a wrong written row, a wrong deleted row, a wrong package edit, a wrong refusal, or a wrongly published article. Security review applies to network isolation, secrets, and publish gating; UX/API review applies to the publish API contract; adversarial testing applies through mutants; browser review does not apply because no UI changes. Gate: review file reports 0 blockers or each blocker has a falsifiable fix. Risk: high. Owner: Review.
+- [x] Task 7.6 (Review, one pass): choose a model family other than Red and Green. Blocking only for a wrong written row, a wrong deleted row, a wrong package edit, a wrong refusal, or a wrongly published article. Security review applies to network isolation, secrets, and publish gating; UX/API review applies to the publish API contract; adversarial testing applies through mutants; browser review does not apply because no UI changes. Gate: review file reports 0 blockers or each blocker has a falsifiable fix. Risk: high. Owner: Review. 1980b10
+  Evidence (1980b10): Review A PASS at e9dcf1a (measure/runs/primary_injector_20261001/review-a-p7-e9dcf1ae.json, deepseek/deepseek-flash#high via ra-quota pick review-a, PM-approved route 2026-12-09 03:40; family other than Red openai and Green minimax and claude); 0 blockers, 7 nonblocking (F1 closed-list gap fixed in the plan; F2 to F7 nits not recorded in tech-debt because that file holds 50 lines; the acceptance records them); 14 named test files, 189 tests passed, 0 skipped. Log: `measure/runs/primary_injector_20261001/jr-green-p7-t76-records.log`.
 - [ ] Task 7.7 (Acceptance): run focused Green tests, regression tests, PROJECT_TESTS once, lint, and tsc. Risk: critical. Owner: Acceptance.
   Check the closed file list, Thai and URL scans, and Task 7.5 evidence. Use heavy-run for all Vitest and tsc commands.
   Do not run PROJECT_TESTS while Task 7.4b is intentionally red. Require all final tests to pass with zero skips.
@@ -267,7 +268,8 @@ Phase 7 closed file list (checked at acceptance):
 - `dashboard/scripts/rehearse-inject-new.ts`, `dashboard/lib/inject/rehearsal-schema.sql`
 - `dashboard/__tests__/inject-new-db.test.ts`, `dashboard/__tests__/inject-preserve-update.test.ts`
 - `dashboard/__tests__/inject-publish-last.test.ts`, `dashboard/__tests__/rehearse-inject-new.test.ts`
-- This track's `plan.md`, `test-strategy.md`, and Phase 7 evidence under `measure/runs/primary_injector_20261001/`
+- `docs/content-plans/primary-db-field-map.md`, `measure/tech-debt.md`, `measure/tech-debt-archive.md`, `measure/lessons-learned.md`, `measure/lessons-learned-archive.md`
+- This track's `plan.md`, `test-strategy.md`, `measure/tracks/primary_injector_20261001/metadata.json`, and Phase 7 evidence under `measure/runs/primary_injector_20261001/`, and `measure/tracks.md`
 
 No content package changes belong to Phase 7.
 
