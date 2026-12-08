@@ -41,12 +41,10 @@ Facts changed: none.
 
 MEASURE_AGENT_RESULT
 role: measure-jr-green
-status: pass
+status: complete
 track: primary_injector_20261001
 phase: Phase 7: Preserve update values and publish only after links
-baseline_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
-role_base_sha: 6a2bebbe8d835d907fa02fd1a6c235344277af31
-commits: 646700fb (the implementation of dashboard/lib/inject/new-db.ts); then the plan evidence commit with the subjects "feat(inject): updates keep unowned columns and articles are staged unpublished (track_id: primary_injector_20261001)" and "measure(plan): Task 7.2 Green evidence (track_id: primary_injector_20261001)"
+commits: 646700fb (the implementation of dashboard/lib/inject/new-db.ts); 70445f33 (the plan evidence commit, subject "measure(plan): Task 7.2 Green evidence (track_id: primary_injector_20261001)"). phase_base_sha 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078; role_base_sha 6a2bebbe8d835d907fa02fd1a6c235344277af31; the final Green head is the commit that carries this log
 tests_run: the focused file exits 0 (10 passed, 0 failed); the Phase 5 regression set exits 0 (10 files, 131 tests); eslint exits 0 on lib/inject/new-db.ts; tsc --noEmit exits 0 in heavy-run; the Red file of Task 7.3 was not run
 files_changed: dashboard/lib/inject/new-db.ts, measure/runs/primary_injector_20261001/green-7-2-mutants-646700fb.txt, measure/runs/primary_injector_20261001/jr-green-p7-t72-6a2bebbe.log, measure/tracks/primary_injector_20261001/plan.md (the Task 7.2 line only)
 plan_updates: Task 7.2 [x] with the commit SHA 646700f and the counts
