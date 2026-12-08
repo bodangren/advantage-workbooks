@@ -1,0 +1,36 @@
+Green · P6 T6.7 · primary_injector (Task 6.7, run, level 8)
+
+Route: claude-agent/sonnet#high (a Claude route; the run reads real Thai packages; recorded deviation as in Task 6.3). Run on the PM order of 2026-12-08 22:40.
+
+Steps and results:
+- Step 1: git status --porcelain on adventure-8.1, adventure-8.2, adventure-8.3, bank-8 printed 0 lines. phase_base_sha 1faaa80a is an ancestor of HEAD d9308bb2. Plan line of Task 6.7 set to [~] first.
+- Step 2: generator in one heavy-run, exit 0 for both pages. The 2 file names differ, so no subfolder was needed.
+  - A: PAGE book=adventure-8.1,adventure-8.2,adventure-8.3 books=3 packages=42 rows=2315 gaps=0 chars=265372. sha256 53c06adeaf8577b5fa8c22da1fb2e002dbb34862271ab9cfa41f4ae1b347a2ad.
+  - B: PAGE book=bank-8 books=1 packages=108 rows=5688 gaps=0 chars=615379. sha256 2a8d080762642eeba02bac4f4a517e29b2fe3281ccf232f8507664db1948f2d0.
+  - Rows 2315 + 5688 = 8003.
+- Step 3: second run into /tmp/thai-scratch-l8: same sha256 for both pages, cmp exit 0 for both.
+- Step 4: verifier (unchanged) python3 -I: the 7 lines of section 7.2 for each page, exit 0; with --export on the Drive export: A EXPORT distinct_ids=2315 duplicate_ids=0 en_found=2315 th_found=2315; B EXPORT distinct_ids=5688 duplicate_ids=0 en_found=5688 th_found=5688; exit 0 for both.
+- Step 5: ~/Desktop/handoff/thai-check/level-8/ holds the 2 pages, MANIFEST.txt, README.md (English; 0 Thai characters). sha256sum -c exit 0.
+- Step 6: drive-review uploaded both pages; both mimeType Google Doc, no split by book needed.
+  - A "Primary level 8 Thai check, Adventure books": https://docs.google.com/document/d/1D5zdrN1x-WCUhuYEznSmFzpEshaTUYmlGRF3Oc3Rsog/edit?usp=drivesdk
+  - B "Primary level 8 Thai check, bank-8": https://docs.google.com/document/d/1mrHLZIa4O9IM0z_t4-jq_ji04y06t4I80pJ9e-afi9Q/edit?usp=drivesdk
+- Step 7: one look at each page in Chrome headless (inside heavy-run; /tmp/thai-look-l8): 3 columns, Thai glyphs show, 0 empty boxes.
+- Evidence file: measure/runs/primary_injector_20261001/thai-check-level-8-20261208.txt
+- git status --porcelain -- content printed 0 lines. No package file or approval value changed. No approval function ran. No vitest, no tsc.
+
+Deviations: Claude route; drive-review run as python3 -I with the script path and --json; Drive export with gws drive files export; Chrome look run inside heavy-run (guard requirement).
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: primary_injector_20261001
+phase: Phase 6: Thai-check pages for the 550 packages
+baseline_sha: 1faaa80a5f75f78e1920489773d76be9ad091b25
+role_base_sha: d9308bb2ebcb6f7eba473bd8858938836251158f
+commits: evidence commit "measure(runs): Thai-check pages of level 8 built, checked and uploaded"; then a plan commit
+tests_run: generator exit 0 (2 pages); repeat run cmp exit 0; verifier exit 0 on both pages and with --export; Drive type is a Google Doc for both; no vitest or tsc run
+handoff: Task 6.7b (deferred:thai) waits for Daniel's word on both Drive docs. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
