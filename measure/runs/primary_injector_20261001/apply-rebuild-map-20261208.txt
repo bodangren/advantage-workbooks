@@ -1,0 +1,15 @@
+# Task 5.7 evidence: apply-rebuild-map (counts and checks only), run 2026-12-08, base HEAD c1c32454
+# run 1: npx tsx scripts/apply-rebuild-map.ts (exit 0, stderr 0 lines)
+APPLY mapped=229 set=229 same=0 problems=0 write=false
+# run 2: npx tsx scripts/apply-rebuild-map.ts --write (exit 0, stderr 0 lines)
+APPLY mapped=229 set=229 same=0 problems=0 write=true
+# run 3: npx tsx scripts/apply-rebuild-map.ts (exit 0, stderr 0 lines)
+APPLY mapped=229 set=0 same=229 problems=0 write=false
+# git diff --name-only -- content/primary | wc -l
+229
+# git diff --numstat -- content/primary | awk '$1!=2||$2!=1' | wc -l
+0
+# git diff --stat -- content/primary/tags.json | wc -l
+0
+# per-file check (JSON of HEAD version equals new JSON minus meta.replaces; replaces equals map keepId; approval and db equal)
+files=229 inmap=229 json_equal=229 replaces_equal=229 base_had_replaces=0 approval_equal=229 db_equal=229
