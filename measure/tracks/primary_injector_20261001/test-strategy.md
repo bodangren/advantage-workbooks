@@ -678,6 +678,46 @@ Task 7.3 rows P1-P3 omit, in turn, `primary_article_objectives`, `primary_articl
 
 Task 7.5 rehearsal assertions are R1-R5: 550 planned/written package counts match the expected line; pass 2 is unchanged; the five old values are preserved on exactly 229 updates; staged publication is 229 of 229 updates; and all 550 seeded-linked articles publish with 0 blocked. Any missing report line, mismatch, repeated write, or nonzero verify diff falsifies the rehearsal gate.
 
+### Publish contract (Tasks 7.3 and 7.4)
+
+`dashboard/lib/inject/new-run.ts` exports:
+
+```ts
+export type PublishResult = {
+    requested: number;
+    linked: number;
+    published: number;
+    blocked: number;
+    publishedIds: string[];
+    blockedIds: string[];
+};
+
+export async function publishNewLessons(db: Queryable, articleIds: readonly string[]): Promise<PublishResult>;
+export function formatPublishLine(r: PublishResult): string;
+```
+
+`formatPublishLine` returns exactly `PUBLISH requested=<n> linked=<n> published=<n> blocked=<n>`. It prints labeled integer values from `r`.
+
+The function runs in one transaction. It commits on success and rolls back on error. Duplicate input IDs count once. `requested` counts unique input IDs, including IDs that do not exist in `articles`. `linked` counts requested articles that satisfy the three-link predicate in Architecture and contracts. An unknown or unlinked ID is blocked. `published` counts linked requested articles that are published after the update, including articles that were already published. `blocked` is `requested - published`. The ID arrays contain unique IDs and partition the requested set.
+
+The UPDATE carries the full link predicate, so a race cannot publish an article after a required link disappears. It sets only `is_published=true` and `is_draft=false`. It does not change other columns. Already-published linked articles count as published. A repeated call returns the same counts and changes no row. Articles outside the requested IDs never change. An empty input returns all zero counts and runs no UPDATE.
+
+After the UPDATE, a verification SELECT checks every `publishedIds` entry against the link predicate and the published state. A failed check throws and rolls back. The function writes no link table and does not read `process.env`. The rehearsal calls `publishNewLessons` after it seeds synthetic rows in all three link tables. It prints exactly `PUBLISH requested=550 linked=550 published=550 blocked=0`. This line proves the PGlite rehearsal only.
+
+Task 7.1 may rely on these existing declarations. `newRows` is exported from `new-db.ts`; its inferred return type is `NewRows`.
+
+```ts
+export function newRows(pkg: LessonPackage, plan: IdPlan, now: Date);
+export async function verifyNew(client: Queryable, rows: NewRows): Promise<string[]>;
+export async function writeNewLesson(
+    client: Queryable,
+    planned: Extract<NewLessonPlan, { status: 'ready' }>,
+    now: Date,
+): Promise<{ diffs: string[]; ids: KnownIds & { contentHash: string; injectedAt: string } }>;
+```
+
+`Queryable` is imported from `./run`; it is the existing type used by `writeNewLesson`. Red 7.1 calls `newRows(pkg, planned.plan, now)`, writes with `writeNewLesson(db, planned, now)`, then calls `verifyNew(db, planned.rows)` and expects `[]`. It also SELECTs the article and asserts `is_published=false` and `is_draft=true`. The test must assert both the returned `diffs` and the staged database values. This pins the existing verification signature and the staged-state contract.
+
 ### Targeted commands and gates
 
 All Vitest and TypeScript compiler runs use this wrapper, including named-file runs:
