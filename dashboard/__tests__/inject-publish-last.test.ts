@@ -8,34 +8,6 @@ import type { Queryable } from '../lib/inject/run';
 
 const DASHBOARD = fileURLToPath(new URL('../', import.meta.url));
 const SCHEMA_SQL = fs.readFileSync(path.join(DASHBOARD, 'lib/inject/rehearsal-schema.sql'), 'utf8');
-const LINK_SCHEMA_SQL = `
-CREATE TABLE primary_article_objectives (
-    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    article_id uuid NOT NULL,
-    short_id text NOT NULL,
-    node_id text NOT NULL,
-    role text NOT NULL,
-    graph_release text NOT NULL
-);
-CREATE TABLE primary_article_word_nodes (
-    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    article_id uuid NOT NULL,
-    word text NOT NULL,
-    pos text NOT NULL,
-    node_id text NOT NULL,
-    role text NOT NULL,
-    graph_release text NOT NULL
-);
-CREATE TABLE primary_question_objectives (
-    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    article_id uuid NOT NULL,
-    question_id uuid NOT NULL,
-    question_type text NOT NULL,
-    short_id text NOT NULL,
-    node_id text NOT NULL,
-    graph_release text NOT NULL
-);
-`;
 
 const ARTICLE_A = '30000000-0000-4000-8000-000000000001';
 const ARTICLE_B = '30000000-0000-4000-8000-000000000002';
@@ -73,7 +45,6 @@ async function makeDb(): Promise<PGlite> {
     const db = new PGlite();
     dbs.push(db);
     await db.exec(SCHEMA_SQL);
-    await db.exec(LINK_SCHEMA_SQL);
     return db;
 }
 
@@ -329,11 +300,11 @@ describe('inject-publish-last (row P11)', () => {
         let failedVerification = false;
         const failingDb: Queryable = {
             async query(text, values) {
-                const result = await db.query(text, values);
+                const result = await db.query<{ id: string }>(text, values);
                 if (
                     !failedVerification &&
                     text.startsWith('SELECT "id", "is_published", "is_draft"') &&
-                    result.rows.some((row: { id: string }) => row.id === ARTICLE_B)
+                    result.rows.some((row) => row.id === ARTICLE_B)
                 ) {
                     failedVerification = true;
                     throw new Error(`Synthetic verification failure for last article ${ARTICLE_B}`);

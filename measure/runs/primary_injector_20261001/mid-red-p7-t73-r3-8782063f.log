@@ -1,0 +1,75 @@
+Round 3
+Task 7.3 Red repair.
+role_base_sha=8782063ff804601adfd901f2b8c584669da023fe
+phase_base_sha=2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+
+Targeted publish-last command:
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/Desktop/Workbooks/dashboard
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  03:08:09
+   Duration  11.51s (tests 99%)
+
+
+Targeted exit: 0
+
+TypeScript check via heavy-run:
+
+tsc exit: 0
+
+Rehearsal and preservation regression files in one heavy-run:
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/Desktop/Workbooks/dashboard
+
+
+ Test Files  2 passed (2)
+      Tests  24 passed (24)
+   Start at  03:11:18
+   Duration  59.62s (tests 100%)
+
+
+Regression command exit: 0
+eslint exit: 0
+
+Scratch mutant validation copy: /home/daniebo/.cache/tmp/publish-last-round3-1796760807-3721127
+CONTROL expected=0 exit=1 summary=
+Scratch dependencies now resolve from dashboard/node_modules.
+Scratch control exit: 0
+P-M1 row=P1: expected=1 exit=1 summary=     × P1: blocks publication when article objectives are absent 1450ms; Test Files  1 failed (1);      Tests  1 failed | 10 skipped (11);
+P-M2 row=P2: expected=1 exit=1 summary=     × P2: blocks publication when article word nodes are absent 1491ms; Test Files  1 failed (1);      Tests  1 failed | 10 skipped (11);
+P-M3 row=P3: expected=1 exit=1 summary=     × P3: blocks publication when question objective links are absent 1575ms; Test Files  1 failed (1);      Tests  1 failed | 10 skipped (11);
+P-M4 row=P4: expected=1 exit=1 summary=     × P4: blocks when one current question has no objective link 1515ms; Test Files  1 failed (1);      Tests  1 failed | 10 skipped (11);
+P-M5 row=P6: expected=1 exit=1 summary=     × P6: publishes only requested article ids 1434ms; Test Files  1 failed (1);      Tests  1 failed | 10 skipped (11);
+P-M6 row=P10: expected=1 exit=1 summary=     × P10: an empty request reports zero counts and publishes no article 1332ms; Test Files  1 failed (1);      Tests  1 failed | 10 skipped (11);
+P-M7 row=P9: expected=1 exit=1 summary=     × P9: staged articles stay hidden before links exist 1360ms; Test Files  1 failed (1);      Tests  1 failed | 10 skipped (11);
+P-M8 row=P8: expected=1 exit=1 summary=     × P8: reports unique requested, linked, published, and blocked counts 1453ms; Test Files  1 failed (1);      Tests  1 failed | 10 skipped (11);
+P-M9 row=P7: expected=1 exit=1 summary=     × P7: repeat publication returns the same result and changes no row 1394ms; Test Files  1 failed (1);      Tests  1 failed | 10 skipped (11);
+P-M10 row=P11: expected=1 exit=1 summary=     × P11: rolls back a linked batch when verification fails on the last article, then retries cleanly 1428ms; Test Files  1 failed (1);      Tests  1 failed | 10 skipped (11);
+All scratch mutations restored.
+Scratch removed.
+
+Fixture comparison:
+- The rehearsal fixture defines all three link tables used by the test.
+- It includes every inserted column: article_id, short_id, node_id, role, graph_release, word, pos, question_id, and question_type.
+- It adds generated id and created_at columns, uniqueness constraints, article foreign keys, and indexes. These do not change test inserts.
+- The test now loads the fixture as the sole source. No fixture change was needed.
+
+Round 3 results:
+- Targeted publish-last: exit 0, 11 passed, 0 skipped.
+- Rehearsal plus update-preservation files, one heavy-run: exit 0, 24 passed (14 + 10), 0 skipped.
+- tsc --noEmit through heavy-run: exit 0.
+- ESLint: exit 0.
+- Scratch control: 11 passed, 0 skipped.
+- P-M1 through P-M9 each failed its named row in a scratch copy.
+- P-M10 (no transaction) failed P11 in a scratch copy.
+- Scratch directory was removed after all mutation runs.
+- Task 7.3 was restored to its committed [x] line before the commit.
