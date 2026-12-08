@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: primary_injector_20261001
+phase: Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)
+commits: none
+tests_run: named Phase 5 tests 47 passed, regression tests 82 passed; dry-run malformed input exit 1; in-memory rename failure and missing-deliverable probes expose findings
+files_changed: review-a-p5-27c78f43.json and review-a-p5-27c78f43.log only
+plan_updates: none
+known_failures: F1 partial package edits on rename failure; F2-F5 nonblocking
+handoff: Route F1 to Green. Record F2-F5 as tech debt. HEAD unchanged. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

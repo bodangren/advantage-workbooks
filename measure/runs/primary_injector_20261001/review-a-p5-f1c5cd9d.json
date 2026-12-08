@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)",
+  "baseline_sha": "71f223b9cadaf701cd6646730b6cff8492373064",
+  "phase_base_sha": "71f223b9cadaf701cd6646730b6cff8492373064",
+  "role_base_sha": "f1c5cd9d7853dd6de3e8d2cd7c11f75c2da03f0a",
+  "audited_head_sha": "f1c5cd9d7853dd6de3e8d2cd7c11f75c2da03f0a",
+  "status": "fail",
+  "summary": "F1 is closed for a single rename failure. The new recovery path can lose a concurrent package edit or stop restoring other packages after a cleanup failure. All 97 named tests pass.",
+  "blocking_findings": [
+    "F6 [Blocker] review-a: dashboard/scripts/apply-rebuild-map.ts:322-326 restores the saved bytes without checking the current package. The in-memory probe made an independent title edit after the first rename and before the second rename failed. Recovery removed that title edit. This is a wrong package edit in the new recovery path. Preserve an intervening edit and report the recovery conflict.",
+    "F7 [Blocker] review-a: dashboard/scripts/apply-rebuild-map.ts:330-333 lets a cleanup error interrupt the remaining restorations. The in-memory probe failed the third forward rename, first restore rename, and first restore cleanup. It left two packages changed and two temporary files. Only the first package had a restore failure. The error was cleanup failed, not the promised cannot restore packages diagnostic. Attempt every independent restore despite cleanup errors. Report the remaining package ids and cleanup problems."
+  ],
+  "nonblocking_findings": [
+    "F8 [Nit] review-a: dashboard/__tests__/apply-rebuild-map.test.ts:737-758 checks bytes and temporary files after a single rename failure. It accepts either exit 1 or exit 2 and checks neither the fault count nor stderr. The Red failure proves M15 is not vacuous against the old implementation. The row does not prove the exact refusal contract or the double-failure diagnostic."
+  ],
+  "evidence": [
+    "F1 withdrawn: M15 passed on real temporary package files with first and second rename failures. Independent in-memory probes returned changed=[] and staged=0 for both cases.",
+    "F2-F5 remain nonblocking findings from round 1. The orchestrator routed them to technical debt. No further finding on those unchanged lines.",
+    "The restore writes a temporary file in the same folder and renames it into place (apply-rebuild-map.ts:323-326). This provides per-file atomic replacement when both calls succeed. main catches a recovery exception and returns 2 at lines 370-375.",
+    "An in-memory probe of the actual writeReplaces function injected a partial staging write failure before the first rename. It returned changed=[] and staged=0; the original error propagated.",
+    "The probe injected one failed restore rename. It returned error=cannot restore packages: quest-5/l01, changed=[quest-5/l01], staged=0. The other previously renamed package was restored. main returns 2 for this error.",
+    "A further cleanup failure returned error=cleanup failed, changed=[quest-5/l01,quest-5/l02], staged=2. The second package never reached its restore attempt (F7). The concurrent-edit probe returned concurrentEditRetained=false after the failed forward rename (F6). All probes used synthetic in-memory file operations. No package file changed.",
+    "M1-M15 use real temporary files or inspect a real plan. M3 uses the committed map in dry-run mode. M15 uses the real rename function for all calls except the injected failure. Red log round 4 reports 1 failed, 14 passed before the fix. Green and this review report 15 passed. No row depends solely on a missing output or bare digits.",
+    "The round 2 mutant file has named catching rows with exit 1 for all M-B1 to M-B12. M-B8 has both parser and behavior forms; M-B12 is caught by M15.",
+    "git diff --stat 27c78f43..f1c5cd9d lists exactly five paths: apply-rebuild-map.ts, its test, the round 2 mutant file, the Green log, and the Red log. It has 100 insertions and 4 deletions. No other phase code, SQL, package or evidence file changed since round 1. The phase-wide package numstat still has 229 files and no nonconforming line count.",
+    "The new range has zero Thai characters and zero database URL scheme matches. The supplied SHA matches HEAD at the start and end. No tracked dashboard or track files changed relative to HEAD. Facts changed: none."
+  ],
+  "commands": [
+    "git rev-parse HEAD (0, start and end)",
+    "git diff --numstat and git diff --stat 27c78f43..f1c5cd9d (0; five files)",
+    "git diff 27c78f43..f1c5cd9d -- dashboard/scripts/apply-rebuild-map.ts dashboard/__tests__/apply-rebuild-map.test.ts (0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && env -u NEW_DATABASE_URL -u LEGACY_DATABASE_URL -u PRIMARY_V2_DATABASE_URL -u DATABASE_URL CI=true npx vitest run __tests__/apply-rebuild-map.test.ts __tests__/inject-new-db.test.ts __tests__/inject-integration.test.ts __tests__/inject-legacy.test.ts __tests__/inject-sql.test.ts __tests__/inject-gcloud-retry.test.ts __tests__/rebuild-map.test.ts' (0; 7 files, 97 tests passed)",
+    "node in-memory simulation of writeReplaces (0; six cases: first rename, second rename, staging write, restore rename, cleanup error, concurrent edit)",
+    "Python3 mutant label and changed-file scan (0; M-B1 through M-B12 present, 0 Thai characters, 0 URL scheme matches)",
+    "git diff --numstat 71f223b9..f1c5cd9d -- content/primary (0; 229 paths, all 2 added/1 deleted)",
+    "git diff --name-only HEAD -- dashboard measure/tracks/primary_injector_20261001 (0; empty)"
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/review-a-p5-f1c5cd9d.json",
+    "measure/runs/primary_injector_20261001/review-a-p5-f1c5cd9d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "M15 passes, but apply-rebuild-map.ts:322-333 loses an intervening edit and can stop recovery early."},
+    {"axis": "test_meaning", "score": 4, "evidence": "M15 fails before the fix and all 12 pair B mutants have a named catching row, but the test does not cover concurrent edits or cleanup errors."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat confirms exactly the script, its test and the three expected evidence files."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The heavy-run passes 97 tests and the 13 mutant receipts include M-B12 and both M-B8 forms."}
+  ]
+}

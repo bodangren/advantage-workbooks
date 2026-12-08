@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)",
+  "baseline_sha": "71f223b9cadaf701cd6646730b6cff8492373064",
+  "phase_base_sha": "71f223b9cadaf701cd6646730b6cff8492373064",
+  "role_base_sha": "27c78f4367575f0407ad295aede61d03ba04e1d6",
+  "audited_head_sha": "27c78f4367575f0407ad295aede61d03ba04e1d6",
+  "status": "fail",
+  "summary": "The SQL path and the recorded runs pass. The apply script can leave a partial package edit when a rename fails. One blocking finding and four nonblocking findings.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: dashboard/scripts/apply-rebuild-map.ts:295-311,347-350: The apply script does not undo completed renames when a later rename fails. An in-memory simulation of the actual function returned firstChanged=true, secondChanged=false, stagedRemaining=1 after a second rename error. The command reports failure but leaves a changed package and an unchanged package. This violates Task 5.4 and S4. Add recovery for rename failures and a regression test that checks all original package bytes."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] review-a: dashboard/scripts/apply-rebuild-map.ts:176-211,269-278: The path check validates lexical paths only. It does not establish real filesystem containment for the scanned directories or files. S4 needs canonical containment checks before reads and edits. No outside-root edit was observed on the delivered files, so this is a hardening finding under the light-card rule.",
+    "F3 [Major] review-a: dashboard/scripts/inject-lessons.ts:213,371-374,474-481: A JSON syntax error aborts the dry run before the SUMMARY line. The command with /dev/null as the only input exits 1 and prints only Unexpected end of JSON input. It should count the failed file, name it, and print the summary. D7 uses valid JSON with an invalid schema and makes its summary check conditional (dashboard/__tests__/inject-dry-run.test.ts:266-284). No wrong database row or package edit results.",
+    "F4 [Major] review-a: dashboard/__tests__/rehearse-inject-new.test.ts:293-318: H3 and H4 return when both deliverables are absent (A4). An in-memory missing-file fixture executed each test body and neither reached an assertion. The behavior tests H1 and H5 still require the module, so the aggregate suite does not pass if it is missing. Make the static checks strict after Green. D3 also allows an absent approved header (inject-dry-run.test.ts:216-222).",
+    "F5 [Nit] review-a: measure/tracks/primary_injector_20261001/plan.md:90,92,94: The plan records old mutant gaps and old counts without marking their later evidence. N5b and M14 now catch M-A11 and the M-B8 behavior form, per the round 2 Red logs. D10 and M-C14 extend pair C to 18 tests. The later Green log records that tsc passes. Link those records to the relevant tasks; retain the historical first runs."
+  ],
+  "evidence": [
+    "HEAD matched the supplied SHA at start and end. The exact range has 10 dashboard files, 229 package files, and 15 Measure files. No tracked dashboard or track changes relative to HEAD.",
+    "47 new tests and 82 regression tests pass with the database URL variables unset. No full suite run by this role. Green records full-suite run 2 exit 0 (4738 tests) and the first-run timeout.",
+    "new-run.ts:51-63 refuses before readLegacyMap; :79-81 uses the shared transaction and then verifyNew. new-db.ts:225-252 keeps created_at on updates and scopes deletes to article_id. N1-N9 and N5b use real PGlite; N7 demonstrates rollback and N8 preserves unrelated rows.",
+    "rehearsal-schema.sql:10-105 matches the six monorepo table definitions and migration 0060 for columns, types, defaults, keys, and article/flashcard constraints. The users stub covers author_id. It does not prove production schema or downstream views.",
+    "inject-lessons.ts:285-331 preserves approval, connection, planning, backup, upload, write, verify, and recording order. The real plan key is used for objects, Tutor manifest, and hash. new-db.ts:83-100 uses a legacy id or the current article uuid, so the key remains stable on the next run. N14 covers the insert path; N3 covers hash stability with no Tutor extra. No live upload test.",
+    "S1: the 25 changed nonpackage files have zero database URL scheme matches and zero Thai characters; N10 and D5 canary checks passed. The live error and upload paths remain untested. S2: rehearse.ts:208 constructs local PGlite, and its writer uses a supplied Queryable. No network client in that path. S3: inject-lessons.ts:285 checks approval before reading URL; N10 and N11 pass. S4: M4, M6, M7 and M14 prove expected edits, conflicts and dry-run behavior; F1 and F2 are exceptions to the general guarantee.",
+    "Task 5.7 evidence has all three APPLY lines, json_equal=229, replaces_equal=229, approval_equal=229, db_equal=229. Exact git numstat confirms 229 package files each 2 added and 1 deleted; tags.json stat is empty. Per-file semantics are taken from Green evidence because the Thai rule prohibits inspection of package bodies.",
+    "Task 5.8 evidence has both exact SUMMARY lines, cmp exit 0, 550 refusal markers and both exit codes 0. Task 5.9 report has exact PASS 1 and PASS 2 lines, 592 articles, 42 untouched olds, map rows 2168 before and after, and 229 matches. No Thai characters or database URL schemes in either file.",
+    "Mutants: all named M-A, M-B and M-C rows have evidence across the original mutant files and the later role logs. M-A11 is caught by N5b and M-B8 behavior variant by M14 (Red round 2 logs, exit 1); M-C14 by D10 (Green r2 mutant file, exit 1). Labeled integers are parsed in M12, D1 and H2 (A3). No A5 false pass claim found in current task evidence; F5 records historical evidence drift.",
+    "Graph file dated 2026-11-30; graph caller queries returned no matches. Read-only rg fallback identified production callers of the new symbols in inject-lessons.ts, rehearse.ts and rehearse-inject-new.ts. No modified orchestrator scripts, registry or framework contract tests. build-graph checkpoint: no-report-warranted (stale graph, not a graph utility defect).",
+    "Facts changed: none."
+  ],
+  "commands": [
+    "git rev-parse HEAD (0, start and end)",
+    "git diff --numstat 71f223b9..27c78f43 (0); package count and line checks (0)",
+    "git diff 71f223b9..27c78f43 -- dashboard/scripts/inject-lessons.ts (0); read changed dashboard sources and test files (0)",
+    "From dashboard: env -u NEW_DATABASE_URL -u LEGACY_DATABASE_URL -u PRIMARY_V2_DATABASE_URL -u DATABASE_URL CI=true npx vitest run __tests__/inject-new-run.test.ts __tests__/apply-rebuild-map.test.ts __tests__/inject-dry-run.test.ts __tests__/rehearse-inject-new.test.ts (0; 47 passed)",
+    "From dashboard: env -u NEW_DATABASE_URL -u LEGACY_DATABASE_URL -u PRIMARY_V2_DATABASE_URL -u DATABASE_URL CI=true npx vitest run __tests__/inject-new-db.test.ts __tests__/inject-integration.test.ts __tests__/inject-legacy.test.ts __tests__/inject-sql.test.ts __tests__/inject-gcloud-retry.test.ts __tests__/rebuild-map.test.ts (0; 82 passed)",
+    "From dashboard: env -u NEW_DATABASE_URL -u LEGACY_DATABASE_URL -u PRIMARY_V2_DATABASE_URL -u DATABASE_URL npx tsx scripts/inject-lessons.ts --target new --dry-run --no-tutor /dev/null (1; no SUMMARY)",
+    "node in-memory simulation of writeReplaces with a second rename I/O failure (0; firstChanged=true, secondChanged=false, stagedRemaining=1)",
+    "node missing-deliverable fixture for H3/H4 with fs.existsSync false (0 on corrected probe; both return without assertions)",
+    "repo-graph callers graph.db planNewLesson / writeNewLesson / newStatements / newRowsHash (1, no matches); rg production callers (0)",
+    "Python3 scan of changed nonpackage paths and evidence (0; zero Thai characters and URL scheme matches); rg measure/tracks in four test files (1, no hits)",
+    "git diff --name-only HEAD -- dashboard measure/tracks/primary_injector_20261001 (0; empty)"
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/review-a-p5-27c78f43.json",
+    "measure/runs/primary_injector_20261001/review-a-p5-27c78f43.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "N1-N9 and H1-H2 pass, but apply-rebuild-map.ts:311 leaves a partial edit on a rename failure."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "47 tests pass with real PGlite and filesystem fixtures, but H3 and H4 pass on missing deliverables."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --numstat shows only the 10 dashboard files, 229 mapped packages, and 15 Measure records."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The three evidence files match Tasks 5.7-5.9, and the role logs record the gap mutants that the plan does not yet link."
+    }
+  ]
+}

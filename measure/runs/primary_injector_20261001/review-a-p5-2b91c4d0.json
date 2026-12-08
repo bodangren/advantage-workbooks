@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)",
+  "baseline_sha": "71f223b9cadaf701cd6646730b6cff8492373064",
+  "phase_base_sha": "71f223b9cadaf701cd6646730b6cff8492373064",
+  "role_base_sha": "2b91c4d07dbc1c94733c3ae93647e60df216c89f",
+  "audited_head_sha": "2b91c4d07dbc1c94733c3ae93647e60df216c89f",
+  "status": "pass",
+  "summary": "F7 is fixed. The single-operator scope resolves the F6 contest. All 98 named tests pass, and the 13 Pair B mutants have named catching rows. One cleanup reporting item remains as technical debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F9 [Nit] review-a: dashboard/scripts/apply-rebuild-map.ts:292-304,323-345: removeQuietly attempts every cleanup but suppresses errors. A failed cleanup can leave a staging or restore file without a diagnostic for that file. The in-memory staging and cleanup probes left one temporary file and no changed package. Document that cleanup is best effort and identify leftovers in a later hardening change. Late finding: tech-debt (no wrong package edit)."
+  ],
+  "evidence": [
+    "F6 withdrawn: the forward path at apply-rebuild-map.ts:315-331 already stages a snapshot and replaces the original file without coordination with another writer. The recovery path has the same single-operator requirement. Task 5.7 and apply-rebuild-map-20261208.txt record the intended run with 229 equal JSON comparisons. No observed concurrent edit affected that run. The contest narrows the required guarantee to a single operator, so the concurrent-writer case does not block this phase.",
+    "F6 debt note: a concurrent writer remains a risk in both the forward and recovery paths. A clean initial tree and a final diff cannot detect an intervening edit that a later rename overwrites. Document exclusive use of the affected package files before a future write. This is not a finding kept on contest.",
+    "F7 closed: removeQuietly at lines 292-298 catches cleanup errors. The restore write and rename have their own catch at lines 337-343. Each loop iteration continues, and main returns 2 at lines 383-388.",
+    "Independent in-memory probes exercised the actual removeQuietly, writeReplaces and main function bodies with a synthetic file adapter. First, middle and last forward rename failures returned 2, no changed packages, no leftovers, and respectively 0, 1 and 3 restore attempts.",
+    "A staging write failure returned 2, no changed packages and no leftovers. With a staging cleanup error it still attempted both cleanups and left only the file whose cleanup failed.",
+    "A restore rename failure and a restore write failure each returned 2 with cannot restore packages: quest-5/l01. In both cases the second restore succeeded, no temporary files remained, and only the failed restore's package was changed.",
+    "The combined forward, restore and cleanup fault returned 2 with cannot restore packages: quest-5/l01. It attempted both restores and all six cleanups. Only the failed package and its restore file remained changed or present respectively. This closes the F7 symptom that previously left a second package changed.",
+    "Multiple restore failures returned 2 with exactly the two failed package ids, quest-5/l01 and quest-5/l03. The middle package was restored. A cleanup-only error during recovery did not stop any restore. A staged cleanup failure left one temporary file with no changed packages (F9). All eleven probe cases returned 2, had zero stdout lines, and printed no synthetic package text.",
+    "F8 closed for the requested change: M15 now requires exit 2 and checks for absence of package title text. M16 requires exit 2, the cannot-restore diagnostic, the hash of each unaffected package, and the absence of unrelated temporary files. The Red log round 5 records M16 failing before Green and passing with a scratch fix.",
+    "The seven named Vitest files pass 98 tests in one heavy-run (16 Pair B and 82 regression). The 16 Pair B rows check real filesystem behavior, a real plan, or labeled output. No missing-output check is accepted as a success. The round 3 mutant file has M-B1 through M-B13 with named rows and exit 1. M-B8 has two forms and M-B13 names M16.",
+    "The delta has exactly five paths: the test, script, round 3 mutant file and the two role logs. It has 117 insertions and 5 deletions. No other phase files changed. The changed paths contain zero Thai characters and zero database URL scheme matches.",
+    "F2-F5 remain the original technical debt items. Round 3 introduces no new wrong package edit or wrong refusal under the accepted single-operator scope. HEAD matches the supplied SHA at the beginning and end. Facts changed: none."
+  ],
+  "commands": [
+    "git rev-parse HEAD (0, start and end)",
+    "git diff --numstat and git diff --stat f1c5cd9d..2b91c4d0 (0; five paths)",
+    "git diff f1c5cd9d..2b91c4d0 -- dashboard/scripts/apply-rebuild-map.ts dashboard/__tests__/apply-rebuild-map.test.ts (0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && env -u NEW_DATABASE_URL -u LEGACY_DATABASE_URL -u PRIMARY_V2_DATABASE_URL -u DATABASE_URL CI=true npx vitest run __tests__/apply-rebuild-map.test.ts __tests__/inject-new-db.test.ts __tests__/inject-integration.test.ts __tests__/inject-legacy.test.ts __tests__/inject-sql.test.ts __tests__/inject-gcloud-retry.test.ts __tests__/rebuild-map.test.ts' (0; 7 files, 98 tests passed)",
+    "node in-memory fault probes of removeQuietly, writeReplaces and main (0; eleven cases, each exit 2, no package text)",
+    "Python3 mutant label and changed-file scan (0; M-B1 through M-B13 present; zero Thai characters and database URL scheme matches)",
+    "git diff --name-only HEAD -- dashboard measure/tracks/primary_injector_20261001 (0; empty)"
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/review-a-p5-2b91c4d0.json",
+    "measure/runs/primary_injector_20261001/review-a-p5-2b91c4d0.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Eleven recovery probes returned exit 2 and attempted all possible restores; cleanup leftovers remain a documented limit."},
+    {"axis": "test_meaning", "score": 4, "evidence": "M15 and M16 pass; the round 3 mutant file contains a catching row for every Pair B mutant."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The range stat lists exactly five expected files and no other phase changes."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The heavy-run reports 98 passes, and the independent fault probes record error text, changed files, leftovers and restore attempt counts."}
+  ]
+}
