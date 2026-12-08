@@ -9,7 +9,8 @@ import { recordInjection } from '../lib/lesson-package/store';
 import { appArticleId, appUploadArgs, backupPath, bucketObjects, legacyRows, newCuid, rowsHash } from '../lib/inject/legacy';
 import { matchLocales } from '../lib/inject/legacy-locales';
 import { legacyStatements } from '../lib/inject/sql';
-import { newRows, newRowsHash, newStatements, planIds, readLegacyMap, verifyNew } from '../lib/inject/new-db';
+import { newRows, newRowsHash, newStatements, planIds } from '../lib/inject/new-db';
+import { approvalRefusal, planNewLesson, writeNewLesson } from '../lib/inject/new-run';
 import { applyStatements, verifyLegacy } from '../lib/inject/run';
 import { runWithRetry } from '../lib/inject/gcloud';
 import { voicesFor } from '../lib/media/audio';
@@ -198,7 +199,7 @@ async function injectNew(opts: Options, state: RunState, file: string, now: Date
         return 1;
     }
     const pkg = parsed.data;
-    const approved = pkg.approval.lesson.status === 'approved';
+    const approved = !approvalRefusal(pkg, {});
     const known = pkg.db.new;
     // A package with legacy ids was moved by the cutover ETL; its rows are updated through the id map.
     const legacyArticleId = appArticleId(pkg);
@@ -225,14 +226,14 @@ async function injectNew(opts: Options, state: RunState, file: string, now: Date
         const manifest = tutorManifest(items, { articleId: key, bucket: opts.tutorBucket, title: pkg.meta.title, narratorVoice: voices.narrator, teacherVoice: voices.teacher, speed: 0.75, generatedAt: now.toISOString() });
         return { tutor: { uploads, manifest } };
     };
-    let tutor;
+    let tutor: { uploads: ReturnType<typeof tutorUploads>; manifest: ReturnType<typeof tutorManifest> } | undefined;
     try {
         tutor = tutorFor(plan.key).tutor;
     } catch (e) {
         console.error(`${book}/${lesson}: ${(e as Error).message}`);
         return 1;
     }
-    const objects = bucketObjects(pkg, plan.key);
+    let objects = bucketObjects(pkg, plan.key);
     const hashOf = (r: ReturnType<typeof newRows>) => newRowsHash(r, tutor && { ...tutor.manifest, generatedAt: undefined });
     const describe = (p: typeof plan) => {
         const all = [p.article, ...Object.values(p.mcq), ...Object.values(p.saq), ...Object.values(p.laq), p.flashcard];
@@ -255,22 +256,35 @@ async function injectNew(opts: Options, state: RunState, file: string, now: Date
         if (opts.showSql) for (const s of newStatements(rows, plan, now)) console.log(`  ${s.text}`);
         return 0;
     }
-    if (!approved) {
+    const notApproved = () => {
         console.error(`${book}/${lesson}: not approved (approval.lesson is draft); skipped`);
         return 1;
-    }
+    };
+    // The check comes before the database URL is read, so a refused package never reaches a connection.
+    if (approvalRefusal(pkg, {})) return notApproved();
     const url = process.env[opts.dbEnv!];
     if (!url) throw new Error(`Set ${opts.dbEnv} to the database URL`);
     if (!state.client) {
         state.client = new Client({ connectionString: url });
         await state.client.connect();
     }
-    // Read the id map, then plan again with the real uuids of the rows that the cutover moved.
-    plan = planIds(input, await readLegacyMap(state.client, pkg.db.legacy, legacyArticleId));
-    rows = newRows(pkg, plan, now);
-    const hash = hashOf(rows);
+    // Read the id map, then plan again with the real uuids of the rows that the cutover moved. The Tutor
+    // manifest and the bucket objects use the bucket key of that plan: a new article has no key before it.
+    const planned = await planNewLesson(state.client, pkg, {
+        now,
+        force: opts.force,
+        hashExtra: (key: string) => {
+            const t = tutorFor(key).tutor;
+            return t && { ...t.manifest, generatedAt: undefined };
+        },
+    });
+    if (planned.status === 'refused') return notApproved();
+    ({ plan, rows } = planned);
+    const hash = planned.hash;
+    tutor = tutorFor(plan.key).tutor;
+    objects = bucketObjects(pkg, plan.key);
     const label = `${book}/${lesson} "${pkg.meta.title}" → articles ${rows.article.id} (${plan.article.action}; ${describe(plan)})`;
-    if (known?.contentHash === hash && !opts.force) {
+    if (planned.status === 'unchanged') {
         console.log(`${label}: unchanged; skipped`);
         return 0;
     }
@@ -288,9 +302,8 @@ async function injectNew(opts: Options, state: RunState, file: string, now: Date
     }
     if (opts.upload) await upload(root, objects, opts.bucket);
     if (opts.upload && tutor) uploadTutor(root, tutor.uploads, tutor.manifest, opts.tutorBucket);
-    await applyStatements(state.client, newStatements(rows, plan, now));
-    const diffs = await verifyNew(state.client, rows);
-    recordInjection(root, book, lesson, 'new', { ...rows.ids, contentHash: hash, injectedAt: now.toISOString() });
+    const { diffs, ids } = await writeNewLesson(state.client, planned, now);
+    recordInjection(root, book, lesson, 'new', ids);
     const log = { time: now.toISOString(), target: 'new', lesson: `${book}/${lesson}`, articleId: rows.ids.articleId, key: plan.key, backupId: state.backupId, bucketBackup: backedUp ? backupPath('', now) : undefined, hash, objects: opts.upload ? objects.map((o) => o.to) : [], tutorClips: opts.upload && tutor ? tutor.uploads.length : 0, verify: diffs };
     fs.appendFileSync(path.join(root, book, 'inject-log.jsonl'), `${JSON.stringify(log)}\n`);
     if (diffs.length) {
