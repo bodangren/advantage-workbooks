@@ -25,3 +25,26 @@ plan_updates: Task 5.1 [x] with evidence and Red commit 7ce229f
 known_failures: N1-N9 fail on the missing module (expected Red). N13 fails until Task 5.2 refactors injectNew. Total failed=10. N10, N11, N12 pass.
 handoff: Green pair A implements new-run.ts and the injectNew refactor. N13 must pass at Green. Facts changed: none.
 END_MEASURE_AGENT_RESULT
+
+Round 2 (after Green Task 5.2, commits 3dec7dbf, 187f8405, eb999bed).
+Change: add row N5b and row N14 to inject-new-run.test.ts. Fix TS1501 at the import regex (s flag to [\s\S]). Rows N1 to N13 stay byte-equal except that one line. Two import lines support N14. No product file changes. No SQL fixture changes.
+Result: vitest 15 passed, 0 failed. eslint exit 0. tsc --noEmit in heavy-run exit 0, 0 errors in this test file.
+N5b: a draft package with meta.replaces='cOLD' gives refused and 0 spy queries. The allowDraft control then reads the map and stops on the unknown id.
+M-A11 proof: scratch copy ~/.cache/tmp/midred51-r2-a7f3 (outside the repo, deleted after). Unmutated scratch run: 15 passed. With the map read moved before the approval check in scratch new-run.ts: N5b fails, exit 1 (spy saw 1 query). M-A11 is caught.
+N14: a new article with Tutor clips. The hashExtra function receives the real plan key. The manifest articleId, the Tutor upload paths, and the bucket object names use the inserted article uuid. articles.image holds the same uuid. The script text check confirms injectNew rebuilds the Tutor data and objects after the real plan.
+N14 mutant proof: in the same scratch copy, the hashExtra key was replaced by a second constant uuid (99999999-9999-4999-8999-999999999999). N14 fails, exit 1 (seen key differs from the article id). The row is not vacuous.
+Plan state: Task 5.1 line marked [~] for this round only. It is restored byte-equal ([x] with the round 1 evidence) before the commit. Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: primary_injector_20261001
+phase: Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)
+baseline_sha: 71f223b9cadaf701cd6646730b6cff8492373064
+commits: round 2 commit is the commit that holds this log; round 1 commits 7ce229fd, f2e208c1, 5c7736a0
+tests_run: vitest inject-new-run 15 passed; eslint exit 0; tsc heavy-run exit 0; scratch mutants M-A11 and N14 key each exit 1 on the named row
+files_changed: dashboard/__tests__/inject-new-run.test.ts, measure/runs/primary_injector_20261001/mid-red-p5-t51-71f223b9.log
+plan_updates: Task 5.1 [~] for round 2, restored byte-equal [x]; plan.md is not in the round 2 commit
+known_failures: none in the test file. M-A11 now caught by N5b.
+handoff: Green pair A closes M-A11 with N5b. Facts changed: none.
+END_MEASURE_AGENT_RESULT

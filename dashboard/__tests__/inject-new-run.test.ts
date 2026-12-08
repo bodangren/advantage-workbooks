@@ -9,6 +9,8 @@ import { PGlite } from '@electric-sql/pglite';
 import { LessonPackageSchema, type LessonPackage } from '../lib/lesson-package/schema';
 import { newRows, newStatements, planIds, verifyNew, type IdPlan, type KnownIds, type NewRows } from '../lib/inject/new-db';
 import type { Queryable } from '../lib/inject/run';
+import { bucketObjects } from '../lib/inject/legacy';
+import { tutorItems, tutorManifest, tutorUploads } from '../lib/media/tutor-audio';
 import { fixturePackage } from './fixtures/lesson-package-fixture';
 
 /**
@@ -355,6 +357,21 @@ describe('inject-new-run (rows N1 to N13)', () => {
         expect(spy.queries).toHaveLength(0);
     }, 60_000);
 
+    it('N5b refusal before the map read: a draft package with meta.replaces gives 0 queries', async () => {
+        const mod = (await import('../lib/inject/new-run')) as unknown as NewRunModule;
+        const db = await makeDb();
+        const spy = spyOn(db);
+        const pkg = readyPackage();
+        pkg.approval.lesson = { status: 'draft' };
+        pkg.meta.replaces = 'cOLD';
+        expect(await mod.planNewLesson(spy.client, pkg, { now: NOW })).toEqual({ status: 'refused', reason: 'not approved' });
+        expect(spy.queries).toHaveLength(0);
+        // Control: the same package under allowDraft does read the map (and then stops at the unknown id).
+        await expect(mod.planNewLesson(spy.client, pkg, { now: NOW, allowDraft: true })).rejects.toThrow(/cOLD.*legacy id map/);
+        expect(spy.mapQueries().length).toBeGreaterThan(0);
+        expect(spy.mapQueries().every((q) => /^\s*SELECT/i.test(q.text))).toBe(true);
+    }, 60_000);
+
     it('N6 unknown old id: the error names the id and the legacy id map; no write happens', async () => {
         const mod = (await import('../lib/inject/new-run')) as unknown as NewRunModule;
         const db = await makeDb();
@@ -463,7 +480,7 @@ describe('inject-new-run (rows N1 to N13)', () => {
     it('N13 PIN one writer: inject-lessons.ts imports the three functions from new-run and calls no write of its own', () => {
         const source = fs.readFileSync(path.join(DASHBOARD, 'scripts/inject-lessons.ts'), 'utf8');
         const imports = new Map<string, string[]>();
-        for (const match of source.matchAll(/import\s*\{([^}]*)\}\s*from\s*'([^']+)'/gs)) {
+        for (const match of source.matchAll(/import\s*\{([\s\S]*?)\}\s*from\s*'([^']+)'/g)) {
             const names = match[1].split(',').map((part) => part.trim().replace(/^type\s+/, '').split(/\s+as\s+/)[0].trim()).filter(Boolean);
             imports.set(match[2], [...(imports.get(match[2]) ?? []), ...names]);
         }
@@ -478,6 +495,65 @@ describe('inject-new-run (rows N1 to N13)', () => {
         const body = source.slice(start, end);
         expect(body).not.toContain('applyStatements(');
         expect(body).not.toContain('verifyNew(');
+    }, 60_000);
+
+    it('N14 new article with Tutor clips: the manifest and object keys use the uuid of the inserted article', async () => {
+        const mod = (await import('../lib/inject/new-run')) as unknown as NewRunModule;
+        const db = await makeDb();
+        const pkg = readyPackage();
+        pkg.audio.tutor = 'tb/media/1/tutor';
+        const items = tutorItems(pkg);
+        const seenKeys: string[] = [];
+        const hashExtra = (key: string) => {
+            seenKeys.push(key);
+            const manifest = tutorManifest(items, {
+                articleId: key,
+                bucket: 'tutor-test-bucket',
+                title: pkg.meta.title,
+                narratorVoice: 'narrator',
+                teacherVoice: 'teacher',
+                speed: 0.75,
+                generatedAt: NOW.toISOString(),
+            });
+            return { ...manifest, generatedAt: undefined };
+        };
+        const planned = assertReady(await mod.planNewLesson(db, pkg, { now: NOW, newId: uuidCounter(700), hashExtra }));
+        const articleId = planned.rows.article.id;
+        expect(planned.plan.key).toBe(articleId);
+        expect(planned.rows.article.image).toBe(articleId);
+        expect(seenKeys.length).toBeGreaterThan(0);
+        for (const key of seenKeys) expect(key).toBe(articleId);
+
+        const key = seenKeys[0];
+        const manifest = tutorManifest(items, {
+            articleId: key,
+            bucket: 'tutor-test-bucket',
+            title: pkg.meta.title,
+            narratorVoice: 'narrator',
+            teacherVoice: 'teacher',
+            speed: 0.75,
+            generatedAt: NOW.toISOString(),
+        });
+        expect(manifest.articleId).toBe(articleId);
+        expect(`articles/${manifest.articleId}/manifest.json`).toContain(articleId);
+        const uploads = tutorUploads(items, pkg.audio.tutor, key);
+        expect(uploads.length).toBeGreaterThan(0);
+        for (const upload of uploads) expect(upload.to.startsWith(`articles/${articleId}/`)).toBe(true);
+        const objects = bucketObjects(pkg, key);
+        expect(objects.length).toBeGreaterThan(0);
+        for (const object of objects) expect(object.to).toContain(articleId);
+
+        // The script seam: injectNew rebuilds the Tutor data and the objects from the real plan key.
+        const source = fs.readFileSync(path.join(DASHBOARD, 'scripts/inject-lessons.ts'), 'utf8');
+        const realignAt = source.indexOf('({ plan, rows } = planned)');
+        expect(realignAt).toBeGreaterThan(-1);
+        expect(source.indexOf('tutor = tutorFor(plan.key).tutor;', realignAt)).toBeGreaterThan(realignAt);
+        expect(source.indexOf('objects = bucketObjects(pkg, plan.key);', realignAt)).toBeGreaterThan(realignAt);
+
+        const result = await mod.writeNewLesson(db, planned, NOW);
+        expect(result.diffs).toEqual([]);
+        const { rows } = await db.query<{ id: string; image: string }>('SELECT "id", "image" FROM "articles" WHERE "id" = $1', [articleId]);
+        expect(rows[0]).toEqual({ id: articleId, image: articleId });
     }, 60_000);
 });
 
