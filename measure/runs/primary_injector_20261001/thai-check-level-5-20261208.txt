@@ -21,3 +21,22 @@ DRIVE mimeType=application/vnd.google-apps.document (conversion held; no split b
 DRIVE export text/plain bytes=350785 checked by the verifier (EXPORT line above)
 LOOK pages_opened=1 columns=3 tofu=0 (Chrome headless screenshot of the page top and of a glossary table; Thai glyphs show; no empty boxes)
 NOSTATE git status --porcelain -- content = 0 lines
+
+ROUND 2 (fix round for Review A F1, F6; rebuild check at HEAD b616fc27ae91950f8c55adda1941144e75000156)
+ROUND2 verifier: the two Thai literals of line 21 are now an ASCII raw-string escape; grep -c -P U+0E00-U+0E7F on the file prints 0
+ROUND2 verifier F6: a book with no package files, or EXPECTED rows=0, prints 'ERROR no package files or no expected rows: empty_books=<n> expected_rows=<n>' and exits 1 (checked on an empty book folder: exit 1)
+ROUND2 REBUILD npx tsx scripts/make-thai-check-page.ts --level 5 --date 2026-12-08 --rev 1 --out <scratch folder outside the repository> (exit 0)
+ROUND2 WROTE sha256=0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b bytes=553764
+ROUND2 PAGE level=5 books=2 packages=50 rows=2267 gaps=0 chars=216716
+ROUND2 CMP scratch page vs uploaded handoff page: cmp exit 0 (bytes equal; the handoff page and the Drive upload stay as they are)
+ROUND2 VERIFIER on the scratch page (exit 0):
+VERIFY page=2026-12-08-primary-level-5-thai-check-rev1.html books=quest-5,bank-5
+EXPECTED packages=50 sentence_rows=1617 glossary_rows=600 summary_rows=50 rows=2267
+FOUND rows=2267 duplicate_ids=0 order_wrong=0
+MATCH id=2267 en=2267 th=2267 mismatch=0
+CHARSET th_cells=2267 th_cells_with_thai=2267 en_cells_with_thai=0 id_cells_with_thai=0 missing_markers=0
+SELF_CONTAINED external_refs=0 script_tags=0 link_tags=0 img_tags=0
+UTF8 valid=1 bom=0 doctype_first=1
+ROUND2 VERIFIER on the handoff page with --export (exit 0): the 7 lines above are identical, and
+EXPORT distinct_ids=2267 duplicate_ids=0 en_found=2267 th_found=2267
+ROUND2 NOSTATE git status --porcelain -- content = 0 lines

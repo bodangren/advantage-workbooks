@@ -33,3 +33,11 @@ plan_updates: Task 6.3 [x] with the commit SHA
 known_failures: none
 handoff: Task 6.4 (deferred:thai) waits for Daniel's word on the Drive doc. The page sha256 is 0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b. Rebuild command line is in MANIFEST.txt. Task 6.9 can start. Facts changed: none.
 END_MEASURE_AGENT_RESULT
+
+Round 2 (fix round for Review A F1 and F6; Claude route, same deviation as round 1: the pick prints a non-Claude route and this work reads real Thai):
+- F1: verify-thai-check.py line 21 holds an ASCII escape range now. The file holds 0 characters in U+0E00 to U+0E7F.
+- F6: the verifier exits 1 when a book has no package files or when EXPECTED rows is 0. The output lines are otherwise unchanged. F8 (export check is a presence check only) stays as the strategy documents it.
+- Rebuild at HEAD b616fc27 into a scratch folder outside the repository: sha256 0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b, cmp with the uploaded handoff page exit 0. The repaired verifier gives the 7 lines of section 7.2 on the scratch page and on the handoff page (plus the EXPORT line with the export). The handoff page and the Drive doc are unchanged.
+- No vitest and no tsc run. git status --porcelain -- content printed 0 lines. No approval function ran.
+
+Round 2 files_changed: verify-thai-check.py, thai-check-level-5-20261208.txt, this log. Facts changed: none.

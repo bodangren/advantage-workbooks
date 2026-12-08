@@ -18,7 +18,7 @@ import re
 import sys
 from collections import Counter
 
-THAI = re.compile('[฀-๿]')
+THAI = re.compile(r'[\u0e00-\u0e7f]')
 ROW = re.compile(
     r'<tr id="([^"]*)"><td class="id">([^<]*)</td><td><pre>(.*?)</pre></td><td><pre>(.*?)</pre></td></tr>',
     re.S,
@@ -100,6 +100,16 @@ def main():
     except (OSError, ValueError, KeyError) as error:
         print('ERROR reading packages: %s' % type(error).__name__)
         return 2
+
+    empty_books = []
+    for book in books:
+        folder = os.path.join(args.root, book)
+        if not any(n.endswith('.json') and n != 'tags.json' for n in os.listdir(folder)):
+            empty_books.append(book)
+    if empty_books or not expected:
+        print('ERROR no package files or no expected rows: empty_books=%d expected_rows=%d'
+              % (len(empty_books), len(expected)))
+        return 1
 
     found = []
     for match in ROW.finditer(page):
