@@ -1,6 +1,6 @@
 # Primary database field map (lesson package → app)
 
-Version 1.5 | Date 2026-12-08 | Status: Draft | Owner: Daniel Bo | Internal
+Version 1.6 | Date 2026-12-09 | Status: Draft | Owner: Daniel Bo | Internal
 
 Track: `measure/tracks/primary_injector_20261001`. Sources: `../primary-advantage/prisma/schema.prisma`, `types/index.d.ts`, `lib/storage-config.ts`, the generators in `server/utils/genaretors/`, `reading-advantage-monorepo/packages/db/src/schema/{content,questions,primary}.ts`, and `tutor-advantage/services/learning-service/src/services/PrimaryAdvantageDB.ts`.
 
@@ -177,8 +177,9 @@ The bucket key of an article is its legacy cuid when it has one, else its uuid. 
 | `audio_url`, `audio_word_url` | `audio.article`, `audio.words` | `/audios/articles/<key>.mp3`, `/audios/words/<key>.mp3` |
 | `sentences` | `audio.sentences` | The sentence timing: `{ sentence, startTime, endTime, words: { word, start, end }[] }[]` |
 | `words` | — | `null` (SQL null) |
-| `is_approved`, `is_published` | `approval.lesson` | `true` |
-| `is_draft` | — | `false` |
+| `is_approved` | `approval.lesson` | `true` |
+| `is_published` | — | `false` at write. Only the publish step sets `true` (Phase 7) |
+| `is_draft` | — | `true` at write. Only the publish step sets `false` (Phase 7) |
 | `updated_at` | — | The run time. `created_at` has a database default. |
 
 The injector does not write these columns:
@@ -215,6 +216,24 @@ Phase 5 of the track (2026-12-08). Code: `dashboard/scripts/apply-rebuild-map.ts
 - **The rehearsal.** `rehearse-inject-new.ts` runs the new-target write path against PGlite in the same process. It cannot reach a network database. It proves the SQL of the new schema, the same-id rebuild of a replaced article, a second run that writes nothing, and that old articles outside the map stay unchanged (42 of 271 seeded old articles).
 - **The rehearsal does not prove** the real production schema, the bucket steps, the Tutor clips, the `verify-lessons` command itself, or the real old rows. The seeded old rows are synthetic: 3 multiple-choice, 2 short-answer, 1 long-answer, and 1 flashcard row for each article.
 - **The refusal.** A real run still refuses a draft package (a package with no approval). Only the dry run and the rehearsal accept a draft package.
+
+### Phase 7: write preservation and publish-last (2026-12-09)
+
+Track `primary_injector_20261001`, Phase 7. Code: `dashboard/lib/inject/new-db.ts`, `dashboard/lib/inject/new-run.ts`, and `dashboard/lib/inject/rehearse.ts`.
+
+- **Update SET.** An update omits `topic`, `sub_genre`, `words`, `author_id`, and `is_public`. The package does not set these columns, so the stored values stay. An insert keeps the database defaults for the same five columns.
+- **Staging.** An insert and an update write `is_published = false` and `is_draft = true`. The 229 rebuilt articles were published before this change. Their question link rows point at old question ids, so they stay hidden until the publish step.
+- **Publish step.** `publishNewLessons` in `new-run.ts` publishes only the requested articles. An article qualifies when it has an article objective link, an article word-node link, and a question objective link for every question row. The step runs in one transaction. A failed check rolls back the whole batch. A repeated call publishes nothing new. The step writes no link table.
+- **Link tables.** `primary_article_objectives`, `primary_article_word_nodes`, and `primary_question_objectives` are written by the monorepo backfill (card `primary_level_intake_20261209`). The injector never writes them.
+- **Order.** Write the articles and their child rows. Run the monorepo backfill. Run the publish step. The real publish is `[b] deferred:reading-advantage-monorepo`. The publish step has no CLI flag yet.
+- **Count before each write.** The PM runs `measure/runs/primary_injector_20261001/count-answer-rows-20261209.sql` on production, read only, before each level's write. The PM records the count rows on the plan line. A count of 0 is not required.
+- **Rehearsal.** `rehearse-inject-new.ts` seeds link rows only to prove the publish step. The result is synthetic, not production proof. Evidence: `measure/runs/primary_injector_20261001/rehearsal-new-levels-5-9-p7-20261209.txt`, with `PRESERVED replaced=229` and `PUBLISH requested=550 linked=550 published=550 blocked=0`.
+- **Monorepo answers (2026-12-08).** Source: `measure/runs/primary_injector_20261001/monorepo-answers-20261208.md`. The answers changed the plan as follows:
+  1. The injector stays the only writer for levels 5 to 9. The importer throws on their 11 book keys. The monorepo must change before any import of those folders.
+  2. Updating the 229 in place holds. No constraint, trigger, or cache blocks it.
+  3. The count of student rows is unknown from the code. The PM records it before each level.
+  4. The monorepo must accept the key `db.new.articleId` and the question ids before the export adds them.
+  5. Primary reads none of `author_id`, `is_public`, `sub_genre`, or `topic`. The update used to set `sub_genre` to NULL on the 229. Phase 7 removes that write.
 
 ## Open items
 
