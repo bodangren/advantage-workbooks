@@ -1,0 +1,51 @@
+Task 6.1 Red (pair D). Two new test files hold rows TR1 to TR12 and TC1 to TC14.
+Each test builds ASCII packages in the file. Each test parses them with LessonPackageSchema.
+Each test loads its module with a dynamic import. Each test starts with a file-exists assert.
+
+Red evidence (final run, in one heavy-run):
+- RED_TEST_COMMAND_D exit 1, failed=26, passed=0, skipped=0.
+- All 26 failures stop at the file-exists assert.
+- eslint exit 0 on both files (run direct).
+- Thai character count: 0 in each file.
+- Forbidden string hits: 0 in each file.
+- Red commit holds the 2 new test files only.
+
+Stub proof (not vacuous):
+- Scratch: a git worktree at ~/.cache/tmp/p6t61-proof-9357 (outside the repo), detached at 1faaa80a.
+- The scratch held a minimal correct stub of render.ts and the CLI, written from section 3 of the strategy.
+- The scratch held copies of the 2 test files. Its dashboard/node_modules was a symlink to the repo folder.
+- One heavy-run of the same vitest command in the scratch: exit 0, 26 passed, 0 failed.
+- No row needs real data. All 26 rows pass on the stub.
+- The scratch worktree and the staged stub files were deleted after the run.
+
+Row to mutant map (test-strategy.md Phase 6, section 6):
+- TR1: M-D1, M-D2, M-D3, M-D4. TR2: M-D4. TR3: M-D5, M-D6. TR4: M-D7, M-D8, M-D9.
+- TR5: M-D10, M-D11, M-D12, M-D13. TR6: M-D14, M-D15, M-D16, M-D17. TR7: M-D9, M-D18, M-D19.
+- TR8: M-D20, M-D21, M-D22, M-D23. TR9: M-D24. TR10: M-D25. TR11: M-D26. TR12: M-D27, M-D28.
+- TC1: M-D29, M-D30, M-D31, M-D32. TC2: M-D32, M-D44, M-D45. TC3: M-D32. TC4: M-D32.
+- TC5: M-D33. TC6: M-D34. TC7: M-D35. TC8: M-D36, M-D37. TC9: M-D38. TC10: M-D9, M-D18.
+- TC11: M-D39. TC12: M-D40. TC13: M-D41, M-D43. TC14: M-D42.
+
+Deviation in TR9 static scan:
+- The exact intro sentence holds the approval word one time.
+- TR9 therefore allows at most one hit of that word in render.ts.
+- TR9 still forbids a property read of the value. The byte-equal check is unchanged.
+- TC13 keeps the zero-hit rule for the CLI script. The script holds no intro sentence.
+
+Pre-existing dirty paths stayed untouched: unrelated run logs of other tracks, node_modules, and modified files outside this task.
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: primary_injector_20261001
+phase: Phase 6: Thai-check pages for the 550 packages
+baseline_sha: 1faaa80a5f75f78e1920489773d76be9ad091b25
+role_base_sha: 1faaa80a5f75f78e1920489773d76be9ad091b25
+commits: 89a35f932f10b766da8f608168eb29cc36694606 (Red); the plan commit that holds this log (evidence)
+tests_run: RED_TEST_COMMAND_D exit 1, failed=26, passed=0, skipped=0; eslint exit 0; stub proof in scratch exit 0, 26 passed (scratch deleted)
+files_changed: dashboard/__tests__/thai-check-render.test.ts, dashboard/__tests__/make-thai-check-page.test.ts, measure/tracks/primary_injector_20261001/plan.md (Task 6.1 line only), measure/runs/primary_injector_20261001/mid-red-p6-t61-1faaa80a.log
+plan_updates: Task 6.1 [x] with evidence and Red commit 89a35f9
+known_failures: TR1 to TR12 and TC1 to TC14 fail at the file-exists assert (expected Red). Total failed=26.
+handoff: Green pair D implements dashboard/lib/thai-check/render.ts and dashboard/scripts/make-thai-check-page.ts from section 3 of the strategy and the contracts in the two test file headers. Facts changed: none.
+END_MEASURE_AGENT_RESULT
