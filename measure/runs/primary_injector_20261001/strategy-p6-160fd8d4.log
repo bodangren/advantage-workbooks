@@ -3,7 +3,7 @@ track: primary_injector_20261001
 phase: Phase 6: Thai-check pages for the 550 packages (new phase; Phase 5 untouched)
 role_base_sha: 160fd8d41aba7d5c4c6992dc0d181bb58c8daa97
 date: 2026-12-08
-verdict: provisional (written before the first commit; the closed form follows in a second commit)
+verdict: PASS (plan and strategy written; nothing outside the write scope changed; no database opened; no approval value changed; 0 Thai characters in the committed files)
 
 Read before editing: measure/index.md, measure/tracks.md, spec.md, plan.md, test-strategy.md (Phase 5 part), measure/anti-patterns.md (A1 to A10; A1 and A8 retired; no A11 entry in the file), the two reference pages in ~/Desktop/advantage-pr/11-content/thai-check/ (2026-11-25-thai-gate.html, 2026-12-07-blog-week-1201-1205.html), dashboard/lib/lesson-package/{schema,store,files,bank-plan}.ts, dashboard/scripts/{apply-rebuild-map,rehearse-inject-new}.ts, ~/Desktop/advantage-pr/scripts/jobs/drive-review (header), ~/Desktop/handoff/README.md.
 
@@ -32,17 +32,19 @@ Findings that change the work:
 
 Notes for the orchestrator:
 - measure-guard printed: the heading of "Phase 5" has no [checkpoint: <sha>]. Phase 5 was accepted at 7b0e9477. The checkpoint protocol for it is outside this role.
-- A temporary [~] on Task 6.0 held while the plan was written. The second commit sets it to [x].
+- A temporary [~] on Task 6.0 held while the plan was written. The second commit sets it to [x] with the sha of the first commit.
+- Commits: edcabd13 (plan, strategy, state file, provisional log) and the second commit (Task 6.0 evidence and this closed log). The phase base is captured after the second commit.
+- Questions for the PM (defaults apply now): Q1 output folder, Q2 the drive-review route, Q3 the split of levels 8 and 9, Q4 what approve-all sets (DT8), Q5 the fix loop, Q6 the level chain, Q7 the row size. They are in the final message of this role.
 - A shell command with the text "vitest run --changed" inside a heredoc was blocked by measure-guard once. The text went in with the edit tool.
 
 MEASURE_AGENT_RESULT
 role: measure-strategy
 track: primary_injector_20261001
-status: provisional
-commit: pending
-phase_base_sha: capture with `git rev-parse HEAD` right after the last commit whose subject starts `measure(strategy): primary injector phase 6`, before Task 6.1 starts (gate baseline of the role: 160fd8d41aba7d5c4c6992dc0d181bb58c8daa97)
+status: complete
+commit: edcabd139ac8ee271def754bd52c4f7cf86290ba (strategy commit; the second commit closes the log and Task 6.0)
+phase_base_sha: capture with `git rev-parse HEAD` right after the last commit whose subject starts `measure(strategy): primary injector phase 6` (the second commit), before Task 6.1 starts (gate baseline of the role: 160fd8d41aba7d5c4c6992dc0d181bb58c8daa97)
 artifacts: plan.md, test-strategy.md, strategy-p6-160fd8d4.log, state-p6-20261208.txt
-handoff: provisional; the closed block follows in the second commit
+handoff: PM answers Q1 to Q7 or lets the defaults stand; the orchestrator runs ra-quota pick red and starts Task 6.1 on the printed route (no real package text for a non-Claude route); Tasks 6.3 and 6.5 to 6.8 run on a Claude route
 END_MEASURE_AGENT_RESULT
 
 RESULT: PASS
