@@ -134,6 +134,11 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## In Progress
 
+- [~] **Track: Primary injector: write lesson packages into the live and cutover Primary databases, and verify them (task C10).** *(Created: 2026-10-01)*
+  *Link: [./tracks/primary_injector_20261001/](./tracks/primary_injector_20261001/)*
+  *Status: reopened 2026-12-08 (PM, outcome primary-levels-5-9, rank 5): dry runs and local copies only; a production write and any deletion of old articles are Daniel's gates*
+  *E12 real write: no write (decision 2026-11-27); C10 verified 248 of 250*
+
 - [~] **Track: Science Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-05)* *(Reopened: 2026-12-07)*
   *Link: [./tracks/science_p3_book1_lessons_2_14_20261205/](./tracks/science_p3_book1_lessons_2_14_20261205/)*
   *Status: final acceptance passed at a26415c7 (role gate exit 0); the 13 lessons are written, printed and checked; the archive waits for the publication Task R2hqbW5pYmI1YUxKRU52Sw (the card's own rule, Daniel's gate); the lesson 12 model check is a [b] line with that owner*
@@ -185,11 +190,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 - [ ] **Track: Levels 5–9 workbook lessons (Quest 5, Quest 6.1, 6.2, Adventure 7.1–9.3) and online banks of 50 articles per book.** *(Created: 2026-10-06)*
   *Link: [./tracks/levels_5_9_20261006/](./tracks/levels_5_9_20261006/)*
   *Status: shelved, not done (PM 2026-11-27)*
-
-- [ ] **Track: Primary injector: write lesson packages into the live and cutover Primary databases, and verify them (task C10).** *(Created: 2026-10-01)*
-  *Link: [./tracks/primary_injector_20261001/](./tracks/primary_injector_20261001/)*
-  *Status: shelved, not done (PM 2026-11-27)*
-  *E12 real write: no write (decision 2026-11-27); C10 verified 248 of 250*
 
 - [ ] **Track: v2 workbook look: the Chibi Quest look of the new app and its step names for the Primary levels 5–9 books; Quest 5 printer file on hold, no date (strategy v1.18).** *(Created: 2026-10-20)*
   *Link: [./tracks/primary_v2_look_20261020/](./tracks/primary_v2_look_20261020/)*
