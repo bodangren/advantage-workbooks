@@ -28,16 +28,28 @@ Blocked:
 - Request: a Mid Red retry for __tests__/inject-publish-last.test.ts (remove the second load or the duplicate tables), and for its line 336 (TS2345 type of the row callback). The Red owner decides the fix. Done when: inject-publish-last passes 11 of 11 with 0 skips and tsc exits 0.
 
 MEASURE_AGENT_RESULT
-status: blocked
+Round 2 (role_base_sha 8e26edca, the HEAD of round 2):
+- Red 7.3 round 3, commit 8e26edca, fixes both Red defects. inject-publish-last uses the fixture link tables and types the row callback.
+- One heavy-run, all gates at 8e26edca:
+  - rehearse-inject-new.test.ts: exit 0, 14 passed, 0 skipped.
+  - inject-preserve-update.test.ts and inject-publish-last.test.ts: exit 0, 21 passed (10 and 11), 0 skipped.
+  - Phase 5 regression set, 10 files (includes inject-dry-run and inject-new-run): exit 0, 137 passed.
+  - eslint on rehearse.ts and rehearse-inject-new.ts: exit 0.
+  - tsc --noEmit: exit 0, 0 errors.
+- Task 7.4c closed with 62c437e0 (implementation) and a5e4def8 (fix). Mutants: green-7-4c-mutants-a5e4def8.txt, R-M1 to R-M12 each caught by a mapped row.
+- Deviations as listed in plan.md: the unowned seeds and author users on every old article; the shortfall and blocked articles add to problems.
+
+MEASURE_AGENT_RESULT
+status: complete
 task: Task 7.4c (Green)
 phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
-role_base_sha: a259ad9c10bbde7e38e412cae0bcc22f5dd1a162
+role_base_sha: a259ad9c10bbde7e38e412cae0bcc22f5dd1a162 (round 1); 8e26edca (round 2)
 green_commits: 62c437e0 (implementation), a5e4def8 (fix)
-green_head: a5e4def8
+green_head: 8e26edca (Red round 3 on top of the Green commits)
 files: dashboard/lib/inject/rehearse.ts
-flipped_to_x: none
+flipped_to_checked: Task 7.4c (62c437e, evidence in plan.md)
 flipped_to_b: none
-gates: rehearsal 14 passed; regression 10 files 137 passed; inject-preserve-update 10 passed; inject-publish-last 0 of 11 (Red defect); eslint 0; tsc 2 (one error, Red test line 336); mutants R-M1 to R-M12 caught
-handoff: Mid Red retry requested for __tests__/inject-publish-last.test.ts: the duplicate LINK_SCHEMA_SQL load (lines 75-76) against the link DDL that commit 7ff817dc added to lib/inject/rehearsal-schema.sql; and the TS2345 row callback type at line 336 from commit 6120eb76. Green resumes Task 7.4c after the Red retry; the Green gate then requires inject-publish-last 11 of 11 and tsc 0.
+gates: rehearsal 14 passed; inject-preserve-update 10 passed; inject-publish-last 11 passed; regression 10 files 137 passed; eslint 0; tsc 0; mutants R-M1 to R-M12 caught
+handoff: none for Green; Task 7.5 may start.
 END_MEASURE_AGENT_RESULT
-RESULT: FAIL
+RESULT: PASS

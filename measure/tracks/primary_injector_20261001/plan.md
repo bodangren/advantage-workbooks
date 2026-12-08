@@ -237,13 +237,14 @@ Phase 7 implements the 2026-12-09 decisions. It does not approve content, write 
   H9 is a passing schema pin. H10-H14 fail against current behavior. Require zero skips and passing lint.
   Red evidence (7ff817dc): the full file command exited 1 with 5 failed, 9 passed, and 0 skipped. H9 passed. H10-H14 failed for missing old-row seeds, preservation counts, link seeding, publication, and report lines. H1-H8 passed and remain byte-equal. ESLint passed. The nine-file Phase 5 regression set passed with 123 tests. A scratch `rehearse.ts` change passed all 14 rows. Scratch path `~/.cache/tmp/mid-red-p7-t74b-proof-20261209` was removed. Log: `measure/runs/primary_injector_20261001/mid-red-p7-t74b-8d4f90a9.log`.
   Mutants: H10/R-M1; H11/R-M2, R-M3, R-M12; H12/R-M4, R-M5, R-M6, R-M7, R-M11; H13/R-M8, R-M9; H14/R-M10, R-M11.
-- [~] Task 7.4c (Green): wire link seeding and publication into the rehearsal. Risk: high. Owner: Green.
+- [x] Task 7.4c (Green): wire link seeding and publication into the rehearsal. Risk: high. Owner: Green. 62c437e
   Change `dashboard/lib/inject/rehearse.ts` and `dashboard/scripts/rehearse-inject-new.ts`. Do not change tests or schema.
   Seed all three link tables for every article and current question. Call `publishNewLessons` after link seeding.
   Compute PRESERVED counts from database values after pass 1. Count staged replaced articles before publication.
   Append PRESERVED and formatted PUBLISH after the original Task 5.9 lines. A missing link adds one problem and returns exit 1.
   Gate command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/rehearse-inject-new.test.ts -t "H(1|2|3|4|5|6|8|9|10|11|12|13|14)\b"'`.
   Done when targeted tests pass with no skips; Phase 5 regression tests, lint, and tsc pass; R-M1 to R-M12 are caught.
+  Green evidence (62c437e0; fix a5e4def8): round 2 at 8e26edca, one heavy-run. The rehearsal file exits 0 (14 passed, 0 skipped). `inject-preserve-update` and `inject-publish-last` exit 0 (10 and 11 passed). The Phase 5 regression set of 10 files exits 0 (137 passed); it includes `inject-dry-run` and `inject-new-run`. ESLint exits 0 on `rehearse.ts` and `rehearse-inject-new.ts`. `tsc --noEmit` exits 0. Mutants R-M1 to R-M12 each fail their mapped row (file `measure/runs/primary_injector_20261001/green-7-4c-mutants-a5e4def8.txt`). Deviations: (1) the rehearsal seeds the five unowned columns and the author users on every old article, with defaults when an old gives none; (2) a preservation shortfall or a blocked article adds to `problems` and exits 1. Log: `measure/runs/primary_injector_20261001/jr-green-p7-t74c-a259ad9c.log`.
 - [ ] Task 7.5 (Green, run): after 7.4c, rerun Tasks 5.8 and 5.9. Risk: high. Owner: Green.
   Do not change product code, tests, or schema. Save new dated evidence files.
   Keep Task 5.8's SUMMARY and Task 5.9's original four lines byte-equal.
