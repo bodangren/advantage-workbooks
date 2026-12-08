@@ -1,6 +1,6 @@
 # Primary database field map (lesson package → app)
 
-Version 1.4 | Date 2026-10-06 | Status: Draft | Owner: Daniel Bo | Internal
+Version 1.5 | Date 2026-12-08 | Status: Draft | Owner: Daniel Bo | Internal
 
 Track: `measure/tracks/primary_injector_20261001`. Sources: `../primary-advantage/prisma/schema.prisma`, `types/index.d.ts`, `lib/storage-config.ts`, the generators in `server/utils/genaretors/`, `reading-advantage-monorepo/packages/db/src/schema/{content,questions,primary}.ts`, and `tutor-advantage/services/learning-service/src/services/PrimaryAdvantageDB.ts`.
 
@@ -205,6 +205,16 @@ The new tables use snake_case names (`textual_evidence`, `updated_at`), so SQL n
 - The content hash is in `db.new.contentHash`. An unchanged lesson is skipped unless `--force` is set.
 - The log line in `content/primary/<book>/inject-log.jsonl` has `target: 'new'`.
 - The verify step compares every column the injector writes, and lists rows of the article that the package does not have.
+
+### Levels 5 to 9: the rebuild link, the dry run, and the rehearsal
+
+Phase 5 of the track (2026-12-08). Code: `dashboard/scripts/apply-rebuild-map.ts`, `dashboard/scripts/rehearse-inject-new.ts`, and `dashboard/scripts/inject-lessons.ts`.
+
+- **The link.** A rebuilt package has `meta.replaces`: the legacy cuid of the old article that the new text replaces in place. The injector reads it and updates that article (same id, new content). The map file `docs/content-plans/data/rebuild-map-levels-5-9.json` is the source of the 229 keep ids. `apply-rebuild-map.ts` writes `meta.replaces` into the packages, and only that key. Without `--write` it only reports. 229 packages carry the key since d858bf1c.
+- **The dry run.** `inject-lessons.ts --target new --dry-run` writes nothing and reads no database. The last line is `SUMMARY packages=<n> approved=<n> draft=<n> workbook=<n> bank=<n> article_update=<n> article_insert=<n> rows_update=<n> rows_insert=<n> failed=<n>`. The dry run prints fixed placeholders and no time or random value: `<new uuid>` for a new id, and `backup/<timestamp>/` for the backup path. Two runs on the same packages give equal output.
+- **The rehearsal.** `rehearse-inject-new.ts` runs the new-target write path against PGlite in the same process. It cannot reach a network database. It proves the SQL of the new schema, the same-id rebuild of a replaced article, a second run that writes nothing, and that old articles outside the map stay unchanged (42 of 271 seeded old articles).
+- **The rehearsal does not prove** the real production schema, the bucket steps, the Tutor clips, the `verify-lessons` command itself, or the real old rows. The seeded old rows are synthetic: 3 multiple-choice, 2 short-answer, 1 long-answer, and 1 flashcard row for each article.
+- **The refusal.** A real run still refuses a draft package (a package with no approval). Only the dry run and the rehearsal accept a draft package.
 
 ## Open items
 
