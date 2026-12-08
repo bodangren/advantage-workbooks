@@ -1,0 +1,39 @@
+Verdict: PASS.
+HEAD 7b0e94777ce9b39d940537698f88d98ede52ccc6 matches Review A round 4 (pass, zero blockers).
+The closed file list has 266 paths, zero outside the list, and 229 package paths from Task 5.7 only.
+The package numstat is 2 added and 1 deleted for each of 229 paths. tags.json is unchanged.
+No remote branch contains any commit of the phase.
+The 12 closed tasks have evidence and valid commit references. Task 5.11 is the current gate and remains open. No task is in progress. All seven waits remain open with an owner.
+Task 5.12 has an eight-character SHA, not seven. Review A F12 records this format issue.
+The 23 new committed run files contain zero database URL scheme matches and zero Thai characters.
+The three APPLY lines and the two SUMMARY lines match. The rehearsal header, PASS 1, PASS 2, DB and MAP lines match. Both map counts are 2168. The evidence records both dry runs with exit 0, zero stderr lines, 550 approval markers and cmp exit 0.
+The four new tests contain zero references to the track path. rg exits 1 for no matches.
+The prior full suite passed at the Pair C Green gate with 261 files and zero failures. No baseline file exists.
+The gate commands ran in heavy-run.sh, with the four database URL variables unset. The full suite ran in one heavy-run with pipefail.
+GREEN_TEST_COMMAND_A: exit 0; 1 file, 15 tests passed, zero failures.
+GREEN_TEST_COMMAND_B: exit 0; 1 file, 16 tests passed, zero failures.
+GREEN_TEST_COMMAND_C: exit 0; 2 files, 18 tests passed, zero failures.
+REGRESSION_TESTS: exit 0; 6 files, 82 tests passed, zero failures.
+PROJECT_LINT: exit 0; all nine changed TypeScript files.
+PROJECT_CHECKS: exit 0; tsc --noEmit.
+PROJECT_TESTS: exit 0; 261 files, 4741 tests passed, zero failures; duration 1577.63 seconds.
+All seven gate commands exit 0.
+F1 withdrawn: Review A round 4 passed at the exact audited HEAD. No test-only exception is necessary.
+The historical F4 static test gaps and F6 exclusive-writer limitation remain nonblocking. The seven deferred tasks remain open.
+HEAD at end: 7b0e94777ce9b39d940537698f88d98ede52ccc6 (exit 0).
+The tracked dashboard, package, field map, plan and memory paths match HEAD.
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: primary_injector_20261001
+phase: Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)
+commits: none
+tests_run: GREEN_TEST_COMMAND_A 0 (15 passed); B 0 (16 passed); C 0 (18 passed); REGRESSION_TESTS 0 (82 passed); PROJECT_TESTS 0 (261 files, 4741 passed); PROJECT_LINT 0; PROJECT_CHECKS 0
+files_changed: phase-acceptance-p5-7b0e9477.json and phase-acceptance-p5-7b0e9477.log
+plan_updates: none; Task 5.11 remains for the orchestrator to close after the role gate
+known_failures: none blocking; F4, F6 and review debt remain; Task 5.12 SHA has eight characters
+handoff: Run the role gate and close Task 5.11. Keep all seven waits open. The acceptance applies to 7b0e94777ce9b39d940537698f88d98ede52ccc6. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

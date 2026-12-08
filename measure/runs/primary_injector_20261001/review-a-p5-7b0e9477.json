@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)",
+  "baseline_sha": "71f223b9cadaf701cd6646730b6cff8492373064",
+  "phase_base_sha": "71f223b9cadaf701cd6646730b6cff8492373064",
+  "role_base_sha": "7b0e94777ce9b39d940537698f88d98ede52ccc6",
+  "audited_head_sha": "7b0e94777ce9b39d940537698f88d98ede52ccc6",
+  "status": "pass",
+  "summary": "The documentation and record delta changes no code or tests. The recorded Phase 5 results and review verdict are correct. Three nonblocking documentation clarifications remain.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F10 [Nit] review-a: docs/content-plans/primary-db-field-map.md:214,217 should qualify the dry-run SUMMARY guarantee to completed runs and define draft by approval.lesson. F3 already records the malformed JSON exception. The actual two-run result is correct for the 550 packages. The approval check is at dashboard/lib/inject/new-run.ts:37-39. Late finding: tech-debt (the normal-run evidence and refusal behavior are unchanged).",
+    "F11 [Nit] review-a: measure/tech-debt.md:50 describes D3 as returning with no assertion and attributes strict H1/H5 checks to Green. D3 actually checks exit and draft markers, then conditionally checks SUMMARY and omits an approved-header existence check (inject-dry-run.test.ts:209-224). H1 and H5 were already strict in Red commit a52e105e. The conclusion that the suite fails without the rehearsal module remains true. Late finding: tech-debt (record wording only).",
+    "F12 [Nit] review-a: measure/tracks/primary_injector_20261001/plan.md:100 ends with e8b1f948, an eight-character SHA, rather than exactly seven characters as requested for this review. It resolves to the correct documentation commit; the task evidence is valid. Late finding: tech-debt (format only)."
+  ],
+  "evidence": [
+    "HEAD matches 7b0e94777ce9b39d940537698f88d98ede52ccc6. The exact delta 2b91c4d0..7b0e9477 has 11 files, 266 insertions and 7 deletions, and zero dashboard paths. It consists only of six prior review artifacts, the field map, two memory files, the plan and the Green log.",
+    "docs/content-plans/primary-db-field-map.md:213 matches Task 5.7 and apply-rebuild-map-20261208.txt: 229 of 229 JSON comparisons and replacement ids match; approval and db are unchanged. The commit d858bf1c is cited.",
+    "Field map line 214 has the exact SUMMARY labels and the two correct placeholders. The Task 5.8 evidence has two exact 550-package summaries, exit 0 twice and cmp exit 0. Its documented normal-run result is correct; F10 records the known error-path qualification.",
+    "Field map lines 215-216 match the Task 5.9 evidence: 550 written on pass 1, 550 unchanged on pass 2, 271 seeded old articles and 42 untouched. The synthetic child counts are 3, 2, 1 and 1. The section explicitly excludes the production schema, bucket and Tutor operations, verify-lessons CLI and real old rows. No production readiness claim exceeds the evidence.",
+    "The new debt row at measure/tech-debt.md:50 retains F2, F3, F4, F5, F6 and F9, the timeout and rehearsal limitations. F6 correctly records the exclusive-writer assumption accepted in round 3. F11 records the imprecise attribution of the F4 tests; the suite-level claim remains valid.",
+    "The new lessons line at measure/lessons-learned.md:38 records the SQL testing gap, the deterministic dry-run failure and the recovery fault tests. These match the strategy and role logs. Both memory files have exactly 50 lines.",
+    "Plan line 98 ends with 98a9f9d, which resolves to the commit of the six review artifacts. The referenced round 3 JSON has status pass, zero blockers, the stated route and audited SHA 2b91c4d0. Plan line 100 ends with e8b1f948, resolving to the field-map and memory commit. The referenced version, memory lines and zero Thai count are true. F12 records the eight-character format.",
+    "The 11 changed files have zero Thai characters. No tests ran in this round because dashboard code and tests are identical to round 3, whose seven named files passed 98 tests. The acceptance role owns the full suite.",
+    "The tracked dashboard, field map, plan and memory files match HEAD. No new wrong written row, deleted row, package edit, or refusal arises from the documentation delta. Facts changed: none."
+  ],
+  "commands": [
+    "git rev-parse HEAD (0, start and end)",
+    "git diff --name-only and --stat 2b91c4d0..7b0e9477 (0; 11 paths)",
+    "git diff --name-only 2b91c4d0..7b0e9477 -- dashboard/ (0; empty)",
+    "git diff 2b91c4d0..7b0e9477 -- docs/content-plans/primary-db-field-map.md measure/tracks/primary_injector_20261001/plan.md (0)",
+    "git diff --unified=0 2b91c4d0..7b0e9477 -- measure/tech-debt.md measure/lessons-learned.md (0; filtered to changed Primary injector lines)",
+    "wc -l measure/tech-debt.md measure/lessons-learned.md (0; 50 each)",
+    "git rev-parse --verify 98a9f9d^{commit}; git rev-parse --verify e8b1f948^{commit} (0 each)",
+    "Python3 changed-path scan and review/plan provenance checks (0; dashboard paths 0, Thai characters 0, round 3 pass with zero blockers)",
+    "git log --format=%h:%s 2b91c4d0..7b0e9477 (0; three commits)",
+    "git diff --name-only HEAD -- dashboard/ docs/content-plans/primary-db-field-map.md measure/tech-debt.md measure/lessons-learned.md measure/tracks/primary_injector_20261001/plan.md (0; empty)"
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/review-a-p5-7b0e9477.json",
+    "measure/runs/primary_injector_20261001/review-a-p5-7b0e9477.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Field map lines 213-216 match the three run evidence files; F10 records the known error-path qualification."},
+    {"axis": "test_meaning", "score": 4, "evidence": "No tests changed since the 98-pass round 3 heavy-run."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The delta contains 11 expected documentation and record files and zero dashboard paths."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Both plan commit references resolve and the prior audit JSON is bound to the stated HEAD; F12 records the SHA format difference."}
+  ]
+}

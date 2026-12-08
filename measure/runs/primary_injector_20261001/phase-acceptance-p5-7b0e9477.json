@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)",
+  "baseline_sha": "71f223b9cadaf701cd6646730b6cff8492373064",
+  "phase_base_sha": "71f223b9cadaf701cd6646730b6cff8492373064",
+  "role_base_sha": "7b0e94777ce9b39d940537698f88d98ede52ccc6",
+  "audited_head_sha": "7b0e94777ce9b39d940537698f88d98ede52ccc6",
+  "status": "pass",
+  "summary": "All seven gate commands exit 0. The full suite passes 4741 tests in 261 files. The closed file list and evidence checks pass. The seven production and approval waits remain open.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] phase-acceptance: Task 5.12 cites e8b1f948, an eight-character SHA instead of seven. It resolves to the correct commit. Review A F12 records this format issue.",
+    "N2 [Nit] phase-acceptance: The known F4 test gaps remain. The conditional static checks do not independently prove behavior if a module is absent. The full suite includes strict behavior rows.",
+    "N3 [Nit] phase-acceptance: The accepted F6 single-operator limitation and the remaining F2, F3, F5, F9, F10 and F11 review items do not change the measured phase results."
+  ],
+  "evidence": [
+    "F1 withdrawn: review-a-p5-7b0e9477.json reports pass, zero blockers, and the exact audited HEAD. Review A round 4 supersedes the earlier prerequisite result.",
+    "test-strategy.md:34-39,245-248 specifies one review and a mutant gate. A separate adversarial round and browser review do not apply. The CLI contract is the UX surface.",
+    "The reviewed implementation and tests have no changes after 2b91c4d0. The intervening commits are 98a9f9d2, e8b1f948 and 7b0e9477. Round 4 reviews those changes at the current HEAD; no test-only exception is needed.",
+    "All seven acceptance commands exit 0. Pair A passes 15 tests, B passes 16, C passes 18, and regression passes 82. The full suite passes 4741 tests in 261 files with no failures or skips reported. Lint and TypeScript checks exit 0.",
+    "No baseline file exists for 71f223b9. The Pair C Green log records an earlier full suite with 261 files and 4738 passes after a load timeout. The current full suite passes without exclusions, so the baseline failure set is empty.",
+    "The exact phase diff contains 266 paths and zero outside the closed file list. The 229 package paths match the paths of d858bf1c exactly. No other phase commit changes a package path. Each package numstat is 2 added and 1 deleted. content/primary/tags.json is unchanged.",
+    "Task 5.7 evidence lines: APPLY mapped=229 set=229 same=0 problems=0 write=false; APPLY mapped=229 set=229 same=0 problems=0 write=true; APPLY mapped=229 set=0 same=229 problems=0 write=false.",
+    "apply-rebuild-map-20261208.txt:15 records files=229 inmap=229 json_equal=229 replaces_equal=229 base_had_replaces=0 approval_equal=229 db_equal=229. The independent numstat and commit path checks agree. No package text was read by the audit.",
+    "Task 5.8 evidence lines 4-14 record both runs with exit 0, stderr lines 0, cmp exit 0 and 550 approval markers. Both exact SUMMARY lines read SUMMARY packages=550 approved=0 draft=550 workbook=154 bank=396 article_update=229 article_insert=321 rows_update=229 rows_insert=11871 failed=0.",
+    "Task 5.9 evidence line 1: REHEARSAL (PGlite in this process; not a production write; draft packages allowed).",
+    "Task 5.9 evidence line 2: PASS 1 packages=550 written=550 unchanged=0 refused=0 failed=0 article_update=229 article_insert=321 verify_diffs=0.",
+    "Task 5.9 evidence line 3: PASS 2 packages=550 written=0 unchanged=550 refused=0 failed=0 article_update=0 article_insert=0 verify_diffs=0.",
+    "Task 5.9 evidence line 4: DB articles=592 seeded_old=271 replaced=229 untouched_old=42 untouched_old_changed=0 children_wrong=0 old_children_left=0 map_rows_before=2168 map_rows_after=2168 map_rows_changed=0 created_at_changed=0.",
+    "Task 5.9 evidence line 5: MAP mapped=229 matched=229 mismatch=0. The three run reports match the expected lines and labeled counts.",
+    "The 23 new committed run files have zero connection URL scheme matches and zero Thai characters. This includes all Task 5.7-5.9 evidence and logs. The four new tests have zero measure/tracks references.",
+    "Tasks 5.0-5.10 and 5.12 are closed with evidence, and each cited SHA resolves. Task 5.11 is open for this acceptance gate. There are zero in-progress tasks and seven open waits, each with an owner. Task 5.12 has an eight-character SHA (N1).",
+    "A5: No current-phase literal all-checks-pass claim contradicts the actual commands. All gates pass. The historical Red and Green failures are disclosed, and no intentional Red test remains in the aggregate suite.",
+    "A2: new-run.ts:37-52 checks approval before any plan query; inject-lessons.ts:285 checks refusal before the URL read. N5, N5b and N10 pass. A11: Pair A and C run real SQL on PGlite; N1-N9 and H1-H2 check the database rows.",
+    "A3: The evidence uses exact labeled counts. A4: Empty inputs fail in M13, D7 and H8. The known conditional static rows remain debt F4. A6: The registry did not change. A7: The evidence scan matches the URL scheme, not bare English words. No framework contract or filter changed.",
+    "The prior M-A11 gap has a strict N5b row in inject-new-run.test.ts:360. The prior M-B8 gap has M14 and the round 3 mutant file reports both forms caught. M15 and M16 cover the recovery fixes. D10 and M-C14 cover deterministic replaced-package dry runs.",
+    "No remote branch contains a phase commit. HEAD remains 7b0e94777ce9b39d940537698f88d98ede52ccc6. No tracked dashboard, package, field map, plan or memory changes remain after the test runs.",
+    "The rehearsal proves local synthetic data behavior, not the production schema, bucket steps or real old rows. The seven waits retain those limits. Facts changed: none."
+  ],
+  "commands": [
+    "All gate commands used env -u NEW_DATABASE_URL -u LEGACY_DATABASE_URL -u PRIMARY_V2_DATABASE_URL -u DATABASE_URL HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c; Vitest commands used set -o pipefail and CI=true.",
+    "GREEN_TEST_COMMAND_A: cd dashboard && CI=true npx vitest run __tests__/inject-new-run.test.ts (0; 15 passed)",
+    "GREEN_TEST_COMMAND_B: cd dashboard && CI=true npx vitest run __tests__/apply-rebuild-map.test.ts (0; 16 passed)",
+    "GREEN_TEST_COMMAND_C: cd dashboard && CI=true npx vitest run __tests__/inject-dry-run.test.ts __tests__/rehearse-inject-new.test.ts (0; 18 passed)",
+    "REGRESSION_TESTS: cd dashboard && CI=true npx vitest run __tests__/inject-new-db.test.ts __tests__/inject-integration.test.ts __tests__/inject-legacy.test.ts __tests__/inject-sql.test.ts __tests__/inject-gcloud-retry.test.ts __tests__/rebuild-map.test.ts (0; 82 passed)",
+    "PROJECT_TESTS: set -o pipefail; cd dashboard && CI=true npx vitest run (0; one heavy-run; 261 files, 4741 tests passed; 1577.63 s)",
+    "PROJECT_LINT: cd dashboard && npx eslint lib/inject/new-run.ts lib/inject/rehearse.ts scripts/inject-lessons.ts scripts/apply-rebuild-map.ts scripts/rehearse-inject-new.ts __tests__/inject-new-run.test.ts __tests__/apply-rebuild-map.test.ts __tests__/inject-dry-run.test.ts __tests__/rehearse-inject-new.test.ts --no-error-on-unmatched-pattern (0)",
+    "PROJECT_CHECKS: cd dashboard && npx tsc --noEmit (0)",
+    "git diff --name-only 71f223b9..7b0e9477; Python path allowlist comparison (0; 266 paths, zero outside)",
+    "git diff --numstat 71f223b9..7b0e9477 -- content/primary/; git diff --name-only d858bf1^..d858bf1; git log --format=%h 71f223b9..7b0e9477 -- content/primary/ (0; 229 files, all 2/1, exact Task 5.7 paths only)",
+    "rg -n 'measure/tracks' dashboard/__tests__/inject-new-run.test.ts dashboard/__tests__/apply-rebuild-map.test.ts dashboard/__tests__/inject-dry-run.test.ts dashboard/__tests__/rehearse-inject-new.test.ts (1; no matches, expected)",
+    "Python evidence scan and labeled line comparison of the run files (0; all 23 committed files have zero scheme and Thai matches; expected Task 5.7-5.9 lines match)",
+    "Python plan marker, owner, evidence and commit resolution checks (0; 12 closed, one open gate, seven owned waits, zero in progress, one eight-character SHA)",
+    "git branch -r --contains for every commit in 71f223b9..7b0e9477 (0; no matching remote branch)",
+    "git rev-parse HEAD (0; same SHA at start and end); git diff --name-only HEAD -- dashboard/ content/primary/ docs/content-plans/primary-db-field-map.md measure/tracks/primary_injector_20261001/plan.md measure/tech-debt.md measure/lessons-learned.md (0; empty)"
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/phase-acceptance-p5-7b0e9477.json",
+    "measure/runs/primary_injector_20261001/phase-acceptance-p5-7b0e9477.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The PGlite report records 550 writes followed by 550 unchanged packages, with zero verify differences and map changes."},
+    {"axis": "test_meaning", "score": 4, "evidence": "N5b, M14-M16 and D10 pass; F4 conditional static rows remain debt."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact phase diff has 266 paths with zero outside the closed list."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All seven gates exit 0 and the three run reports match the plan, with one SHA format issue."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "Round 3 at 2b91c4d0 records recovery probes and the current Pair B gate passes all 16 tests."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "Round 4 at 7b0e9477 matches the exact HEAD and the field map evidence and valid eight-character SHA."}
+  ]
+}
