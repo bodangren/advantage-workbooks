@@ -1,0 +1,55 @@
+status: complete
+role: measure-mid-red
+track: primary_injector_20261001
+task: 7.4b
+phase: Phase 7 — Preserve update values and publish only after links
+phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+role_base_sha: 8d4f90a9986ac648e23ec94fa2750ed22ab47cbe
+test_schema_commit: 7ff817dc
+
+## Scope
+
+- Added H9-H14 and the three link-table definitions to the rehearsal schema.
+- Kept H1-H8 byte-equal. The original 25,110-byte test-file prefix matches `role_base_sha`.
+- Added no production-source changes. The schema DDL cites monorepo commit `f3a447ea9f7c2c7b3da9196c7ed2219e376a8923`.
+- Pre-existing run artifacts and unrelated work were preserved. This includes untracked Measure outputs, `node_modules/`, three unrelated tracked review files, and `video/storytime-song/scripts/render.mjs`.
+
+## Red command
+
+Command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/rehearse-inject-new.test.ts'`
+
+Result: exit 1; 14 tests; 5 failed; 9 passed; 0 skipped.
+
+- H9 passed as the schema pin.
+- H10 failed because the old-row database seed lacks the required non-NULL values and valid author users.
+- H11 failed because the rehearsal does not report database-computed preservation counts.
+- H12 failed because the rehearsal did not seed links or publish the 550 articles.
+- H13 failed because the report lacks the ordered `PRESERVED` and `PUBLISH` lines.
+- H14 failed because the rehearsal did not report one blocked article or increment its problem count.
+- H1-H8 passed without assertion edits.
+
+## Mutant mapping
+
+- H10 falsifies R-M1.
+- H11 falsifies R-M2, R-M3, and R-M12.
+- H12 falsifies R-M4, R-M5, R-M6, R-M7, and R-M11.
+- H13 falsifies R-M8 and R-M9.
+- H14 falsifies R-M10 and R-M11.
+
+## Other evidence
+
+- ESLint passed on `dashboard/__tests__/rehearse-inject-new.test.ts`.
+- The Phase 5 regression set without this file passed: 9 files and 123 tests.
+- Scratch proof at `~/.cache/tmp/mid-red-p7-t74b-proof-20261209` passed all 14 tests.
+- The scratch proof used a minimal `rehearse.ts` change. H1-H8 and H9-H14 passed; the scratch was removed.
+- Thai character scan found zero characters in the test and schema files.
+- `git diff --check` passed.
+
+## Files and commits
+
+- `dashboard/__tests__/rehearse-inject-new.test.ts`
+- `dashboard/lib/inject/rehearsal-schema.sql`
+- Test/schema commit: `7ff817dc`
+- Plan and evidence commit: pending
+
+Facts changed: none.

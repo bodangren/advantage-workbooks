@@ -225,7 +225,7 @@ Phase 7 implements the 2026-12-09 decisions. It does not approve content, write 
   Gate command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/inject-publish-last.test.ts'`.
   Done when 11 tests pass on the repository and P11 fails on scratch P-M10.
   Red evidence: commit `6120eb76` adds only P11. The gate command exited 0 with 11 passed and 0 skipped. ESLint exited 0. P1-P10 are byte-equal to the parent. A scratch copy without `BEGIN` exited 1: P11 failed because the batch stayed published after verification failed, and the other 10 tests passed. Scratch path: `~/.cache/tmp/mid-red-p7-t74a-1796756017-2815980` (removed).
-- [ ] Task 7.4b (Red): append H9-H14 and add link-table DDL. Risk: high. Owner: Red.
+- [x] Task 7.4b (Red): append H9-H14 and add link-table DDL. Risk: high. Owner: Red. 7ff817d
   Add DDL to `dashboard/lib/inject/rehearsal-schema.sql`. Copy it read-only from `packages/db/src/schema/primary-mastery.ts` and migration `0070_primary_objective_tags.sql`.
   Add rows to `dashboard/__tests__/rehearse-inject-new.test.ts`. Keep H1-H8 byte-equal; no existing row asserts full report order.
   H9 checks all three tables, required columns, and article foreign keys. H10 seeds valid users and five non-NULL values on 271 old articles.
@@ -235,6 +235,8 @@ Phase 7 implements the 2026-12-09 decisions. It does not approve content, write 
   H14 omits one article's link seed. It expects `PUBLISH requested=550 linked=549 published=549 blocked=1` and a nonzero rehearsal result.
   Gate command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/rehearse-inject-new.test.ts -t "H(9|10|11|12|13|14)\b"'`.
   H9 is a passing schema pin. H10-H14 fail against current behavior. Require zero skips and passing lint.
+  Red evidence (7ff817dc): the full file command exited 1 with 5 failed, 9 passed, and 0 skipped. H9 passed. H10-H14 failed for missing old-row seeds, preservation counts, link seeding, publication, and report lines. H1-H8 passed and remain byte-equal. ESLint passed. The nine-file Phase 5 regression set passed with 123 tests. A scratch `rehearse.ts` change passed all 14 rows. Scratch path `~/.cache/tmp/mid-red-p7-t74b-proof-20261209` was removed. Log: `measure/runs/primary_injector_20261001/mid-red-p7-t74b-8d4f90a9.log`.
+  Mutants: H10/R-M1; H11/R-M2, R-M3, R-M12; H12/R-M4, R-M5, R-M6, R-M7, R-M11; H13/R-M8, R-M9; H14/R-M10, R-M11.
 - [ ] Task 7.4c (Green): wire link seeding and publication into the rehearsal. Risk: high. Owner: Green.
   Change `dashboard/lib/inject/rehearse.ts` and `dashboard/scripts/rehearse-inject-new.ts`. Do not change tests or schema.
   Seed all three link tables for every article and current question. Call `publishNewLessons` after link seeding.
