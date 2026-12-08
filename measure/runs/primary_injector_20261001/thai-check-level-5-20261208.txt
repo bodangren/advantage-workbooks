@@ -1,0 +1,23 @@
+TASK 6.3 level 5 Thai-check page, 2026-12-08, Green run (Claude route)
+SOURCE head=dcfb670b2d467feb1aa4ee1ba3c965d9185546b6 generator=8e754f9e status_content_quest5_bank5=0 lines
+COMMAND npx tsx scripts/make-thai-check-page.ts --level 5 --date 2026-12-08 --rev 1 --out ~/Desktop/handoff/thai-check/level-5 (exit 0)
+WROTE 2026-12-08-primary-level-5-thai-check-rev1.html sha256=0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b bytes=553764
+PAGE level=5 books=2 packages=50 rows=2267 gaps=0 chars=216716
+REPEAT second run into a scratch folder outside the repository: same sha256, cmp exit 0
+VERIFIER python3 -I measure/runs/primary_injector_20261001/verify-thai-check.py --page <page> --books quest-5,bank-5 --root content/primary --export <export> (exit 0)
+VERIFY page=2026-12-08-primary-level-5-thai-check-rev1.html books=quest-5,bank-5
+EXPECTED packages=50 sentence_rows=1617 glossary_rows=600 summary_rows=50 rows=2267
+FOUND rows=2267 duplicate_ids=0 order_wrong=0
+MATCH id=2267 en=2267 th=2267 mismatch=0
+CHARSET th_cells=2267 th_cells_with_thai=2267 en_cells_with_thai=0 id_cells_with_thai=0 missing_markers=0
+SELF_CONTAINED external_refs=0 script_tags=0 link_tags=0 img_tags=0
+UTF8 valid=1 bom=0 doctype_first=1
+EXPORT distinct_ids=2267 duplicate_ids=0 en_found=2267 th_found=2267
+SHA256 0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b 2026-12-08-primary-level-5-thai-check-rev1.html
+HANDOFF ~/Desktop/handoff/thai-check/level-5/ holds MANIFEST.txt and README.md; sha256sum -c MANIFEST.txt exit 0
+DRIVE folder https://drive.google.com/drive/folders/16iIEgfdzecEtlZg5h-_zaASUGl3itw9F
+DRIVE doc https://docs.google.com/document/d/14ndYQXF98SKhHe9BDeacAinNb4SMzXf6-RtJY1KFFKU/edit?usp=drivesdk
+DRIVE mimeType=application/vnd.google-apps.document (conversion held; no split by book needed)
+DRIVE export text/plain bytes=350785 checked by the verifier (EXPORT line above)
+LOOK pages_opened=1 columns=3 tofu=0 (Chrome headless screenshot of the page top and of a glossary table; Thai glyphs show; no empty boxes)
+NOSTATE git status --porcelain -- content = 0 lines

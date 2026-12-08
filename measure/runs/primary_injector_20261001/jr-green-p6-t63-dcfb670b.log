@@ -1,0 +1,35 @@
+Green · P6 T6.3 · primary_injector (Task 6.3, run, level 5)
+
+Deviation (route): ra-quota pick green printed opencode/tinsel-alpha-free (run 9362). That route must not see Thai. The task reads real Thai packages. The orchestrator used a Claude route (claude-agent/sonnet#high) from the same role list.
+
+Steps and results:
+- Step 1: git status --porcelain on quest-5 and bank-5 printed 0 lines. HEAD dcfb670b holds the Green commit 8e754f9e of Task 6.2.
+- Plan line of Task 6.3 set to [~] before the first file outside measure/ was written.
+- Step 2: the generator ran in one heavy-run (HEAVY_MIN_AVAIL_MB=1500, HEAVY_PREFLIGHT_WAIT_S=5400; the run waited on load holds). Exit 0. Last line: PAGE level=5 books=2 packages=50 rows=2267 gaps=0 chars=216716. sha256 0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b, bytes 553764.
+- Step 3: the second run into /tmp/thai-scratch-l5 (outside the repository) gave the same sha256. cmp exit 0.
+- Step 4: the verifier measure/runs/primary_injector_20261001/verify-thai-check.py is new (Python standard library, python3 -I, no shared code with the generator, no package text in its output). It printed the 7 expected lines of section 7.2 with the numbers of the strategy, exit 0. A check of the verifier on 3 changed copies of the page (renamed row id, deleted row, added script tag) gave exit 1 for each copy.
+- Step 5: ~/Desktop/handoff/thai-check/level-5/ holds the page, MANIFEST.txt and README.md. sha256sum -c MANIFEST.txt exit 0 (it warns about the header lines of the manifest).
+- Step 6: drive-review "Primary level 5 Thai check" uploaded the page. mimeType is application/vnd.google-apps.document. The conversion held, so no split by book was needed. The text/plain export (350785 bytes) passed the verifier: EXPORT distinct_ids=2267 duplicate_ids=0 en_found=2267 th_found=2267, exit 0.
+  Folder: https://drive.google.com/drive/folders/16iIEgfdzecEtlZg5h-_zaASUGl3itw9F
+  Doc: https://docs.google.com/document/d/14ndYQXF98SKhHe9BDeacAinNb4SMzXf6-RtJY1KFFKU/edit?usp=drivesdk
+- Step 7: one look in Chrome (headless screenshot, kept in /tmp/thai-look, outside the repository). The page shows 3 columns (ID, English, Thai) and the Thai glyphs show. No empty boxes. The glossary table also looks right. The ID text wraps at the hyphen in the narrow ID column: cosmetic only.
+- Evidence file: measure/runs/primary_injector_20261001/thai-check-level-5-20261208.txt. It holds 0 Thai characters and 0 hits of postgres(ql)?://.
+- git status --porcelain -- content printed 0 lines at the end. No package file and no approval value changed. No approval function ran.
+- No vitest and no tsc run in this task.
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: primary_injector_20261001
+phase: Phase 6: Thai-check pages for the 550 packages
+baseline_sha: 1faaa80a5f75f78e1920489773d76be9ad091b25
+role_base_sha: dcfb670b2d467feb1aa4ee1ba3c965d9185546b6
+commits: see the commit with subject "measure(runs): Thai-check page of level 5 built, checked and uploaded" (evidence); then a plan commit
+tests_run: generator exit 0; repeat run cmp exit 0; verifier exit 0 on the page and with --export; Drive type check is a Google Doc; no vitest or tsc run
+files_changed: measure/runs/primary_injector_20261001/verify-thai-check.py, measure/runs/primary_injector_20261001/thai-check-level-5-20261208.txt, measure/runs/primary_injector_20261001/jr-green-p6-t63-dcfb670b.log, measure/tracks/primary_injector_20261001/plan.md (Task 6.3 line only)
+plan_updates: Task 6.3 [x] with the commit SHA
+known_failures: none
+handoff: Task 6.4 (deferred:thai) waits for Daniel's word on the Drive doc. The page sha256 is 0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b. Rebuild command line is in MANIFEST.txt. Task 6.9 can start. Facts changed: none.
+END_MEASURE_AGENT_RESULT
