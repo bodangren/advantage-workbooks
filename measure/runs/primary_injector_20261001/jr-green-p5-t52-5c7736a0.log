@@ -1,0 +1,31 @@
+Task 5.2 (Green, pair A). Route claude-agent/sonnet#high (Red model: opencode/tinsel-alpha-free). No coder delegated.
+Task 5.2 marked [~] before any file outside measure/ changed; closed [x] after the Green commit (SHA 3dec7db). Only that plan line changed.
+Red rerun before work: module missing; 10 failed, 3 passed (PIN rows N10, N11, N12). Red files not edited (inject-new-run.test.ts, rehearsal-schema.sql).
+New file: dashboard/lib/inject/new-run.ts (approvalRefusal, planNewLesson, writeNewLesson). Changed: dashboard/scripts/inject-lessons.ts (injectNew only, plus 2 import lines).
+GREEN_TEST_COMMAND_A exit 0: 1 file, 13 passed, 0 failed.
+REGRESSION_TESTS exit 0: 6 files, 82 passed.
+eslint on dashboard/lib/inject/new-run.ts and dashboard/scripts/inject-lessons.ts exit 0.
+tsc --noEmit (heavy-run): 1 error, __tests__/inject-new-run.test.ts(466,87) TS1501 (regex flag s needs es2018). It is in the Red test, not mine. 0 errors in the changed files.
+Dry-run text: bank-5/b001 and quest-5/l01 with --dry-run --show-sql, old script vs new script on a scratch copy: same output (uuids masked), except the hash line (random insert ids, gap G4). 0 Thai characters. Nothing was run against a database.
+Order of a real run: parse, dry plan, tutor check, approvalRefusal (before the URL is read), URL, connect, planNewLesson, backup, upload, writeNewLesson, recordInjection. Messages unchanged.
+Design note (one deviation): planNewLesson accepts hashExtra as a value or as a function of the bucket key. A new article (no old id) has a random uuid as key. In the old code the Tutor manifest and the bucket objects used the key of the dry plan, and the real plan then made another uuid. So the upload key and the hash used a key that differed from articles.image. injectNew now builds the Tutor manifest and the bucket objects from the key of the real plan. For an update, a legacy id, or a second run the key does not change, so nothing else moves. No Red row covers a new article with Tutor clips; a Mid Red row could add it.
+Mutants: run on a scratch copy under ~/.cache/tmp (mut-a-scratch-5f2c, outside the repo); each row passes unmutated. M-A1 to M-A16 each caught except M-A11; see green-5-2-mutants-3dec7dbf.txt.
+Finding (M-A11): no row catches it. The draft package of N5 has no meta.replaces and no legacy id, so readLegacyMap returns an empty map with no query. A map read before the approval check is invisible. The form with one unconditional query before the check (M-A11b) is caught by N5. Missing row: N5 needs a draft package with meta.replaces = 'cOLD' and expects 0 queries. Request: a Mid Red retry may add it; Green does not edit the Red test.
+Notes: allowDraft appears only in new-run.ts (N11 scan of scripts/ and app/ finds 0 hits). The CLI has no --allow-draft. No secret, no URL in any file. No change to new-db.ts, legacy.ts, sql.ts, run.ts, verify-lessons.ts.
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track: primary_injector_20261001
+phase: Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)
+phase_base_sha: 71f223b9cadaf701cd6646730b6cff8492373064
+role_base_sha: 5c7736a094aa0caad85db54a638c4fb8926a6b3f
+commits: 3dec7dbf feat(inject): new-run plan and write for the new schema; 187f8405 measure(plan): Task 5.2 Green evidence (Task 5.2 shown [~] there); the commit after it closes the line [x] and adds this log
+green_head: the log commit that follows 187f8405 (HEAD can move with commits of pair B and C)
+tests_run: GREEN_TEST_COMMAND_A exit 0 (13 passed, 0 failed); REGRESSION_TESTS exit 0 (82 passed); eslint exit 0; tsc --noEmit 1 error in the Red test only
+files_changed: dashboard/lib/inject/new-run.ts (new), dashboard/scripts/inject-lessons.ts, measure/tracks/primary_injector_20261001/plan.md (Task 5.2 line only), measure/runs/primary_injector_20261001/green-5-2-mutants-3dec7dbf.txt (new), measure/runs/primary_injector_20261001/jr-green-p5-t52-5c7736a0.log (new)
+plan_updates: Task 5.2 [~] then [x] with SHA 3dec7db and evidence; no [b] tasks
+known_failures: mutant M-A11 caught by no row (see finding); tsc error TS1501 at inject-new-run.test.ts:466 (Red file)
+handoff: Reviewers scope: one new library file and the injectNew function. Orchestrator may route a Mid Red retry for two items in inject-new-run.test.ts: (1) N5 draft package with meta.replaces to catch M-A11; (2) the tsc error at line 466 (replace the s flag, for example with [\s\S]). Optional third item: a row for a new article with Tutor clips (key of the real plan). Task 5.6 rehearsal calls planNewLesson and writeNewLesson with allowDraft.
+END_MEASURE_AGENT_RESULT
