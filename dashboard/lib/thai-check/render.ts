@@ -20,10 +20,10 @@ export interface ThaiCheckInput {
     books: ThaiCheckBook[];
 }
 
-/** One missing Thai text. */
+/** One missing text on one side of a row. */
 export interface ThaiCheckGap {
     row: string;
-    reason: 'empty-thai' | 'no-thai-paragraph';
+    reason: 'empty-thai' | 'no-thai-paragraph' | 'no-english-paragraph';
 }
 
 /** The rendered page and its counts. */
@@ -39,6 +39,9 @@ export interface ThaiCheckPage {
 
 /** The text of a Thai cell with no Thai text. */
 const MISSING_TEXT = '[MISSING: no Thai text]';
+
+/** The text of an English cell with no English text. */
+const MISSING_ENGLISH_TEXT = '[MISSING: no English text]';
 
 /** The intro text of the page. */
 const INTRO_TEXT =
@@ -149,9 +152,19 @@ export function renderThaiCheck(input: ThaiCheckInput): ThaiCheckPage {
     if (typeof input.rev !== 'number' || !Number.isInteger(input.rev) || input.rev <= 0) {
         throw new Error(`invalid rev: ${String(input.rev)}`);
     }
+    const seenPackageIds = new Set<string>();
+    for (const book of input.books) {
+        for (const entry of book.packages) {
+            if (seenPackageIds.has(entry.id)) {
+                throw new Error(`duplicate package id: ${entry.id}`);
+            }
+            seenPackageIds.add(entry.id);
+        }
+    }
 
     const gaps: ThaiCheckGap[] = [];
     const rowIds: string[] = [];
+    const seenRowIds = new Set<string>();
     const bookParts: string[] = [];
     let packageCount = 0;
 
@@ -168,6 +181,10 @@ export function renderThaiCheck(input: ThaiCheckInput): ThaiCheckPage {
 
             let sentenceNo = 0;
             const addRow = (id: string, en: string, th: string): void => {
+                if (seenRowIds.has(id)) {
+                    throw new Error(`duplicate row id: ${id}`);
+                }
+                seenRowIds.add(id);
                 rowIds.push(id);
                 lessonParts.push(rowHtml({ id, en, th }));
             };
@@ -193,6 +210,24 @@ export function renderThaiCheck(input: ThaiCheckInput): ThaiCheckPage {
                     }
                 }
             });
+
+            for (let paraIndex = pkg.text.paragraphs.length; paraIndex < pkg.thai.paragraphs.length; paraIndex += 1) {
+                lessonParts.push(partHtml(`Paragraph ${paraIndex + 1}`));
+                const thaiPara = pkg.thai.paragraphs[paraIndex];
+                if (!thaiPara || thaiPara.length === 0) {
+                    sentenceNo += 1;
+                    const id = `${prefix}-T${sentenceNo}`;
+                    gaps.push({ row: id, reason: 'no-english-paragraph' });
+                    addRow(id, MISSING_ENGLISH_TEXT, MISSING_TEXT);
+                } else {
+                    for (const pair of thaiPara) {
+                        sentenceNo += 1;
+                        const id = `${prefix}-T${sentenceNo}`;
+                        gaps.push({ row: id, reason: 'no-english-paragraph' });
+                        addRow(id, MISSING_ENGLISH_TEXT, pair.th.trim().length === 0 ? MISSING_TEXT : pair.th);
+                    }
+                }
+            }
 
             lessonParts.push(partHtml('Glossary'));
             pkg.glossary.forEach((item, glossIndex) => {

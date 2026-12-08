@@ -1,7 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
-import { loadPackageFolder, REPO_ROOT } from '../lib/lesson-package/files';
+import { fileURLToPath } from 'url';
+import { loadPackageFolder } from '../lib/lesson-package/files';
 import { LEVEL_BOOKS } from '../lib/lesson-package/bank-plan';
 import { renderThaiCheck, type ThaiCheckBook } from '../lib/thai-check/render';
 
@@ -21,8 +22,11 @@ export type ThaiCheckParse =
     | { ok: true; options: ThaiCheckOptions }
     | { ok: false; message: string; usage: string };
 
+/** The checkout root, from the script location. */
+const CHECKOUT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+
 /** The default content root. */
-const DEFAULT_CONTENT_ROOT = path.join(REPO_ROOT, 'content', 'primary');
+const DEFAULT_CONTENT_ROOT = path.join(CHECKOUT_ROOT, 'content', 'primary');
 
 /** The most body characters of one page by default. */
 const DEFAULT_MAX_CHARS = 800000;
@@ -124,6 +128,11 @@ export function parseThaiCheckArgs(argv: string[]): ThaiCheckParse {
     for (const book of books) {
         if (!isValidBookId(book)) return fail(`invalid book: ${book}`);
     }
+    const seenBooks = new Set<string>();
+    for (const book of books) {
+        if (seenBooks.has(book)) return fail(`duplicate book: ${book}`);
+        seenBooks.add(book);
+    }
     if (dateRaw === undefined) return fail('missing --date');
     if (!isValidDate(dateRaw)) return fail(`invalid date: ${dateRaw}`);
     if (outRaw === undefined) return fail('missing --out');
@@ -203,6 +212,23 @@ function isInsideFolder(candidate: string, folder: string): boolean {
 }
 
 /**
+ * Gives the problem of one destination path, if it holds one.
+ * @param file The page file path.
+ * @returns The problem text, or undefined for a usable path.
+ */
+function destinationProblem(file: string): string | undefined {
+    let stat: ReturnType<typeof fs.lstatSync>;
+    try {
+        stat = fs.lstatSync(file);
+    } catch {
+        return undefined;
+    }
+    if (stat.isSymbolicLink()) return `destination is a symbolic link: ${file}`;
+    if (!stat.isFile()) return `destination is not a regular file: ${file}`;
+    return undefined;
+}
+
+/**
  * Runs the script.
  * @param argv The command line without the script name.
  * @param deps The test seam. `repoRoot` overrides the repository root.
@@ -216,7 +242,7 @@ export function main(argv: string[], deps?: { repoRoot?: string }): number {
         return 2;
     }
     const options = parsed.options;
-    const repoRoot = deps?.repoRoot !== undefined ? path.resolve(deps.repoRoot) : REPO_ROOT;
+    const repoRoot = deps?.repoRoot !== undefined ? path.resolve(deps.repoRoot) : CHECKOUT_ROOT;
     if (isInsideFolder(realResolvedPath(options.out), realResolvedPath(repoRoot))) {
         console.error(`output folder is inside the repository: ${options.out}`);
         console.error(USAGE);
@@ -283,14 +309,47 @@ export function main(argv: string[], deps?: { repoRoot?: string }): number {
     const fileName = `${options.date}-primary-${scope}-thai-check-rev${options.rev}.html`;
     fs.mkdirSync(options.out, { recursive: true });
     const file = path.join(options.out, fileName);
+    const destProblem = destinationProblem(file);
+    if (destProblem !== undefined) {
+        console.error(destProblem);
+        console.error(USAGE);
+        return 2;
+    }
     const bytes = Buffer.from(page.html, 'utf8');
-    fs.writeFileSync(file, bytes);
+    const tempFile = path.join(options.out, `.${fileName}.tmp-${process.pid}`);
+    let writeFailed = false;
+    try {
+        fs.writeFileSync(tempFile, bytes, { flag: 'wx' });
+    } catch {
+        writeFailed = true;
+    }
+    if (writeFailed) {
+        fs.rmSync(tempFile, { force: true });
+        console.error(`cannot write page file: ${file}`);
+        console.error(USAGE);
+        return 2;
+    }
+    const lateProblem = destinationProblem(file);
+    if (lateProblem !== undefined) {
+        fs.rmSync(tempFile, { force: true });
+        console.error(lateProblem);
+        console.error(USAGE);
+        return 2;
+    }
+    try {
+        fs.renameSync(tempFile, file);
+    } catch {
+        fs.rmSync(tempFile, { force: true });
+        console.error(`cannot write page file: ${file}`);
+        console.error(USAGE);
+        return 2;
+    }
     const sha256 = crypto.createHash('sha256').update(bytes).digest('hex');
     console.log(`WROTE ${file} sha256=${sha256} bytes=${bytes.length}`);
     console.log(pageLine);
     return 0;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
     process.exitCode = main(process.argv.slice(2));
 }

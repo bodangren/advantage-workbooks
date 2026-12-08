@@ -44,3 +44,32 @@ plan_updates: Task 6.2 [x] with evidence and Green commit 8e754f9
 known_failures: M-D19 direct packages-sort form passes TR7 (exit 0); splice-sort form caught by TR7 and books-sort form caught by TR3. No other known failure.
 handoff: Review roles check the 2 new source files, the 2 test files, the mutant capture, and this log. No page of a real level exists. Facts changed: none.
 END_MEASURE_AGENT_RESULT
+
+Round 2 (fix round for Review A findings F2 to F5, role_base_sha 5dac9f079c550face84e1392f0c7930185eced09):
+- F2: an extra Thai paragraph now gives per-pair rows. The English cell reads [MISSING: no English text]. The Thai cell keeps the Thai text. The gap reason is no-english-paragraph. The CLI gap path then exits 1 and writes no page.
+- F3: the parser refuses a duplicate book with a duplicate diagnostic. The render function throws on a duplicate package id. The render function also throws on a duplicate row id.
+- F4: the CLI checks the page destination with lstat before the write. A symbolic link or a non-regular destination gives exit 2. The CLI writes a temp file in the out folder and renames it. A regular destination file is replaced.
+- F5: the checkout root comes from the script location through import.meta.url. The CLI imports no REPO_ROOT value. The default content root comes from the checkout root. The CLI reads no environment variable in its own code.
+- Red rerun before the fix: exit 1, 4 failed (TR13, TC15, TC16, TC17), 27 passed. TR7b passes on the old code. It pins the no-sort behavior.
+- Green gates after the fix (one heavy-run): GREEN_TEST_COMMAND_D exit 0, 31 passed; REGRESSION_TESTS exit 0, 131 passed; PROJECT_LINT exit 0; tsc exit 0. Thai characters in the 2 source files: 0.
+- Mutants (one heavy-run, scratch copy outside the repo): the clean scratch passes both test files at exit 0. M-D1 to M-D50 each fail at a named row at exit 1. Capture file: measure/runs/primary_injector_20261001/green-6-2-mutants-r2-5dac9f07.txt (50 lines).
+- M-D19 note: the driver uses the splice-sort form. It is caught by TR7. The direct packages-sort form still passes TR7, as in round 1.
+- M-D5 note: the first anchor hit the new validation loop and changed no output. The corrected anchor hits the render loop. That form fails TR3 at exit 1.
+- The plan line for Task 6.2 goes back to [x]. It is byte-equal to the role base version. This commit holds no plan.md change.
+- Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: primary_injector_20261001
+phase: Phase 6: Thai-check pages for the 550 packages
+baseline_sha: 1faaa80a5f75f78e1920489773d76be9ad091b25
+role_base_sha: 5dac9f079c550face84e1392f0c7930185eced09
+commits: 8e754f9e74bc526139cbaf0a236f771752d7a32c (round 1 Green); dcfb670b2d467feb1aa4ee1ba3c965d9185546b6 (round 1 evidence); the fix commit that holds this log (round 2 evidence)
+tests_run: Red rerun exit 1, 4 failed and 27 passed (TR13, TC15, TC16, TC17 fail; TR7b passes); GREEN_TEST_COMMAND_D exit 0, 31 passed; REGRESSION_TESTS exit 0, 131 passed; PROJECT_LINT exit 0; tsc exit 0; mutants M-D1 to M-D50 each caught by a named row at exit 1 (clean scratch exit 0)
+files_changed: dashboard/lib/thai-check/render.ts, dashboard/scripts/make-thai-check-page.ts, measure/runs/primary_injector_20261001/green-6-2-mutants-r2-5dac9f07.txt, measure/runs/primary_injector_20261001/jr-green-p6-t62-1f010973.log
+plan_updates: Task 6.2 line marked [~] for the round and restored [x] byte-equal; no plan.md diff in this commit
+known_failures: none. M-D19 direct packages-sort form passes TR7 as recorded in round 1; the splice-sort form is caught by TR7.
+handoff: Re-review checks F2 to F5 against rows TR13, TC15, TC16, TC17 and TR7b, the 2 source files, and the round 2 mutant capture. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
