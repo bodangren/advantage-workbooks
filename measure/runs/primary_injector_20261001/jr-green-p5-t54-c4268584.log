@@ -11,6 +11,16 @@ Finding: the behavior form of M-B8 (write guard ignores options.write, parser st
 Notes: package text is never printed (parse errors name the file path only). In --write mode a file that does not round-trip through JSON.stringify(obj, null, 2) + newline gives exit 2 and nothing is written. All temp files are written before the first rename.
 Facts changed: none.
 
+Round 2 (fix for blocking finding F1 of Review A; Red row M15 at c695d51f, M14 at the same round).
+Change: writeReplaces in dashboard/scripts/apply-rebuild-map.ts keeps the original bytes of each file before the first rename.
+When a rename fails, each file already renamed gets its original bytes back (temp file in the same folder, then a rename), and every staged file is removed.
+The error then leaves main as before: exit 2. When a restore fails, the message is `cannot restore packages: <package ids>` (no package text), exit 2.
+GREEN_TEST_COMMAND_B exit 0: 15 passed (M1 to M15). REGRESSION_TESTS exit 0: 82 passed. Pair A and pair C test files: 33 passed. eslint exit 0. tsc --noEmit in heavy-run exit 0.
+Dry run on the real 229 files: APPLY mapped=229 set=0 same=229 problems=0 write=false. No --write run.
+Mutants: M-B1 to M-B11 and the new M-B12 each caught; see green-5-4-mutants-r2-c695d51f.txt (the name holds the base HEAD sha8; the old file is unchanged).
+M-B8 behavior form is now caught by M14.
+Facts changed: none.
+
 MEASURE_AGENT_RESULT
 role: measure-jr-green
 status: done

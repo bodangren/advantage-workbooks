@@ -287,13 +287,16 @@ function readFacts(contentRoot: string, ids: string[]): { facts: PackageFact[]; 
 
 /**
  * Writes `meta.replaces` into the files, all or none. Every temporary file is written before the first rename.
+ * The original bytes of each file are kept. When a rename fails, every file already renamed gets its original
+ * bytes back (a temporary file in the same folder, then a rename) and every staged file is removed.
  * @param contentRoot The folder that holds the book folders.
  * @param edits The package ids and their keep ids.
  * @param raw The current text of each file.
- * @throws When a file does not round-trip, or a write fails. A failure leaves no changed package file.
+ * @throws When a file does not round-trip, a write fails, or a rename fails. A failure leaves no changed package file.
+ *   When a restore fails too, the message names the package ids that could not be restored.
  */
 function writeReplaces(contentRoot: string, edits: Map<string, string>, raw: Map<string, string>): void {
-    const staged: { file: string; temp: string }[] = [];
+    const staged: { id: string; file: string; temp: string; original: Buffer }[] = [];
     try {
         for (const [id, keepId] of edits) {
             const file = packageFile(contentRoot, id);
@@ -301,14 +304,35 @@ function writeReplaces(contentRoot: string, edits: Map<string, string>, raw: Map
             if (`${JSON.stringify(obj, null, 2)}\n` !== raw.get(id)) throw new Error(`file does not round-trip: ${file}`);
             obj.meta.replaces = keepId;
             const temp = `${file}.tmp-${process.pid}`;
-            staged.push({ file, temp });
+            staged.push({ id, file, temp, original: fs.readFileSync(file) });
             fs.writeFileSync(temp, `${JSON.stringify(obj, null, 2)}\n`);
         }
     } catch (e) {
         for (const item of staged) fs.rmSync(item.temp, { force: true });
         throw e;
     }
-    for (const item of staged) fs.renameSync(item.temp, item.file);
+    let renamed = 0;
+    try {
+        for (const item of staged) {
+            fs.renameSync(item.temp, item.file);
+            renamed++;
+        }
+    } catch (e) {
+        const failed: string[] = [];
+        for (const item of staged.slice(0, renamed)) {
+            const restore = `${item.file}.restore-${process.pid}`;
+            try {
+                fs.writeFileSync(restore, item.original);
+                fs.renameSync(restore, item.file);
+            } catch {
+                failed.push(item.id);
+            }
+            fs.rmSync(restore, { force: true });
+        }
+        for (const item of staged) fs.rmSync(item.temp, { force: true });
+        if (failed.length > 0) throw new Error(`cannot restore packages: ${failed.join(', ')}`);
+        throw e;
+    }
 }
 
 /**
