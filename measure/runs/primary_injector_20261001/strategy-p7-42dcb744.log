@@ -1,6 +1,6 @@
-Strategy Phase 7 log (provisional)
+Strategy Phase 7 log
 Start HEAD: 42dcb744efd98815f51f1eec23defa2b6a697a21
-Commit: pending
+Strategy content commit: efbb21b2
 Files: measure/tracks/primary_injector_20261001/plan.md; measure/tracks/primary_injector_20261001/test-strategy.md; measure/runs/primary_injector_20261001/strategy-p7-42dcb744.log
 Checks: Phase 5 and Phase 6 task lines compare byte-equal; diff --check passes; changed prose has zero Thai characters.
 Design: omit the five non-package article columns from update SET; stage inserts and updates unpublished; publish only after objective and all current question links exist. The monorepo backfill owns those links.
@@ -18,7 +18,7 @@ track: primary_injector_20261001
 role: measure-strategy
 start_head: 42dcb744efd98815f51f1eec23defa2b6a697a21
 files: measure/tracks/primary_injector_20261001/plan.md, measure/tracks/primary_injector_20261001/test-strategy.md, measure/runs/primary_injector_20261001/strategy-p7-42dcb744.log
-commit: pending
-notes: No product source changed. No vitest or tsc command was run.
+commit: efbb21b2
+notes: No product source changed. No vitest or tsc command was run. The orchestrator captures phase_base_sha with git rev-parse HEAD immediately after the final strategy commit and before Task 7.0 dispatch; no SHA is embedded here.
 handoff: Confirm Monorepo card primary_level_intake_20261209 before real publish; PM records read-only count query output for each level.
 END_MEASURE_AGENT_RESULT
