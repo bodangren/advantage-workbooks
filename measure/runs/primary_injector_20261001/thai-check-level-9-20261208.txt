@@ -1,0 +1,49 @@
+TASK 6.8 level 9 Thai-check pages (2 pages), 2026-12-08, Green run (Claude route)
+SOURCE head=d926d0051235d447d9ad139493c7189e0dfe932e generator=b616fc27 (generator files unchanged since b616fc27) status_content_level9=0 lines
+NOTE --level 9 is refused by the size guard (about 986000 characters); 2 pages by --book. The 2 file names differ, so no subfolder was needed (all in ~/Desktop/handoff/thai-check/level-9/).
+
+PAGE A (Adventure books)
+COMMAND npx tsx scripts/make-thai-check-page.ts --book adventure-9.1 --book adventure-9.2 --book adventure-9.3 --date 2026-12-08 --rev 1 --out ~/Desktop/handoff/thai-check/level-9 (exit 0, inside heavy-run)
+WROTE 2026-12-08-primary-adventure-9.1+adventure-9.2+adventure-9.3-thai-check-rev1.html sha256=98988490162c04a2aed5cdd2241117ab6e676988a8b83e80770b675338d752d0 bytes=691809
+PAGE book=adventure-9.1,adventure-9.2,adventure-9.3 books=3 packages=42 rows=2369 gaps=0 chars=285930
+REPEAT second run into /tmp/thai-scratch-l9 (outside the repository): same sha256, cmp exit 0
+VERIFIER python3 -I measure/runs/primary_injector_20261001/verify-thai-check.py --page <page> --books adventure-9.1,adventure-9.2,adventure-9.3 --root content/primary --export <export> (exit 0)
+VERIFY page=2026-12-08-primary-adventure-9.1+adventure-9.2+adventure-9.3-thai-check-rev1.html books=adventure-9.1,adventure-9.2,adventure-9.3
+EXPECTED packages=42 sentence_rows=1823 glossary_rows=504 summary_rows=42 rows=2369
+FOUND rows=2369 duplicate_ids=0 order_wrong=0
+MATCH id=2369 en=2369 th=2369 mismatch=0
+CHARSET th_cells=2369 th_cells_with_thai=2369 en_cells_with_thai=0 id_cells_with_thai=0 missing_markers=0
+SELF_CONTAINED external_refs=0 script_tags=0 link_tags=0 img_tags=0
+UTF8 valid=1 bom=0 doctype_first=1
+EXPORT distinct_ids=2369 duplicate_ids=0 en_found=2369 th_found=2369
+DRIVE folder https://drive.google.com/drive/folders/1ccnbQiivg7qoCs64osw4azbxQVwMhC3a
+DRIVE doc https://docs.google.com/document/d/1O34O6101MSGsxqeqCHzWm_6g91taE7NBkYEAjrp2ylM/edit?usp=drivesdk
+DRIVE title "Primary level 9 Thai check, Adventure books"; mimeType=application/vnd.google-apps.document (conversion held; no split by book needed); export text/plain bytes=471455 checked by the verifier (EXPORT line above)
+LOOK pages_opened=1 columns=3 tofu=0 (Chrome headless screenshot of the page top, /tmp/thai-look-l9/page-A.png outside the repository, taken inside heavy-run; Thai glyphs show; no empty boxes; ID text wraps at the hyphen: cosmetic only)
+
+PAGE B (bank-9)
+COMMAND npx tsx scripts/make-thai-check-page.ts --book bank-9 --date 2026-12-08 --rev 1 --out ~/Desktop/handoff/thai-check/level-9 (exit 0, inside heavy-run)
+WROTE 2026-12-08-primary-bank-9-thai-check-rev1.html sha256=fc0cf710ae74f0aa81c028a825fc0018db65134552db167e590b7599135bf01a bytes=1606743
+PAGE book=bank-9 books=1 packages=108 rows=5728 gaps=0 chars=664585
+REPEAT second run into /tmp/thai-scratch-l9 (outside the repository): same sha256, cmp exit 0
+VERIFIER python3 -I measure/runs/primary_injector_20261001/verify-thai-check.py --page <page> --books bank-9 --root content/primary --export <export> (exit 0)
+VERIFY page=2026-12-08-primary-bank-9-thai-check-rev1.html books=bank-9
+EXPECTED packages=108 sentence_rows=4324 glossary_rows=1296 summary_rows=108 rows=5728
+FOUND rows=5728 duplicate_ids=0 order_wrong=0
+MATCH id=5728 en=5728 th=5728 mismatch=0
+CHARSET th_cells=5728 th_cells_with_thai=5728 en_cells_with_thai=0 id_cells_with_thai=0 missing_markers=0
+SELF_CONTAINED external_refs=0 script_tags=0 link_tags=0 img_tags=0
+UTF8 valid=1 bom=0 doctype_first=1
+EXPORT distinct_ids=5728 duplicate_ids=0 en_found=5728 th_found=5728
+DRIVE folder https://drive.google.com/drive/folders/1KsoWhqfmXvEKfk4IH0Mm48GmXQIgLhDK
+DRIVE doc https://docs.google.com/document/d/16Stdbsgwv-lsSrNZL2hjGfOw8GUTHDQPu8NMxHOwfb8/edit?usp=drivesdk
+DRIVE title "Primary level 9 Thai check, bank-9"; mimeType=application/vnd.google-apps.document (conversion held; no split by book needed); export text/plain bytes=1087510 checked by the verifier (EXPORT line above)
+LOOK pages_opened=1 columns=3 tofu=0 (Chrome headless screenshot of the page top, /tmp/thai-look-l9/page-B.png outside the repository, taken inside heavy-run; Thai glyphs show; no empty boxes; ID text wraps at the hyphen: cosmetic only)
+
+BOTH PAGES
+TOTAL rows 2369 + 5728 = 8097; packages 42 + 108 = 150; each chars below 800000
+SHA256 98988490162c04a2aed5cdd2241117ab6e676988a8b83e80770b675338d752d0 2026-12-08-primary-adventure-9.1+adventure-9.2+adventure-9.3-thai-check-rev1.html
+SHA256 fc0cf710ae74f0aa81c028a825fc0018db65134552db167e590b7599135bf01a 2026-12-08-primary-bank-9-thai-check-rev1.html
+HANDOFF ~/Desktop/handoff/thai-check/level-9/ holds the 2 pages, MANIFEST.txt, README.md (README in English); sha256sum -c exit 0 on both page lines
+NOSTATE git status --porcelain -- content = 0 lines
+PM ORDER 2026-12-08 22:40: levels 6 to 9 are built now; the PM opens Daniel's Tasks one level at a time
