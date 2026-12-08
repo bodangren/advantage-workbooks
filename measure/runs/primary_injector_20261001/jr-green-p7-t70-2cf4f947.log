@@ -1,0 +1,94 @@
+Green · P7 T7.0 · primary_injector (Task 7.0, file task)
+
+Base and scope:
+- phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078. role_base_sha: the same sha. The plan line of Task 7.0 was set to [~] before the first file was written.
+- The Phase 7 Red commit 434a698b of Task 7.3 and its plan commit 9f283736 landed in this working tree while this task ran. Both sit inside 2cf4f947..HEAD. This task did not read, change, or stage them.
+- The route was a non-Claude one (MiniMax-M3.1-Flash). The task forbids a non-Claude route to read content/ and docs/content-plans/. This role read no file under either path. The header names the map path as a string only.
+- No production database was opened. No database URL was read, printed, or written.
+
+Files:
+- measure/runs/primary_injector_20261001/count-answer-rows-20261209.sql (new). One read-only transaction with only SELECT statements. The header states the purpose, the psql run with a read role, the ten tables that need SELECT, the two parameters, the count rules, the JSON key names, and that PGlite is not the production schema. The header holds the one-level generator and the all-levels generator.
+- The self-test script stays outside the repository at ~/.cache/tmp/wb-p7-t70-count-answer-rows-test.cjs. It is not committed.
+- This log.
+
+The gate command (one heavy-run, exit 0):
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/.cache/tmp && NODE_PATH=/home/daniebo/Desktop/Workbooks/dashboard/node_modules node wb-p7-t70-count-answer-rows-test.cjs'
+  self_test_total=29 self_test_passed=29 self_test_failed=0 exit=0
+
+The labeled counts of the three runs (place count_rows count_distinct_ids):
+- Level 5, two keep ids, two articles, four old question rows:
+  student_answers.question_id 4 3
+  user_activity.details 4 4
+  primary_lesson_attempts.activities 3 4
+  mastery_evidence.source_id 4 4
+  TOTAL 15 15
+  info.old_questions.mcq 3 3
+  info.old_questions.saq 1 1
+  info.old_questions.laq 0 0
+  info.primary_question_objectives 3 2
+  info.keep_ids_given 2 2
+  info.articles_found 2 2
+  info.articles_at_the_level 2 2
+  info.articles_not_at_the_level 0 0
+  info.mastery_evidence_with_the_user_activity_prefix 4 4
+- Level 7, two keep ids, two articles, four old question rows:
+  student_answers.question_id 1 1
+  user_activity.details 2 2
+  primary_lesson_attempts.activities 1 1
+  mastery_evidence.source_id 2 1
+  TOTAL 6 5
+  info.old_questions.mcq 1 1
+  info.old_questions.saq 1 1
+  info.old_questions.laq 2 2
+  info.primary_question_objectives 2 2
+  info.keep_ids_given 2 2
+  info.articles_found 2 2
+  info.articles_at_the_level 2 2
+  info.articles_not_at_the_level 0 0
+  info.mastery_evidence_with_the_user_activity_prefix 1 1
+- All levels, four keep ids, four articles, eight old question rows:
+  student_answers.question_id 5 4
+  user_activity.details 6 6
+  primary_lesson_attempts.activities 4 5
+  mastery_evidence.source_id 6 5
+  TOTAL 21 20
+  info.old_questions.mcq 4 4
+  info.old_questions.saq 2 2
+  info.old_questions.laq 2 2
+  info.primary_question_objectives 5 4
+  info.keep_ids_given 4 4
+  info.articles_found 4 4
+  info.articles_at_the_level 0 0
+  info.articles_not_at_the_level 4 4
+  info.mastery_evidence_with_the_user_activity_prefix 5 5
+
+The checks of the self-test (29 assertions, 29 passed, 0 failed):
+- The file holds one BEGIN READ ONLY line and ends with a ROLLBACK line.
+- The scan of the file outside the comments found 0 of INSERT, UPDATE, DELETE, DROP, ALTER, TRUNCATE, and CREATE.
+- The file holds 0 Thai characters and 0 database URLs.
+- The one-level generator printed the ids of level 5, the ids of level 7, and nothing for level 6. The all-levels generator printed the four ids. Both ran against a synthetic map file with the documented shape, outside the repository. The real map file was never opened.
+- Every labeled count of the three runs equals the hand-computed value. Every labeled row is present and no other row is present. The TOTAL row equals the sum of the four place rows in both columns.
+- An INSERT, an UPDATE, and a DELETE inside the read-only transaction each failed with a read-only error. The transaction rolled back and the fixture kept every row.
+- The fixture holds two levels, old question rows of both kinds, answers on old and on unrelated ids, JSON quiz rows with and without the ids, a double-encoded JSON string form, a legacy text form, a non-quiz activity type, a row of an article outside the selection, and an evidence row with another source prefix.
+
+One defect and one fix:
+- The first version of the query counted a JSON quiz row that named a new question id. The structured branch now joins the old question ids. The self-test found this on the first run. The counts above come from the fixed file.
+
+No vitest and no tsc run in this task. The file is a SQL artifact and holds no TypeScript.
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: primary_injector_20261001
+phase: Phase 7: Preserve update values and publish only after links
+baseline_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+role_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+commits: this log and the SQL file sit in the commit with subject "measure(runs): read-only count of student rows on the question ids a level write replaces"; then a plan commit with the SHA of that commit
+tests_run: the Task 7.0 self-test ran in one heavy-run and exited 0 (29 assertions, 29 passed, 0 failed); an INSERT, an UPDATE, and a DELETE were denied inside the read-only transaction; 0 forbidden keywords outside comments, 0 Thai characters, 0 database URLs; no vitest and no tsc run
+files_changed: measure/runs/primary_injector_20261001/count-answer-rows-20261209.sql, measure/runs/primary_injector_20261001/jr-green-p7-t70-2cf4f947.log, measure/tracks/primary_injector_20261001/plan.md (Task 7.0 line only)
+plan_updates: Task 7.0 [x] with the commit SHA
+known_failures: none
+handoff: Task 7.0 is closed with the SHA in the plan line. The new file is the read-only count query. The PM runs it against the production database with a read role before each level write and records the labeled rows in plan.md. The counts in this log come from synthetic PGlite rows and are not a production count. Task 7.0 does not block Tasks 7.1 to 7.8. Facts changed: none.
+END_MEASURE_AGENT_RESULT
