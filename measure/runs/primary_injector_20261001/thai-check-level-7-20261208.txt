@@ -1,0 +1,24 @@
+TASK 6.6 level 7 Thai-check page, 2026-12-08, Green run (Claude route)
+SOURCE head=13fc45ca24ff91b0422ee1df8350e6fda48fc0e2 generator=b616fc27 (generator files unchanged since b616fc27) status_content_level7=0 lines
+COMMAND npx tsx scripts/make-thai-check-page.ts --level 7 --date 2026-12-08 --rev 1 --out ~/Desktop/handoff/thai-check/level-7 (exit 0, inside heavy-run)
+WROTE 2026-12-08-primary-level-7-thai-check-rev1.html sha256=340bbcb4c897b31a0eb87c2148df0aeefb295a99ea832bbd9a2572f51a39941d bytes=1320257
+PAGE level=7 books=3 packages=100 rows=5022 gaps=0 chars=530360
+REPEAT second run into /tmp/thai-scratch-l7 (outside the repository): same sha256, cmp exit 0
+VERIFIER python3 -I measure/runs/primary_injector_20261001/verify-thai-check.py --page <page> --books adventure-7.1,adventure-7.2,bank-7 --root content/primary --export <export> (exit 0)
+VERIFY page=2026-12-08-primary-level-7-thai-check-rev1.html books=adventure-7.1,adventure-7.2,bank-7
+EXPECTED packages=100 sentence_rows=3722 glossary_rows=1200 summary_rows=100 rows=5022
+FOUND rows=5022 duplicate_ids=0 order_wrong=0
+MATCH id=5022 en=5022 th=5022 mismatch=0
+CHARSET th_cells=5022 th_cells_with_thai=5022 en_cells_with_thai=0 id_cells_with_thai=0 missing_markers=0
+SELF_CONTAINED external_refs=0 script_tags=0 link_tags=0 img_tags=0
+UTF8 valid=1 bom=0 doctype_first=1
+EXPORT distinct_ids=5022 duplicate_ids=0 en_found=5022 th_found=5022
+SHA256 340bbcb4c897b31a0eb87c2148df0aeefb295a99ea832bbd9a2572f51a39941d 2026-12-08-primary-level-7-thai-check-rev1.html
+HANDOFF ~/Desktop/handoff/thai-check/level-7/ holds MANIFEST.txt and README.md (README in English); sha256sum -c exit 0 on the page line
+DRIVE folder https://drive.google.com/drive/folders/1jjpu0nyANM2DjGK1rX6vRXCzsXRbl6XP
+DRIVE doc https://docs.google.com/document/d/1JuOwlN19ZRoAXDLXXJuGt8vKm1nmDy8M7LSuJ1r3abU/edit?usp=drivesdk
+DRIVE mimeType=application/vnd.google-apps.document (conversion held; no split by book needed)
+DRIVE export text/plain bytes=863067 checked by the verifier (EXPORT line above)
+LOOK pages_opened=1 columns=3 tofu=0 (Chrome headless screenshot of the page top, kept in /tmp/thai-look-l7 outside the repository; Thai glyphs show; no empty boxes; ID text wraps at the hyphen: cosmetic only)
+NOSTATE git status --porcelain -- content = 0 lines
+PM ORDER 2026-12-08 22:40: levels 6 to 9 are built now; the PM opens Daniel's Tasks one level at a time

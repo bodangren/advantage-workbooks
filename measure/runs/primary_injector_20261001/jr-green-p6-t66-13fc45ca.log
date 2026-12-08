@@ -1,0 +1,31 @@
+Green · P6 T6.6 · primary_injector (Task 6.6, run, level 7)
+
+Route: claude-agent/sonnet#high (a Claude route; the run reads real Thai packages; recorded deviation as in Task 6.3). Run on the PM order of 2026-12-08 22:40.
+
+Steps and results:
+- Step 1: git status --porcelain on adventure-7.1, adventure-7.2, bank-7 printed 0 lines. phase_base_sha 1faaa80a is an ancestor of HEAD 13fc45ca. Plan line of Task 6.6 set to [~] first.
+- Step 2: generator in one heavy-run, exit 0. PAGE level=7 books=3 packages=100 rows=5022 gaps=0 chars=530360. sha256 340bbcb4c897b31a0eb87c2148df0aeefb295a99ea832bbd9a2572f51a39941d, bytes 1320257.
+- Step 3: second run into /tmp/thai-scratch-l7: same sha256, cmp exit 0.
+- Step 4: verifier (unchanged) python3 -I: the 7 lines of section 7.2, exit 0; with --export: EXPORT distinct_ids=5022 duplicate_ids=0 en_found=5022 th_found=5022, exit 0.
+- Step 5: ~/Desktop/handoff/thai-check/level-7/ holds the page, MANIFEST.txt, README.md (English; 0 Thai characters). sha256sum -c exit 0.
+- Step 6: drive-review "Primary level 7 Thai check" uploaded the page. mimeType Google Doc. Folder: https://drive.google.com/drive/folders/1jjpu0nyANM2DjGK1rX6vRXCzsXRbl6XP Doc: https://docs.google.com/document/d/1JuOwlN19ZRoAXDLXXJuGt8vKm1nmDy8M7LSuJ1r3abU/edit?usp=drivesdk
+- Step 7: one look in Chrome headless (inside heavy-run; /tmp/thai-look-l7): 3 columns, Thai glyphs show, 0 empty boxes.
+- Evidence file: measure/runs/primary_injector_20261001/thai-check-level-7-20261208.txt
+- git status --porcelain -- content printed 0 lines. No package file or approval value changed. No approval function ran. No vitest, no tsc.
+
+Deviations: Claude route; drive-review run as python3 -I with the script path; Drive export with gws drive files export; Chrome look run inside heavy-run (guard requirement).
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: primary_injector_20261001
+phase: Phase 6: Thai-check pages for the 550 packages
+baseline_sha: 1faaa80a5f75f78e1920489773d76be9ad091b25
+role_base_sha: 13fc45ca24ff91b0422ee1df8350e6fda48fc0e2
+commits: evidence commit "measure(runs): Thai-check page of level 7 built, checked and uploaded"; then a plan commit
+tests_run: generator exit 0; repeat run cmp exit 0; verifier exit 0 on the page and with --export; Drive type is a Google Doc; no vitest or tsc run
+handoff: Task 6.6b (deferred:thai) waits for Daniel's word on the Drive doc. Page sha256 340bbcb4c897b31a0eb87c2148df0aeefb295a99ea832bbd9a2572f51a39941d. Levels 8 and 9 follow from the orchestrator. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
