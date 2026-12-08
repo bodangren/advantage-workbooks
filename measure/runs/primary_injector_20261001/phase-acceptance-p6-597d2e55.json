@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 6: Thai-check pages for the 550 packages",
+  "baseline_sha": "1faaa80a5f75f78e1920489773d76be9ad091b25",
+  "phase_base_sha": "1faaa80a5f75f78e1920489773d76be9ad091b25",
+  "role_base_sha": "597d2e5500f7b5b650cc2d67dffcdeec69ae6841",
+  "audited_head_sha": "597d2e5500f7b5b650cc2d67dffcdeec69ae6841",
+  "status": "pass",
+  "summary": "All five command gates pass at the exact audited HEAD. The closed-file, level 5 evidence and unchanged approval checks pass. The five human waits remain open. No blocking finding. Facts changed: none.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] phase-acceptance: Task 6.0 records an eight-character SHA instead of the seven-character format in the brief. Both abbreviations resolve to the same strategy commit, so the evidence is valid. The Phase 6 plan does not require a specific abbreviation length.",
+    "F2 [Nit] phase-acceptance: The full-suite stdout filter did not cover stderr. An unrelated test printed a usage diagnostic with literal Thai characters. No prohibited file was opened by this role and neither acceptance artifact contains Thai characters. Use a merged-stream filter for future non-Claude full gates."
+  ],
+  "evidence": [
+    "The exact audited HEAD is current. The phase base is the last strategy commit before Red. The role base equals the audited HEAD.",
+    "The light strategy section 4 requires one review, adversarial rows and mutants, and a browser look. Review A round 3 PASS targets the exact audited HEAD. Round 2 PASS targets 5721013d. The three later commits 598b1a25, 77662ccd and 597d2e55 contain only Measure records. Round 3 verifies them. No test-only commit exception is necessary.",
+    "Tasks 6.0, 6.1, 6.2, 6.3, 6.9 and 6.11 are complete with evidence. Their references resolve to the strategy, Red, Green, real run, review and docs commits. Task 6.0 records edcabd13; its seven-character prefix resolves to the same commit.",
+    "Tasks 6.5 through 6.8 are pending. Tasks 6.4, 6.5b, 6.6b, 6.7b and 6.8b are blocked with the required deferred:thai Task <id follows from the PM> owner. No approval has changed. The acceptance checks the generator and level 5 delivery, not later approvals.",
+    "The Red log records 26 failing-first tests, no skips and a scratch stub proof. The first Green log records 26 passes. Round 2 records four intended failing tests plus TR7b mutation proof; final Green records 31 passes. The two mutant captures have 45 and 50 complete sequential records. The original M-D19 weakness is disclosed and TR7b closes it.",
+    "The current named tests pass 31 of 31. The regression suite passes 131 of 131. The full suite passes 4772 of 4772 in 263 files. The prior full baseline at 7b0e9477 was 4741 of 4741 in 261 files. The difference is exactly two new files and 31 tests. A5 plan claims match the measured exits; no intentional Red test remains.",
+    "TC2 parses exact labeled integers and compares real file bytes and SHA. TC9 proves unchanged package hashes and equal approval variants. TC12 checks the size boundary. TR6 checks real tag and attribute patterns while retaining bare words. No existing framework contract, filter, or registry changed; framework-wide A3/A4/A6/A7 checks are out of scope.",
+    "render.ts retains row order and escapes cells, rejects duplicates and reports extra paragraphs. make-thai-check-page.ts validates selection, gaps, size and destination before the write. The new exports are additive with no pre-existing callers. The five round 1 blockers are closed on the delivered tree.",
+    "Task 6.3 evidence file records PAGE level=5 books=2 packages=50 rows=2267 gaps=0 chars=216716; 1617 sentence, 600 glossary and 50 summary rows; all 2267 HTML row ids and both cells match exactly; duplicate_ids=0; order_wrong=0; mismatch=0.",
+    "The level 5 evidence records sha256 0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b, bytes=553764, second run cmp exit 0, and MANIFEST.txt and README.md with checksum check exit 0. The Drive doc is https://docs.google.com/document/d/14ndYQXF98SKhHe9BDeacAinNb4SMzXf6-RtJY1KFFKU/edit?usp=drivesdk (Google Doc). EXPORT records 2267 ids and both presence counts. LOOK records one page, three columns, no missing glyphs or empty boxes.",
+    "The Round 2 block records the same SHA and byte count, cmp exit 0 and the same verifier lines. The independent Python verifier imports no generator code and refuses zero expected rows. The export check proves presence only, not association or order. Real page proof is evidence from the authorized Claude run; this role did not open the page or packages.",
+    "The four Task 6.11 memory points exist in both files: size limit and split, Claude-only real pages, independent verifier, and A11 candidate. Both files have 50 lines and zero prohibited characters. Review A round 3 records wording Nits but no blocker.",
+    "The exact diff and all touched commit paths meet the closed list. The content diff and status are empty; no package file or approval was changed. No new HTML page is tracked. No local remote ref contains any phase commit. No phase tracked file or lock file changed during acceptance.",
+    "All gate processes ran with database URL variables unset or absent. Every Vitest and TypeScript command used the heavy-run wrapper. The full test suite ran once without exclusions. Facts changed: none."
+  ],
+  "commands": [
+    "GREEN_TEST_COMMAND_D: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/thai-check-render.test.ts __tests__/make-thai-check-page.test.ts' : exit 0; 2 files, 31 tests passed, 0 failed, 0 skipped; 1.53 s.",
+    "REGRESSION_TESTS: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/inject-new-db.test.ts __tests__/inject-integration.test.ts __tests__/inject-legacy.test.ts __tests__/inject-sql.test.ts __tests__/inject-gcloud-retry.test.ts __tests__/rebuild-map.test.ts __tests__/apply-rebuild-map.test.ts __tests__/inject-dry-run.test.ts __tests__/rehearse-inject-new.test.ts' : exit 0; 10 files, 131 tests passed; 33.97 s.",
+    "PROJECT_TESTS: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd dashboard && CI=true npx vitest run' : exit 0; one full run, 263 files, 4772 tests passed, 0 failed, 0 skipped; 1220.49 s. No baseline rerun needed.",
+    "PROJECT_LINT: cd dashboard && npx eslint lib/thai-check/render.ts scripts/make-thai-check-page.ts __tests__/thai-check-render.test.ts __tests__/make-thai-check-page.test.ts : exit 0.",
+    "PROJECT_CHECKS: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsc --noEmit' : exit 0.",
+    "git rev-parse HEAD : exit 0; 597d2e5500f7b5b650cc2d67dffcdeec69ae6841 at start and end.",
+    "git diff --name-only 1faaa80a5f75f78e1920489773d76be9ad091b25..597d2e5500f7b5b650cc2d67dffcdeec69ae6841 plus closed-list parser : exit 0; 19 paths, outside=0. Commit path scan: 12 commits, 19 unique paths, content or HTML commits=0.",
+    "git diff 1faaa80a5f75f78e1920489773d76be9ad091b25..HEAD | grep -c -P '[\\x{0E00}-\\x{0E7F}]' : grep exit 1 (expected for no match), count=0, repeated at end.",
+    "git diff 1faaa80a5f75f78e1920489773d76be9ad091b25..HEAD | grep -c -i -E 'postgres(ql)?://' : grep exit 1, count=0.",
+    "rg -n 'measure/tracks|content/primary|CONTENT_ROOT|lesson-package-fixture' dashboard/__tests__/thai-check-render.test.ts dashboard/__tests__/make-thai-check-page.test.ts : exit 1; 0 hits.",
+    "git diff --stat 1faaa80a5f75f78e1920489773d76be9ad091b25..HEAD -- content/ : exit 0, empty; git status --porcelain -- content : exit 0, 0 lines at start and end.",
+    "git ls-files *.html excluding dashboard, compared with git ls-tree of phase base : exit 0; 32 existing files, 0 new. git ls-files *thai-check*.html : exit 0, 0 paths.",
+    "git diff 5721013d..597d2e55 --name-only : exit 0, 8 Measure paths only. git diff --check 1faaa80a5f75f78e1920489773d76be9ad091b25..HEAD : exit 0.",
+    "git branch -r --contains 89a35f93 : exit 0, no refs. Ancestor scan of all 12 phase commits against all 12 local remote refs: contained=0.",
+    "Python labeled evidence parser for Task 6.3 : exit 0; all 23 required labeled checks passed, Thai=0, postgres=0. Both count-only grep commands print 0 (exit 1, expected).",
+    "Python task marker, SHA and mutant record checks : exit 0; 6 completed tasks with evidence and resolvable commits; 5 waits; 4 not started. Mutants 45 and 50, sequential IDs, each recorded exit 1.",
+    "git rev-parse --verify edcabd1^{commit}; git rev-parse --verify edcabd13^{commit} : both exit 0 and resolve to edcabd139ac8ee271def754bd52c4f7cf86290ba.",
+    "wc -l measure/tech-debt.md measure/lessons-learned.md : exit 0; 50 lines each. Python count: Thai=0 in each.",
+    "git grep -l of renderThaiCheck, parseThaiCheckArgs, make-thai-check-page at audited HEAD in dashboard : exit 0; only the four new files.",
+    "git diff --name-only HEAD for phase paths and pnpm-lock.yaml : exit 0, no output. Existing unrelated dirty paths are unchanged."
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/phase-acceptance-p6-597d2e55.json",
+    "measure/runs/primary_injector_20261001/phase-acceptance-p6-597d2e55.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "All 31 named tests pass and Task 6.3 records a byte-equal rebuild with 2267 exact matching rows; the later levels remain deferred."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "TC2 verifies labeled counts and file bytes, and the 50 mutant records cover the disclosed initial test gap."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The exact phase diff and commit path scan show 19 allowed paths and no content or page commit."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "All five command exits are zero, and the labeled Task 6.3 checks and commit references match the recorded results."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Round 1 FAIL at 00593271 identifies the five defects that the round 2 source and test commits fix."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "unknown",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Round 2 PASS at 5721013d records 162 named passes and a byte-equal rebuild; acceptance reruns both named suites with the same total."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "unknown",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Round 3 PASS at 597d2e55 matches the audited HEAD, and the eight intervening paths are Measure records only."
+    }
+  ]
+}

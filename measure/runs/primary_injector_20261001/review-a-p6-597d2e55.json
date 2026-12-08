@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 6: Thai-check pages for the 550 packages",
+  "baseline_sha": "5721013d30cde8712af2942f9af59e3c9a24050c",
+  "phase_base_sha": "1faaa80a5f75f78e1920489773d76be9ad091b25",
+  "role_base_sha": "597d2e5500f7b5b650cc2d67dffcdeec69ae6841",
+  "audited_head_sha": "597d2e5500f7b5b650cc2d67dffcdeec69ae6841",
+  "status": "pass",
+  "summary": "The round 2 verdict remains valid on the new HEAD. The delta contains only Measure records. The two memory files meet the line and character rules. No blocking phase claim is wrong. Facts changed: none.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F12 [Nit] review-a: measure/tech-debt.md:50 overstates verifier independence with the claim that a generator fault cannot hide itself. The exact HTML row comparison detects row errors; independence does not prove every possible generator fault. The same row correctly limits Drive export proof to presence.",
+    "F13 [Nit] review-a: measure/tech-debt.md:50 gives only the 1.02 million character Google Docs limit. The separate generator guard is 800000, which is why the estimated level 8 and 9 pages split. Add that distinction at the next memory edit. The stated page estimates and split are correct.",
+    "F14 [Nit] review-a: measure/tech-debt.md:50 points to test-strategy.md section 8 for A11. The Phase 6 A11 candidate is at sections 7 and 11 (lines 504 and 606); the Phase 5 candidate is at line 269. The candidate itself is correctly recorded.",
+    "F15 [Nit] review-a: measure/tracks/primary_injector_20261001/plan.md:181 names the round 2 model route, but the cited JSON has route=unknown because that brief omitted a Route line. The original review brief and continuous session identify the model. This is a record provenance difference, not a different model family or a failed gate."
+  ],
+  "evidence": [
+    "HEAD resolves to 597d2e5500f7b5b650cc2d67dffcdeec69ae6841. The delta from 5721013d comprises eight Measure files in exactly the three named commits. The dashboard and content diff is empty.",
+    "Commit 598b1a25 contains the four prior review artifacts. Their JSON records identify round 1 FAIL with five blockers and round 2 PASS with zero blockers. Round 2 recorded 12 passing test files and 162 passing tests.",
+    "Commit 77662ccd contains only the two memory files. Both committed files have exactly 50 lines and zero prohibited characters. The merged rows preserve the prior lessons and debt items.",
+    "measure/tech-debt.md:50 preserves F8-F11 accurately in substance, including the fixed M-D19 case with TR7b. It records the level 8 and 9 split, the Claude-only route for real packages, independent verification, and the A11 candidate.",
+    "measure/lessons-learned.md:38 records the verifier escape fix, destination and checkout guard, independent verifier, synthetic-data limit, Claude-only real page rule and the level 8/9 split. Its route context agrees with the strategy and the run evidence.",
+    "The Phase 6 strategy at lines 308-313 and 546-549 supports the size and split figures. Its line 620 records the route choice and the Claude exception for real page tasks. The level 5 evidence records a byte-equal rebuild with the original SHA 0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b.",
+    "plan.md:181 and 183 mark Tasks 6.9 and 6.11 complete with valid seven-character commit abbreviations 598b1a2 and 77662cc. The review and memory evidence files exist at HEAD. The round 2 review SHA abbreviation 5721013 resolves to its audited HEAD.",
+    "The full committed phase diff 1faaa80a..HEAD contains zero characters in U+0E00 to U+0E7F. The content status command prints no lines. No tests rerun because no code or test file changed.",
+    "The new docs log has the correct role and phase SHA, memory counts, no-test record and commit abbreviations. The next acceptance remains open."
+  ],
+  "commands": [
+    "git rev-parse HEAD: exit 0, 597d2e5500f7b5b650cc2d67dffcdeec69ae6841.",
+    "git diff 5721013d..HEAD --name-only; git diff 5721013d..HEAD --stat: exit 0, eight Measure paths.",
+    "git diff --quiet 5721013d..HEAD -- dashboard content: exit 0, no dashboard or content diff.",
+    "git diff --check 5721013d..HEAD: exit 0.",
+    "git diff 5721013d..HEAD -- measure/tech-debt.md measure/lessons-learned.md measure/tracks/primary_injector_20261001/plan.md measure/runs/primary_injector_20261001/jr-green-p6-t611-5721013d.log: exit 0, reviewed changed records.",
+    "wc -l measure/tech-debt.md measure/lessons-learned.md: exit 0, 50 each.",
+    "Count-only Python scan of full phase diff and both committed memory files: exit 0, zero prohibited characters in all three.",
+    "Python JSON and commit resolution checks: exit 0, round 1 FAIL and round 2 PASS records match; 598b1a2, 77662cc and 5721013 resolve to the intended commits.",
+    "git status --porcelain -- content: exit 0, no lines."
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/review-a-p6-597d2e55.json",
+    "measure/runs/primary_injector_20261001/review-a-p6-597d2e55.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The recorded facts match the round 2 evidence and the strategy, with four narrow wording or provenance Nits."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The round 2 heavy-run records 162 passing tests and the dashboard diff since then is empty."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat lists eight Measure paths and no product or test changes."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The cited review and memory commits resolve, and the count-only command confirms both 50-line files and the zero-character gate."}
+  ]
+}
