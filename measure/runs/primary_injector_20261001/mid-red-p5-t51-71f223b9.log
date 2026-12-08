@@ -1,0 +1,27 @@
+Task 5.1 Red (pair A). Files: dashboard/__tests__/inject-new-run.test.ts and dashboard/lib/inject/rehearsal-schema.sql.
+The schema header names monorepo commit 9494ba896cfb32430526690ed8d8a2c6a81aec3f.
+PGlite accepts the array parameter of $2::uuid[]. A probe run and a scratch correct module both passed. The scratch module is deleted. It is in no commit.
+RED_TEST_COMMAND_A exit 1. Tests 10 failed, 3 passed, 0 skipped, 13 total. eslint exit 0.
+RED-kind rows N1 to N9 fail on the missing module ../lib/inject/new-run. Each test imports it in the test.
+PIN-kind rows N10, N11 and N12 pass. PIN-kind row N13 fails. N13 pins the Green script refactor. Task 5.2 must pass N13.
+Gap in the plan wording: failed=10 counts the 9 RED-kind rows plus N13. The plan text says failed equals the RED row count.
+Rows and mutants. N1 M-A10 M-A16. N2 M-A3 M-A6 M-A16. N3 M-A7 M-A7b. N4 M-A12. N5 M-A1 M-A2 M-A11. N6 M-A4. N7 M-A8. N8 M-A5. N9 M-A9.
+N10 M-A1b M-A13. N11 M-A14. N12 M-A10 (spy SELECT check is in N1 and N2). N13 M-A15.
+No product code is in this commit. No network database is used. The CANARY parts are built in the test at run time.
+HEAD moved past the phase base by Task 5.3 commits before this role committed. This role stages only the Task 5.1 plan line.
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+status: pass
+role: measure-mid-red
+track: primary_injector_20261001
+phase: Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)
+baseline_sha: 71f223b9cadaf701cd6646730b6cff8492373064
+role_base_sha: 71f223b9cadaf701cd6646730b6cff8492373064
+red_commit: pending-in-this-commit
+result_commit: pending
+head: pending
+failed: 10
+passed: 3
+skipped: 0
+facts_changed: none
