@@ -1,0 +1,24 @@
+Strategy Phase 7 log (provisional)
+Start HEAD: 42dcb744efd98815f51f1eec23defa2b6a697a21
+Commit: pending
+Files: measure/tracks/primary_injector_20261001/plan.md; measure/tracks/primary_injector_20261001/test-strategy.md; measure/runs/primary_injector_20261001/strategy-p7-42dcb744.log
+Checks: Phase 5 and Phase 6 task lines compare byte-equal; diff --check passes; changed prose has zero Thai characters.
+Design: omit the five non-package article columns from update SET; stage inserts and updates unpublished; publish only after objective and all current question links exist. The monorepo backfill owns those links.
+Decision defaults: update is in place; preserve existing values for topic, sub_genre, words, author_id, and is_public; is_published is false and is_draft true until explicit publication.
+Risk: Phase 7 critical. Security and UX/API review apply narrowly; adversarial mutants apply; browser review does not apply.
+PM follow-up 1: What: confirm the Monorepo card primary_level_intake_20261209 is complete. Why: the backfill owns required link rows. Done when: the Monorepo session confirms its importer and backfill change before production publish.
+PM follow-up 2: What: run count-answer-rows-20261209.sql read-only for each level. Why: the production decision needs observed answer and link counts, not a zero-count assumption. Done when: all labeled counts are recorded on the matching first-real-write plan line.
+Red brief 7.1: Write only dashboard/__tests__/inject-preserve-update.test.ts. Add PGlite assertions for all five non-NULL values surviving an update, insert defaults, and verifyNew behavior. Use U1-U7 and the named U mutants in Phase 7. Do not edit product code or read content/ or docs/content-plans/. Run the focused command through heavy-run. Commit only the test file and evidence.
+Green brief 7.2: Implement update SET omission for topic, sub_genre, words, author_id, and is_public; stage insert and update rows with is_published=false and is_draft=true; update verification to preserve stored unowned values. Do not edit tests. Run focused tests, regression, lint, and tsc through heavy-run. Run mapped mutants and report each result.
+Red brief 7.3: Write only dashboard/__tests__/inject-publish-last.test.ts. Use P1-P9 to test each missing link class, incomplete question links, requested UUID scope, repeat safety, counts, and staged hidden state. Do not edit product code or read content/ or docs/content-plans/. Run the focused command through heavy-run. Commit only the test file and evidence.
+Green brief 7.4: Implement explicit publish and verification in dashboard/lib/inject/new-run.ts. Publish only requested article UUIDs with article objective, word-node, and complete question-objective links. Do not edit tests. Run focused tests, regression, lint, and tsc through heavy-run. Run every mapped mutant and report results.
+MEASURE_AGENT_RESULT
+status: pass
+track: primary_injector_20261001
+role: measure-strategy
+start_head: 42dcb744efd98815f51f1eec23defa2b6a697a21
+files: measure/tracks/primary_injector_20261001/plan.md, measure/tracks/primary_injector_20261001/test-strategy.md, measure/runs/primary_injector_20261001/strategy-p7-42dcb744.log
+commit: pending
+notes: No product source changed. No vitest or tsc command was run.
+handoff: Confirm Monorepo card primary_level_intake_20261209 before real publish; PM records read-only count query output for each level.
+END_MEASURE_AGENT_RESULT

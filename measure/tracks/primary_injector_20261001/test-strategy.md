@@ -630,3 +630,96 @@ Write `dashboard/lib/thai-check/render.ts` and `dashboard/scripts/make-thai-chec
 ### Note for the run roles (Tasks 6.3, 6.5 to 6.8; Claude route)
 
 Follow plan Task 6.3 and section 7. Write `verify-thai-check.py` in Task 6.3 from section 7.1 and reuse it in the later levels. Print no Thai to the log, to the evidence, or to a report: use the labeled integers only. Do not edit a package file or an approval value. If a check fails, stop before the upload and report the failing line. After the upload, send the Drive link, the sha256, and the counts to the PM through the orchestrator.
+
+## Phase 7: Preserve update values and publish only after links
+
+This phase fixes update preservation and stages every article as unpublished until its objective links exist. The production publish step waits for the Monorepo backfill card `primary_level_intake_20261209`.
+
+### Scope, contracts, and risks
+
+`newRows` currently supplies values for `sub_genre` and `words` as NULL. It also does not supply `topic`, `author_id`, or `is_public`. Keep inserts compatible with database defaults. On updates, omit all five columns from `SET`. The package does not own them, so a package NULL must not erase a stored value.
+
+New and updated articles must have `is_published=false` and `is_draft=true` during injection. This deliberately hides the 229 replaced articles. Their article-level links remain valid, but question-level links refer to old question UUIDs after the question rows change. The separate publish step sets `is_published=true` and `is_draft=false` only when links exist in `primary_article_objectives`, `primary_article_word_nodes`, and `primary_question_objectives` for every current question row. The monorepo backfill owns these three link tables; the injector writes none of them.
+
+The publish predicate in plan.md is the contract. It requires article and vocabulary links, and rejects an article when any MCQ, SAQ, or LAQ lacks a matching `primary_question_objectives` row. The publish function must select only requested article UUIDs. Its verification reports labeled requested and published counts, and checks each requested article against the same predicate.
+
+| Risk item | Classification | Reason |
+|---|---|---|
+| Phase 7 | critical | It changes persisted values during live article updates and adds a visibility transition to the production write path. A false publish can expose an article before mastery links exist. |
+| Task 7.0 | medium | A wrong count can mislead a production decision, but the query is read-only and gets synthetic self-tests. |
+| Tasks 7.1-7.2 | high | Update SQL changes values on 229 live article rows. |
+| Tasks 7.3-7.4 | critical | The new publication function controls article visibility and mastery-link availability. |
+| Task 7.5 | high | The rehearsal covers 550 packages and preserves the old-row behavior, but uses a local schema copy. |
+| Tasks 7.6-7.8 | low | Review, acceptance, and documentation do not write production data. |
+
+| Review | Applies? | Evidence |
+|---|---|---|
+| Security review | Yes, narrow | Confirm no network path in the local rehearsal, no URL or secret in output, and no publish bypass. |
+| UX/API review | Yes, library API only | Review publish function inputs, result counts, errors, and verification contract. No user-facing UI changes. |
+| Adversarial testing | Yes | Mutants remove each link condition, change requested IDs, or restore NULL updates; named tests must catch each. |
+| Browser review | No | This phase changes no browser UI. Opening the real article remains a live production check after the gated run. |
+
+### Fixtures and proof classes
+
+- The update tests use PGlite with `rehearsal-schema.sql`. Seed old rows with non-NULL `sub_genre`, `words`, `topic`, `author_id`, and `is_public`; verify all five survive updates. This is live SQL behavior on the local fixture, not production proof.
+- The publication tests use PGlite and explicit synthetic rows in all three objective-link tables. Test each missing table separately, one unlinked question, an unrequested article, and a fully linked article. No database mock substitutes for the SQL client.
+- The full rehearsal seeds 271 old articles with non-NULL values. Exactly 229 replacements preserve the five non-package fields. A controlled backfill stand-in seeds objective links after injection, then the tested publish function publishes only eligible articles. The new dry-run capture is `inject-dry-run-new-levels-5-9-p7-<yyyymmdd>.txt`; its `SUMMARY` line stays byte-equal. The new rehearsal capture is `rehearsal-new-levels-5-9-p7-<yyyymmdd>.txt`; it retains the four old lines and adds `PRESERVED replaced=229 sub_genre=229 words=229 topic=229 author_id=229 is_public=229 staged_unpublished=229` and `PUBLISH requested=550 linked=550 published=550 blocked=0`.
+- Task 7.0's query is an artifact plus an executable synthetic proof. Its PGlite script stays outside the repository and logs counts only. It is not a production query run. The PM runs the read-only SQL against production before each level write and records its labeled rows in plan.md.
+- Existing Task 5.8's dry run and Task 5.9's rehearsal report are historical evidence. Task 7.5 must rerun both. The Task 5.8 `SUMMARY` and the four existing Task 5.9 lines stay byte-equal. New Task 5.9 evidence adds labeled preservation and publish counts. The old Task 5.9 report does not prove Phase 7.
+- The real schema rehearsal and `delete-legacy-articles.ts` check remain deferred until the PM provides a real copy. Synthetic PGlite cannot prove the real schema or deletion impact.
+
+### Test rows and named mutants
+
+Task 7.0 self-test rows are Q1-Q6. Q1 checks each selected place has exactly one labeled `count_rows` and `count_distinct_ids` result; falsified by a missing label or wrong hand-counted value. Q2 checks TOTAL equals the sum of the four places; falsified by a mismatch. Q3 checks old-question and objective-link info rows by the chosen article ids; falsified by omitted or extra rows. Q4 checks the all-levels keep-id form; falsified if any level is absent or duplicate ids change the count. Q5 attempts a write in the read-only transaction; falsified if the write succeeds. Q6 scans SQL outside comments for prohibited statements and checks zero Thai and database URLs; falsified by any forbidden token or nonzero scan.
+
+Task 7.1 rows U1-U7 seed an article with all five non-NULL unowned values and verify them after update (one assertion per field); U6 checks an insert keeps default values; U7 checks `verifyNew` accepts preserved stored values but still detects a changed package-owned value. Each row fails if its named value changes unexpectedly or if verification misses a package-owned mismatch. Mutants: U-M1 to U-M5 assign NULL to one unowned update column; U-M6 overwrites a non-NULL insert default; U-M7 makes verification compare the five intentionally preserved values as NULL. The mapped row must fail each mutant.
+
+Task 7.3 rows P1-P3 omit, in turn, `primary_article_objectives`, `primary_article_word_nodes`, and `primary_question_objectives`; each must block publication. P4 leaves one current question without a link and must block. P5 provides every link and must publish the requested article. P6 includes an unrequested linked article and must leave it staged. P7 retries publication and must make no harmful change. P8 verifies exact requested and published integer counts. P9 verifies staged inserts and updates remain hidden before backfill. Each row is falsified by the opposite state or wrong labeled count. Mutants P-M1 to P-M3 drop each table predicate; P-M4 drops the per-question anti-join; P-M5 publishes all table rows, not only requested UUIDs; P-M6 treats an empty request as a successful publication; P-M7 flips state during injection; P-M8 reports requested count as published count without a database check. Each mutant maps to at least one row above and must exit 1 when that row runs.
+
+Task 7.5 rehearsal assertions are R1-R5: 550 planned/written package counts match the expected line; pass 2 is unchanged; the five old values are preserved on exactly 229 updates; staged publication is 229 of 229 updates; and all 550 seeded-linked articles publish with 0 blocked. Any missing report line, mismatch, repeated write, or nonzero verify diff falsifies the rehearsal gate.
+
+### Targeted commands and gates
+
+All Vitest and TypeScript compiler runs use this wrapper, including named-file runs:
+
+```bash
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+```
+
+Task 7.0 is a file task with a self-test and no Red pair. Its Green gate requires the read-only SQL inspection, synthetic PGlite test, all-levels form, failed write attempt, forbidden-keyword scan, zero Thai, and zero URL checks. Its log is `measure/runs/primary_injector_20261001/jr-green-p7-t70-<sha8>.log`. The test script is not committed.
+
+| Task | Targeted Red command | Green gate | Closeout gate | Risk |
+|---|---|---|---|---|
+| 7.0 | None; no Red pair | File self-test passes with hand-counted outputs and denied write | SQL guard, all-levels form, Thai/URL checks and log present | medium |
+| 7.1-7.2 | `cd dashboard && CI=true npx vitest run __tests__/inject-preserve-update.test.ts` | Focused tests pass; Phase 5 regression files, lint, and tsc pass | Mutants for each overwritten field, staged status, and verify expectation fail a named row | high |
+| 7.3-7.4 | `cd dashboard && CI=true npx vitest run __tests__/inject-publish-last.test.ts` | Focused tests pass; Phase 5 regression files, lint, and tsc pass | Mutants removing each objective condition, skipping a requested ID, publishing an unlinked question, or trusting a count-only guard fail a named row | critical |
+| 7.5 | No Red pair; run the new Green behavior | Dry-run and rehearsal pass with exact labeled counts; prior Task 5.8 and 5.9 evidence lines remain unchanged | New report has preserved=229, staged-unpublished=229, and eligible-published count matching its fixture | high |
+| 7.6 | No Red pair | Independent review has no blocker in the allowed finding classes | Review result is recorded; non-blockers are filed as tech debt | low |
+| 7.7 | No Red pair | Focused tests, regression set, lint, tsc, and full PROJECT_TESTS pass | Closed file list, zero Thai/URLs, evidence assertions, and zero skips | critical |
+| 7.8 | No Red pair | Docs and memory line-limit and zero-Thai checks pass | Claims match the captured evidence | low |
+
+The Phase 7 regression set is the ten named Phase 5 files from Phase 6's `REGRESSION_TESTS`. Use the complete command from plan.md and run it in one heavy-run. The acceptance suite uses `cd dashboard && CI=true npx vitest run` once in one heavy-run. The aggregate suite must not run while a Red pair is intentionally failing. The strategy creates no baseline exception; a new failure is a defect unless the orchestrator proves it existed at `phase_base_sha`.
+
+The Red pair tests are falsified if a missing `new-db.ts`/publication behavior does not fail its targeted tests. Each test must load the implementation inside the test so an import failure cannot produce a vacuous pass. The Green gate requires zero skips. The closeout gate applies every named mutation to a scratch copy, runs its mapped test, requires exit 1, then reverts the mutation.
+
+### Anti-pattern coverage and test falsification
+
+| Class | Defense in Phase 7 | Falsification condition |
+|---|---|---|
+| A2 | This is not a consent or anonymization workflow. The article publish gate requires all three link classes instead. | A publication test accepts an article when any required link class is absent. |
+| A3 | Task 7.0 parses labeled `count_rows` and `count_distinct_ids`, including TOTAL and info rows. Task 7.5 parses named report fields. | A label is absent, or a parsed count differs from the hand-computed fixture count. |
+| A4 | Synthetic query fixtures have rows for every required place; the query asserts the complete row set. Rehearsal checks exactly 229 replacements and 321 inserts. | Empty or incomplete input exits successfully, or expected labeled rows are missing. |
+| A5 | Task 7.5 creates new evidence before any Phase 7 task reports completion. | A plan result claims success without matching evidence or a passing cited command. |
+| A6 | The track registry does not claim the real publish or production write is complete while the monorepo card remains open. | A registry line claims a live outcome before its recorded proof. |
+| A7 | SQL safety parsing removes only SQL comment text before matching forbidden statements. No bare English exclusion is allowed. | A forbidden statement outside a comment is hidden by the filter. |
+| A9 | New tests use only source modules and synthetic fixtures. They do not open a Measure track plan. | `rg -n 'measure/tracks'` finds a reference in a new test. |
+| A10 | Not applicable because no `measure/generated/` exists. | A generated-facts directory appears and the phase changes its source without updating generated facts. |
+| A11 | PGlite output is labeled synthetic; the real-copy schema and deletion check stay deferred. | Any report presents synthetic counts as production evidence. |
+
+A1 and A8 are retired. Task 7.0's SQL and its outside-repository test are artifact and synthetic-behavior proof. Tasks 7.1 to 7.5 test live behavior only against PGlite. The first production count and publish remain PM-run live checks after the required approvals and backfill.
+
+### Routing and immutable phase base
+
+The orchestrator runs `ra-quota pick red` and `ra-quota pick green`, then starts each role on exactly the printed route. Do not use a metered DeepSeek or Xiaomi route without Daniel's approval. The free Tinsel route is gone. A non-Claude role must not read `content/` or `docs/content-plans/`. The Red and Green roles commit no Thai text.
+
+Immediately after the final strategy commit with subject starting `measure(strategy): primary injector phase 7`, and before dispatching Task 7.0 or any other Phase 7 role, the orchestrator runs `git rev-parse HEAD` and records that value as the immutable `phase_base_sha`. No earlier SHA belongs in this strategy.
