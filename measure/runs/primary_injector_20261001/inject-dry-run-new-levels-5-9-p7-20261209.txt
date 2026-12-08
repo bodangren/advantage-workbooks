@@ -1,0 +1,14 @@
+# Task 7.5 evidence: dry run of 550 packages, twice, 2026-12-09, HEAD 529b6a7b (phase 7 after Task 7.4c). RESULT: PASS.
+# Repeats the Task 5.8 command. Compare to inject-dry-run-new-levels-5-9-20261208.txt.
+# counts and checks only; no package text
+run1: exit 0, stderr lines 0
+run2: exit 0, stderr lines 0
+# tail -1 run1
+SUMMARY packages=550 approved=0 draft=550 workbook=154 bank=396 article_update=229 article_insert=321 rows_update=229 rows_insert=11871 failed=0
+# tail -1 run2
+SUMMARY packages=550 approved=0 draft=550 workbook=154 bank=396 article_update=229 article_insert=321 rows_update=229 rows_insert=11871 failed=0
+# cmp run1 run2 exit: 0
+# output lines: 17113
+# NOT APPROVED lines: 550
+# hits of postgres(ql)://: 0
+# Thai characters (lines): run1 0, run2 0

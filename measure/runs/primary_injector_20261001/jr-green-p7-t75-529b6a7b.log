@@ -1,0 +1,40 @@
+Task 7.5 (Green, run): Phase 7 dry run and rehearsal of the 550 packages.
+Session: Green · P7 T7.5 · primary_injector
+Route: claude-agent/haiku (ra-quota pick green, run_id 9626).
+Track: primary_injector_20261001. Phase 7: Preserve update values and publish only after links.
+phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078 (ancestor of HEAD: yes).
+role_base_sha: 529b6a7b8faf5d2ebc9c2cc4c2bdb24b15aba501 (verified, equal to HEAD at start).
+Heavy runs: every dry run and the rehearsal ran through heavy-run.sh with the 4 database variables unset.
+
+Dry run (Task 5.8 command, twice):
+- run1 exit 0, stderr lines 0. run2 exit 0, stderr lines 0.
+- cmp run1 run2 exit 0.
+- Last line of each run: SUMMARY packages=550 approved=0 draft=550 workbook=154 bank=396 article_update=229 article_insert=321 rows_update=229 rows_insert=11871 failed=0 (byte-equal to Task 5.8).
+- NOT APPROVED lines: 550. Database URL hits: 0. Thai characters: 0.
+- Evidence: measure/runs/primary_injector_20261001/inject-dry-run-new-levels-5-9-p7-20261209.txt
+
+Rehearsal (Task 5.9 command, one run, exit 0):
+- Original five lines equal the Task 5.9 file byte for byte (REHEARSAL, PASS 1, PASS 2, DB, MAP).
+- DB line map_rows_before=2168 map_rows_after=2168; the same as the Task 5.9 file.
+- New line: PRESERVED replaced=229 sub_genre=229 words=229 topic=229 author_id=229 is_public=229 staged_unpublished=229 (matches plan text).
+- New line: PUBLISH requested=550 linked=550 published=550 blocked=0 (matches plan text).
+- Database URL hits: 0. Thai characters: 0. Stderr lines: 0.
+- Evidence: measure/runs/primary_injector_20261001/rehearsal-new-levels-5-9-p7-20261209.txt
+
+Checks:
+- git status --porcelain -- content: 0 lines.
+- No package file edited. No approval function run. No --write against content/primary. No network database.
+
+Deviations: none.
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+status: complete
+task: 7.5
+phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+role_base_sha: 529b6a7b8faf5d2ebc9c2cc4c2bdb24b15aba501
+evidence: inject-dry-run-new-levels-5-9-p7-20261209.txt; rehearsal-new-levels-5-9-p7-20261209.txt; jr-green-p7-t75-529b6a7b.log
+dry_run: exit 0 twice; stderr 0; cmp 0; SUMMARY matches Task 5.8; NOT APPROVED 550; URL 0; Thai 0
+rehearsal: exit 0; Task 5.9 lines byte-equal; PRESERVED and PUBLISH match plan text; URL 0; Thai 0
+content_status: 0 lines
+END_MEASURE_AGENT_RESULT
