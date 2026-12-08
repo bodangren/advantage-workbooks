@@ -1,0 +1,28 @@
+Task 5.4 (Green, pair B). Route claude-agent/sonnet#high (Red model: opencode/tinsel-alpha-free). No coder delegated.
+Task 5.4 marked [~] before the script was written; closed [x] after the Green commit. Only that plan line changed.
+Red rerun before work: module missing, so all 13 rows failed (confirmed by the Red log).
+New file: dashboard/scripts/apply-rebuild-map.ts (exports parseApplyArgs, planReplaces, main). Red test file not edited.
+GREEN_TEST_COMMAND_B exit 0: 1 file, 13 passed, 0 failed.
+REGRESSION_TESTS exit 0: 6 files, 82 passed.
+eslint on dashboard/scripts/apply-rebuild-map.ts exit 0.
+Dry run on the committed files (counts only): APPLY mapped=229 set=229 same=0 problems=0 write=false. No --write run on content/primary.
+Mutants M-B1 to M-B11 run on a scratch copy under ~/.cache/tmp (removed after): each caught, see green-5-4-mutants-edad13a2.txt.
+Finding: the behavior form of M-B8 (write guard ignores options.write, parser still says write=false) is caught by no row. The parser form (default write=true) is caught by M1, M3, M12. Missing row: a dry run on a fixture with set > 0 must keep the sha256 of every file. Request: a Mid Red retry may add it; Green does not edit the Red test.
+Notes: package text is never printed (parse errors name the file path only). In --write mode a file that does not round-trip through JSON.stringify(obj, null, 2) + newline gives exit 2 and nothing is written. All temp files are written before the first rename.
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track: primary_injector_20261001
+phase: Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)
+phase_base_sha: 71f223b9cadaf701cd6646730b6cff8492373064
+role_base_sha: c42685846dfa4bf83ce7f217ffe3af0016b497e0
+commits: edad13a2 feat(inject): apply-rebuild-map writes meta.replaces; 51516c0b measure(plan): Task 5.4 Green evidence
+green_head: 51516c0b (HEAD can move with commits of pair A)
+tests_run: GREEN_TEST_COMMAND_B exit 0 (13 passed, 0 failed); REGRESSION_TESTS exit 0 (82 passed); eslint exit 0; dry run APPLY mapped=229 set=229 same=0 problems=0 write=false
+files_changed: dashboard/scripts/apply-rebuild-map.ts (new), measure/tracks/primary_injector_20261001/plan.md (Task 5.4 line only), measure/runs/primary_injector_20261001/green-5-4-mutants-edad13a2.txt (new), measure/runs/primary_injector_20261001/jr-green-p5-t54-c4268584.log (new)
+plan_updates: Task 5.4 [~] then [x] with SHA edad13a and evidence; no [b] tasks
+known_failures: none in the gates; mutant M-B8 behavior form not caught (see finding above)
+handoff: Reviewers scope: one new script. Mutant file has 11 lines plus 1 line for the uncaught M-B8 form. Orchestrator may route a Mid Red retry for a dry-run no-write row (sha256 unchanged) in apply-rebuild-map.test.ts. Task 5.7 does the real --write run.
+END_MEASURE_AGENT_RESULT
