@@ -2,14 +2,15 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { PGlite } from '@electric-sql/pglite';
 import type { LessonPackage } from '../lesson-package/schema';
-import { verifyPackageNew } from './new-db';
-import { planNewLesson, writeNewLesson } from './new-run';
+import { verifyPackageNew, type KnownIds } from './new-db';
+import { formatPublishLine, planNewLesson, publishNewLessons, writeNewLesson } from './new-run';
 
 /**
  * The local rehearsal of the new-database write (track primary_injector_20261001). It loads the copy of the
  * monorepo tables into a PGlite database in this process, seeds the old articles, and writes the packages
- * in two passes with `planNewLesson` and `writeNewLesson`, the same functions as the real run. It opens no
- * network connection. The rehearsal has no write statements of its own: only the seed rows and the checks.
+ * in two passes with `planNewLesson` and `writeNewLesson`, the same functions as the real run. It then seeds
+ * the objective-link rows of a stand-in backfill and calls `publishNewLessons`, the same publish step as the
+ * real run. It opens no network connection. Its own statements are the seed rows; every other check reads.
  */
 
 /** One package of the rehearsal. The id is `<book>/<lesson>`. */
@@ -18,11 +19,16 @@ export interface RehearseItem {
     pkg: LessonPackage;
 }
 
-/** One old article that the rehearsal seeds. */
+/** One old article that the rehearsal seeds. The five unowned fields are optional; the rehearsal fills a default. */
 export interface OldSeed {
     id: string;
     level: number;
     title: string;
+    sub_genre?: string;
+    words?: string[];
+    topic?: string;
+    author_id?: string;
+    is_public?: boolean;
 }
 
 /** The input of one rehearsal. */
@@ -34,6 +40,8 @@ export interface RehearseInput {
     now: Date;
     /** Runs between the two passes (a test changes the database here). */
     afterPass1?: (db: PGlite) => void | Promise<void>;
+    /** Runs after the link rows are seeded and before the publish step (a test removes one link here). */
+    afterLinkSeed?: (db: PGlite, articleIds: string[]) => void | Promise<void>;
 }
 
 /** The result of one rehearsal. The database stays open: the caller closes it. */
@@ -51,12 +59,37 @@ export const REHEARSAL_MARKER = 'REHEARSAL (PGlite in this process; not a produc
 const SEED_CHILDREN = { mcq: 3, saq: 2, laq: 1, flashcard: 1 };
 const SEED_TIME = new Date('2026-01-01T00:00:00Z');
 const CHILD_TABLES = ['multiple_choice_questions', 'short_answer_questions', 'long_answer_questions', 'sentencs_and_words_for_flashcard'] as const;
+/** The values of the five unowned columns when an old article gives none. They are never NULL. */
+const DEFAULT_UNOWNED = { sub_genre: 'rehearsal sub-genre', words: ['rehearsal word'], topic: 'rehearsal topic', author_id: 'rehearsal-author', is_public: true };
+/** The release label of the seeded link rows. */
+const LINK_RELEASE = 'rehearsal';
+
+/** The five unowned article columns of one seeded old article. */
+interface Unowned {
+    sub_genre: string;
+    words: string[];
+    topic: string;
+    author_id: string;
+    is_public: boolean;
+}
 
 interface Seeded {
     articleId: string;
     childIds: string[];
     snapshot: string;
     createdAt: number;
+    unowned: Unowned;
+}
+
+/** The preservation counts after pass one: each count is the replaced articles that keep the seeded value. */
+interface Preserved {
+    replaced: number;
+    sub_genre: number;
+    words: number;
+    topic: number;
+    author_id: number;
+    is_public: number;
+    staged_unpublished: number;
 }
 
 interface PassCounts {
@@ -100,14 +133,18 @@ async function seedOlds(db: PGlite, olds: OldSeed[]): Promise<Map<string, Seeded
     const take = () => seedUuid(++next);
     for (const old of olds) {
         const articleId = take();
-        await db.query('INSERT INTO "articles" ("id", "title", "content", "level", "ra_level", "image", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $4, $5, $6, $6)', [
-            articleId,
-            old.title,
-            'Seeded old passage.',
-            old.level,
-            old.id,
-            SEED_TIME,
-        ]);
+        const unowned: Unowned = {
+            sub_genre: old.sub_genre ?? DEFAULT_UNOWNED.sub_genre,
+            words: old.words ?? DEFAULT_UNOWNED.words,
+            topic: old.topic ?? DEFAULT_UNOWNED.topic,
+            author_id: old.author_id ?? DEFAULT_UNOWNED.author_id,
+            is_public: old.is_public ?? DEFAULT_UNOWNED.is_public,
+        };
+        await db.query('INSERT INTO "users" ("id") VALUES ($1) ON CONFLICT ("id") DO NOTHING', [unowned.author_id]);
+        await db.query(
+            'INSERT INTO "articles" ("id", "title", "content", "level", "ra_level", "image", "sub_genre", "words", "topic", "author_id", "is_public", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $4, $5, $6, $7::jsonb, $8, $9, $10, $11, $11)',
+            [articleId, old.title, 'Seeded old passage.', old.level, old.id, unowned.sub_genre, JSON.stringify(unowned.words), unowned.topic, unowned.author_id, unowned.is_public, SEED_TIME],
+        );
         const mapRows: [string, string, string][] = [['article', old.id, articleId]];
         const childIds: string[] = [];
         for (let i = 0; i < SEED_CHILDREN.mcq; i++) {
@@ -148,9 +185,102 @@ async function seedOlds(db: PGlite, olds: OldSeed[]): Promise<Map<string, Seeded
             await db.query('INSERT INTO "primary_legacy_id_map" ("table_name", "legacy_id", "new_id") VALUES ($1, $2, $3)', [table, legacy, fresh]);
         }
         const created = await db.query<{ created_at: Date }>('SELECT "created_at" FROM "articles" WHERE "id" = $1', [articleId]);
-        seeded.set(old.id, { articleId, childIds, snapshot: await snapshotArticle(db, articleId), createdAt: new Date(created.rows[0].created_at).getTime() });
+        seeded.set(old.id, { articleId, childIds, snapshot: await snapshotArticle(db, articleId), createdAt: new Date(created.rows[0].created_at).getTime(), unowned });
     }
     return seeded;
+}
+
+/** The seeded old articles that a written package replaced, keyed by the old id. */
+function replacedSeeds(items: RehearseItem[], seeds: Map<string, Seeded>): Map<string, Seeded> {
+    const replaced = new Map<string, Seeded>();
+    for (const item of items) {
+        const oldId = item.pkg.meta.replaces;
+        const seed = oldId ? seeds.get(oldId) : undefined;
+        if (oldId && seed && item.pkg.db.new) replaced.set(oldId, seed);
+    }
+    return replaced;
+}
+
+/**
+ * Counts the replaced articles that keep each seeded unowned value, and that stay staged. It reads the
+ * database, so a value that pass one or a test changed is not counted.
+ * @param db The rehearsal database after pass one.
+ * @param replaced The replaced seeds of `replacedSeeds`.
+ * @returns The counts, labeled by column.
+ */
+async function countPreserved(db: PGlite, replaced: Map<string, Seeded>): Promise<Preserved> {
+    const counts: Preserved = { replaced: replaced.size, sub_genre: 0, words: 0, topic: 0, author_id: 0, is_public: 0, staged_unpublished: 0 };
+    const { rows } = await db.query<{
+        id: string;
+        sub_genre: string | null;
+        words: unknown;
+        topic: string | null;
+        author_id: string | null;
+        is_public: boolean;
+        is_published: boolean;
+        is_draft: boolean;
+    }>('SELECT "id", "sub_genre", "words", "topic", "author_id", "is_public", "is_published", "is_draft" FROM "articles" WHERE "id" = ANY($1::uuid[])', [
+        [...replaced.values()].map((seed) => seed.articleId),
+    ]);
+    const byId = new Map(rows.map((row) => [row.id, row]));
+    for (const seed of replaced.values()) {
+        const row = byId.get(seed.articleId);
+        if (!row) continue;
+        const want = seed.unowned;
+        if (row.sub_genre === want.sub_genre) counts.sub_genre++;
+        if (JSON.stringify(row.words) === JSON.stringify(want.words)) counts.words++;
+        if (row.topic === want.topic) counts.topic++;
+        if (row.author_id === want.author_id) counts.author_id++;
+        if (row.is_public === want.is_public) counts.is_public++;
+        if (row.is_published === false && row.is_draft === true) counts.staged_unpublished++;
+    }
+    return counts;
+}
+
+/**
+ * Seeds the link rows of one written article: one article objective, one word node, and one question
+ * objective for every current question row. The rows stand in for the monorepo backfill; the injector
+ * writes none of them in production.
+ * @param db The rehearsal database.
+ * @param items The packages; each written package gets its rows.
+ * @returns The ids of the written articles, in the order of `items`.
+ */
+async function seedLinks(db: PGlite, items: RehearseItem[]): Promise<string[]> {
+    const articleIds: string[] = [];
+    for (const item of items) {
+        const planned = item.pkg.db.new as KnownIds | undefined;
+        if (!planned) continue;
+        const articleId = planned.articleId;
+        articleIds.push(articleId);
+        await db.query('INSERT INTO "primary_article_objectives" ("article_id", "short_id", "node_id", "role", "graph_release") VALUES ($1, $2, $3, $4, $5)', [
+            articleId,
+            'objective-1',
+            'rehearsal-node-1',
+            'primary',
+            LINK_RELEASE,
+        ]);
+        await db.query('INSERT INTO "primary_article_word_nodes" ("article_id", "word", "pos", "node_id", "role", "graph_release") VALUES ($1, $2, $3, $4, $5, $6)', [
+            articleId,
+            'rehearsal',
+            'noun',
+            'rehearsal-word-1',
+            'primary',
+            LINK_RELEASE,
+        ]);
+        for (const [questionType, questions] of [
+            ['mcq', planned.mcq],
+            ['saq', planned.saq],
+            ['laq', planned.laq],
+        ] as const) {
+            for (const [shortId, questionId] of Object.entries(questions)) {
+                await db.query(
+                    'INSERT INTO "primary_question_objectives" ("article_id", "question_id", "question_type", "short_id", "node_id", "graph_release") VALUES ($1, $2, $3, $4, $5, $6)',
+                    [articleId, questionId, questionType, shortId, `rehearsal-${questionType}-${shortId}`, LINK_RELEASE],
+                );
+            }
+        }
+    }
+    return articleIds;
 }
 
 /**
@@ -214,7 +344,11 @@ export async function rehearseNew(input: RehearseInput): Promise<RehearseResult>
         const failures: string[] = [];
         const pass1 = await runPass(db, items, now, failures);
         await input.afterPass1?.(db);
+        const preserved = await countPreserved(db, replacedSeeds(items, seeds));
         const pass2 = await runPass(db, items, now);
+        const articleIds = await seedLinks(db, items);
+        await input.afterLinkSeed?.(db, articleIds);
+        const publish = await publishNewLessons(db, articleIds);
 
         const written = items.filter((item) => item.pkg.db.new);
         const replacedOlds = new Set(written.map((item) => item.pkg.meta.replaces).filter((id): id is string => !!id && seeds.has(id)));
@@ -273,9 +407,16 @@ export async function rehearseNew(input: RehearseInput): Promise<RehearseResult>
             passLine('PASS 2', items.length, pass2),
             `DB articles=${articles} seeded_old=${seeds.size} replaced=${replacedOlds.size} untouched_old=${seeds.size - replacedOlds.size} untouched_old_changed=${dbCounts.untouchedChanged} children_wrong=${dbCounts.childrenWrong} old_children_left=${dbCounts.oldChildrenLeft} map_rows_before=${mapBefore.size} map_rows_after=${mapAfter.size} map_rows_changed=${dbCounts.mapChanged} created_at_changed=${dbCounts.createdChanged}`,
             `MAP mapped=${mapped.length} matched=${matched.length} mismatch=${dbCounts.mismatch}`,
+            `PRESERVED replaced=${preserved.replaced} sub_genre=${preserved.sub_genre} words=${preserved.words} topic=${preserved.topic} author_id=${preserved.author_id} is_public=${preserved.is_public} staged_unpublished=${preserved.staged_unpublished}`,
+            formatPublishLine(publish),
         ];
+        // A preserved value that is not kept, a replaced article that is not staged, and a blocked article each count once.
+        const preservedShortfall = [preserved.sub_genre, preserved.words, preserved.topic, preserved.author_id, preserved.is_public, preserved.staged_unpublished].reduce(
+            (sum, kept) => sum + preserved.replaced - kept,
+            0,
+        );
         const problems =
-            pass1.failed + pass2.failed + pass1.verifyDiffs + pass2.verifyDiffs + dbCounts.untouchedChanged + dbCounts.childrenWrong + dbCounts.oldChildrenLeft + dbCounts.mapChanged + dbCounts.createdChanged + dbCounts.mismatch;
+            pass1.failed + pass2.failed + pass1.verifyDiffs + pass2.verifyDiffs + dbCounts.untouchedChanged + dbCounts.childrenWrong + dbCounts.oldChildrenLeft + dbCounts.mapChanged + dbCounts.createdChanged + dbCounts.mismatch + preservedShortfall + publish.blocked;
         return { lines, db, problems };
     } catch (e) {
         await db.close().catch(() => undefined);
