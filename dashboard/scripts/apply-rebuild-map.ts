@@ -286,9 +286,22 @@ function readFacts(contentRoot: string, ids: string[]): { facts: PackageFact[]; 
 }
 
 /**
+ * Removes a file when it exists. An error does not escape.
+ * @param file The absolute path.
+ */
+function removeQuietly(file: string): void {
+    try {
+        fs.rmSync(file, { force: true });
+    } catch {
+        // A file that stays is a leftover; the caller has nothing more to do with it.
+    }
+}
+
+/**
  * Writes `meta.replaces` into the files, all or none. Every temporary file is written before the first rename.
  * The original bytes of each file are kept. When a rename fails, every file already renamed gets its original
  * bytes back (a temporary file in the same folder, then a rename) and every staged file is removed.
+ * Every restore is attempted, also when an earlier restore or a cleanup step fails.
  * @param contentRoot The folder that holds the book folders.
  * @param edits The package ids and their keep ids.
  * @param raw The current text of each file.
@@ -308,7 +321,7 @@ function writeReplaces(contentRoot: string, edits: Map<string, string>, raw: Map
             fs.writeFileSync(temp, `${JSON.stringify(obj, null, 2)}\n`);
         }
     } catch (e) {
-        for (const item of staged) fs.rmSync(item.temp, { force: true });
+        for (const item of staged) removeQuietly(item.temp);
         throw e;
     }
     let renamed = 0;
@@ -327,9 +340,9 @@ function writeReplaces(contentRoot: string, edits: Map<string, string>, raw: Map
             } catch {
                 failed.push(item.id);
             }
-            fs.rmSync(restore, { force: true });
+            removeQuietly(restore);
         }
-        for (const item of staged) fs.rmSync(item.temp, { force: true });
+        for (const item of staged) removeQuietly(item.temp);
         if (failed.length > 0) throw new Error(`cannot restore packages: ${failed.join(', ')}`);
         throw e;
     }

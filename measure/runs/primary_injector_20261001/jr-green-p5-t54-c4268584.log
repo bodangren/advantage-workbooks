@@ -21,6 +21,16 @@ Mutants: M-B1 to M-B11 and the new M-B12 each caught; see green-5-4-mutants-r2-c
 M-B8 behavior form is now caught by M14.
 Facts changed: none.
 
+Round 3 (fix for blocking finding F7 of Review A round 2; Red row M16 at b6bab6e1).
+Change: writeReplaces in dashboard/scripts/apply-rebuild-map.ts attempts every restore. A new helper removeQuietly removes a file and never throws. A cleanup error no longer interrupts the other restores.
+After all attempts, the staged files are removed and the message is `cannot restore packages: <package ids>` (only the packages whose restore failed; no package text), exit 2. A full restore after a rename failure still exits 2 with the original error.
+Finding F6 (recovery overwrites a concurrent edit) is contested by the orchestrator; no concurrent-edit check was added.
+GREEN_TEST_COMMAND_B exit 0: 16 passed (M1 to M16). REGRESSION_TESTS exit 0: 82 passed. Pair A and pair C test files: 33 passed. eslint exit 0. tsc --noEmit in heavy-run exit 0.
+Dry run on the real 229 files: APPLY mapped=229 set=0 same=229 problems=0 write=false. No --write run.
+Mutants: M-B1 to M-B12 re-run, each caught; the new M-B13 is caught by M16. See green-5-4-mutants-r3-b6bab6e1.txt (the name holds the base HEAD sha8).
+All vitest and tsc runs went through heavy-run in one batch.
+Facts changed: none.
+
 MEASURE_AGENT_RESULT
 role: measure-jr-green
 status: done
