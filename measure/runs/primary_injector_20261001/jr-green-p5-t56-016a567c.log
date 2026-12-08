@@ -35,3 +35,12 @@ plan_updates: Task 5.6 [~] then [x] with SHA 964c2f1 and evidence; no [b] tasks
 known_failures: none in the final gates; M-C1 to M-C13 all caught
 handoff: Reviewer scope is the 3 product files. The PROJECT_TESTS baseline file was not available; run 2 of the full suite passed with 0 failures. Possible Mid Red note: apply-rebuild-map.test.ts M3 uses the default 5000 ms timeout and reads 550 files; it timed out once under full-suite load. Task 5.9 runs the rehearsal over the real files with scripts/rehearse-inject-new.ts.
 END_MEASURE_AGENT_RESULT
+
+Round 2 (Task 5.8 failed its cmp check; Red C added row D10 at e0e8a53a). Route claude-agent/sonnet#high. No coder delegated.
+Cause: the dry run of a replaced package printed backupPath('', now), a time-based folder, in the line "first: the old objects". 229 lines differed between two runs of the 550 packages.
+Fix in dashboard/scripts/inject-lessons.ts only: the dry run of the new target prints the fixed folder backup/<timestamp>/ (constant DRY_RUN_BACKUP_PATH). The line shape is the same. The real run keeps backupPath(...). The legacy dry run line (about line 422) is a separate line and is unchanged.
+Gates: GREEN_TEST_COMMAND_C exit 0 (18 passed, D10 included); GREEN_TEST_COMMAND_A exit 0 (15 passed); GREEN_TEST_COMMAND_B exit 0 (14 passed); REGRESSION_TESTS exit 0 (82 passed); eslint on inject-lessons.ts exit 0; tsc --noEmit in a heavy-run exit 0, 0 errors.
+Mutant M-C14 (the dry run prints backupPath('', now) again) on a scratch copy under ~/.cache/tmp (removed after): D10 fails, exit 1. File green-5-6-mutants-r2-e0e8a53a.txt (named by the role base sha; the fix sha cannot be in its own commit).
+550-package dry run, twice, with NEW_DATABASE_URL, LEGACY_DATABASE_URL, PRIMARY_V2_DATABASE_URL, DATABASE_URL unset (command as in plan Task 5.8): exit 0 and 0 stderr lines both times; cmp exit 0; 550 [NOT APPROVED lines; 229 "first: the old objects" lines, all with backup/<timestamp>/; 0 time stamps (\d{8}-\d{6}); 0 hits of the database URL scheme; 0 Thai characters. Last line: SUMMARY packages=550 approved=0 draft=550 workbook=154 bank=396 article_update=229 article_insert=321 rows_update=229 rows_insert=11871 failed=0. The output files stay in ~/.cache/tmp; the Task 5.8 evidence file is not written here.
+Plan: Task 5.6 set to [~] for the round and restored to [x] byte-equal (git diff of plan.md is empty).
+Facts changed: none.

@@ -198,6 +198,9 @@ interface DryStats {
 /** The id of an insert row in a dry run: a fixed text, so two runs print the same lines. */
 const DRY_RUN_NEW_ID = '<new uuid>';
 
+/** The backup folder in a dry run of the new target: the shape of `backupPath('', now)` without the time stamp. */
+const DRY_RUN_BACKUP_PATH = 'backup/<timestamp>/';
+
 /**
  * Injects one package into the new database (monorepo schema).
  * @param stats Receives the counts of the package in a dry run.
@@ -264,7 +267,8 @@ async function injectNew(opts: Options, state: RunState, file: string, now: Date
         rows.saq.forEach((q, i) => console.log(`  SAQ ${i + 1} [${plan.saq[rows.order.saq[i]].action}] ${q.id}: order ${q.order}, sample_answer "${q.sample_answer}"`));
         rows.laq.forEach((q, i) => console.log(`  LAQ ${i + 1} [${plan.laq[rows.order.laq[i]].action}] ${q.id}`));
         console.log(`  flashcard [${plan.flashcard.action}] ${rows.flashcard.id}: ${rows.flashcard.sentence.length} sentences, ${rows.flashcard.words.length} words`);
-        if (legacyArticleId) console.log(`  first: the old objects (when they exist) → gs://${opts.bucket}/${backupPath('', now)}`);
+        // The stamp is the run time, so a dry run prints a fixed text and two runs give the same lines.
+        if (legacyArticleId) console.log(`  first: the old objects (when they exist) → gs://${opts.bucket}/${DRY_RUN_BACKUP_PATH}`);
         for (const o of objects) console.log(`  ${o.from} → gs://${opts.bucket}/${o.to}${o.png ? ' (as PNG)' : ''}`);
         if (tutor) console.log(`  ${tutor.uploads.length} Tutor clips and manifest.json → gs://${opts.tutorBucket}/articles/${plan.key}/`);
         if (opts.showSql) for (const s of newStatements(rows, plan, now)) console.log(`  ${s.text}`);
