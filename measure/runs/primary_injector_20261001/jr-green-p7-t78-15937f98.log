@@ -1,0 +1,45 @@
+Task 7.8 (Green, docs and memory): write-preservation and publish-last contract.
+Session: Green · P7 T7.8 · primary_injector
+Route: claude-agent/haiku (ra-quota pick green --not-family openai --not-family deepseek, run_id 9628).
+Track: primary_injector_20261001. Phase 7: Preserve update values and publish only after links.
+phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078 (ancestor of HEAD: yes).
+role_base_sha: 15937f98ca0b01d47bc808cb8aa361147f6d62b1 (ancestor of HEAD: yes, equal to HEAD at start).
+Scope: docs and memory only. No code, no test, no test run.
+
+Start state:
+- git status before edits: no staged file. Unrelated modified and untracked paths stayed untouched.
+- Task 7.8 marked [~] in plan.md before the first edit outside measure/.
+
+Docs commit (301216d), explicit paths only:
+- docs/content-plans/primary-db-field-map.md: version 1.6, date 2026-12-09; new section "Phase 7: write preservation and publish-last (2026-12-09)"; the new-target articles rows for is_published and is_draft now name the staged values.
+- measure/tech-debt.md: one Phase 7 row added; one row of storytime_week_package_20261022 (2026-11-09) moved unchanged to measure/tech-debt-archive.md. Live file: 50 lines.
+- measure/tech-debt-archive.md: the moved row appended; header sentence appended. Lines: 40.
+- measure/lessons-learned.md: one Phase 7 bullet added; one entry of lesson_media_20261001 moved unchanged to measure/lessons-learned-archive.md. Live file: 50 lines.
+- measure/lessons-learned-archive.md: the moved entry appended; header count updated from 8 to 9. Lines: 15.
+
+Checks:
+- Line counts: tech-debt.md 50; lessons-learned.md 50. Both at or below 50.
+- Thai characters: 0 in docs/content-plans/primary-db-field-map.md, measure/tech-debt.md, measure/tech-debt-archive.md, measure/lessons-learned.md, and measure/tracks/primary_injector_20261001/plan.md.
+- measure/lessons-learned-archive.md holds 3 Thai lines. They were there before this task (the archive header says it holds the Thai entries moved on 2026-11-24). Not changed by this task.
+- Plan claims checked against captured evidence: the Phase 7 field map claims match dashboard/lib/inject/new-db.ts (UNOWNED_ARTICLE_COLUMNS; update and insert statements omit the five columns) and dashboard/lib/inject/new-run.ts (publishNewLessons, one transaction, rollback on a failed check). Rehearsal evidence rehearsal-new-levels-5-9-p7-20261209.txt holds the PRESERVED and PUBLISH lines the field map cites. Monorepo answers: measure/runs/primary_injector_20261001/monorepo-answers-20261208.md.
+- Database URL hits: 0 in the new text. Secrets: none read.
+
+Deviations:
+1. Order of work. The plan orders Tasks 7.6 and 7.7 before Task 7.8 (plan line 261). The orchestrator assigned Task 7.8 now, and Tasks 7.6 and 7.7 remain [ ]. This task does not depend on the review result. The orchestrator decides the order.
+2. The measure-guard reports Task 7.6 as the next task. The orchestrator assigned Task 7.8 to this session. Not changed here.
+3. The measure-guard reports that the heading of Phase 6 has no [checkpoint: <sha>]. Not in this task's scope. Not changed here.
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+status: complete
+task: 7.8
+phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+role_base_sha: 15937f98ca0b01d47bc808cb8aa361147f6d62b1
+docs_commit: 301216d
+evidence: measure/runs/primary_injector_20261001/jr-green-p7-t78-15937f98.log; docs/content-plans/primary-db-field-map.md (v1.6); measure/tech-debt.md (50 lines); measure/lessons-learned.md (50 lines)
+line_counts: tech-debt.md 50; lessons-learned.md 50
+thai: 0 in the changed live files; lessons-learned-archive.md holds 3 Thai lines from 2026-11-24 (unchanged)
+deviations: Task 7.8 ran before Tasks 7.6 and 7.7 (orchestrator assigned it); guard reports Task 7.6 as next; Phase 6 checkpoint note from guard, out of scope
+content_status: 0 lines
+END_MEASURE_AGENT_RESULT

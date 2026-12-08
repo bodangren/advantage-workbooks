@@ -256,7 +256,8 @@ Phase 7 implements the 2026-12-09 decisions. It does not approve content, write 
 - [ ] Task 7.7 (Acceptance): run focused Green tests, regression tests, PROJECT_TESTS once, lint, and tsc. Risk: critical. Owner: Acceptance.
   Check the closed file list, Thai and URL scans, and Task 7.5 evidence. Use heavy-run for all Vitest and tsc commands.
   Do not run PROJECT_TESTS while Task 7.4b is intentionally red. Require all final tests to pass with zero skips.
-- [ ] Task 7.8 (Green, docs and memory): update the approved Measure documentation and memory with the write-preservation and publish-last contract. Keep each memory file at or below 50 lines. Gate: files meet line and zero-Thai checks; plan claims match captured evidence. Risk: low. Owner: Green.
+- [x] Task 7.8 (Green, docs and memory): update the approved Measure documentation and memory with the write-preservation and publish-last contract. Keep each memory file at or below 50 lines. Gate: files meet line and zero-Thai checks; plan claims match captured evidence. Risk: low. Owner: Green. 301216d
+  Evidence (301216d): the field map `docs/content-plans/primary-db-field-map.md` is version 1.6 with a Phase 7 section. `measure/tech-debt.md` and `measure/lessons-learned.md` hold 50 lines each; each moved row or entry sits unchanged in its archive. The changed live files hold 0 Thai characters. `measure/lessons-learned-archive.md` holds 3 Thai lines from 2026-11-24, unchanged by this task. The plan claims match `dashboard/lib/inject/new-db.ts`, `dashboard/lib/inject/new-run.ts`, and the Task 7.5 rehearsal evidence. Log: `measure/runs/primary_injector_20261001/jr-green-p7-t78-15937f98.log`. Deviation: Task 7.8 ran before Tasks 7.6 and 7.7, as the orchestrator assigned it.
 
 Order of work: Tasks 7.4a, 7.4b, 7.4c, 7.5, 7.6, 7.7, and 7.8 in that order. Task 7.5 starts only after Task 7.4c.
 
