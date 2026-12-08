@@ -1,0 +1,26 @@
+Task 5.5 Red (pair C). Files: dashboard/__tests__/inject-dry-run.test.ts (rows D1 to D9) and dashboard/__tests__/rehearse-inject-new.test.ts (rows H1 to H8). No product code. No SQL fixture change. No file of pairs A and B changes.
+Each D row runs the CLI in a subprocess. Each H row loads its module with a dynamic import inside the test. The H tests run on PGlite with rehearsal-schema.sql. No network database is used. No secret is in any file. The canary parts are built in the test at run time.
+Contract for Green (Task 5.6), written in the test headers: rehearseNew(input) returns { lines, db } and the db stays open. The script exports main(argv, extra) with --content-root, --inventory, --map and --out. The dry run prints the SUMMARY line last and uses the fixed placeholder for insert ids.
+RED_TEST_COMMAND_C exit 1. Tests 9 failed, 8 passed, 0 skipped, 17 total. The 9 RED rows fail: D1, D2, D4, H1, H2, H5, H6, H7, H8. D1 to D2 and D4 fail on the missing SUMMARY line and the random insert ids. H1, H2, H5, H6, H7 and H8 fail on the missing module ../lib/inject/rehearse.
+The 8 PIN rows pass: D3, D5, D6, D7, D8, D9, H3, H4. D3 and D7 check the SUMMARY values when a SUMMARY line exists. H3 and H4 check the two rehearsal files when both exist. Both files are absent now. Green creates them. The mutant gate then runs the strict form.
+eslint exits 0 on both test files.
+tsc --noEmit in one heavy-run exits 2 with 8 errors. All 8 errors are TS2307 for the two missing modules in rehearse-inject-new.test.ts. No other error is in either test file.
+Rows and mutants. D1 M-C1 M-C4. D2 M-C2. D3 M-C1. D4 M-C7. D5 M-C12. D6 M-C3. D7 M-C11. D8 M-C13. D9 M-C10. H1 M-C7 M-C9. H2 M-C7. H3 M-C5. H4 M-C6. H5 M-C1. H6 M-C8. H7 M-C7. H8 M-C11.
+Scratch proof, not vacuous: a copy of dashboard under ~/.cache/tmp/p55c-x7k2 held a minimal correct rehearse.ts, a minimal correct rehearse-inject-new.ts, and a patched copy of inject-lessons.ts (SUMMARY counts and the fixed insert placeholder). The same RED_TEST_COMMAND_C in scratch passed 17 of 17. tsc --noEmit in scratch exits 0 with 0 errors. The scratch copy is deleted after this log. It is in no commit.
+H7 reads the real map, inventory and thin slices through code at run time. This role did not open those files. The H7 olds use level 5 when the inventory level has no finite number. No Thai character is in either test file, in the scratch output, or in this log. The D8 Thai text is built from escape codes in the source.
+Gaps and limits: D3, D7, H3 and H4 are conditional PIN rows at Red (see above). H2 checks the untouched olds and the map from the afterPass1 snapshot and from the DB line. Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: primary_injector_20261001
+phase: Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)
+baseline_sha: 71f223b9cadaf701cd6646730b6cff8492373064
+role_base_sha: 2ea91269250e951b6aa81438809699f850f37c45
+commits: a52e105eef64e93a8b3e40a56f14bc821b1d8f04 (Red tests and Task 5.5 [~] plan line), evidence commit is the commit that holds this log
+tests_run: RED_TEST_COMMAND_C exit 1, failed=9, passed=8, skipped=0; eslint exit 0 on both files; tsc heavy-run exit 2 with 8 TS2307 errors for the missing modules only; scratch stub run 17 passed and scratch tsc exit 0 (scratch deleted, not committed)
+files_changed: dashboard/__tests__/inject-dry-run.test.ts, dashboard/__tests__/rehearse-inject-new.test.ts, measure/tracks/primary_injector_20261001/plan.md (Task 5.5 line only), measure/runs/primary_injector_20261001/mid-red-p5-t55-2ea91269.log
+plan_updates: Task 5.5 [x] with evidence and Red commit a52e105
+known_failures: D1, D2, D4 fail on the missing SUMMARY line and random insert ids (expected Red). H1, H2, H5, H6, H7, H8 fail on the missing module (expected Red). PIN rows D3 and D7 check SUMMARY values only when the line exists. PIN rows H3 and H4 check the rehearsal files only when both exist.
+handoff: Green pair C implements the SUMMARY line and fixed insert placeholder in inject-lessons.ts, lib/inject/rehearse.ts (rehearseNew returns { lines, db }) and scripts/rehearse-inject-new.ts (main(argv, extra) with --content-root, --inventory, --map, --out). All 17 rows must pass at Green. Facts changed: none.
+END_MEASURE_AGENT_RESULT
