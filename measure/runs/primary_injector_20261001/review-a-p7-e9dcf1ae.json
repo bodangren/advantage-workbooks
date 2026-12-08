@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 7: Preserve update values and publish only after links",
+  "baseline_sha": "2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078",
+  "phase_base_sha": "2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078",
+  "role_base_sha": "e9dcf1ae8241a606ea49c19c8ccc98408c5ec9bf",
+  "audited_head_sha": "e9dcf1ae8241a606ea49c19c8ccc98408c5ec9bf",
+  "status": "pass",
+  "summary": "The Phase 7 write path is correct. newStatements removes exactly the five unowned article columns from the article statement, so an insert keeps the database defaults and an update keeps the stored values. newRows stages every insert and update as is_published=false and is_draft=true. verifyNew omits the five unowned columns and still reports a package-owned change. publishNewLessons runs in one transaction, writes only the two publication columns, gates on all four link checks, parameterizes the id list, deduplicates ids, blocks unknown ids, publishes only requested ids, and verifies its own result. The rehearsal computes PRESERVED from database rows after pass 1 and the PUBLISH line from the publish result, and adds a blocked or shortfall article to the exit code. The count query holds only SELECT statements in a read-only transaction with psql parameters. One heavy-run of 14 named test files exited 0 with 189 tests passed, 0 failed, 0 skipped. No blocking finding. The nonblocking finding F1 is a stale closed file list that the acceptance task must update.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] plan: The Phase 7 closed file list omits five files that Task 7.8 changed: docs/content-plans/primary-db-field-map.md, measure/tech-debt.md, measure/lessons-learned.md, measure/tech-debt-archive.md, measure/lessons-learned-archive.md. `git diff --name-only 2cf4f947..e9dcf1ae` outside the list at plan.md:264-270 and test-strategy.md:755 gives exactly those 5 paths, so the Task 7.7 acceptance check `0 lines outside the closed list` fails as written. Rationale: a plan/strategy record defect, not a wrong write, delete, edit, refusal, or publish; fix the list before acceptance.",
+    "F2 [Nit] new-db.ts:354: verifyNew now compares the staged is_published=false and is_draft=true state. A read-only verify of an already-published article before the Phase 7 write reports two diffs (state differs) until the write stages it; after the write it matches. The 10 file tests U7/U8 pin the written state. Rationale: state-dependent verifier; the plan runs verify after the write, so no delivered behavior is wrong.",
+    "F3 [Nit] legacy.ts:143-145: the legacy target still writes is_published=true and is_draft=false. The new target (newRows) does not use it. Rationale: the legacy path is out of Phase 7 scope and does not write the new articles; recorded so the review question `does any old path still write true` has an answer.",
+    "F4 [Nit] logs: the Task 7.4c, 7.5 and 7.8 Green logs and the two Task 7.3 Red logs lack the canonical Agent Result Block fields (role, track, commits, tests_run, files_changed, plan_updates, known_failures, handoff); jr-green-p7-t75-529b6a7b.log and jr-green-p7-t74c-a259ad9c.log hold a non-template block. Rationale: a record/gate risk with no product impact.",
+    "F5 [Nit] new-run.ts:106-116: the publish predicate adds a fourth article-level primary_question_objectives EXISTS beyond the SQL of plan.md:204 and the `three-link predicate` wording at test-strategy.md:706. Every one of the 550 articles has question rows, so the extra gate causes no wrong refusal in the delivered set. Rationale: contract wording drift; the brief names four gates and the code matches the brief.",
+    "F6 [Nit] test-strategy.md:676-678: the row names are stale; the strategy says U1-U7 and P1-P9, while the files hold U1-U10 and P1-P11. The plan Task 7.1 and 7.3 evidence is accurate. Rationale: record drift only.",
+    "F7 [Nit] inject-publish-last.test.ts:290-331: P11 fails the verification SELECT through the Queryable wrapper, not a `later UPDATE` as the Task 7.4a text says. It still proves full-batch rollback and a clean retry. Rationale: test wording drift with no behavior gap."
+  ],
+  "evidence": [
+    "audited_head_sha == HEAD == e9dcf1ae8241a606ea49c19c8ccc98408c5ec9bf before and after the run; phase base 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078.",
+    "new-db.ts:26,196,287 removes exactly ['topic','sub_genre','words','author_id','is_public']; the rest of the article row (including is_draft and is_published) stays in the statement.",
+    "new-db.ts:150-151 sets is_draft=true and is_published=false; U7 (update) and U8 (insert) assert the database rows {is_published:false,is_draft:true}.",
+    "new-db.ts:354 passes [...UNOWNED_ARTICLE_COLUMNS] as the compare omit list; U9 asserts verifyNew returns [] with preserved values and ['articles.title differs'] after a hand title change.",
+    "new-run.ts:144 is the only article UPDATE outside new-db.ts; it sets only is_published=true and is_draft=false, parameterizes the id list as $1::uuid[], and writes no link table.",
+    "new-run.ts:136-177: BEGIN/COMMIT/ROLLBACK in one try; P11 throws on the verification SELECT and asserts both batch articles stay staged, then a clean retry publishes both.",
+    "P1-P4 block on each missing link class and on one unlinked question; P5-P10 cover publish, requested-only, repeat, exact counts, staged-before-links, and empty input; P11 covers full rollback.",
+    "rehearse.ts:347 computes PRESERVED from database rows after pass 1; H11 sets one replaced sub_genre to NULL and expects sub_genre=228, which a hard-coded count cannot pass.",
+    "rehearse.ts:411 formats PUBLISH from the publish result; H14 deletes one article objective seed and expects PUBLISH requested=550 linked=549 published=549 blocked=1 with problems=1.",
+    "rehearsal-schema.sql:105-152 copies the three link tables from primary-mastery.ts and 0070_primary_objective_tags.sql: columns, NOT NULL, defaults, unique keys, ON DELETE CASCADE article FKs, and indexes match.",
+    "count-answer-rows-20261209.sql: BEGIN READ ONLY at line 90, four place rows and TOTAL, info rows, psql parameters :'keep'::text[] and :'level'::int, ROLLBACK at line 272; no INSERT/UPDATE/DELETE/DROP/ALTER/TRUNCATE/CREATE outside comments.",
+    "0 hits of postgres(ql):// in the changed files; 0 Thai characters in every changed source/test file; the one Thai line in inject-new-db.test.ts is line 185 and exists at phase base (the Phase 7 change to that file is only the staged-state assertion at 128-138).",
+    "git diff --numstat 2cf4f947..e9dcf1ae -- content/ docs/content-plans/data/ is empty; Task 7.8 changed only the field map and the memory files."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> e9dcf1ae8241a606ea49c19c8ccc98408c5ec9bf (equals role_base_sha and audited_head_sha)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/Workbooks/dashboard && unset NEW_DATABASE_URL LEGACY_DATABASE_URL PRIMARY_V2_DATABASE_URL && CI=true npx vitest run __tests__/inject-preserve-update.test.ts __tests__/inject-publish-last.test.ts __tests__/rehearse-inject-new.test.ts __tests__/inject-new-run.test.ts __tests__/inject-new-db.test.ts __tests__/inject-integration.test.ts __tests__/inject-legacy.test.ts __tests__/inject-sql.test.ts __tests__/inject-gcloud-retry.test.ts __tests__/rebuild-map.test.ts __tests__/apply-rebuild-map.test.ts __tests__/inject-dry-run.test.ts __tests__/thai-check-render.test.ts __tests__/make-thai-check-page.test.ts' -> exit 0, 14 files passed, 189 tests passed, 0 failed, 0 skipped",
+    "rg -n 'process\\.env|from ''pg''|child_process|@google-cloud' dashboard/lib/inject/new-run.ts dashboard/lib/inject/rehearse.ts dashboard/scripts/rehearse-inject-new.ts dashboard/lib/inject/new-db.ts -> no match",
+    "rg -n 'publishNewLessons' dashboard --glob '!__tests__/**' -> only rehearse.ts (PGlite) and the definition; no production CLI caller",
+    "git diff --name-only 2cf4f947..e9dcf1ae | filter the closed list -> 5 files outside: docs/content-plans/primary-db-field-map.md, measure/lessons-learned-archive.md, measure/lessons-learned.md, measure/tech-debt-archive.md, measure/tech-debt.md"
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/review-a-p7-e9dcf1ae.json",
+    "measure/runs/primary_injector_20261001/review-a-p7-e9dcf1ae.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "new-db.ts:287 omits exactly the five unowned columns and new-db.ts:150-151 stages every write; U1-U10 and P1-P11 prove the values and the publish gates."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The U/P/H rows assert database rows and report lines, and H11/H14 change the data so a hard-coded count fails; only the accepted R-M9 mechanism limitation leaves one claim unproven."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The diff touches only the planned Phase 7 source, test, schema, plan, and evidence files; the five docs/memory files belong to Task 7.8 but sit outside its own closed list (F1)."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every plan claim cites a log or file, and the 189-test heavy-run, the 0-URL scan, and the empty content/ diff reproduce the claims."
+    }
+  ]
+}

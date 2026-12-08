@@ -1,0 +1,66 @@
+Review A (correctness and architecture), Phase 7, track primary_injector_20261001.
+Session: Review A · P7 · primary_injector. Route: deepseek/deepseek-flash#high (run_id 9631).
+Role base = audited HEAD = e9dcf1ae8241a606ea49c19c8ccc98408c5ec9bf (equal at start and end).
+Phase base = 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078.
+
+Scope: plan.md Phase 7 (architecture lines 198-207, Tasks 7.0-7.8 and 7.4a-7.4c), test-strategy.md part Phase 7, the git diff 2cf4f947..e9dcf1ae, the count query, the three mutant files, the two P7 evidence files, the role logs, field map v1.6 Phase 7 section, and the memory files.
+
+Verdict: PASS. 0 blocking findings. 1 Major nonblocking (F1, stale closed file list). 6 Nit nonblocking.
+
+Correctness checks:
+- The article statement removes exactly topic, sub_genre, words, author_id, is_public (new-db.ts:26,196,287). An insert keeps the database defaults; an update keeps the stored values. U1-U6, U10.
+- Every insert and update stages is_published=false and is_draft=true (new-db.ts:150-151; U7, U8).
+- verifyNew omits the five unowned columns and still reports a package-owned title change (new-db.ts:354; U9).
+- No new-database path writes is_published=true except the publish step (rg; the legacy target still writes true at legacy.ts:143-145, F3).
+- The 229 updated rows keep their values: U10 runs 229 updates; the rehearsal PRESERVED line says sub_genre=229 words=229 topic=229 author_id=229 is_public=229.
+
+Publish checks:
+- One transaction with BEGIN/COMMIT and ROLLBACK on error (new-run.ts:136-177). P11 proves a full-batch rollback and a clean retry.
+- Writes only is_published and is_draft; writes no link table; reads no process.env (new-run.ts:144; rg).
+- Four gates: article objective, word node, article question objective, and every current question linked (new-run.ts:104-116). P1-P4 block each missing class; P5-P10 cover the positive case, requested-only, repeat, exact counts, staged-before-links, and empty input; P8 blocks an unknown id and deduplicates.
+- The id list is parameterized as $1::uuid[]; no string interpolation of ids.
+- The PUBLISH line format is exact (new-run.ts:187; P5, P8).
+- The 229 published-today articles become hidden after the write (is_published=false, is_draft=true). This is the intended contract (plan.md:202; field map Phase 7). The rehearsal states it as staged_unpublished=229.
+
+Rehearsal checks:
+- PRESERVED is computed from database rows after pass 1 (rehearse.ts:347); H11 changes one sub_genre to NULL and expects 228.
+- The PUBLISH line comes from the publish result (rehearse.ts:411); H14 removes one article objective seed and expects 549/1 with problems=1.
+- A shortfall or a blocked article adds to problems and returns exit 1 (rehearse.ts:413-419; H14, and the a5e4def8 abs fix).
+- The link-table DDL matches primary-mastery.ts and 0070_primary_objective_tags.sql: columns, NOT NULL, defaults, unique keys, ON DELETE CASCADE article FKs, indexes.
+- The script keeps the original five Task 5.9 lines first and appends PRESERVED then PUBLISH (H13).
+
+Count query checks:
+- BEGIN READ ONLY ... ROLLBACK, only SELECT; four place rows, TOTAL, info rows; psql parameters :'keep'::text[] and :'level'::int; 0 forbidden statements outside comments; self-test 29/29.
+
+Test meaning and mutants:
+- The rows are behavior tests on PGlite rows and report lines, not mocks. H3/H4 are documented PIN static checks from Phase 5.
+- U-M1 to U-M11 each fail a named row; P-M1 to P-M9 each fail a named row; R-M1 to R-M12 each fail a named row. P-M10 is closed by P11 (mid-red-p7-t74a log; tech-debt row 1). R-M9 is the accepted limitation (tech-debt row 2).
+- No A4 vacuous pass in the Phase 7 rows: H13/H14 fail when the deliverable line or a link is absent. No A3 bare-digit count: the tests parse labeled integers. A5 plan claims match the evidence files and the logs.
+
+Security:
+- S1: 0 hits of postgres(ql):// in the changed files; 0 Thai characters in the changed source/test files (the one Thai line in inject-new-db.test.ts:185 predates the phase).
+- S2: rehearse.ts and rehearse-inject-new.ts import no pg, no child_process, no network module, and read no process.env in their own text; PGlite only.
+- S3: publishNewLessons has no CLI caller; only the PGlite rehearsal and the tests call it.
+- S4: the publish UPDATE sets only is_published and is_draft.
+
+Commands:
+- git rev-parse HEAD -> e9dcf1ae8241a606ea49c19c8ccc98408c5ec9bf (equals role_base_sha).
+- ONE heavy-run: 14 named test files, exit 0, 14 files passed, 189 tests passed, 0 failed, 0 skipped (90.55 s). Database URL variables unset.
+- rg: no process.env/pg/child_process/@google-cloud in the Phase 7 source files.
+- git diff --numstat -- content/ docs/content-plans/data/ -> empty.
+- git diff --name-only outside the closed list -> 5 files (F1).
+
+Facts changed: none (audit only; no product change).
+
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: complete
+track: primary_injector_20261001
+phase: Phase 7: Preserve update values and publish only after links
+commits: none (audit only)
+tests_run: one heavy-run of 14 named files exited 0; 14 files passed, 189 tests passed, 0 failed, 0 skipped; database URL variables unset
+files_changed: measure/runs/primary_injector_20261001/review-a-p7-e9dcf1ae.json, measure/runs/primary_injector_20261001/review-a-p7-e9dcf1ae.log
+plan_updates: none (audit only)
+known_failures: none blocking; 1 Major nonblocking (F1: Phase 7 closed file list omits 5 Task 7.8 files) and 6 Nit nonblocking
+handoff: PASS at e9dcf1ae with 0 blockers. F1 is a plan/strategy record defect: add docs/content-plans/primary-db-field-map.md, measure/tech-debt.md, measure/lessons-learned.md, measure/tech-debt-archive.md, and measure/lessons-learned-archive.md to the Phase 7 closed file list before Task 7.7, or acceptance fails the outside-list check. Run the real write and the count query only after the monorepo backfill. Facts changed: none.
+END_MEASURE_AGENT_RESULT
