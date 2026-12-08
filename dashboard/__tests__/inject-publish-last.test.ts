@@ -314,3 +314,48 @@ describe('inject-publish-last (rows P1 to P9)', () => {
         expect(await articleState(db, ARTICLE_A)).toEqual({ is_published: false, is_draft: true });
     });
 });
+
+describe('inject-publish-last (row P11)', () => {
+    it('P11: rolls back a linked batch when verification fails on the last article, then retries cleanly', async () => {
+        const mod = (await import('../lib/inject/new-run')) as unknown as PublishModule;
+        expect(mod.publishNewLessons).toBeTypeOf('function');
+        const db = await makeDb();
+        const batchIds = [ARTICLE_A, ARTICLE_B];
+        for (const articleId of batchIds) {
+            await seedArticle(db, articleId);
+            await addAllLinks(db, articleId);
+        }
+
+        let failedVerification = false;
+        const failingDb: Queryable = {
+            async query(text, values) {
+                const result = await db.query(text, values);
+                if (
+                    !failedVerification &&
+                    text.startsWith('SELECT "id", "is_published", "is_draft"') &&
+                    result.rows.some((row: { id: string }) => row.id === ARTICLE_B)
+                ) {
+                    failedVerification = true;
+                    throw new Error(`Synthetic verification failure for last article ${ARTICLE_B}`);
+                }
+                return result;
+            },
+        };
+
+        await expect(mod.publishNewLessons(failingDb, batchIds)).rejects.toThrow(
+            `Synthetic verification failure for last article ${ARTICLE_B}`,
+        );
+        for (const articleId of batchIds) {
+            expect(await articleState(db, articleId)).toEqual({ is_published: false, is_draft: true });
+        }
+
+        const retry = await mod.publishNewLessons(db, batchIds);
+        expect(retry).toMatchObject({
+            requested: 2, linked: 2, published: 2, blocked: 0,
+            publishedIds: batchIds, blockedIds: [],
+        });
+        for (const articleId of batchIds) {
+            expect(await articleState(db, articleId)).toEqual({ is_published: true, is_draft: false });
+        }
+    });
+});
