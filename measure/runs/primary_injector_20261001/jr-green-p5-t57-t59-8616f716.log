@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+tasks: 5.7 closed [x]; 5.8 stopped (cmp exit 1), line left [~] (blocked, not closed); 5.9 not run (stop rule)
+phase_base_sha: 71f223b9cadaf701cd6646730b6cff8492373064
+role_base_sha: 8616f7165b6b752187666d07ddf4b6e706c62216
+commits: d858bf1c (229 content files), 50bb2fa2 (plan + evidence), log commit after
+evidence: apply-rebuild-map-20261208.txt; inject-dry-run-new-levels-5-9-20261208.txt (RESULT NOT DONE)
+task_5_7: 3 APPLY lines exact; files=229 json_equal=229 replaces_equal=229 approval_equal=229 db_equal=229; numstat non-2/1 = 0; tags.json diff 0. Named vitest: 3 files, 45 tests passed.
+task_5_8: both runs exit 0, stderr 0, SUMMARY line exact, 550 NOT APPROVED, 0 database URLs, 0 Thai. cmp exit 1.
+finding (wrong output, for a Task 5.6 fix round): 229 lines differ, one per replaced package: "first: the old objects ... gs://<bucket>/backup/<yyyymmdd-hhmmss>/". Cause: backupPath('', now) in dashboard/scripts/inject-lessons.ts:267 (and :422) prints the run time (lib/inject/legacy.ts:189-193). The dry run is not repeatable. No Thai in the differing lines.
+facts_changed: none
+status: blocked
+handoff: Fix the dry run in inject-lessons.ts so the backup line is stable (for example a fixed placeholder in a dry run only). Then rerun Task 5.8 and Task 5.9.
+END_MEASURE_AGENT_RESULT
