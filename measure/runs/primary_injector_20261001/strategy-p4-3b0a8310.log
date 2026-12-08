@@ -1,0 +1,37 @@
+measure-strategy log
+track: primary_injector_20261001
+phase: Phase 4: Cutover support (closed here with evidence) and the new Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)
+role_base_sha: 3b0a831060e763f62e725f667e7d76cb282f3782
+date: 2026-12-08
+verdict: PASS (plan and strategy written; nothing outside the write scope changed; no database opened; no approval value changed)
+
+Read before editing: measure/index.md, measure/tracks.md, spec.md, plan.md, measure/anti-patterns.md (A1 to A10; A1 and A8 retired; no A11 entry in the file).
+
+Files written (write scope only):
+- measure/tracks/primary_injector_20261001/plan.md (Phase 4 closed with evidence; Phase 5 added: state G1-G4, design choices DC1-DC3, rules, gate commands, Tasks 5.0-5.12, 7 [b] lines)
+- measure/tracks/primary_injector_20261001/test-strategy.md (rows N1-N13, M1-M13, D1-D9, H1-H8; mutants M-A1..M-A16, M-B1..M-B11, M-C1..M-C13; risk, applicability, anti-pattern coverage, phase base capture point)
+- measure/runs/primary_injector_20261001/state-p4-20261208.txt
+- measure/runs/primary_injector_20261001/inject-dry-run-new-levels-5-9-baseline-20261208.txt
+- this log
+
+Checks run by this role (all read only):
+- package scan of content/primary: 550 packages (154 workbook, 396 bank); approval draft on all 6 parts of all 550; meta.replaces on 0; media and Tutor folders present
+- dry run of all 550: npx tsx scripts/inject-lessons.ts --target new --dry-run (both database variables unset): exit 0, stderr 0 lines, 550 x "(0 update, 22 insert)", 550 NOT APPROVED lines, 0 hits of postgres(ql)://, 0 Thai characters. The bare word "password" appears in 9 lines of lesson text.
+- rebuild map: 229 keep ids (50, 88, 4, 38, 49), 321 new ids; all keep ids in the 271-article inventory; all map packages exist; levels match; the injector does not read the map
+- local databases: container reading-advantage-postgres has no primary_legacy_* and no primary_rehearsal* database; primary_advantage (7.6 MB) has no articles table
+- targeted tests, one direct run (2.1 s): inject-new-db, inject-integration, inject-legacy, inject-sql, inject-gcloud-retry, rebuild-map: 6 files, 82 tests, all pass
+- monorepo (read only, commit cf84b08b8): 0060 id map table; importer reads meta.replaces and inserts its own article for an approved workbook package with no old id; tutor_compat views order questions by "order"
+- no secret was printed, logged, or written; no connection string was used
+
+Findings that change the work:
+1. G1 the rebuild link is missing: a real run would insert 550 articles and copy 229 old articles a second time.
+2. G2 the new-schema SQL has no test on a real database (mock clients only).
+3. G3 the local rehearsal copies are gone.
+4. The dry run already reports the approval gap without refusing; it needs a summary line and fixed ids, not a new flag.
+5. The injector never writes primary_legacy_id_map and needs no map row for a rebuilt or a new article.
+6. The tags export reads db.legacy only; it gives legacy null for a package with only db.new.
+
+Notes for the orchestrator:
+- measure-guard printed: the heading of "Phase 3: Implement" has no [checkpoint: <sha>]. This is an old gap, outside this role.
+- A temporary [~] stub line was needed to pass measure-guard while Phase 5 was written; it is removed before the commit.
+- The PM question list and the Red brief are in the final message of this role.

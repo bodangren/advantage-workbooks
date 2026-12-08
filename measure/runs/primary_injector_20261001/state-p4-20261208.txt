@@ -1,0 +1,48 @@
+# State of the 550 level 5-9 packages and of the new-database path, HEAD 3b0a8310, 2026-12-08 (strategy role, read-only)
+# No connection string, no password, no Thai text in this file. No database was opened.
+
+## Package scan (node script over content/primary, 16 book folders)
+packages=550 workbook=154 bank=396
+approval.text=draft 550
+approval.thai=draft 550
+approval.bank=draft 550
+approval.images=draft 550
+approval.audio=draft 550
+approval.lesson=draft 550
+meta.replaces set on 0 packages; meta.printed on 0; db.legacy on 0; db.new on 0; locales on 0
+packages without article audio, words audio or flashcard audio: 0; pictures without a file: 0; media files missing on disk: 0; Tutor folders missing (workbook): 0
+levels (raLevel/cefrLevel): 5/A1 = 50, 6/A1+ = 100, 7/A2- = 100, 8/A2 = 150, 9/A2+ = 150
+packages tracked in git: 550
+
+## Dry run of all 550 (file inject-dry-run-new-levels-5-9-baseline-20261208.txt)
+header lines: 550; "[NOT APPROVED" lines: 550; "target new; insert": 550; "target new; update": 0
+"(0 update, 22 insert)": 550 of 550
+Tutor clip lines: 154
+connection-string pattern postgres(ql):// : 0 hits. The bare word "password" appears in 9 lines of lesson text (a lesson about passwords); never use the bare word as a secret filter.
+Thai characters (U+0E00-U+0E7F) in the dry-run output: 0
+
+## Rebuild map (docs/content-plans/data/rebuild-map-levels-5-9.json, commit ef7c0fc1)
+levels: 5 = 50 kept of 50 packages, 6 = 88 of 100, 7 = 4 of 100, 8 = 38 of 150, 9 = 49 of 150
+mapped=229 newIds=321
+mapped packages by kind: workbook 126, bank 103 (levels 5: 14+36, 6: 28+60, 7: 4+0, 8: 38+0, 9: 42+7)
+keep ids unique 229; packages unique 229; packages missing on disk 0; keep ids in legacy-levels-5-9-2026-10-08.json (271 articles) 229; printed ids in that file 0; level mismatch 0
+workbook packages with no old id: 28 (154 - 126)
+The injector does not read the map: no reference in dashboard/scripts/inject-lessons.ts or dashboard/lib/inject/*.
+Expected after the map is applied as meta.replaces: article_update=229 article_insert=321 rows_update=229 rows_insert=11871 (550 x 22 rows = 12100; replaced articles update only the article row)
+Roundtrip: JSON.stringify(parsed, null, 2) + newline equals the file bytes for 550 of 550 packages. Adding meta.replaces changes 2 lines added, 1 deleted per file (the comma on the role line).
+
+## Local databases (container reading-advantage-postgres, names only)
+present: codecamp_advantage, primary_advantage (7.6 MB, no "articles" table, no primary_legacy_id_map), reading_advantage, reading_advantage_demo_review, sales_advantage, science_advantage, science_advantage_test
+absent: primary_legacy_20261008, primary_rehearsal1_20261008, primary_rehearsal3_20261020 (and any primary_legacy_*, primary_rehearsal*_ name)
+No local copy with the new schema and real rows exists. Legacy PGlite test source ../../primary-advantage/prisma/migrations exists (63 entries).
+
+## Existing tests of the path (HEAD 3b0a8310), one targeted run, 2.1 s
+npx vitest run __tests__/inject-new-db.test.ts __tests__/inject-integration.test.ts __tests__/inject-legacy.test.ts __tests__/inject-sql.test.ts __tests__/inject-gcloud-retry.test.ts __tests__/rebuild-map.test.ts
+Test Files  6 passed (6); Tests  82 passed (82)
+inject-new-db.test.ts uses mock clients only (lines 272-406). inject-integration.test.ts runs PGlite with the LEGACY schema only (line 17, 33).
+
+## Monorepo facts read (read-only, commit cf84b08b8 of ../reading-advantage-monorepo)
+primary_legacy_id_map (0060): table_name text, legacy_id text, new_id uuid; PK (table_name, legacy_id); unique (table_name, new_id)
+importLessonPackage (packages/domain/src/primary-books/import.ts:45-100): reads db.legacy / meta.printed / meta.replaces (mapping.ts:39-41); never changes an article with a legacy id; inserts a new article for an approved workbook package with no legacy id (lines 93-94); skips role bank (line 65)
+tutor_compat views order questions by q."order", q.id (0061_tutor_compat_views.sql lines 39, 50)
+Production id map: levels_5_9 g3-crosscheck.txt (2026-11-19, read-only): 271 of 271 level 5-9 articles are in the map.
