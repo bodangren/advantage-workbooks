@@ -1,0 +1,43 @@
+Task 7.4c (Green) log. Track primary_injector_20261001. Phase 7. Role base a259ad9c.
+
+Start checks:
+- phase_base_sha 2cf4f947 is an ancestor of HEAD: yes.
+- role_base_sha a259ad9c is HEAD at start: yes.
+- Red command at start (rehearse-inject-new.test.ts): 5 failed (H10 to H14), 9 passed. Matches the Red evidence.
+
+Commits:
+- 62c437e0 feat(inject): the rehearsal seeds link rows and runs the publish step. File: dashboard/lib/inject/rehearse.ts.
+- a5e4def8 fix(inject): a wrong preservation count cannot cancel a rehearsal problem. The shortfall sum used a signed difference. Found by mutant R-M2 (H6 and H8 failed as side effects).
+
+Gates at a5e4def8:
+- GREEN gate, cd dashboard && CI=true npx vitest run __tests__/rehearse-inject-new.test.ts: exit 0, 14 passed, 0 skipped.
+- Phase 5 regression set (10 files, REGRESSION_TESTS of plan.md): exit 0, 10 files passed, 137 tests passed.
+- inject-preserve-update.test.ts: 10 passed.
+- inject-publish-last.test.ts: 0 of 11 passed. All 11 fail with: relation "primary_article_objectives" already exists.
+  Cause: the test runs db.exec(SCHEMA_SQL) (rehearsal-schema.sql) and then db.exec(LINK_SCHEMA_SQL). Commit 7ff817dc added the three link tables to rehearsal-schema.sql. The second load repeats them.
+- ESLint, exit 0, on dashboard/lib/inject/rehearse.ts and dashboard/scripts/rehearse-inject-new.ts.
+- tsc --noEmit: exit 2, one error: __tests__/inject-publish-last.test.ts(336,38) TS2345. Commit 6120eb76 added this line. No error in the changed files.
+- Thai characters in rehearse.ts: 0. Database URLs in rehearse.ts: 0.
+
+Mutants (scratch copy under ~/.cache/tmp, outside the repository; file measure/runs/primary_injector_20261001/green-7-4c-mutants-a5e4def8.txt):
+- R-M1 to R-M12: each exits 1 and fails its mapped row. Each mutant has at least one mapped row failing.
+- Unrelated rows also fail under some mutants (for example H13 and H14 under R-M1). That is expected: the mutant changes the state those rows read.
+
+Blocked:
+- Task 7.4c stays [~]. Two Red defects block the regression and tsc gates. Neither is in the Green file list.
+- Request: a Mid Red retry for __tests__/inject-publish-last.test.ts (remove the second load or the duplicate tables), and for its line 336 (TS2345 type of the row callback). The Red owner decides the fix. Done when: inject-publish-last passes 11 of 11 with 0 skips and tsc exits 0.
+
+MEASURE_AGENT_RESULT
+status: blocked
+task: Task 7.4c (Green)
+phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+role_base_sha: a259ad9c10bbde7e38e412cae0bcc22f5dd1a162
+green_commits: 62c437e0 (implementation), a5e4def8 (fix)
+green_head: a5e4def8
+files: dashboard/lib/inject/rehearse.ts
+flipped_to_x: none
+flipped_to_b: none
+gates: rehearsal 14 passed; regression 10 files 137 passed; inject-preserve-update 10 passed; inject-publish-last 0 of 11 (Red defect); eslint 0; tsc 2 (one error, Red test line 336); mutants R-M1 to R-M12 caught
+handoff: Mid Red retry requested for __tests__/inject-publish-last.test.ts: the duplicate LINK_SCHEMA_SQL load (lines 75-76) against the link DDL that commit 7ff817dc added to lib/inject/rehearsal-schema.sql; and the TS2345 row callback type at line 336 from commit 6120eb76. Green resumes Task 7.4c after the Red retry; the Green gate then requires inject-publish-last 11 of 11 and tsc 0.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

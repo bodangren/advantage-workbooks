@@ -237,7 +237,7 @@ Phase 7 implements the 2026-12-09 decisions. It does not approve content, write 
   H9 is a passing schema pin. H10-H14 fail against current behavior. Require zero skips and passing lint.
   Red evidence (7ff817dc): the full file command exited 1 with 5 failed, 9 passed, and 0 skipped. H9 passed. H10-H14 failed for missing old-row seeds, preservation counts, link seeding, publication, and report lines. H1-H8 passed and remain byte-equal. ESLint passed. The nine-file Phase 5 regression set passed with 123 tests. A scratch `rehearse.ts` change passed all 14 rows. Scratch path `~/.cache/tmp/mid-red-p7-t74b-proof-20261209` was removed. Log: `measure/runs/primary_injector_20261001/mid-red-p7-t74b-8d4f90a9.log`.
   Mutants: H10/R-M1; H11/R-M2, R-M3, R-M12; H12/R-M4, R-M5, R-M6, R-M7, R-M11; H13/R-M8, R-M9; H14/R-M10, R-M11.
-- [ ] Task 7.4c (Green): wire link seeding and publication into the rehearsal. Risk: high. Owner: Green.
+- [~] Task 7.4c (Green): wire link seeding and publication into the rehearsal. Risk: high. Owner: Green.
   Change `dashboard/lib/inject/rehearse.ts` and `dashboard/scripts/rehearse-inject-new.ts`. Do not change tests or schema.
   Seed all three link tables for every article and current question. Call `publishNewLessons` after link seeding.
   Compute PRESERVED counts from database values after pass 1. Count staged replaced articles before publication.
