@@ -410,9 +410,9 @@ export async function rehearseNew(input: RehearseInput): Promise<RehearseResult>
             `PRESERVED replaced=${preserved.replaced} sub_genre=${preserved.sub_genre} words=${preserved.words} topic=${preserved.topic} author_id=${preserved.author_id} is_public=${preserved.is_public} staged_unpublished=${preserved.staged_unpublished}`,
             formatPublishLine(publish),
         ];
-        // A preserved value that is not kept, a replaced article that is not staged, and a blocked article each count once.
+        // Each preservation count that differs from the replaced total adds the difference. The absolute value keeps a wrong count from cancelling a problem.
         const preservedShortfall = [preserved.sub_genre, preserved.words, preserved.topic, preserved.author_id, preserved.is_public, preserved.staged_unpublished].reduce(
-            (sum, kept) => sum + preserved.replaced - kept,
+            (sum, kept) => sum + Math.abs(preserved.replaced - kept),
             0,
         );
         const problems =
