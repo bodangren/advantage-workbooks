@@ -310,4 +310,19 @@ describe('inject-dry-run (rows D1 to D9)', () => {
         expect(run.stdout.split('\n').some((line) => header.test(line))).toBe(true);
         expect(run.stdout).toContain('[NOT APPROVED: a real run refuses it]');
     }, 60_000);
+
+    it('D10 replaced package: two dry runs are byte-identical across a time gap (falsified by M-C14)', async () => {
+        const { files } = makeScenario([
+            { book: 'quest-5', file: 'l01', role: 'workbook', title: 'Steady Unmapped', approved: false, mcq: 2, saq: 1, laq: 1 },
+            { book: 'quest-5', file: 'l02', role: 'workbook', title: 'Steady Replaced', approved: false, replaces: REPLACES, mcq: 2, saq: 1, laq: 1 },
+            { book: 'bank-5', file: 'b01', role: 'bank', title: 'Steady Bank Ten', approved: true, mcq: 2, saq: 1, laq: 1 },
+        ]);
+        const first = dryNew(files);
+        expect(first.status).toBe(0);
+        await new Promise((resolve) => setTimeout(resolve, 1150));
+        const second = dryNew(files);
+        expect(second.status).toBe(0);
+        expect(second.stdout).toBe(first.stdout);
+        expect(first.stdout.match(/\d{8}-\d{6}/)).toBeNull();
+    }, 60_000);
 });

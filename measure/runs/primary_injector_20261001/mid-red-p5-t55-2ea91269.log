@@ -24,3 +24,26 @@ plan_updates: Task 5.5 [x] with evidence and Red commit a52e105
 known_failures: D1, D2, D4 fail on the missing SUMMARY line and random insert ids (expected Red). H1, H2, H5, H6, H7, H8 fail on the missing module (expected Red). PIN rows D3 and D7 check SUMMARY values only when the line exists. PIN rows H3 and H4 check the rehearsal files only when both exist.
 handoff: Green pair C implements the SUMMARY line and fixed insert placeholder in inject-lessons.ts, lib/inject/rehearse.ts (rehearseNew returns { lines, db }) and scripts/rehearse-inject-new.ts (main(argv, extra) with --content-root, --inventory, --map, --out). All 17 rows must pass at Green. Facts changed: none.
 END_MEASURE_AGENT_RESULT
+
+Round 2 (Task 5.8 defect, D10). Change: row D10 in dashboard/__tests__/inject-dry-run.test.ts only. The 9 existing D rows are byte-equal (pure addition in the diff). D10 runs the dry-run CLI twice on 3 synthetic packages (one unmapped workbook, one workbook with meta.replaces, one bank), with a wait of 1150 ms between the runs. It asserts byte-identical stdout and no 8-digit date-time stamp.
+Result in the repo: CI=true npx vitest run __tests__/inject-dry-run.test.ts exits 1 with 1 failed, 9 passed, 0 skipped. D10 fails on the backup line only (the stamp changes by 2 seconds over the gap). eslint exits 0 on the file.
+Mutant: M-C14 (a dry run that prints a time-based backup path).
+Scratch proof: a copy of dashboard under ~/.cache/tmp/p55c-d10-z9q4 with the new-target dry-run backup line changed to a fixed placeholder (backup/<time>/) passed 10 of 10 rows. The scratch copy is deleted. It is in no commit.
+Plan state: Task 5.5 was marked [~] for this round and restored byte-equal ([x] with the round 1 evidence) before the commit. plan.md is not in this commit.
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: primary_injector_20261001
+phase: Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)
+baseline_sha: 71f223b9cadaf701cd6646730b6cff8492373064
+role_base_sha: e4e797a27f5234f1cbcbbaeb06cd35bd64dd7fa0
+commits: round 2 commit is the commit that holds this log and the D10 test; round 1 commits a52e105eef64e93a8b3e40a56f14bc821b1d8f04 and 016a567c61fc3d771c4fb0cd622f073f36385413
+red_kind: D10 (new mutant M-C14: a dry run that prints a time-based backup path)
+tests_run: vitest inject-dry-run in repo 1 failed (D10), 9 passed, 0 skipped; eslint exit 0; scratch run with fixed backup placeholder 10 passed (scratch deleted)
+files_changed: dashboard/__tests__/inject-dry-run.test.ts, measure/runs/primary_injector_20261001/mid-red-p5-t55-2ea91269.log
+plan_updates: Task 5.5 [~] for round 2, restored byte-equal [x]; plan.md is not in the round 2 commit
+known_failures: D10 fails until Green replaces the time-based backup stamp in the new-target dry run with a fixed placeholder.
+handoff: Green fixes the dry-run backup line for replaced packages. D10 must pass and Task 5.8 cmp must then hold. Facts changed: none.
+END_MEASURE_AGENT_RESULT
