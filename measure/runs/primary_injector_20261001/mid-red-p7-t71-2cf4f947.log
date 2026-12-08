@@ -1,0 +1,63 @@
+# Mid-Red report: Phase 7, Task 7.1
+
+Role: measure-mid-red; route: openai/gpt-6-luna#high.
+Track: primary_injector_20261001. Phase: 7. Phase base: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078.
+Role base: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078.
+Starting HEAD: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078.
+
+Dirty paths at start: untracked `measure/runs/storytime_print_r1_20261025/` and `measure/runs/storytime_week_package_20261022/` outputs, plus `node_modules/`. These are generated or ignorable. They are unrelated to this task and remain untouched.
+
+Files changed by this role:
+- `dashboard/__tests__/inject-preserve-update.test.ts`
+- `dashboard/__tests__/inject-new-db.test.ts`
+- `measure/tracks/primary_injector_20261001/plan.md`
+- this log
+
+Conflict scan:
+- `dashboard/__tests__/inject-new-db.test.ts:131-135` asserted `is_published=true` and `is_draft=false` for `newRows`. The Phase 7 contract requires staged values `false` and `true`. Only those assertion values changed; the nearby `published=true` remains unchanged.
+- `dashboard/__tests__/inject-new-run.test.ts:416-427` checks insert defaults for the five unowned columns. Those defaults remain valid, so this row did not change.
+- The scans of `inject-dry-run.test.ts` and `rehearse-inject-new.test.ts` found no assertions for `is_published`, `sub_genre`, or published state.
+
+Evidence:
+1. Phase 5 regression command through heavy-run, before edits: exit 0; 10 files, 131 passed.
+2. Task 7.1 targeted command through heavy-run: exit 1; 10 tests, 7 failed, 3 passed, 0 skipped. U2 failed because `sub_genre` became NULL. U3 failed because `words` became NULL. U6 failed because explicit NULLs replaced synthetic database defaults. U7 and U8 failed because rows remained published. U9 failed because verification compared preserved values with NULL. U10 found the same value loss across 229 updates. U1, U4, and U5 passed at HEAD because `topic`, `author_id`, and `is_public` are already omitted from update SET.
+3. ESLint on both changed test files: exit 0.
+4. Scratch under `~/.cache/tmp/mid-red-p7-t71-2cf4f947`: a minimal fix removed the two NULL row values and staged both publication flags. The new tests and `inject-new-db.test.ts` passed: 37 tests, 0 failures, 0 skips. The edited regression file alone passed: 27 tests, 0 failures, 0 skips. Scratch was deleted.
+5. Phase 5 regression after the old assertion edit, on unfixed code: `inject-new-db.test.ts` had one expected staged-state failure. The edited test passed in the scratch fix.
+
+Mutants mapped by the strategy:
+- U1 -> U-M1 (topic NULL update); already satisfied at HEAD.
+- U2 -> U-M2 (sub_genre NULL update).
+- U3 -> U-M3 (words NULL update).
+- U4 -> U-M4 (author_id NULL update); already satisfied at HEAD.
+- U5 -> U-M5 (is_public NULL update); already satisfied at HEAD.
+- U6 -> U-M6 (insert overwrites a synthetic non-NULL default).
+- U9 -> U-M7 (verification treats preserved fields as NULL).
+- U7 and U8 -> staged publication state mutation described in plan Task 7.2.
+- U10 -> U-M1 through U-M5 across 229 updated rows.
+
+Commits:
+- `a6f13574` contains the two test files. No amend was used.
+- The log commit is reported in the final handoff.
+
+Deviation: commit a6f13574 holds the right 2 test files but its subject is "Red: add P8 review round 5 regression tests", set by a parallel index collision with Red 7.3; no amend was used.
+
+Exact remaining Red failures on the current implementation: U2, U3, U6, U7, U8, U9, and U10 (7 tests). U1, U4, and U5 pass at HEAD. Skipped tests: 0. Production source was not changed. Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: primary_injector_20261001
+phase: 7
+phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+role_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+baseline_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+resulting_HEAD: pending plan evidence commit
+commits: a6f13574; log commit pending; plan evidence commit pending
+red_kind: failing_first
+status: pass
+failing_tests: U2, U3, U6, U7, U8, U9, U10 (7)
+passing_at_HEAD: U1, U4, U5 (3)
+skipped: 0
+files: dashboard/__tests__/inject-preserve-update.test.ts; dashboard/__tests__/inject-new-db.test.ts; measure/tracks/primary_injector_20261001/plan.md; measure/runs/primary_injector_20261001/mid-red-p7-t71-2cf4f947.log
+facts_changed: none
+Deviation: a6f13574 has the correct 2 test files and the incorrect subject stated above; no amend was used.
