@@ -675,3 +675,43 @@ describe('M13: zero packages is an error (falsified by M-B11)', () => {
     expect(second.stderr).toContain(`problem: no-packages: ${noMap.mapPath}`);
   });
 });
+
+describe('M14: a dry run writes nothing (falsified by M-B8 variant)', () => {
+  it('without --write, sha256 and mtime stay, and no temp file remains', async () => {
+    const mod = await loadMod();
+    const s = makeScenario(
+      [
+        { id: 'quest-5/l01', level: 5 },
+        { id: 'quest-5/l02', level: 5 },
+        { id: 'quest-5/l03', level: 5 },
+      ],
+      [
+        { level: 5, keepId: 'keep-a', package: 'quest-5/l01' },
+        { level: 5, keepId: 'keep-b', package: 'quest-5/l02' },
+      ],
+      [{ level: 5, package: 'quest-5/l03' }],
+      ['keep-a', 'keep-b'],
+    );
+    const past = new Date('2020-01-01T00:00:00.000Z');
+    for (const file of s.files.values()) fs.utimesSync(file, past, past);
+    const before = shasOf(s);
+    const { code, stdout, stderr } = await runMain(mod, scenarioArgs(s, false));
+    expect(code).toBe(0);
+    expect(stderr).toBe('');
+    expect(parseApply(lastLine(stdout))).toEqual({ mapped: 2, set: 2, same: 0, problems: 0, write: false });
+    for (const [id, file] of s.files) {
+      expect(shaOf(file), id).toBe(before.get(id));
+      expect(fs.statSync(file).mtimeMs, id).toBe(past.getTime());
+    }
+    const found: string[] = [];
+    const walk = (dir: string): void => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else found.push(full);
+      }
+    };
+    walk(s.contentRoot);
+    expect(found.sort()).toEqual([...s.files.values()].sort());
+  });
+});

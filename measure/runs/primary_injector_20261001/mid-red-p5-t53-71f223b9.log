@@ -23,3 +23,9 @@ plan_updates: Task 5.3 [~] then [x] with c71868b and RED evidence; only the Task
 known_failures: 13 expected Red failures, each the missing module ../scripts/apply-rebuild-map; PIN M12 cannot pass without the module
 handoff: Green Task 5.4 writes dashboard/scripts/apply-rebuild-map.ts to the contract in the test header. Mutants: M1->M-B8, M2->M-B5/M-B8, M3->M-B10, M4->M-B3/M-B7, M5->M-B6, M6->M-B1/M-B2, M7->M-B2, M8->M-B9, M9->M-B4, M10->M-B10, M11->M-B3, M12->M-B8, M13->M-B11. Facts changed: none.
 END_MEASURE_AGENT_RESULT
+
+Round 2 (Task 5.3 gap row): row M14 added at the end of the test file. The 13 rows stay byte-equal.
+M14 runs main without --write on a fixture with set=2. It checks exit 0, write=false, and equal sha256 and mtime for every file. It also checks that no extra file stays in the content root.
+Against Green: 14 passed, 0 failed. ESLint exits 0.
+Mutant proof: scratch copy at ~/.cache/tmp/apply-m14-CeZtDn (outside the repo). The write guard ignores options.write. The test run with -t M14 exits 1: 1 failed, the sha256 of a dry-run file changed. The repo script stays unchanged.
+Facts changed: none.
