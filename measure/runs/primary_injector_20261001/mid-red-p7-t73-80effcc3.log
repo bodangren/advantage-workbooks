@@ -1,0 +1,731 @@
+Task 7.3 Red start HEAD: 80effcc35d0d3f764c431c33180e2b4737249752
+Phase base: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+Targeted command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/inject-publish-last.test.ts'
+
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/Desktop/Workbooks/dashboard
+
+ ❯ __tests__/inject-publish-last.test.ts (10 tests | 10 failed) 10429ms
+   ❯ inject-publish-last (rows P1 to P9) (10)
+     × P1: blocks publication when article objectives are absent 1346ms
+     × P2: blocks publication when article word nodes are absent 1035ms
+     × P3: blocks publication when question objective links are absent 1028ms
+     × P4: blocks when one current question has no objective link 988ms
+     × P5: publishes an article with every link and formats labeled counts 1024ms
+     × P6: publishes only requested article ids 976ms
+     × P7: repeat publication returns the same result and changes no row 1032ms
+     × P8: reports unique requested, linked, published, and blocked counts 1007ms
+     × P9: staged articles stay hidden before links exist 976ms
+     × P10: an empty request reports zero counts and publishes no article 1015ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P1: blocks publication when article objectives are absent
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:144:34
+    142|         await addQuestionLinks(db, ARTICLE_A);
+    143|
+    144|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    145|
+    146|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P2: blocks publication when article word nodes are absent
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:160:34
+    158|         await addQuestionLinks(db, ARTICLE_A);
+    159|
+    160|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    161|
+    162|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P3: blocks publication when question objective links are absent
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:176:34
+    174|         await addWordNode(db, ARTICLE_A);
+    175|
+    176|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    177|
+    178|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P4: blocks when one current question has no objective link
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:193:34
+    191|         await addQuestionLinks(db, ARTICLE_A, QUESTION_IDS.slice(0, 2)…
+    192|
+    193|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    194|
+    195|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P5: publishes an article with every link and formats labeled counts
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:208:34
+    206|         await addAllLinks(db, ARTICLE_A);
+    207|
+    208|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    209|
+    210|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P6: publishes only requested article ids
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P8: reports unique requested, linked, published, and blocked counts
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P9: staged articles stay hidden before links exist
+error: duplicate key value violates unique constraint "multiple_choice_questions_pkey"
+ ❯ pe.Oe node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ q.Ce node_modules/@electric-sql/pglite/src/pglite.ts:795:26
+ ❯ node_modules/@electric-sql/pglite/src/pglite.ts:746:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P7: repeat publication returns the same result and changes no row
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:240:33
+    238|         await addAllLinks(db, ARTICLE_A);
+    239|
+    240|         const first = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                 ^
+    241|         const before = await articleState(db, ARTICLE_A);
+    242|         const second = await mod.publishNewLessons(db, [ARTICLE_A]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P10: an empty request reports zero counts and publishes no article
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:285:34
+    283|         await addAllLinks(db, ARTICLE_A);
+    284|
+    285|         const result = await mod.publishNewLessons(db, []);
+       |                                  ^
+    286|
+    287|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed (10)
+   Start at  00:49:10
+   Duration  10.67s (tests 99%, setup 1%, transform 1%)
+
+
+Targeted exit: 1
+
+Rerun after correcting duplicate synthetic question ids in multi-article rows:
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/Desktop/Workbooks/dashboard
+
+ ❯ __tests__/inject-publish-last.test.ts (10 tests | 10 failed) 11333ms
+   ❯ inject-publish-last (rows P1 to P9) (10)
+     × P1: blocks publication when article objectives are absent 1500ms
+     × P2: blocks publication when article word nodes are absent 1020ms
+     × P3: blocks publication when question objective links are absent 1051ms
+     × P4: blocks when one current question has no objective link 1257ms
+     × P5: publishes an article with every link and formats labeled counts 1179ms
+     × P6: publishes only requested article ids 1137ms
+     × P7: repeat publication returns the same result and changes no row 1112ms
+     × P8: reports unique requested, linked, published, and blocked counts 1049ms
+     × P9: staged articles stay hidden before links exist 1029ms
+     × P10: an empty request reports zero counts and publishes no article 997ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P1: blocks publication when article objectives are absent
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:155:34
+    153|         await addQuestionLinks(db, ARTICLE_A);
+    154|
+    155|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    156|
+    157|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P2: blocks publication when article word nodes are absent
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:171:34
+    169|         await addQuestionLinks(db, ARTICLE_A);
+    170|
+    171|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    172|
+    173|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P3: blocks publication when question objective links are absent
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:187:34
+    185|         await addWordNode(db, ARTICLE_A);
+    186|
+    187|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    188|
+    189|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P4: blocks when one current question has no objective link
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:204:34
+    202|         await addQuestionLinks(db, ARTICLE_A, QUESTION_IDS.slice(0, 2)…
+    203|
+    204|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    205|
+    206|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P5: publishes an article with every link and formats labeled counts
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:219:34
+    217|         await addAllLinks(db, ARTICLE_A);
+    218|
+    219|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    220|
+    221|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P6: publishes only requested article ids
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:237:34
+    235|         await addAllLinks(db, ARTICLE_B);
+    236|
+    237|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    238|
+    239|         expect(result.publishedIds).toEqual([ARTICLE_A]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P7: repeat publication returns the same result and changes no row
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:251:33
+    249|         await addAllLinks(db, ARTICLE_A);
+    250|
+    251|         const first = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                 ^
+    252|         const before = await articleState(db, ARTICLE_A);
+    253|         const second = await mod.publishNewLessons(db, [ARTICLE_A]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P8: reports unique requested, linked, published, and blocked counts
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:266:34
+    264|         await addAllLinks(db, ARTICLE_A);
+    265|
+    266|         const result = await mod.publishNewLessons(db, [ARTICLE_A, ART…
+       |                                  ^
+    267|
+    268|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P9: staged articles stay hidden before links exist
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:283:34
+    281|         expect(await articleState(db, ARTICLE_A)).toEqual({ is_publish…
+    282|         expect(await articleState(db, ARTICLE_B)).toEqual({ is_publish…
+    283|         const result = await mod.publishNewLessons(db, [ARTICLE_A, ART…
+       |                                  ^
+    284|
+    285|         expect(result).toMatchObject({ requested: 2, linked: 0, publis…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P10: an empty request reports zero counts and publishes no article
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:296:34
+    294|         await addAllLinks(db, ARTICLE_A);
+    295|
+    296|         const result = await mod.publishNewLessons(db, []);
+       |                                  ^
+    297|
+    298|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed (10)
+   Start at  00:49:51
+   Duration  11.58s (tests 99%, setup 1%)
+
+
+Corrected targeted exit: 1
+Scratch proof path: /home/daniebo/.cache/tmp/publish-last-proof-1796752258-2081314
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/Desktop/Workbooks/dashboard
+
+No test files found, exiting with code 1
+
+filter: /home/daniebo/.cache/tmp/publish-last-proof-1796752258-2081314/dashboard/__tests__/inject-publish-last.test.ts
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  node_modules, e2e/**
+
+
+Scratch minimal-publisher proof exit: 1
+Scratch removed: /home/daniebo/.cache/tmp/publish-last-proof-1796752258-2081314
+
+Scratch proof retry with scratch project root: /home/daniebo/.cache/tmp/publish-last-proof-1796752290-2091829
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/.cache/tmp/publish-last-proof-1796752290-2091829/dashboard
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: Failed to load url /home/daniebo/.cache/tmp/publish-last-proof-1796752290-2091829/dashboard/vitest.global-teardown.ts (resolved id: /home/daniebo/.cache/tmp/publish-last-proof-1796752290-2091829/dashboard/vitest.global-teardown.ts). Does the file exist?
+ ❯ reviveInvokeError ../../../../Desktop/Workbooks/dashboard/node_modules/vite/dist/node/module-runner.js:546:14
+ ❯ Object.invoke ../../../../Desktop/Workbooks/dashboard/node_modules/vite/dist/node/module-runner.js:562:33
+ ❯ ServerModuleRunner.getModuleInformation ../../../../Desktop/Workbooks/dashboard/node_modules/vite/dist/node/module-runner.js:1202:7
+ ❯ ServerModuleRunner.import ../../../../Desktop/Workbooks/dashboard/node_modules/vite/dist/node/module-runner.js:1123:23
+ ❯ loadGlobalSetupFile ../../../../Desktop/Workbooks/dashboard/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:4248:12
+ ❯ TestProject._initializeGlobalSetup ../../../../Desktop/Workbooks/dashboard/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6708:24
+ ❯ Vitest.initializeGlobalSetup ../../../../Desktop/Workbooks/dashboard/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:13853:35
+ ❯ ../../../../Desktop/Workbooks/dashboard/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:13652:7
+ ❯ ../../../../Desktop/Workbooks/dashboard/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:13689:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_LOAD_URL' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  no tests
+      Tests  no tests
+     Errors  1 error
+   Start at  00:51:34
+   Duration  137ms
+
+
+Scratch minimal-publisher proof exit: 1
+Scratch removed: /home/daniebo/.cache/tmp/publish-last-proof-1796752290-2091829
+
+Scratch proof retry with isolated Vitest config: /home/daniebo/.cache/tmp/publish-last-proof-1796752321-2096430
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (../../../.cache/tmp/publish-last-proof-1796752321-2096430/dashboard/vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/.cache/tmp/publish-last-proof-1796752321-2096430/dashboard
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  00:52:06
+   Duration  14.44s (tests 93%, transform 3%, import 2%, worker 1%)
+
+
+Scratch minimal-publisher proof exit: 0
+Scratch removed: /home/daniebo/.cache/tmp/publish-last-proof-1796752321-2096430
+
+Final targeted Red run after strengthening repeat and unknown-id assertions:
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/Desktop/Workbooks/dashboard
+
+ ❯ __tests__/inject-publish-last.test.ts (10 tests | 10 failed) 12102ms
+   ❯ inject-publish-last (rows P1 to P9) (10)
+     × P1: blocks publication when article objectives are absent 2272ms
+     × P2: blocks publication when article word nodes are absent 1101ms
+     × P3: blocks publication when question objective links are absent 1086ms
+     × P4: blocks when one current question has no objective link 1087ms
+     × P5: publishes an article with every link and formats labeled counts 1086ms
+     × P6: publishes only requested article ids 1037ms
+     × P7: repeat publication returns the same result and changes no row 1099ms
+     × P8: reports unique requested, linked, published, and blocked counts 1137ms
+     × P9: staged articles stay hidden before links exist 1138ms
+     × P10: an empty request reports zero counts and publishes no article 1058ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P1: blocks publication when article objectives are absent
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:156:34
+    154|         await addQuestionLinks(db, ARTICLE_A);
+    155|
+    156|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    157|
+    158|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P2: blocks publication when article word nodes are absent
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:172:34
+    170|         await addQuestionLinks(db, ARTICLE_A);
+    171|
+    172|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    173|
+    174|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P3: blocks publication when question objective links are absent
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:188:34
+    186|         await addWordNode(db, ARTICLE_A);
+    187|
+    188|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    189|
+    190|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P4: blocks when one current question has no objective link
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:205:34
+    203|         await addQuestionLinks(db, ARTICLE_A, QUESTION_IDS.slice(0, 2)…
+    204|
+    205|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    206|
+    207|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P5: publishes an article with every link and formats labeled counts
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:220:34
+    218|         await addAllLinks(db, ARTICLE_A);
+    219|
+    220|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    221|
+    222|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P6: publishes only requested article ids
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:238:34
+    236|         await addAllLinks(db, ARTICLE_B);
+    237|
+    238|         const result = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                  ^
+    239|
+    240|         expect(result.publishedIds).toEqual([ARTICLE_A]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P7: repeat publication returns the same result and changes no row
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:252:33
+    250|         await addAllLinks(db, ARTICLE_A);
+    251|
+    252|         const first = await mod.publishNewLessons(db, [ARTICLE_A]);
+       |                                 ^
+    253|         const before = await db.query('SELECT * FROM articles WHERE id…
+    254|         const second = await mod.publishNewLessons(db, [ARTICLE_A]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P8: reports unique requested, linked, published, and blocked counts
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:268:34
+    266|         await addAllLinks(db, ARTICLE_A);
+    267|
+    268|         const result = await mod.publishNewLessons(db, [ARTICLE_A, ART…
+       |                                  ^
+    269|
+    270|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P9: staged articles stay hidden before links exist
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:285:34
+    283|         expect(await articleState(db, ARTICLE_A)).toEqual({ is_publish…
+    284|         expect(await articleState(db, ARTICLE_B)).toEqual({ is_publish…
+    285|         const result = await mod.publishNewLessons(db, [ARTICLE_A, ART…
+       |                                  ^
+    286|
+    287|         expect(result).toMatchObject({ requested: 2, linked: 0, publis…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P10: an empty request reports zero counts and publishes no article
+TypeError: mod.publishNewLessons is not a function
+ ❯ __tests__/inject-publish-last.test.ts:298:34
+    296|         await addAllLinks(db, ARTICLE_A);
+    297|
+    298|         const result = await mod.publishNewLessons(db, []);
+       |                                  ^
+    299|
+    300|         expect(result).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed (10)
+   Start at  00:53:06
+   Duration  15.76s (tests 81%, setup 13%, transform 3%, import 1%, worker 1%)
+
+
+Final targeted exit: 1
+
+Final scratch falsification proof using minimal publisher: /home/daniebo/.cache/tmp/publish-last-proof-1796752427-2143341
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (../../../.cache/tmp/publish-last-proof-1796752427-2143341/dashboard/vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/.cache/tmp/publish-last-proof-1796752427-2143341/dashboard
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  00:53:48
+   Duration  11.76s (tests 99%, transform 1%)
+
+
+Final scratch proof exit: 0
+Scratch removed: /home/daniebo/.cache/tmp/publish-last-proof-1796752427-2143341
+eslint exit: 0
+final eslint exit: 0
+
+Final target: each row asserts the dynamic export is present:
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/Desktop/Workbooks/dashboard
+
+ ❯ __tests__/inject-publish-last.test.ts (10 tests | 10 failed) 24ms
+   ❯ inject-publish-last (rows P1 to P9) (10)
+     × P1: blocks publication when article objectives are absent 19ms
+     × P2: blocks publication when article word nodes are absent 1ms
+     × P3: blocks publication when question objective links are absent 1ms
+     × P4: blocks when one current question has no objective link 1ms
+     × P5: publishes an article with every link and formats labeled counts 1ms
+     × P6: publishes only requested article ids 0ms
+     × P7: repeat publication returns the same result and changes no row 0ms
+     × P8: reports unique requested, linked, published, and blocked counts 0ms
+     × P9: staged articles stay hidden before links exist 0ms
+     × P10: an empty request reports zero counts and publishes no article 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P1: blocks publication when article objectives are absent
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ __tests__/inject-publish-last.test.ts:151:39
+    149|     it('P1: blocks publication when article objectives are absent', as…
+    150|         const mod = (await import('../lib/inject/new-run')) as unknown…
+    151|         expect(mod.publishNewLessons).toBeTypeOf('function');
+       |                                       ^
+    152|         const db = await makeDb();
+    153|         await seedArticle(db, ARTICLE_A);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P2: blocks publication when article word nodes are absent
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ __tests__/inject-publish-last.test.ts:168:39
+    166|     it('P2: blocks publication when article word nodes are absent', as…
+    167|         const mod = (await import('../lib/inject/new-run')) as unknown…
+    168|         expect(mod.publishNewLessons).toBeTypeOf('function');
+       |                                       ^
+    169|         const db = await makeDb();
+    170|         await seedArticle(db, ARTICLE_A);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P3: blocks publication when question objective links are absent
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ __tests__/inject-publish-last.test.ts:185:39
+    183|     it('P3: blocks publication when question objective links are absen…
+    184|         const mod = (await import('../lib/inject/new-run')) as unknown…
+    185|         expect(mod.publishNewLessons).toBeTypeOf('function');
+       |                                       ^
+    186|         const db = await makeDb();
+    187|         await seedArticle(db, ARTICLE_A);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P4: blocks when one current question has no objective link
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ __tests__/inject-publish-last.test.ts:202:39
+    200|     it('P4: blocks when one current question has no objective link', a…
+    201|         const mod = (await import('../lib/inject/new-run')) as unknown…
+    202|         expect(mod.publishNewLessons).toBeTypeOf('function');
+       |                                       ^
+    203|         const db = await makeDb();
+    204|         await seedArticle(db, ARTICLE_A);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P5: publishes an article with every link and formats labeled counts
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ __tests__/inject-publish-last.test.ts:220:39
+    218|     it('P5: publishes an article with every link and formats labeled c…
+    219|         const mod = (await import('../lib/inject/new-run')) as unknown…
+    220|         expect(mod.publishNewLessons).toBeTypeOf('function');
+       |                                       ^
+    221|         const db = await makeDb();
+    222|         await seedArticle(db, ARTICLE_A);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P6: publishes only requested article ids
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ __tests__/inject-publish-last.test.ts:237:39
+    235|     it('P6: publishes only requested article ids', async () => {
+    236|         const mod = (await import('../lib/inject/new-run')) as unknown…
+    237|         expect(mod.publishNewLessons).toBeTypeOf('function');
+       |                                       ^
+    238|         const db = await makeDb();
+    239|         await seedArticle(db, ARTICLE_A);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P7: repeat publication returns the same result and changes no row
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ __tests__/inject-publish-last.test.ts:254:39
+    252|     it('P7: repeat publication returns the same result and changes no …
+    253|         const mod = (await import('../lib/inject/new-run')) as unknown…
+    254|         expect(mod.publishNewLessons).toBeTypeOf('function');
+       |                                       ^
+    255|         const db = await makeDb();
+    256|         await seedArticle(db, ARTICLE_A);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P8: reports unique requested, linked, published, and blocked counts
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ __tests__/inject-publish-last.test.ts:270:39
+    268|     it('P8: reports unique requested, linked, published, and blocked c…
+    269|         const mod = (await import('../lib/inject/new-run')) as unknown…
+    270|         expect(mod.publishNewLessons).toBeTypeOf('function');
+       |                                       ^
+    271|         const db = await makeDb();
+    272|         await seedArticle(db, ARTICLE_A);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P9: staged articles stay hidden before links exist
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ __tests__/inject-publish-last.test.ts:287:39
+    285|     it('P9: staged articles stay hidden before links exist', async () …
+    286|         const mod = (await import('../lib/inject/new-run')) as unknown…
+    287|         expect(mod.publishNewLessons).toBeTypeOf('function');
+       |                                       ^
+    288|         const db = await makeDb();
+    289|         await seedArticle(db, ARTICLE_A);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  __tests__/inject-publish-last.test.ts > inject-publish-last (rows P1 to P9) > P10: an empty request reports zero counts and publishes no article
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ __tests__/inject-publish-last.test.ts:303:39
+    301|     it('P10: an empty request reports zero counts and publishes no art…
+    302|         const mod = (await import('../lib/inject/new-run')) as unknown…
+    303|         expect(mod.publishNewLessons).toBeTypeOf('function');
+       |                                       ^
+    304|         const db = await makeDb();
+    305|         await seedArticle(db, ARTICLE_A);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed (10)
+   Start at  00:56:46
+   Duration  252ms (setup 41%, transform 25%, tests 16%, import 13%, worker 4%)
+
+
+Export-assertion targeted exit: 1
+
+Export-check final scratch proof: /home/daniebo/.cache/tmp/publish-last-proof-1796752630-2224062
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (../../../.cache/tmp/publish-last-proof-1796752630-2224062/dashboard/vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/.cache/tmp/publish-last-proof-1796752630-2224062/dashboard
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  00:57:10
+   Duration  10.96s (tests 99%)
+
+
+Export-check scratch proof exit: 0
+Scratch removed: /home/daniebo/.cache/tmp/publish-last-proof-1796752630-2224062
+export-check final eslint exit: 0
