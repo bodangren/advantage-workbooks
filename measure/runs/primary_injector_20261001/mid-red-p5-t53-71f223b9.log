@@ -35,3 +35,8 @@ M15 spies on fs.renameSync. The second rename, and then the first rename in a se
 Against Green: 1 failed (M15), 14 passed. The failure is the F1 symptom: with the second rename failing, the first package already holds the new bytes.
 Proof it can pass: scratch copy at ~/.cache/tmp/apply-m15-PhM18Q (outside the repo) with a minimal recovery in writeReplaces (restore the original bytes of renamed files, delete staged files, rethrow). The -t M15 run there passes: 1 passed, exit 0. The repo script stays unchanged.
 ESLint exits 0. Facts changed: none.
+Round 5 (finding F7, mutant M-B13): row M16 added at the end of the test file. The 15 rows stay byte-equal, except the M15 tightening from F8 (exit 2 exactly, stderr holds no package text).
+M16 faults the third forward rename, then the first restore rename, then the cleanup of that restore temp file (spies on fs.renameSync and fs.rmSync). It asserts exit 2, original bytes for the packages whose restore succeeded, the line "cannot restore packages: quest-5/l01", no package text in stderr, and no temp file except that package's restore temp.
+Against Green (in heavy-run): 1 failed (M16), 15 passed. The failure is the F7 symptom: stderr is "cleanup failed in test", not the cannot-restore diagnostic.
+Proof it can pass: scratch copy at ~/.cache/tmp/apply-m16-yp7mSR (outside the repo) with a minimal fix (each cleanup in its own try/catch, all restores attempted, then the diagnostic). The -t "M15|M16" run there passes: 2 passed, exit 0. The repo script stays unchanged.
+ESLint exits 0. Facts changed: none.

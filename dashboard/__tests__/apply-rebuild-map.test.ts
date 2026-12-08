@@ -742,9 +742,10 @@ describe('M15: a rename failure leaves every package unchanged (falsified by M-B
         if (calls === failAt) throw new Error('rename failed in test');
         return origRename(...args);
       });
-      const { code } = await runMain(mod, scenarioArgs(s, true));
+      const { code, stderr } = await runMain(mod, scenarioArgs(s, true));
       vi.restoreAllMocks();
-      expect([1, 2], `failAt=${failAt}`).toContain(code);
+      expect(code, `failAt=${failAt}`).toBe(2);
+      expect(stderr, `failAt=${failAt}`).not.toContain('Fixture Title');
       expect(shasOf(s), `failAt=${failAt}`).toEqual(before);
       const found: string[] = [];
       const walk = (dir: string): void => {
@@ -756,6 +757,75 @@ describe('M15: a rename failure leaves every package unchanged (falsified by M-B
       };
       walk(s.contentRoot);
       expect(found.sort(), `failAt=${failAt}`).toEqual([...s.files.values()].sort());
+    }
+  });
+});
+
+// Rule asserted here: every restore is attempted even when a restore or a
+// cleanup step fails. After all attempts, stderr names exactly the packages
+// whose restore failed. A restore temp file may stay only for such a package
+// (its cleanup failed); every other staged or restore file is removed.
+describe('M16: a cleanup error does not stop the other restores (falsified by M-B13)', () => {
+  it('the third forward rename, the first restore rename, and its cleanup fail', async () => {
+    const mod = await loadMod();
+    const s = makeScenario(
+      [
+        { id: 'quest-5/l01', level: 5 },
+        { id: 'quest-5/l02', level: 5 },
+        { id: 'quest-5/l03', level: 5 },
+        { id: 'quest-5/l04', level: 5 },
+      ],
+      [
+        { level: 5, keepId: 'keep-a', package: 'quest-5/l01' },
+        { level: 5, keepId: 'keep-b', package: 'quest-5/l02' },
+        { level: 5, keepId: 'keep-c', package: 'quest-5/l03' },
+        { level: 5, keepId: 'keep-d', package: 'quest-5/l04' },
+      ],
+      [],
+      ['keep-a', 'keep-b', 'keep-c', 'keep-d'],
+    );
+    const before = shasOf(s);
+    const origRename = fs.renameSync;
+    const origRm = fs.rmSync;
+    let renameCalls = 0;
+    vi.spyOn(fs, 'renameSync').mockImplementation((...args: Parameters<typeof origRename>) => {
+      renameCalls += 1;
+      if (renameCalls === 3) throw new Error('forward rename failed in test');
+      if (renameCalls === 4) throw new Error('restore rename failed in test');
+      return origRename(...args);
+    });
+    let rmCalls = 0;
+    vi.spyOn(fs, 'rmSync').mockImplementation((...args: Parameters<typeof origRm>) => {
+      rmCalls += 1;
+      if (rmCalls === 1) throw new Error('cleanup failed in test');
+      return origRm(...args);
+    });
+    const { code, stderr } = await runMain(mod, scenarioArgs(s, true));
+    vi.restoreAllMocks();
+    expect(code).toBe(2);
+    expect(stderr).toContain('cannot restore packages: quest-5/l01');
+    expect(stderr).not.toContain('Fixture Title');
+    expect(stderr).not.toContain('keep-a');
+    expect(shaOf(s.files.get('quest-5/l01') as string)).not.toBe(before.get('quest-5/l01'));
+    for (const id of ['quest-5/l02', 'quest-5/l03', 'quest-5/l04']) {
+      expect(shaOf(s.files.get(id) as string), id).toBe(before.get(id));
+    }
+    const found: string[] = [];
+    const walk = (dir: string): void => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else found.push(full);
+      }
+    };
+    walk(s.contentRoot);
+    const allowed = new Set([
+      ...s.files.values(),
+      `${s.files.get('quest-5/l01') as string}.restore-${process.pid}`,
+    ]);
+    for (const file of found) {
+      expect(allowed.has(file), file).toBe(true);
+      expect(file, file).not.toContain('.tmp-');
     }
   });
 });
