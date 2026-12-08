@@ -6,6 +6,7 @@ import { applyStatements, type Queryable } from './run';
 /**
  * The write path of one lesson into the new database (the monorepo schema): the approval check, the
  * plan, and the write. The script and the local rehearsal both call these functions, so there is one writer.
+ * The publish step at the end of this file runs after the monorepo backfill has filled the link tables.
  */
 
 /** The options of one run. */
@@ -79,4 +80,110 @@ export async function writeNewLesson(
     await applyStatements(client, newStatements(planned.rows, planned.plan, now));
     const diffs = await verifyNew(client, planned.rows);
     return { diffs, ids: { ...planned.rows.ids, contentHash: planned.hash, injectedAt: now.toISOString() } };
+}
+
+// ─── The publish step ───────────────────────────────────────────────────────
+
+/**
+ * The result of `publishNewLessons`: the requested ids, the ones with every link, the ones that are
+ * published, and the ones that stay hidden.
+ */
+export type PublishResult = {
+    requested: number;
+    linked: number;
+    published: number;
+    blocked: number;
+    publishedIds: string[];
+    blockedIds: string[];
+};
+
+/**
+ * The link predicate of one article. The four parts are the four gates of `plan.md`: an article
+ * objective, an article word node, a question objective, and a question objective for every current
+ * question row. The three link tables belong to the monorepo backfill; the injector writes none of
+ * them. The predicate is the SQL of `plan.md`, with the check of the link table added: an article
+ * with no question objective stays hidden.
+ */
+const LINK_ARTICLE_OBJECTIVE = `EXISTS (SELECT 1 FROM "primary_article_objectives" pao WHERE pao."article_id" = "articles"."id")`;
+const LINK_WORD_NODE = `EXISTS (SELECT 1 FROM "primary_article_word_nodes" pawn WHERE pawn."article_id" = "articles"."id")`;
+const LINK_QUESTION_OBJECTIVE = `EXISTS (SELECT 1 FROM "primary_question_objectives" pqo WHERE pqo."article_id" = "articles"."id")`;
+const LINK_EVERY_QUESTION_LINKED = `NOT EXISTS (SELECT 1 FROM (SELECT "id" FROM "multiple_choice_questions" WHERE "article_id" = "articles"."id"
+        UNION ALL SELECT "id" FROM "short_answer_questions" WHERE "article_id" = "articles"."id"
+        UNION ALL SELECT "id" FROM "long_answer_questions" WHERE "article_id" = "articles"."id") q
+        WHERE NOT EXISTS (SELECT 1 FROM "primary_question_objectives" pqoq WHERE pqoq."article_id" = "articles"."id" AND pqoq."question_id" = q."id"))`;
+
+/** The link predicate of one article: all four gates must hold. */
+const LINK_PREDICATE = [LINK_ARTICLE_OBJECTIVE, LINK_WORD_NODE, LINK_QUESTION_OBJECTIVE, LINK_EVERY_QUESTION_LINKED].join(' AND ');
+
+/** The state of one requested article after the publish update. */
+interface PublishState {
+    id: string;
+    is_published: boolean;
+    is_draft: boolean;
+    linked: boolean;
+}
+
+/**
+ * Publishes the requested articles that hold every link, and checks the result. The function runs in
+ * one transaction: it commits on success and rolls back on error. The update carries the link
+ * predicate, so an article whose link disappears cannot be published. The update writes the two
+ * publication columns of `articles` only, and the function writes no link table.
+ * @param db A connected client of the new database.
+ * @param articleIds The article uuids to publish. A repeated id counts once.
+ * @returns The labeled counts and the two id lists. The lists hold the unique ids in the order of the request.
+ * @throws When the check finds a published row without its links or with a wrong state; the transaction is rolled back first.
+ */
+export async function publishNewLessons(db: Queryable, articleIds: readonly string[]): Promise<PublishResult> {
+    const requested = [...new Set(articleIds)];
+    if (requested.length === 0) {
+        return { requested: 0, linked: 0, published: 0, blocked: 0, publishedIds: [], blockedIds: [] };
+    }
+    await db.query('BEGIN');
+    try {
+        const updated = await db.query(
+            `UPDATE "articles" SET "is_published" = true, "is_draft" = false WHERE "id" = ANY($1::uuid[]) AND ${LINK_PREDICATE} RETURNING "id"`,
+            [requested],
+        );
+        const { rows } = await db.query(
+            `SELECT "id", "is_published", "is_draft", (${LINK_PREDICATE}) AS "linked" FROM "articles" WHERE "id" = ANY($1::uuid[])`,
+            [requested],
+        );
+        const state = new Map(rows.map((row: PublishState) => [row.id, row]));
+        const linkedIds = requested.filter((id) => state.get(id)?.linked === true);
+        const publishedIds = requested.filter((id) => {
+            const row = state.get(id);
+            return row?.linked === true && row.is_published === true && row.is_draft === false;
+        });
+        // The check: every row of the update is published and holds its links, and every linked row is published.
+        for (const row of updated.rows as PublishState[]) {
+            const after = state.get(row.id);
+            if (!after || after.linked !== true || after.is_published !== true || after.is_draft !== false) {
+                throw new Error(`Article ${row.id}: the publish update did not leave the article published with its links`);
+            }
+        }
+        for (const id of linkedIds) {
+            if (!publishedIds.includes(id)) throw new Error(`Article ${id}: the publish update left a linked article unpublished`);
+        }
+        await db.query('COMMIT');
+        return {
+            requested: requested.length,
+            linked: linkedIds.length,
+            published: publishedIds.length,
+            blocked: requested.length - publishedIds.length,
+            publishedIds,
+            blockedIds: requested.filter((id) => !publishedIds.includes(id)),
+        };
+    } catch (e) {
+        await db.query('ROLLBACK');
+        throw e;
+    }
+}
+
+/**
+ * The report line of one publish run.
+ * @param r The result of `publishNewLessons`.
+ * @returns The labeled counts of the run.
+ */
+export function formatPublishLine(r: PublishResult): string {
+    return `PUBLISH requested=${r.requested} linked=${r.linked} published=${r.published} blocked=${r.blocked}`;
 }
