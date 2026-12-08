@@ -1,4 +1,5 @@
-# Task 5.8 evidence: dry run of 550 packages, twice, 2026-12-08, HEAD d858bf1c. RESULT: NOT DONE (cmp of the 2 outputs exits 1).
+# Task 5.8 evidence: dry run of 550 packages, twice, 2026-12-08, HEAD 58631ac7. RESULT: PASS.
+# First attempt (HEAD d858bf1c) failed: cmp exit 1, the backup line of 229 replaced packages held the run time; fixed by e0e8a53a (Red D10) and 58631ac7 (Green).
 # counts and checks only; no package text
 run1: exit 0, stderr lines 0
 run2: exit 0, stderr lines 0
@@ -6,15 +7,8 @@ run2: exit 0, stderr lines 0
 SUMMARY packages=550 approved=0 draft=550 workbook=154 bank=396 article_update=229 article_insert=321 rows_update=229 rows_insert=11871 failed=0
 # tail -1 run2
 SUMMARY packages=550 approved=0 draft=550 workbook=154 bank=396 article_update=229 article_insert=321 rows_update=229 rows_insert=11871 failed=0
+# cmp run1 run2 exit: 0
+# output lines: 17113
 # NOT APPROVED lines: 550
 # hits of postgres(ql)://: 0
 # Thai characters (lines): run1 0, run2 0
-/tmp/g57/d1.out /tmp/g57/d2.out differ: byte 2028, line 26
-# cmp run1 run2 exit: 1
-# differing lines: 229 of 17113; all are the backup line of a replaced package
-# first 2 differing pairs:
-<   first: the old objects (when they exist) → gs://primary-app-storage/backup/20261208-103327/
->   first: the old objects (when they exist) → gs://primary-app-storage/backup/20261208-103328/
-<   first: the old objects (when they exist) → gs://primary-app-storage/backup/20261208-103327/
->   first: the old objects (when they exist) → gs://primary-app-storage/backup/20261208-103328/
-# cause: the dry run of a package with an old article (229 of 550) prints the backup path with the run time (gs://.../backup/<yyyymmdd-hhmmss>/). Two runs in different seconds differ in those 229 lines.
