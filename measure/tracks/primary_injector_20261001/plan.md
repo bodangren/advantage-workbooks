@@ -218,16 +218,58 @@ Phase 7 implements the 2026-12-09 decisions. It does not approve content, write 
   Mutants: P1/P-M1; P2/P-M2; P3/P-M3; P4/P-M4; P5/P-M1 to P-M4; P6/P-M5; P7/P-M9; P8/P-M8; P9/P-M7; P10/P-M6.
 - [x] Task 7.4 (Green): implement an explicit publish function and verification in `new-run.ts`; it publishes only the requested articles satisfying all three link gates. Green gate: focused tests, Phase 5 regression set, lint, and tsc pass. Closeout: mutants that publish without article objectives, word nodes, question links, all question rows linked, or correct ids are caught. Risk: critical. Owner: Green. 01d5cea
   Green evidence (01d5cea): the focused Red file of Task 7.3 exits 0 (10 passed, 0 failed, 0 skipped); the focused file of Task 7.1 exits 0 (10 passed); the Phase 5 regression set exits 0 (10 files, 131 tests); eslint exits 0 on `lib/inject/new-run.ts`; `tsc --noEmit` exits 0 in heavy-run; the mutants P-M1 to P-M9 each fail their named row and P-M10 fails no row (file `measure/runs/primary_injector_20261001/green-7-4-mutants-01d5cea7.txt`); the publish update carries the four link gates of `plan.md` and writes the two publication columns only; the function runs in one transaction and writes no link table; log `measure/runs/primary_injector_20261001/jr-green-p7-t74-fbcb3e76.log`.
-- [ ] Task 7.5 (Green, run): rerun Tasks 5.8 and 5.9 on the new code. Task 5.8's `SUMMARY` remains byte-equal. Task 5.9's original four lines remain byte-equal; add the preservation and publish count lines named above in a new dated report. Rehearsal seeds 271 old articles with non-NULL values; 229 replaced articles retain all five values; all 229 are staged unpublished; seeded link rows permit publish, and all requested articles publish only after links. Gate: deterministic dry-run output; rehearsal exits 0 with exact labeled counts; no Thai or database URL. Closeout: compare captured output to every expected labeled integer, not a digit-only match. Risk: high. Owner: Green.
+- [ ] Task 7.4a (Red): append P11 to `dashboard/__tests__/inject-publish-last.test.ts`. Risk: critical. Owner: Red.
+  Test several linked articles. Make a later UPDATE fail through a Queryable wrapper or rejecting trigger.
+  Assert the call throws and publishes no article in the batch. Retry cleanly and assert all articles publish.
+  Keep P1-P10 byte-equal. P11 must pass on Green and fail on scratch mutant P-M10.
+  Gate command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/inject-publish-last.test.ts'`.
+  Done when 11 tests pass on the repository and P11 fails on scratch P-M10.
+- [ ] Task 7.4b (Red): append H9-H14 and add link-table DDL. Risk: high. Owner: Red.
+  Add DDL to `dashboard/lib/inject/rehearsal-schema.sql`. Copy it read-only from `packages/db/src/schema/primary-mastery.ts` and migration `0070_primary_objective_tags.sql`.
+  Add rows to `dashboard/__tests__/rehearse-inject-new.test.ts`. Keep H1-H8 byte-equal; no existing row asserts full report order.
+  H9 checks all three tables, required columns, and article foreign keys. H10 seeds valid users and five non-NULL values on 271 old articles.
+  H11 computes preservation counts from database values after pass 1. It checks 229 replaced articles remain staged before publish.
+  H12 seeds article and word links for every article. It seeds question links for every current question and checks publication of all 550.
+  H13 checks the original marker and four Task 5.9 lines stay byte-equal and first. It then checks PRESERVED followed by PUBLISH.
+  H14 omits one article's link seed. It expects `PUBLISH requested=550 linked=549 published=549 blocked=1` and a nonzero rehearsal result.
+  Gate command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/rehearse-inject-new.test.ts -t "H(9|10|11|12|13|14)\b"'`.
+  H9 is a passing schema pin. H10-H14 fail against current behavior. Require zero skips and passing lint.
+- [ ] Task 7.4c (Green): wire link seeding and publication into the rehearsal. Risk: high. Owner: Green.
+  Change `dashboard/lib/inject/rehearse.ts` and `dashboard/scripts/rehearse-inject-new.ts`. Do not change tests or schema.
+  Seed all three link tables for every article and current question. Call `publishNewLessons` after link seeding.
+  Compute PRESERVED counts from database values after pass 1. Count staged replaced articles before publication.
+  Append PRESERVED and formatted PUBLISH after the original Task 5.9 lines. A missing link adds one problem and returns exit 1.
+  Gate command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/rehearse-inject-new.test.ts -t "H(1|2|3|4|5|6|8|9|10|11|12|13|14)\b"'`.
+  Done when targeted tests pass with no skips; Phase 5 regression tests, lint, and tsc pass; R-M1 to R-M12 are caught.
+- [ ] Task 7.5 (Green, run): after 7.4c, rerun Tasks 5.8 and 5.9. Risk: high. Owner: Green.
+  Do not change product code, tests, or schema. Save new dated evidence files.
+  Keep Task 5.8's SUMMARY and Task 5.9's original four lines byte-equal.
+  Append `PRESERVED replaced=229 sub_genre=229 words=229 topic=229 author_id=229 is_public=229 staged_unpublished=229`.
+  Append `PUBLISH requested=550 linked=550 published=550 blocked=0` after PRESERVED.
+  Done when the dry run is deterministic, rehearsal exits 0, lines and counts match, and output contains no Thai or database URL.
 - [ ] Task 7.6 (Review, one pass): choose a model family other than Red and Green. Blocking only for a wrong written row, a wrong deleted row, a wrong package edit, a wrong refusal, or a wrongly published article. Security review applies to network isolation, secrets, and publish gating; UX/API review applies to the publish API contract; adversarial testing applies through mutants; browser review does not apply because no UI changes. Gate: review file reports 0 blockers or each blocker has a falsifiable fix. Risk: high. Owner: Review.
-- [ ] Task 7.7 (Acceptance): run focused Green tests, regression tests, PROJECT_TESTS once, lint, tsc, closed-file-list check, no-Thai and no-URL checks, and compare the Task 7.5 evidence lines. All Vitest and tsc commands use the heavy-run wrapper. Red files may be intentionally red only between Tasks 7.1 and 7.2, and 7.3 and 7.4; do not run the aggregate suite then. Gate: all final tests pass with 0 skips and the closed list contains no unexpected path. Risk: critical. Owner: Acceptance.
+- [ ] Task 7.7 (Acceptance): run focused Green tests, regression tests, PROJECT_TESTS once, lint, and tsc. Risk: critical. Owner: Acceptance.
+  Check the closed file list, Thai and URL scans, and Task 7.5 evidence. Use heavy-run for all Vitest and tsc commands.
+  Do not run PROJECT_TESTS while Task 7.4b is intentionally red. Require all final tests to pass with zero skips.
 - [ ] Task 7.8 (Green, docs and memory): update the approved Measure documentation and memory with the write-preservation and publish-last contract. Keep each memory file at or below 50 lines. Gate: files meet line and zero-Thai checks; plan claims match captured evidence. Risk: low. Owner: Green.
+
+Order of work: Tasks 7.4a, 7.4b, 7.4c, 7.5, 7.6, 7.7, and 7.8 in that order. Task 7.5 starts only after Task 7.4c.
+
+Phase 7 closed file list (checked at acceptance):
+
+- `dashboard/lib/inject/new-db.ts`, `dashboard/lib/inject/new-run.ts`, `dashboard/lib/inject/rehearse.ts`
+- `dashboard/scripts/rehearse-inject-new.ts`, `dashboard/lib/inject/rehearsal-schema.sql`
+- `dashboard/__tests__/inject-new-db.test.ts`, `dashboard/__tests__/inject-preserve-update.test.ts`
+- `dashboard/__tests__/inject-publish-last.test.ts`, `dashboard/__tests__/rehearse-inject-new.test.ts`
+- This track's `plan.md`, `test-strategy.md`, and Phase 7 evidence under `measure/runs/primary_injector_20261001/`
+
+No content package changes belong to Phase 7.
 
 **Routing and phase gates**
 
 The orchestrator runs `ra-quota pick red` and `ra-quota pick green`, then starts each role on exactly the printed route. No metered DeepSeek or Xiaomi route runs without Daniel's approval; the free Tinsel route is gone. A non-Claude role does not read `content/` or `docs/content-plans/`. Each phase task uses its role's actual starting SHA in `--changed`; every vitest and tsc command uses the heavy-run wrapper. `PROJECT_TESTS` runs once at acceptance, not while either Red pair is intentionally red.
 
-The orchestrator captures the immutable `phase_base_sha=$(git rev-parse HEAD)` immediately after the commit whose subject starts `measure(strategy): primary injector phase 7`, before dispatching Task 7.0 or any Phase 7 role. Do not embed a pre-commit SHA in this strategy.
+The orchestrator captured the immutable `phase_base_sha` after the initial Phase 7 strategy commit and before dispatching Task 7.0. Later strategy corrections do not reset that phase base. Each later role uses its own start SHA for `--changed`. Do not embed a pre-commit SHA in this strategy.
 
 **Anti-pattern coverage and falsification**
 
