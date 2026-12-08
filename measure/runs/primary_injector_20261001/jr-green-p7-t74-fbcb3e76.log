@@ -1,0 +1,58 @@
+Green · P7 T7.4 · primary_injector (Task 7.4, implementation)
+
+Base and scope:
+- phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078. role_base_sha: fbcb3e760fa6b6479fb3ac3e42b4a83956370c6c (verified with git rev-parse HEAD at the start). The Red commits of this pair, 434a698b and 9f283736, sit inside phase_base_sha..HEAD. The Red commit a6f13574 of Task 7.1 and the Green commit 646700fb of Task 7.2 sit inside that range too.
+- The route was a non-Claude one (MiniMax-M3.1-Flash). This role read no file under content/ or docs/content-plans/, and it read no shared fixture and no checks.ts. It did not run the CLI on a real package.
+- No production database was opened. No database URL was read, printed, or written. The dry run of the 550 packages and the rehearsal belong to Task 7.5; this task did not run them.
+- The committed Red test file and the SQL fixture were not edited. The rehearsal file `dashboard/lib/inject/rehearse.ts` was not edited; Task 7.5 wires it.
+
+The change (one file: dashboard/lib/inject/new-run.ts):
+- The new type `PublishResult` holds the four labeled counts and the two id lists.
+- The new function `publishNewLessons(db, articleIds)` publishes the requested articles that hold every link. It returns the counts of one run. A repeated id counts once, and an unknown id counts as requested and blocked.
+- The new function `formatPublishLine(r)` returns the line `PUBLISH requested=<n> linked=<n> published=<n> blocked=<n>`.
+- The link predicate has four parts, in the constants LINK_ARTICLE_OBJECTIVE, LINK_WORD_NODE, LINK_QUESTION_OBJECTIVE, and LINK_EVERY_QUESTION_LINKED: an article objective, an article word node, a question objective, and a question objective for every current question row. The three link tables belong to the monorepo backfill; the injector writes none of them.
+- The publish update carries the whole predicate, so a link that disappears cannot publish the article. It writes `is_published=true` and `is_draft=false` only, and it never writes the update time.
+- The function runs in one transaction: it commits on success and rolls back on error. An empty request returns the four zero counts and runs no update.
+- The check after the update reads the state of every requested article with the same predicate. It throws when a row of the update is not published with its links, and when a linked article stays unpublished. The throw rolls the transaction back.
+- The function reads no environment variable and opens no network connection.
+
+The gates (each in one heavy-run, exit 0):
+1. Focused Red file of Task 7.3: `cd dashboard && CI=true npx vitest run __tests__/inject-publish-last.test.ts`
+   Test Files 1 passed (1); Tests 10 passed (10); exit 0.
+2. Focused file of Task 7.1: `cd dashboard && CI=true npx vitest run __tests__/inject-preserve-update.test.ts`
+   Test Files 1 passed (1); Tests 10 passed (10); exit 0.
+3. Phase 5 regression set: `cd dashboard && CI=true npx vitest run __tests__/inject-new-db.test.ts __tests__/inject-integration.test.ts __tests__/inject-legacy.test.ts __tests__/inject-sql.test.ts __tests__/inject-gcloud-retry.test.ts __tests__/rebuild-map.test.ts __tests__/inject-new-run.test.ts __tests__/apply-rebuild-map.test.ts __tests__/inject-dry-run.test.ts __tests__/rehearse-inject-new.test.ts`
+   Test Files 10 passed (10); Tests 131 passed (131); exit 0.
+4. Lint: `cd dashboard && npx eslint lib/inject/new-run.ts` exit 0.
+5. Types: `cd dashboard && npx tsc --noEmit` in heavy-run, exit 0, no output.
+
+The mutants (10, one heavy-run, the scratch copy outside the repository):
+- The scratch copy is at ~/.cache/tmp/green-7-4-mutants-01d5cea7/repo. The driver script and the table of mutations are outside the repository.
+- The control run of the clean copy exited 0 with 10 passed.
+- P-M1 to P-M9 each exited 1 on their named row. The file `measure/runs/primary_injector_20261001/green-7-4-mutants-01d5cea7.txt` names the row of each mutant.
+- P-M10 (no transaction) exits 0: no row of the Red file catches it. The missing row is a row that makes the publish update fail and checks that the article stays unpublished.
+
+Deviations and points for the next roles:
+- The predicate of `plan.md` has three parts. This implementation adds a fourth: the article needs a row in `primary_question_objectives`. The plan text says that the three link tables must hold rows, and the strategy names the three link classes. Without the fourth part an article with no question row and no question objective would be published. The two mutants of the question links stay apart: P-M3 drops the whole question condition and P-M4 drops the per-question anti-join.
+- The plan of Task 7.3 names the row P5 for the mutants P-M1 to P-M4. The row P5 is the positive row: it passes under those four mutations, because an article with every link stays published. Each of the four mutants fails its own row (P1 to P4). The mutant file names the row that caught each mutant.
+- `verifyNew` compares the staged state, so a verify run after the publish step reports the published state as a difference. The publish check of this task reads the published state and the predicate.
+- Task 7.5 must call `publishNewLessons` after the rehearsal seeds the three link tables, and it must print the line of `formatPublishLine`. The rehearsal schema file holds no link table yet, so the rehearsal needs those three tables before the publish step runs.
+
+Commits:
+- The implementation sits in the commit with subject "feat(inject): explicit publish step gated on the link rows (track_id: primary_injector_20261001)".
+- This log, the mutant file, and the plan line sit in the commit with subject "measure(plan): Task 7.4 Green evidence (track_id: primary_injector_20261001)".
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: primary_injector_20261001
+phase: Phase 7: Preserve update values and publish only after links
+commits: 01d5cea (the implementation of dashboard/lib/inject/new-run.ts); the plan evidence commit has the subject "measure(plan): Task 7.4 Green evidence (track_id: primary_injector_20261001)". phase_base_sha 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078; role_base_sha fbcb3e760fa6b6479fb3ac3e42b4a83956370c6c; the final Green head is the commit that carries this log
+tests_run: the focused file of Task 7.3 exits 0 (10 passed, 0 failed, 0 skipped); the focused file of Task 7.1 exits 0 (10 passed); the Phase 5 regression set exits 0 (10 files, 131 tests); eslint exits 0 on lib/inject/new-run.ts; tsc --noEmit exits 0 in heavy-run
+files_changed: dashboard/lib/inject/new-run.ts, measure/runs/primary_injector_20261001/green-7-4-mutants-01d5cea7.txt, measure/runs/primary_injector_20261001/jr-green-p7-t74-fbcb3e76.log, measure/tracks/primary_injector_20261001/plan.md (the Task 7.4 line only)
+plan_updates: Task 7.4 [x] with the commit SHA 01d5cea and the counts
+known_failures: the mutant P-M10 (no transaction) fails no row of the Red file; the missing row is named in the mutant file
+handoff: Task 7.4 is closed with the SHA in the plan line. The file `dashboard/lib/inject/new-run.ts` exports `publishNewLessons(db, articleIds)` and `formatPublishLine(result)`. The publish update carries the four link gates and writes the two publication columns only. The function runs in one transaction, writes no link table, and reads no environment variable. The 9 mutants P-M1 to P-M9 each fail their named row; P-M10 fails no row and the missing row is named (file `measure/runs/primary_injector_20261001/green-7-4-mutants-01d5cea7.txt`). Task 7.5 calls `publishNewLessons` in the rehearsal after it seeds the three link tables, and it prints the line of `formatPublishLine`. Facts changed: none.
+END_MEASURE_AGENT_RESULT

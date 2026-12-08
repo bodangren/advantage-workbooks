@@ -1,0 +1,26 @@
+P-M1 caught by P1 (exit 1)
+P-M2 caught by P2 (exit 1)
+P-M3 caught by P3 (exit 1)
+P-M4 caught by P4 (exit 1)
+P-M5 caught by P6 (exit 1)
+P-M6 caught by P10 (exit 1)
+P-M7 caught by P9 (exit 1)
+P-M8 caught by P8 (exit 1)
+P-M9 caught by P7 (exit 1)
+P-M10 caught by no row (exit 0); the missing row: a row that makes the publish update fail and checks that the article stays unpublished
+
+The scratch copy is at ~/.cache/tmp/green-7-4-mutants-01d5cea7/repo, outside the repository. The driver script and the table of mutations are outside the repository too. Every mutant run used the whole file dashboard/__tests__/inject-publish-last.test.ts: 10 tests, 0 skipped. The control run of the clean copy exited 0 with 10 passed. Every failure of a caught mutant is a value assertion, not a load error.
+
+The mutants and the rows that catch them:
+- P-M1: the link predicate loses the article objective. P1 fails (linked 1 instead of 0). P4 and P8 fail too.
+- P-M2: the link predicate loses the article word node. P2 fails (linked 1 instead of 0).
+- P-M3: the link predicate loses the question objective and the per-question check. P3 fails (linked 1 instead of 0) and P4 fails too.
+- P-M4: the link predicate loses the per-question anti-join. P4 fails (linked 1 instead of 0).
+- P-M5: the update has no id filter, so it publishes every linked article. P6 fails (the unrequested article B is published).
+- P-M6: an empty request publishes every article instead of returning zero counts. P10 fails (requested 1 instead of 0).
+- P-M7: the update ignores the link predicate and publishes every requested article. P9 fails, and P1, P2, P3, P4, and P8 fail too.
+- P-M8: the result reports the requested ids as published, with no database check. P8 fails (published 3 instead of 1), and P1, P2, P3, P4, and P9 fail too.
+- P-M9: the update writes the update time, so a repeated call changes the row. P7 fails (the row after the second call differs from the row before it).
+- P-M10: the function runs without a transaction. No row of the Red file fails: every row reads the result and the row state, and no row makes the update fail. A row that fails the update and checks that the article stays unpublished is missing from the Red file.
+
+The plan of Task 7.3 names the mutants P1/P-M1, P2/P-M2, P3/P-M3, P4/P-M4, P5/P-M1 to P-M4, P6/P-M5, P7/P-M9, P8/P-M8, P9/P-M7, and P10/P-M6. Each mutant P-M1 to P-M9 fails its named row. The row P5 is the positive row: it passes with every mutant P-M1 to P-M4, because an article with every link stays published under those four mutations.
