@@ -185,11 +185,25 @@ interface RunState {
     backupId?: string;
 }
 
+/** The counts of one planned package in a dry run (the `SUMMARY` line adds them). */
+interface DryStats {
+    approved: boolean;
+    role: string;
+    articleUpdate: number;
+    articleInsert: number;
+    rowsUpdate: number;
+    rowsInsert: number;
+}
+
+/** The id of an insert row in a dry run: a fixed text, so two runs print the same lines. */
+const DRY_RUN_NEW_ID = '<new uuid>';
+
 /**
  * Injects one package into the new database (monorepo schema).
+ * @param stats Receives the counts of the package in a dry run.
  * @returns 0 when the lesson is written and verified (or skipped as unchanged), 1 otherwise.
  */
-async function injectNew(opts: Options, state: RunState, file: string, now: Date): Promise<number> {
+async function injectNew(opts: Options, state: RunState, file: string, now: Date, stats?: DryStats[]): Promise<number> {
     const root = path.dirname(path.dirname(file));
     const book = path.basename(path.dirname(file));
     const lesson = path.basename(file, '.json');
@@ -207,7 +221,7 @@ async function injectNew(opts: Options, state: RunState, file: string, now: Date
     const input = { legacyArticleId, legacy: pkg.db.legacy, current: known, bank };
 
     // The checks and the dry run need no database: legacy ids count as mapped.
-    let plan = planIds(input, new Map(), { dryRun: true });
+    let plan = planIds(input, new Map(), opts.dryRun ? { dryRun: true, newId: () => DRY_RUN_NEW_ID } : { dryRun: true });
     let rows: ReturnType<typeof newRows>;
     try {
         rows = newRows(pkg, plan, now);
@@ -254,6 +268,9 @@ async function injectNew(opts: Options, state: RunState, file: string, now: Date
         for (const o of objects) console.log(`  ${o.from} → gs://${opts.bucket}/${o.to}${o.png ? ' (as PNG)' : ''}`);
         if (tutor) console.log(`  ${tutor.uploads.length} Tutor clips and manifest.json → gs://${opts.tutorBucket}/articles/${plan.key}/`);
         if (opts.showSql) for (const s of newStatements(rows, plan, now)) console.log(`  ${s.text}`);
+        const all = [plan.article, ...Object.values(plan.mcq), ...Object.values(plan.saq), ...Object.values(plan.laq), plan.flashcard];
+        const rowsUpdate = all.filter((x) => x.action === 'update').length;
+        stats?.push({ approved, role: pkg.meta.role, articleUpdate: plan.article.action === 'update' ? 1 : 0, articleInsert: plan.article.action === 'insert' ? 1 : 0, rowsUpdate, rowsInsert: all.length - rowsUpdate });
         return 0;
     }
     const notApproved = () => {
@@ -314,6 +331,30 @@ async function injectNew(opts: Options, state: RunState, file: string, now: Date
     return 0;
 }
 
+/**
+ * The last line of a `--target new --dry-run`: the counts of the packages given.
+ * @param packages The count of files given.
+ * @param stats One entry for each package that gave a plan.
+ * @param failed The count of files that gave no plan.
+ * @returns The `SUMMARY` line.
+ */
+function summaryLine(packages: number, stats: DryStats[], failed: number): string {
+    const count = (test: (s: DryStats) => boolean) => stats.filter(test).length;
+    const sum = (pick: (s: DryStats) => number) => stats.reduce((n, s) => n + pick(s), 0);
+    return [
+        `SUMMARY packages=${packages}`,
+        `approved=${count((s) => s.approved)}`,
+        `draft=${count((s) => !s.approved)}`,
+        `workbook=${count((s) => s.role !== 'bank')}`,
+        `bank=${count((s) => s.role === 'bank')}`,
+        `article_update=${sum((s) => s.articleUpdate)}`,
+        `article_insert=${sum((s) => s.articleInsert)}`,
+        `rows_update=${sum((s) => s.rowsUpdate)}`,
+        `rows_insert=${sum((s) => s.rowsInsert)}`,
+        `failed=${failed}`,
+    ].join(' ');
+}
+
 async function main(argv: string[]): Promise<number> {
     const opts = parseArgs(argv);
     if (typeof opts === 'number') return opts;
@@ -322,10 +363,11 @@ async function main(argv: string[]): Promise<number> {
     let backupId: string | undefined;
     let failed = 0;
     const state: RunState = {};
+    const stats: DryStats[] = [];
     try {
         for (const file of opts.files) {
             if (opts.target === 'new') {
-                failed += await injectNew(opts, state, file, now);
+                failed += await injectNew(opts, state, file, now, stats);
                 continue;
             }
             const root = path.dirname(path.dirname(file));
@@ -425,6 +467,7 @@ async function main(argv: string[]): Promise<number> {
         await client?.end();
         await state.client?.end();
     }
+    if (opts.target === 'new' && opts.dryRun) console.log(summaryLine(opts.files.length, stats, failed));
     return failed ? 1 : 0;
 }
 
