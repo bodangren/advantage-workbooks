@@ -1,0 +1,39 @@
+# Phase acceptance P7 - track primary_injector_20261001 - audited HEAD e08571f7760319b4d13d0659be5c851ab70e7de6
+
+Verdict: PASS. 0 blockers. Task 7.7 acceptance of Phase 7 ran on HEAD e08571f7 (phase base 2cf4f947).
+
+Commands and exit codes:
+
+1. Closed file list: `git diff --name-only 2cf4f947..e08571f7` lists 35 files; filtered against the plan.md:265-272 closed list the outside-count is 0. (Review A F1 fixed: the five docs/memory files are in the list now.)
+2. No-Thai and no-URL on added lines of the phase diff: 0 and 0.
+3. `rg -n 'measure/tracks'` on the 4 Phase 7 test files: no hits (exit 1).
+4. `git status --porcelain -- content` 0 lines (start and end); phase content diff empty.
+5. Task 7.5 evidence: SUMMARY byte-equal to Task 5.8 (1 unique line across both files); rehearsal head -5 byte-equal to Task 5.9 (diff exit 0); PRESERVED and PUBLISH lines match plan line 207 exactly (grep -F -x, 1 each); 7 lines total.
+6. Focused Green tests, heavy-run, DB variables unset: exit 0, 5 files, 60 tests, 0 failed, 0 skipped (preserve-update 10, publish-last 11, rehearse 14 among them).
+7. Phase 5 regression set, heavy-run, DB variables unset: exit 0, 10 files, 137 tests, 0 failed, 0 skipped.
+8. Phase 6 files, heavy-run: exit 0, 2 files, 31 tests, 0 failed, 0 skipped.
+9. PROJECT_TESTS, one heavy-run, pipefail: exit 0, 265 files, 4799 tests, 0 failed, 0 skipped; failure baseline empty (Phase 6 baseline 263 files / 4772 tests; delta = 2 new Phase 7 files + 6 H rows). No baseline comparison run needed.
+10. PROJECT_LINT: eslint on the 8 changed .ts files exit 0.
+11. PROJECT_CHECKS: tsc --noEmit through heavy-run exit 0.
+12. Plan board: Tasks 7.0-7.6 and 7.8 [x] with 7-character SHAs (all resolve); Task 7.7 [ ] (this acceptance); no [~] marker; the [b] lines of Phase 5 and 6 unchanged and none closed.
+13. Review A PASS at e9dcf1ae (0 blockers, F1-F7 nonblocking); `git diff e9dcf1ae..e08571f7 --name-only` lists 4 measure/ files only.
+14. No push: `git branch -r --contains` empty for e08571f7 and 2cf4f947.
+15. HEAD e08571f7 confirmed unchanged at the end; both artifacts hold 0 Thai characters and 0 database URLs.
+
+Nonblocking notes carried into the JSON: F2-F7 (Review A) and F8 (this acceptance: Task 7.4c names rehearse-inject-new.ts, but only rehearse.ts changed in Phase 7; the file last changed at 964c2f13 in Phase 5; record drift only).
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-phase-acceptance
+status: complete
+track: primary_injector_20261001
+phase: Phase 7: Preserve update values and publish only after links
+commits: none (gate-only; audited HEAD e08571f7760319b4d13d0659be5c851ab70e7de6 confirmed unchanged at the end)
+tests_run: focused Green 5 files/60 tests exit 0; Phase 5 regression 10 files/137 tests exit 0; Phase 6 files 2 files/31 tests exit 0; PROJECT_TESTS one heavy-run 265 files/4799 tests exit 0 with 0 failed and 0 skipped; PROJECT_LINT eslint 8 files exit 0; PROJECT_CHECKS tsc --noEmit exit 0; all vitest and tsc through heavy-run with LEGACY_DATABASE_URL, NEW_DATABASE_URL, PRIMARY_V2_DATABASE_URL unset
+files_changed: measure/runs/primary_injector_20261001/phase-acceptance-p7-e08571f7.json, measure/runs/primary_injector_20261001/phase-acceptance-p7-e08571f7.log (both artifacts only)
+plan_updates: Task 7.7 stays [ ] for the orchestrator to close with this result; no plan or registry edit
+known_failures: none
+handoff: Phase 7 acceptance PASS at e08571f7760319b4d13d0659be5c851ab70e7de6 with 0 blockers. Review A nonblocking items F2-F7 and one new note F8 are recorded in the JSON as nonblocking findings; none blocks. The real publish step stays behind the [b] waits (deferred:reading-advantage-monorepo, deferred:thai, deferred:deletion, deferred:advantage-pr), none closed.
+dispositions: none
+END_MEASURE_AGENT_RESULT

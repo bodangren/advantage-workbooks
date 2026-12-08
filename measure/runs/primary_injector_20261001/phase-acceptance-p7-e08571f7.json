@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 7: Preserve update values and publish only after links",
+  "phase_base_sha": "2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078",
+  "baseline_sha": "2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078",
+  "role_base_sha": "e08571f7760319b4d13d0659be5c851ab70e7de6",
+  "audited_head_sha": "e08571f7760319b4d13d0659be5c851ab70e7de6",
+  "status": "pass",
+  "summary": "Phase 7 acceptance PASS at e08571f7760319b4d13d0659be5c851ab70e7de6. Every Task 7.0-7.8 deliverable is [x] with evidence and Task 7.7 is this acceptance. The closed file list holds (0 lines outside it in the 35-file phase diff), added lines hold 0 Thai characters and 0 database URLs, the 4 Phase 7 test files hold 0 measure/tracks hits, and no content package or approval value changed. The focused Green tests (5 files, 60 tests), the Phase 5 regression set (10 files, 137 tests), and the Phase 6 files (2 files, 31 tests) exit 0 with the database URL variables unset and 0 skips; PROJECT_TESTS exits 0 in one heavy-run (265 files, 4799 tests, 0 failed, 0 skipped, empty failure baseline); PROJECT_LINT exits 0 on the 8 changed .ts files; PROJECT_CHECKS (tsc --noEmit) exits 0 through heavy-run. Task 7.5 evidence is byte-equal as claimed: the SUMMARY line matches Task 5.8, the five original rehearsal lines match Task 5.9, and the PRESERVED and PUBLISH lines match plan line 207 with every labeled integer. Review A is PASS at e9dcf1ae and only measure/ files changed after it; no remote branch holds a track commit. 0 blockers.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F2 [Nit] new-db.ts (Review A note, recorded): verifyNew compares the staged is_published=false and is_draft=true state, so a read-only verify of an already-published article before the Phase 7 write reports two state diffs until the write stages it; the plan runs verify after the write, so no delivered behavior is wrong.",
+    "F3 [Nit] legacy.ts (Review A note, recorded): the legacy target still writes is_published=true and is_draft=false; the new target does not use it and the legacy path is out of Phase 7 scope.",
+    "F4 [Nit] logs (Review A note, recorded): the Task 7.4c, 7.5 and 7.8 Green logs and the two Task 7.3 Red logs lack the canonical Agent Result Block fields; record/gate risk with no product impact.",
+    "F5 [Nit] new-run.ts (Review A note, recorded): the publish predicate adds a fourth article-level primary_question_objectives EXISTS beyond the SQL of plan.md:204 and the three-link wording of test-strategy.md; every one of the 550 articles has question rows, so the extra gate causes no wrong refusal in the delivered set.",
+    "F6 [Nit] test-strategy.md (Review A note, recorded): the strategy row names say U1-U7 and P1-P9 while the files hold U1-U10 and P1-P11; record drift only.",
+    "F7 [Nit] inject-publish-last.test.ts (Review A note, recorded): P11 fails the verification SELECT through the Queryable wrapper, not a later UPDATE as the Task 7.4a text says; it still proves full-batch rollback and a clean retry.",
+    "F8 [Nit] plan (this acceptance): the Task 7.4c text says it changes dashboard/lib/inject/rehearse.ts and dashboard/scripts/rehearse-inject-new.ts, but git log shows rehearse-inject-new.ts last changed at 964c2f13 (Phase 5); Phase 7 changed only rehearse.ts. The closed list covers both files, lint on the unchanged file is trivially clean, and all behavior evidence comes from the rehearsal run; record drift only."
+  ],
+  "evidence": [
+    "git rev-parse HEAD = e08571f7760319b4d13d0659be5c851ab70e7de6 at start and at the end; equals role_base_sha and audited_head_sha; phase_base_sha 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078; no other role worked (HEAD never moved).",
+    "Closed file list: git diff --name-only 2cf4f947..e08571f7 lists 35 files, all inside the Phase 7 closed file list of plan.md:265-272; the filtered outside-count is 0. Review A finding F1 (five omitted files) is fixed in the plan: docs/content-plans/primary-db-field-map.md, measure/tech-debt.md, measure/tech-debt-archive.md, measure/lessons-learned.md, measure/lessons-learned-archive.md are now in the list.",
+    "Thai scan: the added lines of the phase diff hold 0 hits of the Thai range; the database URL scan on the added lines holds 0 hits of postgres(ql)?://.",
+    "A9 scan: rg -n 'measure/tracks' on dashboard/__tests__/inject-new-db.test.ts, inject-preserve-update.test.ts, inject-publish-last.test.ts, rehearse-inject-new.test.ts has 0 hits (exit 1).",
+    "Content: git status --porcelain -- content prints 0 lines at start and at the end; git diff 2cf4f947..e08571f7 --name-only -- content is empty; no package and no approval value changed.",
+    "Task 7.5 dry run evidence (inject-dry-run-new-levels-5-9-p7-20261209.txt): run1 and run2 exit 0, stderr 0, cmp exit 0, 17113 output lines, NOT APPROVED 550, 0 URL hits, 0 Thai lines; the SUMMARY line is byte-equal to the Task 5.8 SUMMARY (one unique line across the 20261208 and 20261209 files): packages=550 approved=0 draft=550 workbook=154 bank=396 article_update=229 article_insert=321 rows_update=229 rows_insert=11871 failed=0.",
+    "Task 7.5 rehearsal evidence (rehearsal-new-levels-5-9-p7-20261209.txt): head -5 is byte-equal to the Task 5.9 file rehearsal-new-levels-5-9-20261208.txt (diff exit 0); PRESERVED replaced=229 sub_genre=229 words=229 topic=229 author_id=229 is_public=229 staged_unpublished=229 and PUBLISH requested=550 linked=550 published=550 blocked=0 each match plan line 207 exactly (1 exact match each); the file holds exactly 7 lines.",
+    "Plan board: Tasks 7.0-7.6 and 7.8 are [x] with 7-character SHAs that all resolve (fa7f3d4 a6f1357 646700f 434a698 01d5cea 6120eb7 7ff817d 62c437e c26eafd 1980b10 301216d) and each carries evidence; Task 7.7 is [ ] and is this acceptance; the plan holds no [~] task marker; Task 7.4b is no longer intentionally red (Green-ed by 7.4c).",
+    "The [b] lines of Phase 5 (plan.md:107-113) and Phase 6 (plan.md:174-182) are unchanged in the phase diff and none is closed; Task 7.5 commit c26eafd touched only 3 measure/runs evidence files.",
+    "Review A: review-a-p7-e9dcf1ae.json reports PASS, 0 blockers, F1-F7 nonblocking, at audited_head e9dcf1ae8241a606ea49c19c8ccc98408c5ec9bf; git diff e9dcf1ae..e08571f7 --name-only lists 4 measure/ files only (review-a-p7 json+log, jr-green-p7-t76-records.log, plan.md), so no code or test file changed after the review.",
+    "No push: git branch -r --contains on e08571f7 and on 2cf4f947 returns empty against origin.",
+    "Focused Green tests through heavy-run with LEGACY_DATABASE_URL, NEW_DATABASE_URL and PRIMARY_V2_DATABASE_URL unset: exit 0, 5 files passed (inject-preserve-update, inject-publish-last, rehearse-inject-new, inject-dry-run, inject-new-run), 60 tests passed, 0 failed, 0 skipped; inject-preserve-update holds 10, inject-publish-last 11, rehearse-inject-new 14 as the brief requires.",
+    "Phase 5 regression set through heavy-run, DB variables unset: exit 0, 10 files passed (inject-new-db, inject-integration, inject-legacy, inject-sql, inject-gcloud-retry, rebuild-map, inject-new-run, apply-rebuild-map, inject-dry-run, rehearse-inject-new), 137 tests passed, 0 failed, 0 skipped; matches the Task 7.4c claim of 137.",
+    "Phase 6 files through heavy-run, DB variables unset: exit 0, 2 files passed (thai-check-render, make-thai-check-page), 31 tests passed, 0 failed, 0 skipped; matches the Phase 6 gate count of 31.",
+    "PROJECT_TESTS: one heavy-run, pipefail form: exit 0, 265 test files passed, 4799 tests passed, 0 failed, 0 skipped. The failure baseline is empty (the suite passed at 597d2e55 with 263 files and 4772 tests); the delta is exactly the 2 new Phase 7 test files and the 6 added H rows. No baseline comparison run was needed.",
+    "PROJECT_LINT: npx eslint on lib/inject/new-db.ts, lib/inject/new-run.ts, lib/inject/rehearse.ts, scripts/rehearse-inject-new.ts, __tests__/inject-preserve-update.test.ts, __tests__/inject-publish-last.test.ts, __tests__/rehearse-inject-new.test.ts, __tests__/inject-new-db.test.ts exits 0.",
+    "PROJECT_CHECKS: npx tsc --noEmit through heavy-run exits 0 with no output.",
+    "Both acceptance artifacts hold 0 Thai characters and 0 database URLs (grep -P and -E scans).",
+    "Test commands used the heavy-run wrapper (HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400) with no shell redirection into files; test output was read from the tool results."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> e08571f7760319b4d13d0659be5c851ab70e7de6 (start and end, unchanged)",
+    "git diff --name-only 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078..e08571f7760319b4d13d0659be5c851ab70e7de6, filtered against the plan.md:265-272 closed list -> 0 lines outside",
+    "git diff 2cf4f947..e08571f7 added lines | grep -c -P '[\\x{0E00}-\\x{0E7F}]' -> 0; | grep -c -E 'postgres(ql)?://' -> 0",
+    "rg -n 'measure/tracks' dashboard/__tests__/{inject-new-db,inject-preserve-update,inject-publish-last,rehearse-inject-new}.test.ts -> exit 1, no hits",
+    "git status --porcelain -- content | wc -l -> 0; git diff 2cf4f947..e08571f7 --name-only -- content | wc -l -> 0",
+    "diff <(head -5 rehearsal-new-levels-5-9-20261208.txt) <(head -5 rehearsal-new-levels-5-9-p7-20261209.txt) -> exit 0; SUMMARY grep -h | sort -u -> 1 line; PRESERVED and PUBLISH grep -F -x -c -> 1 each",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && unset LEGACY_DATABASE_URL NEW_DATABASE_URL PRIMARY_V2_DATABASE_URL && set -o pipefail && CI=true npx vitest run __tests__/inject-preserve-update.test.ts __tests__/inject-publish-last.test.ts __tests__/rehearse-inject-new.test.ts __tests__/inject-dry-run.test.ts __tests__/inject-new-run.test.ts | tail -n 45' -> exit 0, 5 files, 60 tests passed",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && unset LEGACY_DATABASE_URL NEW_DATABASE_URL PRIMARY_V2_DATABASE_URL && set -o pipefail && CI=true npx vitest run __tests__/inject-new-db.test.ts __tests__/inject-integration.test.ts __tests__/inject-legacy.test.ts __tests__/inject-sql.test.ts __tests__/inject-gcloud-retry.test.ts __tests__/rebuild-map.test.ts __tests__/inject-new-run.test.ts __tests__/apply-rebuild-map.test.ts __tests__/inject-dry-run.test.ts __tests__/rehearse-inject-new.test.ts | tail -n 45' -> exit 0, 10 files, 137 tests passed",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && unset LEGACY_DATABASE_URL NEW_DATABASE_URL PRIMARY_V2_DATABASE_URL && set -o pipefail && CI=true npx vitest run __tests__/thai-check-render.test.ts __tests__/make-thai-check-page.test.ts | tail -n 45' -> exit 0, 2 files, 31 tests passed",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && set -o pipefail && CI=true npx vitest run | tail -n 60' -> exit 0, 265 files, 4799 tests passed, 0 failed, 0 skipped (PROJECT_TESTS, one run)",
+    "npx eslint lib/inject/new-db.ts lib/inject/new-run.ts lib/inject/rehearse.ts scripts/rehearse-inject-new.ts __tests__/inject-preserve-update.test.ts __tests__/inject-publish-last.test.ts __tests__/rehearse-inject-new.test.ts __tests__/inject-new-db.test.ts --no-error-on-unmatched-pattern -> exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsc --noEmit; echo tsc-rc=$?' -> tsc-rc=0",
+    "git branch -r --contains e08571f7 / 2cf4f947 -> empty (no push); git diff e9dcf1ae..e08571f7 --name-only -> 4 measure/ files only"
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/phase-acceptance-p7-e08571f7.json",
+    "measure/runs/primary_injector_20261001/phase-acceptance-p7-e08571f7.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.3-flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "Review A found 0 blockers and this acceptance reran the focused 5-file run (60 tests), the 137-test regression set, the 31-test Phase 6 files, and the full suite (4799 tests) at e08571f7, all exit 0 with 0 skips."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "U1-U10, P1-P11 and H1-H14 assert database rows and report lines on PGlite with mutant capture files green-7-2/7-4/7-4c; Review A's test_meaning gap (one claim unproven through the R-M9 mechanism) stays the one gap."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff 2cf4f947..e08571f7 has 0 lines outside the Phase 7 closed file list, 0 content package changes, and only measure/ files after Review A."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The Task 7.5 SUMMARY and rehearsal lines are byte-equal to the Task 5.8/5.9 originals, and every command in this result carries its exit code and counts."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Review A (review-a-p7-e9dcf1ae.json) judged HEAD e9dcf1ae whose diff to the audited e08571f7 holds measure/ files only; its F1 was fixed in the plan closed list, its F2-F7 reproduce as notes, and its 14-file, 189-test run matches the counts this acceptance reran (60+137+31 focused splits, full suite 4799)."
+    }
+  ]
+}
