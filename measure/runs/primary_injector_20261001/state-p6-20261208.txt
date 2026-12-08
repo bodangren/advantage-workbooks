@@ -1,0 +1,32 @@
+state-p6 2026-12-08 (strategy role, read only; counts only, no package text)
+head=160fd8d41aba7d5c4c6992dc0d181bb58c8daa97
+THAI_PATHS (json path: count of strings with a Thai character, 550 packages)
+  .glossary[].thai count=6600
+  .thai.paragraphs[][].th count=20974
+  .thai.summary count=550
+LEVEL level=5 books=2 packages=50 sentence_rows=1617 glossary_rows=600 summary_rows=50 rows=2267 est_chars=229004
+  BOOK book=quest-5 packages=14 rows=652 est_chars=66135
+  BOOK book=bank-5 packages=36 rows=1615 est_chars=162869
+LEVEL level=6 books=3 packages=100 sentence_rows=3435 glossary_rows=1200 summary_rows=100 rows=4735 est_chars=495580
+  BOOK book=quest-6.1 packages=14 rows=685 est_chars=72450
+  BOOK book=quest-6.2 packages=14 rows=663 est_chars=72247
+  BOOK book=bank-6 packages=72 rows=3387 est_chars=350883
+LEVEL level=7 books=3 packages=100 sentence_rows=3722 glossary_rows=1200 summary_rows=100 rows=5022 est_chars=553453
+  BOOK book=adventure-7.1 packages=14 rows=697 est_chars=78835
+  BOOK book=adventure-7.2 packages=14 rows=730 est_chars=81681
+  BOOK book=bank-7 packages=72 rows=3595 est_chars=392937
+LEVEL level=8 books=4 packages=150 sentence_rows=6053 glossary_rows=1800 summary_rows=150 rows=8003 est_chars=915970
+  BOOK book=adventure-8.1 packages=14 rows=769 est_chars=90701
+  BOOK book=adventure-8.2 packages=14 rows=762 est_chars=90250
+  BOOK book=adventure-8.3 packages=14 rows=784 est_chars=92514
+  BOOK book=bank-8 packages=108 rows=5688 est_chars=642505
+LEVEL level=9 books=4 packages=150 sentence_rows=6147 glossary_rows=1800 summary_rows=150 rows=8097 est_chars=985868
+  BOOK book=adventure-9.1 packages=14 rows=781 est_chars=97868
+  BOOK book=adventure-9.2 packages=14 rows=777 est_chars=96174
+  BOOK book=adventure-9.3 packages=14 rows=811 est_chars=100035
+  BOOK book=bank-9 packages=108 rows=5728 est_chars=691791
+TOTAL packages=550 sentence_rows=20974 glossary_rows=6600 summary_rows=550 rows=28124
+NOTE est_chars = the visible text of the page in the 3-column layout of the strategy (id once, no prompt per row); the strategy uses it only to size the pages against the Google Docs limit (about 1.02 million characters).
+REGRESSION_BASELINE files=10 tests=131 failed=0 (heavy-run, vitest 5.1.2, 48 s): inject-new-db, inject-integration, inject-legacy, inject-sql, inject-gcloud-retry, rebuild-map, inject-new-run, apply-rebuild-map, inject-dry-run, rehearse-inject-new
+FILES_WITH_THAI_FOR_NON_CLAUDE_ROLES dashboard/lib/lesson-package/checks.ts thai_lines=1 ; dashboard/__tests__/fixtures/lesson-package-fixture.ts thai_lines=10 (a non-Claude role must not read these)
+SCAN files=550 empty_thai_strings=0 empty_summary=0 blank_en=0 empty_title=0 paragraph_count_mismatch=0 html_or_url_in_text=0

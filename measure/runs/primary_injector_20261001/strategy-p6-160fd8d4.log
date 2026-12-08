@@ -1,0 +1,48 @@
+measure-strategy log
+track: primary_injector_20261001
+phase: Phase 6: Thai-check pages for the 550 packages (new phase; Phase 5 untouched)
+role_base_sha: 160fd8d41aba7d5c4c6992dc0d181bb58c8daa97
+date: 2026-12-08
+verdict: provisional (written before the first commit; the closed form follows in a second commit)
+
+Read before editing: measure/index.md, measure/tracks.md, spec.md, plan.md, test-strategy.md (Phase 5 part), measure/anti-patterns.md (A1 to A10; A1 and A8 retired; no A11 entry in the file), the two reference pages in ~/Desktop/advantage-pr/11-content/thai-check/ (2026-11-25-thai-gate.html, 2026-12-07-blog-week-1201-1205.html), dashboard/lib/lesson-package/{schema,store,files,bank-plan}.ts, dashboard/scripts/{apply-rebuild-map,rehearse-inject-new}.ts, ~/Desktop/advantage-pr/scripts/jobs/drive-review (header), ~/Desktop/handoff/README.md.
+
+Files written (write scope only):
+- measure/tracks/primary_injector_20261001/plan.md (one status line; Phase 6 added after Phase 5: state, design choices DT1-DT8, rules, gate commands, Tasks 6.0-6.11, five [b] lines 6.4, 6.5b, 6.6b, 6.7b, 6.8b)
+- measure/tracks/primary_injector_20261001/test-strategy.md (the part "Phase 6" appended: contracts, rows TR1-TR12 and TC1-TC14, mutants M-D1..M-D45, verifier spec, approval step, anti-pattern coverage, briefs)
+- measure/runs/primary_injector_20261001/state-p6-20261208.txt (counts only)
+- this log
+Phase 5 text: 0 removed lines in `git diff` of plan.md and test-strategy.md (additions only).
+
+Checks run by this role (read only; no database, no network write, no approval value changed):
+- scan of the 550 packages of content/primary (16 book folders): Thai text in 3 json paths only (glossary[].thai 6600, thai.paragraphs[][].th 20974, thai.summary 550); 0 Thai in questions, print set, activities, captions, tags; 0 empty Thai strings; 0 paragraph-count mismatches; 0 files with HTML or URL text
+- rows per level: 2267, 4735, 5022, 8003, 8097 (total 28124); level 5 is quest-5 (14) plus bank-5 (36) = 50 packages, 2267 rows
+- page-size estimate against the Google Docs limit (about 1.02 million characters): level 8 about 916000 and level 9 about 986000 are too large for one doc
+- regression set (10 files) in one heavy-run: 131 tests passed, 48 s
+- files with Thai that a non-Claude role must not read: dashboard/lib/lesson-package/checks.ts (1 line), dashboard/__tests__/fixtures/lesson-package-fixture.ts (10 lines)
+- 0 Thai characters in plan.md, test-strategy.md, state-p6-20261208.txt, and this log
+
+Findings that change the work:
+1. Levels 8 and 9 do not fit one Google Doc: the CLI needs a size guard (--max-chars 800000) and levels 8 and 9 split into a workbook page and a bank page.
+2. A page for Daniel is a Google Doc (drive-review converts .html): the layout is a table (flex is lost in the conversion).
+3. approveBook sets all 6 approval parts, not only the Thai part.
+4. The shared test fixture holds Thai: Red and Green build ASCII packages inside the test files.
+5. The synthetic ASCII rows cannot prove the Thai bytes: an independent verifier (Python, no shared code) runs on the real packages in Task 6.3.
+6. Determinism (--date and --rev as arguments, no clock) also gives the approval check: rebuild and cmp before approve-all.
+
+Notes for the orchestrator:
+- measure-guard printed: the heading of "Phase 5" has no [checkpoint: <sha>]. Phase 5 was accepted at 7b0e9477. The checkpoint protocol for it is outside this role.
+- A temporary [~] on Task 6.0 held while the plan was written. The second commit sets it to [x].
+- A shell command with the text "vitest run --changed" inside a heredoc was blocked by measure-guard once. The text went in with the edit tool.
+
+MEASURE_AGENT_RESULT
+role: measure-strategy
+track: primary_injector_20261001
+status: provisional
+commit: pending
+phase_base_sha: capture with `git rev-parse HEAD` right after the last commit whose subject starts `measure(strategy): primary injector phase 6`, before Task 6.1 starts (gate baseline of the role: 160fd8d41aba7d5c4c6992dc0d181bb58c8daa97)
+artifacts: plan.md, test-strategy.md, strategy-p6-160fd8d4.log, state-p6-20261208.txt
+handoff: provisional; the closed block follows in the second commit
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS

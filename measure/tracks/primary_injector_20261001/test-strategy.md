@@ -279,3 +279,354 @@ The numbers follow from the data. 550 packages have 22 rows each (1 article, 10 
 ## 9. Brief for the Red role (Task 5.1)
 
 Write `dashboard/__tests__/inject-new-run.test.ts` (rows N1 to N13) and `dashboard/lib/inject/rehearsal-schema.sql`. No product code. Use PGlite and the 6 monorepo tables (read `packages/db/src/schema/{content,questions,primary}.ts` and `packages/db/drizzle/0060_primary_legacy_id_map.sql` in `../reading-advantage-monorepo`; do not write there). Load the module under test with a dynamic import inside each test. Give the CLI rows the canary string. Stop and report if PGlite cannot take the array parameter of `$2::uuid[]`. Gate: `RED_TEST_COMMAND_A` exits 1, `failed` equals the count of RED rows, `skipped` is 0, rows N10 and N11 pass, eslint exits 0 on the test file.
+
+---
+
+# Test strategy: Primary injector, Phase 6 (Thai-check pages for the 550 packages)
+
+Track: `primary_injector_20261001`. Written 2026-12-08 by the strategy role at HEAD `160fd8d4`. PM order of 2026-12-08: one Thai-check page for each level, level 5 first; Daniel approves level by level; the pages never change an approval value; light card (light gates, one review at the end). The Phase 5 part above stays as it is.
+
+Plan: `plan.md`, Phase 6. State evidence: `measure/runs/primary_injector_20261001/state-p6-20261208.txt`.
+
+## 1. Base commit and capture point
+
+- Each strategy commit has a subject that starts `measure(strategy): primary injector phase 6`. The first commit holds the plan, this part, the state file, and the first form of the log. The last commit with that subject holds the closed log with its `MEASURE_AGENT_RESULT` block.
+- The orchestrator captures `phase_base_sha=$(git rev-parse HEAD)` right after the last commit with that subject, and before it dispatches Task 6.1. The value is immutable for the phase. `160fd8d4` is the commit that the strategy read. It is not the phase base.
+- Each role gets its own `role_base_sha` (the HEAD when it starts). The inner loop is `npx vitest run --changed <role_base_sha>` in `dashboard/`, inside one heavy-run. A test that reads files with `fs` is not tracked by `--changed`, so the role names `__tests__/make-thai-check-page.test.ts` in the command.
+- Baseline: the full suite passed at `7b0e9477` (261 files, 4741 tests, 0 failures). The 10 regression files hold 131 passing tests at `160fd8d4` (one heavy-run, 48 s). The baseline file of failing names is therefore empty. The orchestrator builds a new baseline only when the full suite fails at a gate.
+
+## 2. What the data holds, and what the page shows
+
+Read-only scan of the 550 packages at `160fd8d4`:
+
+| Fact | Value |
+|---|---|
+| Thai text in the package | 3 paths only: `glossary[].thai` (6600), `thai.paragraphs[][].th` (20974), `thai.summary` (550) |
+| Thai in questions, hints, answers, evidence, print set, activities, captions, overlays, tags, audio | 0 characters in 550 files |
+| HTML or URL text inside text, glossary, or Thai | 0 files |
+| Empty Thai string, or `thai.paragraphs` length different from `text.paragraphs` | 0 files |
+| Rows: level 5, 6, 7, 8, 9 | 2267, 4735, 5022, 8003, 8097 (total 28124) |
+| Page text, 3-column layout (estimate) | level 5 229000, level 6 496000, level 7 553000, level 8 916000, level 9 986000 characters |
+
+Decision on the fields. A Thai check needs the 3 paths and the English that belongs to each one. It does not need the questions, the answers, the hints, the print set, the activities, the captions, the images, the audio, or the tags: they hold no Thai, and each extra row costs Daniel reading time. If a later package holds Thai in another path, the check of Task 6.3 step 4 does not see it. The scan in `state-p6-20261208.txt` is the proof for the 550 files of this phase.
+
+Size. A Google Doc holds about 1.02 million characters at most. `drive-review` converts an `.html` file into a Google Doc. Levels 8 and 9 are above the guard of 800000 characters, so each of them is split into a workbook page (3 books) and a bank page. The 3-column table is the form that survives the conversion. CSS `flex` and `grid` do not.
+
+## 3. Contracts
+
+### 3.1 Module `dashboard/lib/thai-check/render.ts`
+
+```ts
+import type { LessonPackage } from '../lesson-package/schema';
+export interface ThaiCheckPackage { id: string; pkg: LessonPackage }   // id = '<book>/<file stem>', for example 'quest-5/l01'
+export interface ThaiCheckBook { id: string; packages: ThaiCheckPackage[] }   // packages in reading order
+export interface ThaiCheckInput { title: string; date: string; rev: number; books: ThaiCheckBook[] }
+export interface ThaiCheckGap { row: string; reason: 'empty-thai' | 'no-thai-paragraph' }
+export interface ThaiCheckPage { html: string; books: number; packages: number; rows: number; gaps: ThaiCheckGap[]; chars: number; rowIds: string[] }
+export function rowPrefix(packageId: string): string;
+export function renderThaiCheck(input: ThaiCheckInput): ThaiCheckPage;
+```
+
+Red may add fields and may not rename. Behavior:
+
+- `rowPrefix` joins a book code and a lesson code with `-`. The book code is the first letter of the book id in upper case plus the text after the first `-`. The lesson code is the file stem in upper case. `quest-5/l01` gives `Q5-L01`, `quest-6.1/l14` gives `Q6.1-L14`, `adventure-7.1/l03` gives `A7.1-L03`, and `bank-5/b001` gives `B5-B001`.
+- Row ids: `<prefix>-T<n>` for the sentence pairs (n counts across the paragraphs of the package, from 1), `<prefix>-G<n>` for the glossary (from 1), and `<prefix>-SUM` for the summary.
+- The function is pure. It reads no file, no clock, no environment variable, and no random value. It does not change its input. The packages and the books keep the input order.
+- `rows` is the number of rows with an `id` attribute and equals `rowIds.length`. `chars` is the length of the text of `<body>` after the tags are removed and the 5 entities `&amp; &lt; &gt; &quot; &#39;` are decoded.
+- The function throws an error that names the cause in 3 cases. Case 1: `books` is empty, or a book has 0 packages (`no packages`). Case 2: `date` is not `YYYY-MM-DD` with month 01 to 12 and day 01 to 31 (`date`). Case 3: `rev` is not a positive integer (`rev`).
+- A gap is an empty or blank Thai string (`empty-thai`) or a text paragraph with no Thai pair (`no-thai-paragraph`). The row stays in the page, and the gap is in `gaps`.
+- Escaping: `& < > " '` become `&amp; &lt; &gt; &quot; &#39;` in every text and every attribute value.
+
+### 3.2 Markup (Red may add classes and attributes, and may not change the order of the elements or the cells)
+
+```
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Thai check — {title} — {date} (rev {rev})</title>
+<style>...</style></head><body>
+<h1>Thai check — {title} — {date} (rev {rev})</h1>
+<p class="intro">...</p>
+<p class="note">Lessons: {packages}. Rows: {rows}. Gaps: {gaps}.</p>
+<h2>{book id} — {k} lessons</h2>
+<h3>{prefix} — {meta.title}</h3>
+<table class="side">
+<tr><th>ID</th><th>English</th><th>Thai — OK / change?</th></tr>
+<tr class="part"><td colspan="3">Paragraph {i}</td></tr>
+<tr id="{row id}"><td class="id">{row id}</td><td><pre>{English}</pre></td><td><pre>{Thai}</pre></td></tr>
+<tr class="part"><td colspan="3">Glossary</td></tr>
+<tr class="part"><td colspan="3">Summary</td></tr>
+</table>
+</body></html>
+```
+
+- Sentence row: English cell = `pair.en`, Thai cell = `pair.th`. Glossary row: English cell = `{word} ({pos})`, a newline, `{definition}`, a newline, `Example: {example}`; Thai cell = the Thai gloss. Summary row: English cell = `text.summary`, Thai cell = `thai.summary`. A gap: the Thai cell reads `[MISSING: no Thai text]`. A paragraph with no Thai pair: one row `<prefix>-T<n>` with the English paragraph and the gap text.
+- Intro paragraph (exact text): `Check the Thai text of each lesson below. Each row has an ID, the English, and the Thai. Reply in the Tasks item. Write All OK, or write the ID and the fix for each row to change. The approval of this level follows your word.`
+- Style block: a Thai-capable font stack as in the reference pages (`"Noto Sans Thai","TH Sarabun New",Tahoma,sans-serif`), no `@font-face`, no `@import`, no `url(`, no `flex`, no `grid`. The page has no `<script>`, `<link>`, `<img>`, `<iframe>`, `src=`, or `href=`. The page ends with `</html>` and a newline.
+
+### 3.3 CLI `dashboard/scripts/make-thai-check-page.ts`
+
+It follows `apply-rebuild-map.ts`: `parseThaiCheckArgs(argv)`, `levelBooks(level)`, `main(argv, deps?: { repoRoot?: string }): number`, and `process.exitCode = main(process.argv.slice(2))` under the `import.meta.url` guard. The `deps` value is a test seam. The CLI reads no environment variable.
+
+- Options: `--level <5|6|7|8|9>` or one or more `--book <id>` (exactly one of the two forms); `--date <YYYY-MM-DD>` (required); `--out <folder>` (required); `--rev <n>` (default 1); `--content-root <path>` (default `<REPO_ROOT>/content/primary`, absolute); `--max-chars <n>` (default 800000). An unknown option, a missing value, or a bad value gives `{ ok: false, message, usage }`, and `main` exits 2.
+- `levelBooks(level)` returns the books of `LEVEL_BOOKS[level]` and then `bank-<level>`: level 5 `quest-5, bank-5`; level 6 `quest-6.1, quest-6.2, bank-6`; level 7 `adventure-7.1, adventure-7.2, bank-7`; level 8 `adventure-8.1, adventure-8.2, adventure-8.3, bank-8`; level 9 `adventure-9.1, adventure-9.2, adventure-9.3, bank-9`. It throws for another level.
+- Order of the steps: options, the rule for `--out`, read the books, parse failures, render, gaps, size, write.
+- Rule for `--out`: the real path of the folder (the real path of its deepest existing parent plus the rest) is not the repository root and is not inside it. The test compares path segments, not a string prefix. The folder is created when it does not exist.
+- Reading: `loadPackageFolder(<root>/<book>)`, which gives lesson-number order. A folder that is missing or holds 0 `*.json` files stops with exit 2 and `missing book: <id>`.
+- File name: `<date>-primary-<scope>-thai-check-rev<rev>.html`. The scope is `level-<n>` or the book ids joined with `+`. The title input is `Primary Advantage level <n>` or `Primary Advantage <book ids joined with ", ">`. The file is UTF-8 without BOM.
+- Output and exit codes:
+
+| Case | Exit | stdout | stderr | File |
+|---|---|---|---|---|
+| Page written | 0 | `WROTE <absolute path> sha256=<64 hex> bytes=<n>`, then the last line `PAGE level=<n> books=<b> packages=<p> rows=<r> gaps=0 chars=<c>` (with `--book`: `PAGE book=<ids joined with ,> books=...`) | none | 1 |
+| Gaps above 0 | 1 | the `PAGE` line with `gaps=<g>` | one line `gap: <row id>: <reason>` for each gap | none |
+| A package does not parse | 1 | none | one line `failed: <book>/<stem>` for each file | none |
+| Page above `--max-chars` | 1 | the `PAGE` line | `too large: chars=<c> max=<m>; split the page with --book` | none |
+| Option error, missing book, bad `--out` | 2 | none | the message and the usage | none |
+
+- No line holds package text. stdout and stderr hold ids, counts, paths, and the sha256 only. The CLI writes the page file only. It never opens a package file for writing, and it reads no approval value.
+
+## 4. Risk and applicability
+
+| Phase | Risk | Why |
+|---|---|---|
+| Phase 6 | medium | No database, no deletion, no approval value. A page that hides or garbles a Thai row gives Daniel false assurance on text that nobody saw, and the approval step then writes it as approved. The independent verifier (section 7) is the defense. The approval step edits 50 to 150 package files (section 8). |
+
+Task risk: 6.1 low, 6.2 medium, 6.3 medium, 6.5 to 6.8 medium, 6.9 low, 6.10 low, 6.11 low. The run tasks are medium because the upload is outward-facing and the page is the evidence for a Thai gate.
+
+| Gate | Phase 6 | Reason |
+|---|---|---|
+| Security review | applies, narrow, inside Task 6.9 | S1 every string is escaped and the page has no script (TR5, TR6); S2 the CLI writes the page file only and refuses a folder inside the repository (TC8, TC9); S3 no network, no environment variable, no secret (TC13); S4 no path writes an approval value or a package file (TR9, TC9, TC13). |
+| UX or API review | applies, inside Task 6.9 | The CLI contract (flags, exit codes, output lines: TC1 to TC14) and the form of the page for Daniel (intro, ids, columns, gap cell: TR12). |
+| Adversarial round | does not apply as a separate round | The hostile cases are rows (TR5, TR8, TC5 to TC9, TC13), and each has a mutant. |
+| Browser review | applies once, small, in Task 6.3 step 7 | One look at the real page in a browser: 3 columns, Thai glyphs, no empty boxes. No role is added. |
+
+## 5. Fixtures and doubles
+
+- Packages: each test file holds its own builder, about 40 lines, with ASCII text only (`EN-1`, `TH-1`, `GL-word`). The builder output passes `LessonPackageSchema.parse`. There is no shared fixture file. A test never imports `__tests__/fixtures/lesson-package-fixture.ts` (it holds 10 lines with Thai) and never reads `content/primary`.
+- Text with a non-ASCII character that is not Thai: `é`, `—`, `’`, `€`, and one emoji written as an escape (`\u{1F600}`). This text is for the encoding row (TC11). No character of U+0E00 to U+0E7F sits in any test file.
+- Temporary folders: `fs.mkdtempSync(path.join(os.tmpdir(), 'thai-check-'))` for a content root, an out folder, and a fake repository root (the `deps.repoRoot` seam). A sibling folder `<fake root>-sibling` and a symlink into the fake root serve the row TC8. `afterEach` removes them.
+- Console: `vi.spyOn(console, 'log')` and `vi.spyOn(console, 'error')`, as the test of `apply-rebuild-map.ts` does.
+- One subprocess row (TC14) runs the script with `tsx`.
+- No test calls `gws`, `gcloud`, or the network. No test reads an environment variable.
+
+## 6. Pair D: rows and mutants (Tasks 6.1, 6.2)
+
+Red command: `RED_TEST_COMMAND_D`. Each test loads its module with `await import('../lib/thai-check/render')` or `await import('../scripts/make-thai-check-page')` inside the test. A static row first asserts that its file exists and has bytes. At the Red gate every test fails by itself: `failed` equals the number of tests, `passed` is 0, `skipped` is 0 (A4). Table-driven cases are one test.
+
+### 6.1 Render rows (`dashboard/__tests__/thai-check-render.test.ts`)
+
+| Row | Kind | What the test does | Falsified by |
+|---|---|---|---|
+| TR1 | RED | A package with 2 paragraphs (2 and 1 pairs), 2 glossary entries, and a summary. The rows are `T1, T2, T3, G1, G2, SUM` in this order. Each is `<tr id>` with the id cell, the English cell, and the Thai cell. English markers sit only in the English cell, and Thai markers only in the Thai cell. The glossary English cell holds the word, the part of speech, the definition, and the example in the form of section 3.2. The part rows `Paragraph 1`, `Paragraph 2`, `Glossary`, `Summary` appear once each, in order. `rows` is 6. | M-D1, M-D2, M-D3, M-D4 |
+| TR2 | RED | Three packages in two books. `books`, `packages`, `rows`, `gaps`, `rowIds.length`, and `chars` equal the values that the test computes from its own fixture. The test computes `chars` with its own tag strip and entity decode. | M-D4 |
+| TR3 | RED | Order. The input has book `b` before book `a`, lesson `l10` before `l02`, and 3 paragraphs. The page keeps the input order for books, packages, paragraphs, and sentences. | M-D5, M-D6 |
+| TR4 | RED | Row ids. Each id matches its pattern (`^[A-Z][0-9.]*-[LB][0-9]+-(T[0-9]+\|G[0-9]+\|SUM)$`). The ids are unique over 2 books of 2 lessons with the same numbers. The numbers run across the paragraphs of a package. A package added at the end of the input changes no earlier id and no earlier row. `rowPrefix` returns the 4 values of section 3.1 and `bank-9/b108` gives `B9-B108`. | M-D7, M-D8, M-D9 |
+| TR5 | RED | Escaping. The strings `<b>x</b>`, `&amp;`, `"q"`, `'s'`, `</td><script>alert(1)</script>`, and `</pre>` sit in the English, the Thai, every glossary field, both summaries, the lesson title, the book id, the package id, and the title input. The output holds 0 `<script` and 0 raw `<b>`. Each string, decoded with the test's own decoder for the 5 entities, equals the original. `&amp;` becomes `&amp;amp;`. The count of `<tr id="[^"]*">` equals `rows`. | M-D10, M-D11, M-D12, M-D13 |
+| TR6 | PIN | Self-contained page. The output holds 0 hits of `https?://`, `<script`, `<link`, `<img`, `<iframe`, `<object`, `<embed`, ` src=`, `href=`, `url\(`, `@import`, and `@font-face`. The style block holds `Noto Sans Thai`, `TH Sarabun New`, `Tahoma`, and `sans-serif`, and holds no `flex` and no `grid`. The count of `<table` equals `packages`. A package whose text holds the bare words `link`, `script`, `flex`, `url`, and `grid` still renders, and the scan finds 0 hits, because it matches tags and attributes and not bare words (A7). | M-D14, M-D15, M-D16, M-D17 |
+| TR7 | RED | Same input, same bytes: two calls give equal `html`. A deep-frozen input renders without an error. The date string `\d{4}-\d{2}-\d{2}` appears exactly twice (the title and the h1). The source of `render.ts` (static, after the file-exists assert) has 0 hits of `new Date`, `Date.now`, `Math.random`, `randomUUID`, `performance.now`, `process.env`, `toLocale`, and `Intl.`. | M-D9, M-D18, M-D19 |
+| TR8 | RED | Gaps, one table-driven test: (a) `th: ''`; (b) `th: '   '`; (c) a glossary `thai: ''`; (d) `thai.summary: ''`; (e) `thai.paragraphs` holds 1 paragraph for 2 text paragraphs; (f) a paragraph with `[]` pairs. In each case the function does not throw, the lesson heading and all other rows stay, the gap row shows `[MISSING: no Thai text]` in the Thai cell, `gaps` holds exactly the expected `{ row, reason }` entries, and `rows` counts the gap row. | M-D20, M-D21, M-D22, M-D23 |
+| TR9 | PIN | Approval-blind. The same packages with all approval parts `draft`, all `approved`, a mix, and filled `db` ids give byte-equal `html`. The import lines of `render.ts` name none of `store`, `fs`, `path`, `child_process`, `net`, `http`, `https`, `pg`. The file has 0 hits of `approval`. | M-D24 |
+| TR10 | RED | Repeated text. The same pair twice in one lesson, and across two paragraphs, gives 2 rows with 2 ids. A glossary entry that repeats gives 2 rows. | M-D25 |
+| TR11 | RED | Nothing to show. `books: []`, a book with `packages: []`, a date in the forms `2026-1-5`, `20261205`, `2026-13-01`, `2026-12-32`, and a rev of `0`, `-1`, `1.5`, or `'1'` each throw an error that names the cause (`no packages`, `date`, `rev`). No partial `html` comes back. | M-D26 |
+| TR12 | RED | The text for Daniel. The h1 holds the title, the date, and `(rev 2)` for rev 2. One `<h2>` per book holds the book id and the lesson count. One `<h3>` per package holds the prefix and the escaped title. The intro holds `All OK` and `Tasks item`. Each table has the header row `ID`, `English`, `Thai — OK / change?` once, and the prompt `OK / change?` appears nowhere else. The output for an ASCII fixture holds 0 characters of U+0E00 to U+0E7F, so no Thai literal sits in `render.ts`. | M-D27, M-D28 |
+
+### 6.2 CLI rows (`dashboard/__tests__/make-thai-check-page.test.ts`)
+
+| Row | Kind | What the test does | Falsified by |
+|---|---|---|---|
+| TC1 | RED | Arguments. Valid forms parse. Defaults: `contentRoot` is absolute, `rev` is 1, `maxChars` is 800000. Exactly one of `--level` and `--book`. `--level` accepts 5 to 9 only (4, 10, `x`, `5.5` fail). `--book` repeats and keeps its order, and rejects `../x`, `a/b`, and `.x`. `--date` is required and must be a real form. `--out` is required. `--rev` and `--max-chars` are positive integers. An unknown flag or a missing value gives `ok: false` with `message` and `usage`, and `main` returns 2 with the text on stderr and nothing on stdout. `levelBooks` returns the 5 exact lists of section 3.3 and throws for 4 and 10. | M-D29, M-D30, M-D31, M-D32 |
+| TC2 | RED | Level page. A temporary root holds `quest-5` (`l01`, `l02`) and `bank-5` (`b001`, `b002`). `main` returns 0. The out folder holds exactly one file, `2026-12-08-primary-level-5-thai-check-rev1.html`. The `WROTE` line holds the real sha256 and the real size of the file. The last stdout line is exactly `PAGE level=5 books=2 packages=4 rows=<n> gaps=0 chars=<n>`, and the integers equal the values that the test computes from its fixture and from the file. The row order in the file is `quest-5` l01, l02, then `bank-5` b001, b002. | M-D32, M-D44, M-D45 |
+| TC3 | RED | Level books. Levels 6, 7, 8, and 9, with one package in each book: `books=3`, `3`, `4`, `4`, and the order of the `<h2>` lines equals `levelBooks`. | M-D32 |
+| TC4 | RED | `--book`. `--book quest-5` gives `PAGE book=quest-5 books=1 ...` and the file `...-primary-quest-5-thai-check-rev1.html`. `--book quest-5 --book bank-5` gives one page in that order, `PAGE book=quest-5,bank-5 books=2 ...`, and the file name with `quest-5+bank-5`. `--rev 2` gives `rev2` in the name and `(rev 2)` in the title. | M-D32 |
+| TC5 | RED | Gaps. A root of 3 packages with one `th: ''`: exit 1, the last stdout line is `PAGE ... gaps=1 ...`, stderr holds `gap: <row id>: empty-thai`, and the out folder holds 0 files. | M-D33 |
+| TC6 | RED | Parse failure. One valid file, one broken JSON file, and one JSON file that fails the schema: exit 1, stderr holds one `failed: quest-5/<stem>` line for each bad file, stdout is empty, and the out folder holds 0 files. | M-D34 |
+| TC7 | RED | Nothing found. `--level 5` with no `bank-5` folder; an empty `quest-5` folder; `--book nope`: exit 2, stderr holds `missing book: <id>`, and no file is written. | M-D35 |
+| TC8 | PIN | The rule for `--out`. These folders give exit 2, a message about the repository, and no created folder: an absolute path inside the fake root, a relative path that resolves inside it, `<fake root>/content/primary`, and a path through a symlink that points into it. The check runs before any read, so a missing content root with an `--out` inside the repository still gives the message about the repository. A sibling `<fake root>-sibling` and a temporary folder outside work. A folder that does not exist (2 levels deep) is created. | M-D36, M-D37 |
+| TC9 | PIN | The page file only. The sha256 of every file under the content root is unchanged after a run. The same packages with all approval parts `draft` and with all `approved` give the same page sha256. The out folder holds exactly one file and no temporary file. No new file appears in the content root, the fake root, or the working directory. | M-D38 |
+| TC10 | RED | Same bytes. Two runs with the same arguments into two folders give the same sha256. A second run into the same folder leaves one file with the same sha256. A change of `--rev` changes the file name and the title and nothing else. | M-D9, M-D18 |
+| TC11 | RED | Encoding. A package with `é`, `—`, `’`, `€`, and the emoji in its Thai markers. The file decodes with a fatal `TextDecoder` to a string that holds each one. The first bytes are not `EF BB BF`, and the text starts with `<!DOCTYPE html>`. The file holds `<meta charset="utf-8">`. The bytes of `é` in the file are `C3 A9`. | M-D39 |
+| TC12 | RED | Size guard. With `--max-chars` one below `chars`: exit 1, the last stdout line is the `PAGE` line, stderr holds `too large: chars=<c> max=<m>` and the text `--book`, and no file is written. With `--max-chars` equal to `chars`: exit 0. The default limit passes the small fixture. The test computes `chars` from the written file with its own strip. | M-D40 |
+| TC13 | PIN | Output discipline. The stdout and stderr of every run above (written, gaps, parse failure, too large, missing book) hold none of the markers `EN-` and `TH-` and none of the hostile strings. Static scan of `make-thai-check-page.ts`, after the comments are removed: the import lines name none of `pg`, `child_process`, `net`, `http`, `https`, `@google-cloud/*`, `../lesson-package/store`, and `../inject/*`; the file has no `process.env`, no `fetch(`, no `gcloud`, no `gws`, no `approveBook`, 0 hits of `approval`, and 0 Thai characters. | M-D41, M-D43 |
+| TC14 | PIN | Subprocess. `tsx scripts/make-thai-check-page.ts` as a child process: no argument gives exit 2 and the usage on stderr; a temporary root gives exit 0 and the last stdout line is the `PAGE` line; a root with a gap gives exit 1. | M-D42 |
+
+Green gate D: `GREEN_TEST_COMMAND_D` exit 0 and every row passes; `REGRESSION_TESTS` exit 0 with 131 tests; `PROJECT_LINT` exit 0. Closeout gate: the mutant gate. Green applies each mutant to a scratch copy, runs the named row, expects a failure, and reverts. Capture `green-6-2-mutants-<sha8>.txt` with one line `M-D<n> caught by <row> (exit 1)` for each mutant. A mutant that no row catches fails the gate.
+
+| Mutant | Edit |
+|---|---|
+| M-D1 | The English and Thai cells of a sentence row, or of the summary row, are swapped. |
+| M-D2 | The glossary row loses the Thai gloss, the example, or the part of speech. |
+| M-D3 | The summary row is not written. |
+| M-D4 | `rows` counts the sentence rows only. |
+| M-D5 | The packages are sorted by id. |
+| M-D6 | The paragraphs, or the sentences of a paragraph, are in reverse order. |
+| M-D7 | The sentence number restarts in each paragraph. |
+| M-D8 | One counter numbers the rows of the whole page. |
+| M-D9 | A row id gets a random or time part. |
+| M-D10 | `<` is not escaped. |
+| M-D11 | `&` is escaped after the other characters (double escape), or not at all. |
+| M-D12 | `"` is not escaped in the `id` attribute. |
+| M-D13 | Only the English side is escaped. |
+| M-D14 | A `<link rel="stylesheet" href="https://...">` or an `@import` is added. |
+| M-D15 | A `<script>` is added. |
+| M-D16 | The layout uses `display:flex` in place of a table. |
+| M-D17 | The font stack loses `Noto Sans Thai`. |
+| M-D18 | A timestamp from `new Date()` is added to the note. |
+| M-D19 | The render sorts or edits its input arrays in place. |
+| M-D20 | A package with a missing Thai field is dropped from the page. |
+| M-D21 | A gap is not counted in `gaps`. |
+| M-D22 | The empty test has no `trim()`. |
+| M-D23 | A paragraph with no Thai pair gives no row and no gap. |
+| M-D24 | The page shows or uses an approval value. |
+| M-D25 | Repeated sentences are merged into one row. |
+| M-D26 | An empty input gives an empty page and no error. |
+| M-D27 | The intro paragraph is removed. |
+| M-D28 | A Thai label (a literal Thai word) is added to the page. |
+| M-D29 | `--level 4` (or 10) is accepted. |
+| M-D30 | `--level` and `--book` are both accepted. |
+| M-D31 | `--date` is not checked. |
+| M-D32 | `levelBooks` lists the bank before the workbook books, or leaves out the second workbook book. |
+| M-D33 | A gap gives exit 0, or the page is written when `gaps` is above 0. |
+| M-D34 | A package that does not parse is skipped. |
+| M-D35 | A missing book folder is skipped, or a run with 0 packages exits 0. |
+| M-D36 | An `--out` inside the repository is accepted. |
+| M-D37 | The repository test is a string-prefix test, or ignores a symlink or `..`. |
+| M-D38 | The CLI writes into the content root, or leaves a second file in `--out`. |
+| M-D39 | The page is written as latin1, or with a BOM. |
+| M-D40 | The size guard is removed, or it compares the length of the whole HTML. |
+| M-D41 | An error or gap line prints package text. |
+| M-D42 | The main guard is broken, and the script runs nothing. |
+| M-D43 | The CLI imports the store or reads `process.env`. |
+| M-D44 | The `PAGE` line loses a label or changes the order. |
+| M-D45 | The `WROTE` line prints the sha256 or the size of other data. |
+
+## 7. Evidence runs (Tasks 6.3, 6.5 to 6.8)
+
+The synthetic rows cannot prove the Thai bytes (A11 candidate). A run task proves them on the real packages, with a verifier that shares no code with the generator.
+
+### 7.1 The verifier `measure/runs/primary_injector_20261001/verify-thai-check.py`
+
+The first run task (6.3) writes it. Python 3 standard library only (`argparse`, `json`, `re`, `html`, `glob`, `os`, `sys`). Run it with `python3 -I`. It never prints package text: it prints labeled integers and file names only.
+
+- Arguments: `--page <html file>` (once per page), `--books <id,id,...>` (the books of that page, in order), `--root <content root>`, and `--export <plain-text export of the Drive doc>` (optional).
+- It reads each package file with `json`. It orders a book by `meta.number`. It builds the expected rows: `T<n>` (`th.paragraphs` pairs, `en` and `th`), `G<n>` (English cell `{word} ({pos})`, newline, `{definition}`, newline, `Example: {example}`; Thai cell `thai`), and `SUM`. The prefix follows section 3.1.
+- It reads the page rows with the pattern `<tr id="([^"]*)"><td class="id">([^<]*)</td><td><pre>(.*?)</pre></td><td><pre>(.*?)</pre></td></tr>` (dot matches newline) and applies `html.unescape` to each cell.
+- Output lines (all integers are labeled):
+
+```
+VERIFY page=<file name> books=<id,id,...>
+EXPECTED packages=<n> sentence_rows=<n> glossary_rows=<n> summary_rows=<n> rows=<n>
+FOUND rows=<n> duplicate_ids=<n> order_wrong=<n>
+MATCH id=<n> en=<n> th=<n> mismatch=<n>
+CHARSET th_cells=<n> th_cells_with_thai=<n> en_cells_with_thai=<n> id_cells_with_thai=<n> missing_markers=<n>
+SELF_CONTAINED external_refs=<n> script_tags=<n> link_tags=<n> img_tags=<n>
+UTF8 valid=<0|1> bom=<0|1> doctype_first=<0|1>
+EXPORT distinct_ids=<n> duplicate_ids=<n> en_found=<n> th_found=<n>
+```
+
+The `EXPORT` line appears only with `--export`. A string counts as found when its text, with each run of white space made into one space, sits in the export text made the same way. The exit code is 0 only when every pair below holds, and 1 otherwise.
+
+### 7.2 Expected values
+
+Level 5, one page (`--books quest-5,bank-5`):
+
+```
+EXPECTED packages=50 sentence_rows=1617 glossary_rows=600 summary_rows=50 rows=2267
+FOUND rows=2267 duplicate_ids=0 order_wrong=0
+MATCH id=2267 en=2267 th=2267 mismatch=0
+CHARSET th_cells=2267 th_cells_with_thai=2267 en_cells_with_thai=0 id_cells_with_thai=0 missing_markers=0
+SELF_CONTAINED external_refs=0 script_tags=0 link_tags=0 img_tags=0
+UTF8 valid=1 bom=0 doctype_first=1
+EXPORT distinct_ids=2267 duplicate_ids=0 en_found=2267 th_found=2267
+```
+
+Other levels (the numbers come from `state-p6-20261208.txt`):
+
+| Level | Pages (`--books`) | packages | sentence rows | glossary rows | summary rows | rows |
+|---|---|---|---|---|---|---|
+| 6 | `quest-6.1,quest-6.2,bank-6` | 100 | 3435 | 1200 | 100 | 4735 |
+| 7 | `adventure-7.1,adventure-7.2,bank-7` | 100 | 3722 | 1200 | 100 | 5022 |
+| 8 | `adventure-8.1,adventure-8.2,adventure-8.3` and `bank-8` | 42 and 108 | 6053 in all | 1800 in all | 150 in all | 2315 and 5688 (8003) |
+| 9 | `adventure-9.1,adventure-9.2,adventure-9.3` and `bank-9` | 42 and 108 | 6147 in all | 1800 in all | 150 in all | 2369 and 5728 (8097) |
+
+### 7.3 Checks of a run task
+
+| Step | Command or action | Expected |
+|---|---|---|
+| Source | `git status --porcelain -- content/primary/<books>`; `git rev-parse HEAD` | 0 lines; the sha goes into `MANIFEST.txt` |
+| Generate | `npx tsx scripts/make-thai-check-page.ts --level <n> --date <yyyy-mm-dd> --rev 1 --out ~/Desktop/handoff/thai-check/level-<n>` | exit 0; last line `PAGE level=<n> books=<b> packages=<p> rows=<r> gaps=0 chars=<c>` with the numbers of the tables; `chars` below 800000 |
+| Repeat | the same command into a scratch folder outside the repository; `cmp` of the two pages | exit 0 |
+| Verify | `python3 -I measure/runs/primary_injector_20261001/verify-thai-check.py --page <file> --books <list> --root content/primary` | the lines of section 7.2, exit 0 |
+| Hand-off | `MANIFEST.txt` (source repo, path, commit, the exact command line, date, sender, the page with its sha256) and `README.md` (how to reply; counts; no Thai) | `sha256sum -c MANIFEST.txt` exits 0 |
+| Upload | `drive-review "Primary level <n> Thai check" <file>` (path `~/Desktop/advantage-pr/scripts/jobs/drive-review`; run it in the folder of the file) | one folder link and one doc link |
+| Drive type | `gws drive files get` with `fields` `id,name,mimeType,webViewLink` | `mimeType` is `application/vnd.google-apps.document` |
+| Drive text | `gws drive files export` with `mimeType` `text/plain`, saved in the working folder (`gws` refused a path outside the working folder for an upload on 2026-10-30), then the verifier with `--export` | the `EXPORT` line of section 7.2 |
+| Look | the page file in a browser | the evidence line `LOOK pages_opened=1 columns=3 tofu=0` |
+| No edit | `git status --porcelain -- content` | 0 lines |
+| Evidence | `grep -c -P '[\x{0E00}-\x{0E7F}]' <evidence>`; `grep -c -i -E 'postgres(ql)?://' <evidence>` | `0`; `0` |
+
+If the conversion fails or the `EXPORT` line differs, the role splits the page with `--book` and checks each page. Evidence file: `measure/runs/primary_injector_20261001/thai-check-level-<n>-<yyyymmdd>.txt`. It holds the `PAGE` line, the 7 verifier lines for each page, `SHA256 <hex> <file name>`, the `DRIVE` lines (folder link, doc link, `mimeType`), and the `LOOK` line. It holds no package text.
+
+## 8. The approval step after Daniel's word
+
+The orchestrator runs this step for each level after the `[b]` line of that level has Daniel's word `All OK`. The pages never run it.
+
+1. Rebuild each page of the level with the command line in `MANIFEST.txt`, into a scratch folder outside the repository. `cmp` with the uploaded file exits 0. If it does not, the packages changed after Daniel saw the page: stop, build `--rev <n+1>`, and show it to Daniel first.
+2. If Daniel sent fixes, this step waits. A Claude role changes only `thai.paragraphs[][].th`, `thai.summary`, and `glossary[].thai` of the named rows, builds the page again with the next `--rev`, and uploads it. Daniel's word on that page starts this step.
+3. For each book of the level, in the page order: `POST /api/packages/<book>/approve-all`, or `approveBook`. The result is `approved=<packages of the book> skipped=0`.
+4. Checks: `git diff --name-only -- content/primary | wc -l` equals the package count of the level (50 for level 5). For each changed file, the JSON equals the base JSON once the `approval` key is removed from both. In the new file all 6 parts have `status` `approved` and the date of the day. `content/primary/tags.json` and each `db` key are unchanged. The role restores a file that fails with `git checkout -- <file>`.
+5. Rebuild the page again with the same arguments. `cmp` exits 0, because the page is approval-blind.
+6. Commit the package files with explicit paths. The subject starts `content(primary): level <n> approved after Daniel's Thai word`. The body names Daniel's Task id and the sha256 of each page. The `[b]` line becomes `[x]` with `approved_books=<list> approved=<n> skipped=0 page_sha256=<hex> task=<id>`.
+7. No injector run and no database write follow. The first real write stays a separate `[b]` line of Phase 5.
+
+## 9. Review and acceptance (Tasks 6.9, 6.10)
+
+- One review at the head after Task 6.3, by a model family other than the Red and Green families. It reads the diff, the 2 test files, and the evidence file (labeled counts, no Thai). It reads no page and no package. It checks S1 to S4 and the CLI contract. It reports and fixes nothing. A finding blocks only when it shows a wrong, missing, repeated, or reordered row; an unreported gap; a write of an approval value or a package file; an output path inside the repository; or Thai or a secret in a committed file. Everything else goes to `measure/tech-debt.md`.
+- Acceptance: the gates of the plan; the closed file list (`git diff --name-only <phase_base_sha>..HEAD`, 0 lines outside the list); `git diff <phase_base_sha>..HEAD | grep -c -P '[\x{0E00}-\x{0E7F}]'` prints 0; `rg -n 'measure/tracks'` over the 2 test files has 0 hits (A9); the evidence checks of section 7.3 for level 5.
+
+## 10. Intentionally red and the aggregate suite
+
+- Between the Red commit and the Green commit, the 2 new test files fail on purpose. The orchestrator does not run `PROJECT_TESTS` there. The Red gate runs only the named files.
+- `PROJECT_TESTS` runs once, at acceptance, in one heavy-run. The baseline of failing names is empty. A failing name there is a defect of this phase unless another track owns it and the report says so.
+- No test of this phase stays red at the end. A skipped test is a failure of the gate (`skipped` is 0 in the new files).
+- The 131 regression tests keep their numbers. If one needs a change, the Green role stops and asks. Nothing in this phase is expected to change them.
+- `tsc --noEmit` shows `TS2307` for the 2 missing modules while the Red state holds. That is expected. It must show 0 errors at the Green gate.
+
+## 11. Anti-pattern coverage (`measure/anti-patterns.md`; A1 and A8 retired; the file ends at A10)
+
+| Class | Phase 6 defense and falsification |
+|---|---|
+| A2 consent-blind publish gate | The publish gate here is Daniel's Thai word, which `approve-all` records. The pages are approval-blind (TR9, TC9; mutant M-D24). The approval step runs only when the rebuilt page equals the page that Daniel saw (section 8, step 1), and the commit names his Task id and the page sha256. Falsified when the step runs with a `cmp` that fails. |
+| A3 digit-only as a labeled count | Every count is a labeled integer: `PAGE ... rows= gaps= chars=`, the verifier lines, `approved= skipped=`. The tests compare the integers with values that they compute from their own fixture (TC2, TC12). Mutant M-D44 removes a label and TC2 fails. |
+| A4 vacuous pass on nothing done | Static rows assert that their file exists, so the Red state shows `passed` 0. A run with 0 packages, a missing book, or an empty folder exits 2 (TR11, TC7; M-D26, M-D35). The verifier needs `rows` equal to the expected number and above 0. A gap never gives a page (TC5; M-D33). |
+| A5 false-claim text vs test reality | A task becomes `[x]` only with its capture file. The track note says "page uploaded, waiting for Daniel's Thai word" until he answers. The orchestrator reruns the verifier and the `grep` gates of section 7.3. |
+| A6 registry-note overstatement | `tracks.md` must not say that a level is approved or checked before the word of Daniel. The check is `rg -n -i 'thai.*(approved|checked)' measure/tracks.md` on the lines of this track, read against the `[b]` lines. |
+| A7 over-broad filter | The self-contained scan matches tags and attributes, not bare words (TR6 keeps the words `link`, `script`, `flex`, `url`, `grid` in a lesson text). The Thai count uses the range U+0E00 to U+0E7F. The secret scan uses `postgres(ql)?://` only. |
+| A9 archived track path | The new tests read no `measure/tracks` path (acceptance `rg`). |
+| A10 generated-facts drift | Not applicable: this project has no `measure/generated/`. |
+| A11 candidate | A path that is tested only on synthetic data is not tested on real data. The ASCII fixtures cannot prove the Thai bytes. The independent verifier of section 7 proves them on the real packages, and TC11 proves the UTF-8 writer with non-Thai multi-byte text. The strategy role does not edit `anti-patterns.md`. |
+
+## 12. Residual risks (not proven by this phase)
+
+- The Google Doc is not the HTML file. Docs can change fonts, widths, and white space. The `EXPORT` line checks that all ids and strings arrive. It does not check the look of the Doc.
+- The synthetic rows use ASCII text. A change to `render.ts` after Task 6.3 needs a new run and a new verifier pass before Daniel sees a page.
+- A page of 2267 rows is a long read. The default keeps one row for each sentence pair, because a fix has to name one sentence. The `--book` form gives shorter pages if the PM wants them.
+- A page shows only the new Thai. It does not show the Thai of the old article that a rebuilt package replaces.
+- The approval step trusts `approveBook`, which also sets the text, bank, images, audio, and lesson parts (DT8).
+- A page with a gap is never written, so a stale file of an older run can stay in the out folder. The run task uses a new `--rev` for each change and lists the folder in `MANIFEST.txt`.
+- Daniel's fixes need a Claude role and a new page. That loop is described in section 8, step 2, and has no code of its own.
+
+## 13. Routes and briefs
+
+Routes rule (PM, 2026-12-08). The orchestrator runs `ra-quota pick red` and `ra-quota pick green`, and starts each role on exactly the route that the command prints. The current pick prints `opencode/tinsel-alpha-free` for every role. A non-Claude route must not see Thai. The Red and Green briefs therefore forbid every read of real package text, and their tests use ASCII text only. Task 6.3 and the run tasks 6.5 to 6.8 run on a Claude route, because the page holds Thai. The orchestrator names that route itself if the pick prints another one. The review role is a model family other than the Red and Green families. It reads no page and no package. The evidence files hold counts only.
+
+### Brief for the Red role (Task 6.1)
+
+Write `dashboard/__tests__/thai-check-render.test.ts` (rows TR1 to TR12) and `dashboard/__tests__/make-thai-check-page.test.ts` (rows TC1 to TC14) from sections 3, 5, and 6 of this part. Write no product code. Build each package inside the test file from ASCII text (`EN-1`, `TH-1`). Parse it with `LessonPackageSchema` from `../lib/lesson-package/schema`. For the CLI rows, write it as JSON into a temporary folder. Read only these files: this strategy part, `dashboard/lib/lesson-package/schema.ts`, `files.ts`, and `bank-plan.ts`, `dashboard/scripts/apply-rebuild-map.ts`, and `dashboard/__tests__/apply-rebuild-map.test.ts` (for the style of a `main` test). Do not read, list, or search `content/`, `docs/content-plans/`, `dashboard/__tests__/fixtures/lesson-package-fixture.ts`, `dashboard/lib/lesson-package/checks.ts`, or `~/Desktop/handoff/`. Name `dashboard/` or `measure/` in each `rg` and `grep` path. Load each module with a dynamic import inside the test. Start each static row with a file-exists assert. Put no Thai character in a test file: check with `grep -c -P '[\x{0E00}-\x{0E7F}]'`. Stop and report if a contract of section 3 is not testable. This phase adds no Next.js route, so `dashboard/AGENTS.md` does not apply, and you never stage it. Gate: `RED_TEST_COMMAND_D` exits 1, `failed` equals the number of tests, `passed` is 0, `skipped` is 0; eslint exits 0 on both files; `git diff --name-only` shows the 2 new files only. Run vitest and tsc only inside one heavy-run. Commit the 2 files with explicit paths.
+
+### Brief for the Green role (Task 6.2)
+
+Write `dashboard/lib/thai-check/render.ts` and `dashboard/scripts/make-thai-check-page.ts` from section 3 so that `GREEN_TEST_COMMAND_D` exits 0. Do not edit a test file. If a test is wrong, stop and report it. Reuse `loadPackageFolder` and `REPO_ROOT` from `../lesson-package/files`, `LEVEL_BOOKS` from `../lesson-package/bank-plan`, the `LessonPackage` type, and the `main` and `import.meta.url` pattern of `apply-rebuild-map.ts`. Do not import `store` or anything of `lib/inject`. Use no clock, no random value, no `process.env`, no network, and no child process. Escape every string. Write the page file only. The read limits of the Red brief apply: no `content/`, no real package text, no `checks.ts`, no shared fixture. Then run the mutant gate of section 6: apply each mutant M-D1 to M-D45 to a scratch copy, run the named row, expect a failure, and revert. Capture `green-6-2-mutants-<sha8>.txt` with one line `M-D<n> caught by <row> (exit 1)` for each mutant. A mutant that no row catches fails the gate: report it. Gate: `GREEN_TEST_COMMAND_D`, `REGRESSION_TESTS` (131 tests), and `PROJECT_LINT` exit 0. Run vitest and tsc only inside one heavy-run. Commit with explicit paths.
+
+### Note for the run roles (Tasks 6.3, 6.5 to 6.8; Claude route)
+
+Follow plan Task 6.3 and section 7. Write `verify-thai-check.py` in Task 6.3 from section 7.1 and reuse it in the later levels. Print no Thai to the log, to the evidence, or to a report: use the labeled integers only. Do not edit a package file or an approval value. If a check fails, stop before the upload and report the failing line. After the upload, send the Drive link, the sha256, and the counts to the PM through the orchestrator.
