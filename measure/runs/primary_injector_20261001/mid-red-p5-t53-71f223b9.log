@@ -30,3 +30,8 @@ Against Green: 14 passed, 0 failed. ESLint exits 0.
 Mutant proof: scratch copy at ~/.cache/tmp/apply-m14-CeZtDn (outside the repo). The write guard ignores options.write. The test run with -t M14 exits 1: 1 failed, the sha256 of a dry-run file changed. The repo script stays unchanged.
 Facts changed: none.
 Round 3: M3 gets an explicit 60000 ms timeout (third argument of it). No other line changes. Tests: 14 passed. ESLint exits 0. Facts changed: none.
+Round 4 (finding F1, mutant M-B12): row M15 added at the end of the test file. The 14 rows stay byte-equal.
+M15 spies on fs.renameSync. The second rename, and then the first rename in a second sub-case, throws. The run uses --write on 3 mapped packages. The row checks a non-zero exit, equal sha256 for all files, and no staged file in the content root.
+Against Green: 1 failed (M15), 14 passed. The failure is the F1 symptom: with the second rename failing, the first package already holds the new bytes.
+Proof it can pass: scratch copy at ~/.cache/tmp/apply-m15-PhM18Q (outside the repo) with a minimal recovery in writeReplaces (restore the original bytes of renamed files, delete staged files, rethrow). The -t M15 run there passes: 1 passed, exit 0. The repo script stays unchanged.
+ESLint exits 0. Facts changed: none.

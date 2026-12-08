@@ -715,3 +715,47 @@ describe('M14: a dry run writes nothing (falsified by M-B8 variant)', () => {
     expect(found.sort()).toEqual([...s.files.values()].sort());
   });
 });
+
+describe('M15: a rename failure leaves every package unchanged (falsified by M-B12)', () => {
+  it('when the second or the first rename fails, all bytes stay and no staged file stays', async () => {
+    const mod = await loadMod();
+    for (const failAt of [2, 1]) {
+      const s = makeScenario(
+        [
+          { id: 'quest-5/l01', level: 5 },
+          { id: 'quest-5/l02', level: 5 },
+          { id: 'quest-5/l03', level: 5 },
+        ],
+        [
+          { level: 5, keepId: 'keep-a', package: 'quest-5/l01' },
+          { level: 5, keepId: 'keep-b', package: 'quest-5/l02' },
+          { level: 5, keepId: 'keep-c', package: 'quest-5/l03' },
+        ],
+        [],
+        ['keep-a', 'keep-b', 'keep-c'],
+      );
+      const before = shasOf(s);
+      const origRename = fs.renameSync;
+      let calls = 0;
+      vi.spyOn(fs, 'renameSync').mockImplementation((...args: Parameters<typeof origRename>) => {
+        calls += 1;
+        if (calls === failAt) throw new Error('rename failed in test');
+        return origRename(...args);
+      });
+      const { code } = await runMain(mod, scenarioArgs(s, true));
+      vi.restoreAllMocks();
+      expect([1, 2], `failAt=${failAt}`).toContain(code);
+      expect(shasOf(s), `failAt=${failAt}`).toEqual(before);
+      const found: string[] = [];
+      const walk = (dir: string): void => {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+          const full = path.join(dir, entry.name);
+          if (entry.isDirectory()) walk(full);
+          else found.push(full);
+        }
+      };
+      walk(s.contentRoot);
+      expect(found.sort(), `failAt=${failAt}`).toEqual([...s.files.values()].sort());
+    }
+  });
+});
