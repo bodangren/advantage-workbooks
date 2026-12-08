@@ -29,3 +29,4 @@ M14 runs main without --write on a fixture with set=2. It checks exit 0, write=f
 Against Green: 14 passed, 0 failed. ESLint exits 0.
 Mutant proof: scratch copy at ~/.cache/tmp/apply-m14-CeZtDn (outside the repo). The write guard ignores options.write. The test run with -t M14 exits 1: 1 failed, the sha256 of a dry-run file changed. The repo script stays unchanged.
 Facts changed: none.
+Round 3: M3 gets an explicit 60000 ms timeout (third argument of it). No other line changes. Tests: 14 passed. ESLint exits 0. Facts changed: none.

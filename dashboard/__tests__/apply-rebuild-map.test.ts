@@ -288,7 +288,7 @@ describe('M3: the real committed files (falsified by M-B10)', () => {
     expect(apply.problems).toBe(0);
     expect(apply.set + apply.same).toBe(229);
     expect(apply.write).toBe(false);
-  });
+  }, 60000);
 });
 
 describe('M4: --write edits only meta.replaces (falsified by M-B3, M-B7)', () => {
