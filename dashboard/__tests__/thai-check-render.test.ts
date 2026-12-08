@@ -601,3 +601,56 @@ describe('TR12: the text for Daniel (falsified by M-D27, M-D28)', () => {
     expect(/[\u0E00-\u0E7F]/.test(page.html)).toBe(false);
   });
 });
+
+// Contract for TR13: an extra Thai paragraph gives a gap with reason
+// 'no-english-paragraph'. The page shows '[MISSING: no English text]'.
+// The extra Thai text stays visible in the output.
+describe('TR13: extra Thai paragraph (falsified by M-D47)', () => {
+  it('a Thai paragraph with no English paragraph gives a gap and a visible marker', async () => {
+    assertRenderFile();
+    const mod = await loadMod();
+    const pkg = makePkg({
+      paragraphs: ['EN-PARA-1'],
+      thaiParagraphs: [
+        [{ en: 'EN-1', th: 'TH-1' }],
+        [{ en: 'EN-EXTRA-1', th: 'TH-EXTRA-1' }, { en: 'EN-EXTRA-2', th: 'TH-EXTRA-2' }],
+      ],
+    });
+    const page = mod.renderThaiCheck(makeInput([bk('quest-5', [tp('quest-5/l01', pkg)])]));
+    expect(page.gaps.length).toBeGreaterThanOrEqual(1);
+    expect(page.gaps.some((g) => g.reason === 'no-english-paragraph')).toBe(true);
+    expect(page.html).toContain('[MISSING: no English text]');
+    expect(page.html).toContain('TH-EXTRA-1');
+    expect(page.html).toContain('TH-EXTRA-2');
+    expect(page.rowIds).toContain('Q5-L01-T1');
+    expect(page.rowIds).toContain('Q5-L01-SUM');
+    const row = parseRows(page.html).find((r) => r.id === 'Q5-L01-T1');
+    expect(row?.en).toBe('EN-1');
+    expect(row?.th).toBe('TH-1');
+  });
+});
+
+// Contract for TR7b: the render function never sorts a caller array in place.
+// A frozen input with two packages makes a direct sort throw. The output
+// keeps the input order.
+describe('TR7b: caller arrays stay in place (falsified by M-D50)', () => {
+  it('a frozen input with two packages renders in input order and keeps the order', async () => {
+    assertRenderFile();
+    const mod = await loadMod();
+    const build = (): ThaiCheckInput => makeInput([bk('quest-5', [
+      tp('quest-5/l10', makePkg({ lesson: 'l10', number: 10, title: 'Ten' })),
+      tp('quest-5/l02', makePkg({ lesson: 'l02', number: 2, title: 'Two' })),
+    ])]);
+    const frozen = deepFreeze(build());
+    const beforeIds = frozen.books[0].packages.map((p) => p.id);
+    expect(beforeIds).toEqual(['quest-5/l10', 'quest-5/l02']);
+    let page: ThaiCheckPage | undefined;
+    expect(() => { page = mod.renderThaiCheck(frozen); }).not.toThrow();
+    expect(frozen.books[0].packages.map((p) => p.id)).toEqual(beforeIds);
+    expect(headings(page?.html ?? '', 'h3')).toEqual(['Q5-L10 \u2014 Ten', 'Q5-L02 \u2014 Two']);
+    expect(page?.rowIds.slice(0, 2)).toEqual(['Q5-L10-T1', 'Q5-L10-SUM']);
+    const plain = build();
+    mod.renderThaiCheck(plain);
+    expect(plain.books[0].packages.map((p) => p.id)).toEqual(['quest-5/l10', 'quest-5/l02']);
+  });
+});

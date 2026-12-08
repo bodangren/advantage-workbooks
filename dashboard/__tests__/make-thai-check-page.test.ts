@@ -796,3 +796,162 @@ describe('TC14: subprocess (falsified by M-D42)', () => {
     expect(listOut(gapOut)).toEqual([]);
   });
 });
+
+// Contract for TC15: a repeated --book exits 2 and names the duplicate.
+// The render function throws an error that names a duplicate package id
+// or a duplicate row id. Row ids stay unique.
+describe('TC15: duplicate selection and duplicate ids (falsified by M-D46)', () => {
+  it('duplicate books exit 2 and duplicate packages throw', async () => {
+    assertScriptFile();
+    const mod = await loadMod();
+    const base = makeBase();
+    const root = path.join(base, 'root');
+    writeDefault(root, 'quest-5', 'l01');
+    writeDefault(root, 'bank-5', 'b001');
+
+    const outDup = path.join(base, 'out-dup');
+    const dup = await runMain(mod, ['--book', 'quest-5', '--book', 'quest-5', ...tail(), '--content-root', root, '--out', outDup]);
+    expect(dup.code).toBe(2);
+    expect(dup.stdout).toBe('');
+    expect(dup.stderr).toMatch(/duplicate/i);
+    expect(dup.stderr).toContain('quest-5');
+    expect(dup.stderr).toContain('Usage');
+    expect(listOut(outDup)).toEqual([]);
+
+    const outOverlap = path.join(base, 'out-overlap');
+    const overlap = await runMain(mod, ['--level', '5', '--book', 'quest-5', ...tail(), '--content-root', root, '--out', outOverlap]);
+    expect(overlap.code).toBe(2);
+    expect(overlap.stdout).toBe('');
+    expect(overlap.stderr).toContain('Usage');
+    expect(listOut(outOverlap)).toEqual([]);
+
+    type RenderInput = {
+      title: string;
+      date: string;
+      rev: number;
+      books: { id: string; packages: { id: string; pkg: LessonPackage }[] }[];
+    };
+    const renderMod = (await import('../lib/thai-check/render')) as unknown as {
+      renderThaiCheck: (input: RenderInput) => unknown;
+    };
+    const pkg = makePkg({ book: 'quest-5', lesson: 'l01' });
+    const entry = { id: 'quest-5/l01', pkg };
+    const dupPackage: RenderInput = {
+      title: 'T',
+      date: '2026-12-08',
+      rev: 1,
+      books: [{ id: 'quest-5', packages: [entry, entry] }],
+    };
+    expect(() => renderMod.renderThaiCheck(dupPackage)).toThrow(/duplicate/i);
+    const dupBook: RenderInput = {
+      title: 'T',
+      date: '2026-12-08',
+      rev: 1,
+      books: [
+        { id: 'quest-5', packages: [entry] },
+        { id: 'quest-5', packages: [entry] },
+      ],
+    };
+    expect(() => renderMod.renderThaiCheck(dupBook)).toThrow(/duplicate/i);
+  });
+});
+
+// Contract for TC16: a symbolic link at the page file name is refused.
+// The link target keeps its bytes. A regular existing file is replaced.
+describe('TC16: final destination links (falsified by M-D48)', () => {
+  it('a link at the page file name is refused and a regular file is replaced', async () => {
+    assertScriptFile();
+    const mod = await loadMod();
+    const base = makeBase();
+    const fakeRoot = path.join(base, 'repo');
+    fs.mkdirSync(fakeRoot, { recursive: true });
+    const root = path.join(base, 'root');
+    writeDefault(root, 'quest-5', 'l01');
+    const fileName = '2026-12-08-primary-quest-5-thai-check-rev1.html';
+    const argsFor = (out: string): string[] => ['--book', 'quest-5', ...tail(), '--content-root', root, '--out', out];
+
+    const targetIn = path.join(fakeRoot, 'packages', 'quest-5', 'victim.txt');
+    fs.mkdirSync(path.dirname(targetIn), { recursive: true });
+    fs.writeFileSync(targetIn, 'INSIDE-TARGET-BYTES\n');
+    const shaIn = shaOf(targetIn);
+    const outIn = path.join(base, 'out-in');
+    fs.mkdirSync(outIn, { recursive: true });
+    fs.symlinkSync(targetIn, path.join(outIn, fileName));
+    const runIn = await runMain(mod, argsFor(outIn), { repoRoot: fakeRoot });
+    expect(runIn.code).not.toBe(0);
+    expect(runIn.stdout).not.toContain('WROTE');
+    expect(shaOf(targetIn)).toBe(shaIn);
+    expect(fs.lstatSync(path.join(outIn, fileName)).isSymbolicLink()).toBe(true);
+
+    const targetOut = path.join(base, 'outside-target.txt');
+    fs.writeFileSync(targetOut, 'OUTSIDE-TARGET-BYTES\n');
+    const shaOut = shaOf(targetOut);
+    const outOut = path.join(base, 'out-out');
+    fs.mkdirSync(outOut, { recursive: true });
+    fs.symlinkSync(targetOut, path.join(outOut, fileName));
+    const runOut = await runMain(mod, argsFor(outOut), { repoRoot: fakeRoot });
+    expect(runOut.code).not.toBe(0);
+    expect(runOut.stdout).not.toContain('WROTE');
+    expect(shaOf(targetOut)).toBe(shaOut);
+    expect(fs.lstatSync(path.join(outOut, fileName)).isSymbolicLink()).toBe(true);
+
+    const outReg = path.join(base, 'out-reg');
+    fs.mkdirSync(outReg, { recursive: true });
+    const destReg = path.join(outReg, fileName);
+    fs.writeFileSync(destReg, 'OLD-REGULAR\n');
+    const shaReg = shaOf(destReg);
+    const runReg = await runMain(mod, argsFor(outReg), { repoRoot: fakeRoot });
+    expect(runReg.code).toBe(0);
+    expect(fs.readFileSync(destReg, 'utf8').startsWith('<!DOCTYPE html>')).toBe(true);
+    expect(shaOf(destReg)).not.toBe(shaReg);
+  });
+});
+
+// Contract for TC17: the repository guard binds to the actual checkout.
+// It does not read the environment and it does not depend on the cwd.
+describe('TC17: repository root binding (falsified by M-D49)', () => {
+  it('the out guard does not depend on the environment or the working directory', async () => {
+    assertScriptFile();
+    const mod = await loadMod();
+    expect(mod).toBeDefined();
+    const base = makeBase();
+    const root = path.join(base, 'root');
+    writeDefault(root, 'quest-5', 'l01');
+    const otherRoot = path.join(base, 'other-root');
+    const otherCwd = path.join(base, 'other-cwd');
+    fs.mkdirSync(otherRoot, { recursive: true });
+    fs.mkdirSync(otherCwd, { recursive: true });
+    const fileName = '2026-12-08-primary-quest-5-thai-check-rev1.html';
+    const outDirs = [
+      path.join(DASH_DIR, `tc17-out-${process.pid}`),
+      path.join(DASH_DIR, `tc17-out2-${process.pid}`),
+    ];
+    const tsxBin = path.join(DASH_DIR, 'node_modules', '.bin', 'tsx');
+    const runChild = (out: string, env: NodeJS.ProcessEnv) => spawnSync(
+      tsxBin,
+      [path.join(DASH_DIR, 'scripts', 'make-thai-check-page.ts'), '--book', 'quest-5', ...tail(), '--content-root', root, '--out', out],
+      { cwd: otherCwd, encoding: 'utf8', timeout: 120000, env },
+    );
+    try {
+      for (const outDir of outDirs) fs.mkdirSync(outDir, { recursive: true });
+      const envWith: NodeJS.ProcessEnv = { ...process.env, WORKBOOKS_ROOT: otherRoot };
+      const withEnv = runChild(outDirs[0], envWith);
+      expect(withEnv.error).toBeUndefined();
+      expect(withEnv.status).not.toBe(0);
+      expect(withEnv.stdout ?? '').not.toContain('WROTE');
+      expect(withEnv.stderr ?? '').toMatch(/repository/i);
+      expect(fs.existsSync(path.join(outDirs[0], fileName))).toBe(false);
+
+      const envWithout: NodeJS.ProcessEnv = { ...process.env };
+      delete envWithout.WORKBOOKS_ROOT;
+      const withoutEnv = runChild(outDirs[1], envWithout);
+      expect(withoutEnv.error).toBeUndefined();
+      expect(withoutEnv.status).not.toBe(0);
+      expect(withoutEnv.stdout ?? '').not.toContain('WROTE');
+      expect(withoutEnv.stderr ?? '').toMatch(/repository/i);
+      expect(fs.existsSync(path.join(outDirs[1], fileName))).toBe(false);
+    } finally {
+      for (const outDir of outDirs) fs.rmSync(outDir, { recursive: true, force: true });
+    }
+  });
+});

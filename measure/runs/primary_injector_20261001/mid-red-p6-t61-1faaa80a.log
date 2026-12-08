@@ -49,3 +49,30 @@ plan_updates: Task 6.1 [x] with evidence and Red commit 89a35f9
 known_failures: TR1 to TR12 and TC1 to TC14 fail at the file-exists assert (expected Red). Total failed=26.
 handoff: Green pair D implements dashboard/lib/thai-check/render.ts and dashboard/scripts/make-thai-check-page.ts from section 3 of the strategy and the contracts in the two test file headers. Facts changed: none.
 END_MEASURE_AGENT_RESULT
+
+Round 2 (fix round for Review A findings F2, F3, F4, F5, F7; role_base_sha 00593271).
+Change: append rows TR13, TR7b, TC15, TC16, TC17. The 26 old rows stay byte-equal (insertions only).
+Contracts: TR13 gives a gap with reason no-english-paragraph, the marker [MISSING: no English text], and the extra Thai text in the output (M-D47).
+TC15: a repeated --book exits 2 and names the duplicate; a level plus an overlapping book exits 2; the render function throws a duplicate error for a repeated package or book (M-D46).
+TC16: a symbolic link at the page file name is refused inside and outside the repository; the target keeps its sha256; a regular existing file is replaced (M-D48).
+TC17: a subprocess with WORKBOOKS_ROOT set to another folder and a different cwd gets a refusal for an --out inside the real checkout; the same refusal holds without the env var; the test removes its dashboard subfolders in finally (M-D49).
+TR7b: a frozen input with two packages renders in input order; the caller array keeps its order (M-D50).
+Main repo run in one heavy-run: exit 1, failed=4, passed=27, skipped=0 (31 tests). Failed: TR13, TC15, TC16, TC17. TR7b passes at HEAD: the current code does not sort in place.
+Eslint exit 0 on both files. Thai count 0 in both files. Forbidden string hits 0 in both files.
+Scratch proof: worktree at ~/.cache/tmp/p6t61-r2-proof-9436 (outside the repo), detached at 00593271, with a minimal fix in render.ts and the CLI. One heavy-run of both test files there: exit 0, 31 passed. The M-D50 mutant (in-place package sort) in the scratch: TR7b fails, exit 1, TypeError on the frozen array. The scratch was deleted after the runs.
+Plan state: Task 6.1 line marked [~] for this round, then restored byte-equal ([x] with the round 1 evidence) before the commit. Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: primary_injector_20261001
+phase: Phase 6: Thai-check pages for the 550 packages
+baseline_sha: 1faaa80a5f75f78e1920489773d76be9ad091b25
+role_base_sha: 00593271f980bab5fd6316af5268f0c229e21711
+commits: round 2 commit is the commit that holds this log; round 1 commits 89a35f932f10b766da8f608168eb29cc36694606, 1f01097360ab10819f45fb27be261cc4a2c6edd9
+tests_run: vitest both files exit 1, failed=4, passed=27, skipped=0; TR7b passes at HEAD and fails under M-D50 in scratch; eslint exit 0; scratch fix proof 31 passed, exit 0 (scratch deleted)
+files_changed: dashboard/__tests__/thai-check-render.test.ts, dashboard/__tests__/make-thai-check-page.test.ts, measure/runs/primary_injector_20261001/mid-red-p6-t61-1faaa80a.log
+plan_updates: Task 6.1 [~] for round 2, restored byte-equal [x]; plan.md is not in the round 2 commit
+known_failures: TR13, TC15, TC16, TC17 fail at HEAD 00593271 for the Review A defects F2, F3, F4, F5. Total failed=4.
+handoff: Green (fix round) closes F2 to F5 in render.ts and the CLI and keeps TR7b green under M-D50. Facts changed: none.
+END_MEASURE_AGENT_RESULT
