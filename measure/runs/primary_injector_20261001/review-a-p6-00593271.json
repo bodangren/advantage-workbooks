@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 6: Thai-check pages for the 550 packages",
+  "baseline_sha": "1faaa80a5f75f78e1920489773d76be9ad091b25",
+  "phase_base_sha": "1faaa80a5f75f78e1920489773d76be9ad091b25",
+  "role_base_sha": "00593271f980bab5fd6316af5268f0c229e21711",
+  "audited_head_sha": "00593271f980bab5fd6316af5268f0c229e21711",
+  "status": "fail",
+  "summary": "The level 5 evidence records 2267 matching rows and a successful repeat. The generator has missing-row, duplicate-row, and output-containment defects. The committed verifier also contains two prohibited characters. Facts changed: none.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: measure/runs/primary_injector_20261001/verify-thai-check.py:21 contains two literal characters in U+0E00 to U+0E7F. The count-only scan of the exact committed diff gives 2. Use ASCII escapes for the range and rerun the committed-content gate.",
+    "F2 [Blocker] review-a: dashboard/lib/thai-check/render.ts:175-195 iterates English paragraphs only. An extra Thai paragraph never gets a row or gap. ThaiSchema permits this input (dashboard/lib/lesson-package/schema.ts:147-151,264-288). The ASCII probe gave inputPairs=2, rows=2, gaps=0, secondPairPresent=false; only the first pair and summary remain. Reject the mismatch or preserve and report the additional rows.",
+    "F3 [Blocker] review-a: dashboard/scripts/make-thai-check-page.ts:105-106,124-126,226-242 accepts duplicate book selections. The renderer at dashboard/lib/thai-check/render.ts:158-172 then emits repeated rows and IDs. The ASCII probe gave duplicateSelectionRows=4, distinctIds=2, gaps=0. Reject duplicate book selections and enforce unique row IDs.",
+    "F4 [Blocker] review-a: dashboard/scripts/make-thai-check-page.ts:219-224,283-287 validates the output folder but not the final file destination. The direct write follows existing file links, so the page can overwrite a file inside the repository or a package file. TC8 covers directory links only. Enforce containment at the actual write destination and refuse non-regular destinations.",
+    "F5 [Blocker] review-a: dashboard/scripts/make-thai-check-page.ts:4,219-224 trusts REPO_ROOT from dashboard/lib/lesson-package/files.ts:12-17. That value depends on WORKBOOKS_ROOT and the working directory, not the actual checkout location. The repository containment guarantee is consequently not independent of invocation context. Bind the output guard to the actual checkout root. This dependency also violates S3's no-environment rule."
+  ],
+  "nonblocking_findings": [
+    "F6 [Major] review-a: measure/runs/primary_injector_20261001/verify-thai-check.py:37-71,159-167 accepts an empty book and a page with no rows. The in-memory empty fixture gives EXPECTED rows=0, FOUND rows=0, verifier_return=0. The strategy requires a positive row count. A missing page itself raises FileNotFoundError. The pinned level 5 evidence has positive counts; this is a verifier defect, not evidence of a wrong delivered page.",
+    "F7 [Nit] review-a: dashboard/__tests__/thai-check-render.test.ts:402 builds a frozen input with one package. The Green log explicitly records that the direct array-sort form of M-D19 passes TR7. The mutant capture reports a different caught form. Use a frozen input with two packages to test the direct form.",
+    "F8 [Nit] review-a: measure/runs/primary_injector_20261001/verify-thai-check.py:169-182 verifies exported strings by global substring membership. It cannot establish row association, order, or multiplicity in the Drive conversion. The HTML verification is exact, and the export check matches the documented strategy limitation. Treat the export result as presence evidence only.",
+    "F9 [Nit] review-a: dashboard/scripts/make-thai-check-page.ts:230-231,283-287 lets filesystem exceptions escape the main function. Unreadable book folders and unwritable output paths can therefore bypass the documented numeric return and structured diagnostics. No evidence indicates this occurred in the level 5 run."
+  ],
+  "evidence": [
+    "HEAD matched 00593271f980bab5fd6316af5268f0c229e21711 at the start and after the code review. The reviewed range contains 11 files, all within the closed Phase 6 list.",
+    "The committed-file scan found zero Thai characters in the four dashboard files and the evidence logs. The verifier has exactly two characters on line 21. The diff has zero postgres URL matches and the new tests have zero measure/tracks matches.",
+    "render.ts:60-66,112-130,158-215,223-241 escapes dynamic cell, attribute, and heading strings. It emits one table per lesson, ordered sentence/glossary/summary rows, and the exact All OK prompt. It reads no clock or approval field.",
+    "make-thai-check-page.ts:272-281 reports gaps or a size failure before creating any output folder. TC5, TC7, TC10, TC11, TC12 and TC14 assert actual behavior, counts, bytes and exits. Normal directory containment handles relative and existing directory-link paths (TC8).",
+    "bank-plan.ts:38-43 and levelBooks at make-thai-check-page.ts:161-166 match all five expected lists. State evidence gives levels 5/6/7 totals of 50/100/100 packages and 2267/4735/5022 rows. Level 8 splits into 42+108 packages and 2315+5688 rows; level 9 splits into 42+108 and 2369+5728. The estimated full sizes exceed 800000; the split estimates do not. Actual later-level sizes remain unverified.",
+    "Task 6.1 log records Red exit 1 with 26 missing-file failures and a scratch stub exit 0 with 26 passes. All 26 test bodies contain further assertions. TC2 uses labeled parsing (make-thai-check-page.test.ts:168-181) and compares the SHA and byte count with the actual file.",
+    "Task 6.2 log records Green 26 passes, regression 131 passes, lint and tsc exit 0. Mutant capture has 45 named catching rows with exit 1. The log discloses the M-D19 direct-form exception; the plan preserves that exception.",
+    "Task 6.3 evidence records PAGE level=5 books=2 packages=50 rows=2267 gaps=0 chars=216716, cmp exit 0, matching IDs and both cells for 2267 rows, and 0 duplicate IDs or order errors. The evidence records SHA 0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b, Google Doc type and export presence counts of 2267, and LOOK pages_opened=1 columns=3 tofu=0. The review did not open the real page or the packages.",
+    "The verifier uses Python standard library imports and independently reads JSON, sorts by meta.number, and compares rows in sequence. It imports no generator code. The recorded verifier mutation checks reject a renamed ID, deleted row, and added script tag.",
+    "The stale graph database contains no Thai-check files. The exact committed symbol search found only the four new dashboard files. All new exports are additive; no pre-existing consumer signature changes. No graph rebuild was permitted. Graph checkpoint: no-report-warranted.",
+    "The named test rerun finished after this audit. It ran during the remediation Red task, with two modified test files and HEAD still at the audited SHA. Exit 1: 10 files passed, 2 failed; 158 tests passed, 4 failed. The new TC15, TC16 and TR13 failed on the intended behavior assertions. TC17 failed at subprocess module resolution, not the intended repository guard. The rerun is not immutable-HEAD test evidence."
+  ],
+  "commands": [
+    "git rev-parse HEAD: exit 0, exact audited SHA.",
+    "git diff --stat 1faaa80a..00593271; git diff 1faaa80a..00593271 -- dashboard/: exit 0, reviewed 11 paths and all four dashboard diffs.",
+    "git diff --check 1faaa80a..00593271: exit 0, no whitespace errors.",
+    "Count-only Python scan of git show for each changed file and git diff: exit 0; prohibited characters=2, postgres URL matches=0, test archived-track references=0.",
+    "repo-graph files ./graph.db thai-check: exit 0, empty table (stale database). git grep -l of new symbols at audited HEAD in dashboard: exit 0, four files.",
+    "ASCII in-memory tsx renderer probe: exit 0; extra paragraph silently omitted and duplicate book selection produced duplicate IDs.",
+    "python3 -I in-memory verifier fixture with mocked open and listdir: exit 0; empty fixture verifier return 0; missing page raises FileNotFoundError.",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && env -u DATABASE_URL -u DATABASE_URL_UNPOOLED -u LEGACY_DATABASE_URL -u NEW_DATABASE_URL -u PRIMARY_DATABASE_URL -u POSTGRES_URL -u POSTGRES_URL_NON_POOLING -u WORKBOOKS_ROOT CI=true npx vitest run __tests__/thai-check-render.test.ts __tests__/make-thai-check-page.test.ts __tests__/inject-new-db.test.ts __tests__/inject-integration.test.ts __tests__/inject-legacy.test.ts __tests__/inject-sql.test.ts __tests__/inject-gcloud-retry.test.ts __tests__/rebuild-map.test.ts __tests__/inject-new-run.test.ts __tests__/apply-rebuild-map.test.ts __tests__/inject-dry-run.test.ts __tests__/rehearse-inject-new.test.ts': exit 1 after audit close, on the modified remediation tests; 158 passed, 4 failed. Not a test run on the exact audited tree.",
+    "Recorded Red, Green and level 5 commands and exits: see the three role logs; no real package command run by this reviewer."
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/review-a-p6-00593271.json",
+    "measure/runs/primary_injector_20261001/review-a-p6-00593271.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The ASCII renderer probe shows a missing sentence and duplicate row IDs, and render.ts:175-195 explains the missing row."},
+    {"axis": "test_meaning", "score": 3, "evidence": "TR1 compares complete cells and TC2 verifies bytes, but TR7 misses the direct M-D19 form."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat shows 11 paths, each on the Phase 6 closed list."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The level 5 evidence records exact row matches, but the committed verifier fails the character rule and the independent test rerun used modified tests."}
+  ]
+}

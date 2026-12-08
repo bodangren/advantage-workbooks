@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 6: Thai-check pages for the 550 packages",
+  "baseline_sha": "00593271f980bab5fd6316af5268f0c229e21711",
+  "phase_base_sha": "1faaa80a5f75f78e1920489773d76be9ad091b25",
+  "role_base_sha": "5721013d30cde8712af2942f9af59e3c9a24050c",
+  "audited_head_sha": "5721013d30cde8712af2942f9af59e3c9a24050c",
+  "status": "pass",
+  "summary": "All seven routed fixes are closed. The 12 named test files pass with 162 tests. The level 5 rebuild evidence records identical bytes. Two new nonblocking findings remain. Facts changed: none.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F10 [Nit] review-a: dashboard/scripts/make-thai-check-page.ts:319-330 removes the temporary path after an exclusive write failure, without confirming the current run created it. This can remove an existing temporary file. Track ownership of the temporary file before cleanup. No package write or wrong delivered row was observed.",
+    "F11 [Nit] review-a: dashboard/scripts/make-thai-check-page.ts:5 still loads files.ts, which reads WORKBOOKS_ROOT during module initialization (dashboard/lib/lesson-package/files.ts:12-17). This does not control the repaired guard or the default content root. The strict S3 no-environment rule still has an indirect dependency gap."
+  ],
+  "evidence": [
+    "F1 closed: verify-thai-check.py:21 uses an ASCII escape range. The full committed phase diff 1faaa80a..5721013d contains zero characters in U+0E00 to U+0E7F. The predicate matches both endpoints and rejects the adjacent outside characters.",
+    "F2 closed: render.ts:212-230 retains extra Thai pairs, reports no-english-paragraph, and writes a missing-English marker. TR13 checks both extra strings and the original row. The ASCII probe returned IDs T1, T2, SUM; a gap at T2; extraPresent=true; marker=true. The existing CLI gap branch and TC5 confirm exit 1 before any page write.",
+    "An ASCII probe with a whitespace English source paragraph and a nonblank sentence pair retained both pair cells. It produced T1 and SUM with no gap. PackageTextSchema rejects a zero-length paragraph; it permits a whitespace-only paragraph. The pair itself supplies both display cells.",
+    "F3 closed: make-thai-check-page.ts:131-135 rejects repeated selections. render.ts:155-167,184-187 rejects repeated package and row IDs. TC15 checks exit 2, diagnostic, no output, and two duplicate render cases. An ASCII probe with two distinct book IDs that share a row prefix rejected the duplicate row ID.",
+    "F4 closed: make-thai-check-page.ts:219-231,309-346 checks the final destination with lstat, writes a new temporary file and renames it. TC16 proves unchanged target hashes, link preservation, and regular file replacement. The lstat checks reject symbolic links regardless of link target type or relative versus absolute link text. TC8 covers relative output folders and directory links into the repository.",
+    "F5 closed: make-thai-check-page.ts:26-29,245-250 derives the checkout guard and default content root from the script location. TC17 invokes the full script path from another cwd with and without WORKBOOKS_ROOT. It tests the repository diagnostic and the absence of the output page. The independent test run passed TC17.",
+    "F6 closed: verify-thai-check.py:104-112 rejects an empty book or zero expected rows. The in-memory empty fixture returned 1 with empty_books=1 expected_rows=0. The missing page fixture raises FileNotFoundError, so it cannot pass.",
+    "F7 closed: TR7b at thai-check-render.test.ts:636-653 uses two frozen packages, checks their order and rendered headings, and checks an unfrozen input. The Red log records the direct sort mutant failing TR7b. The M-D19 note about the original single-package TR7 remains true but M-D50 covers that gap.",
+    "The new tests have substantive assertions. The Red log records 4 expected failures and 27 passes, including TR7b on the unmutated source. The Green log records 31 new and 131 regression passes, tsc and lint exit 0. The current independent run gives 162 passes across all 12 named files.",
+    "The round 2 mutant capture contains exactly 50 lines with sequential IDs M-D1 to M-D50, a named test and exit 1. The Green log explains the M-D19 variant and the corrected M-D5 anchor. No test mutators were rerun by the reviewer.",
+    "The level 5 round 2 evidence records SHA 0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b, bytes=553764 and cmp exit 0. It records 2267 exact matching rows with no gaps, duplicate IDs or order errors. The recorded Drive export gives 2267 IDs and both presence counts. The uploaded page is unchanged.",
+    "The exact round 2 diff contains 10 allowed files: two source files, two tests, the verifier, the mutant capture, three role logs and the level 5 evidence. No content file changed. The content status command printed no lines. The full phase diff has zero postgres URL matches.",
+    "The named heavy-run checked the audited SHA and clean named files before Vitest. After exit 0 it printed the same SHA and a clean-file exit 0. No overlapping changes to the reviewed sources or tests were observed.",
+    "The stale graph has no Thai-check files. The committed symbol search found only the four expected dashboard files. The gap reason union is the only changed exported contract; the CLI consumes the reason as a string. Graph checkpoint: no-report-warranted.",
+    "F8 and F9 remain in tech debt as directed. Neither is a new blocking finding. No real package or handoff page was read in this review."
+  ],
+  "commands": [
+    "git rev-parse HEAD: exit 0, exact audited SHA before and after review.",
+    "git diff --stat 00593271..5721013d; git diff 00593271..5721013d -- dashboard/: exit 0, ten allowed files; reviewed the evidence diff with prohibited characters masked.",
+    "git diff --check 00593271..5721013d: exit 0.",
+    "Count-only Python scan of git diff 1faaa80a..5721013d: exit 0, Thai characters=0, postgres URL hits=0. Mutant capture validation: 50 valid lines, complete sequential IDs. Test archived-track references=0.",
+    "python3 -I in-memory verifier fixture: exit 0 for probe process; empty fixture verifier return 1; missing page raises FileNotFoundError; range endpoint checks pass.",
+    "ASCII in-memory tsx renderer probe: exit 0. Extra pair retained and gap reported; whitespace source paragraph pair retained; duplicate row-prefix collision rejected.",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && test \"$(git rev-parse HEAD)\" = 5721013d30cde8712af2942f9af59e3c9a24050c && git diff --quiet HEAD -- lib/thai-check/render.ts scripts/make-thai-check-page.ts __tests__/thai-check-render.test.ts __tests__/make-thai-check-page.test.ts && env -u DATABASE_URL -u DATABASE_URL_UNPOOLED -u LEGACY_DATABASE_URL -u NEW_DATABASE_URL -u PRIMARY_DATABASE_URL -u POSTGRES_URL -u POSTGRES_URL_NON_POOLING -u WORKBOOKS_ROOT CI=true npx vitest run __tests__/thai-check-render.test.ts __tests__/make-thai-check-page.test.ts __tests__/inject-new-db.test.ts __tests__/inject-integration.test.ts __tests__/inject-legacy.test.ts __tests__/inject-sql.test.ts __tests__/inject-gcloud-retry.test.ts __tests__/rebuild-map.test.ts __tests__/inject-new-run.test.ts __tests__/apply-rebuild-map.test.ts __tests__/inject-dry-run.test.ts __tests__/rehearse-inject-new.test.ts; ...': exit 0, 12 files passed, 162 tests passed, 35.19 s. Post-run HEAD and clean-file checks passed.",
+    "repo-graph files ./graph.db thai-check: exit 0, empty table (stale database). Committed symbol search: exit 0, four expected files.",
+    "git status --porcelain -- content: exit 0, no output."
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/review-a-p6-5721013d.json",
+    "measure/runs/primary_injector_20261001/review-a-p6-5721013d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The renderer probes and TC15 to TC17 establish the repaired row and path behavior, with a temporary file cleanup edge noted at make-thai-check-page.ts:319-330."},
+    {"axis": "test_meaning", "score": 4, "evidence": "TR13, TR7b and TC15 to TC17 assert data, state, and diagnostic behavior; all 162 named tests pass."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat 00593271..5721013d lists only the ten authorized paths."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The independent heavy-run passed 162 tests with the audited SHA and reviewed files unchanged before and after."}
+  ]
+}

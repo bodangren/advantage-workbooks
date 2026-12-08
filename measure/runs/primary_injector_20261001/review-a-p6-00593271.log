@@ -1,0 +1,22 @@
+Review A, Task 6.9. Audited 1faaa80a5f75f78e1920489773d76be9ad091b25..00593271f980bab5fd6316af5268f0c229e21711.
+Verdict: FAIL. Five blocking findings and four nonblocking findings. See the JSON artifact for file lines, evidence, commands and recommendations.
+The level 5 run evidence confirms 2267 matching rows, no gaps, identical repeat bytes and a successful conversion presence check. No real page or package was opened by this review.
+The committed verifier has two prohibited characters. ASCII probes show an omitted extra paragraph, duplicate row IDs and an empty verifier fixture that passes.
+The CLI validates the folder but not the final file destination. Its repository root also depends on invocation context.
+The 26 new tests have substantive assertions. The earlier Green log records 26 new and 131 regression passes.
+Post-audit update: the named rerun exited 1 after the remediation Red task modified both test files. The run had 158 passes and 4 failures. TC15, TC16 and TR13 failed on the intended behavior assertions. TC17 failed on subprocess module resolution before the guard. HEAD still matches, but the rerun is not immutable-HEAD test evidence. The audit verdict and findings do not change.
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: complete
+track: primary_injector_20261001
+phase: Phase 6: Thai-check pages for the 550 packages
+commits: none
+tests_run: ASCII renderer probe exit 0 (defects confirmed); in-memory verifier probe exit 0 (empty fixture incorrectly passes); named heavy-run exit 1 after audit on modified Red tests, 158 passed and 4 failed; prior Green log records 26 new and 131 regression tests passed
+files_changed: measure/runs/primary_injector_20261001/review-a-p6-00593271.json, measure/runs/primary_injector_20261001/review-a-p6-00593271.log
+plan_updates: none
+known_failures: F1 committed prohibited characters; F2 omitted sentence pairs; F3 duplicate rows; F4 final file containment; F5 repository root containment; F6-F9 nonblocking
+handoff: Route F1-F5 to Green for remediation. Route F6-F9 to tech debt. No approval, real page run, package edit, or commit by the reviewer. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
