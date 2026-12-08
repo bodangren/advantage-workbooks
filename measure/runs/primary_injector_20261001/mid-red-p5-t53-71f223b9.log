@@ -1,0 +1,30 @@
+Task 5.3 Red (pair B), track primary_injector_20261001.
+phase_base_sha: 71f223b9cadaf701cd6646730b6cff8492373064 (resolves to a commit).
+role_base_sha: 71f223b9cadaf701cd6646730b6cff8492373064 (same value, resolves).
+HEAD at start: 71f223b9cadaf701cd6646730b6cff8492373064.
+Dirty paths at start: untracked measure/runs/storytime_print_r1_20261025 files and node_modules only. Class: unrelated user work and generated files. This role changed none of them.
+Task 5.3 marked [~] in plan.md before the test file was written. Only that line changed.
+New file: dashboard/__tests__/apply-rebuild-map.test.ts. Rows M1 to M13. Each test imports ../scripts/apply-rebuild-map inside the test.
+No product code changed. No file under content/ was opened by this role. M3 runs main on the real files; the test reads no package bytes.
+RED_TEST_COMMAND_B exit 1. Tests: 13 failed, 0 passed, 0 skipped. Each failure is the missing module ../scripts/apply-rebuild-map.
+RED rows M1 to M11 and M13: 12 rows. PIN row M12 also fails. M12 cannot pass without the module, because it checks the APPLY line of main.
+ESLint on the test file exits 0.
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: primary_injector_20261001
+phase: Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)
+task: 5.3
+status: provisional
+baseline_sha: 71f223b9cadaf701cd6646730b6cff8492373064
+role_base_sha: 71f223b9cadaf701cd6646730b6cff8492373064
+head_sha: pending
+commits: pending
+files: dashboard/__tests__/apply-rebuild-map.test.ts, measure/tracks/primary_injector_20261001/plan.md, measure/runs/primary_injector_20261001/mid-red-p5-t53-71f223b9.log
+red_test_command: exit 1, failed=13, passed=0, skipped=0 (RED rows=12, PIN M12 fails without the module)
+eslint: exit 0
+mutants: M1->M-B8, M2->M-B5/M-B8, M3->M-B10, M4->M-B3/M-B7, M5->M-B6, M6->M-B1/M-B2, M7->M-B2, M8->M-B9, M9->M-B4, M10->M-B10, M11->M-B3, M12->M-B8, M13->M-B11
+gaps: M12 PIN cannot pass before Green writes the module.
+handoff: Green (Task 5.4) writes dashboard/scripts/apply-rebuild-map.ts to the contract in the test header.
+RESULT: FAIL
