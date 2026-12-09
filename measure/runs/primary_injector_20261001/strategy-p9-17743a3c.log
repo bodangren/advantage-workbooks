@@ -1,0 +1,30 @@
+Measure strategy log: Primary injector Phase 9
+
+Role: measure-strategy
+Base observed before edits: 69bf1b2e6aae3b2b4e39205b4b81275a592a80b8
+Strategy content commit: 17743a3c
+Log commit: committed with this strategy refresh
+Files:
+- measure/tracks/primary_injector_20261001/plan.md
+- measure/tracks/primary_injector_20261001/test-strategy.md
+- measure/runs/primary_injector_20261001/strategy-p9-17743a3c.log
+
+Design choices:
+- Emit the merged `db.new` question map under the strict `new` export block.
+- Keep legacy data unchanged and omit `new` when the package has no `db.new`.
+- Keep the 800-package artifact comparison separate and Claude-only.
+- Keep the real 550-package tag export deferred until packages receive `db.new` after the first write per level.
+
+Red brief: create the standalone ASCII test file; exercise the real export functions; do not read content, shared fixtures, or checks; assert shape, exact bytes, ordering, and both target blocks.
+Green brief: change the tag exporter type and serializer only; emit exactly `{ articleId, questions }`; preserve legacy; do not add network or environment behavior, write packages, or export real tags.
+
+Phase base rule: after the final commit whose subject starts `measure(strategy): primary injector phase 9`, the orchestrator captures `git rev-parse HEAD` before Task 9.1. That value is immutable. No earlier SHA is embedded.
+
+PM questions: none. Phase 9 requires no product decision. The Claude-only artifact check is specified because protected package data cannot be read by non-Claude roles.
+
+Validation: changed plan and strategy have zero Thai codepoints and `git diff --check` passes. No Vitest or tsc command ran because this role changed Measure documents only.
+
+MEASURE_AGENT_RESULT
+status: complete
+handoff: The orchestrator captures immutable phase_base_sha immediately after the final Phase 9 strategy commit and before Task 9.1.
+END_MEASURE_AGENT_RESULT
