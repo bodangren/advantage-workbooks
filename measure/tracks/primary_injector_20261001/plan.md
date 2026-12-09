@@ -431,11 +431,12 @@ A1 and A8 are retired.
 
 ## Phase 9: Export the new database IDs for the monorepo backfill
 
-Monorepo card `primary_level_intake_20261209` merged 2026-12-09 as PR #25, commit `c9abcf7d`; CI is green. The backfill accepts an optional strict `new` object with `articleId` and merged question-id map. Phase 9 adds that object to tag entries with `db.new`. It does not export or edit `content/primary/tags.json`; that real export stays deferred until packages receive `db.new` after the first write per level.
+Monorepo card `primary_level_intake_20261209` merged 2026-12-09 as PR #25, commit `c9abcf7d`; CI is green. The backfill accepts an optional strict `new` object with `articleId`, `mcq`, `saq`, and `laq` maps. Phase 9 adds that object to tag entries with `db.new`. It does not export or edit `content/primary/tags.json`; that real export stays deferred until packages receive `db.new` after the first write per level.
 
 **Contract and guardrails**
 
-- Export `new: { articleId, questions }` from `pkg.db.new`, with `questions` formed by merging `mcq`, `saq`, then `laq` package-id maps. The backfill accepts UUID values and keys of the package question IDs.
+- Export `new: { articleId, mcq, saq, laq }` from `pkg.db.new`. Each map uses the package question ID as its key and the new database question ID as its value. Emit an empty map when a question class has no rows.
+- Emit `new` only when `db.new` exists. An entry without `db.new` keeps its serialized bytes. Keep the legacy block unchanged.
 - Keep the existing `legacy` value unchanged. Entries with both targets contain both blocks. Entries with no `db.new` omit `new` and retain their existing serialized bytes.
 - Preserve entry key order and export package order. The export schema is the `TagExportEntry` type in `tag-export.ts`; no separate runtime export schema exists.
 - No network call, new environment read, package write, or `tags.json` write belongs to this phase. Do not change the injector or the monorepo.
@@ -446,11 +447,16 @@ Monorepo card `primary_level_intake_20261209` merged 2026-12-09 as PR #25, commi
 - [x] Task 9.1 (Red): add the new ASCII-only test file. Target: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/tag-export-new-ids.test.ts'`. Red gate: intended missing-behavior rows fail; every test runs with zero skips; ESLint passes; only the new test file changes. Risk: medium. Evidence: target command exit 1, 6 tests run, 3 failed as intended (T9-1 to T9-3), 3 passed (T9-4 to T9-6), 0 skipped; ESLint exit 0; a temporary minimal exporter fix passed all 6 rows and the scratch copy was removed. Full dirty-tree file listing also includes unrelated existing work; see `mid-red-p9-t91-a6a5ca76.log`. e70cb14
 - [x] Task 9.2 (Green): update `TagExportEntry` and `tagExportEntry`. Target: the same named heavy-run command. Green gate: targeted test, tag-export regressions that do not read package files, ESLint, and `PROJECT_CHECKS` pass with zero skips. Closeout: each named mutant fails its mapped row. Risk: high. ae0243c
     Evidence: target `__tests__/tag-export-new-ids.test.ts` 6/6 pass and `lesson-package-tag-export.test.ts` 8/8 pass, 0 skipped. ESLint exits 0. `PROJECT_CHECKS` (tsc --noEmit) exits 0. M9-1 to M9-9 each fail a mapped row in scratch copies; M9-4 and M9-5 re-failed T9-3 after the Red fixture fix at 34689c80.
-- [ ] Task 9.3 (Review): one review by a model family other than Red and Green. Block only for wrong exported shape, changed bytes for an entry without `db.new`, or mismatch with the merged backfill contract. Risk: medium.
-- [ ] Task 9.4 (Acceptance): run the targeted test, allowed regressions, `PROJECT_TESTS`, ESLint, and `PROJECT_CHECKS`. Run the full suite through `heavy-run.sh`; use a Claude route when a suite test reads protected package data. Compare full-export artifact bytes in a Claude-only check without printing package data. Gate: all new tests pass with zero skips; only closed files change; no `tags.json` changes; all aggregate failures are absent or proven at the immutable base. Risk: high.
+- [ ] Task 9.1b (Red): update rows T9-1, T9-2, and T9-6 in `dashboard/__tests__/tag-export-new-ids.test.ts` for the three-map contract. Target: the named `tag-export-new-ids.test.ts` heavy-run command. Red gate: the intended contract rows fail against the committed exporter, zero skips, ESLint and `PROJECT_CHECKS` pass, and only the test file changes. Risk: medium.
+- [ ] Task 9.2b (Green): change only `dashboard/lib/lesson-package/tag-export.ts` to emit `articleId`, `mcq`, `saq`, and `laq`. Gate: target, allowed regressions, ESLint, `PROJECT_CHECKS`, and all M9 mutants pass. Risk: high.
+- [ ] Task 9.3 (Review): review again at the new HEAD, by a model family other than Red and Green. Block only for wrong exported shape, changed bytes for an entry without `db.new`, or mismatch with the merged backfill contract. Risk: medium.
+- [ ] Task 9.4 (Acceptance): run the targeted test, allowed regressions, `PROJECT_TESTS`, ESLint, and `PROJECT_CHECKS`. Run the full suite through `heavy-run.sh`; use a Claude route when a suite test reads protected package data. Compare full-export artifact bytes in a Claude-only check without printing package data. Gate: all new tests pass with zero skips; only closed files change; no `tags.json` changes; all aggregate failures are absent or proven at the immutable base. Closed-file checks cover Phase 9 commits `e70cb146`, `34689c80`, `ae0243c4`, and the new commits. Risk: high.
 - [ ] Task 9.5 (Green, docs and memory): update track memory within the 50-line limits and record the export contract and any residual risk. Gate: memory limits hold, changed files have zero Thai characters, and every claim matches captured evidence. Risk: low.
 
-Order: 9.1, 9.2, 9.3, 9.4, then 9.5. The aggregate suite does not run while Task 9.1 is intentionally red.
+Note: `monorepo-answers-20261208.md` proposed the merged `questions` map and was wrong. Historical evidence for Tasks 9.1 and 9.2 stays unchanged.
+Note: Review A also found that T9-6 did not call the exporter, M9-8 and M9-9 did not fail their mapped rows, the Red test lacked a tsc gate, and the prior closed-file range included unrelated commits. This correction makes T9-6 behavioral, remaps mutants, adds tsc to Red, and checks the named Phase 9 commits.
+
+Order: 9.1, 9.2, 9.1b, 9.2b, 9.3, 9.4, then 9.5. The aggregate suite does not run while a Red task is intentionally red.
 
 **Routing and immutable phase base**
 
@@ -460,4 +466,4 @@ The orchestrator runs `ra-quota pick red` and `ra-quota pick green --not-family 
 
 **Red, Task 9.1:** Add only `dashboard/__tests__/tag-export-new-ids.test.ts`. Build schema-valid synthetic packages in memory or temporary folders with ASCII strings; do not read real packages, `content/primary`, the shared fixture, or `checks.ts`. Test the `new` shape, merged map order, simultaneous legacy and new blocks, absent `new` byte stability, deterministic key order, and unchanged package order. Load the behavior under test directly; do not replace it with a mock. Every row must fail for a named contract violation, and no test may skip.
 
-**Green, Task 9.2:** Change only `tag-export.ts` and its exported type unless Red evidence proves `export-tags.ts` must change. Emit exactly `{ articleId, questions }` from `db.new`; preserve legacy behavior and omit `new` when absent. Do not add a network call, environment read, package write, or real tags-file export. Pass the focused gate and every named mutant.
+**Green, Task 9.2b:** Change only `dashboard/lib/lesson-package/tag-export.ts`. Emit exactly `{ articleId, mcq, saq, laq }` from `db.new`; each class map uses package question IDs as keys and new question IDs as values. Emit empty maps for empty classes. Preserve legacy behavior, omit `new` when `db.new` is absent, and preserve bytes for entries without `db.new`. Do not add a network call, environment read, package write, or real tags-file export. Pass the focused gate and every named mutant.

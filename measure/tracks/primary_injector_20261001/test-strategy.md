@@ -923,67 +923,64 @@ Immediately after the final Phase 8 strategy commit and before Task 8.1, the orc
 
 # Test strategy: Primary injector, Phase 9 (export `db.new` tag IDs)
 
-Track: `primary_injector_20261001`. Monorepo card `primary_level_intake_20261209` merged 2026-12-09 as PR #25, commit `c9abcf7d`; CI is green. Phase 9 adds the accepted `db.new` contract to the Workbooks tag export. It does not run the real export before packages receive `db.new`.
+Track: `primary_injector_20261001`. Monorepo card `primary_level_intake_20261209` merged as PR #25, commit `c9abcf7d`. Phase 9 exports the accepted `db.new` IDs. It does not export the real `content/primary/tags.json` before packages receive `db.new`.
 
-Plan: `plan.md`, Phase 9. Contract source: `measure/runs/primary_injector_20261001/monorepo-answers-20261208.md`, Question 4 and its export-key section.
+Plan: `plan.md`, Phase 9. Consumer contract: `packages/domain/src/primary-mastery/contracts.ts` at merged PR #25 commit `c9abcf7dd`, with reads in `backfill.ts:177`.
 
 ## 1. Immutable phase base
 
-- Commit the Phase 9 strategy and plan with a subject starting `measure(strategy): primary injector phase 9`.
-- The orchestrator captures `phase_base_sha=$(git rev-parse HEAD)` immediately after the strategy commit and before Task 9.1. The capture is immutable. Do not embed a pre-commit SHA.
-- Each role uses its actual start SHA for `--changed`. The orchestrator runs the full suite at the immutable base only if a later aggregate gate fails.
+- Commit this strategy correction and the matching plan update with the required strategy subject.
+- Immediately after that strategy commit, before Task 9.1b dispatch, the orchestrator runs `git rev-parse HEAD` and records its output as immutable `phase_base_sha`. Do not use or embed an earlier SHA.
+- Each Red or Green role uses its actual start SHA for `--changed`. Name `__tests__/tag-export-new-ids.test.ts` explicitly because targeted proof is required.
+- The orchestrator captures an aggregate-suite baseline only after an aggregate failure, from the immutable phase base in a clean archive copy.
 
 ## 2. Contract and architecture guardrails
 
-- `db.new` exports as `new: { articleId, questions }`. `articleId` is the database article UUID. `questions` maps package question IDs to database question UUIDs.
-- Build `questions` by spreading `db.new.mcq`, then `db.new.saq`, then `db.new.laq`. Keep that order.
-- The merged backfill accepts an optional nullable strict object with `articleId: z.string().uuid()` and `questions: z.record(z.string(), z.string().uuid())`. Emit `new` when `db.new` exists; omit `new` otherwise.
-- Keep `legacy` unchanged, including `null`. If both targets exist, export both. Never derive new IDs from `meta.replaces`.
-- `TagExportEntry` in `dashboard/lib/lesson-package/tag-export.ts` is the export type. No separate runtime export schema exists.
-- Do not change package schema parsing, `export-tags.ts`, injector behavior, monorepo files, or real tag data without Red evidence and a revised closed list.
-- No network call, new environment read, package write, or `tags.json` write belongs to this phase. Preserve entry key order and package order.
+- Emit `new: { articleId, mcq, saq, laq }` only when `pkg.db.new` exists. `articleId` is the new article UUID.
+- Each question map is keyed by that package question ID. Each value is its new database question ID. Emit `{}` for a class with no questions.
+- Match the consumer's strict shape: `articleId` is a UUID, all three maps are string records, and no extra fields are allowed. Do not emit a `questions` key.
+- Keep `legacy` unchanged, including `null`. When both targets exist, retain both blocks. Never derive new IDs from `meta.replaces`.
+- An entry without `db.new` keeps its bytes. Preserve entry key order and package order.
+- The only production change is `dashboard/lib/lesson-package/tag-export.ts`. Do not change package parsing, `export-tags.ts`, injector behavior, monorepo files, or real tag data.
+- No network calls, new environment reads, package writes, or `tags.json` writes belong to this phase.
 
 ## 3. Risk and review applicability
 
 | Scope | Risk | Reason |
 |---|---|---|
-| Phase 9 | high | The strict backfill consumes this cross-repository article and question ID contract. |
-| Tasks 9.1-9.2 | high | Tests and serializer change the contract used to write all three link sets. |
-| Tasks 9.3-9.4 | medium | Review and acceptance verify contract conformance and compatibility. |
-| Task 9.5 | low | Documentation records the proven contract and its limits. |
+| Phase 9 contract correction | high | A strict cross-repository ID contract feeds a backfill for all three question classes. |
+| Task 9.1b Red | medium | It replaces incorrect contract assertions with falsifiable behavioral tests. |
+| Task 9.2b Green | high | It changes IDs consumed by the monorepo backfill. |
+| Task 9.3 review | medium | Review checks conformance and unchanged legacy output. |
+| Task 9.4 acceptance | high | Acceptance includes code, full suite, and real-data artifact checks. |
+| Task 9.5 docs | low | Documentation records proven behavior and limits. |
 
 | Review | Applies? | Proof |
 |---|---|---|
-| Security review | Yes, narrow | Confirm no network, new environment read, or package or tag-file write. |
-| UX/API review | Yes | Compare the export shape and strict optionality with the merged backfill schema. |
-| Adversarial testing | Yes, through mutants | Absent, partial, null, and simultaneous ID blocks must produce the stated output. |
-| Browser review | No | This phase changes no user interface. |
+| Security review | Yes, narrow | Review no network, environment, package-write, or tag-file-write path. |
+| UX/API review | Yes | Compare the emitted strict object with the merged `tagsPackageSchema` contract and consumer indexing. |
+| Adversarial testing | Yes, through M9-1 to M9-9 | Each mutant must fail its named row. |
+| Browser review | No | This phase has no interface. |
 
-## 4. Fixtures and proof classes
+## 4. Fixtures, doubles, and proof classes
 
-- New tests build schema-valid ASCII packages in memory or temporary folders. They do not import the shared fixture or `checks.ts`.
-- Tests do not read `content/`, `content/primary`, or `docs/content-plans/data/`.
-- Tests call the real `tagExportEntry` and `buildTagExport` functions. No mock replaces an export function or JSON serialization.
-- Unit tests prove synthetic entry shape, field order, and serialized bytes. They do not prove the actual 800-package artifact.
-- A separate Claude-only artifact check reads the committed export timestamp, loads real packages with the production folder loader, and calls the real `buildTagExport` with that fixed timestamp. It serializes with the export script's indentation and newline, then compares bytes with committed `content/primary/tags.json`. It records labeled counts and hashes only, and prints no package data. No package currently has `db.new`; the expected count is 800. This proves current-data compatibility, not the export after database writes.
-- The real 550-package export stays deferred until each package receives `db.new` after its first write per level.
-- Static checks prove the closed file list and no new network or environment behavior. They do not prove runtime output.
-
-## 5. Phase 9 rows and mutants
-
-Targeted Red and Green command:
+- Build schema-valid ASCII packages in memory. Include unique MCQ, SAQ, and LAQ package IDs and UUID values. Include cases with one empty class, all empty classes, legacy only, and both target blocks.
+- Do not read real packages, `content/`, `content/primary/`, `docs/content-plans/data/`, the shared fixture, or `checks.ts` in non-Claude test roles.
+- Tests call the actual `tagExportEntry` and `buildTagExport`. No mock replaces either exporter or JSON serialization.
+- T9-6 may use a local strict Zod schema copied from the merged contract. It must parse the actual output from `tagExportEntry`, not a test-built object.
+- Targeted Red command for Tasks 9.1b and 9.2b:
 
 ```bash
 HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/tag-export-new-ids.test.ts'
 ```
 
-Existing tag-export regression command, Claude route only, because these tests read protected fixture or package data:
+- Allowed exporter regressions run on a Claude route because they read protected package data:
 
 ```bash
 HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/lesson-package-tag-export.test.ts __tests__/reading-key-export-unchanged.test.ts'
 ```
 
-Project gates:
+- Project gates:
 
 ```bash
 PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run'
@@ -991,59 +988,68 @@ PROJECT_LINT='cd dashboard && npx eslint lib/lesson-package/tag-export.ts __test
 PROJECT_CHECKS='cd dashboard && npx tsc --noEmit'
 ```
 
-Run each Vitest and tsc command through one `heavy-run.sh`. Run `PROJECT_TESTS` once at acceptance and closeout. Use a Claude route when any suite test reads protected paths. Do not run it while Task 9.1 is intentionally red. Treat failures as pre-existing only when the same test name fails at the immutable base in a clean archive copy.
+Every Vitest and tsc command runs through one `heavy-run.sh`. Do not run the aggregate suite while the target test is intentionally red. Run the full suite at acceptance and closeout. Accept an aggregate failure as pre-existing only when the same test name fails at immutable `phase_base_sha` in a clean archive copy.
+
+| Proof kind | What it proves | What it does not prove |
+|---|---|---|
+| Live behavior: synthetic unit tests | Actual exporter output, optionality, class map ownership, order, determinism, and serialized bytes for fixtures. | The 800 real entries or packages after database writes. |
+| Artifact/documentation check | A Claude-only rebuild from real packages matches committed `tags.json` bytes and the labeled count is 800. | Output after packages gain `db.new`, or production database behavior. |
+| Static architecture checks | Closed files, no forbidden writes, and no new network or environment behavior. | Runtime output. |
+| Deferred live behavior | The real 550-package export runs only after each level receives `db.new` after its first write. | Not part of this phase. |
+
+## 5. Rows, Red and Green gates, and mutants
+
+Each row has a falsification condition. A missing test, skipped test, or test that passes against the committed wrong exporter fails Red.
 
 | Row | Kind | Proof and falsification |
 |---|---|---|
-| T9-1 | RED | `db.new` exports exactly `new.articleId` and `new.questions`. Falsified by any missing, extra, or wrong field or UUID. M9-1. |
-| T9-2 | RED | The merged map holds every MCQ, SAQ, and LAQ ID in the defined merge order. Falsified by an omitted, overwritten, or reordered map. M9-2, M9-3. |
-| T9-3 | RED | New-only keeps `legacy: null`; both targets export both exact blocks. Falsified by deriving, replacing, or dropping either block. M9-4, M9-5. |
-| T9-4 | RED | Without `db.new`, serialized entry bytes equal the old entry bytes and its package position stays fixed. Falsified by any changed byte or order. M9-6, M9-7. |
-| T9-5 | RED | Repeated exports from the same input give identical bytes and do not mutate input. Falsified by sorting, mutation, or nondeterminism. M9-7, M9-8. |
-| T9-6 | PIN | Static type and runtime assertions pin the optional strict-backfill shape, UUID values, and lack of unsupported fields. Falsified by a contract mismatch. M9-1, M9-9. |
-| T9-7 | ARTIFACT | Claude-only current-data check regenerates exactly 800 entries and compares the full export byte-for-byte. Falsified by `cmp` failure or a parsed labeled count other than 800. M9-6. |
+| T9-1 | RED | `db.new` yields exactly the outer `new` object with keys `articleId`, `mcq`, `saq`, and `laq`. Fails on a missing, extra, or wrong key or invalid article UUID. Mutant M9-1. |
+| T9-2 | RED | Each class map contains only its fixture's package question IDs and matching new question IDs; an absent class is `{}`. Fails on a swapped class map, omitted class, merged `questions` map, wrong key, or missing empty map. Mutants M9-2 and M9-3. |
+| T9-3 | RED | Legacy-only output retains `legacy`; both-target output preserves the exact legacy block and adds the exact `new` block. Fails if either is derived, changed, or dropped. Mutants M9-4 and M9-5. |
+| T9-4 | RED | With no `db.new`, actual serialized entry bytes equal the prior entry bytes and position stays fixed. Fails on any byte or ordering change, or on an emitted empty/null `new`. Mutants M9-6 and M9-7. |
+| T9-5 | RED | Repeated calls over the same input return identical bytes and leave the input unchanged. The test changes clock/random return values between calls. Fails on sorting, mutation, or time/random output. Mutant M9-8. |
+| T9-6 | RED | Call real `tagExportEntry`, assert its output keys, then parse that output with a local strict copy of the merged `new` schema. Exercise all-empty and partly-empty class maps. Fails when exporter output is absent, malformed, invalid, or has unsupported keys. Mutant M9-9. |
+| T9-7 | ARTIFACT | Claude-only real-data rebuild produces 800 entries and exact bytes matching committed `tags.json`; parse and compare the labeled integer `packages=800`. Fails on `cmp`, parse, or count mismatch. No package data prints. Mutant M9-6. |
 
-The Red gate requires exit 1, every intended Red row failed, zero skips, ESLint exit 0, and only the new test file changed. The Green gate requires the targeted test, Claude-only regressions, ESLint, and tsc to pass with zero skips. The closeout gate applies each mutant to a scratch copy; its named row must fail. Record every result in `green-9-2-mutants-<sha8>.txt`.
+**Task 9.1b Red command and gate:** run the targeted command above. Require intended contract rows to fail against the committed exporter, zero skips, ESLint exit 0, `PROJECT_CHECKS` exit 0, and only `dashboard/__tests__/tag-export-new-ids.test.ts` changed. The focused tsc gate catches the earlier Red test's type error.
 
-| Mutant | Change | Row |
+**Task 9.2b Green gate:** require the targeted command, allowed regressions, ESLint, and `PROJECT_CHECKS` to exit 0, with zero skips. Change only `tag-export.ts`. **Closeout gate:** apply M9-1 to M9-9 in scratch copies; each mutant must fail the row listed below. Record each result in `green-9-2-mutants-<sha8>.txt`. A mutant that survives or fails another row only fails closeout.
+
+| Mutant | Change | Required failing row |
 |---|---|---|
-| M9-1 | Use a wrong outer or inner field name. | T9-1, T9-6 |
-| M9-2 | Omit a question class. | T9-2 |
-| M9-3 | Merge question maps in a different order. | T9-2 |
-| M9-4 | Replace legacy or derive it from `meta.replaces`. | T9-3 |
+| M9-1 | Rename `articleId` or a required class key. | T9-1 |
+| M9-2 | Omit one of `mcq`, `saq`, or `laq`. | T9-2 |
+| M9-3 | Swap two class maps or merge them under `questions`. | T9-2 |
+| M9-4 | Change or derive `legacy` from another field. | T9-3 |
 | M9-5 | Drop either block when both targets exist. | T9-3 |
-| M9-6 | Emit `new: null`, an empty block, or a block when `db.new` is absent. | T9-4, T9-7 |
-| M9-7 | Reorder entries or change an entry without `db.new`. | T9-4, T9-5 |
+| M9-6 | Emit `new` when `db.new` is absent, including `null` or empty object. | T9-4 |
+| M9-7 | Change bytes or entry order when `db.new` is absent. | T9-4 |
 | M9-8 | Add time- or random-dependent output. | T9-5 |
-| M9-9 | Emit an unsupported field or invalid UUID shape. | T9-6 |
+| M9-9 | Emit an invalid UUID, non-string map value, or unsupported key. | T9-6 |
 
-## 6. Phase gates and closeout
+## 6. Review, acceptance, and intentionally red aggregate suite
 
-- Task 9.1 Red gate: named tests fail for the intended behavior, zero skips, ESLint passes, and only the new test file changes.
-- Task 9.2 Green gate: targeted tests, allowed regressions, ESLint, and tsc pass with zero skips. Closeout catches M9-1 to M9-9.
-- Task 9.3 review: one family other than Red and Green. Only a wrong exported shape, changed bytes without `db.new`, or a mismatch with the merged backfill blocks.
-- Task 9.4 acceptance: focused tests, allowed regressions, `PROJECT_TESTS`, ESLint, tsc, closed-file-list, zero-Thai, and no-`tags.json`-diff checks pass.
-- Task 9.5 docs: memory stays within 50 lines. Each claim cites passing evidence or is labeled unproven.
-- The aggregate suite stays intentionally red only between Red and Green. It must pass at acceptance and closeout, except for exact failures proven at `phase_base_sha`.
+- Task 9.3 repeats review at the new HEAD, by a model family other than Red and Green. It checks the strict three-map contract, real exporter behavior, legacy preservation, and absent-block byte stability. Only wrong exported output or a mismatch with the merged consumer contract blocks.
+- Task 9.4 runs the targeted tests, allowed regressions, full `PROJECT_TESTS`, ESLint, and tsc. A Claude-only artifact check rebuilds the current 800-entry export and compares bytes without printing package data. Closed-file checks cover `e70cb146`, `34689c80`, `ae0243c4`, and the new commits. No `tags.json` change is allowed.
+- Task 9.5 updates memory within 50-line limits. Every claim must cite passing evidence or state that it is unproven.
+- Between Red and Green, only named tests run. At acceptance and closeout, the aggregate suite must pass except exact failures proven at immutable `phase_base_sha`.
 
 ## 7. Anti-pattern coverage and falsification
 
 | Class | Phase 9 defense and falsification |
 |---|---|
-| A1 | Retired. Falsified if Phase 9 adds a substring-only supervisor contract without a structural test. |
-| A2 | No consent-based publication occurs. Falsified if such a gate enters scope without consent or anonymization proof. |
-| A3 | T9-7 parses the labeled `packages=800` result and compares it with 800. Falsified if an incorrect count passes. |
-| A4 | Red requires each intended row to fail and zero skips; T9-7 requires 800 entries. Falsified by an empty suite or export passing. |
-| A5 | Plan claims cite exact gate evidence. Falsified if a claim says success while its cited command fails. |
-| A6 | Real export and publish remain deferred to their preconditions. Falsified by a completion claim without evidence. |
-| A7 | Scans use exact keys, paths, and URL patterns, never broad English-word filters. Falsified if a required hit disappears under a word filter. |
-| A8 | Retired. Falsified if Phase 9 adds a marker parser without explicit marker cases. |
-| A9 | Acceptance checks the new test for `measure/tracks` references; any hit fails the gate. |
-| A10 | No generated facts change. Falsified if Phase 9 changes them without a refresh hook. |
-| A11 | Tests call real export functions; the Claude artifact check invokes the export against real packages. Falsified if mock or synthetic proof is presented as proof of the actual export. |
+| A1 | Retired. No substring-only supervisor contract is added. Falsified if this phase adds one without a structural test. |
+| A2 | No consent-based publication occurs. Falsified if scope adds publication without consent or anonymization proof. |
+| A3 | T9-7 parses labeled `packages=800` and compares the integer. Falsified if an incorrect count passes. |
+| A4 | Red requires intended failures and zero skips; T9-7 requires 800 entries; T9-2 covers empty maps. Falsified if empty output or missing behavior passes. |
+| A5 | Plan claims require captured command evidence. Falsified by any success claim whose cited command fails. |
+| A6 | Real export remains gated on `db.new` in written packages. Falsified by a completion claim before that evidence. |
+| A7 | Scans match exact paths, keys, and URL patterns; no broad English-word filters. Falsified if a required hit disappears under a word filter. |
+| A8 | Retired. No marker parser is added. Falsified if a future parser lacks explicit marker cases. |
+| A9 | Acceptance checks test files for `measure/tracks` references and requires zero hits. Falsified by any hit. |
+| A10 | No generated facts change. Falsified if the phase changes generated facts without a refresh hook. |
+| A11 | Synthetic tests call real exporter functions; T9-6 validates actual output; T9-7 checks real data separately. Falsified if mock or synthetic proof is presented as real-data proof. |
 
-## 8. Red and Green briefs
+## 8. Correction record
 
-**Red, Task 9.1:** Add only `dashboard/__tests__/tag-export-new-ids.test.ts`. Build ASCII-only schema-valid packages in memory or temporary folders. Do not read real packages, `content/primary`, `docs/content-plans/data/`, the shared fixture, or `checks.ts`. Test T9-1 to T9-6, including absent `new` byte stability, both blocks, map and package order, deterministic output, and the strict accepted shape. Call the real export functions. Run the targeted heavy-run command. Every intended Red row must fail with zero skips.
-
-**Green, Task 9.2:** Change `dashboard/lib/lesson-package/tag-export.ts` and its entry type. Change `export-tags.ts` only if Red evidence proves it necessary. Emit exactly the accepted `new` block, preserve legacy, omit `new` when absent, and keep key order stable. Do not change package schema, package files, `tags.json`, or monorepo files. Run the focused gate, allowed regressions, ESLint, tsc, and all M9 mutants.
+Review A found that the exporter and tests used `new: { articleId, questions }`, which the merged strict schema rejects. The accepted shape has `articleId`, `mcq`, `saq`, and `laq`. Review A also found that T9-6 did not call the exporter, M9-8 and M9-9 did not fail their mapped rows, Red omitted tsc, and the earlier closed-file range included unrelated commits. The corrected rows and gates address these findings. The earlier `monorepo-answers-20261208.md` proposal was wrong; historical Task 9.1 and 9.2 evidence remains unchanged.
