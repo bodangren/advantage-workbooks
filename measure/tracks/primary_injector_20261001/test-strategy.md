@@ -775,3 +775,127 @@ A1 and A8 are retired. Task 7.0's SQL and its outside-repository test are artifa
 The orchestrator runs `ra-quota pick red` and `ra-quota pick green`, then starts each role on exactly the printed route. Do not use a metered DeepSeek or Xiaomi route without Daniel's approval. The free Tinsel route is gone. A non-Claude role must not read `content/`, `docs/content-plans/`, or `handoff/`. The H9-H14 test filter excludes H7, the existing real-content test. The Red and Green roles commit no Thai text.
 
 The capture point is immediately after the initial Phase 7 strategy commit and before Task 7.0 dispatch. At that point, the orchestrator runs `git rev-parse HEAD` and records the immutable `phase_base_sha`. It already captured this value. Later strategy corrections do not reset it. Each later role uses its own start SHA for `--changed`. No SHA predating the committed strategy belongs here.
+
+## Phase 8: Approval changes only the approval key
+
+Track: `primary_injector_20261001`. Plan: Phase 8 in `plan.md`. This phase fixes the approval write, not the readiness rules.
+
+### 1. State, contract, and architecture guardrails
+
+`approvePart` currently parses a package with `LessonPackageSchema`, changes an approval value, then serializes the parsed object. Schema defaults can add fields outside approval, including `meta.program`.
+
+- Read the file's original JSON object. Parse it for schema validation and the existing readiness checks only.
+- On success, change only top-level `approval`. Each requested part gets `status: approved` and the supplied date. `approveBook` approves each unapproved part and the lesson; it leaves already-approved parts unchanged. Keep the existing validation result and readiness skip rule unchanged.
+- Preserve every non-approval key, including unknown keys, order, and serialized bytes. Current files use two-space indentation and a trailing newline. Phase 5 evidence records byte-for-byte parse/stringify round trips for all 550 packages.
+- A missing `meta.program` stays absent; a present value stays unchanged. A skipped package stays byte-equal. A second approval is byte-idempotent. A failing write leaves the original bytes unchanged.
+- Keep graph pin selection and its existing environment variable. Add no network access or other environment read.
+- Keep all other store APIs and caller shapes. The approve-all route returns `approved` and `skipped`; `app/review/page.tsx` uses those fields for its notice.
+
+Changed-contract risk: the approval writer changes from schema-object serialization to raw-object preservation. Validation, check selection, six-part status/date behavior, `approveBook` result shape, `approvePart` result shape, API response, and review-page notice must not change.
+
+Closed files: `dashboard/lib/lesson-package/store.ts`, new `dashboard/__tests__/approve-only-approval.test.ts`, and Phase 8 Measure files. `dashboard/lib/lesson-package/files.ts` is allowed only if a test proves the current reader prevents raw preservation. No content package changes.
+
+### 2. Risk and review applicability
+
+| Scope | Risk | Reason |
+|---|---|---|
+| Phase 8 | high | Approval gates package writes. A non-approval change can alter later checks or data. |
+| Tasks 8.1-8.2 | high | They change persistent approval writes while retaining validation and readiness behavior. |
+| Tasks 8.3-8.5 | low | Review, acceptance, and documentation do not write package data. |
+
+| Review | Applies? | Proof |
+|---|---|---|
+| Security review | Yes, narrow | No network; no new environment reads; package path stays within the root; failed writes preserve source bytes. |
+| UX/API review | Yes, narrow | Existing API result and review-page notice shapes stay unchanged. |
+| Adversarial testing | Yes | O-M1 to O-M10 cover raw-write bypass, key loss, skip bypass, drift, and write failure. |
+| Browser review | No | No UI changes. The route contract is tested without a browser. |
+
+### 3. Fixtures and test rows
+
+Tests build synthetic ASCII packages inside `approve-only-approval.test.ts` and use temporary folders. They do not read `content/`, `docs/content-plans/data/`, the shared fixture, or `checks.ts`. They use a fixed date and synthetic check context. Filesystem behavior uses real temporary files; no filesystem mock replaces the write.
+
+| Row | Proof | Falsification condition |
+|---|---|---|
+| A1 | Approve a package without `meta.program`. | `meta.program` appears in the output. |
+| A2 | Approve a package with a non-default `meta.program`. | The value changes or disappears. |
+| A3 | Compare raw bytes outside approval, key order, two-space indent, and final newline. | Any non-approval byte or formatting changes. |
+| A4 | Assert all six approval parts have the expected status; changed parts have the supplied date and already-approved parts retain their dates. | Any part or date differs. |
+| A5 | A not-ready package is skipped and byte-equal. | It is written, approved, or omitted from `skipped`. |
+| A6 | Approve twice; compare bytes after both calls. | The second call changes bytes. |
+| A7 | Deep-compare every non-approval key, including an unknown sentinel key. | Any key is added, dropped, or changed. |
+| A8 | Check approve-all API result and review-page use of `approved` and `skipped`. | Result fields or page contract change. |
+| A9 | Force rename failure; assert an error and unchanged original bytes. | The original changes or disappears. |
+| A10 | Static/import checks for network and environment reads; preserve graph-pin selection. | A network call, extra environment read, or altered pin path appears. |
+
+Rows A1-A7 and A9 are live filesystem behavior on synthetic files. A8 is a caller-contract test. A10 is an artifact test. None proves the real package set. The next Phase 6 section 8 approval compare remains the real-data proof; a separate real-file run is not needed.
+
+### 4. Mutants and falsifiability
+
+Apply each mutant to a scratch copy, run the named row, require failure, and restore the source:
+
+| Mutant | Edit | Catch row |
+|---|---|---|
+| O-M1 | Serialize the parsed schema object, not the raw object. | A1, A7 |
+| O-M2 | Add a schema default such as `meta.program`. | A1 |
+| O-M3 | Reorder top-level keys. | A3 |
+| O-M4 | Drop an unknown key. | A7 |
+| O-M5 | Change indentation or remove the trailing newline. | A3 |
+| O-M6 | Write a package that readiness skips. | A5 |
+| O-M7 | Change a different part's existing approval date. | A4 |
+| O-M8 | Change the approve-all result shape. | A8 |
+| O-M9 | Bypass or replace existing graph-pin readiness selection. | A10 |
+| O-M10 | Leave the original changed after rename failure. | A9 |
+
+### 5. Anti-pattern coverage
+
+A1 and A8 are retired. The active classes have explicit defenses:
+
+| Class | Phase 8 defense | Falsification condition |
+|---|---|---|
+| A2 | Not applicable; this phase does not publish a named case study or personal artifact. | Scope adds a publish gate without consent or anonymization proof. |
+| A3 | API row checks labeled `approved` and `skipped` fields against fixture counts. | A required label is missing or a parsed count differs. |
+| A4 | Tests require non-empty fixtures, all rows run, and zero skips. | Empty input passes as success, or a row is skipped. |
+| A5 | Plan task results cite captured gate output. | A completion claim lacks a passing named command. |
+| A6 | No production approval or write claim appears without live evidence. | A registry claim exceeds its evidence. |
+| A7 | Exact byte and key comparisons exclude no text by broad word filters. | A changed or missing key escapes A3 or A7. |
+| A9 | The new test does not reference a Measure track path; acceptance runs `rg -n 'measure/tracks' dashboard/__tests__/approve-only-approval.test.ts`. | The scan finds a hit. |
+| A10 | No generated facts are added or changed. | Generated facts change without refresh. |
+| A11 | Synthetic behavior and real-data proof are labeled separately. | A synthetic result is reported as real-package evidence. |
+
+### 6. Commands, gates, and intentionally red suite handling
+
+Every Vitest and tsc command runs through one heavy-run:
+
+```bash
+RED_TEST_COMMAND='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run __tests__/approve-only-approval.test.ts"'
+GREEN_TEST_COMMAND='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run __tests__/approve-only-approval.test.ts"'
+REGRESSION_TESTS='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run __tests__/lesson-package-store.test.ts __tests__/reading-bank-store.test.ts __tests__/routes.test.ts"'
+PROJECT_TESTS='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run"'
+PROJECT_CHECKS='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && npx tsc --noEmit"'
+```
+
+- Task 8.1 Red gate: the named test exits 1; every intended Red row fails; all tests execute with zero skips; ESLint passes; only the new test file is added.
+- Task 8.2 Green gate: the named test and regression files pass with zero skips; ESLint and `PROJECT_CHECKS` pass. Closeout requires O-M1 to O-M10 each to fail its mapped row.
+- Task 8.3 review: one review by a family other than Red and Green. Only a wrong written file, changed non-approval key, or wrong readiness skip blocks.
+- Task 8.4 acceptance: focused tests, regressions, `PROJECT_TESTS`, ESLint, and `PROJECT_CHECKS` pass. The phase diff stays within the closed list. The new test has zero Thai and zero `measure/tracks` references.
+- Task 8.5 docs: update the `approveBook` debt entry and Phase 6 section 8 step 4 decision. Both say approval changes no non-approval key after Phase 8. Memory files stay within 50 lines.
+
+The Red suite is intentionally red before Green. Run only the named Red file during that interval; do not run `PROJECT_TESTS`. Run the full suite once at Green, acceptance, and closeout, each in one heavy-run. Exclude an aggregate failure only by exact failing test name and proof at immutable `phase_base_sha` in a clean archive copy. A new failure is not presumed pre-existing.
+
+### 7. Routing and immutable base
+
+The orchestrator runs `ra-quota pick red` and `ra-quota pick green --not-family <Red's family>`, starts each role on exactly the printed route, and runs one role at a time. Non-Claude roles do not read `content/` or `docs/content-plans/data/`. Every Vitest and tsc run uses the required heavy-run wrapper.
+
+Immediately after the final Phase 8 strategy commit and before Task 8.1, the orchestrator runs `git rev-parse HEAD` and records that value as immutable `phase_base_sha`. Do not embed a pre-strategy SHA. Each role uses its own starting SHA for `--changed`.
+
+### 8. Role briefs
+
+**Red, Task 8.1:** Add only `dashboard/__tests__/approve-only-approval.test.ts`. Build ASCII-only packages locally, with and without `meta.program`, in temporary folders. Cover A1-A10, including raw-byte preservation, readiness skip, idempotence, route result shape, and failed rename. Do not read real packages, the shared fixture, `checks.ts`, or content plans. The current implementation must fail the intended rows; zero skips.
+
+**Green, Task 8.2:** Change only `dashboard/lib/lesson-package/store.ts`, unless Red proves `files.ts` must change. Validate and check readiness with the parsed package, then persist the original object with only approval changed. Keep existing skip rules, result shapes, and store APIs. Do not edit tests or package files. Run focused tests, regressions, lint, tsc, and all O-M mutants.
+
+### 9. Residual risks
+
+- Synthetic ASCII fixtures do not prove every real package. The next Phase 6 section 8 approval compare is the real-data proof.
+- The writer retains the exclusive-writer assumption. A concurrent edit between read and rename is outside this phase.
+- Readiness still uses existing vocabulary graph selection. This phase changes no rules, thresholds, graph selection, or text.

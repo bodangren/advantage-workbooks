@@ -181,7 +181,7 @@ PROJECT_CHECKS='cd dashboard && npx tsc --noEmit'
 - [x] Task 6.7 (Green, run, level 8; a Claude route): `--level 8` is refused by the size guard (about 916000 characters). Two pages go to `~/Desktop/handoff/thai-check/level-8/`: `--book adventure-8.1 --book adventure-8.2 --book adventure-8.3` (expected `PAGE book=adventure-8.1,adventure-8.2,adventure-8.3 books=3 packages=42 rows=2315 gaps=0 chars=<n>`) and `--book bank-8` (expected `PAGE book=bank-8 books=1 packages=108 rows=5688 gaps=0 chars=<n>`). The two row counts add up to 8003. Each page gets the full checks of Task 6.3. Evidence file `thai-check-level-8-<yyyymmdd>.txt`. Started 2026-12-08 on the PM order of 22:40 (build all levels now, Daniel approves one level at a time). Owner: Green (Claude route). Evidence: page A PAGE book=adventure-8.1,adventure-8.2,adventure-8.3 books=3 packages=42 rows=2315 gaps=0 chars=265372; sha256 53c06adeaf8577b5fa8c22da1fb2e002dbb34862271ab9cfa41f4ae1b347a2ad; page B PAGE book=bank-8 books=1 packages=108 rows=5688 gaps=0 chars=615379; sha256 2a8d080762642eeba02bac4f4a517e29b2fe3281ccf232f8507664db1948f2d0; rows 2315 + 5688 = 8003; second run cmp exit 0 for both; verifier exit 0 with the 7 lines of section 7.2 and the EXPORT line for both (2315 ids; 5688 ids); Drive docs https://docs.google.com/document/d/1D5zdrN1x-WCUhuYEznSmFzpEshaTUYmlGRF3Oc3Rsog/edit?usp=drivesdk and https://docs.google.com/document/d/1mrHLZIa4O9IM0z_t4-jq_ji04y06t4I80pJ9e-afi9Q/edit?usp=drivesdk (both mimeType Google Doc); LOOK pages_opened=1 columns=3 tofu=0 for each page; file `measure/runs/primary_injector_20261001/thai-check-level-8-20261208.txt`; git status -- content 0 lines. 1e3d7f5
 - [b] Task 6.7b (Daniel's Thai approval of level 8: Adventure 8.1 to 8.3 and bank-8): as Task 6.4, with `approved=14 skipped=0` for each Adventure book and `approved=108 skipped=0` for bank-8 (150 package files). Daniel's word covers both pages. Task 6.8 starts only when this approval is recorded. deferred:thai Task MGpSRnpkREoxT1pwLTMzdw
 - [x] Task 6.8 (Green, run, level 9; a Claude route): `--level 9` is refused by the size guard (about 986000 characters). Two pages go to `~/Desktop/handoff/thai-check/level-9/`: `--book adventure-9.1 --book adventure-9.2 --book adventure-9.3` (expected `PAGE book=adventure-9.1,adventure-9.2,adventure-9.3 books=3 packages=42 rows=2369 gaps=0 chars=<n>`) and `--book bank-9` (expected `PAGE book=bank-9 books=1 packages=108 rows=5728 gaps=0 chars=<n>`). The two row counts add up to 8097. Each page gets the full checks of Task 6.3. Evidence file `thai-check-level-9-<yyyymmdd>.txt`. Started 2026-12-08 on the PM order of 22:40 (build all levels now, Daniel approves one level at a time). Owner: Green (Claude route). Evidence: page A PAGE book=adventure-9.1,adventure-9.2,adventure-9.3 books=3 packages=42 rows=2369 gaps=0 chars=285930; sha256 98988490162c04a2aed5cdd2241117ab6e676988a8b83e80770b675338d752d0; page B PAGE book=bank-9 books=1 packages=108 rows=5728 gaps=0 chars=664585; sha256 fc0cf710ae74f0aa81c028a825fc0018db65134552db167e590b7599135bf01a; rows 2369 + 5728 = 8097; second run cmp exit 0 for both; verifier exit 0 with the 7 lines of section 7.2 and the EXPORT line for both (2369 ids; 5728 ids); Drive docs https://docs.google.com/document/d/1O34O6101MSGsxqeqCHzWm_6g91taE7NBkYEAjrp2ylM/edit?usp=drivesdk and https://docs.google.com/document/d/16Stdbsgwv-lsSrNZL2hjGfOw8GUTHDQPu8NMxHOwfb8/edit?usp=drivesdk (both mimeType Google Doc); LOOK pages_opened=1 columns=3 tofu=0 for each page; file `measure/runs/primary_injector_20261001/thai-check-level-9-20261208.txt`; git status -- content 0 lines. e312c4a
-- [b] Task 6.8b (Daniel's Thai approval of level 9: Adventure 9.1 to 9.3 and bank-9): as Task 6.4, with `approved=14 skipped=0` for each Adventure book and `approved=108 skipped=0` for bank-9 (150 package files). The track note then says that the Thai of all 550 packages is approved. deferred:thai Task <id follows from the PM>
+- [b] Task 6.8b (Daniel's Thai approval of level 9: Adventure 9.1 to 9.3 and bank-9): as Task 6.4, with `approved=14 skipped=0` for each Adventure book and `approved=108 skipped=0` for bank-9 (150 package files). The track note then says that the Thai of all 550 packages is approved. deferred:thai Task eGQxcGU4MVdCSnRmUDJEMw
 - [x] Task 6.9 (Review, one pass): one review of the generator at the head after Task 6.3, by a model family other than the Red and Green families. It runs while Daniel checks level 5. It covers correctness, the CLI contract (flags, exit codes, output lines), the form of the page for Daniel, and 4 narrow security points. S1: every string is escaped and the page has no script. S2: the CLI cannot write outside `--out` and refuses a folder inside the repository. S3: no network, no environment variable, no secret. S4: no path writes an approval value or a package file. It reads the diff, the 2 test files, and the evidence files. It reads no page and no package. It reports and fixes nothing. Only a wrong-output finding blocks: a missing, wrong, repeated, or reordered row in a page; a gap that is not reported; a write of an approval value or a package file; an output path inside the repository; Thai or a secret in a committed file. If a blocking finding changes a page, the orchestrator rebuilds the page with `--rev 2` before Daniel's word. Other findings go to `measure/tech-debt.md`. Result file: `measure/runs/primary_injector_20261001/review-a-p6-<sha8>.json`. Owner: Review. Evidence: round 2 PASS at 5721013 (`review-a-p6-5721013d.json`, openai/gpt-6.2-sol#high, 0 blockers). Round 1 (`review-a-p6-00593271.json`, FAIL) blockers: F1 (Thai literals in the verifier), F2 (extra Thai pair dropped), F3 (duplicate book selection), F4 (destination symlink), F5 (root bound to the environment). Red 5dac9f07, Green b616fc27 and 5721013d fixed them. F6 and F7 fixed. F8 to F11 are nonblocking and sit in `measure/tech-debt.md`. The level 5 page rebuilt byte-equal (sha256 0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b). 598b1a2
 - [x] Task 6.10 (Acceptance, role gate): `GREEN_TEST_COMMAND_D`, `REGRESSION_TESTS`, `PROJECT_TESTS`, `PROJECT_LINT`, and `PROJECT_CHECKS` exit 0 (`PROJECT_TESTS` fails only on baseline names; the baseline is empty). `git diff --name-only <phase_base_sha>..HEAD` has 0 lines outside the closed list. `git diff <phase_base_sha>..HEAD | grep -c -P '[\x{0E00}-\x{0E7F}]'` prints `0`. `rg -n 'measure/tracks' <the 2 new test files>` has 0 hits. The evidence file of Task 6.3 matches its done-when. `git status --porcelain -- content` prints 0 lines. The acceptance does not wait for the `[b]` lines. Result file: `phase-acceptance-p6-<sha8>.json`. Owner: Acceptance. Evidence: phase acceptance PASS at 597d2e5 (`measure/runs/primary_injector_20261001/phase-acceptance-p6-597d2e55.json`, openai/gpt-6.2-sol#high, 0 blockers); `GREEN_TEST_COMMAND_D` 31 passed, `REGRESSION_TESTS` 131 passed, `PROJECT_TESTS` 4772 passed in 263 files, `PROJECT_LINT` and `PROJECT_CHECKS` exit 0; Review A round 3 PASS at the same HEAD (`review-a-p6-597d2e55.json`). 13f1d3c
 - [x] Task 6.11 (Green, docs): update `measure/tech-debt.md` and `measure/lessons-learned.md` with 4 points. Point 1: the Google Docs size limit and the split of levels 8 and 9. Point 2: no role builds a page on a non-Claude route. Point 3: the verifier shares no code with the generator. Point 4: the A11 candidate. Done when: both files name these 4 points and hold 0 Thai characters. Owner: Green (any route; the task reads `measure/` files only). Evidence: `measure/tech-debt.md` (row of 2026-12-08, Phase 6: F8 to F11, M-D19 with TR7b, the 1.02 million character limit and the split of levels 8 and 9, the routing line, the Claude-only rule, the independent verifier; 50 lines) and `measure/lessons-learned.md` (Phase 6 lesson line with the A11 candidate; 50 lines). Both files hold 0 Thai characters. 77662cc
@@ -276,6 +276,132 @@ Phase 7 closed file list (checked at acceptance):
 - This track's `plan.md`, `test-strategy.md`, `measure/tracks/primary_injector_20261001/metadata.json`, and Phase 7 evidence under `measure/runs/primary_injector_20261001/`, and `measure/tracks.md`
 
 No content package changes belong to Phase 7.
+
+## Phase 8: Approval changes only the approval key
+
+Phase 8 fixes the write path of `approvePart` and `approveBook`. The current implementation validates a parsed `LessonPackage`, changes approval, then serializes the parsed object. Schema defaults can therefore add keys outside approval, such as `meta.program`.
+
+**State and contract**
+
+- Approval reads the original JSON object from disk. It parses the object for schema validation and the existing readiness checks only.
+- A successful approval changes only the top-level `approval` key. Each requested part gets `status: approved` and the supplied date. `approveBook` approves each unapproved part and the lesson; it leaves already-approved parts unchanged. The existing check rules and text-check skip behavior stay unchanged.
+- The writer preserves all non-approval keys, including unknown keys, their key order, and their serialized bytes. Existing package formatting is two-space indentation with a trailing newline. Phase 5 evidence reports byte-for-byte JSON round trips for all 550 packages.
+- A package without `meta.program` stays without it. A package with `meta.program` keeps its value. A failed write leaves the original file unchanged. A second approval does not change bytes.
+- The readiness graph selection stays as-is, including the existing graph-pin environment variable. No network access or other environment variable is allowed.
+- Every other store API stays unchanged. The approve-all API result remains `{ approved: string[]; skipped: { lesson: string; reason: string }[] }`; the review page keeps its current notice behavior.
+- Closed files: `dashboard/lib/lesson-package/store.ts`, new `dashboard/__tests__/approve-only-approval.test.ts`, and Phase 8 Measure files. `dashboard/lib/lesson-package/files.ts` is allowed only if a test proves the current reader cannot support raw-object preservation. No package file changes.
+- Closed Measure files: this track's `plan.md`, `test-strategy.md`, `measure/tracks.md`, `measure/tech-debt.md`, `measure/lessons-learned.md`, and Phase 8 evidence in `measure/runs/primary_injector_20261001/`. No other source or content file is allowed.
+
+**Risk and applicability**
+
+| Scope | Risk | Reason |
+|---|---|---|
+| Phase 8 | high | Approval gates package writes. A non-approval change can alter later checks or data. |
+| Tasks 8.1-8.2 | high | They change the persistent approval write while preserving validation and skip behavior. |
+| Tasks 8.3-8.5 | low | Review, acceptance, and documentation do not write package data. |
+
+| Review | Applies? | Proof |
+|---|---|---|
+| Security review | Yes, narrow | No network; no new environment reads; package path stays within the root; failed writes preserve the source file. |
+| UX/API review | Yes, narrow | Approve-all result shape, route response, and review-page notice stay unchanged. |
+| Adversarial testing | Yes | Mutants cover normalization, extra writes, skipped writes, changed dates, and write failure. |
+| Browser review | No | No UI changes. The existing review page consumes the same result fields. |
+
+**Fixtures and proof classes**
+
+Tests use synthetic ASCII packages built inside `approve-only-approval.test.ts` and temporary folders. No test reads `content/`, `docs/content-plans/data/`, the shared fixture, or `checks.ts`. No mock replaces the filesystem write. The test uses a fixed date and synthetic check context.
+
+| Row | Proof | Falsification condition |
+|---|---|---|
+| A1 | Live filesystem: approval of a package without `meta.program` leaves that key absent. | The key appears after approval. |
+| A2 | Live filesystem: a package with `meta.program` retains its exact value. | The value changes or disappears. |
+| A3 | Raw-byte compare: bytes outside approval remain equal; indentation, key order, and trailing newline remain unchanged. | Any non-approval byte or formatting changes. |
+| A4 | Parsed compare: all six approval parts have the expected status; changed parts have the supplied date and already-approved parts retain their dates. | A part or date differs. |
+| A5 | Not-ready package is skipped; its file bytes remain equal. | It is written, approved, or absent from `skipped`. |
+| A6 | Second `approveBook` call changes no bytes. | The second call rewrites or changes the file. |
+| A7 | Every non-approval key is deep-equal, including an unknown sentinel key. | Any key is added, dropped, or changed. |
+| A8 | Existing API route returns the same `approved` and `skipped` shape; the review page reads those fields. | The route shape changes or the page field contract drifts. |
+| A9 | Injected rename failure throws and leaves original bytes unchanged. | The source file changes or disappears. |
+| A10 | Static/import proof: no network and no new environment reads; graph-pin readiness selection remains unchanged. | A network call or another environment read is introduced. |
+
+`approve-only-approval.test.ts` is live behavior proof on temporary files. Route and review-page checks are caller-contract tests, not browser review. The next Phase 6 section 8 approval check is the real-package proof; no separate real-file run is needed for this code phase.
+
+**Mutants and anti-pattern coverage**
+
+Each mutant must make its named row fail in a scratch copy:
+
+| Mutant | Change | Row |
+|---|---|---|
+| O-M1 | Write the parsed schema object instead of the raw object. | A1, A7 |
+| O-M2 | Add a schema default such as `meta.program`. | A1 |
+| O-M3 | Reorder top-level keys. | A3 |
+| O-M4 | Drop an unknown key. | A7 |
+| O-M5 | Change indentation or remove the trailing newline. | A3 |
+| O-M6 | Write a package that readiness skips. | A5 |
+| O-M7 | Change a different part's existing approval date. | A4 |
+| O-M8 | Change the approve-all result shape. | A8 |
+| O-M9 | Replace or bypass the existing graph-pin check. | A10 |
+| O-M10 | Leave a changed file after rename failure. | A9 |
+
+| Class | Phase 8 defense and falsification |
+|---|---|
+| A2 | Not applicable: this phase does not publish a named case study or personal artifact. Falsified if the scope adds such a publish gate without consent or anonymization proof. |
+| A3 | The route row checks named `approved` and `skipped` fields and exact fixture counts. Falsified if a count is unlabelled or differs from the fixture. |
+| A4 | Tests require non-empty synthetic packages, execute every row, and require zero skips. Falsified if empty input passes as approval success or a row is skipped. |
+| A5 | Plan completion claims cite captured gate output. Falsified if a task claims pass while its named command fails. |
+| A6 | The plan and track status must not claim production approval or a live write. Falsified by an unproved live-outcome claim. |
+| A7 | Byte and deep-equality checks use exact keys and values; no broad text filter excludes hits. Falsified if a dropped or changed key escapes A3 or A7. |
+| A9 | The test contains no `measure/tracks` path reference. Acceptance runs `rg -n 'measure/tracks' dashboard/__tests__/approve-only-approval.test.ts`. Falsified by any hit. |
+| A10 | Not applicable: this phase creates no generated facts. Falsified if generated facts change without a refresh. |
+| A11 | Synthetic tests prove filesystem behavior, not the real package set. The existing Phase 6 section 8 compare is the real-data proof. Falsified if synthetic results are reported as real-package evidence. |
+
+A1 and A8 are retired. Every row names a falsification condition. The graph decision and re-gloss list are artifacts, not live behavior tests.
+
+**Commands and gates**
+
+```bash
+RED_TEST_COMMAND='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run __tests__/approve-only-approval.test.ts"'
+GREEN_TEST_COMMAND='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run __tests__/approve-only-approval.test.ts"'
+REGRESSION_TESTS='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run __tests__/lesson-package-store.test.ts __tests__/reading-bank-store.test.ts __tests__/make-thai-check-page.test.ts __tests__/routes.test.ts"'
+PROJECT_TESTS='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run"'
+PROJECT_CHECKS='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && npx tsc --noEmit"'
+```
+
+- Task 8.1 Red gate: the named file exits 1; each intended RED row fails; every test executes with zero skips; ESLint passes; only the new test file is added.
+- Task 8.2 Green gate: the named file and regression tests pass with zero skips; ESLint and `PROJECT_CHECKS` pass. Closeout applies O-M1 to O-M10 in scratch copies; every mapped row fails.
+- Task 8.3 review: one family other than Red and Green. Only a wrong written file, a changed non-approval key, or a wrong readiness skip blocks.
+- Task 8.4 acceptance: focused file, regressions, `PROJECT_TESTS`, ESLint, and `PROJECT_CHECKS` pass. The phase diff contains only the closed files. The new test has zero Thai characters and zero `measure/tracks` references.
+- Task 8.5 docs: the `approveBook` debt entry and Phase 6 section 8 step 4 state that approval changes no non-approval key after Phase 8. Memory files stay at or below 50 lines. Claims match the gates.
+
+**Tasks**
+
+- [ ] Task 8.1 (Red): add `dashboard/__tests__/approve-only-approval.test.ts` with rows A1-A10 and ASCII-only temporary packages. Targeted Red command: `RED_TEST_COMMAND` above. Done when the file exits 1 because every intended Red row fails, all tests run with zero skips, ESLint passes, and only this new test file is added.
+- [ ] Task 8.2 (Green): implement raw-object approval writes in `dashboard/lib/lesson-package/store.ts`; change `files.ts` only if Red evidence requires it. Targeted Green command: `GREEN_TEST_COMMAND` above. Done when the focused tests, `REGRESSION_TESTS`, ESLint, and `PROJECT_CHECKS` pass with zero skips, and O-M1 to O-M10 each fail its mapped row in a scratch copy.
+- [ ] Task 8.3 (Review): one review by a family other than Red and Green. Done when the review result records no blocker for a wrong written file, changed non-approval key, or wrong readiness skip; other findings are recorded as nonblocking.
+- [ ] Task 8.4 (Acceptance): run focused tests, `REGRESSION_TESTS`, `PROJECT_TESTS`, ESLint, and `PROJECT_CHECKS`. Done when all gates pass, the phase diff stays within the closed list, the new test has zero Thai and zero `measure/tracks` references, and all aggregate failures are either absent or proven at the clean immutable base.
+- [ ] Task 8.5 (Green, docs and memory): update `measure/tech-debt.md` with the `approveBook` normalization debt resolution; update Phase 6 section 8 step 4 so the check permits no non-approval change after Phase 8; update `measure/lessons-learned.md`. Done when both memory files have at most 50 lines, changed files have zero Thai, and claims match captured gates.
+
+Order: Task 8.1, Task 8.2, Task 8.3, Task 8.4, then Task 8.5. `PROJECT_TESTS` does not run during the intentionally-red Task 8.1 interval.
+
+Between Red and Green, only the targeted Red command runs; the failure is intentional. Do not run `PROJECT_TESTS` while the pair is red. At Green, acceptance, and closeout, run the full suite once in one heavy-run. Baseline failures may be excluded only by exact failing test name, proven at the immutable phase base in a clean archive copy. No new failure is presumed pre-existing.
+
+**Routing and immutable phase base**
+
+The orchestrator runs `ra-quota pick red` and `ra-quota pick green --not-family <Red's family>`, then starts each role on exactly the printed route. Run one role at a time. Non-Claude roles do not read `content/` or `docs/content-plans/data/`. Every Vitest and tsc command uses `heavy-run.sh`.
+
+The orchestrator captures `phase_base_sha=$(git rev-parse HEAD)` immediately after the final Phase 8 strategy commit and before dispatching Task 8.1. This value is immutable. Do not embed a SHA that predates the committed strategy. Each role uses its own start SHA for `--changed`.
+
+**Briefs**
+
+**Red, Task 8.1:** Add only `dashboard/__tests__/approve-only-approval.test.ts`. Build ASCII-only packages locally, omit `meta.program` in one case, include it in another, and write them under temporary folders with two-space formatting and a trailing newline. Test A1-A10, including raw-byte preservation, readiness skip, idempotence, route result shape, and a failing rename. Do not read real packages, the shared fixture, `checks.ts`, or content plans. The test must fail against current behavior and have zero skipped tests.
+
+**Green, Task 8.2:** Change only `dashboard/lib/lesson-package/store.ts` unless Red evidence proves `files.ts` must change. Validate and check readiness with the parsed package, but persist the original raw object with only its approval key changed. Preserve the existing result shape and all other store APIs. Do not edit tests or content. Run focused tests, regressions, lint, tsc, and O-M1 to O-M10 mutant checks.
+
+**Residual risks**
+
+- Synthetic ASCII fixtures do not prove behavior on every real package. The next Phase 6 section 8 approval compare remains the real-data proof.
+- The writer retains the existing exclusive-writer assumption. A concurrent file edit between read and rename is outside this phase.
+- Readiness still depends on the existing vocabulary graph configuration. This phase changes no rule IDs, thresholds, graph selection, or text.
 
 **Routing and phase gates**
 
