@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: PASS
+track: primary_injector_20261001
+phase: Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)
+commits: the evidence commit is this commit; the plan-evidence commit follows; role_base_sha=2efeec4577a9b3ede2a9459ba5ba6d26183efca7 phase_base_sha=c706b9aebc7767305acdbb3a020eedabfcb6e03c
+tests_run: step 1 disk and tools exit 0; step 2 restore exit 0; step 3 schema probe exit 0; step 4 level 5 dry run exit 0; step 5 write 1 exit 0; step 5 write 2 exit 0; step 6 psql checks exit 0; step 7 verify-lessons exit 0; step 8 export-tags exit 0; step 9 delete-legacy-articles check exit 1 (expected schema mismatch, recorded); step 10 restore and cleanup exit 0. measure/doctor.sh does not exist in this repository, so no doctor gate ran.
+files_changed: measure/runs/primary_injector_20261001/rehearsal-real-copy-20261210.txt (new); measure/runs/primary_injector_20261001/jr-green-rehearsal-real-copy-2efeec45.log (new); measure/tracks/primary_injector_20261001/plan.md (line 114 only)
+plan_updates: line 114 changed from [b] to [x]; the deferral text and the lead deferred:advantage-pr removed; the Evidence text holds the labeled results, the evidence file path, and the evidence commit sha
+known_failures: steps 1 to 7 passed. delete-legacy-articles.ts cannot run on the new schema: relation "article" does not exist, table user_lesson_progress is absent, and the copy uses uuid article ids where the legacy script expects cuid text. This is a finding for the deletion task, not a Green failure.
+handoff: This run task closes plan line 114 with [x]. No other [b] line changed. No Red test command applies to a run task, so the committed Red contract was not touched. New files: the evidence file and this log. phase_base_sha=c706b9aebc7767305acdbb3a020eedabfcb6e03c. role_base_sha=2efeec4577a9b3ede2a9459ba5ba6d26183efca7. The final Green head is the plan-evidence commit that follows this commit; the evidence commit sha is recorded on plan line 114. The copy held 626 articles before and after the write. The write updated 50 articles in place, inserted 0 articles, staged all 50 unpublished, and left the 42 untouched old articles with an equal fingerprint. The second write was idempotent. verify-lessons matched 50 of 50. The scratch tag export held 50 entries with a new block and valid article uuids. No production database, bucket, or content file changed.
+END_MEASURE_AGENT_RESULT

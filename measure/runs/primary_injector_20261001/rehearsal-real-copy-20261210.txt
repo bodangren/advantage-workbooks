@@ -1,0 +1,74 @@
+REAL-COPY REHEARSAL (local PostgreSQL 17 container on 127.0.0.1; copy of primary_v2 from the PM's Cloud SQL export; not a production write)
+
+Track: primary_injector_20261001. Date: 2026-12-10. Role: Green (run task).
+role_base_sha=2efeec4577a9b3ede2a9459ba5ba6d26183efca7
+Copy source: one read only, the PM's Cloud SQL export. No other cloud command ran.
+Every database connection pointed at 127.0.0.1 on port 54417. The command held the address in a shell variable and printed it never.
+Every command output passed a Thai filter. The filter dropped 0 lines in every capture.
+
+Step 1: disk and tools
+- Command: df -h /home /tmp. Exit 0. Free space 359 GB. A new empty dump directory was made.
+- Command: docker --version. Exit 0. Output: podman 5.7.0 (docker emulates podman).
+- Command: gcloud storage cp gs://backupsqldatabase/pm-rehearsal/primary_v2-20261210.sql.gz <dump dir>/. Exit 0.
+- Command: stat -c %s <dump file>. Exit 0. dump_bytes=35780384.
+- Command: gzip -t <dump file>. Exit 0. gzip_test=ok.
+
+Step 2: copy and restore
+- Image: docker.io/library/postgres tag 17 was present locally. No pull ran.
+- Command: docker run -d --name rehearsal-primary-v2-20261210 -p 127.0.0.1:54417:5432 docker.io/library/postgres:17. Exit 0. ready_after_s=2.
+- Command: docker exec rehearsal-primary-v2-20261210 createdb -U postgres primary_v2_copy. Exit 0.
+- Command: zcat <dump file> | docker exec -i rehearsal-primary-v2-20261210 psql -U postgres -d primary_v2_copy -v ON_ERROR_STOP=0 -q. Exit 0.
+- restore_error_lines=3. restore_error_classes: missing_role_cloudsqlsuperuser=1, missing_role_durable_job_queue_runtime=2. No other class.
+- Counts on the copy: tables_public=164 articles=626 multiple_choice_questions=39209 short_answer_questions=19610 long_answer_questions=19604 sentencs_and_words_for_flashcard=3922 primary_legacy_id_map=98099 primary_article_objectives=1467 primary_article_word_nodes=1098 primary_question_objectives=0 users=670.
+
+Step 3: schema comparison
+- Method: a script compared dashboard/lib/inject/rehearsal-schema.sql with information_schema.columns. Exit 0.
+- fixture_tables=10 compared_tables=10 fixture_only_columns=0.
+- Column counts equal for every written or read table: articles 31/31, multiple_choice_questions 12/12, short_answer_questions 10/10, long_answer_questions 6/6, sentencs_and_words_for_flashcard 9/9, primary_legacy_id_map 3/3, primary_article_objectives 7/7, primary_article_word_nodes 8/8, primary_question_objectives 8/8.
+- users is a stub in the fixture: fixture_cols=1 copy_cols=19 copy_only_columns=18. Two copy-only columns are NOT NULL without a default: username and display_username. The injector writes no user row, so this does not block it.
+- Probe: one transaction with the injector article column list, one INSERT, one count, then ROLLBACK. Exit 0. probe_rows=1. injector_sql_can_run=yes.
+- Deviation: the first probe SQL used a window function in RETURNING. psql reported that syntax error. The corrected probe exited 0.
+
+Step 4: dry run of level 5 against the copy
+- Command: npx tsx scripts/inject-lessons.ts --target new --dry-run ../content/primary/quest-5/[lb][0-9]*.json ../content/primary/bank-5/[lb][0-9]*.json. Exit 0. file_args=50 stderr_lines=0 not_approved_lines=0.
+- SUMMARY packages=50 approved=50 draft=0 workbook=14 bank=36 article_update=50 article_insert=0 rows_update=50 rows_insert=1050 failed=0
+
+Step 5: real write of level 5 on the copy, two runs
+- Preflight: git status --short content. Exit 0. content_status_lines=0.
+- Run 1 command: npx tsx scripts/inject-lessons.ts --target new --db-env <local var> --no-backup --no-upload --no-tutor <the 50 files>. Exit 0. written=50 unchanged=0 refused=0 stderr_lines=0.
+- Package edits after run 1: git diff --stat content/primary | tail -1 gives 50 files changed, 1700 insertions, 50 deletions. untracked=2 (the two inject-log.jsonl files).
+- Run 2 command: the same command. Exit 0. written=0 unchanged=50 refused=0 stderr_lines=0. The write is idempotent.
+
+Step 6: copy checks after the write
+- Before the write: articles_total=626 map_rows=98099 keep_old_articles_in_db=50 keep_new_articles=50 keep_mcq_rows=500 keep_saq_rows=250 keep_laq_rows=250 keep_flash_rows=50 keep_question_rows_max_created=2026-09-28 untouched_articles_in_db=42 untouched_fingerprint=1a631b0e769f63de36fa5fb1dd5fd4ad.
+- After the write: articles_total=626 articles_inserted_since_write=0 keep_articles_updated_since_write=50 keep_articles_created_before_write=50 keep_staged_unpublished=50 keep_published=0.
+- article_update=50 article_insert=0.
+- Question rows after the write: keep_mcq_rows=500 keep_saq_rows=250 keep_laq_rows=250 keep_flash_rows=50.
+- Old child rows still present: keep_mcq_rows_before_write=0 keep_saq_rows_before_write=0 keep_laq_rows_before_write=0 keep_flash_rows_before_write=0. children_wrong=0.
+- map_rows=98099 (unchanged; the injector never writes the map).
+- untouched_articles_in_db=42 untouched_fingerprint=1a631b0e769f63de36fa5fb1dd5fd4ad. The 42 old similar articles are untouched.
+- count-answer-rows-20261209.sql, level 5, before and after the write: TOTAL 0 0 both times. student_answers.question_id=0 user_activity.details=0 primary_lesson_attempts.activities=0 mastery_evidence.source_id=0. info.old_questions.mcq=500 saq=250 laq=250. info.keep_ids_given=50 info.articles_found=50 info.articles_at_the_level=50 info.articles_not_at_the_level=0. The copy holds no student row for these articles.
+
+Step 7: verify-lessons against the copy
+- Command: npx tsx scripts/verify-lessons.ts --target new --db-env <local var> --no-bucket <the 50 files>. Exit 0. matches=50 differs=0 not_injected=0 stderr_lines=0.
+
+Step 8: tag export check (bonus)
+- Command: npx tsx scripts/export-tags.ts --out <scratch path>. Exit 0. packages_total=800 injected_legacy=250 objectives_in_key=300.
+- entries_with_new_block=50. new_article_id_valid_uuid=50. nonempty_new_mcq_maps=50 nonempty_new_saq_maps=50 nonempty_new_laq_maps=50. new_mcq_ids_total=500 new_saq_ids_total=250 new_laq_ids_total=250.
+- git status --short content/primary/tags.json gives 0 lines before and after. The real tags.json was not written.
+
+Step 9: delete-legacy-articles.ts schema check (no --apply)
+- Command: npx tsx scripts/delete-legacy-articles.ts --db-env <local var> --levels 1,2,3. Exit 1.
+- First error line: relation "article" does not exist. It follows the header line "== Tables that point at article (delete rule)".
+- Tables the script needs that the public schema lacks: article and user_lesson_progress. The copy holds article only as a view in schema tutor_compat, with text ids.
+- Tables present with uuid article_id where the legacy script expects cuid text: multiple_choice_questions short_answer_questions long_answer_questions sentencs_and_words_for_flashcard assignments article_activity_logs.
+- Write possible: no. No --apply ran. The script holds only SELECT statements inside BEGIN READ ONLY, and it stopped at the first read.
+- Schemas in the copy: public, drizzle, tutor_compat.
+
+Step 10: restore and cleanup
+- Command: git checkout -- content/primary. Exit 0. The two untracked files content/primary/quest-5/inject-log.jsonl and content/primary/bank-5/inject-log.jsonl were removed. git status --short content gives 0 lines.
+- Command: docker rm -f rehearsal-primary-v2-20261210. Exit 0. Containers with that name left=0.
+- Removed the dump file and its directory: exit 0 both. The directory is absent.
+- Removed the tool directory (files then rmdir): exit 0 both. The directory is absent.
+
+Result: steps 1 to 7 passed. Steps 8 and 9 are recorded as described. The rehearsal wrote no production database, no production bucket, and no committed content file.
