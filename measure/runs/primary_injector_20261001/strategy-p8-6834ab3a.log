@@ -1,4 +1,4 @@
-Provisional measure-strategy log
+Measure-strategy log
 track: primary_injector_20261001
 phase: Phase 8, approval changes only the approval key
 role_base_sha: 6834ab3a3e25ae03d33f845c36389ae1008f4efe
@@ -11,6 +11,8 @@ Files prepared:
 - measure/tracks/primary_injector_20261001/test-strategy.md: added Phase 8 test rows, mutants, anti-pattern coverage, gate commands, proof classes, briefs, and risk review.
 - measure/runs/primary_injector_20261001/regloss-list-20261209.md: listed seven packages, rule failures, measured results, approval status, graph cause, and pin facts. No package or Thai text changed.
 
+Strategy content commit: `bc6c01d1`. This log-closeout commit is the final Phase 8 strategy commit. Immediately after it, before Task 8.1 dispatch, the orchestrator captures immutable `phase_base_sha=$(git rev-parse HEAD)`. Do not use the earlier role base.
+
 Graph note: graph.db exists. `repo-graph stats` succeeded, but `inspect` and `callers` failed because the queried `documentation` column is absent; the caller queries returned no rows. Direct source search found the two store callers, approve-all API route, review page, route tests, and store tests. No graph result was treated as caller proof.
 
 Strategy choices: preserve raw JSON bytes outside the approval key; validate and check readiness with the parsed object; keep existing approval dates/status behavior, result shapes, graph pin, and store APIs; no `files.ts` change unless Red evidence requires it. Real-package proof stays with the next Phase 6 section 8 approval compare.
@@ -20,7 +22,8 @@ Checks: no Vitest or tsc run. No product source changed. No content package open
 MEASURE_AGENT_RESULT
 status: complete
 role_base_sha: 6834ab3a3e25ae03d33f845c36389ae1008f4efe
-strategy_commit: pending
+strategy_content_commit: bc6c01d1
+final_strategy_commit: this log-closeout commit; capture HEAD after commit
 phase_base_sha: capture with git rev-parse HEAD immediately after the final strategy commit and before Task 8.1
 files:
   - measure/tracks/primary_injector_20261001/plan.md
