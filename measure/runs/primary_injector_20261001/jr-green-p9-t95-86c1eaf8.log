@@ -1,0 +1,25 @@
+# Green P9 Task 9.5: track memory, export contract, residual risk and findings
+Track: primary_injector_20261001
+Phase: Phase 9: Export the new database IDs for the monorepo backfill
+Role base: 86c1eaf8d0ab281c04adec1994178b82648b2fc7
+Phase base (immutable): a6a5ca76cd39e9ab8ff70510d6cb513a570c20e0
+Accepted gates read: phase acceptance PASS at 16f05e83 and Review A PASS at 99ec37d6.
+Commits: df9f44f7 docs, memory and strategy; the plan and log commit holds this file and cannot record its own SHA.
+Targeted Red command: not run. This task changes documents only and runs no test suite.
+Role gate: skipped. measure/gates.json is absent, so the gate script cannot pass here.
+Memory line counts: measure/tech-debt.md 50; measure/lessons-learned.md 50.
+Thai check: grep -P on the four changed files gives 0 Thai characters each.
+Memory merge: the resolved approveBook row moved into the 2026-12-09 Phase 7 row as item (11), and the new lessons joined the Phases 7 and 8 entry. Every fact stayed.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: primary_injector_20261001
+phase: Phase 9: Export the new database IDs for the monorepo backfill
+commits: df9f44f7 docs and memory; plan and log commit for plan.md and this log
+tests_run: none: docs only
+files_changed: measure/tech-debt.md; measure/lessons-learned.md; measure/tracks/primary_injector_20261001/test-strategy.md; measure/tracks/primary_injector_20261001/plan.md
+plan_updates: Task 9.5 marked [~] before the edit and [x] with SHA df9f44f and an Evidence line
+known_failures: none; the role gate is skipped because measure/gates.json is absent
+handoff: Phase 9 memory is current and matches the accepted gates at 16f05e83 (target 6 of 6, regressions 10 of 10 over 2 files, PROJECT_TESTS 267 files 4815 tests). The export contract is `new: { articleId, mcq, saq, laq }`. Residual risks: F1 (T9-5 does not vary the clock; a Date.now mutant passes all 6 rows and needs a Red round that stubs the clock), F2 (the local T9-6 schema copy has no min(1)), F7 (a non-UUID articleId in db.new fails at the monorepo import, so the injector phase that writes db.new must write UUIDs). `test-strategy.md` section 4 still says a rebuild "matches committed tags.json bytes"; the brief allowed no other row change, so later wording must carry the F6 header exception. Facts changed: none.
+END_MEASURE_AGENT_RESULT
