@@ -1,0 +1,37 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: primary_injector_20261001
+phase: Phase 6 approval tasks 6.7b and 6.8b
+phase_base_sha: 1faaa80a5f75f78e1920489773d76be9ad091b25
+role_base_sha: d5a14c7a2ce6196ebe4df491bcb77f6b2ef79f3c
+phase_base_ancestor_of_role_base: yes
+level8_page_hashes: adventure=53c06adeaf8577b5fa8c22da1fb2e002dbb34862271ab9cfa41f4ae1b347a2ad bank=2a8d080762642eeba02bac4f4a517e29b2fe3281ccf232f8507664db1948f2d0
+level8_pre_approval_rebuild_cmp: adventure=0 bank=0
+level8_current_graph_approveBook: adventure-8.1=14/0 adventure-8.2=14/0 adventure-8.3=13/1 skip=l09 bank-8=107/1 skip=b084
+level8_pinned_graph_approveBook: adventure-8.3=1/0 bank-8=1/0
+level8_amended_checks: files=150 outside=0 equal=150 different=0 meta_program_added=150 meta_program_value_primary=150 approved_parts=900 approved_today=900 db_unchanged=150 tags_unchanged=1 numstat_outside=0
+level8_post_approval_rebuild_cmp: adventure=0 bank=0
+level8_package_commit: ef935d41462f8a799b0f37bd889908ff64d552d5
+level9_page_hashes: adventure=98988490162c04a2aed5cdd2241117ab6e676988a8b83e80770b675338d752d0 bank=fc0cf710ae74f0aa81c028a825fc0018db65134552db167e590b7599135bf01a
+level9_pre_approval_rebuild_cmp: adventure=0 bank=0
+level9_current_graph_approveBook: adventure-9.1=14/0 adventure-9.2=14/0 adventure-9.3=14/0 bank-9=107/1 skip=b048
+level9_pinned_graph_approveBook: bank-9=1/0
+level9_amended_checks: files=150 outside=0 equal=150 different=0 meta_program_added=150 meta_program_value_primary=150 approved_parts=900 approved_today=900 db_unchanged=150 tags_unchanged=1 numstat_outside=0
+level9_post_approval_rebuild_cmp: adventure=0 bank=0
+level9_package_commit: 6ed2cfee4a7c1fcf4639d6a37952f54a0d1a4533
+pinned_graph_revision: 1e10cf9edb126397e4a60d49478f8dfb2c53799f
+pinned_graph_sha256: 4fee1cd407d86dd6c959d107e325d4918acad17984b1f23c312f76059dca3f8c
+pinned_graph_bytes: 13884176
+pinned_graph_file_sha256_verified: yes
+verification_commands: page generators through heavy-run; approveBook script through heavy-run; amended package checker; pre/post cmp; sha256sum; git status checks
+implementation_owned_tests: none; no code change or database action
+plan_updates: Tasks 6.7b and 6.8b [x] with page hashes, Daniel Task ids, pinned package ids, and package commit SHAs; Phase 5 summary records five approved levels and 550 packages; Phase 6 approval status records completion
+new_repository_files: measure/runs/primary_injector_20261001/jr-green-p6-t67b-approve-8-9-d5a14c7a.log
+no_injector_run: yes
+no_database_write: yes
+no_push: yes
+content_status_empty: yes
+handoff: Both levels passed the approval checks and package commits. No package was skipped after the pinned graph retry. Final Green HEAD is the plan-evidence commit reported in the role handoff.
+facts_changed: none
+END_MEASURE_AGENT_RESULT
