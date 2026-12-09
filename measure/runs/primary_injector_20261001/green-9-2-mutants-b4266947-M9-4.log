@@ -1,0 +1,42 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/.cache/tmp/M9-4-Y0VTnt/dashboard
+
+ ❯ __tests__/tag-export-new-ids.test.ts (6 tests | 1 failed | 5 skipped) 21ms
+   ❯ tag export new database ids (6)
+     × T9-3 retains legacy IDs and emits both target blocks (M9-4, M9-5) 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/tag-export-new-ids.test.ts > tag export new database ids > T9-3 retains legacy IDs and emits both target blocks (M9-4, M9-5)
+AssertionError: expected { articleId: 'old-article', …(1) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+-   "articleId": "55555555-5555-4555-8555-555555555555",
++   "articleId": "old-article",
+    "questions": {
+      "3-m": "66666666-6666-4666-8666-666666666666",
+    },
+  }
+
+ ❯ __tests__/tag-export-new-ids.test.ts:101:30
+     99|         const { entry } = tagExportEntry(p, new Set(), VOCAB);
+    100|
+    101|         expect(entry.legacy).toEqual({ articleId: UUIDS.legacyArticle,…
+       |                              ^
+    102|         expect(entry.new).toEqual({
+    103|             articleId: UUIDS.article,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  03:17:01
+   Duration  338ms (transform 35%, import 28%, setup 25%, tests 10%, worker 2%)
+

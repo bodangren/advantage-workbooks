@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 9: Export the new database IDs for the monorepo backfill",
+  "baseline_sha": "a6a5ca76cd39e9ab8ff70510d6cb513a570c20e0",
+  "phase_base_sha": "a6a5ca76cd39e9ab8ff70510d6cb513a570c20e0",
+  "role_base_sha": "93d481682561f9347a7607116579e154d7ac6219",
+  "audited_head_sha": "93d481682561f9347a7607116579e154d7ac6219",
+  "status": "fail",
+  "verdict": "block",
+  "summary": "Review of Phase 9 at audited_head_sha 93d48168, which equals HEAD. Scope: the Phase 9 commits e70cb146 (Red test), 34689c80 (Red fixture fix) and ae0243c4 (Green exporter) inside phase_base_sha a6a5ca76..93d48168. The legacy path, the byte stability and the determinism are correct: the base exporter and the HEAD exporter give the same bytes for an entry without db.new, and the targeted test passes 6 of 6. The new block is wrong for its consumer. The exporter emits new: { articleId, questions } with one merged map, but the merged monorepo contract takes new: { articleId, mcq, saq, laq } as a strict object (packages/domain/src/primary-mastery/contracts.ts:82-91, added by commit f2a91d125 in the PR #25 branch and merged as c9abcf7dd), and the backfill reads pkg.new?.[type][question.id] (packages/domain/src/primary-mastery/backfill.ts:177). Parsing the HEAD entry with the real tagsPackageSchema fails with 4 issues, the whole export file fails at packages.0.new, and the same entry with three maps parses OK. One Blocker covers the mismatch with the merged backfill contract, which is the third blocking condition of Task 9.3",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: dashboard/lib/lesson-package/tag-export.ts:130 and 132 emit new: { articleId, questions } with one merged question map, but the merged monorepo contract takes new: { articleId, mcq, saq, laq } (packages/domain/src/primary-mastery/contracts.ts:82-91, added by commit f2a91d125 in the PR #25 branch and merged as c9abcf7dd) and the backfill reads pkg.new?.[type][question.id] (packages/domain/src/primary-mastery/backfill.ts:177). Proof: the HEAD entry parsed with the real tagsPackageSchema fails with 4 issues (new.mcq, new.saq and new.laq invalid_type, new unrecognized_keys), the whole export file fails at packages.0.new, and the same entry with three maps parses OK. Effect: objective-key.ts:38 parses the whole export file in one call, so one package that carries db.new breaks the read of the whole file. Rationale: this is a mismatch with the merged backfill contract, the third blocking condition of Task 9.3. Fix: emit the three maps from pkg.db.new with the article id, and keep the legacy block as it is",
+    "F2 [Blocker] review-a: dashboard/__tests__/tag-export-new-ids.test.ts pins the wrong shape, so the phase test proves a contract the consumer rejects. T9-1 at lines 55 to 59 asserts that entry.new equals { articleId, questions } and that Object.keys equals [articleId, questions], T9-2 at lines 69 to 76 asserts one merged map, and T9-6 at lines 125 to 131 builds { articleId, questions } by hand. Rationale: a test finding. The rows must assert the three maps mcq, saq and laq and must parse the entry with the merged shape, or a Green fix fails the committed test and a wrong shape stays green"
+  ],
+  "nonblocking_findings": [
+    "F3 [Major] review-a, owner is the user or a build session: measure/tracks/primary_injector_20261001/plan.md line 434 and the contract bullet at line 438, and measure/tracks/primary_injector_20261001/test-strategy.md line 940, describe the merged contract as one merged questions map. The merged monorepo code takes three maps. Rationale: the plan statement is the source of F1 and F2, and Task 9.5 would record the wrong contract",
+    "F4 [Major] review-a: the mutant to row mapping does not hold for two mutants. My matrix over the committed rows shows M9-9 fails T9-1 and never T9-6, its mapped row, because T9-6 never calls the exporter. A Date.now mutant leaves T9-5 passing because the two exports run in the same millisecond, so M9-8 fails T9-1 and T9-3 and not its mapped row T9-5. The plan Task 9.2 claim that M9-1 to M9-9 each fail a mapped row is not exact, and the record file named in test-strategy.md line 1006, green-9-2-mutants-<sha8>.txt, is missing from measure/runs/primary_injector_20261001/. Rationale: the evidence claim needs a correction and a record",
+    "F5 [Major] review-a: T9-6 is a vacuous row for the exporter (A4). It builds its own object from TargetIdsSchema.parse and asserts on that local object, and it never calls tagExportEntry or buildTagExport. With the base exporter, which emits no new block, T9-6 passes while T9-1, T9-2 and T9-3 fail, and all nine of my exporter mutants leave T9-6 passing. The strategy text for T9-6 says it pins the lack of unsupported fields, which only T9-1 proves. Rationale: the row passes on a missing deliverable",
+    "F6 [Nit] review-a, owner is the user or a build session: the audited range a6a5ca76..93d48168 also holds three commits outside Phase 9 under the same track id, the level 8 and 9 content approvals (ef935d41, 6ed2cfee) and the Phase 8 store.ts fix (579ddb04). The track scope rule cannot skip them because the id matches. Rationale: the Task 9.4 closed file check must be scoped to the Phase 9 commits, or it reads the other tasks' files as a Phase 9 change",
+    "F7 [Nit] review-a, owner is the user or a build session: the Red commit e70cb146 shipped a test file that does not satisfy tsc --noEmit (TS2739 at line 82). The fix 34689c80 landed after the Green commit ae0243c4, so the tree was red for the type check from 11:12 to 23:40 on 2026-12-09. The Green record b3f6b5fa reported the failure honestly with status blocked. Rationale: the Phase 9 Red gate should run PROJECT_CHECKS for a new test file, and the Task 9.1 evidence line should name the type error"
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD = 93d481682561f9347a7607116579e154d7ac6219 = audited_head_sha = role_base_sha. Range audited: phase_base_sha a6a5ca76..93d48168. Phase 9 code commits in the range: e70cb146 (dashboard/__tests__/tag-export-new-ids.test.ts, added), 34689c80 (same file, one line), ae0243c4 (dashboard/lib/lesson-package/tag-export.ts). The other commits in the range are the Phase 6 content approvals, the Phase 8 store.ts fix and the plan and log records",
+    "Contract mismatch proof: npx tsx measure/runs/primary_injector_20261001/review-a-p9-93d48168-contract-check.mjs in the monorepo checkout imports the real tagsPackageSchema and tagsExportSchema and prints: workbooks HEAD new block: PARSE_FAIL issues=4 new.mcq invalid_type, new.saq invalid_type, new.laq invalid_type, new unrecognized_keys; three maps mcq/saq/laq: PARSE_OK; legacy only entry: PARSE_OK; whole export file: PARSE_FAIL issues=4 packages.0.new.mcq, packages.0.new.saq, packages.0.new.laq, packages.0.new; whole export file with three maps: PARSE_OK",
+    "Merged monorepo contract: packages/domain/src/primary-mastery/contracts.ts:82-91 defines new as z.object({ articleId: z.string().uuid(), mcq: z.record(z.string(), z.string().min(1)), saq: ..., laq: ... }).strict().nullable().optional(). The block was added by commit f2a91d125 of PR #25, merged as c9abcf7dd on 2026-12-09. No later commit changes that file",
+    "Consumer: packages/domain/src/primary-mastery/backfill.ts:177 reads pkg.new?.[type][question.id] for the three types, and line 182 filters the legacy wanted list with the same path. A search over packages and apps finds no code that reads new.questions. packages/domain/src/primary-mastery/objective-key.ts:38 parses the whole export file in one call, and packages/domain/scripts/backfill-primary-tags.ts is the script that reads content/primary/tags.json",
+    "Exporter: dashboard/lib/lesson-package/tag-export.ts:129 reads pkg.db.new, line 130 builds { articleId, questions } from one merged map, and line 132 adds the key with a conditional spread. The entry key order is key, book, lesson, title, role, level, legacy, new, articleObjectives, vocabulary, questions",
+    "Byte stability proof: my scratch runner compares the phase base exporter and the HEAD exporter on two packages without db.new and prints BYTES equal without db.new: true, len 1386 1386, and entry without db.new identical (mixed set): true. The base file and the HEAD file are the same size and the same text. The key is absent because line 132 spreads newTarget only when it exists",
+    "Base and HEAD row results from the same runner: BASE T9-1 false, T9-2 false, T9-3 false, T9-4 true, T9-5 true, T9-6 true; HEAD all six true. The base result reproduces the Task 9.1 Red claim of three intended failures and three passes",
+    "Mutant matrix from the same runner: M9-1 fails T9-1, T9-2 and T9-3; M9-2 fails T9-1 and T9-2; M9-3 fails T9-1 and T9-2; M9-4 fails T9-3; M9-5 fails T9-3; M9-6 fails T9-4; M9-7 fails T9-4; M9-8 fails T9-1 and T9-3; M9-9 fails T9-1. No mutant fails T9-6",
+    "Gates I ran: heavy-run.sh 'cd dashboard && npx vitest run __tests__/tag-export-new-ids.test.ts' gives 1 file, 6 tests passed, 0 skipped, exit 0; heavy-run.sh 'cd dashboard && npx vitest run __tests__/lesson-package-tag-export.test.ts --reporter=junit --outputFile=...' gives exit 0 and a junit summary of tests 8, failures 0, errors 0, skipped 0; heavy-run.sh 'cd dashboard && npx tsc --noEmit' prints TSC_EXIT=0; npx eslint lib/lesson-package/tag-export.ts __tests__/tag-export-new-ids.test.ts prints ESLINT_EXIT=0",
+    "Plan claims checked: plan.md line 446 claims the Red run of 6 tests with 3 failures and 3 passes, which my base run reproduces; plan.md line 448 claims 6 of 6, 8 of 8, ESLint 0 and tsc 0, which my runs reproduce; plan.md line 448 claims that M9-1 to M9-9 each fail a mapped row, which my matrix does not reproduce for M9-9 and M9-8",
+    "Contract statement checked: measure/runs/primary_injector_20261001/monorepo-answers-20261208.md, Question 4, step 1 proposes new: z.object({ articleId: z.string().uuid(), questions: z.record(...) }). The merged code took three maps instead, so the answers document and the plan describe a proposal, not the merged contract",
+    "Scope: git diff --name-only a6a5ca76..93d48168 gives no change to content/primary/tags.json, and the only dashboard changes are tag-export.ts, the new test file and the Phase 8 store.ts. The new test file and tag-export.ts hold 0 Thai characters",
+    "Callers: dashboard/scripts/export-tags.ts:74 calls buildTagExport and writes JSON.stringify(data, null, 1) plus a newline; it needs no change. The other callers are dashboard/__tests__/lesson-package-tag-export.test.ts, dashboard/__tests__/reading-key-adoption.test.ts and dashboard/__tests__/reading-key-integrity.test.ts, which read package files and stay on a Claude route"
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --format=\"%h %ci %s\" a6a5ca76..93d48168",
+    "git show --stat e70cb146; git show --stat 34689c80; git show --stat ae0243c4",
+    "git diff --name-only a6a5ca76..93d48168 -- dashboard/ measure/; git diff --name-only a6a5ca76..93d48168 -- content/primary/tags.json",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx vitest run __tests__/tag-export-new-ids.test.ts' (1 file, 6 passed, exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx vitest run __tests__/lesson-package-tag-export.test.ts --reporter=junit --outputFile=/tmp/opencode/p9-review/junit-regression.xml' (exit 0; summary tests 8, failures 0, skipped 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsc --noEmit; echo TSC_EXIT=$?' (TSC_EXIT=0)",
+    "cd dashboard && npx eslint lib/lesson-package/tag-export.ts __tests__/tag-export-new-ids.test.ts --no-error-on-unmatched-pattern (ESLINT_EXIT=0)",
+    "node measure/runs/primary_injector_20261001/review-a-p9-93d48168-gen.mjs; cd dashboard && npx tsx ../measure/runs/primary_injector_20261001/review-a-p9-93d48168-run.mjs (base and HEAD rows, byte equality, mutant matrix)",
+    "cd /home/daniebo/Desktop/reading-advantage-monorepo && npx tsx /home/daniebo/Desktop/Workbooks/measure/runs/primary_injector_20261001/review-a-p9-93d48168-contract-check.mjs (real tagsPackageSchema and tagsExportSchema)",
+    "cd /home/daniebo/Desktop/reading-advantage-monorepo && git show f2a91d125 -- packages/domain/src/primary-mastery/contracts.ts; git log --oneline -- packages/domain/src/primary-mastery/contracts.ts"
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/review-a-p9-93d48168.json (this file)",
+    "measure/runs/primary_injector_20261001/review-a-p9-93d48168.log (role log with the result block)",
+    "measure/runs/primary_injector_20261001/review-a-p9-93d48168-gen.mjs (scratch helper, untracked, writes the base copy, the HEAD copy and 9 mutant copies to /tmp/opencode/p9-review)",
+    "measure/runs/primary_injector_20261001/review-a-p9-93d48168-run.mjs (scratch helper, untracked, base and HEAD row results, byte equality, mutant matrix)",
+    "measure/runs/primary_injector_20261001/review-a-p9-93d48168-contract-check.mjs (scratch helper, untracked, parses the HEAD entry with the real monorepo schema)",
+    "measure/runs/primary_injector_20261001/review-a-p9-93d48168-junit-summary.mjs (scratch helper, untracked, counts only, no fixture text)",
+    "measure/runs/primary_injector_20261001/review-a-p9-93d48168-compose-log.mjs (scratch helper, untracked, writes this role log from the result JSON)"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash (duel pick review-a --not-family openai --not-family deepseek, run_id 9845, duel null; Red was openai, Green was deepseek, so the family differs)",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "dashboard/lib/lesson-package/tag-export.ts:130 emits new: { articleId, questions } and the real tagsPackageSchema rejects it with 4 issues at packages.0.new, while the legacy path and the bytes for an entry without db.new are correct"
+    },
+    {
+      "axis": "test_meaning",
+      "score": 2,
+      "evidence": "dashboard/__tests__/tag-export-new-ids.test.ts:55-59 and 125-131 pin the shape the consumer rejects, and T9-6 passes on every one of the nine exporter mutants, so one row is vacuous"
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "git diff --name-only a6a5ca76..93d48168 shows the Phase 9 code change in tag-export.ts and the new test file only, with the other commits in the range belonging to the Phase 6 approvals and the Phase 8 fix"
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "plan.md line 448 cites command results that I reproduce, but the same line claims that M9-1 to M9-9 each fail a mapped row, which my matrix contradicts for M9-9 and M9-8, and the named mutants record file is missing"
+    }
+  ],
+  "confidence": "high"
+}

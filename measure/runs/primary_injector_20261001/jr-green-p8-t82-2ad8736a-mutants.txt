@@ -1,0 +1,18 @@
+Mutants O-M1..O-M10 applied to a scratch copy of store.ts (scratch tree from git archive 2ad8736a + Green store.ts), never in the repo.
+Scratch: /home/daniebo/.cache/tmp/p8-t82-mutants-2ad8736a/tree (removed after the run). Command per mutant: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd <scratch>/dashboard && CI=true npx vitest run __tests__/approve-only-approval.test.ts'
+Result format: mutant exit | failing rows | test summary
+
+base (Green store.ts, no mutant): exit=0 | [] | Tests 10 passed (10)
+O-M1 | × A1 × A3 × A7 | Tests  3 failed | 7 passed (10)
+O-M2 | × A1 × A2 × A3 × A7 | Tests  4 failed | 6 passed (10)
+O-M3 | × A3 | Tests  1 failed | 9 passed (10)
+O-M4 | × A7 | Tests  1 failed | 9 passed (10)
+O-M5 | × A3 | Tests  1 failed | 9 passed (10)
+O-M6 | × A5 | Tests  1 failed | 9 passed (10)
+O-M7 | × A3 × A4 | Tests  2 failed | 8 passed (10)
+O-M8 | × A8 | Tests  1 failed | 9 passed (10)
+O-M9 | × A5 | Tests  1 failed | 9 passed (10)
+O-M10 | × A9 | Tests  1 failed | 9 passed (10)
+
+Mapped rows: O-M1->A1,A7; O-M2->A1; O-M3->A3; O-M4->A7; O-M5->A3; O-M6->A5; O-M7->A4; O-M8->A8; O-M9->A5; O-M10->A9.
+Every mapped row failed. Extra failures: O-M1 A3; O-M2 A2,A3,A7; O-M7 A3.

@@ -1,0 +1,56 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/.cache/tmp/M9-9-8bKctJ/dashboard
+
+ ❯ __tests__/tag-export-new-ids.test.ts (6 tests | 1 failed | 5 skipped) 26ms
+   ❯ tag export new database ids (6)
+     × T9-6 parses real exporter output with the strict merged schema (M9-1, M9-9) 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/tag-export-new-ids.test.ts > tag export new database ids > T9-6 parses real exporter output with the strict merged schema (M9-1, M9-9)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ __tests__/tag-export-new-ids.test.ts:157:45
+    155|         expect.soft(Object.keys(allEmptyOutput ?? {})).toEqual(['artic…
+    156|         const allEmptyResult = strictNewSchema.safeParse(allEmptyOutpu…
+    157|         expect.soft(allEmptyResult.success).toBe(true);
+       |                                             ^
+    158|         if (allEmptyResult.success) {
+    159|             expect.soft(allEmptyResult.data).toEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  __tests__/tag-export-new-ids.test.ts > tag export new database ids > T9-6 parses real exporter output with the strict merged schema (M9-1, M9-9)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ __tests__/tag-export-new-ids.test.ts:178:48
+    176|         expect.soft(Object.keys(partlyEmptyOutput ?? {})).toEqual(['ar…
+    177|         const partlyEmptyResult = strictNewSchema.safeParse(partlyEmpt…
+    178|         expect.soft(partlyEmptyResult.success).toBe(true);
+       |                                                ^
+    179|         if (partlyEmptyResult.success) {
+    180|             expect.soft(partlyEmptyResult.data).toEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  03:17:13
+   Duration  296ms (transform 39%, import 25%, setup 19%, tests 14%, worker 2%)
+

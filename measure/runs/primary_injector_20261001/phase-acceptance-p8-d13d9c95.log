@@ -1,0 +1,40 @@
+# Phase acceptance P8 - track primary_injector_20261001 - audited HEAD d13d9c954fc3abe1fc1d5c7b0aa7923e5b76de7c
+
+Verdict: PASS. 0 blockers. Task 8.4 acceptance of Phase 8 ran on HEAD d13d9c95 (phase base 9ba62b87). Route: claude-agent/sonnet#xhigh.
+
+Commands and exit codes:
+
+1. HEAD: `git rev-parse HEAD` equals d13d9c954fc3abe1fc1d5c7b0aa7923e5b76de7c at the start, after the full suite, and at the end.
+2. Provenance: `git diff 93d48168 HEAD -- store.ts files.ts approve-only-approval.test.ts` prints 0 lines. The 11 commits since 93d48168 changed only tag-export.ts, tag-export-new-ids.test.ts, and 5 measure/ files. Review A (PASS at 93d48168) stays valid.
+3. Gate 1, focused file: heavy-run exit 0; 1 file, 10 passed, 0 failed, 0 skipped.
+4. Gate 2, REGRESSION_TESTS: heavy-run exit 0; 4 files, 43 passed, 0 failed, 0 skipped.
+5. Gate 3, PROJECT_TESTS: one heavy-run, no --changed: exit 0; 267 files, 4815 passed, 0 failed, 0 skipped. Phase 7 had 265 files and 4799 tests; the delta of 2 files and 16 tests is approve-only-approval (10) and tag-export-new-ids (6).
+6. Phase 9 tests at this HEAD: heavy-run exit 0; tag-export-new-ids, lesson-package-tag-export, reading-key-export-unchanged: 3 files, 16 passed (6, 8, 2). The exporter is the merged three-map shape.
+7. Gate 4, PROJECT_LINT: eslint on store.ts and approve-only-approval.test.ts exit 0.
+8. Gate 5, PROJECT_CHECKS: `npx tsc --noEmit` through heavy-run exit 0, no output. The stale exit 1 of the Task 8.2 text was true at 579ddb04; commit 34689c80 fixed it.
+9. Gate 6, closed-file check: Phase 8 commits d2e92f10, 9fbfc4a0, ece44bfc, 69bf1b2e, 579ddb04, c7fca5d5 touch 6 files, 0 outside the closed list. 9fbfc4a0 adds only the test file; 579ddb04 changes only store.ts. files.ts is unchanged in 9ba62b87..HEAD.
+10. Out of scope in 9ba62b87..HEAD (33 commits): Phase 9 code and test commits e70cb146, 34689c80, ae0243c4, 4fb7ebbf, b4266947; level 8 and 9 content commits ef935d41 and 6ed2cfee; Phase 5, 6, and 9 Measure commits. None touched store.ts, files.ts, or the test file. No tags.json in the range.
+11. Gate 7, scans: the test file has 0 Thai characters and 0 measure/tracks hits; store.ts has 0 Thai characters; the added lines of 9fbfc4a0 and 579ddb04 have 0 Thai characters.
+12. Gate 8, aggregate failures: none. No baseline comparison run was needed.
+13. A5: Task 8.1 claim (3 failed: A1, A3, A7; 7 passed) matches the raw Red log. Task 8.2 claims (10 passed, 43 passed over 4 files, O-M1 to O-M10 caught) match this run and the mutant table. Only the tsc exit 1 text is stale (F5).
+14. A3, A4, A6, A7: not applicable. The Phase 8 commits changed no contract test, filter, or registry file. measure/tracks.md changed in the range only at f8b5ce26, outside Phase 8.
+15. Tree after the suite: the same 4 tracked modified files as at the start; content has 0 status lines; no push (git branch -r --contains 579ddb04 is empty).
+16. Both artifacts hold 0 Thai characters and 0 database URLs. The audit JSON passes `measure_interphase_checks.py audit-result --role phase-acceptance`.
+
+Nonblocking notes carried into the JSON: F1 to F9 (Review A, recorded). F3 and F6 go to Task 8.5 docs. F5 is stale tsc text. New: F10 (nine of ten Task 8.2 evidence .txt files are untracked) and F11 (Task 8.3 box is [ ] although Review A passed).
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-phase-acceptance
+status: complete
+track: primary_injector_20261001
+phase: Phase 8: Approval changes only the approval key
+commits: none (gate-only; audited HEAD d13d9c954fc3abe1fc1d5c7b0aa7923e5b76de7c confirmed unchanged at the end)
+tests_run: focused file 1 file/10 tests exit 0; REGRESSION_TESTS 4 files/43 tests exit 0; PROJECT_TESTS one heavy-run 267 files/4815 tests exit 0 with 0 failed and 0 skipped; Phase 9 exporter tests 3 files/16 tests exit 0; PROJECT_LINT eslint 2 files exit 0; PROJECT_CHECKS tsc --noEmit exit 0; all vitest and tsc through heavy-run
+files_changed: measure/runs/primary_injector_20261001/phase-acceptance-p8-d13d9c95.json, measure/runs/primary_injector_20261001/phase-acceptance-p8-d13d9c95.log (both artifacts only)
+plan_updates: Task 8.4 stays [ ] for the orchestrator to close with this result; Task 8.3 stays [ ] and the orchestrator closes it with review-a-p8-93d48168.json; no plan or registry edit by this role
+known_failures: none
+handoff: Phase 8 acceptance PASS at d13d9c954fc3abe1fc1d5c7b0aa7923e5b76de7c with 0 blockers. Close Task 8.3 with review-a-p8-93d48168.json and Task 8.4 with this result; record PROJECT_CHECKS exit 0 in the Task 8.4 evidence. Commit the nine untracked jr-green-p8-t82-2ad8736a-*.txt files (F10). Task 8.5 docs must state F3 (the closed-file check uses the Phase 8 commits, not the raw range) and F6 (the writer keeps every key, value, and key order but not the original bytes; two-space indentation and a trailing newline are the rule; the Phase 6 section 8 compare proves the real set).
+dispositions: none
+END_MEASURE_AGENT_RESULT

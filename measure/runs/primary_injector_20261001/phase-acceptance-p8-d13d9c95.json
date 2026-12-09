@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 8: Approval changes only the approval key",
+  "phase_base_sha": "9ba62b8747a4cbf9128c188098c63975adbbf8ae",
+  "baseline_sha": "9ba62b8747a4cbf9128c188098c63975adbbf8ae",
+  "role_base_sha": "d13d9c954fc3abe1fc1d5c7b0aa7923e5b76de7c",
+  "audited_head_sha": "d13d9c954fc3abe1fc1d5c7b0aa7923e5b76de7c",
+  "status": "pass",
+  "summary": "Phase 8 acceptance PASS at d13d9c954fc3abe1fc1d5c7b0aa7923e5b76de7c with 0 blockers. The focused file passes 10 of 10 and REGRESSION_TESTS pass 43 of 43 over 4 files, both with 0 skipped. PROJECT_TESTS passes in one heavy-run: 267 files, 4815 tests, 0 failed, 0 skipped. PROJECT_LINT and PROJECT_CHECKS exit 0. The Phase 8 code commits 9fbfc4a0 (test file) and 579ddb04 (store.ts) and the four Phase 8 Measure commits touch 6 files, all inside the closed list; files.ts is unchanged. The new test file holds 0 Thai characters and 0 measure/tracks hits. No aggregate failure exists, so no baseline comparison was needed. The audited files did not change since Review A at 93d48168, so that review stays valid. The Phase 9 exporter tests pass at this HEAD too. Nine Review A nits and two new notes are recorded as nonblocking.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] approve-only-approval.test.ts:174-191 (Review A note, recorded): row A4 proves the returned package, not the written file; a file-only date mutant fails A3 and passes A4. The row text or Task 8.5 wording must say so.",
+    "F2 [Nit] test-strategy.md:842 (Review A note, recorded): the skip row proves byte equality for the first-part case (text check fails first); a later-part failure writes earlier approvals before the skip, as store.ts:75-77 documents.",
+    "F3 [Nit] plan.md:396 (Review A note, passed to Task 8.5 docs): phase_base_sha 9ba62b87 is the parent of the final strategy commit d2e92f10, so it predates the final strategy. The range 9ba62b87..HEAD holds 33 commits, including Phase 9 and level 8 and 9 content commits. This acceptance ran the closed-file check over the six Phase 8 commits (d2e92f10, 9fbfc4a0, ece44bfc, 69bf1b2e, 579ddb04, c7fca5d5); the docs must state that the check uses commits, not the raw range.",
+    "F4 [Nit] jr-green-p8-t82-2ad8736a-mutants.txt (Review A note, recorded): the file holds a summary table, not the raw output of each mutant run. This acceptance read the table: O-M1 to O-M10 each fail the mapped row.",
+    "F5 [Nit] plan.md:383 (Review A note, recorded): the Task 8.2 evidence says PROJECT_CHECKS exits 1. That was true at 579ddb04. Commit 34689c80 fixed the Phase 9 fixture, and tsc exits 0 at the audited HEAD. The Task 8.4 evidence must record exit 0.",
+    "F6 [Nit] store.ts:144-147 (Review A note, passed to Task 8.5 docs): the writer re-serializes the stored object with two-space indentation and a trailing newline. It keeps every key, every value, and key order, but not the original bytes. A source file with four-space indentation, CRLF, or escaped non-ASCII characters changes outside the approval key. The contract wording must say this, and the Phase 6 section 8 compare is the proof for the real package set.",
+    "F7 [Nit] store.ts:159-168 (Review A note, recorded): the JSDoc of setStoredApproval does not say that the function mutates its first argument.",
+    "F8 [Nit] approve-only-approval.test.ts:256-269 (Review A note, recorded): row A9 does not check the temporary file that a failed rename leaves. The loader ignores files that do not end with .json, so the impact is low.",
+    "F9 [Nit] test-strategy.md:815 (Review A note, recorded): the text says the test does not read checks.ts, but the addendum d2e92f10 keeps the real exports with the actual module spread. The test follows the addendum; the two texts need the same words.",
+    "F10 [Nit] plan.md Task 8.2 evidence (this acceptance): the evidence cites measure/runs/primary_injector_20261001/jr-green-p8-t82-2ad8736a*.txt. Nine of these ten files are untracked; only the .log is committed. The orchestrator must commit the nine .txt files, or the plan cites evidence that is absent from git.",
+    "F11 [Nit] plan.md Task 8.3 (this acceptance): the box is [ ] although review-a-p8-93d48168.json records PASS with 0 blockers. The orchestrator closes Task 8.3 with that result."
+  ],
+  "evidence": [
+    "git rev-parse HEAD = d13d9c954fc3abe1fc1d5c7b0aa7923e5b76de7c at the start, before and after the full suite, and at the end; it equals role_base_sha and audited_head_sha; phase_base_sha is 9ba62b8747a4cbf9128c188098c63975adbbf8ae.",
+    "Provenance: git diff 93d48168 HEAD -- dashboard/lib/lesson-package/store.ts dashboard/lib/lesson-package/files.ts dashboard/__tests__/approve-only-approval.test.ts prints 0 lines. Since 93d48168, 11 commits changed only dashboard/__tests__/tag-export-new-ids.test.ts, dashboard/lib/lesson-package/tag-export.ts, and 5 measure/ files. tag-export.ts has 0 hits for store, approvePart, or approveBook. Review A at 93d48168 stays valid.",
+    "Focused Green file: heavy-run exit 0; 1 file passed; 10 tests passed; 0 failed; 0 skipped (A1 to A10 each run; the verbose run lists all 10 rows).",
+    "REGRESSION_TESTS: heavy-run exit 0; 4 files passed (lesson-package-store, reading-bank-store, make-thai-check-page, routes); 43 tests passed; 0 failed; 0 skipped; matches the Task 8.2 claim of 43 over 4 files.",
+    "PROJECT_TESTS: one heavy-run, pipefail form, no --changed: exit 0; 267 files passed; 4815 tests passed; 0 failed; 0 skipped; 1124.08 s. The Phase 7 acceptance counted 265 files and 4799 tests. The delta of 2 files and 16 tests is exactly approve-only-approval.test.ts (10 tests) and tag-export-new-ids.test.ts (6 tests).",
+    "Phase 9 tests at this HEAD: heavy-run exit 0; tag-export-new-ids, lesson-package-tag-export, reading-key-export-unchanged: 3 files, 16 tests (6, 8, 2), 0 failed, 0 skipped. The exporter is the merged three-map shape of b4266947.",
+    "PROJECT_LINT: npx eslint lib/lesson-package/store.ts __tests__/approve-only-approval.test.ts --no-error-on-unmatched-pattern exits 0.",
+    "PROJECT_CHECKS: npx tsc --noEmit through heavy-run exits 0 with no output. The Green log tsc-final.txt holds 1 error (TS2739 in tag-export-new-ids.test.ts) and tsc-base.txt holds 5; both were true at 579ddb04 and the fixture fix 34689c80 cleared them.",
+    "Closed-file check: commit 9fbfc4a0 adds only dashboard/__tests__/approve-only-approval.test.ts (282 insertions). Commit 579ddb04 changes only dashboard/lib/lesson-package/store.ts (26 added, 3 removed). Commits d2e92f10, ece44bfc, 69bf1b2e, c7fca5d5 change plan.md, test-strategy.md, and two Phase 8 logs in measure/runs/primary_injector_20261001. The six commits touch 6 distinct files; 0 lie outside the closed list. git log over store.ts, files.ts, and the test in 9ba62b87..HEAD lists only 579ddb04 and 9fbfc4a0, so files.ts is unchanged.",
+    "Out of scope in 9ba62b87..HEAD (not audited here, belong to other tasks): Phase 9 code and test commits e70cb146, 34689c80, ae0243c4, 4fb7ebbf, b4266947 (files tag-export.ts and tag-export-new-ids.test.ts); level 8 and 9 content approval commits ef935d41 and 6ed2cfee (300 files under content/primary); Phase 5, 6, and 9 Measure plan, strategy, and log commits. None of them touched store.ts, files.ts, or approve-only-approval.test.ts. No tags.json is in the range.",
+    "Test file scans: grep -c -P Thai range on approve-only-approval.test.ts = 0; grep -c 'measure/tracks' = 0; Thai in store.ts = 0; Thai in the added lines of 9fbfc4a0 and 579ddb04 = 0. grep for skip, only, todo, xit, xdescribe finds 0 test-skipping markers (the 5 hits are the word skipped in expectations).",
+    "A5 (plan claims): Task 8.1 claims 10 tests with 3 failed (A1, A3, A7) at the role base. The raw log jr-green-p8-t82-2ad8736a-red-rerun.txt shows exactly that: 3 failed, 7 passed, rows A1, A3, A7. Task 8.2 claims 10 passed with 0 skipped, 43 passed over 4 files, and O-M1 to O-M10 caught; this run reproduces 10 and 43, and the mutant table lists every mapped row failing. The only stale claim is the tsc exit 1 text (F5), which was true at 579ddb04. No false PASS claim exists.",
+    "A3, A4, A6, A7: not applicable. The six Phase 8 commits changed no contract test, banned-term filter, or measure/tracks.md. measure/tracks.md changed in the range only at f8b5ce26, a level 8 and 9 approval record outside Phase 8. The phase row A8 checks named fields (approved, skipped) and exact fixture counts, so its counts are labeled.",
+    "Reviews: the Phase 8 plan names Task 8.3 as the only review (Review A, PASS at 93d48168, 0 blockers, nine nits). The strategy has no separate Review B, Review C, adversarial round, or browser review; adversarial coverage is the O-M1 to O-M10 mutant table of Task 8.2. No fail verdict exists for any prerequisite.",
+    "Tree after the suite: tracked modified files are the same four as at the start (three measure/runs/primary_v2_look_20261020 files and video/storytime-song/scripts/render.mjs); git status --porcelain -- content prints 0 lines; no new file under dashboard/, content/, or docs/. No push: git branch -r --contains 579ddb04 is empty.",
+    "Test commands used the heavy-run wrapper (HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400) with no shell redirection into files; this role read the output from the tool results. No database write, no network call, no opencode or openchamber command."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> d13d9c954fc3abe1fc1d5c7b0aa7923e5b76de7c (start, mid, end; unchanged)",
+    "git diff 93d48168 HEAD -- dashboard/lib/lesson-package/store.ts dashboard/lib/lesson-package/files.ts dashboard/__tests__/approve-only-approval.test.ts | wc -l -> 0",
+    "git show --stat 9fbfc4a0; git show --stat 579ddb04; git show --name-only --format= d2e92f10 9fbfc4a0 ece44bfc 69bf1b2e 579ddb04 c7fca5d5 | sort -u, filtered against the closed list -> 6 files, 0 outside",
+    "git log --format='%h %s' 9ba62b87..HEAD -- dashboard/lib/lesson-package/store.ts dashboard/lib/lesson-package/files.ts dashboard/__tests__/approve-only-approval.test.ts -> 579ddb04, 9fbfc4a0 only",
+    "grep -c -P '[\\x{0E00}-\\x{0E7F}]' dashboard/__tests__/approve-only-approval.test.ts -> 0; grep -c 'measure/tracks' dashboard/__tests__/approve-only-approval.test.ts -> 0",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/approve-only-approval.test.ts' -> exit 0, 1 file, 10 passed",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/lesson-package-store.test.ts __tests__/reading-bank-store.test.ts __tests__/make-thai-check-page.test.ts __tests__/routes.test.ts' -> exit 0, 4 files, 43 passed",
+    "npx eslint lib/lesson-package/store.ts __tests__/approve-only-approval.test.ts --no-error-on-unmatched-pattern (in dashboard/) -> exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd dashboard && CI=true npx vitest run | tail -n 70' -> exit 0, 267 files, 4815 tests passed, 0 failed (PROJECT_TESTS, one run)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsc --noEmit' -> exit 0, no output (PROJECT_CHECKS)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/tag-export-new-ids.test.ts __tests__/lesson-package-tag-export.test.ts __tests__/reading-key-export-unchanged.test.ts' -> exit 0, 3 files, 16 passed",
+    "git status --short; git status --porcelain -- content | wc -l -> same 4 tracked modified files as at the start; content 0 lines",
+    "git branch -r --contains 579ddb04 -> empty (no push)"
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/phase-acceptance-p8-d13d9c95.json",
+    "measure/runs/primary_injector_20261001/phase-acceptance-p8-d13d9c95.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "store.ts:222-246 writes the stored object with only the approval key changed, and the focused file passes 10 of 10; the edge of a source file outside the two-space format stays by contract (F6)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The raw Red log shows A1, A3, A7 failing at the role base and the O-M1 to O-M10 table shows each mapped row failing; row A4 proves the returned package only (F1) and row A5 the first-part case (F2)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The six Phase 8 commits touch 6 files, 0 outside the closed list, and files.ts is unchanged in 9ba62b87..HEAD."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every gate here has a command and an exit code, but nine of ten Task 8.2 evidence .txt files are untracked and the mutant file is a summary table (F4, F10)."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Review A PASS at 93d48168 holds: its focused 10 of 10, tsc exit 0, F1 (test lines 185-190), F3 (d2e92f10 is the oldest commit of the range), F4 (mutant table), F5, and F6 (store.ts re-serialization) all reproduce, and the audited files are byte-equal at HEAD."
+    }
+  ]
+}

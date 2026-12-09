@@ -1,0 +1,243 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/Desktop/Workbooks/dashboard
+
+ ❯ __tests__/tag-export-new-ids.test.ts (6 tests | 4 failed) 21ms
+   ❯ tag export new database ids (6)
+     × T9-1 exports exactly the strict three-map new block (M9-1) 14ms
+     × T9-2 keeps IDs in their own class maps and emits empty maps (M9-2, M9-3) 2ms
+     × T9-3 retains legacy IDs and emits both target blocks (M9-4, M9-5) 1ms
+     × T9-6 parses real exporter output with the strict merged schema (M9-1, M9-9) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/tag-export-new-ids.test.ts > tag export new database ids > T9-1 exports exactly the strict three-map new block (M9-1)
+AssertionError: expected { …(2) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+    "articleId": "11111111-1111-4111-8111-111111111111",
+-   "laq": {
++   "questions": {
+      "1-l": "44444444-4444-4444-8444-444444444444",
+-   },
+-   "mcq": {
+      "1-m": "22222222-2222-4222-8222-222222222222",
+-   },
+-   "saq": {
+      "1-s": "33333333-3333-4333-8333-333333333333",
+    },
+  }
+
+ ❯ __tests__/tag-export-new-ids.test.ts:56:32
+     54|         const { entry } = tagExportEntry(p, new Set(), VOCAB);
+     55|
+     56|         expect.soft(entry.new).toEqual({
+       |                                ^
+     57|             articleId: UUIDS.article,
+     58|             mcq: { '1-m': UUIDS.mcq },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  __tests__/tag-export-new-ids.test.ts > tag export new database ids > T9-1 exports exactly the strict three-map new block (M9-1)
+AssertionError: expected [ 'articleId', 'questions' ] to deeply equal [ 'articleId', 'mcq', 'saq', 'laq' ]
+
+- Expected
++ Received
+
+  [
+    "articleId",
+-   "mcq",
+-   "saq",
+-   "laq",
++   "questions",
+  ]
+
+ ❯ __tests__/tag-export-new-ids.test.ts:62:51
+     60|             laq: { '1-l': UUIDS.laq },
+     61|         });
+     62|         expect.soft(Object.keys(entry.new ?? {})).toEqual(['articleId'…
+       |                                                   ^
+     63|     });
+     64|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  __tests__/tag-export-new-ids.test.ts > tag export new database ids > T9-2 keeps IDs in their own class maps and emits empty maps (M9-2, M9-3)
+AssertionError: expected { …(2) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+    "articleId": "11111111-1111-4111-8111-111111111111",
+-   "laq": {
++   "questions": {
+      "2-l": "44444444-4444-4444-8444-444444444444",
+-   },
+-   "mcq": {
+      "2-m": "22222222-2222-4222-8222-222222222222",
+-   },
+-   "saq": {
+      "2-s": "33333333-3333-4333-8333-333333333333",
+    },
+  }
+
+ ❯ __tests__/tag-export-new-ids.test.ts:72:33
+     70|
+     71|         const allClasses = tagExportEntry(p, new Set(), VOCAB).entry.n…
+     72|         expect.soft(allClasses).toEqual({
+       |                                 ^
+     73|             articleId: UUIDS.article,
+     74|             mcq: { '2-m': UUIDS.mcq },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  __tests__/tag-export-new-ids.test.ts > tag export new database ids > T9-2 keeps IDs in their own class maps and emits empty maps (M9-2, M9-3)
+AssertionError: expected { …(2) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+    "articleId": "11111111-1111-4111-8111-111111111111",
+-   "laq": {},
+-   "mcq": {
++   "questions": {
+      "20-m": "22222222-2222-4222-8222-222222222222",
+    },
+-   "saq": {},
+  }
+
+ ❯ __tests__/tag-export-new-ids.test.ts:83:78
+     81|         partlyEmpty.bank.laq = [];
+     82|         partlyEmpty.db.new = { articleId: UUIDS.article, mcq: { '20-m'…
+     83|         expect.soft(tagExportEntry(partlyEmpty, new Set(), VOCAB).entr…
+       |                                                                              ^
+     84|             articleId: UUIDS.article,
+     85|             mcq: { '20-m': UUIDS.mcq },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  __tests__/tag-export-new-ids.test.ts > tag export new database ids > T9-3 retains legacy IDs and emits both target blocks (M9-4, M9-5)
+AssertionError: expected { …(2) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+    "articleId": "11111111-1111-4111-8111-111111111111",
+-   "laq": {},
+-   "mcq": {
++   "questions": {
+      "3-m": "22222222-2222-4222-8222-222222222222",
+    },
+-   "saq": {},
+  }
+
+ ❯ __tests__/tag-export-new-ids.test.ts:102:27
+    100|
+    101|         expect(entry.legacy).toEqual({ articleId: UUIDS.legacyArticle,…
+    102|         expect(entry.new).toEqual({
+       |                           ^
+    103|             articleId: UUIDS.article,
+    104|             mcq: { '3-m': UUIDS.mcq },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  __tests__/tag-export-new-ids.test.ts > tag export new database ids > T9-6 parses real exporter output with the strict merged schema (M9-1, M9-9)
+AssertionError: expected [ 'articleId', 'questions' ] to deeply equal [ 'articleId', 'mcq', 'saq', 'laq' ]
+
+- Expected
++ Received
+
+  [
+    "articleId",
+-   "mcq",
+-   "saq",
+-   "laq",
++   "questions",
+  ]
+
+ ❯ __tests__/tag-export-new-ids.test.ts:155:56
+    153|         allEmpty.db.new = { articleId: UUIDS.article, mcq: {}, saq: {}…
+    154|         const allEmptyOutput = tagExportEntry(allEmpty, new Set(), VOC…
+    155|         expect.soft(Object.keys(allEmptyOutput ?? {})).toEqual(['artic…
+       |                                                        ^
+    156|         const allEmptyResult = strictNewSchema.safeParse(allEmptyOutpu…
+    157|         expect.soft(allEmptyResult.success).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  __tests__/tag-export-new-ids.test.ts > tag export new database ids > T9-6 parses real exporter output with the strict merged schema (M9-1, M9-9)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ __tests__/tag-export-new-ids.test.ts:157:45
+    155|         expect.soft(Object.keys(allEmptyOutput ?? {})).toEqual(['artic…
+    156|         const allEmptyResult = strictNewSchema.safeParse(allEmptyOutpu…
+    157|         expect.soft(allEmptyResult.success).toBe(true);
+       |                                             ^
+    158|         if (allEmptyResult.success) {
+    159|             expect.soft(allEmptyResult.data).toEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  __tests__/tag-export-new-ids.test.ts > tag export new database ids > T9-6 parses real exporter output with the strict merged schema (M9-1, M9-9)
+AssertionError: expected [ 'articleId', 'questions' ] to deeply equal [ 'articleId', 'mcq', 'saq', 'laq' ]
+
+- Expected
++ Received
+
+  [
+    "articleId",
+-   "mcq",
+-   "saq",
+-   "laq",
++   "questions",
+  ]
+
+ ❯ __tests__/tag-export-new-ids.test.ts:176:59
+    174|         };
+    175|         const partlyEmptyOutput = tagExportEntry(partlyEmpty, new Set(…
+    176|         expect.soft(Object.keys(partlyEmptyOutput ?? {})).toEqual(['ar…
+       |                                                           ^
+    177|         const partlyEmptyResult = strictNewSchema.safeParse(partlyEmpt…
+    178|         expect.soft(partlyEmptyResult.success).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  __tests__/tag-export-new-ids.test.ts > tag export new database ids > T9-6 parses real exporter output with the strict merged schema (M9-1, M9-9)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ __tests__/tag-export-new-ids.test.ts:178:48
+    176|         expect.soft(Object.keys(partlyEmptyOutput ?? {})).toEqual(['ar…
+    177|         const partlyEmptyResult = strictNewSchema.safeParse(partlyEmpt…
+    178|         expect.soft(partlyEmptyResult.success).toBe(true);
+       |                                                ^
+    179|         if (partlyEmptyResult.success) {
+    180|             expect.soft(partlyEmptyResult.data).toEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  03:15:18
+   Duration  211ms (import 39%, setup 30%, tests 18%, transform 8%, worker 4%)
+

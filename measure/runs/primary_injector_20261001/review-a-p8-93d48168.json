@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 8: Approval changes only the approval key",
+  "baseline_sha": "9ba62b8747a4cbf9128c188098c63975adbbf8ae",
+  "phase_base_sha": "9ba62b8747a4cbf9128c188098c63975adbbf8ae",
+  "role_base_sha": "93d481682561f9347a7607116579e154d7ac6219",
+  "audited_head_sha": "93d481682561f9347a7607116579e154d7ac6219",
+  "status": "pass",
+  "summary": "The approval write reads the stored JSON, parses it only for validation and the readiness check, and writes the stored object with only the approval key changed. The focused file passes 10 of 10, a missing-write mutant fails 5 rows, and the route and page contracts keep their shapes. No blocker for a wrong written file, a changed non-approval key, or a wrong readiness skip. Nine Nits record row wording, evidence format, and stale plan text.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-a: dashboard/__tests__/approve-only-approval.test.ts:174-191 proves the returned package for row A4, not the written file. Rationale: a scratch mutant that changed another part's stored date in the file only failed A3 and passed A4. The mutant table maps O-M7 to A4, so the row text must name the returned package, or the test must read the stored dates from the file.",
+    "F2 [Nit] review-a: measure/tracks/primary_injector_20261001/test-strategy.md:842 states that a skipped package stays byte-equal. Rationale: the fixture fails the text check, the first approval part, so no write happens. A failure in a later part writes the earlier approvals before the skip, which store.ts:75-77 documents as intended. The row text must name the first-part case, or a second fixture must prove the later-part case.",
+    "F3 [Nit] review-a: measure/tracks/primary_injector_20261001/plan.md:396 requires a phase base captured after the final Phase 8 strategy commit. Rationale: the supplied phase_base_sha 9ba62b87 is the parent of the addendum commit d2e92f10, so it predates the final strategy. The range 9ba62b87..93d48168 also holds the Phase 9 commits and the level 8 and 9 content approvals. Task 8.4 must run the closed-file check over the Phase 8 commits 9fbfc4a0 and 579ddb04.",
+    "F4 [Nit] review-a: measure/runs/primary_injector_20261001/jr-green-p8-t82-2ad8736a-mutants.txt holds a summary table, not the raw output of each mutant run. Rationale: the Task 8.2 evidence rests on that file, and a reader cannot re-check the claim from it. The raw per-mutant output must sit next to the summary.",
+    "F5 [Nit] review-a: measure/tracks/primary_injector_20261001/plan.md:383 records that PROJECT_CHECKS exits 1 at the Green commit. Rationale: npx tsc --noEmit exits 0 at the audited HEAD 93d48168 after the Phase 9 fixture fix 34689c80. Task 8.4 must record the new exit and drop the stale known failure.",
+    "F6 [Nit] review-a: dashboard/lib/lesson-package/store.ts:144-147 re-serializes the parsed object, so the writer keeps every key, value, and key order but not the original bytes. Rationale: a source file with four-space indentation, CRLF, or escaped non-ASCII characters is rewritten outside the approval key. The plan states that current files use two-space indentation and a trailing newline, and the Phase 5 round-trip evidence covers 550 packages. The levels 8 and 9 packages came later, and the Thai rule bars this audit from checking them. The contract must name the two-space rule, and the Phase 6 section 8 compare must prove the real set.",
+    "F7 [Nit] review-a: dashboard/lib/lesson-package/store.ts:159-168 sets the approval in place and returns nothing, but its JSDoc does not say that it mutates its first argument. Rationale: a caller can miss the mutation. One JSDoc line fixes it.",
+    "F8 [Nit] review-a: dashboard/__tests__/approve-only-approval.test.ts:256-269 proves that the original file stays unchanged after a failed rename, but it does not check the temporary file. Rationale: a failed rename leaves <file>.<pid>.tmp in the package folder. The loader ignores files that do not end with .json, so the impact is low. The writer can remove the temporary file, or the row can name the leftover.",
+    "F9 [Nit] review-a: measure/tracks/primary_injector_20261001/test-strategy.md:815 says that the test does not read checks.ts, while the addendum d2e92f10 tells the Red role to keep the real exports with { ...actual }, which loads the module. Rationale: the test follows the addendum. The two texts must use the same words."
+  ],
+  "evidence": [
+    "HEAD matched 93d481682561f9347a7607116579e154d7ac6219 before and after the audit.",
+    "Commit 9fbfc4a0 adds only dashboard/__tests__/approve-only-approval.test.ts with 282 lines. Commit 579ddb04 changes only dashboard/lib/lesson-package/store.ts with 26 added and 3 removed lines.",
+    "store.ts:222 reads the stored JSON, store.ts:223 parses it for validation, store.ts:226 runs the check on the parsed package, and store.ts:244-246 sets the approval on the stored object and writes the stored object.",
+    "setStoredApproval at store.ts:159-168 changes the requested part inside the stored approval object, so the other parts keep their stored values and their order. The fallback branch at :167 applies only when the file holds no approval object, and it adds the approval key alone.",
+    "The focused command exited 0 with 10 passed and 0 skipped at the audited HEAD.",
+    "A missing-write mutant in a scratch copy failed 5 rows: A1, A3, A6, A8, and A9. The suite is not vacuous.",
+    "A file-only date mutant in a scratch copy failed A3 and passed A4. The row A4 text claims more than the test proves.",
+    "The approve-all route still returns approveBook(...) as the response body, and the review page still reads out.approved.length and out.skipped.length.",
+    "The single-part route still returns { package: pkg }, and pkg is still the parsed package with the approval set.",
+    "The readiness code did not change in 579ddb04. The skip list, the part check list, and the lesson check branch keep their lines and their order.",
+    "npx tsc --noEmit exited 0 with no output at the audited HEAD.",
+    "npx eslint on store.ts and the new test file exited 0.",
+    "The new test file holds 0 Thai characters and 0 measure/tracks references.",
+    "The Green logs match the Task 8.2 claims: 10 passed for the focused file, 43 passed over 4 regression files, one tsc error in the foreign file, and 5 errors at the role base.",
+    "The mutant log lists O-M1 to O-M10 with the failing rows and names the extra failures for O-M1, O-M2, and O-M7.",
+    "The Red log records 10 tests with 3 failed, 7 passed, 0 skipped, and names A1, A3, and A7 as the failing rows.",
+    "The callers of approvePart and approveBook are two API routes, the review page, and two store test files. No script caller exists.",
+    "The injector and the tag exporter parse packages with LessonPackageSchema, so a file that keeps no default keys still reaches them with the defaults applied.",
+    "repo-graph holds a graph from November 30 and its search command fails on the current schema. The source search supplied the caller list.",
+    "The scratch tree for the mutants stays at /tmp/opencode/p8-review-mutant because the shell policy denies rm -r. It holds the dashboard subtree only, and its node_modules symlink was removed.",
+    "The audit opened no content file, read no checks.ts, and printed no Thai character.",
+    "No framework-wide anti-pattern check applies because the phase changed no orchestration script, contract test, or registry."
+  ],
+  "commands": [
+    "git rev-parse HEAD: 93d481682561f9347a7607116579e154d7ac6219, unchanged at the end of the audit.",
+    "git show 9fbfc4a0 --stat: one file, dashboard/__tests__/approve-only-approval.test.ts.",
+    "git show 579ddb04 -- dashboard/lib/lesson-package/store.ts: the approval write change.",
+    "git log --oneline 9ba62b87..93d48168: 22 commits, including the Phase 8 Red and Green commits, the Phase 9 commits, and the level 8 and 9 content approvals.",
+    "git rev-parse d2e92f10^: 9ba62b8747a4cbf9128c188098c63975adbbf8ae, so the phase base is the parent of the final Phase 8 strategy commit.",
+    "git grep -n 'approvePart|approveBook' over the tracked source: two routes, the review page, and two store test files.",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx vitest run __tests__/approve-only-approval.test.ts': exit 0; 10 passed, 0 skipped.",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /tmp/opencode/p8-review-mutant/dashboard && CI=true npx vitest run __tests__/approve-only-approval.test.ts' with the approval write removed: exit 1; 5 failed (A1, A3, A6, A8, A9), 5 passed.",
+    "The same command in the scratch tree with a file-only approval date change: exit 1; 1 failed (A3), 9 passed.",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsc --noEmit': exit 0; no output.",
+    "npx eslint lib/lesson-package/store.ts __tests__/approve-only-approval.test.ts: exit 0.",
+    "grep -c -P '[\\x{0E00}-\\x{0E7F}]' dashboard/__tests__/approve-only-approval.test.ts: 0 lines.",
+    "grep -c 'measure/tracks' dashboard/__tests__/approve-only-approval.test.ts: 0 lines.",
+    "repo-graph callers graph.db approvePart and approveBook: no results; repo-graph search graph.db approve: exit 1, no such column: documentation."
+  ],
+  "changed_files": [
+    "dashboard/lib/lesson-package/store.ts",
+    "dashboard/__tests__/approve-only-approval.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "store.ts:159-168 changes only the approval key, the focused file passes 10 of 10, and the missing-write mutant fails 5 rows; the untested edge is a source file outside the two-space format."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The missing-write mutant fails A1, A3, A6, A8, and A9, so no check passes on a missing deliverable; rows A4 and A5 prove less than their text."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "Commit 9fbfc4a0 adds only the new test file and commit 579ddb04 changes only store.ts, so the phase work stays inside the closed file list."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The focused run, the tsc run, the ESLint run, and two scratch mutants give command results; the mutant file of Green holds a summary table instead of raw output."
+    }
+  ]
+}

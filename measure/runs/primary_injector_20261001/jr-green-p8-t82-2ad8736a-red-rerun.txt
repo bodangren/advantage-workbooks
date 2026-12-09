@@ -1,0 +1,253 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/Desktop/Workbooks/dashboard
+
+ ❯ __tests__/approve-only-approval.test.ts (10 tests | 3 failed) 106ms
+   ❯ approval changes only the approval key (10)
+     × A1 (O-M1, O-M2): keeps meta.program absent when approving a package 70ms
+     × A3 (O-M3, O-M5): preserves raw bytes outside approval, key order, indentation, and final newline 19ms
+     × A7 (O-M1, O-M4): preserves every non-approval key, including an unknown sentinel 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/approve-only-approval.test.ts > approval changes only the approval key > A1 (O-M1, O-M2): keeps meta.program absent when approving a package
+AssertionError: expected 'primary' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"primary"
+
+ ❯ __tests__/approve-only-approval.test.ts:135:66
+    133|
+    134|         const output = JSON.parse(fs.readFileSync(packageFile(), 'utf8…
+    135|         expect((output.meta as Record<string, unknown>).program).toBeU…
+       |                                                                  ^
+    136|         expect((output.approval as Record<string, { status: string; da…
+    137|             status: 'approved',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  __tests__/approve-only-approval.test.ts > approval changes only the approval key > A3 (O-M3, O-M5): preserves raw bytes outside approval, key order, indentation, and final newline
+AssertionError: expected '{\n  "version": 1,\n  "meta": {\n    …' to be '{\n  "db": {},\n  "approval": {\n    …' // Object.is equality
+
+- Expected
++ Received
+
+  {
+-   "db": {},
++   "version": 1,
+-   "approval": {
++   "meta": {
+-     "text": {
+-       "status": "approved",
++     "book": "synthetic-book",
++     "lesson": "lesson-01",
+-       "date": "2026-12-09"
+-     },
+-     "thai": {
+-       "status": "draft"
+-     },
+-     "bank": {
+-       "status": "draft"
+-     },
+-     "images": {
+-       "status": "draft"
+-     },
+-     "audio": {
+-       "status": "draft"
++     "number": 1,
++     "key": "synthetic/1",
++     "title": "Synthetic lesson",
++     "raLevel": 5,
++     "cefrLevel": "A1",
++     "textType": "story",
++     "genre": "fiction",
++     "profile": "synthetic",
++     "program": "reading",
++     "role": "workbook"
+-     },
++   },
+-     "lesson": {
++   "text": {
+-       "status": "draft"
+-     }
+-   },
+-   "tags": {
+-     "targetObjectives": [],
+-     "supportingObjectives": [],
++     "paragraphs": [
++       "EN paragraph."
++     ],
++     "summary": "EN summary.",
+-     "glossedNodes": [],
++     "glossed": [],
+-     "recycledNodes": []
++     "recycle": [],
+-   },
+-   "audio": {
+-     "article": "synthetic-book/media/lesson-01/article.mp3",
+-     "sentences": [
++     "allow": [],
++     "names": []
+-       {
+-         "text": "EN sentence.",
+-         "startTime": 0,
+-         "endTime": 1
+-       }
+-     ],
+-     "wordTimes": [],
++   },
++   "glossary": [],
++   "bank": {
++     "mcq": [],
++     "saq": [],
+-     "flashcardTimes": []
++     "laq": []
+    },
+-   "images": [],
+-   "thai": {
+-     "paragraphs": [],
++   "print": {
++     "mcq": [],
++     "saq": "",
+-     "summary": ""
++     "mcqOptions": 3
+    },
+    "activities": {
+      "sentenceStarters": [],
+      "vocabFill": [],
+      "sentenceOrder": [],
+      "sentenceCompletion": [],
+      "writingPrompt": "",
+      "writingFrames": []
+    },
+-   "print": {
++   "thai": {
+-     "mcq": [],
++     "paragraphs": [],
+-     "saq": "",
++     "summary": ""
+-     "mcqOptions": 3
+-   },
+-   "bank": {
+-     "mcq": [],
+-     "saq": [],
++   },
++   "images": [],
++   "audio": {
++     "article": "synthetic-book/media/lesson-01/article.mp3",
++     "sentences": [
+-     "laq": []
+-   },
+-   "glossary": [],
+-   "text": {
+-     "paragraphs": [
++       {
++         "text": "EN sentence.",
++         "startTime": 0,
+-       "EN paragraph."
+-     ],
+-     "summary": "EN summary.",
+-     "glossed": [],
+-     "recycle": [],
+-     "allow": [],
++         "endTime": 1
++       }
++     ],
++     "wordTimes": [],
++     "flashcardTimes": []
++   },
++   "tags": {
++     "targetObjectives": [],
++     "supportingObjectives": [],
++     "glossedNodes": [],
+-     "names": []
++     "recycledNodes": []
+    },
+-   "meta": {
++   "approval": {
+-     "book": "synthetic-book",
+-     "lesson": "lesson-01",
+-     "number": 1,
+-     "key": "synthetic/1",
+-     "title": "Synthetic lesson",
+-     "raLevel": 5,
+-     "cefrLevel": "A1",
+-     "textType": "story",
+-     "genre": "fiction",
+-     "profile": "synthetic",
+-     "program": "reading",
+-     "role": "workbook"
++     "text": {
++       "status": "approved",
++       "date": "2026-12-09"
++     },
++     "thai": {
++       "status": "draft"
++     },
++     "bank": {
++       "status": "draft"
++     },
++     "images": {
++       "status": "draft"
++     },
++     "audio": {
++       "status": "draft"
++     },
++     "lesson": {
++       "status": "draft"
++     }
+    },
+-   "version": 1
++   "db": {}
+  }
+
+
+ ❯ __tests__/approve-only-approval.test.ts:170:23
+    168|         const afterObject = JSON.parse(after) as Record<string, unknow…
+    169|         expect(withoutApproval(afterObject)).toEqual(withoutApproval(e…
+    170|         expect(after).toBe(expected);
+       |                       ^
+    171|         expect(after.endsWith('\n')).toBe(true);
+    172|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  __tests__/approve-only-approval.test.ts > approval changes only the approval key > A7 (O-M1, O-M4): preserves every non-approval key, including an unknown sentinel
+AssertionError: expected { version: 1, meta: { …(12) }, …(10) } to deeply equal { version: 1, meta: { …(12) }, …(11) }
+
+- Expected
++ Received
+
+@@ -64,10 +64,7 @@
+    },
+    "thai": {
+      "paragraphs": [],
+      "summary": "",
+    },
+-   "unknownSentinel": {
+-     "marker": "keep-this-value",
+-   },
+    "version": 1,
+  }
+
+ ❯ __tests__/approve-only-approval.test.ts:237:41
+    235|
+    236|         const output = JSON.parse(fs.readFileSync(packageFile(), 'utf8…
+    237|         expect(withoutApproval(output)).toEqual(expected);
+       |                                         ^
+    238|     });
+    239|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 7 passed (10)
+   Start at  23:33:57
+   Duration  293ms (tests 51%, import 24%, setup 17%, transform 5%, worker 2%)
+
