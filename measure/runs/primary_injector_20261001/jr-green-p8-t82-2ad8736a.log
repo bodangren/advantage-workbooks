@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: primary_injector_20261001
+phase: Phase 8: Approval changes only the approval key
+commits: 579ddb04 implementation; the plan-evidence commit contains this log
+tests_run: GREEN_TEST_COMMAND 10 passed, 0 skipped; REGRESSION_TESTS 43 passed over 4 files, 0 skipped; focused re-run at 579ddb04 10 passed, 0 skipped; ESLint exit 0; PROJECT_CHECKS exit 1 with one error outside this phase (see known_failures); tsc on the same tree excluding the foreign file exit 0; O-M1 to O-M10 each fail its mapped row
+files_changed: dashboard/lib/lesson-package/store.ts; measure/tracks/primary_injector_20261001/plan.md; measure/runs/primary_injector_20261001/jr-green-p8-t82-2ad8736a.log
+plan_updates: Task 8.2 marked [x] with 579ddb04 and evidence
+known_failures: PROJECT_CHECKS (tsc --noEmit) exits 1 with one TS2739 error in dashboard/__tests__/tag-export-new-ids.test.ts, the committed Red test of the parallel Phase 9 Task 9.2. That file is outside this phase's closed files. The same error exists at role_base_sha 2ad8736a, which reports 5 errors in the same file. A tsc run on the same tree with that one file excluded exits 0.
+handoff: phase_base_sha=9ba62b8747a4cbf9128c188098c63975adbbf8ae; role_base_sha=2ad8736a2517795174765f4df2bf86a397664a93; green_head=579ddb04; Phase 8 Red commit is 9fbfc4a0 (the brief named e70cb146, 4db5d63d, and d5a14c7a, which are Phase 9 Task 9.1 commits); files.ts not changed because readPackageFile already returns the raw JSON value; unrelated work preserved; facts changed: none
+END_MEASURE_AGENT_RESULT
