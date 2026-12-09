@@ -34,7 +34,7 @@ Track: `primary_injector_20261001`
 
 ## Phase 5: Levels 5-9 into the new database (dry runs and a local copy only)
 
-Phase 5 accepted 2026-12-08 at 7b0e9477. Open `[b]` lines: approval of the 550 packages and the first real write (`deferred:thai Task <id follows from the PM>`); the monorepo answers (`deferred:reading-advantage-monorepo`); the deletions of the old rows, the 42 similar level 5 old articles, and the tags export (`deferred:deletion`); the real-copy rehearsal (`deferred:advantage-pr`).
+Phase 5 accepted 2026-12-08 at 7b0e9477. Open `[b]` lines: approval of the 550 packages and the first real write (`deferred:thai Task <id follows from the PM>`); the deletions of the old rows and the 42 similar level 5 old articles (`deferred:deletion`); the real `tags.json` export after the first write per level (`deferred:advantage-pr`); the real-copy rehearsal (`deferred:advantage-pr`). Monorepo card `primary_level_intake_20261209` merged 2026-12-09 as PR #25, commit `c9abcf7d`; CI green. The Workbooks exporter change is Phase 9.
 
 Goal (PM, 2026-12-08, outcome primary-levels-5-9, rank 5): the 550 finished level 5-9 packages can go into the app. This phase makes the path ready and proves it on dry runs and on a local PGlite copy. It writes no production database and deletes no old article. Strategy: `test-strategy.md`. State evidence: `measure/runs/primary_injector_20261001/state-p4-20261208.txt` and `inject-dry-run-new-levels-5-9-baseline-20261208.txt`.
 
@@ -105,11 +105,12 @@ The orchestrator runs `PROJECT_TESTS` once at `phase_base_sha` in a `git archive
 **Waits (`[b]` lines; the orchestrator opens a Google Task with a Drive link for each; work continues with the next item)**
 
 - [b] Approval of the 550 packages (6 parts each, now all `draft`). A human sets it on `/review` or with `POST /api/packages/<book>/approve-all`. A real write refuses a draft package. The packages carry Thai text (glossary, Thai paragraphs, summary), so the approval is Daniel's Thai gate. Next work on this card (Phase 6, planned by the strategy role): one Thai-check page per level, level 5 (Quest 5) first, uploaded to Drive. Daniel approves level by level. After his word the orchestrator runs `approve-all` for that book. deferred:thai Task Rl9uUWJfNk5randUOUlFMw (level 5; the Tasks of levels 6 to 9 follow from the PM) Levels 5, 6 and 7 approved after Daniel's word (Tasks c1JrMlVROHk3OU15WGNIaA, ZjFWMElkbGpzdlM1dkRBMA, RWJPODBTbnduZUVsNW1rRA), 250 packages; levels 8 and 9 wait.
-- [b] Monorepo answers received 2026-12-09 in `measure/runs/primary_injector_20261001/monorepo-answers-20261208.md`, from Workbooks commit `42dcb744`. The Monorepo session confirms or corrects the answers. The importer and backfill change is card `primary_level_intake_20261209`. No write in `../reading-advantage-monorepo` from this track. deferred:reading-advantage-monorepo
-- [b] The first real write into the production new database, one level at a time: backup (`gcloud sql backups create`), bucket backup and upload, one transaction per lesson, `verify-lessons.ts --target new`, `db.new` ids back into the packages. The PM runs the write and `measure/runs/primary_injector_20261001/count-answer-rows-20261209.sql`. Preconditions: Tasks 5.7 to 5.9 and Phase 7 fixes pass; the level is approved by Daniel; the Monorepo session confirms or corrects its answers and card `primary_level_intake_20261209` completes; the PM runs the count query on production read-only before that level and records all count rows on this plan line. A count of 0 is not required. A production write is Daniel's gate. deferred:thai Task Rl9uUWJfNk5randUOUlFMw (level 5; the Tasks of levels 6 to 9 follow from the PM)
+- [b] Monorepo card `primary_level_intake_20261209` merged 2026-12-09 as PR #25, commit `c9abcf7d` (typed `db.new`, link instead of insert, 11 `BOOKS` keys, backfill that accepts `db.new`); CI green. No write in `../reading-advantage-monorepo` from this track.
+- [b] The first real write into the production new database, one level at a time: backup (`gcloud sql backups create`), bucket backup and upload, one transaction per lesson, `verify-lessons.ts --target new`, `db.new` ids back into the packages. The PM runs the write and `measure/runs/primary_injector_20261001/count-answer-rows-20261209.sql`. Preconditions: Tasks 5.7 to 5.9 and Phase 7 fixes pass; the level is approved by Daniel; Monorepo card `primary_level_intake_20261209` merged 2026-12-09 as PR #25, commit `c9abcf7d`, and CI is green; the PM runs the count query on production read-only before that level and records all count rows on this plan line. A count of 0 is not required. A production write is Daniel's gate. deferred:thai Task Rl9uUWJfNk5randUOUlFMw (level 5; the Tasks of levels 6 to 9 follow from the PM)
 - [b] The deletions that come with that write: the transaction deletes old question and flashcard rows of each rebuilt article (`dashboard/lib/inject/new-db.ts:269-272`; 229 articles; student answers keep a text `question_id` with no foreign key). The PM opens the deletion Task together with the first level write. `deferred:deletion`
 - [b] The 42 similar level 5 old articles (levels_5_9 plan line 84) with `dashboard/scripts/delete-legacy-articles.ts`, after the level write and Daniel's level approval, with a backup first. In the rehearsal, check this script against the new schema on the real copy before any deletion. The PM opens the deletion Task with the first level write. deferred:deletion
-- [b] The tags export (`export-tags.ts`) waits for card `primary_level_intake_20261209` and the Monorepo session confirmation. `db.new.articleId` and question UUIDs must be accepted by the monorepo backfill before the Workbooks export changes. Owner: deferred:reading-advantage-monorepo
+- [ ] Phase 9: update the Workbooks tag exporter to emit the merged `db.new` article and question IDs accepted by PR #25. Strategy and gates: Phase 9 of `test-strategy.md`. The exporter change is allowed after the merged contract. Do not export the real `tags.json` until packages carry `db.new` after the first write per level.
+- [b] Real `tags.json` export of the 550 packages, after the first write per level stores `db.new` in those packages. Owner: deferred:advantage-pr
 - [b] A rehearsal on a local copy with real old rows and the real schema. No such copy exists (G3). It needs a copy of the new database from a Cloud SQL export, which reads production. The PM runs the Cloud SQL export when the monorepo answers are confirmed; the orchestrator runs the rehearsal on the copy (dry run and write on the copy only) and checks `delete-legacy-articles.ts` against the new schema. deferred:advantage-pr
 
 
@@ -195,9 +196,9 @@ The `[b]` lines of Tasks 6.4, 6.5b, 6.6b, 6.7b, and 6.8b above are the waits. Th
 
 ## Phase 7: Preserve update values and publish only after links
 
-Phase 7 accepted 2026-12-09 at e08571f; the real publish step and the first production write stay behind the [b] lines: publish is deferred:reading-advantage-monorepo, and the first production write is deferred:thai Task Rl9uUWJfNk5randUOUlFMw.
+Phase 7 accepted 2026-12-09 at e08571f; the real publish step and the first production write stay behind the [b] lines. Monorepo card `primary_level_intake_20261209` merged 2026-12-09 as PR #25, commit `c9abcf7d` (typed `db.new`, link instead of insert, 11 `BOOKS` keys, backfill that accepts `db.new`); CI green. The real publish step still needs the PM count and Daniel's gate.
 
-Phase 7 implements the 2026-12-09 decisions. It does not approve content, write to production, or delete old articles. Strategy: `test-strategy.md`, part "Phase 7". The publish runner and rehearsal can be tested now. The real publish step waits for the monorepo backfill on card `primary_level_intake_20261209`.
+Phase 7 implements the 2026-12-09 decisions. It does not approve content, write to production, or delete old articles. Strategy: `test-strategy.md`, part "Phase 7". The publish runner and rehearsal can be tested now. The real publish step waits for the merged monorepo backfill to run.
 
 **Architecture and contracts**
 
@@ -207,7 +208,8 @@ Phase 7 implements the 2026-12-09 decisions. It does not approve content, write 
 - Link rows are `primary_article_objectives`, `primary_article_word_nodes`, and `primary_question_objectives`. The monorepo backfill owns these rows. The injector does not write them.
 - Publish order is write articles and child rows; run the monorepo importer/backfill; then call the explicit publish step. Its `UPDATE articles ... WHERE id = $1 AND EXISTS (SELECT 1 FROM primary_article_objectives WHERE article_id = articles.id) AND EXISTS (SELECT 1 FROM primary_article_word_nodes WHERE article_id = articles.id) AND NOT EXISTS (SELECT 1 FROM (SELECT id FROM multiple_choice_questions WHERE article_id = articles.id UNION ALL SELECT id FROM short_answer_questions WHERE article_id = articles.id UNION ALL SELECT id FROM long_answer_questions WHERE article_id = articles.id) q WHERE NOT EXISTS (SELECT 1 FROM primary_question_objectives pqo WHERE pqo.article_id = articles.id AND pqo.question_id = q.id))` sets `is_published=true, is_draft=false`.
 - `verifyNew` must compare staged publication state after write. Publish verification must compare the row count requested with the labeled count actually published, and confirm each row satisfies the link predicate. A publication mutant that ignores one of the three link sets must fail.
-- The rehearsal seeds link rows only to prove the publish step. This synthetic proof is not evidence that the monorepo backfill has run. The real publish task remains `[b] deferred:reading-advantage-monorepo`.
+- The rehearsal seeds link rows only to prove the publish step. This synthetic proof is not evidence that the monorepo backfill has run.
+- [b] Real publish step after the monorepo backfill. The PM records the count-query results before each level; Daniel's gate is required before the publish step. `deferred:thai Task Rl9uUWJfNk5randUOUlFMw`
 - Re-run Tasks 5.8 and 5.9 after the implementation. Task 5.8 keeps its established `SUMMARY` line unchanged in new evidence `inject-dry-run-new-levels-5-9-p7-<yyyymmdd>.txt`. Task 5.9 keeps its existing four evidence lines unchanged in new evidence `rehearsal-new-levels-5-9-p7-<yyyymmdd>.txt`; it adds `PRESERVED replaced=229 sub_genre=229 words=229 topic=229 author_id=229 is_public=229 staged_unpublished=229` and `PUBLISH requested=550 linked=550 published=550 blocked=0`. The prior Task 5.9 evidence is historical and does not pass Phase 7.
 
 **Tasks**
@@ -425,3 +427,35 @@ The orchestrator captured the immutable `phase_base_sha` after the initial Phase
 | A11 | PGlite proves SQL behavior only on the copied fixture. Task 7.5 labels it as rehearsal; the real-copy schema and deletion check stay deferred. Falsified by a report that calls synthetic proof production proof. |
 
 A1 and A8 are retired.
+
+## Phase 9: Export the new database IDs for the monorepo backfill
+
+Monorepo card `primary_level_intake_20261209` merged 2026-12-09 as PR #25, commit `c9abcf7d`; CI is green. The backfill accepts an optional strict `new` object with `articleId` and merged question-id map. Phase 9 adds that object to tag entries with `db.new`. It does not export or edit `content/primary/tags.json`; that real export stays deferred until packages receive `db.new` after the first write per level.
+
+**Contract and guardrails**
+
+- Export `new: { articleId, questions }` from `pkg.db.new`, with `questions` formed by merging `mcq`, `saq`, then `laq` package-id maps. The backfill accepts UUID values and keys of the package question IDs.
+- Keep the existing `legacy` value unchanged. Entries with both targets contain both blocks. Entries with no `db.new` omit `new` and retain their existing serialized bytes.
+- Preserve entry key order and export package order. The export schema is the `TagExportEntry` type in `tag-export.ts`; no separate runtime export schema exists.
+- No network call, new environment read, package write, or `tags.json` write belongs to this phase. Do not change the injector or the monorepo.
+- Closed files: `dashboard/lib/lesson-package/tag-export.ts`, `dashboard/__tests__/tag-export-new-ids.test.ts`, and Phase 9 Measure files. Change `dashboard/scripts/export-tags.ts` only if Red evidence requires it. Do not change `content/primary/tags.json`.
+
+**Tasks and gates**
+
+- [ ] Task 9.1 (Red): add the new ASCII-only test file. Target: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/tag-export-new-ids.test.ts'`. Red gate: intended missing-behavior rows fail; every test runs with zero skips; ESLint passes; only the new test file changes. Risk: medium.
+- [ ] Task 9.2 (Green): update `TagExportEntry` and `tagExportEntry`. Target: the same named heavy-run command. Green gate: targeted test, tag-export regressions that do not read package files, ESLint, and `PROJECT_CHECKS` pass with zero skips. Closeout: each named mutant fails its mapped row. Risk: high.
+- [ ] Task 9.3 (Review): one review by a model family other than Red and Green. Block only for wrong exported shape, changed bytes for an entry without `db.new`, or mismatch with the merged backfill contract. Risk: medium.
+- [ ] Task 9.4 (Acceptance): run the targeted test, allowed regressions, `PROJECT_TESTS`, ESLint, and `PROJECT_CHECKS`. Run the full suite through `heavy-run.sh`; use a Claude route when a suite test reads protected package data. Compare full-export artifact bytes in a Claude-only check without printing package data. Gate: all new tests pass with zero skips; only closed files change; no `tags.json` changes; all aggregate failures are absent or proven at the immutable base. Risk: high.
+- [ ] Task 9.5 (Green, docs and memory): update track memory within the 50-line limits and record the export contract and any residual risk. Gate: memory limits hold, changed files have zero Thai characters, and every claim matches captured evidence. Risk: low.
+
+Order: 9.1, 9.2, 9.3, 9.4, then 9.5. The aggregate suite does not run while Task 9.1 is intentionally red.
+
+**Routing and immutable phase base**
+
+The orchestrator runs `ra-quota pick red` and `ra-quota pick green --not-family <Red family>`, then starts one role at a time on each printed route. Non-Claude roles do not read `content/`, `docs/content-plans/data/`, the shared fixture, or `dashboard/lib/lesson-package/checks.ts`. Every Vitest and tsc command uses `heavy-run.sh`. The orchestrator captures `phase_base_sha=$(git rev-parse HEAD)` immediately after the last Phase 9 strategy commit and before Task 9.1. This value is immutable. Do not embed a SHA that predates the strategy commit.
+
+**Briefs**
+
+**Red, Task 9.1:** Add only `dashboard/__tests__/tag-export-new-ids.test.ts`. Build schema-valid synthetic packages in memory or temporary folders with ASCII strings; do not read real packages, `content/primary`, the shared fixture, or `checks.ts`. Test the `new` shape, merged map order, simultaneous legacy and new blocks, absent `new` byte stability, deterministic key order, and unchanged package order. Load the behavior under test directly; do not replace it with a mock. Every row must fail for a named contract violation, and no test may skip.
+
+**Green, Task 9.2:** Change only `tag-export.ts` and its exported type unless Red evidence proves `export-tags.ts` must change. Emit exactly `{ articleId, questions }` from `db.new`; preserve legacy behavior and omit `new` when absent. Do not add a network call, environment read, package write, or real tags-file export. Pass the focused gate and every named mutant.
