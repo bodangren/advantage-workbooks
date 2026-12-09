@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: primary_injector_20261001
+phase: Phase 9: Export the new database IDs for the monorepo backfill
+commits: 34689c80 (test fixture fix)
+tests_run: Target heavy-run Vitest: 6 passed, 0 failed, 0 skipped; heavy-run `cd dashboard && npx tsc --noEmit`: exit 0; ESLint `cd dashboard && npx eslint __tests__/tag-export-new-ids.test.ts`: exit 0
+files_changed: dashboard/__tests__/tag-export-new-ids.test.ts; measure/runs/primary_injector_20261001/mid-red-p9-t91-r3-c7fca5d5.log
+plan_updates: none; no task marker or plan text changed
+known_failures: none
+handoff: Type-only fix after Green. The original Red-fails-first rule was met at e70cb146. At start HEAD c7fca5d537d8603a96f59f4af82992a04acbe7ae, T9-3's legacy fixture lacked required empty saq and laq maps, causing TS2739. The schema confirms these record maps. Added only those empty maps. The T9-3 expectation is unchanged. phase_base_sha=a6a5ca76cd39e9ab8ff70510d6cb513a570c20e0; role_base_sha=c7fca5d537d8603a96f59f4af82992a04acbe7ae; resulting HEAD after fixture commit=34689c80; unrelated existing untracked evidence and generated work were preserved. Facts changed: none.
+END_MEASURE_AGENT_RESULT
