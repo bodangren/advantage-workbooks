@@ -79,7 +79,7 @@ describe('tag export new database ids', () => {
         expect(typeof tagExportEntry).toBe('function');
         const p = pkg('test-book/3', '3');
         p.meta.replaces = 'old-article';
-        p.db.legacy = { articleId: UUIDS.legacyArticle, mcq: { '3-m': UUIDS.legacyMcq } };
+        p.db.legacy = { articleId: UUIDS.legacyArticle, mcq: { '3-m': UUIDS.legacyMcq }, saq: {}, laq: {} };
         p.db.new = { articleId: UUIDS.article, mcq: { '3-m': UUIDS.mcq }, saq: {}, laq: {} };
 
         const { entry } = tagExportEntry(p, new Set(), VOCAB);
