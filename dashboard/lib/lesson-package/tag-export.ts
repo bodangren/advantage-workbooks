@@ -40,6 +40,12 @@ export interface GraphRelease {
 
 export type QuestionType = 'mcq' | 'saq' | 'laq';
 
+/** The database rows of one target: the article row and the question rows by package id. */
+export interface TagExportTargetIds {
+    articleId: string;
+    questions: Record<string, string>;
+}
+
 export interface TagExportEntry {
     key: string;
     book: string;
@@ -48,7 +54,12 @@ export interface TagExportEntry {
     role: 'workbook' | 'bank';
     level: number;
     /** The legacy rows after the injection; `null` before it. Re-export after each injection. */
-    legacy: { articleId: string; questions: Record<string, string> } | null;
+    legacy: TagExportTargetIds | null;
+    /**
+     * The new rows after the injection; absent before it. The monorepo backfill (PR #25) accepts this
+     * block as it stands: only the article id and the merged question map, with no other target fields.
+     */
+    new?: TagExportTargetIds;
     articleObjectives: { shortId: string; role: 'target' | 'supporting' }[];
     /** `glossaryWord`: the exact glossary form of a glossed node ("pets" for `pet`), when the glossary has it. */
     vocabulary: { word: string; glossaryWord?: string; pos: string; nodeId: string; role: 'glossed' | 'recycled' }[];
@@ -115,8 +126,10 @@ export function tagExportEntry(pkg: LessonPackage, keyIds: Set<string>, vocab: M
     );
     const ids = pkg.db.legacy;
     const legacy = ids ? { articleId: ids.articleId, questions: { ...ids.mcq, ...ids.saq, ...ids.laq } } : null;
+    const newIds = pkg.db.new;
+    const newTarget = newIds ? { articleId: newIds.articleId, questions: { ...newIds.mcq, ...newIds.saq, ...newIds.laq } } : undefined;
     const m = pkg.meta;
-    return { entry: { key: m.key, book: m.book, lesson: m.lesson, title: m.title, role: m.role, level: m.raLevel, legacy, articleObjectives, vocabulary, questions }, problems };
+    return { entry: { key: m.key, book: m.book, lesson: m.lesson, title: m.title, role: m.role, level: m.raLevel, legacy, ...(newTarget ? { new: newTarget } : {}), articleObjectives, vocabulary, questions }, problems };
 }
 
 /**
