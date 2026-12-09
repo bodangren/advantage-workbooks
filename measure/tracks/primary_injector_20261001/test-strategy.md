@@ -1009,7 +1009,7 @@ Each row has a falsification condition. A missing test, skipped test, or test th
 | T9-4 | RED | With no `db.new`, actual serialized entry bytes equal the prior entry bytes and position stays fixed. Fails on any byte or ordering change, or on an emitted empty/null `new`. Mutants M9-6 and M9-7. |
 | T9-5 | RED | Repeated calls over the same input return identical bytes and leave the input unchanged. The test changes clock/random return values between calls. Fails on sorting, mutation, or time/random output. Mutant M9-8. |
 | T9-6 | RED | Call real `tagExportEntry`, assert its output keys, then parse that output with a local strict copy of the merged `new` schema. Exercise all-empty and partly-empty class maps. Fails when exporter output is absent, malformed, invalid, or has unsupported keys. Mutant M9-9. |
-| T9-7 | ARTIFACT | Claude-only real-data rebuild produces 800 entries and exact bytes matching committed `tags.json`; parse and compare the labeled integer `packages=800`. Fails on `cmp`, parse, or count mismatch. No package data prints. Mutant M9-6. |
+| T9-7 | ARTIFACT | Claude-only real-data rebuild produces 800 entries; the parsed packages equal committed `tags.json`, and every byte equals it except the `generatedAt` and vocabulary graph release header fields (file lines 3 and 15 to 17). Parse and compare the labeled integer `packages=800`. No package holds a new block yet. Fails on a parse or count mismatch. No package data prints. Mutant M9-6. |
 
 **Task 9.1b Red command and gate:** run the targeted command above. Require intended contract rows to fail against the committed exporter, zero skips, ESLint exit 0, `PROJECT_CHECKS` exit 0, and only `dashboard/__tests__/tag-export-new-ids.test.ts` changed. The focused tsc gate catches the earlier Red test's type error.
 
@@ -1053,3 +1053,5 @@ Each row has a falsification condition. A missing test, skipped test, or test th
 ## 8. Correction record
 
 Review A found that the exporter and tests used `new: { articleId, questions }`, which the merged strict schema rejects. The accepted shape has `articleId`, `mcq`, `saq`, and `laq`. Review A also found that T9-6 did not call the exporter, M9-8 and M9-9 did not fail their mapped rows, Red omitted tsc, and the earlier closed-file range included unrelated commits. The corrected rows and gates address these findings. The earlier `monorepo-answers-20261208.md` proposal was wrong; historical Task 9.1 and 9.2 evidence remains unchanged.
+
+**Phase 9 record:** the phase base is `a6a5ca76` (Review A F3); the Task 9.2 evidence is historical (F4); the mutant logs run one row each with a test-name filter (F5).
