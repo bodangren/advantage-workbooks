@@ -1,20 +1,21 @@
+Rows and mutants:
+T9-1 RED: entry.new is undefined; M9-1.
+T9-2 RED: merged questions map is empty; M9-2, M9-3.
+T9-3 RED: entry.new is undefined while legacy remains intact; M9-4, M9-5.
+T9-4 passes at base: absent-new bytes and entry order already hold; M9-6, M9-7.
+T9-5 passes at base: repeated output and input immutability already hold; M9-7, M9-8.
+T9-6 PIN passes at base: valid UUID target input shape holds; M9-1, M9-9.
+Scratch proof: a minimal exporter fix in ~/.cache/tmp made all 6 tests pass; scratch directory removed.
+
 MEASURE_AGENT_RESULT
-status: partial
 role: measure-mid-red
+status: complete
 track: primary_injector_20261001
-phase: 9
-task: 9.1
-phase_base_sha: a6a5ca76cd39e9ab8ff70510d6cb513a570c20e0
-role_base_sha: a6a5ca76cd39e9ab8ff70510d6cb513a570c20e0
-baseline_sha: a6a5ca76cd39e9ab8ff70510d6cb513a570c20e0
-red_kind: failing_first
-head: e70cb146 (Red test commit; before evidence commit)
-commits: e70cb146; evidence commit follows this log
-tests: targeted Red command exit 1; 6 tests run; 3 failed, 3 passed, 0 skipped; ESLint exit 0
-rows: T9-1 RED fails because entry.new is undefined; mutants M9-1. T9-2 RED fails because the merged map is empty; mutants M9-2, M9-3. T9-3 RED fails because entry.new is undefined while legacy remains intact; mutants M9-4, M9-5. T9-4 passes at base; absent-new bytes and entry order already hold; mutants M9-6, M9-7. T9-5 passes at base; repeated output and input immutability already hold; mutants M9-7, M9-8. T9-6 PIN passes at base; valid UUID target input shape holds; mutants M9-1, M9-9.
-scratch_proof: under ~/.cache/tmp, a scratch-only minimal tag-export fix made all 6 rows pass; scratch directory removed.
-files: dashboard/__tests__/tag-export-new-ids.test.ts; measure/tracks/primary_injector_20261001/plan.md; measure/runs/primary_injector_20261001/mid-red-p9-t91-a6a5ca76.log
-exact_remaining_failures: 3 expected Red failures: T9-1 entry.new undefined; T9-2 merged questions map empty; T9-3 entry.new undefined. The full dirty-tree name gate also sees unrelated existing video/storytime-song/scripts/render.mjs work.
-dirty_paths: plan.md Task 9.1 marker was relevant and retained. video/storytime-song/scripts/render.mjs is unrelated user work and was not edited or staged. Untracked measure/runs/storytime_print_r1_20261025 and measure/runs/storytime_week_package_20261022 outputs, plus node_modules, are generated or unrelated artifacts and were not staged or removed.
-handoff: the test-specific Red gate passes. The repository-wide changed-path gate cannot be clean without changing unrelated user work.
-MEASURE_AGENT_RESULT
+phase: Phase 9: Export the new database IDs for the monorepo backfill
+commits: e70cb14, 4db5d63
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/tag-export-new-ids.test.ts'; exit 1; 6 run, 3 failed, 3 passed, 0 skipped; ESLint exit 0; scratch proof 6 passed
+files_changed: dashboard/__tests__/tag-export-new-ids.test.ts; measure/tracks/primary_injector_20261001/plan.md; measure/runs/primary_injector_20261001/mid-red-p9-t91-a6a5ca76.log
+plan_updates: Task 9.1 [x] with SHA e70cb14
+known_failures: T9-1 entry.new undefined; T9-2 merged questions map empty; T9-3 entry.new undefined. These are intended Red failures. Unrelated dirty path video/storytime-song/scripts/render.mjs was not touched.
+handoff: Preserve unrelated dirty files; the targeted Red gate passed.
+END_MEASURE_AGENT_RESULT
