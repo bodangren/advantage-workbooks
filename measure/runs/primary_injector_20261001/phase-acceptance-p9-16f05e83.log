@@ -1,0 +1,41 @@
+# Phase acceptance P9 - track primary_injector_20261001 - audited HEAD 16f05e839aa877e2ac4e48479ead342fae5d7001
+
+Verdict: PASS. 0 blockers. Task 9.4 acceptance of Phase 9 ran on HEAD 16f05e83 (phase base a6a5ca76). Route: claude-agent/sonnet#xhigh.
+
+Commands and exit codes:
+
+1. HEAD: `git rev-parse HEAD` equals 16f05e839aa877e2ac4e48479ead342fae5d7001 at the start, after the targeted gates, after the full suite, and at the end.
+2. Review chain: Review A round two PASS at 99ec37d6 with 0 blockers. The two later commits (f45260c7, 16f05e83) change 0 files outside measure/. `git diff 99ec37d6 HEAD` on the two closed files prints 0 lines.
+3. Gate 1, targeted file: heavy-run exit 0; 1 file, 6 passed, 0 failed, 0 skipped.
+4. Gate 2, allowed regressions: heavy-run exit 0; 2 files, 10 passed (8 and 2), 0 skipped.
+5. Gate 3, PROJECT_TESTS: one heavy-run, no --changed, no split: exit 0; 267 files, 4815 passed, 0 failed, no skipped line; 1115.03 s.
+6. Gate 4, PROJECT_LINT: eslint on the two closed files exit 0.
+7. Gate 5, PROJECT_CHECKS: `npx tsc --noEmit` through heavy-run exit 0, no output.
+8. Gate 6, closed files: the five Phase 9 commits (e70cb146, 34689c80, ae0243c4, 4fb7ebbf, b4266947) touch only tag-export.ts and tag-export-new-ids.test.ts. export-tags.ts is unchanged. `git diff a6a5ca76 HEAD --name-only -- content/primary/tags.json` prints 0 files.
+9. Out of scope in a6a5ca76..HEAD (33 commits): 579ddb04 (Phase 8 store.ts); ef935d41 and 6ed2cfee (level 8 and 9 content approvals); Phase 5 to 9 Measure commits. The commit 9fbfc4a0 is an ancestor of the base and is not in the range.
+10. Gate 7, T9-7: export-tags.ts rebuild into a scratch path exit 0, packages=800 (250 injected). rebuilt_entries_with_new=0 and package_files_with_db_new=0 of 800. Packages, objectiveKey, version, source, and the GSE release equal the committed file. Raw `cmp` exits 1 with 35 differing bytes on header lines 3 and 15-17 only (generatedAt and the vocabulary graph release, commit 1e10cf9 against 7ec4fa2). See F6.
+11. Gate 8, aggregate failures: none. No baseline comparison was needed.
+12. A5: the Task 9.1b, 9.2b, and 9.3 claims match the committed raw logs and this run. The Task 9.1 and 9.2 evidence for the superseded shape stays historical (F4).
+13. A3, A4, A6, A7: not applicable. The Phase 9 diff changed no framework contract test, filter, or registry row.
+14. Scans: 0 Thai characters in the two closed files; 0 measure/tracks references in the test file; 0 skip markers; 0 network, environment, file-write, clock, or random hits in tag-export.ts.
+15. Contract re-check: the monorepo contracts.ts:82-91 strict `new` schema accepts the shape that tag-export.ts:137-142 emits.
+16. Tree after the suite: the same 4 tracked modified files as at the start; content has 0 status lines; no push.
+17. Limits: the measure-guard blocked a scratch-tree copy (no plan task in progress), so this role did not re-run the mutant matrix. The commands rm -r, rm, rmdir, and truncate were denied. The directory ~/.cache/tmp/p9-accept-16f05e83 still holds one file, tags-rebuilt.json (4420174 bytes); the orchestrator must remove it.
+
+Nonblocking notes carried into the JSON: F1 to F5 (Review A, recorded). New: F6 (row T9-7 cannot give exact bytes, because of the run-time stamp and a newer vocabulary graph) and F7 (the schema allows a non-UUID articleId in db.new; the monorepo import rejects it). Task 9.5 must reword T9-7 and F1, state the phase base, and not claim exact bytes.
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-phase-acceptance
+status: complete
+track: primary_injector_20261001
+phase: Phase 9: Export the new database IDs for the monorepo backfill
+commits: none (gate-only; audited HEAD 16f05e839aa877e2ac4e48479ead342fae5d7001 confirmed unchanged at the end)
+tests_run: targeted file 1 file/6 tests exit 0; allowed regressions 2 files/10 tests exit 0; PROJECT_TESTS one heavy-run 267 files/4815 tests exit 0 with 0 failed and 0 skipped; PROJECT_LINT eslint 2 files exit 0; PROJECT_CHECKS tsc --noEmit exit 0; T9-7 rebuild exit 0 with packages=800 and raw cmp exit 1 on 4 header lines (F6); all vitest and tsc through heavy-run
+files_changed: measure/runs/primary_injector_20261001/phase-acceptance-p9-16f05e83.json, measure/runs/primary_injector_20261001/phase-acceptance-p9-16f05e83.log (both artifacts only)
+plan_updates: Task 9.4 stays [ ] for the orchestrator to close with this result; no plan or registry edit by this role
+known_failures: none in the suite; T9-7 raw cmp exits 1 on header lines 3 and 15-17 (generatedAt and vocabulary graph release), not caused by Phase 9 (F6)
+handoff: Phase 9 acceptance PASS at 16f05e839aa877e2ac4e48479ead342fae5d7001 with 0 blockers. Close Task 9.4 with this result. Remove ~/.cache/tmp/p9-accept-16f05e83 (one file; rm was denied to this role). Task 9.5 must reword T9-7 to "all bytes equal except generatedAt and the graph release fields" and must not claim exact bytes (F6). It must record F1 (T9-5 does not vary the clock; a Date.now mutant passes all 6 rows) as debt, add min(1) to the local schema copy or record F2, state one phase base (F3), mark the Task 9.2 evidence as historical (F4), note the filtered mutant record (F5), and record F7 as residual risk for the injector phase that writes db.new. If the owner needs a literal exact-byte T9-7, rerun it with a pinned clock and the vocabulary graph at 1e10cf9.
+dispositions: none
+END_MEASURE_AGENT_RESULT

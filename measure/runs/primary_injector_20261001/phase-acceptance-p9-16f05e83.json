@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 9: Export the new database IDs for the monorepo backfill",
+  "phase_base_sha": "a6a5ca76cd39e9ab8ff70510d6cb513a570c20e0",
+  "baseline_sha": "a6a5ca76cd39e9ab8ff70510d6cb513a570c20e0",
+  "role_base_sha": "16f05e839aa877e2ac4e48479ead342fae5d7001",
+  "audited_head_sha": "16f05e839aa877e2ac4e48479ead342fae5d7001",
+  "status": "pass",
+  "summary": "Phase 9 acceptance PASS at 16f05e839aa877e2ac4e48479ead342fae5d7001 with 0 blockers. The targeted file passes 6 of 6. The allowed regressions pass 10 of 10 over 2 files. Both have 0 skipped. PROJECT_TESTS passes in one heavy-run: 267 files, 4815 tests, 0 failed, 0 skipped. PROJECT_LINT and PROJECT_CHECKS exit 0. The five Phase 9 code and test commits touch only the two closed files, and tags.json is unchanged. The T9-7 rebuild gives packages=800 and 0 new blocks. Every package, the objectiveKey, version, source, and the GSE release equal the committed file. The raw cmp still exits 1 on 4 header lines: generatedAt and the vocabulary graph release. Both differences come from the run time and from a newer vocabulary graph, not from the exporter. This is recorded as F6. Review A round two PASS at 99ec37d6 still applies, because the audited files are byte-equal at HEAD. Seven nonblocking findings are recorded.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] test-strategy.md:1010 (Review A F1, recorded): the row text says the test changes the clock or random values between calls. dashboard/__tests__/tag-export-new-ids.test.ts:124-137 passes one fixed generatedAt string and calls the exporter twice. A Date.now mutant passes all 6 rows in the Review A matrix; this role read the test and did not re-run the mutant. Task 9.5 records this as debt: vary the clock between the two calls, or reword the row to the random case only.",
+    "F2 [Nit] dashboard/__tests__/tag-export-new-ids.test.ts:142-147 (Review A F2, recorded): the local schema copy has no min(1) on the three map values. The merged contracts.ts:85-87 has it, and dashboard/lib/lesson-package/schema.ts:229-231 permits an empty string. Add min(1) to the three map values of the local copy.",
+    "F3 [Nit] plan.md Task 9.4 (Review A F3, resolved here): this acceptance names one phase base, a6a5ca76 (the parent of e70cb146). It predates the correction strategy commits 6666d2fb and 97d655f1, and test-strategy.md:933 names the base after the correction commit. No aggregate failure occurred, so no baseline run was needed. Task 9.5 must state which base it records.",
+    "F4 [Nit] plan.md:449-450 (Review A F4, recorded): the Task 9.2 evidence belongs to the superseded exporter shape. Only the note at plan.md:459-460 marks it as historical. Task 9.5 must not copy it as current proof. Add a pointer to the correction on the Task 9.2 line.",
+    "F5 [Nit] green-9-2-mutants-b4266947.txt (Review A F5, recorded): the record holds nine name-filtered single-row runs (1 failed, 5 skipped) and no mutant patch. This role read the record: M9-1 to M9-9 each exit 1 on the mapped row. This role did not re-run the matrix; the Review A full matrix covers it.",
+    "F6 [Minor] test-strategy.md:1012 (this acceptance): row T9-7 expects exact bytes. A rebuild with dashboard/scripts/export-tags.ts cannot give exact bytes. The script stamps generatedAt with the current time (export-tags.ts:74), and the header holds the vocabulary graph release of the current ../mastery-advantage checkout. The raw cmp exits 1 with 35 differing bytes on lines 3 and 15-17 only. Lines 18 to the end equal the committed file, so all 800 packages and the objectiveKey are byte-identical. The committed header holds graph commit 1e10cf9 (sha256 prefix 4fee1cd407d86dd6). The rebuild holds 7ec4fa2 (2026-11-29, prefix 935122da7cbc949e). Task 9.5 must reword T9-7 to: all bytes equal except generatedAt and the graph release fields. Task 9.5 must not claim exact bytes.",
+    "F7 [Nit] dashboard/lib/lesson-package/schema.ts:228 (this acceptance): TargetIdsSchema allows any non-empty string as articleId, and the exporter copies db.new without a check. The merged schema requires a UUID and min(1) map values, so a bad value fails at the monorepo import, not at export. Task 9.5 records this as residual risk for the later injector phase that writes db.new."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD = 16f05e839aa877e2ac4e48479ead342fae5d7001 at the start, after the targeted gates, after the full suite, and at the end. It equals role_base_sha and audited_head_sha. phase_base_sha a6a5ca76 is the parent of e70cb146. The range a6a5ca76..HEAD holds 33 commits.",
+    "Prerequisites: Review A round two PASS at 99ec37d6 (review-a-p9-99ec37d6.json, status pass, blocking_findings empty, route volcengine-agent-plan/glm-5.4#high). Two commits follow it, f45260c7 and 16f05e83, and change 0 files outside measure/ (4 scratch scripts, the review json and log, and plan.md). git diff 99ec37d6 HEAD on tag-export.ts and tag-export-new-ids.test.ts prints 0 lines, so the review applies to the exact audited code. The Phase 9 strategy names no Review B, Review C, or browser review. Adversarial coverage is M9-1 to M9-9 (Task 9.2b closeout and the Review A matrix).",
+    "Gate 1, targeted file: heavy-run exit 0; 1 file; 6 passed (T9-1 to T9-6); 0 failed; 0 skipped.",
+    "Gate 2, allowed regressions: heavy-run exit 0; lesson-package-tag-export.test.ts 8 passed and reading-key-export-unchanged.test.ts 2 passed; 2 files; 10 passed; 0 skipped. Both ran on a Claude route.",
+    "Gate 3, PROJECT_TESTS: one heavy-run, pipefail form, no --changed, no split: HEAVY_EXIT 0; 267 files passed; 4815 tests passed; 0 failed; the summary has no skipped line; 1115.03 s. The totals equal the Phase 8 acceptance totals at d13d9c95, because the Phase 9 test files were already in that count.",
+    "Gate 4, PROJECT_LINT: npx eslint lib/lesson-package/tag-export.ts __tests__/tag-export-new-ids.test.ts --no-error-on-unmatched-pattern exits 0.",
+    "Gate 5, PROJECT_CHECKS: npx tsc --noEmit through heavy-run exits 0 with no output.",
+    "Gate 6, closed files: commits e70cb146, 34689c80, 4fb7ebbf each change only dashboard/__tests__/tag-export-new-ids.test.ts, and ae0243c4, b4266947 each change only dashboard/lib/lesson-package/tag-export.ts (git show --name-only). The range holds 3 non-measure files outside content/primary: the two closed files and dashboard/lib/lesson-package/store.ts. dashboard/scripts/export-tags.ts is unchanged. git diff a6a5ca76 HEAD --name-only -- content/primary/tags.json prints 0 files, and git status for that path prints 0 lines.",
+    "Out of scope in the range, listed and not audited here: 579ddb04 (Phase 8 store.ts fix); ef935d41 and 6ed2cfee (level 8 and 9 content approvals, 150 files each under content/primary); the Phase 5 to 9 Measure plan, strategy, log, and run commits. The commit 9fbfc4a0 named in the brief is an ancestor of a6a5ca76 and is not in the range.",
+    "Gate 7, T9-7: dashboard/scripts/export-tags.ts --out <scratch> exit 0; output 'packages' count packages=800 (250 injected). The labeled parse gives committed_packages=800, packages=800, rebuilt_entries_with_new=0, rebuilt_entries_with_legacy=250. In the source files, package_files=800, package_files_with_db=250, package_files_with_db_new=0, so none of the 550 level 5 to 9 packages carries db.new. Parsed comparison: packages_equal=True, objectiveKey_equal=True, gse_graph_equal=True, version and source equal, vocab_graph_equal=False. The rebuilt file has the same size, 4420174 bytes. cmp exits 1 with 35 differing bytes, and diff reports only hunks 3c3 and 15,17. See F6 for the cause. Hash check: the blob of 1e10cf9 gives prefix 4fee1cd407d86dd6, the committed header value. The current file gives 935122da7cbc949e, the rebuilt header value. The checkout has 0 uncommitted changes to that file.",
+    "Gate 8, aggregate failures: none. The full suite has 0 failed tests, so no baseline comparison at the clean immutable base was needed.",
+    "A5 (plan claims): Task 9.1b says T9-1, T9-2, T9-3, T9-6 fail and T9-4, T9-5 pass with 0 skipped. The Green red-rerun log shows 4 failed and 2 passed with exactly these names. Task 9.2b says target 6 of 6, regressions 10 of 10 over 2 files, ESLint exit 0, tsc exit 0. The logs target.txt (6 passed), regression.txt (10 passed), lint.txt (exit=0), and this run all agree. The nine mutant exits agree with the table (F5). The Task 9.3 claims (6 of 6, tsc and ESLint exit 0) reproduce. The Task 9.1 and 9.2 evidence for the superseded shape stays historical (F4). No false PASS claim exists.",
+    "A3, A4, A6, A7: not applicable. The Phase 9 diff changed no framework contract test, banned-term filter, or tracks registry row. measure/tracks.md changed in the range only at f8b5ce26, a Phase 6 approval status line. The only Phase 9 count in this acceptance, packages=800, is a labeled integer parse. The test file holds 0 digit-only count regexes.",
+    "Static scans: Thai characters in tag-export.ts = 0 and in the test file = 0; measure/tracks references in the test file = 0; skip, only, and todo markers in the test file = 0; hits for fetch, process.env, fs import, writeFile, child_process, Date.now, Math.random, and new Date in tag-export.ts = 0. The exporter diff against the base is 25 insertions and 2 deletions in one file.",
+    "Contract re-check (read-only): reading-advantage-monorepo packages/domain/src/primary-mastery/contracts.ts:82-91 defines new as a strict object with a uuid articleId and mcq, saq, laq records of min(1) strings, nullable and optional. backfill.ts:177 reads pkg.new?.[type][question.id]. c9abcf7dd is an ancestor of the monorepo HEAD. tag-export.ts:137-142 emits exactly articleId, mcq, saq, laq from db.new, adds the key only when db.new exists, and keeps the legacy block unchanged.",
+    "Tree after the suite: tracked modified files are the same four as at the start (three measure/runs/primary_v2_look_20261020 files and video/storytime-song/scripts/render.mjs). git status --porcelain -- content prints 0 lines. git branch -r --contains 16f05e83 is empty, so no push. No database write, no network call, no opencode or openchamber command.",
+    "Limits: the measure-guard blocked a cp and ln command that built a scratch tree, because no plan task is marked in progress. This role cannot edit plan.md, so it did not work around the block and did not re-run the mutant matrix. Cleanup commands rm -r, rm, rmdir, and truncate were denied. The scratch directory ~/.cache/tmp/p9-accept-16f05e83 holds one file, tags-rebuilt.json (4420174 bytes), and the orchestrator must remove it. Test commands ran with no shell redirection."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 16f05e839aa877e2ac4e48479ead342fae5d7001 (start, after the targeted gates, after the full suite, end; unchanged)",
+    "git log --format='%h %s' a6a5ca76..HEAD; git rev-list --count a6a5ca76..HEAD -> 33 commits; git diff --name-only a6a5ca76 HEAD | grep -v '^measure/' -> 300 content/primary files plus 3 dashboard files",
+    "git show --name-only --format= e70cb146 34689c80 ae0243c4 4fb7ebbf b4266947 | sort -u -> the two closed files only",
+    "git diff 99ec37d6 HEAD -- dashboard/lib/lesson-package/tag-export.ts dashboard/__tests__/tag-export-new-ids.test.ts | wc -l -> 0; git diff --name-only 99ec37d6 HEAD | grep -v '^measure/' | wc -l -> 0",
+    "git diff a6a5ca76 HEAD --name-only -- content/primary/tags.json | wc -l -> 0",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/tag-export-new-ids.test.ts --reporter=verbose' -> exit 0, 1 file, 6 passed",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/lesson-package-tag-export.test.ts __tests__/reading-key-export-unchanged.test.ts --reporter=verbose' -> exit 0, 2 files, 10 passed",
+    "cd dashboard && npx eslint lib/lesson-package/tag-export.ts __tests__/tag-export-new-ids.test.ts --no-error-on-unmatched-pattern -> exit 0",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsc --noEmit' -> exit 0, no output (PROJECT_CHECKS)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd dashboard && CI=true npx vitest run | tail -n 70' -> exit 0, 267 files, 4815 tests passed, 0 failed (PROJECT_TESTS, one run)",
+    "cd dashboard && npx tsx scripts/export-tags.ts --out ~/.cache/tmp/p9-accept-16f05e83/tags-rebuilt.json -> exit 0, 800 packages (250 injected), 300 objectives in the key",
+    "cmp -s content/primary/tags.json <scratch>/tags-rebuilt.json -> exit 1; cmp -l | wc -l -> 35; diff | grep -E '^[0-9]' -> 3c3 and 15,17c15,17",
+    "python3 -I - content/primary/tags.json <scratch>/tags-rebuilt.json content/primary (read-only heredoc) -> packages=800, rebuilt_entries_with_new=0, packages_equal=True, objectiveKey_equal=True, vocab_graph_equal=False, package_files_with_db_new=0",
+    "git -C ../mastery-advantage show 1e10cf9:<vocabulary graph file> | sha256sum | cut -c1-16 -> 4fee1cd407d86dd6; sha256sum of the current file -> 935122da7cbc949e",
+    "grep -c -P '[\\x{0E00}-\\x{0E7F}]' on tag-export.ts and the test file -> 0 and 0; grep -c 'measure/tracks' on the test file -> 0",
+    "sed -n 70,100p contracts.ts; sed -n 145,182p backfill.ts (monorepo, read-only) -> strict new schema and consumer indexing",
+    "git status --porcelain --untracked-files=no; git status --porcelain -- content; git branch -r --contains 16f05e83 -> same 4 tracked files as at the start; 0 content lines; no remote branch",
+    "rm -r, rm, rmdir, truncate on ~/.cache/tmp/p9-accept-16f05e83 -> denied by the shell rules (one file remains)"
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/phase-acceptance-p9-16f05e83.json",
+    "measure/runs/primary_injector_20261001/phase-acceptance-p9-16f05e83.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "dashboard/lib/lesson-package/tag-export.ts:137-142 emits the strict three-map block that contracts.ts:82-91 accepts, and the 800 rebuilt packages and the objectiveKey equal the committed file."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The 6 rows run real exporter functions and the Green red-rerun log shows T9-1, T9-2, T9-3, T9-6 failing at ae0243c4, but T9-5 uses one fixed generatedAt (test lines 124-137, F1) and T9-6 lacks min(1) (F2)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show --name-only on the five Phase 9 commits lists only tag-export.ts and tag-export-new-ids.test.ts, and the diff of tags.json from a6a5ca76 to HEAD lists 0 files."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every gate has a command and an exit code and all 21 Phase 9 evidence files are tracked, but the mutant record holds name-filtered single-row runs (F5) and this role did not re-run the matrix."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "volcengine-agent-plan/glm-5.4#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Review A PASS at 99ec37d6 holds: its 6 of 6, tsc exit 0, ESLint exit 0, the strict contract shape, F1 (test lines 124-137), and F2 (test lines 142-147) reproduce here, and the audited files are byte-equal at HEAD; I did not re-run its mutant matrix."
+    }
+  ]
+}
