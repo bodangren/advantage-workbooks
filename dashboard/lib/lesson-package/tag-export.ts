@@ -40,10 +40,18 @@ export interface GraphRelease {
 
 export type QuestionType = 'mcq' | 'saq' | 'laq';
 
-/** The database rows of one target: the article row and the question rows by package id. */
+/** The legacy database rows: the article row and the merged question rows by package id. */
 export interface TagExportTargetIds {
     articleId: string;
     questions: Record<string, string>;
+}
+
+/** The new database rows: the article row and one map per question class, keyed by package id. */
+export interface TagExportNewTargetIds {
+    articleId: string;
+    mcq: Record<string, string>;
+    saq: Record<string, string>;
+    laq: Record<string, string>;
 }
 
 export interface TagExportEntry {
@@ -57,9 +65,9 @@ export interface TagExportEntry {
     legacy: TagExportTargetIds | null;
     /**
      * The new rows after the injection; absent before it. The monorepo backfill (PR #25) accepts this
-     * block as it stands: only the article id and the merged question map, with no other target fields.
+     * block as it stands: the article id and one map per question class, with no other target fields.
      */
-    new?: TagExportTargetIds;
+    new?: TagExportNewTargetIds;
     articleObjectives: { shortId: string; role: 'target' | 'supporting' }[];
     /** `glossaryWord`: the exact glossary form of a glossed node ("pets" for `pet`), when the glossary has it. */
     vocabulary: { word: string; glossaryWord?: string; pos: string; nodeId: string; role: 'glossed' | 'recycled' }[];
@@ -127,7 +135,9 @@ export function tagExportEntry(pkg: LessonPackage, keyIds: Set<string>, vocab: M
     const ids = pkg.db.legacy;
     const legacy = ids ? { articleId: ids.articleId, questions: { ...ids.mcq, ...ids.saq, ...ids.laq } } : null;
     const newIds = pkg.db.new;
-    const newTarget = newIds ? { articleId: newIds.articleId, questions: { ...newIds.mcq, ...newIds.saq, ...newIds.laq } } : undefined;
+    const newTarget = newIds
+        ? { articleId: newIds.articleId, mcq: { ...newIds.mcq }, saq: { ...newIds.saq }, laq: { ...newIds.laq } }
+        : undefined;
     const m = pkg.meta;
     return { entry: { key: m.key, book: m.book, lesson: m.lesson, title: m.title, role: m.role, level: m.raLevel, legacy, ...(newTarget ? { new: newTarget } : {}), articleObjectives, vocabulary, questions }, problems };
 }
