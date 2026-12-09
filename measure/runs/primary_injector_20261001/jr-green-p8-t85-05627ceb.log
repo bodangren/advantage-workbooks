@@ -1,0 +1,26 @@
+Task 8.5 (Green, docs and memory): approveBook debt, approval check, lesson.
+Session: Green · P8 T8.5 · primary_injector
+Route: deepseek/deepseek-flash#high (ra-quota pick green, run_id 9862).
+Track: primary_injector_20261001. Phase 8: Approval changes only the approval key.
+phase_base_sha: 9ba62b8747a4cbf9128c188098c63975adbbf8ae (ancestor of HEAD: yes).
+role_base_sha: 05627cebb79ef5cc339fb12e970a738b68093749 (equal to HEAD at start).
+Red contract: commit 9fbfc4a0 is inside the phase range and is unchanged. Green commit 579ddb04 is unchanged.
+
+This task changes documents only. It runs no test suite and no database write.
+Green role gate skipped: measure/gates.json is absent and other track tasks are open.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+task: 8.5
+track: primary_injector_20261001
+phase: Phase 8: Approval changes only the approval key
+phase_base_sha: 9ba62b8747a4cbf9128c188098c63975adbbf8ae
+role_base_sha: 05627cebb79ef5cc339fb12e970a738b68093749
+commits: docs 3cbf1032 (measure/tech-debt.md, measure/lessons-learned.md, test-strategy.md); plan and this log follow in the plan-evidence commit
+tests_run: none: docs only
+files_changed: measure/tech-debt.md, measure/lessons-learned.md, measure/tracks/primary_injector_20261001/test-strategy.md, measure/tracks/primary_injector_20261001/plan.md, measure/runs/primary_injector_20261001/jr-green-p8-t85-05627ceb.log
+plan_updates: Task 8.5 [~] then [x] with 3cbf103 and an Evidence line
+known_failures: none
+handoff: Phase 8 docs and memory are complete. tech-debt.md holds the resolved approveBook row (579ddb04; raw JSON read, approval key only, two-space indentation and trailing newline; Review A F6). test-strategy.md Phase 6 section 8 step 4 permits no non-approval change after Phase 8. lessons-learned.md holds the Phase 8 lesson (Review A F1). Both memory files are 50 lines and hold 0 Thai. Claims cite the accepted gates at d13d9c95: focused 10 tests, regressions 43, PROJECT_TESTS 267 files 4815 tests. Next: Phase 9.
+END_MEASURE_AGENT_RESULT
