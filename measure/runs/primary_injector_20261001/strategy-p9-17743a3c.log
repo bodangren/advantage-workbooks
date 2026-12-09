@@ -23,6 +23,8 @@ Phase base rule: after the final commit whose subject starts `measure(strategy):
 PM questions: none. Phase 9 requires no product decision. The Claude-only artifact check is specified because protected package data cannot be read by non-Claude roles.
 
 Validation: changed plan and strategy have zero Thai codepoints and `git diff --check` passes. No Vitest or tsc command ran because this role changed Measure documents only.
+Graph probe: tracked `graph.db` is dated 2026-11-30. `repo-graph stats` worked. `repo-graph inspect` for `buildTagExport` and `tagExportEntry` failed with `no such column: documentation`. I did not rebuild the tracked graph outside the closed Measure files. The contract facts came from the allowed exporter source, schema, and monorepo answer document.
+Build-graph checkpoint: `no-report-warranted`. Open and closed issue searches returned zero matches through the public GitHub search API. The stale graph may explain the inspect error, so this run does not establish a utility defect.
 
 MEASURE_AGENT_RESULT
 status: complete
