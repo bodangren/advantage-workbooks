@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: blocked
+track: primary_injector_20261001
+phase: Phase 9: Export the new database IDs for the monorepo backfill
+commits: ae0243c4 feat(tag-export): emit the db.new block in the tag export; this log and the Task 9.2 blocked note ship in the next plan commit
+tests_run: target __tests__/tag-export-new-ids.test.ts exit 0, 6 passed, 0 skipped; __tests__/lesson-package-tag-export.test.ts exit 0, 8 passed, 0 skipped; M9-1 to M9-9 each fail a mapped row in ~/.cache/tmp scratch copies (scratch removed); eslint tag-export.ts exit 0; PROJECT_CHECKS (tsc --noEmit) exit 2 with one error
+files_changed: dashboard/lib/lesson-package/tag-export.ts (commit ae0243c4); measure/tracks/primary_injector_20261001/plan.md (blocked note only, task stays [~]); measure/runs/primary_injector_20261001/jr-green-p9-t92-2ad8736a.log
+plan_updates: Task 9.2 stays [~] with a blocked note; no task flipped to [x]; no task flipped to [b]
+known_failures: dashboard/__tests__/tag-export-new-ids.test.ts(82,9) TS2739; the committed Red test assigns p.db.legacy = { articleId, mcq } and the LessonPackage type requires saq and laq; the same error is present at role base 2ad8736a in a clean copy and is the only tsc error after the fix
+handoff: Mid Red retry for Task 9.2. Add saq: {}, laq: {} to the p.db.legacy fixture at dashboard/__tests__/tag-export-new-ids.test.ts line 82, then rerun the target command. Then Green reruns the target, the allowed regression, ESLint, PROJECT_CHECKS, and M9-1 to M9-9, and writes the [x] evidence. Implementation commit ae0243c4 already passes T9-1 to T9-5.
+END_MEASURE_AGENT_RESULT
