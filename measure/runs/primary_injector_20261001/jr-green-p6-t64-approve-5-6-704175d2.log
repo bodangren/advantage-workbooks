@@ -1,0 +1,140 @@
+MEASURE_AGENT_RESULT
+status: blocked
+phase_base_sha: 1faaa80a5f75f78e1920489773d76be9ad091b25
+role_base_sha: 704175d28a731f4a27333a4fecc2dfea48fd26e3
+final_head: 704175d28a731f4a27333a4fecc2dfea48fd26e3
+red_change: 5dac9f07 is in phase_base_sha..HEAD; targeted command rerun exited 0 (2 files, 31 tests passed).
+level5_page_sha256: 0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b
+level5_rebuild_cmp_exit: 0
+level5_approveBook: quest-5 approved=14 skipped=0; bank-5 approved=36 skipped=0
+level5_checks: files=50 outside=0; equal=0 different=50; approved_parts=300; approved_today=300; db_unchanged=50; tags_unchanged=1; numstat_outside=0
+level5_deviation: all 50 files differed from base outside approval after approveBook; restored all 50 with git checkout -- explicit paths; no package commit.
+level5_plan: Task 6.4 remains [~]; no plan evidence commit.
+level6: not started.
+initial_attempt: first approveBook call ran from repository root and returned approved=0 skipped=0; it wrote no package files. Corrected by running from dashboard.
+new_files: none in repository except this log.
+no database write, no injector run, no push.
+handoff: stop for an implementation diagnosis of the metadata change; do not commit approvals until section 8 checks pass.
+facts changed: none.
+END_MEASURE_AGENT_RESULT
+
+Diagnosis
+- Scratch reproduction: quest-5/l01 and bank-5/b001 each approved=1 skipped=0; no repository package files were changed.
+- Sample structural comparison after removing approval from both sides: quest-5/l01 meta.program added, string len 7; bank-5/b001 meta.program added, string len 7. Both have nonapproval_equal=false.
+- Aggregate after approving all 50 packages in scratch: meta.program added in 50 packages. No other differing path. Protected string leaves under thai, glossary, text, questions: added=0 removed=0 changed=0.
+- The earlier check was correct: it compared current JSON to HEAD JSON after removing approval on both sides, using parsed objects. It did not compare key order or raw bytes.
+- Cause: approvePart parses with LessonPackageSchema, changes approval, then writes the entire parsed LessonPackage. PackageMetaSchema defaults missing meta.program to primary, so serialization adds meta.program outside approval. It does not set updatedAt or approval history.
+- Formatting: all 50 files are byte-different; parsed full objects differ because approval changed; nonapproval parsed objects differ. Sample base and new indent are both 2 spaces; key order is unchanged; both have a trailing newline. Formatting alone does not explain the mismatch.
+- Assessment: harmless schema normalization of the default primary program; no Thai, glossary, text, or questions string changed. The section 8 check still correctly detects a non-approval JSON write.
+- Proposal: (b) fix approvePart/approveBook in a Red/Green pair to persist only the approval change while retaining schema validation. Keep the section 8 equality rule.
+- Scratch aggregate approval: quest-5 approved=14 skipped=0; bank-5 approved=36 skipped=0. No database write, injector run, or push.
+- Final repo content status: empty. Task 6.4 remains [~]. Facts changed: none.
+
+Orchestrator decision 2026-12-09: amended section 8 step 4 to allow only meta.program added as primary in new approved packages, absent in base. Keep approveBook unchanged; record debt.
+WROTE /home/daniebo/.cache/tmp/green-p6-t64/level-5-rebuild/2026-12-08-primary-level-5-thai-check-rev1.html sha256=0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b bytes=553764
+PAGE level=5 books=2 packages=50 rows=2267 gaps=0 chars=216716
+level5_cmp_exit=0
+approved=14 skipped=0
+approved=36 skipped=0
+files=50 outside=0
+equal=50 different=0 meta_program_added=50 meta_program_value_primary=50
+approved_parts=300 approved_today=300 db_unchanged=50 tags_unchanged=1 numstat_outside=0
+WROTE /home/daniebo/.cache/tmp/green-p6-t64/level-5-rebuild-after/2026-12-08-primary-level-5-thai-check-rev1.html sha256=0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b bytes=553764
+PAGE level=5 books=2 packages=50 rows=2267 gaps=0 chars=216716
+level5_post_approval_cmp_exit=0
+[master df400294] content(primary): level 5 approved after Daniel's Thai word
+ 50 files changed, 650 insertions(+), 300 deletions(-)
+df40029462b8ac64127215fe0d1c7cbb149a6a6b
+
+Level 5
+status: partial
+page_sha256=0feb571d3fce102284765e8ae4cbaa0e57e4e796e20724e97f4e26a35bb2e37b
+cmp_before_exit=0 cmp_after_exit=0
+approved_books=quest-5,bank-5 approved=50 skipped=0
+checks: files=50 outside=0 equal=50 different=0 meta_program_added=50 meta_program_value_primary=50 approved_parts=300 approved_today=300 db_unchanged=50 tags_unchanged=1 numstat_outside=0
+package_commit=df40029462b8ac64127215fe0d1c7cbb149a6a6b
+plan_evidence_commit=bc69645d182f3112c76f91ef7b5e8a86d5911590
+Daniel_task=c1JrMlVROHk3OU15WGNIaA
+[master bc69645d] measure(plan): level 5 Thai approval recorded (track_id: primary_injector_20261001)
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+bc69645d182f3112c76f91ef7b5e8a86d5911590
+WROTE /home/daniebo/.cache/tmp/green-p6-t64/level-6-rebuild/2026-12-08-primary-level-6-thai-check-rev1.html sha256=8768de6b6a436f4bfecda6728195a40d0ee5394a2113d05d7a33fb5a7db6c940 bytes=1190693
+PAGE level=6 books=3 packages=100 rows=4735 gaps=0 chars=472974
+level6_cmp_exit=0
+approved=14 skipped=0
+approved=14 skipped=0
+approved=70 skipped=2
+skip_id=b025 reason=text: checks fail: text
+skip_id=b035 reason=text: checks fail: text
+
+Level 6
+status: blocked
+page_sha256=8768de6b6a436f4bfecda6728195a40d0ee5394a2113d05d7a33fb5a7db6c940
+cmp_before_exit=0
+approved_books=quest-6.1:14/0,quest-6.2:14/0,bank-6:70/2
+bank-6_skipped=b025,b035 reason=text checks fail
+checks: stopped at approveBook count mismatch; amended step 4 not run
+restored=98 package files; content status empty
+Task_6.5b remains [~]; no level-6 package commit or plan evidence commit
+level_7: not started because level 6 stopped
+no database write, injector run, or push
+Facts changed: none.
+
+Diagnosis bank-6
+- b025 and b035 fail text rule gloss-in-text: value=11 of 12, target=all; one glossary word is not found. Offending ASCII words: b025=arm, b035=mix.
+- Readiness uses PART_CHECKS.text=[schema,text]. checkPackage marks text failed when any checkLesson rule fails. gloss-in-text requires every glossed word to occur under vocabulary-index matching.
+- Read-only readiness scope: 550 total; 493 ready, 50 already approved, 7 not ready. No write was performed.
+- Not ready by book: bank-6= b025[gloss-in-text],b035[gloss-in-text]; adventure-7.2= l07[starters],l14[gloss-in-text]; adventure-8.3= l09[gloss-in-text,recycle-list]; bank-8= b084[gloss-in-text]; bank-9= b048[gloss-above]. Other books ready: quest-6.1=14, quest-6.2=14, adventure-7.1=14, bank-7=72, adventure-8.1=14, adventure-8.2=14, adventure-9.1=14, adventure-9.2=14, adventure-9.3=14. Quest-5=14 and bank-5=36 already approved.
+- Other failure values: adventure-7.2/l07 starters=94.0%, target=95% or more; l14 gloss-in-text=11 of 12, missing mix. adventure-8.3/l09 gloss-in-text=11 of 12, missing mix; recycle-list=6 of 7, missing mix. bank-8/b084 gloss-in-text=11 of 12, missing mix. bank-9/b048 gloss-above=1, target=0, word=counter.
+- Text profile thresholds in text-profile/check.ts last changed 2026-10-06. vocabulary.ts and text.ts last changed 2026-10-06. checks.ts last changed 2026-11-27 for the Reading question-bank check; Primary meta.program defaults to primary, so that Reading-only branch does not apply.
+- Graph input history: 1e10cf9 on 2026-10-06; B2 graph release 7ec4fa2 on 2026-11-29. Matrix on the Oct 7 package snapshot: both packages pass with the Oct graph and fail with the current graph. Current packages show the same matrix.
+- Matching changed: old graph lemmaOf(arms)=arm and lemmaOf(mixed)=mix; current graph lemmaOf(arms)=arms and lemmaOf(mixed)=mixed. The current forms no longer match glossary roots arm and mix in the English passages.
+- Package history: both last content commit a9d2645e on 2026-10-07; later commit d858bf1c on 2026-12-08 adds only meta.replaces to each package. No text, glossary, or Thai path changed.
+- Earlier evidence: levels_5_9 plan says all 550 were checked with 0 FAIL on 2026-10-20; bank-6 reports 72 drafts and 0 FAIL. Phase 5 newRows checks cover injection-row readiness, not this text-profile approval gate. The old-graph matrix is consistent with the earlier 0 FAIL result.
+- Write gate: approvalRefusal checks approval.lesson.status only and refuses a draft before opening the database connection. The current failures prevent approval and therefore block a real write. The injector does not rerun the text check after approval.
+- Override: no explicit override path exists in approveBook/approvePart or the approval routes. new-run allowDraft is library-only and is not a real-write override. An override would need an explicit recorded authorization, package ids, failed rule ids, reason, date, and a guarded approval path; none was used.
+- Proposal: content correction requires one missing glossary occurrence per b025/b035 and a Claude role for any Thai-bearing edits. A code fix should test vocabulary matching across the graph release, then preserve the all-glossed-words rule. No content file was edited.
+- Final content status: empty. Task 6.5b remains [~]. Level 7 remains queued and not started. Facts changed: none.
+WROTE /home/daniebo/.cache/tmp/green-p6-t64/level-6-rebuild-decision/2026-12-08-primary-level-6-thai-check-rev1.html sha256=8768de6b6a436f4bfecda6728195a40d0ee5394a2113d05d7a33fb5a7db6c940 bytes=1190693
+PAGE level=6 books=3 packages=100 rows=4735 gaps=0 chars=472974
+level6_cmp_before_exit=0
+approved=14 skipped=0
+approved=14 skipped=0
+approved=70 skipped=2
+skip_id=b025 reason=text: checks fail: text
+skip_id=b035 reason=text: checks fail: text
+approved=2 skipped=0
+files=100 outside=0
+equal=100 different=0 meta_program_added=100 meta_program_value_primary=100
+approved_parts=600 approved_today=600 db_unchanged=100 tags_unchanged=1 numstat_outside=0
+WROTE /home/daniebo/.cache/tmp/green-p6-t64/level-6-rebuild-after/2026-12-08-primary-level-6-thai-check-rev1.html sha256=8768de6b6a436f4bfecda6728195a40d0ee5394a2113d05d7a33fb5a7db6c940 bytes=1190693
+PAGE level=6 books=3 packages=100 rows=4735 gaps=0 chars=472974
+level6_cmp_after_exit=0
+[master a5c48fff] content(primary): level 6 approved after Daniel\x27s Thai word
+ 100 files changed, 1300 insertions(+), 600 deletions(-)
+a5c48fffe2e1dbc4b2a9c6b4e612fdee43af1c2f
+
+Decision and pin verification
+- Revision 1e10cf9edb126397e4a60d49478f8dfb2c53799f; graph SHA-256 4fee1cd407d86dd6c959d107e325d4918acad17984b1f23c312f76059dca3f8c; bytes=13884176; scratch path /home/daniebo/.cache/tmp/green-p6-t64/graph-2026-10-06.json.
+- MASTERY_VOCAB_GRAPH selects the graph through checkContextFor; approval routes use checkContextFor. The pinned readiness run passed all 7 previously blocked packages.
+- Readiness compare: ready_under_both=543; ready_only_pin=7; not_ready_pin=0; current_ready=543; pin_ready=550. All seven non-ready current-graph packages pass under the pin.
+
+Level 6 complete
+status: partial
+page_sha256=8768de6b6a436f4bfecda6728195a40d0ee5394a2113d05d7a33fb5a7db6c940
+cmp_before_exit=0 cmp_after_exit=0
+current_graph_approve: quest-6.1=14/0 quest-6.2=14/0 bank-6=70/2 skipped=b025,b035
+pinned_graph_approve: bank-6=2/0; the other 70 were already approved
+checks: files=100 outside=0 equal=100 different=0 meta_program_added=100 meta_program_value_primary=100 approved_parts=600 approved_today=600 db_unchanged=100 tags_unchanged=1 numstat_outside=0
+package_commit=a5c48fffe2e1dbc4b2a9c6b4e612fdee43af1c2f
+commit_subject_deviation: literal backslash-x27 replaced the apostrophe in the subject. No amend or reset was used.
+Daniel_task=ZjFWMElkbGpzdlM1dkRBMA
+graph_pin_b025_b035=1e10cf9edb126397e4a60d49478f8dfb2c53799f 4fee1cd407d86dd6c959d107e325d4918acad17984b1f23c312f76059dca3f8c
+level7: queued; not started
+no database write, injector run, or push
+
+Level 6 plan evidence
+status: complete for assigned levels 5 and 6
+Task_6.5b evidence: approved_books=quest-6.1,quest-6.2,bank-6 approved=100 skipped=0 page_sha256=8768de6b6a436f4bfecda6728195a40d0ee5394a2113d05d7a33fb5a7db6c940 task=ZjFWMElkbGpzdlM1dkRBMA; package_commit=a5c48fffe2e1dbc4b2a9c6b4e612fdee43af1c2f.
+Plan_commit=this commit; Level 6 plan also records the pin, the Phase 5 approval note, and Task 6.6b Task id.
+Level 7: queued; not started yet.
