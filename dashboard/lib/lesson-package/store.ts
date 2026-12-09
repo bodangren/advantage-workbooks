@@ -137,13 +137,35 @@ export function readPackageFile(root: string, book: string, lesson: string): unk
     return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
-/** Writes a temporary file and renames it, so a stopped job leaves the old or the new package, never half. */
-const write = (file: string, pkg: LessonPackage) => {
+/**
+ * Writes a temporary file and renames it, so a stopped job leaves the old or the new package, never
+ * half. The value is written as it is, so an approval write keeps every other stored key.
+ */
+const write = (file: string, pkg: unknown) => {
     const tmp = `${file}.${process.pid}.tmp`;
     fs.writeFileSync(tmp, `${JSON.stringify(pkg, null, 2)}\n`);
     fs.renameSync(tmp, file);
 };
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+/**
+ * Sets one approval part on the stored JSON object. The other parts keep their stored order, dates,
+ * and any other value; only the top-level `approval` key changes.
+ * @param raw The JSON object as read from disk.
+ * @param pkg The parsed package, used only when the stored object has no approval object.
+ * @param part The part to approve.
+ * @param date The approval date (YYYY-MM-DD).
+ */
+function setStoredApproval(raw: unknown, pkg: LessonPackage, part: ApprovalPart, date: string): void {
+    const stored = raw as Record<string, unknown>;
+    const approval = stored.approval;
+    const next = { status: 'approved', date };
+    if (approval && typeof approval === 'object' && !Array.isArray(approval)) {
+        (approval as Record<string, unknown>)[part] = next;
+        return;
+    }
+    stored.approval = { ...(pkg.approval as unknown as Record<string, unknown>), [part]: next };
+}
 
 /**
  * Saves an edited package. The database ids and the old translations always come from the file on
@@ -220,7 +242,8 @@ export function approvePart(root: string, book: string, lesson: string, part: Ap
         }
     }
     pkg.approval[part] = { status: 'approved', date };
-    write(packagePath(root, book, lesson), pkg);
+    setStoredApproval(raw, pkg, part, date);
+    write(packagePath(root, book, lesson), raw);
     return pkg;
 }
 
