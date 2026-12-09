@@ -814,6 +814,25 @@ Closed files: `dashboard/lib/lesson-package/store.ts`, new `dashboard/__tests__/
 
 Tests build synthetic ASCII packages inside `approve-only-approval.test.ts` and use temporary folders. They do not read `content/`, `docs/content-plans/data/`, the shared fixture, or `checks.ts`. They use a fixed date and synthetic check context. Filesystem behavior uses real temporary files; no filesystem mock replaces the write.
 
+#### Check context for the Phase 8 tests
+
+Mock `../lib/lesson-package/checks` with `vi.mock`. Keep the real exports with `{ ...actual }`, including `schemaFailure`, and replace only `checkPackage`. The store import line names `checkPackage` and `schemaFailure` as runtime imports; its other imports from this module are types.
+
+```ts
+vi.mock('../lib/lesson-package/checks', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../lib/lesson-package/checks')>();
+  return { ...actual, checkPackage: vi.fn((_pkg, _ctx) => reportFor(failingIds)) };
+});
+```
+
+The mock `checkPackage` returns a `PackageReport` with `lesson`, `title`, and `checks`. Include one check for every `PART_CHECKS` id: `schema`, `text`, `thai`, `glossary`, `bank-size`, `mcq-answer`, `mcq-evidence`, `bank-unique`, `print-set`, `activities`, `tags`, `reading-bank`, and `images`. Set each status to `pass`, except the skip-row variant, where `text` is `fail`. Pass a minimal object cast to `PackageCheckContext`, such as `{ index: {} as never, prior: [] } as PackageCheckContext`.
+
+The skip rule and graph pin are not under test. The skip row proves only that a failed `text` check still skips approval and leaves the package bytes unchanged. The mock prevents the test from requiring a `VocabularyIndex` or loading real Mastery graph data.
+
+Build each package from `schema.ts` types and make it valid for `LessonPackageSchema`. Set all six approval parts to `draft`. Use `images: []`. Give `audio.article` a temporary relative file path, write that file, and provide a non-empty `audio.sentences` list. Use ASCII-only values.
+
+Use the package without `meta.program` for A1 and the package with a non-default `meta.program` for A2. Use either valid variant for A3, A4, A6, A8, and A9. Use the failing-`text` variant for A5. `LessonPackageSchema` uses ordinary `z.object` schemas, which strip unknown keys. For A7, first parse a valid package, then add a top-level sentinel key to the raw JSON fixture before writing it. Approve that file and assert the sentinel survives in the output.
+
 | Row | Proof | Falsification condition |
 |---|---|---|
 | A1 | Approve a package without `meta.program`. | `meta.program` appears in the output. |
@@ -822,10 +841,10 @@ Tests build synthetic ASCII packages inside `approve-only-approval.test.ts` and 
 | A4 | Assert all six approval parts have the expected status; changed parts have the supplied date and already-approved parts retain their dates. | Any part or date differs. |
 | A5 | A not-ready package is skipped and byte-equal. | It is written, approved, or omitted from `skipped`. |
 | A6 | Approve twice; compare bytes after both calls. | The second call changes bytes. |
-| A7 | Deep-compare every non-approval key, including an unknown sentinel key. | Any key is added, dropped, or changed. |
+| A7 | Deep-compare every non-approval key; a raw fixture adds a top-level sentinel after schema parsing. | Any key is added, dropped, or changed. |
 | A8 | Check approve-all API result and review-page use of `approved` and `skipped`. | Result fields or page contract change. |
 | A9 | Force rename failure; assert an error and unchanged original bytes. | The original changes or disappears. |
-| A10 | Static/import checks for network and environment reads; preserve graph-pin selection. | A network call, extra environment read, or altered pin path appears. |
+| A10 | Static/import checks find no network call or new environment read. The mock keeps vocabulary-graph access outside this test. | A network call or extra environment read appears. |
 
 Rows A1-A7 and A9 are live filesystem behavior on synthetic files. A8 is a caller-contract test. A10 is an artifact test. None proves the real package set. The next Phase 6 section 8 approval compare remains the real-data proof; a separate real-file run is not needed.
 
@@ -843,7 +862,7 @@ Apply each mutant to a scratch copy, run the named row, require failure, and res
 | O-M6 | Write a package that readiness skips. | A5 |
 | O-M7 | Change a different part's existing approval date. | A4 |
 | O-M8 | Change the approve-all result shape. | A8 |
-| O-M9 | Bypass or replace existing graph-pin readiness selection. | A10 |
+| O-M9 | Ignore the mocked failing check and approve the skip-row package. | A5 |
 | O-M10 | Leave the original changed after rename failure. | A9 |
 
 ### 5. Anti-pattern coverage

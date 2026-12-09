@@ -322,7 +322,7 @@ Tests use synthetic ASCII packages built inside `approve-only-approval.test.ts` 
 | A7 | Every non-approval key is deep-equal, including an unknown sentinel key. | Any key is added, dropped, or changed. |
 | A8 | Existing API route returns the same `approved` and `skipped` shape; the review page reads those fields. | The route shape changes or the page field contract drifts. |
 | A9 | Injected rename failure throws and leaves original bytes unchanged. | The source file changes or disappears. |
-| A10 | Static/import proof: no network and no new environment reads; graph-pin readiness selection remains unchanged. | A network call or another environment read is introduced. |
+| A10 | Static/import proof: no network and no new environment reads. The graph pin is not tested. | A network call or another environment read is introduced. |
 
 `approve-only-approval.test.ts` is live behavior proof on temporary files. Route and review-page checks are caller-contract tests, not browser review. The next Phase 6 section 8 approval check is the real-package proof; no separate real-file run is needed for this code phase.
 
@@ -340,7 +340,7 @@ Each mutant must make its named row fail in a scratch copy:
 | O-M6 | Write a package that readiness skips. | A5 |
 | O-M7 | Change a different part's existing approval date. | A4 |
 | O-M8 | Change the approve-all result shape. | A8 |
-| O-M9 | Replace or bypass the existing graph-pin check. | A10 |
+| O-M9 | Ignore the mocked failing check and approve the skip-row package. | A5 |
 | O-M10 | Leave a changed file after rename failure. | A9 |
 
 | Class | Phase 8 defense and falsification |
@@ -375,7 +375,7 @@ PROJECT_CHECKS='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Deskt
 
 **Tasks**
 
-- [ ] Task 8.1 (Red): add `dashboard/__tests__/approve-only-approval.test.ts` with rows A1-A10 and ASCII-only temporary packages. Targeted Red command: `RED_TEST_COMMAND` above. Done when the file exits 1 because every intended Red row fails, all tests run with zero skips, ESLint passes, and only this new test file is added.
+- [~] Task 8.1 (Red): add `dashboard/__tests__/approve-only-approval.test.ts` with rows A1-A10 and ASCII-only temporary packages. Targeted Red command: `RED_TEST_COMMAND` above. Done when the file exits 1 because every intended Red row fails, all tests run with zero skips, ESLint passes, and only this new test file is added.
 - [ ] Task 8.2 (Green): implement raw-object approval writes in `dashboard/lib/lesson-package/store.ts`; change `files.ts` only if Red evidence requires it. Targeted Green command: `GREEN_TEST_COMMAND` above. Done when the focused tests, `REGRESSION_TESTS`, ESLint, and `PROJECT_CHECKS` pass with zero skips, and O-M1 to O-M10 each fail its mapped row in a scratch copy.
 - [ ] Task 8.3 (Review): one review by a family other than Red and Green. Done when the review result records no blocker for a wrong written file, changed non-approval key, or wrong readiness skip; other findings are recorded as nonblocking.
 - [ ] Task 8.4 (Acceptance): run focused tests, `REGRESSION_TESTS`, `PROJECT_TESTS`, ESLint, and `PROJECT_CHECKS`. Done when all gates pass, the phase diff stays within the closed list, the new test has zero Thai and zero `measure/tracks` references, and all aggregate failures are either absent or proven at the clean immutable base.
