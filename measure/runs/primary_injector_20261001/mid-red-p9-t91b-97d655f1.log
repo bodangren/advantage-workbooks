@@ -1,12 +1,12 @@
 MEASURE_AGENT_RESULT
 role: measure-mid-red
-status: in_progress
+status: pass
 track: primary_injector_20261001
 phase: Phase 9: Export the new database IDs for the monorepo backfill
-commits: pending
-tests_run: pending
-files_changed: measure/tracks/primary_injector_20261001/plan.md; measure/runs/primary_injector_20261001/mid-red-p9-t91b-97d655f1.log
-plan_updates: Task 9.1b marked [~] before test edits
-known_failures: pending
-handoff: pending
+commits: eca11494; 4fb7ebbf; plan-evidence commit pending
+tests_run: heavy-run target __tests__/tag-export-new-ids.test.ts exit 1, 6 tests run, 4 failed (T9-1, T9-2, T9-3, T9-6), 2 passed (T9-4, T9-5), 0 skipped; ESLint exit 0; heavy-run tsc --noEmit exit 0; role-gate exit 0 (PASS: mid-red gate passed)
+files_changed: dashboard/__tests__/tag-export-new-ids.test.ts; measure/tracks/primary_injector_20261001/plan.md; measure/runs/primary_injector_20261001/mid-red-p9-t91b-97d655f1.log
+plan_updates: Task 9.1b marked [~] before test edits, then [x] with test commit 4fb7ebb and exact command evidence
+known_failures: T9-1, T9-2, T9-3, and T9-6 fail because committed exporter emits articleId plus merged questions instead of strict mcq/saq/laq maps
+handoff: Green task 9.2b must implement three class maps; don't export real tags.json before package db.new writes. Facts changed: none.
 END_MEASURE_AGENT_RESULT
