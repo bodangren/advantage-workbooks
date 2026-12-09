@@ -1,0 +1,29 @@
+MEASURE_AGENT_RESULT
+status: complete
+role: measure-mid-red
+track: primary_injector_20261001
+phase: Phase 8: Approval changes only the approval key
+baseline_sha: 9ba62b8747a4cbf9128c188098c63975adbbf8ae
+phase_base_sha: 9ba62b8747a4cbf9128c188098c63975adbbf8ae
+role_base_sha: d2e92f1030959efd4333143ab5554dd9e621492b
+head_at_test_commit: 9fbfc4a0
+commits:
+  - 9fbfc4a0 test(approval): Red for approval that changes only the approval key (track_id: primary_injector_20261001)
+  - plan/evidence commit: measure(plan): Task 8.1 Red evidence (track_id: primary_injector_20261001)
+tests:
+  - RED_TEST_COMMAND: exit 1; 10 tests, 3 failed, 7 passed, 0 skipped.
+  - Expected Red rows: A1 (O-M1, O-M2), A3 (O-M3, O-M5), A7 (O-M1, O-M4).
+  - Already-satisfied rows at role_base_sha: A2, A4, A5 (O-M6, O-M9), A6, A8 (O-M8), A9 (O-M10), A10.
+  - Scratch proof: minimal raw-object approval fix in /home/daniebo/.cache/tmp/approve-only-approval-red-DV9qsw; 10 tests passed, 0 failed, 0 skipped. Scratch removed.
+  - ESLint on dashboard/__tests__/approve-only-approval.test.ts: exit 0.
+  - ASCII and prohibited-path scan: pass; git diff --check: pass.
+  - Red commit staged path list: dashboard/__tests__/approve-only-approval.test.ts only.
+files:
+  - dashboard/__tests__/approve-only-approval.test.ts
+  - measure/tracks/primary_injector_20261001/plan.md
+  - measure/runs/primary_injector_20261001/mid-red-p8-t81-d2e92f10.log
+remaining failures: none beyond the expected Red assertions in A1, A3, and A7.
+deviations:
+  - A2, A4, A5, A6, A8, A9, and A10 pass on the immutable role base. They remain contract guards and are recorded as already satisfied rather than forced into false Red failures.
+  - The strategy names no mutant for A2, A6, or A10. No additional mutant names were invented.
+facts_changed: none
