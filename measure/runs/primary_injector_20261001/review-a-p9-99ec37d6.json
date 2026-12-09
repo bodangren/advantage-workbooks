@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 9: Export the new database IDs for the monorepo backfill",
+  "baseline_sha": "a6a5ca76cd39e9ab8ff70510d6cb513a570c20e0",
+  "phase_base_sha": "a6a5ca76cd39e9ab8ff70510d6cb513a570c20e0",
+  "role_base_sha": "99ec37d6f3d161847a0d545d1f64c0b29230e134",
+  "audited_head_sha": "99ec37d6f3d161847a0d545d1f64c0b29230e134",
+  "status": "pass",
+  "summary": "Second review of Phase 9 at audited_head_sha 99ec37d6, which equals HEAD. The audit covers the exact range a6a5ca76..99ec37d6. The exporter now emits new: { articleId, mcq, saq, laq } from db.new. The real monorepo schema accepts the output. The bytes of an entry without db.new equal the bytes from the base exporter. The legacy block did not change. No blocking condition of Task 9.3 occurs. The targeted test passes 6 of 6, and each mutant M9-1 to M9-9 fails its mapped row. Five nonblocking findings record a row text that is not true for T9-5, a schema copy without a length limit, and record gaps.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] review-a: measure/tracks/primary_injector_20261001/test-strategy.md:1010 states that T9-5 changes clock or random values between calls. The test at dashboard/__tests__/tag-export-new-ids.test.ts:124-137 does not do this. It passes one fixed generatedAt and calls the exporter two times. Proof: in a scratch copy, a Date.now mutant (M9-8b) passed all 6 rows, and a Math.random mutant (M9-8a) failed T9-5. A time-dependent output can thus pass the row for the M9-8 class. Fix: change the system time between the two calls, or make the row text name the random case only",
+    "F2 [Nit] review-a: dashboard/__tests__/tag-export-new-ids.test.ts:142-147 copies the merged new schema without the min(1) limit on the map values. The merged schema has that limit at packages/domain/src/primary-mastery/contracts.ts:85-87. Proof: an entry with an empty map value fails the real schema with new.mcq.4-m too_small, and the local copy accepts it. dashboard/lib/lesson-package/schema.ts:229-231 also permits an empty string. Fix: add .min(1) to the three map values of the local copy",
+    "F3 [Nit] review-a: two records name two different immutable phase bases for Phase 9. The Green log measure/runs/primary_injector_20261001/jr-green-p9-t92b-d247d608.log names 97d655f1, and this review received a6a5ca76. Rationale: Task 9.4 accepts an aggregate failure only when the same test fails at the immutable phase base. Task 9.4 must name the one base that it uses",
+    "F4 [Nit] review-a: measure/tracks/primary_injector_20261001/plan.md:449-450 keeps the Task 9.2 evidence for the superseded shape new: { articleId, questions }, with 6 of 6 passed and a mutant claim. Only the note at plan.md:459-460 marks that evidence as historical. Rationale: Task 9.5 must not copy that line as current proof. Add a pointer to the correction on the Task 9.2 line",
+    "F5 [Nit] review-a: the Green mutant logs run one row each with a test-name filter (1 failed, 5 skipped), and the record green-9-2-mutants-b4266947.txt holds no patch for each mutant. Rationale: a reader cannot apply the same mutants again. My full matrix in this review covers the gap: every mutant fails its mapped row when all 6 rows run"
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD equals 99ec37d6f3d161847a0d545d1f64c0b29230e134 at the start and at the end of the audit. phase_base_sha, role_base_sha and audited_head_sha are present. The audit covers the exact range a6a5ca76..99ec37d6",
+    "Phase 9 code commits in the range: e70cb146 (Red test, added), 34689c80 (test fixture type fix), ae0243c4 (first exporter), 4fb7ebbf (test rows for the three maps, one file, 77 added and 24 removed lines) and b4266947 (exporter, one file, 14 added and 4 removed lines)",
+    "Out of scope in the same range under the same track id: 579ddb04 (Phase 8 store.ts fix), ef935d41 and 6ed2cfee (content approvals for levels 8 and 9), and the measure plan, log and run commits. This audit did not open the content files. The other dashboard changes in the range are dashboard/lib/lesson-package/store.ts from 579ddb04",
+    "Exporter at HEAD: dashboard/lib/lesson-package/tag-export.ts:137-140 reads pkg.db.new and builds { articleId, mcq, saq, laq } with a copy of each class map. Line 142 adds the key only when the block exists. The legacy block at line 135-136 is the same code as at the base. The entry key order is key, book, lesson, title, role, level, legacy, new, articleObjectives, vocabulary, questions",
+    "Merged contract: /home/daniebo/Desktop/reading-advantage-monorepo/packages/domain/src/primary-mastery/contracts.ts:82-91 defines new as a strict object with articleId (uuid), mcq, saq and laq (records of strings with min(1)), nullable and optional. The last change of that file is commit f2a91d125, and c9abcf7dd is an ancestor of the monorepo HEAD fe64f124. backfill.ts:177 reads pkg.new?.[type][question.id], and backfill.ts:151-156 reads pkg.new.articleId",
+    "Contract check (a): a scratch script built the export from 5 synthetic packages at HEAD and parsed it with the real tagsExportSchema and tagsPackageSchema in the monorepo checkout. Result: PARSE_OK for the whole file and for each of the 5 entries (no db, legacy only, both blocks, new only, all maps empty)",
+    "Negative controls for the contract check: an entry with the old shape new: { articleId, questions } fails with new.mcq, new.saq, new.laq invalid_type and new unrecognized_keys. An extra key in new fails with unrecognized_keys. An empty map value fails with too_small. A non-uuid articleId fails with invalid_string. The check is not vacuous",
+    "Byte check (d): the base exporter (a6a5ca76) and the HEAD exporter give the same JSON for an entry with no db block (293 characters each) and for a legacy-only entry (400 characters each). Neither entry has a new key. The whole file of the two entries is identical (1521 characters each), in the format of dashboard/scripts/export-tags.ts",
+    "The exporter copies only articleId, mcq, saq and laq from db.new. A db.new with flashcardId, contentHash and injectedAt produces a new block with the four keys only. Two exports of the same package are identical, and the input package does not change",
+    "T9-6 (b): dashboard/__tests__/tag-export-new-ids.test.ts:139-187 calls the real tagExportEntry two times and parses its output with a local strict schema. The row fails on an invalid UUID and on an extra key",
+    "Mutant matrix (c): I wrote 13 mutant copies of the HEAD exporter and ran the committed test file on each with all 6 rows active. M9-1 fails T9-1, T9-2, T9-3 and T9-6. M9-2 fails the same four rows. M9-3 (swapped maps) fails T9-1, T9-2 and T9-6. M9-3b (merged questions map) fails T9-1, T9-2, T9-3 and T9-6. M9-4 and M9-5 fail T9-3 only. M9-6 (new null), M9-6b (new empty object) and M9-7 (reversed package order) fail T9-4 only. M9-8a (Math.random in generatedAt) fails T9-5 only. M9-8b (Date.now in generatedAt) passes all 6 rows. M9-9a (invalid UUID) and M9-9b (extra key) fail T9-1, T9-2, T9-3 and T9-6. Every mapped row of the strategy table fails for M9-1 to M9-9",
+    "Green mutant record (c): green-9-2-mutants-b4266947.txt lists M9-1 to T9-1, M9-2 and M9-3 to T9-2, M9-4 and M9-5 to T9-3, M9-6 and M9-7 to T9-4, M9-8 to T9-5, and M9-9 to T9-6, each with exit 1. The nine M9 logs agree with the table, and the mapping agrees with test-strategy.md:1018-1028 and with my matrix",
+    "Red evidence of Task 9.1b: the exporter of ae0243c4 with the committed test fails T9-1, T9-2, T9-3 and T9-6 and passes T9-4 and T9-5. This reproduces plan.md:452 and mid-red-p9-t91b-97d655f1.log",
+    "Green evidence of Task 9.2b: jr-green-p9-t92b-d247d608-target.txt shows 6 passed, and the regression file shows 10 passed over 2 files. These logs agree with plan.md:454. The role gate in that record exits 1 and the record states the cause: GREEN_TEST_COMMAND is unset and the phase has open tasks. No named gate failed",
+    "Gates that I ran: heavy-run.sh with the target file gives 1 file and 6 passed, exit 0. heavy-run.sh with npx tsc --noEmit gives TSC_EXIT=0 (e). ESLint on the two closed files exits 0",
+    "Callers (e): dashboard/scripts/export-tags.ts:74 calls buildTagExport, and four test files call tagExportEntry or buildTagExport. The type check passes with the new optional field, so no caller needs a change. The repo-graph callers command returned no match for the function, so the source search supplied the caller list",
+    "The dry run of the injector does not store db.new: dashboard/scripts/inject-lessons.ts prints and continues before recordInjection, so the dry-run id does not reach the export",
+    "First review findings: F1 and F2 are resolved by b4266947 and 4fb7ebbf. F3 is resolved by the strategy commits 6666d2fb and 97d655f1. F4 and F5 are resolved by the remapped mutants and the real T9-6. F6 is addressed by the closed-file list at plan.md:456. F7 is addressed by the tsc gate of Task 9.1b",
+    "The two closed files hold 0 Thai characters, and the test file holds 0 measure/tracks references. The audit opened no content file, read no checks.ts, and printed no Thai character. The audit wrote nothing in the monorepo checkout",
+    "The scratch tree and its copies at ~/.cache/tmp/p9-r2-99ec37d6-review-a are empty and removed. No framework-wide anti-pattern check applies because the range changed no orchestration script, contract test, or registry"
+  ],
+  "commands": [
+    "git rev-parse HEAD: 99ec37d6f3d161847a0d545d1f64c0b29230e134, unchanged at the end of the audit",
+    "git diff a6a5ca76..HEAD -- dashboard/lib/lesson-package/tag-export.ts; git log --oneline a6a5ca76..HEAD -- dashboard/lib/lesson-package/tag-export.ts dashboard/__tests__/tag-export-new-ids.test.ts: five Phase 9 commits",
+    "git diff --name-only a6a5ca76..HEAD -- dashboard/ content/primary/tags.json dashboard/scripts dashboard/lib: tag-export.ts, the new test file, and store.ts from Phase 8; tags.json did not change",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/tag-export-new-ids.test.ts': exit 0; 1 file, 6 passed",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node <runs>/review-a-p9-99ec37d6-run-mutants.mjs': exit 0; CLEAN 6 passed; 12 mutants fail their mapped row; M9-8b passes all 6 rows; the ae0243c4 exporter fails 4 rows",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsc --noEmit; echo TSC_EXIT=$?': TSC_EXIT=0",
+    "cd dashboard && npx eslint lib/lesson-package/tag-export.ts __tests__/tag-export-new-ids.test.ts --no-error-on-unmatched-pattern: exit 0",
+    "cd dashboard && npx tsx ../measure/runs/primary_injector_20261001/review-a-p9-99ec37d6-gen.mts: byte equality and contract output from synthetic packages",
+    "cd /home/daniebo/Desktop/reading-advantage-monorepo && npx tsx <runs>/review-a-p9-99ec37d6-contract.mts: real schema parse of the synthetic output, PARSE_OK, with five negative controls",
+    "grep -c -P '[\\x{0E00}-\\x{0E7F}]' on the two closed files: 0 and 0; grep -c 'measure/tracks' on the test file: 0",
+    "repo-graph callers graph.db tagExportEntry: ambiguous name; with function: prefix: no matches"
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/review-a-p9-99ec37d6.json (this file)",
+    "measure/runs/primary_injector_20261001/review-a-p9-99ec37d6.log (role log with the result block)",
+    "measure/runs/primary_injector_20261001/review-a-p9-99ec37d6-gen.mts (scratch helper, untracked, synthetic export and byte comparison)",
+    "measure/runs/primary_injector_20261001/review-a-p9-99ec37d6-contract.mts (scratch helper, untracked, parse with the real monorepo schema)",
+    "measure/runs/primary_injector_20261001/review-a-p9-99ec37d6-make-mutants.mjs (scratch helper, untracked, writes mutant copies)",
+    "measure/runs/primary_injector_20261001/review-a-p9-99ec37d6-run-mutants.mjs (scratch helper, untracked, runs the test file on each copy)"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "dashboard/lib/lesson-package/tag-export.ts:137-142 emits the strict three-map block, the real tagsExportSchema parses the synthetic HEAD export, and the base and HEAD bytes are equal for an entry without db.new"
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Each mutant M9-1 to M9-9 fails its mapped row in the full matrix, but the Date.now mutant M9-8b passes T9-5 and the strategy row text states a clock control that the test does not have"
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show --stat 4fb7ebbf and b4266947 shows one closed file each, and git diff --name-only a6a5ca76..HEAD shows no change to tags.json, the injector, or the monorepo"
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The plan.md:452 and plan.md:454 claims reproduce in my runs and the Green logs exist, but the mutant record holds filtered runs without patches and two records name two phase bases"
+    }
+  ]
+}
