@@ -1,0 +1,31 @@
+# Green P9 Task 9.2b: tag exporter emits the merged three-map db.new shape
+Track: primary_injector_20261001
+Phase: Phase 9: Export the new database IDs for the monorepo backfill
+Role base: d247d608eeddda510f2e3957aa98dcdfcb77e150
+Phase base (immutable): 97d655f1f7d045ac98791a38c345d77c6ed51be4
+Red commits in phase range: eca11494, 4fb7ebbf, 5f7e5274, d247d608.
+Targeted Red rerun before the change: exit 1, 6 tests, 4 failed, 2 passed, 0 skipped.
+Implementation commit: b4266947
+Plan evidence commit: 5a029dba
+Gates:
+- target __tests__/tag-export-new-ids.test.ts exit 0, 6 passed, 0 skipped
+- regressions __tests__/lesson-package-tag-export.test.ts (8) and __tests__/reading-key-export-unchanged.test.ts (2) exit 0, 10 passed, 0 skipped
+- ESLint lib/lesson-package/tag-export.ts and __tests__/tag-export-new-ids.test.ts exit 0
+- tsc --noEmit exit 0
+Mutants M9-1 to M9-9: each fails its mapped row in a scratch copy under ~/.cache/tmp; all scratch copies removed.
+- M9-1 T9-1 exit 1; M9-2 T9-2 exit 1; M9-3 T9-2 exit 1; M9-4 T9-3 exit 1; M9-5 T9-3 exit 1; M9-6 T9-4 exit 1; M9-7 T9-4 exit 1; M9-8 T9-5 exit 1; M9-9 T9-6 exit 1.
+Result artifact: measure/runs/primary_injector_20261001/green-9-2-mutants-b4266947.txt
+Role gate with Task 9.2b still [~]: exit 1; `FAIL: current phase still has 4 non-deferred incomplete tasks`; `FAIL: GREEN_TEST_COMMAND is required but unset`. measure/gates.json is absent. Script unchanged.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: primary_injector_20261001
+phase: Phase 9: Export the new database IDs for the monorepo backfill
+commits: b4266947 implementation; 5a029dba plan evidence
+tests_run: target 6/6 pass 0 skipped; regressions 10/10 pass 0 skipped; tsc exit 0; ESLint exit 0; M9-1 to M9-9 each fail the mapped row
+files_changed: dashboard/lib/lesson-package/tag-export.ts; measure/tracks/primary_injector_20261001/plan.md
+plan_updates: Task 9.2b marked [~] before the change and [x] with SHA b426694 and gate and mutant evidence
+known_failures: role gate exit 1 because measure/gates.json is absent and Tasks 9.3 to 9.5 are open; no named gate failed
+handoff: Task 9.3 review reads the strict three-map new block and unchanged legacy and absent-new bytes; phase range 97d655f..5a029dba holds the Red and Green commits; facts changed: none
+END_MEASURE_AGENT_RESULT
