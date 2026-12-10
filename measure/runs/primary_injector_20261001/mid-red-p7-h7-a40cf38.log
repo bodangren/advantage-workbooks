@@ -75,7 +75,8 @@ gaps: H7 of `dashboard/__tests__/rehearse-inject-new.test.ts` read the productio
 - `measure/tracks/primary_injector_20261001/plan.md` (the Task 7.9 debt line, one hunk)
 - `measure/runs/primary_injector_20261001/mid-red-p7-h7-a40cf38.log` (this log)
 - Test commit: `6f85856e`
-- Plan and evidence commit: the commit that carries this log and the plan hunk. Its parent is `6f85856e`.
+- Plan and evidence commit: `27b03e3e` (it carries this log and the plan hunk; its parent is `6f85856e`).
+- Push: `git push origin master` sent `a40cf386..27b03e3e` and exited 0.
 
 ## Remaining failures
 
@@ -96,8 +97,8 @@ breakage_proof: H7 fails at role base a40cf386 with the old loadPkg (exit 1; 53 
 tests: dashboard/__tests__/rehearse-inject-new.test.ts
 files: dashboard/__tests__/rehearse-inject-new.test.ts, measure/tracks/primary_injector_20261001/plan.md, measure/runs/primary_injector_20261001/mid-red-p7-h7-a40cf38.log
 test_commit: 6f85856eae0e6f03d0bc685d9402835dc433be7c
-plan_log_commit: the commit that carries this log and the plan hunk (parent 6f85856e)
-head: 6f85856e plus the plan and evidence commit
+plan_log_commit: 27b03e3ed134ca2628d8860e3698f28a1988302e
+head: 27b03e3ed134ca2628d8860e3698f28a1988302e
 gate_exit_code: 0
 gate_counts: 54 passed, 0 failed, 0 skipped, 4 files passed
 pre_change_exit_code: 1
@@ -105,4 +106,4 @@ pre_change_counts: 53 passed, 1 failed, 0 skipped
 eslint_exit_code: 0
 tsc_exit_code: 0
 remaining_failures: none
-push: not pushed by this role
+push: pushed to origin/master (a40cf386..27b03e3e), exit 0
