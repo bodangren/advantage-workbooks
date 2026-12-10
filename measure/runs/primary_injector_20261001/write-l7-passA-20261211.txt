@@ -1,0 +1,87 @@
+Level 7 pass A write into the production new database (track primary_injector_20261001).
+
+Scope: pass A = content/primary/adventure-7.1 l01.json to l14.json and content/primary/adventure-7.2 l01.json to l14.json, 28 packages.
+Level 7 has 100 packages (adventure-7.1 14, adventure-7.2 14, bank-7 72). Passes B and C (bank-7) are later sessions.
+
+Authority: PM order 2026-12-11 02:40 (GO for level 7), on Daniel's word "All ok" (Task Rl9uUWJfNk5randUOUlFMw) and Daniel's level 7 approval (Task RWJPODBTbnduZUVsNW1rRA).
+The PM count TOTAL is 0. The count rows are in prod-count-l7-20261211.txt and in plan.md line 109.
+The URL is read inside every command that needs it, through dashboard/scripts/db/proxy-url.js. It is never printed, logged or written.
+
+Preflight (read-only)
+
+  CONNECT_OK read_only=on database=primary_v2
+  READONLY rows articles=638 primary_legacy_id_map=98099
+  LEVEL7_KEEP_ARTICLES points=4 rows_found=4 is_published_true=4 published_true=4 is_draft_true=0
+  PASS_A_PACKAGES total=28 approved=28 with_db_new=0 uuid_article_ids=0 meta_replaces=4
+  Dry run of the 28 pass A packages (one call, exit 0, 877 filtered lines, 0 error lines):
+  SUMMARY packages=28 approved=28 draft=0 workbook=28 bank=0 article_update=4 article_insert=24 rows_update=4 rows_insert=612 failed=0
+  The 4 updates are adventure-7.1 l01 to l04 (the packages with meta.replaces); the 24 inserts are the other 24 packages.
+  The dry-run text stays outside the repository.
+
+Backups before the first write
+
+  Cloud SQL backup: gcloud sql backups create --instance cloud-sql --project reading-advantage --description "inject new level 7 pass A 2026-12-11", exit 0, status SUCCESSFUL.
+    Backup id 1796931235014
+  Cloud SQL backup of the first write command (the injector makes one): id 1796931490306
+  Bucket backup (pre-write, before the write command): backup/20261210-193356/
+    24 objects (6 app objects per update lesson): 24 copied, 0 missing, 0 failed
+  Bucket backups of the write (the injector copies the objects it replaces, one prefix per command):
+    backup/20261210-193805/ (the 4 update lessons of command c1). The later commands hold only insert lessons, which have no old object.
+  Evidence: measure/runs/primary_injector_20261001/bucket-backup-l7-passA-20261211.out
+
+Write (6 heavy-run commands, each under the 5400 s limit)
+
+  Command form (from dashboard/):
+    PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/inject-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+  The first command made the Cloud SQL backup. The other five ran with --no-backup.
+
+  chunk 1   adventure-7.1 l01-l05   5 lessons   827 s   exit 0   (made the Cloud SQL backup)
+  chunk 2   adventure-7.1 l06-l10   5 lessons   621 s   exit 0
+  chunk 3   adventure-7.1 l11-l14, adventure-7.2 l01   5 lessons   588 s   exit 0
+  chunk 4   adventure-7.2 l02-l06   5 lessons   566 s   exit 0
+  chunk 5   adventure-7.2 l07-l11   5 lessons   576 s   exit 0
+  chunk 6   adventure-7.2 l12-l14   3 lessons   330 s   exit 0
+
+  Lessons written 28 of 28. Failed 0. Refused 0. Unchanged and skipped 0.
+  One orchestration interruption, no injector fault: the local job runner stopped the first scheduler at its 900 s limit while chunk 2 uploaded the media of adventure-7.1/l06, before that lesson's transaction. Chunk 1 held db.new on l01 to l05; l06 had no db.new. The session resumed at l06 with --no-backup, and chunks 2 to 6 exit 0. The injector writes one transaction per lesson, so the stopped process left no partial database row.
+  Media: 168 app objects uploaded (6 per lesson: 3 images and 3 audios), 6662 Tutor clips and 28 Tutor manifests (adventure-7.1 3344 clips, adventure-7.2 3318 clips).
+  Run output: measure/runs/primary_injector_20261001/write-l7-passA-run-20261211.out
+
+Time per lesson
+
+  28 lessons in 3508 s of command time. Mean 125 s per lesson (2.08 min).
+  The longest command used 827 s of the 5400 s limit (it includes the Cloud SQL backup wait).
+
+State check after the write (node, counts only, exit 0)
+
+  PACKAGES=28 OK=28 BAD=0 WITH_DB_NEW=28 UUID_ARTICLE_IDS=28 UNIQUE_IDS=28
+  MAP_TOTALS mcq=280 saq=140 laq=140
+  Every articleId is a UUID and all 28 are unique. The maps are non-empty: the level 7 pass A expectation is 280/140/140.
+  DIFF_CHECK files=28 equal_without_db=28 content_changed=0 not_in_head=0
+  The working tree differs from HEAD in the db block only. No lesson content changed.
+
+Inject log
+
+  content/primary/adventure-7.1/inject-log.jsonl  14 lines, 14 unique lessons (l01 to l14), 14 with target new, 0 with verify diffs
+  5 lines hold the injector backup id 1796931490306 (the chunk 1 run); 4 hold the bucket backup prefix backup/20261210-193805/
+  content/primary/adventure-7.2/inject-log.jsonl  14 lines, 14 unique lessons (l01 to l14), 14 with target new, 0 with verify diffs
+  The 4 update lessons of adventure-7.1 hold a bucket backup prefix, because only an update lesson replaces old objects.
+
+Verify (read-only, one call, all 28 files)
+
+  Attempt 1 (kept as verify-l7-passA-20261211-attempt1-badglob.txt) was a command-argument error: the shell did not expand the two globs, so the run stopped at once with 2 literal file names. It reports no database difference.
+  Attempt 2:
+  VERIFY_START 2026-12-10T20:46:09Z files=28 target=new attempt=2
+  VERIFY_EXIT=0
+  VERIFY_END 2026-12-10T21:09:06Z
+  Result: 28 of 28 packages match, differs=0. The bucket check stays on (app files and the public HTTP check).
+  Evidence file: measure/runs/primary_injector_20261001/verify-l7-passA-20261211.txt
+  Attempt 2 passed. No attempt was repeated for a fetch failure.
+
+Checks on the evidence files
+
+  hits of postgres(ql)?:// 0 in the run output, the verify file, the bucket backup file and this file
+  Thai characters (U+0E00 to U+0E7F) 0 in the run output, the verify file, the bucket backup file and this file
+  The lesson titles in the run output are replaced by TITLE-REMOVED (28 lines)
+
+Status: PASS. 28 of 28 packages match the production new database. All 28 level 7 pass A packages carry db.new.

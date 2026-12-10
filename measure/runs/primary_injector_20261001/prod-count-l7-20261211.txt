@@ -1,0 +1,27 @@
+Level 7 production count (track primary_injector_20261001).
+
+Runner: the PM, 2026-12-11 02:40.
+Database: primary_v2 (project primary-advantage, instance cloud-sql), read-only.
+Level 7 scope: content/primary/adventure-7.1 (14), content/primary/adventure-7.2 (14), content/primary/bank-7 (72); 100 packages. This pass A covers adventure-7.1 and adventure-7.2 (28 packages, l01 to l14 each).
+
+Count rows:
+  student_answers.question_id 0
+  user_activity.details 0
+  primary_lesson_attempts.activities 0
+  mastery_evidence.source_id 0
+  TOTAL 0
+
+info:
+  old_questions mcq 40, saq 20, laq 20
+  primary_question_objectives 0
+  keep_ids_given 4
+  articles_found 4
+  articles_at_the_level 4
+  articles_not_at_the_level 0
+  mastery_evidence prefix 0
+
+Rulings:
+  1. The old question rows (mcq 40, saq 20, laq 20) are what the injector replaces; they are not a stop; the stop is TOTAL not 0; TOTAL is 0.
+  2. The 2026-11-27 access rule (plan line 14) applies: the injector reads PRIMARY_V2_DATABASE_URL (project primary-advantage) only inside the command, through dashboard/scripts/db/proxy-url.js, and never prints it. The PM started the Cloud SQL proxy on 127.0.0.1:5433.
+
+Stop condition: clear. TOTAL is 0.
