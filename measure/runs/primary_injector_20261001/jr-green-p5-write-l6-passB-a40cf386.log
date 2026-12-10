@@ -67,27 +67,50 @@ Thai rule: every command whose output can carry lesson text runs through the Tha
 
 ## Step 5: the commit and the push
 
-- pending.
+- Commit 1 (the write): message `measure(plan): level 6 pass B (bank-6 b001-b036) written to production, verify 36/36 (track_id: primary_injector_20261001)`.
+  - Sha: 9804ffdbdddadbe1f942efc093a6bc238a71f1e0
+  - 42 files: 36 package files, the inject log, 3 evidence files, this log, plan.md.
+- Commit 2 (plan evidence): plan.md only, with the sha of commit 1. Message `measure(plan): level 6 pass B write commit sha on plan line 109 (track_id: primary_injector_20261001)`.
+  - Sha: 8a7ee8b5e9b3c7a8cd7a481c47151707b7a664c4
+- Commit 3 (this log): the shas and the push result.
+- `git push origin master` after each commit. No force push. The first push moved origin/master from 6da7bda7c00110952bd913069e7fe453b4dd8047 to 9804ffdbdddadbe1f942efc093a6bc238a71f1e0. The second push moved it to 8a7ee8b5e9b3c7a8cd7a481c47151707b7a664c4.
+- Other agents committed on master during this run (the H7 Red commits, 3 commits). The role base sha a40cf386de309808e60821811d11f598044593cc is an ancestor of the Green head. The Green commits hold only the paths named above; no unrelated file is in them.
+- The unrelated working tree files (the primary_v2_look run files, video/storytime-song/scripts/render.mjs, the untracked files) were left untouched.
+
+## Gate commands and exit statuses
+
+| gate | exit | result |
+| --- | --- | --- |
+| connect check and read-only counts | 0 | CONNECT_OK read_only=on; articles=626; primary_legacy_id_map=98099 |
+| dry run of the 36 pass B packages | 0 | SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=36 article_insert=0 rows_update=36 rows_insert=756 failed=0 |
+| Cloud SQL backup before the write | 0 | id 1796905880198, SUCCESSFUL |
+| bucket backup of the 216 pass B objects | 0 | 216 copied, 0 missing, 0 failed, prefix backup/20261210-123022/ |
+| `npx tsx scripts/inject-lessons.ts --target new <files>` (7 commands, plus the rerun) | 6 of 7 exit 0; 1 exit 1 | 36 of 36 written and verified; the exit 1 command is the chunk 2 connection drop |
+| `npx tsx scripts/verify-lessons.ts --target new <36 files>` | 0 | 36 of 36 matches, differs=0 |
+| state check, diff check, evidence checks (node and grep) | 0 | PACKAGES_OK=36 BAD=0; DIFF_CHECK content_changed=0; url hits 0; Thai characters 0 |
+| vitest | not run | the handoff forbids vitest for this task; the live gate is the production verify |
 
 ## MEASURE_AGENT_RESULT
 role: measure-jr-green
-status: in-progress
+status: done
 track_id: primary_injector_20261001
 phase: P5
 step: write-l6-passB
 role_base_sha: a40cf386de309808e60821811d11f598044593cc
 phase_base_sha: a40cf386de309808e60821811d11f598044593cc
-dry_run: pending
-backups: pending
-write: pending
-verify: pending
-commits: pending
-pushes: pending
-green_head: pending
-plan_updates: pending
-new_files: pending
-changed_files: pending
-tests_run: pending
-faults: pending
-handoff: pending
+count_rows: recorded (yes). The PM count rows for level 6 are in prod-count-l6-20261210.txt and in plan.md line 109.
+dry_run: SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=36 article_insert=0 rows_update=36 rows_insert=756 failed=0 (exit 0)
+backups: Cloud SQL id 1796905880198 (before the write, SUCCESSFUL) and 1796906140837 (the first write command); bucket pre-write backup/20261210-123022/ (216 objects); bucket in-write backup/20261210-123535/, backup/20261210-125756/, backup/20261210-132818/, backup/20261210-133806/, backup/20261210-135618/, backup/20261210-141317/, backup/20261210-142800/
+write: 36 of 36 lessons written and verified, 0 failed, 0 refused, 0 unchanged. 7 heavy-run commands, each under 5400 s (1121, 1658, 418, 794, 850, 749, 667 s); 6 of them exit 0 and 1 exits 1 (the connection drop during b012). The rerun of b012 to b014 exits 0.
+seconds_per_lesson: 155 s mean (36 lessons in 6257 s); shortest 116 s; longest 431 s
+verify: matches=36 differs=0 exit=0 (36 of 36 packages match the production new database)
+commits: 9804ffdbdddadbe1f942efc093a6bc238a71f1e0 (the write, 42 files) and 8a7ee8b5e9b3c7a8cd7a481c47151707b7a664c4 (the plan evidence, plan.md only). The third commit holds this log.
+pushes: both commits pushed to origin/master. The push moved origin/master from 6da7bda7c00110952bd913069e7fe453b4dd8047 to 8a7ee8b5e9b3c7a8cd7a481c47151707b7a664c4. No force push.
+green_head: pending (the third commit names it). The role base sha a40cf386de309808e60821811d11f598044593cc is an ancestor of the Green head.
+plan_updates: plan.md line 109 holds the level 6 count block, the level 6 pass A write block, and the level 6 pass B write block. The marker stays `[~]`. No task was flipped to `[x]`: the Phase 7 publish step for the 36 packages waits for the monorepo import and the backfill, and pass C (b037 to b072) is a later session.
+new_files: measure/runs/primary_injector_20261001/write-l6-passB-20261210.txt, write-l6-passB-run-20261210.out, verify-l6-passB-20261210.txt, jr-green-p5-write-l6-passB-a40cf386.log, content/primary/bank-6/inject-log.jsonl
+changed_files: 36 package files (content/primary/bank-6/b001.json to b036.json), each with its db.new block only
+tests_run: no vitest run (the handoff forbids vitest for this task). The state check, the diff check and the evidence checks are node and grep commands; each exits 0. The dry run and the verify exit 0.
+faults: one fault in the write. The chunk 2 command (b008 to b014) exits 1 with `Error: Connection terminated unexpectedly` from the pg client at 13:25:29Z, during the b012 transaction. The proxy process never restarted, so the drop was a network drop. The b012 transaction rolled back and b012 held no db.new. The rerun of b012 to b014 wrote the 3 lessons and their db.new. No lesson text and no database row was lost.
+handoff: The level 6 pass B write is verified and committed. The next role (phase acceptance) checks the write at the Green head; the pass B block of plan.md line 109 holds the counts, the backups, the times, the evidence paths and the commit sha. The marker of the task stays `[~]`: the Phase 7 publish step for the 36 packages waits for the monorepo import and the backfill, and the PM sends that step. Pass C (b037 to b072, 36 packages, with the 12 inserts) waits for the PM count and the PM order. Plan line 130 (the real tags.json export) stays `[b]` with `deferred:advantage-pr`.
 END_MEASURE_AGENT_RESULT
