@@ -1,0 +1,126 @@
+# Green · P5 level 7 production write, pass A (adventure-7.1 + adventure-7.2) · primary_injector_20261001
+
+- track: primary_injector_20261001
+- plan line: 109 (marker stays `[~]`)
+- role_base_sha: 7445835dc828d8047383e32dae3eaf57165f5dec (HEAD confirmed with `git rev-parse HEAD` before the write; no commit came after it)
+- phase_base_sha: 7445835dc828d8047383e32dae3eaf57165f5dec (the same commit: the level 7 production write is the open `[~]` line 109 of plan.md)
+- route: deepseek/deepseek-flash#high (run_id 10058)
+- Red model of this phase: none named for this production-run task. This pass writes no test and reads no Red test: the live gate of this track is the production verify, not vitest. The route is not an OpenAI family, so model independence from the review roles holds.
+- authority: PM order 2026-12-11 02:40 (GO for level 7), on Daniel's word "All ok" (Task Rl9uUWJfNk5randUOUlFMw) and Daniel's level 7 approval (Task RWJPODBTbnduZUVsNW1rRA)
+- scope: level 7 = 100 packages (content/primary/adventure-7.1 14, content/primary/adventure-7.2 14, content/primary/bank-7 72). This session writes pass A = adventure-7.1 and adventure-7.2 (28 packages, l01 to l14 each). bank-7 is not touched in this pass.
+- started: 2026-12-11
+
+Thai rule: every command whose output can carry lesson text runs through the Thai filter (drop lines with a character from U+0E00 to U+0E7F; redact URLs; replace a lesson title with TITLE-REMOVED). The filter lives outside the repository (/tmp/opencode/thai-filter.js). The log, the evidence files and the .out file hold counts and status lines only. No secret value and no URL is printed, logged or written. The database URL is read inside the command that needs it, through dashboard/scripts/db/proxy-url.js.
+
+## Step 0: read-only preflight of the plan state
+
+- The required reading is done: plan.md line 14 and lines 100 to 180, `docs/content-plans/primary-db-field-map.md`, the level 6 pass C evidence file and log.
+- Unrelated working tree changes are present (the primary_v2_look run files, `video/storytime-song/scripts/render.mjs`, untracked files of other roles). They stay untouched.
+- HEAD is `7445835dc828d8047383e32dae3eaf57165f5dec` = role base = phase base. No commit came after it. This task runs no Red test (a production run task), so there is no Red change to check in `phase_base_sha..HEAD`.
+- Proxy: the PM's Cloud SQL proxy listens on 127.0.0.1:5433 (process `cloud-sql-proxy --gcloud-auth --address 127.0.0.1 --port 5433 reading-advantage:asia-southeast1:cloud-sql`).
+
+## Step 1: the count and the preflight (read-only)
+
+- The PM count is recorded in measure/runs/primary_injector_20261001/prod-count-l7-20261211.txt and as a block on plan.md line 109: student_answers.question_id 0; user_activity.details 0; primary_lesson_attempts.activities 0; mastery_evidence.source_id 0; TOTAL 0. info: old questions mcq 40, saq 20, laq 20; primary_question_objectives 0; keep_ids_given 4; articles_found 4; articles_at_the_level 4; articles_not_at_the_level 0; mastery_evidence prefix 0. The stop condition is clear.
+- The connect check reads the URL inside the command, through dashboard/scripts/db/proxy-url.js. Exit 0.
+  - `CONNECT_OK read_only=on database=primary_v2`
+  - `READONLY rows articles=638 primary_legacy_id_map=98099` (638 = 626 plus the 12 level 6 inserts)
+  - `LEVEL7_KEEP_ARTICLES points=4 rows_found=4 is_published_true=4 published_true=4 is_draft_true=0`
+  - `PASS_A_PACKAGES total=28 approved=28 with_db_new=0 uuid_article_ids=0 meta_replaces=4`
+  - `PREFLIGHT OK`
+- The dry run of the 28 pass A packages (one call, exit 0, 877 filtered lines, 0 error lines, 28 titles removed):
+  - `SUMMARY packages=28 approved=28 draft=0 workbook=28 bank=0 article_update=4 article_insert=24 rows_update=4 rows_insert=612 failed=0`
+- The 4 updates are adventure-7.1 l01 to l04 (the packages with `meta.replaces`); the 24 inserts are the other 24 packages. The counts match the 4 keep articles of the PM count.
+
+## Step 2: the backups before the first write
+
+- Cloud SQL backup: `gcloud sql backups create --instance cloud-sql --project reading-advantage --description "inject new level 7 pass A 2026-12-11"`, exit 0. The status is SUCCESSFUL.
+  - Backup id: 1796931235014
+- Bucket backup (pre-write): every object that the 4 update lessons replace, copied to backup/20261210-193356/ in the same bucket. 24 objects: 24 copied, 0 missing, 0 failed.
+  - The 4 update lessons carry 6 app objects each (3 images and 3 audios). The 24 insert lessons have no old object.
+  - The injector backs the same objects up again before it replaces them, one prefix per write command.
+  - Evidence: measure/runs/primary_injector_20261001/bucket-backup-l7-passA-20261211.out
+
+## Step 3: the write
+
+- 6 heavy-run commands (5 + 5 + 5 + 5 + 5 + 3 lessons), each under the 5400 s limit. The first one made the injector's Cloud SQL backup; the other five ran with `--no-backup`.
+  - chunk 1: adventure-7.1 l01-l05, 5 lessons, 827 s, exit 0 (injector backup id 1796931490306)
+  - chunk 2: adventure-7.1 l06-l10, 5 lessons, 621 s, exit 0
+  - chunk 3: adventure-7.1 l11-l14 + adventure-7.2 l01, 5 lessons, 588 s, exit 0
+  - chunk 4: adventure-7.2 l02-l06, 5 lessons, 566 s, exit 0
+  - chunk 5: adventure-7.2 l07-l11, 5 lessons, 576 s, exit 0
+  - chunk 6: adventure-7.2 l12-l14, 3 lessons, 330 s, exit 0
+- Lessons written 28 of 28. Failed 0. Refused 0. Unchanged and skipped 0.
+- One orchestration interruption, no injector fault and no partial database row:
+  - The local job runner stopped the first scheduler at its own 900 s limit (SIGTERM, exit 143) while chunk 2 uploaded the media of adventure-7.1/l06, before that lesson's transaction.
+  - chunk 1 held `db.new` on l01 to l05; l06 held no `db.new`; l07 to l14 and all of adventure-7.2 held none.
+  - The injector writes one transaction per lesson, so the stopped process left no partial row. The session resumed at l06 with `--no-backup`, and chunks 2 to 6 exit 0.
+- Media: 168 app objects uploaded (6 per lesson: 3 images and 3 audios), 6662 Tutor clips and 28 Tutor manifests (adventure-7.1 3344 clips, adventure-7.2 3318 clips).
+- Time per lesson: 28 lessons in 3508 s. Mean 125 s per lesson. The longest command used 827 s of the 5400 s limit (it includes the Cloud SQL backup wait).
+- Run output: measure/runs/primary_injector_20261001/write-l7-passA-run-20261211.out
+
+## Step 4: the state check (counts only)
+
+- `PACKAGES=28 OK=28 BAD=0 WITH_DB_NEW=28 UUID_ARTICLE_IDS=28 UNIQUE_IDS=28`
+- `MAP_TOTALS mcq=280 saq=140 laq=140` (the level 7 pass A expectation)
+- `DIFF_CHECK files=28 equal_without_db=28 content_changed=0 not_in_head=0` (the working tree differs from HEAD in the `db` block only)
+- The inject logs hold 14 lines each (14 unique lessons, 14 `target: 'new'`, 0 verify diffs). adventure-7.1 holds 5 backup ids (1796931490306) and 4 bucket backups (backup/20261210-193805/); adventure-7.2 holds neither.
+
+## Step 5: the verify
+
+- One `verify-lessons.ts --target new` call over all 28 files, read-only, under heavy-run. The bucket check stays on (app files and the public HTTP check).
+  - Attempt 1 was a command-argument error: the shell did not expand the two globs, so the run stopped at once with 2 literal file names and reports no database difference. The file is kept as measure/runs/primary_injector_20261001/verify-l7-passA-20261211-attempt1-badglob.txt.
+  - Attempt 2 (28 explicit absolute file paths):
+    - `VERIFY_START 2026-12-10T20:46:09Z files=28 target=new attempt=2`
+    - `VERIFY_EXIT=0`
+    - `VERIFY_END 2026-12-10T21:09:06Z`
+    - Result: 28 of 28 packages match, differs=0.
+- Evidence file: measure/runs/primary_injector_20261001/verify-l7-passA-20261211.txt
+- The live gate of this track is the production verify, not vitest. The handoff forbids vitest for this task.
+
+## Step 6: the commit and the push
+
+- Commit 1 (the write): message `measure(plan): level 7 pass A (adventure-7.1, adventure-7.2) written to production, verify 28/28 (track_id: primary_injector_20261001)`.
+  - Files: 28 package files, the 2 inject logs, 5 evidence files (write txt, run .out, verify txt, the kept attempt 1 file, bucket backup), the count file, plan.md with the count block (37 files).
+  - Sha: 48f5caf238285a9dbadb15bc0c540bf669ae669f
+- Commit 2 (plan evidence): plan.md only, with the sha of commit 1 and the write block. Sha: 87ddd7c8053945e577b100d266e5cc85d09ef8f2
+- Commit 3 (this log): the shas and the result. This commit is the Green head. The push follows with plain `git push origin master` (no force).
+- The unrelated working tree files (the primary_v2_look run files, `video/storytime-song/scripts/render.mjs`, the untracked files of other roles) were left untouched.
+
+## Gate commands and exit statuses
+
+| gate | exit | result |
+| --- | --- | --- |
+| connect check and read-only counts | 0 | CONNECT_OK read_only=on; articles=638; primary_legacy_id_map=98099; 4 keep articles found and published; 28 approved, 0 with db.new |
+| dry run of the 28 pass A packages | 0 | SUMMARY packages=28 approved=28 draft=0 workbook=28 bank=0 article_update=4 article_insert=24 rows_update=4 rows_insert=612 failed=0 |
+| Cloud SQL backup before the write | 0 | id 1796931235014, SUCCESSFUL |
+| bucket backup of the 24 update objects | 0 | 24 copied, 0 missing, 0 failed, prefix backup/20261210-193356/ |
+| `npx tsx scripts/inject-lessons.ts --target new <files>` (6 commands) | 0 | 28 of 28 written; chunk times 827, 621, 588, 566, 576, 330 s |
+| `npx tsx scripts/verify-lessons.ts --target new <28 files>` | 0 | 28 of 28 matches, differs=0 (attempt 2) |
+| state check and diff check (node) | 0 | 28/28 with db.new; maps 280/140/140; content_changed=0 |
+| vitest | not run | the handoff forbids vitest for this task; the live gate is the production verify |
+
+## MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track_id: primary_injector_20261001
+phase: P5
+step: write-l7-passA
+role_base_sha: 7445835dc828d8047383e32dae3eaf57165f5dec
+phase_base_sha: 7445835dc828d8047383e32dae3eaf57165f5dec
+count_rows: recorded (yes). The PM count rows for level 7 are in prod-count-l7-20261211.txt and in plan.md line 109 (TOTAL 0).
+dry_run: SUMMARY packages=28 approved=28 draft=0 workbook=28 bank=0 article_update=4 article_insert=24 rows_update=4 rows_insert=612 failed=0 (exit 0)
+backups: Cloud SQL id 1796931235014 (before the write, SUCCESSFUL) and 1796931490306 (the first write command); bucket pre-write backup/20261210-193356/ (24 objects); bucket in-write backup/20261210-193805/
+write: 28 of 28 lessons written, 0 failed, 0 refused, 0 unchanged. 6 heavy-run commands, each under 5400 s (827, 621, 588, 566, 576, 330 s), all exit 0. One orchestration interruption: the local job runner's 900 s limit stopped the first scheduler during l06's media upload, before its transaction; no db.new and no partial row; the session resumed at l06.
+seconds_per_lesson: 125 s mean (28 lessons in 3508 s); longest command 827 s
+verify: matches=28 differs=0 exit=0 (attempt 2; attempt 1 was a kept command-argument error, no database difference)
+state_check: PACKAGES=28 OK=28 BAD=0 WITH_DB_NEW=28 UNIQUE_IDS=28; MAP_TOTALS 280/140/140; content_changed=0
+commits: 48f5caf238285a9dbadb15bc0c540bf669ae669f (the write, 37 files) and 87ddd7c8053945e577b100d266e5cc85d09ef8f2 (the plan evidence, plan.md only). The third commit holds this log.
+green_head: this log commit is the Green head. The push follows with plain `git push origin master` (no force).
+plan_updates: plan.md line 109 gets the count block and the pass A write block; the marker stays `[~]`. No task flipped to `[x]` and none to `[b]`.
+new_files: measure/runs/primary_injector_20261001/prod-count-l7-20261211.txt, write-l7-passA-20261211.txt, write-l7-passA-run-20261211.out, verify-l7-passA-20261211.txt, verify-l7-passA-20261211-attempt1-badglob.txt, bucket-backup-l7-passA-20261211.out, jr-green-p5-write-l7-passA-7445835d.log, content/primary/adventure-7.1/inject-log.jsonl, content/primary/adventure-7.2/inject-log.jsonl
+changed_files: 28 package files (content/primary/adventure-7.1/l01.json to l14.json, adventure-7.2/l01.json to l14.json), each with its db.new block only
+tests_run: no vitest run (the handoff forbids vitest for this task). The dry run, the verify and the state check exit 0.
+faults: no injector fault. One orchestration interruption, recorded above: the local job runner stopped the first scheduler at 900 s during l06's media upload; the state was clean (l06 had no db.new) and the resume wrote l06 onward.
+handoff: The level 7 pass A write is verified. All 28 level 7 pass A packages carry db.new. The next role (phase acceptance or the PM) reads the pass A block of plan.md line 109 for the counts, backups, times, evidence paths and commit sha. The marker of the task stays `[~]`: the Phase 7 publish step for the 28 packages waits for the monorepo import and the backfill. Passes B and C (bank-7, 72 packages) are later sessions.
+END_MEASURE_AGENT_RESULT
