@@ -54,6 +54,7 @@ Result: exit 1; 14 tests; 14 failed; 0 skipped.
 - `dashboard/__tests__/publish-run.test.ts`
 - `measure/tracks/primary_injector_20261001/plan.md` (the Task 7.9 line and its contract)
 - `measure/runs/primary_injector_20261001/mid-red-p7-t79-b99c0703.log`
+- Test and plan commit: `090fe3f6d5ddc63e2e3769216c80b87403068664` ("measure(red): publish CLI tests (track_id: primary_injector_20261001)"). It holds the test file, the Task 7.9 hunk of `plan.md`, and this log. The PM count hunk of `plan.md` stayed in the working tree.
 
 Facts changed: none.
 
@@ -64,7 +65,7 @@ track: primary_injector_20261001
 phase: Phase 7: Preserve update values and publish only after links
 baseline_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
 role_base_sha: b99c07033e925741fcf5911691264e5764af6aa2
-commits: pending (the test, the plan line, and this log land in one commit; a second commit adds that sha to this log)
+commits: 090fe3f6d5ddc63e2e3769216c80b87403068664 (test file, plan line, log); this log update follows in a second commit
 tests_run: heavy-run target __tests__/publish-run.test.ts exit 1, 14 tests run, 14 failed (Q1 to Q14), 0 skipped; every failure is "Cannot find module"; ESLint exit 0; 0 Thai characters in the test file
 files_changed: dashboard/__tests__/publish-run.test.ts; measure/tracks/primary_injector_20261001/plan.md; measure/runs/primary_injector_20261001/mid-red-p7-t79-b99c0703.log
 plan_updates: Task 7.9 marked [~] before the test edits, then [x] with the command evidence and the contract for Green
