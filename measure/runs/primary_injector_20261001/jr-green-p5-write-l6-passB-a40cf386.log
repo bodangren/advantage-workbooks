@@ -106,7 +106,7 @@ seconds_per_lesson: 155 s mean (36 lessons in 6257 s); shortest 116 s; longest 4
 verify: matches=36 differs=0 exit=0 (36 of 36 packages match the production new database)
 commits: 9804ffdbdddadbe1f942efc093a6bc238a71f1e0 (the write, 42 files) and 8a7ee8b5e9b3c7a8cd7a481c47151707b7a664c4 (the plan evidence, plan.md only). The third commit holds this log.
 pushes: both commits pushed to origin/master. The push moved origin/master from 6da7bda7c00110952bd913069e7fe453b4dd8047 to 8a7ee8b5e9b3c7a8cd7a481c47151707b7a664c4. No force push.
-green_head: pending (the third commit names it). The role base sha a40cf386de309808e60821811d11f598044593cc is an ancestor of the Green head.
+green_head: 2b3ebbe5674d53103e9d2c6de829b65566f4035c (the third commit, the log commit, pushed to origin/master). This commit is the last one of the role and holds the same evidence. The role base sha a40cf386de309808e60821811d11f598044593cc is an ancestor of the Green head.
 plan_updates: plan.md line 109 holds the level 6 count block, the level 6 pass A write block, and the level 6 pass B write block. The marker stays `[~]`. No task was flipped to `[x]`: the Phase 7 publish step for the 36 packages waits for the monorepo import and the backfill, and pass C (b037 to b072) is a later session.
 new_files: measure/runs/primary_injector_20261001/write-l6-passB-20261210.txt, write-l6-passB-run-20261210.out, verify-l6-passB-20261210.txt, jr-green-p5-write-l6-passB-a40cf386.log, content/primary/bank-6/inject-log.jsonl
 changed_files: 36 package files (content/primary/bank-6/b001.json to b036.json), each with its db.new block only
