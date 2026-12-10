@@ -181,7 +181,7 @@ The orchestrator runs `PROJECT_TESTS` once at `phase_base_sha` in a `git archive
     - Counts after the write (read-only): articles_total 698 (unchanged), published_all 501 (up by exactly 100), published_others 401 (unchanged), published_l6 100. Links requested|linked|staged|published = 100|100|0|100.
     - Scope check: no lesson file changed, the injector was not run, `tags.json` was not exported, and level 7 was not touched.
     - Evidence: measure/runs/primary_injector_20261001/publish-l6-20261211.txt; log measure/runs/primary_injector_20261001/jr-green-p7-publish-l6-d2999c2d.log.
-    - Commit: <sha of the level 6 publish commit>.
+    - Commit: 170772a840e3c89cc90dab75994cfe6f2c409d76 ("measure(plan): level 6 published 100/100 on primary_v2 (track_id: primary_injector_20261001)"), pushed to origin/master.
     - The task stays `[~]`: level 7 waits for its own PM count and its own publish step.
   - Count 2026-12-11 level 7 (PM, read-only):
     - student_answers.question_id 0; user_activity.details 0; primary_lesson_attempts.activities 0; mastery_evidence.source_id 0; TOTAL 0.
@@ -317,7 +317,7 @@ Phase 7 implements the 2026-12-09 decisions. It does not approve content, write 
 - The rehearsal seeds link rows only to prove the publish step. This synthetic proof is not evidence that the monorepo backfill has run.
 - [b] Real publish step after the monorepo backfill. The PM records the count-query results before each level; Daniel's gate is required before the publish step. `deferred:thai Task Rl9uUWJfNk5randUOUlFMw`
   - Level 5 published 50/50 on 2026-12-10; commit ee20e1be. Level 5 only; levels 6 to 9 wait.
-  - Level 6 published 100/100 on 2026-12-11; commit <sha of the level 6 publish commit>. Levels 7 to 9 wait.
+  - Level 6 published 100/100 on 2026-12-11; commit 170772a8. Levels 7 to 9 wait.
 - Re-run Tasks 5.8 and 5.9 after the implementation. Task 5.8 keeps its established `SUMMARY` line unchanged in new evidence `inject-dry-run-new-levels-5-9-p7-<yyyymmdd>.txt`. Task 5.9 keeps its existing four evidence lines unchanged in new evidence `rehearsal-new-levels-5-9-p7-<yyyymmdd>.txt`; it adds `PRESERVED replaced=229 sub_genre=229 words=229 topic=229 author_id=229 is_public=229 staged_unpublished=229` and `PUBLISH requested=550 linked=550 published=550 blocked=0`. The prior Task 5.9 evidence is historical and does not pass Phase 7.
 
 **Tasks**
