@@ -1,0 +1,108 @@
+status: complete
+role: measure-mid-red
+track: primary_injector_20261001
+task: Phase 7 debt — H7 reads real content that now holds db.new
+phase: Phase 7 — Preserve update values and publish only after links
+phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+role_base_sha: a40cf386de309808e60821811d11f598044593cc
+test_commit: 6f85856e
+route: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+run_id: 9978
+date: 2026-12-10
+red_kind: gap_closing
+
+## Scope
+
+- Changed one function in one test file: `loadPkg` of `dashboard/__tests__/rehearse-inject-new.test.ts`.
+- `loadPkg` now returns a copy of the parsed package without `db.new`. It keeps every other field, including `db.legacy`.
+- The comment in the test names the reason: a rehearsal runs on a fresh database, so every package must plan as new.
+- The change touches no production code, no content file, and no other row of the test file.
+- The diff of the test file is one hunk: 8 insertions and 1 deletion.
+- Pre-existing run artifacts and unrelated work were preserved. This includes the tracked files `measure/runs/primary_v2_look_20261020/*` and `video/storytime-song/scripts/render.mjs`, and the untracked Measure outputs.
+
+## The fault
+
+- H7 loads three real packages from `content/primary`: `quest-5/l01`, `bank-5/b001`, and `bank-6/b061`.
+- The level 5 production write (commit 76765592) stored `db.new` in `quest-5/l01` and in `bank-5/b001`. More packages gain it with each level written.
+- `planNewLesson` returns `unchanged` when `db.new.contentHash` equals the current hash. The rehearsal then writes no article row for that package.
+- The link seeding reads `db.new.articleId` and inserts a link row for it. The article row is missing in the fresh rehearsal database, so the insert fails with the foreign key `primary_article_objectives_article_id_articles_id_fk`.
+
+## Mutant proof (the failing state before the edit)
+
+Command (heavy-run):
+
+`HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/rehearse-inject-new.test.ts __tests__/publish-run.test.ts __tests__/inject-publish-last.test.ts __tests__/inject-new-run.test.ts'`
+
+Run at role base `a40cf386` with the old `loadPkg`.
+
+- Exit 1.
+- Test Files 1 failed | 3 passed (4).
+- Tests 1 failed | 53 passed (54). Skipped 0.
+- The failing row is H7 of `__tests__/rehearse-inject-new.test.ts` (`rehearse-inject-new (rows H1 to H8)`).
+- The error is `insert or update on table "primary_article_objectives" violates foreign key constraint "primary_article_objectives_article_id_articles_id_fk"`.
+- The raw output sits in `/tmp/opencode/h7/pre-change.txt`.
+
+breakage_proof: H7 fails at role base a40cf386 with the old `loadPkg` (exit 1; 53 passed, 1 failed, 0 skipped) and the foreign key `primary_article_objectives_article_id_articles_id_fk`. The same four-file command with the new `loadPkg` exits 0 with 54 passed.
+
+## The gate (after the edit)
+
+Command (heavy-run, the same command):
+
+`HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/rehearse-inject-new.test.ts __tests__/publish-run.test.ts __tests__/inject-publish-last.test.ts __tests__/inject-new-run.test.ts'`
+
+- Exit 0.
+- Test Files 4 passed (4).
+- Tests 54 passed (54). Failed 0. Skipped 0.
+- H7 is included and passes. The count rose from 53 to 54 because H7 runs instead of failing.
+- The raw output sits in `/tmp/opencode/h7/post-change.txt`.
+
+## Other evidence
+
+- ESLint exited 0 on `dashboard/__tests__/rehearse-inject-new.test.ts`.
+- `npx tsc --noEmit` exited 0 in one heavy-run. The raw output sits in `/tmp/opencode/h7/tsc.txt`.
+- The scan of `dashboard/__tests__` for `content/primary` found 20 hits in 10 files. The files that call the rehearsal or the injector are `inject-new-run.test.ts`, `inject-preserve-update.test.ts`, `inject-publish-last.test.ts`, `publish-run.test.ts`, and `rehearse-inject-new.test.ts`. Only `rehearse-inject-new.test.ts` reads `content/primary`; the other four have 0 hits.
+- The other files that read `content/primary` are `rebuild-map.test.ts`, `rebuild-map.adversarial.test.ts`, `apply-rebuild-map.test.ts`, `media-clips-sha256.test.ts`, `default-look-new-editions.test.ts`, and the print golden tests. None of them rehearses or injects a package. `scripts/rebuild-map.ts` never reads `db`, and `scripts/apply-rebuild-map.ts` reads `db.legacy.articleId` only.
+- One heavy-run over those four files exited 0 with 50 tests passed. The raw output sits in `/tmp/opencode/h7/other-real-content.txt`.
+- No other row fails for this reason, so no other row was changed.
+
+## Gaps closed
+
+gaps: H7 of `dashboard/__tests__/rehearse-inject-new.test.ts` read the production state of the content. A package with `db.new` was planned as unchanged, no article row was written, and the link seeding hit a foreign key.
+
+## Files and commits
+
+- `dashboard/__tests__/rehearse-inject-new.test.ts` (the test change)
+- `measure/tracks/primary_injector_20261001/plan.md` (the Task 7.9 debt line, one hunk)
+- `measure/runs/primary_injector_20261001/mid-red-p7-h7-a40cf38.log` (this log)
+- Test commit: `6f85856e`
+- Plan and evidence commit: the commit that carries this log and the plan hunk. Its parent is `6f85856e`.
+
+## Remaining failures
+
+- None in the four-file gate set. H7 passes at HEAD.
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+status: done
+role: measure-mid-red
+track: primary_injector_20261001
+phase: 7
+baseline_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+role_base_sha: a40cf386de309808e60821811d11f598044593cc
+red_kind: gap_closing
+gaps: H7 read the production state of the content; a package with db.new was planned as unchanged and the link seeding hit a foreign key.
+breakage_proof: H7 fails at role base a40cf386 with the old loadPkg (exit 1; 53 passed, 1 failed, 0 skipped; foreign key primary_article_objectives_article_id_articles_id_fk) and passes with the new loadPkg (exit 0; 54 passed, 0 skipped).
+tests: dashboard/__tests__/rehearse-inject-new.test.ts
+files: dashboard/__tests__/rehearse-inject-new.test.ts, measure/tracks/primary_injector_20261001/plan.md, measure/runs/primary_injector_20261001/mid-red-p7-h7-a40cf38.log
+test_commit: 6f85856eae0e6f03d0bc685d9402835dc433be7c
+plan_log_commit: the commit that carries this log and the plan hunk (parent 6f85856e)
+head: 6f85856e plus the plan and evidence commit
+gate_exit_code: 0
+gate_counts: 54 passed, 0 failed, 0 skipped, 4 files passed
+pre_change_exit_code: 1
+pre_change_counts: 53 passed, 1 failed, 0 skipped
+eslint_exit_code: 0
+tsc_exit_code: 0
+remaining_failures: none
+push: not pushed by this role
