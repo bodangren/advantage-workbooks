@@ -1,0 +1,73 @@
+status: complete
+role: measure-mid-red
+track: primary_injector_20261001
+task: 7.9
+phase: Phase 7 — Preserve update values and publish only after links
+phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+role_base_sha: b99c07033e925741fcf5911691264e5764af6aa2
+
+## Scope
+
+- Added `dashboard/__tests__/publish-run.test.ts` with rows Q1 to Q14.
+- Added no production-source change. The module `dashboard/lib/inject/publish-run.ts` and the script `dashboard/scripts/publish-lessons.ts` do not exist yet.
+- The plan line for Task 7.9 sits under Phase 7 and holds the contract for Green.
+- Read only: `dashboard/lib/inject/new-run.ts` (`publishNewLessons`, `formatPublishLine`), `dashboard/__tests__/inject-publish-last.test.ts` (the PGlite pattern), `dashboard/scripts/verify-lessons.ts` and `dashboard/scripts/inject-lessons.ts` (the CLI pattern), `dashboard/scripts/rehearse-inject-new.ts` (the exported `main` pattern).
+- Preserved the unrelated work in the tree: the PM count lines in `plan.md`, the tracked review files of `measure/runs/primary_v2_look_20261020/`, `video/storytime-song/scripts/render.mjs`, the modified `content/primary/quest-6.1` and `content/primary/quest-6.2` files, and the untracked run logs of the level 6 write. The plan commit holds only the Task 7.9 hunk.
+
+## Red command
+
+Command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/publish-run.test.ts'`
+
+Result: exit 1; 14 tests; 14 failed; 0 skipped.
+
+- Q1 to Q9 failed with `Cannot find module '/lib/inject/publish-run'`.
+- Q10 to Q14 failed with `Cannot find module '/scripts/publish-lessons'`.
+- No row failed for another reason. No test was skipped and no test was filtered out.
+- The run took 264 ms. The level 6 production write held a heavy slot; the wrapper queued and ran the command in the next free slot. That run was not stopped.
+
+## Rows and the contract they pin
+
+- Q1: `collectPublishIds` gives the unique `db.new.articleId` of every package, in request order.
+- Q2: a package with no `db.new.articleId` throws an error with the name `PublishInputError`. The message names the package id (`quest-5`) and holds no lesson title and no lesson text.
+- Q3: an id that is not a uuid throws the same named error.
+- Q4: `runPublish` publishes the requested articles. `lines[0]` is `PUBLISH requested=2 linked=2 published=2 blocked=0` and `lines[1]` is `PUBLISH_VERIFY requested=2 published=2 blocked=0`. The exit code is 0.
+- Q5: an article without one link class stays unpublished. The exit code is 1, the blocked id has a line of its own, and the linked article of the same call still publishes. That last part is the current behavior of `publishNewLessons`; the test asserts it and does not change it.
+- Q6: a second run on published articles gives the same lines and the exit code 0.
+- Q7: the verify counts come from a fresh SELECT. The test counts the SELECTs on `articles` (at least two: the read of `publishNewLessons` and the re-check) and compares the verify line with an independent count query.
+- Q8: an article that is published without its links is not a success. The publish result counts one published article, the fresh SELECT counts two, and the exit code is 1.
+- Q9: no line of `runPublish` holds the package title, lesson text, a URL, or a secret. Every line is a label with `key=value` pairs.
+- Q10: importing the CLI module runs nothing. The module must not run when a test imports it, and no database client may be built.
+- Q11: `parsePublishArgs` refuses a call with no package file.
+- Q12: `parsePublishArgs` refuses an unknown flag.
+- Q13: `parsePublishArgs` refuses `--target legacy` and a missing `--target`. The default db env is `NEW_DATABASE_URL`, and `--db-env NAME` overrides it.
+- Q14: the CLI gives the exit code 1 for `--target legacy` and for a missing `--target`. The mocked `pg` client proves that no connection was made, and the printed output holds no URL.
+
+## Other evidence
+
+- ESLint passed on `dashboard/__tests__/publish-run.test.ts` (exit 0).
+- The test file holds 0 Thai characters.
+- The test file reads no file of `content/` and no package file. The one package file it writes goes to a temporary folder outside the repository and is removed after the test.
+- The database of every row is a PGlite instance in memory, seeded from `dashboard/lib/inject/rehearsal-schema.sql`. The test never opens a connection to a production database.
+
+## Files and commits
+
+- `dashboard/__tests__/publish-run.test.ts`
+- `measure/tracks/primary_injector_20261001/plan.md` (the Task 7.9 line and its contract)
+- `measure/runs/primary_injector_20261001/mid-red-p7-t79-b99c0703.log`
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: primary_injector_20261001
+phase: Phase 7: Preserve update values and publish only after links
+baseline_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+role_base_sha: b99c07033e925741fcf5911691264e5764af6aa2
+commits: pending (the test, the plan line, and this log land in one commit; a second commit adds that sha to this log)
+tests_run: heavy-run target __tests__/publish-run.test.ts exit 1, 14 tests run, 14 failed (Q1 to Q14), 0 skipped; every failure is "Cannot find module"; ESLint exit 0; 0 Thai characters in the test file
+files_changed: dashboard/__tests__/publish-run.test.ts; measure/tracks/primary_injector_20261001/plan.md; measure/runs/primary_injector_20261001/mid-red-p7-t79-b99c0703.log
+plan_updates: Task 7.9 marked [~] before the test edits, then [x] with the command evidence and the contract for Green
+known_failures: Q1 to Q9 fail because dashboard/lib/inject/publish-run.ts does not exist; Q10 to Q14 fail because dashboard/scripts/publish-lessons.ts does not exist
+handoff: Green Task 7.10 writes dashboard/lib/inject/publish-run.ts (collectPublishIds, runPublish) and dashboard/scripts/publish-lessons.ts (parsePublishArgs, main). The contract sits in the plan under Task 7.9. The publish step stays behind the [b] line of Phase 7. Facts changed: none.
+END_MEASURE_AGENT_RESULT

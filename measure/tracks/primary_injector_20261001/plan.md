@@ -282,8 +282,21 @@ Phase 7 implements the 2026-12-09 decisions. It does not approve content, write 
   Do not run PROJECT_TESTS while Task 7.4b is intentionally red. Require all final tests to pass with zero skips.
 - [x] Task 7.8 (Green, docs and memory): update the approved Measure documentation and memory with the write-preservation and publish-last contract. Keep each memory file at or below 50 lines. Gate: files meet line and zero-Thai checks; plan claims match captured evidence. Risk: low. Owner: Green. 301216d
   Evidence (301216d): the field map `docs/content-plans/primary-db-field-map.md` is version 1.6 with a Phase 7 section. `measure/tech-debt.md` and `measure/lessons-learned.md` hold 50 lines each; each moved row or entry sits unchanged in its archive. The changed live files hold 0 Thai characters. `measure/lessons-learned-archive.md` holds 3 Thai lines from 2026-11-24, unchanged by this task. The plan claims match `dashboard/lib/inject/new-db.ts`, `dashboard/lib/inject/new-run.ts`, and the Task 7.5 rehearsal evidence. Log: `measure/runs/primary_injector_20261001/jr-green-p7-t78-15937f98.log`. Deviation: Task 7.8 ran before Tasks 7.6 and 7.7, as the orchestrator assigned it.
+- [x] Task 7.9 (Red): add `dashboard/__tests__/publish-run.test.ts` with rows Q1 to Q14. The real publish step has no entry point today; only `rehearse.ts` calls `publishNewLessons`. Target: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/publish-run.test.ts'`. Red gate: every row fails for missing behavior only (the module `dashboard/lib/inject/publish-run.ts` and the script `dashboard/scripts/publish-lessons.ts` do not exist), every test runs, zero skips, ESLint passes. Risk: high. Owner: Red.
+  Red evidence: the targeted command exited 1 with 14 tests, 14 failed, and 0 skipped. Each row failed with `Cannot find module`: Q1 to Q9 for `dashboard/lib/inject/publish-run.ts`, Q10 to Q14 for `dashboard/scripts/publish-lessons.ts`. ESLint exited 0 on the test file. The test file holds 0 Thai characters. Log: `measure/runs/primary_injector_20261001/mid-red-p7-t79-b99c0703.log`.
+  Contract for Green (Task 7.10):
+  - `dashboard/lib/inject/publish-run.ts` exports `collectPublishIds(packages)` and `runPublish(db, packages)`.
+  - A package item is `{ id, pkg }`. The `id` is the package id, such as `quest-5/l01`. The `pkg` is the package. Every item also carries the package fields.
+  - `collectPublishIds` gives the unique `db.new.articleId` of every package, in request order.
+  - A package with no `db.new.articleId` and an id that is not a uuid throw an error with the name `PublishInputError`. The message names the package id only. It never holds the lesson title or lesson text.
+  - `runPublish(db, packages)` calls `publishNewLessons(db, ids)` of `dashboard/lib/inject/new-run.ts`. It then runs a fresh read-only SELECT of `is_published = true` and `is_draft = false` for the requested ids.
+  - `lines[0]` is `formatPublishLine(result)`. `lines[1]` is `PUBLISH_VERIFY requested=N published=N blocked=N`. The counts come from the fresh SELECT. A blocked id has a line of its own.
+  - `exitCode` is 0 only when requested = published, blocked = 0, and the fresh SELECT agrees with the publish result. Otherwise it is 1.
+  - `dashboard/scripts/publish-lessons.ts` exports the pure `parsePublishArgs(argv)` and `main(argv)`. The parser refuses no files, an unknown flag, `--target legacy`, and a missing `--target`. The default db env is `NEW_DATABASE_URL`. The flag `--db-env NAME` overrides it.
+  - `main` gives the exit code 1 for `--target legacy` and for a missing `--target`. It makes no database connection. The module does not run when a test imports it.
+  - No line of the library or of the CLI holds a URL, a secret, or lesson text.
 
-Order of work: Tasks 7.4a, 7.4b, 7.4c, 7.5, 7.6, 7.7, and 7.8 in that order. Task 7.5 starts only after Task 7.4c.
+Order of work: Tasks 7.4a, 7.4b, 7.4c, 7.5, 7.6, 7.7, 7.8, and 7.9 in that order. Task 7.5 starts only after Task 7.4c.
 
 Phase 7 closed file list (checked at acceptance):
 
