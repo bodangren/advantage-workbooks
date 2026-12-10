@@ -1,34 +1,42 @@
-PRODUCTION COUNT, READ-ONLY, level 5, 2026-12-10
-Track: primary_injector_20261001. Role: Green (measure-jr-green), stage 1 of 2.
-Authority: PM order 2026-12-10 06:40, level 5 write GO (Task Rl9uUWJfNk5randUOUlFMw). Stage a (read-only count) and stage b (stop conditions) only.
-Start HEAD: f95000ca5a8c85e59f6fdf79c7d71f1738e17d48
-role_base_sha: f95000ca5a8c85e59f6fdf79c7d71f1738e17d48
-State: no database action ran. 0 statements. 0 commits of content.
+Level 5 count, PM run, 2026-12-10 10:40, read-only
 
-Result: BLOCKED before the production read. No production row exists in this file.
+Track: primary_injector_20261001.
+Runner: the PM. The run used a read-only transaction (BEGIN READ ONLY ... ROLLBACK).
+Authority: PM order of 2026-12-10 10:40.
+State: no write ran. No row changed.
 
-Step 1. keep ids for level 5. Command: the generator in the header of measure/runs/primary_injector_20261001/count-answer-rows-20261209.sql, with the map file read inside node, level 5. Exit 0.
-keep_ids_count=50
-keep_ids_distinct=50
-keep_ids_empty=0
+student_answers.question_id 0
+user_activity.details 0
+primary_lesson_attempts.activities 0
+mastery_evidence.source_id 0
+TOTAL 0
+info.old_questions mcq 500, saq 250, laq 250
+info.primary_question_objectives 0
+keep_ids_given 50
+articles_found 50
+articles_at_the_level 50
+articles_not_at_the_level 0
+mastery_evidence prefix 0
 
-Step 2. read-only production count. Not run. The count file needs a psql session with the production URL and a read role. Blockers measured in this session:
-NEW_DATABASE_URL set: 0
-LEGACY_DATABASE_URL set: 0
-PRIMARY_V2_DATABASE_URL set: 0
-login shell DB variables: 0
-psql on PATH: 0
-podman containers running: 0
-listener on 127.0.0.1:5433: 0
-Steps 2, 3 and 4 did not run: 0 query rows, 0 checked articles, 0 child-row counts, 0 before-state counts.
+Extra read (PM): the 50 keep articles map to 50 rows in articles.
+All 50 have is_published=true, published=true, is_draft=false.
+articles_total 626
 
-Step 2a. The documented route is refused to an agent. docs/content-plans/primary-db-field-map.md (version 1.6, section "Production load and local copy") says: "Daniel runs these commands in his own terminal. An agent does not read the secret and does not start the proxy." plan.md line 109 says: "The PM runs the write and measure/runs/primary_injector_20261001/count-answer-rows-20261209.sql." The route needs the gcloud secret PRIMARY_V2_DATABASE_URL and a Cloud SQL proxy. This role did not read the secret and did not start the proxy.
+Rulings
 
-Stop conditions of the PM order (step b): not evaluated. Data: 0 rows.
-verdict=STOP_NO_DATA
+Ruling 1: the old question rows (500/250/250) are what the injector replaces.
+They are not a stop. The stop is TOTAL not 0. TOTAL is 0.
 
-Ambiguity flagged, not decided. The PM's step b says "STOP if any of the 50 keep articles has old child rows". The rehearsal of 2026-12-10 on the copy shows old question rows already exist for the 50 level 5 articles: mcq 500, saq 250, laq 250. The injector replaces those rows. The same rehearsal gives count-answer TOTAL 0. So "0 old child rows" likely means student-answer links (the TOTAL row). This report keeps the two numbers apart and asks the orchestrator to confirm the meaning.
+Ruling 2: the PM stop line "any keep article published now" is withdrawn.
+Phase 7 stages updates unpublished by design until the links are back.
+The hidden window must be short.
 
-No database URL was printed. No environment value was printed.
-url_hits_postgres_or_postgresql: 0
-thai_characters: 0
+Ruling 3: the 2026-11-27 rule wins (plan line 14).
+The injector reads PRIMARY_V2_DATABASE_URL (project primary-advantage) only inside the command, through dashboard/scripts/db/proxy-url.js, and never prints it.
+The PM started the Cloud SQL proxy on 127.0.0.1:5433.
+
+Earlier attempt (injector role, no access)
+
+The injector role ran no database action. It had no psql, no proxy and no database URL.
+It did not read the secret.
+verdict STOP_NO_DATA

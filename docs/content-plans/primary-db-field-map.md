@@ -1,6 +1,7 @@
 # Primary database field map (lesson package → app)
 
-Version 1.6 | Date 2026-12-09 | Status: Draft | Owner: Daniel Bo | Internal
+Version 1.7 | Date 2026-12-10 | Status: Draft | Owner: Daniel Bo | Internal
+Change note v1.7: the 2026-11-27 access rule and the three steps of a production write.
 
 Track: `measure/tracks/primary_injector_20261001`. Sources: `../primary-advantage/prisma/schema.prisma`, `types/index.d.ts`, `lib/storage-config.ts`, the generators in `server/utils/genaretors/`, `reading-advantage-monorepo/packages/db/src/schema/{content,questions,primary}.ts`, and `tutor-advantage/services/learning-service/src/services/PrimaryAdvantageDB.ts`.
 
@@ -16,7 +17,7 @@ Track: `measure/tracks/primary_injector_20261001`. Sources: `../primary-advantag
 
 ## Production load and local copy (method of 2026-10-06)
 
-Daniel runs these commands in his own terminal. An agent does not read the secret and does not start the proxy. An agent writes the packages, gives the commands, and checks the results.
+An agent writes the packages, gives the commands, and checks the results. An agent reads `PRIMARY_V2_DATABASE_URL` only inside the command that needs it, through `dashboard/scripts/db/proxy-url.js`, and never prints, logs or writes it (rule of 2026-11-27). The PM or Daniel starts the Cloud SQL proxy. A production write needs a fresh backup, a dry run with the expected counts, and a verify that matches after the write.
 
 1. Start the Cloud SQL proxy, and keep it open:
 
