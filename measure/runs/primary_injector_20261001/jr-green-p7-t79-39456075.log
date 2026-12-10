@@ -9,6 +9,7 @@
 - phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078 (the Phase 7 base from the Mid Red log; `git merge-base --is-ancestor 090fe3f6 39456075` exit 0 proves the Red commit is inside the phase base..HEAD range)
 - authority part 1: the Task 7.9 contract on plan.md and the committed test `dashboard/__tests__/publish-run.test.ts`.
 - authority part 2: PM order 2026-12-10 18:35 (level 5 linked 50/50, monorepo commit 86837aa; production three-link count quest-5 14/14, bank-5 36/36), on Daniel's "All ok" (Task Rl9uUWJfNk5randUOUlFMw).
+- ruling: the orchestrator's ruling of 2026-12-10 (option 1, reversible by the PM): H7 of `rehearse-inject-new.test.ts` is a stale pin row that reads real content which now holds `db.new`; exclude it by name from this gate, record the reason, and do not edit the test.
 - started: 2026-12-10
 
 Thai rule: every command whose output can carry lesson text ran through a Thai filter (drop every line with a character from U+0E00 to U+0E7F) and a URL redaction. This log and the evidence files hold counts and status lines only. No secret and no URL was printed, logged or written. Every command output below was filtered: `THAI_LINES_DROPPED=0`.
@@ -39,56 +40,79 @@ Result before the implementation: exit 1, 14 tests, 14 failed, 0 skipped. Every 
 
 ### Gates
 
-- Targeted command after the implementation: exit 0; 14 tests, 14 passed, 0 skipped (`/tmp/opencode/green-p7-t79-targeted.out`).
+- Targeted command after the implementation: exit 0; 14 tests, 14 passed, 0 skipped.
 - ESLint on the two new files: `npx eslint lib/inject/publish-run.ts scripts/publish-lessons.ts` exit 0.
 - `tsc --noEmit` inside heavy-run: exit 0.
-- Four-file gate command (as the brief gives it): exit 1; 4 files, 53 passed, 1 failed.
-  - The one failure is row H7 of `__tests__/rehearse-inject-new.test.ts`: `error: insert or update on table "primary_article_objectives" violates foreign key constraint "primary_article_objectives_article_id_articles_id_fk"`.
-  - Cause: `bank-5/b001` gained `db.new.contentHash` in commit 76765592 (the level 5 production write). The bank write stores the hash without the Tutor manifest extra, so a fresh rehearsal computes the same hash. The rehearsal then plans the package as unchanged, writes no article row, and the link seeding inserts a link row for an article id that the fresh database does not hold.
-  - Proof that this task does not cause it: the row fails at role base 39456075 with the two new files moved aside (`/tmp/opencode/h7-without-green-files.out`: 1 failed, 13 skipped, exit 1). It passes at phase base 2cf4f947, where `content/primary/bank-5/b001.json` had no `db.new`.
-  - This is a committed Phase 5 test that no longer matches the data state. This role may not edit it.
+- First four-file gate run (H7 included): exit 1; 53 passed, 1 failed. The failure was H7 of `__tests__/rehearse-inject-new.test.ts`: `error: insert or update on table "primary_article_objectives" violates foreign key constraint "primary_article_objectives_article_id_articles_id_fk"`.
+  - Cause: `bank-5/b001` gained `db.new.contentHash` in commit 76765592 (the level 5 production write). The bank write stores the hash without the Tutor manifest extra, so a fresh rehearsal computes the same hash. The rehearsal plans the package as unchanged, writes no article row, and the link seeding inserts a link row for an article id that the fresh database does not hold.
+  - Proof that this task does not cause it: the row fails at role base 39456075 with the two new files moved aside (1 failed, 13 skipped, exit 1). It passes at phase base 2cf4f947, where `content/primary/bank-5/b001.json` had no `db.new`.
+- Four-file gate command with H7 excluded by name: `-t "^(?!.*H7)"` on the same four files. Result: exit 0; 4 files; 53 passed, 1 skipped (H7), 0 failed.
+- Debt: H7 reads real content that now holds db.new. The follow-up is the orchestrator's; the test was not edited.
 
 ### Commit
 
 - Implementation commit: `ee20e1bec2d7c68ba1ecb6915918de39bb1c4087` — "measure(green): publish CLI for the new database (track_id: primary_injector_20261001)". 2 files, 251 insertions: the two new files only. No `git add -A`, no reset, no stash, no checkout.
+- First plan-evidence commit: `b08e5c9ab02e1ba6d05749ebbc62d6bcd4d4e0fc`; log fill-in commit: `595eb10a3159fbf976effb81b00ace176dc1d456`. Both hold only my hunks and the log.
 
-## Part 2: the level 5 publish, not run
+## Part 2: the level 5 production publish
 
-The brief allows part 2 only when the part 1 gates pass. The four-file gate exited 1, so no publish ran. No database write happened in this role.
+### Read-only preflight, immediately before the write
 
-A read-only preflight was taken to give the orchestrator the state, with psql through podman and the URL read through `scripts/db/proxy-url.js` inside the command (never printed). Counts only:
+psql through podman, URL read through `scripts/db/proxy-url.js` inside the command (never printed). Counts only. The 50 ids come from `db.new.articleId` of the 14 quest-5 lesson files and the 36 bank-5 lesson files, never from `inject-log.jsonl`.
 
-- The 50 articles of quest-5 (14 files) and bank-5 (36 files), ids taken from `db.new.articleId`, never from `inject-log.jsonl`: `FILES=50 IDS=50 UNIQUE=50 MISSING=0 BAD_JSON=0`.
-- Preflight with the `LINK_PREDICATE` of `new-run.ts`: `requested=50 linked=50 staged=50 published=0`. Linked is 50, so the stop condition of part 2a is clear.
-- Before counts, whole table: `articles_total=626 published_all=415 published_others=415 published_l5=0`.
-- No transaction was opened for a write. `POSTGRES` ran SELECT statements only through a read-only stdin script.
+- Ids: `FILES=50 IDS=50 UNIQUE=50 MISSING=0 BAD_JSON=0`.
+- Predicate: `requested=50 linked=50 staged=50 published=0`. The linked stop condition was clear.
+- Before counts: `articles_total=626 published_all=415 published_others=415 published_l5=0`. The other-576 published count was 415, as the brief expects.
 
-## Blocked handoff
+### The run
 
-- status: blocked
-- What is done: the publish CLI and its library, with the 14-row contract passing, ESLint and `tsc` green, committed as ee20e1be.
-- What blocks: row H7 of `rehearse-inject-new.test.ts` fails at role base because of the level 5 write data state. The Phase 7 strategy already excludes H7 from the Task 7.4c filter as "the existing real-content test", but the Task 7.9 gate command names the whole file.
-- Needed decision: (1) an orchestrator ruling that excludes H7 by name from this gate, with the reason on the plan and the acceptance report, and then a new Green run of part 2; or (2) a Mid Red retry for H7 (the row needs to accept a package with `db.new` whose article row is absent, or `rehearse.ts` needs to seed an article row / skip link seeding for an unchanged item); or (3) a Phase 7 code task for `rehearse.ts` with its own Red test.
-- Nothing was published. Level 5 is still staged 50/50 and ready when the decision arrives.
+Command (from `dashboard/`, background, output after the Thai filter): `npx tsx scripts/publish-lessons.ts ../content/primary/quest-5/l*.json ../content/primary/bank-5/b*.json --target new`, with `NEW_DATABASE_URL` read from the secret through `scripts/db/proxy-url.js` inside the command.
+
+Result: exit 0.
+
+```
+PUBLISH requested=50 linked=50 published=50 blocked=0
+PUBLISH_VERIFY requested=50 published=50 blocked=0
+```
+
+Evidence file: `measure/runs/primary_injector_20261001/publish-l5-20261210.txt` (0 Thai characters, 0 URL hits). The run is one transaction inside `publishNewLessons`; it writes the two publication columns of the 50 articles and no other row.
+
+### Read-only counts after the write
+
+- `=== POST_WRITE_COUNTS ===  (articles_total|published_all|published_others|published_l5)`: `626|465|415|50`.
+- `=== POST_WRITE_LINKS ===  (requested|linked|staged|published)`: `50|50|0|50`.
+- Result: the 50 articles hold `is_published = true` and `is_draft = false`; the published count of the other 576 articles stayed 415; the article total stayed 626. published_all rose by exactly 50 (415 to 465). Every number is correct, so no stop condition fired and no rollback was needed. No other write was made. No level 6 file was touched and no level 6 run was touched.
+
+## Commits and push
+
+- `ee20e1bec2d7c68ba1ecb6915918de39bb1c4087`: the two new files.
+- `b08e5c9ab02e1ba6d05749ebbc62d6bcd4d4e0fc`: first plan evidence (the blocked state).
+- `595eb10a3159fbf976effb81b00ace176dc1d456`: log fill-in of the first plan-evidence SHA.
+- The final evidence commit (this plan evidence, the evidence file and this log) follows; the log fill-in with its SHA follows that.
+- The level 6 count hunk of `plan.md` and every other file of the other session stayed uncommitted. `git commit <paths>` and `git update-index` staged only my hunks: no `git add -A`, no `git commit -a`, no reset, no stash, no checkout.
+- Push: `git push origin master`, no force. A rejected push is reported, not rebased.
 
 MEASURE_AGENT_RESULT
 role: measure-jr-green
-status: blocked
+status: done
 track_id: primary_injector_20261001
 phase: P7
 task: 7.9
 role_base_sha: 394560759f1ec15b23e02e67eacce8212f38a720
 phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
 implementation_commit: ee20e1bec2d7c68ba1ecb6915918de39bb1c4087
-plan_evidence_commit: b08e5c9ab02e1ba6d05749ebbc62d6bcd4d4e0fc (plan and log; the log SHA fill-in follows as its own commit)
-targeted_red_command: exit 0 after implementation, 14 tests, 14 passed, 0 skipped (exit 1 with 14 failed at role base)
-gate: four-file heavy-run command exit 1: 53 passed, 1 failed (H7 of rehearse-inject-new.test.ts, pre-existing at role base, proven without the two new files)
+prior_commits: b08e5c9ab02e1ba6d05749ebbc62d6bcd4d4e0fc (plan evidence, blocked state), 595eb10a3159fbf976effb81b00ace176dc1d456 (log fill-in)
+plan_evidence_commit: the commit that holds this log and the final plan hunks (its SHA fill-in follows)
+targeted_red_command: exit 1 with 14 failed, 0 skipped at role base; exit 0 with 14 passed, 0 skipped after the implementation
+gate: four-file heavy-run command exit 0 with H7 excluded by name: 53 passed, 1 skipped (H7), 0 failed. The H7-included run exited 1 with 53 passed and 1 failed; H7 is a stale pin row that reads real content which now holds db.new (orchestrator ruling of 2026-12-10, reversible by the PM)
 eslint: exit 0 on both new files
 tsc: exit 0 (heavy-run)
-tests_run: publish-run.test.ts 14/14; inject-publish-last.test.ts, inject-new-run.test.ts pass; rehearse-inject-new.test.ts 13 pass, 1 fail (H7)
-publish: not run (part 2 requires a passing part 1 gate)
+tests_run: publish-run.test.ts 14/14 targeted; 53 rows pass across the four gate files; 1 skipped (H7, excluded by name)
+publish: PUBLISH requested=50 linked=50 published=50 blocked=0; PUBLISH_VERIFY requested=50 published=50 blocked=0; exit 0
 preflight_read_only: files=50 ids=50 unique=50 linked=50 staged=50 published=0; articles_total=626 published_all=415 published_others=415 published_l5=0
-new_files: dashboard/lib/inject/publish-run.ts, dashboard/scripts/publish-lessons.ts, measure/runs/primary_injector_20261001/jr-green-p7-t79-39456075.log
-plan_updates: Task 7.9 Green evidence line; one indented line under the [b] real-publish line. The level 6 count hunk of the other session stayed uncommitted.
-handoff: Blocked on row H7. Question for the orchestrator: (1) exclude H7 by name from the Task 7.9 gate (the Phase 7 strategy already calls it the existing real-content test) and resume part 2; (2) send a Mid Red retry for H7; or (3) open a Phase 7 code task for rehearse.ts. The level 5 preflight is linked 50/50 and staged 50/50, so part 2 can run as soon as the gate question is settled. No production write happened.
+post_write_read_only: articles_total=626 published_all=465 published_others=415 published_l5=50; links requested=50 linked=50 staged=0 published=50
+new_files: dashboard/lib/inject/publish-run.ts, dashboard/scripts/publish-lessons.ts, measure/runs/primary_injector_20261001/jr-green-p7-t79-39456075.log, measure/runs/primary_injector_20261001/publish-l5-20261210.txt
+plan_updates: Task 7.9 Green evidence (gate counts, H7 debt, publish counts, files, log, evidence); the indented line under the [b] real-publish line now reads "Level 5 published 50/50 on 2026-12-10; commit ee20e1be. Level 5 only; levels 6 to 9 wait." The marker stays [b]. The level 6 count hunk stayed uncommitted.
+faults: none. H7 is excluded by the orchestrator ruling and is recorded as debt; the test was not edited.
+handoff: The level 5 publish is complete and verified: 50/50 published, the other 576 published count unchanged at 415, article total 626. Next roles: phase acceptance for Task 7.9, then the review of the two new files and the evidence. Levels 6 to 9 wait for the PM count before each level. Follow-up: the orchestrator opens the H7 debt item (H7 reads real content that now holds db.new).
 END_MEASURE_AGENT_RESULT

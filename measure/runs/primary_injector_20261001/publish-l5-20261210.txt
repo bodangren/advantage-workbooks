@@ -1,0 +1,33 @@
+# Level 5 publish, new database, 2026-12-10 (track primary_injector_20261001)
+
+Session: Green, Task 7.9. Authority: PM order 2026-12-10 18:35 on Daniel's "All ok" (Task Rl9uUWJfNk5randUOUlFMw).
+Thai filter: every line below ran through the filter (0 Thai characters kept). No URL and no secret is written.
+
+## Read-only preflight, immediately before the write (counts only)
+
+```
+=== PRE_WRITE_PREFLIGHT ===  (requested|linked|staged|published)
+50|50|50|0
+=== PRE_WRITE_COUNTS ===  (articles_total|published_all|published_others|published_l5)
+626|415|415|0
+```
+
+## The run
+
+```
+PUBLISH requested=50 linked=50 published=50 blocked=0
+PUBLISH_VERIFY requested=50 published=50 blocked=0
+THAI_LINES_DROPPED=0
+PUBLISH_EXIT=0
+```
+
+## Read-only counts after the write (counts only)
+
+```
+=== POST_WRITE_COUNTS ===  (articles_total|published_all|published_others|published_l5)
+626|465|415|50
+=== POST_WRITE_LINKS ===  (requested|linked|staged|published)
+50|50|0|50
+```
+
+published_all rose by exactly 50 (415 to 465). The published count of the other 576 articles stayed 415. The 50 level 5 articles hold `is_published = true` and `is_draft = false`. The article total stayed 626.
