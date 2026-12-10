@@ -80,8 +80,8 @@ step: verify-l5-r4
 role_base_sha: ae23ed671d1d5ebe4b5e12b3c576ab4426f71325
 phase_base_sha: ae23ed671d1d5ebe4b5e12b3c576ab4426f71325
 verify: matches=50 differs=0 exit=0 (50 of 50 packages match the production new database)
-commits: 76765592cb4b17340a540df691e0d566065a8cfb (level 5 write, verify 50/50), 155bb4d5de1cd3898f32afe24655d969024e41fb (plan evidence sha), <sha of commit 2> (tags.json export)
-pushes: 3 pushes of origin/master, all exit 0, no force push
+commits: 76765592cb4b17340a540df691e0d566065a8cfb (level 5 write, verify 50/50), 155bb4d5de1cd3898f32afe24655d969024e41fb (plan evidence sha), 48494fbc1f500b6b91a06f34981e7116dd50d67e (tags.json export), plus this log sha fill-in commit.
+pushes: 4 pushes of origin/master, all exit 0, no force push
 plan_updates: plan.md line 109 holds the evidence block (result, verify command, output counts, state check, the backup ids, the evidence paths, the commit sha). The marker stays `[~]`. No task was flipped to `[x]`; the Phase 7 publish step for the 50 packages waits for the monorepo import and the backfill.
 new_files: measure/runs/primary_injector_20261001/verify-l5-20261210.txt, measure/runs/primary_injector_20261001/verify-l5-20261210.raw.txt, measure/runs/primary_injector_20261001/tags-export-l5-20261210.txt, measure/runs/primary_injector_20261001/jr-green-p5-verify-l5-r4-ae23ed67.log, content/primary/quest-5/inject-log.jsonl, content/primary/bank-5/inject-log.jsonl
 backups: Cloud SQL backup id 1796874931576; bucket pre-write backup/20261210-035526/; bucket in-write backup/20261210-043431/ and backup/20261210-060558/
