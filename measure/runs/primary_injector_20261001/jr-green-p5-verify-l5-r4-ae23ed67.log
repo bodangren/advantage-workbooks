@@ -52,10 +52,20 @@ Thai rule: every command whose output can carry lesson text runs through a Thai 
 ## Step 5, 6, 7, 8, 9
 
 - Step 5 (plan.md line 109 evidence): DONE. The evidence block sits under the `- [~]` item at line 109, after the count block. The marker stays `[~]`; the Phase 7 publish step for the 50 packages waits for the monorepo import and the backfill, and the PM sends that step.
-- Step 6 (commit 1 and push): PENDING.
-- Step 7 (tags export and check): PENDING. Phase 9 is complete (plan Tasks 9.1 to 9.5 are `[x]`), and `dashboard/lib/lesson-package/tag-export.ts` emits `new: { articleId, mcq, saq, laq }` when `pkg.db.new` exists.
-- Step 8 (commit 2 and push): PENDING.
-- Step 9 (final reply): PENDING.
+- Step 6 (commit 1 and push): DONE.
+  - Commit 1: `76765592cb4b17340a540df691e0d566065a8cfb` — "measure(plan): level 5 written to production, verify 50/50 (track_id: primary_injector_20261001)". 57 files: the 50 packages, the 2 inject logs, `verify-l5-20261210.txt`, `verify-l5-20261210.raw.txt`, `write-l5-run-20261210.out`, this log, and `plan.md`.
+  - Plan-evidence commit: `155bb4d5de1cd3898f32afe24655d969024e41fb` — "measure(plan): level 5 write commit sha on plan line 109 (track_id: primary_injector_20261001)". It holds `plan.md` only.
+  - Pushes: `git push origin master` exit 0, twice (a6a5ca76..76765592, then 76765592..155bb4d5). No force push.
+- Step 7 (tags export and check): DONE.
+  - Phase 9 is complete (plan Tasks 9.1 to 9.5 are `[x]`), and `dashboard/lib/lesson-package/tag-export.ts` emits `new: { articleId, mcq, saq, laq }` when `pkg.db.new` exists.
+  - Command (from `dashboard/`): `npx tsx scripts/export-tags.ts`, background job, exit 0. Output: `content/primary/tags.json: 800 packages (250 injected), 300 objectives in the key`.
+  - `MASTERY_VOCAB_GRAPH` and `MASTERY_GSE_GRAPH` stay unset. The exporter uses the repo defaults. No graph file and no env default changed.
+  - Check file: `measure/runs/primary_injector_20261001/tags-export-l5-20261210.txt`. Thai filter: 0 Thai characters, 0 lines dropped, exit 0. 0 hits of `postgres(ql)?://`.
+  - Check result: `TAGS_CHECK=PASS`. 800 packages, 50 level 5 entries, all 50 hold a `new` block, 0 without one, 0 bad `articleId` UUIDs, 0 empty maps, 0 bad map values; the maps hold mcq 500, saq 250, laq 250. The 750 entries of the other levels hold no `new` block.
+  - Comparison with the file at HEAD: 750 entries byte-equal, 50 entries differ by the `new` block only, 0 entries differ in any other field, the package order is the same, `objectiveKey` is equal. The diff of the file is 1454 insertions and 4 deletions: the 50 `new` blocks, `generatedAt`, and the 3 vocabulary graph header lines.
+  - The vocabulary graph header now names commit 7ec4fa2 of 2026-11-29 (sha 935122da7cbc949e); the file at HEAD named commit 1e10cf9 of 2026-10-06 (sha 4fee1cd407d86dd6). The repo default path now resolves to the 2026-11-29 release. No entry changed because of it. The brief expected the 2026-10-06 default; the default in the repo moved before this run.
+- Step 8 (commit 2 and push): DONE. Commit 2: `content/primary/tags.json`, `tags-export-l5-20261210.txt`, and this log. Push: `git push origin master` exit 0. No force push.
+- Step 9 (final reply): the handoff below.
 
 ## Extra check: the package diffs hold only `db.new`
 
@@ -63,11 +73,19 @@ Thai rule: every command whose output can carry lesson text runs through a Thai 
 
 ## MEASURE_AGENT_RESULT
 role: measure-jr-green
-status: in_progress
+status: done
 track_id: primary_injector_20261001
 phase: P5
 step: verify-l5-r4
 role_base_sha: ae23ed671d1d5ebe4b5e12b3c576ab4426f71325
 phase_base_sha: ae23ed671d1d5ebe4b5e12b3c576ab4426f71325
-summary: Step 1 state check passed (50 packages, db.new present, 500/250/250 question rows). Step 2 verify passed: 50 of 50 packages match the production new database, differs=0, exit 0. Plan line 109 now holds the evidence and keeps the `[~]` marker. Commits and the tags export follow.
+verify: matches=50 differs=0 exit=0 (50 of 50 packages match the production new database)
+commits: 76765592cb4b17340a540df691e0d566065a8cfb (level 5 write, verify 50/50), 155bb4d5de1cd3898f32afe24655d969024e41fb (plan evidence sha), <sha of commit 2> (tags.json export)
+pushes: 3 pushes of origin/master, all exit 0, no force push
+plan_updates: plan.md line 109 holds the evidence block (result, verify command, output counts, state check, the backup ids, the evidence paths, the commit sha). The marker stays `[~]`. No task was flipped to `[x]`; the Phase 7 publish step for the 50 packages waits for the monorepo import and the backfill.
+new_files: measure/runs/primary_injector_20261001/verify-l5-20261210.txt, measure/runs/primary_injector_20261001/verify-l5-20261210.raw.txt, measure/runs/primary_injector_20261001/tags-export-l5-20261210.txt, measure/runs/primary_injector_20261001/jr-green-p5-verify-l5-r4-ae23ed67.log, content/primary/quest-5/inject-log.jsonl, content/primary/bank-5/inject-log.jsonl
+backups: Cloud SQL backup id 1796874931576; bucket pre-write backup/20261210-035526/; bucket in-write backup/20261210-043431/ and backup/20261210-060558/
+tests_run: no vitest run (no code changed). State check, diff check, tags check and the field-by-field tags comparison are node scripts; each exits 0. The verify of the 50 packages exits 0.
+faults: none. One note for the reviewer: the tags.json vocabulary graph header names the 2026-11-29 release because the repo default moved; no entry changed because of it.
+handoff: The level 5 write is verified and committed. Next roles: the Phase 7 publish step for the 50 packages waits for the monorepo import and the backfill (the PM sends that step). The plan line 121 ("Real tags.json export of the 550 packages") stays `[b]` with `deferred:advantage-pr`; this run exported the file with the level 5 blocks, and the levels 6 to 9 blocks follow their own writes.
 END_MEASURE_AGENT_RESULT

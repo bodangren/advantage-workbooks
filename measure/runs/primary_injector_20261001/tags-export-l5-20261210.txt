@@ -1,0 +1,39 @@
+Tags export with the level 5 db.new ids (track primary_injector_20261001).
+
+Command (from dashboard/):
+  npx tsx scripts/export-tags.ts
+
+Default output: content/primary/tags.json. MASTERY_VOCAB_GRAPH and MASTERY_GSE_GRAPH stay unset, so the exporter uses the repo defaults. No graph file and no env default changed.
+
+Exporter output:
+content/primary/tags.json: 800 packages (250 injected), 300 objectives in the key
+EXPORT_EXIT=0
+
+Check of the exported file (a node script that prints keys and counts only, no lesson text):
+TAGS_FILE=content/primary/tags.json
+TAGS_PACKAGES=800 LEVEL5_ENTRIES=50 OTHER_ENTRIES=750
+LEVEL5_WITH_NEW=50 LEVEL5_WITHOUT_NEW=0
+LEVEL5_BAD_ARTICLE_UUID=0 LEVEL5_EMPTY_MAP=0 LEVEL5_BAD_VALUE_UUID=0 LEVEL5_BAD_KEY=0
+LEVEL5_MAP_MCQ=500 LEVEL5_MAP_SAQ=250 LEVEL5_MAP_LAQ=250
+OTHER_LEVELS_WITH_NEW=0 (rule: a new block appears only for a package with db.new)
+LEVEL5_KEYS=bank-5/1 bank-5/2 bank-5/3 bank-5/4 bank-5/5 bank-5/6 bank-5/7 bank-5/8 bank-5/9 bank-5/10 bank-5/11 bank-5/12 bank-5/13 bank-5/14 bank-5/15 bank-5/16 bank-5/17 bank-5/18 bank-5/19 bank-5/20 bank-5/21 bank-5/22 bank-5/23 bank-5/24 bank-5/25 bank-5/26 bank-5/27 bank-5/28 bank-5/29 bank-5/30 bank-5/31 bank-5/32 bank-5/33 bank-5/34 bank-5/35 bank-5/36 q5/1 q5/2 q5/3 q5/4 q5/5 q5/6 q5/7 q5/8 q5/9 q5/10 q5/11 q5/12 q5/13 q5/14
+TAGS_CHECK=PASS
+
+Comparison with the file at HEAD before the export:
+HEADER version a=1 b=1
+HEADER_FIELD version changed=false
+HEADER_FIELD generatedAt changed=true
+HEADER_FIELD source changed=false
+HEADER_FIELD graphs changed=true
+GRAPH gse a_commit=7344a27 a_date=2026-05-20 a_sha=fa57921df3c5bae9 | b_commit=7344a27 b_date=2026-05-20 b_sha=fa57921df3c5bae9
+GRAPH vocabulary a_commit=1e10cf9 a_date=2026-10-06 a_sha=4fee1cd407d86dd6 | b_commit=7ec4fa2 b_date=2026-11-29 b_sha=935122da7cbc949e
+OBJECTIVE_KEY equal=true
+PACKAGES a=800 b=800
+ONLY_IN_A=0 ONLY_IN_B=0
+ENTRIES equal=750 differ_only_by_new=50 differ_other=0 order_same=true
+OTHER_DIFF_FIELDS none
+ENTRIES_WITH_NEW a=0 b=50
+COMPARE_DONE
+
+The exporter writes one entry per package. The 50 level 5 entries hold the new block; the other 750 entries are byte-equal to the file at HEAD.
+THAI_LINES_TOTAL=38 THAI_LINES_DROPPED=0 THAI_CHARS_TOTAL=0
