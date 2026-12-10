@@ -122,7 +122,7 @@ The orchestrator runs `PROJECT_TESTS` once at `phase_base_sha` in a `git archive
     - State check before the verify: 50 packages changed, every one holds `db.new` with a UUID `articleId` and non-empty maps (mcq 500, saq 250, laq 250); the working tree differs from HEAD in the `db` block only.
     - Backups: Cloud SQL backup id 1796874931576; bucket pre-write backup/20261210-035526/; bucket in-write backup/20261210-043431/ and backup/20261210-060558/.
     - Evidence: measure/runs/primary_injector_20261001/verify-l5-20261210.txt; run output measure/runs/primary_injector_20261001/write-l5-run-20261210.out; log measure/runs/primary_injector_20261001/jr-green-p5-verify-l5-r4-ae23ed67.log.
-    - Commit: <sha of the level 5 write commit>.
+    - Commit: 76765592cb4b17340a540df691e0d566065a8cfb ("measure(plan): level 5 written to production, verify 50/50 (track_id: primary_injector_20261001)"), pushed to origin/master.
     - The task stays `[~]`: the Phase 7 publish step for the 50 packages waits for the monorepo import and the backfill. The PM sends that step.
 - [b] The deletions that come with that write: the transaction deletes old question and flashcard rows of each rebuilt article (`dashboard/lib/inject/new-db.ts:269-272`; 229 articles; student answers keep a text `question_id` with no foreign key). The PM opens the deletion Task together with the first level write. `deferred:deletion`
 - [b] The 42 similar level 5 old articles (levels_5_9 plan line 84) with `dashboard/scripts/delete-legacy-articles.ts`, after the level write and Daniel's level approval, with a backup first. In the rehearsal, check this script against the new schema on the real copy before any deletion. The PM opens the deletion Task with the first level write. deferred:deletion
