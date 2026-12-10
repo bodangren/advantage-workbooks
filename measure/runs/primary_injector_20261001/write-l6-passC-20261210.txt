@@ -1,0 +1,94 @@
+Level 6 pass C write into the production new database (track primary_injector_20261001).
+
+Scope: pass C = content/primary/bank-6 b037.json to b072.json, 36 packages (24 updates b037-b060 and the 12 inserts b061-b072).
+Level 6 has 100 packages. Pass A (quest-6.1 and quest-6.2, 28 lessons) was written and verified 28/28 (commit 79640b71).
+Pass B (b001 to b036, 36 lessons) was written and verified 36/36 (commit 9804ffdb).
+
+Authority: PM order 2026-12-10 16:35 (level 6; count TOTAL 0 on plan line 109) and PM order 2026-12-10 19:35, on Daniel's word "All ok" (Task Rl9uUWJfNk5randUOUlFMw) and Daniel's level 6 approval (Task ZjFWMElkbGpzdlM1dkRBMA).
+The PM count TOTAL is 0. The count rows are in prod-count-l6-20261210.txt and in plan.md line 109.
+The URL is read inside every command that needs it, through dashboard/scripts/db/proxy-url.js. It is never printed, logged or written.
+
+Preflight (read-only)
+
+  CONNECT_OK read_only=on database=primary_v2
+  READONLY rows articles=626 primary_legacy_id_map=98099
+  LEVEL5_ARTICLES points=50 rows_found=50 is_published_true=50 published_true=50 is_draft_true=0
+  PASS_A_PACKAGES total=28 with_db_new=28 uuid_article_ids=28
+  PASS_B_PACKAGES total=36 with_db_new=36 uuid_article_ids=36
+  PASS_C_PACKAGES total=36 approved=36 with_db_new=0 meta_replaces=24
+  Dry run of the 36 pass C packages (one call, exit 0, 1129 lines, 0 error lines):
+  SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=24 article_insert=12 rows_update=24 rows_insert=768 failed=0
+  The dry-run text stays outside the repository. This file holds counts and status lines only.
+
+Backups before the first write
+
+  Cloud SQL backup: gcloud sql backups create --instance cloud-sql --project reading-advantage --description "inject new level 6 pass C 2026-12-10", exit 0, status SUCCESSFUL.
+    Backup id 1796915745928
+  Cloud SQL backup of the first write command (the injector makes one): id 1796917288031
+  Bucket backup (pre-write, before the write command): backup/20261210-151738/
+    144 objects (6 app objects per update lesson): 144 copied, 0 missing, 0 failed
+  The 12 insert lessons have no old object. The 36 bank packages have no Tutor manifest, because the injector skips the Tutor clips for a bank role package (dashboard/scripts/inject-lessons.ts:237).
+  Bucket backups of the write (the injector copies the objects it replaces, one prefix per command):
+    backup/20261210-154122/ (5 lessons), backup/20261210-155734/ (5), backup/20261210-161338/ (5),
+    backup/20261210-162642/ (3), backup/20261210-163949/ (3), backup/20261210-164953/ (4)
+  The later commands hold only insert lessons, which have no old object.
+
+Write (9 heavy-run commands, each under the 5400 s limit)
+
+  Command form (from dashboard/):
+    PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/inject-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+  The first command made the Cloud SQL backup. The other eight ran with --no-backup.
+
+  chunk 1   b037-b041   5 lessons   798 s   exit 0
+  chunk 2   b042-b046   5 lessons   633 s   exit 0
+  chunk 3   b047-b051   5 lessons   740 s   exit 0
+  chunk 4   b052-b056   5 lessons   366 s   exit 1   the connection to the proxy dropped during b054
+  chunk 4b  b054-b056   3 lessons   431 s   exit 0   the rerun of the 3 lessons without db.new
+  chunk 5   b057-b060   4 lessons   532 s   exit 0
+  chunk 6   b061-b065   5 lessons   547 s   exit 0   inserts
+  chunk 7   b066-b070   5 lessons   563 s   exit 0   inserts
+  chunk 8   b071-b072   2 lessons   205 s   exit 0   inserts
+
+  Lessons written 36 of 36. Failed 0. Refused 0. Unchanged and skipped 0.
+  The fault of chunk 4: Error: Connection terminated unexpectedly, from the pg client, at 16:32:45Z, during the b054 transaction.
+    The proxy process never restarted (uptime 13 h 08 m at the check), so the drop was a network drop.
+    The transaction of b054 rolled back: b052 and b053 held db.new, and b054 to b056 held none.
+    The rerun of b054 to b056 wrote the 3 lessons and wrote their db.new back. The rerun is safe because the injector maps the lesson by its legacy id and updates the row in place.
+  Media: 216 app objects uploaded (6 per lesson: 3 images and 3 audios), 0 Tutor clips, 0 Tutor manifests.
+  Run output: measure/runs/primary_injector_20261001/write-l6-passC-run-20261210.out
+
+Time per lesson
+
+  36 lessons in 4815 s of command time. Mean 134 s per lesson (2.23 min).
+  The longest command used 798 s of the 5400 s limit.
+
+State check after the write (node, counts only, exit 0)
+
+  PACKAGES=100 OK=100 BAD=0 WITH_DB_NEW=100 UUID_ARTICLE_IDS=100 UNIQUE_IDS=100
+  MAP_TOTALS mcq=1000 saq=500 laq=500
+  BANK6_TOTALS packages=72 mcq=720 saq=360 laq=360
+  The 100 level 6 packages (quest-6.1 14, quest-6.2 14, bank-6 72) carry db.new. Every articleId is a UUID and all 100 are unique. The bank totals are the level 6 expectation (720/360/360).
+  DIFF_CHECK files=36 equal_without_db=36 content_changed=0 not_in_head=0
+  The working tree differs from HEAD in the db block only. No lesson content changed.
+
+Inject log
+
+  content/primary/bank-6/inject-log.jsonl  72 lines, 72 unique lessons, b001 to b072, 72 with target new, 0 with verify diffs
+  24 of the 36 pass C lines hold the bucket backup prefix of their write command, because only an update lesson replaces old objects. 5 of them hold the injector backup id (chunk 1).
+
+Verify (read-only, one call, all 36 files)
+
+  VERIFY_START 2026-12-10T17:32:10Z files=36 target=new
+  VERIFY_EXIT=0
+  VERIFY_END 2026-12-10T18:01:13Z
+  Result: 36 of 36 packages match, differs=0. The bucket check stays on (app files and the public HTTP check).
+  Evidence file: measure/runs/primary_injector_20261001/verify-l6-passC-20261210.txt
+  The first attempt passed. No attempt was repeated.
+
+Checks on the evidence files
+
+  hits of postgres(ql)?:// 0 in the run output, the verify file, the inject log and this file
+  Thai characters (U+0E00 to U+0E7F) 0 in the run output, the verify file, the inject log and this file
+  The lesson titles in the run output are replaced by TITLE-REMOVED (37 lines; b054 appears twice, once in the failed chunk 4 and once in the rerun)
+
+Status: PASS. 36 of 36 packages match the production new database. All 100 level 6 packages carry db.new.

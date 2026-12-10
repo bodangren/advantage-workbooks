@@ -1,0 +1,135 @@
+# Green · P5 level 6 production write, pass C (bank-6 b037-b072) · primary_injector_20261001
+
+- track: primary_injector_20261001
+- plan line: 109 (marker stays `[~]`)
+- role_base_sha: 43f01f6d3433af95a4961eb9c293e8af1e95ba34 (HEAD confirmed with `git rev-parse HEAD`; no commit after it)
+- phase_base_sha: 43f01f6d3433af95a4961eb9c293e8af1e95ba34 (the same commit: the level 6 production write is the open `[~]` line 109 of plan.md, and the orchestrator captured no other base for pass C)
+- route: deepseek/deepseek-flash#high (ra-quota pick green --not-family openai, run_id 10007)
+- Red model of this phase: openai/gpt-6-luna#high. This pass writes no test and reads no Red test: the live gate of this track is the production verify, not vitest.
+- authority: PM order 2026-12-10 16:35 (level 6; count TOTAL 0 on line 109) and PM order 2026-12-10 19:35 ("continue level 6 passes B and C, then the 100/100 verify and tags.json export"), on Daniel's "All ok" (Task Rl9uUWJfNk5randUOUlFMw) and level 6 approval (Task ZjFWMElkbGpzdlM1dkRBMA)
+- scope: level 6 = 100 packages (content/primary/quest-6.1 14, content/primary/quest-6.2 14, content/primary/bank-6 72). Pass A (28) and pass B (36, b001-b036) are written and verified. This session writes pass C = content/primary/bank-6/b037.json to b072.json (36 packages; 24 updates and the 12 inserts b061-b072).
+- started: 2026-12-10
+
+Thai rule: every command whose output can carry lesson text runs through the Thai filter (drop lines with a character from U+0E00 to U+0E7F; redact URLs; replace a lesson title with TITLE-REMOVED). The filter lives outside the repository (/tmp/opencode/thai-filter.js). The log, the evidence files and the .out file hold counts and status lines only. No secret value and no URL is printed, logged or written. The database URL is read inside the command that needs it, through dashboard/scripts/db/proxy-url.js.
+
+## Step 0: read-only preflight of the plan state
+
+- The required reading is done: plan.md line 14 and lines 109 to 159, `docs/content-plans/primary-db-field-map.md` v1.7, the pass B evidence files and log.
+- Unrelated working tree changes are present (the primary_v2_look run files, `video/storytime-song/scripts/render.mjs`, untracked files of other roles). They stay untouched.
+- HEAD is `43f01f6d3433af95a4961eb9c293e8af1e95ba34` = role base = phase base. No commit came after it. This task runs no Red test (a production run task), so there is no Red change to check in `phase_base_sha..HEAD`.
+
+## Step 1: the preflight (read-only)
+
+- The connect check reads the URL inside the command, through dashboard/scripts/db/proxy-url.js. Exit 0.
+  - `CONNECT_OK read_only=on database=primary_v2`
+  - `READONLY rows articles=626 primary_legacy_id_map=98099`
+  - The counts match the pass A and pass B preflights of 2026-12-10.
+- The 50 level 5 articles (read-only): `LEVEL5_ARTICLES points=50 rows_found=50 is_published_true=50 published_true=50 is_draft_true=0`.
+- The pass A and pass B packages (local): `PASS_A_PACKAGES total=28 with_db_new=28 uuid_article_ids=28`; `PASS_B_PACKAGES total=36 with_db_new=36 uuid_article_ids=36`.
+- The 36 pass C packages (local): `PASS_C_PACKAGES total=36 approved=36 with_db_new=0 meta_replaces=24`.
+- The dry run of the 36 pass C packages (one call, exit 0, 1129 lines, 0 error lines, 36 titles removed):
+  - `SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=24 article_insert=12 rows_update=24 rows_insert=768 failed=0`
+- The 24 updates are b037 to b060; the 12 inserts are b061 to b072. The counts match the level 6 total dry run of pass A (`article_update=88 article_insert=12`: 28 + 36 + 24 = 88).
+- The dry-run text stays outside the repository at /tmp/opencode/passC/dry-run-raw.out.
+
+## Step 2: the backups before the first write
+
+- Cloud SQL backup: `gcloud sql backups create --instance cloud-sql --project reading-advantage --description "inject new level 6 pass C 2026-12-10"`, exit 0. The status is SUCCESSFUL.
+  - Backup id: 1796915745928
+- Bucket backup (pre-write): every object that the 24 update lessons replace, copied to backup/20261210-151738/ in the same bucket. 144 objects: 144 copied, 0 missing, 0 failed.
+  - The 24 bank packages carry 6 app objects each (3 images and 3 audios). The 12 insert lessons have no old object.
+  - The injector backs the same objects up again before it replaces them, one prefix per write command.
+  - Evidence: measure/runs/primary_injector_20261001/bucket-backup-l6-passC-20261210.out
+
+## Step 3: the write
+
+- 9 heavy-run commands, each under the 5400 s limit. The first one made the injector's Cloud SQL backup; the other eight ran with `--no-backup`.
+  - chunk 1: b037-b041, 5 lessons, 798 s, exit 0 (injector backup id 1796917288031)
+  - chunk 2: b042-b046, 5 lessons, 633 s, exit 0
+  - chunk 3: b047-b051, 5 lessons, 740 s, exit 0
+  - chunk 4: b052-b056, 5 lessons, 366 s, exit 1 (the connection to the proxy dropped during b054)
+  - chunk 4b: b054-b056, 3 lessons, 431 s, exit 0 (the rerun of the 3 lessons without db.new)
+  - chunk 5: b057-b060, 4 lessons, 532 s, exit 0
+  - chunk 6: b061-b065, 5 lessons, 547 s, exit 0 (inserts)
+  - chunk 7: b066-b070, 5 lessons, 563 s, exit 0 (inserts)
+  - chunk 8: b071-b072, 2 lessons, 205 s, exit 0 (inserts)
+- Lessons written 36 of 36. Failed 0. Refused 0. Unchanged and skipped 0.
+- The 24 updates are b037 to b060; the 12 inserts are b061 to b072.
+- Media: 216 app objects uploaded (6 per lesson: 3 images and 3 audios), 0 Tutor clips, 0 Tutor manifests.
+- Time per lesson: 36 lessons in 4815 s of command time. Mean 134 s per lesson. The longest command used 798 s of the 5400 s limit.
+- State check after the write (node, counts only, exit 0):
+  - `PACKAGES_OK=36 BAD=0 WITH_DB_NEW=36 UUID_ARTICLE_IDS=36` (the local pass C check)
+  - `DIFF_CHECK files=36 equal_without_db=36 content_changed=0 not_in_head=0` (the working tree differs from HEAD in the `db` block only)
+- The inject log holds 72 lines and 72 unique lessons (b001 to b072), 72 with `target: 'new'`, 0 with verify diffs.
+- The fault of chunk 4: `Error: Connection terminated unexpectedly` from the pg client at 16:32:45Z, during the b054 transaction (after its 6-object bucket backup). The proxy process never restarted (it holds an uptime of 13 h 08 m at the check), so the drop was a network drop. The transaction of b054 rolled back: b052 and b053 held `db.new`, and b054 to b056 held none. The rerun of b054 to b056 wrote the 3 lessons and their `db.new`. The rerun is safe because the injector maps the lesson by its legacy id and updates the row in place.
+- Run output: measure/runs/primary_injector_20261001/write-l6-passC-run-20261210.out
+
+## Step 4: the verify
+
+- One `verify-lessons.ts --target new` call over all 36 files, read-only, in the background. The bucket check stays on (app files and the public HTTP check).
+  - `VERIFY_START 2026-12-10T17:32:10Z files=36 target=new attempt=1`
+  - `VERIFY_EXIT=0`
+  - `VERIFY_END 2026-12-10T18:01:13Z`
+  - Result: 36 of 36 packages match, differs=0. The first attempt passed. No attempt was repeated.
+- Evidence file: measure/runs/primary_injector_20261001/verify-l6-passC-20261210.txt
+- The live gate of this track is the production verify, not vitest. The handoff forbids vitest for this task.
+
+## Step 5: the full level 6 state check (read-only)
+
+- The 100 level 6 packages (quest-6.1 14, quest-6.2 14, bank-6 72):
+  - `PACKAGES=100 OK=100 BAD=0 WITH_DB_NEW=100 UUID_ARTICLE_IDS=100 UNIQUE_IDS=100`
+  - `MAP_TOTALS mcq=1000 saq=500 laq=500`
+  - `BANK6_TOTALS packages=72 mcq=720 saq=360 laq=360`
+  - Every `db.new.articleId` is a UUID and all 100 are unique. The bank totals match the level 6 expectation (720/360/360).
+  - `DIFF_CHECK files=36 equal_without_db=36 content_changed=0 not_in_head=0`
+- The inject log: 72 lines, 72 unique lessons, 72 `target: 'new'`, 0 verify diffs; 24 pass C lines hold a bucket backup prefix, 5 hold the injector backup id.
+- `export-tags.ts` did not run. The PM runs the 100/100 verify and the tags export next.
+- The evidence checks: 0 hits of `postgres(ql)?://` and 0 Thai characters in the run output, the two evidence files, the bucket evidence, the inject log and this log.
+
+## Step 6: the commit and the push
+
+- Commit 1 (the write): message `measure(plan): level 6 pass C (bank-6 b037-b072) written to production, verify 36/36 (track_id: primary_injector_20261001)`.
+  - Files: 36 package files, the inject log, 3 evidence files, the bucket evidence, this log.
+  - Sha: recorded in the next log commit.
+- Commit 2 (plan evidence): plan.md only, with the sha of commit 1.
+- Commit 3 (this log): the shas and the push result.
+- `git push origin master` after the commits. No force push.
+- The unrelated working tree files (the primary_v2_look run files, `video/storytime-song/scripts/render.mjs`, the untracked files) were left untouched.
+
+## Gate commands and exit statuses
+
+| gate | exit | result |
+| --- | --- | --- |
+| connect check and read-only counts | 0 | CONNECT_OK read_only=on; articles=626; primary_legacy_id_map=98099; level 5 50/50 published |
+| dry run of the 36 pass C packages | 0 | SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=24 article_insert=12 rows_update=24 rows_insert=768 failed=0 |
+| Cloud SQL backup before the write | 0 | id 1796915745928, SUCCESSFUL |
+| bucket backup of the 144 update objects | 0 | 144 copied, 0 missing, 0 failed, prefix backup/20261210-151738/ |
+| `npx tsx scripts/inject-lessons.ts --target new <files>` (9 commands) | 8 of 9 exit 0; 1 exit 1 | 36 of 36 written and verified; the exit 1 command is the chunk 4 connection drop; the rerun exits 0 |
+| `npx tsx scripts/verify-lessons.ts --target new <36 files>` | 0 | 36 of 36 matches, differs=0 |
+| level 6 state check and diff check (node) | 0 | 100/100 with db.new; bank totals 720/360/360; content_changed=0 |
+| vitest | not run | the handoff forbids vitest for this task; the live gate is the production verify |
+
+## MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track_id: primary_injector_20261001
+phase: P5
+step: write-l6-passC
+role_base_sha: 43f01f6d3433af95a4961eb9c293e8af1e95ba34
+phase_base_sha: 43f01f6d3433af95a4961eb9c293e8af1e95ba34
+count_rows: recorded (yes). The PM count rows for level 6 are in prod-count-l6-20261210.txt and in plan.md line 109.
+dry_run: SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=24 article_insert=12 rows_update=24 rows_insert=768 failed=0 (exit 0)
+backups: Cloud SQL id 1796915745928 (before the write, SUCCESSFUL) and 1796917288031 (the first write command); bucket pre-write backup/20261210-151738/ (144 objects); bucket in-write backup/20261210-154122/, backup/20261210-155734/, backup/20261210-161338/, backup/20261210-162642/, backup/20261210-163949/, backup/20261210-164953/
+write: 36 of 36 lessons written and verified, 0 failed, 0 refused, 0 unchanged. 9 heavy-run commands, each under 5400 s (798, 633, 740, 366, 431, 532, 547, 563, 205 s); 8 exit 0 and 1 exits 1 (the connection drop during b054); the rerun of b054 to b056 exits 0.
+seconds_per_lesson: 134 s mean (36 lessons in 4815 s); longest command 798 s
+verify: matches=36 differs=0 exit=0 (36 of 36 packages match the production new database)
+state_check: PACKAGES=100 OK=100 BAD=0 WITH_DB_NEW=100 UNIQUE_IDS=100; MAP_TOTALS mcq=1000 saq=500 laq=500; BANK6_TOTALS 720/360/360; content_changed=0
+commits: recorded in the next log commit
+green_head: recorded in the next log commit
+plan_updates: plan.md line 109 gets a pass C block; the marker stays `[~]`. No task flipped to `[x]`: the Phase 7 publish step for the 36 packages waits for the monorepo import and the backfill.
+new_files: measure/runs/primary_injector_20261001/write-l6-passC-20261210.txt, write-l6-passC-run-20261210.out, verify-l6-passC-20261210.txt, bucket-backup-l6-passC-20261210.out, jr-green-p5-write-l6-passC-43f01f6d.log
+changed_files: 36 package files (content/primary/bank-6/b037.json to b072.json), each with its db.new block only; content/primary/bank-6/inject-log.jsonl
+tests_run: no vitest run (the handoff forbids vitest for this task). The dry run, the verify and the state check exit 0.
+faults: one fault in the write. The chunk 4 command (b052 to b056) exits 1 with `Error: Connection terminated unexpectedly` from the pg client at 16:32:45Z, during the b054 transaction. The proxy process never restarted, so the drop was a network drop. The b054 transaction rolled back and b054 held no db.new. The rerun of b054 to b056 wrote the 3 lessons and their db.new. No lesson text and no database row was lost.
+handoff: The level 6 pass C write is verified and committed. All 100 level 6 packages carry db.new. The next role (phase acceptance or the PM 100/100 verify) reads the pass C block of plan.md line 109 for the counts, backups, times, evidence paths and commit sha. The marker of the task stays `[~]`: the Phase 7 publish step for the 100 packages waits for the monorepo import and the backfill.
+END_MEASURE_AGENT_RESULT

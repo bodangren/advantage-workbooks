@@ -1,0 +1,45 @@
+VERIFY level 6 pass C (bank-6 b037-b072, 36 packages) against the production new database (track primary_injector_20261001).
+Command (one call, all 36 files, from dashboard/):
+  PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/verify-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL ../content/primary/bank-6/b03[7-9].json ../content/primary/bank-6/b0[4-6][0-9].json ../content/primary/bank-6/b07[0-2].json
+The URL is read inside the command, through dashboard/scripts/db/proxy-url.js, and is never printed, logged or written.
+The bucket check stays on: app files and the public HTTP check.
+VERIFY_START 2026-12-10T17:32:10Z files=36 target=new attempt=1
+bank-6/b037: matches (article 59b9696d-3027-4767-9560-f66420571123)
+bank-6/b038: matches (article 5fd54a3d-9abf-4abc-b902-58806e4755dc)
+bank-6/b039: matches (article 92564246-ee92-4884-b5c4-6f978b32d22a)
+bank-6/b040: matches (article 91270701-8720-4b49-96dd-78934624d2c0)
+bank-6/b041: matches (article 55b367f9-08a8-483e-a81a-c7a45ac833e5)
+bank-6/b042: matches (article 4f49bf87-6ee0-46a9-9032-b48f44187452)
+bank-6/b043: matches (article e4b06a3d-2573-4a25-aa6d-4dadd298e0b0)
+bank-6/b044: matches (article 0e267442-ccbb-48f5-b4fc-324d7825056c)
+bank-6/b045: matches (article d8d9dddf-301a-49dd-8bfd-32f21d290bda)
+bank-6/b046: matches (article c7b18e63-5470-4dee-bbe1-244939bde144)
+bank-6/b047: matches (article fd28ce31-b311-4f6f-b93a-5fcd9058c53f)
+bank-6/b048: matches (article 88f2bad4-3edb-4ee8-9703-91f8a3795886)
+bank-6/b049: matches (article 7c7c8d97-eab0-408c-84bd-3ead6282458a)
+bank-6/b050: matches (article 93dbddc0-8516-42a5-89bb-c594b570902b)
+bank-6/b051: matches (article f78b4c9b-26f6-498d-b5bb-240ddf3070d4)
+bank-6/b052: matches (article 25ad90ca-ac18-44ab-bc43-55d5000f716f)
+bank-6/b053: matches (article bc35c4c0-9cc1-49c3-8b2b-efcf004d000b)
+bank-6/b054: matches (article 88b45cde-47b4-4177-8344-773abfea98fb)
+bank-6/b055: matches (article 75a54df7-cf2c-4e14-985e-43f9e90429e6)
+bank-6/b056: matches (article 697c7bba-c943-4ca9-a383-7fa3726602a8)
+bank-6/b057: matches (article 24eca2d7-dffe-44a1-8c7f-654cd2f4ddf8)
+bank-6/b058: matches (article a8ce8ff3-50a6-438a-b1b5-4e7629eba7a6)
+bank-6/b059: matches (article 04f63c85-f9d6-4b90-ad82-ee09a6f67411)
+bank-6/b060: matches (article 6ff35439-b585-4cf9-a837-0ca325b1c5f9)
+bank-6/b061: matches (article a2f693fc-9c03-46ff-9131-28d91a2d0621)
+bank-6/b062: matches (article 72434175-6a9b-438a-b9cd-666732a55ffc)
+bank-6/b063: matches (article 75cae45f-8161-4792-aad5-159121fa644b)
+bank-6/b064: matches (article 1898bdf1-13b3-4f54-bf3b-0ba88205c823)
+bank-6/b065: matches (article 14b2466d-f2fa-4c26-ae3f-7811f94fc935)
+bank-6/b066: matches (article 6b4e1325-2059-4d7a-bc26-b2704c759edd)
+bank-6/b067: matches (article db9e9af8-3f72-4d42-81fd-5c20e023d963)
+bank-6/b068: matches (article 21fbdfb8-3ff5-4e8d-bcf6-920c3f32c0fc)
+bank-6/b069: matches (article f2b26e48-f47a-40c9-a552-e41f4c790251)
+bank-6/b070: matches (article fffca56e-684e-4a9a-8d46-5041cbfec719)
+bank-6/b071: matches (article 32c55de2-07a3-4e8a-8161-3caa44b02c19)
+bank-6/b072: matches (article cb7640d0-270c-4a17-8aa4-1a86c4385c13)
+VERIFY_EXIT=0
+VERIFY_END 2026-12-10T18:01:13Z
+THAI_LINES_TOTAL=39 THAI_LINES_DROPPED=0 URL_LINES_REDACTED=0 TITLES_REMOVED=0
