@@ -1,0 +1,73 @@
+# Green · P5 level 5 verify, commit and tags export · r4
+
+- track: primary_injector_20261001
+- plan line: 109 (marker `[~]`)
+- role_base_sha: ae23ed671d1d5ebe4b5e12b3c576ab4426f71325 (HEAD confirmed with `git rev-parse HEAD`)
+- phase_base_sha: ae23ed671d1d5ebe4b5e12b3c576ab4426f71325 (same commit; the Phase 5 write task is the open `[~]` line 109 of plan.md at that HEAD)
+- route: minimax-cn-coding-plan/MiniMax-M3.1-Flash (ra-quota pick green, run_id 9969)
+- authority: PM order 2026-12-10 14:35, on Daniel's word "All ok" (Task Rl9uUWJfNk5randUOUlFMw)
+- started: 2026-12-10
+
+Thai rule: every command whose output can carry lesson text runs through a Thai filter. The filter drops every line with a character from U+0E00 to U+0E7F. The log, the evidence files and the .out files hold counts and status lines only. No secret and no URL is printed, logged or written.
+
+## Step 1: state check (read-only)
+
+- `git status --short content/primary/quest-5 content/primary/bank-5`: 52 lines, 50 modified package files (quest-5 l01-l14, bank-5 b001-b036) and 2 untracked inject logs. Exit 0.
+- Package check (node, ids and counts only): exit 0.
+  - `PACKAGES_TOTAL=50 quest5=14 bank5=36`
+  - `MISSING_DB_NEW=0 BAD_ARTICLE_UUID=0 EMPTY_MAP=0 BAD_VALUE_UUID=0 BAD_FLASH=0 BAD_HASH=0`
+  - `MCQ=500 SAQ=250 LAQ=250 TOTAL=1000`
+  - `INJECT_LOG_QUEST5=14 INJECT_LOG_BANK5=36`
+  - Every `db.new.articleId` is a valid UUID. Every `db.new.mcq/saq/laq` map is non-empty and holds UUID values.
+- Thai filter on the check output: `THAI_LINES_TOTAL=5 THAI_LINES_DROPPED=0 THAI_CHARS_TOTAL=0`, exit 0.
+- Result: PASS. No package lacks `db.new`.
+
+## Step 2: verify (one tsx call, 50 files)
+
+- Read-only connect check first (proxy on 127.0.0.1:5433, URL read inside the command through `dashboard/scripts/db/proxy-url.js`): exit 0.
+  - `CONNECT_OK read_only=on database=primary_v2 server_port=null`
+  - `READONLY rows articles=626 primary_legacy_id_map=98099`
+- Command (one call, 50 files, background job, output to `measure/runs/primary_injector_20261001/verify-l5-20261210.raw.txt`):
+  - `cd dashboard && PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/verify-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL ../content/primary/quest-5/l*.json ../content/primary/bank-5/b*.json`
+  - The bucket check stays on (app files, public HTTP, Tutor clips), as in the C10 verify of 2026-11-27.
+  - `VERIFY_START 2026-12-10T07:44:07Z files=50 target=new`
+- Status: DONE. The job ran from 2026-12-10T07:44:07Z to 2026-12-10T08:31:50Z and exited 0.
+- Output: 50 lines, one per package. Every line reads `<book>/<lesson>: matches (article <uuid>)`. Counts taken from those lines: **matches=50 differs=0**. Exit status 0.
+- The script prints one line per package and no SUMMARY line of its own. A package matches when its line reads `matches`; the script exits 1 when one package differs.
+- Evidence file: `measure/runs/primary_injector_20261001/verify-l5-20261210.txt`. Raw command output: `measure/runs/primary_injector_20261001/verify-l5-20261210.raw.txt` (52 lines: 1 start line, 50 result lines, 1 exit line).
+- Thai filter on the evidence file: 0 Thai characters, 0 lines dropped, exit 0. 0 hits of `postgres(ql)?://`.
+
+## Step 3: mismatch stop
+
+- Not triggered. differs=0, so steps 4 to 9 continue.
+
+## Step 4: backup ids to record
+
+- Cloud SQL backup id: 1796874931576 (from the PM order of 2026-12-10 14:35).
+- Bucket backup, pre-write (r2): backup/20261210-035526/.
+- Bucket backup, in-write: backup/20261210-043431/ (36 lesson backups in the run .out) and backup/20261210-060558/ (5 lesson backups in the run .out).
+- The write .out `measure/runs/primary_injector_20261001/write-l5-run-20261210.out` holds 431 lines: 40 "written and verified", 55 "unchanged; skipped", and the last line `THAI_LINES_TOTAL=90 THAI_LINES_DROPPED=0`. It holds 0 Thai characters and 0 URL hits.
+- The inject logs confirm the same ids: `content/primary/quest-5/inject-log.jsonl` holds `backupId` 1796874931576 and the bucket backups backup/20261210-035526/ and backup/20261210-043431/; `content/primary/bank-5/inject-log.jsonl` holds backup/20261210-043431/ and backup/20261210-060558/. Both logs hold 0 Thai characters and 0 URL hits.
+
+## Step 5, 6, 7, 8, 9
+
+- Step 5 (plan.md line 109 evidence): DONE. The evidence block sits under the `- [~]` item at line 109, after the count block. The marker stays `[~]`; the Phase 7 publish step for the 50 packages waits for the monorepo import and the backfill, and the PM sends that step.
+- Step 6 (commit 1 and push): PENDING.
+- Step 7 (tags export and check): PENDING. Phase 9 is complete (plan Tasks 9.1 to 9.5 are `[x]`), and `dashboard/lib/lesson-package/tag-export.ts` emits `new: { articleId, mcq, saq, laq }` when `pkg.db.new` exists.
+- Step 8 (commit 2 and push): PENDING.
+- Step 9 (final reply): PENDING.
+
+## Extra check: the package diffs hold only `db.new`
+
+- `DIFF_CHECK files=50 equal_without_db=50 content_changed=0 not_in_head=0`, exit 0. The working tree differs from HEAD in the `db` block only. No lesson content changed.
+
+## MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: in_progress
+track_id: primary_injector_20261001
+phase: P5
+step: verify-l5-r4
+role_base_sha: ae23ed671d1d5ebe4b5e12b3c576ab4426f71325
+phase_base_sha: ae23ed671d1d5ebe4b5e12b3c576ab4426f71325
+summary: Step 1 state check passed (50 packages, db.new present, 500/250/250 question rows). Step 2 verify passed: 50 of 50 packages match the production new database, differs=0, exit 0. Plan line 109 now holds the evidence and keeps the `[~]` marker. Commits and the tags export follow.
+END_MEASURE_AGENT_RESULT
