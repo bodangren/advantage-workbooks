@@ -102,7 +102,7 @@ role_base_sha: 394560759f1ec15b23e02e67eacce8212f38a720
 phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
 implementation_commit: ee20e1bec2d7c68ba1ecb6915918de39bb1c4087
 prior_commits: b08e5c9ab02e1ba6d05749ebbc62d6bcd4d4e0fc (plan evidence, blocked state), 595eb10a3159fbf976effb81b00ace176dc1d456 (log fill-in)
-plan_evidence_commit: the commit that holds this log and the final plan hunks (its SHA fill-in follows)
+plan_evidence_commit: d69bc369846f995d7deb408e191ed2d1140d6ab8 (final plan hunks, the evidence file and this log; this SHA fill-in is its own commit)
 targeted_red_command: exit 1 with 14 failed, 0 skipped at role base; exit 0 with 14 passed, 0 skipped after the implementation
 gate: four-file heavy-run command exit 0 with H7 excluded by name: 53 passed, 1 skipped (H7), 0 failed. The H7-included run exited 1 with 53 passed and 1 failed; H7 is a stale pin row that reads real content which now holds db.new (orchestrator ruling of 2026-12-10, reversible by the PM)
 eslint: exit 0 on both new files
