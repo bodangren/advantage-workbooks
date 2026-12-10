@@ -393,7 +393,14 @@ describe('rehearse-inject-new (rows H1 to H8)', () => {
         const loadPkg = (id: string): LessonPackage => {
             const slash = id.indexOf('/');
             const file = path.join(repoRoot, 'content/primary', id.slice(0, slash), `${id.slice(slash + 1)}.json`);
-            return LessonPackageSchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')));
+            const pkg = LessonPackageSchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')));
+            // A rehearsal runs on a fresh database, so every package must plan as new.
+            // The production write stores db.new in the package files, and this copy drops
+            // that block. Without the copy the rehearsal plans such a package as unchanged,
+            // writes no article row, and the link seeding fails on a foreign key.
+            const db = { ...pkg.db };
+            delete db.new;
+            return { ...pkg, db };
         };
         const mappedWorkbook = mapJson.map.find((row) => !row.package.startsWith('bank-'));
         const mappedBank = mapJson.map.find((row) => row.package.startsWith('bank-'));
