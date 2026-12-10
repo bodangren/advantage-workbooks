@@ -1,0 +1,108 @@
+# Green · P5 level 6 production write, stage 1 and pass A · primary_injector_20261001
+
+- track: primary_injector_20261001
+- plan line: 109 (marker `[~]`)
+- role_base_sha: b99c07033e925741fcf5911691264e5764af6aa2 (HEAD confirmed with `git rev-parse HEAD`)
+- phase_base_sha: b99c07033e925741fcf5911691264e5764af6aa2 (the same commit: the Phase 5 write task is the open `[~]` line 109 of plan.md at that HEAD)
+- route: minimax-cn-coding-plan/MiniMax-M3.1-Flash (ra-quota pick green, run_id 9970)
+- authority: PM order 2026-12-10 16:35, on Daniel's word "All ok" (Task Rl9uUWJfNk5randUOUlFMw) and Daniel's level 6 approval (Task ZjFWMElkbGpzdlM1dkRBMA)
+- scope: level 6 = 100 packages (content/primary/quest-6.1 14, content/primary/quest-6.2 14, content/primary/bank-6 72). This session wrote pass A = quest-6.1 + quest-6.2 (28 lessons). The bank-6 pass is a later session.
+- started: 2026-12-10, finished: 2026-12-10
+
+Thai rule: every command whose output can carry lesson text runs through a Thai filter that drops every line with a character from U+0E00 to U+0E7F, replaces a lesson title with TITLE-REMOVED, and redacts any postgres URL. The filter lives outside the repository (/tmp/opencode/thai-filter.js). The log, the evidence files and the .out files hold counts and status lines only. No secret value and no URL is printed, logged or written. The database URL is read inside the command that needs it, through dashboard/scripts/db/proxy-url.js.
+
+## Step 1: the PM count rows (recorded)
+
+- The PM count rows for level 6 are in `measure/runs/primary_injector_20261001/prod-count-l6-20261210.txt` and in plan.md line 109, in an indented block under the `[~]` item.
+- The rows, as given: student_answers 0, user_activity 0, primary_lesson_attempts 0, mastery_evidence 0, TOTAL 0; info.old_questions mcq 880, saq 440, laq 436; info.primary_question_objectives 0; keep_ids_given 88, articles_found 88, articles_at_the_level 88, articles_not_at_the_level 0; mastery_evidence prefix 0.
+- Ruling 1 holds: the old question rows (880/440/436) are what the injector replaces. The stop is TOTAL not 0. TOTAL is 0. The write may go.
+- The marker of plan line 109 stays `[~]`.
+
+## Step 2: preflight (read-only)
+
+- Read-only connect check (proxy on 127.0.0.1:5433, the URL read inside the command through dashboard/scripts/db/proxy-url.js): exit 0.
+  - `CONNECT_OK read_only=on database=primary_v2`
+  - `READONLY rows articles=626 primary_legacy_id_map=98099`
+  - The counts are the same as the level 5 verify of 2026-12-10: the database has not gained rows since then.
+- Dry run of all 100 level 6 packages (one call, background job, output outside the repository at /tmp/opencode/dry-run-l6-20261210.out): exit 0, 3206 lines, 0 stderr lines.
+  - The last line: `SUMMARY packages=100 approved=100 draft=0 workbook=28 bank=72 article_update=88 article_insert=12 rows_update=88 rows_insert=2112 failed=0`
+  - packages=100, approved=100, failed=0. The preflight condition holds.
+  - The 88 updates are the 88 packages with meta.replaces, the 88 keep ids of the count. The 12 inserts are in bank-6.
+  - Pass A: 28 lessons, 28 updates, 28 unique bucket keys (all legacy cuids).
+- The dry-run text stays outside the repository: the file holds only counts and status lines.
+
+## Step 3: backups before the first write
+
+- Cloud SQL backup: `gcloud sql backups create --instance cloud-sql --project reading-advantage --description "inject new level 6 pass A 2026-12-10"`, exit 0. The backup is SUCCESSFUL.
+  - Backup id: 1796895449984
+- Bucket backup (pre-write): every object that the pass A write replaces, copied to backup/20261210-093721/ in the same bucket. 196 objects: 168 copied, 28 missing (the Tutor manifests of the 28 lessons were not in the tutor bucket), 0 failed. The injector backs the same objects up again before it replaces them.
+- The first write command made one more Cloud SQL backup of its own: id 1796896009237.
+
+## Step 4: the pass A write (28 lessons)
+
+- 5 heavy-run commands, each under the 5400 s limit. The first one (4 lessons) made a Cloud SQL backup; the other four ran with `--no-backup` (the level 5 r3 pattern: one fresh backup covers the pass).
+  - chunk 1: quest-6.1 l01-l04, 1295 s
+  - chunk 2: quest-6.1 l05-l11, 1290 s, `--no-backup`
+  - chunk 3: quest-6.1 l12-l14 and quest-6.2 l01-l04, 1112 s, `--no-backup`
+  - chunk 4: quest-6.2 l05-l11, 1106 s, `--no-backup`
+  - chunk 5: quest-6.2 l12-l14, 483 s, `--no-backup`
+- Every command exits 0. 28 of 28 lessons end with "written and verified". 0 lessons failed, 0 lessons were refused, 0 lessons were skipped as unchanged.
+- Time: 28 lessons in 5286 s. The mean is 183 s per lesson (3.05 min); the shortest is 139 s, the longest 339 s. A pass of 28 lessons fits in one heavy-run command only if it is split; the longest command here used 1295 s of the 5400 s limit.
+- Media: 6037 Tutor clips uploaded, 168 app objects (3 images and 3 audios per lesson) uploaded, 1 Tutor manifest per lesson.
+- Bucket backup prefixes of the write: backup/20261210-094636/ (4 lessons), backup/20261210-101018/ (7), backup/20261210-104143/ (7), backup/20261210-110147/ (7), backup/20261210-112157/ (3).
+- The inject logs: content/primary/quest-6.1/inject-log.jsonl (14 lines) and content/primary/quest-6.2/inject-log.jsonl (14 lines).
+- State check after the write (node, counts only): 28 packages carry `db.new`; every `articleId` is a UUID; every map holds UUID values; mcq 280, saq 140, laq 140. 0 packages without `db.new`.
+- Diff check: `DIFF_CHECK files=28 equal_without_db=28 content_changed=0 not_in_head=0`. The working tree differs from HEAD in the `db` block only. No lesson content changed.
+- The run output holds 0 hits of `postgres(ql)?://` and 0 Thai characters. The 28 lesson titles are replaced by TITLE-REMOVED.
+
+## Step 5: the pass A verify
+
+- Attempt 1 (11:32:05Z to 11:38:27Z) stopped with `fetch failed` after 6 clean `matches` lines. The error came from the public HTTP check of a bucket object in the verify script; the script has no retry for it. No database difference was reported. The attempt is kept in `measure/runs/primary_injector_20261001/verify-l6-passA-attempt1-20261210.txt`.
+- Attempt 2 (11:42:44Z to 11:44:16Z) stopped the same way after 1 `matches` line. The attempt is kept in `measure/runs/primary_injector_20261001/verify-l6-passA-attempt2-20261210.txt`.
+- A plain HEAD request to the bucket worked at that time (status 200 in 3.6 s), so the error is transient and not a data difference. Nothing was rewritten.
+- Attempt 3 (one call, all 28 files): `VERIFY_START 2026-12-10T11:53:51Z files=28 target=new`, `VERIFY_EXIT=0`, `VERIFY_END 2026-12-10T12:18:16Z`. 28 of 28 lines read `matches`, differs=0. Evidence file: `measure/runs/primary_injector_20261001/verify-l6-passA-20261210.txt`.
+- The verify holds 0 hits of `postgres(ql)?://` and 0 Thai characters.
+
+## Step 6: commit and push
+
+- Commit 1 (the write): message `measure(plan): level 6 pass A written to production, verify 28/28 (track_id: primary_injector_20261001)`. It holds the 28 package files, the 2 inject logs, the evidence files, the prod-count file, this log, and plan.md.
+- Commit 2 (plan evidence): plan.md only, with the sha of commit 1.
+- Commit 3 (this log): the shas and the push result.
+- `git push origin master` after each commit. No force push.
+
+## Gate commands and exit statuses
+
+| Command | Exit | Result |
+|---|---|---|
+| `node scripts/db/proxy-url.js` in the read-only connect check | 0 | CONNECT_OK read_only=on database=primary_v2; articles=626; primary_legacy_id_map=98099 |
+| `npx tsx scripts/inject-lessons.ts --target new --dry-run <100 files>` | 0 | SUMMARY packages=100 approved=100 draft=0 workbook=28 bank=72 article_update=88 article_insert=12 rows_update=88 rows_insert=2112 failed=0 |
+| `gcloud sql backups create --instance cloud-sql --project reading-advantage` | 0 | backup id 1796895449984, status SUCCESSFUL |
+| bucket backup of the 196 pass A objects | 0 | 168 copied, 28 missing, 0 failed, prefix backup/20261210-093721/ |
+| `npx tsx scripts/inject-lessons.ts --target new <28 files>` (5 commands) | 0, 0, 0, 0, 0 | 28 of 28 written and verified |
+| `npx tsx scripts/verify-lessons.ts --target new <28 files>` | 0 | 28 of 28 matches, differs=0 |
+| state check, diff check, evidence checks (node and grep) | 0 | PACKAGES_OK=28 BAD=0; DIFF_CHECK content_changed=0; url hits 0; Thai characters 0 |
+| vitest | not run | no code changed |
+
+## MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track_id: primary_injector_20261001
+phase: P5
+step: write-l6-passA
+role_base_sha: b99c07033e925741fcf5911691264e5764af6aa2
+phase_base_sha: b99c07033e925741fcf5911691264e5764af6aa2
+count_rows: recorded (yes). The PM count rows for level 6 are in prod-count-l6-20261210.txt and in plan.md line 109.
+dry_run: SUMMARY packages=100 approved=100 draft=0 workbook=28 bank=72 article_update=88 article_insert=12 rows_update=88 rows_insert=2112 failed=0 (exit 0)
+backups: Cloud SQL id 1796895449984 (before the write, SUCCESSFUL) and 1796896009237 (the first write command); bucket pre-write backup/20261210-093721/; bucket in-write backup/20261210-094636/, backup/20261210-101018/, backup/20261210-104143/, backup/20261210-110147/, backup/20261210-112157/
+write: 28 of 28 lessons written and verified, 0 failed, 0 refused, 0 unchanged. 5 heavy-run commands, each exit 0 and each under 5400 s (1295, 1290, 1112, 1106, 483 s).
+seconds_per_lesson: 183 s mean (28 lessons in 5286 s); shortest 139 s; longest 339 s
+verify: matches=28 differs=0 exit=0 (28 of 28 packages match the production new database)
+commits: pending (filled in below)
+pushes: pending (filled in below)
+plan_updates: plan.md line 109 holds the level 6 count block and the level 6 pass A write block. The marker stays `[~]`. No task was flipped to `[x]`: the Phase 7 publish step for the 28 packages waits for the monorepo import and the backfill, and the bank-6 pass is a later session.
+new_files: measure/runs/primary_injector_20261001/prod-count-l6-20261210.txt, write-l6-passA-20261210.txt, write-l6-passA-run-20261210.out, verify-l6-passA-20261210.txt, verify-l6-passA-attempt1-20261210.txt, verify-l6-passA-attempt2-20261210.txt, jr-green-p5-write-l6-passA-b99c0703.log, content/primary/quest-6.1/inject-log.jsonl, content/primary/quest-6.2/inject-log.jsonl
+changed_files: 28 package files (content/primary/quest-6.1/l01-l14.json, content/primary/quest-6.2/l01-l14.json), each with its db.new block only
+tests_run: no vitest run (no code changed). The state check, the diff check and the evidence checks are node and grep commands; each exits 0. The dry run and the verify exit 0.
+faults: none in the write. Two verify attempts stopped with a transient `fetch failed` in the public HTTP check; the third attempt passed 28 of 28. The write was never repeated because of them.
+handoff: The level 6 pass A write is verified and committed. Next: the bank-6 pass (72 packages) of level 6 is a later session with its own PM count. The Phase 7 publish step for the 28 packages waits for the monorepo import and the backfill (the PM sends that step). Plan line 130 (the real tags.json export) stays `[b]` with `deferred:advantage-pr`.
+END_MEASURE_AGENT_RESULT

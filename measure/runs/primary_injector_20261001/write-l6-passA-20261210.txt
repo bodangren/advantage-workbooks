@@ -1,0 +1,81 @@
+Level 6 pass A write into the production new database (track primary_injector_20261001).
+
+Scope: pass A = content/primary/quest-6.1 (14 lessons) and content/primary/quest-6.2 (14 lessons), 28 packages.
+Level 6 has 100 packages; the bank-6 pass (72 packages) is a later session.
+
+Authority: PM order 2026-12-10 16:35, on Daniel's word "All ok" (Task Rl9uUWJfNk5randUOUlFMw) and Daniel's level 6 approval (Task ZjFWMElkbGpzdlM1dkRBMA).
+The PM count TOTAL is 0. The count rows are in prod-count-l6-20261210.txt and in plan.md line 109.
+The URL is read inside every command that needs it, through dashboard/scripts/db/proxy-url.js. It is never printed, logged or written.
+
+Preflight (read-only)
+
+  CONNECT_OK read_only=on database=primary_v2
+  READONLY rows articles=626 primary_legacy_id_map=98099
+  Dry run of all 100 level 6 packages (one call, exit 0, 3206 lines, 0 stderr lines):
+  SUMMARY packages=100 approved=100 draft=0 workbook=28 bank=72 article_update=88 article_insert=12 rows_update=88 rows_insert=2112 failed=0
+  The dry-run text stays outside the repository. This file holds counts and status lines only.
+
+Backups before the first write
+
+  Cloud SQL backup: gcloud sql backups create --instance cloud-sql --project reading-advantage --description "inject new level 6 pass A 2026-12-10", exit 0, status SUCCESSFUL.
+    Backup id 1796895449984
+  Cloud SQL backup of the first write command (the injector makes one): id 1796896009237
+  Bucket backup (pre-write, before the write command): backup/20261210-093721/
+    196 objects (168 app objects and 28 Tutor manifests): 168 copied, 28 missing (the Tutor manifests were not in the tutor bucket), 0 failed
+  Bucket backups of the write (the injector copies the objects it replaces, one prefix per command):
+    backup/20261210-094636/ (4 lessons), backup/20261210-101018/ (7), backup/20261210-104143/ (7), backup/20261210-110147/ (7), backup/20261210-112157/ (3)
+
+Write (5 heavy-run commands, each under the 5400 s limit)
+
+  Command form (from dashboard/):
+    PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/inject-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+  The first command made the Cloud SQL backup. The other four ran with --no-backup, as the level 5 r3 run did.
+
+  chunk 1  quest-6.1 l01-l04                       1295 s   exit 0
+  chunk 2  quest-6.1 l05-l11                       1290 s   exit 0   --no-backup
+  chunk 3  quest-6.1 l12-l14, quest-6.2 l01-l04    1112 s   exit 0   --no-backup
+  chunk 4  quest-6.2 l05-l11                       1106 s   exit 0   --no-backup
+  chunk 5  quest-6.2 l12-l14                        483 s   exit 0   --no-backup
+
+  Lessons written 28 of 28. Failed 0. Refused 0. Unchanged and skipped 0.
+  Media: 6037 Tutor clips uploaded, 168 app objects uploaded (3 images and 3 audios per lesson), 28 Tutor manifests.
+  Run output: measure/runs/primary_injector_20261001/write-l6-passA-run-20261210.out
+
+Time per lesson
+
+  28 lessons in 5286 s. Mean 183 s per lesson (3.05 min). Shortest 139 s. Longest 339 s.
+  A pass of 28 lessons does not fit in one heavy-run command (the limit is 5400 s). The longest command here used 1295 s.
+
+State check after the write (node, counts only, exit 0)
+
+  PACKAGES_OK=28 BAD=0 MCQ=280 SAQ=140 LAQ=140
+  Every package holds db.new. Every articleId is a UUID. Every map holds UUID values. 0 packages without db.new.
+  DIFF_CHECK files=28 equal_without_db=28 content_changed=0 not_in_head=0
+  The working tree differs from HEAD in the db block only. No lesson content changed.
+
+Verify (read-only, one call, all 28 files)
+
+  VERIFY_START 2026-12-10T11:53:51Z files=28 target=new
+  VERIFY_EXIT=0
+  VERIFY_END 2026-12-10T12:18:16Z
+  Result: 28 of 28 packages match, differs=0. The bucket check stays on (app files, public HTTP, Tutor clips).
+  Evidence file: measure/runs/primary_injector_20261001/verify-l6-passA-20261210.txt
+
+  Two earlier attempts stopped with "fetch failed" (a transient network error in the public HTTP check of the verify script, which has no retry). No database difference was reported in either attempt.
+    attempt 1: 2026-12-10T11:32:05Z to 11:38:27Z, 6 matches, then the error. File: verify-l6-passA-attempt1-20261210.txt
+    attempt 2: 2026-12-10T11:42:44Z to 11:44:16Z, 1 match, then the error. File: verify-l6-passA-attempt2-20261210.txt
+  The write was not repeated. The verify reads only.
+
+Checks on the evidence files
+
+  hits of postgres(ql)?:// 0 in the run output, the verify file and this file
+  Thai characters (U+0E00 to U+0E7F) 0 in the run output, the verify file and this file
+  The lesson titles in the run output are replaced by TITLE-REMOVED
+
+Inject logs
+
+  content/primary/quest-6.1/inject-log.jsonl  14 lines
+  content/primary/quest-6.2/inject-log.jsonl  14 lines
+  The backup id 1796896009237 is in the quest-6.1 log; the other commands ran with --no-backup and hold no backup id.
+
+Status: PASS. 28 of 28 packages match the production new database.

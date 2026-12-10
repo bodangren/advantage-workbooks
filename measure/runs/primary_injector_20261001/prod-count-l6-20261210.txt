@@ -1,0 +1,43 @@
+Level 6 count, PM run, 2026-12-10 16:35, read-only
+
+Track: primary_injector_20261001.
+Runner: the PM. The run used a read-only transaction (BEGIN READ ONLY ... ROLLBACK).
+Authority: PM order of 2026-12-10 16:35, on Daniel's word "All ok" (Task Rl9uUWJfNk5randUOUlFMw) and Daniel's level 6 approval (Task ZjFWMElkbGpzdlM1dkRBMA).
+State: no write ran. No row changed.
+
+student_answers.question_id 0
+user_activity.details 0
+primary_lesson_attempts.activities 0
+mastery_evidence.source_id 0
+TOTAL 0
+info.old_questions mcq 880, saq 440, laq 436
+info.primary_question_objectives 0
+keep_ids_given 88
+articles_found 88
+articles_at_the_level 88
+articles_not_at_the_level 0
+mastery_evidence prefix 0
+
+Rulings
+
+Ruling 1: the old question rows (880/440/436) are what the injector replaces.
+They are not a stop. The stop is TOTAL not 0. TOTAL is 0.
+
+Ruling 2: the PM stop line "any keep article published now" is withdrawn.
+Phase 7 stages updates unpublished by design until the links are back.
+The hidden window must be short.
+
+Ruling 3: the 2026-11-27 rule wins (plan line 14).
+The injector reads PRIMARY_V2_DATABASE_URL (project primary-advantage) only inside the command, through dashboard/scripts/db/proxy-url.js, and never prints it.
+The PM started the Cloud SQL proxy on 127.0.0.1:5433.
+
+Scope of this run
+
+Level 6 is 100 packages: content/primary/quest-6.1 (14), content/primary/quest-6.2 (14), content/primary/bank-6 (72).
+This session writes pass A: quest-6.1 and quest-6.2, 28 lessons.
+The bank-6 pass is a later session.
+
+Local state of the 100 packages (read-only check, 2026-12-10)
+
+PACKAGES_TOTAL=100 APPROVED=100 WITH_DB_NEW=0 META_REPLACES=88
+The 88 packages with meta.replaces are the 88 keep ids of the count.

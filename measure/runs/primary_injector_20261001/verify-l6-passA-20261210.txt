@@ -1,0 +1,37 @@
+VERIFY level 6 pass A (quest-6.1 and quest-6.2, 28 packages) against the production new database (track primary_injector_20261001).
+Command (one call, all 28 files, from dashboard/):
+  PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/verify-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL ../content/primary/quest-6.1/l*.json ../content/primary/quest-6.2/l*.json
+The URL is read inside the command, through dashboard/scripts/db/proxy-url.js, and is never printed, logged or written.
+The bucket check stays on: app files, public HTTP, and the Tutor clips.
+VERIFY_START 2026-12-10T11:53:51Z files=28 target=new
+quest-6.1/l01: matches (article db42e331-4126-41b9-bc72-a1ef3967e2a5)
+quest-6.1/l02: matches (article 64bffbfa-dc4f-48f0-b07a-c7b8f0fa9227)
+quest-6.1/l03: matches (article 4be45f5f-8b55-4e65-8f0f-8c96277564f2)
+quest-6.1/l04: matches (article 65411d0d-5d9d-4386-bfbb-753f2b2cf786)
+quest-6.1/l05: matches (article 786d2021-b7a9-452d-aa66-0c838b484083)
+quest-6.1/l06: matches (article 51995bdb-f4cb-4d23-8f48-2d220a00b9da)
+quest-6.1/l07: matches (article 8636e5c0-df09-486d-82b5-a8418a24c544)
+quest-6.1/l08: matches (article d0e95d09-4bd5-4770-9ee0-dc9180b3d43a)
+quest-6.1/l09: matches (article 1b4ddfb5-31f4-4ada-94dc-78643ce82b4a)
+quest-6.1/l10: matches (article 89f39f99-8701-488d-8421-062bb59b1046)
+quest-6.1/l11: matches (article b67b5df4-4245-4b22-9ae1-15c89f7aa81a)
+quest-6.1/l12: matches (article db4e2db0-5500-489b-a308-4dfa75f50556)
+quest-6.1/l13: matches (article 69131f27-d6a6-48ff-9345-54ad57180f70)
+quest-6.1/l14: matches (article 74884bef-953a-4ee2-b970-8a76e4210d00)
+quest-6.2/l01: matches (article e848aacf-47a3-40b8-bfda-4c9edff79a34)
+quest-6.2/l02: matches (article b4cb01ae-d808-449f-a1b9-f3c35d60ff2e)
+quest-6.2/l03: matches (article e25d39b3-8474-44e0-900f-babbe3e68544)
+quest-6.2/l04: matches (article e5448f8d-992c-40d7-8bb8-7bf9e16686bf)
+quest-6.2/l05: matches (article 9a2044d8-50c2-49bc-84a9-7b723c2ea759)
+quest-6.2/l06: matches (article d10147bc-5214-404c-a015-067c4f03691e)
+quest-6.2/l07: matches (article 7b37764b-e24b-4d7e-86f4-cff16ec67de4)
+quest-6.2/l08: matches (article 8b949cb0-595e-4330-8ea4-650a92c35f58)
+quest-6.2/l09: matches (article 06389942-3355-45c6-a6ca-21b46dc02c87)
+quest-6.2/l10: matches (article b7004694-7dd3-4509-9589-5a87e8fb391a)
+quest-6.2/l11: matches (article 1046192b-c31e-4d99-b44d-1769746ba91b)
+quest-6.2/l12: matches (article 3b146932-ebca-4142-b1c4-70966c5a9e0d)
+quest-6.2/l13: matches (article 7a05b82d-934d-4e31-af74-c78d989f413a)
+quest-6.2/l14: matches (article 44cf5cdf-3011-4dc5-baf6-d841b85344a8)
+VERIFY_EXIT=0
+VERIFY_END 2026-12-10T12:18:16Z
+THAI_LINES_TOTAL=36 THAI_LINES_DROPPED=0 URL_LINES_REDACTED=0 TITLES_REMOVED=0

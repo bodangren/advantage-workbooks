@@ -1,0 +1,11 @@
+VERIFY level 6 pass A (quest-6.1 and quest-6.2, 28 packages) against the production new database (track primary_injector_20261001).
+Command (one call, all 28 files, from dashboard/):
+  PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/verify-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL ../content/primary/quest-6.1/l*.json ../content/primary/quest-6.2/l*.json
+The URL is read inside the command, through dashboard/scripts/db/proxy-url.js, and is never printed, logged or written.
+The bucket check stays on: app files, public HTTP, and the Tutor clips.
+VERIFY_START 2026-12-10T11:42:44Z files=28 target=new
+quest-6.1/l01: matches (article db42e331-4126-41b9-bc72-a1ef3967e2a5)
+fetch failed
+VERIFY_EXIT=1
+VERIFY_END 2026-12-10T11:44:16Z
+THAI_LINES_TOTAL=10 THAI_LINES_DROPPED=0 URL_LINES_REDACTED=0 TITLES_REMOVED=0
