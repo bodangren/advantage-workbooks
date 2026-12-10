@@ -66,9 +66,14 @@ Thai rule: every command whose output can carry lesson text runs through a Thai 
 ## Step 6: commit and push
 
 - Commit 1 (the write): message `measure(plan): level 6 pass A written to production, verify 28/28 (track_id: primary_injector_20261001)`. It holds the 28 package files, the 2 inject logs, the evidence files, the prod-count file, this log, and plan.md.
-- Commit 2 (plan evidence): plan.md only, with the sha of commit 1.
+  - Sha: 79640b71f77fdae56200e518a5ffd2944ad6b9e6
+  - 38 files: 28 package files, 2 inject logs, 6 evidence files, this log, plan.md.
+- Commit 2 (plan evidence): plan.md only, with the sha of commit 1. Message `measure(plan): level 6 pass A write commit sha on plan line 109 (track_id: primary_injector_20261001)`.
+  - Sha: 494e14118bf1bba8e388752a4a5229bfb03e41ad
 - Commit 3 (this log): the shas and the push result.
-- `git push origin master` after each commit. No force push.
+- `git push origin master` after each commit. No force push. The first push moved origin/master from b06936aab1612c6cc55e8fe4d11f66c53d32a081 to 494e14118bf1bba8e388752a4a5229bfb03e41ad.
+- Other agents committed on master during this run (Task 7.9, 7 commits). The role base sha b99c07033e925741fcf5911691264e5764af6aa2 is an ancestor of the Green head. The Green commits hold only the paths listed above; no unrelated file is in them.
+- The unrelated working tree files (the primary_v2_look run files, video/storytime-song/scripts/render.mjs, the untracked files) were left untouched.
 
 ## Gate commands and exit statuses
 
@@ -97,8 +102,9 @@ backups: Cloud SQL id 1796895449984 (before the write, SUCCESSFUL) and 179689600
 write: 28 of 28 lessons written and verified, 0 failed, 0 refused, 0 unchanged. 5 heavy-run commands, each exit 0 and each under 5400 s (1295, 1290, 1112, 1106, 483 s).
 seconds_per_lesson: 183 s mean (28 lessons in 5286 s); shortest 139 s; longest 339 s
 verify: matches=28 differs=0 exit=0 (28 of 28 packages match the production new database)
-commits: pending (filled in below)
-pushes: pending (filled in below)
+commits: 79640b71f77fdae56200e518a5ffd2944ad6b9e6 (the write, 38 files) and 494e14118bf1bba8e388752a4a5229bfb03e41ad (the plan evidence, plan.md only). The third commit holds this log.
+pushes: both commits pushed to origin/master. The push moved origin/master from b06936aab1612c6cc55e8fe4d11f66c53d32a081 to 494e14118bf1bba8e388752a4a5229bfb03e41ad. No force push.
+green_head: pending (the third commit names it). The role base sha b99c07033e925741fcf5911691264e5764af6aa2 is an ancestor of the Green head.
 plan_updates: plan.md line 109 holds the level 6 count block and the level 6 pass A write block. The marker stays `[~]`. No task was flipped to `[x]`: the Phase 7 publish step for the 28 packages waits for the monorepo import and the backfill, and the bank-6 pass is a later session.
 new_files: measure/runs/primary_injector_20261001/prod-count-l6-20261210.txt, write-l6-passA-20261210.txt, write-l6-passA-run-20261210.out, verify-l6-passA-20261210.txt, verify-l6-passA-attempt1-20261210.txt, verify-l6-passA-attempt2-20261210.txt, jr-green-p5-write-l6-passA-b99c0703.log, content/primary/quest-6.1/inject-log.jsonl, content/primary/quest-6.2/inject-log.jsonl
 changed_files: 28 package files (content/primary/quest-6.1/l01-l14.json, content/primary/quest-6.2/l01-l14.json), each with its db.new block only
