@@ -170,6 +170,19 @@ The orchestrator runs `PROJECT_TESTS` once at `phase_base_sha` in a `git archive
     - Commit: 1d43e9aa5ec45095e22f3d40e8793dfd4fe98529 ("measure(plan): level 6 pass C (bank-6 b037-b072) written to production, verify 36/36 (track_id: primary_injector_20261001)"), pushed to origin/master.
     - The task stays `[~]`: the Phase 7 publish step for the 100 level 6 packages waits for the monorepo import and the backfill. The PM sends that step. The PM runs the 100/100 verify and the `tags.json` export next. All 100 level 6 packages are written; the 12 inserts are b061 to b072.
     - Tags export 2026-12-10 (Green): `npx tsx scripts/export-tags.ts` under heavy-run exits 0 and writes 800 packages (250 injected). The 100 level 6 entries (bank-6 72, quest-6.1 14, quest-6.2 14) hold a `new` block with a valid UUID `articleId` and maps mcq 1000, saq 500, laq 500; the 50 level 5 entries and the other 650 entries are byte-equal to the file before the export, and only `generatedAt` moved in the header (no graph change). Evidence: measure/runs/primary_injector_20261001/tags-export-l6-20261210.txt. Commit: b59f825040e8472fa6f26b5083d36b99bbce0b2b
+  - Level 6 publish 2026-12-11 (Green, publish of the 100 level 6 packages):
+    - Result: `PUBLISH requested=100 linked=100 published=100 blocked=0`. The command exits 0.
+    - Result: `PUBLISH_VERIFY requested=100 published=100 blocked=0`. The 100 articles hold `is_published = true` and `is_draft = false`.
+    - Scope: quest-6.1 l01-l14, quest-6.2 l01-l14, bank-6 b001-b072. Publish only.
+    - Preflight (read-only, right before the write): requested|linked|staged|published = 100|100|100|0. Articles found 100.
+    - Preflight counts: articles_total 698, published_all 401, published_others 401, published_l6 0. No requested article was published.
+    - Backup before the write: Cloud SQL backup id 1796943139806 (SUCCESSFUL).
+    - Publish command (one call, from `dashboard/`, the 100 package paths written out, no glob): `npx tsx scripts/publish-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <100 package paths>`. The URL was read inside the command through `scripts/db/proxy-url.js` and was never printed.
+    - Counts after the write (read-only): articles_total 698 (unchanged), published_all 501 (up by exactly 100), published_others 401 (unchanged), published_l6 100. Links requested|linked|staged|published = 100|100|0|100.
+    - Scope check: no lesson file changed, the injector was not run, `tags.json` was not exported, and level 7 was not touched.
+    - Evidence: measure/runs/primary_injector_20261001/publish-l6-20261211.txt; log measure/runs/primary_injector_20261001/jr-green-p7-publish-l6-d2999c2d.log.
+    - Commit: <sha of the level 6 publish commit>.
+    - The task stays `[~]`: level 7 waits for its own PM count and its own publish step.
   - Count 2026-12-11 level 7 (PM, read-only):
     - student_answers.question_id 0; user_activity.details 0; primary_lesson_attempts.activities 0; mastery_evidence.source_id 0; TOTAL 0.
     - info.old_questions mcq 40, saq 20, laq 20; info.primary_question_objectives 0; keep_ids_given 4; articles_found 4; articles_at_the_level 4; articles_not_at_the_level 0; mastery_evidence prefix 0.
@@ -304,6 +317,7 @@ Phase 7 implements the 2026-12-09 decisions. It does not approve content, write 
 - The rehearsal seeds link rows only to prove the publish step. This synthetic proof is not evidence that the monorepo backfill has run.
 - [b] Real publish step after the monorepo backfill. The PM records the count-query results before each level; Daniel's gate is required before the publish step. `deferred:thai Task Rl9uUWJfNk5randUOUlFMw`
   - Level 5 published 50/50 on 2026-12-10; commit ee20e1be. Level 5 only; levels 6 to 9 wait.
+  - Level 6 published 100/100 on 2026-12-11; commit <sha of the level 6 publish commit>. Levels 7 to 9 wait.
 - Re-run Tasks 5.8 and 5.9 after the implementation. Task 5.8 keeps its established `SUMMARY` line unchanged in new evidence `inject-dry-run-new-levels-5-9-p7-<yyyymmdd>.txt`. Task 5.9 keeps its existing four evidence lines unchanged in new evidence `rehearsal-new-levels-5-9-p7-<yyyymmdd>.txt`; it adds `PRESERVED replaced=229 sub_genre=229 words=229 topic=229 author_id=229 is_public=229 staged_unpublished=229` and `PUBLISH requested=550 linked=550 published=550 blocked=0`. The prior Task 5.9 evidence is historical and does not pass Phase 7.
 
 **Tasks**
