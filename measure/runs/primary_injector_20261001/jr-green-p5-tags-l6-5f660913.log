@@ -1,0 +1,80 @@
+## Role
+
+Green, track primary_injector_20261001, phase P5, task "level 6 tags.json export".
+Session name pattern: `Green · P5 L6 tags.json export · primary_injector`.
+Red model of this phase: not involved (this is a production-run task; no Red tests were written or touched).
+
+## Base and scope
+
+- role_base_sha: 5f660913e077630780aecd8307adac4fcb75b1ba (= origin/master at start; `git rev-parse HEAD` matched).
+- phase_base_sha: not changed by this task (no phase boundary). The L6 writer commits of 2026-12-10 are the base of this export.
+- Unrelated dirty files in the checkout (measure/runs/primary_v2_look_* modifications, video/storytime-song/scripts/render.mjs, untracked files) were left untouched and not committed.
+- Scope: the real tags.json export and its check. No package edit, no database call, no bucket call, no vitest run, no levels 7 to 9 work, no publish.
+
+## Step 1: export
+
+Command (from `dashboard/`, inside one heavy-run):
+  /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh npx tsx scripts/export-tags.ts
+
+Output:
+content/primary/tags.json: 800 packages (250 injected), 300 objectives in the key
+EXPORT_EXIT=0
+
+`MASTERY_VOCAB_GRAPH` and `MASTERY_GSE_GRAPH` stayed unset. No graph file and no env default changed. No graph pin was added.
+
+Pre-export file: the committed tags.json at HEAD 5f660913 (clean), copy at /tmp/opencode/tags-pre-l6.json, sha256 872ceb803ad6d3082747ef753737b32213ad6f4c83cf102e90781c55ae8bc46f.
+Post-export sha256 214d6c1fb74b3416d5c2cad5dd94093c6676d79743f0ce69a19a24664189e20e. Diff: 2901 insertions, 1 deletion (the generatedAt line).
+
+## Step 2: check
+
+Script: `measure/runs/primary_injector_20261001/check-tags-l6.mjs` (read-only; prints counts and keys only, no lesson text). Run: `node measure/runs/primary_injector_20261001/check-tags-l6.mjs`, exit 0.
+
+TAGS_PACKAGES=800
+ORDER_SAME=true PRE_KEYS=800 POST_KEYS=800
+LEVEL5_ENTRIES=50 LEVEL6_ENTRIES=100 OTHER_ENTRIES=650
+LEVEL5_ENTRIES_EQUAL=50 LEVEL5_WITH_NEW=50
+OTHER_ENTRIES_EQUAL=650 OTHER_ENTRIES_DIFFER=0 OTHER_LEVELS_WITH_NEW=0
+LEVEL6_WITH_NEW=100 LEVEL6_WITHOUT_NEW=0
+LEVEL6_BAD_ARTICLE_UUID=0 LEVEL6_EMPTY_MAP=0 LEVEL6_BAD_VALUE_UUID=0 LEVEL6_BAD_KEY=0
+LEVEL6_MAP_MCQ=1000 LEVEL6_MAP_SAQ=500 LEVEL6_MAP_LAQ=500
+LEVEL6_BOOKS=bank-6:72 quest-6.1:14 quest-6.2:14
+LEVEL6_ENTRIES_EQUAL_WITHOUT_NEW=100
+ENTRIES_WITH_NEW a=50 b=150
+ADDED_NEW_COUNT=100 ADDED_NEW_ALL_LEVEL6=true
+TAGS_CHECK=PASS
+
+Evidence file: `measure/runs/primary_injector_20261001/tags-export-l6-20261210.txt` (0 Thai characters, 0 hits of `postgres(ql)?://`).
+
+Header note: no graph difference against the committed file. The file already named vocabulary commit 7ec4fa2 of 2026-11-29 (sha 935122da7cbc949e) and gse commit 7344a27 (sha fa57921df3c5bae9), the same values as the level 5 export. Only `generatedAt` moved. Recorded as the brief asked; nothing changed because of it.
+
+Stop conditions: none hit. Every expected number matched (800 entries, 150 with `new`, 100 L6, mcq 1000 / saq 500 / laq 500, 50 L5 byte-equal, 650 others byte-equal with no `new`).
+
+## Step 3: commits and push
+
+- Commit 1: `b59f825040e8472fa6f26b5083d36b99bbce0b2b` — "measure(plan): tags.json export with db.new for level 6 (track_id: primary_injector_20261001)". Files: content/primary/tags.json, measure/runs/primary_injector_20261001/tags-export-l6-20261210.txt, measure/runs/primary_injector_20261001/check-tags-l6.mjs, measure/tracks/primary_injector_20261001/plan.md (evidence line under the level 6 pass C block).
+- Commit 2: `<sha of commit 2>` — "measure(plan): tags export level 6 sha and log (track_id: primary_injector_20261001)". Files: plan.md (the export commit sha) and this log.
+- Push: `git push origin master`, no force. Result recorded in the final handoff.
+
+## Plan markers
+
+- Line 109 `[~]` (first real write) stays `[~]`. The level 5 handling kept it `[~]`, so this run kept it `[~]`.
+- Line 175 `[b]` (real tags.json export of the 550 packages, `deferred:advantage-pr`) stays `[b]`. Levels 7 to 9 are not written, so the export is not final; level 5 and level 6 follow their own writes, as the L5 log stated.
+- No task was flipped to `[x]`. No task was flipped to `[b]`.
+
+## MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track_id: primary_injector_20261001
+phase: P5
+step: tags-l6
+role_base_sha: 5f660913e077630780aecd8307adac4fcb75b1ba
+phase_base_sha: 5f660913e077630780aecd8307adac4fcb75b1ba
+summary: The real tags.json export ran under heavy-run and exits 0 with 800 packages. The check passes: 150 entries hold a `new` block (50 level 5 + 100 level 6); the 100 level 6 entries have valid UUID article ids and maps mcq 1000, saq 500, laq 500; the 50 level 5 entries and the other 650 entries are byte-equal to the file before the export; only the generatedAt header line changed.
+commits: b59f825040e8472fa6f26b5083d36b99bbce0b2b (tags.json export, evidence, plan line), `<sha of commit 2>` (plan sha and this log)
+pushes: one push of origin/master, exit recorded in the final reply; no force push
+plan_updates: one evidence line under the level 6 pass C block (result, counts, header note, evidence path, export commit sha). Line 109 stays `[~]`; line 175 stays `[b]` with `deferred:advantage-pr`. No `[x]` flip.
+new_files: measure/runs/primary_injector_20261001/tags-export-l6-20261210.txt, measure/runs/primary_injector_20261001/check-tags-l6.mjs, measure/runs/primary_injector_20261001/jr-green-p5-tags-l6-5f660913.log
+tests_run: no vitest run (no code changed). The export and the check script are the gate here; both exit 0.
+faults: none. The vocabulary graph header is unchanged from the level 5 export (commit 7ec4fa2, 2026-11-29); the repo default did not move again.
+handoff: The tags.json export now carries the level 5 and level 6 `new` blocks. Next roles: the Phase 7 publish and monorepo import steps for levels 5 and 6 wait on the PM. Levels 7 to 9 are untouched; their exports follow their own writes. Reviewers can scope to content/primary/tags.json, the 3 evidence files, and one plan line.
+END_MEASURE_AGENT_RESULT
