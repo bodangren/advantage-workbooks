@@ -1,0 +1,45 @@
+# Green · P5 L9 passA · primary_injector_20261001
+
+- track: primary_injector_20261001
+- plan line: 109 (marker stays `[~]`)
+- role_base_sha: d0678865597f4fcc8739912919c9a4bc0292d676 (= origin/master at start)
+- phase_base_sha: d0678865597f4fcc8739912919c9a4bc0292d676 (production write task; no Red test, no vitest)
+- route: claude-agent/sonnet#high (run_id 10203)
+- authority: PM order 2026-12-11 (GO for level 9); level 9 count TOTAL 0 (prod-count-l9-20261211-1.txt, commit 28916e81)
+- scope: pass A = adventure-9.1 l01-l14 and adventure-9.2 l01-l14 (28 packages). No file outside pass A was touched.
+
+No secret value and no URL was printed, logged or written. The URL was read inside each command through dashboard/scripts/db/proxy-url.js. The filter in /tmp/opencode/l9-passA/filter.js dropped Thai lines, redacted URLs and removed titles. Every evidence file: 0 hits of postgres(ql)://, 0 Thai characters. The diff of the 28 packages adds 0 Thai characters.
+
+## Steps
+1. Preflight (read-only): CONNECT_OK read_only=on database=primary_v2; articles=846 (MATCH); published_all=563; primary_legacy_id_map=98099; 28/28 keep articles found; 28 approved, 0 with db.new, 28 meta.replaces. PREFLIGHT OK.
+2. Dry run (one call, exit 0): SUMMARY packages=28 approved=28 draft=0 workbook=28 bank=0 article_update=28 article_insert=0 rows_update=28 rows_insert=588 failed=0.
+3. Backups: Cloud SQL id 1796989755975 (SUCCESSFUL); injector id 1796990254549; bucket pre-write backup/20261211-115106/ (168 copied, 0 missing, 0 failed); in-write bucket prefixes backup/20261211-115729/, 121303/, 122800/, 124116/, 130055/, 131801/.
+4. Write: one background driver, 6 heavy-run commands, all exit 0 (934, 897, 795, 1180, 1026, 472 s). 28 of 28 `written and verified`. Proxy up before every chunk. No drop, no rerun. 7811 Tutor clips, 168 app objects, 28 manifests.
+5. State check: PACKAGES=28 OK=28 BAD=0 WITH_DB_NEW=28 UNIQUE_IDS=28; mcq 280 saq 140 laq 140; content_changed=0; inject logs 14+14 lines, 0 verify diffs. After (read-only): articles 846, published_all 535 (563 before; the 28 update lessons are staged unpublished).
+6. Verify: 7 batches of 4, all matched on attempt 1 (7 attempt files, all exit 0). matches=28 differs=0. The 28 article ids equal the db.new.articleId of the packages.
+7. Evidence: write-l9-passA-20261211.txt, write-l9-passA-run-20261211.out, verify-l9-passA-20261211.txt, bucket-backup-l9-passA-20261211.out and 7 verify attempt files.
+8. Commits: 4bc17b53b8e47790b087d82ffe8ded593f129808 (write, 42 files), 499a8eb2 (plan sha), then this log.
+9. Faults: one read-only count call ended on `read ECONNRESET` and passed on the second call. No write fault, no verify fault.
+
+## MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track_id: primary_injector_20261001
+phase: P5
+step: write-l9-passA
+session: Green · P5 L9 passA · primary_injector
+role_base_sha: d0678865597f4fcc8739912919c9a4bc0292d676
+phase_base_sha: d0678865597f4fcc8739912919c9a4bc0292d676
+count_rows: recorded (yes). TOTAL 0 in prod-count-l9-20261211-1.txt and on plan.md line 109.
+preflight: CONNECT_OK read_only=on; articles=846 (MATCH); published_all=563; 28 keep articles found; 28 approved, 0 with db.new, 28 meta.replaces
+dry_run: SUMMARY packages=28 approved=28 draft=0 workbook=28 bank=0 article_update=28 article_insert=0 rows_update=28 rows_insert=588 failed=0 (exit 0)
+backups: Cloud SQL 1796989755975 and 1796990254549; bucket backup/20261211-115106/ plus 6 in-write prefixes
+write: 28 of 28 written (28 updates, 0 inserts), 0 failed, 0 refused; chunk times 934, 897, 795, 1180, 1026, 472 s; 189 s per lesson mean
+verify: matches=28 differs=0; 7 batches of 4, all on attempt 1
+state_check: 28/28 db.new, maps 280/140/140, content_changed=0
+counts: articles 846 before and after; published_all 563 before, 535 after; level 9 with db.new so far 28 of 150
+commits: 4bc17b53b8e47790b087d82ffe8ded593f129808 (write), 499a8eb2 (plan sha), then the log commit
+plan_updates: plan line 109 pass A block; marker stays `[~]`
+faults: none in the write or verify; one read-only count read ECONNRESET, passed on retry
+handoff: Level 9 pass A is written and verified 28/28. The next step is pass B (adventure-9.3 + bank-9 b001-b022), a later session. No publish and no tags.json export ran.
+END_MEASURE_AGENT_RESULT
