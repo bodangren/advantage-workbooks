@@ -1,0 +1,94 @@
+Level 8 pass E write into the production new database (track primary_injector_20261001).
+
+Scope: pass E = content/primary/bank-8 b095.json to b108.json, 14 packages. Pass E is the last pass of level 8.
+Level 8 has 150 packages (adventure-8.1 14, adventure-8.2 14, adventure-8.3 14, bank-8 108).
+Passes A to D were written and verified in earlier sessions (commits f22fbd60, 8d494716, eb6053d7, b31ccb20, 5f2fd71f, 1df6afe6, 21e3d4c3, 3a2b95eb, 801e4a94, af3ac75d, 34815ff9).
+Level 8 has 38 keep articles. Pass A wrote 28 and pass B wrote the other 10, so pass E holds only insert lessons.
+Do not touch the `src` dir or the `media` dir in this pass. No publish and no tags.json export ran in this pass.
+
+Authority: PM order 2026-12-11 06:20 (GO for level 8), on Daniel's approval (Task dTdsX0VVVU5vdUNKaHZqbA) and Daniel's word "All ok" (Task Rl9uUWJfNk5randUOUlFMw).
+The PM count TOTAL is 0 (prod-count-l8-20261211.txt and plan.md line 109).
+The URL is read inside every command that needs it, through dashboard/scripts/db/proxy-url.js. It is never printed, logged or written.
+
+Preflight (read-only, session read-only on)
+
+  CONNECT_OK read_only=on database=primary_v2
+  READONLY rows articles=832 primary_legacy_id_map=98099
+  ARTICLES_BEFORE_WRITE count=832 expected=832 (pass D left 832) MATCH
+  LEVEL8_KEEP_ARTICLES points=38 unique=38 rows_found=38 published_true=38 is_published_true=0 is_draft_true=38
+  PASS_A_PACKAGES total=28 approved=28 with_db_new=28 uuid_article_ids=28 meta_replaces=28
+  PASS_B_PACKAGES total=22 approved=22 with_db_new=22 uuid_article_ids=22 meta_replaces=0
+  PASS_D_PACKAGES total=36 approved=36 with_db_new=36 uuid_article_ids=36 meta_replaces=0
+  PASS_C_PACKAGES total=36 approved=36 with_db_new=36 uuid_article_ids=36 meta_replaces=0
+  PASS_E_PACKAGES total=14 approved=14 with_db_new=0 uuid_article_ids=0 meta_replaces=0
+  LEVEL8_LOCAL total=150 approved=150 with_db_new=136 meta_replaces=38
+  PREFLIGHT OK
+  The publish state of the 38 keep articles is not a pass E gate.
+
+Dry run (one call, exit 0, no database variables set)
+
+  SUMMARY packages=14 approved=14 draft=0 workbook=0 bank=14 article_update=0 article_insert=14 rows_update=0 rows_insert=308 failed=0
+  article_update=0 and article_insert=14. Every pass E package is an insert lesson. The dry-run text stays outside the repository. This file holds counts and status lines only.
+
+Backups before the first write
+
+  Cloud SQL backup: gcloud sql backups create --instance cloud-sql --project reading-advantage --description "inject new level 8 pass E 2026-12-11", exit 0, status SUCCESSFUL.
+    Backup id 1796985750287
+  Cloud SQL backup of the first write command (the injector makes one): id 1796985864168
+  Bucket backup (pre-write, before the write command): backup/20261211-104226/
+    0 objects. Pass E holds only insert lessons, so no old app object exists to copy. The injector backs up an object only when an update lesson replaces it.
+  Evidence: measure/runs/primary_injector_20261001/bucket-backup-l8-passE-20261211.out
+
+Write (3 heavy-run commands, each under the 5400 s limit)
+
+  Command form (from dashboard/):
+    PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/inject-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+  The first command made the Cloud SQL backup. The other two ran with --no-backup.
+  The driver checked that the Cloud SQL proxy listens on 127.0.0.1:5433 before every chunk. The proxy was up every time, so no restart ran.
+
+  chunk 1   b095-b099                 5 lessons   673 s   exit 0   (made the Cloud SQL backup)
+  chunk 2   b100-b104                 5 lessons   649 s   exit 0
+  chunk 3   b105-b108                 4 lessons   708 s   exit 0
+
+  Lessons written 14 of 14. Failed 0. Refused 0. No chunk dropped its connection and no rerun ran.
+  Media: 84 app objects uploaded (6 per lesson: 3 images and 3 audios), 0 Tutor clips, 0 Tutor manifests. Bank-8 packages carry no Tutor clips.
+  Run output: measure/runs/primary_injector_20261001/write-l8-passE-run-20261211.out
+
+Time per lesson
+
+  14 lessons in 2030 s of command time. Mean 145 s per lesson. The longest command used 708 s of the 5400 s limit.
+
+State check after the write (node, counts only, exit 0)
+
+  PACKAGES=14 OK=14 BAD=0 WITH_DB_NEW=14 UUID_ARTICLE_IDS=14 UNIQUE_IDS=14 UUID_MAP_VALUES=280
+  MAP_TOTALS mcq=140 saq=70 laq=70
+  DIFF_CHECK files=14 equal_without_db=14 content_changed=0 not_in_head=0
+  INJECT_LOG content/primary/bank-8/inject-log.jsonl lines=108 unique_lessons=108 target_new=108 verify_diffs=0 objects=648 tutor_clips=0 manifests=0 backup_ids=15 bucket_backups=0
+  INJECT_LOG passE lines=14 unique_lessons=14 target_new=14 verify_diffs=0 objects=84 tutor_clips=0
+  APP_OBJECTS passE=84 per_lesson=6
+  INJECT_LOG passE backup_ids=1 values=1796985864168
+  LEVEL8_TOTAL packages=150 with_db_new=150 unique_uuid_ids=150 mcq=1500 saq=750 laq=750
+  Every articleId is a UUID and all 14 are unique. Every map value is a UUID.
+  The working tree differs from HEAD in the db block only. No lesson content changed.
+  The 5 pass E inject log lines with a backup id are the chunk 1 lessons. 0 lines hold a bucket backup prefix, because an insert lesson replaces no old object.
+  Level 8 total: 150 of 150 packages carry db.new (adventure-8.1, 8.2, 8.3 and bank-8).
+
+Verify (read-only, --target new, bucket check on)
+
+  Strategy: 4 batches (4, 4, 4, 2 files), at most 3 attempts each. b1, b2 and b3 matched 4/4 on attempt 1. b4 (b107, b108) ended on the transient public HTTP check (fetch failed) on attempts 1 and 2 with no database difference, and matched 2/2 on attempt 3.
+  Result: 14 of 14 packages match, differs=0. No database difference appeared in any attempt.
+  Evidence file: measure/runs/primary_injector_20261001/verify-l8-passE-20261211.txt
+  Every attempt file is kept: measure/runs/primary_injector_20261001/verify-l8-passE-b<N>-attempt<M>.txt (6 files).
+
+Faults
+
+  2 verify attempts ended on a network fault ("fetch failed"). No attempt showed a database difference.
+  The session status watcher printed "driver process gone" once at the start, because of a wrong process pattern in the watcher script. The write driver ran without fault, and no writer ran twice.
+
+Checks on the evidence files
+
+  hits of postgres(ql)?:// 0 in the run output, the verify files, the inject log and this file
+  Thai characters (U+0E00 to U+0E7F) 0 in the run output, the verify files, the inject log and this file
+  The lesson titles in the run output are replaced by TITLE-REMOVED (14 lines)
+
+Status: PASS. 14 of 14 packages match the production new database. All 14 level 8 pass E packages carry db.new. Level 8 is complete: 150 of 150.

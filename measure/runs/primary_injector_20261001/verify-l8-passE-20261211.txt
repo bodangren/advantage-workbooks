@@ -1,0 +1,45 @@
+Level 8 pass E verify into the production new database (track primary_injector_20261001).
+
+Scope: 14 packages, content/primary/bank-8 b095.json to b108.json.
+Target: new. The bucket check stays on (app files, public HTTP, Tutor clips).
+The verify is read-only. The URL is read inside the command, through dashboard/scripts/db/proxy-url.js. It is never printed, logged or written.
+
+Command form (from dashboard/):
+
+  PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/verify-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+
+Result: 14 of 14 packages match the production new database. differs=0. Every attempt file is kept.
+
+Attempt files
+
+  measure/runs/primary_injector_20261001/verify-l8-passE-b<N>-attempt<M>.txt
+  6 attempt files. 4 ended with VERIFY_EXIT=0 and 2 with VERIFY_EXIT=1.
+  2 attempt files hold "fetch failed". No attempt file holds a difference line and no attempt file holds a "not injected" line.
+
+Batch results
+
+  Strategy: 4 batches (4, 4, 4, 2 files), at most 3 attempts each.
+    b1 (b095-b098) attempt 1 exit 0, 4/4
+    b2 (b099-b102) attempt 1 exit 0, 4/4
+    b3 (b103-b106) attempt 1 exit 0, 4/4
+    b4 (b107-b108) attempt 1 fetch failed before the first match; attempt 2 fetch failed after 1 match (b107); attempt 3 exit 0, 2/2
+
+Tally (node, counts only, exit 0)
+
+  ATTEMPT_FILES count=6 exit0=4 exit1=2 other_exit=0 fetch_failed_files=2 conn_terminated_files=0
+  MATCHES distinct_lessons=14 total_match_lines=15 differs=0 not_injected=0
+  EXPECTED_LESSONS total=14 matched=14 missing=0
+  VERIFY_RESULT PASS matches=14 differs=0
+
+  Every lesson of b095 to b108 matched in at least one attempt. The 15 match lines are the 14 lessons plus 1 repeat (b107) from a failed attempt.
+
+Faults
+
+  2 attempts ended on "fetch failed" on the public storage HTTP check. No attempt showed a database difference. Attempt 3 of the same batch passed.
+
+Checks on this file
+
+  hits of postgres(ql)?:// 0
+  Thai characters (U+0E00 to U+0E7F) 0
+
+Status: PASS. 14 of 14 packages match the production new database. differs=0.
