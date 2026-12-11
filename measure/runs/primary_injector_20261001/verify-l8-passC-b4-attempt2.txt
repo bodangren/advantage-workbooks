@@ -1,0 +1,26 @@
+VERIFY_START 2026-12-11T07:33:54Z files=4 target=new attempt=2
+bank-8/b035: matches (article a34318e3-a9c2-425c-b4e4-58b9b0665dbd)
+bank-8/b036: matches (article acb61fbe-3d3e-41b8-9895-0ce76c2f1372)
+node:events:487
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: Connection terminated unexpectedly
+    at Connection.<anonymous> (/home/daniebo/Desktop/Workbooks/dashboard/node_modules/pg/lib/client.js:204:73)
+    at Object.onceWrapper (node:events:630:28)
+    at Connection.emit (node:events:509:28)
+    at Socket.<anonymous> (/home/daniebo/Desktop/Workbooks/dashboard/node_modules/pg/lib/connection.js:64:12)
+    at Socket.emit (node:events:509:28)
+    at TCP.<anonymous> (node:net:355:12)
+Emitted 'error' event on Client instance at:
+    at Client._handleErrorEvent (/home/daniebo/Desktop/Workbooks/dashboard/node_modules/pg/lib/client.js:422:10)
+    at Connection.<anonymous> (/home/daniebo/Desktop/Workbooks/dashboard/node_modules/pg/lib/client.js:222:16)
+    at Object.onceWrapper (node:events:630:28)
+    at Connection.emit (node:events:509:28)
+    at Socket.<anonymous> (/home/daniebo/Desktop/Workbooks/dashboard/node_modules/pg/lib/connection.js:64:12)
+    at Socket.emit (node:events:509:28)
+    at TCP.<anonymous> (node:net:355:12)
+
+Node.js v24.19.0
+VERIFY_EXIT=1
+VERIFY_END 2026-12-11T07:36:16Z

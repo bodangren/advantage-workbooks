@@ -1,0 +1,59 @@
+Level 8 pass C verify into the production new database (track primary_injector_20261001).
+
+Scope: 36 packages, content/primary/bank-8 b023.json to b058.json.
+Target: new. The bucket check stays on (app files, public HTTP, Tutor clips).
+The verify is read-only. The URL is read inside the command, through dashboard/scripts/db/proxy-url.js. It is never printed, logged or written.
+
+Command form (from dashboard/):
+
+  PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/verify-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+
+Result: 36 of 36 packages match the production new database. differs=0. Every attempt file is kept.
+
+Attempt files
+
+  measure/runs/primary_injector_20261001/verify-l8-passC-b<N>-attempt<M>.txt
+  20 attempt files. 14 ended with VERIFY_EXIT=0 and 6 with VERIFY_EXIT=1.
+  5 attempt files hold "fetch failed" and 1 holds "Connection terminated unexpectedly". No attempt file holds a difference line and no attempt file holds a "not injected" line.
+
+Batch results
+
+  Strategy 1: batches of 4 files (9 batches), at most 3 attempts each.
+    b1 (b023-b026) attempt 1 fetch failed; attempt 2 exit 0, 4/4
+    b2 (b027-b030) attempt 1 exit 0, 4/4
+    b3 (b031-b034) attempt 1 exit 0, 4/4
+    b4 (b035-b038) attempt 1 fetch failed after 1 match; attempt 2 "Connection terminated unexpectedly" after 2 matches (the server restart); attempt 3 exit 0, 4/4
+    b5 (b039-b042) attempt 1 fetch failed after 3 matches; attempt 2 fetch failed after 1 match; attempt 3 fetch failed before the first match. The 3-attempt limit for this batch was reached with no database difference.
+  Strategy 2 (the pass B precedent): the remaining 20 files in batches of 2, at most 3 attempts each.
+    b10 (b039-b040) attempt 1 exit 0, 2/2
+    b11 (b041-b042) attempt 1 exit 0, 2/2
+    b12 (b043-b044) attempt 1 exit 0, 2/2
+    b13 (b045-b046) attempt 1 exit 0, 2/2
+    b14 (b047-b048) attempt 1 exit 0, 2/2
+    b15 (b049-b050) attempt 1 exit 0, 2/2
+    b16 (b051-b052) attempt 1 exit 0, 2/2
+    b17 (b053-b054) attempt 1 exit 0, 2/2
+    b18 (b055-b056) attempt 1 exit 0, 2/2
+    b19 (b057-b058) attempt 1 exit 0, 2/2
+  The smaller batches passed on attempt 1 every time. The fault was the transient public HTTP check, so a smaller batch gave it fewer public HTTP calls.
+
+Tally (node, counts only, exit 0)
+
+  ATTEMPT_FILES count=20 exit0=14 exit1=6 other_exit=0 fetch_failed_files=5 conn_terminated_files=1
+  MATCHES distinct_lessons=36 total_match_lines=43 differs=0 not_injected=0
+  EXPECTED_LESSONS total=36 matched=36 missing=0
+  VERIFY_RESULT PASS matches=36 differs=0
+
+  Every lesson of b023 to b058 matched in at least one attempt. The 43 match lines are the 36 lessons plus 7 repeats from the failed attempts (b039 to b042 matched more than once).
+
+Faults
+
+  1. The PM watchdog stopped the session at 14:32 local on 2026-12-11 (a server restart at 14:36). The write was already complete. The Cloud SQL proxy on 127.0.0.1:5433 was down after the restart, so the resumed session started it again with the same command line the PM uses. No second writer ran; the write was not run again.
+  2. 5 attempts ended on "fetch failed" and 1 on "Connection terminated unexpectedly". All 6 are network faults on the public storage HTTP check or on the connection. No attempt showed a database difference.
+
+Checks on this file
+
+  hits of postgres(ql)?:// 0
+  Thai characters (U+0E00 to U+0E7F) 0
+
+Status: PASS. 36 of 36 packages match the production new database. differs=0.

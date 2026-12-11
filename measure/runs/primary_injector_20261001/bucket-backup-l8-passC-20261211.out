@@ -1,0 +1,25 @@
+BUCKET_BACKUP level 8 pass C (content/primary/bank-8 b023 to b058) 2026-12-11
+
+Cloud SQL backups (project reading-advantage, instance cloud-sql)
+
+  CSQL_BACKUP_PRE_WRITE id=1796967377115 status=SUCCESSFUL description="inject new level 8 pass C 2026-12-11"
+  CSQL_BACKUP_INJECTOR id=1796967855787 status=SUCCESSFUL description="inject new bank-8/b023 2026-12-11T05:44:10.724Z"
+  CSQL_BACKUP_INJECTOR_SCOPE chunk 1 of the write (b023 to b027); the other 7 chunks ran with --no-backup
+  CSQL_BACKUP_LIST
+    1796967855787 SUCCESSFUL inject new bank-8/b023 2026-12-11T05:44:10.724Z
+    1796967377115 SUCCESSFUL inject new level 8 pass C 2026-12-11
+    1796958650739 SUCCESSFUL inject new adventure-8.3/l01 2026-12-11T03:10:45.798Z
+    1796958089901 SUCCESSFUL inject new level 8 pass B 2026-12-11
+
+Bucket backup of the old objects of the update lessons (bucket primary-app-storage)
+
+  BUCKET_OBJECTS packages=36 update_lessons=0 insert_only=36
+  BUCKET_BACKUP_START packages=36 update_lessons=0 objects_expected=0 prefix=backup/20261211-053754/
+  NO_OLD_OBJECT pass C holds only insert lessons; no prefix object was created
+  PROGRESS checked=0/0 copied=0 missing=0 failed=0
+  BUCKET_BACKUP prefix=backup/20261211-053754/ objects_expected=0 existing=0 copied=0 missing=0 failed=0
+  EXIT=0
+
+  0 old objects. All 38 level 8 keep articles were written in passes A and B (28 + 10), so pass C holds only insert lessons. An insert lesson replaces no old object, so the injector made no bucket backup during the write either. The prefix backup/20261211-053754/ holds no object.
+
+The lesson titles are not in this file. The database URL is not in this file.
