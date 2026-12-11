@@ -327,6 +327,24 @@ The orchestrator runs `PROJECT_TESTS` once at `phase_base_sha` in a `git archive
     - Evidence: measure/runs/primary_injector_20261001/publish-l8-20261211.txt; log measure/runs/primary_injector_20261001/jr-green-p7-publish-l8-873c23b1.log.
     - Commit: aad748b2e62a35ed80dedd2c8e811de853989bb8.
     - The task stays `[~]`: level 9 waits for its own PM count and its own publish step.
+  - Level 9 publish 2026-12-12 (Green, publish of the 150 level 9 packages):
+    - Result: `PUBLISH requested=150 linked=150 published=150 blocked=0`. The command exits 0.
+    - Result: `PUBLISH_VERIFY requested=150 published=150 blocked=0`. The 150 articles hold `is_published = true` and `is_draft = false`.
+    - Scope: adventure-9.1 l01-l14, adventure-9.2 l01-l14, adventure-9.3 l01-l14, bank-9 b001-b108. Publish only.
+    - Blocked history: runs 10285 (linked 0) and 10290 (reads 0, 0, 11 of 150) stopped before any write; the monorepo backfill was still running. This run went ahead on the PM line 2026-12-12 06:45 "level 9 linked 150/150" (monorepo a3aca1cb4).
+    - First attempt of this run exited 1 before any write (`package adventure-9.1/l01: the file is missing or is not JSON`): the file list held repo-root paths while the script runs from `dashboard/`. Fixed to `../content/...` paths; a read-only count proved no partial write. The output was read before the retry, per the rule.
+    - Preflight (read-only, right before the write): requested|existing|linked|already-published = 150|150|150|0. Articles found 150.
+    - Preflight counts: articles_total 947, published_all 664, published_others 664, published_l9 0. No requested article was published.
+    - Count reconciliation (read-only, blocked run 10285, same totals): published_all 664, flag 796, total 947; L9 requested 0|150|150|150; L9A subset 0|28|28|28; L7 100|0|0|100; L6 100|0|0|100; derived 814 (664 + 150 staged). The 21 level 9 pass B updates staged unpublished after the level 8 publish explain 685 minus 21 = 664. The gap is the Phase 7 staging rule, not a fault.
+    - Backup before the write: Cloud SQL backup id 1797031875996 (SUCCESSFUL). Earlier id 1797026819141 predates the link rows and covered no write.
+    - Publish command (one call, from `dashboard/`, through `heavy-run.sh` in a background driver, the 150 package paths written out, no glob): `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash /tmp/opencode/l9-publish/l9-publish.sh'`; the script runs `npx tsx scripts/publish-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <150 package paths>`. The URL was read inside the command through `scripts/db/proxy-url.js` and was never printed.
+    - Counts after the write (read-only): articles_total 947 (unchanged), published_all 814 (up by exactly 150), published_others 664 (unchanged), published_l9 150. Links requested|linked|staged|published = 150|150|0|150. Flag 946 (up by exactly 150).
+    - Count reconciliation (read-only, after the write): the 150 level 9 articles are published and no longer staged; the 28 pass A articles are a published subset; the 100 level 6 and 100 level 7 articles keep their published state. Derived 814 (814 + 0 staged). The publish did not touch any other level.
+    - Scope check: no lesson file changed, the injector was not run, `tags.json` was not exported, and no other level was touched.
+    - The publish command ran inside `heavy-run.sh` in a background driver, as ordered. The write finished in about two minutes, far under the 5400 s limit, and the counts after the write prove the result. The command was not repeated, because the publish step allows one run.
+    - Evidence: measure/runs/primary_injector_20261001/publish-l9-20261212.txt; log measure/runs/primary_injector_20261001/jr-green-p7-publish-l9-5c9d86db.log.
+    - Commit: <sha of the level 9 publish commit>.
+    - The task stays `[~]`: level 9 is published; the track closes out later (PM).
   - Count 2026-12-11 level 9 (PM, read-only):
     - student_answers.question_id 0; user_activity.details 0; primary_lesson_attempts.activities 0; mastery_evidence.source_id 0; TOTAL 0.
     - info.old_questions mcq 490, saq 245, laq 243; info.primary_question_objectives not given; keep_ids_given 49; articles_found 49; articles_at_the_level 49; articles_not_at_the_level 0; mastery_evidence prefix 0.
@@ -513,6 +531,7 @@ Phase 7 implements the 2026-12-09 decisions. It does not approve content, write 
   - Level 6 published 100/100 on 2026-12-11; commit 170772a8. Levels 7 to 9 wait.
   - Level 7 published 100/100 on 2026-12-11; commit 4a789a9. Levels 8 to 9 wait.
   - Level 8 published 150/150 on 2026-12-11; commit aad748b2. Level 9 waits.
+  - Level 9 published 150/150 on 2026-12-12; commit <sha of the level 9 publish commit>. All levels published.
 - Re-run Tasks 5.8 and 5.9 after the implementation. Task 5.8 keeps its established `SUMMARY` line unchanged in new evidence `inject-dry-run-new-levels-5-9-p7-<yyyymmdd>.txt`. Task 5.9 keeps its existing four evidence lines unchanged in new evidence `rehearsal-new-levels-5-9-p7-<yyyymmdd>.txt`; it adds `PRESERVED replaced=229 sub_genre=229 words=229 topic=229 author_id=229 is_public=229 staged_unpublished=229` and `PUBLISH requested=550 linked=550 published=550 blocked=0`. The prior Task 5.9 evidence is historical and does not pass Phase 7.
 
 **Tasks**

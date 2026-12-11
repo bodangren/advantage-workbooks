@@ -1,0 +1,120 @@
+# Level 9 publish, new database (primary_v2), 2026-12-12 (track primary_injector_20261001)
+
+Session: Green, Task 7.9-level-9-publish (third run; run_ids 10285 and 10290 blocked on missing link rows). Authority: PM line 2026-12-12 06:45 "level 9 linked 150/150" (monorepo a3aca1cb4: quest-9 42/42 and bank-9 108/108 articles with rows in all three link sets; 42/42 book lesson rows). GO with the same steps as the level 8 publish.
+Scope: 150 packages of level 9 (content/primary/adventure-9.1 14, content/primary/adventure-9.2 14, content/primary/adventure-9.3 14, content/primary/bank-9 108). Publish only: no lesson file was written, the injector was not run, `tags.json` was not exported, and no other level was touched.
+Thai filter: the package read ran through the filter before any value was used. It dropped 6147 `th` keys and 38202 Thai characters, and its output held 0 Thai characters. Every count output below ran through the same filter (`THAI_LINES_DROPPED=0`). No URL and no secret is written.
+Note: the `db.new.articleId` of the 150 packages is the requested set. The ids come from the package files, not from an inject log. 150 unique ids, 0 files without an id, 0 bad JSON files.
+
+## Blocked history (earlier runs, no write ever ran)
+
+- Run 10285: preflight `150|0|150|0` (linked 0). Contrast: level 8 sample 5|5 linked, level 9 sample 0|5. Predicate sound; the level 9 link rows were absent. STOP, nothing written.
+- Run 10290: three reads 5 minutes apart: `150|0|150|0`, `150|0|150|0`, `150|11|150|0`. The backfill was running but reached only 11 of 150 inside the allowed 3 reads. STOP, nothing written.
+- This run, first attempt: the publish driver exited 1 with `package adventure-9.1/l01: the file is missing or is not JSON`. Cause: the run-10290 file list held repo-root paths (`content/...`) while the script runs from `dashboard/` (level 8 used `../content/...`). Fixed by prefixing `../`; all 150 paths verified present. A read-only count right after proved no partial write (947|664|664|0, flag 796, links 150|150|150|0). The output was read before any retry, per the rule.
+
+## Read-only preflight, immediately before the write (counts only)
+
+```
+=== PRE_WRITE_PREFLIGHT ===  (requested|linked|staged|published)
+150|150|150|0
+=== PRE_WRITE_FOUND ===  (articles found for the requested ids)
+150
+=== PRE_WRITE_COUNTS ===  (articles_total|published_all|published_others|published_l9)
+947|664|664|0
+=== PRE_WRITE_PUBLISHED_FLAG ===  (articles with is_published = true)
+796
+```
+
+The four-figure line is requested|existing|linked|already-published in the PM wording: 150 requested, 150 found (existing), 150 linked in all three link sets, 0 already published. published_all counts the articles with `is_published = true` and `is_draft = false`; published_others is that count without the 150 requested articles; published_l9 is the published count of the 150 requested articles. The 150 articles were staged (`is_published = false`, `is_draft = true`), so the stop condition was clear: linked 150 of 150, published 0 of 150.
+
+## The count reconciliation, before the write (read-only, counts only)
+
+The blocked run 10285 measured (read-only, counts only):
+
+```
+=== RECON_PUBLISHED_TOTAL ===  (is_published=true and is_draft=false)
+664
+=== RECON_PUBLISHED_FLAG ===  (is_published=true)
+796
+=== RECON_ARTICLES_TOTAL ===
+947
+=== RECON_L9_REQUESTED_STATE ===  (published|not_published|staged|found)
+0|150|150|150
+=== RECON_L9A_STATE ===  (published|not_published|staged|found)
+0|28|28|28
+=== RECON_L7_STATE ===  (published|not_published|staged|found)
+100|0|0|100
+=== RECON_L6_STATE ===  (published|not_published|staged|found)
+100|0|0|100
+=== RECON_DERIVED_PREV ===  (published_all plus staged requested: 664 + 150)
+814
+```
+
+The 150 level 9 requested articles were all staged unpublished (0 published). The full level-state recon ran in the first blocked run with the same totals (L9A 0|28|28|28, L7 100|0|0|100, L6 100|0|0|100, derived 814 = 664 + 150 staged). The 100 level 7 articles keep their published state. The article total is 947, published_all is 664 (685 after the level 8 publish minus the 21 level 9 pass B updates staged unpublished by the Phase 7 rule). The gap is documented Phase 7 behaviour, not a fault.
+
+## The backup before the write
+
+```
+gcloud sql backups create --instance cloud-sql --project reading-advantage --description "publish level 9 2026-12-12"
+BACKUP_ID=1797031875996
+BACKUP_STATUS=SUCCESSFUL
+BACKUP_EXIT=0
+```
+
+Earlier backup id 1797026819141 (SUCCESSFUL) predates the link rows and covered no write.
+
+## The run
+
+One command, one transaction inside `publishNewLessons`. The 150 package paths were written out one by one (`../content/...`, no glob). The database URL was read inside the command through `scripts/db/proxy-url.js` and was never printed. The run went through `heavy-run.sh` in a background driver (`setsid nohup`), so a cancel could not stop it; `pgrep -af publish-lessons` found no other writer before the run.
+
+```
+PUBLISH_FILES=150
+PUBLISH requested=150 linked=150 published=150 blocked=0
+PUBLISH_VERIFY requested=150 published=150 blocked=0
+PUBLISH_EXIT=0
+```
+
+Command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash /tmp/opencode/l9-publish/l9-publish.sh'`. The write finished in about two minutes, far under the 5400 s limit, so no 5-minute status line was needed. The run was not repeated, because the publish step allows one run.
+
+## Read-only counts after the write (counts only)
+
+```
+=== POST_WRITE_PREFLIGHT ===  (requested|linked|staged|published)
+150|150|0|150
+=== POST_WRITE_FOUND ===  (articles found for the requested ids)
+150
+=== POST_WRITE_COUNTS ===  (articles_total|published_all|published_others|published_l9)
+947|814|664|150
+=== POST_WRITE_PUBLISHED_FLAG ===  (articles with is_published = true)
+946
+```
+
+published_all rose by exactly 150 (664 to 814). The published count of the other 797 articles stayed 664. The 150 level 9 articles hold `is_published = true` and `is_draft = false`. The article total stayed 947. The run wrote the two publication columns of the 150 articles and no other row.
+
+## Count reconciliation after the write (read-only)
+
+```
+=== RECON_PUBLISHED_TOTAL ===
+814
+=== RECON_PUBLISHED_FLAG ===
+946
+=== RECON_ARTICLES_TOTAL ===
+947
+=== RECON_L9_REQUESTED_STATE ===  (published|not_published|staged|found)
+150|0|0|150
+=== RECON_L9A_STATE ===  (published|not_published|staged|found)
+28|0|0|28
+=== RECON_L7_STATE ===  (published|not_published|staged|found)
+100|0|0|100
+=== RECON_L6_STATE ===  (published|not_published|staged|found)
+100|0|0|100
+=== RECON_DERIVED_PREV ===
+814
+```
+
+The 150 level 9 articles are published and no longer staged (150|0|0|150). The 28 level 9 pass A articles are a published subset of the requested set. The 100 level 7 and 100 level 6 articles keep their published state. DERIVED (published_all plus staged requested) is 814 plus 0 staged = 814. No other row changed. No lesson file changed.
+
+## The targeted gate
+
+Command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/publish-run.test.ts'`
+
+Result: exit 0; 1 file, 14 tests, 14 passed, 0 skipped. The command ran before the write and again after it.
