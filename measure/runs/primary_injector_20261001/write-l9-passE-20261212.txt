@@ -1,0 +1,91 @@
+Level 9 pass E write into the production new database (track primary_injector_20261001).
+
+Scope: pass E = content/primary/bank-9 b095.json to b108.json, 14 packages.
+Level 9 has 150 packages (adventure-9.1 14, adventure-9.2 14, adventure-9.3 14, bank-9 108). This is the last of 5 passes.
+Plan of 5 passes: A = adventure-9.1 + 9.2 (28), B = adventure-9.3 + bank-9 b001-b022 (36), C = bank-9 b023-b058 (36), D = b059-b094 (36), E = b095-b108 (14).
+Pass E holds 0 update lessons and 14 insert lessons (bank-9 b095 to b108 carry no `meta.replaces`). The dry run confirms 14 inserts.
+No publish and no tags.json export ran in this pass.
+
+Authority: PM order 2026-12-11/12 (GO for level 9 by the level 9 count TOTAL 0), on Daniel's level 9 approval (Task VmtvYjduN2RMRWt0M1dsMg) and Daniel's word "All ok" (Task Rl9uUWJfNk5randUOUlFMw).
+The count TOTAL is 0. The count rows are in the level 9 count block of plan.md line 109.
+The URL is read inside every command that needs it, through dashboard/scripts/db/proxy-url.js. It is never printed, logged or written.
+
+Thai filter (first command before any package read)
+
+  node /tmp/opencode/l9-passE/thai-filter-passE.js (drops every `th` key and every string with a char in U+0E00-U+0E7F, prints counts only).
+  THAI_FILTER_PASSE files=14 th_keys_dropped=539 thai_strings_dropped=182 thai_chars=3439 total_chars=176212
+  THAI_FILTER_OUTPUT_THAI_CHARS=0, exit 0.
+
+Preflight (read-only)
+
+  CONNECT_OK read_only=on database=primary_v2
+  READONLY rows articles=933 published_all=664 primary_legacy_id_map=98099
+  KEEP49 rows_found=49 published_true=49 is_published_true=0 is_draft_true=49 keep_ids=49 (the 49 level 9 keep ids of docs/content-plans/data/rebuild-map-levels-5-9.json are all found; Phase 7 stages them unpublished, which is not a gate)
+  PASSE_KEEP_ARTICLES points=0 unique=0 rows_found=0 published_true=0 is_published_true=0 is_draft_true=0
+  PASS_A_PACKAGES total=28 approved=28 with_db_new=28 uuid_article_ids=28
+  PASS_B_PACKAGES total=36 approved=36 with_db_new=36 uuid_article_ids=36
+  PASS_C_PACKAGES total=36 approved=36 with_db_new=36 uuid_article_ids=36
+  PASS_D_PACKAGES total=36 approved=36 with_db_new=36 uuid_article_ids=36
+  PASS_E_PACKAGES total=14 parse_fail=0 approved=14 with_db_new=0 uuid_article_ids=0 meta_replaces=0
+  LEVEL9_LOCAL total=150 approved=150 with_db_new=136 meta_replaces=49
+  PREFLIGHT OK, exit 0. Proxy up on 127.0.0.1:5433. No other writer (pgrep found no inject or verify process).
+
+Dry run (one call, exit 0, `--dry-run`, read-only)
+
+  SUMMARY packages=14 approved=14 draft=0 workbook=0 bank=14 article_update=0 article_insert=14 rows_update=0 rows_insert=308 failed=0
+  The dry-run text stays outside the repository.
+  THAI_CHARS=0 and URL hits=0 in the filtered dry-run text.
+
+Backups before the first write
+
+  Cloud SQL backup: gcloud sql backups create --instance cloud-sql --project reading-advantage --description "inject new level 9 pass E 2026-12-12", exit 0, status SUCCESSFUL.
+    Backup id 1797023382340
+  Cloud SQL backup of the first write command (the injector makes one): backup id 1797023561980, status SUCCESSFUL (see the run output).
+  No 409 fault in this pass.
+  Bucket pre-write prefix backup/20261211-211119/:
+    objects_expected=0. All 14 packages are inserts, so no old app object exists and no object was copied. The bucket-objects check reports updates=0 inserts=14 lessons=14.
+  Evidence: measure/runs/primary_injector_20261001/bucket-backup-l9-passE-20261212.out
+
+Write (3 heavy-run commands, each under the 5400 s limit)
+
+  Command form (from dashboard/):
+    PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/inject-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+  The first command made the Cloud SQL backup. The other two ran with --no-backup.
+  The driver checked that the Cloud SQL proxy listens on 127.0.0.1:5433 before every chunk. The proxy was up every time, so no restart ran.
+  The driver ran in the background (setsid nohup) so a session cancel could not stop it.
+
+  chunk 1   bank-9 b095-b099                  5 lessons   583 s   exit 0   (made the Cloud SQL backup)
+  chunk 2   bank-9 b100-b104                  5 lessons   560 s   exit 0
+  chunk 3   bank-9 b105-b108                  4 lessons   372 s   exit 0
+
+  Lessons written 14 of 14 (14 inserts). Failed 0. Refused 0. No network drop in this pass. No second writer ran.
+  Media: 84 app objects uploaded (6 per lesson: 3 images and 3 audios); 0 Tutor clips and 0 Tutor manifests (the injector skips the Tutor clips for a bank role package).
+  Run output: measure/runs/primary_injector_20261001/write-l9-passE-run-20261212.out
+
+Time per lesson
+
+  14 lessons in 1515 s of command time. Mean 108 s per lesson (1.8 min).
+  The longest command used 583 s of the 5400 s limit.
+
+State check after the write (node, counts only, exit 0)
+
+  PACKAGES=14 OK=14 BAD=0 WITH_DB_NEW=14 UUID_ARTICLE_IDS=14 UNIQUE_IDS=14 UUID_MAP_VALUES=280/280
+  MAP_TOTALS mcq=140 saq=70 laq=70
+  DIFF_CHECK files=14 equal_without_db=14 content_changed=0 not_in_head=0
+  INJECT_LOG adventure-9.3 lines=14 unique_lessons=14 target_new=14 verify_diffs=0 backup_ids=5 bucket_backups=14
+  INJECT_LOG bank-9 lines=108 unique_lessons=108 target_new=108 verify_diffs=0 backup_ids=15 bucket_backups=7
+  STATE_CHECK OK
+  Every articleId is a UUID and all 14 are unique. The working tree differs from HEAD in the db block only. No lesson content changed.
+  Each injector run already verified every lesson at write time ("written and verified": 14 of 14 lines in the run output).
+
+Read-only count after the write (node, session read-only on)
+
+  AFTER read_only=on articles=947 published_all=664 primary_legacy_id_map=98099
+  articles before 933, after 947: the 14 insert lessons add 14 articles.
+  published_all before 664, after 664: no update lesson ran, so no article was staged unpublished.
+  Level 9 total: 150 of 150 packages carry `db.new` (28 pass A, 36 pass B, 36 pass C, 36 pass D, 14 pass E). Level 9 is fully written.
+
+Verify
+
+  See verify-l9-passE-20261212.txt: 14 of 14 match, differs=0, 4 batches (4+4+4+2 files), every batch matched on attempt 1.
+  No network fault in the verify.
