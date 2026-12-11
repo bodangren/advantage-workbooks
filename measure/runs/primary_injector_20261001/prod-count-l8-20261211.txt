@@ -1,0 +1,26 @@
+Level 8 production count (track primary_injector_20261001).
+
+Runner: the PM, 2026-12-11 06:19, production primary_v2, read-only, count-answer-rows-20261209.sql.
+Level 8 scope: the 150 level 8 packages: content/primary/adventure-8.1 (14), content/primary/adventure-8.2 (14), content/primary/adventure-8.3 (14), content/primary/bank-8 (108).
+
+Count rows:
+  student_answers.question_id 0
+  user_activity.details 0
+  primary_lesson_attempts.activities 0
+  mastery_evidence.source_id 0
+  TOTAL 0
+
+info:
+  old_questions mcq 380, saq 190, laq 190
+  primary_question_objectives 0
+  keep_ids_given 38
+  articles_found 38
+  articles_at_the_level 38
+  articles_not_at_the_level 0
+  mastery_evidence prefix 0
+
+Rulings:
+  1. The old question rows (mcq 380, saq 190, laq 190) are what the injector replaces; they are not a stop; the stop is TOTAL not 0; TOTAL is 0.
+  2. The 2026-11-27 access rule (plan line 14) applies: the injector reads PRIMARY_V2_DATABASE_URL (project primary-advantage) only inside the command, through dashboard/scripts/db/proxy-url.js, and never prints it. The PM started the Cloud SQL proxy on 127.0.0.1:5433.
+
+Stop condition: clear. TOTAL is 0.

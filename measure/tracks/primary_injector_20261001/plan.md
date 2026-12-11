@@ -224,7 +224,22 @@ The orchestrator runs `PROJECT_TESTS` once at `phase_base_sha` in a `git archive
     - Level 7 across passes A, B and C: 100 packages carry `db.new` (28 + 36 + 36), 100 unique UUID article ids, maps mcq 1000, saq 500, laq 500.
     - Evidence: measure/runs/primary_injector_20261001/write-l7-passC-20261211.txt; run output measure/runs/primary_injector_20261001/write-l7-passC-run-20261211.out; verify measure/runs/primary_injector_20261001/verify-l7-passC-20261211.txt; bucket backup measure/runs/primary_injector_20261001/bucket-backup-l7-passC-20261211.out.
     - Commit: 490ed4e4d58fc8b698863113fa7e13a38a369be2 ("measure(plan): level 7 pass C (bank-7 b037-b072) written to production, verify 36/36 (track_id: primary_injector_20261001)").
-    - The task stays `[~]`: the Phase 7 publish step for level 7 waits for the monorepo import and the backfill. The PM sends that step. No export of tags.json in this pass.
+    - The task stays `[~]`: the Phase 7 publish step for level 7 waits for the monorepo import and the backfill. The PM sends that step.
+    - Tags export 2026-12-11 (Green): `npx tsx scripts/export-tags.ts` under heavy-run exits 0 and writes 800 packages (250 injected). The 100 level 7 entries (adventure-7.1 14, adventure-7.2 14, bank-7 72) hold a `new` block with a valid UUID `articleId` and maps mcq 1000, saq 500, laq 500; the 50 level 5 entries, the 100 level 6 entries and the other 550 entries are byte-equal to the file before the export, and only `generatedAt` moved in the header (no graph change). Evidence: measure/runs/primary_injector_20261001/tags-export-l7-20261211.txt. Commit: <sha of commit 1>
+  - Count 2026-12-11 level 8 (PM, read-only):
+    - student_answers.question_id 0; user_activity.details 0; primary_lesson_attempts.activities 0; mastery_evidence.source_id 0; TOTAL 0.
+    - info.old_questions mcq 380, saq 190, laq 190; info.primary_question_objectives 0; keep_ids_given 38; articles_found 38; articles_at_the_level 38; articles_not_at_the_level 0; mastery_evidence prefix 0.
+    - Ruling 1: the old question rows (380/190/190) are what the injector replaces; they are not a stop; the stop is TOTAL not 0; TOTAL is 0.
+    - Ruling 2: the 2026-11-27 rule wins (plan line 14); the injector reads PRIMARY_V2_DATABASE_URL (project primary-advantage) only inside the command, through dashboard/scripts/db/proxy-url.js, and never prints it. The PM started the Cloud SQL proxy on 127.0.0.1:5433.
+    - PM count 2026-12-11 06:19: TOTAL 0; GO for level 8 after the level 7 export.
+    - Evidence path: measure/runs/primary_injector_20261001/prod-count-l8-20261211.txt
+  - Count 2026-12-11 level 9 (PM, read-only):
+    - student_answers.question_id 0; user_activity.details 0; primary_lesson_attempts.activities 0; mastery_evidence.source_id 0; TOTAL 0.
+    - info.old_questions mcq 490, saq 245, laq 243; info.primary_question_objectives not given; keep_ids_given 49; articles_found 49; articles_at_the_level 49; articles_not_at_the_level 0; mastery_evidence prefix 0.
+    - Ruling 1: the old question rows (490/245/243) are what the injector replaces; they are not a stop; the stop is TOTAL not 0; TOTAL is 0.
+    - Ruling 2: the 2026-11-27 rule wins (plan line 14); the injector reads PRIMARY_V2_DATABASE_URL (project primary-advantage) only inside the command, through dashboard/scripts/db/proxy-url.js, and never prints it. The PM started the Cloud SQL proxy on 127.0.0.1:5433.
+    - PM count 2026-12-11 06:19: TOTAL 0; the count is older by the time level 9 starts, so the PM runs it again right before level 9.
+    - Evidence path: measure/runs/primary_injector_20261001/prod-count-l9-20261211.txt
 - [b] The deletions that come with that write: the transaction deletes old question and flashcard rows of each rebuilt article (`dashboard/lib/inject/new-db.ts:269-272`; 229 articles; student answers keep a text `question_id` with no foreign key). The PM opens the deletion Task together with the first level write. `deferred:deletion`
 - [b] The 42 similar level 5 old articles (levels_5_9 plan line 84) with `dashboard/scripts/delete-legacy-articles.ts`, after the level write and Daniel's level approval, with a backup first. In the rehearsal, check this script against the new schema on the real copy before any deletion. The PM opens the deletion Task with the first level write. deferred:deletion
 - [ ] Phase 9: update the Workbooks tag exporter to emit the merged `db.new` article and question IDs accepted by PR #25. Strategy and gates: Phase 9 of `test-strategy.md`. The exporter change is allowed after the merged contract. Do not export the real `tags.json` until packages carry `db.new` after the first write per level.
