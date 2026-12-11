@@ -1,0 +1,47 @@
+# Green · P5 L7 passC · primary_injector_20261001
+
+- track: primary_injector_20261001
+- plan line: 109 (marker stays `[~]`)
+- role_base_sha: 5f4108c6acc4e9617e5a0613d046731470592b6e (HEAD = origin/master at start)
+- phase_base_sha: 5f4108c6acc4e9617e5a0613d046731470592b6e (the same commit: the level 7 production write is the open `[~]` line 109 of plan.md)
+- route: claude-agent/sonnet#high (run_id 10083)
+- Red model of this phase: none named for this production-run task. This pass writes no test and reads no Red test: the live gate of this track is the production verify, not vitest. No Red change exists in `phase_base_sha..HEAD`.
+- authority: PM orders 2026-12-11 02:40 and 05:35 (GO for level 7), on Daniel's word "All ok" (Task Rl9uUWJfNk5randUOUlFMw) and Daniel's level 7 approval (Task RWJPODBTbnduZUVsNW1rRA)
+- scope: pass C = content/primary/bank-7 b037 to b072 (36 packages). Pass A (28) and pass B (36) are done and untouched.
+
+Thai rule: every command whose output can carry lesson text ran through a filter outside the repository (/tmp/opencode/l7-passC/filter.js: titles to TITLE-REMOVED, URLs redacted, lines with U+0E00 to U+0E7F dropped). The log and the evidence files hold counts and status lines only. The database URL was read inside each command through dashboard/scripts/db/proxy-url.js and never printed, logged or written.
+
+## Steps
+
+- Preflight (read-only, exit 0): CONNECT_OK read_only=on database=primary_v2; articles=698; primary_legacy_id_map=98099; 4 keep articles found; pass A 28 with db.new; pass B 36 with db.new; pass C 36 approved, 0 with db.new, meta_replaces 0; PREFLIGHT OK. The Cloud SQL proxy on 127.0.0.1:5433 was up.
+- Dry run (one call, exit 0): SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=0 article_insert=36 rows_update=0 rows_insert=792 failed=0.
+- Backups: Cloud SQL id 1796943685703 (SUCCESSFUL); injector backup id 1796943810611 (chunk 1); bucket pre-write backup/20261210-230317/ (0 objects, 36 insert-only packages).
+- Write: 8 heavy-run commands, all exit 0 (634, 661, 540, 511, 609, 538, 487, 103 s). 36 of 36 written, 0 failed, 0 refused, 0 reruns. 216 app objects uploaded.
+- State check: PACKAGES=36 OK=36 BAD=0 WITH_DB_NEW=36 UNIQUE_IDS=36 UUID_MAP_VALUES=720; MAP_TOTALS mcq=360 saq=180 laq=180; DIFF_CHECK content_changed=0. LEVEL7_TOTAL packages=100 with_db_new=100 unique_uuid_ids=100 mcq=1000 saq=500 laq=500.
+- Verify (one call, 36 files, attempt 1): VERIFY_EXIT=0, matches=36 differs=0 (2026-12-11T00:11:35Z to 00:40:14Z).
+- Evidence checks: 0 hits of postgres(ql):// and 0 Thai characters in the 4 evidence files, the inject log and the summary file; 36 TITLE-REMOVED lines in the run output.
+- Not done by design: no publish, no tags.json export, no vitest (the live gate is the production verify).
+
+## Commits
+
+- Commit 1 (write, 42 files: 36 packages, inject log, 4 evidence files, plan.md): 490ed4e4d58fc8b698863113fa7e13a38a369be2
+- Commit 2 (plan.md only, sha on the plan line): d4c8097ed49edae24870380a1512273a573fb957
+- Commit 3: this log. Unrelated dirty files (primary_v2_look runs, video render.mjs, untracked files) were left untouched.
+
+## MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track_id: primary_injector_20261001
+phase: P5
+step: write-l7-passC
+role_base_sha: 5f4108c6acc4e9617e5a0613d046731470592b6e
+phase_base_sha: 5f4108c6acc4e9617e5a0613d046731470592b6e
+dry_run: SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=0 article_insert=36 rows_update=0 rows_insert=792 failed=0 (exit 0)
+backups: Cloud SQL id 1796943685703 (SUCCESSFUL) and 1796943810611 (first write command); bucket backup/20261210-230317/ (0 objects)
+write: 36 of 36 written, 0 failed, 0 refused, 0 reruns; 8 commands under 5400 s (longest 661 s)
+verify: matches=36 differs=0 exit=0 (attempt 1)
+state_check: 36/36 db.new, maps 360/180/180, content_changed=0; level 7 total 100 db.new, 100 unique ids, maps 1000/500/500
+commits: 490ed4e4d58fc8b698863113fa7e13a38a369be2 (write) and d4c8097ed49edae24870380a1512273a573fb957 (plan evidence); the third commit holds this log
+plan_updates: plan.md line 109 gets the pass C block; marker stays `[~]`. No task flipped to `[x]` or `[b]`.
+facts_changed: level 7 pass C written to production new DB, 100/100 level 7 packages carry db.new; articles 698 -> 734
+END_MEASURE_AGENT_RESULT
