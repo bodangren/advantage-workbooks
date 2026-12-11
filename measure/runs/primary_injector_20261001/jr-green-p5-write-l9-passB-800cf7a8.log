@@ -1,0 +1,50 @@
+# Green · P5 L9 passB · primary_injector_20261001 · r2
+
+- track: primary_injector_20261001
+- plan line: 109 (marker stays `[~]`)
+- role_base_sha: 800cf7a834ce8b6c8d2787fa0259ad766f73b4e2 (= origin/master at start; the stopped session made no commit)
+- phase_base_sha: 800cf7a834ce8b6c8d2787fa0259ad766f73b4e2 (production write task; no Red test, no vitest)
+- route: opencode/deepseek-v4.1-flash#high (run_id 10227). This session resumed the stopped session ses_d9a90eb47ffef0nQCq2DHPrQd9 (step limit).
+- authority: PM order 2026-12-11 (GO for level 9); level 9 count TOTAL 0
+- scope: pass B = adventure-9.3 l01-l14 and bank-9 b001-b022 (36 packages). No file outside pass B was touched.
+
+No secret value and no URL was printed, logged or written. The URL was read inside each command through dashboard/scripts/db/proxy-url.js. The filter in /tmp/opencode/l9-passB/filter.js dropped Thai lines, redacted URLs and removed titles. Every evidence file: 0 hits of postgres(ql)://, 0 Thai characters. The diff of the 36 packages adds 0 Thai characters.
+
+## State at resume
+The stopped session had already run the preflight, the dry run, the backups and the write: 36 of 36 lessons written, 8 chunks exit 0. It had started the verify driver in the background. This session did not run a writer.
+The verify driver was alive at resume. This session waited for it.
+
+## Steps
+1. Verify wait: the driver ran 9 batches of 4 files, at most 3 attempts each, with a split into two batches of 2 when a batch used its 3 attempts with 0 differences. It ended with VERIFY_DONE matches=36 differs=0 at 2026-12-11T17:26:58Z (start 16:34:27Z). 19 attempt files, 11 with VERIFY_EXIT=0 and 8 with VERIFY_EXIT=1. No attempt file holds a difference line or a "not injected" line. The 36 article ids equal the `db.new.articleId` of the 36 packages.
+2. Preflight (read-only, from the stopped session output): CONNECT_OK read_only=on database=primary_v2; articles=846; published_all=685; primary_legacy_id_map=98099; 21 pass B keep articles found (21/21, published); pass A 28 approved with `db.new`; pass B 36 approved, 0 with `db.new`, 21 meta.replaces. PREFLIGHT OK.
+3. Dry run (one call, exit 0): SUMMARY packages=36 approved=36 draft=0 workbook=14 bank=22 article_update=21 article_insert=15 rows_update=21 rows_insert=771 failed=0.
+4. Backups: 3 earlier Cloud SQL backup calls failed with HTTP 409 before any write; no package held `db.new` and no inject log line existed after them. Cloud SQL id 1796998705359 (SUCCESSFUL) before the write; injector id 1796999848480. Bucket pre-write backup/20261211-141830/ (126 objects, 21 update lessons x 6); in-write prefixes backup/20261211-143723/ (30), 145409/ (30), 150835/ (30), 152936/ (30), 154815/ (6). Read-only counts confirm 126 and 126 objects.
+5. Write (from the stopped session): 8 heavy-run commands (5+5+5+5+5+5+5+1), all exit 0 (1007, 866, 1259, 1111, 948, 843, 825, 138 s). 36 of 36 `written and verified`. Proxy up before every chunk. No drop and no rerun. 4014 Tutor clips, 216 app objects, 14 manifests.
+6. State check (rerun in this session, read-only): PACKAGES=36 OK=36 BAD=0 WITH_DB_NEW=36 UNIQUE_IDS=36 UUID_MAP_VALUES=720/720; mcq 360 saq 180 laq 180; DIFF_CHECK content_changed=0 not_in_head=0; inject logs 14+22 lines, 0 verify diffs. STATE_CHECK OK.
+7. Count after the write (read-only): articles 846 before and 861 after (15 inserts); published_all 685 before and 664 after (the 21 update lessons are staged unpublished by the Phase 7 rule). primary_legacy_id_map=98099. Level 9 so far: 64 of 150 packages carry `db.new`.
+8. Evidence: write-l9-passB-20261211.txt, write-l9-passB-run-20261211.out, verify-l9-passB-20261211.txt with the 19 attempt files, bucket-backup-l9-passB-20261211.out.
+9. Commits: 75ce64054b276619c97ba835646860e06775e15b (write, packages, inject logs, evidence, plan block, 62 files), f9e6334f6b740e4bbce78ec38832b48ca83e9d52 (plan sha), then this log.
+10. Faults: 3 pre-write Cloud SQL backup 409 failures (no write started). 8 verify attempts ended on `fetch failed` (the transient public HTTP check) with 0 differences. The proxy stayed up for every attempt.
+
+## MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track_id: primary_injector_20261001
+phase: P5
+step: write-l9-passB
+session: Green · P5 L9 passB · primary_injector · r2
+role_base_sha: 800cf7a834ce8b6c8d2787fa0259ad766f73b4e2
+phase_base_sha: 800cf7a834ce8b6c8d2787fa0259ad766f73b4e2
+count_rows: recorded (yes). TOTAL 0 on plan.md line 109.
+preflight: CONNECT_OK read_only=on; articles=846; published_all=685; 21 pass B keep articles found; 36 approved, 0 with db.new, 21 meta.replaces
+dry_run: SUMMARY packages=36 approved=36 draft=0 workbook=14 bank=22 article_update=21 article_insert=15 rows_update=21 rows_insert=771 failed=0 (exit 0)
+backups: Cloud SQL 1796998705359 and 1796999848480; bucket backup/20261211-141830/ (126 objects) plus 5 in-write prefixes (126 objects)
+write: 36 of 36 written (21 updates, 15 inserts), 0 failed, 0 refused; chunk times 1007, 866, 1259, 1111, 948, 843, 825, 138 s; 194 s per lesson mean
+verify: matches=36 differs=0; 9 batches of 4, 19 attempt files; b2 and b4 split into 2+2
+state_check: 36/36 db.new, maps 360/180/180, content_changed=0
+counts: articles 846 before, 861 after; published_all 685 before, 664 after; level 9 with db.new so far 64 of 150
+commits: 75ce64054b276619c97ba835646860e06775e15b (write), f9e6334f6b740e4bbce78ec38832b48ca83e9d52 (plan sha), then the log commit
+plan_updates: plan line 109 pass B block; marker stays `[~]`
+faults: 3 pre-write Cloud SQL backup 409 failures (no write), 8 verify attempts on transient `fetch failed` with 0 differences
+handoff: Level 9 pass B is written and verified 36/36. The next step is pass C (bank-9 b023-b058), a later session. No publish and no tags.json export ran. The write and the verify driver were started by the stopped session; this session confirmed the state, wrote the evidence, the plan block and the commits.
+END_MEASURE_AGENT_RESULT
