@@ -1,0 +1,95 @@
+## Role
+
+Green, track primary_injector_20261001, phase P9, step "level 7 tags.json export plus PM count records".
+Session name: `Green · P9 L7 tags export · primary_injector`.
+Red model of this phase: not involved (this is a production-run and record task; no Red test was written or touched).
+
+## Base and scope
+
+- role_base_sha: 844c8760190aca8c0cea8f573c4cba0a08751291 (= origin/master = HEAD at start).
+- phase_base_sha: none for this step (no phase boundary); the immutable base of this run is role_base_sha 844c8760.
+- Unrelated dirty files in the checkout (untracked measure/runs/storytime_* files, node_modules, and 3 untracked files in this track's runs folder) were left untouched and not committed.
+- Scope: the real tags.json export and its check, and the level 8 and level 9 PM count records. No package edit, no database call, no bucket call, no vitest run, no levels 8 and 9 write, no publish.
+
+## Thai filter
+
+First command of the session: `/tmp/opencode/pi9/thai_filter.py`, which drops every `th` key and every string with a character from U+0E00 to U+0E7F, and prints `thai_chars_in_output`. Self-test passed with 0 Thai characters in its output. Every file read in this session went through it. Every file written in this session holds 0 Thai characters (checked with the same range).
+
+## Step 1: export
+
+Pre-export file: the committed tags.json at HEAD 844c8760 (clean for that path), copy at /tmp/opencode/tags-pre-l7.json, sha256 214d6c1fb74b3416d5c2cad5dd94093c6676d79743f0ce69a19a24664189e20e.
+
+Command (from `dashboard/`, inside one heavy-run, same flags as the level 6 export; no `--out`, so the default output):
+  /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh npx tsx scripts/export-tags.ts
+
+`MASTERY_VOCAB_GRAPH` and `MASTERY_GSE_GRAPH` stayed unset, so the exporter used the repo default vocabulary graph (`7ec4fa2`, 2026-11-29) and the repo default GSE graph (`7344a27`). No graph file, env default, or graph pin changed. The exporter reads only content files and graph files; it opened no database connection and read no secret.
+
+Output:
+content/primary/tags.json: 800 packages (250 injected), 300 objectives in the key
+EXPORT_EXIT=0
+
+Post-export sha256 d3a6781c10318f7294101587e0e49245e33cd69ee9fb0528d77296aef78a45cf. Diff: 2901 insertions, 1 deletion (the generatedAt line).
+
+## Step 2: check
+
+Script: `measure/runs/primary_injector_20261001/check-tags-l7.mjs` (new file, copied from check-tags-l6.mjs; read-only; prints counts and keys only, no lesson text). Run: `node measure/runs/primary_injector_20261001/check-tags-l7.mjs`, exit 0.
+
+TAGS_PACKAGES=800
+ORDER_SAME=true PRE_KEYS=800 POST_KEYS=800
+LEVEL5_ENTRIES=50 LEVEL6_ENTRIES=100 LEVEL7_ENTRIES=100 OTHER_ENTRIES=550
+LEVEL5_ENTRIES_EQUAL=50 LEVEL5_WITH_NEW=50
+LEVEL6_ENTRIES_EQUAL=100 LEVEL6_WITH_NEW=100
+OTHER_ENTRIES_EQUAL=550 OTHER_ENTRIES_DIFFER=0 OTHER_LEVELS_WITH_NEW=0
+LEVEL7_WITH_NEW=100 LEVEL7_WITHOUT_NEW=0
+LEVEL7_BAD_ARTICLE_UUID=0 LEVEL7_EMPTY_MAP=0 LEVEL7_BAD_VALUE_UUID=0 LEVEL7_BAD_KEY=0
+LEVEL7_MAP_MCQ=1000 LEVEL7_MAP_SAQ=500 LEVEL7_MAP_LAQ=500
+LEVEL7_BOOKS=adventure-7.1:14 adventure-7.2:14 bank-7:72
+LEVEL7_ENTRIES_EQUAL_WITHOUT_NEW=100
+ENTRIES_WITH_NEW a=150 b=250
+ADDED_NEW_COUNT=100 ADDED_NEW_ALL_LEVEL7=true
+TAGS_CHECK=PASS
+
+Evidence file: `measure/runs/primary_injector_20261001/tags-export-l7-20261211.txt` (0 Thai characters, 0 hits of `postgres(ql)?://`).
+
+Header note: no graph difference against the committed file. The file already named vocabulary commit 7ec4fa2 of 2026-11-29 and gse commit 7344a27, the same values as the level 5 and level 6 exports. Only `generatedAt` moved.
+
+Stop conditions: none hit. Every expected number matched: 800 entries; 250 with a `new` block (50 + 100 + 100); LEVEL7_BAD_ARTICLE_UUID=0, LEVEL7_EMPTY_MAP=0, LEVEL7_BAD_VALUE_UUID=0, LEVEL7_BAD_KEY=0; LEVEL7_MAP_MCQ=1000, LEVEL7_MAP_SAQ=500, LEVEL7_MAP_LAQ=500; LEVEL7_ENTRIES_EQUAL_WITHOUT_NEW=100; the 50 level 5 entries, the 100 level 6 entries, and the 550 other entries are byte-equal to HEAD's tags.json apart from `generatedAt`; TAGS_CHECK=PASS.
+
+## Step 3: PM count records (task B)
+
+Created two files in the same form as `prod-count-l7-20261211.txt`, with the header line "Runner: the PM, 2026-12-11 06:19, production primary_v2, read-only, count-answer-rows-20261209.sql":
+
+- `measure/runs/primary_injector_20261001/prod-count-l8-20261211.txt`: the 4 rows 0 and TOTAL 0; info old_questions 380/190/190, primary_question_objectives 0, keep_ids_given 38, articles_found 38, articles_at_the_level 38, articles_not_at_the_level 0, mastery_evidence prefix 0.
+- `measure/runs/primary_injector_20261001/prod-count-l9-20261211.txt`: the 4 rows 0 and TOTAL 0; info old_questions 490/245/243, primary_question_objectives not given, keep_ids_given 49, articles_found 49, articles_at_the_level 49, articles_not_at_the_level 0, mastery_evidence prefix 0; the line "Older by the time level 9 starts; the PM runs it again right before level 9."
+
+Plan lines added under the level 7 pass C block: the tags export line; the level 8 count block (PM count 2026-12-11 06:19 TOTAL 0, GO for level 8 after the level 7 export); the level 9 count block (TOTAL 0, count to be repeated right before level 9). Line 109 stays `[~]`. The `[b]` real-export task stays `[b]` with `deferred:advantage-pr`, because levels 8 and 9 are not written.
+
+## Step 4: commits and push
+
+- Commit 1: `f2bdab7337d674cd98d49b3cd0750888fbb3d0ed` — "measure(plan): tags.json export with db.new for level 7, count rows level 8 and 9 (track_id: primary_injector_20261001)". Files: content/primary/tags.json, measure/runs/primary_injector_20261001/check-tags-l7.mjs, measure/runs/primary_injector_20261001/tags-export-l7-20261211.txt, measure/runs/primary_injector_20261001/prod-count-l8-20261211.txt, measure/runs/primary_injector_20261001/prod-count-l9-20261211.txt, measure/tracks/primary_injector_20261001/plan.md.
+- Commit 2: `<sha of commit 2>` — "measure(plan): tags export level 7 sha and log (track_id: primary_injector_20261001)". Files: plan.md (the export commit sha on the export line) and this log.
+- Push: `git push origin master`, no force. Result in the final reply.
+
+## Plan markers
+
+- Line 109 `[~]` stays `[~]`.
+- The `[b]` real tags.json export task stays `[b]` with `deferred:advantage-pr`; levels 8 and 9 are not written, so the export is not final.
+- No task flipped to `[x]`. No task flipped to `[b]`.
+
+## MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track_id: primary_injector_20261001
+phase: P9
+step: tags-l7-and-counts
+role_base_sha: 844c8760190aca8c0cea8f573c4cba0a08751291
+phase_base_sha: 844c8760190aca8c0cea8f573c4cba0a08751291
+summary: The real tags.json export ran under heavy-run and exits 0 with 800 packages (250 injected). The check passes: 250 entries hold a `new` block (50 level 5 + 100 level 6 + 100 level 7); the 100 level 7 entries (adventure-7.1 14, adventure-7.2 14, bank-7 72) have valid UUID article ids and maps mcq 1000, saq 500, laq 500; the level 5, level 6 and the other 550 entries are byte-equal to the file before the export; only generatedAt moved. The level 8 and level 9 PM count records are written in the level 7 form and added to the plan.
+commits: f2bdab7337d674cd98d49b3cd0750888fbb3d0ed (tags.json export, check script, count files, plan lines), `<sha of commit 2>` (plan export sha and this log)
+pushes: one push of origin/master, no force; result in the final reply
+plan_updates: tags export line under the level 7 pass C block; level 8 count block; level 9 count block. Line 109 stays `[~]`; the `[b]` real-export task stays `[b]` with `deferred:advantage-pr`. No `[x]` flip.
+new_files: measure/runs/primary_injector_20261001/tags-export-l7-20261211.txt, measure/runs/primary_injector_20261001/check-tags-l7.mjs, measure/runs/primary_injector_20261001/prod-count-l8-20261211.txt, measure/runs/primary_injector_20261001/prod-count-l9-20261211.txt, measure/runs/primary_injector_20261001/jr-green-p5-tags-l7-844c8760.log
+tests_run: no vitest run (no code changed; no test file reads content/primary/tags.json). The export and the check script are the gate here; both exit 0.
+faults: none.
+handoff: tags.json now carries the level 5, level 6 and level 7 `new` blocks. The level 8 and level 9 counts are recorded (TOTAL 0 each); the level 9 count must be repeated right before level 9. Next roles: the level 7 publish waits on the PM; the phase acceptance can scope to content/primary/tags.json, the 5 evidence files, and the plan lines.
+END_MEASURE_AGENT_RESULT
