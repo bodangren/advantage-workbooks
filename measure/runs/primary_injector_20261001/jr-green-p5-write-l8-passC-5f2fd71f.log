@@ -1,0 +1,147 @@
+# Green · P5 level 8 production write, pass C (bank-8 b023-b058) · primary_injector_20261001
+
+- track: primary_injector_20261001
+- plan line: 109 (marker stays `[~]`)
+- session: `Green · P5 L8 passC · primary_injector` (run_id 10135; resumed as run_id 10182 after the PM watchdog stop of 14:32 local on 2026-12-11 and a server restart at 14:36)
+- role_base_sha: 5f2fd71f74b1dbd492b9d3f561467f138f06a988 (= origin/master at start; confirmed with `git rev-parse HEAD`)
+- phase_base_sha: 5f2fd71f74b1dbd492b9d3f561467f138f06a988 (the same commit; the level 8 production write is the open `[~]` line 109 of plan.md)
+- route: minimax-cn-coding-plan/MiniMax-M3.1-Flash (pass B ran on deepseek, so this pass keeps model independence from pass B)
+- Red model of this phase: none named for this task. This pass writes no test and reads no Red test: the live gate of this track is the production verify, not vitest. No Red change exists in `phase_base_sha..HEAD`, so there is nothing to confirm.
+- authority: PM order 2026-12-11 06:20 (GO for level 8), on Daniel's approval (Task dTdsX0VVVU5vdUNKaHZqbA) and Daniel's word "All ok" (Task Rl9uUWJfNk5randUOUlFMw)
+- scope: pass C = content/primary/bank-8 b023 to b058 (36 packages). The `src` and `media` dirs were not touched. Passes D (b059-b094) and E (b095-b108) are later sessions.
+
+Thai rule: every command whose output can carry lesson text runs through the Thai filter (drop lines with a character from U+0E00 to U+0E7F; replace a lesson title with TITLE-REMOVED). The filter lives outside the repository (/tmp/opencode/l8-passC/filter.js) and proves 0 Thai characters in its output. The log, the evidence files and the .out file hold counts and status lines only. No secret value and no URL is printed, logged or written. The database URL is read inside the command that needs it, through dashboard/scripts/db/proxy-url.js.
+
+## Step 0: read-only preflight of the plan state
+
+- The required reading is done: write-l8-passB-20261211.txt, write-l7-passC-20261211.txt, jr-green-p5-write-l8-passB-dcf83aae.log and bucket-backup-l8-passB-20261211.out.
+- Unrelated working tree changes are present (the primary_v2_look run files, video/storytime-song/scripts/render.mjs, the storytime runs, dashboard/AGENTS.md, dashboard/raw.json, the untracked r2/r3/red-rerun logs). They stay untouched.
+- HEAD is `5f2fd71f` = role base = phase base. No commit came after it. The task runs no Red test, so there is no Red change to check in `phase_base_sha..HEAD`.
+- Proxy: the PM's Cloud SQL proxy listens on 127.0.0.1:5433 (process `cloud-sql-proxy --gcloud-auth --address 127.0.0.1 --port 5433 reading-advantage:asia-southeast1:cloud-sql`). It is alive at the start.
+
+## Step 1: the count and the preflight (read-only)
+
+- The PM count is in prod-count-l8-20261211.txt and on plan.md line 109: TOTAL 0. The stop condition is clear.
+- The connect check opens a read-only session (`BEGIN READ ONLY`) and reads the URL inside the command.
+  - `CONNECT_OK read_only=on database=primary_v2`
+  - `READONLY rows articles=760 primary_legacy_id_map=98099`
+  - `LEVEL8_KEEP_ARTICLES points=38 unique=38 rows_found=38 published_true=38 is_published_true=0 is_draft_true=38`
+  - `PASS_A_PACKAGES total=28 approved=28 with_db_new=28 uuid_article_ids=28 meta_replaces=28`
+  - `PASS_B_PACKAGES total=22 approved=22 with_db_new=22 uuid_article_ids=22 meta_replaces=0`
+  - `ADVENTURE83_PACKAGES total=14 approved=14 with_db_new=14 uuid_article_ids=14 meta_replaces=10`
+  - `PASS_C_PACKAGES total=36 approved=36 with_db_new=0 uuid_article_ids=0 meta_replaces=0`
+  - `LEVEL8_LOCAL total=150 approved=150 with_db_new=64 meta_replaces=38`
+  - `PREFLIGHT OK`
+- articles=760 is 734 plus the 26 pass B inserts. The brief expected 760; the real number is 760.
+- All 38 level 8 keep articles are staged unpublished by Phase 7 (is_draft_true=38, is_published_true=0) after pass B. That is the Phase 7 rule, not a pass C fault. The first preflight run reported MISMATCH because my own check gated on the publish state; the check was corrected to gate on the 38 keep articles and the counts, and the second run reports PREFLIGHT OK.
+
+## Step 2: the dry run
+
+- One call, exit 0, with the 3 database variables unset:
+  - `SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=0 article_insert=36 rows_update=0 rows_insert=792 failed=0`
+- article_update=0 and article_insert=36. Every pass C package is an insert lesson, because all 38 keep articles were written in passes A and B (28 + 10). The brief said to stop on an update; no update appeared.
+
+## Step 3: the backups before the first write
+
+- Cloud SQL backup: `gcloud sql backups create --instance cloud-sql --project reading-advantage --description "inject new level 8 pass C 2026-12-11"`, exit 0, status SUCCESSFUL.
+  - Backup id: 1796967377115
+- Cloud SQL backup of the first write command (the injector makes one): id 1796967855787
+- Bucket backup (pre-write): backup/20261211-053754/. 0 objects: pass C holds only insert lessons, so no old app object exists to copy. The injector backs up an object only when an update lesson replaces it, so the write made no bucket backup either.
+  - Evidence: measure/runs/primary_injector_20261001/bucket-backup-l8-passC-20261211.out
+
+## Step 4: the write
+
+- 8 heavy-run commands (5+5+5+5+5+5+5+1 lessons), each under the 5400 s limit. The first one made the injector's Cloud SQL backup; the other seven ran with `--no-backup`.
+  - chunk 1: b023-b027, 5 lessons, 844 s, exit 0 (injector backup id 1796967855787)
+  - chunk 2: b028-b032, 5 lessons, 804 s, exit 0
+  - chunk 3: b033-b037, 5 lessons, 809 s, exit 0
+  - chunk 4: b038-b042, 5 lessons, 719 s, exit 0
+  - chunk 5: b043-b047, 5 lessons, 670 s, exit 0
+  - chunk 6: b048-b052, 5 lessons, 738 s, exit 0
+  - chunk 7: b053-b057, 5 lessons, 783 s, exit 0
+  - chunk 8: b058, 1 lesson, 133 s, exit 0
+- Lessons written 36 of 36. Failed 0. Refused 0. No chunk dropped its connection. No rerun.
+- Media: 216 app objects uploaded (6 per lesson), 0 Tutor clips, 0 Tutor manifests. Bank-8 packages carry no Tutor clips.
+- Time per lesson: 36 lessons in 5500 s. Mean 153 s per lesson. The longest command used 844 s of the 5400 s limit.
+- Run output: measure/runs/primary_injector_20261001/write-l8-passC-run-20261211.out
+- Orchestration event: the PM watchdog stopped this session at 14:32 local on 2026-12-11, and a server restart at 14:36 killed the Cloud SQL proxy. The write was already complete. The resumed session confirmed with `pgrep -af` that no inject-lessons, verify-lessons or write driver process ran, restarted the Cloud SQL proxy on 127.0.0.1:5433 with the same command line the PM uses, and continued with the verify. No second writer ran. The write was not run again.
+
+## Step 5: the state check (counts only)
+
+- `PACKAGES=36 OK=36 BAD=0 WITH_DB_NEW=36 UUID_ARTICLE_IDS=36 UNIQUE_IDS=36 UUID_MAP_VALUES=720`
+- `MAP_TOTALS mcq=360 saq=180 laq=180`
+- `DIFF_CHECK files=36 equal_without_db=36 content_changed=0 not_in_head=0` (the working tree differs from HEAD in the `db` block only)
+- `INJECT_LOG content/primary/bank-8/inject-log.jsonl lines=58 unique_lessons=58 target_new=58 verify_diffs=0 objects=348 tutor_clips=0 manifests=0 backup_ids=5 bucket_backups=0`
+- `INJECT_LOG content/primary/adventure-8.3/inject-log.jsonl lines=14 unique_lessons=14 target_new=14 verify_diffs=0 objects=84 tutor_clips=3757 manifests=0 backup_ids=5 bucket_backups=10`
+- `INJECT_LOG passC lines=36 unique_lessons=36 target_new=36 verify_diffs=0 objects=216 tutor_clips=0`
+- `APP_OBJECTS passC=216 per_lesson=6`
+- `LEVEL8_TOTAL packages=150 with_db_new=100 unique_uuid_ids=100 mcq=1000 saq=500 laq=500`
+- The state check exits 0.
+
+## Step 6: the verify
+
+- The verify is read-only and keeps the bucket check on (app files, public HTTP, Tutor clips).
+- Strategy 1: batches of 4 files, at most 3 attempts each.
+  - b1 attempt 1 `fetch failed`; attempt 2 exit 0, 4/4
+  - b2 attempt 1 exit 0, 4/4
+  - b3 attempt 1 exit 0, 4/4
+  - b4 attempt 1 `fetch failed` after 1 match; attempt 2 `Connection terminated unexpectedly` after 2 matches (the server restart); attempt 3 exit 0, 4/4
+  - b5 attempt 1 `fetch failed` after 3 matches; attempt 2 `fetch failed` after 1 match; attempt 3 `fetch failed` before the first match. The 3-attempt limit for this batch was reached with no database difference.
+- Strategy 2 (the pass B precedent): the remaining 20 files in batches of 2, at most 3 attempts each. All 10 batches matched 2/2 on attempt 1. The fault was the transient public HTTP check, so the smaller batch gave it fewer public HTTP calls.
+- Tally: `ATTEMPT_FILES count=20 exit0=14 exit1=6 other_exit=0 fetch_failed_files=5 conn_terminated_files=1`; `MATCHES distinct_lessons=36 total_match_lines=43 differs=0 not_injected=0`; `EXPECTED_LESSONS total=36 matched=36 missing=0`; `VERIFY_RESULT PASS matches=36 differs=0`.
+- No database difference appeared in any attempt. Every attempt file is kept: `verify-l8-passC-b<N>-attempt<M>.txt` (20 files).
+
+## Step 7: the evidence files
+
+  measure/runs/primary_injector_20261001/write-l8-passC-20261211.txt
+  measure/runs/primary_injector_20261001/write-l8-passC-run-20261211.out (36 titles replaced by TITLE-REMOVED)
+  measure/runs/primary_injector_20261001/verify-l8-passC-20261211.txt
+  measure/runs/primary_injector_20261001/bucket-backup-l8-passC-20261211.out
+  measure/runs/primary_injector_20261001/verify-l8-passC-b1-attempt1.txt to -b19-attempt3.txt (20 files)
+
+- Each file holds 0 hits of postgres(ql):// and 0 Thai characters (U+0E00 to U+0E7F).
+
+## Step 8: the commits and the push
+
+- Commit 1 (the write): 1df6afe641d562d93e2f7a380308d50acf6d8a75, 62 files (36 packages, the bank-8 inject log, plan.md, 4 main evidence files, 20 verify attempt files). Message: `measure(plan): level 8 pass C (bank-8 b023-b058) written to production, verify 36/36 (track_id: primary_injector_20261001)`.
+- Commit 2 (plan evidence): 21e3d4c30bbc88b5e66da58c8e421c12bf7cb0ca, plan.md only, with the sha of commit 1.
+- Commit 3 (this log): the Green head. The push follows with plain `git push origin master` (no force).
+- The unrelated working tree files were left untouched. No `git add -A` was used.
+
+## Gate commands and exit statuses
+
+| gate | exit | result |
+| --- | --- | --- |
+| connect check and read-only counts | 0 | CONNECT_OK read_only=on; articles=760; primary_legacy_id_map=98099; 38 keep articles found; 36 approved, 0 with db.new, 0 meta.replaces |
+| dry run of the 36 packages | 0 | SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=0 article_insert=36 rows_update=0 rows_insert=792 failed=0 |
+| Cloud SQL backup before the write | 0 | id 1796967377115, SUCCESSFUL |
+| bucket backup of the update objects | 0 | 0 objects (insert-only pass), prefix backup/20261211-053754/ |
+| `inject-lessons.ts --target new` (8 commands) | 0 | 36 of 36 written; 844, 804, 809, 719, 670, 738, 783, 133 s |
+| `verify-lessons.ts --target new` (batches of 4, then of 2) | 0 | 36 of 36 matches, differs=0 |
+| state check and diff check (node) | 0 | 36/36 with db.new; maps 360/180/180; content_changed=0 |
+| evidence file checks | 0 | 0 hits of postgres(ql):// and 0 Thai characters in every file |
+| vitest | not run | this task writes no code and runs no Red test; the live gate is the production verify |
+
+## MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track_id: primary_injector_20261001
+phase: P5
+step: write-l8-passC
+session: Green · P5 L8 passC · primary_injector
+role_base_sha: 5f2fd71f74b1dbd492b9d3f561467f138f06a988
+phase_base_sha: 5f2fd71f74b1dbd492b9d3f561467f138f06a988
+count_rows: recorded (yes). TOTAL 0 in prod-count-l8-20261211.txt and on plan.md line 109.
+preflight: CONNECT_OK read_only=on; articles=760; primary_legacy_id_map=98099; PASS_C_PACKAGES 36 approved, 0 with db.new, 0 meta.replaces; 38 keep articles found
+dry_run: SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=0 article_insert=36 rows_update=0 rows_insert=792 failed=0 (exit 0)
+backups: Cloud SQL id 1796967377115 (before the write, SUCCESSFUL) and 1796967855787 (the first write command); bucket pre-write backup/20261211-053754/ (0 objects, insert-only pass)
+write: 36 of 36 lessons written, 0 failed, 0 refused. 8 heavy-run commands, each under 5400 s (844, 804, 809, 719, 670, 738, 783, 133 s), all exit 0. No connection drop and no rerun.
+seconds_per_lesson: 153 s mean (36 lessons in 5500 s); longest command 844 s
+verify: matches=36 differs=0. Batch 5 used its 3 attempts and ended on `fetch failed` every time (no database difference); the remaining 20 files then ran in batches of 2, all 2/2 on attempt 1. 20 attempt files kept.
+state_check: PACKAGES=36 OK=36 WITH_DB_NEW=36 UNIQUE_IDS=36; MAP_TOTALS 360/180/180; content_changed=0
+commits: 1df6afe641d562d93e2f7a380308d50acf6d8a75 (the write, 62 files) and 21e3d4c30bbc88b5e66da58c8e421c12bf7cb0ca (the plan evidence). The third commit holds this log.
+green_head: this log commit is the Green head. The push follows with plain `git push origin master` (no force).
+plan_updates: plan.md line 109 gets the pass C write block; the marker stays `[~]`. No task flipped to `[x]` and none to `[b]`.
+faults: (1) the PM watchdog stopped this session at 14:32 local on 2026-12-11 and a server restart at 14:36 killed the Cloud SQL proxy and the running verify; the write was already complete, the resumed session confirmed that no writer ran, restarted the proxy and finished the verify. (2) 6 verify attempts ended on a network fault (5 with `fetch failed`, 1 with `Connection terminated unexpectedly`); no attempt showed a database difference.
+handoff: Level 8 pass C is written and verified 36/36. Levels 8 pass D (b059-b094) and pass E (b095-b108) are later sessions; the Phase 7 publish step for level 8 waits for the monorepo import and the backfill.
+END_MEASURE_AGENT_RESULT
