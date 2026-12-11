@@ -1,0 +1,34 @@
+## Level 8 pass E (bank-8 b095 to b108, 14 lessons): production write and verify
+
+- Scratch dir: /tmp/opencode/l8-passE (copy of the pass D scripts; every script checked with `bash -n` or `node --check` before the start).
+- Step 1 preflight: CONNECT_OK read_only=on database=primary_v2; articles=832 (MATCH, as pass D left it); primary_legacy_id_map=98099; 38 keep articles found; pass E 14 approved, 0 with db.new, 0 meta.replaces; PREFLIGHT OK.
+- Step 2 dry run (one call): `SUMMARY packages=14 approved=14 draft=0 workbook=0 bank=14 article_update=0 article_insert=14 rows_update=0 rows_insert=308 failed=0`, exit 0.
+- Step 3 backups: Cloud SQL id 1796985750287 (SUCCESSFUL); bucket backup/20261211-104226/ (0 objects, insert-only pass); injector backup id 1796985864168.
+- Step 4 write: one background driver, 3 heavy-run commands (673, 649, 708 s), all exit 0; 14 of 14 lessons written; proxy up before every chunk; no drop and no rerun.
+- Step 5 state check: 14 db.new, UUID ids, unique; maps mcq 140, saq 70, laq 70; content_changed=0; bank-8 inject log 108 lines, 0 verify diffs; 84 app objects; 0 Tutor clips and manifests; level 8 total 150 of 150 with db.new.
+- Step 6 verify: b1, b2, b3 matched 4/4 on attempt 1; b4 (2 files) hit `fetch failed` twice with no database difference and matched 2/2 on attempt 3. 14 of 14 match, differs=0. 6 attempt files kept.
+- Step 7 evidence: write-l8-passE-20261211.txt, write-l8-passE-run-20261211.out, verify-l8-passE-20261211.txt, bucket-backup-l8-passE-20261211.out and the 6 attempt files. 0 hits of postgres(ql):// and 0 Thai characters in each file and in the diff of the 14 packages.
+- Faults: 2 verify attempts ended on `fetch failed` (network); no database difference. The first status watcher printed "driver process gone" because of a wrong process pattern; the writer was not affected and was fixed in the watcher script.
+- Commits: 8587190a (the write, 26 files) and 0f335f98 (plan evidence). This log commit is the third.
+
+## MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track_id: primary_injector_20261001
+phase: P5
+step: write-l8-passE
+session: Green · P5 L8 passE · primary_injector
+role_base_sha: 3e731a630114734d38597bd29cad4522be532cc8
+phase_base_sha: 3e731a630114734d38597bd29cad4522be532cc8
+count_rows: recorded (yes). TOTAL 0 in prod-count-l8-20261211.txt and on plan.md line 109.
+preflight: CONNECT_OK read_only=on; articles=832 (MATCH); primary_legacy_id_map=98099; PASS_E 14 approved, 0 with db.new; 38 keep articles found
+dry_run: SUMMARY packages=14 approved=14 draft=0 workbook=0 bank=14 article_update=0 article_insert=14 rows_update=0 rows_insert=308 failed=0 (exit 0)
+backups: Cloud SQL id 1796985750287 (before the write, SUCCESSFUL) and 1796985864168 (the first write command); bucket pre-write backup/20261211-104226/ (0 objects, insert-only pass)
+write: 14 of 14 lessons written, 0 failed, 0 refused. 3 heavy-run commands (673, 649, 708 s), all exit 0, each under 5400 s. No connection drop and no rerun.
+verify: matches=14 differs=0. b4 used a third attempt after 2 `fetch failed` (no database difference); b1 to b3 matched on attempt 1. 6 attempt files kept.
+state_check: PACKAGES=14 OK=14 WITH_DB_NEW=14 UNIQUE_IDS=14; MAP_TOTALS 140/70/70; content_changed=0; bank-8 inject log 108 lines; LEVEL8_TOTAL with_db_new=150/150
+commits: 8587190a (the write, 26 files) and 0f335f98 (the plan evidence). The third commit holds this log.
+plan_updates: plan.md line 109 gets the pass E write block; the marker stays `[~]`. No task flipped to `[x]` and none to `[b]`.
+faults: 2 verify attempts ended on `fetch failed`; no database difference. No write fault.
+handoff: Level 8 is complete: 150 of 150 packages carry db.new. The PM runs the tags.json export and the level 8 publish step. No publish and no tags.json export ran in this pass.
+END_MEASURE_AGENT_RESULT
