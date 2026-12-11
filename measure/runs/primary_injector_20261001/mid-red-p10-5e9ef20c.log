@@ -1,0 +1,161 @@
+# Mid Red log: primary injector, Phase 10 (deletion script for the new schema)
+
+Track: `primary_injector_20261001`. Task: 10.2 (Red). run_id: 10299.
+Phase base sha: `5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c` (immutable).
+Role base sha: `5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c`.
+Date: 2026-12-12.
+
+## What this round writes
+
+One new file: `dashboard/__tests__/delete-new-articles.test.ts`. It holds one `it()` block
+per row of the Phase 10 part of `test-strategy.md`, rows D10-1 to D10-12. No production
+file changes. No other test file changes.
+
+## RED_TEST_COMMAND
+
+```
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run __tests__/delete-new-articles.test.ts"
+```
+
+Exit code: 1.
+Test files: 1 failed (1).
+Tests: 12 failed (12), 0 passed, 0 skipped.
+
+Every failure reads the same way:
+
+```
+Error: Cannot find module '/scripts/delete-new-articles' imported from
+/home/daniebo/Desktop/Workbooks/dashboard/__tests__/delete-new-articles.test.ts
+```
+
+The reason is the expected one. The script `dashboard/scripts/delete-new-articles.ts`
+does not exist at HEAD. The Green role writes it in Task 10.3.
+
+## Row to test map
+
+| Row | Test name | Line in the test file |
+| --- | --- | --- |
+| D10-1 | dry run: one read-only transaction, no row written, and the same plan on a second run | 477 |
+| D10-2 | plan: every target class, its article uuid, and a labeled row count | 502 |
+| D10-3 | refuses an id that a package uses, in all four forms | 518 |
+| D10-4 | refuses an article that is published | 551 |
+| D10-5 | refuses an article that holds a dependent row, and never deletes a student answer row | 567 |
+| D10-6 | refuses an article whose level differs from the level of its group | 598 |
+| D10-7 | refuses a delete rule that is not CASCADE | 614 |
+| D10-8 | --apply refuses without --approval-ref, and makes no connection | 632 |
+| D10-9 | apply: the backup first, then the content copy, then one delete transaction; a failed delete leaves every row | 654 |
+| D10-10 | apply writes exactly one line to delete-log.jsonl; the dry run writes no file | 682 |
+| D10-11 | no line of the script or of the test holds a URL, a password, or lesson text | 702 |
+| D10-12 | the delete touches only the rows of the plan; the deleted count equals the sum of the plan counts | 717 |
+
+## Scratch stub proof
+
+The Red contract must pass against a correct implementation. A stub was written outside the
+repository at `/tmp/opencode/red-proof/delete-new-articles.ts`. A scratch Vitest config
+aliased the module path to the stub. The run gave 12 passed (12). The stub was never copied
+into the repository and was never committed. `dashboard/scripts/delete-new-articles.ts` does
+not exist in the working tree at the time of this log.
+
+## Mutant proof
+
+Twelve scratch mutants were built from the stub, one per mutant M10-1 to M10-12 of the
+strategy. Each mutant fails its named row.
+
+| Mutant | Row that fails |
+| --- | --- |
+| M10-1 | D10-1 |
+| M10-2 | D10-2 |
+| M10-3 | D10-3 |
+| M10-4 | D10-4 |
+| M10-5 | D10-5 |
+| M10-6 | D10-6 |
+| M10-7 | D10-7 |
+| M10-8 | D10-8 |
+| M10-9 | D10-9 |
+| M10-10 | D10-10 |
+| M10-11 | D10-11 |
+| M10-12 | D10-12 (and D10-3, D10-4, D10-5, D10-6, D10-9, D10-10, because a wider delete breaks the refusal rows too) |
+
+## PROJECT_LINT
+
+```
+cd dashboard && npx eslint scripts/delete-new-articles.ts __tests__/delete-new-articles.test.ts --no-error-on-unmatched-pattern
+```
+
+Exit code: 0. No error and no warning.
+
+## PROJECT_CHECKS
+
+```
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && npx tsc --noEmit"
+```
+
+The run reports 12 errors. Every error is `TS2307: Cannot find module
+'../scripts/delete-new-articles'`. The script does not exist at HEAD. Green Task 10.3
+clears all 12 errors by writing the script. No other type error appears.
+
+## Scans of the test file
+
+- Thai characters: 0.
+- Hits of `postgres(ql)?://`: 0. The canary URL is built from split string parts.
+- Non-ASCII characters: 0.
+- References to `measure/tracks`: 0.
+- References to `content/`, `docs/content-plans/data/`, the shared fixture, and
+  `dashboard/lib/lesson-package/checks.ts`: 0.
+
+## Fixture
+
+The test runs on PGlite with `dashboard/lib/inject/rehearsal-schema.sql`. It adds the tables
+`student_answers`, `lesson_progress`, `primary_lesson_attempts`, `assignments`, and the
+fixture-only table `fixture_question_notes`. It seeds articles, rows of the four child
+classes, link rows, and the strategy-named dependent tables. It writes ASCII package files
+and an ASCII target file in temporary folders. Legacy target ids resolve to uuids through
+`primary_legacy_id_map`.
+
+## Green contract
+
+The Green role writes `dashboard/scripts/delete-new-articles.ts`.
+
+- Exports `parseDeleteArgs(argv)`, `main(argv): Promise<number>`, and a database function
+  `deleteNewArticles(client, opts)` that takes a `Queryable` from `dashboard/lib/inject/run.ts`.
+- `main` reads the URL from `process.env.PRIMARY_V2_DATABASE_URL` and rewrites it through
+  `dashboard/scripts/db/proxy-url.js`. No line prints the URL.
+- Flags: `--apply`, `--approval-ref`, `--out`, `--targets` (default
+  `docs/content-plans/data/duplicates-levels-5-9.json`), `--packages` (default
+  `content/primary`), `--db-env` (default `PRIMARY_V2_DATABASE_URL`), `--no-backup`.
+- Exit codes: 0 for success, 1 for a refusal or a failure, 2 for a bad usage.
+- The dry run opens one read-only transaction, writes no row, and prints the plan.
+- The plan names the four child classes, the article uuid, and a labeled row count.
+- The apply path refuses without `--approval-ref <Task id>` and makes no connection.
+- The apply path takes the backup first, then writes the content copy to `--out`, then
+  deletes in one transaction. A failed delete leaves every row.
+- The apply path writes exactly one line to `delete-log.jsonl`. The dry run writes no file.
+- The script refuses a package id in all four forms, a published article, an article with a
+  dependent row, an article at another level, and a delete rule that is not CASCADE.
+- The script never deletes a `student_answers` row.
+- The script refuses an `--out` folder inside the repository.
+- The delete scope holds the four child classes only. Rows of `articles` stay.
+
+## Dirty paths that this role preserved
+
+`measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.json`,
+`measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.log`,
+`measure/runs/primary_v2_look_20261020/strategy-s5-8b27c9ea.log`,
+`video/storytime-song/scripts/render.mjs`, `dashboard/AGENTS.md`, `dashboard/raw.json`,
+`dashboard/l7-counts-pre.out`, `dashboard/l8-counts-pre.out`, and every untracked file of
+`measure/runs/storytime_print_r1_20261025` and `measure/runs/storytime_week_package_20261022`.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: primary_injector_20261001
+phase: Phase 10: Deletion script for the new schema
+baseline_sha: 5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c
+role_base_sha: 5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c
+commits: see the plan line for Task 10.2; this log and the plan line ride in the same commit as the test file
+tests_run: heavy-run target __tests__/delete-new-articles.test.ts exit 1, 12 tests run, 12 failed (D10-1 to D10-12), 0 passed, 0 skipped; every failure is "Cannot find module '/scripts/delete-new-articles'"; ESLint exit 0; tsc reports 12 TS2307 errors for the missing script and no other error; scratch stub outside the repository gives 12 passed (12); mutants M10-1 to M10-12 each fail their named row
+files_changed: dashboard/__tests__/delete-new-articles.test.ts; measure/tracks/primary_injector_20261001/plan.md; measure/runs/primary_injector_20261001/mid-red-p10-5e9ef20c.log
+plan_updates: Task 10.2 marked [~] before the test edits, then [x] with the command evidence and the contract for Green
+known_failures: D10-1 to D10-12 fail because dashboard/scripts/delete-new-articles.ts does not exist; the Green role writes it in Task 10.3
+handoff: Green Task 10.3 writes dashboard/scripts/delete-new-articles.ts (parseDeleteArgs, main, deleteNewArticles(client, opts)). The contract sits in this log and in the plan under Task 10.2. The production deletion stays behind the [b] line of Task 10.6. Facts changed: none.
+END_MEASURE_AGENT_RESULT
