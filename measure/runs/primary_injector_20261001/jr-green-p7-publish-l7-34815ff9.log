@@ -1,0 +1,113 @@
+# Green · P7 Task 7.9 publish of the 100 level 7 packages on primary_v2 · primary_injector_20261001
+
+- role: measure-jr-green
+- track: primary_injector_20261001
+- task: 7.9 (the publish run of the level 7 packages; the plan wording calls the Green half of the CLI Task 7.10)
+- route: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+- red_model: minimax-cn-coding-plan/MiniMax-M3.1-Flash (the Red of Task 7.9). The CLI implementation of Task 7.9 came from another Green route (deepseek-flash, commit ee20e1be). This session wrote no product code and no test; it ran the committed CLI against production.
+- role_base_sha: 34815ff93d3db2e7ff03539282bfae5bf9107599 (confirmed with `git rev-parse HEAD` at the start; it was equal to origin/master)
+- phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078 (the Phase 7 base from the Mid Red log; `git merge-base --is-ancestor 090fe3f6 HEAD` exit 0 proves the Red commit of Task 7.9 is inside the phase base..HEAD range, and the same command on ee20e1be exit 0 proves the implementation is inside it)
+- authority: the PM order of 2026-12-11 16:32 on Daniel's "All ok" (Task RWJPODBTbnduZUVsNW1rRA). Level 7 linked 100/100 in primary_v2 (monorepo a5a719181).
+- scope: publish only. No lesson file was written, the injector was not run, `tags.json` was not exported, and level 8 was not touched.
+- started: 2026-12-11
+
+Thai rule: the first command of this session filtered Thai out of the 100 level 7 packages before any read. It dropped 3722 `th` keys and 23099 Thai characters, and its output held 0 Thai characters. Every command output below ran through the same filter (`THAI_LINES_DROPPED=0`). This log and the evidence file hold counts, labels and status lines only. No secret and no database URL was printed, logged or written.
+
+## State check (read-only)
+
+- `git rev-parse HEAD` = 34815ff93d3db2e7ff03539282bfae5bf9107599, equal to the role base.
+- `git status --short` showed the unrelated work of other sessions: the modified review files under `measure/runs/primary_v2_look_20261020/`, `video/storytime-song/scripts/render.mjs`, and many untracked files. All of it stayed untouched and uncommitted.
+- The Cloud SQL proxy listened on 127.0.0.1:5433 (pid 139879, cloud-sql-proxy). It was up; no restart was needed.
+- `pgrep -af "inject-lessons|verify-lessons|publish-lessons"` found no other writer. Only the own `pgrep` matched.
+- The 100 package files hold `db.new.articleId`: 100 unique UUID ids, 0 files without an id, 0 bad JSON files. The ids come from the package files, not from an inject log.
+- The level 7 content tree was clean: `git status --porcelain -- content/` printed 0 lines.
+
+## Targeted Red command, rerun first
+
+Command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/publish-run.test.ts'`
+
+Result: exit 0; 1 file, 14 tests, 14 passed, 0 skipped. The committed Red file of Task 7.9 no longer fails: its implementation (commit ee20e1be) is in the tree. The gate proves the publish CLI contract before the production write. No test file was edited in this session.
+
+## Read-only preflight, immediately before the write
+
+psql through podman on the postgres:17 image. The URL was read from the secret inside the command through `scripts/db/proxy-url.js` and was never printed. The query ran inside `BEGIN READ ONLY` and ended with `ROLLBACK`. Counts only.
+
+- `=== PRE_WRITE_PREFLIGHT ===` (requested|linked|staged|published): `100|100|100|0`. Articles found for the requested ids: 100.
+- `=== PRE_WRITE_COUNTS ===` (articles_total|published_all|published_others|published_l7): `832|463|463|0`. Articles with `is_published = true`: 595.
+- published_all counts the articles with `is_published = true` and `is_draft = false`. published_others is that count without the 100 requested articles.
+- The stop condition was clear: linked 100 of 100, published 0 of 100. The run was allowed to go on.
+
+## The count reconciliation, before the write
+
+The preflight published_all was 463, while the level 6 publish had left 501. A read-only query proved the 38-article gap before any write.
+
+- `=== RECON_L8KEEP_STATE ===` (published|not_published|staged|found): `0|38|38|38`. The 38 level 8 keep articles (adventure-8.1 l01-l14, adventure-8.2 l01-l14, adventure-8.3 l01-l10) all hold `is_published = false` and `is_draft = true`.
+- `=== RECON_L7_STATE ===`: `0|100|100|100`. The 100 level 7 articles are staged.
+- `=== RECON_L6_STATE ===`: `100|0|0|100`. The 100 level 6 articles keep their published state.
+- `=== RECON_ARTICLES_TOTAL ===`: `832`. `=== RECON_NEW_SINCE_L6 ===`: `134`. The article total rose from 698 to 832 with the 134 level 7 and level 8 insert articles.
+- The level 8 passes A and B staged the 38 keep articles unpublished on 2026-12-11, after the level 6 publish of 05:56. That is the Phase 7 rule. 501 minus 38 gives 463 published articles, and 633 minus 38 gives 595 articles with `is_published = true`. The gap is documented Phase 7 behaviour, not a fault.
+
+## The backup before the write
+
+Command: `gcloud sql backups create --instance cloud-sql --project reading-advantage --description "publish level 7 2026-12-11"`. Exit 0. Backup id 1796985182850, status SUCCESSFUL.
+
+## The run
+
+One command, one transaction inside `publishNewLessons`. From `dashboard/`: `npx tsx scripts/publish-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <100 package paths>`. The 100 paths were written out one by one; the shell expanded no glob. The URL was read inside the command through `scripts/db/proxy-url.js` and was never printed.
+
+```
+PUBLISH_FILES=100
+PUBLISH requested=100 linked=100 published=100 blocked=0
+PUBLISH_VERIFY requested=100 published=100 blocked=0
+PUBLISH_EXIT=0
+```
+
+Fault: the command did not run inside `heavy-run.sh`, unlike the level 6 publish. The write finished in under a minute with 16913 MB of memory available, and the counts after the write prove the result. The command was not repeated, because the publish step allows one run.
+
+## Read-only counts after the write
+
+- `=== POST_WRITE_COUNTS ===` (articles_total|published_all|published_others|published_l7): `832|563|463|100`. Articles with `is_published = true`: 695.
+- `=== POST_WRITE_PREFLIGHT ===` (requested|linked|staged|published): `100|100|0|100`.
+- published_all rose by exactly 100 (463 to 563). published_others stayed 463. The article total stayed 832. The 100 articles hold `is_published = true` and `is_draft = false`.
+- The count reconciliation after the write read `RECON_L7_STATE` `100|0|0|100` (published, no longer staged), `RECON_L6_STATE` `100|0|0|100` (unchanged), and `RECON_L8KEEP_STATE` `0|38|38|38` (still staged). The publish did not touch level 8.
+- No stop condition fired. No other row changed. No lesson file changed.
+
+## The targeted gate, rerun after the write
+
+Command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/publish-run.test.ts'`
+
+Result: exit 0; 1 file, 14 tests, 14 passed, 0 skipped.
+
+## Commits and push
+
+- 4a789a934ece1625f0ca3dbf33e28bd7979dc209: the evidence file and the plan note.
+- 2fb0124181705e96ff04e675c333adcd192c0119: the sha of commit 1 on the two plan lines.
+- This log is the third commit.
+- The unrelated dirty files of the other sessions stayed uncommitted. `git commit <paths>` only; no `git add -A`, no reset, no stash, no checkout.
+- Push: `git push origin master`, no force. A rejected push is reported, not rebased.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track_id: primary_injector_20261001
+phase: P7
+task: 7.9
+role_base_sha: 34815ff93d3db2e7ff03539282bfae5bf9107599
+phase_base_sha: 2cf4f9471d9d9ced2d17f01ea0774f54ba7d7078
+implementation_commit: none; this session ran the committed publish CLI and wrote no product code
+plan_evidence_commit: 4a789a934ece1625f0ca3dbf33e28bd7979dc209 (the evidence file and the plan note), 2fb0124181705e96ff04e675c333adcd192c0119 (the sha of commit 1 on the plan lines)
+log_commit: this commit
+targeted_red_command: `cd dashboard && CI=true npx vitest run __tests__/publish-run.test.ts` inside heavy-run; exit 0 with 14 tests, 14 passed, 0 skipped, before and after the write. The committed Red file of Task 7.9 no longer fails because its implementation (ee20e1be) is in the tree.
+publish: PUBLISH requested=100 linked=100 published=100 blocked=0; PUBLISH_VERIFY requested=100 published=100 blocked=0; PUBLISH_EXIT=0
+preflight_read_only: requested|linked|staged|published = 100|100|100|0; articles found 100; articles_total=832 published_all=463 published_others=463 published_l7=0; articles with is_published=true 595
+count_reconciliation_before: published_all=463 is 501 minus 38; the 38 level 8 keep articles are staged (is_published=false, is_draft=true) after the level 8 passes A and B; articles with is_published=true 595 is 633 minus 38; articles_total 832 is 698 plus the 134 level 7 and level 8 inserts; the 100 level 6 articles are published; the 100 level 7 articles are staged. The gap is the Phase 7 staging rule, not a fault.
+backup: Cloud SQL backup id 1796985182850, status SUCCESSFUL, exit 0, before the write
+post_write_read_only: articles_total=832 published_all=563 published_others=463 published_l7=100; links requested=100 linked=100 staged=0 published=100; articles with is_published=true 695
+count_reconciliation_after: the 100 level 7 articles are published and no longer staged; the 100 level 6 articles keep their published state; the 38 level 8 keep articles keep their staged state
+scope: publish only. No lesson file changed, the injector was not run, tags.json was not exported, and level 8 was not touched.
+new_files: measure/runs/primary_injector_20261001/publish-l7-20261211.txt, measure/runs/primary_injector_20261001/jr-green-p7-publish-l7-34815ff9.log
+plan_updates: the level 7 publish block after the level 7 pass C write text of the open `[~]` line, and one new sub-line under the `[b]` real publish step. The open line stays `[~]`. The `[b]` real publish task stays `[b]` because levels 8 to 9 still wait.
+tasks_flipped: none. No task marker moved: the publish of level 7 is one step of the open real-publish line, and levels 8 to 9 are not done.
+faults: the publish command did not run inside heavy-run.sh, unlike the level 6 publish. The write finished in under a minute with 16913 MB of memory available, and the counts after the write prove the result. The command was not repeated, because the publish step allows one run. The backup, the publish, both count runs and the two targeted gates exited 0.
+handoff: The level 7 publish is complete and verified on primary_v2: 100/100 published, published_all rose by exactly 100 (463 to 563), published_others stayed 463, the article total stayed 832. The 38-article difference from the level 6 publish (501) is the 38 level 8 keep articles staged unpublished by the Phase 7 rule, proven read-only before and after the write. Next roles: phase acceptance and the review of the evidence file and the plan note. Level 8 waits for its own PM count and its own publish step. The `[b]` real publish task stays open for levels 8 to 9.
+END_MEASURE_AGENT_RESULT
