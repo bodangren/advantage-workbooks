@@ -1,0 +1,25 @@
+# Mutant gate: Phase 10 deletion script (Task 10.3, Green)
+
+Track: `primary_injector_20261001`. Role base: `84c39a25`. Date: 2026-12-12.
+Each mutant was applied to a scratch copy of `dashboard/scripts/delete-new-articles.ts`,
+the full file `__tests__/delete-new-articles.test.ts` ran through `heavy-run.sh`,
+and the file was restored from the backup (final `cmp` clean). No mutant stays in the repo.
+
+| Mutant | Change | Required failing row | Result |
+|---|---|---|---|
+| M10-1 | The dry run opens `BEGIN` instead of `BEGIN READ ONLY` | D10-1 | caught by D10-1 (1 failed, 11 passed) |
+| M10-2 | The plan drops the flashcard class | D10-2 | caught by D10-2 (also D10-1, D10-9, D10-10, D10-12) |
+| M10-3 | The package id check drops `db.new.articleId` | D10-3 | caught by D10-3 (1 failed, 11 passed) |
+| M10-4 | The published check is inverted | D10-4 | caught by D10-4 (also D10-1, D10-2, D10-9, D10-10, D10-12) |
+| M10-5 | The dependent row check is dropped | D10-5 | caught by D10-5 (1 failed, 11 passed) |
+| M10-6 | The level check is dropped | D10-6 | caught by D10-6 (1 failed, 11 passed) |
+| M10-7 | The delete rule check is dropped | D10-7 | caught by D10-7 (1 failed, 11 passed) |
+| M10-8 | The approval check is dropped | D10-8 | caught by D10-8 (1 failed, 11 passed) |
+| M10-9 | The backup step is skipped | D10-9 | caught by D10-9 (1 failed, 11 passed) |
+| M10-10 | The log line is dropped | D10-10 | caught by D10-10 (1 failed, 11 passed) |
+| M10-11 | Lesson text is added to the script source | D10-11 | caught by D10-11 (1 failed, 11 passed) |
+| M10-12 | The delete uses `article_id IS NOT NULL` (wider than the plan) | D10-12 | caught by D10-12 (also D10-3, D10-4, D10-5, D10-6, D10-9, D10-10) |
+
+M10-2, M10-4, and M10-12 break further rows because a dropped class, an inverted
+check, or a wider delete changes the plan and the refusal rows too. Each required
+row fails. No mutant survives.

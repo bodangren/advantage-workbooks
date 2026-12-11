@@ -1,0 +1,74 @@
+# Green log: primary injector, Phase 10, Task 10.3 (deletion script for the new schema)
+
+Track: `primary_injector_20261001`. Task: 10.3 (Green). run_id: 10308.
+Phase base sha: `5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c` (immutable).
+Role base sha: `84c39a25e38021f3127f2ebd69e9d288d774ab6` (HEAD; the Red commit).
+Date: 2026-12-12. `git status --short` before the edits showed only unrelated
+work, which this task preserves and never stages.
+
+## What this round writes
+
+One new file: `dashboard/scripts/delete-new-articles.ts`. It exports
+`parseDeleteArgs(argv)`, `main(argv): Promise<number>`, and
+`deleteNewArticles(client, opts)` where the client is a `Queryable` from
+`dashboard/lib/inject/run.ts`. No test file changes. No other script changes.
+
+## Behavior
+
+- Flags: `--apply`, `--approval-ref`, `--out`, `--targets` (default
+  `docs/content-plans/data/duplicates-levels-5-9.json`), `--packages` (default
+  `content/primary`), `--db-env` (default `PRIMARY_V2_DATABASE_URL`),
+  `--no-backup`. Exit codes: 0 ends as planned, 1 refuses or fails, 2 is a usage error.
+- The dry run opens one read-only transaction (`BEGIN READ ONLY` then `ROLLBACK`)
+  and writes no row. It prints the plan: each target class, its article uuid,
+  and a labeled row count.
+- The apply path refuses without `--approval-ref <Task id>` and makes no
+  connection. It takes the Cloud SQL backup first, writes the content copy to
+  `--out`, then deletes in one transaction (`BEGIN`, four class deletes,
+  `COMMIT`). A failed delete rolls back and leaves every row.
+- The apply path appends exactly one line to `delete-log.jsonl`. The dry run
+  writes no file. The log line holds labels, counts, and uuids only.
+- Refusals per target: an id that a package uses (all four forms), a published
+  article, an article with a dependent row, an article at another level, and a
+  delete rule that is not CASCADE (read from `information_schema` for the tables
+  that point at the four target tables). The script never deletes a
+  `student_answers` row. The delete scope holds the four child classes only;
+  rows of `articles` stay.
+- `--out` inside the repository is refused. The URL goes through
+  `dashboard/scripts/db/proxy-url.js` and is never printed. The script holds no
+  URL, no password, and no lesson text.
+- The script was never run against a real database in this task. The tests use PGlite.
+
+## Gates (each Vitest and tsc command through heavy-run.sh)
+
+- `GREEN_TEST_COMMAND`: exit 0. Test Files 1 passed (1); Tests 12 passed (12), 0 skipped.
+- `REGRESSION_TESTS` (the 6 injector files): exit 0. Test Files 6 passed (6); Tests 82 passed (82).
+- `PROJECT_LINT` (`npx eslint scripts/delete-new-articles.ts __tests__/delete-new-articles.test.ts`): exit 0.
+- `PROJECT_CHECKS` (`npx tsc --noEmit`): exit 0, 0 errors.
+- Scans of the new script: 0 hits of `postgres(ql)?://`, 0 Thai characters,
+  0 `canary_` hits, 0 `Fixture` hits.
+- Mutants M10-1 to M10-12: each fails its named row (D10-1 to D10-12).
+  Evidence: `measure/runs/primary_injector_20261001/green-10-3-mutants-84c39a25.txt`.
+  Every mutant ran on a scratch copy; the file was restored after each run
+  (final `cmp` clean). No mutant stays in the repo.
+
+## Commits
+
+- Implementation commit: the script, the mutant file, and this log.
+- Plan-evidence commit: Task 10.3 flipped `[x]` with the implementation commit sha.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: primary_injector_20261001
+phase: Phase 10: Deletion script for the new schema
+run_id: 10308
+baseline_sha: 5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c
+role_base_sha: 84c39a25e38021f3127f2ebd69e9d288d774ab6
+commits: see the plan line for Task 10.3; the implementation commit holds the script, the mutant file, and this log
+tests_run: GREEN_TEST_COMMAND exit 0 (12 passed, 0 skipped); REGRESSION_TESTS exit 0 (82 passed); PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; mutants M10-1 to M10-12 each fail their named row (D10-1 to D10-12)
+files_changed: dashboard/scripts/delete-new-articles.ts; measure/runs/primary_injector_20261001/green-10-3-mutants-84c39a25.txt; measure/runs/primary_injector_20261001/jr-green-p10-84c39a25.log; measure/tracks/primary_injector_20261001/plan.md
+plan_updates: Task 10.3 marked [~] before the script edits, then [x] with the gate evidence and the implementation commit sha
+known_failures: none; the full suite (PROJECT_TESTS) runs at acceptance, not at this gate
+handoff: Green Task 10.3 is done. New file dashboard/scripts/delete-new-articles.ts (parseDeleteArgs, main, deleteNewArticles). Gates: GREEN 12/12, REGRESSION 82/82, LINT 0, tsc 0, mutants M10-1..M10-12 each caught by D10-1..D10-12. The production deletion stays behind the [b] line of Task 10.6. Facts changed: none.
+END_MEASURE_AGENT_RESULT
