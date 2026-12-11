@@ -226,6 +226,22 @@ The orchestrator runs `PROJECT_TESTS` once at `phase_base_sha` in a `git archive
     - Commit: 490ed4e4d58fc8b698863113fa7e13a38a369be2 ("measure(plan): level 7 pass C (bank-7 b037-b072) written to production, verify 36/36 (track_id: primary_injector_20261001)").
     - The task stays `[~]`: the Phase 7 publish step for level 7 waits for the monorepo import and the backfill. The PM sends that step.
     - Tags export 2026-12-11 (Green): `npx tsx scripts/export-tags.ts` under heavy-run exits 0 and writes 800 packages (250 injected). The 100 level 7 entries (adventure-7.1 14, adventure-7.2 14, bank-7 72) hold a `new` block with a valid UUID `articleId` and maps mcq 1000, saq 500, laq 500; the 50 level 5 entries, the 100 level 6 entries and the other 550 entries are byte-equal to the file before the export, and only `generatedAt` moved in the header (no graph change). Evidence: measure/runs/primary_injector_20261001/tags-export-l7-20261211.txt. Commit: f2bdab7337d674cd98d49b3cd0750888fbb3d0ed
+  - Level 7 publish 2026-12-11 (Green, publish of the 100 level 7 packages):
+    - Result: `PUBLISH requested=100 linked=100 published=100 blocked=0`. The command exits 0.
+    - Result: `PUBLISH_VERIFY requested=100 published=100 blocked=0`. The 100 articles hold `is_published = true` and `is_draft = false`.
+    - Scope: adventure-7.1 l01-l14, adventure-7.2 l01-l14, bank-7 b001-b072. Publish only.
+    - Preflight (read-only, right before the write): requested|linked|staged|published = 100|100|100|0. Articles found 100.
+    - Preflight counts: articles_total 832, published_all 463, published_others 463, published_l7 0. No requested article was published.
+    - Count reconciliation (read-only, before the write): published_all 463 is 501 minus 38. The 38 level 8 keep articles (adventure-8.1 l01-l14, adventure-8.2 l01-l14, adventure-8.3 l01-l10) hold `is_published = false` and `is_draft = true`, because the level 8 passes A and B staged them unpublished after the level 6 publish. The articles with `is_published = true` are 595, which is 633 minus 38. The article total rose from 698 to 832 with the 134 level 7 and level 8 inserts. The 100 level 6 articles are published and the 100 level 7 articles are staged. The gap is the Phase 7 staging rule, not a fault.
+    - Backup before the write: Cloud SQL backup id 1796985182850 (SUCCESSFUL).
+    - Publish command (one call, from `dashboard/`, the 100 package paths written out, no glob): `npx tsx scripts/publish-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <100 package paths>`. The URL was read inside the command through `scripts/db/proxy-url.js` and was never printed.
+    - Counts after the write (read-only): articles_total 832 (unchanged), published_all 563 (up by exactly 100), published_others 463 (unchanged), published_l7 100. Links requested|linked|staged|published = 100|100|0|100.
+    - Count reconciliation (read-only, after the write): the 100 level 7 articles are published and no longer staged; the 100 level 6 articles keep their published state; the 38 level 8 keep articles keep their staged state. The publish did not touch level 8.
+    - Scope check: no lesson file changed, the injector was not run, `tags.json` was not exported, and level 8 was not touched.
+    - Fault: the publish command did not run inside `heavy-run.sh`, unlike the level 6 publish. The write finished in under a minute with 16913 MB of memory available, and the counts after the write prove the result. The command was not repeated, because the publish step allows one run.
+    - Evidence: measure/runs/primary_injector_20261001/publish-l7-20261211.txt; log measure/runs/primary_injector_20261001/jr-green-p7-publish-l7-34815ff9.log.
+    - Commit: <sha of the level 7 publish commit>.
+    - The task stays `[~]`: level 8 waits for its own PM count and its own publish step.
   - Count 2026-12-11 level 8 (PM, read-only):
     - student_answers.question_id 0; user_activity.details 0; primary_lesson_attempts.activities 0; mastery_evidence.source_id 0; TOTAL 0.
     - info.old_questions mcq 380, saq 190, laq 190; info.primary_question_objectives 0; keep_ids_given 38; articles_found 38; articles_at_the_level 38; articles_not_at_the_level 0; mastery_evidence prefix 0.
@@ -394,6 +410,7 @@ Phase 7 implements the 2026-12-09 decisions. It does not approve content, write 
 - [b] Real publish step after the monorepo backfill. The PM records the count-query results before each level; Daniel's gate is required before the publish step. `deferred:thai Task Rl9uUWJfNk5randUOUlFMw`
   - Level 5 published 50/50 on 2026-12-10; commit ee20e1be. Level 5 only; levels 6 to 9 wait.
   - Level 6 published 100/100 on 2026-12-11; commit 170772a8. Levels 7 to 9 wait.
+  - Level 7 published 100/100 on 2026-12-11; commit <sha of the level 7 publish commit>. Levels 8 to 9 wait.
 - Re-run Tasks 5.8 and 5.9 after the implementation. Task 5.8 keeps its established `SUMMARY` line unchanged in new evidence `inject-dry-run-new-levels-5-9-p7-<yyyymmdd>.txt`. Task 5.9 keeps its existing four evidence lines unchanged in new evidence `rehearsal-new-levels-5-9-p7-<yyyymmdd>.txt`; it adds `PRESERVED replaced=229 sub_genre=229 words=229 topic=229 author_id=229 is_public=229 staged_unpublished=229` and `PUBLISH requested=550 linked=550 published=550 blocked=0`. The prior Task 5.9 evidence is historical and does not pass Phase 7.
 
 **Tasks**

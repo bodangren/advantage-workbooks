@@ -1,0 +1,107 @@
+# Level 7 publish, new database (primary_v2), 2026-12-11 (track primary_injector_20261001)
+
+Session: Green, Task 7.9 (publish). Authority: PM order 2026-12-11 16:32 on Daniel's "All ok" (Task RWJPODBTbnduZUVsNW1rRA).
+Scope: 100 packages of level 7 (content/primary/adventure-7.1 14, content/primary/adventure-7.2 14, content/primary/bank-7 72). Publish only: no lesson file was written, the injector was not run, `tags.json` was not exported, and level 8 was not touched.
+Thai filter: every line below ran through the filter (0 Thai characters kept). No URL and no secret is written.
+
+## Read-only preflight, immediately before the write (counts only)
+
+```
+=== PRE_WRITE_PREFLIGHT ===  (requested|linked|staged|published)
+100|100|100|0
+=== PRE_WRITE_FOUND ===  (articles found for the requested ids)
+100
+=== PRE_WRITE_COUNTS ===  (articles_total|published_all|published_others|published_l7)
+832|463|463|0
+=== PRE_WRITE_PUBLISHED_FLAG ===  (articles with is_published = true)
+595
+```
+
+published_all counts the articles with `is_published = true` and `is_draft = false`; published_others is that count without the 100 requested articles; published_l7 is the published count of the 100 requested articles. The 100 articles were staged (`is_published = false`, `is_draft = true`), so the stop condition was clear: linked 100 of 100, published 0 of 100.
+
+## The count reconciliation, before the write (read-only, counts only)
+
+The preflight published_all was 463, not the 501 of the level 6 publish. A read-only query proved the 38-article gap before any write.
+
+```
+=== RECON_PUBLISHED_TOTAL ===  (is_published=true and is_draft=false)
+463
+=== RECON_PUBLISHED_FLAG ===  (is_published=true)
+595
+=== RECON_ARTICLES_TOTAL ===
+832
+=== RECON_L8KEEP_STATE ===  (published|not_published|staged|found)
+0|38|38|38
+=== RECON_L7_STATE ===  (published|not_published|staged|found)
+0|100|100|100
+=== RECON_L6_STATE ===  (published|not_published|staged|found)
+100|0|0|100
+=== RECON_BASELINE ===  (published_all minus the level 8 keep set)
+463
+=== RECON_NEW_SINCE_L6 ===  (articles with created_at after the level 6 publish)
+134
+```
+
+The 38 level 8 keep articles (adventure-8.1 l01-l14, adventure-8.2 l01-l14, adventure-8.3 l01-l10) all hold `is_published = false` and `is_draft = true`. The level 8 passes A and B staged them unpublished on 2026-12-11, after the level 6 publish. That is the Phase 7 rule, so 501 minus 38 gives 463 published articles and 633 minus 38 gives 595 articles with `is_published = true`. The article total moved from 698 to 832 with the 134 level 7 and level 8 insert articles. The 100 level 6 articles were published, and the 100 level 7 articles were staged. The gap is documented Phase 7 behaviour, not a fault.
+
+## The backup before the write
+
+```
+gcloud sql backups create --instance cloud-sql --project reading-advantage --description "publish level 7 2026-12-11"
+BACKUP_ID=1796985182850
+BACKUP_STATUS=SUCCESSFUL
+BACKUP_EXIT=0
+```
+
+## The run
+
+One command, one transaction inside `publishNewLessons`. The 100 package paths were written out one by one; the shell expanded no glob. The database URL was read inside the command through `scripts/db/proxy-url.js` and was never printed.
+
+```
+PUBLISH_FILES=100
+PUBLISH requested=100 linked=100 published=100 blocked=0
+PUBLISH_VERIFY requested=100 published=100 blocked=0
+PUBLISH_EXIT=0
+```
+
+The run was not placed inside `heavy-run.sh`. The level 6 publish ran inside it. The write finished in under a minute with 16913 MB of memory available, and the counts after the write prove the result. The run was not repeated, because the publish step allows one run.
+
+## Read-only counts after the write (counts only)
+
+```
+=== POST_WRITE_PREFLIGHT ===  (requested|linked|staged|published)
+100|100|0|100
+=== POST_WRITE_FOUND ===  (articles found for the requested ids)
+100
+=== POST_WRITE_COUNTS ===  (articles_total|published_all|published_others|published_l7)
+832|563|463|100
+=== POST_WRITE_PUBLISHED_FLAG ===  (articles with is_published = true)
+695
+```
+
+published_all rose by exactly 100 (463 to 563). The published count of the other 732 articles stayed 463. The 100 level 7 articles hold `is_published = true` and `is_draft = false`. The article total stayed 832. The run wrote the two publication columns of the 100 articles and no other row.
+
+## The count reconciliation, after the write (read-only, counts only)
+
+```
+=== RECON_PUBLISHED_TOTAL ===  (is_published=true and is_draft=false)
+563
+=== RECON_PUBLISHED_FLAG ===  (is_published=true)
+695
+=== RECON_ARTICLES_TOTAL ===
+832
+=== RECON_L8KEEP_STATE ===  (published|not_published|staged|found)
+0|38|38|38
+=== RECON_L7_STATE ===  (published|not_published|staged|found)
+100|0|0|100
+=== RECON_L6_STATE ===  (published|not_published|staged|found)
+100|0|0|100
+```
+
+The 100 level 7 articles are published and no longer staged. The 100 level 6 articles keep their published state. The 38 level 8 keep articles keep their staged state, so the publish did not touch level 8.
+
+## The targeted gate
+
+Command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/publish-run.test.ts'`
+
+Result: exit 0; 1 file, 14 tests, 14 passed, 0 skipped. The command ran before the write and again after it.
