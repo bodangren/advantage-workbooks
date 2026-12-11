@@ -1,0 +1,72 @@
+Level 8 pass A write into the production new database (track primary_injector_20261001).
+
+Scope: pass A = content/primary/adventure-8.1 l01.json to l14.json and content/primary/adventure-8.2 l01.json to l14.json, 28 packages.
+Level 8 has 150 packages (adventure-8.1 14, adventure-8.2 14, adventure-8.3 14, bank-8 108). Passes B to E are later sessions.
+
+Authority: PM order 2026-12-11 06:20 (GO for level 8 after the level 7 export), on Daniel's word "All ok" (Task Rl9uUWJfNk5randUOUlFMw) and Daniel's level 8 approval (Task dTdsX0VVVU5vdUNKaHZqbA).
+The PM count TOTAL is 0. The count rows are in prod-count-l8-20261211.txt and in plan.md.
+The URL is read inside every command that needs it, through dashboard/scripts/db/proxy-url.js. It is never printed, logged or written.
+
+Preflight (read-only)
+
+  CONNECT_OK read_only=on database=primary_v2
+  READONLY rows articles=734 primary_legacy_id_map=98099
+  PASSA_KEEP_ARTICLES points=28 rows_found=28 is_published_true=28 published_true=28 is_draft_true=0
+  PASS_A_PACKAGES total=28 approved=28 with_db_new=0 uuid_article_ids=0 meta_replaces=28
+  Dry run of the 28 pass A packages (one call, exit 0, 925 filtered lines):
+  SUMMARY packages=28 approved=28 draft=0 workbook=28 bank=0 article_update=28 article_insert=0 rows_update=28 rows_insert=588 failed=0
+  All 28 packages are updates (each has meta.replaces). The dry-run text stays outside the repository.
+
+Backups before the first write
+
+  Cloud SQL backup: gcloud sql backups create --instance cloud-sql --project reading-advantage --description "inject new level 8 pass A 2026-12-11", exit 0, status SUCCESSFUL.
+    Backup id 1796950129921
+  Cloud SQL backup of the first write command (the injector makes one): id 1796950518734
+  Bucket backup (pre-write, before the write command): backup/20261211-005026/
+    168 objects (6 app objects per update lesson): 168 copied, 0 missing, 0 failed
+  Bucket backups of the write (the injector copies the objects it replaces, one prefix per command, 6 old objects per lesson):
+    backup/20261211-005513/ (c1, 5 lessons), backup/20261211-011042/ (c2), backup/20261211-012405/ (c3),
+    backup/20261211-013731/ (c4), backup/20261211-015047/ (c5), backup/20261211-020503/ (c6, 3 lessons)
+  Evidence: measure/runs/primary_injector_20261001/bucket-backup-l8-passA-20261211.out
+
+Write (6 heavy-run commands, each under the 5400 s limit)
+
+  Command form (from dashboard/):
+    PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/inject-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+  The first command made the Cloud SQL backup. The other five ran with --no-backup.
+
+  chunk 1   adventure-8.1 l01-l05   5 lessons   929 s   exit 0   (made the Cloud SQL backup)
+  chunk 2   adventure-8.1 l06-l10   5 lessons   803 s   exit 0
+  chunk 3   adventure-8.1 l11-l14, adventure-8.2 l01   5 lessons   805 s   exit 0
+  chunk 4   adventure-8.2 l02-l06   5 lessons   796 s   exit 0
+  chunk 5   adventure-8.2 l07-l11   5 lessons   848 s   exit 0
+  chunk 6   adventure-8.2 l12-l14   3 lessons   531 s   exit 0
+
+  Lessons written 28 of 28. Failed 0. Refused 0. No chunk dropped its connection; no rerun.
+  Media: 168 app objects uploaded (6 per lesson: 3 images and 3 audios), 7451 Tutor clips and 28 Tutor manifests (adventure-8.1 3738 clips, adventure-8.2 3713 clips).
+  Run output: measure/runs/primary_injector_20261001/write-l8-passA-run-20261211.out
+
+Time per lesson
+
+  28 lessons in 4712 s of command time. Mean 168 s per lesson (2.8 min).
+  The longest command used 929 s of the 5400 s limit (it includes the Cloud SQL backup wait).
+
+State check after the write (node, counts only, exit 0)
+
+  PACKAGES=28 OK=28 BAD=0 WITH_DB_NEW=28 UUID_ARTICLE_IDS=28 UNIQUE_IDS=28
+  MAP_TOTALS mcq=280 saq=140 laq=140
+  DIFF_CHECK files=28 equal_without_db=28 content_changed=0 not_in_head=0
+  INJECT_LOG adventure-8.1 lines=14 unique_lessons=14 target_new=14 verify_diffs=0 backup_ids=5 bucket_backups=14
+  INJECT_LOG adventure-8.2 lines=14 unique_lessons=14 target_new=14 verify_diffs=0 backup_ids=0 bucket_backups=14
+  Every articleId is a UUID and all 28 are unique. The working tree differs from HEAD in the db block only. No lesson content changed.
+  Each injector run already verified every lesson at write time ("written and verified": 28 of 28 lines in the run output).
+
+Verify (read-only, one call, all 28 files, 3 attempts used; INCOMPLETE)
+
+  Attempt 1 (verify-l8-passA-20261211-attempt1-dropped.txt): 5 lessons matched (adventure-8.1 l01-l05), then "Connection terminated unexpectedly". No database difference.
+  Attempt 2 (verify-l8-passA-20261211-attempt2-fetchfailed.txt): 12 lessons matched (adventure-8.1 l01-l12), then "fetch failed". No database difference.
+  Attempt 3 (verify-l8-passA-20261211.txt): 1 lesson matched (adventure-8.1 l01), then "fetch failed" after 93 s. No database difference.
+  Result: differs=0 in every attempt, but no attempt reached all 28. Matched at least once: adventure-8.1 l01-l12 (12 of 28).
+  Not yet verified by verify-lessons: adventure-8.1 l13, l14 and adventure-8.2 l01-l14 (16 lessons).
+  The brief allows at most 3 attempts, so the session stopped. A curl check after attempt 3: storage.googleapis.com answered 200 in 5.9 s (slow, not down).
+  The matches=28 differs=0 line is NOT reached. A later session must rerun the verify for the 16 lessons.

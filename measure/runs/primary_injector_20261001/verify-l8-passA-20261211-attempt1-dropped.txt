@@ -1,0 +1,29 @@
+VERIFY_START 2026-12-11T02:13:51Z files=28 target=new attempt=1
+adventure-8.1/l01: matches (article 6a807d3a-42f7-4ad1-9d2b-4e9939072745)
+adventure-8.1/l02: matches (article ab14836c-df70-44ad-b1e1-0d0d5a635275)
+adventure-8.1/l03: matches (article de35c693-51d0-4f66-a5fb-ca624638517c)
+adventure-8.1/l04: matches (article 66eadf25-23e4-480d-8502-abdfd18111b5)
+adventure-8.1/l05: matches (article ca5796e5-4261-4e80-96ce-510768c954f1)
+node:events:487
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: Connection terminated unexpectedly
+    at Connection.<anonymous> (/home/daniebo/Desktop/Workbooks/dashboard/node_modules/pg/lib/client.js:204:73)
+    at Object.onceWrapper (node:events:630:28)
+    at Connection.emit (node:events:509:28)
+    at Socket.<anonymous> (/home/daniebo/Desktop/Workbooks/dashboard/node_modules/pg/lib/connection.js:64:12)
+    at Socket.emit (node:events:509:28)
+    at TCP.<anonymous> (node:net:355:12)
+Emitted 'error' event on Client instance at:
+    at Client._handleErrorEvent (/home/daniebo/Desktop/Workbooks/dashboard/node_modules/pg/lib/client.js:422:10)
+    at Connection.<anonymous> (/home/daniebo/Desktop/Workbooks/dashboard/node_modules/pg/lib/client.js:222:16)
+    at Object.onceWrapper (node:events:630:28)
+    at Connection.emit (node:events:509:28)
+    at Socket.<anonymous> (/home/daniebo/Desktop/Workbooks/dashboard/node_modules/pg/lib/connection.js:64:12)
+    at Socket.emit (node:events:509:28)
+    at TCP.<anonymous> (node:net:355:12)
+
+Node.js v24.19.0
+VERIFY_EXIT=1
+VERIFY_END 2026-12-11T02:18:28Z
