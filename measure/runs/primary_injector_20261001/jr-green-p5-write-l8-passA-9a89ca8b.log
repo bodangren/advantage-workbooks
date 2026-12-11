@@ -1,0 +1,40 @@
+# Green · P5 L8 passA · primary_injector_20261001
+
+- track: primary_injector_20261001
+- plan line: 109 (marker stays `[~]`)
+- role_base_sha: 9a89ca8b81356b3f8003707d1297349fdb179c5d (= origin/master at start)
+- phase_base_sha: 9a89ca8b81356b3f8003707d1297349fdb179c5d (production write task; no Red test, no vitest)
+- route: claude-agent/sonnet#high (run_id 10111)
+- authority: PM order 2026-12-11 06:20 (GO for level 8); PM count TOTAL 0 (prod-count-l8-20261211.txt)
+- scope: pass A = adventure-8.1 l01-l14 and adventure-8.2 l01-l14 (28 packages). No file outside pass A was touched.
+
+No secret value and no URL was printed, logged or written. The URL was read inside each command through dashboard/scripts/db/proxy-url.js. The filter in /tmp/opencode/l8-passA/filter.js dropped Thai lines, redacted URLs and removed titles. Every evidence file: 0 hits of postgres(ql)://, 0 Thai characters.
+
+## Steps
+1. Preflight (read-only): CONNECT_OK read_only=on database=primary_v2; articles=734; primary_legacy_id_map=98099; 28/28 keep articles found and published; 28 approved, 0 with db.new, 28 meta.replaces. PREFLIGHT OK.
+2. Dry run (one call, exit 0): SUMMARY packages=28 approved=28 draft=0 workbook=28 bank=0 article_update=28 article_insert=0 rows_update=28 rows_insert=588 failed=0.
+3. Backups: Cloud SQL id 1796950129921 (SUCCESSFUL); injector id 1796950518734; bucket pre-write backup/20261211-005026/ (168 copied, 0 missing, 0 failed); in-write bucket prefixes backup/20261211-005513/, 011042/, 012405/, 013731/, 015047/, 020503/.
+4. Write: 6 heavy-run commands, all exit 0 (929, 803, 805, 796, 848, 531 s). 28 of 28 `written and verified`. No dropped connection. 7451 Tutor clips, 168 app objects, 28 manifests.
+5. State check: PACKAGES=28 OK=28 BAD=0 WITH_DB_NEW=28 UNIQUE_IDS=28; mcq 280 saq 140 laq 140; content_changed=0; inject logs 14+14 lines, 0 verify diffs.
+6. Verify: 3 attempts (the limit), none reached all 28. Attempt 1: 5 matches then `Connection terminated unexpectedly`. Attempt 2: 12 matches (8.1 l01-l12) then `fetch failed`. Attempt 3: 1 match then `fetch failed`. differs=0 in all attempts. Public storage check afterwards: HTTP 200 in 5.9 s.
+7. Commits: write commit f22fbd6057bce7dcf677a9b0da2ba9a8b51b1a82 (37 files), plan sha commit 68ff7edb7e9c3ca0da4cb9f3e20cf406566ca533, then this log.
+   The commit 1 message says "verify incomplete 12/28" instead of "verify 28/28", because the verify did not pass.
+
+## MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: partial
+track_id: primary_injector_20261001
+phase: P5
+step: write-l8-passA
+role_base_sha: 9a89ca8b81356b3f8003707d1297349fdb179c5d
+phase_base_sha: 9a89ca8b81356b3f8003707d1297349fdb179c5d
+dry_run: SUMMARY packages=28 approved=28 draft=0 workbook=28 bank=0 article_update=28 article_insert=0 rows_update=28 rows_insert=588 failed=0
+backups: Cloud SQL 1796950129921 and 1796950518734; bucket backup/20261211-005026/ plus 6 in-write prefixes
+write: 28 of 28 written, 0 failed, 0 refused; chunk times 929, 803, 805, 796, 848, 531 s; 168 s per lesson mean
+verify: INCOMPLETE. 3 attempts: 5, 12, 1 matches; differs=0; stopped by `Connection terminated unexpectedly` and 2 x `fetch failed`. Not verified yet: adventure-8.1 l13, l14 and adventure-8.2 l01-l14 (16 lessons).
+state_check: 28/28 db.new, maps 280/140/140, content_changed=0
+commits: f22fbd6057bce7dcf677a9b0da2ba9a8b51b1a82 (write), 68ff7edb7e9c3ca0da4cb9f3e20cf406566ca533 (plan sha), third commit holds this log
+plan_updates: plan line 109 pass A block; marker stays `[~]`
+faults: verify transient network faults (see step 6). No injector fault.
+handoff: Rerun `verify-lessons.ts --target new` for the 16 unverified lessons (files listed above) in a session with a steadier network, then go to pass B. Default if no answer: PM sends the verify rerun, then pass B.
+END_MEASURE_AGENT_RESULT
