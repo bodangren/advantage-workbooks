@@ -1,0 +1,31 @@
+Green · P5 L9 count · primary_injector (run_id 10202, route claude-agent/sonnet#high)
+role_base_sha: a3219c2229b322d5d769208814ec054b8d618ffe
+Task: level 9 read-only production count right before the level 9 write (PM order 2026-12-11 14:30).
+
+Steps:
+  1. Keep list: 49 ids of level 9 from docs/content-plans/data/rebuild-map-levels-5-9.json (script /tmp/opencode/l9-count/keep.js).
+  2. Cloud SQL proxy listened on 127.0.0.1:5433 (no restart).
+  3. count-answer-rows-20261209.sql ran through podman psql (read-only transaction). The first form passed the keep list wrongly ("malformed array literal"); the query stopped before any output. The form changed (keep list in an environment variable); the query did not change.
+  4. Result: TOTAL 0 (all four places 0). old_questions mcq 490, saq 245, laq 243; keep_ids_given 49; articles_found 49; articles_at_the_level 49; articles_not_at_the_level 0; objectives 0; mastery_evidence prefix 0.
+  5. Extra read: articles_total 846; published_all 563.
+  6. Evidence: measure/runs/primary_injector_20261001/prod-count-l9-20261211-1.txt (0 database URL hits, 0 Thai characters). Plan line 109 block added (markers unchanged).
+  7. Commit 1: 28916e814f81bbaa78bd419858135c36a87f8da6.
+
+No database write, no injector, no verify, no publish, no lesson file change.
+
+MEASURE_AGENT_RESULT
+role: green
+track_id: primary_injector_20261001
+phase: P5
+status: complete
+phase_base_sha: not given
+role_base_sha: a3219c2229b322d5d769208814ec054b8d618ffe
+implementation_commit: 28916e814f81bbaa78bd419858135c36a87f8da6
+tasks_flipped_x: none (plan line 109 stays [~])
+tasks_flipped_b: none
+count_rows: student_answers.question_id 0; user_activity.details 0; primary_lesson_attempts.activities 0; mastery_evidence.source_id 0; TOTAL 0
+info_rows: mcq 490, saq 245, laq 243; objectives 0; keep_ids_given 49; articles_found 49; articles_at_the_level 49; articles_not_at_the_level 0; mastery_evidence prefix 0
+articles: total 846; published_all 563
+new_files: measure/runs/primary_injector_20261001/prod-count-l9-20261211-1.txt; this log
+handoff: Stop condition clear (TOTAL 0). The PM can run the level 9 write.
+END_MEASURE_AGENT_RESULT
