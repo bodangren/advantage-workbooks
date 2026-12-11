@@ -1,0 +1,25 @@
+Level 9 pass D bucket backup (track primary_injector_20261001), 2026-12-12.
+
+Method: bash /tmp/opencode/l9-passD/bucket-backup.sh.
+  It reads the old object names of the 36 packages (6 app objects per update lesson: 3 images, 3 audios).
+  It copies each object with `gcloud storage cp`, 3 attempts per object, 6 objects in parallel.
+  It prints COPIED, MISSING or FAILED for each object.
+
+Pre-write backup
+
+  BUCKET_OBJECTS updates=0 inserts=36 lessons=36
+  BUCKET_BACKUP_START objects_expected=0 prefix=backup/20261211-192547/
+  PROGRESS checked=0/0 copied=0 missing=0 failed=0
+  BUCKET_BACKUP prefix=backup/20261211-192547/ objects_expected=0 existing=0 copied=0 missing=0 failed=0
+  EXIT=0
+
+Why the count is 0: every pass D package is an insert lesson (bank-9 b059-b094 carry no `meta.replaces`). No old app object exists for these lessons, so no object was copied.
+The prefix was made before the first write command of the pass, in the write session.
+
+In-write backups (the injector copies the 6 old objects of each update lesson, one prefix per update chunk)
+
+  None. The 8 chunks hold only insert lessons, so the injector copied no old object and wrote no backup prefix.
+
+Read-only re-check of this session
+
+  The bucket-objects count is 0 updates and 36 inserts, so the expected object count is 0. There is no prefix to list.

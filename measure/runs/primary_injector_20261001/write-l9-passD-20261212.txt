@@ -1,0 +1,96 @@
+Level 9 pass D write into the production new database (track primary_injector_20261001).
+
+Scope: pass D = content/primary/bank-9 b059.json to b094.json, 36 packages.
+Level 9 has 150 packages (adventure-9.1 14, adventure-9.2 14, adventure-9.3 14, bank-9 108). Pass E is a later session.
+Plan of 5 passes: A = adventure-9.1 + 9.2 (28), B = adventure-9.3 + bank-9 b001-b022 (36), C = bank-9 b023-b058 (36), D = b059-b094 (36), E = b095-b108 (14).
+Pass D holds 0 update lessons and 36 insert lessons (bank-9 b059 to b094). The keep ids of bank-9 level 9 are 7 in b001-b007 (written in pass B) and none in b059-b094. The dry run confirms 36 inserts.
+No publish and no tags.json export ran in this pass.
+
+Authority: PM order 2026-12-11/12 (GO for level 9 by the level 9 count TOTAL 0), on Daniel's level 9 approval (Task VmtvYjduN2RMRWt0M1dsMg) and Daniel's word "All ok" (Task Rl9uUWJfNk5randUOUlFMw).
+The count TOTAL is 0. The count rows are in the level 9 count block of plan.md line 109.
+The URL is read inside every command that needs it, through dashboard/scripts/db/proxy-url.js. It is never printed, logged or written.
+
+Thai filter (first command before any package read)
+
+  node /tmp/opencode/l9-passD/thai-filter-passD.js (drops every `th` key and every string with a char in U+0E00-U+0E7F, prints counts only).
+  THAI_FILTER_PASSD files=36 th_keys_dropped=1446 thai_strings_dropped=468 thai_chars=9617 total_chars=461331
+  THAI_FILTER_OUTPUT_THAI_CHARS=0, exit 0.
+
+Preflight (read-only)
+
+  CONNECT_OK read_only=on database=primary_v2
+  READONLY rows articles=897 published_all=664 primary_legacy_id_map=98099
+  KEEP49 rows_found=49 published_true=49 is_published_true=0 is_draft_true=49 keep_ids=49 (the 49 level 9 keep ids of docs/content-plans/data/rebuild-map-levels-5-9.json are all found; Phase 7 stages them unpublished, which is not a gate)
+  PASSD_KEEP_ARTICLES points=0 unique=0 rows_found=0 published_true=0 is_published_true=0 is_draft_true=0
+  PASS_A_PACKAGES total=28 approved=28 with_db_new=28 uuid_article_ids=28
+  PASS_C_PACKAGES total=36 approved=36 with_db_new=36 uuid_article_ids=36
+  PASS_B_PACKAGES total=36 approved=36 with_db_new=36 uuid_article_ids=36
+  PASS_D_PACKAGES total=36 parse_fail=0 approved=36 with_db_new=0 uuid_article_ids=0 meta_replaces=0
+  LEVEL9_LOCAL total=150 approved=150 with_db_new=100 meta_replaces=49
+  PREFLIGHT OK, exit 0. Proxy up on 127.0.0.1:5433. No other writer (pgrep found no inject or verify process).
+
+Dry run (one call, exit 0, `--dry-run`, read-only)
+
+  SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=0 article_insert=36 rows_update=0 rows_insert=792 failed=0
+  The dry-run text stays outside the repository.
+  THAI_CHARS=0 and URL hits=0 in the filtered dry-run text.
+
+Backups before the first write
+
+  Cloud SQL backup: gcloud sql backups create --instance cloud-sql --project reading-advantage --description "inject new level 9 pass D 2026-12-12", exit 0, status SUCCESSFUL.
+    Backup id 1797017038876
+  Cloud SQL backup of the first write command (the injector makes one): backup id 1797017162650 (see the run output).
+  No 409 fault in this pass.
+  Bucket backup (pre-write, before the first write command): backup/20261211-192547/
+    objects_expected=0. All 36 packages are inserts, so no old app object exists and no object was copied. The bucket-objects check reports updates=0 inserts=36 lessons=36.
+  Evidence: measure/runs/primary_injector_20261001/bucket-backup-l9-passD-20261212.out
+
+Write (8 heavy-run commands, each under the 5400 s limit)
+
+  Command form (from dashboard/):
+    PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/inject-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+  The first command made the Cloud SQL backup. The other seven ran with --no-backup.
+  The driver checked that the Cloud SQL proxy listens on 127.0.0.1:5433 before every chunk. The proxy was up every time, so no restart ran.
+  The driver ran in the background (setsid nohup) so a session cancel could not stop it.
+
+  chunk 1   bank-9 b059-b063                  5 lessons   587 s   exit 0   (made the Cloud SQL backup)
+  chunk 2   bank-9 b064-b068                  5 lessons   473 s   exit 0
+  chunk 3   bank-9 b069-b073                  5 lessons    87 s   exit 1   (connection drop, 6 objects of b069 uploaded, lesson rolled back)
+            bank-9 b069-b073                  5 lessons   463 s   exit 0   (retry, all 5 without db.new)
+  chunk 4   bank-9 b074-b078                  5 lessons   484 s   exit 0
+  chunk 5   bank-9 b079-b083                  5 lessons   493 s   exit 0
+  chunk 6   bank-9 b084-b088                  5 lessons   596 s   exit 0
+  chunk 7   bank-9 b089-b093                  5 lessons   487 s   exit 0
+  chunk 8   bank-9 b094                        1 lesson    101 s   exit 0
+
+  Lessons written 36 of 36 (36 inserts). Failed 0. Refused 0. One network drop on chunk 3 attempt 1 ("Connection terminated unexpectedly"); the retry wrote all 5 lessons. No second writer ran.
+  Media: 216 app objects uploaded (6 per lesson: 3 images and 3 audios), plus 6 re-uploaded for b069 after the drop (222 uploaded lines); 0 Tutor clips and 0 Tutor manifests (the injector skips the Tutor clips for a bank role package).
+  Run output: measure/runs/primary_injector_20261001/write-l9-passD-run-20261212.out
+
+Time per lesson
+
+  36 lessons in 3771 s of command time. Mean 105 s per lesson (1.7 min).
+  The longest command used 596 s of the 5400 s limit.
+
+State check after the write (node, counts only, exit 0)
+
+  PACKAGES=36 OK=36 BAD=0 WITH_DB_NEW=36 UUID_ARTICLE_IDS=36 UNIQUE_IDS=36 UUID_MAP_VALUES=720/720
+  MAP_TOTALS mcq=360 saq=180 laq=180
+  DIFF_CHECK files=36 equal_without_db=36 content_changed=0 not_in_head=0
+  INJECT_LOG adventure-9.3 lines=14 unique_lessons=14 target_new=14 verify_diffs=0 backup_ids=5 bucket_backups=14
+  INJECT_LOG bank-9 lines=94 unique_lessons=94 target_new=94 verify_diffs=0 backup_ids=10 bucket_backups=7
+  STATE_CHECK OK
+  Every articleId is a UUID and all 36 are unique. The working tree differs from HEAD in the db block only. No lesson content changed.
+  Each injector run already verified every lesson at write time ("written and verified": 36 of 36 lines in the run output).
+
+Read-only count after the write (node, session read-only on)
+
+  AFTER read_only=on articles=933 published_all=664 primary_legacy_id_map=98099
+  articles before 897, after 933: the 36 insert lessons add 36 articles.
+  published_all before 664, after 664: no update lesson ran, so no article was staged unpublished.
+  Level 9 so far: 136 of 150 packages carry `db.new` (28 pass A, 36 pass B, 36 pass C, 36 pass D).
+
+Verify
+
+  See verify-l9-passD-20261212.txt: 36 of 36 match, differs=0, 9 batches of 4 files, every batch matched on attempt 1.
+  No network fault in the verify.

@@ -1,0 +1,43 @@
+Level 9 pass D verify into the production new database (track primary_injector_20261001).
+
+Scope: 36 packages, content/primary/bank-9 b059.json to b094.json.
+Target: new. The bucket check stays on (app files, public HTTP).
+The verify is read-only. The URL is read inside the command, through dashboard/scripts/db/proxy-url.js. It is never printed, logged or written.
+
+Command form (from dashboard/):
+
+  PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/verify-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+
+Result: 36 of 36 packages match the production new database. differs=0. Every attempt file is kept.
+
+Attempt files
+
+  measure/runs/primary_injector_20261001/verify-l9-passD-<tag>-attempt<M>.txt
+  9 attempt files. All 9 ended with VERIFY_EXIT=0. No attempt file holds a difference line or a "not injected" line.
+
+Batch results (9 batches of 4 files, all matched on attempt 1)
+
+  b1 (bank-9 b059-b062) attempt 1 exit 0, 4/4
+  b2 (bank-9 b063-b066) attempt 1 exit 0, 4/4
+  b3 (bank-9 b067-b070) attempt 1 exit 0, 4/4
+  b4 (bank-9 b071-b074) attempt 1 exit 0, 4/4
+  b5 (bank-9 b075-b078) attempt 1 exit 0, 4/4
+  b6 (bank-9 b079-b082) attempt 1 exit 0, 4/4
+  b7 (bank-9 b083-b086) attempt 1 exit 0, 4/4
+  b8 (bank-9 b087-b090) attempt 1 exit 0, 4/4
+  b9 (bank-9 b091-b094) attempt 1 exit 0, 4/4
+  Driver end line: VERIFY_DONE matches=36 differs=0.
+  Run window: 2026-12-11T20:29:10Z to 2026-12-11T20:58:17Z.
+
+Tally (node, counts only)
+
+  ATTEMPT_FILES count=9
+  MATCHES distinct_lessons=36 total_match_lines=36 differs=0 not_injected=0
+  EXPECTED_LESSONS total=36 matched=36 missing=0
+  ARTICLE_IDS equal=36 different=0
+  THAI_CHARS=0 URL hits=0 in the attempt files
+  matches=36 differs=0
+
+Faults
+
+  None. No attempt file ended on `fetch failed` or a network error. The proxy stayed up for every attempt: the driver checks 127.0.0.1:5433 before each attempt and the log holds no PROXY_DOWN line.
