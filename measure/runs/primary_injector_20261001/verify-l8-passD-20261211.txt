@@ -1,0 +1,51 @@
+Level 8 pass D verify into the production new database (track primary_injector_20261001).
+
+Scope: 36 packages, content/primary/bank-8 b059.json to b094.json.
+Target: new. The bucket check stays on (app files, public HTTP, Tutor clips).
+The verify is read-only. The URL is read inside the command, through dashboard/scripts/db/proxy-url.js. It is never printed, logged or written.
+
+Command form (from dashboard/):
+
+  PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/verify-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+
+Result: 36 of 36 packages match the production new database. differs=0. Every attempt file is kept.
+
+Attempt files
+
+  measure/runs/primary_injector_20261001/verify-l8-passD-b<N>-attempt<M>.txt
+  11 attempt files. 9 ended with VERIFY_EXIT=0 and 2 with VERIFY_EXIT=1.
+  2 attempt files hold "fetch failed". No attempt file holds a difference line and no attempt file holds a "not injected" line.
+
+Batch results
+
+  Strategy: batches of 4 files (9 batches), at most 3 attempts each.
+    b1 (b059-b062) attempt 1 exit 0, 4/4
+    b2 (b063-b066) attempt 1 exit 0, 4/4
+    b3 (b067-b070) attempt 1 exit 0, 4/4
+    b4 (b071-b074) attempt 1 fetch failed after 2 matches; attempt 2 exit 0, 4/4
+    b5 (b075-b078) attempt 1 fetch failed before the first match; attempt 2 exit 0, 4/4
+    b6 (b079-b082) attempt 1 exit 0, 4/4
+    b7 (b083-b086) attempt 1 exit 0, 4/4
+    b8 (b087-b090) attempt 1 exit 0, 4/4
+    b9 (b091-b094) attempt 1 exit 0, 4/4
+  Every batch matched 4 of 4 on its first full attempt. The 2 first attempts that ended early ended on the transient public HTTP check.
+
+Tally (node, counts only, exit 0)
+
+  ATTEMPT_FILES count=11 exit0=9 exit1=2 other_exit=0 fetch_failed_files=2 conn_terminated_files=0
+  MATCHES distinct_lessons=36 total_match_lines=38 differs=0 not_injected=0
+  EXPECTED_LESSONS total=36 matched=36 missing=0
+  VERIFY_RESULT PASS matches=36 differs=0
+
+  Every lesson of b059 to b094 matched in at least one attempt. The 38 match lines are the 36 lessons plus 2 repeats from the 2 failed attempts.
+
+Faults
+
+  1. 2 attempts ended on "fetch failed" on the public storage HTTP check. No attempt showed a database difference. The next attempt of the same batch passed.
+
+Checks on this file
+
+  hits of postgres(ql)?:// 0
+  Thai characters (U+0E00 to U+0E7F) 0
+
+Status: PASS. 36 of 36 packages match the production new database. differs=0.
