@@ -1062,27 +1062,53 @@ Track: `primary_injector_20261001`. Phase 10 writes one script that deletes old 
 
 ## 1. Immutable phase base
 
-- The orchestrator captures `phase_base_sha=$(git rev-parse HEAD)` immediately after the Task 10.1 commit and before Task 10.2. This value is immutable. Do not use or embed an earlier SHA.
+- The orchestrator captures `phase_base_sha=$(git rev-parse HEAD)` right after the Task 10.1 strategy commit and before Task 10.2. This value is immutable.
+- This part names no SHA. A SHA that predates the strategy commit does not belong here.
 - Each Red or Green role uses its own start SHA for `--changed`. Name `__tests__/delete-new-articles.test.ts` in the command because targeted proof is required.
 - The aggregate suite runs only at acceptance and at closeout. It does not run while a Red task is intentionally red.
 - The orchestrator captures an aggregate-suite baseline only after an aggregate failure, from the immutable phase base in a clean archive copy.
 
-## 2. Contract and architecture guardrails
+## 2. State facts (read on 2026-12-12)
 
-- The script targets the new schema. The article table is `articles` with uuid ids. The child tables are `multiple_choice_questions`, `short_answer_questions`, `long_answer_questions`, and `sentencs_and_words_for_flashcard`.
-- The dry run opens one read-only transaction and writes no row. It prints the plan: each target class, its article uuid, and its row count.
-- The apply path takes a Cloud SQL backup first. Then it writes a content copy of the rows. Then it deletes in one transaction.
-- The copy and the delete log go to the `--out` folder that the caller names. The script refuses a folder inside the repository.
-- The apply path refuses without `--approval-ref <Task id>`. The value names Daniel's deletion Task.
-- The script reads `PRIMARY_V2_DATABASE_URL` and rewrites it through `dashboard/scripts/db/proxy-url.js`. No line prints the URL.
-- The script reads the delete rules from `information_schema` on the new schema. It refuses a rule that is not CASCADE, as the legacy script does.
-- The script refuses an id that a package uses through `db.new.articleId` or `meta.replaces`. It refuses an article with `is_published = true` in the new schema. It refuses an article with a student row or a progress row. It refuses an article at another level.
-- The script never deletes a student answer row. The `question_id` of a student answer stays a text value with no foreign key.
-- Each run writes one log line. The apply appends one line to `delete-log.jsonl` in the out folder.
-- The script is one new file: `dashboard/scripts/delete-new-articles.ts`. It changes no other script, no package, and no injector file.
-- No line of the script or of the test holds a database URL, a password, or lesson text.
+- The new schema article table is `articles`. Its `id` is a uuid. Verified: `dashboard/lib/inject/rehearsal-schema.sql` lines 14 to 46.
+- The child tables are `multiple_choice_questions`, `short_answer_questions`, `long_answer_questions`, and `sentencs_and_words_for_flashcard`. Each has a uuid `article_id` with the rule CASCADE. Verified: the same file, lines 48 to 96.
+- The level column is `articles.level`. The injector writes `articles.level` and `articles.ra_level` from the package level. Verified: `dashboard/lib/inject/new-db.ts` lines 130 and 142.
+- The published column is `articles.is_published`. The injector writes `is_published = false` and `is_draft = true` for a rebuilt article. Verified: `dashboard/lib/inject/new-db.ts` lines 139 to 142.
+- The table of student answers is `student_answers`. Its `question_id` is a text value with no foreign key. Two tables hold a student attempt: `primary_lesson_attempts` (a uuid `article_id`, the rule CASCADE) and `lesson_progress` (a uuid `article_id`, the rule CASCADE). Source: the monorepo `packages/db/src/schema/questions.ts`, `progress.ts`, and `primary-lesson-attempts.ts`.
+- The rehearsal fixture holds no student table. It holds `users`, `articles`, the four child tables, `primary_legacy_id_map`, and the three link tables `primary_article_objectives`, `primary_article_word_nodes`, and `primary_question_objectives`. Verified: `dashboard/lib/inject/rehearsal-schema.sql`, 151 lines.
+- No foreign key of the new schema points at the four child tables. The `primary_question_objectives.question_id` column has no foreign key.
+- Four tables point at `articles` with a rule that is not CASCADE: `assignments.article_id`, `primary_voice_sessions.article_id`, `story_assignments.article_id`, and `primary_book_lessons.article_id`. The legacy rule for `assignments.article_id` was CASCADE. Source: the monorepo `packages/db/src/schema/content.ts` line 67, `primary-voice.ts` line 18, `stories.ts` line 136, `primary-books.ts` line 51, and `../primary-advantage/prisma/schema.prisma` line 440.
+- Two more tables hold a uuid column named `article_id` with no foreign key: `user_word_records` and `user_sentence_records`. A row in either table names an article without a rule.
+- The target file `docs/content-plans/data/duplicates-levels-5-9.json` holds 229 groups. Each group holds `level`, `keep`, and `articles`. Each article entry holds `id`, `title`, and other legacy fields. Level 5 holds 50 groups with 92 articles, so 42 articles are not the keep. Levels 6 to 9 hold 179 groups with one article each, so they hold no article that is not the keep.
+- The old script `dashboard/scripts/delete-legacy-articles.ts` reads the legacy schema. It uses the table `article`, the table `user_lesson_progress`, the tables `assignments` and `article_activity_logs`, cuid text ids, the env var `LEGACY_DATABASE_URL`, and the file `docs/content-plans/data/duplicates-levels-1-4.json`. It exits 1 on the new schema. Its first error line reads `relation "article" does not exist`.
+- The old script refuses four cases: a package id, another level, an unapproved bank, and a table without the rule CASCADE. The package forms are `db.legacy.articleId`, `meta.replaces`, and `meta.printed.articleId`. The level column is `ra_level`. The unapproved bank rule skips with `--force`. It exits 2 for a usage error and 1 for a refusal.
+- The old script order is: one read-only transaction, the printed plan, the Cloud SQL backup, the content copy, one delete transaction, and one log line.
 
-## 3. Risk and review applicability
+## 3. The rules of the phase and where each one is proven
+
+| Plan rule (plan.md lines 805 to 818) | Where this strategy proves it |
+|---|---|
+| No production write before Daniel's deletion Task (807) | Section 4, Task 10.5 and Task 10.6, and the review scope in section 9. |
+| The dry run opens one read-only transaction and writes no row (808) | Row D10-1. |
+| The apply path takes a backup first, then writes a content copy, then deletes in one transaction (809) | Row D10-9. |
+| The copy and the delete log go to the `--out` folder; the script refuses a folder inside the repository (810) | Rows D10-9 and D10-10, and the CLI contract in section 5. |
+| The apply path refuses without `--approval-ref <Task id>` (811) | Row D10-8. |
+| The script reads `PRIMARY_V2_DATABASE_URL` through `dashboard/scripts/db/proxy-url.js`; no line prints the URL (812) | Rows D10-10 and D10-11, and the security row in section 4. |
+| The script reads the delete rules from `information_schema` and refuses a rule that is not CASCADE (813) | Row D10-7. Section 5 names the scope of the check. |
+| The refusals: a package id, a published article, a student row or a progress row, another level (814) | Rows D10-3, D10-4, D10-5, and D10-6. |
+| Every evidence file holds 0 hits of `postgres(ql)?://` and 0 Thai characters (815) | Row D10-11, the acceptance in section 9, and the rehearsal in section 10. |
+| Commit with explicit paths; never stage the forbidden files (816) | The acceptance in section 9. |
+| No pnpm and no `npm install` (817) | The gates in section 6. |
+| Mark the task `[~]` before a file outside `measure/` changes (818) | The gates in section 6, and the closed-file list in section 9. |
+
+Two rules need a scope, because the new schema differs from the legacy one.
+
+- Rule 813 (the delete rules). The check reads the rules of the tables that point at the four target tables. No foreign key points at them in the new schema, so the check finds no rule to refuse on the real database. The check must not read the rules of the tables that point at `articles`: four of those rules are not CASCADE, so that scope would refuse every target. The Red test proves the refusal with a fixture table.
+- Rule 814 (the refusals). The strategy adds one refusal. The script refuses a target article that holds a dependent row. The dependent tables are `lesson_progress`, `primary_lesson_attempts`, `user_word_records`, `user_sentence_records`, `assignments`, `story_assignments`, `primary_voice_sessions`, and `primary_book_lessons`. The schema gives the reason. The rule of `assignments.article_id` reads NO ACTION in the new schema. The old script deleted the article row and let the rule CASCADE remove the assignments. The new script refuses that article and prints the count per table. The dry run shows every refusal, so the PM sees the count before any deletion.
+
+The old script also refused a level whose bank has an unapproved package. The rules of this phase do not name that refusal, so the new script does not refuse it. The dry run prints the packages that use a target id, and Task 10.4 reads that list.
+
+## 4. Risk and review applicability
 
 | Scope | Risk | Reason |
 |---|---|---|
@@ -1096,18 +1122,60 @@ Track: `primary_injector_20261001`. Phase 10 writes one script that deletes old 
 
 | Review | Applies? | Proof |
 |---|---|---|
-| Security review | Yes, narrow | The script reads one env var, never prints it, and never deletes a student row. |
+| Security review | Yes, narrow | The script reads one env var and never prints it. The refusal gates hold before any delete. The script never deletes a student answer row. |
 | UX/API review | Yes, narrow | The CLI contract holds the flags, the exit codes, and the output lines. |
 | Adversarial testing | Yes, through M10-1 to M10-12 | Each mutant must fail its named row. |
 | Browser review | No | This phase has no interface. |
 
-## 4. Fixtures, doubles, and proof classes
+## 5. Contract and architecture guardrails
 
-- The tests run on PGlite with `dashboard/lib/inject/rehearsal-schema.sql`. The fixture holds the tables `articles`, the four child tables, and the three link tables.
-- The fixture seeds articles at one level, articles at another level, published articles, articles with student rows, and articles with progress rows. It seeds question rows, flashcard rows, and student answer rows.
-- The tests write ASCII package files in a temporary folder. The files hold `db.new.articleId` and `meta.replaces` values.
+- The script targets the new schema. The article table is `articles` with a uuid id. The child tables are `multiple_choice_questions`, `short_answer_questions`, `long_answer_questions`, and `sentencs_and_words_for_flashcard`.
+- The script is one new file: `dashboard/scripts/delete-new-articles.ts`. It exports `parseDeleteArgs` and `main`. It changes no other script, no package, and no injector file.
+- The database work sits in a function that takes a `Queryable`, the type of `dashboard/lib/inject/run.ts`. The CLI `main` connects with `pg`. The PGlite test calls the database function with a PGlite session.
+- The dry run opens one read-only transaction (`BEGIN READ ONLY` then `ROLLBACK`) and writes no row. It prints the plan: each target class, its article uuid, and its labeled row count.
+- The apply path takes a Cloud SQL backup first (`gcloud sql backups create`, then it waits for the backup to finish). Then it writes a content copy of the rows to the `--out` folder. Then it deletes in one transaction.
+- The copy and the delete log go to the `--out` folder that the caller names. The script refuses a folder inside the repository.
+- The apply path refuses without `--approval-ref <Task id>`. The value names Daniel's deletion Task.
+- The script reads `PRIMARY_V2_DATABASE_URL` and rewrites it through `dashboard/scripts/db/proxy-url.js`. No line prints the URL.
+- The script reads the delete rules from `information_schema` for the tables that point at the four target tables. It refuses a rule that is not CASCADE.
+- The script reads the dependent tables from `information_schema`: the tables with a foreign key to `articles`, and the tables with a uuid column named `article_id`. It counts the rows of the target article in each of them. A table with a row makes the script refuse that article.
+- The script refuses an id that a package uses. The four forms are `db.new.articleId`, `meta.replaces`, `db.legacy.articleId`, and `meta.printed.articleId`.
+- The script refuses an article with `articles.is_published = true`.
+- The script refuses an article that holds a dependent row. The dependent tables are `lesson_progress`, `primary_lesson_attempts`, `user_word_records`, `user_sentence_records`, `assignments`, `story_assignments`, `primary_voice_sessions`, and `primary_book_lessons`. The dry run prints the count per table.
+- The script refuses an article whose `articles.level` differs from the level of its group.
+- The script never deletes a `student_answers` row, a `user_activity` row, or a `mastery_evidence` row. The `question_id` of a student answer stays a text value with no foreign key.
+- The script reads its targets at run time. The target file gives the articles, the packages give the ids that the current lesson uses, and the database gives the rows. It holds no hard-coded article id and no hard-coded row count. A count of 0 for a class is a valid result.
+- Each run writes one log line. The apply appends one line to `delete-log.jsonl` in the out folder. The dry run writes no file.
+- No line of the script or of the test holds a database URL, a password, or lesson text.
+
+### The CLI contract
+
+- `--apply` runs the delete path. Without the flag the script runs the dry run.
+- `--approval-ref <Task id>` is required for `--apply`. A missing or empty value refuses with exit code 1.
+- `--out <folder>` names the folder of the content copy and of the delete log. The apply path refuses a folder inside the repository.
+- `--targets <file>` names the target file. The default is `docs/content-plans/data/duplicates-levels-5-9.json`.
+- `--packages <dir>` names the package folder. The default is `content/primary`.
+- `--db-env <NAME>` names the env var with the URL. The default is `PRIMARY_V2_DATABASE_URL`.
+- `--no-backup` skips the Cloud SQL backup. Only a local copy run uses it. The production run does not use it.
+- The exit code is 0 when the run ends as planned, 1 when the script refuses, and 2 for a usage error. The old script uses the same three codes.
+- Each printed line holds labels, counts, and uuids only.
+- The backup step takes an optional runner, the type `Runner` of `dashboard/lib/inject/gcloud.ts`. The Red test injects a runner that records the call.
+
+## 6. Fixtures, doubles, and proof classes
+
+- The tests run on PGlite with `dashboard/lib/inject/rehearsal-schema.sql`. The file holds `users`, `articles`, the four child tables, `primary_legacy_id_map`, and the three link tables.
+- The Red test adds the tables that it seeds. The rehearsal fixture holds no student table, and the script reads the list of dependent tables from the catalog, so the test needs no other table of the new schema:
+  - `student_answers` with a text `question_id` and no foreign key, the real shape.
+  - `lesson_progress` with a uuid `article_id` and the rule CASCADE.
+  - `primary_lesson_attempts` with a uuid `article_id` and the rule CASCADE.
+  - `assignments` with a uuid `article_id` and no `ON DELETE` clause, the real shape. Its rule reads NO ACTION.
+- The Red test adds one fixture-only table for row D10-7: a table with a foreign key to `multiple_choice_questions` and no `ON DELETE` clause. Its rule reads NO ACTION. This table exists only in the test. The new schema holds no foreign key to the four target tables.
+- The fixture seeds articles at one level, articles at another level, a published article, articles with a dependent row, question rows, flashcard rows, and student answer rows. The dependent row sits in `lesson_progress`, in `primary_lesson_attempts`, and in `assignments`, in three separate target articles.
+- The tests write ASCII package files in a temporary folder and pass that folder with `--packages`. The files hold `db.new.articleId`, `meta.replaces`, `db.legacy.articleId`, and `meta.printed.articleId` values.
+- The tests write an ASCII target file in a temporary folder and pass it with `--targets`. The file holds the `groups` shape: `level`, `keep`, and `articles` with `id` and `title`.
+- The tests write the out folder in a temporary folder outside the repository. One case names a folder inside the repository and expects a refusal.
 - No test reads real packages, `content/primary`, `docs/content-plans/data/`, the shared fixture, or `checks.ts`.
-- The tests call the real script functions. No mock replaces the database or the filesystem.
+- The PGlite session is the database for the plan and for the delete. The `pg` module is mocked only in the CLI test, to prove that a usage error and a missing `--approval-ref` make no connection. No mock replaces the PGlite database or the filesystem.
 - Targeted Red and Green command:
 
 ```bash
@@ -1122,7 +1190,7 @@ PROJECT_LINT='cd dashboard && npx eslint scripts/delete-new-articles.ts __tests_
 PROJECT_CHECKS='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && npx tsc --noEmit"'
 ```
 
-Every Vitest and tsc command runs through one `heavy-run.sh`. Accept an aggregate failure as pre-existing only when the same test name fails at the immutable `phase_base_sha` in a clean archive copy.
+Every Vitest and tsc command runs through one `heavy-run.sh`. No command runs pnpm or `npm install`. Accept an aggregate failure as pre-existing only when the same test name fails at the immutable `phase_base_sha` in a clean archive copy.
 
 | Proof kind | What it proves | What it does not prove |
 |---|---|---|
@@ -1131,34 +1199,34 @@ Every Vitest and tsc command runs through one `heavy-run.sh`. Accept an aggregat
 | Static architecture checks | Closed files, the closed file list of this phase, and no forbidden write. | Runtime output. |
 | Deferred live behavior | The production deletion runs only after Daniel's deletion Task and a backup. | Not part of this phase. |
 
-## 5. Rows, Red and Green gates, and mutants
+## 7. Rows, Red and Green gates, and mutants
 
-Each row has a falsification condition. A missing test, a skipped test, or a test that passes against the current code fails Red.
+Each row names a falsification condition. A missing test, a skipped test, or a test that passes against the current code fails Red.
 
-| Row | Kind | Proof and falsification |
-|---|---|---|
-| D10-1 | RED | The dry run opens one read-only transaction and writes no row. A second run prints the same plan. Fails on a written row or a different plan. Mutant M10-1. |
-| D10-2 | RED | The plan lists each target class, its article uuid, and its row count. Fails on a missing class, a missing count, or a missing uuid. Mutant M10-2. |
-| D10-3 | RED | The script refuses an id that a package uses through `db.new.articleId` or `meta.replaces`. Fails when the script plans or deletes that id. Mutant M10-3. |
-| D10-4 | RED | The script refuses an article with `is_published = true` in the new schema. Fails when the script plans or deletes that article. Mutant M10-4. |
-| D10-5 | RED | The script refuses an article with a student row or a progress row. It never deletes a student answer row. Fails when the script plans that article or deletes a student row. Mutant M10-5. |
-| D10-6 | RED | The script refuses an article at another level. Fails when the script plans that article. Mutant M10-6. |
-| D10-7 | RED | The script reads the delete rules from `information_schema` on the new schema and refuses a rule that is not CASCADE. Fails when it plans a delete under such a rule. Mutant M10-7. |
-| D10-8 | RED | `--apply` refuses without `--approval-ref <Task id>`. Fails when it deletes without that value. Mutant M10-8. |
-| D10-9 | RED | The apply path takes the backup first, writes the content copy, then deletes in one transaction. A failed delete leaves every row in place. Fails on a missing step or a partial delete. Mutant M10-9. |
-| D10-10 | RED | Each run writes one log line. The apply appends one line to `delete-log.jsonl` in the out folder. Fails on a missing line or on a line that holds a URL or lesson text. Mutant M10-10. |
-| D10-11 | RED | No line of the script or of the test holds a database URL, a password, or lesson text. Fails on any hit. Mutant M10-11. |
-| D10-12 | RED | The delete touches only the rows of the plan. The count of deleted rows equals the count of the plan. Fails when a row outside the plan goes. Mutant M10-12. |
+| Row | Kind | Proof | Falsification | Mutant |
+|---|---|---|---|---|
+| D10-1 | RED | The dry run opens one read-only transaction and writes no row. A second run prints the same plan. | Fails on a written row or on a different plan. | M10-1 |
+| D10-2 | RED | The plan prints each target class, its article uuid, and its labeled row count. The four classes are `multiple_choice_questions`, `short_answer_questions`, `long_answer_questions`, and `sentencs_and_words_for_flashcard`. | Fails on a missing class, a missing count, a missing uuid, or an unlabeled count. | M10-2 |
+| D10-3 | RED | The script refuses an id that a package uses. The four forms are `db.new.articleId`, `meta.replaces`, `db.legacy.articleId`, and `meta.printed.articleId`. | Fails when the script plans or deletes that id. | M10-3 |
+| D10-4 | RED | The script refuses an article with `articles.is_published = true`. | Fails when the script plans or deletes that article. | M10-4 |
+| D10-5 | RED | The script refuses an article that holds a dependent row. The dependent tables are `lesson_progress`, `primary_lesson_attempts`, `user_word_records`, `user_sentence_records`, `assignments`, `story_assignments`, `primary_voice_sessions`, and `primary_book_lessons`. It never deletes a `student_answers` row. | Fails when the script plans that article, or when a student answer row goes. | M10-5 |
+| D10-6 | RED | The script refuses an article whose `articles.level` differs from the level of its group. | Fails when the script plans that article. | M10-6 |
+| D10-7 | RED | The script reads the delete rules from `information_schema` for the tables that point at the four target tables. It refuses a rule that is not CASCADE. | Fails when it plans a delete under such a rule. | M10-7 |
+| D10-8 | RED | `--apply` refuses without `--approval-ref <Task id>`. A missing or empty value refuses. | Fails when it deletes without that value. | M10-8 |
+| D10-9 | RED | The apply path takes the backup first, writes the content copy to `--out`, then deletes in one transaction. A failed delete leaves every row in place. | Fails on a missing step, a wrong order, or a partial delete. | M10-9 |
+| D10-10 | RED | The apply writes exactly one line to `delete-log.jsonl` in the out folder. The dry run writes no file. | Fails on a missing line, on a second line, or on a line that holds a URL or lesson text. | M10-10 |
+| D10-11 | RED | No line of the script or of the test holds a database URL, a password, or lesson text. | Fails on any hit. | M10-11 |
+| D10-12 | RED | The delete touches only the rows of the plan. The deleted row count equals the sum of the plan counts. Every other row keeps its count. | Fails when a row outside the plan goes, or when a count differs. | M10-12 |
 
-**Task 10.2 Red gate:** run the targeted command above. Require the intended rows to fail against the current code, zero skips, ESLint exit 0, and only `dashboard/__tests__/delete-new-articles.test.ts` added. **Task 10.3 Green gate:** require the targeted command, `REGRESSION_TESTS`, ESLint, and `PROJECT_CHECKS` to exit 0, with zero skips. **Closeout gate:** apply M10-1 to M10-12 in scratch copies; each mutant must fail the row listed below. Record each result in `green-10-3-mutants-<sha8>.txt`. A mutant that survives or fails another row only fails closeout.
+**Task 10.2 Red gate:** run the targeted command above. Require the intended rows to fail against the current code, zero skips, ESLint exit 0, and only `dashboard/__tests__/delete-new-articles.test.ts` added. **Task 10.3 Green gate:** require the targeted command, `REGRESSION_TESTS`, ESLint, and `PROJECT_CHECKS` to exit 0, with zero skips. **Closeout gate:** apply M10-1 to M10-12 in scratch copies. Each mutant must fail the row in the table below. A mutant that survives, or that fails another row only, fails the closeout. Record each result in `green-10-3-mutants-<sha8>.txt`.
 
 | Mutant | Change | Required failing row |
 |---|---|---|
 | M10-1 | The dry run opens a write transaction, or it writes a row. | D10-1 |
 | M10-2 | The plan drops a row class or a count. | D10-2 |
-| M10-3 | The package id check reads only `db.legacy`. | D10-3 |
+| M10-3 | The package id check drops `db.new.articleId` or `meta.replaces`. | D10-3 |
 | M10-4 | The published check is dropped. | D10-4 |
-| M10-5 | The student row check is dropped. | D10-5 |
+| M10-5 | The dependent row check is dropped. | D10-5 |
 | M10-6 | The level check is dropped. | D10-6 |
 | M10-7 | The delete rule check is dropped. | D10-7 |
 | M10-8 | The approval check is dropped. | D10-8 |
@@ -1167,35 +1235,65 @@ Each row has a falsification condition. A missing test, a skipped test, or a tes
 | M10-11 | The script prints the URL or the lesson text. | D10-11 |
 | M10-12 | The delete uses a wider condition than the plan. | D10-12 |
 
-## 6. Review, acceptance, and the intentionally red aggregate suite
+## 8. The count question (read only)
+
+- The question: how many old question rows and flashcard rows remain after the injector's `deleteOthersNewSql`?
+- The answer comes from a read-only query. It is not a number in the script, in the test, or in this part.
+- The Red role and the Green role do not need the number. Their tests seed their own rows.
+- The script reads its targets at run time. It holds no hard-coded id and no hard-coded count. A dry run on any database prints the counts of that database.
+- The last recorded figures: before the level 9 write, the 49 level 9 keep articles held mcq 490, saq 245, and laq 243 old question rows. Evidence: `measure/runs/primary_injector_20261001/prod-count-l9-20261211.txt`, line 15. After the level 5 write on the real copy, the 50 keep articles held 0 old child rows, and the 42 untouched old articles still held their old rows. Evidence: `measure/runs/primary_injector_20261001/rehearsal-real-copy-20261210.txt`, step 6.
+- The injector already deletes, in each write transaction, the rows of a rebuilt article that the package does not have. A count of 0 for a class is a valid result and never a reason to fail.
+- Task 10.5 records the labeled counts of the copy before and after the apply. Task 10.6 records the counts of the dry run on production, before Daniel's Task runs.
+
+## 9. Review, acceptance, and the intentionally red aggregate suite
 
 - Task 10.4 reviews the head after Task 10.3, by a family other than Red and Green. It reads the diff, the test file, and the mutant file. Only a wrong deleted row blocks. Such a finding names a deleted row outside the plan, a refused row inside the plan, or a student row that goes. It also names a delete without a backup. Other findings go to `measure/tech-debt.md`.
 - The acceptance runs the targeted test, `REGRESSION_TESTS`, `PROJECT_TESTS`, ESLint, and `PROJECT_CHECKS`. The phase diff holds only `dashboard/scripts/delete-new-articles.ts`, `dashboard/__tests__/delete-new-articles.test.ts`, and the Measure files of this track. The test file holds zero Thai characters and zero `measure/tracks` references.
-- Between Red and Green, only the targeted command runs. The failure is intentional. At acceptance and closeout, the aggregate suite must pass except exact failures proven at the immutable `phase_base_sha`.
+- The acceptance checks the changed files for 0 hits of `postgres(ql)?://` and for 0 Thai characters.
+- The acceptance checks the commit history of the phase. Every commit names its paths, and no commit holds `git add -A`, an amend, a reset, a revert, or a stash. No commit stages `video/**`, `dashboard/raw.json`, `dashboard/AGENTS.md`, or the `measure/runs/` files of another track.
+- Between Red and Green, only the targeted command runs. The failure is intentional. At acceptance and at closeout, the aggregate suite must pass except exact failures proven at the immutable `phase_base_sha`.
+- A task that changes a file outside `measure/` is marked `[~]` in `plan.md` before the change.
 
-## 7. The copy rehearsal (Task 10.5)
+## 10. The copy rehearsal (Task 10.5)
 
 - The PM runs the Cloud SQL export of `primary_v2` and gives a fresh copy. The request is `PM, deferred:advantage-pr`.
 - The orchestrator restores the copy in a local PostgreSQL 17 container on 127.0.0.1. The export file stays outside the repository.
-- The dry run runs first. It must exit 0 and print the plan with labeled counts.
+- The dry run runs first. It must exit 0 and print the plan with labeled counts. It runs with `--no-backup` and without `--apply`.
 - The apply runs on the copy only. It names the Task of this phase as `--approval-ref`. It never points at production.
-- The checks after the apply: the target rows are 0; every other row keeps its count; each refused article keeps its rows; the student answer rows keep their count; the log holds one line per run; the out folder holds the content copy; `git status --porcelain -- content` prints 0 lines; 0 hits of `postgres(ql)?://`; 0 Thai characters.
+- The checks after the apply: the target rows are 0; every other row keeps its count; each refused article keeps its rows; the student answer rows keep their count. The log holds one line per run, and the out folder holds the content copy. `git status --porcelain -- content` prints 0 lines. The file holds 0 hits of `postgres(ql)?://` and 0 Thai characters.
+- The rehearsal also proves the scope of the delete-rule check. The script does not refuse because of `assignments`, `primary_voice_sessions`, `story_assignments`, or `primary_book_lessons`. It refuses the article that holds a dependent row instead.
 - The expected counts go on the plan line of Task 10.5. The rehearsal proves the script on the real schema. It does not prove the production delete.
 
-## 8. Anti-pattern coverage and falsification
+## 11. Anti-pattern coverage and falsification
+
+`measure/anti-patterns.md` holds A1 to A10. A1 and A8 are retired. The file holds no A11 entry.
 
 | Class | Phase 10 defense and falsification |
 |---|---|
 | A1 | Retired. This phase adds no marker parser. Falsified if a future parser lacks explicit marker cases. |
 | A2 | No consent-based publication occurs. Falsified if scope adds publication without consent or anonymization proof. |
-| A3 | The rehearsal records labeled counts per row class and a total. Falsified if an unlabeled count passes. |
-| A4 | Red requires intended failures and zero skips. The apply path needs a fixture with target rows. Falsified if an empty fixture passes as a delete proof. |
+| A3 | The rehearsal records labeled counts per row class and a total. The plan prints labeled counts. Falsified if an unlabeled count passes. |
+| A4 | Red requires the intended failures and zero skips. The apply path needs a fixture that holds target rows. Falsified if an empty fixture passes as a delete proof. |
 | A5 | Plan claims require captured command evidence. Falsified by a success claim whose cited command fails. |
 | A6 | The production deletion stays behind Daniel's deletion Task. Falsified by a completion claim before that Task. |
-| A7 | Scans match exact paths, keys, and URL patterns. No broad English-word filter. Falsified if a required hit disappears under a word filter. |
+| A7 | The scans match exact paths, keys, and URL patterns. No broad English-word filter. Falsified if a required hit disappears under a word filter. |
 | A8 | Retired. No marker parser is added. Falsified if a future parser lacks explicit marker cases. |
 | A9 | Acceptance checks the test file for `measure/tracks` references and requires zero hits. Falsified by any hit. |
 | A10 | No generated facts change. Falsified if the phase changes generated facts without a refresh hook. |
-| A11 | The PGlite rows prove the script on the fixture schema. The copy rehearsal proves the script on the real schema. Falsified if synthetic proof is reported as real-schema proof. |
+
+Project note, outside the catalog: the PGlite rows prove the script on the fixture schema, and the copy rehearsal proves the script on the real schema. Falsified if synthetic proof is reported as real-schema proof.
+
+## 12. Correction record
+
+The drafted Phase 10 part of 2026-12-12 was confirmed and corrected on 2026-12-12.
+
+- F1. The drafted part named no table for a student row or a progress row, and its fixture said the rehearsal schema holds student rows. The rehearsal schema holds no student table. The dependent tables of the new schema are `lesson_progress`, `primary_lesson_attempts`, `user_word_records`, `user_sentence_records`, `assignments`, `story_assignments`, `primary_voice_sessions`, and `primary_book_lessons`. The student answer table is `student_answers`, with a text `question_id` and no foreign key. The Red test adds the tables that it seeds. Section 6 and row D10-5 now name them.
+- F2. The drafted part did not name the scope of the delete-rule check. The scope is the tables that point at the four target tables. The scope of the tables that point at `articles` would refuse every target, because the rules of `assignments`, `primary_voice_sessions`, `story_assignments`, and `primary_book_lessons` read NO ACTION. Row D10-7 and section 5 now name the scope.
+- F3. The drafted part did not name the column of the level check. The column is `articles.level`. The injector writes it from the package level. Row D10-6 now names it.
+- F4. The drafted part did not say how the script reads its targets. The script reads the target file, the packages, and the database at run time. It holds no hard-coded id and no hard-coded count. Section 5 and section 8 now say so.
+- F5. The drafted part named an A11 row. The catalog holds no A11 entry. Its content stays as a project note in section 11.
+- F6. The drafted part did not name the CLI flags for the target file, the package folder, the env var, and the local copy. Section 5 now names them, with the exit codes.
+- F7. The drafted part did not say which files the script and the test may change. Section 9 names the closed files of the phase.
+- F8. The drafted part did not name the rule that the script reads the dependent tables from the catalog. Section 5 now names that read, so the refusal covers every table of the new schema that names an article.
 
 **Phase 10 record:** the deletion stays behind Daniel's gate. Task 10.5 runs on a copy only. Task 10.6 names Daniel's Task id as `--approval-ref`.

@@ -1,0 +1,51 @@
+Measure strategy log: Primary injector Phase 10
+
+Role: measure-strategy
+Run id: 10296
+Base observed before edits: 8ab52129
+Strategy content commit: the commit that carries this log
+Log commit: committed with this strategy refresh
+Files:
+- measure/tracks/primary_injector_20261001/test-strategy.md
+- measure/tracks/primary_injector_20261001/plan.md
+- measure/runs/primary_injector_20261001/strategy-p10-8ab52129.log
+
+What the role did:
+- Read the drafted Phase 10 part of test-strategy.md and the Phase 10 section of plan.md.
+- Read the real new schema: dashboard/lib/inject/rehearsal-schema.sql, dashboard/lib/inject/new-db.ts (deleteOthersNewSql at lines 269 to 271, the level columns at lines 130 and 142, the published columns at lines 139 to 142), dashboard/scripts/delete-legacy-articles.ts, and the structure of docs/content-plans/data/duplicates-levels-5-9.json (structure only, 0 Thai characters).
+- Read the monorepo schema for the student tables and the foreign keys that point at articles.
+- Confirmed the drafted part and corrected it. The corrections F1 to F8 in one line: F1 the drafted part named no table for a student row or a progress row and the fixture has no student table, so the part now names the dependent tables of the new schema (lesson_progress, primary_lesson_attempts, user_word_records, user_sentence_records, assignments, story_assignments, primary_voice_sessions, primary_book_lessons) and the student answer table student_answers; F2 the drafted part gave no scope for the delete-rule check, so the part now scopes it to the tables that point at the four target tables, because the rules of assignments, primary_voice_sessions, story_assignments, and primary_book_lessons read NO ACTION and would refuse every target; F3 the drafted part gave no column for the level check, so the part now names articles.level; F4 the drafted part did not say how the script reads its targets, so the part now states that the script reads the target file, the packages, and the database at run time with no hard-coded id and no hard-coded count; F5 the drafted part named an A11 class that measure/anti-patterns.md does not hold, so the content moved to a labeled project note; F6 the drafted part named no CLI flags, so the part now names --apply, --approval-ref, --out, --targets, --packages, --db-env, --no-backup, and the exit codes 0, 1, and 2; F7 the drafted part named no closed files, so the part now names the two files of the phase and the Measure files of the track; F8 the drafted part did not say that the script reads the dependent tables from the catalog, so the part now names that read.
+
+Contract checks:
+- Every row D10-1 to D10-12 names a falsification condition. A script check found 12 rows and 12 mutants, each mutant naming one row, each row named by one mutant, and no duplicate target.
+- The part states each rule of the phase (plan.md lines 805 to 818) in a table that names the proving row or section.
+- The part states risk high for the phase contract. Security review applies (the secret and the refusal gates). UX/API review applies to the CLI contract (flags, exit codes, output lines). Adversarial testing applies through M10-1 to M10-12. Browser review does not apply.
+- The part states the capture point: the orchestrator takes phase_base_sha right after this strategy commit and before Task 10.2. The part names no SHA.
+- The count question is stated as a read-only count. The Red and Green roles do not need it. The script reads its targets at run time.
+
+Validation:
+- The changed files hold 0 Thai characters (U+0E00 to U+0E7F).
+- The changed files hold 0 hits of the URL pattern.
+- git diff --check passes for the changed files.
+- No Vitest or tsc command ran because this role changed Measure documents only.
+- Every table and column name in the part was checked against the rehearsal schema, the monorepo schema, and the legacy Prisma schema.
+
+Graph probe:
+- graph.db is dated 2026-11-30. repo-graph stats and repo-graph files work. repo-graph search and repo-graph inspect fail with "no such column: documentation". The graph is stale, so the facts came from the source files.
+
+PM questions: none. Phase 10 needs no product decision. The refusal on a dependent row and the scope of the delete-rule check follow from the schema, and the strategy states both.
+
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: pass
+run_id: 10296
+track: primary_injector_20261001
+phase: Phase 10: Deletion script for the new schema
+role_base_sha: 8ab52129
+commits: the strategy commit that carries this log
+tests_run: documentation assertions, a row and mutant mapping check, and git diff --check; Vitest and tsc not run because no code or test files changed
+files_changed: measure/tracks/primary_injector_20261001/test-strategy.md; measure/tracks/primary_injector_20261001/plan.md; measure/runs/primary_injector_20261001/strategy-p10-8ab52129.log
+plan_updates: Task 10.1 flipped to [x] with its evidence; the Phase 10 plan section stays unchanged
+known_failures: repo-graph search and repo-graph inspect fail on a stale graph.db with "no such column: documentation"; the file list command works
+handoff: after the strategy commit, the orchestrator captures phase_base_sha with git rev-parse HEAD immediately and before Task 10.2, then starts the Red role on RED_TEST_COMMAND
+END_MEASURE_AGENT_RESULT
