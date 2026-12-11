@@ -1,0 +1,36 @@
+# Green · P5 L9 tags · primary_injector (route opencode-go/muse-spark-1.3-contributor#high, run_id 10280)
+
+role_base_sha: 39bc5dd8698eb84360fcb8a0d03a038266f6a5f0
+Task: export tags.json with the level 9 db.new ids. Export only: no database access, no injector, no verify, no publish, no lesson file change.
+
+## Steps
+1. Thai filter first: the pre-check script reads only the `db.new.articleId` field of each level 9 package file and prints counts only (no text, no `th` keys). Output: L9_PACKAGES=150 WITH_DB_NEW=150 BAD_OR_MISSING=0 UNIQUE_IDS=150. Thai scan of the script output: 0.
+2. Copied the committed content/primary/tags.json to /tmp/opencode/tags-pre-l9.json. sha256 before: 1bd6e35da95da96a52192381a7601182347bff1dbf887cf79f851d1d8f4bea75.
+3. From dashboard/ inside heavy-run.sh: npx tsx scripts/export-tags.ts (MASTERY_VOCAB_GRAPH and MASTERY_GSE_GRAPH unset). Output: 800 packages (250 injected), 300 objectives in the key. EXPORT_EXIT=0. sha256 after: 50175a0c7cc02d9a481fee6290e1dc2f80c101fec4c8459614784a151610ce9a.
+4. Wrote measure/runs/primary_injector_20261001/check-tags-l9.mjs. Run: TAGS_CHECK=PASS, CHECK_EXIT=0. Every number matched: LEVEL9_WITH_NEW=150; unique article ids 150; maps mcq 1500, saq 750, laq 750; books adventure-9.1:14 adventure-9.2:14 adventure-9.3:14 bank-9:108; 150 article ids equal the package db.new articleId; level 5 (50), level 6 (100), level 7 (100), level 8 (150) byte-equal with their new block; other 250 byte-equal, no new block; ENTRIES_WITH_NEW a=400 b=550.
+5. Evidence file: measure/runs/primary_injector_20261001/tags-export-l9-20261212.txt. THAI_CHARS_TOTAL=0, POSTGRES_URL_HITS=0.
+6. Plan: one tags-export line added under the level 9 pass E block. Markers [~] and [b] unchanged. No [x] flip.
+
+## Commits
+- Commit 1: d619e0db1d5a0e65ddbddf4e973b039c8d62fd29 "measure(green): level 9 tags.json exported from primary_v2 (track_id: primary_injector_20261001)" (tags.json, check-tags-l9.mjs, evidence file, plan block).
+- Commit 2: 1f07626c1b474b9fca989e5409a573c637806e51 "measure(plan): tags export level 9 commit sha on the plan line (track_id: primary_injector_20261001)".
+- Commit 3: this log.
+- Push: git push origin master, no force; result in the final reply.
+
+## MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track_id: primary_injector_20261001
+phase: P5
+step: tags-l9
+run_id: 10280
+role_base_sha: 39bc5dd8698eb84360fcb8a0d03a038266f6a5f0
+phase_base_sha: not given in the brief
+summary: The tags.json export ran under heavy-run and exits 0 with 800 packages. 550 entries hold a new block (50 + 100 + 100 + 150 + 150). The 150 level 9 entries hold unique valid UUID article ids equal to the package db.new ids and maps mcq 1500, saq 750, laq 750. All other entries are byte-equal to before; only generatedAt moved. TAGS_CHECK=PASS.
+commits: d619e0db1d5a0e65ddbddf4e973b039c8d62fd29, 1f07626c1b474b9fca989e5409a573c637806e51, log commit
+plan_updates: one tags-export line under the level 9 pass E block. Markers unchanged; no [x] flip.
+new_files: measure/runs/primary_injector_20261001/check-tags-l9.mjs, measure/runs/primary_injector_20261001/tags-export-l9-20261212.txt, measure/runs/primary_injector_20261001/jr-green-p5-tags-l9-39bc5dd8.log
+tests_run: no vitest run (no code changed). The export and the check script are the gate; both exit 0.
+faults: none.
+handoff: tags.json carries the level 5 to level 9 new blocks. The level 9 publish step waits on the PM.
+END_MEASURE_AGENT_RESULT
