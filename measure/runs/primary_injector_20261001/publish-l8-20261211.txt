@@ -1,0 +1,90 @@
+# Level 8 publish, new database (primary_v2), 2026-12-11 (track primary_injector_20261001)
+
+Session: Green, Task 7.9 (publish). Authority: PM order 2026-12-11 20:32 on Daniel's "All ok" (Task dTdsX0VVVU5vdUNKaHZqbA). The monorepo linked level 8 150/150 at b700ddb78.
+Scope: 150 packages of level 8 (content/primary/adventure-8.1 14, content/primary/adventure-8.2 14, content/primary/adventure-8.3 14, content/primary/bank-8 108). Publish only: no lesson file was written, the injector was not run, `tags.json` was not exported, and level 9 was not touched.
+Thai filter: the package read ran through the filter before any value was used. It dropped 6053 `th` keys and 35926 Thai characters, and its output held 0 Thai characters. Every count output below ran through the same filter (`THAI_LINES_DROPPED=0`). No URL and no secret is written.
+Note: the `db.new.articleId` of the 150 packages is the requested set. The ids come from the package files, not from an inject log.
+
+## Read-only preflight, immediately before the write (counts only)
+
+```
+=== PRE_WRITE_PREFLIGHT ===  (requested|linked|staged|published)
+150|150|150|0
+=== PRE_WRITE_FOUND ===  (articles found for the requested ids)
+150
+=== PRE_WRITE_COUNTS ===  (articles_total|published_all|published_others|published_l8)
+846|535|535|0
+=== PRE_WRITE_PUBLISHED_FLAG ===  (articles with is_published = true)
+667
+```
+
+The four-figure line is requested|existing|linked|already-published in the PM wording: 150 requested, 150 found (existing), 150 linked in all three link sets, 0 already published. published_all counts the articles with `is_published = true` and `is_draft = false`; published_others is that count without the 150 requested articles; published_l8 is the published count of the 150 requested articles. The 150 articles were staged (`is_published = false`, `is_draft = true`), so the stop condition was clear: linked 150 of 150, published 0 of 150.
+
+## The count reconciliation, before the write (read-only, counts only)
+
+The preflight published_all is 535, not the 563 of the level 7 publish. A read-only query proved the 28-article gap before any write.
+
+```
+=== RECON_PUBLISHED_TOTAL ===  (is_published=true and is_draft=false)
+535
+=== RECON_PUBLISHED_FLAG ===  (is_published=true)
+667
+=== RECON_ARTICLES_TOTAL ===
+846
+=== RECON_L8_REQUESTED_STATE ===  (published|not_published|staged|found)
+0|150|150|150
+=== RECON_L9A_STATE ===  (published|not_published|staged|found)
+0|28|28|28
+=== RECON_L7_STATE ===  (published|not_published|staged|found)
+100|0|0|100
+=== RECON_L6_STATE ===  (published|not_published|staged|found)
+100|0|0|100
+=== RECON_DERIVED_PREV ===  (published_all plus the staged level 9 pass A set)
+563
+```
+
+The 28 level 9 pass A articles (adventure-9.1 l01-l14, adventure-9.2 l01-l14) all hold `is_published = false` and `is_draft = true`. The level 9 pass A staged them unpublished on 2026-12-11, after the level 7 publish. That is the Phase 7 rule, so 563 minus 28 gives 535 published articles and 695 minus 28 gives 667 articles with `is_published = true`. The 150 level 8 requested articles are all staged unpublished (0 published). The 100 level 6 articles and the 100 level 7 articles keep their published state. The article total stays 846. The gap is documented Phase 7 behaviour, not a fault.
+
+## The backup before the write
+
+```
+gcloud sql backups create --instance cloud-sql --project reading-advantage --description "publish level 8 2026-12-11"
+BACKUP_ID=1796997576403
+BACKUP_STATUS=SUCCESSFUL
+BACKUP_EXIT=0
+```
+
+## The run
+
+One command, one transaction inside `publishNewLessons`. The 150 package paths were written out one by one; the shell expanded no glob. The database URL was read inside the command through `scripts/db/proxy-url.js` and was never printed. The run went through `heavy-run.sh` this time, as the PM ordered, unlike the level 7 publish.
+
+```
+PUBLISH_FILES=150
+PUBLISH requested=150 linked=150 published=150 blocked=0
+PUBLISH_VERIFY requested=150 published=150 blocked=0
+PUBLISH_EXIT=0
+HEAVY_EXIT=0
+```
+
+Command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash /tmp/opencode/l8-publish/l8-publish.sh'`. The write finished in under a minute, far under the 5400 s limit, so no 5-minute status line was needed. The run was not repeated, because the publish step allows one run.
+
+## Read-only counts after the write (counts only)
+
+```
+=== POST_WRITE_PREFLIGHT ===  (requested|linked|staged|published)
+150|150|0|150
+=== POST_WRITE_FOUND ===  (articles found for the requested ids)
+150
+=== POST_WRITE_COUNTS ===  (articles_total|published_all|published_others|published_l8)
+846|685|535|150
+=== POST_WRITE_PUBLISHED_FLAG ===  (articles with is_published = true)
+817
+```
+
+published_all rose by exactly 150 (535 to 685). The published count of the other 696 articles stayed 535. The 150 level 8 articles hold `is_published = true` and `is_draft = false`. The article total stayed 846. The run wrote the two publication columns of the 150 articles and no other row.
+
+## The targeted gate
+
+Command: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/publish-run.test.ts'`
+
+Result: exit 0; 1 file, 14 tests, 14 passed, 0 skipped. The command ran before the write and again after it.
