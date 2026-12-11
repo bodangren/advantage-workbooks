@@ -343,7 +343,7 @@ The orchestrator runs `PROJECT_TESTS` once at `phase_base_sha` in a `git archive
     - Scope check: no lesson file changed, the injector was not run, `tags.json` was not exported, and no other level was touched.
     - The publish command ran inside `heavy-run.sh` in a background driver, as ordered. The write finished in about two minutes, far under the 5400 s limit, and the counts after the write prove the result. The command was not repeated, because the publish step allows one run.
     - Evidence: measure/runs/primary_injector_20261001/publish-l9-20261212.txt; log measure/runs/primary_injector_20261001/jr-green-p7-publish-l9-5c9d86db.log.
-    - Commit: <sha of the level 9 publish commit>.
+    - Commit: 70a4d313d3832234bb05798f6cb3a9b64642166a.
     - The task stays `[~]`: level 9 is published; the track closes out later (PM).
   - Count 2026-12-11 level 9 (PM, read-only):
     - student_answers.question_id 0; user_activity.details 0; primary_lesson_attempts.activities 0; mastery_evidence.source_id 0; TOTAL 0.
@@ -531,7 +531,7 @@ Phase 7 implements the 2026-12-09 decisions. It does not approve content, write 
   - Level 6 published 100/100 on 2026-12-11; commit 170772a8. Levels 7 to 9 wait.
   - Level 7 published 100/100 on 2026-12-11; commit 4a789a9. Levels 8 to 9 wait.
   - Level 8 published 150/150 on 2026-12-11; commit aad748b2. Level 9 waits.
-  - Level 9 published 150/150 on 2026-12-12; commit <sha of the level 9 publish commit>. All levels published.
+  - Level 9 published 150/150 on 2026-12-12; commit 70a4d313. All levels published.
 - Re-run Tasks 5.8 and 5.9 after the implementation. Task 5.8 keeps its established `SUMMARY` line unchanged in new evidence `inject-dry-run-new-levels-5-9-p7-<yyyymmdd>.txt`. Task 5.9 keeps its existing four evidence lines unchanged in new evidence `rehearsal-new-levels-5-9-p7-<yyyymmdd>.txt`; it adds `PRESERVED replaced=229 sub_genre=229 words=229 topic=229 author_id=229 is_public=229 staged_unpublished=229` and `PUBLISH requested=550 linked=550 published=550 blocked=0`. The prior Task 5.9 evidence is historical and does not pass Phase 7.
 
 **Tasks**
