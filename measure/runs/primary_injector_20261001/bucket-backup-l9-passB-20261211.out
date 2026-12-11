@@ -1,0 +1,32 @@
+Level 9 pass B bucket backup (track primary_injector_20261001), 2026-12-11.
+
+Method: bash /tmp/opencode/l9-passB/bucket-backup.sh.
+  It reads the old object names of the 36 packages (6 app objects per update lesson: 3 images, 3 audios).
+  It copies each object with `gcloud storage cp`, 3 attempts per object, 6 objects in parallel.
+  It prints COPIED, MISSING or FAILED for each object.
+
+Pre-write backup
+
+  BUCKET_BACKUP_START packages=36 objects_expected=126 prefix=backup/20261211-141830/
+  The prefix was made before the first write command of the pass, in the write session.
+
+In-write backups (the injector copies the 6 old objects of each update lesson, one prefix per update chunk)
+
+  backup/20261211-143723/  chunk c1  5 update lessons  30 objects
+  backup/20261211-145409/  chunk c2  5 update lessons  30 objects
+  backup/20261211-150835/  chunk c3  5 update lessons  30 objects
+  backup/20261211-152936/  chunk c4  5 update lessons  30 objects
+  backup/20261211-154815/  chunk c5  1 update lesson    6 objects
+  The chunks c6, c7 and c8 hold only insert lessons, so they copy no old object.
+
+Read-only re-check of this session (2026-12-11T16:52:30Z)
+
+  Command: `gcloud storage ls -r` on the bucket prefix `backup/20261211-<stamp>/`, one call per prefix, then a line count.
+  backup/20261211-141830/ objects=126
+  backup/20261211-143723/ objects=30
+  backup/20261211-145409/ objects=30
+  backup/20261211-150835/ objects=30
+  backup/20261211-152936/ objects=30
+  backup/20261211-154815/ objects=6
+  The pre-write prefix holds 126 objects, equal to the 21 update lessons x 6. The in-write prefixes hold 126 objects in total, also equal to 21 x 6.
+  Every update lesson therefore has a pre-write copy and an in-write copy of each of its 6 old objects.

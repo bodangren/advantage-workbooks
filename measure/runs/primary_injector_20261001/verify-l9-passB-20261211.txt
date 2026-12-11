@@ -1,0 +1,46 @@
+Level 9 pass B verify into the production new database (track primary_injector_20261001).
+
+Scope: 36 packages, content/primary/adventure-9.3 l01.json to l14.json and content/primary/bank-9 b001.json to b022.json.
+Target: new. The bucket check stays on (app files, public HTTP, Tutor clips).
+The verify is read-only. The URL is read inside the command, through dashboard/scripts/db/proxy-url.js. It is never printed, logged or written.
+
+Command form (from dashboard/):
+
+  PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/verify-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+
+Result: 36 of 36 packages match the production new database. differs=0. Every attempt file is kept.
+
+Attempt files
+
+  measure/runs/primary_injector_20261001/verify-l9-passB-<tag>-attempt<M>.txt
+  19 attempt files. 11 ended with VERIFY_EXIT=0 and 8 with VERIFY_EXIT=1. No attempt file holds a difference line or a "not injected" line.
+
+Batch results
+
+  Strategy: 9 batches of 4 files, at most 3 attempts each. A batch that used its 3 attempts with 0 differences ran again as two batches of 2.
+    b1 (adventure-9.3 l01-l04) attempt 1 exit 0, 4/4
+    b2 (adventure-9.3 l05-l08) attempts 1 to 3 exit 1 on `fetch failed` (1, 0, 0 matches; 0 differences), then split:
+      b2s1 (l05, l06) attempt 1 exit 0, 2/2
+      b2s2 (l07, l08) attempt 1 exit 0, 2/2
+    b3 (adventure-9.3 l09-l12) attempt 1 exit 1 (`fetch failed`, 2 matches), attempt 2 exit 1 (`fetch failed`, 0 matches), attempt 3 exit 0, 4/4
+    b4 (adventure-9.3 l13, l14, bank-9 b001, b002) attempts 1 to 3 exit 1 on `fetch failed` (0, 1, 3 matches; 0 differences), then split:
+      b4s1 (l13, l14) attempt 1 exit 0, 2/2
+      b4s2 (b001, b002) attempt 1 exit 0, 2/2
+    b5 (bank-9 b003-b006) attempt 1 exit 0, 4/4
+    b6 (bank-9 b007-b010) attempt 1 exit 0, 4/4
+    b7 (bank-9 b011-b014) attempt 1 exit 0, 4/4
+    b8 (bank-9 b015-b018) attempt 1 exit 0, 4/4
+    b9 (bank-9 b019-b022) attempt 1 exit 0, 4/4
+  Driver end line: VERIFY_DONE matches=36 differs=0.
+
+Tally (node, counts only)
+
+  ATTEMPT_FILES count=19
+  MATCHES distinct_lessons=36 total_match_lines=43 differs=0 not_injected=0
+  EXPECTED_LESSONS total=36 matched=36 missing=0
+  ARTICLE_IDS equal=36 different=0
+  matches=36 differs=0
+
+Faults
+
+  8 attempt files ended on `fetch failed`, a transient failure of the public HTTP check (a Node fetch to the public storage URL of an app object). No attempt file holds a difference line and no attempt file holds "not injected". The proxy stayed up for every attempt: the driver checks 127.0.0.1:5433 before each attempt and the log holds no PROXY_DOWN line.
