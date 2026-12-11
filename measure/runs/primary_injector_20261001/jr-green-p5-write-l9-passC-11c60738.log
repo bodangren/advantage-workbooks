@@ -1,0 +1,50 @@
+# Green · P5 L9 pass C · primary_injector
+
+Run: level 9 pass C write into the production new database `primary_v2` (bank-9 b023-b058, 36 packages).
+Role: Green. Track: primary_injector_20261001. Phase: P5, task 5.13 (production write, level 9 pass C).
+Route: opencode/deepseek-v4.1-flash#high (not the Red model family). Thai filter ran first and on every output.
+
+## Guard
+
+- role_base_sha: 11c60738388bb4a44822f4766f4a4ef1b9e5a819 (HEAD equals origin/master at start).
+- phase_base_sha: c706b9aebc7767305acdbb3a020eedabfcb6e03c (the strategy commit of P5; an ancestor of HEAD, 239 commits behind).
+- The committed P5 implementation change is inside `phase_base_sha..HEAD`; this task is a run task and adds no production code.
+- No Red test was edited. No committed Red file belongs to this run task.
+- No secret value and no URL was printed, logged or written. The URL was read inside each command through dashboard/scripts/db/proxy-url.js. The filter in /tmp/opencode/l9-passC/filter.js dropped Thai lines, redacted URLs and removed titles. Every evidence file: 0 hits of postgres(ql)://, 0 Thai characters. The diff of the 36 packages adds 0 Thai characters.
+- No publish and no tags.json export ran. No other writer ran; a pgrep check before the write found no injector process.
+
+## Steps
+
+1. Preflight (read-only): CONNECT_OK read_only=on database=primary_v2; articles=861; published_all=664; primary_legacy_id_map=98099; the 36 pass C packages are approved, 0 with `db.new`, 0 `meta.replaces`; pass A (28) and pass B (36) still carry `db.new`; level 9 with `db.new` 64. PREFLIGHT OK, exit 0. Proxy up on 127.0.0.1:5433.
+2. Dry run (one call, exit 0): `SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=0 article_insert=36 rows_update=0 rows_insert=792 failed=0`. Total 36, as the keep-id count predicts (all inserts).
+3. Backups: Cloud SQL backup id 1797010620802, status SUCCESSFUL (no 409 in this pass). Bucket pre-write prefix backup/20261211-173914/ with 0 objects; all 36 are inserts, so no old app object exists. The bucket-objects check reports updates=0 inserts=36 lessons=36.
+4. Write: 8 heavy-run commands (5+5+5+5+5+5+5+1 lessons), each exit 0, each under the 5400 s limit (663, 625, 511, 530, 490, 478, 520, 96 s). 36 of 36 `written and verified`. The first command made the Cloud SQL backup; the other seven ran with `--no-backup`. The proxy was up before every chunk. No drop and no rerun. 216 app objects; 0 Tutor clips and 0 Tutor manifests (bank role packages skip them).
+5. State check (read-only): PACKAGES=36 OK=36 BAD=0 WITH_DB_NEW=36 UNIQUE_IDS=36 UUID_MAP_VALUES=720/720; mcq 360 saq 180 laq 180; DIFF_CHECK content_changed=0 not_in_head=0; inject logs 14 + 58 lines, 0 verify diffs. STATE_CHECK OK, exit 0.
+6. Count after the write (read-only): articles 861 before and 897 after (the 36 inserts); published_all 664 before and 664 after (no update lesson); primary_legacy_id_map=98099. Level 9 so far: 100 of 150 packages carry `db.new`.
+7. Verify: 9 batches of 4 files, every batch matched on attempt 1, 9 attempt files, all VERIFY_EXIT=0. matches=36 differs=0. The 36 article ids equal the `db.new.articleId` of the 36 packages. No network fault.
+8. Evidence: write-l9-passC-20261212.txt, write-l9-passC-run-20261212.out, verify-l9-passC-20261212.txt with the 9 attempt files, bucket-backup-l9-passC-20261212.out.
+9. Commits: eb8b8dab1569763ce8016e67b7b7d07b9bf3616b (write: packages, inject log, evidence, plan block, 51 files), 9845543b370b91aa612e392eab15bdf3d48e1f8a (plan sha), then this log.
+10. Faults: none in the write or the verify.
+
+## MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+track_id: primary_injector_20261001
+phase: P5
+step: write-l9-passC
+session: Green · P5 L9 passC · primary_injector
+role_base_sha: 11c60738388bb4a44822f4766f4a4ef1b9e5a819
+phase_base_sha: c706b9aebc7767305acdbb3a020eedabfcb6e03c
+count_rows: recorded (yes). TOTAL 0 on plan.md line 109.
+preflight: CONNECT_OK read_only=on; articles=861; published_all=664; 36 approved, 0 with db.new, 0 meta.replaces; pass A 28 and pass B 36 with db.new
+dry_run: SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=0 article_insert=36 rows_update=0 rows_insert=792 failed=0 (exit 0)
+backups: Cloud SQL 1797010620802 (SUCCESSFUL); bucket backup/20261211-173914/ with 0 objects
+write: 36 of 36 written (0 updates, 36 inserts), 0 failed, 0 refused; chunk times 663, 625, 511, 530, 490, 478, 520, 96 s; 109 s per lesson mean
+verify: matches=36 differs=0; 9 batches of 4, 9 attempt files, all exit 0 on attempt 1
+state_check: 36/36 db.new, maps 360/180/180, content_changed=0, bank-9 inject log 58 lines
+counts: articles 861 before, 897 after; published_all 664 before, 664 after; level 9 with db.new so far 100 of 150
+commits: eb8b8dab1569763ce8016e67b7b7d07b9bf3616b (write), 9845543b370b91aa612e392eab15bdf3d48e1f8a (plan sha), then the log commit
+plan_updates: plan line 109 pass C block; marker stays `[~]`
+faults: none
+handoff: Level 9 pass C is written and verified 36/36 (all inserts). The next step is pass D (bank-9 b059-b094), a later session. No publish and no tags.json export ran. No Red or Green test step applies to this run task.
+END_MEASURE_AGENT_RESULT
