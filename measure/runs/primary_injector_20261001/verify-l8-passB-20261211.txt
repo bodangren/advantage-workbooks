@@ -1,0 +1,43 @@
+Verify of level 8 pass B against the production new database (track primary_injector_20261001).
+
+Command (from dashboard/, under heavy-run, bucket check on):
+  PRIMARY_V2_DATABASE_URL="$(gcloud secrets access ... via proxy-url.js)" npx tsx scripts/verify-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+The URL is read inside the command and never printed.
+
+Files: 36 packages.
+  content/primary/adventure-8.3 l01.json to l14.json (14)
+  content/primary/bank-8 b001.json to b022.json (22)
+
+Batch strategy and results
+
+  A batch of 12 files hit a transient network fault on all 3 attempts (no database difference).
+  The write session then used the pass A method: 9 batches of 4 files, each batch at most 3 attempts.
+
+  batch 1  adventure-8.3 l01-l04                    attempt 1  exit 0  4/4
+  batch 2  adventure-8.3 l05-l08                    attempt 1  network fault (1/4)
+                                                    attempt 2  network fault (0/4)
+                                                    attempt 3  exit 0  4/4
+  batch 3  adventure-8.3 l09-l12                    attempt 1  network fault (0/4)
+                                                    attempt 2  exit 0  4/4
+  batch 4  adventure-8.3 l13, l14, bank b001, b002  attempt 1  exit 0  4/4
+  batch 5  bank b003-b006                           attempt 1  exit 0  4/4
+  batch 6  bank b007-b010                           attempt 1  exit 0  4/4
+  batch 7  bank b011-b014                           attempt 1  network fault (2/4)
+                                                    attempt 2  exit 0  4/4
+  batch 8  bank b015-b018                           attempt 1  exit 0  4/4
+  batch 9  bank b019-b022                           attempt 1  exit 0  4/4
+
+  Result: matches=36 differs=0. Every lesson matched in at least one batch.
+  No attempt reported a database difference. Every network fault was `fetch failed` on the public storage check.
+
+The 12-file attempts
+
+  verify-l8-passB-b12-attempt1.txt  7 matches, then fetch failed
+  verify-l8-passB-b12-attempt2.txt  0 matches, then fetch failed
+  verify-l8-passB-b12-attempt3.txt  2 matches, then fetch failed
+  The 9 batches of 4 files are in verify-l8-passB-b1-attempt1.txt to verify-l8-passB-b9-attempt2.txt.
+
+Checks
+
+  hits of postgres(ql)?:// 0 in every verify file
+  Thai characters (U+0E00 to U+0E7F) 0 in every verify file

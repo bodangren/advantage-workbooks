@@ -1,0 +1,99 @@
+Level 8 pass B write into the production new database (track primary_injector_20261001).
+
+Scope: pass B = content/primary/adventure-8.3 l01.json to l14.json and content/primary/bank-8 b001.json to b022.json, 36 packages.
+Level 8 has 150 packages (adventure-8.1 14, adventure-8.2 14, adventure-8.3 14, bank-8 108). Passes C to E are later sessions.
+Pass A (adventure-8.1 and adventure-8.2, 28 lessons) was written and verified 28/28 in an earlier session (commits f22fbd60, 8d494716).
+Level 8 has 38 keep articles. Pass A wrote 28. Pass B holds the other 10 update lessons (adventure-8.3 l01 to l10) and 26 insert lessons.
+Do not touch pass C to E, the `src` dir or the `media` dir in this pass.
+
+Authority: PM order 2026-12-11 06:20 (GO for level 8), on Daniel's approval (Task dTdsX0VVVU5vdUNKaHZqbA) and Daniel's word "All ok" (Task Rl9uUWJfNk5randUOUlFMw).
+The PM count TOTAL is 0 (prod-count-l8-20261211.txt and plan.md line 109).
+The URL is read inside every command that needs it, through dashboard/scripts/db/proxy-url.js. It is never printed, logged or written.
+
+Preflight (read-only, session read-only on)
+
+  CONNECT_OK read_only=on database=primary_v2
+  READONLY rows articles=734 primary_legacy_id_map=98099
+  LEVEL8_KEEP_ARTICLES points=38 unique=38 rows_found=38 published_true=38 is_published_true=10 is_draft_true=28
+  PASS_B_PACKAGES total=36 approved=36 with_db_new=0 meta_replaces=10
+  PREFLIGHT OK
+  The 28 pass A update articles are staged unpublished by Phase 7 until the links are back (is_draft_true=28).
+  The 10 pass B update articles are still the live published rows (is_published_true=10).
+
+Dry run (one call, exit 0, no database variables set)
+
+  SUMMARY packages=36 approved=36 draft=0 workbook=14 bank=22 article_update=10 article_insert=26 rows_update=10 rows_insert=782 failed=0
+  The dry-run text stays outside the repository. This file holds counts and status lines only.
+
+Backups before the first write
+
+  Cloud SQL backup: gcloud sql backups create --instance cloud-sql --project reading-advantage --description "inject new level 8 pass B 2026-12-11", exit 0, status SUCCESSFUL.
+    Backup id 1796958089901
+  Cloud SQL backup of the first write command (the injector makes one): id 1796958650739
+  Bucket backup (pre-write, before the write command): backup/20261211-030228/
+    60 objects (6 app objects per update lesson, 10 update lessons): 60 copied, 0 missing, 0 failed.
+  Bucket backups of the write (the injector copies the objects it replaces, one prefix per command that holds update lessons):
+    backup/20261211-031045/ (chunk 1, adventure-8.3 l01 to l05, 5 update lessons)
+    backup/20261211-032614/ (chunk 2, adventure-8.3 l06 to l10, 5 update lessons)
+    Chunks 3 to 8 hold insert lessons only, so they replace no old object.
+  Evidence: measure/runs/primary_injector_20261001/bucket-backup-l8-passB-20261211.out
+
+Write (8 heavy-run commands, each under the 5400 s limit)
+
+  Command form (from dashboard/):
+    PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/inject-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+  The first command made the Cloud SQL backup. The other seven ran with --no-backup.
+
+  chunk 1   adventure-8.3 l01-l05            5 lessons   928 s   exit 0   (made the Cloud SQL backup)
+  chunk 2   adventure-8.3 l06-l10            5 lessons   819 s   exit 0
+  chunk 3   adventure-8.3 l11-l14, bank b001 5 lessons   636 s   exit 0
+  chunk 4   bank-8 b002-b006                 5 lessons   565 s   exit 0
+  chunk 5   bank-8 b007-b011                 5 lessons   544 s   exit 0
+  chunk 6   bank-8 b012-b016                 5 lessons   490 s   exit 0
+  chunk 7   bank-8 b017-b021                 5 lessons   494 s   exit 0
+  chunk 8   bank-8 b022                      1 lesson    102 s   exit 0
+
+  Lessons written 36 of 36. Failed 0. Refused 0. No chunk dropped its connection; no rerun.
+  Media: 216 app objects uploaded (6 per lesson: 3 images and 3 audios), 3757 Tutor clips and 14 Tutor manifests (adventure-8.3 only). Bank-8 packages have 0 Tutor clips.
+  Run output: measure/runs/primary_injector_20261001/write-l8-passB-run-20261211.out
+
+Time per lesson
+
+  36 lessons in 4578 s of command time. Mean 127 s per lesson. The longest command used 928 s of the 5400 s limit and includes the Cloud SQL backup wait.
+
+State check after the write (node, counts only, exit 0)
+
+  PACKAGES=36 OK=36 BAD=0 WITH_DB_NEW=36 UUID_ARTICLE_IDS=36 UNIQUE_IDS=36 UUID_MAP_VALUES=720
+  MAP_TOTALS mcq=360 saq=180 laq=180
+  DIFF_CHECK files=36 equal_without_db=36 content_changed=0 not_in_head=0
+  INJECT_LOG adventure-8.3 lines=14 unique_lessons=14 target_new=14 verify_diffs=0 objects=84 tutor_clips=3757 bucket_backups=2
+  INJECT_LOG bank-8 lines=22 unique_lessons=22 target_new=22 verify_diffs=0 objects=132 tutor_clips=0 bucket_backups=0
+  Every articleId is a UUID and all 36 are unique. Every map value is a UUID.
+  The working tree differs from HEAD in the db block only. No lesson content changed.
+
+Verify (read-only, --target new, bucket check on)
+
+  First strategy: one batch of 12 files, 3 attempts (the limit). All 3 ended on a transient network fault (fetch failed), with no database difference.
+    attempt 1 (verify-l8-passB-b12-attempt1.txt): 7 matches, then fetch failed.
+    attempt 2 (verify-l8-passB-b12-attempt2.txt): 0 matches, then fetch failed.
+    attempt 3 (verify-l8-passB-b12-attempt3.txt): 2 matches, then fetch failed.
+  Second strategy (the pass A method): 9 batches of 4 files. Each batch got at most 3 attempts. Total 36 of 36 match, differs=0.
+    b1 (adventure-8.3 l01-l04) attempt 1 exit 0, 4/4
+    b2 (l05-l08) attempts 1 and 2 network fault, attempt 3 exit 0, 4/4
+    b3 (l09-l12) attempt 1 network fault, attempt 2 exit 0, 4/4
+    b4 (l13, l14, bank b001, b002) attempt 1 exit 0, 4/4
+    b5 (bank b003-b006) attempt 1 exit 0, 4/4
+    b6 (bank b007-b010) attempt 1 exit 0, 4/4
+    b7 (bank b011-b014) attempt 1 network fault, attempt 2 exit 0, 4/4
+    b8 (bank b015-b018) attempt 1 exit 0, 4/4
+    b9 (bank b019-b022) attempt 1 exit 0, 4/4
+  Every attempt file is kept: measure/runs/primary_injector_20261001/verify-l8-passB-b<N>-attempt<M>.txt
+  Result: matches=36 differs=0. No database difference appeared in any attempt.
+
+Checks on the evidence files
+
+  hits of postgres(ql)?:// 0 in the run output, the verify files, the inject logs and this file
+  Thai characters (U+0E00 to U+0E7F) 0 in the run output, the verify files, the inject logs and this file
+  The lesson titles in the run output are replaced by TITLE-REMOVED (36 lines)
+
+Status: PASS. 36 of 36 packages match the production new database. All 36 level 8 pass B packages carry db.new.
