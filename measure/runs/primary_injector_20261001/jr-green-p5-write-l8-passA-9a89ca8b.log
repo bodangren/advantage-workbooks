@@ -20,9 +20,16 @@ No secret value and no URL was printed, logged or written. The URL was read insi
 7. Commits: write commit f22fbd6057bce7dcf677a9b0da2ba9a8b51b1a82 (37 files), plan sha commit 68ff7edb7e9c3ca0da4cb9f3e20cf406566ca533, then this log.
    The commit 1 message says "verify incomplete 12/28" instead of "verify 28/28", because the verify did not pass.
 
+## Verify rerun (orchestrator order: rerun the 16 unverified lessons before pass B)
+- Verify-only, read-only. 4 batches of 4 files under heavy-run: adventure-8.1 l13, l14 + adventure-8.2 l01, l02 (b1); 8.2 l03-l06 (b2); l07-l10 (b3); l11-l14 (b4).
+- Every batch matched on attempt 1 (exit 0, 4 matches each). No network fault, no difference. Files: verify-l8-passA-rest-b1-attempt1.txt to -b4-attempt1.txt.
+- Total: 12 matches from write-session attempt 2 (adventure-8.1 l01-l12) + 16 matches = 28 matches, 0 differs. The 28 article ids in the summary equal the `db.new.articleId` of the 28 packages.
+- Summary: verify-l8-passA-20261211-rest.txt. Every new file: 0 hits of postgres(ql)://, 0 Thai characters.
+- Commits: verify commit 8d49471674b7363e805ac0adda20d13c9637d6ad; then the plan sha and this log update.
+
 ## MEASURE_AGENT_RESULT
 role: measure-jr-green
-status: partial
+status: done
 track_id: primary_injector_20261001
 phase: P5
 step: write-l8-passA
@@ -31,10 +38,10 @@ phase_base_sha: 9a89ca8b81356b3f8003707d1297349fdb179c5d
 dry_run: SUMMARY packages=28 approved=28 draft=0 workbook=28 bank=0 article_update=28 article_insert=0 rows_update=28 rows_insert=588 failed=0
 backups: Cloud SQL 1796950129921 and 1796950518734; bucket backup/20261211-005026/ plus 6 in-write prefixes
 write: 28 of 28 written, 0 failed, 0 refused; chunk times 929, 803, 805, 796, 848, 531 s; 168 s per lesson mean
-verify: INCOMPLETE. 3 attempts: 5, 12, 1 matches; differs=0; stopped by `Connection terminated unexpectedly` and 2 x `fetch failed`. Not verified yet: adventure-8.1 l13, l14 and adventure-8.2 l01-l14 (16 lessons).
+verify: matches=28 differs=0. Write-session attempts 1-3 hit network faults (12 matches, differs=0); the verify-only rerun of the other 16 lessons matched in 4 batches on attempt 1.
 state_check: 28/28 db.new, maps 280/140/140, content_changed=0
-commits: f22fbd6057bce7dcf677a9b0da2ba9a8b51b1a82 (write), 68ff7edb7e9c3ca0da4cb9f3e20cf406566ca533 (plan sha), third commit holds this log
+commits: f22fbd6057bce7dcf677a9b0da2ba9a8b51b1a82 (write), 68ff7edb7e9c3ca0da4cb9f3e20cf406566ca533 (plan sha), 1860780e1b9da81fca238adcef313d943caaabc3 (log), 8d49471674b7363e805ac0adda20d13c9637d6ad (verify complete), then the plan sha and log update
 plan_updates: plan line 109 pass A block; marker stays `[~]`
-faults: verify transient network faults (see step 6). No injector fault.
-handoff: Rerun `verify-lessons.ts --target new` for the 16 unverified lessons (files listed above) in a session with a steadier network, then go to pass B. Default if no answer: PM sends the verify rerun, then pass B.
+faults: 3 transient network faults in the first verify attempts (no database difference); none in the rerun. No injector fault.
+handoff: Level 8 pass A is written and verified 28/28. The next step is pass B (adventure-8.3 + bank-8 b001-b022), a later session.
 END_MEASURE_AGENT_RESULT
