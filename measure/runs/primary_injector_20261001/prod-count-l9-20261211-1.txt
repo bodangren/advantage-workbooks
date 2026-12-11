@@ -1,0 +1,32 @@
+Level 9 production count, repeat right before the write (track primary_injector_20261001).
+
+Runner: Green, for the PM order of 2026-12-11 14:30, 2026-12-11T11:45:51Z to 11:46:00Z, production primary_v2, read-only, count-answer-rows-20261209.sql (BEGIN READ ONLY, ROLLBACK).
+Level 9 scope: the 150 level 9 packages: content/primary/adventure-9.1 (14), content/primary/adventure-9.2 (14), content/primary/adventure-9.3 (14), content/primary/bank-9 (108).
+Keep list: the 49 keepId values of the level 9 entries in docs/content-plans/data/rebuild-map-levels-5-9.json.
+The earlier count is measure/runs/primary_injector_20261001/prod-count-l9-20261211.txt (PM, 06:19); this count gives the same rows.
+
+Count rows:
+  student_answers.question_id 0
+  user_activity.details 0
+  primary_lesson_attempts.activities 0
+  mastery_evidence.source_id 0
+  TOTAL 0
+
+info:
+  old_questions mcq 490, saq 245, laq 243
+  primary_question_objectives 0
+  keep_ids_given 49
+  articles_found 49
+  articles_at_the_level 49
+  articles_not_at_the_level 0
+  mastery_evidence prefix 0
+
+Extra read (read-only, 2026-12-11T11:45:15Z):
+  articles_total 846
+  published_all 563 (is_published=true and is_draft=false)
+
+Rulings:
+  1. The old question rows (mcq 490, saq 245, laq 243) are what the injector replaces; they are not a stop; the stop is TOTAL not 0; TOTAL is 0.
+  2. The 2026-11-27 access rule (plan line 14) applies: the URL was read only inside the command, through dashboard/scripts/db/proxy-url.js, and was never printed. The Cloud SQL proxy listened on 127.0.0.1:5433 (no restart).
+
+Stop condition: clear. TOTAL is 0.

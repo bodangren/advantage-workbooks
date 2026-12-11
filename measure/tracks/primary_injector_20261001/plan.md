@@ -318,6 +318,12 @@ The orchestrator runs `PROJECT_TESTS` once at `phase_base_sha` in a `git archive
     - Ruling 2: the 2026-11-27 rule wins (plan line 14); the injector reads PRIMARY_V2_DATABASE_URL (project primary-advantage) only inside the command, through dashboard/scripts/db/proxy-url.js, and never prints it. The PM started the Cloud SQL proxy on 127.0.0.1:5433.
     - PM count 2026-12-11 06:19: TOTAL 0; the count is older by the time level 9 starts, so the PM runs it again right before level 9.
     - Evidence path: measure/runs/primary_injector_20261001/prod-count-l9-20261211.txt
+  - Count 2026-12-11 level 9, repeat right before the write (Green, read-only, PM order of 2026-12-11 14:30; run 11:45:51Z to 11:46:00Z):
+    - student_answers.question_id 0; user_activity.details 0; primary_lesson_attempts.activities 0; mastery_evidence.source_id 0; TOTAL 0.
+    - info.old_questions mcq 490, saq 245, laq 243; info.primary_question_objectives 0; keep_ids_given 49; articles_found 49; articles_at_the_level 49; articles_not_at_the_level 0; mastery_evidence prefix 0.
+    - Extra read: articles_total 846; published_all 563 (is_published=true and is_draft=false).
+    - The rows equal the PM count of 06:19. The stop condition is clear: TOTAL is 0.
+    - Evidence path: measure/runs/primary_injector_20261001/prod-count-l9-20261211-1.txt
 - [b] The deletions that come with that write: the transaction deletes old question and flashcard rows of each rebuilt article (`dashboard/lib/inject/new-db.ts:269-272`; 229 articles; student answers keep a text `question_id` with no foreign key). The PM opens the deletion Task together with the first level write. `deferred:deletion`
 - [b] The 42 similar level 5 old articles (levels_5_9 plan line 84) with `dashboard/scripts/delete-legacy-articles.ts`, after the level write and Daniel's level approval, with a backup first. In the rehearsal, check this script against the new schema on the real copy before any deletion. The PM opens the deletion Task with the first level write. deferred:deletion
 - [ ] Phase 9: update the Workbooks tag exporter to emit the merged `db.new` article and question IDs accepted by PR #25. Strategy and gates: Phase 9 of `test-strategy.md`. The exporter change is allowed after the merged contract. Do not export the real `tags.json` until packages carry `db.new` after the first write per level.
