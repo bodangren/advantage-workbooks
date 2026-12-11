@@ -1,0 +1,44 @@
+Level 9 pass A verify into the production new database (track primary_injector_20261001).
+
+Scope: 28 packages, content/primary/adventure-9.1 l01.json to l14.json and content/primary/adventure-9.2 l01.json to l14.json.
+Target: new. The bucket check stays on (app files, public HTTP, Tutor clips).
+The verify is read-only. The URL is read inside the command, through dashboard/scripts/db/proxy-url.js. It is never printed, logged or written.
+
+Command form (from dashboard/):
+
+  PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/verify-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+
+Result: 28 of 28 packages match the production new database. differs=0. Every attempt file is kept.
+
+Attempt files
+
+  measure/runs/primary_injector_20261001/verify-l9-passA-b<N>-attempt<M>.txt
+  7 attempt files. All 7 ended with VERIFY_EXIT=0. No attempt file holds "fetch failed", "Connection terminated unexpectedly", a difference line or a "not injected" line.
+
+Batch results
+
+  Strategy: 7 batches of 4 files, at most 3 attempts each. Every batch matched on attempt 1.
+    b1 (adventure-9.1 l01-l04) attempt 1 exit 0, 4/4
+    b2 (adventure-9.1 l05-l08) attempt 1 exit 0, 4/4
+    b3 (adventure-9.1 l09-l12) attempt 1 exit 0, 4/4
+    b4 (adventure-9.1 l13, l14, adventure-9.2 l01, l02) attempt 1 exit 0, 4/4
+    b5 (adventure-9.2 l03-l06) attempt 1 exit 0, 4/4
+    b6 (adventure-9.2 l07-l10) attempt 1 exit 0, 4/4
+    b7 (adventure-9.2 l11-l14) attempt 1 exit 0, 4/4
+
+Tally (node, counts only, exit 0)
+
+ATTEMPT_FILES count=7 exit0=7 exit1=0 other_exit=0 fetch_failed_files=0 conn_terminated_files=0
+MATCHES distinct_lessons=28 total_match_lines=28 differs=0 not_injected=0
+EXPECTED_LESSONS total=28 matched=28 missing=0
+VERIFY_RESULT PASS matches=28 differs=0
+ATTEMPT verify-l9-passA-b1-attempt1.txt matches=4 differs=0 not_injected=0 exit=0 fetch_failed=0 conn_terminated=0
+ATTEMPT verify-l9-passA-b2-attempt1.txt matches=4 differs=0 not_injected=0 exit=0 fetch_failed=0 conn_terminated=0
+ATTEMPT verify-l9-passA-b3-attempt1.txt matches=4 differs=0 not_injected=0 exit=0 fetch_failed=0 conn_terminated=0
+ATTEMPT verify-l9-passA-b4-attempt1.txt matches=4 differs=0 not_injected=0 exit=0 fetch_failed=0 conn_terminated=0
+ATTEMPT verify-l9-passA-b5-attempt1.txt matches=4 differs=0 not_injected=0 exit=0 fetch_failed=0 conn_terminated=0
+ATTEMPT verify-l9-passA-b6-attempt1.txt matches=4 differs=0 not_injected=0 exit=0 fetch_failed=0 conn_terminated=0
+ATTEMPT verify-l9-passA-b7-attempt1.txt matches=4 differs=0 not_injected=0 exit=0 fetch_failed=0 conn_terminated=0
+
+Article id check (node, counts only): the 28 article ids in the attempt files equal the db.new.articleId of the 28 packages (equal=28 different=0).
+matches=28 differs=0

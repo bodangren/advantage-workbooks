@@ -1,0 +1,82 @@
+Level 9 pass A write into the production new database (track primary_injector_20261001).
+
+Scope: pass A = content/primary/adventure-9.1 l01.json to l14.json and content/primary/adventure-9.2 l01.json to l14.json, 28 packages.
+Level 9 has 150 packages (adventure-9.1 14, adventure-9.2 14, adventure-9.3 14, bank-9 108). Passes B to E are later sessions.
+Plan of 5 passes: A = adventure-9.1 + 9.2 (28), B = adventure-9.3 + bank-9 b001-b022 (36), C = bank-9 b023-b058 (36), D = b059-b094 (36), E = b095-b108 (14).
+Do not touch the `src` dir or the `media` dir. No publish and no tags.json export ran in this pass.
+
+Authority: PM order 2026-12-11 (GO for level 9 by the level 9 count TOTAL 0), on Daniel's level 9 approval (Task VmtvYjduN2RMRWt0M1dsMg) and Daniel's word "All ok" (Task Rl9uUWJfNk5randUOUlFMw).
+The count TOTAL is 0. The count rows are in prod-count-l9-20261211.txt, in prod-count-l9-20261211-1.txt (the repeat right before the write, commit 28916e81) and in plan.md.
+The URL is read inside every command that needs it, through dashboard/scripts/db/proxy-url.js. It is never printed, logged or written.
+
+Preflight (read-only)
+
+  CONNECT_OK read_only=on database=primary_v2
+  READONLY rows articles=846 published_all=563 primary_legacy_id_map=98099
+  ARTICLES_BEFORE_WRITE count=846 expected=846 MATCH
+  PASSA_KEEP_ARTICLES points=28 rows_found=28 is_published_true=28 published_true=28 is_draft_true=0
+  PASS_A_PACKAGES total=28 approved=28 with_db_new=0 uuid_article_ids=0 meta_replaces=28
+  PREFLIGHT OK
+  The publish state is not a gate. published_all was 563 before the write (see the count after the write).
+
+Dry run (one call, exit 0, `--dry-run`, read-only)
+
+  SUMMARY packages=28 approved=28 draft=0 workbook=28 bank=0 article_update=28 article_insert=0 rows_update=28 rows_insert=588 failed=0
+  All 28 packages are updates (each has meta.replaces). The dry-run text stays outside the repository.
+
+Backups before the first write
+
+  Cloud SQL backup: gcloud sql backups create --instance cloud-sql --project reading-advantage --description "inject new level 9 pass A 2026-12-11", exit 0, status SUCCESSFUL.
+    Backup id 1796989755975
+  Cloud SQL backup of the first write command (the injector makes one): id 1796990254549
+  Bucket backup (pre-write, before the write command): backup/20261211-115106/
+    168 objects (6 app objects per update lesson): 168 copied, 0 missing, 0 failed
+  Bucket backups of the write (the injector copies the objects it replaces, one prefix per command, 6 old objects per lesson):
+    backup/20261211-115729/ (c1, 5 lessons), backup/20261211-121303/ (c2), backup/20261211-122800/ (c3),
+    backup/20261211-124116/ (c4), backup/20261211-130055/ (c5), backup/20261211-131801/ (c6, 3 lessons)
+  Evidence: measure/runs/primary_injector_20261001/bucket-backup-l9-passA-20261211.out
+
+Write (6 heavy-run commands, each under the 5400 s limit)
+
+  Command form (from dashboard/):
+    PRIMARY_V2_DATABASE_URL="$(gcloud secrets versions access latest --secret=PRIMARY_V2_DATABASE_URL --project=primary-advantage | node scripts/db/proxy-url.js)" npx tsx scripts/inject-lessons.ts --target new --db-env PRIMARY_V2_DATABASE_URL <files>
+  The first command made the Cloud SQL backup. The other five ran with --no-backup.
+  The driver checked that the Cloud SQL proxy listens on 127.0.0.1:5433 before every chunk. The proxy was up every time, so no restart ran.
+
+  chunk 1   adventure-9.1 l01-l05   5 lessons   934 s    exit 0   (made the Cloud SQL backup)
+  chunk 2   adventure-9.1 l06-l10   5 lessons   897 s    exit 0
+  chunk 3   adventure-9.1 l11-l14, adventure-9.2 l01   5 lessons   795 s   exit 0
+  chunk 4   adventure-9.2 l02-l06   5 lessons   1180 s   exit 0
+  chunk 5   adventure-9.2 l07-l11   5 lessons   1026 s   exit 0
+  chunk 6   adventure-9.2 l12-l14   3 lessons   472 s    exit 0
+
+  Lessons written 28 of 28 (28 updates, 0 inserts). Failed 0. Refused 0. No chunk dropped its connection; no rerun.
+  Media: 168 app objects uploaded (6 per lesson: 3 images and 3 audios), 7811 Tutor clips and 28 Tutor manifests (adventure-9.1 3910 clips, adventure-9.2 3901 clips).
+  Run output: measure/runs/primary_injector_20261001/write-l9-passA-run-20261211.out
+
+Time per lesson
+
+  28 lessons in 5304 s of command time. Mean 189 s per lesson (3.2 min).
+  The longest command used 1180 s of the 5400 s limit.
+
+State check after the write (node, counts only, exit 0)
+
+  PACKAGES=28 OK=28 BAD=0 WITH_DB_NEW=28 UUID_ARTICLE_IDS=28 UNIQUE_IDS=28
+  MAP_TOTALS mcq=280 saq=140 laq=140
+  DIFF_CHECK files=28 equal_without_db=28 content_changed=0 not_in_head=0
+  INJECT_LOG adventure-9.1 lines=14 unique_lessons=14 target_new=14 verify_diffs=0 backup_ids=5 bucket_backups=14
+  INJECT_LOG adventure-9.2 lines=14 unique_lessons=14 target_new=14 verify_diffs=0 backup_ids=0 bucket_backups=14
+  STATE_CHECK OK
+  Every articleId is a UUID and all 28 are unique. The working tree differs from HEAD in the db block only. No lesson content changed.
+  Each injector run already verified every lesson at write time ("written and verified": 28 of 28 lines in the run output).
+
+Read-only count after the write (node, session read-only on)
+
+  AFTER read_only=on articles=846 published_all=535 primary_legacy_id_map=98099
+  articles before 846, after 846 (all 28 lessons were updates, no new article).
+  published_all before 563, after 535: the 28 update lessons stage their articles unpublished (Phase 7 rule). 563 minus 28 is 535.
+  A first read of this count ended on `read ECONNRESET` (network drop, read-only); the second read gave the line above.
+
+Verify
+
+  See verify-l9-passA-20261211.txt: 28 of 28 match, differs=0, 7 batches of 4, every batch matched on attempt 1.
