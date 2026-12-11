@@ -1,0 +1,195 @@
+# Mid Red log: primary injector, Phase 10, remediation round 2 (rows R1 to R6)
+
+Track: `primary_injector_20261001`. Task: 10.4a (Red remediation). run_id: 10313.
+Phase base sha: `5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c` (immutable).
+Role base sha: `88b4da0e7c7cc2864af4265477bb644240117026`.
+Date: 2026-12-12.
+
+## What this round writes
+
+One file changes in the tests: `dashboard/__tests__/delete-new-articles.test.ts`. It gains six
+new `it()` blocks, rows R1 to R6. One file changes in the Measure docs:
+`measure/tracks/primary_injector_20261001/plan.md`. The script
+`dashboard/scripts/delete-new-articles.ts` does not change. The strategy file does not change.
+
+The rows answer the six blocking findings F1 to F6 of the review A of Task 10.4, in
+`measure/runs/primary_injector_20261001/review-a-p10-5c9d86db.json`. The 12 rows D10-1 to
+D10-12 stay and still pass.
+
+## The fixture change
+
+A valid manifest names the kept article of its group, so the fixture now writes the keep
+entry into the `articles` list of every group. The fixture also seeds a real keep article
+for each group: a uuid, a row of `primary_legacy_id_map`, and no child row. The keep
+article is never a target. The 12 old rows still pass with this fixture.
+
+Two fixture options were added for the new rows:
+
+- `studentAnswerOnMcqOf`: a `student_answers` row whose `question_id` holds the uuid of a
+  seeded MCQ of that article.
+- `cascadeRuleFixture`: the fixture-only table `fixture_cascade_notes`, whose foreign key
+  to `multiple_choice_questions` carries the rule CASCADE.
+
+## RED_TEST_COMMAND
+
+```
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run __tests__/delete-new-articles.test.ts"
+```
+
+Exit code: 1.
+Test files: 1 failed (1).
+Tests: 6 failed | 12 passed (18), 0 skipped.
+
+The 6 failures are the rows R1 to R6. The 12 rows D10-1 to D10-12 pass.
+
+Each failure reads the same way. The script deleted a row that the row says must stay.
+
+| Row | Failure message |
+| --- | --- |
+| R1 | `expected 7 to be +0` (the 7 child rows of the article were deleted) |
+| R2 | `expected 7 to be +0` (the 7 child rows of the article were deleted) |
+| R3 | `expected 7 to be +0` (the 7 child rows of the article were deleted) |
+| R4 | `expected [ Array(1) ] to have a length of +0 but got 1` (the script made one connection) |
+| R5 | `expected 7 to be +0` (the 7 child rows of the article were deleted) |
+| R6 | `expected 2 to be +0` (the 2 child rows of the two articles were deleted) |
+
+## Row to test map
+
+| Row | Finding | Test name | Line in the test file |
+| --- | --- | --- | --- |
+| R1 | F1 | R1 refuses an article whose MCQ a student answer names; the MCQ and the answer stay | 821 |
+| R2 | F2 | R2 refuses an article that becomes published between the plan and the delete | 838 |
+| R3 | F3 | R3 refuses a target class that an outside table links with the rule CASCADE; the MCQ and the note stay | 863 |
+| R4 | F4 | R4 refuses an approval value that is a flag or blank, before any connection | 881 |
+| R5 | F5 | R5 refuses a package uuid that differs in letter case, and a malformed package uuid | 916 |
+| R6 | F6 | R6 refuses a manifest whose group has no keep id, and a manifest without groups | 941 |
+
+## What each row proves
+
+- R1: a `student_answers` row names the uuid of an MCQ of the target article. The script
+  never reads `student_answers`, so it deletes the MCQ and leaves the answer row. The row
+  proves the MCQ stays and the answer stays.
+- R2: the article becomes published after the plan and before the delete transaction. The
+  wrapper flips `is_published` on the first `BEGIN` that is not `READ ONLY`, and records the
+  event, so the row cannot pass without the change. The script never rechecks, so it
+  deletes the rows of a published article.
+- R3: the table `fixture_cascade_notes` has an incoming key with the rule CASCADE into
+  `multiple_choice_questions`. The script reads the incoming rules and keeps only the rules
+  that are not CASCADE, so the delete reaches a table outside the four target classes. The
+  row proves the MCQ stays and the note stays.
+- R4: the CLI takes `--approval-ref --no-backup` and `--approval-ref " "`. The parser takes
+  the next argument as the value, and the check accepts it. The row proves both the CLI
+  exit code and the exported `deleteNewArticles` function refuse the two values, and that
+  no connection is made.
+- R5: the package holds `db.new.articleId` in upper case, and the database target holds the
+  same uuid in lower case. The comparison is on raw strings, so the script does not see the
+  use. The row also proves a malformed package uuid is refused.
+- R6: the manifest holds a group with no `keep` key, a group with an empty `keep`, and a
+  file with no group. The script trusts the parsed shape, so it deletes the rows of every
+  article of the file. The row proves both articles stay and that the CLI refuses before it
+  connects.
+
+## Scratch fix proof
+
+A scratch copy of the script with the six fixes of the review stands outside the repository
+at `/tmp/opencode/red-proof-r2/dashboard/scripts/delete-new-articles.ts`. The copy holds:
+F1 a count of the student answers of each question class; F2 a recheck of the article rows
+with `FOR UPDATE` inside the delete transaction, and a delete of the exact copied row ids;
+F3 a refusal when an incoming key with the rule CASCADE reaches a target class; F4 a
+refusal of a blank or option-shaped approval value; F5 a canonical lower case uuid and a
+refusal of a malformed uuid; F6 a manifest check that every group names a keep id and that
+the keep id stands in its group.
+
+The same test file against that scratch copy gives:
+
+```
+Test Files  1 passed (1)
+Tests  18 passed (18)
+```
+
+The 12 old rows and the 6 new rows pass together. The scratch copy was never copied into
+the repository and was never committed. It was deleted after the run.
+
+## R6 CLI probe
+
+The CLI part of R6 was proved with a scratch probe at
+`/tmp/opencode/red-proof-r2/dashboard/__tests__/r6-cli-probe.test.ts`.
+
+Against the current script of the repository the probe prints:
+
+```
+PROBE exit=1 connects=1
+```
+
+The script connects to the database before it validates the manifest. Against the scratch
+fixed copy the same probe gives `Tests 1 passed (1)`. The probe file sat outside the
+repository and was deleted with the scratch copy.
+
+## PROJECT_LINT
+
+```
+cd dashboard && npx eslint scripts/delete-new-articles.ts __tests__/delete-new-articles.test.ts --no-error-on-unmatched-pattern
+```
+
+Exit code: 0. No error and no warning.
+
+## PROJECT_CHECKS
+
+```
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && npx tsc --noEmit"
+```
+
+Exit code: 0. No error.
+
+## Scans of the test file
+
+- Thai characters: 0.
+- Hits of `postgres(ql)?://`: 0. The canary URL is built from split string parts.
+- Non-ASCII characters: 0.
+- References to `measure/tracks`: 0.
+- References to `content/`, `docs/content-plans/data/`, the shared fixture, and
+  `dashboard/lib/lesson-package/checks.ts`: 0.
+- The script `dashboard/scripts/delete-new-articles.ts` has no change: 0 lines.
+
+## The Green contract for the remediation
+
+The Green role fixes F1 to F6 in `dashboard/scripts/delete-new-articles.ts`.
+
+- The script refuses an article whose question a student answer names.
+- The script rechecks the eligibility of every target inside the delete transaction, locks
+  the article rows, and deletes only the row ids of the copy.
+- The script refuses a target class that an outside table links with the rule CASCADE.
+- The script refuses an approval value that is blank or shaped like a flag, before it
+  connects.
+- The script compares every uuid in the canonical lower case form and refuses a malformed
+  uuid.
+- The script refuses a manifest whose group has no keep id or whose keep id stands outside
+  its group, and a manifest with no group, before it connects.
+
+## Dirty paths that this role preserved
+
+`measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.json`,
+`measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.log`,
+`measure/runs/primary_v2_look_20261020/strategy-s5-8b27c9ea.log`,
+`video/storytime-song/scripts/render.mjs`, `dashboard/AGENTS.md`, `dashboard/raw.json`,
+`dashboard/l7-counts-pre.out`, `dashboard/l8-counts-pre.out`, the untracked files of
+`measure/runs/storytime_print_r1_20261025` and
+`measure/runs/storytime_week_package_20261022`, and the untracked log of this round before
+this commit.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+run_id: 10313
+track: primary_injector_20261001
+phase: Phase 10: Deletion script for the new schema
+baseline_sha: 5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c
+role_base_sha: 88b4da0e7c7cc2864af4265477bb644240117026
+commits: the commit subject is "measure(red): phase 10 remediation tests for review blockers F1-F6 (track_id: primary_injector_20261001)"; it holds the test file, the plan line, and this log
+tests_run: heavy-run target __tests__/delete-new-articles.test.ts exit 1, 18 tests run, 6 failed (R1 to R6), 12 passed (D10-1 to D10-12), 0 skipped; ESLint exit 0; tsc --noEmit exit 0; scratch fixed copy outside the repository gives 18 passed (18)
+row_map: R1 = "R1 refuses an article whose MCQ a student answer names" line 821; R2 = "R2 refuses an article that becomes published between the plan and the delete" line 838; R3 = "R3 refuses a target class that an outside table links with the rule CASCADE" line 863; R4 = "R4 refuses an approval value that is a flag or blank, before any connection" line 881; R5 = "R5 refuses a package uuid that differs in letter case, and a malformed package uuid" line 916; R6 = "R6 refuses a manifest whose group has no keep id, and a manifest without groups" line 941
+files_changed: dashboard/__tests__/delete-new-articles.test.ts; measure/tracks/primary_injector_20261001/plan.md; measure/runs/primary_injector_20261001/mid-red-p10-r2-88b4da0e.log
+plan_updates: Task 10.4a marked [~] before the test edits, then [x] with the command evidence; Task 10.4b added as [ ] with owner Green; Task 10.4 stays [ ]
+known_failures: R1 to R6 fail on the current script because dashboard/scripts/delete-new-articles.ts holds none of the six fixes of the review A; the Green role fixes them in Task 10.4b
+handoff: Green Task 10.4b fixes F1 to F6 in dashboard/scripts/delete-new-articles.ts, records F7 to F13 in measure/tech-debt.md, and then a new review runs. The contract sits in this log and in the plan under Task 10.4a. The production deletion stays behind the [b] line of Task 10.6. Facts changed: none.
+END_MEASURE_AGENT_RESULT
