@@ -1,0 +1,52 @@
+# Green · P5 L9 pass D · primary_injector
+
+Run: level 9 pass D write into the production new database `primary_v2` (bank-9 b059-b094, 36 packages).
+Role: Green. Track: primary_injector_20261001. Phase: P5, task 5.13 (production write, level 9 pass D).
+Route: opencode-go/muse-spark-1.3-contributor#high (not the Red model family). Thai filter ran first and on every output.
+
+## Guard
+
+- role_base_sha: c9e8562f5f3e80082a75e2cb8790cff2af2a3c4c (HEAD at start).
+- phase_base_sha: c706b9aebc7767305acdbb3a020eedabfcb6e03c (the strategy commit of P5; an ancestor of HEAD).
+- The committed P5 implementation change is inside `phase_base_sha..HEAD`; this task is a run task and adds no production code.
+- No Red test was edited. No committed Red file belongs to this run task.
+- No secret value and no URL was printed, logged or written. The URL was read inside each command through dashboard/scripts/db/proxy-url.js. The filter in /tmp/opencode/l9-passD/filter.js dropped Thai lines, redacted URLs and removed titles. Every evidence file: 0 hits of postgres(ql)://, 0 Thai characters (full U+0E00-U+0E7F range). The diff of the 36 packages adds 0 Thai characters.
+- No publish and no tags.json export ran. No other writer ran; pgrep checks before the write found no injector or verify process. The PM watchdog resumed this session once after a 30 minute stall (run_id 10241 to 10256); the background driver was live and untouched, and no second writer started.
+
+## Steps
+
+1. Thai filter first (before any package read): node /tmp/opencode/l9-passD/thai-filter-passD.js dropped every `th` key and every string with a char in U+0E00-U+0E7F: files=36 th_keys_dropped=1446 thai_strings_dropped=468 thai_chars=9617 total_chars=461331, output Thai chars 0, exit 0.
+2. Preflight (read-only): CONNECT_OK read_only=on database=primary_v2; articles=897; published_all=664; primary_legacy_id_map=98099; KEEP49 rows_found=49 (all 49 level 9 keep ids of rebuild-map-levels-5-9.json found; Phase 7 stages them unpublished); the 36 pass D packages are approved, 0 with `db.new`, 0 `meta.replaces`; passes A (28), B (36) and C (36) carry `db.new`; level 9 with `db.new` 100. PREFLIGHT OK, exit 0. Proxy up on 127.0.0.1:5433.
+3. Dry run (one call, exit 0): `SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=0 article_insert=36 rows_update=0 rows_insert=792 failed=0`. Total 36, as the keep-id count predicts (all inserts).
+4. Backups: Cloud SQL backup id 1797017038876, status SUCCESSFUL (no 409 in this pass); injector backup of the first write command 1797017162650. Bucket pre-write prefix backup/20261211-192547/ with 0 objects; all 36 are inserts, so no old app object exists. The bucket-objects check reports updates=0 inserts=36 lessons=36.
+5. Write: 8 heavy-run commands (5+5+5+5+5+5+5+1 lessons). Chunk exits and seconds: c1 0/587 (made the Cloud SQL backup), c2 0/473, c3 attempt 1 exit 1 at 87 s (network drop) then attempt 2 exit 0 at 463 s, c4 0/484, c5 0/493, c6 0/596, c7 0/487, c8 0/101. Each under the 5400 s limit. 36 of 36 `written and verified`. The driver ran in the background (setsid nohup). The proxy was up before every chunk; no restart ran.
+6. State check (read-only): PACKAGES=36 OK=36 BAD=0 WITH_DB_NEW=36 UNIQUE_IDS=36 UUID_MAP_VALUES=720/720; mcq 360 saq 180 laq 180; DIFF_CHECK content_changed=0 not_in_head=0; bank-9 inject log 94 lines (58 of pass C, 36 of pass D), 0 verify diffs. STATE_CHECK OK, exit 0.
+7. Count after the write (read-only): articles 897 before and 933 after (the 36 inserts); published_all 664 before and 664 after (no update lesson); primary_legacy_id_map=98099. Level 9 so far: 136 of 150 packages carry `db.new`.
+8. Verify: 9 batches of 4 files, every batch matched on attempt 1, 9 attempt files, all VERIFY_EXIT=0. matches=36 differs=0. The 36 article ids equal the `db.new.articleId` of the 36 packages. No network fault. Window 2026-12-11T20:29:10Z to 2026-12-11T20:58:17Z.
+9. Evidence: write-l9-passD-20261212.txt, write-l9-passD-run-20261212.out, verify-l9-passD-20261212.txt with the 9 attempt files, bucket-backup-l9-passD-20261212.out.
+10. Commits: 160830cdf9e459df6fd5afca9206b3090b85ef67 (write: 36 packages, inject log, evidence, plan block, 51 files), 42aac68aa7f28544ebd6add628c8bd1581ff468d (plan sha), then this log.
+11. Faults: one network drop in the write (chunk 3 attempt 1, "Connection terminated unexpectedly" at 87 s; 6 objects of b069 uploaded before the drop; the lesson rolled back; the retry wrote all 5 lessons, exit 0). None in the verify.
+
+## MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: done
+run_id: 10256
+track_id: primary_injector_20261001
+phase: P5
+step: write-l9-passD
+session: Green · P5 L9 passD · primary_injector
+role_base_sha: c9e8562f5f3e80082a75e2cb8790cff2af2a3c4c
+phase_base_sha: c706b9aebc7767305acdbb3a020eedabfcb6e03c
+count_rows: recorded (yes). TOTAL 0 on plan.md line 109.
+preflight: CONNECT_OK read_only=on; articles=897; published_all=664; KEEP49 49/49; 36 approved, 0 with db.new, 0 meta.replaces; passes A 28, B 36, C 36 with db.new
+dry_run: SUMMARY packages=36 approved=36 draft=0 workbook=0 bank=36 article_update=0 article_insert=36 rows_update=0 rows_insert=792 failed=0 (exit 0)
+backups: Cloud SQL 1797017038876 (SUCCESSFUL) and injector 1797017162650; bucket backup/20261211-192547/ with 0 objects
+write: 36 of 36 written (0 updates, 36 inserts), 0 failed, 0 refused; chunk exits 0/0/1+0/0/0/0/0/0, seconds 587, 473, 87+463, 484, 493, 596, 487, 101; 105 s per lesson mean
+verify: matches=36 differs=0; 9 batches of 4, 9 attempt files, all exit 0 on attempt 1
+state_check: 36/36 db.new, maps 360/180/180, content_changed=0, bank-9 inject log 94 lines
+counts: articles 897 before, 933 after; published_all 664 before, 664 after; level 9 with db.new so far 136 of 150
+commits: 160830cdf9e459df6fd5afca9206b3090b85ef67 (write), 42aac68aa7f28544ebd6add628c8bd1581ff468d (plan sha), then the log commit
+plan_updates: plan line 109 pass D block; marker stays `[~]`
+faults: one network drop on write chunk 3 attempt 1, retried to exit 0; none in verify
+handoff: Level 9 pass D is written and verified 36/36 (all inserts). The next step is pass E (bank-9 b095-b108), a later session. No publish and no tags.json export ran. No Red or Green test step applies to this run task.
+END_MEASURE_AGENT_RESULT
