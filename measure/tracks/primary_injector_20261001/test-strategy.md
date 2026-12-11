@@ -1055,3 +1055,147 @@ Each row has a falsification condition. A missing test, skipped test, or test th
 Review A found that the exporter and tests used `new: { articleId, questions }`, which the merged strict schema rejects. The accepted shape has `articleId`, `mcq`, `saq`, and `laq`. Review A also found that T9-6 did not call the exporter, M9-8 and M9-9 did not fail their mapped rows, Red omitted tsc, and the earlier closed-file range included unrelated commits. The corrected rows and gates address these findings. The earlier `monorepo-answers-20261208.md` proposal was wrong; historical Task 9.1 and 9.2 evidence remains unchanged.
 
 **Phase 9 record:** the phase base is `a6a5ca76` (Review A F3); the Task 9.2 evidence is historical (F4); the mutant logs run one row each with a test-name filter (F5).
+
+# Test strategy: Primary injector, Phase 10 (deletion script for the new schema)
+
+Track: `primary_injector_20261001`. Phase 10 writes one script that deletes old rows on the new schema. The script writes nothing in production before Daniel's deletion Task. Plan: `plan.md`, Phase 10.
+
+## 1. Immutable phase base
+
+- The orchestrator captures `phase_base_sha=$(git rev-parse HEAD)` immediately after the Task 10.1 commit and before Task 10.2. This value is immutable. Do not use or embed an earlier SHA.
+- Each Red or Green role uses its own start SHA for `--changed`. Name `__tests__/delete-new-articles.test.ts` in the command because targeted proof is required.
+- The aggregate suite runs only at acceptance and at closeout. It does not run while a Red task is intentionally red.
+- The orchestrator captures an aggregate-suite baseline only after an aggregate failure, from the immutable phase base in a clean archive copy.
+
+## 2. Contract and architecture guardrails
+
+- The script targets the new schema. The article table is `articles` with uuid ids. The child tables are `multiple_choice_questions`, `short_answer_questions`, `long_answer_questions`, and `sentencs_and_words_for_flashcard`.
+- The dry run opens one read-only transaction and writes no row. It prints the plan: each target class, its article uuid, and its row count.
+- The apply path takes a Cloud SQL backup first. Then it writes a content copy of the rows. Then it deletes in one transaction.
+- The copy and the delete log go to the `--out` folder that the caller names. The script refuses a folder inside the repository.
+- The apply path refuses without `--approval-ref <Task id>`. The value names Daniel's deletion Task.
+- The script reads `PRIMARY_V2_DATABASE_URL` and rewrites it through `dashboard/scripts/db/proxy-url.js`. No line prints the URL.
+- The script reads the delete rules from `information_schema` on the new schema. It refuses a rule that is not CASCADE, as the legacy script does.
+- The script refuses an id that a package uses through `db.new.articleId` or `meta.replaces`. It refuses an article with `is_published = true` in the new schema. It refuses an article with a student row or a progress row. It refuses an article at another level.
+- The script never deletes a student answer row. The `question_id` of a student answer stays a text value with no foreign key.
+- Each run writes one log line. The apply appends one line to `delete-log.jsonl` in the out folder.
+- The script is one new file: `dashboard/scripts/delete-new-articles.ts`. It changes no other script, no package, and no injector file.
+- No line of the script or of the test holds a database URL, a password, or lesson text.
+
+## 3. Risk and review applicability
+
+| Scope | Risk | Reason |
+|---|---|---|
+| Phase 10 contract | high | The script deletes rows in production. A wrong row can remove student content. |
+| Task 10.1 strategy | medium | It sets the rows, the mutants, and the refusal rules. |
+| Task 10.2 Red | high | The rows must fail against the current code and the current absence of the script. |
+| Task 10.3 Green | high | It writes the delete path and the refusal rules. |
+| Task 10.4 review | high | A wrong deleted row blocks. The reviewer reads the diff and the rows. |
+| Task 10.5 rehearsal | high | It runs the apply path on a copy of the real schema. |
+| Task 10.6 production deletion | high | Daniel's deletion Task and a backup come first. |
+
+| Review | Applies? | Proof |
+|---|---|---|
+| Security review | Yes, narrow | The script reads one env var, never prints it, and never deletes a student row. |
+| UX/API review | Yes, narrow | The CLI contract holds the flags, the exit codes, and the output lines. |
+| Adversarial testing | Yes, through M10-1 to M10-12 | Each mutant must fail its named row. |
+| Browser review | No | This phase has no interface. |
+
+## 4. Fixtures, doubles, and proof classes
+
+- The tests run on PGlite with `dashboard/lib/inject/rehearsal-schema.sql`. The fixture holds the tables `articles`, the four child tables, and the three link tables.
+- The fixture seeds articles at one level, articles at another level, published articles, articles with student rows, and articles with progress rows. It seeds question rows, flashcard rows, and student answer rows.
+- The tests write ASCII package files in a temporary folder. The files hold `db.new.articleId` and `meta.replaces` values.
+- No test reads real packages, `content/primary`, `docs/content-plans/data/`, the shared fixture, or `checks.ts`.
+- The tests call the real script functions. No mock replaces the database or the filesystem.
+- Targeted Red and Green command:
+
+```bash
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/delete-new-articles.test.ts'
+```
+
+- Project gates:
+
+```bash
+PROJECT_TESTS='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run"'
+PROJECT_LINT='cd dashboard && npx eslint scripts/delete-new-articles.ts __tests__/delete-new-articles.test.ts --no-error-on-unmatched-pattern'
+PROJECT_CHECKS='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && npx tsc --noEmit"'
+```
+
+Every Vitest and tsc command runs through one `heavy-run.sh`. Accept an aggregate failure as pre-existing only when the same test name fails at the immutable `phase_base_sha` in a clean archive copy.
+
+| Proof kind | What it proves | What it does not prove |
+|---|---|---|
+| Live behavior: PGlite tests | The refusal rules, the plan, the transaction, the log line, and the secret rule on the fixture schema. | The real schema of `primary_v2`. |
+| Copy rehearsal | The script on a copy of the real schema, with labeled counts before and after the apply. | The production database. |
+| Static architecture checks | Closed files, the closed file list of this phase, and no forbidden write. | Runtime output. |
+| Deferred live behavior | The production deletion runs only after Daniel's deletion Task and a backup. | Not part of this phase. |
+
+## 5. Rows, Red and Green gates, and mutants
+
+Each row has a falsification condition. A missing test, a skipped test, or a test that passes against the current code fails Red.
+
+| Row | Kind | Proof and falsification |
+|---|---|---|
+| D10-1 | RED | The dry run opens one read-only transaction and writes no row. A second run prints the same plan. Fails on a written row or a different plan. Mutant M10-1. |
+| D10-2 | RED | The plan lists each target class, its article uuid, and its row count. Fails on a missing class, a missing count, or a missing uuid. Mutant M10-2. |
+| D10-3 | RED | The script refuses an id that a package uses through `db.new.articleId` or `meta.replaces`. Fails when the script plans or deletes that id. Mutant M10-3. |
+| D10-4 | RED | The script refuses an article with `is_published = true` in the new schema. Fails when the script plans or deletes that article. Mutant M10-4. |
+| D10-5 | RED | The script refuses an article with a student row or a progress row. It never deletes a student answer row. Fails when the script plans that article or deletes a student row. Mutant M10-5. |
+| D10-6 | RED | The script refuses an article at another level. Fails when the script plans that article. Mutant M10-6. |
+| D10-7 | RED | The script reads the delete rules from `information_schema` on the new schema and refuses a rule that is not CASCADE. Fails when it plans a delete under such a rule. Mutant M10-7. |
+| D10-8 | RED | `--apply` refuses without `--approval-ref <Task id>`. Fails when it deletes without that value. Mutant M10-8. |
+| D10-9 | RED | The apply path takes the backup first, writes the content copy, then deletes in one transaction. A failed delete leaves every row in place. Fails on a missing step or a partial delete. Mutant M10-9. |
+| D10-10 | RED | Each run writes one log line. The apply appends one line to `delete-log.jsonl` in the out folder. Fails on a missing line or on a line that holds a URL or lesson text. Mutant M10-10. |
+| D10-11 | RED | No line of the script or of the test holds a database URL, a password, or lesson text. Fails on any hit. Mutant M10-11. |
+| D10-12 | RED | The delete touches only the rows of the plan. The count of deleted rows equals the count of the plan. Fails when a row outside the plan goes. Mutant M10-12. |
+
+**Task 10.2 Red gate:** run the targeted command above. Require the intended rows to fail against the current code, zero skips, ESLint exit 0, and only `dashboard/__tests__/delete-new-articles.test.ts` added. **Task 10.3 Green gate:** require the targeted command, `REGRESSION_TESTS`, ESLint, and `PROJECT_CHECKS` to exit 0, with zero skips. **Closeout gate:** apply M10-1 to M10-12 in scratch copies; each mutant must fail the row listed below. Record each result in `green-10-3-mutants-<sha8>.txt`. A mutant that survives or fails another row only fails closeout.
+
+| Mutant | Change | Required failing row |
+|---|---|---|
+| M10-1 | The dry run opens a write transaction, or it writes a row. | D10-1 |
+| M10-2 | The plan drops a row class or a count. | D10-2 |
+| M10-3 | The package id check reads only `db.legacy`. | D10-3 |
+| M10-4 | The published check is dropped. | D10-4 |
+| M10-5 | The student row check is dropped. | D10-5 |
+| M10-6 | The level check is dropped. | D10-6 |
+| M10-7 | The delete rule check is dropped. | D10-7 |
+| M10-8 | The approval check is dropped. | D10-8 |
+| M10-9 | The delete runs before the backup, or the transaction commits in parts. | D10-9 |
+| M10-10 | The log line is dropped, or it holds the URL. | D10-10 |
+| M10-11 | The script prints the URL or the lesson text. | D10-11 |
+| M10-12 | The delete uses a wider condition than the plan. | D10-12 |
+
+## 6. Review, acceptance, and the intentionally red aggregate suite
+
+- Task 10.4 reviews the head after Task 10.3, by a family other than Red and Green. It reads the diff, the test file, and the mutant file. Only a wrong deleted row blocks. Such a finding names a deleted row outside the plan, a refused row inside the plan, or a student row that goes. It also names a delete without a backup. Other findings go to `measure/tech-debt.md`.
+- The acceptance runs the targeted test, `REGRESSION_TESTS`, `PROJECT_TESTS`, ESLint, and `PROJECT_CHECKS`. The phase diff holds only `dashboard/scripts/delete-new-articles.ts`, `dashboard/__tests__/delete-new-articles.test.ts`, and the Measure files of this track. The test file holds zero Thai characters and zero `measure/tracks` references.
+- Between Red and Green, only the targeted command runs. The failure is intentional. At acceptance and closeout, the aggregate suite must pass except exact failures proven at the immutable `phase_base_sha`.
+
+## 7. The copy rehearsal (Task 10.5)
+
+- The PM runs the Cloud SQL export of `primary_v2` and gives a fresh copy. The request is `PM, deferred:advantage-pr`.
+- The orchestrator restores the copy in a local PostgreSQL 17 container on 127.0.0.1. The export file stays outside the repository.
+- The dry run runs first. It must exit 0 and print the plan with labeled counts.
+- The apply runs on the copy only. It names the Task of this phase as `--approval-ref`. It never points at production.
+- The checks after the apply: the target rows are 0; every other row keeps its count; each refused article keeps its rows; the student answer rows keep their count; the log holds one line per run; the out folder holds the content copy; `git status --porcelain -- content` prints 0 lines; 0 hits of `postgres(ql)?://`; 0 Thai characters.
+- The expected counts go on the plan line of Task 10.5. The rehearsal proves the script on the real schema. It does not prove the production delete.
+
+## 8. Anti-pattern coverage and falsification
+
+| Class | Phase 10 defense and falsification |
+|---|---|
+| A1 | Retired. This phase adds no marker parser. Falsified if a future parser lacks explicit marker cases. |
+| A2 | No consent-based publication occurs. Falsified if scope adds publication without consent or anonymization proof. |
+| A3 | The rehearsal records labeled counts per row class and a total. Falsified if an unlabeled count passes. |
+| A4 | Red requires intended failures and zero skips. The apply path needs a fixture with target rows. Falsified if an empty fixture passes as a delete proof. |
+| A5 | Plan claims require captured command evidence. Falsified by a success claim whose cited command fails. |
+| A6 | The production deletion stays behind Daniel's deletion Task. Falsified by a completion claim before that Task. |
+| A7 | Scans match exact paths, keys, and URL patterns. No broad English-word filter. Falsified if a required hit disappears under a word filter. |
+| A8 | Retired. No marker parser is added. Falsified if a future parser lacks explicit marker cases. |
+| A9 | Acceptance checks the test file for `measure/tracks` references and requires zero hits. Falsified by any hit. |
+| A10 | No generated facts change. Falsified if the phase changes generated facts without a refresh hook. |
+| A11 | The PGlite rows prove the script on the fixture schema. The copy rehearsal proves the script on the real schema. Falsified if synthetic proof is reported as real-schema proof. |
+
+**Phase 10 record:** the deletion stays behind Daniel's gate. Task 10.5 runs on a copy only. Task 10.6 names Daniel's Task id as `--approval-ref`.

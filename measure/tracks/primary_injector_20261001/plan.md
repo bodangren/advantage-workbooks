@@ -1,6 +1,6 @@
 # Plan: Primary injector
 
-*Status: reopened 2026-12-08 (PM): goal: the 550 finished level 5-9 packages can go into the app; dry runs and local copies only. Phase 5 holds the work; its strategy is `test-strategy.md`. A production write and any deletion stay Daniel's gates (the `[b]` lines of Phase 5).*
+*Status: reopened 2026-12-08 (PM): goal: the 550 finished level 5-9 packages can go into the app; dry runs and local copies only. Phase 5 holds the work; its strategy is `test-strategy.md`. A production write and any deletion stay Daniel's gates (the `[b]` lines of Phase 5). Phase 10 opened 2026-12-12 (PM): one deletion script for the new schema.*
 *E12 real write: no write (decision 2026-11-27); C10 verified 248 of 250*
 *Phase 6 added 2026-12-08 (PM order): one Thai-check page for each level, level 5 first. Daniel approves level by level. Its strategy is the part "Phase 6" of `test-strategy.md`.*
 
@@ -788,3 +788,59 @@ The orchestrator runs `ra-quota pick red` and `ra-quota pick green --not-family 
 **Red, Task 9.1:** Add only `dashboard/__tests__/tag-export-new-ids.test.ts`. Build schema-valid synthetic packages in memory or temporary folders with ASCII strings; do not read real packages, `content/primary`, the shared fixture, or `checks.ts`. Test the `new` shape, merged map order, simultaneous legacy and new blocks, absent `new` byte stability, deterministic key order, and unchanged package order. Load the behavior under test directly; do not replace it with a mock. Every row must fail for a named contract violation, and no test may skip.
 
 **Green, Task 9.2b:** Change only `dashboard/lib/lesson-package/tag-export.ts`. Emit exactly `{ articleId, mcq, saq, laq }` from `db.new`; each class map uses package question IDs as keys and new question IDs as values. Emit empty maps for empty classes. Preserve legacy behavior, omit `new` when `db.new` is absent, and preserve bytes for entries without `db.new`. Do not add a network call, environment read, package write, or real tags-file export. Pass the focused gate and every named mutant.
+
+## Phase 10: Deletion script for the new schema
+
+Goal (PM, 2026-12-12): the two old-row deletions that wait behind Daniel's deletion gate get one script that works on the new schema. The script deletes the old question rows and the old flashcard rows of the 229 rebuilt articles. It also deletes the 42 similar level 5 old articles. The script writes nothing in production before Daniel's Task and a backup. Strategy: `test-strategy.md`, part "Phase 10".
+
+**State and facts (verified 2026-12-12)**
+
+- `dashboard/scripts/delete-legacy-articles.ts` reads the legacy schema. It uses the table `article` and the table `user_lesson_progress`. It also uses the tables `assignments` and `article_activity_logs`, cuid text ids, the env var `LEGACY_DATABASE_URL`, and the file `docs/content-plans/data/duplicates-levels-1-4.json`.
+- The script exits 1 on the new schema. Its first error line reads `relation "article" does not exist`. The copy holds `article` only as a view in schema `tutor_compat` with text ids. The child tables hold uuid `article_id` values. Evidence: `measure/runs/primary_injector_20261001/rehearsal-real-copy-20261210.txt`, lines 60 to 65.
+- The injector replaces the rows of a rebuilt article per lesson. `deleteOthersNewSql` (`dashboard/lib/inject/new-db.ts:269-271`) deletes every row of that article whose id is not in the keep list. A mapped row keeps its uuid and is updated in place. Task 10.1 counts the rows that remain.
+- The count query read the old question rows of the 49 level 9 keep articles before the level 9 write: `old_questions mcq 490, saq 245, laq 243`. Evidence: `measure/runs/primary_injector_20261001/prod-count-l9-20261211.txt`, line 15.
+- The file `docs/content-plans/data/duplicates-levels-5-9.json` holds 229 groups. Level 5 holds 42 articles that are not the keep. Levels 6 to 9 hold none. The rehearsal found the 42 old articles in the copy with fingerprint `1a631b0e769f63de36fa5fb1dd5fd4ad`. Evidence: `measure/runs/primary_injector_20261001/rehearsal-real-copy-20261210.txt`, line 49.
+- A student answer keeps a text `question_id`. No foreign key points at it. The script never deletes a student answer row.
+
+**Rules of this phase**
+
+- No production write in this phase. Task 10.6 holds the production deletion. Every earlier task works on tests or on a copy.
+- The dry run opens one read-only transaction and writes no row.
+- The apply path takes a Cloud SQL backup first. Then it writes a content copy of the rows. Then it deletes in one transaction.
+- The copy and the delete log go to the `--out` folder that the caller names. The script refuses a folder inside the repository.
+- The apply path refuses without `--approval-ref <Task id>`.
+- The script reads `PRIMARY_V2_DATABASE_URL` and rewrites it through `dashboard/scripts/db/proxy-url.js`. No line prints the URL.
+- The script reads the delete rules from `information_schema` on the new schema. It refuses a rule that is not CASCADE.
+- The script refuses an id that a package uses (`db.new.articleId`, `meta.replaces`). It refuses an article that is published in the new schema. It refuses an article with a student row or a progress row. It refuses an article at another level.
+- Every evidence file holds 0 hits of `postgres(ql)?://` and 0 Thai characters.
+- Commit with `git commit -- <explicit paths>`. No `git add -A`, no amend, reset, revert, or stash. Never stage `video/**`, `dashboard/raw.json`, `dashboard/AGENTS.md`, or the `measure/runs/` files of other tracks.
+- No pnpm and no `npm install`.
+- Before a task changes a file outside `measure/`, mark the task `[~]` here.
+
+**Gate commands**
+
+```bash
+RED_TEST_COMMAND='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run __tests__/delete-new-articles.test.ts"'
+GREEN_TEST_COMMAND='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run __tests__/delete-new-articles.test.ts"'
+REGRESSION_TESTS='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run __tests__/inject-new-db.test.ts __tests__/inject-integration.test.ts __tests__/inject-legacy.test.ts __tests__/inject-sql.test.ts __tests__/inject-gcloud-retry.test.ts __tests__/rebuild-map.test.ts"'
+PROJECT_TESTS='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run"'
+PROJECT_LINT='cd dashboard && npx eslint scripts/delete-new-articles.ts __tests__/delete-new-articles.test.ts --no-error-on-unmatched-pattern'
+PROJECT_CHECKS='HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && npx tsc --noEmit"'
+```
+
+`REGRESSION_TESTS` holds the six injector test files of Phase 5. `PROJECT_TESTS` is the full suite. It runs at acceptance and at closeout, in one heavy-run. The aggregate suite does not run while a Red task is intentionally red.
+
+**Tasks**
+
+- [ ] Task 10.1 (Strategy): the Phase 10 part of `test-strategy.md` and this plan section. The part holds the state facts, the risk classes, the rows D10-1 to D10-12, the mutants M10-1 to M10-12, and the anti-pattern coverage. The part was drafted on 2026-12-12 in the commit that opened the phase. The strategy role confirms it and writes the log. Done when: every row names a falsification condition; every mutant names one row; the part states each rule of this phase. Owner: Strategy. Evidence: `measure/tracks/primary_injector_20261001/test-strategy.md` and `measure/runs/primary_injector_20261001/strategy-p10-<sha8>.log`; the commit subject starts `measure(strategy): primary injector phase 10`.
+- [ ] Task 10.2 (Red): the new test file `dashboard/__tests__/delete-new-articles.test.ts`. It runs on PGlite with `dashboard/lib/inject/rehearsal-schema.sql`. It seeds articles, question rows, flashcard rows, and student rows. It writes ASCII package files in a temporary folder. It imports `dashboard/scripts/delete-new-articles.ts`, which does not exist yet. Rows D10-1 to D10-12 of `test-strategy.md`. The Red family differs from the Green family. Done when: `RED_TEST_COMMAND` exits 1; `failed` equals the count of the RED rows; `skipped` 0; ESLint exits 0; `git diff --name-only` shows the new test file only. Owner: Red. Evidence: the RED log `measure/runs/primary_injector_20261001/mid-red-p10-<sha8>.log`.
+- [ ] Task 10.3 (Green): the new script `dashboard/scripts/delete-new-articles.ts`. It exports `parseDeleteArgs` and `main`. The dry run reads and prints the plan. The apply path backs up, writes the content copy, then deletes in one transaction. `--apply` refuses without `--approval-ref <Task id>`. `--out` names the folder of the copy. Done when: `GREEN_TEST_COMMAND` exits 0; `REGRESSION_TESTS` exits 0; `PROJECT_LINT` exits 0; `PROJECT_CHECKS` exits 0; each mutant M10-1 to M10-12 fails its named row. Owner: Green. Evidence: the GREEN log `measure/runs/primary_injector_20261001/jr-green-p10-<sha8>.log` and the mutant file `measure/runs/primary_injector_20261001/green-10-3-mutants-<sha8>.txt`.
+- [ ] Task 10.4 (Review, one pass): one review at the head after Task 10.3, by a family other than the Red and Green families. It covers the refusal rules, the order of the steps, the transaction, the log line, and the secret. Only a wrong deleted row blocks. Other findings go to `measure/tech-debt.md`. Result file: `measure/runs/primary_injector_20261001/review-a-p10-<sha8>.json`. Owner: Review. Evidence: the review JSON and its blocker count.
+- [ ] Task 10.5 (Green, run): the rehearsal on a fresh copy of `primary_v2`. The PM runs the Cloud SQL export and gives the copy. The request is `PM, deferred:advantage-pr`. The orchestrator restores the copy in a local PostgreSQL 17 container. Then it runs the dry run, then it runs the apply on the copy only. Done when: the dry run exits 0 and prints the plan; the apply exits 0; the copy holds 0 target rows after the apply; the copy keeps every other row; the student answer rows keep their count; the expected counts are on this plan line; 0 hits of `postgres(ql)?://`; 0 Thai characters. Owner: Green. The PM holds the export. Evidence: `measure/runs/primary_injector_20261001/delete-new-articles-copy-<yyyymmdd>.txt` and the log `measure/runs/primary_injector_20261001/jr-green-p10-t105-<sha8>.log`.
+- [b] Task 10.6 (wait): the real deletion in production, after Daniel's deletion Task and a backup. The dry run lists every row to delete. The apply names Daniel's Task id as `--approval-ref`. The backup id and the content copy path go on this line. Owner: deferred:deletion Task <id follows from the PM>.
+
+Order of work: Task 10.1, then Task 10.2, then Task 10.3, then Task 10.4, then Task 10.5, then Task 10.6. Task 10.6 waits for Daniel's deletion Task. Task 10.5 waits for the PM's export. No task of this phase writes to production.
+
+**Routing and immutable phase base**
+
+The orchestrator runs `ra-quota pick red` and `ra-quota pick green --not-family <Red's family>`, then starts one role at a time on each printed route. The review family differs from the Red and Green families. Non-Claude roles do not read `content/`, `docs/content-plans/data/`, the shared fixture, or `dashboard/lib/lesson-package/checks.ts`. Every Vitest and tsc command uses the heavy-run wrapper. The orchestrator captures `phase_base_sha=$(git rev-parse HEAD)` immediately after the Task 10.1 commit and before Task 10.2. This value is immutable. Each role uses its own start SHA for `--changed`.
