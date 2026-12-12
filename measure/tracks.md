@@ -134,9 +134,15 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## In Progress
 
-- [~] **Track: Primary injector: write lesson packages into the live and cutover Primary databases, and verify them (task C10).** *(Created: 2026-10-01)*
+- [~] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Created: 2026-10-07)*
+  *Link: [./tracks/book_covers_20261007/](./tracks/book_covers_20261007/)*
+  *Status: shelved, not done (PM 2026-11-29)*
+  *Reopened 2026-11-28 14:40 (PM): Forge delivered the 11 pictures; build the covers*
+  *reopen on a new cover method from the PM*
+
+- [b] **Track: Primary injector: write lesson packages into the live and cutover Primary databases, and verify them (task C10).** *(Created: 2026-10-01)*
   *Link: [./tracks/primary_injector_20261001/](./tracks/primary_injector_20261001/)*
-  *Status: levels 5 to 9 (550 packages) written to production primary_v2, verified, published and tags.json exported (level 9 published 2026-12-12, 88b4da0e); Phase 10 deletion script reviewed (round 3 PASS) and rehearsed on a fresh copy (Task 10.5); the real deletion, Task 10.6, waits for Daniel's deletion Task cmU5X2FZd3RTby1uWXFUVw (deferred:deletion)*
+  *Status: levels 5 to 9 (550 packages) written to production primary_v2, verified, published and tags.json exported (level 9 published 2026-12-12, 88b4da0e); Phase 10 deletion script reviewed (round 3 PASS) and rehearsed on a fresh copy (Task 10.5); the real deletion, Task 10.6, waits for Daniel's deletion Task cmU5X2FZd3RTby1uWXFUVw (deferred:deletion)* (marker [b] 2026-12-12: only Task 10.6 waits, for Daniel's approve; set it back to [~] when the real deletion runs)
   *E12 real write: no write (decision 2026-11-27); C10 verified 248 of 250*
 
 - [~] **Track: Science Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-05)* *(Reopened: 2026-12-07)*
@@ -170,12 +176,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 ## Future Roadmap
 
 ## Shelved Tracks
-
-- [ ] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Created: 2026-10-07)*
-  *Link: [./tracks/book_covers_20261007/](./tracks/book_covers_20261007/)*
-  *Status: shelved, not done (PM 2026-11-29)*
-  *Reopened 2026-11-28 14:40 (PM): Forge delivered the 11 pictures; build the covers*
-  *reopen on a new cover method from the PM*
 
 - [ ] **Track: Storytime Advantage release-1 print: the Level 2 unit 1 student book, the teacher book, the 7 read-along and 7 decodable books, the covers, and the card kit as PDF/X-1a; week 1 first; Daniel's approval by 2026-11-24, print order 2026-11-25.** *(Created: 2026-10-25)*
   *Link: [./tracks/storytime_print_r1_20261025/](./tracks/storytime_print_r1_20261025/)*
