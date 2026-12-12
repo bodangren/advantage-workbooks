@@ -8,18 +8,18 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
 
 ## Phase 1: Cover kit, cover data, and the front cover
 
-- [x] Task: Kit. `scripts/covers/extract-kit.ts --front <svg> --back <svg>` writes the shared layers (commit 2d39a44c)
+- [x] Task: Kit. `scripts/covers/extract-kit.ts --front <svg> --back <svg>` writes the shared layers (commit 2d39a44c) 2d39a44
       to `assets/cover-kit/` (front frame, back overlay with the panel, logos, QR code, and sign, A1
       badge; each the Canva page with every other element removed, rendered by Chrome with a
       transparent background) and a README with the source files and SHA-256 2d39a44
-- [x] Task: Fonts. League Spartan 700 (Fontsource 5.3.0, OFL) in `dashboard/assets/print-fonts/`; (commit 70e204e3)
+- [x] Task: Fonts. League Spartan 700 (Fontsource 5.3.0, OFL) in `dashboard/assets/print-fonts/`; (commit 70e204e3) 70e204e
       measured against the Canva title: 82.7 CSS px, pixel overlap 0.89 70e204e
-- [x] Task: Contract. `lib/covers/schema.ts` (Zod cover data) and `lib/covers/catalogue.ts` (16 (commit 70e204e3)
+- [x] Task: Contract. `lib/covers/schema.ts` (Zod cover data) and `lib/covers/catalogue.ts` (16 (commit 70e204e3) 70e204e
       books, Origins 1 → Adventure 9.3, display name, level, next book, CEFR badge A1 for levels
       1–6) 70e204e
-- [x] Task: Copy check. `lib/covers/check.ts` (R5); the Canva Origins 3.2 back text fails; three (commit 70e204e3)
+- [x] Task: Copy check. `lib/covers/check.ts` (R5); the Canva Origins 3.2 back text fails; three (commit 70e204e3) 70e204e
       mutations caught 70e204e
-- [x] Task: Front template and render. `lib/covers/compose.ts`, `lib/covers/template.ts`, and (commit b61b1bae)
+- [x] Task: Front template and render. `lib/covers/compose.ts`, `lib/covers/template.ts`, and (commit b61b1bae) b61b1ba
       `scripts/covers/make-cover.ts <book> --front`: a 1474 × 2000 PNG. R3 (mean difference per
       channel against the Canva render, 1474 × 2000): Origins 1 page 8.4, title band 13.7; Origins
       3.2 (art at the top) 11.7 and 14.8. Origins 2 and 3.1 differ only in the title band (27.0,
@@ -27,53 +27,53 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       the art on every page except the Origins 3.2 front, so the placement is cover data
       (`art.align`, default center), not kit data
 - [x] Task: The Quest 4 front PNG (`assets/PA-Quest-4-Front Cover.png`); Daniel approved it (2026-10-07) b61b1ba
-- [x] Task: Measure - User Manual Verification 'Phase 1' (Protocol in workflow.md): 24 tests pass; Daniel checked the Quest 4 front (commit c58fa540)
+- [x] Task: Measure - User Manual Verification 'Phase 1' (Protocol in workflow.md): 24 tests pass; Daniel checked the Quest 4 front (commit c58fa540) c58fa54
 
 ## Phase 2: Back cover and the new back text
 
-- [x] Task: Thai face (commit c58fa540). The Canva fallback is Noto Sans Thai 400 (OFL; pixel overlap 0.953 at
+- [x] Task: Thai face (commit c58fa540). The Canva fallback is Noto Sans Thai 400 (OFL; pixel overlap 0.953 at c58fa54
       13.6 pt). Latin text on the back is League Spartan 700 at 16.35 pt (0.889): Canva has only the
       bold face, so every Latin letter is bold. One font size with `size-adjust: 83.18%` on Noto
       Sans Thai gives both sizes
-- [x] Task: Back template (`backPage`, `lib/covers/back-text.ts`). Two text boxes at the Canva (commit c58fa540)
+- [x] Task: Back template (`backPage`, `lib/covers/back-text.ts`). Two text boxes at the Canva (commit c58fa540) c58fa54
       baselines (the page script measures the first baseline and moves the box: Chrome rounds font
       metrics to whole pixels); line pitch 18.94 / 18.16 pt. R4: the rebuilt Canva Origins 3.2 back
       (Canva text and line breaks) differs by 10.2 per channel on the page, 12.0 in the text box.
       Lines break only at spaces (Chrome alone splits Thai compounds: "งาน / อดิเรก";
       `word-break: keep-all` has no effect on Thai); `|` marks more break points. The render fails
       when the text is longer than the panel or a run is wider than the box (`--draft` to see it)
-- [x] Task: Back text data for Origins 1, 2, 3.1, 3.2, and Quest 4 (back art: the current art, Daniel 2026-10-07) (commit c58fa540; improved; Thai drafted by
+- [x] Task: Back text data for Origins 1, 2, 3.1, 3.2, and Quest 4 (back art: the current art, Daniel 2026-10-07) (commit c58fa540; improved; Thai drafted by c58fa54
       Claude); the copy check passes; Daniel approved the Thai (2026-10-07)
-- [x] Task: The back PNGs of the five books; Daniel's check. `assets/PA-<Book>-Back Cover.png` (commit 7a796028)
+- [x] Task: The back PNGs of the five books; Daniel's check. `assets/PA-<Book>-Back Cover.png` (commit 7a796028) 7a79602
       (1474 × 2000 RGB); the Origins 2 and 3.1 pictures replace the Canva backs 7a79602
-- [x] Task: Measure - User Manual Verification 'Phase 2' (Protocol in workflow.md) (commit f134a7aa)
+- [x] Task: Measure - User Manual Verification 'Phase 2' (Protocol in workflow.md) (commit f134a7aa) f134a7a
   Evidence: vision look judge PASS (claude-agent/sonnet#xhigh, ra-quota vision-review run 6105; PM order 2026-11-28 09:35: a look check is not a Daniel gate), measure/runs/book_covers_20261007/look-judge-p2-p3-d6032e47.json (sha256 of every judged image and PDF). Nonblocking: N1 badge pink shift in CMYK and N2 badge 1.7 mm from the top trim with no bleed: for the next printer proof; N3 to N7 noted in the artifact.
 
 ## Phase 3: Print files
 
-- [x] Task: Compose. sharp combines all picture layers of a side into one opaque image (commit 9923163d)
+- [x] Task: Compose. sharp combines all picture layers of a side into one opaque image (commit 9923163d) 9923163
       (2480 × 3366 px, 300 ppi); the template draws only text on it. The Quest 4 test print passes
       every `make-pdfx.ts` check with the fonts kept: one CMYK JPEG per page at 300 ppi, League
       Spartan and Noto Sans Thai embedded (CID TrueType), no Type 3 font, page 594.96 × 808.08 pt
       (Chrome's 210 × 285 mm, as the workbooks). CMYK makes the RA-logo cyan and the badge pink a
       little lighter (out of gamut; the same for any CMYK print of the Canva art)
-- [x] Task: `make-cover.ts <book> --print`: a 2-page Chrome PDF (`print-ready/chrome/<book>-cover.pdf`, (commit 9923163d)
+- [x] Task: `make-cover.ts <book> --print`: a 2-page Chrome PDF (`print-ready/chrome/<book>-cover.pdf`, (commit 9923163d) 9923163
       checked: 2 pages, page size, no Type 3, fonts embedded), then `make-pdfx.ts --keep-fonts`, to
       `~/Desktop/print-ready/Primary-Advantage-<Book>-Cover_PDFX-1a.pdf` (`--out-dir` for a test)
-- [x] Task: The Origins 3.2 and Quest 4 print PDFs after Daniel approves the Thai text (printer: week (commit 4cd3d23a)
+- [x] Task: The Origins 3.2 and Quest 4 print PDFs after Daniel approves the Thai text (printer: week (commit 4cd3d23a) 4cd3d23
       of 2026-10-12). Contact lines fixed (Daniel, 2026-10-07): 099-005-8038, TikTok 4cd3d23.
       `~/Desktop/print-ready/Primary-Advantage-{Origins-3.2,Quest-4}-Cover_PDFX-1a.pdf` (7.3 / 6.2 MB):
       every `make-pdfx.ts` check passes; poppler: 2 pages 594.96 × 808.08 pt, one 2480 × 3366 CMYK
       JPEG per page at 300 ppi, League Spartan Bold and Noto Sans Thai Regular embedded (no bold
       Thai in the text, so the Thai 700 face is not used); pages looked at
-- [x] Task: Docs. tech-stack.md (League Spartan, the cover pipeline), lessons-learned.md, (commit 1fcc23a1)
+- [x] Task: Docs. tech-stack.md (League Spartan, the cover pipeline), lessons-learned.md, (commit 1fcc23a1) 1fcc23a
       tech-debt.md 1fcc23a
-- [x] Task: Measure - User Manual Verification 'Phase 3' (Protocol in workflow.md) (commit f134a7aa)
+- [x] Task: Measure - User Manual Verification 'Phase 3' (Protocol in workflow.md) (commit f134a7aa) f134a7a
   Evidence: vision look judge PASS (claude-agent/sonnet#xhigh, ra-quota vision-review run 6105; PM order 2026-11-28 09:35: a look check is not a Daniel gate), measure/runs/book_covers_20261007/look-judge-p2-p3-d6032e47.json (sha256 of every judged image and PDF). Nonblocking: N1 badge pink shift in CMYK and N2 badge 1.7 mm from the top trim with no bleed: for the next printer proof; N3 to N7 noted in the artifact.
 
 ## Phase 4 (later; separate approval): levels 5–9 [phase_base_sha: 174e3e2f] [checkpoint: c49b74eb]
 
-- [x] Task: Hero references and a test of one wide picture (Quest 5, 2026-10-07). mmx image-01 (commit 2d39a44c)
+- [x] Task: Hero references and a test of one wide picture (Quest 5, 2026-10-07). mmx image-01 (commit 2d39a44c) 2d39a44
       (`--subject-ref` with the heroes cut from the Quest 4 front, 2048 × 1392): generic cartoon
       style, other faces, heroes over the center line; failed. Muse (`meta/muse-image`, OpenRouter,
       `aspect_ratio 3:2` = 1920 × 1280, references: heroes from Quest 4, fox from Origins 3.2, the
@@ -81,7 +81,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       say "left half = back cover" (Muse then draws a divider); say "one continuous painting, no
       divider"; give the hero size by place (heads at the middle of the height, feet one sixth above
       the bottom). Cut: 1886 × 1280 → two pages of 943 × 1280 (about 114 ppi) (evidence: the text above; Muse chosen 2026-10-07)
-- [x] Task: One wide picture (R8) for each of Quest 5, Quest 6.1, 6.2, and Adventure 7.1–9.3, from (commit 44e48f12)
+- [x] Task: One wide picture (R8) for each of Quest 5, Quest 6.1, 6.2, and Adventure 7.1–9.3, from (commit 44e48f12) 44e48f1
       `docs/content-plans/primary-cover-art-plan.md`; Daniel approves each picture. Money gate
       open: Daniel said "Go" (Google Tasks item TEpCMklwY2YxSXZvV3gtSA, 2026-11-27, relayed by
       the PM): up to 0.40 USD for 11 pictures through Muse via Forge. The plan has 11 rows: Quest
@@ -98,15 +98,15 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       within Daniel's 0.40 USD go. Copied to `assets/PA-<Book>-wide.png` at 44e48f12 (sha256 of each
       picture equals the Forge file). The vision look judge approval of the pictures follows
       (PM order 2026-11-28 14:40).
-- [x] Task: Readiness without art (no spend) bc70cd9d: a dry build of the 11 level 5–9 covers (Quest 5, 6.1, 6.2, Adventure 7.1, 7.2, 8.1, 8.2, 8.3, 9.1, 9.2, 9.3) with a neutral placeholder picture: front and back PNGs, the copy check, and the print PDF to a test folder; list every data or code gap that blocks a one-command build when the Muse art lands.
+- [x] Task: Readiness without art (no spend) bc70cd9d: a dry build of the 11 level 5–9 covers (Quest 5, 6.1, 6.2, Adventure 7.1, 7.2, 8.1, 8.2, 8.3, 9.1, 9.2, 9.3) with a neutral placeholder picture: front and back PNGs, the copy check, and the print PDF to a test folder; list every data or code gap that blocks a one-command build when the Muse art lands. bc70cd9
       Evidence: `readiness-2026-11-28.md` (table for each book, 5 gaps, the one-command build, Daniel's approvals).
       Placeholder art, scratch root with stand-in Quest 4 back text: the 11 fronts build; Quest 5, 6.1, 6.2
       build front, back, and a print PDF that passes every check; the 8 Adventure backs fail the fit test
       (body 38.2 pt, Adventure 9.3 19.2 pt) with the stand-in text, and build with shorter text. Cover tests: 4 files, 27 tests pass
-- [x] Task: Draft the cover data of the 11 books (English and Thai back text, Claude draft; approval status draft) within the fit budget; the copy check and the back fit pass with the placeholder picture. Commit 9f052d32 (`content(covers)`, 11 new files `content/covers/{quest-5,quest-6.1,quest-6.2,adventure-7.1,…,adventure-9.3}.json`).
+- [x] Task: Draft the cover data of the 11 books (English and Thai back text, Claude draft; approval status draft) within the fit budget; the copy check and the back fit pass with the placeholder picture. Commit 9f052d32 (`content(covers)`, 11 new files `content/covers/{quest-5,quest-6.1,quest-6.2,adventure-7.1,…,adventure-9.3}.json`). 9f052d3
       Evidence: each file has `art.wide` = `assets/PA-<Book>-wide.png` (the file does not exist until Forge delivers the Muse picture) and `back.book` plus `back.canDo` in Thai. The English text is in the handoff only (the cover shows Thai). Quest 5 to 6.2: 3 points; Adventure 7.1 to 9.2: 2 points (plus the script's "next" point); Adventure 9.3: 3 points (no "next" point). First-book wording only on Adventure 7.1. Every point comes from the lesson map of the book (`docs/content-plans/primary-<book>-plan.md`). Scratch root `~/.cache/covers-data/root` (copy of `content/covers` and the kit, placeholder art): `make-cover.ts <book> --front --back` and `--print` exit 0 for all 11 books (copy check and fit pass; print PDFs 2 pages, PDF/X-1a, "All checks pass"). The Quest 5 text first overflowed by 19.2 pt; two shorter lines fixed it. Tests: `cover-check-first-book`, `covers-*`: 5 files, 46 tests pass; with `quest-cover-*` and `storytime-print-covers*`: 28 files, 529 tests pass. Thai: 37 lines in `~/Desktop/handoff/levels-5-9-cover-text-thai-check-2026-11-28/` (README.md, THAI-LINES.md, `back-pngs/` with 11 placeholder backs, MANIFEST.txt sha256 66d85251923b60d532b81d4cdbc94afbfa50b52c8cd1419702b43762ac9c18e7). Status: draft; no Daniel words in the files
-- [x] Task: Daniel approves every Thai line of the 11 cover texts (gate: thai) (commit 9f052d32). Evidence: Daniel "Approved", Task Mm1qVHlOMXJXTGtONkFrXw, reply UE1ULXAwUkVLdkxySUJYaw, 2026-11-28 (PM relay 09:40 ICT); all 37 lines stand as written; MANIFEST sha256 66d85251923b60d532b81d4cdbc94afbfa50b52c8cd1419702b43762ac9c18e7; 37 of 37 lines equal content/covers at 5e809e17. The cover files and their schema have no approval field, so the record is here only; no cover file changed.
-- [x] Task: Copy check: "first book of the series" wording on a book that is not first. `FIRST_BOOK_PHRASES` in `dashboard/lib/covers/check.ts` has only "first step" and its Thai form, so the Quest 4 text (first book of the series) passed the check for Quest 5 to Adventure 9.3. Red test first (series-aware phrase list: the wording is true only for Origins 1, Quest 4, and Adventure 7.1), then Green. Green commit 101cf6e9.
+- [x] Task: Daniel approves every Thai line of the 11 cover texts (gate: thai) (commit 9f052d32). Evidence: Daniel "Approved", Task Mm1qVHlOMXJXTGtONkFrXw, reply UE1ULXAwUkVLdkxySUJYaw, 2026-11-28 (PM relay 09:40 ICT); all 37 lines stand as written; MANIFEST sha256 66d85251923b60d532b81d4cdbc94afbfa50b52c8cd1419702b43762ac9c18e7; 37 of 37 lines equal content/covers at 5e809e17. The cover files and their schema have no approval field, so the record is here only; no cover file changed. 9f052d3
+- [x] Task: Copy check: "first book of the series" wording on a book that is not first. `FIRST_BOOK_PHRASES` in `dashboard/lib/covers/check.ts` has only "first step" and its Thai form, so the Quest 4 text (first book of the series) passed the check for Quest 5 to Adventure 9.3. Red test first (series-aware phrase list: the wording is true only for Origins 1, Quest 4, and Adventure 7.1), then Green. Green commit 101cf6e9. 101cf6e
       Red commit 2eb086d6 (role_base_sha 254c24dd, phase_base_sha 174e3e2f). Green commit 101cf6e9 (`fix(covers)`, `dashboard/lib/covers/check.ts` only): targeted command 28 of 28 pass; all `__tests__/*cover*` run has 26 failures in `quest-cover-template.test.ts`, `quest-cover-f3f6.test.ts`, and `storytime-print-covers-16books.test.ts` (R15 contract diff, which lists `check.ts` and the Red-changed `covers-contract.test.ts`); eslint exit 0; `tsc --noEmit` exit 0.
       Evidence: `dashboard/__tests__/cover-check-first-book.test.ts` (19 tests) and one line of
       `covers-contract.test.ts` (the old error text names the phrase; the new contract names the rule
@@ -121,14 +121,14 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       case, each phrase, first-book set). Log: `measure/runs/book_covers_20261007/mid-red-p4-copycheck.log`
       R15 rescoped to Storytime commits (red_kind gap_closing), commit a3aa2832; quest-cover failures: storytime_l2_unit2_20261106, first failing commit c72e98ef (2026-11-25, Task 4.3 part 1, weeks 9 to 16 moved into l2)
       R15 now checks `git log e5266ce1..HEAD --grep <Storytime cover track ids or scope> -- <contract files>` is empty; the staged and working-tree diffs are dropped (no track can be named for them). R15 passes at HEAD; scratch-clone mutants: a Storytime commit on check.ts, back-text.ts, or covers-contract.test.ts fails it (4 of 4); a Primary commit on check.ts and a Storytime commit outside the contract files pass it.
-- [x] Task: Adventure series text; the CEFR badge for levels 7–9 (Daniel's decision). The A2 (commit d71d0abf)
+- [x] Task: Adventure series text; the CEFR badge for levels 7–9 (Daniel's decision). The A2 (commit d71d0abf) d71d0ab
       badge for levels 7–9 is done (8ae5985, 2026-10-07). The Adventure series text is in
       `content/covers/series.json`, key Adventure (2026-11-25, Claude). Thai approved by Daniel,
       "Ok", 2026-11-27 (Google Tasks VlU5RDhUcnp2QnI2YXpNVA, PM relay); the text is unchanged.
       Evidence class: owner-approved. `series.json` has no approval field, so the approval is
       recorded here only. Cover tests pass (4 files, 27 tests)
       Thai approved by Daniel, Ok, 2026-11-27 (Task VlU5RDhUcnp2QnI2YXpNVA); commit d71d0abf; A2 badge commit 8ae5985
-- [x] Task: Build the Adventure covers (7.1 to 9.3) when the Muse art lands. (commit 44e48f12) Input: the Forge
+- [x] Task: Build the Adventure covers (7.1 to 9.3) when the Muse art lands. (commit 44e48f12) Input: the Forge 44e48f1
       request folder `~/Desktop/handoff/levels-5-9-cover-art-request-2026-11-27/` and its results
       Evidence: commit 44e48f12 (`feat(covers)`, 33 files: 11 wide pictures, 11 front PNGs, 11 back PNGs in
       `assets/`). One heavy-run built all 11 books (`make-cover.ts <book> --front --back`, then `--print`):
@@ -141,7 +141,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       and Quest 4 PDFs keep their 2026-10-25 times). Tests: 28 files, 529 tests pass (`cover*`, `covers*`,
       `quest-cover*`, `storytime-print-covers*`); `tsc --noEmit` exit 0. Log:
       `measure/runs/book_covers_20261007/jr-green-p4-build.log`
-- [x] Task: Red. Title fit: the front title never touches the banner ornaments (look judge N1). (commit 56d851b5)
+- [x] Task: Red. Title fit: the front title never touches the banner ornaments (look judge N1). (commit 56d851b5) 56d851b
       Evidence: `dashboard/__tests__/covers-title-fit.test.ts` (18 tests: 16 gap tests, one for each catalogue book, plus
       the catalogue count and the Quest 4 pin). Red run 2026-11-28 (role_base_sha 073a72ab, phase_base_sha 174e3e2f):
       exit 1, 5 failed, 13 passed. The 5 are Adventure 7.2, 8.2, 8.3, 9.2, 9.3: "title touches the banner ornament
@@ -157,7 +157,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       `tsc --noEmit` exit 0. Command: `set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/covers-title-fit.test.ts`
       (one heavy-run; outputs in `/home/daniebo/.cache/covers-red-title/`). Log:
       `measure/runs/book_covers_20261007/mid-red-p4-titlefit.log`
-- [x] Task: Green. Title fit rule in the front template. (commit 9ce1fc79)
+- [x] Task: Green. Title fit rule in the front template. (commit 9ce1fc79) 9ce1fc7
       Green must keep the 3 accepted books and Quest 4 passing, and must make the 5 books pass with a gap of
       4 CSS px or more. After Green, rebuild the 5 covers (front PNG, print PDF) with the new rule.
       Evidence: `covers-title-fit.test.ts` 18 of 18 pass; the title ink keeps 15.7 CSS px or more from the
@@ -169,13 +169,13 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
       from the template until the re-render task. Handoff MANIFEST.txt sha256
       e66baead25d71c3e8a63ccd86d2c3bfcbcb5d76ca5e16135610d4b5f4ba445ed. Log:
       `measure/runs/book_covers_20261007/jr-green-p4-titlefit.log`
-- [x] Task: Rebuild the 5 covers (Adventure 7.1, 7.2, 8.1, 8.3, 9.3) from the re-rendered pictures with the title-fit rule, look judge again, update the handoff folder (starts when Forge delivers; see Waits). (commit bcb576cf)
+- [x] Task: Rebuild the 5 covers (Adventure 7.1, 7.2, 8.1, 8.3, 9.3) from the re-rendered pictures with the title-fit rule, look judge again, update the handoff folder (starts when Forge delivers; see Waits). (commit bcb576cf) bcb576c
       Evidence (build, look judge pending): assets commit bcb576cf (`feat(covers)`, 15 files: 5 wide, 5 front PNG, 5 back PNG).
       Forge pictures 1920 x 1280 RGB; sha256 old to new of `assets/PA-<Book>-wide.png` (new equals the Forge file): 7.1 1aff2862 to 01b04310, 7.2 a6b11577 to 10249d28, 8.1 92121417 to 6c0c4cef, 8.3 03fe4b06 to d8586c73, 9.3 44f20210 to d5148509 (full hashes in `jr-green-p4-rebuild5.log`).
       One heavy-run: `make-cover.ts <book> --front --back`, then `--print`, for the 5 books: every call exit 0; `make-pdfx.ts` "All checks pass" for each; print PDFs 2 pages, 594.96 x 808.08 pt, League Spartan Bold and Noto Sans Thai Regular embedded. The other 6 level 5 to 9 books and the 5 older books did not change (PDF times unchanged). Tests: 30 files, 568 tests pass (`cover*`, `covers*`, `quest-cover*`, `storytime-print-covers*`; title-fit gaps 15.7 CSS px or more); `tsc --noEmit` exit 0.
       Handoff `~/Desktop/handoff/levels-5-9-covers-2026-11-28/`: the 5 books copied; README marks them "rebuilt 2026-11-28, look check pending"; MANIFEST.txt sha256 3f57fbafeea0be57209a067e5fd197a7920f1c3569ac90304e8c0ec4a2f62b82 (34 lines, `sha256sum -c` OK). Next: the vision look judge on the 5 real covers.
       look judge r3 PASS (9113476e), measure/runs/book_covers_20261007/look-judge-p4-r3-9113476e.json
-- [x] Task: Covers for each book (commit 44e48f12) (commit bcb576cf)
+- [x] Task: Covers for each book (commit 44e48f12) (commit bcb576cf) bcb576c
       Built 11 (44e48f12); 6 pass the look judge, 5 wait for the re-render.
       6 final after look judge r2 PASS (3d97143e); 5 wait for the Forge re-render.
       All 11 final: 6 after look judge r2 (3d97143e), 5 after r3 (9113476e); handoff ~/Desktop/handoff/levels-5-9-covers-2026-11-28/ MANIFEST 901ba75f437cfeb4e3b66069948c601ee8e5539ad31bf2e0d740b288d8310698.
@@ -187,7 +187,7 @@ Spec: [spec.md](./spec.md). Source SVGs: `~/Downloads/Primary ADVANTAGE (210 x 2
 
 Phase acceptance PASS 2026-11-28 at c49b74eb (claude-agent/sonnet#xhigh, measure/runs/book_covers_20261007/phase-acceptance-p4-c49b74eb.json). Orchestrator decision F1: Review A and adversarial testing are waived for this file-only phase (no auth, network or input; the acceptance did the correctness work: Red at both Red commits reproduced, 12 of 12 mutants caught, a rebuild of all 11 covers byte-identical); the PM Thai rule limits every role here to the Claude family. F2: the spend total is 0.50 USD (0.35 under Daniel's 0.40 USD Go, 0.15 under the PM GO of 2026-11-28 for the fix); sent to the PM for Daniel's confirmation. F3: 8 Storytime pin tests hash HTML with an absolute path (cover-quest.ts) and fail in a clone at another path; pre-existing at 174e3e2f; tech-debt.md is at its cap, so recorded here. F4: R15 misses a Storytime commit with another track id (nit). F6: look notes for Daniel and the printer proof (crystal end down on Adventure 7.1 and 9.3; CMYK shift).
 
-- [x] Task: Red. The back-cover QR is the LINE link of Q-WB-20 in the kit and every back cover (final acceptance F1). (commit 25c8b5a2)
+- [x] Task: Red. The back-cover QR is the LINE link of Q-WB-20 in the kit and every back cover (final acceptance F1). (commit 25c8b5a2) 25c8b5a
       Q-WB-20 record (confirmed): `~/Desktop/advantage-pr/99-archive/open-questions-resolved.md`, section Q-WB-20 (RESOLVED 2026-10-25),
       and `~/Desktop/advantage-pr/measure/pm-log.md` rows of 2026-10-25 (A-05: "Cover swap executes now on Daniel's standing order",
       "Cover swap confirmed (printer hashes match the LINE-QR covers)", the facts-changed row). Daniel replaced the dead
@@ -208,7 +208,7 @@ Phase acceptance PASS 2026-11-28 at c49b74eb (claude-agent/sonnet#xhigh, measure
       reason is the old link); the 17 quiet-zone tests fail (luminance 88.9 to 109.2 of 200: the old code has a margin under 4 modules). The 17
       module tests and the file check pass at HEAD by design: they guard Green against a code that is too small. eslint exit 0; `tsc --noEmit` exit 0.
       Log: `measure/runs/book_covers_20261007/mid-red-p4-qr.log`
-- [x] Task: Green. LINE QR in the cover kit; rebuild the 16 back covers and the 11 new print PDFs; the rebuilt Origins 3.2 and Quest 4 print PDFs equal the live printer files. Commit d40cb491 (`fix(covers)`: the kit, 16 back PNGs, `dashboard/lib/covers/line-qr.ts`, `extract-kit.ts`).
+- [x] Task: Green. LINE QR in the cover kit; rebuild the 16 back covers and the 11 new print PDFs; the rebuilt Origins 3.2 and Quest 4 print PDFs equal the live printer files. Commit d40cb491 (`fix(covers)`: the kit, 16 back PNGs, `dashboard/lib/covers/line-qr.ts`, `extract-kit.ts`). d40cb49
       Printer comparison: page 1 identical on Origins 3.2 and Quest 4; page 2 differs only inside the plate and in a ring up to 7 px around it (the same ring separates the pre-swap and the live printer file: October swap method); orchestrator decision 2026-11-28: accepted.
       Evidence:
       - Printer code (live Origins 3.2, page 2, 300 dpi): version 3, error correction Q, mask 4, module 9.0 px (0.76 mm), origin x 1704, y 2861. The new code has the same matrix.
@@ -221,7 +221,7 @@ Phase acceptance PASS 2026-11-28 at c49b74eb (claude-agent/sonnet#xhigh, measure
       - Print PDFs: Origins 3.2 and Quest 4 to `~/.cache/covers-qr-green/print/` (not over the live files). The 11 new print PDFs to `~/Desktop/print-ready/`: `make-pdfx` "All checks pass" for each.
       - Handoff `~/Desktop/handoff/levels-5-9-covers-2026-11-28/`: 11 back PNGs and 11 print PDFs copied; README line added; MANIFEST.txt sha256 41992360af767254697a19ab2489c37724376436cfb34de72c9644a2c51c35aa (34 lines, `sha256sum -c` OK).
       - Decision (orchestrator, 2026-11-28): option 1, accept page 2 as built. The gate wording was too strict; see the round-2 block in `measure/runs/book_covers_20261007/jr-green-p4-qr.log`.
-- [x] Task: Head clearance: every hero head top at least 40 px (front px) below the title banner on all 11 fronts (Daniel, Task SG9PSURydml0T0o1cXpjcA); 9 fail (head-clearance-194a9eb4.json); sky extension via Forge, rebuild, re-measure with head-clearance-check.py, look judge with the numbers. Closed by r8 (line 260): 11 of 11 pass the head rule and the look judge, c964535c.
+- [x] Task: Head clearance: every hero head top at least 40 px (front px) below the title banner on all 11 fronts (Daniel, Task SG9PSURydml0T0o1cXpjcA); 9 fail (head-clearance-194a9eb4.json); sky extension via Forge, rebuild, re-measure with head-clearance-check.py, look judge with the numbers. Closed by r8 (line 260): 11 of 11 pass the head rule and the look judge, c964535c. 97b4948
   - r3 result 2026-12-08: Forge stopped after Quest 5 failed twice; 8 books not started; shelved until a new cover method from the PM (PM order 2026-12-08 16:20).
   - Shelved 2026-11-29 (board limit 2): waits for Daniel's money Go for Forge r3 (layer method, 9 covers); the head rule passes on all 11 (head-clearance-r6-cabe11a5.json); the look fails on 9 (look-r6-cabe11a5.json).
   - Re-measure a7c7ba2f: head-clearance-check.py exit 0 on 11; look FAIL on 9 (D1 outpaint bands, D2 fox scars); repair request r2 sent to Forge.
@@ -254,10 +254,10 @@ made. The 1.svg "QUEST 4.1 / Your quest awaits" of the Primary export is this de
 
 ## Waits (board)
 
-- [x] Task: Re-render the wide pictures of Adventure 7.1, 7.2, 8.1, 8.3, 9.3 (the title banner hides a hero face; look judge 2026-11-28) delivered 2026-11-28: ~/Desktop/handoff/levels-5-9-cover-art-rerender-2026-11-28/results/ (5 pictures; 0.15 USD of the 0.25 USD stop; Forge strict window fail noted, faces clear of the banner; PM decision 18:40: build and judge the real covers) (commit bcb576cf). Request under Daniel's "Go" of 2026-11-27 (Task TEpCMklwY2YxSXZvV3gtSA); request MANIFEST sha256 4d1d500f910d64a46abc58caa8a32ada21cf33540751ceb02d0d22e8e301d484.
+- [x] Task: Re-render the wide pictures of Adventure 7.1, 7.2, 8.1, 8.3, 9.3 (the title banner hides a hero face; look judge 2026-11-28) delivered 2026-11-28: ~/Desktop/handoff/levels-5-9-cover-art-rerender-2026-11-28/results/ (5 pictures; 0.15 USD of the 0.25 USD stop; Forge strict window fail noted, faces clear of the banner; PM decision 18:40: build and judge the real covers) (commit bcb576cf). Request under Daniel's "Go" of 2026-11-27 (Task TEpCMklwY2YxSXZvV3gtSA); request MANIFEST sha256 4d1d500f910d64a46abc58caa8a32ada21cf33540751ceb02d0d22e8e301d484. bcb576c
 - [b] Task: Print order of the 11 level 5–9 covers (deferred:spend Task QW5LZGtvVFZGalFhVW5VSQ ("Levels 5-9 covers fixed (11 books): print?"); Drive folder 1nthQH3h8Zavjv3WmY81BN7LfuoyDJkwN; files ~/Desktop/handoff/levels-5-9-covers-r8-2026-12-12/, MANIFEST sha256 ea16435c598eb10ade51520e1e3689159da17646274ea17301a89a55c74d343e, 32 lines; r8: one logo scale 0.736, the original pictures; look judge PASS at c964535c). The PM sends the files to the printer after Daniel's yes. The r8 fronts and print PDFs are on Drive, folder 12HuLiMcoMlA3Xq8aamAHB8KYs5Qpr-Xy (PM 2026-12-12 13:30). The old Task d1VjR2RpZXZnY1RLV0tRNw is closed. The LINE QR fix is done (commit d40cb491); the old handoff folder levels-5-9-covers-2026-11-28 is superseded by the r8 folder. Before the order the PM confirms the printer's cut tolerance: the level bar edge is 0.25 mm from the trim and the PDFs have no bleed (look judge note N2).
-- [x] Task: the headroom request ~/Desktop/handoff/levels-5-9-cover-art-headroom-2026-11-28/ : Forge delivered 2026-11-28, results/manifest.json, 9 files (sha256 checked). Spend: 0.0614 USD in spend-log.tsv (2 calls, Quest 5 only; no spend log for the other 8; manifest has no spend field). Stop 0.40 USD (Daniel's cover Go, 2026-11-27) (commit fa9582b95).
-- [x] Task (Green r8, run 10488): the headroom repair, all 9 books. r8 (PM 2026-12-12 12:10, 12:12): ONE logo scale 0.737 for all 11 level 5-9 fronts (level bar on the trim, pre-r5 art), step 1 feasible (jr-green-p4-r8-b78d26bd.log). Forge r3 (layer method) result 2026-12-08: stopped after Quest 5 failed the look judge twice (black matte fringe, stair steps on the fox, mirrored band scenery). The other 8 books were not started. 0 of 9 passed. Cover-fix spend 0.44447296 USD (Daniel's Go of 2026-11-27: 0.40 USD). Request MANIFEST sha256 be2e798b61098753a98d9f41fece6914f9d1009456fe088f69b274252956d5f0. The r2 request and the r4 builds of Quest 5 and Adventure 7.1 (commit cabe11a5) failed look r6. Blocked on one design decision: the head rule cannot pass by layout alone, because the banner to clear is the shared logo banner of assets/cover-kit/front-frame.png (see the r7 line). Options A to D are in measure/runs/book_covers_20261007/jr-green-p4-r7-df3474fc.log. Orchestrator default (2026-12-12): A, the r6 art stays at HEAD and the print order stays held; the PM may order B (a smaller logo banner per book, a Zod-checked cover data value) or C (new picture method). Look judge PASS at c964535c (look-judge-p4-r8-c964535c.json): 11 of 11 pass the head rule (Quest 5 40.0, 1.5 px reading error, 41.9 on the visible banner edge) and the look; scale 0.736; commits 97b49484, c964535c; handoff folder ~/Desktop/handoff/levels-5-9-covers-r8-2026-12-12/. Print risk N2: level bar 0.25 mm from the trim, no bleed in the PDFs; the print order (line 258) stays with Daniel's spend Task and needs the printer's tolerance.
+- [x] Task: the headroom request ~/Desktop/handoff/levels-5-9-cover-art-headroom-2026-11-28/ : Forge delivered 2026-11-28, results/manifest.json, 9 files (sha256 checked). Spend: 0.0614 USD in spend-log.tsv (2 calls, Quest 5 only; no spend log for the other 8; manifest has no spend field). Stop 0.40 USD (Daniel's cover Go, 2026-11-27) (commit fa9582b95). fa9582b
+- [x] Task (Green r8, run 10488): the headroom repair, all 9 books. r8 (PM 2026-12-12 12:10, 12:12): ONE logo scale 0.737 for all 11 level 5-9 fronts (level bar on the trim, pre-r5 art), step 1 feasible (jr-green-p4-r8-b78d26bd.log). Forge r3 (layer method) result 2026-12-08: stopped after Quest 5 failed the look judge twice (black matte fringe, stair steps on the fox, mirrored band scenery). The other 8 books were not started. 0 of 9 passed. Cover-fix spend 0.44447296 USD (Daniel's Go of 2026-11-27: 0.40 USD). Request MANIFEST sha256 be2e798b61098753a98d9f41fece6914f9d1009456fe088f69b274252956d5f0. The r2 request and the r4 builds of Quest 5 and Adventure 7.1 (commit cabe11a5) failed look r6. Blocked on one design decision: the head rule cannot pass by layout alone, because the banner to clear is the shared logo banner of assets/cover-kit/front-frame.png (see the r7 line). Options A to D are in measure/runs/book_covers_20261007/jr-green-p4-r7-df3474fc.log. Orchestrator default (2026-12-12): A, the r6 art stays at HEAD and the print order stays held; the PM may order B (a smaller logo banner per book, a Zod-checked cover data value) or C (new picture method). Look judge PASS at c964535c (look-judge-p4-r8-c964535c.json): 11 of 11 pass the head rule (Quest 5 40.0, 1.5 px reading error, 41.9 on the visible banner edge) and the look; scale 0.736; commits 97b49484, c964535c; handoff folder ~/Desktop/handoff/levels-5-9-covers-r8-2026-12-12/. Print risk N2: level bar 0.25 mm from the trim, no bleed in the PDFs; the print order (line 258) stays with Daniel's spend Task and needs the printer's tolerance. 97b4948
   - Evidence r8 (run 10499, implementation commit 97b49484): one logo scale 0.736 (not 0.737: at 0.737 the strict alpha >= 1 bottom row of the logo is 1002 and the Quest 5 margin 39.0; at 0.736 it is row 999 and 40.8) in `frontLogoScale` of the 11 level 5-9 cover data files (`z.number().gt(0).lte(1).optional()`; levels 1-4 carry none). `scaleFrameLogo` in `dashboard/lib/covers/compose.ts`: level bar up 63 kit px onto the trim, logo scaled about its center column with its top at kit row 236, card unchanged; scale 1 returns the frame as it is. Level text up 15.1 pt (template.ts). Art: the 9 wide pictures and 9 backs restored from `2258b475^` (wide sha256 = the old values of lines 229-238, 9 of 9); a back rebuilt from the restored Quest 5 wide picture equals the restored back pixel for pixel; Adventure 7.2 and 9.3 pictures and backs unchanged. Levels 1-4 fronts (Origins 1, 2, 3.1, 3.2, Quest 4) rebuilt before and after: sha256 identical (5 of 5).
   - Evidence r8 measurement: `measure/runs/book_covers_20261007/head-clearance-r8-97b49484.json` (build script `head-clearance-r8-build.py`: head tops carried from `head-clearance-194a9eb4.json` for identical wide pictures, sha256 checked; banner bottom measured on the scaled frame, kit row 999 = 593.6 front px; each front equals the banner-free cut of its wide picture, mean difference 1.6 to 2.3 of 255). `python3 -I head-clearance-check.py head-clearance-r8-97b49484.json`: exit 0, 11 of 11 pass. Old margin -> new margin (front px): Quest 5 -182.0 -> 40.8; 6.1 -139.8 -> 83.0; 6.2 -119.5 -> 103.3; Adventure 7.1 -38.2 -> 184.6; 7.2 99.3 -> 322.1; 8.1 -80.4 -> 142.4; 8.2 -138.2 -> 84.6; 8.3 39.9 -> 262.7; 9.1 -142.9 -> 79.9; 9.2 -53.8 -> 169.0; 9.3 52.4 -> 275.2.
   - Evidence r8 gates: `cover covers quest-cover storytime-print-covers __tests__/covers-qr-link.test.ts` through heavy-run.sh: 31 files, 620 tests pass; `tsc --noEmit` exit 0; eslint on the 4 changed code files exit 0. No test added: `covers-back.test.ts` and `covers-contract.test.ts` already parse the cover data with `CoverDataSchema`. 11 print PDFs: `make-pdfx --check` "All checks pass" (11 of 11). Look inputs for the separate look judge: `~/.cache/covers-r8/look/` (11 fronts, contact sheet, Quest 4 printed front next to Quest 5 and Adventure 9.1 at one scale, `logo-size.txt`; logo 101.6 x 64.6 mm against 138.1 x 87.8 mm; PRIMARY letters 11.6 mm against 15.7 mm; the 11.6 mm figure is superseded: the look judge measured 9.1 mm, ADVANTAGE 10.8 mm). Look judge r8 PASS at c964535c (`look-judge-p4-r8-c964535c.json`, 0 blockers). The r8 handoff README still says the look check is pending (historical; the manifest binds it).
