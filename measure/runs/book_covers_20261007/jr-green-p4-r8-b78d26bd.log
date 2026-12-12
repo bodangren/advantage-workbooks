@@ -1,0 +1,76 @@
+Route: claude-agent/sonnet#high
+run_id: 10488
+
+Green r8 (one logo scale for the 11 level 5 to 9 fronts, pre-r5 art): step 1 done, step 2 BLOCKED by the measure-guard.
+role_base_sha: b78d26bded746407b20bc3882857f584a01409dd
+
+== STEP 1: geometry (feasible) ==
+Source: head-clearance-194a9eb4.json (the pre-r5 art; sha256 of the 9 wide pictures at 2258b475^ match plan lines 229-238, 9 of 9).
+Frame bands in assets/cover-kit/front-frame.png (kit px, 2480 x 3366, alpha >= 1; rows between the bands have alpha 0):
+  level bar 63..299, logo banner 338..1374 (1037 rows, columns 404..2034), book-name card 2801..3219.
+Front px = kit px x 2000 / 3366 = 0.594177.
+Layout used for the table (logo scaled about its own center column, anchored at the top):
+  1. The level bar goes up by 63 kit px (37.4 front px): its top ink row is then row 0 (on the trim).
+     The level text moves up by the same 63 kit px (15.1 pt).
+  2. The logo banner top then sits at kit row 236 (the last shadow row of the bar), a rise of 102 kit px = 60.6 front px.
+  3. The banner bottom is 236 + 1036 x s (kit rows).
+A head top h (front px) is clear by 40 px when banner bottom <= (h - 40) / 0.594177.
+
+book           smallest head top  needed raise   largest s    banner bottom   margin at
+               (front px)         (front px)     (alone)      at s = 0.737    s = 0.737
+Quest-5            634.4             222.0        0.7378        999.7 kit       40.2
+Quest-6.1          676.6             179.8        0.8064
+Quest-6.2          696.9             159.5        0.8393
+Adventure-7.1      778.2              78.2        0.9714
+Adventure-7.2      915.7               0 (99.3 margin)  1.0
+Adventure-8.1      736.0             120.4        0.9029
+Adventure-8.2      678.2             178.2        0.8090
+Adventure-8.3      856.3               0.1        1.0
+Adventure-9.1      673.5             182.9        0.8013
+Adventure-9.2      762.6              93.8        0.9461
+Adventure-9.3      868.8               0 (52.4 margin)  1.0
+(margin at s = 0.737 is exact for Quest 5 only: 634.4 - (236 + 1036 x 0.737) x 0.594177 = 40.2; every other book has more room.)
+Binding book: Quest 5 (boy, cowlick tuft). Largest single scale for all 11: s = 0.737 (0.7378 before rounding down).
+Without the level bar on the trim (banner top at 338 - 38 = 300, bar left in place, banner touching the bar): 0.676.
+Adventure 9.1 is the second binding book (0.8013): it does not limit the scale. The rule floor of 40 px stays.
+FEASIBLE: no stop for step 1.
+
+Logo size on the 210 mm page at s = 0.737 (1 mm = 11.81 kit px):
+  full size (levels 1 to 4):  banner 138.1 mm wide x 87.8 mm high; letter height PRIMARY 15.7 mm, ADVANTAGE 15.4 mm
+  at s = 0.737:               banner 101.8 mm wide x 64.7 mm high; letter height PRIMARY 11.6 mm, ADVANTAGE 11.4 mm
+
+== STEP 2: BLOCKED (no change was made to art, kit, code, data) ==
+Every shell command that writes (git show > file, git restore, a plan edit, the commit) returned:
+  measure-guard: no task in the track "Primary injector: write lesson packages into the live and cutover Primary databases, and verify them (task C10)." is in progress. Mark the next task [~] in measure/tracks/primary_injector_20261001/plan.md.
+The guard takes primary_injector_20261001 as the active track (the first [~] track of tracks.md). This session names no track
+and book_covers_20261007 has the marker [ ] in tracks.md. primary_injector has no pending task, so the guard asks for a change of that plan,
+which is not this role's work. Read-only shell commands and an edit of the plan of book_covers_20261007 passed.
+The plan line 260 was marked [~] once and put back to [b] (no work was done). The plan file is unchanged (git diff is empty for it).
+
+Design that step 2 will build (not built):
+  - schema.ts: CoverDataSchema gets `frontLogoScale: z.number().gt(0).lte(1).optional()` in the 11 level 5 to 9 book files (the same value 0.737 in each; levels 1 to 4 do not carry it, scale 1).
+  - compose.ts: `scaleFrameLogo(frame, scale)`: scale 1 returns the frame buffer unchanged (levels 1 to 4 byte-identical); otherwise it cuts the frame into the 3 bands,
+    lifts the level bar by 63 kit px, scales the logo band about its center column and places its top at row 236, and leaves the card in place.
+  - template.ts / make-cover.ts: the level text moves up 15.1 pt when the scale is below 1; make-cover.ts reads the scale from the cover data for the front.
+  - Test: covers-back.test.ts already parses every content/covers/<book>.json with CoverDataSchema, so no new test file is added (the brief allows one only if no test covers the schema).
+  - Art: the 9 wide pictures and the 9 back covers at 2258b475^ restored with git show; the 9 fronts rebuilt.
+
+== Decision needed from the orchestrator ==
+Make the guard allow this role: either put the marker [~] on book_covers_20261007 in measure/tracks.md as the active track (and leave primary_injector as it is),
+or run /measure-off for this session. Then send step 2 again; the plan, geometry, and numbers above are ready.
+
+MEASURE_AGENT_RESULT
+role: measure-green
+status: blocked
+run_id: 10488
+track: book_covers_20261007
+task: line 260, headroom r8 (one logo scale, pre-r5 art)
+role_base_sha: b78d26bded746407b20bc3882857f584a01409dd
+phase_base_sha: not given in the brief
+commits: none
+tests_run: none
+files_changed: this log only (not committed if the guard also blocks git commit)
+dispositions: none
+handoff: Step 1 is done: feasible, s = 0.737 (Quest 5 binding, level bar on the trim). Step 2 is blocked by measure-guard (active track primary_injector has no [~] task). Ask for /measure-off or an active-track switch to book_covers_20261007, then resend step 2.
+facts_changed: none
+END_MEASURE_AGENT_RESULT
