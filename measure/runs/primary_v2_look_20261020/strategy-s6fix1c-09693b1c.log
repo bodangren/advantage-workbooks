@@ -1,0 +1,88 @@
+Strategy role, S6 fix round 1, amendment 2, track primary_v2_look_20261020
+Role base: 09693b1c3697bdcdd51cc14e01e7ab196479da90 (git rev-parse HEAD at start; it matched)
+Phase base: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+Fix round base: d23171bac1251fe7654e31962b4123caaba37b4d
+Run id: 10715
+This role wrote a strategy and this log. It ran no test command and edited no product source.
+No Thai character sits in this file. Every value below is a count, a path, a row id, or a SHA.
+
+== What I read ==
+- measure/tracks/primary_v2_look_20261020/test-strategy.md, the part "Phase S6: fix round 1" with amendment 1.
+- The Green blocked report: jr-green-s6fix1-09693b1c.log, and green-s6fix1-mutants-09693b1c.txt.
+- The Red logs mid-red-s6fix1-9b30cdef.log and mid-red-s6fix1b-36869371.log.
+- dashboard/templates/partials/primary/read-the-article.html, and the chibi-quest-styles.ts file.
+- dashboard/__tests__/section-order-regression.test.ts, its fixtures, and the stored hash file.
+- The rows R11, R20, R21, R22, R23 in the committed tests.
+
+== Facts that shaped the amendment ==
+1. The stored chibi hashes are whole-document hashes. The file section-order-hashes.json holds
+   17 keys, one per case: 4 lessons (FULL, SPARSE, ABSENT, LEGACY) in 3 variants = 12 keys,
+   FULL-strip in 3 variants = 3 keys, multi/primary and multi/secondary = 2 keys. It holds no per-section hash.
+   The step 3 section renders in every single-lesson case, so the 5 chibi-quest keys carry its markup:
+   FULL/chibi-quest, SPARSE/chibi-quest, ABSENT/chibi-quest, LEGACY/chibi-quest, FULL-strip/chibi-quest.
+   The other 12 keys are classic or secondary: they must stay byte-equal.
+   The Green report counts 7 failing tests in that file with the container shape. That equals
+   5 per-key tests, 1 aggregate test, and 1 ABSENT chibi variant test. The count agrees with the 5 keys.
+2. The committed row R20 test reads only the break-after form: lines 206 to 216 of
+   dashboard/__tests__/quest-5-fix-r1.test.ts. It does not read a keep container. The Green tree
+   that passed R20 and R23 together kept the two break-after rules and added the container.
+   The amendment therefore tells Green to keep the two break-after rules and to add the container on top.
+   A container-only CSS fails R20 as committed. The brief says either shape passes R20. That holds for the
+   product, where R23 is the arbiter, and not for the committed R20 test. The orchestrator must decide
+   whether to widen R20 first. The amendment does not schedule a widening.
+3. Row R11 lists its allowed files in the test file dashboard/__tests__/quest-5-project.test.ts
+   (ALLOWED_PRINT_KIT_FILES, 4 names, matched by exact path). Green cannot pass GREEN_TEST_COMMAND with the
+   partial until a Red role adds the fifth name. The amendment schedules that Red change before Green.
+4. After Green commits the container, section-order-regression fails 7 tests until a Red role re-pins the
+   5 chibi keys. The amendment names those 7 tests as the only accepted red set in the Green gate.
+
+== Rows changed in place ==
+R11 (five files; exact path, no directory prefix; mutant M27 stays; new guard mutant M29).
+R20 (either shape for the product; the committed test pins the break-after pair; Green keeps the pair).
+R21 (unchanged text; note that the container selector is not a hero wrapper).
+R22 (the container opens and closes under the chibi condition only; classic bytes stay equal).
+R23 (the mutant M21 changes to 'remove the keep container or its break-inside rule').
+Gates S6-V08 (P11 and P17 named), S6-V09 (a moved step is reported, not hidden), S6-V15.
+
+== New row ==
+R30 (PIN after the re-pin). The Red role adds it in the re-pin commit, after Green.
+It reads dashboard/__tests__/fixtures/section-order-hashes.json at the base and in the working tree.
+Pass: the same 17 keys; the 12 non-chibi entries byte-equal; every changed key is one of the 5 chibi keys.
+New mutant M28: change one hex digit of FULL/primary or of multi/secondary in the fixture.
+New mutant M29 (my addition): change one line of a partial other than read-the-article.html. R11 must fail.
+I added M29 because M27 alone would not catch an allowed set written as the whole partials folder.
+
+== Mutant lists that change ==
+The Green list M16 to M27 keeps its ids. Only M21 changes its text.
+M28 belongs to the re-pin Red role. M29 belongs to the R11 Red role. Green does not run M28 or M29.
+
+== What the amendment does not decide ==
+Whether the container pushes a whole group to the next page and leaves white space on the page before.
+The look judge (task S6.F4) checks the 5 former pages and the lesson 1 pages with numbers.
+
+== Order of the roles after this commit ==
+1. A Red role widens row R11 to five files, adds M29 proof, and commits. No other test change.
+2. The orchestrator captures the amendment 2 base (git rev-parse HEAD, once) right after that Red commit.
+3. Green adds the container (the partial, the chibi CSS), keeps the break-after pair, and commits.
+4. A Red role re-pins the 5 chibi keys and adds R30 in one separate commit, with the old to new table.
+5. Rebuild, gates S6-V01 to S6-V09 and S6-V11 to S6-V15, look judge, Review A, acceptance.
+
+MEASURE_AGENT_RESULT
+role: measure-strategy
+run_id: 10715
+status: complete
+track: primary_v2_look_20261020
+phase: ## Phase S6: fix round 1
+baseline_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+role_base_sha: 09693b1c3697bdcdd51cc14e01e7ab196479da90
+commits: measure(strategy): primary v2 look S6 fix round 1 amendment 2 (track_id: primary_v2_look_20261020) (this commit; the 40-character SHA is in the final reply)
+tests_run: none. This role writes a strategy and a log. It runs no test command.
+row_map: R11, R20, R21, R22, R23 changed in place; R30 new (PIN after the re-pin; the Red role adds it in the re-pin commit); gates S6-V08, S6-V09, S6-V15 changed in place
+row_result_map: the RED rows R20, R23, R24, R26, and R28 fail at HEAD; the PIN rows R21, R22, R25, R27, and R29 pass at HEAD; R30 does not exist yet
+mutant_map: M16 to M27 keep their rows; M21 changes its text; M28 (R30) and M29 (R11) are new and belong to Red roles
+files_changed: measure/tracks/primary_v2_look_20261020/test-strategy.md (the fix-round part and the amendment 2 note); measure/runs/primary_v2_look_20261020/strategy-s6fix1c-09693b1c.log (new)
+plan_updates: none. The plan file is not owned by this role. The plan needs a Red task for the R11 widening and a Red task for the re-pin.
+known_failures: none. Until the re-pin, section-order-regression fails exactly 7 tests after the Green commit. The strategy names them as the accepted red set.
+handoff: capture the amendment 2 base right after the Red R11 widening commit, not right after this strategy commit, because Green must start from a tree where R11 allows the fifth file. Run git rev-parse HEAD once. Green takes it as role_base_sha and the re-run gates take it as MEASURE_PHASE_BASE_SHA. Open question for the orchestrator: the committed R20 test pins the break-after pair, so Green keeps the pair and adds the container. If the orchestrator wants a container-only CSS, a Red role must widen R20 first.
+dispositions: none
+END_MEASURE_AGENT_RESULT
