@@ -1,0 +1,64 @@
+Route: claude-agent/sonnet#high
+run_id: 10459 (first run_id 10456 was stopped by a server restart before any change)
+
+Green r7 (headroom repair, layout only): STOPPED before any change to art, kit, code, or data.
+Reason: the banner that the heads must clear is a raster picture of the shared kit, not text with padding. The three levers of the PM order (padding under the title, title size, line spacing) do not act on it.
+
+Facts (read from the repository at HEAD df3474fc):
+1. head-clearance-check.py measures against banner_bottom_front_px 816.4 = kit row 1374 of assets/cover-kit/front-frame.png. That is the bottom of the TOP logo banner ("PRIMARY ADVANTAGE" with the PA mark). The frame has three ink bands: level bar rows 63..299, logo banner rows 338..1374, book-name card rows 2801..3219.
+2. The book-name text ("Quest 5") sits in the BOTTOM card (title y 738.77 pt, template.ts FRONT_TEXT). Its padding, size, and line spacing cannot change row 1374.
+3. The logo banner is part of front-frame.png, shared by all 16 covers of the series. The PM order keeps the logo unchanged. A smaller logo is a change of the logo.
+4. Room to raise the logo banner without scaling it: 39 kit px = 23.2 front px (until it touches the level bar). With the level bar moved to the page edge as well: 102 kit px = 60.6 front px, and the level bar then sits on the trim.
+5. The wide picture of each book has height 1280 and the front crop is 943 x 1280 at cover scale, so the picture has no vertical slack. The art cannot move down without new art.
+
+Wide pictures at 2258b475^ (git show, sha256 = the "old" values of plan lines 229-238): 9 of 9 match.
+Quest-5            40f88b98b5ac720f650846e50d8530a945edd2e06efabfe3005ff183fc34e4a4
+Quest-6.1          462a1708330a5ff80b2c7ab1c2a0ac5d15e12b7f8e7fedeeab6c487e89a26efc
+Quest-6.2          565e32edd145d31d605cd1b2c2fd339aee3a44bb3a8e8a52cd5e199d1e9c2041
+Adventure-7.1      01b043101fc889eca94465a19cc2d834007a642ed0a05ad52f771fcfde12d874
+Adventure-8.1      6c0c4cef16c6b05c67279a071dbde8acd947ffa64e3632415e5864033473739e
+Adventure-8.2      c623c5f9e9029dd92f47893f0cf3bfb7611f8e73dbea20be25cd083559a0412a
+Adventure-8.3      d8586c73ccb2b31c9ab0bf7c901bffdf79feaf1137e3f0b6ef5de12d6a818f6b
+Adventure-9.1      cad8351fee0a47fb9f44a4baf8eb001ff7fffd47ed2b7093b2bad66c3df901a9
+Adventure-9.2      02aaf515b8b48b7a471ca13caf2923fe437497e1b83f4ec8c0a3440f454f1e3c
+Adventure-7.2 and 9.3 at 2258b475^ equal HEAD (10249d28..., d5148509...).
+These files were read to the scratch folder only. No asset in the repository changed.
+
+Old margin (head-clearance-194a9eb4.json, the art of 2258b475^) and the lift that each book needs, against the room of fact 4:
+book           old margin  lift needed (front px)  lift needed (kit px)  reachable at 23.2 / 60.6 front px
+Quest-5          -182.0       222.0                   373.6               no / no
+Quest-6.1        -139.8       179.8                   302.6               no / no
+Quest-6.2        -119.5       159.5                   268.4               no / no
+Adventure-7.1     -38.2        78.2                   131.6               no / no
+Adventure-7.2      99.3         0.0  (unchanged)                          pass
+Adventure-8.1     -80.4       120.4                   202.6               no / no
+Adventure-8.2    -138.2       178.2                   299.9               no / no
+Adventure-8.3      39.9         0.1                     0.2               yes / yes
+Adventure-9.1    -142.9       182.9                   307.8               no / no
+Adventure-9.2     -53.8        93.8                   157.9               no / no
+Adventure-9.3      52.4         0.0  (unchanged)                          pass
+Result: at most 1 of the 9 books (Adventure 8.3, 0.1 px) can pass by layout alone with the logo unscaled. 8 books cannot, even with the level bar on the trim. The needed lift of those 8 books is 78.2 to 222.0 front px (a 7.7 to 22 percent of the page height).
+A logo scaled to reach the lift: Quest 5 needs the logo banner (kit rows 338..1374, 1037 px) to end at row 1000 inside rows 300..1000, so the scale is 0.675. That is a change of the logo and the PM order forbids it.
+
+Not done (and why): no art restore, no front or back rebuild, no measurement JSON, no handoff folder, no print PDF, no tests run. A restore of the 9 old pictures would put 8 books back under the banner (heads hidden) and the repository would carry a state that fails the head rule on 8 books, with no layout lever that fixes it.
+
+Options for the PM (a decision, not made here):
+A. Keep the r6 art of HEAD (heads pass 11 of 11; look fails on 9 for the bands and the fox).
+B. Allow a smaller logo banner per book (cover data value, Zod checked): scale 0.675 for Quest 5 down to about 0.88 for Adventure 7.1. This changes the logo size and needs the PM to lift "logo unchanged".
+C. A new picture method (zoom out of the whole picture with new sky above), which is art work, not layout.
+D. Adventure 8.3 alone: raise the banner 0.2 kit px (a 1 kit px shift), a separate small task.
+
+MEASURE_AGENT_RESULT
+role: measure-green
+status: blocked
+run_id: 10459
+track: book_covers_20261007
+task: line 260, headroom repair r7 (layout only)
+role_base_sha: df3474fc6dc2fc9b228b43498168590b23f50a3
+phase_base_sha: not given in the brief
+commits: none for code or assets; one evidence commit (this log and plan line 260)
+tests_run: none (no code changed)
+files_changed: measure/tracks/book_covers_20261007/plan.md (line 260 marker and 2 evidence lines), this log
+handoff: The r7 method cannot work as written: the banner to clear is the raster logo banner of front-frame.png (kit row 1374), shared and not text. Padding, title size, and line spacing of the book-name card do not move it. Decision needed from the PM: option A, B, C, or D above. If B, say the smallest allowed logo scale.
+facts_changed: none
+END_MEASURE_AGENT_RESULT
