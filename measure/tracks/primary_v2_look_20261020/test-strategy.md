@@ -624,3 +624,258 @@ Mutant set for Green. Record each mutant, the catching test, and the exit code i
 ### Handoff to the orchestrator
 
 Capture the immutable `phase_base_sha` at this strategy commit, before Red starts. Assign the Red role on `dashboard/__tests__/default-look-new-editions.test.ts`, then Green for `lib/look.ts` and the 5 `project.json` files plus the stale assertion updates. Assign Reviews A, B, and C, one adversarial round, and phase acceptance. Skip UX and browser reviews for the reasons above. Use the targeted Red and Green commands of this section. The two tasks under `## Close` fall inside the S8 block, because the gate script splits phases at `## Phase `. Record them as track close, not as S8 tasks. Do not mark any box `[x]` in this role. Keep the three recorded `PROJECT_TESTS` files and the storytime exclude as earlier failures. Do not push.
+
+---
+
+## Phase S6: Quest 5 printer file
+
+*This part was added on 2026-12-12, after the S8 part. It covers the reopened phase.*
+
+**Risk classification: medium.** S6 makes one print file and holds it. It spends no money, writes no database row, deploys nothing, and publishes nothing. The file stays on hold with the cover print Task `QW5LZGtvVFZGalFhVW5VSQ`, with no date. The risk sits in the data: a wrong project, a wrong lesson order, a wrong QR address, or a wrong page reaches the printer. Every rule of the file is asserted by a named row with a mutant. The risk stays medium while the file stays held.
+
+**phase_base_sha capture point (S6).** The capture commit has the subject `measure(strategy): primary v2 look phase S6 (track_id: primary_v2_look_20261020)`. Immediately after that commit lands, the orchestrator runs `git rev-parse HEAD` once and sets `phase_base_sha` to that value. That value is immutable for the phase. Do not use `a090fad6` from the role brief. That commit is the role base and it predates this strategy. If the strategy is refreshed, capture the base again after the newest strategy commit. No Red file, no Green change, no build, and no gate run starts before the capture.
+
+### Owned scope (from plan.md)
+
+- S6 task 1 (Red): the new file `dashboard/__tests__/quest-5-project.test.ts`.
+- S6 task 2 (Implement): the project folder `primary/quest-5-a1/` with one `project.json` and 14 lesson files, one `PRINT_BOOKS` entry in `dashboard/lib/print/book-lessons.ts`, the book PDF, the PDF/X-1a file, and the 14 lesson PDFs.
+- S6 task 3 (Verify): the gates of the table below.
+- S6 task 4 (Thai lines): one page for the PM, then Drive.
+- S6 task 5 (Deliver): `~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf`, held, no date.
+- No template, style, icon, font, route, or app change. S7 is not triggered.
+
+### Decision D-S6-1 (orchestrator, before Red): the metadata values and the printed name
+
+The plan names `seriesName` 'Quest 5', `levelNumber` 5, and `cefrLevel` 'A1'. The present code joins the series name and the level number into the printed book name:
+
+- `dashboard/app/api/projects/[projectId]/compile/route.ts` line 174: `const bookName = \`${seriesName}${levelNumber ? ` ${levelNumber}` : ''}\`;`
+- `dashboard/lib/print/book-lessons.ts` line 57: the same join for the lesson PDFs.
+
+With the plan's values the printed name reads 'Quest 5 5'. Then P10 fails, the PDF title reads 'Primary Advantage Workbook - Quest 5 5', and the lesson PDF file names read 'Primary-Advantage-Quest-5-5-Lesson-01-...'. Two value sets satisfy the plan and the code:
+
+| Set | `seriesName` | `levelNumber` | `cefrLevel` | The derived printed name |
+|---|---|---|---|---|
+| A | 'Quest' | '5' | 'A1' | 'Quest 5' |
+| B | 'Quest 5' | '' | 'A1' | 'Quest 5' |
+
+Set A matches the shipped projects. `primary/quest-4-a1/project.json` holds `seriesName` 'Quest', `levelNumber` '4', `cefrLevel` 'A1-', `type` 'primary', `look` 'classic'. The orchestrator picks one set, writes it in `plan.md` before Red starts, and the Red file holds the set in one constant, `EXPECTED_META`. The recommendation is set A. Row R09 holds under both sets.
+
+### Top risks
+
+1. The printed book name is not 'Quest 5' (decision D-S6-1).
+2. The 14 lesson files sit in the wrong order. The book order comes from `listLessons`, which sorts on the display name, not on the file name alone.
+3. A lesson points at the wrong article. The `article_url` must be `https://primary.reading-advantage.com/b/q5/<n>` with n its own lesson number.
+4. A lesson PDF has no answer key on its last page.
+5. A classic project, template, style, icon, or font file changes.
+6. The PDF/X-1a check fails, or a font is not embedded, or a Type 3 font appears.
+7. A QR code points at an address that does not answer.
+
+### Red rows for `dashboard/__tests__/quest-5-project.test.ts`
+
+The file reads the project folder, the 14 packages, and the git state. It reads no lesson body. Every assertion prints English values only. The test file holds no Thai character. The Red role runs the Thai filter `measure/runs/primary_v2_look_20261020/proof-s5/thai-filter.py` as its first command that touches a package.
+
+RED rows fail before Green and pass after Green. PIN rows pass before Green and after Green. The mutant column names the change that the Green role must show failing.
+
+| ID | Row | State | Falsification condition | Mutant |
+|---|---|---|---|---|
+| R01 | The folder `primary/quest-5-a1/` and its `project.json` exist, and the file holds a JSON object. | RED | The folder or the file is missing, or the file is not an object. | M1: delete the file. |
+| R02 | `listLessons('quest-5-a1')` gives 14 lesson files. Their order gives the lesson numbers 1 to 14, with no gap and no repeat. | RED | The count is not 14, or the numbers skip one, or two positions hold the same number. | M2: delete one lesson file. M3: add a 15th file. M4: swap two file names. |
+| R03 | `project.json` holds the values of `EXPECTED_META` (decision D-S6-1): `seriesName`, `levelNumber`, `cefrLevel`, `type` 'primary', and `look` 'chibi-quest'. `levelNumber` and `cefrLevel` are strings. No other key is present. | RED | A value differs, a number sits in place of a string, `look` is not 'chibi-quest', or an extra key is present. | M5: set `look` to 'classic'. M6: set `levelNumber` to the number 5. M7: add one key. |
+| R04 | `projectLook(project.json)` returns 'chibi-quest'. | RED | The function returns 'classic' or throws. | M8: set `look` to 'classic'. |
+| R05 | For each lesson number n from 1 to 14, the lesson file at that position holds `article_url` `https://primary.reading-advantage.com/b/q5/<n>`. | RED | One address differs, or a position holds the address of another number. | M9: change one `article_url` to `/b/q5/15`. |
+| R06 | For each n, the package `content/primary/quest-5/l<n>.json` holds `meta.number` n and `meta.key` `q5/<n>`. The project lesson number n matches the package number n, and the built lesson holds `stableLessonUrl(package)`. | RED | A package number, a package key, or a project number differs. | M10: set the `meta.key` of l08 to `q5/9`. |
+| R07 | Every lesson file parses with `WorkbookLessonSchema` from `dashboard/lib/workbook-schema.ts`. Every `project.json` value matches the `ProjectMetadata` type of `dashboard/lib/filesystem.ts`. | RED | The schema rejects a file, or a value has the wrong type. The row prints a boolean only. | M11: remove `article_url` from one lesson file. |
+| R08 | Determinism: the built lesson equals the committed lesson file byte for byte. The test builds with `buildWorkbookLesson` from `dashboard/lib/lesson-package/build.ts` and the media base `/api/files?root=content&path=`, the same base the shipped project files use, then compares the SHA-256 of both texts. | RED | The two digests differ. The row prints the two digests only. | M12: change one word in a committed lesson file. |
+| R09 | The printed book name is exactly 'Quest 5'. The test computes it the way the compile route and `bookLessons` compute it: the series name plus the level number when the level number is not empty. | RED | The name reads 'Quest 5 5', 'Quest', or any other value. | M13: set `seriesName` 'Quest 5' with `levelNumber` '5'. |
+| R10 | The classic projects stay untouched. `primary/quest-4-a1/project.json` is byte-equal to its HEAD version, and no other file under `primary/` changed. | PIN | One byte of `primary/quest-4-a1/project.json` differs from HEAD, or the git status of `primary/` lists another file. | M14: add one key to `primary/quest-4-a1/project.json`. |
+| R11 | The print kit files stay untouched. `git diff --name-only <phase_base_sha>..HEAD` lists no file under `dashboard/templates`, `dashboard/lib/document-wrapper`, `dashboard/lib/styles*`, `dashboard/lib/icons*`, `dashboard/lib/print-fonts*`, or `dashboard/assets/print-fonts`. The base comes from the env var `MEASURE_PHASE_BASE_SHA`. When that variable is empty, the row compares the working tree with HEAD. | PIN | The diff lists any file under those paths. | M15: change one line of `dashboard/lib/document-wrapper/chibi-quest-styles.ts`. |
+| R12 | The Thai proof: the committed test file and the Red run log hold 0 Thai characters. | PIN | One Thai character in the test file or in the log. | none; the row reads the two files. |
+
+Notes for the Red role:
+
+- R02 uses the product function `listLessons`, so the row proves the book order of the shipped code and not a test rule of its own.
+- R05 and R06 print addresses and numbers only. A failed assertion of R05 prints two English addresses. A failed assertion of R06 prints two English keys.
+- R07 asserts `result.success` as a boolean. It never prints a lesson body.
+- R08 prints two SHA-256 digests. It never prints a lesson body.
+- The test file holds no Thai literal.
+
+### Mutant set for Green
+
+The Green role shows each mutant below failing, and names the row that caught it and the exit code.
+
+- M1 to M4 break the folder or the lesson order. R01, R02, R05, or R06 fails.
+- M5 and M8 change the look. R03 and R04 fail.
+- M6 gives a number in place of a string. R03 fails.
+- M7 adds a key. R03 fails.
+- M9 changes one address. R05 fails.
+- M10 changes one package key. R06 fails.
+- M11 removes a field. R07 fails.
+- M12 edits a committed lesson file. R08 fails.
+- M13 takes the plan's values as they stand. R09 fails.
+- M14 edits a classic project. R10 fails.
+- M15 edits a print kit file. R11 fails.
+
+### Non-Vitest gates for Green and for the look judge
+
+Every command runs inside one heavy-run wrapper. Never nest a wrapper. Record the real exit code of every command.
+
+| ID | Gate | Pass condition | Falsification condition |
+|---|---|---|---|
+| S6-V01 | Book PDF: `cd dashboard && npx tsx scripts/print/make-book-pdf.ts quest-5-a1 --out <folder>/quest-5-a1.pdf` | exit 0; the line reads 'done quest-5-a1'; the reported lesson count is 14; the page is 210 x 285 mm; no Type 3 font; every font embedded | a compile error, a page size outside 2 pt, a Type 3 font, or a font that is not embedded |
+| S6-V02 | Determinism at the command level: for each of the 14 packages, `npx tsx scripts/build-workbook-json.ts ../content/primary/quest-5/l<n>.json --media-base '/api/files?root=content&path=' --out <tmp>/l<n>.json`, then compare each file with the committed lesson file | 14 of 14 files are byte-equal; the temp folder sits outside the repository | one file differs, or the run writes into the repository |
+| S6-V03 | PDF/X-1a: `npx tsx scripts/print/make-pdfx.ts <book.pdf> --out ~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf --keep-fonts` | exit 0; the report reads 'All checks pass.'; the file holds the PDF/X-1a marker, the output intent, PDF 1.3, a TrimBox, no Type 3 font, every font embedded, no RGB image, no soft mask | any FAIL line, a non-zero exit, or a report without 'All checks pass.' |
+| S6-V04 | Delivery check: `npx tsx scripts/print/make-pdfx.ts ~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf --check` | exit 0 and 'All checks pass.' on the delivered file itself | the delivered file is the Chrome PDF, an older file, or a file that fails a check |
+| S6-V05 | Fonts: `pdffonts` on the delivered file | every face is embedded; no face is Type 3; every face name stands in the face list of `dashboard/lib/document-wrapper/print-fonts.ts` or in the classic font list | one non-embedded face, one Type 3 face, or a face that no list names |
+| S6-V06 | The 14 lesson PDFs: `npx tsx scripts/print/make-lesson-pdfs.ts quest-5 --out <folder>` under the lock | exit 0; 14 'done' lines and no 'FAIL' line; each file is A4; every font embedded; no Type 3; the answer key sits on the last page | a FAIL line, a count below 14, or a last page without 'Answer Key' |
+| S6-V07 | Each lesson PDF as PDF/X: for each of the 14 files, `make-pdfx.ts <file> --out <file>-pdfx1a.pdf --keep-fonts` and then `make-pdfx.ts <file>-pdfx1a.pdf --check` | 28 of 28 commands exit 0; every check reads 'All checks pass.' | any non-zero exit, or a check without 'All checks pass.' |
+| S6-V08 | The S5 proof checks at book scale, through the driver `measure/runs/primary_v2_look_20261020/proof-s5/checks.py` in its S6 mode | every check P1 to P20 exits 0; the record reads 'checks run 20, failures 0' | one check exits non-zero, or the record reads one failure or more |
+| S6-V09 | The page count and page order against the S5 proof: the driver writes the page map of the book (the step that starts on each page) and compares the map of lesson 1 with the map of `~/Desktop/print-ready/primary-v2-look/proof-s5-r11/quest5-l01.pdf`, counted from the first page of lesson 1 | the same 13 steps start on the same page numbers; the page count of the lesson 1 part equals the page count of the proof. The S5 proof has no header strip, and the book adds one on the first page of lesson 1. The driver prints both maps and the difference, and only that first page may differ | a step moves to another page, a step is missing, or the page count differs |
+| S6-V10 | The look judge: a Claude role looks at every page of the book | the judge writes the page count, the number of pages with findings, the number of blocking findings, and the numbers of the worst pages. The gate passes when every page was looked at and 0 blocking findings stand | a page with no tile, a page the judge did not see, or one blocking finding |
+| S6-V11 | The 3 QR scans: the driver rasterizes the page of lesson 1, lesson 8, and lesson 14 at 300 dpi and decodes every code with jsqr from `dashboard/node_modules` | 3 of 3 codes decode; the payload of each equals the `article_url` of that lesson | a code that does not decode, or a payload of another lesson |
+| S6-V12 | The 3 live address reads: one read-only public GET of each scanned address | each answers 307 to `https://primary.reading-advantage.com/th/b/q5/<n>` and then 200 with the title 'Primary Advantage'. The read sends no cookie and no auth header | a 404, a 500, a sign-in page, or another final path |
+| S6-V13 | The delivery identity: the SHA-256 of `~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf` equals the manifest value; the file name holds no date; the print folder holds no other Quest 5 interior file | the two digests match; the file name reads exactly 'Primary-Advantage-Quest-5_PDFX-1a.pdf' | a Chrome PDF at that path, an older file, or a second Quest 5 interior file |
+| S6-V14 | The delivery stays held: no print order, no spend, no deploy, and no database write. The plan line and the PM message carry no date for the file | the phase holds no spend record, no deploy record, and no dated delivery line | a dated delivery line or a print order record |
+
+Facts measured on 2026-12-12 for S6-V12, to be read again at delivery: each of the three addresses answers 307 to `https://primary.reading-advantage.com/th/b/q5/<n>`, and the final page answers 200 with the title 'Primary Advantage'.
+
+#### The S5 checks P1 to P20 at book scale
+
+The driver keeps its check names and its code. The scale parameters change. The table below names the change for each check.
+
+| Check | Applies | The change at book scale | Falsification condition |
+|---|---|---|---|
+| P1 | yes | one PDF, the book | a page that is not 210 x 285 mm |
+| P2 | yes | the faces of the book | a Type 3 face or a face that is not embedded |
+| P3 | yes | each of the 13 names occurs once per lesson, so 14 times in the book, in the S4.1 order inside each lesson. The nine classic-only names occur 0 times | a name that occurs twice in one lesson, a name out of order, or a classic name |
+| P4 | yes | the page count of the book, the page-box count, and the tile count | a count that differs, or 0 pages |
+| P5 | yes | one tile per page of the book; the capture row of each step page; a label of at most 3 lines | a page with no tile, a wrong capture row, a label over 3 lines |
+| P6 | yes | the 14 filtered packages | one Thai character in the filtered output, or 0 filtered files |
+| P7 | yes | the book HTML and its stripped print copy | a body class other than 'look-chibi-quest', or an unpkg tag in the print copy |
+| P8 | yes | the manifest holds the 14 packages, the project files, the book PDF, and the contact sheet. The render scope is `dashboard`, `:(exclude)dashboard/__tests__`, `content/primary/quest-5`, and `primary/quest-5-a1` | a digest that differs, or a tracked file edited in the scope |
+| P9 | the sense changes | the printer file must now exist at the delivery path, and its digest must equal the manifest. No other Quest 5 interior file may sit in the print folder | the file is missing, its digest differs, or a second Quest 5 interior file exists |
+| P10 | yes | the book header reads 'Primary Advantage • Quest 5 • A1' and the PDF title reads 'Primary Advantage Workbook - Quest 5' | a doubled product name, a missing book name, or the name 'Quest 5 5' |
+| P11 | yes | per lesson: the package pictures, the HTML sources, and the PDF images | a picture absent from the PDF, or a missing source file |
+| P12 | yes | per lesson: every caption prints on the page of its picture | a caption on another page |
+| P13 | yes | every image of the book | an image off by more than 2 percent |
+| P14 | yes | the hero of each of the 14 lessons prints at 84.8 mm within 1 mm | a hero at another width |
+| P15 | yes | every step header of the book keeps a gap of at least 3 mm | a gap below 3 mm |
+| P16 | yes | no text of the book prints under 8 pt minus 0.05, and no italic face prints | a span under the floor, or an italic face |
+| P17 | yes | per lesson: the step 3 header shares its page with the hero or with paragraph 1 | the header alone on its page |
+| P18 | yes | per lesson: the step 11 header shares its page with the writing box | the box on the next page |
+| P19 | yes | per lesson: the self-assessment strip stays on the page of the score box | the strip on the page of the next step |
+| P20 | yes | per lesson: paragraph 1 starts on the page of the hero | paragraph 1 on another page |
+
+#### The look judge
+
+The judge is a Claude role, because the pages hold Thai text. The judge reads the contact sheet of the book and the zoom rasters of the pages it marks as the worst. The judge records these numbers: the page count of the book, the pages looked at, the pages with findings, the blocking findings, and the page numbers of the worst pages.
+
+The judge checks these points on every page: the 13 steps of the lesson stand in the S4.1 order; no placeholder picture and no missing picture; no cut text and no overlapping element; no empty page; the write-in lines and boxes are usable; the front matter and the back matter are correct; the answer key stands on the last page of each lesson; the Thai text is not cut.
+
+A page without a tile in the contact sheet fails the gate before the judge reads it. The gate passes when every page was looked at and 0 blocking findings stand.
+
+#### The Thai-lines task
+
+A Claude role, because the task reads Thai text. The role takes the book HTML of the build and the Thai fields of the 14 app packages, and finds the Thai lines of the book that no app package holds. The candidates sit in the front matter, the preface, the certificate, the progress tracker, the spelling practice, the glossary, the flashcards, and the step labels. The role writes one page with those lines, each line with its page number in the book. The PM uploads the page to Drive and opens Daniel's Thai Task.
+
+Rules of the task:
+
+- The task reads the book HTML, not the PDF text layer. `pdftotext` drops Thai tone marks in a PDF/X file.
+- The task collects only the lines that no package holds. A line that a package holds is live already and stays out of the page.
+- The build and the delivery do not wait on this task. The task runs after the delivery file is in place.
+- The task writes no Thai into the repository. The page goes to Drive through the PM.
+
+### Heavy-run rules, gate commands, TMPDIR, delivery, and routing
+
+Every heavy command (every vitest run, every tsc run, the book PDF, the PDF/X build, the 14 lesson PDFs, the contact sheet, the QR rasters) runs inside ONE wrapper, never nested: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'`. The wrapper takes the lock and runs the pre-flight inside the lock. Exit 75 means that the pre-flight hold outlasted its wait: rerun, and record no pass. Never use a plain `flock` inside a heavy job.
+
+```bash
+RED_TEST_COMMAND='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/quest-5-project.test.ts'
+GREEN_TEST_COMMAND='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/quest-5-project.test.ts'
+PROJECT_LINT='set -o pipefail; cd dashboard && npx eslint lib/print/book-lessons.ts __tests__/quest-5-project.test.ts --no-error-on-unmatched-pattern'
+PROJECT_CHECKS='set -o pipefail; cd dashboard && npx tsc --noEmit'
+PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run --exclude __tests__/storytime-unit2-sound-stage.test.ts'
+```
+
+The `PROJECT_TESTS` line runs the whole dashboard suite at the end of the phase. It keeps the exclude of `__tests__/storytime-unit2-sound-stage.test.ts`. It records the three earlier failures of other tracks as earlier failures: `__tests__/constants.test.ts` 'includes Adventures 1.0 as a primary workbook option', and `__tests__/origins-thai-support.test.ts` cases origins-2-a0 and origins-3.1-a0. Evidence: `measure/runs/levels_5_9_20261006/green-g2-baseline-r2.txt`. Do not fix those tests in this phase. Any other failure fails the gate.
+
+TMPDIR rule: the heavy builds run with TMPDIR off /tmp, on a short path that points at the disk (`TMPDIR=/tmp/opencode`). The short path matters, because a long temp path breaks the Chrome socket limit. The Ghostscript step keeps TMPDIR=/tmp, because `ghostscriptEnv()` in `dashboard/lib/print/pdfx.ts` sets it for that process. Run the full suite in ONE run with one TMPDIR. Do not split it.
+
+Delivery: `~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf`. The file name holds no date. The file is held with the cover print Task `QW5LZGtvVFZGalFhVW5VSQ`. No spend, no print order, no deploy, and no database write happen in this phase.
+
+Routing: every role step takes the exact `ra-quota pick` route for its role, and the orchestrator applies the independence rules. Red and Green sit in different families: `ra-quota pick red --not-family <green family>` and `ra-quota pick green --not-family <red family>`. The look judge and the Thai-lines task use a Claude route, because both read Thai text; the pick for those two steps must return a `claude-agent/*` route, and the orchestrator records the route. The phase acceptance route must sit outside the Red family and outside the Review A family.
+
+### Fixtures, mocks, and live-behavior proof
+
+- Fixture A: the project folder `primary/quest-5-a1/` with its `project.json` and its 14 lesson files. The test reads the metadata fields and the addresses only.
+- Fixture B: the 14 packages `content/primary/quest-5/l01.json` to `l14.json`. The test reads `meta.number`, `meta.key`, and the built lesson. The Red role filters the packages before the first read.
+- Fixture C: `primary/quest-4-a1/project.json` and the git state of `primary/`.
+- Fixture D: the S5 proof PDF `~/Desktop/print-ready/primary-v2-look/proof-s5-r11/quest5-l01.pdf` and its page map.
+- Fixture E: the 3 QR pages of the book PDF, rasterized at 300 dpi.
+- Mocks: none. Chrome, Paged.js, Ghostscript, poppler, PIL, and jsqr are real. A missing picture, a missing font, or a broken QR fails the gate. Never substitute a blank image.
+- Live-behavior proof: yes. S6 is a live phase. The book PDF, the PDF/X-1a file, the 14 lesson PDFs, the rasters, and the live address reads are the proof. The Red rows are artifact tests. Do not record an artifact row as live proof.
+
+### Artifact tests and live behavior tests
+
+Every Red row is an artifact test. It reads a file, a git state, or a built object. The gates S6-V01 to S6-V09 and S6-V11 to S6-V14 read produced bytes or run a live command. The look judge (S6-V10) reads rasters. Only the look judge and the live address reads (S6-V12) judge what a person sees.
+
+### Architecture guardrails and changed-contract risks
+
+- `PRINT_BOOKS` in `dashboard/lib/print/book-lessons.ts` gains one key, `quest-5`, pointing at the project `quest-5-a1`. The 5 existing keys stay unchanged. The key is a changed contract, and R03, R09, and S6-V06 cover it.
+- The book name is the join of the metadata (decision D-S6-1). A change in that join changes the title page, every lesson header, the PDF title, and the lesson PDF file names.
+- `listLessons` sorts on the display name. The file names must start with the zero-padded lesson number, so the order of the book holds.
+- `stableLessonUrl` in `dashboard/lib/lesson-package/build.ts` builds the address from `meta.key`. The packages hold `q5/<n>`, so the address is `https://primary.reading-advantage.com/b/q5/<n>`. A change in that function changes every QR code.
+- `template-renderer.ts` line 472 builds the QR from `lesson.article_url`, and line 480 builds the writing QR from `lesson.writing_practice_url`. The scanned code must be the article code.
+- The print kit paths (`dashboard/templates`, `dashboard/lib/document-wrapper`, `dashboard/assets/print-fonts`, and the `dashboard/lib/styles*`, `dashboard/lib/icons*`, `dashboard/lib/print-fonts*` globs) stay unchanged. R11 guards them. No S7 handoff is due, because no template file changes.
+- `dashboard/lib/teacher-manual/` stays pinned. S6 does not touch it.
+- The classic golden files stay byte-identical. S6 rebuilds no classic book.
+
+### Intentionally-red aggregate suite
+
+`PROJECT_TESTS` includes files of other tracks. The three earlier failures stay as recorded earlier failures, and the exclude of `__tests__/storytime-unit2-sound-stage.test.ts` stays until that track's Task 3.6 Green closes. Do not fix those tests in S6. Any other failure fails the gate.
+
+### Review gate applicability
+
+- **Review A, correctness: does not apply.** S6 changes no product source beyond one `PRINT_BOOKS` key. Every field that the plan names is asserted by a named Red row, and each row has a mutant. The one thing a Review A would add is a check that the delivered file is the file that the gates proved. That check is the machine check S6-V13, not a review. The visual part of a Review A is the look judge, which runs over every page with numbers.
+- **Review B, security: does not apply.** S6 adds no input path, no route, no authentication, no secret, and no user data. The only network call is a read-only public GET of 3 addresses, with no cookie and no auth header. The only writes are to the repository and to the local print folder. The book holds no personal data. The one narrow rule is inside S6-V12: the read stays read-only and never signs in.
+- **Review C, route or CLI contract: does not apply.** No route, flag, or option changes. The `look` option of S1 and the `--look` flag stay as they are.
+- **Adversarial testing: does not apply as a separate round.** S6 adds no new logic; the logic was attacked in S5 in three rounds. The mutant set M1 to M15 of this part is the adversarial coverage: each mutant is a hostile input that the Green role must show failing. If the orchestrator wants a separate round, the lightest honest scope is that mutant list, report-only, with no new code.
+- **UX and API review: the API side does not apply. The UX side is the look judge (S6-V10).** The judge is a Claude role, because the pages hold Thai text. It looks at every page and records numbers.
+- **Browser review: does not apply.** No dev route serves the book for a browser review. The visual proof is the printed page raster and the contact sheet. The S5 UX and browser review already covered the look code.
+
+### What is NOT tested
+
+- The classic golden files are not rebuilt in S6. Their byte identity rests on R11: no file under the print kit paths changes in the phase. The S1 and S8 test files keep the golden byte identity, and `PROJECT_TESTS` runs them.
+- The shipped classic books are not rebuilt. Their project files stay byte-equal to HEAD, which R10 guards.
+- The 14 lesson PDFs get no page-by-page look. The judge looks at the book. The lesson PDFs get the mechanical checks only: A4 pages, embedded fonts, no Type 3, the answer key on the last page, and the PDF/X checks.
+- The Thai text of the book is not checked for correctness. Daniel checks the Thai. The Thai-lines page collects the lines that are not live; it does not judge them.
+- The cover is out of this phase. The interior build does not depend on it.
+- The monorepo print kit (S7) is not touched.
+- The spend, the print order, and the release of the file are out of this phase. The file stays held.
+
+### Anti-pattern coverage and falsification
+
+A1 and A8 are retired. A2 to A10 are active. A11 is reserved and has no definition. Every defense below names a row or a gate, and every defense has a falsification condition.
+
+| Anti-pattern | Defense in S6 | Falsification condition |
+|---|---|---|
+| A2, consent-blind publish gate | Not applicable. S6 publishes nothing, writes no database row, and holds the file. The rule that the right file is delivered is S6-V13, and the rule that nothing was spent or released is S6-V14. | A spend record, a publish record, or a file at the delivery path that the manifest does not name fails S6-V13 or S6-V14. |
+| A3, digit-only as a labeled count | The counts are exact list lengths (`expect(lessons.length).toBe(14)`) and labeled integers parsed from `Pages:` in `pdfinfo`. No bare digit regex is used. | A date or a year passes a bare digit regex. The labeled parse of `Pages:` fails on a wrong count. |
+| A4, vacuous-pass on nothing-done | R02 asserts that 14 lesson files were read before the address rows. P3 asserts that the 13 names were found before the absence rows. P4 asserts a page count above 0 before the tile rows. | An empty project passes 'no classic name' and fails R02. An empty PDF passes the name check and fails P4. |
+| A5, false-claim text versus test reality | Record the real exit code of RED_TEST_COMMAND, GREEN_TEST_COMMAND, PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS, and every gate S6-V01 to S6-V14. The words 'all checks pass' are written only when all of them exit 0. | Red exits 0 before Green, or a recorded non-zero exit carries a pass claim. The claim is false. |
+| A6, registry-note overstatement | The plan line of the delivery stays 'held, no date'. The board line of the track states the hold. No 'print-ready' claim stands before the gates and the judge pass. | A 'print-ready' or 'resolved' claim while a gate fails or the judge holds a blocker is false. |
+| A7, over-broad filter swallowing real hits | The Thai filter uses the class U+0E00 to U+0E7F and the key names 'th' and '*_th'. The Thai-lines task compares exact strings. No filter drops a line for an English word. | A filter that drops a line holding 'never' hides a Thai line. The exact-string comparison still finds it. |
+| A9, pre-existing test references archived track paths | The new test names live paths only: `primary/quest-5-a1`, `content/primary/quest-5`, and the print kit paths. A static check resolves each `measure/tracks/<id>` reference and fails when that id lives in `measure/archive/`. | A reference to `measure/archive/<id>` fails the resolve check. |
+| A10, generated-facts drift after structural change | P8 records the git HEAD, the digests of the 14 packages, the project files, the book PDF, and the contact sheet, and compares them with HEAD over the render scope. S6-V13 compares the delivered file with the manifest. | A build from a stale package, an edited project file, or a file at the delivery path that the manifest does not name fails P8 or S6-V13. |
+
+### Handoff to the orchestrator
+
+1. Capture the immutable `phase_base_sha` at the strategy commit, before Red starts.
+2. Decide D-S6-1 and write the decided metadata values in `plan.md`.
+3. Assign the Red role on `dashboard/__tests__/quest-5-project.test.ts`, on a `ra-quota pick red` route. The Red role writes the file and runs RED_TEST_COMMAND.
+4. Assign the Green role on a `ra-quota pick green` route from another family. The Green role builds the project folder, adds the `PRINT_BOOKS` key, shows each mutant M1 to M15 failing, and runs GREEN_TEST_COMMAND, PROJECT_LINT, and PROJECT_CHECKS.
+5. Assign the build and the gates of S6-V01 to S6-V09 and S6-V11 to S6-V14 to one role, in the order of the table.
+6. Assign the look judge (S6-V10) to a Claude route, and the Thai-lines task to a Claude route.
+7. Assign the phase acceptance on a route outside the Red family and outside the Review A family. The acceptance states the exit code of each gate.
+8. Record the delivery file and its digest. The file stays held, with no date.
+
+Skip Review A, Review B, Review C, the separate adversarial round, and the browser review, for the reasons above. Do not fix the three recorded `PROJECT_TESTS` failures. Do not stage the files of other tracks under `measure/runs/`. No push, no amend, and no reset.

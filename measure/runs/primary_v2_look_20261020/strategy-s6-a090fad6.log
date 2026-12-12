@@ -1,0 +1,96 @@
+# Measure strategy log: primary_v2_look_20261020, Phase S6 (Quest 5 printer file)
+
+Role: Measure strategy.
+Track: primary_v2_look_20261020.
+Phase: "Phase S6: Quest 5 printer file".
+Date: 2026-12-12.
+Repo: /home/daniebo/Desktop/Workbooks.
+Role base sha: a090fad6bd026503f95ee7677a6bbe03ab26c14b (the commit before this strategy).
+
+## What this role wrote
+
+The Part "Phase S6: Quest 5 printer file" of `measure/tracks/primary_v2_look_20261020/test-strategy.md`.
+The earlier parts of the file stay as they were.
+
+## Risk class
+
+Medium. The phase spends no money, writes no database row, deploys nothing, and holds the file with
+no date. The risk sits in the data: a wrong project, a wrong lesson order, a wrong QR address, or a
+wrong page reaches the printer. Every rule of the file has a named row with a mutant.
+
+## Review applicability
+
+- Review A (correctness): does not apply. S6 changes no product source beyond one `PRINT_BOOKS` key.
+  Every field named in the plan is asserted by a named Red row with a mutant. The look judge (S6-V10)
+  covers the visual part, over every page, with numbers.
+- Review B (security): does not apply. No route, no input path, no secret, no personal data. The one
+  network call is a read-only public GET of 3 addresses, with no cookie and no auth header (S6-V12).
+- Review C (route or CLI contract): does not apply. No route, flag, or option changes.
+- Adversarial testing: does not apply as a separate round. The mutant set M1 to M15 is the coverage.
+- UX and API review: the API side does not apply. The UX side is the look judge (S6-V10), on a Claude
+  route, because the pages hold Thai text.
+- Browser review: does not apply. No dev route serves the book. The proof is the printed page raster
+  and the contact sheet.
+
+## Rows
+
+Red rows (fail before Green, pass after Green):
+
+- R01 the project folder and its `project.json` exist
+- R02 14 lesson files, in the order 1 to 14
+- R03 `project.json` holds the decided metadata values, as strings, with no extra key
+- R04 `projectLook` returns 'chibi-quest'
+- R05 the `article_url` of each lesson is `https://primary.reading-advantage.com/b/q5/<n>`
+- R06 the package `meta.number` and `meta.key` match the project lesson numbers
+- R07 every lesson file parses with `WorkbookLessonSchema`
+- R08 the built lesson equals the committed lesson file byte for byte
+- R09 the printed book name is exactly 'Quest 5'
+
+Pin rows (pass before Green and after Green):
+
+- R10 the classic projects stay untouched
+- R11 the print kit paths stay untouched
+- R12 the Thai proof: 0 Thai characters in the test file and the run log
+
+Non-Vitest gates: S6-V01 to S6-V14. The S5 checks P1 to P20 run at book scale through the S5 proof
+driver, with no new check invented. The look judge (S6-V10) is a Claude role over every page. The
+Thai-lines task is a Claude role; it collects the book Thai lines that no app package holds, one
+page, to Drive through the PM; the build and the delivery do not wait on it.
+
+## Thai rule
+
+The strategy role read no Quest 5 package, no `primary/quest-5-a1/` folder, and no PDF. The only
+package read was `primary/quest-4-a1/project.json`, read through the Thai filter of
+`measure/runs/primary_v2_look_20261020/proof-s5/thai-filter.py`. The filter proof reads 0 Thai
+characters in the output. The written strategy holds 0 Thai characters and 0 database connection
+URLs.
+
+## Command and script checks before the commit
+
+- `buildWorkbookLesson(pkg, { mediaBase })` and `stableLessonUrl(pkg)` exist in
+  `dashboard/lib/lesson-package/build.ts`.
+- `dashboard/scripts/build-workbook-json.ts` takes `--out` and `--media-base`.
+- `dashboard/scripts/print/make-book-pdf.ts <project> [--out <file.pdf>]`.
+- `dashboard/scripts/print/make-lesson-pdfs.ts [<book>...] [--out <dir>] [--lesson <n>]`.
+- `dashboard/scripts/print/make-pdfx.ts <book.pdf> [--out <file.pdf>] [--outline | --keep-fonts]` and
+  `make-pdfx.ts <file.pdf> --check`.
+- `PRINT_BOOKS` in `dashboard/lib/print/book-lessons.ts` holds no `quest-5` key today; the Green role
+  adds one.
+- `bookLessons` numbers the lessons by the order of `listLessons`.
+- jsqr and qrcode-generator sit in `dashboard/node_modules`.
+- The 3 addresses of S6-V12 answer 307 to `https://primary.reading-advantage.com/th/b/q5/<n>`, then
+  200 with the title 'Primary Advantage'.
+
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: complete
+track: primary_v2_look_20261020
+phase: ## Phase S6: Quest 5 printer file
+run_id: 10673
+commits: provisional; the sha of this strategy commit is read with `git rev-parse HEAD` after the commit lands, because a file cannot hold the sha of the commit that holds it. The commit subject is `measure(strategy): primary v2 look phase S6 (track_id: primary_v2_look_20261020)`
+tests_run: none required for a strategy-only role; Thai filter proof: 0 Thai characters in the filtered `primary/quest-4-a1/project.json`; 0 Thai characters in the written strategy; the written strategy holds 0 database connection URLs; the committed diff holds the two Measure-doc files only
+files_changed: measure/tracks/primary_v2_look_20261020/test-strategy.md (Phase S6 part appended); measure/runs/primary_v2_look_20261020/strategy-s6-a090fad6.log (this file)
+plan_updates: none; the strategy role owns no plan file
+known_failures: none
+handoff: Capture the immutable phase_base_sha with git rev-parse HEAD immediately after the strategy commit lands; do not use a090fad6 from the role brief, because it predates this strategy; decide D-S6-1 before Red: with seriesName 'Quest 5' and levelNumber '5' the derived printed name reads 'Quest 5 5' in dashboard/app/api/projects/[projectId]/compile/route.ts line 174 and dashboard/lib/print/book-lessons.ts line 57, which breaks the P10 header 'Primary Advantage • Quest 5 • A1'; the recommendation is seriesName 'Quest', levelNumber '5', cefrLevel 'A1', which matches primary/quest-4-a1; write the decided values in plan.md, then assign Red on dashboard/__tests__/quest-5-project.test.ts with rows R01 to R09 RED and R10 to R12 PIN, and the mutant set M1 to M15; assign Green from another family, then the gates S6-V01 to S6-V09 and S6-V11 to S6-V14 in order; assign the look judge S6-V10 and the Thai-lines task to a Claude route, because both read Thai text; the delivery file is ~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf, held with the cover print Task QW5LZGtvVFZGalFhVW5VSQ, with no date, no spend, no print order, and no deploy; keep the three recorded PROJECT_TESTS failures and the storytime exclude; do not stage the files of other tracks under measure/runs/; no push, no amend, and no reset from this role
+END_MEASURE_AGENT_RESULT
