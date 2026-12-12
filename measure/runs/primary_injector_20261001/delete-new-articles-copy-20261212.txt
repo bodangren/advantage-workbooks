@@ -1,0 +1,135 @@
+DELETE-NEW-ARTICLES COPY REHEARSAL (fresh copy of primary_v2; not a production write)
+
+Track: primary_injector_20261001. Phase 10, Task 10.5. Date: 2026-12-12. Role: Green (run 10426).
+role_base_sha=3360f6451a02ff0fd30dccdee163c7e3e7c8c09f
+phase_base_sha=5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c
+Source: the PM's fresh export, taken after the level 9 publish (Cloud SQL op done 06:45-09:40).
+No live pg_dump of production ran. Production saw only small read-only preflight and recheck counts.
+Every command output passed a Thai filter. This file holds 0 database URIs and 0 Thai characters.
+Commands below name no secret; the URL lived only inside each command's environment.
+
+Step 1: preflight, read-only on production (podman postgres:17, host network, URL through proxy-url.js)
+- articles_total=947. published_all=946. pub_false=1. draft_true=132. database=primary_v2.
+- Target ids from the duplicates file (script prints ids and levels only, never a title):
+  groups=229 total_targets=42; level5_groups=50 level5_articles=92 level5_targets=42; levels=5,6,7,8,9.
+- The 42 level 5 targets on production: targets_given=42 map_rows=42 articles_found=42
+  articles_level5=42 articles_published=42.
+- Their child rows: mcq=420 saq=210 laq=210 flash=42. student_answers_on_targets=0.
+- Whole-table counts on production: map_total=98099 mcq_all=42419 saq_all=21215 laq_all=21215
+  flash_all=4243 answers_all=0.
+- One transient proxy drop hit an early combined query (server closed the connection unexpectedly);
+  the retry of the same read-only queries exited 0 with the counts above.
+- Exit codes: all preflight queries exit 0.
+
+Step 2: fetch the export (heavy-run.sh, one command, under the 5400 s limit)
+- Command: gcloud storage cp gs://backupsqldatabase/pm-rehearsal/primary_v2-20261212.sql.gz to a dump
+  folder outside the repository, then stat size, then gzip -t.
+- Dump folder (outside the repo, kept; not committed):
+  /tmp/opencode/pm-rehearsal-20261212/primary_v2-20261212.sql.gz
+- Size=40502135 bytes (matches the PM's 40,502,135). gzip_test=ok. Exit 0.
+
+Step 3: copy container and restore (heavy-run.sh for the restore, under the 5400 s limit)
+- Copy container: podman run -d --name rehearsal-copy-20261212, image postgres:17,
+  POSTGRES_DB=rehearsal, generated local-only password, NO port published to the host,
+  postgres started with -c port=5433. pg_isready on 5433: accepting connections.
+- Restore: zcat of the dump file piped to podman exec psql -p 5433 -d rehearsal -v ON_ERROR_STOP=0.
+  Restore exit 0. Output lines=13. Error lines=3, same classes as the 2026-12-10 rehearsal:
+  missing role cloudsqlsuperuser=1, missing role durable_job_queue_runtime=2. No other class.
+- First restore attempt used the default socket port 5432 and failed with no response on 5432;
+  the retry with -p 5433 exited 0. No production database was touched.
+- Counts on the copy equal the preflight exactly: articles_total=947 published_all=946
+  map_total=98099 mcq_all=42419 saq_all=21215 laq_all=21215 flash_all=4243 answers_all=0.
+- Target counts on the copy equal production: targets 42/42/42/42/42; children 420/210/210/42;
+  student answers on targets=0.
+- Marker table rehearsal_marker created in the copy only (marker_rows=1).
+
+Step 4: isolation proof (before any apply)
+- Inside the isolated namespace (network container:rehearsal-copy-20261212, node:22-alpine,
+  repo mounted read-only), a node pg query through the script's own path (same env var name
+  class, same proxy-url.js rewrite) reads: db=rehearsal srv=127.0.0.1 prt=5433 marker=1
+  articles=947. Proof exit 0.
+- Production through the host proxy in the same step reads: db=primary_v2 marker=NULL
+  (to_regclass is null: the marker table does not exist on production) articles_total=947.
+- The copy publishes no host port, so host 127.0.0.1:5433 (the production proxy) is unreachable
+  from inside the namespace; every 127.0.0.1:5433 connection there lands on the copy.
+  The production env var name was never used inside the namespace; the copy used a new env var
+  name that holds the local-only password. Isolation proven and recorded before any apply.
+
+Step 5: dry run in the isolated namespace (script container, read-only mount)
+- Command: npx tsx scripts/delete-new-articles.ts --db-env <copy env var> (no --apply).
+- Result: exit 1. Header: 42 target(s), 42 refused. No outside table links the target classes.
+  Every target prints its uuid, its four class counts (10/5/5/1 each), and the refusal reason.
+- All 42 refusals read: the article is published. PLAN targets=42 refused=42 deletable=0.
+  Stderr holds 0 lines. No file was written.
+
+Step 6: apply as-is on the copy (same namespace, --apply --approval-ref REHEARSAL-10.5
+--no-backup --out outside the repo; --no-backup is allowed because the copy is local)
+- Result: exit 1. Same plan (42 refused, 0 deletable). The script made no backup, wrote no copy,
+  and deleted 0 rows: the out folder stayed empty. Production was not connected.
+- Finding F1: every one of the 42 target articles is published on production, so the script
+  refuses all of them by design (rule 814). An apply on production today would also refuse all
+  42 and delete 0 rows.
+
+Step 7: copy-local setup to exercise the delete path (copy only; production untouched)
+- The 42 targets were unpublished on the COPY ONLY (one UPDATE of is_published on the copy).
+  Production articles stay published (step 10 rechecks this).
+- Copy after the setup: published_now=904 (946 minus exactly 42), unpublished_now=43
+  (the 1 pre-existing row plus the 42 targets).
+
+Step 8: dry run on the unpublished copy (same namespace)
+- Result: exit 1. PLAN targets=42 refused=1 deletable=41.
+- 41 targets print bare counts with no refusal. 1 target is refused:
+  dependent rows: lesson_progress=1.
+
+Step 9: apply on the unpublished copy (same namespace and flags as step 6)
+- Result: exit 1 (the 1 refusal sets the status; the delete still ran for the 41 allowed).
+- Output line: Deleted 861 row(s) of 41 article(s), plus the content copy file name.
+- Out folder (outside the repo, kept, not committed):
+  /home/daniebo/.cache/tmp/delete-new-rehearsal-20261212/
+  holds copy-20261212-024102-88ancb.json (585586 bytes; 41 article ids; rows 410/205/205/41)
+  and delete-log.jsonl (exactly 1 line; approvalRef REHEARSAL-10.5; backupId null;
+  deleted 41 ids; counts mcq 410 saq 205 laq 205 flash 41; copy file name; no URI).
+- Finding F2: one target keeps a dependent row (lesson_progress=1), so the script refuses it
+  by design. Refused article: new id 25476c46-6134-4674-8dc4-328151ef17d4,
+  legacy id cmp46x7zc000ms601y01i6oou, level 5, children 10/5/5/1 intact.
+  lesson_progress total on the copy=274 (unchanged: the refused row plus unrelated rows).
+
+Step 10: after-checks on the copy
+- Target child rows left: mcq=10 saq=5 laq=5 flash=1 (21 rows: exactly the refused article).
+  The 41 deleted articles hold 0 rows in every child class.
+- Whole-table counts: articles=947 (article rows are never a target) map_rows=98099
+  mcq=42009 (42419 minus 410) saq=21010 (21215 minus 205) laq=21010 flash=4202 (4243 minus 41)
+  answers=0. Every non-target row is unchanged; the differences equal exactly the deleted rows.
+- Second dry run: exit 1; PLAN targets=42 refused=1 deletable=41; the 41 deleted articles print
+  0 in every class and the refused article still prints 10/5/5/1 with its lesson_progress refusal.
+  A rerun would delete 0 rows.
+
+Step 11: production-unchanged check (read-only, host network, same queries as step 1)
+- articles_total=947 published_all=946: identical to step 1.
+- Targets on production: 42/42/42/42/42; children mcq=420 saq=210 laq=210 flash=42:
+  identical to step 1. The copy-local unpublish and the copy apply changed no production row.
+
+Step 12: cleanup
+- Removed the copy container (podman rm -f rehearsal-copy-20261212). No rehearsal container left.
+- The dump file stays where it is (per the PM order); its path is recorded in step 2.
+- The out folder stays outside the repository; it is not committed. Removed the local-only
+  password file and the temp SQL and id-list files.
+- git status --porcelain -- content prints 0 lines. No content file changed.
+
+Step 13: targeted gate (strategy section 6; Phase 10 heavy-run rule)
+- GREEN_TEST_COMMAND through heavy-run.sh: 1 file passed, 26 passed, 0 skipped. Exit 0.
+- The targeted Red command on the same file exits 0 now because the Green implementation
+  (commits fa02802d, 31d3a00b, bc766d7b) exists; the Red failures live at their own SHAs.
+
+Expected counts for the real deletion (Task 10.6), read from this rehearsal
+- Deletable after the 42 targets are unpublished: 41 articles, 861 rows
+  (multiple_choice_questions=410 short_answer_questions=205 long_answer_questions=205
+  sentencs_and_words_for_flashcard=41).
+- Rows that stay by design: 21 rows of 1 article (legacy id cmp46x7zc000ms601y01i6oou,
+  lesson_progress=1) plus every keep article, every published article, every map row,
+  and every student answer row (0 answers name the target questions).
+- Preconditions for Task 10.6: Daniel's deletion Task id as --approval-ref; a Cloud SQL backup
+  (this rehearsal used --no-backup on the local copy only); a decision on the 42 published
+  articles (the script refuses a published article); a decision on the 1 article with a
+  lesson_progress row (the script refuses it); then the dry run on production must print
+  PLAN targets=42 refused=1 deletable=41 before the apply runs.

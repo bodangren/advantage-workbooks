@@ -1,0 +1,51 @@
+JR-GREEN LOG: Phase 10 Task 10.5, rehearsal on a fresh copy of primary_v2 (run 10426)
+
+Role: Green (run). role_base_sha=3360f6451a02ff0fd30dccdee163c7e3e7c8c09f.
+phase_base_sha=5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c (strategy commit; immutable).
+The committed Red change sits inside phase_base_sha..HEAD: 84c39a25 (Task 10.2 tests),
+98dc0460 (R1-R6), 0c020acf (R7-R14). No Red test file changed in this run.
+Task 10.5 was marked [~] before the first step; it ends [x] with the evidence below.
+
+What ran (full detail in measure/runs/primary_injector_20261001/delete-new-articles-copy-20261212.txt):
+- Preflight read-only on production through the proxy: articles_total=947 published_all=946;
+  42 level 5 targets found with children 420/210/210/42 and 0 student answers.
+- PM export fetched with heavy-run.sh: 40502135 bytes, gzip ok, kept outside the repo.
+- Fresh copy restored in postgres:17 (db rehearsal, port 5433, no host publish); restore exit 0
+  with the 3 known Cloud SQL role errors; copy counts equal production on every table.
+- Isolation proven before any apply: namespace query reads db=rehearsal with the marker row;
+  production reads db=primary_v2 with no marker row.
+- Dry run on the copy: exit 1 with 42 published refusals (finding F1). Apply as-is: exit 1,
+  0 rows deleted, out folder empty.
+- Copy-local unpublish of the 42 targets (copy only) to exercise the delete path; dry run then
+  reads 41 deletable and 1 refusal (lesson_progress=1, finding F2).
+- Apply on the unpublished copy: exit 1 by design (the 1 refusal); Deleted 861 rows of
+  41 articles; copy file plus exactly one delete-log line outside the repo.
+- After-checks: 21 rows left (the refused article); all other differences equal exactly the
+  deleted rows; articles=947 map=98099 answers=0. Second dry run prints 0 counts for deleted
+  targets. Production recheck identical to preflight.
+- Cleanup: copy container removed; dump and out folder kept outside the repo and recorded.
+- GREEN_TEST_COMMAND through heavy-run.sh: 1 file passed, 26 passed, 0 skipped. Exit 0.
+
+Faults: brief expected exit 0 for dry run and apply; actual exits are 1 because the script
+correctly refuses published articles (42 of 42 on production) and an article with a dependent
+row (lesson_progress=1). No script change was needed; the refusals are the designed behavior.
+Expected Task 10.6 counts: 861 deletable rows (410/205/205/41) after unpublishing the 42
+targets; 21 rows of legacy id cmp46x7zc000ms601y01i6oou stay (lesson_progress row).
+
+Commits: (1) evidence plus the Task 10.5 plan line; (2) this log. Both list explicit paths.
+No track files outside this track; no forbidden paths staged.
+
+MEASURE_AGENT_RESULT
+run_id: 10426
+role: measure-jr-green (Green run, Task 10.5)
+track: primary_injector_20261001
+phase: Phase 10 (Task 10.5)
+phase_base_sha: 5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c
+role_base_sha: 3360f6451a02ff0fd30dccdee163c7e3e7c8c09f
+head: this log ships in the implementation commit; the plan-evidence commit follows with the Task 10.5 flip
+commits: 1 implementation commit (evidence + plan line) + 1 log commit, SHAs in the final reply
+tests: GREEN_TEST_COMMAND exit 0 (26 passed, 0 skipped); targeted Red command exits 0 now because the Green implementation exists (Red failures live at 84c39a25/98dc0460/0c020acf)
+files: measure/runs/primary_injector_20261001/delete-new-articles-copy-20261212.txt (new); this log (new); measure/tracks/primary_injector_20261001/plan.md (Task 10.5 line only). No implementation files changed; no implementation-owned tests added. Out folder and dump file stay outside the repo and are not committed.
+handoff: Task 10.5 flips to [x] with this evidence: rehearsal on a fresh copy of primary_v2 (export 20261212, 40502135 bytes). Isolation proven (namespace db=rehearsal with marker; production db=primary_v2 without). Dry run on the copy refuses all 42 targets as published (F1); apply as-is deletes 0. After a copy-local unpublish, dry run reads 41 deletable and 1 lesson_progress refusal (F2, legacy cmp46x7zc000ms601y01i6oou); apply deletes 861 rows (410/205/205/41) with one log line. After-checks reconcile exactly; production recheck identical (947/946, targets 42, children 420/210/210/42). Expected Task 10.6 counts: 861 rows deletable after unpublish; 21 rows stay. Preconditions for 10.6: Daniel deletion Task id, backup, unpublish decision for the 42, decision on the lesson_progress article. No new [b] line; Task 10.6 line and the record-session lines 427-428 untouched. No Thai output; Thai filter on every command; no database URI in any file. Production saw reads only; the production env var was read inside commands only.
+status: complete
+END_MEASURE_AGENT_RESULT
