@@ -1,16 +1,19 @@
 Final acceptance at 9edf87ff224fff9155fe69394c8e933d49491f5c.
 Route: openai/gpt-6.2-sol#high. Track base: 6138c2e1e64e496e706ff5f34888435b519512ca.
-Current HEAD at the last check: 9319bbb4f6d7b58f7b01f2ea9a0d0ff6fab03a25.
+Current HEAD at the last check: e9841df5b27e03e4cf0fce4fbd747c3ec17768de.
 
 Verdict: FAIL. Do not close out.
 Phases 1 to 3 have no acceptance result. The only Phase 4 pass is at c49b74eb. Later commits change the cover code, data and assets.
-The audited HEAD is an ancestor of current HEAD. The later commit changes measure/tracks.md, which is not a plan or evidence file.
-The plan still records an incorrect letter height and a pending look check. Line 259 has no commit SHA evidence.
+The audited HEAD is an ancestor of current HEAD. Commit 9319bbb4 changes measure/tracks.md, which is not a plan or evidence file.
+At the audited HEAD, the plan records an incorrect letter height and a pending look check. Line 259 has no commit SHA evidence.
+Commit 219e36d3 corrects those plan findings after the audit. The next commit records the audit. Neither changes the coverage failure.
 The 35 completed tasks and the deferred print task leave no non-deferred task open. The registry and plan agree on the deferral.
 
 The cover Vitest gate exited 1: 28 of 31 files and 605 of 620 tests passed. The QR test file passed all 52 tests.
 Storytime fixture copies and builds hit disk quota errors. Quest rollback stops at Ghostscript DeviceGray conversion before the expected copy failure.
-The full project Vitest run started separately. Its result is pending at this checkpoint. No gate was retried.
+Full PROJECT_TESTS exited 1: 267 of 269 files and 4852 of 4855 tests passed.
+Quest B14 saw a temp folder disappear between snapshots. Quest ADV3-6 stopped at Ghostscript before the expected copy failure.
+The Storytime reader layout test hit the disk quota before it could render. No gate was retried.
 TypeScript and ESLint exited 0. This repo has no measure/doctor.sh.
 
 All nine restored pictures match the recorded pre-r5 hashes. The five older front rebuild pairs are byte-identical.
@@ -29,9 +32,9 @@ status: fail
 track: book_covers_20261007
 phase: track review
 commits: none
-tests_run: TypeScript and ESLint exit 0; cover Vitest exit 1 (28/31 files, 605/620 tests); full Vitest pending; head clearance 11/11; PDF/X 11/11; manifests 32/32 and 34/34; QR 22/22.
+tests_run: TypeScript and ESLint exit 0; cover Vitest exit 1 (28/31 files, 605/620 tests); full Vitest exit 1 (267/269 files, 4852/4855 tests); head clearance 11/11; PDF/X 11/11; manifests 32/32 and 34/34; QR 22/22.
 files: measure/runs/book_covers_20261007/final-acceptance-9edf87ff.json, measure/runs/book_covers_20261007/final-acceptance-9edf87ff.log
 plan_updates: none
-known_failures: Cover gate failed 15 tests. Phases 1 to 3 have no acceptance results. The Phase 4 acceptance predates product changes. The plan has stale r8 claims and a completed task lacks its commit SHA. HEAD advanced to 9319bbb4, which changes the in-scope registry.
-handoff: Do not close out. Obtain the missing phase results and a current Phase 4 result. Correct the plan record. Keep the print order deferred under Task QW5LZGtvVFZGalFhVW5VSQ.
+known_failures: The cover gate failed 15 tests. The full project gate failed 3 tests. Phases 1 to 3 have no acceptance results. The Phase 4 acceptance predates product changes. The audited HEAD does not cover the later registry change. Plan findings F2 and F3 are fixed on a later commit.
+handoff: Do not close out. Resolve the gate failures and obtain the missing phase results and a current Phase 4 result. Rerun final acceptance at a covered HEAD. Keep the print order deferred under Task QW5LZGtvVFZGalFhVW5VSQ.
 END_MEASURE_AGENT_RESULT

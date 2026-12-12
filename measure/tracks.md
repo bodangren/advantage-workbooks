@@ -134,11 +134,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## In Progress
 
-- [~] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Created: 2026-10-07)*
-  *Link: [./tracks/book_covers_20261007/](./tracks/book_covers_20261007/)*
-  *Status: headroom r8 accepted; only the print order is open; headroom r8 look judge PASS (c964535c, 46ce6b7b); the print order waits for Daniel's spend Task QW5LZGtvVFZGalFhVW5VSQ (deferred:spend); closeout at that Task: Phase 4 acceptance, cover gate with the AGENTS.md TMPDIR, new final acceptance*
-  *Reopened 2026-11-28 14:40 (PM): Forge delivered the 11 pictures; build the covers*
-  *reopen on a new cover method from the PM*
 
 - [b] **Track: Primary injector: write lesson packages into the live and cutover Primary databases, and verify them (task C10).** *(Created: 2026-10-01)*
   *Link: [./tracks/primary_injector_20261001/](./tracks/primary_injector_20261001/)*
@@ -207,6 +202,11 @@ This file tracks all major tracks for the project. Each track has its own detail
   *No strategy line names a dashboard restyle. Reopen on a PM request.*
 
 ## Archived Tracks
+
+- [x] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Completed: 2026-12-12)*
+  *Link: [./archive/book_covers_20261007/](./archive/book_covers_20261007/)*
+  *Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files. The track built the cover kit, the copy check, the front and back templates, the web PNGs and the PDF/X-1a print files for the five level 1 to 4 books and the eleven level 5 to 9 books. The print order moved to the PM on 2026-12-12 and waits for Daniel's print answer.*
+  *Note: Final acceptance PASS at 66e9c454 (final-acceptance-66e9c454.json; status pass, 0 Blockers) under the PM-accepted exception for Phases 1 to 3 (pm-exception-phases-1-3-20261212.md, whose cited basis was corrected in the same file). Phase 4 acceptance PASS at 38d9a06e; the earlier Phase 4 pass at c49b74eb and the failing final acceptances 063382bf, f7f54c4d and 9edf87ff stay as history in measure/runs. The plan holds 36 completed task lines with commit SHA evidence and no open task. The print order moved to the PM on 2026-12-12 (PM line 21:35); owner: PM; Task QW5LZGtvVFZGalFhVW5VSQ; the PM sends the r8 files to the printer after Daniel's print answer and confirms the cut tolerance (0.25 mm level bar edge, no bleed) then; a cover change by Daniel opens a new card. This track did not print or order anything.*
 
 - [x] **Track: Math Advantage P3 Book 1: the Math lesson shape in the workbook schema, the Math package checker, and lesson 1 in English with the Thai slots marked.** *(Completed: 2026-12-07)*
   *Link: [./archive/math_p3_b1_lesson1_20261205/](./archive/math_p3_b1_lesson1_20261205/)*

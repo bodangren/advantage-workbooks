@@ -8,13 +8,14 @@
   "role_base_sha": "9edf87ff224fff9155fe69394c8e933d49491f5c",
   "audited_head_sha": "9edf87ff224fff9155fe69394c8e933d49491f5c",
   "status": "fail",
-  "summary": "Final acceptance fails. The cover gate failed 15 tests, and phase and plan evidence block closeout. The r8 asset, QR, PDF/X and measurement checks passed. Full Vitest is pending.",
+  "summary": "Final acceptance fails. The cover gate failed 15 tests and the full project gate failed 3. Phase and plan evidence also block closeout. The r8 asset, QR, PDF/X and measurement checks passed.",
   "blocking_findings": [
     "F1 [Blocker] final-acceptance: Phases 1 to 3 lack phase-acceptance results. The sole Phase 4 pass, c49b74eb, does not cover the later QR and r8 product changes. The r8 look judge is not a phase-acceptance result.",
     "F2 [Blocker] final-acceptance: plan.md:263 states that the r8 PRIMARY letters measure 11.6 mm and that the look judge is pending. The recorded look judge passed and measured the letters at 9.1 mm. The plan header still says shelved. Correct the current state and mark the old figures and decisions as superseded.",
     "F3 [Blocker] final-acceptance: plan.md:259 marks the headroom delivery complete but has no commit SHA evidence on or below the task. Its provenance is fa9582b95, not a citation in the plan. Verify the source evidence and record its SHA.",
     "F4 [Blocker] final-acceptance: HEAD advanced to 9319bbb4. The later commit changes measure/tracks.md, which the track changed earlier and which is not a permitted plan or evidence file.",
-    "F5 [Blocker] final-acceptance: The cover gate exited 1: 605 passed and 15 failed. Storytime builds and fixture setup hit temporary disk quota errors. Quest rollback failed during Ghostscript DeviceGray conversion before the expected copy error."
+    "F5 [Blocker] final-acceptance: The cover gate exited 1: 605 passed and 15 failed. Storytime builds and fixture setup hit temporary disk quota errors. Quest rollback failed during Ghostscript DeviceGray conversion before the expected copy error.",
+    "F6 [Blocker] final-acceptance: Full PROJECT_TESTS exited 1: 4852 passed and 3 failed. Quest B14 found the shared temp folder list changed; Quest ADV3-6 stopped at Ghostscript ioerror before the expected copy error; Storytime R-P6-F3a hit EDQUOT."
   ],
   "nonblocking_findings": [
     "N1: Quest 5 is at the 40 px floor. The script reports 40.8 px. The look judge reports 40.0 +/- 1.5 px strict and 41.9 px at the visible edge, and counts it as a pass.",
@@ -44,6 +45,10 @@
     "r8 call chain: schema.ts:35 validates the scale; make-cover.ts:145-150 uses it for frame composition and level lift; template.ts leaves default callers unchanged. Storytime shares the compose module but does not call the new function. The r8 commit introduces no new Vitest row for scale or geometry.",
     "Test quality: QR Red 25c8b5a2 reported 34 failing assertions for target and quiet zone; the test decodes the kit and all 16 backs. Phase 4 Red and mutation evidence reports 12 of 12 mutants caught for copy and title fit. r8 head clearance relies on carried coordinates checked independently by the look judge.",
     "Cover gate: 3 files failed, 28 passed, 15 tests failed and 605 passed, 602.78 s, exit 1. The QR test file passed (52 tests). Failures: quest-cover-build.test.ts (1, Ghostscript ioerror -12), storytime-print-covers-16books-adversarial.test.ts (11, EDQUOT -122), storytime-print-covers-16books.test.ts (3, print build and write failures). No gate was retried.",
+    "Full PROJECT_TESTS: 2 files failed, 267 passed, 3 tests failed and 4852 passed, 1167.36 s, exit 1. Failures: quest-cover-build.test.ts:1238 and :2228; storytime-print-readers.test.ts:54. B14 expected a temp folder from its before snapshot, but it was absent afterward. The run does not establish which process removed it.",
+    "HEAD advanced again to e9841df5b27e03e4cf0fce4fbd747c3ec17768de. The audited HEAD and the Phase 4 audited HEAD are ancestors. The two later commits add only plan and run evidence changes after 9319bbb4; the registry coverage failure remains.",
+    "219e36d3 corrects the plan findings F2 and F3 after the audited HEAD. Its legacy note does not supply a passing result for Phases 1 to 3 under this audit contract.",
+    "git diff --name-only 9319bbb4 e9841df5\nmeasure/runs/book_covers_20261007/final-acceptance-9edf87ff.json\nmeasure/runs/book_covers_20261007/final-acceptance-9edf87ff.log\nmeasure/tracks/book_covers_20261007/plan.md",
     "The cover gate does not reproduce the 620-pass count at this audit. The count in plan.md:263 describes the Green run, not a new acceptance result. The current gate reports a filesystem quota fault and a Ghostscript write error.",
     "The audit-result schema validator passed. git diff --check 4f81ded2 97b49484 exited 0. Only the two supplied result files are new in the track paths.",
     "measure/tracks.md belongs to the track because commit 9edf87ff has the track's tag and changes that path. git merge-base --is-ancestor returned 0 from each of 9edf87ff and c49b74eb to 9319bbb4.",
@@ -65,7 +70,7 @@
     "HEAVY_RUN_TIMEOUT_S=5390 heavy-run.sh -c 'cd dashboard && npx tsc --noEmit': exit 0.",
     "HEAVY_RUN_TIMEOUT_S=5390 heavy-run.sh -c 'cd dashboard && npx eslint lib/covers/*.ts scripts/covers/*.ts': exit 0.",
     "HEAVY_RUN_TIMEOUT_S=5390 heavy-run.sh -c 'cd dashboard && CI=true npx vitest run cover covers quest-cover storytime-print-covers __tests__/covers-qr-link.test.ts': exit 1; 28 of 31 files pass; 605 of 620 tests pass.",
-    "HEAVY_RUN_TIMEOUT_S=5390 heavy-run.sh -c 'cd dashboard && CI=true npx vitest run': pending.",
+    "HEAVY_RUN_TIMEOUT_S=5390 heavy-run.sh -c 'cd dashboard && CI=true npx vitest run': exit 1; 267 of 269 files pass; 4852 of 4855 tests pass.",
     "python3 -I measure/runs/book_covers_20261007/head-clearance-check.py measure/runs/book_covers_20261007/head-clearance-r8-97b49484.json: exit 0, 0 of 11 books and 0 heroes fail.",
     "heavy-run.sh: npx tsx scripts/print/make-pdfx.ts <file> --check on the 11 r8 PDFs in one job: exit 0, 11 of 11 report All checks pass.",
     "heavy-run.sh: npx tsx scripts/print/make-pdfx.ts <file> --check on the 11 superseded handoff PDFs and two live October PDFs: exit 0, 13 of 13 report All checks pass.",

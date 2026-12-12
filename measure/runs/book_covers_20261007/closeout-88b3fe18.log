@@ -1,0 +1,73 @@
+Closeout of track book_covers_20261007. Run 10670. Date 2026-12-12.
+Role base and pre-closeout HEAD: 88b3fe1853e7f1963403e7d7082d7ed91e4c07dd (git rev-parse HEAD at the start).
+
+1. Preconditions
+Final acceptance PASS: measure/runs/book_covers_20261007/final-acceptance-66e9c454.json (status pass,
+0 Blockers, 11 nonblocking findings, four empty violation lists). Its provenance-bound audited_head_sha is
+66e9c454075c343e263d1fe51f718379fdf19112, which is not the pre-closeout HEAD. The gap is one runs-only commit:
+git diff --name-only 66e9c454..88b3fe18 names only
+measure/runs/book_covers_20261007/final-acceptance-66e9c454.json and .log. The product diff is empty, so the
+acceptance covers the product that this closeout archives.
+PM exception for Phases 1 to 3: measure/runs/book_covers_20261007/pm-exception-phases-1-3-20261212.md. Its cited
+basis was corrected in the same file (the earlier result 063382bf was a fail, not a pass).
+Phase acceptance PASS: measure/runs/book_covers_20261007/phase-acceptance-p4-38d9a06e.json.
+
+2. Plan edit (last plan edit of the track)
+The print order task line (line 259) moved from [b] to [x]. The hand-off text replaced the deferred owner.
+The plan header status line now states the closeout. The stale pointer line 263 now names the [x] line.
+Marker check with python3 -I: 36 [x], 0 [~], 0 [ ], 0 [b]. Every top-level [x] line ends with its commit SHA
+as the last token. No other task line changed.
+
+3. Metadata and registry
+measure/archive/book_covers_20261007/metadata.json: status done, completed 2026-12-12, completed_at,
+updated_at, description, actual_tasks 36, deviation_notes, closeout_note.
+measure/tracks.md: the active entry (marker [~], 4 sub-lines) was removed from the In Progress section and the
+archived entry sits at the top of the Archived Tracks section. The entry count is 74 before and 74 after
+(56 active, 18 archived). The track id does not appear in the active section. The registry description equals the
+metadata description.
+
+4. A9 check for the archived track path
+Before the move: git grep -n "measure/tracks/book_covers_20261007/" -- . names 3 hits outside measure/runs and
+0 hits in a test, script or support file. The repository has no tests/ folder at its root, so the A9 detection
+rg -nE 'measure/tracks/([a-z_0-9-]+)/plan\.md' tests/*.sh returns 0 hits.
+The 3 hits are text references: docs/content-plans/primary-cover-art-plan.md:4, measure/tech-debt-archive.md:16
+and measure/tracks/storytime_print_r1_20261025/plan.md:868. None of them reads the file. The closeout did not
+rewrite them: two are history and one is another track's plan.
+
+5. Post-move gate (one heavy-run, the full project suite)
+Command: heavy-run.sh -c 'cd dashboard && TMPDIR=/home/daniebo/.cache/tmp CI=true npx vitest run'
+Summary lines only:
+  Test Files  269 passed (269)
+  Tests  4855 passed (4855)
+  Duration  1135.72s (tests 93%, environment 4%, import 2%, setup 1%)
+No FAIL line in the run. The same counts as the final acceptance run at 66e9c454. No test reads the track folder,
+so the archive move broke nothing.
+
+6. Closeout checker
+Command: python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track book_covers_20261007
+Output:
+  INFO: no measure/generated folder, skipping the generated freshness check
+  PASS: closeout checks passed
+Exit code 0. The checker ran after the move, after the manifest and after the plan and registry edits.
+The checker reads the final-acceptance-*.json files of the run folder and stops at the first passing one. It needs
+one file with status pass and empty violation lists: final-acceptance-66e9c454.json. The three failing files
+(063382bf, f7f54c4d, 9edf87ff) stay in the run folder as history and do not block the closeout.
+
+7. Memory and cleanup
+measure/lessons-learned.md and measure/tech-debt.md are at their 50-line cap. The closeout adds no durable
+lesson, so neither file changed. No run artifact was deleted: the orchestrator named no bulky artifact, and the
+final acceptance and closeout evidence stays in measure/runs/book_covers_20261007/.
+
+MEASURE_AGENT_RESULT
+run_id: 10670
+role: closeout
+status: complete
+track: book_covers_20261007
+phase: track review
+commits: 88b3fe18 (pre-closeout HEAD); the closeout commit is the commit that adds this log
+tests_run: closeout checker exit 0 (PASS: closeout checks passed); post-move full dashboard suite through heavy-run: 269/269 files and 4855/4855 tests pass in 1135.72 s; plan marker check 36 [x], 0 [~], 0 [ ], 0 [b]
+files_changed: measure/archive/book_covers_20261007/ (plan.md, metadata.json, spec.md, readiness-2026-11-28.md, automation-supervisor-closeout-manifest.json, from measure/tracks/book_covers_20261007/), measure/tracks.md, measure/runs/book_covers_20261007/closeout-88b3fe18.log, measure/runs/book_covers_20261007/final-acceptance-9edf87ff.json and .log (the F2 and F3 correction of that failing record, already in the working tree)
+plan_updates: the print order task line (259) moved from [b] to [x] with the PM hand-off and the final acceptance SHA 66e9c45 as the last token; the header status line states the closeout; the stale pointer line 263 names the [x] line
+known_failures: none
+handoff: the track is archived. The final acceptance audited HEAD is 66e9c454; the pre-closeout HEAD 88b3fe18 is one runs-only commit later and the product diff between them is empty. The print order moved to the PM on 2026-12-12 (PM line 21:35); owner: PM; Task QW5LZGtvVFZGalFhVW5VSQ; the PM sends the r8 files to the printer after Daniel's print answer and confirms the cut tolerance (0.25 mm level bar edge, no bleed) then; a cover change by Daniel opens a new card. This track did not print or order anything. If the PM reverses the exception for Phases 1 to 3, option A of run 10511 asks for one passing phase acceptance per phase at the current head.
+END_MEASURE_AGENT_RESULT

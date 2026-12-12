@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "book_covers_20261007",
+  "run_id": 10670,
+  "date": "2026-12-12",
+  "pre_closeout_head": "88b3fe1853e7f1963403e7d7082d7ed91e4c07dd",
+  "closeout_commit": "the commit that adds this manifest; its sha is in measure/runs/book_covers_20261007/closeout-88b3fe18.log and in git log",
+  "audits": {
+    "final_acceptance": {
+      "result_file": "measure/runs/book_covers_20261007/final-acceptance-66e9c454.json",
+      "log_file": "measure/runs/book_covers_20261007/final-acceptance-66e9c454.log",
+      "status": "pass",
+      "audited_head_sha": "66e9c454075c343e263d1fe51f718379fdf19112",
+      "audited_head_equals_pre_closeout_head": false,
+      "head_relationship": "The pre-closeout HEAD 88b3fe18 is one runs-only commit after the audited HEAD 66e9c454. That commit adds only measure/runs/book_covers_20261007/final-acceptance-66e9c454.json and .log. The product diff from 66e9c454 to 88b3fe18 is empty, so the acceptance covers the product that this closeout archives.",
+      "blocking_findings": 0,
+      "nonblocking_findings": 11,
+      "violation_lists": "test_strategy_violations, live_contract_violations, prod_wiring_violations and route_parity_violations are all empty",
+      "pm_exception": "measure/runs/book_covers_20261007/pm-exception-phases-1-3-20261212.md (PM line 2026-12-12 18:40). Phases 1 to 3 have no phase-acceptance result and the PM accepted them as legacy. The file corrects the basis cited in the PM line.",
+      "earlier_results": [
+        "measure/runs/book_covers_20261007/final-acceptance-063382bf.json (fail: the back-cover QR opened the superseded link; fixed in d40cb491)",
+        "measure/runs/book_covers_20261007/final-acceptance-f7f54c4d.json (fail: blocked only on the missing Phases 1 to 3 results)",
+        "measure/runs/book_covers_20261007/final-acceptance-9edf87ff.json (fail: the same coverage gap plus a stale plan record; the F2 and F3 findings are corrected in the committed copy)"
+      ],
+      "checker_note": "The closeout checker reads the final-acceptance-*.json files of the run folder and stops at the first passing one. It needs one file with status pass and empty violation lists. final-acceptance-66e9c454.json is that file. The three failing files stay in the run folder as history and do not block the closeout."
+    },
+    "phase_acceptance": {
+      "binding": "measure/runs/book_covers_20261007/phase-acceptance-p4-38d9a06e.json (pass, Phase 4 at the head after the r8 build)",
+      "earlier": "measure/runs/book_covers_20261007/phase-acceptance-p4-c49b74eb.json (pass, 2026-11-28); phase-acceptance-p4-960217ad.json and phase-acceptance-p4-ce2bdd29.json (fail, superseded by the later pass)"
+    },
+    "reviews": {
+      "review_a": "measure/runs/book_covers_20261007/review-a-p4-9ee54ea3.json (pass, 0 blockers) and review-a-p4-e4f97b5d.json (pass, earlier round)",
+      "review_b": "waived by the orchestrator for this file-only phase; no auth, network or user input",
+      "review_c": "the r8 look judge 9ee54ea3 (pass)",
+      "adversarial": "waived for this file-only phase"
+    },
+    "look_judge": "measure/runs/book_covers_20261007/look-judge-p4-r8-c964535c.json (pass, 11 of 11 fronts) and look-judge-p4-r8-9ee54ea3.json (pass, round 2)"
+  },
+  "commits": {
+    "track_base": "6138c2e1e64e496e706ff5f34888435b519512ca",
+    "phase_1": ["2d39a44c", "70e204e3", "b61b1bae", "c58fa540"],
+    "phase_2": ["c58fa540", "7a796028", "f134a7aa"],
+    "phase_3": ["9923163d", "4cd3d23a", "1fcc23a1"],
+    "phase_4": ["9f052d32", "101cf6e9", "d71d0abf", "44e48f12", "9ce1fc79", "bcb576cf", "d40cb491", "97b49484"],
+    "review_and_acceptance": ["e4f97b5d", "9ee54ea3", "38d9a06e", "66e9c454"],
+    "pre_closeout_head": "88b3fe1853e7f1963403e7d7082d7ed91e4c07dd",
+    "note": "The full task list with the SHA on every line is the archived plan.md. Each of the 36 top-level task lines carries its own SHA."
+  },
+  "plan_state": {
+    "total_tasks": 36,
+    "checked_tasks": 36,
+    "in_progress_tasks": 0,
+    "space_tasks": 0,
+    "human_gated_tasks": 0,
+    "deferred_tasks": 0,
+    "marker_check": "36 [x], 0 [~], 0 [ ], 0 [b]; every top-level [x] line ends with its commit SHA as the last token",
+    "closed_hand_off": "The print order task is now [x]: it moved to the PM on 2026-12-12 (PM line 21:35). The owner is the PM; Task QW5LZGtvVFZGalFhVW5VSQ; the PM sends the r8 files to the printer after Daniel's print answer and confirms the cut tolerance (0.25 mm level bar edge, no bleed) then; a cover change by Daniel opens a new card. This track did not print or order anything. The line ends with the final acceptance SHA 66e9c45.",
+    "a5_false_claim_check": "The plan states the final acceptance PASS at 66e9c45 and the look judge PASS at c964535c. Both hold: final-acceptance-66e9c454.json has status pass and look-judge-p4-r8-c964535c.json has status pass. The plan holds no other pass claim.",
+    "a6_registry_check": "The archived registry note names the final acceptance pass, the Phase 4 acceptance pass and the open print order with the PM. It claims no resolved state and no published state."
+  },
+  "metadata_changes": {
+    "file": "measure/archive/book_covers_20261007/metadata.json",
+    "status": "done",
+    "completed": "2026-12-12",
+    "completed_at": "2026-12-12T21:35:00+07:00",
+    "updated_at": "2026-12-12T21:35:00+07:00",
+    "description_added": "The description equals the description line of the archived registry entry in measure/tracks.md.",
+    "other_keys": "id, track_id, title, created_at, type, actual_tasks, deviation_notes and closeout_note"
+  },
+  "registry_changes": {
+    "file": "measure/tracks.md",
+    "action": "The active entry of 2026-10-07 (marker [~], 4 sub-lines) was removed from the In Progress section. The archived entry sits at the top of the Archived Tracks section: [x] with *(Completed: 2026-12-12)*, a Link to ./archive/book_covers_20261007/, the description line and a Note line.",
+    "entry_count": "74 before, 74 after (56 active, 18 archived). No other entry changed.",
+    "track_id_in_active_section": "none"
+  },
+  "a9_archived_track_path": {
+    "pre_move_grep": "git grep -n 'measure/tracks/book_covers_20261007/' -- . (outside measure/runs)",
+    "test_hits": [],
+    "test_detection": "rg -nE 'measure/tracks/([a-z_0-9-]+)/plan\\.md' tests/*.sh returns 0 hits. This repository has no tests/ folder at its root, and no test, script or support file reads the folder of this track.",
+    "text_hits": [
+      "docs/content-plans/primary-cover-art-plan.md:4 (a pointer to the track folder)",
+      "measure/tech-debt-archive.md:16 (a history row that cites measure/tracks/book_covers_20261007/spec.md line 32)",
+      "measure/tracks/storytime_print_r1_20261025/plan.md:868 (a task line of another track that cites the same spec line)"
+    ],
+    "text_hits_decision": "These three lines cite the spec as text. None of them reads the file. Two of them are history (measure/tech-debt-archive.md and the plan of another track), so the closeout did not rewrite them. The first one names the track folder as the source of the cover art plan; the archived folder holds the same files.",
+    "post_move_gate": "one heavy-run of the full dashboard suite with TMPDIR=/home/daniebo/.cache/tmp, after the move; the summary lines are in measure/runs/book_covers_20261007/closeout-88b3fe18.log",
+    "fix_needed": false
+  },
+  "commands": [
+    "git rev-parse HEAD -> 88b3fe1853e7f1963403e7d7082d7ed91e4c07dd (equals the role baseline)",
+    "python3 -I marker check of measure/tracks/book_covers_20261007/plan.md: 36 [x], 0 [~], 0 [ ], 0 [b]; every top-level [x] line ends with a SHA",
+    "git mv measure/tracks/book_covers_20261007 measure/archive/book_covers_20261007",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track book_covers_20261007 (exit 0, PASS: closeout checks passed)",
+    "heavy-run: cd dashboard && TMPDIR=/home/daniebo/.cache/tmp CI=true npx vitest run (the full project suite after the move)"
+  ],
+  "retained_evidence": [
+    "measure/runs/book_covers_20261007/ (all 137 tracked files, committed with the archive)",
+    "measure/archive/book_covers_20261007/ (spec.md, plan.md, metadata.json, readiness-2026-11-28.md, this manifest)"
+  ],
+  "memory_updates": {
+    "lessons_learned": "none",
+    "tech_debt": "none",
+    "note": "Both files are at their 50-line cap. The closeout of this track adds no durable lesson: the print order hand-off is a PM card fact and it sits in the plan, the registry note and this manifest; the print risk N2 (level bar edge 0.25 mm from the trim, no bleed) is recorded in the look judge note and in the plan."
+  },
+  "artifact_cleanup": {
+    "deleted": "none",
+    "note": "The orchestrator named no bulky run artifact. Every file of measure/runs/book_covers_20261007/ stays in the repository as evidence, including the three failing final acceptance results."
+  },
+  "open_items_outside_the_track": {
+    "print_order": "Task QW5LZGtvVFZGalFhVW5VSQ. The PM sends the r8 files to the printer after Daniel's print answer and confirms the cut tolerance (0.25 mm level bar edge, no bleed) then. A cover change by Daniel opens a new card.",
+    "print_risk_n2": "The level bar edge sits 0.25 mm from the trim and the PDFs have no bleed (look judge note N2). The printer confirms the tolerance before the order.",
+    "legacy_phases": "Phases 1 to 3 have no phase-acceptance result. The PM accepted them as legacy on 2026-12-12. If the PM reverses the exception, option A of run 10511 asks for one passing phase acceptance per phase at the current head."
+  }
+}
