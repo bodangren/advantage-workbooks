@@ -1,0 +1,209 @@
+Look judge S6-V10, task S6.F4: Quest 5 printer file, fix round 1
+run_id: 10746
+role: look judge (Measure Review C route), report-only
+route: claude-agent/sonnet#xhigh
+track: primary_v2_look_20261020
+phase: Phase S6: Quest 5 printer file, fix round 1 (amendments 1 to 3)
+audited_head_sha: 7a404fed3c7cbc9d1b22a229a0790c0207712715
+role_base_sha: 7a404fed3c7cbc9d1b22a229a0790c0207712715
+phase_base_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+Result JSON: measure/runs/primary_v2_look_20261020/look-judge-s6-7a404fed.json
+Thai rule: this role is Claude and read Thai pages. The log holds 0 Thai characters.
+
+== Provenance ==
+HEAD at start: 7a404fed. HEAD at end: f2b3725c (2 later commits of the Thai-lines role).
+git diff --name-only 7a404fed HEAD lists 2 files: jr-build-s6f5-7a404fed.log and plan.md. No product file, no print file changed.
+Delivered file sha256 b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0: equals s6-manifest.txt. 227 pages, 210 x 285 mm, PDF/X-1a:2001, PDF 1.3.
+Fonts: 7 faces, all embedded, 0 Type 3.
+Old (superseded) file: sha256 76b2d462..., 229 pages.
+
+== GATE RESULT (S6-V10) ==
+Pages in the book: 227. Pages looked at: 227.
+Pages with findings: 30 (9 blocking pages, 21 nonblocking pages).
+Blocking findings: 9 pages, in 2 findings (B1 five pages, B2 four pages).
+Worst pages: 49 (64.3 percent blank), 122, 179, 194 (60.7), 107 (50.3), 108 (43.9), 123 (41.2), 195 (41.1), 50 (38.1).
+The gate does not pass. The cause is white space (criterion 5). Every other criterion passes.
+Status: blocked on a product decision (questions Q1 and Q2 below). retry_recommendation: escalate_human.
+
+== Method ==
+1. All 8 contact sheets of ~/.cache/s6-look-r2/ (227 tiles, about 30 dpi).
+2. Montages of the delivered file at about 77 dpi (120 dpi rasters, 640 px per 210 mm) for 60 pages.
+3. Crops at 150 dpi: Thai translation (page 17), glossary (page 207), certificate foot (page 227), ToC (new 2, old 4).
+4. Machine checks on all 227 pages: blank below the last element (look-judge-s6-analyze.py); old against new raster at 120 dpi with the footer masked (look-judge-s6-pairdiff.py, 226 pairs); old against new vector operations (look-judge-s6-svgall.py, -svgdiff2.py); text layer (look-judge-s6-textchecks.py); QR (look-judge-s6-qr.py); pictures (look-judge-s6-images.py, -imgvar.py); step 3 positions (look-judge-s6-geometry.py); group block compare (look-judge-s6-blockcmp.py).
+Raster rule: 1 raster pixel at 80 dpi is 0.3175 mm; at 120 dpi 0.212 mm; at 150 dpi 0.169 mm.
+"Blank below the last element" = (285 mm minus the lowest ink above the page number) divided by 285 mm. The body-area measure (60 to 828 px at 80 dpi) is lower by 1 to 3 points; it is in blank-new.tsv.
+"Section end" = the last page of a lesson (the Thai translation page) or of a back section. See Q2 for the other reading.
+
+== Page-seen table ==
+Codes: C = contact sheet tile (about 30 dpi). M = montage at about 77 dpi. Z = crop at 150 dpi or higher. A = machine checks (blank table, text layer, old/new diff). G = step 3 geometry or group block compare at 150 dpi.
+The ranges are exhaustive and disjoint. 227 of 227 pages are marked.
+  1       C M A (also edge check at 40 dpi)
+  2       C M Z A (ToC, new against old page 4)
+  3       C M A
+  4-5     C M A
+  6-7     C M A G (step 3 group and hero pages of lesson 1)
+  8-14    C M A
+  15-16   C M A
+  17      C M Z A (Thai translation)
+  18-19   C A
+  20-22   C M A G (page 20 step 3 group; 21, 22 article pages)
+  23-31   C A
+  32      C M A
+  33-34   C A
+  35      C A G
+  36-45   C A
+  46      C M A
+  47-48   C A
+  49      C M A G (page before the keep container, lesson 4)
+  50      C M A G (group page, lesson 4)
+  51-54   C M A
+  55-63   C A
+  64      C M A G
+  65-66   C M A
+  67-78   C A
+  79      C A G
+  80-92   C A
+  93      C A G
+  94-106  C A
+  107     C M A (page before the container, lesson 8)
+  108     C M A G (group page, lesson 8)
+  109     C M A
+  110-121 C A
+  122     C M A (page before the container, lesson 9)
+  123     C M A G (group page, lesson 9)
+  124     C M A
+  125-136 C A
+  137     C M A G
+  138     C M A
+  139-151 C A (151 also G)
+  152     C M A
+  153-164 C A
+  165     C M A G
+  166     C M A
+  167-178 C A
+  179     C M A (page before the container, lesson 13)
+  180     C M A G (group page, lesson 13)
+  181-182 C M A
+  183-193 C A
+  194     C M A (page before the container, lesson 14)
+  195     C M A G (group page, lesson 14)
+  196     C M A
+  197-205 C A
+  206     C M A
+  207     C M Z A (glossary)
+  208-214 C M A
+  215-225 C A
+  226     C M A
+  227     C M Z A (certificate)
+Counts: pages with M: 60 (1-17, 20-22, 32, 46, 49-54, 64-66, 107-109, 122-124, 137-138, 152, 165-166, 179-182, 194-196, 206-214, 226-227). Pages with C and A only: 167.
+Pages 18-19, 23-31, 33-45 and the other C+A-only pages were judged on the contact sheet and the machine checks. I did not open them at higher resolution.
+
+== Criterion 1: page flow and gaps ==
+1.1 Header, QR box or heading alone at the foot of a page: none.
+- look-judge-s6-orphans.py: no page ends in a step name, QR text, key or instruction line (3 false hits on pages 210 to 212, the answer key 'Short Answer Hint').
+- The 14 step 3 pages: header, QR box, key, hero and paragraph 1 stand together (geometry below).
+1.2 Blank below the last element, pages over 35 percent (55 pages):
+- B1: 49 (64.3), 107 (50.3), 122 (60.7), 179 (60.7), 194 (60.7). Pages before a keep container. Blocking.
+- B2: 50 (38.1), 108 (43.9), 123 (41.2), 195 (41.1). Group pages. Blocking. (Page 180: 32.0, passes.)
+- Inherited, unchanged against the old book: step 8 pages 11, 26, 40, 55, 70, 84, 98, 113, 128, 142, 156, 170, 185, 200 (36.2 percent of page height, 33.2 percent of the body); article continuation pages 21 (57.1), 22 (55.1), 65 (54.1), 69 (61.4). Nonblocking (N1).
+- Lesson end pages (14): 17 (63.3), 32 (59.5), 46 (61.4), 61 (61.4), 76 (61.4), 90 (63.3), 104 (61.4), 119 (61.4), 134 (61.4), 148 (63.3), 162 (65.1), 176 (61.4), 191 (63.3), 206 (61.4). Section ends.
+- Back pages: 212 (43.8), 214 to 226 (36.7 to 38.6). Section ends.
+1.3 The 5 pages before the keep container, in mm of blank below the last element:
+  page 49  last ink 101.9 mm, blank 183.1 mm (64.3 percent); old page 51: 148.9 mm, 136.1 mm (47.8)
+  page 107 last ink 141.6 mm, blank 143.4 mm (50.3 percent); old page 109: 189.2 mm, 95.8 mm (33.6)
+  page 122 last ink 112.1 mm, blank 172.9 mm (60.7 percent); old page 124: 159.4 mm, 125.6 mm (44.1)
+  page 179 last ink 112.1 mm, blank 172.9 mm (60.7 percent); old page 181: 159.4 mm, 125.6 mm (44.1)
+  page 194 last ink 112.1 mm, blank 172.9 mm (60.7 percent); old page 196: 159.4 mm, 125.6 mm (44.1)
+  The blank grew by 47.0 to 47.6 mm on each page: the header, QR box and key left the foot.
+1.4 The 5 former orphan pages (new 50, 108, 123, 180, 195): step 3 header, QR box, marking key, hero and paragraph 1 stand on one page. P17 and the picture check agree. Positions in mm on each of the 5 pages: header y 26.2, QR text 44.8, key 64.0, picture 20.2 to 104.8 wide and 69.2 to 154.1 high, first text line 70.4, lowest text: page 50 177.6, page 108 160.7 (caption), page 123 169.1, page 180 194.5, page 195 169.1.
+   Group height (header top 23.8 mm to the lowest text, plus about 1.5 mm): lesson 4 about 155 mm, lesson 8 138, lesson 9 147, lesson 13 172, lesson 14 147.
+   Fit estimate: the lowest content on any lesson page is 251.5 mm (page 137); the body floor lies between 253 and 261 mm. The groups of lessons 4, 9 and 14 miss the previous page by about 0 to 10 mm. The groups of lessons 8 and 13 miss it by about 23 to 35 mm. This is an estimate.
+1.5 Step 3 group on all 14 lessons (header y, QR text y, key y, picture top y, picture size, first text line y):
+  L1 p6: 78.6, 97.1, 116.4, 121.8, 84.6 x 84.6, 123.0
+  L2 p20: 83.9, 102.4, 121.7, 126.9, 84.6 x 84.8, 128.1
+  L3 p35: 78.6, 97.1, 116.4, 121.8, 84.6 x 84.6, 123.0
+  L4 p50: 26.2, 44.8, 64.0, 69.2, 84.6 x 84.8, 70.4
+  L5 p64: 113.5, 132.1, 151.4, 156.5, 84.6 x 84.8, 157.7
+  L6 p79: 113.5, 132.1, 151.4, 156.5, 84.6 x 84.8, 157.7
+  L7 p93: 108.2, 126.8, 146.1, 151.4, 84.6 x 84.6, 152.7
+  L8 p108: 26.2, 44.8, 64.0, 69.2, 84.6 x 84.8, 70.4
+  L9 p123: 26.2, 44.8, 64.0, 69.2, 84.6 x 84.8, 70.4
+  L10 p137: 118.8, 137.4, 156.6, 161.7, 84.6 x 84.8, 163.0
+  L11 p151: 113.5, 132.1, 151.4, 156.5, 84.6 x 84.8, 157.7
+  L12 p165: 83.9, 102.4, 121.7, 126.9, 84.6 x 84.8, 128.1
+  L13 p180: 26.2, 44.8, 64.0, 69.2, 84.6 x 84.8, 70.4
+  L14 p195: 26.2, 44.8, 64.0, 69.2, 84.6 x 84.8, 70.4
+  Spacing: header to QR text 18.5 to 18.6, QR text to key 19.2 to 19.3, key to picture top 5.1 to 5.4, picture top to first text 1.1 to 1.2. Left margin 19.9 to 20.1 mm, right margin 19.9 mm. These equal lesson 1, which S5 accepted.
+1.6 Group moved intact (look-judge-s6-blockcmp.py, 150 dpi, blurred 1.5 px, share of pixels over 24 grey levels at the best fit of at most 1 px):
+  lesson 4: block A (header, QR, key) 1.05 percent, block B (hero row) 0.53
+  lesson 8: A 0.21, B 0.67
+  lesson 9: A 0.29, B 0.54
+  lesson 13: A 0.29, B 0.47
+  lesson 14: A 0.27, B 0.50
+  Residual is sub-pixel resampling of text and picture edges. No rule, margin or gap changed inside the group.
+1.7 Lesson 1 against the old book (new page 6 = old page 8 and so on):
+  120 dpi, footer masked, differing pixels: pages 3 to 14: 0 each; page 15: 8380 (0.68 percent); page 16: 8569 (0.70); page 17: 1562 (0.13).
+  150 dpi: pages 4 to 15: 0 each; page 16: 1949 (0.10 percent); page 17: 1953 (0.10); each is one raster row of a thin rule.
+  Vector, footer excluded: largest coordinate difference 0.014 mm on pages 3 to 17. Operation counts equal. Pages 8 and 9 differ by 2 operations in the page number (the old number has one more digit).
+  Result: no change larger than one raster pixel at 80 dpi (0.3175 mm). The split of article-container changed no margin, no rule and no clear.
+  The hero row and the second article-container never share a page: on every step 3 page the text ends with paragraph 1 and paragraph 2 starts on the next page.
+  Note N7: the strategy names lesson pages 6 to 9 as the step 3 and step 4 area. Counted from the first page of lesson 1 they are book pages 9 to 12 (steps 6 to 9). Step 3 is book pages 6 and 7. I judged all 14 lesson 1 pages (4 to 17).
+1.8 The 13 old pages that differ by 0.1 to 0.9 percent (old numbering):
+  old 4 (new 2): the ToC. The 14 page numbers drop by 2: real and expected. The dotted leader lines also differ; I did not isolate the cause. The old and new crops look the same except for the digits.
+  old 17, 18, 20, 21, 24, 25, 33, 34, 35, 50, 65, 66: sub-pixel rasterisation. Largest vector coordinate difference per page: 0.014 mm (old 17, 18), 0.028 mm (old 20, 21, 25), 0.028 to 0.041 mm (old 33, 34, 35, 50), 0.055 mm (old 65), 0.069 mm (old 66). The raster shift is at most 1 px at 120 dpi (0.21 mm). Old 24 differs by 0 pixels at 120 dpi. The difference grows by about 0.014 mm per lesson with the page number, as an accumulated page offset would. The cause is not proven. No layout change.
+  Green counted pixels at 80 dpi with the footer included; the page number alone gives about 0.03 percent.
+
+== Criterion 2: front matter ==
+- No Origins preface page. 0 section-preface pages. Title page, ToC and progress tracker only before lesson 1.
+- English strings, forbidden list (Origins, Adventure, Legend, Hero, Preface, Quest 4/6/7, Quest 5 5, Level 4, Level 6, A0, A2, B1, B2, C1, Pre-A1, Starters, Movers, Flyers, Reading Advantage, Mastery, Tutor): 0 hits except 'Starters' in 'Sentence Starters' on 28 pages (pedagogical term, not a series).
+- Title page: PRIMARY ADVANTAGE, QUEST 5, Level A1, Learning Made Fun. Header strip 'Primary Advantage . Quest 5 . A1' with chips 'Level 5' and 'CEFR A1' on the 14 lesson starts (4, 18, 33, 47, 62, 77, 91, 105, 120, 135, 149, 163, 177, 192). PDF title 'Primary Advantage Workbook - Quest 5'. Certificate: 'Quest 5 Level A1'. P10 confirmed.
+- ToC: 14 entries read and 14 start pages found. 0 mismatches. Lesson 1 = 4, lesson 7 = 91, lesson 14 = 192.
+- ToC has no line for the glossary (207), answer key (210), spelling practice (213), certificate (227): nonblocking N5.
+
+== Criterion 3: page content ==
+- Pictures: 42 images on 30 pages, 3 per lesson, each 85 x 85 mm at 300 ppi, 0 under 150 ppi, 0 blank frames. Hero on the step 3 page of every lesson.
+- Text: 0 words outside the page box; 0 overlapping word pairs on 227 pages; 0 replacement or box characters in the text layer.
+- Thai: translation pages 17, 32, 46, 206 and glossary 207 to 209 looked at; 150 dpi crops of pages 17 and 207 show tone marks and vowels in place and no box glyph. Letter counts of the Thai translation on its page equal the package plus the 7 letters of the heading on 14 of 14 lessons.
+- QR: 14 of 14 step 3 codes decode to https://primary.reading-advantage.com/b/q5/<n> and equal the article_url of the lesson (pages 6, 20, 35, 50, 64, 79, 93, 108, 123, 137, 151, 165, 180, 195; 18.4 mm, version 4, quiet zone 6.1 to 8.2 modules). 14 of 14 step 12 codes decode to .../b/q5/<n>/writing (pages 15, 30, 44, 59, 74, 88, 102, 117, 132, 146, 160, 174, 189, 204; 20.1 mm).
+- Answer key: pages 210 to 212, one entry for each of the 14 lessons. Glossary 207 to 209. Spelling practice 213 to 226 (one page for each lesson). Certificate 227.
+- Page numbers 'Page n' at the foot of every page from 2 on; header strip on lesson starts only.
+
+== Criterion 4: look ==
+- The Chibi Quest look (wood step sign, gold medal, time chip, parchment panels, write-in boxes, radio circles, right and wrong boxes) is present on all 13 step types in lesson 1 (pages 4 to 17) and on the sampled pages of the other lessons.
+- Text size: no run under 8.0 pt (pdftohtml rounds to whole pt; Green P16: 0 spans under 8 pt).
+
+== Nonblocking notes ==
+N1 Inherited white space (18 pages), see 1.2. The letter of criterion 5 would make them blocking. S5 UX-5 rated large blank areas from the shared page rules as Nit. Page 11 equals proof page 8. I kept them nonblocking. Q2 asks for the ruling. Page 21: paragraph 3 starts on page 22 although about 130 mm stand free; I did not find the cause.
+N2 Lesson end and back pages over 35 percent: section ends.
+N3 Title page: white band of 5.1 mm at the top and the bottom. The shipped Quest 4 and Origins 3.2 files show the same.
+N4 Certificate: the outer thick border has no bottom edge. The shipped Quest 4 certificate (page 234) shows the same. Old page 229 equals new page 227 (0 differing pixels).
+N5 ToC without back section lines.
+N6 Text layer artefacts: Thai tone marks as word boxes at x 2.5 to 18 mm, y 260 to 267 mm with 0 ink under them (pages 17, 32, 46 and the other Thai pages); 4 zero-height 'fl' and 'fi' boxes at pages 136, 143, 192, 201. None is visible.
+N8 Limit: this record has no list of the y of every rule or border. Rule count and position rest on equal operation counts and a vector difference of at most 0.014 mm for lesson 1, and on the block compare for the 5 container lessons.
+
+== Questions for the orchestrator ==
+Q1. The keep container leaves 50.3 to 64.3 percent blank on pages 49, 107, 122, 179, 194 and 38.1 to 43.9 percent blank on pages 50, 108, 123, 195. Which option?
+  (a) Waive criterion 5 for these 9 pages. The white space is the price for removing the 5 orphan headers.
+  (b) Send round 2 to Green for another fix. The groups of lessons 4, 9 and 14 miss the previous page by about 0 to 10 mm, so a fix might close 3 of the 5 gaps. Every size and margin is locked, and the print kit sits in the S7 handoff.
+  I recommend (a) if Daniel accepts the gaps. The old book had 33.6 to 47.8 percent blank on the same 5 pages, with an orphan header at the foot.
+Q2. Do the 18 inherited pages (the 14 step 8 pages at 36.2 percent and pages 21, 22, 65, 69) stay nonblocking, as in S5 UX-5? If section end means the end of a step, the 5 pages before the containers are exempt too, and the blocking set shrinks to pages 50, 108, 123, 195.
+
+== Facts changed ==
+None. The look judge changes no company-facing fact.
+
+== Files written by this role ==
+measure/runs/primary_v2_look_20261020/look-judge-s6-7a404fed.json, look-judge-s6-7a404fed.log, and helper files look-judge-s6-*.py, .js, .sh. Rasters, images and tables are in ~/.cache/s6-look-judge/ (outside the repository). No product file, no plan line and no commit.
+
+MEASURE_AGENT_RESULT
+run_id: 10746
+role: measure-ux-look-judge
+status: blocked
+track: primary_v2_look_20261020
+phase: ## Phase S6: fix round 1 (task S6.F4, gate S6-V10)
+commits: none
+tests_run: gate S6-V10 look pass: 227 of 227 pages looked at, 30 pages with findings, 9 blocking pages; machine checks (ToC 14 of 14, QR 28 of 28, pictures 42 of 42, text layer 0 overlaps, lesson 1 pages 4 to 14 at 0 differing pixels)
+files: measure/runs/primary_v2_look_20261020/look-judge-s6-7a404fed.json; look-judge-s6-7a404fed.log; look-judge-s6-*.py, .js, .sh (helpers, untracked)
+plan_updates: none
+known_failures: 9 pages over 35 percent blank, not a section end (49, 50, 107, 108, 122, 123, 179, 194, 195); 18 inherited pages over 35 percent, held nonblocking (N1)
+handoff: Orchestrator asks Daniel Q1 (waive the 9 pages, or send Green round 2) and Q2 (the 18 inherited pages), then re-runs or closes S6.F4. retry_recommendation: escalate_human.
+END_MEASURE_AGENT_RESULT
