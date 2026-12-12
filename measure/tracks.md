@@ -150,6 +150,10 @@ This file tracks all major tracks for the project. Each track has its own detail
   *Status: final acceptance passed at 3c2073fd (final-acceptance-3c2073fd.json); all 13 lessons written, printed and content reviewed; the archive waits for the publication Task R2hqbW5pYmI1YUxKRU52Sw (the card's own rule, Daniel's gate)*
   Math Advantage P3 Book 1: write lessons 2 to 14 in English. Each lesson is a package in the lesson 1 shape: the 12 Math steps in order, the same bilingual fields with the th field first and a [TH: hint] marker in every th, an answer reference for every graded item, and three placeholder pictures with a forge_brief and no paid generation. Each lesson takes the next P3 indicator in the strand order of the Mastery release math-th-primary-20261205-r01, and its node tags come only from the real snapshot. The Math renderer already prints the v2 look, so this card changes no renderer file. Each lesson passes its package check, compiles to its own PDF/X-1a, and gets one look check over every page, plus one content review in its phase. The Thai text is not written here: the Thai slots stay marked, and the Thai fill is Daniel's own later task. The real lesson packages, the topic list, the ordered indicator list, the slot lists and the PDFs stay outside the public repository. Nothing is published and no push happens.
 
+- [~] **Track: v2 workbook look: the Chibi Quest look of the new app and its step names for the Primary levels 5–9 books; Quest 5 printer file on hold, no date (strategy v1.18).** *(Created: 2026-10-20)*
+  *Link: [./tracks/primary_v2_look_20261020/](./tracks/primary_v2_look_20261020/)*
+  *Status: reopened 2026-12-12 (PM 21:50, outcome workbooks-print rank 5): Phase S6, the Quest 5 printer file in the Chibi Quest look; the printer file has no date and is held with the cover print Task QW5LZGtvVFZGalFhVW5VSQ*
+
 - [x] **Track: Publisher Font Package**: Package dashboard compile-output fonts for publisher handoff. *(Completed: 2026-05-06)*
   *Link: [./archive/font_package_20260506/](./archive/font_package_20260506/)*
 
@@ -185,11 +189,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 - [ ] **Track: Levels 5–9 workbook lessons (Quest 5, Quest 6.1, 6.2, Adventure 7.1–9.3) and online banks of 50 articles per book.** *(Created: 2026-10-06)*
   *Link: [./tracks/levels_5_9_20261006/](./tracks/levels_5_9_20261006/)*
   *Status: shelved, not done (PM 2026-11-27)*
-
-- [ ] **Track: v2 workbook look: the Chibi Quest look of the new app and its step names for the Primary levels 5–9 books; Quest 5 printer file on hold, no date (strategy v1.18).** *(Created: 2026-10-20)*
-  *Link: [./tracks/primary_v2_look_20261020/](./tracks/primary_v2_look_20261020/)*
-  *Status: shelved, not done (PM 2026-11-27)*
-  *S6 waits for the Quest 5 articles and cover*
 
 - [ ] **Track: Localization & Thai-Market Teacher Support** *(Created: 2026-04-08)*
   *Link: [./tracks/localization_thai_market_20260408/](./tracks/localization_thai_market_20260408/)*
