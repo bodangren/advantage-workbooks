@@ -1503,3 +1503,33 @@ A1 and A8 are retired. A2 to A10 are active. A11 is reserved. Every defense name
 7. Send no commit id to the monorepo session: S9 changes no kit file. Facts changed: none.
 
 Skip Review A, B, C, the separate adversarial round, and the browser review, for the reasons above. Do not fix the recorded `PROJECT_TESTS` failures. Do not stage the files of other tracks under `measure/runs/`. No push of a role, no amend, no reset.
+
+## Phase S9: fix round 1 (the lesson header badge fit)
+
+*Added on 2026-12-13, after the Quest 6.2 build (Green B). The part "Phase S9: Interiors of the other 10 Primary books" says that S9 changes no kit file. This part changes one kit file, so that rule holds for the rest of S9 only through this round.*
+
+### The defect
+
+The Level badge and the CEFR badge of the lesson header print on two lines when the lesson title is long. The badge row is a flex item of the lesson header. The row shrinks with the title, so each badge box becomes narrower than its text and the value drops to the next line. Quest 6.2, lesson 2, "The Three Goats and the Bridge", prints "Level" over "6" and "CEFR" over "A1+". The row P10 of the driver reads the chip text of the first page of each lesson. It reads 13 of 14 chips at HEAD. The pages of Quest 5 and of Quest 6.1 hold no wrapped badge, so the defect starts with the longer titles.
+
+The fix keeps the badge row at its natural width in the chibi-quest look. The row then does not shrink, and the title column takes the space that the row no longer takes. The classic print stays unchanged, because the rule sits in the chibi-quest CSS block.
+
+### The rows
+
+| Row | What the test asserts | Kind | It fails when | Mutant |
+| R17 | The chibi-quest CSS holds a scoped rule for `.look-chibi-quest .level-badges` that declares `flex-shrink: 0` or `flex: none`, and a scoped rule for `.look-chibi-quest .badge` that declares `white-space: nowrap`. The test reads the CSS text only, as `chibi-quest-picture-keep.test.ts` reads it today. | RED | The badge row rule is missing, sits outside the chibi-quest scope, or the badge text may wrap. | M50: remove the `flex-shrink: 0` from the badge row rule. M51: remove the `white-space: nowrap` from the badge rule. |
+| R18 | The classic print holds no badge row rule with `flex-shrink` and no badge rule with `white-space: nowrap`. The test reads the primary template with its partials and `dashboard/lib/document-wrapper/styles.ts`. | PIN | One classic rule holds one of the two declarations. | none; the row reads the two files. |
+
+### The gates
+
+1. The Green test command runs the new test file `dashboard/__tests__/chibi-quest-badge-fit.test.ts`. It fails at the Red base and passes at the Green head.
+2. The build of Quest 6.2 runs again after the fix: the pipeline stages html to v07, the look inputs, the manifest, the 20 checks, V09, V11, V12, and V15. The row P10 reads 14 of 14 chips.
+3. Quest 5 and Quest 6.1 run again, because the kit file sits in the render scope of their row P8. The page images of each book must be equal to the images of the judged build, page for page. The judges of both books keep their result.
+4. The manifest of each of the three books is rewritten at the new head.
+5. The commit id of the kit file goes to the monorepo session through the PM, as task S6.F6 did.
+
+### The decisions
+
+D-S9-4 (the fix now): the defect is fixed before the next book is built. A later fix would rebuild all ten books. The cost is the rebuild of Quest 5 and of Quest 6.1, whose pages do not change.
+
+D-S9-5 (the scope): one kit file changes: `dashboard/lib/document-wrapper/chibi-quest-styles.ts`. The classic golden stays byte-identical. No other kit file changes. The file `dashboard/lib/print/book-lessons.ts` does not change.
