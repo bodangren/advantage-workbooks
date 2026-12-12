@@ -30,6 +30,7 @@ NAMES, STEPS, CLASSIC_ONLY = S5.NAMES, S5.STEPS, S5.CLASSIC_ONLY
 RESULTS = L.GATES
 MANIFEST = L.MANIFEST
 SCOPE = L.SCOPE
+REGISTRY_FILE = L.REGISTRY_FILE
 SERIES, LEVEL = L.NAME, L.CEFR
 TMP = os.path.expanduser('~/.cache/tmp')
 _CACHE = {}
@@ -309,8 +310,22 @@ def check_p8():
     product = subprocess.run(['git', '-C', L.REPO, 'diff', '--quiet', '--end-of-options', built, now, '--', *SCOPE], capture_output=True, text=True)
     changed = product.returncode != 0
     lines.append(f'P8: manifest git_head {built}, head at check {now}, same_head {now == built}, product_changed_since_manifest {changed}')
-    lines.append(f'P8: render scope 4 pathspecs (dashboard except its tests; {L.PKG_REL}; primary/{L.PROJECT_ID})')
+    lines.append(f'P8: render scope pathspecs (dashboard except its tests and {L.REGISTRY_REL}; {L.PKG_REL}; primary/{L.PROJECT_ID})')
     ok = ok and not changed
+    # Decision D-S9-3: the registry file is not hashed as a whole. The PRINT_BOOKS line of this book must equal the line
+    # recorded in the manifest (a manifest written before this rule has no such line: then the line at the baseline commit of the table).
+    current = L.registry_line(open(REGISTRY_FILE, encoding='utf-8').read())
+    recorded = re.search(r'^registry_line (.+)$', text, re.M)
+    if recorded:
+        want, label = recorded.group(1).strip(), 'the manifest'
+    elif L.B['registry_baseline']:
+        shown = subprocess.run(['git', '-C', L.REPO, 'show', f'{L.B["registry_baseline"]}:{L.REGISTRY_REL}'], capture_output=True, text=True).stdout
+        want, label = L.registry_line(shown), f'commit {L.B["registry_baseline"][:8]}'
+    else:
+        want, label = '', 'nothing (the manifest holds no registry_line)'
+    same_line = bool(current) and current == want
+    lines.append(f'P8: registry line of {L.KEY} equals the line of {label} {same_line}')
+    ok = ok and same_line
     values = manifest_values()
     matched, wrong = 0, []
     targets = manifest_targets()
@@ -368,15 +383,19 @@ def check_p10():
         titles.append(bool(match) and match.group(1).strip() == title_want)
     label = 'name_' + re.sub(r'[ .]', '_', f'{SERIES} {L.LEVEL_NUMBER}') + '_present'
     lines = [f'P10 book: workbook_title_divs {len(found)}, exact {len(exact)}, product_name_doubled {doubled}, {label} {doubled_name}, pdf_title_has_book book={titles[0]} delivered={titles[1]}']
-    # The chips: the first page of each lesson prints `Level <levelNumber>` and `CEFR <cefrLevel>` (the sign stays in the text).
+    # The chips (decision D-S9-2): the first page of each lesson prints `Level <raLevel>` and `CEFR <cefrLevel>`.
+    # The Level chip is the app label `Level ` + the package meta.raLevel (dashboard/lib/lesson-package/build.ts line 109), so a
+    # book 6.1 prints `Level 6`. The book name keeps the dotted level number: the title page and the header strip check it above.
+    # The CEFR chip keeps its sign. The packages are read through the Thai-filtered copies.
     data = book()
-    level_re = re.compile(re.escape(f'Level {L.LEVEL_NUMBER}') + r'(?![\w.])')
     cefr_re = re.compile(re.escape(f'CEFR {L.CEFR}') + r'(?![\w.+\-])')
     chips = 0
     for number in range(1, L.LESSON_COUNT + 1):
+        level = (filtered(number).get('meta') or {}).get('raLevel')
+        level_re = re.compile(re.escape(f'Level {level}') + r'(?![\w.])')
         first = data['flat'][data['ranges'][number][0] - 1] if number in data['ranges'] else ''
-        chips += 1 if level_re.search(first) and cefr_re.search(first) else 0
-    lines.append(f'P10 chips: lesson start pages with "Level {L.LEVEL_NUMBER}" and "CEFR {L.CEFR}" {chips} of {L.LESSON_COUNT}')
+        chips += 1 if level is not None and level_re.search(first) and cefr_re.search(first) else 0
+    lines.append(f'P10 chips: lesson start pages with "Level <raLevel of the package>" and "CEFR {L.CEFR}" {chips} of {L.LESSON_COUNT}')
     return len(found) >= 14 and len(exact) == len(found) and not doubled and not doubled_name and all(titles) and chips == L.LESSON_COUNT, lines
 
 

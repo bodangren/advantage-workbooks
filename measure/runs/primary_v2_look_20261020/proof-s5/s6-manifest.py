@@ -29,6 +29,7 @@ def main():
     else:
         # A short line, so the manifest parser skips it as it skips the superseded line.
         lines.append(f'pages {C.S5.page_count(L.DELIV)}')
+    lines.append('registry_line ' + L.registry_line(open(L.REGISTRY_FILE, encoding='utf-8').read()))
     header = len(lines)
     for kind, name, path in C.manifest_targets():
         lines.append(f'{kind} {name} {C.sha(path)}')

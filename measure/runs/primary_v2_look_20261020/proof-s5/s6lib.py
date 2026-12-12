@@ -25,7 +25,7 @@ def _row(folder, project, series, level, cefr, qr, proof=None, **extra):
         'delivery': f'Primary-Advantage-{name.replace(" ", "-")}_PDFX-1a.pdf', 'proof': proof,
         'work': f'primary-v2-look/s9-{folder}', 'gates': f's9-{folder}-gates', 'manifest': f's9-{folder}-manifest.txt',
         'look': f'~/.cache/s9-{folder}-look', 'filtered': f'~/.cache/tmp/s9-{folder}-thai-filtered', 'tag': f's9-{folder}',
-        'manifest_prefix': 'S9', 'orphans': {}, 'superseded': '',
+        'manifest_prefix': 'S9', 'orphans': {}, 'superseded': '', 'registry_baseline': '',
     }
     row.update(extra)
     return row
@@ -39,6 +39,8 @@ BOOKS = {
         work='primary-v2-look/s6-quest5', gates='s6-gates', manifest='s6-manifest.txt', look='~/.cache/s6-look',
         filtered='~/.cache/tmp/s6-thai-filtered', tag='s6', manifest_prefix='S6',
         orphans={4: 51, 8: 109, 9: 124, 13: 181, 14: 196}, earlier_pages=229,
+        # The manifest of this book was written before the registry line rule (D-S9-3); the line is read at the S6 close commit.
+        registry_baseline='ca3c598b22e197c51dde06a0880cf755e9fc4d07',
         superseded='superseded_digest 76b2d462 (the 229-page book of run 10677: orphan step 3 headers on 5 pages and the Origins preface; held, never released, replaced by the fix round 1 rebuild)'),
     'quest-6.1': _row('quest-6.1', 'quest-6.1-a1', 'Quest', '6.1', 'A1+', 'q6-1'),
     'quest-6.2': _row('quest-6.2', 'quest-6.2-a1', 'Quest', '6.2', 'A1+', 'q6-2'),
@@ -59,7 +61,11 @@ PROJECT_ID, SERIES, LEVEL_NUMBER, CEFR, QR_KEY, LESSON_COUNT = B['project'], B['
 NAME = f'{SERIES} {LEVEL_NUMBER}'
 NAME_HYPHEN = NAME.replace(' ', '-')
 PKG_REL = f'content/primary/{KEY}'
-SCOPE = ['dashboard', ':(exclude)dashboard/__tests__', PKG_REL, f'primary/{PROJECT_ID}']
+# The render scope of P8. The registry file is not hashed as a whole (decision D-S9-3): a line of another book must not
+# stale this book. P8 compares the registry line of this book instead (see registry_line).
+REGISTRY_REL = 'dashboard/lib/print/book-lessons.ts'
+REGISTRY_FILE = os.path.join(REPO, REGISTRY_REL)
+SCOPE = ['dashboard', ':(exclude)dashboard/__tests__', f':(exclude){REGISTRY_REL}', PKG_REL, f'primary/{PROJECT_ID}']
 GATES = os.path.join(RUNS, os.environ.get('S6_GATES', B['gates']))
 MANIFEST = os.path.join(RUNS, B['manifest'])
 F = os.path.join(PRINT_READY, B['work'])
@@ -176,6 +182,12 @@ def step_rows(pdf, texts, ranges):
         if found:
             previous = found[-1]
     return rows
+
+
+def registry_line(source):
+    """The PRINT_BOOKS entry line of this book in the text of the registry file (stripped), or an empty string."""
+    match = re.search(r"^[ \t]*'" + re.escape(KEY) + r"':[^\n]*$", source, re.M)
+    return match.group(0).strip() if match else ''
 
 
 def shell_lines():

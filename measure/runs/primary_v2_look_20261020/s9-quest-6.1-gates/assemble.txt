@@ -34,15 +34,16 @@ P6: exit 0
 P7: exit 0
   P7 book: first_body_tag_holds_chibi True, classic_class_count 0, print_copy_unpkg 0
 P8: exit 0
-  P8: manifest git_head bb8555d333b8739a37ea3d7139693f115a8f5fea, head at check bb8555d333b8739a37ea3d7139693f115a8f5fea, same_head True, product_changed_since_manifest False
-  P8: render scope 4 pathspecs (dashboard except its tests; content/primary/quest-6.1; primary/quest-6.1-a1)
+  P8: manifest git_head 4e1e0890deddd6bc966b79fff7f0480a8cb20e54, head at check 4e1e0890deddd6bc966b79fff7f0480a8cb20e54, same_head True, product_changed_since_manifest False
+  P8: render scope pathspecs (dashboard except its tests and dashboard/lib/print/book-lessons.ts; content/primary/quest-6.1; primary/quest-6.1-a1)
+  P8: registry line of quest-6.1 equals the line of the manifest True
   P8: manifest digests matched 56 of 56; entries in the manifest 56
   P8: tracked files edited in the render scope 0
 P9: exit 0
   P9: delivered file exists True, file name exact True, digest equals manifest True, other Quest 6.1 interior files in the print folder 0
-P10: exit 1
+P10: exit 0
   P10 book: workbook_title_divs 14, exact 14, product_name_doubled False, name_Quest_6_1_6_1_present False, pdf_title_has_book book=True delivered=True
-  P10 chips: lesson start pages with "Level 6.1" and "CEFR A1+" 0 of 14
+  P10 chips: lesson start pages with "Level <raLevel of the package>" and "CEFR A1+" 14 of 14
 P11: exit 0
   P11 book: lesson header marks 14
   P11 lesson 1: package_pictures 3, html_file_pictures 3, pdf_images 3, missing_srcs 0
@@ -156,5 +157,5 @@ P20: exit 0
   P20 lesson 13: hero_page 189, paragraph1_page 189, same_page True
   P20 lesson 14: hero_page 205, paragraph1_page 205, same_page True
 
-checks run 20, failures 1
-RESULT: FAIL
+checks run 20, failures 0
+RESULT: PASS

@@ -1,0 +1,57 @@
+measure green log: primary_v2_look_20261020 phase S9, task S9.1 (Quest 6.1) and S9.0b, Green B round 2 (driver edits per decisions D-S9-2 and D-S9-3)
+run_id: 10763 (earlier run: 10756, log jr-green-s9-1b-bb8555d3.log, commit 4e1e0890deddd6bc966b79fff7f0480a8cb20e54)
+role: Green B (Claude route claude-agent/sonnet#high)
+track: primary_v2_look_20261020
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: 4e1e0890deddd6bc966b79fff7f0480a8cb20e54 (HEAD at start)
+Heavy wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>' (one wrapper for each command). TMPDIR=/home/daniebo/.cache/tmp for the checks (P16 in its own wrapper with TMPDIR=/tmp because it runs Ghostscript). No Vitest and no Chrome build in this round.
+No rebuild: the Chrome book, the delivered file, the 14 lesson PDFs, and the look folder are the files of run 10756. No print file was written. No network call in this round.
+Thai rule: this log holds 0 Thai characters. The packages were read only through the Thai-filtered copies.
+
+== Decisions applied (driver only, all under measure/runs/primary_v2_look_20261020/proof-s5/) ==
+D-S9-2 (the lesson chip): P10 now requires, on the first page of each lesson, the chip "Level <meta.raLevel of that lesson package>" and the chip "CEFR <cefrLevel of the project>" (the sign stays). The raLevel comes from the Thai-filtered package. A book 6.1 prints "Level 6"; Quest 5 prints "Level 5" as before. Every other P10 assertion stays: the 14 header strips equal "Primary Advantage • <book name> • <CEFR>", the name is not doubled, the PDF title holds the book name. The rule is in the comment of check_p10 in checks-s6.py.
+D-S9-3 (P8 and the registry file): dashboard/lib/print/book-lessons.ts is no longer in the P8 render scope (the pathspec ":(exclude)dashboard/lib/print/book-lessons.ts" was added in s6lib.py, SCOPE). P8 gains one check: the PRINT_BOOKS line of THIS book (found by its key, stripped) equals the line recorded in the manifest ("registry_line ..." line, written by s6-manifest.py). A manifest written before this rule holds no such line; then the table holds a baseline commit for the book and P8 reads the line at that commit. Only the first table row has one: ca3c598b22e197c51dde06a0880cf755e9fc4d07 (the S6 close commit). The S6 manifest s6-manifest.txt was NOT edited (sha256 7f88e99ebdc34fa08c685b89376d946f989637267ea893d2a827830565ff50ea before and after; git status clean for it).
+Files changed: s6lib.py (REGISTRY_REL, REGISTRY_FILE, SCOPE, registry_line, table field registry_baseline), checks-s6.py (P8 and P10), s6-manifest.py (registry_line header line). The grep for the first-row literals outside the BOOKS table gives 0 in the three files.
+
+== (1) Quest 6.1: P8, P10, and P1 to P20 ==
+commands: S6_BOOK=quest-6.1 bash s6-checks-run.sh manifest checks (manifest rewritten at HEAD 4e1e0890 with the new line "registry_line 'quest-6.1': { project: 'quest-6.1-a1' },"; 56 digests as before), then the V09, V11, and V15 modes again. Record: s9-quest-6.1-gates/assemble.txt.
+checks run 20, failures 0
+RESULT: PASS
+P8 exit 0: git_head 4e1e0890 = head at check; product_changed_since_manifest False; "registry line of quest-6.1 equals the line of the manifest True"; 56 of 56 digests; 0 tracked files edited in the scope.
+P10 exit 0: 14 of 14 exact header strips; "P10 chips: lesson start pages with Level <raLevel of the package> and CEFR A1+ 14 of 14" (the chips read Level 6 and CEFR A1+); PDF title right for the book and the delivered file.
+P17 14 of 14 same_page True; P11 finds the pictures of 14 of 14 lessons. The first run of run 10756 (P10 failing the old chip rule) stays in s9-quest-6.1-gates/assemble-first-run-p10-chip-fail.txt and run-P10-first-run.txt.
+S9-V09 exit 0 (map-only baseline; steps in order in 14 of 14 lessons), S9-V11 exit 0 (3 of 3 payloads equal), S9-V15 exit 0 (0 prefaces, 14 keep containers, 14 of 14 same page). The live reads of S9-V12 are the reads of run 10756 (the delivered file and the addresses did not change; not repeated).
+
+== (2) Quest 5 regression, read-only ==
+command: S6_GATES=s9-0b-regress-quest5-gates S6_LOOK=~/.cache/s6-look-r2 bash s6-checks-run.sh checks (the stage manifest was NOT run; S6_BOOK unset, so the default row applies). Nothing of Quest 5 was rebuilt or overwritten.
+checks run 20, failures 0
+RESULT: PASS (record: s9-0b-regress-quest5-gates/assemble.txt; the first run, with P8 failing on the registry file, stays in assemble-first-run-p8-fail.txt)
+P8 exit 0: product_changed_since_manifest False; "registry line of quest-5 equals the line of commit ca3c598b True"; 56 of 56 digests.
+P20 output equals s6-gates-f3/run-P20.txt (diff exit 0). P10 output equals s6-gates-f3/run-P10.txt plus the single chip line "Level <raLevel of the package> and CEFR A1 14 of 14".
+Held file: sha256 of ~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf is b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0 after the run, as before.
+
+== (3) Manifest ==
+measure/runs/primary_v2_look_20261020/s9-quest-6.1-manifest.txt rewritten: git_head 4e1e0890deddd6bc966b79fff7f0480a8cb20e54, registry_line added, pages 238, delivered digest e477f55d3c836acac1dbe8c41d4ef9216e41645d1a790a9e600db9a05e46a0fd (unchanged), 56 digests.
+
+== (4) Driver mutants ==
+Record: s9-0b-driver-mutants-10763.txt (scratch copies outside the repository; the real driver was not touched).
+control: P8 exit 0, P10 exit 0. The chip expectation set to "Level 6.1": P10 exit 1 (0 of 14 chips). The Quest 6.1 registry line changed in a copy of the registry file: P8 exit 1. The Quest 5 line (another book) changed: P8 exit 0. 3 of 3 mutants behave as D-S9-2 and D-S9-3 require.
+
+== Gate table after this round (S9-V01 to S9-V15) ==
+V01 exit 0 (238 pages); V02 exit 0 (14 of 14 byte-equal); V03 exit 0; V04 exit 0; V05 exit 0 (7 faces, 0 new census character); V06 exit 0 (14 done); V07 exit 0 (28 of 28); V08 exit 0 (checks run 20, failures 0); V09 exit 0; V11 exit 0; V12 exit 0 (run 10756); V13 pass (delivered digest equals the manifest, equals e477f55d...); V14 held (no spend, no order, no deploy, no database write, no dated line); V15 exit 0. S9-V10 (look judge) is not in this role.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+run_id: 10763
+status: complete
+track: primary_v2_look_20261020
+phase: S9
+task: S9.1 (Quest 6.1) Green B and S9.0b, driver edits D-S9-2 and D-S9-3
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: 4e1e0890deddd6bc966b79fff7f0480a8cb20e54
+tests_run: Quest 6.1 P1 to P20: checks run 20, failures 0; V09 0; V11 0; V15 0; Quest 5 regression: checks run 20, failures 0 (P8 pass, P10 and P20 equal to S6 output); driver mutants 3 of 3
+files_changed: proof-s5/s6lib.py, checks-s6.py, s6-manifest.py; s9-quest-6.1-manifest.txt; s9-quest-6.1-gates/ and s9-0b-regress-quest5-gates/ (results); s9-0b-driver-mutants-10763.txt; this log
+plan_updates: S9.0b flipped to [x] in the second commit; one decisions line added in the S9 intro
+known_failures: none
+handoff: the look judge (S9-V10) reads ~/.cache/s9-quest-6.1-look/. Delivered file sha256 e477f55d3c836acac1dbe8c41d4ef9216e41645d1a790a9e600db9a05e46a0fd, 238 pages, held, no date, unchanged. Facts changed: none.
+END_MEASURE_AGENT_RESULT

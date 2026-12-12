@@ -1,0 +1,18 @@
+Driver mutants of decisions D-S9-2 and D-S9-3 (run_id 10763). Scratch copies of s6lib.py and checks-s6.py outside the repository; the real files were not touched.
+Each run: S6_BOOK=quest-6.1, an own gate folder in the scratch folder, checks P8 and P10 on the held Quest 6.1 files.
+
+base P8 exit 0
+base P10 exit 0
+chip P8 exit 0
+chip P10 exit 1
+regthis P8 exit 1
+regthis P10 exit 0
+regother P8 exit 0
+regother P10 exit 0
+
+base: the unchanged driver copy. P8 exit 0 and P10 exit 0 (control).
+chip: the P10 chip expectation replaced by the literal 'Level 6.1' -> P10 exit 1, line: P10 chips: lesson start pages with "Level <raLevel of the package>" and "CEFR A1+" 0 of 14
+regthis: the registry line of quest-6.1 changed in a scratch copy of the registry file -> P8 exit 1, line: P8: registry line of quest-6.1 equals the line of the manifest False
+regother: the registry line of quest-5 changed (a line of another book) -> P8 exit 0, line: P8: registry line of quest-6.1 equals the line of the manifest True
+
+Result: 3 of 3 mutants behave as the decisions require (the chip mutant fails P10; this book's line fails P8; another book's line passes P8).
