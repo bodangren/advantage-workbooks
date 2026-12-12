@@ -1,0 +1,25 @@
+Phase 4 acceptance, round 2. Route: openai/gpt-6.2-sol#high.
+The audited HEAD is ce2bdd297481119e086a929d3cc54219039ff3e2.
+
+Review A passes at e4f97b5d. The only intervening commit is ce2bdd29. Its 11 paths are all under measure/runs/.
+The r8 look judge passes at c964535c. The 11 judged front hashes match both disk and Git at the audited HEAD.
+No cover product path or dashboard test changed after c964535c.
+The plan or registry changed in 46ce6b7b, 9edf87ff, 9319bbb4, 219e36d3, f70f5ea8, 960217ad, and e4f97b5d.
+The acceptance role permits only test and runs paths in the carry-forward range. The recorded Review C decision does not change that requirement.
+Plan.md:270 records the Review B and adversarial waivers. It still names the wrong Review A family.
+Plan.md:259 and the registry name the same deferred spend Task. All 35 completed task lines end with valid ancestor SHAs.
+The prerequisite failure stopped the test gates. Green's 31 files and 620 tests are not results of this run.
+
+MEASURE_AGENT_RESULT
+run_id: 10642
+role: measure-phase-acceptance
+status: blocked
+track: book_covers_20261007
+phase: Phase 4 (later; separate approval): levels 5–9
+commits: none
+tests_run: No acceptance gates ran. Prerequisite checks confirmed 11 of 11 judged front hashes and 35 of 35 trailing task SHAs.
+files: measure/runs/book_covers_20261007/phase-acceptance-p4-ce2bdd29.json; measure/runs/book_covers_20261007/phase-acceptance-p4-ce2bdd29.log
+plan_updates: none
+known_failures: The r8 UX and Review C evidence does not satisfy the HEAD rule at ce2bdd29. Seven intervening commits change the plan or registry.
+handoff: Orchestrator: correct the review family and stale references before fixing the review HEAD. Obtain UX and Review C evidence for that HEAD. Commit only runs artifacts after review. Rerun phase acceptance. Keep the print order with Daniel's spend Task.
+END_MEASURE_AGENT_RESULT

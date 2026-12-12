@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "book_covers_20261007",
+  "phase": "Phase 4 (later; separate approval): levels 5–9",
+  "baseline_sha": "ce2bdd297481119e086a929d3cc54219039ff3e2",
+  "phase_base_sha": "174e3e2fb83ac374b157a37db5cd82e83879851a",
+  "role_base_sha": "ce2bdd297481119e086a929d3cc54219039ff3e2",
+  "audited_head_sha": "ce2bdd297481119e086a929d3cc54219039ff3e2",
+  "status": "fail",
+  "summary": "Phase 4 is blocked at the prerequisite check for ce2bdd29. Review A carries forward through one runs-only commit. The UX result does not carry forward across plan and registry commits. No acceptance tests ran.",
+  "blocking_findings": [
+    "F2 [Blocker] phase-acceptance: The r8 UX look judge passed at c964535c, not 960217ad. Rationale: six intervening commits change the phase plan or registry, so the test-only carry-forward exception does not apply. Route: orchestrator. | CONTEST kept: The current audited HEAD is ce2bdd29. Seven intervening commits change the plan or registry, including e4f97b5d. The 11 front hashes match, but the phase acceptance rule permits only test and measure/runs paths. Plan.md:270 records carry-forward, not a new UX result."
+  ],
+  "nonblocking_findings": [
+    "N1: The look judge reports Quest 5 at 40.0 px on the strict rule, with about 1.5 px reading error. The visible edge gives 41.9 px.",
+    "N2: The look judge reports a level bar edge 0.25 mm from the trim and no PDF bleed. Confirm cut tolerance before the print order.",
+    "N3: Review A F1 reports no in-suite test for scaleFrameLogo or the scale bounds.",
+    "N4: Review A F2 and final acceptance N5 report that the schema accepts a scale of 0.0001. Sharp rejects the resulting zero width.",
+    "N5: Review A F3 and final acceptance N6 report that head-clearance-check.py accepts an empty book list.",
+    "N6: Review A F6 reports pre-r8 PDFs in ~/Desktop/print-ready/. The plan names the r8 handoff as the print source.",
+    "N7: Review A F7 reports that the r8 handoff README still says the look check is pending. Plan.md:264 identifies that statement as historical.",
+    "N8: Review A F8 distinguishes five scratch rebuilds from four committed early-level fronts. Origins 1 has no committed front PNG.",
+    "N9: Review A F9 reports that make-cover.ts defaults to scale 1 on the front when cover data is missing.",
+    "N10: Review A F10 remains. Plan.md:270 says family openai, but the committed Review A artifact records deepseek/deepseek-flash#high.",
+    "N11: Review A F11 reports no track test strategy. Plan.md cites the gate commands. The live A5 check did not run.",
+    "N12: Plan.md:261 points to line 258 for the print order. The deferred task is now on line 259. The same paragraph retains the 0.737 estimate and option A. Lines 262 and 266 supersede both."
+  ],
+  "evidence": [
+    "HEAD, the role baseline, and the audited HEAD resolve to ce2bdd297481119e086a929d3cc54219039ff3e2. The phase base 174e3e2f is its ancestor.",
+    "F1 withdrawn: Review A at e4f97b5d records PASS on c49b74eb..c964535c. Plan.md:270 records the Review B waiver and the adversarial waiver. The remaining UX and Review C HEAD issue is F2.",
+    "The Review A carry-forward allows ce2bdd29 only. The diff and ancestry checks show that the one intervening commit has 11 paths, all under measure/runs/book_covers_20261007/.",
+    "No cover product path or dashboard test changed in c964535c..ce2bdd29. The 11 front SHA-256 values match the judge, the committed assets, and the files on disk.",
+    "The look judge reported PASS at c964535c. Commits 46ce6b7b, 9edf87ff, 9319bbb4, 219e36d3, f70f5ea8, 960217ad, and e4f97b5d touch the plan or registry after that HEAD. Only e9841df5 and ce2bdd29 are runs-only in that range.",
+    "Plan.md:270 carries Review C forward from the same look judge. The documented Review B and adversarial waivers do not supply matching-HEAD UX evidence.",
+    "The committed phase plan has 35 top-level completed tasks with valid trailing ancestor SHAs. Plan.md:259 and measure/tracks.md:139 name the same deferred spend Task.",
+    "The Green r8 record reports 31 files and 620 tests passed. Final acceptance at 9edf87ff reports 28 files passed, 3 files failed, 605 tests passed, and 15 failed under TMPDIR=/tmp. This run did not reproduce either result.",
+    "Vitest, the Ghostscript retry, TypeScript, ESLint, the PDF/X gate, the head rule check, and the handoff manifest check did not run. The prerequisite failed before the acceptance gates.",
+    "The cover data filter returned 17 files and zero Thai characters in its output. The front check used byte hashes and did not render any image.",
+    "Route deviation from the brief: the picker gave no non-Claude decision route. The orchestrator used an approved route outside the r8 Green author's family."
+  ],
+  "commands": [
+    "git rev-parse HEAD ce2bdd29 174e3e2fb83ac374b157a37db5cd82e83879851a",
+    "git merge-base --is-ancestor for the phase base, look judge HEAD, and Review A HEAD against the audited HEAD",
+    "git diff --name-only e4f97b5d..ce2bdd29; git rev-list --ancestry-path e4f97b5d..ce2bdd29",
+    "git diff --name-only c964535c..ce2bdd29 -- dashboard/lib/covers dashboard/scripts/covers dashboard/__tests__ content/covers assets/cover-kit 'assets/PA-*'",
+    "git log --format='%h %s' --name-only c964535c..ce2bdd29; git diff --name-status 174e3e2f..ce2bdd29 on the cover, test, plan, and registry paths",
+    "Python 3 check of committed front hashes, disk front hashes, and trailing plan SHAs: 11 of 11 hashes match; 35 of 35 markers carry ancestor SHAs."
+  ],
+  "changed_files": [
+    "measure/runs/book_covers_20261007/phase-acceptance-p4-ce2bdd29.json",
+    "measure/runs/book_covers_20261007/phase-acceptance-p4-ce2bdd29.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 3,
+      "evidence": "The 11 front hashes in look-judge-p4-r8-c964535c.json match ce2bdd29 and support Review A's product verdict; no acceptance gate ran."
+    }
+  ]
+}
