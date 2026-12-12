@@ -1,0 +1,229 @@
+MEASURE_AGENT_RESULT
+agent: red (re-pin, second attempt)
+run_id: 10725
+track_id: primary_v2_look_20261020
+phase: S6 fix round 1
+baseline_sha: d23171bac1251fe7654e31962b4123caaba37b4d
+role_base_sha: b002cc9cc4b190683c1b97ef4eb6f6fa2dab2f83
+status: done
+red_kind: re-pin. R30 and R31 pass at the re-pin by design. Fail-first proof: the R30 pre-check at the base fixture, and mutants M28, M30a, M30b.
+
+## Step 1: render check
+Old render: scratch worktree of d23171ba in ~/.cache/tmp (removed with git worktree remove).
+New render: HEAD b002cc9c. Helper and lessons: renderLessonTemplate with GUARD_CASES of section-order-lessons.ts.
+All 17 renders at d23171ba hash to the 17 stored values: yes (17 of 17).
+The 12 non-chibi renders are byte-identical at both commits: yes (12 of 12).
+
+### Check script (Amendment 3, steps 1 to 5), output
+FULL/chibi-quest: keep=1 split=1 equal=true divs old 296/296 new 298/298; min depth 0, end depth 0, section closed true; oldNormSha=4d0b662ec7accf445ccdf27f3006902b6b929c2a44bca43dec712f053d578b51; PASS
+SPARSE/chibi-quest: keep=1 split=1 equal=true divs old 198/198 new 200/200; min depth 0, end depth 0, section closed true; oldNormSha=e74b3632260326e2c372f224c098617a0b6f946b12b39b6e2505c8154a1ca042; PASS
+ABSENT/chibi-quest: keep=1 split=1 equal=true divs old 221/221 new 223/223; min depth 0, end depth 0, section closed true; oldNormSha=9d45773433066e555fa9eaba2d20b84b28d2e961cfc2fb762d983054d584b1fa; PASS
+LEGACY/chibi-quest: keep=1 split=1 equal=true divs old 217/217 new 219/219; min depth 0, end depth 0, section closed true; oldNormSha=8b54a55fbe696dd8c0ccf5d82454e6814fd58d0b09b5b40770fed4b8c0411abb; PASS
+FULL-strip/chibi-quest: keep=1 split=1 equal=true divs old 297/297 new 299/299; min depth 0, end depth 0, section closed true; oldNormSha=8b37067fb9a389a13ad7a22d3ac6dcadf7d9a6c6e4e16ef7fdc26b20bcc57118; PASS
+CHECK: PASS
+
+### Check script source
+// Amendment 3 check script. Usage: node check.mjs <old-dir> <new-dir>
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+const [oldDir, newDir] = process.argv.slice(2);
+const KEYS = ['FULL', 'SPARSE', 'ABSENT', 'LEGACY', 'FULL-strip'];
+const KEEP = '<div class="chibi-step3-keep">';
+const SPLIT = '</div></div><div class="article-container"><div class="article-text">';
+const SECTION_OPEN = '<section class="section phase-1 read-article-step">';
+const norm = (s) => s.replace(/\s+/g, ' ').replace(/ ?([<>]) ?/g, '$1');
+const count = (s, t) => s.split(t).length - 1;
+const tokens = (s) => s.match(/<[^>]+>|[^<]+/g) || [];
+let allOk = true;
+for (const k of KEYS) {
+  const f = `${k}__chibi-quest.html`;
+  const oldHtml = fs.readFileSync(path.join(oldDir, f), 'utf8');
+  const newHtml = fs.readFileSync(path.join(newDir, f), 'utf8');
+  const o = norm(oldHtml);
+  let n = norm(newHtml);
+  const keepN = count(n, KEEP), splitN = count(n, SPLIT);
+  const fails = [];
+  if (keepN !== 1) fails.push(`keep tag count ${keepN}`);
+  if (splitN !== 1) fails.push(`split sequence count ${splitN}`);
+  const nn = n.replace(KEEP, '').replace(SPLIT, '<div class="article-text">');
+  if (nn !== o) fails.push('strict equality failed');
+  const oo = count(oldHtml, '<div'), oc = count(oldHtml, '</div>');
+  const no = count(newHtml, '<div'), nc = count(newHtml, '</div>');
+  if (no !== oo + 2) fails.push(`opens ${oo}->${no}`);
+  if (nc !== oc + 2) fails.push(`closes ${oc}->${nc}`);
+  // depth walk
+  const at = newHtml.indexOf(SECTION_OPEN);
+  let walk = 'no section';
+  if (at < 0) fails.push('step 3 section not found');
+  else {
+    let depth = 0, sec = 0, min = 0, end = -1;
+    const re = /<section\b|<\/section>|<div\b|<\/div>/g;
+    re.lastIndex = at;
+    let m;
+    while ((m = re.exec(newHtml))) {
+      if (m[0] === '<section') sec++;
+      else if (m[0] === '</section>') { sec--; if (sec === 0) { end = m.index; break; } }
+      else if (m[0] === '<div') depth++;
+      else { depth--; if (depth < min) min = depth; }
+    }
+    walk = `min depth ${min}, end depth ${depth}, section closed ${end >= 0}`;
+    if (min < 0 || depth !== 0 || end < 0) fails.push('depth walk ' + walk);
+  }
+  console.log(`${k}/chibi-quest: keep=${keepN} split=${splitN} equal=${nn === o} divs old ${oo}/${oc} new ${no}/${nc}; ${walk}; oldNormSha=${crypto.createHash('sha256').update(o, 'utf8').digest('hex')}; ${fails.length ? 'FAIL: ' + fails.join('; ') : 'PASS'}`);
+  if (fails.length) {
+    allOk = false;
+    const to = tokens(o), tn = tokens(n);
+    let i = 0;
+    while (i < to.length && i < tn.length && to[i] === tn[i]) i++;
+    const ins = [];
+    // report the first token difference (token lists)
+    console.log(`  first differing token at ${i}: old=${JSON.stringify((to[i] || '').slice(0, 80))} new=${JSON.stringify((tn[i] || '').slice(0, 80))}`);
+  }
+}
+console.log(allOk ? 'CHECK: PASS' : 'CHECK: FAIL');
+process.exit(allOk ? 0 : 1);
+
+## Step 2: re-pin table (dashboard/__tests__/fixtures/section-order-hashes.json)
+- "FULL/chibi-quest": "f3062379bf24123a42c7ed6e824cc0106b266104d43ad22f77cb0503a75612cd",
++ "FULL/chibi-quest": "d882c4bea6e9e347ea0cfd319d3355193385fa7f78e94b926c92c15f6397d35d",
+- "SPARSE/chibi-quest": "321cdc9803ecd0a4ed776d338e597969733eeeb728a265b544c81f68adf333b6",
++ "SPARSE/chibi-quest": "be9398510b2301354430eb139698c7d047826645e41b7d8b84fb5b5b99023ef2",
+- "ABSENT/chibi-quest": "0f7e433e654867d077a1e37f2b4e0f34883e88c90c2f0b0c891a0b65ecee7aaa",
++ "ABSENT/chibi-quest": "fe8efba6b80e7fae231ef271299f5ec8b7739242ddc7a9a6ff3f2cc5dbc81b74",
+- "LEGACY/chibi-quest": "e9e9ebf23e6cf26212c68f8c887807a8affaa231465b3e2035e1528d8b065e62",
++ "LEGACY/chibi-quest": "a22c10f1015e68bd3c79cdb90bd9071a83550eab9c7902b72f8c30480fe046a6",
+- "FULL-strip/chibi-quest": "e47df3074f3db7a8754dcb9e131a07cf838adfefb5140bc9020fefa11a490bf7",
++ "FULL-strip/chibi-quest": "7c5c76508fa319382ddad292aff6cc89da80802ef26c8701781337581aa3a837",
+
+Unchanged keys (12, byte-equal):
+  "FULL/primary": "e7264d0eba061cc3b49f6ffce1f8afc25a9b0ab0a113dbcf476b4ff81d2f92b0",
+  "FULL/secondary": "7e4615aeb70ff329590aae0273e5af5b25ac0d0c8ce051df47338d1bf9ed40f1",
+  "SPARSE/primary": "017081a54657a96e3a1b6b77cce210d23e5d5063139c9de288629fc553d0daa1",
+  "SPARSE/secondary": "c5f1a65a3ef0f2230b6d934aeae022d7de2600f17dcd1807abcea1429fdb5065",
+  "ABSENT/primary": "fd058c19f2f6fbd05ea7bac0a005f32cd508e526149d46f59852721bd550f460",
+  "ABSENT/secondary": "d72e8a1a8604612686d3b1fdde2aed2dcdbf3247490d36cc4f41511fe9fd05b2",
+  "LEGACY/primary": "dbdd695de9308e9e4455fecf2d42b4665403018eba64208e4b65ae68c2e03b7e",
+  "LEGACY/secondary": "443dfd204218cacb810831de72e22413dda57b07c24e771c3f733319d8d59efb",
+  "FULL-strip/primary": "1c6917833cf244a655c5b7f357f62716d8687cbff09fcc882764b357099c2248",
+  "FULL-strip/secondary": "7e4615aeb70ff329590aae0273e5af5b25ac0d0c8ce051df47338d1bf9ed40f1",
+  "multi/primary": "4d90ae99b09f960f441b197640c430e75205a3c00b25f80cc91bbc69377ae056",
+  "multi/secondary": "eb90b6bf7b87ae773f6dec1bc0067c71055ffbc7f5c5fa62436efb69745bb2bf"
+
+## Step 3: rows R30 and R31 in dashboard/__tests__/quest-5-fix-r1.test.ts
+R30: reads the fixture at MEASURE_PHASE_BASE_SHA (HEAD when empty) and in the working tree. 17 keys at both. 12 non-chibi keys byte-equal. Each changed key is a chibi-quest key with 64 hex digits. Added strictness: when a base is set, all 5 chibi keys must differ from the base.
+R31: renders the 5 chibi cases, normalises, requires keep tag count 1 and split sequence count 1, walks the step 3 div depth, applies the two replacements, and compares the SHA-256 with 5 constants taken from the OLD render (d23171ba) after the same normalisation. 5 renders are read before any comparison. No Thai in the file.
+Old-render constants (normalised SHA-256): see CHIBI_OLD_RENDER_SHA in the test file and the oldNormSha values above.
+
+## Step 4: mutants (scratch worktree of HEAD in ~/.cache/tmp, outside the repo, removed after use)
+=== PRE: R30 against the unre-pinned fixture (base fixture) ===
+     × R30: the chibi hash re-pin changes only the 5 chibi-quest entries 14ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  __tests__/quest-5-fix-r1.test.ts > S6 fix round 1 (phase S6, track primary_v2_look_20261020) > R30: the chibi hash re-pin changes only the 5 chibi-quest entries
+AssertionError: changed keys against the base: expected +0 to be 5 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+  exit=1
+=== M28: change one hex digit of FULL/primary ===
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × R30: the chibi hash re-pin changes only the 5 chibi-quest entries 12ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  __tests__/quest-5-fix-r1.test.ts > S6 fix round 1 (phase S6, track primary_v2_look_20261020) > R30: the chibi hash re-pin changes only the 5 chibi-quest entries
+AssertionError: FULL/primary stays byte-equal: expected '07264d0eba061cc3b49f6ffce1f8afc25a9b0…' to be 'e7264d0eba061cc3b49f6ffce1f8afc25a9b0…' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+  exit=1
+=== M28: change one hex digit of multi/secondary ===
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × R30: the chibi hash re-pin changes only the 5 chibi-quest entries 13ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  __tests__/quest-5-fix-r1.test.ts > S6 fix round 1 (phase S6, track primary_v2_look_20261020) > R30: the chibi hash re-pin changes only the 5 chibi-quest entries
+AssertionError: multi/secondary stays byte-equal: expected '0b90b6bf7b87ae773f6dec1bc0067c71055ff…' to be 'eb90b6bf7b87ae773f6dec1bc0067c71055ff…' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+  exit=1
+=== M30a ===
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+wrote 17
+-- section-order-regression after the mutated re-pin
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+  exit=0
+-- R30 after the mutated re-pin
+ Test Files  1 passed (1)
+      Tests  1 passed | 11 skipped (12)
+  exit=0
+-- R31
+     × R31: the chibi render differs from the fix-round render only by the allowed set 57ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  __tests__/quest-5-fix-r1.test.ts > S6 fix round 1 (phase S6, track primary_v2_look_20261020) > R31: the chibi render differs from the fix-round render only by the allowed set
+AssertionError: FULL/chibi-quest split sequence count: expected +0 to be 1 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+  exit=1
+-- check script
+FULL/chibi-quest: keep=1 split=0 equal=false divs old 296/296 new 298/298; min depth 0, end depth 0, section closed true; oldNormSha=4d0b662ec7accf445ccdf27f3006902b6b929c2a44bca43dec712f053d578b51; FAIL: split sequence count 0; strict equality failed
+  first differing token at 332: old="<div class=\"section-header\">" new="<div class=\"chibi-step3-keep\">"
+SPARSE/chibi-quest: keep=1 split=0 equal=false divs old 198/198 new 200/200; min depth 0, end depth 0, section closed true; oldNormSha=e74b3632260326e2c372f224c098617a0b6f946b12b39b6e2505c8154a1ca042; FAIL: split sequence count 0; strict equality failed
+  first differing token at 166: old="<div class=\"section-header\">" new="<div class=\"chibi-step3-keep\">"
+ABSENT/chibi-quest: keep=1 split=0 equal=false divs old 221/221 new 223/223; min depth 0, end depth 0, section closed true; oldNormSha=9d45773433066e555fa9eaba2d20b84b28d2e961cfc2fb762d983054d584b1fa; FAIL: split sequence count 0; strict equality failed
+  first differing token at 192: old="<div class=\"section-header\">" new="<div class=\"chibi-step3-keep\">"
+LEGACY/chibi-quest: keep=1 split=0 equal=false divs old 217/217 new 219/219; min depth 0, end depth 0, section closed true; oldNormSha=8b54a55fbe696dd8c0ccf5d82454e6814fd58d0b09b5b40770fed4b8c0411abb; FAIL: split sequence count 0; strict equality failed
+  first differing token at 166: old="<div class=\"section-header\">" new="<div class=\"chibi-step3-keep\">"
+FULL-strip/chibi-quest: keep=1 split=0 equal=false divs old 297/297 new 299/299; min depth 0, end depth 0, section closed true; oldNormSha=8b37067fb9a389a13ad7a22d3ac6dcadf7d9a6c6e4e16ef7fdc26b20bcc57118; FAIL: split sequence count 0; strict equality failed
+  first differing token at 335: old="<div class=\"section-header\">" new="<div class=\"chibi-step3-keep\">"
+CHECK: FAIL
+  exit=1
+-- restore proof: diff stat of partial and fixture (empty = restored)
+fixture equals the repo fixture
+=== M30b ===
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+wrote 17
+-- section-order-regression after the mutated re-pin
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+  exit=0
+-- R30 after the mutated re-pin
+ Test Files  1 passed (1)
+      Tests  1 passed | 11 skipped (12)
+  exit=0
+-- R31
+     × R31: the chibi render differs from the fix-round render only by the allowed set 59ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  __tests__/quest-5-fix-r1.test.ts > S6 fix round 1 (phase S6, track primary_v2_look_20261020) > R31: the chibi render differs from the fix-round render only by the allowed set
+AssertionError: FULL/chibi-quest keep tag count: expected +0 to be 1 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+  exit=1
+-- check script
+FULL/chibi-quest: keep=0 split=1 equal=false divs old 296/296 new 298/298; min depth 0, end depth 0, section closed true; oldNormSha=4d0b662ec7accf445ccdf27f3006902b6b929c2a44bca43dec712f053d578b51; FAIL: keep tag count 0; strict equality failed
+  first differing token at 332: old="<div class=\"section-header\">" new="<div class=\"chibi-step3-keep x\">"
+SPARSE/chibi-quest: keep=0 split=1 equal=false divs old 198/198 new 200/200; min depth 0, end depth 0, section closed true; oldNormSha=e74b3632260326e2c372f224c098617a0b6f946b12b39b6e2505c8154a1ca042; FAIL: keep tag count 0; strict equality failed
+  first differing token at 166: old="<div class=\"section-header\">" new="<div class=\"chibi-step3-keep x\">"
+ABSENT/chibi-quest: keep=0 split=1 equal=false divs old 221/221 new 223/223; min depth 0, end depth 0, section closed true; oldNormSha=9d45773433066e555fa9eaba2d20b84b28d2e961cfc2fb762d983054d584b1fa; FAIL: keep tag count 0; strict equality failed
+  first differing token at 192: old="<div class=\"section-header\">" new="<div class=\"chibi-step3-keep x\">"
+LEGACY/chibi-quest: keep=0 split=1 equal=false divs old 217/217 new 219/219; min depth 0, end depth 0, section closed true; oldNormSha=8b54a55fbe696dd8c0ccf5d82454e6814fd58d0b09b5b40770fed4b8c0411abb; FAIL: keep tag count 0; strict equality failed
+  first differing token at 166: old="<div class=\"section-header\">" new="<div class=\"chibi-step3-keep x\">"
+FULL-strip/chibi-quest: keep=0 split=1 equal=false divs old 297/297 new 299/299; min depth 0, end depth 0, section closed true; oldNormSha=8b37067fb9a389a13ad7a22d3ac6dcadf7d9a6c6e4e16ef7fdc26b20bcc57118; FAIL: keep tag count 0; strict equality failed
+  first differing token at 335: old="<div class=\"section-header\">" new="<div class=\"chibi-step3-keep x\">"
+CHECK: FAIL
+  exit=1
+-- restore proof: diff stat of partial and fixture (empty = restored)
+fixture equals the repo fixture
+
+Summary of mutants:
+- PRE (R30 on the base fixture, before the re-pin): R30 fails (changed keys 0, expected 5).
+- M28 on FULL/primary: R30 fails (exit 1). M28 on multi/secondary: R30 fails (exit 1).
+- M30a (class of the second container renamed to article-container-b), 5 keys re-pinned from the mutated render: section-order-regression passes (23 of 23), R30 passes, R31 fails (split sequence count 0), the check script fails (exit 1).
+- M30b (keep container tag reads chibi-step3-keep x), 5 keys re-pinned from the mutated render: section-order-regression passes (23 of 23), R30 passes, R31 fails (keep tag count 0), the check script fails (exit 1).
+- After each M30 run the partial and the fixture were restored in the scratch tree. The repo partial and fixture were never mutated: git diff --stat of dashboard/templates is empty.
+
+## Step 5: runs (each under heavy-run.sh, TMPDIR=/home/daniebo/.cache/tmp)
+- section-order-regression.test.ts alone: exit 0, 1 file, 23 passed, 0 failed.
+- quest-5-fix-r1.test.ts and quest-5-project.test.ts with MEASURE_PHASE_BASE_SHA=d23171ba: exit 0, 2 files, 24 passed (12 + 12: R20 to R31 and R01 to R12), 0 failed, 0 skipped.
+- eslint on quest-5-fix-r1.test.ts and fixtures/section-order-lessons.ts: exit 0.
+- npx tsc --noEmit: exit 0.
+
+files: dashboard/__tests__/fixtures/section-order-hashes.json, dashboard/__tests__/quest-5-fix-r1.test.ts, this log
+untouched: product source, section-order-regression.test.ts, plan.md, other roles' files
+facts_changed: none

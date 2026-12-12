@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { execFileSync } from 'child_process';
+import { createHash } from 'crypto';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -10,11 +12,13 @@ import { lessonDocument, type PrintExport } from '../lib/print/print-export';
 import { bookLessons } from '../lib/print/book-lessons';
 import { localPictures } from '../lib/print/lesson-pdf';
 import { downloadPictures, renderPagedPdf, run } from '../lib/print/render';
+import { renderLessonTemplate } from '../lib/template-renderer';
+import { GUARD_CASES } from './fixtures/section-order-lessons';
 
 // Track primary_v2_look_20261020, phase S6 fix round 1: the D1 fix (the step 3 header and
 // the QR box print alone at the foot of a page) and the D2 fix (a preface text prints only
-// when the series of the book matches the series of the preface). The rows R20 to R29 come
-// from test-strategy.md, part "Phase S6: fix round 1".
+// when the series of the book matches the series of the preface). The rows R20 to R31 come
+// from test-strategy.md, part "Phase S6: fix round 1" (rows R30 and R31 from amendment 3).
 //
 // The file reads no Thai: the preface text is only counted, never printed, and every
 // assertion prints English words, counts, page numbers, or digests. The fixtures live in a
@@ -135,6 +139,73 @@ function pdfImagePages(pdf: string): number[] {
     .filter((match): match is RegExpMatchArray => match !== null)
     .map((match) => Number(match[1]));
   return rows;
+}
+
+/** The hash fixture of the section-order guard, as a path from the repository root. */
+const HASH_FIXTURE = 'dashboard/__tests__/fixtures/section-order-hashes.json';
+
+/** The 5 chibi-quest keys that the container split re-pins. */
+const CHIBI_KEYS = [
+  'FULL/chibi-quest',
+  'SPARSE/chibi-quest',
+  'ABSENT/chibi-quest',
+  'LEGACY/chibi-quest',
+  'FULL-strip/chibi-quest',
+];
+
+/**
+ * The SHA-256 of the normalised chibi render at the fix-round base (d23171ba), one per case.
+ * The normalisation is the one of `normaliseHtml` below.
+ */
+const CHIBI_OLD_RENDER_SHA: Record<string, string> = {
+  'FULL/chibi-quest': '4d0b662ec7accf445ccdf27f3006902b6b929c2a44bca43dec712f053d578b51',
+  'SPARSE/chibi-quest': 'e74b3632260326e2c372f224c098617a0b6f946b12b39b6e2505c8154a1ca042',
+  'ABSENT/chibi-quest': '9d45773433066e555fa9eaba2d20b84b28d2e961cfc2fb762d983054d584b1fa',
+  'LEGACY/chibi-quest': '8b54a55fbe696dd8c0ccf5d82454e6814fd58d0b09b5b40770fed4b8c0411abb',
+  'FULL-strip/chibi-quest': '8b37067fb9a389a13ad7a22d3ac6dcadf7d9a6c6e4e16ef7fdc26b20bcc57118',
+};
+
+/** The keep container tag, and the sequence that splits `.article-container` in two. */
+const KEEP_OPEN = '<div class="chibi-step3-keep">';
+const SPLIT_SEQUENCE = '</div></div><div class="article-container"><div class="article-text">';
+const SECTION_OPEN = '<section class="section phase-1 read-article-step">';
+
+/** One run of whitespace becomes one space; a space that touches `<` or `>` goes. */
+function normaliseHtml(html: string): string {
+  return html.replace(/\s+/g, ' ').replace(/ ?([<>]) ?/g, '$1');
+}
+
+/** The number of non-overlapping occurrences of a text. */
+function occurrences(text: string, part: string): number {
+  return text.split(part).length - 1;
+}
+
+/** The div open count and the div close count of the step 3 section, and the lowest depth. */
+function step3DivWalk(html: string): { opens: number; closes: number; lowest: number; depth: number; closed: boolean } {
+  const start = html.indexOf(SECTION_OPEN);
+  const walk = { opens: 0, closes: 0, lowest: 0, depth: 0, closed: false };
+  if (start < 0) return walk;
+  const pattern = /<section\b|<\/section>|<div\b|<\/div>/g;
+  pattern.lastIndex = start;
+  let sections = 0;
+  for (let hit = pattern.exec(html); hit; hit = pattern.exec(html)) {
+    if (hit[0] === '<section') sections += 1;
+    else if (hit[0] === '</section>') {
+      sections -= 1;
+      if (sections === 0) {
+        walk.closed = true;
+        break;
+      }
+    } else if (hit[0] === '<div') {
+      walk.opens += 1;
+      walk.depth += 1;
+    } else {
+      walk.closes += 1;
+      walk.depth -= 1;
+      walk.lowest = Math.min(walk.lowest, walk.depth);
+    }
+  }
+  return walk;
 }
 
 /** The first words of paragraph 1 of a lesson, without any whitespace. */
@@ -417,6 +488,48 @@ describe('S6 fix round 1 (phase S6, track primary_v2_look_20261020)', () => {
       expect(prefaceCount(html)).toBe(0);
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('R30: the chibi hash re-pin changes only the 5 chibi-quest entries', () => {
+    const base = (process.env.MEASURE_PHASE_BASE_SHA || '').trim();
+    const shown = execFileSync('git', ['show', `${base === '' ? 'HEAD' : base}:${HASH_FIXTURE}`], { cwd: REPO, encoding: 'utf8' });
+    const before = JSON.parse(shown) as Record<string, string>;
+    const after = JSON.parse(fs.readFileSync(path.join(REPO, HASH_FIXTURE), 'utf8')) as Record<string, string>;
+    expect(Object.keys(before).length, 'keys at the base').toBe(17);
+    expect(Object.keys(after).sort()).toEqual(Object.keys(before).sort());
+    const changed = Object.keys(before).filter((key) => before[key] !== after[key]);
+    const unchanged = Object.keys(before).filter((key) => !CHIBI_KEYS.includes(key));
+    expect(unchanged.length, 'keys outside the chibi set').toBe(12);
+    for (const key of unchanged) expect(after[key], `${key} stays byte-equal`).toBe(before[key]);
+    for (const key of changed) {
+      expect(CHIBI_KEYS.includes(key), `${key} is a chibi-quest key`).toBe(true);
+      expect(after[key], `${key} is 64 lowercase hex digits`).toMatch(/^[0-9a-f]{64}$/);
+    }
+    // With a base, the re-pin must have happened: all 5 chibi keys differ from the base.
+    if (base !== '') expect(changed.length, 'changed keys against the base').toBe(CHIBI_KEYS.length);
+  });
+
+  it('R31: the chibi render differs from the fix-round render only by the allowed set', async () => {
+    const cases = GUARD_CASES.filter((guard) => CHIBI_KEYS.includes(guard.key));
+    const rendered: Array<{ key: string; html: string }> = [];
+    for (const guard of cases) {
+      rendered.push({ key: guard.key, html: await renderLessonTemplate(guard.lessons[0], guard.options) });
+    }
+    expect(rendered.length, 'renders read').toBe(5);
+    for (const { key, html } of rendered) {
+      expect(CHIBI_OLD_RENDER_SHA[key], `${key} constant`).toMatch(/^[0-9a-f]{64}$/);
+      const text = normaliseHtml(html);
+      expect(occurrences(text, KEEP_OPEN), `${key} keep tag count`).toBe(1);
+      expect(occurrences(text, SPLIT_SEQUENCE), `${key} split sequence count`).toBe(1);
+      const walk = step3DivWalk(html);
+      expect(walk.closed, `${key} step 3 section closed`).toBe(true);
+      expect(walk.opens, `${key} step 3 div opens`).toBe(walk.closes);
+      expect(walk.lowest, `${key} lowest div depth`).toBe(0);
+      expect(walk.depth, `${key} final div depth`).toBe(0);
+      const reduced = text.replace(KEEP_OPEN, '').replace(SPLIT_SEQUENCE, '<div class="article-text">');
+      const digest = createHash('sha256').update(reduced, 'utf8').digest('hex');
+      expect(digest, `${key} normalised render`).toBe(CHIBI_OLD_RENDER_SHA[key]);
     }
   });
 
