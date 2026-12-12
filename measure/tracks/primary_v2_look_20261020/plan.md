@@ -204,6 +204,7 @@ _Story ref: spec.md#story-s7_
 - [ ] Task: Tell the monorepo session the option name `look`, its values, and the default `classic`
     - S8 (2026-11-22) changed the default for dashboard project folders (`primary/<id>/project.json`): a Primary project with no `look` gives `chibi-quest`; a Reading Advantage (secondary) project and a project with no type give `classic`; the 5 shipped Primary editions state `look: "classic"`. The package folders (`content/primary/<book>/`) and the books keep the rule of `bookLook` and `CHIBI_QUEST_BOOKS`: Quest 5 to Adventure 9.3 print `chibi-quest`, every other book prints `classic`. A book with a dashboard project takes the look of its `project.json`. S8 does not change `bookLook` or `CHIBI_QUEST_BOOKS`. Send this rule to the monorepo session through the PM.
 - [ ] Task: Measure - User Manual Verification 'Phase S7: Monorepo print kit sync' (Protocol in workflow.md)
+    - The S9 fix round 1 kit commit 160dc453 goes to the monorepo session through the PM. It changes dashboard/lib/document-wrapper/chibi-quest-styles.ts only: white-space nowrap on .badge and flex-shrink 0 on .level-badges, in the chibi-quest block. The classic print keeps its bytes. The S7 task stays open until the PM confirms the handoff.
 
 ## Phase S8: Default look for new editions
 _Story ref: spec.md#story-s8_
