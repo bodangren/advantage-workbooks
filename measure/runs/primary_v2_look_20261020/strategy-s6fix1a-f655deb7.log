@@ -1,0 +1,70 @@
+measure strategy log: primary_v2_look_20261020 phase S6 fix round 1, amendment 1
+run_id: 10695
+role: measure-strategy
+track: primary_v2_look_20261020
+phase: ## Phase S6: fix round 1
+role_base_sha: f655deb7f0ed2e6a774c964ec2c92bc480323a51
+owned_file: measure/tracks/primary_v2_look_20261020/test-strategy.md (the part "Phase S6: fix round 1", edited in place, plus the dated amendment note)
+
+== Thai rule ==
+Thai characters in this log: 0. Thai characters in the edited strategy part: 0. No Thai file was opened.
+
+== HEAD check ==
+`git rev-parse HEAD` returned f655deb7f0ed2e6a774c964ec2c92bc480323a51, the same value as the role brief.
+
+== Files read ==
+- measure/tracks/primary_v2_look_20261020/test-strategy.md (the fix-round part, rows R20 to R29, the changed row R11, the mutants M16 to M27, the Green notes)
+- measure/runs/primary_v2_look_20261020/mid-red-s6fix1-9b30cdef.log (the Red result at HEAD)
+- measure/anti-patterns.md (A1 retired, A8 retired, A2 to A10 active, A11 reserved)
+- measure/index.md, measure/tracks/primary_v2_look_20261020/spec.md, measure/tracks/primary_v2_look_20261020/plan.md
+- dashboard/lib/preface-loader.ts
+- dashboard/app/api/projects/[projectId]/compile/route.ts (the preface call at line 188, the series name at line 169)
+- dashboard/scripts/print/make-book-pdf.ts (the compile route call at line 53)
+- dashboard/lib/document-wrapper/chibi-quest-styles.ts (the scoped step 3 rules at lines 137 and 138)
+- dashboard/templates/primary_template.html (the classic print block, the hero keep rules at lines 1320 to 1331)
+
+== Amendment 1, 2026-12-13: what changed ==
+
+1. The allowed path set of row R11 gains a fourth file: `dashboard/app/api/projects/[projectId]/compile/route.ts`. The set is now exactly four files: `dashboard/lib/document-wrapper/chibi-quest-styles.ts`, `dashboard/templates/primary_template.html`, `dashboard/lib/preface-loader.ts`, and `dashboard/app/api/projects/[projectId]/compile/route.ts`. Decision D-S6-2 needs the series name where the preface is chosen, and `getPrefaceByCefrLevel(cefrLevel)` takes only the CEFR level. The compile route holds the series name, so the route passes it. Green may add a new exported function in the loader that takes the series name and the CEFR level. The route calls that function. The old function stays and keeps its behavior for every other caller, so row R27 stays. The print book path calls the compile route, so it takes the same decision: that path is row R28.
+2. Row marks: R21 and R25 are PIN guards now. The Red run at HEAD shows both rows passing. The RED rows of the round are R20, R23, R24, R26, and R28 (5 rows). The Red result: 5 failed, 17 passed, 0 skipped. The mutants M16 to M27 stay as they are. M19 (R21) and M23 (R25) are guard mutants.
+3. One NOTE for Green: the hero keep rules of the classic `@media print` block reach a rendered chibi-quest document. If the R20 rule alone does not remove the orphan in R23, Green may neutralise those hero keep rules inside the chibi scope. Green must never add a keep rule on `.article-image-area` or on `.article-image-box` in the chibi scope. Row R21 pins that, because it is the S5 P11 guard. Green reports which change was needed.
+4. TMPDIR: the heavy builds and the Vitest runs use `TMPDIR=/home/daniebo/.cache/tmp`. The Ghostscript step keeps `TMPDIR=/tmp`. The Red run used `/tmp`. The fix-round part holds no `/tmp/opencode` wording.
+
+== Rows in the fix-round part after the amendment ==
+- RED: R20, R23, R24, R26, R28 (5 rows).
+- PIN: R21, R22, R25, R27, R29 (5 rows).
+- Changed row in `dashboard/__tests__/quest-5-project.test.ts`: R11 (PIN), the allowed set holds 4 files.
+- Every row keeps its falsification condition. The mutants M16 to M27 keep their rows.
+
+== Capture point for the base ==
+The orchestrator captures the amendment base right after this strategy commit lands, before the Green role starts. It runs `git rev-parse HEAD` once, right after that commit lands. The Green role takes that value as its `role_base_sha`. The re-run gates take that value as `MEASURE_PHASE_BASE_SHA`. The S6 phase base stays `981eba3a`. The fix-round base of the Red run stays as the Red log records it. No SHA of an earlier commit stands in for the amendment base.
+
+== Checks on the edited file ==
+- Thai characters: 0.
+- Database connection strings: 0.
+- `/tmp/opencode` in the fix-round part: 0.
+- Rows R21 and R25 carry the state PIN. Rows R20, R23, R24, R26, and R28 carry the state RED.
+- The dated note "Amendment 1, 2026-12-13" sits at the end of the fix-round part.
+
+== What was not touched ==
+No product source. No test file. No plan file. The uncommitted edit of `dashboard/__tests__/quest-5-fix-r1.test.ts` by another role stays untouched and unstaged. The other modified and untracked files under `measure/runs/primary_v2_look_20261020/`, `video/**`, `dashboard/AGENTS.md`, `dashboard/raw.json`, the `dashboard/l7-counts-pre.out*` and `dashboard/l8-counts-pre.out*` files, `measure/runs/storytime_*`, and the untracked root `node_modules/` stay unstaged. No `git add -A`, no amend, no reset.
+
+MEASURE_AGENT_RESULT
+role: measure-strategy
+run_id: 10695
+status: complete
+track: primary_v2_look_20261020
+phase: ## Phase S6: fix round 1
+baseline_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+role_base_sha: f655deb7f0ed2e6a774c964ec2c92bc480323a51
+commits: measure(strategy): primary v2 look S6 fix round 1 amendment 1 (track_id: primary_v2_look_20261020) (this commit; the 40-character SHA is in the final reply)
+tests_run: none. This role writes a strategy and a log. It runs no test command.
+row_map: no new row. R20 to R29 stay in `dashboard/__tests__/quest-5-fix-r1.test.ts`; R11 stays the changed row in `dashboard/__tests__/quest-5-project.test.ts`
+row_result_map: RED rows R20, R23, R24, R26, and R28 fail at HEAD; PIN rows R21, R22, R25, R27, and R29 pass at HEAD; the Red result is 5 failed, 17 passed, 0 skipped
+mutant_map: M16 to M27 keep their rows; M19 (R21) and M23 (R25) are guard mutants
+files_changed: measure/tracks/primary_v2_look_20261020/test-strategy.md (the fix-round part and the amendment note); measure/runs/primary_v2_look_20261020/strategy-s6fix1a-f655deb7.log (new)
+plan_updates: none. The plan file is not owned by this role.
+known_failures: none. The 5 RED rows fail by design at HEAD, as the Red log records.
+handoff: the orchestrator captures the amendment base right after this strategy commit lands, before the Green role starts. It runs `git rev-parse HEAD` once and gives that value to the Green role as `role_base_sha` and to the re-run gates as `MEASURE_PHASE_BASE_SHA`. The Green role edits four files: `dashboard/lib/document-wrapper/chibi-quest-styles.ts`, `dashboard/templates/primary_template.html`, `dashboard/lib/preface-loader.ts`, and `dashboard/app/api/projects/[projectId]/compile/route.ts`. The loader may gain a new exported function that takes the series name and the CEFR level, and the route calls it. `getPrefaceByCefrLevel(cefrLevel)` stays for every other caller. The Green role uses `TMPDIR=/home/daniebo/.cache/tmp` for every heavy build and every Vitest run, keeps `TMPDIR=/tmp` for the Ghostscript step, shows each mutant M16 to M27 failing, and reports which change removed the D1 orphan. The Note for Green in the strategy holds the full text. The delivered file stays held, with no date.
+dispositions: none
+END_MEASURE_AGENT_RESULT

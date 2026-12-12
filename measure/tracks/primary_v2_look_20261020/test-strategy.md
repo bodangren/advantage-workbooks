@@ -884,27 +884,30 @@ Skip Review A, Review B, Review C, the separate adversarial round, and the brows
 
 *Added on 2026-12-12, after the S6 part above. This part covers fix round 1 of the reopened phase. It supersedes the D1 and D2 statements of the part above.*
 
-**Risk classification: high.** The round edits the shared print-kit CSS and the preface loader. A wrong CSS rule drops the hero, cuts the QR box, or moves the answer key. A wrong loader rule prints the Origins preface in a Quest book, or removes a preface that a book has today. The classic golden files must stay byte-identical. The CSS change reaches the monorepo print kit through the PM, so the blast radius crosses into another repository. The delivery file stays held, and no date, no spend, and no order follow from this round.
+**Risk classification: high.** The round edits the shared print-kit CSS and the preface loader. A wrong CSS rule drops the hero, cuts the QR box, or moves the answer key. A wrong loader rule prints the Origins preface in a Quest book, or removes a preface that a book has today. The classic golden files must stay byte-identical. The CSS change reaches the monorepo print kit through the PM, so the blast radius crosses into another repository. The delivery file stays held, and no date, no spend, and no order follow from this round. Amendment 1 keeps the class high. The route change adds a second changed contract, so D2 rises from medium to high.
 
 The two fixes carry different classes.
 
 | Fix | Class | Reason |
 |---|---|---|
 | D1, the step 3 header and QR box orphan | high | The rule sits in the print kit of every chibi-quest book. A wrong rule drops a hero or moves an answer key. |
-| D2, the preface by series | medium | The loader holds one text per series. The change picks a text. A wrong pick shows a wrong preface page. |
+| D2, the preface by series | high | The loader holds one text per series. The route now passes the series name. The change picks a text and touches a route. A wrong pick shows a wrong preface page. |
 
-**phase_base_sha capture point (fix round 1).** Two bases exist and they never mix.
+**phase_base_sha capture point (fix round 1).** Three bases exist and they never mix.
 
 1. The S6 phase base stays `981eba3a`, the value in `plan.md`. It does not change in this round.
-2. The fix-round base is the HEAD right after this strategy commit lands. The commit has the subject `measure(strategy): primary v2 look phase S6 fix round 1 (track_id: primary_v2_look_20261020)`. The orchestrator runs `git rev-parse HEAD` once, right after that commit lands, and sets the fix-round base to that value. The Green role uses that value as its `role_base_sha` and writes it into its run log.
+2. The fix-round base is the HEAD right after the fix-round strategy commit landed. The orchestrator captured it then, and the Red role used it. The Red log records that value as `fix_round_base_sha`.
+3. The amendment base is the HEAD right after the amendment 1 strategy commit lands. That commit has the subject `measure(strategy): primary v2 look S6 fix round 1 amendment 1 (track_id: primary_v2_look_20261020)`. The orchestrator runs `git rev-parse HEAD` once, right after that commit lands. The Green role uses that value as its `role_base_sha` and writes it into its run log. The re-run gates read that value from `MEASURE_PHASE_BASE_SHA`.
 
-Do not use `0b0ff816` from the role brief. That commit is the role base and it predates this strategy. No Red file, no Green change, no build, and no gate run starts before the capture.
+The orchestrator captures the amendment base before the Green role starts. No Green change, no build, and no gate run starts before that capture. No SHA of an earlier commit stands in for the amendment base.
+
+Do not use `0b0ff816` from the role brief. That commit is the role base and it predates this strategy.
 
 ### Owned scope
 
 - The new Red file `dashboard/__tests__/quest-5-fix-r1.test.ts`.
 - One changed row in the existing file `dashboard/__tests__/quest-5-project.test.ts`: row R11 changes its allowed path set. The S6 part states R11 in that file, so the change stays inside the strategy.
-- Green edits: `dashboard/lib/document-wrapper/chibi-quest-styles.ts`, `dashboard/templates/primary_template.html`, and `dashboard/lib/preface-loader.ts`. The compile route changes only if the loader cannot express the rule. A route change needs a new strategy part first.
+- Green edits four files: `dashboard/lib/document-wrapper/chibi-quest-styles.ts`, `dashboard/templates/primary_template.html`, `dashboard/lib/preface-loader.ts`, and `dashboard/app/api/projects/[projectId]/compile/route.ts`. The route change is decided by amendment 1. Decision D-S6-2 needs the series name where the preface is chosen, and the route holds it. Green may add a new exported function in the loader that takes the series name and the CEFR level. The route calls that function. The old function `getPrefaceByCefrLevel(cefrLevel)` stays and keeps its behavior for every other caller, so row R27 stays.
 - The rebuild of the Quest 5 book PDF, the PDF/X-1a file, and the 14 lesson PDFs.
 - The run log under `measure/runs/primary_v2_look_20261020/`.
 
@@ -936,6 +939,12 @@ The series of the book comes from `project.json` `seriesName`. The rule holds fo
 
 `getPrefaceByCefrLevel(cefrLevel)` keeps its present behavior for its other callers. The new selection sits beside it. The compile route calls the new selection with the CEFR level and the series name. The print book path calls the compile route, so both paths take one decision.
 
+The preface is chosen in the compile route, at `dashboard/app/api/projects/[projectId]/compile/route.ts` line 188. The route reads the series name at line 169. The rule needs the series name at that place, so the route passes it. The function `getPrefaceByCefrLevel(cefrLevel)` takes only the CEFR level, so it cannot express the rule.
+
+Green may add a new exported function in `dashboard/lib/preface-loader.ts`. The new function takes the series name and the CEFR level. The compile route calls the new function. The old function `getPrefaceByCefrLevel(cefrLevel)` stays, and it keeps its behavior for every other caller. Row R27 pins that.
+
+The print book path calls the compile route at `dashboard/scripts/print/make-book-pdf.ts` line 53. It therefore takes the same decision. Row R28 pins that.
+
 A book that holds a preface today keeps that preface. A book with no `project.json` gets the fallback series name 'Reading Advantage', which matches no preface series, so it prints no preface.
 
 ### Top risks
@@ -949,6 +958,7 @@ A book that holds a preface today keeps that preface. A book with no `project.js
 7. The loader change breaks another caller. R27 and the existing `preface-loader.test.ts` guard it.
 8. The compile route and the print book path choose different prefaces. R28 and S6-V15 guard it.
 9. The delivery file at the delivery path is stale after the rebuild. S6-V13 guards it.
+10. The route change changes the preface of every book that the route serves. R24, R25, R26, and R28 guard it.
 
 ### Red rows for `dashboard/__tests__/quest-5-fix-r1.test.ts`
 
@@ -956,16 +966,16 @@ The file holds 10 rows. It reads no content package, no Thai, and no image. Ever
 
 The Red role runs the Thai filter `measure/runs/primary_v2_look_20261020/proof-s5/thai-filter.py` as its first command that touches a file with Thai content. No fixture holds Thai.
 
-RED rows fail before Green and pass after Green. PIN rows pass before Green and after Green.
+RED rows fail before Green and pass after Green. PIN rows pass before Green and after Green. The RED rows of this round are R20, R23, R24, R26, and R28 (5 rows). The PIN rows are R21, R22, R25, R27, and R29 (5 rows). The Red run at HEAD exits 1 with 5 failed, 17 passed, and 0 skipped.
 
 | ID | Row | State | Falsification condition | Mutant |
 |---|---|---|---|---|
 | R20 | The chibi-quest CSS holds a scoped keep rule that binds the step 3 header and the QR box to the content that follows. The test uses the S5 method of `chibi-quest-picture-keep.test.ts` (`scopedBlocks`, `scopedRule`, `scopedKeepRule`) and the CSSOM method of `chibi-quest-print-sizes.test.ts` (`rules()`, `winningProperty()`). The rule sits under `.look-chibi-quest`. It declares `break-after: avoid` for the step 3 header and for the QR box, or it wraps the header, the QR box, and the hero row in one keep container. The test names the exact selector or the exact container class. | RED | The scoped rule is missing, sits outside the `.look-chibi-quest` scope, or declares `break-after: auto`. | M16: remove the scoped `break-after: avoid` from the step 3 header. M17: set the step 3 header rule to `break-after: auto`. M18: move the keep rule out of the `.look-chibi-quest` scope. |
-| R21 | No keep rule sits on the hero wrappers. The scoped CSS must not declare `break-inside: avoid` or `page-break-inside: avoid` on `.article-image-area` or `.article-image-box` inside `.look-chibi-quest`. The test reads the scoped blocks of both selectors, as `chibi-quest-picture-keep.test.ts` reads them today. | RED | Either wrapper holds a keep declaration in the chibi-quest scope. | M19: add `break-inside: avoid` to `.look-chibi-quest .chibi-hero-row .article-image-area`. |
+| R21 | No keep rule sits on the hero wrappers. The scoped CSS must not declare `break-inside: avoid` or `page-break-inside: avoid` on `.article-image-area` or `.article-image-box` inside `.look-chibi-quest`. The test reads the scoped blocks of both selectors, as `chibi-quest-picture-keep.test.ts` reads them today. The row reads the chibi-quest CSS file only. It passes at HEAD and must pass after Green. | PIN | Either wrapper holds a keep declaration in the chibi-quest scope. | M19: add `break-inside: avoid` to `.look-chibi-quest .chibi-hero-row .article-image-area`. |
 | R22 | The classic golden lesson stays byte-identical. The test builds `lessonDocument` for the origins-3.2 golden record in four variants, the default look, `look: 'classic'`, `answerKey: false`, and both, and compares each with the committed file, as `chibi-quest-picture-keep.test.ts` does today. | PIN | One byte of either golden file differs. | M20: change one classic rule that the golden lesson reads. |
 | R23 | The 5 lessons keep the step 3 header with the hero. The test renders one lesson page set for lessons 4, 8, 9, 13, and 14, one Chrome call for each lesson, into a temp folder outside the repository, and reads the PDF text layer and the PDF image list. The step 3 page holds 'First Reading', the hero page holds the first image of that lesson, and the paragraph 1 start page holds the first paragraph. The row passes when one page holds the step 3 header and that page is the hero page or the paragraph 1 page. The method is the method of P17 in `measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py`. The row runs under the heavy-run wrapper. | RED | One of the 5 lessons holds the step 3 header on a page of its own, or the header sits on two pages. | M21: set the bottom margin of the step 3 header to 60px. The orphan returns on the 5 lessons and R20 still passes. |
 | R24 | The Quest 5 project prints no preface. The test sets `WORKBOOKS_ROOT` to a temp root, writes a project folder with `seriesName` 'Quest', `levelNumber` '5', `cefrLevel` 'A1', `type` 'primary', and one lesson file, then calls the compile route `GET` as `compile-route.test.ts` calls it. The response HTML holds no `section-preface`. | RED | The response HTML holds a `section-preface` section. | M22: remove the series check from the new selection. |
-| R25 | An Origins book with the A1 level keeps the Origins preface. The same fixture method writes a project folder with `seriesName` 'Origins', `cefrLevel` 'A1', and one lesson file. The response HTML holds one `section-preface` section and the Origins preface text. The test asserts the series word in the preface title and never prints the preface body. | RED | The response HTML holds no preface section, or the text belongs to another series. | M23: give the A1 key the Quest text. |
+| R25 | An Origins book with the A1 level keeps the Origins preface. The same fixture method writes a project folder with `seriesName` 'Origins', `cefrLevel` 'A1', and one lesson file. The response HTML holds one `section-preface` section and the Origins preface text. The test asserts the series word in the preface title and never prints the preface body. The current loader answers the Origins case with the A1 level. The row passes at HEAD and must pass after Green. | PIN | The response HTML holds no preface section, or the text belongs to another series. | M23: give the A1 key the Quest text. |
 | R26 | The preface prints only when the series matches. The test runs one fixture per case below and counts the `section-preface` sections in each response HTML. The cases are: Origins with A1 gives the Origins text; Quest with A2 gives the Quest text; Adventure with B1 gives the Adventure text; Hero with B2 gives the Hero text; Legend with C1 gives the Legend text; Quest with A1 gives no preface; Origins with B1 gives no preface; Adventure with A2 gives no preface; a project with no `project.json` gives no preface. | RED | One case gives the wrong count or the wrong series word. | M24: let every key serve every series. |
 | R27 | `getPrefaceByCefrLevel` keeps its behavior for the other callers. The test asserts the same facts that `dashboard/__tests__/preface-loader.test.ts` asserts today: A1 gives the Origins title, A2 gives the Quest title, B1 gives the Adventure title, B2 gives the Hero title, C1 gives the Legend title, 'PRE-A1' gives the A1 text, 'A0' gives null, an empty string gives null, and 'a1' gives the A1 text. The existing test file stays green and changes in this round. | PIN | One of the nine facts differs, or the existing test file fails. | M25: return null for 'PRE-A1'. |
 | R28 | The print book path and the compile route take one preface decision. The test reads `dashboard/scripts/print/make-book-pdf.ts` and asserts that it holds the compile route address and no direct call to `getPrefaceByCefrLevel`. It then calls the compile route for the Quest fixture of R24 and asserts 0 preface sections. | RED | The print script calls the loader itself, or the route HTML holds a preface section. | M26: read the preface in the print script from the loader. |
@@ -974,10 +984,20 @@ RED rows fail before Green and pass after Green. PIN rows pass before Green and 
 Notes for the Red role:
 
 - R20 names the exact selector or the exact container class. The row fails when the Green role picks a different shape, and the orchestrator then refreshes this strategy.
-- R21 keeps the P11 guard. A keep rule on the hero wrappers fails the row before the build, so the build never runs with a dropped hero.
+- R21 keeps the P11 guard. A keep rule on the hero wrappers fails the row before the build, so the build never runs with a dropped hero. R21 is a PIN guard now. It passes at HEAD and must pass after Green.
 - R23 runs under the heavy-run wrapper, one wrapper per command. The row renders 5 lesson PDFs. It does not build the 229-page book.
 - R24, R25, R26, and R28 write their fixture projects into a temp root. The repository stays clean.
+- R25 is a PIN guard now. The current loader answers the Origins case with the A1 level. The row passes at HEAD and must pass after Green.
 - The test file holds no Thai literal.
+- The Red run at HEAD exits 1 with 5 failed, 17 passed, and 0 skipped. The 5 failures are R20, R23, R24, R26, and R28. The 5 passing rows of the new file are R21, R22, R25, R27, and R29.
+
+### Note for Green
+
+A Red probe found that the hero keep rules of the classic `@media print` block reach a rendered chibi-quest document. The print block of `dashboard/templates/primary_template.html` sets `page-break-inside: avoid` and `break-inside: avoid` on `.article-image-area` (lines 1320 to 1326) and on `.article-image-box` (lines 1328 to 1331). Those rules sit outside the `.look-chibi-quest` scope, so they apply to the chibi-quest book too.
+
+If the R20 rule alone does not remove the orphan in R23, Green may also neutralise those hero keep rules inside the chibi scope. Green must never add a keep rule on `.article-image-area` or on `.article-image-box` in the chibi scope. Row R21 pins that, because it is the S5 P11 guard.
+
+Green reports which change was needed. The report names the rule that changed and the row that proved it.
 
 ### The changed row in `dashboard/__tests__/quest-5-project.test.ts`
 
@@ -985,20 +1005,20 @@ Row R11 changes in this round. The other rows stay as they are.
 
 | ID | Row | State | Falsification condition | Mutant |
 |---|---|---|---|---|
-| R11 | The print kit files stay untouched, except for the named files of this round. The test lists the files that `git diff --name-only <fix-round base>..HEAD` reports. No file under `dashboard/templates`, `dashboard/lib/document-wrapper`, `dashboard/lib/styles*`, `dashboard/lib/icons*`, `dashboard/lib/print-fonts*`, or `dashboard/assets/print-fonts` appears, except these 3 files: `dashboard/lib/document-wrapper/chibi-quest-styles.ts`, `dashboard/templates/primary_template.html`, and `dashboard/lib/preface-loader.ts`. The base comes from the env var `MEASURE_PHASE_BASE_SHA`, which holds the fix-round base for this round. When that variable is empty, the row compares the working tree with HEAD. | PIN | The diff lists any file under those paths other than the 3 named files. | M27: change one line of `dashboard/lib/document-wrapper/styles.ts`. |
+| R11 | The print kit files stay untouched, except for the named files of this round. The test lists the files that `git diff --name-only <fix-round base>..HEAD` reports. No file under `dashboard/templates`, `dashboard/lib/document-wrapper`, `dashboard/lib/styles*`, `dashboard/lib/icons*`, `dashboard/lib/print-fonts*`, or `dashboard/assets/print-fonts` appears, except these 4 files: `dashboard/lib/document-wrapper/chibi-quest-styles.ts`, `dashboard/templates/primary_template.html`, `dashboard/lib/preface-loader.ts`, and `dashboard/app/api/projects/[projectId]/compile/route.ts`. The route sits outside the protected path list, so the row passes on the route change. The fourth name states the whole Green scope of this round. The base comes from the env var `MEASURE_PHASE_BASE_SHA`, which holds the amendment base for this round. When that variable is empty, the row compares the working tree with HEAD. | PIN | The diff lists any file under those paths other than the 4 named files. | M27: change one line of `dashboard/lib/document-wrapper/styles.ts`. |
 
 Rows R01 to R10 and R12 stay as the S6 part states them. Row R10 keeps the classic projects byte-equal to HEAD. Row R12 keeps the Thai proof.
 
 ### Mutant set for Green
 
-The Green role shows each mutant below failing, and names the row that caught it and the exit code.
+The Green role shows each mutant below failing, and names the row that caught it and the exit code. The mutants M16 to M27 stay as they are. M19 and M23 are guard mutants, because R21 and R25 pass at HEAD.
 
 - M16, M17, and M18 fail R20.
-- M19 fails R21.
+- M19 fails R21. This mutant is a guard mutant.
 - M20 fails R22.
 - M21 fails R23.
 - M22 fails R24.
-- M23 fails R25.
+- M23 fails R25. This mutant is a guard mutant.
 - M24 fails R26.
 - M25 fails R27.
 - M26 fails R28.
@@ -1006,15 +1026,15 @@ The Green role shows each mutant below failing, and names the row that caught it
 
 ### Gates after Green
 
-The Green role rebuilds the artifacts first. The build commands run under the heavy-run wrapper, one wrapper per command.
+The Green role rebuilds the artifacts first. The build commands run under the heavy-run wrapper, one wrapper per command. Every heavy build and every Vitest run sets `TMPDIR=/home/daniebo/.cache/tmp`, because the PM order sends them to that path. The Ghostscript step keeps `TMPDIR=/tmp`, because the helper `ghostscriptEnv()` in `dashboard/lib/print/pdfx.ts` sets that path for the Ghostscript process.
 
 ```
-cd dashboard && npx tsx scripts/print/make-book-pdf.ts quest-5-a1 --out <folder>/quest-5-a1.pdf
-cd dashboard && npx tsx scripts/print/make-pdfx.ts <folder>/quest-5-a1.pdf --out ~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf --keep-fonts
-cd dashboard && npx tsx scripts/print/make-lesson-pdfs.ts quest-5 --out <folder>
+cd dashboard && TMPDIR=/home/daniebo/.cache/tmp npx tsx scripts/print/make-book-pdf.ts quest-5-a1 --out <folder>/quest-5-a1.pdf
+cd dashboard && TMPDIR=/home/daniebo/.cache/tmp npx tsx scripts/print/make-pdfx.ts <folder>/quest-5-a1.pdf --out ~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf --keep-fonts
+cd dashboard && TMPDIR=/home/daniebo/.cache/tmp npx tsx scripts/print/make-lesson-pdfs.ts quest-5 --out <folder>
 ```
 
-Then the gates run again, each by name, with the exit code recorded.
+Then the gates run again, each by name, with the exit code recorded. The re-run gates read the amendment base from `MEASURE_PHASE_BASE_SHA`.
 
 | ID | Gate | Pass condition | Falsification condition |
 |---|---|---|---|
@@ -1060,8 +1080,8 @@ Rows R20, R21, R22, R27, and R29 are artifact tests. They read a file, a CSS str
 
 - `dashboard/lib/document-wrapper/chibi-quest-styles.ts` is the file of the D1 fix. The classic wrapper never calls `getChibiQuestStyles()`. The scoped rule stays inside `.look-chibi-quest`. R20 and R21 guard both.
 - `dashboard/templates/primary_template.html` is the second D1 site. A change there reaches the classic output. R22 and the classic diff guard it.
-- `dashboard/lib/preface-loader.ts` gains the series rule. `getPrefaceByCefrLevel` keeps its contract. R27 guards it. The existing `dashboard/__tests__/preface-loader.test.ts` changes in no way.
-- The compile route reads the preface through the new selection. That call is a changed contract. R24, R25, R26, and R28 guard it.
+- `dashboard/lib/preface-loader.ts` gains the series rule in a new exported function. The new function takes the series name and the CEFR level. `getPrefaceByCefrLevel` keeps its contract and its nine facts. R27 guards it. The existing `dashboard/__tests__/preface-loader.test.ts` changes in no way.
+- `dashboard/app/api/projects/[projectId]/compile/route.ts` reads the preface through the new function and passes the series name. That call is a changed contract. R24, R25, R26, and R28 guard it. The route sits outside the protected path list of R11, so the row passes. The fourth name of the allowed set states the whole Green scope.
 - The print book path calls the compile route, so it takes the same decision. S6-V15 counts the preface sections in the built book HTML.
 - `PRINT_BOOKS` in `dashboard/lib/print/book-lessons.ts` stays as it is. The key `quest-5` stays.
 - The preface decision changes the printed book of every project whose series matches no preface series. The books of the 5 shipped editions hold no preface today, so their output stays the same.
@@ -1071,7 +1091,7 @@ Rows R20, R21, R22, R27, and R29 are artifact tests. They read a file, a CSS str
 
 `PROJECT_TESTS` keeps its exclude of `__tests__/storytime-unit2-sound-stage.test.ts`. The three earlier failures stay as recorded earlier failures: `__tests__/constants.test.ts` 'includes Adventures 1.0 as a primary workbook option', and `__tests__/origins-thai-support.test.ts` cases origins-2-a0 and origins-3.1-a0. Do not fix those tests in this round. Any other failure fails the gate.
 
-The new file `dashboard/__tests__/quest-5-fix-r1.test.ts` joins the suite. Its row R23 renders 5 lesson PDFs, so the suite run needs the heavy-run wrapper and one TMPDIR. Run the full suite in ONE run. Do not split it.
+The new file `dashboard/__tests__/quest-5-fix-r1.test.ts` joins the suite. Its row R23 renders 5 lesson PDFs, so the suite run needs the heavy-run wrapper and one TMPDIR. The suite runs with `TMPDIR=/home/daniebo/.cache/tmp`. Run the full suite in ONE run. Do not split it.
 
 ### Review gate applicability
 
@@ -1099,7 +1119,7 @@ A1 and A8 are retired. A2 to A10 are active. A11 is reserved and has no definiti
 |---|---|---|
 | A2, consent-blind publish gate | Not applicable. The round publishes nothing, writes no database row, and holds the file. S6-V13 checks that the right file sits at the delivery path. S6-V14 checks that nothing was spent or released. | A spend record, a publish record, or a file at the delivery path that the manifest does not name fails S6-V13 or S6-V14. |
 | A3, digit-only as a labeled count | The counts are exact list lengths and exact page numbers. The page count comes from the labeled `Pages:` field of `pdfinfo`. The preface count is a count of the string `section-preface` in the book HTML. No bare digit regex is used. | A date or a year passes a bare digit regex. The labeled parse of `Pages:` fails on a wrong count. |
-| A4, vacuous-pass on nothing-done | R23 asserts that 5 lesson PDFs were read before the page rows. R26 asserts that 9 fixture responses were read before the count rows. R20 asserts that the CSS holds the scoped rule before the keep rows. | An empty render set passes the page rule. The length assertion fails. |
+| A4, vacuous-pass on nothing-done | R23 asserts that 5 lesson PDFs were read before the page rows. R26 asserts that 9 fixture responses were read before the count rows. R20 asserts that the CSS holds the scoped rule before the keep rows. R21 reads the chibi-quest CSS file and R25 reads a response with a counted preface, so neither row passes on nothing. | An empty render set passes the page rule. The length assertion fails. |
 | A5, false-claim text versus test reality | The log holds the real exit code of RED_TEST_COMMAND, GREEN_TEST_COMMAND, PROJECT_LINT, PROJECT_CHECKS, PROJECT_TESTS, and every gate S6-V01 to S6-V15. The words 'all checks pass' are written only when all of them exit 0. | Red exits 0 before Green, or a recorded non-zero exit carries a pass claim. The claim is false. |
 | A6, registry-note overstatement | The delivery line stays 'held, no date'. No 'print-ready' claim stands before the gates pass. The page count of the book is written as a measured value, not as a promise. | A 'print-ready' or 'resolved' claim while a gate fails is false. |
 | A7, over-broad filter swallowing real hits | The Thai filter uses the class U+0E00 to U+0E7F. The preface rows match on the exact string `section-preface` and on the series word of a title. No filter drops a line for an English word. | A filter that drops a line holding 'never' hides a Thai line. The count still finds it. |
@@ -1108,9 +1128,9 @@ A1 and A8 are retired. A2 to A10 are active. A11 is reserved and has no definiti
 
 ### Handoff to the orchestrator
 
-1. Capture the fix-round base right after this strategy commit lands, before Red starts. The S6 phase base stays `981eba3a`.
-2. Assign the Red role on `dashboard/__tests__/quest-5-fix-r1.test.ts` and the one changed row R11 in `dashboard/__tests__/quest-5-project.test.ts`, on a `ra-quota pick red` route. The Red role writes the file and runs RED_TEST_COMMAND.
-3. Assign the Green role on a `ra-quota pick green` route from another family. The Green role edits the three named files, shows each mutant M16 to M27 failing, and runs GREEN_TEST_COMMAND, PROJECT_LINT, and PROJECT_CHECKS.
+1. Capture the amendment base right after the amendment 1 strategy commit lands, before the Green role starts. The orchestrator runs `git rev-parse HEAD` once, right after that commit lands. The Green role takes that value as its `role_base_sha`, and the re-run gates take it as `MEASURE_PHASE_BASE_SHA`. The S6 phase base stays `981eba3a`.
+2. The Red role ran already. Its result sits in `measure/runs/primary_v2_look_20261020/mid-red-s6fix1-9b30cdef.log`: 5 failed, 17 passed, 0 skipped. The Red file and the changed row R11 stay as they are.
+3. Assign the Green role on a `ra-quota pick green` route from another family. The Green role edits the four named files, shows each mutant M16 to M27 failing, and runs GREEN_TEST_COMMAND, PROJECT_LINT, and PROJECT_CHECKS. The Green role reports which change was needed for the D1 orphan, as the Note for Green asks.
 4. Assign the rebuild and the gates S6-V01 to S6-V09 and S6-V11 to S6-V15 to one role, in the order of the table. The driver rewrites `measure/runs/primary_v2_look_20261020/s6-manifest.txt` with the new digests and the new page count.
 5. Assign Review A on one pass, on a route from a family other than the Red family and the Green family.
 6. Assign the phase acceptance on a route outside the Red family and outside the Review A family.
@@ -1127,4 +1147,17 @@ PROJECT_CHECKS='set -o pipefail; cd dashboard && npx tsc --noEmit'
 PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run --exclude __tests__/storytime-unit2-sound-stage.test.ts'
 ```
 
+Every command above runs with `TMPDIR=/home/daniebo/.cache/tmp`, inside ONE heavy-run wrapper. The Ghostscript step keeps `TMPDIR=/tmp`.
+
 Skip Review B, the separate adversarial round, the UX review as a new round, and the browser review, for the reasons above. Do not fix the three recorded `PROJECT_TESTS` failures. Do not stage the files of other tracks under `measure/runs/`. No push, no amend, and no reset.
+
+### Amendment 1, 2026-12-13
+
+This amendment changes four points of the fix-round part. Every row keeps its falsification condition.
+
+1. **The allowed path set of row R11 gains a fourth file.** Decision D-S6-2 needs the series name at the place where the preface is chosen. The function `getPrefaceByCefrLevel(cefrLevel)` takes only the CEFR level, so it cannot express the rule. The compile route holds the series name, so the route passes it. The print book path calls the compile route, so it takes the same decision. That path is row R28. The allowed set is now exactly these four files: `dashboard/lib/document-wrapper/chibi-quest-styles.ts`, `dashboard/templates/primary_template.html`, `dashboard/lib/preface-loader.ts`, and `dashboard/app/api/projects/[projectId]/compile/route.ts`. Green may add a new exported function in the loader that takes the series name and the CEFR level. The route calls that function. The old function `getPrefaceByCefrLevel(cefrLevel)` stays, and it keeps its behavior for every other caller, so row R27 stays.
+2. **Row marks.** The Red run at HEAD shows R21 and R25 passing. R21 reads the chibi-quest CSS file only. R25 counts a preface in the response of the Origins case with the A1 level, which the current loader answers. Both rows are PIN guards now. Each must pass before Green and after Green. The RED rows of the round are R20, R23, R24, R26, and R28 (5 rows). The Red result: 5 failed, 17 passed, 0 skipped. The mutants M16 to M27 stay as they are. M19 (R21) and M23 (R25) are guard mutants.
+3. **One NOTE for Green.** A Red probe found that the hero keep rules of the classic `@media print` block reach a rendered chibi-quest document. If the R20 rule alone does not remove the orphan in R23, Green may also neutralise those hero keep rules inside the chibi scope. Green must never add a keep rule on `.article-image-area` or on `.article-image-box` in the chibi scope. Row R21 pins that, because it is the S5 P11 guard. Green reports which change was needed. The Note for Green above holds the full text.
+4. **TMPDIR.** The heavy builds and the Vitest runs use `TMPDIR=/home/daniebo/.cache/tmp`. The Ghostscript step keeps `TMPDIR=/tmp`. The Red run used `/tmp`. That value changes in this round.
+
+The capture point of the amendment base sits in the section 'phase_base_sha capture point (fix round 1)', point 3.
