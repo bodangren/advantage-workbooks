@@ -136,7 +136,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 - [~] **Track: Primary injector: write lesson packages into the live and cutover Primary databases, and verify them (task C10).** *(Created: 2026-10-01)*
   *Link: [./tracks/primary_injector_20261001/](./tracks/primary_injector_20261001/)*
-  *Status: Phase 5 accepted 2026-12-08 at 7b0e9477 (dry runs and local rehearsal of the 550 packages pass). Phase 6: Daniel approved the Thai of all 550 packages (Tasks 6.4, 6.5b, 6.6b, 6.7b, and 6.8b). Next: the real-copy rehearsal and the first real write with the old-row deletions. No role writes to production.*
+  *Status: levels 5 to 9 (550 packages) written to production primary_v2, verified, published and tags.json exported (level 9 published 2026-12-12, 88b4da0e); Phase 10 deletion script reviewed (round 3 PASS) and rehearsed on a fresh copy (Task 10.5); the real deletion, Task 10.6, waits for Daniel's deletion Task cmU5X2FZd3RTby1uWXFUVw (deferred:deletion)*
   *E12 real write: no write (decision 2026-11-27); C10 verified 248 of 250*
 
 - [~] **Track: Science Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-05)* *(Reopened: 2026-12-07)*
@@ -146,7 +146,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 - [~] **Track: Math Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-07)*
   *Link: [./tracks/math_p3_book1_lessons_2_14_20261207/](./tracks/math_p3_book1_lessons_2_14_20261207/)*
-  *Status: all 13 lessons written, printed and content reviewed; the review pass and the reprint after the title fix are closed; final acceptance next; the archive waits for the publication Task R2hqbW5pYmI1YUxKRU52Sw (the card's own rule, Daniel's gate)*
+  *Status: final acceptance passed at 3c2073fd (final-acceptance-3c2073fd.json); all 13 lessons written, printed and content reviewed; the archive waits for the publication Task R2hqbW5pYmI1YUxKRU52Sw (the card's own rule, Daniel's gate)*
   Math Advantage P3 Book 1: write lessons 2 to 14 in English. Each lesson is a package in the lesson 1 shape: the 12 Math steps in order, the same bilingual fields with the th field first and a [TH: hint] marker in every th, an answer reference for every graded item, and three placeholder pictures with a forge_brief and no paid generation. Each lesson takes the next P3 indicator in the strand order of the Mastery release math-th-primary-20261205-r01, and its node tags come only from the real snapshot. The Math renderer already prints the v2 look, so this card changes no renderer file. Each lesson passes its package check, compiles to its own PDF/X-1a, and gets one look check over every page, plus one content review in its phase. The Thai text is not written here: the Thai slots stay marked, and the Thai fill is Daniel's own later task. The real lesson packages, the topic list, the ordered indicator list, the slot lists and the PDFs stay outside the public repository. Nothing is published and no push happens.
 
 - [x] **Track: Publisher Font Package**: Package dashboard compile-output fonts for publisher handoff. *(Completed: 2026-05-06)*
