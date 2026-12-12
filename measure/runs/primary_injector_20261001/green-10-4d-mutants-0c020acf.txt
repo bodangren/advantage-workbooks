@@ -1,0 +1,35 @@
+# Green mutant check (Phase 10, Task 10.4d, track primary_injector_20261001)
+# role_base_sha: 0c020acf496165c2aae3d0ccdddfd2d92a9ed352 (HEAD at the mutant runs)
+# date: 2026-12-12
+#
+# Each mutant reverts one finding fix on a scratch copy OUTSIDE the repo
+# (/tmp/opencode/mut10d/dashboard, deleted after the runs, never committed).
+# The repo script never held a mutant. Each run uses the heavy-run wrapper:
+# HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /tmp/opencode/mut10d/dashboard && CI=true npx vitest run __tests__/delete-new-articles.test.ts -t '<row>'"
+#
+# M-F14: owner pin reverted (`"article_id" = $2` to `"article_id" IS NOT NULL` in deleteAllowedRows).
+# R7 keeps a question that moves to an untargeted published keeper: FAIL (1 failed, 25 skipped). The moved question leaves the keeper.
+#
+# M-F15: delete-time answer check removed (`if (answers)` to `if (false)`).
+# R8 keeps a question that gains a student answer just before the first DELETE: FAIL (1 failed, 25 skipped). The answered MCQ is deleted.
+#
+# M-F16: in-transaction recheck removed and the stale package exclusion feeds the predicate.
+# R9 keeps the rows when a package appears or the map row goes: FAIL (1 failed, 25 skipped). The late-packaged target loses its MCQ.
+#
+# M-F17: cross-group keep/target check disabled (`keeps.has(id) && false`).
+# R10 refuses a manifest with repeated membership: FAIL (1 failed, 25 skipped). The CLI connects to the database.
+#
+# M-F18: shared-union answer match reverted to the pre-fix state (single-owner last-wins lookup plus no delete-time answer check).
+# R11 keeps an MCQ and a short-answer row that share one question UUID: FAIL (1 failed, 25 skipped). One article loses its row.
+# Defense in depth, verified on the same scratch copy: lookup-only revert (first-wins) still passes R11, and predicate-only removal still passes R11 (the recheck refuses both articles). Each level protects this row alone. Both levels reverted reproduces the pre-fix deletion.
+#
+# M-F19: row-level link protection removed at both levels (linkRefusals returns empty; the referencing-row DELETE predicates disabled).
+# R12 keeps a keeper row that a CASCADE key from a target class points at: FAIL (1 failed, 25 skipped). The target MCQ and the keeper short-answer row are deleted.
+#
+# M-F20: approval check without trim-first (`value === ''`, `value.startsWith('--')`).
+# R13 refuses a whitespace-prefixed or single-dash approval token: FAIL (1 failed, 25 skipped). Both tokens pass validation and rows are deleted.
+#
+# M-F21: malformed package-UUID throws removed (a present non-string articleId is skipped silently).
+# R14 refuses a package whose article id is a non-string value: FAIL (1 failed, 25 skipped). The target MCQ is deleted.
+#
+# Result: 8 mutants, each fails its named row R7 to R14. 0 mutants remain in the repo. The scratch copy is deleted.
