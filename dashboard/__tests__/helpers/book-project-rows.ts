@@ -64,6 +64,18 @@ export const S9_PRINT_BOOK_KEYS = S9_PROJECT_FOLDERS.map((folder) => folder.repl
 /** The commit that closed phase S6. Row S9-R11 compares the print kit against it. */
 export const S6_CLOSE_KIT_SHA = 'ca3c598b22e197c51dde06a0880cf755e9fc4d07';
 
+/**
+ * The kit files that the S9 fix round 1 may change (decision D-S9-5): the badge rules of the
+ * chibi-quest look. Row S9-R11 checks that every other kit file keeps its bytes.
+ */
+export const S9_FIX_ROUND_1_KIT_FILES = ['dashboard/lib/document-wrapper/chibi-quest-styles.ts'];
+
+/**
+ * The badge line rule of row S9-R11: every line that the fix round 1 changes in a kit file
+ * names a badge. A change to any other rule of the kit fails the row.
+ */
+export const S9_FIX_ROUND_1_LINE = /badge/i;
+
 /** The print kit paths that row S9-R11 guards (the six kit paths of S6 R11). */
 export const PRINT_KIT_PATHS = [
   'dashboard/templates',
@@ -372,13 +384,24 @@ export function describeBookProject(config: BookConfig): void {
       }
     });
 
-    it('S9-R11: the print kit stays unchanged from the S6 close', () => {
+    it('S9-R11: the print kit keeps its bytes, except the badge rules of the S9 fix round 1', () => {
       expect(() => git(['cat-file', '-e', `${S6_CLOSE_KIT_SHA}^{commit}`])).not.toThrow();
       for (const file of PRINT_KIT_FILES) {
         expect(fs.existsSync(path.join(REPO, file))).toBe(true);
       }
       const changed = lineList(git(['diff', '--name-only', S6_CLOSE_KIT_SHA, '--', ...PRINT_KIT_PATHS, ...PRINT_KIT_FILES]));
-      expect(changed.length).toBe(0);
+      for (const file of changed) {
+        expect(S9_FIX_ROUND_1_KIT_FILES).toContain(file);
+      }
+      for (const file of S9_FIX_ROUND_1_KIT_FILES) {
+        const diff = git(['diff', '--unified=0', S6_CLOSE_KIT_SHA, '--', file]);
+        const lines = diff
+          .split('\n')
+          .filter((line) => (line.startsWith('+') || line.startsWith('-')) && !line.startsWith('+++') && !line.startsWith('---'));
+        for (const line of lines) {
+          expect(S9_FIX_ROUND_1_LINE.test(line), `Kit line: ${line}`).toBe(true);
+        }
+      }
     });
 
     it('S9-R12: the test file, the helper, and the Red log hold no Thai character', () => {
@@ -424,9 +447,11 @@ export function describeBookProject(config: BookConfig): void {
       expect(missing.length).toBe(0);
     });
 
-    it('S9-R15: the helper stays pinned to one commit and no uncommitted edit', () => {
+    it('S9-R15: the helper stays pinned to two commits and no uncommitted edit', () => {
       const commits = lineList(git(['log', '--format=%H', '--', HELPER_PATH]));
-      expect(commits.length, `Helper commits: ${commits.length}`).toBeLessThanOrEqual(1);
+      // The first commit wrote the rows. The second commit updated rows R11 and R15 for the
+      // S9 fix round 1. No third commit may change the shared rows.
+      expect(commits.length, `Helper commits: ${commits.length}`).toBeLessThanOrEqual(2);
       let exit = 0;
       try {
         execFileSync('git', ['diff', '--quiet', 'HEAD', '--', HELPER_PATH], { cwd: REPO });
