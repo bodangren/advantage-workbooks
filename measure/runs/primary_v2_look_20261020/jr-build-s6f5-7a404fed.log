@@ -1,0 +1,58 @@
+Build session log: task S6.F5 (Thai lines), track primary_v2_look_20261020
+Date: 2026-12-13. Base HEAD: 7a404fed. Route: Claude. This log holds no Thai text.
+
+Inputs
+- Book: ~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf, 227 pages, sha256 b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0.
+- Flagged list: ~/.cache/s6-look-r2/non-package-strings.json, sha256 31a37bdd7bbead28628e226fa54f0b00cc0745fa6d143116912c25c5a41779f8.
+- Packages: content/primary/quest-5/l01.json to l14.json (14 files).
+
+Step 1: Thai strings that are not from a package
+- The flagged list holds 5353 text nodes, 2931 in a package, 351 distinct not in a package, 1 distinct with Thai.
+- The 1 Thai string is the heading "Full Article Translation (Thai / <Thai word for Thai language>)". It prints 14 times.
+- Pages: 17, 32, 46, 61, 76, 90, 104, 119, 134, 148, 162, 176, 191, 206 (one in each lesson 1 to 14).
+- Source: dashboard/templates/primary_template.html line 1556 (the only line with Thai in that template).
+- The heading is not in any of the 14 packages. A copy of the template sits in the app print kit:
+  ../reading-advantage-monorepo/packages/domain/src/primary-books/print/kit.generated.ts line 7 (generated template, not a lesson package, not an app screen string).
+- Distinct Thai strings in the 14 packages: 651.
+- PDF cross-check (pdftotext, Thai counted, never printed):
+  - Thai characters in the PDF text: 18649.
+  - Thai text runs in the PDF text: 7611 (runs of Thai characters, split at any other character).
+  - Runs found in the Thai of the 14 packages: 7597.
+  - Runs not found in the packages: 14, all the same run, one on each of the 14 pages above.
+  - Single-character runs not in the package characters: 0.
+  - Runs not found and not in the flagged list: 0. The flagged list and the PDF agree.
+- Count of Thai lines not yet live (not in the packages): 1.
+
+Step 2: handoff page
+- Folder: /home/daniebo/Desktop/handoff/quest-5-thai-lines-2026-12-13/
+- Quest-5-thai-lines.md   sha256 7023aa34ea9635d0b7810ff74a552b2225b69bbbeda66bf3c938418e3121c95d
+- Quest-5-thai-lines.pdf  sha256 c18cdd0c3f805aab71d2955f1e021cb6f7d8dc96713234d4820828cac52d56a6 (1 page, A4, Noto Sans Thai, no missing glyphs in the PNG render)
+- README.txt              sha256 ab0793d8bd4aee337b5ce948b683972894b7b7def32e133527bab74fac4e9fbb
+- The PDF came from Chrome headless through heavy-run.sh (HEAVY_MIN_AVAIL_MB=1500, HEAVY_PREFLIGHT_WAIT_S=5400).
+- Not uploaded to Drive. The PM does the upload.
+
+Step 3: second list (English strings not from a package that name another series or level)
+- Searched the 351 distinct non-package strings and the full PDF text for: Origins, Adventure, A0, A2, B1, B2, Pre-A1, "Level 1" to "Level 9" other than Level 5, Quest 1 to 4 and 6 to 9, Starters (Cambridge), Movers, Flyers.
+- Result: none.
+- The level strings that print are correct for this book: "Level 5", "CEFR A1", "Quest 5", "Level A1" (pages 1 and 227), "Primary Advantage • Quest 5 • A1" (page header of each lesson).
+- The word "Starters" prints only in "Sentence Starters" (28 times, lesson pages). It does not name a series.
+
+Thai count of this log: 0 (checked with a Thai character count over the file before the commit).
+
+MEASURE_AGENT_RESULT
+role: build
+run_id: 10745
+status: done
+track: primary_v2_look_20261020
+phase: Phase S6
+task: S6.F5 (Thai lines)
+base_sha: 7a404fed
+counts: distinct Thai lines in the book not in the packages = 1 (14 prints); Thai strings in the 14 packages = 651; Thai runs in the PDF = 7611, found in packages = 7597, not found = 14 (same line)
+source_of_the_one_line: dashboard/templates/primary_template.html:1556
+handoff: /home/daniebo/Desktop/handoff/quest-5-thai-lines-2026-12-13/
+sha256: Quest-5-thai-lines.md 7023aa34ea9635d0b7810ff74a552b2225b69bbbeda66bf3c938418e3121c95d; Quest-5-thai-lines.pdf c18cdd0c3f805aab71d2955f1e021cb6f7d8dc96713234d4820828cac52d56a6; README.txt ab0793d8bd4aee337b5ce948b683972894b7b7def32e133527bab74fac4e9fbb
+second_list: none
+thai_count_of_this_log: 0
+files_changed: this log; measure/tracks/primary_v2_look_20261020/plan.md (task S6.F5)
+facts_changed: none
+END_MEASURE_AGENT_RESULT
