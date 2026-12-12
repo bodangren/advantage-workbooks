@@ -142,7 +142,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 - [~] **Track: v2 workbook look: the Chibi Quest look of the new app and its step names for the Primary levels 5–9 books; Quest 5 printer file on hold, no date (strategy v1.18).** *(Created: 2026-10-20)*
   *Link: [./tracks/primary_v2_look_20261020/](./tracks/primary_v2_look_20261020/)*
-  *Status: Phase S6 (the Quest 5 printer file) closed 2026-12-13; the interior file is held with the cover print Task QW5LZGtvVFZGalFhVW5VSQ (no date); Phase S9 (the other 10 interiors) in progress, Quest 6.1 first; S7 waits for the monorepo session through the PM*
+  *Status: Phase S6 (the Quest 5 printer file) closed 2026-12-13; the interior file is held with the cover print Task QW5LZGtvVFZGalFhVW5VSQ (no date); Phase S9 (the other 10 interiors) in progress, Quest 6.1 done and Quest 6.2 in fix round 1 (the badge fit, Green 160dc453); the Quest 6.2 table of contents blocker (13 of 14 entries) waits for the fix round 2 strategy; S7 waits for the monorepo session through the PM*
 
 - [~] **Track: Science Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-05)* *(Reopened: 2026-12-07)*
   *Link: [./tracks/science_p3_book1_lessons_2_14_20261205/](./tracks/science_p3_book1_lessons_2_14_20261205/)*
