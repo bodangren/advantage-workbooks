@@ -1,0 +1,431 @@
+import { describe, it, expect } from 'vitest';
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+import { NextRequest } from 'next/server';
+import { GET } from '@/app/api/projects/[projectId]/compile/route';
+import { getPrefaceByCefrLevel } from '@/lib/preface-loader';
+import { getChibiQuestStyles } from '../lib/document-wrapper/chibi-quest-styles';
+import { lessonDocument, type PrintExport } from '../lib/print/print-export';
+import { bookLessons } from '../lib/print/book-lessons';
+import { localPictures } from '../lib/print/lesson-pdf';
+import { downloadPictures, renderPagedPdf, run } from '../lib/print/render';
+
+// Track primary_v2_look_20261020, phase S6 fix round 1: the D1 fix (the step 3 header and
+// the QR box print alone at the foot of a page) and the D2 fix (a preface text prints only
+// when the series of the book matches the series of the preface). The rows R20 to R29 come
+// from test-strategy.md, part "Phase S6: fix round 1".
+//
+// The file reads no Thai: the preface text is only counted, never printed, and every
+// assertion prints English words, counts, page numbers, or digests. The fixtures live in a
+// temp root outside the repository. The lesson PDFs of row R23 render in a temp folder
+// outside the repository.
+
+const REPO = path.resolve(process.cwd(), '..');
+const CONTENT = path.join(REPO, 'content', 'primary');
+const CACHE = path.join(os.homedir(), '.cache', 'workbooks-print', 'images');
+const RED_LOG = 'measure/runs/primary_v2_look_20261020/mid-red-s6fix1-9b30cdef.log';
+const TEST_FILE = 'dashboard/__tests__/quest-5-fix-r1.test.ts';
+const PRINT_BOOK_SCRIPT = path.join(process.cwd(), 'scripts', 'print', 'make-book-pdf.ts');
+
+/** The two scoped selectors of the D1 fix. The rule names them exactly. */
+const STEP3_HEADER = '.look-chibi-quest .read-article-step .section-header';
+const STEP3_QR = '.look-chibi-quest .read-article-step .qr-box';
+
+/** The hero wrappers. A keep rule on them drops the hero picture (the P11 trap). */
+const HERO_WRAPPERS = ['.article-image-area', '.article-image-box'];
+
+/** The lessons that lose the step 3 header today: 4, 8, 9, 13, and 14. */
+const ORPHAN_LESSONS = [4, 8, 9, 13, 14];
+
+/** The step 3 header of the printed lesson. */
+const STEP3_MARKER = 'First Reading';
+
+/** The series word of every preface text. Each text holds only its own word. */
+const PREFACE_SERIES = ['Origins', 'Quest', 'Adventure', 'Hero', 'Legend'];
+
+/** The Thai block, U+0E00 to U+0E7F. The source holds no Thai character. */
+const THAI_BLOCK = /[\u0E00-\u0E7F]/;
+
+/** Every declaration block of the selector in the CSS text. */
+function scopedBlocks(css: string, selector: string): string[] {
+  const bodies: string[] = [];
+  let from = 0;
+  for (;;) {
+    const at = css.indexOf(selector, from);
+    if (at < 0) return bodies;
+    const open = css.indexOf('{', at + selector.length);
+    if (open < 0) return bodies;
+    const close = css.indexOf('}', open + 1);
+    if (close < 0) return bodies;
+    bodies.push(css.slice(open + 1, close));
+    from = close + 1;
+  }
+}
+
+/** True when the CSS holds the selector in one rule block that declares every listed property. */
+function scopedRule(css: string, selector: string, declarations: RegExp[]): boolean {
+  for (const body of scopedBlocks(css, selector)) {
+    if (declarations.every((declaration) => declaration.test(body))) return true;
+  }
+  return false;
+}
+
+/** Parse active rules after removing comments; CSSOM keeps property names separate. */
+function rules(css: string): CSSStyleRule[] {
+  const style = document.createElement('style');
+  style.textContent = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  document.head.appendChild(style);
+  try {
+    if (!style.sheet) throw new Error('The CSS parser produced no sheet.');
+    return Array.from(style.sheet.cssRules).filter(
+      (rule): rule is CSSStyleRule => 'selectorText' in rule,
+    );
+  } finally {
+    style.remove();
+  }
+}
+
+/** Resolve exact-selector declarations by importance and then source order. */
+function winningProperty(css: string, selector: string, property: string): string {
+  let value = '';
+  let important = false;
+  for (const rule of rules(css)) {
+    if (!rule.selectorText.split(',').some((part) => part.trim() === selector)) continue;
+    const next = rule.style.getPropertyValue(property).trim();
+    if (!next) continue;
+    const nextImportant = rule.style.getPropertyPriority(property) === 'important';
+    if (important && !nextImportant) continue;
+    value = next;
+    important = nextImportant;
+  }
+  return value;
+}
+
+/** The chibi-quest rules that name a hero wrapper and hold a keep declaration. */
+function heroWrapperKeepRules(css: string): string[] {
+  return rules(css)
+    .filter((rule) => rule.selectorText.includes('.look-chibi-quest'))
+    .filter((rule) => HERO_WRAPPERS.some((wrapper) => rule.selectorText.includes(wrapper)))
+    .filter((rule) => {
+      const inside = rule.style.getPropertyValue('break-inside').trim();
+      const legacy = rule.style.getPropertyValue('page-break-inside').trim();
+      return inside === 'avoid' || legacy === 'avoid';
+    })
+    .map((rule) => rule.selectorText);
+}
+
+/** The text of one page without any whitespace. */
+function flat(text: string): string {
+  return text.replace(/\s+/g, '');
+}
+
+/** The page texts of a PDF, one entry per page. */
+function pdfPages(pdf: string): string[] {
+  const pages = run('pdftotext', ['-layout', pdf, '-']).split('\f');
+  while (pages.length > 1 && pages[pages.length - 1].trim() === '') pages.pop();
+  return pages;
+}
+
+/** The pages that hold an image, in document order. */
+function pdfImagePages(pdf: string): number[] {
+  const rows = run('pdfimages', ['-list', pdf])
+    .split('\n')
+    .map((line) => line.match(/^\s*(\d+)\s+\d+\s+image\s/))
+    .filter((match): match is RegExpMatchArray => match !== null)
+    .map((match) => Number(match[1]));
+  return rows;
+}
+
+/** The first words of paragraph 1 of a lesson, without any whitespace. */
+function paragraphStart(lesson: { article_paragraphs?: { number?: number; text?: string }[] }): string {
+  const first = lesson.article_paragraphs?.[0]?.text || '';
+  return flat(first.split(/\s+/).slice(0, 6).join(' '));
+}
+
+/** A lesson for the compile route fixtures. The lesson holds no Thai. */
+const FIXTURE_LESSON = {
+  lesson_title: 'First',
+  lesson_number: 'Lesson 1',
+  level_name: 'Level 5',
+  cefr_level: 'CEFR A1',
+  article_type: 'fiction',
+  genre: 'Animals',
+  vocabulary: [{ word: 'dog', phonetic: '', definition: 'An animal.' }],
+  article_paragraphs: [{ number: 1, text: 'This is a dog.' }],
+  comprehension_questions: [{ number: 1, question: 'What is it?', options: ['A dog', 'A cat'] }],
+  writing_prompt: 'Write about a dog.',
+  mc_answers: [{ number: 1, letter: 'a', text: 'A dog' }],
+};
+
+/** Writes a project folder with one lesson file into a temp root. */
+function writeFixture(root: string, projectId: string, meta: Record<string, string> | null): void {
+  const dir = path.join(root, 'primary', projectId);
+  fs.mkdirSync(dir, { recursive: true });
+  if (meta) fs.writeFileSync(path.join(dir, 'project.json'), JSON.stringify(meta));
+  fs.writeFileSync(path.join(dir, '01-First _workbook.json'), JSON.stringify(FIXTURE_LESSON));
+}
+
+/** The response HTML of the compile route, with the given temp root. */
+async function compileHtml(root: string, projectId: string): Promise<string> {
+  const saved = process.env.WORKBOOKS_ROOT;
+  process.env.WORKBOOKS_ROOT = root;
+  try {
+    const res = await GET(new NextRequest(`http://localhost/api/projects/${projectId}/compile`), {
+      params: Promise.resolve({ projectId }),
+    });
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as { html: string };
+    return data.html;
+  } finally {
+    if (saved === undefined) delete process.env.WORKBOOKS_ROOT;
+    else process.env.WORKBOOKS_ROOT = saved;
+  }
+}
+
+/** The number of preface sections in a response HTML. */
+function prefaceCount(html: string): number {
+  return (html.match(/<div class="section-preface">/g) || []).length;
+}
+
+/** The HTML of the preface section, from its div to the next section div. */
+function prefaceHtml(html: string): string {
+  const at = html.indexOf('<div class="section-preface">');
+  if (at < 0) return '';
+  const next = html.indexOf('<div class="section-', at + 10);
+  return next < 0 ? html.slice(at) : html.slice(at, next);
+}
+
+/** The series words that the preface section holds. */
+function seriesWords(html: string): string[] {
+  const block = prefaceHtml(html);
+  return PREFACE_SERIES.filter((word) => block.includes(word));
+}
+
+describe('S6 fix round 1 (phase S6, track primary_v2_look_20261020)', () => {
+  it('R20: the chibi-quest CSS keeps the step 3 header and the QR box with the content that follows', () => {
+    const css = getChibiQuestStyles();
+    expect(scopedBlocks(css, STEP3_HEADER).length).toBeGreaterThan(0);
+    expect(scopedBlocks(css, STEP3_QR).length).toBeGreaterThan(0);
+    expect(scopedRule(css, STEP3_HEADER, [/break-after\s*:\s*avoid/])).toBe(true);
+    expect(scopedRule(css, STEP3_QR, [/break-after\s*:\s*avoid/])).toBe(true);
+    expect(winningProperty(css, STEP3_HEADER, 'break-after')).toBe('avoid');
+    expect(winningProperty(css, STEP3_QR, 'break-after')).toBe('avoid');
+    expect(winningProperty(css, STEP3_HEADER, 'break-after')).not.toBe('auto');
+    expect(winningProperty(css, STEP3_QR, 'break-after')).not.toBe('auto');
+  });
+
+  it('R21: no keep rule sits on the hero wrappers in the chibi-quest scope', () => {
+    const css = getChibiQuestStyles();
+    expect(heroWrapperKeepRules(css)).toEqual([]);
+    for (const wrapper of HERO_WRAPPERS) {
+      for (const body of scopedBlocks(css, `.look-chibi-quest ${wrapper}`)) {
+        expect(body).not.toMatch(/break-inside\s*:\s*avoid/);
+        expect(body).not.toMatch(/page-break-inside\s*:\s*avoid/);
+      }
+    }
+  });
+
+  it('R22: the classic golden lesson stays byte-identical', async () => {
+    const golden = path.join(CONTENT, 'origins-3.2', 'print', 'golden');
+    const record = JSON.parse(
+      fs.readFileSync(path.join(CONTENT, 'origins-3.2', 'print', 'p05.json'), 'utf8'),
+    ) as PrintExport;
+    const withKey = fs.readFileSync(path.join(golden, 'lesson-05.html'), 'utf8');
+    const noKey = fs.readFileSync(path.join(golden, 'lesson-05-no-key.html'), 'utf8');
+    expect(
+      await lessonDocument(record.lesson, record.lessonNumber, record.seriesName, record.seriesLevel),
+    ).toBe(withKey);
+    expect(
+      await lessonDocument(record.lesson, record.lessonNumber, record.seriesName, record.seriesLevel, {
+        look: 'classic',
+      }),
+    ).toBe(withKey);
+    expect(
+      await lessonDocument(record.lesson, record.lessonNumber, record.seriesName, record.seriesLevel, {
+        answerKey: false,
+      }),
+    ).toBe(noKey);
+    expect(
+      await lessonDocument(record.lesson, record.lessonNumber, record.seriesName, record.seriesLevel, {
+        answerKey: false,
+        look: 'classic',
+      }),
+    ).toBe(noKey);
+  });
+
+  it('R23: the step 3 header shares its page with the hero or with paragraph 1 in the 5 lessons', async () => {
+    const { chromium } = await import('@playwright/test');
+    const pagedSrc = fs.readFileSync(
+      path.join(process.cwd(), 'node_modules', 'pagedjs', 'dist', 'paged.polyfill.js'),
+      'utf8',
+    );
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'quest5-fix-r1-'));
+    const saved = process.env.WORKBOOKS_ROOT;
+    process.env.WORKBOOKS_ROOT = REPO;
+    const browser = await chromium.launch({ channel: 'chrome' });
+    try {
+      const { name, level, look, lessons } = await bookLessons('quest-5', CONTENT);
+      expect(lessons.length).toBe(14);
+      const rendered: number[] = [];
+      for (const number of ORPHAN_LESSONS) {
+        const entry = lessons.find((item) => item.number === number);
+        expect(entry).toBeDefined();
+        if (!entry) continue;
+        const doc = await lessonDocument(entry.lesson, number, name, level, { look });
+        const local = localPictures(
+          doc.replace(/<script src="https:\/\/unpkg[^>]*><\/script>/, ''),
+          CACHE,
+          CONTENT,
+        );
+        await downloadPictures(local.downloads);
+        const htmlFile = path.join(out, `lesson-${number}.html`);
+        fs.writeFileSync(htmlFile, local.html);
+        const pdfFile = path.join(out, `lesson-${number}.pdf`);
+        await renderPagedPdf(browser, htmlFile, pdfFile, pagedSrc);
+        rendered.push(number);
+
+        const pages = pdfPages(pdfFile);
+        const flats = pages.map(flat);
+        const step3 = flats
+          .map((text, index) => (text.includes(flat(STEP3_MARKER)) ? index + 1 : 0))
+          .filter((page) => page > 0);
+        const images = pdfImagePages(pdfFile);
+        const hero = images.length > 0 ? images[0] : 0;
+        const start = paragraphStart(entry.lesson as unknown as { article_paragraphs?: { number?: number; text?: string }[] });
+        const withStart = flats
+          .map((text, index) => (start && text.includes(start) ? index + 1 : 0))
+          .filter((page) => page > 0);
+        // A4: the row reads the rendered PDF before it reads any page rule.
+        expect(rendered.length, 'the lesson PDFs read so far').toBe(ORPHAN_LESSONS.indexOf(number) + 1);
+        expect(pages.length, `lesson ${number}: the pages of the PDF`).toBeGreaterThan(0);
+        expect(step3.length, `lesson ${number}: the pages that hold the step 3 header`).toBe(1);
+        expect(hero, `lesson ${number}: the page of the first image`).toBeGreaterThan(0);
+        expect(
+          step3.length === 1 && (step3[0] === hero || withStart.includes(step3[0])),
+          `lesson ${number}: step 3 page ${step3.join(',')}, hero page ${hero}, paragraph 1 pages ${withStart.join(',')}`,
+        ).toBe(true);
+      }
+      expect(rendered.length).toBe(ORPHAN_LESSONS.length);
+    } finally {
+      await browser.close();
+      fs.rmSync(out, { recursive: true, force: true });
+      if (saved === undefined) delete process.env.WORKBOOKS_ROOT;
+      else process.env.WORKBOOKS_ROOT = saved;
+    }
+  }, 900_000);
+
+  it('R24: the Quest 5 project prints no preface', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'quest5-preface-'));
+    try {
+      writeFixture(root, 'quest-5-a1', {
+        seriesName: 'Quest',
+        levelNumber: '5',
+        cefrLevel: 'A1',
+        type: 'primary',
+      });
+      const html = await compileHtml(root, 'quest-5-a1');
+      expect(prefaceCount(html)).toBe(0);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('R25: an Origins book with the A1 level keeps the Origins preface', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'quest5-preface-'));
+    try {
+      writeFixture(root, 'origins-1-a0', {
+        seriesName: 'Origins',
+        levelNumber: '1',
+        cefrLevel: 'A1',
+        type: 'primary',
+      });
+      const html = await compileHtml(root, 'origins-1-a0');
+      expect(prefaceCount(html)).toBe(1);
+      expect(seriesWords(html)).toEqual(['Origins']);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('R26: the preface prints only when the series matches', async () => {
+    const cases: { project: string; meta: Record<string, string> | null; count: number; words: string[] }[] = [
+      { project: 'case-origins-a1', meta: { seriesName: 'Origins', levelNumber: '1', cefrLevel: 'A1', type: 'primary' }, count: 1, words: ['Origins'] },
+      { project: 'case-quest-a2', meta: { seriesName: 'Quest', levelNumber: '4', cefrLevel: 'A2', type: 'primary' }, count: 1, words: ['Quest'] },
+      { project: 'case-adventure-b1', meta: { seriesName: 'Adventure', levelNumber: '7', cefrLevel: 'B1', type: 'primary' }, count: 1, words: ['Adventure'] },
+      { project: 'case-hero-b2', meta: { seriesName: 'Hero', levelNumber: '8', cefrLevel: 'B2', type: 'primary' }, count: 1, words: ['Hero'] },
+      { project: 'case-legend-c1', meta: { seriesName: 'Legend', levelNumber: '9', cefrLevel: 'C1', type: 'primary' }, count: 1, words: ['Legend'] },
+      { project: 'case-quest-a1', meta: { seriesName: 'Quest', levelNumber: '5', cefrLevel: 'A1', type: 'primary' }, count: 0, words: [] },
+      { project: 'case-origins-b1', meta: { seriesName: 'Origins', levelNumber: '2', cefrLevel: 'B1', type: 'primary' }, count: 0, words: [] },
+      { project: 'case-adventure-a2', meta: { seriesName: 'Adventure', levelNumber: '6', cefrLevel: 'A2', type: 'primary' }, count: 0, words: [] },
+      { project: 'case-no-project', meta: null, count: 0, words: [] },
+    ];
+    expect(cases.length).toBe(9);
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'quest5-preface-'));
+    try {
+      const responses: { project: string; html: string }[] = [];
+      for (const item of cases) {
+        writeFixture(root, item.project, item.meta);
+        responses.push({ project: item.project, html: await compileHtml(root, item.project) });
+      }
+      // A4: the row reads the 9 fixture responses before it reads any count row.
+      expect(responses.length, 'the fixture responses read').toBe(9);
+      for (const [index, response] of responses.entries()) {
+        const item = cases[index];
+        expect({ project: item.project, count: prefaceCount(response.html) }).toEqual({
+          project: item.project,
+          count: item.count,
+        });
+        expect({ project: item.project, words: seriesWords(response.html) }).toEqual({
+          project: item.project,
+          words: item.words,
+        });
+      }
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('R27: getPrefaceByCefrLevel keeps its behavior for the other callers', () => {
+    expect(getPrefaceByCefrLevel('A1')?.title).toContain('Origins');
+    expect(getPrefaceByCefrLevel('A2')?.title).toContain('Quest');
+    expect(getPrefaceByCefrLevel('B1')?.title).toContain('Adventure');
+    expect(getPrefaceByCefrLevel('B2')?.title).toContain('Hero');
+    expect(getPrefaceByCefrLevel('C1')?.title).toContain('Legend');
+    expect(getPrefaceByCefrLevel('PRE-A1')?.title).toContain('Origins');
+    expect(getPrefaceByCefrLevel('A0')).toBeNull();
+    expect(getPrefaceByCefrLevel('')).toBeNull();
+    expect(getPrefaceByCefrLevel('a1')?.title).toContain('Origins');
+    expect(getPrefaceByCefrLevel('a1')?.text).toBe(getPrefaceByCefrLevel('A1')?.text);
+  });
+
+  it('R28: the print book path and the compile route take one preface decision', async () => {
+    const script = fs.readFileSync(PRINT_BOOK_SCRIPT, 'utf8');
+    expect(script).toContain('api/projects/');
+    expect(script).toContain('/compile');
+    expect(script).not.toContain('getPrefaceByCefrLevel');
+    expect(script).not.toContain('preface-loader');
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'quest5-preface-'));
+    try {
+      writeFixture(root, 'quest-5-a1', {
+        seriesName: 'Quest',
+        levelNumber: '5',
+        cefrLevel: 'A1',
+        type: 'primary',
+      });
+      const html = await compileHtml(root, 'quest-5-a1');
+      expect(prefaceCount(html)).toBe(0);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('R29: the test file and the Red run log hold no Thai character', () => {
+    const testFile = path.join(REPO, TEST_FILE);
+    const logFile = path.join(REPO, RED_LOG);
+    expect(fs.existsSync(testFile)).toBe(true);
+    expect(fs.existsSync(logFile)).toBe(true);
+    expect((fs.readFileSync(testFile, 'utf8').match(THAI_BLOCK) || []).length).toBe(0);
+    expect((fs.readFileSync(logFile, 'utf8').match(THAI_BLOCK) || []).length).toBe(0);
+  });
+});

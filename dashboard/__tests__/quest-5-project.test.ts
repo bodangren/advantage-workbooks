@@ -43,6 +43,13 @@ const PRINT_KIT_PATHS = [
   'dashboard/assets/print-fonts',
 ];
 
+/** The print kit files that this round may change (decisions D-S6-3 and D-S6-2). */
+const ALLOWED_PRINT_KIT_FILES = [
+  'dashboard/lib/document-wrapper/chibi-quest-styles.ts',
+  'dashboard/templates/primary_template.html',
+  'dashboard/lib/preface-loader.ts',
+];
+
 /** The Thai block, U+0E00 to U+0E7F. The source holds no Thai character. */
 const THAI_BLOCK = /[\u0E00-\u0E7F]/;
 
@@ -220,14 +227,16 @@ describe('S6 Quest 5 project (phase S6, track primary_v2_look_20261020)', () => 
     expect(others.length).toBe(0);
   });
 
-  it('R11: the print kit files stay untouched', () => {
+  it('R11: the print kit files stay untouched, except for the named files of this round', () => {
     const base = (process.env.MEASURE_PHASE_BASE_SHA || '').trim();
     const names = (base === ''
       ? git(['diff', '--name-only', 'HEAD', '--'])
       : git(['diff', '--name-only', `${base}..HEAD`, '--']))
       .split('\n')
       .filter((line) => line.length > 0);
-    const kit = names.filter((file) => PRINT_KIT_PATHS.some((kitPath) => file.startsWith(kitPath)));
+    const kit = names
+      .filter((file) => PRINT_KIT_PATHS.some((kitPath) => file.startsWith(kitPath)))
+      .filter((file) => !ALLOWED_PRINT_KIT_FILES.includes(file));
     expect(kit.length).toBe(0);
   });
 

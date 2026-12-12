@@ -1,0 +1,116 @@
+measure red log: primary_v2_look_20261020 phase S6 fix round 1 (Quest 5 printer file)
+run_id: 10692
+role: Red
+track: primary_v2_look_20261020
+phase: S6 fix round 1
+role_base_sha: 9b30cdef5470aba10bcfa6bc448fa96636408b62
+phase_base_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+fix_round_base_sha: d23171bac1251fe7654e31962b4123caaba37b4d
+test_file: dashboard/__tests__/quest-5-fix-r1.test.ts (new, rows R20 to R29)
+changed_row_file: dashboard/__tests__/quest-5-project.test.ts (row R11 only)
+RED_TEST_COMMAND: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/quest-5-fix-r1.test.ts __tests__/quest-5-project.test.ts
+PROJECT_LINT: set -o pipefail; cd dashboard && npx eslint lib/document-wrapper/chibi-quest-styles.ts lib/preface-loader.ts __tests__/quest-5-fix-r1.test.ts __tests__/quest-5-project.test.ts --no-error-on-unmatched-pattern
+PROJECT_CHECKS: set -o pipefail; cd dashboard && npx tsc --noEmit
+TMPDIR: /tmp
+Heavy wrapper: HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+
+== Thai rule ==
+Thai filter: measure/runs/primary_v2_look_20261020/proof-s5/thai-filter.py drops every "th" key and every string with a char in U+0E00 to U+0E7F, then prints the proof line.
+First command that touched a content record: the filter on content/primary/origins-3.2/print/p05.json.
+Thai proof on content/primary/origins-3.2/print/p05.json: THAI_PROOF: 0 Thai characters in 1 filtered output files
+Thai proof on the 14 project lesson files primary/quest-5-a1/ (the files that row R23 renders): THAI_PROOF: 0 Thai characters in 15 filtered output files. The 14 files hold 16880 Thai characters in total, in the vocabulary glosses. The filter ran before the read.
+Thai proof on dashboard/__tests__/quest-5-fix-r1.test.ts: THAI_PROOF 0 Thai characters (the count of the class U+0E00 to U+0E7F)
+Thai proof on dashboard/__tests__/quest-5-project.test.ts: THAI_PROOF 0 Thai characters (the count of the class U+0E00 to U+0E7F)
+Thai proof on this log: THAI_PROOF 0 Thai characters (the count of the class U+0E00 to U+0E7F)
+Thai characters in the output of every test run: 0.
+The row R23 renders the real lesson files, because the printed page must hold the real content. The test reads the page text and the image list, and it prints only counts and page numbers. The row R22 reads the golden record content/primary/origins-3.2/print/p05.json, which the filter proved holds no Thai character.
+The test file holds no Thai literal. Every assertion prints counts, keys, numbers, page numbers, addresses, or digests.
+
+== Red run 1 (the RED_TEST_COMMAND, the first version of the test file) ==
+Exit code: 1
+Test Files  1 failed | 1 passed (2)
+Tests  5 failed | 17 passed (22)
+Skipped: 0
+Failing rows: R20, R23, R24, R26, R28
+Passing rows: R21, R22, R25, R27, R29, and R01 to R12 of dashboard/__tests__/quest-5-project.test.ts
+Thai characters in the run output: 0
+
+== Red run 2 (the RED_TEST_COMMAND, the final test file with the A4 length assertions) ==
+Exit code: 1
+Test Files  1 failed | 1 passed (2)
+Tests  5 failed | 17 passed (22)
+Skipped: 0
+Failing rows: R20, R23, R24, R26, R28
+Passing rows: R21, R22, R25, R27, R29, and R01 to R12 of dashboard/__tests__/quest-5-project.test.ts
+Thai characters in the run output: 0
+The failure reason of each failing row:
+R20 the scoped rule is missing. The rule of the step 3 header declares "margin-bottom: 4px" only, and the rule of the QR box declares "margin: 2px 0 4px; padding: 4px 8px" only. Neither declares break-after.
+R23 lesson 13 holds the step 3 header on page 3, the hero on page 4, and the start of paragraph 1 on page 4. The header is alone on its page. Lessons 4, 8, and 9 pass the same rule, and the run stops at lesson 13.
+R24 the response HTML of the Quest 5 fixture holds 1 preface section. The row expects 0.
+R26 the case case-quest-a1 holds 1 preface section. The row expects 0. The 5 cases before it pass.
+R28 the response HTML of the Quest 5 fixture holds 1 preface section. The row expects 0.
+
+== Lint and type check ==
+PROJECT_LINT exit 0
+PROJECT_CHECKS exit 0
+
+== Row to test name map ==
+describe: S6 fix round 1 (phase S6, track primary_v2_look_20261020)
+R20: R20: the chibi-quest CSS keeps the step 3 header and the QR box with the content that follows
+R21: R21: no keep rule sits on the hero wrappers in the chibi-quest scope
+R22: R22: the classic golden lesson stays byte-identical
+R23: R23: the step 3 header shares its page with the hero or with paragraph 1 in the 5 lessons
+R24: R24: the Quest 5 project prints no preface
+R25: R25: an Origins book with the A1 level keeps the Origins preface
+R26: R26: the preface prints only when the series matches
+R27: R27: getPrefaceByCefrLevel keeps its behavior for the other callers
+R28: R28: the print book path and the compile route take one preface decision
+R29: R29: the test file and the Red run log hold no Thai character
+The rows R01 to R12 stay in dashboard/__tests__/quest-5-project.test.ts. Only row R11 changed.
+
+== Row to result map and what each row expects from Green ==
+R20 RED, fails at HEAD: the scoped keep rule is missing. Green adds the rule under .look-chibi-quest for the selector .look-chibi-quest .read-article-step .section-header and for the selector .look-chibi-quest .read-article-step .qr-box, with break-after: avoid, or one keep container that holds the header, the QR box, and the hero row. A different shape fails the row, and the orchestrator refreshes the strategy.
+R21 passes at HEAD and must pass after Green: no rule under .look-chibi-quest declares break-inside: avoid or page-break-inside: avoid on .article-image-area or on .article-image-box. This is the P11 guard.
+R22 passes at HEAD and must pass after Green: the classic golden lesson stays byte-identical in the 4 variants.
+R23 RED, fails at HEAD on lesson 13: the step 3 header sits on a page of its own. Green moves the header with the hero row or with paragraph 1 in the 5 lessons 4, 8, 9, 13, and 14, and keeps the hero picture and the page map of lesson 1.
+R24 RED, fails at HEAD: the Quest 5 fixture holds 1 preface section. Green gives the Quest 5 book no preface, because the series Quest does not match the series Origins of the A1 text.
+R25 passes at HEAD: the A1 key already gives the Origins text, and the Origins fixture holds 1 preface section with the word Origins in it. The row guards the mutant M23, and it must pass after Green. The strategy marks the row RED, but the current loader already answers this case. The row stays as the strategy states.
+R26 RED, fails at HEAD on the 6th case: a preface prints only when the series of the book matches the series of the preface text. Green adds that rule for every key, and a book with no project.json keeps no preface.
+R27 passes at HEAD and must pass after Green: getPrefaceByCefrLevel keeps its 9 facts. The existing file dashboard/__tests__/preface-loader.test.ts changes in no way.
+R28 RED, fails at HEAD: the Quest 5 fixture holds 1 preface section. The print script holds the compile route address and no call to the loader, so both paths take one decision. Green keeps it.
+R29 passes at HEAD and must pass after Green: the test file and this log hold 0 Thai characters.
+
+== Mutant to row map (the Green role shows each mutant failing) ==
+M16 R20; M17 R20; M18 R20; M19 R21; M20 R22; M21 R23; M22 R24; M23 R25; M24 R26; M25 R27; M26 R28; M27 R11.
+
+== The changed row R11 ==
+The row reads the base from MEASURE_PHASE_BASE_SHA, which holds the fix-round base d23171bac1251fe7654e31962b4123caaba37b4d for this round. The diff of that base to HEAD holds no file under dashboard/templates, dashboard/lib/document-wrapper, dashboard/lib/styles, dashboard/lib/icons, dashboard/lib/print-fonts, or dashboard/assets/print-fonts. The 3 files that this round may change are dashboard/lib/document-wrapper/chibi-quest-styles.ts, dashboard/templates/primary_template.html, and dashboard/lib/preface-loader.ts. The row passes at HEAD and must pass after Green.
+
+== Notes for Green ==
+The 5 failing rows fail for the reason the strategy names: the D1 orphan and the D2 preface.
+The D1 site is the scoped step 3 rule of dashboard/lib/document-wrapper/chibi-quest-styles.ts. The rule of the step 3 header is at line 137, the rule of the QR box is at line 138, and the rule of the guided writing header at line 145 shows the shape of a keep rule in this file.
+The D2 site is dashboard/lib/preface-loader.ts. The compile route reads the preface at line 188 of dashboard/app/api/projects/[projectId]/compile/route.ts, and it reads the series name at line 169. The print script dashboard/scripts/print/make-book-pdf.ts calls the compile route at line 53, so both paths take one decision.
+A keep rule on .article-image-area or on .article-image-box drops the hero picture, and row R21 fails before the build runs.
+The row R23 renders the 5 lessons into a temp folder outside the repository, and it reads the page text and the image list with poppler. It holds no Thai in its output.
+The fixtures of R24, R25, R26, and R28 write into a temp WORKBOOKS_ROOT outside the repository, and the repository stays clean.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+run_id: 10692
+status: complete
+track: primary_v2_look_20261020
+phase: ## Phase S6: Quest 5 printer file
+baseline_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+role_base_sha: 9b30cdef5470aba10bcfa6bc448fa96636408b62
+fix_round_base_sha: d23171bac1251fe7654e31962b4123caaba37b4d
+commits: measure(red): phase S6 fix round 1 quest-5-fix-r1 tests (track_id: primary_v2_look_20261020) (this Red commit; the 40-character SHA is in the final reply)
+tests_run: RED_TEST_COMMAND exit 1 (22 tests: 5 failed, 17 passed, 0 skipped; the 5 failures are R20, R23, R24, R26, and R28); PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; the Thai count 0 on the test file, this log, and every run output
+row_map: R20 to R29 are the 10 it blocks of the describe S6 fix round 1; the full map is in the section Row to test name map above
+row_result_map: R20, R23, R24, R26, and R28 fail at HEAD; R21, R22, R25, R27, and R29 pass at HEAD; the full map is in the section Row to result map above
+mutant_map: M16 R20; M17 R20; M18 R20; M19 R21; M20 R22; M21 R23; M22 R24; M23 R25; M24 R26; M25 R27; M26 R28; M27 R11
+files_changed: dashboard/__tests__/quest-5-fix-r1.test.ts (new); dashboard/__tests__/quest-5-project.test.ts (row R11 only); measure/runs/primary_v2_look_20261020/mid-red-s6fix1-9b30cdef.log (new); measure/tracks/primary_v2_look_20261020/plan.md (the S6.F1 task set to [~], then to [x] with the commit SHA)
+plan_updates: the S6.F1 Red task set to [~] before the work; the [x] flip with the commit SHA is a second small commit; the S6.F2 Green task is set to [~] in that commit
+known_failures: the 5 RED rows R20, R23, R24, R26, and R28 fail as designed at HEAD; the D1 defect (the step 3 header and the QR box alone at the foot of a page) and the D2 defect (the Quest 5 book prints the Origins A1 preface); the rows R21 and R25 are marked RED in the strategy but pass at HEAD, because each states a guard that only a wrong Green change can break (M19 and M23)
+handoff: Green owns S6.F2 and edits only the 3 files of the decisions D-S6-3 and D-S6-2: dashboard/lib/document-wrapper/chibi-quest-styles.ts, dashboard/templates/primary_template.html, and dashboard/lib/preface-loader.ts. The keep rule for the step 3 header and the QR box sits under .look-chibi-quest, and no keep rule sits on .article-image-area or on .article-image-box. The loader gains a series rule beside getPrefaceByCefrLevel, which keeps its 9 facts, and the compile route calls the new selection with the CEFR level and the series name. Green shows each mutant M16 to M27 failing its row, then runs GREEN_TEST_COMMAND, PROJECT_LINT, and PROJECT_CHECKS. The rebuild and the gates S6-V01 to S6-V09 and S6-V11 to S6-V15 follow in the build role S6.F3. The delivered file stays held, with no date.
+dispositions: none
+END_MEASURE_AGENT_RESULT
