@@ -1,0 +1,58 @@
+Strategy, phase S9 (interiors of the other 10 Primary books), track primary_v2_look_20261020
+run_id: 10749
+role: measure-strategy
+route: claude-agent/sonnet#xhigh
+role_base_sha: ca3c598b22e197c51dde06a0880cf755e9fc4d07 (git rev-parse HEAD matched)
+Edited file: measure/tracks/primary_v2_look_20261020/test-strategy.md (appended the part "Phase S9: Interiors of the other 10 Primary books")
+
+== Input read ==
+- plan.md Phase S9 and Phase S6; test-strategy.md parts "Phase S6: Quest 5 printer file" and "Phase S6: fix round 1" (amendments 1 to 3).
+- dashboard/__tests__/quest-5-project.test.ts (rows R01 to R12), dashboard/lib/print/book-lessons.ts, dashboard/lib/look.ts, dashboard/lib/filesystem.ts (generateProjectId, listLessons), dashboard/lib/preface-loader.ts.
+- S6 run logs: jr-green-s6b-c558d894.log, jr-green-s6f3-d83c57fe.log, look-judge-s6-7a404fed.log.
+- The S6 driver: proof-s5/checks-s6.py, s6lib.py, s6-pipeline.sh, s6-checks-run.sh, s6-manifest.py, make-s6-thai-input.py.
+
+== Facts measured on 2026-12-13 ==
+- Package meta of the 10 books, read through a Thai-safe filter (English keys only; proved 0 Thai characters in the output):
+  each book has 14 packages, meta.number 1 to 14 with no gap, meta.key <key>/<n>, one cefrLevel value.
+  quest-6.1 A1+ (q6-1), quest-6.2 A1+ (q6-2), adventure-7.1 A2- (a7-1), adventure-7.2 A2- (a7-2), adventure-8.1 A2 (a8-1),
+  adventure-8.2 A2 (a8-2), adventure-8.3 A2 (a8-3), adventure-9.1 A2+ (a9-1), adventure-9.2 A2+ (a9-2), adventure-9.3 A2+ (a9-3).
+  The package meta holds no seriesName and no levelNumber; the field raLevel is 6, 7, 8, 9 and is not the level number (6.1 and so on).
+- primary/ holds 6 project folders; secondary/ holds origins-3.1-a1. No new folder name clashes.
+- The generator generateProjectId keeps the CEFR sign (quest-6.1-a1+); the shipped quest-4-a1 (cefrLevel A1-) drops it. Decision D-S9-1 for the orchestrator; the recommendation is to drop the sign.
+- Kit check: git diff --name-only 714893dc ca3c598b over the print kit paths and the five named kit files lists 0 files. S6_CLOSE_KIT_SHA is ca3c598b22e197c51dde06a0880cf755e9fc4d07.
+- Quest 5 delivered file sha256 b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0 (matches the plan).
+- print-ready holds a cover file for all 10 books and no interior file for them.
+- The 10 addresses https://primary.reading-advantage.com/b/<key>/1: each answered 307 to /th/b/<key>/1 (read-only GET, no cookie, first hop only).
+- The S5 proof folder holds quest5-l01.pdf and adventure92-l09.pdf (Adventure 9.2 lesson 9, not lesson 1; the brief said lesson 1).
+
+== Findings that shaped the part ==
+1. quest-5-project.test.ts row R10 reads git status of primary/ and lists any path outside primary/quest-5-a1/. A new uncommitted S9 folder fails it. Task S9.0a (a one-time Red change to the filter) fixes it.
+2. The S6 driver holds Quest 5 literals in about 40 places (checks-s6.py, s6lib.py, s6-pipeline.sh, s6-manifest.py, make-s6-thai-input.py). It already reads S6_GATES and S6_LOOK. Task S9.0b names the minimal change: one env name S6_BOOK with a table.
+3. make-lesson-pdfs.ts and export-print-data.ts build every registered book when they get no book argument. Every S9 command names its book.
+4. A one-file parametrised test would keep the aggregate suite red until the 10th book. The part chooses one file for each book plus one shared helper.
+5. A dotted levelNumber (6.1) and a signed CEFR value (A1+, A2-, A2+) pass through the title page, header strip, chips, and certificate for the first time. P10 gains a chip assertion.
+
+== Result ==
+Risk class: medium (data and one registry line for each book; no print kit change; every file held, no date).
+Rows: S9-R01 to S9-R16 (R01 to R10 and R12 restated; R11 stricter, empty allowed list; R13 registry, R14 media, R15 helper pinned, R16 preface). Red run expectation: 12 failed, 4 passed, 0 skipped.
+Gates: S9-V01 to S9-V15. Mutants: M1 to M14, M27, M31, M38, M40 to M49 (full set for Quest 6.1 and Adventure 7.1; a short set of 10 for the other 8 books).
+Review A, B, C, separate adversarial round, browser review: do not apply (reasons and one refresh trigger in the part). UX side: the look judge for each book.
+The phase_base_sha capture point: right after this strategy commit lands; no SHA embedded.
+Not run: no test, no build, no render ran in this role. The role edits the strategy and this log only.
+
+0 Thai characters. 0 database connection strings.
+
+MEASURE_AGENT_RESULT
+role: measure-strategy
+run_id: 10749
+status: done
+track: primary_v2_look_20261020
+phase: ## Phase S9: Interiors of the other 10 Primary books
+role_base_sha: ca3c598b22e197c51dde06a0880cf755e9fc4d07
+risk_class: medium
+files_changed: measure/tracks/primary_v2_look_20261020/test-strategy.md, measure/runs/primary_v2_look_20261020/strategy-s9-ca3c598b.log
+rows: S9-R01 to S9-R16
+gates: S9-V01 to S9-V15
+phase_base_sha_capture: right after this strategy commit lands, the orchestrator runs git rev-parse HEAD once. That value is the immutable phase_base_sha of S9 and the value of MEASURE_PHASE_BASE_SHA. No earlier SHA stands in for it.
+handoff: decide D-S9-1 (folder names, recommended: sign dropped) in plan.md; then assign S9.0a (Red, R10 of quest-5-project.test.ts), then the Red role of Quest 6.1 (helper plus quest-6.1-project.test.ts). The commit sha is in the final reply.
+END_MEASURE_AGENT_RESULT

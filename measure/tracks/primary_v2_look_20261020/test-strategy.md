@@ -1242,3 +1242,264 @@ The capture point of the amendment 2 base sits in the section 'phase_base_sha ca
 5. **Not decided.** Whether the split changes the Paged.js flow. The CSS says no: the class has no margin, padding, or border, and the hero row is a grid with `float: none`. Only the look judge can confirm it.
 
 The accepted red set of the Green gate does not change. The 7 red tests of `section-order-regression.test.ts` turn green in the re-pin commit.
+
+## Phase S9: Interiors of the other 10 Primary books
+
+*Added on 2026-12-13, after the S6 fix round 1 part. This part covers Phase S9 of the reopened track: Quest 6.1, Quest 6.2, Adventure 7.1, 7.2, 8.1, 8.2, 8.3, 9.1, 9.2, and 9.3. The part "Phase S6: Quest 5 printer file" and the part "Phase S6: fix round 1" are the template. This part says what stays the same and writes only what differs.*
+
+**Risk classification: medium.** S9 adds data and one registry key for each book: a project folder, one `PRINT_BOOKS` key, one test file, and held print files. S9 changes no print kit file, no template, no style, no loader, and no route. S9 spends no money, writes no database row, deploys nothing, and publishes nothing. Every file stays held with no date. The risk sits in the data of each book: a wrong project name, a wrong level or CEFR text, a wrong QR key, a missing picture, a wrong lesson order, or a printed file that is not the proved file. Each of these has a named row or gate below. The class rises to high if any role proposes a print kit change. Then the orchestrator refreshes this part before work goes on.
+
+**phase_base_sha capture point (S9).** The capture commit has the subject `measure(strategy): primary v2 look phase S9 (track_id: primary_v2_look_20261020)`. Immediately after that commit lands, the orchestrator runs `git rev-parse HEAD` once and sets `phase_base_sha` to that value. The value is immutable for S9. The orchestrator exports it as `MEASURE_PHASE_BASE_SHA` for every S9 role. Do not use `ca3c598b` from the role brief: that commit is the role base and it predates this strategy. If this part is refreshed, capture the base again after the newest S9 strategy commit. No Red file, no Green change, no build, and no gate run starts before the capture. S9 plans no amendment re-base, because S9 allows no print kit change. This section embeds no phase SHA.
+
+The kit baseline of row S9-R11 is a different value, and it is fixed: `S6_CLOSE_KIT_SHA` = `ca3c598b22e197c51dde06a0880cf755e9fc4d07`, the commit that closed S6. Measured on 2026-12-13: `git diff --name-only 714893dc ca3c598b` over the print kit paths and the five named kit files lists 0 files, so the kit at `714893dc` and at the S6 close is the same. The value is a past fact, not a phase base.
+
+### What stays the same as S6
+
+- Decision D-S6-1, set A: `seriesName` is the series word, `levelNumber` is a string, and the printed name is `seriesName` + ' ' + `levelNumber`.
+- The top risks 1 to 7 of the S6 part, the Thai filter `proof-s5/thai-filter.py` as the first command that touches a package, and the rule that no test file, log, or plan line holds a Thai character.
+- Rows R01 to R10 and R12 of the S6 part, restated for each book below as S9-R01 to S9-R10 and S9-R12.
+- Gates S6-V01 to S6-V15 as S9-V01 to S9-V15 with the names of the book.
+- The 14 lessons per book, the 13 printed steps, the 20 checks P1 to P20, the heavy-run wrapper (one wrapper per command, never nested), the TMPDIR rule (Chrome and Vitest `TMPDIR=/home/daniebo/.cache/tmp`, Ghostscript steps `TMPDIR=/tmp`), and the routing rule.
+- The fix-round code stays as it is: the keep container for the step 3 group, the series-matched preface, and the book name join. The S6 tests pin them.
+- No mocks. Chrome, Paged.js, Ghostscript, poppler, and the QR decoder are real.
+
+### What differs from S6
+
+1. **No print kit change.** Row S9-R11 is stricter than S6 R11. It allows no file. If a book needs a kit change, that is a new decision of the orchestrator.
+2. **The `Adventure` series word.** Six books print the series word `Adventure`. The step names, the keep container, and the template stay the same. The header strip reads `Primary Advantage • Adventure 7.1 • A2-`.
+3. **The CEFR text holds a sign.** The packages hold `A1+`, `A2-`, `A2`, and `A2+`. The project holds the package value exactly. The printed level text must hold the sign.
+4. **`levelNumber` is the dotted string of the folder** (`6.1`), and not the package field `raLevel` (`6`). A `levelNumber` of `6` prints `Quest 6`. Row S9-R03 and S9-R09 catch it.
+5. **Per-book test files and one shared helper.** See the section "Test files".
+6. **A one-time Red change in `quest-5-project.test.ts` row R10.** Its working-tree check lists any path under `primary/` outside `primary/quest-5-a1/`. A new project folder, uncommitted, fails it. See task S9.0.
+7. **The proof driver is hardcoded for Quest 5.** One Green task of the first book fixes it. See the section "The driver".
+8. **Fallback fonts.** The Adventure texts are longer and may hold characters that the Quest 5 text does not hold. A character outside the print fonts gives a fallback face or a tofu box. Gate S9-V05 and the look judge catch it.
+9. **The S5 proof covers two lessons only.** See gate S9-V09.
+
+### Decision D-S9-1 (orchestrator, before the first Red): the project folder name
+
+The folder name generator `generateProjectId` in `dashboard/lib/filesystem.ts` keeps the CEFR sign: it gives `quest-6.1-a1+`. The shipped folder `primary/quest-4-a1/` holds `cefrLevel` 'A1-', so the shipped practice drops the sign. The recommendation is to drop the sign: it avoids a `+` or a trailing `-` in a folder name, in a compile URL, and in a shell glob. The project holds the package CEFR value with its sign. The Red file holds the folder name in ONE constant, `PROJECT_ID`. The orchestrator writes the decision in `plan.md` before the first Red starts. If the orchestrator gives no answer, the recommended names stand.
+
+### The per-book table
+
+Facts measured on 2026-12-13 through the Thai filter (0 Thai characters in the output): each book has 14 packages `l01.json` to `l14.json`, `meta.number` 1 to 14 with no gap, `meta.key` `<key>/<n>`, and one `meta.cefrLevel` value. `primary/` holds 6 project folders today and `secondary/` holds `origins-3.1-a1`, so no new folder name clashes. The 10 addresses `https://primary.reading-advantage.com/b/<key>/1` each answered 307 to `https://primary.reading-advantage.com/th/b/<key>/1` (read-only GET, no cookie, first hop only).
+
+| # | Task | Package folder | Project folder | `seriesName` | `levelNumber` | `cefrLevel` | Lessons | `PRINT_BOOKS` key | QR key | Printed name | Delivery file (held) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | S9.1 | quest-6.1 | primary/quest-6.1-a1 | Quest | 6.1 | A1+ | 14 | quest-6.1 | q6-1 | Quest 6.1 | Primary-Advantage-Quest-6.1_PDFX-1a.pdf |
+| 2 | S9.2 | quest-6.2 | primary/quest-6.2-a1 | Quest | 6.2 | A1+ | 14 | quest-6.2 | q6-2 | Quest 6.2 | Primary-Advantage-Quest-6.2_PDFX-1a.pdf |
+| 3 | S9.3 | adventure-7.1 | primary/adventure-7.1-a2 | Adventure | 7.1 | A2- | 14 | adventure-7.1 | a7-1 | Adventure 7.1 | Primary-Advantage-Adventure-7.1_PDFX-1a.pdf |
+| 4 | S9.4 | adventure-7.2 | primary/adventure-7.2-a2 | Adventure | 7.2 | A2- | 14 | adventure-7.2 | a7-2 | Adventure 7.2 | Primary-Advantage-Adventure-7.2_PDFX-1a.pdf |
+| 5 | S9.5 | adventure-8.1 | primary/adventure-8.1-a2 | Adventure | 8.1 | A2 | 14 | adventure-8.1 | a8-1 | Adventure 8.1 | Primary-Advantage-Adventure-8.1_PDFX-1a.pdf |
+| 6 | S9.6 | adventure-8.2 | primary/adventure-8.2-a2 | Adventure | 8.2 | A2 | 14 | adventure-8.2 | a8-2 | Adventure 8.2 | Primary-Advantage-Adventure-8.2_PDFX-1a.pdf |
+| 7 | S9.7 | adventure-8.3 | primary/adventure-8.3-a2 | Adventure | 8.3 | A2 | 14 | adventure-8.3 | a8-3 | Adventure 8.3 | Primary-Advantage-Adventure-8.3_PDFX-1a.pdf |
+| 8 | S9.8 | adventure-9.1 | primary/adventure-9.1-a2 | Adventure | 9.1 | A2+ | 14 | adventure-9.1 | a9-1 | Adventure 9.1 | Primary-Advantage-Adventure-9.1_PDFX-1a.pdf |
+| 9 | S9.9 | adventure-9.2 | primary/adventure-9.2-a2 | Adventure | 9.2 | A2+ | 14 | adventure-9.2 | a9-2 | Adventure 9.2 | Primary-Advantage-Adventure-9.2_PDFX-1a.pdf |
+| 10 | S9.10 | adventure-9.3 | primary/adventure-9.3-a2 | Adventure | 9.3 | A2+ | 14 | adventure-9.3 | a9-3 | Adventure 9.3 | Primary-Advantage-Adventure-9.3_PDFX-1a.pdf |
+
+Common values: `type` 'primary', `look` 'chibi-quest', and no other key (5 keys, as `primary/quest-5-a1/project.json`). `article_url` of lesson n is `https://primary.reading-advantage.com/b/<QR key>/<n>`. The header strip reads `Primary Advantage • <Printed name> • <cefrLevel>`. The PDF title reads `Primary Advantage Workbook - <Printed name>`. A cover file `Primary-Advantage-<Printed name with hyphens>-Cover_PDFX-1a.pdf` already sits in `~/Desktop/print-ready/` for all 10 books. S9 never writes it.
+
+### Tasks before the first Red
+
+**S9.0a (Red, own commit, before the Quest 6.1 Red file).** Change row R10 in `dashboard/__tests__/quest-5-project.test.ts` only. The filter `others` ignores a path that starts with one of the 10 exact S9 folder prefixes (`primary/quest-6.1-a1/` and so on). No other line changes. Any other path under `primary/` still counts. The commit subject is `measure(red): phase S9 row R10 allows the S9 project folders (track_id: primary_v2_look_20261020)`. Mutant M40: an untracked file `primary/zz-stray-a1/x.json` still fails R10. The role restores the repository after M40. Falsification: with the change, R10 fails on a stray folder and passes on a new S9 folder.
+
+**S9.0b (Green of Quest 6.1, driver).** See the section "The driver".
+
+### Test files
+
+**Choice: one file for each book, plus one shared helper.** Files: `dashboard/__tests__/<package folder>-project.test.ts` (for example `quest-6.1-project.test.ts`, `adventure-7.1-project.test.ts`) and the helper `dashboard/__tests__/helpers/book-project-rows.ts`. Each book file is a short config (the values of the table) that calls the helper. Reasons: (a) A single parametrised file stays red until the 10th book, and it keeps the aggregate suite red for the whole phase. One file per book is red only between that book's Red and Green. (b) Each book keeps its own Red log, its own exit codes, and its own mutant proof. (c) The helper holds the rows once, so a row cannot differ between two books. Risk of the helper: one defect hides in all 10 books. Rows S9-R15 and the mutant runs cover it. The Quest 6.1 Red role writes the helper and the first file in one commit. Later Red roles write one config file each. A later change of the helper is a new decision.
+
+The helper is not a test file (no `.test.ts` suffix), so Vitest does not collect it. The helper holds these constants: the 6 old project folders (`origins-2-a0`, `adventures-1.0-a1`, `origins-3.1-a0`, `origins-3.2-a0`, `quest-4-a1`, `quest-5-a1`), the 10 S9 folders, the 6 old `PRINT_BOOKS` entries, and `S6_CLOSE_KIT_SHA`.
+
+### Red rows (for each book, in `<book>-project.test.ts`)
+
+The file reads the project folder, the 14 packages, and the git state. It prints English values, counts, keys, addresses, and digests only. The file and the Red log hold 0 Thai characters. The Red role runs the Thai filter as its first command that touches a package. RED rows fail before Green and pass after Green. PIN rows pass before and after.
+
+| ID | Row (restates) | State | Falsification condition | Mutant |
+|---|---|---|---|---|
+| S9-R01 (R01) | The folder `PROJECT_ID` and its `project.json` exist. The file holds a JSON object. | RED | The folder or the file is missing, or the file is not an object. | M1 delete the file. |
+| S9-R02 (R02) | `listLessons(PROJECT_ID)` gives 14 files. The count equals the number of packages on disk, and 14 is asserted before any order row. The `lesson_number` values read 1 to 14 with no gap and no repeat. Each file name starts with its zero-padded number `01-` to `14-`. | RED | The count is not 14, a number skips or repeats, or a file name prefix differs from its number. | M2 delete one lesson file. M3 add a 15th file. M4 swap two file names. |
+| S9-R03 (R03) | `project.json` holds exactly the 5 keys: `seriesName`, `levelNumber`, `cefrLevel`, `type` 'primary', `look` 'chibi-quest', with the table values, as strings. Cross-check against the packages: the 14 packages hold one distinct `meta.cefrLevel`, and it equals the project value. `levelNumber` equals the folder suffix of the package folder (`6.1`) and differs from `raLevel` when `raLevel` has no dot. `seriesName` lower case equals the folder prefix. | RED | A value differs, a number replaces a string, an extra key exists, the package CEFR differs from the project, or `levelNumber` equals `raLevel`. | M5 `look` 'classic'. M6 `levelNumber` as a number. M7 add one key. M41 set `cefrLevel` to the wrong sign (`A1` for `A1+`). |
+| S9-R04 (R04) | `projectLook(project.json)` gives 'chibi-quest'. `bookLook(<package folder>)` gives 'chibi-quest'. | RED | Either call gives 'classic' or throws. | M8 `look` 'classic'. |
+| S9-R05 (R05) | For n = 1 to 14, the lesson file at position n holds `article_url` `https://primary.reading-advantage.com/b/<QR key>/<n>`. The test reads 14 files before it compares. | RED | One address differs, or a position holds another number or another book key. | M9 change one address to `/b/<QR key>/15`. M42 use the key of another book. |
+| S9-R06 (R06) | For each n, `content/primary/<package folder>/l<nn>.json` holds `meta.number` n and `meta.key` `<QR key>/<n>`. The built lesson holds `stableLessonUrl(package)`. The project lesson number equals the package number. | RED | A number, a key, or an address differs. | M10 set one `meta.key` to `<QR key>/9` in a copy. |
+| S9-R07 (R07) | Every lesson file parses with `WorkbookLessonSchema`. `project.json` matches `ProjectMetadata`. The row prints booleans only. | RED | The schema rejects a file, or a value has the wrong type. | M11 remove `article_url` from one file. |
+| S9-R08 (R08) | Determinism: `buildWorkbookLesson(package, { mediaBase: '/api/files?root=content&path=' })` equals the committed lesson file byte for byte (SHA-256 of `JSON.stringify(x, null, 2) + '\n'`). | RED | One digest pair differs. The row prints two digests only. | M12 change one word in a committed lesson file. |
+| S9-R09 (R09) | The printed name equals the table value. Two reads: the join `seriesName` + ' ' + `levelNumber` from `project.json`, and `bookLessons('<registry key>', contentDir).name` (the product function). The product call also gives `level` = `cefrLevel`, `look` 'chibi-quest', and 14 lessons. | RED | The name reads `Quest 6`, `Quest 6.1 6.1`, or any other value. The product call throws or differs. | M13 set `seriesName` to the full name with `levelNumber` set. M43 set `levelNumber` to the package `raLevel`. |
+| S9-R10 (R10 changed) | Other projects stay untouched. (a) For each of the 6 old project folders, `git diff --name-only <base> -- primary/<folder>` is empty and `git status --porcelain -- primary/<folder>` is empty. (b) No changed or untracked path under `primary/` sits outside the 6 old folders and the 10 S9 folders. (c) In each of the 9 other S9 folders, `git diff --name-status <base> -- primary/<folder>` shows the status `A` only. The base is `MEASURE_PHASE_BASE_SHA`; when empty, `HEAD`. | PIN | One byte of an old project differs, a path outside the allowed folders exists, or a committed S9 folder of another book is modified or deleted after the base. | M14 add one key to `primary/quest-4-a1/project.json`. M44 edit one file of an earlier S9 book. M40 stray folder. |
+| S9-R11 (R11 changed) | The print kit stays unchanged from the S6 close. `git diff --name-only S6_CLOSE_KIT_SHA -- <paths>` is empty (the working tree against the S6 close, so a committed and an uncommitted edit both count). The paths are the six kit paths of S6 R11 and the five named files: `dashboard/lib/document-wrapper/chibi-quest-styles.ts`, `dashboard/templates/primary_template.html`, `dashboard/lib/preface-loader.ts`, `dashboard/app/api/projects/[projectId]/compile/route.ts`, `dashboard/templates/partials/primary/read-the-article.html`. The row asserts that the commit exists and that the 5 files exist before the diff. The allowed list is empty. | PIN | The diff lists any file, the commit does not exist, or a named file is missing. | M38 change one line of each of the five files in turn (five runs). M27 change one line of `dashboard/lib/document-wrapper/styles.ts`. |
+| S9-R12 (R12) | The test file, the helper, and the Red run log hold 0 Thai characters (class U+0E00 to U+0E7F). The three files are read first (3 files found). | PIN | One Thai character in a file, or fewer than 3 files read. | none; the row reads the files. |
+| S9-R13 (new) | The registry holds the book. `PRINT_BOOKS['<package folder>']` equals `{ project: PROJECT_ID }` with no `name` key. The 6 old entries equal their S6 values (held in the helper). Every key outside the 6 old ones is one of the 10 S9 keys. Every registered S9 key has an existing project folder. | RED | The key is missing or its value differs, an old entry changed, an unknown key exists, or a key has no project folder. | M31 register the key with no project folder. M45 change the value of `quest-5`. M46 add an 11th key. |
+| S9-R14 (new) | Every media address resolves. The test walks every string of the 14 lesson files that starts with `/api/files?root=content&path=`. It asserts the count is above 0, then asserts that each path exists under `content/`. | RED | The count is 0, or one referenced file is missing. | M47 change one picture path in a copy of a lesson file to a name that does not exist. |
+| S9-R15 (new) | The helper stays pinned. The helper has at most 1 commit (`git log --format=%H -- <helper>` gives 0 or 1 lines, parsed as a labeled count) and, when tracked, `git diff --quiet HEAD -- <helper>` exits 0. | PIN | The helper has 2 commits or an uncommitted edit. | M48 edit one line of the helper (the role restores it). |
+| S9-R16 (new) | The book prints no preface. `getPrefaceBySeries(seriesName, cefrLevel)` returns null for the project values. (The A2 text belongs to Quest and the B1 text to Adventure. No S9 book holds a matching series and level.) | RED | The call returns a preface. | M49 set `seriesName` 'Quest' and `cefrLevel` 'A2' for an Adventure book in a copy. |
+
+At the Red run of a book: `RED_TEST_COMMAND` exits 1 with 12 failed rows (R01 to R09, R13, R14, R16) and 4 passed rows (R10, R11, R12, R15), 0 skipped. The Red role states this count in its log. Another count is a defect of the Red file.
+
+### Mutant sets for Green
+
+The Green role shows each mutant failing its named row, with the exit code, and shows `git diff --stat` empty after each restore.
+
+- **Full set (Quest 6.1 and Adventure 7.1):** M1 to M14, M27, M31, M38 (five runs), M40 to M49. The first book of each series word proves the pattern.
+- **Short set (the other 8 books):** M2, M6, M9, M10, M12, M13, M14, M31, M38 (one run, the preface loader), M43. Each mutant fails its row.
+- M19 to M26 of the fix round do not repeat. The S6 files pin that code.
+
+### Registry change
+
+`dashboard/lib/print/book-lessons.ts` gains exactly one line in `PRINT_BOOKS` for each book: `'<package folder>': { project: '<project folder>' },`. The Green role of that book adds the line. A role never adds a key for a later book. No other line of the file changes. `make-lesson-pdfs.ts` and `export-print-data.ts` build every registered book when they get no book argument. Every S9 command therefore names its book. A no-argument run is a defect.
+
+### The driver
+
+The driver `measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py` and its helpers hold Quest 5 as literals. It already reads two env names: `S6_GATES` and `S6_LOOK`. The Green role of Quest 6.1 makes this minimal change as its first task, S9.0b. The files sit under `measure/runs`, not in product code.
+
+1. One env name, `S6_BOOK`, default `quest-5`. A table `BOOKS` in `s6lib.py` holds, for each of the 11 books: the project folder, the printed name, the CEFR text, the QR key, and the delivery file name. `s6lib.py` derives `F`, `BOOK`, `DELIV`, `PACKAGES`, and `PROJECT` from it. For `quest-5`, every value equals today's value. For another book, `F` is `~/Desktop/print-ready/primary-v2-look/s9-<package folder>`.
+2. `checks-s6.py` literal sites: the `SCOPE` and `SERIES, LEVEL` lines (lines 32 and 33), the two package paths (lines 69 and 242), the three book HTML names (lines 247, 256, 260, 280, 281, 698), the P9 file name filter (line 348), the doubled-name check `Quest 5 5` (line 363: it becomes `<name> <levelNumber>`), the QR address `b/q5/` (line 665), and `OLD_ORPHANS` (line 677: it applies to `quest-5` only). `s6-pipeline.sh` (the folder, the delivery path, the package path, the v02 glob, the v06 key, the v07 folder), `s6-manifest.py` (the title line and the superseded line), and `make-s6-thai-input.py` (the HTML name) take the same table.
+3. P10 gains one assertion: each of the 14 lesson start pages holds the chip text `Level <levelNumber>` and `CEFR <cefrLevel>` of the project. The first dotted level number and the first signed CEFR value pass through this code, so the check reads them.
+4. Regression proof (falsification of the change): with `S6_BOOK` unset, `python3 -I -B checks-s6.py --check P10` and `--check P20` each print output equal to `s6-gates-f3/run-P10.txt` and `run-P20.txt` (the chip assertion adds lines; the S6 lines stay equal). With `S6_BOOK=quest-6.1` and no build, the same command fails with a missing-file message that names `s9-quest-6.1` and no Quest 5 path. `grep -c -i 'quest-5\|quest 5\|quest5\|q5/\|Quest-5' <driver files>` outside the `BOOKS` table gives 0. `bash -n` on both shell scripts exits 0.
+5. The P8 manifest scope for a book is `dashboard`, `:(exclude)dashboard/__tests__`, `content/primary/<package folder>`, and `primary/<project folder>`. Each book writes its own manifest `s9-<package folder>-manifest.txt` and its own gate folder `s9-<package folder>-gates/` (`S6_GATES`).
+
+### Gates after Green (for each book)
+
+Commands run under the heavy-run wrapper, one wrapper per command. `<F>` is the working folder `~/Desktop/print-ready/primary-v2-look/s9-<package folder>`. `<D>` is the delivery path `~/Desktop/print-ready/<Delivery file>`. Every command names its book. The pass and falsification conditions of S6 apply, with the differences in the last column.
+
+| ID | Gate (command) | Pass condition | Falsification condition |
+|---|---|---|---|
+| S9-V01 | `make-book-pdf.ts <project folder> --out <F>/<project folder>.pdf` | exit 0; the line reads `done <project folder>`; 14 lessons; 210 x 285 mm within 2 pt; no Type 3; every font embedded; the page count is recorded, not pinned | a compile error, a wrong size, a Type 3 face, a font not embedded, or a lesson count other than 14 |
+| S9-V02 | `build-workbook-json.ts ../content/primary/<package folder>/l<nn>.json --media-base '/api/files?root=content&path=' --out <tmp>/l<nn>.json` for 14 packages, then `cmp` with the committed file | 14 of 14 byte-equal; the temp folder sits outside the repository | one file differs, or a run writes into the repository |
+| S9-V03 | `make-pdfx.ts <F>/<project folder>.pdf --out <D> --keep-fonts` (TMPDIR=/tmp) | exit 0; `All checks pass.`; PDF/X-1a marker, output intent, PDF 1.3, TrimBox, no RGB image, no soft mask | any FAIL line, a non-zero exit, or no `All checks pass.` |
+| S9-V04 | `make-pdfx.ts <D> --check` (TMPDIR=/tmp) | exit 0 and `All checks pass.` on the delivered file | the delivered file is the Chrome PDF, an older file, or fails a check |
+| S9-V05 | `pdffonts <D>`, and a census of the non-ASCII, non-Thai characters of the book text (the driver lists each character with its page numbers) | every face embedded; no Type 3; the face names equal the 7-face set of the Quest 5 delivered file (names without the subset prefix); each census character that the Quest 5 book does not hold is listed with its pages for the judge | one face not embedded, a Type 3 face, a face outside the 7-face set (a fallback face), or a census character with no page number |
+| S9-V06 | `make-lesson-pdfs.ts <package folder> --out <F>/lessons` under the lock | exit 0; 14 `done` lines and no `FAIL`; each file A4; every font embedded; no Type 3; `Answer Key` on the last page of each | a FAIL line, a count below 14, a last page without `Answer Key`, or a file for another book in the folder |
+| S9-V07 | `make-pdfx.ts <file> --out <file>-pdfx1a.pdf --keep-fonts` then `--check`, for each of 14 files | 28 of 28 commands exit 0 with `All checks pass.` | any non-zero exit or a check without the pass line |
+| S9-V08 | `checks-s6.py` with `S6_BOOK=<package folder>`: P1 to P20 at book scale | every check exits 0; the record reads `checks run 20, failures 0`; P11 finds the hero of every lesson; P17 reads `same_page True` for 14 of 14 lessons; P10 holds the printed name, the PDF title, and the 14 chips | one check exits non-zero, a P11 line that misses a hero, or one `same_page False` |
+| S9-V09 | The page map of the book (the page on which each of the 13 steps starts, for each lesson, counted from the first page of the lesson) | see the section "Gate S9-V09" | see that section |
+| S9-V10 | The look judge, every page, with numbers | see the section "The look judge" | see that section |
+| S9-V11 | The 3 QR scans: the pages of lessons 1, 8, and 14 at 300 dpi, decoded with jsqr | 3 of 3 decode; each payload equals the `article_url` of that lesson (`https://primary.reading-advantage.com/b/<QR key>/<n>`) | a code that does not decode, or a payload of another lesson or book |
+| S9-V12 | The 3 live address reads (read-only public GET, no cookie, no auth header) of the 3 scanned addresses | each answers 307 to `https://primary.reading-advantage.com/th/b/<QR key>/<n>`, then 200 with the title `Primary Advantage` | a 404, a 500, a sign-in page, or another final path |
+| S9-V13 | Delivery identity. The SHA-256 of `<D>` equals the manifest value. The file name holds no date. The print folder holds no second interior file of this book. Cross-book proof: the Quest 5 file digest equals `b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0`, each earlier S9 file equals its manifest, and the cover file of this book has the same digest before and after the build. No other file of `~/Desktop/print-ready/` changed. | all digests match; the name reads exactly as the table | a Chrome PDF at the path, an older file, a second interior file, an earlier held file that changed, or a cover file that changed |
+| S9-V14 | The delivery stays held: no print order, no spend, no deploy, no database write; the plan line and the PM message carry no date | no spend record, no deploy record, no dated delivery line | a dated line or a print order record |
+| S9-V15 | The book checks of the fix round: the book HTML holds 0 `section-preface` sections and 14 keep containers (one for each lesson); the step 3 header shares its page with the hero or paragraph 1 in 14 of 14 lessons | 0 prefaces; 14 containers; 14 of 14 same page | a preface section, a lesson without a container, or a header alone on a page |
+
+`OLD_ORPHANS` (the five Quest 5 pages) does not apply to the 10 books. The page count of each book is recorded in its manifest and no check pins it.
+
+#### Gate S9-V09: the page map
+
+The S5 proofs exist for two lessons only: `~/Desktop/print-ready/primary-v2-look/proof-s5-r11/quest5-l01.pdf` (Quest 5 lesson 1, 14 pages) and `adventure92-l09.pdf` (Adventure 9.2 lesson 9, the longest Adventure 9 lesson, 16 pages). Fact checked on 2026-12-13: the Adventure 9.2 proof holds lesson 9, not lesson 1. The Quest 5 comparison ran in S6. S9 uses these comparisons:
+
+- **Adventure 9.2 only (S9.9):** the driver compares the page map of lesson 9 in the book with the map of `adventure92-l09.pdf`, counted from the first page of lesson 9, as S6-V09 does for Quest 5. The same 13 steps start on the same page numbers. Only the first page may differ, because the proof has no header strip. A moved step is reported, and the role never changes the proof map to fit.
+- **The other 9 books (no proof exists):** the comparison is the rule set that a layout drift would break. The 13 steps stand in the S4.1 order in all 14 lessons (P3). The relations P17 to P20 hold in all 14 lessons (and not only lesson 1). The hero width of P14 holds. The driver writes the map table of the book (14 lessons, 13 steps) into the manifest folder as the baseline of the book. It pins no absolute page number. The orchestrator may order an S5-style proof for a book. S9 does not.
+- Falsification: a step out of order, a relation that fails in any lesson, a hero off by more than 1 mm, or (Adventure 9.2) a step on another page than in the proof.
+
+### The look judge (for each book)
+
+A Claude route, because the pages hold Thai text. The judge follows the S6-V10 method: the contact sheets of every page, montages, 150 dpi crops of flagged pages, and machine checks on all pages (blank space below the last element, the text layer, QR decode, picture presence, and the ToC target of each lesson). The page-seen table covers every page. The judge writes the page count, the pages looked at, the pages with findings, the blocking findings, and the worst pages with numbers.
+
+**The white space rule (S6 decision, orchestrator 2026-12-13).** White space before the step 3 group is the accepted price of the keep container. The 35 percent bar is NOT a blocking rule. The judge reports each page with blank space over 35 percent as a nonblocking note with its number (percent of the page height and the page number). A page that is blank for a reason other than a section end or the keep container is also a note with its number. The PM or Daniel may order another layout later.
+
+**The blocking list (S6):**
+
+- a step header or a QR box alone at a page foot, with its content on the next page;
+- a missing picture, a placeholder picture, or a picture cut by the page edge;
+- clipped text or overlapping elements;
+- a tofu box or a fallback glyph (the judge zooms on every census page of gate S9-V05);
+- a wrong series word, a wrong level number, or a wrong CEFR text in the front matter, the header strip, the chips, or the certificate;
+- a missing or unreadable QR code, or a QR code of another lesson;
+- a wrong ToC target (the ToC page number differs from the lesson start page; the machine check reads 14 of 14);
+- an empty page, a step out of order, a missing answer key, or a preface page.
+
+Nonblocking notes: white space over 35 percent, the ToC with no line for the glossary, the answer key, the spelling practice, and the certificate (S6 note N5), the white band at the top and bottom of the title page (N3), and pages that equal the S5 proofs. The gate passes when every page was looked at and 0 blocking findings stand. A page with no tile in the contact sheet fails the gate before the judge reads it.
+
+### The Thai-lines step (for each book)
+
+A Claude route. The Thai line of the book that is not in the app packages is the heading `Full Article Translation (Thai / ...)`. It lives in the template (`dashboard/templates/primary_template.html`, line 1556) and it prints once for each lesson. The template is unchanged, so the line is already known and its page is already made: `/home/daniebo/Desktop/handoff/quest-5-thai-lines-2026-12-13/Quest-5-thai-lines.pdf`. For each book, the role takes the book HTML and the Thai fields of the 14 packages of the book. It lists the Thai text nodes of the book HTML that no package holds and that differ (exact string) from that one heading. A page for the book is needed only if the list holds at least 1 new line. The role then writes one page for that book, and the PM uploads it to Drive. If the list is empty, one shared page serves all 10 books, and the role writes no new page. The role records the count of nodes read, the count held by the packages, the count equal to the known heading, and the count of new lines. The build and the delivery do not wait on this step. The role writes no Thai into the repository.
+
+Falsification: a new Thai line (for example, a series text that only an Adventure book prints) appears in the count of new lines and forces a page. A role that reads the PDF text layer instead of the book HTML drops tone marks, so the step reads the book HTML.
+
+### Order, parallelism, and routing
+
+1. **One book at a time.** The heavy builds take the lock. The order is the plan order: Quest 6.1, Quest 6.2, Adventure 7.1, 7.2, 8.1, 8.2, 8.3, 9.1, 9.2, 9.3. A book starts when the previous book is delivered held. The look judge and the Thai-lines step of book n may overlap the Red of book n+1, if each role commits with an explicit path list and the builds keep the lock. The default is no overlap. The PM may reorder the books.
+2. **The first book fixes the driver and the pattern.** Quest 6.1 goes first: it carries S9.0a, the helper, and S9.0b. After its judge pass the later books repeat the steps with no strategy refresh. If the first book finds a defect in the pattern, the orchestrator refreshes this part first.
+3. **The steps of each book:** Red (the config file; the helper in the first book); Green A (the project folder from the 14 packages with `build-workbook-json.ts`, the 5-key `project.json` by hand, and the registry line; the mutants; GREEN_TEST_COMMAND, PROJECT_LINT, PROJECT_CHECKS); Green B (the build and the gates S9-V01 to S9-V09 and S9-V11 to S9-V15; the manifest); the look judge (S9-V10); the Thai-lines step; the plan line. A Green role commits the project folder before it runs `PROJECT_TESTS`, so the working tree is clean for the other tests.
+4. **Heavy-run and TMPDIR.** One wrapper for each heavy command. Chrome and Vitest `TMPDIR=/home/daniebo/.cache/tmp`. Every Ghostscript step `TMPDIR=/tmp`. One writer at a time. A long build runs detached with `setsid nohup`, as S6 did, and the role reads its stage log.
+5. **Routing.** Each role takes the exact `ra-quota pick` route for its role. Red and Green sit in different families: `ra-quota pick red --not-family <green family>` and `ra-quota pick green --not-family <red family>`. The look judge and the Thai-lines step pick a `claude-agent/*` route. The orchestrator records each route. No role dispatches another role. A build session never starts a subagent. A role never runs `opencode` or `openchamber` in a shell.
+6. **Disk.** The working folder of a book holds the Chrome PDF, 28 lesson files, and rasters. The judge may delete its rasters under `~/.cache/s9-<package folder>-look` after its pass. No PDF and no PNG is committed.
+
+### Commands for each book
+
+```bash
+RED_TEST_COMMAND='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/<package folder>-project.test.ts'
+GREEN_TEST_COMMAND='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/<package folder>-project.test.ts __tests__/quest-5-project.test.ts <the project test files of the earlier S9 books>'
+PROJECT_LINT='set -o pipefail; cd dashboard && npx eslint lib/print/book-lessons.ts __tests__/<package folder>-project.test.ts __tests__/helpers/book-project-rows.ts __tests__/quest-5-project.test.ts --no-error-on-unmatched-pattern'
+PROJECT_CHECKS='set -o pipefail; cd dashboard && npx tsc --noEmit'
+PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run --exclude __tests__/storytime-unit2-sound-stage.test.ts'
+```
+
+Every command runs with the TMPDIR above, inside ONE heavy-run wrapper. In a Red or Green inner loop, `npx vitest run --changed <role_base_sha>` is allowed (AGENTS.md). The gates keep the full commands. The S6 files `quest-5-fix-r1.test.ts` (row R23 renders 5 lesson PDFs) and the other S6 files stay in `PROJECT_TESTS`. For S9 runs, `MEASURE_PHASE_BASE_SHA` holds the S9 base. Rows R11 and R30 of the S6 files pass, because no kit file and no hash fixture changes.
+
+### Intentionally-red aggregate suite
+
+The earlier recorded failures of other tracks stay recorded as in the S6 part (`__tests__/constants.test.ts` 'includes Adventures 1.0 as a primary workbook option', and `__tests__/origins-thai-support.test.ts` cases origins-2-a0 and origins-3.1-a0), and the exclude of `__tests__/storytime-unit2-sound-stage.test.ts` stays. Do not fix them in S9. Any other failure fails the gate. Between the Red commit and the Green commit of one book, the aggregate holds exactly 1 intentional red file: the new Red file with 12 failed rows. Between books, the aggregate holds none of this phase. The one-time S9.0a change keeps `quest-5-project.test.ts` green while a new S9 folder sits in the working tree.
+
+### Fixtures, mocks, and live-behavior proof
+
+- Fixture A: the project folder of the book with its `project.json` and 14 lesson files. Fixture B: the 14 packages of the book (filtered before the first read). Fixture C: the 6 old project folders and the git state of `primary/`. Fixture D: the S5 proof of Adventure 9.2 lesson 9 (S9.9 only). Fixture E: the 3 QR pages at 300 dpi. Fixture F: the Quest 5 delivered file and the cover file of the book, for the digest checks of S9-V13.
+- Mocks: none.
+- Live-behavior proof: yes. The book PDF, the PDF/X file, the 14 lesson PDFs, the rasters, and the live address reads are the proof. Rows S9-R01 to S9-R08 and S9-R10 to S9-R16 are artifact tests (S9-R09 and S9-R13 call a product function). Do not record an artifact row as live proof. Only the look judge and the live address reads judge what a person sees.
+
+### Architecture guardrails and changed-contract risks
+
+- `PRINT_BOOKS` gains one key for each book (a changed contract). S9-R13 covers the value, the old entries, the unknown keys, and the project folder. No-argument runs of `make-lesson-pdfs.ts` and `export-print-data.ts` build every registered book. S9-V06 names the book.
+- `bookLook` and `CHIBI_QUEST_BOOKS` in `dashboard/lib/look.ts` already hold the 10 folders. S9 does not change `look.ts`. The project look comes from `project.json`.
+- The print kit stays unchanged (S9-R11). No S7 handoff is due, because no kit file changes.
+- `listLessons` sorts by display name. The file names start with the zero-padded lesson number (S9-R02).
+- `stableLessonUrl` builds the QR address from `meta.key`. The packages hold `<QR key>/<n>`. A key typo changes every QR code of the book (S9-R05, S9-R06, S9-V11).
+- The compile route picks the preface by series and level. S9-R16 and S9-V15 pin 0 prefaces.
+- `dashboard/lib/teacher-manual/` stays pinned. The classic goldens stay byte-identical. S9 rebuilds no classic book.
+
+### Review gate applicability
+
+- **Review A, correctness: does not apply to S9 as a phase.** S9 adds data, one registry line for each book, and one test file for each book. It adds no print kit code. The rows R01 to R16 and the mutants cover each data rule. The look judge covers what a person sees. Trigger: if any S9 role proposes a change in a file outside `primary/<project>/`, `dashboard/lib/print/book-lessons.ts`, the book test file, the helper, `quest-5-project.test.ts` row R10, or `measure/runs/`, the orchestrator refreshes this part, and Review A then applies to that change.
+- **Review B, security: does not apply.** S9 adds no input path, route, authentication, secret, or user data. The only network call is the read-only public GET of S9-V12, with no cookie and no auth header. The gates write to the repository and the local print folder only.
+- **Review C, route or CLI contract: does not apply.** No route, flag, or option changes.
+- **Adversarial testing: does not apply as a separate round.** S9 adds no logic. The mutant sets are the adversarial coverage. If the orchestrator wants a round, the lightest honest scope is the mutant list, report-only, with no new code.
+- **UX and API review: the API side does not apply. The UX side is the look judge (S9-V10) for each book.**
+- **Browser review: does not apply.** No dev route serves the book. The visual proof is the printed raster and the contact sheet.
+
+### What is NOT tested
+
+- The classic golden files and the shipped classic books are not rebuilt. Their identity rests on S9-R10 and S9-R11.
+- The 14 lesson PDFs of a book get the mechanical checks only (A4, fonts, answer key, PDF/X). The judge looks at the book.
+- The Thai text is not checked for correctness. Daniel checks the Thai. The Thai-lines step collects the lines that are not live.
+- No absolute page number of a book is pinned, except Adventure 9.2 lesson 9 against its proof.
+- The article text, the pictures, and the audio are content of the injector track. S9 checks that they exist (S9-R14, P11) and that they match the packages (S9-R08). It does not judge their wording or art.
+- The covers are out of S9. The PM decides which cover file goes to the printer.
+- The monorepo print kit (S7) is not touched. The live address answers are read, not tested for content beyond the title.
+- The spend, the print order, and the release of every file are out of S9. Every file stays held with no date.
+- The recorded facts of the 10 live addresses are the first hop only. The second hop is read at gate S9-V12.
+
+### Anti-pattern coverage and falsification
+
+A1 and A8 are retired. A2 to A10 are active. A11 is reserved. Every defense names a row or a gate and has a falsification condition.
+
+| Anti-pattern | Defense in S9 | Falsification condition |
+|---|---|---|
+| A1, A8 | Retired. | not applicable |
+| A2, consent-blind publish gate | Not applicable: S9 publishes nothing, writes no database row, and holds every file. S9-V13 checks the right file at the path. S9-V14 checks that nothing was spent or released. | A spend record, a publish record, or a file at a delivery path that the manifest does not name fails S9-V13 or S9-V14. |
+| A3, digit-only as a labeled count | Counts are exact list lengths (`expect(files.length).toBe(14)`), a labeled `Pages:` parse of `pdfinfo`, and the labeled count of `git log` lines in S9-R15. No bare digit regex. | A date or a year passes a bare digit regex. The labeled parse fails on a wrong count. |
+| A4, vacuous-pass on nothing-done | S9-R02 asserts 14 files before the order rows. S9-R05 reads 14 files first. S9-R14 asserts a count above 0 before the existence rows. S9-R11 asserts that the commit and the 5 files exist before the diff. S9-R12 asserts 3 files read. P3 finds the 13 names before the absence rows. | An empty project passes the address rows and fails S9-R02. A missing kit file passes an empty diff and fails the existence assertion. |
+| A5, false-claim text versus test reality | The log holds the real exit code of every command. The Red log states 12 failed and 4 passed. The words `all checks pass` appear only when every gate exits 0. | Red exits 0 before Green, a different failed count, or a recorded non-zero exit with a pass claim. |
+| A6, registry-note overstatement | Each delivery line reads `held, no date`. No `print-ready` claim stands before every gate and the judge pass. The page count is a measured value. | A `print-ready` claim while a gate fails or a blocker stands. |
+| A7, over-broad filter swallowing real hits | The Thai filter uses the class U+0E00 to U+0E7F and the keys `th` and `*_th`. The Thai-lines step compares exact strings and reads the book HTML. The S9-V05 census lists every character that the Quest 5 book does not hold. | A filter that drops a line holding an English word hides a Thai line. The exact-string count still finds it. |
+| A9, pre-existing test references archived track paths | The test files and the helper name live paths only. A static check resolves each `measure/tracks/<id>` reference and fails when the id lives in `measure/archive/`. | A reference to `measure/archive/<id>` fails the check. |
+| A10, generated-facts drift after structural change | The manifest of each book records HEAD, the digests of the 14 packages, the project files, the book PDF, and the contact sheet, and P8 compares them over the render scope. S9-V13 compares the delivered files with the manifests. S9-R08 and S9-V02 compare the committed lessons with a fresh build. The driver table `BOOKS` is checked against the packages by S9-R03 and S9-R05. | A build from a stale package, an edited project file, a delivered file that no manifest names, or a driver value that differs from the package fails P8, S9-V13, or a row. |
+
+### Handoff to the orchestrator
+
+1. Capture the immutable `phase_base_sha` at the S9 strategy commit, before any Red starts. Export it as `MEASURE_PHASE_BASE_SHA`.
+2. Decide D-S9-1 (the project folder names) and write it in `plan.md`. The recommended names are in the table.
+3. Assign S9.0a (the R10 change in `quest-5-project.test.ts`) to a Red role as the first commit of S9.
+4. Assign the Red role of Quest 6.1: the helper and `quest-6.1-project.test.ts`. The Red result is 12 failed and 4 passed. Assign the Green role from another family: the project folder, the registry line, and the full mutant set. Assign the build role: S9.0b (the driver) and the gates S9-V01 to S9-V09 and S9-V11 to S9-V15. Assign the look judge and the Thai-lines step to Claude routes.
+5. Repeat for each later book in the table order, one book at a time, with the short mutant set (the full set again for Adventure 7.1).
+6. Record each delivery file, its digest, and its page count in the manifest. Every file stays held with no date.
+7. Send no commit id to the monorepo session: S9 changes no kit file. Facts changed: none.
+
+Skip Review A, B, C, the separate adversarial round, and the browser review, for the reasons above. Do not fix the recorded `PROJECT_TESTS` failures. Do not stage the files of other tracks under `measure/runs/`. No push of a role, no amend, no reset.
