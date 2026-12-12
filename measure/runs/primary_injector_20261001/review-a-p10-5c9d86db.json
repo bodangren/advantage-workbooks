@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "primary_injector_20261001",
+  "phase": "Phase 10: Deletion script for the new schema",
+  "baseline_sha": "5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c",
+  "phase_base_sha": "5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c",
+  "role_base_sha": "5c9d86db7dc474bf604e31f890ff72527cd60e3e",
+  "audited_head_sha": "5c9d86db7dc474bf604e31f890ff72527cd60e3e",
+  "status": "fail",
+  "summary": "The focused suite passes all 12 tests at the audited commit. Six deletion paths can remove protected rows or rows outside the allowed tables. Send those findings to Green. Send seven other findings to the tech-debt registry.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: An article with a student answer can lose its question. dashboard/scripts/delete-new-articles.ts:244-255,304-313 only discovers article keys; student_answers links by text question_id. PGlite repro: use the rehearsal schema plus the D10-5 student_answers table. Seed one eligible article and MCQ. Set the only student answer's question_id to that MCQ's UUID as text. Apply with a valid approval and a successful backup stub. The MCQ goes, and the answer remains without its question. Fix: check student_answers against the target question IDs for all three question tables. Refuse the article and test that both rows stay.",
+    "F2 [Blocker] review-a: An article that becomes published after the plan can lose its questions. dashboard/scripts/delete-new-articles.ts:399-426 does not recheck eligibility after the backup. PGlite repro: seed an eligible article with one MCQ. In the Queryable wrapper, before forwarding the apply BEGIN, set that article's is_published to true. Apply with a valid approval and a successful backup stub. The published article loses its MCQ. Fix: lock and recheck eligibility in the delete transaction. Check the exact copied row IDs under the same locks and delete only those IDs.",
+    "F3 [Blocker] review-a: A CASCADE key can delete a row outside the four child tables. dashboard/scripts/delete-new-articles.ts:314,402,423-426 permits that key. PGlite repro: use the D10-7 table fixture with ON DELETE CASCADE on question_id instead of NO ACTION. Seed one eligible article, its MCQ, and a note on that MCQ. Apply with a valid approval and a successful backup stub. The MCQ and the note both go. Fix: refuse incoming cascade paths from the four target tables into any other table. Keep the non-CASCADE refusal and test both rules.",
+    "F4 [Blocker] review-a: The apply path can delete a row with no Task ID. dashboard/scripts/delete-new-articles.ts:136-139,380-382,507-509 accepts the next flag or a blank token as the approval. PGlite repro: use D10-8's mocked CLI client with queries forwarded to its seeded PGlite session. Stub the backup to succeed. Invoke main with --apply --approval-ref --no-backup --out followed by the fixture path, plus the fixture target and package paths. The CLI treats --no-backup as the approval, connects, and deletes the MCQs. Fix: reject option-shaped and whitespace-only approval values before any connection. Apply the same validation in the exported database function.",
+    "F5 [Blocker] review-a: A package can use an article whose UUID has different letter case. dashboard/scripts/delete-new-articles.ts:207-208,280-289,340 tests the raw string against the canonical database UUID. PGlite repro: seed an eligible target with UUID aaaaaaaa-0000-4000-8000-000000000001 and one MCQ. In a package under the fixture book, set db.new.articleId to the uppercase form of this UUID. Apply with a valid approval and a successful backup stub. The MCQ goes. Fix: validate and canonicalize package UUIDs before comparison. Refuse a malformed nonempty UUID.",
+    "F6 [Blocker] review-a: A missing keep key turns the kept article into a target. dashboard/scripts/delete-new-articles.ts:172-180 trusts the parsed shape. PGlite repro: seed keeper and duplicate articles at level 5, each with a map row and one MCQ. Put both legacy IDs in one target group and omit keep. Use an empty package directory, a valid approval, and a successful backup stub. Both MCQs go. Fix: validate the full manifest before connecting. Require a nonempty keep ID in its group and refuse a manifest without groups. Include the keep entry in the positive test fixture at dashboard/__tests__/delete-new-articles.test.ts:307-313."
+  ],
+  "nonblocking_findings": [
+    "F7 [Nit] review-a: A3: dashboard/__tests__/delete-new-articles.test.ts:430-449 searches for the nearest digits instead of parsing a labeled integer. The helper returned 1 after I removed the count from a long_answer_questions label. D10-2 does not match counts by article, and both articles in the fixture have identical counts. Match each article's row and its exact label=integer fields.",
+    "F8 [Nit] review-a: D10-3 to D10-6 only check if the dry-run output mentions a target. D10-5 does not seed three of the four NO ACTION tables or the three link tables. Assert each refusal reason and count. Seed each missing table separately and verify the free target still loses only its own children.",
+    "F9 [Nit] review-a: D10-9 does not prove backup-before-copy or rollback of earlier deletes. It checks that some file exists at DELETE and makes the first DELETE fail. Inspect the copy at backup and at BEGIN. Make the second child DELETE fail after the first removes rows. Assert the first class returns to its original state and no log line appears.",
+    "F10 [Nit] review-a: dashboard/scripts/delete-new-articles.ts:165-169,409-419 checks --out only as a string path. A symlink from an outside path can point into the repository. Resolve the path and existing parent directories before accepting it. D10-9 and D10-10 do not test either an inside path or an outside symlink.",
+    "F11 [Nit] review-a: dashboard/scripts/delete-new-articles.ts:473-488,551-564 does not ensure that errors omit credentials. redact replaces only the scheme; a synthetic URI retained its user, password, and host in the result. Use a controlled error message or remove the full token. Test the canary in a runtime error and in both output files, not only in source text.",
+    "F12 [Nit] review-a: dashboard/scripts/delete-new-articles.ts:403-408,537-549 does not enforce the local-only rule for --no-backup. The caller can use the flag with the same endpoint as a normal run. Also, the separate latest-backup query at :465-470 does not bind its ID to the create request. Limit the skip flag to a verified rehearsal target. Record the ID that the create request returns.",
+    "F13 [Nit] review-a: Phase 10 proof claims exceed the saved evidence. test-strategy.md:1176 claims an inside-repository test; the test file has none. The Red log at :110-111 claims seeded link rows; the fixture only creates the link tables. The Green mutant file at :18-20 tests a skipped backup, a missing log, and a source literal. It does not prove partial commits, runtime log leaks, or runtime secret redaction. Correct the record or add the missing tests."
+  ],
+  "evidence": [
+    "HEAD and the expanded role base matched 5c9d86db7dc474bf604e31f890ff72527cd60e3e at entry. Later level 9 commits reached 88b4da0e and changed only the plan and two run records. This review uses the exact phase diff 5e9ef20c..5c9d86db.",
+    "The test file, script, rehearsal schema, test configuration, package manifests, and proxy helper matched the audited commit. The heavy-run test finished with exit 0, one file passed, and 12 tests passed. An initial wrapper attempt stopped at the one-second timeout.",
+    "The pinned plan names the strategy commit, the Red log, and the Green log and mutant table. The Red log records 12 import failures before implementation. The Green log reports exit 0 for the focused suite, regression suite, lint, and type check. The review reran only the focused suite.",
+    "The old copy log at :43-49 and :62 supports the 42 untouched articles and the singular article relation failure. The level 9 count log at :15 supports the old-question counts in the plan. new-db.ts:269-291 deletes only rows outside the injector's keep IDs.",
+    "delete-new-articles.ts:389-397 opens one read-only transaction and rolls it back. Lines 403-442 take the backup, copy the selected content, commit the four deletes together, then append one JSON log line. On a delete exception, the catch rolls back and omits that success line.",
+    "The monorepo schema declares nullable UUID article_id references without ON DELETE clauses for assignments (content.ts:67), primary_voice_sessions (primary-voice.ts:18), story_assignments (stories.ts:136), and primary_book_lessons (primary-books.ts:51). Static inspection shows the script counts each before planning and does not treat its rule as a global delete-rule failure.",
+    "rehearsal-schema.sql:110-145 shows the three link tables have UUID article_id foreign keys to articles. A link row for the target therefore causes refusal. The primary_question_objectives question_id has no question foreign key. No incoming foreign key to the four target tables appeared in the monorepo schema or migration search.",
+    "The student answer schema uses text question_id (monorepo questions.ts:53-62). count-answer-rows-20261209.sql:180-185 uses that text to join old question UUIDs. D10-5 seeds unrelated question strings at dashboard/__tests__/delete-new-articles.test.ts:301-304.",
+    "Pure fixture checks against the pinned source confirmed the flag-shaped and blank approval values, the mixed-case package mismatch, and the missing keep behavior. No business database or restored copy was accessed. The added PGlite scenarios in F1-F6 are repro instructions, not executed test results.",
+    "A3 and missing-deliverable negative controls: removing the numeric field left the helper at 1; removing the class label returned undefined. A manifest with no groups produced an empty plan input instead of an error.",
+    "The stale graph has no node for the new script. Pinned git grep found only the CLI entry point and the focused tests as callers, with no changed pre-existing export. Build-graph checkpoint: no-report-warranted; the index predates this script.",
+    "All six changed blobs have zero Thai characters and zero literal database URI schemes. git diff --check passes. No orchestration script, contract test, or registry changed, so no framework-wide check was needed."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --check 5e9ef20c..5c9d86db",
+    "git diff --stat 5e9ef20c..5c9d86db",
+    "git show 5c9d86db:<path>",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/delete-new-articles.test.ts'",
+    "repo-graph stats ./graph.db; repo-graph inspect ./graph.db dashboard/scripts/delete-new-articles.ts",
+    "repo-graph callers ./graph.db parseDeleteArgs; repo-graph callers ./graph.db deleteNewArticles",
+    "git grep -n -E 'deleteNewArticles|delete-new-articles|parseDeleteArgs' 5c9d86db -- dashboard",
+    "node -e <pure fixtures for readTargets, packageIds, parseDeleteArgs, labeledCount, and redact>",
+    "rg -n <static foreign key definitions> /home/daniebo/Desktop/reading-advantage-monorepo/packages/db"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/delete-new-articles.test.ts",
+    "dashboard/scripts/delete-new-articles.ts",
+    "measure/runs/primary_injector_20261001/green-10-3-mutants-84c39a25.txt",
+    "measure/runs/primary_injector_20261001/jr-green-p10-84c39a25.log",
+    "measure/runs/primary_injector_20261001/mid-red-p10-5e9ef20c.log",
+    "measure/tracks/primary_injector_20261001/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 1, "evidence": "dashboard/scripts/delete-new-articles.ts:399-426 uses the earlier eligibility result to delete after the backup."},
+    {"axis": "test_meaning", "score": 3, "evidence": "D10-5 uses PGlite but gives student answers strings that reference no seeded question."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat 5e9ef20c..5c9d86db lists only the planned script, test, and track records."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "green-10-3-mutants-84c39a25.txt:18-20 lists representative failures but does not establish rollback after a successful delete or runtime secret handling."}
+  ]
+}

@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+run_id: 10317
+role: measure-review-a-correctness
+status: fail
+track: primary_injector_20261001
+phase: Phase 10: Deletion script for the new schema
+commits: none
+tests_run: heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/delete-new-articles.test.ts'; exit 0, 18 passed, 0 failed
+files: measure/runs/primary_injector_20261001/review-a-p10-77ec8ef7.json; measure/runs/primary_injector_20261001/review-a-p10-77ec8ef7.log
+plan_updates: none
+known_failures: 8 blocking findings (F14-F21); 4 nonblocking findings (F22-F25)
+handoff: Route F14-F21 to Green with the PGlite cases in the JSON. Record F22-F25 as debt. Do not advance the deletion gate.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

@@ -1,0 +1,19 @@
+Review A, Task 10.4. Audit range: 5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c..5c9d86db7dc474bf604e31f890ff72527cd60e3e.
+Verdict: FAIL. Six blockers and seven other findings. See the JSON for each repro and fix.
+The first wrapper attempt timed out at one second. The completed run exited 0 with one file and 12 tests passed.
+The supplied test used PGlite. The review did not access a business database or a restored copy.
+The blockers include PGlite scenarios for Green. The review did not run these additional scenarios.
+
+MEASURE_AGENT_RESULT
+run_id: 10312
+role: measure-review-a-correctness
+status: fail
+track: primary_injector_20261001
+phase: Phase 10: Deletion script for the new schema
+commits: none
+tests_run: heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/delete-new-articles.test.ts'; exit 0, 12 passed
+files: measure/runs/primary_injector_20261001/review-a-p10-5c9d86db.json; measure/runs/primary_injector_20261001/review-a-p10-5c9d86db.log
+plan_updates: none
+known_failures: six wrong-row blockers; seven other findings
+handoff: Green owns F1-F6. Send F7-F13 to measure/tech-debt.md. Keep the deletion gate closed. Facts changed: none.
+END_MEASURE_AGENT_RESULT

@@ -51,7 +51,7 @@ These gates stay open. No role can close them.
 
 ## primary_injector Phase 10 review A nits (2026-12-12)
 
-Source: `measure/runs/primary_injector_20261001/review-a-p10-5c9d86db.json`. Task 10.4b leaves these seven nits unfixed.
+Source: `measure/runs/primary_injector_20261001/review-a-p10-5c9d86db.json`. Task 10.4b leaves these seven nits unfixed. F26 to F29 come from round 3, `measure/runs/primary_injector_20261001/review-a-p10-6b4ee88f.json` (PASS, 0 blockers).
 
 - F7: the labeled-count helper takes the nearest digits, not the labeled integer.
 - F8: rows D10-3 to D10-6 assert mention only; seed each link table and assert each refusal.
@@ -64,3 +64,7 @@ Source: `measure/runs/primary_injector_20261001/review-a-p10-5c9d86db.json`. Tas
 - F23 (fixed in Task 10.4d): the transaction locks every touched table in one fixed name order (`LOCK TABLE ... IN SHARE ROW EXCLUSIVE MODE`) before the recheck. A rolled-back run writes no success line.
 - F24 (done by Red round 2): rows R1 to R3 and the valid-UUID case of R5 assert an explicit zero count. No Green change.
 - F25 (fixed in Task 10.4d): the copy file gains a random suffix and an exclusive create. Two applies in the same second never share a file.
+- F26: the package reader stops at two folder levels (70 files in five print folders are not read; none holds db.new.articleId today).
+- F27: a student answer that names a flashcard gives a partial delete and a late refusal; no wrong row.
+- F28: the copy read comes before the locks; a row that arrives later stays and the run returns ok.
+- F29: the lock level stops application writes from LOCK to COMMIT in production; a deadlock rolls the run back with exit 1; run the apply in a quiet window.
