@@ -1,0 +1,94 @@
+measure green log: primary_v2_look_20261020 phase S9 Green A (Quest 6.2, project and print book key)
+run_id: 10768
+role: Green A
+task: S9.2 (Quest 6.2)
+role_base_sha: 6e2ad459e3b3fe02a2fd2041d2434f19641d275a (HEAD at start; equals the brief value)
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Red model family: minimax (MiniMax-M3.1-Flash, run 10767). Green route: deepseek/deepseek-flash. No coder subagent, no other role dispatched.
+Red commit inside phase_base_sha..HEAD: 6e2ad459 (measure(red): phase S9 Quest 6.2 project tests). git log eec618ea..HEAD lists it; git show --stat names the test file and the Red log only.
+Test files (immutable, not edited): dashboard/__tests__/quest-6.2-project.test.ts, dashboard/__tests__/helpers/book-project-rows.ts
+TMPDIR: /home/daniebo/.cache/tmp
+Wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+
+== Thai rule ==
+First command: a scratch Thai filter at /tmp/claude-1001/-home-daniebo-Desktop-Workbooks/f2f8dff6-edeb-48ca-b9d1-2d7e3c4a294a/scratchpad/thai-filter-s92.py.
+It drops every "th" key and every string character in U+0E00 to U+0E7F, and prints the remaining Thai count.
+Proof: l01.json gave remaining_thai_chars=0; grep -cP on the output gave 0. The same filter ran on all 14 packages for the meta check (0 Thai characters each).
+This role read no package or lesson text except the English lesson_title, article_url, and meta.cefrLevel/raLevel through the filter. No test, lint, or type-check output read here held a Thai character. No file written by this role holds a Thai character except the generated lesson files (data copied from the packages).
+
+== Target Red command before the change (must fail) ==
+set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/quest-6.2-project.test.ts
+MEASURE_PHASE_BASE_SHA=eec618ea. Exit 1. Test Files 1 failed (1). Tests 12 failed | 4 passed (16), 0 skipped.
+The 12 failed rows are S9-R01 to S9-R09, S9-R13, S9-R14, S9-R16. The 4 passed rows are S9-R10, S9-R11, S9-R12, S9-R15. This equals the count that the strategy states for the Red run.
+Cause of the failure: no primary/quest-6.2-a1 folder and no quest-6.2 registry key.
+
+== Generator (one run per lesson, 14 runs, each exit 0, one wrapper) ==
+cd dashboard && npx tsx scripts/build-workbook-json.ts ../content/primary/quest-6.2/l<nn>.json --media-base '/api/files?root=content&path=' --out <scratch>/l<nn>.json
+The 14 outputs went to a scratch folder outside the repository. A script asserted each article_url equals https://primary.reading-advantage.com/b/q6-2/<n> before a copy, then copied each to primary/quest-6.2-a1/<nn>-<lesson_title> _workbook.json (the naming of primary/quest-5-a1 and primary/quest-6.1-a1). No generated file was edited by hand.
+Lesson titles (English, 0 Thai characters each):
+01 Labels on the Shelf, 02 The Three Goats and the Bridge, 03 Make a Paper Rocket, 04 The Sandcastle and the Wave,
+05 Ben, Meet Me at Ten, 06 Different Prizes, 07 The Talent Show, 08 The Class Shop Prices, 09 Morning at Green Hill,
+10 Race Day in the School News, 11 The Spaceship in the Garden, 12 Our Job Poster, 13 Tickets for the Space Show,
+14 A Stamp for Aunt Sue.
+The 14 copies: COPIED=14 FAILS=0.
+Package meta through the filter: cefrLevel "A1+" in all 14 packages (one distinct value), raLevel "6" (no dot), meta.number 1 to 14 with no gap.
+
+== project.json (5 keys, the key set of primary/quest-6.1-a1/project.json) ==
+seriesName Quest, levelNumber "6.2" (string), cefrLevel "A1+" (from the packages), type primary, look chibi-quest.
+Written by hand. No other key.
+
+== Registry ==
+dashboard/lib/print/book-lessons.ts: exactly one line added after the quest-6.1 line:
+    'quest-6.2': { project: 'quest-6.2-a1' },
+No print kit file, template, style, loader, route, or other registry line changed. diff --stat: 1 file changed, 1 insertion.
+
+== GREEN_TEST_COMMAND (Quest 6.2, Quest 6.1, Quest 5) ==
+MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a
+set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/quest-6.2-project.test.ts __tests__/quest-6.1-project.test.ts __tests__/quest-5-project.test.ts
+Exit 0. Test Files 3 passed (3). Tests 44 passed (44): Quest 6.2 16, Quest 6.1 16, Quest 5 12. 0 skipped.
+
+== PROJECT_LINT ==
+set -o pipefail; cd dashboard && npx eslint lib/print/book-lessons.ts __tests__/quest-6.2-project.test.ts __tests__/quest-6.1-project.test.ts __tests__/helpers/book-project-rows.ts __tests__/quest-5-project.test.ts --no-error-on-unmatched-pattern
+Exit 0 (LINT_OK).
+
+== PROJECT_CHECKS (type check, whole dashboard) ==
+set -o pipefail; cd dashboard && npx tsc --noEmit
+Exit 0 (TSC_OK).
+
+== Broader regression run (base of the S6 fix round) ==
+set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/quest-5-fix-r1.test.ts, MEASURE_PHASE_BASE_SHA=d23171ba.
+Exit 0. Test Files 1 passed (1). Tests 12 passed (12), 0 skipped. The base d23171ba is the S6 fix-round base; the S9 base would falsely fail its row R30, as the S9.1 log records.
+
+== Mutants ==
+Record: measure/runs/primary_v2_look_20261020/green-s9-2a-mutants-6e2ad459.txt
+Scratch repository outside the repo: /home/daniebo/.cache/tmp/s9-2-proof (shared clone, sparse checkout, one scratch commit holding the Green change). Deleted after the run.
+Short set of the strategy for this book: M2, M6, M9, M10, M12, M13, M14, M31, M38 (one run, the preface loader), M43.
+10 of 10 runs exit 1 and fail their named row (M2 R02, M6 R03, M9 R05, M10 R06, M12 R08, M13 R09, M14 R10, M31 R13, M38 R11, M43 R09). Each restore left git status --porcelain empty. The repository held no mutant.
+Fault: the first sweep used the Quest 6.1 name for the M2 delete, so R02 passed; the record above is the corrected sweep with the real Quest 6.2 name.
+
+== Not in this step ==
+No book PDF, no PDF/X file, no lesson PDF, no network call, no database call, no spend. The build, gates S9-V01 to S9-V15, the proof driver, the look judge, and the Thai-lines step belong to the later roles. The S9.2 plan line stays [~].
+
+== Files in the implementation commit ==
+primary/quest-6.2-a1/project.json (new)
+primary/quest-6.2-a1/<nn>-<lesson_title> _workbook.json (new, 14 files)
+dashboard/lib/print/book-lessons.ts (one line)
+measure/runs/primary_v2_look_20261020/green-s9-2a-mutants-6e2ad459.txt (new)
+measure/runs/primary_v2_look_20261020/jr-green-s9-2a-6e2ad459.log (new)
+measure/tracks/primary_v2_look_20261020/plan.md (the S9.2 marker [~] only, from the working tree)
+
+MEASURE_AGENT_RESULT
+run_id: 10768
+role: measure-jr-green
+status: complete
+track: primary_v2_look_20261020
+phase: S9
+task: S9.2 (Quest 6.2), Green A
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: 6e2ad459e3b3fe02a2fd2041d2434f19641d275a
+tests_run: RED before change exit 1 (12 failed | 4 passed); GREEN_TEST_COMMAND exit 0 (Quest 6.2 16, Quest 6.1 16, Quest 5 12; 0 skipped); PROJECT_LINT exit 0; PROJECT_CHECKS (tsc --noEmit) exit 0; quest-5-fix-r1 with base d23171ba exit 0 (12 passed); 10 of 10 short-set mutants fail their named row
+files_changed: primary/quest-6.2-a1/ (15 files, new); dashboard/lib/print/book-lessons.ts (one line); the mutant record and this log; plan.md marker [~] only
+plan_updates: S9.2 marker [~] kept, not flipped to [x]
+known_failures: none in this step
+handoff: the build role (Green B) runs the book build and gates S9-V01 to S9-V15 for Quest 6.2 with S6_BOOK=quest-6.2; the look judge and Thai-lines step follow. The pipeline must name the book on every command. The helper stays pinned at one commit (0ff46c00), so no later role edits it without a new decision.
+END_MEASURE_AGENT_RESULT

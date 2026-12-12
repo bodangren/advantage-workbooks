@@ -1,0 +1,30 @@
+Phase S9 Green A mutant record, Quest 6.2 (track primary_v2_look_20261020)
+run_id: 10768
+role_base_sha: 6e2ad459e3b3fe02a2fd2041d2434f19641d275a
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Test file: dashboard/__tests__/quest-6.2-project.test.ts (no edit)
+Helper: dashboard/__tests__/helpers/book-project-rows.ts (no edit)
+Set: the short set of test-strategy.md part Phase S9 for this book: M2, M6, M9, M10, M12, M13, M14, M31, M38 (one run, the preface loader), M43.
+Command per run: CI=true npx vitest run __tests__/quest-6.2-project.test.ts -t <row> (MEASURE_PHASE_BASE_SHA = eec618ea), inside the heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp
+Scratch repository: /home/daniebo/.cache/tmp/s9-2-proof, outside the repository. It is a shared clone of HEAD 6e2ad459 with a sparse checkout of primary, dashboard, content/primary/quest-6.2, and the Red log folder. One scratch commit e79229e0 holds the Green change (the project folder and the one registry line). dashboard/node_modules is a symlink to the repository folder.
+After each mutant: git checkout and git clean in the scratch copy; git status --porcelain was empty every time (restored_clean OK). The repository itself held no mutant at any time.
+Every output held 0 Thai characters; the mutant scripts read and write package JSON with ensure_ascii=False, so no Thai text reaches the output.
+
+== baseline ==
+all rows exit 0: Tests 16 passed (16)
+
+== mutants (each must fail its named row) ==
+M2  -> row S9-R02 exit 1: 1 failed | 15 skipped; rows seen S9-R02; restored_clean OK
+M6  -> row S9-R03 exit 1: 1 failed | 15 skipped; rows seen S9-R03; restored_clean OK
+M9  -> row S9-R05 exit 1: 1 failed | 15 skipped; rows seen S9-R05; restored_clean OK
+M10 -> row S9-R06 exit 1: 1 failed | 15 skipped; rows seen S9-R06; restored_clean OK
+M12 -> row S9-R08 exit 1: 1 failed | 15 skipped; rows seen S9-R08; restored_clean OK
+M13 -> row S9-R09 exit 1: 1 failed | 15 skipped; rows seen S9-R09; restored_clean OK
+M14 -> row S9-R10 exit 1: 1 failed | 15 skipped; rows seen S9-R10; restored_clean OK
+M31 -> row S9-R13 exit 1: 1 failed | 15 skipped; rows seen S9-R13; restored_clean OK
+M38 -> row S9-R11 exit 1: 1 failed | 15 skipped; rows seen S9-R11; restored_clean OK
+M43 -> row S9-R09 exit 1: 1 failed | 15 skipped; rows seen S9-R09; restored_clean OK
+
+Fault found and fixed in this run: a first sweep used the Quest 6.1 lesson file name for M2, so the delete missed and R02 passed. The second sweep uses the real Quest 6.2 name "05-Ben, Meet Me at Ten _workbook.json" and R02 fails. The record above is the second sweep.
+
+Result: 10 of 10 mutant runs fail their named row.
