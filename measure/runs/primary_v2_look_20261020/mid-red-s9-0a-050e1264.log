@@ -1,0 +1,64 @@
+measure red log: primary_v2_look_20261020 phase S9 task S9.0a (row R10 widened for the 10 S9 project folders)
+run_id: 10751
+role: Red
+track: primary_v2_look_20261020
+phase: S9
+task: S9.0a
+role_base_sha: 050e126434b57bd36c57d8948b741421670683ce
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+test_file: dashboard/__tests__/quest-5-project.test.ts
+RED_TEST_COMMAND: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/quest-5-project.test.ts
+TMPDIR: /home/daniebo/.cache/tmp
+Heavy wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+
+== Thai rule ==
+Thai filter: scratchpad/thai-filter.py drops every "th" key and every string with a char in U+0E00 to U+0E7F.
+Proof on a fixture: the input holds 2 Thai strings and 1 Thai `th` key; the output holds 0 Thai characters.
+The filter ran as the first command, before any read of a package or a project file.
+No raw project.json or package file was opened. The changed test file holds no Thai literal.
+Every assertion prints counts, keys, numbers, addresses, or digests.
+
+== The change (row R10 only) ==
+The filter `others` in row R10 now ignores a path that starts with one of the 10 exact S9 project folder prefixes
+(primary/quest-6.1-a1/ to primary/adventure-9.3-a2/, decision D-S9-1). Any other path under primary/ still counts.
+No other line of the file changed.
+
+== Run (the test file only, through the heavy wrapper) ==
+Command exit code: 0
+Test Files  1 passed (1)
+Tests  12 passed (12)
+Skipped: 0
+Thai characters in the run output: 0
+
+== Lint ==
+npx eslint __tests__/quest-5-project.test.ts --no-error-on-unmatched-pattern -> exit 0 (no output)
+
+== Mutant M40 (scratch copy outside the repository, /tmp/opencode/s9-0a-m40) ==
+The scratch copy held one commit with primary/quest-4-a1/project.json (0 Thai characters) and the changed test file.
+Run A: untracked folder primary/zz-stray-a1/ present -> R10 fails, exit 1, "Tests 1 failed | 11 skipped (12)".
+Run B: primary/zz-stray-a1/ removed, primary/quest-6.1-a1/project.json added -> R10 passes, exit 0, "Tests 1 passed | 11 skipped (12)".
+The scratch copy is deleted. The repository holds no stray folder under primary/ (git status --short -- primary/ is empty).
+
+== Evidence: the repository after the run ==
+git status --short -- primary/ -> empty
+dashboard/__tests__/quest-5-project.test.ts: 16 insertions, 1 deletion
+
+MEASURE_AGENT_RESULT
+run_id: 10751
+role: red
+track: primary_v2_look_20261020
+phase: S9
+task: S9.0a
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: 050e126434b57bd36c57d8948b741421670683ce
+red_kind: gap_closing
+gaps: S9.0a: row R10 of quest-5-project.test.ts rejected a new uncommitted S9 project folder
+breakage_proof: M40 stray folder primary/zz-stray-a1/ in a scratch copy -> R10 fails (exit 1); the same copy with primary/quest-6.1-a1/ -> R10 passes (exit 0)
+test_command: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/quest-5-project.test.ts
+test_exit: 0
+tests: 12 passed, 0 failed, 0 skipped
+lint_exit: 0
+tsc_exit: not run in this step (S9.0a changes one test file; tsc runs in step S9.1)
+files: dashboard/__tests__/quest-5-project.test.ts, measure/runs/primary_v2_look_20261020/mid-red-s9-0a-050e1264.log
+remaining_failures: none
+RESULT: PASS

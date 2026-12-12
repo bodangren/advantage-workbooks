@@ -224,12 +224,27 @@ describe('S6 Quest 5 project (phase S6, track primary_v2_look_20261020)', () => 
     const head = execFileSync('git', ['show', `HEAD:${CLASSIC_PROJECT}`], { cwd: REPO });
     const now = fs.readFileSync(path.join(REPO, CLASSIC_PROJECT));
     expect(sha256(now)).toBe(sha256(head));
+    // Phase S9 (decision D-S9-1): a new project folder of one of the 10 S9 books is allowed by exact name.
+    const s9ProjectPrefixes = [
+      'primary/quest-6.1-a1/',
+      'primary/quest-6.2-a1/',
+      'primary/adventure-7.1-a2/',
+      'primary/adventure-7.2-a2/',
+      'primary/adventure-8.1-a2/',
+      'primary/adventure-8.2-a2/',
+      'primary/adventure-8.3-a2/',
+      'primary/adventure-9.1-a2/',
+      'primary/adventure-9.2-a2/',
+      'primary/adventure-9.3-a2/',
+    ];
     const listed = git(['status', '--porcelain', '-z', '--', 'primary/'])
       .split('\0')
       .filter((line) => line.length > 0)
       .filter((line) => /^[ MADRCU?!]{2} /.test(line))
       .map((line) => line.slice(3));
-    const others = listed.filter((file) => !file.startsWith(`primary/${PROJECT_ID}/`));
+    const others = listed.filter(
+      (file) => !file.startsWith(`primary/${PROJECT_ID}/`) && !s9ProjectPrefixes.some((prefix) => file.startsWith(prefix))
+    );
     expect(others.length).toBe(0);
   });
 
