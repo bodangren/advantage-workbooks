@@ -1,0 +1,86 @@
+Review A (correctness), track book_covers_20261007, Phase 4 re-acceptance (levels 5-9).
+
+Route: deepseek/deepseek-flash#high
+run_id: 10646
+role_base_sha: e4f97b5d21b0bb184d9061fcf50a9f4e82109da7
+phase_base_sha: 174e3e2fb83ac374b157a37db5cd82e83879851a
+audited_head_sha: e4f97b5d21b0bb184d9061fcf50a9f4e82109da7 (equals HEAD)
+product diff: c49b74eb..c964535c, scope dashboard/lib/covers, dashboard/scripts/covers,
+dashboard/__tests__/covers-qr-link.test.ts, assets/cover-kit, content/covers (20 files).
+Commits d40cb491 (LINE QR) and 97b49484 (headroom r8). The range c49b74eb..c964535c holds
+767 commits from other tracks; only the scoped diff is audited.
+
+== Thai rule ==
+Non-Claude model. The first action was the Thai filter. measure-guard blocked a script write
+outside measure/runs while no plan task is in progress, so the filter ran inline:
+python3 -I -c with `THAI = [\u0e00-\u0e7f]`, drop every `th` key and every string with Thai,
+and the residual count of the output on stderr. It proved 0 residual Thai. Every cover data read
+and every content/covers git diff went through the filter. No Thai was written to any file here.
+
+== What I checked ==
+1. scaleFrameLogo (compose.ts:64-81):
+   - scale 1 returns the same Buffer object (identity) and the same sha256.
+   - 0.736: ink runs 0..999 and 2801..3219 (original 63..299, 338..1374, 2801..3219). The level
+     bar band is a copy at row 0, so the bar sits on the trim. The logo box is 619..1820 by
+     236..999 against the expected 619/1819/236/998 (rounding and one anti-aliased row).
+   - The card band is fixed: rows 2000..2800 and 3220..3365 are byte-equal; the card ink differs
+     in 4,741 px by at most 1 of 255 (composite rounding, alpha equal). The bar band differs in
+     2,929 px by at most 1.
+   - Rows 1000..1458 hold 0 ink after the scale (530,254 px before), so the banner rose and the
+     art shows. Rows 1459..1999 are empty in both.
+   - Alpha: no partly transparent pixel is more than 60 luminance below its nearest opaque
+     neighbour, so there is no dark fringe or halo.
+   - Only when scale < 1: make-cover passes levelLift = 63 * 807.749976 / 3366 = 15.1183 pt;
+     frontPage y 50.99 -> 35.87; the default argument equals 0.
+2. Schema: frontLogoScale = 0.736 in exactly the 11 level 5-9 files, absent in the 5 level 1-4
+   files. z.number().gt(0).lte(1).optional(). Only make-cover.ts reads the field. A level 1-4
+   front gets the same frame bytes and the same HTML as before. Only make-cover calls
+   scaleFrameLogo; composeSide is unchanged; the Storytime path has its own frontPage and no
+   hash pin that reads the covers frontPage.
+3. Head rule value: banner bottom 593.6 front px = kit row 999 = 999 * 2000 / 3366. The scaled
+   frame shows the ink bottom at 999. head-clearance-check.py on head-clearance-r8-97b49484.json
+   exits 0, 11 of 11, min margin 40.8 (Quest 5). The head tops are carried from 194a9eb4; the
+   look judge re-read them within 1.5 px. I did not redo the visual work.
+4. QR: the test passed 52 of 52 (heavy-run, TMPDIR=/home/daniebo/.cache/tmp, exit 0). At
+   d40cb491 the 16 back PNGs differ from the parent only in x 983..1195, y 1668..1889 (0 px
+   outside). Page 2 of the 11 delivered print PDFs decodes to https://line.me/ti/p/Pf7_EF98Pv
+   (pdfimages + jsQR, 11 of 11). The kit sha256 is ef3a3c9e...
+5. Edges: N5 reproduced (scale 0.0001 throws the sharp width error). N6 reproduced with a
+   fixture (empty book list -> exit 0). Quest 5 40.0 strict / 41.9 visible (look judge N1).
+   Level bar 0.25 mm from the trim, no bleed (look judge N2, print order gate).
+6. Pictures: the 11 wide sha256 equal the r8 JSON and the old plan values (7.2 and 9.3 keep the
+   rerender values). The 11 front sha256 equal the JSON. The 11 backs equal d40cb491 and
+   2258b475^ (blob equality). Handoff MANIFEST sha256 ea16435c..., 32 lines, sha256sum -c OK;
+   the handoff front and back PNGs equal the repo assets.
+7. Gates I ran: tsc --noEmit exit 0; eslint on the 7 changed files exit 0; covers-back,
+   covers-contract, covers-render 3 files and 21 tests pass. I did not run the full suite, the
+   cover gate, or the look judge.
+
+== Faults and limits ==
+- measure-guard blocked scratch writes outside measure/runs (no task in progress) and blocked
+  shell redirection (role rule). Workaround: inline python and tsx probes. Writes under
+  measure/runs worked.
+- Origins 1 has no committed front PNG. The committed fronts of Origins 2, 3.1 and 3.2 are legacy
+  images that a current build does not reproduce; Quest 4 matches a fresh build exactly. The
+  "levels 1-4 5 of 5" claim is a scratch A/B, not a set of kit builds (finding F8).
+- ~/Desktop/print-ready/ still holds the pre-r8 5-9 print PDFs (finding F6).
+- The r8 handoff README still says the look check is pending (finding F7).
+
+== Verdict ==
+Blocking: 0. Nonblocking: 11. The audited work builds the delivered data as the plan says.
+No levels 1-4 front changed. The pictures are the intended ones. The print deliverable carries
+the LINE QR. Retry: none.
+
+MEASURE_AGENT_RESULT
+run_id: 10646
+role: measure-review-a-correctness
+status: pass
+track: book_covers_20261007
+phase: Phase 4 re-acceptance (LINE QR d40cb491, headroom r8 97b49484)
+commits: audited e4f97b5d (HEAD); product commits d40cb491, 97b49484; product diff c49b74eb..c964535c
+tests_run: covers-qr-link.test.ts 52 passed (heavy-run, TMPDIR=/home/daniebo/.cache/tmp); tsc --noEmit exit 0; eslint on 7 changed files exit 0; covers-back + covers-contract + covers-render 3 files 21 tests pass; head-clearance-check.py exit 0 (11 of 11)
+files: wrote measure/runs/book_covers_20261007/review-a-p4-e4f97b5d.json, review-a-p4-e4f97b5d.log, and 9 review-a-p4-e4f97b5d-*-probe.mts. No product, test, plan, or registry edit.
+plan_updates: none (report-only)
+known_failures: none blocking; 11 nonblocking findings in the JSON (F1 to F11)
+handoff: phase acceptance at the head of this result commit (orchestrator); Review B waived, Review C carried from c964535c; the print order stays with Daniel's spend Task
+END_MEASURE_AGENT_RESULT
