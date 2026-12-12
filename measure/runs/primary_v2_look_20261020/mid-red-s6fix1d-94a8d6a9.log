@@ -1,0 +1,86 @@
+Red re-pin, phase S6 fix round 1, track primary_v2_look_20261020
+run_id: 10723
+role_base_sha: 94a8d6a9c5a3ee2d9e613144e43d852c797a0ca8 (HEAD matched)
+fix_base_sha: d23171bac1251fe7654e31962b4123caaba37b4d
+Result: BLOCKED before any edit. The re-pin did not happen. No fixture and no test file changed.
+
+== Method ==
+Two scratch git worktrees (sparse checkout of dashboard/, in ~/.cache/tmp, because /tmp is a small tmpfs).
+One at d23171ba and one at 94a8d6a9. A scratch dump test rendered the 17 cases of
+dashboard/__tests__/fixtures/section-order-lessons.ts with the real renderer into files.
+The worktrees and the files were removed after the run. The repository checkout was not touched.
+
+== Proof that the old render is the stored state ==
+At d23171ba all 17 renders hash to the 17 stored values of section-order-hashes.json. So the old
+render is the exact state that the stored hashes pin.
+
+== Non-chibi renders (12 keys): byte-identical at d23171ba and 94a8d6a9 ==
+FULL, SPARSE, ABSENT, LEGACY, FULL-strip in primary and in secondary (10 keys), multi/primary,
+multi/secondary. Each pair is byte-equal, and each hash equals its stored value. The classic
+output is unchanged.
+
+== Chibi renders (5 keys): the diff is larger than the allowed set ==
+The allowed set was: the open tag and the close tag of the one keep container, and the
+whitespace of those two lines.
+Token diff with whitespace removed, the same for all 5 keys (FULL, SPARSE, ABSENT, LEGACY,
+FULL-strip). Old holds 0 of these tokens at the place, new holds:
+  insert 1: <div class="chibi-step3-keep">                      (the keep container, open tag)
+  insert 2: </div> </div> <div class="article-container">       (3 tokens at the end of the group)
+Reading of insert 2: the first </div> closes the first article-container, the second </div>
+closes the keep container, and the new <div class="article-container"> opens a second
+article-container that holds the article-text. The old render held one article-container.
+The new render holds two. The nesting is valid and balanced.
+So the changed non-whitespace bytes are: the keep container open tag, the keep container close
+tag, one extra </div> (the end of the first article-container), and one extra
+<div class="article-container"> open tag (the start of the second one).
+Whitespace also differs: the group of the step 3 header, the QR box, the marking key and the hero
+row moved 4 spaces deeper. Lines that changed by indentation: about 100 per key. This is more
+than the whitespace of the two container lines.
+
+Cause (partial read-the-article.html, diff d23171ba..94a8d6a9): the amendment 2 container must hold
+the step 3 header and the QR box (outside .article-container) and the marking key and the hero row
+(inside .article-container). The only valid nesting is to split .article-container in two.
+CSS check: .article-container has no margin, padding, border or size in
+dashboard/templates/primary_template.html (lines 891 to 899). It holds position: relative,
+overflow: visible, and a ::after clear: both block with no height. A second copy adds no visible
+box. The Paged.js flow could still differ, and row R23 and the S6.F4 look judge are the guards.
+
+== Decision ==
+The rule of the orchestrator is strict: any byte outside the container tags stops the re-pin.
+This role stopped. It did not edit the fixture, it did not add row R30, and it ran no test.
+Options for the orchestrator (a recommendation, not a decision of this role):
+  1. Accept the split as part of amendment 2. Edit note 2 of "Notes for the Red role of the
+     re-pin" to allow: the keep container open and close tags, one extra </div>, one extra
+     <div class="article-container">, and indentation change inside the group. Then run the
+     re-pin role again. The 5 new hashes below come from the exact HEAD render and will not change.
+  2. Send the defect to Green, to render the same group with no split. No valid nesting exists
+     for the amendment 2 container shape without the split, so this option would change the shape.
+Recommendation: option 1. The visible effect is nil in the CSS, and R23 plus S6.F4 guard the flow.
+
+== Proposed re-pin (NOT applied): old hash -> new hash, the 5 chibi keys only ==
+FULL/chibi-quest        f3062379bf24123a42c7ed6e824cc0106b266104d43ad22f77cb0503a75612cd -> d882c4bea6e9e347ea0cfd319d3355193385fa7f78e94b926c92c15f6397d35d
+SPARSE/chibi-quest      321cdc9803ecd0a4ed776d338e597969733eeeb728a265b544c81f68adf333b6 -> be9398510b2301354430eb139698c7d047826645e41b7d8b84fb5b5b99023ef2
+ABSENT/chibi-quest      0f7e433e654867d077a1e37f2b4e0f34883e88c90c2f0b0c891a0b65ecee7aaa -> fe8efba6b80e7fae231ef271299f5ec8b7739242ddc7a9a6ff3f2cc5dbc81b74
+LEGACY/chibi-quest      e9e9ebf23e6cf26212c68f8c887807a8affaa231465b3e2035e1528d8b065e62 -> a22c10f1015e68bd3c79cdb90bd9071a83550eab9c7902b72f8c30480fe046a6
+FULL-strip/chibi-quest  e47df3074f3db7a8754dcb9e131a07cf838adfefb5140bc9020fefa11a490bf7 -> 7c5c76508fa319382ddad292aff6cc89da80802ef26c8701781337581aa3a837
+
+Output sizes, old -> new bytes: FULL 172393 -> 172726, SPARSE 82709 -> 83010, ABSENT 86729 -> 87030,
+LEGACY 85619 -> 85936, FULL-strip 172452 -> 172785.
+
+== Not run ==
+M28, the section-order-regression run, the GREEN_TEST_COMMAND run, eslint, and tsc did not run.
+The fixture did not change, so those runs would only repeat the Green log (7 accepted failures).
+
+MEASURE_AGENT_RESULT
+role: measure-red (re-pin)
+run_id: 10723
+status: blocked
+track: primary_v2_look_20261020
+phase: ## Phase S6: Quest 5 printer file (fix round 1, re-pin and row R30)
+baseline_sha: d23171bac1251fe7654e31962b4123caaba37b4d
+role_base_sha: 94a8d6a9c5a3ee2d9e613144e43d852c797a0ca8
+commits: the log commit only (the SHA is in the final reply)
+tests_run: none
+files_changed: measure/runs/primary_v2_look_20261020/mid-red-s6fix1d-94a8d6a9.log
+handoff: Decide option 1 or option 2 above. For option 1, refresh note 2 of the re-pin notes in test-strategy.md, then dispatch the re-pin role again. The proposed hashes above are the exact HEAD render.
+END_MEASURE_AGENT_RESULT
