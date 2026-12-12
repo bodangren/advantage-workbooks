@@ -1,0 +1,122 @@
+measure red log: primary_v2_look_20261020 phase S9 task S9.1 (Quest 6.1 Red tests)
+run_id: 10751
+role: Red
+track: primary_v2_look_20261020
+phase: S9
+task: S9.1 (Quest 6.1, Red part)
+role_base_sha: 050e126434b57bd36c57d8948b741421670683ce
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+test_files: dashboard/__tests__/quest-6.1-project.test.ts, dashboard/__tests__/helpers/book-project-rows.ts
+RED_TEST_COMMAND: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/quest-6.1-project.test.ts
+TMPDIR: /home/daniebo/.cache/tmp
+Heavy wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+
+== Thai rule ==
+Thai filter: scratchpad/thai-filter.py drops every "th" key and every string with a char in U+0E00 to U+0E7F.
+The filter ran as the first command, before any read of a package or a project file.
+The package meta read (14 packages of quest-6.1: number, key, cefrLevel, raLevel) holds 0 Thai characters.
+The 14 packages hold meta.number 1 to 14, meta.key q6-1/1 to q6-1/14, meta.cefrLevel A1+ (one value), meta.raLevel 6.
+No raw package file and no raw project.json was opened. The two new files and this log hold 0 Thai characters.
+The Red run output holds 0 Thai characters.
+
+== The files (decision D-S9-1: the project folder is primary/quest-6.1-a1) ==
+dashboard/__tests__/helpers/book-project-rows.ts: the 16 rows once, the 6 old project folders, the 10 S9 folders,
+the 6 old PRINT_BOOKS entries, and S6_CLOSE_KIT_SHA. It has no .test.ts suffix, so Vitest does not collect it.
+dashboard/__tests__/quest-6.1-project.test.ts: the table values of Quest 6.1 only.
+
+== The Red run (the RED_TEST_COMMAND, through the heavy wrapper) ==
+Exit code: 1
+Test Files  1 failed (1)
+Tests  12 failed | 4 passed (16)
+Skipped: 0
+Failing RED rows: S9-R01, S9-R02, S9-R03, S9-R04, S9-R05, S9-R06, S9-R07, S9-R08, S9-R09, S9-R13, S9-R14, S9-R16
+Passing PIN rows: S9-R10, S9-R11, S9-R12, S9-R15
+The count equals the count that the S9 part states: 12 failed and 4 passed.
+Expected reason of each failure: the project folder primary/quest-6.1-a1 does not exist yet (R01, R03, R04, R07, R09, R16),
+lib/filesystem throws "Project 'quest-6.1-a1' not found" (R02, R05, R06, R08, R14), and PRINT_BOOKS has no
+'quest-6.1' key yet (R13). No row failed for a defect of the test file.
+
+== Row to test map ==
+S9-R01 project folder and project.json exist, the file is an object
+S9-R02 listLessons gives 14 files in lesson order, each file name starts with its number
+S9-R03 project.json holds exactly the 5 keys with the table values, and the packages agree
+S9-R04 projectLook and bookLook give chibi-quest
+S9-R05 every lesson file holds its own article address (book key q6-1)
+S9-R06 every package holds its number and key, the project lesson number matches, stableLessonUrl agrees
+S9-R07 every lesson parses with WorkbookLessonSchema and holds article_url, project.json matches ProjectMetadata
+S9-R08 the built lesson equals the committed lesson file byte for byte (SHA-256)
+S9-R09 the printed name is exactly Quest 6.1, and bookLessons gives name, level, look, and 14 lessons
+S9-R10 the 6 old project folders are unchanged, no path outside the 6 old and the 10 S9 folders, other S9 folders are added only
+S9-R11 the print kit is unchanged from the S6 close (ca3c598b), no allowed file
+S9-R12 the test file, the helper, and this log hold 0 Thai characters (3 files found)
+S9-R13 PRINT_BOOKS holds quest-6.1 with project only, the 6 old entries stay, no unknown key, every S9 key has a folder
+S9-R14 every media address of the 14 lesson files resolves under content/primary (the file route root)
+S9-R15 the helper has at most 1 commit and no uncommitted edit
+S9-R16 getPrefaceBySeries returns null for the project values
+
+== Lint and type check ==
+npx eslint lib/print/book-lessons.ts __tests__/quest-6.1-project.test.ts __tests__/helpers/book-project-rows.ts __tests__/quest-5-project.test.ts --no-error-on-unmatched-pattern -> exit 0
+npx tsc --noEmit -> exit 0, 0 output lines
+
+== R14 base note (found by the scratch proof) ==
+The media address is /api/files?root=content&path=quest-6.1/media/l01/hero.jpg. The route root `content` is
+content/primary (lib/lesson-package/files.ts), so the row resolves the path under content/primary. An earlier
+draft resolved it under content/ and would have failed every media row.
+
+== Scratch correct-build proof (outside the repository, deleted) ==
+Method: a shallow working copy (`git clone --shared --no-checkout` then a sparse checkout of primary, dashboard,
+and content/primary/quest-6.1) at /home/daniebo/.cache/tmp/s9-1-proof, with dashboard/node_modules linked to the
+repository. The copy was committed as a scratch commit. It held primary/quest-6.1-a1/project.json (the 5 keys) and
+the 14 lesson files from `build-workbook-json.ts --media-base '/api/files?root=content&path='`, and the one
+PRINT_BOOKS line `'quest-6.1': { project: 'quest-6.1-a1' },`. The S6 close commit ca3c598b exists in the copy.
+Result: Tests 16 passed (16), exit 0. The copy was deleted after the sweep.
+
+== Mutant sweep (the same scratch copy, each mutant must fail its named row) ==
+M1 delete project.json -> S9-R01 exit 1, Tests 1 failed | 15 skipped
+M2 delete lesson 05 -> S9-R02 exit 1, 1 failed | 15 skipped
+M5 look classic -> S9-R03 exit 1
+M6 levelNumber as a number -> S9-R03 exit 1
+M8 look classic -> S9-R04 exit 1
+M9 one article_url to /b/q6-1/15 -> S9-R05 exit 1
+M10 one package meta.key to q6-1/9 -> S9-R06 exit 1
+M11 remove article_url from lesson 01 -> S9-R07 exit 1 (see the note below)
+M12 one word changed in lesson 01 -> S9-R08 exit 1
+M13 seriesName Quest 6.1 with levelNumber 6.1 -> S9-R09 exit 1
+M14 one key added to primary/quest-4-a1/project.json -> S9-R10 exit 1
+M27 one line added to dashboard/lib/document-wrapper/styles.ts -> S9-R11 exit 1
+M31 register quest-6.2 with no project folder -> S9-R13 exit 1
+M40 stray folder primary/zz-stray-a1/ -> S9-R10 exit 1
+M47 one picture path to a missing file -> S9-R14 exit 1
+M48 one line added to the helper -> S9-R15 exit 1
+M49 seriesName Quest with cefrLevel A2 -> S9-R16 exit 1
+Every mutation was restored. The copy ended clean.
+
+== Finding for the strategy and Green (M11) ==
+WorkbookLessonSchema marks article_url optional, so the first form of S9-R07 passed with article_url removed.
+R05 caught that mutant. The row now also asserts that each committed lesson holds article_url as a string, so M11
+fails S9-R07 as the S9 part states. This is the only change from the S9 part's row text, and it makes the stated
+mutant map true. Green runs the full set (M1 to M14, M27, M31, M38 five runs, M40 to M49); this sweep covers
+M1, M2, M5, M6, M8, M9, M10, M11, M12, M13, M14, M27, M31, M40, M47, M48, and M49.
+
+== Evidence: the repository after the run ==
+git status --short -- primary/ -> empty
+The Red commit holds the two new test files and this log only.
+
+MEASURE_AGENT_RESULT
+run_id: 10751
+role: red
+track: primary_v2_look_20261020
+phase: S9
+task: S9.1 (Quest 6.1)
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: 050e126434b57bd36c57d8948b741421670683ce
+test_command: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/quest-6.1-project.test.ts
+test_exit: 1
+tests: 12 failed, 4 passed, 0 skipped (16)
+red_rows: S9-R01, S9-R02, S9-R03, S9-R04, S9-R05, S9-R06, S9-R07, S9-R08, S9-R09, S9-R13, S9-R14, S9-R16
+pin_rows: S9-R10, S9-R11, S9-R12, S9-R15
+lint_exit: 0
+tsc_exit: 0
+files: dashboard/__tests__/quest-6.1-project.test.ts, dashboard/__tests__/helpers/book-project-rows.ts, measure/runs/primary_v2_look_20261020/mid-red-s9-1-050e1264.log
+scratch_proof: correct build 16 passed (exit 0) and 17 mutants each failed their named row, outside the repository, copy deleted
+remaining_failures: the 12 RED rows above, until the Green of Quest 6.1 adds primary/quest-6.1-a1 and the PRINT_BOOKS line
