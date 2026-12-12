@@ -1,0 +1,87 @@
+Route: claude-agent/sonnet#high
+run_id: 10499 (earlier run_ids 10488, 10498: step 1, then blocked by the guard)
+
+Green r8: one logo scale for the 11 level 5 to 9 fronts, pre-r5 art. Steps 2, 3, 4 done.
+role_base_sha: 4f81ded28de093e801f18461bcaa96b4c507c124
+implementation commit: 97b49484 (44 files)
+
+== Result ==
+- Scale: 0.736 (step 1 gave 0.737 from arithmetic). The strict rule of the earlier rounds (lowest row with 3 or more sampled
+  pixels at alpha >= 1) gives, on the real scaled frame: s 0.735 row 1000, 0.736 row 999, 0.737 row 1002 (eight pixels of
+  alpha 1 of 255, a resampling edge). At 0.737 the Quest 5 margin is 39.0 by that rule (41.4 by the visible edge, alpha >= 128).
+  At 0.736 it is 40.8 by the strict rule (42.6 by the visible edge). 0.736 is the largest value at three decimals that passes
+  the strict rule. The rule floor of 40 px was not changed.
+- Layout: level bar up 63 kit px onto the trim; logo scaled about its center column (kit column 1219), top at kit row 236;
+  card unchanged; level text up 15.1 pt.
+- Code: schema.ts (`frontLogoScale`, z.number().gt(0).lte(1).optional()), compose.ts (`scaleFrameLogo`, `LEVEL_BAR_LIFT`),
+  template.ts (`frontPage(book, background, levelLift = 0)`), make-cover.ts (reads the value for the front).
+  Data: `"frontLogoScale": 0.736` in the 11 files quest-5, 6.1, 6.2, adventure-7.1 to 9.3 (levels 1 to 4 carry none).
+- Art: assets/PA-<Book>-wide.png and the back PNG of the 9 books restored from 2258b475^ (git show); wide sha256 (9 of 9 equal
+  to the old values of plan lines 229-238). A back rebuilt from the restored Quest 5 wide picture equals the restored back
+  (difference bounding box: none). The 11 fronts are rebuilt. Adventure 7.2 and 9.3: picture and back unchanged.
+- Levels 1 to 4 (Origins 1, Origins 2, Origins 3.1, Origins 3.2, Quest 4): front PNG built with the code of 4f81ded2 and with
+  the code of 97b49484: sha256 identical, 5 of 5 (~/.cache/covers-r8/base14.sha, after14.sha).
+
+== Margins (front px; head-clearance-r8-97b49484.json; old = head-clearance-194a9eb4.json) ==
+book           old margin   new margin
+Quest-5          -182.0        40.8
+Quest-6.1        -139.8        83.0
+Quest-6.2        -119.5       103.3
+Adventure-7.1     -38.2       184.6
+Adventure-7.2      99.3       322.1
+Adventure-8.1     -80.4       142.4
+Adventure-8.2    -138.2        84.6
+Adventure-8.3      39.9       262.7
+Adventure-9.1    -142.9        79.9
+Adventure-9.2     -53.8       169.0
+Adventure-9.3      52.4       275.2
+`python3 -I head-clearance-check.py head-clearance-r8-97b49484.json`: exit 0, "books failing: 0 of 11; heroes failing: 0"
+(output in head-clearance-r8-97b49484.log).
+Method note: the head tops are CARRIED from the 194a9eb4 reading (zoom crops, reading error about 3 front px) because the 9 wide
+pictures are the same files (sha256 checked by the build script, which stops on a difference) and the placement code is unchanged.
+Measured now on pixels: the banner bottom of the scaled logo (kit row 999 = 593.6 front px) and, for each front, the equality of
+the front PNG with the banner-free cut of its wide picture (mean difference 1.58 to 2.34 of 255 at a shift of at most 2 px).
+The Quest 5 margin 40.8 lies inside the reading error of 3 px: the look judge may read the Quest 5 crop
+(~/.cache/covers-r8/crops/Quest-5-boy.png).
+
+== Gates ==
+- heavy-run.sh -c 'npx tsc --noEmit': TSC_EXIT=0.
+- eslint on lib/covers/compose.ts, schema.ts, template.ts, scripts/covers/make-cover.ts: exit 0, no output.
+- heavy-run.sh: `npx vitest run cover covers quest-cover storytime-print-covers __tests__/covers-qr-link.test.ts` (one run):
+  Test Files 31 passed (31), Tests 620 passed (620), 567 s. (The echo of the exit code printed empty; the summary shows 0 failures.)
+- No test added: covers-back.test.ts and covers-contract.test.ts parse the cover data with CoverDataSchema.
+- 11 print PDFs (make-cover.ts --print, TMPDIR=/tmp): make-pdfx --check "All checks pass" 11 of 11.
+
+== Look inputs (the look judge is a separate role) ==
+~/.cache/covers-r8/look/: fronts/ (11), contact-11.png, quest4-printed-front.png (page 1 of the live Quest 4 print PDF),
+quest4-vs-level5-9.png (Quest 4, Quest 5, Adventure 9.1 at one scale, 3.51 px/mm), quest4-vs-level5-9-top.png (top 700 rows, 7.02 px/mm),
+logo-size.txt. Script: look-r8-prep.py.
+Logo on the 210 mm page: levels 1 to 4 banner 138.1 x 87.8 mm, letters PRIMARY 15.7 mm, ADVANTAGE 15.4 mm;
+levels 5 to 9 (0.736) banner 101.6 x 64.6 mm, letters 11.6 mm and 11.3 mm.
+
+== Handoff ==
+~/Desktop/handoff/levels-5-9-covers-r8-2026-12-12/: front/ (11), back/ (9 changed), print/ (11), README.md, MANIFEST.txt
+sha256 ea16435c598eb10ade51520e1e3689159da17646274ea17301a89a55c74d343e (32 lines, sha256sum -c: 0 failed).
+levels-5-9-covers-2026-11-28/ not touched.
+
+== Faults ==
+- Guard: the first write command of this run was blocked until the plan task "Head clearance" (the parent of line 260) had the marker [~]
+  (the guard asked for that task). I set it in the plan of this track; it stays [~] (the look judge r8 is pending).
+- Step 1 gave 0.737; the real measurement moved it to 0.736 (see Result).
+- The scratch "?? node_modules/" at the repo root was present at commit time; it is not staged.
+
+MEASURE_AGENT_RESULT
+role: measure-green
+status: pass
+run_id: 10499
+track: book_covers_20261007
+task: line 260, headroom r8 (one logo scale 0.736, pre-r5 art)
+role_base_sha: 4f81ded28de093e801f18461bcaa96b4c507c124
+phase_base_sha: not given in the brief
+commits: 97b49484 (code, data, restored assets, fronts); evidence commit follows (log, measurement json, scripts, plan)
+tests_run: 31 files, 620 tests pass (heavy-run.sh); tsc exit 0; eslint exit 0; head-clearance-check.py exit 0 (11 of 11)
+files_changed: dashboard/lib/covers/{compose,schema,template}.ts, dashboard/scripts/covers/make-cover.ts, content/covers/*.json (11), assets (9 wide, 9 back, 11 front)
+dispositions: none
+handoff: Run the look judge on ~/.cache/covers-r8/look/ (11 fronts, contact sheet, Quest 4 comparison, logo-size.txt). Check the Quest 5 head crop: margin 40.8 px is inside the 3 px reading error. Line 260 stays [~] until the look passes. Print order stays with Daniel's spend Task.
+facts_changed: the level 5 to 9 front logo is 0.736 of the size on levels 1 to 4; the level bar sits on the top edge of the page on those fronts; the 9 pictures return to the original wide pictures.
+END_MEASURE_AGENT_RESULT

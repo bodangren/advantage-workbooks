@@ -1,0 +1,997 @@
+{
+ "status": "measured",
+ "schema_version": 1,
+ "role": "measure-green (measuring script, round r8)",
+ "track": "book_covers_20261007",
+ "audited_head_sha": "97b49484cddb0a7fbc80ef1c84bfeb7cd61126c8",
+ "base_run": "measure/runs/book_covers_20261007/head-clearance-194a9eb4.json (the pre-r5 pictures; head tops carried, banner bottom and fronts measured now)",
+ "rule": "every head top at least 40 front px (1474 x 2000 PNG) below the banner bottom; margin = head_top_front_px - banner_bottom_front_px",
+ "min_margin_px": 40,
+ "reading_error": "about 2 wide px (3 front px) per head top (carried reading); the banner bottom is a pixel measure",
+ "banner": {
+  "source": "assets/cover-kit/front-frame.png scaled by scaleFrameLogo (compose.ts) with frontLogoScale 0.736, level bar raised 63 kit px, logo top at kit row 236",
+  "logo_scale": 0.736,
+  "banner_bottom_kit_px": 999,
+  "banner_bottom_kit_px_alpha128": 996,
+  "banner_bottom_front_px": 593.6,
+  "formula": "banner_bottom_front_px = kit_row x 2000 / 3366 (lowest row with 3 or more sampled pixels at alpha >= 1, the rule of the earlier rounds)"
+ },
+ "transform": {
+  "wide_to_front": "compose.ts cutWide: half = floor(1280 x (210/285)) = 943, left = floor((1920 - 1886) / 2) = 17, front crop x = 960..1902, y = 0..1279; placeArt: resize cover to 2480 x 3366 (scale 2.62990; 0.28 px of height cropped at the center); front PNG = the page at 1474 x 2000",
+  "front_y": "front_y = 1.56263 x wide_y",
+  "front_x": "front_x = 1.56309 x (wide_x - 960)",
+  "check": "front PNG equals the banner-free cut of the wide picture: mean abs difference in the free area 1.7 to 2.4 at a constant 1 px shift (dx=1, dy=1) for all 11 books, against 6.4 to 9.7 at shift 0. The 1 px is not added to the head tops (conservative: it would add 1 px of margin)."
+ },
+ "books": [
+  {
+   "book": "Quest-5",
+   "banner_bottom_front_px": 593.6,
+   "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+   "wide_picture": "assets/PA-Quest-5-wide.png",
+   "wide_sha256": "40f88b98b5ac720f650846e50d8530a945edd2e06efabfe3005ff183fc34e4a4",
+   "front_png": "assets/PA-Quest-5-Front Cover.png",
+   "front_sha256": "2e8f0bcab1a1bf26ee1752c58b6d56a153ea69bab504fef96262ca5351930897",
+   "front_vs_wide_cut_mean_abs_diff": 2.1,
+   "front_vs_wide_cut_best_shift_dx_dy": [
+    -1,
+    -1
+   ],
+   "old_margin_front_px_194a9eb4": -182.0,
+   "heroes": [
+    {
+     "name": "boy",
+     "x0": 203,
+     "x1": 550,
+     "x0_wide": 1090,
+     "x1_wide": 1312,
+     "head_top_x_wide": 1261,
+     "head_top_wide_px": 406,
+     "head_top_front_px": 634.4,
+     "part_at_top": "cowlick tuft",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 40.8,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Quest-5-boy.png",
+     "crop_box_front": [
+      360,
+      544,
+      580,
+      704
+     ]
+    },
+    {
+     "name": "girl",
+     "x0": 500,
+     "x1": 832,
+     "x0_wide": 1280,
+     "x1_wide": 1492,
+     "head_top_x_wide": 1345,
+     "head_top_wide_px": 500,
+     "head_top_front_px": 781.3,
+     "part_at_top": "ponytail top",
+     "banner_bottom_under_hero_front_px": 586.5,
+     "margin_front_px": 187.7,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Quest-5-girl.png",
+     "crop_box_front": [
+      492,
+      691,
+      712,
+      851
+     ]
+    },
+    {
+     "name": "fox",
+     "x0": 1019,
+     "x1": 1229,
+     "x0_wide": 1612,
+     "x1_wide": 1746,
+     "head_top_x_wide": 1710,
+     "head_top_wide_px": 842,
+     "head_top_front_px": 1315.7,
+     "part_at_top": "ear tip",
+     "banner_bottom_under_hero_front_px": 581.7,
+     "margin_front_px": 722.1,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Quest-5-fox.png",
+     "crop_box_front": [
+      1062,
+      1225,
+      1282,
+      1385
+     ]
+    }
+   ],
+   "margin": 40.8,
+   "verdict": "PASS"
+  },
+  {
+   "book": "Quest-6.1",
+   "banner_bottom_front_px": 593.6,
+   "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+   "wide_picture": "assets/PA-Quest-6.1-wide.png",
+   "wide_sha256": "462a1708330a5ff80b2c7ab1c2a0ac5d15e12b7f8e7fedeeab6c487e89a26efc",
+   "front_png": "assets/PA-Quest-6.1-Front Cover.png",
+   "front_sha256": "6456f0a591ff0a7717df5cac123803963dbd54ccb819ba03c5e1537e075c54c1",
+   "front_vs_wide_cut_mean_abs_diff": 1.98,
+   "front_vs_wide_cut_best_shift_dx_dy": [
+    -1,
+    -1
+   ],
+   "old_margin_front_px_194a9eb4": -139.8,
+   "heroes": [
+    {
+     "name": "boy",
+     "x0": 339,
+     "x1": 688,
+     "x0_wide": 1177,
+     "x1_wide": 1400,
+     "head_top_x_wide": 1300,
+     "head_top_wide_px": 433,
+     "head_top_front_px": 676.6,
+     "part_at_top": "cowlick tuft",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 83.0,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Quest-6.1-boy.png",
+     "crop_box_front": [
+      421,
+      586,
+      641,
+      746
+     ]
+    },
+    {
+     "name": "girl",
+     "x0": 782,
+     "x1": 1157,
+     "x0_wide": 1460,
+     "x1_wide": 1700,
+     "head_top_x_wide": 1530,
+     "head_top_wide_px": 538,
+     "head_top_front_px": 840.7,
+     "part_at_top": "hair crown",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 247.1,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Quest-6.1-girl.png",
+     "crop_box_front": [
+      781,
+      750,
+      1001,
+      910
+     ]
+    },
+    {
+     "name": "fox",
+     "x0": 1013,
+     "x1": 1255,
+     "x0_wide": 1608,
+     "x1_wide": 1763,
+     "head_top_x_wide": 1654,
+     "head_top_wide_px": 923,
+     "head_top_front_px": 1442.3,
+     "part_at_top": "ear tip",
+     "banner_bottom_under_hero_front_px": 584.7,
+     "margin_front_px": 848.7,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Quest-6.1-fox.png",
+     "crop_box_front": [
+      975,
+      1352,
+      1195,
+      1512
+     ]
+    }
+   ],
+   "margin": 83.0,
+   "verdict": "PASS"
+  },
+  {
+   "book": "Quest-6.2",
+   "banner_bottom_front_px": 593.6,
+   "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+   "wide_picture": "assets/PA-Quest-6.2-wide.png",
+   "wide_sha256": "565e32edd145d31d605cd1b2c2fd339aee3a44bb3a8e8a52cd5e199d1e9c2041",
+   "front_png": "assets/PA-Quest-6.2-Front Cover.png",
+   "front_sha256": "8e043518cc6a4a1b7edb58c087d0881df44c05f8f6899a7a165f72911f5f7587",
+   "front_vs_wide_cut_mean_abs_diff": 2.02,
+   "front_vs_wide_cut_best_shift_dx_dy": [
+    -1,
+    -1
+   ],
+   "old_margin_front_px_194a9eb4": -119.5,
+   "heroes": [
+    {
+     "name": "boy",
+     "x0": 472,
+     "x1": 800,
+     "x0_wide": 1262,
+     "x1_wide": 1472,
+     "head_top_x_wide": 1370,
+     "head_top_wide_px": 446,
+     "head_top_front_px": 696.9,
+     "part_at_top": "cowlick tuft",
+     "banner_bottom_under_hero_front_px": 590.6,
+     "margin_front_px": 103.3,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Quest-6.2-boy.png",
+     "crop_box_front": [
+      531,
+      606,
+      751,
+      766
+     ]
+    },
+    {
+     "name": "girl",
+     "x0": 832,
+     "x1": 1219,
+     "x0_wide": 1492,
+     "x1_wide": 1740,
+     "head_top_x_wide": 1500,
+     "head_top_wide_px": 535,
+     "head_top_front_px": 836.0,
+     "part_at_top": "hair strand on the crown",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 242.4,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Quest-6.2-girl.png",
+     "crop_box_front": [
+      734,
+      746,
+      954,
+      906
+     ]
+    },
+    {
+     "name": "fox",
+     "x0": 1071,
+     "x1": 1305,
+     "x0_wide": 1645,
+     "x1_wide": 1795,
+     "head_top_x_wide": 1699,
+     "head_top_wide_px": 876,
+     "head_top_front_px": 1368.9,
+     "part_at_top": "ear tip",
+     "banner_bottom_under_hero_front_px": 415.9,
+     "margin_front_px": 775.3,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Quest-6.2-fox.png",
+     "crop_box_front": [
+      1045,
+      1278,
+      1265,
+      1438
+     ]
+    }
+   ],
+   "margin": 103.3,
+   "verdict": "PASS"
+  },
+  {
+   "book": "Adventure-7.1",
+   "banner_bottom_front_px": 593.6,
+   "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+   "wide_picture": "assets/PA-Adventure-7.1-wide.png",
+   "wide_sha256": "01b043101fc889eca94465a19cc2d834007a642ed0a05ad52f771fcfde12d874",
+   "front_png": "assets/PA-Adventure-7.1-Front Cover.png",
+   "front_sha256": "53c559805644627305088c4239d61bf74a13e156a6d7509c3ea03abfa5733150",
+   "front_vs_wide_cut_mean_abs_diff": 1.58,
+   "front_vs_wide_cut_best_shift_dx_dy": [
+    -1,
+    -1
+   ],
+   "old_margin_front_px_194a9eb4": -38.2,
+   "heroes": [
+    {
+     "name": "boy",
+     "x0": 344,
+     "x1": 667,
+     "x0_wide": 1180,
+     "x1_wide": 1387,
+     "head_top_x_wide": 1282,
+     "head_top_wide_px": 498,
+     "head_top_front_px": 778.2,
+     "part_at_top": "cowlick tuft",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 184.6,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-7.1-boy.png",
+     "crop_box_front": [
+      393,
+      688,
+      613,
+      848
+     ]
+    },
+    {
+     "name": "girl",
+     "x0": 699,
+     "x1": 1071,
+     "x0_wide": 1407,
+     "x1_wide": 1645,
+     "head_top_x_wide": 1500,
+     "head_top_wide_px": 589,
+     "head_top_front_px": 920.4,
+     "part_at_top": "hair crown",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 326.8,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-7.1-girl.png",
+     "crop_box_front": [
+      734,
+      830,
+      954,
+      990
+     ]
+    },
+    {
+     "name": "fox",
+     "x0": 950,
+     "x1": 1221,
+     "x0_wide": 1568,
+     "x1_wide": 1741,
+     "head_top_x_wide": 1632,
+     "head_top_wide_px": 887,
+     "head_top_front_px": 1386.0,
+     "part_at_top": "ear tip",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 792.4,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-7.1-fox.png",
+     "crop_box_front": [
+      940,
+      1296,
+      1160,
+      1456
+     ]
+    }
+   ],
+   "margin": 184.6,
+   "verdict": "PASS"
+  },
+  {
+   "book": "Adventure-7.2",
+   "banner_bottom_front_px": 593.6,
+   "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+   "wide_picture": "assets/PA-Adventure-7.2-wide.png",
+   "wide_sha256": "10249d2893988aab0f90d20cda3503173edaf63f26afcd0d7714f6d0f54e311c",
+   "front_png": "assets/PA-Adventure-7.2-Front Cover.png",
+   "front_sha256": "7fe4b57060d91c9331f550911a03b07fb2dbe69f4e5077b7cb09ba45d5fbf0e1",
+   "front_vs_wide_cut_mean_abs_diff": 2.34,
+   "front_vs_wide_cut_best_shift_dx_dy": [
+    -1,
+    -1
+   ],
+   "old_margin_front_px_194a9eb4": 99.3,
+   "heroes": [
+    {
+     "name": "boy",
+     "x0": 524,
+     "x1": 769,
+     "x0_wide": 1295,
+     "x1_wide": 1452,
+     "head_top_x_wide": 1390,
+     "head_top_wide_px": 586,
+     "head_top_front_px": 915.7,
+     "part_at_top": "cowlick tuft",
+     "banner_bottom_under_hero_front_px": 583.5,
+     "margin_front_px": 322.1,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-7.2-boy.png",
+     "crop_box_front": [
+      562,
+      825,
+      782,
+      985
+     ]
+    },
+    {
+     "name": "girl",
+     "x0": 844,
+     "x1": 1250,
+     "x0_wide": 1500,
+     "x1_wide": 1760,
+     "head_top_x_wide": 1600,
+     "head_top_wide_px": 675,
+     "head_top_front_px": 1054.8,
+     "part_at_top": "hair crown",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 461.2,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-7.2-girl.png",
+     "crop_box_front": [
+      890,
+      964,
+      1110,
+      1124
+     ]
+    },
+    {
+     "name": "fox",
+     "x0": 1077,
+     "x1": 1268,
+     "x0_wide": 1649,
+     "x1_wide": 1771,
+     "head_top_x_wide": 1680,
+     "head_top_wide_px": 967,
+     "head_top_front_px": 1511.1,
+     "part_at_top": "ear tip",
+     "banner_bottom_under_hero_front_px": 389.2,
+     "margin_front_px": 917.5,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-7.2-fox.png",
+     "crop_box_front": [
+      1015,
+      1421,
+      1235,
+      1581
+     ]
+    }
+   ],
+   "margin": 322.1,
+   "verdict": "PASS"
+  },
+  {
+   "book": "Adventure-8.1",
+   "banner_bottom_front_px": 593.6,
+   "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+   "wide_picture": "assets/PA-Adventure-8.1-wide.png",
+   "wide_sha256": "6c0c4cef16c6b05c67279a071dbde8acd947ffa64e3632415e5864033473739e",
+   "front_png": "assets/PA-Adventure-8.1-Front Cover.png",
+   "front_sha256": "b67d2deeecb6a599c4e49c32e5517c6e4574e32705f1d09d5adfb0daee3b3bd9",
+   "front_vs_wide_cut_mean_abs_diff": 1.88,
+   "front_vs_wide_cut_best_shift_dx_dy": [
+    -1,
+    -1
+   ],
+   "old_margin_front_px_194a9eb4": -80.4,
+   "heroes": [
+    {
+     "name": "boy",
+     "x0": 339,
+     "x1": 680,
+     "x0_wide": 1177,
+     "x1_wide": 1395,
+     "head_top_x_wide": 1287,
+     "head_top_wide_px": 471,
+     "head_top_front_px": 736.0,
+     "part_at_top": "cowlick tuft",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 142.4,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-8.1-boy.png",
+     "crop_box_front": [
+      401,
+      646,
+      621,
+      806
+     ]
+    },
+    {
+     "name": "girl",
+     "x0": 714,
+     "x1": 1074,
+     "x0_wide": 1417,
+     "x1_wide": 1647,
+     "head_top_x_wide": 1505,
+     "head_top_wide_px": 565,
+     "head_top_front_px": 882.9,
+     "part_at_top": "hair crown",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 289.3,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-8.1-girl.png",
+     "crop_box_front": [
+      742,
+      792,
+      962,
+      952
+     ]
+    },
+    {
+     "name": "fox",
+     "x0": 1022,
+     "x1": 1265,
+     "x0_wide": 1614,
+     "x1_wide": 1769,
+     "head_top_x_wide": 1668,
+     "head_top_wide_px": 931,
+     "head_top_front_px": 1454.8,
+     "part_at_top": "ear tip",
+     "banner_bottom_under_hero_front_px": 579.9,
+     "margin_front_px": 861.2,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-8.1-fox.png",
+     "crop_box_front": [
+      997,
+      1364,
+      1217,
+      1524
+     ]
+    }
+   ],
+   "margin": 142.4,
+   "verdict": "PASS"
+  },
+  {
+   "book": "Adventure-8.2",
+   "banner_bottom_front_px": 593.6,
+   "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+   "wide_picture": "assets/PA-Adventure-8.2-wide.png",
+   "wide_sha256": "c623c5f9e9029dd92f47893f0cf3bfb7611f8e73dbea20be25cd083559a0412a",
+   "front_png": "assets/PA-Adventure-8.2-Front Cover.png",
+   "front_sha256": "43e28229379ce25d0298602d50da0f28d593444e93695600b728d8c5cbf021a1",
+   "front_vs_wide_cut_mean_abs_diff": 1.95,
+   "front_vs_wide_cut_best_shift_dx_dy": [
+    -1,
+    -1
+   ],
+   "old_margin_front_px_194a9eb4": -138.2,
+   "heroes": [
+    {
+     "name": "boy",
+     "x0": 386,
+     "x1": 746,
+     "x0_wide": 1207,
+     "x1_wide": 1437,
+     "head_top_x_wide": 1325,
+     "head_top_wide_px": 434,
+     "head_top_front_px": 678.2,
+     "part_at_top": "cowlick tuft",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 84.6,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-8.2-boy.png",
+     "crop_box_front": [
+      461,
+      588,
+      681,
+      748
+     ]
+    },
+    {
+     "name": "girl",
+     "x0": 836,
+     "x1": 1227,
+     "x0_wide": 1495,
+     "x1_wide": 1745,
+     "head_top_x_wide": 1550,
+     "head_top_wide_px": 536,
+     "head_top_front_px": 837.6,
+     "part_at_top": "hair crown",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 244.0,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-8.2-girl.png",
+     "crop_box_front": [
+      812,
+      747,
+      1032,
+      907
+     ]
+    },
+    {
+     "name": "fox",
+     "x0": 1055,
+     "x1": 1310,
+     "x0_wide": 1635,
+     "x1_wide": 1798,
+     "head_top_x_wide": 1700,
+     "head_top_wide_px": 913,
+     "head_top_front_px": 1426.7,
+     "part_at_top": "ear tip",
+     "banner_bottom_under_hero_front_px": 563.9,
+     "margin_front_px": 833.1,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-8.2-fox.png",
+     "crop_box_front": [
+      1047,
+      1336,
+      1267,
+      1496
+     ]
+    }
+   ],
+   "margin": 84.6,
+   "verdict": "PASS"
+  },
+  {
+   "book": "Adventure-8.3",
+   "banner_bottom_front_px": 593.6,
+   "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+   "wide_picture": "assets/PA-Adventure-8.3-wide.png",
+   "wide_sha256": "d8586c73ccb2b31c9ab0bf7c901bffdf79feaf1137e3f0b6ef5de12d6a818f6b",
+   "front_png": "assets/PA-Adventure-8.3-Front Cover.png",
+   "front_sha256": "f35ead55e35ea67b20dd097b719c9a119b7c05d8f3607c13c89b7ad3bb5e5228",
+   "front_vs_wide_cut_mean_abs_diff": 2.23,
+   "front_vs_wide_cut_best_shift_dx_dy": [
+    -1,
+    -1
+   ],
+   "old_margin_front_px_194a9eb4": 39.9,
+   "heroes": [
+    {
+     "name": "boy",
+     "x0": 516,
+     "x1": 816,
+     "x0_wide": 1290,
+     "x1_wide": 1482,
+     "head_top_x_wide": 1395,
+     "head_top_wide_px": 548,
+     "head_top_front_px": 856.3,
+     "part_at_top": "cowlick tuft",
+     "banner_bottom_under_hero_front_px": 584.7,
+     "margin_front_px": 262.7,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-8.3-boy.png",
+     "crop_box_front": [
+      570,
+      766,
+      790,
+      926
+     ]
+    },
+    {
+     "name": "girl",
+     "x0": 883,
+     "x1": 1230,
+     "x0_wide": 1525,
+     "x1_wide": 1747,
+     "head_top_x_wide": 1600,
+     "head_top_wide_px": 583,
+     "head_top_front_px": 911.0,
+     "part_at_top": "hair crown",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 317.4,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-8.3-girl.png",
+     "crop_box_front": [
+      890,
+      821,
+      1110,
+      981
+     ]
+    },
+    {
+     "name": "fox",
+     "x0": 1044,
+     "x1": 1250,
+     "x0_wide": 1628,
+     "x1_wide": 1760,
+     "head_top_x_wide": 1665,
+     "head_top_wide_px": 962,
+     "head_top_front_px": 1503.2,
+     "part_at_top": "ear tip",
+     "banner_bottom_under_hero_front_px": 569.8,
+     "margin_front_px": 909.6,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-8.3-fox.png",
+     "crop_box_front": [
+      992,
+      1413,
+      1212,
+      1573
+     ]
+    }
+   ],
+   "margin": 262.7,
+   "verdict": "PASS"
+  },
+  {
+   "book": "Adventure-9.1",
+   "banner_bottom_front_px": 593.6,
+   "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+   "wide_picture": "assets/PA-Adventure-9.1-wide.png",
+   "wide_sha256": "cad8351fee0a47fb9f44a4baf8eb001ff7fffd47ed2b7093b2bad66c3df901a9",
+   "front_png": "assets/PA-Adventure-9.1-Front Cover.png",
+   "front_sha256": "350144634786427d47c9a4e370a0f16911dc9081e6692660b0819970edb79781",
+   "front_vs_wide_cut_mean_abs_diff": 2.09,
+   "front_vs_wide_cut_best_shift_dx_dy": [
+    -1,
+    -1
+   ],
+   "old_margin_front_px_194a9eb4": -142.9,
+   "heroes": [
+    {
+     "name": "boy",
+     "x0": 445,
+     "x1": 782,
+     "x0_wide": 1245,
+     "x1_wide": 1460,
+     "head_top_x_wide": 1350,
+     "head_top_wide_px": 431,
+     "head_top_front_px": 673.5,
+     "part_at_top": "hat top",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 79.9,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-9.1-boy.png",
+     "crop_box_front": [
+      500,
+      583,
+      720,
+      743
+     ]
+    },
+    {
+     "name": "girl",
+     "x0": 860,
+     "x1": 1243,
+     "x0_wide": 1510,
+     "x1_wide": 1755,
+     "head_top_x_wide": 1590,
+     "head_top_wide_px": 518,
+     "head_top_front_px": 809.4,
+     "part_at_top": "hair crown",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 215.8,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-9.1-girl.png",
+     "crop_box_front": [
+      875,
+      719,
+      1095,
+      879
+     ]
+    },
+    {
+     "name": "fox",
+     "x0": 1071,
+     "x1": 1313,
+     "x0_wide": 1645,
+     "x1_wide": 1800,
+     "head_top_x_wide": 1697,
+     "head_top_wide_px": 899,
+     "head_top_front_px": 1404.8,
+     "part_at_top": "ear tip",
+     "banner_bottom_under_hero_front_px": 415.9,
+     "margin_front_px": 811.2,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-9.1-fox.png",
+     "crop_box_front": [
+      1042,
+      1314,
+      1262,
+      1474
+     ]
+    }
+   ],
+   "margin": 79.9,
+   "verdict": "PASS"
+  },
+  {
+   "book": "Adventure-9.2",
+   "banner_bottom_front_px": 593.6,
+   "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+   "wide_picture": "assets/PA-Adventure-9.2-wide.png",
+   "wide_sha256": "02aaf515b8b48b7a471ca13caf2923fe437497e1b83f4ec8c0a3440f454f1e3c",
+   "front_png": "assets/PA-Adventure-9.2-Front Cover.png",
+   "front_sha256": "a34364307c186b872d8efadd8681ad1800252158c53ecdbc87d002a061502fa0",
+   "front_vs_wide_cut_mean_abs_diff": 2.25,
+   "front_vs_wide_cut_best_shift_dx_dy": [
+    -1,
+    -1
+   ],
+   "old_margin_front_px_194a9eb4": -53.8,
+   "heroes": [
+    {
+     "name": "boy",
+     "x0": 425,
+     "x1": 750,
+     "x0_wide": 1232,
+     "x1_wide": 1440,
+     "head_top_x_wide": 1350,
+     "head_top_wide_px": 488,
+     "head_top_front_px": 762.6,
+     "part_at_top": "cowlick tuft",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 169.0,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-9.2-boy.png",
+     "crop_box_front": [
+      500,
+      672,
+      720,
+      832
+     ]
+    },
+    {
+     "name": "girl",
+     "x0": 777,
+     "x1": 1144,
+     "x0_wide": 1457,
+     "x1_wide": 1692,
+     "head_top_x_wide": 1550,
+     "head_top_wide_px": 557,
+     "head_top_front_px": 870.4,
+     "part_at_top": "hair crown",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 276.8,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-9.2-girl.png",
+     "crop_box_front": [
+      812,
+      780,
+      1032,
+      940
+     ]
+    },
+    {
+     "name": "fox",
+     "x0": 993,
+     "x1": 1254,
+     "x0_wide": 1595,
+     "x1_wide": 1762,
+     "head_top_x_wide": 1660,
+     "head_top_wide_px": 938,
+     "head_top_front_px": 1465.7,
+     "part_at_top": "ear tip",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 872.1,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-9.2-fox.png",
+     "crop_box_front": [
+      984,
+      1375,
+      1204,
+      1535
+     ]
+    }
+   ],
+   "margin": 169.0,
+   "verdict": "PASS"
+  },
+  {
+   "book": "Adventure-9.3",
+   "banner_bottom_front_px": 593.6,
+   "transform": "front_y = wide_y x 1.56263; front_x = (wide_x - 960) x 1.56309",
+   "wide_picture": "assets/PA-Adventure-9.3-wide.png",
+   "wide_sha256": "d5148509a4411b3122669682ca2b5ffdbb8cceb0377cd33b761d40f79aa5057d",
+   "front_png": "assets/PA-Adventure-9.3-Front Cover.png",
+   "front_sha256": "cf4d704710e655b05b3cffae67af71ddcb9c1423fc1a67f1ac81c2105a08a2ee",
+   "front_vs_wide_cut_mean_abs_diff": 1.7,
+   "front_vs_wide_cut_best_shift_dx_dy": [
+    -1,
+    -1
+   ],
+   "old_margin_front_px_194a9eb4": 52.4,
+   "heroes": [
+    {
+     "name": "boy",
+     "x0": 508,
+     "x1": 797,
+     "x0_wide": 1285,
+     "x1_wide": 1470,
+     "head_top_x_wide": 1372,
+     "head_top_wide_px": 556,
+     "head_top_front_px": 868.8,
+     "part_at_top": "cowlick tuft",
+     "banner_bottom_under_hero_front_px": 585.9,
+     "margin_front_px": 275.2,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-9.3-boy.png",
+     "crop_box_front": [
+      534,
+      778,
+      754,
+      938
+     ]
+    },
+    {
+     "name": "girl",
+     "x0": 797,
+     "x1": 1235,
+     "x0_wide": 1470,
+     "x1_wide": 1750,
+     "head_top_x_wide": 1540,
+     "head_top_wide_px": 651,
+     "head_top_front_px": 1017.3,
+     "part_at_top": "hair crown",
+     "banner_bottom_under_hero_front_px": 593.6,
+     "margin_front_px": 423.7,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-9.3-girl.png",
+     "crop_box_front": [
+      797,
+      927,
+      1017,
+      1087
+     ]
+    },
+    {
+     "name": "fox",
+     "x0": 1093,
+     "x1": 1280,
+     "x0_wide": 1659,
+     "x1_wide": 1779,
+     "head_top_x_wide": 1694,
+     "head_top_wide_px": 959,
+     "head_top_front_px": 1498.6,
+     "part_at_top": "ear tip",
+     "banner_bottom_under_hero_front_px": 140.2,
+     "margin_front_px": 905.0,
+     "verdict": "PASS",
+     "drop_front_px": 0.0,
+     "drop_wide_px": 0.0,
+     "crop": "/home/daniebo/.cache/covers-r8/crops/Adventure-9.3-fox.png",
+     "crop_box_front": [
+      1037,
+      1408,
+      1257,
+      1568
+     ]
+    }
+   ],
+   "margin": 275.2,
+   "verdict": "PASS"
+  }
+ ],
+ "failing_books": [],
+ "measurement": "r8: checker run on this json (see the r8 log)"
+}
