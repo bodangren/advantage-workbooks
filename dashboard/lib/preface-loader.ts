@@ -1,11 +1,14 @@
 export interface PrefaceData {
   title: string;
   text: string;
+  /** The series of the text. A book prints this preface only when its own series matches (D-S6-2). */
+  series: string;
 }
 
 const PREFACE_DATA: Record<string, PrefaceData> = {
   A1: {
     title: "Origins — Your Journey Starts Here",
+    series: 'Origins',
     text: `Every hero's story begins somewhere. Welcome to Origins, the first stage of your Reading Advantage journey.
 
 This workbook is designed for learners who are just beginning to read in English. Each article is approximately 250 words—short enough to feel achievable, long enough to build real reading skill. Reading Advantage is built on the principle of extensive reading: learning English naturally by reading a lot at the right level. You do not need to understand every word. Focus on meaning, enjoy the content, and trust that your ability will grow with each page you read.
@@ -28,6 +31,7 @@ Phase 4 - Practice (Steps 10-13): Practice vocabulary through matching and fill-
   },
   A2: {
     title: "Quest — Your Quest Awaits",
+    series: 'Quest',
     text: `You have taken your first steps. Now it is time to set out on your quest.
 
 This workbook is designed for learners who are ready to move beyond the basics and explore a wider range of topics. At the Quest level, you will read longer texts (around 350-400 words) that challenge you while remaining understandable. Extensive reading remains at the heart of your learning. When you read texts at the right level, your brain naturally absorbs new vocabulary and grammar patterns. The goal is steady progress, not perfection.
@@ -50,6 +54,7 @@ Phase 4 - Practice (Steps 10-13): Reinforce vocabulary through matching and cont
   },
   B1: {
     title: "Adventure — Your Adventure's in Sight",
+    series: 'Adventure',
     text: `You are no longer just learning to read—you are reading to discover.
 
 The Adventure level is designed for learners who are becoming independent readers. Texts in this workbook range from 500-600 words and explore topics that ask you to think beyond the surface. At this stage, extensive reading becomes especially powerful. As you read more, you begin to acquire vocabulary and grammar naturally through repeated exposure. Each article is chosen to stretch your ability while keeping reading enjoyable.
@@ -72,6 +77,7 @@ Phase 4 - Practice (Steps 10-13): Consolidate vocabulary through contextualized 
   },
   B2: {
     title: "Hero — You're the Hero in the Story",
+    series: 'Hero',
     text: `At this level, you step into a leadership role in your own learning.
 
 Hero is designed for upper-intermediate readers who are ready to engage with complex ideas and authentic-style texts. Articles range from 650-1000 words and address topics that require critical thinking and nuanced understanding. Extensive reading at this level accelerates growth. When you read widely and consistently, your vocabulary expands rapidly and your understanding of structure, style, and rhetorical strategies deepens.
@@ -94,6 +100,7 @@ Phase 4 - Practice (Steps 10-13): Master academic and sophisticated vocabulary t
   },
   C1: {
     title: "Legend — Join the Legion of Learners",
+    series: 'Legend',
     text: `Few reach this stage. Welcome to Legend.
 
 This workbook is designed for advanced readers ready to engage with demanding texts similar to those written for educated native speakers. Articles range from 800-1200 words and explore abstract, academic, and specialized topics. At this level, extensive reading refines intuition. You are not just learning new words—you are developing sensitivity to tone, register, style, implication, and the subtle architecture of sophisticated discourse.
@@ -132,4 +139,24 @@ export function getPrefaceByCefrLevel(cefrLevel: string | null | undefined): Pre
   }
 
   return null;
+}
+
+/**
+ * The preface of a book, chosen only when the series of the book matches the series of the text
+ * (decision D-S6-2, track primary_v2_look_20261020). The A1 text belongs to Origins, so a Quest
+ * book at A1 gets no preface page. The old selection stays for its other callers (row R27).
+ * @param seriesName The series of the book, from project.json. The compile route falls back to 'Reading Advantage'.
+ * @param cefrLevel The CEFR level of the book.
+ * @returns The preface when the level and the series both match, else null.
+ */
+export function getPrefaceBySeries(
+  seriesName: string | null | undefined,
+  cefrLevel: string | null | undefined
+): PrefaceData | null {
+  const preface = getPrefaceByCefrLevel(cefrLevel);
+  if (!preface || !seriesName) {
+    return null;
+  }
+
+  return preface.series.toLowerCase() === seriesName.trim().toLowerCase() ? preface : null;
 }

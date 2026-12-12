@@ -1,0 +1,123 @@
+Green run, task S6.F2 (fix round 1), track primary_v2_look_20261020
+Run id: 10718 (the earlier blocked run was 10697).
+Role base: ce280f50f358d25517aec8947685ee680b6cdc75 (git rev-parse HEAD at start; it matched)
+Phase base: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+Fix round base: d23171bac1251fe7654e31962b4123caaba37b4d (MEASURE_PHASE_BASE_SHA for row R11)
+Strategy amendment 2 of 2026-12-13 governs this run: five allowed files, two shapes for R20, the
+keep container on top of the break-after pair, and the seven accepted chibi hash failures.
+No Thai character sits in this file.
+
+== What changed since run 10697 ==
+Run 10697 was blocked on row R23. Two scoped break-after: avoid rules passed R20 and fixed
+lessons 4, 8, 9 and 14. Lesson 13 kept the step 3 header alone at the foot of page 3. The hero
+keep neutraliser changed nothing. One keep container passed R23. Amendment 2 allowed the fifth
+file, so this run adds the container.
+
+== D1, what fixed R23 for lesson 13 ==
+The fix has two parts, both kept:
+1. The two scoped rules in dashboard/lib/document-wrapper/chibi-quest-styles.ts:
+   .look-chibi-quest .read-article-step .section-header { break-after: avoid; ... }
+   .look-chibi-quest .read-article-step .qr-box { break-after: avoid; ... }
+2. One keep container, .chibi-step3-keep, with break-inside: avoid and page-break-inside: avoid,
+   scoped under .look-chibi-quest in the same file.
+The markup sits in dashboard/templates/partials/primary/read-the-article.html, in the chibi branch
+only. The container holds the step 3 header, the QR box, one .article-container with the marking
+key and the hero row. Paragraphs 2 and later sit in a second .article-container after the keep
+container. The classic branch renders the same bytes as HEAD: row R22 reads the four golden
+variants and passes.
+No keep rule sits on .article-image-area or on .article-image-box: row R21 passes.
+
+The container fixed lesson 13. The group moved whole to page 4, so the header, the QR box, the
+marking key and the hero row share one page.
+
+R23 result for each of the five lessons (rendered PDF, measured by the diagnostic of the test
+method; the test itself passes all five):
+  lesson 4:  step 3 page 3, hero page 3, paragraph 1 page 3
+  lesson 8:  step 3 page 3, hero page 3, paragraph 1 page 3
+  lesson 9:  step 3 page 3, hero page 3, paragraph 1 page 3
+  lesson 13: step 3 page 4, hero page 4, paragraph 1 page 4 (the group moved whole)
+  lesson 14: step 3 page 3, hero page 3, paragraph 1 page 3
+Each lesson holds the step 3 header on exactly one page.
+
+== D2, the preface by series ==
+dashboard/lib/preface-loader.ts gains a series field on each of the five texts and one exported
+function, getPrefaceBySeries(seriesName, cefrLevel). A text returns only when the series of the
+book matches: A1 Origins, A2 Quest, B1 Adventure, B2 Hero, C1 Legend.
+getPrefaceByCefrLevel keeps its nine facts for its other callers (row R27).
+dashboard/app/api/projects/[projectId]/compile/route.ts calls getPrefaceBySeries with the series
+name it reads. A project with no project.json gives the fallback series 'Reading Advantage', which
+matches no text, so it prints no preface. The print book script still calls the compile route.
+
+== Gates on the final content (five files) ==
+GREEN_TEST_COMMAND (both files), MEASURE_PHASE_BASE_SHA=d23171ba, TMPDIR=/home/daniebo/.cache/tmp:
+  exit 0. Test files: 2 passed. Tests: 22 passed, 0 skipped. R20 to R29 and R01 to R12 pass,
+  including R23 and R11.
+PROJECT_LINT exit 0.
+PROJECT_CHECKS (tsc --noEmit) exit 0.
+Regression file run, 18 files: exit 1 with 7 failed and 148 passed. 17 files pass.
+  The 7 failures sit in dashboard/__tests__/section-order-regression.test.ts and are the accepted
+  red set of amendment 2, until a Red role re-pins the hashes (row R30):
+    renders every case to the stored bytes, in one process and in table order
+    matches the stored hash: FULL/chibi-quest
+    matches the stored hash: SPARSE/chibi-quest
+    matches the stored hash: ABSENT/chibi-quest
+    matches the stored hash: LEGACY/chibi-quest
+    matches the stored hash: FULL-strip/chibi-quest
+    renders the lesson with an undefined section_order like the lesson without the key: chibi-quest
+  The 12 non-chibi per-key tests pass. The other 17 files pass and hold the classic golden bytes,
+  the chibi picture keep, the print sizes, the kit, the hero row, the page flow, the print floor,
+  the step names, the look, the preface loader, the e2e integration, the print export, the print
+  section order, the lesson PDF and the print fonts:
+    section-order-regression (7 accepted failures), chibi-quest-picture-keep,
+    chibi-quest-picture-keep.adversarial, chibi-quest-print-sizes, chibi-quest-kit,
+    chibi-quest-hero-row-type, chibi-quest-hero-row.adversarial, chibi-quest-page-flow,
+    chibi-quest-print-floor.adversarial, chibi-quest-step-names,
+    chibi-quest-step-names.adversarial, workbook-look, preface-loader, e2e-integration,
+    print-export, section-order-print-rules, print-lesson-pdf, print-fonts.
+PROJECT_TESTS, the whole dashboard suite, one run, TMPDIR=/home/daniebo/.cache/tmp:
+  exit 1. Test files: 1 failed, 269 passed (270). Tests: 7 failed, 4798 passed (4805).
+  The 7 failures are the accepted chibi hash set above. No other test fails. The three earlier
+  failures of other tracks did not fail in this run. The exclude of
+  __tests__/storytime-unit2-sound-stage.test.ts stayed.
+
+== Mutants M16 to M27 ==
+File: measure/runs/primary_v2_look_20261020/green-s6fix1-mutants-ce280f50.txt.
+Each mutant ran on a scratch copy of the changed file, outside the repository, and the file came
+back with the same sha256 (all seven watched files restored). 12 of 12 fail their named row:
+  M16 R20, M17 R20, M18 R20, M19 R21, M20 R22, M21 R23, M22 R24, M23 R25, M24 R26, M25 R27,
+  M26 R28, M27 R11.
+M21 is now 'remove the keep container break-inside rule (break-inside: auto)'. It fails R23.
+M28 and M29 belong to the Red roles and did not run here.
+
+== Files ==
+Changed, five allowed files:
+  dashboard/lib/document-wrapper/chibi-quest-styles.ts
+  dashboard/templates/partials/primary/read-the-article.html
+  dashboard/lib/preface-loader.ts
+  dashboard/app/api/projects/[projectId]/compile/route.ts
+  (dashboard/templates/primary_template.html is unchanged; it is still an allowed path.)
+New evidence files:
+  measure/runs/primary_v2_look_20261020/green-s6fix1-mutants-ce280f50.txt
+  measure/runs/primary_v2_look_20261020/jr-green-s6fix1-ce280f50.log
+No test file changed. The hash fixture dashboard/__tests__/fixtures/section-order-hashes.json did
+not change. The plan task S6.F2 goes to [x] in a second commit with the first commit's SHA.
+
+MEASURE_AGENT_RESULT
+role: measure-green
+run_id: 10718
+status: complete
+track: primary_v2_look_20261020
+phase: ## Phase S6: Quest 5 printer file (fix round 1, task S6.F2)
+baseline_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+role_base_sha: ce280f50f358d25517aec8947685ee680b6cdc75
+fix_base_sha: d23171bac1251fe7654e31962b4123caaba37b4d
+commits: measure(green): phase S6 fix round 1 keep container and series-matched preface (track_id: primary_v2_look_20261020) (the SHA is in the final reply); then the plan [x] commit
+tests_run: GREEN_TEST_COMMAND exit 0 (22 passed, 0 skipped); PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; the 18-file regression run exit 1 with the 7 accepted chibi hash failures and 148 passed; PROJECT_TESTS exit 1 with the 7 accepted chibi hash failures and 4798 passed of 4805
+expected_failures: section-order-regression 7 tests (the 5 chibi per-key entries FULL, SPARSE, ABSENT, LEGACY, FULL-strip; the aggregate 'renders every case to the stored bytes' test; the 'undefined section_order ... chibi-quest' test). The re-pin Red role (row R30) turns them green.
+r23_result: lesson 4, 8, 9, 14 hold the step 3 header, the hero and paragraph 1 on page 3; lesson 13 holds them on page 4; each lesson holds the header once
+mutants: 12 of 12 fail their named row (M16 R20, M17 R20, M18 R20, M19 R21, M20 R22, M21 R23, M22 R24, M23 R25, M24 R26, M25 R27, M26 R28, M27 R11); file green-s6fix1-mutants-ce280f50.txt
+files_changed: dashboard/lib/document-wrapper/chibi-quest-styles.ts; dashboard/templates/partials/primary/read-the-article.html; dashboard/lib/preface-loader.ts; dashboard/app/api/projects/[projectId]/compile/route.ts; the plan file in the second commit
+plan_updates: task S6.F2 from [~] to [x] with this run's evidence and the implementation commit SHA
+handoff: The task S6.F3 (rebuild and gates S6-V01 to S6-V09, S6-V11 to S6-V15) comes next. The 7 section-order chibi hashes need a Red re-pin (row R30) in a separate commit after this one; until then the suite holds exactly those 7 red tests, as amendment 2 accepts. The S7 note must list the commits on the partial and on chibi-quest-styles.ts. The delivery file stays held, with no date.
+dispositions: none
+END_MEASURE_AGENT_RESULT

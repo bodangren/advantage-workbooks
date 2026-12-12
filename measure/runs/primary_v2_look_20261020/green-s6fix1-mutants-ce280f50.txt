@@ -1,0 +1,60 @@
+Green fix round 1 (task S6.F2), track primary_v2_look_20261020
+Hostile mutants M16 to M27, each on a scratch copy of the changed file.
+role_base_sha: ce280f50f358d25517aec8947685ee680b6cdc75
+phase_base_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+fix_base_sha: d23171bac1251fe7654e31962b4123caaba37b4d
+The file changes for one run and is restored from an in-memory copy; a sha256 check proves it.
+
+M16 (R20): remove the scoped break-after from the step 3 header | file dashboard/lib/document-wrapper/chibi-quest-styles.ts | exit 1 | failing rows [R20] | named row caught: YES | restore ok: True
+  Tests  1 failed | 9 passed (10)
+
+M17 (R20): set the step 3 header rule to break-after: auto | file dashboard/lib/document-wrapper/chibi-quest-styles.ts | exit 1 | failing rows [R20] | named row caught: YES | restore ok: True
+  Tests  1 failed | 9 passed (10)
+
+M18 (R20): move the keep rule out of the .look-chibi-quest scope | file dashboard/lib/document-wrapper/chibi-quest-styles.ts | exit 1 | failing rows [R20] | named row caught: YES | restore ok: True
+  Tests  1 failed | 9 passed (10)
+
+M19 (R21): add break-inside: avoid to the hero image area in the chibi scope | file dashboard/lib/document-wrapper/chibi-quest-styles.ts | exit 1 | failing rows [R21] | named row caught: YES | restore ok: True
+  Tests  1 failed | 9 passed (10)
+
+M20 (R22): change one classic print rule that the golden lesson reads (paragraph margin 14px to 15px) | file dashboard/templates/primary_template.html | exit 1 | failing rows [R22] | named row caught: YES | restore ok: True
+  Tests  1 failed | 9 passed (10)
+
+M21 (R23): remove the keep container break-inside rule (break-inside: auto) | file dashboard/lib/document-wrapper/chibi-quest-styles.ts | exit 1 | failing rows [R23] | named row caught: YES | restore ok: True
+  Tests  1 failed | 9 passed (10)
+
+M22 (R24): remove the series check from the new selection | file dashboard/lib/preface-loader.ts | exit 1 | failing rows [R24, R26, R28] | named row caught: YES | restore ok: True
+  Tests  3 failed | 7 passed (10)
+
+M23 (R25): give the A1 key the Quest series and text | file dashboard/lib/preface-loader.ts | exit 1 | failing rows [R24, R25, R26, R27, R28] | named row caught: YES | restore ok: True
+  Tests  5 failed | 5 passed (10)
+
+M24 (R26): let every key serve every series, including the fallback series name | file dashboard/lib/preface-loader.ts | exit 1 | failing rows [R24, R26, R28] | named row caught: YES | restore ok: True
+  Tests  3 failed | 7 passed (10)
+
+M25 (R27): return null for 'PRE-A1' | file dashboard/lib/preface-loader.ts | exit 1 | failing rows [R27] | named row caught: YES | restore ok: True
+  Tests  1 failed | 9 passed (10)
+
+M26 (R28): read the preface in the print script from the loader | file dashboard/scripts/print/make-book-pdf.ts | exit 1 | failing rows [R28] | named row caught: YES | restore ok: True
+  Tests  1 failed | 9 passed (10)
+
+M27 (R11): change one line of dashboard/lib/document-wrapper/styles.ts (out of the allowed set) | file dashboard/lib/document-wrapper/styles.ts | exit 1 | failing rows [R11] | named row caught: YES | restore ok: True
+  Tests  1 failed | 11 passed (12)
+
+Every watched file restored to its pre-mutant sha256: True
+
+MUTANT	ROW	EXIT	NAMED ROW FAILED
+M16	R20	1	YES
+M17	R20	1	YES
+M18	R20	1	YES
+M19	R21	1	YES
+M20	R22	1	YES
+M21	R23	1	YES
+M22	R24	1	YES
+M23	R25	1	YES
+M24	R26	1	YES
+M25	R27	1	YES
+M26	R28	1	YES
+M27	R11	1	YES
+
+Thai characters in this file: 0

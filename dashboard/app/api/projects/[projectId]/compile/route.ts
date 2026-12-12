@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { listLessons, readLesson, readProjectMetadata } from '@/lib/filesystem';
 import { renderMultipleLessons } from '@/lib/template-renderer';
 import { wrapWorkbookDocument, type TocEntry, type AnswerKeyEntry, type TeacherGuideEntry, type SpellingPracticeEntry } from '@/lib/workbook-document-wrapper';
-import { getPrefaceByCefrLevel } from '@/lib/preface-loader';
+import { getPrefaceBySeries } from '@/lib/preface-loader';
 import { answerKeyEntry } from '@/lib/document-wrapper/sections/answer-key';
 import { projectLook } from '@/lib/look';
 import type { WorkbookLesson } from '@/lib/workbook-schema';
@@ -185,7 +185,8 @@ export async function GET(
 
     const lessonsHtml = await renderMultipleLessons(loadedLessons, renderOptions);
 
-    const prefaceData = getPrefaceByCefrLevel(cefrLevel);
+    // Decision D-S6-2: the preface prints only when the series of the book matches the text.
+    const prefaceData = getPrefaceBySeries(seriesName, cefrLevel);
 
     const fullHtml = wrapWorkbookDocument(lessonsHtml, tocEntries, {
       seriesName: bookName,

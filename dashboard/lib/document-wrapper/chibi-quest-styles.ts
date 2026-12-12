@@ -132,10 +132,21 @@ body.look-chibi-quest {
 /* F27: the key sits before the row. A chibi-only compact box keeps the row on page 3 (P17). */
 .look-chibi-quest .read-article-step .marking-legend { margin-bottom: 4px; padding: 2px 10px; }
 
-/* Step 3 keeps its title and QR box with the article (P17, spec.md line 72). The top margin of
-   the step header stays the UX-1 4 mm rule. */
-.look-chibi-quest .read-article-step .section-header { margin-bottom: 4px; }
-.look-chibi-quest .read-article-step .qr-box { margin: 2px 0 4px; padding: 4px 8px; }
+/* Step 3 keeps its title, its QR box, the marking key and the hero row on one page (P17,
+   spec.md line 72; fix round 1, decision D-S6-3). The top margin of the step header stays the
+   UX-1 4 mm rule.
+   Two rules carry the fix. (1) The step header and the QR box declare break-after: avoid. The
+   classic @media print block states the same two breaks inside a media query, and Paged.js did
+   not apply them there. So the header and the QR box stayed alone at the foot of a page when the
+   hero row moved whole to the next page (book pages 51, 109, 124, 181, 196). (2) The keep
+   container .chibi-step3-keep holds the header, the QR box, the marking key and the hero row.
+   The template wraps those four elements in it for this look only. Paged.js moves the whole
+   group to the next page when it does not fit, so the header never prints alone. Run 10697
+   proved that the break-after pair alone left lesson 13 orphaned. No keep rule goes on the hero
+   wrappers: row R21 pins that guard (P11). */
+.look-chibi-quest .chibi-step3-keep { break-inside: avoid; page-break-inside: avoid; }
+.look-chibi-quest .read-article-step .section-header { margin-bottom: 4px; break-after: avoid; page-break-after: avoid; }
+.look-chibi-quest .read-article-step .qr-box { margin: 2px 0 4px; padding: 4px 8px; break-after: avoid; page-break-after: avoid; }
 
 /* Page flow (UX2-1, UX2-2). The step 11 header stays with the start of its writing box, and the
    self-assessment strip stays with its MY SCORE box. No keep rule goes on the hero wrappers.
