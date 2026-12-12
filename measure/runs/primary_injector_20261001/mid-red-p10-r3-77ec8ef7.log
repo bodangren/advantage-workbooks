@@ -1,0 +1,236 @@
+# Red remediation round 2 (Phase 10, track primary_injector_20261001)
+# run_id: 10321
+# route: opencode/deepseek-v4.1-flash#high
+# role_base_sha: 77ec8ef725ee1952a202fc20881645dde20852c0
+# phase_base_sha: 5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c
+# date: 2026-12-12
+
+== RED_TEST_COMMAND ==
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run __tests__/delete-new-articles.test.ts"
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/Desktop/Workbooks/dashboard
+
+ ❯ __tests__/delete-new-articles.test.ts (26 tests | 8 failed) 31894ms
+   ❯ delete-new-articles remediation round 2 (rows R7 to R14) (8)
+     × R7 keeps a question that moves to an untargeted published keeper before the delete transaction 1092ms
+     × R8 keeps a question that gains a student answer just before the first DELETE 1068ms
+     × R9 keeps the rows when a package appears or the map row goes before the delete transaction 1088ms
+     × R10 refuses a manifest with repeated membership, and a late publication keeps every entry 1022ms
+     × R11 keeps an MCQ and a short-answer row that share one question UUID when an answer arrives 1144ms
+     × R12 keeps a keeper row that a CASCADE key from a target class points at 1118ms
+     × R13 refuses a whitespace-prefixed or single-dash approval token before any query 1072ms
+     × R14 refuses a package whose article id is a non-string value that holds the target UUID 1081ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/delete-new-articles.test.ts > delete-new-articles remediation round 2 (rows R7 to R14) > R7 keeps a question that moves to an untargeted published keeper before the delete transaction
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ __tests__/delete-new-articles.test.ts:1062:22
+    1060|             [question],
+    1061|         );
+    1062|         expect(rows).toHaveLength(1);
+       |                      ^
+    1063|         expect(rows[0].article_id).toBe(keeper.uuid);
+    1064|         expect(rows[0].c).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  __tests__/delete-new-articles.test.ts > delete-new-articles remediation round 2 (rows R7 to R14) > R8 keeps a question that gains a student answer just before the first DELETE
+AssertionError: expected { multiple_choice_questions: +0, …(3) } to deeply equal { multiple_choice_questions: 1, …(3) }
+
+- Expected
++ Received
+
+  {
+    "long_answer_questions": 0,
+-   "multiple_choice_questions": 1,
++   "multiple_choice_questions": 0,
+    "sentencs_and_words_for_flashcard": 0,
+    "short_answer_questions": 0,
+  }
+
+ ❯ __tests__/delete-new-articles.test.ts:1082:55
+    1080|         expect(applied.outcome).not.toBe('threw');
+    1081|         expect(fx.events).toContain('answered');
+    1082|         expect(await childCounts(fx.db, target.uuid)).toEqual(ONE_MCQ);
+       |                                                       ^
+    1083|         expect((await countsOf(fx.db, ['student_answers'])).student_an…
+    1084|         expect(applied.result?.deleted).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  __tests__/delete-new-articles.test.ts > delete-new-articles remediation round 2 (rows R7 to R14) > R9 keeps the rows when a package appears or the map row goes before the delete transaction
+AssertionError: expected { multiple_choice_questions: +0, …(3) } to deeply equal { multiple_choice_questions: 1, …(3) }
+
+- Expected
++ Received
+
+  {
+    "long_answer_questions": 0,
+-   "multiple_choice_questions": 1,
++   "multiple_choice_questions": 0,
+    "sentencs_and_words_for_flashcard": 0,
+    "short_answer_questions": 0,
+  }
+
+ ❯ __tests__/delete-new-articles.test.ts:1101:69
+    1099|         expect(packaged.outcome).not.toBe('threw');
+    1100|         expect(byPackage.events).toContain('packaged');
+    1101|         expect(await childCounts(byPackage.db, packageTarget.uuid)).to…
+       |                                                                     ^
+    1102|
+    1103|         const byMap = await fixture({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  __tests__/delete-new-articles.test.ts > delete-new-articles remediation round 2 (rows R7 to R14) > R10 refuses a manifest with repeated membership, and a late publication keeps every entry
+AssertionError: expected [ Array(1) ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ __tests__/delete-new-articles.test.ts:1141:34
+    1139|         });
+    1140|         expect([1, 2]).toContain(code);
+    1141|         expect(pgCalls.connects).toHaveLength(0);
+       |                                  ^
+    1142|         expect(output.length).toBeGreaterThan(0);
+    1143|         expect((await countsOf(fx.db, ['multiple_choice_questions'])).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  __tests__/delete-new-articles.test.ts > delete-new-articles remediation round 2 (rows R7 to R14) > R11 keeps an MCQ and a short-answer row that share one question UUID when an answer arrives
+AssertionError: expected { multiple_choice_questions: +0, …(3) } to deeply equal { multiple_choice_questions: 1, …(3) }
+
+- Expected
++ Received
+
+  {
+    "long_answer_questions": 0,
+-   "multiple_choice_questions": 1,
++   "multiple_choice_questions": 0,
+    "sentencs_and_words_for_flashcard": 0,
+    "short_answer_questions": 0,
+  }
+
+ ❯ __tests__/delete-new-articles.test.ts:1183:59
+    1181|         expect(applied.outcome).not.toBe('threw');
+    1182|         expect(fx.events).toContain('answered');
+    1183|         expect(await childCounts(fx.db, mcqArticle.uuid)).toEqual(ONE_…
+       |                                                           ^
+    1184|         expect((await childCounts(fx.db, saqArticle.uuid)).short_answe…
+    1185|         expect((await countsOf(fx.db, ['student_answers'])).student_an…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  __tests__/delete-new-articles.test.ts > delete-new-articles remediation round 2 (rows R7 to R14) > R12 keeps a keeper row that a CASCADE key from a target class points at
+AssertionError: expected { multiple_choice_questions: +0, …(3) } to deeply equal { multiple_choice_questions: 1, …(3) }
+
+- Expected
++ Received
+
+  {
+    "long_answer_questions": 0,
+-   "multiple_choice_questions": 1,
++   "multiple_choice_questions": 0,
+    "sentencs_and_words_for_flashcard": 0,
+    "short_answer_questions": 0,
+  }
+
+ ❯ __tests__/delete-new-articles.test.ts:1212:55
+    1210|         const applied = await runDelete(mod, fx, { apply: true, approv…
+    1211|         expect(applied.outcome).not.toBe('threw');
+    1212|         expect(await childCounts(fx.db, target.uuid)).toEqual(ONE_MCQ);
+       |                                                       ^
+    1213|         const { rows } = await fx.db.query<{ mcq_ref: string }>('SELEC…
+    1214|         expect(rows[0]?.mcq_ref).toBe(question);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  __tests__/delete-new-articles.test.ts > delete-new-articles remediation round 2 (rows R7 to R14) > R13 refuses a whitespace-prefixed or single-dash approval token before any query
+AssertionError: expected 'ok' to be 'threw' // Object.is equality
+
+Expected: "threw"
+Received: "ok"
+
+ ❯ __tests__/delete-new-articles.test.ts:1227:37
+    1225|             const queriesBefore = fx.queries.length;
+    1226|             const applied = await runDelete(mod, fx, { apply: true, ap…
+    1227|             expect(applied.outcome).toBe('threw');
+       |                                     ^
+    1228|             expect(applied.error?.message ?? '').toMatch(/approval|tas…
+    1229|             expect(fx.queries).toHaveLength(queriesBefore);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  __tests__/delete-new-articles.test.ts > delete-new-articles remediation round 2 (rows R7 to R14) > R14 refuses a package whose article id is a non-string value that holds the target UUID
+AssertionError: expected [ 'threw', 'refused' ] to include 'ok'
+ ❯ __tests__/delete-new-articles.test.ts:1253:38
+    1251|         const target = fx.articles[0];
+    1252|         const applied = await runDelete(mod, fx, { apply: true, approv…
+    1253|         expect(['threw', 'refused']).toContain(applied.outcome);
+       |                                      ^
+    1254|         expect(await childCounts(fx.db, target.uuid)).toEqual(ONE_MCQ);
+    1255|         expect(applied.result?.deleted ?? 0).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 18 passed (26)
+   Start at  07:18:54
+   Duration  32.07s (tests 100%)
+
+
+== PROJECT_LINT ==
+cd dashboard && npx eslint scripts/delete-new-articles.ts __tests__/delete-new-articles.test.ts --no-error-on-unmatched-pattern
+lint exit 0
+
+== PROJECT_CHECKS ==
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && npx tsc --noEmit"
+tsc exit 0
+
+== Scratch fix proof (outside the repository, deleted after the run) ==
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /tmp/opencode/red-proof-r3/dashboard && CI=true npx vitest run __tests__/delete-new-articles.test.ts"
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /tmp/opencode/red-proof-r3/dashboard
+
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  07:19:48
+   Duration  34.14s (tests 100%)
+
+
+MEASURE_AGENT_RESULT
+run_id: 10321
+role: measure-mid-red (Red remediation round 2)
+track: primary_injector_20261001
+phase: Phase 10: Deletion script for the new schema
+baseline_sha: 5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c
+phase_base_sha: 5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c
+role_base_sha: 77ec8ef725ee1952a202fc20881645dde20852c0
+head: the HEAD after the commit that holds this log
+commits: 1 (measure(red): phase 10 remediation tests for review blockers F14-F21)
+red_kind: failing_first
+tests: 8 new rows R7 to R14, one per blocker F14 to F21; focused file 26 tests, 8 failed, 18 passed, 0 skipped on the current script; 26 passed on the scratch fix
+files: dashboard/__tests__/delete-new-articles.test.ts, measure/tracks/primary_injector_20261001/plan.md, measure/runs/primary_injector_20261001/mid-red-p10-r3-77ec8ef7.log
+remaining_failures: R7 (F14), R8 (F15), R9 (F16), R10 (F17), R11 (F18), R12 (F19), R13 (F20), R14 (F21); each fails on the current script for the reason the row names
+status: complete
+RESULT: PASS

@@ -96,6 +96,14 @@ CREATE TABLE "fixture_cascade_notes" (
 );
 `;
 
+/**
+ * The fixture-only foreign key of row R12: a link from one target class to another
+ * target class, with the rule CASCADE. The new schema holds no such key.
+ */
+const QUESTION_CASCADE_FIXTURE_SQL = `
+ALTER TABLE "short_answer_questions" ADD COLUMN "mcq_ref" uuid REFERENCES "multiple_choice_questions" ("id") ON DELETE CASCADE;
+`;
+
 /** The canary URL of the CLI test. The parts stay apart, so no line holds a URL. */
 const CANARY = ['post' + 'gres', '://canary_' + 'user', ':canary_' + 'pw_93f1', '@127.0.0.1', ':1/canary_db'].join('');
 const SECRET_USER = 'canary_' + 'user';
@@ -295,6 +303,8 @@ interface FixtureOptions {
     ruleFixture?: boolean;
     /** The fixture-only table of row R3. */
     cascadeRuleFixture?: boolean;
+    /** The fixture-only foreign key of row R12. */
+    questionCascadeFixture?: boolean;
     /**
      * The parsed content of the target file. The default holds one group per target, and
      * every group holds the keep entry of that group (row R6 writes a broken manifest).
@@ -303,7 +313,7 @@ interface FixtureOptions {
 }
 
 async function fixture(opts: FixtureOptions): Promise<Fixture> {
-    const extraSql = `${opts.ruleFixture === true ? RULE_FIXTURE_SQL : ''}${opts.cascadeRuleFixture === true ? CASCADE_RULE_FIXTURE_SQL : ''}`;
+    const extraSql = `${opts.ruleFixture === true ? RULE_FIXTURE_SQL : ''}${opts.cascadeRuleFixture === true ? CASCADE_RULE_FIXTURE_SQL : ''}${opts.questionCascadeFixture === true ? QUESTION_CASCADE_FIXTURE_SQL : ''}`;
     const db = await makeDb(extraSql);
     const root = tempDir('delete-new-articles-');
     const events: string[] = [];
@@ -516,6 +526,41 @@ function stripTimes(text: string): string {
 /** The output names an article by its uuid or by its legacy id. Either name is a refusal. */
 function mentions(output: string, article: ArticleSpec): boolean {
     return output.includes(article.uuid) || output.includes(article.legacyId);
+}
+
+/** Runs one action once, just before the first write transaction begins. */
+function hookBeforeBegin(fx: Fixture, action: () => Promise<void>): void {
+    const inner = fx.client;
+    let fired = false;
+    fx.client = {
+        async query(text: string, values?: unknown[]) {
+            if (!fired && /^\s*begin/i.test(text) && !/read\s+only/i.test(text)) {
+                fired = true;
+                await action();
+            }
+            return inner.query(text, values);
+        },
+    };
+}
+
+/** Runs one action once, just before the first DELETE statement. */
+function hookBeforeFirstDelete(fx: Fixture, action: () => Promise<void>): void {
+    const inner = fx.client;
+    let fired = false;
+    fx.client = {
+        async query(text: string, values?: unknown[]) {
+            if (!fired && /^\s*delete\b/i.test(text)) {
+                fired = true;
+                await action();
+            }
+            return inner.query(text, values);
+        },
+    };
+}
+
+/** Writes one ASCII package file into the package folder of the fixture. */
+function writePackage(fx: Fixture, name: string, body: Record<string, unknown>): void {
+    fs.writeFileSync(path.join(fx.packagesDir, 'fixture-book', name), `${JSON.stringify(body, null, 1)}\n`);
 }
 
 /** A package file that holds one of the four id forms. */
@@ -830,7 +875,8 @@ describe('delete-new-articles remediation (rows R1 to R6)', () => {
         const dry = await runDelete(mod, fx, { apply: false });
         expect(dry.output).toContain(target.uuid);
         const applied = await runDelete(mod, fx, { apply: true, approvalRef: 'fixture-task-1', runner: fakeRunner(fx.events) });
-        expect(applied.result?.deleted ?? 0).toBe(0);
+        expect(applied.outcome).toBe('refused');
+        expect(applied.result?.deleted).toBe(0);
         expect(await childCounts(fx.db, target.uuid)).toEqual(PLAN_COUNTS);
         expect((await countsOf(fx.db, ['student_answers'])).student_answers).toBe(answersBefore);
     });
@@ -856,7 +902,8 @@ describe('delete-new-articles remediation (rows R1 to R6)', () => {
         };
         const applied = await runDelete(mod, fx, { apply: true, approvalRef: 'fixture-task-1', runner: fakeRunner(fx.events) });
         expect(fx.events).toContain('published');
-        expect(applied.result?.deleted ?? 0).toBe(0);
+        expect(applied.outcome).toBe('refused');
+        expect(applied.result?.deleted).toBe(0);
         expect(await childCounts(fx.db, target.uuid)).toEqual(PLAN_COUNTS);
     });
 
@@ -873,7 +920,8 @@ describe('delete-new-articles remediation (rows R1 to R6)', () => {
         const dry = await runDelete(mod, fx, { apply: false });
         expect(dry.output).toContain(target.uuid);
         const applied = await runDelete(mod, fx, { apply: true, approvalRef: 'fixture-task-1', runner: fakeRunner(fx.events) });
-        expect(applied.result?.deleted ?? 0).toBe(0);
+        expect(applied.outcome).toBe('refused');
+        expect(applied.result?.deleted).toBe(0);
         expect(await childCounts(fx.db, target.uuid)).toEqual(PLAN_COUNTS);
         expect((await countsOf(fx.db, ['fixture_cascade_notes'])).fixture_cascade_notes).toBe(1);
     });
@@ -925,7 +973,8 @@ describe('delete-new-articles remediation (rows R1 to R6)', () => {
         const dry = await runDelete(mod, fx, { apply: false });
         expect(dry.output).toContain(target.uuid);
         const applied = await runDelete(mod, fx, { apply: true, approvalRef: 'fixture-task-1', runner: fakeRunner(fx.events) });
-        expect(applied.result?.deleted ?? 0).toBe(0);
+        expect(applied.outcome).toBe('refused');
+        expect(applied.result?.deleted).toBe(0);
         expect(await childCounts(fx.db, target.uuid)).toEqual(PLAN_COUNTS);
 
         const bad = await fixture({
@@ -969,5 +1018,240 @@ describe('delete-new-articles remediation (rows R1 to R6)', () => {
             expect([1, 2]).toContain(code);
             expect(pgCalls.connects).toHaveLength(0);
         }
+    });
+});
+
+/**
+ * Rows R7 to R14 of Red remediation round 2 (2026-12-12).
+ *
+ * Review A round 2 (`measure/runs/primary_injector_20261001/review-a-p10-77ec8ef7.json`)
+ * found eight blocking findings, F14 to F21. Each row below is one finding and holds a
+ * falsifiable PGlite scenario that follows the repro of the review. The script of the
+ * current commit holds none of the eight fixes, so every row fails on its own.
+ */
+describe('delete-new-articles remediation round 2 (rows R7 to R14)', () => {
+    it('R7 keeps a question that moves to an untargeted published keeper before the delete transaction', async () => {
+        const mod = (await import('../scripts/delete-new-articles')) as unknown as DeleteModule;
+        const keeper: ArticleSpec = {
+            uuid: seedUuid(180),
+            legacyId: 'cMoveKeeper',
+            level: 5,
+            title: 'Fixture Title Move Keeper',
+            published: true,
+            untargeted: true,
+        };
+        const fx = await fixture({
+            articles: [
+                { uuid: seedUuid(181), legacyId: 'cMoveTarget', level: 5, title: 'Fixture Title Move Target', counts: ONE_MCQ },
+                keeper,
+            ],
+        });
+        const target = fx.articles[0];
+        const question = fx.children.get(target.legacyId)!.mcq[0];
+        hookBeforeBegin(fx, async () => {
+            await fx.db.query('UPDATE "multiple_choice_questions" SET "article_id" = $1 WHERE "id" = $2', [keeper.uuid, question]);
+            fx.events.push('moved');
+        });
+        const applied = await runDelete(mod, fx, { apply: true, approvalRef: 'fixture-task-1', runner: fakeRunner(fx.events) });
+        expect(applied.outcome).not.toBe('threw');
+        expect(fx.events).toContain('moved');
+        const { rows } = await fx.db.query<{ article_id: string; c: number }>(
+            'SELECT "article_id", count(*)::int AS c FROM "multiple_choice_questions" WHERE "id" = $1 GROUP BY "article_id"',
+            [question],
+        );
+        expect(rows).toHaveLength(1);
+        expect(rows[0].article_id).toBe(keeper.uuid);
+        expect(rows[0].c).toBe(1);
+        expect(await childCounts(fx.db, keeper.uuid)).toEqual(ONE_MCQ);
+    });
+
+    it('R8 keeps a question that gains a student answer just before the first DELETE', async () => {
+        const mod = (await import('../scripts/delete-new-articles')) as unknown as DeleteModule;
+        const fx = await fixture({
+            articles: [{ uuid: seedUuid(190), legacyId: 'cLateAnswer', level: 5, title: 'Fixture Title Late Answer', counts: ONE_MCQ }],
+        });
+        const target = fx.articles[0];
+        const question = fx.children.get(target.legacyId)!.mcq[0];
+        hookBeforeFirstDelete(fx, async () => {
+            await fx.db.query('INSERT INTO "student_answers" ("question_id", "user_id") VALUES ($1, $2)', [question, 'fixture-user']);
+            fx.events.push('answered');
+        });
+        const applied = await runDelete(mod, fx, { apply: true, approvalRef: 'fixture-task-1', runner: fakeRunner(fx.events) });
+        expect(applied.outcome).not.toBe('threw');
+        expect(fx.events).toContain('answered');
+        expect(await childCounts(fx.db, target.uuid)).toEqual(ONE_MCQ);
+        expect((await countsOf(fx.db, ['student_answers'])).student_answers).toBe(1);
+        expect(applied.result?.deleted).toBe(0);
+    });
+
+    it('R9 keeps the rows when a package appears or the map row goes before the delete transaction', async () => {
+        const mod = (await import('../scripts/delete-new-articles')) as unknown as DeleteModule;
+
+        const byPackage = await fixture({
+            articles: [{ uuid: seedUuid(200), legacyId: 'cLatePackage', level: 5, title: 'Fixture Title Late Package', counts: ONE_MCQ }],
+        });
+        const packageTarget = byPackage.articles[0];
+        hookBeforeBegin(byPackage, async () => {
+            writePackage(byPackage, 'late-package.json', packageBody('new', packageTarget));
+            byPackage.events.push('packaged');
+        });
+        const packaged = await runDelete(mod, byPackage, { apply: true, approvalRef: 'fixture-task-1', runner: fakeRunner(byPackage.events) });
+        expect(packaged.outcome).not.toBe('threw');
+        expect(byPackage.events).toContain('packaged');
+        expect(await childCounts(byPackage.db, packageTarget.uuid)).toEqual(ONE_MCQ);
+
+        const byMap = await fixture({
+            articles: [{ uuid: seedUuid(201), legacyId: 'cLateMap', level: 5, title: 'Fixture Title Late Map', counts: ONE_MCQ }],
+        });
+        const mapTarget = byMap.articles[0];
+        hookBeforeBegin(byMap, async () => {
+            await byMap.db.query('DELETE FROM "primary_legacy_id_map" WHERE "table_name" = $1 AND "legacy_id" = $2', ['article', mapTarget.legacyId]);
+            byMap.events.push('unmapped');
+        });
+        const unmapped = await runDelete(mod, byMap, { apply: true, approvalRef: 'fixture-task-1', runner: fakeRunner(byMap.events) });
+        expect(unmapped.outcome).not.toBe('threw');
+        expect(byMap.events).toContain('unmapped');
+        expect(await childCounts(byMap.db, mapTarget.uuid)).toEqual(ONE_MCQ);
+    });
+
+    it('R10 refuses a manifest with repeated membership, and a late publication keeps every entry', async () => {
+        const mod = (await import('../scripts/delete-new-articles')) as unknown as DeleteModule;
+        const k: ArticleSpec = { uuid: seedUuid(210), legacyId: 'cDupKeep', level: 5, title: 'Fixture Title Dup Keep', counts: ONE_MCQ };
+        const a: ArticleSpec = { uuid: seedUuid(211), legacyId: 'cDupA', level: 5, title: 'Fixture Title Dup A', counts: ONE_MCQ };
+        const b: ArticleSpec = { uuid: seedUuid(212), legacyId: 'cDupB', level: 5, title: 'Fixture Title Dup B', counts: ONE_MCQ };
+        const targetFile = {
+            groups: [
+                { level: 5, keep: k.legacyId, articles: [{ id: k.legacyId, title: k.title }, { id: a.legacyId, title: a.title }] },
+                {
+                    level: 5,
+                    keep: b.legacyId,
+                    articles: [{ id: b.legacyId, title: b.title }, { id: k.legacyId, title: k.title }, { id: a.legacyId, title: a.title }],
+                },
+            ],
+        };
+        const fx = await fixture({ articles: [k, a, b], targetFile });
+        const before = (await countsOf(fx.db, ['multiple_choice_questions'])).multiple_choice_questions;
+        process.env.PRIMARY_V2_DATABASE_URL = CANARY;
+        pgCalls.connects.length = 0;
+        let code = -1;
+        const output = await captureOutput(async () => {
+            code = await mod.main(['--apply', '--approval-ref', 'fixture-task-1', '--out', fx.outDir, '--targets', fx.targetsFile, '--packages', fx.packagesDir]);
+        });
+        expect([1, 2]).toContain(code);
+        expect(pgCalls.connects).toHaveLength(0);
+        expect(output.length).toBeGreaterThan(0);
+        expect((await countsOf(fx.db, ['multiple_choice_questions'])).multiple_choice_questions).toBe(before);
+
+        hookBeforeBegin(fx, async () => {
+            await fx.db.query('UPDATE "articles" SET "is_published" = true WHERE "id" = $1', [a.uuid]);
+            fx.events.push('published');
+        });
+        await runDelete(mod, fx, { apply: true, approvalRef: 'fixture-task-1', runner: fakeRunner(fx.events) });
+        for (const article of [k, a]) {
+            expect(await childCounts(fx.db, article.uuid)).toEqual(ONE_MCQ);
+        }
+    });
+
+    it('R11 keeps an MCQ and a short-answer row that share one question UUID when an answer arrives', async () => {
+        const mod = (await import('../scripts/delete-new-articles')) as unknown as DeleteModule;
+        const shared = seedUuid(30303);
+        const fx = await fixture({
+            articles: [
+                { uuid: seedUuid(220), legacyId: 'cSharedMcq', level: 5, title: 'Fixture Title Shared Mcq', counts: ONE_MCQ },
+                {
+                    uuid: seedUuid(221),
+                    legacyId: 'cSharedSaq',
+                    level: 5,
+                    title: 'Fixture Title Shared Saq',
+                    counts: { multiple_choice_questions: 0, short_answer_questions: 1, long_answer_questions: 0, sentencs_and_words_for_flashcard: 0 },
+                },
+            ],
+        });
+        const mcqArticle = fx.articles[0];
+        const saqArticle = fx.articles[1];
+        const oldMcq = fx.children.get(mcqArticle.legacyId)!.mcq[0];
+        const oldSaq = fx.children.get(saqArticle.legacyId)!.saq[0];
+        await fx.db.query('UPDATE "multiple_choice_questions" SET "id" = $1 WHERE "id" = $2', [shared, oldMcq]);
+        await fx.db.query('UPDATE "short_answer_questions" SET "id" = $1 WHERE "id" = $2', [shared, oldSaq]);
+        hookBeforeBegin(fx, async () => {
+            await fx.db.query('INSERT INTO "student_answers" ("question_id", "user_id") VALUES ($1, $2)', [shared, 'fixture-user']);
+            fx.events.push('answered');
+        });
+        const applied = await runDelete(mod, fx, { apply: true, approvalRef: 'fixture-task-1', runner: fakeRunner(fx.events) });
+        expect(applied.outcome).not.toBe('threw');
+        expect(fx.events).toContain('answered');
+        expect(await childCounts(fx.db, mcqArticle.uuid)).toEqual(ONE_MCQ);
+        expect((await childCounts(fx.db, saqArticle.uuid)).short_answer_questions).toBe(1);
+        expect((await countsOf(fx.db, ['student_answers'])).student_answers).toBe(1);
+        expect(applied.result?.deleted).toBe(0);
+    });
+
+    it('R12 keeps a keeper row that a CASCADE key from a target class points at', async () => {
+        const mod = (await import('../scripts/delete-new-articles')) as unknown as DeleteModule;
+        const keeper: ArticleSpec = {
+            uuid: seedUuid(230),
+            legacyId: 'cCascadeKeeper',
+            level: 5,
+            title: 'Fixture Title Cascade Keeper',
+            untargeted: true,
+            counts: { multiple_choice_questions: 0, short_answer_questions: 1, long_answer_questions: 0, sentencs_and_words_for_flashcard: 0 },
+        };
+        const fx = await fixture({
+            articles: [
+                { uuid: seedUuid(231), legacyId: 'cCascadeOwner', level: 5, title: 'Fixture Title Cascade Owner', counts: ONE_MCQ },
+                keeper,
+            ],
+            questionCascadeFixture: true,
+        });
+        const target = fx.articles[0];
+        const question = fx.children.get(target.legacyId)!.mcq[0];
+        const keeperRow = fx.children.get(keeper.legacyId)!.saq[0];
+        await fx.db.query('UPDATE "short_answer_questions" SET "mcq_ref" = $1 WHERE "id" = $2', [question, keeperRow]);
+        const applied = await runDelete(mod, fx, { apply: true, approvalRef: 'fixture-task-1', runner: fakeRunner(fx.events) });
+        expect(applied.outcome).not.toBe('threw');
+        expect(await childCounts(fx.db, target.uuid)).toEqual(ONE_MCQ);
+        const { rows } = await fx.db.query<{ mcq_ref: string }>('SELECT "mcq_ref" FROM "short_answer_questions" WHERE "id" = $1', [keeperRow]);
+        expect(rows[0]?.mcq_ref).toBe(question);
+    });
+
+    it('R13 refuses a whitespace-prefixed or single-dash approval token before any query', async () => {
+        const mod = (await import('../scripts/delete-new-articles')) as unknown as DeleteModule;
+        process.env.PRIMARY_V2_DATABASE_URL = CANARY;
+        for (const token of [' --no-backup', '-x']) {
+            const fx = await fixture({
+                articles: [{ uuid: seedUuid(240), legacyId: 'cToken', level: 5, title: 'Fixture Title Token', counts: ONE_MCQ }],
+            });
+            const target = fx.articles[0];
+            const queriesBefore = fx.queries.length;
+            const applied = await runDelete(mod, fx, { apply: true, approvalRef: token, runner: fakeRunner(fx.events) });
+            expect(applied.outcome).toBe('threw');
+            expect(applied.error?.message ?? '').toMatch(/approval|task id/i);
+            expect(fx.queries).toHaveLength(queriesBefore);
+            expect(await childCounts(fx.db, target.uuid)).toEqual(ONE_MCQ);
+
+            pgCalls.connects.length = 0;
+            let code = -1;
+            const output = await captureOutput(async () => {
+                code = await mod.main(['--apply', '--approval-ref', token, '--out', fx.outDir, '--targets', fx.targetsFile, '--packages', fx.packagesDir]);
+            });
+            expect([1, 2]).toContain(code);
+            expect(pgCalls.connects).toHaveLength(0);
+            expect(output).toMatch(/approval|task id/i);
+            expect(await childCounts(fx.db, target.uuid)).toEqual(ONE_MCQ);
+        }
+    });
+
+    it('R14 refuses a package whose article id is a non-string value that holds the target UUID', async () => {
+        const mod = (await import('../scripts/delete-new-articles')) as unknown as DeleteModule;
+        const uuid = seedUuid(250);
+        const fx = await fixture({
+            articles: [{ uuid, legacyId: 'cArrayUuid', level: 5, title: 'Fixture Title Array Uuid', counts: ONE_MCQ }],
+            packages: [{ name: 'fixture-array.json', body: { meta: { title: 'Fixture Package' }, db: { new: { articleId: [uuid] } } } }],
+        });
+        const target = fx.articles[0];
+        const applied = await runDelete(mod, fx, { apply: true, approvalRef: 'fixture-task-1', runner: fakeRunner(fx.events) });
+        expect(['threw', 'refused']).toContain(applied.outcome);
+        expect(await childCounts(fx.db, target.uuid)).toEqual(ONE_MCQ);
+        expect(applied.result?.deleted ?? 0).toBe(0);
     });
 });
