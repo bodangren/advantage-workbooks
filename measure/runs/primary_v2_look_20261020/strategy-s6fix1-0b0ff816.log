@@ -1,0 +1,59 @@
+measure strategy log: primary_v2_look_20261020 phase S6 fix round 1 (test strategy for D1 and D2)
+run_id: 10678
+role: measure-strategy
+track: primary_v2_look_20261020
+phase: S6 fix round 1
+role_base_sha: 0b0ff816c555527cf18e3484b52ab9bfe3b4e7d6 (HEAD at start, unchanged by this role)
+phase_base_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d (the S6 phase base; it does not change in this round)
+fix_round_base: not captured yet; the orchestrator captures it right after the strategy commit lands
+Thai rule: this role is not a Claude model. It read no content package, no project file, and no PDF. The log holds 0 Thai characters.
+
+== What this role did ==
+
+Read: measure/index.md, measure/tracks.md, measure/anti-patterns.md, the track spec.md and plan.md, the track test-strategy.md, the Green B log jr-green-s6b-c558d894.log, and the product files named below.
+
+Read the product files: dashboard/lib/preface-loader.ts, dashboard/app/api/projects/[projectId]/compile/route.ts (lines 160 to 205), dashboard/lib/print/book-lessons.ts, dashboard/lib/document-wrapper/chibi-quest-styles.ts (lines 85 to 154), dashboard/templates/primary_template.html, dashboard/templates/partials/primary/read-the-article.html, dashboard/__tests__/chibi-quest-picture-keep.test.ts, dashboard/__tests__/chibi-quest-print-sizes.test.ts, dashboard/__tests__/quest-5-project.test.ts, dashboard/__tests__/compile-route.test.ts, dashboard/__tests__/preface-loader.test.ts, dashboard/__tests__/e2e-integration.test.ts (lines 280 to 320), and the S6 driver measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py (check P17).
+
+Wrote: the part "Phase S6: fix round 1" in measure/tracks/primary_v2_look_20261020/test-strategy.md. The part covers the D1 fix (the step 3 header and QR box orphan) and the D2 fix (the preface by CEFR level and series).
+
+No product source changed. No test file changed. No plan file changed. No file outside measure/ changed.
+
+== The part in short ==
+
+Risk class: high. The round edits the shared print-kit CSS and the preface loader. The classic golden files must stay byte-identical. The CSS change reaches the monorepo print kit through the PM, so the blast radius crosses into another repository. The delivery file stays held, with no date and no spend. D1 alone is high. D2 alone is medium.
+
+Review applicability: Review A applies, one pass, on a route from a family other than the Red family and the Green family. Review B does not apply: no input path, no route, no authentication, no secret, no user data. The adversarial round does not apply as a separate round: the mutant set M16 to M27 is the coverage, report-only if the orchestrator wants it. The browser review does not apply: the proof is the printed raster, and one lesson page set renders through Chrome inside a Red row. The UX review does not run as a new round: no text, no picture, and no font change.
+
+Red rows, new file dashboard/__tests__/quest-5-fix-r1.test.ts: R20 the scoped keep rule for the step 3 header and the QR box (RED); R21 no keep rule on the hero wrappers, the P11 guard (RED); R22 the classic golden byte identity (PIN); R23 the 5 lessons 4, 8, 9, 13, and 14 keep the step 3 header with the hero, one lesson page set render under the heavy wrapper (RED); R24 the Quest 5 project prints no preface (RED); R25 an Origins book with the A1 level keeps the Origins preface (RED); R26 the preface prints only when the series matches, 9 fixture cases (RED); R27 getPrefaceByCefrLevel keeps its behavior for the other callers (PIN); R28 the print book path and the compile route take one preface decision (RED); R29 the test file and the Red log hold 0 Thai characters (PIN).
+
+Changed row in the existing file dashboard/__tests__/quest-5-project.test.ts: R11 changes its allowed path set. The allowed files are dashboard/lib/document-wrapper/chibi-quest-styles.ts, dashboard/templates/primary_template.html, and dashboard/lib/preface-loader.ts. Every other file under the print kit paths fails the row. R01 to R10 and R12 stay as they are.
+
+Mutants: M16 to M27, one per row, each with the row that catches it.
+
+Gates after Green: the book PDF, the PDF/X-1a file, and the 14 lesson PDFs rebuild first. Then S6-V01 to S6-V09 and S6-V11 to S6-V15 run again by name, with the exit code recorded. S6-V15 is new: it names the 5 orphan pages that went away and counts the preface sections of the book HTML. The page count of the book changes and is recorded, not pinned. The look judge S6-V10 does not run again, unless a changed page holds new text, a new picture, or a new element.
+
+The S7 handoff is due in this round. The print kit changes. The PM receives the commit id of every commit that touches chibi-quest-styles.ts or primary_template.html.
+
+Anti-pattern coverage: A1 and A8 are retired. A2 to A10 are active. A11 is reserved and has no definition. The table gives the defense and the falsification condition for each row.
+
+== Notes ==
+
+The Green B log records the failure that this round fixes: check P17 at book scale fails on lessons 4, 8, 9, 13, and 14. The step 3 header and the QR box print alone at the foot of a page, and the hero and paragraph 1 start on the next page. The delivery file at ~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf stays held.
+
+The D2 rule drops the preface page from the Quest 5 book, because the A1 text belongs to the Origins series and the Quest 5 project holds the series name Quest. The book loses that page, so the page count changes and the manifest is rewritten.
+
+MEASURE_AGENT_RESULT
+role: measure-strategy
+run_id: 10678
+status: complete
+track: primary_v2_look_20261020
+phase: ## Phase S6: fix round 1
+baseline_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d (the S6 phase base; it does not change in this round)
+role_base_sha: 0b0ff816c555527cf18e3484b52ab9bfe3b4e7d6
+commits: measure(strategy): primary v2 look phase S6 fix round 1 (track_id: primary_v2_look_20261020) (the 40-character SHA is in the final reply)
+tests_run: none required for a strategy-only role; Thai proof: 0 Thai characters in the strategy file, the new part, and this log
+files_changed: measure/tracks/primary_v2_look_20261020/test-strategy.md (the part "Phase S6: fix round 1" appended); measure/runs/primary_v2_look_20261020/strategy-s6fix1-0b0ff816.log (final block)
+plan_updates: none; the strategy role owns no plan file
+known_failures: none; the failure that this round fixes is the P17 check at book scale on lessons 4, 8, 9, 13, and 14, recorded in the Green B log jr-green-s6b-c558d894.log
+handoff: Capture the fix-round base right after the strategy commit lands: run git rev-parse HEAD once and set the fix-round base to that value; the S6 phase base stays 981eba3a. Do not use 0b0ff816 from the role brief; it predates the committed strategy. Then assign the Red role on dashboard/__tests__/quest-5-fix-r1.test.ts (rows R20 to R29) and the one changed row R11 in dashboard/__tests__/quest-5-project.test.ts, on a ra-quota pick red route. Assign the Green role on a ra-quota pick green route from another family; the Green role edits only dashboard/lib/document-wrapper/chibi-quest-styles.ts, dashboard/templates/primary_template.html, and dashboard/lib/preface-loader.ts, and shows each mutant M16 to M27 failing. Assign the rebuild and the gates S6-V01 to S6-V09 and S6-V11 to S6-V15 to one role, and rewrite measure/runs/primary_v2_look_20261020/s6-manifest.txt with the new digests and the new page count. Assign Review A on one pass, on a route from a family other than the Red family and the Green family. Assign the phase acceptance on a route outside the Red family and outside the Review A family. Send the commit id of every print-kit commit to the PM for the monorepo session; that is the S7 handoff. The delivery file stays held, with no date and no spend. Skip Review B, the separate adversarial round, the UX review as a new round, and the browser review.
+END_MEASURE_AGENT_RESULT
