@@ -51,7 +51,7 @@ describe('chibi-quest lesson header badge fit (S9 fix round 1)', () => {
   it('R17: keeps the badge row at its natural width and the badge text on one line', () => {
     const css = getChibiQuestStyles();
     expect(
-      scopedRule(css, BADGE_ROW, [/flex-shrink\s*:\s*0/, /flex\s*:\s*none/]),
+      scopedRule(css, BADGE_ROW, [/flex-shrink\s*:\s*0/]) || scopedRule(css, BADGE_ROW, [/flex\s*:\s*none/]),
       `${BADGE_ROW} must declare flex-shrink: 0 or flex: none`,
     ).toBe(true);
     expect(

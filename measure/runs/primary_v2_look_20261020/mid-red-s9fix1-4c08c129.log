@@ -50,3 +50,8 @@ plan_updates: none (the Red role writes no plan line)
 known_failures: none
 handoff: the Green role fixes the badge row in dashboard/lib/document-wrapper/chibi-quest-styles.ts, runs the two rows, then rebuilds Quest 6.2, Quest 5, and Quest 6.1 and re-runs their gates. The delivered files stay held with no date. Facts changed: none.
 END_MEASURE_AGENT_RESULT
+
+== The assertion correction of row R17 (after the first Red run) ==
+The first Red run of this role used an assertion that held every listed declaration in one rule block, so the row demanded `flex-shrink: 0` and `flex: none` at the same time. The row of test-strategy.md says "declares `flex-shrink: 0` or `flex: none`", and the failure message of the test says "must declare flex-shrink: 0 or flex: none". The assertion now accepts either declaration. The correction changes no expectation: the row still fails when neither declaration is present, and it still fails when the badge text may wrap.
+The correction was verified at the Red base: with the kit file unchanged (the change stashed), the file exits 1 with 1 failed (R17) and 1 passed (R18). The same command at the Green head exits 0 with 2 passed.
+The Red commit of this role is 8a87846b; this correction is a separate commit and changes no row.
