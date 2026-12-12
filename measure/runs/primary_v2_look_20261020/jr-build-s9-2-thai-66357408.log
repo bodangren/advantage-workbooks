@@ -1,0 +1,68 @@
+Build session log: task S9.2 (Quest 6.2, Thai lines), track primary_v2_look_20261020
+Date: 2026-12-13. Base HEAD: 66357408. Route: Claude (sonnet#high). This log holds no Thai text.
+
+Inputs
+- Held book: ~/Desktop/print-ready/Primary-Advantage-Quest-6.2_PDFX-1a.pdf, 239 pages, sha256 8276dc9cbce265cc9e0a86a8225f1983b20793883647072f1276fe4d67da5b39.
+- Chrome book PDF: ~/Desktop/print-ready/primary-v2-look/s9-quest-6.2/quest-6.2-a1.pdf, 239 pages, sha256 9592f352d6568f9a0837f2df9f7be8cd39e202817ed172f7668ae9edaca7bbc9.
+- Flagged list: ~/.cache/s9-quest-6.2-look/non-package-strings.json, sha256 097fdffa9a453fdacf08cb6de94accc401de16b0deec2fd30aeda98be4625ff5.
+- Packages: content/primary/quest-6.2/l01.json to l14.json (14 files).
+- Project: primary/quest-6.2-a1/ (14 lesson files, project.json: seriesName Quest, levelNumber 6.2, cefrLevel A1+, look chibi-quest).
+
+Step 1: Thai strings that are not from a package
+- The flagged list holds 5428 text nodes, 2972 in a package, 353 distinct not in a package, 1 distinct with Thai, 0 other Thai strings.
+- The 1 Thai string is the heading "Full Article Translation (Thai / <Thai word for Thai language>)". It prints 14 times.
+- Pages: 19, 34, 50, 65, 80, 96, 111, 126, 141, 156, 171, 187, 202, 218 (one in each lesson 1 to 14).
+- Source: dashboard/templates/primary_template.html line 1556 (the only line with Thai in that template).
+- Distinct Thai strings in the 14 packages: 658 (983 distinct Thai runs).
+
+Step 2: PDF cross-check (pdftotext, Thai counted, never printed)
+- Thai characters: 19966 in the held PDF and 19966 in the Chrome PDF. The per-page count is the same on all 239 pages.
+- Chrome PDF (clean text order; this is the reference check):
+  - Thai text runs (runs of Thai characters, split at any other character): 1730.
+  - Runs found in the Thai of the 14 packages: 1716 (1495 equal to a package run, 221 a part of a package run that wraps over two lines).
+  - Runs not found in the packages: 14, all the same run, one on each of the 14 pages above.
+  - Single-character runs not in the package characters: 0.
+  - Runs not found and not in the flagged list: 0. The flagged list and the PDF agree.
+- Held PDF (Ghostscript PDF/X-1a; pdftotext splits the stacked Thai vowel and tone marks into extra runs):
+  - Thai text runs: 8000. Found in the packages (equal or part of a package run): 7982.
+  - Runs not found: 18 = the 14 heading runs + 4 fragment runs (1 on page 80, 1 each on pages 127, 136, 220).
+  - The 4 fragment runs are not in the Chrome PDF text of the same page. They are the stacked marks that pdftotext moved out of their word.
+  - Check by eye: page 127 of the held PDF and of the Chrome PDF, rendered at 70 dpi, show the same Thai text. Thai characters per page are equal on all 239 pages.
+  - Runs not found, not in the flagged list, and not an extraction fragment: 0.
+- Count of Thai lines not yet live (not in the packages): 1.
+
+Step 3: second list (English strings not from a package that name another series or level)
+- Searched the 353 distinct non-package strings and the text of both PDFs for: Origins, Adventure, A0, A2, B1, B2, Pre-A1, "Level 1" to "Level 9" other than Level 6, Quest 1 to 9 other than Quest 6.2, Starters (Cambridge), Movers, Flyers.
+- Result: none.
+- The level strings that print are correct for this book: "Level 6" (14 lesson header pages), "CEFR A1+" (the same 14 pages), "Quest 6.2" (pages 4, 20, 35, 51, 66, 81, 97, 112, 127, 142, 157, 172, 188, 203, 239), "QUEST 6.2" (page 1), "Level A1+" (pages 1 and 239), "Primary Advantage • Quest 6.2 • A1+" (page header of each lesson, 14 pages above).
+- The word "Starters" prints only in "Sentence Starters" (28 times, lesson pages). It does not name a series.
+- The word "adventure" (lower case, 7 times) comes from package text, not from the template or the flagged list.
+
+Step 4: handoff page
+- Folder: /home/daniebo/Desktop/handoff/quest-6.2-thai-lines-2026-12-13/
+- Quest-6.2-thai-lines.md   sha256 936bddcbbe1f5381cc82224abc87324769c2fb31cf236344bb32a1db4be8c796
+- Quest-6.2-thai-lines.pdf  sha256 3e2fd8278a31ea1a601033882a260ec1b3e277033527d30d3041b5586d741d92 (1 page, A4, Noto Sans Thai; PNG render checked, no missing glyphs)
+- README.txt                sha256 6b2f3d2acc29fb4d9ddbf05224de3ec7dd433471949c8fe0f6fc93368f0e3bb4
+- The PDF came from Chrome headless through heavy-run.sh (HEAVY_MIN_AVAIL_MB=1500, HEAVY_PREFLIGHT_WAIT_S=5400, TMPDIR=/home/daniebo/.cache/tmp). One wrapper per command.
+- Not uploaded to Drive. The PM does the upload.
+
+Scope: no file under dashboard/, content/ or primary/ changed. No commit. No spend, deploy, database write, or print order.
+
+Thai count of this log: 0 (checked with a Thai character count over the file; see the result block).
+
+MEASURE_AGENT_RESULT
+role: build
+status: done
+track: primary_v2_look_20261020
+phase: Phase S9
+task: S9.2 (Quest 6.2, Thai lines)
+base_sha: 66357408
+counts: distinct Thai lines in the book not in the packages = 1 (14 prints); Thai strings in the 14 packages = 658; Thai runs in the Chrome PDF = 1730, found in packages = 1716, not found = 14 (same line); held PDF runs = 8000, not found = 18 (14 heading + 4 extraction fragments)
+source_of_the_one_line: dashboard/templates/primary_template.html:1556
+handoff: /home/daniebo/Desktop/handoff/quest-6.2-thai-lines-2026-12-13/
+sha256: Quest-6.2-thai-lines.md 936bddcbbe1f5381cc82224abc87324769c2fb31cf236344bb32a1db4be8c796; Quest-6.2-thai-lines.pdf 3e2fd8278a31ea1a601033882a260ec1b3e277033527d30d3041b5586d741d92; README.txt 6b2f3d2acc29fb4d9ddbf05224de3ec7dd433471949c8fe0f6fc93368f0e3bb4
+second_list: none
+thai_count_of_this_log: 0
+files_changed: this log (jr-build-s9-2-thai-66357408.log) and the handoff folder (new)
+facts_changed: none
+END_MEASURE_AGENT_RESULT
