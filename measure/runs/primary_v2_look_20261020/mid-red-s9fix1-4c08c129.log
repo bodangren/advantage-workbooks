@@ -1,0 +1,52 @@
+measure red log: primary_v2_look_20261020 phase S9, task S9.2 (Quest 6.2), fix round 1 (the lesson header badge fit)
+run_id: none (the role ran in this session; no metered run was used)
+role: Red (mid-red role of the Measure workflow, run in session)
+track: primary_v2_look_20261020
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: 4c08c129da3308188bbf863eb575be2fa79987a8 (HEAD at start)
+Heavy wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>' (one wrapper for the command).
+TMPDIR=/home/daniebo/.cache/tmp for the Vitest run.
+Thai rule: this session is not Claude. The test file, this log, and every run output hold 0 Thai characters (counted over the class U+0E00 to U+0E7F). The test reads no package, no lesson text, and no image.
+
+== The defect that the Red row pins ==
+The Quest 6.2 build (Green B) failed the gate P10 of the driver with "P10 chips: lesson start pages with "Level <raLevel of the package>" and "CEFR A1+" 13 of 14". The lesson that fails is lesson 2, "The Three Goats and the Bridge". The PDF text layer of its first page (book page 20) reads, in reading order: "Primary Advantage • Quest 6.2 • A1+", "Level", "CEFR", "LESSON 2", "6", "A1+". The word boxes of the page give the same result: "Level" at x 428.5, y 70.7 and "6" at x 428.5, y 84.2, so the badge value sits on the next line of the same badge box. The crop of the badge area of page 4 (lesson 1) and of page 20 shows one line for "Level 6" and "CEFR A1+" on page 4, and two lines on page 20.
+The cause: the lesson header is a flex row. The badge row is a flex item and shrinks with the title. On page 20 the title column takes the space, the badge box becomes narrower than its text, and the text wraps. The pages of Quest 5 (227 pages) and of Quest 6.1 (238 pages) hold no wrapped badge, so the defect starts with the longer titles.
+The fix keeps the badge row at its natural width in the chibi-quest look. The rule sits in the chibi-quest CSS block, so the classic print stays byte-identical.
+
+== The test file ==
+dashboard/__tests__/chibi-quest-badge-fit.test.ts (2 rows, from test-strategy.md, part "Phase S9: fix round 1").
+Row R17 (RED): the chibi-quest CSS holds a scoped rule for `.look-chibi-quest .level-badges` with `flex-shrink: 0` or `flex: none`, and a scoped rule for `.look-chibi-quest .badge` with `white-space: nowrap`. The test reads the CSS text only, as chibi-quest-picture-keep.test.ts reads it today.
+Row R18 (PIN): the classic print holds no badge row rule with `flex-shrink` and no badge rule with `white-space: nowrap`. The test reads the primary template with its partials and dashboard/lib/document-wrapper/styles.ts. The row passes at HEAD and must pass after Green.
+
+== The Red run ==
+command: set -o pipefail; export TMPDIR=/home/daniebo/.cache/tmp; cd dashboard && CI=true npx vitest run __tests__/chibi-quest-badge-fit.test.ts
+exit code: 1
+Test Files  1 failed (1)
+Tests  1 failed | 1 passed (2)
+Failing row: R17. The failure message: ".look-chibi-quest .level-badges must declare flex-shrink: 0 or flex: none: expected false to be true".
+Passing row: R18.
+0 skipped.
+
+== The scope ==
+Files of this role: dashboard/__tests__/chibi-quest-badge-fit.test.ts (new), measure/tracks/primary_v2_look_20261020/test-strategy.md (the part "Phase S9: fix round 1"), this log.
+No product file changed. The working tree holds no change under dashboard/lib, dashboard/templates, dashboard/app, primary/, or content/.
+
+== The mutants of the rows (for the Green role) ==
+M50: remove the `flex-shrink: 0` from the badge row rule of the chibi-quest CSS. R17 fails.
+M51: remove the `white-space: nowrap` from the badge rule of the chibi-quest CSS. R17 fails.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+run_id: none (in-session role)
+status: complete
+track: primary_v2_look_20261020
+phase: S9 fix round 1
+task: S9.2 (Quest 6.2) fix round 1, the lesson header badge fit
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: 4c08c129da3308188bbf863eb575be2fa79987a8
+tests_run: dashboard/__tests__/chibi-quest-badge-fit.test.ts: 1 failed (R17), 1 passed (R18), 0 skipped; exit code 1
+files_changed: dashboard/__tests__/chibi-quest-badge-fit.test.ts; measure/tracks/primary_v2_look_20261020/test-strategy.md; this log
+plan_updates: none (the Red role writes no plan line)
+known_failures: none
+handoff: the Green role fixes the badge row in dashboard/lib/document-wrapper/chibi-quest-styles.ts, runs the two rows, then rebuilds Quest 6.2, Quest 5, and Quest 6.1 and re-runs their gates. The delivered files stay held with no date. Facts changed: none.
+END_MEASURE_AGENT_RESULT
