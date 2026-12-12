@@ -14,7 +14,7 @@ import re
 import sys
 
 THAI = re.compile('[\u0e00-\u0e7f]')
-OUT_ROOT = '/tmp/opencode/thai-filtered'
+OUT_ROOT = os.environ.get('THAI_FILTER_OUT') or '/tmp/opencode/thai-filtered'
 REPO = '/home/daniebo/Desktop/Workbooks'
 DROP = object()
 
