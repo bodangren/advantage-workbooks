@@ -140,6 +140,10 @@ This file tracks all major tracks for the project. Each track has its own detail
   *Status: levels 5 to 9 (550 packages) written to production primary_v2, verified, published and tags.json exported (level 9 published 2026-12-12, 88b4da0e); Phase 10 deletion script reviewed (round 3 PASS) and rehearsed on a fresh copy (Task 10.5); the real deletion, Task 10.6, waits for Daniel's deletion Task cmU5X2FZd3RTby1uWXFUVw (deferred:deletion)* (marker [b] 2026-12-12: only Task 10.6 waits, for Daniel's approve; set it back to [~] when the real deletion runs)
   *E12 real write: no write (decision 2026-11-27); C10 verified 248 of 250*
 
+- [~] **Track: v2 workbook look: the Chibi Quest look of the new app and its step names for the Primary levels 5–9 books; Quest 5 printer file on hold, no date (strategy v1.18).** *(Created: 2026-10-20)*
+  *Link: [./tracks/primary_v2_look_20261020/](./tracks/primary_v2_look_20261020/)*
+  *Status: reopened 2026-12-12 (PM 21:50, outcome workbooks-print rank 5): Phase S6, the Quest 5 printer file in the Chibi Quest look; the printer file has no date and is held with the cover print Task QW5LZGtvVFZGalFhVW5VSQ*
+
 - [~] **Track: Science Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-05)* *(Reopened: 2026-12-07)*
   *Link: [./tracks/science_p3_book1_lessons_2_14_20261205/](./tracks/science_p3_book1_lessons_2_14_20261205/)*
   *Status: final acceptance passed at a26415c7 (role gate exit 0); the 13 lessons are written, printed and checked; the archive waits for the publication Task R2hqbW5pYmI1YUxKRU52Sw (the card's own rule, Daniel's gate); the lesson 12 model check is a [b] line with that owner*
@@ -149,10 +153,6 @@ This file tracks all major tracks for the project. Each track has its own detail
   *Link: [./tracks/math_p3_book1_lessons_2_14_20261207/](./tracks/math_p3_book1_lessons_2_14_20261207/)*
   *Status: final acceptance passed at 3c2073fd (final-acceptance-3c2073fd.json); all 13 lessons written, printed and content reviewed; the archive waits for the publication Task R2hqbW5pYmI1YUxKRU52Sw (the card's own rule, Daniel's gate)*
   Math Advantage P3 Book 1: write lessons 2 to 14 in English. Each lesson is a package in the lesson 1 shape: the 12 Math steps in order, the same bilingual fields with the th field first and a [TH: hint] marker in every th, an answer reference for every graded item, and three placeholder pictures with a forge_brief and no paid generation. Each lesson takes the next P3 indicator in the strand order of the Mastery release math-th-primary-20261205-r01, and its node tags come only from the real snapshot. The Math renderer already prints the v2 look, so this card changes no renderer file. Each lesson passes its package check, compiles to its own PDF/X-1a, and gets one look check over every page, plus one content review in its phase. The Thai text is not written here: the Thai slots stay marked, and the Thai fill is Daniel's own later task. The real lesson packages, the topic list, the ordered indicator list, the slot lists and the PDFs stay outside the public repository. Nothing is published and no push happens.
-
-- [~] **Track: v2 workbook look: the Chibi Quest look of the new app and its step names for the Primary levels 5–9 books; Quest 5 printer file on hold, no date (strategy v1.18).** *(Created: 2026-10-20)*
-  *Link: [./tracks/primary_v2_look_20261020/](./tracks/primary_v2_look_20261020/)*
-  *Status: reopened 2026-12-12 (PM 21:50, outcome workbooks-print rank 5): Phase S6, the Quest 5 printer file in the Chibi Quest look; the printer file has no date and is held with the cover print Task QW5LZGtvVFZGalFhVW5VSQ*
 
 - [x] **Track: Publisher Font Package**: Package dashboard compile-output fonts for publisher handoff. *(Completed: 2026-05-06)*
   *Link: [./archive/font_package_20260506/](./archive/font_package_20260506/)*
