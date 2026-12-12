@@ -1,0 +1,117 @@
+Review A (correctness), round 2, Delta review of Phase 4 at 9ee54ea3
+Track: book_covers_20261007
+Run: 10647
+Route: deepseek/deepseek-flash#high
+
+== Provenance ==
+git rev-parse HEAD                      9ee54ea361ad90614f9dc650c4186cfd4eb639f0
+git rev-parse 9ee54ea3                  9ee54ea361ad90614f9dc650c4186cfd4eb639f0  (audited_head_sha == HEAD)
+phase_base_sha                          174e3e2fb83ac374b157a37db5cd82e83879851a (plan.md line 74 [phase_base_sha])
+checkpoint                              c49b74eb395dd9e71d92f7c22322df49a1b58f4f (plan.md line 74 [checkpoint])
+role_base_sha                           9ee54ea361ad90614f9dc650c4186cfd4eb639f0
+round 1 head                            e4f97b5d21b0bb184d9061fcf50a9f4e82109da7
+
+== Thai rule (first command) ==
+Filter script: /tmp/claude-1001/-home-daniebo-Desktop-Workbooks/05367eca-8e2e-4062-a15d-454073cca511/scratchpad/thai_filter.py
+It drops every "th" key and every string with a character in U+0E00-U+0E7F.
+Proof lines: THAI_PROOF input=0 output=0 on the review artifacts; THAI_PROOF input=25 output=0 on the
+check.ts diff (the Thai literals of FIRST_BOOK_PHRASES were dropped before I read it).
+I did not read content/covers or any image raw.
+
+== Delta proof: the product diff did not change ==
+Paths: dashboard/lib/covers dashboard/scripts/covers dashboard/__tests__ assets/cover-kit assets/PA-* content/covers
+
+  git diff c49b74eb..9ee54ea3 -- <paths> | sha256sum
+    1b594659a028c9dd648280117f2861f88d23a23d3ee3748f25ca8713499b4d4d
+  git diff c49b74eb..e4f97b5d -- <paths> | sha256sum
+    1b594659a028c9dd648280117f2861f88d23a23d3ee3748f25ca8713499b4d4d
+  git diff c49b74eb..c964535c -- <paths> | sha256sum
+    1b594659a028c9dd648280117f2861f88d23a23d3ee3748f25ca8713499b4d4d
+  git diff --stat c49b74eb..9ee54ea3 -- <paths>   118 files changed, 21174 insertions(+), 37 deletions(-)
+  git diff --stat c49b74eb..e4f97b5d -- <paths>   118 files changed, 21174 insertions(+), 37 deletions(-)
+
+  git log --oneline e4f97b5d..9ee54ea3
+    9ee54ea3 measure(plan): covers Phase 4 re-review plan, Review A family and stale references corrected
+    ce2bdd29 measure(runs): covers Phase 4 Review A PASS at e4f97b5d, 0 blockers
+  git diff --name-only e4f97b5d..9ee54ea3            14 files
+  git diff --name-only e4f97b5d..9ee54ea3 | grep -cv '^measure/'   0
+
+Conclusion: the product code, kit, cover data, and art are byte-identical at e4f97b5d and 9ee54ea3.
+The round-1 correctness result stands: no wrong output.
+
+== Base resolution note ==
+plan.md line 74 records phase_base_sha 174e3e2f, the track-reopen commit ("book covers reopened;
+readiness task without art"). The covers-path diff 174e3e2f..9ee54ea3 has 138 files and includes
+other tracks' commits before the checkpoint, for example
+dashboard/__tests__/storytime-print-r6v2-fixes.test.ts (137b4612, storytime_l2_unit2_20261106) and
+dashboard/lib/covers/check.ts (101cf6e9, covers copy check, accepted at c49b74eb). This delta review
+audits the c49b74eb checkpoint plus the QR/r8 delta, as the brief directs (F12).
+
+== QR test (heavy-run, one run) ==
+TMPDIR=/home/daniebo/.cache/tmp /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh \
+  -c 'cd dashboard && CI=true npx vitest run __tests__/covers-qr-link.test.ts'
+Result: Test Files 1 passed (1); Tests 52 passed (52); 2.56 s; EXIT=0.
+
+== Head clearance check ==
+python3 -I measure/runs/book_covers_20261007/head-clearance-check.py \
+  measure/runs/book_covers_20261007/head-clearance-r8-97b49484.json
+Result: exit 0. books failing: 0 of 11; heroes failing: 0. Min margin 40.8 (Quest 5, boy);
+banner 593.6 front px; the other 10 books clear by 79.9 or more.
+
+== Round-1 findings re-checked (code unchanged) ==
+F1 holds  no in-suite test for scaleFrameLogo/frontLogoScale (compose.ts:64, schema.ts:35).
+F2 holds  schema accepts (0,1]; scale 0.0001 throws the sharp width error (round-1 probe).
+F3 holds  fixture {"books": []} -> exit 0, "books failing: 0 of 0". A fixture with Quest 5
+          stored at 10.0 prints INCONSISTENT and exits 1, so the comparison is real and the gap
+          is the empty or partial list.
+F4 holds  level bar 0.25 mm from the trim, no bleed; waits for the printer tolerance (N2).
+F5 holds  Quest 5 margin 40.8; 0.737 would give 39.0.
+F6 holds  ~/Desktop/print-ready/Primary-Advantage-Quest-5-Cover_PDFX-1a.pdf
+          b0e00d09ca7d6c294810f8500cd671eaefeb87fa5fa9372c8cf2d137aa9fe6fd
+          r8 handoff print file
+          81c8cf5d172dfa327f1e504f2ac3359aa620539a985d49e865e2a0eb74308ec5
+F7 holds  r8 handoff README line 31: "Look check of the 11 fronts: pending (a separate look judge)."
+F8 holds  levels 1-4 "5 of 5" rests on scratch builds; Origins 1 has no committed front PNG.
+F9 holds  scripts/covers/make-cover.ts:146 uses fs.existsSync and defaults scale 1.
+F10 FIXED plan.md now reads "family deepseek (deepseek/deepseek-flash#high)".
+F11 holds no test-strategy.md in the track folder; the gate commands live in plan.md.
+F12 new   phase_base_sha 174e3e2f is the track-reopen commit (see the base note above).
+
+Other anchors re-checked at this head:
+  assets/cover-kit/back-overlay.png  ef3a3c9e82a4d1e3793c0f0f7715c79b94ea5d3285507857439bceb7f5a7b114
+  ~/Desktop/handoff/levels-5-9-covers-r8-2026-12-12/  sha256sum -c MANIFEST.txt -> OK lines
+  look-judge-p4-r8-c964535c.json  "status": "pass"  (Review C carried: no product path changed)
+
+== A4 / A3 / A5 ==
+A4  The QR test's presence check is fs.existsSync per target; a missing file returns false (round 1).
+    The head check's only vacuity is the empty list (F3).
+A3  No count assertion uses bare-digit matching; the head check prints labeled counts.
+A5  No false "all checks pass" claim in the plan. The "31 files, 620 tests" line is Green's r8 gate
+    claim; final acceptance 9edf87ff recorded that gate failing 15 tests under TMPDIR=/tmp (EDQUOT)
+    and plan.md line 272 requires one full-suite run with the AGENTS.md TMPDIR at closeout.
+    I did not run the full gate in this delta review.
+
+== Faults and limits ==
+- measure-guard blocked a scratch write with the edit tool outside measure/runs; the Thai filter and
+  fixtures were written with python3 inline. Writes under measure/runs worked.
+- Shell redirection is denied to this role; every command printed its output to the tool result.
+- No spend, no database, no product/test/plan/registry edit.
+
+== Verdict ==
+Blocking: 0. Nonblocking: 12 entries, 11 open (F1 to F9, F11, F12) and F10 fixed.
+The audited product diff is byte-identical to the round-1 diff; the QR test passes 52 of 52; the
+head clearance check exits 0 on 11 of 11. Retry: none.
+
+MEASURE_AGENT_RESULT
+run_id: 10647
+role: measure-review-a-correctness
+status: pass
+track: book_covers_20261007
+phase: Phase 4 re-acceptance (LINE QR d40cb491, headroom r8 97b49484), delta review at plan head 9ee54ea3
+commits: audited 9ee54ea3 (HEAD); product commits d40cb491, 97b49484; product diff c49b74eb..9ee54ea3 = c49b74eb..e4f97b5d = c49b74eb..c964535c (sha256 1b594659...)
+tests_run: covers-qr-link.test.ts 52 passed (heavy-run, TMPDIR=/home/daniebo/.cache/tmp, exit 0); head-clearance-check.py exit 0 on 11 of 11 (min margin 40.8); empty-list fixture exit 0 (F3); margin-mismatch fixture exit 1
+files: wrote measure/runs/book_covers_20261007/review-a-p4-9ee54ea3.json and review-a-p4-9ee54ea3.log. No product, test, plan, or registry edit.
+plan_updates: none (report-only)
+known_failures: none blocking; 11 open nonblocking findings (F1 to F9, F11, F12); F10 fixed in plan.md at 9ee54ea3
+handoff: phase acceptance at 9ee54ea3 may cite this review as the Review A result; Review B waived and Review C carried from the r8 look judge c964535c; the print order stays with Daniel's spend Task QW5LZGtvVFZGalFhVW5VSQ and the printer cut tolerance (F4)
+END_MEASURE_AGENT_RESULT

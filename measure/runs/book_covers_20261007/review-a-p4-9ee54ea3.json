@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "book_covers_20261007",
+  "phase": "Phase 4 (levels 5-9): LINE QR fix d40cb491 and headroom r8 97b49484, re-review at the final plan head",
+  "run_id": 10647,
+  "review_round": 2,
+  "task": "Phase 4 delta review at 9ee54ea3: prove the product diff c49b74eb..9ee54ea3 equals the round-1 product diff, then carry the round-1 verdict",
+  "baseline_sha": "174e3e2fb83ac374b157a37db5cd82e83879851a",
+  "phase_base_sha": "174e3e2fb83ac374b157a37db5cd82e83879851a",
+  "role_base_sha": "9ee54ea361ad90614f9dc650c4186cfd4eb639f0",
+  "audited_head_sha": "9ee54ea361ad90614f9dc650c4186cfd4eb639f0",
+  "status": "pass",
+  "summary": "PASS. The audited head is 9ee54ea3, as the brief says. The product diff c49b74eb..9ee54ea3 over the covers paths is byte-identical to the same diff at e4f97b5d and at c964535c: one sha256, 1b594659a028c9dd648280117f2861f88d23a23d3ee3748f25ca8713499b4d4d. The commits e4f97b5d..9ee54ea3 change only measure/ paths (14 files, all under measure/). The product code, the kit, the cover data, and the art therefore did not change, and the round-1 correctness result stands: no wrong output. The QR test passed 52 of 52 through heavy-run. The head-clearance check exits 0 on 11 of 11. The round-1 findings were re-checked: F1 to F9 and F11 still hold; F10 is fixed in the plan at 9ee54ea3. Eleven nonblocking findings remain open (F1 to F9, F11, and the new F12). One new note, F12, records that the recorded phase base 174e3e2f is the track-reopen commit, so the declared phase diff also holds other tracks' commits before the c49b74eb checkpoint. No blocking finding exists.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Minor, test gap] [carried from round 1, code unchanged] No in-suite test covers `scaleFrameLogo` or `frontLogoScale` (dashboard/lib/covers/compose.ts:64, dashboard/lib/covers/schema.ts:35). The header geometry rests on the out-of-suite `head-clearance-r8-build.py` script and the look judge. Fix: a pure test for scale 1 identity, the 0.736 ink box 619..1820 by 236..999, the fixed card band, and the schema refusal of 0 and 1.01.",
+    "F2 [Minor] [carried from round 1, code unchanged] `CoverDataSchema` accepts any number in (0,1], but `scaleFrameLogo` rounds the width to 0 below about 1/2480 and sharp throws (schema.ts:35, compose.ts:70). No delivered file can hit it (all 11 hold 0.736). Fix: a schema lower bound or an explicit error.",
+    "F3 [Minor, vacuous pass] [carried from round 1 and re-run this round] `head-clearance-check.py` passes on an empty book list: fixture `{\"books\": []}` gives exit 0 and `books failing: 0 of 0; all margins are 40 front px or more`, so a missing book passes. The comparison itself is real: a fixture with Quest 5 stored at 10.0 prints `INCONSISTENT` and exits 1. Fix: require the 11 expected book ids.",
+    "F4 [Minor, print risk, look judge N2] [carried from round 1] The raised level bar sits 0.25 mm from the trim and the PDFs carry no bleed (MediaBox = BleedBox = TrimBox). The PM must confirm the printer cut tolerance before the print order (plan.md line 259).",
+    "F5 [Note, look judge N1] [carried from round 1] Quest 5 clears the banner by 40.0 px on the strict rule and 41.9 px on the visible edge; stored margin 40.8. 0.736 is the largest 3-decimal scale that passes (0.737 gives 39.0). A later 1 px drop of the banner fails Quest 5 first.",
+    "F6 [Minor, stale deliverable] [carried from round 1, re-checked this round] `~/Desktop/print-ready/Primary-Advantage-Quest-5-Cover_PDFX-1a.pdf` is sha256 b0e00d09ca7d6c294810f8500cd671eaefeb87fa5fa9372c8cf2d137aa9fe6fd, while the r8 handoff print file is 81c8cf5d172dfa327f1e504f2ac3359aa620539a985d49e865e2a0eb74308ec5. The pre-r8 PDFs are still there. Fix: refresh or move them aside and name the folder the printer gets.",
+    "F7 [Nit, stale text] [carried from round 1, re-checked this round] The r8 handoff README line 31 still says `Look check of the 11 fronts: pending (a separate look judge).` The look judge passed at c964535c; plan.md line 264 records this as historical. Fix: update the README at the next commit.",
+    "F8 [Nit, evidence scope] [carried from round 1] The claim `levels 1-4 fronts byte-identical, 5 of 5` rests on scratch builds. Origins 1 has no committed front PNG, and the committed fronts of Origins 2, 3.1 and 3.2 are legacy images a current build does not reproduce. The conclusion holds for the code change (scale 1 returns the frame bytes unchanged). Fix: state the scope of the A/B.",
+    "F9 [Nit, silent default] [carried from round 1, re-checked this round] `dashboard/scripts/covers/make-cover.ts:146` uses `fs.existsSync` and defaults the scale to 1. A level 5-9 book with a missing data file builds its front with the old header and no error. Fix: parse the data file unconditionally for the front.",
+    "F10 [RESOLVED at 9ee54ea3] The round-1 plan text said Review A runs with `family openai`. plan.md now says `family deepseek (deepseek/deepseek-flash#high)`, which matches this route. No open action.",
+    "F11 [Nit, process] [carried from round 1] This track has no `test-strategy.md`; the gate commands live in plan.md, so the `31 files, 620 tests` claim can only be checked by a full gate run. Not run in this delta review (`--changed` is right for a review inner loop; the full suite belongs to phase acceptance).",
+    "F12 [Nit, provenance] [new this round] `plan.md` line 74 records `phase_base_sha: 174e3e2f`, the track-reopen commit (\"book covers reopened; readiness task without art\"). The diff 174e3e2f..9ee54ea3 over the covers paths therefore holds 138 files, including other tracks' commits before the `checkpoint: c49b74eb` (for example dashboard/__tests__/storytime-print-r6v2-fixes.test.ts and dashboard/lib/covers/check.ts from 101cf6e9). This round proves the product delta at c49b74eb and audits that checkpoint plus the delta; the pre-checkpoint work was accepted at c49b74eb (phase acceptance 1a215fcd). Fix: record the covers-only base next to the phase base, so a later audit reads one range."
+  ],
+  "evidence": [
+    "Provenance: `git rev-parse HEAD` = 9ee54ea361ad90614f9dc650c4186cfd4eb639f0 = `git rev-parse 9ee54ea3`; role_base_sha and audited_head_sha equal HEAD. phase_base_sha 174e3e2f and checkpoint c49b74eb both resolve, and 174e3e2f is an ancestor of HEAD.",
+    "Diff identity (the delta proof): `git diff c49b74eb..9ee54ea3 -- dashboard/lib/covers dashboard/scripts/covers dashboard/__tests__ assets/cover-kit assets/PA-* content/covers | sha256sum` = 1b594659a028c9dd648280117f2861f88d23a23d3ee3748f25ca8713499b4d4d. The same command with e4f97b5d gives the same sha256; the same command with c964535c gives the same sha256. `git diff --stat` reports 118 files, 21174 insertions, 37 deletions at both 9ee54ea3 and e4f97b5d.",
+    "Plan-only commits: `git log --oneline e4f97b5d..9ee54ea3` lists 9ee54ea3 (plan) and ce2bdd29 (round-1 runs). `git diff --name-only e4f97b5d..9ee54ea3` lists 14 files; `grep -cv '^measure/'` = 0. No product file moved after e4f97b5d.",
+    "Head-clearance check: `python3 -I measure/runs/book_covers_20261007/head-clearance-check.py measure/runs/book_covers_20261007/head-clearance-r8-97b49484.json` exited 0 with 11 of 11 PASS, min margin 40.8 (Quest 5), banner 593.6 front px. Raw output is in review-a-p4-9ee54ea3.log.",
+    "QR test through the wrapper: TMPDIR=/home/daniebo/.cache/tmp heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/covers-qr-link.test.ts' -> 1 file passed, 52 tests passed, 2.56 s, EXIT=0.",
+    "Thai rule: the filter script /tmp/claude-1001/-home-daniebo-Desktop-Workbooks/05367eca-8e2e-4062-a15d-454073cca511/scratchpad/thai_filter.py drops every `th` key and any string with a character in U+0E00-U+0E7F. It reported THAI_PROOF input=0 output=0 on the review artifacts, and input=25 output=0 on the check.ts diff (the Thai literals of FIRST_BOOK_PHRASES were dropped before I read the diff). I did not read content/covers or images raw.",
+    "Round-1 findings re-checked against the unchanged tree: F3 fixture `{\"books\": []}` exits 0 with `books failing: 0 of 0` (vacuity holds); F6 Quest 5 PDF b0e00d09... in ~/Desktop/print-ready/ vs 81c8cf5d... in the r8 handoff; F7 handoff README line 31 `pending`; F9 `fs.existsSync` at make-cover.ts:146; kit back-overlay.png sha256 ef3a3c9e82a4d1e3793c0f0f7715c79b94ea5d3285507857439bceb7f5a7b114; r8 handoff `sha256sum -c MANIFEST.txt` prints OK lines; look-judge-p4-r8-c964535c.json has status pass.",
+    "F10 fix: plan.md Phase 4 re-review paragraph now reads `family deepseek (deepseek/deepseek-flash#high)`.",
+    "A4 and A3: the covers gate's presence check is `fs.existsSync` per target in the QR test, which returns false on a missing file (round-1 probe). No count assertion uses bare-digit matching; the head check prints labeled counts and exits 1 on a stored-vs-computed margin mismatch (probe: Quest 5 stored 10.0 -> `INCONSISTENT`, exit 1). Its one vacuity is the empty list (F3).",
+    "A5: I did not find a false `all checks pass` claim in this phase's plan text. The `31 files, 620 tests` line is Green's r8 gate claim, and final acceptance 9edf87ff recorded that the same gate failed 15 tests under TMPDIR=/tmp (EDQUOT); plan.md line 272 records the failure and requires one full-suite run with the AGENTS.md TMPDIR at closeout. I did not run the full gate here.",
+    "Scope: the round-1 product commit set (d40cb491, 97b49484, and the data, kit, and art they touch) is unchanged; `git diff --name-only d40cb491^..d40cb491` and `97b49484^..97b49484` stay covers-only (round 1). The wider 174e3e2f..9ee54ea3 covers diff (138 files) adds the pre-checkpoint cover art and data accepted at c49b74eb and other tracks' commits (F12)."
+  ],
+  "commands": [
+    "git rev-parse HEAD 9ee54ea3 174e3e2f c49b74eb e4f97b5d",
+    "git diff c49b74eb..9ee54ea3 -- dashboard/lib/covers dashboard/scripts/covers dashboard/__tests__ assets/cover-kit assets/PA-* content/covers | sha256sum",
+    "git diff c49b74eb..e4f97b5d -- dashboard/lib/covers dashboard/scripts/covers dashboard/__tests__ assets/cover-kit assets/PA-* content/covers | sha256sum",
+    "git diff c49b74eb..c964535c -- dashboard/lib/covers dashboard/scripts/covers dashboard/__tests__ assets/cover-kit assets/PA-* content/covers | sha256sum",
+    "git diff --stat c49b74eb..9ee54ea3 -- dashboard/lib/covers dashboard/scripts/covers dashboard/__tests__ assets/cover-kit assets/PA-* content/covers",
+    "git diff --name-only e4f97b5d..9ee54ea3",
+    "git diff --name-only e4f97b5d..9ee54ea3 | grep -cv '^measure/'",
+    "git diff 174e3e2f..c49b74eb -- dashboard/lib/covers/check.ts | python3 <thai_filter.py>",
+    "TMPDIR=/home/daniebo/.cache/tmp /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/covers-qr-link.test.ts'",
+    "python3 -I measure/runs/book_covers_20261007/head-clearance-check.py measure/runs/book_covers_20261007/head-clearance-r8-97b49484.json",
+    "python3 -I measure/runs/book_covers_20261007/head-clearance-check.py <scratchpad>/empty-books.json",
+    "sha256sum ~/Desktop/print-ready/Primary-Advantage-Quest-5-Cover_PDFX-1a.pdf ~/Desktop/handoff/levels-5-9-covers-r8-2026-12-12/print/Primary-Advantage-Quest-5-Cover_PDFX-1a.pdf assets/cover-kit/back-overlay.png",
+    "cd ~/Desktop/handoff/levels-5-9-covers-r8-2026-12-12 && sha256sum -c MANIFEST.txt",
+    "sed -n '240,273p' measure/tracks/book_covers_20261007/plan.md | python3 <thai_filter.py>"
+  ],
+  "changed_files": [],
+  "review_artifacts": [
+    "measure/runs/book_covers_20261007/review-a-p4-9ee54ea3.json",
+    "measure/runs/book_covers_20261007/review-a-p4-9ee54ea3.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "dashboard/lib/covers/compose.ts:64-81 returns the input at scale 1 and places the logo ink at kit row 236 with a bottom of 999 (round-1 probe 619..1820 by 236..999); the print PDFs decode the LINE link; the empty-list check (F3) and the schema bound (F2) are the remaining edges."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "dashboard/__tests__/covers-qr-link.test.ts passed 52 of 52 this round and its fs.existsSync presence check fails on a missing file, but no in-suite test covers scaleFrameLogo, the schema bound, or the header geometry (F1)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only e4f97b5d..9ee54ea3 lists only measure/ paths (grep -cv '^measure/' = 0), and the product diff sha256 is identical at e4f97b5d, c964535c, and 9ee54ea3."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The diff-identity sha256, the 52-test QR pass, the head-clearance exit 0 on 11 of 11, the kit sha256, and the r8 manifest all reproduce; the levels 1-4 5-of-5 artifact and the stale handoff/print-ready copies remain (F6 to F8)."
+    }
+  ]
+}
