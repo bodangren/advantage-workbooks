@@ -1,0 +1,50 @@
+Red step "R11 widening", S6 fix round 1, track primary_v2_look_20261020
+run_id: 10717
+role_base_sha: 862c1b9f70af79822af5a9afb8c210146551c9ef (HEAD at start, unchanged)
+fix_base_sha: d23171bac1251fe7654e31962b4123caaba37b4d
+
+## Change
+File: dashboard/__tests__/quest-5-project.test.ts. Row R11 only (constant ALLOWED_PRINT_KIT_FILES and its comment).
+The allowed set after the fix-round base is now exactly five files, matched by exact path (Array.includes, no prefix, no glob):
+1. dashboard/lib/document-wrapper/chibi-quest-styles.ts
+2. dashboard/templates/primary_template.html
+3. dashboard/lib/preface-loader.ts
+4. dashboard/app/api/projects/[projectId]/compile/route.ts
+5. dashboard/templates/partials/primary/read-the-article.html   (new, Amendment 2 point 1)
+The R11 logic is unchanged: a changed path under a print kit root that is not in the set fails the row.
+Rows R01 to R10 and R12 and quest-5-fix-r1.test.ts are unchanged.
+
+## Proof of M27 and M29 (scratch repo outside the repository)
+Scratch repo: /tmp/claude-1001/-home-daniebo-Desktop-Workbooks/8f24de9f-2d3d-41bd-9d99-f4dfe880cbc6/scratchpad/r11
+It holds a copy of the changed test, a base commit f52f528eab756444f959cf34b7bf55e54ffe4432, and three branches.
+Command: vitest run -t R11 with MEASURE_PHASE_BASE_SHA set to the scratch base commit.
+- branch five: the five allowed files change.          R11 passed. exit 0.
+- branch m29: five files + another partial (dashboard/templates/partials/primary/other.html).  R11 failed (expected 1 to be 0). exit 1.
+- branch m27: five files + dashboard/lib/document-wrapper/styles.ts (unlisted print-kit file).   R11 failed (expected 1 to be 0). exit 1.
+So the row accepts the fifth path and rejects a sixth path. M27 and M29 both fail the row.
+
+## Runs in the repository (through heavy-run.sh, TMPDIR=/home/daniebo/.cache/tmp)
+- cd dashboard && CI=true npx vitest run __tests__/quest-5-project.test.ts (MEASURE_PHASE_BASE_SHA=d23171ba...): exit 0. 1 file passed, 12 passed, 0 failed, 0 skipped.
+- npx eslint __tests__/quest-5-project.test.ts: exit 0.
+- npx tsc --noEmit: exit 0.
+The full fix-round RED command was NOT run. The working tree holds uncommitted Green edits
+(chibi-quest-styles.ts, preface-loader.ts, compile/route.ts) and untracked Green files.
+They would change the counts of the other test files. This role did not touch, stage, or commit them.
+Row R11 reads `git diff --name-only <base>..HEAD`, so the uncommitted Green edits do not enter the diff.
+
+MEASURE_AGENT_RESULT
+role: red (R11 widening)
+run_id: 10717
+track: primary_v2_look_20261020
+phase: S6 fix round 1
+baseline_sha: d23171bac1251fe7654e31962b4123caaba37b4d
+role_base_sha: 862c1b9f70af79822af5a9afb8c210146551c9ef
+red_kind: gap_closing
+gaps: row R11 allowed set grows from four to five files (Amendment 2 point 1); mutant M29 added
+breakage_proof: M27 (styles.ts) and M29 (other partial) each fail R11 in the scratch repo; branch five passes
+tests: quest-5-project.test.ts 12 passed, 0 failed
+lint_exit: 0
+tsc_exit: 0
+files: dashboard/__tests__/quest-5-project.test.ts; measure/runs/primary_v2_look_20261020/mid-red-s6fix1c-862c1b9f.log
+plan_edits: none (task S6.F2 stays [~], Green's)
+status: done

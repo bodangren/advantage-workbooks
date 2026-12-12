@@ -46,12 +46,14 @@ const PRINT_KIT_PATHS = [
 /**
  * The print kit files that this round may change (decisions D-S6-3 and D-S6-2).
  * Amendment 1 adds the compile route: it holds the series name that the preface rule needs.
+ * Amendment 2 adds the read-the-article partial: it holds the keep container. The match is by exact path.
  */
 const ALLOWED_PRINT_KIT_FILES = [
   'dashboard/lib/document-wrapper/chibi-quest-styles.ts',
   'dashboard/templates/primary_template.html',
   'dashboard/lib/preface-loader.ts',
   'dashboard/app/api/projects/[projectId]/compile/route.ts',
+  'dashboard/templates/partials/primary/read-the-article.html',
 ];
 
 /** The Thai block, U+0E00 to U+0E7F. The source holds no Thai character. */
