@@ -1,0 +1,82 @@
+measure green log: primary_v2_look_20261020 phase S6 A (Quest 5 printer file, project and book key)
+run_id: 10676
+role: Green A
+track: primary_v2_look_20261020
+phase: S6
+role_base_sha: 7e144712227e488ad72258eafa0b5484f590f5a0
+phase_base_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+Red commit inside phase_base_sha..HEAD: ffb04dcf692ec8a35fc4149c0e2e415f0ad979af
+Test file (immutable): dashboard/__tests__/quest-5-project.test.ts
+TMPDIR: /home/daniebo/.cache/tmp
+Heavy wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+
+== Thai rule ==
+Filter: a scratch script outside the repository drops every "th" key and every string with a char in U+0E00 to U+0E7F. It prints the count of Thai characters in its output.
+The first command that touched a package or a project file ran the filter on primary/quest-4-a1/project.json. The count was 0.
+Every read of a package prints through the filter. Every run output read here holds 0 Thai characters.
+No package file was opened raw. The generated project files hold Thai text, because the packages hold Thai text. This role never reads that text.
+
+== Red rerun ==
+State: the project folder moved aside, so the tree equals the Red state.
+Command: RED_TEST_COMMAND, inside the heavy wrapper.
+Exit code: 1. Tests: 9 failed | 3 passed (12). Skipped: 0.
+Cause: the folder primary/quest-5-a1/ was absent, so R01 to R09 fail. This matches the Red log.
+
+== Green change ==
+1. primary/quest-5-a1/ holds project.json and 14 lesson files. The generator made the lesson files.
+   Command per lesson: npx tsx scripts/build-workbook-json.ts ../content/primary/quest-5/l<nn>.json --media-base '/api/files?root=content&path=' --out '../primary/quest-5-a1/<nn>-<title> _workbook.json'
+   The media base is the base of the Red log and of the shipped project files.
+   The generator takes no flag for series, level, or look, so this role wrote the 5-key project.json directly. No generated lesson file was edited by hand.
+   project.json: seriesName Quest, levelNumber 5, cefrLevel A1, type primary, look chibi-quest (decision D-S6-1, set A).
+2. dashboard/lib/print/book-lessons.ts holds one new key: 'quest-5': { project: 'quest-5-a1' }.
+   No template, style, icon, font, route, or teacher-manual file changed. R11 holds.
+
+== GREEN_TEST_COMMAND ==
+set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/quest-5-project.test.ts
+MEASURE_PHASE_BASE_SHA set to the phase base.
+Exit code: 0. Test Files 1 passed (1). Tests: 12 passed (12). Skipped: 0. Thai characters in the output: 0.
+
+== PROJECT_LINT ==
+set -o pipefail; cd dashboard && npx eslint lib/print/book-lessons.ts __tests__/quest-5-project.test.ts --no-error-on-unmatched-pattern
+Exit code: 0.
+
+== PROJECT_CHECKS ==
+set -o pipefail; cd dashboard && npx tsc --noEmit
+Exit code: 0.
+
+== Print book regression tests ==
+Command: vitest run __tests__/print-export.test.ts __tests__/print-lesson-pdf.test.ts __tests__/workbook-look.test.ts __tests__/adversarial-s8-default-look.test.ts __tests__/chibi-quest-print-sizes.test.ts
+Exit code: 0. Test Files 5 passed (5). Tests: 62 passed (62).
+
+== Mutants M1 to M15 ==
+Record: measure/runs/primary_v2_look_20261020/green-s6a-mutants-7e144712.txt
+Scratch copy outside the repository. Every mutant exits 1 and fails its named row. 15 of 15.
+
+== Graph artifact ==
+graph.db is not rebuilt. The change adds one entry to a constant object map. It adds no function, type, or export. The S8 Green of this track made a larger change to dashboard/lib/look.ts and left graph.db alone.
+
+== Files in the implementation commit ==
+primary/quest-5-a1/project.json (new)
+primary/quest-5-a1/01-... to 14-... _workbook.json (new, 14 files)
+dashboard/lib/print/book-lessons.ts (one key)
+measure/runs/primary_v2_look_20261020/green-s6a-mutants-7e144712.txt (new)
+measure/runs/primary_v2_look_20261020/jr-green-s6a-7e144712.log (new)
+
+== Gates not in this step ==
+S6-V01 to S6-V14 (the book PDF, the PDF/X-1a file, the 14 lesson PDFs, the page maps, the look judge, the QR scans, the live reads, the digest) belong to the build role and the verify role. This step builds no PDF and reads no network.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+run_id: 10676
+status: complete
+track: primary_v2_look_20261020
+phase: ## Phase S6: Quest 5 printer file
+baseline_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+role_base_sha: 7e144712227e488ad72258eafa0b5484f590f5a0
+commits: measure(green): phase S6 quest-5-a1 project and print book key (track_id: primary_v2_look_20261020) (this implementation commit; the 40-character SHA is in the final reply)
+tests_run: GREEN_TEST_COMMAND exit 0 (12 passed, 0 skipped); PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; print book regression tests exit 0 (62 passed); 15 of 15 mutants fail their named row; Thai count 0 on every output read
+files_changed: primary/quest-5-a1/ (project.json and 14 lesson files, new); dashboard/lib/print/book-lessons.ts (the quest-5 key); measure/runs/primary_v2_look_20261020/green-s6a-mutants-7e144712.txt (new); measure/runs/primary_v2_look_20261020/jr-green-s6a-7e144712.log (new); plan.md (the S6 Implement task)
+plan_updates: the S6 Implement task and its first sub-item are [~] during the work; the [x] flip with the commit SHA is a second small commit
+known_failures: none in this scope; the corpus-wide PROJECT_TESTS suite is a later phase gate
+handoff: Green B builds the book PDF (S6-V01), the PDF/X-1a file (S6-V03, S6-V04), the 14 lesson PDFs (S6-V06), the page maps (S6-V09), the contact sheet, and the QR rasters (S6-V11). The verify role runs S6-V12 to S6-V14.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,28 @@
+Phase S6 Green A mutant record (track primary_v2_look_20261020)
+run_id: 10676
+role_base_sha: 7e144712227e488ad72258eafa0b5484f590f5a0
+phase_base_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+Test file: dashboard/__tests__/quest-5-project.test.ts (no edit)
+Scratch repository: a copy of the changed files outside the repository (dashboard/lib, dashboard/scripts, dashboard/templates, dashboard/assets, dashboard/__tests__, primary/, and content/primary/quest-5). The copy holds its own git repository, so R10 and R11 read a real HEAD.
+Baseline in the copy: 12 passed (12), exit 0, 0 Thai characters.
+Every mutant run: exit 1, 0 Thai characters in its output, and the copy restored after the run.
+The final git status of the copy is empty.
+
+M1  delete primary/quest-5-a1/project.json                exit 1  R01 R03 R04 R07 R09
+M2  delete one lesson file                                exit 1  R02 R05 R06 R07 R08
+M3  add a 15th lesson file                                exit 1  R02 R05 R06 R07 R08
+M4  swap the names of lesson 1 and lesson 2               exit 1  R02 R05 R06 R08
+M5  set look to classic in project.json                   exit 1  R03 R04
+M6  set levelNumber to the number 5 in project.json       exit 1  R03 R07
+M7  add one key to project.json                           exit 1  R03
+M8  set look to classic in project.json (second look run) exit 1  R03 R04
+M9  change one article_url to /b/q5/15                    exit 1  R05 R08
+M10 set the meta.key of l08 to q5/9                       exit 1  R06 R08
+M11 remove article_url from one lesson file               exit 1  R05 R08
+M12 add one byte (a newline) to a lesson file             exit 1  R08
+M13 set seriesName to Quest 5 with levelNumber 5          exit 1  R03 R09
+M14 add one key to primary/quest-4-a1/project.json        exit 1  R10
+M15 append one line to the print kit file                 exit 1  R11
+    (dashboard/lib/document-wrapper/chibi-quest-styles.ts)
+
+Result: 15 of 15 mutants fail their named row. The map equals the Red map in the Red log.

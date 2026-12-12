@@ -16,6 +16,7 @@ export const PRINT_BOOKS: Record<string, { project?: string; name?: string }> = 
     'origins-3.1': { project: 'origins-3.1-a0' },
     'origins-3.2': { project: 'origins-3.2-a0' },
     'quest-4': { project: 'quest-4-a1' },
+    'quest-5': { project: 'quest-5-a1' },
 };
 
 export interface BookLessons {
