@@ -70,13 +70,16 @@ const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{
 
 /**
  * The refusal text for a bad approval id, or undefined when the id is usable.
- * A blank id or an id shaped like a flag cannot name Daniel's Task.
+ * A blank id or an id shaped like a flag cannot name Daniel's Task. The check
+ * trims first, so a whitespace-prefixed option and a single-dash option fail too.
  * @param value The approval id of the CLI or of the database function.
  * @returns The refusal text, or undefined when the id is usable.
  */
 function approvalRefusal(value: string | undefined): string | undefined {
-    if (value === undefined || value.trim() === '') return `--apply needs --approval-ref <Task id>: name Daniel's deletion Task`;
-    if (value.startsWith('--')) return `refused: --approval-ref looks like a flag (${value}): name Daniel's deletion Task id`;
+    if (value === undefined) return `--apply needs --approval-ref <Task id>: name Daniel's deletion Task`;
+    const trimmed = value.trim();
+    if (trimmed === '') return `--apply needs --approval-ref <Task id>: name Daniel's deletion Task`;
+    if (trimmed.startsWith('-')) return `refused: --approval-ref looks like a flag (${value}): name Daniel's deletion Task id`;
     return undefined;
 }
 
@@ -185,7 +188,8 @@ function isInsideRepo(dir: string): boolean {
     return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
 }
 
-/** Every article of the target file except the kept one of each group. */
+/** Every article of the target file except the kept one of each group. An id that
+ * is a keep in one group never becomes a target in another. */
 function readTargets(targetsFile: string): Target[] {
     const data = JSON.parse(fs.readFileSync(targetsFile, 'utf8')) as {
         groups?: { level: number; keep?: unknown; articles?: { id?: unknown }[] }[];
@@ -194,6 +198,8 @@ function readTargets(targetsFile: string): Target[] {
         throw new Error(`refused: the target file names no groups: ${targetsFile}`);
     }
     const out: Target[] = [];
+    const keeps = new Set<string>();
+    const seen: { keep: string; level: number; ids: Set<string> }[] = [];
     for (const group of data.groups) {
         if (group === null || typeof group !== 'object') {
             throw new Error(`refused: a group of the target file is not an object: ${targetsFile}`);
@@ -202,15 +208,33 @@ function readTargets(targetsFile: string): Target[] {
         if (typeof keep !== 'string' || keep.trim() === '') {
             throw new Error(`refused: a group of the target file names no keep id: ${targetsFile}`);
         }
+        const level = (group as { level?: unknown }).level;
+        if (typeof level !== 'number' || !Number.isInteger(level)) {
+            throw new Error('refused: a group of the target file names no numeric level');
+        }
+        const rawArticles = (group as { articles?: unknown }).articles;
+        if (rawArticles !== undefined && !Array.isArray(rawArticles)) {
+            throw new Error('refused: a group of the target file names no article list');
+        }
         const ids = new Set<string>();
-        for (const article of ((group as { articles?: { id?: unknown }[] }).articles ?? [])) {
-            if (article !== null && typeof article === 'object' && typeof (article as { id?: unknown }).id === 'string') {
-                ids.add((article as { id: string }).id);
+        for (const article of (Array.isArray(rawArticles) ? rawArticles : [])) {
+            if (article === null || typeof article !== 'object' || typeof (article as { id?: unknown }).id !== 'string') {
+                throw new Error('refused: an article entry of the target file names no string id');
             }
+            ids.add((article as { id: string }).id);
         }
         if (!ids.has(keep)) throw new Error(`refused: the keep id stands outside its group: ${keep}`);
-        for (const id of ids) {
-            if (id !== keep) out.push({ legacyId: id, level: (group as { level: number }).level });
+        keeps.add(keep);
+        seen.push({ keep, level, ids });
+    }
+    for (const entry of seen) {
+        for (const id of entry.ids) {
+            if (id !== entry.keep && keeps.has(id)) throw new Error('refused: an article id is a keep in one group and a target in another');
+        }
+    }
+    for (const entry of seen) {
+        for (const id of entry.ids) {
+            if (id !== entry.keep) out.push({ legacyId: id, level: entry.level });
         }
     }
     return out;
@@ -238,7 +262,14 @@ function packageIds(packagesDir: string): { uuids: Set<string>; legacy: Set<stri
     files.sort();
     for (const file of files) {
         const pkg = JSON.parse(fs.readFileSync(file, 'utf8')) as RawPackage;
-        const uuid = pkg?.db?.new?.articleId;
+        const rawNew = pkg?.db?.new;
+        if (rawNew !== undefined && rawNew !== null && typeof rawNew !== 'object') {
+            throw new Error('refused: a package names a malformed article id');
+        }
+        const uuid = typeof rawNew === 'object' && rawNew !== null ? (rawNew as { articleId?: unknown }).articleId : undefined;
+        if (uuid !== undefined && uuid !== null && typeof uuid !== 'string') {
+            throw new Error('refused: a package names a malformed article id');
+        }
         if (typeof uuid === 'string' && uuid !== '') {
             if (!UUID_PATTERN.test(uuid)) throw new Error(`refused: a package names a malformed article id: ${file}`);
             uuids.add(uuid.toLowerCase());
@@ -250,13 +281,13 @@ function packageIds(packagesDir: string): { uuids: Set<string>; legacy: Set<stri
     return { uuids, legacy };
 }
 
-/** The foreign keys that point at one set of tables, with their delete rules. */
+/** The foreign keys that point at one set of tables, with their delete rules and the referenced table. */
 async function incomingRules(
     client: Queryable,
     tables: readonly string[],
-): Promise<{ table: string; column: string; rule: string }[]> {
+): Promise<{ table: string; column: string; rule: string; referenced: string }[]> {
     const { rows } = await client.query(
-        `select tc.table_name, kcu.column_name, rc.delete_rule
+        `select tc.table_name, kcu.column_name, rc.delete_rule, ccu.table_name as referenced
         from information_schema.table_constraints tc
         join information_schema.key_column_usage kcu on tc.constraint_name = kcu.constraint_name
         join information_schema.referential_constraints rc on tc.constraint_name = rc.constraint_name
@@ -264,10 +295,11 @@ async function incomingRules(
         where tc.constraint_type = 'FOREIGN KEY' and ccu.table_name = any($1) order by 1`,
         [tables],
     );
-    return (rows as { table_name: string; column_name: string; delete_rule: string }[]).map((r) => ({
+    return (rows as { table_name: string; column_name: string; delete_rule: string; referenced: string }[]).map((r) => ({
         table: r.table_name,
         column: r.column_name,
         rule: r.delete_rule,
+        referenced: r.referenced,
     }));
 }
 
@@ -309,15 +341,31 @@ async function dependentHits(client: Queryable, uuids: string[]): Promise<Map<st
     return out;
 }
 
-/** The question rows of a set of articles: lowercase question id to article uuid. */
-async function questionIdsOf(client: Queryable, uuids: string[]): Promise<Map<string, string>> {
-    const out = new Map<string, string>();
-    if (!uuids.length) return out;
+/** The question rows of a set of articles, per class and merged across classes.
+ * A question uuid can repeat across the question tables, because each table holds
+ * its own primary key. Every owner is kept, one per class. Flashcards are not
+ * questions, so they stay out of the merged owner map. */
+async function questionOwnersOf(
+    client: Queryable,
+    uuids: string[],
+): Promise<{ byClass: Map<string, Map<string, string>>; owners: Map<string, string[]> }> {
+    const byClass = new Map<string, Map<string, string>>();
+    const owners = new Map<string, string[]>();
+    for (const cls of TARGET_CLASSES) byClass.set(cls, new Map());
+    if (!uuids.length) return { byClass, owners };
     for (const cls of TARGET_CLASSES) {
         const { rows } = await client.query(`SELECT "id", "article_id" FROM ${quote(cls)} WHERE "article_id" = ANY($1::uuid[])`, [uuids]);
-        for (const row of rows as { id: string; article_id: string }[]) out.set(String(row.id).toLowerCase(), String(row.article_id));
+        for (const row of rows as { id: string; article_id: string }[]) {
+            const key = String(row.id).toLowerCase();
+            const owner = String(row.article_id);
+            byClass.get(cls)!.set(key, owner);
+            if (cls === 'sentencs_and_words_for_flashcard') continue;
+            const list = owners.get(key) ?? [];
+            if (!list.includes(owner)) list.push(owner);
+            owners.set(key, list);
+        }
     }
-    return out;
+    return { byClass, owners };
 }
 
 /** True when the student answer table exists. The rehearsal always has it. */
@@ -329,8 +377,9 @@ async function hasStudentAnswers(client: Queryable): Promise<boolean> {
 /**
  * The count of student answers that name a question of each article.
  * The answer holds the question uuid as text, so the compare is lowercase.
+ * One shared question uuid protects every owner article.
  */
-async function studentAnswerHits(client: Queryable, questionOf: Map<string, string>): Promise<Map<string, number>> {
+async function studentAnswerHits(client: Queryable, questionOf: Map<string, string[]>): Promise<Map<string, number>> {
     const out = new Map<string, number>();
     if (!questionOf.size) return out;
     if (!(await hasStudentAnswers(client))) return out;
@@ -339,8 +388,46 @@ async function studentAnswerHits(client: Queryable, questionOf: Map<string, stri
         [[...questionOf.keys()]],
     );
     for (const row of rows as { q: string; c: number }[]) {
-        const article = questionOf.get(String(row.q).toLowerCase());
-        if (article !== undefined) out.set(article, (out.get(article) ?? 0) + row.c);
+        for (const article of questionOf.get(String(row.q).toLowerCase()) ?? []) {
+            out.set(article, (out.get(article) ?? 0) + row.c);
+        }
+    }
+    return out;
+}
+
+/**
+ * The articles that a link row from another target class protects.
+ * An incoming key from a target class (for example a CASCADE key) deletes the
+ * linking row with the target row, so the delete reaches a row the run did not
+ * copy unless that row is itself slated for deletion. The check looks at the
+ * linking rows, not only at the table names. Maps owner article uuid to reason.
+ * @param client A connected client of the new database.
+ * @param rules The incoming rules of the target classes, with the referenced table.
+ * @param byClass The copied question rows per class, lowercase id to owner uuid.
+ */
+async function linkRefusals(
+    client: Queryable,
+    rules: { table: string; column: string; rule: string; referenced: string }[],
+    byClass: Map<string, Map<string, string>>,
+): Promise<Map<string, string>> {
+    const out = new Map<string, string>();
+    for (const rule of rules) {
+        if (!(TARGET_CLASSES as readonly string[]).includes(rule.table)) continue;
+        const referenced = byClass.get(rule.referenced);
+        if (referenced === undefined || referenced.size === 0) continue;
+        const { rows } = await client.query(
+            `SELECT ${quote(rule.column)} AS ref FROM ${quote(rule.table)} WHERE ${quote(rule.column)} = ANY($1::uuid[])`,
+            [[...referenced.keys()]],
+        );
+        const slated = byClass.get(rule.table);
+        for (const row of rows as { ref: string }[]) {
+            const key = String(row.ref).toLowerCase();
+            if (slated?.has(key)) continue;
+            const owner = referenced.get(key);
+            if (owner !== undefined && !out.has(owner)) {
+                out.set(owner, `a link row of ${rule.table} points at a row of this article`);
+            }
+        }
     }
     return out;
 }
@@ -395,8 +482,11 @@ async function planTargets(client: Queryable, targets: Target[], used: { uuids: 
         counts.set(uuid, per);
     }
     const dependents = await dependentHits(client, uuids);
-    const answerHits = await studentAnswerHits(client, await questionIdsOf(client, uuids));
-    const badRules = (await incomingRules(client, TARGET_CLASSES)).filter((r) => isOutsideRule(r.table));
+    const { byClass, owners } = await questionOwnersOf(client, uuids);
+    const answerHits = await studentAnswerHits(client, owners);
+    const rules = await incomingRules(client, TARGET_CLASSES);
+    const badRules = rules.filter((r) => isOutsideRule(r.table));
+    const links = await linkRefusals(client, rules, byClass);
     const planned: PlannedTarget[] = targets.map((target) => {
         const uuid = uuidByLegacy.get(target.legacyId);
         const entry: PlannedTarget = {
@@ -429,6 +519,7 @@ async function planTargets(client: Queryable, targets: Target[], used: { uuids: 
                 .map(([table, n]) => `${table}=${n}`)
                 .join(', ')}`;
         } else if (answerHits.has(uuid)) entry.reason = 'a student answer names a question of this article';
+        else if (links.has(uuid)) entry.reason = links.get(uuid);
         else if (!entry.levelOk) entry.reason = `the article is at another level`;
         return entry;
     });
@@ -456,44 +547,134 @@ function printPlan(planned: PlannedTarget[], badRules: { table: string; column: 
 }
 
 /**
- * Rechecks the allowed targets inside the delete transaction, under the article locks.
- * The plan is stale after the backup: an article can gain a refusal in between.
+ * The tables the delete transaction touches, in one fixed order.
+ * The transaction locks them all before the final read, so no concurrent writer
+ * can change a row the predicate reads between the read and the delete. The fixed
+ * order keeps concurrent writers from deadlocking on the lock order.
  * @param client The connected client, inside the delete transaction.
- * @param allowed The targets that the plan allowed.
- * @returns The late refusal of each article, keyed by article uuid.
  */
-async function recheckAllowed(client: Queryable, allowed: PlannedTarget[]): Promise<Map<string, string>> {
-    const late = new Map<string, string>();
-    const ids = allowed.map((p) => p.uuid as string);
-    if (!ids.length) return late;
-    const levelOf = new Map(allowed.map((p) => [p.uuid as string, p.target.level]));
-    const { rows } = await client.query('SELECT "id", "level", "is_published" FROM "articles" WHERE "id" = ANY($1::uuid[])', [ids]);
-    const seen = new Set<string>();
-    for (const row of rows as { id: string; level: number | null; is_published: boolean }[]) {
-        seen.add(String(row.id));
-        if (row.is_published === true) late.set(String(row.id), 'the article is published');
-        else if (row.level !== levelOf.get(String(row.id))) late.set(String(row.id), 'the article is at another level');
+async function lockDeleteTables(client: Queryable): Promise<void> {
+    const names = new Set<string>([...TARGET_CLASSES, 'articles', 'primary_legacy_id_map']);
+    if (await hasStudentAnswers(client)) names.add('student_answers');
+    for (const dep of await dependentTables(client)) names.add(dep.table);
+    for (const rule of await incomingRules(client, TARGET_CLASSES)) names.add(rule.table);
+    const ordered = [...names].sort();
+    await client.query(`LOCK TABLE ${ordered.map((t) => quote(t)).join(', ')} IN SHARE ROW EXCLUSIVE MODE`);
+}
+
+/**
+ * Rechecks the allowed targets inside the delete transaction, under the table locks.
+ * The plan is stale after the backup: a package can name a target, the map row can
+ * go, the manifest can change, or an article can gain a refusal in between. The
+ * recheck rereads the manifest and the packages and runs the full plan again, then
+ * marks every planned entry whose target no longer passes, keyed by legacy id so
+ * repeated entries all gain the late refusal.
+ * @param client The connected client, inside the delete transaction.
+ * @param planned The targets that the stale plan allowed or refused.
+ * @param targetsFile The target file, reread for the recheck.
+ * @param packagesDir The package folder, reread for the recheck.
+ */
+async function recheckAllowed(client: Queryable, planned: PlannedTarget[], targetsFile: string, packagesDir: string): Promise<void> {
+    const freshTargets = readTargets(targetsFile);
+    const freshUsed = packageIds(packagesDir);
+    const fresh = await planTargets(client, freshTargets, freshUsed);
+    const freshByLegacy = new Map<string, PlannedTarget[]>();
+    for (const entry of fresh.planned) {
+        const list = freshByLegacy.get(entry.target.legacyId) ?? [];
+        list.push(entry);
+        freshByLegacy.set(entry.target.legacyId, list);
     }
-    for (const id of ids) if (!seen.has(id)) late.set(id, `article ${id} not found`);
-    const bad = (await incomingRules(client, TARGET_CLASSES)).filter((r) => isOutsideRule(r.table));
-    if (bad.length) {
-        for (const id of ids) late.set(id, `an outside table links a target class: ${bad.map((r) => `${r.table}.${r.column}=${r.rule}`).join(', ')}`);
+    const freshBad =
+        fresh.badRules.length === 0
+            ? undefined
+            : `an outside table links a target class: ${fresh.badRules.map((r) => `${r.table}.${r.column}=${r.rule}`).join(', ')}`;
+    for (const entry of planned) {
+        if (entry.reason !== undefined || entry.uuid === undefined) continue;
+        if (freshBad !== undefined) {
+            entry.reason = freshBad;
+            continue;
+        }
+        const cands = freshByLegacy.get(entry.target.legacyId) ?? [];
+        const same = cands.find((c) => c.uuid === entry.uuid && c.reason === undefined);
+        if (same !== undefined) {
+            entry.counts = same.counts;
+            continue;
+        }
+        const match = cands.find((c) => c.uuid === entry.uuid);
+        entry.reason = match?.reason ?? (cands.length > 0 ? 'the map row of this article changed' : 'the target left the manifest');
     }
-    const still = ids.filter((id) => !late.has(id));
-    const dependents = await dependentHits(client, still);
-    for (const [id, hits] of dependents) {
-        if (Object.keys(hits).length) {
-            late.set(id, `dependent rows: ${Object.entries(hits).map(([table, n]) => `${table}=${n}`).join(', ')}`);
+}
+
+interface CopiedRow {
+    id: string;
+    article_id: string;
+}
+
+/**
+ * Deletes the copied rows of the allowed targets, one row set per article and class.
+ * Each DELETE carries the full eligibility predicate: the copied row ids, the current
+ * owner article, the article state (a target, not published, at the level), the map
+ * row, the package exclusion, no student answer that names the question, no dependent
+ * row of the article, and no linking row that points at the question row. A target
+ * that fails at delete time keeps its rows. Returns the deleted rows per class.
+ * @param client The connected client, inside the delete transaction.
+ * @param allowed The targets that the recheck allowed.
+ * @param copied The copied rows per class, with their copied owner article.
+ * @param exclusions The package exclusion of the recheck: uuids and legacy ids.
+ */
+async function deleteAllowedRows(
+    client: Queryable,
+    allowed: PlannedTarget[],
+    copied: Record<string, CopiedRow[]>,
+    exclusions: { uuids: string[]; legacy: string[] },
+): Promise<Record<string, unknown[]>> {
+    const answers = await hasStudentAnswers(client);
+    const dependents = await dependentTables(client);
+    const rules = await incomingRules(client, TARGET_CLASSES);
+    const deleted: Record<string, unknown[]> = Object.fromEntries(TARGET_CLASSES.map((cls) => [cls, []]));
+    for (const entry of allowed) {
+        const owner = entry.uuid as string;
+        for (const cls of TARGET_CLASSES) {
+            const ids = (copied[cls] ?? [])
+                .filter((r) => String(r.article_id).toLowerCase() === owner.toLowerCase())
+                .map((r) => r.id);
+            if (!ids.length) continue;
+            const clauses = [
+                '"id" = ANY($1::uuid[])',
+                '"article_id" = $2',
+                'EXISTS (SELECT 1 FROM "articles" "a" WHERE "a"."id" = $2 AND "a"."is_published" IS NOT TRUE AND "a"."level" = $3)',
+                'EXISTS (SELECT 1 FROM "primary_legacy_id_map" "m" WHERE "m"."table_name" = \'article\' AND "m"."legacy_id" = $4 AND "m"."new_id" = $2)',
+                'NOT (lower($2::text) = ANY($5::text[]))',
+                'NOT ($4 = ANY($6::text[]))',
+            ];
+            if (answers) {
+                clauses.push(`NOT EXISTS (SELECT 1 FROM "student_answers" "s" WHERE lower("s"."question_id") = lower(${quote(cls)}."id"::text))`);
+            }
+            for (const dep of dependents) {
+                clauses.push(`NOT EXISTS (SELECT 1 FROM ${quote(dep.table)} "d" WHERE "d".${quote(dep.column)} = $2)`);
+            }
+            for (const rule of rules.filter((r) => r.referenced === cls)) {
+                clauses.push(`NOT EXISTS (SELECT 1 FROM ${quote(rule.table)} "r" WHERE "r".${quote(rule.column)} = ${quote(cls)}."id")`);
+            }
+            const { rows: gone } = await client.query(`DELETE FROM ${quote(cls)} WHERE ${clauses.join(' AND ')} RETURNING *`, [
+                ids,
+                owner,
+                entry.target.level,
+                entry.target.legacyId,
+                exclusions.uuids,
+                exclusions.legacy,
+            ]);
+            (deleted[cls] as unknown[]).push(...(gone as unknown[]));
         }
     }
-    const fresh = still.filter((id) => !late.has(id));
-    const answers = await studentAnswerHits(client, await questionIdsOf(client, fresh));
-    for (const id of answers.keys()) late.set(id, 'a student answer names a question of this article');
-    return late;
+    return deleted;
 }
 
 /**
  * Deletes the child rows of the allowed targets.
+ * The apply path locks the touched tables, rechecks the manifest, the packages,
+ * and every refusal inside the transaction, then deletes with the full eligibility
+ * predicate in each DELETE. The copy and the log list only the rows actually deleted.
  * @param client A connected client of the new database.
  * @param opts The target file, the package folder, and the delete path flags.
  * @returns The plan, the refusals, and the deleted count.
@@ -533,49 +714,82 @@ export async function deleteNewArticles(client: Queryable, opts: DeleteRunOption
     const outDir = opts.out as string;
     fs.mkdirSync(outDir, { recursive: true });
     const ids = allowed.map((p) => p.uuid as string);
-    const rows: Record<string, unknown[]> = {};
+    const rows: Record<string, CopiedRow[]> = {};
     for (const cls of TARGET_CLASSES) {
         const { rows: found } = await client.query(`SELECT * FROM ${quote(cls)} WHERE "article_id" = ANY($1::uuid[])`, [ids]);
-        rows[cls] = found as unknown[];
+        rows[cls] = found as CopiedRow[];
     }
     const stamp = now.toISOString().replace(/[-:.]/g, '').replace('T', '-').slice(0, 15);
-    const copyFile = path.join(outDir, `copy-${stamp}.json`);
-    fs.writeFileSync(copyFile, `${JSON.stringify({ deletedAt: now.toISOString(), approvalRef: opts.approvalRef, backupId, articleIds: ids, rows }, null, 1)}\n`);
+    const copyBody = `${JSON.stringify({ deletedAt: now.toISOString(), approvalRef: opts.approvalRef, backupId, articleIds: ids, rows }, null, 1)}\n`;
+    const copyFile = writeCopyExclusively(outDir, stamp, copyBody);
     await client.query('BEGIN');
     let deleted = 0;
+    let deletedArticleIds: string[] = [];
+    let deletedByClass: Record<string, unknown[]> = Object.fromEntries(TARGET_CLASSES.map((cls) => [cls, []]));
     try {
-        const locked = allowed.map((p) => p.uuid as string);
-        await client.query('SELECT "id" FROM "articles" WHERE "id" = ANY($1::uuid[]) FOR UPDATE', [locked]);
-        for (const [id, reason] of await recheckAllowed(client, allowed)) {
-            const entry = allowed.find((p) => p.uuid === id);
-            if (entry !== undefined) entry.reason = reason;
+        await lockDeleteTables(client);
+        await recheckAllowed(client, planned, opts.targetsFile, opts.packagesDir);
+        allowed = planned.filter((p) => p.reason === undefined && p.uuid !== undefined);
+        if (!allowed.length) {
+            await client.query('ROLLBACK');
+            return toResult(planned, 0);
         }
-        allowed = allowed.filter((p) => p.reason === undefined);
-        const finalIds = new Set(allowed.map((p) => p.uuid as string));
-        for (const cls of TARGET_CLASSES) {
-            const keep = (rows[cls] as { id: string; article_id: string }[])
-                .filter((r) => finalIds.has(String(r.article_id)))
-                .map((r) => r.id);
-            if (!keep.length) continue;
-            const res = (await client.query(`DELETE FROM ${quote(cls)} WHERE "id" = ANY($1::uuid[])`, [keep])) as { rows: unknown[]; rowCount?: number | null };
-            deleted += res.rowCount ?? 0;
+        const freshUsed = packageIds(opts.packagesDir);
+        deletedByClass = await deleteAllowedRows(client, allowed, rows, { uuids: [...freshUsed.uuids], legacy: [...freshUsed.legacy] });
+        for (const entry of allowed) {
+            const owner = entry.uuid as string;
+            let want = 0;
+            for (const cls of TARGET_CLASSES) {
+                want += (rows[cls] ?? []).filter((r) => String(r.article_id).toLowerCase() === owner.toLowerCase()).length;
+            }
+            let got = 0;
+            for (const cls of TARGET_CLASSES) {
+                got += (deletedByClass[cls] as { article_id: string }[]).filter((r) => String(r.article_id).toLowerCase() === owner.toLowerCase()).length;
+            }
+            if (got < want) entry.reason = 'a late check kept some rows of this article: the delete removed fewer rows than the copy';
         }
         await client.query('COMMIT');
+        deleted = TARGET_CLASSES.reduce((n, cls) => n + (deletedByClass[cls] as unknown[]).length, 0);
+        deletedArticleIds = allowed.filter((p) => p.reason === undefined).map((p) => p.uuid as string);
+        const keptBody = `${JSON.stringify({ deletedAt: now.toISOString(), approvalRef: opts.approvalRef, backupId, articleIds: deletedArticleIds, rows: deletedByClass }, null, 1)}\n`;
+        fs.writeFileSync(copyFile, keptBody);
     } catch (e) {
         await client.query('ROLLBACK');
         throw e;
     }
-    console.log(`Deleted ${deleted} row(s) of ${ids.length} article(s); content copy ${path.basename(copyFile)}`);
+    console.log(`Deleted ${deleted} row(s) of ${deletedArticleIds.length} article(s); content copy ${path.basename(copyFile)}`);
     const line = JSON.stringify({
         time: now.toISOString(),
         approvalRef: opts.approvalRef,
         backupId,
-        deleted: ids,
-        counts: Object.fromEntries(TARGET_CLASSES.map((cls) => [cls, (rows[cls] as unknown[]).length])),
+        deleted: deletedArticleIds,
+        counts: Object.fromEntries(TARGET_CLASSES.map((cls) => [cls, (deletedByClass[cls] as unknown[]).length])),
         copy: path.basename(copyFile),
     });
     fs.appendFileSync(path.join(outDir, 'delete-log.jsonl'), `${line}\n`);
     return toResult(planned, deleted);
+}
+
+/**
+ * Writes the content copy under a unique name, so two applies in the same second
+ * never share a file. Creates the file exclusively and retries with a new suffix.
+ * @param outDir The folder of the content copy.
+ * @param stamp The time stamp of the run.
+ * @param body The copy text.
+ * @returns The path of the created copy file.
+ */
+function writeCopyExclusively(outDir: string, stamp: string, body: string): string {
+    for (let attempt = 0; attempt < 100; attempt++) {
+        const suffix = Math.random().toString(36).slice(2, 8);
+        const full = path.join(outDir, `copy-${stamp}-${suffix}.json`);
+        try {
+            fs.writeFileSync(full, body, { flag: 'wx' });
+            return full;
+        } catch (e) {
+            if ((e as { code?: string }).code !== 'EEXIST') throw e;
+        }
+    }
+    throw new Error('could not create a unique content copy file');
 }
 
 /** The result of one run from its planned targets and its deleted count. */

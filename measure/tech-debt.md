@@ -60,3 +60,7 @@ Source: `measure/runs/primary_injector_20261001/review-a-p10-5c9d86db.json`. Tas
 - F11: the redaction replaces the scheme only; a synthetic URI keeps user, password, and host.
 - F12: `--no-backup` has no local-only rule, and the backup list query binds no id.
 - F13: the plan and strategy claims exceed the saved evidence; correct the record or add tests.
+- F22 (fixed in Task 10.4d): the success log and the copy file listed the planned ids and counts after a late refusal. The run now rewrites the copy after COMMIT with only the deleted rows and logs only the deleted ids and counts.
+- F23 (fixed in Task 10.4d): the transaction locks every touched table in one fixed name order (`LOCK TABLE ... IN SHARE ROW EXCLUSIVE MODE`) before the recheck. A rolled-back run writes no success line.
+- F24 (done by Red round 2): rows R1 to R3 and the valid-UUID case of R5 assert an explicit zero count. No Green change.
+- F25 (fixed in Task 10.4d): the copy file gains a random suffix and an exclusive create. Two applies in the same second never share a file.
