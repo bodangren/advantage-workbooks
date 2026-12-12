@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "book_covers_20261007",
+  "phase": "Phase 4 (later; separate approval): levels 5–9",
+  "baseline_sha": "960217ad0a3ac2910c79e98b51fe67c5483a6242",
+  "phase_base_sha": "174e3e2fb83ac374b157a37db5cd82e83879851a",
+  "role_base_sha": "960217ad0a3ac2910c79e98b51fe67c5483a6242",
+  "audited_head_sha": "960217ad0a3ac2910c79e98b51fe67c5483a6242",
+  "status": "fail",
+  "summary": "Phase 4 acceptance stopped at the prerequisite check. Required review results do not cover the audited HEAD. No acceptance tests ran.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: No Review A, B, C, or adversarial result was available for the QR and r8 changes at 960217ad. Rationale: plan.md:188 records the c49b74eb checkpoint decision, before product commits d40cb491 and 97b49484. Route: orchestrator.",
+    "F2 [Blocker] phase-acceptance: The r8 UX look judge passed at c964535c, not 960217ad. Rationale: six intervening commits change the phase plan or registry, so the test-only carry-forward exception does not apply. Route: orchestrator."
+  ],
+  "nonblocking_findings": [
+    "N1: The r8 look judge reports Quest 5 at the 40 px floor, with 1.5 px reading error and 41.9 px at the visible edge.",
+    "N2: The r8 look judge reports a 0.25 mm level bar clearance and no PDF bleed. Confirm printer tolerance before the deferred print order.",
+    "N3: Final acceptance N5 reports that the schema accepts a scale of 0.0001, which can round the logo dimensions to zero.",
+    "N4: Final acceptance N6 reports that head-clearance-check.py accepts an empty book list.",
+    "N5: The earlier acceptance flags superseded progress at plan.md:179–180. Those lines still say five books wait for a re-render.",
+    "N6: Plan.md:260 still says the r6 art stays at HEAD. The same task and line 261 record that r8 restored the pre-r5 art.",
+    "N7: The manifest binds the historical handoff README. Plan.md:263 notes that the README still says the look check is pending."
+  ],
+  "evidence": [
+    "git rev-parse HEAD confirms 960217ad0a3ac2910c79e98b51fe67c5483a6242. Plan.md:74 binds the phase base to 174e3e2f.",
+    "The track run directory and the repository-wide result search did not provide current Review A, B, C, or adversarial results. No test strategy file exists in the track directory.",
+    "The earlier result at c49b74eb used a waiver for Review A and adversarial testing. Its log treated Review B and C as not applicable to that diff.",
+    "After c964535c, 46ce6b7b, 9edf87ff, 9319bbb4, 219e36d3, f70f5ea8, and 960217ad touch the phase plan or registry. Only e9841df5 touches runs alone; no prerequisite can carry forward across the full range.",
+    "No cover product paths or dashboard tests changed after c964535c in the inspected paths. This does not satisfy the per-commit test-only exception.",
+    "All 35 completed tasks in the plan have trailing SHAs that resolve to ancestors of 960217ad. Plan.md:258 and the registry name the same deferred spend Task.",
+    "Plan.md:263 credits the judge with the 9.1 mm PRIMARY measurement and labels the 11.6 mm figure superseded. Live A5 verification did not run.",
+    "The Green r8 log records 31 files and 620 tests passed. Final acceptance at 9edf87ff records 605 passed and 15 failed under TMPDIR=/tmp. Neither is a result of this run.",
+    "This run did not execute Vitest, a Ghostscript retry, tsc, eslint, or the PDF/X gate. It did not verify the live handoff or assets.",
+    "Route deviation from the brief: the picker did not offer a non-Claude acceptance route. The orchestrator used an approved route outside the Green author's family.",
+    "The Thai filter self-test and filtered evidence reads returned zero Thai characters. No cover data or image was opened."
+  ],
+  "commands": [
+    "git rev-parse HEAD 960217ad",
+    "git rev-parse 174e3e2f",
+    "git log --format=%h --name-only c964535c..960217ad",
+    "git diff --stat c964535c..960217ad -- assets content/covers dashboard/lib/covers dashboard/scripts/covers dashboard/__tests__ measure/tracks/book_covers_20261007 measure/tracks.md",
+    "git ls-tree -r --name-only 960217ad measure/runs/book_covers_20261007",
+    "rg -l with result filename filters for review, adversarial, and UX artifacts in measure/runs; no matching prerequisite files",
+    "Filtered Python plan inspection with git merge-base --is-ancestor for each trailing SHA: 35 valid, 0 missing or invalid",
+    "df -h /tmp /home/daniebo/.cache; df -i /tmp /home/daniebo/.cache"
+  ],
+  "changed_files": [
+    "measure/runs/book_covers_20261007/phase-acceptance-p4-960217ad.json",
+    "measure/runs/book_covers_20261007/phase-acceptance-p4-960217ad.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

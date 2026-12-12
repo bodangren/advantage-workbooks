@@ -1,0 +1,29 @@
+Route: openai/gpt-6.2-sol#high
+Run: 10642
+Verdict: BLOCKED before acceptance tests.
+Phase base: 174e3e2fb83ac374b157a37db5cd82e83879851a.
+Role base and audited HEAD: 960217ad0a3ac2910c79e98b51fe67c5483a6242.
+
+No Review A, B, C, or adversarial result covers the QR and r8 changes at the audited HEAD.
+The earlier checkpoint decision at c49b74eb predates d40cb491 and 97b49484.
+The r8 look judge passed at c964535c. Commits 46ce6b7b, 9edf87ff, 9319bbb4, 219e36d3, f70f5ea8, and 960217ad touch the plan or registry.
+Only e9841df5 changes run evidence alone. No prerequisite carries forward across the full range.
+Vitest, Ghostscript retry, TypeScript, ESLint, and PDF/X: not run. No live asset or handoff verification ran.
+Historical counts only: Green r8 reported 620 passed in 31 files. Final acceptance at 9edf87ff reported 605 passed and 15 failed under TMPDIR=/tmp.
+All 35 completed plan tasks have a trailing SHA that resolves to an ancestor of the audited HEAD.
+The print order stays with the deferred spend Task. No product or plan edits. No spend.
+
+MEASURE_AGENT_RESULT
+run_id: 10642
+role: measure-phase-acceptance
+status: blocked
+track: book_covers_20261007
+phase: Phase 4 (later; separate approval): levels 5–9
+commits: none; audited HEAD 960217ad0a3ac2910c79e98b51fe67c5483a6242
+tests_run: none; prerequisite check blocked the cover, TypeScript, ESLint, and PDF/X gates
+files: measure/runs/book_covers_20261007/phase-acceptance-p4-960217ad.json; measure/runs/book_covers_20261007/phase-acceptance-p4-960217ad.log
+plan_updates: none
+known_failures: F1 required reviews and adversarial results not available at the audited HEAD; F2 r8 look judge is outside the carry-forward exception
+handoff: Orchestrator: How will you provide the required Phase 4 results? Option A: Supply existing Review A/B/C, adversarial, and UX results for 960217ad. Option B: Complete the missing roles and remediation, then redispatch acceptance with results for the resulting HEAD.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
