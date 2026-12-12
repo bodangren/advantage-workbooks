@@ -1,0 +1,63 @@
+Strategy amendment 3, phase S6 fix round 1, track primary_v2_look_20261020
+run_id: 10724
+role_base_sha: dca6e8cd2b85bf80afc9c1608ec856673e617fc3 (HEAD matched)
+Edited file: measure/tracks/primary_v2_look_20261020/test-strategy.md (part "Phase S6: fix round 1")
+
+== Input read ==
+- Amendment 2 and the notes for the Red role of the re-pin.
+- Red re-pin report measure/runs/primary_v2_look_20261020/mid-red-s6fix1d-94a8d6a9.log (run 10723, blocked).
+- dashboard/templates/partials/primary/read-the-article.html (Green container) and its diff d23171ba..94a8d6a9.
+- The .article-container CSS: dashboard/templates/primary_template.html lines 891 to 899 and line 1349
+  (print block: overflow visible only). The chibi CSS (chibi-quest-styles.ts) holds no rule for .article-container.
+- The chibi hero row is a grid with float none (chibi-quest-styles.ts lines 108 to 120). No float crosses the
+  split point, so the first ::after clear: both has no float to clear there.
+
+== Orchestrator decision applied (2026-12-13): accept the split (option 1) ==
+The allowed render difference between the chibi render at the fix-round base (d23171ba) and at the re-pin base:
+  (a) the open tag <div class="chibi-step3-keep"> and its close tag </div>;
+  (b) one extra </div> and one extra <div class="article-container"> (the split, balanced);
+  (c) whitespace-only indentation change of lines inside the group.
+Token form from run 10723: inserted tokens in order are exactly [<div class="chibi-step3-keep">] and
+[</div>, </div>, <div class="article-container">]. Deleted tokens: none.
+Div counts: new opens = old opens + 2, new closes = old closes + 2.
+
+== Changes in test-strategy.md ==
+1. Notes for the Red role of the re-pin: rewritten. Point 2 now states the allowed set. A script-level rule
+   (normalise whitespace, delete the named tags, compare) lets Red and the judge repeat the check. The
+   whitespace normaliser keeps spaces inside text and attribute values, so a class rename cannot hide.
+2. Row R30: the render-diff rule is added by reference. R30 reads the fixture only. It cannot see M30.
+3. Row R31 (new): Vitest form of the render-diff rule. It renders the 5 chibi cases at HEAD with the real
+   renderer, applies the same normalise and delete steps, hashes the result, and compares it with 5 constants
+   in the test file. The fixture lessons hold no Thai. The assertions print counts only.
+4. Mutant M30 (new, Red re-pin role, row R31 and the Red log step): rename the class of the second container,
+   and add a class to the keep container. M28 stays (row R30).
+5. Gate S6-V10 (new row in the gate table): the look judge (task S6.F4) checks the 5 former pages and lesson 1
+   pages 6 to 9 for any visible change from the split, with numbers. S6-V08 and S6-V09 stay as written.
+6. Capture point: the re-pin base is the HEAD right after the amendment 3 strategy commit. The orchestrator
+   captures it once. The amendment 2 base stays the value of MEASURE_PHASE_BASE_SHA for R11, R30, and the re-run
+   gates. The S6 phase base stays 981eba3a.
+7. Risk, anti-pattern, fixture, review, and handoff text updated to match (risks 14 and 16, A4, A7, A10,
+   Fixture E and F, Review A, adversarial scope, What is NOT tested, handoff steps 5 and 7).
+
+== Falsification statement ==
+- R30 passes M30 on purpose: it reads the fixture only. The render-diff rule (Red log step and row R31) fails M30.
+- No row pins the look of the split. Gate S6-V10 records numbers. A page without numbers fails the gate.
+
+== Not run ==
+No test, no build, and no render ran in this role. The role edits the strategy only. The Red re-pin role runs the
+check script and shows M30 failing.
+
+0 Thai characters. 0 database connection strings.
+
+MEASURE_AGENT_RESULT
+role: measure-strategy (amendment 3)
+run_id: 10724
+status: done
+track: primary_v2_look_20261020
+phase: ## Phase S6: Quest 5 printer file (fix round 1, amendment 3)
+role_base_sha: dca6e8cd2b85bf80afc9c1608ec856673e617fc3
+files_changed: measure/tracks/primary_v2_look_20261020/test-strategy.md, measure/runs/primary_v2_look_20261020/strategy-s6fix1e-dca6e8cd.log
+rows_changed: R30 (changed), R31 (new), S6-V10 (new gate row), mutant M30 (new)
+phase_base_sha_capture: right after this strategy commit lands, the orchestrator runs git rev-parse HEAD once. That value is the re-pin base and the role_base_sha of the re-pin Red role. No earlier SHA stands in for it.
+handoff: dispatch the re-pin Red role again with the amended notes. The commit sha is in the final reply.
+END_MEASURE_AGENT_RESULT
