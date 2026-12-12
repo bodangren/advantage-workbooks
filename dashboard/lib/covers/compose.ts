@@ -41,6 +41,46 @@ export async function placeArt(art: Buffer, size: { width: number; height: numbe
 }
 
 /**
+ * The ink of the kit front frame (`assets/cover-kit/front-frame.png`, 2480 x 3366), in frame rows:
+ * the level bar (rows 63..299), the logo banner (338..1374, columns 404..2034), and the book-name
+ * card (2801..3219). Rows between the bands are empty, so the frame splits at `barEnd` and `cardStart`.
+ */
+const FRAME_BANDS = { barInk: 63, barEnd: 319, logoInkTop: 338, logoCenterX: 1219, cardStart: 2000 };
+
+/** How far the level bar rises, in frame rows, when the logo is scaled: its top ink row is then the trim. */
+export const LEVEL_BAR_LIFT = FRAME_BANDS.barInk;
+
+/** The row of the logo banner top when the logo is scaled: the last shadow row of the raised level bar. */
+const SCALED_LOGO_TOP = 236;
+
+/**
+ * Scales the logo banner of the front frame so that the heroes of the art clear it. The level bar
+ * rises by `LEVEL_BAR_LIFT` onto the trim, the banner keeps its center column and is anchored at
+ * the top (its bottom rises), and the book-name card stays.
+ * @param frame The kit front frame (RGBA PNG, 2480 x 3366).
+ * @param scale The logo scale in (0, 1]. 1 returns the frame as it is.
+ * @returns The frame PNG with the scaled logo.
+ */
+export async function scaleFrameLogo(frame: Buffer, scale: number): Promise<Buffer> {
+    if (scale === 1) return frame;
+    const { width = 0, height = 0 } = await sharp(frame).metadata();
+    const { barInk, barEnd, logoInkTop, logoCenterX, cardStart } = FRAME_BANDS;
+    const band = (top: number, bottom: number) => sharp(frame).extract({ left: 0, top, width, height: bottom - top }).png().toBuffer();
+    const logo = await sharp(await band(barEnd, cardStart))
+        .resize(Math.round(width * scale), Math.round((cardStart - barEnd) * scale), { kernel: 'lanczos3' })
+        .png()
+        .toBuffer();
+    return sharp({ create: { width, height, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+        .composite([
+            { input: await band(barInk, barEnd), left: 0, top: 0 },
+            { input: logo, left: Math.round(logoCenterX * (1 - scale)), top: Math.round(SCALED_LOGO_TOP - (logoInkTop - barEnd) * scale) },
+            { input: await band(cardStart, height), left: 0, top: cardStart },
+        ])
+        .png()
+        .toBuffer();
+}
+
+/**
  * One cover side: the art, then the kit layers in order, flattened on white.
  * @param art The placed art (from `placeArt`).
  * @param layers The kit layers (RGBA PNGs of the page size), bottom first.

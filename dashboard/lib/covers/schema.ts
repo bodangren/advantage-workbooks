@@ -27,6 +27,12 @@ export const CoverDataSchema = z
     .object({
         book: z.string().refine((b) => COVER_BOOKS.includes(b), { message: 'not a Primary Advantage book' }),
         art: CoverArtSchema,
+        /**
+         * The scale of the logo banner on the front (1 when absent). The level 5 to 9 books carry one
+         * shared value, so that the heroes clear the banner and the series keeps one look
+         * (`scaleFrameLogo` in `compose.ts`).
+         */
+        frontLogoScale: z.number().gt(0).lte(1).optional(),
         back: z
             .object({
                 /** The paragraph under "About this book". */

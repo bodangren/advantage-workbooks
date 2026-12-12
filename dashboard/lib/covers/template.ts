@@ -65,14 +65,15 @@ const escapeXml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').
  * The front page.
  * @param book The book.
  * @param background The composed front picture as a URL (data URL or file URL).
+ * @param levelLift How far the level bar was raised in the picture, in points (0 for the kit frame).
  * @returns The page element.
  */
-export function frontPage(book: CoverBook, background: string): string {
+export function frontPage(book: CoverBook, background: string, levelLift = 0): string {
     const { level, title } = FRONT_TEXT;
     return `<div class="page front"><img src="${escapeXml(background)}" alt="">
 <svg viewBox="0 0 ${PAGE_PT.width} ${PAGE_PT.height}" preserveAspectRatio="none">
 <g font-family="League Spartan" font-weight="700" fill="#ffffff" text-anchor="middle">
-<text class="level" x="${level.x}" y="${level.y}" font-size="${level.size}">${book.level}</text>
+<text class="level" x="${level.x}" y="${levelLift ? Math.round((level.y - levelLift) * 100) / 100 : level.y}" font-size="${level.size}">${book.level}</text>
 <text class="title" x="${title.x}" y="${title.y}" font-size="${title.size}" data-banner-width="${title.bannerWidth}" data-max-width="${title.maxWidth}">${escapeXml(book.name)}</text>
 </g></svg></div>`;
 }

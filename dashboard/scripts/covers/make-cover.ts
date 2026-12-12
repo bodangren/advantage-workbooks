@@ -8,8 +8,8 @@ import { REPO_ROOT } from '../../lib/lesson-package/files';
 import { coverBook, type CoverBook } from '../../lib/covers/catalogue';
 import { CoverArtSchema, CoverDataSchema, CoverSeriesSchema } from '../../lib/covers/schema';
 import { backText } from '../../lib/covers/back-text';
-import { composeSide, cutWide, placeArt } from '../../lib/covers/compose';
-import { COVER_FONT_FACES, backPage, coverDocument, frontPage } from '../../lib/covers/template';
+import { LEVEL_BAR_LIFT, composeSide, cutWide, placeArt, scaleFrameLogo } from '../../lib/covers/compose';
+import { COVER_FONT_FACES, PAGE_PT as COVER_PAGE_PT, backPage, coverDocument, frontPage } from '../../lib/covers/template';
 import { fontFaceCss } from '../../lib/document-wrapper/print-fonts';
 import { parsePdffonts, parsePdfinfo } from '../../lib/print/pdfx';
 import { run } from '../../lib/print/render';
@@ -142,8 +142,12 @@ async function main(argv: string[]): Promise<number> {
     const jpegUrl = (b: Buffer) => `data:image/jpeg;base64,${b.toString('base64')}`;
     const pages: { side: string; html: string }[] = [];
     if (front) {
-        const picture = await composeSide(await placeArt(art.front, kit.pixels, art.align.front), [layer(kit.layers.frontFrame)]);
-        pages.push({ side: 'Front', html: frontPage(book, jpegUrl(picture)) });
+        const dataFile = path.join(COVERS_DIR, `${book.id}.json`);
+        const logoScale = fs.existsSync(dataFile) ? CoverDataSchema.parse(readJson(dataFile)).frontLogoScale ?? 1 : 1;
+        const frame = await scaleFrameLogo(layer(kit.layers.frontFrame), logoScale);
+        const picture = await composeSide(await placeArt(art.front, kit.pixels, art.align.front), [frame]);
+        const levelLift = logoScale === 1 ? 0 : (LEVEL_BAR_LIFT * COVER_PAGE_PT.height) / kit.pixels.height;
+        pages.push({ side: 'Front', html: frontPage(book, jpegUrl(picture), levelLift) });
     }
     if (back) {
         const data = CoverDataSchema.parse(readJson(path.join(COVERS_DIR, `${book.id}.json`)));
