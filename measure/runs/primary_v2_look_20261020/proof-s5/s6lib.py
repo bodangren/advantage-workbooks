@@ -67,10 +67,12 @@ REGISTRY_REL = 'dashboard/lib/print/book-lessons.ts'
 REGISTRY_FILE = os.path.join(REPO, REGISTRY_REL)
 SCOPE = ['dashboard', ':(exclude)dashboard/__tests__', f':(exclude){REGISTRY_REL}', PKG_REL, f'primary/{PROJECT_ID}']
 GATES = os.path.join(RUNS, os.environ.get('S6_GATES', B['gates']))
-MANIFEST = os.path.join(RUNS, B['manifest'])
-F = os.path.join(PRINT_READY, B['work'])
+MANIFEST = os.path.join(RUNS, os.environ.get('S6_MANIFEST', B['manifest']))
+# The S6 fix round 1 rebuilds a book outside the held folders, so the held file keeps its bytes.
+# S6_WORK names the work folder, S6_DELIV the delivered file, and S6_MANIFEST the manifest file.
+F = os.path.join(PRINT_READY, os.environ.get('S6_WORK') or B['work'])
 BOOK = os.path.join(F, f'{PROJECT_ID}.pdf')
-DELIV = os.path.join(PRINT_READY, B['delivery'])
+DELIV = os.path.join(PRINT_READY, os.environ.get('S6_DELIV') or B['delivery'])
 PROOF = os.path.join(PRINT_READY, B['proof'][0]) if B['proof'] else None
 PROOF_LESSON = B['proof'][1] if B['proof'] else 0
 LOOK = os.path.expanduser(os.environ.get('S6_LOOK', B['look']))
