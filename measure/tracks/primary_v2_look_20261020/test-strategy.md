@@ -1541,3 +1541,240 @@ Row S9-R11 of `dashboard/__tests__/helpers/book-project-rows.ts` held the whole 
 D-S9-6 (the pin rows): the fix round 1 updates the two pin rows of the shared helper in one commit. The commit changes no expectation of a RED row. Row R17 of the new badge test file still fails at the base and still passes at the Green head.
 
 D-S9-7 (the kit file): the row names the badge lines, so a later round that changes another kit rule fails the row and needs a new decision. The row allows no change to the template, to the preface loader, to the compile route, and to the article partial.
+
+## Phase S9: fix round 2 (the table of contents drops a lesson)
+
+*Added on 2026-12-13, after the part "Phase S9: fix round 1" and its pin-row amendment. The look judge of Quest 6.2 (file `look-judge-s9-quest-6.2-14b295a6.json`, finding B1) found that the book table of contents prints 13 of 14 lessons. This part states the proved cause, the fix, the rows, and the gates. Round 1 already rebuilt the three books at `160dc453`. Round 2 needs one more rebuild. The look judge runs once, after it.*
+
+**Risk classification: high.** The fix changes the CSS of the shared chibi-quest print kit. It moves the table of contents of 9 of the 10 S9 books to two pages, so their page count and every page number grow by one. It also changes the shared test helper for the third time. A wrong value loses an entry again, or it pushes a short book to two pages. The classic print, the Quest 5 pages, and the Quest 6.1 pages must stay equal. Every delivery file stays held, with no date, no spend, and no deploy.
+
+**phase_base_sha capture point (fix round 2).** The strategy commit has the subject `measure(strategy): phase S9 fix round 2 the table of contents (track_id: primary_v2_look_20261020)`. Immediately after that commit lands, the orchestrator runs `git rev-parse HEAD` once. The value is `fix2_base_sha`. It is immutable. The orchestrator exports it as `MEASURE_FIX2_BASE_SHA` for the Red role, the Green role, and the rebuild role. The Red role takes it as its `role_base_sha`. The Green role and the rebuild role take the HEAD at their start as `role_base_sha` and name `fix2_base_sha` in their logs. This value does not replace `MEASURE_PHASE_BASE_SHA` (the S9 phase base `eec618ea`). It does not replace `d23171ba`, the value that the S9 gates give to the Quest 5 tests (decision D-S9-3). No Red file, no Green change, no build, and no gate run starts before the capture. This part embeds no SHA of a later commit. The round 1 Green commit `160dc453` and the round 1 helper commit `d631170d` are older than this part, so they are inputs and not bases.
+
+### The defect
+
+The table of contents on page 2 of the Quest 6.2 book prints 13 of 14 lessons. Lesson 14, "A Stamp for Aunt Sue" (start page 203), has no line. The book HTML holds the entry. The Chrome book PDF and the delivered PDF/X file do not print it. No overflow page exists. Quest 5 and Quest 6.1 print 14 of 14. No check of the proof driver counts the table of contents lines, so the 20 checks and gate S9-V15 passed.
+
+### The cause (proved, read-only)
+
+Paged.js decides what fits on the table of contents page before the lesson style sheet is part of the document. The page then grows, and Paged.js never lays out a finished page again.
+
+1. Each lesson holds its own `<style>` element inside the lesson content. Paged.js moves the body into a template before it collects the style sheets (`wrapContent`, line 82, and `removeStyles`, line 102, of `node_modules/pagedjs/src/polyfill/previewer.js`; `preview` calls them in that order at lines 141 and 145). It therefore does not collect those blocks. They join the document when it lays out the first lesson page, which is page 4. The table of contents is page 2.
+2. Measured on the real book HTML `quest-6.2-a1.local.html`, with a handler on `afterPageLayout`. At the end of the layout of page 2, the document holds 5 style sheets. The `body` has `line-height: normal`. The page holds 14 of 14 entries inside the page area. At the end, the document holds 6 style sheets. The `body` has `line-height: 26.4px` in print. The page holds 13 of 14 entries inside the area.
+3. Computed styles of the table of contents, layout time to the end: `line-height` normal to 26.4 px; the heading `h2.section-header` margin-top 22.1 px to 0, margin-bottom 30 px to 16 px, height 50 px to 62 px; the list `ul.toc-list` margins 16 px to 0; one two-line entry 40 px to 52.8 px. The list grows from 678 px to 861 px. The lesson sheet holds `* { margin: 0; padding: 0 }`, `.section-header { margin-bottom: 16px }`, and, in `@media print`, `body { line-height: 1.65 }`.
+4. The extra height pushes the last entry into a second column of the page content box. The PDF clips that column. The DOM keeps all 14 entries, as the judge saw in the book HTML.
+5. A second, smaller cause: the page number of an entry is `target-counter(attr(href), page)`. Paged.js fills it in after the target page exists. At layout time it reads `0`, one digit, 9.8 px wide. The final number has 1 to 3 digits, up to 27.5 px. A few entries then wrap one line more. The measured growth is 6.6 mm for each extra line: at most 3 lines (19.8 mm) in Quest 5, which is far from the page limit, and 2 lines (13.2 mm) in Adventure 8.3, which is near it.
+
+Proof that the method is sound. (a) A stub of the front matter (the real head, title page, table of contents, and tracker of the book HTML, plus 14 stub lessons that hold the lesson `<style>` and pad pages to the real start pages) gives a page 2 raster that equals page 2 of the delivered Chrome PDF byte for byte, in 3 of 3 books (Quest 5, 6.1, 6.2; sha256 of the 100 dpi raster). (b) A full layout of each existing book HTML with no change reproduces the delivered Chrome PDF on every page: 227 of 227, 238 of 238, and 239 of 239 pages (sha256 of each 60 dpi page raster). The comparison method is therefore valid and the layout is deterministic.
+
+### What the experiment measured
+
+Eleven books, the stub method of point (a), with the table of contents lines built from the packages (English `title`, `genre`, `textType` only). The page numbers of the Adventure books are the Quest 6.2 numbers. The worst-digit scenario (every number has 3 digits) gives the same failing set. Columns: entries printed today; entries per table of contents page with the three pins only; entries per page with the pins and the 17 mm guard.
+
+| Book | Printed today (of 14) | Three pins only | Three pins and guard |
+|---|---|---|---|
+| Quest 5 | 14 | 14 | 14 (1 page) |
+| Quest 6.1 | 14 | 14 | 14 (1 page) |
+| Quest 6.2 | 13 | 13 + 1 | 12 + 2 |
+| Adventure 7.1 | 13 | 13 + 1 | 12 + 2 |
+| Adventure 7.2 | 14 | 14 | 13 + 1 |
+| Adventure 8.1 | 14 | 14 | 13 + 1 |
+| Adventure 8.2 | 13 | 13 + 1 | 12 + 2 |
+| Adventure 8.3 | 13 | **13 of 14 (loses one)** | 13 + 1 |
+| Adventure 9.1 | 12 | 12 + 2 | 11 + 3 |
+| Adventure 9.2 | 13 | 13 + 1 | 11 + 3 |
+| Adventure 9.3 | 14 | 14 | 12 + 2 |
+
+The three pins alone leave Adventure 8.3 at 13 of 14 (cause 5). The guard closes that case. The real book HTML of Quest 6.2 with the pins and the 17 mm guard prints 240 pages, 12 + 2 entries on pages 2 and 3, the tracker on page 4, and 14 of 14 entry numbers equal to the lesson start pages (5 to 204).
+
+### The fix
+
+One block in `dashboard/lib/document-wrapper/chibi-quest-styles.ts`. Green places it right after the rule `.look-chibi-quest h2.section-header`. The comment is ONE line that holds the words `table of contents` and none of the words that `chibi-quest-kit.test.ts` bans in the whole CSS text (gradient, opacity, dotted, dashed, transparent, shadow).
+
+```css
+/* The table of contents is paged before the lesson style sheet joins the document: pin the values that sheet sets later, and keep a guard for page numbers that grow. */
+.look-chibi-quest .section-toc { line-height: 1.65; }
+.look-chibi-quest .section-toc h2.section-header { margin-top: 0; margin-bottom: 16px; }
+.look-chibi-quest .section-toc ul.toc-list { margin: 0; padding-bottom: 17mm; }
+```
+
+The first value equals the print line height of the lesson sheet. The two margins equal the final values of that sheet. The guard does not absorb growth. It moves the split point up, so that a long list divides at layout time, before the page numbers grow.
+
+The safe window of the guard is narrow. It was measured on the 22 scenarios (11 books, two digit scenarios) with the stub, and on the 3 real books for 17 mm. The values 14, 15, 16, 17, 18, 19, and 20 mm pass all of them. A guard of 12 mm fails Adventure 8.1 in the worst-digit scenario. A guard of 22 mm fails Quest 6.1 in that scenario. A guard of 28 mm fails Quest 5 in both. The lower limit follows from the shortest Adventure list (Adventure 8.1, 228.3 mm at layout): it splits only when the guard is above 13.5 mm. The upper limit follows from Quest 6.1 (215.1 mm at layout, 221.7 mm in the worst-digit scenario): the guard must leave it on one page. The value is 17 mm, the middle of the window.
+
+The list height at layout time does not depend on the page numbers. It is known from the package text. Only Quest 5 (195.2 mm) and Quest 6.1 (215.1 mm) stay below 224.8 mm, which is the one-page limit with the guard. The Adventure lists are 228.3 mm or more, so each one splits at layout time. A book with a list height from about 205 mm to 225 mm and a growth of more than a few millimetres can still lose an entry. No S9 book is there. Quest 6.1 is, with growth 0 in the real build. The screen preview of the table of contents uses line height 1.65 and not 1.85. The print is the product.
+
+Rejected, with the measured reason:
+
+- A reserved number width (`min-width: 3ch` on `a::after`) gives layout equal to final in all 22 scenarios. It changes page 2 of Quest 5 (20 691 pixels differ at 100 dpi) and of Quest 6.1 (92 262 pixels; two more entries wrap). The brief forbids that change. It stays as fallback D-S9-12.
+- A guard that is a pseudo-element (`ul::after`) or padding on the last entry fails in the stub: Adventure 8.3 still loses an entry.
+- A guard outside 14 to 20 mm fails a book in the stub (12 mm: Adventure 8.1; 22 mm: Quest 6.1; 28 mm: Quest 5).
+- Moving the lesson style sheet into the document head is the structural fix. It changes the shared wrapper and the classic print. It is out of scope.
+- Shorter titles are a content change. They are out of scope.
+
+### Red rows for `dashboard/__tests__/chibi-quest-toc-fit.test.ts`
+
+The file reads the CSS text as `chibi-quest-picture-keep.test.ts` does. A rule counts only when its selector list holds the exact selector. A longer selector that starts with it does not count. The file holds no Thai literal and prints English values, counts, and digests only. Rows R19 to R21 and R24 read text. Rows R22 and R23 lay out real pages in system Chrome and are live behavior tests.
+
+| ID | Row | State | Falsification condition | Mutant |
+|---|---|---|---|---|
+| R19 | The chibi-quest CSS holds the rule `.look-chibi-quest .section-toc` with a unitless `line-height`. The value equals the `line-height` of the `body` rule inside the `@media print` block of `dashboard/templates/primary_template.html` (today 1.65, line 1384). The test reads the value from the template. | RED | The rule is missing, sits on a longer selector, has no `line-height`, or the value differs from the template value. | M52: delete the `line-height` (9 R22 cases fail). M53: set it to `1.85`. M54: in the template, set the print body `line-height` to `1.5`. |
+| R20 | The rule `.look-chibi-quest .section-toc h2.section-header` declares `margin-top` of `0` and a `margin-bottom` equal to the `margin-bottom` of the first `.section-header` rule of the primary template (today `16px`, line 82). The rule `.look-chibi-quest .section-toc ul.toc-list` declares `margin: 0`. | RED | A rule or a declaration is missing, or one value differs from the template value. | M55: set the heading `margin-bottom` to `30px` (Quest 6.1 fails R22). M56: set the list margin to `16px` (both books fail R23). M57: set the heading `margin-top` to `22px` (Quest 6.1 fails R22). |
+| R21 | The rule `.look-chibi-quest .section-toc ul.toc-list` declares `padding-bottom` in `mm`, from 16 to 18 (the value is 17). | RED | The declaration is missing, uses another unit, or is below 16 or above 18. | M58: delete it (Adventure 8.3 fails R22). M59: set `5mm` (Adventure 8.3 fails R22). M60: set `28mm` (Quest 5 fails R22; both books fail R23). |
+| R22 | The table of contents prints one line for every lesson in all 11 books. The test builds the front matter with the real wrapper `wrapWorkbookDocument` in the chibi-quest look, lays it out with `renderPagedPdf` of `dashboard/lib/print/render.ts`, and reads `pdftotext -layout`. One case for each book (`it.each`), two renders for each case. Details are in the notes below. | RED | A case reads fewer or more than the 14 lines `Lesson 1:` to `Lesson 14:` once each in order, or a printed number differs from the start page of its lesson. | M52 (9 cases fail), M58 (Adventure 8.3 fails), and M61: rename `.section-toc` to `.section-toc-x` in all three rules (the 6 base cases fail). |
+| R23 | The pins and the guard do not change page 2 of Quest 5 and Quest 6.1. For each of the two books the test renders twice: with the product CSS and with every rule whose selector starts `.look-chibi-quest .section-toc` removed. It asserts that the removal took out at least 3 rules. It then asserts equal page counts, one table of contents page in both, and equal sha256 of the 100 dpi raster of page 2 (`pdftoppm -r 100 -f 2 -l 2`). | RED | Fewer than 3 rules removed (so it is RED at the base), the page counts differ, the book prints two table of contents pages, or the two rasters differ. | M56 and M60 (both books fail). M62: add the rule `.look-chibi-quest .section-toc li.toc-item { margin-bottom: 8px; }` (the raster of page 2 changes). |
+| R24 | The classic print keeps its table of contents rules. The test builds `getPrintStyles` and takes the text from `.section-preface, .section-toc` up to the line `.glossary-list {`. Its sha256 equals the constant that the Red role computes at the Red base. The classic output holds no `.look-chibi-quest` text and no `padding-bottom: 17mm`. | PIN | The digest differs, or the classic output holds a chibi-quest rule. | M63: change `margin-bottom: 12px` of `li.toc-item` in `dashboard/lib/document-wrapper/styles.ts`. M64: add `padding-bottom: 17mm` to the classic `ul.toc-list`. |
+| R26 | The test file and the Red run log hold 0 Thai characters (class U+0E00 to U+0E7F). The test reads 2 files and asserts that 2 were found. | PIN | A Thai character sits in either file, or fewer than 2 files were read. | none; the row reads the two files. |
+
+Row R25 is the helper change below. It sits in the per-book test files and not in this file.
+
+Notes for the Red role of R22 and R23:
+
+- Fixtures. For each book read `content/primary/<book>/l01.json` to `l14.json`. Use only `meta.title`, `meta.genre`, and `meta.textType`. Assert that each of the three strings holds no Thai character, and stop if one does. The role never prints a package, and it runs `measure/runs/primary_v2_look_20261020/proof-s5/thai-filter.py` first when it looks at one. The entry for lesson n is `{ id: 'lesson-<n-1>', title: 'Lesson <n>: <title>', genre, articleType: <textType> }`. The 11 books are `quest-5`, `quest-6.1`, `quest-6.2`, `adventure-7.1`, `adventure-7.2`, `adventure-8.1`, `adventure-8.2`, `adventure-8.3`, `adventure-9.1`, `adventure-9.2`, and `adventure-9.3`.
+- Lessons. Pass 14 stub lessons as `lessonsHtml`. Each is `<div id="lesson-<k-1>" class="lesson-section">`, then the `<style>` block of the HTML that `lessonDocument` returns for the golden record `content/primary/origins-3.2/print/p05.json` with `{ look: 'chibi-quest' }` (the call of `chibi-quest-picture-keep.test.ts`), then `<p>lesson</p>`, then pad pages. The options are those that the compile route passes to `wrapWorkbookDocument` (`dashboard/app/api/projects/[projectId]/compile/route.ts`, line 191) for a Primary book: `look: 'chibi-quest'`, the progress tracker on, and no preface. The lesson sheet in the stub is what makes the stub honest. A stub with no lesson sheet would pass at the base.
+- Pad pages. A pad page is `<div class="padpg"><p>pad</p></div>` and the head holds `<style>.padpg { break-before: page }</style>`. Paged.js ignores an inline style. The start pages of lesson 1 to 14 are `[4, 20, 35, 51, 66, 81, 97, 112, 127, 142, 157, 172, 188, 203]` for 9 books, `[4, 18, 33, 47, 62, 77, 91, 105, 120, 135, 149, 163, 177, 192]` for Quest 5, and `[4, 20, 35, 50, 65, 80, 95, 111, 127, 142, 157, 172, 187, 202]` for Quest 6.1 (read from the delivered table of contents pages). The second scenario adds 100 pad pages before lesson 1.
+- Layout. Remove the unpkg script tag from the HTML as `make-book-pdf.ts` does. Launch `chromium.launch({ channel: 'chrome' })` once for the file. Give each case a 900 s timeout. Run under the heavy-run wrapper.
+- Reading. The table of contents pages are page 2 up to the page before the first page whose first non-empty line is `My Reading Journey`. Match `^\s*Lesson (\d+):.*?\s(\d{1,3})\s*$` on each line. The expected number is `STARTS[k] + (second scenario ? 100 : 0) + (table of contents pages - 1)`. Assert before any count that 22 renders were read, that at least 1 table of contents page exists, and that the tracker page exists.
+- Expected at the Red base (measured with the same method): R22 fails for `quest-6.2`, `adventure-7.1`, `adventure-8.2`, `adventure-8.3`, `adventure-9.1`, and `adventure-9.2`. It passes for `quest-5`, `quest-6.1`, `adventure-7.2`, `adventure-8.1`, and `adventure-9.3`. The Red role reports any other result to the orchestrator and does not adjust the row to fit.
+- Build the HTML for R23 once. Make the second variant by removing the rules from that string with `/\.look-chibi-quest \.section-toc[^{}]*\{[^}]*\}/g`. This does not touch the classic print rules, whose selectors do not hold `.look-chibi-quest`.
+
+The Red run at the base exits 1 with 11 failed, 7 passed, and 0 skipped (18 tests). The failed tests are R19, R20, R21, six R22 cases, and the two R23 cases. The passed tests are five R22 cases, R24, and R26.
+
+### The helper change (row R25)
+
+Row S9-R11 of `dashboard/__tests__/helpers/book-project-rows.ts` allows a changed line of `chibi-quest-styles.ts` only when it matches `/badge/i`. The ToC lines do not match, so the row would fail in every per-book test file after the Green commit. Row S9-R15 caps the helper at two commits, and the update is a third commit. A Red role changes both rows before Green starts, in one commit.
+
+| ID | Row | State | Falsification condition | Mutant |
+|---|---|---|---|---|
+| R25 (S9-R11 and S9-R15 changed) | S9-R11 allows a changed line of `dashboard/lib/document-wrapper/chibi-quest-styles.ts` when it matches `/badge|\.section-toc|table of contents/i`. Every other kit file keeps its bytes. S9-R15 allows at most 3 commits of the helper and no uncommitted edit. The change touches no other expectation of the helper. | PIN | A changed line names neither a badge nor the table of contents, another kit file differs, or the helper has 4 commits. | M65: change the `font-weight` of `.look-chibi-quest .lesson-title` in the kit file. M66: change one line of `dashboard/lib/document-wrapper/styles.ts`. |
+
+The Red role runs `quest-6.1-project.test.ts` and `quest-6.2-project.test.ts` after the helper commit. Both pass with 0 failed rows. The role shows M65 and M66 failing S9-R11 in both files, and restores the files.
+
+### Mutants for Green
+
+Green shows each mutant M52 to M64 failing its named row with the exit code. Green shows `git diff --stat` empty after each restore. M54, M63, and M64 edit a file outside the product change, so Green restores it at once. The Red role runs M65 and M66 (row R25). Green adds no row and edits no test file.
+
+### The proof driver: check P21
+
+The Green B role adds check P21, "the table of contents prints one line per lesson", to `measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py`. It runs for every book from now on, in the rebuild of Quest 6.2 and in Green B of each later book.
+
+- Input: `L.BOOK` and `L.DELIV`, as the other checks use them.
+- Table of contents pages: page 2 up to the page before the first page whose first non-empty line is `My Reading Journey`. The check fails when no tracker page is found or no table of contents page exists.
+- Entries: on each table of contents page, match `^\s*Lesson (\d+):.*?\s(\d{1,3})\s*$` on `pdftotext -layout`.
+- Pass: the entry numbers read 1 to 14 once each in order, and each printed number equals the page of the line `LESSON n` of that lesson (the lesson start pages of `L.lesson_ranges`).
+- The record prints labeled counts: `toc_pages`, `tracker_page`, `toc_entries N of 14`, `entries_per_toc_page`, `target_equals_start_page N of 14`, `lesson_starts_found N`.
+- Edits: add `check_p21`, set `CHECKS` to `range(1, 22)`, change the text `P1 to P20` and `checks run 20` in the docstrings and in gate S9-V08 to `P1 to P21` and `checks run 21`, set `seq 1 21` in `s6-checks-run.sh`, and update `rerun-gates.sh` and the manifest script if they name 20.
+- Prototype result (read-only, English counts): the held Quest 6.2 Chrome PDF and the delivered PDF/X file give `toc_entries 13 of 14`, FAIL. Quest 5 and Quest 6.1 (Chrome PDF), and the delivered Quest 5 PDF/X, give 14 of 14 and `target_equals_start_page 14 of 14`, PASS. The Quest 6.2 PDF made with the fix gives `toc_pages [2, 3]`, `entries_per_toc_page [12, 2]`, 14 of 14, PASS.
+- Control (gate F2-G4): P21 runs on the held files before the rebuild. It must give PASS, PASS, FAIL for Quest 5, 6.1, 6.2. A check that passes on Quest 6.2 is vacuous and fails the gate.
+
+### The gates (the second rebuild)
+
+Commands run under the heavy-run wrapper, one wrapper for each command, as in the S9 part. Every command names its book. `TMPDIR` is `/home/daniebo/.cache/tmp`, except Ghostscript steps (`/tmp`).
+
+| ID | Gate | Pass condition | Falsification condition |
+|---|---|---|---|
+| F2-G1 | Red at the base. | `RED_TEST_COMMAND` exits 1 with 11 failed, 7 passed, 0 skipped. The two per-book project files still pass after the helper commit. | Another count, or a project file that fails. |
+| F2-G2 | Green. | `GREEN_TEST_COMMAND` exits 0. `PROJECT_LINT` and `PROJECT_CHECKS` exit 0. `PROJECT_TESTS` fails only the recorded earlier failures. | Any other failure. |
+| F2-G3 | Mutants. | M52 to M64 each fail the named row with a recorded exit code (Green). M65 and M66 fail S9-R11 (Red). The tree is clean after each restore. | A mutant that passes, or a tree that is not clean. |
+| F2-G4 | The P21 control on the held files, before the rebuild. | Quest 5 PASS, Quest 6.1 PASS, Quest 6.2 FAIL with `toc_entries 13 of 14`. | Quest 6.2 passes, or Quest 5 or 6.1 fails. |
+| F2-G5 | One rebuild of Quest 6.2, Quest 5, and Quest 6.1 after the Green commit and the P21 driver, with the method of round 1 (log `jr-green-s9fix1-160dc453.log`). Quest 6.2 builds in its own folders. Quest 5 and Quest 6.1 build outside the held folders (`primary-v2-look/s9-fix2-quest-5`, `s9-fix2-quest-6.1`, `s9-fix2-delivery`) with the env names `S6_WORK`, `S6_DELIV`, `S6_MANIFEST`, `S6_GATES`, and `S6_LOOK`, because the PDF/X conversion is not byte-deterministic. Stages: html to v07, look inputs, manifest, checks, V09, V11, V12, V15. | Each book reads `checks run 21, failures 0`. P10 reads 14 of 14 chips. P21 reads 14 of 14. | One check fails. |
+| F2-G6 | Quest 5 and Quest 6.1 page images. | `python3 -I -B proof-s5/s9-compare-look.py <judged look folder> <new look folder>` reads `equal 227, changed 0` for Quest 5 (judged folder `~/.cache/s6-look-r2`) and `equal 238, changed 0` for Quest 6.1 (judged folder `~/.cache/s9-quest-6.1-look`). These are the baselines of round 1. Each table of contents stays on one page. The two held files keep their bytes (`b2f2f26d` and `e477f55d`). The read-only run with the 17 mm block gave 227 of 227 and 238 of 238 equal pages. | A changed page, a page count that differs, or a held file that changed. |
+| F2-G7 | Quest 6.2 against the round 1 build. Before the rebuild the role copies `primary-v2-look/s9-quest-6.2/quest-6.2-a1.pdf` (239 pages, delivered digest `8276dc9c`) to `~/.cache/s9-fix2-baseline/quest-6.2-a1-fix1.pdf`. | The page count is recorded (the read-only run gave 240, which is 239 plus 1). Pages 2 and 3 hold 12 and 2 entries. The text of every page from the tracker on equals the text of the page one earlier in that copy, after the `Page N` footer is removed and the white space is normalised: 0 differing pages of 237 in the read-only run. Pixel equality does not apply, because a one-page shift moves each page by a sub-pixel amount (100 to 400 anti-aliasing pixels for each page). | A differing page text, or a table of contents with fewer than 14 entries. |
+| F2-G8 | The look judge on the rebuilt Quest 6.2, every page, with numbers (the S9-V10 rules). | Findings B1 and B2 are closed. Pages 2 and 3 print 14 of 14 entries with the right start pages. Page 3 and its blank space are a note with numbers. No new blocking finding. | A blocking finding, or a page that is not looked at. |
+| F2-G9 | Manifests and delivery. | The manifests of the three books are rewritten at the new head. Each delivery file stays held, with no date. | A manifest at the old head, or a dated line. |
+| F2-G10 | The kit commits go to the PM. | The orchestrator sends the commit ids of `chibi-quest-styles.ts` of round 1 (`160dc453`) and of round 2 to the monorepo session. | A missing id. |
+
+Later books. Green B of each of the 8 books that follow runs P1 to P21 and gate F2-G4 is not repeated. If P21 fails on a later book despite the guard, Green B stops and reports `toc_entries` and the lesson that is lost. It does not change the kit. Decision D-S9-12 applies.
+
+```bash
+RED_TEST_COMMAND='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/chibi-quest-toc-fit.test.ts'
+GREEN_TEST_COMMAND='set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/chibi-quest-toc-fit.test.ts __tests__/chibi-quest-badge-fit.test.ts __tests__/quest-6.1-project.test.ts __tests__/quest-6.2-project.test.ts __tests__/quest-5-project.test.ts __tests__/chibi-quest-kit.test.ts __tests__/chibi-quest-print-sizes.test.ts __tests__/chibi-quest-print-floor.adversarial.test.ts __tests__/chibi-quest-picture-keep.test.ts __tests__/chibi-quest-page-flow.test.ts'
+PROJECT_LINT='set -o pipefail; cd dashboard && npx eslint lib/document-wrapper/chibi-quest-styles.ts __tests__/chibi-quest-toc-fit.test.ts __tests__/helpers/book-project-rows.ts --no-error-on-unmatched-pattern'
+PROJECT_CHECKS='set -o pipefail; cd dashboard && npx tsc --noEmit'
+PROJECT_TESTS='set -o pipefail; cd dashboard && CI=true npx vitest run --exclude __tests__/storytime-unit2-sound-stage.test.ts'
+```
+
+The inner loops may use `npx vitest run --changed <role_base_sha>` (AGENTS.md). The gates keep the full commands. `PROJECT_TESTS` runs with `MEASURE_PHASE_BASE_SHA=d23171ba` for `quest-5-fix-r1.test.ts` (decision D-S9-3). Run the full suite in ONE run.
+
+### Order and ownership
+
+1. The orchestrator captures `fix2_base_sha` right after this commit.
+2. One Red role (a family other than the Green family) writes three commits: the helper change (row R25), then the new test file, then its run log. It starts at once. It edits no product file.
+3. One Green role edits exactly one product file: `dashboard/lib/document-wrapper/chibi-quest-styles.ts`. Round 1 committed that file at `160dc453`, so the Green role of round 2 starts from the HEAD after the Red commits. It adds a new block and does not touch the badge lines of round 1. It checks that `git status --short dashboard/lib/document-wrapper/chibi-quest-styles.ts` prints nothing before it edits. If another role has an uncommitted edit of that file, Green waits for that commit and then continues from the new HEAD. Green edits no test file and no other kit file.
+4. The rebuild role (Green B) edits only files under `measure/runs/primary_v2_look_20261020/`: `proof-s5/checks-s6.py` (check P21), `proof-s5/s6-checks-run.sh`, and `rerun-gates.sh` and `s6-manifest.py` if they name 20. The round 1 rebuild files are committed (`c6a4bd61` and `c6966569`), so Green B starts at once after the Green commit. It uses the env names and the comparison tool of round 1 (`proof-s5/s9-compare-look.py`). It saves the round 1 Chrome PDF of Quest 6.2 first (gate F2-G7).
+5. The look judge runs once, on Quest 6.2 after this rebuild. The orchestrator does not start it on the round 1 build (239 pages): round 2 changes pages 2 and 3 and moves every later page by one. The Thai lines page of the book stays as it is.
+
+### Decisions (the PM may reverse each one)
+
+D-S9-8 (the fix now, a second rebuild): the defect is fixed before the next book is built. A later fix would rebuild all ten books. Round 1 already rebuilt Quest 5, 6.1, and 6.2 at `160dc453`, so one combined rebuild is no longer possible. Round 2 plans one more rebuild of the same three books after its Green commit. The kit file changed, so the P8 scope of each book changed, and Quest 6.2 moves by one page. The cost is the pipeline run, because a full layout of a book takes about 8 seconds. The look judge waits for this rebuild.
+
+D-S9-9 (the scope): one product file changes, `chibi-quest-styles.ts`. The helper rows S9-R11 and S9-R15 change once more (row R25). No other kit file, no template, no loader, and no route changes. The classic print stays byte-identical (row R24).
+
+D-S9-10 (the form of the fix): three pins and a 17 mm guard, as above. The guard is a measured calibration and not a proof. The safe window is 14 to 20 mm. Gate P21 on every book detects any residual loss.
+
+D-S9-11 (the look consequence): 9 of the 10 S9 books print the table of contents on two pages. The second page holds 1 to 3 entries. Lesson 1 starts one page later. Quest 6.1 keeps one page. The default is to accept this now. A later and separate option for the PM is a compact table of contents for long lists. It needs a class from the builder, and it changes no existing page.
+
+D-S9-12 (the contingency): if P21 fails on a later book despite the guard, the orchestrator stops that book. The next option is a reserved width for the page number (`min-width: 3ch`). It changes page 2 of Quest 5 and Quest 6.1 and re-opens their look pass, so the PM decides. The default is no.
+
+### Intentionally-red aggregate suite
+
+The earlier recorded failures stay as recorded (`__tests__/constants.test.ts` 'includes Adventures 1.0 as a primary workbook option', and `__tests__/origins-thai-support.test.ts` cases origins-2-a0 and origins-3.1-a0). The exclude of `__tests__/storytime-unit2-sound-stage.test.ts` stays. Between the Red commit of the new file and the Green commit, the aggregate holds exactly one intentional red file: `chibi-quest-toc-fit.test.ts`, with 11 failed tests. The helper commit keeps the two per-book project files green. After the Green commit the aggregate holds no red test of this round.
+
+### Fixtures, mocks, and live-behavior proof
+
+- Fixtures: the CSS text of `getChibiQuestStyles()` and of `getPrintStyles()`; the primary template text; 11 sets of 14 package meta fields; the lesson style sheet of the golden record; the 22 renders of R22 and the 4 renders of R23.
+- Mocks: none. Chrome, Paged.js, poppler, and the real wrapper run.
+- Live-behavior proof: R22 and R23 lay out real pages. The rebuild, P21, the page digests, the text comparison of Quest 6.2, and the look judge read produced bytes. Rows R19, R20, R21, R24, R25, and R26 are artifact tests. Do not record an artifact row as live proof.
+- R22 stands in for the books that are not built. It is a prediction with the real CSS and real entry text. The page numbers of the Adventure books are estimates. P21 on each real build is the proof for that book.
+
+### Architecture guardrails and changed-contract risks
+
+- The late style sheet is a standing trap. Any rule of the lesson sheet that sets a size on a front matter page changes that page after its layout. The tracker page and the goal setting page have the same mismatch. They sit far from overflow today. Row R22 does not cover them.
+- The pins copy values of the lesson sheet. Rows R19 and R20 read those values from the template, so a change of the template fails the row and forces a new pin.
+- The guard sits inside the page area. A table of contents that ends within 17 mm of the area bottom at layout time moves its last entries to a second page. That is the intended trade.
+- `chibi-quest-kit.test.ts` scans the whole CSS text, comments included, for banned words. The comment of the block must avoid them.
+- The block sits under `.look-chibi-quest`. The classic wrapper never calls `getChibiQuestStyles()`. Rows R24 and R25 guard that.
+- The monorepo print kit copies `chibi-quest-styles.ts`. The commit ids go to the PM (gate F2-G10, the S7 note).
+
+### Review gate applicability
+
+- **Review A, correctness: applies, one pass.** It covers rounds 1 and 2 together: the diff of `dashboard/lib/document-wrapper/chibi-quest-styles.ts` since `5604c9b7`, the helper commit, the P21 driver change, and the table of R22. It runs after the Green commit, report-only, on a route outside the Red and Green families. It looks for a table of contents case that the 11 books do not hold.
+- **Review B, security: does not apply.** The round adds no input path, route, secret, or user data. The tests read local files only.
+- **Review C, route or CLI contract: does not apply.** No route, flag, or option changes.
+- **Adversarial testing: does not apply as a separate round.** The mutants M52 to M66 are the adversarial coverage.
+- **UX review: the look judge of gate F2-G8.** It reads the two table of contents pages in full.
+- **Browser review: does not apply.** The proof is the printed raster and the text layer.
+
+### What is NOT tested
+
+- The 8 Adventure books are not built. R22 predicts them with estimated page numbers. P21 on each build decides.
+- A book with a list height from about 205 mm to 225 mm at layout time and a large growth is not covered. The 22 scenarios hold no such book. P21 detects it.
+- The look of a second page with 1 to 3 entries is a note for the judge and the PM (D-S9-11). No row measures it.
+- The tracker, goal setting, glossary, and answer key pages have the same late sheet mismatch. No row covers them.
+- The lesson PDFs hold no table of contents. The classic books are not rebuilt. The Thai text is not checked.
+- The screen preview of the table of contents (line height 1.65 against 1.85) is not tested.
+- The spend, the print order, and the release of every file stay out of this round.
+
+### Anti-pattern coverage and falsification
+
+A1 and A8 are retired. A2 to A10 are active. A11 is reserved. Every defense names a row or a gate and has a falsification condition.
+
+| Anti-pattern | Defense in fix round 2 | Falsification condition |
+|---|---|---|
+| A2, consent-blind publish gate | Not applicable. The round publishes nothing and holds every file. Gate F2-G9 checks the held state. | A dated delivery line or a spend record fails F2-G9. |
+| A3, digit-only as a labeled count | R22 and P21 compare the set of entry numbers with 1 to 14 and print labeled counts (`toc_entries N of 14`). No bare digit regex stands alone. | A date or a year passes a bare digit regex. The set comparison fails on a wrong list. |
+| A4, vacuous-pass on nothing-done | R22 asserts 22 renders, at least 1 table of contents page, and a tracker page before any count. R23 asserts that at least 3 rules were removed. The stub holds the lesson sheet, so it cannot pass at the base. P21 asserts the tracker page, and gate F2-G4 requires FAIL on Quest 6.2. | A check with no lesson sheet passes at the base. An empty render passes the count. The control gate fails it. |
+| A5, false-claim text versus test reality | The logs hold the real exit code of every command and gate. The words `all checks pass` stand only when all exit 0. The Red log states 11 failed and 7 passed. | Red exits 0 before Green, or a recorded non-zero exit carries a pass claim. |
+| A6, registry-note overstatement | The delivery line stays `held, no date`. The page count of 240 is a prediction, recorded and not pinned. The guard is called a heuristic. | A `resolved` claim while P21 fails on any book. |
+| A7, over-broad filter swallowing real hits | R22 reads three English fields and stops on a Thai character. The removal regex of R23 targets `.look-chibi-quest .section-toc` and no classic rule. | A removal that also drops the classic rules makes R24 fail. |
+| A9, pre-existing test references archived track paths | The test and this part name live paths only. | A reference to `measure/archive/<id>` fails the static resolve check. |
+| A10, generated-facts drift after structural change | R19 and R20 read the pinned values from the template. F2-G6 compares page digests with the stored baseline. F2-G9 rewrites the manifests. | A template change without a new pin fails R19 or R20. A stale manifest fails P8. |
+
+### Handoff to the orchestrator
+
+1. Capture `fix2_base_sha` right after this commit and export `MEASURE_FIX2_BASE_SHA`.
+2. Add the plan tasks S9.F2.0 to S9.F2.5 (the log of this run lists them).
+3. Assign the Red role (three commits: helper row R25, the test file, the log). Then assign the Green role for `chibi-quest-styles.ts`. Then assign the rebuild role for P21, the control, and the second rebuild. Then assign the look judge on a Claude route, once. Do not start the judge on the round 1 build of Quest 6.2.
+4. Ask the PM to read D-S9-11 and D-S9-12. The defaults stand if the PM stays silent.
+5. Send the commit ids of `chibi-quest-styles.ts` for rounds 1 and 2 to the monorepo session through the PM. Facts changed: none for the company. The Quest 6.2 page count and its table of contents move from one page to two.
+
+Skip Review B, C, the separate adversarial round, and the browser review, for the reasons above. Do not fix the recorded `PROJECT_TESTS` failures. Do not stage the files of other roles. No push of a role, no amend, no reset.

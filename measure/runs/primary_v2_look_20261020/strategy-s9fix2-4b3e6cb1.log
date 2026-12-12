@@ -1,0 +1,82 @@
+Strategy, phase S9 fix round 2 (the table of contents drops a lesson), track primary_v2_look_20261020
+run_id: 10772
+role: measure-strategy
+route: claude-agent/sonnet#xhigh
+role_base_sha: 4b3e6cb184da6582453e3a9be8c948a49b028697 (git rev-parse HEAD at the commit). The session started at 5604c9b7. HEAD moved during the work: the round 1 Red, Green, and build commits (2dd53248, d631170d, 160dc453, c6a4bd61, c6966569) and plan commits landed.
+Edited file: measure/tracks/primary_v2_look_20261020/test-strategy.md (appended the part "Phase S9: fix round 2 (the table of contents drops a lesson)": 237 added lines, 0 deleted lines).
+No product file, no other Measure file, and no plan.md line was edited. All experiment scripts and outputs sit in the session scratchpad and are not committed.
+
+== Input read ==
+- measure/index.md, measure/anti-patterns.md, test-strategy.md parts "Phase S9: Interiors of the other 10 Primary books", "Phase S9: fix round 1" (with its pin-row amendment), "Phase S6: fix round 1".
+- measure/runs/primary_v2_look_20261020/look-judge-s9-quest-6.2-14b295a6.json and .log (finding B1), jr-green-s9fix1-160dc453.log, plan.md (S9 and the S9 fix round 1 lines), proof-s5/checks-s6.py, s6lib.py, s9-compare-look.py.
+- dashboard: lib/document-wrapper/styles.ts, chibi-quest-styles.ts, sections/toc.ts; lib/workbook-document-wrapper.ts; lib/print/render.ts; scripts/print/make-book-pdf.ts; templates/primary_template.html; __tests__/chibi-quest-picture-keep.test.ts, chibi-quest-badge-fit.test.ts, chibi-quest-kit.test.ts, helpers/book-project-rows.ts; node_modules/pagedjs/src (previewer.js, modules/generated-content/target-counters.js).
+
+== The cause (proved, read-only) ==
+Paged.js lays out the table of contents page (page 2) before the lesson style sheet is part of the document. The page then grows by 27 percent. Paged.js never lays out a finished page again, so the overflow lands in a clipped column.
+1. Each lesson holds its own style element inside the lesson content. Paged.js moves the body into a template before it collects style sheets (previewer.js wrapContent line 82, removeStyles line 102, preview lines 141 and 145). It never collects those blocks. They join the document when it lays out the first lesson page (page 4).
+2. Real book HTML of Quest 6.2, a handler on afterPageLayout: at the end of the layout of page 2 the document holds 5 style sheets, body line-height normal, 14 of 14 entries inside the area. At the end: 6 style sheets, body line-height 26.4 px in print, 13 of 14 entries inside.
+3. Computed style change of the table of contents, layout time to the end: line-height normal to 26.4 px; h2.section-header margin-top 22.1 px to 0, margin-bottom 30 px to 16 px, height 50 to 62 px; ul.toc-list margins 16 px to 0; one two-line entry 40 px to 52.8 px; the list 678 px to 861 px.
+4. Second, smaller cause: the page number placeholder is 0 (9.8 px) at layout; the final number has 1 to 3 digits (up to 27.5 px). Growth 6.6 mm per extra line, at most 3 lines (Quest 5, far from the limit) and 2 lines (Adventure 8.3, near the limit).
+Method proof: (a) a stub of the front matter (real head, title page, table of contents, tracker, 14 stub lessons with the lesson style sheet and pad pages to the real start pages) gives a page 2 raster equal to the delivered Chrome PDF page 2, byte for byte, in 3 of 3 books. (b) A full layout of each existing book HTML with no change equals the delivered Chrome PDF on every page: 227 of 227, 238 of 238, 239 of 239.
+
+== The experiment (11 books, 22 scenarios: realistic and worst-digit page numbers) ==
+Printed today (of 14): Quest 5 14, Quest 6.1 14, Quest 6.2 13, Adventure 7.1 13, 7.2 14, 8.1 14, 8.2 13, 8.3 13, 9.1 12, 9.2 13, 9.3 14. This reproduces the judge result for Quest 6.2 and for the Quest 5 and Quest 6.1 pass.
+Three pins only (line-height 1.65, heading margins, list margin 0): all fixed except Adventure 8.3 (13 of 14).
+Three pins plus a bottom guard (padding-bottom on the list): safe window 14 to 20 mm; 12 mm fails Adventure 8.1 (worst-digit), 22 mm fails Quest 6.1 (worst-digit), 28 mm fails Quest 5. The value is 17 mm (middle). Result: Quest 5 and Quest 6.1 on 1 page; the other 9 books on 2 pages (12+2, 12+2, 13+1, 13+1, 12+2, 13+1, 11+3, 11+3, 12+2 for Quest 6.2, 7.1, 7.2, 8.1, 8.2, 8.3, 9.1, 9.2, 9.3).
+Real artifacts with the 17 mm block (full layout of the book HTML): Quest 5 227 of 227 page images equal to the delivered Chrome PDF; Quest 6.1 238 of 238 equal; Quest 6.2 240 pages, 12 + 2 entries on pages 2 and 3, tracker page 4, 14 of 14 entry numbers equal the lesson start pages (5 to 204), 0 differing page texts of 237 (page k of the round 1 build against page k+1, footer removed).
+Rejected: a reserved page number width (min-width 3ch) fixes all 22 scenarios but changes page 2 of Quest 5 (20 691 pixels at 100 dpi) and Quest 6.1 (92 262 pixels, two more entries wrap); a pseudo-element guard and a last-entry padding guard fail Adventure 8.3; hoisting the lesson sheet into the head is a wrapper change that reaches the classic print.
+Mutant checks measured with the stub (17 mm block): no guard fails Adventure 8.3; no line-height pin fails 9 books; a 5 mm guard fails Adventure 8.3; a 28 mm guard fails Quest 5 and moves Quest 6.1 to 2 pages; list margin 16 px moves Quest 5 and Quest 6.1 to 2 pages; heading margin changes fail Quest 6.1.
+P21 prototype (read-only): held Quest 6.2 Chrome PDF and delivered PDF/X: 13 of 14, FAIL. Quest 5, Quest 6.1, delivered Quest 5 PDF/X: 14 of 14, target equals start page 14 of 14, PASS. Quest 6.2 made with the block: 14 of 14, toc pages [2, 3], PASS.
+Pixel equality does not hold across a one-page shift: 100 to 400 anti-aliasing pixels differ for each page. The gate for Quest 6.2 therefore compares the text layer.
+
+== Findings that shaped the part ==
+1. The helper row S9-R11 allows only lines that match badge in the kit file. The ToC lines fail it in every per-book test file. Row S9-R15 caps the helper at 2 commits. A third helper commit is needed (row R25, Red task before Green).
+2. chibi-quest-kit.test.ts scans the whole CSS text, comments included, for banned words. The comment of the new block must avoid them.
+3. Round 1 already rebuilt all three books at 160dc453 (log jr-green-s9fix1-160dc453.log). The brief asked for one combined rebuild; that is no longer possible. The part plans one more rebuild and one look judge run on that final build. The orchestrator must not start the judge on the round 1 build of Quest 6.2 (239 pages).
+4. The PDF/X conversion is not byte-deterministic (round 1 log). Quest 5 and Quest 6.1 rebuild outside the held folders again; Quest 6.2 builds in its own folders.
+5. The guard moves the split point; it does not absorb growth. A book with a list height at layout time from about 205 mm to 225 mm and large growth can still lose an entry. No S9 book is there. P21 on every build detects it.
+6. Decision numbers D-S9-4 to D-S9-7 were already used by round 1. This part uses D-S9-8 to D-S9-12.
+
+== Result ==
+Risk class: high (shared kit CSS; page count and every page number of 9 of the 10 S9 books move; third helper change).
+Rows: R19, R20, R21 (CSS text, RED), R22 (11 books, real wrapper and Chrome, RED, live), R23 (Quest 5 and Quest 6.1 page 2 unchanged, RED, live), R24 (classic pin), R25 (helper S9-R11 and S9-R15, PIN), R26 (no Thai). Red run expectation: 18 tests, 11 failed, 7 passed, 0 skipped.
+Mutants: M52 to M64 (Green), M65 and M66 (Red, row R25).
+Gates: F2-G1 to F2-G10. The P21 check goes into the proof driver and runs for every later book.
+Decisions: D-S9-8 (the fix now, a second rebuild), D-S9-9 (scope: one product file, helper rows), D-S9-10 (three pins and a 17 mm guard), D-S9-11 (9 of 10 S9 books print the table of contents on two pages), D-S9-12 (contingency: a reserved number width changes Quest 5 and Quest 6.1 page 2; the PM decides).
+The file that Green of round 2 edits: dashboard/lib/document-wrapper/chibi-quest-styles.ts (one new block after the rule .look-chibi-quest h2.section-header). Round 1 committed that file at 160dc453; Green starts from the HEAD after the Red commits and checks that the file has no uncommitted edit.
+Review A: applies, one pass, rounds 1 and 2 together. Review B, C, separate adversarial round, browser review: do not apply. UX: the look judge (F2-G8).
+The phase_base_sha capture point: right after the strategy commit of this part lands, the orchestrator runs git rev-parse HEAD once (fix2_base_sha, exported as MEASURE_FIX2_BASE_SHA). No SHA is embedded. MEASURE_PHASE_BASE_SHA (eec618ea) and the d23171ba value of D-S9-3 do not change.
+Not run: no test, no build, and no product edit ran in this role. The role ran read-only layouts in system Chrome through the heavy-run wrapper, with TMPDIR=/home/daniebo/.cache/tmp, and wrote only into the session scratchpad. The delivered files and ~/Desktop/print-ready/ were not touched.
+
+== Plan tasks for the orchestrator to add (plan.md is not owned by this role) ==
+- [ ] Task S9.F2.0 (Red): update rows S9-R11 and S9-R15 of dashboard/__tests__/helpers/book-project-rows.ts for the table of contents block (row R25 of the part "Phase S9: fix round 2"): S9-R11 allows a changed kit line when it matches /badge|\.section-toc|table of contents/i; S9-R15 allows 3 helper commits; mutants M65 and M66 fail S9-R11; quest-6.1-project.test.ts and quest-6.2-project.test.ts still pass. Owner: Red. Evidence: automated.
+- [ ] Task S9.F2.1 (Red): write dashboard/__tests__/chibi-quest-toc-fit.test.ts with rows R19 to R24 and R26 and its Red log. The Red run exits 1 with 11 failed, 7 passed, 0 skipped (R22 fails for quest-6.2 and adventure-7.1, 8.2, 8.3, 9.1, 9.2; passes for quest-5, quest-6.1, adventure-7.2, 8.1, 9.3). Owner: Red from a family other than Green. Evidence: automated.
+- [ ] Task S9.F2.2 (Green): add the table of contents block to dashboard/lib/document-wrapper/chibi-quest-styles.ts (three pins and a 17 mm guard); show mutants M52 to M64 failing; GREEN_TEST_COMMAND, PROJECT_LINT, PROJECT_CHECKS, and PROJECT_TESTS exit 0 (recorded earlier failures only). Starts after the Red commits. Owner: Green. Evidence: automated.
+- [ ] Task S9.F2.3 (Green B): add check P21 to proof-s5/checks-s6.py (CHECKS range 1 to 21, s6-checks-run.sh seq 1 21, text "checks run 21"); run the P21 control on the held files (Quest 5 PASS, Quest 6.1 PASS, Quest 6.2 FAIL 13 of 14); save the round 1 Chrome PDF of Quest 6.2 to ~/.cache/s9-fix2-baseline/quest-6.2-a1-fix1.pdf; rebuild Quest 6.2, Quest 5, and Quest 6.1 with the round 1 method; gates F2-G4 to F2-G7 and F2-G9. Owner: Green. Evidence: automated.
+- [ ] Task S9.F2.4 (look judge): one S9-V10 run on the rebuilt Quest 6.2 (240 pages expected, every page, with numbers). B1 and B2 closed; pages 2 and 3 print 14 of 14 entries; page 3 is a note with numbers. Do not run it on the round 1 build. Owner: Claude judge. Evidence: judge files.
+- [ ] Task S9.F2.5 (PM handoff): send the round 2 kit commit id of chibi-quest-styles.ts with the round 1 id (160dc453) to the monorepo session through the PM (S7). Owner: orchestrator.
+- Add to the Green B line of tasks S9.3 to S9.10: the checks are P1 to P21; P21 must read 14 of 14.
+
+== Questions for the orchestrator (defaults stand if no answer) ==
+1. The brief asked that the fix keep the Quest 5 and Quest 6.1 page images. The part keeps them (proved on the real artifacts). The price: 9 of the 10 S9 books print the table of contents on two pages, and the second page holds 1 to 3 entries (D-S9-11). Default: accept. A compact table of contents is a later option.
+2. If P21 fails on a later book, the next option changes page 2 of Quest 5 and Quest 6.1 (D-S9-12). Default: stop that book and ask the PM.
+
+Facts changed (company-facing): none. Internal: the Quest 6.2 page count is expected to read 240 (was 239); its table of contents moves from one page to two.
+
+0 Thai characters. 0 database connection strings.
+
+MEASURE_AGENT_RESULT
+role: measure-strategy
+run_id: 10772
+status: done
+track: primary_v2_look_20261020
+phase: ## Phase S9: fix round 2 (the table of contents drops a lesson)
+role_base_sha: 4b3e6cb184da6582453e3a9be8c948a49b028697
+risk_class: high
+files_changed: measure/tracks/primary_v2_look_20261020/test-strategy.md, measure/runs/primary_v2_look_20261020/strategy-s9fix2-4b3e6cb1.log
+rows: R19 to R26 (R25 is the helper change)
+gates: F2-G1 to F2-G10
+phase_base_sha_capture: right after this strategy commit lands, the orchestrator runs git rev-parse HEAD once. That value is the immutable fix2_base_sha (MEASURE_FIX2_BASE_SHA). The Red role takes it as its role_base_sha. No earlier SHA stands in for it.
+green_edits_file: dashboard/lib/document-wrapper/chibi-quest-styles.ts
+handoff: assign the Red role (helper row R25, then dashboard/__tests__/chibi-quest-toc-fit.test.ts, then its log), then the Green role, then the rebuild role (P21 and the second rebuild), then one look judge run on the final Quest 6.2. Do not run the judge on the round 1 build. The commit sha is in the final reply.
+END_MEASURE_AGENT_RESULT
