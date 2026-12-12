@@ -674,14 +674,53 @@ def qr():
     return 0 if ok else 1
 
 
+OLD_ORPHANS = {4: 51, 8: 109, 9: 124, 13: 181, 14: 196}
+
+
+def v15():
+    """S6-V15: the fix-round book checks (step 3 header page, hero page, preface sections, keep containers, page count)."""
+    lines, ok = [], True
+    data = book()
+    lines.append(f'book pages {len(data["texts"])} (recorded, not pinned; the earlier book held 229)')
+    lines.append('step 3 header page, hero page, and paragraph 1 page for every lesson')
+    for number, (a, b) in data['ranges'].items():
+        pages = [p for p in range(a, b + 1) if 'First Reading' in data['flat'][p - 1]]
+        rows = lesson_images(number)
+        hero = rows[0][0] if rows else 0
+        start = paragraph_start_n(number)
+        para = [p for p in range(a, b + 1) if start and start in data['flat'][p - 1]]
+        para_page = para[0] if para else 0
+        shared = len(pages) == 1 and (pages[0] == hero or pages[0] == para_page)
+        former = f', former orphan page {OLD_ORPHANS[number]}' if number in OLD_ORPHANS else ''
+        lines.append(f'V15 lesson {number}: pages {a}-{b}, step3_page {",".join(map(str, pages)) or "absent"}, hero_page {hero}, paragraph1_page {para_page}, header_shares_page {shared}{former}')
+        ok = ok and shared
+    lines.append('former orphan lessons: ' + '; '.join(f'lesson {n}: old step 3 page {old}' for n, old in OLD_ORPHANS.items()))
+    for name in ('quest-5-a1.html', 'quest-5-a1.print.html', 'quest-5-a1.local.html'):
+        html = open(os.path.join(L.F, name), encoding='utf-8').read()
+        prefaces = len(re.findall(r'<div class="section-preface"', html))
+        keeps = len(re.findall(r'<div class="chibi-step3-keep">', html))
+        lines.append(f'V15 {name}: section_preface_divs {prefaces}, keep_containers {keeps}')
+        ok = ok and prefaces == 0 and keeps == 14
+    parts = lesson_html_segments()
+    per_lesson = [len(re.findall(r'<div class="chibi-step3-keep">', part)) for part in parts[1:]]
+    lines.append(f'V15 keep containers per lesson (local HTML): {per_lesson}; lesson count {len(per_lesson)}; head part {len(re.findall(r"chibi-step3-keep", parts[0]))} (the CSS rule text)')
+    ok = ok and len(per_lesson) == 14 and all(n == 1 for n in per_lesson)
+    lines.append('RESULT: PASS' if ok else 'RESULT: FAIL')
+    print('\n'.join(lines))
+    return 0 if ok else 1
+
+
 def main(argv):
-    """Runs one check, the assembly, or one of the two gate modes."""
+    """Runs one check, the assembly, or one of the gate modes."""
     parser = argparse.ArgumentParser()
+    parser.add_argument('--v15', action='store_true')
     parser.add_argument('--check', choices=sorted(CHECKS))
     parser.add_argument('--assemble', action='store_true')
     parser.add_argument('--v09', action='store_true')
     parser.add_argument('--qr', action='store_true')
     args = parser.parse_args(argv)
+    if args.v15:
+        return v15()
     if args.assemble:
         return assemble()
     if args.v09:

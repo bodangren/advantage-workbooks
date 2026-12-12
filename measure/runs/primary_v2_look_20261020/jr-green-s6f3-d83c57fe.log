@@ -1,0 +1,231 @@
+measure green log: primary_v2_look_20261020 phase S6 fix round 1, task S6.F3 (Quest 5 book rebuilt and re-checked)
+run_id: 10727
+role: Green rebuild (Claude route claude-agent/sonnet#high)
+track: primary_v2_look_20261020
+phase: S6 fix round 1
+role_base_sha: d83c57fe239255d10517caed0d3188874680bdaf (HEAD at start; equals the brief)
+phase_base_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+fix_base_sha: d23171bac1251fe7654e31962b4123caaba37b4d
+Predecessor: Green B run 10677 (log jr-green-s6b-c558d894.log, evidence commit 0b0ff816). Same job on the fixed code (Green commit 714893dc, Red re-pin d83c57fe).
+Heavy wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <command>. One wrapper for each command, never nested.
+TMPDIR: Chrome commands (html, V01, V06, V02, the look inputs, the checks except P16, V09, V11, V15, the manifest) used TMPDIR=/home/daniebo/.cache/tmp. Ghostscript commands (make-pdfx in V03, V04, V07, and check P16) used TMPDIR=/tmp.
+Folders: working folder ~/Desktop/print-ready/primary-v2-look/s6-quest5/ ; look inputs ~/.cache/s6-look-r2/ ; old files ~/.cache/s6-look/old-pre-fix/ . No PDF and no PNG is committed.
+Gate outputs of this round: measure/runs/primary_v2_look_20261020/s6-gates-f3/ (the S6 gate folder s6-gates of run 10677 stays as it was).
+Thai rule: this role is Claude. The log holds 0 Thai characters. No page was read as Thai text.
+Build driver: bash proof-s5/s6-pipeline.sh filter html v01 v02 v03 v04 v05 v06 v07 (detached, setsid nohup, S6_GATES=s6-gates-f3). The stage log is s6-gates-f3/pipeline.out.
+
+== Pre-checks ==
+git rev-parse HEAD = d83c57fe239255d10517caed0d3188874680bdaf (equals role_base_sha). The Red re-pin commit d83c57fe is HEAD, so the committed Red change sits inside phase_base_sha..HEAD.
+Plan task "Task S6.F3 (Green, rebuild)" was marked [~] first. No other plan line was edited.
+pgrep for make-book-pdf, make-pdfx, make-lesson-pdfs: no process before the start.
+
+== Step 0: copy of the old files (before any overwrite) ==
+folder ~/.cache/s6-look/old-pre-fix/ holds: Primary-Advantage-Quest-5_PDFX-1a.pdf (the old delivered file), quest-5-a1.pdf (the old Chrome book), the 28 old lesson files (lessons/), and the old s6-manifest.txt.
+sha256 of the old delivered file: 76b2d462f1da5b962aea516a46fd069eabb063adb47b92b91c98176af4b4251c (equals the digest in the brief).
+The old 80 dpi rasters of the old delivered file stay in ~/.cache/s6-look/pages/ (229 pages, untouched).
+Overwritten by this run: exactly the delivered file and the working folder. The Quest 5 COVER file (Primary-Advantage-Quest-5-Cover_PDFX-1a.pdf, sha256 b0e00d09ca7d6c294810f8500cd671eaefeb87fa5fa9372c8cf2d137aa9fe6fd, mtime 2026-11-29) was not touched. No other file in ~/Desktop/print-ready/ changed.
+
+== Driver changes (all under proof-s5/) ==
+s6lib.py: GATES and LOOK read the env names S6_GATES and S6_LOOK (the defaults are the old values).
+s6-pipeline.sh, s6-checks-run.sh: the gate folder reads S6_GATES (default unchanged).
+checks-s6.py: new mode --v15 (gate S6-V15).
+s6-manifest.py: one new line "superseded_digest 76b2d462 ..." (a short digest, so the manifest parser skips it; P8 counts 56 digests as before).
+make-s6-pairs.py (new): the old versus new page pairs and the pair table.
+
+== S6-V01 book PDF ==
+command: cd dashboard && npx tsx scripts/print/make-book-pdf.ts quest-5-a1 --out ~/Desktop/print-ready/primary-v2-look/s6-quest5/quest-5-a1.pdf
+exit code: 0
+done  quest-5-a1: /home/daniebo/Desktop/print-ready/primary-v2-look/s6-quest5/quest-5-a1.pdf (14 lessons, 227 pages)
+pdfinfo: Pages 227; page size 594.96 x 808.08 pts (210 x 285 mm within 2 pt); Title "Primary Advantage Workbook - Quest 5"
+page count: 227 (old 229). Recorded, not pinned. The preface page pair (old pages 2 and 3) is gone. Every lesson keeps its old length (lessons 1 to 14 hold 14, 15, 14, 15, 15, 14, 14, 15, 15, 14, 14, 14, 15, 15 pages).
+Book HTML step before the build: make-book-artifacts.ts (exit 0; 14 lessons; downloads still needed 0).
+result: PASS
+
+== S6-V02 determinism of the 14 lesson files ==
+command: for n in 01..14: npx tsx scripts/build-workbook-json.ts ../content/primary/quest-5/l<n>.json --media-base '/api/files?root=content&path=' --out <tmp>/l<n>.json, then cmp with the committed project file (one wrapper)
+exit code: 0
+l01..l14: 14 of 14 byte-equal (digests l01 350b3972f777442d, l02 dfb534b13ffae370, l03 93504ddaafeba3a1, l04 5e9578e4ac31a0f1, l05 93cfa042518aaaac, l06 fa273d15b89a4161, l07 27fb0f9ea762df70, l08 b1b576e45e38e982, l09 405b429099f9b174, l10 75d863c93ff956f6, l11 ff8db99e42bb4c43, l12 ef990183d9c242f8, l13 57eac36920706f6a, l14 f9e164bdd3490aac). The digests equal those of run 10677.
+temp folder /home/daniebo/.cache/tmp/s6-v02 (outside the repository)
+result: PASS
+
+== S6-V03 PDF/X-1a ==
+command: cd dashboard && npx tsx scripts/print/make-pdfx.ts ~/Desktop/print-ready/primary-v2-look/s6-quest5/quest-5-a1.pdf --out ~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf --keep-fonts   (TMPDIR=/tmp)
+exit code: 0
+Converting 227 pages with Ghostscript (fonts kept) ... Done in 19 s.
+../../print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf: 227 pages, 27.0 MB, PDF 1.3, PDF/X-1a:2001, 7 font(s)
+All checks pass.
+result: PASS
+
+== S6-V04 delivery check ==
+command: cd dashboard && npx tsx scripts/print/make-pdfx.ts ~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf --check   (TMPDIR=/tmp)
+exit code: 0
+../../print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf: 227 pages, 27.0 MB, PDF 1.3, PDF/X-1a:2001, 7 font(s)
+All checks pass.
+result: PASS
+
+== S6-V05 fonts ==
+command: pdffonts ~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf
+exit code: 0
+7 faces, all "emb yes", 0 Type 3: QuicksandLight-Bold, FredokaLight-Bold, FredokaLight-Medium, QuicksandLight-Regular, Sarabun-Regular, FredokaLight-SemiBold, Mitr-Bold.
+The face names are the same 7 names as in run 10677. Each one matches a face of CHIBI_QUEST in dashboard/lib/document-wrapper/print-fonts.ts (Fredoka 500/600/700, Mitr 400/500/700, Quicksand 400/500/700, plus Sarabun 400; the PostScript names carry the variable-font family name).
+result: PASS (7 of 7 embedded, 0 Type 3, 0 face outside the list)
+
+== S6-V06 the 14 lesson PDFs ==
+command: cd dashboard && npx tsx scripts/print/make-lesson-pdfs.ts quest-5 --out ~/Desktop/print-ready/primary-v2-look/s6-quest5/lessons
+exit code: 0
+14 "done" lines, 0 FAIL. Lesson 1 to 12 and 14: 15 pages each; lesson 13: 16 pages (as in run 10677). "14 PDF(s) in .../lessons".
+The tool checks A4, fonts embedded, no Type 3, and "Answer Key" on the last page of each file.
+All 28 files in lessons/Quest-5/ carry the mtime of this run (14 lesson files and 14 PDF/X files, built at 02:20).
+result: PASS
+
+== S6-V07 each lesson PDF as PDF/X ==
+command: for each of the 14 files: make-pdfx.ts <file> --out <file>-pdfx1a.pdf --keep-fonts, then make-pdfx.ts <file>-pdfx1a.pdf --check (one wrapper, TMPDIR=/tmp)
+exit code: 0
+14 of 14 lines read "convert_exit=0 check_exit=0 all_checks_pass_lines=1". "commands 28, passed 28".
+result: PASS (28 of 28)
+
+== S6-V08 the S5 checks P1 to P20 at book scale ==
+driver: measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py (the file of run 10677 plus mode --v15). The checks run on the Chrome book PDF; P1, P2, P4, P9, P10 also read the delivered file.
+commands: python3 -I -B checks-s6.py --check P<n> for n = 1 to 20 (P16 in its own wrapper, TMPDIR=/tmp, because it runs Ghostscript), then --assemble.
+The checks ran twice: once before the manifest line "superseded_digest" was added, and again after the final manifest. The record below is from the second run.
+assemble exit code: 0 (assemble record: s6-gates-f3/assemble.txt, copy in s6-gates-f3/checks-s6.txt)
+P1 exit 0; P2 exit 0; P3 exit 0; P4 exit 0; P5 exit 0; P6 exit 0; P7 exit 0; P8 exit 0; P9 exit 0; P10 exit 0; P11 exit 0; P12 exit 0; P13 exit 0; P14 exit 0; P15 exit 0; P16 exit 0; P17 exit 0; P18 exit 0; P19 exit 0; P20 exit 0
+checks run 20, failures 0
+RESULT: PASS
+P17 lines (the defect check of the fix round):
+  lesson 1: step3_page 6, hero_page 6, same_page True
+  lesson 2: step3_page 20, hero_page 20, same_page True
+  lesson 3: step3_page 35, hero_page 35, same_page True
+  lesson 4: step3_page 50, hero_page 50, same_page True
+  lesson 5: step3_page 64, hero_page 64, same_page True
+  lesson 6: step3_page 79, hero_page 79, same_page True
+  lesson 7: step3_page 93, hero_page 93, same_page True
+  lesson 8: step3_page 108, hero_page 108, same_page True
+  lesson 9: step3_page 123, hero_page 123, same_page True
+  lesson 10: step3_page 137, hero_page 137, same_page True
+  lesson 11: step3_page 151, hero_page 151, same_page True
+  lesson 12: step3_page 165, hero_page 165, same_page True
+  lesson 13: step3_page 180, hero_page 180, same_page True
+  lesson 14: step3_page 195, hero_page 195, same_page True
+P11 (the S5 hero-drop check) exit 0: lesson header marks 14; every lesson holds package_pictures 3, html_file_pictures 3, pdf_images 3, missing_srcs 0.
+P20 (hero and paragraph 1 on one page): 14 of 14 lessons same_page True.
+Other lines: P1 page size 594.96 x 808.08 pt, 227 pages (book and delivered). P4 pdf_pages 227, delivered_pages_with_same_english_letters 227 of 227. P5 tiles 227 of 227 pages. P8 manifest digests matched 56 of 56, tracked files edited in the render scope 0. P9 digest equals manifest True, other Quest 5 interior files in the print folder 0. P10 workbook_title_divs 14, exact 14. P15 below_3mm 0. P16 spans_under_8pt 0.
+result: PASS (checks run 20, failures 0)
+
+== S6-V09 page map of lesson 1 against the S5 proof ==
+command: python3 -I -B checks-s6.py --v09   (exit 0)
+book pages 227; lesson 1 part pages 4-17 (14 pages); proof pages 14
+DIFFERENCE pages 0 (BOOK map and PROOF map of quest5-l01.pdf are equal line for line)
+name map: 13 of 13 steps found on both sides, same_start_pages True; row map equal True; page_count_same True; difference_only_on_page_1 True
+The container moves no step of lesson 1. Step start pages counted from the first page of lesson 1: 1:1 2:1 3:3 4:5 5:5 6:6 7:6 8:8 9:9 10:10 11:11 12:12 13:13 (book and proof alike).
+How the page numbers shifted: lesson 1 stood on book pages 6 to 19 (old book) and now stands on pages 4 to 17. Every page from old page 4 on moved by minus 2 (the preface of 2 pages is gone): old page p is new page p - 2 for all lessons, the glossary (old 209 to 211, new 207 to 209), the answer key (old 212 to 214, new 210 to 212), spelling practice (old 215 to 228, new 213 to 226), and the certificate (old 229, new 227). Front matter is now 1 title page, 2 table of contents, 3 progress tracker.
+result: PASS
+
+== S6-V11 three QR scans ==
+command: python3 -I -B checks-s6.py --qr  (pdftoppm at 300 dpi of the article-QR page; node decode-qr.js with jsqr; delivered file and Chrome book)   exit 0
+QR lesson 1 delivered: book page 6, 300 dpi 2479x3367, decoded 1, payload https://primary.reading-advantage.com/b/q5/1, article_url https://primary.reading-advantage.com/b/q5/1, equal True
+QR lesson 8 delivered: book page 108, 300 dpi 2479x3367, decoded 1, payload https://primary.reading-advantage.com/b/q5/8, article_url https://primary.reading-advantage.com/b/q5/8, equal True
+QR lesson 14 delivered: book page 195, 300 dpi 2479x3367, decoded 1, payload https://primary.reading-advantage.com/b/q5/14, article_url https://primary.reading-advantage.com/b/q5/14, equal True
+The Chrome book gave the same three payloads on the same pages (6 scans, all equal True).
+result: PASS
+
+== S6-V12 three live address reads ==
+command: bash s6-gates-f3/v12-live.sh (curl; one GET without redirect and one GET of the Location; header "Cookie:" empty; no auth header; read-only)   exit 0
+lesson 1: GET https://primary.reading-advantage.com/b/q5/1 -> 307 location https://primary.reading-advantage.com/th/b/q5/1; GET location -> 200 title 'Primary Advantage'; matches expectation: yes
+lesson 8: GET https://primary.reading-advantage.com/b/q5/8 -> 307 location https://primary.reading-advantage.com/th/b/q5/8; GET location -> 200 title 'Primary Advantage'; matches expectation: yes
+lesson 14: GET https://primary.reading-advantage.com/b/q5/14 -> 307 location https://primary.reading-advantage.com/th/b/q5/14; GET location -> 200 title 'Primary Advantage'; matches expectation: yes
+result: PASS (6 read-only public GETs; as in run 10677; this role did not check whether the article body is open to an anonymous visitor)
+
+== S6-V13 delivery identity ==
+manifest: measure/runs/primary_v2_look_20261020/s6-manifest.txt rewritten (git_head d83c57fe239255d10517caed0d3188874680bdaf; 56 digests: delivered file, Chrome book, 3 book HTML files, 14 packages, 15 project files, 14 lesson PDFs, 8 contact sheets of ~/.cache/s6-look-r2; plus one line "superseded_digest 76b2d462 ...").
+delivered sha256 (new): b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0
+manifest value:        b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0
+digests match: yes (also P9 exit 0)
+old digest 76b2d462f1da5b962aea516a46fd069eabb063adb47b92b91c98176af4b4251c: SUPERSEDED (the 229-page book with the orphan step 3 headers and the Origins preface; never released)
+file name: Primary-Advantage-Quest-5_PDFX-1a.pdf (exact, no date)
+files in ~/Desktop/print-ready/ (top level) that start with Primary-Advantage-Quest-5: Primary-Advantage-Quest-5-Cover_PDFX-1a.pdf (the cover, not touched) and Primary-Advantage-Quest-5_PDFX-1a.pdf (the delivered file). Other Quest 5 interior files outside the working folder primary-v2-look/: 0.
+Caveat as in run 10677: the working folder primary-v2-look/s6-quest5/ holds the Chrome book PDF and the 14 teacher lesson PDFs; P9 excludes primary-v2-look/ from its walk.
+result: PASS
+
+== S6-V14 the hold ==
+no print order, no spend, no deploy, no database access, no network write. The only network use: the 6 read-only public GETs of V12 (no cookie, no auth header).
+plan.md delivery line (line 192): "Task: Deliver: ~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf on hold, no date (strategy v1.18)": no date. This role added no dated line.
+postgres(ql):// strings in the run files (gate folder, manifest, driver): 0
+result: PASS
+
+== S6-V15 the fix-round book checks ==
+command: python3 -I -B checks-s6.py --v15   (exit 0)
+book pages 227 (recorded, not pinned; the earlier book held 229)
+Lessons 4, 8, 9, 13, 14 (the 5 former orphan lessons): the step 3 header now shares its page with the hero and with paragraph 1.
+  lesson 4: step3_page 50, hero_page 50, paragraph1_page 50 (old orphan page 51; old hero page 52)
+  lesson 8: step3_page 108, hero_page 108, paragraph1_page 108 (old orphan page 109; old hero page 110)
+  lesson 9: step3_page 123, hero_page 123, paragraph1_page 123 (old orphan page 124; old hero page 125)
+  lesson 13: step3_page 180, hero_page 180, paragraph1_page 180 (old orphan page 181; old hero page 182)
+  lesson 14: step3_page 195, hero_page 195, paragraph1_page 195 (old orphan page 196; old hero page 197)
+The other 9 lessons keep the rule: lessons 1, 2, 3, 5, 6, 7, 10, 11, 12 hold the header, hero, and paragraph 1 on pages 6, 20, 35, 64, 79, 93, 137, 151, 165.
+Preface: section_preface divs = 0 in quest-5-a1.html, quest-5-a1.print.html, and quest-5-a1.local.html. (The word appears once in the embedded CSS rule text, not as a section.)
+Keep container: 14 `<div class="chibi-step3-keep">` in each of the 3 HTML files; per lesson (local HTML, split at the 14 lesson headers) [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1].
+result: PASS
+
+== What the fix did to the page flow (numbers for the look judge, not a verdict) ==
+The page count of every lesson is unchanged, so the container moved the step 3 group (header, QR box, marking key, hero row) from the foot of the old orphan page to the top of the old hero page. The old orphan page (old p, new p - 2) now ends after the vocabulary cards, so it holds more empty space at its foot than before.
+Pair table (old page p against new page p - 2, 80 dpi, 662 x 898 px, share of pixels that differ by more than 24 grey levels): ~/.cache/s6-look-r2/pair-table.tsv
+Lesson 1 pages 6 to 9 (old 11 to 14, new 9 to 12): 0.025, 0.015, 0.023, 0.019 percent. This is the size of the page-number change in the footer (every pair differs by about 0.03 percent for that reason).
+The 5 former orphan lessons, share of differing pixels: orphan page (old to new) 2.3 percent each (lesson 4 old 51 / new 49: 2.307; lesson 8 old 109 / new 107: 2.272; lesson 9 old 124 / new 122: 2.359; lesson 13 old 181 / new 179: 2.363; lesson 14 old 196 / new 194: 2.326); hero page 24.8 to 32.5 percent (lesson 4 old 52 / new 50: 29.235; lesson 8 old 110 / new 108: 29.171; lesson 9 old 125 / new 123: 31.873; lesson 13 old 182 / new 180: 32.498; lesson 14 old 197 / new 195: 31.025).
+Pages after the hero page in those 5 lessons also differ (the rest of the lesson shifts down by the height of the moved group, about 5 to 12 percent of pixels per page, up to old hero page + 4).
+Small differences (0.1 to 0.9 percent) on 13 other old pages: 4, 17, 18, 20, 21, 24, 25, 33, 34, 35, 50, 65, 66. Old page 4 is the table of contents (its page numbers changed with the shift). One of the others (old 17 / new 15) was opened as an image: a one-pixel offset of one answer line at 80 dpi. The other 12 were not opened. The judge decides what they are.
+Not judged here. The scope for the look judge is in ~/.cache/s6-look-r2/pair-scope.tsv with 19 side by side images in ~/.cache/s6-look-r2/pairs/ (lesson 1 pages 6 to 9; for each of the 5 lessons the page before the orphan, the orphan page, and the hero page; old left, new right).
+
+== Inputs for the look judge (S6-V10, not judged here) ==
+folder: ~/.cache/s6-look-r2/
+ pages/page-001.png to page-227.png (80 dpi raster of the DELIVERED file, 662 x 898 px)
+ sheets/sheet-01 to sheet-08 (32 pages each, 8 contact sheets) and sheets/sheets.tsv
+ page-index.json, page-index.tsv (page, lesson, section, step data, tile, label), page-map.tsv (the step that starts on each page; 227 rows)
+ pair-table.tsv (226 pairs), pair-changed.tsv, pair-scope.tsv, pairs/ (19 side by side images)
+Old rasters for comparison: ~/.cache/s6-look/pages/ (229 pages); old files: ~/.cache/s6-look/old-pre-fix/
+Section map of the new book: 1 title page, 2 table of contents, 3 progress tracker, lessons 4 to 206 (1:4-17, 2:18-32, 3:33-46, 4:47-61, 5:62-76, 6:77-90, 7:91-104, 8:105-119, 9:120-134, 10:135-148, 11:149-162, 12:163-176, 13:177-191, 14:192-206), glossary 207-209, answer key 210-212, spelling practice 213-226, certificate 227.
+
+== Input for the Thai-lines task ==
+file: ~/.cache/s6-look-r2/non-package-strings.json (from the rendered book HTML; the preface strings are gone).
+5353 text nodes with letters; 2931 from a package; 351 unique strings not from a package (old run: 362); 1 of them holds Thai (the translation page heading "Full Article Translation (Thai / ...)", printed on 14 pages).
+
+== Files added or changed by this role (all text, no PDF, no PNG) ==
+measure/runs/primary_v2_look_20261020/proof-s5/: checks-s6.py, s6lib.py, s6-manifest.py, s6-pipeline.sh, s6-checks-run.sh (changed); make-s6-pairs.py (new)
+measure/runs/primary_v2_look_20261020/s6-gates-f3/ (new: gate outputs and exit files, v12-live.sh copy)
+measure/runs/primary_v2_look_20261020/s6-manifest.txt (rewritten), this log.
+No file under dashboard/, primary/, content/, or any test was edited by this role.
+
+== Gate summary (real exit codes) ==
+S6-V01: exit 0 (227 pages)
+S6-V02: exit 0
+S6-V03: exit 0
+S6-V04: exit 0
+S6-V05: exit 0
+S6-V06: exit 0
+S6-V07: exit 0 (28 of 28)
+S6-V08: exit 0 (checks run 20, failures 0; P11 and P17 exit 0)
+S6-V09: exit 0 (lesson 1 map equal to the S5 proof; difference pages 0)
+S6-V10: not in this role (look judge, task S6.F4).
+S6-V11: exit 0 (3 of 3 payloads equal)
+S6-V12: exit 0 (307 then 200, title Primary Advantage, 3 of 3)
+S6-V13: exit 0 (digest b2f2f26d... equals the manifest; old 76b2d462 marked superseded)
+S6-V14: held (no spend, no order, no deploy, no database write, no dated line)
+S6-V15: exit 0
+
+The delivered file exists at the delivery path and stays HELD. It is not released and carries no date. The look judge (S6.F4) has not run, so no print-ready claim is made.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+run_id: 10727
+status: complete
+track: primary_v2_look_20261020
+phase: ## Phase S6: fix round 1 (task S6.F3)
+baseline_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+role_base_sha: d83c57fe239255d10517caed0d3188874680bdaf
+commits: measure(green): phase S6 fix round 1 Quest 5 book rebuilt and re-checked (track_id: primary_v2_look_20261020) (the 40-character SHA is in the final reply); a second plan commit flips S6.F3 to [x]
+tests_run: S6-V01 0 (227 pages); S6-V02 0; S6-V03 0; S6-V04 0; S6-V05 0; S6-V06 0; S6-V07 0 (28 of 28); S6-V08 0 (checks run 20, failures 0); S6-V09 0; S6-V11 0; S6-V12 0; S6-V13 0; S6-V14 held; S6-V15 0
+files_changed: measure/runs/primary_v2_look_20261020/proof-s5/ (checks-s6.py, s6lib.py, s6-manifest.py, s6-pipeline.sh, s6-checks-run.sh changed; make-s6-pairs.py new), s6-gates-f3/, s6-manifest.txt, jr-green-s6f3-d83c57fe.log
+plan_updates: task S6.F3 [~] to [x] in the second commit
+known_failures: none in the gates. Open for the look judge: pages 17, 18, 20, 21, 24, 25, 33, 34, 35, 50, 65, 66 (old numbering) differ by 0.1 to 0.9 percent of pixels from the old book. One was opened (a one-pixel line offset at 80 dpi).
+handoff: S6.F4 (look judge) reads ~/.cache/s6-look-r2/ and the pair files. S6.F5 (Thai lines) reads ~/.cache/s6-look-r2/non-package-strings.json. The delivered file (sha256 b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0, 227 pages) stays held, no date. Facts changed: page count 229 to 227; delivered digest 76b2d462 to b2f2f26d; the Quest 5 book has no preface page.
+END_MEASURE_AGENT_RESULT

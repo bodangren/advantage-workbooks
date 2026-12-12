@@ -14,12 +14,12 @@ import sys
 REPO = '/home/daniebo/Desktop/Workbooks'
 RUNS = os.path.join(REPO, 'measure/runs/primary_v2_look_20261020')
 P = os.path.join(RUNS, 'proof-s5')
-GATES = os.path.join(RUNS, 's6-gates')
+GATES = os.path.join(RUNS, os.environ.get('S6_GATES', 's6-gates'))
 F = os.path.expanduser('~/Desktop/print-ready/primary-v2-look/s6-quest5')
 BOOK = os.path.join(F, 'quest-5-a1.pdf')
 DELIV = os.path.expanduser('~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf')
 PROOF_L01 = os.path.expanduser('~/Desktop/print-ready/primary-v2-look/proof-s5-r11/quest5-l01.pdf')
-LOOK = os.path.expanduser('~/.cache/s6-look')
+LOOK = os.path.expanduser(os.environ.get('S6_LOOK', '~/.cache/s6-look'))
 FILTERED = os.path.expanduser('~/.cache/tmp/s6-thai-filtered')
 PACKAGES = [os.path.join(REPO, 'content/primary/quest-5', f'l{n:02d}.json') for n in range(1, 15)]
 PROJECT = os.path.join(REPO, 'primary/quest-5-a1')

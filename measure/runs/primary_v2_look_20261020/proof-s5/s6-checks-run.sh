@@ -4,7 +4,7 @@
 # TMPDIR=/tmp; the other commands use TMPDIR=/home/daniebo/.cache/tmp.
 set -uo pipefail
 P=/home/daniebo/Desktop/Workbooks/measure/runs/primary_v2_look_20261020/proof-s5
-G=/home/daniebo/Desktop/Workbooks/measure/runs/primary_v2_look_20261020/s6-gates
+G=/home/daniebo/Desktop/Workbooks/measure/runs/primary_v2_look_20261020/${S6_GATES:-s6-gates}
 heavy() { HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "$1"; }
 for s in "$@"; do
   case $s in

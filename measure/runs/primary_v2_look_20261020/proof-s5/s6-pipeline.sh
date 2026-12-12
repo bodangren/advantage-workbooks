@@ -8,7 +8,7 @@ set -uo pipefail
 REPO=/home/daniebo/Desktop/Workbooks
 RUNS=$REPO/measure/runs/primary_v2_look_20261020
 P=$RUNS/proof-s5
-GATES=$RUNS/s6-gates
+GATES=$RUNS/${S6_GATES:-s6-gates}
 F=/home/daniebo/Desktop/print-ready/primary-v2-look/s6-quest5
 DELIV=/home/daniebo/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf
 DASH=$REPO/dashboard
