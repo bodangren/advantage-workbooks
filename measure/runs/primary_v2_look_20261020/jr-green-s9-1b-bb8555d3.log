@@ -1,0 +1,176 @@
+measure green log: primary_v2_look_20261020 phase S9, task S9.1 (Quest 6.1), Green B (build, gates, task S9.0b the driver)
+run_id: 10756
+role: Green B (Claude route claude-agent/sonnet#high)
+track: primary_v2_look_20261020
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: 27edf2509b71f263d26c90c2d8000dbd525246bf (the brief). HEAD at start and at the manifest: bb8555d333b8739a37ea3d7139693f115a8f5fea (a plan-only commit of another session landed first).
+Red commit inside phase_base_sha..HEAD: 0ff46c00. Green A commit: 27edf250 (project primary/quest-6.1-a1 and the PRINT_BOOKS key quest-6.1).
+Heavy wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>' (one wrapper for each command, never nested).
+TMPDIR: Chrome commands (html, V01, V02, V06, the look inputs, the checks except P16, V09, V11, V15) used TMPDIR=/home/daniebo/.cache/tmp. Ghostscript commands (make-pdfx in V03, V04, V07, and check P16) used TMPDIR=/tmp.
+Vitest: not run by this role (the S9 part gives no Vitest gate to the build role). No full dashboard suite run.
+Folders: working folder ~/Desktop/print-ready/primary-v2-look/s9-quest-6.1/ (outside the repository). Look folder ~/.cache/s9-quest-6.1-look/. Gate outputs: measure/runs/primary_v2_look_20261020/s9-quest-6.1-gates/. No PDF and no PNG is committed.
+Thai rule: this role is Claude and may read Thai. This log, the driver changes, and every committed text file hold 0 Thai characters (the Thai filter ran first on the 14 packages: THAI_PROOF 0 Thai characters in 14 filtered output files).
+Writers: one at a time. pgrep for make-book-pdf, make-pdfx, make-lesson-pdfs showed none before the build start. The build ran detached (setsid nohup bash s6-pipeline.sh html v01 v02 v03 v04 v05 v06 v07, stage log s9-quest-6.1-gates/pipeline.out, 03:40:46 to 03:42:22).
+
+== Pre-checks ==
+No file named Primary-Advantage-Quest-6.1_PDFX-1a.pdf existed in ~/Desktop/print-ready/. Only the cover Primary-Advantage-Quest-6.1-Cover_PDFX-1a.pdf (sha256 b3c8ecaba05b00cd49936ce05b71aac06c4493cdfbfbf5d7230887dfd388f98a) stood there.
+Digest of every top-level PDF of ~/Desktop/print-ready/ before the build: s9-quest-6.1-gates/print-ready-before.sha256 (20 files). Quest 5 delivered file before: b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0.
+Plan task "Task S9.0b (Green, with S9.1)" was set to [~] first.
+
+== S9.0b the driver (all files under measure/runs/primary_v2_look_20261020/proof-s5/) ==
+One env name S6_BOOK (default: the first row of the table, which holds the S6 values). The table BOOKS (11 rows: project folder, series word, level number, CEFR text, QR key, lesson count, delivery file, S5 proof file and lesson or none, and the derived folders) is in s6lib.py. s6lib.py derives KEY, PROJECT_ID, NAME, F, BOOK, DELIV, PROOF, LOOK, FILTERED, PACKAGES, PROJECT, GATES, MANIFEST, SCOPE, BOOK_HTML, and prints shell assignments with --shell (the shell scripts read the same table).
+Changed: s6lib.py (table), checks-s6.py (SCOPE, series and level, the two package paths, the book HTML names, the lesson folder, the P9 name filter, the P10 doubled-name check and the new chip assertion, the P8 scope line, V09 for a book with no proof and for a proof lesson that is not lesson 1, the QR key, OLD_ORPHANS from the table, V15 HTML names), s6-pipeline.sh (folder, delivery path, package path, v02 glob and temp folder, v06 book, v07 folder), s6-manifest.py (title, series line, superseded line only where the table holds one, a pages line, digest count), s6-checks-run.sh (gate folder from the table, exports S6_BOOK), make-s6-thai-input.py (HTML name, new field known for the translation heading, count of Thai strings other than that heading).
+New: s6-v12-live.sh (live reads with the QR key from the table), s9-census.py (gate V05 census), s9-blank-table.py (page-blank table).
+P10 gained one assertion: each lesson start page holds the chip text "Level <levelNumber>" and "CEFR <cefrLevel>" of the project (the sign must be in the text).
+Regression proof for Quest 5 (read-only; nothing of Quest 5 was rebuilt or overwritten; the held file b2f2f26d... has the same digest after the run):
+  - python3 -I -B checks-s6.py --check P20 (S6_BOOK unset, S6_GATES=s9-0b-regress-quest5-gates, S6_LOOK=~/.cache/s6-look-r2) printed output equal to s6-gates-f3/run-P20.txt (diff exit 0).
+  - The same for P10: output equals s6-gates-f3/run-P10.txt plus exactly one added line: P10 chips: lesson start pages with "Level 5" and "CEFR A1" 14 of 14.
+  - All 20 checks on the held Quest 5 files (record: s9-0b-regress-quest5-gates/assemble.txt): "checks run 20, failures 1". P1 to P7 and P9 to P20 exit 0. P8 exits 1: "product_changed_since_manifest True". The cause is the registry line of the Green A commit 27edf250 (dashboard/lib/print/book-lessons.ts, one added line). P8 compares the render scope (dashboard except its tests, the package folder, the project folder) from the manifest head d83c57fe to HEAD. git diff --quiet d83c57fe HEAD over the same scope WITHOUT book-lessons.ts exits 0. P8 manifest digests matched 56 of 56. So the one P8 failure is the registry line and no Quest 5 file. A first run of the regression had P4 at exit 1 because the new gate folder had no v01.txt (the page-box count); the copy of s6-gates-f3/v01.txt was added and P4 exits 0.
+  - Falsification (strategy item 4): S6_BOOK=quest-6.2 (no build) python3 -I -B checks-s6.py --check P10 exits 1 with FileNotFoundError naming .../primary-v2-look/s9-quest-6.2/quest-6.2-a1.print.html (no Quest 5 path). S6_BOOK=nope exits with the list of the 11 keys. grep -c -i 'quest-5|quest 5|quest5|q5/|Quest-5' outside the BOOKS table: 0 in every driver file (record: s9-quest-6.1-gates/driver-falsification.txt). bash -n exits 0 for s6-pipeline.sh, s6-checks-run.sh, and s6-v12-live.sh.
+  Result: the driver change keeps the Quest 5 values; P10 and P20 equal. The "checks run 20, failures 0" of the brief is NOT reproduced for Quest 5 because of P8 (see above); this role did not change P8 or the Quest 5 manifest.
+
+== S9-V01 book PDF ==
+command: cd dashboard && npx tsx scripts/print/make-book-pdf.ts quest-6.1-a1 --out ~/Desktop/print-ready/primary-v2-look/s9-quest-6.1/quest-6.1-a1.pdf   (preceded by make-book-artifacts.ts quest-6.1-a1 --folder <F>, exit 0, 14 lessons, downloads still needed 0)
+exit code: 0
+done  quest-6.1-a1: .../s9-quest-6.1/quest-6.1-a1.pdf (14 lessons, 238 pages)
+pdfinfo: Pages 238; page size 594.96 x 808.08 pts (210 x 285 mm within 2 pt); TrimBox 0 0 594.96 808.08; Title "Primary Advantage Workbook - Quest 6.1". pdffonts: 7 faces, all embedded, 0 Type 3.
+page count 238 (recorded, not pinned). Section map: 1 title page, 2 table of contents, 3 progress tracker, lessons 4 to 217 (1:4-19, 2:20-34, 3:35-49, 4:50-64, 5:65-79, 6:80-94, 7:95-110, 8:111-126, 9:127-141, 10:142-156, 11:157-171, 12:172-186, 13:187-201, 14:202-217), then glossary, answer key, spelling practice, and the certificate on page 238.
+result: PASS
+
+== S9-V02 determinism of the 14 lesson files ==
+command: for n in 01..14: npx tsx scripts/build-workbook-json.ts ../content/primary/quest-6.1/l<n>.json --media-base '/api/files?root=content&path=' --out <tmp>/l<n>.json, then cmp with the committed lesson file (one wrapper)
+exit code: 0
+l01 byte-equal 978afb42a98c4dfc; l02 922cf42097bf5555; l03 14828e9f5574b7f7; l04 e453a12e62c5ddd1; l05 2d960f3f2849fe0d; l06 4b6e990f71698359; l07 c0f623ce642ea616; l08 e078f29adec4c3aa; l09 9b57acac17536037; l10 189a9011722d5428; l11 ea109c4cb32df126; l12 06796c7461eeff16; l13 d1c9ae3fa897fc26; l14 51a3ce5002c99b16
+temp folder /home/daniebo/.cache/tmp/s9-quest-6.1-v02 (outside the repository)
+result: PASS (14 of 14 byte-equal)
+
+== S9-V03 PDF/X-1a ==
+command: cd dashboard && npx tsx scripts/print/make-pdfx.ts <F>/quest-6.1-a1.pdf --out ~/Desktop/print-ready/Primary-Advantage-Quest-6.1_PDFX-1a.pdf --keep-fonts   (TMPDIR=/tmp)
+exit code: 0
+Converting 238 pages with Ghostscript (fonts kept) ... Done in 20 s.
+../../print-ready/Primary-Advantage-Quest-6.1_PDFX-1a.pdf: 238 pages, 26.7 MB, PDF 1.3, PDF/X-1a:2001, 7 font(s)
+All checks pass.
+result: PASS
+
+== S9-V04 delivery check ==
+command: cd dashboard && npx tsx scripts/print/make-pdfx.ts ~/Desktop/print-ready/Primary-Advantage-Quest-6.1_PDFX-1a.pdf --check   (TMPDIR=/tmp)
+exit code: 0
+../../print-ready/Primary-Advantage-Quest-6.1_PDFX-1a.pdf: 238 pages, 26.7 MB, PDF 1.3, PDF/X-1a:2001, 7 font(s)
+All checks pass.
+result: PASS
+
+== S9-V05 fonts and census ==
+command: pdffonts ~/Desktop/print-ready/Primary-Advantage-Quest-6.1_PDFX-1a.pdf (exit 0), and python3 -I -B s9-census.py
+7 faces, all "emb yes", 0 Type 3: QuicksandLight-Bold, FredokaLight-Bold, FredokaLight-Medium, QuicksandLight-Regular, Sarabun-Regular, FredokaLight-SemiBold, Mitr-Bold. The names without the subset prefix equal the 7 names of the Quest 5 delivered file (diff exit 0).
+Census (record: s9-quest-6.1-gates/v05-census.txt): the book text holds 1 non-ASCII, non-Thai character: U+2022 BULLET (29 pages). The Quest 5 book holds it too. New characters: 0. Every listed character has pages.
+result: PASS (7 of 7 embedded, 0 Type 3, 0 face outside the 7-face set, 0 new census character)
+
+== S9-V06 the 14 lesson PDFs ==
+command: cd dashboard && npx tsx scripts/print/make-lesson-pdfs.ts quest-6.1 --out ~/Desktop/print-ready/primary-v2-look/s9-quest-6.1/lessons
+exit code: 0
+14 "done" lines, 0 FAIL, folder lessons/Quest-6.1/. Pages: lesson 1 16, 2 16, 3 15, 4 16, 5 16, 6 16, 7 16, 8 16, 9 16, 10 15, 11 16, 12 16, 13 15, 14 15.
+Independent re-check by this role (s9-quest-6.1-gates/v06-v13-recheck.txt): each of the 14 files has page size 594.96 x 841.92 pt (A4), 0 Type 3, 0 not embedded, and "Answer Key" on the last page. The folder holds 28 files (14 lesson files and 14 PDF/X files) and no file of another book.
+result: PASS
+
+== S9-V07 each lesson PDF as PDF/X ==
+command: for each of the 14 files: make-pdfx.ts <file> --out <file>-pdfx1a.pdf --keep-fonts, then make-pdfx.ts <file>-pdfx1a.pdf --check (one wrapper, TMPDIR=/tmp)
+exit code: 0
+14 of 14 lines read "convert_exit=0 check_exit=0 all_checks_pass_lines=1". "commands 28, passed 28".
+result: PASS (28 of 28)
+
+== S9-V08 the S5 checks P1 to P20 at book scale ==
+commands: S6_BOOK=quest-6.1 bash s6-checks-run.sh manifest checks v09 qr (P16 in its own wrapper, TMPDIR=/tmp). Record: s9-quest-6.1-gates/assemble.txt (copy of checks-s6.txt).
+checks run 20, failures 1
+RESULT: FAIL
+P1 exit 0 (238 pages, 594.96 x 808.08 pt, book and delivered); P2 0 (7 fonts, 0 Type 3); P3 0 (13 of 13 names in order in 14 of 14 lessons, 0 classic-only names); P4 0 (238 of 238 pages, same English letters in book and delivered file); P5 0 (238 tiles, sheets cover 238 pages); P6 0 (14 filtered files, 0 Thai characters, 0 of 3 HTML files tracked); P7 0; P8 0 (head equals manifest head bb8555d3, 56 of 56 digests, 0 tracked files edited in the scope); P9 0 (delivered file exact name, digest equals manifest, 0 other Quest 6.1 interior files); P11 0 (14 of 14 lessons: 3 package pictures, 3 HTML pictures, 3 PDF images, 0 missing); P12 0; P13 0; P14 0; P15 0; P16 0; P17 0 (same_page True in 14 of 14 lessons); P18 0; P19 0; P20 0 (14 of 14).
+P10 exit 1. Lines:
+  P10 book: workbook_title_divs 14, exact 14, product_name_doubled False, name_Quest_6_1_6_1_present False, pdf_title_has_book book=True delivered=True
+  P10 chips: lesson start pages with "Level 6.1" and "CEFR A1+" 0 of 14
+FINDING (P10, the chip assertion of S9.0b item 3): the 14 lesson start pages are book pages 4, 20, 35, 50, 65, 80, 95, 111, 127, 142, 157, 172, 187, 202. Each one prints the chip "Level 6" and the chip "CEFR A1+". The header strip on the same pages reads "Primary Advantage • Quest 6.1 • A1+" (14 of 14 exact). The CEFR chip holds the sign. The Level chip holds the package raLevel (6), not the dotted level number of the book (6.1). Source: dashboard/lib/lesson-package/build.ts line 109, level_name: `Level ${pkg.meta.raLevel}` (the comment on line 108 says the printed books label the badges "Level 2" and "CEFR A0"). The committed lesson files carry level_name "Level 6", so the determinism row S9-R08 and gate V02 see no difference. The title page prints "Level A1+" and the certificate prints "Quest 6.1 Level A1+"; those two are right.
+This role made no code change and did not change the check. The strategy text of the check (chip "Level <levelNumber>") assumes raLevel equals the level number; that holds for Quest 5 (5 and 5) and not for the dotted books.
+result: FAIL (1 of 20, P10 chip assertion; the other 19 pass)
+
+== S9-V09 the page map ==
+command: S6_BOOK=quest-6.1 python3 -I -B checks-s6.py --v09   exit 0. No S5 proof exists for Quest 6.1, so the gate is the map-only mode.
+The 13 steps stand in the S4.1 order and all 13 are found in 14 of 14 lessons. Lesson length in the book: lessons 1, 7, 8, and 14 hold 16 pages; the other 10 lessons hold 15 pages. The table is in s9-quest-6.1-page-map.tsv (14 rows of 13 step start pages, counted from the first page of each lesson). No absolute page number is pinned. The relations P17 to P20 hold in 14 of 14 lessons (see V08). The hero width P14 holds.
+result: PASS (baseline written)
+
+== S9-V11 three QR scans ==
+command: S6_BOOK=quest-6.1 python3 -I -B checks-s6.py --qr   exit 0
+lesson 1 delivered: book page 7, 300 dpi 2479x3367, decoded 1, payload https://primary.reading-advantage.com/b/q6-1/1, equal to article_url True
+lesson 8 delivered: book page 114, payload https://primary.reading-advantage.com/b/q6-1/8, equal True
+lesson 14 delivered: book page 205, payload https://primary.reading-advantage.com/b/q6-1/14, equal True
+The Chrome book gave the same three payloads on the same pages (6 scans, all equal True).
+result: PASS (3 of 3)
+
+== S9-V12 three live address reads ==
+command: S6_BOOK=quest-6.1 bash s6-v12-live.sh (curl; one GET without redirect and one GET of the Location; header "Cookie:" empty; no auth header; read-only)   exit 0
+lesson 1: GET https://primary.reading-advantage.com/b/q6-1/1 -> 307 location https://primary.reading-advantage.com/th/b/q6-1/1; GET location -> 200 title 'Primary Advantage'
+lesson 8: GET https://primary.reading-advantage.com/b/q6-1/8 -> 307 location https://primary.reading-advantage.com/th/b/q6-1/8; GET location -> 200 title 'Primary Advantage'
+lesson 14: GET https://primary.reading-advantage.com/b/q6-1/14 -> 307 location https://primary.reading-advantage.com/th/b/q6-1/14; GET location -> 200 title 'Primary Advantage'
+result: PASS (6 read-only public GETs; this role did not check whether the article body is open to an anonymous visitor)
+
+== S9-V13 delivery identity ==
+delivered sha256 e477f55d3c836acac1dbe8c41d4ef9216e41645d1a790a9e600db9a05e46a0fd; manifest value e477f55d3c836acac1dbe8c41d4ef9216e41645d1a790a9e600db9a05e46a0fd; equal (P9 exit 0 too).
+file name Primary-Advantage-Quest-6.1_PDFX-1a.pdf (no date). Files in ~/Desktop/print-ready/ that start with Primary-Advantage-Quest-6.1: the cover and the interior file only. Other Quest 6.1 interior files outside primary-v2-look/: 0.
+Cross-book proof: the Quest 5 file digest after the build is b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0 (equal to the value of the gate). The cover file Primary-Advantage-Quest-6.1-Cover_PDFX-1a.pdf has digest b3c8ecab... before and after. The diff of the digest lists before and after shows exactly one added line, the new interior file (s9-quest-6.1-gates/print-ready-before.sha256 and print-ready-after.sha256). No other file changed.
+result: PASS
+
+== S9-V14 the hold ==
+No print order, no spend, no deploy, no database access, no network write. The only network use: the 6 read-only public GETs of V12. The plan has no delivery line for Quest 6.1 with a date; this role added none. database connection URL strings in the run files of this role: 0.
+result: PASS (held, no date)
+
+== S9-V15 the fix-round book checks ==
+command: S6_BOOK=quest-6.1 python3 -I -B checks-s6.py --v15   exit 0 (record: s9-quest-6.1-gates/v15.txt)
+section_preface_divs 0 in the three book HTML files; 14 keep containers in each (one for each lesson); step 3 header, hero, and paragraph 1 on one page in 14 of 14 lessons (pages 7, 22, 37, 52, 67, 82, 98, 114, 129, 144, 159, 174, 189, 205).
+result: PASS
+
+== Inputs for the look judge (S9-V10, not judged here) ==
+folder: ~/.cache/s9-quest-6.1-look/ (24 MB): pages/page-001.png to page-238.png (80 dpi raster of the DELIVERED file, 662 x 898 px), sheets/sheet-01 to sheet-08 (32 pages each; sheet 8 holds pages 225 to 238) and sheets/sheets.tsv, page-index.json and page-index.tsv, page-map.tsv, page-blank.tsv (page, section, first ink mm, last ink mm above the footer band, blank percent of the page, blank mm to the footer), non-package-strings.json.
+page-blank.tsv: 72 of 238 pages have blank space over 35 percent (nonblocking notes by the S6 rule). The worst pages hold 61.4 percent (for example pages 27, 42, 57, 72, 87, 210); the judge reads the table.
+Chip finding for the judge: the lesson start chip reads "Level 6" (see V08).
+
+== Inputs for the Thai-lines step ==
+file: ~/.cache/s9-quest-6.1-look/non-package-strings.json. 5402 text nodes with letters; 2947 from a package; 349 unique strings not from a package; 1 of them holds Thai: the known heading "Full Article Translation (Thai / ...)" (marked known: true; pages 19, 34, 49, and the other lesson ends). Thai strings other than the known heading: 0. So the list of new Thai lines is empty for this book.
+
+== Files added or changed by this role (all text, no PDF, no PNG) ==
+measure/runs/primary_v2_look_20261020/proof-s5/: s6lib.py, checks-s6.py, s6-pipeline.sh, s6-manifest.py, s6-checks-run.sh, make-s6-thai-input.py (changed); s6-v12-live.sh, s9-census.py, s9-blank-table.py (new)
+measure/runs/primary_v2_look_20261020/s9-quest-6.1-gates/ (gate outputs and exit files, digest lists, v12-live.sh copy), s9-0b-regress-quest5-gates/ (read-only Quest 5 regression record), s9-quest-6.1-manifest.txt, s9-quest-6.1-page-map.tsv, this log.
+measure/tracks/primary_v2_look_20261020/plan.md: S9.0b set to [~] (the plan edit is in the evidence commit).
+No file under dashboard/, primary/, content/, or any test was edited by this role.
+
+== Gate summary (real exit codes) ==
+S9.0b regression: P10 and P20 equal; 20 checks on the held Quest 5 files: 1 failure (P8, the registry line)
+S9-V01: exit 0 (238 pages)
+S9-V02: exit 0 (14 of 14 byte-equal)
+S9-V03: exit 0
+S9-V04: exit 0
+S9-V05: exit 0 (7 faces, 0 new census character)
+S9-V06: exit 0 (14 done, 0 FAIL)
+S9-V07: exit 0 (28 of 28)
+S9-V08: exit 1 (checks run 20, failures 1: P10 chip "Level 6" instead of "Level 6.1")
+S9-V09: exit 0 (map-only baseline)
+S9-V11: exit 0 (3 of 3)
+S9-V12: exit 0 (307 then 200, title Primary Advantage, 3 of 3)
+S9-V13: pass (digest equals the manifest)
+S9-V14: held
+S9-V15: exit 0
+S9-V10: not in this role (look judge).
+
+The plan tasks stay unflipped (S9.0b stays [~]; S9.1 stays [~]) because S9-V08 fails and the Quest 5 regression shows P8. The delivered file exists at the delivery path and stays HELD with no date. It must not be released before the orchestrator decides the chip finding.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+run_id: 10756
+status: blocked
+track: primary_v2_look_20261020
+phase: S9
+task: S9.1 (Quest 6.1) Green B and S9.0b
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: 27edf2509b71f263d26c90c2d8000dbd525246bf
+tests_run: S9-V01 0 (238 pages); V02 0 (14 of 14); V03 0; V04 0; V05 0; V06 0 (14 done); V07 0 (28 of 28); V08 1 (checks run 20, failures 1: P10 chip); V09 0; V11 0 (3 of 3); V12 0 (307 then 200, 3 of 3); V13 pass; V14 held; V15 0; driver regression: P10 and P20 equal, Quest 5 all 20 checks: 1 failure (P8 registry line)
+files_changed: measure/runs/primary_v2_look_20261020/proof-s5/ (s6lib.py, checks-s6.py, s6-pipeline.sh, s6-manifest.py, s6-checks-run.sh, make-s6-thai-input.py changed; s6-v12-live.sh, s9-census.py, s9-blank-table.py new), s9-quest-6.1-gates/, s9-0b-regress-quest5-gates/, s9-quest-6.1-manifest.txt, s9-quest-6.1-page-map.tsv, this log; plan.md S9.0b [~]
+plan_updates: S9.0b set to [~]; not flipped to [x] because S9-V08 fails
+known_failures: (1) S9-V08 P10 chip: the lesson start chip prints "Level 6" (package raLevel) on all 14 lesson start pages (book pages 4, 20, 35, 50, 65, 80, 95, 111, 127, 142, 157, 172, 187, 202) while the book name reads Quest 6.1; source dashboard/lib/lesson-package/build.ts line 109. (2) Quest 5 regression: P8 flags the one-line registry change of 27edf250; not a Quest 5 render change.
+handoff: Orchestrator decision needed on the chip. Options: (a) accept "Level 6" as the app level label (the same label the app shows; the book name and the header strip carry 6.1), and change the S9 strategy and the P10 assertion to read the chip as "Level <raLevel>" (a driver edit by a Green role after your decision); (b) require "Level 6.1": a change in dashboard/lib/lesson-package/build.ts (level_name) and a regeneration of the committed lesson files of the 10 books, which is a print kit and data change (the strategy then needs a refresh and Review A applies). Also decide how P8 treats the registry line for held books: either accept P8 on a held Quest 5 as "stale by the registry line" or let each book's P8 scope leave out dashboard/lib/print/book-lessons.ts (a strategy change). The look judge may start now on ~/.cache/s9-quest-6.1-look/; the judge should look at the lesson start chip on the 14 pages above. The Thai-lines list for Quest 6.1 is empty (0 new Thai lines). Delivered file sha256 e477f55d3c836acac1dbe8c41d4ef9216e41645d1a790a9e600db9a05e46a0fd, 238 pages, held, no date. Facts changed: none.
+END_MEASURE_AGENT_RESULT

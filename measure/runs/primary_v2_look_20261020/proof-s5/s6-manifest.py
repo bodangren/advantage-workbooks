@@ -1,4 +1,4 @@
-"""The S6 manifest (track primary_v2_look_20261020, Phase S6, gate S6-V13).
+"""The book manifest (track primary_v2_look_20261020, Phase S6 and Phase S9, gate V13).
 
 It records the git HEAD, the SHA-256 of the delivered file, the Chrome book PDF, the three book
 HTML files, the 14 packages, the project files, the 14 lesson PDFs, and the contact sheets.
@@ -23,14 +23,19 @@ L = C.L
 def main():
     """Writes s6-manifest.txt."""
     head = subprocess.run(['git', '-C', L.REPO, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
-    lines = ['S6 manifest, Quest 5 printer file (held, no date)', f'delivered_path {L.DELIV}', f'git_head {head}', 'look chibi-quest', 'series Quest 5 A1',
-             'superseded_digest 76b2d462 (the 229-page book of run 10677: orphan step 3 headers on 5 pages and the Origins preface; held, never released, replaced by the fix round 1 rebuild)']
+    lines = [f'{L.B["manifest_prefix"]} manifest, {L.NAME} printer file (held, no date)', f'delivered_path {L.DELIV}', f'git_head {head}', 'look chibi-quest', f'series {L.NAME} {L.CEFR}']
+    if L.B['superseded']:
+        lines.append(L.B['superseded'])
+    else:
+        # A short line, so the manifest parser skips it as it skips the superseded line.
+        lines.append(f'pages {C.S5.page_count(L.DELIV)}')
+    header = len(lines)
     for kind, name, path in C.manifest_targets():
         lines.append(f'{kind} {name} {C.sha(path)}')
-    path = os.path.join(L.RUNS, 's6-manifest.txt')
+    path = L.MANIFEST
     with open(path, 'w', encoding='utf-8') as handle:
         handle.write('\n'.join(lines) + '\n')
-    print(f'manifest {path}: {len(lines) - 6} digests, git_head {head}')
+    print(f'manifest {path}: {len(lines) - header} digests, git_head {head}')
     return 0
 
 

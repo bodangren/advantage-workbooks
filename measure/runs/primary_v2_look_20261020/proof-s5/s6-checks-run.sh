@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
-# Runs the S6 manifest, the 20 checks, the page maps, and the QR scans (S6-V08, S6-V09, S6-V11).
+# Runs the manifest, the 20 checks, the page maps, and the QR scans (V08, V09, V11) of the book that S6_BOOK names.
+# The gate folder is the table value, or S6_GATES. The stages: manifest checks v09 qr.
 # Each group of commands runs in ONE heavy-run wrapper. P16 runs Ghostscript, so its wrapper uses
 # TMPDIR=/tmp; the other commands use TMPDIR=/home/daniebo/.cache/tmp.
 set -uo pipefail
 P=/home/daniebo/Desktop/Workbooks/measure/runs/primary_v2_look_20261020/proof-s5
-G=/home/daniebo/Desktop/Workbooks/measure/runs/primary_v2_look_20261020/${S6_GATES:-s6-gates}
+eval "$(python3 -I -B $P/s6lib.py --shell)"
+G=/home/daniebo/Desktop/Workbooks/measure/runs/primary_v2_look_20261020/${S6_GATES:-$B_GATES_NAME}
+export S6_BOOK=$B_KEY
+mkdir -p "$G"
 heavy() { HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "$1"; }
 for s in "$@"; do
   case $s in

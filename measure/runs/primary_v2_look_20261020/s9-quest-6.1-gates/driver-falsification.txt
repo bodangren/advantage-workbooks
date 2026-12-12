@@ -1,0 +1,24 @@
+== falsification: a book with no build (quest-6.2) must fail with a missing file naming its own folder
+    html = open(os.path.join(L.F, L.BOOK_HTML[1]), encoding='utf-8').read()
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/daniebo/Desktop/print-ready/primary-v2-look/s9-quest-6.2/quest-6.2-a1.print.html'
+exit 1
+== unknown book
+S6_BOOK 'nope' is not in the book table: quest-5, quest-6.1, quest-6.2, adventure-7.1, adventure-7.2, adventure-8.1, adventure-8.2, adventure-8.3, adventure-9.1, adventure-9.2, adventure-9.3
+== grep rule outside the BOOKS table (lines of s6lib.py between 'BOOKS = {' and the closing brace are excluded)
+checks-s6.py 0
+s6-pipeline.sh 0
+s6-manifest.py 0
+make-s6-thai-input.py 0
+s6-checks-run.sh 0
+s6-v12-live.sh 0
+make-s6-look.py 0
+s9-census.py 0 (after the fix)
+s9-blank-table.py 0
+0
+35:# S6_BOOK picks the row; the default is the first row, whose values are the values of the S6 round.
+54:KEY = os.environ.get('S6_BOOK') or next(iter(BOOKS))
+56:    raise SystemExit(f'S6_BOOK {KEY!r} is not in the book table: {", ".join(BOOKS)}')
+bash -n pipeline 0
+bash -n checks-run 0
+bash -n v12 0

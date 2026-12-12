@@ -5,7 +5,7 @@ not come from a lesson package: the front matter, the headers, the step labels, 
 text, and the answer key labels. A string "comes from a package" when it stands inside a string
 of one of the 14 packages or of the 14 project lesson files. Each listed string is marked when it
 holds Thai, and carries the book pages where it prints (a search in the Chrome book PDF).
-It prints counts only and writes the list into ~/.cache/s6-look/.
+It prints counts only and writes the list into the look folder of the book.
 
 Usage: python3 -I -B make-s6-thai-input.py
 """
@@ -18,6 +18,10 @@ from html.parser import HTMLParser
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import s6lib as L  # noqa: E402
+
+
+# The translation page heading is a known line of the template; it is not a new Thai item.
+KNOWN_HEADING = 'Full Article Translation (Thai'
 
 
 def norm(text):
@@ -74,7 +78,7 @@ def main():
     for name in sorted(os.listdir(L.PROJECT)):
         strings_of(json.load(open(os.path.join(L.PROJECT, name), encoding='utf-8')), pool)
     big = '\n'.join(sorted(set(s for s in pool if s)))
-    html = open(os.path.join(L.F, 'quest-5-a1.print.html'), encoding='utf-8').read()
+    html = open(os.path.join(L.F, L.BOOK_HTML[1]), encoding='utf-8').read()
     parser = Collector()
     parser.feed(html)
     flat_pages = [norm(t) for t in L.page_texts(L.BOOK)]
@@ -95,17 +99,18 @@ def main():
             text = head + ':'
             if text in big:
                 continue
-        entry = seen.setdefault(text, {'text': text, 'thai': bool(L.THAI.search(text)), 'count': 0, 'context': context, 'pages': None})
+        entry = seen.setdefault(text, {'text': text, 'thai': bool(L.THAI.search(text)), 'known': text.startswith(KNOWN_HEADING), 'count': 0, 'context': context, 'pages': None})
         entry['count'] += 1
     for entry in seen.values():
         head = entry['text'][:60]
         entry['pages'] = [i + 1 for i, page in enumerate(flat_pages) if head in page][:30]
     items = sorted(seen.values(), key=lambda e: (not e['thai'], e['pages'][0] if e['pages'] else 9999, e['text']))
     out = os.path.join(L.LOOK, 'non-package-strings.json')
-    json.dump({'source': 'quest-5-a1.print.html (rendered book HTML)', 'text_nodes': total, 'in_package': in_package,
-               'not_in_package_unique': len(items), 'thai_unique': sum(1 for e in items if e['thai']), 'strings': items},
+    json.dump({'source': f'{L.BOOK_HTML[1]} (rendered book HTML)', 'text_nodes': total, 'in_package': in_package,
+               'not_in_package_unique': len(items), 'thai_unique': sum(1 for e in items if e['thai']),
+               'thai_other_than_known_heading': sum(1 for e in items if e['thai'] and not e['known']), 'strings': items},
               open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(f'text nodes with letters {total}, from a package {in_package}, not from a package (unique) {len(items)}, with Thai {sum(1 for e in items if e["thai"])}')
+    print(f'text nodes with letters {total}, from a package {in_package}, not from a package (unique) {len(items)}, with Thai {sum(1 for e in items if e["thai"])}, with Thai other than the known heading {sum(1 for e in items if e["thai"] and not e["known"])}')
     print(out)
     return 0
 

@@ -28,9 +28,9 @@ import s6lib as L  # noqa: E402
 S5 = L.S5
 NAMES, STEPS, CLASSIC_ONLY = S5.NAMES, S5.STEPS, S5.CLASSIC_ONLY
 RESULTS = L.GATES
-MANIFEST = os.path.join(L.RUNS, 's6-manifest.txt')
-SCOPE = ['dashboard', ':(exclude)dashboard/__tests__', 'content/primary/quest-5', 'primary/quest-5-a1']
-SERIES, LEVEL = 'Quest 5', 'A1'
+MANIFEST = L.MANIFEST
+SCOPE = L.SCOPE
+SERIES, LEVEL = L.NAME, L.CEFR
 TMP = os.path.expanduser('~/.cache/tmp')
 _CACHE = {}
 
@@ -66,7 +66,7 @@ def lesson_images(number):
 
 def filtered(number):
     """The Thai-filtered package of a lesson."""
-    path = os.path.join(L.FILTERED, 'content/primary/quest-5', f'l{number:02d}.json')
+    path = os.path.join(L.FILTERED, L.PKG_REL, f'l{number:02d}.json')
     with open(path, encoding='utf-8') as handle:
         return json.load(handle)
 
@@ -239,12 +239,12 @@ def check_p6():
     """P6: the 14 filtered packages hold 0 Thai characters; the book HTML stays untracked."""
     total, files = 0, 0
     for number in range(1, 15):
-        path = os.path.join(L.FILTERED, 'content/primary/quest-5', f'l{number:02d}.json')
+        path = os.path.join(L.FILTERED, L.PKG_REL, f'l{number:02d}.json')
         if os.path.isfile(path):
             total += len(S5.THAI.findall(open(path, encoding='utf-8').read()))
             files += 1
     tracked = 0
-    for name in ('quest-5-a1.html', 'quest-5-a1.print.html', 'quest-5-a1.local.html'):
+    for name in L.BOOK_HTML:
         result = subprocess.run(['git', '-C', L.REPO, 'ls-files', '--error-unmatch', os.path.join(L.F, name)], capture_output=True, text=True)
         tracked += 1 if result.returncode == 0 else 0
     lines = [f'P6: filtered files {files}, thai characters {total}', f'P6: book HTML files tracked by git {tracked} of 3 (the Thai files stay outside the repository)']
@@ -253,11 +253,11 @@ def check_p6():
 
 def check_p7():
     """P7: the book body is chibi-quest, and the print copy holds no unpkg tag."""
-    html = open(os.path.join(L.F, 'quest-5-a1.html'), encoding='utf-8').read()
+    html = open(os.path.join(L.F, L.BOOK_HTML[0]), encoding='utf-8').read()
     body = re.search(r'<body[^>]*>', html)
     first = body.group(0) if body else ''
     classic = html.count('look-classic')
-    copy = open(os.path.join(L.F, 'quest-5-a1.print.html'), encoding='utf-8').read()
+    copy = open(os.path.join(L.F, L.BOOK_HTML[1]), encoding='utf-8').read()
     stripped = copy.count('unpkg')
     lines = [f'P7 book: first_body_tag_holds_chibi {"look-chibi-quest" in first}, classic_class_count {classic}, print_copy_unpkg {stripped}']
     return 'look-chibi-quest' in first and classic == 0 and stripped == 0, lines
@@ -276,16 +276,16 @@ def manifest_values():
 
 def manifest_targets():
     """Every file that the manifest names, as (kind, name, path)."""
-    targets = [('delivered', 'book', L.DELIV), ('book', 'quest-5-a1', L.BOOK)]
-    targets += [('html', 'quest-5-a1', os.path.join(L.F, 'quest-5-a1.html')), ('print', 'quest-5-a1', os.path.join(L.F, 'quest-5-a1.print.html')),
-                ('local', 'quest-5-a1', os.path.join(L.F, 'quest-5-a1.local.html'))]
+    targets = [('delivered', 'book', L.DELIV), ('book', L.PROJECT_ID, L.BOOK)]
+    targets += [('html', L.PROJECT_ID, os.path.join(L.F, L.BOOK_HTML[0])), ('print', L.PROJECT_ID, os.path.join(L.F, L.BOOK_HTML[1])),
+                ('local', L.PROJECT_ID, os.path.join(L.F, L.BOOK_HTML[2]))]
     for number, path in enumerate(L.PACKAGES, 1):
         targets.append(('package', f'l{number:02d}', path))
     targets.append(('project', 'project.json', os.path.join(L.PROJECT, 'project.json')))
     for name in sorted(os.listdir(L.PROJECT)):
         if name != 'project.json':
             targets.append(('project', name, os.path.join(L.PROJECT, name)))
-    lessons = os.path.join(L.F, 'lessons', 'Quest-5')
+    lessons = os.path.join(L.F, 'lessons', L.NAME_HYPHEN)
     for name in sorted(os.listdir(lessons)):
         if name.endswith('.pdf') and not name.endswith('-pdfx1a.pdf'):
             targets.append(('lessonpdf', name, os.path.join(lessons, name)))
@@ -309,7 +309,7 @@ def check_p8():
     product = subprocess.run(['git', '-C', L.REPO, 'diff', '--quiet', '--end-of-options', built, now, '--', *SCOPE], capture_output=True, text=True)
     changed = product.returncode != 0
     lines.append(f'P8: manifest git_head {built}, head at check {now}, same_head {now == built}, product_changed_since_manifest {changed}')
-    lines.append('P8: render scope 4 pathspecs (dashboard except its tests; content/primary/quest-5; primary/quest-5-a1)')
+    lines.append(f'P8: render scope 4 pathspecs (dashboard except its tests; {L.PKG_REL}; primary/{L.PROJECT_ID})')
     ok = ok and not changed
     values = manifest_values()
     matched, wrong = 0, []
@@ -331,11 +331,11 @@ def check_p8():
 
 
 def check_p9():
-    """P9: the printer file exists at the delivery path, equals the manifest, and no other Quest 5 interior file sits in the print folder."""
+    """P9: the printer file exists at the delivery path, equals the manifest, and no other interior file of the book sits in the print folder."""
     lines = []
     root = os.path.expanduser('~/Desktop/print-ready')
     exists = os.path.isfile(L.DELIV)
-    name_ok = os.path.basename(L.DELIV) == 'Primary-Advantage-Quest-5_PDFX-1a.pdf'
+    name_ok = os.path.basename(L.DELIV) == f'Primary-Advantage-{L.NAME_HYPHEN}_PDFX-1a.pdf'
     values = manifest_values() if os.path.isfile(MANIFEST) else {}
     same = exists and values.get(('delivered', 'book')) == sha(L.DELIV)
     others = []
@@ -345,9 +345,9 @@ def check_p9():
         dirs[:] = [d for d in dirs if os.path.join(folder, d) != os.path.dirname(L.F) and os.path.join(folder, d) != os.path.join(root, 'primary-v2-look')]
         for n in names:
             low = n.lower()
-            if (n.startswith('Primary-Advantage-Quest-5') or low.startswith('quest-5') or low.startswith('quest5')) and 'cover' not in low and os.path.join(folder, n) != L.DELIV:
+            if (n.startswith(f'Primary-Advantage-{L.NAME_HYPHEN}_') or low.startswith(L.KEY) or low.startswith(L.KEY.replace('-', ''))) and 'cover' not in low and os.path.join(folder, n) != L.DELIV:
                 others.append(os.path.join(folder, n))
-    lines.append(f'P9: delivered file exists {exists}, file name exact {name_ok}, digest equals manifest {same}, other Quest 5 interior files in the print folder {len(others)}')
+    lines.append(f'P9: delivered file exists {exists}, file name exact {name_ok}, digest equals manifest {same}, other {L.NAME} interior files in the print folder {len(others)}')
     for item in others:
         lines.append(f'P9: other file {item}')
     return exists and name_ok and same and not others, lines
@@ -355,24 +355,34 @@ def check_p9():
 
 def check_p10():
     """P10: every book header reads the book name and level, and the PDF title reads the book name."""
-    html = open(os.path.join(L.F, 'quest-5-a1.print.html'), encoding='utf-8').read()
+    html = open(os.path.join(L.F, L.BOOK_HTML[1]), encoding='utf-8').read()
     found = re.findall(r'<div class="workbook-title">([^<]*)</div>', html)
     want = f'Primary Advantage • {SERIES} • {LEVEL}'
     exact = [item for item in found if item.strip() == want]
     doubled = 'Primary Advantage • Primary Advantage' in html
-    quest55 = 'Quest 5 5' in html
+    doubled_name = f'{SERIES} {L.LEVEL_NUMBER}' in html
     title_want = f'Primary Advantage Workbook - {SERIES}'
     titles = []
     for pdf in (L.BOOK, L.DELIV):
         match = re.search(r'^Title:\s+(.+)$', S5.pdfinfo(pdf), re.M)
         titles.append(bool(match) and match.group(1).strip() == title_want)
-    lines = [f'P10 book: workbook_title_divs {len(found)}, exact {len(exact)}, product_name_doubled {doubled}, name_Quest_5_5_present {quest55}, pdf_title_has_book book={titles[0]} delivered={titles[1]}']
-    return len(found) >= 14 and len(exact) == len(found) and not doubled and not quest55 and all(titles), lines
+    label = 'name_' + re.sub(r'[ .]', '_', f'{SERIES} {L.LEVEL_NUMBER}') + '_present'
+    lines = [f'P10 book: workbook_title_divs {len(found)}, exact {len(exact)}, product_name_doubled {doubled}, {label} {doubled_name}, pdf_title_has_book book={titles[0]} delivered={titles[1]}']
+    # The chips: the first page of each lesson prints `Level <levelNumber>` and `CEFR <cefrLevel>` (the sign stays in the text).
+    data = book()
+    level_re = re.compile(re.escape(f'Level {L.LEVEL_NUMBER}') + r'(?![\w.])')
+    cefr_re = re.compile(re.escape(f'CEFR {L.CEFR}') + r'(?![\w.+\-])')
+    chips = 0
+    for number in range(1, L.LESSON_COUNT + 1):
+        first = data['flat'][data['ranges'][number][0] - 1] if number in data['ranges'] else ''
+        chips += 1 if level_re.search(first) and cefr_re.search(first) else 0
+    lines.append(f'P10 chips: lesson start pages with "Level {L.LEVEL_NUMBER}" and "CEFR {L.CEFR}" {chips} of {L.LESSON_COUNT}')
+    return len(found) >= 14 and len(exact) == len(found) and not doubled and not doubled_name and all(titles) and chips == L.LESSON_COUNT, lines
 
 
 def lesson_html_segments():
     """The local book HTML split at the 14 lesson headers: the head part and one part for each lesson."""
-    html = open(os.path.join(L.F, 'quest-5-a1.local.html'), encoding='utf-8').read()
+    html = open(os.path.join(L.F, L.BOOK_HTML[2]), encoding='utf-8').read()
     marks = [m.start() for m in re.finditer(r'class="lesson-header"', html)]
     parts = [html[:marks[0]]] + [html[marks[i]:(marks[i + 1] if i + 1 < len(marks) else len(html))] for i in range(len(marks))]
     return parts
@@ -581,23 +591,68 @@ def step_starts(rows, offset):
     return starts
 
 
-def v09():
-    """S6-V09: the page map of the book, and lesson 1 against the S5 proof page map."""
+def name_pages(texts_part):
+    """The page of the first occurrence of each of the 13 step names, counted from the first page of the part (0 when absent)."""
+    flat_pages = [re.sub(r'\s+', '', t) for t in texts_part]
+    found = {}
+    for step in sorted(STEPS):
+        key = re.sub(r'\s+', '', STEPS[step][0])
+        hits = [i + 1 for i, t in enumerate(flat_pages) if key in t]
+        found[step] = hits[0] if hits else 0
+    return found
+
+
+def v09_map_only():
+    """S9-V09 for a book with no S5 proof: the page map of 14 lessons and 13 steps, and the order rule of P3."""
     data = book()
-    a, b = data['ranges'][1]
-    proof_texts = L.page_texts(L.PROOF_L01)
+    lines = [f'book pages {S5.page_count(L.BOOK)}; no S5 proof exists for {L.NAME}; the page map is the baseline of the book (no absolute page number is pinned)']
+    table = ['lesson\tpages\t' + '\t'.join(f'{STEPS[step][0]}' for step in sorted(STEPS))]
+    ok = len(data['ranges']) == L.LESSON_COUNT
+    bad = []
+    for number in range(1, L.LESSON_COUNT + 1):
+        if number not in data['ranges']:
+            bad.append(f'lesson {number} absent')
+            continue
+        a, b = data['ranges'][number]
+        found = name_pages(data['texts'][a - 1:b])
+        pages = [found[step] for step in sorted(STEPS)]
+        in_order = all(pages) and all(pages[i] <= pages[i + 1] for i in range(len(pages) - 1))
+        if not in_order:
+            bad.append(f'lesson {number} steps out of order or missing {pages}')
+        table.append(f'{number}\t{b - a + 1}\t' + '\t'.join(str(page) for page in pages))
+    ok = ok and not bad
+    lines += ['step start page of each lesson, counted from the first page of the lesson (the step names in S4.1 order):'] + table
+    lines.append(f'steps in S4.1 order and all 13 found in {L.LESSON_COUNT - len(bad)} of {L.LESSON_COUNT} lessons')
+    lines += [f'FAIL {item}' for item in bad]
+    lines.append('RESULT: PASS' if ok else 'RESULT: FAIL')
+    path = os.path.join(L.RUNS, os.path.basename(L.MANIFEST).replace('-manifest.txt', '') + '-page-map.tsv')
+    open(path, 'w', encoding='utf-8').write('\n'.join(table) + '\n')
+    open(os.path.join(RESULTS, 'v09.txt'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    print('\n'.join(lines))
+    print('page map table: ' + path)
+    return 0 if ok else 1
+
+
+def v09():
+    """S6-V09: the page map of the book, and the proof lesson against the S5 proof page map (a book with no proof gets its own map)."""
+    if not L.PROOF:
+        return v09_map_only()
+    data = book()
+    pl = L.PROOF_LESSON
+    a, b = data['ranges'][pl]
+    proof_texts = L.page_texts(L.PROOF)
     proof_ranges = {1: (1, len(proof_texts))}
-    proof_rows = L.step_rows(L.PROOF_L01, proof_texts, proof_ranges)
+    proof_rows = L.step_rows(L.PROOF, proof_texts, proof_ranges)
     book_rows = data['rows'][a - 1:b]
 
     def fmt(row, base):
         begun = ([row['primary']] if row['primary'] and not row['continued'] else []) + list(row['others'])
         return f"{row['page'] - base}\tstarts {' '.join(map(str, begun)) or '-'}\tcontinues {row['continued'] or '-'}\ttranslation {row['translation']}"
 
-    lines = [f'book pages {S5.page_count(L.BOOK)}; lesson 1 part pages {a}-{b} ({b - a + 1} pages); proof pages {len(proof_texts)}',
-             'BOOK map of lesson 1 (page counted from the first page of lesson 1)']
+    lines = [f'book pages {S5.page_count(L.BOOK)}; lesson {pl} part pages {a}-{b} ({b - a + 1} pages); proof pages {len(proof_texts)}',
+             f'BOOK map of lesson {pl} (page counted from the first page of lesson {pl})']
     lines += [fmt(row, a - 1) for row in book_rows]
-    lines.append('PROOF map (quest5-l01.pdf)')
+    lines.append(f'PROOF map ({os.path.basename(L.PROOF)})')
     lines += [fmt(row, 0) for row in proof_rows]
     diff = []
     for index in range(max(len(book_rows), len(proof_rows))):
@@ -615,17 +670,9 @@ def v09():
     # The row heuristic of the S5 driver misses the headers of steps 3, 10, and 12 on both sides (its line
     # join rounds the y of the step number and the name apart). The name map below finds all 13 steps:
     # the page of the first occurrence of each of the 13 names, counted from the first page of the part.
-    def name_pages(texts_part, base):
-        flat_pages = [re.sub(r'\s+', '', t) for t in texts_part]
-        found = {}
-        for step in sorted(STEPS):
-            key = re.sub(r'\s+', '', STEPS[step][0])
-            hits = [i + 1 for i, t in enumerate(flat_pages) if key in t]
-            found[step] = hits[0] if hits else 0
-        return found
-    book_names = name_pages(data['texts'][a - 1:b], 0)
-    proof_names = name_pages(proof_texts, 0)
-    lines.append('name map book  (step: page from the first page of lesson 1) ' + ' '.join(f'{k}:{v}' for k, v in book_names.items()))
+    book_names = name_pages(data['texts'][a - 1:b])
+    proof_names = name_pages(proof_texts)
+    lines.append(f'name map book  (step: page from the first page of lesson {pl}) ' + ' '.join(f'{k}:{v}' for k, v in book_names.items()))
     lines.append('name map proof (step: page from the first page of the proof)  ' + ' '.join(f'{k}:{v}' for k, v in proof_names.items()))
     name_same = book_names == proof_names and all(v > 0 for v in book_names.values()) and len(book_names) == 13
     lines.append(f'name map: steps found {sum(1 for v in book_names.values() if v)} of 13, same_start_pages {name_same}')
@@ -662,7 +709,7 @@ def qr():
             open(raw, 'wb').write(image.tobytes())
             out = subprocess.run(['node', os.path.join(L.P, 'decode-qr.js'), raw, str(image.width), str(image.height)], capture_output=True, text=True)
             payload = out.stdout.strip().splitlines()
-            good = len(payload) >= 1 and all(item == want for item in payload) and want == f'https://primary.reading-advantage.com/b/q5/{number}'
+            good = len(payload) >= 1 and all(item == want for item in payload) and want == f'https://primary.reading-advantage.com/b/{L.QR_KEY}/{number}'
             ok = ok and good
             lines.append(f'QR lesson {number} {tag}: book page {page}, raster 300 dpi {image.width}x{image.height}, decoded {len(payload)}, payload {payload[0] if payload else "none"}, article_url {want}, equal {good}')
             os.remove(prefix + '.png')
@@ -674,14 +721,14 @@ def qr():
     return 0 if ok else 1
 
 
-OLD_ORPHANS = {4: 51, 8: 109, 9: 124, 13: 181, 14: 196}
+OLD_ORPHANS = L.B['orphans']
 
 
 def v15():
     """S6-V15: the fix-round book checks (step 3 header page, hero page, preface sections, keep containers, page count)."""
     lines, ok = [], True
     data = book()
-    lines.append(f'book pages {len(data["texts"])} (recorded, not pinned; the earlier book held 229)')
+    lines.append(f'book pages {len(data["texts"])} (recorded, not pinned' + (f'; the earlier book held {L.B["earlier_pages"]})' if L.B.get('earlier_pages') else ')'))
     lines.append('step 3 header page, hero page, and paragraph 1 page for every lesson')
     for number, (a, b) in data['ranges'].items():
         pages = [p for p in range(a, b + 1) if 'First Reading' in data['flat'][p - 1]]
@@ -694,8 +741,9 @@ def v15():
         former = f', former orphan page {OLD_ORPHANS[number]}' if number in OLD_ORPHANS else ''
         lines.append(f'V15 lesson {number}: pages {a}-{b}, step3_page {",".join(map(str, pages)) or "absent"}, hero_page {hero}, paragraph1_page {para_page}, header_shares_page {shared}{former}')
         ok = ok and shared
-    lines.append('former orphan lessons: ' + '; '.join(f'lesson {n}: old step 3 page {old}' for n, old in OLD_ORPHANS.items()))
-    for name in ('quest-5-a1.html', 'quest-5-a1.print.html', 'quest-5-a1.local.html'):
+    if OLD_ORPHANS:
+        lines.append('former orphan lessons: ' + '; '.join(f'lesson {n}: old step 3 page {old}' for n, old in OLD_ORPHANS.items()))
+    for name in L.BOOK_HTML:
         html = open(os.path.join(L.F, name), encoding='utf-8').read()
         prefaces = len(re.findall(r'<div class="section-preface"', html))
         keeps = len(re.findall(r'<div class="chibi-step3-keep">', html))

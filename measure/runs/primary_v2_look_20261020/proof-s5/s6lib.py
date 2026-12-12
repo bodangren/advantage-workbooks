@@ -14,15 +14,64 @@ import sys
 REPO = '/home/daniebo/Desktop/Workbooks'
 RUNS = os.path.join(REPO, 'measure/runs/primary_v2_look_20261020')
 P = os.path.join(RUNS, 'proof-s5')
-GATES = os.path.join(RUNS, os.environ.get('S6_GATES', 's6-gates'))
-F = os.path.expanduser('~/Desktop/print-ready/primary-v2-look/s6-quest5')
-BOOK = os.path.join(F, 'quest-5-a1.pdf')
-DELIV = os.path.expanduser('~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf')
-PROOF_L01 = os.path.expanduser('~/Desktop/print-ready/primary-v2-look/proof-s5-r11/quest5-l01.pdf')
-LOOK = os.path.expanduser(os.environ.get('S6_LOOK', '~/.cache/s6-look'))
-FILTERED = os.path.expanduser('~/.cache/tmp/s6-thai-filtered')
-PACKAGES = [os.path.join(REPO, 'content/primary/quest-5', f'l{n:02d}.json') for n in range(1, 15)]
-PROJECT = os.path.join(REPO, 'primary/quest-5-a1')
+PRINT_READY = os.path.expanduser('~/Desktop/print-ready')
+
+
+def _row(folder, project, series, level, cefr, qr, proof=None, **extra):
+    """One row of the book table; every value that the table does not name is derived from the folder name."""
+    name = f'{series} {level}'
+    row = {
+        'project': project, 'series': series, 'level': level, 'cefr': cefr, 'qr': qr, 'lessons': 14,
+        'delivery': f'Primary-Advantage-{name.replace(" ", "-")}_PDFX-1a.pdf', 'proof': proof,
+        'work': f'primary-v2-look/s9-{folder}', 'gates': f's9-{folder}-gates', 'manifest': f's9-{folder}-manifest.txt',
+        'look': f'~/.cache/s9-{folder}-look', 'filtered': f'~/.cache/tmp/s9-{folder}-thai-filtered', 'tag': f's9-{folder}',
+        'manifest_prefix': 'S9', 'orphans': {}, 'superseded': '',
+    }
+    row.update(extra)
+    return row
+
+
+# The book table: package folder, project folder, series word, level number, CEFR text, QR key, S5 proof (file, lesson) or None.
+# S6_BOOK picks the row; the default is the first row, whose values are the values of the S6 round.
+BOOKS = {
+    'quest-5': _row(
+        'quest-5', 'quest-5-a1', 'Quest', '5', 'A1', 'q5', ('primary-v2-look/proof-s5-r11/quest5-l01.pdf', 1),
+        work='primary-v2-look/s6-quest5', gates='s6-gates', manifest='s6-manifest.txt', look='~/.cache/s6-look',
+        filtered='~/.cache/tmp/s6-thai-filtered', tag='s6', manifest_prefix='S6',
+        orphans={4: 51, 8: 109, 9: 124, 13: 181, 14: 196}, earlier_pages=229,
+        superseded='superseded_digest 76b2d462 (the 229-page book of run 10677: orphan step 3 headers on 5 pages and the Origins preface; held, never released, replaced by the fix round 1 rebuild)'),
+    'quest-6.1': _row('quest-6.1', 'quest-6.1-a1', 'Quest', '6.1', 'A1+', 'q6-1'),
+    'quest-6.2': _row('quest-6.2', 'quest-6.2-a1', 'Quest', '6.2', 'A1+', 'q6-2'),
+    'adventure-7.1': _row('adventure-7.1', 'adventure-7.1-a2', 'Adventure', '7.1', 'A2-', 'a7-1'),
+    'adventure-7.2': _row('adventure-7.2', 'adventure-7.2-a2', 'Adventure', '7.2', 'A2-', 'a7-2'),
+    'adventure-8.1': _row('adventure-8.1', 'adventure-8.1-a2', 'Adventure', '8.1', 'A2', 'a8-1'),
+    'adventure-8.2': _row('adventure-8.2', 'adventure-8.2-a2', 'Adventure', '8.2', 'A2', 'a8-2'),
+    'adventure-8.3': _row('adventure-8.3', 'adventure-8.3-a2', 'Adventure', '8.3', 'A2', 'a8-3'),
+    'adventure-9.1': _row('adventure-9.1', 'adventure-9.1-a2', 'Adventure', '9.1', 'A2+', 'a9-1'),
+    'adventure-9.2': _row('adventure-9.2', 'adventure-9.2-a2', 'Adventure', '9.2', 'A2+', 'a9-2', ('primary-v2-look/proof-s5-r11/adventure92-l09.pdf', 9)),
+    'adventure-9.3': _row('adventure-9.3', 'adventure-9.3-a2', 'Adventure', '9.3', 'A2+', 'a9-3'),
+}
+KEY = os.environ.get('S6_BOOK') or next(iter(BOOKS))
+if KEY not in BOOKS:
+    raise SystemExit(f'S6_BOOK {KEY!r} is not in the book table: {", ".join(BOOKS)}')
+B = BOOKS[KEY]
+PROJECT_ID, SERIES, LEVEL_NUMBER, CEFR, QR_KEY, LESSON_COUNT = B['project'], B['series'], B['level'], B['cefr'], B['qr'], B['lessons']
+NAME = f'{SERIES} {LEVEL_NUMBER}'
+NAME_HYPHEN = NAME.replace(' ', '-')
+PKG_REL = f'content/primary/{KEY}'
+SCOPE = ['dashboard', ':(exclude)dashboard/__tests__', PKG_REL, f'primary/{PROJECT_ID}']
+GATES = os.path.join(RUNS, os.environ.get('S6_GATES', B['gates']))
+MANIFEST = os.path.join(RUNS, B['manifest'])
+F = os.path.join(PRINT_READY, B['work'])
+BOOK = os.path.join(F, f'{PROJECT_ID}.pdf')
+DELIV = os.path.join(PRINT_READY, B['delivery'])
+PROOF = os.path.join(PRINT_READY, B['proof'][0]) if B['proof'] else None
+PROOF_LESSON = B['proof'][1] if B['proof'] else 0
+LOOK = os.path.expanduser(os.environ.get('S6_LOOK', B['look']))
+FILTERED = os.path.expanduser(B['filtered'])
+PACKAGES = [os.path.join(REPO, PKG_REL, f'l{n:02d}.json') for n in range(1, LESSON_COUNT + 1)]
+PROJECT = os.path.join(REPO, 'primary', PROJECT_ID)
+BOOK_HTML = [f'{PROJECT_ID}.html', f'{PROJECT_ID}.print.html', f'{PROJECT_ID}.local.html']
 
 os.environ.setdefault('S5_ROUND', 's6')
 os.environ.setdefault('S5_FOLDER', F)
@@ -127,3 +176,18 @@ def step_rows(pdf, texts, ranges):
         if found:
             previous = found[-1]
     return rows
+
+
+def shell_lines():
+    """The book values as shell assignments, so the shell scripts read the same table."""
+    import shlex
+    pairs = {
+        'B_KEY': KEY, 'B_PROJECT': PROJECT_ID, 'B_NAME': NAME, 'B_NAME_HYPHEN': NAME_HYPHEN, 'B_QR': QR_KEY, 'B_PKG_REL': PKG_REL,
+        'B_F': F, 'B_DELIV': DELIV, 'B_GATES_NAME': os.path.basename(GATES), 'B_FILTERED': FILTERED, 'B_TAG': B['tag'], 'B_LOOK': LOOK,
+        'B_LESSONS': str(LESSON_COUNT),
+    }
+    return [f'{name}={shlex.quote(value)}' for name, value in pairs.items()]
+
+
+if __name__ == '__main__' and sys.argv[1:] == ['--shell']:
+    print('\n'.join(shell_lines()))
