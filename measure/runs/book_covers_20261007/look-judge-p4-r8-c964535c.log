@@ -1,0 +1,94 @@
+Look judge, track book_covers_20261007, headroom r8 (plan line 260, parent task Head clearance): one logo scale 0.736 for the 11 level 5 to 9 fronts, pre-r5 art.
+Route: claude-agent/sonnet#xhigh. run_id 10505. Report-only. No commit. plan.md not edited. No Thai printed. No spend.
+Audited head: c964535ca7a77b81645ab0131e854ed3787a73f7 (code and assets commit 97b49484). HEAD was c964535c at the start and at the end of the run. role_base_sha: c964535c. phase_base_sha: not given in the brief.
+Handoff: ~/Desktop/handoff/levels-5-9-covers-r8-2026-12-12/. MANIFEST sha256 ea16435c598eb10ade51520e1e3689159da17646274ea17301a89a55c74d343e. sha256sum -c: 32 of 32 OK. The 11 handoff fronts equal assets/ and the git blobs at c964535c. The 9 handoff backs equal assets/.
+Contract applicability: not applicable. The diff holds cover code, cover data, and PNG assets. It has no endpoint, route, or UI flow.
+
+VERDICT: PASS with notes. No blocking finding.
+The head rule holds on 11 of 11. Quest 5 sits on the 40 px floor (N1). The level bar edge sits on the trim with no bleed (N2). The look of the series passes at 0.736.
+
+1. HEAD RULE (front px of 2000; margin = head top minus banner bottom 593.6; my reading error about 1.5 px)
+   Banner bottom, my own measure: the logo rebuilt with PIL from assets/cover-kit/front-frame.png at 0.736. The lowest row at alpha >= 1 is kit row 999 = 593.58. At alpha >= 128 it is row 996 = 591.8.
+   On the real fronts, the difference against the banner-free cut of each wide picture gives 589 to 594. Registration shift (-1,-1), free-area mean difference 1.8 to 2.3 of 255.
+   Per book, strict margin (visible-edge margin in brackets). Green's number follows.
+     Quest 5        40.0 (41.9)   range 39.4 to 40.8   Green 40.8
+     Quest 6.1      83.4 (85.2)                         Green 83.0
+     Quest 6.2     103.2 (105.0)                        Green 103.3
+     Adventure 7.1 184.4 (186.2)                        Green 184.6
+     Adventure 7.2 322.4 (324.2)                        Green 322.1
+     Adventure 8.1 142.4 (144.2)                        Green 142.4
+     Adventure 8.2  84.4 (86.2)                         Green 84.6
+     Adventure 8.3 262.4 (264.2)                        Green 262.7
+     Adventure 9.1  79.0 (80.7)   range 78 to 80        Green 79.9
+     Adventure 9.2 168.9 (170.7)                        Green 169.0
+     Adventure 9.3 275.4 (277.2)                        Green 275.2
+   Quest 5, with care: the highest part is the tip of the boy's cowlick at columns 468 to 470. The luma goes 132 (row 631), 117 (632), 96 (633), 73 (634), 65 (635). The 50% edge is row 632.9 to 633.0. The dark core starts at row 634. Green read 634.4.
+   Against the strict banner bottom, the margin is 39.4 to 40.8, so 40.0 +/- 1.5. Against the visible banner edge, it is 41.2 to 43.0. The rule holds on the visible edge. The strict rule cannot say pass or fail.
+   Adventure 9.1: the highest part is the goggles hat dome. First dark row 673 at column 602, 50% edge 672.4. Margin 79.0, about 0.9 px under Green.
+   Faces: at least 150 px below the banner on all 11 (Quest 5 boy eyes at about row 790). Girls' hair tops are 187 to 461 px below.
+   Staff crystals: at least 200 px below the banner. The closest is the Adventure 8.1 crystal top at about row 824. Its glow rays reach about row 660. No face and no crystal touches the banner.
+
+2. REPAIR DEFECTS: pass
+   9 of 9 wide pictures equal the pre-r5 sha256 values of plan lines 229 to 238, and git 2258b475^. Adventure 7.2 and 9.3 wide pictures equal 4f81ded2.
+   Mirror test (method of look-r6-analyze.py, half resolution): best axis over median is 0.58 to 0.87 on all 9. The best axes sit at the picture edge, where the strip shrinks. The failed r6 pictures gave 0.23 to 0.27 at interior axes.
+   Eye check of all 11 fronts at half scale and head crops at 2x to 5x: no mirror band, fox scar, matte fringe, hard sky line, or outpaint band.
+
+3. LOGO: pass
+   Banner width 101.3 mm (alpha >= 128) against 137.6 mm: ratio 0.7360. Green: 101.6 x 64.6 mm against 138.1 x 87.8 mm.
+   Letter heights, measured on the frame and the fronts: PRIMARY 9.1 mm (64 px), ADVANTAGE (D, V, N) 10.8 mm (76 px). Levels 1 to 4: 12.4 mm and 14.7 mm.
+   The smallest logo letter at print size is PRIMARY at 9.1 mm. Green wrote 11.6 mm (15.7 mm on levels 1 to 4). That figure is too large (N4).
+   The logo is sharp, whole, and unchanged in text, mark, and colour. The banner is 52.6 mm from the left trim and 56.2 mm from the right trim.
+   The PA badge is 5 px (0.7 mm) under the level bar rim at the centre column (N3). It does not touch.
+   Readability at arm's length (0.6 m): PRIMARY subtends 0.87 degrees and ADVANTAGE 1.0 degrees. That is about three times the usual 0.3 degree floor for bold capitals. The contact sheet at 3.51 px/mm next to the printed Quest 4 agrees.
+   To a viewer the logo is 0.736 as wide and 0.54 as large by area. That is acceptable as one series.
+
+4. SERIES: pass with notes
+   The 11 fronts agree with each other at pixel level. Badge top row 144. Level number white rows 40 to 93. Title white bottom row 1872. Card interior: 0 differing px against the pre-r8 fronts.
+   Against Quest 4: the logo is 0.736, the level bar is 5.3 mm higher, and the badge top is 62 px (8.8 mm) higher (N9).
+   Level bar distance to the trim: the outer edge is 0.25 mm (alpha 50% at kit row 3). The dark outline is at front rows 2 to 4 (0.3 to 0.55 mm). The bar plate starts about 1.8 mm inside.
+   Level text: the "LV" and the number are 5.7 mm to 13.3 mm from the top edge. The text is not cut and it is safe.
+   The PDFs have no bleed: MediaBox = BleedBox = TrimBox = 594.96 x 808.08 pt. A cut tolerance of 0.5 to 1 mm can shave the bar outline on some copies. This is N2. I do not count it as blocking. The level text is 5.7 mm inside, the PM design puts the bar on the trim, and the art of all 22 pages already runs to the edge.
+
+5. TITLE AND CARD: pass
+   Card interior and title text: 0 differing px on 11 of 11 against 4f81ded2. The lower strip of Adventure 7.2 and 9.3 differs on about 4.7k px by 2 of 255 at most.
+   The level number moved up 37 to 38 front px (5.3 mm = 15.1 pt). It keeps the baseline and cap height of "LV", as on Quest 4. It sits inside the bar, 140 px or more from the logo.
+   The fronts hold no Thai text. The backs hold it, and the backs are byte-equal to the approved backs.
+
+6. PRINT: pass
+   11 of 11 PDFs: PDF/X-1a:2001, 2 pages, 594.96 x 808.08 pt, one CMYK JPEG 2480 x 3366 at 300 ppi per page. League Spartan Bold and Noto Sans Thai Regular are embedded as CID TrueType. No Type 3.
+   Poppler 80 dpi pages against the PNGs, blurred mean: fronts 6.09 to 6.80 (Adventure 9.1: 8.64), backs 7.46 to 7.92 (9.1: 8.90). Top strip 6.92 to 8.16. Card strip 8.74 to 9.68.
+   The worst blocks are the same logo blocks on all 11. No element is missing or moved. CMYK shift on Adventure 9.1: G -7.0, B -6.2 (N8).
+
+7. BACK COVERS: pass
+   9 restored backs equal git 2258b475^ (9 of 9) and the handoff. Adventure 7.2 and 9.3 backs equal 4f81ded2.
+   Levels 1 to 4 fronts (Origins 1, 2, 3.1, 3.2, Quest 4): not in git diff --name-only 4f81ded2 c964535c. They are byte-identical. frontLogoScale 0.736 is in 11 cover data files and in none of the 6 others.
+
+Blocking: none.
+Nonblocking:
+  N1 [Major] Quest 5 head margin sits on the 40 px floor: 40.0 +/- 1.5 strict, 41.9 on the visible edge. 0.736 is the largest scale that passes. Any 1 px of extra banner height fails Quest 5 first.
+  N2 [Major, print risk] Level bar outer edge 0.25 mm from the trim, PDFs without bleed. The level text is safe at 5.7 mm. The PM confirms the printer's cut tolerance before the print order.
+  N3 [Minor] The PA badge is 0.7 mm under the level bar rim (levels 1 to 4: about 4 mm).
+  N4 [Minor, evidence] Green's logo letter heights are too large. Measured: PRIMARY 9.1 mm, ADVANTAGE 10.8 mm.
+  N5 [Minor, scenery] On Adventure 7.2 the bridge post and flag run up under the banner. On 9.3 one dark bush shape is hard to read. The foxes are partly behind the card on 7.2, 8.3, 9.3. All as in the pictures judged in r1 to r3.
+  N6 [Nit, evidence] Green carried the head tops of 9 books from head-clearance-194a9eb4.json. My crops agree within 1.5 px.
+  N7 [Nit] The lower strip of Adventure 7.2 and 9.3 differs from 4f81ded2 by at most 2 of 255 on 4.7k px.
+  N8 [Nit] CMYK pages are duller than the PNGs on all 11. Adventure 9.1 shifts most.
+  N9 [Design note] The header of level 5 to 9 is tighter than on levels 1 to 4 (logo area 0.54, bar on the trim edge). The step is between level 4 and level 5. Daniel or the PM should see Quest 4 and Quest 5 side by side once.
+
+Commands: git rev-parse; git log c964535c..HEAD; git diff --name-only 4f81ded2 c964535c; git diff 4f81ded2 97b49484 on compose.ts, template.ts, schema.ts; sha256sum -c MANIFEST.txt; sha256 of fronts, wide pictures, backs against assets/, git c964535c, git 2258b475^; one heavy-run (pdfinfo -box, pdffonts, pdfimages -list, pdftoppm -r 80 on 11 PDFs); heavy-run.sh python3 -I look-judge-p4-r8-mirror.py; python3 -I with PIL: look-judge-p4-r8-banner.py, -heads.py, -zoom.py, -tip.py, -montage.py, -logo.py, -series.py, -title.py, -pdfcmp.py, -write.py (same folder).
+Evidence in /home/daniebo/.cache/covers-look-r8/ (banner-measure.json, my-scaled-frame.png, heads/, zoom-*.png, pair-*.png, tops-grid.png, pdf/, sbs-*.png).
+Facts changed: none by this role.
+
+MEASURE_AGENT_RESULT
+run_id: 10505
+role: ux-browser look judge
+status: pass
+track: book_covers_20261007
+phase: Phase 4 headroom r8 (plan line 260, parent task Head clearance), audited head c964535c
+commits: none
+tests_run: no repo tests. sha256sum -c MANIFEST.txt 32 of 32 OK. One heavy-run with pdfinfo, pdffonts, pdfimages -list, pdftoppm -r 80 on 11 PDFs. heavy-run.sh python3 -I look-judge-p4-r8-mirror.py on 9 wide pictures. PIL measures of 11 fronts, the kit frame, and 22 PDF pages.
+files: measure/runs/book_covers_20261007/look-judge-p4-r8-c964535c.json, look-judge-p4-r8-c964535c.log, and 12 scripts look-judge-p4-r8-{banner,heads,zoom,tip,montage,logo,series,title,pdfcmp,mirror,write}.py (scratch in /home/daniebo/.cache/covers-look-r8/)
+plan_updates: none
+known_failures: none blocking. N1 Quest 5 on the 40 px floor, N2 level bar edge on the trim with no bleed, seven smaller notes.
+handoff: Orchestrator commits the artifacts. The head rule, art, logo, series, print, and backs pass at 0.736. PM or Daniel decides two points before the print order: confirm the printer's cut tolerance for the bar edge (N2), and accept Quest 5 on the floor (N1). Line 260 can close on this look. The print order stays with Daniel's spend Task.
+END_MEASURE_AGENT_RESULT
