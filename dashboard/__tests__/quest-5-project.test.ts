@@ -43,11 +43,15 @@ const PRINT_KIT_PATHS = [
   'dashboard/assets/print-fonts',
 ];
 
-/** The print kit files that this round may change (decisions D-S6-3 and D-S6-2). */
+/**
+ * The print kit files that this round may change (decisions D-S6-3 and D-S6-2).
+ * Amendment 1 adds the compile route: it holds the series name that the preface rule needs.
+ */
 const ALLOWED_PRINT_KIT_FILES = [
   'dashboard/lib/document-wrapper/chibi-quest-styles.ts',
   'dashboard/templates/primary_template.html',
   'dashboard/lib/preface-loader.ts',
+  'dashboard/app/api/projects/[projectId]/compile/route.ts',
 ];
 
 /** The Thai block, U+0E00 to U+0E7F. The source holds no Thai character. */

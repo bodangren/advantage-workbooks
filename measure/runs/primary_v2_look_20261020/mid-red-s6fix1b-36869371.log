@@ -1,0 +1,84 @@
+measure red log: primary_v2_look_20261020 phase S6 fix round 1 (Red fixup, row R11)
+run_id: 10696
+role: Red fixup
+track: primary_v2_look_20261020
+phase: S6 fix round 1
+role_base_sha: 36869371856ffc7a0266608225b52783fd844b1c
+phase_base_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+fix_round_base_sha: d23171bac1251fe7654e31962b4123caaba37b4d
+test_file: dashboard/__tests__/quest-5-fix-r1.test.ts (unchanged in this fixup; restored to HEAD)
+changed_row_file: dashboard/__tests__/quest-5-project.test.ts (row R11 only)
+RED_TEST_COMMAND: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/quest-5-fix-r1.test.ts __tests__/quest-5-project.test.ts
+PROJECT_LINT of this fixup: set -o pipefail; cd dashboard && npx eslint __tests__/quest-5-project.test.ts
+PROJECT_CHECKS: set -o pipefail; cd dashboard && npx tsc --noEmit
+TMPDIR: /home/daniebo/.cache/tmp
+Heavy wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+The round keeps the failing-first rule. It is not a gap-closing round.
+
+== Step 1: the discarded duplicate is restored ==
+The working tree held an uncommitted edit of dashboard/__tests__/quest-5-fix-r1.test.ts. A stopped duplicate role made that edit. Its version held no run and no log, so the file is a discarded duplicate. The file was restored from HEAD with the command `git restore -- dashboard/__tests__/quest-5-fix-r1.test.ts`. The file now matches the committed version of commit d710682f273c6cbb8c56cd374bc62adee6250e27.
+Tracked files changed before the restore: dashboard/__tests__/quest-5-fix-r1.test.ts, measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.json, measure/runs/primary_v2_look_20261020/review-b-s5-d2c2304c.log, measure/runs/primary_v2_look_20261020/strategy-s5-8b27c9ea.log, video/storytime-song/scripts/render.mjs.
+Tracked files changed after the restore: the same list without dashboard/__tests__/quest-5-fix-r1.test.ts.
+The other four changed files belong to other sessions. The restore touched one file, and the other four files stay untouched.
+
+== Step 2: the changed row R11 ==
+Row R11 of dashboard/__tests__/quest-5-project.test.ts holds the allowed path set of this round. Amendment 1 of 2026-12-13 gives the set a fourth file. The set holds exactly these four files now:
+  dashboard/lib/document-wrapper/chibi-quest-styles.ts
+  dashboard/templates/primary_template.html
+  dashboard/lib/preface-loader.ts
+  dashboard/app/api/projects/[projectId]/compile/route.ts
+The route sits outside the protected path list of the row, so the row passes on the route change. The mutant M27 stays: the file dashboard/lib/document-wrapper/styles.ts sits under the path dashboard/lib/document-wrapper, it is not in the allowed set, and the row still fails it. The check of the row constants reads: the mutant M27 file gives 1 kit entry, the route under a protected path reads false, and the allowed set size reads 4.
+Rows R01 to R10 and R12 stay as they are. Every row of dashboard/__tests__/quest-5-fix-r1.test.ts stays as it is. No other file changed.
+
+== Red run (the RED_TEST_COMMAND) ==
+Exit code: 1
+Test Files  1 failed | 1 passed (2)
+Tests  5 failed | 17 passed (22)
+Skipped: 0
+Failing rows: R20, R23, R24, R26, R28
+Passing rows: R21, R22, R25, R27, R29, and R01 to R12 of dashboard/__tests__/quest-5-project.test.ts
+The run read MEASURE_PHASE_BASE_SHA=d23171bac1251fe7654e31962b4123caaba37b4d, the fix-round base that row R11 uses.
+The failure reason of each failing row:
+R20 the scoped rule is missing. The rule of the step 3 header declares no break-after.
+R23 lesson 13 holds the step 3 header on page 3, the hero on page 4, and the start of paragraph 1 on page 4. The header is alone on its page.
+R24 the response HTML of the Quest 5 fixture holds 1 preface section. The row expects 0.
+R26 the case case-quest-a1 holds 1 preface section. The row expects 0. The 5 cases before it pass.
+R28 the response HTML of the Quest 5 fixture holds 1 preface section. The row expects 0.
+The 5 failures are the same 5 rows that failed in the first Red run of this round. The restore of the duplicate file changed no outcome.
+
+== Lint and type check ==
+PROJECT_LINT exit 0
+PROJECT_CHECKS exit 0
+Each command ran in its own heavy-run wrapper with TMPDIR=/home/daniebo/.cache/tmp. The two runs took under 5400 s each.
+
+== Thai rule ==
+Thai characters in this log: 0.
+Thai characters in dashboard/__tests__/quest-5-project.test.ts: 0.
+Thai characters in dashboard/__tests__/quest-5-fix-r1.test.ts: 0.
+Thai characters in the run output: 0.
+This fixup read no content package and no Thai file. The fixup never opened primary/quest-5-a1/ and never opened a PDF. Every value in this log is a count, a name, a path, a SHA, or an exit code.
+
+== Plan ==
+Task S6.F1 stays [x]. The plan file changes in no way.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+run_id: 10696
+status: complete
+track: primary_v2_look_20261020
+phase: ## Phase S6: fix round 1
+baseline_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+role_base_sha: 36869371856ffc7a0266608225b52783fd844b1c
+fix_round_base_sha: d23171bac1251fe7654e31962b4123caaba37b4d
+red_kind: failing_first
+commits: measure(red): phase S6 fix round 1 row R11 allows the compile route (track_id: primary_v2_look_20261020) (the 40-character SHA is in the final reply)
+tests_run: RED_TEST_COMMAND exit 1 (22 tests: 5 failed, 17 passed, 0 skipped; the 5 failures are R20, R23, R24, R26, and R28); eslint on __tests__/quest-5-project.test.ts exit 0; PROJECT_CHECKS exit 0
+row_map: R20 to R29 stay in dashboard/__tests__/quest-5-fix-r1.test.ts; the rows R01 to R12 stay in dashboard/__tests__/quest-5-project.test.ts; only row R11 changed
+row_result_map: R20, R23, R24, R26, and R28 fail at HEAD; R21, R22, R25, R27, R29, and the rows R01 to R12 pass at HEAD
+mutant_map: M16 R20; M17 R20; M18 R20; M19 R21; M20 R22; M21 R23; M22 R24; M23 R25; M24 R26; M25 R27; M26 R28; M27 R11
+files_changed: dashboard/__tests__/quest-5-project.test.ts (row R11 only); measure/runs/primary_v2_look_20261020/mid-red-s6fix1b-36869371.log (new); dashboard/__tests__/quest-5-fix-r1.test.ts (restored to HEAD, so the commit holds no change of that file)
+plan_updates: none; task S6.F1 stays [x]
+known_failures: the 5 RED rows R20, R23, R24, R26, and R28 fail as designed at HEAD; the D1 defect (the step 3 header and the QR box alone at the foot of a page) and the D2 defect (the Quest 5 book prints the Origins A1 preface)
+handoff: Green owns S6.F2 and edits only the 4 files of the allowed set of row R11: dashboard/lib/document-wrapper/chibi-quest-styles.ts, dashboard/templates/primary_template.html, dashboard/lib/preface-loader.ts, and dashboard/app/api/projects/[projectId]/compile/route.ts. The keep rule for the step 3 header and the QR box sits under .look-chibi-quest, and no keep rule sits on .article-image-area or on .article-image-box. The loader gains a series rule beside getPrefaceByCefrLevel, which keeps its 9 facts, and the compile route calls the new selection with the CEFR level and the series name. Green shows each mutant M16 to M27 failing its row, then runs GREEN_TEST_COMMAND, PROJECT_LINT, and PROJECT_CHECKS. The rebuild and the gates S6-V01 to S6-V09 and S6-V11 to S6-V15 follow in the build role S6.F3. The delivered file stays held, with no date.
+dispositions: none
+END_MEASURE_AGENT_RESULT
