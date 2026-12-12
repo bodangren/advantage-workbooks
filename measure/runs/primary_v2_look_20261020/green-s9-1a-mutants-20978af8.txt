@@ -1,0 +1,52 @@
+Phase S9 Green A mutant record, Quest 6.1 (track primary_v2_look_20261020)
+run_id: 10753
+role_base_sha: 20978af826daca5978b2090ec0ddc20b3f76a1c2
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Test file: dashboard/__tests__/quest-6.1-project.test.ts (no edit), helper dashboard/__tests__/helpers/book-project-rows.ts (no edit)
+Command per run: CI=true npx vitest run __tests__/quest-6.1-project.test.ts (MEASURE_PHASE_BASE_SHA = phase base), inside the heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp
+Scratch repository: /home/daniebo/.cache/tmp/s9-1a-mut, outside the repository (a shared clone, sparse checkout of primary, dashboard, content/primary/quest-6.1, and the Red log, plus a scratch commit of the Green change). Deleted after the run.
+After each mutant: git checkout and git clean in the scratch copy; git status --short and git diff --stat were both empty ("restored-clean True") every time.
+Every output held 0 Thai characters. The repository itself held no mutant at any time.
+
+BASELINE exit 0 tests [16 passed (16)] failed rows [] thai 0
+M1                                               named S9-R01 exit 1 failed rows S9-R01,S9-R03,S9-R04,S9-R07,S9-R09,S9-R16 [6 failed | 10 passed (16)] thai 0 restored-clean OK
+M2                                               named S9-R02 exit 1 failed rows S9-R02,S9-R05,S9-R06,S9-R07,S9-R08,S9-R09,S9-R14 [7 failed | 9 passed (16)] thai 0 restored-clean OK
+M3                                               named S9-R02 exit 1 failed rows S9-R02,S9-R05,S9-R06,S9-R07,S9-R08,S9-R09,S9-R14 [7 failed | 9 passed (16)] thai 0 restored-clean OK
+M4                                               named S9-R02 exit 1 failed rows S9-R02,S9-R05,S9-R06,S9-R08 [4 failed | 12 passed (16)] thai 0 restored-clean OK
+M5                                               named S9-R03 exit 1 failed rows S9-R03,S9-R04,S9-R09 [3 failed | 13 passed (16)] thai 0 restored-clean OK
+M6                                               named S9-R03 exit 1 failed rows S9-R03,S9-R07 [2 failed | 14 passed (16)] thai 0 restored-clean OK
+M7                                               named S9-R03 exit 1 failed rows S9-R03 [1 failed | 15 passed (16)] thai 0 restored-clean OK
+M8                                               named S9-R04 exit 1 failed rows S9-R03,S9-R04,S9-R09 [3 failed | 13 passed (16)] thai 0 restored-clean OK
+M9                                               named S9-R05 exit 1 failed rows S9-R05,S9-R08 [2 failed | 14 passed (16)] thai 0 restored-clean OK
+M10                                              named S9-R06 exit 1 failed rows S9-R06,S9-R08 [2 failed | 14 passed (16)] thai 0 restored-clean OK
+M11                                              named S9-R07 exit 1 failed rows S9-R05,S9-R07,S9-R08 [3 failed | 13 passed (16)] thai 0 restored-clean OK
+M12                                              named S9-R08 exit 1 failed rows S9-R08 [1 failed | 15 passed (16)] thai 0 restored-clean OK
+M13                                              named S9-R09 exit 1 failed rows S9-R03,S9-R09 [2 failed | 14 passed (16)] thai 0 restored-clean OK
+M14                                              named S9-R10 exit 1 failed rows S9-R10 [1 failed | 15 passed (16)] thai 0 restored-clean OK
+M27                                              named S9-R11 exit 1 failed rows S9-R11 [1 failed | 15 passed (16)] thai 0 restored-clean OK
+M31                                              named S9-R13 exit 1 failed rows S9-R13 [1 failed | 15 passed (16)] thai 0 restored-clean OK
+M38.1 (chibi-quest-styles.ts)                    named S9-R11 exit 1 failed rows S9-R11 [1 failed | 15 passed (16)] thai 0 restored-clean OK
+M38.2 (primary_template.html)                    named S9-R11 exit 1 failed rows S9-R11 [1 failed | 15 passed (16)] thai 0 restored-clean OK
+M38.3 (preface-loader.ts)                        named S9-R11 exit 1 failed rows S9-R11 [1 failed | 15 passed (16)] thai 0 restored-clean OK
+M38.4 (route.ts)                                 named S9-R11 exit 1 failed rows S9-R11 [1 failed | 15 passed (16)] thai 0 restored-clean OK
+M38.5 (read-the-article.html)                    named S9-R11 exit 1 failed rows S9-R11 [1 failed | 15 passed (16)] thai 0 restored-clean OK
+M40                                              named S9-R10 exit 1 failed rows S9-R10 [1 failed | 15 passed (16)] thai 0 restored-clean OK
+M41                                              named S9-R03 exit 1 failed rows S9-R03,S9-R09 [2 failed | 14 passed (16)] thai 0 restored-clean OK
+M42                                              named S9-R05 exit 1 failed rows S9-R05,S9-R08 [2 failed | 14 passed (16)] thai 0 restored-clean OK
+M43                                              named S9-R09 exit 1 failed rows S9-R03,S9-R09 [2 failed | 14 passed (16)] thai 0 restored-clean OK
+M45                                              named S9-R13 exit 1 failed rows S9-R13 [1 failed | 15 passed (16)] thai 0 restored-clean OK
+M46                                              named S9-R13 exit 1 failed rows S9-R13 [1 failed | 15 passed (16)] thai 0 restored-clean OK
+M47                                              named S9-R14 exit 1 failed rows S9-R08,S9-R14 [2 failed | 14 passed (16)] thai 0 restored-clean OK
+M48                                              named S9-R15 exit 1 failed rows S9-R15 [1 failed | 15 passed (16)] thai 0 restored-clean OK
+M49                                              named S9-R16 exit 1 failed rows S9-R03,S9-R09,S9-R16 [3 failed | 13 passed (16)] thai 0 restored-clean OK
+M44 baseline (base = scratch commit holding an S9 folder of another book) exit 0 [16 passed (16)] failed []
+M44 edit a file of another S9 book               named S9-R10 exit 1 failed rows S9-R10 [1 failed | 15 passed (16)] thai 0 restored-clean OK
+ALL OK
+
+Notes
+- A mutant is proven when the run exits 1 and the named row is in the failed list. A row that also fails next to the named row is a side effect of the same mutation (for example M1 also removes the data of R03, R04, R07, R09, R16).
+- M44 needs a base in which the folder of another S9 book already exists. The scratch copy committed primary/quest-6.2-a1/project.json, used that commit as MEASURE_PHASE_BASE_SHA (baseline 16 passed), then edited the file: R10 part (c) fails.
+- M10 and M38 changed files of the scratch copy only (a package, and the five kit files in turn).
+- Mutants proven by the Red role in its own sweep and repeated here: M1, M2, M5, M6, M8, M9, M10, M11, M12, M13, M14, M27, M31, M40, M47, M48, M49.
+- Mutants shown first by this role: M3, M4, M7, M38 (five runs), M41, M42, M43, M44, M45, M46.
+Result: 31 of 31 mutant runs fail their named row (M1 to M14, M27, M31, M38 five runs, M40 to M49).

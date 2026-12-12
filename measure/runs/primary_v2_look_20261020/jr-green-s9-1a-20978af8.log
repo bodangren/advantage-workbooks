@@ -1,0 +1,91 @@
+measure green log: primary_v2_look_20261020 phase S9 Green A (Quest 6.1, project and print book key)
+run_id: 10753
+role: Green A
+task: S9.1 (Quest 6.1)
+role_base_sha: 20978af826daca5978b2090ec0ddc20b3f76a1c2
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Red model family: deepseek. Green route: claude-agent/sonnet. No coder subagent.
+Red commit inside phase_base_sha..HEAD: 0ff46c00 (measure(red): phase S9 Quest 6.1 project tests)
+Test files (immutable): dashboard/__tests__/quest-6.1-project.test.ts, dashboard/__tests__/helpers/book-project-rows.ts
+TMPDIR: /home/daniebo/.cache/tmp
+Wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+
+== Thai rule ==
+The generated lesson files hold Thai text, because the packages hold it. This role read no package or lesson text
+except the English lesson_title and article_url fields, through a script that asserts 0 Thai characters in the title.
+Every test, lint, and type-check output read here held 0 Thai characters. No file written by this role holds a Thai
+character except the generated lesson files (data copied from the packages).
+
+== Generator (one run per lesson, 14 runs, each exit 0) ==
+cd dashboard && npx tsx scripts/build-workbook-json.ts ../content/primary/quest-6.1/l<nn>.json --media-base '/api/files?root=content&path=' --out <scratch>/l<nn>.json
+The 14 outputs went to a scratch folder outside the repository. A script copied each to
+primary/quest-6.1-a1/<nn>-<lesson_title> _workbook.json (the naming of primary/quest-5-a1). No generated file was edited by hand.
+Each lesson article_url was asserted equal to https://primary.reading-advantage.com/b/q6-1/<n> before the copy.
+project.json (5 keys, the key set of primary/quest-5-a1/project.json): seriesName Quest, levelNumber "6.1", cefrLevel "A1+",
+type primary, look chibi-quest.
+File names: 01-Our Class Timetable, 02-The Box on the Doorstep, 03-The Canteen Menu, 04-Coach Matt Calls, 05-The Way to Green Hill,
+06-The Lunch Box Swap, 07-Where Is Pat?, 08-My Packing List, 09-The Runaway Rice Cake, 10-Pip Hides the Shoes, 11-Who Am I?,
+12-Swimming Pool Times, 13-Where Is the Sun?, 14-The Sports Morning Notice (each followed by " _workbook.json").
+
+== Registry ==
+dashboard/lib/print/book-lessons.ts: one line added after quest-5: 'quest-6.1': { project: 'quest-6.1-a1' },
+No print kit file, template, style, loader, route, or other registry line changed.
+
+== GREEN_TEST_COMMAND (Quest 6.1 and Quest 5) ==
+MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a
+set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/quest-6.1-project.test.ts __tests__/quest-5-project.test.ts
+Exit 0. Test Files 2 passed (2). Tests 28 passed (28): Quest 6.1 16 of 16, Quest 5 12 of 12. 0 skipped.
+
+== PROJECT_LINT ==
+set -o pipefail; cd dashboard && npx eslint lib/print/book-lessons.ts __tests__/quest-6.1-project.test.ts __tests__/helpers/book-project-rows.ts __tests__/quest-5-project.test.ts --no-error-on-unmatched-pattern
+Exit 0.
+
+== PROJECT_CHECKS (type check, whole dashboard) ==
+Command: the strategy PROJECT_CHECKS, inside the heavy wrapper.
+Exit 0.
+
+== Print book regression tests (one run, 21 files) ==
+Files: print-export, print-lesson-pdf, workbook-look, preface-loader, section-order-regression, adversarial-s8-default-look,
+default-look-guards, default-look-new-editions, chibi-quest-hero-row-type, chibi-quest-hero-row.adversarial, chibi-quest-kit,
+chibi-quest-page-flow, chibi-quest-picture-keep, chibi-quest-picture-keep.adversarial, chibi-quest-print-floor.adversarial,
+chibi-quest-print-sizes, chibi-quest-step-names, chibi-quest-step-names.adversarial, quest-5-fix-r1, quest-5-project, quest-6.1-project.
+Run A (MEASURE_PHASE_BASE_SHA = S9 base): exit 1. Test Files 1 failed | 20 passed (21). Tests 1 failed | 222 passed (223).
+The one failure: quest-5-fix-r1 R30 "the chibi hash re-pin changes only the 5 chibi-quest entries". R30 compares the hash fixture
+against MEASURE_PHASE_BASE_SHA and demands 5 changed keys when a base is set. The S6 re-pin lies before the S9 base, and S9 changes
+no hash fixture, so the diff against the S9 base has 0 changed keys. This is a base dependency of the S6 test, not a Green defect.
+The S9 part says R30 passes for S9 runs; with the S9 base it does not. Handoff note for the orchestrator.
+Run B: quest-5-fix-r1 alone, MEASURE_PHASE_BASE_SHA unset: exit 0, 12 of 12 passed.
+Run C: quest-5-fix-r1 alone, MEASURE_PHASE_BASE_SHA = S6 phase base 981eba3a: exit 0, 12 of 12 passed.
+The other 20 files passed under the S9 base.
+
+== Mutants ==
+Record: measure/runs/primary_v2_look_20261020/green-s9-1a-mutants-20978af8.txt
+Scratch repository outside the repo. 31 of 31 runs (M1 to M14, M27, M31, M38 five runs, M40 to M49) fail their named row, with exit 1.
+Each restore left git status and git diff --stat empty. The repository held no mutant.
+
+== Not in this step ==
+No book PDF, no PDF/X file, no lesson PDF, no network call, no database call, no spend. Gates S9-V01 to S9-V15 and the driver (S9.0b)
+belong to the later build role. The S9.1 task stays [~].
+
+== Files in the implementation commit ==
+primary/quest-6.1-a1/project.json (new)
+primary/quest-6.1-a1/01-... to 14-... _workbook.json (new, 14 files)
+dashboard/lib/print/book-lessons.ts (one line)
+measure/runs/primary_v2_look_20261020/green-s9-1a-mutants-20978af8.txt (new)
+measure/runs/primary_v2_look_20261020/jr-green-s9-1a-20978af8.log (new)
+
+MEASURE_AGENT_RESULT
+run_id: 10753
+role: measure-jr-green
+status: complete
+track: primary_v2_look_20261020
+phase: S9
+task: S9.1 (Quest 6.1), Green A
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: 20978af826daca5978b2090ec0ddc20b3f76a1c2
+tests_run: GREEN_TEST_COMMAND exit 0 (Quest 6.1 16 passed, Quest 5 12 passed, 0 skipped); PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; regression run 222 of 223 passed under the S9 base (quest-5-fix-r1 R30 base dependency, passes with base unset or S6 base); 31 of 31 mutant runs fail their named row
+files_changed: primary/quest-6.1-a1/ (15 files, new); dashboard/lib/print/book-lessons.ts (one line); the mutant record and this log
+plan_updates: none; S9.1 stays [~]
+known_failures: quest-5-fix-r1 R30 fails when MEASURE_PHASE_BASE_SHA is the S9 base (see above); not a regression of this change
+handoff: the build role runs S9.0b (driver) and gates S9-V01 to S9-V09 and S9-V11 to S9-V15 for Quest 6.1. The orchestrator decides how quest-5-fix-r1 R30 runs in the S9 gates (base unset or S6 base), because PROJECT_TESTS with the S9 base fails R30.
+END_MEASURE_AGENT_RESULT
