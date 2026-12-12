@@ -134,9 +134,9 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## In Progress
 
-- [~] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Created: 2026-10-07)*
+- [b] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Created: 2026-10-07)*
   *Link: [./tracks/book_covers_20261007/](./tracks/book_covers_20261007/)*
-  *Status: shelved, not done (PM 2026-11-29)*
+  *Status: all tasks closed; headroom r8 look judge PASS (c964535c, 46ce6b7b); the print order waits for Daniel's spend Task d1VjR2RpZXZnY1RLV0tRNw (deferred:spend)*
   *Reopened 2026-11-28 14:40 (PM): Forge delivered the 11 pictures; build the covers*
   *reopen on a new cover method from the PM*
 
