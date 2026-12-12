@@ -79,8 +79,10 @@ body.look-chibi-quest {
 .look-chibi-quest .workbook-title { color: var(--cq-ink-soft); font-size: 11px; font-weight: 500; }
 .look-chibi-quest .lesson-number { color: var(--cq-gold-text); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
 .look-chibi-quest .lesson-title { color: var(--cq-ink); font-weight: 700; }
-.look-chibi-quest .badge { display: inline-block; background: var(--cq-wood); color: var(--cq-on-wood); border: 2px solid var(--cq-wood-dark); border-radius: 999px; padding: 1px 10px; font-size: 11px; font-weight: 600; }
+.look-chibi-quest .badge { display: inline-block; background: var(--cq-wood); color: var(--cq-on-wood); border: 2px solid var(--cq-wood-dark); border-radius: 999px; padding: 1px 10px; font-size: 11px; font-weight: 600; white-space: nowrap; }
 .look-chibi-quest .badge-cefr { background: var(--cq-gold); color: var(--cq-ink); border-color: var(--cq-gold-dark); }
+/* The badge row keeps its natural width: a long lesson title must not squeeze a badge into two lines. */
+.look-chibi-quest .level-badges { flex-shrink: 0; }
 
 /* The step header: the gold medal with the number, the wood sign with two rivets, and the time chip. */
 .look-chibi-quest div.section-header { background: #ffffff !important; border: 0 !important; border-radius: 0; padding: 0; margin-top: 4mm; margin-bottom: 14px; gap: 10px; font-size: 14px; }
