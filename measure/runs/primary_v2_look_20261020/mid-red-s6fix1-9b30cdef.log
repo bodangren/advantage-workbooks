@@ -54,6 +54,11 @@ R28 the response HTML of the Quest 5 fixture holds 1 preface section. The row ex
 PROJECT_LINT exit 0
 PROJECT_CHECKS exit 0
 
+== Red run 3 (the RED_TEST_COMMAND, run by the mid-red role gate with this final log in place) ==
+Exit code: 1 (the gate expects a failure, because the RED rows fail at HEAD)
+The gate printed: PASS: mid-red gate passed
+The gate ran the command with MEASURE_PHASE_BASE_SHA=d23171bac1251fe7654e31962b4123caaba37b4d and TMPDIR=/tmp, through the heavy wrapper.
+
 == Row to test name map ==
 describe: S6 fix round 1 (phase S6, track primary_v2_look_20261020)
 R20: R20: the chibi-quest CSS keeps the step 3 header and the QR box with the content that follows
