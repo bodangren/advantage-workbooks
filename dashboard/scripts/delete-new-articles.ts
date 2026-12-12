@@ -20,8 +20,10 @@ import type { Runner } from '../lib/inject/gcloud';
  *
  * It refuses a target that a lesson package uses (`db.new.articleId`,
  * `meta.replaces`, `db.legacy.articleId`, `meta.printed.articleId`), a published
- * article, an article with a dependent row, an article at another level, and a
- * delete rule that is not CASCADE. The URL comes from an environment variable
+ * article, an article with a dependent row, an article that a student answer
+ * names, an article at another level, and any outside table that links a
+ * target class (any delete rule). It refuses a target file with no groups and
+ * a group with no keep id. The URL comes from an environment variable
  * and is read through `scripts/db/proxy-url.js`; it is never printed.
  */
 
@@ -62,6 +64,21 @@ const BACKUP_PROJECT = 'reading-advantage';
 
 /** The four child classes the script deletes. The `articles` row is never a target. */
 const TARGET_CLASSES = ['multiple_choice_questions', 'short_answer_questions', 'long_answer_questions', 'sentencs_and_words_for_flashcard'] as const;
+
+/** The UUID shape of a package article id. The compare uses lowercase. */
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * The refusal text for a bad approval id, or undefined when the id is usable.
+ * A blank id or an id shaped like a flag cannot name Daniel's Task.
+ * @param value The approval id of the CLI or of the database function.
+ * @returns The refusal text, or undefined when the id is usable.
+ */
+function approvalRefusal(value: string | undefined): string | undefined {
+    if (value === undefined || value.trim() === '') return `--apply needs --approval-ref <Task id>: name Daniel's deletion Task`;
+    if (value.startsWith('--')) return `refused: --approval-ref looks like a flag (${value}): name Daniel's deletion Task id`;
+    return undefined;
+}
 
 /** The result of the pure argument parser of the CLI. */
 export type DeleteArgs =
@@ -171,12 +188,29 @@ function isInsideRepo(dir: string): boolean {
 /** Every article of the target file except the kept one of each group. */
 function readTargets(targetsFile: string): Target[] {
     const data = JSON.parse(fs.readFileSync(targetsFile, 'utf8')) as {
-        groups?: { level: number; keep: string; articles?: { id: string }[] }[];
+        groups?: { level: number; keep?: unknown; articles?: { id?: unknown }[] }[];
     };
+    if (!Array.isArray(data.groups) || data.groups.length === 0) {
+        throw new Error(`refused: the target file names no groups: ${targetsFile}`);
+    }
     const out: Target[] = [];
-    for (const group of data.groups ?? []) {
-        for (const article of group.articles ?? []) {
-            if (article.id !== group.keep) out.push({ legacyId: article.id, level: group.level });
+    for (const group of data.groups) {
+        if (group === null || typeof group !== 'object') {
+            throw new Error(`refused: a group of the target file is not an object: ${targetsFile}`);
+        }
+        const keep = (group as { keep?: unknown }).keep;
+        if (typeof keep !== 'string' || keep.trim() === '') {
+            throw new Error(`refused: a group of the target file names no keep id: ${targetsFile}`);
+        }
+        const ids = new Set<string>();
+        for (const article of ((group as { articles?: { id?: unknown }[] }).articles ?? [])) {
+            if (article !== null && typeof article === 'object' && typeof (article as { id?: unknown }).id === 'string') {
+                ids.add((article as { id: string }).id);
+            }
+        }
+        if (!ids.has(keep)) throw new Error(`refused: the keep id stands outside its group: ${keep}`);
+        for (const id of ids) {
+            if (id !== keep) out.push({ legacyId: id, level: (group as { level: number }).level });
         }
     }
     return out;
@@ -205,7 +239,10 @@ function packageIds(packagesDir: string): { uuids: Set<string>; legacy: Set<stri
     for (const file of files) {
         const pkg = JSON.parse(fs.readFileSync(file, 'utf8')) as RawPackage;
         const uuid = pkg?.db?.new?.articleId;
-        if (typeof uuid === 'string' && uuid !== '') uuids.add(uuid);
+        if (typeof uuid === 'string' && uuid !== '') {
+            if (!UUID_PATTERN.test(uuid)) throw new Error(`refused: a package names a malformed article id: ${file}`);
+            uuids.add(uuid.toLowerCase());
+        }
         for (const id of [pkg?.meta?.replaces, pkg?.db?.legacy?.articleId, pkg?.meta?.printed?.articleId]) {
             if (typeof id === 'string' && id !== '') legacy.add(id);
         }
@@ -255,6 +292,64 @@ async function dependentTables(client: Queryable): Promise<{ table: string; colu
     return [...found.entries()].map(([table, column]) => ({ table, column }));
 }
 
+/** The count of dependent rows of each article, keyed by article uuid. */
+async function dependentHits(client: Queryable, uuids: string[]): Promise<Map<string, Record<string, number>>> {
+    const out = new Map<string, Record<string, number>>();
+    for (const uuid of uuids) out.set(uuid, {});
+    for (const dep of await dependentTables(client)) {
+        const { rows } = await client.query(
+            `SELECT ${quote(dep.column)} AS id, count(*)::int AS c FROM ${quote(dep.table)} WHERE ${quote(dep.column)} = ANY($1::uuid[]) GROUP BY ${quote(dep.column)}`,
+            [uuids.length ? uuids : ['00000000-0000-0000-0000-000000000000']],
+        );
+        for (const row of rows as { id: string; c: number }[]) {
+            const slot = out.get(String(row.id));
+            if (slot !== undefined) slot[dep.table] = row.c;
+        }
+    }
+    return out;
+}
+
+/** The question rows of a set of articles: lowercase question id to article uuid. */
+async function questionIdsOf(client: Queryable, uuids: string[]): Promise<Map<string, string>> {
+    const out = new Map<string, string>();
+    if (!uuids.length) return out;
+    for (const cls of TARGET_CLASSES) {
+        const { rows } = await client.query(`SELECT "id", "article_id" FROM ${quote(cls)} WHERE "article_id" = ANY($1::uuid[])`, [uuids]);
+        for (const row of rows as { id: string; article_id: string }[]) out.set(String(row.id).toLowerCase(), String(row.article_id));
+    }
+    return out;
+}
+
+/** True when the student answer table exists. The rehearsal always has it. */
+async function hasStudentAnswers(client: Queryable): Promise<boolean> {
+    const { rows } = await client.query(`SELECT to_regclass('public.student_answers') AS name`);
+    return (rows as { name: string | null }[])[0]?.name !== null;
+}
+
+/**
+ * The count of student answers that name a question of each article.
+ * The answer holds the question uuid as text, so the compare is lowercase.
+ */
+async function studentAnswerHits(client: Queryable, questionOf: Map<string, string>): Promise<Map<string, number>> {
+    const out = new Map<string, number>();
+    if (!questionOf.size) return out;
+    if (!(await hasStudentAnswers(client))) return out;
+    const { rows } = await client.query(
+        'SELECT "question_id" AS q, count(*)::int AS c FROM "student_answers" WHERE lower("question_id") = ANY($1::text[]) GROUP BY "question_id"',
+        [[...questionOf.keys()]],
+    );
+    for (const row of rows as { q: string; c: number }[]) {
+        const article = questionOf.get(String(row.q).toLowerCase());
+        if (article !== undefined) out.set(article, (out.get(article) ?? 0) + row.c);
+    }
+    return out;
+}
+
+/** True when an incoming delete rule reaches a table outside the four target classes. */
+function isOutsideRule(table: string): boolean {
+    return !(TARGET_CLASSES as readonly string[]).includes(table);
+}
+
 interface PlannedTarget {
     target: Target;
     uuid?: string;
@@ -275,7 +370,7 @@ async function planTargets(client: Queryable, targets: Target[], used: { uuids: 
             'SELECT legacy_id, new_id FROM "primary_legacy_id_map" WHERE table_name = $1 AND legacy_id = ANY($2::text[])',
             ['article', legacyIds],
         );
-        for (const row of rows as { legacy_id: string; new_id: string }[]) uuidByLegacy.set(row.legacy_id, row.new_id);
+        for (const row of rows as { legacy_id: string; new_id: string }[]) uuidByLegacy.set(row.legacy_id, String(row.new_id).toLowerCase());
     }
     const usedUuids = new Set(used.uuids);
     for (const id of used.legacy) {
@@ -299,19 +394,9 @@ async function planTargets(client: Queryable, targets: Target[], used: { uuids: 
         }
         counts.set(uuid, per);
     }
-    const dependents = new Map<string, Record<string, number>>();
-    for (const uuid of uuids) dependents.set(uuid, {});
-    for (const dep of await dependentTables(client)) {
-        const { rows } = await client.query(
-            `SELECT ${quote(dep.column)} AS id, count(*)::int AS c FROM ${quote(dep.table)} WHERE ${quote(dep.column)} = ANY($1::uuid[]) GROUP BY ${quote(dep.column)}`,
-            [uuids.length ? uuids : ['00000000-0000-0000-0000-000000000000']],
-        );
-        for (const row of rows as { id: string; c: number }[]) {
-            const slot = dependents.get(row.id);
-            if (slot !== undefined) slot[dep.table] = row.c;
-        }
-    }
-    const badRules = (await incomingRules(client, TARGET_CLASSES)).filter((r) => r.rule !== 'CASCADE');
+    const dependents = await dependentHits(client, uuids);
+    const answerHits = await studentAnswerHits(client, await questionIdsOf(client, uuids));
+    const badRules = (await incomingRules(client, TARGET_CLASSES)).filter((r) => isOutsideRule(r.table));
     const planned: PlannedTarget[] = targets.map((target) => {
         const uuid = uuidByLegacy.get(target.legacyId);
         const entry: PlannedTarget = {
@@ -336,14 +421,15 @@ async function planTargets(client: Queryable, targets: Target[], used: { uuids: 
         entry.levelOk = row.level === target.level;
         entry.counts = counts.get(uuid) ?? entry.counts;
         entry.dependents = dependents.get(uuid) ?? {};
-        if (badRules.length) entry.reason = `delete rule is not CASCADE: ${badRules.map((r) => r.table).join(', ')}`;
+        if (badRules.length) entry.reason = `an outside table links a target class: ${badRules.map((r) => `${r.table}.${r.column}=${r.rule}`).join(', ')}`;
         else if (usedUuids.has(uuid)) entry.reason = 'a lesson package uses this article';
         else if (entry.published) entry.reason = 'the article is published';
         else if (Object.keys(entry.dependents).length) {
             entry.reason = `dependent rows: ${Object.entries(entry.dependents)
                 .map(([table, n]) => `${table}=${n}`)
                 .join(', ')}`;
-        } else if (!entry.levelOk) entry.reason = `the article is at another level`;
+        } else if (answerHits.has(uuid)) entry.reason = 'a student answer names a question of this article';
+        else if (!entry.levelOk) entry.reason = `the article is at another level`;
         return entry;
     });
     return { planned, badRules };
@@ -357,7 +443,7 @@ function printPlan(planned: PlannedTarget[], badRules: { table: string; column: 
     if (badRules.length) {
         for (const r of badRules) console.log(`  ${r.table}.${r.column}: ${r.rule}`);
     } else {
-        console.log('  every rule is CASCADE');
+        console.log('  no outside table links the target classes');
     }
     console.log('== Targets');
     for (const p of planned) {
@@ -370,6 +456,43 @@ function printPlan(planned: PlannedTarget[], badRules: { table: string; column: 
 }
 
 /**
+ * Rechecks the allowed targets inside the delete transaction, under the article locks.
+ * The plan is stale after the backup: an article can gain a refusal in between.
+ * @param client The connected client, inside the delete transaction.
+ * @param allowed The targets that the plan allowed.
+ * @returns The late refusal of each article, keyed by article uuid.
+ */
+async function recheckAllowed(client: Queryable, allowed: PlannedTarget[]): Promise<Map<string, string>> {
+    const late = new Map<string, string>();
+    const ids = allowed.map((p) => p.uuid as string);
+    if (!ids.length) return late;
+    const levelOf = new Map(allowed.map((p) => [p.uuid as string, p.target.level]));
+    const { rows } = await client.query('SELECT "id", "level", "is_published" FROM "articles" WHERE "id" = ANY($1::uuid[])', [ids]);
+    const seen = new Set<string>();
+    for (const row of rows as { id: string; level: number | null; is_published: boolean }[]) {
+        seen.add(String(row.id));
+        if (row.is_published === true) late.set(String(row.id), 'the article is published');
+        else if (row.level !== levelOf.get(String(row.id))) late.set(String(row.id), 'the article is at another level');
+    }
+    for (const id of ids) if (!seen.has(id)) late.set(id, `article ${id} not found`);
+    const bad = (await incomingRules(client, TARGET_CLASSES)).filter((r) => isOutsideRule(r.table));
+    if (bad.length) {
+        for (const id of ids) late.set(id, `an outside table links a target class: ${bad.map((r) => `${r.table}.${r.column}=${r.rule}`).join(', ')}`);
+    }
+    const still = ids.filter((id) => !late.has(id));
+    const dependents = await dependentHits(client, still);
+    for (const [id, hits] of dependents) {
+        if (Object.keys(hits).length) {
+            late.set(id, `dependent rows: ${Object.entries(hits).map(([table, n]) => `${table}=${n}`).join(', ')}`);
+        }
+    }
+    const fresh = still.filter((id) => !late.has(id));
+    const answers = await studentAnswerHits(client, await questionIdsOf(client, fresh));
+    for (const id of answers.keys()) late.set(id, 'a student answer names a question of this article');
+    return late;
+}
+
+/**
  * Deletes the child rows of the allowed targets.
  * @param client A connected client of the new database.
  * @param opts The target file, the package folder, and the delete path flags.
@@ -377,8 +500,9 @@ function printPlan(planned: PlannedTarget[], badRules: { table: string; column: 
  */
 export async function deleteNewArticles(client: Queryable, opts: DeleteRunOptions): Promise<DeleteRunResult> {
     const now = opts.now ?? new Date();
-    if (opts.apply && (opts.approvalRef === undefined || opts.approvalRef === '')) {
-        throw new Error('--apply needs --approval-ref <Task id>: name Daniel\'s deletion Task');
+    if (opts.apply) {
+        const refusal = approvalRefusal(opts.approvalRef);
+        if (refusal !== undefined) throw new Error(refusal);
     }
     if (opts.apply && !opts.out) throw new Error('--apply needs --out <folder>: the folder of the copy');
     if (opts.apply && opts.out !== undefined && isInsideRepo(opts.out)) {
@@ -398,7 +522,7 @@ export async function deleteNewArticles(client: Queryable, opts: DeleteRunOption
     }
     const { planned, badRules } = await planTargets(client, targets, used);
     printPlan(planned, badRules);
-    const allowed = planned.filter((p) => p.reason === undefined && p.uuid !== undefined);
+    let allowed = planned.filter((p) => p.reason === undefined && p.uuid !== undefined);
     if (badRules.length || allowed.length === 0) return toResult(planned, 0);
     let backupId: string | undefined;
     if (opts.noBackup !== true) {
@@ -420,8 +544,20 @@ export async function deleteNewArticles(client: Queryable, opts: DeleteRunOption
     await client.query('BEGIN');
     let deleted = 0;
     try {
+        const locked = allowed.map((p) => p.uuid as string);
+        await client.query('SELECT "id" FROM "articles" WHERE "id" = ANY($1::uuid[]) FOR UPDATE', [locked]);
+        for (const [id, reason] of await recheckAllowed(client, allowed)) {
+            const entry = allowed.find((p) => p.uuid === id);
+            if (entry !== undefined) entry.reason = reason;
+        }
+        allowed = allowed.filter((p) => p.reason === undefined);
+        const finalIds = new Set(allowed.map((p) => p.uuid as string));
         for (const cls of TARGET_CLASSES) {
-            const res = (await client.query(`DELETE FROM ${quote(cls)} WHERE "article_id" = ANY($1::uuid[])`, [ids])) as { rows: unknown[]; rowCount?: number | null };
+            const keep = (rows[cls] as { id: string; article_id: string }[])
+                .filter((r) => finalIds.has(String(r.article_id)))
+                .map((r) => r.id);
+            if (!keep.length) continue;
+            const res = (await client.query(`DELETE FROM ${quote(cls)} WHERE "id" = ANY($1::uuid[])`, [keep])) as { rows: unknown[]; rowCount?: number | null };
             deleted += res.rowCount ?? 0;
         }
         await client.query('COMMIT');
@@ -504,9 +640,12 @@ export async function main(argv: string[]): Promise<number> {
         if (parsed.error !== '--help prints the usage') console.error(USAGE);
         return 2;
     }
-    if (parsed.apply && (parsed.approvalRef === undefined || parsed.approvalRef === '')) {
-        console.error("--apply needs --approval-ref <Task id>: name Daniel's deletion Task; refusing");
-        return 1;
+    if (parsed.apply) {
+        const refusal = approvalRefusal(parsed.approvalRef);
+        if (refusal !== undefined) {
+            console.error(`${refusal}; refusing`);
+            return 1;
+        }
     }
     const raw = process.env[parsed.dbEnv];
     if (!raw) {

@@ -1,0 +1,52 @@
+# Jr Green log: primary injector, Phase 10, Green remediation Task 10.4b (rows R1 to R6)
+
+Track: `primary_injector_20261001`. Task: 10.4b (Green remediation). run_id: 10314.
+Phase base sha: `5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c` (immutable).
+Role base sha: `98dc0460d570e2114f3cfb1636546b77eb35a0a6` (the Red remediation commit).
+Date: 2026-12-12.
+
+## What this round writes
+
+One file changes in the script: `dashboard/scripts/delete-new-articles.ts`. It gains the six
+fixes F1 to F6 of review A (`measure/runs/primary_injector_20261001/review-a-p10-5c9d86db.json`).
+One block is added to `measure/tech-debt.md` with the seven nits F7 to F13. The test file
+`dashboard/__tests__/delete-new-articles.test.ts` is not changed. No other script changes.
+
+## The six fixes
+
+- F1: the plan reads the question ids of every target class and refuses an article that a
+  `student_answers.question_id` names (lowercase text compare); both rows stay.
+- F2: the apply transaction locks the article rows (`FOR UPDATE`), rechecks published,
+  level, dependents, link rules, and student answers, and deletes only the exact copied
+  row ids of the articles that stay eligible; a late article keeps its rows.
+- F3: every incoming delete rule from a table outside the four target classes refuses the
+  run, whether the rule is CASCADE or not; intra-class links stay allowed.
+- F4: `approvalRefusal` rejects a blank, whitespace-only, or flag-shaped (`--...`)
+  approval id; `main` refuses before any connection and `deleteNewArticles` throws.
+- F5: `packageIds` validates each `db.new.articleId` against the UUID shape, stores it
+  lowercase, and refuses a malformed nonempty UUID; the map compare is lowercase.
+- F6: `readTargets` throws before any connection when the file has no groups, when a
+  group has no nonempty keep id, or when the keep id stands outside its group.
+
+## Gates
+
+- `GREEN_TEST_COMMAND` (heavy-run): `Test Files 1 passed (1)`, `Tests 18 passed (18)`, 0 skipped.
+- `REGRESSION_TESTS` (heavy-run, 6 files): `Test Files 6 passed (6)`, `Tests 82 passed (82)`.
+- `PROJECT_LINT` (`npx eslint scripts/delete-new-articles.ts __tests__/delete-new-articles.test.ts`): exit 0.
+- `PROJECT_CHECKS` (heavy-run, `tsc --noEmit`): exit 0, no error.
+- Mutants: each single-fix revert on a scratch copy outside the repo fails only its named
+  row R1 to R6 (`Tests 1 failed | 17 skipped (18)`); see
+  `measure/runs/primary_injector_20261001/green-10-4b-mutants-98dc0460.txt`.
+- Scans: 0 Thai characters and 0 `postgres(ql)?://` hits in the script diff.
+
+## Red rerun before the fix
+
+The targeted Red command at the role base exited 1 with `Tests 6 failed | 12 passed (18)`,
+the failures R1 to R6, before any edit.
+
+## Dirty paths that this role preserved
+
+Untracked logs of other tracks, `video/**`, `dashboard/AGENTS.md`, `dashboard/raw.json`,
+`dashboard/l7-counts-pre.out*`, `dashboard/l8-counts-pre.out*` were never staged.
+No database was accessed (PGlite only). No `content/`, `docs/content-plans/data/`,
+shared fixture, or `dashboard/lib/lesson-package/checks.ts` was read.

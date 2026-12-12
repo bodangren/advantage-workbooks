@@ -1,0 +1,26 @@
+# Mutant evidence: primary injector, Phase 10, Green remediation Task 10.4b
+
+Track: `primary_injector_20261001`. Task: 10.4b (Green remediation). run_id: 10314.
+Date: 2026-12-12.
+Fixed script: `dashboard/scripts/delete-new-articles.ts` at role base 98dc0460 plus the Task 10.4b fixes.
+Mutant method: one scratch copy of the fixed script per finding, outside the repository
+at `/tmp/opencode/green10mut/dashboard/scripts/delete-new-articles.ts`. Each copy
+reverts exactly one of the six fixes F1 to F6. The same committed test file
+`dashboard/__tests__/delete-new-articles.test.ts` runs against each copy with a `-t`
+filter for the named row. The scratch copies were never copied into the repository
+and no mutant remains in the repo (`git status` shows only the fixed script modified).
+
+Baseline: the fixed script in the same scratch layout gives
+`Test Files 1 passed (1)`, `Tests 18 passed (18)`.
+
+| Mutant | Reverted fix | Named row | Result |
+| --- | --- | --- | --- |
+| F1 | no student-answer check in the plan and no recheck of student answers | R1 refuses an article whose MCQ a student answer names; the MCQ and the answer stay | `Test Files 1 failed (1)`, `Tests 1 failed \| 17 skipped (18)` |
+| F2 | no lock and no recheck in the apply transaction; deletes by `article_id` again | R2 refuses an article that becomes published between the plan and the delete | `Test Files 1 failed (1)`, `Tests 1 failed \| 17 skipped (18)` |
+| F3 | incoming-rule filter back to `rule !== 'CASCADE'` (CASCADE paths allowed) | R3 refuses a target class that an outside table links with the rule CASCADE; the MCQ and the note stay | `Test Files 1 failed (1)`, `Tests 1 failed \| 17 skipped (18)` |
+| F4 | approval check back to empty-only in `deleteNewArticles` and in `main` | R4 refuses an approval value that is a flag or blank, before any connection | `Test Files 1 failed (1)`, `Tests 1 failed \| 17 skipped (18)` |
+| F5 | no UUID canonicalization and no malformed-UUID refusal in `packageIds` | R5 refuses a package uuid that differs in letter case, and a malformed package uuid | `Test Files 1 failed (1)`, `Tests 1 failed \| 17 skipped (18)` |
+| F6 | `readTargets` trusts the parsed shape again (no keep and no group check) | R6 refuses a manifest whose group has no keep id, and a manifest without groups | `Test Files 1 failed (1)`, `Tests 1 failed \| 17 skipped (18)` |
+
+Each mutant fails exactly its named row and skips the other 17 rows (the `-t`
+filter selects the named row). No other test file runs in this gate.
