@@ -34,16 +34,16 @@ P6: exit 0
 P7: exit 0
   P7 book: first_body_tag_holds_chibi True, classic_class_count 0, print_copy_unpkg 0
 P8: exit 0
-  P8: manifest git_head 4c08c129da3308188bbf863eb575be2fa79987a8, head at check 4c08c129da3308188bbf863eb575be2fa79987a8, same_head True, product_changed_since_manifest False
+  P8: manifest git_head 160dc4535395251a31c0acc3ce3e615cc065eef2, head at check 160dc4535395251a31c0acc3ce3e615cc065eef2, same_head True, product_changed_since_manifest False
   P8: render scope pathspecs (dashboard except its tests and dashboard/lib/print/book-lessons.ts; content/primary/quest-6.2; primary/quest-6.2-a1)
   P8: registry line of quest-6.2 equals the line of the manifest True
   P8: manifest digests matched 56 of 56; entries in the manifest 56
   P8: tracked files edited in the render scope 0
 P9: exit 0
   P9: delivered file exists True, file name exact True, digest equals manifest True, other Quest 6.2 interior files in the print folder 0
-P10: exit 1
+P10: exit 0
   P10 book: workbook_title_divs 14, exact 14, product_name_doubled False, name_Quest_6_2_6_2_present False, pdf_title_has_book book=True delivered=True
-  P10 chips: lesson start pages with "Level <raLevel of the package>" and "CEFR A1+" 13 of 14
+  P10 chips: lesson start pages with "Level <raLevel of the package>" and "CEFR A1+" 14 of 14
 P11: exit 0
   P11 book: lesson header marks 14
   P11 lesson 1: package_pictures 3, html_file_pictures 3, pdf_images 3, missing_srcs 0
@@ -95,7 +95,7 @@ P14: exit 0
 P15: exit 0
   P15 book: headers 93, below_3mm 0, method pixel_300dpi, min_mm 3.89
 P16: exit 0
-  P16 book: text spans 133855, spans_under_8pt 0, smallest_size_pt 8.25, italic_fonts 0
+  P16 book: text spans 133857, spans_under_8pt 0, smallest_size_pt 8.25, italic_fonts 0
 P17: exit 0
   P17 lesson 1: step3_page 7, hero_page 7, same_page True
   P17 lesson 2: step3_page 22, hero_page 22, same_page True
@@ -157,5 +157,5 @@ P20: exit 0
   P20 lesson 13: hero_page 190, paragraph1_page 190, same_page True
   P20 lesson 14: hero_page 206, paragraph1_page 206, same_page True
 
-checks run 20, failures 1
-RESULT: FAIL
+checks run 20, failures 0
+RESULT: PASS

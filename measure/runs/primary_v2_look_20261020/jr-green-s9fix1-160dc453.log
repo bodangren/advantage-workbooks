@@ -1,0 +1,73 @@
+measure green log: primary_v2_look_20261020 phase S9, task S9.2 (Quest 6.2), fix round 1 (the lesson header badge fit)
+run_id: none (the role ran in this session; no metered run was used)
+role: Green (the fix of the kit file, the build of three books, and the gates)
+track: primary_v2_look_20261020
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: 4c08c129da3308188bbf863eb575be2fa79987a8 (the S9.2 Green A head; the first commit of this round)
+Heavy wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>' (one wrapper for each command, never nested).
+TMPDIR: Chrome commands (html, V01, V02, V06, the look inputs, the checks except P16, V15) used TMPDIR=/home/daniebo/.cache/tmp. Ghostscript commands (make-pdfx in V03, V04, V07, and check P16) used TMPDIR=/tmp.
+Thai rule: this session is not Claude. Every file of this round, every log, and every gate output hold 0 Thai characters (counted over the class U+0E00 to U+0E7F). The packages were read only through the Thai-filtered copies. The look judge and the Thai-lines step go to a Claude route.
+Delivery: no print order, no spend, no deploy, no database write, no dated line. The three interior files stay held with no date.
+
+== The defect ==
+The S9.2 Green B build of Quest 6.2 failed the gate P10 with "P10 chips: lesson start pages with "Level <raLevel of the package>" and "CEFR A1+" 13 of 14". Lesson 2, "The Three Goats and the Bridge", printed "Level" over "6" and "CEFR" over "A1+". The word boxes of book page 20 gave the two values a second line below their labels. The lesson header is a flex row. The badge row is a flex item and shrinks with the title, so the badge box becomes narrower than its text and the value drops to the next line. The pages of Quest 5 and of Quest 6.1 hold no wrapped badge.
+
+== The commits of this round ==
+dfee6511 measure(strategy): phase S9 fix round 1 rows R17 and R18
+8a87846b measure(red): phase S9 fix round 1 badge fit test (the new file dashboard/__tests__/chibi-quest-badge-fit.test.ts)
+5604c9b7 measure(red): fix the row R17 assertion (the row says "flex-shrink: 0 or flex: none"; the first assertion demanded both)
+2dd53248 measure(strategy): the pin rows of the S9 fix round 1 (decisions D-S9-6 and D-S9-7)
+d631170d measure(red): update the pin rows R11 and R15 (the shared helper)
+160dc453 measure(green): phase S9 fix round 1 badge fit (dashboard/lib/document-wrapper/chibi-quest-styles.ts)
+
+== The fix (kit file, one file) ==
+dashboard/lib/document-wrapper/chibi-quest-styles.ts: the badge rule gains "white-space: nowrap;", and a new rule ".look-chibi-quest .level-badges { flex-shrink: 0; }" keeps the badge row at its natural width. The rule sits in the chibi-quest block, so the classic print keeps its bytes (row R18).
+The Red run (base 4c08c129, the kit file unchanged): 1 failed (R17), 1 passed (R18), exit 1. The Green run (head 160dc453): 2 passed, exit 0.
+The whole dashboard suite at 160dc453: 273 test files, 4841 tests, 0 failed, exit 0 (the exclude of __tests__/storytime-unit2-sound-stage.test.ts, as the plan gate command says). eslint on the two changed files: exit 0. tsc --noEmit: exit 0.
+The pin rows of the shared helper changed with the kit file: row S9-R11 now holds every other kit file at its bytes and names the badge lines of the one file that the round may change; row S9-R15 holds the helper at two commits. The first full-suite run after the kit change failed on rows S9-R11 of the two book test files only (the row held the whole kit at its bytes). The helper update closed them; the second full-suite run passed.
+
+== (1) Quest 6.2: the rebuild and the gates ==
+commands: S6_BOOK=quest-6.2 bash s6-pipeline.sh html v01 v02 v03 v04 v05 v06 v07; then make-s6-look.py; then S6_BOOK=quest-6.2 bash s6-checks-run.sh manifest checks v09 qr; then checks-s6.py --v15, s9-census.py, s6-v06-v13-recheck.py, and s6-v12-live.sh.
+V01 exit 0 (239 pages); V02 exit 0 (14 of 14 byte-equal); V03 exit 0 (PDF/X-1a:2001, 239 pages, 7 faces); V04 exit 0 ("All checks pass."); V05 exit 0 (7 faces, 0 Type 3); V06 exit 0 (14 lesson PDFs); V07 exit 0 (28 of 28).
+The look inputs: pages 239, tiles 239, sheets 8, lessons 14; the lesson ranges 1:4-19, 2:20-34, 3:35-50, 4:51-65, 5:66-80, 6:81-96, 7:97-111, 8:112-126, 9:127-141, 10:142-156, 11:157-171, 12:172-187, 13:188-202, 14:203-218.
+The manifest: measure/runs/primary_v2_look_20261020/s9-quest-6.2-manifest.txt, git_head 160dc453, 56 digests, delivered digest 8276dc9cbce265cc9e0a86a8225f1983b20793883647072f1276fe4d67da5b39.
+V08 exit 0: checks run 20, failures 0. P8: git_head = head at check, product_changed_since_manifest False, 56 of 56 digests, 0 tracked files edited in the render scope. P10: 14 of 14 exact header strips, "P10 chips: lesson start pages with "Level <raLevel of the package>" and "CEFR A1+" 14 of 14", the PDF title right for the book and the delivered file. P20: 14 of 14 same_page True. P16 exit 0 (Ghostscript).
+V09 exit 0; V11 exit 0 (3 of 3 payloads equal); V12 exit 0 (3 of 3 live reads: 307 to the Thai path, then 200 and the title "Primary Advantage"); V13 pass (the digest of the delivered file equals the digest in the manifest); V14 held; V15 exit 0 (0 prefaces, 14 keep containers, 14 of 14 same page).
+V05 census: 1 non-ASCII, non-Thai character (U+2022 BULLET), 0 new characters against the reference book.
+V06 re-check of the 14 lesson files: A4 size, 0 Type 3, 0 fonts not embedded, the Answer Key on the last page of 14 of 14.
+The print folder: every other held file keeps its digest (diff of the digest list, exit 0). The Quest 5 file stays b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0; the Quest 6.2 cover stays b3cf06b7e9ba313e3fdb6dcb65c9af6b65b88f3b58d76dfb01da7adc60c73912.
+The badge of book page 20 now prints on one line: the crop of the badge area of page 20 shows "Level 6" and "CEFR A1+" in one line each.
+
+== (2) Quest 6.1 and Quest 5: the page images of the judged build ==
+The PDF/X conversion is not byte-deterministic: the same Chrome book PDF gave two digests (1256c1a9... and 8276dc9c... for Quest 6.2). A rebuild of a held file would therefore change its digest for no content reason, so both books were rebuilt outside the held folders.
+The driver gained three env names (proof-s5/s6lib.py): S6_WORK (the work folder), S6_DELIV (the delivered file), S6_MANIFEST (the manifest file). The gates folder and the look folder already had S6_GATES and S6_LOOK.
+Quest 6.1: the rebuild ran in the work folder primary-v2-look/s9-fix1-quest-6.1 and the delivered file primary-v2-look/s9-fix1-delivery/Primary-Advantage-Quest-6.1_PDFX-1a.pdf; the look inputs ran in ~/.cache/s9-fix1-quest-6.1-look. The page images: 238 pages, 238 of 238 byte-equal to the images of the judged build (~/.cache/s9-quest-6.1-look/pages). The judge result of run 930468ac stands.
+Quest 5: the rebuild ran in the work folder primary-v2-look/s9-fix1-quest-5 and the delivered file primary-v2-look/s9-fix1-delivery/Primary-Advantage-Quest-5_PDFX-1a.pdf; the look inputs ran in ~/.cache/s9-fix1-quest-5-look. The page images: 227 pages, 227 of 227 byte-equal to the images of the judged build (~/.cache/s6-look-r2/pages). The judge result of run 10746 stands.
+The two held files keep their bytes: Quest 6.1 e477f55d3c836acac1dbe8c41d4ef9216e41645d1a790a9e600db9a05e46a0fd, Quest 5 b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0.
+The manifests of the two books were rewritten at the new head (gate 4 of the round). The Quest 6.1 manifest changed by the git_head only. The Quest 5 manifest changed by the git_head and the new registry_line; its contact sheet digests are unchanged (the look folder of the judged build, ~/.cache/s6-look-r2, gave them).
+The checks of the two books ran again at the new head: Quest 6.1 checks run 20, failures 0; Quest 5 checks run 20, failures 0. V09 exit 0; V11 exit 0; V12 exit 0 (3 of 3 live reads each); V15 exit 0 (0 prefaces, 14 keep containers, 14 of 14 same page each).
+The first run of the Quest 6.1 checks failed row P4 only, because the run used a gate folder without the v01.txt of the rebuild. The second run passed 20 of 20. The first-run files stay in s9-fix1-quest-6.1-gates/first-run/.
+
+== The gate table of the round ==
+V01 exit 0 (Quest 6.2: 239 pages; Quest 6.1: 238; Quest 5: 227); V02 exit 0 (14 of 14 each); V03 exit 0; V04 exit 0; V05 exit 0 (7 faces, 0 Type 3, 0 new census character); V06 exit 0 (14 each); V07 exit 0 (28 of 28 each); V08 exit 0 (checks run 20, failures 0 each); V09 exit 0; V10 (look judge) runs next, on a Claude route; V11 exit 0; V12 exit 0; V13 pass (each delivered digest equals the digest in the manifest); V14 held; V15 exit 0.
+
+== The files of this role ==
+dashboard/lib/document-wrapper/chibi-quest-styles.ts (the fix).
+measure/runs/primary_v2_look_20261020/proof-s5/s6lib.py (the three env names), proof-s5/s6-v06-v13-recheck.py (the V06 and V13 re-check, new).
+measure/runs/primary_v2_look_20261020/s9-quest-6.2-gates/ (the rebuild and the gates), s9-fix1-quest-6.1-gates/, s9-fix1-quest-5-gates/ (the rebuilds and the gates), s9-quest-6.2-manifest.txt, s9-quest-6.1-manifest.txt, s6-manifest.txt, s9-fix1-page-digests-before.txt, this log.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+run_id: none (in-session role)
+status: complete
+track: primary_v2_look_20261020
+phase: S9 fix round 1
+task: S9.2 (Quest 6.2), the lesson header badge fit
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: 4c08c129da3308188bbf863eb575be2fa79987a8
+tests_run: badge fit test: 2 passed (R17, R18), exit 0; the whole dashboard suite: 273 files, 4841 tests, 0 failed, exit 0; eslint exit 0; tsc --noEmit exit 0; Quest 6.2 P1 to P20: checks run 20, failures 0; V09 0; V11 0; V12 0; V15 0; Quest 6.1: checks run 20, failures 0; 238 of 238 page images equal; Quest 5: checks run 20, failures 0; 227 of 227 page images equal
+files_changed: dashboard/lib/document-wrapper/chibi-quest-styles.ts; proof-s5/s6lib.py; proof-s5/s6-v06-v13-recheck.py; the gate folders of the three books; the three manifests; this log
+plan_updates: the S9.2 task line gets the fix round and the gate results; the look judge and the Thai-lines step follow
+known_failures: none
+handoff: the look judge (S9-V10) reads ~/.cache/s9-quest-6.2-look/ (239 pages, 8 sheets) on a Claude route. The Quest 6.2 interior file stays held, no date, sha256 8276dc9cbce265cc9e0a86a8225f1983b20793883647072f1276fe4d67da5b39, 239 pages. The Quest 6.1 and the Quest 5 files keep their bytes. The kit commit 160dc453 goes to the monorepo session through the PM. Facts changed: none.
+END_MEASURE_AGENT_RESULT
