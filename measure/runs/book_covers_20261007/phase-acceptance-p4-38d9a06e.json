@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "book_covers_20261007",
+  "phase": "Phase 4 (later; separate approval): levels 5–9",
+  "baseline_sha": "38d9a06e362ba88f37a2f3128c7de1aebb85243a",
+  "phase_base_sha": "174e3e2fb83ac374b157a37db5cd82e83879851a",
+  "role_base_sha": "38d9a06e362ba88f37a2f3128c7de1aebb85243a",
+  "audited_head_sha": "38d9a06e362ba88f37a2f3128c7de1aebb85243a",
+  "status": "pass",
+  "summary": "Phase 4 passes at 38d9a06e362ba88f37a2f3128c7de1aebb85243a. Both reviews carry forward through that one runs-only commit. All required gates passed. The print order remains deferred.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1: Quest 5 sits on the 40 px floor. The checker reports 40.8 px. Review C reports a 40.0 px midpoint, a 39.1 to 40.8 px strict range, and a 40.9 to 42.6 px visible-edge range.",
+    "N2: The level bar is 0.25 mm from the trim. The PDFs have no bleed. The PM must confirm the printer's cut tolerance before the print order.",
+    "N3: Review A F1, F2 and final acceptance N5 remain. The suite lacks a direct scale geometry test. A scale of 0.0001 passes the schema but rounds the resized width to zero.",
+    "N4: Review A F3 and final acceptance N6 remain. The checker accepts an empty book list. This audit independently required the exact 11 book IDs and bound the measurements to the delivered files.",
+    "N5: Review A F6 to F9 remain. The old print-ready folder and the r8 README can mislead. The early-level record reports five scratch rebuilds, not five committed fronts. A missing cover data file silently defaults the front scale to 1.",
+    "N6: Review A F10 is fixed. F11 and F12 remain: no separate test strategy, and the raw phase-base range includes other tracks. The plan gives the gate commands and identifies c49b74eb as the checkpoint.",
+    "N7: The plan retains superseded history: earlier pending look and re-render work, option A, estimates of 0.737 and 11.6 mm, and older line references. The registry retains the historical reopen note. The current records identify r8 and the deferred print order.",
+    "N8: Spec R7 still names Daniel's PNG approval before PDF creation. Plan.md:186–187 records the PM's substitution of a look judge. Daniel's print order remains deferred.",
+    "N9: Review A F4 and F5 are the trim and Quest 5 risks in N1 and N2. The checkpoint also noted that the R15 test does not catch other Storytime track IDs."
+  ],
+  "evidence": [
+    "HEAD and role base resolve to 38d9a06e362ba88f37a2f3128c7de1aebb85243a. The phase base is an ancestor and matches the phase heading. All 35 top-level completed tasks end with valid ancestor SHAs.",
+    "F1 withdrawn: Review A passed at 9ee54ea3. Plan.md:272–273 records the Review B and adversarial waivers and the Review C and UX re-review.",
+    "F2 withdrawn: the Claude look judge passed as Review C and UX at 9ee54ea3. The only allowed carry-forward commit is 38d9a06e. All ten paths it changes are under measure/runs/.",
+    "Both round-2 JSON results bind to 9ee54ea361ad90614f9dc650c4186cfd4eb639f0 and have zero blockers. The scoped diff SHA-256 is 1b594659a028c9dd648280117f2861f88d23a23d3ee3748f25ca8713499b4d4d at c964535c, e4f97b5d, 9ee54ea3 and 38d9a06e.",
+    "Vitest passed 31 of 31 files and 620 of 620 tests in 550.66 s, including all 52 QR tests. Exit 0 matches Green's run at 97b49484.",
+    "The earlier /tmp run at 9edf87ff passed 28 files and 605 tests and failed 3 files and 15 tests. That run recorded quota and Ghostscript errors. The required cache-TMPDIR run passed, so no retry ran.",
+    "The earlier accepted checkpoint records failing-first copy and title tests, 12 caught mutants, and a byte-for-byte rebuild. The QR Red at 25c8b5a2 records 34 failures and 18 passes before d40cb491.",
+    "Four committed early-level fronts match 97b49484^ byte for byte. Origins 1 has no committed front at either end. All five actual scratch before-and-after fronts also match.",
+    "Nine wide PNGs match the old SHA-256 values on plan.md:231–239 and the blobs in 2258b475^. The other two wide PNGs match 97b49484^. The audited and on-disk assets match.",
+    "A recursive filter dropped th keys and strings with Thai characters. Exactly 11 of 17 JSON files have frontLogoScale, all at 0.736. All other sanitized fields match 5e809e17. Outputs contain zero Thai characters.",
+    "The checker exits 0 on 11 books and 33 heads. All 11 recorded front and wide hashes match the delivered files. I used the same-HEAD Claude result for visual evidence and plan.md:108 and 126–130 for Thai approval evidence.",
+    "Handoff manifest: 32 of 32 pass, SHA-256 ea16435c598eb10ade51520e1e3689159da17646274ea17301a89a55c74d343e. All 11 fronts and 9 bundled backs equal assets/. Both unbundled backs equal the pre-r8 bytes.",
+    "The round-2 look judge's 11 front, 11 wide, and 11 PDF hashes match all 33 files on disk.",
+    "PDF/X: exit 0 for each of the 11 files. The wrapper printed a warning for the display-only basename expansion. All 11 checker calls named the files and reported success.",
+    "The 11 PDFs have 2 pages at 594.96 x 808.08 pt. MediaBox equals BleedBox and TrimBox. The previous final acceptance decoded the QR on the same manifest-bound PDFs; this run independently checked their hashes.",
+    "Plan.md:259 and measure/tracks.md:139 agree on the r8 handoff and deferred spend Task QW5LZGtvVFZGalFhVW5VSQ. The 9.1 mm and Quest 5 point estimates match the cited first look. The second look reports the corresponding ranges.",
+    "A5: the current cover, type, lint and PDF/X runs passed. The live title test measured at least 15.7 CSS px across 16 books. The cited historical logs agree with their plan entries. The plan records the failed earlier final acceptance separately.",
+    "A3: the changed contract asserts the exact error list, and the QR test asserts exact target counts and file existence. A4 and A7: no framework marker check or banned-term filter changed. A6: the changed registry makes no unresolved-to-resolved claim for this track.",
+    "The project records Phases 1 to 3 as legacy in plan.md:270. This run checks Phase 4 only. The picker deviation in the brief uses an approved non-Claude route, outside r8 Green's family."
+  ],
+  "commands": [
+    "git rev-parse HEAD and supplied bases; git merge-base --is-ancestor; git diff --name-only 9ee54ea3..38d9a06e; git diff-tree and rev-list; Python checks of both result identities and 35 trailing SHAs.",
+    "git diff 174e3e2f..38d9a06e; git log by track; git diff and SHA-256 for c49b74eb through the four reviewed endpoints; inspect frontPage, scaleFrameLogo and paintLineQr callers.",
+    "One heavy-run with TMPDIR=/home/daniebo/.cache/tmp: cd dashboard && CI=true npx vitest run cover covers quest-cover storytime-print-covers __tests__/covers-qr-link.test.ts (exit 0; 31 files, 620 tests; no retry).",
+    "Heavy-run: cd dashboard && npx tsc --noEmit (exit 0).",
+    "Heavy-run: cd dashboard && npx eslint lib/covers/*.ts scripts/covers/*.ts (exit 0).",
+    "Python: SHA-256 of committed and working-tree PNGs, scratch PNGs, original wides, sanitized cover data, checker inputs and handoff files. sha256sum --check --strict MANIFEST.txt (32 of 32).",
+    "python3 -I measure/runs/book_covers_20261007/head-clearance-check.py measure/runs/book_covers_20261007/head-clearance-r8-97b49484.json (exit 0, 11 of 11).",
+    "One heavy-run with TMPDIR=/tmp: npx tsx scripts/print/make-pdfx.ts <file> --check for every r8 handoff PDF (exit 0, 11 of 11). pdfinfo -box (11 of 11).",
+    "Measure role-gate --role phase-acceptance: PASS with the plan heading that keeps [phase_base_sha: 174e3e2f] and omits the checkpoint marker. Both other heading forms failed phase lookup only."
+  ],
+  "changed_files": [
+    "measure/runs/book_covers_20261007/phase-acceptance-p4-38d9a06e.json",
+    "measure/runs/book_covers_20261007/phase-acceptance-p4-38d9a06e.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The head checker passed all 11 books, the restored art hashes matched, and the prior-level fronts stayed byte-identical."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The QR Red failed 34 assertions before Green, and the full cover gate passes; Review A F1 still lacks direct scale geometry coverage."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The r8 commit changes only the cover code, data, and assets, but the declared phase base also spans other tracks."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Both review results bind to 9ee54ea3, the 32-entry manifest passed, and the live cover command exited 0 with 620 tests passed."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "The product diff SHA-256, exact 11 scales, and head-check exit 0 reproduce the Review A evidence."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 5,
+      "evidence": "The 11 manifest-bound PDFs and the 11 front hashes match the reviewed files, and pdfinfo confirms no bleed."
+    }
+  ]
+}
