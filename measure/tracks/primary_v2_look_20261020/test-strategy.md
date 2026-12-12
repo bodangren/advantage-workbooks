@@ -1533,3 +1533,11 @@ The fix keeps the badge row at its natural width in the chibi-quest look. The ro
 D-S9-4 (the fix now): the defect is fixed before the next book is built. A later fix would rebuild all ten books. The cost is the rebuild of Quest 5 and of Quest 6.1, whose pages do not change.
 
 D-S9-5 (the scope): one kit file changes: `dashboard/lib/document-wrapper/chibi-quest-styles.ts`. The classic golden stays byte-identical. No other kit file changes. The file `dashboard/lib/print/book-lessons.ts` does not change.
+
+### The pin rows of the shared helper
+
+Row S9-R11 of `dashboard/__tests__/helpers/book-project-rows.ts` held the whole print kit at its bytes from the close of phase S6. The fix round 1 changes one kit file, so the row now holds every other kit file at its bytes and names the badge lines of the one file that the round may change. Row S9-R15 held the helper at one commit. The helper now has a second commit, the one that updated rows R11 and R15, so the row holds the helper at two commits.
+
+D-S9-6 (the pin rows): the fix round 1 updates the two pin rows of the shared helper in one commit. The commit changes no expectation of a RED row. Row R17 of the new badge test file still fails at the base and still passes at the Green head.
+
+D-S9-7 (the kit file): the row names the badge lines, so a later round that changes another kit rule fails the row and needs a new decision. The row allows no change to the template, to the preface loader, to the compile route, and to the article partial.
