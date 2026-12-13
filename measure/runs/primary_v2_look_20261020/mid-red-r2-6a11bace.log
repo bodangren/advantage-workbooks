@@ -1,0 +1,157 @@
+# Red log: task S9.F4, second remediation run (Review A r2 findings R2-A1 and R2-A2)
+
+Track: primary_v2_look_20261020. Phase S9: Interiors of the other 10 Primary books.
+Task: S9.F4, the remediation of Review A of the fix round 3.
+Role: Red (tests only). Route: deepseek/deepseek-flash#high. Run id 10913.
+Repo: /home/daniebo/Desktop/Workbooks.
+role_base_sha: 6a11bacefb7bc35736dfccb0fd1e9885aeca63c5 (the head at my start; it resolves).
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a (it resolves).
+fix3_base_sha: 5b34a77222c84aec8b553869f7095ab28d6a91b3 (it resolves).
+
+Input: review-a-s9fix3-r2-6a11bace.json, blocking findings R2-A1 and R2-A2. R2-A3 is Green's.
+I read no file under content/primary/ or primary/, and no built HTML or PDF text. This log holds 0 Thai.
+
+## The rows before and after
+
+### R34 (dashboard/__tests__/chibi-quest-step3-group.test.ts)
+
+Before: the row listed the folder and kept every file whose name started with `mid-red-s9f4-` and
+ended with `.log`. It required at least one such file. It did not read `mid-red-s9-f3-5b34a772.log`
+at all. An empty `mid-red-s9f4-unrelated.log` stood in for the named S9.F4 log. The row passed in
+both weak situations.
+
+After: `REQUIRED_RED_LOGS` names two files by their exact paths:
+`measure/runs/primary_v2_look_20261020/mid-red-s9-f3-5b34a772.log` and
+`measure/runs/primary_v2_look_20261020/mid-red-s9f4-69f2de69.log`.
+`assertR34Files` reads them with the four test files. It throws a clear message when a file is
+absent (`required file is missing or unreadable: <name>`) or when a required log is empty
+(`the required Red log is empty: <name>`). No glob and no other name can satisfy the row.
+The four test files stay required, and a missing `chibi-quest-score-box.test.ts` still fails.
+The negative rows call the real callback with a fake reader:
+- R34a: each named log absent fails.
+- R34e: each named log empty fails.
+- R34s: the R31 repair log and an empty `mid-red-s9f4-unrelated.log` are present, but the named
+  S9.F4 log is absent, so the row fails.
+- R34t: each of the four test files absent fails, the score box test included.
+
+### S9-R11 (dashboard/__tests__/helpers/book-project-rows.ts)
+
+Before: the row checked the exact selector list only. Then it applied the hero property check only
+when the whole rule identity equalled one of the two exact hero selectors. A rule whose selector
+list held `.look-chibi-quest .chibi-hero-row` plus `.look-chibi-quest .section-toc h2.section-header`
+and `display: none` passed, because both parts were allowed selectors and the identity was not an
+exact hero selector. The same `display: none` on the hero selector alone failed.
+
+After: the new exported function `changedKitRuleViolation(selector, properties)` gives one verdict
+for a rule. It first applies the exact-selector list. Then, when any part of the selector list is
+one of the two exact hero selectors, it applies the hero break-property restriction to the whole
+rule: every changed declaration must be `break-inside` or `page-break-inside`. S9-R11 calls this
+function. The guard file `dashboard/__tests__/s9-kit-guard.test.ts` holds the grouped mutant as a
+negative fixture: the grouped hero plus table of contents selector with `display: none` fails; the
+same list without a hero selector keeps its old verdict; a hero selector alone with its two break
+properties passes.
+
+### The helper commit limit (S9-R15)
+
+The helper had 5 commits. My edit is the sixth commit of the helper. I raised the limit from 5 to 6
+and named the sixth commit (R2-A2) in the comment, as the previous run did for the fifth.
+
+## Commands and exit codes
+
+All vitest and tsc runs use the heavy wrapper. Environment: TMPDIR=/home/daniebo/.cache/tmp,
+HEAVY_MIN_AVAIL_MB=1500, HEAVY_PREFLIGHT_WAIT_S=5400. tsc also uses HEAVY_PRIORITY=p1. No command
+was killed and no run exit 75.
+
+| # | Command (in dashboard/) | Result |
+|---|---|---|
+| 1 | `npx vitest run __tests__/chibi-quest-step3-group.test.ts __tests__/s9-kit-guard.test.ts __tests__/chibi-quest-score-box.test.ts` at the role base | exit 0; 3 files, 42 passed |
+| 2 | `MEASURE_PHASE_BASE_SHA=eec618ea npx vitest run __tests__/quest-6.1-project.test.ts __tests__/quest-5-fix-r1.test.ts` at the role base | exit 0; 2 files, 28 passed |
+| 3 | command 1 at cb5b062c (after the test commit) | exit 0; 3 files, 46 passed |
+| 4 | command 2 at cb5b062c | exit 0; 2 files, 28 passed |
+| 5 | `npx eslint __tests__/chibi-quest-step3-group.test.ts __tests__/s9-kit-guard.test.ts __tests__/helpers/book-project-rows.ts --no-error-on-unmatched-pattern` | exit 0 |
+| 6 | `npx tsc --noEmit` | exit 0 |
+
+Command 4 gives exit 0 only after the helper commit, because S9-R15 rejects an uncommitted helper
+edit and a seventh commit. Before the commit the same command gave exit 1 on S9-R15 only.
+
+## Scratch proof outside the repository
+
+Scratch worktree: /tmp/claude-1001/-home-daniebo-Desktop-Workbooks/02117062-4fc6-406a-a8b2-d2afb8cd0c55/scratchpad/wt-r2
+A sparse checkout at 6a11bace. dashboard/node_modules is a symlink to the real one. The paths are
+dashboard, content/primary/adventure-9.3, content/primary/quest-6.1, content/primary/quest-5,
+content/primary/origins-3.2, primary, and measure/runs/primary_v2_look_20261020.
+
+| Case | Tree | Command | Result |
+|---|---|---|---|
+| OLD R34, S9.F3 log absent | wt-r2 at 6a11bace, old test file | `npx vitest run __tests__/chibi-quest-step3-group.test.ts -t R34` | exit 0; 3 passed, 10 skipped. The old row never read the S9.F3 log. |
+| OLD R34, named S9.F4 log replaced by an empty `mid-red-s9f4-unrelated.log` | wt-r2, old test file | same | exit 0; 3 passed, 10 skipped. The empty substitute satisfied the prefix filter. |
+| OLD S9-R11, grouped hero selector with display:none | wt-r2, old helper | `MEASURE_PHASE_BASE_SHA=eec618ea npx vitest run __tests__/quest-6.1-project.test.ts -t S9-R11` | exit 0; 1 passed, 15 skipped. |
+| NEW R34, correct state (both logs present) | wt-r2, new test file | `npx vitest run __tests__/chibi-quest-step3-group.test.ts -t R34` | exit 0; 5 passed, 10 skipped. |
+| M95: delete `mid-red-s9-f3-5b34a772.log` | wt-r2, new test file | `npx vitest run __tests__/chibi-quest-step3-group.test.ts -t 'R34: the test files'` | exit 1; 1 failed. `Error: required file is missing or unreadable: mid-red-s9-f3-5b34a772.log` |
+| M96: delete `mid-red-s9f4-69f2de69.log`, add an empty `mid-red-s9f4-unrelated.log` | wt-r2, new test file | same | exit 1; 1 failed. `Error: required file is missing or unreadable: mid-red-s9f4-69f2de69.log` |
+| M97: add `.look-chibi-quest .chibi-hero-row` to the `.look-chibi-quest .section-toc h2.section-header` rule with `display: none` | wt-r2, new helper | `MEASURE_PHASE_BASE_SHA=eec618ea npx vitest run __tests__/quest-6.1-project.test.ts -t S9-R11` | exit 1; 1 failed. `AssertionError: Changed kit rule: .look-chibi-quest .chibi-hero-row, .look-chibi-quest .section-toc h2.section-header: expected 'property (rule) is not allowed on the…' to be null` |
+
+M97 applies the mutant to the kit CSS of the scratch copy only. The real kit file is not touched.
+After each mutant the tree was restored with `git checkout --`.
+
+The main repository at cb5b062c is the real repository state of case (c): commands 3 and 4 pass.
+
+## Files changed
+
+- dashboard/__tests__/chibi-quest-step3-group.test.ts (row R34 and its negative rows R34a, R34e,
+  R34s, R34t).
+- dashboard/__tests__/helpers/book-project-rows.ts (the new `changedKitRuleViolation`, row S9-R11,
+  and the S9-R15 limit).
+- dashboard/__tests__/s9-kit-guard.test.ts (the grouped mutant fixtures).
+- This log.
+
+No production file, template, kit file, hash fixture, proof tool, or driver was changed.
+No plan marker was flipped.
+
+## Thai count
+
+- This log: 0 characters in U+0E00 to U+0E7F.
+- The two required Red logs: 0 characters in U+0E00 to U+0E7F (count only).
+- The three changed dashboard files: 0 characters.
+- No file under content/primary/ or primary/ was read. The fixtures are English and synthetic.
+
+MEASURE_AGENT_RESULT
+role: red
+run_id: 10913
+track: primary_v2_look_20261020
+phase: Phase S9: Interiors of the other 10 Primary books
+task: S9.F4
+role_base_sha: 6a11bacefb7bc35736dfccb0fd1e9885aeca63c5
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+fix3_base_sha: 5b34a77222c84aec8b553869f7095ab28d6a91b3
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+red_kind: repair
+head_before: 6a11bacefb7bc35736dfccb0fd1e9885aeca63c5
+head_after: cb5b062c8b2709426943a9f10147b31b5676d22e
+commits: cb5b062c8b2709426943a9f10147b31b5676d22e (rows R34 and S9-R11); the log commit is reported in the final reply
+rows_before:
+  R34: the prefix `mid-red-s9f4-` and at least one matching log; the S9.F3 log not read; an empty substitute passed
+  S9-R11: the exact-selector list only; the hero property restriction skipped for a grouped selector list
+rows_after:
+  R34: the exact files mid-red-s9-f3-5b34a772.log and mid-red-s9f4-69f2de69.log, non-empty; absent or empty fails; a log of another name does not satisfy
+  S9-R11: the hero break-property restriction applies to the whole rule when any part of the selector list is an exact hero selector
+tests:
+  targeted at the role base: exit 0, 42 passed
+  targeted at cb5b062c: exit 0, 46 passed
+  quest-6.1 and quest-5-fix-r1 at the role base: exit 0, 28 passed
+  quest-6.1 and quest-5-fix-r1 at cb5b062c: exit 0, 28 passed
+  eslint: exit 0
+  tsc: exit 0
+files:
+  dashboard/__tests__/chibi-quest-step3-group.test.ts
+  dashboard/__tests__/helpers/book-project-rows.ts
+  dashboard/__tests__/s9-kit-guard.test.ts
+  measure/runs/primary_v2_look_20261020/mid-red-r2-6a11bace.log
+red_evidence: the old rows passed the weak situations in the scratch copy at 6a11bace (exit 0); the new rows fail M95, M96 and M97 (exit 1) and pass on the real repository state (exit 0)
+mutants:
+  M95 delete mid-red-s9-f3-5b34a772.log: R34 failed (exit 1)
+  M96 empty mid-red-s9f4-unrelated.log in place of mid-red-s9f4-69f2de69.log: R34 failed (exit 1)
+  M97 grouped hero row plus section-toc selector with display:none: S9-R11 failed (exit 1)
+helper_commit_limit: raised from 5 to 6 for the sixth helper commit (R2-A2)
+thai_count: 0
+remaining_failures: none. This is a repair of weak rows and the rows are green on the product, so no mid-red role gate ran, as the orchestrator ordered.
