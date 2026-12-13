@@ -1,0 +1,269 @@
+run_id: 11074
+route: openai/gpt-6.3-astra#high
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+role_base_sha: 94a5a00c6a000e3599c0f27755753647d1513e32
+audited_head_sha: 94a5a00c6a000e3599c0f27755753647d1513e32
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+head_match_at_start: yes
+head_match_at_guard_run: yes
+phase_commits: 49
+phase_files: 32
+science_records: 22
+parallel_math_paths: 10
+later_head: 05d22d5556017804dbbe9a3801fd806d31536af3
+later_math_paths: 2
+later_science_paths: 0
+verdict: fail
+blocking_findings: 8
+nonblocking_findings: 1
+product_findings: 0
+retry_recommendation: retry_implementation
+review_rounds: 1
+
+TASK_SHA
+plan_path: measure/tracks/science_p4_book1_20261213/plan.md
+tasks_complete: 28
+tasks_with_terminal_sha: 27
+terminal_sha_commit_track_id_ancestor: 27
+terminal_sha_task_artifact_commit: 26
+tasks_active: 1
+active_line: 236
+publication_line: 241
+publication_task: [b] deferred:public Task R2hqbW5pYmI1YUxKRU52Sw
+F1: blocking cause=record plan.md:153 terminal_sha=missing plan.md:155 log_sha=plan_only
+phase1_base_original: 8dc3e4298e68fe932c4245be3d619bdf28899deb
+phase1_base_corrected: e65022c224bcf15ca2e0461245432b8c38f2b0de
+snapshot_log_cited: 93c30ba4fc6bb5eeca482c4f7b69b5114828bbc6
+snapshot_log_actual: 8c5e5cd917ad97df07bc85b8fd8c1396e63ef692
+snapshot_log_actual_is_cited_parent: yes
+tracked_run_files: 48
+tracked_logs: 30
+untracked_spec_review_logs: 2
+run_id_echoes: 33/33
+run_ids: 10978 10984 10986 10991 10999 11003 11005 11006 11008 11012 11025 11027 11028 11030 11033 11034 11036 11038 11043 11046 11049 11051 11053 11054 11055 11056 11058 11061 11063 11065 11066 11072 11073
+
+VERIFY_LABELS
+F2: blocking cause=record phase2-verification.log:10,17,21 phase3-base.log:8,10,13 phase_base_sha_equals_base_head=yes literal_equal=0/2
+phase1_base: 54c507be1d09ec31aadf4415d8353211a08b3462
+phase2_base: d8a1885da7228afe2ce9b0c306b8be0031c4830d
+phase2_base_head: 0adb3f7c984a85534877cd0b07ab7a18ca681cf5
+phase3_base_head: 0e799eb2fd8d7cb604ebc0c9e4a40875a9a31534
+heading_parent_matches_phase_base: 2/2
+stop-rule-record.log:10 track_base_sha: d8a1885da7228afe2ce9b0c306b8be0031c4830d
+expected_track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+guard_verify_labels_phase1_exit: 0
+phase1_labels_required: 36
+phase1_labels_missing: 0
+phase1_labels_conflicting: 0
+phase1_labels_pattern_failed: 0
+phase2-verification.log:977-982 labels_required=159 missing=0 conflicting=0 pattern_failed=0 removed_label_control=fail
+phase2_real_folder_controls: moved_line_exit=1 renamed_file_shape_exit=1 removed_last_file_shape_exit=1 expected_last=7 packages_found_after_removal=6
+phase2_log_copy_hits: 0
+phase2_log_copy_whole_hits: 0
+phase2_current_pdf_hash_matches: 7/7
+phase2_review_paths: review-content-p2.json review-content-p2-r2.json
+
+PROJECT_TESTS
+phase1-base.log:19-24 full_run_sha=67b4f8378ff1ed1f6c477fe48e414056af72a2d6 tests_exit=0 test_files_total=289 tests_total=5145 tests_failed_files=0
+phase1_verification_dashboard_delta: 0
+phase2_base_dashboard_delta: 0
+phase2_verification_dashboard_delta: 0
+phase3_base_dashboard_delta: 0
+phase1_phase2_tsc_exit: 0 0
+phase1_phase2_lint_exit: 1 1
+phase1_phase2_lint_list_matches: 6/6 6/6
+dashboard_files_changed_since_phase1_full_run: 2
+science_product_delta: 0
+math_paths: dashboard/__tests__/math-lesson-grade.test.ts dashboard/lib/workbook-schema.ts
+math_schema_commit: 60c91eedc298f76491dff80e756a7034b7da1c28
+math_schema_label: MathLessonSchema.grade
+math_full_run_source: measure/runs/math_p4_book1_20261213/green-grade.log:95-111
+full_run_sha: 97c9d915ab0396b74aa3319d61de3bae247dd7e0
+dashboard_files_changed_since_full_run: 0
+dashboard_tree_at_full_run_and_audited_head: a5ea4ad1798c0a69e702c72fb39672c81f6b5d88
+tests_exit: 0
+test_files_total: 290
+tests_total: 5170
+tests_failed_files: 0
+tests_source: cited_run
+repo_graph_stats_files: 526
+repo_graph_schema_imports: 19
+repo_graph_fresh: no
+repo_graph_MathLessonSchema_nodes: 0
+git_grep_MathLessonSchema_files: 4
+git_grep_MathLessonSchema_science_callers: 0
+repo_graph_checkpoint: no-report-warranted stale_graph_read_only
+
+NO_CODE_CHANGE_GUARD SCHEMA_DIFF_GUARD EXCEPTION_GUARD EXCEPTION_RECORD
+guard_script: ~/.cache/sci-g4-audit/guards.sh
+science_files_changed: 0
+science_files_expected: 0
+science_files_outside_record: 0
+recorded_commits_not_ancestor: 0
+track_files: 52
+no_code_change_result: pass
+schema_commits_checked: 1
+schema_science_block_changed: 0
+schema_science_block_changed_not_in_record: 0
+schema_block_missing: no
+science_block_lines: 282
+science_block_sha256_base_and_head: 368a124ddb06946c458870ccdbf9428d7eca5ab35f8f58881a64117f17e106ea
+schema_diff_result: pass
+commits_touching_product_not_in_record: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: yes
+recorded_commits_with_extra_paths: 0
+exception_record: empty
+phase_e_ran: no
+openings_used: 0
+exception_guard_result: pass
+guards_controls_script: ~/.cache/sci-g4-audit/guards_controls.sh
+guards_controls_exit: 0
+guards_controls_run: 68
+guards_controls_ok: 68
+guards_controls_failed: none
+negative_controls: missing_folder_exit=1 zero_files_exit=1 zero_track_files_exit=2 two_empty_schema_blocks_exit=1 missing_required_label_exit=1
+
+THAI_GREP RELEASE_LEAK_CHECK
+thai_grep_exit: 1
+thai_grep_output_lines: 0
+thai_grep_control_count: 1
+thai_grep_worktree_exit: 1
+thai_grep_worktree_output_lines: 0
+release_leak_clause1_exit: 1
+release_leak_clause2_exit: 1
+release_leak_memory_scope_exit: 1
+release_leak_head_output_lines: 0
+release_leak_worktree_clause1_exit: 1
+release_leak_worktree_track_memory_exit: 1
+release_leak_worktree_output_lines: 0
+release_leak_control_counts: 10 2 3 6
+release_leak_content_tracked: 0
+git_ls_files_real_paths: 0
+tracked_snapshot_glob_count: 2
+tracked_unrelated_reading_objectives_snapshots: 2
+origin_master_at_check: 94a5a00c6a000e3599c0f27755753647d1513e32
+origin_master_real_path_commits_since_track_base: 0
+handoff_thai_count: not_run non_Claude
+phase1-verification.log handoff_count_lines=2 handoff_files_total=2 handoff_thai_files_nonzero=0
+phase2-verification.log handoff_count_lines=16 handoff_files_total=16 handoff_thai_files_nonzero=0
+fix-round-p3.log handoff_files_counted=30 handoff_thai_count_package_topics_slots=0
+
+STOP_RULE_RECORD
+F3: blocking cause=record lesson-14.log:208-221 END_MEASURE_AGENT_RESULT=missing test-strategy.md:401 status_complete=0/7 stop-rule-record.log:33 count_source=package_check_exit+pdf_exists
+lesson_logs_status_done: 14
+lesson_logs_closed_blocks: 13
+stop-rule.md:3-8 date=2026-12-14 stop_rule_date=2027-01-15 stop_rule_met=yes
+lessons_written_recorded: 7
+lessons_written_by_required_status: 0
+lessons_written_by_package_and_pdf: 7
+lessons_checked: 7
+lessons_content_reviewed: 7
+open_items: 0
+
+INDEPENDENT_VERDICT FRESH_VERDICT
+F4: blocking cause=record review-content-p2.json:2-4 review-content-p2-r2.json:2-4 review-content-p3.json:2-4 brief_distinct_families=0/15
+plan.md:57 distinct_run_ids=15/15
+plan.md:171 expected_role=review-b p2_recorded_role=review-c p2_r2_recorded_role=review-c
+writer_fixer_route: claude-agent/sonnet#high
+reviewer_route: claude-agent/sonnet#xhigh
+review-content-p2.json run_id=11038 pages_read=75 blocking_found=1 blocking_open=1 nonblocking=15
+fix-round-p2.log run_id=11043 fixed=1 changed_lesson=7
+review-content-p2-r2.json run_id=11046 pages_read=10 blocking_open=0
+review-content-p3.json run_id=11066 pages_read=74 blocking_open=0 nonblocking=13
+fix-round-p3.log run_id=11072 fixed=0 package_changes=0
+lesson_7_previous_sha256: 92ace9b53abda3536aaedba10f67cc203bc83f3d91e293d682e0c5ecdb0f914a
+lesson_7_previous_hash_matches: lesson-07.log review-content-p2.json fix-round-p2.log review-content-p2-r2.json
+columns: lesson writer_run_id reviewer_run_id pages slots pdf_sha256_prefix
+01 11025 11038 10 86 96b9e1f786ad
+02 11027 11038 11 86 880c3fc8ef5b
+03 11028 11038 11 86 223e221f0e66
+04 11030 11038 11 86 ab5678d26bcf
+05 11033 11038 11 86 a3c196ddae05
+06 11034 11038 11 86 707a582025dc
+07 11036 11046 10 87 e8590885f0db
+08 11054 11066 10 87 9b165515f1b9
+09 11055 11066 11 89 0e632b2d99a6
+10 11056 11066 11 87 a352ffb3232f
+11 11058 11066 10 87 a752fae9738b
+12 11061 11066 10 87 412e12f48cc0
+13 11063 11066 11 87 257f1b1cb27b
+14 11065 11066 11 88 7d6285716a2c
+full_64_hex_hashes_equal_latest_log: 14/14
+page_rows_equal_pages_listed: 149/149
+rule_9_not_applicable: 14/14
+rule_10_not_applicable: 14/14
+blocking_open: 0
+answers_reviewed: 224/224
+in_memory_look_controls_lessons: 1 7 14
+current_accepted: 3/3
+stale_hash_rejected: 3/3
+writer_as_reviewer_rejected: 3/3
+missing_look_rejected: 3/3
+F9: non-blocking review-content-p2-r2.log:28,91 review-content-p2-r2.json look-check-lesson-7.md:14 changed_pages=none expected_integer=0 equal_page_hashes=10/10 destination=measure/tech-debt.md
+
+HYGIENE MEMORY_LIMITS
+F5: blocking cause=record fix-round-p2.log:163 old_package_scratch_copy=retained scratch_copy_removed=not_applicable expected=yes review-content-p2-r2.log:56 cleanup_evidence=missing
+staged_paths_outside_task_label_missing: phase1-base.log phase2-base.log phase3-base.log audit-scripts.log snapshot.log preflight.log stop-rule-record.log
+project-memory.log memory_lines_before=50,50 memory_lines_after=50,50 memory_room_left=0,0
+memory_files_with_thai: 0
+memory_files_with_node_ids: 0
+memory_changed_lines: measure/tech-debt.md:25 measure/lessons-learned.md:33
+non_science_lines_changed: 0
+memory_limits_result: pass
+
+SCRIPT_PINS SENTINEL CONTROL_FIDELITY
+phase1-verification.log:52-58 pins_matching_current=7/7
+phase2-verification.log:51-63 pins_matching_current=7/7
+audit-scripts.log:16-20 pins_matching_phase1=5/5
+audit_control_exits_equal_expected: 110/110
+stub_proof_trips: 89/89
+sentinel_count: 0
+sentinel_stub_control_count: 1
+phase1-verification.log:287-289 manifest_replay=109/110 CS11a_scratch_replay=1/1
+checker_expected_exit_matches: 30/30
+checker_pass: 27
+checker_covered_fail: 3
+F6: blocking cause=record plan.md:64,154 audit-scripts.log:49,165-198 make_controls.py:423-438 CL6_probes=33 CL6_checker_rows=1 CL6_p02_to_p33_checker_exit=missing
+
+SNAPSHOT_P4 ORDER_PREFLIGHT PACKAGE_CHECK PRINT_COMPILE
+snapshot.log snapshot_write_exit=0 release_verify_exit=0 snapshot_equals_p3=yes snapshot_in_repository=no
+snapshot_sha256: 5d40120f4ae82a221d39735cb910fc2468300b55aeb7ee78dc1e6a97313f7d3b
+preflight.log p4_indicators=21 p4_indicators_in_order_file=21 lessons_that_can_be_written=14 shortfall=0 topics_unique=yes p3_key_reproduces_p3_file=yes
+order_file_sha256: 3e6b4a2ae1024dbe1a3056943b5ea21147463899438c710a5e3077c76f3717cc
+lesson_logs: lesson-01.log..lesson-14.log
+package_check_exit_0: 14/14
+indicator_order_ok: 14/14
+language_duplicate_shape_pass: 14/14
+slots_equal_slot_list_lines: 14/14
+printable_slots_equal_slots_minus_answer_references: 14/14
+print_compile_labels_match: 14/14
+pdf_and_package_bytes_positive: 14/14
+lesson_log_copy_hits: 0
+lesson_log_copy_whole_hits: 0
+F7: blocking cause=record test-strategy.md:303,306,319 slots_independent=0/14 warns_noted=0/14 style_rows_warning=14/14 warns_total=0
+F8: blocking cause=record test-strategy.md:352,389-395 lesson-01.log phase2-verification.log swap_control_evidence=0/2 title_control_evidence=0/2 real_folder_controls_expected_last_1=missing
+lesson-01.log:180 earlier_records_rescanned=yes
+
+REVIEW_A_WRITE_SCOPE
+staged_paths_total: 0
+staged_paths_outside_task: 0
+review_artifacts_cached: 0
+cached_gates_with_review_artifacts: not_run audit_only
+log_copy_scan: deferred_Claude plan.md:123
+commit: not_committed
+push: not_run
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: science_p4_book1_20261213
+phase: Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout [phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97]
+commits: none
+tests_run: guards_controls.sh=68/68 SCRIPT_PINS=7/7 FRESH_VERDICT=14/14 RECORD_GATE=fail
+files_changed: measure/runs/science_p4_book1_20261213/review-a-2404cd87.json measure/runs/science_p4_book1_20261213/review-a-2404cd87.log
+plan_updates: none
+known_failures: F1-F8=blocking F9=non-blocking
+handoff: run_id=11074 Green=F1-F8 measure/tech-debt.md=F9 Claude=LOG_COPY_SCAN orchestrator=stage_cached_checks_commit_push
+END_MEASURE_AGENT_RESULT

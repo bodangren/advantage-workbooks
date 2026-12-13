@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "run_id": 11075,
+  "role": "review-c",
+  "route": "openai/gpt-6.3-astra#high",
+  "track": "science_p4_book1_20261213",
+  "phase": "Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout",
+  "phase_base_sha": "d2d193df397eb3643bcad7909b30087674659b97",
+  "baseline_sha": "d2d193df397eb3643bcad7909b30087674659b97",
+  "role_base_sha": "94a5a00c6a000e3599c0f27755753647d1513e32",
+  "audited_head_sha": "94a5a00c6a000e3599c0f27755753647d1513e32",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "PRINT_COMPILE: 14/14; pdf_sha256_current: 14/14; log_copy_hits: 0; log_copy_whole_hits: 0; record_blockers: 10; product_blockers: 0",
+  "blocking_findings": [
+    "F1 | blocking | ~/.cache/sci-g4-audit/log_copy_scan.py:279-285 | LOG_COPY_SCAN plan.md:51 | CS5a --extra-root + --whole-roots | log_copy_whole_hits: 0/1 | log_copy_oneword_field_hits: 0/1 | exit: 0/1 | phase2-verification.log:877",
+    "F2 | blocking | ~/.cache/sci-g4-audit/log_copy_scan.py:154-179 | LOG_COPY_SCAN D5 | prediction_prompt.en + caption.en | shared_paths: 2 | same_path_repeats: 0 | frame_only: 1/0 | log_copy_hits: 0/1 | log_copy_whole_hits: 0/1",
+    "F3 | blocking | ~/.cache/sci-g4-audit/log_copy_scan.py:199-209,230-246,256-269 | LOG_COPY_SCAN | CS2a line_break: log_copy_hits: 0/1 | CS4d line_break: log_copy_whole_hits: 0/1 | CS5b JSON_string: log_copy_oneword_field_hits: 0/1",
+    "F4 | blocking | ~/.cache/sci-g4-audit/duplicate_audit.py:241-251 | DUPLICATE_AUDIT plan.md:49,140 | CD3 same_path_distinct_paragraphs: 2 | common_nonframe_sentences: 1 | duplicate_sentence_runs_4plus: 0/1 | exit: 0/1",
+    "F5 | blocking | ~/.cache/sci-g4-audit/duplicate_audit.py:82-85,211-219 | DUPLICATE_AUDIT D1 D4 | CD7 hyphenated_tokens: 1 | total_tokens: 3 | normalized_tokens: 4 | duplicate_whole_values: 1/0 | exit: 1/0",
+    "F6 | blocking | ~/.cache/sci-g4-audit/language_audit.py:164-173 | LANGUAGE_AUDIT D3 plan.md:48 | prediction_prompt.en: 5+6 | imperatives_over_limit: 0/1 | question.en: 5+8 | sentences_over_limit: 0/1 | exits: 0/1,0/1",
+    "F7 | blocking | ~/.cache/sci-g4-audit/make_controls.py:49,615-618 | SENTINEL plan.md:63 | CD5 lesson_title.en sentinel_count: 0 | CH8a forge_brief sentinel_count: 0 | stub_output_bytes: 5032,3003 | stub_sentinel_count: 0,0 | CL2 stub_sentinel_count: 1",
+    "F8 | blocking | ~/.cache/sci-g4-audit/make_controls.py:453-465,524-536 | test-strategy.md:176 CD8 | CD2 shared_steps_by_file: 0,5,6 | CD8 shared_steps_by_file: 0,5,6 | reversed: no | actual_reverse_probe_exit: 1",
+    "F9 | blocking | measure/runs/science_p4_book1_20261213/audit-scripts.log:164-199 | CONTROL_FIDELITY plan.md:64,154 | synthetic_package_paths: 91 | checker_paths_logged: 30 | missing: 61 | fresh_checker_mismatches: 0",
+    "F10 | blocking | measure/runs/science_p4_book1_20261213/lesson-{01..14}.log | test-strategy.md:303,306,319 | slots_independent: 0/14 | warns_noted: 0/14 | warns_total: 0 | slot_list_lines_equal_slots_label: 14/14"
+  ],
+  "nonblocking_findings": [
+    "F11 | non-blocking | ~/.cache/sci-g4-trial/l14/labels.py:22-24 | PRINT_COMPILE pdfx_fonts_embedded | scripts_with_any_yes_column: 14 | dashboard/lib/print/pdfx.ts:128,180-181 | make_pdfx_check_exit_0: 14/14"
+  ],
+  "evidence": [
+    "plan.md:221,236-237 | test-strategy.md:54-62,673 | contract_applicability: applicable | lesson-08.log..lesson-14.log | phase_diff_paths: 32 | dashboard/lib/workbook-schema.ts:646 MathLessonSchema | Science_product_diff: 0",
+    "git rev-parse HEAD: 94a5a00c6a000e3599c0f27755753647d1513e32 | current_at_start: yes | later_HEAD: 05d22d5556017804dbbe9a3801fd806d31536af3 | Math_paths: 2 | Science_delta: 0",
+    "phase1-verification.log:52-58 | script_pins_equal: 7/7 | audit_controls: 110 | CS11a_initial_equals_CS5a: yes | CS11b_rewritten: yes | sentinel_count: 0",
+    "review-c-2404cd87.log | actual/expected | checker_exit_0: 88 | checker_exit_1: 3 | checker_class_errors: 0 | print_labels: 350/350 | pages: 149 | slots: 1215 | th_markers: 1145 | answer_reference_slots: 70 | picture_boxes: 42",
+    "fix-round-p2.log:26,88,131-132 | phase2-verification.log:505-507 | lesson_7_pdf_sha256: e8590885f0db06e0a649741f5ddb544eba431b8569b2cfdeb2bc6ad717825d0a",
+    "log_copy_files_scanned: 63 | commit_dump_whole_root_explicit: yes | log_copy_oneword_field_hits: 0 | THAI_GREP: 1 | RELEASE_LEAK_CHECK: 1,1,1 | tracked_handoff_files: 0"
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --name-only d2d193df397eb3643bcad7909b30087674659b97 94a5a00c6a000e3599c0f27755753647d1513e32",
+    "python3 -I ~/.cache/sci-g4-audit/{language_audit,duplicate_audit,shape_audit,log_copy_scan}.py",
+    "python3 -I -B runpy unittest.mock",
+    "heavy-run.sh python3 -I: npx --no-install tsx scripts/check-science-package.ts --snapshot",
+    "git log --format='%H%n%B' 9590363655038773b2216aa87a08941abab65f82..HEAD",
+    "guard_thai_grep guard_release_leak guard_verify_labels",
+    "git grep -l -i -I -E HEAD; git ls-files",
+    "python3 -I ~/.cache/sci-g4-trial/*/labels.py; sha256sum; wc -l"
+  ],
+  "changed_files": [
+    "measure/runs/science_p4_book1_20261213/review-c-2404cd87.json",
+    "measure/runs/science_p4_book1_20261213/review-c-2404cd87.log"
+  ],
+  "test_strategy_violations": ["F1-F3 LOG_COPY_SCAN", "F4-F5 DUPLICATE_AUDIT", "F6 LANGUAGE_AUDIT", "F7 SENTINEL", "F8 CD8", "F9 CONTROL_FIDELITY", "F10 PACKAGE_CHECK"],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "PRINT_COMPILE: 14/14; log_copy_scan.py:282 CS5a extra_root_hits: 0/1."},
+    {"axis": "test_meaning", "score": 3, "evidence": "make_controls.py:524-536 CD8 reversed: no; CH8a stub_sentinel_count: 0."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only: Science_product_paths: 0; tracked_handoff_files: 0."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "audit-scripts.log:164-199 checker_paths_logged: 30/91; slots_independent: 0/14."}
+  ]
+}

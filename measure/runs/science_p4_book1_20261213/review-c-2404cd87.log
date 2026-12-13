@@ -1,0 +1,201 @@
+run_id: 11075
+route: openai/gpt-6.3-astra#high
+verdict: fail
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+role_base_sha: 94a5a00c6a000e3599c0f27755753647d1513e32
+audited_head_sha: 94a5a00c6a000e3599c0f27755753647d1513e32
+git_rev_parse_HEAD_exit: 0
+audited_head_current_at_start: yes
+later_HEAD: 05d22d5556017804dbbe9a3801fd806d31536af3
+git_diff_name_only_exit: 0
+later_math_paths: 2
+later_science_paths: 0
+phase_paths: 32
+phase_science_product_paths: 0
+phase_math_schema: dashboard/lib/workbook-schema.ts:646
+contract_applicability: applicable
+contract_evidence: plan.md:221,236 test-strategy.md:54-62,673 lesson-08.log..lesson-14.log
+browser_applicability: not_applicable
+api_diff: 0
+publication_hold: yes
+
+audit_dir: ~/.cache/sci-g4-audit
+command: python3 -I hashlib.sha256 phase1-verification.log:52-58 exit: 0
+script_pins_equal: yes
+requested_pins_equal: 6/6
+additional_guard_control_pin_equal: 1/1
+command: python3 -I controls/manifest.json language_audit.py duplicate_audit.py shape_audit.py log_copy_scan.py exit: 0
+control_count: 110
+control_expected_exit_0: 21
+control_expected_exit_1: 70
+control_expected_exit_2: 19
+cached_manifest_matches: 109/110
+CS11a_cached_input: CS11b
+CS11a_initial_input_equal_CS5a: yes
+CS11a_initial_probe_exit: 1
+CS11a_log_copy_oneword_field_hits: 1
+CS11b_rewritten_exit: 0
+CS11b_log_copy_oneword_field_hits: 0
+control_matches_with_initial_input: 110/110
+CL1_CD1_CH1_CS1_exit: 0,0,0,0
+CL2_exit: 1 sentences_over_limit: 1
+CD2_exit: 1 duplicate_sentence_runs_4plus: 1
+CD6_exit: 0 fixed_frames_listed: 1
+CH3_exit: 1 hint_words_out_of_range: 1
+CH14a_CH14b_exit: 1,1 file_set_complete: no,no
+CH15a_exit: 2 expected_last_missing: yes
+CS5a_exit: 1 log_copy_whole_hits: 1 log_copy_oneword_field_hits: 1
+sentinel_count: 0
+command: guard_verify_labels phase1-verification.log exit: 0 verify_labels_missing: 0
+command: guard_verify_labels lesson-14.log exit: 1 verify_labels_missing: 34
+command: heavy-run.sh python3 -I npx --no-install tsx scripts/check-science-package.ts --snapshot controls/snapshot.json exit: 0
+synthetic_packages: 91
+checker_exit_0: 88
+checker_exit_1: 3
+checker_covered: CH6 CH9 CH12
+checker_class_mismatches: 0
+checker_sentinel_count: 0
+command: python3 -I language_audit.py --packages ~/Desktop/handoff/science-p4-b1/package exit: 0
+sentences_over_limit: 0
+imperatives_over_limit: 0
+choices_over_limit: 0
+command: python3 -I duplicate_audit.py --packages ~/Desktop/handoff/science-p4-b1/package exit: 0
+duplicate_whole_values: 0
+duplicate_sentence_runs_4plus: 0
+duplicate_titles: 0
+fixed_frames_listed: 1
+command: python3 -I shape_audit.py --packages ~/Desktop/handoff/science-p4-b1/package --expected-last 14 exit: 0
+packages_found: 14
+expected_last: 14
+file_set_complete: yes
+file_lesson_numbers_equal: yes
+model_answers_ok: yes
+hint_words_out_of_range: 0
+pictures_not_three: 0
+picture_slot_ids_not_unique: 0
+picture_on_step_4: 0
+forge_brief_sentences_out_of_range: 0
+picture_file_keys: 0
+drawing_mode_columns_populated: 0
+
+command: git log --format='%H%n%B' 9590363655038773b2216aa87a08941abab65f82..HEAD exit: 0
+commit_dump: memfd/messages.txt
+audited_commits: 96
+audited_dump_bytes: 13406
+later_commits: 98
+later_dump_bytes: 13665
+command: python3 -I log_copy_scan.py --packages ~/Desktop/handoff/science-p4-b1/package --roots measure/runs/science_p4_book1_20261213 measure/tracks/science_p4_book1_20261213 measure/tech-debt.md measure/lessons-learned.md --whole-roots measure/runs/science_p4_book1_20261213 measure/tech-debt.md measure/lessons-learned.md --extra-root memfd/messages.txt exit: 0
+explicit_whole_root_dump_exit: 0
+dump_only_exit: 0
+log_copy_files_scanned: 63
+log_copy_files_expected: 63
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+log_copy_fixed_frames: 0
+oneword_matches_rewritten: 0
+command: guard_thai_grep exit: 0
+thai_grep_exit: 1
+thai_grep_output_lines: 0
+command: guard_thai_grep_control exit: 0 thai_grep_control_count: 1
+handoff_thai_count: not_run (non-Claude route)
+command: guard_release_leak exit: 0
+release_leak_clause1_exit: 1
+release_leak_clause2_exit: 1
+release_leak_memory_scope_exit: 1
+release_leak_output_lines: 0
+track_files: 52
+command: guard_release_leak_control exit: 0 control_counts: 10,2,3,6
+command: git grep -l -i -I -E HEAD node_uuid_exit: 1 card_uuid_exit: 1 output_lines: 0
+command: git ls-files exit: 0
+tracked_packages: 0
+tracked_slots: 0
+tracked_topics: 0
+tracked_order: 0
+tracked_snapshot: 0
+tracked_pdfs: 0
+
+command: python3 -I ~/.cache/sci-g4-trial/*/labels.py exit_0: 14
+command: sha256sum ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-*_PDFX-1a.pdf exit_0: 14
+command: wc -l ~/Desktop/handoff/science-p4-b1/slots/sNN.txt exit_0: 14
+command: python3 -I lesson-01.log..lesson-14.log exit: 0
+print_labels_checked: 350
+print_labels_missing: 0
+order_anchored_ok: 14/14
+package_check_exit_0: 14/14
+package_paths_equal: 14/14
+slot_paths_equal: 14/14
+slot_line_counts_equal: 14/14
+pdf_paths_equal: 14/14
+pdf_sha256_equal_latest: 14/14
+lesson_7_supersession: lesson-07.log:146 fix-round-p2.log:26,88,131-132 phase2-verification.log:505-507
+lesson_7_package_bytes: 21207
+lesson_7_pdf_sha256: e8590885f0db06e0a649741f5ddb544eba431b8569b2cfdeb2bc6ad717825d0a
+lesson_order: 1,2,3,4,5,6,7,8,9,10,11,12,13,14
+pages_by_lesson: 10,11,11,11,11,11,10,10,11,11,10,10,11,11
+slots_by_lesson: 86,86,86,86,86,86,87,87,89,87,87,87,87,88
+printable_slots_by_lesson: 81,81,81,81,81,81,82,82,84,82,82,82,82,83
+pages: 149
+slots: 1215
+printable_slots: 1145
+th_markers: 1145
+th_markers_equal_printable_slots: 14/14
+answer_reference_slots_5: 14/14
+picture_boxes_3: 14/14
+picture_labels_match_slots: 14/14
+picture_captions_match: 14/14
+page_size_ok: 14/14
+chrome_type3: 0
+pdfx_type3: 0
+pdfx_fonts_embedded: 14/14
+make_pdfx_check_exit_0_logged: 14/14
+repeat_text_equal: 14/14
+repeat_pages_equal: 14/14
+title_ok: 14/14
+titles_found_12: 14/14
+titles_in_order: 14/14
+key_heading_count: 0
+thai_chars_pdf: 0
+pdf_node_ids: 0
+pdf_paths_in_repo: 0
+port_3127_closed_logged: 14/14
+
+command: python3 -I -B runpy unittest.mock exit: 0
+probe_scope: synthetic
+finding_values: actual/expected
+F1 blocking ~/.cache/sci-g4-audit/log_copy_scan.py:279-285 CS5a extra_root_with_whole_roots log_copy_whole_hits: 0/1 explicit_dump_root_control: 1/1
+F2 blocking ~/.cache/sci-g4-audit/log_copy_scan.py:154-179 prediction_prompt.en+caption.en same_path_repeats: 0 frame_only: 1/0 log_copy_whole_hits: 0/1
+F3 blocking ~/.cache/sci-g4-audit/log_copy_scan.py:199-209,230-246,256-269 CS2a_wrap log_copy_hits: 0/1 CS4d_wrap log_copy_whole_hits: 0/1 CS5b_JSON log_copy_oneword_field_hits: 0/1
+F4 blocking ~/.cache/sci-g4-audit/duplicate_audit.py:241-251 CD3_same_path_distinct_paragraphs duplicate_sentence_runs_4plus: 0/1
+F5 blocking ~/.cache/sci-g4-audit/duplicate_audit.py:82-85,211-219 CD7_D1_hyphenated_3_tokens duplicate_whole_values: 1/0
+F6 blocking ~/.cache/sci-g4-audit/language_audit.py:164-173 D3_prediction_prompt_5+6 imperatives_over_limit: 0/1 D3_question_5+8 sentences_over_limit: 0/1
+F7 blocking ~/.cache/sci-g4-audit/make_controls.py:49,615-618 CD5_CH8a stub_sentinel_count: 0,0 CL2_control: 1
+F8 blocking ~/.cache/sci-g4-audit/make_controls.py:453-465,524-536 CD8 reversed: no CD2_CD8_shared_steps: 0,5,6;0,5,6 actual_reverse_probe_exit: 1
+F9 blocking measure/runs/science_p4_book1_20261213/audit-scripts.log:164-199 CONTROL_FIDELITY checker_paths_logged: 30/91 missing: 61
+F10 blocking measure/runs/science_p4_book1_20261213/lesson-{01..14}.log test-strategy.md:303,306,319 slots_independent: 0/14 warns_noted: 0/14
+F11 non-blocking ~/.cache/sci-g4-trial/l14/labels.py:22-24 pdfx_fonts_embedded any_yes_column: 14/14 dashboard/lib/print/pdfx.ts:128,180-181 independent_check: 14/14
+record_cause: F1-F10
+tech_debt: F11
+product_cause: 0
+staged_files: 0
+command: GUARD_MODE=cached guard_thai_grep exit: 0 git_grep_exit: 1 output_lines: 0
+command: GUARD_MODE=cached guard_release_leak exit: 0 git_grep_exits: 1,1,1 output_lines: 0
+cached_scope_includes_review_c: no
+command: python3 -I review_c_untracked_files exit: 0 thai_count: 0 node_count: 0
+command: python3 -I log_copy_scan.py --roots review-c-2404cd87.json review-c-2404cd87.log exit: 0 log_copy_files_scanned: 2 log_copy_hits: 0 log_copy_whole_hits: 0
+commit: not_committed
+push: not_run
+MEASURE_AGENT_RESULT
+run_id: 11075
+role: review-c
+status: fail
+track: science_p4_book1_20261213
+phase: Phase 3
+commits: none
+tests_run: PRINT_COMPILE 14/14; SCRIPT_PINS 7/7; LOG_COPY_SCAN 0,0; contract_probes fail
+files: measure/runs/science_p4_book1_20261213/review-c-2404cd87.json measure/runs/science_p4_book1_20261213/review-c-2404cd87.log
+plan_updates: none
+known_failures: F1-F10 blocking; F11 non-blocking
+handoff: Green record_fix F1-F10; orchestrator tech_debt F11; publication_hold yes
+END_MEASURE_AGENT_RESULT
