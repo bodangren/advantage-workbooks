@@ -1,0 +1,199 @@
+# Green log: the Math lesson grade pin, Phase 1, Math P4 Book 1
+
+track: math_p4_book1_20261213
+phase: 1
+role: green
+run_id: 11069
+route: deepseek/deepseek-flash#high
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: 28126d545eef315372d71e122a9dfb1e57e4353a
+head_at_role_start: 28126d545eef315372d71e122a9dfb1e57e4353a
+
+## Model families
+
+red_model: openai/gpt-6-luna#high (run 11062, family OpenAI)
+green_model: deepseek/deepseek-flash#high (this run, family DeepSeek)
+families_differ: yes
+
+## Commits of this task
+
+plan_evidence_commit_a: 3540d7e31ebd67486e419f63e3852d0eb4821baa
+green_commit: 60c91eedc298f76491dff80e756a7034b7da1c28
+record_commit: 97c9d915ab0396b74aa3319d61de3bae247dd7e0
+log_commit: the commit that adds this log
+head_at_guards_run: aa9f4cc7321919fc08e620995b691c02330fd0da
+commits_after_record_commit: 4 (later commits of the parallel Science card, all under measure/)
+
+## Base state check
+
+red_commits_in_range: e86f2cecd2ab4d5e4a6483f5b9f5761d3dfb39f8, af80eb77c26449df2e2e7057b4d685152ccf9356, 2cea1a9ff2624f5c08f40123d96cb13777910215, 148cb99af62b00a0947c294858e04a737430f51d, e0f7bd558b32c0436314ef979d6a2b222d0d9563
+red_commits_inside_phase_range: yes (git log phase_base_sha..HEAD prints all five)
+red_file: dashboard/__tests__/math-lesson-grade.test.ts
+red_file_edited_by_green: no
+red_file_mtime_at_role_start: 5462 bytes, the Red commit content
+record_lines_before_this_task: 5 (grade red, five Red commits)
+record_lines_after_this_task: 6 (grade red 5, grade green 1)
+
+## The change
+
+file_changed: dashboard/lib/workbook-schema.ts
+diff_deleted_lines: 1
+diff_added_lines: 1
+deleted_line_names_grade: yes
+added_line_names_grade: yes
+other_files_changed: 0
+red_test_lines_changed: 0
+fixture_lines_changed: 0
+
+## The Red command before the change
+
+command: cd dashboard && CI=true npx vitest run __tests__/math-lesson-grade.test.ts --maxWorkers=1
+red_exit: 1
+red_rows: 25
+red_failed: 10
+red_passed: 15
+red_failure_class: assertion mismatch on success; no import error
+red_matches_recorded_base_state: yes (read-grade.log lines 13 to 21)
+
+## GREEN_TEST_COMMAND after the change
+
+command: cd dashboard && CI=true npx vitest run __tests__/math-lesson-grade.test.ts --maxWorkers=1
+green_narrow_exit: 0
+green_narrow_rows: 25
+green_narrow_passed: 25
+green_narrow_failed: 0
+green_narrow_skipped: 0
+green_narrow_files: 1
+
+## PROJECT_TSC
+
+command: cd dashboard && npx tsc --noEmit (one heavy-run wrapper)
+tsc_exit: 0
+tsc_output_lines: 0
+
+## PROJECT_LINT
+
+full_command: cd dashboard && npm run lint
+lint_exit: 1
+lint_problems_total: 6 (2 errors, 4 warnings)
+lint_problems_new: 0
+lint_list_equals_base: yes
+
+### Lint list (file relative to dashboard/, rule, level)
+
+lint_problem: __tests__/plan-level-bank-5-9.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: __tests__/quest-cover-template.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: app/review/sheet/[book]/page.tsx unused-eslint-disable-directive (the directive names @next/next/no-img-element) warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-empty-object-type error
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-unused-vars warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-explicit-any error
+
+scoped_command: cd dashboard && npx eslint --max-warnings 0 __tests__/math-lesson-grade.test.ts lib/workbook-schema.ts
+scoped_lint_exit: 0
+scoped_lint_output_lines: 0
+
+## PROJECT_TESTS
+
+command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run"
+full_run_sha: 97c9d915ab0396b74aa3319d61de3bae247dd7e0 (HEAD at the start of the run)
+tests_exit: 0
+test_files_total: 290
+tests_total: 5170
+tests_failed_files: 0
+tests_failed: 0
+base_test_files_total: 289
+base_tests_total: 5145
+new_test_file: dashboard/__tests__/math-lesson-grade.test.ts (1 file, 25 rows)
+count_reading: 289 + 1 = 290 files, 5145 + 25 = 5170 tests
+base_failing_files: none
+failing_files_outside_base: none
+dashboard_files_changed_since_full_run: 0 (git diff --name-only 97c9d915 HEAD -- dashboard prints nothing)
+tmpdir: /home/daniebo/.cache/tmp, one run, no Ghostscript failure
+
+## Guards and their controls
+
+guards_script: ~/.cache/math-g4-audit/guards.py
+guards_script_sha256: 7b0e3c978a69801536c31dc62e22215b215c0e70f793d163f1c8fd1e6de5d456 (equals the pin of the audit script log)
+guards_controls_run: K1-K22 (python3 -I ~/.cache/math-g4-audit/guards.py --selftest)
+guards_controls_ok: 22/22
+guard_selftest_exit: 0
+scenarios_run: 22
+scenarios_ok: 22
+guard_selftest_result: pass
+guard_repo_command: python3 -I ~/.cache/math-g4-audit/guards.py --repo /home/daniebo/Desktop/Workbooks --track-base 9590363655038773b2216aa87a08941abab65f82 --phase-base 945fdf93d4c065ce144ebee21ba62298a43b5679 --expected dashboard/__tests__/math-lesson-grade.test.ts,dashboard/lib/workbook-schema.ts
+
+SCHEMA_DIFF_GUARD: pass
+schema_commits_checked: 1
+schema_rest_changed: 0
+schema_science_changed_not_in_science_record: 0
+schema_math_block_changed_commits: 1
+schema_math_hunk_deleted: 1
+schema_math_hunk_added: 1
+five_files_commits: 0
+track_files: 11
+
+EXCEPTION_GUARD: pass
+commits_touching_product_not_in_record: 0
+record_sha_not_full: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: yes
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+sections_missing_base_sha: 0
+e2_without_e1_closed: 0
+record_lines_added_in_reconcile: 0
+
+LOOK_CONTRACT_GUARD: pass
+look_contract_files_changed: 2
+look_contract_files_expected: 2
+look_contract_product_list_check: git diff --name-only phase_base_sha HEAD -- <product list of the gate row> prints 1 file (dashboard/__tests__/math-lesson-grade.test.ts); the recorded set over that list holds 1 file; 1 equals 1.
+look_contract_count_reading: the guard script holds dashboard/lib/workbook-schema.ts in its product list, so its count is 2 and 2. The gate row keeps the schema out of the product list and gives it to SCHEMA_DIFF_GUARD, so the plan-form count is 1 and 1. Both readings pass: no file changed outside the recorded set.
+
+SHARED_PRINT_GUARD: pass
+math_track_commits_touching_shared: 0
+
+## Finding for the Phase 1 verification
+
+finding: the guard script holds dashboard/lib/workbook-schema.ts in SCIENCE_LIST as well as in MATH_PRODUCT. The gate row SCIENCE_FREEZE_GUARD does not hold the schema in <science list> and gives the schema Science block to SCHEMA_DIFF_GUARD.
+science_guard_script_labels: science_commits_not_in_science_record: 1, science_files_equal_science_record: no, math_commits_touching_science: 1, science_record_commits_in_phase: 0, guard_science_result: fail
+science_guard_plan_form_labels: git log phase_base_sha..HEAD -- <science list of the gate row> prints 0 commits, the diff prints 0 files, the Science record is missing (an empty record), so science_commits_not_in_science_record: 0, science_files_equal_science_record: yes, math_commits_touching_science: 0, guard_science_result: pass
+science_guard_cause: the one counted commit is the grade Green commit (the schema file), and the record line of this task makes it a recorded commit. No Science product file changed in this phase.
+action_taken: none. The guard script stands at the sha256 pin of the audit script log, and this role does not own it. The Phase 1 verification task must reconcile the gate row and the script for SCIENCE_LIST before it records the guard.
+required_for_this_task: no. SCIENCE_FREEZE_GUARD is not a gate row of this task.
+
+## Leak and hygiene checks for the log commit
+
+THAI_GREP: staged form exit 1 with no output (the paths of the gate row)
+thai_chars_in_this_log: 0
+handoff_thai_count: not_run (non-Claude route)
+RELEASE_LEAK_CHECK: staged form exit 1 with no output on the three patterns; git ls-files -- content/math content-internal prints nothing
+release_leak_roots: track_files 12; patterns (a), (b) and (c) over the runs folder and the tracks folder of this card exit 1 with no output
+HYGIENE: staged git diff --cached --check exit 0
+node_ids_loaded: not_run (non-Claude route; the real id check belongs to the next Claude verification)
+real_id_hits: not_run (non-Claude route)
+
+## Notes
+
+- The Red file stays byte-equal. This role did not edit it and did not edit a fixture.
+- The record file holds the grade Red lines and the grade Green line after the record commit of this task.
+- No real node id, no lesson text and no real package was read.
+- The publication task of the card stays open.
+
+MEASURE_AGENT_RESULT
+role: measure-green
+status: pass
+run_id: 11069
+route: deepseek/deepseek-flash#high
+track: math_p4_book1_20261213
+phase: Phase 1: The audit scripts, the P4 snapshot, the indicator order, the grade pin and the print probe
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: 28126d545eef315372d71e122a9dfb1e57e4353a
+commits: 3540d7e31ebd67486e419f63e3852d0eb4821baa (plan), 60c91eedc298f76491dff80e756a7034b7da1c28 (green), 97c9d915ab0396b74aa3319d61de3bae247dd7e0 (record)
+green_head_at_guards_run: aa9f4cc7321919fc08e620995b691c02330fd0da
+tests_run: GREEN_TEST_COMMAND exit 0 with 25 passed; PROJECT_TSC exit 0; PROJECT_LINT 6 problems (the base list, 0 new) and the scoped lint exit 0; PROJECT_TESTS exit 0 with 290 files and 5170 tests
+files_changed: dashboard/lib/workbook-schema.ts; measure/runs/math_p4_book1_20261213/exception-record.md; this log
+plan_updates: task 213 [x] with the Red result in the plan commit a; task 214 [~] to [x] in plan commit b after this log
+known_failures: none in this task. The guard script holds the schema file in SCIENCE_LIST, so the script reads science_guard_result: fail. The gate row form reads pass. The Phase 1 verification must reconcile it.
+handoff: to phase acceptance and Review A. The grade test file and the schema file are the cumulative Phase 1 product set. The Red file is byte-equal. The SCIENCE_FREEZE_GUARD reconciliation waits for the Phase 1 verification task. No user input was needed.
+END_MEASURE_AGENT_RESULT
