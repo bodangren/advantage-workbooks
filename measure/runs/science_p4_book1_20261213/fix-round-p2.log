@@ -1,0 +1,190 @@
+# Fix round log: the content review fix round of lessons 1 to 7 of the Science P4 Book 1 card
+
+track: science_p4_book1_20261213
+phase: Phase 2: Lessons 1 to 7 and the first content review [phase_base_sha: d8a1885da7228afe2ce9b0c306b8be0031c4830d]
+task: The content review fix round of lessons 1 to 7
+role: green (Route: Claude, it reads real data)
+run_id: 11043
+route: claude-agent/sonnet#high
+role_base_sha: 2d43cc2ee66ba1492b35177fc80e5ef83319ac19
+phase_base_sha: d8a1885da7228afe2ce9b0c306b8be0031c4830d
+plan_commit_a: 4660724629d9e836c67a5d8971e1a312367c7937
+no_product_file_edited: yes (no product file, test or audit script was edited)
+log_holds: labels, counts, hashes and paths only (no id, no lesson text, no Thai)
+
+## The review input
+
+review_result: measure/runs/science_p4_book1_20261213/review-content-p2.json (run 11038)
+blocking_found_in_review: 1
+blocking_cause: F1 cause content (lesson 7, node tags of steps 5, 6 and 8)
+phase_e_needed: no (no finding has cause product)
+fixed: 1
+non_blocking_findings_not_in_this_round: 15 (N1 to N15, for measure/tech-debt.md)
+
+## The fix
+
+changed_lessons: 7
+changed_package: ~/Desktop/handoff/science-p4-b1/package/s07.json
+steps_changed: 5 6 8
+tags_removed_steps: 5 6 8
+tags_removed_kind: the process term entry of the objectives list of each of the three steps
+indicator_tagged_on_steps: 1 2 3 4 5 6 7 8 9 10 11 12
+process_term_tagged_on_steps: none
+standard_tagged_on_steps: 12
+tags_added: 0
+printed_text_edited: no
+other_fields_changed: 0 (a scratch compare of the old and the new package, with the three entries removed from the old one, printed no other difference)
+packages_of_lessons_1_to_6_changed: 0 (the file times of s01 to s06 are older than the review)
+scratch_copy_of_old_package: in the scratch folder of this session, outside the repository
+
+## The audits (lesson 7, and the whole folder where named)
+
+language_audit_exit: 0
+sentences_over_limit: 0
+imperatives_over_limit: 0
+choices_over_limit: 0
+duplicate_audit_exit: 0
+duplicate_whole_values: 0
+duplicate_sentence_runs_4plus: 0
+duplicate_titles: 0
+fixed_frames_listed: 1
+fixed_frames_by_step: step 4 item 1 count 7 (the collect-vocabulary prompt, same as before)
+shape_audit_exit: 0
+packages_found: 7
+expected_last: 7
+file_set_complete: yes
+file_lesson_numbers_equal: yes
+model_answers_ok: yes
+hint_words_out_of_range: 0
+pictures_not_three: 0
+picture_slot_ids_not_unique: 0
+picture_on_step_4: 0
+forge_brief_sentences_out_of_range: 0
+picture_file_keys: 0
+drawing_mode_columns_populated: 0
+indicator_order_exit: 0
+lessons 1 to 7: indicator_order: ok for each of the 7 lessons
+indicator_order_result: pass
+
+## The package check and the slot list
+
+package_check_exit: 0
+steps: 12
+unknown_ids: 0
+thai_chars: 0
+slots: 87
+fails: 0
+warns: 0
+result: pass
+release_verify_exit: 0
+release_verify_result: ok
+slot_list_path: ~/Desktop/handoff/science-p4-b1/slots/s07.txt
+slot_list_exit: 0
+slot_list_lines: 87
+slot_list_lines_equal_slots_label: yes
+slot_list_tracked: 0
+package_path: ~/Desktop/handoff/science-p4-b1/package/s07.json
+package_exists: yes
+package_bytes: 21207
+package_tracked: 0
+package_tracked_control_count: 1
+handoff_thai_count_package: 0
+handoff_thai_count_topics: 0
+handoff_thai_count_slots: 0
+handoff_files_counted: 16
+
+## The compile (lesson 7)
+
+print_compile_wrapper: one heavy-run job, one scratch script with set -e (Ghostscript steps with TMPDIR=/tmp)
+previous_pdf_copied_to: ~/Desktop/handoff/science-p4-b1/pdf/prev/ (the previous PDF of lesson 7, for the review role)
+print_exit: 0
+pdfx_exit: 0
+make_pdfx_check_exit: 0
+repeat_exit: 0
+pages: 10
+pages_chrome: 10
+pages_repeat: 10
+page_size_ok: yes
+chrome_type3: 0
+pdfx_type3: 0
+pdfx_fonts_embedded: yes
+title_ok: yes
+titles_found: 12
+titles_in_order: yes
+key_heading_count: 0
+thai_chars_pdf: 0
+pdf_node_ids: 0
+slots_label: 87
+answer_reference_slots: 5
+printable_slots: 82
+th_markers: 82
+th_markers_equal_printable_slots: yes
+picture_boxes: 3
+picture_labels_match_slots: yes
+picture_captions_match: yes
+repeat_text_equal: yes
+repeat_pages_equal: yes
+pdf_paths_in_repo: 0
+pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-7_PDFX-1a.pdf
+pdf_exists: yes
+pdf_bytes: 425638
+pdf_sha256_previous: 92ace9b53abda3536aaedba10f67cc203bc83f3d91e293d682e0c5ecdb0f914a
+pdf_sha256: e8590885f0db06e0a649741f5ddb544eba431b8569b2cfdeb2bc6ad717825d0a
+pdf_tracked: 0
+pdf_tracked_control_count_ge_1: yes
+port_3127_closed: yes
+pdf_text_equal_to_previous: yes (the whole text layer of the new PDF equals the text layer of the previous PDF)
+changed_pages: none (the per-page text hash of all 10 pages equals the previous PDF)
+look_verdict: not given here (the content review role of the phase reads the pages again and owns the verdict)
+
+## The scans
+
+log_copy_scan_final: packages_found 7, log_copy_files_scanned 35, log_copy_hits 0, log_copy_whole_hits 0, log_copy_oneword_field_hits 0, log_copy_fixed_frames 0
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+oneword_matches_rewritten: 0
+earlier_records_rescanned: yes (the roots hold every record of the card, and the commit message dump with the message of this commit)
+commit_message_dump: ~/.cache/sci-g4-audit/commitlog/messages.txt (from track_base_sha to HEAD, with the message of this commit added)
+
+## Guards before the commit
+
+thai_grep_cached_exit: 1
+thai_grep_cached_output_lines: 0
+release_leak_cached_exit: 1
+release_leak_cached_output_lines: 0
+release_leak_cached_node_id_exit: 1
+handoff_thai_counts_all_zero: yes
+hygiene_result: pass
+staged_paths_outside_task: 0
+package_tracked_final: 0
+pdf_tracked_final: 0
+topic_list_tracked: 0
+scratch_copy_removed: not applicable (the scratch copy of the old package sits in the session scratch folder, no real data enters the repository)
+no_push_of_real_data: yes
+
+## Notes
+
+- The package, the slot list and the PDF stay in the handoff folder, outside the repository.
+- The look verdict is not in this log. The content review role of the phase reads every page of lesson 7 again and writes the look check file again.
+- Deviations: none. The labels of PRINT_COMPILE came from the scratch label script of the lesson 7 task in the trial folder. The script is outside the repository.
+- Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: done
+run_id: 11043
+route: claude-agent/sonnet#high
+track: science_p4_book1_20261213
+phase: Phase 2: Lessons 1 to 7 and the first content review [phase_base_sha: d8a1885da7228afe2ce9b0c306b8be0031c4830d]
+task: The content review fix round of lessons 1 to 7
+role_base_sha: 2d43cc2ee66ba1492b35177fc80e5ef83319ac19
+phase_base_sha: d8a1885da7228afe2ce9b0c306b8be0031c4830d
+commits: plan commit A 4660724629d9e836c67a5d8971e1a312367c7937; this log (sha recorded on the plan task line); the plan-evidence commit follows it
+tests_run: LANGUAGE_AUDIT, DUPLICATE_AUDIT, SHAPE_AUDIT (expected-last 7), INDICATOR_ORDER pass; PACKAGE_CHECK exit 0 with 0 fails and 0 warns; RELEASE_VERIFY ok; SLOT_LIST 87 lines; PRINT_COMPILE labels all pass (pages 10)
+files_changed: measure/runs/science_p4_book1_20261213/fix-round-p2.log
+plan_updates: the content review to [x] and the fix round to [~] (plan commit A); the fix round to [x] and the stop rule record to [~] (plan commit B)
+known_failures: none
+handoff: Lesson 7 carries the indicator on 12 steps and the standard on step 12 only. The new PDF text equals the previous PDF text on all 10 pages (changed_pages none). The previous PDF is in the prev folder of the handoff folder. The content review role, never the fix role, reads every page of lesson 7 again and writes the look check file again. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
