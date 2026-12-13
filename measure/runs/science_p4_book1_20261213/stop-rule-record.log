@@ -1,0 +1,108 @@
+# The stop rule record of the Science P4 card
+
+run_id: 11049
+route: deepseek/deepseek-flash#high
+role: green record-keeping
+track: science_p4_book1_20261213
+task: The stop rule record (Phase 2)
+role_base_sha: b19be5f81dfc0c726d0b13cc0e4a3a4492b11dcd
+phase_base_sha: d8a1885da7228afe2ce9b0c306b8be0031c4830d
+track_base_sha: d8a1885da7228afe2ce9b0c306b8be0031c4830d
+red_change_in_phase_range: yes (22 commits from the phase base to the role base; no committed Red test belongs to this record task)
+product_files_changed: 0
+date: 2026-12-14
+lessons_written: 7
+lessons_checked: 7
+lessons_content_reviewed: 7
+stop_rule_date: 2027-01-15
+stop_rule_met: yes
+
+## The inputs read
+
+read_lesson_logs: lesson-01.log to lesson-07.log
+read_look_checks: look-check-lesson-1.md to look-check-lesson-7.md
+read_review_results: review-content-p2.json, review-content-p2-r2.json
+read_fix_round_log: fix-round-p2.log
+review_round_1_verdict: fail (one blocking content finding, lesson 7)
+review_round_2_verdict: pass (the finding is fixed, blocking_open 0, the lesson 7 look sha equals the fix log sha)
+thai_chars_in_inputs: 0
+node_ids_in_inputs: 0
+
+## The count rule
+
+lessons_written: a lesson whose lesson log holds package_check_exit 0 and pdf_exists yes
+lessons_checked: a lesson whose lesson log holds package_check_exit 0 and fails 0
+lessons_content_reviewed: a lesson whose look check holds blocking_open 0, pages_listed equal to pages, and pdf_sha256 equal to the last pdf_sha256 of its lesson log (lesson 7: fix-round-p2.log)
+open_items: none
+
+## The python3 output
+
+$ python3 -I /tmp/opencode/stop-rule-count.py
+
+lessons_written: 7
+lessons_checked: 7
+lessons_content_reviewed: 7
+stop_rule_met: yes
+written_source: measure/runs/science_p4_book1_20261213/lesson-01.log
+written_source: measure/runs/science_p4_book1_20261213/lesson-02.log
+written_source: measure/runs/science_p4_book1_20261213/lesson-03.log
+written_source: measure/runs/science_p4_book1_20261213/lesson-04.log
+written_source: measure/runs/science_p4_book1_20261213/lesson-05.log
+written_source: measure/runs/science_p4_book1_20261213/lesson-06.log
+written_source: measure/runs/science_p4_book1_20261213/lesson-07.log
+checked_source: measure/runs/science_p4_book1_20261213/lesson-01.log
+checked_source: measure/runs/science_p4_book1_20261213/lesson-02.log
+checked_source: measure/runs/science_p4_book1_20261213/lesson-03.log
+checked_source: measure/runs/science_p4_book1_20261213/lesson-04.log
+checked_source: measure/runs/science_p4_book1_20261213/lesson-05.log
+checked_source: measure/runs/science_p4_book1_20261213/lesson-06.log
+checked_source: measure/runs/science_p4_book1_20261213/lesson-07.log
+review_source: measure/runs/science_p4_book1_20261213/lesson-01.log
+review_source: measure/runs/science_p4_book1_20261213/lesson-02.log
+review_source: measure/runs/science_p4_book1_20261213/lesson-03.log
+review_source: measure/runs/science_p4_book1_20261213/lesson-04.log
+review_source: measure/runs/science_p4_book1_20261213/lesson-05.log
+review_source: measure/runs/science_p4_book1_20261213/lesson-06.log
+review_source: measure/runs/science_p4_book1_20261213/fix-round-p2.log
+
+## The gate checks
+
+thai_grep_cached_exit: 1
+thai_grep_cached_output: empty
+release_leak_cached_exit: 1
+release_leak_cached_output: empty
+release_leak_cached_node_id_exit: 1
+release_leak_cached_node_id_output: empty
+release_leak_files_clause: empty
+stop_rule_file_thai_chars: 0
+stop_rule_file_ascii_only: yes
+stop_rule_file_node_ids: 0
+files_staged: 2
+
+## Notes
+
+- The stop rule reads 7 of 14 lessons written and content reviewed by 2027-01-15. The counts meet that reading, so stop_rule_met is yes.
+- The record holds labels, counts and paths only. It holds no lesson text and no node id.
+- This task edits no product file, test, script, spec or package.
+- The card goes on. The Phase 2 verification is next.
+
+MEASURE_AGENT_RESULT
+status: pass
+run_id: 11049
+route: deepseek/deepseek-flash#high
+role: green
+track: science_p4_book1_20261213
+phase: Phase 2: Lessons 1 to 7 and the first content review
+task: The stop rule record
+phase_base_sha: d8a1885da7228afe2ce9b0c306b8be0031c4830d
+role_base_sha: b19be5f81dfc0c726d0b13cc0e4a3a4492b11dcd
+commits: (implementation commit and plan-evidence commit recorded in the final reply)
+files_added: measure/runs/science_p4_book1_20261213/stop-rule.md, measure/runs/science_p4_book1_20261213/stop-rule-record.log
+tasks_flipped: The stop rule record (to [x] in the plan-evidence commit), Phase 2 User Manual Verification (to [~])
+deferred_tasks: none
+labels: lessons_written 7; lessons_checked 7; lessons_content_reviewed 7; stop_rule_date 2027-01-15; stop_rule_met yes
+open_items: none
+thai_chars: 0
+node_ids: 0
+handoff: The log holds the counts and their sources. The Phase 2 verification task is next.
+END_MEASURE_AGENT_RESULT
