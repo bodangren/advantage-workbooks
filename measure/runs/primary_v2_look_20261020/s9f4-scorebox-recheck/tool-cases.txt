@@ -1,15 +1,74 @@
-The rule cases of the fixed proof tool, run by this session on 2026-12-13 at 19:20.
-The count comes from the lesson package of the book, never from the printed denominator.
-The old tool used the printed denominator as its own reference, so the / 5 scale passed.
+The control cases of the fixed proof tool and its driver, run by this session on 2026-12-13 at 19:51.
 
-the rule cases of the fixed proof tool (the count comes from the lesson package)
-expected 4: rule_ok True (want True) ok
-expected 4: rule_ok False (want False) ok
-expected 5: rule_ok True (want True) ok
-expected 1: rule_ok True (want True) ok
-expected 1: rule_ok False (want False) ok
-expected 2: rule_ok True (want True) ok
-expected 3: rule_ok True (want True) ok
-expected 0: rule_ok False (want False) ok
-expected 4: rule_ok False (want False) ok
-the wrong results: 0
+the control cases of the score box checker and its driver
+the count comes from the lesson package of the book, never from the printed denominator
+
+== part 1: the rule of one page (page_ok), 9 cases
+case 1: expected 4, a 4-item box of the scale 4: rule_ok True (want True) ok
+case 2: expected 4, the old scale 5 on a 4-item lesson: rule_ok False (want False) ok
+case 3: expected 5, a 5-item box of the scale 5: rule_ok True (want True) ok
+case 4: expected 1, a 1-item box, no Good band: rule_ok True (want True) ok
+case 5: expected 1, a 1-item box with a Good band: rule_ok False (want False) ok
+case 6: expected 2, a 2-item box: rule_ok True (want True) ok
+case 7: expected 3, a 3-item box: rule_ok True (want True) ok
+case 8: expected 0, a lesson with 0 scored items: rule_ok False (want False) ok
+case 9: expected 4, a 4-item box with the wrong Review label: rule_ok False (want False) ok
+part 1 wrong results: 0
+
+== part 2: the checker on whole inputs
+held Quest 5 score box pages: 10 25 39 54 69 83 97 112 127 141 155 169 184 199
+round 2 Quest 5 score box pages: 10 25 39 54 69 83 97 112 127 141 155 169 184 199
+case 10: the real held file, 14 pages (control): exit 0 (want 0) ok
+   last line: lessons 14, pages 14, matches 14, mismatches 0
+case 11: the real round 2 file, 14 pages (clean verdict): exit 1 (want 1) ok
+   last line: lessons 14, pages 14, matches 0, mismatches 14
+case 12: R2-A3 repro 1: 13 lesson packages and 13 pages: exit 2 (want 2) ok
+   last line: exit 2: no verdict
+case 13: 13 pages with all 14 lesson packages: exit 2 (want 2) ok
+   last line: exit 2: no verdict
+case 14: R2-A3 repro 2: page 0 prepended, page 199 omitted (14 pages): exit 2 (want 2) ok
+   last line: exit 2: no verdict
+case 15: page 0 in place of the first page: exit 2 (want 2) ok
+   last line: exit 2: no verdict
+case 16: a negative page: exit 2 (want 2) ok
+   last line: exit 2: no verdict
+case 17: a duplicate page: exit 2 (want 2) ok
+   last line: exit 2: no verdict
+case 18: pages out of order: exit 2 (want 2) ok
+   last line: exit 2: no verdict
+case 19: a page outside the PDF: exit 2 (want 2) ok
+   last line: exit 2: no verdict
+case 20: a page that is not a number: exit 2 (want 2) ok
+   last line: exit 2: no verdict
+case 21: 15 pages: exit 2 (want 2) ok
+   last line: exit 2: no verdict
+case 22: a page without a score box block (page 1): exit 2 (want 2) ok
+   last line: pages passed: 1 25 39 54 69 83 97 112 127 141 155 169 184 199
+case 23: a PDF that is not a file: exit 2 (want 2) ok
+   last line: exit 2: no verdict
+case 24: an unknown book: exit 2 (want 2) ok
+   last line: exit 2: no verdict
+case 25: an extra lesson package l15: exit 2 (want 2) ok
+   last line: exit 2: no verdict
+case 26: a lesson package with 0 scored items: exit 2 (want 2) ok
+   last line: exit 2: no verdict
+case 27: a lesson package of 5 items against a printed scale of 4 (clean verdict): exit 1 (want 1) ok
+   last line: lessons 14, pages 14, matches 13, mismatches 1
+case 28: 13 held pages and 1 round 2 page: 1 mismatch (clean verdict): exit 1 (want 1) ok
+   last line: lessons 14, pages 14, matches 13, mismatches 1
+
+== part 3: the driver (one book, a scratch print-ready folder)
+case 29: driver, the real held and round 2 files (control): exit 0 (want 0) ok
+   last line: runs: 2, unexpected results: 0
+case 30: driver, R2-A3 repro 3: one round 2 page only: exit 1 (want non-zero) ok
+   last line: runs: 2, unexpected results: 1
+case 31: driver, a round 2 file with 13 mismatches (not 14): exit 1 (want non-zero) ok
+   last line: runs: 2, unexpected results: 1
+case 32: driver, a held file with 1 mismatch: exit 1 (want non-zero) ok
+   last line: runs: 2, unexpected results: 1
+case 33: driver, a missing held file: exit 1 (want non-zero) ok
+   last line: runs: 2, unexpected results: 1
+case 34: driver, a round 2 file that matches (exit 0): exit 1 (want non-zero) ok
+   last line: runs: 2, unexpected results: 1
+
+the cases: 34, the wrong results: 0

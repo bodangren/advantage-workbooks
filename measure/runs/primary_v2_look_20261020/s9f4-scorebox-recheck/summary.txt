@@ -1,17 +1,32 @@
-The score box recheck of task S9.F4 (finding R-A5), run by this session on 2026-12-13 at 19:17.
+The score box recheck of task S9.F4 (findings R-A5 and R2-A3), run by this session on 2026-12-13.
 
 What it proves. The old proof tool read the denominator of the printed score box as its own
 reference, so it accepted the old scale (5/5). The fixed tool reads the count of the scored items
 from the lesson package of the book (content/primary/<book>/l01.json to l14.json) and compares the
-printed page with that count.
+printed page with that count. The second remediation (R2-A3) closes the completeness gaps: the tool
+now gives a verdict only for a full input.
 
-The fixed tool: measure/runs/primary_v2_look_20261020/proof-s5/s9f3-scorebox-check.py
-(sha256 6e3f3499f1a56b1dc93ae8fda52db44cf57650ff4e8f008d5915807f7dda9c9c).
-The caller: measure/runs/primary_v2_look_20261020/proof-s5/s9f3-deliver-tower.sh
-(sha256 b10e120a9c1bc705a240e6fc335f0445055f5e6a49dd87f422266ae85d1b0f7f).
-The driver: measure/runs/primary_v2_look_20261020/proof-s5/s9f4-scorebox-recheck.sh
-(sha256 cb31d2e34336cbbec3ae0f5d69836c8d39828b1448ba7deb3e8244e6dcbe60df).
-The three files sit uncommitted in the working tree of the main checkout; the tower owns the commit.
+The tool rules.
+  - Exit 0: all 14 lessons match. Exit 1: the input is complete and at least one lesson mismatches.
+    Exit 2: a usage or completeness failure (no verdict).
+  - The book needs exactly the packages l01 to l14, and each lesson needs 1 or more scored items.
+  - The page list needs exactly 14 pages: whole numbers, positive, distinct, strictly increasing,
+    inside the page count of the PDF.
+  - Each page needs a text extraction that works and exactly 1 score box block (the words MY SCORE).
+  - The tool holds 14 results, one for each lesson index, and prints the pages it was given.
+  - The driver needs exit 0 with "matches 14, mismatches 0" for a held file, and exit 1 with
+    "matches 0, mismatches 14" for a superseded round 2 file. Any other exit or count is an
+    unexpected result, and the driver exits 1.
+
+The three tool files, the sha256 of this head:
+  measure/runs/primary_v2_look_20261020/proof-s5/s9f3-scorebox-check.py
+    90f5e8754ab12a8b1293e7981613fa9fc4e9e5e5e80d6bb2558916cb68537fe0
+  measure/runs/primary_v2_look_20261020/proof-s5/s9f4-scorebox-recheck.sh
+    dbb37cc02979932bd46447fb7c27495f84ca856012540ae78ccf00e16040b10a
+  measure/runs/primary_v2_look_20261020/proof-s5/s9f3-deliver-tower.sh (the caller, unchanged)
+    b10e120a9c1bc705a240e6fc335f0445055f5e6a49dd87f422266ae85d1b0f7f
+The control case script (new): proof-s5/s9f4-tool-cases.sh
+    1d2c072b46c10908c4026a2280a8a062d2c6cce03f7207caecd8f3535935af84
 
 The result of each of the 22 runs. The held file of a book must exit 0 (14 lessons, 14 pages, 14
 matches). The superseded round 2 file of the same book must exit 1 (14 pages, 14 mismatches: its box
@@ -29,11 +44,12 @@ prints / 5 and the lesson holds 4 scored items).
   adventure-9.2  held exit 0, 14 matches    superseded exit 1, 14 mismatches
   adventure-9.3  held exit 0, 14 matches    superseded exit 1, 14 mismatches
 
-The driver reports "unexpected results: 0". No Thai character is in any of the 22 files.
+The driver reports "runs: 22, unexpected results: 0". Each of the 22 files ends with the line
+"RESULT AS EXPECTED" and names the 14 pages that the driver passed. No Thai character is in any file.
 
-Two more files in this folder. The file tool-cases.txt holds 9 rule cases of the fixed tool: the
-tool accepts a printed box that matches the count of the lesson package and rejects a printed
-box of another scale (the / 5 box of a lesson with 4 scored items fails). The wrong results: 0.
-The file old-checker-on-superseded-adventure-9.1.txt holds the old tool (the version at the head
-8ca13837) on the superseded Adventure 9.1 file: it exits 0 and reports 0 pages that fail the
-rule, although every one of its 14 score boxes prints / 5. That is the finding R-A5.
+Two more files in this folder. The file tool-cases.txt holds 34 control cases: the 9 rule cases of
+one page, the checker on whole inputs (including the three reproductions of R2-A3: 13 lessons and 13
+pages, page 0 in place of a required page, and one round 2 page only for the driver), and 6 driver
+cases. The wrong results: 0. The file old-checker-on-superseded-adventure-9.1.txt holds the first
+tool (the version at the head 8ca13837) on the superseded Adventure 9.1 file: it exits 0 and reports
+0 pages that fail the rule, although every one of its 14 score boxes prints / 5. That is the finding R-A5.
