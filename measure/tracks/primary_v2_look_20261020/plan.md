@@ -446,14 +446,18 @@ S9 fix round 2 (2026-12-13) [fix2_base_sha: 5b542b17]: judge blocker B1 (the tab
   The other 12 keys must stay byte-equal.
   The A-1 rows R27, R28 and R29 do not run in this track. The PM decision D-S9-22 refuses rule A-1.
 - [x] Task S9.F3.2 (Green, the tower session owns it): the kit change B-4 in dashboard/lib/document-wrapper/chibi-quest-styles.ts and the N11 change in the primary comprehension-check partial for the chibi look only, in one commit, and no other product file. The family is other than Red. Evidence: the commit id, the mutant record and the green log. Result: the product commits 508a40e1 (rule B-4 in chibi-quest-styles.ts, N11 in the primary comprehension-check partial, context fields in template-renderer.ts, 5 re-pinned hash keys) and f2018d52 (null guard for a lesson without questions); the green log jr-green-s9-f3-09095dd5.log with 12 of 12 mutants failing their named rows; the full suite 11 failed of 5080, all outside the round (10 at fix3_base_sha, 1 worktree path artifact). 76d1320d
-  The Green role is in progress. The product commit 508a40e1 is pushed.
+  The Green role is done. Run_id 10855. The role base is 09095dd5.
   The commit changes 4 files. The Red notes for Green named the same 4 files.
   dashboard/lib/document-wrapper/chibi-quest-styles.ts: the hero row and its paragraph release the break. The keep container stays whole.
   dashboard/templates/partials/primary/comprehension-check.html: the score box total and the three labels follow the scored items. The change applies to the chibi look only.
   dashboard/lib/template-renderer.ts: the context fields score_total, score_good and score_review. The fields exist for the chibi look only.
   dashboard/__tests__/fixtures/section-order-hashes.json: the 5 chibi-quest keys get a new pin. The other 12 keys stay byte-equal.
   The classic print keeps its bytes. The N11 fix runs in this round under the PM decision D-S9-22.
-  The full suite, the mutants and the green log are pending. The row closes when the green log lands.
+  The gates ran: the Green command of 8 files passes 75 tests, the per-book run passes 172, and quest-5-fix-r1 passes 12. eslint and tsc exit 0.
+  The full suite has 11 failures of 5080, all outside this round. 10 of them fail at fix3_base_sha too. The last one is a path artifact of the worktree name.
+  The 12 mutants fail their named rows, and every scratch tree stays clean.
+  The role holds 2 product commits, not 1. The second commit adds the null guard for a lesson without questions. The log commit holds the log and the mutant record.
+  The log is measure/runs/primary_v2_look_20261020/jr-green-s9-f3-09095dd5.log. The mutant record is measure/runs/primary_v2_look_20261020/green-s9-f3-mutants-508a40e1.txt.
 - [x] Task S9.F3.3 (the rebuild and the look judge of Adventure 9.3, the tower session owns it): closes task S9.10. The page count must equal 254 (the prediction of the strategy under rule B-4 alone). Evidence: the gate folder and the judge file. Result: the rebuild 35167b28 has 254 pages (the prediction held), 21 checks with 0 failures, P17 P20 V15 14 of 14, score box 14 of 14 pages; the look judge PASS at 35167b28 with 0 blocking findings (look-judge-s9-adventure-9.3-35167b28.json and .log). Held digest b62da46e, replacing 9daa88c0. S9.10 is closed. 075c219
 - [~] Task S9.F3.4 (the page-equal rebuilds and the manifests of the other 10 books): proof-s5/s9-compare-look.py reads equal N, changed 0 per book. The books that hold a score box change are checked on the score box pages. This session owns Adventure 8.1, Adventure 8.3 and Adventure 9.2; the tower owns Adventure 7.2, Adventure 8.2 and Adventure 9.1. Owner: both sessions, one book at a time. Evidence: the gate folders and the manifests.
   The owner of each book (PM, 2026-12-13 16:30):
