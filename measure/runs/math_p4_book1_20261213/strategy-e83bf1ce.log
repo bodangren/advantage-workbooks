@@ -1,0 +1,74 @@
+STRATEGY LOG: math_p4_book1_20261213 (run_id 10992, route claude-agent/sonnet#xhigh)
+
+baseline_sha: e83bf1ce6a3db10255948e1d4c2bf22b22ecee28
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82 (equals the parent of 0fea860b: checked)
+phase: track setup
+role: strategy
+
+TASK
+- Write test-strategy.md for the whole card: Phase 1 (audit scripts, snapshot, pre-flight, grade pin Red and Green, sign probe, conditional sign round and PDF recheck), Phases 2 to 4, the conditional exceptions E1 and E2, the two dated checks.
+- No product code, no test, no lesson content, no push, no publish. plan.md and spec.md are unchanged.
+- This role opened no real package, snapshot, release folder, handoff folder, PDF, page image or Primary lesson.
+
+WHAT CHANGED
+- measure/tracks/math_p4_book1_20261213/test-strategy.md: new.
+  - Section 1: facts, risk per phase (none critical), applicability of Review A, Review B (security), UX browser review, API review and the independent look verdict.
+  - Section 2: shared rules, the heavy-run wrapper value (5400 s wait), the Red/Green family rule, the route and real-data table by task, the files each role may write.
+  - Section 3: Phase 1. Probe facts, decisions P1-D1 to P1-D13, the audit script controls (CL, CD, CH, CE, CS, CX), the grade Red rows G1 to G10 with the mutants MG1 to MG16, the grade Green round, the sign probe (controls PC1 to PC12, three checks, the outcome table that says which outcome opens the sign round, the PM, E1 or E2), the sign Red rows S1 to S14 and SC1 to SC5 with the mutants MS1 to MS25, the red windows, fixtures and mocks, guardrails, gates, anti-pattern coverage.
+  - Section 4: every guard with a known-good and a known-bad control, the scratch scenarios K1 to K22, the guard expectation by task.
+  - Section 5: the per-lesson contract, PRINT_COMPILE labels, the LOOK_CHECK rules and its lint, the content review and its result lint, the lesson phase gates.
+  - Section 6: Phase E. Section 7: dated checks with controls DC1 to DC10. Section 8: evidence by task. Section 9: traceability. Section 10: order of work. Section 11: the phase_base_sha capture points. Section 12: the spec review findings (both rounds) with the covering check and the mutant or fault that catches each. Section 13: anti-pattern coverage by phase. Section 14: defects in spec.md and plan.md, strategy additions, debt lines. Section 15: open questions with defaults. Section 16: handoff.
+- measure/runs/math_p4_book1_20261213/strategy-e83bf1ce.log: this file.
+
+DEFECTS FOUND IN spec.md AND plan.md (not fixed here; the orchestrator decides; the full table is section 14.1 of test-strategy.md)
+- DEF-3 (Major) plan.md:120 against spec.md:163: the grade row names grades 3 and 4 only. The spec says 1 to 6. A narrower range passes the plan rows.
+- DEF-4 (Major) plan.md:40, spec.md:205-212: sign_probe_needs_fix ignores the PDF-only labels. The base prints the four signs as typed, so their HTML classes read ok at the base.
+- DEF-5 (Major) plan.md:61, plan.md:94, spec.md:187: no gate checks the input forms inside the packages.
+- DEF-7 (Major) plan.md:46-50: no guard covers an unrecorded commit that changes only shared print files.
+- DEF-6 (Minor) spec.md:202-203: answer_option_id is listed as an answer field that may hold an expression, and as a field where an expression must not occur.
+- DEF-8 (Minor) spec.md:352, plan.md:41: pass assumes a clean full suite; the board note of the primary injector card records failures in other tracks.
+- DEF-9 (Minor) plan.md:62: a short-field match anywhere can hit spec.md and plan.md prose, and the rule allows no allow list.
+- DEF-10, DEF-12, DEF-13, DEF-14, DEF-16, DEF-17, DEF-18 (Minor) and DEF-1, DEF-2, DEF-11, DEF-15 (Nit): see the table.
+- Product code note (debt D-6): the comment of stepView in render.ts says the view omits the answer fields. The code spreads the whole step. No partial prints them.
+
+MEASURED AT HEAD e83bf1ce (counts are evidence, not gate values; the strategy file pins none)
+- thai_grep_main: exit 1, no output. thai_grep_control primary_template.html: 1.
+- release_leak_clause1_main: exit 1, no output. content_math_files: 0.
+- release_leak_clause1_controls on the archived P3 lesson 1 spec: th-primary 6, the standard-id pattern 1, math-th-primary-2026 2 (each above 0: the S1 gap of the P3 card is closed).
+- release_leak_clause2: track_files 3 at HEAD (the runs folder is untracked at HEAD). Patterns (a), (b), (c) over the tracks and runs folders: exit 1 each. Pattern (b) control on math-fixtures.ts: 7.
+- scratch scenario for pattern (c): a one-segment form and a two-segment form each trip; a file-name token and the grammar word with a trailing dot do not. Pattern (b) trips on a three-segment form.
+- git grep -F -f on an empty pattern file: exit 1 and no match (a vacuous pass; DEF-17).
+- schema block probe on a scratch copy: the Science block runs before the Math block. After the one-line grade change: rest_equal true, science_equal true, math_equal false, math deleted 1, math added 1, both lines name grade.
+- schema_commits_since_track_base: 0. product_commits_since_track_base: 0. science_commits_since_track_base: 0.
+- science_exception_record_exists: no.
+- partial read: every visible field V1 to V21 prints through the shared bilingual partial.
+- master and origin/master: level at the start (0 commits ahead).
+
+DECISIONS AGAINST A DEFAULT, AND THE PUSH
+1. The grade rows pin the range 1 to 6 at both ends, and split accept and refuse into separate rows (the plan row names grades 3 and 4).
+2. PROJECT_TESTS passes when the failing file set equals the base set, not only at exit 0 (P1-D4).
+3. A PDF-only sign defect needs a testable markup or CSS cause, else the PM (P1-D5).
+4. The strategy adds SA1 to SA9, D9 (early Review A of the sign Green diff) and D10 (one guard script). Each can be declined; section 14.2 names the residual risk of each.
+5. PUSH NOT RUN. The brief says git push. plan.md:21 and spec.md:114 say no role of this track pushes while Task R2hqbW5pYmI1YUxKRU52Sw is open, and the repository is public. A push cannot be undone. Default: commit locally, the orchestrator pushes. If the orchestrator wants the push from this role, the command is: git push (on a rejected push, git pull --rebase, no stash).
+
+THE CHECKS (before the commit)
+- check_1 thai: 0 code points from U+0E00 to U+0E7F in test-strategy.md and in this log. 0 non-ASCII characters in test-strategy.md.
+- check_2 deferred owner string of the PM kind: 0 hits in both files.
+- check_3 node id patterns (a), (b), (c) of RELEASE_LEAK_CHECK over test-strategy.md: 0 hits each. No real node id and no lesson text.
+- check_4 table shape: every table row has the column count of its header.
+- check_5 sentence length: the prose sentences above 25 words were split. The remaining long lines are table cells.
+- check_6 staged guards in the --cached form over the two staged files and the two folders of the track: Thai grep exit 1 and no output; pattern (a) exit 1; pattern (b) exit 1; pattern (c) exit 1; the first clause outside measure/ exit 1; the PM owner string exit 1. The Thai control on primary_template.html prints a count of 1.
+- check_7 staged paths: git diff --cached --name-only lists 2 paths, test-strategy.md and this log. No spec-review file and no path of another owner.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: math_p4_book1_20261213
+phase: track setup
+commits: see git log; the commit subject is measure(strategy): the test strategy of the Math P4 Book 1 card (track_id: math_p4_book1_20261213)
+tests_run: none (this role writes no code and no test); read-only guard probes and scratch controls only, listed above
+files_changed: measure/tracks/math_p4_book1_20261213/test-strategy.md, measure/runs/math_p4_book1_20261213/strategy-e83bf1ce.log
+plan_updates: none; plan.md and spec.md unchanged; the phase_base_sha placeholders stay untouched
+known_failures: none in code. Defects DEF-1 to DEF-18 of section 14.1 stay open for the orchestrator.
+handoff: Capture the Phase 1 phase_base_sha with git rev-parse HEAD right after this commit lands, with no other commit between, before the Phase 1 base task and before any file outside measure/ changes. The value must not be e83bf1ce or an earlier sha. The grade Red role writes rows G1 to G10 and kills MG1 to MG15 (test-strategy.md section 3.4). The sign Red role, only if the probe asks, writes S1 to S14 and SC1 to SC5 and kills MS1 to MS25 (section 3.7). Decide D9, D10, SA1 to SA9, P1-D5 and P1-D12 before the Red role starts; each has a default in section 15. The push was not run (see decision 5). The spec review files of this track (spec-review-0393f738 and spec-review-0fea860b, json and log) are untracked at HEAD; this commit does not add them. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
