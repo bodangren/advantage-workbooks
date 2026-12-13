@@ -155,7 +155,10 @@ const CHIBI_KEYS = [
 
 /**
  * The SHA-256 of the normalised chibi render at the fix-round base (d23171ba), one per case.
- * The normalisation is the one of `normaliseHtml` below.
+ * The normalisation is the one of `normaliseHtml` below, then the current score box is read back
+ * to the score box of that base (the fixed 5 scale). The pin covers every other byte of the render:
+ * a byte that moves outside the score box changes the digest. The rows of
+ * chibi-quest-score-box.test.ts pin the current score box.
  */
 const CHIBI_OLD_RENDER_SHA: Record<string, string> = {
   'FULL/chibi-quest': '4d0b662ec7accf445ccdf27f3006902b6b929c2a44bca43dec712f053d578b51',
@@ -175,17 +178,44 @@ function normaliseHtml(html: string): string {
   return html.replace(/\s+/g, ' ').replace(/ ?([<>]) ?/g, '$1');
 }
 
+/** The score box of the fix-round base (d23171ba): the fixed 5 scale and the three rating bands. */
+const OLD_SCORE_BOX =
+  '<div class="score-box mt-4"><span class="score-label">MY SCORE:</span><div class="score-circles"><span class="score-circle"></span><span class="score-divider">/ 5</span></div></div><div class="performance-check"><div class="perf-option"><span class="checkbox"></span>Excellent (5/5)</div><div class="perf-option"><span class="checkbox"></span>Good (4/5)</div><div class="perf-option"><span class="checkbox"></span>Review needed (3 or less)</div></div>';
+
 /**
- * S9 fix round 3 (finding N11): the chibi-quest score total follows the scored items of the lesson.
- * The old render digests hold the fixed total 5, so this step reads the fixed total back before the
- * digest. The rows of chibi-quest-score-box.test.ts pin the numbers of the score box.
+ * The score box of each case after S9.F4 (finding R-A1): a lesson with 0 scored items prints no
+ * box, and a lesson with 1 scored item prints only the Excellent and Review needed bands.
+ * The table holds the fixture counts of `section-order-lessons.ts`.
  */
-function fixedScoreTotal(text: string): string {
-  return text
-    .replace(/(<span class="score-divider">\/ )\d+(<\/span>)/, (_all, open: string, close: string) => `${open}5${close}`)
-    .replace(/Excellent \(\d+\/\d+\)/, 'Excellent (5/5)')
-    .replace(/Good \(\d+\/\d+\)/, 'Good (4/5)')
-    .replace(/Review needed \(-?\d+ or less\)/, 'Review needed (3 or less)');
+const SCORE_BOX_EXPECTED: Record<string, { boxes: number; total: string | null; labels: string[] }> = {
+  'FULL/chibi-quest': { boxes: 1, total: '/ 3', labels: ['Excellent (3/3)', 'Good (2/3)', 'Review needed (1 or less)'] },
+  'SPARSE/chibi-quest': { boxes: 0, total: null, labels: [] },
+  'ABSENT/chibi-quest': { boxes: 1, total: '/ 1', labels: ['Excellent (1/1)', 'Review needed (0 or less)'] },
+  'LEGACY/chibi-quest': { boxes: 1, total: '/ 1', labels: ['Excellent (1/1)', 'Review needed (0 or less)'] },
+  'FULL-strip/chibi-quest': { boxes: 1, total: '/ 3', labels: ['Excellent (3/3)', 'Good (2/3)', 'Review needed (1 or less)'] },
+};
+
+/**
+ * S9 fix round 3 (finding N11) and S9.F4 (finding R-A1): the chibi-quest score box follows the
+ * scored items. The old render digests hold the score box of the fix-round base (the fixed 5
+ * scale, printed for every lesson). This step reads that block back, so the digest still covers
+ * every other byte: a change outside the score box changes the digest. A lesson with 0 scored
+ * items prints no box, and the block is then put back at the empty question grid of its section.
+ */
+function oldScoreBoxText(text: string): string {
+  const start = text.indexOf('<div class="score-box mt-4">');
+  if (start >= 0) {
+    const review = text.indexOf('Review needed (', start);
+    if (review < 0) throw new Error('The score box holds no review band.');
+    const close = text.indexOf('</div></div>', review);
+    if (close < 0) throw new Error('The score box does not close.');
+    return text.slice(0, start) + OLD_SCORE_BOX + text.slice(close + '</div></div>'.length);
+  }
+  const anchor = '<div class="practice-grid"></div></section>';
+  if (occurrences(text, anchor) !== 1) {
+    throw new Error(`The empty question grid anchor appears ${occurrences(text, anchor)} times.`);
+  }
+  return text.replace(anchor, `<div class="practice-grid"></div>${OLD_SCORE_BOX}</section>`);
 }
 
 /** The number of non-overlapping occurrences of a text. */
@@ -540,9 +570,25 @@ describe('S6 fix round 1 (phase S6, track primary_v2_look_20261020)', () => {
       expect(walk.opens, `${key} step 3 div opens`).toBe(walk.closes);
       expect(walk.lowest, `${key} lowest div depth`).toBe(0);
       expect(walk.depth, `${key} final div depth`).toBe(0);
-      const reduced = fixedScoreTotal(text.replace(KEEP_OPEN, '').replace(SPLIT_SEQUENCE, '<div class="article-text">'));
+      // The score box follows the scored items of the fixture (finding R-A1). This part is not
+      // read back for the digest: the row fails when the box prints for 0 items or a band moves.
+      const expected = SCORE_BOX_EXPECTED[key];
+      expect(occurrences(text, '<div class="score-box mt-4">'), `${key} score box count`).toBe(expected.boxes);
+      const labels = [...text.matchAll(/<div class="perf-option"><span class="checkbox"><\/span>([^<]+)<\/div>/g)].map((match) => match[1]);
+      expect(labels, `${key} rating bands`).toEqual(expected.labels);
+      if (expected.total === null) {
+        expect(text.includes('MY SCORE'), `${key} no score label`).toBe(false);
+        expect(text.includes('class="performance-check"'), `${key} no rating strip`).toBe(false);
+        expect(text.includes('class="score-divider"'), `${key} no score total`).toBe(false);
+      } else {
+        expect(text.match(/<span class="score-divider">([^<]+)<\/span>/)?.[1], `${key} score total`).toBe(expected.total);
+        expect(text.includes('MY SCORE'), `${key} score label`).toBe(true);
+      }
+      const reduced = oldScoreBoxText(text)
+        .replace(KEEP_OPEN, '')
+        .replace(SPLIT_SEQUENCE, '<div class="article-text">');
       const digest = createHash('sha256').update(reduced, 'utf8').digest('hex');
-      expect(digest, `${key} normalised render`).toBe(CHIBI_OLD_RENDER_SHA[key]);
+      expect(digest, `${key} normalised render outside the score box`).toBe(CHIBI_OLD_RENDER_SHA[key]);
     }
   });
 
