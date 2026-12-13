@@ -1,0 +1,72 @@
+# Green log: Phase 1 base record, Science P4 Book 1
+
+track: science_p4_book1_20261213
+phase: Phase 1: The base, the audit scripts, the P4 snapshot and the indicator order [phase_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462]
+role: green (record keeping; no product file, test or script is edited)
+run_id: 10999
+route: deepseek/deepseek-flash#high
+base_head: 54c507be1d09ec31aadf4415d8353211a08b3462
+role_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462
+phase_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462
+phase_base_sha_equals_base_head: yes
+heading_commit: 67b4f8378ff1ed1f6c477fe48e414056af72a2d6
+
+## Gates at the base (one heavy-run wrapper each)
+
+- lint_exit: 1
+- lint_problems_total: 6
+- tsc_exit: 0
+- full_run_sha: 67b4f8378ff1ed1f6c477fe48e414056af72a2d6
+- tests_exit: 0
+- tests_total: 5145
+- test_files_total: 289
+- tests_failed_files: (none)
+- content_clean: yes
+- untracked_not_staged: 1223
+- origin_contains_head: yes (origin/master contains base_head)
+- thai_grep_exit: 1 (no output; the plan gate row THAI_GREP with -l)
+- release_leak_exit: 1 (no output; first clause of RELEASE_LEAK_CHECK)
+- release_leak_second_clause_exit: 1 (node id grep, no output)
+- track_files: 5
+- release_leak_content_secondary_files: 0
+- product_diff_since_track_base: 0
+- log_copy_scan: not_applicable (no package)
+- no_push_of_real_data: yes
+- publication_task: open (Task R2hqbW5pYmI1YUxKRU52Sw)
+
+### Lint base list (file relative to dashboard/, rule, level)
+
+lint_problem: __tests__/plan-level-bank-5-9.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: __tests__/quest-cover-template.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: app/review/sheet/[book]/page.tsx (none) warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-empty-object-type error
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-unused-vars warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-explicit-any error
+
+## Notes
+
+- Phase 1 holds no Red round and no Green round (plan note 2026-12-14). This task records only.
+- The lint run exits 1 at the base. The 6 listed problems are the lint base list of the card.
+- The full suite passes in one run: 289 test files, 5145 tests, exit 0. The known baseline failure set is empty at this base.
+- The heading commit 67b4f8378ff1ed1f6c477fe48e414056af72a2d6 is the first commit of the phase. Its parent is the phase base 54c507be1d09ec31aadf4415d8353211a08b3462.
+- No lint, tsc or test output was read directly. Each output was saved to the role scratchpad outside the repository and read through an ASCII-only filter that drops Thai lines.
+- The record-keeping role did not run the second-clause control or the handoff Thai part. Those are Claude-route checks of the Phase 1 verification task.
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: done
+run_id: 10999
+route: deepseek/deepseek-flash#high
+track: science_p4_book1_20261213
+phase: Phase 1: The base, the audit scripts, the P4 snapshot and the indicator order [phase_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462]
+task: Record the Phase 1 base
+base_head: 54c507be1d09ec31aadf4415d8353211a08b3462
+phase_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462
+commits: 67b4f8378ff1ed1f6c477fe48e414056af72a2d6 (plan heading); the phase-base log commit (this log; its sha is recorded in the plan task line); the plan-evidence commit follows it
+tests_run: lint (npm run lint, one run): exit 1, 6 problems; PROJECT_TSC: exit 0; PROJECT_TESTS (CI=true npx vitest run, full, one run): exit 0, 289 test files, 5145 tests; THAI_GREP: exit 1, no output; RELEASE_LEAK_CHECK first clause: exit 1, no output; node id clause: exit 1, no output; track_files: 5
+files_changed: measure/tracks/science_p4_book1_20261213/plan.md (heading); measure/runs/science_p4_book1_20261213/phase1-base.log
+plan_updates: Phase 1 heading; base task to [x] with the log sha; next task (the audit scripts) to [~]
+known_failures: none in this task. Lint exits 1 at the base with the 6 listed problems; that list is the base list of the card.
+handoff: Final Green HEAD is the plan-evidence commit of this role. phase_base_sha equals base_head. The full suite is green at the base, so tests_failed_files is empty. The Phase 1 verification task still runs the second-clause control, the THAI_GREP control and the handoff Thai part. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
