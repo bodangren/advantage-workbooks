@@ -1,14 +1,38 @@
-D-S9-15 fixtures of the check P20 (run_id 10806). Tool: proof-s5/checks-s6.py. Change: P20 matches the paragraph start through starts_on()/joined():
-a hyphen followed by white space is joined to the next word and each run of white space is one space, on BOTH the expected words and the page text.
-Only P20 uses the new function. P17 and V15 keep their old match. The old tool is git show HEAD (092b1512 tree, before this change).
-Scratch inputs are under /home/daniebo/.cache/tmp/d-s9-15/. Every run wrote its result file to a scratch gate folder (S6_GATES), never to a book gate folder. No held file was written.
+D-S9-15 and D-S9-16 fixtures of the check P20 (run_id 10806). Tool: proof-s5/checks-s6.py. Scratch inputs and harness: /home/daniebo/.cache/tmp/d-s9-16/ (outside the repository).
 
-fixture                                                              old exit   new exit   expected
-(a) Adventure 7.2 book, P20 lessons 6 and 9 (hero pages 87, 132)      1          0          old 1, new 0 (14 of 14 same page)
-(b) synthetic page, hyphen break joined ("twenty-" / "seventh")       1          0          old 1, new 0
-(c) synthetic page, paragraph 1 absent from the hero page             1          1          both 1
-(d) Quest 5 book (read-only P20, 14 of 14 same page)                  0          0          unchanged
-(d) Quest 6.1 book (read-only P20, 14 of 14 same page)                0          0          unchanged
-(d) Quest 6.2 book (read-only P20, 14 of 14 same page)                0          0          unchanged
-(e) The old tool on the Adventure 7.2 input: exit 1, lessons 6 and 9 read paragraph1_page absent. The new tool on the same input: exit 0.
-(d) method: S6_BOOK=<book> S6_GATES=<scratch folder> python3 -I -B checks-s6.py --check P20, on the existing built book PDF and the existing filtered copies of that book.
+Value that every row checks: the PROCESS EXIT of main(['--check','P20']) (0 = the check passes, 1 = it fails), through the real main function.
+The harness changes the page texts (or the source paragraph) in memory only; no result file of a book gate folder was written (S6_GATES is a scratch folder); no held file was written.
+Three tools are compared on the same input: ORIG = the tool at 4a550a47 (before D-S9-15), D33 = the tool at d33ed20c (D-S9-15, Review A FAIL), NEW = the tool of this commit (D-S9-16).
+
+P20 rule of NEW (after D-S9-16):
+  1. The source paragraph 1 gets the line-end rule first (a hyphen followed at once by a line break is joined to the next word; nothing else), then the first 12 whole white-space tokens are taken.
+     (The order gave 6 words in D-S9-15. D-S9-16 asked for 6 tokens; 12 tokens are used because the six words of Quest 6.2 lesson 10 occur twice in its own paragraph 1 ("Tom and Ben write the school news").)
+  2. Each page of the lesson up to the page of the Multiple Choice header is read without the running header line and without the footer (the "Page n" line and every line after it), with the same line-end rule, as tokens.
+     The questions part is not read: Quest 6.1 lesson 8 repeats its first words in a fill-in-the-blanks exercise.
+  3. The token sequence is compared token by token (no substring). It must occur exactly once in that part of the lesson, and that place must be the hero page.
+  Deviation from the wording of D-S9-16: 12 tokens in place of 6, and the part before the questions in place of the whole lesson range. Both are needed so that the three held books keep 14 of 14.
+
+Adventure 7.2 lesson 6 (hero page 87, break "twenty-" / "seventh") unless the row says synthetic S.
+case                                                                        ORIG  D33  NEW
+(a) real book: lessons 6 and 9 (hero pages 87, 132); lessons 6 and 9 fail in ORIG  1     0    0
+(b) real line-break hyphen joined (the real page; and S-linebreak synthetic)  1/0   0/0  0/0
+(c) page 87, the line break replaced by one ordinary space (F1)              1*    0    1
+(d) page 87, word six with one letter added ("Lucys") (F2)                    1*    0    1
+(d2) synthetic, word seven "car" with a letter added                          0     0    1
+(e) synthetic, source compound split across a line, "car" to "truck" (F2)     1     0    1
+(e2) synthetic, a space after the hyphen on the page                          1     0    1
+(f) paragraph 1 starts on page 88; a copy in the footer of page 87 (F3)        1*    0    1
+(f2) the copy only in the footer of page 87, start removed                     1*    0    1
+(g) paragraph 1 starts on page 88; a copy as paragraph 2 on page 87 (F3)       1*    0    1
+(g2) synthetic, the start twice on the hero page                              0     0    1
+(g3) synthetic, the start only in the footer line                             0     0    1
+(h) real absence (start removed from page 87)                                 1     1    1
+(h2) the start only on page 88                                                1     1    1
+(h3) synthetic, other text; and a split across two pages                      1/1   1/1  1/1
+(i) synthetic, a compound hyphen in the source, printed the same way          0     0    0
+(j) Quest 5 book, read-only, 14 of 14                                         0     0    0
+(j) Quest 6.1 book, read-only, 14 of 14                                       0     0    0
+(j) Quest 6.2 book, read-only, 14 of 14                                       0     0    0
+(j) Adventure 7.2 book, read-only                                             1     0    0   (14 of 14 in D33 and NEW; 12 of 14 in ORIG)
+(k) The cells of ORIG and D33 are the old-tool results on the same inputs. "*" means ORIG exits 1 only because lessons 6 and 9 of the unchanged book already fail in ORIG, so that cell does not show the case.
+P17, P18, P19, P21 and V15 on the Adventure 7.2 gate inputs, D33 against NEW: outputs byte-equal (5 of 5).

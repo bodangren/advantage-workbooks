@@ -80,14 +80,38 @@ def paragraph_start_n(number, words=6):
     return ' '.join(str(body).split()[:words])
 
 
-def joined(text):
-    """The text with a hyphen at a line break joined to the next word, and each run of white space as one space."""
-    return re.sub(r'\s+', ' ', re.sub(r'-\s+', '-', text))
+def line_tokens(text):
+    """The white-space tokens of a text, with a hyphen at the end of a line joined to the first word of the next line.
+
+    Only a hyphen that is followed at once by a line break is joined. A hyphen followed by a space keeps the space.
+    A compound word that has its hyphen inside one word keeps the hyphen.
+    """
+    return re.sub(r'-\n\s*', '-', text).split()
 
 
-def starts_on(start, page_flat):
-    """True when the first words of a paragraph are on the page, even when a hyphen breaks the line inside them."""
-    return bool(start) and joined(start) in joined(page_flat)
+def article_start_tokens(number, words=12):
+    """The first whole words of paragraph 1 of the filtered package, with the line-end rule applied to the source first."""
+    paragraphs = (filtered(number).get('text') or {}).get('paragraphs') or []
+    first = paragraphs[0] if paragraphs else ''
+    body = first if isinstance(first, str) else (first.get('text') or '')
+    return line_tokens(str(body))[:words]
+
+
+def page_body_tokens(text):
+    """The tokens of one page, without the running header line and without the footer (the `Page n` line and every line after it)."""
+    kept = []
+    for ln in text.splitlines():
+        if re.match(r'\s*Page \d+', ln):
+            break
+        if 'Primary Advantage \u2022' not in ln:
+            kept.append(ln)
+    return line_tokens('\n'.join(kept))
+
+
+def sequence_count(tokens, wanted):
+    """How many times the list `wanted` occurs in the list `tokens`, as complete tokens in sequence."""
+    size = len(wanted)
+    return sum(1 for i in range(len(tokens) - size + 1) if tokens[i:i + size] == wanted) if size else 0
 
 
 def sha(path):
@@ -565,15 +589,18 @@ def check_p19():
 
 
 def check_p20():
-    """P20: in each lesson, article paragraph 1 starts on the hero page."""
+    """P20: in each lesson, the first 12 whole words of article paragraph 1 occur once before the questions, and that place is the hero page."""
     lines, ok = [], True
     data = book()
     for number, (a, b) in data['ranges'].items():
         rows = lesson_images(number)
         hero = rows[0][0] if rows else 0
-        start = paragraph_start_n(number)
-        with_start = [p for p in range(a, b + 1) if starts_on(start, data['flat'][p - 1])]
-        same = hero > 0 and hero in with_start
+        wanted = article_start_tokens(number)
+        question_page = next((p for p in range(a, b + 1) if 'Multiple Choice' in data['flat'][p - 1]), b + 1)
+        with_start = []
+        for page in range(a, min(b, question_page) + 1):
+            with_start += [page] * sequence_count(page_body_tokens(data['texts'][page - 1]), wanted)
+        same = hero > 0 and len(wanted) > 0 and with_start == [hero]
         lines.append(f'P20 lesson {number}: hero_page {hero}, paragraph1_page {",".join(map(str, with_start)) or "absent"}, same_page {same}')
         ok = ok and same
     return ok, lines
