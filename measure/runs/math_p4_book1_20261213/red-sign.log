@@ -63,7 +63,7 @@ record_commit_push: 3bfa3c49a3ef55909756f4210eaf8a8120548fb6 pushed
 record_correction_commit_push: 884bf0e70e9a92af66dbe7d4e42544d58ef3af82 pushed
 
 MEASURE_AGENT_RESULT
-status: incomplete
+status: fail
 task: The sign fix, Red round
 run_id: 11077
 role: Red
@@ -71,9 +71,32 @@ track: math_p4_book1_20261213
 phase: 1
 role_base_sha: 05d22d5556017804dbbe9a3801fd806d31536af3
 phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
-head: 884bf0e70e9a92af66dbe7d4e42544d58ef3af82
-commits: d0d7da8d530d36f897e67fe1097db00952f34a17,3bfa3c49a3ef55909756f4210eaf8a8120548fb6,834fae6df4d334f52d98160d58ba786789df9f09,884bf0e70e9a92af66dbe7d4e42544d58ef3af82
+head: a33168024c06fe7abea1b1d8fd8e806f20e627f9
+commits: d0d7da8d530d36f897e67fe1097db00952f34a17,3bfa3c49a3ef55909756f4210eaf8a8120548fb6,834fae6df4d334f52d98160d58ba786789df9f09,884bf0e70e9a92af66dbe7d4e42544d58ef3af82,125b83819dc2789a65e5683e8fae38add201c56b,e8f42f0ea10d06666241bc6f20f821c4d971f2b9,babb8678327fd97a765028dc13f45fda3e884923,8aa785283c189b67d06c9493a71fc3ec34286991,3cadfb909b8e01950276d3ae5ad4732cea007942,349831824c7e51b63bd55d2b7e026573bde7e63d,9cf36394ca552d3766068e4644d9d3ca3c1b6a58,7897a24634dd8f6d5de808aeb57fc46744c17348,a33168024c06fe7abea1b1d8fd8e806f20e627f9
 tests: targeted sign rows 104 total, 52 failed and 52 passed at base; tsc passed
 files: dashboard/__tests__/math-print-signs.test.ts; measure/runs/math_p4_book1_20261213/exception-record.md; measure/runs/math_p4_book1_20261213/red-sign.log
-remaining_failures: scratch reference verification and mutants MS1-MS25 were not run; combined guard reported SCIENCE_FREEZE_GUARD failure for a parallel Science commit
+remaining_failures: mutant proofs MS1-MS25 were not run; SCIENCE_FREEZE_GUARD fails because the Math schema commit 60c91eedc298f76491dff80e756a7034b7da1c28 touches the shared schema path listed as a Science path
 END_MEASURE_AGENT_RESULT
+
+## Follow-up round 2 (run_id 11077)
+
+followup_head_before_log: a33168024c06fe7abea1b1d8fd8e806f20e627f9
+base_command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts --maxWorkers=1 --reporter=dot
+base_result: exit 1; 104 rows; 52 failed; 52 passed
+base_f_rows: S1 V1-V21; S2 V1-V21; S6; S7; S13; S14 fraction; S14 mixed number; SC1-SC5
+base_p_rows: S3 V1-V21; S4 V1-V21; S5; S8 grades 1,2,3,5,6; S9-S12
+base_plan_comparison: no difference; F and P rows match section 3.7 and the probe outcomes
+reference_command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts --maxWorkers=1 --reporter=dot (scratch worktree)
+reference_result: exit 0; 104 rows; failed 0; passed 104
+scratch_reference_files: dashboard/lib/math/render.ts,dashboard/lib/math/styles.ts,dashboard/templates/partials/math/bilingual.html
+scratch_reference_removed: yes; detached worktree removed with git worktree remove --force
+final_test_sha256: 20cfbd869a6c21942b1571d7eca4a810ac46816ec032308ce79c46ea915229f1
+green_files: dashboard/lib/math/render.ts,dashboard/lib/math/styles.ts,dashboard/templates/partials/math/bilingual.html
+helper_rule: convert fractions and mixed numbers only when lesson grade is 4
+mutant_proofs: not_run; no MS1-MS25 mutant result is claimed
+SCIENCE_FREEZE_GUARD: fail; science_commits_not_in_science_record=1; science_files_equal_science_record=no; math_commits_touching_science=1
+science_guard_path_cause: commit 60c91eedc298f76491dff80e756a7034b7da1c28 changes dashboard/lib/workbook-schema.ts; guards.py includes that shared schema path in SCIENCE_LIST. It is a Math schema commit, not an unrecorded Science product commit. Science-card measure/ commits are recorded by the Science card and are outside SCIENCE_LIST.
+other_guard_labels: K1-K22=pass (22/22); EXCEPTION_GUARD=pass; LOOK_CONTRACT_GUARD=pass; SCHEMA_DIFF_GUARD=pass
+remaining: MS1-MS25 scratch mutation proofs are not run; Red round remains incomplete
+followup_test_commit: 7897a24634dd8f6d5de808aeb57fc46744c17348 pushed
+followup_record_commit: a33168024c06fe7abea1b1d8fd8e806f20e627f9 pushed
