@@ -1,0 +1,50 @@
+# Green log: Phase 1 base record, Math P4 Book 1
+
+track: math_p4_book1_20261213
+phase: Phase 1: The audit scripts, the P4 snapshot, the indicator order, the grade pin and the print probe [phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679]
+role: green (record keeping; no product file, test or script is edited)
+run_id: 11052
+route: claude-agent/sonnet#high
+base_head: a0294a9d2229daeb0b604e74a15d0e2775ba6126
+role_base_sha: a0294a9d2229daeb0b604e74a15d0e2775ba6126
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+phase_base_sha_is_base: no (HEAD is later than the phase base; see the next lines)
+commits_since_phase_base: 2 (77fc6b50 and a0294a9d)
+paths_changed_since_phase_base: 4 (measure/tracks.md, and 3 files in measure/tracks/math_p4_book1_20261213: metadata.json, plan.md, spec.md)
+paths_outside_measure_since_phase_base: 0
+dashboard_files_changed_since_phase_base: 0
+
+## Gates at the base (lint and tsc: one run each; tests: one heavy-run wrapper run)
+
+- lint_exit: 1
+- lint_problems_total: 6 (2 errors, 4 warnings)
+- tsc_exit: 0 (no output)
+- full_run_sha: a0294a9d2229daeb0b604e74a15d0e2775ba6126 (HEAD at the start of the run)
+- head_at_end_of_run: dc24e86244f2a59fcf63544f67e050c16a87fe37 (later commits of the parallel Science card; 9 commits, all under measure/)
+- dashboard_files_changed_since_full_run: 0 (git diff --name-only a0294a9d HEAD -- dashboard prints nothing)
+- tests_exit: 0
+- tests_total: 5145
+- test_files_total: 289
+- tests_failed_files: 0
+- base_failing_files: none
+- dashboard_clean: yes for tracked files (0 modified tracked files under dashboard/); 6 untracked paths of other work under dashboard/ (not staged, not part of this task)
+- tmpdir: /home/daniebo/.cache/tmp, one run, no Ghostscript failure (all 289 files passed)
+- track_files: 5 (tracked files in the Math track folder and runs folder when this log was written, before this log)
+- log_copy_scan: not_applicable (no package)
+- publication_task: open (Task R2hqbW5pYmI1YUxKRU52Sw)
+
+### Lint base list (file relative to dashboard/, rule, level)
+
+lint_problem: __tests__/plan-level-bank-5-9.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: __tests__/quest-cover-template.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: app/review/sheet/[book]/page.tsx unused-eslint-disable-directive (no rule id in the output; the directive names @next/next/no-img-element) warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-empty-object-type error
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-unused-vars warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-explicit-any error
+
+## Notes
+
+- This list equals the lint base list of the Science P4 card at its base (same 6 problems by file and rule).
+- Lint, tsc and test outputs were saved outside the repository, read through a filter that drops Thai lines, and not copied here.
+- The task checks LOOK_CONTRACT_GUARD and EXCEPTION_GUARD are not part of this task and were not run.
+- No product file, test or script was edited by this role.
