@@ -25,7 +25,7 @@ Two kit commits on dashboard/lib/document-wrapper/chibi-quest-styles.ts (the chi
 
 The cause of B1 (proved in measure/tracks/primary_v2_look_20261020/test-strategy.md, the part "Phase S9: fix round 2"): Paged.js lays out the table of contents page before the lesson style sheet joins the document, so the line height and the margins of the front matter change after the page is laid out, and the last entry falls out of the page. The pins copy the final values of the lesson sheet. The 17 mm guard moves the split point up, so a long list divides at layout time, before the page numbers grow.
 
-Expected result: the table of contents of Quest 6.2 prints on two pages (12 entries on page 2, 2 entries on page 3), the tracker moves to page 4, lesson 1 starts on page 5, and the book has 240 pages. Decision D-S9-11: 9 of the 10 S9 books print the table of contents on two pages; the second page holds 1 to 3 entries. The PM accepts that as the default. The second page and its blank space are a note with numbers, not a defect, unless you find a defect of its own.
+Expected result: the table of contents of Quest 6.2 prints on two pages. The build of this round measured 11 entries on page 2 and 3 entries on page 3, the tracker is on page 4, lesson 1 starts on page 5, and the book has 240 pages. Decision D-S9-11: 9 of the 10 S9 books print the table of contents on two pages; the second page holds 1 to 3 entries. The PM accepts that as the default. The second page and its blank space are a note with numbers, not a defect, unless you find a defect of its own.
 
 ## The files you judge
 

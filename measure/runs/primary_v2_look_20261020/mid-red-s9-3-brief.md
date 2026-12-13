@@ -66,7 +66,7 @@ This book is the first of the Adventure series, so the FULL set applies. The swe
 | M40 | a stray folder `primary/zz-stray-a2/` | S9-R10 |
 | M47 | one picture path to a missing file | S9-R14 |
 | M48 | one line added to the helper | S9-R15 |
-| M49 | `seriesName` Adventure with `cefrLevel` A2 | S9-R16 |
+| M49 | `seriesName` Quest with `cefrLevel` A2 (the Quest A2 preface matches) | S9-R16 |
 
 Each mutant must fail its named row, and the tree must be clean after each restore.
 
