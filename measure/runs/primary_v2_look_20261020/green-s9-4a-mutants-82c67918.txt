@@ -1,0 +1,27 @@
+Phase S9 Green A mutant record, Adventure 7.2 (track primary_v2_look_20261020)
+run_id: 10800
+role_base_sha: 82c67918c6242c5f75554f191baae5273f175273
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Test file: dashboard/__tests__/adventure-7.2-project.test.ts (no edit). Helper: dashboard/__tests__/helpers/book-project-rows.ts (no edit).
+Set: the short set of test-strategy.md part Phase S9: M2, M6, M9, M10, M12, M13, M14, M31, M38 (one run, the preface loader), M43.
+Command per run: CI=true npx vitest run __tests__/adventure-7.2-project.test.ts -t <row> (MEASURE_PHASE_BASE_SHA = eec618ea), inside the heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp.
+Scratch repository: /home/daniebo/.cache/tmp/s9-4-proof, outside the repository (shared clone of HEAD 82c67918, sparse checkout, one scratch commit holding the Green change). The repository held no mutant at any time.
+After each mutant: git checkout and git clean in the scratch copy (the only leftover path was the scratch output file out.txt). Every output held 0 Thai characters.
+
+baseline: Tests 16 passed (16)
+M2  delete the lesson 05 file                              -> S9-R02 exit 1, 1 failed | 15 skipped
+M6  levelNumber as the number 7.2                          -> S9-R03 exit 1, 1 failed | 15 skipped
+M9  one article_url to /b/a7-2/15                          -> S9-R05 exit 1, 1 failed | 15 skipped
+M10 package l08 meta.key to a7-2/9                         -> S9-R06 exit 1, 1 failed | 15 skipped
+M12 one word changed in lesson 01                          -> S9-R08 exit 1, 1 failed | 15 skipped
+M13 seriesName 'Adventure 7.2' with levelNumber set        -> S9-R09 exit 1, 1 failed | 15 skipped
+M14 one key added to primary/quest-4-a1/project.json       -> S9-R10 exit 1, 1 failed | 15 skipped
+M31 key adventure-7.2 registered, project folder removed   -> S9-R13 exit 1, 1 failed | 15 skipped
+M38 one line added to dashboard/lib/preface-loader.ts      -> S9-R11 exit 1, 1 failed | 15 skipped
+M43 levelNumber set to the package raLevel (7)             -> S9-R09 exit 1, 1 failed | 15 skipped
+final full run on the restored copy: Tests 16 passed (16)
+
+Result: 10 of 10 mutant runs fail their named row.
+Known weakness (not a fault of this Green): the short set holds no M44. Row S9-R10 (c) compares each earlier S9 folder with
+the base eec618ea, where that folder does not exist, so every file reads status A. An edit of a file in an earlier S9 book
+(for example adventure-7.1-a2) keeps status A and S9-R10 (c) does not fail. The Red log mid-red-s9-4-c2f74f09.log records the same.
