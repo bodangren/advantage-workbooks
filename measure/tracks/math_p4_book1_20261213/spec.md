@@ -1,6 +1,6 @@
 # Track: Math Advantage P4 Book 1, lessons 1 to 14, in English with the Thai slots marked
 
-Author model: claude-agent/sonnet#xhigh (run_id 10975). Track setup 2026-12-13. Revised 2026-12-14 after the spec review of 0fea860b (run_id 10982). Revised again 2026-12-14 after the second spec review of 0393f738 (run_id 10989). No third review follows (see the section "Spec review record").
+Author model: claude-agent/sonnet#xhigh (run_id 10975). Track setup 2026-12-13. Revised 2026-12-14 after the spec review of 0fea860b (run_id 10982). Revised again 2026-12-14 after the second spec review of 0393f738 (run_id 10989). No third review follows (see the section "Spec review record"). Revised a third time 2026-12-14 after the two strategy roles (run_id 10997). The file `test-strategy.md` is the contract for the gates. Where this file and the strategy differ, this file follows the strategy.
 
 Source: PM card of 2026-12-13 23:40. The PM names the card `math_p4_book1_20261213`. The card is funded under the capacity outcome `workbooks-print` (F3).
 
@@ -23,7 +23,7 @@ The Math renderer already prints the v2 look (F9). The fact finding of this setu
 
 The English text is written here. The Thai is not. Every Thai field keeps a `[TH: <hint>]` slot marker, exactly as in P3. Daniel checks the Thai later through his own gate. The English lessons do not wait for it.
 
-The real packages, the topic list, the ordered indicator list, the slot lists, the real snapshot and the PDFs stay outside the public repository. Nothing is published and nothing is pushed while the publication question stays with Daniel.
+The real packages, the topic list, the ordered indicator list, the slot lists, the real snapshot and the PDFs stay outside the public repository. Nothing is published, and no real data is pushed, while the publication question stays with Daniel.
 
 ## Facts and sources
 
@@ -55,7 +55,7 @@ Each fact has a path and a line. Paths that start with `../` are read-only sourc
 | F22 | The folder `~/Desktop/handoff/math-p4-b1/` does not exist at setup. The P3 folder holds the sub-folders `package`, `topics`, `slots`, `snapshot` and `pdf`. | probe: a listing of `~/Desktop/handoff/`, 2026-12-13 |
 | F23 | The Math P3 card learned two content rules that P4 meets: an indicator that names Thai numerals cannot show them in a package with 0 Thai characters, and the Thai card decides the Thai form (M3); the student book prints no answer text, so the printed slot count is the `slots` label less the answer-reference slots (M6). The release names no process node for some rows, and the lesson invents no link (M5). | `measure/tech-debt.md:25` (Math addendum, items M3, M5, M6) |
 | F24 | The base lint list is a live value. This spec pins no count. The first task of the plan copies the live list from one `npm run lint` run at the base, before any file changes. The log of that task is the record. | `plan.md`, Phase 1, the task "Record the Phase 1 base" |
-| F25 | The publication question: Task R2hqbW5pYmI1YUxKRU52Sw stays open. No push happens. | `measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md:229`; `measure/tracks.md:145` |
+| F25 | The publication question: Task R2hqbW5pYmI1YUxKRU52Sw stays open. No real data is pushed. The cited P3 plan path moves at the P3 archive, and a reader then finds it under `measure/archive/` (DEF-15). | `measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md:229`; `measure/tracks.md:145` |
 | F26 | The Math P3 content review blocking set: an answer reference that is wrong; a statement that is false or outside its row; a step that pupils cannot do; an unsafe activity; Thai in the file; a tag that does not fit its step. | `measure/tracks/math_p3_book1_lessons_2_14_20261207/spec.md:41` (F15 of that spec) |
 
 ## What the P3 harness hard-codes
@@ -111,7 +111,7 @@ Option A is in force, as in P3 (F25). The rule adds the P4 folder.
 - **Internal and never tracked:** the real lesson packages of lessons 1 to 14, the topic list, the ordered indicator list, the slot lists, the real snapshot, and the PDF files. They live in `~/Desktop/handoff/math-p4-b1/` with the sub-folders `package/`, `topics/`, `slots/`, `snapshot/` and `pdf/`.
 - **Why outside the repository:** no stray `git add` can stage the folder. Every worktree sees the same copy. `git clean` cannot delete it.
 - **The logs** of this track hold labels, counts, hashes, lesson numbers, step names, item numbers and file paths. They hold no lesson text and no node id.
-- **No push.** No role of this track pushes. The push waits for the publication answer of Task R2hqbW5pYmI1YUxKRU52Sw.
+- **No push of real data.** The real packages, the snapshots, the slot lists, the topic lists and the PDFs are outside the repository, so no push can carry them. The role that makes a commit of tracked labels and counts may push it, after the leak checks pass for its staged paths. On a rejected push, the role runs `git pull --rebase` and pushes again. It never uses a force push, an amend or a reset. The publication of the book waits for the publication answer of Task R2hqbW5pYmI1YUxKRU52Sw.
 
 ## The Thai rule
 
@@ -160,7 +160,7 @@ The product files stay frozen at the immutable base. The base is `track_base_sha
 
 ### (a) The grade pin
 
-- The Math lesson schema accepts an integer grade from 1 to 6, as the Science lesson schema and the Math package meta do (F6). A grade 4 lesson parses. A grade 3 lesson still parses. A grade of 0, 7, 3.5, the string "3" and null fail with the issue at the path `grade`.
+- The Math lesson schema accepts an integer grade from 1 to 6, as the Science lesson schema and the Math package meta do (F6). A grade 4 lesson parses. A grade 3 lesson still parses. A grade of 0, 7, -1, 8, 3.5, 4.5, the string "3", the string "4", null and a missing key fail with the issue at the path `grade`. The plan rows G2 and G3 pin the range at both ends.
 - A synthetic Math package with `meta.grade` 4 and `lesson.grade` 4 passes the checker with 0 FAIL. A package with `meta.grade` 4 and `lesson.grade` 3 fails the row `meta-agree`.
 - The renderer passes the series level of the package to the document wrapper: `Grade 4` for a grade 4 package and `Grade 3` for a grade 3 package. The printed document title stays `Math Advantage Workbook - Lesson N: <title>`.
 - **Non-goal.** The printed lesson shows no grade today (F8), as in P3. This card adds no visible grade text. A visible grade is a separate decision of the PM (open question 14).
@@ -182,9 +182,10 @@ The renderer prints a bilingual field as plain escaped text (`dashboard/template
 | Minus | the sign U+2212 with one space on each side | `9 − 5` |
 | Plus | the sign U+002B with one space on each side | `4 + 5` |
 | Decimal | digits, the point U+002E, digits | `0.75` |
+| Large number | digits, with a comma before every group of three digits from the right, no space | `125,000` |
 | Hyphen | the hyphen-minus U+002D, in prose and in ranges only | `well-known`, `10-20` |
 
-- The ASCII slash is never a division sign. The letter x is never a times sign. The hyphen-minus is never a minus sign in an expression. A comma is never a decimal mark.
+- The ASCII slash is never a division sign. The letter x is never a times sign. The hyphen-minus is never a minus sign in an expression. A comma is never a decimal mark. A comma followed by exactly three digits is a thousands mark, and it prints as typed. A space is never a thousands mark. The shape audit checks these rules in every package (`SHAPE_AUDIT`, strategy SA1): the labels `expr_ascii_division`, `expr_letter_times`, `expr_hyphen_minus`, `expr_comma_decimal` and `expr_in_forbidden_field`.
 - **Scope: grade 4 only.** The print of a fraction and of a mixed number applies to a package of grade 4 only. The shared bilingual partial also renders the P3 book, where a numeric slash can mean a division. A package of grade 3 prints every input form as typed, and its HTML does not change. A Red row and the probe label `grade3_unchanged` check this.
 - **Visible fields.** The `en` text of these fields prints in the student book through the shared bilingual partial. An expression may occur in each of them. The sign probe checks the print outcome in every one of them. The probe label `visible_fields_probed` equals the number of rows of this list.
   - V1 `warm-up` prompt. V2 `warm-up` item text.
@@ -199,7 +200,7 @@ The renderer prints a bilingual field as plain escaped text (`dashboard/template
   - V18 `challenge` prompt. V19 `challenge` item text.
   - V20 `language-questions` question.
   - V21 `lesson-reflection` prompt.
-- **Answer fields.** An answer or a model answer may hold an expression in the same input forms, because the writer and the checker read it. These fields print nowhere, by design (section (f)). They are the `answer` of each `try-together`, `practice` and `challenge` item and the `answer` of `read-the-problem`. They are also the model `answer` of `explain-your-thinking`, the `model_answer` of each `language-questions` question and the `answer_option_id` of each `check` item. The probe does not ask for a sign or a fraction in them. It asserts the opposite: no value of these fields appears in the student HTML or in the PDF text.
+- **Answer fields.** An answer or a model answer may hold an expression in the same input forms, because the writer and the checker read it. These fields print nowhere, by design (section (f)). They are the `answer` of each `try-together`, `practice` and `challenge` item and the `answer` of `read-the-problem`. They are also the model `answer` of `explain-your-thinking` and the `model_answer` of each `language-questions` question. The `answer_option_id` of each `check` item is an id that equals an option id. It never holds an expression, and the probe puts the sentinel in that id and in the option id. The probe puts a unique sentinel and the input forms into these fields, and it puts only the sentinel into an id. It asserts that no value of these fields appears in the student HTML or in the PDF text.
 - **Fields where expressions must not occur:** every id (`id`, `slot_id`, option `id`, `answer_option_id`, `indicator`), every `th` slot marker and its hint, the step titles, the lesson title, the `word` of a key word, the picture captions and the `forge_brief`.
 - **The probe outcomes.** The sign probe of Phase 1 renders synthetic packages through the real Math renderer. It runs three checks.
   - **Check 1, the visible expression check.** The probe puts each input form into every visible field kind V1 to V21 of a grade 4 package. It records `ok` or `defect` for each class:
@@ -207,9 +208,10 @@ The renderer prints a bilingual field as plain escaped text (`dashboard/template
     - Mixed number: the print shows the whole number and then such a fraction on one baseline.
     - Division, multiplication, minus and plus: the print shows the sign of the input form, and not a hyphen, a letter or an ASCII slash.
     - Unchanged text, a guard against over-conversion: prose with a slash or a hyphen (`km/h`, `and/or`, `well-known`, `10-20`) and decimals print as typed, with no added element and no changed code point.
+    - Escape and round trip: text such as `<img src=x onerror=alert(1)>` in a field prints as escaped text, and no element is built from the input (`escape_ok`). The PDF text holds each of U+00F7, U+00D7 and U+2212 as often as the HTML text does, and it holds no U+FFFD (`pdf_sign_roundtrip`).
   - **Check 2, the answer exclusion check.** The probe puts a unique sentinel and the input forms into every answer field. The label `answer_exclusion` reads `ok` when no sentinel and no answer marker appears in the student HTML or in the PDF text.
-  - **Check 3, the grade 3 check.** The probe renders the same text in a grade 3 package. The label `grade3_unchanged` reads `ok` when no fraction element appears and every character prints as typed.
-- **Which outcomes need a round.** A `defect` in any class of check 1 opens the sign Red round and the sign Green round of Phase 1. A `defect` for unchanged text opens them too, because the fix must not change prose. A `defect` of check 3 after the Green round is a regression, and it fails the round. An `answer_exclusion: defect` is not a sign class. It is a wrong output of the base renderer. The sign round does not fix it. The task stops, and the orchestrator asks the PM. When every class reads `ok`, the plan marks the two rounds as not run, with the probe labels as evidence.
+  - **Check 3, the grade 3 check.** The probe renders the same text in a grade 3 package and in a grade 5 package. The label `grade3_unchanged` reads `ok` when no fraction element appears and every character prints as typed. The label `grade5_unchanged` reads the same for grade 5.
+- **Which outcomes need a round.** A `defect` in any class of check 1 opens the sign Red round and the sign Green round of Phase 1. The same holds for a `defect` in `pdf_fraction_print`, `pdf_sign_print`, `pdf_sign_roundtrip`, `grade3_unchanged`, `grade5_unchanged` or `escape_ok` (decision P1-D5, DEF-4). A defect that only the PDF shows needs a testable cause in the markup or the CSS string. The Red role names that cause. A PDF-only defect with no testable cause stops the task, and the orchestrator asks the PM. A `defect` for unchanged text opens them too, because the fix must not change prose. A `defect` of check 3 after the Green round is a regression, and it fails the round. An `answer_exclusion: defect` is not a sign class. It is a wrong output of the base renderer. The sign round does not fix it. The task stops, and the orchestrator asks the PM. When every class reads `ok`, the plan marks the two rounds as not run, with the probe labels as evidence.
 - **HTML does not prove the print.** An HTML check does not prove the vertical placement of a fraction in the PDF. The print check looks at the PDF pages. The probe looks at the PDF pages of the synthetic package. The content review role records `fraction_print: ok|defect` on every page that holds a fraction, in the look check file of each lesson whose row names fractions or mixed numbers. The pre-flight label `fraction_lessons` names those lessons. A fraction that prints on one line with a slash is a blocking look finding of product cause.
 - A change of the renderer after lesson 1 is not part of Phase 1. It follows the controlled exception (F19).
 
@@ -274,7 +276,7 @@ The renderer prints a bilingual field as plain escaped text (`dashboard/template
 
 ### (j) Nothing is published
 
-- No push happens while the publication question stays with Daniel (Task R2hqbW5pYmI1YUxKRU52Sw).
+- No real data is pushed while the publication question stays with Daniel (Task R2hqbW5pYmI1YUxKRU52Sw). A commit of tracked labels and counts may be pushed by the role that makes it.
 - No tracked file of this track holds a real node id, a real title or a lesson text. The rule covers the track folder and the runs folder.
 - The `RELEASE_LEAK_CHECK` of the plan passes at the end of every phase and at the verification task of each opening of Phase E.
 - A Claude role runs the closing scan on all records up to the closeout, before any publication.
@@ -288,7 +290,7 @@ The renderer prints a bilingual field as plain escaped text (`dashboard/template
 - **No release data in the public repository.** `RELEASE_LEAK_CHECK` proves it. Its node patterns include the shorter forms that the release loader accepts (`dashboard/lib/math/release.ts:58`).
 - **Read-only on the other repositories.** The release folder is read, never written.
 - **TypeScript strict:** `npx tsc --noEmit` shows no error.
-- **Logs hold no lesson text.** A Claude role scans the logs and records against the real packages (`LOG_COPY_SCAN`). The scan finds runs of 6 or more words, and it finds whole titles and short fields of any length, one-word fields included. A one-word field counts when it stands alone in a record: in quotes, in a code span, or alone in a line or a table cell. A Claude role reads each such match in place and rewrites the record line. It runs with synthetic controls in Phase 1. It runs on the real records at the end of lesson 1, at each phase verification, at the final acceptance and at the closeout.
+- **Logs hold no lesson text.** A Claude role scans the logs and records against the real packages (`LOG_COPY_SCAN`). The scan finds runs of 6 or more words, and it finds whole titles and short fields of any length, one-word fields included. A one-word field counts when it stands alone in a record: in quotes, in a code span, or alone in a line or a table cell. A Claude role reads each such match in place and rewrites the record line. The whole-value scan matches only in the log and evidence files that this track writes. It also matches in the two memory files and in the commit message dump. It does not match in `spec.md`, `plan.md` or `test-strategy.md` (DEF-9). It runs with synthetic controls in Phase 1. It runs on the real records at the end of lesson 1, at each phase verification, at the final acceptance and at the closeout.
 - **Independent verdicts.** The writer of a lesson never gives its look verdict. The reviewer of a reprint is never the fixer.
 
 ## Dates and the stop rule
@@ -346,19 +348,20 @@ Each item has a command or a test in `plan.md`. No count is pinned here. A count
 
 - [ ] The Red test file of the grade pin exists, fails at the Red base, and passes at the Green head. The task that makes each commit records it right after the commit.
 - [ ] The schema history holds the grade change and nothing else. The check goes commit by commit from the grade Green commit onward, and the Science block changes only in a commit of the Science record (`SCHEMA_DIFF_GUARD`).
-- [ ] The sign probe records its labels before lesson 1, with the input forms of section (b). Check 1 covers every visible field kind V1 to V21. Check 2 asserts that no answer field prints. Check 3 holds grade 3 unchanged. The PDF part runs on a Claude route. A Red round and a Green round ran for each defect class that the probe recorded, or the plan records them as not run with the probe labels.
+- [ ] The sign probe records its labels before lesson 1, with the input forms of section (b). Check 1 covers every visible field kind V1 to V21. Check 2 asserts that no answer field prints. Check 3 holds grade 3 unchanged. The PDF part runs on a Claude route. A Red round and a Green round ran for each defect class that the probe recorded, or the plan records them as not run with the probe labels. The early Review A of the sign Green diff ran before lesson 1, or the plan records it as not run (decision P1-D9).
 - [ ] The product diff against `track_base_sha` lists only the files of the recorded commits, the planned changes and the exception commits of all openings. Every commit that touches a product file is in the record, and the task that makes it writes its record line right after it. Each recorded commit holds only the paths of its round and role (`EXCEPTION_GUARD`). A phase without a recorded commit holds an empty phase diff. The Science record is read, and its commits are not counted as Math changes (`SCIENCE_FREEZE_GUARD`).
 - [ ] The pre-flight reports the count of available P4 indicators before any lesson task. The P4 snapshot passes `RELEASE_VERIFY`, and its sha256 equals the sha256 of the P3 snapshot of the same release.
-- [ ] `PROJECT_TESTS` (the full suite, one run, no filter), `PROJECT_TSC` and `PROJECT_LINT` pass at the end of every phase. A fresh full run is required when `git diff --name-only <full_run_sha> HEAD -- dashboard` prints a file. The lint problem list equals the base list that the Phase 1 base task records.
+- [ ] `PROJECT_TESTS` (the full suite, one run, no filter), `PROJECT_TSC` and `PROJECT_LINT` pass at the end of every phase. `PROJECT_TESTS` passes when the set of failing test files equals the base set that the Phase 1 base task records (decision P1-D4, DEF-8). The suite is not assumed clean. A fresh full run is required when `git diff --name-only <full_run_sha> HEAD -- dashboard` prints a file. The lint problem list equals the base list that the Phase 1 base task records.
 - [ ] `THAI_GREP` is clean over the files of this track, the changed schema file and the board text, with its control.
 - [ ] `RELEASE_LEAK_CHECK` is clean, with its control, at the end of every phase, at the verification of each opening of Phase E and at the closeout. Its node patterns include the shorter forms, and the node id check of the plan holds no hit in the track folder.
 - [ ] The audit scripts pass their synthetic controls before any task that needs them: the good package passes and each bad package fails with its own label. The controls include a decimal point inside an instruction, a repeated worked example at one path, and a one-word field that is not a title or a caption. The scan of the real records runs at the end of lesson 1 and at each phase verification.
+- [ ] The strategy additions SA1 to SA9 and the decisions P1-D1 to P1-D13 of the plan hold, each with its control. `guards.py --selftest` passes the scenarios K1 to K22. The shape audit labels `expr_*` are 0 for every package. The grade rows G1 to G10 pass at the Green head. `SHARED_PRINT_GUARD` finds no commit of this track on a shared print file.
 - [ ] The review pass gives no wrong-output finding. A wrong-output finding of product cause opens Phase E.
 - [ ] Phase E ran (E1, or E1 and E2), or the plan marks it not run with the review results as evidence. When it ran, the run file holds the exception record of each opening. Each opening holds the full reprint of every printed lesson. Each opening holds a fresh independent look check of every page of every reprinted lesson. A third need stopped the card and told the PM.
 - [ ] The dated check of 2027-01-22 records the progress and the demo warning, and the dated check of 2027-02-19 records the authorship decision and the March fallback. The orchestrator told the PM of each risk at once. An exception opening recorded its schedule impact when it opened and before the paused phase resumed.
 - [ ] The closing scan: a Claude role runs `LOG_COPY_SCAN` and the node id check on all records up to the closeout, before any publication.
-- [ ] `measure/tech-debt.md` and `measure/lessons-learned.md` hold 50 lines or fewer and 0 Thai characters.
-- [ ] The publication Task R2hqbW5pYmI1YUxKRU52Sw stays open, and no push happened.
+- [ ] `measure/tech-debt.md` and `measure/lessons-learned.md` hold 50 lines or fewer and 0 Thai characters. The Math card closes after the Science card. Its memory task shortens only Math rows and keeps each file at 50 lines or fewer (risk R-6).
+- [ ] The publication Task R2hqbW5pYmI1YUxKRU52Sw stays open, and no real data was pushed (the leak checks).
 - [ ] The archive line of the last phase names the owner `deferred:public Task R2hqbW5pYmI1YUxKRU52Sw`.
 
 ## Open questions for the PM (each has a default)
@@ -375,10 +378,21 @@ Each item has a command or a test in `plan.md`. No count is pinned here. A count
 10. **The batch script.** Default: no change. The script keeps its P3 pins and the closeout records the debt (F10).
 11. **The audit scripts.** Default: copy the three Math P3 scripts to `~/.cache/math-g4-audit/` and run their controls again. The audits compare the lessons inside the P4 folder only. A scan against the P3 packages is a debt item.
 12. **The metadata key.** Default: `metadata.json` holds the key `capacity_outcome` with the value `workbooks-print`, as the Math P3 card does (F3).
-13. **The push.** Default: no push. The orchestrator runs the leak check after the closeout and waits for the publication answer.
+13. **The push.** Default: no push of real data. A commit of tracked labels and counts may be pushed by the role that makes it, after the leak checks pass. The orchestrator runs the leak check after the closeout and waits for the publication answer.
 14. **A visible grade.** The printed book shows no grade today, as in P3 (F8). Default: this card adds no visible grade, and the grade test checks the argument that the renderer passes. A visible grade needs a change of the document wrapper, a shared file. That is a separate decision of the PM.
 15. **The exception rule.** Default: the controlled exception of section "The controlled exception". The alternative is to stop the card at the first blocking print defect and ask the PM. The PM can order the alternative.
 16. **The number of openings.** Default: two (E1 and E2). A third need stops the card, and the orchestrator asks the PM.
+17. **The early Review A (P1-D9).** Default: yes, only when the sign round ran.
+18. **The guard script (P1-D10).** Default: yes, `~/.cache/math-g4-audit/guards.py` with `--selftest`.
+19. **The strategy additions SA1 to SA9.** Default: all in.
+20. **The suite gate (P1-D4).** Default: the set of failing test files equals the base set.
+21. **A defect that only the PDF shows (P1-D5).** Default: a testable markup or CSS cause, else the PM decides.
+22. **The verification route (P1-D12).** Default: Claude for every verification task.
+23. **The golden hash of grade 3 (row S8).** Default: pin the sha256 of the body with its style block removed, taken at the sign Red base.
+24. **The technique of row SC3.** Default: the Red role chooses between the two listed techniques and logs the choice.
+25. **The product commit tag.** Default: `(track_id: math_p4_book1_20261213)` in every product commit subject.
+26. **Large numbers (DEF-18).** Default: digits with a comma before every group of three digits from the right, printed as typed. The form audit does not flag a three-digit group.
+27. **The memory files.** Both files sit at 50 lines, and the Science card edits the same files. Default: the Science card closes first. The Math memory task shortens only Math rows. When no room is possible, the task stops and the orchestrator tells the PM.
 
 
 ## Spec review record
@@ -387,5 +401,6 @@ Each item has a command or a test in `plan.md`. No count is pinned here. A count
 - Round 2 failed. Run ids 10986 and 10987. Reviewed head 0393f738. The Math findings were F3, F4, F11, F12, F13, F14, F15, F16, F17, F18, F19 and F20.
 - The findings were revised in the commit that follows head 0393f738. No third review runs.
 - The orchestrator accepted the residual risk under its default rule. This card does not claim that the findings are closed beyond the changes in the spec and the plan.
+- Strategy review of 2026-12-14 (run_id 10992 for Math, run_id 10991 for Science). The strategy roles listed 18 defects of this card (DEF-1 to DEF-18) in `test-strategy.md`, section 14.1. The build revision (run_id 10997) fixed each defect in this file and in the plan. It adopted the strategy additions SA1 to SA9 and the decisions P1-D1 to P1-D13. The strategy is the contract for the gates.
 - Where two findings conflicted, the stricter rule applies. The review criterion (F4) uses one set that holds F26 and the blocking look findings. The guards (F11, F12, F20) use the per-commit check and read the Science record.
 - Strategy and Review A re-check the design of the record, the guards, the sign probe and the dated checks.

@@ -1,6 +1,6 @@
 # Track: Science Advantage P4 Book 1, lessons 1 to 14, in English with the Thai slots marked
 
-Author model: claude-agent/sonnet#xhigh (run_id 10975). Track setup 2026-12-13. Revised 2026-12-14 after the spec review of 0fea860b (run_id 10982). Revised again 2026-12-14 after the second spec review of 0393f738 (run_id 10989). No third review follows (see the section "Spec review record").
+Author model: claude-agent/sonnet#xhigh (run_id 10975). Track setup 2026-12-13. Revised 2026-12-14 after the spec review of 0fea860b (run_id 10982). Revised again 2026-12-14 after the second spec review of 0393f738 (run_id 10989). No third review follows (see the section "Spec review record"). Revised a third time 2026-12-14 after the two strategy roles (run_id 10997). The file `test-strategy.md` is the contract for the gates. Where this file and the strategy differ, this file follows the strategy.
 
 Source: PM card of 2026-12-13 23:40. The PM names the card `science_p4_book1_20261213`. The card is funded under the capacity outcome `workbooks-print` (F3).
 
@@ -16,7 +16,7 @@ The strategy names Science P3 Book 1 and P4 Book 1, demo-ready by the freeze 202
 
 The English text is written here. The Thai is not. Every Thai field keeps a `[TH: <hint>]` slot marker, exactly as in P3. Daniel checks the Thai later through his own gate. The English lessons do not wait for it.
 
-The real packages, the topic list, the ordered indicator list, the slot lists, the real snapshot and the PDFs stay outside the public repository. Nothing is published and nothing is pushed while the publication question stays with Daniel.
+The real packages, the topic list, the ordered indicator list, the slot lists, the real snapshot and the PDFs stay outside the public repository. Nothing is published, and no real data is pushed, while the publication question stays with Daniel.
 
 The fact finding of this setup (section "What the P3 harness hard-codes") found no code change that every P4 lesson needs. The Science renderer already prints the v2 look. The Science schema and checker already accept grade 4. The plan therefore plans no product change. It holds one conditional exception phase with at most two openings, E1 and E2 (section "The controlled exception"). An opening runs only if a blocking print defect or a spec finding needs a product fix. The Math card has a real code delta: see `measure/tracks/math_p4_book1_20261213/spec.md`.
 
@@ -53,7 +53,7 @@ Each fact has a path and a line. Paths that start with `../` are read-only sourc
 | F25 | The folders `~/.cache/sci-p4`, `~/.cache/sci-p5`, `~/.cache/sci-p3-*` and `~/.cache/math-p4-*` exist. They belong to the phases of the P3 cards. This card names its scratch folders `~/.cache/sci-g4-*`, so that no folder collides. | probe: a listing of `~/.cache`, 2026-12-13 |
 | F26 | The folder `~/Desktop/handoff/science-p4-b1/` does not exist at setup. The P3 folder holds the sub-folders `package`, `topics`, `slots`, `snapshot` and `pdf`. | probe: a listing of `~/Desktop/handoff/`, 2026-12-13 |
 | F27 | The base lint list is a live value. This spec pins no count. The first task of the plan copies the live list from one `npm run lint` run at the base, before any file changes. The log of that task is the record. | `plan.md`, Phase 1, the task "Record the Phase 1 base" |
-| F28 | The publication question: Task R2hqbW5pYmI1YUxKRU52Sw stays open. No push happens. | `measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md:304`; `measure/tracks.md:140` |
+| F28 | The publication question: Task R2hqbW5pYmI1YUxKRU52Sw stays open. No real data is pushed. A path that moves at the P3 archive is read from `measure/archive/` then. | `measure/tracks/science_p3_book1_lessons_2_14_20261205/plan.md:304`; `measure/tracks.md:140` |
 | F29 | The independent review rule: the look verdict belongs to an independent content review role, and the writer of a lesson does not give it. The look check reads every page of the PDF, not only the changed pages. After a fix, the review role looks again at every page of each changed lesson. | `measure/tracks/math_p3_book1_lessons_2_14_20261207/spec.md:156`, `:158`, `:160`; `measure/tracks/science_p3_book1_lessons_2_14_20261205/spec.md:41`, `:194` |
 | F30 | The step 4 partial prints no picture. The step 6 partial in the drawing mode prints no column. A picture on step 4, or a populated `columns` list with `mode: drawing`, therefore loses its printable slot under the frozen renderer. | `dashboard/templates/partials/science/collect-vocabulary.html:1-5`; `dashboard/templates/partials/science/record-data.html:3-12`; `dashboard/lib/science/render.ts:65` (`isTable`) |
 
@@ -89,10 +89,10 @@ The product files stay frozen at the immutable base. The base is `track_base_sha
 - **When an opening runs.** An opening runs only if a blocking print defect or a spec finding needs a product fix. A blocking print defect is a blocking look finding of section (e) whose cause is the renderer, a template, the CSS or a print script. A spec finding is a wrong-output finding of the review pass. A content problem does not open Phase E. The content fix round repairs it in the package.
 - **The two openings.** E1 opens at the first such defect. E2 opens only if a new product defect appears after E1 closed. E1 is closed when its verification task has committed. A product defect that the E1 look checks or the E1 Review A record, and that E1 does not fix, also opens E2. Each opening has its own base SHA (the HEAD when it opens). Each opening has its own Red test file with the opening number in its name. Each opening has its own section of the record. A third need stops the card. The orchestrator then writes the finding in the record and tells the PM.
 - **What an opening holds.** A Red task with a failing test for the defect. A Green task by a different model family. A full reprint of every lesson already printed. A fresh look check of every page of every reprinted lesson, by a review role other than the Green role. A Review A of the exception diff. A reconcile task. A verification task.
-- **The rule of the record.** The record is the run file `measure/runs/science_p4_book1_20261213/exception-record.md`. Every commit that touches a product file is an exception commit. The role that makes the commit writes its SHA and its file list into the record right after the commit. It does this in the same task. It commits the record. The guard task that follows reads the record. No guard needs a SHA that a later task records. The reconcile task compares the record with `git log` and adds no commit line. A product file that differs from the base without a recorded commit is a blocking finding.
+- **The rule of the record.** The record is the run file `measure/runs/science_p4_book1_20261213/exception-record.md`. Every commit that touches a product file is an exception commit. The role that makes the commit writes its SHA and its file list into the record right after the commit. It does this in the same task. It commits the record. The guard task that follows reads the record. No guard needs a SHA that a later task records. The record lists the recorded commits. The reconcile task compares the record with `git log` and adds no commit line. `git log` only reconciles the record. A product file that differs from the base without a recorded commit is a blocking finding.
 - **All openings together.** The guard compares the union of the records of all openings with the product diff since `track_base_sha`. It also compares each opening with its own base SHA.
 - **The schema history.** The guard compares each commit that touches `dashboard/lib/workbook-schema.ts` with its parent. The Science block text of the commit must equal the Science block text of its parent, unless the commit is recorded. An edit and its reversal show as two changed commits, also when the net diff is empty.
-- **The limit.** A fix that needs a file outside the product list is not in this exception. Such a file is a shared print file, the document wrapper, the shared print CSS, or the Math block of the schema. The role stops, and the orchestrator asks the PM.
+- **The limit.** A fix that needs a file outside the product list is not in this exception. Such a file is a shared print file, the document wrapper, the shared print CSS, or the Math block of the schema. The role stops, and the orchestrator asks the PM. A recorded commit holds only files of the product list and the Science block of the schema. A recorded commit that also edits another file fails the guard (plan, gate rows `EXCEPTION_GUARD` and `RECORD_COMMIT_SCOPE`).
 - **No exception, no change.** When Phase E does not run, no product file differs from the base. The plan then marks Phase E as not run, with the review results as evidence.
 
 ## The publication rule
@@ -103,7 +103,7 @@ Option A is in force, as in P3 (F28). The rule adds the P4 folder.
 - **Internal and never tracked:** the real lesson packages of lessons 1 to 14, the topic list, the ordered indicator list, the slot lists, the real snapshot, and the PDF files. They live in `~/Desktop/handoff/science-p4-b1/` with the sub-folders `package/`, `topics/`, `slots/`, `snapshot/` and `pdf/`.
 - **Why outside the repository:** no stray `git add` can stage the folder. Every worktree sees the same copy. `git clean` cannot delete it.
 - **The logs** of this track hold labels, counts, hashes, lesson numbers, step names, item numbers and file paths. They hold no lesson text and no node id.
-- **No push.** No role of this track pushes. The push waits for the publication answer of Task R2hqbW5pYmI1YUxKRU52Sw.
+- **No push of real data.** The real packages, the snapshots, the slot lists, the topic lists and the PDFs are outside the repository, so no push can carry them. The role that makes a commit of tracked labels and counts may push it, after the leak checks pass for its staged paths. On a rejected push, the role runs `git pull --rebase` and pushes again. It never uses a force push, an amend or a reset. The publication of the book waits for the publication answer of Task R2hqbW5pYmI1YUxKRU52Sw.
 
 ## The Thai rule
 
@@ -141,9 +141,9 @@ The 14 lessons of this card are lessons 1 to 14 of Science Advantage P4 Book 1.
 - Each package holds 12 steps in the order of F5, with the kinds of F5. The step ids, the kinds and the step fields do not change.
 - The package holds `meta.grade` 4 and `lesson.grade` 4. The `meta.book` value is `science-p4-b1`.
 - Each package holds the same bilingual fields as the P3 lessons. The `th` field comes first in every bilingual field, and every `th` holds a slot marker of the form `[TH: <hint>]`.
-- The hint is 2 to 8 English words. It names the role of the Thai line. It is not a translation. The shape audit counts the words of each hint.
+- The hint is 2 to 8 English words. It names the role of the Thai line. It is not a translation. The shape audit counts the tokens between `[TH: ` and `]` of each hint (plan, decisions D1 and D6). A token is a run of non-space characters that holds a letter or a digit. The P3 rule is in `measure/tracks/science_p3_book1_lessons_2_14_20261205/spec.md` line 161. The checker accepts 1 to 80 characters (`dashboard/lib/science/checks.ts` line 85), so the shape audit closes the gap.
 - Every graded item holds its answer reference. Steps 5 and 6 carry the flag `open` or a model. Steps 8 and 10 carry a model answer, never the flag `open`. Steps 7, 9 and 11 carry their own references.
-- Each lesson holds exactly three placeholder pictures with unique slot ids. Each picture holds a slot id, a step, a bilingual caption and an English `forge_brief` of one to three sentences. No picture holds a `file` key, and no lesson holds an audio key or a paid media key.
+- Each lesson holds exactly three placeholder pictures with unique slot ids. Each picture holds a slot id, a step, a bilingual caption and an English `forge_brief` of one to three sentences. The audit counts sentences by the plan decision D2 (the P3 rule is in `measure/tracks/science_p3_book1_lessons_2_14_20261205/spec.md` line 163). No picture holds a `file` key, and no lesson holds an audio key or a paid media key.
 - No picture sits on step 4, and step 6 in the drawing mode holds an empty `columns` list (F30). Both rules keep every slot printable under the frozen renderer.
 - The file name `sNN.json`, `meta.lesson_number` and `lesson.lesson_number` all equal the lesson number NN (F13).
 - The style defaults of F22 apply. The lesson log lists each style row that warns, by row id and step number, with one note for each.
@@ -158,9 +158,9 @@ The 14 lessons of this card are lessons 1 to 14 of Science Advantage P4 Book 1.
 ### (c) The science content stays inside the row, and the English stays at the P3 level
 
 - The science content of a lesson stays inside the row of its indicator. The lesson makes no other science claim.
-- The English is for P4 Thai learners of English. The limits of the P3 book hold: a sentence of 12 words or fewer, an instruction of 10 words or fewer, a question stem of 12 words or fewer, a choice of 6 words or fewer. The text uses the present simple, no passive and no idiom.
+- The English is for P4 Thai learners of English. The limits of the P3 book hold: a sentence of 12 words or fewer, an instruction of 10 words or fewer, a question stem of 12 words or fewer, a choice of 6 words or fewer. The plan decisions D1 to D3 define the token, the sentence and the field classes: visible, answer, label, hint, brief, choice, instruction and stem. The gate row `LANGUAGE_AUDIT` lists the path of each class. The text uses the present simple, no passive and no idiom.
 - A model answer that states a count names the set of objects in the materials and in the student text (F23).
-- A fixed frame is an instruction sentence that the lesson template fixes word for word. It holds no lesson-specific word. The duplicate audit lists a fixed frame by step id, item number and count only.
+- A fixed frame is an instruction sentence that the lesson template fixes word for word. It holds no lesson-specific word. The duplicate audit lists a fixed frame by step id, item number and count only. The frame-eligible paths are instruction frames only: step 1 `prediction_prompt.en`, step 4 `prompt.en` and the three frames of step 8 (plan, decision D5). No other field is frame-eligible, and a new path needs a plan change. A whole value of 4 tokens or more that two packages share is a duplicate, unless it is a listed frame (plan, decision D4).
 - A lesson that uses a Thai numeral form, or any other Thai script form, in its row text holds an English form and a slot marker only. The Thai card decides the Thai form (Math addendum M3).
 - Every investigate step uses safe classroom materials and holds one safety line.
 
@@ -198,19 +198,19 @@ The 14 lessons of this card are lessons 1 to 14 of Science Advantage P4 Book 1.
 
 ### (h) Nothing is published
 
-- No push happens while the publication question stays with Daniel (Task R2hqbW5pYmI1YUxKRU52Sw).
+- No real data is pushed while the publication question stays with Daniel (Task R2hqbW5pYmI1YUxKRU52Sw). A commit of tracked labels and counts may be pushed by the role that makes it.
 - No tracked file of this track holds a real node id, a real title or a lesson text. The rule covers the track folder and the runs folder.
 - The `RELEASE_LEAK_CHECK` of the plan passes at the end of every phase and at the verification task of each opening of Phase E.
 
 ## Non-functional requirements
 
-- **Frozen product files, one controlled exception.** No product file differs from `track_base_sha`, except the files of the exception commits that the plan records (section "The controlled exception"). The product diff equals those commits and nothing else. The Science block of the schema is checked commit by commit, so an edit and its reversal show.
+- **Frozen product files, one controlled exception.** No product file differs from `track_base_sha`, except the files of the exception commits that the plan records (section "The controlled exception"). The net product diff is a subset of the union of the files of those commits, and nothing else changes. Every recorded commit is an ancestor of HEAD. A recorded commit that a later recorded commit reverts is allowed. The Science block of the schema is checked commit by commit, so an edit and its reversal show.
 - **Determinism:** the same package gives the same PDF text and the same page count. `PRINT_COMPILE` renders twice and compares them.
 - **No new npm dependency.**
 - **No Thai in a committed file.** A control proves that the grep works.
 - **No release data in the public repository.** `RELEASE_LEAK_CHECK` proves it.
 - **Read-only on the other repositories.** The release folder is read, never written.
-- **Logs hold no lesson text.** A Claude role scans the logs and records against the real packages (`LOG_COPY_SCAN`). The scan finds runs of 6 or more words, and it finds whole titles and short fields of any length, one-word fields included. A one-word field counts when it stands alone in a record: in quotes, in a code span, or alone in a line or a table cell. A Claude role reads each such match in place and rewrites the record line. It runs with synthetic controls in Phase 1. It runs on the real records at the end of lesson 1, at each phase verification, at the final acceptance and at the closeout.
+- **Logs hold no lesson text.** A Claude role scans the logs and records against the real packages (`LOG_COPY_SCAN`). The scan finds runs of 6 or more words, and it finds whole titles and short fields of any length, one-word fields included. A one-word field counts when it stands alone in a record: in quotes, in a code span, or alone in a line or a table cell. A Claude role reads each such match in place and rewrites the record line. The whole-value scan matches only in the log and evidence files that this track writes. It also matches in the two memory files and in the commit message dump. It does not match in `spec.md`, `plan.md` or `test-strategy.md`. It runs with synthetic controls in Phase 1. It runs on the real records at the end of lesson 1, at each phase verification, at the final acceptance and at the closeout.
 - **Independent verdicts.** The writer of a lesson never gives its look verdict. The reviewer of a reprint is never the fixer (F29). A content fix gets a fresh independent verdict of every affected page.
 - **TypeScript strict:** `npx tsc --noEmit` shows no error.
 
@@ -267,10 +267,12 @@ Each item has a command or a test in `plan.md`. No count is pinned here. A count
 
 - [ ] The pre-flight writes the ordered P4 indicator list and the topic list, and it reports the count of available P4 indicators before any lesson task.
 - [ ] The P4 snapshot passes `RELEASE_VERIFY`, and its sha256 equals the sha256 of the P3 snapshot of the same release.
-- [ ] The product diff against `track_base_sha` lists only the files of the recorded exception commits of all openings. Every commit that touches a product file is in the record. The record sits in a run file. The role writes each line right after its commit. The Science block of the schema changes only in a recorded commit, checked commit by commit. With no exception, the product diff is empty (`EXCEPTION_GUARD`). The guard runs after each recorded commit, at each phase verification, at the verification of each opening, at the final acceptance and at the closeout.
+- [ ] The net product diff against `track_base_sha` lists only files of the recorded exception commits of all openings: it is a subset of their union. Every recorded commit is an ancestor of HEAD, and a recorded commit that a later one reverts is allowed. Every commit that touches a product file is in the record. A recorded commit holds only files of the product list and the schema file. The record sits in a run file. The role writes each line right after its commit. The Science block of the schema changes only in a recorded commit, checked commit by commit. With no exception, the product diff is empty (`EXCEPTION_GUARD`). The guard runs after each recorded commit, at each phase verification, at the verification of each opening, at the final acceptance and at the closeout.
 - [ ] `PROJECT_TESTS` (the full suite, one run, no filter), `PROJECT_TSC` and `PROJECT_LINT` pass at the end of every phase. A fresh full run is required when `git diff --name-only <last_full_run_sha> HEAD -- dashboard` prints a file. The lint problem list equals the base list that the Phase 1 base task records.
 - [ ] `THAI_GREP` is clean over the files of this track, with its control.
-- [ ] `RELEASE_LEAK_CHECK` is clean, with its control, at the end of every phase, at the verification of each opening of Phase E and at the closeout. The node id check of the plan holds no hit in the track folder.
+- [ ] The handoff part of `THAI_GREP` fails on a missing folder and on an empty set of folders, and it has a control.
+- [ ] The strategy gates of the plan pass, each with its control: `FRESH_VERDICT`, `INDEPENDENT_VERDICT`, `VERIFY_LABELS`, `EXCEPTION_TEST_ID_SCAN`, `RECORD_COMMIT_SCOPE`, `HYGIENE`, `MEMORY_LIMITS`, `SENTINEL`, `CONTROL_FIDELITY`, `ANSWER_COVERAGE`, `SCRIPT_PINS` and `GUARD_SCRIPT`.
+- [ ] `RELEASE_LEAK_CHECK` is clean, with its controls for both clauses, at the end of every phase, at the verification of each opening of Phase E and at the closeout. The node id check of the plan holds no hit in the track folder, the runs folder, `measure/tech-debt.md`, `measure/lessons-learned.md` and `measure/tracks.md`. The ids of the exception test files use the grammar `sci.test.` (`EXCEPTION_TEST_ID_SCAN`).
 - [ ] The four audit scripts pass their synthetic controls before any task that needs them: the good package passes and each bad package fails with its own label. The scan controls include a one-word choice, a one-word title and a one-word caption. The scan of the real records runs at the end of lesson 1 and at each phase verification.
 - [ ] The stop rule record names the number of lessons that are written and content reviewed, and its date.
 - [ ] The dated check of 2027-01-15 records the lessons written and content reviewed, also while an opening of Phase E pauses the work. A shortfall is told to the PM and recorded. The dated check of 2027-01-22 records each unresolved freeze risk in the plan.
@@ -278,8 +280,8 @@ Each item has a command or a test in `plan.md`. No count is pinned here. A count
 - [ ] Phase E ran (E1, or E1 and E2), or the plan marks it not run with the review results as evidence. When it ran, the plan holds the status lines and the run file holds the exception record of each opening. Each opening holds the full reprint of every printed lesson. Each opening holds a fresh independent look check of every page of every reprinted lesson. A third need stopped the card and told the PM.
 - [ ] A fix of a package after the review pass runs on a Claude route. It gets a fresh independent look verdict of every page of each changed lesson.
 - [ ] The closing scan: a Claude role runs `LOG_COPY_SCAN` and the node id check on all records up to the closeout, before any publication.
-- [ ] `measure/tech-debt.md` and `measure/lessons-learned.md` hold 50 lines or fewer and 0 Thai characters.
-- [ ] The publication Task R2hqbW5pYmI1YUxKRU52Sw stays open, and no push happened.
+- [ ] `measure/tech-debt.md` and `measure/lessons-learned.md` hold 50 lines or fewer and 0 Thai characters. The Science card closes first. Its memory task shortens only Science rows and adds a row only after a merge frees a line, so the Math card finds room (`MEMORY_LIMITS`).
+- [ ] The publication Task R2hqbW5pYmI1YUxKRU52Sw stays open, and no real data was pushed (`HYGIENE`, the leak checks).
 - [ ] The archive line of the last phase names the owner `deferred:public Task R2hqbW5pYmI1YUxKRU52Sw`.
 
 ## Open questions for the PM (each has a default)
@@ -296,9 +298,17 @@ Each item has a command or a test in `plan.md`. No count is pinned here. A count
 10. **The audit scripts.** Default: a Science twin of the three Math P3 audit scripts, plus a shape audit script and a control generator, written in a Phase 1 task and held outside the repository in `~/.cache/sci-g4-audit/`.
 11. **The cross-book duplicate scan.** Default: the audits compare the lessons inside the P4 folder only. A scan against the P3 packages is a debt item. The PM can order it.
 12. **The metadata key.** Default: `metadata.json` holds the key `capacity_outcome` with the value `workbooks-print`, as the Math P3 card does (F3).
-13. **The push.** Default: no push. The orchestrator runs the leak check after the closeout and waits for the publication answer.
+13. **The push.** Default: no push of real data. A commit of tracked labels and counts may be pushed by the role that makes it, after the leak checks pass. The orchestrator runs the leak check after the closeout and waits for the publication answer.
 14. **The exception rule.** Default: the controlled exception of section "The controlled exception". The alternative is to stop the card at the first blocking print defect and ask the PM. The PM can order the alternative.
 15. **The number of openings.** Default: two (E1 and E2). A third need stops the card, and the orchestrator asks the PM.
+16. **The audit script decisions D1 to D8.** Default: the plan section "The decisions of the audit scripts". The PM can change the limits.
+17. **The whole-value threshold.** Default: 4 tokens (D4), the Math P3 rule.
+18. **The frame-eligible paths.** Default: step 1 `prediction_prompt.en`, step 4 `prompt.en` and the three frames of step 8 (D5). A new path needs a plan change.
+19. **The early look at lesson 1.** Default: not done. The first independent look comes with the content review of lessons 1 to 7.
+20. **The guard script.** Default: `~/.cache/sci-g4-audit/guards.sh`, written by the Phase 1 verification task (`GUARD_SCRIPT`). The alternative is one hand-typed command for each guard run.
+21. **The lint rule.** Default: no new problem against the base list.
+22. **The heavy wait.** Default: `HEAVY_PREFLIGHT_WAIT_S=5400`, the orchestrator rule.
+23. **The memory files.** Both files sit at 50 lines, and the Math card edits the same files. Default: Science closes first, shortens only Science rows and leaves room. When no room is possible, the memory task stops and the orchestrator tells the PM.
 
 
 ## Spec review record
@@ -307,4 +317,5 @@ Each item has a command or a test in `plan.md`. No count is pinned here. A count
 - Round 2 failed. Run ids 10986 and 10987. Reviewed head 0393f738. The Science findings were F3, F12, F6, F8, F11, F13, F14, F15 and F16.
 - The findings were revised in the commit that follows head 0393f738. No third review runs.
 - The orchestrator accepted the residual risk under its default rule. This card does not claim that the findings are closed beyond the changes in the spec and the plan.
+- Strategy review of 2026-12-14 (run_id 10991 for Science, run_id 10992 for Math). The strategy roles listed 16 defects of this card in `test-strategy.md` and `measure/runs/science_p4_book1_20261213/strategy-e83bf1ce.log`. The build revision (run_id 10997) fixed each defect in this file and in the plan, and it adopted the strategy additions S1 to S12. The strategy is the contract for the gates.
 - Strategy and Review A re-check the design of the record, the guards and the dated checks.
