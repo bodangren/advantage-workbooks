@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "178e16a287031088e234d7d7d1d3c088b859b0de",
+  "audited_head_sha": "b2cb08fc2d40357e8251bf8bd83bf43230b704c7",
+  "run_id": 10807,
+  "status": "fail",
+  "summary": "FAIL for D-S9-15 at d33ed20cb1a4204d0f2156f3686a7c253ee859de. All five fixtures reproduce. P20 fixes both real line breaks but accepts changed words and text outside paragraph 1. P17 and V15 match the Green records. The three Quest books each pass 14 of 14.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: proof-s5/checks-s6.py:46,80,85,575 removes horizontal spaces after a hyphen. The flat text has already lost the line breaks. On page 87, replacing the line break with one ordinary space changed P20 from old exit 1 to new exit 0. Normalize only actual line breaks before flattening. Preserve the compound hyphen on both sides.",
+    "F2 [Blocker] review-a: proof-s5/checks-s6.py:80,90,574-575 accepts a substring instead of six complete words. Adding an s to word six on page 87 passed 14 of 14. A split source compound also consumed two slots before normalization. Changing word six from car to truck then passed on five words. Normalize the source before selecting six words for P20 only. Compare complete words.",
+    "F3 [Blocker] review-a: proof-s5/checks-s6.py:90,575-576 accepts a wrapped copy outside paragraph 1. I moved the start to page 88. A copy in the footer or paragraph 2 on page 87 made P20 report pages 87,88 and pass. The parent failed both cases. Restrict the match to the start of the article body beside the hero."
+  ],
+  "nonblocking_findings": [
+    "N1 [Late, pre-existing] review-a: proof-s5/checks-s6.py:569-571,579 returns success with zero lesson ranges. A missing S6_WORK book gave exit 0 and zero lesson rows on both versions. P3 checks all 14 separately. Route this unchanged defect to the debt register under the late-finding rule.",
+    "N2 [Nit] review-a: s9-d-s9-15-p20-fixtures.txt:4,6-9 labels b and c as process exits and claims each run wrote a result. The scratch synth.py:8-11 prints the check code and always exits 0 without a result file. The real main function reproduces the stated codes. Record which value the fixture checks."
+  ],
+  "evidence": [
+    "Plan line 255 pins eec618ea. HEAD was 178e16a287031088e234d7d7d1d3c088b859b0de at entry and b2cb08fc2d40357e8251bf8bd83bf43230b704c7 at the audit checkpoint. The proof driver and Adventure 7.2 records did not change between these heads.",
+    "The scoped diff 4a550a47fc594704438505edf7682f8d680960f1..d33ed20cb1a4204d0f2156f3686a7c253ee859de changes the fixture record and the P20 code only. The parent driver equals the 092b1512 driver. The driver at d33ed20c equals the driver at the audited HEAD.",
+    "The filter reported 0 Thai characters in 56 files. All 56 in-memory outputs matched the existing filtered scratch copies. The checks sent result writes to memory only.",
+    "Adventure 7.2 fixtures a and e: the old check returned 1 with 12 of 14. The new check returned 0 with 14 of 14. Pages 87 and 132 each match once with line-break-only normalization. Both expected starts contain a real compound.",
+    "Fixtures b and c through main on the scratch inputs: b returned 1 then 0; c returned 1 then 1. Fixture d: Quest 5, 6.1 and 6.2 each returned 0 twice, 14 of 14, with identical output.",
+    "P17 and V15 returned 0 for both versions. Their full outputs equal the committed Adventure 7.2 records. V15 reports paragraph1_page 0 for lessons 6 and 9 and header_shares_page True for all 14.",
+    "The 21 Adventure 7.2 gate records changed only the P8 commit identifiers and the P20 result. The first assembly reports 21 checks and one failure. The second reports 21 and zero. Adventure 7.1 also reports 21 and zero with 14 P20 matches.",
+    "Negative controls returned 1 for absence, a replacement word, another lesson, the next page alone, a cross-page split, an empty start and a missing compound hyphen. See review-a-s9-p20-d33ed20c.log for the false passes.",
+    "The graph does not index this Python file. Git search found one starts_on caller at checks-s6.py:575 and no other user of joined. The shell driver invokes the checks at s6-checks-run.sh:28. Graph checkpoint: no-report-warranted because the graph covers TypeScript."
+  ],
+  "commands": [
+    "git rev-parse HEAD d33ed20c^; git diff eec618ea..b2cb08fc -- measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py; git diff 4a550a47..d33ed20c; git diff --exit-code d33ed20c..b2cb08fc -- measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py",
+    "repo-graph impact ./graph.db measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py --json; repo-graph callers ./graph.db starts_on --json; repo-graph callers ./graph.db joined --json; git grep; Python AST comparison",
+    "python3 -I -B: runpy.run_path on proof-s5/thai-filter.py with in-memory outputs; compare 56 scratch copies",
+    "heavy-run.sh -c 'python3 -I -B -u -c \"$PROBE\"': old and new main with --check P20 for four books and --check P17 and --v15 for Adventure 7.2; compare stdout to the gate records",
+    "python3 -I -B synth.py <driver> b and c in ~/.cache/tmp/d-s9-15; repeat through main with sys.exit; try a nonexistent S6_WORK",
+    "heavy-run.sh -c 'python3 -I -B -u -c \"$PROBE\"': compare both drivers on in-memory copies of the 14 Adventure 7.2 lesson ranges with page 87 mutations",
+    "python3 -I -B: synthetic 14-lesson controls, split source compound, altered word six and empty starts; compare labeled check results from git show"
+  ],
+  "changed_files": ["measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py","measure/runs/primary_v2_look_20261020/s9-d-s9-15-p20-fixtures.txt"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.3-astra#high",
+  "ratings": [
+    {"axis":"correctness","score":2,"evidence":"The page 87 suffix and footer probes both returned 0 at checks-s6.py:575-576 although paragraph 1 did not match."},
+    {"axis":"test_meaning","score":3,"evidence":"Fixtures a to e reproduce, but s9-d-s9-15-p20-fixtures.txt:7-13 has no changed-word or misplaced-copy case."},
+    {"axis":"scope_discipline","score":5,"evidence":"The AST comparison of 4a550a47 and d33ed20c found only joined, starts_on and check_p20 in the changed functions."},
+    {"axis":"evidence_quality","score":4,"evidence":"The gate output matches jr-green-s9-4b-092b1512.log:16-23, but synth.py:10-11 prints a value instead of setting the exit code."}
+  ]
+}

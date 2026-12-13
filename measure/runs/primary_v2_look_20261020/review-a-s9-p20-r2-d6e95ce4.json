@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "481608f613d1c01cfcc839d77550c08aabe7a6a8",
+  "audited_head_sha": "ef614b4af37022fe886a7512a6fa4465fd1902cd",
+  "run_id": 10811,
+  "status": "fail",
+  "summary": "FAIL for D-S9-16 at d6e95ce43b6b24e910e2d2c765032f830a03fde4. The recorded fixtures reproduce. P20 accepts a quotation instead of paragraph 1. The question cutoff also hides a misplaced paragraph. All four unchanged books pass 14 of 14.",
+  "blocking_findings": [
+    "F4 [Blocker] review-a: proof-s5/checks-s6.py:100-108,601-603 counts any matching sequence on the hero page. Remove the article opening on page 87. Put only its first 12 tokens in a caption or paragraph 2. P20 changes from exit 1 to 0, 14 of 14, without paragraph 1. P17 still passes. A previous-page start with a split opening and a repeat in paragraph 2 also passes. Require the match at the first article paragraph, not anywhere in the page body.",
+    "F5 [Blocker] review-a: proof-s5/checks-s6.py:599-603 stops at any occurrence of Multiple Choice and includes that entire page. Move paragraph 1 to page 88 and leave a copy in paragraph 2 on page 87. Adding Multiple Choice to the prose on page 87 changes exit 1 to 0. Moving the paragraph to page 92 also passes because the heading is on page 91. Use the full lesson for uniqueness with 12 tokens. All four books pass that control."
+  ],
+  "nonblocking_findings": [
+    "N1 [Existing debt] review-a: proof-s5/checks-s6.py:593-595,606 returns True with no lesson ranges. Keep the previous debt route. P3 checks the lesson count separately.",
+    "N2 [Nit] review-a: s9-d-s9-15-p20-fixtures.txt:3 calls each value a process exit. The scratch harness d-s9-16/fix.py:78-83 prints the return value of main but does not exit with it. Label the value or call sys.exit(rc).",
+    "N3 [Nit] review-a: jr-green-s9-4b-092b1512.log:38-41 says six tokens and before the question page. The code takes up to 12 and includes the question page. The fixture file at lines 11-13 overstates the need for both changes. At line 21, car is token six, not seven.",
+    "N4 [Nit] review-a: proof-s5/checks-s6.py:89,97,103 treats CRLF differently on the two sides. A CRLF after the source hyphen and an intact printed compound gave exit 1. Normalize line endings before the source join."
+  ],
+  "evidence": [
+    "Plan lines 255, 273 and 339 set the phase base, D-S9-16 and S9.4. Test strategy line 766 requires paragraph 1 to start on the hero page. The phase diff ends at the verified HEAD ef614b4a.",
+    "The actual parent of d6e95ce4 is 5be55aa3. Its driver and fixtures equal those at d33ed20c. The driver at d6e95ce4 equals the driver at the audited HEAD. The later fixture edit corrects labels b and h3.",
+    "The filter reported 0 Thai characters in 56 outputs. All 56 matched the filtered scratch inputs. The probes kept result writes and page mutations in memory.",
+    "F1 withdrawn: the ordinary space on page 87 now gives exit 1. The actual line breaks on pages 87 and 132 pass.",
+    "F2 withdrawn: the suffix on word six, a suffix on word 12 and the split source with truck instead of car each give exit 1.",
+    "F3 withdrawn: both original moved-start cases give exit 1. The longer paragraph 2 copy gives pages 87,88 and the footer copy gives only page 88. F4 and F5 concern different inputs to the new count.",
+    "All fixture outcomes a through j reproduce. ORIG fails only lessons 6 and 9 on unchanged Adventure 7.2. D33 and NEW pass 14 of 14. The three Quest books each pass 14 of 14 on all three drivers.",
+    "Six tokens repeat on page 145 of Quest 6.2 lesson 10 and pages 114 and 122 of Quest 6.1 lesson 8. With 12 tokens, all four books pass even without the cutoff. Keep 12 tokens.",
+    "Adventure 7.2 P17, P18, P19, P21 and V15 exit 0 on both drivers. Every output equals its gate record byte for byte. The 21 labeled exit codes agree with the assembly totals.",
+    "The AST diff changes only check_p20 and its helpers. The graph excludes Python. Git search found the helper calls only in the P20 path. Graph checkpoint: no-report-warranted. The graph covers TypeScript."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --shortstat eec618ea..ef614b4a; git diff --stat 6b19be33..ef614b4a; git diff --exit-code d6e95ce4..ef614b4a -- measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py",
+    "git rev-parse HEAD eec618ea d6e95ce4^ d6e95ce4; git diff --shortstat eec618ea..6b19be33; git diff eec618ea..54ab7175 -- measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py measure/runs/primary_v2_look_20261020/s9-d-s9-15-p20-fixtures.txt; git diff --name-only 54ab7175..6b19be33 -- measure/runs/primary_v2_look_20261020/proof-s5 measure/runs/primary_v2_look_20261020/s9-adventure-7.2-gates measure/runs/primary_v2_look_20261020/s9-d-s9-15-p20-fixtures.txt",
+    "git diff d33ed20c..d6e95ce4 -- measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py; git diff --exit-code d6e95ce4..6b19be33 -- measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py",
+    "repo-graph impact ./graph.db measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py --json; repo-graph callers ./graph.db check_p20 --json; git grep; Python AST comparison",
+    "heavy-run.sh -c 'python3 -I -B -u -c \"$PROBE\"': runpy on proof-s5/thai-filter.py with memory sinks; compare filtered inputs; run main on ORIG, D33 and NEW; compare the gate outputs",
+    "heavy-run.sh -c 'python3 -I -B -u -c \"$PROBE\"': 14-lesson synthetic cases, page 87 mutations, subprocess exits for the held books and round 1 cases, and the full-lesson control. See the companion log.",
+    "python3 -B: parse labeled exit values from git show for P1 through P21 at 4a550a47, 178e16a2, 2f62bbc3 and HEAD"
+  ],
+  "changed_files": ["measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py","measure/runs/primary_v2_look_20261020/s9-d-s9-15-p20-fixtures.txt"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.3-astra#high",
+  "ratings": [
+    {"axis":"correctness","score":2,"evidence":"At checks-s6.py:599-603 the page 87 caption and page 92 relocation each passed 14 of 14 without the correct paragraph start."},
+    {"axis":"test_meaning","score":3,"evidence":"Fixtures f and g catch the original duplicates but omit the sole paragraph 2 copy and the early cutoff."},
+    {"axis":"scope_discipline","score":5,"evidence":"The AST comparison of d33ed20c and d6e95ce4 found only check_p20 and its helpers."},
+    {"axis":"evidence_quality","score":4,"evidence":"All five parity comparisons matched, but the 12-token control contradicts the necessity claim at s9-d-s9-15-p20-fixtures.txt:13."}
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "3fd019da1c5795e8f2cad50159fb6208af239dcd",
+  "audited_head_sha": "3fd019da1c5795e8f2cad50159fb6208af239dcd",
+  "run_id": 10814,
+  "status": "fail",
+  "summary": "FAIL for D-S9-17 at 7199bbfe0ebe1b5c99e0b9406a7b05cb82b290ab. A caption or paragraph 2 can supply a false anchor when paragraph 1 is missing. All four books pass 14 of 14. All fixture exits reproduce.",
+  "blocking_findings": [
+    "F6 [Blocker] review-a: proof-s5/checks-s6.py:615-617 accepts any four matching tokens before the only key. Remove paragraph 1 from Adventure 7.2 page 87. Replace it with '2. save this sentence 1 ' and its first 12 tokens. P20 exits 0 with 14 of 14. A caption gives the same result, even without the real paragraph number. Bind the opening to the actual marking legend and its numbered paragraph. Test both false anchors with and without the original number."
+  ],
+  "nonblocking_findings": [
+    "N1 [Existing debt] review-a: proof-s5/checks-s6.py:606-608,620 returns (True, []) for zero ranges. Keep the existing debt route.",
+    "N5 [Nit] review-a: s9-d-s9-15-p20-fixtures.txt:15 says ORIG fails 12 of 14. ORIG passes 12 and fails only lessons 6 and 9.",
+    "N6 [Nit] review-a: proof-s5/checks-s6.py:600-604 says a footer copy makes P20 fail. A valid opening and a footer copy pass because lines 103-105 exclude the footer.",
+    "N7 [Nit] review-a: plan.md:273 still identifies the question cutoff as the current rule. Record D-S9-17 and the full range from jr-green-s9-4b-092b1512.log:50-54."
+  ],
+  "evidence": [
+    "The phase diff is eec618ea9815510b2e292f2e5f3117a0301cc20a..3fd019da1c5795e8f2cad50159fb6208af239dcd. The entry HEAD and audit HEAD agree. Plan lines 255 and 339 identify S9 and S9.4. Test strategy line 766 requires paragraph 1 on the hero page.",
+    "The actual parent of 7199bbfe is 750674e519050fb9f021c4aa2eefab33780ac96a. Its driver equals the requested baseline d6e95ce43b6b24e910e2d2c765032f830a03fde4. The target driver equals the HEAD driver.",
+    "The Thai filter reported zero Thai characters in 154 outputs in memory. All 56 requested inputs matched the existing filtered copies.",
+    "F1 withdrawn: an ordinary space after the hyphen fails. A line break passes.",
+    "F2 withdrawn: suffixes on tokens 6, 7 and 12 fail. A split compound with the wrong next word also fails.",
+    "F3 withdrawn: both moved openings with a footer or paragraph 2 copy fail.",
+    "F4 withdrawn: the original unanchored caption, paragraph 2 and split-start cases all exit 1. F6 concerns the new anchor comparison.",
+    "F5 withdrawn: F5a, F5b and o exit 1 with matches on pages 87,88; 87,92; and 87,95 respectively.",
+    "All four driver columns reproduce for rows a through q. Row p exits 0 on NEW. The current scratch harness also exits 1 for o and l2, and 0 for p.",
+    "Each requested book passes 14 of 14. All 56 hero pages have one standalone marking line and number 1. The key starts four tokens after save.",
+    "dashboard/templates/partials/primary/read-the-article.html:42,68,169 and dashboard/lib/lesson-package/build.ts:116 show constant wording and numbering from 1. No level variant or corresponding false failure surfaced.",
+    "Adventure 7.2 P17, P18, P19, P20, P21 and V15 exit 0 on R2 and NEW. Every output matches its committed record byte for byte. All 21 labeled check exits agree with the assembly.",
+    "The AST comparison limits the changes to P20 and its helpers. Git search found no external Python caller of sequence_count. The TypeScript graph does not index the driver. Graph checkpoint: no-report-warranted.",
+    "F6 affects the changed lines of the remediation. The re-review scope in contracts.md:158,168 applies. The orchestrator must check the round limit at line 160 before another implementation round."
+  ],
+  "commands": [
+    "git rev-parse HEAD eec618ea 7199bbfe^ d6e95ce4; git diff --shortstat eec618ea..3fd019da; git diff eec618ea..3fd019da -- measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py",
+    "git diff --stat 7199bbfe^..7199bbfe; git diff d6e95ce4..7199bbfe -- measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py; git diff --exit-code 7199bbfe..HEAD -- measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py",
+    "repo-graph impact ./graph.db measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py --json; repo-graph callers ./graph.db check_p20 --json; git grep -nE 'sequence_(count|starts)|check_p20|ARTICLE_ANCHOR' 3fd019da -- '*.py'",
+    "heavy-run.sh python3 -I -B -u -c: runpy on thai-filter.py with memory sinks, compare 56 filtered copies, and count paragraph and caption cases",
+    "heavy-run.sh python3 -I -B -u -c: load four drivers from git, run main on four books and scratch fixtures, compare bytes and parse labeled exits; see the companion log",
+    "heavy-run.sh python3 -I -B -u -c: runpy on d-s9-17/fix.py with memory sinks for later-repeat, S-caption-quote and S-crlf"
+  ],
+  "changed_files": ["measure/runs/primary_v2_look_20261020/proof-s5/checks-s6.py","measure/runs/primary_v2_look_20261020/s9-d-s9-15-p20-fixtures.txt"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.3-astra#high",
+  "ratings": [
+    {"axis":"correctness","score":2,"evidence":"At checks-s6.py:615-617 both false anchors pass 14 of 14 without paragraph 1."},
+    {"axis":"test_meaning","score":3,"evidence":"Fixtures l, l2 and m reject plain quotations but omit a quotation with the new anchor."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --stat 7199bbfe^..7199bbfe lists only the driver and its fixture record."},
+    {"axis":"evidence_quality","score":4,"evidence":"All fixture exits and six byte comparisons reproduce, but s9-d-s9-15-p20-fixtures.txt:15 reverses the ORIG count."}
+  ]
+}

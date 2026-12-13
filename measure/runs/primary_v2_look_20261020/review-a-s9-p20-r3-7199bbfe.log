@@ -1,0 +1,114 @@
+Final verdict: FAIL. Run 10814. Review A. Route openai/gpt-6.3-astra#high.
+Target: 7199bbfe0ebe1b5c99e0b9406a7b05cb82b290ab. Decision D-S9-17.
+HEAD 3fd019da1c5795e8f2cad50159fb6208af239dcd. The actual parent is 750674e519050fb9f021c4aa2eefab33780ac96a.
+The requested comparison starts at d6e95ce43b6b24e910e2d2c765032f830a03fde4.
+Phase base: eec618ea9815510b2e292f2e5f3117a0301cc20a. Role base and audited HEAD: 3fd019da1c5795e8f2cad50159fb6208af239dcd.
+The phase diff contains 1028 files. This review covers P20, not the other book tasks.
+The target changes only checks-s6.py and s9-d-s9-15-p20-fixtures.txt.
+The parent driver equals the requested R2 baseline. The HEAD driver equals the target.
+The AST comparison found changes to check_p20 and line_tokens. sequence_starts replaces sequence_count.
+The new constant ARTICLE_ANCHOR has only one consumer. No other Python file calls the removed helper.
+The check table at line 678 routes P20. The shell loop calls --check at s6-checks-run.sh:28.
+Graph checkpoint: no-report-warranted. The TypeScript graph excludes this Python tool.
+The later commit changes the run log, P8 and manifest identifiers, and the checks-run.txt:7 timestamp.
+
+Procedure
+I ran Python under /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh with -I -B -u.
+TMPDIR=/home/daniebo/.cache/tmp. S6_GATES pointed to the d-s9-17 scratch area.
+The filter ran first on the package inputs. I intercepted its output writes in memory.
+THAI_PROOF: 0 Thai characters in 154 filtered output files
+All 56 requested filtered copies matched. I used only aggregate counts from the other filtered inputs.
+I loaded each driver with git show and the shared s6lib. I set S6_BOOK for each book.
+The probes called main and sent all result writes to memory. They checked the labeled exits and child exit codes.
+No probe changed a book, a gate folder, a package or a scratch file.
+
+Driver order for each four-digit result below: ORIG 4a550a47, D33 d33ed20c, R2 d6e95ce4, NEW 7199bbfe.
+Each digit is one exit code. I independently constructed the cases from the row descriptions.
+Case and change                                            exits   NEW matches for lesson 6
+a   Adventure 7.2 unchanged                                1000    87
+b   synthetic line break                                  0000
+c   ordinary space instead of line break                   1011    absent
+d   suffix on token six                                   1011    absent
+d2  suffix on token seven                                 0011
+e   source split, truck for car                           1011
+e2  ordinary space after the hyphen                        1011
+f   move to 88, copy in footer                            1011    88
+f2  footer copy only                                      1011    absent
+g   move to 88, paragraph 2 copy                          1011    87,88
+g2  twice on the hero                                     0011
+g3  footer line only                                      0011
+h   missing opening                                       1111    absent
+h2  opening only on page 88                               1111    88
+h3  other text                                            1111
+h4  split across two pages                                1111
+i   intact compound                                       0000
+l   caption quotation                                     1001    87
+l2  synthetic caption quotation                           0001
+m   paragraph 2 quotation                                 1001    87
+n   move to 88, repeat on 92                              1111    88,92
+o   keep original, repeat before footer on 95             1001    87,95
+F5a Multiple Choice in prose, copy on 87, move to 88      1001    87,88
+F5b copy on 87, move to 92                                1001    87,92
+p   CRLF in source, intact compound on page               1010
+q   Quest 5, 6.1 and 6.2 each                             0000    14 of 14 on each driver
+q   Adventure 7.2                                         1000    ORIG 12 of 14, the others 14 of 14
+The ORIG failures on the unchanged book are lessons 6 and 9 only.
+I also ran the current scratch fix.py with in-memory output files.
+later-repeat exited 1, S-caption-quote exited 1 and S-crlf exited 0.
+The older scratch matrix.txt:12 says 0 for NEW on later-repeat. Both fresh runs support the committed value 1.
+
+Additional controls
+I joined the compound on page 132 to isolate page 87 for F1, F2 and both six-token F3 cases.
+Each exited 1 with 13 of 14. The earlier split-start case with a paragraph 2 repeat also exited 1.
+A suffix on token 12 and a running-header copy alone each failed.
+Exact short paragraphs of three and seven tokens passed. A changed final token and a blank source failed.
+LF, CRLF and lone CR passed. A split compound at token 12 matched in either direction.
+A wrong second half or an ordinary space at token 12 failed. A literal terminal hyphen matched only as a whole token.
+Fourteen identical starts in separate lesson ranges passed. Removing the first start failed with 13 of 14.
+The original opening plus a footer copy passed. The original plus a later non-footer copy failed.
+Zero ranges returned (True, []). N1 remains debt.
+
+F6 reproduction: a false anchor passes when paragraph 1 is missing.
+1. Load the Adventure 7.2 cache and copy the page texts in memory. Lesson 6 spans pages 84 to 99.
+2. Take the 12-token key from filtered(6). The first paragraph has 99 words.
+3. Split page 87 after the literal '= save this sentence\n1\n\n' and before 'Page 87'.
+4. Replace the body between those points with each string below. Keep the footer.
+5. Rebuild flat with L.flat for each page. Run main(["--check","P20"]) and the P17 control.
+Replacement                                               P20 exit   matches   lesson 6 pages   P17 exit
+Empty                                                     1          13/14     absent           0
+A caption with a quotation: KEY                           1          13/14     87               0
+The opening paragraph is missing. Then newline, 2. KEY    1          13/14     87               0
+Caption: save this sentence 1 KEY                         0          14/14     87               0
+2. save this sentence 1 KEY                               0          14/14     87               0
+2. = save this sentence followed by newline, 1, then KEY  0          14/14     87               0
+Both false anchors still passed when I removed the real number 1 after the legend.
+Both failed when I also moved the complete paragraph to page 88. The second occurrence caused the failure.
+The valid opening and a later second anchor without the key passed.
+The two false passes contradict jr-green-s9-4b-092b1512.log:55.
+The test at checks-s6.py:615-617 counts keys, not legend positions. It accepts the four tokens from any text.
+Identify the marking legend independently. Require the key at its numbered article start.
+Checking only the number of four-token anchors cannot reject the case without the real number.
+The changed lines qualify for re-review under contracts.md:158,168. The orchestrator controls the round limit at line 160.
+
+Template and later books
+The Chibi Quest template has no series or level branch for the legend at read-the-article.html:42.
+The classic branch uses the same words at line 169. The Chibi Quest branch prints the number at line 68.
+dashboard/lib/lesson-package/build.ts:116 assigns i + 1. Alternative wording or numbering failed synthetic controls.
+All 56 hero pages have one standalone '= save this sentence' line and a separate 1.
+The 12-token key starts four tokens after save on all 56 pages.
+The template permits an inline caption at lines 70-79. No filtered lesson had a captioned inline picture at paragraph 1.
+All 154 filtered openings have at least 43 tokens. None ends token 12 with a bare hyphen.
+No filtered article repeats its 12-token opening. No filtered field contains the literal four-token anchor.
+These source checks do not prove the extraction order of future PDFs. I found no level-specific false failure.
+
+Parity on Adventure 7.2
+Command       R2 exit   NEW exit   bytes   R2 = NEW = committed HEAD record
+--check P17   0         0          838     yes
+--check P18   0         0          1386    yes
+--check P19   0         0          1450    yes
+--check P20   0         0          908     yes
+--check P21   0         0          320     yes
+--v15         0         0          1918    yes
+I parsed the labeled exit for each of 21 checks and the labeled counts in assemble.txt.
+4a550a47: 21 checks, 1 failure (P20). d6e95ce4 and 3fd019da: 21 checks, 0 failures.
+The current plan at line 273 still describes the R2 cutoff. The Green log at lines 50-54 describes D-S9-17.

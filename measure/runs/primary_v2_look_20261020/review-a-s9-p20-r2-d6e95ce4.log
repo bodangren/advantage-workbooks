@@ -1,0 +1,93 @@
+Review A, run 10811. FAIL. Route F4 and F5 to Green.
+Tool commit: d6e95ce43b6b24e910e2d2c765032f830a03fde4
+Entry HEAD: 481608f613d1c01cfcc839d77550c08aabe7a6a8
+Checkpoint HEAD: 54ab7175d21b81accfd372b01f00d705af8f7d82
+Audited HEAD: ef614b4af37022fe886a7512a6fa4465fd1902cd
+The last two commits after 6b19be33 changed only the Adventure 9.2 tests and Red log.
+Phase base: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Git names 5be55aa3bdf6fa5aa4a4f137a3fd12046555e212 as the parent. The driver and fixtures at that parent equal the files at d33ed20c.
+The driver hash did not change from d6e95ce4 to the audited HEAD. A later change corrected the fixture labels b and h3.
+The scoped AST changes are joined and starts_on (removed), line_tokens, article_start_tokens, page_body_tokens, sequence_count (added), and check_p20.
+Git search found the four new helpers only on the P20 path. The shell caller uses --check at proof-s5/s6-checks-run.sh:28.
+Graph checkpoint: no-report-warranted. The TypeScript graph does not index this Python driver.
+
+Procedure
+I ran Python with -I -B -u inside one heavy-run.sh wrapper per probe.
+The first probe ran proof-s5/thai-filter.py through runpy with in-memory writes.
+THAI_PROOF: 0 Thai characters in 56 filtered output files
+All 56 outputs matched the existing scratch copies.
+I loaded the three drivers from git show with the same s6lib. I set S6_BOOK for each book.
+I set S6_GATES to /home/daniebo/.cache/tmp/d-s9-16 and intercepted result writes with StringIO.
+I changed only copies of the page texts in memory. I rebuilt flat with L.flat after each change.
+I ran main(["--check","P20"]) and compared the return value with the labeled exit and the lesson rows.
+I also ran main in child processes with sys.exit(rc) for each book, the full-range control and the original page 87 cases.
+No probe wrote a held file, a gate record or a scratch file.
+
+Driver order: ORIG 4a550a47, D33 d33ed20c, NEW d6e95ce4. Values are main return codes.
+a Adventure 7.2                    1 0 0   ORIG 12/14, lessons 6 and 9 fail. D33 and NEW 14/14.
+b synthetic line break             0 0 0
+c ordinary space                   1 0 1   NEW absent
+d suffix on token six              1 0 1   NEW absent
+d2 cars for car                    0 0 1
+e split source, truck for car      1 0 1
+e2 space after the hyphen          1 0 1
+f footer copy and move to 88       1 0 1   NEW page 88
+f2 footer copy only                1 0 1   NEW absent
+g paragraph 2 copy and move to 88  1 0 1   NEW pages 87,88
+g2 two copies on the hero page     0 0 1
+g3 footer only                     0 0 1
+h absent                           1 1 1
+h2 page 88 only                    1 1 1
+h3 other text                      1 1 1
+h3 cross-page split                1 1 1
+i compound                         0 0 0
+j Quest 5, 6.1 and 6.2 each        0 0 0   14 of 14 on each driver
+For c through h2 the real book still has the original line break on page 132. ORIG already fails that lesson.
+I repeated round 1 with the compound on page 132 joined. F1, F2 and both six-word F3 copies exited 1, 13 of 14.
+The footer and running header alone failed. A changed twelfth token and a missing hyphen failed.
+
+Control for the two deviations
+For each lesson count the six-token sequence and the twelve-token sequence across all pages in the range.
+Quest 6.2 lesson 10: six tokens match twice on page 145. The question page is 149.
+Quest 6.1 lesson 8: six tokens match on pages 114 and 122. The question page is 118.
+At 12 tokens all 56 lessons have one hit each, on the hero page, across the full lesson.
+I also replaced Multiple Choice only in flat to disable the cutoff. This kept the text for the token comparison intact.
+The full-range P20 process exited 0 with 14 of 14 for each of the four books. Only the longer prefix was necessary.
+
+F4 and F5 reproduction on the Adventure 7.2 cache
+1. Keep lesson 6 pages 84 to 99 and the hero on page 87. The real Multiple Choice heading is on page 91.
+2. Read the first paragraph through filtered(6). The source holds 99 words. Set copy to " ".join(article_start_tokens(6)).
+3. On page 87 replace the text from the original opening through the last character before "Page 87".
+4. Keep the First Reading header, the hero and the footer. Use the replacement and optional destination below.
+5. For a destination, prepend the complete filtered first paragraph to that page.
+6. Rebuild flat and call main. Each P17 control still passed.
+Replacement or placement                                      NEW exit   true/14   lesson 6 hits
+Full original paragraph on the hero                                  0      14       87
+Nothing                                                             1      13       absent
+"A caption with a quotation: " + copy                                0      14       87   F4
+"The opening paragraph is missing.\n\n2. " + copy                    0      14       87   F4
+Same paragraph 2 copy, full paragraph 1 on page 88                   1      13       87,88
+Same, add "Try the Multiple Choice exercise." on page 87              0      14       87   F5
+Paragraph 2 copy, full paragraph 1 on page 91                        1      13       87,91
+Paragraph 2 copy, full paragraph 1 on page 92                        0      14       87   F5
+Same, disable the cutoff in flat only                               1      13       87,92
+No copy, full paragraph 1 on page 92                                1      13       absent
+Thus a later copy alone cannot satisfy P20. A copy on the hero can hide a misplaced or missing paragraph.
+The count includes the entire heading page. It also counts a question after the heading on that page.
+
+Synthetic controls with 14 lesson ranges
+A paragraph split before the hero fails. Add its 12-token opening in paragraph 2 on the hero and the check passes.
+A duplicate in paragraph 2 fails when the full opening remains visible on the hero.
+A missing question marker searches the entire range. One correct match passes and a duplicate fails.
+With Multiple Choice inside paragraph 1, a second copy before the actual heading on a later page passes.
+A short paragraph passes when all seven tokens match. Changing token seven fails.
+Identical starts in separate lessons pass. Removing one start fails even when the next lesson has the same start.
+An empty start fails. An empty ranges dictionary returns (True, []), the previous N1 debt.
+A source compound with LF matches the intact word. A source compound with CRLF fails against the same intact word.
+
+Parity and plan evidence
+D33 and NEW each returned 0 for P17, P18, P19, P20, P21 and V15 on Adventure 7.2.
+Each complete output matched the corresponding run-P*.txt or v15.txt record byte for byte.
+I parsed the labeled exit value for each of 21 checks and compared the counts with assemble.txt.
+4a550a47: 21 checks, 1 failure (P20). 178e16a2, 2f62bbc3 and the audit checkpoint: 21 checks, 0 failures.
+These results describe the unchanged inputs. They do not invalidate the two false passes above.

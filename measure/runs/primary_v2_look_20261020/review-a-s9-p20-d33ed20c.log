@@ -1,0 +1,51 @@
+Run 10807. Final verdict: FAIL. Route: openai/gpt-6.3-astra#high
+Target: d33ed20cb1a4204d0f2156f3686a7c253ee859de
+Parent: 4a550a47fc594704438505edf7682f8d680960f1
+Entry HEAD: 178e16a287031088e234d7d7d1d3c088b859b0de
+Audit HEAD: b2cb08fc2d40357e8251bf8bd83bf43230b704c7
+Phase base: eec618ea9815510b2e292f2e5f3117a0301cc20a (plan.md:255).
+git diff 4a550a47..d33ed20c: checks-s6.py +11 -1 and s9-d-s9-15-p20-fixtures.txt +14.
+git diff --exit-code d33ed20c..b2cb08fc on the driver: exit 0.
+The role reviewed the P20 change within the phase diff. No TypeScript export changed in the target commit.
+The scratch driver under ~/.cache/tmp/d-s9-15/old equals the parent driver.
+THAI_PROOF: 0 Thai characters in 56 filtered output files. All 56 matched the scratch copies.
+The filter and the checks sent writes to memory. No book file or gate folder changed.
+
+Read-only runs under heavy-run.sh with TMPDIR=/home/daniebo/.cache/tmp.
+The probes called main on the parent and current driver with the same inputs.
+Fixture a/e: Adventure 7.2 --check P20 old 1 (12/14), new 0 (14/14).
+Lessons 6 and 9 changed from absent to pages 87 and 132. Both pages match with only line breaks joined.
+Fixture b: synth.py printed 1 then 0. main returned 1 then 0.
+Fixture c: synth.py printed 1 then 1. main returned 1 then 1.
+N2: synth.py itself exited 0 all four times. It calls check_p20, not main.
+Fixture d: Quest 5, 6.1 and 6.2 each returned 0 then 0 with identical 14/14 results.
+Adventure 7.2 --check P17: 0 then 0, 14/14, identical to check-P17-s6.txt.
+Adventure 7.2 --v15: 0 then 0, 14/14, identical to v15.txt. Lessons 6 and 9 still read paragraph1_page 0.
+The 21 check records give 1 failure at 4a550a47 and 0 at 178e16a2. Only P20 changed status.
+P8 changed the two commit identifiers only. The Adventure 7.1 refresh also reports 21 checks, 0 failures and 14 P20 matches.
+
+Reproduction on scratch copies in memory, working directory ~/.cache/tmp/d-s9-15:
+1. Load each driver with S6_BOOK=adventure-7.2. Copy the book cache before each case.
+2. Join the compound on page 132 for both versions to isolate page 87.
+3. Find the six words from paragraph_start_n(6) on page 87, allowing spaces and the hyphen break.
+4. Apply each change separately. Rebuild flat with L.flat on each page. Call main(["--check","P20"]).
+Case                                     old exit   new exit   new lesson 6 pages
+Unchanged page 87                           1          0        87
+F1 Replace the break with one space         1          0        87
+F2 Append s to word six                     1          0        87
+Replace word six entirely                   1          1        absent
+Replace with the start of lesson 7          1          1        absent
+Remove the start                            1          1        absent
+Move the start to page 88                   1          1        88
+F3 Move to 88; wrapped copy after Footer:   1          0        87,88
+F3 Move to 88; wrapped copy after 2.        1          0        87,88
+The last two cases put only the copy on page 87. The new check reports 14 successes in both cases.
+
+Synthetic controls used 14 lessons with one hero each. The first lesson had two pages.
+Expected: She marked the twenty-seventh red car
+F2: A break after the hyphen and carpet instead of car gave exit 0. The parent returned 1.
+F2: A source break after the hyphen left five normalized words. The page ended in red truck and passed.
+An exact compound passed. An absent hyphen, empty start, blank start and cross-page split each failed.
+N1: A nonexistent S6_WORK under ~/.cache/tmp gave exit 0 with no rows on both drivers.
+The range loop starts with ok=True at checks-s6.py:569. P3 requires 14 lessons separately.
+Route F1 to F3 to Green for the changed P20 lines. Route N1 to the orchestrator as late debt.
