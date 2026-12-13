@@ -454,6 +454,20 @@ S9 fix round 2 (2026-12-13) [fix2_base_sha: 5b542b17]: judge blocker B1 (the tab
   The full suite, the mutants and the green log are pending. The row closes when the green log lands.
 - [ ] Task S9.F3.3 (the rebuild and the look judge of Adventure 9.3, the tower session owns it): closes task S9.10. The page count must equal 254 (the prediction of the strategy under rule B-4 alone). Evidence: the gate folder and the judge file.
 - [~] Task S9.F3.4 (the page-equal rebuilds and the manifests of the other 10 books): proof-s5/s9-compare-look.py reads equal N, changed 0 per book. The books that hold a score box change are checked on the score box pages. This session owns Adventure 8.1, Adventure 8.3 and Adventure 9.2; the tower owns Adventure 7.2, Adventure 8.2 and Adventure 9.1. Owner: both sessions, one book at a time. Evidence: the gate folders and the manifests.
+  The owner of each book (PM, 2026-12-13 16:30):
+  - Adventure 8.1: this session (ses_d9519044affePILQf4KnwkBEXL). Done: 247 pages, 63e62fc3, the judge PASS.
+  - Adventure 8.3: this session (ses_d9519044affePILQf4KnwkBEXL). Done: 249 pages, fe20a1ec, the judge PASS.
+  - Adventure 9.2: this session (ses_d9519044affePILQf4KnwkBEXL). Done: 252 pages, e9cf2a7a, the judge PASS.
+  - Quest 6.1: this session (ses_d9519044affePILQf4KnwkBEXL). To do: 238 pages.
+  - Quest 6.2: this session (ses_d9519044affePILQf4KnwkBEXL). To do: 240 pages.
+  - Adventure 7.1: this session (ses_d9519044affePILQf4KnwkBEXL). To do: 241 pages.
+  - Adventure 7.2: the tower (ses_e23a0ff03ffeI1CeH94Rg4cE10). To do: 242 pages.
+  - Adventure 8.2: the tower (ses_e23a0ff03ffeI1CeH94Rg4cE10). To do: 247 pages.
+  - Adventure 9.1: the tower (ses_e23a0ff03ffeI1CeH94Rg4cE10). To do: 261 pages.
+  - Quest 5: the tower (ses_e23a0ff03ffeI1CeH94Rg4cE10), under task S9.F3.1. To do: 227 pages.
+  - Adventure 9.3: the tower, under task S9.F3.3. Done: 254 pages.
+  Each rebuild uses the kit of the round 3 (508a40e1). Each rebuild keeps the page count of the round 2. Each rebuild runs the 21 checks and a look judge. Each rebuild keeps the old bytes in primary-v2-look/s9f3-superseded and holds the file with no date. If a page count changes, the book stops and the PM is told, because the r8 cover spines were sized to those counts.
+  The page counts of the round 2 come from the text layer of each held file.
   The driver is proof-s5/s9f3-page-equal-rebuild.sh (commit 05368cd6, then d86e0214): it builds the book outside the held folders, proves that the book HTML holds the committed kit with proof-s5/s9f3-kit-html-check.py, compares the page images with the held look folder, and runs the manifest and the 21 checks. The wait loop proof-s5/s9f3-rebuild-wait.sh (commit ce4a36af, then 001b2eba) waited until the kit commit and the score box change landed and the tree was quiet, then ran the three books one at a time. The build log of each book is s9f3-<book>-rebuild.log, the gate folder is s9f3-<book>-gates and the manifest is s9f3-<book>-manifest.txt.
   The three rebuilds ran on 2026-12-13 and each passed: the kit guard 74 rules on the three HTML files of the book (the kit blob of the build 857074fc, the kit of the Green commit 508a40e1), the 21 checks with 0 failures, V15 14 of 14, the census, V06 and V13, V12 3 of 3 live reads.
   The page count of every book equals the count of the previous run: Adventure 8.1 holds 247 pages, Adventure 8.3 holds 249 pages, Adventure 9.2 holds 252 pages. The comparison reads changed 14 per book, not changed 0 as the task line expects, and only old 0 and only new 0. The 14 changed pages are the score box page of each of the 14 lessons, and a pixel difference of the old and the new page image of each changed page shows one band only: x 132 to 582 and 53 pixels of height on a page image of 662 by 898 pixels. That band is the score box row. The cause is the N11 score box change of the same round, not rule B-4. The books are page-count-equal, not page-identical.
