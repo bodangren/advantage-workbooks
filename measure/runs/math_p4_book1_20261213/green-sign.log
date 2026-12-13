@@ -1,0 +1,251 @@
+# Green log: the Math print sign fix, Phase 1, Math P4 Book 1
+
+track: math_p4_book1_20261213
+phase: 1
+role: green
+task: The sign fix, Green round
+run_id: 11080
+route: deepseek/deepseek-flash#high
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: 8be65968aa6ffa88e348e4aa629438fb1b29c517
+head_at_role_start: 8be65968aa6ffa88e348e4aa629438fb1b29c517 (the Red log commit)
+
+## Model families
+
+red_model_sign_round_1: openai/gpt-6-luna#high (run 11077, family OpenAI)
+red_model_sign_round_2_and_3: claude-agent/sonnet#high (runs 11079, family Claude)
+green_model: deepseek/deepseek-flash#high (this run, family DeepSeek)
+families_differ: yes
+
+## The Red contract check
+
+red_file: dashboard/__tests__/math-print-signs.test.ts
+red_file_sha256: e04686e0dfaef8d227bb7b965e19e7ccf0e6aa8bba4272aef9223daa10f7e47b (equals the Red log pin)
+red_rows: 105 (S1 S2 across 21 field kinds, S3 S4 across 21 field kinds, S5 to S14, the S8 pin, SC1 to SC5)
+red_commit_inside_phase_range: yes (7c9f1a3d and the earlier Red commits stand in `git log 945fdf93..HEAD -- dashboard/__tests__/math-print-signs.test.ts`)
+red_file_edited_by_green: no
+fixture_files_changed_this_task: 0
+green_files_named_by_red_log: dashboard/lib/math/render.ts,dashboard/lib/math/styles.ts,dashboard/templates/partials/math/bilingual.html
+files_changed_this_task: dashboard/lib/math/render.ts,dashboard/lib/math/styles.ts (a subset of the named set; see the deviation below)
+
+## The Red command before the change
+
+method: the three product files were checked out from the plan commit 4cba1001 (the product state of the Red base), the narrow command ran, and the files were restored from HEAD.
+command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts --maxWorkers=1
+base_exit: 1
+base_rows: 105
+base_failed: 52 (S1 across 21 kinds, S2 across 21 kinds, S6, S7, S13, S14 fraction, S14 mixed number, SC1 to SC5)
+base_passed: 53
+base_matches_red_log: yes (the Red log records 52 failed and 53 passed at 105 rows)
+failure_class: assertion on absent fraction and mixed-number markup and absent fraction CSS; no import error
+
+## The change
+
+fix_rule: a typed fraction becomes one element with data-frac that holds data-frac-num and data-frac-den in order; a typed mixed number becomes one element with data-mixed that holds the whole number as text and then one data-frac; the conversion runs only when the lesson grade is 4; prose, decimals, the four signs and the Thai-side slot text print as typed; the helper escapes its input and builds no element from it.
+grade_gate: the renderer converts at grade 4 only; grade 1, 2, 3, 5 and 6 keep the typed text, and the grade 3 body sha256 pin holds.
+global_handlebars: no helper and no partial is added to the global Handlebars (row S11); the render keeps its own Handlebars environment.
+css: data-frac stacks with inline-flex and column flow; data-frac-num and data-frac-den hold font-size 14pt; data-frac-den holds a 0.8pt solid rule; data-mixed holds white-space nowrap and a vertical-align.
+line_diff_green_commit: 3 files, 78 lines added and 1 line removed
+line_diff_correction_commit: 2 files, 24 lines added and 11 lines removed
+net_product_diff_since_phase_base: 5 files (the grade test file, the schema file, the sign test file, render.ts, styles.ts)
+
+## The narrow gates after the change
+
+sign_test_command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts __tests__/math-render.test.ts __tests__/math-look-title.test.ts --maxWorkers=1
+sign_test_exit: 0
+sign_test_files: 3
+sign_test_rows: 121 (105 sign rows, 8 render rows, 8 look-title rows)
+sign_test_failed: 0
+grade_test_command: cd dashboard && CI=true npx vitest run __tests__/math-lesson-grade.test.ts --maxWorkers=1
+grade_test_exit: 0
+grade_test_rows: 25
+grade_test_failed: 0
+
+## PROJECT_TSC
+
+command: HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 heavy-run.sh -c 'npx tsc --noEmit' (in dashboard/)
+tsc_exit: 0
+tsc_output_lines: 0
+
+## PROJECT_LINT
+
+full_command: cd dashboard && npm run lint
+lint_exit: 1
+lint_problems_total: 6 (2 errors, 4 warnings)
+lint_problems_new: 0
+lint_list_equals_base: yes
+
+### Lint list (file relative to dashboard/, rule, level)
+
+lint_problem: __tests__/plan-level-bank-5-9.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: __tests__/quest-cover-template.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: app/review/sheet/[book]/page.tsx unused-eslint-disable-directive (the directive names @next/next/no-img-element) warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-empty-object-type error
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-unused-vars warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-explicit-any error
+
+scoped_command: cd dashboard && npx eslint --max-warnings 0 __tests__/math-lesson-grade.test.ts lib/workbook-schema.ts __tests__/math-print-signs.test.ts lib/math/render.ts lib/math/styles.ts
+scoped_lint_exit: 0
+scoped_lint_output_lines: 0
+
+## PROJECT_TESTS
+
+command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run"
+full_run_sha: 2474dcfbb136ad606aa450713fc8bd115764d33d (HEAD at the start of the run; the record commit of the Green correction)
+tests_exit: 0
+test_files_total: 291
+tests_total: 5275
+tests_failed_files: 0
+tests_failed: 0
+run_duration_s: 1412
+base_test_files_total: 290
+base_tests_total: 5170
+new_test_file: dashboard/__tests__/math-print-signs.test.ts (1 file, 105 rows)
+count_reading: 290 + 1 = 291 files, 5170 + 105 = 5275 tests
+base_failing_files: none
+failing_files_outside_base: none
+dashboard_files_changed_since_full_run: 0 (git diff --name-only 2474dcfb HEAD -- dashboard prints nothing)
+tmpdir: /home/daniebo/.cache/tmp, one run, no Ghostscript failure
+
+### The first full run (on the first Green commit) and its finding
+
+first_full_run_sha: 11133d3fa0878094fa83dc0f990fd37c2ff491f3
+first_full_run_exit: 1
+first_full_run_counts: 291 files, 10 failed and 281 passed; 5275 tests, 10 failed and 5265 passed
+first_full_run_failing_files: the 10 S9 project test files (adventure-7.1 to 9.3 and quest-6.1 to 6.2)
+first_full_run_failure_row: S9-R11 of the primary_v2_look_20261020 track reads `git diff --name-only ca3c598b22e197c51dde06a0880cf755e9fc4d07 -- dashboard/templates` and requires every changed file to stand in its fix-kit list; the first Green commit changed dashboard/templates/partials/math/bilingual.html, so the row failed.
+finding: the S9 project tests freeze the whole dashboard/templates tree since the Primary S6 close, so the bilingual partial cannot change without failing an unrelated passing test.
+
+## The deviation from the Red file list
+
+deviation: the fix lives in render.ts and styles.ts. render.ts converts the en text of the lesson view at grade 4 and passes it as a safe string, so the unchanged bilingual partial prints the markup. The alternative (an env helper called from the partial) needs the partial change that the S9-R11 row forbids.
+reason: PROJECT_TESTS is a gate row of this task, and its pass rule allows no failing file outside the base set. No test was edited and no fixture was edited.
+correction_commit: 08537515d314fa7e4bb902331e68eff876670ed4 restores dashboard/templates/partials/math/bilingual.html to its base bytes and moves the conversion into the render view.
+partial_sha256_after_correction: 02eea82ab851b1c3b35c96c08dcdb682cf13acc8c529e8e4cec7dca7f94bc936 (equals the file at the Red log commit 8be65968)
+second_full_run: the run above at 2474dcfb, exit 0.
+
+## Guards and their controls
+
+guards_script: ~/.cache/math-g4-audit/guards.py
+guards_script_sha256: 7b0e3c978a69801536c31dc62e22215b215c0e70f793d163f1c8fd1e6de5d456 (equals the pin of the audit script log)
+guards_controls_run: K1-K22 (python3 -I ~/.cache/math-g4-audit/guards.py --selftest)
+guards_controls_ok: 22/22
+guard_selftest_exit: 0
+guard_repo_command: python3 -I ~/.cache/math-g4-audit/guards.py --repo /home/daniebo/Desktop/Workbooks --track-base 9590363655038773b2216aa87a08941abab65f82 --phase-base 945fdf93d4c065ce144ebee21ba62298a43b5679 --expected dashboard/__tests__/math-lesson-grade.test.ts,dashboard/lib/workbook-schema.ts,dashboard/__tests__/math-print-signs.test.ts,dashboard/lib/math/render.ts,dashboard/lib/math/styles.ts
+
+SCHEMA_DIFF_GUARD: pass
+schema_commits_checked: 1
+schema_rest_changed: 0
+schema_science_changed_not_in_science_record: 0
+schema_math_block_changed_commits: 1
+schema_math_hunk_deleted: 1
+schema_math_hunk_added: 1
+five_files_commits: 0
+schema_commit_is_grade_green_commit: yes (60c91eedc298f76491dff80e756a7034b7da1c28); no new schema commit since it
+track_files: 14
+
+EXCEPTION_GUARD: pass
+commits_touching_product_not_in_record: 0
+record_sha_not_full: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: no
+exception_files_equal_record_reason: the recorded commit 11133d3fa0878094fa83dc0f990fd37c2ff491f3 changes the bilingual partial, and the recorded commit 08537515d314fa7e4bb902331e68eff876670ed4 reverts that change; the net diff is smaller than the recorded union, which the gate row allows for a reverted recorded commit.
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+sections_missing_base_sha: 0
+e2_without_e1_closed: 0
+record_lines_added_in_reconcile: 0
+record_lines_total: 15 (13 sign Red lines, 2 sign Green lines)
+
+LOOK_CONTRACT_GUARD: pass
+look_contract_files_changed: 5
+look_contract_files_expected: 5
+look_contract_files_union_of_recorded_commits: 6
+look_contract_net_reading: the diff holds the grade test file, the schema file, the sign test file, render.ts and styles.ts; the bilingual partial is byte-equal to the phase base, so it stands in the recorded union and not in the net diff. The guard's "nothing else" check holds.
+
+SHARED_PRINT_GUARD: pass
+math_track_commits_touching_shared: 0
+shared_list_commits_of_this_track: 0 (a re-check by hand over the shared list and the track id in the subject)
+controls_K21_K22: pass (in the selftest)
+
+SCIENCE_FREEZE_GUARD: fail (the guard script form)
+science_commits_not_in_science_record: 1
+science_files_equal_science_record: no
+math_commits_touching_science: 1
+science_record_commits_in_phase: 0
+science_freeze_guard_known_script_issue: schema path in SCIENCE_LIST (the one counted commit is the grade Green commit 60c91eedc298f76491dff80e756a7034b7da1c28, which changes dashboard/lib/workbook-schema.ts; that path stands in the script's SCIENCE_LIST and not in the science list of the gate row)
+science_guard_plan_form: science commits 0, science files 0, the Science record is missing (an empty record), so science_commits_not_in_science_record 0, science_files_equal_science_record yes, math_commits_touching_science 0
+science_guard_plan_form_result: pass
+science_record_read: no (the file does not exist)
+
+## SIGN_PROBE, the HTML parts (checks 1 to 3)
+
+probe_file: ~/.cache/math-g4-probe/sign_probe.ts
+probe_sha256: 41dd0ea76713fdccb35c76009ee00726f2d6d8e22cf3e6d295dd1d5d5de87957 (unchanged from the probe log)
+probe_command_html: cd dashboard && npx tsx ~/.cache/math-g4-probe/sign_probe.ts run
+probe_html_exit: 0
+visible_fields_probed: 21
+visible_fields_defect: none
+fraction_print: ok
+mixed_number_print: ok
+division_sign_print: ok
+times_sign_print: ok
+minus_sign_print: ok
+plus_sign_print: ok
+prose_unchanged: ok
+decimal_unchanged: ok
+escape_ok: ok
+escape_defect_fields: none
+fraction_elements_total: 42
+answer_fields_probed: 17
+answer_sentinels_in_html: 0
+answer_markers_in_html: 0
+answer_exclusion: ok_html_only (the HTML part holds no sentinel and no answer marker; the PDF text part needs the Claude route)
+grade3_unchanged: ok
+grade5_unchanged: ok
+html_signs_div_times_minus: 21,21,21
+output_copies_of_input_and_sentinels: 0
+probe_final_labels_command: cd dashboard && npx tsx ~/.cache/math-g4-probe/sign_probe.ts final
+probe_final_exit: 0
+probe_final_pdf_labels: not_run (the PDF part runs in the next Claude task)
+probe_stale_pdf_text_files: probe.txt and probe-answers.txt of run 11076 were renamed to *.pre-green.bak before the final label call, so no stale PDF text fed the labels
+probe_label_source: the final call read the fresh html results of the run
+thai_lines_dropped: 0
+sign_probe_needs_fix: pending (the PDF part is not run; every HTML class reads ok)
+
+## Leak and hygiene checks for the log commit
+
+THAI_GREP: staged form exit 1 with no output (the paths of the gate row)
+thai_chars_in_this_log: 0
+handoff_thai_count: not_run (non-Claude route)
+RELEASE_LEAK_CHECK: staged form exit 1 with no output on the three patterns; git ls-files -- content/math content-internal prints nothing
+release_leak_roots: track_files 15; patterns (a), (b) and (c) over the runs folder and the tracks folder of this card exit 1 with no output
+release_leak_check_controls: the fixture control and the archive control trip as the gate row states
+HYGIENE: staged git diff --cached --check exit 0
+node_ids_loaded: not_run (non-Claude route; the real id check belongs to the next Claude verification)
+real_id_hits: not_run (non-Claude route)
+
+## Notes
+
+- The Red test file, the fixtures, the schema file, the document wrapper, the Primary files and the Science files stay byte-equal; this role changed no file outside its set.
+- No real node id, no lesson text and no real package was read. All input is synthetic.
+- The publication task of the card stays open.
+- Plan updates: the Red line is [x] in the plan commit a; the Green line turns [x] in plan commit b after this log.
+
+MEASURE_AGENT_RESULT
+role: measure-green
+status: pass
+run_id: 11080
+route: deepseek/deepseek-flash#high
+track: math_p4_book1_20261213
+phase: Phase 1: The audit scripts, the P4 snapshot, the indicator order, the grade pin and the print probe
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: 8be65968aa6ffa88e348e4aa629438fb1b29c517
+commits: 4cba1001548dc48231b100ce30245abf1583f090 (plan A), 11133d3fa0878094fa83dc0f990fd37c2ff491f3 (green), 2ecdb9182b16d81b9c94b67cea6ec95d317c82b4 (record), 08537515d314fa7e4bb902331e68eff876670ed4 (green correction), 2474dcfbb136ad606aa450713fc8bd115764d33d (record correction)
+tests_run: the sign test exit 0 with 105 passed; the grade test exit 0 with 25 passed; PROJECT_TESTS exit 0 with 291 files and 5275 tests; PROJECT_TSC exit 0; PROJECT_LINT 6 problems (the base list, 0 new) and the scoped lint exit 0
+files_changed: dashboard/lib/math/render.ts; dashboard/lib/math/styles.ts; this log; the record file in two commits
+known_failures: the guard script form of SCIENCE_FREEZE_GUARD fails on the schema path in SCIENCE_LIST (a known script issue); the gate-row form passes with 0 commits and 0 files. The PDF part of the probe waits for the Claude task.
+deviation: the partial change of the first Green commit was reverted in the correction commit, because the S9 project tests freeze dashboard/templates since the Primary S6 close.
+handoff: to the early Review A and to the PDF probe recheck. The Red file is byte-equal. The cumulative Phase 1 product set is 5 net files.
+END_MEASURE_AGENT_RESULT
