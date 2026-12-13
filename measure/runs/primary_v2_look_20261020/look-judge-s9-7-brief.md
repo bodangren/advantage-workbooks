@@ -18,7 +18,18 @@ The expectations of this book:
 
 1. The table of contents prints one line for each of the 14 lessons, the entry numbers run 1 to 14 once
    each in order, and every printed page number equals the start page of that lesson. The check P21 of the
-   build holds that reading; read the record of the build and confirm it with your own eyes. BUILD NUMBERS.
+   build holds that reading; read the record of the build and confirm it with your own eyes. BUILD NUMBERS:
+   249 pages; the table of contents on the pages 2 and 3 with 13 and 1 entries; the tracker on the page 4;
+   the lessons on the pages 5 to 228; the back matter on the pages 229 to 249; the lesson ranges
+   1:5-20, 2:21-37, 3:38-52, 4:53-68, 5:69-83, 6:84-98, 7:99-114, 8:115-130, 9:131-146, 10:147-162,
+   11:163-178, 12:179-195, 13:196-211, 14:212-228; the hero pages 8, 24, 40, 56, 71, 86, 102, 118, 134,
+   150, 166, 182, 199 and 215; the delivered digest
+   bc8dc64da64f4013066bd931038271cce4aed257c4449855760849853fde73aa. The gate record of the build is
+   `measure/runs/primary_v2_look_20261020/s9-adventure-8.3-gates/checks-s6.txt` and the table of contents
+   reading is in `run-P21.txt`. The manifest is `s9-adventure-8.3-manifest.txt` and names the head
+   4981fe48. The blank space table of the build holds 82 pages over 35 percent blank; read the table and
+   check the classes. This book holds the CEFR sign in its level? No: its printed level text reads `A2`,
+   with no sign. Check the level text on every lesson start page anyway.
 2. The chips of every lesson start page print on one line.
 3. Decision D-S9-11: 9 of the 10 S9 books print the table of contents on two pages, and the second page
    holds 1 to 3 entries. The PM accepts that as the default. The second page and its blank space are a
