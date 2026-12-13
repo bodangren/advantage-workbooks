@@ -64,15 +64,28 @@ function mathTextHtml(text: string): string {
 }
 
 /**
- * Converts the typed fraction forms of one field when the lesson grade is 4. Every other grade
- * prints the typed text unchanged, so a grade 3, 5 or 6 body stays byte-equal.
- * @param text The value of the field.
- * @param grade The grade of the lesson.
- * @returns The HTML text for grade 4, or the plain text for every other grade.
+ * Converts the typed fraction forms of every field of a lesson view when the lesson grade is 4.
+ * A view of grade 3, 5 or 6 stays as it is, so the body of those grades stays byte-equal. The
+ * converted string is a safe string, so the bilingual partial prints its markup and keeps its
+ * own bytes.
+ * @param value A value of the lesson view.
+ * @returns The value, with each `en` string of grade 4 converted.
  */
-export function mathText(text: unknown, grade: number): string | Handlebars.SafeString {
-    const value = String(text ?? '');
-    return grade === 4 ? new Handlebars.SafeString(mathTextHtml(value)) : value;
+function convertLessonText(value: unknown): unknown {
+    if (Array.isArray(value)) {
+        return value.map(convertLessonText);
+    }
+    if (value === null || typeof value !== 'object' || value instanceof Handlebars.SafeString) {
+        return value;
+    }
+    const out: Record<string, unknown> = {};
+    for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
+        out[key] =
+            key === 'en' && typeof child === 'string'
+                ? new Handlebars.SafeString(mathTextHtml(child))
+                : convertLessonText(child);
+    }
+    return out;
 }
 
 /**
@@ -176,12 +189,12 @@ async function readMathTemplate(name: string): Promise<string> {
  */
 export async function renderMathLesson(lesson: MathLesson): Promise<string> {
     const env = Handlebars.create();
-    env.registerHelper('mathText', (text: unknown) => mathText(text, lesson.grade));
     for (const id of [...MATH_STEP_IDS, 'bilingual', 'picture']) {
         env.registerPartial(`math/${id}`, await readMathTemplate(id));
     }
     const shell = env.compile(await readMathTemplate('shell'));
-    const view = { ...lesson, steps: lesson.steps.map((step) => stepView(step, lesson)) };
+    const lessonView = { ...lesson, steps: lesson.steps.map((step) => stepView(step, lesson)) };
+    const view = lesson.grade === 4 ? convertLessonText(lessonView) : lessonView;
     const body = shell(view);
     const style = `<style data-math>\n${getMathStyles()}\n</style>`;
     return body.replace(STYLE_MARKER, () => style);
