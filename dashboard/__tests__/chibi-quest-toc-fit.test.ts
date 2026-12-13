@@ -3,7 +3,7 @@ import os from 'os';
 import path from 'path';
 import { createHash } from 'crypto';
 import { execFileSync } from 'child_process';
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
 import { chromium, type Browser } from '@playwright/test';
 import { getChibiQuestStyles } from '../lib/document-wrapper/chibi-quest-styles';
 import { getPrintStyles } from '../lib/document-wrapper/styles';
@@ -318,6 +318,8 @@ let browser: Browser | undefined;
 let pagedSrc = '';
 /** The number of renders the rows read. */
 let rendersRead = 0;
+/** The temp folders of the renders; each row removes them at its end. */
+const tempFolders: string[] = [];
 
 /**
  * Renders a document with Paged.js in system Chrome and reads its text layer.
@@ -327,6 +329,7 @@ let rendersRead = 0;
 async function renderBook(html: string): Promise<RenderedBook> {
   if (browser === undefined) throw new Error('the browser is not open');
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'chibi-quest-toc-fit-'));
+  tempFolders.push(folder);
   const htmlFile = path.join(folder, 'book.html');
   const pdfFile = path.join(folder, 'book.pdf');
   fs.writeFileSync(htmlFile, html);
@@ -399,6 +402,11 @@ describe('chibi-quest table of contents fit (S9 fix round 2)', () => {
 
   afterAll(async () => {
     if (browser !== undefined) await browser.close();
+  });
+
+  afterEach(() => {
+    // Each render leaves a PDF of about 1.6 MB in the temp folder. The rows remove them.
+    for (const folder of tempFolders.splice(0)) fs.rmSync(folder, { recursive: true, force: true });
   });
 
   it('R19: pins the table of contents line height to the print line height of the template', () => {
@@ -497,6 +505,7 @@ describe('chibi-quest table of contents fit (S9 fix round 2)', () => {
       expect(variantToc.tocPages.length, 'table of contents pages without the rules').toBe(1);
       const folderA = fs.mkdtempSync(path.join(os.tmpdir(), 'chibi-quest-toc-fit-raster-'));
       const folderB = fs.mkdtempSync(path.join(os.tmpdir(), 'chibi-quest-toc-fit-raster-'));
+      tempFolders.push(folderA, folderB);
       const pngA = path.join(folderA, 'page2');
       const pngB = path.join(folderB, 'page2');
       execFileSync('pdftoppm', ['-png', '-r', '100', '-f', '2', '-l', '2', '-singlefile', product.pdfFile, pngA]);

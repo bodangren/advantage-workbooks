@@ -154,3 +154,14 @@ The commits of this role
   Two commits of other roles landed while this role worked (7e2b1f31 the proof driver
   P21 and 361666fe the plan). They touch no kit file and no template, so the counts of
   this role hold.
+
+The temp folders of the test file
+  Each render writes a PDF of about 1.6 MB in a temp folder. The test file removes its
+  temp folders after each row. The first version of the file left 197 folders of about
+  320 MB behind in the temp folder of the run. The change touches no row.
+  The proof that the changed file is still red at the base: the scratch copy held the
+  role base (the fix block of the Green role was out of it) and the changed test file.
+  command: CI=true npx vitest run __tests__/chibi-quest-toc-fit.test.ts (in the scratch)
+  exit code: 1
+  Test Files  1 failed (1)
+  Tests  11 failed | 7 passed (18)
