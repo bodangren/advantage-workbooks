@@ -1,0 +1,68 @@
+Verdict: FAIL. The re-review withdrew PA-3. Acceptance remains blocked by the prerequisite check.
+Audited HEAD: e2b69694cc2e5a8d671689cc0888bfe22cff5386.
+Phase base: eec618ea9815510b2e292f2e5f3117a0301cc20a.
+Role base: e2b69694cc2e5a8d671689cc0888bfe22cff5386.
+
+PA-1 [Blocker]: Review A binds to b28bd6a6. The adversarial audit binds to 051372dd.
+44f3c142 is test-only with run artifacts. 19e157fb holds only run artifacts.
+586b4935, 6a04b21d, 051372dd, 39d5bd3a, and e2b69694 change the plan or debt files.
+The test-only exception does not cover those paths. Neither result binds to the audited HEAD.
+CONTEST kept: The diff outside measure/ has only two new adversarial test files and 369 additions.
+The diff from f32514b1 through HEAD under dashboard/lib, dashboard/templates, and dashboard/app is empty.
+The orchestrator treats any measure/ change as exempt. The role exception permits only test files and measure/runs/.
+The strategy marks Review B, Review C and browser review not applicable.
+
+PA-2 [Blocker]: The adversarial audit reports pass. Its role gate failed without PROJECT_TESTS.
+CONTEST kept: PA-1 prevents this role from starting the requested full-suite run.
+F3 withdrawn: Quest 6.1 has status complete, a PASS verdict, zero blocking findings, and retry none.
+The revised brief accepts this vocabulary. The other ten records use status pass.
+
+Gate                         Exit     Counts
+Review A role gate           not run  Prerequisite HEAD mismatch
+Adversarial role gate        not run  Previous role gate failed
+PROJECT_LINT                 not run  not measured
+PROJECT_CHECKS               not run  not measured
+GREEN_TEST_COMMAND           not run  not measured
+PROJECT_TESTS                not run  not measured
+Held PDF checker             not run  not measured
+
+Historical full suite: exit 1 at f32514b1, 11 failures and 5,085 passes.
+The earlier base run records 10 candidates for exclusion at 5b34a772, not acceptance exclusions.
+Candidates: quest-cover-f10 T7; quest-cover-f1f2 G4; quest-cover-f3f6 D8;
+quest-cover-hlogo A2 and A9; quest-cover-readers-r2 R4; quest-cover-readers-r2b B12;
+quest-cover-readers-r2c C11; storytime-unit2-scope FR-6.7; storytime-unit2-word-keys baseline 0dcb45d4.
+R31 is the eleventh historical failure and is not an exclusion. No exclusion was approved.
+
+Book records only. Sources: plan.md:467-477 and s9f4-scorebox-recheck/summary.txt:35-45.
+Book            Digest    Pages    Prior score-box checker
+Quest 5         fd0f2179    227    exit 0, 14 matches
+Quest 6.1       025ce9e8    238    exit 0, 14 matches
+Quest 6.2       80e756a2    240    exit 0, 14 matches
+Adventure 7.1   c1110743    241    exit 0, 14 matches
+Adventure 7.2   2979d38b    242    exit 0, 14 matches
+Adventure 8.1   63e62fc3    247    exit 0, 14 matches
+Adventure 8.2   16394c1d    247    exit 0, 14 matches
+Adventure 8.3   fe20a1ec    249    exit 0, 14 matches
+Adventure 9.1   c91db462    261    exit 0, 14 matches
+Adventure 9.2   e9cf2a7a    252    exit 0, 14 matches
+Adventure 9.3   b62da46e    254    exit 0, 14 matches
+
+Plan preflight: 26 done with valid trailing commit SHAs, only S9.A in progress, no deferred:pm.
+No current A5 or A6 verdict. The JSON records the historical plan claim and its cited command.
+No classic-byte, PDF/X, Thai count, or phase side-effect gate ran.
+This run changed only the JSON and this log. It ran no print order, spend, deploy, or database write.
+
+MEASURE_AGENT_RESULT
+run_id: 10921
+role: measure-phase-acceptance
+status: blocked
+track: primary_v2_look_20261020
+phase: Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]
+commits: none
+tests_run: none; prerequisite Git and JSON checks only
+files: measure/runs/primary_v2_look_20261020/phase-acceptance-s9-e2b69694.json; measure/runs/primary_v2_look_20261020/phase-acceptance-s9-e2b69694.log
+plan_updates: none
+known_failures: PA-1 prerequisite HEAD mismatch (CONTEST kept); PA-2 adversarial role gate incomplete (CONTEST kept); PA-3 withdrawn
+handoff: Orchestrator: obtain matching prerequisite results at one immutable HEAD. Record the adversarial role gate with PROJECT_TESTS. Then rerun acceptance.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

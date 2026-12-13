@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "ad3b77c31b74765fd8cd99132d44176003880653",
+  "audited_head_sha": "ad3b77c31b74765fd8cd99132d44176003880653",
+  "run_id": 10963,
+  "status": "pass",
+  "summary": "The run 5 delta changes only four Measure files. The added plan text matches the build log. Both closure sets passed all 113 tests.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "R6-N1 [note] review-a: plan.md:302 retains 'the same method' before it explains that the first run's exact flags are unknown. Read this as the same template and headless approach, not as proof of identical flags. The added text matches the log."
+  ],
+  "evidence": [
+    "HEAD matched ad3b77c31b74765fd8cd99132d44176003880653 before and after both closure sets. The phase, fix3 and run 5 bases are ancestors. The fix3 base is 5b34a77222c84aec8b553869f7095ab28d6a91b3.",
+    "The exact phase diff contains 29 dashboard paths, 2490 Measure paths and 150 Primary paths. I used Git metadata only for the Primary paths. I read the Measure routing records, Phase S9, the track spec and test strategy.",
+    "Run 10960 passed at a10023dd. No CONTEST item arrived. The notes that the brief accepts stay nonblocking.",
+    "The run 5 delta consists of four paths in two commits. Commit 1b6508bb replaces one line of the build log and one line of the plan. Commit ad3b77c3 adds the two adversarial records only. The dashboard and proof scripts did not change.",
+    "The non-Measure diff from b28bd6a6 contains only the two adversarial test files and 369 insertions. The dashboard library, template and app diff from f32514b1 is empty.",
+    "At plan.md:302, the only addition is: The rebuild of the PDF used the standard headless flags with the same HTML template, because the exact flags of the first run were not recorded, and the text of the PDF equals the text of the Markdown.",
+    "At jr-build-s9-2-thai-66357408.log:72, the only addition is: The rebuild used the standard headless flags with the same HTML template, because the exact flags of the first run were not recorded, and the text of the PDF equals the text of the Markdown. The README names the two digests of the files beside it.",
+    "Both changed lines contain zero Thai characters. The three recorded digests match. The 240-page correction and 14 heading pages match log lines 70–72. The independent S9.F3 check record for Quest 6.2 confirms 240 pages and TOC pages 2 and 3.",
+    "I verified consistency of the committed records. I did not read the handoff files or extract book text. This review does not attest to flag identity, PDF byte identity, or an independent comparison of the handoff text.",
+    "A4: I supplied 14 synthetic packages and 14 page arguments but no PDF. The committed checker returned exit 2 and no verdict. The closure tests also reject a missing score box and a missing old page.",
+    "A3: The checker reads the labeled Pages field. The recheck driver anchors all four result labels and compares the complete summary and exact exit. The adversarial tests assert those exact summaries.",
+    "A5: Plan.md:460 reports 11 failures in the earlier full suite. The Green log records exit 1 with 11 failures among 5080 tests. The later adversarial log records exit 0 and 5036 passes after nine exclusions. Its audited head remains a10023dd.",
+    "The closure sets ran through one heavy-run wrapper each. The first passed 85 tests in five files. The second passed 28 tests in two files. Neither skipped a test or left changes under content, secondary or primary.",
+    "The November 30 graph reports 15 affected tests for the renderer and style files. Its caller edges are incomplete and inspect reports an old schema. Git confirms callers in compile, print-export, the render script and the document wrapper. The phase diff changes no exported signature. Graph checkpoint: no-report-warranted. The old snapshot limits the graph result."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor for eec618ea, 5b34a772 and a10023dd: all exit 0; git diff --name-only eec618ea9815510b2e292f2e5f3117a0301cc20a..ad3b77c31b74765fd8cd99132d44176003880653; git diff for dashboard/lib, dashboard/templates and dashboard/app in that range",
+    "git diff --stat a10023dd6d6049bd290a76ed6e073d5bf357b532 HEAD; git log --stat a10023dd..HEAD; git diff --check a10023dd..HEAD: exit 0; git diff --exit-code a10023dd..HEAD -- dashboard measure/runs/primary_v2_look_20261020/proof-s5: exit 0",
+    "git diff --stat b28bd6a6e39e4f85a35ee2c518b9557fdaa3e238 HEAD -- . ':!measure': two tests and 369 insertions; git diff --exit-code f32514b1b99f189c485403440a0f8e8c6d7c3d6e HEAD -- dashboard/lib dashboard/templates dashboard/app: exit 0",
+    "Python and git show: compare both amended lines, the three SHA-256 values, the 240-page correction and 14 heading pages; compare the record with s9f3-quest-6.2-gates/checks-s6.txt",
+    "dashboard: TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 CI=true npm_config_offline=true /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh npx vitest run __tests__/chibi-quest-score-box.test.ts __tests__/chibi-quest-step3-group.test.ts __tests__/s9-kit-guard.test.ts __tests__/adversarial-s9-renderer.test.ts __tests__/adversarial-s9-checker.test.ts: 85 passed, exit 0. Root git status --porcelain content secondary primary: empty.",
+    "dashboard: TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 CI=true npm_config_offline=true MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh npx vitest run __tests__/quest-5-fix-r1.test.ts __tests__/quest-6.1-project.test.ts: 28 passed, exit 0. Root git status --porcelain content secondary primary: empty.",
+    "Python missing-deliverable control with the checker from git show at ad3b77c3: checker exit 2, fixture assertion exit 0.",
+    "repo-graph stats, affected, callers, inspect and query; git grep at ad3b77c3 scoped to dashboard for caller locations"
+  ],
+  "changed_files": [
+    "measure/runs/primary_v2_look_20261020/adversarial-s9-a10023dd.json",
+    "measure/runs/primary_v2_look_20261020/adversarial-s9-a10023dd.log",
+    "measure/runs/primary_v2_look_20261020/jr-build-s9-2-thai-66357408.log",
+    "measure/tracks/primary_v2_look_20261020/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The product diff from f32514b1 is empty, and both closure sets passed all 113 tests."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The missing-PDF control returned exit 2, but adversarial-s9-renderer.test.ts:175 measures CSS properties rather than pagination."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The run 5 delta lists exactly the four Measure paths in the brief."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Plan.md:302 matches the build log, but neither record gives the exact flags of the first run."
+    }
+  ]
+}

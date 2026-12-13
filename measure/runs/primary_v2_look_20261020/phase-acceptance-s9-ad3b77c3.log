@@ -1,0 +1,90 @@
+Verdict: PASS at 95d3c4742bbf5b4d2d5e2d39fa1a53b437b21478.
+The aggregate suite passed in one run. The phase lint and the revised scans pass.
+
+Gate                       Exit  Counts
+Review A role gate         0     PASS: review-a gate passed
+Adversarial role gate      0     Prior run 10964, 280 files and 5036 tests
+PROJECT_LINT               0     All 27 changed dashboard script files; zero errors and warnings
+Package-wide lint          1     Historical run at this HEAD; two baseline errors and four warnings
+PROJECT_CHECKS             0     TypeScript reported no error
+GREEN_CORE                 0     5 files, 85 tests
+GREEN_QUEST5               0     2 files, 24 tests
+GREEN_BOOKS                0     10 files, 160 tests
+PROJECT_TESTS              0     280 files, 5036 tests, 0 failures, 1391.07 seconds
+Held file checker driver   0     22 runs, 0 unexpected
+
+F1 withdrawn: only 95d3c474 follows the shared audit anchor ad3b77c3. It adds two run artifacts only.
+F2 withdrawn: the replacement adversarial role gate passed with PROJECT_TESTS and exit 0.
+F3 withdrawn: the Quest 6.1 complete status is accepted with an explicit PASS and zero blockers.
+F4 withdrawn: the phase lint exits 0. The two package-wide errors are on dashboard/vitest-jest-dom.d.ts:7.
+The flagged files, ESLint configuration, package files and tsconfig match the phase base.
+F5 withdrawn: zero assigned Thai code points in 2495 added files or 2517 added-or-modified files.
+The eight hits in four tracked proof tools are U+0E00 and U+0E7F. Both are unassigned.
+Nonblocking: replace the literal endpoints with chr() or ASCII escapes in a future cleanup.
+F6 withdrawn: git grep and git log -G find no database connection URL prefix or DATABASE_URL value assignment.
+Nonblocking: the one bare postgres word reports a negative count in a Green log.
+
+Adversarial role gate, run 10964, exact recorded output:
+INFO: excluded dashboard/__tests__/quest-cover-f10.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-f1f2.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-f3f6.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-hlogo.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-readers-r2.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-readers-r2b.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-readers-r2c.test.ts
+INFO: excluded dashboard/__tests__/storytime-unit2-scope.test.ts
+INFO: excluded dashboard/__tests__/storytime-unit2-word-keys.test.ts
+INFO: no heavy-run wrapper found; running gate commands directly
+PASS: adversarial-testing gate passed
+Exit code: 0
+That output belongs to the prerequisite, not this acceptance. The dashboard gate commands use heavy-run.
+
+The baseline raw output has 10 failures in the nine excluded files at 5b34a772.
+Cases: T7, G4, D8, A2 and A9, R4, B12, C11, FR-6.7, and the 0dcb45d4 equality.
+Its baseline count is 370 passing tests and 10 failures in 12 selected files.
+All nine excluded test files match their baseline blobs. R31 is not excluded.
+Content, secondary, and primary Git status was empty after each of the four Vitest runs.
+HEAD was unchanged after the gates.
+
+Phase and evidence checks:
+- 27 top-level tasks are complete. Each trailing SHA resolves to a commit. No deferred:pm.
+- 10 new primary project folders have 14 lesson paths and one metadata path each.
+- 12 classic fixture hashes match the fix-round base. R39 and R43 pass. No tracked classic print blob changed.
+- V01 through V07 pass per book. Prior live GET records show 33 redirects followed by 33 successful responses.
+- Adventure 7.1 has a historical P8 failure. The separate recheck has three equal HTML hashes. No later product change occurred.
+- Registry A6: S9 remains in progress. Fresh held and superseded checks support the old-scale claim.
+- Plan A5: the historical exit-0 run used the documented exclusion. The plan makes no package-wide lint pass claim for this HEAD.
+- 2495 added tracked files checked for the Thai range. The four exact locations are in the JSON.
+- 2670 changed files at HEAD and the phase history checked for the database connection patterns. No match.
+- The separate Primary injector track accounts for the production write in the wider Git range.
+- This run made no print order, payment, deployment, or database write.
+
+All files below match the full manifest digest and the plan digest prefix.
+All names have no date. All subtypes are PDF/X-1a:2001. The judge records have zero blockers.
+Book            Digest    Pages  Checker exit  Matches
+Quest 5         fd0f2179    227   0             14
+Quest 6.1       025ce9e8    238   0             14
+Quest 6.2       80e756a2    240   0             14
+Adventure 7.1   c1110743    241   0             14
+Adventure 7.2   2979d38b    242   0             14
+Adventure 8.1   63e62fc3    247   0             14
+Adventure 8.2   16394c1d    247   0             14
+Adventure 8.3   fe20a1ec    249   0             14
+Adventure 9.1   c91db462    261   0             14
+Adventure 9.2   e9cf2a7a    252   0             14
+Adventure 9.3   b62da46e    254   0             14
+
+MEASURE_AGENT_RESULT
+run_id: 10921
+role: measure-phase-acceptance
+status: pass
+track: primary_v2_look_20261020
+phase: Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]
+commits: none
+tests_run: PROJECT_LINT 0 (27 targets); PROJECT_CHECKS 0; GREEN_CORE 0 (85); GREEN_QUEST5 0 (24); GREEN_BOOKS 0 (160); PROJECT_TESTS 0 (280 files, 5036 tests); held file driver 0
+files: measure/runs/primary_v2_look_20261020/phase-acceptance-s9-ad3b77c3.json; measure/runs/primary_v2_look_20261020/phase-acceptance-s9-ad3b77c3.log
+plan_updates: none
+known_failures: none in S9; the nine proven baseline suite exclusions and the package-wide baseline lint errors remain
+handoff: Record the passing acceptance at 95d3c474. Keep the prior package-wide lint failure and the nonblocking proof tool notes in the audit record.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

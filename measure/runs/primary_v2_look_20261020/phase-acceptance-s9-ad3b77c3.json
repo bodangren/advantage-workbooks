@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "95d3c4742bbf5b4d2d5e2d39fa1a53b437b21478",
+  "audited_head_sha": "95d3c4742bbf5b4d2d5e2d39fa1a53b437b21478",
+  "status": "pass",
+  "summary": "PASS at 95d3c474. Phase lint, TypeScript, 269 targeted tests, the aggregate suite with nine proven exclusions, and all 11 held book checks pass. The revised scans find no assigned Thai code points or database connection values.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "R6-A1 and R6-N1 [Note] The Quest 6.2 reconstruction record does not preserve exact original flags or the comparison method. The held file passed the independent digest, page count, subtype, and score-box checks.",
+    "ADV-1 [Nit] The checker can accept a duplicate conflicting Good band. The adversarial record keeps this tooling limitation in tech debt."
+  ],
+  "evidence": [
+    "F1 withdrawn: both Review A r6 records and the adversarial result bind to ad3b77c3. The only following commit, 95d3c474, changes two measure/runs/ artifacts. The allowed exception applies.",
+    "F2 withdrawn: adversarial-s9-ad3b77c3.log:41-53 records role-gate exit 0, with 280 files and 5036 passes. This is run 10964, not the earlier failed gate.",
+    "F3 withdrawn: look-judge-s9-quest-6.1-f2e1c138.json reports complete, overall PASS, gate_passes true, no blockers, and retry none. The brief accepts that vocabulary.",
+    "F4 withdrawn: the phase lint command exits 0 on all 27 changed dashboard script files, with zero errors and warnings. The earlier package-wide lint exits 1. Its flagged files, ESLint config, package files and tsconfig have no diff from the phase base, so those findings are baseline.",
+    "F5 withdrawn: a Python unicodedata scan confirms four U+0E00 and four U+0E7F hits. Both code points have category Cn. No assigned Thai code point occurred in the 2495 added or 2517 added-or-modified tracked files outside content/ and primary/.",
+    "F6 withdrawn: git grep finds zero postgres or postgresql URL prefixes and zero DATABASE_URL assignments with values across 2670 changed files at HEAD. git log -G also finds zero matching paths over the phase history.",
+    "Nonblocking scan notes: the four proof tools use literal unassigned regex endpoints. Use chr() or ASCII escapes in a future cleanup. The sole bare postgres match is a negative count in jr-green-s9f3-adventure-9.3-e7cd7992.log:129.",
+    "Plan structure: 27 completed top-level S9 tasks, 27 valid trailing commit SHAs, and no deferred:pm. The S7 deferral is out of scope. S9.A preserves its historical gate failure.",
+    "All 11 held file digests match the full manifest SHA and plan prefix. Their dated-name check, page count, PDF/X-1a:2001 subtype, and round-3 judge checks pass. The scratch driver exits 0 with 22 runs and zero unexpected results.",
+    "All 12 classic fixture keys equal their values at 5b34a772. R39 and R43 pass in GREEN_CORE.",
+    "The exact S9 production diff touches four dashboard implementation files: registry keys, Chibi Quest CSS, renderer context, and the primary comprehension partial. No product path changed after f32514b1.",
+    "The exact phase range contains 271 commits. Of these, 264 are tagged for S9's track, six for the Primary injector, and one is untagged. The injector write at 50368547 belongs to a separate track.",
+    "S9 changes only ten new primary project directories. Each has 14 lesson paths and one metadata path. No tracked classic print blob changed, from a set of 72.",
+    "Gate outputs show V01 through V07 at exit 0 for each book. The recorded live checks have three 307 and three 200 status codes per book. I did not repeat the live GETs.",
+    "The Adventure 7.1 P8 record failed on two staged render-scope edits. The plan names this failure. Its head recheck compares three equal HTML artifacts, like the other ten records. The product diff from 8ca13837 to the acceptance HEAD is empty.",
+    "A5: the historical suite exit-0 claim at plan.md:309 matches the logged run with the stated storytime exclusion. Plan.md:523 matches the fresh held and superseded checks. No plan text claims that package-wide lint passed at the acceptance HEAD.",
+    "A6: the changed track registry still calls S9 in progress. Its claim that the held old scale is gone matches 154 fresh score-box matches. The plan and debt records leave ADV-1 open. No A3, A4, or A7 framework surface changed.",
+    "Thai: the 2495 added tracked files outside content/ and primary/ contain eight code points in the requested range, all at literal U+0E00 and U+0E7F regex endpoints. The scan printed only locations and counts.",
+    "Database string scan: 2464 committed S9 run paths checked. One hit is a negative prose statement. The tagged track touches no print-order, deploy, or database-write scripts. This run did not order, spend, deploy, or write to a database.",
+    "The historic base raw output names every excluded case. All nine corresponding test files are byte-identical to their copies at 5b34a772. The suite command includes R31. The supplied glob omits no tracked Vitest test file outside e2e/.",
+    "Full suite: 280 files and 5036 tests pass, zero failures. Only the nine proven baseline files were excluded. All four post-Vitest content status checks were empty. HEAD remained at 95d3c474."
+  ],
+  "commands": [
+    "git rev-parse HEAD: 95d3c4742bbf5b4d2d5e2d39fa1a53b437b21478.",
+    "Review A role-gate: exit 0, PASS: review-a gate passed.",
+    "PROJECT_LINT: npm run lint with all 27 changed dashboard .ts, .tsx, .mjs and .js paths from the exact phase diff. One heavy-run invocation, exit 0, zero errors and warnings.",
+    "Baseline lint context: package-wide npm run lint exited 1 with two errors and four warnings. The tracked inputs of those diagnostics and the lint configuration match the phase base.",
+    "python3 -I -B with unicodedata: eight unassigned regex endpoints and zero assigned Thai code points.",
+    "git grep -I -i -E -c for database URL prefixes and DATABASE_URL value assignments: exit 1 for both, meaning no match. git log -i -G yields zero matching paths for both.",
+    "PROJECT_CHECKS, npx tsc --noEmit: exit 0.",
+    "GREEN_CORE: exit 0, five files and 85 tests.",
+    "GREEN_QUEST5 with MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a: exit 0, two files and 24 tests.",
+    "GREEN_BOOKS: exit 0, ten files and 160 tests.",
+    "PROJECT_TESTS: CI=true npx vitest run with all 280 remaining paths from dashboard/[_acl]*/**/*.test.ts*. One run, exit 0, 280 files and 5036 tests passed in 1391.07 seconds.",
+    "s9f4-scorebox-recheck.sh with a fresh scratch output directory: exit 0, 22 runs and zero unexpected results.",
+    "All dashboard gate commands used the heavy-run wrapper with HEAVY_MIN_AVAIL_MB=1500, HEAVY_PREFLIGHT_WAIT_S=5400, and TMPDIR=/home/daniebo/.cache/tmp. No gate command used a shell output pipe or redirection.",
+    "git status --porcelain -- content secondary primary after each of the four Vitest invocations: zero paths."
+  ],
+  "changed_files": [
+    "measure/runs/primary_v2_look_20261020/phase-acceptance-s9-ad3b77c3.json",
+    "measure/runs/primary_v2_look_20261020/phase-acceptance-s9-ad3b77c3.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All 11 held files pass subtype, score-box, and digest checks; ADV-1 remains a proof tool edge case."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The held and superseded inputs yield opposite verdicts for all 22 cases, but ADV-1 shows one unguarded duplicate label."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The tagged phase changes only four dashboard implementation files and ten new book projects."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The aggregate run and held file checks reproduce, but the Quest 6.2 original rebuild flags remain unknown."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 4, "evidence": "The r6 role gate passed and the five-file 85-test closure set passed independently."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "The target matches the other r6 review, and the final held Quest 6.2 file matches its manifest and PDF metadata."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 5, "evidence": "The independent aggregate run reproduced the recorded 280 files and 5036 passes, and both adversarial files passed again."}
+  ]
+}

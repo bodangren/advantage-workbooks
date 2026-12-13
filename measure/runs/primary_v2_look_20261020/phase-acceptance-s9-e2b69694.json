@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "e2b69694cc2e5a8d671689cc0888bfe22cff5386",
+  "audited_head_sha": "e2b69694cc2e5a8d671689cc0888bfe22cff5386",
+  "status": "fail",
+  "summary": "Run 10921: the re-review withdrew the Quest 6.1 status finding. The prerequisite HEAD mismatch remains, so acceptance did not run. The adversarial role gate remains unverified.",
+  "blocking_findings": [
+    "PA-1 [Blocker] prerequisite HEAD: review-a-s9fix3-r3-b28bd6a6.json binds to b28bd6a6. adversarial-s9-051372dd.json binds to 051372dd. The intervening commits 586b4935, 6a04b21d, 051372dd, 39d5bd3a, and e2b69694 change plan.md or measure/tech-debt.md. The test-only exception does not cover those paths. The orchestrator must obtain matching prerequisite results at the immutable acceptance HEAD. | CONTEST kept: The independent diff confirms no later product change. The role exception still permits only test files and measure/runs/ between each prerequisite result and the audited HEAD.",
+    "PA-2 [Blocker] adversarial role gate: adversarial-s9-051372dd.log:51-52 records no PROJECT_TESTS configuration. Its audit JSON has status pass, but the prior role gate failed. The orchestrator must record the role gate with the full-suite command and prove any exclusions. | CONTEST kept: The prior role-gate result stays unverified. PA-1 prevents this role from starting the requested full-suite run."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD stayed at e2b69694cc2e5a8d671689cc0888bfe22cff5386. The phase base eec618ea9815510b2e292f2e5f3117a0301cc20a is its ancestor. The checkout had unrelated local changes at entry. git status --porcelain -- content secondary primary was empty during preflight.",
+    "The orchestrator ruled that any file under measure/ preserves prior audit results. The independent diff agrees that no later product file changed. The acceptance role permits the narrower exception for test files and measure/runs/ only.",
+    "Commit 44f3c142 changes only two adversarial test files and two run records. Commit 19e157fb changes only Review A run records. A product-path diff to HEAD is empty from both audit anchors, but the additional plan and debt commits prevent use of the test-only exception.",
+    "The strategy marks Review B, Review C, and the browser review not applicable at test-strategy.md:2131-2135. It designates the book look judges as visual proof. The prerequisite stop applies even with these applicability decisions.",
+    "All 11 round-3 look-judge JSON records exist and have zero blocking findings. Ten use status pass.",
+    "F3 withdrawn: look-judge-s9-quest-6.1-f2e1c138.json reports status complete, overall PASS, gate_passes true, zero blocking findings, and retry_recommendation none. The revised brief accepts that vocabulary for this record.",
+    "The S9 plan has 26 completed task lines. git cat-file -t identifies every trailing SHA as a commit. The only in-progress task is S9.A, and the phase has no deferred:pm marker.",
+    "The A5 preflight found no literal PASS=N, FAIL=0 or all checks pass claim in the S9 plan. The historical exit-0 claim at plan.md:309 cites a log with an exit-0 suite that excluded storytime-unit2-sound-stage.test.ts. No current suite claim or registry resolution has an independent acceptance verdict.",
+    "The historical full suite at f32514b1 exited 1 with 11 failures. The base comparison in jr-green-s9-f3-09095dd5.log:81-97 records ten candidates for exclusion at 5b34a772. The eleventh f32514b1 failure was R31. This run did not verify any exclusion or test count at HEAD.",
+    "The book digest prefixes and page counts in the companion log come from plan.md:467-477. The score-box counts come from s9f4-scorebox-recheck/summary.txt:35-45. This run did not check the held PDF bytes or run the PDF checker."
+  ],
+  "commands": [
+    "git rev-parse HEAD at entry and after prerequisite checks: e2b69694cc2e5a8d671689cc0888bfe22cff5386.",
+    "git merge-base --is-ancestor eec618ea HEAD: exit 0.",
+    "git diff --stat b28bd6a6e39e4f85a35ee2c518b9557fdaa3e238 HEAD -- . ':!measure': two new adversarial test files, 369 additions.",
+    "git diff --name-status f32514b1..HEAD -- dashboard/lib dashboard/templates dashboard/app: empty.",
+    "git log --format=oneline --name-only e2b69694..HEAD: empty; no new HEAD.",
+    "git log --format=oneline --name-only over each audit anchor to HEAD: plan and debt paths occur in both ranges.",
+    "python3 -I -B JSON prerequisite parse: Review A and adversarial audit status pass at different SHAs, and Quest 6.1 status complete.",
+    "python3 -I -B plan parse with git cat-file -t: 26 complete, 1 in progress, 0 invalid trailing commits, 0 deferred:pm markers."
+  ],
+  "changed_files": [
+    "measure/runs/primary_v2_look_20261020/phase-acceptance-s9-e2b69694.json",
+    "measure/runs/primary_v2_look_20261020/phase-acceptance-s9-e2b69694.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 3, "evidence": "The r3 record supports its historical verdict with 104 targeted tests and 34 tool cases, but this run did not repeat them."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 3, "evidence": "The audit log records 39 targeted tests at exit 0 and a separate ADV-1 probe, but the aggregate role gate does not have a pass."}
+  ]
+}

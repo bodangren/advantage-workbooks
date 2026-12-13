@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "ad3b77c31b74765fd8cd99132d44176003880653",
+  "audited_head_sha": "ad3b77c31b74765fd8cd99132d44176003880653",
+  "run_id": 10962,
+  "status": "pass",
+  "summary": "All 113 closure tests passed at ad3b77c3. Only four Measure files changed since run 5. The plan matches the rebuild log. One note concerns reproducibility.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "R6-A1 [note] review-a: measure/runs/primary_v2_look_20261020/jr-build-s9-2-thai-66357408.log:72 and measure/tracks/primary_v2_look_20261020/plan.md:302 say “standard headless flags” and report matching text. The log lists neither the rebuild flags nor the text comparison method. Record the rebuild command and the comparison method for future checks. The plan matches the log. This evidence gap does not show a wrong result."
+  ],
+  "evidence": [
+    "Run 10960 passed at a10023dd6d6049bd290a76ed6e073d5bf357b532. No CONTEST item arrived. The phase base, fix3 base 5b34a77222c84aec8b553869f7095ab28d6a91b3 and run 5 head are ancestors of the audited head.",
+    "The exact phase diff covers 29 dashboard paths, 2490 Measure paths and 150 Primary paths. I used only Git metadata for Primary paths. The changed_files list gives the run 5 delta.",
+    "Commit 1b6508bb appended text to plan.md:302 and the log at line 72. Commit ad3b77c3 added the adversarial result and log. The four paths account for 135 insertions and two deletions.",
+    "Plan line 302 added: The rebuild of the PDF used the standard headless flags with the same HTML template, because the exact flags of the first run were not recorded, and the text of the PDF equals the text of the Markdown.",
+    "Log line 72 added: The rebuild used the standard headless flags with the same HTML template, because the exact flags of the first run were not recorded, and the text of the PDF equals the text of the Markdown. The README names the two digests of the files beside it.",
+    "Plan line 300 cites the log. Its line 46 names Chrome headless and the wrapper, not the first run's exact Chrome flags. The additions agree on the template, flags limitation and text comparison. All three recorded digests agree. The plan does not claim identical flags or PDF bytes. I checked the records only, not the handoff files or book text.",
+    "Since b28bd6a6 the only non-Measure changes are the two adversarial tests from 44f3c142: 185 checker lines and 184 renderer lines. The proof tools did not change. No library, template or app file changed since f32514b1.",
+    "The graph snapshot dates from November 30. It lists 17 affected test paths but lacks the new helpers. Git confirmed both API callers, print-export.ts:75, the document wrapper, both print scripts and ten project tests. No exported signature changed in this delta. Graph checkpoint: no-report-warranted. The old snapshot explains the missing helpers.",
+    "The closure set ran R32n, R32o, R33n and R34a/e/s/t. Missing groups, markers, paragraphs, files and empty or substitute logs caused the expected failures. The checker rejected missing packages, a missing score box and a missing old page. It checks labeled totals and exit codes at adversarial-s9-checker.test.ts:107,148,169-183. Neither run skipped a test.",
+    "Plan lines 478-479 and 523 match all 11 manifest prefixes and 22 score records. Each record lists lessons 1 through 14 in order. The held records show 154 matches. The superseded records show 154 mismatches.",
+    "The Green log confirms the 11 of 5080 failures at plan.md:451. Plan lines 524-526 distinguish run 10918 from its gate rerun. The new adversarial log records 39 targeted passes and 5036 passes in 280 files after nine exclusions. Its gate exited 0 at the run 5 baseline, not at ad3b77c3. This review does not certify a full suite or phase acceptance.",
+    "HEAD matched the role base before and after both closure runs. Both scoped status checks returned no paths. R6-A1 concerns a record, not a wrong product result. The late-finding rule routes it to tech debt."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor for eec618ea, 5b34a772 and a10023dd: all exit 0",
+    "git diff --name-only eec618ea9815510b2e292f2e5f3117a0301cc20a..ad3b77c31b74765fd8cd99132d44176003880653; git diff eec618ea9815510b2e292f2e5f3117a0301cc20a..ad3b77c31b74765fd8cd99132d44176003880653 -- dashboard/lib dashboard/templates",
+    "git diff --stat a10023dd6d6049bd290a76ed6e073d5bf357b532 HEAD; git log --stat --oneline a10023dd..ad3b77c3; git diff -U0 --word-diff=porcelain a10023dd..ad3b77c3 -- measure/tracks/primary_v2_look_20261020/plan.md measure/runs/primary_v2_look_20261020/jr-build-s9-2-thai-66357408.log: only additions at lines 302 and 72",
+    "git diff --stat b28bd6a6e39e4f85a35ee2c518b9557fdaa3e238 HEAD -- . ':!measure': two tests, 369 insertions; git diff --exit-code f32514b1 HEAD -- dashboard/lib dashboard/templates dashboard/app: exit 0",
+    "git diff --exit-code b28bd6a6..ad3b77c3 -- measure/runs/primary_v2_look_20261020/proof-s5; git diff --exit-code 44f3c142..ad3b77c3 -- . ':!measure': both empty, exit 0",
+    "repo-graph stats graph.db; repo-graph affected graph.db for six paths with --tests-only; repo-graph callers graph.db for renderLessonTemplate, renderMultipleLessons, getChibiQuestStyles, PRINT_BOOKS, bookLessons, describeBookProject and fixtureLesson; git grep at ad3b77c3 for callers",
+    "Python and git show at ad3b77c3: compare the plan addition, three digests, 11 delivered book digests and 22 labeled score records. Exit 0.",
+    "dashboard: TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 CI=true npm_config_offline=true /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh npx vitest run __tests__/chibi-quest-score-box.test.ts __tests__/chibi-quest-step3-group.test.ts __tests__/s9-kit-guard.test.ts __tests__/adversarial-s9-renderer.test.ts __tests__/adversarial-s9-checker.test.ts: 85 of 85 passed, exit 0. Root git status --porcelain content secondary primary: empty.",
+    "dashboard: TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 CI=true npm_config_offline=true MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh npx vitest run __tests__/quest-5-fix-r1.test.ts __tests__/quest-6.1-project.test.ts: 28 of 28 passed, exit 0. Root git status --porcelain content secondary primary: empty."
+  ],
+  "changed_files": [
+    "measure/runs/primary_v2_look_20261020/adversarial-s9-a10023dd.json",
+    "measure/runs/primary_v2_look_20261020/adversarial-s9-a10023dd.log",
+    "measure/runs/primary_v2_look_20261020/jr-build-s9-2-thai-66357408.log",
+    "measure/tracks/primary_v2_look_20261020/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.3-astra#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Both closure commands exited 0 with 113 passes and the product diff from f32514b1 was empty."},
+    {"axis": "test_meaning", "score": 4, "evidence": "R32n and R34t reject missing inputs, but the accepted zero-item presence gap remains at adversarial-s9-renderer.test.ts:69."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat a10023dd..ad3b77c3 listed exactly the four expected Measure paths."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Plan line 302 matches jr-build-s9-2-thai-66357408.log:72, but the log omits the rebuild flags and comparison method."}
+  ]
+}
