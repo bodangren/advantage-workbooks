@@ -1,0 +1,38 @@
+Green run 10776, Task 10.6 (production deletion), track primary_injector_20261001. Date 2026-12-13.
+role_base_sha=60f6d3d900f3c4394252c10e91f799c3cf219a55  phase_base_sha=5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c
+Approval: Google Task cmU5X2FZd3RTby1uWXFUVw (Daniel's subtask 'Approve', 2026-12-12 23:39 UTC, reported by the PM).
+Full evidence: measure/runs/primary_injector_20261001/delete-new-articles-prod-20261213.txt. No URL, no Thai in this log.
+
+Commands and results (every Node/tsx command inside heavy-run.sh; URL only inside each command's environment):
+1. gcloud sql backups create --instance=cloud-sql --project=reading-advantage --description 'pre Task 10.6 delete 2026-12-13': exit 0; backup id 1797119156660, SUCCESSFUL.
+   (The Cloud SQL proxy on 127.0.0.1:5433 was down; this run started one local proxy and stopped it at the end.)
+2. Dry run on production: npx tsx scripts/delete-new-articles.ts: exit 1; PLAN targets=42 refused=42 deletable=0 (all published, expected F1).
+   Read-only counts: articles 947, published 946, targets 42 (children 420/210/210/42), lesson_progress dependent on 1 article
+   (25476c46-6134-4674-8dc4-328151ef17d4, legacy cmp46x7zc000ms601y01i6oou), student_answers 0. Equal to the rehearsal: no stop.
+3. Unpublish of the 41 (one transaction, UPDATE articles SET is_published=false for the 41 ids): published 946 -> 905, updated 41, committed, exit 0.
+   Check: 41 unpublished, kept article still published, articles 947, nothing else changed.
+4. Dry run 2: exit 1; PLAN targets=42 refused=1 deletable=41; 861 rows.
+   Apply: npx tsx scripts/delete-new-articles.ts --apply --approval-ref cmU5X2FZd3RTby1uWXFUVw --out /home/daniebo/Desktop/handoff/primary-injector-delete-20261213: exit 1 by design (1 refusal);
+   backup by the script 1797119692702; Deleted 861 row(s) of 41 article(s) (410/205/205/41); content copy copy-20261212-235318-8uspbb.json; 1 line in delete-log.jsonl.
+5. Check after (read only): the 41 hold 0 child rows; kept article keeps 10/5/5/1 (21 rows) and its lesson_progress row; articles 947; mcq 42009, saq 21010, laq 21010, flash 4202;
+   student_answers 0 before and after; lesson_progress 274 and flashcard_progress 609 unchanged; published 905. Dry run 3: deletable=41 with 0 rows each (a rerun deletes 0).
+
+Content copy path (outside the repo, not committed): /home/daniebo/Desktop/handoff/primary-injector-delete-20261213/copy-20261212-235318-8uspbb.json
+New files: delete-new-articles-prod-20261213.txt, delete-new-articles-prod-20261213-unpublish.cjs, delete-new-articles-prod-20261213-readonly.cjs, this log. No implementation file changed.
+Faults: no repository unpublish tool exists (publish-lessons.ts only publishes); the run repeated the rehearsal UPDATE with the count checks inside one transaction.
+The apply exit is 1 by design because the kept article is refused (as in the rehearsal).
+Facts changed: 41 level 5 old articles are unpublished and hold no question or flashcard rows; production published count is 905 (was 946); 21 rows of 1 article stay.
+
+MEASURE_AGENT_RESULT
+run_id: 10776
+role: measure-jr-green (Green run, Task 10.6)
+track: primary_injector_20261001
+phase: Phase 10 (Task 10.6)
+phase_base_sha: 5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c
+role_base_sha: 60f6d3d900f3c4394252c10e91f799c3cf219a55
+head: the evidence commit, then the plan commit
+tests: no code change; production dry runs and checks as above
+files: the four run files above; plan.md (lines 427, 428, 863)
+handoff: Task 10.6 done. Backup 1797119156660 (and script backup 1797119692702); 861 rows of 41 articles deleted; 21 rows stay; answers 0 changes.
+status: complete
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,53 @@
+DELETE-NEW-ARTICLES PRODUCTION RUN (real production write; Daniel approved the deletion)
+
+Track: primary_injector_20261001. Phase 10, Task 10.6. Date: 2026-12-13 (UTC 2026-12-12 23:45 to 23:55). Role: Green run 10776.
+role_base_sha=60f6d3d900f3c4394252c10e91f799c3cf219a55
+phase_base_sha=5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c
+Approval: Google Task cmU5X2FZd3RTby1uWXFUVw, Daniel's subtask 'Approve' (VFZFM1NmQW01RTM5UWU2LQ, 2026-12-12 23:39 UTC), reported by the PM.
+This file holds 0 database URIs and 0 Thai characters. The URL lived only inside each command's environment.
+Every Node and tsx command ran through heavy-run.sh (HEAVY_MIN_AVAIL_MB=1500, HEAVY_PREFLIGHT_WAIT_S=5400).
+
+Step 1: independent Cloud SQL backup before any production change
+- Command: gcloud sql backups create --instance=cloud-sql --project=reading-advantage --description 'pre Task 10.6 delete 2026-12-13'. Exit 0.
+- Backup id 1797119156660, type ON_DEMAND, status SUCCESSFUL, window start 2026-12-12T23:45:56Z.
+- The apply of step 4 took its own second backup by the script: id 1797119692702.
+- Content copy: the script writes the copy only with --apply, so the copy of the apply step counts. It is made before the delete transaction (step 4).
+- Setup note: the Cloud SQL proxy on 127.0.0.1:5433 was not running. This run started one local proxy (cloud-sql-proxy --gcloud-auth, port 5433, same form as earlier runs) and stopped it after the last check.
+
+Step 2: dry run on production, before any change (read only)
+- Command: npx tsx scripts/delete-new-articles.ts (no --apply). Exit 1.
+- PLAN targets=42 refused=42 deletable=0. All 42 refused as published (expected, rehearsal finding F1). No outside table links the target classes.
+- Read-only query (one READ ONLY transaction, node script delete-new-articles-prod-20261213-readonly.cjs):
+  db=primary_v2 articles_total=947 published_all=946 published_targets=42.
+  mcq all=42419 targets=420; saq all=21215 targets=210; laq all=21215 targets=210; flash all=4243 targets=42.
+  student_answers=0; lesson_progress=274; flashcard_progress=609; codecamp_user_progress=0; goal_progress_logs=0; sales_progress=0.
+  Dependents of the 42 targets: lesson_progress=1, on article 25476c46-6134-4674-8dc4-328151ef17d4 (legacy id cmp46x7zc000ms601y01i6oou); no other dependent table.
+- The numbers equal the rehearsal of Task 10.5 exactly (42 targets, children 420/210/210/42, 1 lesson_progress article, 0 student answers). No stop condition.
+- Other active sessions on the database before the unpublish: 0 (finding F29, quiet window).
+
+Step 3: unpublish of the 41 deletable articles (a production write inside the approved gate)
+- No unpublish tool exists in the repository: publish-lessons.ts only publishes. The run repeated the rehearsal step (one UPDATE of is_published). Script: delete-new-articles-prod-20261213-unpublish.cjs.
+- One transaction: UPDATE articles SET is_published = false WHERE id = ANY(<41 ids>) AND is_published = true RETURNING id. The 41 ids are the 42 targets minus 25476c46-6134-4674-8dc4-328151ef17d4.
+- The script checks before COMMIT: updated rows = 41, published count = before minus 41, kept article still published. Result: published_before=946 updated=41 published_after=905. COMMITTED. Exit 0.
+- Read-only check after: published_all=905 (946 minus 41); the 41 hold is_published=false (their is_draft=true was already set, no change to is_draft); the kept article 25476c46 is still published (published_targets=1); articles_total=947; the only other unpublished article is the 1 that was unpublished before (not_in_unpub_but_unpublished_total=1). Nothing else changed.
+
+Step 4: second dry run, then the apply (once)
+- Dry run 2: exit 1. PLAN targets=42 refused=1 deletable=41. The 41 deletable rows sum to 861 (10/5/5/1 per article). The refused article is 25476c46 (refusal text names the published state, which is checked first).
+- Apply: npx tsx scripts/delete-new-articles.ts --apply --approval-ref cmU5X2FZd3RTby1uWXFUVw --out /home/daniebo/Desktop/handoff/primary-injector-delete-20261213. Exit 1 (the 1 refusal sets the status; the delete ran for the 41 allowed, as in the rehearsal).
+- Output: backup 1797119692702; Deleted 861 row(s) of 41 article(s); content copy copy-20261212-235318-8uspbb.json.
+- Out folder (outside the repository, not committed): /home/daniebo/Desktop/handoff/primary-injector-delete-20261213/
+  copy-20261212-235318-8uspbb.json (585624 bytes; 41 article ids; rows 410/205/205/41)
+  delete-log.jsonl (exactly 1 line; approvalRef cmU5X2FZd3RTby1uWXFUVw; backupId 1797119692702; counts mcq 410 saq 205 laq 205 flash 41; 0 database URIs).
+- What the script deletes: the child rows of the four classes of the allowed targets. The articles rows are never a target and stay (articles_total 947 before and after).
+
+Step 5: check after (read only)
+- Child rows of the 41 deleted articles: 0 in every class (third dry run: 41 articles print 0/0/0/0; the plan stays targets=42 refused=1 deletable=41; a rerun would delete 0 rows).
+- Kept article 25476c46 (legacy cmp46x7zc000ms601y01i6oou): still published, children mcq 10, saq 5, laq 5, flash 1 (21 rows stay), lesson_progress row 1 stays.
+- Whole-table counts after: articles=947 (unchanged); mcq=42009 (42419 minus 410); saq=21010 (21215 minus 205); laq=21010 (21215 minus 205); flash=4202 (4243 minus 41).
+- Student answers and progress tables: student_answers 0 before and 0 after; lesson_progress 274 before and after; flashcard_progress 609 before and after; codecamp_user_progress 0, goal_progress_logs 0, sales_progress 0 before and after. 0 changes.
+- Published: 946 before, 905 after (exactly the 41 unpublished).
+- Reconciliation with the rehearsal (Task 10.5): deleted 861 rows of 41 articles (410/205/205/41), 21 rows stay, all whole-table counts equal the rehearsal after-checks (mcq 42009, saq 21010, laq 21010, flash 4202). The one difference by design: the rehearsal unpublished 42 on the copy; production unpublished the 41 (published 905, not 904).
+
+Step 6: cleanup
+- The local Cloud SQL proxy was stopped (nothing listens on 127.0.0.1:5433).
+- Temporary run files stay in /home/daniebo/.cache/tmp (outside the repository). No content file changed.
