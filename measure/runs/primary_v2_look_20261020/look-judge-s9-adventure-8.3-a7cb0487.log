@@ -1,0 +1,218 @@
+Look judge S9-V10, task S9.7: Adventure 8.3 interior (held printer file)
+run_id: not given in the task
+role: look judge (report-only)
+route: claude-agent/sonnet#xhigh
+track: primary_v2_look_20261020
+phase: Phase S9: Interiors of the other 10 Primary books (task S9.7, Adventure 8.3, gate S9-V10)
+audited_head_sha: a7cb04870de4bb705edcf8b5fd33fda512186cb6
+role_base_sha: a7cb04870de4bb705edcf8b5fd33fda512186cb6
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Result JSON: measure/runs/primary_v2_look_20261020/look-judge-s9-adventure-8.3-a7cb0487.json
+Thai rule: this role is a Claude route and read the Thai pages. The log holds 0 Thai characters. It quotes no lesson text in Thai.
+
+== Provenance ==
+HEAD was a7cb0487 at the start (04:49 UTC). It moved while I worked. At the end of the pass (05:07 UTC) it was 59ad16d6. The 7 commits after a7cb0487 are: 4172d98e (04:51:28 UTC, measure(green): phase S9 Adventure 9.3 project and print book key); 521d4c53 (04:57:04 UTC, measure(plan): phase S9 task S9.8 the Green result of Adventure 9.1 and the S9.10 Red and Green A results); 302bdf58 (05:00:02 UTC, measure(judge): phase S9 Adventure 9.1 look judge PASS at b058059b); ea577264 (05:00:14 UTC, measure(plan): S9.8 Adventure 9.1 done, look judge passed); d8ab4fdc (05:00:56 UTC, measure(log): phase S9 the corrected page list and digests of the Thai lines step of Quest 6.2); 6edb86fe (05:01:25 UTC, measure(green): phase S9 task S9.10 the build and the gates of Adventure 9.3); 59ad16d6 (05:03:29 UTC, measure(plan): S9.10 build fails P17 P20 V15 in lessons 10 and 13, waits for S9.F3, D-S9-20). All but one of them change only files under measure/ (checked with git diff-tree on each commit). The other one, 4172d98e, changed dashboard/lib/print/book-lessons.ts and added the 15 files of the project folder primary/adventure-9.3-a2 (the next book), and it changed 2 files under measure/. The change in dashboard/lib/print/book-lessons.ts is one added line, the registry line of adventure-9.3. The line of adventure-8.3 is unchanged and equals the line registry_line of the manifest. git diff --name-only d612678a HEAD over dashboard/lib/document-wrapper, dashboard/templates, dashboard/app, dashboard/lib/preface-loader.ts, content/primary/adventure-8.3 and primary/adventure-8.3-a2 lists 0 files. git status over the same paths shows 0 uncommitted changes. The kit file dashboard/lib/document-wrapper/chibi-quest-styles.ts keeps the digest 3dae950acf6e1fa6 of the kit-guard record, with the badge rules at lines 82 and 85 and the table of contents pins at lines 226 to 228. So the print kit, the templates, the app, the preface loader and the files of this book did not change after the build head d612678a. The registry file changed by one line for another book. I say it plainly: the file changed, the Adventure 8.3 line did not. I judged the delivered file, so a tree change cannot move my result. The sha256 of the delivered file equals the line "delivered book" of the manifest at the start and at the end. My result stands. The two output files carry the start sha. I made no commit and edited no product file.
+Print kit in this book: the build head is d612678a (manifest git_head). The kit-guard record of the build reads PASS: the book HTML holds the badge rules of round 1 (white-space: nowrap on .badge, flex-shrink: 0 on .level-badges) and the three table of contents rules of round 2 (line-height 1.65, margin-top 0 with margin-bottom 16px, margin 0 with padding-bottom 17mm), one time each.
+Delivered file: ~/Desktop/print-ready/Primary-Advantage-Adventure-8.3_PDFX-1a.pdf
+  sha256 bc8dc64da64f4013066bd931038271cce4aed257c4449855760849853fde73aa. It equals the line 'delivered book' of s9-adventure-8.3-manifest.txt. I compared both at the start and at the end.
+  249 pages, 594.96 x 808.08 pt (210 x 285 mm), PDF 1.3, PDF/X-1a:2001, title 'Primary Advantage Workbook - Adventure 8.3'.
+  7 faces, all embedded and subset, 0 Type 3 (QuicksandLight Regular and Bold, FredokaLight Medium, SemiBold and Bold, Sarabun Regular, Mitr Bold). The 7 face names equal the 7 faces of the Quest 5 delivered file (digest b2f2f26d, unchanged).
+Chrome book PDF: ~/Desktop/print-ready/primary-v2-look/s9-adventure-8.3/adventure-8.3-a2.pdf, sha256 bfa3b4832eaa6a4dd5c7cbf31771c76fa26d7dc60e968515eedee9091f8173f3 (equals the manifest line 'book adventure-8.3-a2'), 249 pages.
+Look folder: ~/.cache/s9-adventure-8.3-look (249 page images at 80 dpi, 8 contact sheets, page-index.tsv, page-map.tsv, page-blank.tsv). My own blank table holds the same 82 pages over 35 percent as page-blank.tsv. The largest difference on any page is 0.6 points.
+The print folder holds one interior file and one cover file for Adventure 8.3. Check P9 of the build records 0 other interior files.
+Gate records of the build (read, not repeated): checks-s6.txt (checks run 21, failures 0), run-P21.txt, v09-run.txt, v11-run.txt (3 of 3 QR scans, delivered and Chrome file), v12.txt (3 of 3 live reads: 307, then 200 with the title 'Primary Advantage'), v15.txt, v05-census.txt, v06-v13-recheck.txt, held-before.txt, held-after.txt, kit-guard.txt. I made no network call.
+
+== GATE RESULT (S9-V10) ==
+Pages in the book: 249. Pages looked at: 249.
+Pages with findings: 90 (0 blocking, 90 nonblocking). These are 82 white-space pages and 8 other pages: 1 (N3, N11), 5 (N9), 118 (N16), 213, 223 (N6), 229, 230 (N13) and 249 (N4).
+The list-level notes N5, N7, N17 and N18 are not counted again here. The pages of N2, N8, N10, N12, N14 and N15 are in the 82.
+Blocking findings: 0.
+The gate PASSES.
+Worst pages (all nonblocking), by blank space: page 3 (90.5 percent, 258 mm); page 198 (74.7, 213 mm); pages 23, 55, 133, 149 (62.4, 178 mm each); 13 pages at 61.3 (175 mm: 13, 30, 45, 61, 91, 107, 123, 139, 155, 171, 188, 204, 221); pages 181 and 214 (60.6, 173 mm); page 76 (59.1, 168 mm); page 183 (57.1); pages 216 (54.2) and 25 (54.1); page 165 (53.9); pages 27, 185, 218 (53.7, 153 mm each); page 101 (52.0); page 7 (51.9).
+
+== The shift (brief item 4) ==
+This is the first judged run of this book, so no earlier run exists. The numbers below are the layout of this build. They equal the build numbers in the brief.
+  pages                   249
+  table of contents       pages 2 and 3 (13 + 1 entries)
+  progress tracker        page 4
+  lesson 1 starts         page 5
+  lesson 14 starts        page 212
+  last page               249
+Lesson ranges: 1:5-20, 2:21-37, 3:38-52, 4:53-68, 5:69-83, 6:84-98, 7:99-114, 8:115-130, 9:131-146, 10:147-162, 11:163-178, 12:179-195, 13:196-211, 14:212-228.
+The lessons run from page 5 to page 228 (224 pages). The back matter runs from page 229 to page 249: glossary 229-231, answer key 232-234, spelling practice 235-248, certificate 249.
+Lessons 2, 12 and 14 take 17 pages each. Lessons 3, 5 and 6 take 15 pages each. The 8 other lessons take 16 pages each. Check: 3 x 17 + 3 x 15 + 8 x 16 = 224.
+The 13 steps stand in the S4.1 order in 14 of 14 lessons (look-judge-s9-steps.py).
+The hero pages (step 3 start, with the picture) are 8, 24, 40, 56, 71, 86, 102, 118, 134, 150, 166, 182, 199 and 215. They equal the brief.
+
+== Table of contents check (brief item 2, gate expectation 1) ==
+I read pages 2 and 3 in full at 120 dpi (one page each). I read the text layer of both PDFs with pdftotext -layout.
+Page 2: the heading 'Table of Contents' and 13 entries, lessons 1 to 13. First ink at 30.7 mm. The lowest entry ends at 249.6 mm. The footer line is at 266.8 mm.
+Page 3: 1 entry, lesson 14. It has no heading and no 'continued' mark. Its ink runs from 21.8 mm to 27.1 mm.
+Entries per table of contents page: 13 and 1. Tracker page: 4.
+Entry numbers: 1 to 14, once each, in order.
+Printed page numbers: 5, 21, 38, 53, 69, 84, 99, 115, 131, 147, 163, 179, 196 (page 2); 212 (page 3).
+Lesson start pages (header strip plus the line 'LESSON n', my own regular expression over the text layer, and the header band view of the 14 pages): 5, 21, 38, 53, 69, 84, 99, 115, 131, 147, 163, 179, 196, 212.
+First lesson start page: 5. Last lesson start page: 212.
+Result: 14 of 14 entries, 14 of 14 printed numbers equal to the lesson start pages. The Chrome book PDF gives the same 13 + 1 and the same numbers.
+Gate record P21 (checks-s6.txt and run-P21.txt) reads the same: toc_pages [2, 3], tracker_page 4, toc_entries 14 of 14, entries_per_toc_page [13, 1], target_equals_start_page 14 of 14, lesson_starts_found 14. My reading agrees with it.
+Layout of page 2: 11 of 13 entries wrap to two lines (pitch 16.9 to 17.2 mm). Lessons 4 and 10 stay on one line (pitch 10.6 and 10.3 mm). Layout of page 3: the entry of lesson 14 is one line.
+
+== Chips check (brief item 3, gate expectation 2) ==
+The text layer reads 'Level 8' and 'CEFR A2' as one-line text on 14 of 14 start pages (5, 21, 38, 53, 69, 84, 99, 115, 131, 147, 163, 179, 196, 212).
+On the 120 dpi raster the brown pill is 5.7 to 5.9 mm tall and the gold pill is 5.1 to 5.3 mm tall on 14 of 14 pages. No pill is over 8 mm.
+I stacked the top 70 mm of the 14 start pages in one view (look-judge-s6-montage.py, crop 0,15,210,70 mm). Both chips are one-line pills of the same size on every page. I also read page 5 at 200 dpi.
+Count of lesson start pages with a two-line chip: 0 of 14.
+The CEFR text of this book has no sign. The header strip reads 'Primary Advantage . Adventure 8.3 . A2' on the 14 start pages and on no other page. The chip reads 'CEFR A2' on the same 14 pages. Page 1 reads 'Level A2'. The certificate reads 'Adventure 8.3 Level A2'. The text layer holds 'A2' 30 times: 14 strips, 14 chips, page 1 and page 249. It holds 'A2+' and 'A2-' 0 times.
+Residue: the lesson 1 title wraps to two lines on page 5. See N9. The chips keep one line there.
+
+== Method ==
+1. All 8 contact sheets of ~/.cache/s9-adventure-8.3-look/sheets/ (249 tiles, about 30 dpi).
+2. Fresh 120 dpi rasters of all 249 pages from the delivered file (look-judge-s9-render.sh) in the scratch folder /tmp/claude-1001/-home-daniebo-Desktop-Workbooks/518312d2-56d2-4d1b-93e8-56e9cf6d9145/scratchpad/r120.
+3. Single-page views at 120 dpi: pages 1, 2, 3, 4, 229 to 234 and 249. Crops at 200 dpi: page 5 (top 125 mm), page 20 (top 115 mm) and page 228 (y 80 to 112 mm).
+4. Header band view of the 14 start pages at 120 dpi (crop 15 to 85 mm of each page).
+5. Group views at about 48 dpi (look-judge-s9-groups.py): the script wrote 17 views. I opened the 15 views that differ in their page lists: lesson start (steps 1 and 2), step 2 continuation, step 3 start (11 group pages), step 3 continuation, step 4 alone (3 pages), step 5 and 6, step 7 start, step 7 continuation, step 8, step 9, step 9 continuation, step 11, step 11 continuation (step 12), step 13 and the Thai translation. The step 2 continuation view holds the page before each step 3 group page. The step 3 continuation view holds the page after it. Together with the step 3 start view they give the triple of every lesson (page before, group page, page after) at about 48 dpi. I did not build separate triple images.
+6. Three-up views at about 77 dpi: pages 40, 71 and 86 (the step 3 group that follows the vocabulary cards), and pages 198, 235 and 245.
+7. Spelling practice view: the 14 pages 235 to 248 at about 48 dpi.
+8. All 42 embedded pictures, extracted with pdfimages and shown on 6 sheets at about 150 dpi (look-judge-s6-montage.py).
+9. Machine checks on all 249 pages: look-judge-s9-analyze.py (blank space), -classify.py (classes), -textchecks.py (my copy with the forbidden list of an Adventure 8.3 book, run on the delivered and on the Chrome PDF), -steps.py, -margins.py, -census.py (with the Quest 5 file as reference), -toc.py, -edgewords.py, -qr.py (28 codes), -chips.py; S6 helpers -orphans.py, -images.py, -imgvar.py, -geometry.py, -fontsizes.py; look-judge-s9-8-lessoncmp.py (each lesson against its standalone file).
+10. Own checks (inline, PIL and pdftotext): right margin of every page; title page band; free space on the page before each step 4 box; the answer key of lessons 1, 8 and 14 against the questions and the article text; a count of lines that end with a hyphen or start with the Thai repetition mark; the counts of 'Level 8', 'CEFR A2', 'Adventure 8.3', 'A2', 'A2+', 'A2-' and 'Sentence Starters'; a font face comparison with the Quest 5 file; a word-level comparison of the Chrome and the delivered text layer for lessons 2 and 7; git diff and git status over the print kit and the book files.
+11. I read the gate records listed in the provenance.
+Raster rule: 1 pixel at 120 dpi is 0.212 mm. 'Blank' is (285 mm minus the lowest ink above the page number at 263 mm) divided by 285 mm.
+
+== Page-seen table ==
+Codes: C = contact sheet tile (about 30 dpi), on all 249 pages. A = machine checks, on all 249 pages. Z120 = single page at 120 dpi. F = title page, tracker and certificate at 120 dpi. Zc = crop at 200 dpi. X = three-up view at about 77 dpi. S = spelling practice view (about 48 dpi). G = group view of the same page type of the 14 lessons (about 48 dpi). P = picture sheet at about 150 dpi (31 pages with pictures, a second view of pages that also carry another code). B = header band view of the 14 start pages at 120 dpi (a second view of 14 pages).
+The ranges are disjoint by the strongest view. Every page also has C and A. 249 of 249 pages are marked.
+  2-3, 229-234                         C A Z120  (the table of contents, read in full; the glossary 229-231 with Thai glosses; the answer key 232-234)
+  1, 4, 249                            C A F     (title page, tracker, certificate)
+  5, 20, 228                           C A Zc    (5 start page with the wrapped title, also B; 20 Thai translation; 228 Thai translation, repetition mark at a line start)
+  40, 71, 86, 198, 235, 245            C A X     (40, 71, 86: step 3 group after the vocabulary cards, also P; 198: the most blank lesson page; 235 and 245: spelling practice)
+  236-244, 246-248                     C A S     (spelling practice)
+  6-19, 21-39, 41-70, 72-85, 87-197, 199-227    C A G   (217 lesson pages; the 14 start pages 21, 38, 53, 69, 84, 99, 115, 131, 147, 163, 179, 196, 212 are also in B)
+Counts: Z120 8, F 3, Zc 3, X 6, S 12, G 217. Total 249. Pages that I did not open above contact sheet level: none.
+P: the pictures of pages 8, 9, 24, 25, 26, 40, 41, 56, 57, 71, 72, 86, 87, 102, 103, 118, 119, 134, 135, 150, 151, 166, 167, 182, 183, 184, 199, 200, 215, 216 and 217 (42 pictures on 31 pages) were also opened at about 150 dpi.
+Limit: the 217 pages of the G row were judged in group views, on their contact sheet tile and by the machine checks. I did not open each of them at 120 dpi.
+
+== Criterion 1: page flow and gaps ==
+1.1 Orphans. No step header, QR box or heading stands alone at a page foot. look-judge-s6-orphans.py: 249 pages checked, 0 flagged. There is no false positive in this book. 0 real orphans.
+1.2 Step 3 group (header, QR box, marking key, hero, paragraph 1) on one page in 14 of 14 lessons. Gate records P17, P20 and V15 say the same. Measured in mm (look-judge-s6-geometry.py): header y / QR text y / key y / picture top / lowest text.
+  L1 p8:    26.2 / 44.8 / 64.0 / 69.2 / 160.7
+  L2 p24:   26.2 / 44.8 / 64.0 / 69.2 / 177.6
+  L3 p40:   118.8 / 137.4 / 156.6 / 161.7 / 253.3
+  L4 p56:   26.2 / 44.8 / 64.0 / 69.2 / 228.4
+  L5 p71:   78.6 / 97.1 / 116.4 / 121.8 / 221.8
+  L6 p86:   78.6 / 97.1 / 116.4 / 121.8 / 221.8
+  L7 p102:  26.2 / 44.8 / 64.0 / 69.2 / 169.1
+  L8 p118:  26.2 / 44.8 / 64.0 / 69.2 / 219.9
+  L9 p134:  26.2 / 44.8 / 64.0 / 69.2 / 177.6
+  L10 p150: 26.2 / 44.8 / 64.0 / 69.2 / 194.5
+  L11 p166: 26.2 / 44.8 / 64.0 / 69.2 / 219.9
+  L12 p182: 26.2 / 44.8 / 64.0 / 69.2 / 186.1
+  L13 p199: 26.2 / 44.8 / 64.0 / 69.2 / 219.9
+  L14 p215: 26.2 / 44.8 / 64.0 / 69.2 / 177.6
+  Picture 84.6 x 84.6 to 84.8 mm in all 14. Left margin 19.9 to 20.1 mm. The lowest text line on any group page is at 253.3 mm (page 40), 9.7 mm above the 263 mm line. It does not touch the page number.
+  The keep container moved the group to a fresh page (header y 26.2 mm) in 11 lessons (1, 2, 4, 7, 8, 9, 10, 11, 12, 13, 14; pages 8, 24, 56, 102, 118, 134, 150, 166, 182, 199, 215). In lessons 3, 5 and 6 the group fits after the vocabulary cards (pages 40, 71, 86).
+1.3 Blank table. Pages over 35 percent blank below the last element: 82. My table and page-blank.tsv hold the same 82 pages. Pages over 50 percent: 31. Pages over 60 percent: 21. Earlier books: Quest 6.2 had 78, Adventure 7.1 had 72, 7.2 had 76, 8.1 had 78, 8.2 had 79 (78 at 120 dpi), 9.1 had 103 and 9.2 had 88.
+  A. Page before the keep container, 11 pages: 7 (51.9, 148 mm), 23 (62.4, 178), 55 (62.4, 178), 101 (52.0, 148), 117 (48.4, 138), 133 (62.4, 178), 149 (62.4, 178), 165 (53.9, 154), 181 (60.6, 173), 198 (74.7, 213), 214 (60.6, 173).
+  B. Group page after the container, 6 pages: 8 (43.8, 125 mm), 24 (37.8, 108), 102 (40.7, 116), 134 (37.8, 108), 182 (35.1, 100), 215 (37.8, 108). The group pages 56, 118, 150, 166 and 199 stay under 35 percent.
+  C. Lesson end, Thai translation page, 14 pages: 20 (47.7), 37 (45.9), 52 (49.6), 68 (44.0), 83 (47.7), 98 (47.7), 114 (49.6), 130 (47.7), 146 (47.7), 162 (47.7), 178 (44.0), 195 (47.7), 211 (47.7), 228 (44.0).
+  D. Front and back sections, 16 pages: 3 (90.5, 258 mm), 231 (35.5, 101), 234 (41.8, 119) and 236 to 248 (36.6 to 38.5, 104 to 110 mm each, 13 pages).
+  E. Step 8 pages, 14 pages at 36.2 percent (103 mm): 14, 31, 46, 62, 77, 92, 108, 124, 140, 156, 172, 189, 205, 222.
+  F. Step 7 continuation, the last question and the score box alone, 14 pages: 13, 30, 45, 61, 91, 107, 123, 139, 155, 171, 188, 204, 221 at 61.3 percent (175 mm) and page 76 at 59.1 percent (168 mm; its question wraps to two lines, so look-judge-s9-classify.py put it in X by the 60 percent bar).
+  G. Step 3 article continuation pages, 4 pages: 25 (54.1, 154 mm), 26 (37.6, 107), 183 (57.1, 163), 216 (54.2, 154).
+  X. A lone step 4 box, 3 pages (see N12): 27, 185, 218 (53.7, 153 mm each).
+  Total 11 + 6 + 14 + 16 + 14 + 14 + 4 + 3 = 82. Under the S6 decision of 2026-12-13 these are notes, not blocking findings. No page is empty (0 pages with 99 percent blank). 0 pages hold an internal gap over 60 mm.
+  The second page by blank space is page 198 (class A, 74.7 percent, 213 mm).
+1.4 Steps in order: 13 step headers in the S4.1 order in 14 of 14 lessons (look-judge-s9-steps.py). Back sections in order (glossary 229, answer key 232, spelling practice 235, certificate 249). Footer 'Page n' equals the page number on 248 of 248 numbered pages (2 to 249).
+
+== Criterion 2: front matter ==
+- Title page (page 1): PRIMARY ADVANTAGE, ADVENTURE 8.3 (on two lines, see N11), Level A2, Learning Made Fun, PRIMARY ADVANTAGE SERIES, 2026 EDITION.
+- Header strip 'Primary Advantage . Adventure 8.3 . A2' on the 14 lesson starts and on no other page (0 strip-like lines elsewhere). Chips 'Level 8' and 'CEFR A2' on the same 14 pages, one line on all 14.
+- PDF title 'Primary Advantage Workbook - Adventure 8.3'. Certificate (page 249): 'Adventure 8.3 Level A2'.
+- Table of contents (pages 2 and 3): 14 of 14. See the table of contents check.
+- Progress tracker (page 4): 14 lesson titles and 14 circles, in rows of 5, 5 and 4. The book prints 0 preface pages.
+- Forbidden strings (my own search over all 249 pages, Thai removed): 0 hits for Origins, Legend, Hero, Preface, Quest, Adventure 7, Adventure 8.1, Adventure 8.2, Adventure 9, a doubled '8.3 8.3', Level 1 to 7, Level 9, Level 8.1 to 8.3, A0, A1, A1+, A2+, A2-, B1, B2, C1, Pre-A1, Movers, Flyers, Reading Advantage, Mastery, Tutor.
+  'Starters' has 28 hits on 28 pages. All 28 sit inside 'Sentence Starters'. 'Adventure 8.3' has 15 hits (14 strips and the certificate). 'Level 8' has 14 hits (the chips). 'CEFR A2' has 14 hits.
+
+== Criterion 3: page content ==
+- Pictures: 42 images on 31 pages, 3 for each lesson, each 85 x 85 mm at 300 to 301 ppi, 0 under 150 ppi, 0 blank frames (imgvar flagged 0). Hero on the step 3 page of all 14 lessons. Gate record P13 says 42 images and 0 ratio errors. I opened all 42 at about 150 dpi. 0 are cut, blank or placeholders. 0 hold touching or overlapping text inside the art. Picture text that matters to the lesson reads right: the dates and the diagram of lesson 1, the diary pages of lesson 5, the leaflet and the pier diagram of lesson 3, the pairs sheet of lesson 8 ('Asks: May, Leo' and 'Writes: Lily, Mia', equal to the article), the market rules of lesson 11, the sign of lesson 12 and the gecko foot of lesson 13.
+- Ink margins: left 19.9 to 20.1 mm on 248 pages, right 19.9 to 22.9 mm. Only page 4 (the tracker) has a right margin over 20.3 mm, at 22.9 mm, because its circle grid is centred. The title page is full bleed. No picture or box is cut by the page edge.
+- Text layer, delivered file: 0 words outside the page box; 0 overlapping word pairs on 249 pages; 0 replacement or box characters; 2 words within 3 mm of the page edge, both zero-height 'fi' boxes (N6, pages 213 and 223). Census of non-ASCII non-Thai characters: 1 (U+2022 bullet, 71 uses on 29 pages). 0 new against the Quest 5 book (also gate record v05-census.txt).
+- Text layer, Chrome book PDF: 0 words near the edge, 0 overlapping pairs, 0 replacement characters.
+- Lesson files: look-judge-s9-8-lessoncmp.py compares each lesson range of the book with its standalone file. The letters that only the standalone file holds are f, i and l (ligature letters) and a few t (1 to 3 in lessons 2, 3, 7 and 13). A word-level comparison of the Chrome and the delivered text layer (lessons 2 and 7) shows that every missing letter group sits in a word with a ligature (fi, fl, ff, ft, tt: 'first', 'flashcard', 'effort', 'little', 'Matt'). The letters that only the book holds are digits and the word 'Page'. So no lesson text is lost or added. The book needs 0 to 2 more pages per lesson than the A4 standalone files because its page is 12 mm shorter (3 lessons +2, 3 lessons +1, 8 lessons +0).
+- Thai: translation pages 20, 37, 52, 68, 83, 98, 114, 130, 146, 162, 178, 195, 211 and 228 looked at in a group view; pages 20 and 228 also at 200 dpi. The glossary (229 to 231) looked at at 120 dpi. The vocabulary cards looked at on pages 40, 71 and 86 (about 77 dpi) and in the group views. Tone marks and vowels sit in place. 0 box glyphs. 73 pages hold Thai text in the text layer.
+- QR: 28 of 28 decode (300 dpi, jsqr). 14 of 14 step 3 codes decode to https://primary.reading-advantage.com/b/a8-3/<n> and equal article_url (pages 8, 24, 40, 56, 71, 86, 102, 118, 134, 150, 166, 182, 199, 215; 18.4 mm, version 4). 14 of 14 step 12 codes decode to .../b/a8-3/<n>/writing and equal writing_practice_url (pages 18, 35, 50, 66, 81, 96, 112, 128, 144, 160, 176, 193, 209, 226; 20.1 mm, quiet zone 8.6 to 8.8 modules).
+  The gate record v11-run.txt holds 3 of 3 scans for lessons 1, 8 and 14 on the delivered and the Chrome file. The record v12.txt holds 3 of 3 live reads (307, then 200 with the title 'Primary Advantage'). I did not repeat them.
+- Answer key (232 to 234): each of the 14 lessons has Multiple Choice, Vocabulary Match, Vocabulary Fill, Sentence Order and Short Answer Hint. I checked the multiple choice answers of lesson 1 (c, a, b, b), lesson 8 (a, a, a, c) and lesson 14 (c, a, c, c) against the questions and the article text. All equal.
+- Glossary 229 to 231, spelling practice 235 to 248 (one page for each lesson, 12 to 13 words), certificate 249: looked at, correct apart from N4 and N13.
+- Text size: no run under 8 pt (2800 runs at 8 pt on 210 pages). 7 faces, 0 Type 3, no fallback face.
+- S5 proof (gate S9-V09): the record v09-run.txt says that no S5 proof exists for Adventure 8.3. It records the page map of the book (the start page of each of the 13 steps in each lesson) as the baseline. I read the record. My own step order check (13 of 13 in 14 of 14 lessons) agrees with it.
+
+== Criterion 4: look ==
+- All 13 step types are present in the 14 lessons: wood step sign, gold number medal, time chip, parchment panels, write-in boxes, radio circles, right and wrong boxes, score box.
+- Group views across the 14 lessons show the same boxes, signs, chips and fonts on every page type. The visible differences are the page 5 title wrap (N9), the number of cards on the vocabulary pages, the step 3 start (11 lessons at a page top, 3 after the cards) and the lone step 4 boxes (N12).
+- The step 11 header and its writing box stand on one page in 14 of 14 lessons (gate record P18). The score box and its strip stand on one page in 14 of 14 lessons (gate record P19).
+
+== Blocking findings ==
+None.
+The blocking list of the strategy (a step header or QR box alone at a page foot, a missing or cut picture, clipped or overlapping text, tofu, a wrong series or level or CEFR text, a missing or wrong QR code, a wrong table of contents target, an empty page, a step out of order, a missing answer key, a preface page) has no hit on any of the 249 pages.
+
+== Nonblocking notes ==
+Baseline: N1 to N12 of the Adventure 7.1 run (look-judge-s9-adventure-7.1-9b517865), the notes of the Adventure 7.2, 8.1, 8.2, 9.1 and 9.2 runs. This book has no judge run of its own yet, so every count below is new for it.
+N1 [Nit] White space, 82 pages (Adventure 9.2: 88; 9.1: 103; 8.2: 79; 8.1: 78; 7.2: 76; 7.1: 72; Quest 6.2: 78), see 1.3, classes A to G and X: A 11, B 6, C 14, D 16, E 14, F 14, G 4, X 3. 31 pages over 50 percent, 21 over 60. The keep container caused classes A and B (17 pages). Class D has 16 pages, with page 3.
+N2 [Minor, as in Quest 6.2 and Adventures 7.x, 8.1 and 8.2] Class F: 14 of 14 lessons, 14 pages (13 at 61.3 percent, 175 mm; page 76 at 59.1 percent): 13, 30, 45, 61, 76, 91, 107, 123, 139, 155, 171, 188, 204, 221. Adventure 8.1 and 8.2 had 14 of 14, 9.1 had 12 and 9.2 had 7. The PM may decide whether it needs a layout fix.
+N3 [Nit, shared template] Title page: the brown block starts at y 5.3 mm and ends at 279.8 mm. A white band of 5.3 mm sits at the top and 5.2 mm at the bottom. Unchanged.
+N4 [Nit, shared template] Certificate (page 249): the thick outer border has no bottom edge. The inner gold line closes the frame. Unchanged.
+N5 [Nit] The table of contents lists lessons only. It has no line for the glossary (229), answer key (232), spelling practice (235) or certificate (249). Unchanged.
+N6 [Info] Text layer only: zero-height 'fi' boxes at x 2.4 to 2.5 mm on pages 213 and 223 (2 pages; Adventure 9.2: 6; 9.1: 4; 8.1: 4; 7.1: 8). The delivered text layer also drops the ligature letters of fi, fl, ff, ft and tt (for example 'Lea et' for 'Leaflet' on the page 2 text). The printed glyphs are right on every raster viewed. The Chrome PDF text layer has 0 edge words and holds all letters.
+N7 [Info] Table of contents layout: 11 of 14 entries wrap to two lines (Adventure 9.2: 13; 8.2: 12; 8.1: 8; 7.1: 11). Lessons 4, 10 and 14 stay on one line. On page 2 the lowest entry ends at 249.6 mm and the footer line is at 266.8 mm. So 17.2 mm stay free. Lesson 14 needs 10.6 mm plus the 17 mm guard of round 2, and it moved to page 3. The description column starts at a different x on each entry. The earlier Adventure books show the same structure, so it comes from the shared template.
+N8 [Nit, by decision D-S9-11] The second table of contents page (page 3) holds 1 entry (lesson 14) and is 90.5 percent blank (258 mm). It is the most blank page of the book. It has no heading and no 'continued' mark. The PM accepted this as the default. A compact table of contents is a later option. Adventure 8.1 page 3 was also 1 entry and 90.5 percent. Adventure 9.2 page 3 was 76.2 percent.
+N9 [Nit, as in Quest 6.2, Adventure 7.1, 8.1, 9.1 and 9.2] Page 5 (lesson 1 start): the title 'What Did You Do in the Holiday?' wraps to two lines, with 'Holiday?' alone on line 2. The header band is 43.0 mm tall (y 21.0 to 63.9 mm) against 29.0 mm on the 13 other start pages. That is 14.0 mm taller. The chips keep one line. It is the only wrapped start title in this book (1 of 14). The same title also wraps on the progress tracker (page 4) and on the answer key (page 232).
+N10 [Nit] The keep container leaves 7 pages over 60 percent blank before a moved group: page 198 (74.7 percent, 213 mm), pages 23, 55, 133 and 149 (62.4, 178 mm each) and pages 181 and 214 (60.6, 173 mm). Page 198 holds one vocabulary card ('hole') and the vocabulary tip alone. It is the second most blank page of the book. The 4 other class A pages are at 48.4 to 53.9 percent. Adventure 9.2 had page 105 at 74.7 percent. The container is the accepted price under the S6 decision. The pages are notes, not defects.
+N11 [Nit, as in Adventure 7.1, 7.2, 8.1 and 9.2] Title page: the series name 'ADVENTURE 8.3' prints on two lines ('ADVENTURE', then '8.3') inside the white card. The Quest title pages print the name on one line. The card stays inside its margins and no text is clipped. It is cosmetic.
+N12 [Nit, class X] The step 4 box (Vocabulary Collection, 108 mm tall) stands alone on 3 pages at 53.7 percent blank (153 mm): 27, 185 and 218 (lessons 2, 12 and 14). Every box is whole, with its header and instruction line, on its own page. Nothing orphans.
+  The cause is known here. In these 3 lessons the article takes 3 pages. The free space under the last paragraph on the page before is 85.2 mm (page 26), 68.3 mm (page 184) and 68.3 mm (page 217), up to the 263 mm line. The 108 mm box does not fit, so it moves by the normal rule. The keep container is not the cause. In the 11 other lessons the box stands under the last article paragraph (for example page 10, where the box ends at 240.5 mm).
+  The step 5 Deep Reading box stands alone on 0 pages: step 5 and step 6 share a page in 14 of 14 lessons. Adventure 9.2 had the step 4 box alone on 9 pages and the step 5 box alone on 7 pages, with the cause unknown. Adventure 9.1 had the step 4 box alone in 13 of 14 lessons. Adventure 8.1 had 2 pages.
+N13 [Nit] Glossary (pages 229 to 231): 10 entries wrap to two lines (page 229: 3, page 230: 3, page 231: 4). On page 230 the Thai gloss of 'luggage' breaks inside its compound, and the last Thai word stands alone on line 2. The other wraps break at word or phrase boundaries. Daniel checks the Thai text.
+N14 [Nit, new class] Answer key, page 234: the Short Answer Hint of lesson 13 wraps so that the blank '___.' stands alone on line 2. The earlier judge files do not report this case.
+N15 [Nit, new class, Thai text] The Thai repetition mark starts a line on page 20 (paragraph 4) and on page 228 (paragraph 3). 1 line on each of 2 pages (found with a text layer scan; I read both lines on the 200 dpi crops). The earlier judge files do not report this case. Daniel checks the Thai text.
+N16 [Nit, as in Adventure 9.1] Page 118 (lesson 8): paragraph 1 breaks a hyphenated word at the line end ('twenty-' then 'third'). It is the only line in the book that ends with a hyphen after a letter. The whole paragraph stands on the page with the header, QR box, key and picture, and P20 reads 14 of 14.
+N17 [Info, shared template, not new] The multiple choice score box reads 'MY SCORE __ / 5' and its key lists 'Excellent (5/5)', but each lesson shows 4 questions. The same text stands in Quest 6.2 and Adventures 7.2, 8.1, 8.2 and 9.1. It is not a look defect. The PM may decide whether the score scale needs a template fix.
+N18 [Limit] The 217 pages of the G row were not opened one by one at 120 dpi. See the page-seen table.
+Counts: nonblocking findings 18 (N1 to N17 and the limit N18). Pages with findings: 90.
+
+== Comparison with the earlier runs (brief item 6) ==
+Stay as in the earlier books: N1 (82 pages; 9.2: 88), N2 (14 pages; 8.1: 14), N3, N4, N5, N6 (2 pages), N7 (11 of 14 entries two-line), N8 (page 3: 1 entry, 90.5 percent, equal to Adventure 8.1), N9 (one wrapped start title, page 5), N10 (class A pages up to 74.7 percent, equal to Adventure 9.2), N11 (the title page series name on two lines), N12 (the lone step 4 box, 3 pages), N13 (Thai wraps in the glossary), N16 (one hyphen break, as in 9.1) and N17 (shared template).
+Not in this book: the answer key last page with one lesson alone (Adventure 8.1): the last page 234 holds 4 lessons (lessons 11 to 14). The step 5 Deep Reading box alone (Adventure 9.2): 0 pages. The picture with touching text (Adventure 9.2 N13): 0 pictures.
+New classes against the earlier judge files: N14 (the blank alone on the last line of an answer key hint) and N15 (the Thai repetition mark at a line start).
+The open question of Adventure 9.2 (cause of the lone step 4 and step 5 boxes) has an answer for the 3 lone step 4 boxes of this book: the box is taller than the free space. I did not test the 9.2 pages.
+New blocking findings: 0. The book holds no defect of its own: step 3 group 14 of 14, orphans 0, steps in order 14 of 14, footers 248 of 248, QR 28 of 28, clipped words 0, overlapping words 0, tofu 0, new characters 0.
+
+== Questions for the orchestrator ==
+None. No blocking finding stands. The routing for Green is: none.
+Optional decisions for the PM are in the JSON (optional_decision_for_pm): D-S9-11 stays a default; N12 has a known cause and needs no keep rule review for this book; N2 stays open; N9, N10, N11, N14 and N15 are cosmetic; the delivery file stays held with no date.
+
+== Verdict ==
+PASS. Gate S9-V10 for Adventure 8.3: every page looked at (249 of 249), 0 blocking findings.
+Pages 2 and 3 print 14 of 14 entries with the right start pages (5, 21, 38, 53, 69, 84, 99, 115, 131, 147, 163, 179, 196, 212). The chips print on one line on 14 of 14 start pages, and the CEFR text prints A2 with no sign on every place.
+Confidence: high for the table of contents, the chips, the CEFR text, the shift, the QR codes, the pictures, the step order, the footers, the header strips, the step 3 group and the front matter strings. Medium-high for the 217 pages judged in group views.
+retry_recommendation: none.
+
+== Facts changed ==
+None. The look judge changes no company-facing fact. The delivery file stays held, with no date, no print order, no spend, no deploy and no database write.
+
+== Files written by this role ==
+measure/runs/primary_v2_look_20261020/look-judge-s9-adventure-8.3-a7cb0487.json and look-judge-s9-adventure-8.3-a7cb0487.log. Rasters, views, tables and the picture sheets are in /tmp/claude-1001/-home-daniebo-Desktop-Workbooks/518312d2-56d2-4d1b-93e8-56e9cf6d9145/scratchpad (outside the repository). My copy of the text-check script is in the same scratch folder, not in the repository. No product file, no helper file, no plan line and no commit. No network call, no spend. I did not delete or overwrite any file of an earlier judge run.
+
+MEASURE_AGENT_RESULT
+run_id: not given in the task
+role: measure-ux-look-judge
+status: pass
+track: primary_v2_look_20261020
+phase: Phase S9, task S9.7 (Adventure 8.3), gate S9-V10
+commits: none
+tests_run: gate S9-V10 look pass: 249 of 249 pages looked at, 0 blocking findings; table of contents 14 of 14 on pages 2 and 3 (13 + 1), 14 of 14 printed numbers equal to the start pages; chips on one line on 14 of 14 start pages (0 two-line chips), CEFR text A2 with no sign on all 14; QR 28 of 28; pictures 42 of 42; steps in order 14 of 14 lessons; header strips 14 of 14; footers 248 of 248; text layer 0 overlaps, 0 clipped words, 0 tofu, 0 new characters; orphans 0; step 3 group on one page 14 of 14; 82 pages over 35 percent blank (nonblocking)
+files: measure/runs/primary_v2_look_20261020/look-judge-s9-adventure-8.3-a7cb0487.json; look-judge-s9-adventure-8.3-a7cb0487.log
+plan_updates: none
+known_failures: none blocking; nonblocking: N8 page 3 (1 entry, 90.5 percent blank), N10 page 198 (74.7 percent blank), N12 class X (step 4 alone on 3 pages, cause known), N9 page 5 title wrap, N11 title page series name on two lines, N13 glossary wraps, N14 page 234 answer key blank alone on a line, N15 Thai repetition mark at a line start on pages 20 and 228, N16 page 118 hyphen break, 82 white-space pages, 14 class F pages (61.3 percent blank)
+handoff: Orchestrator may mark gate S9-V10 as passed for Adventure 8.3. Delivery file stays held, no date. The registry file dashboard/lib/print/book-lessons.ts gained the adventure-9.3 line after the build head; the adventure-8.3 line is unchanged. retry_recommendation: none.
+END_MEASURE_AGENT_RESULT
