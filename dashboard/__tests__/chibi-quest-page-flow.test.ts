@@ -173,7 +173,12 @@ describe('chibi-quest page flow (S5.R5, UX2-3 option B)', () => {
   it('keeps the self-assessment strip with its score box', () => {
     const tpl = readTemplateSource('primary');
     expect(tpl.includes('MY SCORE:'), 'score box marker').toBe(true);
-    expect(tpl.includes('Excellent (5/5)'), 'strip marker').toBe(true);
+    // S9 fix round 3 (finding N11): the strip keeps its three label words and its structure; the
+    // total in the labels follows the scored items, so the row does not pin the number 5.
+    expect(tpl.includes('class="performance-check"'), 'strip marker').toBe(true);
+    for (const label of ['Excellent (', 'Good (', 'Review needed (']) {
+      expect(tpl.includes(label), `strip label ${label}`).toBe(true);
+    }
     const css = getChibiQuestStyles();
     console.log('score_markers 2');
     // The strip must not break before the next step header; it stays with

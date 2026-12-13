@@ -175,6 +175,19 @@ function normaliseHtml(html: string): string {
   return html.replace(/\s+/g, ' ').replace(/ ?([<>]) ?/g, '$1');
 }
 
+/**
+ * S9 fix round 3 (finding N11): the chibi-quest score total follows the scored items of the lesson.
+ * The old render digests hold the fixed total 5, so this step reads the fixed total back before the
+ * digest. The rows of chibi-quest-score-box.test.ts pin the numbers of the score box.
+ */
+function fixedScoreTotal(text: string): string {
+  return text
+    .replace(/(<span class="score-divider">\/ )\d+(<\/span>)/, (_all, open: string, close: string) => `${open}5${close}`)
+    .replace(/Excellent \(\d+\/\d+\)/, 'Excellent (5/5)')
+    .replace(/Good \(\d+\/\d+\)/, 'Good (4/5)')
+    .replace(/Review needed \(-?\d+ or less\)/, 'Review needed (3 or less)');
+}
+
 /** The number of non-overlapping occurrences of a text. */
 function occurrences(text: string, part: string): number {
   return text.split(part).length - 1;
@@ -527,7 +540,7 @@ describe('S6 fix round 1 (phase S6, track primary_v2_look_20261020)', () => {
       expect(walk.opens, `${key} step 3 div opens`).toBe(walk.closes);
       expect(walk.lowest, `${key} lowest div depth`).toBe(0);
       expect(walk.depth, `${key} final div depth`).toBe(0);
-      const reduced = text.replace(KEEP_OPEN, '').replace(SPLIT_SEQUENCE, '<div class="article-text">');
+      const reduced = fixedScoreTotal(text.replace(KEEP_OPEN, '').replace(SPLIT_SEQUENCE, '<div class="article-text">'));
       const digest = createHash('sha256').update(reduced, 'utf8').digest('hex');
       expect(digest, `${key} normalised render`).toBe(CHIBI_OLD_RENDER_SHA[key]);
     }

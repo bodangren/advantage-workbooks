@@ -58,8 +58,13 @@ describe('chibi-quest print kit', () => {
         expect(css).toMatch(/\.perf-option:nth-child\(1\) \{[^}]*var\(--cq-right-fill\)/);
         expect(css).toMatch(/\.perf-option:nth-child\(3\) \{[^}]*var\(--cq-wrong-fill\)/);
         const tpl = readTemplateSource('primary');
-        expect(tpl).toContain('</span> Excellent (5/5)</div>');
-        expect(tpl).toContain('</span> Review needed (3 or less)</div>');
+        // S9 fix round 3 (finding N11): the chibi-quest score total follows the scored items of the
+        // lesson, so the row pins the label words and the strip structure (a checkbox span, then the
+        // label) and no longer the number 5. The rows of chibi-quest-score-box.test.ts pin the numbers.
+        expect(tpl).toMatch(/<div class="perf-option"><span class="checkbox"><\/span> Excellent \(/);
+        expect(tpl).toMatch(/<div class="perf-option"><span class="checkbox"><\/span> Good \(/);
+        expect(tpl).toMatch(/<div class="perf-option"><span class="checkbox"><\/span> Review needed \(/);
+        expect((tpl.match(/<div class="perf-option">/g) ?? []).length).toBeGreaterThanOrEqual(3);
     });
 
     it('gives the back matter flat wood and gold colors, and keeps the classic series colors', () => {
