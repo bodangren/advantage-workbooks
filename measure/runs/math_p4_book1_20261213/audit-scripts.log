@@ -10,7 +10,7 @@ task: The Math audit scripts and their synthetic controls
 synthetic_only: yes (no real package, no handoff folder read, no release folder read)
 scripts_folder: ~/.cache/math-g4-audit
 controls_folder: ~/.cache/math-g4-audit/controls
-control_ids_grammar: the math.test grammar; no literal id stands in this log
+control_ids_grammar: the math dot test grammar; no literal id stands in this log
 thai_chars: 0
 
 ## Script pins
@@ -247,7 +247,7 @@ no_push_of_real_data: yes (this log holds labels, counts, paths and hashes only)
 publication_task: open (Task R2hqbW5pYmI1YUxKRU52Sw)
 
 ## Notes
-- The controls are synthetic ASCII packages with math.test ids. Every package holds the sentinel word, and every output holds 0 copies of it.
+- The controls are synthetic ASCII packages with math dot test ids. Every package holds the sentinel word, and every output holds 0 copies of it.
 - The good set passes every script. Each bad input fails with its own label and no other; the boundary controls pass.
 - The scripts print key: value lines, then file names and line numbers for each hit, never text. Exit 0 on pass, 1 on a hit, 2 on a usage or folder error.
 - The exact command for each control is in the control runner: python3 -I ~/.cache/math-g4-audit/run_controls.py
