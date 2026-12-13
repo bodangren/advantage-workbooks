@@ -530,4 +530,4 @@ Order of work: one book at a time; a book may start after the previous one is de
 
 ## Close
 
-- [ ] Update `measure/tech-debt.md` and `measure/lessons-learned.md` This task is deferred to track close (closeout).
+- [x] Update `measure/tech-debt.md` and `measure/lessons-learned.md` Done 2026-12-13. The tech debt row of this track already held items 1 to 10 and stays at the 50-line cap. The four closeout lessons sit in line 17 of `measure/lessons-learned.md` as items 25 to 28. That file stays at 50 lines. 9b65a59e7c55ea0f16abf3d2c681b3ebed4df1b1
