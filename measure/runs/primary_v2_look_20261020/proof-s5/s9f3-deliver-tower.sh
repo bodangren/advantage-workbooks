@@ -129,7 +129,7 @@ echo "the score box pages of the delivered book: $(echo "$SCORE_PAGES" | wc -w)"
   echo "the score box of the changed pages of the delivered file of ${NAME}"
   echo "the file $HELD"
   echo "the score box pages: $SCORE_PAGES"
-  python3 -I -B $P/s9f3-scorebox-check.py "$HELD" $SCORE_PAGES
+  python3 -I -B $P/s9f3-scorebox-check.py --book $BOOK "$HELD" $SCORE_PAGES
 } > "$G/scorebox-check.txt" 2>&1
 rc=$?
 cat "$G/scorebox-check.txt"
