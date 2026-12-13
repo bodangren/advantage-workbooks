@@ -1,0 +1,149 @@
+# Fix round log: the content review fix round of lessons 8 to 14 of the Science P4 Book 1 card
+
+track: science_p4_book1_20261213
+phase: Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout [phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97]
+task: The content review fix round of lessons 8 to 14
+role: green (Route: Claude, it reads real data)
+run_id: 11072
+route: claude-agent/sonnet#high
+role_base_sha: 97c9d915ab0396b74aa3319d61de3bae247dd7e0
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+review_commit: b3cb734d2a9178eda941ae51e6d24793996a6053
+plan_commit_a: 3332e268369c6d1f33823d7a2312785f5ebe6895
+no_product_file_edited: yes (no product file, test, script, package or earlier log was edited)
+log_holds: labels, counts, hashes and paths only (no id, no lesson text, no Thai)
+
+## The review input
+
+review_result: measure/runs/science_p4_book1_20261213/review-content-p3.json (run 11066)
+review_verdict: pass
+blocking_found_in_review: 0
+blocking_found_in_review_by_lesson: 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0
+blocking_open: 0
+look_blocking_open: 0
+pages_read: 74
+phase_e_needed: no (no finding has cause product)
+non_blocking_findings_not_in_this_round: 13 (N16 to N28, for measure/tech-debt.md)
+
+## The fix round
+
+blocking_found: 0
+fixed: 0
+package_changes: 0
+changed_lessons: none
+changed_pages: none
+printed_text_edited: no
+slot_lists_changed: 0
+print_compile_run: no (no package changed)
+packages_of_lessons_8_to_14_newest_file_time_before_review_result: yes
+
+## Proof that no package, slot list or PDF changed
+
+lesson_8_pdf_sha256_current: 9b165515f1b96cb9e1205eefade161fdcd9b5fd8268b88f47c868e72f7d77f77
+lesson_9_pdf_sha256_current: 0e632b2d99a69d70e29835aca3a1f9eda373c1f454166638164d90ffef8263d6
+lesson_10_pdf_sha256_current: a352ffb3232f00f5404614b555d4062c5644145a817748cf738e51b5f4a5ea0f
+lesson_11_pdf_sha256_current: a752fae9738b4f1d7e2bba3f0107bc86cf83029aae1e5c29887b46071ca86bfd
+lesson_12_pdf_sha256_current: 412e12f48cc0d033df42f74f927040ffebff5b3cc5723323f8660da61d2afc3b
+lesson_13_pdf_sha256_current: 257f1b1cb27b0e75ad09d4e16cb212065af432403d0e296f8e7f3067b28332f5
+lesson_14_pdf_sha256_current: 7d6285716a2cf9b629142e02140a486f80f39536894706fa089dd0dd99153a20
+pdf_sha256_equals_look_check_file: yes for 7 of 7
+pdf_sha256_equals_lesson_log: yes for 7 of 7
+pdfs_changed: 0
+git_status_tracked_science_package_slot_or_pdf_paths: 0 (git status lists no tracked package, slot list or PDF; the 4 modified tracked files belong to other cards)
+package_tracked: 0
+slot_list_tracked: 0
+pdf_tracked: 0
+science_product_files_changed_since_phase_base: 0
+handoff_files_counted: 30
+handoff_thai_count_package_topics_slots: 0
+
+## The audits, read only (the whole folder where named)
+
+shape_audit_exit: 0
+packages_found: 14
+expected_last: 14
+file_set_complete: yes
+file_lesson_numbers_equal: yes
+model_answers_ok: yes
+hint_words_out_of_range: 0
+pictures_not_three: 0
+picture_slot_ids_not_unique: 0
+picture_on_step_4: 0
+forge_brief_sentences_out_of_range: 0
+picture_file_keys: 0
+drawing_mode_columns_populated: 0
+indicator_order_exit: 0
+indicator_order_lessons_ok: 14 of 14
+indicator_order_result: pass
+indicator_order_ids_in_output: 0
+language_audit_exit: 0
+sentences_over_limit: 0
+imperatives_over_limit: 0
+choices_over_limit: 0
+duplicate_audit_exit: 0
+duplicate_whole_values: 0
+duplicate_sentence_runs_4plus: 0
+duplicate_titles: 0
+fixed_frames_listed: 1
+fixed_frames_by_step: step 4 item 1 count 14 (the collect-vocabulary prompt)
+
+## The package check, lessons 8 to 14 (read only)
+
+lesson_8_package_check: exit 0 steps 12 unknown_ids 0 thai_chars 0 slots 87 fails 0 warns 0 result pass
+lesson_9_package_check: exit 0 steps 12 unknown_ids 0 thai_chars 0 slots 89 fails 0 warns 0 result pass
+lesson_10_package_check: exit 0 steps 12 unknown_ids 0 thai_chars 0 slots 87 fails 0 warns 0 result pass
+lesson_11_package_check: exit 0 steps 12 unknown_ids 0 thai_chars 0 slots 87 fails 0 warns 0 result pass
+lesson_12_package_check: exit 0 steps 12 unknown_ids 0 thai_chars 0 slots 87 fails 0 warns 0 result pass
+lesson_13_package_check: exit 0 steps 12 unknown_ids 0 thai_chars 0 slots 87 fails 0 warns 0 result pass
+lesson_14_package_check: exit 0 steps 12 unknown_ids 0 thai_chars 0 slots 88 fails 0 warns 0 result pass
+package_check_fails_total: 0
+package_check_output_node_ids_in_this_log: 0
+
+## The scans
+
+log_copy_scan_command: log_copy_scan.py with the packages folder, the roots, the whole roots and the commit message dump as extra root (from track_base_sha 9590363655038773b2216aa87a08941abab65f82 to HEAD, with the message of this commit added)
+log_copy_scan_final: see the three labels below (the run counted this log, the 9 files of the review commit and all earlier records)
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+oneword_matches_rewritten: 0
+earlier_records_rescanned: yes
+log_copy_scan_of_review_files_before_their_commit: packages_found 14, log_copy_files_scanned 57, log_copy_hits 0, log_copy_whole_hits 0, log_copy_oneword_field_hits 0 (no review file needed a rewrite)
+
+## Guards before the commit (the cached form)
+
+thai_grep_cached_exit: 1
+thai_grep_cached_output_lines: 0
+release_leak_cached_exit: 1
+release_leak_cached_output_lines: 0
+release_leak_cached_node_id_exit: 1
+release_leak_cached_node_id_output_lines: 0
+staged_paths_outside_task: 0
+no_push_of_real_data: yes
+hygiene_result: pass
+
+## Notes
+
+- The package, the slot list and the PDF stay in the handoff folder, outside the repository.
+- No scratch copy was made; the runs were read only.
+- Deviations: none. The review commit and plan commit A were made by this role, because the review role could not run git add.
+- Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: done
+run_id: 11072
+route: claude-agent/sonnet#high
+track: science_p4_book1_20261213
+phase: Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout [phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97]
+task: The content review fix round of lessons 8 to 14
+role_base_sha: 97c9d915ab0396b74aa3319d61de3bae247dd7e0
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+commits: review b3cb734d2a9178eda941ae51e6d24793996a6053; plan commit A 3332e268369c6d1f33823d7a2312785f5ebe6895; this log (sha recorded on the plan task line); plan commit B follows it
+tests_run: SHAPE_AUDIT (expected-last 14), LANGUAGE_AUDIT, DUPLICATE_AUDIT, INDICATOR_ORDER (14 of 14) pass; PACKAGE_CHECK lessons 8 to 14 exit 0 with 0 fails; 7 PDF sha256 values equal the look check values
+files_changed: measure/runs/science_p4_book1_20261213/fix-round-p3.log
+plan_updates: the content review to [x] and the fix round to [~] (plan commit A); the fix round to [x] and the project memory to [~] (plan commit B)
+known_failures: none
+handoff: blocking_found 0, fixed 0, package_changes 0. No package, slot list or PDF changed. The 13 non-blocking findings N16 to N28 go to the project memory task. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
