@@ -1,0 +1,110 @@
+Phase S9 Green mutant record, Adventure 7.1 (track primary_v2_look_20261020)
+role_base_sha: e65a147a923ae977cec5822e471a1d8874a19d2d
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Test file: dashboard/__tests__/adventure-7.1-project.test.ts (no edit); helper dashboard/__tests__/helpers/book-project-rows.ts (no edit)
+Command per run: CI=true npx vitest run __tests__/adventure-7.1-project.test.ts, MEASURE_PHASE_BASE_SHA = the clone HEAD, inside one heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp
+Scratch clone: /home/daniebo/.cache/tmp/s9-3-mut, outside the repository (git clone --shared, cone sparse checkout of dashboard, primary, content/primary/adventure-7.1, measure/runs/primary_v2_look_20261020). The repository held no mutant at any time.
+Clone HEAD at the sweep: 7f34f4e8273044063702f9d04a9ae4525969eb3a (the baseline run: 16 passed).
+After each mutant: git checkout -- . and git clean -fd in the clone; the status lines read 0 every time.
+M44 needs a base commit that holds primary/quest-6.2-a1. The clone HEAD holds it, so M44 edits that file and R10 part (c) fails.
+M5 and M8 apply the same mutation (look classic) and name the two rows that catch it, R03 and R04.
+
+BASE 7f34f4e8273044063702f9d04a9ae4525969eb3a
+baseline exit 0 Tests  16 passed (16)
+M1       named S9-R01  exit 1  failed rows S9-R01,S9-R03,S9-R04,S9-R07,S9-R09,S9-R16, Tests  6 failed | 10 passed (16)
+M1       MUTANT PROVEN
+M1       mutant-status-lines 1; restored-clean OK
+M2       named S9-R02  exit 1  failed rows S9-R02,S9-R05,S9-R06,S9-R07,S9-R08,S9-R09,S9-R14, Tests  7 failed | 9 passed (16)
+M2       MUTANT PROVEN
+M2       mutant-status-lines 1; restored-clean OK
+M3       named S9-R02  exit 1  failed rows S9-R02,S9-R05,S9-R06,S9-R07,S9-R08,S9-R09,S9-R14, Tests  7 failed | 9 passed (16)
+M3       MUTANT PROVEN
+M3       mutant-status-lines 1; restored-clean OK
+M4       named S9-R02  exit 1  failed rows S9-R02,S9-R05,S9-R06,S9-R08,             Tests  4 failed | 12 passed (16)
+M4       MUTANT PROVEN
+M4       mutant-status-lines 2; restored-clean OK
+M5       named S9-R03  exit 1  failed rows S9-R03,S9-R04,S9-R09,                    Tests  3 failed | 13 passed (16)
+M5       MUTANT PROVEN
+M5       mutant-status-lines 1; restored-clean OK
+M6       named S9-R03  exit 1  failed rows S9-R03,S9-R07,                           Tests  2 failed | 14 passed (16)
+M6       MUTANT PROVEN
+M6       mutant-status-lines 1; restored-clean OK
+M7       named S9-R03  exit 1  failed rows S9-R03,                                  Tests  1 failed | 15 passed (16)
+M7       MUTANT PROVEN
+M7       mutant-status-lines 1; restored-clean OK
+M8       named S9-R04  exit 1  failed rows S9-R03,S9-R04,S9-R09,                    Tests  3 failed | 13 passed (16)
+M8       MUTANT PROVEN
+M8       mutant-status-lines 1; restored-clean OK
+M9       named S9-R05  exit 1  failed rows S9-R05,S9-R08,                           Tests  2 failed | 14 passed (16)
+M9       MUTANT PROVEN
+M9       mutant-status-lines 1; restored-clean OK
+M10      named S9-R06  exit 1  failed rows S9-R06,S9-R08,                           Tests  2 failed | 14 passed (16)
+M10      MUTANT PROVEN
+M10      mutant-status-lines 1; restored-clean OK
+M11      named S9-R07  exit 1  failed rows S9-R05,S9-R07,S9-R08,                    Tests  3 failed | 13 passed (16)
+M11      MUTANT PROVEN
+M11      mutant-status-lines 1; restored-clean OK
+M12      named S9-R08  exit 1  failed rows S9-R08,                                  Tests  1 failed | 15 passed (16)
+M12      MUTANT PROVEN
+M12      mutant-status-lines 1; restored-clean OK
+M13      named S9-R09  exit 1  failed rows S9-R03,S9-R09,                           Tests  2 failed | 14 passed (16)
+M13      MUTANT PROVEN
+M13      mutant-status-lines 1; restored-clean OK
+M14      named S9-R10  exit 1  failed rows S9-R10,                                  Tests  1 failed | 15 passed (16)
+M14      MUTANT PROVEN
+M14      mutant-status-lines 1; restored-clean OK
+M27      named S9-R11  exit 1  failed rows S9-R11,                                  Tests  1 failed | 15 passed (16)
+M27      MUTANT PROVEN
+M27      mutant-status-lines 1; restored-clean OK
+M31      named S9-R13  exit 1  failed rows S9-R09,S9-R13,                           Tests  2 failed | 14 passed (16)
+M31      MUTANT PROVEN
+M31      mutant-status-lines 1; restored-clean OK
+M38.1    named S9-R11  exit 1  failed rows S9-R11,                                  Tests  1 failed | 15 passed (16)
+M38.1    MUTANT PROVEN
+M38.1    mutant-status-lines 1; restored-clean OK
+M38.2    named S9-R11  exit 1  failed rows S9-R11,                                  Tests  1 failed | 15 passed (16)
+M38.2    MUTANT PROVEN
+M38.2    mutant-status-lines 1; restored-clean OK
+M38.3    named S9-R11  exit 1  failed rows S9-R11,                                  Tests  1 failed | 15 passed (16)
+M38.3    MUTANT PROVEN
+M38.3    mutant-status-lines 1; restored-clean OK
+M38.4    named S9-R11  exit 1  failed rows S9-R11,                                  Tests  1 failed | 15 passed (16)
+M38.4    MUTANT PROVEN
+M38.4    mutant-status-lines 1; restored-clean OK
+M38.5    named S9-R11  exit 1  failed rows S9-R11,                                  Tests  1 failed | 15 passed (16)
+M38.5    MUTANT PROVEN
+M38.5    mutant-status-lines 1; restored-clean OK
+M40      named S9-R10  exit 1  failed rows S9-R10,                                  Tests  1 failed | 15 passed (16)
+M40      MUTANT PROVEN
+M40      mutant-status-lines 1; restored-clean OK
+M41      named S9-R03  exit 1  failed rows S9-R03,S9-R09,                           Tests  2 failed | 14 passed (16)
+M41      MUTANT PROVEN
+M41      mutant-status-lines 1; restored-clean OK
+M42      named S9-R05  exit 1  failed rows S9-R05,S9-R08,                           Tests  2 failed | 14 passed (16)
+M42      MUTANT PROVEN
+M42      mutant-status-lines 1; restored-clean OK
+M43      named S9-R09  exit 1  failed rows S9-R03,S9-R09,                           Tests  2 failed | 14 passed (16)
+M43      MUTANT PROVEN
+M43      mutant-status-lines 1; restored-clean OK
+M44      named S9-R10  exit 1  failed rows S9-R10,                                  Tests  1 failed | 15 passed (16)
+M44      MUTANT PROVEN
+M44      mutant-status-lines 1; restored-clean OK
+M45      named S9-R13  exit 1  failed rows S9-R13,                                  Tests  1 failed | 15 passed (16)
+M45      MUTANT PROVEN
+M45      mutant-status-lines 1; restored-clean OK
+M46      named S9-R13  exit 1  failed rows S9-R13,                                  Tests  1 failed | 15 passed (16)
+M46      MUTANT PROVEN
+M46      mutant-status-lines 1; restored-clean OK
+M47      named S9-R14  exit 1  failed rows S9-R08,S9-R14,                           Tests  2 failed | 14 passed (16)
+M47      MUTANT PROVEN
+M47      mutant-status-lines 1; restored-clean OK
+M48      named S9-R15  exit 1  failed rows S9-R15,                                  Tests  1 failed | 15 passed (16)
+M48      MUTANT PROVEN
+M48      mutant-status-lines 1; restored-clean OK
+M49      named S9-R16  exit 1  failed rows S9-R03,S9-R09,S9-R16,                    Tests  3 failed | 13 passed (16)
+M49      MUTANT PROVEN
+M49      mutant-status-lines 1; restored-clean OK
+final status lines 0
+ALL_DONE
+
+Result: 31 of 31 mutant runs fail their named row (M1 to M14, M27, M31, M38 five runs, M40 to M49).

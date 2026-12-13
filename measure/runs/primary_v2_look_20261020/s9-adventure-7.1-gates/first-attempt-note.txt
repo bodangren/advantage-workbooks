@@ -1,0 +1,14 @@
+Adventure 7.1 gate folder: the record of the first checks attempt (track primary_v2_look_20261020)
+Book: adventure-7.1 (project adventure-7.1-a2)
+The first checks run (09:13, book at commit c98fbe81) failed. The numbers of that run:
+checks run 21, failures 6. RESULT: FAIL.
+The failed checks: P6, P10, P11, P12, P17, P20.
+The cause: the pipeline stage `filter` had not run in this session. P6, P10, P11, P12, P17 and P20 read the
+Thai-filtered package copies at ~/.cache/tmp/s9-adventure-7.1-thai-filtered, and that folder did not exist yet.
+Five of the six checks printed FileNotFoundError for l01.json; P6 printed "filtered files 0".
+The run-P*.txt and assemble.txt files were then replaced by the second run, as s6-checks-run.sh does on purpose
+(a check that did not run must fail the assembly). This note keeps the first numbers.
+The fix: the role ran `S6_BOOK=adventure-7.1 bash s6-pipeline.sh filter` (exit 0), then the checks stage again.
+The second run (09:16, same book bytes at HEAD 14dea5d1): checks run 21, failures 0, RESULT: PASS.
+No tool, no test file and no product file was edited.
+This file holds 0 Thai characters.

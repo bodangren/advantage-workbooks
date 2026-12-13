@@ -1,0 +1,124 @@
+measure green log: primary_v2_look_20261020 phase S9, task S9.3 (Adventure 7.1), Green role (project, print key, build, gates S9-V01 to S9-V15)
+role: Green (route deepseek/deepseek-flash#high, the S9.3 route of the orchestrator). No coder subagent. No question tool.
+role_base_sha: e65a147a923ae977cec5822e471a1d8874a19d2d (git rev-parse HEAD at the start of this role)
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a (immutable, the S9 strategy commit)
+Fix round base of the track: 5b542b17 (fix2_base_sha, immutable, not the base of this role)
+Red commits (immutable, both inside phase_base_sha..HEAD, checked with git merge-base --is-ancestor):
+  092902b6 dashboard/__tests__/adventure-7.1-project.test.ts
+  0ce3d20d measure/runs/primary_v2_look_20261020/mid-red-s9-3-a7c04608.log
+Red run at its base: exit 1, 12 failed, 4 passed, 0 skipped. Rerun by this role before any edit: exit 1, 12 failed, 4 passed, 0 skipped (the same count).
+Test file and helper are immutable in this role: the role edited no test file and no helper.
+The registry file dashboard/lib/print/book-lessons.ts gained one line and no other line changed.
+Heavy wrapper (one per command, never nested): HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'. TMPDIR /home/daniebo/.cache/tmp; the Ghostscript steps (v03, v04, v07, P16) use /tmp inside the scripts.
+Delivery rule: every delivery file stays held, with no date. No print order, no spend, no deploy, no database write, no dated delivery line.
+
+== Thai rule ==
+The model family of this role is not Claude. The Thai filter measure/runs/primary_v2_look_20261020/proof-s5/thai-filter.py ran as the first command that touches a package, before any read of a package: THAI_PROOF 0 Thai characters in 14 filtered output files, exit 0.
+Every package read of this role went through the filtered copies (first /tmp/opencode/thai-filtered, then the pipeline copy ~/.cache/tmp/s9-adventure-7.1-thai-filtered, which the checks read).
+The lesson titles read for the file names are the English meta.title fields. A script asserted 0 Thai characters in each title.
+This log and every evidence file of this role hold 0 Thai characters (the count is in the Thai count section).
+The generated lesson files hold Thai text, because the packages hold it. They are data, not prose of this role.
+
+== Step 1: the project folder and the print key ==
+project.json, 5 keys and no other key: seriesName Adventure, levelNumber "7.1", cefrLevel "A2-", type primary, look chibi-quest.
+The 14 lesson files: one command per lesson, 14 commands, in ONE heavy wrapper, each exit 0:
+  cd dashboard && npx tsx scripts/build-workbook-json.ts ../content/primary/adventure-7.1/l<nn>.json --media-base '/api/files?root=content&path=' --out '../primary/adventure-7.1-a2/<nn>-<Title> _workbook.json'
+The names follow the naming of primary/quest-5-a1 and primary/quest-6.1-a1 ("<nn>-<Title> _workbook.json"). Each name starts with its two-digit number 01 to 14 and each name is unique.
+A script read the 14 files and asserted lesson_number 1 to 14 and article_url https://primary.reading-advantage.com/b/a7-1/<n> for each: 0 mismatches.
+The print key, one line after quest-6.2 and no other line changed: 'adventure-7.1': { project: 'adventure-7.1-a2' },
+RED_TEST_COMMAND (MEASURE_PHASE_BASE_SHA = phase base, TMPDIR = Chrome temp): exit 0, Test Files 1 passed, Tests 16 passed (16).
+GREEN_TEST_COMMAND (this book and the three earlier book files): exit 0, Test Files 4 passed, Tests 60 passed (60) - Adventure 7.1 16, Quest 5 12, Quest 6.1 16, Quest 6.2 16.
+PROJECT_LINT (eslint lib/print/book-lessons.ts, the book test, the helper, quest-5-project): exit 0.
+PROJECT_CHECKS (npx tsc --noEmit, whole dashboard): exit 0.
+PROJECT_TESTS (full suite, one run, MEASURE_PHASE_BASE_SHA=d23171ba per decision D-S9-3, exclude storytime-unit2-sound-stage): exit 0, Test Files 275 passed (275), Tests 4875 passed (4875), 0 failed. No recorded earlier failure failed in this run.
+The project folder is commit c98fbe81, before the manifest ran, as the brief requires.
+
+== Mutants (full set of this book: M1 to M14, M27, M31, M38 five runs, M40 to M49) ==
+Record: measure/runs/primary_v2_look_20261020/s9-adventure-7.1-gates/green-mutants.txt
+Scratch clone outside the repository (/home/daniebo/.cache/tmp/s9-3-mut), cone sparse checkout, at 7f34f4e8. Baseline 16 passed. 31 of 31 mutant runs exit 1 and fail their named row. 31 of 31 restores leave 0 status lines. The repository held no mutant at any time.
+M44 needed a real byte change in primary/quest-6.2-a1/project.json. The first attempt rewrote the same values and exited 0; the corrected mutant fails S9-R10.
+
+== Step 2: the build (every heavy command in ONE wrapper; the pipeline and the check scripts hold one wrapper per stage) ==
+Pipeline: S6_BOOK=adventure-7.1 bash measure/runs/primary_v2_look_20261020/proof-s5/s6-pipeline.sh html v01 v02 v03 v04 v05 v06 v07
+Stage | Exit | Numbers
+html  | 0 | lessons 14; book html 3cf9f3dd, print b12a1006, local 3fff2115; downloads still needed 0
+v01   | 0 | done adventure-7.1-a2; 14 lessons; 241 pages; 594.96 x 808.08 pt (want 595.28 x 807.87, slack 2)
+v02   | 0 | 14 of 14 lesson files byte-equal to a fresh build; temp folder outside the repository
+v03   | 0 | 241 pages, 30,339,504 bytes, PDF 1.3, PDF/X-1a:2001, 7 fonts; All checks pass.
+v04   | 0 | the delivered file; All checks pass.
+v05   | 0 | pdffonts: 7 faces, all embedded, 0 Type 3, 0 not embedded
+v06   | 0 | 14 done lines, no FAIL; 14 lesson PDFs, A4, 17 to 15 pages each
+v07   | 0 | commands 28, passed 28 (required 28 and 28)
+The pipeline command of the brief does not name the `filter` stage. The checks read the filtered packages, so this role ran the `filter` stage as its own command (exit 0). See fault 1.
+
+Kit guard: bash proof-s5/s9-fix2-kit-check.sh ~/Desktop/print-ready/primary-v2-look/s9-adventure-7.1
+  kit guard: the working tree file equals HEAD (chibi-quest-styles.ts, digest 3dae950a)
+  the book HTML holds the three table of contents rules, the two badge rules, and exactly 1 rule with padding-bottom: 17mm
+  kit guard: PASS (exit 0)
+
+Look inputs for the judge, one wrapper each:
+  make-s6-look.py: pages 241, tiles 241, sheets 8, lessons 14 -> ~/.cache/s9-adventure-7.1-look
+    lesson ranges 1:5-20, 2:21-35, 3:36-51, 4:52-66, 5:67-82, 6:83-97, 7:98-112, 8:113-127, 9:128-143, 10:144-159, 11:160-174, 12:175-190, 13:191-205, 14:206-220
+  make-s6-thai-input.py: text nodes 5487, from a package 3007, unique not from a package 355, with Thai 1, with Thai other than the known heading 0
+  s9-blank-table.py: 241 pages, 72 pages with blank space over 35 percent (a nonblocking note for the judge)
+Manifest, checks, page map, QR: S6_BOOK=adventure-7.1 bash proof-s5/s6-checks-run.sh manifest checks v09 qr (last run at HEAD 4a550a47, every stage exit 0).
+
+== The gate table ==
+Gate | Result | Exit | Numbers
+V01 | PASS | 0 | 241 pages, 14 lessons, 594.96 x 808.08 pt, 0 Type 3, 7 of 7 embedded
+V02 | PASS | 0 | 14 of 14 byte-equal
+V03 | PASS | 0 | PDF/X-1a:2001, PDF 1.3, All checks pass.
+V04 | PASS | 0 | the delivered file; All checks pass.
+V05 | PASS | 0 | 7 faces, all embedded, 0 Type 3; the face set equals the Quest 5 delivered set (FredokaLight Bold, Medium, SemiBold; Mitr-Bold; QuicksandLight Bold, Regular; Sarabun-Regular); census 1 non-ASCII non-Thai character (U+2022 BULLET, also in the Quest 5 book), 0 new characters, every character with pages
+V06 | PASS | 0 | 14 done; 14 lesson files A4, 0 Type 3, 0 not embedded, Answer Key on the last page of each, 14 -pdfx1a.pdf counterparts
+V07 | PASS | 0 | 28 of 28 commands, All checks pass. on each
+V08 | PASS | 0 | checks run 21, failures 0; P10 14 of 14 chips (Level 7 and CEFR A2-), title and header strip exact, no doubled name; P11 14 of 14 lessons with 3 of 3 pictures; P17 14 of 14 same page
+V09 | PASS | 0 | no S5 proof exists for Adventure 7.1; the page map is the baseline (14 lessons, 13 steps each, S4.1 order in 14 of 14); table s9-adventure-7.1-page-map.tsv
+V10 | not in this role | - | the look judge runs after this build on ~/.cache/s9-adventure-7.1-look
+V11 | PASS | 0 | 3 of 3 QR scans (lessons 1, 8, 14), book and delivered; payloads equal https://primary.reading-advantage.com/b/a7-1/<n>
+V12 | PASS | 0 | 3 of 3 live reads: 307 to /th/b/a7-1/<n>, then 200, title Primary Advantage
+V13 | PASS | 0 | delivered digest 80ef41bb39d54c7f26aecd70b1ff1003cae8f013698f4b9af9973c532fd2034c equals the manifest; the name holds no date; one interior file of this book; the cover keeps its bytes
+V14 | PASS (held) | - | no print order, no spend, no deploy, no database write, no dated delivery line
+V15 | PASS | 0 | 0 section-preface divs, 14 keep containers (1 per lesson), 14 of 14 step 3 header on the page of the hero and paragraph 1
+P21 | PASS | 0 | toc_pages [2, 3], tracker_page 4, toc_entries 14 of 14, entries_per_toc_page [12, 2], target_equals_start_page 14 of 14, lesson_starts_found 14 (book and delivered)
+
+== The numbers of the book ==
+pages 241; page size 594.96 x 808.08 pt (about 210 x 285 mm)
+table of contents on pages 2 and 3 (12 entries and 2 entries); tracker on page 4; lessons on pages 5 to 220; back matter 221 to 241 (glossary 221, answer key 224 to 226, spelling practice 227 to 240, certificate 241)
+lesson start pages 5, 21, 36, 52, 67, 83, 98, 113, 128, 144, 160, 175, 191, 206; each printed number equals its lesson start page (P21 14 of 14)
+book PDF digest b949b4b2a46b12c2ec9ef77aefb6cad7489d82cbda3915799eb2dfc205c770bd; html 3cf9f3dd, print b12a1006, local 3fff2115
+delivered file /home/daniebo/Desktop/print-ready/Primary-Advantage-Adventure-7.1_PDFX-1a.pdf, held, no date: 241 pages, 30,339,504 bytes, PDF 1.3, PDF/X-1a:2001, sha256 80ef41bb39d54c7f26aecd70b1ff1003cae8f013698f4b9af9973c532fd2034c
+14 lesson PDFs in ~/Desktop/print-ready/primary-v2-look/s9-adventure-7.1/lessons with 14 PDF/X-1a counterparts
+
+== Held delivery files, digest before and after this build ==
+Quest 5   before b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0 (227 pages)  after the same  UNCHANGED
+Quest 6.1 before e477f55d3c836acac1dbe8c41d4ef9216e41645d1a790a9e600db9a05e46a0fd (238 pages)  after the same  UNCHANGED
+Quest 6.2 before 8f806a32dce779101a622fed4e8011987d834098ceabdd8ed41b0de791020a14 (240 pages)  after the same  UNCHANGED
+Adventure 7.1 cover before 56a0135b06fbad3435c5ceacea8d816c8f1ab031e3fe0986bd8cc9edee602c7d (2026-12-12 11:59)  after the same  UNCHANGED
+Adventure 7.1 interior: absent before this build; after this build 80ef41bb (the new held file of this book)
+The mtimes of the three held files are 02:19, 03:41 and 08:36 (before this build). The role wrote no file of another book.
+Another Green role (Adventure 7.2) wrote its own interior at 09:33, during this role. It is not a file of this book and this role did not touch it.
+
+== Concurrency and the P8 head ==
+Other roles committed to this repository during this role (plan, judge, closeout, and the Adventure 7.2 Green). The manifest first read git_head 14dea5d1, then 092b1512, then 4a550a47; the role rewrote the manifest at the head of the last checks run, which reported same_head True and 0 tracked files edited in the P8 render scope.
+Check after the last run: git diff --name-only <commit A>..HEAD over the P8 scope (dashboard without its tests and without book-lessons.ts, content/primary/adventure-7.1, primary/adventure-7.1-a2) lists 0 files. The changed paths of the other roles are test files, the registry line, and measure/ files.
+The registry line rule of D-S9-3 reads the line of THIS book. The Adventure 7.2 line does not affect it.
+
+== Faults and notes ==
+1. The first checks run (09:13) failed with checks run 21, failures 6 (P6, P10, P11, P12, P17, P20): the pipeline `filter` stage had not run, so the filtered packages were absent. The role ran the `filter` stage (exit 0) and the checks again (exit 0). The numbers of the failed run stay in s9-adventure-7.1-gates/first-attempt-note.txt. The tools were not edited.
+2. The brief's pipeline command omits the `filter` stage but the checks need it. Recorded as fault 1, not as a tool defect.
+3. The manifest head moved three times because other roles commit in the same repository. The last run is at 4a550a47. The P8 scope holds 0 changes from any commit after commit A. This is a concurrency note, not a gate failure.
+4. M44 first ran as a no-op edit and exited 0. The corrected mutant fails S9-R10 (see the mutant record).
+5. The Thai-lines step finds 0 new lines. The 1 Thai node is the known template heading (Full Article Translation). The shared page of the phase covers this book (Handoff quest-6.2-thai-lines-2026-12-13). No page is written by this role.
+6. The file names hold the characters "!" and "?" from the lesson titles, as primary/quest-6.1-a1 does. listLessons sorts by display name and the two-digit prefix orders the 14 files.
+7. S9-V10 (the look judge) is not in this role. The judge reads ~/.cache/s9-adventure-7.1-look (241 pages, 8 contact sheets).
+8. No earlier recorded PROJECT_TESTS failure failed in the one full run. The exclude of storytime-unit2-sound-stage stays.
+
+== Files of this role ==
+Commit A (c98fbe81): primary/adventure-7.1-a2/project.json and the 14 lesson files (15 files, new); dashboard/lib/print/book-lessons.ts (one line).
+Commit B: this log; measure/runs/primary_v2_look_20261020/s9-adventure-7.1-manifest.txt; s9-adventure-7.1-page-map.tsv; s9-adventure-7.1-gates/ (the pipeline stage records, the 21 run-P files, the check records, assemble.txt, v09, v11, v12, v15, census and recheck records, green-mutants.txt, first-attempt-note.txt).
+Commit C: the plan evidence lines of S9.3 in measure/tracks/primary_v2_look_20261020/plan.md.
+No other file changed.
+
+== Thai count ==
+The script counts the characters U+0E00 to U+0E7F in every file of commit B and commit C and in the project file of commit A: the count is in the MEASURE_AGENT_RESULT block and in the reply.
