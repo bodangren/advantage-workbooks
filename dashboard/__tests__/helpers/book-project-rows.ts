@@ -65,16 +65,17 @@ export const S9_PRINT_BOOK_KEYS = S9_PROJECT_FOLDERS.map((folder) => folder.repl
 export const S6_CLOSE_KIT_SHA = 'ca3c598b22e197c51dde06a0880cf755e9fc4d07';
 
 /**
- * The kit files that the S9 fix round 1 may change (decision D-S9-5): the badge rules of the
- * chibi-quest look. Row S9-R11 checks that every other kit file keeps its bytes.
+ * The kit files that the S9 fix rounds may change (decisions D-S9-5 and D-S9-9): the badge
+ * rules and the table of contents rules of the chibi-quest look. Row S9-R11 checks that every
+ * other kit file keeps its bytes.
  */
-export const S9_FIX_ROUND_1_KIT_FILES = ['dashboard/lib/document-wrapper/chibi-quest-styles.ts'];
+export const S9_FIX_KIT_FILES = ['dashboard/lib/document-wrapper/chibi-quest-styles.ts'];
 
 /**
- * The badge line rule of row S9-R11: every line that the fix round 1 changes in a kit file
- * names a badge. A change to any other rule of the kit fails the row.
+ * The kit line rule of row S9-R11: every line that the fix rounds change in a kit file names
+ * a badge or the table of contents. A change to any other rule of the kit fails the row.
  */
-export const S9_FIX_ROUND_1_LINE = /badge/i;
+export const S9_FIX_LINE = /badge|\.section-toc|table of contents/i;
 
 /** The print kit paths that row S9-R11 guards (the six kit paths of S6 R11). */
 export const PRINT_KIT_PATHS = [
@@ -384,22 +385,24 @@ export function describeBookProject(config: BookConfig): void {
       }
     });
 
-    it('S9-R11: the print kit keeps its bytes, except the badge rules of the S9 fix round 1', () => {
+    it('S9-R11: the print kit keeps its bytes, except the badge and table of contents rules of the S9 fix rounds', () => {
       expect(() => git(['cat-file', '-e', `${S6_CLOSE_KIT_SHA}^{commit}`])).not.toThrow();
       for (const file of PRINT_KIT_FILES) {
         expect(fs.existsSync(path.join(REPO, file))).toBe(true);
       }
       const changed = lineList(git(['diff', '--name-only', S6_CLOSE_KIT_SHA, '--', ...PRINT_KIT_PATHS, ...PRINT_KIT_FILES]));
       for (const file of changed) {
-        expect(S9_FIX_ROUND_1_KIT_FILES).toContain(file);
+        expect(S9_FIX_KIT_FILES).toContain(file);
       }
-      for (const file of S9_FIX_ROUND_1_KIT_FILES) {
+      for (const file of S9_FIX_KIT_FILES) {
         const diff = git(['diff', '--unified=0', S6_CLOSE_KIT_SHA, '--', file]);
         const lines = diff
           .split('\n')
-          .filter((line) => (line.startsWith('+') || line.startsWith('-')) && !line.startsWith('+++') && !line.startsWith('---'));
+          .filter((line) => (line.startsWith('+') || line.startsWith('-')) && !line.startsWith('+++') && !line.startsWith('---'))
+          // A blank line is no rule change, so the row ignores it.
+          .filter((line) => line.slice(1).trim().length > 0);
         for (const line of lines) {
-          expect(S9_FIX_ROUND_1_LINE.test(line), `Kit line: ${line}`).toBe(true);
+          expect(S9_FIX_LINE.test(line), `Kit line: ${line}`).toBe(true);
         }
       }
     });
@@ -447,11 +450,12 @@ export function describeBookProject(config: BookConfig): void {
       expect(missing.length).toBe(0);
     });
 
-    it('S9-R15: the helper stays pinned to two commits and no uncommitted edit', () => {
+    it('S9-R15: the helper stays pinned to three commits and no uncommitted edit', () => {
       const commits = lineList(git(['log', '--format=%H', '--', HELPER_PATH]));
       // The first commit wrote the rows. The second commit updated rows R11 and R15 for the
-      // S9 fix round 1. No third commit may change the shared rows.
-      expect(commits.length, `Helper commits: ${commits.length}`).toBeLessThanOrEqual(2);
+      // S9 fix round 1. The third commit updated them for the S9 fix round 2. No fourth commit
+      // may change the shared rows.
+      expect(commits.length, `Helper commits: ${commits.length}`).toBeLessThanOrEqual(3);
       let exit = 0;
       try {
         execFileSync('git', ['diff', '--quiet', 'HEAD', '--', HELPER_PATH], { cwd: REPO });

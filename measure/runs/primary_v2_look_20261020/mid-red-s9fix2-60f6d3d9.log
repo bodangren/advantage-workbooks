@@ -1,0 +1,144 @@
+measure red log: primary_v2_look_20261020 phase S9 fix round 2 (the table of contents drops a lesson)
+
+run_id: 10775
+role: Red (mid-red role of the Measure workflow)
+track: primary_v2_look_20261020
+phase: S9 fix round 2
+task: S9.F2.1
+date: 2026-12-13
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: 60f6d3d900f3c4394252c10e91f799c3cf219a55 (the HEAD at the start of this role)
+files of this role:
+  dashboard/__tests__/chibi-quest-toc-fit.test.ts (new; rows R19 to R24 and R26)
+  dashboard/__tests__/helpers/book-project-rows.ts (rows S9-R11 and S9-R15; row R25)
+  measure/runs/primary_v2_look_20261020/mid-red-s9fix2-60f6d3d9.log (this file)
+No product file changed. The kit file dashboard/lib/document-wrapper/chibi-quest-styles.ts
+still holds the bytes of the role base. The Green role owns the next change of that file.
+
+Thai filter
+  The first command of this role was a Thai filter script. It read the 14 packages of
+  content/primary/quest-6.2 and wrote a filtered copy of each one. The proof line reads
+  THAI_PROOF: 0 Thai characters in 14 filtered output files. The script holds no Thai
+  literal; it uses the code range U+0E00 to U+0E7F.
+  The new test reads the three English fields of every package of the 11 books
+  (meta.title, meta.genre, meta.textType), stops when one of them holds a Thai character,
+  and prints counts and numbers only. No package text and no lesson text is printed.
+
+The Red run at the base
+  command: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/chibi-quest-toc-fit.test.ts
+  env: MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a
+  wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash
+    ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh, TMPDIR=/home/daniebo/.cache/tmp, CI=true
+  exit code: 1
+  Test Files  1 failed (1)
+  Tests  11 failed | 7 passed (18)
+  skipped: 0
+  duration: 111.52 s
+  The count matches the expected count of the strategy part.
+
+The rows and their result at the base
+  R19  RED   the rule .look-chibi-quest .section-toc is missing
+  R20  RED   the rule .look-chibi-quest .section-toc h2.section-header is missing
+  R21  RED   the rule .look-chibi-quest .section-toc ul.toc-list is missing
+  R22  RED   the cases quest-6.2, adventure-7.1, adventure-8.2, adventure-8.3,
+             adventure-9.1 and adventure-9.2 print fewer than 14 entries
+  R22  PASS  the cases quest-5, quest-6.1, adventure-7.2, adventure-8.1 and adventure-9.3
+  R23  RED   both cases; 0 rules of .look-chibi-quest .section-toc exist at the base
+  R24  PASS  the sha256 of the classic table of contents rules equals the constant
+  R26  PASS  the test file and this log hold 0 Thai characters
+  The failing set is the set that the strategy part names. No row was changed to fit the
+  result. The entries printed by the 6 failing cases are 13 of 14 for quest-6.2,
+  adventure-7.1, adventure-8.2, adventure-8.3 and adventure-9.2, and 12 of 14 for
+  adventure-9.1. The base defect is the defect of the look judge of run 10770.
+
+The renders of the live rows
+  R22 reads 22 renders (11 books, 2 scenarios each). R23 reads 4 renders (2 books, 2
+  variants each). The rows R19 to R21, R24 and R26 read text and read no page.
+
+The proof that the rows pass on a correct build (scratch, outside the repository)
+  The scratch copy lived at /home/daniebo/.cache/tmp/s9fix2-scratch (a copy of the
+  dashboard folder with a link to the node_modules folder, the 11 book folders of the
+  packages, and the golden record). The scratch held the fix block of the strategy part:
+    .look-chibi-quest .section-toc { line-height: 1.65; }
+    .look-chibi-quest .section-toc h2.section-header { margin-top: 0; margin-bottom: 16px; }
+    .look-chibi-quest .section-toc ul.toc-list { margin: 0; padding-bottom: 17mm; }
+  command: CI=true npx vitest run __tests__/chibi-quest-toc-fit.test.ts (in the scratch)
+  exit code: 0
+  Test Files  1 passed (1)
+  Tests  18 passed (18)
+  The scratch and the clone were deleted at the end of this role.
+
+The mutants M52 to M64 (the scratch with the fix block)
+  Each mutant ran in the scratch. Each file was restored at once and the sha256 of the
+  restored file equals the sha256 of the file before the mutant.
+  M52  the line-height of .look-chibi-quest .section-toc deleted    exit 1  R19 fails
+  M53  the line-height set to 1.85                                 exit 1  R19 fails
+  M54  the print line-height of the template set to 1.5            exit 1  R19 fails
+  M55  the heading margin-bottom set to 30px                       exit 1  R20 fails
+  M56  the list margin set to 16px                                 exit 1  R20 fails
+  M57  the heading margin-top set to 22px                          exit 1  R20 fails
+  M58  the padding-bottom of the list deleted                      exit 1  R21 fails
+  M59  the padding-bottom of the list set to 5mm                   exit 1  R21 fails
+  M60  the padding-bottom of the list set to 28mm                  exit 1  R21 fails
+  M61  the selector .section-toc renamed to .section-toc-x        exit 1  6 R22 cases fail
+  M62  the rule .look-chibi-quest .section-toc li.toc-item added  exit 1  both R23 cases fail
+  M63  the margin-bottom of li.toc-item of the classic print set to 14px
+                                                                      exit 1  R24 fails
+  M64  the padding-bottom of 17mm added to the classic ul.toc-list exit 1  R24 fails
+  Every mutant restored its files: the restore digest equals the digest before the mutant.
+
+The mutants M65 and M66 (row R25, the helper)
+  The clone at /home/daniebo/.cache/tmp/s9fix2-clone held the helper commit and the new
+  test file. Each mutant ran there and the files were restored with git checkout.
+  M65  the font-weight of .look-chibi-quest .lesson-title set to 600
+       exit 1, 2 failed: S9-R11 fails in quest-6.1-project.test.ts and in
+       quest-6.2-project.test.ts; restore clean, 0 dirty files
+  M66  one line of dashboard/lib/document-wrapper/styles.ts changed
+       exit 1, 2 failed: S9-R11 fails in quest-6.1-project.test.ts and in
+       quest-6.2-project.test.ts; restore clean, 0 dirty files
+  The reason of the failure of M65: the changed line of the kit file names neither a badge
+  nor the table of contents. The reason of the failure of M66: a second kit file differs.
+
+The proof that the helper change allows the fix (the clone with the fix block)
+  command: CI=true npx vitest run __tests__/quest-6.1-project.test.ts __tests__/quest-6.2-project.test.ts
+  env: MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a
+  exit code: 0
+  Test Files  2 passed (2)
+  Tests  32 passed (32)
+  The clone held the fix block of the strategy part and the helper of this role. The row
+  S9-R11 passes with the block, and the row S9-R15 passes with 3 commits of the helper.
+
+The lint and the type check of this role
+  command: npx eslint __tests__/chibi-quest-toc-fit.test.ts __tests__/helpers/book-project-rows.ts --no-error-on-unmatched-pattern
+  exit code: 0
+  command: npx tsc --noEmit
+  exit code: 0
+  Both commands ran under the heavy-run wrapper with TMPDIR=/home/daniebo/.cache/tmp.
+
+The helper change of this role (row R25)
+  Row S9-R11 of dashboard/__tests__/helpers/book-project-rows.ts now allows a changed line
+  of dashboard/lib/document-wrapper/chibi-quest-styles.ts when it matches
+  /badge|\.section-toc|table of contents/i. Every other kit file keeps its bytes. A blank
+  line is no rule change, so the row ignores a changed line that holds no text. Without
+  that rule the row would fail on the blank line that the Green role may add before the
+  fix block, and the Green role may not edit a test file.
+  Row S9-R15 now allows at most 3 commits of the helper and no uncommitted edit. The
+  helper has 3 commits after this role: the first wrote the rows, the second updated them
+  for the fix round 1, and the third updates them for the fix round 2.
+  The change touches no other expectation of the helper.
+
+The Red state that the Green role receives
+  The new file holds 11 failed tests and 7 passed tests at the role base. The Green role
+  adds the fix block to dashboard/lib/document-wrapper/chibi-quest-styles.ts. The Green
+  role edits no test file. The 6 failing R22 cases and the 2 failing R23 cases turn green
+  when the block is in the kit file, as the scratch proof shows.
+
+The note for the next roles
+  The delivery files stay held, with no date, no spend, and no deploy. The table of
+  contents of 9 of the 10 S9 books moves to two pages after the fix (decision D-S9-11).
+  The page count of Quest 6.2 moves from 239 to 240 pages. The page count is a
+  prediction; no row measures it.
+
+The commits of this role
+  One commit holds the three files above. Its id is recorded in the report of this role
+  to the orchestrator.
