@@ -1,0 +1,14 @@
+D-S9-15 fixtures of the check P20 (run_id 10806). Tool: proof-s5/checks-s6.py. Change: P20 matches the paragraph start through starts_on()/joined():
+a hyphen followed by white space is joined to the next word and each run of white space is one space, on BOTH the expected words and the page text.
+Only P20 uses the new function. P17 and V15 keep their old match. The old tool is git show HEAD (092b1512 tree, before this change).
+Scratch inputs are under /home/daniebo/.cache/tmp/d-s9-15/. Every run wrote its result file to a scratch gate folder (S6_GATES), never to a book gate folder. No held file was written.
+
+fixture                                                              old exit   new exit   expected
+(a) Adventure 7.2 book, P20 lessons 6 and 9 (hero pages 87, 132)      1          0          old 1, new 0 (14 of 14 same page)
+(b) synthetic page, hyphen break joined ("twenty-" / "seventh")       1          0          old 1, new 0
+(c) synthetic page, paragraph 1 absent from the hero page             1          1          both 1
+(d) Quest 5 book (read-only P20, 14 of 14 same page)                  0          0          unchanged
+(d) Quest 6.1 book (read-only P20, 14 of 14 same page)                0          0          unchanged
+(d) Quest 6.2 book (read-only P20, 14 of 14 same page)                0          0          unchanged
+(e) The old tool on the Adventure 7.2 input: exit 1, lessons 6 and 9 read paragraph1_page absent. The new tool on the same input: exit 0.
+(d) method: S6_BOOK=<book> S6_GATES=<scratch folder> python3 -I -B checks-s6.py --check P20, on the existing built book PDF and the existing filtered copies of that book.

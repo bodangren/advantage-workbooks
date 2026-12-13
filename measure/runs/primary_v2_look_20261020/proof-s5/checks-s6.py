@@ -80,6 +80,16 @@ def paragraph_start_n(number, words=6):
     return ' '.join(str(body).split()[:words])
 
 
+def joined(text):
+    """The text with a hyphen at a line break joined to the next word, and each run of white space as one space."""
+    return re.sub(r'\s+', ' ', re.sub(r'-\s+', '-', text))
+
+
+def starts_on(start, page_flat):
+    """True when the first words of a paragraph are on the page, even when a hyphen breaks the line inside them."""
+    return bool(start) and joined(start) in joined(page_flat)
+
+
 def sha(path):
     """The SHA-256 of a file."""
     return S5.sha256(path)
@@ -562,7 +572,7 @@ def check_p20():
         rows = lesson_images(number)
         hero = rows[0][0] if rows else 0
         start = paragraph_start_n(number)
-        with_start = [p for p in range(a, b + 1) if start and start in data['flat'][p - 1]]
+        with_start = [p for p in range(a, b + 1) if starts_on(start, data['flat'][p - 1])]
         same = hero > 0 and hero in with_start
         lines.append(f'P20 lesson {number}: hero_page {hero}, paragraph1_page {",".join(map(str, with_start)) or "absent"}, same_page {same}')
         ok = ok and same
