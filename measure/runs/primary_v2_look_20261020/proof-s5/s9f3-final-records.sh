@@ -21,6 +21,7 @@ esac
 
 export S6_BOOK=$BOOK
 export S6_WORK=primary-v2-look/s9f3-$BOOK
+export S6_LOOK=$HOME/.cache/s9f3-$BOOK-look
 export S6_GATES=s9f3-$BOOK-gates
 export S6_MANIFEST=s9f3-$BOOK-manifest.txt
 unset S6_DELIV
