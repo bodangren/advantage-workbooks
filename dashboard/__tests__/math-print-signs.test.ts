@@ -74,6 +74,7 @@ describe('Math print sign contract', () => {
   });
   it.each(fields)('S3 %s preserves all four signs', async (field) => {
     const el = await printed(field, forms.signs);
+    expect(el.textContent).toBe(`${forms.signs} ${field.id}-TARGET`);
     expect(el.textContent).toContain('÷');
     expect(el.textContent).toContain('×');
     expect(el.textContent).toContain('−');
@@ -171,8 +172,9 @@ describe('Math print sign contract', () => {
   });
   it('SC4 keeps fraction numerals at 14pt or larger', () => {
     const css = styles();
-    expect(css).toMatch(/\[data-frac-(?:num|den)\]/);
-    expect(css).not.toMatch(/\[data-frac-(?:num|den)\][^{]*\{[^}]*font-size:\s*(?:[0-9]|1[0-3])(?:pt|px)/i);
+    for (const part of ['num', 'den']) {
+      expect(css).toMatch(new RegExp(`\\[data-frac-${part}\\][^{]*\\{[^}]*font-size:\\s*(?:1[4-9]|[2-9][0-9])(?:pt|px)`, 'i'));
+    }
   });
   it('SC5 keeps the mixed number together on one baseline', () => {
     expect(styles()).toMatch(/\[data-mixed\][^{]*\{[^}]*white-space:\s*nowrap/i);
