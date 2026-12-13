@@ -146,12 +146,23 @@ measure_interphase_checks.py role-gate --role mid-red --track primary_v2_look_20
 eec618ea]" --baseline 69f2de690c0b49a09f0cf57d4e63c8cda1b1dbbf --log-file this log, with
 RED_TEST_COMMAND set to the command above. The output is appended below.
 
+== THE ROLE GATE OUTPUT (run after the push of fc8d4615)
+Command: measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/Workbooks --role
+mid-red --track primary_v2_look_20261020 --phase "Phase S9: Interiors of the other 10 Primary
+books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]" --baseline
+69f2de690c0b49a09f0cf57d4e63c8cda1b1dbbf --log-file this log, with RED_TEST_COMMAND set to the
+command above.
+Output:
+  INFO: no heavy-run wrapper found; running gate commands directly
+  PASS: mid-red gate passed
+Exit 0. The gate ran the RED command itself: exit 1 with only the three R41 rows failing.
+
 MEASURE_AGENT_RESULT
 role: red
 status: complete
 track: primary_v2_look_20261020
 phase: Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]
-commits: the four test files and this log land in one commit with the message 'measure(red): phase S9 task S9.F4 the tests of the Review A findings R-A1 to R-A4 (track_id: primary_v2_look_20261020)'; the sha is in the final reply of the role
+commits: fc8d46151bed13494ea2ec46475dcaeeb5d0c854 'measure(red): phase S9 task S9.F4 the tests of the Review A findings R-A1 to R-A4 (track_id: primary_v2_look_20261020)' (the four test files and this log); the second commit holds the gate record below
 tests_run: repository RED 42 tests, 3 failed (R41 missing, R41 0, R41 1), 39 passed, exit 1; scratch clone the same numbers; scratch correct build 43 passed of 43, exit 0; quest-6.1-project 16 passed, exit 0; eslint exit 0; tsc exit 0
 files_changed: dashboard/__tests__/helpers/book-project-rows.ts, dashboard/__tests__/s9-kit-guard.test.ts, dashboard/__tests__/chibi-quest-score-box.test.ts, dashboard/__tests__/chibi-quest-step3-group.test.ts, and this log
 plan_updates: none (the orchestrator owns the plan marker; task S9.F4 is [~] at the role base)
