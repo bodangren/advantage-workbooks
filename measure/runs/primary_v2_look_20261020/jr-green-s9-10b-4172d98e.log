@@ -1,0 +1,50 @@
+Green B, task S9.10 (Adventure 9.3), run_id 10832. Route claude-agent/sonnet#high.
+role_base_sha 4172d98ea4a0e45e1e7c0e305902cb21fafc10e5; phase_base_sha eec618ea9815510b2e292f2e5f3117a0301cc20a.
+Sanity (step 1 was done by Green A in 4172d98e): cd dashboard && CI=true npx vitest run __tests__/adventure-9.3-project.test.ts -> 16 passed of 16.
+Brief: mid-green-s9-3-brief.md with the substitutions of the orchestrator (a9-3, CEFR A2+, work folder primary-v2-look/s9-adventure-9.3).
+Driver table s6lib.py: the adventure-9.3 row exists (project adventure-9.3-a2, series Adventure, level 9.3, CEFR A2+, QR key a9-3). No driver file changed.
+Tool of P20: the final tool of commit 7199bbfe0ebe1b5c99e0b9406a7b05cb82b290ab (D-S9-17); the last commit of checks-s6.py is 7199bbfe and the working tree holds no change to it.
+
+Stage list: filter -> html v01 v02 v03 v04 v05 v06 v07 -> kit guard -> look inputs -> manifest, checks, v09, qr -> v15, census, v06-v13 recheck, v12 live.
+One build run; no rebuild; no change of a kit, template, test or tool.
+
+Stage table (exit codes):
+  filter 0 (THAI_PROOF 0 Thai characters in 14 filtered files), html 0, v01 0 (14 lessons, 256 pages), v02 0 (14 of 14 byte-equal to the committed project files),
+  v03 0, v04 0 (PDF/X-1a:2001, 256 pages, 7 fonts, "All checks pass"), v05 0, v06 0, v07 0 (commands 28, passed 28).
+Gate table:
+  kit guard                      exit 0   kit guard: PASS (1 rule with padding-bottom 17mm; 3 ToC rules)
+  look inputs                    make-s6-look.py 0, make-s6-thai-input.py 0, s9-blank-table.py 0
+  manifest                       exit 0   (git_head 4172d98e)
+  checks (s6-checks-run.sh)      checks run 21, failures 2; RESULT FAIL; the stages "checks (not P16)" and "assemble" exit 1
+  P1-P9, P11-P16, P18, P19, P21  exit 0
+  P10                            exit 0   14 of 14 chips ("Level 9", "CEFR A2+"); workbook_title_divs 14, exact 14; pdf title has the book name (book and delivered)
+  P17                            exit 1   FAIL lessons 10 and 13: step3_page 155 / 205, hero_page 156 / 206, same_page False (the other 12 lessons: True)
+  P20                            exit 1   FAIL lessons 10 and 13: hero_page 156 / 206, paragraph1_page 156 / 206 (the key occurs exactly once, on the hero page, at token index 1 after the token "1"), same_page False because the anchor "save this sentence 1" is split: "save this sentence" ends page 155 / 205 and "1" starts page 156 / 206. The other 12 lessons: True. Tool commit 7199bbfe.
+  P21                            exit 0   toc_pages [2, 3], tracker_page 4, toc_entries 14 of 14, entries_per_toc_page [12, 2], target_equals_start_page 14 of 14, lesson_starts_found 14 (book and delivered file)
+  V09 page map                   exit 0; 256 pages; table in s9-adventure-9.3-page-map.tsv
+  V11 QR                         exit 0; lessons 1, 8, 14 on pages 7, 122, 222; payloads https://primary.reading-advantage.com/b/a9-3/{1,8,14} equal to article_url, book and delivered file
+  V12 live                       exit 0; 3 reads, each first GET 307 to /th/b/a9-3/<n>, second GET 200 with title Primary Advantage
+  V15                            exit 1   0 prefaces; 14 keep containers; header_shares_page 12 of 14 (False for lessons 10 and 13, same cause as P17); RESULT FAIL
+  V05 census                     exit 0; 1 non-ASCII non-Thai character (U+2022), also in the Quest 5 book; new characters 0
+  V06 re-check                   exit 0; 14 lesson files, each A4, 0 Type 3, 0 not embedded, Answer Key on the last page; 14 pdfx1a counterparts
+  V13                            digest equal True; failures 0
+
+The cause of the three failures (P17, P20, V15), one fault: in lesson 10 (page 155) and lesson 13 (page 205) the step 3 header, the QR block and the marking key stand alone on a page
+(76.6 percent blank); the hero picture and paragraph 1 start on the next page (156, 206). The page text of 155 ends "= save this sentence"; page 156 starts "1" then "On Saturday, April twenty-fourth,".
+Page 206 starts "1" then "On Friday, May seventh, at nine". The keep container does not hold the step 3 header with the hero in these two lessons.
+I did not change the kit, a template, a test or a tool (decision D-S9-12 and the brief).
+
+Lesson ranges (book pages): 1:5-20, 2:21-37, 3:38-54, 4:55-71, 5:72-88, 6:89-104, 7:105-119, 8:120-135, 9:136-151, 10:152-168, 11:169-185, 12:186-201, 13:202-218, 14:219-235.
+Then Glossary, Answer Key, Spelling Practice, Certificate to page 256. ToC pages 2 and 3 (entries 12 and 2), tracker page 4, lessons from page 5, 256 pages.
+Delivered file: ~/Desktop/print-ready/Primary-Advantage-Adventure-9.3_PDFX-1a.pdf sha256 9daa88c0dce47a630a3686150d3c174e00479ace8713979b2d5fa39812eda0cc, 256 pages, 29729437 bytes, held, no date. It holds the fault above.
+Held files before and after: the 29 held files that existed before are unchanged (held-digests-before.txt, held-digests-after.txt; the only difference is the new line of the delivered file): Quest 5 b2f2f26d, Quest 6.1 e477f55d, Quest 6.2 8f806a32, Adventure 7.1 80ef41bb, 7.2 4fafce89, 8.1 b0131ee1, 8.2 0545324e, 8.3 bc8dc64d, 9.1 b964dd01, 9.2 35738dea, and the other main and cover files.
+
+Notes for the judge:
+  Pages over 35 percent blank: 93 of 256; worst page 3 (ToC page 2 of 2, 2 entries, 86.9 percent); worst lesson pages 155 (Lesson 10) and 205 (Lesson 13) at 76.6 percent, then page 224 (62.7 percent), 204 and 221 (62.5 percent). 13 pages of Spelling Practice are in the 93; 77 are lesson pages.
+  Start-page titles that wrap to two lines: 1 of 14: lesson 3 ("Four Steps to Melon with Cream", raster page 38 confirms the wrap inside the header box; the box holds both lines). The other 13 titles are on one line in the text layer of the 14 start pages.
+  Last question and score box stand alone on their page: 10 of 14 lessons (pages 13, 30, 47, 64, 97, 112, 161, 178, 211, 228; 61.4 percent blank, 9 text lines). Lessons 5, 8, 9 and 12 (pages 81, 128, 144, 194) hold more text on that page (12.2 percent blank).
+  Class S9.F3 (step box alone, from the page index and the blank table): step 4 Vocabulary Collection box alone on 7 pages (27, 44, 61, 78, 175, 191, 225; lessons 2, 3, 4, 5, 11, 12, 14; 53.8 percent blank, page 175 51.0); step 5 Deep Reading box alone on 4 pages (79, 126, 142, 192; lessons 5, 8, 9, 12; 36.7 percent blank). Total 11 pages. Pages 125 and 158 hold a step 4 box after the end of step 3 text (37.9 percent blank); I did not count them as alone.
+  Thai step: 353 unique text strings are not from a package; 1 has Thai and it is the translation heading; 0 other (counts only).
+Thai: the committed files hold 0 Thai characters (script count over the gate records, the manifest, the page map, and this log; see the end of the commit step).
+Faults: P17, P20 and V15 fail for lessons 10 and 13 (one cause, above). No flip of a plan marker. No print order, no spend, no deploy, no database write.
+RESULT: FAIL
