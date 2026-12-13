@@ -91,18 +91,35 @@ export const S9_HERO_ROW_SELECTORS = ['.look-chibi-quest .chibi-hero-row', '.loo
 export const S9_HERO_ROW_PROPERTIES = ['break-inside', 'page-break-inside'];
 
 /**
- * Whether the selector of a kit rule may change in the S9 fix rounds: a badge rule, a table
- * of contents rule, or a hero row rule (the last one is limited to its two break properties).
- * The test reads the selector, not the declarations text, so a word in a comment cannot let a
- * wrong rule pass.
- * @param selector The selector list of a kit rule.
- * @returns True when the selector is on the allowed list.
+ * Every kit selector that the S9 fix rounds 1 to 3 may change, as exact strings: the badge
+ * rules, the table of contents rules, and the two hero row rules of rule B-4. The last two are
+ * limited to their two break properties.
+ *
+ * Review A finding R-A4: a word test (`badge`, `.section-toc`) accepted unrelated selectors,
+ * for example `.look-chibi-quest .read-article-step:not(.badge)`, which can hide the article
+ * with `display: none`, and `.look-chibi-quest .section-toc-other`. The list is exact now.
+ */
+export const S9_ALLOWED_KIT_SELECTORS = [
+  '.look-chibi-quest .badge',
+  '.look-chibi-quest .level-badges',
+  '.look-chibi-quest .section-toc',
+  '.look-chibi-quest .section-toc h2.section-header',
+  '.look-chibi-quest .section-toc ul.toc-list',
+  '.look-chibi-quest .chibi-hero-row',
+  '.look-chibi-quest .chibi-hero-row .paragraph',
+];
+
+/**
+ * Whether the selector of a kit rule may change in the S9 fix rounds. Every part of a selector
+ * list must equal one allowed selector string. The test reads the selector, not the declarations
+ * text, so a word in a comment cannot let a wrong rule pass, and an extra class, a `:not()`, or
+ * a longer selector cannot reach the list through a partial match.
+ * @param selector The selector list of a kit rule (with its at-rule scope when it has one).
+ * @returns True when every part of the selector list is on the allowed list.
  */
 export function isAllowedKitSelector(selector: string): boolean {
   const parts = selector.split(',').map((part) => part.trim());
-  return parts.every(
-    (part) => /badge/.test(part) || part.includes('.section-toc') || S9_HERO_ROW_SELECTORS.includes(part),
-  );
+  return parts.length > 0 && parts.every((part) => S9_ALLOWED_KIT_SELECTORS.includes(part));
 }
 
 /** The print kit paths that row S9-R11 guards (the six kit paths of S6 R11). */
@@ -180,9 +197,11 @@ function lineList(text: string): string[] {
   return text.split('\n').filter((line) => line.length > 0);
 }
 
-/** One kit CSS rule, with its declarations by property. */
+/** One kit CSS rule, with its declarations by property and the at-rule blocks around it. */
 interface KitRule {
   selector: string;
+  /** The at-rule preludes around the rule, joined by a space and with a trailing space; empty at the root. */
+  scope: string;
   declarations: Map<string, string>;
 }
 
@@ -203,11 +222,14 @@ function kitCssText(source: string): string {
 }
 
 /**
- * The rules of a CSS text, without comments. A rule inside an at-rule block counts too.
+ * The rules of a CSS text, without comments. A rule inside an at-rule block counts too, and it
+ * keeps the at-rule preludes in its scope, so a rule moved into `@media screen` is a new rule
+ * and not the same rule (Review A finding R-B4).
  * @param css The CSS text.
+ * @param scope The at-rule preludes around the text; empty at the root.
  * @returns The rules in file order.
  */
-function kitRules(css: string): KitRule[] {
+function kitRules(css: string, scope = ''): KitRule[] {
   const text = css.replace(/\/\*[\s\S]*?\*\//g, '');
   const rules: KitRule[] = [];
   let index = 0;
@@ -224,7 +246,7 @@ function kitRules(css: string): KitRule[] {
     }
     const body = text.slice(open + 1, cursor - 1);
     if (prelude.startsWith('@')) {
-      rules.push(...kitRules(body));
+      rules.push(...kitRules(body, `${scope}${prelude} `));
     } else {
       const declarations = new Map<string, string>();
       for (const part of body.split(';')) {
@@ -234,7 +256,7 @@ function kitRules(css: string): KitRule[] {
         const value = part.slice(colon + 1).replace(/\s+/g, ' ').trim();
         if (property.length > 0) declarations.set(property, value);
       }
-      rules.push({ selector: prelude.replace(/\s+/g, ' '), declarations });
+      rules.push({ selector: prelude.replace(/\s+/g, ' '), scope, declarations });
     }
     index = cursor;
   }
@@ -242,18 +264,29 @@ function kitRules(css: string): KitRule[] {
 }
 
 /**
- * Compares two kit rule lists by rule and not by line.
+ * The count of rules of a kit CSS text, at-rules included.
+ * @param css The CSS text.
+ * @returns The count of rules.
+ */
+export function kitRuleCount(css: string): number {
+  return kitRules(css).length;
+}
+
+/**
+ * Compares two kit rule lists by rule and not by line. The identity of a rule is its at-rule
+ * scope and its selector, so a rule that moves into an at-rule is a removed rule and a new rule.
  * @param before The rules of the S6 close.
  * @param after The rules of the working tree.
- * @returns For each selector whose rules changed, the sorted list of changed properties. A rule
- *   that is new or removed lists every property it holds, so a new rule never hides.
+ * @returns For each rule identity whose rules changed, the sorted list of changed properties. A
+ *   rule that is new or removed lists every property it holds, so a new rule never hides.
  */
 function changedKitRules(before: KitRule[], after: KitRule[]): Map<string, string[]> {
   const changed = new Map<string, string[]>();
-  const selectors = new Set([...before, ...after].map((rule) => rule.selector));
+  const identity = (rule: KitRule) => `${rule.scope}${rule.selector}`;
+  const selectors = new Set([...before, ...after].map((rule) => identity(rule)));
   for (const selector of selectors) {
-    const oldRules = before.filter((rule) => rule.selector === selector);
-    const newRules = after.filter((rule) => rule.selector === selector);
+    const oldRules = before.filter((rule) => identity(rule) === selector);
+    const newRules = after.filter((rule) => identity(rule) === selector);
     const properties = new Set<string>();
     const count = Math.max(oldRules.length, newRules.length);
     for (let i = 0; i < count; i++) {
@@ -268,6 +301,18 @@ function changedKitRules(before: KitRule[], after: KitRule[]): Map<string, strin
     if (properties.size > 0) changed.set(selector, [...properties].sort());
   }
   return changed;
+}
+
+/**
+ * The changed rules between two kit CSS texts, by rule identity (the at-rule scope and the
+ * selector). The per-book row S9-R11 reads the two committed texts; the guard rows S9-R17 and
+ * S9-R18 read short synthetic texts.
+ * @param beforeCss The CSS text of the S6 close.
+ * @param afterCss The CSS text of the working tree.
+ * @returns For each changed rule identity, the sorted list of changed properties.
+ */
+export function changedKitCss(beforeCss: string, afterCss: string): Map<string, string[]> {
+  return changedKitRules(kitRules(beforeCss), kitRules(afterCss));
 }
 
 /** @param node A JSON value. @param out The collected strings. */
@@ -514,14 +559,15 @@ export function describeBookProject(config: BookConfig): void {
         expect(S9_FIX_KIT_FILES).toContain(file);
       }
       // The kit CSS compares by rule, not by line: a line regex cannot name a removed line such as
-      // `break-inside: avoid;`. A changed selector must be a badge rule, a table of contents rule,
-      // or a hero row rule, and a hero row rule may change its two break properties only.
-      const before = kitRules(kitCssText(git(['show', `${S6_CLOSE_KIT_SHA}:${KIT_CSS_FILE}`])));
-      const after = kitRules(kitCssText(fs.readFileSync(path.join(REPO, KIT_CSS_FILE), 'utf8')));
+      // `break-inside: avoid;`. A changed rule must hold only exact allowed selectors, and a hero
+      // row rule may change its two break properties only. The identity of a rule holds its at-rule
+      // scope, so a rule moved into `@media screen` counts as a change (findings R-A4 and R-B4).
+      const beforeCss = kitCssText(git(['show', `${S6_CLOSE_KIT_SHA}:${KIT_CSS_FILE}`]));
+      const afterCss = kitCssText(fs.readFileSync(path.join(REPO, KIT_CSS_FILE), 'utf8'));
       // A parse that finds no rule would pass every comparison, so the row needs a real rule count.
-      expect(before.length, 'kit rules at the S6 close').toBeGreaterThan(50);
-      expect(after.length, 'kit rules now').toBeGreaterThan(50);
-      for (const [selector, properties] of changedKitRules(before, after)) {
+      expect(kitRuleCount(beforeCss), 'kit rules at the S6 close').toBeGreaterThan(50);
+      expect(kitRuleCount(afterCss), 'kit rules now').toBeGreaterThan(50);
+      for (const [selector, properties] of changedKitCss(beforeCss, afterCss)) {
         expect(isAllowedKitSelector(selector), `Changed kit rule: ${selector}`).toBe(true);
         if (S9_HERO_ROW_SELECTORS.includes(selector)) {
           for (const property of properties) {
@@ -578,9 +624,11 @@ export function describeBookProject(config: BookConfig): void {
       const commits = lineList(git(['log', '--format=%H', '--', HELPER_PATH]));
       // The first commit wrote the rows. The second commit updated rows R11 and R15 for the
       // S9 fix round 1. The third commit updated them for the S9 fix round 2. The fourth commit
-      // updated them for the S9 fix round 3 (R11 compares the kit CSS by rule). No fifth commit
-      // may change the shared rows.
-      expect(commits.length, `Helper commits: ${commits.length}`).toBeLessThanOrEqual(4);
+      // updated them for the S9 fix round 3 (R11 compares the kit CSS by rule). The fifth commit
+      // updated them for the S9 fix round 4 (the Review A findings R-A4 and R-B4: an exact
+      // selector list and the at-rule scope in the identity of a rule). No sixth commit may
+      // change the shared rows.
+      expect(commits.length, `Helper commits: ${commits.length}`).toBeLessThanOrEqual(5);
       let exit = 0;
       try {
         execFileSync('git', ['diff', '--quiet', 'HEAD', '--', HELPER_PATH], { cwd: REPO });

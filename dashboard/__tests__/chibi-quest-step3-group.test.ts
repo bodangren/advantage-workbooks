@@ -28,8 +28,12 @@ const SCORE_BOX_TEST_FILE = 'dashboard/__tests__/chibi-quest-score-box.test.ts';
 const CLASSIC_PRINT_TEST_FILE = 'dashboard/__tests__/chibi-quest-classic-print.test.ts';
 /** The shared lesson fixture helper. Row R34 reads it. */
 const FIXTURE_FILE = 'dashboard/__tests__/helpers/chibi-lesson-fixture.ts';
-/** The Red run log of this role, relative to the repository root. Row R34 reads it. */
-const RED_LOG = 'measure/runs/primary_v2_look_20261020/mid-red-s9-f3-5b34a772.log';
+/** The folder of the Red logs of the S9 fix rounds, relative to the repository root. */
+const RED_LOG_FOLDER = 'measure/runs/primary_v2_look_20261020';
+/** The name prefix of the Red log of this round (fix round 4). Row R34 requires at least one. */
+const RED_LOG_PREFIX = 'mid-red-s9f4-';
+/** The files of this round that row R34 reads. Every one of them is required: no filter runs. */
+const REQUIRED_THAI_FREE_FILES = [TEST_FILE, SCORE_BOX_TEST_FILE, CLASSIC_PRINT_TEST_FILE, FIXTURE_FILE];
 
 const KEEP = '.look-chibi-quest .chibi-step3-keep';
 const HERO_ROW = '.look-chibi-quest .chibi-hero-row';
@@ -164,6 +168,29 @@ function baseKeepCss(css: string): string {
 }
 
 /**
+ * Reads every required file and fails when one is missing or holds a Thai character. No file is
+ * dropped: a filter turns a missing Red log into a smaller count that still passes (Review A
+ * finding R-A3).
+ * @param files The required files, relative to the repository root.
+ * @param read Read one file; it throws when the file is missing.
+ * @returns The count of files read.
+ */
+function assertFilesHoldNoThai(files: string[], read: (file: string) => string): number {
+  let count = 0;
+  for (const file of files) {
+    let text: string;
+    try {
+      text = read(file);
+    } catch {
+      throw new Error(`required file is missing or unreadable: ${file}`);
+    }
+    expect(countThai(text), `Thai characters in ${path.basename(file)}`).toBe(0);
+    count++;
+  }
+  return count;
+}
+
+/**
  * The count of break declarations (3 selectors, 2 properties each) that differ between two CSS texts.
  * @param left One CSS text.
  * @param right The other CSS text.
@@ -188,8 +215,12 @@ interface PageRead {
   heroPictures: number;
   /** The count of paragraph 1 fragments on the page. */
   paragraph1: number;
-  /** The count of marking keys on the page. */
-  keys: number;
+  /** True when the page holds the marking key item with the anchor text "save this sentence". */
+  anchorText: boolean;
+  /** The bottom of the anchor text item, in mm from the page top; null when the page holds none. */
+  anchorBottom: number | null;
+  /** The top of the paragraph number badge 1 of the hero row, in mm; null when the page holds none. */
+  numberTop: number | null;
   /** The count of paragraph number badges of the hero row that read 1. */
   numbers: number;
   /** The step numbers of the headers on the page. */
@@ -234,15 +265,22 @@ async function layOut(html: string): Promise<Layout> {
       return Array.from(document.querySelectorAll('.pagedjs_page')).map((pg) => {
         const box = pg.getBoundingClientRect();
         const count = (selector: string) => pg.querySelectorAll(selector).length;
-        const numbers = Array.from(pg.querySelectorAll('.chibi-hero-row .para-number')).filter(
+        // The anchor is the marking key text, not the legend wrapper (Review A finding R-A2).
+        const anchorItem = Array.from(pg.querySelectorAll('.marking-legend .legend-item')).find((e) =>
+          /save this sentence/.test(e.textContent ?? ''),
+        );
+        const numberOne = Array.from(pg.querySelectorAll('.chibi-hero-row .para-number')).find(
           (e) => (e.textContent ?? '').trim() === '1',
-        ).length;
+        );
+        const numbers = numberOne === undefined ? 0 : 1;
         return {
           n: Number(pg.getAttribute('data-page-number')),
           headers: count('.read-article-step .section-header'),
           heroPictures: count('.hero-img-box img'),
           paragraph1: count('.chibi-hero-row .paragraph'),
-          keys: count('.marking-legend'),
+          anchorText: anchorItem !== undefined,
+          anchorBottom: anchorItem === undefined ? null : mm(anchorItem.getBoundingClientRect().bottom - box.top),
+          numberTop: numberOne === undefined ? null : mm(numberOne.getBoundingClientRect().top - box.top),
           numbers,
           steps: Array.from(pg.querySelectorAll('section .section-header .section-icon')).map((e) => (e.textContent ?? '').trim()),
           sections: Array.from(pg.querySelectorAll('section')).map((s) => {
@@ -274,7 +312,8 @@ interface Step3Pages {
   header: number;
   hero: number;
   paragraph1: number;
-  key: number;
+  /** The page of the anchor text "save this sentence"; 0 when the anchor is missing. */
+  anchor: number;
   number: number;
   steps: number;
 }
@@ -291,11 +330,103 @@ function step3Pages(layout: Layout): Step3Pages {
     header: firstPage(layout, (p) => p.headers),
     hero: firstPage(layout, (p) => p.heroPictures),
     paragraph1: firstPage(layout, (p) => p.paragraph1),
-    key: firstPage(layout, (p) => p.keys),
+    anchor: firstPage(layout, (p) => (p.anchorText ? 1 : 0)),
     number: firstPage(layout, (p) => p.numbers),
     steps: steps.size,
   };
 }
+
+/**
+ * Fails when one required marker of the step 3 group is absent from a layout. A page read of 0
+ * means the marker is missing, so a row that only compares pages would pass with two absent
+ * markers (Review A finding R-A2).
+ * @param pages The step 3 pages of the layout.
+ * @param label The lesson or the fixture of the message.
+ */
+function assertMarkersPresent(pages: Step3Pages, label: string): void {
+  expect(pages.header, `${label}: page of the step 3 header`).toBeGreaterThan(0);
+  expect(pages.hero, `${label}: page of the hero picture`).toBeGreaterThan(0);
+  expect(pages.paragraph1, `${label}: page of paragraph 1`).toBeGreaterThan(0);
+  expect(pages.anchor, `${label}: page of the anchor text "save this sentence"`).toBeGreaterThan(0);
+  expect(pages.number, `${label}: page of the paragraph number 1`).toBeGreaterThan(0);
+}
+
+/**
+ * Fails when the step 3 header, the hero picture, paragraph 1, the anchor text and the paragraph
+ * number 1 do not stand on one page.
+ * @param pages The step 3 pages of the layout.
+ * @param label The lesson or the fixture of the message.
+ */
+function assertGroupOnOnePage(pages: Step3Pages, label: string): void {
+  assertMarkersPresent(pages, label);
+  expect(pages.hero, `${label}: the hero picture sits on the page of the step 3 header`).toBe(pages.header);
+  expect(pages.paragraph1, `${label}: paragraph 1 sits on the page of the step 3 header`).toBe(pages.header);
+  expect(pages.anchor, `${label}: the anchor text sits on the page of the step 3 header`).toBe(pages.header);
+  expect(pages.number, `${label}: the paragraph number 1 sits on the page of the step 3 header`).toBe(pages.header);
+}
+
+/**
+ * Fails when the anchor text "save this sentence" does not end above the paragraph number 1 on
+ * the page that holds both, read in mm from the page top.
+ * @param layout The layout.
+ * @param page The page that must hold both markers.
+ * @param label The lesson or the fixture of the message.
+ */
+function assertAnchorBeforeNumber(layout: Layout, page: number, label: string): void {
+  const found = layout.pages.find((candidate) => candidate.n === page);
+  expect(found, `${label}: the page ${page}`).toBeDefined();
+  if (found === undefined) return;
+  expect(found.anchorBottom, `${label}: the bottom of the anchor text on page ${page}`).not.toBeNull();
+  expect(found.numberTop, `${label}: the top of the paragraph number 1 on page ${page}`).not.toBeNull();
+  expect(found.anchorBottom ?? 0, `${label}: the anchor text ends above the paragraph number 1 on page ${page}`).toBeLessThanOrEqual(
+    found.numberTop ?? 0,
+  );
+}
+
+/**
+ * Fails when a lesson that fits the page does not keep the geometry of the base keep values, or
+ * when a required marker is absent from either layout (Review A finding R-A2: the row passed with
+ * no paragraph 1 in either layout).
+ * @param a The step 3 pages with the product CSS.
+ * @param b The step 3 pages with the base keep values.
+ * @param label The lesson or the fixture of the message.
+ */
+function assertFittingLayoutsEqual(a: Step3Pages, b: Step3Pages, label: string): void {
+  assertMarkersPresent(a, `${label}, product CSS`);
+  assertMarkersPresent(b, `${label}, base keep CSS`);
+  expect(a.header, `${label}: step 3 header page`).toBe(b.header);
+  expect(a.hero, `${label}: hero picture page`).toBe(b.hero);
+  expect(a.paragraph1, `${label}: paragraph 1 page`).toBe(b.paragraph1);
+  expect(a.anchor, `${label}: anchor text page`).toBe(b.anchor);
+  expect(a.number, `${label}: paragraph number 1 page`).toBe(b.number);
+  expect(a.header, `${label}: the step 3 header and the hero picture share the page`).toBe(a.hero);
+}
+
+/**
+ * One synthetic page for the negative fixtures. It holds the fields of a page read and no real
+ * geometry, so a fixture needs no layout.
+ * @param n The page number.
+ * @param values The fields to change.
+ * @returns The page.
+ */
+function syntheticPage(n: number, values: Partial<PageRead> = {}): PageRead {
+  return {
+    n,
+    headers: 1,
+    heroPictures: 1,
+    paragraph1: 1,
+    anchorText: true,
+    anchorBottom: 60,
+    numberTop: 70,
+    numbers: 1,
+    steps: ['3'],
+    sections: [],
+    ...values,
+  };
+}
+
+/** A synthetic step 3 group that stands on one page. */
+const ONE_PAGE: Step3Pages = { header: 7, hero: 7, paragraph1: 7, anchor: 7, number: 7, steps: 14 };
 
 /** The lessons of the live rows. */
 const TALL_LESSONS = [10, 13];
@@ -351,15 +482,11 @@ describe('chibi-quest step 3 group (S9 fix round 3, rule B-4)', () => {
       const pages = step3Pages(layout);
       console.log(
         `lesson ${n} steps_found ${pages.steps} step3_header_page ${pages.header} hero_page ${pages.hero} ` +
-          `paragraph1_page ${pages.paragraph1} anchor_page ${pages.key} number_page ${pages.number}`,
+          `paragraph1_page ${pages.paragraph1} anchor_page ${pages.anchor} number_page ${pages.number}`,
       );
       expect(pages.steps, `steps found in lesson ${n}`).toBeGreaterThanOrEqual(13);
-      expect(pages.header, 'step 3 header page').toBeGreaterThan(0);
-      expect(pages.hero, 'hero picture page').toBeGreaterThan(0);
-      expect(pages.paragraph1, 'paragraph 1 page').toBeGreaterThan(0);
-      expect(pages.hero, `hero page equals the header page in lesson ${n}`).toBe(pages.header);
-      expect(pages.paragraph1, `paragraph 1 page equals the header page in lesson ${n}`).toBe(pages.header);
-      expect(pages.number, `the paragraph number 1 sits on the page of the anchor in lesson ${n}`).toBe(pages.key);
+      assertGroupOnOnePage(pages, `lesson ${n}`);
+      assertAnchorBeforeNumber(layout, pages.header, `lesson ${n}`);
     },
     900_000,
   );
@@ -381,11 +508,11 @@ describe('chibi-quest step 3 group (S9 fix round 3, rule B-4)', () => {
       expect(product.pages.length, 'page count with the product CSS').toBe(base.pages.length);
       const a = step3Pages(product);
       const b = step3Pages(base);
-      console.log(`lesson ${n} pages ${product.pages.length} step3_header_page ${a.header} hero_page ${a.hero} paragraph1_page ${a.paragraph1}`);
-      expect(a.header, 'step 3 header page').toBe(b.header);
-      expect(a.hero, 'hero picture page').toBe(b.hero);
-      expect(a.paragraph1, 'paragraph 1 page').toBe(b.paragraph1);
-      expect(a.header, 'header page equals hero page').toBe(a.hero);
+      console.log(
+        `lesson ${n} pages ${product.pages.length} step3_header_page ${a.header} hero_page ${a.hero} ` +
+          `paragraph1_page ${a.paragraph1} anchor_page ${a.anchor} number_page ${a.number}`,
+      );
+      assertFittingLayoutsEqual(a, b, `lesson ${n}`);
       let compared = 0;
       for (let i = 0; i < product.pages.length; i++) {
         const left = product.pages[i].sections;
@@ -404,13 +531,73 @@ describe('chibi-quest step 3 group (S9 fix round 3, rule B-4)', () => {
   );
 
   it('R34: the test files, the fixture helper, and the Red log hold no Thai character', () => {
-    const files = [TEST_FILE, SCORE_BOX_TEST_FILE, CLASSIC_PRINT_TEST_FILE, FIXTURE_FILE, RED_LOG]
-      .map((file) => path.join(REPO, file))
-      .filter((file) => fs.existsSync(file));
-    console.log(`files_read ${files.length}`);
-    expect(files.length, 'files read').toBeGreaterThanOrEqual(3);
-    for (const file of files) {
-      expect(countThai(fs.readFileSync(file, 'utf8')), `Thai characters in ${path.basename(file)}`).toBe(0);
-    }
+    const read = (file: string) => fs.readFileSync(path.join(REPO, file), 'utf8');
+    const logs = fs
+      .readdirSync(path.join(REPO, RED_LOG_FOLDER))
+      .filter((name) => name.startsWith(RED_LOG_PREFIX) && name.endsWith('.log'))
+      .map((name) => `${RED_LOG_FOLDER}/${name}`);
+    expect(logs.length, `the Red log of this round (${RED_LOG_PREFIX}*.log)`).toBeGreaterThan(0);
+    const files = [...REQUIRED_THAI_FREE_FILES, ...logs];
+    const count = assertFilesHoldNoThai(files, read);
+    console.log(`files_read ${count} files_required ${files.length} logs ${logs.length}`);
+    expect(count, 'files read').toBe(files.length);
+  });
+
+  it('R34n: a missing Red log fails the row', () => {
+    const missing = `${RED_LOG_FOLDER}/${RED_LOG_PREFIX}00000000.log`;
+    const read = (file: string) => {
+      if (file === missing) throw new Error('the file is missing');
+      return 'a test file with English text only';
+    };
+    expect(() => assertFilesHoldNoThai([...REQUIRED_THAI_FREE_FILES, missing], read), 'a missing Red log').toThrow(
+      /mid-red-s9f4-00000000/,
+    );
+  });
+
+  it('R34t: a missing test file fails the row', () => {
+    const read = (file: string) => {
+      if (file === SCORE_BOX_TEST_FILE) throw new Error('the file is missing');
+      return 'a test file with English text only';
+    };
+    expect(() => assertFilesHoldNoThai(REQUIRED_THAI_FREE_FILES, read), 'a missing test file').toThrow(
+      /chibi-quest-score-box/,
+    );
+  });
+
+  describe('R32n and R33n: the layouts the rows must reject', () => {
+    it('R32n: a layout with a missing marker fails the group row', () => {
+      // Both markers absent: a row that only compares pages read 0 equals 0 and passed (finding R-A2).
+      const bothAbsent: Step3Pages = { header: 7, hero: 7, paragraph1: 7, anchor: 0, number: 0, steps: 14 };
+      expect(() => assertGroupOnOnePage(bothAbsent, 'synthetic')).toThrow();
+      expect(() => assertGroupOnOnePage({ ...bothAbsent, anchor: 7 }, 'synthetic')).toThrow();
+      expect(() => assertGroupOnOnePage({ ...bothAbsent, number: 7 }, 'synthetic')).toThrow();
+      expect(() => assertGroupOnOnePage({ ...bothAbsent, hero: 0 }, 'synthetic')).toThrow();
+      // A group that reads page 0 for every marker.
+      const noGroup: Step3Pages = { header: 0, hero: 0, paragraph1: 0, anchor: 0, number: 0, steps: 12 };
+      expect(() => assertGroupOnOnePage(noGroup, 'synthetic')).toThrow();
+      // The same group with every marker on page 7 passes.
+      expect(() => assertGroupOnOnePage(ONE_PAGE, 'synthetic')).not.toThrow();
+      console.log('r32n_fixtures 6');
+    });
+
+    it('R32o: a page whose anchor text ends below the paragraph number 1 fails the order check', () => {
+      const below: Layout = { pages: [syntheticPage(7, { anchorBottom: 90, numberTop: 40 })] };
+      expect(() => assertAnchorBeforeNumber(below, 7, 'synthetic')).toThrow();
+      expect(() => assertAnchorBeforeNumber({ pages: [syntheticPage(7)] }, 7, 'synthetic')).not.toThrow();
+      const absent: Layout = { pages: [syntheticPage(7, { anchorText: false, anchorBottom: null })] };
+      expect(() => assertAnchorBeforeNumber(absent, 7, 'synthetic')).toThrow();
+      // A page that the layout does not hold fails.
+      expect(() => assertAnchorBeforeNumber({ pages: [syntheticPage(7)] }, 8, 'synthetic')).toThrow();
+    });
+
+    it('R33n: a layout with no paragraph 1 fails the fitting row', () => {
+      const missing: Step3Pages = { ...ONE_PAGE, paragraph1: 0 };
+      expect(() => assertFittingLayoutsEqual(ONE_PAGE, missing, 'synthetic')).toThrow();
+      expect(() => assertFittingLayoutsEqual(missing, ONE_PAGE, 'synthetic')).toThrow();
+      expect(() => assertFittingLayoutsEqual(ONE_PAGE, ONE_PAGE, 'synthetic')).not.toThrow();
+      // A hero picture on another page fails too.
+      expect(() => assertFittingLayoutsEqual(ONE_PAGE, { ...ONE_PAGE, hero: 8 }, 'synthetic')).toThrow();
+      console.log('r33n_fixtures 4');
+    });
   });
 });

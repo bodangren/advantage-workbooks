@@ -53,6 +53,8 @@ const BOOKS = [
 const LIVE_LESSONS = [1, 7, 14];
 /** The counts of scored items of the label row R38. 5 is the count that must print as today. */
 const LABEL_COUNTS = [3, 4, 5, 6];
+/** The counts of scored items of the rows R41 and R43; `missing` is a lesson without the key. */
+const FEW_ITEM_CASES = ['missing', 0, 1, 2, 3, 4] as const;
 
 /** The score box as the lesson HTML prints it. */
 interface ScoreBoxRead {
@@ -130,6 +132,133 @@ function withScoredItems(lesson: WorkbookLesson, count: number): WorkbookLesson 
   if (questions.length === 0) throw new Error('the lesson holds no question');
   const items = Array.from({ length: count }, (_, i) => ({ ...questions[i % questions.length], number: i + 1 }));
   return { ...lesson, comprehension_questions: items };
+}
+
+/**
+ * A copy of a lesson without the scored items: the key is absent, as a lesson of an older package
+ * may be. The schema allows an empty list, and the renderer reads a missing list as 0.
+ * @param lesson A workbook lesson.
+ * @returns The lesson with no `comprehension_questions` key.
+ */
+function withoutScoredItems(lesson: WorkbookLesson): WorkbookLesson {
+  const copy: Record<string, unknown> = { ...lesson };
+  delete copy.comprehension_questions;
+  return copy as unknown as WorkbookLesson;
+}
+
+/** The printed assessment of one lesson: the score box and the rating labels. */
+interface AssessmentRead {
+  /** The text of `.score-label`, whitespace collapsed; empty when absent. */
+  label: string;
+  /** The text of `.score-divider`, whitespace collapsed; empty when absent. */
+  divider: string;
+  /** The non-empty `.perf-option` texts, whitespace collapsed. */
+  labels: string[];
+  /** The text of `.score-box`, whitespace collapsed; empty when absent. */
+  boxText: string;
+  /** The text of `.performance-check`, whitespace collapsed; empty when absent. */
+  stripText: string;
+  /** The whole lesson HTML, whitespace collapsed. */
+  html: string;
+}
+
+/**
+ * Reads the score box, the rating labels, and both texts of a lesson HTML. A missing element
+ * reads as an empty string or an empty list, so a row can assert that a lesson with no scored
+ * items prints no assessment at all.
+ * @param html A lesson fragment or a document.
+ * @returns The read values.
+ */
+function readAssessment(html: string): AssessmentRead {
+  const doc = new DOMParser().parseFromString(html.replace(/<style[\s\S]*?<\/style>/g, ''), 'text/html');
+  const text = (element: Element | null) => (element?.textContent ?? '').replace(/\s+/g, ' ').trim();
+  return {
+    label: text(doc.querySelector('.score-box .score-label')),
+    divider: text(doc.querySelector('.score-box .score-divider')),
+    labels: Array.from(doc.querySelectorAll('.performance-check .perf-option'))
+      .map((option) => text(option))
+      .filter((option) => option !== ''),
+    boxText: text(doc.querySelector('.score-box')),
+    stripText: text(doc.querySelector('.performance-check')),
+    html: html.replace(/\s+/g, ' '),
+  };
+}
+
+/**
+ * The count of question boxes of a lesson HTML: the printed scored items.
+ * @param html A lesson HTML.
+ * @returns The count of `.question-box` elements.
+ */
+function questionBoxes(html: string): number {
+  const doc = new DOMParser().parseFromString(html.replace(/<style[\s\S]*?<\/style>/g, ''), 'text/html');
+  return doc.querySelectorAll('.question-box').length;
+}
+
+/**
+ * The scores that one printed rating label covers. A check box label names one score; the review
+ * label names every score from 0 up to its number. A label whose range cannot be read gives null,
+ * so a row fails instead of passing on a label it does not understand.
+ * @param label The printed label, whitespace collapsed.
+ * @returns The covered scores, or null when the label has no readable range.
+ */
+function ratingScores(label: string): number[] | null {
+  const checkBox = /^(?:Excellent|Good) \((\d+)\/(\d+)\)$/.exec(label);
+  if (checkBox !== null) {
+    const got = Number(checkBox[1]);
+    const of = Number(checkBox[2]);
+    return got > of ? null : [got];
+  }
+  const review = /^Review needed \((\d+) or less\)$/.exec(label);
+  if (review !== null) return Array.from({ length: Number(review[1]) + 1 }, (_unused, score) => score);
+  return null;
+}
+
+/**
+ * Fails when the rating labels of a lesson with scored items do not state one band for each
+ * score. Every label names a range inside 0..total, the ranges do not overlap, and every score
+ * 0..total is covered exactly once.
+ *
+ * Review A finding R-A1: the Good band of a one-item lesson covers the same score as the review
+ * band. The label that cannot be reached is the one to omit; which of the two bands is omitted is
+ * the choice of the change, so this check asserts the property and not the strings.
+ * @param total The count of scored items, from 1.
+ * @param labels The printed rating labels.
+ */
+function assertRatingBands(total: number, labels: string[]): void {
+  expect(labels.length, 'rating labels of a lesson with scored items').toBeGreaterThan(0);
+  const holders = new Map<number, string[]>();
+  for (const label of labels) {
+    const scores = ratingScores(label);
+    expect(scores, `the label "${label}" states a score range`).not.toBeNull();
+    if (scores === null) continue;
+    for (const score of scores) {
+      expect(score, `the score of "${label}" lies in 0..${total}`).toBeGreaterThanOrEqual(0);
+      expect(score, `the score of "${label}" lies in 0..${total}`).toBeLessThanOrEqual(total);
+      holders.set(score, [...(holders.get(score) ?? []), label]);
+    }
+  }
+  for (let score = 0; score <= total; score++) {
+    const covering = holders.get(score) ?? [];
+    expect(covering, `score ${score} of 0..${total} is covered by exactly one rating label`).toHaveLength(1);
+  }
+}
+
+/**
+ * Fails when a lesson with no scored items prints an assessment: a score total, a rating label,
+ * or the words of one of the three labels.
+ * @param read The printed assessment of the lesson.
+ */
+function assertNoAssessment(read: AssessmentRead): void {
+  expect(read.labels, 'rating labels of a lesson with no scored items').toEqual([]);
+  expect(read.divider, 'score total of a lesson with no scored items').not.toMatch(/\d/);
+  // A bare slash is a broken total, so the box holds neither a digit nor a slash.
+  expect(read.boxText, 'score box text of a lesson with no scored items').not.toMatch(/[\d/]/);
+  expect(read.stripText, 'performance strip text of a lesson with no scored items').not.toMatch(
+    /Excellent|Review needed|Good/,
+  );
+  expect(read.html, 'a rating label of a lesson with no scored items').not.toMatch(
+    /Excellent \(\d|Review needed \(\d|Good \(\d/,
+  );
 }
 
 /**
@@ -260,5 +389,98 @@ describe('chibi-quest score box (S9 fix round 3, finding N11)', () => {
       const live = LIVE_LESSONS.map((n) => fixtureLesson('adventure-9.3', n));
       expect(live.every((fixture) => fixture.scoredItems === 4), 'the lessons of the live row hold 4 scored items').toBe(true);
     });
+  });
+
+  describe('R41: the chibi-quest ratings of a lesson with few scored items', () => {
+    it.each(FEW_ITEM_CASES.map((value) => [value] as const))(
+      'R41: a chibi-quest lesson with %s scored items prints one rating band for each score',
+      async (value) => {
+        const fixture = fixtureLesson('adventure-9.3', 1);
+        const lesson =
+          typeof value === 'number' ? withScoredItems(fixture.lesson, value) : withoutScoredItems(fixture.lesson);
+        const total = typeof value === 'number' ? value : 0;
+        const html = await renderMultipleLessons([lesson], chibiQuestRenderOptions(fixture, 'Adventure 9.3'));
+        const read = readAssessment(html);
+        console.log(
+          `N=${value} divider "${read.divider}" question_boxes ${questionBoxes(html)} labels ${read.labels.join(' | ')}`,
+        );
+        if (total === 0) {
+          // Review A finding R-A1: a lesson with no scored items prints no assessment at all.
+          expect(questionBoxes(html), 'question boxes of a lesson with no scored items').toBe(0);
+          assertNoAssessment(read);
+          return;
+        }
+        expect(questionBoxes(html), 'question boxes').toBe(total);
+        expect(read.divider, 'printed score total').toBe(`/ ${total}`);
+        assertRatingBands(total, read.labels);
+        if (total === 4) {
+          // The four-item page keeps the exact strings of today: the count of every lesson of the 11 books.
+          expect(read.label, 'score box label').toBe('MY SCORE:');
+          expect(read.labels, 'the rating labels of four scored items').toEqual([
+            'Excellent (4/4)',
+            'Good (3/4)',
+            'Review needed (2 or less)',
+          ]);
+        }
+      },
+      120_000,
+    );
+  });
+
+  describe('R42: the rating checker rejects the ratings of the base', () => {
+    it('R42: the checker rejects the overlapping ratings of 0 and 1 scored items', () => {
+      // The labels that the real renderer printed at the base 5b34a772 for a lesson with no items.
+      const baseZeroLabels = ['Excellent (0/0)', 'Good (0/0)', 'Review needed (0 or less)'];
+      const baseZero: AssessmentRead = {
+        label: 'MY SCORE:',
+        divider: '/ 0',
+        labels: baseZeroLabels,
+        boxText: 'MY SCORE: / 0',
+        stripText: baseZeroLabels.join(' '),
+        html: `MY SCORE: / 0 ${baseZeroLabels.join(' ')}`,
+      };
+      expect(() => assertNoAssessment(baseZero), 'the ratings of 0 items are rejected').toThrow();
+      // One scored item: today the score 0 earns both Good and Review needed.
+      expect(() => assertRatingBands(1, ['Excellent (1/1)', 'Good (0/1)', 'Review needed (0 or less)'])).toThrow();
+      // Two scored items with a review band one step too far: the score 1 is covered twice.
+      expect(() => assertRatingBands(2, ['Excellent (2/2)', 'Good (1/2)', 'Review needed (1 or less)'])).toThrow();
+      // A total whose low scores no label covers.
+      expect(() => assertRatingBands(4, ['Excellent (4/4)', 'Good (3/4)'])).toThrow();
+      // A band outside the total.
+      expect(() => assertRatingBands(1, ['Excellent (1/1)', 'Review needed (1 or less)'])).toThrow();
+      // The two targets of one scored item pass the same check: the change may omit either band.
+      expect(() => assertRatingBands(1, ['Excellent (1/1)', 'Review needed (0 or less)'])).not.toThrow();
+      expect(() => assertRatingBands(1, ['Excellent (1/1)', 'Good (0/1)'])).not.toThrow();
+      // The exact strings of the four-item page pass.
+      expect(() =>
+        assertRatingBands(4, ['Excellent (4/4)', 'Good (3/4)', 'Review needed (2 or less)']),
+      ).not.toThrow();
+      console.log('base_zero_labels 3 base_one_labels 3');
+    });
+  });
+
+  describe('R43: the classic print keeps its score box bytes for every count', () => {
+    it.each(FEW_ITEM_CASES.map((value) => [value] as const))(
+      'R43: the classic primary print of a lesson with %s scored items keeps the fixed scale',
+      async (value) => {
+        const fixture = fixtureLesson('adventure-9.3', 1);
+        const lesson =
+          typeof value === 'number' ? withScoredItems(fixture.lesson, value) : withoutScoredItems(fixture.lesson);
+        const html = await renderMultipleLessons([lesson], { type: 'primary' });
+        const explicit = await renderMultipleLessons([lesson], { type: 'primary', look: 'classic' });
+        const read = readAssessment(html);
+        console.log(`classic N=${value} divider "${read.divider}" labels ${read.labels.join(' | ')}`);
+        // The control row: the classic print keeps the fixed scale of the base for every count.
+        expect(read.divider, 'classic score box divider').toBe('/ 5');
+        expect(read.labels, 'classic performance labels').toEqual([
+          'Excellent (5/5)',
+          'Good (4/5)',
+          'Review needed (3 or less)',
+        ]);
+        // The classic branch and the explicit classic look print the same block.
+        expect(scoreBlock(html), 'the classic score block').toBe(scoreBlock(explicit));
+      },
+      120_000,
+    );
   });
 });

@@ -1,0 +1,160 @@
+mid-red S9 fix round 4 Red log (track primary_v2_look_20261020, run_id 10898)
+role_base_sha 69f2de690c0b49a09f0cf57d4e63c8cda1b1dbbf (git rev-parse HEAD at the start of this
+role run, commit 69f2de69 "measure(plan): S9.F4 the remediation of Review A of the fix round 3")
+phase_base_sha eec618ea9815510b2e292f2e5f3117a0301cc20a (resolves; the S9 phase base)
+fix3_base_sha 5b34a77222c84aec8b553869f7095ab28d6a91b3 (resolves; the base of the fix round 3)
+
+role: Red (mid-red) for task S9.F4: the remediation of the Review A findings R-A1 to R-A4 of the
+fix round 3 (review-a-s9fix3-79bf3645.json and review-a-s9fix3-duel-79bf3645.json).
+The phase string of the round is S9 (the value of the phase field of mid-red-s9-f3-5b34a772.log).
+
+FIRST ATTEMPT (worth knowing): the role started at 510b5398, where the plan held no [~] task, so
+measure-guard denied every write of dashboard/__tests__. The role wrote the four test files and ran
+every row in a scratch clone outside the repository, reported the block with the verified files,
+and stopped. The orchestrator then added and marked task S9.F4 [~] in plan.md (commit 69f2de69).
+This run copied the verified files into the repository and landed them. The scratch record (files,
+patch, apply scripts, mutant runner) is
+/tmp/claude-1001/-home-daniebo-Desktop-Workbooks/02117062-4fc6-406a-a8b2-d2afb8cd0c55/scratchpad/red-s9f4/.
+
+Files of the round (test files only; no product file, no template, no kit file, no plan, no
+strategy, no hash fixture, no proof tool):
+  dashboard/__tests__/helpers/book-project-rows.ts      (S9-R11 exact list, at-rule scope, S9-R15 limit 5)
+  dashboard/__tests__/s9-kit-guard.test.ts              (new; rows S9-R17 and S9-R18)
+  dashboard/__tests__/chibi-quest-score-box.test.ts     (rows R41, R42, R43)
+  dashboard/__tests__/chibi-quest-step3-group.test.ts   (rows R32, R33, R34 strengthened; R32n, R32o, R33n, R34n, R34t)
+
+== THE FOUR FINDINGS AND WHAT THE ROWS NOW REQUIRE
+R-A1 (product edge; Green fixes it): the chibi score box gives conflicting ratings for few items.
+  R41 renders a real Adventure 9.3 lesson through the real primary renderer and the real document
+  wrapper for N = missing, 0, 1, 2, 3 and 4 scored items (the key absent, then 0 to 4 items).
+    N = 0 or missing: no score total, no rating label, no "/ 0", and no "Excellent (", "Good (" or
+      "Review needed (" text left in the lesson.
+    N >= 1: the printed total is "/ N"; every label states a score range inside 0..N; the ranges do
+      not overlap; every score 0..N is covered exactly once. The check is a property, not a string
+      list, so the change may omit either band of a one-item lesson (R-A1: omit the label that
+      cannot be reached).
+    N = 4: the exact strings of today: "MY SCORE:", "/ 4", "Excellent (4/4)", "Good (3/4)",
+      "Review needed (2 or less)".
+  R42 is the negative fixture of the checker: it proves that the checker rejects the labels that
+  the base printed for 0 items and for 1 item, and that it accepts both targets of 1 item.
+  R43 is the control row: the classic primary print keeps "/ 5" and the three old labels for every
+  count, and the classic branch and an explicit classic look print the same score block. R39 (the
+  committed classic golden) and R30 (the classic print digest file) are unchanged.
+R-A2: the R32 callback passed with both markers absent, R33 passed with no paragraph, and R32
+  counted a legend wrapper. The page read now finds the anchor TEXT "save this sentence" inside
+  .marking-legend .legend-item (not the wrapper) and the paragraph number 1, with their mm
+  positions. R32 requires a positive page for the header, the hero picture, paragraph 1, the
+  anchor text and the number 1, all on one page, and the anchor text must end above the number 1 on
+  that page. R33 requires the same positive pages in both layouts before it compares them.
+  R32n, R32o and R33n are negative fixtures: a layout with both markers absent, a page whose anchor
+  ends below the number, a page without the anchor, and a layout with no paragraph 1 each throw on
+  the same assertion functions that the live rows call.
+R-A3: R34 dropped missing files before it checked the count. It now reads every required file (this
+  test, the score box test, the classic print test, the fixture helper, and every
+  measure/runs/primary_v2_look_20261020/mid-red-s9f4-*.log) with no filter, fails when one is
+  missing, and requires at least one log of this round. R34n (a missing log) and R34t (a missing
+  test file) call the same reader with a fake read that throws.
+R-A4: S9-R11 accepted any selector that held "badge" or ".section-toc". The allowed list is now
+  seven exact strings (the badge, level-badges, three section-toc and two hero row selectors that
+  the fix rounds 1 to 3 changed) and every part of a comma list must equal one entry. S9-R17 (a new
+  row in s9-kit-guard.test.ts) rejects the two selectors that the Review A accepted, a longer class
+  name, a longer selector, a :not(), another selector under body, and an at-rule scoped identity.
+  R-B4 of the duel review (the at-rule scope): the rule identity now holds the at-rule preludes, so
+  a rule moved into @media screen is a removed rule and a new rule. S9-R18 proves it on a synthetic
+  text, and the rule identity runs through the same isAllowedKitSelector list.
+  The helper commit limit of S9-R15 moves from 4 to 5, with the comment that names the fifth commit
+  (this round). The limit is not changed silently: it is in this log and in the handoff.
+
+== THE RED STATE (the repository, the product at the role base 69f2de69)
+RED_TEST_COMMAND (heavy-run, TMPDIR=/home/daniebo/.cache/tmp):
+  npx vitest run __tests__/chibi-quest-score-box.test.ts __tests__/chibi-quest-step3-group.test.ts __tests__/s9-kit-guard.test.ts
+Result: 3 failed | 39 passed (42 tests), Test Files 1 failed | 2 passed (3), exit 1.
+The 3 failures are the R-A1 rows and no other row fails:
+  R41 missing: labels Excellent (0/0) | Good (0/0) | Review needed (0 or less)
+  R41 0 items: the same three labels
+  R41 1 item:  score 0 of 0..1 is covered by exactly one rating label: expected 1, got 2
+Every other strengthened row is GREEN on the base product, as the dispatch expects: R32, R33, R34,
+R32n, R32o, R33n, R34n, R34t, S9-R17 and S9-R18 pass, and they fail only on the weak fixtures and
+the mutants below.
+Per-book row with the new helper at the base: quest-6.1-project.test.ts 16 passed of 16, exit 0
+(MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a), in the scratch clone after the
+helper commit; the repository run of that file follows the commit of this round.
+eslint of the four files in the repository: exit 0. npx tsc --noEmit through heavy-run: exit 0.
+
+== THE SCRATCH CORRECT BUILD (the behaviour that makes the rows pass)
+The correct build (outside the repository) sets score_total only when N > 0, score_good only when
+N > 1, score_review only when N > 0, and wraps the chibi assessment in {{#if score_total}} with
+{{#if score_good}} around the Good option; the classic branch prints the five-point scale as it
+does today. Result: 43 passed of 43 in the four files (the score box file, the step 3 group file,
+the guard file and chibi-quest-classic-print.test.ts), exit 0. The per-book file passes 16 of 16
+on the correct build too. The correct build changes only the two product files of the delivery; the
+fixture of section order hashes is Green's re-pin, as in the fix round 3.
+
+== MUTANT MAP (base of every mutant: the scratch correct build; each fails its named row)
+M85  the base product behaviour back (max() math and no zero suppression)  exit 1: R41 missing, R41 0, R41 1
+M86  the assessment suppressed for every N (not only for 0)              exit 1: R41 1, 2, 3, 4; R38 3, 4, 5, 6; R37 1, 7, 14
+M87  a one-item lesson keeps the Good band (score_good > 0 and the partial prints it)
+                                                                         exit 1: R41 1 only
+M88  the score box prints for every N, with a bare slash at 0            exit 1: R41 missing, R41 0
+M89  the classic print takes the chibi total                             exit 1: R43 x6; R39 primary x2
+M90  the marking legend below the hero row (the anchor after the number) exit 1: R32 lesson 10 and 13 (anchor page 8, header page 7)
+M91  the Red log of this round removed                                   exit 1: R34
+M92  the helper word test back (badge / .section-toc)                    exit 1: S9-R17 (first row)
+M93  an unrelated selector .look-chibi-quest .read-article-step:not(.badge) inside the kit CSS
+                                                                         exit 1: S9-R11 (quest-6.1 file)
+M94  the protected .look-chibi-quest .inline-img-box rule moved into @media screen
+                                                                         exit 1: S9-R11 (quest-6.1 file)
+The last two are the two false accepts of the Review A: the base helper accepted M93, and the base
+parser read M94 as zero changes. M73 to M84b of the fix round 3 are unchanged and still fail their
+rows (the rule B-4 rows read the same CSS).
+
+== ROW IDS OF THE ROUND
+R41 (6 cases), R42, R43 (6 cases): score box.
+R32 (2 lessons), R33 (4 lessons), R34, R32n, R32o, R33n, R34n, R34t: step 3 group.
+S9-R17 (2 rows), S9-R18 (2 rows): the kit guard.
+S9-R11 and S9-R15: changed in the shared helper (the 11 per-book files run them).
+
+== HANDOFF FOR GREEN (the exact behaviour of the score box)
+| N | Base (wrong for 0 and 1) | Required |
+|---|---|---|
+| missing | "/ 0", Excellent (0/0), Good (0/0), Review needed (0 or less) | no assessment: no total, no label, no "/ 0" |
+| 0 | the same as missing | the same: no assessment |
+| 1 | "/ 1", Excellent (1/1), Good (0/1), Review needed (0 or less) | "/ 1" plus two bands that cover 0 and 1 once each: either Excellent (1/1) + Review needed (0 or less), or Excellent (1/1) + Good (0/1) |
+| 2 | "/ 2", (2/2), (1/2), (0 or less) | unchanged |
+| 3 | "/ 3", (3/3), (2/3), (1 or less) | unchanged |
+| 4 | "/ 4", (4/4), (3/4), (2 or less) | unchanged, byte for byte |
+| classic, any N | "/ 5", (5/5), (4/5), (3 or less) | unchanged, byte for byte (R39 golden and R43) |
+Notes for Green:
+- The files of the change are dashboard/lib/template-renderer.ts (the three context fields) and
+  dashboard/templates/partials/primary/comprehension-check.html (the chibi branch). The kit CSS
+  must not change in this round.
+- The classic branch must keep its bytes: R39 pins the two digest sets, and R43 pins the strings
+  for every count.
+- The chibi HTML of a lesson with 4 items may change in whitespace only; if it changes at all, the
+  five chibi-quest keys of dashboard/__tests__/fixtures/section-order-hashes.json need a new pin
+  (the lesson of the fix round 3). The Red role does not pin them.
+- The helper commit limit is 5 now: no sixth commit of dashboard/__tests__/helpers/book-project-rows.ts.
+- Row R34 requires at least one measure/runs/primary_v2_look_20261020/mid-red-s9f4-*.log, so this
+  log is committed with the tests.
+- The task of this round also holds R-A5 (the proof tool s9f3-scorebox-check.py and its caller): it
+  is not a test file of this role, so the Red rows do not cover it. The review file names it.
+- This file holds 0 Thai characters, and so do the four test files (checked by code points).
+
+== THE ROLE GATE
+measure_interphase_checks.py role-gate --role mid-red --track primary_v2_look_20261020 --phase
+"Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha:
+eec618ea]" --baseline 69f2de690c0b49a09f0cf57d4e63c8cda1b1dbbf --log-file this log, with
+RED_TEST_COMMAND set to the command above. The output is appended below.
+
+MEASURE_AGENT_RESULT
+role: red
+status: complete
+track: primary_v2_look_20261020
+phase: Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]
+commits: the four test files and this log land in one commit with the message 'measure(red): phase S9 task S9.F4 the tests of the Review A findings R-A1 to R-A4 (track_id: primary_v2_look_20261020)'; the sha is in the final reply of the role
+tests_run: repository RED 42 tests, 3 failed (R41 missing, R41 0, R41 1), 39 passed, exit 1; scratch clone the same numbers; scratch correct build 43 passed of 43, exit 0; quest-6.1-project 16 passed, exit 0; eslint exit 0; tsc exit 0
+files_changed: dashboard/__tests__/helpers/book-project-rows.ts, dashboard/__tests__/s9-kit-guard.test.ts, dashboard/__tests__/chibi-quest-score-box.test.ts, dashboard/__tests__/chibi-quest-step3-group.test.ts, and this log
+plan_updates: none (the orchestrator owns the plan marker; task S9.F4 is [~] at the role base)
+known_failures: R41 missing, R41 0, R41 1 at the base (the intended Red); no other row fails
+handoff: Green fixes R-A1 in dashboard/lib/template-renderer.ts and dashboard/templates/partials/primary/comprehension-check.html (the table above) and R-A5 in the proof tool; S9-R15 allows 5 helper commits; R34 needs one mid-red-s9f4-*.log committed with the tests; M85 to M94 name the rows that catch a wrong fix; the scratch folder holds the correct build and the mutant runner.
+END_MEASURE_AGENT_RESULT
