@@ -39,7 +39,9 @@ for i in $(seq 1 "$TRIES"); do
     # The tree must be quiet: no uncommitted change under dashboard (a mutant of the Green role
     # lives there), and the last commit at least 3 minutes old (the Green role commits the kit
     # and the score box partial, and it can commit again after a test fix).
-    DIRTY=$(git -C $REPO status --porcelain -- dashboard | grep -c . || true)
+    # Only a tracked file counts as edited. An untracked scratch file under dashboard does not
+    # change the build, and the check P8 counts the tracked files only.
+    DIRTY=$(git -C $REPO status --porcelain -- dashboard | grep -v '^??' | grep -c . || true)
     LAST=$(git -C $REPO log -1 --format=%ct)
     AGE=$(( $(date +%s) - LAST ))
     NOW_PARTIAL=$(git -C $REPO rev-parse HEAD:$PARTIAL 2>/dev/null || echo none)
