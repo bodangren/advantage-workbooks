@@ -1,0 +1,83 @@
+measure green log: primary_v2_look_20261020 phase S9 Green A (Adventure 9.3, project and print book key)
+run_id: 10831
+role: Green A
+task: S9.10 (Adventure 9.3)
+role_base_sha: d612678a04303e6d143e53a4a575d5b052f372a7 (HEAD at start)
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Red model: deepseek/deepseek-flash (run 10830). Green route: claude-agent/sonnet. No coder subagent, no other role dispatched.
+Red commit inside phase_base_sha..HEAD: d612678a (the project tests).
+Test files (immutable, not edited): dashboard/__tests__/adventure-9.3-project.test.ts, dashboard/__tests__/helpers/book-project-rows.ts
+TMPDIR: /home/daniebo/.cache/tmp
+Wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+
+== Thai rule ==
+No test, lint, type-check, or mutant output held Thai text. The 14 lesson titles (English) were printed with 0 Thai characters each. The generated lesson files hold data copied from the packages by the generator.
+
+== Target Red command before the change (must fail) ==
+Run on the scratch clone at d612678a (no Green change): CI=true npx vitest run __tests__/adventure-9.3-project.test.ts, MEASURE_PHASE_BASE_SHA=eec618ea.
+Tests 12 failed | 4 passed (16); vitest exit 1 (the RED_EXIT=0 line in the scratch output is the exit of the grep/sed pipe inside a subshell, not of vitest). Failing rows: S9-R01 to S9-R09, S9-R13, S9-R14, S9-R16. Passing rows: S9-R10, S9-R11, S9-R12, S9-R15.
+
+== Generator (14 runs, each exit 0, one wrapper) ==
+cd dashboard && npx tsx scripts/build-workbook-json.ts ../content/primary/adventure-9.3/l<nn>.json --media-base '/api/files?root=content&path=' --out <scratch>/l<nn>.json
+Outputs went to /home/daniebo/.cache/tmp/s9-10-gen, outside the repository. A script asserted each article_url equals https://primary.reading-advantage.com/b/a9-3/<n> before the copy, then copied each to primary/adventure-9.3-a2/<nn>-<lesson_title> _workbook.json (the naming of primary/adventure-9.1-a2). COPIED=14. No generated file was edited by hand.
+Lesson titles: 01 Our Holiday Program, 02 Tom's Bike Wash, 03 Four Steps to Melon with Cream, 04 The Burnt Curry,
+05 May Asks Chef Lucy, 06 Water Day in the Square, 07 The Peacock and the Crane, 08 Hot Days, Safe Days,
+09 Alex Writes to Tom, 10 The Purse on the Bus, 11 The Man Who Built the Tram, 12 Music in the Park: Two Reviews,
+13 The M1 Classroom, 14 My Bag for Monday.
+Package meta: cefrLevel "A2+" in all 14 packages (one distinct value).
+
+== project.json (5 keys, the key set of primary/adventure-9.1-a2/project.json) ==
+seriesName Adventure, levelNumber "9.3" (string), cefrLevel "A2+" (from the packages), type primary, look chibi-quest. Written by hand. No other key.
+
+== Registry ==
+dashboard/lib/print/book-lessons.ts: exactly one line added after the adventure-9.2 line:
+    'adventure-9.3': { project: 'adventure-9.3-a2' },
+git diff --numstat: 1 insertion, 0 deletions.
+
+== GREEN_TEST_COMMAND ==
+MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a CI=true
+set -o pipefail; cd dashboard && npx vitest run __tests__/adventure-9.3-project.test.ts __tests__/adventure-9.1-project.test.ts __tests__/quest-6.2-project.test.ts __tests__/quest-5-project.test.ts __tests__/chibi-quest-toc-fit.test.ts __tests__/chibi-quest-badge-fit.test.ts
+Test Files 6 passed (6). Tests 80 passed (80). No skipped test. GREEN_EXIT=0 (PIPESTATUS[0]).
+The Adventure 9.3 file alone: 16 passed, 0 skipped (mutant baseline).
+
+== PROJECT_LINT ==
+cd dashboard && npx eslint lib/print/book-lessons.ts __tests__/adventure-9.3-project.test.ts __tests__/helpers/book-project-rows.ts --no-error-on-unmatched-pattern
+LINT_EXIT=0.
+
+== PROJECT_CHECKS ==
+HEAVY_PRIORITY=p1 heavy-run.sh -c 'npx tsc --noEmit' in dashboard/. TSC_EXIT=0.
+
+== Regression ==
+cd dashboard && MEASURE_PHASE_BASE_SHA=d23171ba npx vitest run __tests__/quest-5-fix-r1.test.ts
+REG_EXIT=0. Test Files 1 passed (1). Tests 12 passed (12).
+
+== Mutants ==
+Record: measure/runs/primary_v2_look_20261020/green-s9-10a-mutants-d612678a.txt
+10 of 10 runs exit 1 and fail their named row (M2 R02, M6 R03, M9 R05, M10 R06, M12 R08, M13 R09, M14 R10, M31 R13, M38 R11, M43 R09). Final full run on the restored copy: 16 passed.
+Known weakness: M44 not in the short set; S9-R10 (c) cannot see an edit of a file of an earlier S9 book. Not a fault of this Green.
+
+== Not in this step ==
+No book PDF, no PDF/X file, no lesson PDF, no network call, no database call, no spend. plan.md not edited (S9.10 stays [~]).
+
+== Files in the implementation commit ==
+primary/adventure-9.3-a2/project.json (new)
+primary/adventure-9.3-a2/<nn>-<lesson_title> _workbook.json (new, 14 files)
+dashboard/lib/print/book-lessons.ts (one line)
+measure/runs/primary_v2_look_20261020/green-s9-10a-mutants-d612678a.txt (new)
+measure/runs/primary_v2_look_20261020/jr-green-s9-10a-d612678a.log (new)
+
+MEASURE_AGENT_RESULT
+run_id: 10831
+role: measure-jr-green
+status: complete
+track: primary_v2_look_20261020
+phase: S9
+task: S9.10 (Adventure 9.3), Green A
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: d612678a04303e6d143e53a4a575d5b052f372a7
+tests_run: RED before change 12 failed | 4 passed; GREEN_TEST_COMMAND exit 0, 6 files, 80 tests passed, 0 skipped; PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; quest-5-fix-r1 with base d23171ba exit 0 (12 passed); 10 of 10 short-set mutants fail their named row
+files_changed: primary/adventure-9.3-a2/ (15 files, new); dashboard/lib/print/book-lessons.ts (one line); the mutant record and this log
+plan_updates: none (S9.10 marker [~] kept)
+known_failures: none in this step
+handoff: the build role (Green B) runs the book build and gates S9-V01 to S9-V15 for Adventure 9.3 with S6_BOOK=adventure-9.3; the look judge and Thai-lines step follow.
+END_MEASURE_AGENT_RESULT
