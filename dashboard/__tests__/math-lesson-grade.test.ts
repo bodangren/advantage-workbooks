@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { MathLessonSchema, ScienceLessonSchema, WorkbookLessonSchema } from '../lib/workbook-schema';
 import { checkMathPackage } from '../lib/math/checks';
+import { MathPackageSchema } from '../lib/math/package';
 import { renderMathDocument } from '../lib/math/render';
 import { buildMathLesson, buildMathPackage, makeSyntheticSnapshot } from './fixtures/math-fixtures';
 import { buildScienceLesson } from './fixtures/science-fixtures';
@@ -86,7 +87,10 @@ describe('Math lesson grade contract', () => {
 
   it('G7 passes Grade 4 to the document wrapper', async () => {
     wrapSpy.mockClear();
-    await renderMathDocument(packageAtGrade(4, 4) as never);
+    const parsed = MathPackageSchema.safeParse(packageAtGrade(4, 4));
+    expect(parsed.success).toBe(true);
+    if (!parsed.success) return;
+    await renderMathDocument(parsed.data);
     expect(wrapSpy).toHaveBeenCalled();
     expect(wrapSpy.mock.calls.at(-1)?.[2]).toMatchObject({ seriesLevel: 'Grade 4' });
   });
