@@ -1,0 +1,50 @@
+# Snapshot task of Phase 1, track math_p4_book1_20261213
+base_head: 76c288846f31bd71612d1d05e067fc71261fefea
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+release_id: math-th-primary-20261205-r01
+snapshot_write_exit: 0
+snapshot_write_labels: label ok; nodes 84; sha256_release 8fa824711c631c2c3ce6afe107bffa0324c8466f8ee65ec0bb2347cbc86aa1a1; result written
+release_verify_exit: 0
+release_verify_labels: sha256: ok; ids: ok; label_check: ok; result: ok; nodes_release 84; nodes_snapshot 84
+snapshot_nodes: 84
+snapshot_nodes_by_kind: standard 5; domain 1; content_group 15; skill 50; concept 13
+snapshot_sha256: 59f2ab5bf6c8a85573d38931a645fc5e6e9273c224c8f1a0350fb6557e34615e
+p3_snapshot_sha256: 59f2ab5bf6c8a85573d38931a645fc5e6e9273c224c8f1a0350fb6557e34615e
+sha256sum_exit: 0
+snapshot_equals_p3: yes
+snapshot_bytes: 11735
+p3_snapshot_bytes: 11735
+snapshot_in_repository: no
+snapshot_in_repository_probe: git status --porcelain lines with the folder: 0; git ls-files paths with the folder: 0
+tracked_snapshot_count_probe: git ls-files -- '*.snapshot.json' prints 2 (two reading-objectives files of other cards; neither is a release snapshot and neither is in the P4 folder)
+p4_indicator_count: not_asked (the SNAPSHOT_P4 row does not name it; the order pre-flight task records it)
+p4_folder_subfolders: package topics slots snapshot pdf
+p4_folder_outside_repository: yes
+log_copy_scan: not_applicable (no package)
+thai_grep_exit: 1 (no output, --cached, log staged)
+thai_grep_control_count: 1 (primary_template.html)
+handoff_thai_count: 0 (package, topics, slots: empty folders, grep exit 1)
+release_leak_clause1_exit: 1 (no output)
+release_leak_ls_files_content_math_content_internal: empty
+track_files: 8
+release_leak_pattern_a_exit: 1
+release_leak_pattern_b_exit: 1
+release_leak_pattern_c_exit: 0 (one file only: audit-scripts.log of an earlier task, 2 lines, token is the grammar word of the synthetic ids without the trailing dot; the staged log of this task has 0 hits; not fixed here, the file is not in this task)
+node_ids_loaded: 84
+real_id_hits: 0
+thai_in_log: 0
+node_ids_in_log: 0
+staged_paths_outside_task: 0
+tracked_snapshot_of_this_card: 0
+run_id: 11059
+route: claude-agent/sonnet#high
+
+MEASURE_AGENT_RESULT
+run_id: 11059
+role: green
+task: the P4 internal folder and the snapshot
+status: done
+snapshot_equals_p3: yes
+snapshot_in_repository: no
+log_copy_scan: not_applicable (no package)
+END_MEASURE_AGENT_RESULT
