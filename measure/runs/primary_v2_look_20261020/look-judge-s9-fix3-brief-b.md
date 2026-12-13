@@ -73,7 +73,13 @@ No print order, no spend, no deploy, no database write, no dated line. The inter
 
 ### Quest 6.2 (A1+)
 
-This section is filled after the rebuild of this book. Do not run this book until the section names the digest and the changed pages.
+- The delivered file: `~/Desktop/print-ready/Primary-Advantage-Quest-6.2_PDFX-1a.pdf`. Read its SHA-256 and compare it with the line `delivered book` of `measure/runs/primary_v2_look_20261020/s9f3-quest-6.2-manifest.txt`. If the two differ, stop and report. The digest at the start of this run is 80e756a20faa3090710e5700380bd4d77fd747e84497dba2cd3be16241b580f4 and the file holds 240 pages.
+- The Chrome book PDF (its text layer keeps the Thai tone marks): `~/Desktop/print-ready/primary-v2-look/s9f3-quest-6.2/quest-6.2-a1.pdf`.
+- The look folder of this build: `~/.cache/s9f3-quest-6.2-look` (240 page images at 80 dpi, the contact sheets in `sheets/`, the page index `page-index.tsv`, the page maps and `page-blank.tsv`). The folder `~/.cache/s9-quest-6.2-look` holds the page images of the previous build.
+- The 14 changed pages: 13, 28, 44, 59, 74, 90, 105, 120, 135, 150, 165, 181, 196, 212.
+- The previous run of this book: `look-judge-s9-quest-6.2-0deae60f.json` and `.log`. Its verdict is PASS, with 0 blocking findings and 240 pages looked at. Its notes N1 to N10 are the baseline. Its N1 names the 78 pages over 35 percent blank, its N2 names the 13 lessons whose last question and score box stand alone on a page, its N8 names the second table of contents page that holds 2 entries.
+- The gate records: `measure/runs/primary_v2_look_20261020/s9f3-quest-6.2-gates/`.
+- The table of contents of this book prints on two pages (pages 2 and 3, 12 entries and 2 entries).
 
 ### Adventure 7.1 (A2-)
 
