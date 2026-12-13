@@ -1,0 +1,74 @@
+STRATEGY LOG: science_p4_book1_20261213 (run_id 10991, route claude-agent/sonnet#xhigh)
+
+baseline_sha: e83bf1ce6a3db10255948e1d4c2bf22b22ecee28
+track_base_sha_probe: git rev-parse 0fea860b^ prints 9590363655038773b2216aa87a08941abab65f82 (equal to plan.md line 27)
+output: measure/tracks/science_p4_book1_20261213/test-strategy.md (the whole card: Phase 1, Phase 2, E1, E2, the dated checks, Phase 3)
+no_spec_or_plan_edit: yes (this role changed neither spec.md nor plan.md)
+
+WHAT THE FILE HOLDS
+- Section 1: facts, the probe record, risk of each phase, review applicability (A, B, UX browser, API, adversarial, content review), the gate environment.
+- Section 3: strategy additions S1 to S12 that close holes the plan leaves open. The orchestrator copies them into role briefs.
+- Section 4: fixtures and where they live (scratch folders outside the repository).
+- Section 5: Phase 1 gates. Decisions D1 to D8 of the audit scripts, the control tables, the stub proof, the snapshot, order and guard controls, and the label table of the verification tasks.
+- Section 6: the lesson gate, the PRINT_COMPILE labels with the swap control, the look check file contract, the content review contract, the lesson 1 hard stop, the stop rule and the dated check controls.
+- Section 7: Phase E. Commands, Red rows, mutants, proof protocol, commit order and guard state, evidence of each task, artifact tests against live tests.
+- Sections 8 to 18: the gates of Phase 2 and Phase 3, the guard map, the traceability table, the order of work, the review holes and risks, routes, the review pass, the phase_base_sha capture points, anti-pattern coverage, open questions, handoff.
+
+PROBES RUN BY THIS ROLE (read-only, at HEAD e83bf1ce)
+- THAI_GREP over the plan path list: exit 1, no output. Control on primary_template.html: count above 0.
+- RELEASE_LEAK_CHECK clause 1: exit 1. Control on the archived P3 lesson 1 spec: count above 0 (the plan holds no control for clause 1).
+- RELEASE_LEAK_CHECK clause 2 over the track and runs folders: exit 1, track_files above 0. Control on the archived spec: count above 0.
+- Product list diff since track_base_sha: 0 files. Schema commits since track_base_sha: 0. dashboard/ diff since 95903636: 0 files.
+- Science block cut: start marker 1, end marker 1, block lines above 0, equal sha256 at HEAD and at track_base_sha. The Math block starts after the Science block.
+- tech-debt.md and lessons-learned.md: both at the 50-line limit. Node id regex over them and tracks.md: no hit.
+- Partials: only collect-vocabulary prints no picture.
+- plan.md task lines equal metadata.json estimated_tasks.
+- measure/generate.sh and measure/generated do not exist (A10 not applicable).
+- git branch -r --contains 0fea860b lists origin/master (the track commits are already on the remote-tracking branch).
+- Not run: lint, tsc, full suite (the Phase 1 base task records them), any real package, snapshot, release, PDF or page image.
+
+CHECKS BEFORE THE COMMIT (python3 -I and grep)
+- thai_code_points_in_test_strategy: 0 (range U+0E00 to U+0E7F, so also U+0E01 to U+0E5B)
+- non_ascii_bytes_in_test_strategy: 0
+- node_id_regex_hits_in_test_strategy: 0
+- release_label_hits (the three patterns of RELEASE_LEAK_CHECK clause 1): 0
+- deferred_pm_hits: 0
+- table_column_consistency: 0 bad rows
+- prose_sentences_over_25_tokens: 0 after rewrite
+- see the final check block at the end of this log for the same checks on this log
+
+DEFECTS AND GAPS FOUND IN spec.md AND plan.md (this role did not edit them)
+D-1 plan.md:22: HEAVY_PREFLIGHT_WAIT_S=3000. The orchestrator rule is 5400. The strategy uses 5400.
+D-2 plan.md:14, spec.md:19, spec.md:106, spec.md:201 (no push) against the probe: origin/master already holds the track commits 0fea860b to e83bf1ce. Default: read the rule as no push of real data; the leak checks and the open publication task are the gate.
+D-3 plan.md:38 (EXCEPTION_GUARD) with spec.md:95 (the limit rule): no guard enforces that a recorded commit holds only product-list files. The guard intersects with the product list, so a Green commit that also edits an out-of-list file passes. Strategy S5 closes it.
+D-4 plan.md:38 check (2) says the net diff equals the union of the recorded files. spec.md:270 says the diff lists only recorded files (a subset). A recorded commit that a later recorded commit reverts breaks the equality. Strategy section 7.6 adds a subset label.
+D-5 plan.md:36 (NO_CODE_CHANGE_GUARD): the text says the recorded commits are those that git log lists. The record lists them. The wording is ambiguous.
+D-6 plan.md:100, plan.md:117, plan.md:130, plan.md:143, plan.md:181: the verification tasks have no Route line, yet they run real-data checks (topic check, SHAPE_AUDIT and INDICATOR_ORDER over the real folder, LOG_COPY_SCAN). Default: Claude route through ra-quota pick green with non-Claude families excluded.
+D-7 plan.md:49 with spec.md:163: DUPLICATE_AUDIT has no minimum length for duplicate_whole_values and no frame-eligible path list. A copied content sentence at the same path can pass as a fixed frame. Strategy decisions D4 and D5.
+D-8 plan.md:48, plan.md:50 with spec.md:144 and spec.md:146: the field classes for the imperative, choice and stem limits, the token rule, the sentence rule, the hint word count and the brief sentence count are not defined. Strategy decisions D1 to D3, D6, D7.
+D-9 plan.md:34 (THAI_GREP handoff part): the pass text every count is 0 passes on a missing or empty folder. Strategy adds a file count equal to the find count, above 0 after lesson 1.
+D-10 plan.md:35 (RELEASE_LEAK_CHECK): clause 1 has no control. The node id check does not cover measure/tech-debt.md, measure/lessons-learned.md, measure/tracks.md or the exception test files. Strategy adds the controls and the wider scope. The probe shows no hit now.
+D-11 plan.md:37 (SCHEMA_DIFF_GUARD): no check that the start and end markers each occur once and that the block is not empty, so two empty blocks compare equal. Strategy adds the block rule and schema_block_missing.
+D-12 plan.md:47 (LOOK_CHECK) with spec.md:184: the look check file has no pdf_sha256 and no reviewer id label, so a fresh and independent verdict cannot be checked by a command. Strategy S1 and S2.
+D-13 plan.md:97 (audit scripts task): the order mode loads packages through the strict schema, so the control packages must be schema-valid Science packages. The Math twin used minimal packages. Strategy S9 and section 4.
+D-14 plan.md:51 with spec.md:213 (LOG_COPY_SCAN): a short field of 2 or more words matches anywhere. A 2-word value such as a common phrase can match ordinary prose in spec.md, plan.md and the strategy, and the rescan at lesson 1 then fails. Risk R in strategy section 12.2, default: the role rewrites the line and records prose_hits_rewritten.
+D-15 plan.md:60: the never-stage list omits dashboard/l7-counts-pre.out, dashboard/l8-counts-pre.out, their .raw files and measure/runs/math_p4_book1_20261213/, which are untracked now. Explicit-path staging covers it. Low.
+D-16 plan.md:178 with spec.md:281: both memory files sit at exactly 50 lines and the Math card edits the same files. The memory task must merge rows first. Strategy S7.
+
+OPEN QUESTIONS AND DEFAULTS
+Q1 The push. Default: push only the measure/ strategy commit (labels and counts, no real data) as the orchestrator ordered, after the checks pass.
+Q2 to Q8: see strategy section 17 (decisions D1 to D8, whole value threshold, frame paths, early look at lesson 1, guards.sh, lint rule, wait value).
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+run_id: 10991
+track: science_p4_book1_20261213
+phase: track setup
+commits: see git log (the commit titled measure(strategy): the test strategy of the Science P4 Book 1 card (track_id: science_p4_book1_20261213))
+tests_run: none (this role writes no code and no test). Read-only probes of the guards at HEAD e83bf1ce are listed above.
+files_changed: measure/tracks/science_p4_book1_20261213/test-strategy.md, measure/runs/science_p4_book1_20261213/strategy-e83bf1ce.log
+plan_updates: none. This role did not edit spec.md or plan.md. The defects D-1 to D-16 above are for the orchestrator.
+known_failures: none in this role. Open items: D-2 (the push rule against the remote state) and D-14 (the scan false-positive risk).
+handoff: The file test-strategy.md covers the whole card. The orchestrator must capture the Phase 1 phase_base_sha with git rev-parse HEAD right after the last strategy commit of this role lands, and after any rebase that the push needs, with no other commit between. The role base e83bf1ce predates the strategy and is not a phase base. Copy S1 to S12 of section 3 into the briefs of the roles that run those gates. Give the audit scripts role decisions D1 to D8 and the control tables of section 5.3. Facts changed (company-facing): none
+END_MEASURE_AGENT_RESULT
