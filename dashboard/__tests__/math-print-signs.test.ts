@@ -42,10 +42,11 @@ function doc(html: string): Document {
 async function printed(field: Field, text: string, grade = 4): Promise<Element> {
   const lesson = structuredClone(buildMathLesson()) as Record<string, any>;
   lesson.grade = grade;
-  setField(lesson, field, text);
+  const marker = `${field.id}-TARGET`;
+  setField(lesson, field, `${text} ${marker}`);
   const rendered = doc(await renderMathLesson(lesson as never));
   const target = Array.from(rendered.querySelectorAll('.bl-en')).find((node) =>
-    node.textContent === text,
+    node.textContent?.includes(marker),
   );
   if (!target) throw new Error(`${field.id} did not render`);
   return target;
@@ -112,10 +113,10 @@ describe('Math print sign contract', () => {
   it('S9 leaves Thai-side slot text untouched', async () => {
     const lesson = structuredClone(buildMathLesson()) as Record<string, any>;
     lesson.grade = 4;
-    setField(lesson, fields[0], '1/2');
+    setField(lesson, fields[0], '1/2 V1-TARGET');
     const rendered = doc(await renderMathLesson(lesson as never));
     const th = Array.from(rendered.querySelectorAll('.bl')).find((box) =>
-      box.querySelector('.bl-en')?.textContent === '1/2',
+      box.querySelector('.bl-en')?.textContent?.includes('V1-TARGET'),
     )?.querySelector('.bl-th');
     expect(th?.textContent).toBe('[TH: warm prompt]');
     expect(th?.querySelector('[data-frac], [data-mixed]')).toBeNull();
