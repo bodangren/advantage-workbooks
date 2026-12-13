@@ -160,7 +160,7 @@ describe('Math print sign contract', () => {
     expect(styles()).toMatch(/\[data-mixed\]/);
   });
   it('SC2 draws a visible rule between fraction parts', () => {
-    expect(styles()).toMatch(/border-(top|bottom):\s*(?!0(?:px|pt|em))[\d.]+(?:px|pt|em)\s+solid\s+#[\da-f]{3,8}/i);
+    expect(styles()).toMatch(/\[data-frac-(?:num|den)\][^{]*\{[^}]*border-(?:top|bottom):\s*(?!0(?:px|pt|em))[\d.]+(?:px|pt|em)\s+solid\s+#[\da-f]{3,8}/i);
   });
   it('SC3 stacks the fraction parts', () => {
     expect(styles()).toMatch(/\[data-frac\][^{]*\{[^}]*display:\s*(?:inline-flex|inline-block)/i);
