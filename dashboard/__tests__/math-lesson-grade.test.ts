@@ -42,6 +42,18 @@ function row(report: Report, id: string): string | undefined {
   return report.checks.find((check) => check.id === id)?.status;
 }
 
+function issuePaths(error: { issues: Array<Record<string, unknown>> }): string[] {
+  return error.issues.flatMap((issue) => {
+    const paths = Array.isArray(issue['errors'])
+      ? (issue['errors'] as Array<Array<Record<string, unknown>>>).flatMap((errors) =>
+          issuePaths({ issues: errors }),
+        )
+      : [];
+    const path = Array.isArray(issue['path']) ? [issue['path'].map(String).join('.')] : [];
+    return [...path, ...paths];
+  });
+}
+
 describe('Math lesson grade contract', () => {
   it('G1 accepts a grade 4 Math lesson', () => {
     expect(MathLessonSchema.safeParse(lessonAtGrade(4)).success).toBe(true);
@@ -57,7 +69,7 @@ describe('Math lesson grade contract', () => {
       if (grade === undefined) delete lesson['grade'];
       const result = MathLessonSchema.safeParse(lesson);
       expect(result.success).toBe(false);
-      if (!result.success) expect(result.error.issues.some((issue) => issue.path.join('.') === 'grade')).toBe(true);
+      if (!result.success) expect(issuePaths(result.error).some((path) => path === 'grade')).toBe(true);
     },
   );
 
