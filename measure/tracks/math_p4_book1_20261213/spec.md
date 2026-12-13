@@ -1,6 +1,6 @@
 # Track: Math Advantage P4 Book 1, lessons 1 to 14, in English with the Thai slots marked
 
-Author model: claude-agent/sonnet#xhigh (run_id 10975). Track setup 2026-12-13.
+Author model: claude-agent/sonnet#xhigh (run_id 10975). Track setup 2026-12-13. Revised 2026-12-14 after the spec review of 0fea860b (run_id 10982).
 
 Source: PM card of 2026-12-13 23:40. The PM names the card `math_p4_book1_20261213`. The card is funded under the capacity outcome `workbooks-print` (F3).
 
@@ -16,8 +16,10 @@ The strategy names Math P3 Book 1 and P4 Book 1, demo-ready by the freeze 2027-0
 
 The Math renderer already prints the v2 look (F9). The fact finding of this setup found two code changes that the P4 lessons need:
 
-1. **The grade pin.** The Math lesson schema pins the grade to the literal 3 (F6). A grade 4 package fails the schema row of the checker. The plan holds a Red round and a Green round for one line.
-2. **The print of fractions and signs.** Three open Major print defects of the P3 card meet the content of the P4 rows (F17, F18). Four of the first 14 P4 rows name fractions or mixed numbers, two name decimals, and three name multiplication or division. The lesson learned of the P3 card says: check the type contract of the renderer before lesson 1, because a renderer change after the lessons forces a full reprint. The plan therefore holds a sign probe in Phase 1, and a Red round and a Green round that run only when the probe records a need. This is the one point where this card differs from the PM wording "no renderer change". The reason and the default are in the open questions.
+1. **The grade pin.** The Math lesson schema pins the grade to the literal 3 (F6). A grade 4 package fails the schema row of the checker. The plan holds a Red round and a Green round for it.
+2. **The print of fractions and signs.** Three open Major print defects of the P3 card meet the content of the P4 rows (F17, F18). The setup probe found four rows that name fractions or mixed numbers, two that name decimals, and three that name multiplication or division. The lesson learned of the P3 card says: check the type contract of the renderer before lesson 1, because a renderer change after the lessons forces a full reprint. Section (b) fixes one input form for each class. The plan holds a sign probe in Phase 1, and a Red round and a Green round that run only when the probe records a need. This is the one point where this card differs from the PM wording "no renderer change". The reason and the default are in the open questions.
+
+**The controlled exception.** The product files stay at the immutable base `track_base_sha`. The planned changes are the grade pin and, when the probe asks for it, the sign round, both in Phase 1. A later blocking print defect opens Phase E, a conditional phase (section "The controlled exception"). No other product file changes.
 
 The English text is written here. The Thai is not. Every Thai field keeps a `[TH: <hint>]` slot marker, exactly as in P3. Daniel checks the Thai later through his own gate. The English lessons do not wait for it.
 
@@ -25,7 +27,7 @@ The real packages, the topic list, the ordered indicator list, the slot lists, t
 
 ## Facts and sources
 
-Each fact has a path and a line. Paths that start with `../` are read-only sources in another repository. Nothing in this track writes there. Every fact was probed on 2026-12-13 at HEAD `95903636` of this repository and at HEAD `8c9a2cc` of the Mastery repository. A count in this table comes from a probe of the named file. It is evidence of the setup day, not a gate value. The pre-flight task counts again and its log is the record.
+Each fact has a path and a line. Paths that start with `../` are read-only sources in another repository. Nothing in this track writes there. Every fact was probed on 2026-12-13 at HEAD `95903636` of this repository and at HEAD `8c9a2cc` of the Mastery repository. A source that names a probe is a read-only command of the setup day: a listing, a hash, or a count of JSON keys. The record of the same value in this run is the log of the pre-flight task. The release folders are immutable by their sha256 values (F13), so a count of the release is stable. A count of tests, lint problems or checker rows is volatile, so this table holds none.
 
 | Id | Fact | Source |
 |---|---|---|
@@ -34,25 +36,25 @@ Each fact has a path and a line. Paths that start with `../` are read-only sourc
 | F3 | The capacity outcome `workbooks-print` lists `science_p4_book1_20261213` and `math_p4_book1_20261213` among its tracks. Its `due` is null. | `../advantage-pr/measure/portfolio.json:51-62` (tracks at `:54-60`) |
 | F4 | The P3 Math cards are finished except for publication. The board entry holds the status: final acceptance passed, the archive waits for Task R2hqbW5pYmI1YUxKRU52Sw. | `measure/tracks.md:143-146` |
 | F5 | The Math lesson shape has 12 step ids in a fixed order, from `warm-up` to `lesson-reflection`, each with one fixed kind. The table of the shape is in the section "The Math lesson shape". | `dashboard/lib/workbook-schema.ts:443-472`; `measure/archive/math_p3_b1_lesson1_20261205/spec.md:62-76` |
-| F6 | The Math lesson schema pins the grade to the literal 3. The Science lesson schema takes `z.number().int().min(1).max(6)`, and the Math package meta takes the same range. The Math package schema holds the lesson schema, so a package with `lesson.grade` 4 fails the `schema` row. No Math lesson test row pins the grade. This was read in the code at setup, not run. | `dashboard/lib/workbook-schema.ts:646` (Math), `:407` (Science); `dashboard/lib/math/package.ts:44`, `:52`; `dashboard/__tests__/math-lesson-schema.test.ts` (no row names the grade) |
-| F7 | The Math checker has 25 rows in a fixed order: 15 rows can fail and 10 style rows only warn. The row `meta-agree` compares `indicator`, `lesson_number` and `grade` of the meta with the lesson. Four style rows warn as fixed `not applicable` rows. | `dashboard/lib/math/checks.ts:8-14`, `:457-469`; `measure/tech-debt.md:25` (Math addendum, item M1) |
-| F8 | The Math renderer reads the grade and the lesson number from the package. The title is `Math Advantage Workbook - Lesson <number>: <title>`, and the series level is `Grade <grade>`. | `dashboard/lib/math/render.ts:139`, `:152` |
+| F6 | The Math lesson schema pins the grade to the literal 3. The Science lesson schema accepts an integer from 1 to 6, and the Math package meta takes the same range. The Math package schema holds the lesson schema, so a package with `lesson.grade` 4 fails the `schema` row. No Math lesson test row pins the grade. A synthetic in-memory probe in the spec review (run 10979) showed that, with the pin widened, a grade 4 package passes the checker, and grades 1, 3, 4 and 6 parse. | `dashboard/lib/workbook-schema.ts:646` (Math), `:407` (Science); `dashboard/lib/math/package.ts:44`, `:52`; `dashboard/__tests__/math-lesson-schema.test.ts` (no row names the grade); `dashboard/__tests__/math-package-checks.test.ts:83-88`; `measure/runs/math_p4_book1_20261213/spec-review-0fea860b.json` (F1) |
+| F7 | The Math checker has one fixed list of row ids, `MATH_CHECK_IDS`. The rows before `style-words` can fail. The `style-*` rows only warn. The row `meta-agree` compares `indicator`, `lesson_number` and `grade` of the meta with the lesson. Four style rows warn as fixed `not applicable` rows. The checker accepts a hint of 1 to 80 characters, and it only warns (row `style-pictures`) when the picture count is not 3. | `dashboard/lib/math/checks.ts:8-14`, `:85-86` (the marker), `:249-253` (`slotHint`), `:457-469`, `:670-673` (`stylePictures`); `measure/tech-debt.md:25` (Math addendum, item M1) |
+| F8 | The Math renderer builds the title `Math Advantage Workbook - Lesson <number>: <title>` and passes the series level `Grade <grade>` to the document wrapper as an argument. The single-lesson wrapper prints the title and the lesson. It does not print the series level. The printed lesson shows no grade today, as in P3. | `dashboard/lib/math/render.ts:139` (title), `:152` (level argument); `dashboard/lib/workbook-document-wrapper.ts:42-74` (head and single-lesson wrapper, no level); `dashboard/lib/document-wrapper/sections/title-page.ts:13` (the printer of the level, in the book wrapper only) |
 | F9 | The Math CSS prints the v2 look: body `14pt`, step title `18pt` (fixed at `204bfa5b`), step subtitle `15pt`, write space `12mm`. | `dashboard/lib/math/styles.ts:19`, `:43`, `:71`, `:81`, `:85`, `:209` |
 | F10 | The batch print script holds three P3 pins: the list of lesson numbers 2 to 14, the usage text, and the PDF name `Math-Advantage-P3-Book-1-Lesson-N_PDFX-1a.pdf`. The `--list` mode is the only reader of the list. The file name pattern `mNN.json` takes `m01`. The order mode and the plan mode read every package of the folder. | `dashboard/scripts/print/make-math-lessons-pdf.ts:13`, `:23`, `:265`, `:304`, `:487` |
-| F11 | The batch tests pin the three P3 values: `EXPECTED_NUMBERS` 2 to 14, the `--list` row B1, the PDF name row, and the PDF name constant of the containment test. | `dashboard/__tests__/math-lesson-batch.test.ts:50`, `:206-234`, `:292`; `dashboard/__tests__/math-lesson-batch-containment.test.ts:35`, `:299` |
+| F11 | The batch tests pin the P3 list `EXPECTED_NUMBERS` 2 to 14 (row B1) and the P3 PDF name (row B3 and the containment test). They do not pin the usage text: the help row checks flags and exit codes only. | `dashboard/__tests__/math-lesson-batch.test.ts:50`, `:206-234` (B1), `:292` (PDF name), `:800-814` (help); `dashboard/__tests__/math-lesson-batch-containment.test.ts:35` (name constant), `:337`, `:375` (name asserted) |
 | F12 | The single-lesson print script holds no P3 string and no grade. | `dashboard/scripts/print/make-math-lesson-pdf.ts` (a search for `P3`, `grade` and `Book`, 2026-12-13) |
-| F13 | The release folder holds three files. Their sha256 values equal the values of the MANIFEST. The knowledge space holds 84 nodes and 177 edges. The release scope is grades 3 and 4. | `~/Desktop/mastery-advantage/math/th-primary/versions/math-th-primary-20261205-r01/MANIFEST.txt`; `math-th-primary-knowledge-space.json` (`nodes`, `edges`); a sha256 probe of 2026-12-13 |
+| F13 | The release folder holds three files. Their sha256 values equal the values of the MANIFEST, so the release is immutable. The knowledge space holds the node list and the edge list. The release scope is grades 3 and 4. | `~/Desktop/mastery-advantage/math/th-primary/versions/math-th-primary-20261205-r01/MANIFEST.txt`; `math-th-primary-knowledge-space.json` (`nodes`, `edges`); probe: `sha256sum` of the three files, 2026-12-13 |
 | F14 | The release holds 28 indicator nodes of grade 3 and 22 indicator nodes of grade 4. Every indicator is a node of kind `skill`. The P4 indicators sit in 3 strands: strand 1 holds 16, strand 2 holds 5 and strand 3 holds 1. | `math-th-primary-knowledge-space.json` (`nodes[].metadata.grade`, `.strand`, `.number`) |
-| F15 | The snapshot in the P3 handoff folder holds the same 84 node ids as the release and every P4 indicator id. The P4 card writes its own snapshot with `math-release-snapshot.ts --write`. | `~/Desktop/handoff/math-p3-b1/snapshot/math-th-primary-20261205-r01.snapshot.json` (`nodes`); a probe of 2026-12-13 |
+| F15 | The snapshot in the P3 handoff folder holds the same node ids as the release and every P4 indicator id. The P4 card writes its own snapshot with `math-release-snapshot.ts --write`. | `~/Desktop/handoff/math-p3-b1/snapshot/math-th-primary-20261205-r01.snapshot.json` (`nodes`); probe: a comparison of the two `nodes[].id` lists, 2026-12-13 |
 | F16 | The sort key (strand, standard code as two numbers, grade, indicator number) reproduces the P3 order file of Math line for line. The P4 indicators do not stand in numeric order in the release file, and 7 of the 22 P4 indicator numbers are above 9. The sort must be numeric and must not read the file order. | `~/Desktop/handoff/math-p3-b1/topics/p3-indicator-order.txt`; a probe of 2026-12-13; `measure/lessons-learned.md:33` |
-| F17 | The first 14 P4 indicators in strand order all sit in strand 1 and in one standard. The rows name large numbers above one hundred thousand (4 lessons), fractions and mixed numbers (4 lessons), decimals (2 lessons), estimation and symbol sentences with multiplication and division (3 lessons) and problem solving. The release holds P4 indicators beyond lesson 14. Those belong to a later card and are out of scope. | a probe of the knowledge space with the F16 sort key, read on a Claude route, 2026-12-13 (`nodes[].metadata.textTh`; counts only) |
+| F17 | The first 14 P4 indicators in strand order all sit in strand 1 and in one standard. The setup probe estimated the row classes: large numbers above one hundred thousand (4 lessons), fractions and mixed numbers (4 lessons), decimals (2 lessons), estimation and symbol sentences with multiplication and division (3 lessons), and problem solving. The estimate justifies the sign probe. It does not prove that every class occurs, and nothing checked the counts independently. `ORDER_PREFLIGHT` records the lesson numbers of each class. The release holds P4 indicators beyond lesson 14. Those belong to a later card and are out of scope. | probe: the knowledge space with the F16 sort key, read on a Claude route, 2026-12-13 (`nodes[].metadata.textTh`; counts only) |
 | F18 | Three print defects of the P3 card stay open as Major: fractions print on one line with a slash while the text says top number and bottom number (P3 Phase 2 F3); the division sign prints as an ASCII slash (Phase 3 F1); signs in running text print as a hyphen or a letter (Phase 3 F2). The P3 lessons did not need them fixed. The P4 rows need all three. | `measure/tech-debt.md:25` (the Math closeout segment) |
 | F19 | The P3 Math card learned: a renderer change after the lessons forces a full reprint and a full re-read; check the type contract of the renderer before lesson 1; tune the layout after the renderer is final; scratch folders shared by parallel roles collide; one independent content review per phase, read before the next phase; the writer checks item logic together with the text, the reference, the reason and the hint. | `measure/lessons-learned.md:33` (Math closeout 2026-12-08) |
-| F20 | The Math P3 card wrote three audit scripts outside the repository. They take `--packages <folder>` and read `mNN.json` packages. They need no change for P4. | `~/.cache/math-p3-audit/language_audit.py:153`, `duplicate_audit.py:45`, `log_copy_scan.py:32` |
-| F21 | The folders `~/.cache/math-p4-contain` and `~/.cache/math-p4-verify` exist. They belong to the fourth phase of the P3 card. This card names its scratch folders `~/.cache/math-g4-*`, so that no folder collides. | `ls ~/.cache`, 2026-12-13 |
-| F22 | The folder `~/Desktop/handoff/math-p4-b1/` does not exist at setup. The P3 folder holds the sub-folders `package`, `topics`, `slots`, `snapshot` and `pdf`. | `ls ~/Desktop/handoff/`, 2026-12-13 |
+| F20 | The Math P3 card wrote three audit scripts and a control generator outside the repository. The scripts take `--packages <folder>` and read `mNN.json` packages. Three limits need a change for P4. The language audit treats an item text as a sentence, so an item instruction of 11 words passes. The duplicate audit treats a repeated value at the same path as a frame, so a repeated title passes. The log scan stops at an empty package folder, and its control generator writes to the P3 folder. | `~/.cache/math-p3-audit/language_audit.py:87-96`, `:153`; `duplicate_audit.py:45`, `:179-212`; `log_copy_scan.py:32`, `:83-87`; `make_controls.py:9`, `:17`, `:238-241`; `measure/runs/math_p4_book1_20261213/spec-review-0fea860b.json` (F2, F5, F6) |
+| F21 | The folders `~/.cache/math-p4-contain` and `~/.cache/math-p4-verify` exist. They belong to the fourth phase of the P3 card. This card names its scratch folders `~/.cache/math-g4-*`, so that no folder collides. | probe: a listing of `~/.cache`, 2026-12-13 |
+| F22 | The folder `~/Desktop/handoff/math-p4-b1/` does not exist at setup. The P3 folder holds the sub-folders `package`, `topics`, `slots`, `snapshot` and `pdf`. | probe: a listing of `~/Desktop/handoff/`, 2026-12-13 |
 | F23 | The Math P3 card learned two content rules that P4 meets: an indicator that names Thai numerals cannot show them in a package with 0 Thai characters, and the Thai card decides the Thai form (M3); the student book prints no answer text, so the printed slot count is the `slots` label less the answer-reference slots (M6). The release names no process node for some rows, and the lesson invents no link (M5). | `measure/tech-debt.md:25` (Math addendum, items M3, M5, M6) |
-| F24 | The base lint list is 6 problems, 2 errors and 4 warnings, in 4 files. The first task of the plan copies the live list before any file changes. | `measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md:176`, `:145` |
+| F24 | The base lint list is a live value. This spec pins no count. The first task of the plan copies the live list from one `npm run lint` run at the base, before any file changes. The log of that task is the record. | `plan.md`, Phase 1, the task "Record the Phase 1 base" |
 | F25 | The publication question: Task R2hqbW5pYmI1YUxKRU52Sw stays open. No push happens. | `measure/tracks/math_p3_book1_lessons_2_14_20261207/plan.md:229`; `measure/tracks.md:145` |
 | F26 | The Math P3 content review blocking set: an answer reference that is wrong; a statement that is false or outside its row; a step that pupils cannot do; an unsafe activity; Thai in the file; a tag that does not fit its step. | `measure/tracks/math_p3_book1_lessons_2_14_20261207/spec.md:41` (F15 of that spec) |
 
@@ -62,23 +64,23 @@ The PM card asked for the exact list of the code that the P3 cards used, and wha
 
 | What | Where | P3 value | Needed for P4 | Decision |
 |---|---|---|---|---|
-| The lesson grade | `dashboard/lib/workbook-schema.ts:646` | the literal 3 | grade 4 | **Change.** Take the range of the Science schema, `z.number().int().min(1).max(6)`. One changed line. Red and Green round in Phase 1. |
+| The lesson grade | `dashboard/lib/workbook-schema.ts:646` | the literal 3 | grade 4 | **Change.** Accept the Science range. A Red round and a Green round in Phase 1. The plan holds the exact edit. |
 | The package meta grade | `dashboard/lib/math/package.ts:44` | `min(1).max(6)` | grade 4 | No change. |
 | The checker rows and flags | `dashboard/lib/math/checks.ts:8-14`; `dashboard/scripts/check-math-package.ts` | no grade pin in a row; paths come from arguments | the P4 snapshot path | No change. The plan passes the P4 snapshot path. The row `schema` passes after the grade change. |
-| The renderer title and level | `dashboard/lib/math/render.ts:139`, `:152` | read from the package | none | No change. |
+| The renderer title and level | `dashboard/lib/math/render.ts:139`, `:152` | the title is read from the package; the level is passed as an argument and not printed (F8) | none | No change. A visible grade is a non-goal (open question 14). |
 | The v2 look | `dashboard/lib/math/styles.ts` | v2 sizes in force | none | No change for the look. |
-| The print of fractions and signs | `dashboard/lib/math/render.ts`, `styles.ts`, the Math partials | open Major defects (F18) | stacked fractions, mixed numbers, the division sign, the plus, minus and times signs in running text | **Probe first.** A sign probe in Phase 1 renders synthetic strings. A Red round and a Green round run only when the probe records a defect. |
+| The print of fractions and signs | `dashboard/lib/math/render.ts`, `styles.ts`, the Math partials | open Major defects (F18); `bilingual.html` prints plain escaped text | the input forms of section (b): stacked fractions and mixed numbers, and the division, times, minus and plus signs | **Probe first.** A sign probe in Phase 1 renders synthetic packages. A Red round and a Green round run only when the probe records a defect. |
 | The single-lesson print scripts | `make-math-lesson-pdf.ts`, `make-pdfx.ts` | no P3 string (F12) | none | No change. |
 | The batch script: lesson numbers | `make-math-lessons-pdf.ts:13`, `:487` | 2 to 14, read by `--list` only | 1 to 14 | Not needed by any P4 gate. A debt item. |
 | The batch script: PDF name and usage | `make-math-lessons-pdf.ts:23`, `:304` | `P3-Book-1` | `P4-Book-1` | Not needed by any P4 gate. A debt item. |
 | The batch order mode | `make-math-lessons-pdf.ts:265` and the order mode | lesson N takes line N; `m01` is accepted; a wrong file number exits 2 | lessons 1 to 14 | No change. `INDICATOR_ORDER` runs as it is. |
-| The batch test rows | `math-lesson-batch.test.ts:50`, `:206-234`, `:292`; `math-lesson-batch-containment.test.ts:35`, `:299` | pin the three P3 values | none | The frozen files stay as they are. |
+| The batch test rows | `math-lesson-batch.test.ts:50`, `:206-234`, `:292`; `math-lesson-batch-containment.test.ts:35`, `:337`, `:375` | pin the P3 list and the P3 PDF name | none | The frozen files stay as they are. |
 | The synthetic fixtures | `dashboard/__tests__/fixtures/math-fixtures.ts:250`, `:365`, `:368` | `grade: 3`, book `math-p3-synthetic` | none | No change. The Red file builds its own grade 4 case from the fixture. |
 | The handoff folder names | plan gate rows only | `math-p3-b1`, `p3-indicator-order.txt` | `math-p4-b1`, `p4-indicator-order.txt` | An argument change in the plan. |
 | The scratch folders | plan gate rows only | `~/.cache/math-p3-*` | `~/.cache/math-g4-*` | An argument change in the plan. |
-| The audit scripts | `~/.cache/math-p3-audit/` (F20) | take `--packages` | the P4 folder | Copy to `~/.cache/math-g4-audit/` and run the controls again. |
+| The audit scripts | `~/.cache/math-p3-audit/` (F20) | take `--packages`; three limits (F20) | the P4 folder, with the controls of the spec review | Copy to `~/.cache/math-g4-audit/`, redirect the control generator, add the new controls, add a shape audit, and run the controls again. |
 
-**Decision.** The lesson tasks run `PACKAGE_CHECK`, `SLOT_LIST`, `INDICATOR_ORDER`, `PRINT_COMPILE` and `LOOK_CHECK`. Only the grade pin blocks them: without the change, no P4 package passes the `schema` row. The batch print mode and the `--list` mode are not part of any lesson task, because `PRINT_COMPILE` names the single-lesson scripts. So the batch script needs no change.
+**Decision.** The lesson tasks run `PACKAGE_CHECK`, `SHAPE_AUDIT`, `SLOT_LIST`, `INDICATOR_ORDER`, `PRINT_COMPILE` and `LOOK_CHECK`. Only the grade pin blocks them: without the change, no P4 package passes the `schema` row. The batch print mode and the `--list` mode are not part of any lesson task, because `PRINT_COMPILE` names the single-lesson scripts. So the batch script needs no change.
 
 **Debt.** The batch print script keeps its P3 pins. If a later card needs a P4 batch print, that card adds a `--book` option with the default `P3-Book-1` and a new test file. The closeout task records this in `measure/tech-debt.md`.
 
@@ -138,24 +140,57 @@ The 14 lessons of this card are lessons 1 to 14 of Math Advantage P4 Book 1.
 - The batch script `make-math-lessons-pdf.ts` runs in order mode: `--packages <folder>` and `--order <file>`. It reads the `meta.indicator` of each package and compares it with the line of its lesson number. It prints `lesson: N indicator_order: ok` per lesson and `indicator_order_result: pass` at the end. A wrong, a repeated and a missing entry each exit 1. A package whose file number differs from its lesson number exits 2 (F10).
 - The check needs no `--out`, writes nothing, and needs no Chrome. The script prints the lesson number and the label, never an id.
 
+## The controlled exception
+
+The product files stay frozen at the immutable base. The base is `track_base_sha`, the parent of the first commit of this track. Two kinds of change exist, and the plan records each commit.
+
+- **Planned changes (Phase 1).** The grade pin (section (a)). The sign round of section (b), only when the probe records a defect, before lesson 1.
+- **The late exception (Phase E).** The plan names this conditional phase Phase E. It runs only if a blocking print defect or a spec finding needs a product fix after lesson 1. A blocking print defect is a blocking look finding of section (g) whose cause is the renderer, a template, the CSS or a print script. A spec finding is a wrong-output finding of the review pass. A content problem does not open Phase E. The content fix round repairs it in the package.
+- **What Phase E holds.** A Red task with a failing test for the defect. A Green task by a different model family. A full reprint of every lesson already printed. A fresh look check of every page of every reprinted lesson, by a review role other than the Green role. A Review A of the exception diff. A record of the exact exception commits in `plan.md`.
+- **The product files** are `dashboard/lib/math/`, `dashboard/templates/partials/math/`, `dashboard/scripts/check-math-package.ts`, `dashboard/scripts/math-release-snapshot.ts`, the two Math print scripts, the tests and fixtures with a Math name, and the Math block of `dashboard/lib/workbook-schema.ts`.
+- **The rule of the record.** Every commit that touches a product file is a recorded commit: a planned change or an exception commit. The plan lists each one by SHA and file list. A product file that differs from the base without a recorded commit is a blocking finding.
+- **The limit.** Phase E does not change the schema, the package schema, the checker or the release reader. A fix that needs one of them, or a file outside the product list, is not in this exception. A file outside the list is a shared print file, the document wrapper, or the Science block of the schema. The role stops, and the orchestrator asks the PM.
+- **No exception, no change.** When Phase E does not run, the product diff holds the planned changes only. The plan then marks Phase E as not run, with the review results as evidence.
+
 ## Functional Requirements
 
 ### (a) The grade pin
 
-- The Math lesson schema takes the grade range of the Science lesson schema and of the Math package meta: an integer from 1 to 6 (F6). The change is one line in the Math block of `dashboard/lib/workbook-schema.ts`. No other line of the file changes.
-- A grade 4 lesson parses. A grade 3 lesson still parses. A grade of 0, 7, 3.5, the string "3" and null fail with the issue at the path `grade`.
+- The Math lesson schema accepts an integer grade from 1 to 6, as the Science lesson schema and the Math package meta do (F6). A grade 4 lesson parses. A grade 3 lesson still parses. A grade of 0, 7, 3.5, the string "3" and null fail with the issue at the path `grade`.
 - A synthetic Math package with `meta.grade` 4 and `lesson.grade` 4 passes the checker with 0 FAIL. A package with `meta.grade` 4 and `lesson.grade` 3 fails the row `meta-agree`.
-- A synthetic grade 4 package renders the series level `Grade 4` and the title `Math Advantage Workbook - Lesson N: <title>`.
+- The renderer passes the series level of the package to the document wrapper: `Grade 4` for a grade 4 package and `Grade 3` for a grade 3 package. The printed document title stays `Math Advantage Workbook - Lesson N: <title>`.
+- **Non-goal.** The printed lesson shows no grade today (F8), as in P3. This card adds no visible grade text. A visible grade is a separate decision of the PM (open question 14).
 - The Primary lesson and the Science lesson still do not parse as a Math lesson, and the Math lesson does not parse as a Primary or Science lesson. The existing rows pin this.
-- The Math lesson shape, the step schemas, the checker rows and the package schema change in no other line.
+- The Math lesson shape, the step schemas, the checker rows and the package schema change in no other way.
 
 ### (b) The print of fractions and signs (conditional)
 
-- The sign probe of Phase 1 renders synthetic ASCII strings through the real Math renderer: a fraction, a mixed number, a division sign, a times sign, and plus and minus signs in running text. The probe records for each class whether the print matches the words that a lesson uses. A fraction prints so that the words "top number" and "bottom number" are true. A mixed number prints a whole number and a fraction that pupils can read. Each sign prints as its own sign, and not as a hyphen, a letter or an ASCII slash (F18).
-- When the probe records a defect, a Red round writes failing tests first, and a Green round fixes the Math CSS, the Math partials or the Math renderer. The round lands before lesson 1. The round holds a test row for each defect class, with a negative case that proves the test fails on the old print.
-- When the probe records no defect, the two rounds are marked as not run, with the probe labels as evidence.
-- The frozen files are `dashboard/lib/math/styles.ts`, `dashboard/lib/math/render.ts` and `dashboard/templates/partials/math/`. After the Phase 1 close, the guard of each later phase expects no diff. The Phase 1 guard expects exactly the files that the round changed.
-- A change of the renderer after lesson 1 is a wrong-output finding, and it forces a full reprint (F19).
+The renderer prints a bilingual field as plain escaped text (`dashboard/templates/partials/math/bilingual.html:1`). The same slash can mean a fraction or a division, and a hyphen can mean a minus or a range. This section fixes one input form for each class, so that the probe, the Red tests and the writers use the same notation.
+
+**Input forms for the P4 rows.**
+
+| Class | Input form in an English text field | Example |
+|---|---|---|
+| Fraction | digits, the slash U+002F, digits, no space | `1/2` |
+| Mixed number | a whole number, one space, a fraction | `2 1/3` |
+| Division | the sign U+00F7 with one space on each side | `12 ÷ 4` |
+| Multiplication | the sign U+00D7 with one space on each side | `3 × 4` |
+| Minus | the sign U+2212 with one space on each side | `9 − 5` |
+| Plus | the sign U+002B with one space on each side | `4 + 5` |
+| Decimal | digits, the point U+002E, digits | `0.75` |
+| Hyphen | the hyphen-minus U+002D, in prose and in ranges only | `well-known`, `10-20` |
+
+- The ASCII slash is never a division sign. The letter x is never a times sign. The hyphen-minus is never a minus sign in an expression. A comma is never a decimal mark.
+- **Fields where expressions occur:** the `en` text of the body fields of the steps. These are the items and prompts of `warm-up`, `try-together`, `practice`, `check`, `play` and `challenge`; the worked example and the steps of `learn`; the problem, the question and the answer of `read-the-problem`; the frames and the model answer of `explain-your-thinking`; the option texts and the answers; and the questions and the model answers of `language-questions`.
+- **Fields where expressions must not occur:** every id (`id`, `slot_id`, option `id`, `answer_option_id`, `indicator`), every `th` slot marker and its hint, the step titles, the lesson title, the `word` of a key word, the picture captions and the `forge_brief`.
+- **The probe outcomes.** The sign probe of Phase 1 renders synthetic packages through the real Math renderer, with each form in each field kind that allows it. It records `ok` or `defect` for each class:
+  - Fraction: the print shows a numerator and a denominator in separate elements, one above the other, with a rule between them. The plain text of the input form does not stay as text.
+  - Mixed number: the print shows the whole number and then such a fraction on one baseline.
+  - Division, multiplication, minus and plus: the print shows the sign of the input form, and not a hyphen, a letter or an ASCII slash.
+  - Unchanged text, a guard against over-conversion: prose with a slash or a hyphen (`km/h`, `and/or`, `well-known`, `10-20`) and decimals print as typed, with no added element and no changed code point.
+- **Which outcomes need a round.** A `defect` in any class opens the sign Red round and the sign Green round of Phase 1. A `defect` for unchanged text opens them too, because the fix must not change prose. When every class reads `ok`, the plan marks the two rounds as not run, with the probe labels as evidence.
+- **HTML does not prove the print.** An HTML check does not prove the vertical placement of a fraction in the PDF. The print check looks at the PDF pages. The content review role records `fraction_print: ok|defect` on every page that holds a fraction, in the look check file of each lesson whose row names fractions or mixed numbers. The pre-flight label `fraction_lessons` names those lessons. A fraction that prints on one line with a slash is a blocking look finding of product cause.
+- A change of the renderer after lesson 1 is not part of Phase 1. It follows the controlled exception (F19).
 
 ### (c) Each lesson is a package in the P3 lesson shape
 
@@ -163,10 +198,10 @@ The 14 lessons of this card are lessons 1 to 14 of Math Advantage P4 Book 1.
 - Each package holds the 12 steps in the order of F5, with the kinds of F5. The step ids, the kinds and the step fields do not change.
 - The package holds `meta.grade` 4 and `lesson.grade` 4. The `meta.book` value is `math-p4-book-1`.
 - Each package holds the same bilingual fields as the P3 lessons. The `th` field comes first in every bilingual field, and every `th` holds a slot marker of the form `[TH: <hint>]`.
-- The hint is 2 to 8 English words. It names the role of the Thai line. It is not a translation.
+- The hint is 2 to 8 English words. It names the role of the Thai line. It is not a translation. The shape audit counts the words of each hint.
 - Every graded item holds its answer reference. A missing reference fails the package check.
-- Each lesson holds three placeholder pictures. Each picture holds a slot id, a step, a bilingual caption and an English `forge_brief`. No picture holds a `file` key, and no lesson holds an audio key or a paid media key.
-- The style defaults of the P3 book apply: 8 key words, 4 paragraphs of 35 to 60 words, 10 practice items, 6 check items with 3 options, 3 language questions, 3 reflection prompts and 3 pictures. A style row that warns needs a note by step number. The four fixed `not applicable` warns stay visible (F7).
+- Each lesson holds exactly three placeholder pictures with unique slot ids. Each picture holds a slot id, a step, a bilingual caption and an English `forge_brief`. No picture holds a `file` key, and no lesson holds an audio key or a paid media key.
+- The style defaults of the P3 book apply: 8 key words, 4 paragraphs of 35 to 60 words, 10 practice items, 6 check items with 3 options, 3 language questions, 3 reflection prompts and 3 pictures. The lesson log lists each style row that warns, by row id and step number, with one note for each. The four fixed `not applicable` warns stay visible (F7).
 
 ### (d) Each lesson takes the next P4 indicator, and the tags come from the snapshot
 
@@ -186,11 +221,11 @@ The 14 lessons of this card are lessons 1 to 14 of Math Advantage P4 Book 1.
 
 ### (f) The print follows the v2 look that the P3 card built
 
-- The Math renderer prints the v2 look (F9). Apart from the conditional round of section (b), this card changes no renderer file.
+- The Math renderer prints the v2 look (F9). The product files stay frozen at `track_base_sha`, with the controlled exception (section "The controlled exception").
 - The student book holds no answer key, no answer text and no answer reference value.
 - The student book prints one `[TH:` marker for every printable slot. The printable count equals the `slots` label less the answer-reference slots (F23, M6).
 - Each picture prints one labelled placeholder box that holds the slot id and the caption. The placeholder holds no image file.
-- A look defect that comes from the renderer goes to `measure/tech-debt.md`, unless the defect is a wrong output. A wrong-output defect blocks. A Green fix round with a failing-first test runs in that phase. Every printed lesson is then reprinted.
+- A look defect that comes from the renderer goes to `measure/tech-debt.md`, unless it is a blocking look finding or a wrong output. A blocking print defect opens Phase E. Every printed lesson is then reprinted and looked at again, by a reviewer other than the fixer.
 
 ### (g) Each lesson passes its package check, compiles to its own PDF, and gets one look check
 
@@ -199,13 +234,13 @@ The 14 lessons of this card are lessons 1 to 14 of Math Advantage P4 Book 1.
 - `make-pdfx.ts --check` exits 0 on that file.
 - The lesson gets one look check pass over every page. The look check reads every page of the PDF, not only the changed pages. The rules file is `measure/archive/science_p3_look_20261205/look-check-rules.md`. The placeholder rule is rule 9 of that file. It reads `not applicable`, never as a pass, because a labelled placeholder is the specified output.
 - The look verdict belongs to the independent content review role of the phase. The lesson writer does not give the verdict on the lesson that the writer wrote.
-- A wrong-output finding is fixed, the file is compiled again, and the content review role of the phase looks again at every page of each changed lesson. It writes the look check file again for that lesson and records the label `changed_pages`.
+- A blocking look finding goes by its cause. A content cause (the text, a tag, a picture entry) goes to the content fix round of the phase. A product cause (the renderer, a template, the CSS, a print script) goes to Phase E. After each fix, the file is compiled again. The content review role of the phase looks again at every page of each changed lesson. It writes the look check file again for that lesson and records the label `changed_pages`. A lesson writer or a fixer never gives that verdict.
 
 ### (h) The content reviews
 
 - One content review runs at the end of each lesson phase. The review role reads the real packages, the rows of the indicators and every page of every PDF of its phase. It writes the look check files of the phase.
-- The blocking set of the content review is the set of F26. Every other finding goes to `measure/tech-debt.md`.
-- A blocking finding is fixed in the same phase. The next phase starts after the review is read (F19).
+- The blocking set of the content review is the set of F26, and a blocking look finding of section (g). Every other finding goes to `measure/tech-debt.md`.
+- A blocking finding is fixed in the same phase, by its cause (section (g)). The next phase starts after the review is read (F19).
 
 ### (i) The Thai text is not written here
 
@@ -218,17 +253,19 @@ The 14 lessons of this card are lessons 1 to 14 of Math Advantage P4 Book 1.
 - No push happens while the publication question stays with Daniel (Task R2hqbW5pYmI1YUxKRU52Sw).
 - No tracked file of this track holds a real node id, a real title or a lesson text. The rule covers the track folder and the runs folder.
 - The `RELEASE_LEAK_CHECK` of the plan passes at the end of every phase.
+- A Claude role runs the closing scan on all records up to the closeout, before any publication.
 
 ## Non-functional requirements
 
-- **One line of schema:** the diff of `dashboard/lib/workbook-schema.ts` against the Phase 1 base is the grade line of the Math block and nothing else.
+- **Frozen product files, one controlled exception.** The product diff against `track_base_sha` equals the recorded commits (the planned changes and the exception commits) and nothing else. The schema diff holds the grade change only.
 - **Determinism:** the same package gives the same PDF text and the same page count. `PRINT_COMPILE` renders twice and compares them.
 - **No new npm dependency.**
-- **No Thai in a committed file.** A control file proves that the grep works.
-- **No release data in the public repository.** `RELEASE_LEAK_CHECK` proves it.
+- **No Thai in a committed file.** A control file proves that the grep works. The check covers the changed schema file and the board text of this card.
+- **No release data in the public repository.** `RELEASE_LEAK_CHECK` proves it. Its node patterns include the shorter forms that the release loader accepts (`dashboard/lib/math/release.ts:58`).
 - **Read-only on the other repositories.** The release folder is read, never written.
 - **TypeScript strict:** `npx tsc --noEmit` shows no error.
-- **Logs hold no lesson text.** A role scans its own log against its package for shared runs of 6 or more words before its commit.
+- **Logs hold no lesson text.** A Claude role scans the logs and records against the real packages (`LOG_COPY_SCAN`). The scan finds runs of 6 or more words, and it finds whole titles and short fields of any length. It runs with synthetic controls in Phase 1. It runs on the real records at the end of lesson 1, at each phase verification, at the final acceptance and at the closeout.
+- **Independent verdicts.** The writer of a lesson never gives its look verdict. The reviewer of a reprint is never the fixer.
 
 ## Dates and the stop rule
 
@@ -269,36 +306,39 @@ Each item has a command or a test in `plan.md`. No count is pinned here. A count
 - [ ] Every `th` of the package holds a slot marker, and the count of Thai characters in the package is 0.
 - [ ] Every graded item of the package holds its answer reference.
 - [ ] Every node id of the package is in the snapshot, and the indicator of the lesson is the Nth P4 indicator in strand order.
-- [ ] The package holds three placeholder pictures, each with a `forge_brief` and no `file` key.
+- [ ] The package holds exactly three placeholder pictures with unique slot ids, each with an English `forge_brief` and no `file` key. Every hint holds 2 to 8 words (`SHAPE_AUDIT`).
 - [ ] `INDICATOR_ORDER` prints `ok` for the lesson, and the file number of the package equals its lesson number.
-- [ ] The language audit passes before the first compile. The duplicate audit holds no repeat that needs a rewrite.
+- [ ] The language audit passes before the first compile. The duplicate audit holds no repeat that needs a rewrite. Both run again after each content fix round. The topic list holds no repeated topic.
 - [ ] The lesson compiles to its own PDF/X-1a file in `~/Desktop/handoff/math-p4-b1/pdf/`, and `make-pdfx.ts --check` exits 0 on it.
 - [ ] The student book prints one `[TH:` marker per printable slot, and the count equals the `slots` label less the answer-reference slots.
 - [ ] The look check file of lesson N lists every page of its PDF, its `pages_listed` label equals the page count, and it holds no open blocking finding.
 - [ ] The look check file of lesson N reads the placeholder rule as `not applicable`, never as a pass.
+- [ ] For a lesson whose row names fractions or mixed numbers, the look check file records `fraction_print: ok` on every page that holds a fraction.
 - [ ] The topic list holds one line for lesson N, and the line stays outside the repository.
 - [ ] The slot list of lesson N is written after the package check passes, and it stays outside the repository.
-- [ ] The content review of the phase holds no open finding from the blocking set of F26.
+- [ ] The content review of the phase holds no open finding from the blocking set of F26, and no open blocking look finding.
 
 ### The set for the card
 
 - [ ] The Red test file of the grade pin exists, fails at the Red base, and passes at the Green head.
-- [ ] The diff of `dashboard/lib/workbook-schema.ts` against the Phase 1 base is the one grade line of the Math block.
-- [ ] The sign probe records its labels before lesson 1. A Red round and a Green round ran for each defect class that the probe recorded, or the plan records them as not run with the probe labels.
-- [ ] The frozen renderer files hold no diff against the phase base in Phases 2 to 4. The Phase 1 diff equals the files of the sign fix round, or it is empty.
+- [ ] The Math lesson schema diff against the Phase 1 base holds the grade change and nothing else (`SCHEMA_DIFF_GUARD`).
+- [ ] The sign probe records its labels before lesson 1, with the input forms of section (b). A Red round and a Green round ran for each defect class that the probe recorded, or the plan records them as not run with the probe labels.
+- [ ] The product diff against `track_base_sha` lists only the files of the recorded commits, the planned changes and the exception commits. Every commit that touches a product file is in the record (`EXCEPTION_GUARD`). A phase without a recorded commit holds an empty phase diff.
 - [ ] The pre-flight reports the count of available P4 indicators before any lesson task. The P4 snapshot passes `RELEASE_VERIFY`, and its sha256 equals the sha256 of the P3 snapshot of the same release.
-- [ ] `PROJECT_TESTS` (the full suite, one run, no filter), `PROJECT_TSC` and `PROJECT_LINT` pass at the end of Phase 1 and at the end of the card. The lint problem list equals the base list that the Phase 1 base task records.
-- [ ] `THAI_GREP` is clean over the files of this track, with its control.
-- [ ] `RELEASE_LEAK_CHECK` is clean, with its control, and the node id check of the plan holds no hit in the track folder.
-- [ ] The audit scripts pass their controls before the first lesson task.
-- [ ] The review pass gives no wrong-output finding.
+- [ ] `PROJECT_TESTS` (the full suite, one run, no filter), `PROJECT_TSC` and `PROJECT_LINT` pass at the end of every phase. A fresh full run is required when `git diff --name-only <full_run_sha> HEAD -- dashboard` prints a file. The lint problem list equals the base list that the Phase 1 base task records.
+- [ ] `THAI_GREP` is clean over the files of this track, the changed schema file and the board text, with its control.
+- [ ] `RELEASE_LEAK_CHECK` is clean, with its control. Its node patterns include the shorter forms, and the node id check of the plan holds no hit in the track folder.
+- [ ] The audit scripts pass their synthetic controls before any task that needs them: the good package passes and each bad package fails with its own label. The scan of the real records runs at the end of lesson 1 and at each phase verification.
+- [ ] The review pass gives no wrong-output finding. A wrong-output finding of product cause opens Phase E.
+- [ ] Phase E ran, or the plan marks it not run with the review results as evidence. When it ran, the plan holds the exception record, the full reprint of every printed lesson, and a fresh independent look check of every page of every reprinted lesson.
+- [ ] The closing scan: a Claude role runs `LOG_COPY_SCAN` and the node id check on all records up to the closeout, before any publication.
 - [ ] `measure/tech-debt.md` and `measure/lessons-learned.md` hold 50 lines or fewer and 0 Thai characters.
 - [ ] The publication Task R2hqbW5pYmI1YUxKRU52Sw stays open, and no push happened.
 - [ ] The archive line of the last phase names the owner `deferred:public Task R2hqbW5pYmI1YUxKRU52Sw`.
 
 ## Open questions for the PM (each has a default)
 
-1. **The renderer scope.** The PM card says "no renderer change". The fact finding found three open Major print defects (F18) that four fraction lessons, three multiplication or division lessons and two decimal lessons meet. Default: a sign probe first, then a Red round and a Green round only when the probe records a defect, before lesson 1. The alternative is to write around the defects: name a fraction with words, and write each sign as a word. That keeps the renderer frozen, but the printed book then differs from the maths that a P4 teacher expects. The PM can order the alternative. The plan then marks the two rounds as not run.
+1. **The renderer scope.** The PM card says "no renderer change". The fact finding found three open Major print defects (F18) that the fraction, the multiplication or division and the decimal lessons meet. Default: a sign probe first, with the input forms of section (b), then a Red round and a Green round only when the probe records a defect, before lesson 1. The alternative is to write around the defects: name a fraction with words, and write each sign as a word. That keeps the renderer frozen, but the printed book then differs from the maths that a P4 teacher expects. The PM can order the alternative. The plan then marks the two rounds as not run.
 2. **The grade pin.** Default: take the Science range, an integer from 1 to 6, with a Red round and a Green round in Phase 1. A narrower range, for example 3 and 4 only, is possible. It would reject a later grade 5 card.
 3. **The lesson count.** Default: 14 lessons, 1 to 14, in one card (PM card). The release holds P4 indicators beyond lesson 14 (F17). Those go to a later card.
 4. **The indicator order.** Default: the strand order of the release, with the numeric sort key of this spec (F16). Lesson N takes the Nth P4 indicator.
@@ -311,3 +351,5 @@ Each item has a command or a test in `plan.md`. No count is pinned here. A count
 11. **The audit scripts.** Default: copy the three Math P3 scripts to `~/.cache/math-g4-audit/` and run their controls again. The audits compare the lessons inside the P4 folder only. A scan against the P3 packages is a debt item.
 12. **The metadata key.** Default: `metadata.json` holds the key `capacity_outcome` with the value `workbooks-print`, as the Math P3 card does (F3).
 13. **The push.** Default: no push. The orchestrator runs the leak check after the closeout and waits for the publication answer.
+14. **A visible grade.** The printed book shows no grade today, as in P3 (F8). Default: this card adds no visible grade, and the grade test checks the argument that the renderer passes. A visible grade needs a change of the document wrapper, a shared file. That is a separate decision of the PM.
+15. **The exception rule.** Default: the controlled exception of section "The controlled exception". The alternative is to stop the card at the first blocking print defect and ask the PM. The PM can order the alternative.
