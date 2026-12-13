@@ -496,7 +496,7 @@ function prepareLessonData(
   // N11 (fix round 3): the chibi-quest score box total follows the scored items of the lesson.
   // The classic print keeps its fixed total of 5, so the fields exist for the chibi look only.
   const chibiQuest = options.look === 'chibi-quest';
-  const scoreTotal = lesson.comprehension_questions.length;
+  const scoreTotal = lesson.comprehension_questions?.length ?? 0;
 
   return {
     ...lesson,
