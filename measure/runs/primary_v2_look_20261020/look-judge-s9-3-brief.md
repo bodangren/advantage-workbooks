@@ -18,7 +18,9 @@ The expectations of this book:
 
 1. The table of contents prints one line for each of the 14 lessons, the entry numbers run 1 to 14 once
    each in order, and every printed page number equals the start page of that lesson. The check P21 of the
-   build holds that reading; read the record of the build and confirm it with your own eyes.
+   build holds that reading; read the record of the build and confirm it with your own eyes. The build
+   of this book measured the table of contents on pages 2 and 3 with 12 entries on page 2 and 2 entries
+   on page 3, the tracker on page 4, and the book has 241 pages.
 2. The chips of every lesson start page print on one line.
 3. Decision D-S9-11: 9 of the 10 S9 books print the table of contents on two pages, and the second page
    holds 1 to 3 entries. The PM accepts that as the default. The second page and its blank space are a
