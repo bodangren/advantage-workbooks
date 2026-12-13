@@ -643,7 +643,7 @@ export const MathLessonSchema = z.strictObject({
     lesson_shape: z.literal('math-12'),
     lesson_number: z.number().int().min(1),
     lesson_title: BilingualSchema,
-    grade: z.literal(3),
+    grade: z.number().int().min(1).max(6),
     indicator: MathNodeIdSchema,
     steps: z.tuple([
         MathWarmUpStepSchema,
