@@ -232,5 +232,25 @@ export function getMathStyles(): string {
   break-before: page;
   page-break-before: always;
 }
+/* The fraction print of the grade 4 renderer. The numerator stands above the denominator, and a
+   rule between them draws the fraction bar. The mixed number keeps its whole number on one line. */
+[data-frac] {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.1;
+}
+[data-frac-num],
+[data-frac-den] {
+  font-size: 14pt;
+}
+[data-frac-den] {
+  border-top: 0.8pt solid #1f2937;
+}
+[data-mixed] {
+  white-space: nowrap;
+  vertical-align: middle;
+}
 `;
 }

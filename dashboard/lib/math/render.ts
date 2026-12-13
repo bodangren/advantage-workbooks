@@ -20,6 +20,62 @@ const STYLE_MARKER = '<!--math:style-->';
 type Step = MathLesson['steps'][number];
 
 /**
+ * The typed fraction and mixed-number forms of the grade 4 print. The first branch reads a mixed
+ * number (`2 1/3`) and the second reads a fraction (`1/2`). A lookbehind and a lookahead keep a
+ * decimal, a longer slash chain and a spaced slash out of the match.
+ */
+const MATH_TEXT_PATTERN =
+    /(?<![\d./])(\d+)[ \u00A0]+(\d+)\/(\d+)(?![\d/]|\.\d)|(?<![\d./])(\d+)\/(\d+)(?![\d/]|\.\d)/g;
+
+/**
+ * Builds the fraction markup of one numerator and one denominator.
+ * @param num The escaped numerator text.
+ * @param den The escaped denominator text.
+ * @returns The fraction element, with its two children in order.
+ */
+function fractionMarkup(num: string, den: string): string {
+    return `<span data-frac><span data-frac-num>${num}</span><span data-frac-den>${den}</span></span>`;
+}
+
+/**
+ * Builds the HTML of one lesson text for the grade 4 print: a typed fraction becomes a stacked
+ * fraction, a typed mixed number becomes a whole number and a stacked fraction, and every other
+ * character prints as typed and escaped.
+ * @param text The plain text of one field.
+ * @returns The HTML text, with escaped plain text around the converted forms.
+ */
+function mathTextHtml(text: string): string {
+    let html = '';
+    let last = 0;
+    for (const match of text.matchAll(MATH_TEXT_PATTERN)) {
+        const index = match.index ?? 0;
+        html += escapeHtml(text.slice(last, index));
+        if (match[3] !== undefined) {
+            html += `<span data-mixed>${escapeHtml(match[1])} ${fractionMarkup(
+                escapeHtml(match[2]),
+                escapeHtml(match[3]),
+            )}</span>`;
+        } else {
+            html += fractionMarkup(escapeHtml(match[4]), escapeHtml(match[5]));
+        }
+        last = index + match[0].length;
+    }
+    return html + escapeHtml(text.slice(last));
+}
+
+/**
+ * Converts the typed fraction forms of one field when the lesson grade is 4. Every other grade
+ * prints the typed text unchanged, so a grade 3, 5 or 6 body stays byte-equal.
+ * @param text The value of the field.
+ * @param grade The grade of the lesson.
+ * @returns The HTML text for grade 4, or the plain text for every other grade.
+ */
+export function mathText(text: unknown, grade: number): string | Handlebars.SafeString {
+    const value = String(text ?? '');
+    return grade === 4 ? new Handlebars.SafeString(mathTextHtml(value)) : value;
+}
+
+/**
  * Gives the capital letter of a position: 0 is A, 1 is B.
  * @param index The zero-based position.
  * @returns The letter, one ASCII capital.
@@ -120,6 +176,7 @@ async function readMathTemplate(name: string): Promise<string> {
  */
 export async function renderMathLesson(lesson: MathLesson): Promise<string> {
     const env = Handlebars.create();
+    env.registerHelper('mathText', (text: unknown) => mathText(text, lesson.grade));
     for (const id of [...MATH_STEP_IDS, 'bilingual', 'picture']) {
         env.registerPartial(`math/${id}`, await readMathTemplate(id));
     }
