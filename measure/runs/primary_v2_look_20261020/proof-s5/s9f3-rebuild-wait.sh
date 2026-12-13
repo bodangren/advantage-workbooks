@@ -22,22 +22,54 @@ TRIES=${1:-180}
 BOOKS="adventure-8.1 adventure-8.3 adventure-9.2"
 
 BASE_BLOB=$(git -C $REPO rev-parse $FIX3_BASE:$KIT)
+PARTIAL=dashboard/templates/partials/primary/comprehension-check.html
+BASE_PARTIAL=$(git -C $REPO rev-parse $FIX3_BASE:$PARTIAL)
 echo "the kit blob at fix3_base_sha $BASE_BLOB"
+echo "the score box partial blob at fix3_base_sha $BASE_PARTIAL"
 
 echo "== the wait for the kit commit ($(date +%H:%M:%S))"
 landed=0
+ready=0
+landed_at=0
 for i in $(seq 1 "$TRIES"); do
   NOW=$(git -C $REPO rev-parse HEAD:$KIT 2>/dev/null || echo none)
   if [ "$NOW" != "$BASE_BLOB" ]; then
+    if [ "$landed" = 0 ]; then landed_at=$(date +%s); fi
     landed=1
-    echo "the kit commit landed: the kit blob at HEAD is $NOW"
-    break
+    # The tree must be quiet: no uncommitted change under dashboard (a mutant of the Green role
+    # lives there), and the last commit at least 3 minutes old (the Green role commits the kit
+    # and the score box partial, and it can commit again after a test fix).
+    DIRTY=$(git -C $REPO status --porcelain -- dashboard | grep -c . || true)
+    LAST=$(git -C $REPO log -1 --format=%ct)
+    AGE=$(( $(date +%s) - LAST ))
+    NOW_PARTIAL=$(git -C $REPO rev-parse HEAD:$PARTIAL 2>/dev/null || echo none)
+    if [ "$DIRTY" = 0 ] && [ "$AGE" -ge 180 ]; then
+      if [ "$NOW_PARTIAL" != "$BASE_PARTIAL" ]; then
+        echo "the kit commit and the score box change landed, the tree is quiet: the rebuild starts"
+        ready=1
+        break
+      fi
+      WAITED=$(( $(date +%s) - landed_at ))
+      if [ "$WAITED" -ge 1200 ]; then
+        echo "the kit commit landed and the tree is quiet. The score box partial holds no change after $WAITED s."
+        ready=1
+        break
+      fi
+      if [ $((i % 5)) -eq 1 ]; then echo "waiting for the score box change: $WAITED s"; fi
+    else
+      if [ $((i % 5)) -eq 1 ]; then echo "waiting for the tree to settle: edited files under dashboard $DIRTY, the last commit $AGE s old"; fi
+    fi
+  else
+    if [ $((i % 5)) -eq 1 ]; then echo "waiting for the kit commit: try $i of $TRIES ($(date +%H:%M:%S))"; fi
   fi
-  if [ $((i % 5)) -eq 1 ]; then echo "waiting for the kit commit: try $i of $TRIES ($(date +%H:%M:%S))"; fi
   sleep 60
 done
 if [ "$landed" != 1 ]; then
   echo "STOP: the kit commit did not land in $TRIES tries"
+  exit 1
+fi
+if [ "$ready" != 1 ]; then
+  echo "STOP: the tree did not settle in $TRIES tries. A mutant of the Green role may be live."
   exit 1
 fi
 
