@@ -1,0 +1,270 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /home/daniebo/Desktop/Workbooks/dashboard
+
+stdout | __tests__/chibi-quest-step3-group.test.ts > chibi-quest step 3 group (S9 fix round 3, rule B-4) > R32: lesson 10 of Adventure 9.3 keeps its step 3 header, picture, and paragraph 1 on one page
+lesson 10 steps_found 13 step3_header_page 7 hero_page 8 paragraph1_page 8 anchor_page 7 number_page 8
+
+stdout | __tests__/chibi-quest-step3-group.test.ts > chibi-quest step 3 group (S9 fix round 3, rule B-4) > R32: lesson 13 of Adventure 9.3 keeps its step 3 header, picture, and paragraph 1 on one page
+lesson 13 steps_found 13 step3_header_page 7 hero_page 8 paragraph1_page 8 anchor_page 7 number_page 8
+
+stdout | __tests__/chibi-quest-step3-group.test.ts > chibi-quest step 3 group (S9 fix round 3, rule B-4) > R33: lesson 3 of Adventure 9.3, which fits, keeps the layout of the base keep values
+lesson 3 declarations_replaced 0
+
+stdout | __tests__/chibi-quest-step3-group.test.ts > chibi-quest step 3 group (S9 fix round 3, rule B-4) > R33: lesson 5 of Adventure 9.3, which fits, keeps the layout of the base keep values
+lesson 5 declarations_replaced 0
+
+stdout | __tests__/chibi-quest-step3-group.test.ts > chibi-quest step 3 group (S9 fix round 3, rule B-4) > R33: lesson 9 of Adventure 9.3, which fits, keeps the layout of the base keep values
+lesson 9 declarations_replaced 0
+
+stdout | __tests__/chibi-quest-step3-group.test.ts > chibi-quest step 3 group (S9 fix round 3, rule B-4) > R33: lesson 11 of Adventure 9.3, which fits, keeps the layout of the base keep values
+lesson 11 declarations_replaced 0
+
+ ❯ __tests__/chibi-quest-step3-group.test.ts (8 tests | 7 failed) 1680ms
+   ❯ chibi-quest step 3 group (S9 fix round 3, rule B-4) (8)
+     × R31: the container keeps the group whole and the hero row and its paragraph may split 50ms
+     × R32: lesson 10 of Adventure 9.3 keeps its step 3 header, picture, and paragraph 1 on one page 789ms
+     × R32: lesson 13 of Adventure 9.3 keeps its step 3 header, picture, and paragraph 1 on one page 702ms
+     × R33: lesson 3 of Adventure 9.3, which fits, keeps the layout of the base keep values 2ms
+     × R33: lesson 5 of Adventure 9.3, which fits, keeps the layout of the base keep values 1ms
+     × R33: lesson 9 of Adventure 9.3, which fits, keeps the layout of the base keep values 1ms
+     × R33: lesson 11 of Adventure 9.3, which fits, keeps the layout of the base keep values 1ms
+stdout | __tests__/chibi-quest-score-box.test.ts > chibi-quest score box (S9 fix round 3, finding N11) > R37: the score box total equals the scored items of the lesson > R37: lesson 1 of Adventure 9.3 prints a score box total equal to its scored items
+lesson 1 scored_items 4 question_boxes 4 score_box_total 5
+
+stdout | __tests__/chibi-quest-score-box.test.ts > chibi-quest score box (S9 fix round 3, finding N11) > R37: the score box total equals the scored items of the lesson > R37: lesson 7 of Adventure 9.3 prints a score box total equal to its scored items
+lesson 7 scored_items 4 question_boxes 4 score_box_total 5
+
+stdout | __tests__/chibi-quest-score-box.test.ts > chibi-quest score box (S9 fix round 3, finding N11) > R37: the score box total equals the scored items of the lesson > R37: lesson 14 of Adventure 9.3 prints a score box total equal to its scored items
+lesson 14 scored_items 4 question_boxes 4 score_box_total 5
+
+stdout | __tests__/chibi-quest-score-box.test.ts > chibi-quest score box (S9 fix round 3, finding N11) > R38: the three performance labels use the total > R38: a chibi-quest lesson with 3 scored items prints Excellent, Good, and Review needed with that total
+scored_items 3 question_boxes 3 labels Excellent (5/5) | Good (4/5) | Review needed (3 or less)
+
+stdout | __tests__/chibi-quest-score-box.test.ts > chibi-quest score box (S9 fix round 3, finding N11) > R38: the three performance labels use the total > R38: a chibi-quest lesson with 4 scored items prints Excellent, Good, and Review needed with that total
+scored_items 4 question_boxes 4 labels Excellent (5/5) | Good (4/5) | Review needed (3 or less)
+
+stdout | __tests__/chibi-quest-score-box.test.ts > chibi-quest score box (S9 fix round 3, finding N11) > R38: the three performance labels use the total > R38: a chibi-quest lesson with 6 scored items prints Excellent, Good, and Review needed with that total
+scored_items 6 question_boxes 6 labels Excellent (5/5) | Good (4/5) | Review needed (3 or less)
+
+ ❯ __tests__/chibi-quest-score-box.test.ts (12 tests | 6 failed) 694ms
+   ❯ chibi-quest score box (S9 fix round 3, finding N11) (12)
+     ❯ R37: the score box total equals the scored items of the lesson (3)
+       × R37: lesson 1 of Adventure 9.3 prints a score box total equal to its scored items 189ms
+       × R37: lesson 7 of Adventure 9.3 prints a score box total equal to its scored items 54ms
+       × R37: lesson 14 of Adventure 9.3 prints a score box total equal to its scored items 60ms
+     ❯ R38: the three performance labels use the total (4)
+       × R38: a chibi-quest lesson with 3 scored items prints Excellent, Good, and Review needed with that total 42ms
+       × R38: a chibi-quest lesson with 4 scored items prints Excellent, Good, and Review needed with that total 43ms
+       × R38: a chibi-quest lesson with 6 scored items prints Excellent, Good, and Review needed with that total 32ms
+stdout | __tests__/chibi-quest-page-flow.test.ts > chibi-quest page flow (S5.R5, UX2-3 option B) > puts the hero and paragraph 1 in one two-column row (option B)
+hero_row_width_mm 84.8
+
+ ❯ __tests__/chibi-quest-page-flow.test.ts (5 tests | 1 failed) 143ms
+   ❯ chibi-quest page flow (S5.R5, UX2-3 option B) (5)
+     × puts the hero and paragraph 1 in one two-column row (option B) 16ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/chibi-quest-page-flow.test.ts > chibi-quest page flow (S5.R5, UX2-3 option B) > puts the hero and paragraph 1 in one two-column row (option B)
+AssertionError: .look-chibi-quest .chibi-hero-row break-inside: expected 'avoid' to be 'auto' // Object.is equality
+
+Expected: "auto"
+Received: "avoid"
+
+ ❯ __tests__/chibi-quest-page-flow.test.ts:200:88
+    198|     // S9 fix round 3 (row R36, rule B-4): a group taller than the pag…
+    199|     // row may split inside paragraph 1. The keep container holds the …
+    200|     expect(winningProperty(css, HERO_ROW, 'break-inside'), `${HERO_ROW…
+       |                                                                                        ^
+    201|     expect(winningProperty(css, HERO_ROW, 'page-break-inside'), `${HER…
+    202|     expect(winningProperty(css, STEP3_KEEP, 'break-inside'), `${STEP3_…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  __tests__/chibi-quest-score-box.test.ts > chibi-quest score box (S9 fix round 3, finding N11) > R37: the score box total equals the scored items of the lesson > R37: lesson 1 of Adventure 9.3 prints a score box total equal to its scored items
+AssertionError: score box total of lesson 1: expected 5 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 5
+
+ ❯ __tests__/chibi-quest-score-box.test.ts:179:72
+    177|         expect(fixture.scoredItems, `scored items of lesson ${n}`).toB…
+    178|         expect(read.questionBoxes, `question boxes of lesson ${n}`).to…
+    179|         expect(Number(printed?.[1]), `score box total of lesson ${n}`)…
+       |                                                                        ^
+    180|       },
+    181|       120_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  __tests__/chibi-quest-score-box.test.ts > chibi-quest score box (S9 fix round 3, finding N11) > R37: the score box total equals the scored items of the lesson > R37: lesson 7 of Adventure 9.3 prints a score box total equal to its scored items
+AssertionError: score box total of lesson 7: expected 5 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 5
+
+ ❯ __tests__/chibi-quest-score-box.test.ts:179:72
+    177|         expect(fixture.scoredItems, `scored items of lesson ${n}`).toB…
+    178|         expect(read.questionBoxes, `question boxes of lesson ${n}`).to…
+    179|         expect(Number(printed?.[1]), `score box total of lesson ${n}`)…
+       |                                                                        ^
+    180|       },
+    181|       120_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  __tests__/chibi-quest-score-box.test.ts > chibi-quest score box (S9 fix round 3, finding N11) > R37: the score box total equals the scored items of the lesson > R37: lesson 14 of Adventure 9.3 prints a score box total equal to its scored items
+AssertionError: score box total of lesson 14: expected 5 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 5
+
+ ❯ __tests__/chibi-quest-score-box.test.ts:179:72
+    177|         expect(fixture.scoredItems, `scored items of lesson ${n}`).toB…
+    178|         expect(read.questionBoxes, `question boxes of lesson ${n}`).to…
+    179|         expect(Number(printed?.[1]), `score box total of lesson ${n}`)…
+       |                                                                        ^
+    180|       },
+    181|       120_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  __tests__/chibi-quest-score-box.test.ts > chibi-quest score box (S9 fix round 3, finding N11) > R38: the three performance labels use the total > R38: a chibi-quest lesson with 3 scored items prints Excellent, Good, and Review needed with that total
+AssertionError: score box divider: expected '/ 5' to be '/ 3' // Object.is equality
+
+Expected: "/ 3"
+Received: "/ 5"
+
+ ❯ __tests__/chibi-quest-score-box.test.ts:195:51
+    193|         console.log(`scored_items ${count} question_boxes ${read.quest…
+    194|         expect(read.questionBoxes, 'question boxes').toBe(count);
+    195|         expect(read.divider, 'score box divider').toBe(`/ ${count}`);
+       |                                                   ^
+    196|         expect(read.labels, 'performance labels').toEqual([
+    197|           `Excellent (${count}/${count})`,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  __tests__/chibi-quest-score-box.test.ts > chibi-quest score box (S9 fix round 3, finding N11) > R38: the three performance labels use the total > R38: a chibi-quest lesson with 4 scored items prints Excellent, Good, and Review needed with that total
+AssertionError: score box divider: expected '/ 5' to be '/ 4' // Object.is equality
+
+Expected: "/ 4"
+Received: "/ 5"
+
+ ❯ __tests__/chibi-quest-score-box.test.ts:195:51
+    193|         console.log(`scored_items ${count} question_boxes ${read.quest…
+    194|         expect(read.questionBoxes, 'question boxes').toBe(count);
+    195|         expect(read.divider, 'score box divider').toBe(`/ ${count}`);
+       |                                                   ^
+    196|         expect(read.labels, 'performance labels').toEqual([
+    197|           `Excellent (${count}/${count})`,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  __tests__/chibi-quest-score-box.test.ts > chibi-quest score box (S9 fix round 3, finding N11) > R38: the three performance labels use the total > R38: a chibi-quest lesson with 6 scored items prints Excellent, Good, and Review needed with that total
+AssertionError: score box divider: expected '/ 5' to be '/ 6' // Object.is equality
+
+Expected: "/ 6"
+Received: "/ 5"
+
+ ❯ __tests__/chibi-quest-score-box.test.ts:195:51
+    193|         console.log(`scored_items ${count} question_boxes ${read.quest…
+    194|         expect(read.questionBoxes, 'question boxes').toBe(count);
+    195|         expect(read.divider, 'score box divider').toBe(`/ ${count}`);
+       |                                                   ^
+    196|         expect(read.labels, 'performance labels').toEqual([
+    197|           `Excellent (${count}/${count})`,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  __tests__/chibi-quest-step3-group.test.ts > chibi-quest step 3 group (S9 fix round 3, rule B-4) > R31: the container keeps the group whole and the hero row and its paragraph may split
+AssertionError: .look-chibi-quest .chibi-hero-row break-inside: expected 'avoid' to be 'auto' // Object.is equality
+
+Expected: "auto"
+Received: "avoid"
+
+ ❯ __tests__/chibi-quest-step3-group.test.ts:322:83
+    320|     for (const property of BREAK_PROPERTIES) {
+    321|       expect(winningProperty(css, KEEP, property), `${KEEP} ${property…
+    322|       expect(winningProperty(css, HERO_ROW, property), `${HERO_ROW} ${…
+       |                                                                                   ^
+    323|       expect(winningProperty(css, HERO_PARAGRAPH, property), `${HERO_P…
+    324|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  __tests__/chibi-quest-step3-group.test.ts > chibi-quest step 3 group (S9 fix round 3, rule B-4) > R32: lesson 10 of Adventure 9.3 keeps its step 3 header, picture, and paragraph 1 on one page
+AssertionError: hero page equals the header page in lesson 10: expected 8 to be 7 // Object.is equality
+
+- Expected
++ Received
+
+- 7
++ 8
+
+ ❯ __tests__/chibi-quest-step3-group.test.ts:360:77
+    358|       expect(pages.hero, 'hero picture page').toBeGreaterThan(0);
+    359|       expect(pages.paragraph1, 'paragraph 1 page').toBeGreaterThan(0);
+    360|       expect(pages.hero, `hero page equals the header page in lesson $…
+       |                                                                             ^
+    361|       expect(pages.paragraph1, `paragraph 1 page equals the header pag…
+    362|       expect(pages.number, `the paragraph number 1 sits on the page of…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  __tests__/chibi-quest-step3-group.test.ts > chibi-quest step 3 group (S9 fix round 3, rule B-4) > R32: lesson 13 of Adventure 9.3 keeps its step 3 header, picture, and paragraph 1 on one page
+AssertionError: hero page equals the header page in lesson 13: expected 8 to be 7 // Object.is equality
+
+- Expected
++ Received
+
+- 7
++ 8
+
+ ❯ __tests__/chibi-quest-step3-group.test.ts:360:77
+    358|       expect(pages.hero, 'hero picture page').toBeGreaterThan(0);
+    359|       expect(pages.paragraph1, 'paragraph 1 page').toBeGreaterThan(0);
+    360|       expect(pages.hero, `hero page equals the header page in lesson $…
+       |                                                                             ^
+    361|       expect(pages.paragraph1, `paragraph 1 page equals the header pag…
+    362|       expect(pages.number, `the paragraph number 1 sits on the page of…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  __tests__/chibi-quest-step3-group.test.ts > chibi-quest step 3 group (S9 fix round 3, rule B-4) > R33: lesson 3 of Adventure 9.3, which fits, keeps the layout of the base keep values
+ FAIL  __tests__/chibi-quest-step3-group.test.ts > chibi-quest step 3 group (S9 fix round 3, rule B-4) > R33: lesson 5 of Adventure 9.3, which fits, keeps the layout of the base keep values
+ FAIL  __tests__/chibi-quest-step3-group.test.ts > chibi-quest step 3 group (S9 fix round 3, rule B-4) > R33: lesson 9 of Adventure 9.3, which fits, keeps the layout of the base keep values
+ FAIL  __tests__/chibi-quest-step3-group.test.ts > chibi-quest step 3 group (S9 fix round 3, rule B-4) > R33: lesson 11 of Adventure 9.3, which fits, keeps the layout of the base keep values
+AssertionError: declarations that differ between the product CSS and the base keep CSS: expected 0 to be greater than or equal to 2
+ ❯ __tests__/chibi-quest-step3-group.test.ts:374:98
+    372|       const replaced = differingDeclarations(css, variantCss);
+    373|       console.log(`lesson ${n} declarations_replaced ${replaced}`);
+    374|       expect(replaced, 'declarations that differ between the product C…
+       |                                                                                                  ^
+    375|       const fixture = fixtureLesson(BOOK_FOLDER, n);
+    376|       expect(fixture.thaiLeft, 'Thai characters left in the lesson').t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  3 failed | 2 passed (5)
+      Tests  14 failed | 18 passed (32)
+   Start at  14:44:57
+   Duration  5.67s (tests 49%, environment 30%, import 16%, setup 3%, transform 1%)
+
+    Isolate  5 workers spawned · ~390ms startup each (spawn + environment, per file)
+             at least ~1.56s faster with isolate: false — reuses workers across files instead of one per file
+
+EXIT=1

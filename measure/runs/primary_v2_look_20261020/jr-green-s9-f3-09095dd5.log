@@ -1,0 +1,193 @@
+Green log S9.F3 fix round 3 (track primary_v2_look_20261020, run_id 10855)
+role: Green for task S9.F3, the kit fix round 3 (rule B-4 only, and finding N11 in the same round)
+role_base_sha 09095dd55a79b89cb5c1dad384410c2661d4570d (HEAD at start; expected 09095dd5 or later)
+phase_base_sha eec618ea9815510b2e292f2e5f3117a0301cc20a (the S9 gates and the per-book project rows)
+fix3_base_sha 5b34a77222c84aec8b553869f7095ab28d6a91b3 (immutable; the strategy commit)
+Red commits 0476525cab0c, 453607900e3c, b310969779df, 09095dd55a79 (the committed Red tests; not edited)
+Red log measure/runs/primary_v2_look_20261020/mid-red-s9-f3-5b34a772.log (run 10838)
+
+PM decision D-S9-22 (binding): rule B-4 only ran. Rule A-1 did not run. The kit holds no
+`body.look-chibi-quest` line-height and no `.look-chibi-quest .article-text` rule. The classic golden
+stays unchanged. N11 (the score box total) ran in the same round. No plan line was edited (the plan
+task S9.F3 stays `[~]`; the plan evidence is the orchestrator's step).
+
+== PRODUCT COMMITS (explicit paths only)
+
+P1 508a40e1f47e43bab2cda8c29310ae5488e0e3ec
+  measure(green): phase S9 fix round 3 the step 3 hero row breaks inside its paragraph and the score box total follows the questions
+  files: dashboard/lib/document-wrapper/chibi-quest-styles.ts
+         dashboard/templates/partials/primary/comprehension-check.html
+         dashboard/lib/template-renderer.ts
+         dashboard/__tests__/fixtures/section-order-hashes.json
+  The kit file: the two B-4 rules and their two comments. The partial: the chibi-quest branch of
+  the score box and the three labels. The renderer: score_total, score_good, score_review set for
+  the chibi-quest look only. The fixture: the 5 chibi keys re-pinned.
+
+P2 f2018d52d2e3be401807fa24cc23b959c4e85545
+  measure(green): phase S9 fix round 3 the score total reads a lesson without questions as zero
+  file: dashboard/lib/template-renderer.ts
+  Why a second product commit: the full suite found that one test (__tests__/print-export.test.ts
+  "renders one lesson with or without its answer key page") builds a lesson with no
+  comprehension_questions. P1 read `lesson.comprehension_questions.length` and threw. P2 reads
+  `lesson.comprehension_questions?.length ?? 0`. Every book lesson holds questions, so P2 changes
+  no byte of any book output. The brief asked for ONE product commit. The type error was a real
+  regression with an existing test, so the correctness fix landed as a second product commit and
+  is recorded here as a deviation.
+
+== F3-G1: RED AT THE BASE (rerun by Green, 5 files, under heavy-run)
+
+RED_TEST_COMMAND = cd dashboard && CI=true npx vitest run __tests__/chibi-quest-step3-group.test.ts
+  __tests__/chibi-quest-score-box.test.ts __tests__/chibi-quest-classic-print.test.ts
+  __tests__/chibi-quest-page-flow.test.ts __tests__/chibi-quest-kit.test.ts
+Result: Test Files 3 failed | 2 passed (5); Tests 14 failed | 18 passed (32); EXIT=1.
+Per file (tests / failed):
+  chibi-quest-step3-group.test.ts    8 / 7   (R31, R32 x2, R33 x4; R34 passes)
+  chibi-quest-score-box.test.ts     12 / 6   (R37 x3, R38 x3 for N=3,4,6; R38 N=5, R39 x4, R40 pass)
+  chibi-quest-classic-print.test.ts  1 / 0   (R30 PIN)
+  chibi-quest-page-flow.test.ts      5 / 1   (R36)
+  chibi-quest-kit.test.ts            6 / 0
+Exactly the Red Log counts. No row failed for another reason.
+Raw: measure/runs/primary_v2_look_20261020/s9f3-green-red-rerun.raw
+
+== GATE TABLE
+
+| Gate | Command (heavy-run, TMPDIR=/home/daniebo/.cache/tmp, CI=true) | Result |
+|---|---|---|
+| F3-G2a GREEN_TEST_COMMAND | 8 files: step3-group, score-box, classic-print, page-flow, kit, toc-fit, badge-fit, section-order-regression | Test Files 8 passed (8); Tests 75 passed (75); EXIT=0 (before the re-pin the same command gave 68 passed and the 7 expected section-order failures) |
+| F3-G2b per-book projects | 11 project files, MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a | Test Files 11 passed (11); Tests 172 passed (172) = 12 (quest-5) + 16 x 10; EXIT=0 |
+| F3-G2c quest-5-fix-r1 | quest-5-fix-r1.test.ts, MEASURE_PHASE_BASE_SHA=d23171ba | Tests 12 passed (12); EXIT=0 |
+| F3-G2d-1 PROJECT_LINT | npx eslint on the 3 changed product files and the 6 test/helper files (--no-error-on-unmatched-pattern) | EXIT_LINT=0 |
+| F3-G2d-2 PROJECT_CHECKS | npx tsc --noEmit | EXIT_TSC=0 |
+| F3-G2d-3 follow-up | npx tsc, npx eslint lib/template-renderer.ts, print-export + score-box + section-order | EXIT_TSC=0, EXIT_LINT=0, 3 files / 40 tests passed, EXIT=0 |
+| F3-G3 mutants | see the mutant map below (12 mutants) | every mutant EXIT=1 and the named rows failed; every scratch tree CLEAN=yes |
+| F3-G2e PROJECT_TESTS | full suite, one run, clean Git worktree at the Green head f2018d52 | Test Files 10 failed | 275 passed | 1 skipped (286); Tests 11 failed | 5063 passed | 6 skipped (5080); EXIT=1. All 11 are outside this round; see the full-suite table. |
+
+Raw: s9f3-green-a2.raw, s9f3-green-b.raw, s9f3-green-cd.raw, s9f3-green-fixup.raw
+
+== FULL SUITE (record run: e3), worktree /home/daniebo/.cache/tmp/s9f3-green-wt at f2018d52
+
+The worktree was made with `git worktree add --detach ... f2018d52`, dashboard/node_modules linked
+to the main tree, and two git-ignored inputs added because the tests read them:
+  1. /home/daniebo/.cache/tmp/mastery-advantage -> /home/daniebo/Desktop/mastery-advantage (the
+     phonics graph that lib/storytime/files.ts reads at REPO_ROOT/../mastery-advantage).
+  2. content/storytime/l2/print/pictures (2.6 GB, ignored) copied from the main tree, because the
+     storytime cover and print tests read the accepted Forge delivery. A symlink there would show as
+     an untracked path (git ignores a directory pattern, not a symlink), so the folder was copied.
+No .env file and no secret was copied. The worktree was removed after the run.
+
+The 11 failing tests, with owner:
+| # | File and test | Owner | Proof |
+|---|---|---|---|
+| 1 | quest-cover-f10.test.ts > T7 | storytime cover options track | same name fails at fix3_base_sha (base 12-file run) |
+| 2 | quest-cover-f1f2.test.ts > G4 | storytime cover options track | same name fails at fix3_base_sha |
+| 3 | quest-cover-f3f6.test.ts > D8 | storytime cover options track | same name fails at fix3_base_sha |
+| 4 | quest-cover-hlogo.test.ts > A2 | storytime cover options track | same name fails at fix3_base_sha |
+| 5 | quest-cover-hlogo.test.ts > A9 | storytime cover options track | same name fails at fix3_base_sha |
+| 6 | quest-cover-readers-r2.test.ts > R4 | storytime cover options track | same name fails at fix3_base_sha |
+| 7 | quest-cover-readers-r2b.test.ts > B12 | storytime cover options track | same name fails at fix3_base_sha |
+| 8 | quest-cover-readers-r2c.test.ts > C11 | storytime cover options track | same name fails at fix3_base_sha |
+| 9 | storytime-unit2-scope.test.ts > FR-6.7 base hashes | storytime unit 2 track | same name fails at fix3_base_sha |
+| 10 | storytime-unit2-word-keys.test.ts > baseline 0dcb45d4 | storytime unit 2 track | same name fails at fix3_base_sha |
+| 11 | quest-cover-template.test.ts > T18 leaf colour tokens | worktree path artifact | see below |
+
+Proof run at fix3_base_sha: worktree /home/daniebo/.cache/tmp/s9f3-base-wt at 5b34a772, same linked
+node_modules, same mastery graph symlink, the same picture folder copied. The same 12 files gave
+Test Files 9 failed | 3 passed (12); Tests 10 failed | 370 passed (380); EXIT=1. Its 10 names are
+items 1 to 10 of the table. Item 11 passed at the base.
+Raw: s9f3-green-base12.raw
+
+Item 11 (T18) is an artifact of the worktree path. T18 scans the whole leaf HTML for named colour
+words. The leaf HTML embeds the absolute print-font URLs, and the Green worktree path
+`/home/daniebo/.cache/tmp/s9f3-green-wt/` holds the word `green`, which the word boundary matches
+(the hyphen is a boundary). A scratch probe printed the first hits at `.../s9f3-green-wt/dashboard/
+assets/print-fonts/andika-regular.ttf`. The same test passes in the base worktree (path
+`s9f3-base-wt`, no `green`) and passed in the base 12-file run. This is not a product failure.
+Raw: s9f3-green-e3.raw (the failing lines; 4 lines with Thai content of another track were dropped,
+0 Thai characters left)
+
+Faults recorded for the record:
+  - The first full-suite attempt at 508a40e1 had 150 failures. Cause: the worktree lacked the
+    mastery-advantage sibling and the l2 picture folder. The fixtures above were added and a
+    diagnosis run of the 36 failing files gave 84 failures, all from the picture folder. These runs
+    are environment probes, not gate records.
+  - The second full-suite attempt at 508a40e1 (with the fixtures, before P2) gave 13 failures: the
+    10 above, print-export (fixed by P2), quest-cover-build ADV3-6 (a Ghostscript ioerror under the
+    load of a parallel mutant run; it passed in the final record run), and T18 (the path artifact).
+  - The record run e3 ran alone, with no other heavy job.
+
+== MUTANT MAP (F3-G3)
+
+Scratch copies outside the repo: /home/daniebo/.cache/tmp/s9f3-mut-wt and .../s9f3-mut2-wt at the
+Green head. Each mutant is one exact-text edit, one targeted vitest run, and one restore. Every
+scratch tree printed CLEAN=yes after its restore. The repository worktree was never edited.
+Full record: measure/runs/primary_v2_look_20261020/green-s9-f3-mutants-508a40e1.txt
+
+| Mutant | Edit | Named row(s) that failed | Exit |
+|---|---|---|---|
+| M74  | .chibi-hero-row back to avoid/avoid | R31, R32 x2, R36 | 1 |
+| M74b | the two row break declarations deleted (paragraph kept) | R31, R36; R32 passes (as the Red log says) | 1 |
+| M75  | the paragraph release deleted | R31, R32 x2 | 1 |
+| M76  | .chibi-step3-keep set to auto | R31, R33 x4, and R36 (the container assertion); R32 passes | 1 |
+| M77  | break-inside: avoid on .chibi-hero-row .article-image-area | R31, R32 x2 | 1 |
+| M79  | .inline-img-box break-inside changed to auto | S9-R11 (quest-6.1 file) | 1 |
+| M80  | a fifth commit of the helper file | S9-R15 "Helper commits: 5" (quest-6.1 file) | 1 |
+| M82  | chibi score box and labels hard-coded back to 5 | R37 x3, R38 x3 | 1 |
+| M83  | chibi labels fixed at 5, total follows N | R38 x3; R37 passes | 1 |
+| M84a | classic primary partial branch changed | R39 primary x2 | 1 |
+| M84b | classic Secondary partial branch changed | R39 secondary x2 | 1 |
+| M73  | body line-height added to the classic lib/document-wrapper/styles.ts | R30 | 1 |
+
+Raw: s9f3-green-mutants-a.raw, s9f3-green-mutants-b.raw, s9f3-green-mutants-c.raw
+
+== RE-PINNED HASH KEYS (__tests__/fixtures/section-order-hashes.json)
+
+Exactly 5 keys changed. The 12 other keys keep their bytes (quest-5-fix-r1 R30 audits the classic
+output). The stored values are the digests of THIS build, not the Red scratch values. The Red scratch
+used a different whitespace in the partial and its SPARSE/ABSENT/LEGACY values differ; the fixture is
+data from the Green output, so the Green values stand.
+
+| Key | Old first 12 | New first 12 |
+|---|---|---|
+| FULL/chibi-quest       | d882c4bea6e9 | 6dfb71cce168 |
+| SPARSE/chibi-quest     | be9398510b23 | 9f9df559d239 |
+| ABSENT/chibi-quest     | fe8efba6b80e | be067d32aba6 |
+| LEGACY/chibi-quest     | a22c10f1015e | dfea554f084e |
+| FULL-strip/chibi-quest | 7c5c76508fa3 | 95c52e5ed800 |
+
+== CHECKLIST
+
+- Edited product files, exactly: dashboard/lib/document-wrapper/chibi-quest-styles.ts,
+  dashboard/templates/partials/primary/comprehension-check.html, dashboard/lib/template-renderer.ts,
+  dashboard/__tests__/fixtures/section-order-hashes.json. No test file and no helper was edited.
+- No A-1 rule. The kit holds no `body.look-chibi-quest` and no `.look-chibi-quest .article-text`.
+- The comments above .inline-img-box and .chibi-hero-row say that the container keeps the group
+  whole and that a group taller than a page splits inside paragraph 1 so the header stays with the
+  picture. The kit test scans the CSS text (comments included) and passes.
+- The classic Primary branch and the Secondary partial print byte-identical to today (R39 pins it).
+- The chibi score box prints `/ N` and Excellent (N/N), Good (N-1/N), Review needed (N-2 or less).
+- No book was built. No archive move and no closeout metadata change. plan.md was not edited.
+- No Thai character sits in this log, in the product commits, or in the evidence files (checked by
+  codepoint count before the log commit; the full-suite raw has 4 lines of another track's Thai
+  content dropped).
+- Unrelated work preserved: the untracked dashboard files and the modified measure/video files of
+  other roles were not staged.
+
+MEASURE_AGENT_RESULT
+role: green
+run_id: 10855
+track: primary_v2_look_20261020
+phase: S9
+task: S9.F3
+role_base_sha: 09095dd55a79b89cb5c1dad384410c2661d4570d
+fix3_base_sha: 5b34a77222c84aec8b553869f7095ab28d6a91b3
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+product_commits: 508a40e1f47e43bab2cda8c29310ae5488e0e3ec, f2018d52d2e3be401807fa24cc23b959c4e85545
+log_commit: this commit
+gate_a: exit 0 (8 files, 75 tests)
+gate_b: exit 0 (11 files, 172 tests)
+gate_c: exit 0 (12 tests)
+gate_lint: exit 0
+gate_tsc: exit 0
+gate_full_suite: exit 1, 11 failed of 5080; 10 pre-existing at fix3_base_sha and 1 worktree path artifact
+gate_mutants: 12 of 12 failed their named rows; trees clean
+status: complete

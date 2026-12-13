@@ -1,0 +1,35 @@
+Green mutant record, phase S9 fix round 3, track primary_v2_look_20261020 (run_id 10855)
+Green head: 508a40e1f47e43bab2cda8c29310ae5488e0e3ec (P1) and f2018d52d2e3be401807fa24cc23b959c4e85545 (P2)
+Scratch copies outside the repo: /home/daniebo/.cache/tmp/s9f3-mut-wt (M74, M74b, M75, M76, M77, M82, M83, M84a, M84b, M73)
+and /home/daniebo/.cache/tmp/s9f3-mut2-wt (M79, M80). Both are detached worktrees at the Green head.
+Each mutant is one exact-text edit of the product change, one targeted vitest run, and one restore.
+After every mutant the scratch tree printed CLEAN=yes (git status --short empty). The mut2 worktree
+was removed after M80 because M80 makes a commit. The repository worktree was never edited.
+
+mutant  edit                                                       expected rows (Red log)            observed result                                        expected failed  observed failed
+M74     .chibi-hero-row back to avoid; avoid                        R31, R32 x2, R36                   exit 1; R31, R32 x2 (step3-group), R36 (page-flow)     4                4
+M74b    the two row break declarations deleted (paragraph kept)      R31, R36; R32 passes               exit 1; R31, R36; R32 passes                           2                2
+M75     the paragraph release deleted                              R31, R32 x2                        exit 1; R31, R32 x2                                    3                3
+M76     .chibi-step3-keep set to auto                               R31, R33 x4; R32 passes            exit 1; R31, R33 x4, R36 (container avoid); R32 passes  5                6
+M77     break-inside: avoid added to .chibi-hero-row .article-image-area  R31, R32 x2                  exit 1; R31, R32 x2                                    3                3
+M79     .inline-img-box break-inside changed to auto                S9-R11 (quest-6.1 file)            exit 1; S9-R11 (quest-6.1)                             1                1
+M80     a fifth commit of the helper file                           S9-R15 (quest-6.1 file)            exit 1; S9-R15 "Helper commits: 5"                     1                1
+M82     chibi score box and labels hard-coded back to 5             R37 x3, R38 x3                     exit 1; R37 x3, R38 x3                                 6                6
+M83     chibi labels fixed at 5, total follows N                    R38 x3; R37 passes                 exit 1; R38 x3; R37 passes                             3                3
+M84a    classic primary partial branch changed                      R39 primary x2                     exit 1; R39 primary x2                                 2                2
+M84b    classic Secondary partial branch changed                    R39 secondary x2                   exit 1; R39 secondary x2                               2                2
+M73     body line-height added to the classic lib/document-wrapper/styles.ts  R30                  exit 1; R30                                            1                1
+
+Notes:
+- M74b leaves R32 passing (a row with no break declaration lays out as auto), exactly as the Red log says.
+- M76 also fails the page-flow row R36, because that row asserts break-inside: avoid on the
+  .chibi-step3-keep container. The Red log lists R31 and R33 x4 for M76; R36 is an extra named row
+  of the same mutant, not a different cause.
+- M79 and M80 ran with MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a on the
+  quest-6.1 project file (the helper rows are shared by the 10 per-book files).
+- M84a changes the classic primary branch to "Excellent (5/6)"; M84b changes the classic Secondary
+  partial to "Excellent (5/6)".
+- Every mutant failed with exit 1 against the Green product change. No mutant passed its named row.
+
+Per-mutant raw vitest logs (not committed; scratch): /tmp/opencode/mutants/<id>.log
+Mutant driver scripts (scratch): /home/daniebo/.cache/tmp/s9f3-mutants/{mutate.py,run_mutant.sh,run_b.sh}

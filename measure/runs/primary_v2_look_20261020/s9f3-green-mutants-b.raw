@@ -1,0 +1,14 @@
+== M79 ==
+applied M79
+M79 EXIT=1
+M79 CLEAN=yes
+      1 __tests__/quest-6.1-project.test.ts
+     × S9-R11: the print kit keeps its bytes, except the rules and the partial of the S9 fix rounds 28ms
+ FAIL  __tests__/quest-6.1-project.test.ts > S9 Quest 6.1 project (phase S9, track primary_v2_look_20261020) > S9-R11: the print kit keeps its bytes, except the rules and the partial of the S9 fix rounds
+== M80 ==
+applied M80
+M80 helper commits: 5
+M80 EXIT=1
+      1 __tests__/quest-6.1-project.test.ts
+AssertionError: Helper commits: 5: expected 5 to be less than or equal to 4
+    583|       expect(commits.length, `Helper commits: ${commits.length}`).toBe…
