@@ -1,0 +1,127 @@
+# The print sign probe of the Math P4 card (track_id: math_p4_book1_20261213)
+
+run_id: 11076
+route: claude-agent/sonnet#high
+task: The print sign probe (Phase 1, gate row SIGN_PROBE)
+role_base_sha: 94a5a00c6a000e3599c0f27755753647d1513e32
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+head_when_probed: 94a5a00c6a000e3599c0f27755753647d1513e32 (after the grade pin Green round)
+product_files_changed_by_this_task: 0
+input: synthetic only; no real package, no handoff file, no real node id; fixture of dashboard/__tests__/fixtures/math-fixtures.ts (read only)
+
+## The probe
+
+probe_file: ~/.cache/math-g4-probe/sign_probe.ts (outside the repository, never committed)
+probe_sha256: 41dd0ea76713fdccb35c76009ee00726f2d6d8e22cf3e6d295dd1d5d5de87957
+probe_ascii_only: yes (0 non-ASCII bytes; the signs U+00F7, U+00D7 and U+2212 are written as escapes)
+input_forms: fraction, mixed number, division, times, minus, plus, decimal, prose x4 (one synthetic string)
+visible_field_ids_read_from_spec: 21 (V1 to V21, by a regex over the visible field list of spec section (b))
+renderer_under_test: renderMathDocument of dashboard/lib/math/render.ts, through loadMathPackage (grade 4 package)
+pdf_compile_path: one heavy-run job, one scratch script with set -e, make-math-lesson-pdf.ts, two packages (check 1 and check 2), TMPDIR=/home/daniebo/.cache/tmp
+pdf_compile_exit: 0 (both)
+pages_probe_pdf: 10
+pages_answers_pdf: 10
+probe_pdf_sha256: b78ca710e9a57bf6fb3b6f015ebf7b78461bf95d8b617e67164c2ecf3ae6d831
+answers_pdf_sha256: fcf11bd0e7b34f559931a92019f2713d05322c19afc6ceb6baaa99c523bd1a2f
+pdf_tracked: 0
+probe_tracked: 0
+port_3127_closed: yes
+
+## Controls PC1 to PC12 (run first, final probe file)
+
+PC1 expected=allok_nodefects got=allok_nodefects ok
+PC2 expected=defect got=defect ok
+PC3 expected=defect got=defect ok
+PC4 expected=defect got=defect ok
+PC5 expected=defect|V4 got=defect|V4 ok
+PC6 expected=1|defect got=1|defect ok
+PC7 expected=defect got=defect ok
+PC8 expected=defect got=defect ok
+PC9 expected=2|true got=2|true ok (a child run with an empty list of field kinds: exit 2, visible_fields_probed: 0)
+PC10 expected=defect got=defect ok
+PC11 expected=defect got=defect ok
+PC12 expected=0|2 got=0|2 ok (the real output holds 0 copies; a planted copy is counted as 2)
+controls_pc: 12 of 12
+extra controls PCx1 to PCx13 (times as letter, minus as hyphen, plus wrapped, decimal wrapped, escaped page ok, round trip ok, replacement character, answer controls, typed grade page ok, missing page, field list equals spec list): 13 of 13
+controls_result: ok
+
+## Check 1, the HTML part (grade 4, one package for each of V1 to V21)
+
+fraction_print: defect
+mixed_number_print: defect
+division_sign_print: ok
+times_sign_print: ok
+minus_sign_print: ok
+plus_sign_print: ok
+prose_unchanged: ok
+decimal_unchanged: ok
+escape_ok: ok (21 of 21 hostile fields print as escaped text, 0 elements built)
+visible_fields_probed: 21
+visible_fields_defect: V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11,V12,V13,V14,V15,V16,V17,V18,V19,V20,V21
+defect_fields_fraction_print: V1 to V21 (21 kinds)
+defect_fields_mixed_number_print: V1 to V21 (21 kinds)
+defect_count_visible_fields: 21
+defect_classes: 2 (fraction_print, mixed_number_print)
+observed_fraction: data-frac elements 0 (expected 2: one standalone, one inside the mixed number); the typed forms U+0031 U+002F U+0032 and U+0031 U+002F U+0033 stay as text
+observed_mixed_number: data-mixed elements 0 (expected 1: whole number U+0032 as text, then one data-frac element); the typed form U+0032 U+0020 U+0031 U+002F U+0033 stays as text
+observed_signs: each of U+00F7, U+00D7, U+2212 and U+002B appears once in each of the 21 fields, as its own code point, with the typed neighbours, in no child element
+observed_prose_decimal: km/h, and/or, well-known, 10-20 and 0.75 print as typed, in no child element, in all 21 fields
+html_sign_counts_div_times_minus: 21,21,21
+base_expectation_P1_D6: matches (the two fraction classes read defect; the four sign classes, the prose class and the decimal class read ok)
+
+## The PDF part (one vision pass over the pages of probe.pdf, pdftoppm -r 110, 10 page images)
+
+pages_with_expressions: 1,2,4,5,6,8,9,10 (V1 to V3 on page 1; V4 to V7 on page 2; V8 to V11 on page 4; V12 and V13 on page 5; V14 and V15 on page 6; V16 to V19 on page 8; V20 on page 9; V21 on page 10)
+pdf_fraction_print: defect (in all 21 field kinds the fraction prints on one line with a slash, and the mixed number prints as the whole number, a space and a slash fraction; no numerator stands above a denominator)
+pdf_fraction_defect_fields: V1 to V21
+pdf_sign_print: ok (each of the four signs prints as its own sign in all 21 field kinds)
+pdf_sign_defect_fields: none
+pdf_visible_fields_ok: 0 (of 21; the fraction reads defect in each kind)
+pdf_only_defect: no (the HTML part shows the same fraction defect; the cause is the markup: no fraction element)
+sign_counts_pdf_div_times_minus: 21,21,21
+pdf_fffd_count: 0
+pdf_sign_roundtrip: ok (the PDF text holds U+00F7, U+00D7 and U+2212 as often as the HTML text: 21 each; no U+FFFD)
+
+## Check 2, the answer exclusion check
+
+answer_fields_probed: 17 (11 answer fields of 6 kinds with a sentinel and the input forms; 6 check items with the sentinel in the answer option id and in its option id)
+answer_sentinels_in_html: 0
+answer_markers_in_html: 0 (data-correct, aria-checked, checked, answer-key)
+answer_sentinels_in_pdf_text: 0
+answer_exclusion: ok
+
+## Check 3, grade 3 and grade 5
+
+grade3_unchanged: ok (0 data-frac, 0 data-mixed, 0 child elements in an en span, every probed en text equals the typed text)
+grade5_unchanged: ok (same reading)
+
+## Outcome
+
+sign_probe_defect_labels: fraction_print,mixed_number_print,pdf_fraction_print
+answer_exclusion_stop: no
+sign_probe_needs_fix: yes
+defect_count: 3 labels (fraction_print, mixed_number_print, pdf_fraction_print); 21 of 21 visible field kinds
+testable_cause: markup (bilingual.html prints the en text as plain escaped text; render.ts registers no fraction helper; styles.ts holds no fraction rule); the sign Red round names it
+sign_round_files_allowed: dashboard/lib/math/render.ts, dashboard/lib/math/styles.ts, dashboard/templates/partials/math/bilingual.html
+output_copies_of_input_and_sentinels: 0
+
+## Gates before the commit
+
+thai_chars_in_log: 0
+real_node_ids_in_log: 0
+probe_in_repository: no
+pdf_in_repository: no
+
+run_id: 11076
+route: claude-agent/sonnet#high
+
+MEASURE_AGENT_RESULT
+status: done
+task: The print sign probe
+run_id: 11076
+role_base_sha: 94a5a00c6a000e3599c0f27755753647d1513e32
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+sign_probe_needs_fix: yes
+controls_pc: 12 of 12
+visible_fields_defect_count: 21
+END_MEASURE_AGENT_RESULT
