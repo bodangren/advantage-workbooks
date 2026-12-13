@@ -1,0 +1,45 @@
+Closeout of track primary_v2_look_20261020. Run 10974. Date 2026-12-13.
+Role base and pre-closeout HEAD: 4d69e22042c8108a49db22a0b163391b07b6b424.
+
+1. Preconditions
+Final acceptance PASS: measure/runs/primary_v2_look_20261020/final-acceptance-4d69e220.json (run 10967,
+status pass, 0 blocking findings, audited_head_sha 4d69e22042c8108a49db22a0b163391b07b6b424).
+The audited head equals the pre-closeout HEAD.
+The pair final-acceptance-b20c5920 stays as the earlier blocked attempt.
+Phase S9 acceptance PASS at 95d3c474. Adversarial run PASS at 051372dd (run 10918, commit 44f3c142,
+39 new tests passed, one nonblocking finding ADV-1 in a proof tool).
+
+2. Plan state
+0 [~] task lines, 0 [ ] task lines, 0 top-level [b] task lines. The one indented [b] line of Phase S7
+is a note with the owner monorepo through the PM.
+The one Close task is [x] with the memory commit sha 9b65a59e7c55ea0f16abf3d2c681b3ebed4df1b1.
+
+3. Memory
+measure/lessons-learned.md line 17 holds items 25 to 28 of this track; the file stays at 50 lines.
+measure/tech-debt.md stays at 50 lines; its row of this track already held items 1 to 10.
+
+4. Move, metadata, registry
+git mv measure/tracks/primary_v2_look_20261020 measure/archive/primary_v2_look_20261020 (5 files).
+metadata.json: status done, completed 2026-12-13, closeout note added.
+The registry description equals the collapsed metadata description.
+
+5. Audit files
+131 untracked audit files passed the filter and are committed with the archive.
+Left untracked: 3 Thai files, 17 helper .py files, 1 helper .ts file, 2 .raw files and 7 __pycache__ files.
+
+6. A9 check
+The fixed path measure/tracks/primary_v2_look_20261020 has 0 hits in tests/ and dashboard/.
+No test reference needs a fix after the move.
+
+7. Closeout check
+python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/Workbooks --track primary_v2_look_20261020
+INFO: no measure/generated folder, skipping the generated freshness check
+PASS: closeout checks passed
+Exit 0.
+
+8. Commits
+Memory 9b65a59e7c55ea0f16abf3d2c681b3ebed4df1b1.
+Plan b683c7e4e9359b824ac85347d772c7d6358c4ca4.
+Archive f751ab02529dc826554506f499b2a289c32f70f5.
+
+No content, dashboard or held file changed. The Quest 5 printer file stays on hold with no date.
