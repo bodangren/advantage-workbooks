@@ -222,6 +222,10 @@ body.look-chibi-quest {
 .look-chibi-quest h2.section-header::before, .look-chibi-quest h2.section-header::after { content: ''; position: absolute; top: 50%; width: 8px; height: 8px; margin-top: -5px; border-radius: 50%; background: var(--cq-iron); border: 1px solid var(--cq-iron-light); }
 .look-chibi-quest h2.section-header::before { left: 9px; }
 .look-chibi-quest h2.section-header::after { right: 9px; }
+/* The table of contents is paged before the lesson style sheet joins the document: pin the values that sheet sets later, and keep a guard for page numbers that grow. */
+.look-chibi-quest .section-toc { line-height: 1.65; }
+.look-chibi-quest .section-toc h2.section-header { margin-top: 0; margin-bottom: 16px; }
+.look-chibi-quest .section-toc ul.toc-list { margin: 0; padding-bottom: 17mm; }
 .look-chibi-quest .ak-lesson-title { color: var(--cq-wood-dark) !important; border-bottom: 2px solid var(--cq-parchment-2); }
 .look-chibi-quest .sa-table th { background: var(--cq-parchment); color: var(--cq-ink); }
 .look-chibi-quest .sa-table th, .look-chibi-quest .sa-table td { border: 1px solid var(--cq-parchment-edge); }
