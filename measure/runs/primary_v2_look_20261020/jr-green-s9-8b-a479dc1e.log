@@ -1,0 +1,43 @@
+Green B, task S9.8 (Adventure 9.1), run_id 10827. Route claude-agent/sonnet#high.
+role_base_sha a479dc1eb0b16792c9b5ed959ee39f4471722405; phase_base_sha eec618ea9815510b2e292f2e5f3117a0301cc20a.
+Sanity (step 1 was done by Green A in a479dc1e): cd dashboard && CI=true npx vitest run __tests__/adventure-9.1-project.test.ts -> 16 passed of 16.
+Brief: mid-green-s9-3-brief.md with the substitutions of the orchestrator (a9-1, CEFR A2+, work folder primary-v2-look/s9-adventure-9.1).
+Driver table s6lib.py: the adventure-9.1 row exists (project adventure-9.1-a2, series Adventure, level 9.1, CEFR A2+, QR key a9-1). No driver file changed.
+Tool of P20: the final tool of commit 7199bbfe0ebe1b5c99e0b9406a7b05cb82b290ab (D-S9-17); the last commit of checks-s6.py is 7199bbfe and the working tree holds no change to it.
+
+Stage list: filter -> html v01 v02 v03 v04 v05 v06 v07 -> kit guard -> look inputs -> manifest, checks, v09, qr -> v15, census, v06-v13 recheck, v12 live.
+The filter stage ran first (THAI_PROOF 0 Thai characters in 14 filtered files). One build run; no rebuild; no fault of the tools.
+
+Stage table (exit codes):
+  filter 0, html 0, v01 0 (14 lessons, 261 pages), v02 0 (14 of 14 byte-equal to the committed project files), v03 0, v04 0 (PDF/X-1a:2001, 261 pages, 7 fonts, "All checks pass"), v05 0, v06 0, v07 0 (14 source lesson files, 28 commands).
+Gate table:
+  kit guard                      exit 0   kit guard: PASS (1 rule with padding-bottom 17mm)
+  look inputs                    make-s6-look.py 0, make-s6-thai-input.py 0, s9-blank-table.py 0
+  manifest                       exit 0   (git_head a479dc1e)
+  P1 to P21                      all exit 0; checks run 21, failures 0; RESULT PASS
+  P10                            14 of 14 chips ("Level 9", "CEFR A2+"); workbook_title_divs 14, exact 14; pdf title has the book name (book and delivered)
+  P20                            14 of 14 same page, tool commit 7199bbfe; hero pages 8, 25, 42, 59, 76, 93, 109, 126, 143, 160, 176, 193, 210, 227 (paragraph 1 on the same page in 14 of 14)
+  P21                            toc_pages [2, 3], tracker_page 4, toc_entries 14 of 14, entries_per_toc_page [11, 3], target_equals_start_page 14 of 14, lesson_starts_found 14 (book and delivered file)
+  V09 page map                   exit 0; 261 pages; 13 steps found in 14 of 14 lessons; table in s9-adventure-9.1-page-map.tsv
+  V11 QR                         exit 0; lessons 1, 8, 14 on pages 8, 126, 227; payloads https://primary.reading-advantage.com/b/a9-1/{1,8,14} equal to article_url, book and delivered file
+  V12 live                       exit 0; 3 reads, each first GET 307 to /th/b/a9-1/<n>, second GET 200 with title Primary Advantage
+  V15                            exit 0; 0 prefaces; 14 keep containers; header_shares_page 14 of 14; RESULT PASS
+  V05 census                     exit 0; 1 non-ASCII non-Thai character (U+2022), also in the Quest 5 book; new characters 0
+  V06 re-check                   exit 0; 14 lesson files, each A4, 0 Type 3, 0 not embedded, Answer Key on the last page; 14 pdfx1a counterparts
+  V13                            digest equal True; failures 0
+Lesson ranges (book pages): 1:5-21, 2:22-38, 3:39-55, 4:56-72, 5:73-89, 6:90-106, 7:107-122, 8:123-139, 9:140-156, 10:157-173, 11:174-189, 12:190-206, 13:207-223, 14:224-240.
+Then Glossary 241-243, Answer Key 244-246, Spelling Practice 247-260, Certificate 261.
+ToC pages 2 and 3 (entries 11 and 3), tracker page 4, lessons from page 5, 261 pages.
+Delivered file: ~/Desktop/print-ready/Primary-Advantage-Adventure-9.1_PDFX-1a.pdf sha256 b964dd01ff85c3124d4f27f147fc053ccb9a0326a372ecb97cfc4d3fb4367289, 261 pages, 27.0 MB, held, no date.
+Held files before and after: unchanged (held-digests-before.txt, held-digests-after.txt; diff empty; 28 files): Quest 5 b2f2f26d, Quest 6.1 e477f55d, Quest 6.2 8f806a32, Adventure 7.1 80ef41bb, 7.2 4fafce89, 8.1 b0131ee1, 8.2 0545324e, 8.3 bc8dc64d, 9.2 35738dea, and the other main and cover files of the print-ready folder.
+
+Notes for the judge:
+  Pages over 35 percent blank: 103 of 261; worst page 3 (ToC page 2 of 2, 3 entries, 76.3 percent); worst lesson page 142 (Lesson 9, 74.7 percent), then pages 75 and 159 at 62.5 percent. 13 pages of Spelling Practice are in the 103; 87 are lesson pages.
+  Start-page titles that wrap to two lines: 2 of 14: lesson 6 ("A Message from the Nurse's Room", raster page 90 confirms the wrap inside the header box) and lesson 10 ("Four Stars for the Old Town Walk", text layer only, no raster). I read the text layer of the 14 start pages. The text layer drops the double letter "ll" in some titles (lessons 5 and 7: "She", "Ji"); this is the known title-font text-layer effect, as in Adventure 8.2.
+  Last question and score box stand alone on their page: 12 of 14 lessons (pages 14, 31, 48, 65, 82, 99, 115, 149, 182, 199, 216, 233; 61.4 percent blank, 9 text lines). Lessons 8 and 10 (pages 132, 166) hold more text on that page (12.2 percent blank).
+  Class S9.F3 (step box alone, from the page index and the blank table): step 4 Vocabulary Collection box alone on 13 pages (28, 45, 62, 79, 96, 112, 129, 146, 163, 179, 196, 213, 230; lessons 2 to 14; 53.8 percent blank); step 5 Deep Reading box alone on 2 pages (130, 164; lessons 8 and 10; 36.7 percent blank). Total 15 pages.
+  Thai step: 355 unique text strings are not from a package; 1 has Thai and it is the translation heading; 0 other (counts only).
+  V15 prints paragraph1_page 0 for lesson 14 (a hyphen line break; V15 keeps the old match by D-S9-15; P20 reads 14 of 14).
+  Standalone lesson files hold 16, 17, 16, 16, 16, 17, 17, 17, 18, 16, 16, 16, 17, 17 pages (lessons 1 to 14); the book ranges hold 17 pages except lessons 7 and 11 (16). I did not check the reason; V06 passes for all 14 files.
+Thai: the committed files hold 0 Thai characters (script count over the gate records, the manifest, the page map, and this log; see the end of the commit step).
+Faults: none. No flip of a plan marker. No print order, no spend, no deploy, no database write.
