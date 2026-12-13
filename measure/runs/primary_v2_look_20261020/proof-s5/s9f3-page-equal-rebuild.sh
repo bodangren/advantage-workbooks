@@ -74,6 +74,18 @@ step filter bash $P/s6-pipeline.sh filter
 # build stops there when the kit is not the committed one.
 step html bash $P/s6-pipeline.sh html
 bash $P/s9-fix2-kit-check.sh "$WORK_DIR" || { echo "STOP: the build did not use the committed kit"; exit 1; }
+# The committed kit guard: the book HTML must hold the text of the committed kit, so that a mutant
+# of the Green role cannot live in the build.
+git -C $REPO show HEAD:$KIT > "$GATES_DIR/kit-head.ts"
+KIT_GUARD=0
+for html in "$WORK_DIR"/*.html; do
+  python3 -I -B "$P/s9f3-kit-html-check.py" "$html" "$GATES_DIR/kit-head.ts" | tee "$GATES_DIR/kit-guard-$(basename "$html").txt"
+  [ "${PIPESTATUS[0]}" = 0 ] || KIT_GUARD=1
+done
+if [ "$KIT_GUARD" != 0 ]; then
+  echo "STOP: the build did not use the committed kit"
+  exit 1
+fi
 KIT_BLOB=$(git -C $REPO rev-parse HEAD:$KIT)
 echo "kit blob at the html stage $KIT_BLOB"
 
@@ -122,7 +134,19 @@ fi
 unset S6_WORK S6_DELIV
 
 echo "== $BOOK: the manifest and the checks ($(date +%H:%M:%S))"
-step "manifest and checks" bash $P/s6-checks-run.sh manifest checks v09 qr
+# The checks read the head of the repository. Another role can commit a file of the render scope
+# while the checks run, and the check P8 then fails on a moved head or on an edited file. The
+# manifest and the checks run again in that case, up to three times.
+CHECKS_OK=0
+for attempt in 1 2 3; do
+  bash $P/s6-checks-run.sh manifest checks v09 qr
+  rc=$?
+  echo "manifest and checks exit=$rc (attempt $attempt)"
+  if [ $rc -eq 0 ]; then CHECKS_OK=1; break; fi
+  echo "the manifest and the checks failed: the script waits 60 s and runs them again"
+  sleep 60
+done
+[ "$CHECKS_OK" = 1 ] || FAILED=$((FAILED + 1))
 step v15 heavy "export TMPDIR=$TMP_CHROME; cd $P && python3 -I -B checks-s6.py --v15"
 step census heavy "export TMPDIR=$TMP_CHROME; cd $P && python3 -I -B s9-census.py"
 step "v06 and v13" heavy "export TMPDIR=$TMP_CHROME; cd $P && python3 -I -B s6-v06-v13-recheck.py"
