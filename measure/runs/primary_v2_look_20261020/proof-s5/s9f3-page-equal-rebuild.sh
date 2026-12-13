@@ -55,6 +55,9 @@ echo "the old look folder $OLD_LOOK"
 # results that the assembly reads, and the check record. A stage that did not run leaves no record.
 GATES_DIR=$RUNS/$S6_GATES
 mkdir -p "$GATES_DIR"
+# The look folder of this build starts empty: a run that stops early must leave no page image of a
+# half-built book behind, because the next run would read it as a page of the build.
+rm -rf "$S6_LOOK"
 rm -f "$GATES_DIR"/run-P*.txt "$GATES_DIR"/check-P*-s6.txt "$GATES_DIR"/checks-s6.txt "$GATES_DIR"/html.txt "$GATES_DIR"/html.exit \
   "$GATES_DIR"/v*.txt "$GATES_DIR"/v*.exit "$GATES_DIR"/manifest.txt "$GATES_DIR"/assemble.txt "$GATES_DIR"/checks-wrapper-1.txt
 echo "== $BOOK: the records of an earlier run are deleted from $GATES_DIR"
@@ -88,6 +91,20 @@ KIT_BLOB=$(git -C $REPO rev-parse HEAD:$KIT)
 echo "kit blob at the html stage $KIT_BLOB"
 
 step pipeline bash $P/s6-pipeline.sh v01 v02 v03 v04 v05 v06 v07
+
+# The validity gate of the delivered file: the PDF/X conversion of the pipeline can fail and leave a
+# broken file (a Ghostscript run that stops on a page drawing error writes a file without a trailer
+# dictionary). A broken file must stop the run here, before the raster and the comparison read it.
+DELIV_PDF=$HOME/Desktop/print-ready/$S6_DELIV
+if [ -f "$DELIV_PDF" ] && pdfinfo "$DELIV_PDF" > "$GATES_DIR/delivered-pdfinfo.txt" 2>&1; then
+  DELIV_PAGES=$(awk '/^Pages:/{print $2}' "$GATES_DIR/delivered-pdfinfo.txt")
+  echo "the delivered file of the build holds $DELIV_PAGES pages"
+else
+  echo "STOP: the delivered file of the build is broken"
+  pdfinfo "$DELIV_PDF" 2>&1 | head -5
+  FAILED=$((FAILED + 1))
+  exit 1
+fi
 
 # The manifest names the head of the build. The kit file must not change between the build and the
 # manifest, so that the manifest and the book hold one kit state.

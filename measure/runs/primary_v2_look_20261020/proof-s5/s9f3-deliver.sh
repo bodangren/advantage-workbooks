@@ -35,6 +35,14 @@ echo "the new file $NEW"
 echo "the held file $HELD"
 if [ ! -f "$NEW" ]; then echo "STOP: the build of the round is not on disk"; exit 1; fi
 if [ ! -f "$HELD" ]; then echo "STOP: the held file is not on disk"; exit 1; fi
+# The file of the round must be a readable PDF. A broken file of a failed PDF/X conversion never
+# replaces the held file.
+if ! pdfinfo "$NEW" > /dev/null 2>&1; then
+  echo "STOP: the file of the round is a broken PDF"
+  pdfinfo "$NEW" 2>&1 | head -5
+  exit 1
+fi
+echo "the file of the round holds $(pdfinfo "$NEW" | awk '/^Pages:/{print $2}') pages"
 
 OLD_DIGEST=$(sha256sum "$HELD" | cut -d' ' -f1)
 NEW_DIGEST=$(sha256sum "$NEW" | cut -d' ' -f1)
