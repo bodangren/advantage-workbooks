@@ -207,7 +207,7 @@ _Story ref: spec.md#story-s7_
     - The S9 fix round 1 kit commit 160dc453 goes to the monorepo session through the PM. It changes dashboard/lib/document-wrapper/chibi-quest-styles.ts only: white-space nowrap on .badge and flex-shrink 0 on .level-badges, in the chibi-quest block. The classic print keeps its bytes. The S7 task stays open until the PM confirms the handoff.
     - The S9 fix round 2 kit commit d9a83b24 goes to the monorepo session through the PM. It changes dashboard/lib/document-wrapper/chibi-quest-styles.ts only: line-height 1.65 on .section-toc, margin-top 0 and margin-bottom 16px on .section-toc h2.section-header, and margin 0 with padding-bottom 17mm on .section-toc ul.toc-list, all in the chibi-quest block. The classic print keeps its bytes. The handoff of the two kit commits of the fix rounds 1 and 2 went to the PM on 2026-12-13 (the handoff line of task S9.F2.5). The commit id of the fix round 3 of task S9.F3 goes the same way when that task closes.
 
-## Phase S8: Default look for new editions
+## Phase S8: Default look for new editions [checkpoint: 0a7bb4b]
 _Story ref: spec.md#story-s8_
 
 - [x] Task: The build of a new or rewritten Primary Advantage book (Origins 1 to Adventure 9.3) defaults to look `chibi-quest`; a book or edition already printed or on order (Origins 2, Origins 3.1, Origins 3.2, Quest 4) keeps `classic` until its next edition. (`85bdb148`; Green r4 `f8de333e`; Green r5 `2d6056da`)
