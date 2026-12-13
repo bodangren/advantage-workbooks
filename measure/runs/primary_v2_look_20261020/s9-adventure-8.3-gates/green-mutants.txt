@@ -1,0 +1,27 @@
+Phase S9 Green mutant record, Adventure 8.3 (track primary_v2_look_20261020)
+role: Green (route deepseek/deepseek-flash#high, the S9.7 route of the orchestrator)
+role_base_sha: 8610e584 (git rev-parse HEAD at the start of this role)
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Test file: dashboard/__tests__/adventure-8.3-project.test.ts (no edit). Helper: dashboard/__tests__/helpers/book-project-rows.ts (no edit).
+Set: the short set of test-strategy.md part Phase S9: M2, M6, M9, M10, M12, M13, M14, M31, M38 (one run, the preface loader), M43.
+Command per run: CI=true npx vitest run __tests__/adventure-8.3-project.test.ts -t <row> (MEASURE_PHASE_BASE_SHA = eec618ea), inside the heavy-run wrapper, TMPDIR=/home/daniebo/.cache/tmp.
+Scratch repository: /home/daniebo/.cache/tmp/s9-7-proof, outside the repository (shared clone, sparse checkout, at 6b19be33 = the project folder and the key of this book; dashboard/node_modules is a symlink to the repository copy). The repository held no mutant at any time.
+After each mutant: git checkout and git clean in the scratch copy. Every output held 0 Thai characters.
+
+baseline: Tests 16 passed (16)
+M2  delete the lesson 05 file                              -> S9-R02 exit 1, 1 failed | 15 skipped
+M6  levelNumber as the number 8.3                          -> S9-R03 exit 1, 1 failed | 15 skipped
+M9  one article_url to /b/a8-3/15                          -> S9-R05 exit 1, 1 failed | 15 skipped
+M10 package l08 meta.key to a8-3/9                         -> S9-R06 exit 1, 1 failed | 15 skipped
+M12 a word added to the title of lesson 01                 -> S9-R08 exit 1, 1 failed | 15 skipped
+M13 seriesName 'Adventure 8.3' with levelNumber set         -> S9-R09 exit 1, 1 failed | 15 skipped
+M14 one key added to primary/quest-4-a1/project.json       -> S9-R10 exit 1, 1 failed | 15 skipped
+M31 key adventure-8.3 registered, project folder removed   -> S9-R13 exit 1, 1 failed | 15 skipped
+M38 one line added to dashboard/lib/preface-loader.ts      -> S9-R11 exit 1, 1 failed | 15 skipped
+M43 levelNumber set to the package raLevel (8)             -> S9-R09 exit 1, 1 failed | 15 skipped
+final full run on the restored copy: Tests 16 passed (16)
+final tree status lines in the scratch copy: 0
+
+Result: 10 of 10 mutant runs fail their named row.
+Two runs were repeated after the first script carried no M9 and no M10 block (a defect of the script of this role, not of the test file): the repeat record is /home/daniebo/.cache/tmp/s9-7-mutants-m9-m10.txt, and both runs read exit 1 on their named row.
+Known weakness (not a fault of this Green): the short set holds no M44. Row S9-R10 (c) compares each earlier S9 folder with the base eec618ea, where that folder does not exist, so every file reads status A. An edit of a file in an earlier S9 book (for example adventure-7.1-a2) keeps status A and S9-R10 (c) does not fail. The Red log mid-red-s9-7-2f62bbc3.log records the same for the full set.
