@@ -1,0 +1,1693 @@
+# Verification log: Phase 3 of the Science P4 Book 1 card (lessons 8 to 14, the second content review, the memory, the review pass)
+
+track: science_p4_book1_20261213
+phase: Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout [phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97]
+task: Measure - User Manual Verification 'Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout'
+role: green (verification, Route: Claude)
+run_id: 11085
+route: claude-agent/sonnet#high
+role_base_sha: 3c40229263bbf5d8674443a5a4187e95a3f340da
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+red_change_in_phase_range: yes (the card holds no Red round; the phase range holds the phase commits since the phase base)
+no_product_file_edited: yes (no product file, test, script, package or earlier log was edited)
+log_holds: labels, counts, hashes and paths only (no id, no lesson text, no Thai)
+
+## A. The base and the project gates
+
+base_head: 0e799eb2fd8d7cb604ebc0c9e4a40875a9a31534
+heading_commit: 0e799eb2fd8d7cb604ebc0c9e4a40875a9a31534
+heading_commit_parent_equals_phase_base: yes
+phase_base_is_phase2_closeout_commit: yes
+phase_base_sha_equals_base_head: yes
+phase_base_sha_equals_base_head_note: the Phase 3 base log names the heading commit as base_head; its parent is the phase base (the Phase 2 closeout commit)
+full_run_sha: 2474dcfbb136ad606aa450713fc8bd115764d33d
+full_run_sha_equals_math_log_value: yes
+full_run_cited_from: math_p4_book1 green-sign.log (the dashboard tree is the same)
+full_run_source_path: measure/runs/math_p4_book1_20261213/green-sign.log (a read of a record, not an edit)
+dashboard_files_changed_since_full_run: 0
+tests_exit: 0
+tests_total: 5275
+test_files_total: 291
+tests_failed_files: 0
+tests_cited_run: yes (git diff --name-only 2474dcfb HEAD -- dashboard prints 0 files; no fresh full run is needed)
+tests_fresh_run: no (the count above is 0)
+science_base_full_run_sha: 67b4f8378ff1ed1f6c477fe48e414056af72a2d6
+dashboard_files_changed_since_science_base_full_run: 5
+science_base_full_run_not_cited_because: the dashboard changed since that run (the Math card changed the files below, then one Math Green round ran one fresh full run that passed)
+dashboard_file_changed_since_science_base_full_run: dashboard/__tests__/math-lesson-grade.test.ts
+dashboard_file_changed_since_science_base_full_run: dashboard/__tests__/math-print-signs.test.ts
+dashboard_file_changed_since_science_base_full_run: dashboard/lib/math/render.ts
+dashboard_file_changed_since_science_base_full_run: dashboard/lib/math/styles.ts
+dashboard_file_changed_since_science_base_full_run: dashboard/lib/workbook-schema.ts
+dashboard_files_changed_since_science_base_full_run_science_paths: 0
+tsc_exit: 0
+tsc_output_lines: 0
+tsc_fresh_run: yes (one npx tsc --noEmit run in the heavy-run wrapper at HEAD)
+lint_fresh_run_exit: 1
+lint_problem: __tests__/plan-level-bank-5-9.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: __tests__/quest-cover-template.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: app/review/sheet/[book]/page.tsx @next/next/no-img-element warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-empty-object-type error
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-explicit-any error
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-unused-vars warning
+lint_problems_total: 6
+lint_base_problems_total: 6
+lint_new_problems: 0
+lint_base_shrunk: 0
+lint_list_equals_base: yes
+lint_base_list_source: phase1-verification.log (the corrected Phase 1 base list, 6 problems)
+lint_compare_note: the raw output names the unused directive by its message; the base list names the rule that the directive covers; the compare maps the message to that rule
+project_gates_in_heavy_run_wrapper: yes (tsc, lint, 14 package checks, the audits and the real-folder controls ran in one wrapper, no nesting)
+
+## B. The script pins (SCRIPT_PINS)
+
+script_pin: language_audit.py 840c80a6fa6e3ab192a6a69e10fedac3bcb24f88a01c8e9468d66df288a6e315
+script_pin_equals_phase1: language_audit.py yes
+script_pin: duplicate_audit.py 988c9f9ee83f42509e9d3488e4ac015653d02a09d1f27540b77d3f49b9ed37c5
+script_pin_equals_phase1: duplicate_audit.py yes
+script_pin: shape_audit.py c99fca2d667a011d9c444836b5555e309ea6462d82a73eff9d9ddf9cfc67dbdb
+script_pin_equals_phase1: shape_audit.py yes
+script_pin: log_copy_scan.py e02625b60f291779437b5beabc18b28667f89c175baef7cb9eec8a745c7ccf07
+script_pin_equals_phase1: log_copy_scan.py yes
+script_pin: make_controls.py 517591c3093140da95c92b7d63a451945ff2e8e696ad0c61f87b858c68311cf1
+script_pin_equals_phase1: make_controls.py yes
+script_pin: guards.sh 665a06bb016471c0e9c45bf646a670e31347c63f87b299ee52b1a1e84527db79
+script_pin_equals_phase1: guards.sh yes
+script_pin: guards_controls.sh 9f94ed019248a5573d6744b5a3abf67dd7a40284e63ea49d0fa1e0ee28561a46
+script_pin_equals_phase1: guards_controls.sh yes
+script_pins_count: 7
+script_pins_equal: yes
+script_pins_control_one_changed_byte_differs: yes
+
+## C. The lessons 1 to 14: PACKAGE_CHECK (fresh), PRINT_COMPILE (copied), pdf_sha256 and the look checks
+
+print_compile_labels_note: lessons 1 to 6 and 8 to 14 copy the labels of their lesson log; lesson 7 copies the labels of fix-round-p2.log (the final compile); no lesson was compiled again in this task
+
+### Lesson 1
+lesson_1_package_check_exit: 0
+lesson_1_package_check_steps: 12
+lesson_1_package_check_unknown_ids: 0
+lesson_1_package_check_thai_chars: 0
+lesson_1_package_check_slots: 86
+lesson_1_package_check_fails: 0
+lesson_1_package_check_warns: 0
+lesson_1_package_check_result: pass
+lesson_1_slot_list_lines: 86
+lesson_1_slot_list_lines_equal_slots_label: yes
+lesson_1_package_path: ~/Desktop/handoff/science-p4-b1/package/s01.json
+lesson_1_package_bytes: 20907
+lesson_1_package_bytes_equal_logged: yes
+lesson_1_print_compile_labels_source: lesson-01.log
+lesson_1_print_exit: 0
+lesson_1_pdfx_exit: 0
+lesson_1_make_pdfx_check_exit: 0
+lesson_1_repeat_exit: 0
+lesson_1_pages: 10
+lesson_1_page_size_ok: yes
+lesson_1_chrome_type3: 0
+lesson_1_pdfx_type3: 0
+lesson_1_pdfx_fonts_embedded: yes
+lesson_1_title_ok: yes
+lesson_1_titles_found: 12
+lesson_1_titles_in_order: yes
+lesson_1_key_heading_count: 0
+lesson_1_thai_chars_pdf: 0
+lesson_1_pdf_node_ids: 0
+lesson_1_printable_slots: 81
+lesson_1_answer_reference_slots: 5
+lesson_1_th_markers: 81
+lesson_1_th_markers_equal_printable_slots: yes
+lesson_1_picture_boxes: 3
+lesson_1_picture_labels_match_slots: yes
+lesson_1_picture_captions_match: yes
+lesson_1_repeat_text_equal: yes
+lesson_1_repeat_pages_equal: yes
+lesson_1_pdf_paths_in_repo: 0
+lesson_1_port_3127_closed: yes
+lesson_1_pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-1_PDFX-1a.pdf
+lesson_1_pdf_bytes: 422736
+lesson_1_pdf_pages_pdfinfo_now: 10
+lesson_1_pdf_pages_equal_log: yes
+lesson_1_pdf_sha256_logged: 96b9e1f786ad8caa9bb5fd175ddb35d981be25b322f1a530ef5b610b3c6d4a9d
+lesson_1_pdf_sha256_current: 96b9e1f786ad8caa9bb5fd175ddb35d981be25b322f1a530ef5b610b3c6d4a9d
+lesson_1_pdf_sha256_equal: yes
+lesson_1_pdf_sha256_equals_phase2_log: yes
+lesson_1_pdf_tracked: 0
+lesson_1_package_tracked: 0
+lesson_1_look_check_path: measure/runs/science_p4_book1_20261213/look-check-lesson-1.md
+lesson_1_look_pdf_sha256: 96b9e1f786ad8caa9bb5fd175ddb35d981be25b322f1a530ef5b610b3c6d4a9d
+lesson_1_look_pdf_sha_current: yes
+lesson_1_look_pages: 10
+lesson_1_look_pages_listed: 10
+lesson_1_look_blocking_found: 0
+lesson_1_look_blocking_open: 0
+lesson_1_look_changed_pages: none
+lesson_1_look_rule_9: not applicable
+lesson_1_look_rule_10: not applicable
+lesson_1_look_reviewer_run_id: 11038
+lesson_1_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_1_lesson_writer_run_id: 11025
+lesson_1_fix_run_id: none
+lesson_1_reviewer_independent: yes
+
+### Lesson 2
+lesson_2_package_check_exit: 0
+lesson_2_package_check_steps: 12
+lesson_2_package_check_unknown_ids: 0
+lesson_2_package_check_thai_chars: 0
+lesson_2_package_check_slots: 86
+lesson_2_package_check_fails: 0
+lesson_2_package_check_warns: 0
+lesson_2_package_check_result: pass
+lesson_2_slot_list_lines: 86
+lesson_2_slot_list_lines_equal_slots_label: yes
+lesson_2_package_path: ~/Desktop/handoff/science-p4-b1/package/s02.json
+lesson_2_package_bytes: 20966
+lesson_2_package_bytes_equal_logged: yes
+lesson_2_print_compile_labels_source: lesson-02.log
+lesson_2_print_exit: 0
+lesson_2_pdfx_exit: 0
+lesson_2_make_pdfx_check_exit: 0
+lesson_2_repeat_exit: 0
+lesson_2_pages: 11
+lesson_2_page_size_ok: yes
+lesson_2_chrome_type3: 0
+lesson_2_pdfx_type3: 0
+lesson_2_pdfx_fonts_embedded: yes
+lesson_2_title_ok: yes
+lesson_2_titles_found: 12
+lesson_2_titles_in_order: yes
+lesson_2_key_heading_count: 0
+lesson_2_thai_chars_pdf: 0
+lesson_2_pdf_node_ids: 0
+lesson_2_printable_slots: 81
+lesson_2_answer_reference_slots: 5
+lesson_2_th_markers: 81
+lesson_2_th_markers_equal_printable_slots: yes
+lesson_2_picture_boxes: 3
+lesson_2_picture_labels_match_slots: yes
+lesson_2_picture_captions_match: yes
+lesson_2_repeat_text_equal: yes
+lesson_2_repeat_pages_equal: yes
+lesson_2_pdf_paths_in_repo: 0
+lesson_2_port_3127_closed: yes
+lesson_2_pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-2_PDFX-1a.pdf
+lesson_2_pdf_bytes: 424109
+lesson_2_pdf_pages_pdfinfo_now: 11
+lesson_2_pdf_pages_equal_log: yes
+lesson_2_pdf_sha256_logged: 880c3fc8ef5bcc19c70813d53563cf49547e10d1b3fbc5b14d139d395c1d9974
+lesson_2_pdf_sha256_current: 880c3fc8ef5bcc19c70813d53563cf49547e10d1b3fbc5b14d139d395c1d9974
+lesson_2_pdf_sha256_equal: yes
+lesson_2_pdf_sha256_equals_phase2_log: yes
+lesson_2_pdf_tracked: 0
+lesson_2_package_tracked: 0
+lesson_2_look_check_path: measure/runs/science_p4_book1_20261213/look-check-lesson-2.md
+lesson_2_look_pdf_sha256: 880c3fc8ef5bcc19c70813d53563cf49547e10d1b3fbc5b14d139d395c1d9974
+lesson_2_look_pdf_sha_current: yes
+lesson_2_look_pages: 11
+lesson_2_look_pages_listed: 11
+lesson_2_look_blocking_found: 0
+lesson_2_look_blocking_open: 0
+lesson_2_look_changed_pages: none
+lesson_2_look_rule_9: not applicable
+lesson_2_look_rule_10: not applicable
+lesson_2_look_reviewer_run_id: 11038
+lesson_2_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_2_lesson_writer_run_id: 11027
+lesson_2_fix_run_id: none
+lesson_2_reviewer_independent: yes
+
+### Lesson 3
+lesson_3_package_check_exit: 0
+lesson_3_package_check_steps: 12
+lesson_3_package_check_unknown_ids: 0
+lesson_3_package_check_thai_chars: 0
+lesson_3_package_check_slots: 86
+lesson_3_package_check_fails: 0
+lesson_3_package_check_warns: 0
+lesson_3_package_check_result: pass
+lesson_3_slot_list_lines: 86
+lesson_3_slot_list_lines_equal_slots_label: yes
+lesson_3_package_path: ~/Desktop/handoff/science-p4-b1/package/s03.json
+lesson_3_package_bytes: 17205
+lesson_3_package_bytes_equal_logged: yes
+lesson_3_print_compile_labels_source: lesson-03.log
+lesson_3_print_exit: 0
+lesson_3_pdfx_exit: 0
+lesson_3_make_pdfx_check_exit: 0
+lesson_3_repeat_exit: 0
+lesson_3_pages: 11
+lesson_3_page_size_ok: yes
+lesson_3_chrome_type3: 0
+lesson_3_pdfx_type3: 0
+lesson_3_pdfx_fonts_embedded: yes
+lesson_3_title_ok: yes
+lesson_3_titles_found: 12
+lesson_3_titles_in_order: yes
+lesson_3_key_heading_count: 0
+lesson_3_thai_chars_pdf: 0
+lesson_3_pdf_node_ids: 0
+lesson_3_printable_slots: 81
+lesson_3_answer_reference_slots: 5
+lesson_3_th_markers: 81
+lesson_3_th_markers_equal_printable_slots: yes
+lesson_3_picture_boxes: 3
+lesson_3_picture_labels_match_slots: yes
+lesson_3_picture_captions_match: yes
+lesson_3_repeat_text_equal: yes
+lesson_3_repeat_pages_equal: yes
+lesson_3_pdf_paths_in_repo: 0
+lesson_3_port_3127_closed: yes
+lesson_3_pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-3_PDFX-1a.pdf
+lesson_3_pdf_bytes: 424441
+lesson_3_pdf_pages_pdfinfo_now: 11
+lesson_3_pdf_pages_equal_log: yes
+lesson_3_pdf_sha256_logged: 223e221f0e66a333466b6c0b03ec5e17391adbe67ef1a68251b9f675cb6e2919
+lesson_3_pdf_sha256_current: 223e221f0e66a333466b6c0b03ec5e17391adbe67ef1a68251b9f675cb6e2919
+lesson_3_pdf_sha256_equal: yes
+lesson_3_pdf_sha256_equals_phase2_log: yes
+lesson_3_pdf_tracked: 0
+lesson_3_package_tracked: 0
+lesson_3_look_check_path: measure/runs/science_p4_book1_20261213/look-check-lesson-3.md
+lesson_3_look_pdf_sha256: 223e221f0e66a333466b6c0b03ec5e17391adbe67ef1a68251b9f675cb6e2919
+lesson_3_look_pdf_sha_current: yes
+lesson_3_look_pages: 11
+lesson_3_look_pages_listed: 11
+lesson_3_look_blocking_found: 0
+lesson_3_look_blocking_open: 0
+lesson_3_look_changed_pages: none
+lesson_3_look_rule_9: not applicable
+lesson_3_look_rule_10: not applicable
+lesson_3_look_reviewer_run_id: 11038
+lesson_3_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_3_lesson_writer_run_id: 11028
+lesson_3_fix_run_id: none
+lesson_3_reviewer_independent: yes
+
+### Lesson 4
+lesson_4_package_check_exit: 0
+lesson_4_package_check_steps: 12
+lesson_4_package_check_unknown_ids: 0
+lesson_4_package_check_thai_chars: 0
+lesson_4_package_check_slots: 86
+lesson_4_package_check_fails: 0
+lesson_4_package_check_warns: 0
+lesson_4_package_check_result: pass
+lesson_4_slot_list_lines: 86
+lesson_4_slot_list_lines_equal_slots_label: yes
+lesson_4_package_path: ~/Desktop/handoff/science-p4-b1/package/s04.json
+lesson_4_package_bytes: 17190
+lesson_4_package_bytes_equal_logged: yes
+lesson_4_print_compile_labels_source: lesson-04.log
+lesson_4_print_exit: 0
+lesson_4_pdfx_exit: 0
+lesson_4_make_pdfx_check_exit: 0
+lesson_4_repeat_exit: 0
+lesson_4_pages: 11
+lesson_4_page_size_ok: yes
+lesson_4_chrome_type3: 0
+lesson_4_pdfx_type3: 0
+lesson_4_pdfx_fonts_embedded: yes
+lesson_4_title_ok: yes
+lesson_4_titles_found: 12
+lesson_4_titles_in_order: yes
+lesson_4_key_heading_count: 0
+lesson_4_thai_chars_pdf: 0
+lesson_4_pdf_node_ids: 0
+lesson_4_printable_slots: 81
+lesson_4_answer_reference_slots: 5
+lesson_4_th_markers: 81
+lesson_4_th_markers_equal_printable_slots: yes
+lesson_4_picture_boxes: 3
+lesson_4_picture_labels_match_slots: yes
+lesson_4_picture_captions_match: yes
+lesson_4_repeat_text_equal: yes
+lesson_4_repeat_pages_equal: yes
+lesson_4_pdf_paths_in_repo: 0
+lesson_4_port_3127_closed: yes
+lesson_4_pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-4_PDFX-1a.pdf
+lesson_4_pdf_bytes: 424657
+lesson_4_pdf_pages_pdfinfo_now: 11
+lesson_4_pdf_pages_equal_log: yes
+lesson_4_pdf_sha256_logged: ab5678d26bcf1d48a4942267d407065cd0790a7a8624d5fb9a2261951f46e357
+lesson_4_pdf_sha256_current: ab5678d26bcf1d48a4942267d407065cd0790a7a8624d5fb9a2261951f46e357
+lesson_4_pdf_sha256_equal: yes
+lesson_4_pdf_sha256_equals_phase2_log: yes
+lesson_4_pdf_tracked: 0
+lesson_4_package_tracked: 0
+lesson_4_look_check_path: measure/runs/science_p4_book1_20261213/look-check-lesson-4.md
+lesson_4_look_pdf_sha256: ab5678d26bcf1d48a4942267d407065cd0790a7a8624d5fb9a2261951f46e357
+lesson_4_look_pdf_sha_current: yes
+lesson_4_look_pages: 11
+lesson_4_look_pages_listed: 11
+lesson_4_look_blocking_found: 0
+lesson_4_look_blocking_open: 0
+lesson_4_look_changed_pages: none
+lesson_4_look_rule_9: not applicable
+lesson_4_look_rule_10: not applicable
+lesson_4_look_reviewer_run_id: 11038
+lesson_4_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_4_lesson_writer_run_id: 11030
+lesson_4_fix_run_id: none
+lesson_4_reviewer_independent: yes
+
+### Lesson 5
+lesson_5_package_check_exit: 0
+lesson_5_package_check_steps: 12
+lesson_5_package_check_unknown_ids: 0
+lesson_5_package_check_thai_chars: 0
+lesson_5_package_check_slots: 86
+lesson_5_package_check_fails: 0
+lesson_5_package_check_warns: 0
+lesson_5_package_check_result: pass
+lesson_5_slot_list_lines: 86
+lesson_5_slot_list_lines_equal_slots_label: yes
+lesson_5_package_path: ~/Desktop/handoff/science-p4-b1/package/s05.json
+lesson_5_package_bytes: 17190
+lesson_5_package_bytes_equal_logged: yes
+lesson_5_print_compile_labels_source: lesson-05.log
+lesson_5_print_exit: 0
+lesson_5_pdfx_exit: 0
+lesson_5_make_pdfx_check_exit: 0
+lesson_5_repeat_exit: 0
+lesson_5_pages: 11
+lesson_5_page_size_ok: yes
+lesson_5_chrome_type3: 0
+lesson_5_pdfx_type3: 0
+lesson_5_pdfx_fonts_embedded: yes
+lesson_5_title_ok: yes
+lesson_5_titles_found: 12
+lesson_5_titles_in_order: yes
+lesson_5_key_heading_count: 0
+lesson_5_thai_chars_pdf: 0
+lesson_5_pdf_node_ids: 0
+lesson_5_printable_slots: 81
+lesson_5_answer_reference_slots: 5
+lesson_5_th_markers: 81
+lesson_5_th_markers_equal_printable_slots: yes
+lesson_5_picture_boxes: 3
+lesson_5_picture_labels_match_slots: yes
+lesson_5_picture_captions_match: yes
+lesson_5_repeat_text_equal: yes
+lesson_5_repeat_pages_equal: yes
+lesson_5_pdf_paths_in_repo: 0
+lesson_5_port_3127_closed: yes
+lesson_5_pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-5_PDFX-1a.pdf
+lesson_5_pdf_bytes: 425178
+lesson_5_pdf_pages_pdfinfo_now: 11
+lesson_5_pdf_pages_equal_log: yes
+lesson_5_pdf_sha256_logged: a3c196ddae0554e8a03998846bbfc7eb91a10d30a72bc18201dfc8a38f77301c
+lesson_5_pdf_sha256_current: a3c196ddae0554e8a03998846bbfc7eb91a10d30a72bc18201dfc8a38f77301c
+lesson_5_pdf_sha256_equal: yes
+lesson_5_pdf_sha256_equals_phase2_log: yes
+lesson_5_pdf_tracked: 0
+lesson_5_package_tracked: 0
+lesson_5_look_check_path: measure/runs/science_p4_book1_20261213/look-check-lesson-5.md
+lesson_5_look_pdf_sha256: a3c196ddae0554e8a03998846bbfc7eb91a10d30a72bc18201dfc8a38f77301c
+lesson_5_look_pdf_sha_current: yes
+lesson_5_look_pages: 11
+lesson_5_look_pages_listed: 11
+lesson_5_look_blocking_found: 0
+lesson_5_look_blocking_open: 0
+lesson_5_look_changed_pages: none
+lesson_5_look_rule_9: not applicable
+lesson_5_look_rule_10: not applicable
+lesson_5_look_reviewer_run_id: 11038
+lesson_5_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_5_lesson_writer_run_id: 11033
+lesson_5_fix_run_id: none
+lesson_5_reviewer_independent: yes
+
+### Lesson 6
+lesson_6_package_check_exit: 0
+lesson_6_package_check_steps: 12
+lesson_6_package_check_unknown_ids: 0
+lesson_6_package_check_thai_chars: 0
+lesson_6_package_check_slots: 86
+lesson_6_package_check_fails: 0
+lesson_6_package_check_warns: 0
+lesson_6_package_check_result: pass
+lesson_6_slot_list_lines: 86
+lesson_6_slot_list_lines_equal_slots_label: yes
+lesson_6_package_path: ~/Desktop/handoff/science-p4-b1/package/s06.json
+lesson_6_package_bytes: 21293
+lesson_6_package_bytes_equal_logged: yes
+lesson_6_print_compile_labels_source: lesson-06.log
+lesson_6_print_exit: 0
+lesson_6_pdfx_exit: 0
+lesson_6_make_pdfx_check_exit: 0
+lesson_6_repeat_exit: 0
+lesson_6_pages: 11
+lesson_6_page_size_ok: yes
+lesson_6_chrome_type3: 0
+lesson_6_pdfx_type3: 0
+lesson_6_pdfx_fonts_embedded: yes
+lesson_6_title_ok: yes
+lesson_6_titles_found: 12
+lesson_6_titles_in_order: yes
+lesson_6_key_heading_count: 0
+lesson_6_thai_chars_pdf: 0
+lesson_6_pdf_node_ids: 0
+lesson_6_printable_slots: 81
+lesson_6_answer_reference_slots: 5
+lesson_6_th_markers: 81
+lesson_6_th_markers_equal_printable_slots: yes
+lesson_6_picture_boxes: 3
+lesson_6_picture_labels_match_slots: yes
+lesson_6_picture_captions_match: yes
+lesson_6_repeat_text_equal: yes
+lesson_6_repeat_pages_equal: yes
+lesson_6_pdf_paths_in_repo: 0
+lesson_6_port_3127_closed: yes
+lesson_6_pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-6_PDFX-1a.pdf
+lesson_6_pdf_bytes: 425917
+lesson_6_pdf_pages_pdfinfo_now: 11
+lesson_6_pdf_pages_equal_log: yes
+lesson_6_pdf_sha256_logged: 707a582025dc039d7705d6b6326ddd9ebfc875bebad6fece7b9b8f2aab7d9bb3
+lesson_6_pdf_sha256_current: 707a582025dc039d7705d6b6326ddd9ebfc875bebad6fece7b9b8f2aab7d9bb3
+lesson_6_pdf_sha256_equal: yes
+lesson_6_pdf_sha256_equals_phase2_log: yes
+lesson_6_pdf_tracked: 0
+lesson_6_package_tracked: 0
+lesson_6_look_check_path: measure/runs/science_p4_book1_20261213/look-check-lesson-6.md
+lesson_6_look_pdf_sha256: 707a582025dc039d7705d6b6326ddd9ebfc875bebad6fece7b9b8f2aab7d9bb3
+lesson_6_look_pdf_sha_current: yes
+lesson_6_look_pages: 11
+lesson_6_look_pages_listed: 11
+lesson_6_look_blocking_found: 0
+lesson_6_look_blocking_open: 0
+lesson_6_look_changed_pages: none
+lesson_6_look_rule_9: not applicable
+lesson_6_look_rule_10: not applicable
+lesson_6_look_reviewer_run_id: 11038
+lesson_6_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_6_lesson_writer_run_id: 11034
+lesson_6_fix_run_id: none
+lesson_6_reviewer_independent: yes
+
+### Lesson 7
+lesson_7_package_check_exit: 0
+lesson_7_package_check_steps: 12
+lesson_7_package_check_unknown_ids: 0
+lesson_7_package_check_thai_chars: 0
+lesson_7_package_check_slots: 87
+lesson_7_package_check_fails: 0
+lesson_7_package_check_warns: 0
+lesson_7_package_check_result: pass
+lesson_7_slot_list_lines: 87
+lesson_7_slot_list_lines_equal_slots_label: yes
+lesson_7_package_path: ~/Desktop/handoff/science-p4-b1/package/s07.json
+lesson_7_package_bytes: 21207
+lesson_7_package_bytes_equal_logged: yes
+lesson_7_print_compile_labels_source: fix-round-p2.log (the final compile after the fix round)
+lesson_7_print_exit: 0
+lesson_7_pdfx_exit: 0
+lesson_7_make_pdfx_check_exit: 0
+lesson_7_repeat_exit: 0
+lesson_7_pages: 10
+lesson_7_page_size_ok: yes
+lesson_7_chrome_type3: 0
+lesson_7_pdfx_type3: 0
+lesson_7_pdfx_fonts_embedded: yes
+lesson_7_title_ok: yes
+lesson_7_titles_found: 12
+lesson_7_titles_in_order: yes
+lesson_7_key_heading_count: 0
+lesson_7_thai_chars_pdf: 0
+lesson_7_pdf_node_ids: 0
+lesson_7_printable_slots: 82
+lesson_7_answer_reference_slots: 5
+lesson_7_th_markers: 82
+lesson_7_th_markers_equal_printable_slots: yes
+lesson_7_picture_boxes: 3
+lesson_7_picture_labels_match_slots: yes
+lesson_7_picture_captions_match: yes
+lesson_7_repeat_text_equal: yes
+lesson_7_repeat_pages_equal: yes
+lesson_7_pdf_paths_in_repo: 0
+lesson_7_port_3127_closed: yes
+lesson_7_pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-7_PDFX-1a.pdf
+lesson_7_pdf_bytes: 425638
+lesson_7_pdf_pages_pdfinfo_now: 10
+lesson_7_pdf_pages_equal_log: yes
+lesson_7_pdf_sha256_logged: e8590885f0db06e0a649741f5ddb544eba431b8569b2cfdeb2bc6ad717825d0a
+lesson_7_pdf_sha256_current: e8590885f0db06e0a649741f5ddb544eba431b8569b2cfdeb2bc6ad717825d0a
+lesson_7_pdf_sha256_equal: yes
+lesson_7_pdf_sha256_equals_phase2_log: yes
+lesson_7_pdf_tracked: 0
+lesson_7_package_tracked: 0
+lesson_7_look_check_path: measure/runs/science_p4_book1_20261213/look-check-lesson-7.md
+lesson_7_look_pdf_sha256: e8590885f0db06e0a649741f5ddb544eba431b8569b2cfdeb2bc6ad717825d0a
+lesson_7_look_pdf_sha_current: yes
+lesson_7_look_pages: 10
+lesson_7_look_pages_listed: 10
+lesson_7_look_blocking_found: 0
+lesson_7_look_blocking_open: 0
+lesson_7_look_changed_pages: none
+lesson_7_look_rule_9: not applicable
+lesson_7_look_rule_10: not applicable
+lesson_7_look_reviewer_run_id: 11046
+lesson_7_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_7_lesson_writer_run_id: 11036
+lesson_7_fix_run_id: 11043
+lesson_7_reviewer_independent: yes
+
+### Lesson 8
+lesson_8_package_check_exit: 0
+lesson_8_package_check_steps: 12
+lesson_8_package_check_unknown_ids: 0
+lesson_8_package_check_thai_chars: 0
+lesson_8_package_check_slots: 87
+lesson_8_package_check_fails: 0
+lesson_8_package_check_warns: 0
+lesson_8_package_check_result: pass
+lesson_8_slot_list_lines: 87
+lesson_8_slot_list_lines_equal_slots_label: yes
+lesson_8_package_path: ~/Desktop/handoff/science-p4-b1/package/s08.json
+lesson_8_package_bytes: 21202
+lesson_8_package_bytes_equal_logged: yes
+lesson_8_print_compile_labels_source: lesson-08.log
+lesson_8_print_exit: 0
+lesson_8_pdfx_exit: 0
+lesson_8_make_pdfx_check_exit: 0
+lesson_8_repeat_exit: 0
+lesson_8_pages: 10
+lesson_8_page_size_ok: yes
+lesson_8_chrome_type3: 0
+lesson_8_pdfx_type3: 0
+lesson_8_pdfx_fonts_embedded: yes
+lesson_8_title_ok: yes
+lesson_8_titles_found: 12
+lesson_8_titles_in_order: yes
+lesson_8_key_heading_count: 0
+lesson_8_thai_chars_pdf: 0
+lesson_8_pdf_node_ids: 0
+lesson_8_printable_slots: 82
+lesson_8_answer_reference_slots: 5
+lesson_8_th_markers: 82
+lesson_8_th_markers_equal_printable_slots: yes
+lesson_8_picture_boxes: 3
+lesson_8_picture_labels_match_slots: yes
+lesson_8_picture_captions_match: yes
+lesson_8_repeat_text_equal: yes
+lesson_8_repeat_pages_equal: yes
+lesson_8_pdf_paths_in_repo: 0
+lesson_8_port_3127_closed: yes
+lesson_8_pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-8_PDFX-1a.pdf
+lesson_8_pdf_bytes: 424711
+lesson_8_pdf_pages_pdfinfo_now: 10
+lesson_8_pdf_pages_equal_log: yes
+lesson_8_pdf_sha256_logged: 9b165515f1b96cb9e1205eefade161fdcd9b5fd8268b88f47c868e72f7d77f77
+lesson_8_pdf_sha256_current: 9b165515f1b96cb9e1205eefade161fdcd9b5fd8268b88f47c868e72f7d77f77
+lesson_8_pdf_sha256_equal: yes
+lesson_8_pdf_tracked: 0
+lesson_8_package_tracked: 0
+lesson_8_look_check_path: measure/runs/science_p4_book1_20261213/look-check-lesson-8.md
+lesson_8_look_pdf_sha256: 9b165515f1b96cb9e1205eefade161fdcd9b5fd8268b88f47c868e72f7d77f77
+lesson_8_look_pdf_sha_current: yes
+lesson_8_look_pages: 10
+lesson_8_look_pages_listed: 10
+lesson_8_look_blocking_found: 0
+lesson_8_look_blocking_open: 0
+lesson_8_look_changed_pages: none
+lesson_8_look_rule_9: not applicable
+lesson_8_look_rule_10: not applicable
+lesson_8_look_reviewer_run_id: 11066
+lesson_8_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_8_lesson_writer_run_id: 11054
+lesson_8_fix_run_id: none
+lesson_8_reviewer_independent: yes
+
+### Lesson 9
+lesson_9_package_check_exit: 0
+lesson_9_package_check_steps: 12
+lesson_9_package_check_unknown_ids: 0
+lesson_9_package_check_thai_chars: 0
+lesson_9_package_check_slots: 89
+lesson_9_package_check_fails: 0
+lesson_9_package_check_warns: 0
+lesson_9_package_check_result: pass
+lesson_9_slot_list_lines: 89
+lesson_9_slot_list_lines_equal_slots_label: yes
+lesson_9_package_path: ~/Desktop/handoff/science-p4-b1/package/s09.json
+lesson_9_package_bytes: 21782
+lesson_9_package_bytes_equal_logged: yes
+lesson_9_print_compile_labels_source: lesson-09.log
+lesson_9_print_exit: 0
+lesson_9_pdfx_exit: 0
+lesson_9_make_pdfx_check_exit: 0
+lesson_9_repeat_exit: 0
+lesson_9_pages: 11
+lesson_9_page_size_ok: yes
+lesson_9_chrome_type3: 0
+lesson_9_pdfx_type3: 0
+lesson_9_pdfx_fonts_embedded: yes
+lesson_9_title_ok: yes
+lesson_9_titles_found: 12
+lesson_9_titles_in_order: yes
+lesson_9_key_heading_count: 0
+lesson_9_thai_chars_pdf: 0
+lesson_9_pdf_node_ids: 0
+lesson_9_printable_slots: 84
+lesson_9_answer_reference_slots: 5
+lesson_9_th_markers: 84
+lesson_9_th_markers_equal_printable_slots: yes
+lesson_9_picture_boxes: 3
+lesson_9_picture_labels_match_slots: yes
+lesson_9_picture_captions_match: yes
+lesson_9_repeat_text_equal: yes
+lesson_9_repeat_pages_equal: yes
+lesson_9_pdf_paths_in_repo: 0
+lesson_9_port_3127_closed: yes
+lesson_9_pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-9_PDFX-1a.pdf
+lesson_9_pdf_bytes: 425840
+lesson_9_pdf_pages_pdfinfo_now: 11
+lesson_9_pdf_pages_equal_log: yes
+lesson_9_pdf_sha256_logged: 0e632b2d99a69d70e29835aca3a1f9eda373c1f454166638164d90ffef8263d6
+lesson_9_pdf_sha256_current: 0e632b2d99a69d70e29835aca3a1f9eda373c1f454166638164d90ffef8263d6
+lesson_9_pdf_sha256_equal: yes
+lesson_9_pdf_tracked: 0
+lesson_9_package_tracked: 0
+lesson_9_look_check_path: measure/runs/science_p4_book1_20261213/look-check-lesson-9.md
+lesson_9_look_pdf_sha256: 0e632b2d99a69d70e29835aca3a1f9eda373c1f454166638164d90ffef8263d6
+lesson_9_look_pdf_sha_current: yes
+lesson_9_look_pages: 11
+lesson_9_look_pages_listed: 11
+lesson_9_look_blocking_found: 0
+lesson_9_look_blocking_open: 0
+lesson_9_look_changed_pages: none
+lesson_9_look_rule_9: not applicable
+lesson_9_look_rule_10: not applicable
+lesson_9_look_reviewer_run_id: 11066
+lesson_9_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_9_lesson_writer_run_id: 11055
+lesson_9_fix_run_id: none
+lesson_9_reviewer_independent: yes
+
+### Lesson 10
+lesson_10_package_check_exit: 0
+lesson_10_package_check_steps: 12
+lesson_10_package_check_unknown_ids: 0
+lesson_10_package_check_thai_chars: 0
+lesson_10_package_check_slots: 87
+lesson_10_package_check_fails: 0
+lesson_10_package_check_warns: 0
+lesson_10_package_check_result: pass
+lesson_10_slot_list_lines: 87
+lesson_10_slot_list_lines_equal_slots_label: yes
+lesson_10_package_path: ~/Desktop/handoff/science-p4-b1/package/s10.json
+lesson_10_package_bytes: 21117
+lesson_10_package_bytes_equal_logged: yes
+lesson_10_print_compile_labels_source: lesson-10.log
+lesson_10_print_exit: 0
+lesson_10_pdfx_exit: 0
+lesson_10_make_pdfx_check_exit: 0
+lesson_10_repeat_exit: 0
+lesson_10_pages: 11
+lesson_10_page_size_ok: yes
+lesson_10_chrome_type3: 0
+lesson_10_pdfx_type3: 0
+lesson_10_pdfx_fonts_embedded: yes
+lesson_10_title_ok: yes
+lesson_10_titles_found: 12
+lesson_10_titles_in_order: yes
+lesson_10_key_heading_count: 0
+lesson_10_thai_chars_pdf: 0
+lesson_10_pdf_node_ids: 0
+lesson_10_printable_slots: 82
+lesson_10_answer_reference_slots: 5
+lesson_10_th_markers: 82
+lesson_10_th_markers_equal_printable_slots: yes
+lesson_10_picture_boxes: 3
+lesson_10_picture_labels_match_slots: yes
+lesson_10_picture_captions_match: yes
+lesson_10_repeat_text_equal: yes
+lesson_10_repeat_pages_equal: yes
+lesson_10_pdf_paths_in_repo: 0
+lesson_10_port_3127_closed: yes
+lesson_10_pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-10_PDFX-1a.pdf
+lesson_10_pdf_bytes: 425627
+lesson_10_pdf_pages_pdfinfo_now: 11
+lesson_10_pdf_pages_equal_log: yes
+lesson_10_pdf_sha256_logged: a352ffb3232f00f5404614b555d4062c5644145a817748cf738e51b5f4a5ea0f
+lesson_10_pdf_sha256_current: a352ffb3232f00f5404614b555d4062c5644145a817748cf738e51b5f4a5ea0f
+lesson_10_pdf_sha256_equal: yes
+lesson_10_pdf_tracked: 0
+lesson_10_package_tracked: 0
+lesson_10_look_check_path: measure/runs/science_p4_book1_20261213/look-check-lesson-10.md
+lesson_10_look_pdf_sha256: a352ffb3232f00f5404614b555d4062c5644145a817748cf738e51b5f4a5ea0f
+lesson_10_look_pdf_sha_current: yes
+lesson_10_look_pages: 11
+lesson_10_look_pages_listed: 11
+lesson_10_look_blocking_found: 0
+lesson_10_look_blocking_open: 0
+lesson_10_look_changed_pages: none
+lesson_10_look_rule_9: not applicable
+lesson_10_look_rule_10: not applicable
+lesson_10_look_reviewer_run_id: 11066
+lesson_10_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_10_lesson_writer_run_id: 11056
+lesson_10_fix_run_id: none
+lesson_10_reviewer_independent: yes
+
+### Lesson 11
+lesson_11_package_check_exit: 0
+lesson_11_package_check_steps: 12
+lesson_11_package_check_unknown_ids: 0
+lesson_11_package_check_thai_chars: 0
+lesson_11_package_check_slots: 87
+lesson_11_package_check_fails: 0
+lesson_11_package_check_warns: 0
+lesson_11_package_check_result: pass
+lesson_11_slot_list_lines: 87
+lesson_11_slot_list_lines_equal_slots_label: yes
+lesson_11_package_path: ~/Desktop/handoff/science-p4-b1/package/s11.json
+lesson_11_package_bytes: 21465
+lesson_11_package_bytes_equal_logged: yes
+lesson_11_print_compile_labels_source: lesson-11.log
+lesson_11_print_exit: 0
+lesson_11_pdfx_exit: 0
+lesson_11_make_pdfx_check_exit: 0
+lesson_11_repeat_exit: 0
+lesson_11_pages: 10
+lesson_11_page_size_ok: yes
+lesson_11_chrome_type3: 0
+lesson_11_pdfx_type3: 0
+lesson_11_pdfx_fonts_embedded: yes
+lesson_11_title_ok: yes
+lesson_11_titles_found: 12
+lesson_11_titles_in_order: yes
+lesson_11_key_heading_count: 0
+lesson_11_thai_chars_pdf: 0
+lesson_11_pdf_node_ids: 0
+lesson_11_printable_slots: 82
+lesson_11_answer_reference_slots: 5
+lesson_11_th_markers: 82
+lesson_11_th_markers_equal_printable_slots: yes
+lesson_11_picture_boxes: 3
+lesson_11_picture_labels_match_slots: yes
+lesson_11_picture_captions_match: yes
+lesson_11_repeat_text_equal: yes
+lesson_11_repeat_pages_equal: yes
+lesson_11_pdf_paths_in_repo: 0
+lesson_11_port_3127_closed: yes
+lesson_11_pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-11_PDFX-1a.pdf
+lesson_11_pdf_bytes: 425542
+lesson_11_pdf_pages_pdfinfo_now: 10
+lesson_11_pdf_pages_equal_log: yes
+lesson_11_pdf_sha256_logged: a752fae9738b4f1d7e2bba3f0107bc86cf83029aae1e5c29887b46071ca86bfd
+lesson_11_pdf_sha256_current: a752fae9738b4f1d7e2bba3f0107bc86cf83029aae1e5c29887b46071ca86bfd
+lesson_11_pdf_sha256_equal: yes
+lesson_11_pdf_tracked: 0
+lesson_11_package_tracked: 0
+lesson_11_look_check_path: measure/runs/science_p4_book1_20261213/look-check-lesson-11.md
+lesson_11_look_pdf_sha256: a752fae9738b4f1d7e2bba3f0107bc86cf83029aae1e5c29887b46071ca86bfd
+lesson_11_look_pdf_sha_current: yes
+lesson_11_look_pages: 10
+lesson_11_look_pages_listed: 10
+lesson_11_look_blocking_found: 0
+lesson_11_look_blocking_open: 0
+lesson_11_look_changed_pages: none
+lesson_11_look_rule_9: not applicable
+lesson_11_look_rule_10: not applicable
+lesson_11_look_reviewer_run_id: 11066
+lesson_11_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_11_lesson_writer_run_id: 11058
+lesson_11_fix_run_id: none
+lesson_11_reviewer_independent: yes
+
+### Lesson 12
+lesson_12_package_check_exit: 0
+lesson_12_package_check_steps: 12
+lesson_12_package_check_unknown_ids: 0
+lesson_12_package_check_thai_chars: 0
+lesson_12_package_check_slots: 87
+lesson_12_package_check_fails: 0
+lesson_12_package_check_warns: 0
+lesson_12_package_check_result: pass
+lesson_12_slot_list_lines: 87
+lesson_12_slot_list_lines_equal_slots_label: yes
+lesson_12_package_path: ~/Desktop/handoff/science-p4-b1/package/s12.json
+lesson_12_package_bytes: 21162
+lesson_12_package_bytes_equal_logged: yes
+lesson_12_print_compile_labels_source: lesson-12.log
+lesson_12_print_exit: 0
+lesson_12_pdfx_exit: 0
+lesson_12_make_pdfx_check_exit: 0
+lesson_12_repeat_exit: 0
+lesson_12_pages: 10
+lesson_12_page_size_ok: yes
+lesson_12_chrome_type3: 0
+lesson_12_pdfx_type3: 0
+lesson_12_pdfx_fonts_embedded: yes
+lesson_12_title_ok: yes
+lesson_12_titles_found: 12
+lesson_12_titles_in_order: yes
+lesson_12_key_heading_count: 0
+lesson_12_thai_chars_pdf: 0
+lesson_12_pdf_node_ids: 0
+lesson_12_printable_slots: 82
+lesson_12_answer_reference_slots: 5
+lesson_12_th_markers: 82
+lesson_12_th_markers_equal_printable_slots: yes
+lesson_12_picture_boxes: 3
+lesson_12_picture_labels_match_slots: yes
+lesson_12_picture_captions_match: yes
+lesson_12_repeat_text_equal: yes
+lesson_12_repeat_pages_equal: yes
+lesson_12_pdf_paths_in_repo: 0
+lesson_12_port_3127_closed: yes
+lesson_12_pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-12_PDFX-1a.pdf
+lesson_12_pdf_bytes: 424532
+lesson_12_pdf_pages_pdfinfo_now: 10
+lesson_12_pdf_pages_equal_log: yes
+lesson_12_pdf_sha256_logged: 412e12f48cc0d033df42f74f927040ffebff5b3cc5723323f8660da61d2afc3b
+lesson_12_pdf_sha256_current: 412e12f48cc0d033df42f74f927040ffebff5b3cc5723323f8660da61d2afc3b
+lesson_12_pdf_sha256_equal: yes
+lesson_12_pdf_tracked: 0
+lesson_12_package_tracked: 0
+lesson_12_look_check_path: measure/runs/science_p4_book1_20261213/look-check-lesson-12.md
+lesson_12_look_pdf_sha256: 412e12f48cc0d033df42f74f927040ffebff5b3cc5723323f8660da61d2afc3b
+lesson_12_look_pdf_sha_current: yes
+lesson_12_look_pages: 10
+lesson_12_look_pages_listed: 10
+lesson_12_look_blocking_found: 0
+lesson_12_look_blocking_open: 0
+lesson_12_look_changed_pages: none
+lesson_12_look_rule_9: not applicable
+lesson_12_look_rule_10: not applicable
+lesson_12_look_reviewer_run_id: 11066
+lesson_12_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_12_lesson_writer_run_id: 11061
+lesson_12_fix_run_id: none
+lesson_12_reviewer_independent: yes
+
+### Lesson 13
+lesson_13_package_check_exit: 0
+lesson_13_package_check_steps: 12
+lesson_13_package_check_unknown_ids: 0
+lesson_13_package_check_thai_chars: 0
+lesson_13_package_check_slots: 87
+lesson_13_package_check_fails: 0
+lesson_13_package_check_warns: 0
+lesson_13_package_check_result: pass
+lesson_13_slot_list_lines: 87
+lesson_13_slot_list_lines_equal_slots_label: yes
+lesson_13_package_path: ~/Desktop/handoff/science-p4-b1/package/s13.json
+lesson_13_package_bytes: 17707
+lesson_13_package_bytes_equal_logged: yes
+lesson_13_print_compile_labels_source: lesson-13.log
+lesson_13_print_exit: 0
+lesson_13_pdfx_exit: 0
+lesson_13_make_pdfx_check_exit: 0
+lesson_13_repeat_exit: 0
+lesson_13_pages: 11
+lesson_13_page_size_ok: yes
+lesson_13_chrome_type3: 0
+lesson_13_pdfx_type3: 0
+lesson_13_pdfx_fonts_embedded: yes
+lesson_13_title_ok: yes
+lesson_13_titles_found: 12
+lesson_13_titles_in_order: yes
+lesson_13_key_heading_count: 0
+lesson_13_thai_chars_pdf: 0
+lesson_13_pdf_node_ids: 0
+lesson_13_printable_slots: 82
+lesson_13_answer_reference_slots: 5
+lesson_13_th_markers: 82
+lesson_13_th_markers_equal_printable_slots: yes
+lesson_13_picture_boxes: 3
+lesson_13_picture_labels_match_slots: yes
+lesson_13_picture_captions_match: yes
+lesson_13_repeat_text_equal: yes
+lesson_13_repeat_pages_equal: yes
+lesson_13_pdf_paths_in_repo: 0
+lesson_13_port_3127_closed: yes
+lesson_13_pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-13_PDFX-1a.pdf
+lesson_13_pdf_bytes: 426371
+lesson_13_pdf_pages_pdfinfo_now: 11
+lesson_13_pdf_pages_equal_log: yes
+lesson_13_pdf_sha256_logged: 257f1b1cb27b0e75ad09d4e16cb212065af432403d0e296f8e7f3067b28332f5
+lesson_13_pdf_sha256_current: 257f1b1cb27b0e75ad09d4e16cb212065af432403d0e296f8e7f3067b28332f5
+lesson_13_pdf_sha256_equal: yes
+lesson_13_pdf_tracked: 0
+lesson_13_package_tracked: 0
+lesson_13_look_check_path: measure/runs/science_p4_book1_20261213/look-check-lesson-13.md
+lesson_13_look_pdf_sha256: 257f1b1cb27b0e75ad09d4e16cb212065af432403d0e296f8e7f3067b28332f5
+lesson_13_look_pdf_sha_current: yes
+lesson_13_look_pages: 11
+lesson_13_look_pages_listed: 11
+lesson_13_look_blocking_found: 0
+lesson_13_look_blocking_open: 0
+lesson_13_look_changed_pages: none
+lesson_13_look_rule_9: not applicable
+lesson_13_look_rule_10: not applicable
+lesson_13_look_reviewer_run_id: 11066
+lesson_13_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_13_lesson_writer_run_id: 11063
+lesson_13_fix_run_id: none
+lesson_13_reviewer_independent: yes
+
+### Lesson 14
+lesson_14_package_check_exit: 0
+lesson_14_package_check_steps: 12
+lesson_14_package_check_unknown_ids: 0
+lesson_14_package_check_thai_chars: 0
+lesson_14_package_check_slots: 88
+lesson_14_package_check_fails: 0
+lesson_14_package_check_warns: 0
+lesson_14_package_check_result: pass
+lesson_14_slot_list_lines: 88
+lesson_14_slot_list_lines_equal_slots_label: yes
+lesson_14_package_path: ~/Desktop/handoff/science-p4-b1/package/s14.json
+lesson_14_package_bytes: 17446
+lesson_14_package_bytes_equal_logged: yes
+lesson_14_print_compile_labels_source: lesson-14.log
+lesson_14_print_exit: 0
+lesson_14_pdfx_exit: 0
+lesson_14_make_pdfx_check_exit: 0
+lesson_14_repeat_exit: 0
+lesson_14_pages: 11
+lesson_14_page_size_ok: yes
+lesson_14_chrome_type3: 0
+lesson_14_pdfx_type3: 0
+lesson_14_pdfx_fonts_embedded: yes
+lesson_14_title_ok: yes
+lesson_14_titles_found: 12
+lesson_14_titles_in_order: yes
+lesson_14_key_heading_count: 0
+lesson_14_thai_chars_pdf: 0
+lesson_14_pdf_node_ids: 0
+lesson_14_printable_slots: 83
+lesson_14_answer_reference_slots: 5
+lesson_14_th_markers: 83
+lesson_14_th_markers_equal_printable_slots: yes
+lesson_14_picture_boxes: 3
+lesson_14_picture_labels_match_slots: yes
+lesson_14_picture_captions_match: yes
+lesson_14_repeat_text_equal: yes
+lesson_14_repeat_pages_equal: yes
+lesson_14_pdf_paths_in_repo: 0
+lesson_14_port_3127_closed: yes
+lesson_14_pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-14_PDFX-1a.pdf
+lesson_14_pdf_bytes: 424981
+lesson_14_pdf_pages_pdfinfo_now: 11
+lesson_14_pdf_pages_equal_log: yes
+lesson_14_pdf_sha256_logged: 7d6285716a2cf9b629142e02140a486f80f39536894706fa089dd0dd99153a20
+lesson_14_pdf_sha256_current: 7d6285716a2cf9b629142e02140a486f80f39536894706fa089dd0dd99153a20
+lesson_14_pdf_sha256_equal: yes
+lesson_14_pdf_tracked: 0
+lesson_14_package_tracked: 0
+lesson_14_look_check_path: measure/runs/science_p4_book1_20261213/look-check-lesson-14.md
+lesson_14_look_pdf_sha256: 7d6285716a2cf9b629142e02140a486f80f39536894706fa089dd0dd99153a20
+lesson_14_look_pdf_sha_current: yes
+lesson_14_look_pages: 11
+lesson_14_look_pages_listed: 11
+lesson_14_look_blocking_found: 0
+lesson_14_look_blocking_open: 0
+lesson_14_look_changed_pages: none
+lesson_14_look_rule_9: not applicable
+lesson_14_look_rule_10: not applicable
+lesson_14_look_reviewer_run_id: 11066
+lesson_14_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_14_lesson_writer_run_id: 11065
+lesson_14_fix_run_id: none
+lesson_14_reviewer_independent: yes
+
+## D. The package folder: SHAPE_AUDIT and INDICATOR_ORDER over the whole folder
+
+shape_audit_command: shape_audit.py --packages <package folder> --expected-last 14
+shape_audit_exit: 0
+packages_found: 14
+expected_last: 14
+file_set_complete: yes
+file_lesson_numbers_equal: yes
+model_answers_ok: yes
+hint_words_out_of_range: 0
+pictures_not_three: 0
+picture_slot_ids_not_unique: 0
+picture_on_step_4: 0
+forge_brief_sentences_out_of_range: 0
+picture_file_keys: 0
+drawing_mode_columns_populated: 0
+file_names: s01.json s02.json s03.json s04.json s05.json s06.json s07.json s08.json s09.json s10.json s11.json s12.json s13.json s14.json
+file_names_count: 14
+file_lesson_numbers: s01.json meta.lesson_number 1 lesson.lesson_number 1
+file_lesson_numbers: s02.json meta.lesson_number 2 lesson.lesson_number 2
+file_lesson_numbers: s03.json meta.lesson_number 3 lesson.lesson_number 3
+file_lesson_numbers: s04.json meta.lesson_number 4 lesson.lesson_number 4
+file_lesson_numbers: s05.json meta.lesson_number 5 lesson.lesson_number 5
+file_lesson_numbers: s06.json meta.lesson_number 6 lesson.lesson_number 6
+file_lesson_numbers: s07.json meta.lesson_number 7 lesson.lesson_number 7
+file_lesson_numbers: s08.json meta.lesson_number 8 lesson.lesson_number 8
+file_lesson_numbers: s09.json meta.lesson_number 9 lesson.lesson_number 9
+file_lesson_numbers: s10.json meta.lesson_number 10 lesson.lesson_number 10
+file_lesson_numbers: s11.json meta.lesson_number 11 lesson.lesson_number 11
+file_lesson_numbers: s12.json meta.lesson_number 12 lesson.lesson_number 12
+file_lesson_numbers: s13.json meta.lesson_number 13 lesson.lesson_number 13
+file_lesson_numbers: s14.json meta.lesson_number 14 lesson.lesson_number 14
+lesson: 1 indicator_order: ok
+lesson: 2 indicator_order: ok
+lesson: 3 indicator_order: ok
+lesson: 4 indicator_order: ok
+lesson: 5 indicator_order: ok
+lesson: 6 indicator_order: ok
+lesson: 7 indicator_order: ok
+lesson: 8 indicator_order: ok
+lesson: 9 indicator_order: ok
+lesson: 10 indicator_order: ok
+lesson: 11 indicator_order: ok
+lesson: 12 indicator_order: ok
+lesson: 13 indicator_order: ok
+lesson: 14 indicator_order: ok
+indicator_order_result: pass
+indicator_order_exit: 0
+indicator_order_lessons_ok: 14 of 14
+indicator_order_ids_in_output: 0
+language_audit_exit: 0
+sentences_over_limit: 0
+imperatives_over_limit: 0
+choices_over_limit: 0
+duplicate_audit_exit: 0
+duplicate_whole_values: 0
+duplicate_sentence_runs_4plus: 0
+duplicate_titles: 0
+fixed_frames_listed: 1
+fixed_frames_by_step: step collect-vocabulary count 14 (the collect-vocabulary prompt; the audit lists the step name and the count only)
+
+## E. The real-folder controls (scratch copies of the real package folder, outside the repository)
+
+moved_line_control_method: the real order file copied to a scratch file, the third line moved to the first line; the real package folder and a scratch copy of it are checked against it
+moved_line_real_folder_exit: 1
+moved_line_real_folder_labels: 1=mismatch,2=mismatch,3=mismatch,4=ok,5=ok,6=ok,7=ok,8=ok,9=ok,10=ok,11=ok,12=ok,13=ok,14=ok result=fail
+moved_line_scratch_copy_exit: 1
+moved_line_scratch_copy_labels: 1=mismatch,2=mismatch,3=mismatch,4=ok,5=ok,6=ok,7=ok,8=ok,9=ok,10=ok,11=ok,12=ok,13=ok,14=ok result=fail
+moved_line_prints_mismatch: yes
+moved_line_control_nonzero_exit: yes
+scratch_copy_real_order_exit: 0
+scratch_copy_real_order_labels: 1=ok,2=ok,3=ok,4=ok,5=ok,6=ok,7=ok,8=ok,9=ok,10=ok,11=ok,12=ok,13=ok,14=ok result=pass
+renamed_file_control: one file of the scratch copy renamed (the third file gets a different name)
+renamed_file_shape_audit_exit: 1
+renamed_file_file_set_complete: no
+renamed_file_file_lesson_numbers_equal: yes
+renamed_file_indicator_order_exit: 0
+renamed_file_indicator_order_note: the order mode does not read file names, so it passes; SHAPE_AUDIT closes the gap
+removed_last_file_control: the file of lesson 14 removed from the scratch copy
+removed_last_file_packages_found: 13
+removed_last_file_expected_last: 14
+removed_last_file_file_set_complete: no
+removed_last_file_shape_audit_exit: 1
+removed_last_file_indicator_order_exit: 0
+removed_last_file_indicator_order_lessons_ok: 13
+removed_last_file_indicator_order_note: the order mode passes a folder with a missing last file; SHAPE_AUDIT with --expected-last closes the gap
+removed_last_file_with_expected_last_13_file_set_complete: yes
+full_folder_with_expected_last_13_file_set_complete: no
+shape_audit_without_expected_last_exit: 2
+shape_audit_without_expected_last_label: expected_last_missing: yes
+scratch_copy_removed: yes
+
+## F. The topic check of ORDER_PREFLIGHT (read again)
+
+topics_file_lines: 14
+topics_file_columns_ok: yes
+topics_ids_match_order_head: yes
+topics_column_4_unique_normalised: 14 of 14
+topics_column_5_unique_normalised: 14 of 14
+topics_unique: yes
+topics_unique_control_two_equal_topics: no (as expected)
+order_file_lines: 21
+order_file_sort_u_equals_lines: yes
+order_file_ascii: yes
+order_file_sha256: 3e6b4a2ae1024dbe1a3056943b5ea21147463899438c710a5e3077c76f3717cc
+order_file_sha256_equals_phase1_log: yes
+topics_file_tracked: 0
+order_file_tracked: 0
+slots_files_tracked: 0
+
+## G. The review results, the fix rounds and the record repairs (read from the logs and the result files)
+
+review_result_p2_round_1: measure/runs/science_p4_book1_20261213/review-content-p2.json
+review_log_p2_round_1: measure/runs/science_p4_book1_20261213/review-content-p2.log
+review_p2_round_1_run_id: 11038
+review_p2_round_1_route: claude-agent/sonnet#xhigh
+review_p2_round_1_verdict: fail
+review_p2_round_1_blocking_found: lesson 1: 0, lesson 2: 0, lesson 3: 0, lesson 4: 0, lesson 5: 0, lesson 6: 0, lesson 7: 1
+review_p2_round_1_blocking_open: 1
+review_p2_round_1_blocking_cause: F1 cause content
+review_p2_round_1_look_blocking_found: 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0
+review_p2_round_1_pages_read: 75
+review_p2_round_1_json_agrees_with_log: yes
+review_result_p2_round_2: measure/runs/science_p4_book1_20261213/review-content-p2-r2.json
+review_log_p2_round_2: measure/runs/science_p4_book1_20261213/review-content-p2-r2.log
+review_p2_round_2_run_id: 11046
+review_p2_round_2_route: claude-agent/sonnet#xhigh
+review_p2_round_2_verdict: pass
+review_p2_round_2_blocking_found: lesson 7: 0
+review_p2_round_2_blocking_open: 0
+review_p2_round_2_look_blocking_open: 0
+review_p2_round_2_json_agrees_with_log: yes
+review_result_p3: measure/runs/science_p4_book1_20261213/review-content-p3.json
+review_log_p3: measure/runs/science_p4_book1_20261213/review-content-p3.log
+review_p3_run_id: 11066
+review_p3_route: claude-agent/sonnet#xhigh
+review_p3_verdict: pass
+review_p3_blocking_found: lesson 8: 0, lesson 9: 0, lesson 10: 0, lesson 11: 0, lesson 12: 0, lesson 13: 0, lesson 14: 0
+review_p3_blocking_open: 0
+review_p3_look_blocking_found: 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0
+review_p3_look_blocking_open: 0
+review_p3_pages_read: 74
+review_p3_nonblocking_findings: 13 (N16 to N28)
+review_p3_json_agrees_with_log: yes
+review_content_blocking_open_final: 0 (round 2 of Phase 2 and the Phase 3 review both read blocking_open 0)
+review_content_nonblocking_findings_total: 28 (N1 to N15 and N16 to N28; the memory task holds them)
+look_pages_read_total: 149 (75 in Phase 2 round 1, 74 in Phase 3; the lesson 7 pages were read again in round 2)
+fix_round_p2_log: measure/runs/science_p4_book1_20261213/fix-round-p2.log
+fix_round_p2_run_id: 11043
+fix_round_p2_blocking_found: 1
+fix_round_p2_fixed: 1
+fix_round_p3_log: measure/runs/science_p4_book1_20261213/fix-round-p3.log
+fix_round_p3_run_id: 11072
+fix_round_p3_blocking_found: 0
+fix_round_p3_fixed: 0
+fix_round_p3_package_changes: 0
+review_pass_review_a_result: measure/runs/science_p4_book1_20261213/review-a-2404cd87.json
+review_pass_review_a_log: measure/runs/science_p4_book1_20261213/review-a-2404cd87.log
+review_pass_review_a_run_id: 11074
+review_pass_review_a_route: openai/gpt-6.3-astra#high
+review_pass_review_a_verdict: fail
+review_pass_review_a_blocking_found: 8 (F1 to F8, every one cause record)
+review_pass_review_a_nonblocking_found: 1 (F9)
+review_pass_review_a_product_findings: 0
+review_pass_review_c_result: measure/runs/science_p4_book1_20261213/review-c-2404cd87.json
+review_pass_review_c_log: measure/runs/science_p4_book1_20261213/review-c-2404cd87.log
+review_pass_review_c_run_id: 11075
+review_pass_review_c_route: openai/gpt-6.3-astra#high
+review_pass_review_c_verdict: fail
+review_pass_review_c_blocking_found: 10 (F1 to F10, every one cause record)
+review_pass_review_c_nonblocking_found: 1 (F11)
+review_pass_review_c_product_cause: 0
+review_pass_families_differ_from_content_review: yes (review A and C ran on the openai family; the content reviews ran on claude-agent)
+review_pass_review_a_and_c_run_ids_differ: yes
+review_pass_fix_round_log: measure/runs/science_p4_book1_20261213/review-pass-fix.log
+review_pass_fix_round_run_id: 11078
+review_pass_fix_item: a_review_a_f1 fixed
+review_pass_fix_item: b_review_a_f2 fixed
+review_pass_fix_item: c_review_a_f3 fixed
+review_pass_fix_item: d_review_a_f4 exception
+review_pass_fix_item: e_review_a_f5 fixed
+review_pass_fix_item: f_review_a_f6_and_review_c_f9 fixed
+review_pass_fix_item: g_review_a_f7_and_review_c_f10 recorded
+review_pass_fix_item: h_review_a_f8 recorded
+review_pass_fix_item: i_f1_extra_roots probe_clean
+review_pass_fix_item: i_f2_frame_classification probe_clean
+review_pass_fix_item: i_f3_wrapped_text_and_code_spans probe_clean
+review_pass_fix_item: i_f4_same_path_sentences recorded_debt
+review_pass_fix_item: i_f5_hyphen_tokens probe_clean
+review_pass_fix_item: i_f6_multi_sentence_fields recorded_debt
+review_pass_fix_item: i_f8_package_order probe_clean
+review_pass_fix_item: j_review_c_f7 recorded
+review_pass_fix_item: k_review_c_f11_and_review_a_f9 recorded
+review_pass_fix_items_total: 17
+review_pass_fix_items_fixed: 5
+review_pass_fix_items_recorded_or_debt_or_exception: 7
+review_pass_fix_items_probe_clean: 5
+review_pass_fix_package_edits: 0
+review_pass_fix_product_edits: 0
+review_pass_fix_audit_script_edits: 0
+review_pass_fix_control_edits: 0
+review_pass_second_round: none (one pass, no second round, per the task line)
+
+### The record-cause repairs of the review pass fix round, checked again in this task
+repair_a_plan_x_lines_total: 30
+repair_a_plan_x_lines_end_with_a_commit_that_touches_a_card_or_memory_path: 30 of 30
+repair_b_track_base_sha_values_in_run_folder: 1 (all equal the track base)
+repair_c_lesson_logs_closed_blocks: 14 of 14
+repair_e_pdf_prev_folder_exists: no
+repair_e_pdf_chrome_folder_files: 28 (28 match the compile intermediate names s<NN>.pdf and s<NN>-repeat.pdf)
+repair_e_pdf_folder_final_pdfs: 14 (the 14 final names; no other PDF sits in the folder)
+repair_f_checker_rows_in_fix_log: 91 (matches 91 control paths of the review pass fix log)
+repair_f_checker_mismatches: 0
+stop_rule_recount_lessons_written: 14
+stop_rule_recount_lessons_checked: 14
+stop_rule_recount_lessons_content_reviewed: 14
+stop_rule_recount_rule: the count rule of stop-rule.md (package check exit 0 and the compiled PDF; fails 0; blocking_open 0 with pages_listed equal to pages and the look sha equal to the last log sha)
+stop_rule_record_file: measure/runs/science_p4_book1_20261213/stop-rule.md (it holds the Phase 2 counts 7, 7, 7; the file was not edited by the review pass fix round)
+stop_rule_recount_in_review_pass_fix_log: 14 14 14
+stop_rule_date: 2027-01-15
+stop_rule_met: yes
+
+## H. The guards on the real repository at HEAD (from guards.sh, base phase_base_sha)
+
+guards_script: ~/.cache/sci-g4-audit/guards.sh (sourced; the same functions as the Phase 1 and Phase 2 verification tasks)
+guards_base_phase: d2d193df397eb3643bcad7909b30087674659b97
+guards_base_track: 9590363655038773b2216aa87a08941abab65f82
+guards_mode: head (no staged file of this task at run time)
+guards_lesson1_done: yes (the handoff part needs files in package and in slots)
+## THAI_GREP
+thai_grep_exit: 1
+thai_grep_output_lines: 0
+thai_grep_result: pass
+guard_thai_grep_rc: 0
+thai_grep_control_count: 1
+thai_grep_control_result: pass
+guard_thai_grep_control_rc: 0
+handoff_grep_exit: 1
+handoff_count_lines: 30
+handoff_files_total: 30
+handoff_files_package: 14
+handoff_files_topics: 2
+handoff_files_slots: 14
+handoff_thai_files_nonzero: 0
+handoff_files_expected_empty: no (after lesson 1)
+handoff_thai_result: pass
+guard_thai_handoff_rc: 0
+handoff_control_release_count: 417
+handoff_control_scratch_count: 1
+handoff_control_result: pass
+guard_thai_handoff_control_rc: 0
+## RELEASE_LEAK_CHECK
+release_leak_clause1_exit: 1
+release_leak_clause1_output_lines: 0
+release_leak_content_tracked: 0
+track_files: 57
+release_leak_clause2_exit: 1
+release_leak_clause2_output_lines: 0
+release_leak_memory_scope_exit: 1
+release_leak_memory_scope_output_lines: 0
+release_leak_result: pass
+guard_release_leak_rc: 0
+release_leak_control_th_primary: 10
+release_leak_control_sci_standard: 2
+release_leak_control_release_prefix: 3
+release_leak_control_node_id_regex: 6
+release_leak_control_result: pass
+guard_release_leak_control_rc: 0
+## NO_CODE_CHANGE_GUARD
+science_files_changed: 0
+science_files_expected: 0
+science_files_outside_record: 0
+recorded_commits_not_ancestor: 0
+track_files: 57
+no_code_change_result: pass
+no_code_change_rc: 0
+## SCHEMA_DIFF_GUARD (from phase base)
+schema_commits_checked: 1
+schema_science_block_changed: 0
+schema_science_block_changed_not_in_record: 0
+schema_block_missing: no
+recorded_schema_commits_with_outside_change: 0
+schema_file_staged: 0
+schema_diff_result: pass
+schema_diff_rc: 0
+## EXCEPTION_GUARD (from track base)
+commits_touching_product_not_in_record: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: yes
+schema_commits_checked: 1
+schema_science_block_changed: 0
+schema_science_block_changed_not_in_record: 0
+schema_block_missing: no
+recorded_schema_commits_with_outside_change: 0
+schema_file_staged: 0
+schema_diff_result: pass
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+sections_missing_base_sha: 0
+red_file_number_mismatch: 0
+exception_guard_result: pass
+exception_guard_rc: 0
+## RECORD_COMMIT_SCOPE
+record_commits_checked: 0
+record_commit_scope_violations: 0
+record_commit_scope_result: pass
+record_commit_scope_rc: 0
+## EXCEPTION_TEST_ID_SCAN
+exception_test_files: 0
+exception_test_ids_outside_grammar: not applicable
+exception_test_id_scan_result: not applicable
+exception_test_id_scan_rc: 2
+## MEMORY_LIMITS
+memory_lines_before_tech_debt: 50
+memory_lines_after_tech_debt: 50
+memory_room_left_tech_debt: 0
+memory_lines_before_lessons_learned: 50
+memory_lines_after_lessons_learned: 50
+memory_room_left_lessons_learned: 0
+memory_files_with_thai: 0
+memory_files_with_node_ids: 0
+memory_limits_result: pass
+memory_limits_rc: 0
+guards_head_at_run: 3c40229263bbf5d8674443a5a4187e95a3f340da
+schema_commit_in_range_note: the schema guard reads 1 schema commit in the phase range; it is the Math card commit that changed one line of the Math lesson schema (one insertion, one deletion, hunk at line 646, inside MathLessonSchema, which stands at lines 642 to 671); the Science block runs from line 154 to line 435; the two block texts are equal at the commit and at its parent, so schema_science_block_changed is 0 and the commit is not a Science change
+schema_commits_in_range_count: 1
+schema_commit_in_range: 60c91eedc298f76491dff80e756a7034b7da1c28 paths: dashboard/lib/workbook-schema.ts
+schema_commit_hunks: 1
+schema_commit_subject_names_math_card: yes
+non_measure_paths_since_phase_base: 5
+non_measure_path_since_phase_base: dashboard/lib/math/render.ts
+non_measure_path_since_phase_base: dashboard/lib/math/styles.ts
+non_measure_path_since_phase_base: dashboard/lib/workbook-schema.ts
+non_measure_path_since_phase_base: dashboard/__tests__/math-lesson-grade.test.ts
+non_measure_path_since_phase_base: dashboard/__tests__/math-print-signs.test.ts
+non_measure_paths_that_are_science_paths: 0
+science_guard_reading: the Science guards name Science product paths and the Science block only; they counted none of the Math paths above (science_files_changed 0, schema_science_block_changed 0)
+science_files_changed_path_filter_equals_gate_row: yes (the product list of the NO_CODE_CHANGE_GUARD row, from guards.sh)
+handoff_files_package_expected: 14
+handoff_files_slots_expected: 14
+handoff_files_pdf: 14
+handoff_pdf_expected: 14
+exception_record_file: absent (an absent file is an empty record; Phase E has not opened)
+phase_e_openings_used: 0
+math_card_note: the Math card commits since the phase base touch the Math tracks, runs and registry paths, the Math lesson grade line of the schema, the Math tests and the Math render files; the Science guards name Science paths and the Science block only
+
+## I. The guard controls (scratch git repositories outside this repository)
+
+## THAI_GREP
+control: thai_grep_control_primary_template expected_rc: 0 real_rc: 0 verdict: ok
+control: thai_grep_hit_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: thai_grep_clean_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: thai_grep_exit_128_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: thai_grep_cached_hit_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: thai_grep_cached_clean_passes expected_rc: 0 real_rc: 0 verdict: ok
+## THAI_GREP handoff part
+control: handoff_control_release_and_scratch expected_rc: 0 real_rc: 0 verdict: ok
+control: handoff_ascii_topics_only_before_lesson1 expected_rc: 0 real_rc: 0 verdict: ok
+control: handoff_empty_package_after_lesson1_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: handoff_missing_folder_exit_2_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: handoff_zero_files_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: handoff_thai_file_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: handoff_after_lesson1_ascii_passes expected_rc: 0 real_rc: 0 verdict: ok
+## RELEASE_LEAK_CHECK
+control: release_leak_control_archive_spec expected_rc: 0 real_rc: 0 verdict: ok
+control: release_leak_clause1_hit_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: release_leak_clean_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: release_leak_content_science_tracked_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: release_leak_node_id_in_track_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: release_leak_zero_track_files_not_applicable expected_rc: 2 real_rc: 2 verdict: ok
+control: release_leak_node_id_in_memory_scope_fails expected_rc: 1 real_rc: 1 verdict: ok
+## NO_CODE_CHANGE_GUARD
+control: ncc_empty_record_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: ncc_listed_commit_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: ncc_commit_outside_list_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: ncc_record_and_revert_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: ncc_not_ancestor_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: ncc_cached_staged_product_file_fails expected_rc: 1 real_rc: 1 verdict: ok
+## SCHEMA_DIFF_GUARD
+control: schema_edit_and_reversal_empty_record_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: schema_math_and_outside_commits_give_zero expected_rc: 0 real_rc: 0 verdict: ok
+control: schema_edit_and_reversal_recorded_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: schema_recorded_commit_changes_math_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: schema_marker_nostart expected_rc: 1 real_rc: 1 verdict: ok
+control: schema_marker_noend expected_rc: 1 real_rc: 1 verdict: ok
+control: schema_marker_twostart expected_rc: 1 real_rc: 1 verdict: ok
+control: schema_two_empty_blocks_fail expected_rc: 1 real_rc: 1 verdict: ok
+## EXCEPTION_GUARD
+control: exc_empty_record_fails_checks_1_and_2 expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_listed_commit_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: exc_second_unlisted_commit_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_recorded_commit_with_extra_path_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_bogus_sha_fails_1b expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_recorded_sha_without_product_file_fails_1b expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_three_sections_fail expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_section_without_base_sha_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_red_file_number_mismatch_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_empty_record_no_commit_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: exc_recorded_and_reverted_subset_yes_equal_no expected_rc: 0 real_rc: 0 verdict: ok
+## RECORD_COMMIT_SCOPE
+control: rcs_red_with_two_files_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: rcs_red_with_red_file_only_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: rcs_green_outside_list_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: rcs_green_edits_red_file_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: rcs_record_commit_touching_product_file_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: rcs_green_with_listed_file_only_passes expected_rc: 0 real_rc: 0 verdict: ok
+## EXCEPTION_TEST_ID_SCAN
+control: tid_no_test_file_not_applicable expected_rc: 2 real_rc: 2 verdict: ok
+control: tid_grammar_ids_pass expected_rc: 0 real_rc: 0 verdict: ok
+control: tid_id_outside_grammar_fails_on_match_not_line expected_rc: 1 real_rc: 1 verdict: ok
+control: tid_cached_form_fails expected_rc: 1 real_rc: 1 verdict: ok
+## HYGIENE
+control: hygiene_only_task_path_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: hygiene_one_extra_staged_path_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: hygiene_dashboard_path_outside_phase_e_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: hygiene_handoff_path_fails expected_rc: 1 real_rc: 1 verdict: ok
+## MEMORY_LIMITS
+control: memory_50_lines_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: memory_51_lines_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: memory_node_id_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: memory_thai_fails expected_rc: 1 real_rc: 1 verdict: ok
+## VERIFY_LABELS
+control: verify_labels_complete_log_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: verify_labels_one_label_removed_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: verify_labels_two_different_values_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: verify_labels_wrong_value_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: verify_labels_same_value_twice_passes expected_rc: 0 real_rc: 0 verdict: ok
+guards_controls_run: 68
+guards_controls_ok: 68
+guards_controls_failed: none
+guards_controls_scratch_folder: ~/.cache/sci-g4-audit/controls/guard/ (outside the repository)
+
+## J. Sentinel, publication, push and hygiene
+
+sentinel_count: 0
+sentinel_stub_control_count: 1
+sentinel_note: grep -c zebracontrol over the saved output of every script run of this task; a stub file with the word counts 1
+no_push_of_real_data: yes
+no_push_of_real_data_note: git log --name-only origin/master since the track base lists 81 distinct paths; 0 of them match a handoff folder, a PDF, a package, a slot list, a topic list or a snapshot path
+origin_master_sha: 3c40229263bbf5d8674443a5a4187e95a3f340da
+local_commits_not_on_origin_at_run: 0
+publication_task: open
+publication_task_id: R2hqbW5pYmI1YUxKRU52Sw
+publication_task_named_in_plan_lines: 8
+publication_task_plan_state: the archive line is [b] deferred:public and names the task
+package_tracked: 0
+package_tracked_control_count: 1
+pdf_tracked: 0
+pdf_tracked_control_count_ge_1: yes
+slot_list_tracked: 0
+snapshot_in_repository: no
+tracked_snapshot_glob_count: 2
+tracked_snapshot_glob_note: the 2 tracked files are reading-objectives files of other cards, not release snapshots; the known value at this HEAD is 2
+tracked_snapshot_name_probe_count: 0
+p4_folder_in_status: 0
+untracked_files_in_runs_folder: 4 (the spec-review files of the card; never staged here)
+untracked_spec_review_files_with_node_id_or_thai: 0 of 4
+scratch_copy_removed: yes (the scratch copies of the real package folder and the moved-line order file sat in a scratch folder that is now gone)
+scratch_folder_now: ~/.cache/sci-g4-trial/p3v/ (scripts and label outputs; it holds no copy of a package, a slot list or a PDF)
+
+## K. Strategy and plan defect notes (labels only, for the closeout debt line)
+
+- note 1: guard_verify_labels of guards.sh holds the label list of Phase 1 only. The Phase 3 label check ran from a scratch checker in the scratch folder of this task (p3_labels.py, not pinned, outside the repository), with a one-label-removed control. A Phase 3 list inside guards.sh would change the pin and needs a new control run. This repeats note 1 of the Phase 2 log.
+- note 2: the PROJECT_TESTS row names the full run of the Phase 1 base. That run no longer qualified in Phase 3, because the Math card changed 5 dashboard files (4 Math paths and the Math line of the schema). The Math Green round then ran one fresh full run at a head whose dashboard tree equals HEAD, so this log cites it by SHA and by source file. The row has no text for the case that a parallel card owns the newest full run.
+- note 3: stop-rule.md holds the Phase 2 counts (7, 7, 7). The review pass fix round recounted 14, 14 and 14 into review-pass-fix.log and did not edit stop-rule.md. This task recounted the same 14, 14 and 14 from the lesson logs and the look check files. The final acceptance and the closeout read the recount, or the closeout refreshes the record file.
+- note 4: SCHEMA_DIFF_GUARD reads 1 schema commit in the Phase 3 range (the Math lesson grade line). The row text expects the Science block to stay equal, and it does. The count schema_commits_checked is therefore 1 and not 0 while the Math card runs in parallel.
+- note 5: lesson-14.log gained its closing line in the review pass fix round. The plan task line of lesson 14 still names the creation commit of the log, and the file now has a later commit. The record is consistent, and a reader of git log on the file sees two commits.
+- note 6: the lint output names the unused directive by its message, and the Phase 1 base list names the rule that the directive covers. The compare maps the message to the rule. The Math Green log words the same row in a third way, so a reader needs the mapping.
+- note 7: the review pass (Review A and Review C, one round) returned fail on both roles, with 18 record-cause blocking findings and 0 product findings. The plan has no review step after the fix round. The repairs are verified here (section G) and again at the final acceptance.
+- note 8: the gap probe of the review pass fix round found 4 same-path 5-token sentence repeats (debt, cosmetic) and 31 whole-field readings above the per-sentence limits (debt, 0 sentences over the limit). The pinned scripts, pins and controls stayed unchanged, so this task ran the pinned scripts as they are.
+- note 9: both memory files hold 50 lines (memory room 0). This task did not edit them. The Math P4 card closes after this card and edits the same two files, so it needs a merge of its own rows to add a line.
+- note 10: four spec-review files sit untracked in the runs folder of the card. The tracked-only guards do not see them. The log copy scan reads the folder, so it covers them (0 hits, 0 node ids, 0 Thai). They are never staged here.
+- note 11: the look check labels hold changed_pages as the word none where the label table text would read the integer 0 (Review A F9 of the review pass, recorded). The label check of this task accepts none.
+- note 12: the plan row text of MEMORY_LIMITS names memory_lines_before, memory_lines_after and memory_room_left. The guard prints them with a file suffix. This log keeps the suffixed names and adds one unsuffixed label for each name, which holds the value that both files share.
+- note 13: the dated checks of 2027-01-15 and 2027-01-22 are not written yet (the dates are in the future). The closeout task writes a missing file with its own date and early: yes.
+
+## L. The card totals for the closeout note (read from the logs and the result files)
+
+lessons_written: 14
+lessons_checked: 14
+lessons_content_reviewed: 14
+lessons_planned: 14
+shortfall: 0 (p4_indicators 21 and lessons_that_can_be_written 14 in preflight.log; no shortfall)
+look_check_files: 14
+pdf_pages_total: 149 (the sum of the pages label of the 14 look check files)
+look_blocking_found_total: 0
+look_blocking_open_total: 0
+content_blocking_found_total: 1 (lesson 7, Phase 2 review round 1, cause content, fixed in the Phase 2 fix round, closed in round 2)
+content_blocking_open_total: 0
+review_pass_blocking_found_total: 18 (Review A 8, Review C 10, every one cause record, product cause 0)
+review_pass_items_without_status_after_fix_round: 0 (all 17 items of the fix round hold a status: 5 fixed, 7 recorded as record, debt or exception, 5 probes clean; no second review round re-read them; this task re-read the five repairs in section G)
+nonblocking_findings_content_reviews: 28 (N1 to N28, in measure/tech-debt.md)
+nonblocking_findings_review_pass: 2 (Review A F9, Review C F11, both recorded)
+fix_rounds_run: 3 (Phase 2 content fix round of lesson 7 with 1 finding fixed; Phase 3 content fix round with 0 findings and 0 package changes; review pass fix round with record repairs and 0 package changes)
+fix_rounds_with_package_change: 1
+phase_e_ran: no
+phase_e_openings_used: 0
+exception_record_file: absent
+product_files_changed_on_the_card: 0
+dated_check_files_present: 0
+tech_debt_lines: 50
+lessons_learned_lines: 50
+run_ids_in_tracked_run_logs: 32
+run_ids_family_claude_agent: 24
+run_ids_family_deepseek: 6
+run_ids_family_openai: 2
+run_ids_this_log: 11085 (route claude-agent, not yet tracked at run time; the total is 33 with it)
+run_ids_by_role: lesson writers 14; content reviews 3 (rounds 11038, 11046, 11066); fix rounds 3 (11043, 11072, 11078); review pass 2 (11074, 11075); verification tasks 3 (11008, 11051, 11085); base records 3; project memory 1; stop rule record 1; audit scripts, snapshot and pre-flight 3
+route_note: the lesson writers, the content reviews, the fix rounds and the verification tasks ran on claude-agent (they read real data); the record tasks ran on deepseek; the review pass ran on openai
+lesson_1_package_sha256: f9d738966d97c1c76a2417b699e794611c77026c8f220ac5e940873043441f2f
+lesson_2_package_sha256: eb4c7811b097c1f2f8318ceff5a974c056a1097eb095bb27afcb23c71677effa
+lesson_3_package_sha256: 606313dee3ed05015eaaa04183c552284f16519caaf06768e5907eba8dba6a7c
+lesson_4_package_sha256: 543fbeda1041ff18b02c13abd413b011e99080a2c501df0f6bede4a190db6734
+lesson_5_package_sha256: 5dcd9e8e54a4e4c5728b95e22a5fac2a86064822833941b8b305d8b8298b58a5
+lesson_6_package_sha256: bfeaddc4b229f7e901d6c2bb70469d125d9c8efc44511952607e39933839f80f
+lesson_7_package_sha256: a85752c2ecd9def758b57cab0810b4574e0014182b309d307017e9dc4d6e027f
+lesson_8_package_sha256: 92af775055982112dda64e964ff8726e20e8cfcda9d47798c0ad31b7394ebcdb
+lesson_9_package_sha256: 30119e6743db983df79aea12fc1d639ef6be0c4cb99c91045140ac4f45044f06
+lesson_10_package_sha256: dbfc2ccc6a4a4a025331f959f88f3e42dad5b87de88053136a27c74850a009d2
+lesson_11_package_sha256: a2ad4584d35995f75e0748fd0b0381b24a5db4f48f0d5bb2a4c57f37aecad796
+lesson_12_package_sha256: 6e96dbe9f954c51b85dce0c2b026d9e5155911464f77d481b7d9d4d4c9bff31d
+lesson_13_package_sha256: e354a92e74900d502dbbd7c4d58a41df6b4fe8ca2de4fb580b0f62c3b224f879
+lesson_14_package_sha256: 3d19aa28c50f79df4264bd0a63ad2e6125aa36ab13b3a3f887fee77d9bb7d963
+
+## M. LOG_COPY_SCAN, the full scan of all earlier records (with the commit message dump)
+
+log_copy_scan_command: log_copy_scan.py --packages <package folder> --roots <runs folder, tracks folder, tech-debt.md, lessons-learned.md> --whole-roots <runs folder, tech-debt.md, lessons-learned.md> --extra-root <commit message dump folder>
+packages_found: 14
+log_copy_files_scanned: 65
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+log_copy_fixed_frames: 0
+oneword_matches_rewritten: 0
+earlier_record_rewrites: none (no record line needed a rewrite; no log edit and no plan edit for the scan)
+earlier_records_rescanned: yes
+scan_includes_spec_md_and_plan_md_run_scan: yes (the tracks folder is a root of the run scan)
+scan_includes_this_log: yes (the log stood in the runs folder when the scan ran)
+scan_includes_untracked_spec_review_files: yes (the runs folder is a root; 4 files)
+commit_message_dump: ~/.cache/sci-g4-audit/commitlog/messages.txt (git log --format=%H%n%B from track_base_sha to HEAD, plus the two planned messages of this task)
+commit_message_dump_lines: 393
+scan_control_real_package_sentence_in_scratch_file_exit: 1 (log_copy_hits 1, log_copy_whole_hits 1; the scratch file is removed)
+scan_control_trips_on_real_package_text: yes
+
+## N. Pre-commit guards (the log staged, GUARD_MODE=cached)
+
+precommit_thai_grep_exit: 1
+precommit_thai_grep_output_lines: 0
+precommit_thai_grep_result: pass
+precommit_thai_grep_control_count: 1
+precommit_thai_grep_control_result: pass
+precommit_handoff_grep_exit: 1
+precommit_handoff_count_lines: 30
+precommit_handoff_files_total: 30
+precommit_handoff_files_package: 14
+precommit_handoff_files_topics: 2
+precommit_handoff_files_slots: 14
+precommit_handoff_thai_files_nonzero: 0
+precommit_handoff_files_expected_empty: no (after lesson 1)
+precommit_handoff_thai_result: pass
+precommit_handoff_control_release_count: 417
+precommit_handoff_control_scratch_count: 1
+precommit_handoff_control_result: pass
+precommit_release_leak_clause1_exit: 1
+precommit_release_leak_clause1_output_lines: 0
+precommit_release_leak_content_tracked: 0
+precommit_track_files: 58
+precommit_release_leak_clause2_exit: 1
+precommit_release_leak_clause2_output_lines: 0
+precommit_release_leak_memory_scope_exit: 1
+precommit_release_leak_memory_scope_output_lines: 0
+precommit_release_leak_result: pass
+precommit_release_leak_control_th_primary: 10
+precommit_release_leak_control_sci_standard: 2
+precommit_release_leak_control_release_prefix: 3
+precommit_release_leak_control_node_id_regex: 6
+precommit_release_leak_control_result: pass
+precommit_science_files_changed: 0
+precommit_science_files_expected: 0
+precommit_science_files_outside_record: 0
+precommit_recorded_commits_not_ancestor: 0
+precommit_track_files: 58
+precommit_no_code_change_result: pass
+precommit_schema_commits_checked: 1
+precommit_schema_science_block_changed: 0
+precommit_schema_science_block_changed_not_in_record: 0
+precommit_schema_block_missing: no
+precommit_recorded_schema_commits_with_outside_change: 0
+precommit_schema_file_staged: 0
+precommit_schema_diff_result: pass
+precommit_commits_touching_product_not_in_record: 0
+precommit_recorded_commits_invalid: 0
+precommit_exception_files_subset_of_record: yes
+precommit_exception_files_equal_record: yes
+precommit_schema_commits_checked: 1
+precommit_schema_science_block_changed: 0
+precommit_schema_science_block_changed_not_in_record: 0
+precommit_schema_block_missing: no
+precommit_recorded_schema_commits_with_outside_change: 0
+precommit_schema_file_staged: 0
+precommit_schema_diff_result: pass
+precommit_recorded_commits_with_extra_paths: 0
+precommit_openings_used: 0
+precommit_sections_missing_base_sha: 0
+precommit_red_file_number_mismatch: 0
+precommit_exception_guard_result: pass
+precommit_record_commits_checked: 0
+precommit_record_commit_scope_violations: 0
+precommit_record_commit_scope_result: pass
+precommit_exception_test_files: 0
+precommit_exception_test_ids_outside_grammar: not applicable
+precommit_exception_test_id_scan_result: not applicable
+precommit_memory_lines_before_tech_debt: 50
+precommit_memory_lines_after_tech_debt: 50
+precommit_memory_room_left_tech_debt: 0
+precommit_memory_lines_before_lessons_learned: 50
+precommit_memory_lines_after_lessons_learned: 50
+precommit_memory_room_left_lessons_learned: 0
+precommit_memory_files_with_thai: 0
+precommit_memory_files_with_node_ids: 0
+precommit_memory_limits_result: pass
+precommit_staged_paths_total: 1
+precommit_staged_paths_outside_task: 0
+precommit_staged_handoff_paths: 0
+precommit_staged_dashboard_paths: 0
+precommit_hygiene_result: pass
+precommit_guard_rc_values: 0 0 0 0 0 0 0 0 0 0 2 0 0
+precommit_guard_rc_note: 0 is pass; 2 is not applicable (the exception test id scan has no test file, as in Phase 2)
+staged_paths_outside_task: 0
+memory_lines_before: 50
+memory_lines_after: 50
+memory_room_left: 0
+memory_lines_note: the three unsuffixed memory labels hold the value that both files share (tech-debt.md and lessons-learned.md hold 50 lines each; the suffixed labels above give each file)
+
+## O. VERIFY_LABELS of this log (scratch checker p3_labels.py, the Phase 3 column of the label table)
+
+p3_labels_required: 729
+p3_labels_missing: 0
+p3_labels_conflicting: 0
+p3_labels_pattern_failed: 0
+p3_labels_result: pass
+p3_labels_control_one_label_removed: fail (as expected; missing 1)
+p3_labels_checked_before_sections_o_and_p: yes (the two sections add no required label)
+
+## P. The final restage check and the rerun of the scan (run after the last edit of this log)
+
+final_restage_thai_grep_exit: 1
+final_restage_thai_grep_output_lines: 0
+final_restage_release_leak_clause1_exit: 1
+final_restage_release_leak_clause2_exit: 1
+final_restage_release_leak_memory_scope_exit: 1
+final_restage_staged_paths_outside_task: 0
+final_scan_rerun_hits: 0
+final_scan_rerun_whole_hits: 0
+final_scan_rerun_oneword_hits: 0
+final_restage_values_are_written_before_the_check: yes (the values were checked after the write; a mismatch would have been corrected before the commit)
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: done
+run_id: 11085
+route: claude-agent/sonnet#high
+track: science_p4_book1_20261213
+phase: Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout [phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97]
+task: Measure - User Manual Verification 'Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout'
+role_base_sha: 3c40229263bbf5d8674443a5a4187e95a3f340da
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+commits: this log commit (its sha is on the plan task line); the plan commit follows it
+files_changed: measure/runs/science_p4_book1_20261213/phase3-verification.log
+plan_updates: the Phase 3 verification task line to [x] with the log sha; the final acceptance line to [~] (one plan commit)
+tests_run: PACKAGE_CHECK 14 of 14 exit 0 (0 fails, 0 warns); SHAPE_AUDIT expected-last 14 exit 0; INDICATOR_ORDER 14 of 14 ok; moved-line, renamed-file and removed-last-file controls as expected; LANGUAGE_AUDIT and DUPLICATE_AUDIT exit 0; tsc exit 0; lint list equals the base list (6 problems, 0 new, 0 gone); full suite cited by sha 2474dcfbb136ad606aa450713fc8bd115764d33d from the Math Green log (dashboard_files_changed_since_full_run 0, tests_exit 0, 291 files, 5275 tests); guard controls 68 of 68 ok; script pins 7 of 7 equal; log_copy_hits 0 and log_copy_whole_hits 0 over 65 files; pdf sha256 of 14 PDFs equal the logged and the look check values
+known_failures: none
+handoff: Phase 3 is verified. All 14 lessons hold PACKAGE_CHECK exit 0 with 0 fails, the 14 PDF sha256 values equal the logged and the look check values, the content reviews of Phase 2 (round 2) and Phase 3 read verdict pass with blocking_open 0, the review pass fail verdicts held 18 record-cause findings and 0 product findings, and the fix round repairs read true again here. Every guard passes. The Math schema commit in the phase range changes the Math block only. No product file changed. Notes 1 to 13 of section K go to the closeout debt line. Both memory files stay at 50 lines. The dated checks are not written yet. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
