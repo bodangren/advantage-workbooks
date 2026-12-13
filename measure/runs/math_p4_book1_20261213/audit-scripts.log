@@ -1,0 +1,273 @@
+# The Math audit scripts and their synthetic controls
+
+run_id: 11057
+route: deepseek/deepseek-flash#high
+track: math_p4_book1_20261213
+phase: Phase 1: The audit scripts, the P4 snapshot, the indicator order, the grade pin and the print probe [phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679]
+role_base_sha: 7e65b76dca2a563325f1c33dca75518d035864e5
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+task: The Math audit scripts and their synthetic controls
+synthetic_only: yes (no real package, no handoff folder read, no release folder read)
+scripts_folder: ~/.cache/math-g4-audit
+controls_folder: ~/.cache/math-g4-audit/controls
+control_ids_grammar: the math.test grammar; no literal id stands in this log
+thai_chars: 0
+
+## Script pins
+source_sha256: language_audit.py 9c3f7616318d2490a81d8ba1dbc24dc4383bd5cb3691c92aa1e2dab35f448544
+source_sha256: duplicate_audit.py b14bbea02bce3ecc7c8d6b18f5b49902223f6795d1b13cda736a44c4ee6bcf07
+source_sha256: log_copy_scan.py c6c6164af89b402f0c9226e3b6e4cf7f1690f97c2425d4b8548449af1758cf28
+source_sha256: make_controls.py e8fc56127b3fb7ce9df6ede8ace3ea4842d9c2cb7e5d4f6093675b056fa4a210
+copy_sha256_initial: language_audit.py 9c3f7616318d2490a81d8ba1dbc24dc4383bd5cb3691c92aa1e2dab35f448544
+copy_sha256_initial: duplicate_audit.py b14bbea02bce3ecc7c8d6b18f5b49902223f6795d1b13cda736a44c4ee6bcf07
+copy_sha256_initial: log_copy_scan.py c6c6164af89b402f0c9226e3b6e4cf7f1690f97c2425d4b8548449af1758cf28
+copy_sha256_initial: make_controls.py e8fc56127b3fb7ce9df6ede8ace3ea4842d9c2cb7e5d4f6093675b056fa4a210
+script_sha256: language_audit.py e156b5c6b336bc4a49ee9f3607b3c1a539a3b88fb6f2e3837ee169424d0968b6
+script_sha256: duplicate_audit.py 479bfa0272024577b89b4be91b5891c313858b083cf8789f8553a6ac88838d9d
+script_sha256: log_copy_scan.py 531e4f67f1d749049cef25d6ba70f5a38e797ca0d89bd2c7a67d2bc3ba78d41d
+script_sha256: make_controls.py 368d9ba8014ad1bbf1372b0378f08fee73399c9e53fa0e2eb3daeeeabf8aa88e
+script_sha256: shape_audit.py 36b6d7168b916a9686621756dcde7b6b41e20a7434776fae1e9ad6278f674a18
+script_sha256: guards.py 7b0e3c978a69801536c31dc62e22215b215c0e70f793d163f1c8fd1e6de5d456
+script_sha256: run_controls.py e11fa77d2b8df266d8c1c1d0e8520d036c43756abb3a3a4c4f8fb13be5b9dd15
+stub_sha256: language_audit.py dd9c10dc573684591ffb270087576fb149e393f3c5d0d5f27dc8f927b633214a
+stub_sha256: duplicate_audit.py a9f1894d0f00efdb79979e77964bc62e33aacec5c9dc5bd4768b040cd51b3cf4
+stub_sha256: shape_audit.py 0e8adb899f400583bd7d33226553fd5c1d8ba24561699c6ff9cc4e7655d6f806
+stub_sha256: log_copy_scan.py be6bb922b3e56928ceb7e06ce86fffea7a95a06d0a7812d6f0103b2eb531b6b7
+stub_sha256: duplicate_split_stub.py c286a3b0d9fe1e4df74251438db4cc21b4ae6f55b730e8f8ff2f6b2e152e7d61
+script_count: 7 (five audit scripts, one control generator, one control runner)
+stub_count: 5
+
+## The changes to the copies (the task steps 1 to 4)
+change: 1 make_controls.py ROOT is ~/.cache/math-g4-audit/controls; every P3 path is gone
+change: 2 language_audit.py treats the text of an item as an instruction; an item instruction of 11 words trips imperatives_over_limit only
+change: 3 language_audit.py and duplicate_audit.py keep a sentence stop that stands between two digits (a decimal point never splits)
+change: 4 duplicate_audit.py adds duplicate_titles; a lesson title or a picture caption shared at the same path is a duplicate, never a frame
+change: 5 duplicate_audit.py limits fixed frames to the template instruction fields of the gate row (step prompt of warm-up, try-together, play and challenge; the three explain frames; the lesson-reflection prompts)
+change: 6 log_copy_scan.py adds the whole-value scan with --whole-roots and the one-word short fields; an empty folder prints packages_empty: yes and exits 2
+
+## The new shape audit and the guard script
+shape_audit: the labels packages_found, hint_words_out_of_range, pictures_not_three, picture_slot_ids_not_unique, picture_file_keys, file_lesson_numbers_equal and the five expr_* labels of SA1
+guard_script: ~/.cache/math-g4-audit/guards.py implements SCHEMA_DIFF_GUARD, LOOK_CONTRACT_GUARD, EXCEPTION_GUARD, SCIENCE_FREEZE_GUARD, SHARED_PRINT_GUARD and the suite comparator of P1-D4
+guard_modes: --selftest (K1 to K22 under ~/.cache/math-g4-trial/guard-controls) and --repo <path> --track-base <sha>
+deviation: the plan names the controls K10 to K22 but leaves K1 to K9 unnamed; this task assigns K1 to K3 to SCHEMA_DIFF_GUARD, K4 to K5 to LOOK_CONTRACT_GUARD, K6 to K7 and K10 to EXCEPTION_GUARD, K8 to K9 to the suite comparator of P1-D4. The stricter reading: every listed control runs and K1 to K22 all pass.
+
+## Controls (one line for each control: id, script, expected exit, real exit, labels)
+control: CL1 script: language_audit expected_exit: 0 real_exit: 0 sentences_over_limit: 0 imperatives_over_limit: 0 choices_over_limit: 0
+control: CL2 script: language_audit expected_exit: 1 real_exit: 1 sentences_over_limit: 1 imperatives_over_limit: 0 choices_over_limit: 0
+control: CL3 script: language_audit expected_exit: 0 real_exit: 0 sentences_over_limit: 0 imperatives_over_limit: 0 choices_over_limit: 0
+control: CL4 script: language_audit expected_exit: 1 real_exit: 1 sentences_over_limit: 0 imperatives_over_limit: 1 choices_over_limit: 0
+control: CL5 script: language_audit expected_exit: 0 real_exit: 0 sentences_over_limit: 0 imperatives_over_limit: 0 choices_over_limit: 0
+control: CL6 script: language_audit expected_exit: 1 real_exit: 1 sentences_over_limit: 0 imperatives_over_limit: 0 choices_over_limit: 1
+control: CL7 script: language_audit expected_exit: 1 real_exit: 1 sentences_over_limit: 0 imperatives_over_limit: 1 choices_over_limit: 0
+control: CL8 script: language_audit expected_exit: 1 real_exit: 1 sentences_over_limit: 1 imperatives_over_limit: 0 choices_over_limit: 0
+control: CL9 script: language_audit expected_exit: 0 real_exit: 0 sentences_over_limit: 0 imperatives_over_limit: 0 choices_over_limit: 0
+control: CD1 script: duplicate_audit expected_exit: 0 real_exit: 0 duplicate_whole_values: 0 duplicate_sentence_runs_4plus: 0 duplicate_titles: 0 fixed_frames_listed: 0
+control: CD2 script: duplicate_audit expected_exit: 1 real_exit: 1 duplicate_sentence_runs_4plus: 1
+control: CD3 script: duplicate_audit expected_exit: 1 real_exit: 1 duplicate_titles: 1 fixed_frames_listed: 0
+control: CD4 script: duplicate_audit expected_exit: 1 real_exit: 1 duplicate_titles: 1 fixed_frames_listed: 0
+control: CD5 script: duplicate_audit expected_exit: 0 real_exit: 0 duplicate_whole_values: 0 duplicate_sentence_runs_4plus: 0 duplicate_titles: 0 fixed_frames_listed: 1
+control: CD6 script: duplicate_audit expected_exit: 1 real_exit: 1 duplicate_whole_values: 1 fixed_frames_listed: 0
+control: CD7 script: duplicate_audit expected_exit: 1 real_exit: 1 duplicate_whole_values: 1
+control: CD8 script: duplicate_audit expected_exit: 1 real_exit: 1 duplicate_sentence_runs_4plus: 1
+control: CD9 script: duplicate_audit expected_exit: 0 real_exit: 0 duplicate_sentence_runs_4plus: 0
+control: CH1 script: shape_audit expected_exit: 0 real_exit: 0 packages_found: 1 file_lesson_numbers_equal: yes hint_words_out_of_range: 0 pictures_not_three: 0 picture_slot_ids_not_unique: 0 picture_file_keys: 0
+control: CH2 script: shape_audit expected_exit: 1 real_exit: 1 hint_words_out_of_range: 1
+control: CH3 script: shape_audit expected_exit: 1 real_exit: 1 hint_words_out_of_range: 1
+control: CH4 script: shape_audit expected_exit: 0 real_exit: 0 hint_words_out_of_range: 0
+control: CH5 script: shape_audit expected_exit: 1 real_exit: 1 pictures_not_three: 1
+control: CH6 script: shape_audit expected_exit: 1 real_exit: 1 pictures_not_three: 1
+control: CH7 script: shape_audit expected_exit: 1 real_exit: 1 picture_slot_ids_not_unique: 1
+control: CH8 script: shape_audit expected_exit: 1 real_exit: 1 picture_file_keys: 1
+control: CH9 script: shape_audit expected_exit: 1 real_exit: 1 file_lesson_numbers_equal: no
+control: CH10 script: shape_audit expected_exit: 1 real_exit: 1 file_lesson_numbers_equal: no
+control: CH11 script: shape_audit expected_exit: 2 real_exit: 2 packages_empty: yes
+control: CH12 script: shape_audit expected_exit: 2 real_exit: 2 none
+control: CE1 script: shape_audit expected_exit: 0 real_exit: 0 expr_ascii_division: 0 expr_letter_times: 0 expr_hyphen_minus: 0 expr_comma_decimal: 0 expr_in_forbidden_field: 0
+control: CE2 script: shape_audit expected_exit: 1 real_exit: 1 expr_ascii_division: 1
+control: CE3 script: shape_audit expected_exit: 1 real_exit: 1 expr_letter_times: 2
+control: CE4 script: shape_audit expected_exit: 1 real_exit: 1 expr_hyphen_minus: 1
+control: CE5 script: shape_audit expected_exit: 1 real_exit: 1 expr_comma_decimal: 1
+control: CE6 script: shape_audit expected_exit: 1 real_exit: 1 expr_in_forbidden_field: 4
+control: CS1 script: log_copy_scan expected_exit: 0 real_exit: 0 log_copy_files_scanned: 1 log_copy_hits: 0 log_copy_whole_hits: 0
+control: CS2 script: log_copy_scan expected_exit: 1 real_exit: 1 log_copy_hits: 1
+control: CS3 script: log_copy_scan expected_exit: 0 real_exit: 0 log_copy_hits: 0
+control: CS4 script: log_copy_scan expected_exit: 0 real_exit: 0 log_copy_hits: 0
+control: CS5 script: log_copy_scan expected_exit: 1 real_exit: 1 log_copy_whole_hits: 1
+control: CS6a script: log_copy_scan expected_exit: 1 real_exit: 1 log_copy_whole_hits: 1
+control: CS6b script: log_copy_scan expected_exit: 1 real_exit: 1 log_copy_whole_hits: 1
+control: CS7 script: log_copy_scan expected_exit: 1 real_exit: 1 log_copy_whole_hits: 1
+control: CS8 script: log_copy_scan expected_exit: 1 real_exit: 1 log_copy_whole_hits: 1 log_copy_oneword_field_hits: 1
+control: CS9 script: log_copy_scan expected_exit: 0 real_exit: 0 log_copy_oneword_field_hits: 0
+control: CS10 script: log_copy_scan expected_exit: 0 real_exit: 0 log_copy_hits: 0 log_copy_whole_hits: 0
+control: CS11 script: log_copy_scan expected_exit: 2 real_exit: 2 packages_empty: yes
+control: CS-spec script: log_copy_scan expected_exit: 0 real_exit: 0 log_copy_whole_hits: 0
+control: CS-spec-log script: log_copy_scan expected_exit: 1 real_exit: 1 log_copy_whole_hits: 1
+control: CX1-noargs-language script: language_audit expected_exit: 2 real_exit: 2 none
+control: CX1-missing-language script: language_audit expected_exit: 2 real_exit: 2 none
+control: CX1-noargs-duplicate script: duplicate_audit expected_exit: 2 real_exit: 2 none
+control: CX1-missing-duplicate script: duplicate_audit expected_exit: 2 real_exit: 2 none
+control: CX1-noargs-shape script: shape_audit expected_exit: 2 real_exit: 2 none
+control: CX1-missing-shape script: shape_audit expected_exit: 2 real_exit: 2 none
+control: CX1-noargs-logcopy script: log_copy_scan expected_exit: 2 real_exit: 2 none
+control: CX1-missing-logcopy script: log_copy_scan expected_exit: 2 real_exit: 2 none
+
+## Control summary
+controls_run: 58
+controls_ok: 58
+controls_expect_pass: 16
+controls_expect_hit: 31
+controls_expect_usage_or_folder_error: 11
+controls_mismatch: 0
+stub_trip_controls: 43
+stub_trips: 43
+sentinel_count: 0
+sentinel_stub_outputs: 43
+controls_checker_clean: yes
+good_set_every_script: yes (language, duplicate, shape and log_copy_scan each exit 0 on controls/shape-good)
+control_matrix_one_label_each: yes (each bad control differs from its good control in the one label it names; the boundary controls differ in none)
+cd9_split_stub_reads_zero: yes (the stub that splits at every point reads duplicate_sentence_runs_4plus: 0 on the CD8 set)
+
+## Stub proof (the stub prints every label as 0 and exits 0)
+stub_proof_trips: language 5 of 5
+stub_proof_trips: duplicate 7 of 7
+stub_proof_trips: shape 15 of 15
+stub_proof_trips: logcopy 8 of 8
+stub_proof_trips: usage and folder errors 8 of 8
+stub_proof_trips: 43 of 43 failing controls wrongly pass under their stub
+stub_prints_text: yes (each stub prints the sentinel word, so the sentinel count of a stub output is above 0)
+sentinel_count: 0
+sentinel_stub_outputs: 43 (the count of stub outputs, which proves the count detects text)
+
+## The guard selftest (K1 to K22)
+scenario: K1 expected: fail real: fail verdict: ok
+scenario: K2 expected: fail real: fail verdict: ok
+scenario: K3 expected: fail real: fail verdict: ok
+scenario: K4 expected: fail real: fail verdict: ok
+scenario: K5 expected: pass real: pass verdict: ok
+scenario: K6 expected: fail real: fail verdict: ok
+scenario: K7 expected: fail real: fail verdict: ok
+scenario: K8 expected: pass real: pass verdict: ok
+scenario: K9 expected: fail real: fail verdict: ok
+scenario: K10 expected: fail real: fail verdict: ok
+scenario: K11 expected: pass real: pass verdict: ok
+scenario: K12 expected: fail real: fail verdict: ok
+scenario: K13 expected: fail real: fail verdict: ok
+scenario: K14 expected: fail real: fail verdict: ok
+scenario: K15 expected: fail real: fail verdict: ok
+scenario: K16 expected: fail real: fail verdict: ok
+scenario: K17 expected: pass real: pass verdict: ok
+scenario: K18 expected: fail real: fail verdict: ok
+scenario: K19 expected: fail real: fail verdict: ok
+scenario: K20 expected: fail real: fail verdict: ok
+scenario: K21 expected: pass real: pass verdict: ok
+scenario: K22 expected: fail real: fail verdict: ok
+scenarios_run: 22
+scenarios_ok: 22
+guard_selftest_result: pass
+
+## Containment and the protected tree
+controls_written: 57 files, all under controls/
+writes_outside_controls: 0 (the scripts, the stubs, the proof files and the controls folder only; the repository is untouched by this role except this log)
+p3_audit_tree_hash_before: c37252d0318b557f5b618865bb674b5b7d936cbd0e4e6b2ed086b0d7ee8f3ed5 files: 59
+p3_audit_tree_hash_after: c37252d0318b557f5b618865bb674b5b7d936cbd0e4e6b2ed086b0d7ee8f3ed5 files: 59
+p3_audit_tree_unchanged: yes
+grep_math_p3_audit: language_audit.py 0
+grep_math_p3_audit: duplicate_audit.py 0
+grep_math_p3_audit: log_copy_scan.py 0
+grep_math_p3_audit: make_controls.py 0
+
+## Control file pins
+control_sha256: dup-caption/m02.json e45ff71ca8073e9a8d3ec98001358440f7accc47337e2af0530de083ee4c1f6a
+control_sha256: dup-caption/m03.json 267af88e76fb10ed7c259cbf180e672f4c2b717722327f5a88516646f0a6c148
+control_sha256: dup-clean/m02.json 11bc62ac79e0a6c94143b92d6012d3e6a03e19eaf289c4e05741ef38b589a611
+control_sha256: dup-clean/m03.json cbb1f433d4dd943c87c135d93d8b69917ecdc438c11a4902c5c05ca39cdcf4f5
+control_sha256: dup-decimal-stub/m02.json 756eba446791dd481243e6ec40b90caf6cdafd05403204cef27db04a8a03ce65
+control_sha256: dup-decimal-stub/m03.json 1bcf9326cac4e207750778dcc4674e566c11c462168907877e575af5185a735c
+control_sha256: dup-decimal/m02.json 756eba446791dd481243e6ec40b90caf6cdafd05403204cef27db04a8a03ce65
+control_sha256: dup-decimal/m03.json 1bcf9326cac4e207750778dcc4674e566c11c462168907877e575af5185a735c
+control_sha256: dup-frame/m02.json 1e96c3beb749262def6f451cf65ef115d0bc9f502ddd202b7e8c9b4c6ff81c70
+control_sha256: dup-frame/m03.json 8793e012c8d27f2fee9e9d8ae0e4e96581a055d5f9737e4cad3a4fc2a4515445
+control_sha256: dup-itemprompt/m02.json 2e4611a24ece303334be167f6beda4c9045ce105ca2ed8e737ff127ab0fe02c3
+control_sha256: dup-itemprompt/m03.json cef7ccdbd458f175a8b826b3585f85a03490f99ed033011f86a1f462cfdd205b
+control_sha256: dup-sentence/m02.json 5fd36d39b40b57aba87b9b64724f712f66683f07778dde203b9bf324bbd76e91
+control_sha256: dup-sentence/m03.json 7aaae178356fdf460000e331a741a6de8daf1ce3afe09b0cb4e90f8da5814f5f
+control_sha256: dup-title/m02.json c0cc0b538a753485c2ad6c48d4cbd10161f82722645598794aa6a618445b0c11
+control_sha256: dup-title/m03.json a0c2afbb39d14fe8cf096d59d712c391266f2620fe115b4dcdb3aede5df9238e
+control_sha256: dup-worked/m02.json a3a5cbdbe65f0773e565deb14364b2eda29d326930e33f97ab8e23eec2fba602
+control_sha256: dup-worked/m03.json c845497f7cdb54af832a8c3378c6743becc39f91fd0ce7d464c88ff8d8950174
+control_sha256: lang-boundary/m02.json 567d945dc9b48744a4bffc7ce41130c881c7b7c2379100427c2d468f74d71689
+control_sha256: lang-choice/m02.json 6bbf4d36c6467ae1dc387da7f2ecdb76ea092af9ba1fab65e49178d5dd39e4cc
+control_sha256: lang-clean/m02.json 1623369d422713b34a68f547690e75117ef2aa1a45a4ea0e9a5a14cf4bf1271a
+control_sha256: lang-clean/m03.json 84e4217ee64c7d5f9a1bd6a528a44cf721a38a976f6cfdf1c0a7b6d79037e0d8
+control_sha256: lang-imperative-boundary/m02.json 7a3e49d46d340f9ecfbdfc25a82b08336b5520c8ba68df4d99449b7b3fec85df
+control_sha256: lang-imperative-decimal/m02.json a2b078da9a55cfbd13684d3384adb2b8434a2fc39e14ecf3181881d323c263c3
+control_sha256: lang-imperative/m02.json b8310d881e3030b8403a6662d4ce8cc0237cfed3e90f4e6d5da2559bc9c9388c
+control_sha256: lang-sentence-decimal/m02.json eaa759a78bb97d4b2d05ae307e5e840a8592fb044c8cf26b71bf0a74fa42c8d3
+control_sha256: lang-sentence/m02.json 6bd1f414b7a76130cd36db78433872518a6ee9ca4aa1f03bbbc77e2171a6ede1
+control_sha256: lang-signs/m02.json 8c319d90d573a518ea53d1ed5a783e70ca68f847bf92a01f0af965406a2f9765
+control_sha256: scan-extra5/run5.log 3d9fd38707c87a6ec4a619c6f8b6f19b2583a27b767d2c100e53b5bbe34fb0f9
+control_sha256: scan-extra6/run6.log 398fb5e87f9840d429cd96ed85b02af6d1c9f71d66ae7464945e0e1a2a042faa
+control_sha256: scan-pkgs/m02.json cbf05c61da45c0f05a15823ec31507d59b8b0b276472af2a5b45b7b8674ddadb
+control_sha256: scan-pkgs/m03.json 0500f794c131de5ed6901e2c83207d5e1ef797785988877ddfc3b66a3f96cf02
+control_sha256: scan-roots/good.log 354e07553f90a1181a7563b4df7119bfd69377daaf99b8a8d4e12dfd9ecada2b
+control_sha256: scan-stepid/stepid.log 8862f3b4738c466cdd4e951b80f11ec259863c5dcf1c3f6fa81e87489f987ce3
+control_sha256: scan-tracks/spec.md f8e4e81713a56f02b631d7b349d9a1c8f906cceb1e26023b16991a9c4882b7e7
+control_sha256: scan-whole-captionone/caption.log 2fe1a970285cfb462c91194af4ece6e1fe6cbe8c5619cc0986822ae35b79d1c9
+control_sha256: scan-whole-choice-running/running.log 15180260c9e831e68601218d72fe1adb472620e7e321b5b52c3c984612990772
+control_sha256: scan-whole-choice/choice.log 637bd2ae87dda5a84c81419869decada13255a7ab5296ef49baa0aa794ff75ce
+control_sha256: scan-whole-short/short.log 4f540c37033287dfdaecf02d4925cfea1b33d85f6c8d2389b344664aa6634ace
+control_sha256: scan-whole-title/title.log ff865818fffe57c690e0bf916d0f1ac168a0f9098a5abbf90b5417156c4b702d
+control_sha256: scan-whole-titleone/title.log e027f71555b68be9c0669d5f152887f8b04accc04c73562637181001421e23e2
+control_sha256: shape-badjson/m02.json a06ebcec9f35fd0d5ac570fa6930e7abfd0e3999d3a0201ad5a3dae5dbb1e53c
+control_sha256: shape-dup-slot/m02.json 8375c251b4eb4da56dd7feaf5e28429333261f9cde51cb18fab57992b1717352
+control_sha256: shape-expr-comma/m02.json d82b0339f2f328afe08dd2c3f15aedb3629c2529156f7370c69a35440c201437
+control_sha256: shape-expr-div/m02.json eafd83ae384e3a11da3bc4345d1a8b47f966c41b8ed8f3c5ce93ef2d57763240
+control_sha256: shape-expr-forbidden/m02.json b69434532fa019e6caa0121d690fbadc4bb11006b62c29588079c54120b3c8ad
+control_sha256: shape-expr-minus/m02.json 2618fbde39b0567a2b7bd110fe2d2d1873a6ef80423321e5a9b82a6f7030075c
+control_sha256: shape-expr-times/m02.json 060ae6912731d39542b8f005fb7a6b9e986d95b5508eb84d6218382b5be29c26
+control_sha256: shape-file-key/m02.json 3579f110fa4a7225daa206983f3538878975b80ec3719029dc65627822551029
+control_sha256: shape-file-number/m05.json ce30da7c7872f3f7674800697539bf928cfae3a23374858f09ac53494beb8fdd
+control_sha256: shape-four-pictures/m02.json 092dc9cdf634fd3a0ad9d3f4eefaba639f173d0ca90a45bd65e0b88c7e7fb56a
+control_sha256: shape-good/m02.json b7a911e703d0ef229aac4dd11b6082381429b1feadb67c2b8448d5645ba03ef8
+control_sha256: shape-hint-boundary/m02.json c090d100c26707f8e5416fe001a562f1bce5776872b9595ee79508262de8659d
+control_sha256: shape-hint-nine/m02.json e18b325f715a1f0173333432cf629269e7450c47071e3aee50b6ceef1ad390d0
+control_sha256: shape-hint-one/m02.json 63f77d1b9f74a8dd67f6699d30341dca77340cf54ae83176a68d734f3e7788f9
+control_sha256: shape-meta-number/m02.json b0dd19b21acd977e575c4eda2868d7e36be86fff2451252343960eff0c1e9c90
+control_sha256: shape-two-pictures/m02.json 2e3170e68bf9dcfdca0899b310c6b06e3a7c38163c96aec4f3d338b82f6efbdb
+control_file_count: 57
+
+## Records
+package_tracked: 0
+package_tracked_control: 1 (the metadata file of this track)
+track_files: 6
+log_copy_scan: not_applicable (no package)
+handoff_thai_count: not_run (non-Claude route)
+staged_paths: measure/runs/math_p4_book1_20261213/audit-scripts.log
+no_push_of_real_data: yes (this log holds labels, counts, paths and hashes only)
+publication_task: open (Task R2hqbW5pYmI1YUxKRU52Sw)
+
+## Notes
+- The controls are synthetic ASCII packages with math.test ids. Every package holds the sentinel word, and every output holds 0 copies of it.
+- The good set passes every script. Each bad input fails with its own label and no other; the boundary controls pass.
+- The scripts print key: value lines, then file names and line numbers for each hit, never text. Exit 0 on pass, 1 on a hit, 2 on a usage or folder error.
+- The exact command for each control is in the control runner: python3 -I ~/.cache/math-g4-audit/run_controls.py
+
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: done
+run_id: 11057
+route: deepseek/deepseek-flash#high
+track: math_p4_book1_20261213
+phase: Phase 1: The audit scripts, the P4 snapshot, the indicator order, the grade pin and the print probe [phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679]
+task: The Math audit scripts and their synthetic controls
+role_base_sha: 7e65b76dca2a563325f1c33dca75518d035864e5
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+commits: this log commit (its sha is recorded in the plan task line); the plan-evidence commit follows
+files_changed: measure/runs/math_p4_book1_20261213/audit-scripts.log; then measure/tracks/math_p4_book1_20261213/plan.md (two marker lines)
+plan_updates: the audit scripts task to [x] with the log sha; the next task (the P4 internal folder and the snapshot) to [~]
+tests_run: 58 controls (16 pass, 31 hit, 11 usage or folder errors, 0 mismatch); 43 of 43 failing controls trip the stub; 22 of 22 guard scenarios; sentinel_count 0
+known_failures: none
+handoff: the five audit scripts, the control generator, the control runner and guards.py stand at the sha256 pins of this log. The controls and the proof outputs stand under ~/.cache/math-g4-audit with the synthetic packages only. The Phase 1 verification task repeats SCRIPT_PINS, SENTINEL and the control fidelity from this log. The real scans start at the end of lesson 1 on a Claude route. No real package, snapshot, slot list or PDF was read or written. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
