@@ -32,6 +32,7 @@ const GUIDED_BOX = '.look-chibi-quest .guided-writing-section';
 const SCORE_STRIP = '.look-chibi-quest .performance-check';
 const SCORE_BOX = '.look-chibi-quest .score-box';
 const HERO_ROW = '.look-chibi-quest .chibi-hero-row';
+const STEP3_KEEP = '.look-chibi-quest .chibi-step3-keep';
 
 /** Parse the @page size and margin from the print CSS. */
 function pageBudget(css: string): { widthMm: number; heightMm: number; marginMm: number } {
@@ -189,8 +190,12 @@ describe('chibi-quest page flow (S5.R5, UX2-3 option B)', () => {
     const display = winningProperty(css, HERO_ROW, 'display');
     expect(['grid', 'flex', 'inline-grid', 'inline-flex'], `${HERO_ROW} display`).toContain(display);
     expect(winningProperty(css, HERO_ROW, 'float'), `${HERO_ROW} float`).not.toBe('left');
-    expect(winningProperty(css, HERO_ROW, 'break-inside'), `${HERO_ROW} break-inside`).toBe('avoid');
-    expect(winningProperty(css, HERO_ROW, 'page-break-inside'), `${HERO_ROW} page-break-inside`).toBe('avoid');
+    // S9 fix round 3 (row R36, rule B-4): a group taller than the page cannot be kept whole, so the
+    // row may split inside paragraph 1. The keep container holds the group whole when it fits.
+    expect(winningProperty(css, HERO_ROW, 'break-inside'), `${HERO_ROW} break-inside`).toBe('auto');
+    expect(winningProperty(css, HERO_ROW, 'page-break-inside'), `${HERO_ROW} page-break-inside`).toBe('auto');
+    expect(winningProperty(css, STEP3_KEEP, 'break-inside'), `${STEP3_KEEP} break-inside`).toBe('avoid');
+    expect(winningProperty(css, STEP3_KEEP, 'page-break-inside'), `${STEP3_KEEP} page-break-inside`).toBe('avoid');
     // The hero column holds 84.8 mm within 1 mm, like the other pictures.
     const widths = rowWidthsMm(css);
     console.log(`hero_row_widths_found ${widths.length}`);

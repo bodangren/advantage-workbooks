@@ -64,18 +64,46 @@ export const S9_PRINT_BOOK_KEYS = S9_PROJECT_FOLDERS.map((folder) => folder.repl
 /** The commit that closed phase S6. Row S9-R11 compares the print kit against it. */
 export const S6_CLOSE_KIT_SHA = 'ca3c598b22e197c51dde06a0880cf755e9fc4d07';
 
-/**
- * The kit files that the S9 fix rounds may change (decisions D-S9-5 and D-S9-9): the badge
- * rules and the table of contents rules of the chibi-quest look. Row S9-R11 checks that every
- * other kit file keeps its bytes.
- */
-export const S9_FIX_KIT_FILES = ['dashboard/lib/document-wrapper/chibi-quest-styles.ts'];
+/** The kit CSS file. Its rules are the only kit rules that the S9 fix rounds may change. */
+export const KIT_CSS_FILE = 'dashboard/lib/document-wrapper/chibi-quest-styles.ts';
 
 /**
- * The kit line rule of row S9-R11: every line that the fix rounds change in a kit file names
- * a badge or the table of contents. A change to any other rule of the kit fails the row.
+ * The shared partial of step 7 (fix round 3, finding N11: the score box total follows the
+ * scored items of the lesson, in the chibi-quest look only). It is the one template file that
+ * the S9 fix rounds may change.
  */
-export const S9_FIX_LINE = /badge|\.section-toc|table of contents/i;
+export const SCORE_BOX_PARTIAL = 'dashboard/templates/partials/primary/comprehension-check.html';
+
+/**
+ * The kit files that the S9 fix rounds may change (decisions D-S9-5, D-S9-9, and the fix round 3
+ * decisions): the kit CSS file and the step 7 partial. Row S9-R11 checks that every other kit
+ * file keeps its bytes.
+ */
+export const S9_FIX_KIT_FILES = [KIT_CSS_FILE, SCORE_BOX_PARTIAL];
+
+/**
+ * The hero row rules of fix round 3 (rule B-4): the row and its first paragraph may change
+ * their two break declarations and nothing else.
+ */
+export const S9_HERO_ROW_SELECTORS = ['.look-chibi-quest .chibi-hero-row', '.look-chibi-quest .chibi-hero-row .paragraph'];
+
+/** The only properties that the hero row rules may change (rule B-4). */
+export const S9_HERO_ROW_PROPERTIES = ['break-inside', 'page-break-inside'];
+
+/**
+ * Whether the selector of a kit rule may change in the S9 fix rounds: a badge rule, a table
+ * of contents rule, or a hero row rule (the last one is limited to its two break properties).
+ * The test reads the selector, not the declarations text, so a word in a comment cannot let a
+ * wrong rule pass.
+ * @param selector The selector list of a kit rule.
+ * @returns True when the selector is on the allowed list.
+ */
+export function isAllowedKitSelector(selector: string): boolean {
+  const parts = selector.split(',').map((part) => part.trim());
+  return parts.every(
+    (part) => /badge/.test(part) || part.includes('.section-toc') || S9_HERO_ROW_SELECTORS.includes(part),
+  );
+}
 
 /** The print kit paths that row S9-R11 guards (the six kit paths of S6 R11). */
 export const PRINT_KIT_PATHS = [
@@ -150,6 +178,96 @@ function git(args: string[]): string {
 /** @param text A command output. @returns The non-empty lines. */
 function lineList(text: string): string[] {
   return text.split('\n').filter((line) => line.length > 0);
+}
+
+/** One kit CSS rule, with its declarations by property. */
+interface KitRule {
+  selector: string;
+  declarations: Map<string, string>;
+}
+
+/**
+ * The CSS text of the kit file: the template literal `KIT_CSS`. The literal holds no
+ * interpolation, so the text between the first backtick after `const KIT_CSS = ` and the next
+ * backtick is the CSS.
+ * @param source The text of `chibi-quest-styles.ts`.
+ * @returns The CSS text, or an empty string when the literal is missing.
+ */
+function kitCssText(source: string): string {
+  const marker = 'const KIT_CSS = `';
+  const start = source.indexOf(marker);
+  if (start < 0) return '';
+  const from = start + marker.length;
+  const end = source.indexOf('`', from);
+  return end < 0 ? '' : source.slice(from, end);
+}
+
+/**
+ * The rules of a CSS text, without comments. A rule inside an at-rule block counts too.
+ * @param css The CSS text.
+ * @returns The rules in file order.
+ */
+function kitRules(css: string): KitRule[] {
+  const text = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const rules: KitRule[] = [];
+  let index = 0;
+  while (index < text.length) {
+    const open = text.indexOf('{', index);
+    if (open < 0) break;
+    const prelude = text.slice(index, open).trim();
+    let depth = 1;
+    let cursor = open + 1;
+    while (cursor < text.length && depth > 0) {
+      if (text[cursor] === '{') depth++;
+      else if (text[cursor] === '}') depth--;
+      cursor++;
+    }
+    const body = text.slice(open + 1, cursor - 1);
+    if (prelude.startsWith('@')) {
+      rules.push(...kitRules(body));
+    } else {
+      const declarations = new Map<string, string>();
+      for (const part of body.split(';')) {
+        const colon = part.indexOf(':');
+        if (colon < 0) continue;
+        const property = part.slice(0, colon).trim().toLowerCase();
+        const value = part.slice(colon + 1).replace(/\s+/g, ' ').trim();
+        if (property.length > 0) declarations.set(property, value);
+      }
+      rules.push({ selector: prelude.replace(/\s+/g, ' '), declarations });
+    }
+    index = cursor;
+  }
+  return rules;
+}
+
+/**
+ * Compares two kit rule lists by rule and not by line.
+ * @param before The rules of the S6 close.
+ * @param after The rules of the working tree.
+ * @returns For each selector whose rules changed, the sorted list of changed properties. A rule
+ *   that is new or removed lists every property it holds, so a new rule never hides.
+ */
+function changedKitRules(before: KitRule[], after: KitRule[]): Map<string, string[]> {
+  const changed = new Map<string, string[]>();
+  const selectors = new Set([...before, ...after].map((rule) => rule.selector));
+  for (const selector of selectors) {
+    const oldRules = before.filter((rule) => rule.selector === selector);
+    const newRules = after.filter((rule) => rule.selector === selector);
+    const properties = new Set<string>();
+    const count = Math.max(oldRules.length, newRules.length);
+    for (let i = 0; i < count; i++) {
+      const oldMap = oldRules[i]?.declarations ?? new Map<string, string>();
+      const newMap = newRules[i]?.declarations ?? new Map<string, string>();
+      for (const key of new Set([...oldMap.keys(), ...newMap.keys()])) {
+        if (oldMap.get(key) !== newMap.get(key)) properties.add(key);
+      }
+      // An empty rule on one side only (no property) still counts as a change.
+      if (oldRules[i] === undefined || newRules[i] === undefined) properties.add('(rule)');
+    }
+    if (properties.size > 0) changed.set(selector, [...properties].sort());
+  }
+  return changed;
 }
 
 /** @param node A JSON value. @param out The collected strings. */
@@ -385,24 +503,30 @@ export function describeBookProject(config: BookConfig): void {
       }
     });
 
-    it('S9-R11: the print kit keeps its bytes, except the badge and table of contents rules of the S9 fix rounds', () => {
+    it('S9-R11: the print kit keeps its bytes, except the rules and the partial of the S9 fix rounds', () => {
       expect(() => git(['cat-file', '-e', `${S6_CLOSE_KIT_SHA}^{commit}`])).not.toThrow();
       for (const file of PRINT_KIT_FILES) {
         expect(fs.existsSync(path.join(REPO, file))).toBe(true);
       }
+      // Every other kit file keeps its bytes: only the kit CSS file and the step 7 partial may differ.
       const changed = lineList(git(['diff', '--name-only', S6_CLOSE_KIT_SHA, '--', ...PRINT_KIT_PATHS, ...PRINT_KIT_FILES]));
       for (const file of changed) {
         expect(S9_FIX_KIT_FILES).toContain(file);
       }
-      for (const file of S9_FIX_KIT_FILES) {
-        const diff = git(['diff', '--unified=0', S6_CLOSE_KIT_SHA, '--', file]);
-        const lines = diff
-          .split('\n')
-          .filter((line) => (line.startsWith('+') || line.startsWith('-')) && !line.startsWith('+++') && !line.startsWith('---'))
-          // A blank line is no rule change, so the row ignores it.
-          .filter((line) => line.slice(1).trim().length > 0);
-        for (const line of lines) {
-          expect(S9_FIX_LINE.test(line), `Kit line: ${line}`).toBe(true);
+      // The kit CSS compares by rule, not by line: a line regex cannot name a removed line such as
+      // `break-inside: avoid;`. A changed selector must be a badge rule, a table of contents rule,
+      // or a hero row rule, and a hero row rule may change its two break properties only.
+      const before = kitRules(kitCssText(git(['show', `${S6_CLOSE_KIT_SHA}:${KIT_CSS_FILE}`])));
+      const after = kitRules(kitCssText(fs.readFileSync(path.join(REPO, KIT_CSS_FILE), 'utf8')));
+      // A parse that finds no rule would pass every comparison, so the row needs a real rule count.
+      expect(before.length, 'kit rules at the S6 close').toBeGreaterThan(50);
+      expect(after.length, 'kit rules now').toBeGreaterThan(50);
+      for (const [selector, properties] of changedKitRules(before, after)) {
+        expect(isAllowedKitSelector(selector), `Changed kit rule: ${selector}`).toBe(true);
+        if (S9_HERO_ROW_SELECTORS.includes(selector)) {
+          for (const property of properties) {
+            expect(S9_HERO_ROW_PROPERTIES, `Changed property of ${selector}`).toContain(property);
+          }
         }
       }
     });
@@ -450,12 +574,13 @@ export function describeBookProject(config: BookConfig): void {
       expect(missing.length).toBe(0);
     });
 
-    it('S9-R15: the helper stays pinned to three commits and no uncommitted edit', () => {
+    it('S9-R15: the helper stays pinned to four commits and no uncommitted edit', () => {
       const commits = lineList(git(['log', '--format=%H', '--', HELPER_PATH]));
       // The first commit wrote the rows. The second commit updated rows R11 and R15 for the
-      // S9 fix round 1. The third commit updated them for the S9 fix round 2. No fourth commit
+      // S9 fix round 1. The third commit updated them for the S9 fix round 2. The fourth commit
+      // updated them for the S9 fix round 3 (R11 compares the kit CSS by rule). No fifth commit
       // may change the shared rows.
-      expect(commits.length, `Helper commits: ${commits.length}`).toBeLessThanOrEqual(3);
+      expect(commits.length, `Helper commits: ${commits.length}`).toBeLessThanOrEqual(4);
       let exit = 0;
       try {
         execFileSync('git', ['diff', '--quiet', 'HEAD', '--', HELPER_PATH], { cwd: REPO });
