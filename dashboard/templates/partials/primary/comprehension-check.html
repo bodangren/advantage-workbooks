@@ -42,13 +42,13 @@
                 <span class="score-label">MY SCORE:</span>
                 <div class="score-circles">
                     <span class="score-circle"></span>
-                    <span class="score-divider">/ 5</span>
+                    <span class="score-divider">/ {{#if chibi_quest}}{{score_total}}{{else}}5{{/if}}</span>
                 </div>
             </div>
             <div class="performance-check">
-                <div class="perf-option"><span class="checkbox"></span> Excellent (5/5)</div>
-                <div class="perf-option"><span class="checkbox"></span> Good (4/5)</div>
-                <div class="perf-option"><span class="checkbox"></span> Review needed (3 or less)</div>
+                <div class="perf-option"><span class="checkbox"></span> Excellent ({{#if chibi_quest}}{{score_total}}/{{score_total}}{{else}}5/5{{/if}})</div>
+                <div class="perf-option"><span class="checkbox"></span> Good ({{#if chibi_quest}}{{score_good}}/{{score_total}}{{else}}4/5{{/if}})</div>
+                <div class="perf-option"><span class="checkbox"></span> Review needed ({{#if chibi_quest}}{{score_review}}{{else}}3{{/if}} or less)</div>
             </div>
 
             {{#if discussion_question}}

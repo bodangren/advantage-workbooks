@@ -412,6 +412,12 @@ type PreparedLessonData = Omit<WorkbookLesson, 'article_image_url' | 'article_im
   /** The print look; the template reads `chibi_quest` for the parts that differ. */
   look: WorkbookLook;
   chibi_quest: boolean;
+  /** The chibi-quest score box total (the scored items of the lesson); set for that look only. */
+  score_total?: number;
+  /** The chibi-quest "Good" count, one below the total; set for that look only. */
+  score_good?: number;
+  /** The chibi-quest "Review needed" count, two below the total; set for that look only. */
+  score_review?: number;
   series_name: string;
   series_level: string;
   series_tagline: string;
@@ -487,6 +493,11 @@ function prepareLessonData(
   // Force sequential lesson numbering regardless of JSON field
   const forcedLessonNumber = `Lesson ${(options.firstLessonNumber ?? 1) + index}`;
 
+  // N11 (fix round 3): the chibi-quest score box total follows the scored items of the lesson.
+  // The classic print keeps its fixed total of 5, so the fields exist for the chibi look only.
+  const chibiQuest = options.look === 'chibi-quest';
+  const scoreTotal = lesson.comprehension_questions.length;
+
   return {
     ...lesson,
     lesson_number: forcedLessonNumber,
@@ -499,7 +510,10 @@ function prepareLessonData(
     answer_key_page: ids.includes('comprehension-check') || ids.includes('vocabulary-practice') || ids.includes('sentence-practice'),
     crossword: ids.includes('crossword') ? crosswordView(lesson) : undefined,
     word_search: ids.includes('word-search') ? wordSearchView(lesson) : undefined,
-    chibi_quest: options.look === 'chibi-quest',
+    chibi_quest: chibiQuest,
+    score_total: chibiQuest ? scoreTotal : undefined,
+    score_good: chibiQuest ? Math.max(scoreTotal - 1, 0) : undefined,
+    score_review: chibiQuest ? Math.max(scoreTotal - 2, 0) : undefined,
     series_name: seriesName,
     series_level: seriesLevel,
     series_tagline: seriesTagline,

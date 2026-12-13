@@ -98,9 +98,10 @@ body.look-chibi-quest {
 
 /* The inline picture keeps its caption on one page (review A F5). The keep rule sits on
    the chibi-hero-row wrapper, not on the hero wrappers: Paged.js dropped a tall hero area
-   under break-inside: avoid on those wrappers (P11, round 2). The row keeps picture,
-   caption, and paragraph 1 together. Residual risk (F29): a taller row moves whole to the
-   next page. It can leave the step 3 header and QR box alone. Two lessons prove the row. */
+   under break-inside: avoid on those wrappers (P11, round 2). The step 3 keep container
+   .chibi-step3-keep keeps the whole group (header, QR box, key, hero row) together. A group
+   taller than a page splits inside paragraph 1, so the step 3 header stays on the page of
+   the picture (fix round 3, rule B-4). Two lessons prove the row. */
 .look-chibi-quest .inline-img-box {
   break-inside: avoid;
   page-break-inside: avoid;
@@ -111,16 +112,18 @@ body.look-chibi-quest {
 
 /* UX2-3 option B (PM decision 2026-11-20): the hero and paragraph 1 share one two-column row in
    the chibi-quest look only. The hero column takes 84.8 mm on the left, with its caption under it.
-   Paragraph 1 fills the right column. The row keeps picture, caption, and first paragraph together
-   on one page; paragraphs 2+ follow the row. A grid, not a float, is required: Paged.js does not
-   flow paragraph 1 beside a float. The classic float rule is overridden inside the row. */
+   Paragraph 1 fills the right column; paragraphs 2+ follow the row. The step 3 keep container keeps
+   the whole group (header, QR box, key, hero row) together. The row and paragraph 1 may split, so
+   a group taller than a page splits inside paragraph 1 and the step 3 header stays on the page of
+   the picture (fix round 3, rule B-4). A grid, not a float, is required: Paged.js does not flow
+   paragraph 1 beside a float. The classic float rule is overridden inside the row. */
 .look-chibi-quest .chibi-hero-row {
   display: grid;
   grid-template-columns: 84.8mm 1fr;
   column-gap: 6mm;
   float: none;
-  break-inside: avoid;
-  page-break-inside: avoid;
+  break-inside: auto;
+  page-break-inside: auto;
 }
 .look-chibi-quest .chibi-hero-row .article-image-area {
   float: none;
@@ -130,7 +133,7 @@ body.look-chibi-quest {
 /* F26 (review A r7): paragraph 1 shares the hero row and sits outside the article-text
    element in the template. Give it the same print type as paragraphs 2+ (template :1387-1390).
    Drop its bottom margin so the taller 24 pt paragraph keeps the row on page 3 (P17). */
-.look-chibi-quest .chibi-hero-row .paragraph { font-size: 12pt; line-height: 2; margin-bottom: 0; }
+.look-chibi-quest .chibi-hero-row .paragraph { font-size: 12pt; line-height: 2; margin-bottom: 0; break-inside: auto; page-break-inside: auto; }
 /* F27: the key sits before the row. A chibi-only compact box keeps the row on page 3 (P17). */
 .look-chibi-quest .read-article-step .marking-legend { margin-bottom: 4px; padding: 2px 10px; }
 
