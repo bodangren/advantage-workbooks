@@ -1,0 +1,34 @@
+# Snapshot task of Phase 1, track science_p4_book1_20261213
+base_head: dc4e19a9e4da16dc6b5c4ab6076969d37eaadaf8
+phase_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462
+snapshot_write_exit: 0
+snapshot_write_labels: label ok; nodes 116; result written
+release_verify_exit: 0
+release_verify_labels: sha256: ok; ids: ok; label_check: ok; result: ok; nodes_release 116; nodes_snapshot 116
+snapshot_sha256: 5d40120f4ae82a221d39735cb910fc2468300b55aeb7ee78dc1e6a97313f7d3b
+p3_snapshot_sha256: 5d40120f4ae82a221d39735cb910fc2468300b55aeb7ee78dc1e6a97313f7d3b
+sha256sum_exit: 0
+snapshot_equals_p3: yes
+snapshot_bytes: 16533
+snapshot_in_repository: no
+snapshot_in_repository_probe: git status --porcelain lines with the folder: 0; git ls-files paths with the folder: 0
+tracked_snapshot_count_probe: git ls-files -- '*.snapshot.json' prints 2 (two reading-objectives files of other cards; the strategy text expects 0; neither is a release snapshot and neither is in the P4 folder)
+p4_folder_subfolders: package topics slots snapshot pdf
+p4_folder_outside_repository: yes
+log_copy_scan: not_applicable (no package)
+thai_grep_exit: 1 (no output)
+release_leak_exit: 1 (no output)
+thai_in_log: 0
+node_ids_in_log: 0
+run_id: 11005
+route: claude-agent/sonnet#high
+
+MEASURE_AGENT_RESULT
+run_id: 11005
+role: green
+task: the P4 internal folder and the snapshot
+status: done
+snapshot_equals_p3: yes
+snapshot_in_repository: no
+log_copy_scan: not_applicable (no package)
+END_MEASURE_AGENT_RESULT
