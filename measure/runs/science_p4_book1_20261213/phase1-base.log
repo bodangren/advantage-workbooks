@@ -17,17 +17,18 @@ heading_commit: 67b4f8378ff1ed1f6c477fe48e414056af72a2d6
 - lint_problems_total: 6
 - tsc_exit: 0
 - full_run_sha: 67b4f8378ff1ed1f6c477fe48e414056af72a2d6
+- dashboard_files_changed_since_full_run: 0
 - tests_exit: 0
 - tests_total: 5145
 - test_files_total: 289
-- tests_failed_files: (none)
+- tests_failed_files: 0
 - content_clean: yes
-- untracked_not_staged: 1223
+- untracked_not_staged: 1223 (the untracked paths of `git status --porcelain`, none of them staged)
 - origin_contains_head: yes (origin/master contains base_head)
 - thai_grep_exit: 1 (no output; the plan gate row THAI_GREP with -l)
 - release_leak_exit: 1 (no output; first clause of RELEASE_LEAK_CHECK)
 - release_leak_second_clause_exit: 1 (node id grep, no output)
-- track_files: 5
+- track_files: 5 (4 files of the track folder and 1 file of the runs folder at the base)
 - release_leak_content_secondary_files: 0
 - product_diff_since_track_base: 0
 - log_copy_scan: not_applicable (no package)
@@ -38,7 +39,7 @@ heading_commit: 67b4f8378ff1ed1f6c477fe48e414056af72a2d6
 
 lint_problem: __tests__/plan-level-bank-5-9.test.ts @typescript-eslint/no-unused-vars warning
 lint_problem: __tests__/quest-cover-template.test.ts @typescript-eslint/no-unused-vars warning
-lint_problem: app/review/sheet/[book]/page.tsx (none) warning
+lint_problem: app/review/sheet/[book]/page.tsx @next/next/no-img-element warning
 lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-empty-object-type error
 lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-unused-vars warning
 lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-explicit-any error
@@ -52,6 +53,23 @@ lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-explicit-any error
 - No lint, tsc or test output was read directly. Each output was saved to the role scratchpad outside the repository and read through an ASCII-only filter that drops Thai lines.
 - The record-keeping role did not run the second-clause control or the handoff Thai part. Those are Claude-route checks of the Phase 1 verification task.
 
+## Independent confirmation by a second green role
+
+- confirmation_run_id: 10984
+- confirmation_route: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+- confirmation_lint_exit: 1 (one `npm run lint` run at the base tree, through the heavy-run wrapper)
+- confirmation_lint_problems_total: 6 (the same 6 problems, by file and rule)
+- confirmation_tsc_exit: 0 (no output)
+- confirmation_tests_exit: 0 (one full `CI=true npx vitest run` run at the full_run_sha tree)
+- confirmation_tests_total: 5145
+- confirmation_test_files_total: 289
+- confirmation_tests_failed_files: 0
+- confirmation_dashboard_tree_equals_base_head_tree: yes (3c44d0baab96a096597864d86f50e09f33c9432a at 460a2bfa, 54c507be and 67b4f837)
+- confirmation_dashboard_files_changed_since_full_run: 0
+- confirmation_outputs_outside_the_repository: /home/daniebo/.cache/sci-p4-base/lint-base.out; /home/daniebo/.cache/sci-p4-base/tsc-base.out; /home/daniebo/.cache/sci-p4-base/tests-base.out
+- correction_of_this_log: the lint base list line for app/review/sheet/[book]/page.tsx now names the rule of the unused eslint-disable directive. The first version of this log held "(none)" in that field.
+- correction_commit: the commit of this correction; its sha is on the plan task line
+
 MEASURE_AGENT_RESULT
 
 role: green
@@ -63,10 +81,11 @@ phase: Phase 1: The base, the audit scripts, the P4 snapshot and the indicator o
 task: Record the Phase 1 base
 base_head: 54c507be1d09ec31aadf4415d8353211a08b3462
 phase_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462
-commits: 67b4f8378ff1ed1f6c477fe48e414056af72a2d6 (plan heading); the phase-base log commit (this log; its sha is recorded in the plan task line); the plan-evidence commit follows it
+commits: 67b4f8378ff1ed1f6c477fe48e414056af72a2d6 (plan heading); 8dc3e4298e68fe932c4245be3d619bdf28899deb (this log, first version); 7119db90133da9397e311d790d34aca7130c31bd (the plan task line); the correction commit of this log follows it
 tests_run: lint (npm run lint, one run): exit 1, 6 problems; PROJECT_TSC: exit 0; PROJECT_TESTS (CI=true npx vitest run, full, one run): exit 0, 289 test files, 5145 tests; THAI_GREP: exit 1, no output; RELEASE_LEAK_CHECK first clause: exit 1, no output; node id clause: exit 1, no output; track_files: 5
 files_changed: measure/tracks/science_p4_book1_20261213/plan.md (heading); measure/runs/science_p4_book1_20261213/phase1-base.log
 plan_updates: Phase 1 heading; base task to [x] with the log sha; next task (the audit scripts) to [~]
 known_failures: none in this task. Lint exits 1 at the base with the 6 listed problems; that list is the base list of the card.
-handoff: Final Green HEAD is the plan-evidence commit of this role. phase_base_sha equals base_head. The full suite is green at the base, so tests_failed_files is empty. The Phase 1 verification task still runs the second-clause control, the THAI_GREP control and the handoff Thai part. Facts changed (company-facing): none.
+confirmation: a second green role ran the lint, tsc and full suite at the base tree. It confirmed the same results. Its run id, route and output paths are in the confirmation section above.
+handoff: Final Green HEAD is the plan-evidence commit of this role. phase_base_sha equals base_head. The full suite is green at the base, so tests_failed_files is 0. The Phase 1 verification task still runs the second-clause control, the THAI_GREP control and the handoff Thai part. Facts changed (company-facing): none.
 END_MEASURE_AGENT_RESULT
