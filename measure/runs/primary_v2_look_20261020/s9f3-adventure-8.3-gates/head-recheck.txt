@@ -1,0 +1,19 @@
+== adventure-8.3: the head recheck (16:02:12)
+the head at the recheck ad18016feceeaebbb990b79948a1bf2db5599cd8
+the delivered build /home/daniebo/Desktop/print-ready/primary-v2-look/s9f3-adventure-8.3
+the scratch build /home/daniebo/Desktop/print-ready/primary-v2-look/s9f3-verify-adventure-8.3
+== the Thai filter (first, before any read)
+filter exit=0
+16:02:12 PIPELINE_DONE
+filter exit=0
+== the html stage at the current head
+16:02:12 STAGE html start
+16:02:33 STAGE html exit=0
+16:02:33 PIPELINE_DONE
+html exit=0
+== the digest of the three HTML files of each build
+adventure-8.3-a2.html: byte-equal e99a66bc21d6c03f809dfcb8acde9077055c36abe7e257759936e037e9068473
+adventure-8.3-a2.local.html: byte-equal 3d9b65a722f9e6b6d29ccb290bb4cabf848e57df0ee2a301523c1ccec0c9531a
+adventure-8.3-a2.print.html: byte-equal 9cb162484daac98a0995f27c3cfcb9bfb93deaf2e6790745a63285e5f4f37e94
+the HTML files byte-equal 3, different 0
+RESULT: PASS (the delivered book holds the content of the current head)
