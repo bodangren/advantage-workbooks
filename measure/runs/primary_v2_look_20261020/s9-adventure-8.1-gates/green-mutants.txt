@@ -1,0 +1,52 @@
+Phase S9 Green mutant record, Adventure 8.1 (track primary_v2_look_20261020)
+short set: M2, M6, M9, M10, M12, M13, M14, M31, M38 (one run), M43
+scratch clone /home/daniebo/.cache/tmp/s9-5-mut, outside the repository; clone HEAD d9127efe8b5ba09e7a2f46b42466f6acf0677320
+command per run: cd dashboard && CI=true npx vitest run __tests__/adventure-8.1-project.test.ts; MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a
+
+BASE     named none     exit 0  failed rows none                                           Tests  16 passed (16)
+BASE      MUTANT NOT PROVEN
+BASE      mutant-status-lines 1
+BASE      restored-clean OK
+M2       named S9-R02   exit 1  failed rows S9-R02,S9-R05,S9-R06,S9-R07,S9-R08,S9-R09,S9-R14 Tests  7 failed | 9 passed (16)
+M2      MUTANT PROVEN
+M2      mutant-status-lines 2
+M2      restored-clean OK
+M6       named S9-R03   exit 1  failed rows S9-R03,S9-R07                                  Tests  2 failed | 14 passed (16)
+M6      MUTANT PROVEN
+M6      mutant-status-lines 2
+M6      restored-clean OK
+M9       named S9-R05   exit 1  failed rows S9-R05,S9-R08                                  Tests  2 failed | 14 passed (16)
+M9      MUTANT PROVEN
+M9      mutant-status-lines 2
+M9      restored-clean OK
+M10      named S9-R06   exit 1  failed rows S9-R03,S9-R06,S9-R08                           Tests  3 failed | 13 passed (16)
+M10      MUTANT PROVEN
+M10      mutant-status-lines 2
+M10      restored-clean OK
+M12      named S9-R08   exit 1  failed rows S9-R08                                         Tests  1 failed | 15 passed (16)
+M12      MUTANT PROVEN
+M12      mutant-status-lines 2
+M12      restored-clean OK
+M13      named S9-R09   exit 1  failed rows S9-R03,S9-R09                                  Tests  2 failed | 14 passed (16)
+M13      MUTANT PROVEN
+M13      mutant-status-lines 2
+M13      restored-clean OK
+M14      named S9-R10   exit 1  failed rows S9-R10                                         Tests  1 failed | 15 passed (16)
+M14      MUTANT PROVEN
+M14      mutant-status-lines 2
+M14      restored-clean OK
+M31      named S9-R13   exit 1  failed rows S9-R09,S9-R13                                  Tests  2 failed | 14 passed (16)
+M31      MUTANT PROVEN
+M31      mutant-status-lines 2
+M31      restored-clean OK
+M38      named S9-R11   exit 1  failed rows S9-R11                                         Tests  1 failed | 15 passed (16)
+M38      MUTANT PROVEN
+M38      mutant-status-lines 2
+M38      restored-clean OK
+M43      named S9-R09   exit 1  failed rows S9-R03,S9-R09                                  Tests  2 failed | 14 passed (16)
+M43      MUTANT PROVEN
+M43      mutant-status-lines 2
+M43      restored-clean OK
+
+final status lines 0
+ALL_DONE
