@@ -1,0 +1,67 @@
+Mutants M85 to M94 of the S9.F4 Green round (run 10906), tree: a scratch worktree outside the repository at f32514b1
+Edit scripts: the Red scratch runner (mutate.py), adapted to the Green build (score_show and score_show_good); each mutant is one edit, one targeted vitest run, one restore.
+
+mutation tree /home/daniebo/.cache/tmp/s9f4-mut-wt at f32514b1b99f189c485403440a0f8e8c6d7c3d6e
+MUTANT M85 exit 1
+           × R41: a chibi-quest lesson with missing scored items prints one rating band for each score
+           × R41: a chibi-quest lesson with 0 scored items prints one rating band for each score
+           × R41: a chibi-quest lesson with 1 scored items prints one rating band for each score
+          Tests  3 failed | 22 passed (25)
+    CLEAN=yes
+MUTANT M86 exit 1
+           × R37: lesson 1 of Adventure 9.3 prints a score box total equal to its scored items
+           × R37: lesson 7 of Adventure 9.3 prints a score box total equal to its scored items
+           × R37: lesson 14 of Adventure 9.3 prints a score box total equal to its scored items
+           × R38: a chibi-quest lesson with 3 scored items prints Excellent, Good, and Review needed with that total
+           × R38: a chibi-quest lesson with 4 scored items prints Excellent, Good, and Review needed with that total
+           × R38: a chibi-quest lesson with 5 scored items prints Excellent, Good, and Review needed with that total
+           × R38: a chibi-quest lesson with 6 scored items prints Excellent, Good, and Review needed with that total
+           × R39: the primary classic print of Quest 4 lesson 1 keeps the step 7 digests
+           × R39: the primary classic print of Quest 4 lesson 2 keeps the step 7 digests
+           × R41: a chibi-quest lesson with 1 scored items prints one rating band for each score
+           × R41: a chibi-quest lesson with 2 scored items prints one rating band for each score
+           × R41: a chibi-quest lesson with 3 scored items prints one rating band for each score
+           × R41: a chibi-quest lesson with 4 scored items prints one rating band for each score
+           × R43: the classic primary print of a lesson with missing scored items keeps the fixed scale
+    CLEAN=yes
+MUTANT M87 exit 1
+           × R41: a chibi-quest lesson with 1 scored items prints one rating band for each score
+          Tests  1 failed | 24 passed (25)
+    CLEAN=yes
+MUTANT M88 exit 1
+           × R41: a chibi-quest lesson with missing scored items prints one rating band for each score
+           × R41: a chibi-quest lesson with 0 scored items prints one rating band for each score
+          Tests  2 failed | 23 passed (25)
+    CLEAN=yes
+MUTANT M89 exit 1
+           × R39: the primary classic print of Quest 4 lesson 1 keeps the step 7 digests
+           × R39: the primary classic print of Quest 4 lesson 2 keeps the step 7 digests
+           × R43: the classic primary print of a lesson with missing scored items keeps the fixed scale
+           × R43: the classic primary print of a lesson with 0 scored items keeps the fixed scale
+           × R43: the classic primary print of a lesson with 1 scored items keeps the fixed scale
+           × R43: the classic primary print of a lesson with 2 scored items keeps the fixed scale
+           × R43: the classic primary print of a lesson with 3 scored items keeps the fixed scale
+           × R43: the classic primary print of a lesson with 4 scored items keeps the fixed scale
+          Tests  8 failed | 17 passed (25)
+    CLEAN=yes
+MUTANT M90 exit 1
+         × R32: lesson 10 of Adventure 9.3 keeps its step 3 header, picture, and paragraph 1 on one page
+         × R32: lesson 13 of Adventure 9.3 keeps its step 3 header, picture, and paragraph 1 on one page
+          Tests  2 failed | 11 passed (13)
+    CLEAN=yes
+MUTANT M91 exit 1
+         × R34: the test files, the fixture helper, and the Red log hold no Thai character
+          Tests  1 failed | 12 passed (13)
+    CLEAN=yes
+MUTANT M92 exit 1
+           × S9-R17: an unrelated selector that holds an allowed word is not allowed
+          Tests  1 failed | 3 passed (4)
+    CLEAN=yes
+MUTANT M93 exit 1
+         × S9-R11: the print kit keeps its bytes, except the rules and the partial of the S9 fix rounds
+          Tests  1 failed | 15 skipped (16)
+    CLEAN=yes
+MUTANT M94 exit 1
+         × S9-R11: the print kit keeps its bytes, except the rules and the partial of the S9 fix rounds
+          Tests  1 failed | 15 skipped (16)
+    CLEAN=yes

@@ -1,0 +1,215 @@
+Green log S9.F4 (track primary_v2_look_20261020, run_id 10906)
+role: Green (route claude-agent/sonnet#high) for task S9.F4, the remediation of Review A of the fix round 3
+Red route of the phase: deepseek/deepseek-flash#high (run 10898). No coder subagent. No question tool.
+role_base_sha ae8fd0bf07a1fa39a7bbda561585a0ea96423493 (git rev-parse HEAD at the start of this role)
+phase_base_sha eec618ea9815510b2e292f2e5f3117a0301cc20a (immutable)
+fix3_base_sha 5b34a77222c84aec8b553869f7095ab28d6a91b3 (immutable)
+Red commits fc8d46151bed13494ea2ec46475dcaeeb5d0c854 (the tests) and ae8fd0bf07a1fa39a7bbda561585a0ea96423493
+(the gate record). Both sit inside phase_base_sha..HEAD. This role edited no test file, no helper, no
+kit CSS, and no plan marker. This log holds 0 Thai characters (checked by code point).
+
+== PRODUCT COMMITS
+
+P1 f32514b1b99f189c485403440a0f8e8c6d7c3d6e
+  measure(green): phase S9 task S9.F4 the score box for few items
+  files: dashboard/lib/template-renderer.ts
+         dashboard/templates/partials/primary/comprehension-check.html
+         dashboard/__tests__/fixtures/section-order-hashes.json
+P2 50d70f693b4dbc2f83281000e480f10c9aaba43c
+  measure(green): phase S9 task S9.F4 the checker that reads the lesson count
+  files: measure/runs/primary_v2_look_20261020/proof-s5/s9f3-scorebox-check.py
+         measure/runs/primary_v2_look_20261020/proof-s5/s9f3-deliver-tower.sh
+         measure/runs/primary_v2_look_20261020/proof-s5/s9f4-scorebox-recheck.sh (new driver)
+P3 the commit of this log and green-s9f4-mutants-f32514b1.txt
+The kit commit id for the PM is P1 f32514b1 (the product commit).
+
+== WORK 1 (R-A1): THE SCORE BOX FOR FEW ITEMS
+
+The renderer sets two context fields for both looks: `score_show` (print the score box and the rating
+strip) and `score_show_good` (print the Good band). The classic print gets `true` for both, so its
+bytes do not move. The chibi-quest look gets `score_show = N > 0` and `score_show_good = N > 1`.
+The partial holds two block tags on their own lines: `{{#if score_show}}` around the score box and
+the rating strip, and `{{#if score_show_good}}` around the Good line. A block tag on its own line is a
+Handlebars standalone tag, so the line leaves no byte, and the content lines keep their indentation.
+The partial has no new helper. `score_review` stays 0 for N = 1 and N = 2; the partial prints it
+without a truthiness test, so "Review needed (0 or less)" prints for N = 1 and N = 2.
+
+| N (chibi-quest) | Printed |
+|---|---|
+| missing or 0 | no score box, no total, no label, no "/ 0" |
+| 1 | "/ 1", "Excellent (1/1)", "Review needed (0 or less)" (no Good band) |
+| 2 | "/ 2", "Excellent (2/2)", "Good (1/2)", "Review needed (0 or less)" |
+| 3 | "/ 3", (3/3), (2/3), (1 or less) |
+| 4 | "/ 4", "Excellent (4/4)", "Good (3/4)", "Review needed (2 or less)" byte for byte as before |
+| classic, any N | "/ 5", (5/5), (4/5), (3 or less), unchanged |
+
+Why three keys of dashboard/__tests__/fixtures/section-order-hashes.json moved (the note of the
+orchestrator): the keys SPARSE/chibi-quest, ABSENT/chibi-quest, and LEGACY/chibi-quest hold lessons
+with few scored items. SPARSE has 0 scored items (an empty list), so the whole score box and rating
+strip are gone. ABSENT and LEGACY each have 1 scored item, so the Good band is gone. These are the
+N = 0 and N = 1 behaviours of the table, so the bytes of those three renders must change. The fixture
+lesson FULL holds 3 scored items and keeps its bytes: FULL/chibi-quest and FULL-strip/chibi-quest did
+not move, and the fixture still holds the stored hash of each. The classic keys did not move: the 12
+keys outside the chibi set kept their bytes (the row R30 of quest-5-fix-r1.test.ts reads 12 keys that
+stay byte-equal, and it passes).
+Old and new first 12 digits of the three re-pinned keys:
+  SPARSE/chibi-quest  9f9df559d239 -> 130a2550cdee
+  ABSENT/chibi-quest  be067d32aba6 -> c8b331cb6cad
+  LEGACY/chibi-quest  dfea554f084e -> 324b20ddd531
+The values are the digests of this build. The one hash that the brief said "must not" move is the hash
+of a lesson with 4 items; the 154 book lessons all hold 4 items, and the head recheck below proves their
+HTML is byte-equal.
+
+== WORK 2 (R-A5): THE CHECKER READS THE LESSON COUNT
+
+proof-s5/s9f3-scorebox-check.py now takes `--book <book>` (the package folder name under content/primary,
+the same key as the table of proof-s5/s6lib.py). Usage: `s9f3-scorebox-check.py --book <book> <pdf> <page>...`.
+It reads the count of scored items of each lesson from content/primary/<book>/l01.json to l14.json (the
+length of `print.mcq`, the same definition as row R40), never from the printed page. It requires exactly
+one page for each lesson of the book (14), in page order, and it compares each printed total and each label
+with the expected count: for n >= 2 "/ n", "Excellent (n/n)", "Good (n-1/n)", "Review needed (n-2 or less)";
+for n = 1 "/ 1", "Excellent (1/1)", "Review needed (0 or less)" and no Good label. The last output line reads
+`lessons 14, pages 14, matches M, mismatches K`; the exit code is 1 when K > 0 or when the page count is wrong.
+The caller s9f3-deliver-tower.sh passes `--book $BOOK`. The two other delivery scripts (s9f3-deliver.sh,
+s9f3-final-records.sh) never called the checker, so they are unchanged. The duplicate tower scripts stay.
+The old tool (HEAD before this round) on the superseded Adventure 9.1 file read 14 pages and "pages that
+fail the rule 0" (it accepted "/ 5"). Record: s9f4-scorebox-recheck/old-checker-on-superseded-adventure-9.1.txt.
+
+The recheck record is the folder measure/runs/primary_v2_look_20261020/s9f4-scorebox-recheck/, committed by
+the v2 look session as 8bbcec21 (the files of that folder carry the sha256 of the three files of P2, which
+equal the files that this role wrote and committed). This role ran the same driver
+(proof-s5/s9f4-scorebox-recheck.sh) and wrote the same 22 files first; it did not write a second folder.
+
+| Check | Held files (11) | Superseded round 2 files (11) |
+|---|---|---|
+| Exit code | 0 for all 11 | 1 for all 11 |
+| Result line | lessons 14, pages 14, matches 14, mismatches 0 | lessons 14, pages 14, matches 0, mismatches 14 |
+Books: quest-5, quest-6.1, quest-6.2, adventure-7.1, 7.2, 8.1, 8.2, 8.3, 9.1, 9.2, 9.3 (22 files).
+This role re-ran the checker on 4 files after the commit of P2: adventure-7.1 held (exit 0, 14 matches),
+quest-6.2 held (exit 0, 14 matches), adventure-9.3 superseded (exit 1, 14 mismatches), quest-5 superseded
+(exit 1, 14 mismatches).
+
+== WORK 3: THE HEAD RECHECK OF THE 11 HELD BOOKS
+
+The orchestrator note said: if `git diff 8ca13837..HEAD --stat -- dashboard/lib dashboard/templates
+dashboard/app` is empty, cite the records of commit 3de1811f and write no s9f4-head-recheck folder. 8ca13837
+is a descendant of P1 f32514b1 (git merge-base --is-ancestor f32514b1 8ca13837 holds), and the diff is
+empty at this head, so the render scope of the product did not change after the head recheck of
+commit 3de1811f. That recheck reads 11 held books at a head that contains P1: every book reads
+"the HTML files byte-equal 3, different 0", RESULT PASS. The records are the head-recheck.txt file of each
+measure/runs/primary_v2_look_20261020/s9f3-<book>-gates folder (commit 3de1811f).
+This role had already run the same script for the 11 books at f32514b1 before the note arrived: each of the 11
+books read "the HTML files byte-equal 3, different 0" (adventure-9.1 d777bd64, .local 0ff5b4a7, .print 8178240a
+as in the round 3 record). That output was moved out of the repository (no s9f4-head-recheck folder is
+committed). The run overwrote the head-recheck.txt file of the s9f3 gate folders with the same PASS text
+(the v2 look session's commits hold the current files).
+
+== GATE TABLE (heavy-run, TMPDIR=/home/daniebo/.cache/tmp, CI=true, HEAVY_MIN_AVAIL_MB=1500, HEAVY_PREFLIGHT_WAIT_S=5400)
+
+| Gate | Command | Result |
+|---|---|---|
+| G1 GREEN_TEST_COMMAND | `cd dashboard && npx vitest run __tests__/chibi-quest-score-box.test.ts __tests__/chibi-quest-step3-group.test.ts __tests__/s9-kit-guard.test.ts` | Test Files 3 passed (3); Tests 42 passed (42); EXIT=0 (R41 missing, 0, 1 pass) |
+| G2a 8-file Green command | step3-group, score-box, classic-print, page-flow, kit, toc-fit, badge-fit, section-order-regression | before the re-pin: 88 passed, 5 failed (the section-order chibi keys SPARSE, ABSENT, LEGACY, the all-case row, the undefined-order row); after the re-pin: Test Files 8 passed (8); Tests 93 passed (93); EXIT=0 |
+| G2b per-book projects | 11 project files, MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a | Test Files 11 passed (11); Tests 172 passed (172); EXIT=0 (this run includes quest-6.1-project) |
+| G2c quest-5-fix-r1 | MEASURE_PHASE_BASE_SHA=eec618ea (and d23171ba, the F3 value) | Tests 11 passed, 1 failed (R31); EXIT=1. See "THE BLOCKING CONTRADICTION" below. |
+| G3 PROJECT_LINT | `npx eslint lib/template-renderer.ts` and the four S9 test/helper files | EXIT=0 |
+| G4 PROJECT_CHECKS | `npx tsc --noEmit` | EXIT=0 |
+| G5 PROJECT_TESTS | full suite, one run, clean worktree at f32514b1 (named s9f4-full-wt) with the mastery-advantage sibling link and the copied l2 picture folder, as in the F3 record | Test Files 10 failed, 276 passed, 1 skipped (287); Tests 11 failed, 5085 passed, 6 skipped (5102); EXIT=1 |
+| G6 mutants | M85 to M94, see below | 10 of 10 failed their named rows; every scratch tree CLEAN=yes |
+
+== THE BLOCKING CONTRADICTION (row R31 of quest-5-fix-r1.test.ts)
+
+The committed Red row R31 of dashboard/__tests__/quest-5-fix-r1.test.ts (a Red file of the S6 fix round 1,
+last touched by the S9 fix round 3 Red commit b3109697) fails with this product. It renders the five
+chibi-quest fixture cases and compares a normalised digest with the constants CHIBI_OLD_RENDER_SHA. Its
+normaliser fixedScoreTotal rewrites a score total, an Excellent label, a Good label, and a Review label to
+the old "/ 5" scale, and it assumes that every case prints the score box and the three labels. After the
+required behaviour, SPARSE/chibi-quest (0 items) prints no score box and no label, and ABSENT/chibi-quest
+and LEGACY/chibi-quest (1 item each) print no Good band. So the normalised render of these three cases
+cannot equal the old constants, with any correct implementation of the table (either one-item target:
+the Good band or the Review band is missing too). The first failure reads
+`SPARSE/chibi-quest normalised render: expected e74b3632... to be a2b651ed...`. The other 11 rows of the
+file pass (R30 included). This role cannot edit a committed Red test. The handoff requests a Mid Red retry
+of R31: the three constants for SPARSE, ABSENT, and LEGACY (or the normaliser) must follow the table. The
+Red log of this round did not run quest-5-fix-r1 in the scratch correct build (43 of 43 over four files), so
+the contradiction was not visible at the Red gate. The product follows the table of the brief and the Red
+rows R41 to R43; it was not bent to pass R31.
+
+== FULL SUITE COMPARISON
+
+The 11 known failures of the previous round (F3 Green log): 10 failed at fix3_base_sha and 1 worktree path
+artifact (quest-cover-template T18, from the word "green" in the worktree path). This round used the
+worktree name s9f4-full-wt, so the artifact did not occur.
+
+| # | File and test | Previous round | This round |
+|---|---|---|---|
+| 1 | quest-cover-f10.test.ts > T7 | failed (base) | failed, same |
+| 2 | quest-cover-f1f2.test.ts > G4 | failed (base) | failed, same |
+| 3 | quest-cover-f3f6.test.ts > D8 | failed (base) | failed, same |
+| 4 | quest-cover-hlogo.test.ts > A2 | failed (base) | failed, same |
+| 5 | quest-cover-hlogo.test.ts > A9 | failed (base) | failed, same |
+| 6 | quest-cover-readers-r2.test.ts > R4 | failed (base) | failed, same |
+| 7 | quest-cover-readers-r2b.test.ts > B12 | failed (base) | failed, same |
+| 8 | quest-cover-readers-r2c.test.ts > C11 | failed (base) | failed, same |
+| 9 | storytime-unit2-scope.test.ts > FR-6.7 base hashes | failed (base) | failed, same |
+| 10 | storytime-unit2-word-keys.test.ts > baseline 0dcb45d4 | failed (base) | failed, same |
+| 11 | quest-cover-template.test.ts > T18 | worktree path artifact | passes (no artifact) |
+| NEW | quest-5-fix-r1.test.ts > R31 | passed | FAILED: the contradiction above |
+
+No other new failure. Tests: 5102 (22 more than the previous round: the Red rows of this round).
+
+== MUTANT MAP (G6)
+
+Scratch worktree outside the repository (s9f4-mut-wt at f32514b1), one edit, one targeted run, one
+restore. Each mutant reads the build of the Red scratch edits adapted to the Green fields. Full record:
+green-s9f4-mutants-f32514b1.txt.
+
+| Mutant | Edit | Failed rows | Exit |
+|---|---|---|---|
+| M85 | the base product back (renderer and partial from ae8fd0bf) | R41 missing, R41 0, R41 1 | 1 |
+| M86 | the assessment hidden for every N (the test reads an unset field) | R37 x3, R38 x4, R39 x2, R41 1 to 4, R43 and more | 1 |
+| M87 | a one-item lesson keeps the Good band | R41 1 only | 1 |
+| M88 | the score box prints for every N, with a bare slash at 0 | R41 missing, R41 0 | 1 |
+| M89 | the classic print takes the chibi total | R39 x2, R43 x6 | 1 |
+| M90 | the marking legend below the hero row | R32 lesson 10 and 13 | 1 |
+| M91 | the Red log of this round removed | R34 | 1 |
+| M92 | the helper word test back | S9-R17 (unrelated selector with an allowed word) | 1 |
+| M93 | an unrelated selector inside the kit CSS | S9-R11 | 1 |
+| M94 | the protected inline-img-box rule moved into @media screen | S9-R11 | 1 |
+
+== NOTES AND DEVIATIONS
+
+- The two product commits of the S9.F3 round became one product commit here (P1) plus the proof commit (P2).
+- The fixture re-pin touched exactly 3 values. The brief said the fixture changes only "if a gate proves a
+  chibi hash moved"; the gate proved it for the three keys of few items, with the reason above.
+- The checker run overwrote the head-recheck.txt of the s9f3 gate folders (the head recheck script writes
+  there); the content is the same PASS result. The adventure-7.1 gate folder holds changes of another role
+  (assemble, P8, manifest). This role did not stage or touch them.
+- Unrelated work preserved: the other roles' modified files (review-b-s5, strategy-s5 logs, the video
+  render script) and the many untracked files were not staged.
+- Facts changed (PM board): the chibi-quest score box for a lesson with 0 or 1 scored items. No printed
+  book changes (every lesson has 4 questions; 11 of 11 books byte-equal at the head recheck). No price,
+  date, or status changed.
+
+MEASURE_AGENT_RESULT
+role: green
+run_id: 10906
+track: primary_v2_look_20261020
+phase: Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]
+task: S9.F4
+role_base_sha: ae8fd0bf07a1fa39a7bbda561585a0ea96423493
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+fix3_base_sha: 5b34a77222c84aec8b553869f7095ab28d6a91b3
+product_commits: f32514b1b99f189c485403440a0f8e8c6d7c3d6e (product), 50d70f693b4dbc2f83281000e480f10c9aaba43c (proof tool)
+log_commit: this commit
+gate_green_test_command: exit 0 (3 files, 42 tests)
+gate_8_files: exit 0 (93 tests, after the re-pin of 3 keys)
+gate_projects: exit 0 (11 files, 172 tests)
+gate_quest_5_fix_r1: exit 1 (R31 contradicts the table; 11 of 12 pass)
+gate_lint: exit 0
+gate_tsc: exit 0
+gate_full_suite: exit 1, 11 failed of 5102; 10 known + R31
+gate_mutants: 10 of 10 failed their named rows; trees clean
+status: blocked
+handoff: A Mid Red retry must update row R31 of dashboard/__tests__/quest-5-fix-r1.test.ts (the constants CHIBI_OLD_RENDER_SHA for SPARSE, ABSENT, LEGACY, or the normaliser) for the table of R-A1: 0 items print no score box; 1 item prints no Good band. All other gates pass. The kit commit for the PM is f32514b1.
+END_MEASURE_AGENT_RESULT
