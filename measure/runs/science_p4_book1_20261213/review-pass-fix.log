@@ -31,14 +31,14 @@ item_status: h_review_a_f8 recorded
 item_status: i_f1_extra_roots probe_clean
 item_status: i_f2_frame_classification probe_clean
 item_status: i_f3_wrapped_text_and_code_spans probe_clean
-item_status: i_f4_same_path_sentences stopped
+item_status: i_f4_same_path_sentences recorded_debt
 item_status: i_f5_hyphen_tokens probe_clean
-item_status: i_f6_multi_sentence_fields stopped
+item_status: i_f6_multi_sentence_fields recorded_debt
 item_status: i_f8_package_order probe_clean
 item_status: j_review_c_f7 recorded
 item_status: k_review_c_f11_and_review_a_f9 recorded
-stopped_items: i_f4_same_path_sentences i_f6_multi_sentence_fields (a count above 0: the packages stay unchanged, see the gap probe section)
-plan_commit_b: not_run (a stopped item stays open)
+stopped_items: none (the orchestrator rulings of the follow-up turned F4 and F6 into recorded_debt; the packages stay unchanged)
+plan_commit_b: runs after the debt commit of the follow-up (message: the review pass fix round is done)
 
 ## a. Review A F1: the task SHA of two plan lines
 plan_lines_edited: 2 (the Phase 1 base task line and the snapshot task line)
@@ -249,10 +249,10 @@ gap_reading_of_pinned_code: each gap exists in the pinned code at the lines that
 F1 extra_root_whole_value_check: script_gap_confirmed: yes, real_violations: 0 (status probe_clean)
 F2 frame_classification: script_gap_confirmed: yes, real_violations: 0 (status probe_clean)
 F3 wrapped_text_and_nested_code_spans: script_gap_confirmed: yes, real_violations: 0 (status probe_clean)
-F4 same_path_sentence_repeats: script_gap_confirmed: yes, real_violations: 4 (status stopped; 4 shared sentences of 5 tokens at the same path in different enclosing values)
+F4 same_path_sentence_repeats: script_gap_confirmed: yes, real_violations: 4 (status recorded_debt by ruling 2; 4 shared sentences of 5 tokens at the same path in different enclosing values)
 F5 hyphen_and_apostrophe_tokens: script_gap_confirmed: yes, real_violations: 0 (status probe_clean)
-F6 multi_sentence_instruction_and_stem_fields: script_gap_confirmed: yes, real_violations: 31 (status stopped; 18 instruction fields over 10 tokens and 13 stem fields over 12 tokens, each field counted as one whole)
-F6 per_sentence_reading: real_violations: 0 (every sentence holds 12 tokens or fewer; the same reading as the pinned script; the choice of the reading is a decision for the orchestrator and the spec owner)
+F6 multi_sentence_instruction_and_stem_fields: script_gap_confirmed: yes, real_violations: 31 as whole-field values (status recorded_debt by ruling 1; 18 instruction fields over 10 tokens and 13 apply stems over 12 tokens)
+F6 per_sentence_reading: real_violations: 0 (every sentence holds 12 tokens or fewer; the same reading as the pinned script)
 F8 package_order: script_gap_confirmed: yes, real_violations: 0 (status probe_clean; see the order effect lines)
 
 ### F8 the order effect of DUPLICATE_AUDIT on the real folder
@@ -332,9 +332,25 @@ probe_line: F3 real_violations: 0
 probe_line: records_files_scanned_run: 64
 probe_line: records_files_scanned_whole: 60
 
-### Stopped classes: the list for the orchestrator (lesson, step, item, field kind; no text)
-stopped_class: F4 cause: content; the packages stay unchanged; the lines are the F4 detail lines of the probe output
-stopped_class: F6 cause: content (reading dependent); the packages stay unchanged; the lines are the F6 detail lines of the probe output
+### Classes with a count above 0 (the list: lesson, step, item, field kind; labels only, no text)
+### Rulings of the orchestrator (follow-up turn of run 11078)
+ruling_1_f6: the per-sentence reading governs. The spec states the limits per sentence kind, the P3 books were accepted on that reading, and the pinned LANGUAGE_AUDIT enforces it.
+f6_status: recorded_debt
+reading: per_sentence
+sentences_over_limit_per_sentence_reading: 0
+instruction_fields_over_10_whole_field: 18
+apply_stems_over_12_whole_field: 13
+whole_field_reading_violations: 31 (debt: the spec states no whole-field limit)
+ruling_2_f4: the 4 shared 5-token sentences are real but cosmetic. The stem is the fixed apply frame of the book (notes N6 and N18 of the content reviews), and the picture brief is a forge instruction for a later art step; a content fix round of 5 lessons is out of proportion to a 5-token repeat.
+f4_status: recorded_debt
+printed_text: stem yes, picture brief no
+f4_item_1: lessons 3, 4 and 5, step apply, path apply.question.en (field kind stem)
+f4_item_2: lessons 5 and 8, step read-the-article, path pictures.pic-2.forge_brief (field kind brief)
+f4_item_3: lessons 6 and 7, step read-the-article, path pictures.pic-2.forge_brief (field kind brief)
+f4_item_4: lessons 7 and 8, step investigate, path pictures.pic-3.forge_brief (field kind brief)
+package_edits: 0
+recompiles: 0
+new_look_reviews: 0
 tech_debt_script_defect: the language audit, the duplicate audit and the log copy scan miss the classes F1 to F6 and F8 above (extra roots, frame classification, wrapped text and nested code spans, same path sentence repeats, hyphen and apostrophe tokens, multi-sentence fields, control package order); the scripts, pins and controls stay unchanged
 
 ## j. Review C F7: the sentinel in the controls
@@ -391,12 +407,12 @@ publication_task: open (Task R2hqbW5pYmI1YUxKRU52Sw)
 ## Deviations
 - The first push of plan commit A was rejected, because the Math role pushed first. The Math role rebased, and plan commit A reached origin as 8b389c29413da3722530db1d12884589088ac3a9. This role pushed no force and no amend.
 - The git index is shared with the Math role. Before each commit this role read git diff --cached --name-only. No foreign path was staged.
-- Items F4 and F6 of the gap probe are stopped, so plan commit B does not run.
+- Items F4 and F6 first stopped. The orchestrator rulings of the follow-up turn changed both to recorded_debt, so plan commit B runs after the debt commit.
 
 MEASURE_AGENT_RESULT
 
 role: green
-status: blocked
+status: done
 run_id: 11078
 route: claude-agent/sonnet#high
 track: science_p4_book1_20261213
@@ -404,10 +420,10 @@ phase: Phase 3 (phase_base_sha d2d193df397eb3643bcad7909b30087674659b97)
 task: The review pass fix round
 role_base_sha: 05d22d5556017804dbbe9a3801fd806d31536af3
 phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
-commits: the review commit cf8254b23d4cf909661d2158b42cd1b4eae1fd96; plan commit A 8b389c29413da3722530db1d12884589088ac3a9; this log commit (its sha is recorded in the final reply); the plan commit of the task SHA repairs follows it
-files_changed: measure/runs/science_p4_book1_20261213/review-pass-fix.log measure/runs/science_p4_book1_20261213/lesson-14.log measure/runs/science_p4_book1_20261213/stop-rule-record.log; then measure/tracks/science_p4_book1_20261213/plan.md (two task lines)
-plan_updates: the review pass line to [x] and the fix round line to [~] (plan commit A); two task SHA repairs; the fix round line stays [~] and the Phase 3 verification line stays [ ] because items i_f4 and i_f6 are stopped
-tests_run: PACKAGE_CHECK 91 of 91 synthetic paths (88 exit 0, 3 exit 1 as expected); real PACKAGE_CHECK 14 of 14 exit 0 with 0 warns; slot count 14 of 14 equal; LESSON_1_HARD_STOP controls 15 of 15 as expected; gap probe 7 classes; stop rule recount 14, 14, 14
-known_failures: F4 4 same-path sentence repeats; F6 31 whole-field limit violations (0 per sentence)
-handoff: Question for the orchestrator: which reading of the instruction and stem limit governs, the whole field or each sentence? A whole-field reading puts 31 fields over the limit (18 instruction frames and items, 13 apply stems) and needs a content fix round on Claude plus a fresh look verdict. Item F4 lists 4 shared 5-token sentences (apply stem of lessons 3, 4, 5; picture brief of lessons 5 and 8, 6 and 7, 7 and 8) for the same decision. Default if no answer: treat the per-sentence reading as the card rule, record F4 and F6 as tech-debt rows with the labels above, and run plan commit B. Facts changed (company-facing): none.
+commits: the review commit cf8254b23d4cf909661d2158b42cd1b4eae1fd96; plan commit A 8b389c29413da3722530db1d12884589088ac3a9; record repairs 56b7201363f3b3f4137cf62cc0d8172a6ac8f24a; task SHA repairs c7853017410a301a13e58211b23997416eef03ad; this status commit and the debt commit follow (their shas are in the final reply and in the plan line); plan commit B follows them
+files_changed: measure/runs/science_p4_book1_20261213/review-pass-fix.log; measure/tech-debt.md (the Science row of this card only); then measure/tracks/science_p4_book1_20261213/plan.md (two task lines)
+plan_updates: the fix round line to [x] with the debt commit sha; the Phase 3 verification line to [~]
+tests_run: PACKAGE_CHECK 91 of 91 synthetic paths (88 exit 0, 3 exit 1 as expected); real PACKAGE_CHECK 14 of 14 exit 0 with 0 warns; slot count 14 of 14 equal; LESSON_1_HARD_STOP controls as expected; gap probe 7 classes (0 for F1, F2, F3, F5 and F8; 4 for F4 and 31 for F6 as recorded debt); stop rule recount 14, 14, 14
+known_failures: none that block; debt: F4 4 shared 5-token sentences, F6 31 whole-field values (0 per sentence), the Review C script gap classes, F9 and F11
+handoff: The Phase 3 verification task is next. Facts changed (company-facing): none.
 END_MEASURE_AGENT_RESULT
