@@ -117,11 +117,12 @@ describe('Math print sign contract', () => {
     const lesson = structuredClone(buildMathLesson()) as Record<string, any>;
     lesson.grade = 4;
     setField(lesson, fields[0], '1/2 V1-TARGET');
+    lesson.steps[0].prompt.th = '1/2';
     const rendered = doc(await renderMathLesson(lesson as never));
     const th = Array.from(rendered.querySelectorAll('.bl')).find((box) =>
       box.querySelector('.bl-en')?.textContent?.includes('V1-TARGET'),
     )?.querySelector('.bl-th');
-    expect(th?.textContent).toBe('[TH: warm prompt]');
+    expect(th?.textContent).toBe('1/2');
     expect(th?.querySelector('[data-frac], [data-mixed]')).toBeNull();
   });
   it('S10 excludes answer fields from the student output', async () => {
