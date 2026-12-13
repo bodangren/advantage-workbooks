@@ -1,0 +1,97 @@
+Run 10926. Route: openai/gpt-6.3-astra#high
+Phase base: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Fix round 3 base: 5b34a77222c84aec8b553869f7095ab28d6a91b3
+Role base and pre-adversarial HEAD: e2b69694cc2e5a8d671689cc0888bfe22cff5386
+Product audit: PASS. Role gate: FAIL. The infrastructure failure leaves acceptance inconclusive.
+
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp CI=true
+Wrapper: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+cd dashboard && npx vitest run __tests__/adversarial-s9-*.test.ts
+Test Files  2 passed (2)
+Tests  39 passed (39)
+Duration  6.05s
+vitest=0
+npx eslint __tests__/adversarial-s9-*.test.ts: exit 0
+npx tsc --noEmit: exit 0
+
+The first run covered 18 renderer cases and 21 checker cases. This run added two independent probes in memory.
+The new risk was stale fields on reused lesson objects at template-renderer.ts:505-522.
+In dashboard, node --require tsx/cjs - used five frozen synthetic lessons with 0, 1, 2, 4 and 6 items.
+Each lesson supplied score_total=97, score_good=96, score_review=95, score_show=(n===0), score_show_good=(n<2) and chibi_quest=false.
+Promise.all ran renderLessonTemplate and renderMultipleLessons for both looks with the same objects.
+The probe compared ordered totals and every label, then compared the original and final JSON.
+Result: 12 correct outputs, unchanged inputs, exit 0.
+
+ADV-1: python3 -IB - ran the real checker on two synthetic PDFs with 14 four-item lessons each.
+Ghostscript used TMPDIR=/tmp. The second PDF added Good (2/4) after the correct scale on page 14.
+control checker exit 0 lessons 14, pages 14, matches 14, mismatches 0
+ADV-1 checker exit 0 lessons 14, pages 14, matches 14, mismatches 0
+Expected for ADV-1: exit 1, matches 13, mismatches 1. The independent assertion exited 1.
+This tooling note remains in measure/tech-debt.md:12. No new product finding or CONTEST item arose.
+
+Baseline: the failure list came from jr-green-s9f4-ae8fd0bf.log and jr-green-s9-f3-09095dd5.log.
+The initial full checkout could not write all files under /tmp. A sparse worktree without the ignored pictures skipped 20 tests.
+Neither attempt counts as proof. The final detached worktree used the same scratch location:
+/tmp/claude-1001/-home-daniebo-Desktop-Workbooks/02117062-4fc6-406a-a8b2-d2afb8cd0c55/scratchpad/adv-10926-base
+git rev-parse HEAD: 5b34a77222c84aec8b553869f7095ab28d6a91b3
+The checkout included dashboard, content/storytime, measure and assets. Only dashboard/node_modules used a symlink.
+The worktree used a copy of the ignored Storytime pictures, as in the Green log. No install ran.
+cd dashboard && npx vitest run __tests__/{quest-cover-{f10,f1f2,f3f6,hlogo,readers-r2,readers-r2b,readers-r2c},storytime-unit2-{scope,word-keys}}.test.ts
+Test Files  9 failed (9)
+Tests  10 failed | 99 passed (109)
+vitest=1
+dashboard/__tests__/quest-cover-f10.test.ts: T7
+dashboard/__tests__/quest-cover-f1f2.test.ts: G4
+dashboard/__tests__/quest-cover-f3f6.test.ts: D8
+dashboard/__tests__/quest-cover-hlogo.test.ts: A2, A9
+dashboard/__tests__/quest-cover-readers-r2.test.ts: R4
+dashboard/__tests__/quest-cover-readers-r2b.test.ts: B12
+dashboard/__tests__/quest-cover-readers-r2c.test.ts: C11
+dashboard/__tests__/storytime-unit2-scope.test.ts: FR-6.7, unit 1 base hashes
+dashboard/__tests__/storytime-unit2-word-keys.test.ts: D-U2-K4, baseline capture at 0dcb45d4
+The nine files have no diff from 5b34a772. R31 stays in scope.
+git worktree remove and git worktree prune completed. git worktree list confirmed removal.
+
+Role gate command under the outer heavy-run.sh wrapper:
+PROJECT_TESTS='cd dashboard && CI=true npx vitest run' python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/Workbooks --role adversarial --track primary_v2_look_20261020 --phase "Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]" --baseline eec618ea9815510b2e292f2e5f3117a0301cc20a --result-file measure/runs/primary_v2_look_20261020/adversarial-s9-e2b69694.json --log-file measure/runs/primary_v2_look_20261020/adversarial-s9-e2b69694.log --exclude dashboard/__tests__/quest-cover-f10.test.ts --exclude dashboard/__tests__/quest-cover-f1f2.test.ts --exclude dashboard/__tests__/quest-cover-f3f6.test.ts --exclude dashboard/__tests__/quest-cover-hlogo.test.ts --exclude dashboard/__tests__/quest-cover-readers-r2.test.ts --exclude dashboard/__tests__/quest-cover-readers-r2b.test.ts --exclude dashboard/__tests__/quest-cover-readers-r2c.test.ts --exclude dashboard/__tests__/storytime-unit2-scope.test.ts --exclude dashboard/__tests__/storytime-unit2-word-keys.test.ts
+Exact output:
+INFO: excluded dashboard/__tests__/quest-cover-f10.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-f1f2.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-f3f6.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-hlogo.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-readers-r2.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-readers-r2b.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-readers-r2c.test.ts
+INFO: excluded dashboard/__tests__/storytime-unit2-scope.test.ts
+INFO: excluded dashboard/__tests__/storytime-unit2-word-keys.test.ts
+INFO: no heavy-run wrapper found; running gate commands directly
+FAIL: --exclude dashboard/__tests__/quest-cover-f10.test.ts cannot be applied to PROJECT_TESTS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-f1f2.test.ts cannot be applied to PROJECT_TESTS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-f3f6.test.ts cannot be applied to PROJECT_TESTS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-hlogo.test.ts cannot be applied to PROJECT_TESTS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-readers-r2.test.ts cannot be applied to PROJECT_TESTS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-readers-r2b.test.ts cannot be applied to PROJECT_TESTS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-readers-r2c.test.ts cannot be applied to PROJECT_TESTS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/storytime-unit2-scope.test.ts cannot be applied to PROJECT_TESTS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/storytime-unit2-word-keys.test.ts cannot be applied to PROJECT_TESTS: command names no matching test file
+Exit code: 1
+
+GATE-1: measure_interphase_checks.py:952-1015 requires file operands or a matching glob for role-level exclusions.
+The supplied PROJECT_TESTS command has neither. The gate returned before Vitest started. No full-suite test names exist for this failure.
+The outer wrapper held the lock. The INFO notice concerns the gate's own wrapper lookup.
+git status --porcelain content secondary primary: empty.
+No further gate attempt, separate full-suite run, or test edit followed.
+
+MEASURE_AGENT_RESULT
+run_id: 10926
+role: adversarial-testing
+status: fail
+track: primary_v2_look_20261020
+phase: Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]
+commits: The two audit files share this commit.
+tests_run: Vitest 39 passed, exit 0. ESLint 0. TypeScript 0. Baseline 10 failed, 99 passed, exit 1. Role gate 1 before Vitest started.
+files: measure/runs/primary_v2_look_20261020/adversarial-s9-e2b69694.{json,log}
+plan_updates: none
+known_failures: GATE-1 blocks acceptance. ADV-1 remains a nonblocking tooling note. The baseline reproduced ten unrelated failures in nine files.
+handoff: The orchestrator must correct the exclusion command and rerun the gate before acceptance.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "e2b69694cc2e5a8d671689cc0888bfe22cff5386",
+  "audited_head_sha": "e2b69694cc2e5a8d671689cc0888bfe22cff5386",
+  "status": "inconclusive",
+  "summary": "Run 10926 found no blocking product defect. All 39 tests passed. The role gate rejected all nine file exclusions before Vitest started.",
+  "blocking_findings": [
+    "GATE-1 [Blocker] adversarial-testing: measure_interphase_checks.py:1009-1015 rejected all nine --exclude arguments because PROJECT_TESTS names no file or glob. The gate exited 1. No full-suite test ran or failed. The orchestrator must correct the gate invocation before acceptance."
+  ],
+  "nonblocking_findings": [
+    "ADV-1 [Nit] adversarial-testing: proof-s5/s9f3-scorebox-check.py:135-147 accepts an extra Good (2/4) after Good (3/4). The checker reports 14 matches instead of 13. This affects proof tooling only. See measure/tech-debt.md:12."
+  ],
+  "evidence": [
+    "The role base matches the starting HEAD. The phase changed 29 dashboard paths, 2482 Measure paths and 150 Primary paths.",
+    "The product diff from 5b34a772 changes only the renderer, the comprehension partial and the chibi styles. None changed after 051372dd.",
+    "Run 10918 added 18 renderer tests and 21 checker tests. All 39 passed again without skips. The CSS tests do not prove pagination.",
+    "The new stale-field probe checked 12 concurrent renders with frozen synthetic inputs. Both looks produced the expected totals and labels without input changes.",
+    "The ADV-1 probe gave the same verdict for the control and the conflicting label. The late-finding rule excludes proof tooling from the product exception.",
+    "Nine unchanged files reproduced the ten named failures at 5b34a77222c84aec8b553869f7095ab28d6a91b3. The two hlogo failures share one file. R31 is not an exclusion.",
+    "No phase change implements a plan marker checker or a banned-term filter. The S9 plan contains no A5 aggregate pass claim.",
+    "The graph identified 15 affected tests. Graph checkpoint: no-report-warranted. The query returned structural results without a utility error.",
+    "The outer heavy-run.sh wrapper ran the gate. The gate printed nine INFO exclusions, one wrapper notice and nine matching file errors. The log contains the exact output.",
+    "The post-gate content status was empty. The role stopped without a second gate attempt, a separate full-suite run or a test edit."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only eec618ea HEAD; git diff 5b34a772 HEAD -- dashboard/lib dashboard/templates dashboard/app",
+    "git diff --exit-code 051372dd HEAD -- dashboard/lib dashboard/templates dashboard/app measure/runs/primary_v2_look_20261020/proof-s5/{s9f3-scorebox-check.py,s9f4-scorebox-recheck.sh}: exit 0.",
+    "repo-graph stats ./graph.db; repo-graph affected ./graph.db dashboard/lib/template-renderer.ts dashboard/lib/document-wrapper/chibi-quest-styles.ts --tests-only",
+    "Under heavy-run.sh in dashboard: npx vitest run __tests__/adversarial-s9-*.test.ts: 39 passed, exit 0. npx eslint __tests__/adversarial-s9-*.test.ts: exit 0. npx tsc --noEmit: exit 0.",
+    "Under heavy-run.sh: node --require tsx/cjs - checked stale inputs, exit 0. python3 -IB - reproduced ADV-1, assertion exit 1.",
+    "At 5b34a772 under heavy-run.sh: npx vitest run __tests__/{quest-cover-{f10,f1f2,f3f6,hlogo,readers-r2,readers-r2b,readers-r2c},storytime-unit2-{scope,word-keys}}.test.ts: 10 failed, 99 passed, exit 1. Worktree removal and prune succeeded.",
+    "PROJECT_TESTS='cd dashboard && CI=true npx vitest run' with measure_interphase_checks.py role-gate --role adversarial and nine --exclude arguments: exit 1 before test execution.",
+    "git status --porcelain content secondary primary: no output."
+  ],
+  "changed_files": [
+    "measure/runs/primary_v2_look_20261020/adversarial-s9-e2b69694.json",
+    "measure/runs/primary_v2_look_20261020/adversarial-s9-e2b69694.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "infrastructure_retry",
+  "confidence": "high",
+  "route": "openai/gpt-6.3-astra#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The 39 tests passed, but the ADV-1 checker probe still returned 14 matches."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 39 tests used the real renderer and checker but did not measure printed pagination."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The comparison from 5b34a772 found only the three planned product paths in dashboard/lib, dashboard/templates and dashboard/app."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The 109-test run at 5b34a772 reproduced the ten failures by name in nine files."}
+  ]
+}
