@@ -46,8 +46,30 @@ esac
 
 echo "== $BOOK: the build ($(date +%H:%M:%S))"
 mkdir -p ~/Desktop/print-ready/primary-v2-look/s9-fix2-delivery
-bash $P/s6-pipeline.sh html v01 v02 v03 v04 v05 v06 v07
+WORK_DIR=~/Desktop/print-ready/${S6_WORK:-primary-v2-look/s9-$BOOK}
+KIT=dashboard/lib/document-wrapper/chibi-quest-styles.ts
+
+# The html stage reads the print kit from the working tree, and the Green role of the round runs its
+# mutant sweep on that file. The kit guard proves that the build used the committed kit, and the
+# build stops there when the kit is not the committed one.
+bash $P/s6-pipeline.sh html
+echo "html exit=$?"
+bash $P/s9-fix2-kit-check.sh "$WORK_DIR" || { echo "STOP: the build did not use the committed kit"; exit 1; }
+KIT_BLOB=$(git -C /home/daniebo/Desktop/Workbooks rev-parse HEAD:$KIT)
+echo "kit blob at the html stage $KIT_BLOB"
+
+bash $P/s6-pipeline.sh v01 v02 v03 v04 v05 v06 v07
 echo "pipeline exit=$?"
+
+# The manifest names the head of the build. The kit file must not change between the build and the
+# manifest, so that the manifest and the book hold one kit state.
+NOW_BLOB=$(git -C /home/daniebo/Desktop/Workbooks rev-parse HEAD:$KIT)
+if [ "$NOW_BLOB" != "$KIT_BLOB" ]; then
+  echo "STOP: the kit file changed between the build and the manifest ($KIT_BLOB then $NOW_BLOB)"
+  exit 1
+fi
+echo "the kit file is unchanged between the build and the manifest"
+
 heavy "export TMPDIR=$TMP_CHROME; cd $P && python3 -I -B make-s6-look.py"
 echo "look inputs exit=$?"
 
