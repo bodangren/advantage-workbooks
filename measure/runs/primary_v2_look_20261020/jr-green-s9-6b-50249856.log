@@ -1,0 +1,37 @@
+Green B, task S9.6 (Adventure 8.2), run_id 10818. Route claude-agent/sonnet#high.
+role_base_sha 50249856f84dc5ac59983f377d2d2925d5093810; phase_base_sha eec618ea9815510b2e292f2e5f3117a0301cc20a.
+Sanity: dashboard/__tests__/adventure-8.2-project.test.ts, 16 passed of 16.
+Brief: mid-green-s9-3-brief.md with the substitutions of the orchestrator (a8-2, CEFR A2, work folder primary-v2-look/s9-adventure-8.2).
+Driver table s6lib.py: the adventure-8.2 row exists (project adventure-8.2-a2, series Adventure, level 8.2, CEFR A2, QR key a8-2). No driver file changed.
+Tool of P20: the final tool of commit 7199bbfe0ebe1b5c99e0b9406a7b05cb82b290ab (D-S9-17); checks-s6.py has no change in the working tree.
+
+Stage list: filter -> html v01 v02 v03 v04 v05 v06 v07 -> kit guard -> look inputs -> manifest, checks, v09, qr -> v15, census, v06-v13 recheck, v12 live.
+The filter stage ran first (THAI_PROOF 0 Thai characters in 14 filtered files). One build run; no rebuild; no fault of the tools.
+
+Stage table (exit codes):
+  filter 0, html 0, v01 0, v02 0 (14 of 14 byte-equal to the committed project files), v03 0, v04 0 (PDF/X-1a:2001, 247 pages, "All checks pass"), v05 0, v06 0, v07 0 (28 of 28 commands; the 14 lessons convert and check).
+Gate table:
+  kit guard                      exit 0   kit guard: PASS (3 ToC rules, 1 rule with padding-bottom 17mm)
+  look inputs                    make-s6-look.py 0, make-s6-thai-input.py 0, s9-blank-table.py 0
+  manifest                       exit 0   (git_head d370dd88; the head moved later because of the parallel roles)
+  P1 to P21                      all exit 0; checks run 21, failures 0; RESULT PASS
+  P10                            14 of 14 chips, printed name Adventure 8.2, CEFR A2; workbook_title_divs 14, exact 14; pdf title has the book name (book and delivered)
+  P20                            14 of 14 same page, tool commit 7199bbfe; hero pages 8, 24, 39, 56, 72, 88, 103, 119, 135, 151, 167, 182, 197, 214 (paragraph 1 on the same page in 14 of 14)
+  P21                            toc_pages [2, 3], tracker_page 4, toc_entries 14 of 14, entries_per_toc_page [12, 2], target_equals_start_page 14 of 14, lesson_starts_found 14 (book and delivered file)
+  V09 page map                   exit 0; 247 pages; 13 steps found in 14 of 14 lessons; table in s9-adventure-8.2-page-map.tsv
+  V11 QR                         exit 0; lessons 1, 8, 14 on pages 8, 119, 214; payloads https://primary.reading-advantage.com/b/a8-2/{1,8,14} equal to article_url, book and delivered file
+  V12 live                       exit 0; 3 reads, each first GET 307 to /th/b/a8-2/<n>, second GET 200 with title Primary Advantage
+  V15                            exit 0; 0 prefaces; 14 keep containers; header_shares_page 14 of 14; RESULT PASS
+  V05 census                     exit 0; 1 non-ASCII non-Thai character (U+2022), also in the Quest 5 book; new characters 0
+  V06 re-check                   exit 0; 14 lesson files, each A4, 0 Type 3, 0 not embedded, Answer Key on the last page; 14 pdfx1a counterparts
+  V13                            digest equal True; failures 0
+Lesson ranges (book pages): 1:5-20, 2:21-36, 3:37-52, 4:53-68, 5:69-84, 6:85-100, 7:101-116, 8:117-131, 9:132-148, 10:149-163, 11:164-179, 12:180-194, 13:195-210, 14:211-226.
+ToC pages 2 and 3 (entries 12 and 2), tracker page 4, lessons from page 5, 247 pages.
+Delivered file: ~/Desktop/print-ready/Primary-Advantage-Adventure-8.2_PDFX-1a.pdf sha256 0545324e3668fb117284b8ee23cb4a785c6bdb3d88a2a6b98747b0ee82281340, 247 pages, held, no date.
+Held files before and after: unchanged (held-digests-before.txt, held-digests-after.txt; diff empty): Quest 5 b2f2f26d, Quest 6.1 e477f55d, Quest 6.2 8f806a32, Adventure 7.1 80ef41bb, Adventure 7.2 4fafce89, Adventure 8.1 b0131ee1.
+Pages over 35 percent blank: 79 of 247; worst page 3 (ToC page 2 of 2, two entries, 82.3 percent); worst lesson page 23 (Lesson 2) and page 166 (Lesson 11), both 62.5 percent. Also 13 pages of Spelling Practice are in the 79.
+Lessons whose start-page title wraps to two lines: 0 of 14. I read the text layer of the 14 start pages and one raster (page 37). The text layer drops the double letter "ll" in some start-page titles (Shall, Calls, Hall: pages 21, 37, 101); the raster of page 37 prints the title whole. This is a text-layer effect of the title font, not a print fault; body text is whole.
+Known notes: V15 prints paragraph1_page 0 for lessons 13 and 14 (a hyphen line break; V15 and P17 keep the old match by D-S9-15; P20 reads 14 of 14). The standalone lesson files of lessons 2 and 3 hold 17 pages; the book ranges of those lessons hold 16 pages. I did not check the reason; V06 passes for both files.
+Thai: the committed files hold 0 Thai characters (script count 0 over the gate records, the manifest, the page map, and this log).
+Faults: none. The brief of S9.3 omitted the filter stage; the orchestrator corrected it.
+No flip of a plan marker. No print order, no spend, no deploy, no database write.
