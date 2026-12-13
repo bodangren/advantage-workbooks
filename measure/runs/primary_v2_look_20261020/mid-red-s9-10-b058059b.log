@@ -1,0 +1,139 @@
+measure red log: primary_v2_look_20261020 phase S9 task S9.10 (Adventure 9.3 Red tests)
+run_id: 10830
+role: Red
+track: primary_v2_look_20261020
+phase: S9
+task: S9.10 (Adventure 9.3, Red part)
+role_base_sha: b058059b0b5cbbd6ac9b7871546fec7a8912fa7b
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+date: 2026-12-13
+test_files: dashboard/__tests__/adventure-9.3-project.test.ts
+helper (unchanged): dashboard/__tests__/helpers/book-project-rows.ts
+RED_TEST_COMMAND: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/adventure-9.3-project.test.ts
+TMPDIR: /home/daniebo/.cache/tmp
+Heavy wrapper: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash ~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+MEASURE_PHASE_BASE_SHA in every run: eec618ea9815510b2e292f2e5f3117a0301cc20a (the S9 base)
+
+== Thai rule ==
+The first command that touched a package was the filter script of this track
+(measure/runs/primary_v2_look_20261020/proof-s5/thai-filter.py, 0 Thai characters in the file).
+The filter ran on the 14 packages of content/primary/adventure-9.3 and printed:
+THAI_PROOF: 0 Thai characters in 14 filtered output files
+The filter drops every "th" key, every key that ends with "_th", every string with a character from
+U+0E00 to U+0E7F, and the part of a string after " | ". It writes the filtered copies under
+/tmp/opencode/thai-filtered-s9-10/ and prints no Thai text.
+The package meta read (14 packages of adventure-9.3: number, key, cefrLevel, raLevel) holds 0 Thai
+characters. It was read from the filtered copies only.
+The 14 packages hold meta.number 1 to 14 with no gap, meta.key a9-3/1 to a9-3/14, meta.cefrLevel A2+
+(one value, 14 of 14), meta.raLevel 9 (no dot).
+No raw package file and no raw project.json was opened, and every package meta read went through the filter.
+The new test file, the helper and this log hold 0 Thai characters.
+The Red run output, the lint output, the tsc output and the scratch proof output each hold 0 Thai characters.
+
+== The file ==
+dashboard/__tests__/adventure-9.3-project.test.ts: the table row 10 values of test-strategy.md only
+(package folder adventure-9.3, project folder adventure-9.3-a2, seriesName Adventure, levelNumber 9.3 as a
+string, cefrLevel A2+, printed name Adventure 9.3, QR key a9-3, PRINT_BOOKS key adventure-9.3, 14 lessons,
+the test file, the Red log). The file holds no row: it calls describeBookProject.
+The helper needed no change. Its BookConfig holds all 11 values of the book.
+No other test file changed. No product file, no registry line, no project folder, and no helper edit was made
+by this role. primary/adventure-9.3-a2/ does not exist at this commit.
+The CEFR text was read from the packages, not taken from the table: all 14 packages hold A2+.
+
+== The Red run (the RED_TEST_COMMAND, through the heavy wrapper, in the repository) ==
+Repository at role_base b058059b plus the new test file and this log, TMPDIR=/home/daniebo/.cache/tmp,
+MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a.
+
+Run 1 (with this log present): exit code 1; Test Files 1 failed (1); Tests 12 failed | 4 passed (16); Skipped 0.
+Run 2 (the recorded run, output checked for the row names): exit code 1; Tests 12 failed | 4 passed (16);
+Skipped 0.
+Failing RED rows: S9-R01, S9-R02, S9-R03, S9-R04, S9-R05, S9-R06, S9-R07, S9-R08, S9-R09, S9-R13, S9-R14, S9-R16
+Passing PIN rows: S9-R10, S9-R11, S9-R12, S9-R15
+The count equals the count that the S9 part states: 12 failed and 4 passed, 0 skipped.
+Expected reason of each failure: the project folder primary/adventure-9.3-a2 does not exist yet (R01, R03, R04,
+R07, R09, R16); lib/filesystem throws "Project 'adventure-9.3-a2' not found in primary/ or secondary/"
+(R02, R05, R06, R08, R14); PRINT_BOOKS has no 'adventure-9.3' key yet (R13). No row failed for a defect of the
+test file. No row is bent and no row was tightened: the behavior is missing, not the contract.
+
+== Row to test map ==
+S9-R01 project folder and project.json exist, the file is an object
+S9-R02 listLessons gives 14 files in lesson order, each file name starts with its number
+S9-R03 project.json holds exactly the 5 keys with the table values, and the packages agree
+S9-R04 projectLook and bookLook give chibi-quest
+S9-R05 every lesson file holds its own article address (book key a9-3)
+S9-R06 every package holds its number and key, the project lesson number matches, stableLessonUrl agrees
+S9-R07 every lesson parses with WorkbookLessonSchema and holds article_url, project.json matches ProjectMetadata
+S9-R08 the built lesson equals the committed lesson file byte for byte (SHA-256)
+S9-R09 the printed name is exactly Adventure 9.3, and bookLessons gives name, level, look, and 14 lessons
+S9-R10 the 6 old project folders are unchanged, no path outside the 6 old and the 10 S9 folders, other S9 folders are added only
+S9-R11 the print kit is unchanged from the S6 close (ca3c598b) except the badge and table of contents rules
+S9-R12 the test file, the helper, and this log hold 0 Thai characters (3 files found)
+S9-R13 PRINT_BOOKS holds adventure-9.3 with project only, the 6 old entries stay, no unknown key, every S9 key has a folder
+S9-R14 every media address of the 14 lesson files resolves under content/primary (the file route root)
+S9-R15 the helper stays pinned (at most 3 commits, no uncommitted edit)
+S9-R16 getPrefaceBySeries returns null for the project values
+
+== Lint and type check (through the heavy wrapper) ==
+PROJECT_LINT: cd dashboard && npx eslint __tests__/adventure-9.3-project.test.ts
+  -> exit 0, 0 output lines
+npx tsc --noEmit -> exit 0, 0 output lines
+
+== Scratch correct-build proof (outside the repository, deleted) ==
+Method: a sparse working copy (`git clone --shared --no-checkout`, then `git sparse-checkout set primary
+dashboard content/primary/adventure-9.3 measure`) at /home/daniebo/.cache/tmp/s9-10-proof, with
+dashboard/node_modules linked to the repository. The copy is at aaaf64a3 (role_base b058059b plus the marker
+commit) plus the new test file and this log.
+It held primary/adventure-9.3-a2/project.json (the 5 keys seriesName Adventure, levelNumber 9.3 as a string,
+cefrLevel A2+, type primary, look chibi-quest), the 14 lesson files built with
+`npx tsx scripts/build-workbook-json.ts <package> --media-base '/api/files?root=content&path=' --out <file>`
+(14 of 14 exit 0), and the one PRINT_BOOKS line `'adventure-9.3': { project: 'adventure-9.3-a2' },`.
+The lesson titles used for the file names came from the filtered packages only.
+Result: Tests 16 passed (16), exit 0.
+The copy was swept by the mutants below, then the full file was run once more on the restored copy:
+Tests 16 passed (16), exit 0. The copy was deleted after the sweep.
+
+== Mutant sweep (the short set of the S9 part, in the same scratch copy) ==
+The short set of the S9 part (the 8 books that repeat the pattern): M2, M6, M9, M10, M12, M13, M14, M31,
+M38 (one run, the preface loader), M43. Each run named one row with `-t`; the whole sweep ran inside one
+heavy wrapper.
+M2 delete the lesson 05 file -> S9-R02 exit 1, 1 failed | 15 skipped
+M6 levelNumber as a number -> S9-R03 exit 1, 1 failed | 15 skipped
+M9 one article_url to /b/a9-3/15 -> S9-R05 exit 1, 1 failed | 15 skipped
+M10 one package meta.key to a9-3/9 -> S9-R06 exit 1, 1 failed | 15 skipped
+M12 one word changed in lesson 01 -> S9-R08 exit 1, 1 failed | 15 skipped
+M13 seriesName Adventure 9.3 -> S9-R09 exit 1, 1 failed | 15 skipped
+M14 one key added to primary/quest-4-a1/project.json -> S9-R10 exit 1, 1 failed | 15 skipped
+M31 register adventure-9.3 with no project folder -> S9-R13 exit 1, 1 failed | 15 skipped
+M38 one line added to dashboard/lib/preface-loader.ts -> S9-R11 exit 1, 1 failed | 15 skipped
+M43 levelNumber set to the package raLevel (9) -> S9-R09 exit 1, 1 failed | 15 skipped
+10 of 10 mutants fail their named row with exit 1. Every mutation was restored from a backup copy, and the
+final full run of the file on the restored copy passed 16 of 16. The git status lines of the copy after the
+last restore read 4 lines (the registry line, the test file, this log, and the new project folder).
+The recorded M44 observation of the S9.4 Red (a later edit of an earlier S9 book is invisible to R10 (c)) also
+applies to this book and is not repeated here.
+
+== Handoff to Green A ==
+Green A adds primary/adventure-9.3-a2/ (project.json with the 5 keys seriesName Adventure, levelNumber 9.3 as
+a string, cefrLevel A2+, type primary, look chibi-quest; the 14 lesson files built from the 14 packages with
+build-workbook-json.ts) and the one registry line 'adventure-9.3': { project: 'adventure-9.3-a2' } in
+dashboard/lib/print/book-lessons.ts. Then the 16 rows of this file pass. Green B builds the book and runs the
+gates S9-V01 to S9-V09 and S9-V11 to S9-V15. The look judge (S9-V10) follows. The delivery file stays held,
+no date.
+
+MEASURE_AGENT_RESULT
+run_id: 10830
+role: red
+track: primary_v2_look_20261020
+phase: S9
+task: S9.10 (Adventure 9.3)
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: b058059b0b5cbbd6ac9b7871546fec7a8912fa7b
+test_command: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/adventure-9.3-project.test.ts
+test_exit: 1
+tests: 12 failed, 4 passed, 0 skipped (16)
+red_rows: S9-R01, S9-R02, S9-R03, S9-R04, S9-R05, S9-R06, S9-R07, S9-R08, S9-R09, S9-R13, S9-R14, S9-R16
+pin_rows: S9-R10, S9-R11, S9-R12, S9-R15
+lint_exit: 0
+tsc_exit: 0
+files: dashboard/__tests__/adventure-9.3-project.test.ts, measure/runs/primary_v2_look_20261020/mid-red-s9-10-b058059b.log
+remaining_failures: the RED rows above, until the Green of Adventure 9.3 adds primary/adventure-9.3-a2 and the PRINT_BOOKS line
