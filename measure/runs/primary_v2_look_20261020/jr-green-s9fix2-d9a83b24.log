@@ -1,0 +1,141 @@
+Green run, task S9.F2.2, phase S9 fix round 2, track primary_v2_look_20261020
+Role base: 82d3365188a2578863e48d3515e9c49a4cc13e02 (git rev-parse HEAD at start; it was 82d33651)
+Phase base: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Fix round base (fix2_base_sha): 5b542b17 (the strategy commit; immutable)
+Date: 2026-12-13
+Run id: s9fix2-d9a83b24
+Status: PASS. The Green gate, the lint gate, the type gate, and the full suite exit 0. Every mutant
+M52 to M64 exits 1 on its named row. The tree holds no leftover mutant edit.
+No Thai character sits in this file or in any command output of this run. Every value below is a
+count, a path, a SHA, or an exit code.
+
+== Wrapper and temp rules ==
+Every gate command and every mutant run went through the heavy-run wrapper, one wrapper for one
+command, never nested:
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+TMPDIR was /home/daniebo/.cache/tmp for every command. No Ghostscript command ran in this role.
+
+== Thai rule ==
+My model family is not Claude. Every file I wrote and every output I read holds 0 Thai characters
+(class U+0E00 to U+0E7F). I read no package text and no book text raw. The test file reads three
+English meta fields and stops on a Thai character. A script counted 0 Thai characters in the
+edited kit file before the commit.
+
+== Delivery rule ==
+No print order, no spend, no deploy, no database write, and no dated line. I ran no build in this
+role. The rebuild role owns the build. Every delivery file stays held, with no date.
+
+== Red rerun before the edit ==
+Command: set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/chibi-quest-toc-fit.test.ts
+Exit code 1. Test files: 1 failed (1). Tests: 11 failed, 7 passed, 0 skipped, 18 total.
+Failing rows: R19, R20, R21, six R22 cases (quest-6.2, adventure-7.1, adventure-8.2,
+adventure-8.3, adventure-9.1, adventure-9.2), and the two R23 cases.
+This equals the Red run at the Red base (F2-G1: 11 failed, 7 passed, 0 skipped).
+
+== The exact change (one product file) ==
+File: dashboard/lib/document-wrapper/chibi-quest-styles.ts
+The block sits right after the rule .look-chibi-quest h2.section-header. The four added lines:
+
++/* The table of contents is paged before the lesson style sheet joins the document: pin the values that sheet sets later, and keep a guard for page numbers that grow. */
++.look-chibi-quest .section-toc { line-height: 1.65; }
++.look-chibi-quest .section-toc h2.section-header { margin-top: 0; margin-bottom: 16px; }
++.look-chibi-quest .section-toc ul.toc-list { margin: 0; padding-bottom: 17mm; }
+
+The comment is one line. It holds no banned word of chibi-quest-kit.test.ts (gradient, opacity,
+dotted, dashed, transparent, shadow) and no Thai character. The badge lines of fix round 1 are not
+touched. No template, no other kit file, and no classic rule is touched.
+
+== Gate F2-G2: the four gate commands ==
+1. GREEN_TEST_COMMAND
+   Command: set -o pipefail; cd dashboard && CI=true npx vitest run
+   __tests__/chibi-quest-toc-fit.test.ts __tests__/chibi-quest-badge-fit.test.ts
+   __tests__/quest-6.1-project.test.ts __tests__/quest-6.2-project.test.ts
+   __tests__/quest-5-project.test.ts __tests__/chibi-quest-kit.test.ts
+   __tests__/chibi-quest-print-sizes.test.ts
+   __tests__/chibi-quest-print-floor.adversarial.test.ts
+   __tests__/chibi-quest-picture-keep.test.ts __tests__/chibi-quest-page-flow.test.ts
+   Exit code 0. Test files: 10 passed (10). Tests: 98 passed (98), 0 failed, 0 skipped.
+2. PROJECT_LINT
+   Command: set -o pipefail; cd dashboard && npx eslint
+   lib/document-wrapper/chibi-quest-styles.ts __tests__/chibi-quest-toc-fit.test.ts
+   __tests__/helpers/book-project-rows.ts --no-error-on-unmatched-pattern
+   Exit code 0. No finding.
+3. PROJECT_CHECKS
+   Command: set -o pipefail; cd dashboard && npx tsc --noEmit
+   Exit code 0. No error.
+4. PROJECT_TESTS
+   Command: set -o pipefail; cd dashboard && MEASURE_PHASE_BASE_SHA=d23171ba CI=true npx vitest
+   run --exclude __tests__/storytime-unit2-sound-stage.test.ts
+   Exit code 0. One run of the full suite. Test files: 274 passed (274). Tests: 4859 passed
+   (4859), 0 failed, 0 skipped. The recorded earlier failures (constants.test.ts and the two
+   origins-thai-support.test.ts cases) did not fail in this run.
+
+The kit commit: d9a83b24. It holds dashboard/lib/document-wrapper/chibi-quest-styles.ts alone, 4
+insertions. It names the subject
+measure(green): phase S9 fix round 2 the table of contents pins and guard (track_id: primary_v2_look_20261020).
+
+== Gate F2-G3: the mutants M52 to M64 ==
+For each mutant: apply it, run the RED_TEST_COMMAND of the strategy
+(set -o pipefail; cd dashboard && CI=true npx vitest run __tests__/chibi-quest-toc-fit.test.ts),
+record the exit code and the failing rows, restore the file at once, and check the path.
+Each line: mutant, exit code, tests, failing rows, restore state.
+
+M52: exit 1; tests 10 failed, 8 passed (18); row R19 and 9 R22 cases (quest-6.2, adventure-7.1, adventure-7.2, adventure-8.1, adventure-8.2, adventure-8.3, adventure-9.1, adventure-9.2, adventure-9.3); restored.
+M53: exit 1; tests 4 failed, 14 passed (18); row R19, R22 quest-5, R23 quest-5, R23 quest-6.1; restored.
+M54: exit 1; tests 3 failed, 15 passed (18); row R19, R23 quest-5, R23 quest-6.1; restored (primary_template.html).
+M55: exit 1; tests 4 failed, 14 passed (18); row R20, R22 quest-6.1, R23 quest-5, R23 quest-6.1; restored.
+M56: exit 1; tests 3 failed, 15 passed (18); row R20, R23 quest-5, R23 quest-6.1; restored.
+M57: exit 1; tests 4 failed, 14 passed (18); row R20, R22 quest-6.1, R23 quest-5, R23 quest-6.1; restored.
+M58: exit 1; tests 2 failed, 16 passed (18); row R21, R22 adventure-8.3; restored.
+M59: exit 1; tests 2 failed, 16 passed (18); row R21, R22 adventure-8.3; restored.
+M60: exit 1; tests 4 failed, 14 passed (18); row R21, R22 quest-5, R23 quest-5, R23 quest-6.1; restored.
+M61: exit 1; tests 9 failed, 9 passed (18); row R19, R20, R21 and six R22 cases (quest-6.2, adventure-7.1, adventure-8.2, adventure-8.3, adventure-9.1, adventure-9.2); restored.
+M62: exit 1; tests 3 failed, 15 passed (18); row R23 quest-5, R23 quest-6.1, R22 adventure-8.3; restored.
+M63: exit 1; tests 2 failed, 16 passed (18); row R24, R22 quest-6.1; restored (styles.ts).
+M64: exit 1; tests 1 failed, 17 passed (18); row R24; restored (styles.ts).
+
+Every mutant fails the row that the strategy names. M54, M63, and M64 edit a file outside the
+product change, and each such file was restored at once.
+
+== Restore proof ==
+After every mutant, git diff --name-only -- <mutated path> printed nothing, so the restore check
+read "restored".
+At the end of the run:
+git diff --stat -- dashboard/lib/document-wrapper/chibi-quest-styles.ts
+  dashboard/templates/primary_template.html dashboard/lib/document-wrapper/styles.ts
+printed no diff line.
+git status --short for the three paths printed 0 lines.
+No mutant edit stays in the tree.
+
+== The test file cleanup left in the working tree ==
+dashboard/__tests__/chibi-quest-toc-fit.test.ts holds an uncommitted change in the working tree.
+The change adds an afterEach hook that removes the temp folder of each render (22 renders leave
+about 35 MB of PDF files per run, and the 13 mutant runs filled the temp folder). No assertion, no
+expected value, and no row of the file changes.
+The change is not part of my commit. My kit commit d9a83b24 stages one path only:
+dashboard/lib/document-wrapper/chibi-quest-styles.ts. I did not revert the change and I did not
+commit it. The orchestrator hands it to the Red lane, which owns the test file.
+The working tree also holds the untracked and modified files of other roles. I staged none of them.
+
+== What the run does not do ==
+No build, no page image, no PDF check, and no look judge ran in this role. Gate F2-G4 (the P21
+control) and gates F2-G5 to F2-G9 belong to the rebuild role.
+
+MEASURE_AGENT_RESULT
+role: measure-green
+run_id: s9fix2-d9a83b24
+status: pass
+track: primary_v2_look_20261020
+phase: ## Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea], fix round 2
+task: S9.F2.2 (Green)
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: 82d3365188a2578863e48d3515e9c49a4cc13e02
+fix2_base_sha: 5b542b17
+head: d9a83b24 (the kit commit)
+tests_run: Red rerun exit 1 (11 failed, 7 passed, 0 skipped, 18 total); GREEN_TEST_COMMAND exit 0 (10 files, 98 passed); PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; PROJECT_TESTS exit 0 (274 files, 4859 passed, one run); the 13 mutants M52 to M64 each exit 1 on the named row
+files_changed: dashboard/lib/document-wrapper/chibi-quest-styles.ts (four added lines: the one-line comment and the three pin rules with the 17 mm guard; commit d9a83b24)
+plan_updates: none by this role. Task S9.F2.2 stays [~]. The orchestrator flips it with d9a83b24 (the brief gives this role one product file and the run log only).
+known_failures: none in this overlay. The full suite passed 274 files and 4859 tests. The recorded earlier failures did not fail in this run.
+handoff: Next is the rebuild role (Green B): the second rebuild of Quest 6.2, Quest 6.1, and Quest 5; gates F2-G4 (the P21 control on the held files), F2-G5 (the rebuild, checks run 21, failures 0, P21 14 of 14), F2-G6 (the Quest 5 and Quest 6.1 page images), F2-G7 (the Quest 6.2 page text against the round 1 copy), F2-G8 (the look judge on the rebuilt Quest 6.2), and F2-G9 (the manifests, files held, no date). The look judge runs once after that rebuild. Review A covers rounds 1 and 2 together. The orchestrator sends the kit commit ids of round 1 (160dc453) and round 2 (d9a83b24) to the monorepo session through the PM. dashboard/__tests__/chibi-quest-toc-fit.test.ts holds an uncommitted cleanup change that belongs to the Red lane. Facts changed: none for the company.
+END_MEASURE_AGENT_RESULT
