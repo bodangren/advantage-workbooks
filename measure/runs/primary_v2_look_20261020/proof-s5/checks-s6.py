@@ -1,11 +1,11 @@
-"""The S5 proof checks P1 to P20 at book scale (track primary_v2_look_20261020, Phase S6).
+"""The S5 proof checks P1 to P21 at book scale (track primary_v2_look_20261020, Phase S6).
 
 This is the S6 mode of the S5 driver `checks.py`. It loads that driver for the page-reading
-functions and keeps the check names P1 to P20. The scale changes follow test-strategy.md,
-part Phase S6, table "The S5 checks P1 to P20 at book scale": the book PDF replaces the two
-proof PDFs, and each lesson check runs once for each of the 14 lessons on the page range of
-that lesson. The driver prints counts, file names, and English step names only. It prints no
-Thai text.
+functions and keeps the check names P1 to P21. The scale changes follow test-strategy.md,
+part Phase S6, table "The S5 checks P1 to P20 at book scale" (P21 was added by the S9 fix
+round 2): the book PDF replaces the two proof PDFs, and each lesson check runs once for each
+of the 14 lessons on the page range of that lesson. The driver prints counts, file names, and
+English step names only. It prints no Thai text.
 
 Usage: python3 -I -B checks-s6.py --check P1 ... | --assemble | --v09 | --qr
 """
@@ -569,7 +569,62 @@ def check_p20():
     return ok, lines
 
 
-CHECKS = {f'P{i}': globals()[f'check_p{i}'] for i in range(1, 21)}
+TOC_ENTRY = re.compile(r'^\s*Lesson (\d+):.*?\s(\d{1,3})\s*$')
+
+
+def layout_pages(pdf):
+    """The text of every page of a PDF, as one list (page 1 is index 0), with the layout kept."""
+    out = subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True).stdout
+    pages = S5.page_count(pdf)
+    return out.split('\f')[:pages]
+
+
+def toc_reading(pdf, label):
+    """The table of contents of one PDF: the tracker page, the ToC pages, the entries, and the lesson start pages.
+
+    The table of contents pages run from page 2 to the page before the tracker page. Each entry is
+    a line of the `pdftotext -layout` text that starts with `Lesson n:` and ends with a page number.
+    The pass needs a tracker page, at least one ToC page, the entry numbers 1 to 14 once each in
+    order, and every printed page number equal to the start page of that lesson in the same PDF.
+    """
+    texts = L.page_texts(pdf)
+    layout = layout_pages(pdf)
+    tracker = next((page for page, text in enumerate(texts, 1)
+                    if next((ln for ln in text.splitlines() if ln.strip()), '').strip() == 'My Reading Journey'), 0)
+    toc_pages = list(range(2, tracker)) if tracker else []
+    entries = []
+    per_page = []
+    for page in toc_pages:
+        count = 0
+        for line in layout[page - 1].splitlines():
+            match = TOC_ENTRY.match(line)
+            if match:
+                entries.append((int(match.group(1)), int(match.group(2))))
+                count += 1
+        per_page.append(count)
+    starts = {number: a for number, (a, b) in L.lesson_ranges(texts).items()}
+    numbers = [number for number, _ in entries]
+    wanted = list(range(1, L.LESSON_COUNT + 1))
+    matched = sum(1 for number, target in entries if starts.get(number) == target)
+    ok = bool(tracker) and bool(toc_pages) and numbers == wanted and matched == L.LESSON_COUNT
+    line = (f'P21 {label}: toc_pages {toc_pages}, tracker_page {tracker}, toc_entries {len(entries)} of {L.LESSON_COUNT}, '
+            f'entries_per_toc_page {per_page}, target_equals_start_page {matched} of {L.LESSON_COUNT}, '
+            f'lesson_starts_found {len(starts)}')
+    return ok, line
+
+
+def check_p21():
+    """P21: the table of contents prints one line per lesson, and each line prints the start page of that lesson."""
+    lines = []
+    ok = True
+    for label, pdf in (('book', L.BOOK), ('delivered', L.DELIV)):
+        one, line = toc_reading(pdf, label)
+        lines.append(line)
+        ok = ok and one
+    return ok, lines
+
+
+CHECKS = {f'P{i}': globals()[f'check_p{i}'] for i in range(1, 22)}
 
 
 def result_path(name):
@@ -579,7 +634,7 @@ def result_path(name):
 
 def assemble():
     """Writes the check record with the exit code of every check."""
-    lines = ['S6 proof checks at book scale (the S5 checks P1 to P20)', f'book {L.BOOK}', f'delivered {L.DELIV}', '']
+    lines = ['S6 proof checks at book scale (the S5 checks P1 to P21)', f'book {L.BOOK}', f'delivered {L.DELIV}', '']
     failures = 0
     for name in sorted(CHECKS, key=lambda item: int(item[1:])):
         path = result_path(name)
