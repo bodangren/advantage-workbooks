@@ -1,0 +1,167 @@
+# Review log: the content review of lessons 8 to 14 of the Science P4 Book 1 card
+
+track: science_p4_book1_20261213
+phase: Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout [phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97]
+task: The content review of lessons 8 to 14
+role: review-b (Route: Claude, an independent content review role)
+run_id: 11066
+route: claude-agent/sonnet#xhigh
+role_base_sha: e0f7bd558b32c0436314ef979d6a2b222d0d9563
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+audited_head: e0f7bd558b32c0436314ef979d6a2b222d0d9563
+audited_head_current: no (HEAD moved through commits of the parallel Math card; 0 Science track, run or product paths differ between the audited head and HEAD)
+round: 1
+contract_applicability: not_applicable (the task reviews packages and PDFs and adds no endpoint, route, error response or user interface file)
+no_package_edited: yes
+no_product_file_edited: yes
+no_plan_or_spec_edited: yes
+log_holds: labels, counts, hashes, lesson numbers, step names and item numbers only (no id, no lesson text, no Thai)
+
+## Verdict
+
+verdict: pass
+blocking_found: lesson 8: 0, lesson 9: 0, lesson 10: 0, lesson 11: 0, lesson 12: 0, lesson 13: 0, lesson 14: 0
+blocking_open: 0
+look_blocking_found: 0 in all 7 lessons
+look_blocking_open: 0
+cause_of_blocking_findings: none
+phase_e_needed: no (no finding has cause product)
+nonblocking_findings: 13 (N16 to N28)
+retry_recommendation: none (the content fix round records blocking_found 0 and no package change)
+
+## Step 1. The inputs
+
+audited_head_check: git rev-parse HEAD printed the role base at the start. HEAD moved later through Math card commits, and the Science paths stayed equal.
+packages_read: 7 (s08 to s14, real packages, outside the repository)
+indicator_rows_read: 7 (rows 2.1, 2.2, 2.3 and 3.1 of grade 4, from the release folder)
+pdfs_read: 7
+pages_read: 74 (10, 11, 11, 10, 10, 11, 11)
+page_images: ~/.cache/sci-g4-look/lesson-08 to lesson-14 (outside the repository)
+pdf_sha256_equals_lesson_log: yes for 7 of 7
+pages_equal_pdfinfo: yes for 7 of 7
+look_pdf_sha_current: yes for 7 of 7 (FRESH_VERDICT)
+reviewer_independent: yes (reviewer_run_id 11066 differs from the lesson run ids 11054, 11055, 11056, 11058, 11061, 11063 and 11065; INDEPENDENT_VERDICT)
+
+## Step 2. The content checks, by lesson
+
+| Check | L8 | L9 | L10 | L11 | L12 | L13 | L14 |
+|---|---|---|---|---|---|---|---|
+| Science inside the row, and correct for a grade 4 pupil | ok | ok | ok | ok | ok | ok | ok |
+| Answer references right and consistent with the text | ok | ok | ok | ok | ok | ok | ok |
+| answers_reviewed equals answer_items | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 |
+| Materials safe for school, one safety line on step 5 | ok | ok | ok | ok | ok | ok | ok |
+| Counts in steps 8 and 10 name a set in the text | ok | ok | ok | ok | ok | ok | ok |
+| Sentences 12 tokens or fewer, choices 6 | ok | ok | ok | ok | ok | ok | ok |
+| Instructions 10 tokens or fewer (per sentence) | ok | ok (N22) | ok | ok | ok | ok | ok |
+| Every th hint holds 2 to 8 tokens | ok | ok | ok | ok | ok | ok | ok |
+| Thai characters in the package | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Three pictures, none on step 4, no file key | ok | ok | ok | ok | ok | ok | ok |
+| Tags exist in the snapshot and in the release | ok | ok | ok | ok | ok | ok | ok |
+| Tags fit their steps | ok | ok | ok | ok | ok | ok | ok |
+
+## Step 3. The blocking findings
+
+None. The blocking set of spec.md section (f) holds no open item in lessons 8 to 14: no wrong answer reference, no false statement, no statement outside the row, no step that pupils cannot do, no unsafe activity, no Thai in a file, no tag that does not fit its step, and no blocking look finding.
+
+## Step 4. The derived-link convention ruling (spec.md line 127)
+
+question: lessons 5 and 6 counted a derived edge as a link and tagged the process term. Lessons 8, 10, 12, 13 and 14 counted the same kind of edge as not real and tagged no term. Which convention does the release support?
+edge_kind_in_release: type supports, derived true, review status draft, confidence medium, basis the lead-verb rule
+reviewed_process_term_links_in_release: 0 (the release holds no reviewed edge from a process term to an indicator; the contains edges of the term group are reviewed, but they join the group to its terms)
+lessons_with_a_draft_edge: 1 to 6, 8, 10, 12, 13, 14
+lessons_without_an_edge: 7, 9, 11
+tags_outside_the_release_in_lessons_8_to_14: 0
+tags_missing_from_the_snapshot_in_lessons_8_to_14: 0
+ruling: Neither convention is a wrong output. A tag on an existing draft edge invents no link. An omitted tag loses no reviewed fact. The release requires neither. The wrong case is a tag with no edge at all, which was F1 of round 1 and is fixed. So no package of lessons 8 to 14 carries a tag that the release does not support, and no package lacks a tag that the release supports for a reviewed link.
+cause_if_blocking: not applicable (the finding is non-blocking, N16)
+recommendation: decide one rule for the whole book at the closeout, with the Mastery graph owner; default keep the packages as written. Both possible edits touch tags only and print nothing.
+
+## Step 5. The look check
+
+look_check_files: look-check-lesson-8.md to look-check-lesson-14.md
+blocking_look_findings: 0
+rule_9: not applicable (all 7 files)
+rule_10: not applicable (all 7 files)
+rule_15_tight_write_area: none
+css_unchanged_since_track_base: yes (0 Science product files differ)
+text_layer_right_edge_max_pt: 538.3 (the content box ends at 538.6)
+look_notes_open: lesson 8: 6, lesson 9: 9, lesson 10: 8, lesson 11: 7, lesson 12: 7, lesson 13: 9, lesson 14: 8 (54 in total)
+layout_points_read_and_judged_by_the_rules: the split of the 4 write rows of step 4, the short page 5 of five lessons, the markers and headings at the foot of a page, the missing write area of step 10, the short last page, and the pages above 80 body words are notes, as in the first review. None is a blocking finding.
+
+## Step 6. The non-blocking findings (for measure/tech-debt.md)
+
+The full text of each item sits in `review-content-p3.json`, key `nonblocking_findings`.
+
+- N16, lessons 8, 10, 12, 13 and 14, all steps: the two tag conventions (the ruling is in step 4).
+- N17, lessons 8 to 14, step 9: the definitions print in the order of the words, so a pupil matches by position. N1 repeats and the book holds the pattern in 14 of 14 lessons.
+- N18, lessons 8 to 14, step 11: the non-standard stem frame repeats. The book holds it in 11 of 14 lessons.
+- N19, lessons 8 to 14: one passive (lesson 13, step 9, definition 7), fixed phrases in lesson 14 (7 printed fields) and phrasal verbs elsewhere. The language audit has no detector.
+- N20, lessons 9 to 11: the verb to weigh for a mass reading in lesson 9 against weight as a force in lessons 10 and 11.
+- N21, lesson 9, steps 5 and 6: balance resolution, container sizes and 6 table rows for 8 or 9 readings.
+- N22, lesson 9, step 5, item 7: 11 tokens as one instruction; the audit counts each sentence.
+- N23, lessons 12 to 14, step 8: the model answer does not follow the frame wording.
+- N24, lessons 8 and 9, step 12, prompt 3: a drawing task on an abstract key word.
+- N25, lesson 14, steps 2, 6 and 9: part of speech of a key word, the definition of two direction words and the sky side column.
+- N26, lessons 8, 9, 12 and 13: three wordings of one definition and a homonym in neighbouring lessons.
+- N27, lesson 10, step 9, fill item 4: a distractor that fits in a loose reading.
+- N28, lessons 8 to 14: the renderer flow notes of the 7 look check files (the same class as N15).
+
+## Step 7. The independent checks that this role ran
+
+shape_audit_expected_last_14: exit 0, packages_found 14, file_set_complete yes, file_lesson_numbers_equal yes, model_answers_ok yes, every other label 0
+shape_audit_removed_last_file_control: scratch copy of the real folder with s14.json removed, expected-last 14: file_set_complete no, exit 1 (the check is not vacuous on a missing deliverable)
+shape_audit_renamed_file_control: scratch copy with one file renamed: file_set_complete no, file_lesson_numbers_equal no, exit 1
+scratch_copy_removed: yes
+language_audit: exit 0, sentences_over_limit 0, imperatives_over_limit 0, choices_over_limit 0
+duplicate_audit: exit 0, duplicate_whole_values 0, duplicate_sentence_runs_4plus 0, duplicate_titles 0, fixed_frames_listed 1 (step 4, count 14)
+package_check_s01_to_s14: exit 0, steps 12, unknown_ids 0, thai_chars 0, fails 0, warns 0; slots for lessons 8 to 14: 87, 89, 87, 87, 87, 87, 88
+indicator_order: ok for lessons 1 to 14, indicator_order_result pass
+script_pins_equal: yes (7 of 7 equal the Phase 2 verification pins)
+cross_lesson_repeats: 14 distinct lesson titles; 14 distinct indicators in the order of the order file; the same 12-step shape in 14 of 14; the step 4 frame is the only shared frame (count 14); picture roles are the same in 14 of 14 (opener on step 1, article on step 3, investigation on step 5); the table headings, safety lines and captions of lessons 8 to 14 share no whole value of 4 tokens or more with an earlier lesson; the only shared 5-token runs outside the step 4 frame are short repeats in forge briefs and prompts
+independent_sentence_check: 0 sentences over 12 tokens, 0 choices over 6 tokens in lessons 8 to 14
+independent_hint_check: 0 hints outside 2 to 8 tokens (range 3 to 8)
+independent_answer_check: all step 7 answer ids exist among 3 options, all fill words are in the word banks, the models of steps 8, 10 and 11 agree with the text and the numbers; the counts named in the models name a set in the materials or the question
+printable_slots_equal_th_markers: yes for 7 of 7 (82, 84, 82, 82, 82, 82, 83)
+key_headings_in_pdfs: 0
+model_answers_of_steps_8_and_10_printed_whole: 0
+thai_in_pdf_text: 0
+node_ids_in_pdf_text: 0
+handoff_thai_guard: pass (30 files, 0 with a Thai code point; the controls print 417 and 1)
+
+## Step 8. The guards before the commit
+
+staging_blocked: yes (the shell permission of this role denied `git add`, also for one single path, so the 9 files are not staged and no commit exists; the guards ran in the working-tree form `git grep --no-index` over the 9 explicit paths; the brief forbids a workaround)
+head_at_end: 97c9d915ab0396b74aa3319d61de3bae247dd7e0 (the Math card moved HEAD; 0 Science track, run or product paths differ from the role base)
+thai_grep_exit: 1 with no output (control on the primary template prints a count of 1)
+release_leak_clause_1_exit: 1 with no output
+release_leak_clause_2_node_id_exit: 1 with no output (control on the archived P3 lesson 1 spec prints a count of 6)
+track_files: 41 (above 0)
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+oneword_matches_rewritten: 0
+whole_matches_rewritten: 3 (two phrases of the findings N20 and N21 and one column name in N25; each rewritten, then the scan ran again with 0 hits)
+staged_paths_outside_task: 0 (nothing is staged)
+no_push_of_real_data: yes
+scratch_copy_removed: yes (the scratch copy of the real package folder for the file set controls was removed; the page images sit in ~/.cache/sci-g4-look)
+publication_task_open: yes
+
+## Notes
+
+- This role edited no package, product file, test, script, plan or spec. It wrote only the 9 files of this task.
+- The look verdict of lessons 8 to 14 is pass.
+- Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+run_id: 11066
+role: review-b
+status: pass
+track: science_p4_book1_20261213
+phase: Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout [phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97]
+commits: none (the shell permission denied `git add`; the 9 files wait untracked in the working tree for the orchestrator to commit and push)
+tests_run: independent checks: PACKAGE_CHECK s01 to s14 pass (0 fails, 0 warns); INDICATOR_ORDER pass; SHAPE_AUDIT (expected-last 14), LANGUAGE_AUDIT, DUPLICATE_AUDIT exit 0; SHAPE_AUDIT removed-last-file and renamed-file controls fail as expected; 74 pages read with the 11 blocking and 5 note rules, 0 blocking look findings; 0 blocking content findings
+files: measure/runs/science_p4_book1_20261213/look-check-lesson-8.md to look-check-lesson-14.md, review-content-p3.json, review-content-p3.log
+plan_updates: none (the orchestrator edits plan.md)
+known_failures: none blocking; 13 non-blocking findings N16 to N28 go to measure/tech-debt.md; no commit was made because `git add` was denied
+handoff: Orchestrator: (1) commit and push the 9 files with explicit paths and the message "measure(review): the content review of lessons 8 to 14 of the Science P4 card (track_id: science_p4_book1_20261213)"; commit with `git commit -m <msg> -- <9 paths>` if the Math card staged a foreign path; (2) the content fix round of lessons 8 to 14 records blocking_found 0 and no package change; (3) put N16 to N28 into measure/tech-debt.md, and decide the tag convention of N16 at the closeout. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
