@@ -1,0 +1,73 @@
+task: the indicator order pre-flight (ORDER_PREFLIGHT)
+base_head: 6329bcc140b0b90cccff16c00934dd484cd7bf6c
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+release_label: math-th-primary-20261205-r01 (read only)
+p4_indicators: 22
+p4_indicators_in_order_file: 22
+order_file_sha256: 5854e434d55bb8dd04b172924d9959d89e2f9499514cdbabdc3bc6c2ec41c25a
+order_file_lines: 22
+order_file_ascii: yes
+order_file_sort_u_equals_lines: yes
+order_file_sort_u_control_differs: yes
+lessons_that_can_be_written: 14
+shortfall: 0
+p3_indicators: 28
+p3_file_lines: 28
+p3_key_reproduces_p3_file: yes
+p3_swapped_control_differs: yes
+text_sort_differs_from_numeric: yes
+release_file_order_differs_from_numeric: yes
+all_p4_ids_in_snapshot: yes
+p4_numbers_above_9: 7
+sort_key: strand, standard code as two numbers, grade, indicator number (numeric)
+numeric_key_needed: yes (the real P4 indicator numbers reach 16, so 7 of 22 hold two digits; a text sort puts a lesson-10 id before lesson 2)
+strand_counts: 16,5,1
+first14_strands: 1
+first14_standards: 1
+topics_file_lines: 14
+topics_file_columns_ok: yes
+topics_file_ascii: yes
+topics_ids_match_order_head: yes
+topics_unique: yes
+topics_unique_control: no (as expected)
+process_nodes_linked: 0
+topics_file_columns: lesson, indicator, row, topic, key words (the release links no process node to a P4 indicator, so no process column)
+fraction_lessons: 3,4,13,14
+decimal_lessons: 5,6
+operation_lessons: 7,9,10
+large_number_lessons: 1,2,8,11
+problem_solving_lessons: 11,12,14
+class_note: the lesson numbers come from the row text read on the Claude route; the estimate of the spec holds (4 fraction, 2 decimal, 3 operation, 4 large number)
+order_file_path: ~/Desktop/handoff/math-p4-b1/topics/p4-indicator-order.txt
+topics_file_path: ~/Desktop/handoff/math-p4-b1/topics/lessons-1-14.tsv
+order_file_tracked: 0
+topics_file_tracked: 0
+log_copy_scan: not_applicable (no package)
+node_ids_loaded: 84
+snapshot_nodes: 84
+real_id_hits: 0
+step0_repair: audit-scripts.log lines 13 and 250 rewritten (pattern c); commit 66ebe1bb3b6484d4dec78b7d4ae515849b4d3dfb; the log holds no own hash pin
+thai_grep_exit: 1 (no output, --cached form)
+thai_grep_control: primary_template count 1
+thai_grep_handoff_part: package 0, topics 0 (2 files), slots 0
+release_leak_clause1_exit: 1 (no output, --cached form); content_math_tracked: 0
+release_leak_clause2: track_files 9; patterns a, b, c exit 1 (no output, --cached form)
+release_leak_real_id_scan_exit: 1 (no output); real_id_hits: 0
+staged_paths_outside_task: 0
+thai_in_log: 0
+node_ids_in_log: 0
+run_id: 11060
+route: claude-agent/sonnet#high
+
+MEASURE_AGENT_RESULT
+run_id: 11060
+role: green
+task: the indicator order pre-flight
+status: done
+p4_indicators: 22
+lessons_that_can_be_written: 14
+shortfall: 0
+p3_key_reproduces_p3_file: yes
+topics_unique: yes
+log_copy_scan: not_applicable (no package)
+END_MEASURE_AGENT_RESULT
