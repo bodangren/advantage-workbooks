@@ -1,0 +1,4 @@
+# Exception record: Math Advantage P4 Book 1
+
+## P1
+recorded_commit: e86f2cecd2ab4d5e4a6483f5b9f5761d3dfb39f8 kind: planned round: grade role: red files: dashboard/__tests__/math-lesson-grade.test.ts
