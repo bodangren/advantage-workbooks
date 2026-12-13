@@ -1,0 +1,134 @@
+# Green log: Phase 2 base record, Science P4 Book 1
+
+track: science_p4_book1_20261213
+phase: Phase 2: Lessons 1 to 7 and the first content review [phase_base_sha: d8a1885da7228afe2ce9b0c306b8be0031c4830d]
+role: green (record keeping; no product file, test or script is edited)
+run_id: 11012
+route: deepseek/deepseek-flash#high
+base_head: 0adb3f7c984a85534877cd0b07ab7a18ca681cf5
+role_base_sha: 0adb3f7c984a85534877cd0b07ab7a18ca681cf5
+phase_base_sha: d8a1885da7228afe2ce9b0c306b8be0031c4830d
+heading_commit: 0adb3f7c984a85534877cd0b07ab7a18ca681cf5
+phase_base_sha_is_phase1_closeout: yes
+log_range_commits: 1 (git log --oneline d8a1885d..HEAD prints 0adb3f7c only)
+heading_commit_changed_only_plan: yes (git diff --name-only d8a1885d..HEAD prints measure/tracks/science_p4_book1_20261213/plan.md only)
+heading_commit_parent: 283e26a461f5596381cd91524cc725a94137a4f1
+
+## The base state (no fresh heavy run in this task)
+
+- full_run_sha: 67b4f8378ff1ed1f6c477fe48e414056af72a2d6
+- full_run_source: measure/runs/science_p4_book1_20261213/phase1-base.log
+- tests_exit: 0 (cited run)
+- dashboard_files_changed_since_full_run: 0 (git diff --name-only 67b4f8378ff1ed1f6c477fe48e414056af72a2d6 HEAD -- dashboard | wc -l)
+- lint_exit: 1 (base list of the Phase 1 log; no lint run in this task)
+- lint_problems_total: 6
+- lint_base_source: phase1-base.log
+- tsc_exit: 0 (fresh tsc exit of the Phase 1 verification task)
+- tsc_base_source: phase1-verification.log
+- product_commits_since_phase_base: 0 (git log <phase_base_sha>..HEAD -- <product list> prints nothing)
+- schema_commits_since_phase_base: 0 (git log <phase_base_sha>..HEAD -- dashboard/lib/workbook-schema.ts prints nothing)
+
+### Lint base list (file relative to dashboard/, rule, level)
+
+lint_problem: __tests__/plan-level-bank-5-9.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: __tests__/quest-cover-template.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: app/review/sheet/[book]/page.tsx @next/next/no-img-element warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-empty-object-type error
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-unused-vars warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-explicit-any error
+
+## Guards since the Phase 1 base (54c507be1d09ec31aadf4415d8353211a08b3462)
+
+guards_script: ~/.cache/sci-g4-audit/guards.sh (sourced; the same functions as the Phase 1 verification task)
+guards_base: 54c507be1d09ec31aadf4415d8353211a08b3462 (the Phase 1 base)
+guards_mode: head (no staged file of this task at run time)
+
+### NO_CODE_CHANGE_GUARD
+
+science_files_changed: 0
+science_files_expected: 0
+science_files_outside_record: 0
+recorded_commits_not_ancestor: 0
+track_files: 10 (before this log is tracked)
+no_code_change_result: pass
+no_code_change_rc: 0
+
+### SCHEMA_DIFF_GUARD
+
+schema_commits_checked: 0
+schema_science_block_changed: 0
+schema_science_block_changed_not_in_record: 0
+schema_block_missing: no
+recorded_schema_commits_with_outside_change: 0
+schema_file_staged: 0
+schema_diff_result: pass
+schema_diff_rc: 0
+
+### EXCEPTION_GUARD
+
+commits_touching_product_not_in_record: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: yes
+schema_commits_checked: 0
+schema_science_block_changed: 0
+schema_science_block_changed_not_in_record: 0
+schema_block_missing: no
+recorded_schema_commits_with_outside_change: 0
+schema_file_staged: 0
+schema_diff_result: pass
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+sections_missing_base_sha: 0
+red_file_number_mismatch: 0
+exception_guard_result: pass
+exception_guard_rc: 0
+exception_guard_base_note: the brief names 54c507be for this run; the gate row names track_base_sha 9590363655038773b2216aa87a08941abab65f82. Both bases were run. The labels are the same at both bases. The exception record file does not exist, so the record is empty.
+
+## Records, route limits and publication
+
+- handoff_thai_count: not_run (non-Claude route)
+- script_pins_equal: not_run (the pins are read by a Claude route)
+- no_push_of_real_data: yes
+- publication_task: open (Task R2hqbW5pYmI1YUxKRU52Sw)
+- log_copy_scan: not_applicable (no package)
+- track_files_before_this_commit: 10
+- origin_contains_base_head: checked at push time
+
+## Pre-commit gates (index form, this log staged)
+
+- thai_grep_cached_exit: 1
+- thai_grep_cached_output_lines: 0
+- release_leak_cached_clause1_exit: 1
+- release_leak_cached_clause1_output_lines: 0
+- release_leak_cached_node_id_exit: 1
+- release_leak_cached_node_id_output_lines: 0
+- content_science_tracked: 0
+- precommit_result: pass
+
+## Notes
+
+- Phase 2 holds no Red round and no Green round at its base. This task records only.
+- No file outside measure/ changes before this commit.
+- No lint, tsc or test output was read directly. The fields are copied from the Phase 1 logs that this task cites.
+- The no-package label is truthful: no lesson package exists yet, so the log copy scan starts at the end of lesson 1.
+- Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: done
+run_id: 11012
+route: deepseek/deepseek-flash#high
+track: science_p4_book1_20261213
+phase: Phase 2: Lessons 1 to 7 and the first content review [phase_base_sha: d8a1885da7228afe2ce9b0c306b8be0031c4830d]
+task: Record the Phase 2 base
+base_head: 0adb3f7c984a85534877cd0b07ab7a18ca681cf5
+phase_base_sha: d8a1885da7228afe2ce9b0c306b8be0031c4830d
+commits: 0adb3f7c984a85534877cd0b07ab7a18ca681cf5 (plan heading); this log (sha recorded on the plan task line); the plan-evidence commit follows it
+tests_run: cited full run at 67b4f8378ff1ed1f6c477fe48e414056af72a2d6, exit 0; dashboard_files_changed_since_full_run 0; tsc exit 0 (Phase 1 verification); lint base list 6 problems (Phase 1 log); NO_CODE_CHANGE_GUARD, SCHEMA_DIFF_GUARD and EXCEPTION_GUARD pass at 54c507be
+files_changed: measure/runs/science_p4_book1_20261213/phase2-base.log
+plan_updates: base task to [x] with this log sha; next task (Lesson 1) to [~]
+known_failures: none in this task. Lint exits 1 at the base with the 6 listed problems; that list is the base list of the card.
+handoff: The full suite is green at its cited tree, so no fresh heavy run is needed. The Phase 2 verification task still runs the full gate set, the controls and the log copy scan. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
