@@ -28,10 +28,18 @@ const SCORE_BOX_TEST_FILE = 'dashboard/__tests__/chibi-quest-score-box.test.ts';
 const CLASSIC_PRINT_TEST_FILE = 'dashboard/__tests__/chibi-quest-classic-print.test.ts';
 /** The shared lesson fixture helper. Row R34 reads it. */
 const FIXTURE_FILE = 'dashboard/__tests__/helpers/chibi-lesson-fixture.ts';
-/** The folder of the Red logs of the S9 fix rounds, relative to the repository root. */
+/** The folder of the Red logs, relative to the repository root. */
 const RED_LOG_FOLDER = 'measure/runs/primary_v2_look_20261020';
-/** The name prefix of the Red log of this round (fix round 4). Row R34 requires at least one. */
-const RED_LOG_PREFIX = 'mid-red-s9f4-';
+/** The Red log of task S9.F3 (rule B-4). Row R34 requires it by its exact name. */
+const F3_RED_LOG = `${RED_LOG_FOLDER}/mid-red-s9-f3-5b34a772.log`;
+/** The Red log of task S9.F4 (the Review A remediation). Row R34 requires it by its exact name. */
+const F4_RED_LOG = `${RED_LOG_FOLDER}/mid-red-s9f4-69f2de69.log`;
+/**
+ * The two Red logs that row R34 requires, by exact name. Review A r2 finding R2-A1: a name prefix
+ * let an empty `mid-red-s9f4-unrelated.log` stand in for the real log, and the S9.F3 log was not
+ * required at all.
+ */
+const REQUIRED_RED_LOGS = [F3_RED_LOG, F4_RED_LOG];
 /** The files of this round that row R34 reads. Every one of them is required: no filter runs. */
 const REQUIRED_THAI_FREE_FILES = [TEST_FILE, SCORE_BOX_TEST_FILE, CLASSIC_PRINT_TEST_FILE, FIXTURE_FILE];
 
@@ -167,27 +175,55 @@ function baseKeepCss(css: string): string {
   return out;
 }
 
+/** @param text Any text. @returns The text with regular-expression metacharacters escaped. */
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 /**
- * Reads every required file and fails when one is missing or holds a Thai character. No file is
- * dropped: a filter turns a missing Red log into a smaller count that still passes (Review A
- * finding R-A3).
- * @param files The required files, relative to the repository root.
- * @param read Read one file; it throws when the file is missing.
+ * The body of row R34. It reads the four test files and the two named Red logs, and fails when a
+ * file is absent or when a required Red log is empty. The logs are named exactly, so no file of
+ * another name can stand in for a missing one (Review A r2 finding R2-A1).
+ * @param read Read one file relative to the repository root; it throws when the file is absent.
  * @returns The count of files read.
  */
-function assertFilesHoldNoThai(files: string[], read: (file: string) => string): number {
+function assertR34Files(read: (file: string) => string): number {
+  const files = [...REQUIRED_THAI_FREE_FILES, ...REQUIRED_RED_LOGS];
   let count = 0;
   for (const file of files) {
     let text: string;
     try {
       text = read(file);
     } catch {
-      throw new Error(`required file is missing or unreadable: ${file}`);
+      throw new Error(`required file is missing or unreadable: ${path.basename(file)}`);
+    }
+    if (REQUIRED_RED_LOGS.includes(file) && text.trim().length === 0) {
+      throw new Error(`the required Red log is empty: ${path.basename(file)}`);
     }
     expect(countThai(text), `Thai characters in ${path.basename(file)}`).toBe(0);
     count++;
   }
   return count;
+}
+
+/**
+ * A fake file reader for the negative fixtures of row R34.
+ * @param options The files that are missing, the files that are empty, and the files of other
+ *   names that exist.
+ * @returns A reader for row R34.
+ */
+function fakeReader(options: { absent?: string[]; empty?: string[]; extra?: string[] } = {}): (file: string) => string {
+  const absent = new Set(options.absent ?? []);
+  const empty = new Set(options.empty ?? []);
+  const extra = new Set(options.extra ?? []);
+  const required = new Set([...REQUIRED_THAI_FREE_FILES, ...REQUIRED_RED_LOGS]);
+  return (file: string) => {
+    if (absent.has(file)) throw new Error(`the file is missing: ${file}`);
+    if (empty.has(file)) return '';
+    if (extra.has(file)) return 'a substitute log with English text only';
+    if (required.has(file)) return 'a required file with English text only';
+    throw new Error(`the fake reader does not hold ${file}`);
+  };
 }
 
 /**
@@ -530,38 +566,57 @@ describe('chibi-quest step 3 group (S9 fix round 3, rule B-4)', () => {
     900_000,
   );
 
-  it('R34: the test files, the fixture helper, and the Red log hold no Thai character', () => {
+  it('R34: the test files and the two named Red logs hold no Thai character', () => {
     const read = (file: string) => fs.readFileSync(path.join(REPO, file), 'utf8');
-    const logs = fs
-      .readdirSync(path.join(REPO, RED_LOG_FOLDER))
-      .filter((name) => name.startsWith(RED_LOG_PREFIX) && name.endsWith('.log'))
-      .map((name) => `${RED_LOG_FOLDER}/${name}`);
-    expect(logs.length, `the Red log of this round (${RED_LOG_PREFIX}*.log)`).toBeGreaterThan(0);
-    const files = [...REQUIRED_THAI_FREE_FILES, ...logs];
-    const count = assertFilesHoldNoThai(files, read);
-    console.log(`files_read ${count} files_required ${files.length} logs ${logs.length}`);
-    expect(count, 'files read').toBe(files.length);
+    const required = REQUIRED_THAI_FREE_FILES.length + REQUIRED_RED_LOGS.length;
+    const count = assertR34Files(read);
+    console.log(`files_read ${count} files_required ${required} logs ${REQUIRED_RED_LOGS.length}`);
+    expect(count, 'files read').toBe(required);
   });
 
-  it('R34n: a missing Red log fails the row', () => {
-    const missing = `${RED_LOG_FOLDER}/${RED_LOG_PREFIX}00000000.log`;
-    const read = (file: string) => {
-      if (file === missing) throw new Error('the file is missing');
-      return 'a test file with English text only';
-    };
-    expect(() => assertFilesHoldNoThai([...REQUIRED_THAI_FREE_FILES, missing], read), 'a missing Red log').toThrow(
-      /mid-red-s9f4-00000000/,
+  it('R34a: a missing named Red log fails the row', () => {
+    for (const log of REQUIRED_RED_LOGS) {
+      const read = fakeReader({ absent: [log] });
+      expect(() => assertR34Files(read), `missing ${path.basename(log)}`).toThrow(
+        new RegExp(`required file is missing or unreadable: ${escapeRegExp(path.basename(log))}`),
+      );
+    }
+  });
+
+  it('R34e: an empty named Red log fails the row', () => {
+    for (const log of REQUIRED_RED_LOGS) {
+      const read = fakeReader({ empty: [log] });
+      expect(() => assertR34Files(read), `empty ${path.basename(log)}`).toThrow(
+        new RegExp(`the required Red log is empty: ${escapeRegExp(path.basename(log))}`),
+      );
+    }
+  });
+
+  it('R34s: a log of another name does not satisfy the row', () => {
+    // The R31 repair log and an empty mid-red-s9f4-unrelated.log exist, but the named S9.F4 log is absent.
+    const unrelated = `${RED_LOG_FOLDER}/mid-red-s9f4-unrelated.log`;
+    const repair = `${RED_LOG_FOLDER}/mid-red-r31-f5f62ada.log`;
+    const read = fakeReader({ absent: [F4_RED_LOG], empty: [unrelated], extra: [unrelated, repair] });
+    expect(() => assertR34Files(read), 'a substitute log').toThrow(
+      new RegExp(`required file is missing or unreadable: ${escapeRegExp(path.basename(F4_RED_LOG))}`),
+    );
+    // A missing S9.F3 log fails too, even with the other named log present.
+    const readF3 = fakeReader({ absent: [F3_RED_LOG] });
+    expect(() => assertR34Files(readF3), 'a missing S9.F3 log').toThrow(
+      new RegExp(`required file is missing or unreadable: ${escapeRegExp(path.basename(F3_RED_LOG))}`),
     );
   });
 
   it('R34t: a missing test file fails the row', () => {
-    const read = (file: string) => {
-      if (file === SCORE_BOX_TEST_FILE) throw new Error('the file is missing');
-      return 'a test file with English text only';
-    };
-    expect(() => assertFilesHoldNoThai(REQUIRED_THAI_FREE_FILES, read), 'a missing test file').toThrow(
-      /chibi-quest-score-box/,
-    );
+    for (const file of REQUIRED_THAI_FREE_FILES) {
+      const read = fakeReader({ absent: [file] });
+      expect(() => assertR34Files(read), `missing ${path.basename(file)}`).toThrow(
+        new RegExp(`required file is missing or unreadable: ${escapeRegExp(path.basename(file))}`),
+      );
+    }
+    // The score box test file of the earlier fix stays required.
+    const read = fakeReader({ absent: [SCORE_BOX_TEST_FILE] });
+    expect(() => assertR34Files(read), 'a missing score box test').toThrow(/chibi-quest-score-box/);
   });
 
   describe('R32n and R33n: the layouts the rows must reject', () => {

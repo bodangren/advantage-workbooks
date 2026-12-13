@@ -122,6 +122,31 @@ export function isAllowedKitSelector(selector: string): boolean {
   return parts.length > 0 && parts.every((part) => S9_ALLOWED_KIT_SELECTORS.includes(part));
 }
 
+/**
+ * The verdict of row S9-R11 on one changed kit rule.
+ *
+ * Review A finding R2-A2: a selector list can add a hero selector to another allowed rule, so the
+ * exact-selector test alone accepted `.look-chibi-quest .chibi-hero-row` grouped with the table of
+ * contents header and `display: none`. When any part of the list is one of the exact hero
+ * selectors, the hero property restriction applies to the whole rule: every changed declaration
+ * must be one of the two break properties.
+ * @param selector The selector list of the changed rule (with its at-rule scope).
+ * @param properties The changed properties of the rule.
+ * @returns null when the change is allowed, or the reason it is not allowed.
+ */
+export function changedKitRuleViolation(selector: string, properties: string[]): string | null {
+  if (!isAllowedKitSelector(selector)) return `not an allowed selector: ${selector}`;
+  const parts = selector.split(',').map((part) => part.trim());
+  if (parts.some((part) => S9_HERO_ROW_SELECTORS.includes(part))) {
+    for (const property of properties) {
+      if (!S9_HERO_ROW_PROPERTIES.includes(property)) {
+        return `property ${property} is not allowed on the hero rule ${selector}`;
+      }
+    }
+  }
+  return null;
+}
+
 /** The print kit paths that row S9-R11 guards (the six kit paths of S6 R11). */
 export const PRINT_KIT_PATHS = [
   'dashboard/templates',
@@ -568,12 +593,9 @@ export function describeBookProject(config: BookConfig): void {
       expect(kitRuleCount(beforeCss), 'kit rules at the S6 close').toBeGreaterThan(50);
       expect(kitRuleCount(afterCss), 'kit rules now').toBeGreaterThan(50);
       for (const [selector, properties] of changedKitCss(beforeCss, afterCss)) {
-        expect(isAllowedKitSelector(selector), `Changed kit rule: ${selector}`).toBe(true);
-        if (S9_HERO_ROW_SELECTORS.includes(selector)) {
-          for (const property of properties) {
-            expect(S9_HERO_ROW_PROPERTIES, `Changed property of ${selector}`).toContain(property);
-          }
-        }
+        // One verdict for a rule: the exact-selector list, and the hero property restriction on
+        // the whole rule when any selector of the list is a hero selector (finding R2-A2).
+        expect(changedKitRuleViolation(selector, properties), `Changed kit rule: ${selector}`).toBeNull();
       }
     });
 
@@ -620,15 +642,16 @@ export function describeBookProject(config: BookConfig): void {
       expect(missing.length).toBe(0);
     });
 
-    it('S9-R15: the helper stays pinned to four commits and no uncommitted edit', () => {
+    it('S9-R15: the helper stays pinned to six commits and no uncommitted edit', () => {
       const commits = lineList(git(['log', '--format=%H', '--', HELPER_PATH]));
       // The first commit wrote the rows. The second commit updated rows R11 and R15 for the
       // S9 fix round 1. The third commit updated them for the S9 fix round 2. The fourth commit
       // updated them for the S9 fix round 3 (R11 compares the kit CSS by rule). The fifth commit
       // updated them for the S9 fix round 4 (the Review A findings R-A4 and R-B4: an exact
-      // selector list and the at-rule scope in the identity of a rule). No sixth commit may
-      // change the shared rows.
-      expect(commits.length, `Helper commits: ${commits.length}`).toBeLessThanOrEqual(5);
+      // selector list and the at-rule scope in the identity of a rule). The sixth commit is the
+      // Review A r2 finding R2-A2: a hero selector grouped in a selector list keeps the hero
+      // property restriction on the whole rule. No seventh commit may change the shared rows.
+      expect(commits.length, `Helper commits: ${commits.length}`).toBeLessThanOrEqual(6);
       let exit = 0;
       try {
         execFileSync('git', ['diff', '--quiet', 'HEAD', '--', HELPER_PATH], { cwd: REPO });

@@ -4,6 +4,7 @@ import {
   S9_HERO_ROW_PROPERTIES,
   S9_HERO_ROW_SELECTORS,
   changedKitCss,
+  changedKitRuleViolation,
   isAllowedKitSelector,
   kitRuleCount,
 } from './helpers/book-project-rows';
@@ -62,6 +63,41 @@ describe('S9 kit guard (fix round 4, findings R-A4 and R-B4)', () => {
       expect(S9_ALLOWED_KIT_SELECTORS).toContain('.look-chibi-quest .badge');
       expect(S9_ALLOWED_KIT_SELECTORS).toContain('.look-chibi-quest .section-toc ul.toc-list');
       console.log(`allowed_selectors ${S9_ALLOWED_KIT_SELECTORS.length} hero_selectors ${S9_HERO_ROW_SELECTORS.length}`);
+    });
+  });
+
+  describe('S9-R11 (Review A r2, finding R2-A2): a grouped hero selector keeps the hero property restriction', () => {
+    const HERO = '.look-chibi-quest .chibi-hero-row';
+    const TOC = '.look-chibi-quest .section-toc h2.section-header';
+
+    it('S9-R11: a hero selector grouped with the table of contents rejects display:none', () => {
+      const grouped = `${HERO}, ${TOC}`;
+      // The exact-selector list alone allows the group: both parts are allowed selectors.
+      expect(isAllowedKitSelector(grouped), 'allowed? the grouped selector').toBe(true);
+      // The same display change on the table of contents selector keeps its old verdict.
+      expect(changedKitRuleViolation(TOC, ['display', 'margin-top']), 'the table of contents alone').toBeNull();
+      // The grouped rule now carries the hero restriction on every declaration.
+      expect(changedKitRuleViolation(grouped, ['display', 'margin-top']), 'the grouped selector').toMatch(/display/);
+      // The hero selector alone with display fails, and with its two break properties passes.
+      expect(changedKitRuleViolation(HERO, ['display']), 'the hero selector alone').toMatch(/display/);
+      expect(changedKitRuleViolation(HERO, ['break-inside', 'page-break-inside']), 'the hero break pair').toBeNull();
+      // A grouped rule passes only when every changed property is a break property.
+      expect(changedKitRuleViolation(grouped, ['break-inside']), 'the grouped break property').toBeNull();
+      expect(changedKitRuleViolation(grouped, ['break-inside', 'display']), 'the grouped break and display').toMatch(/display/);
+    });
+
+    it('S9-R11: the grouped mutant of a whole CSS text fails the row verdict', () => {
+      const before = `${TOC} { margin-bottom: 16px; }`;
+      const after = `${HERO}, ${TOC} { margin-bottom: 16px; display: none; }`;
+      const changed = changedKitCss(before, after);
+      const grouped = `${HERO}, ${TOC}`;
+      console.log(`changed_identities ${changed.size} :: ${[...changed.keys()].join(' | ')}`);
+      expect([...changed.keys()], 'the grouped rule identity').toContain(grouped);
+      const properties = changed.get(grouped) ?? [];
+      expect(properties, 'the changed properties hold display').toContain('display');
+      const violation = changedKitRuleViolation(grouped, properties);
+      expect(violation, 'the grouped mutant fails the row').not.toBeNull();
+      expect(violation ?? '', 'the hero rule in the verdict').toContain(HERO);
     });
   });
 
