@@ -42,14 +42,13 @@ function row(report: Report, id: string): string | undefined {
   return report.checks.find((check) => check.id === id)?.status;
 }
 
-function issuePaths(error: { issues: Array<Record<string, unknown>> }): string[] {
+function issuePaths(error: { issues: unknown[] }): string[] {
   return error.issues.flatMap((issue) => {
-    const paths = Array.isArray(issue['errors'])
-      ? (issue['errors'] as Array<Array<Record<string, unknown>>>).flatMap((errors) =>
-          issuePaths({ issues: errors }),
-        )
+    const detail = issue as { errors?: unknown; path?: unknown };
+    const paths = Array.isArray(detail.errors)
+      ? detail.errors.flatMap((errors) => issuePaths({ issues: errors as unknown[] }))
       : [];
-    const path = Array.isArray(issue['path']) ? [issue['path'].map(String).join('.')] : [];
+    const path = Array.isArray(detail.path) ? [detail.path.map(String).join('.')] : [];
     return [...path, ...paths];
   });
 }
