@@ -100,7 +100,7 @@ The mtimes of the three held files are 02:19, 03:41 and 08:36 (before this build
 Another Green role (Adventure 7.2) wrote its own interior at 09:33, during this role. It is not a file of this book and this role did not touch it.
 
 == Concurrency and the P8 head ==
-Other roles committed to this repository during this role (plan, judge, closeout, and the Adventure 7.2 Green). The manifest first read git_head 14dea5d1, then 092b1512, then 4a550a47; the role rewrote the manifest at the head of the last checks run, which reported same_head True and 0 tracked files edited in the P8 render scope.
+Other roles committed to this repository during this role (plan, judge, closeout, and the Adventure 7.2 Green). The manifest first read git_head 14dea5d1, then 092b1512, then 4a550a47, then 53ba1983; the role rewrote the manifest at the head of the last checks run, which reported same_head True and 0 tracked files edited in the P8 render scope.
 Check after the last run: git diff --name-only <commit A>..HEAD over the P8 scope (dashboard without its tests and without book-lessons.ts, content/primary/adventure-7.1, primary/adventure-7.1-a2) lists 0 files. The changed paths of the other roles are test files, the registry line, and measure/ files.
 The registry line rule of D-S9-3 reads the line of THIS book. The Adventure 7.2 line does not affect it.
 
@@ -113,6 +113,7 @@ The registry line rule of D-S9-3 reads the line of THIS book. The Adventure 7.2 
 6. The file names hold the characters "!" and "?" from the lesson titles, as primary/quest-6.1-a1 does. listLessons sorts by display name and the two-digit prefix orders the 14 files.
 7. S9-V10 (the look judge) is not in this role. The judge reads ~/.cache/s9-adventure-7.1-look (241 pages, 8 contact sheets).
 8. No earlier recorded PROJECT_TESTS failure failed in the one full run. The exclude of storytime-unit2-sound-stage stays.
+9. Decision D-S9-15 changed the check P20 tool (commit d33ed20c) after the first gate record. The new tool joins a hyphen at a line break in the paragraph start; it is equal or more lenient than the old one. The role re-ran the manifest, the 21 checks, the page map and the QR scans at HEAD 53ba1983 with the committed tool: checks run 21, failures 0, P20 14 of 14 same page. The records of this log are the records of that run.
 
 == Files of this role ==
 Commit A (c98fbe81): primary/adventure-7.1-a2/project.json and the 14 lesson files (15 files, new); dashboard/lib/print/book-lessons.ts (one line).
