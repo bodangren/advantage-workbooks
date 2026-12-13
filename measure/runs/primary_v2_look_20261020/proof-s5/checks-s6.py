@@ -83,10 +83,10 @@ def paragraph_start_n(number, words=6):
 def line_tokens(text):
     """The white-space tokens of a text, with a hyphen at the end of a line joined to the first word of the next line.
 
-    Only a hyphen that is followed at once by a line break is joined. A hyphen followed by a space keeps the space.
-    A compound word that has its hyphen inside one word keeps the hyphen.
+    A CRLF or a lone CR is a line break. Only a hyphen that is followed at once by a line break is joined.
+    A hyphen followed by a space keeps the space. A compound word that has its hyphen inside one word keeps the hyphen.
     """
-    return re.sub(r'-\n\s*', '-', text).split()
+    return re.sub(r'-\n\s*', '-', re.sub(r'\r\n?', '\n', text)).split()
 
 
 def article_start_tokens(number, words=12):
@@ -108,10 +108,15 @@ def page_body_tokens(text):
     return line_tokens('\n'.join(kept))
 
 
-def sequence_count(tokens, wanted):
-    """How many times the list `wanted` occurs in the list `tokens`, as complete tokens in sequence."""
+def sequence_starts(tokens, wanted):
+    """The start indexes of the list `wanted` in the list `tokens`, as complete tokens in sequence."""
     size = len(wanted)
-    return sum(1 for i in range(len(tokens) - size + 1) if tokens[i:i + size] == wanted) if size else 0
+    return [i for i in range(len(tokens) - size + 1) if tokens[i:i + size] == wanted] if size else []
+
+
+# On every hero page the article body starts right after the last line of the marking key ("= save this sentence")
+# and the paragraph number "1" (56 of 56 lessons of Quest 5, Quest 6.1, Quest 6.2 and Adventure 7.2).
+ARTICLE_ANCHOR = ['save', 'this', 'sentence', '1']
 
 
 def sha(path):
@@ -589,18 +594,27 @@ def check_p19():
 
 
 def check_p20():
-    """P20: in each lesson, the first 12 whole words of article paragraph 1 occur once before the questions, and that place is the hero page."""
+    """P20: in each lesson, article paragraph 1 starts on the hero page, at the start of the article body.
+
+    The first 12 whole tokens of paragraph 1 (the line-end hyphen join is applied to the source first) are the key.
+    The key must occur exactly once in the pages of the whole lesson (the running header and the footer, the
+    `Page n` line and every line after it, are not read; tokens are compared whole, no substring). That one
+    place must be on the hero page, directly after the anchor `save this sentence 1` (the last line of the
+    marking key and the paragraph number). A copy of the key in a caption, in paragraph 2, in a footer, or on
+    another page makes the count two or moves the place, so the check fails.
+    """
     lines, ok = [], True
     data = book()
     for number, (a, b) in data['ranges'].items():
         rows = lesson_images(number)
         hero = rows[0][0] if rows else 0
         wanted = article_start_tokens(number)
-        question_page = next((p for p in range(a, b + 1) if 'Multiple Choice' in data['flat'][p - 1]), b + 1)
-        with_start = []
-        for page in range(a, min(b, question_page) + 1):
-            with_start += [page] * sequence_count(page_body_tokens(data['texts'][page - 1]), wanted)
-        same = hero > 0 and len(wanted) > 0 and with_start == [hero]
+        found = []
+        for page in range(a, b + 1):
+            tokens = page_body_tokens(data['texts'][page - 1])
+            found += [(page, i, tokens[i - len(ARTICLE_ANCHOR):i] == ARTICLE_ANCHOR) for i in sequence_starts(tokens, wanted)]
+        with_start = [page for page, _, _ in found]
+        same = hero > 0 and len(wanted) > 0 and len(found) == 1 and found[0][0] == hero and found[0][2]
         lines.append(f'P20 lesson {number}: hero_page {hero}, paragraph1_page {",".join(map(str, with_start)) or "absent"}, same_page {same}')
         ok = ok and same
     return ok, lines

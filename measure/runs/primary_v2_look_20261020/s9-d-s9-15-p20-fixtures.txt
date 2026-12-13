@@ -1,38 +1,46 @@
-D-S9-15 and D-S9-16 fixtures of the check P20 (run_id 10806). Tool: proof-s5/checks-s6.py. Scratch inputs and harness: /home/daniebo/.cache/tmp/d-s9-16/ (outside the repository).
+Fixtures of the check P20 (D-S9-15, D-S9-16, D-S9-17; run_id 10806). Tool: proof-s5/checks-s6.py. Scratch inputs and harness: /home/daniebo/.cache/tmp/d-s9-17/ (outside the repository).
 
-Value that every row checks: the PROCESS EXIT of main(['--check','P20']) (0 = the check passes, 1 = it fails), through the real main function.
-The harness changes the page texts (or the source paragraph) in memory only; no result file of a book gate folder was written (S6_GATES is a scratch folder); no held file was written.
-Three tools are compared on the same input: ORIG = the tool at 4a550a47 (before D-S9-15), D33 = the tool at d33ed20c (D-S9-15, Review A FAIL), NEW = the tool of this commit (D-S9-16).
+Value that every row checks: the PROCESS EXIT of main(['--check','P20']) (0 = the check passes, 1 = it fails). The harness calls the real main and exits with its return value.
+The harness changes the page texts or the source paragraph in memory only. S6_GATES is a scratch folder, so no gate folder of a book was written. No held file was written.
+Tools compared on the same input: ORIG = 4a550a47 (before D-S9-15), D33 = d33ed20c, R2 = d6e95ce4 (D-S9-16), NEW = the tool of the commit with this file (D-S9-17).
 
-P20 rule of NEW (after D-S9-16):
-  1. The source paragraph 1 gets the line-end rule first (a hyphen followed at once by a line break is joined to the next word; nothing else), then the first 12 whole white-space tokens are taken.
-     (The order gave 6 words in D-S9-15. D-S9-16 asked for 6 tokens; 12 tokens are used because the six words of Quest 6.2 lesson 10 occur twice in its own paragraph 1 ("Tom and Ben write the school news").)
-  2. Each page of the lesson up to the page of the Multiple Choice header is read without the running header line and without the footer (the "Page n" line and every line after it), with the same line-end rule, as tokens.
-     The questions part is not read: Quest 6.1 lesson 8 repeats its first words in a fill-in-the-blanks exercise.
-  3. The token sequence is compared token by token (no substring). It must occur exactly once in that part of the lesson, and that place must be the hero page.
-  Deviation from the wording of D-S9-16: 12 tokens in place of 6, and the part before the questions in place of the whole lesson range. Both are needed so that the three held books keep 14 of 14.
+P20 rule of NEW:
+  Key: the first 12 whole white-space tokens of paragraph 1 of the filtered package. CRLF and lone CR count as a line break. A hyphen directly followed by a line break is joined to the next word, in the source first and then on the page. Nothing else is joined.
+  Pages: every page of the whole lesson (no cutoff). The running header line and the footer ("Page n" line and every line after it) are not read. Tokens are compared whole.
+  The key must occur exactly once in the lesson, on the hero page, directly after the anchor tokens "save this sentence 1" (the last line of the marking key and the paragraph number).
+  Anchor evidence: in 56 of 56 lessons (Quest 5, Quest 6.1, Quest 6.2, Adventure 7.2) the paragraph 1 key starts 4 tokens after the start of "save this sentence" on the hero page, with the token "1" in between.
+  Why 12 tokens: the six words of Quest 6.2 lesson 10 occur twice inside its own paragraph 1.
 
-Adventure 7.2 lesson 6 (hero page 87, break "twenty-" / "seventh") unless the row says synthetic S.
-case                                                                        ORIG  D33  NEW
-(a) real book: lessons 6 and 9 (hero pages 87, 132); lessons 6 and 9 fail in ORIG  1     0    0
-(b) real line-break hyphen joined, synthetic S-linebreak (ORIG/D33/NEW)      0     0    0
-(c) page 87, the line break replaced by one ordinary space (F1)              1*    0    1
-(d) page 87, word six with one letter added ("Lucys") (F2)                    1*    0    1
-(d2) synthetic, word seven "car" with a letter added                          0     0    1
-(e) synthetic, source compound split across a line, "car" to "truck" (F2)     1     0    1
-(e2) synthetic, a space after the hyphen on the page                          1     0    1
-(f) paragraph 1 starts on page 88; a copy in the footer of page 87 (F3)        1*    0    1
-(f2) the copy only in the footer of page 87, start removed                     1*    0    1
-(g) paragraph 1 starts on page 88; a copy as paragraph 2 on page 87 (F3)       1*    0    1
-(g2) synthetic, the start twice on the hero page                              0     0    1
-(g3) synthetic, the start only in the footer line                             0     0    1
-(h) real absence (start removed from page 87)                                 1     1    1
-(h2) the start only on page 88                                                1     1    1
-(h3) synthetic, other text; and a split across two pages (two rows, same)     1     1    1
-(i) synthetic, a compound hyphen in the source, printed the same way          0     0    0
-(j) Quest 5 book, read-only, 14 of 14                                         0     0    0
-(j) Quest 6.1 book, read-only, 14 of 14                                       0     0    0
-(j) Quest 6.2 book, read-only, 14 of 14                                       0     0    0
-(j) Adventure 7.2 book, read-only                                             1     0    0   (14 of 14 in D33 and NEW; 12 of 14 in ORIG)
-(k) The cells of ORIG and D33 are the old-tool results on the same inputs. "*" means ORIG exits 1 only because lessons 6 and 9 of the unchanged book already fail in ORIG, so that cell does not show the case.
-P17, P18, P19, P21 and V15 on the Adventure 7.2 gate inputs, D33 against NEW: outputs byte-equal (5 of 5).
+case                                                                          ORIG D33  R2   NEW
+(a) Adventure 7.2 real book, lessons 6 and 9 (hero 87, 132; real "twenty-"/"seventh" break)   1    0    0    0   (ORIG fails 12 of 14)
+(b) a hyphen at a real line break joined (synthetic S-linebreak)               0    0    0    0
+(c) page 87, the line break replaced by one ordinary space (F1)                1*   0    1    1
+(d) page 87, word six with a letter added (F2)                                  1*   0    1    1
+(d2) synthetic, word seven with a letter added                                  0    0    1    1
+(e) synthetic, split source compound, "car" to "truck" (F2)                    1    0    1    1
+(e2) synthetic, a space after the hyphen on the page                           1    0    1    1
+(f) paragraph 1 on page 88, a copy in the footer of page 87 (F3)               1*   0    1    1
+(f2) the copy only in the footer of page 87, start removed                     1*   0    1    1
+(g) paragraph 1 on page 88, a copy as paragraph 2 on page 87 (F3)              1*   0    1    1
+(g2) synthetic, the start twice on the hero page                               0    0    1    1
+(g3) synthetic, the start only in the footer line                              0    0    1    1
+(h) real absence (start removed from page 87)                                  1    1    1    1
+(h2) the start only on page 88                                                 1    1    1    1
+(h3) synthetic, other text                                                     1    1    1    1
+(h4) synthetic, the key split across two pages                                 1    1    1    1
+(i) synthetic, a compound hyphen in the source, printed the same way           0    0    0    0
+(l) paragraph 1 missing, the 12 tokens quoted in a caption on the hero page (F4)  1*  0    0    1
+(l2) synthetic, paragraph 1 missing, quoted in a caption                       0    0    0    1
+(m) paragraph 1 missing, the 12 tokens as paragraph 2 on the hero page (F4)    1*   0    0    1
+(n) paragraph 1 on page 88, a copy on page 92                                  1*   1    1    1
+(o) paragraph 1 on the hero page, a later repeat of the 12 tokens (page 95)    1*   0    0    1   (exactly-once rule)
+(F5a) paragraph 1 on page 88, paragraph 2 copy on 87 holding the words Multiple Choice  1*  0  0  1
+(F5b) paragraph 1 on page 92, paragraph 2 copy on page 87                      1*   0    0    1
+(p) CRLF after the hyphen of a source compound, intact on the page             1    0    1    0
+(q) Quest 5 book, read-only, 14 of 14                                          0    0    0    0
+(q) Quest 6.1 book, read-only, 14 of 14                                        0    0    0    0
+(q) Quest 6.2 book, read-only, 14 of 14                                        0    0    0    0
+(q) Adventure 7.2 book, read-only, 14 of 14 (ORIG: 12 of 14)                   1    0    0    0
+"*" in the ORIG column: ORIG exits 1 only because lessons 6 and 9 of the unchanged book already fail in ORIG, so that cell does not show the case.
+Rows (l), (l2), (m) are the false passes of D33 and R2 (F4); (F5a), (F5b), (o) are the false passes of R2 (F5); (p) is nit N4.
+P17, P18, P19, P21 and V15 on the Adventure 7.2 gate inputs, R2 against NEW: outputs byte-equal (5 of 5); P17, P18, P19, P21 and V15 equal the committed records (run-P17.txt, run-P18.txt, run-P19.txt, run-P21.txt, v15.txt).
