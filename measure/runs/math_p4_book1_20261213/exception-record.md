@@ -7,3 +7,4 @@ recorded_commit: 2cea1a9ff2624f5c08f40123d96cb13777910215 kind: planned round: g
 recorded_commit: 148cb99af62b00a0947c294858e04a737430f51d kind: planned round: grade role: red files: dashboard/__tests__/math-lesson-grade.test.ts
 recorded_commit: e0f7bd558b32c0436314ef979d6a2b222d0d9563 kind: planned round: grade role: red files: dashboard/__tests__/math-lesson-grade.test.ts
 recorded_commit: 60c91eedc298f76491dff80e756a7034b7da1c28 kind: planned round: grade role: green files: dashboard/lib/workbook-schema.ts
+recorded_commit: d0d7da8d530d36f897e67fe1097db00952f34a17 kind: planned round: sign role: red files: dashboard/__tests__/math-print-signs.test.ts
