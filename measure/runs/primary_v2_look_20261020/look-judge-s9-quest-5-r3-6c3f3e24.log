@@ -1,0 +1,112 @@
+Look judge S9-V10, task S9.F3.1 (Quest 5), fix round 3, run 10892, route claude-agent/sonnet#xhigh. Report only: no commit, no product file edited, no spend, no database, no network call, no Thai quoted.
+Audited head 6c3f3e247ce1de6e3b1012dffe40cd5b99ef38cd (HEAD at the end: 0b5c0f22; the commits after the audited head change only files under measure/).
+Delivered file: ~/Desktop/print-ready/Primary-Advantage-Quest-5_PDFX-1a.pdf, sha256 fd0f21794e81ae2e4d3b86246c3ebf26c4c996ba36c27da0f8d5a5c960496fc4, equal to the manifest line "delivered book" at the start and at the end. 227 pages, PDF/X-1a:2001, 7 fonts embedded.
+Held file (S6): ~/Desktop/print-ready/primary-v2-look/s9f3-superseded/Primary-Advantage-Quest-5_PDFX-1a.round2.pdf, sha256 b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0 (the digest that the S6 judge, run 10746, read).
+
+== Gate result ==
+pages looked at 227 of 227; pages with findings 62 (all nonblocking); blocking findings 0; gate S9-V10 passes.
+Worst pages (blank percent): 162 (65.1), 49 (64.3), 17, 90, 148, 191 (63.2 each), 46, 61, 76, 104, 119, 134, 176, 206 (61.4 each), 69 (61.3), 122, 179, 194 (60.6). All nonblocking and all equal to the held file.
+
+== Verdict on the score box ==
+PASS on 14 of 14 lessons (pages 10, 25, 39, 54, 69, 83, 97, 112, 127, 141, 155, 169, 184, 199).
+Each page prints 'MY SCORE:' with a circle and '/ 4', and the labels 'Excellent (4/4)', 'Good (3/4)', 'Review needed (2 or less)'.
+Each lesson holds 4 questions ('Choose one answer' prints 4 times in each of the 14 lessons). The text layer reads total 4 and review 2 on 14 of 14 pages.
+The box, the circle and the three pills stay inside the text column (x 20 to 190 mm). Nothing overflows. No score box stands alone at a page foot: 0 words below the box on 14 of 14 pages.
+Thirteen pages hold questions 2 to 4 and the box at y 233.4 mm (lowest text 248.9 mm, page number at about 266.8 mm). Page 69 holds question 4 and the box at the page top (y 93.7 mm, lowest text 108.9 mm).
+The held file printed '/ 5', 'Excellent (5/5)', 'Good (4/5)' and 'Review needed (3 or less)' on the same 14 pages (N16). The S6 judge did not report it.
+
+== Pixel diff of the held file and the new file ==
+Both files rendered at 120 dpi with look-judge-s9-render.sh. look-judge-s9-8r3-pixdiff.py at threshold 0 (any difference) and look-judge-s9-f31r3-equalpages.py (exact RGB):
+pages 227, equal 213, changed 14. Changed pages: 10, 25, 39, 54, 69, 83, 97, 112, 127, 141, 155, 169, 184, 199 (the same 14 pages that Green B named).
+Each changed page has one box x 41.7 to 184.8 mm in two bands: thirteen pages y 233.7 to 237.5 mm and y 243.8 to 250.2 mm; page 69 y 93.8 to 97.6 mm and y 103.9 to 110.3 mm. 3418 to 3439 pixels on each page.
+The Green B band (x 132 to 581 px, 53 px at 80 dpi) equals x 41.9 to 184.8 mm. The box outline, its fill and the pill shapes are identical in old and new (side by side on pages 10, 69 and 199).
+The text layers of the old and the new file differ on the same 14 pages only (pdftotext -layout, page by page).
+
+== Do the 213 unchanged pages equal the S6-accepted pages? ==
+Yes. (1) The sha256 of the held file is b2f2f26d, the digest that the S6 judge read. (2) The old look folder (symlink ~/.cache/s9-quest-5-look to ~/.cache/s6-look-r2, made by Green B) equals my own 80 dpi render of the held file byte for byte on 227 of 227 pages; the new folder equals my render of the delivered file on 227 of 227 pages. (3) page-digests.tsv: 213 equal rows and 14 changed rows; its digests equal my sha256 of the page files of both look folders on 227 of 227 rows. (4) The 213 pages show no pixel difference at threshold 0, in grey and in exact RGB. (5) The text layers differ on the same 14 pages only. (6) The blank tables of both files are byte-equal on 227 rows.
+
+== Must-do items ==
+1. Score box on 14 of 14 lessons: see above. PASS.
+2. Pixel diff: 213 equal, 14 differ, only in the score box area. PASS.
+3. The 213 equal pages equal the S6-accepted pages: PASS (digest, byte, pixel and text-layer proofs above).
+4. ToC (page 2 only): 14 entries (4, 18, 33, 47, 62, 77, 91, 105, 120, 135, 149, 163, 177, 192). Each number equals the header-strip start page: 14 of 14. Read by sight at 150 dpi. Nothing clips. Tracker on page 3.
+   14 start pages: chips 'Level 5' and 'CEFR A1' on one line on 14 of 14 (pills 5.7 mm and 5.1 to 5.3 mm); band 29.0 mm on 14 of 14; titles on one line on 14 of 14 (N8 0 of 14, confirmed by sight).
+   QR 28 of 28 (14 step 3, 14 step 12) decode to https://primary.reading-advantage.com/b/q5/<n> and /writing and equal the project file addresses. Pictures 42 of 42 (30 pages, 85 x 85 mm, 300 to 301 ppi, 0 blank frames). Back sections: Glossary 207 to 209, Answer Key 210 to 212, Spelling Practice 213 to 226, Certificate 227.
+5. Counts: N2 1 of 14 (page 69); N8 0 of 14; lone step 4 box 0 pages; lone step 5 box 0 pages; pages over 35 percent blank 55; worst page 162 (65.1). Equal to the held file. Any new class: N13 and N14 (ToC; both in the held file too) and the record notes N15 to N18.
+
+== Blocking findings ==
+None.
+
+== Nonblocking findings ==
+N1 [Nit] 55 pages hold more than 35 percent blank below the last element (new and held file: 55; tables byte-equal on 227 rows). Classes: A 5 (49, 107, 122, 179, 194), B 4 (50, 108, 123, 195), C 14 Thai translation pages (17, 32, 46, 61, 76, 90, 104, 119, 134, 148, 162, 176, 191, 206), D 14 back pages (212, 214 to 226), E 14 step 8 pages at 36.2 (11, 26, 40, 55, 70, 84, 98, 113, 128, 142, 156, 170, 185, 200), F 1 (69), G 3 (21, 22, 65). Over 50 percent: 23 pages; over 60 percent: 18 pages. Not blocking under the S6 decision.
+N2 [Minor] In 1 of 14 lessons the last question and the score box stand alone on a page, 61.3 percent blank: page 69 (lesson 5). In the other 13 lessons the page holds questions 2 to 4 and the box. Unchanged.
+N3 [Nit, shared template] Title page: white band at the top and the foot edge of the brown block (5.3 mm). The book name 'QUEST 5' prints on one line. Unchanged.
+N4 [Nit, shared template] Certificate (page 227): the thick outer border has no bottom edge. Unchanged.
+N5 [Nit] The ToC lists the 14 lessons only. Unchanged.
+N6 [Info] Text layer only: 4 zero-height 'fl' and 'fi' boxes at x 2.4 to 2.5 mm on pages 136, 143, 192, 201. Unchanged.
+N8 [Nit] Start titles: 0 of 14 wrap. Title page name on one line. Unchanged.
+N9 [Info] Lone step 4 pages 0; lone step 5 pages 0 (Green B counter 0, 0, 0). Unchanged.
+N13 [Nit, new in this judge file, present in the held file] ToC: the description column starts at a different x on each entry (69.4 to 99.8 mm, 13 values on 14 entries). Nothing clips or overlaps. Page 2 is pixel-equal to the held file. The PM may decide on a fixed column (same as N13 of the Adventure 7.2 round-3 judge).
+N14 [Nit, new in this judge file, present in the held file] ToC: 6 of 14 entry titles break onto a second line (lessons 1, 5, 8, 9, 10, 13). Nothing clips or overlaps. Page 2 is pixel-equal to the held file.
+N15 [Info] Text layer of the score labels reads 'Exce ent (4/4)' (the 'll' ligature is dropped); the held file read 'Exce ent (5/5)'. The raster reads 'Excellent (4/4)' on 14 of 14 pages.
+N16 [Info, closed by this round] The held file printed '/ 5' with labels of 5 although each lesson holds 4 questions. The new file prints '/ 4'.
+N17 [Info, record] compare-look.txt ends with 'FAIL 14 pages have a different digest' (the generic verdict when pages differ). The manifest header line reads 'S6 manifest' (the manifest_prefix of the book row). Green B reads the worst page 162 at 65.2; my 120 dpi table reads 65.1. The book is not affected.
+N18 [Limit] 141 pages were seen on the contact sheet tile, by the machine checks and by the pixel diff only. They equal the held pages to the pixel; the S6 judge saw a sample at higher resolution. Thai pages were seen at 150 dpi on pages 17, 207 and 4.
+
+== Checks ==
+toc: page 2: 14 entries; numbers equal the 14 header-strip start pages; tracker page 3: PASS
+chips: 14 of 14 one line: PASS
+step 3 group (look-judge-s9-f31r3-step3pages.py): header, QR text and key text on one page in 14 of 14 lessons (pages 6, 20, 35, 50, 64, 79, 93, 108, 123, 137, 151, 165, 180, 195)
+front matter strings: page 1 PRIMARY ADVANTAGE, QUEST 5, Level A1, Learning Made Fun; header strip 'Primary Advantage . Quest 5 . A1' on the 14 starts and no other page; certificate 'Quest 5 Level A1'; PDF title right
+forbidden strings: 0 hits ('Starters' only in 'Sentence Starters', 28 hits)
+step order: 13 step headers in order in 14 of 14 lessons; footer 'Page n' right on 226 of 226 pages
+orphans: look-judge-s6-orphans.py 227 pages; 3 false hits on pages 210 to 212 (answer key hint lines, as in S6); no header, QR box or heading alone at a page foot
+text layer: 0 words outside the page box, 0 overlapping word pairs, 0 replacement or box characters, 2 non-ASCII non-Thai characters (U+2022, U+00E9), 0 new; 73 pages hold Thai text, 0 tofu
+margins: left 19.9 to 20.1 mm, right 19.9 to 25.6 mm on 226 pages; page 1 full bleed
+fonts: 7 embedded, smallest size 8 pt; PDF 1.3, PDF/X-1a:2001, 227 pages, 210 x 285 mm
+flow counts (new and held file equal): lone step 4 [], lone step 5 [], N2 [69], score box pages that are not N2 [10, 25, 39, 54, 83, 97, 112, 127, 141, 155, 169, 184, 199]
+
+== Page-seen table ==
+Codes: C = tile on a contact sheet of the new look folder (about 30 dpi), all 8 sheets. A = machine checks on the new file (text layer, orphans, margins, blank space, steps, footers, QR where a QR page). D = digest, pixel diff (120 dpi, threshold 0) and text-layer diff against the held file. Z = the page one by one at 150 dpi (full page). S = score row at 200 dpi. N = neighbour of a changed page in a montage (about 35 dpi). T = ToC or tracker page at 150 dpi. H = start page, band 15 to 60 mm, in a montage (about 120 dpi). G = step 3 group page in a montage (about 30 dpi). M = page in the montage of title, glossary, answer key, spelling and certificate pages (about 30 dpi). Q = QR page decoded at 300 dpi. X = Thai crop at 150 dpi.
+  every page 1-227: C A D
+  Z (14 pages): 10 25 39 54 69 83 97 112 127 141 155 169 184 199
+  S (14 pages): the same 14 pages
+  N (28 pages): 9 11 24 26 38 40 53 55 68 70 82 84 96 98 111 113 126 128 140 142 154 156 168 170 183 185 198 200
+  T (2 pages): 2 3
+  H (14 pages): 4 18 33 47 62 77 91 105 120 135 149 163 177 192
+  G (14 pages): 6 20 35 50 64 79 93 108 123 137 151 165 180 195
+  M (13 pages): 1 207 208 209 210 211 212 213 214 223 224 226 227
+  Q (28 pages): 6 15 20 30 35 44 50 59 64 74 79 88 93 102 108 117 123 132 137 146 151 160 165 174 180 189 195 204
+  X (3 pages): 4 17 207
+Counts: C 227, A 227, D 227; Z 14; neighbours 28; T 2; H 14; G 14; M 13. Pages seen on the tile, by the machine checks and by the diff only: 141 (they equal held pages to the pixel). Pages not looked at: none.
+
+== Commands ==
+git rev-parse HEAD (6c3f3e24 at the start, 0b5c0f22 at the end); git diff --name-only 6c3f3e24 HEAD and e5c80722 HEAD (0 files outside measure/); kit blob 857074fc at HEAD; sha256sum of the delivered file and of the held file; pdfinfo; pdffonts; strings
+bash look-judge-s9-render.sh 120 and 80 dpi for both files into ~/.cache/s9-quest-5-judge-r3/{new120,old120,new80,old80}; pdftoppm 150 dpi (14 changed pages, pages 1 to 3, 4, 17, 207)
+python3 -I -B look-judge-s9-8r3-pixdiff.py old120 new120 120 0; look-judge-s9-f31r3-equalpages.py (new helper; digests, exact RGB, text layer)
+python3 -I -B look-judge-s9-f31r3-step3pages.py (new helper); look-judge-s9-10-scorebox.py; look-judge-s9-6r3-flow.py; look-judge-s9-6r3-tocx.py; look-judge-s6-montage.py
+python3 -I -B look-judge-s6-textchecks.py, look-judge-s9-steps.py, -toc.py, -census.py, -margins.py, -edgewords.py, -chips.py, -analyze.py (new and held), -classify.py, -qr.py (jsqr, 300 dpi); look-judge-s6-orphans.py, -images.py, -imgvar.py, -fontsizes.py
+No network call, no spend, no database write.
+
+== Questions for the orchestrator ==
+None.
+
+== Facts changed ==
+None. The look judge changes no company-facing fact.
+
+== Files written by this role ==
+measure/runs/primary_v2_look_20261020/look-judge-s9-quest-5-r3-6c3f3e24.json and .log. Helper files (new, untracked, 0 non-ASCII characters): look-judge-s9-f31r3-equalpages.py, look-judge-s9-f31r3-step3pages.py. Rasters, montages, crops, QR work files and tables are in ~/.cache/s9-quest-5-judge-r3/ (outside the repository). No product file, no plan line and no commit. No other book file or cache was touched.
+
+MEASURE_AGENT_RESULT
+run_id: 10892
+role: measure-ux-look-judge
+status: pass
+track: primary_v2_look_20261020
+phase: Phase S9 fix round 3, task S9.F3.1 (Quest 5), gate S9-V10
+commits: none
+tests_run: look pass of the delivered file fd0f2179 (audited head 6c3f3e24): 227 of 227 pages looked at, 0 blocking findings, 62 pages with nonblocking notes; score box 14 of 14 ('/ 4', Excellent (4/4), Good (3/4), Review needed (2 or less), inside the band, none alone at a page foot); pixel diff of the held file and the new file at 120 dpi, threshold 0 (grey and exact RGB): 213 equal, 14 differ, only in the score box area; ToC 14 of 14 on page 2 (4, 18, 33, 47, 62, 77, 91, 105, 120, 135, 149, 163, 177, 192); chips one line on 14 of 14 start pages; start titles on one line 14 of 14 (N8 0 of 14); QR 28 of 28; pictures 42 of 42; steps in order 14 of 14 lessons; step 3 group on one page 14 of 14; footers 226 of 226; orphans 0; text layer 0 overlaps, 0 clipped words, 0 tofu, 0 new characters; N2 1 of 14 (page 69); lone step 4 box 0 pages; lone step 5 box 0 pages; white space 55 pages over 35 percent, worst page 162 (65.1)
+files: measure/runs/primary_v2_look_20261020/look-judge-s9-quest-5-r3-6c3f3e24.json; look-judge-s9-quest-5-r3-6c3f3e24.log; look-judge-s9-f31r3-equalpages.py; look-judge-s9-f31r3-step3pages.py (helpers, untracked)
+plan_updates: none
+known_failures: none blocking. Notes: 55 white-space pages (page 162 at 65.1 percent), N2 1 page (69), N13 ToC description column starts at a different x on each entry (held file too), N14 six ToC titles wrap (held file too), N18 141 pages seen on tiles only (pixel-equal to S6 pages)
+handoff: The gate S9-V10 passes for Quest 5 after fix round 3. The orchestrator may mark S9-V10 for Quest 5 as passed for the round. Open choices for the PM: N2 (page 69 with the last question alone), N13 and N14 (ToC layout), the delivery file stays held with no date. retry_recommendation: none.
+END_MEASURE_AGENT_RESULT
