@@ -1,17 +1,34 @@
 Green B, task S9.4 (Adventure 7.2), run_id 10806. Route claude-agent/sonnet#high.
 role_base_sha 092b1512bdbe8efefb7c12159d609197265728e2; phase_base_sha eec618ea9815510b2e292f2e5f3117a0301cc20a.
 Sanity: dashboard/__tests__/adventure-7.2-project.test.ts, 16 passed of 16.
-Build: S6_BOOK=adventure-7.2 s6-pipeline.sh html v01 v02 v03 v04 v05 v06 v07 -> every stage exit 0 (242 pages).
-Kit guard: PASS (3 ToC rules, 1 rule with padding-bottom 17mm).
-Filter stage was run after the first checks pass (the checks need the filtered package copies): THAI_PROOF 0 Thai characters in 14 files.
-Checks (second run, with filtered copies): checks run 21, failures 1. P20 exit 1; all other checks exit 0.
-P21: toc_pages [2, 3], tracker_page 4, toc_entries 14 of 14, entries_per_toc_page [13, 1], target_equals_start_page 14 of 14.
-P20 fails for lesson 6 (hero page 87) and lesson 9 (hero page 132): paragraph1 start (first 6 words) is absent.
-Cause (read-only): on both hero pages paragraph 1 starts ("On Thursday, August twenty-" / "On Saturday, September twenty-") but the hyphen of
-"twenty-seventh" / "twenty-sixth" breaks the line, so the 6-word substring match of the check does not match. Looks like a checker false negative.
-No kit, template, test or tool was changed (decision D-S9-12). Stopped after the checks; v15, census, v06-v13 recheck and v12 live were NOT run.
-V09 PASS (page map, 14 of 14 lessons, 13 steps). V11 PASS: 3 scans, payloads https://primary.reading-advantage.com/b/a7-2/{1,8,14} (pages 8, 117, 208).
-Delivered file: ~/Desktop/print-ready/Primary-Advantage-Adventure-7.2_PDFX-1a.pdf sha256 4fafce89c5a1c9461da5e672476eb79428d34e7163678f5e4760e053da8701cc, 242 pages. Held, no date.
-Held files before and after: unchanged (Quest 5 b2f2f26d, Quest 6.1 e477f55d, Quest 6.2 8f806a32, Adventure 7.1 80ef41bb).
-Pages over 35 percent blank: 76 of 242; worst page 3 (ToC page 2 of 2, one entry, 88.3 percent); worst lesson page 99 (Lesson 6, 52.7 percent).
+
+Stage list (the brief omitted the filter stage; this is a fault of the brief):
+  filter (THAI_PROOF 0 Thai characters in 14 filtered files) -> html v01 v02 v03 v04 v05 v06 v07 -> kit guard -> look inputs -> manifest, checks, v09, qr -> v15, census, v06-v13 recheck, v12 live.
+  The filter stage was missing from the first run. It made P6, P10, P11, P12, P17 and P20 fail with a missing filtered copy. It was run after that run.
+
+Run 1 (commit 4a550a47): checks run 21, failures 1. P20 exit 1 for lessons 6 and 9: the six words of paragraph 1 break at a hyphen ("twenty-" / "seventh").
+Decision D-S9-15 (orchestrator): fix the proof tool. Commit d33ed20cb1a4204d0f2156f3686a7c253ee859de: checks-s6.py joins a hyphen line break in P20 only (fixtures: s9-d-s9-15-p20-fixtures.txt).
+Run 2 (this commit), the tool at d33ed20c, the same built files (no rebuild):
+
+Stage table: html 0, v01 0, v02 0, v03 0, v04 0, v05 0, v06 0, v07 0 (all exit 0; 242 pages).
+Gate table:
+  kit guard                      exit 0   kit guard: PASS (3 ToC rules, 1 rule with padding-bottom 17mm)
+  P1 to P21                      all exit 0; checks run 21, failures 0; RESULT PASS
+  P10                            14 of 14 chips, printed name Adventure 7.2, CEFR A2-
+  P20                            14 of 14 same page (lessons 6 and 9: hero pages 87 and 132)
+  P21                            toc_pages [2, 3], tracker_page 4, toc_entries 14 of 14, entries_per_toc_page [13, 1], target_equals_start_page 14 of 14 (book and delivered file)
+  V09 page map                   exit 0; 242 pages; 13 steps found in 14 of 14 lessons
+  V11 QR                         exit 0; lessons 1, 8, 14 on pages 8, 117, 208; payloads https://primary.reading-advantage.com/b/a7-2/{1,8,14} equal to article_url, book and delivered file
+  V12 live                       exit 0; 3 reads, each first GET 307 to /th/b/a7-2/<n>, second GET 200 with title Primary Advantage
+  V15                            exit 0; 0 prefaces; 14 keep containers; header_shares_page 14 of 14; RESULT PASS
+  V05 census                     exit 0; 2 non-ASCII non-Thai characters (U+00E9, U+2022), both also in the Quest 5 book; new characters 0
+  V06 re-check                   exit 0; 14 lesson files, each A4, 0 Type 3, 0 not embedded, Answer Key on the last page; 14 pdfx1a counterparts
+  V13                            digest equal True; failures 0
 Lesson ranges: 1:5-20, 2:21-36, 3:37-52, 4:53-68, 5:69-83, 6:84-99, 7:100-114, 8:115-129, 9:130-144, 10:145-159, 11:160-174, 12:175-190, 13:191-205, 14:206-221.
+Delivered file: ~/Desktop/print-ready/Primary-Advantage-Adventure-7.2_PDFX-1a.pdf sha256 4fafce89c5a1c9461da5e672476eb79428d34e7163678f5e4760e053da8701cc, 242 pages, held, no date.
+Held files before and after: unchanged (held-digests-before.txt, held-digests-after.txt): Quest 5 b2f2f26d, Quest 6.1 e477f55d, Quest 6.2 8f806a32, Adventure 7.1 80ef41bb.
+Pages over 35 percent blank: 76 of 242; worst page 3 (ToC page 2 of 2, one entry, 88.3 percent); worst lesson page 99 (Lesson 6, last page, 52.7 percent).
+Lessons whose start-page title wraps to two lines: 0 of 14 (text reading of pages 5, 21, ..., 206; the judge confirms by sight).
+Faults:
+  1. The brief omitted the filter stage.
+  2. V15 prints paragraph1_page 0 for lessons 6 and 9 (same hyphen line break; V15 and P17 keep the old match by D-S9-15). header_shares_page is True for 14 of 14, because the step 3 header shares the hero page.

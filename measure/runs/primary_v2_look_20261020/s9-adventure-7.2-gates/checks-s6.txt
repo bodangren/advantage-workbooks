@@ -34,7 +34,7 @@ P6: exit 0
 P7: exit 0
   P7 book: first_body_tag_holds_chibi True, classic_class_count 0, print_copy_unpkg 0
 P8: exit 0
-  P8: manifest git_head 092b1512bdbe8efefb7c12159d609197265728e2, head at check 092b1512bdbe8efefb7c12159d609197265728e2, same_head True, product_changed_since_manifest False
+  P8: manifest git_head d33ed20cb1a4204d0f2156f3686a7c253ee859de, head at check d33ed20cb1a4204d0f2156f3686a7c253ee859de, same_head True, product_changed_since_manifest False
   P8: render scope pathspecs (dashboard except its tests and dashboard/lib/print/book-lessons.ts; content/primary/adventure-7.2; primary/adventure-7.2-a2)
   P8: registry line of adventure-7.2 equals the line of the manifest True
   P8: manifest digests matched 56 of 56; entries in the manifest 56
@@ -141,16 +141,16 @@ P19: exit 0
   P19 lesson 12: score_page 183, strip_page 183, next_step_page 184, same_page True, strip_with_next False
   P19 lesson 13: score_page 198, strip_page 198, next_step_page 199, same_page True, strip_with_next False
   P19 lesson 14: score_page 214, strip_page 214, next_step_page 215, same_page True, strip_with_next False
-P20: exit 1
+P20: exit 0
   P20 lesson 1: hero_page 8, paragraph1_page 8, same_page True
   P20 lesson 2: hero_page 24, paragraph1_page 24, same_page True
   P20 lesson 3: hero_page 40, paragraph1_page 40, same_page True
   P20 lesson 4: hero_page 56, paragraph1_page 56, same_page True
   P20 lesson 5: hero_page 71, paragraph1_page 71, same_page True
-  P20 lesson 6: hero_page 87, paragraph1_page absent, same_page False
+  P20 lesson 6: hero_page 87, paragraph1_page 87, same_page True
   P20 lesson 7: hero_page 102, paragraph1_page 102, same_page True
   P20 lesson 8: hero_page 117, paragraph1_page 117, same_page True
-  P20 lesson 9: hero_page 132, paragraph1_page absent, same_page False
+  P20 lesson 9: hero_page 132, paragraph1_page 132, same_page True
   P20 lesson 10: hero_page 147, paragraph1_page 147, same_page True
   P20 lesson 11: hero_page 162, paragraph1_page 162, same_page True
   P20 lesson 12: hero_page 178, paragraph1_page 178, same_page True
@@ -160,5 +160,5 @@ P21: exit 0
   P21 book: toc_pages [2, 3], tracker_page 4, toc_entries 14 of 14, entries_per_toc_page [13, 1], target_equals_start_page 14 of 14, lesson_starts_found 14
   P21 delivered: toc_pages [2, 3], tracker_page 4, toc_entries 14 of 14, entries_per_toc_page [13, 1], target_equals_start_page 14 of 14, lesson_starts_found 14
 
-checks run 21, failures 1
-RESULT: FAIL
+checks run 21, failures 0
+RESULT: PASS
