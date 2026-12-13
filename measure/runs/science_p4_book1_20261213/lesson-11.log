@@ -1,0 +1,224 @@
+# Lesson log: Lesson 11 of the Science P4 Book 1 card
+
+track: science_p4_book1_20261213
+phase: Phase 3 (phase_base_sha d2d193df397eb3643bcad7909b30087674659b97)
+task: Lesson 11
+role: green (Route: Claude, it reads real data)
+run_id: 11058
+route: claude-agent/sonnet#high
+role_base_sha: 76c288846f31bd71612d1d05e067fc71261fefea
+head_at_commit_time_note: the Math card landed more commits in parallel (they touch only its own files and measure/tracks.md); this task does not touch them
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+no_product_file_edited: yes (no product file, test or audit script was edited)
+log_holds: labels, counts, hashes and paths only (no id, no lesson text, no Thai)
+
+## Step 1. The indicator and the topic row
+
+lesson: 11
+indicator_line_in_order_file: 11
+topic_rows: 1
+topic_row_corrected: yes (the English topic was widened to name the unit of the reading, and the key words were replaced by the 8 words of the package; the topic list stays outside the repository; topics_unique: yes)
+release_row_read: yes (the indicator text and the content group in the release folder)
+content_inside_row: yes (the lesson names the tool, shows the parts that matter for a reading, shows how to hang an object and read the number, and compares three readings; it makes no claim about mass or motion, which belong to lesson 12)
+process_term_link_in_release: 0 (no real link joins a process term to this indicator, so no process term is tagged)
+answers_checked: yes (text, reference, reason and hint read together for steps 5 to 11; each model answer repeats a fact of the article)
+named_set: the three objects are named in the second material of step 5 and in paragraph 3 of the article; the table of step 6 has a spare row; the model answer of step 8 states the count of that set
+safe_materials: yes (3 materials, all school items; one safety line on step 5 about holding the ring and keeping the feet clear; no heat, no electricity, no sharp item, no liquid spill; the heaviest object is within the range of the school tool)
+
+## Step 2. The English package
+
+package_path: ~/Desktop/handoff/science-p4-b1/package/s11.json
+package_exists: yes
+package_bytes: 21465
+package_tracked: 0
+package_tracked_control_count: 3
+meta_grade: 4
+lesson_grade: 4
+meta_book: science-p4-b1
+steps_in_order: 12
+pictures_in_package: 3
+thai_in_package: 0
+
+language_audit_before_first_compile: pass
+sentences_over_limit: 0
+imperatives_over_limit: 0
+choices_over_limit: 0
+language_audit_first_run: 1 hit (one picture brief sentence of 13 tokens in picture 3, shortened before the rerun)
+duplicate_audit_before_first_compile: pass
+duplicate_whole_values: 0
+duplicate_sentence_runs_4plus: 0
+duplicate_titles: 0
+duplicate_audit_first_run: 1 whole value (one option of 4 tokens in step 7, shared with lesson 9, reworded before the rerun)
+fixed_frames_listed: 1
+fixed_frames_by_step: step 4 item 1 count 11 (the collect-vocabulary prompt, the P3 frame, same as lessons 1 to 10)
+shape_audit_before_first_compile: pass
+shape_audit_first_run: 0 hits
+shape_audit_exit: 0
+packages_found: 11
+expected_last: 11
+file_set_complete: yes
+file_lesson_numbers_equal: yes
+model_answers_ok: yes
+hint_words_out_of_range: 0
+pictures_not_three: 0
+picture_slot_ids_not_unique: 0
+picture_on_step_4: 0
+forge_brief_sentences_out_of_range: 0
+picture_file_keys: 0
+drawing_mode_columns_populated: 0
+paragraph_length_check: 4 paragraphs of 44, 42, 49 and 46 words (each above the 35 word floor and below 60)
+short_field_probe_before_first_compile: the LOG_COPY_SCAN and a fixed-string search over the memory records ran with the package before the first compile; 0 hits, so no key word, option or model phrase needed a rewrite
+
+## Step 3. The node tags and the order check
+
+tags_source: the real snapshot of the P4 folder
+indicator_tagged_on_steps: 1 2 3 4 5 6 7 8 9 10 11 12
+process_term_tagged_on_steps: none (process_term_link_in_release is 0)
+standard_tagged_on_steps: 12
+lesson: 11 indicator_order: ok
+indicator_order_result: pass
+indicator_order_exit: 0
+indicator_order_run_after_package_written: yes
+indicator_order_rerun_in_step_4: yes (same result, lessons 1 to 11 all ok)
+file_set_complete_step_4: yes
+file_lesson_numbers_equal_step_4: yes
+
+## Step 4. The package check
+
+package_check_exit: 0
+steps: 12
+unknown_ids: 0
+thai_chars: 0
+slots: 87
+fails: 0
+warns: 0
+result: pass
+style_rows_warning: none (no row id and no step number to record)
+release_verify_exit: 0
+release_verify_result: ok
+release_verify_label_check: ok
+slot_list_path: ~/Desktop/handoff/science-p4-b1/slots/s11.txt
+slot_list_exit: 0
+slot_list_lines: 87
+slot_list_lines_equal_slots_label: yes
+slot_list_tracked: 0
+handoff_thai_count_package: 0
+handoff_thai_count_topics: 0
+handoff_thai_count_slots: 0
+
+## Step 5. The compile
+
+print_compile_wrapper: one heavy-run job, one scratch script with set -e (Ghostscript steps with TMPDIR=/tmp)
+layout_trials: 0
+layout_fix_round: 0
+content_fix_round: 0 (the first compile is the final compile; no wrong output found)
+pdf_sha256_first_compile: a752fae9738b4f1d7e2bba3f0107bc86cf83029aae1e5c29887b46071ca86bfd
+print_exit: 0
+pdfx_exit: 0
+make_pdfx_check_exit: 0
+repeat_exit: 0
+pages: 10
+pages_chrome: 10
+pages_repeat: 10
+page_size_ok: yes
+chrome_type3: 0
+pdfx_type3: 0
+pdfx_fonts_embedded: yes
+title_ok: yes
+titles_found: 12
+titles_in_order: yes
+key_heading_count: 0
+thai_chars_pdf: 0
+pdf_node_ids: 0
+slots_label: 87
+answer_reference_slots: 5
+printable_slots: 82
+th_markers: 82
+th_markers_equal_printable_slots: yes
+picture_boxes: 3
+picture_labels_match_slots: yes
+picture_captions_match: yes
+repeat_text_equal: yes
+repeat_pages_equal: yes
+pdf_paths_in_repo: 0
+port_3127_closed: yes
+pdf_path: ~/Desktop/handoff/science-p4-b1/pdf/Science-Advantage-P4-Book-1-Lesson-11_PDFX-1a.pdf
+pdf_exists: yes
+pdf_bytes: 425542
+pdf_sha256: a752fae9738b4f1d7e2bba3f0107bc86cf83029aae1e5c29887b46071ca86bfd
+pdf_tracked: 0
+
+## Style notes that differ from lessons 1 to 10 (labels only)
+
+style_step_1: the question is one how-question about a school object; the prediction prompt asks for a tool
+style_step_2: the key words are one tool name, one measure word, two parts of the tool, one unit word, two verbs and one result word; the definitions are one sentence each
+style_step_3: paragraphs of 42 to 49 words; two named pupils; paragraph 1 sets the aim and names the tool parts, paragraph 2 gives the steps of one weighing, paragraph 3 gives two more weighings, paragraph 4 gives the comparison and the claim
+style_step_5: the procedure holds 6 lines; the materials name one tool, one set of three objects and the record table; the safety line holds 2 short sentences
+style_step_6: table mode, 3 columns, 4 rows, one row for each object and one spare row
+style_step_7: answer positions b a c b; the options are short clauses of 1 to 4 tokens; one question has a one-word set of options
+style_step_8: the model answer has 5 sentences and names the set of three objects; each frame has two blanks
+style_step_9: the fill answers are key words; the word bank holds 4 answers and 2 distractors that the sentence form rules out
+style_step_10: the apply question gives two new objects with two readings and asks which is heavier and why; the model answer has 4 sentences
+style_step_11: the three questions use the form of lessons 4 to 10
+style_step_12: the first prompt asks for one example, the second asks for an action, the third is a draw prompt with two labels
+style_pictures: pic-1 on step 1, pic-2 on step 3, pic-3 on step 5; none on step 4; the briefs hold 3 short sentences each
+style_science_scope: the lesson shows the tool, the reading and the unit and compares weights; it gives no claim beyond the row
+
+## The scans
+
+log_copy_scan_final: see the labels below (run on the staged log, the earlier records and the commit message dump)
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+oneword_matches_rewritten: 0
+log_copy_whole_rewritten: 1 (one log line held a two-word key word of the package; the line was reworded and the scan was repeated)
+log_copy_run_rewritten: 0
+log_copy_fixed_frames: 0
+log_copy_files_scanned: 45
+commit_message_dump: ~/.cache/sci-g4-audit/commitlog/messages.txt (from track_base_sha to HEAD, taken before this commit)
+sentinel_scan_of_outputs: not applicable (no control package in this task)
+
+## Guards before the commit
+
+thai_grep_cached_exit: 1
+thai_grep_cached_output_lines: 0
+release_leak_cached_exit: 1
+release_leak_cached_output_lines: 0
+release_leak_cached_node_id_exit: 1
+handoff_thai_counts_all_zero: yes
+hygiene_result: pass
+staged_paths_outside_task: 0
+package_tracked_final: 0
+pdf_tracked_final: 0
+topic_list_tracked: 0
+scratch_copy_removed: yes (no scratch copy of real data other than the generator and the label script exists)
+no_push_of_real_data: yes
+publication_task_open: yes
+
+## Notes
+
+- The package, the slot list and the PDF stay in the handoff folder, outside the repository.
+- The look verdict is not in this log. The content review role of the phase writes it.
+- Deviation: none. The step 1 topic row was widened and its key words were replaced.
+- The scratch folder ~/.cache/sci-g4-trial/l11 holds the package generator and the label script only; no scratch copy of real data other than these two files exists.
+- Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: done
+run_id: 11058
+route: claude-agent/sonnet#high
+track: science_p4_book1_20261213
+phase: Phase 3 (phase_base_sha d2d193df397eb3643bcad7909b30087674659b97)
+task: Lesson 11
+role_base_sha: 76c288846f31bd71612d1d05e067fc71261fefea
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+commits: this log (sha recorded on the plan task line); the plan-evidence commit follows it
+tests_run: PACKAGE_CHECK exit 0 with 0 fails and 0 warns; LANGUAGE_AUDIT, DUPLICATE_AUDIT, SHAPE_AUDIT and INDICATOR_ORDER pass; RELEASE_VERIFY ok; PRINT_COMPILE labels all pass (pages 10)
+files_changed: measure/runs/science_p4_book1_20261213/lesson-11.log
+plan_updates: Lesson 11 to [x] with this log sha; Lesson 12 to [~]
+known_failures: none
+handoff: The package, the slot list and the PDF sit in the handoff folder of the card, outside the repository. The content review role reads every page. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
