@@ -1,0 +1,9 @@
+F2-G4 the P21 control on the held files, before any rebuild (08:3x, head b43c9e29). Command: proof-s5/s9-fix2-p21-control.py <label> <pdf> with S6_BOOK set, inside one heavy-run wrapper.
+quest-5 held-book (s6-quest5/quest-5-a1.pdf): PASS toc_pages [2], tracker_page 3, toc_entries 14 of 14, entries_per_toc_page [14], target_equals_start_page 14 of 14, exit 0
+quest-5 held-delivered (Primary-Advantage-Quest-5_PDFX-1a.pdf b2f2f26d): PASS, same counts, exit 0
+quest-6.1 held-book (s9-quest-6.1/quest-6.1-a1.pdf): PASS toc_pages [2], tracker_page 3, toc_entries 14 of 14, entries_per_toc_page [14], target_equals_start_page 14 of 14, exit 0
+quest-6.1 held-delivered (Primary-Advantage-Quest-6.1_PDFX-1a.pdf e477f55d): PASS, same counts, exit 0
+quest-6.2 held file of 08:03 (book quest-6.2-a1.pdf and delivered 87fe8779): PASS toc_pages [2, 3], tracker_page 4, toc_entries 14 of 14, entries_per_toc_page [11, 3], target_equals_start_page 14 of 14, exit 0 (the held file of 08:03 is already the fixed 240-page build, so it cannot be the failing control)
+quest-6.2 round 1 baseline book (~/.cache/s9-fix2-baseline/quest-6.2-a1-fix1.pdf, 239 pages, sha256 9592f352...): FAIL toc_pages [2], tracker_page 3, toc_entries 13 of 14, entries_per_toc_page [13], target_equals_start_page 13 of 14, exit 1
+quest-6.2 round 1 baseline delivered (~/.cache/s9-fix2-baseline/Primary-Advantage-Quest-6.2_PDFX-1a-fix1.pdf, digest 8276dc9c, 239 pages): FAIL toc_entries 13 of 14, exit 1
+Ruling: the failing control is the round 1 baseline (239 pages). Quest 5 PASS, Quest 6.1 PASS, Quest 6.2 round 1 FAIL with toc_entries 13 of 14.

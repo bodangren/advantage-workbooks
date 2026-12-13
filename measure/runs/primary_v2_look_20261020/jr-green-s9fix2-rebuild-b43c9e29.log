@@ -1,0 +1,103 @@
+Green B run, task S9.F2.3 (the second rebuild and gates F2-G4 to F2-G9), phase S9 fix round 2, track primary_v2_look_20261020
+Run id: 10790
+Route: claude-agent/sonnet#high. Red family: minimax. No coder subagent. No question tool.
+Role base (role_base_sha): b43c9e29b6bf0564db0d2d3c859133f1c367ef92 (git rev-parse HEAD at start)
+Phase base (phase_base_sha): eec618ea9815510b2e292f2e5f3117a0301cc20a
+Fix round base (fix2_base_sha): 5b542b17 (immutable)
+Kit commits in HEAD: 160dc453 (round 1 badge fit), d9a83b24 (round 2 table of contents pins and guard)
+Date: 2026-12-13
+Status: PASS. No product file, no test file, no helper, and no tool was edited to pass a gate.
+Thai rule: this role is Claude. No Thai character is printed in this log or in any evidence file (a scan of 230 files found 0).
+Wrapper rules: every heavy command ran in ONE heavy-run wrapper, never nested (HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400). TMPDIR was /home/daniebo/.cache/tmp; the Ghostscript steps (v03, v04, v07, P16) use /tmp inside the scripts.
+Delivery rule: no print order, no spend, no deploy, no database write, no dated line. Every delivery file stays held, with no date.
+Pre-build check: git status --short -- dashboard/lib dashboard/templates dashboard/__tests__ printed 0 lines.
+
+== Held delivery file digests, before and after
+Quest 5   before b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0 (227 pages)  after b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0  UNCHANGED
+Quest 6.1 before e477f55d3c836acac1dbe8c41d4ef9216e41645d1a790a9e600db9a05e46a0fd (238 pages)  after e477f55d3c836acac1dbe8c41d4ef9216e41645d1a790a9e600db9a05e46a0fd  UNCHANGED
+Quest 6.2 before 87fe8779d0b93e6e734b0745fcad539f50b7b66c47ca85004bfc1b5d3735d515 (240 pages, the build of 08:03)
+          after  8f806a32dce779101a622fed4e8011987d834098ceabdd8ed41b0de791020a14 (240 pages)  REPLACED BY DESIGN (the fixed book)
+          the round 1 delivered file (239 pages) has digest 8276dc9cbce265cc9e0a86a8225f1983b20793883647072f1276fe4d67da5b39; its copy is ~/.cache/s9-fix2-baseline/Primary-Advantage-Quest-6.2_PDFX-1a-fix1.pdf (exists, digest checked).
+Quest 6.2 book PDF (Chrome): quest-6.2-a1.pdf digest e7dfc599897f0693ffb75a6254ee10f74a15290dcd35e411260991f47cd7fa4f (240 pages; the build of 08:03 had 11dac10b...).
+The round 1 Chrome copy for gate F2-G7 is ~/.cache/s9-fix2-baseline/quest-6.2-a1-fix1.pdf (239 pages, digest 9592f352d6568f9a0837f2df9f7be8cd39e202817ed172f7668ae9edaca7bbc9).
+Quest 5 and Quest 6.1 were built outside the held folders: primary-v2-look/s9-fix2-quest-5, s9-fix2-quest-6.1, s9-fix2-delivery (env S6_WORK, S6_DELIV, S6_GATES, S6_LOOK as the rebuild script sets them).
+
+== The gate table
+Gate   | Result | Exit | Counts
+F2-G4  | PASS   | see below | Quest 5 PASS (14 of 14), Quest 6.1 PASS (14 of 14), Quest 6.2 round 1 baseline FAIL (toc_entries 13 of 14, exit 1)
+F2-G5  | PASS   | 0, 0, 0 (three rebuilds, tries=1, failed steps 0 each) | each book: checks run 21, failures 0; P10 14 of 14; P21 14 of 14; V09 PASS; V11 3 of 3 QR; V12 3 of 3 live reads (307 then 200); V15 PASS; V13 digest equal
+F2-G6  | PASS   | 0, 0 | Quest 5: equal 227, changed 0; Quest 6.1: equal 238, changed 0
+F2-G7  | PASS as "text order only" (ruling below) | tool exit 1 | 240 pages, tracker page 4 against 3, 237 compared, 2 differing (pages 61 and 92), word multisets equal
+F2-G8  | not in this role (the look judge runs once, after this rebuild)
+F2-G9  | PASS   | 0 | manifests at head b43c9e29 (three books); delivery files held; no dated line
+F2-G10 | not in this role (orchestrator)
+
+== F2-G4: the P21 control, before any rebuild
+Command: proof-s5/s9-fix2-p21-control.py (loads checks-s6.py and calls toc_reading, the function that check P21 uses), S6_BOOK set per book, one heavy wrapper. Evidence: s9-fix2-rebuild-evidence/f2-g4-p21-control.txt
+Quest 5 held book and held delivered file: PASS toc_pages [2], tracker_page 3, toc_entries 14 of 14, entries_per_toc_page [14], target_equals_start_page 14 of 14. Exit 0 each.
+Quest 6.1 held book and held delivered file: PASS, same counts. Exit 0 each.
+Quest 6.2 held file of 08:03 (book 11dac10b, delivered 87fe8779): PASS toc_pages [2, 3], tracker_page 4, toc_entries 14 of 14, entries_per_toc_page [11, 3]. The held Quest 6.2 file of 08:03 is already the fixed 240-page build, so it is not the failing control.
+Quest 6.2 round 1 baseline (239 pages): book PDF FAIL and delivered PDF FAIL, both toc_pages [2], tracker_page 3, toc_entries 13 of 14, target_equals_start_page 13 of 14. Exit 1 each.
+The failing control read the round 1 baseline copies (not the 08:03 held file). The control is not vacuous: Quest 6.2 round 1 fails with toc_entries 13 of 14.
+
+== F2-G5: the rebuilds
+Command per book: bash proof-s5/s9-fix2-rebuild-wait.sh <book> 1 (order quest-6.2, quest-6.1, quest-5). Output: s9-fix2-rebuild-evidence/rebuild-quest-*.log. Gate folders: s9-fix2-quest-6.2-gates, s9-fix2-quest-6.1-gates, s9-fix2-quest-5-gates.
+Each rebuild printed "REBUILD_OK <book> after 1 tries", "failed steps 0", and "kit guard: PASS" (the book HTML holds exactly 3 table of contents rules and exactly 1 rule with padding-bottom: 17mm; the working tree kit file equals HEAD).
+Quest 6.2: V01 240 pages exit 0; V02 exit 0; V03 exit 0; V04 exit 0; V05 exit 0; V06 exit 0; V07 28 of 28 exit 0. checks run 21, failures 0. P21 book and delivered: toc_pages [2, 3], tracker_page 4, toc_entries 14 of 14, entries_per_toc_page [12, 2], target_equals_start_page 14 of 14. P10 14 of 14 ("CEFR A1+"). V15: 0 prefaces, 14 keep containers, 14 of 14 same page. V05 census: 1 non-ASCII non-Thai character (U+2022), 0 new. V06 re-check of the 14 lesson files: A4, 0 Type 3, 0 not embedded, Answer Key last page, 14 counterparts. V13 digest equal. V09 PASS. V11: 3 of 3 QR payloads equal, 2 files each. V12: lessons 1, 8, 14 each 307 to the Thai path, then 200, title "Primary Advantage".
+Quest 6.1: V01 to V07 exit 0 (28 of 28); checks run 21, failures 0; P21 14 of 14 (toc_pages [2], tracker_page 3, entries [14]); P10 14 of 14 ("CEFR A1+"); V09, V11 (3 of 3), V12 (3 of 3 live reads), V15, V13 pass.
+Quest 5: V01 to V07 exit 0 (28 of 28); checks run 21, failures 0; P21 14 of 14 (toc_pages [2], tracker_page 3, entries [14]); P10 14 of 14 ("CEFR A1"); V09, V11 (3 of 3), V12 (3 of 3 live reads), V15, V13 pass.
+
+== F2-G6: Quest 5 and Quest 6.1 page images
+python3 -I -B proof-s5/s9-compare-look.py ~/.cache/s6-look-r2 ~/.cache/s9-fix2-quest-5-look: old pages 227, new pages 227, equal 227, changed 0, only old 0, only new 0. Exit 0.
+python3 -I -B proof-s5/s9-compare-look.py ~/.cache/s9-quest-6.1-look ~/.cache/s9-fix2-quest-6.1-look: old pages 238, new pages 238, equal 238, changed 0, only old 0, only new 0. Exit 0.
+Each table of contents stays on one page (P21). The two held files keep their bytes (see the digest table).
+
+== F2-G7: Quest 6.2 against the round 1 copy
+Command: python3 -I -B proof-s5/s9-fix2-toc-text.py <new quest-6.2-a1.pdf> ~/.cache/s9-fix2-baseline/quest-6.2-a1-fix1.pdf
+Result: new book 240 pages, tracker page 4; round 1 copy 239 pages, tracker page 3; compared pages 237; differing pages 2; differing page numbers 61 and 92. Exit 1.
+page 61: new digest 1db9cf1ab458bbf0, round 1 page 60 digest 95c702ed1660de32
+page 92: new digest a87fddbc770e05b4, round 1 page 91 digest b7a956c07073b6bc
+The tool and the checks were not edited. The orchestrator ruling (reversible by the PM) applies. The measurement (proof-s5/s9-fix2-g7-pages.py; evidence s9-fix2-rebuild-evidence/g7-pages-61-92.txt):
+page 61 (round 1 page 60): new 121 words, round 1 121 words; sorted-word multiset digest 1acb8767644a498c in both; multiset equal True. Raster 100 dpi 827x1123 both: differing pixels 393 (269 differ by more than 32 gray levels).
+page 92 (round 1 page 91): new 167 words, round 1 167 words; sorted-word multiset digest bd0611824a10babd in both; multiset equal True. Raster 100 dpi 827x1123 both: differing pixels 379 (249 differ by more than 32 gray levels).
+Both pixel counts sit in the 100 to 400 pixel anti-aliasing range that the strategy gives for a one-page shift. No page is missing or extra. Gate F2-G7 passes as "text order only": 235 of 237 pages equal in text order; pages 61 and 92 hold the same words in a different cell order (the match-the-words tables as pdftotext reads them). Pages 2 and 3 hold 12 and 2 entries.
+
+== F2-G9: manifests and delivery
+s9-quest-6.2-manifest.txt, s9-quest-6.1-manifest.txt, s6-manifest.txt: git_head b43c9e29b6bf0564db0d2d3c859133f1c367ef92 in all three (rewritten by the rebuild script). The Quest 6.2 manifest holds the new delivered digest 8f806a32... and 240 pages. The Quest 6.1 and Quest 5 manifests changed by the git_head line only. P8 (git_head equals head at check, 56 of 56 digests) and P9 (file name exact, digest equals manifest, 0 other Quest 6.2 interior files in the print folder) passed in Quest 6.2.
+The working-tree manifest edit of s9-quest-6.2-manifest.txt from 08:04 is replaced by this run. No manifest line holds a date. No order, no spend, no deploy, no database write ran.
+
+== Look inputs for the final judge (Quest 6.2, item 6)
+The rebuild script writes the Quest 6.2 look inputs to ~/.cache/s9-fix2-quest-6.2-look (pages, sheets, index, map). The brief names ~/.cache/s9-quest-6.2-look. I renamed the old folder (the round 1 judged inputs, 239 pages) to ~/.cache/s9-quest-6.2-look-fix1 (nothing deleted) and rebuilt ~/.cache/s9-quest-6.2-look with S6_BOOK=quest-6.2 and S6_LOOK set: make-s6-look.py (pages 240, tiles 240, sheets 8, lessons 14; rasters at 80 dpi; lesson ranges 1:5-20, 2:21-35, 3:36-51, 4:52-66, 5:67-81, 6:82-97, 7:98-112, 8:113-127, 9:128-142, 10:143-157, 11:158-172, 12:173-188, 13:189-203, 14:204-219), make-s6-thai-input.py (non-package-strings.json: 353 unique strings, 1 with Thai, 0 Thai other than the known heading), and s9-blank-table.py (page-blank.tsv: 240 pages, 78 pages with blank space over 35 percent, a nonblocking note). The folder ~/.cache/s9-fix2-quest-6.2-look holds the same pages and sheets, without the blank table and the strings file.
+
+== Files added or changed in the repository by this role
+measure/runs/primary_v2_look_20261020/jr-green-s9fix2-rebuild-b43c9e29.log (this log)
+measure/runs/primary_v2_look_20261020/s9-fix2-quest-6.2-gates/, s9-fix2-quest-6.1-gates/, s9-fix2-quest-5-gates/ (the records of the three rebuilds; small text files, no image)
+measure/runs/primary_v2_look_20261020/s9-fix2-rebuild-evidence/ (the rebuild logs, the F2-G4, F2-G6, F2-G7 outputs, the look run output)
+measure/runs/primary_v2_look_20261020/s9-quest-6.2-manifest.txt, s9-quest-6.1-manifest.txt, s6-manifest.txt (rewritten at head b43c9e29)
+measure/runs/primary_v2_look_20261020/proof-s5/s9-fix2-p21-control.py, proof-s5/s9-fix2-g7-pages.py (two small read-only scripts that hold the commands of F2-G4 and the F2-G7 detail)
+No product file, test file, helper, kit file, or existing tool changed.
+
+== Faults and notes
+1. F2-G4: the held Quest 6.2 file of 08:03 is the fixed build and passes P21 (14 of 14, entries [11, 3]). The failing control used the round 1 baseline copies. The strategy text expected the failure on the held file; the held file had been replaced before this role started.
+2. The 08:03 build printed entries_per_toc_page [11, 3] and the rebuild of this role printed [12, 2] with the same committed kit. The strategy measured 12 + 2. The 08:03 build may have run while a mutant of the Green role was live (a first-run-mutant record sits in the Quest 6.2 gates folder). Both are 14 of 14. This is a note, not a failure.
+3. F2-G7: the tool exits 1 on pages 61 and 92. The ruling above applies. The tool was not edited.
+4. The tool-written copy of my helper script held two Thai characters as literal text; I replaced them with the escape sequence before the commit. The committed files hold 0 Thai characters.
+5. Gate F2-G8 (the look judge on Quest 6.2) is next. The plan markers are not flipped by this role.
+
+MEASURE_AGENT_RESULT
+role: measure-green-b
+run_id: 10790
+status: pass
+track: primary_v2_look_20261020
+phase: Phase S9 fix round 2
+task: S9.F2.3 (the second rebuild and gates F2-G4 to F2-G9)
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: b43c9e29b6bf0564db0d2d3c859133f1c367ef92
+fix2_base_sha: 5b542b17
+head: see the commit that holds this log
+tests_run: F2-G4 control (Quest 5 PASS, Quest 6.1 PASS, Quest 6.2 round 1 FAIL 13 of 14); three rebuilds, each checks run 21 failures 0; F2-G6 equal 227 and 238, changed 0; F2-G7 237 compared, 2 text-order differences with equal word multisets
+files_changed: see "Files added or changed" above
+plan_updates: none (no plan marker flipped)
+known_failures: s9-fix2-toc-text.py exits 1 on pages 61 and 92 (text order only, word multisets equal, ruling applied)
+handoff: next is gate F2-G8, the look judge on the rebuilt Quest 6.2 with the inputs in ~/.cache/s9-quest-6.2-look. Quest 6.2 held file is now 8f806a32 (240 pages).
+END_MEASURE_AGENT_RESULT
