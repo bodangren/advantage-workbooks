@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import Handlebars from 'handlebars';
 import { describe, expect, it } from 'vitest';
 import { getMathStyles } from '../lib/math/styles';
 import { renderMathLesson } from '../lib/math/render';
@@ -52,6 +54,20 @@ async function printed(field: Field, text: string, grade = 4): Promise<Element> 
   return target;
 }
 function styles(): string { return getMathStyles(); }
+/** The global Handlebars helper list at module load, before any render of this file. */
+const globalHelpersAtLoad = Object.keys(Handlebars.helpers).sort();
+const gradeInput = '1/2 and 2 1/3 and 12 ÷ 4 and 3 × 4 and 9 − 5 and 4 + 5 and km/h and 0.75';
+/** The sha256 of the grade 3 body of the lesson built by `gradeLesson`, taken at the sign Red base. */
+const GRADE3_BODY_SHA256 = 'a886e7ca323aaddf9e7ee36d8b3d61ead0db5561ebf606c131b012f83627436e';
+function gradeLesson(grade: number): Record<string, any> {
+  const lesson = structuredClone(buildMathLesson()) as Record<string, any>;
+  lesson.grade = grade;
+  for (const field of fields) setField(lesson, field, `${field.id} ${gradeInput}`);
+  return lesson;
+}
+function withoutStyle(html: string): string {
+  return html.replace(/<style data-math>[\s\S]*?<\/style>/, '');
+}
 
 describe('Math print sign contract', () => {
   it.each(fields)('S1 %s prints a structured fraction', async (field) => {
@@ -112,6 +128,20 @@ describe('Math print sign contract', () => {
     const el = await printed(fields[0], '1/2 and 2 1/3', grade);
     expect(el.textContent).toContain('1/2 and 2 1/3');
     expect(el.querySelector('[data-frac], [data-mixed]')).toBeNull();
+    const html = await renderMathLesson(gradeLesson(grade) as never);
+    const spans = Array.from(doc(html).querySelectorAll('.bl-en'));
+    expect(spans.length).toBeGreaterThanOrEqual(fields.length);
+    for (const span of spans) {
+      expect(span.children).toHaveLength(0);
+      expect(span.innerHTML).toBe(
+        (span.textContent ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
+      );
+    }
+    expect(withoutStyle(html)).not.toMatch(/data-frac|data-mixed/);
+  });
+  it('S8 pins the grade 3 body', async () => {
+    const html = withoutStyle(await renderMathLesson(gradeLesson(3) as never));
+    expect(createHash('sha256').update(html).digest('hex')).toBe(GRADE3_BODY_SHA256);
   });
   it('S9 leaves Thai-side slot text untouched', async () => {
     const lesson = structuredClone(buildMathLesson()) as Record<string, any>;
@@ -133,10 +163,8 @@ describe('Math print sign contract', () => {
     expect(rendered).not.toContain('SIGN-ANSWER-SENTINEL');
   });
   it('S11 does not add helpers to global Handlebars', async () => {
-    const Handlebars = (await import('handlebars')).default;
-    const before = Object.keys(Handlebars.helpers).sort();
     await renderMathLesson(buildMathLesson() as never);
-    expect(Object.keys(Handlebars.helpers).sort()).toEqual(before);
+    expect(Object.keys(Handlebars.helpers).sort()).toEqual(globalHelpersAtLoad);
   });
   it('S12 renders the same expression deterministically', async () => {
     const a = await printed(fields[0], 'Add 1/2 and 2 1/3.');
