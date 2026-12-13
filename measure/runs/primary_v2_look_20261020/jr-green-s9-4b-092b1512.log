@@ -32,3 +32,17 @@ Lessons whose start-page title wraps to two lines: 0 of 14 (text reading of page
 Faults:
   1. The brief omitted the filter stage.
   2. V15 prints paragraph1_page 0 for lessons 6 and 9 (same hyphen line break; V15 and P17 keep the old match by D-S9-15). header_shares_page is True for 14 of 14, because the step 3 header shares the hero page.
+
+Run 3 (decision D-S9-16, after Review A FAIL of d33ed20c, run 10807): P20 rewritten in checks-s6.py (commit d6e95ce43b6b24e910e2d2c765032f830a03fde4); the book was NOT rebuilt.
+  Review A findings: F1 (a space after a hyphen was joined), F2 (substring match), F3 (a copy outside paragraph 1 passed). Fixed in P20 only; fixture record s9-d-s9-15-p20-fixtures.txt holds old and new exits.
+  The rule: line-end hyphen join before the six-token cut; whole-token compare; exactly one occurrence before the Multiple Choice page; that place is the hero page; the footer ("Page n" line and after) and the running header are not read.
+  Deviation from the wording of D-S9-16 (recorded in the fixture record): 12 tokens instead of 6, and the part of the lesson before the questions instead of the whole lesson.
+    Reason 1: the six words of Quest 6.2 lesson 10 occur twice in its own paragraph 1 (the 6-token rule failed that held book, 13 of 14).
+    Reason 2: the six words of Quest 6.1 lesson 8 occur again in a fill-in-the-blanks exercise (the whole-lesson rule failed that held book, 13 of 14).
+  Read-only P20 on the held books with the final tool: Quest 5 14 of 14 (exit 0), Quest 6.1 14 of 14 (exit 0), Quest 6.2 14 of 14 (exit 0); Adventure 7.2 14 of 14 (exit 0).
+  P17, P18, P19, P21 and V15 on the Adventure 7.2 inputs: outputs byte-equal between the tool of d33ed20c and the final tool (5 of 5).
+  Re-run of the Adventure 7.2 checks from the existing gate inputs (manifest, checks, v09, qr): checks run 21, failures 0, RESULT PASS; every stage exit 0. V15 re-run: byte-equal to the earlier record.
+  Changed gate records: only the P8 head identifier (manifest git_head and head at check) and the manifest file line of that head. V11, V12, V13, census and re-check records did not change.
+  Delivered file unchanged: sha256 4fafce89c5a1c9461da5e672476eb79428d34e7163678f5e4760e053da8701cc, 242 pages, held. Held files unchanged: Quest 5 b2f2f26d, Quest 6.1 e477f55d, Quest 6.2 8f806a32, Adventure 7.1 80ef41bb.
+  Known open items: N1 (zero lesson ranges returns success) goes to the debt register; V15 still prints paragraph1_page 0 for lessons 6 and 9, and P17 is unchanged by decision.
+  Labels of two rows (b, h3) of the fixture record were corrected in the commit of this log.
