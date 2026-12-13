@@ -137,7 +137,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 - [b] **Track: Primary injector: write lesson packages into the live and cutover Primary databases, and verify them (task C10).** *(Created: 2026-10-01)*
   *Link: [./tracks/primary_injector_20261001/](./tracks/primary_injector_20261001/)*
-  *Status: levels 5 to 9 (550 packages) written to production primary_v2, verified, published and tags.json exported (level 9 published 2026-12-12, 88b4da0e); Phase 10 deletion script reviewed (round 3 PASS) and rehearsed on a fresh copy (Task 10.5); the real deletion, Task 10.6, waits for Daniel's deletion Task cmU5X2FZd3RTby1uWXFUVw (deferred:deletion)* (marker [b] 2026-12-12: only Task 10.6 waits, for Daniel's approve; set it back to [~] when the real deletion runs)
+  *Status: levels 5 to 9 (550 packages) written to production primary_v2, verified, published and tags.json exported (level 9 published 2026-12-12, 88b4da0e); Phase 10 deletion script reviewed (round 3 PASS) and rehearsed on a fresh copy (Task 10.5); Task 10.6 done 2026-12-13: 41 old level 5 articles unpublished and 861 child rows deleted, one article with a lesson_progress row kept with its 21 rows, 0 student answer changes (Cloud SQL backup ids 1797119156660 and 1797119692702, Daniel's deletion Task cmU5X2FZd3RTby1uWXFUVw); final acceptance and closeout follow*
   *E12 real write: no write (decision 2026-11-27); C10 verified 248 of 250*
 
 - [~] **Track: v2 workbook look: the Chibi Quest look of the new app and its step names for the Primary levels 5–9 books; Quest 5 printer file on hold, no date (strategy v1.18).** *(Created: 2026-10-20)*
