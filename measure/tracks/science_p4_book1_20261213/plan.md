@@ -146,7 +146,7 @@ Each lesson task writes its labels to `measure/runs/science_p4_book1_20261213/le
 
 Step 1 takes the indicator of the order file of the pre-flight task. When the pre-flight reports fewer P4 indicators than the plan needs, the lesson tasks stop at the last available indicator and the card records the shortfall in its closeout note.
 
-## Phase 1: The base, the audit scripts, the P4 snapshot and the indicator order [phase_base_sha: <sha>]
+## Phase 1: The base, the audit scripts, the P4 snapshot and the indicator order [phase_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462]
 
 **Note 2026-12-14.** The fact finding found no code delta for Science (`spec.md`, section "What the P3 harness hard-codes"). This phase holds no Red round and no Green round. The audit scripts come first, before any task that needs a scan (spec review of 0fea860b, F1).
 
