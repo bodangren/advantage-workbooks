@@ -1,0 +1,99 @@
+Look judge S9-V10, task S9.8 (Adventure 9.1), fix round 3 (kit rule B-4 and the N11 score box; rule A-1 did not run), run 10875, route claude-agent/sonnet#xhigh.
+Report only: no commit, no product file edited, no spend, no database, no network call, no Thai quoted.
+Audited head 60699831525d25a30d1b5ff8e94beaff93c92794 (HEAD at the start; later than b25354f2, the delivery commit of Green B). HEAD was d99fd855 at the end: two commits of other roles (7c59e368, d99fd855) that change files under measure/ only.
+git diff --name-only 60699831 HEAD and git diff --name-only 1ecd8d1f HEAD (1ecd8d1f is the git_head line of the manifest) list 0 files outside measure/. The kit blob chibi-quest-styles.ts at HEAD is 857074fc, equal to the manifest.
+Delivered file: ~/Desktop/print-ready/Primary-Advantage-Adventure-9.1_PDFX-1a.pdf, sha256 c91db462e1a18264b066fe0af6cc7f1e054bbac09e50aafabfd32ced25f81dcb. It equals the line 'delivered book' of s9f3-adventure-9.1-manifest.txt at the start and at the end.
+261 pages, 594.96 x 808.08 pt (210 x 285 mm), PDF 1.3, PDF/X-1a:2001, 7 fonts embedded, 28281820 bytes, title 'Primary Advantage Workbook - Adventure 9.1'.
+Round-2 file for comparison: ~/Desktop/print-ready/primary-v2-look/s9f3-superseded/Primary-Advantage-Adventure-9.1_PDFX-1a.round2.pdf, sha256 b964dd01..., the digest that the round-2 judge recorded as its judged file.
+
+== Gate result ==
+Gate S9-V10: pages looked at 261 of 261; pages with findings 116 (all nonblocking, the same set as round 2); blocking findings 0. The gate passes.
+Verdict on the score box: PASS on 14 of 14 lessons.
+Worst pages (blank percent, all nonblocking, all equal to round 2): 3 (76.2), 142 (74.7), 75 and 159 (62.4), the 12 N2 pages 14, 31, 48, 65, 82, 99, 115, 149, 182, 199, 216, 233 (61.3), 24 and 226 (60.6), 178 (59.7), 162 (58.4), 9, 43, 60 (57.1).
+
+== Must-do 1: the score box on 14 lessons ==
+Pages: 14, 31, 48, 65, 82, 99, 115, 132, 149, 166, 182, 199, 216, 233.
+Each page prints 'MY SCORE:' with a circle and '/ 4', and under the bar the three labels 'Excellent (4/4)', 'Good (3/4)' and 'Review needed (2 or less)'.
+Text layer (look-judge-s9-10-scorebox.py): total 4, label '(3/4)' and 'Review needed (2 or less)' on 14 of 14. The text layer drops the 'll' of 'Excellent' (reads 'Exce ent'); the old file did the same; the raster reads 'Excellent (4/4)'.
+By sight: I read all 14 pages at 150 dpi, and the 14 score rows at 200 dpi in 2 sheets of 7 crops. The bar, the circle and '/ 4' sit inside the text column; the three pills sit under the bar; nothing overflows, nothing clips.
+Position: 12 pages hold question 4 and the box at the page top (box y 93.7 mm, lowest text 108.9 mm): 14, 31, 48, 65, 82, 99, 115, 149, 182, 199, 216, 233 (N2). Pages 132 and 166 hold questions 2 to 4 and the box (y 233.4 mm, lowest text 248.9 mm; page number at about 266 mm). Score box alone at a page foot: 0.
+Total against questions: 'Choose one answer' prints 4 times in each of the 14 lessons, so '/ 4' is right.
+
+== Must-do 2: pixel diff of the round-2 file and the new file ==
+Method: both files rendered at 120 dpi (look-judge-s9-render.sh), grey difference per page (look-judge-s9-8r3-pixdiff.py).
+Threshold 0 (any difference): pages 261, equal 247, changed 14. The changed pages are 14, 31, 48, 65, 82, 99, 115, 132, 149, 166, 182, 199, 216, 233 (equal to the list of Green B).
+On each changed page the difference lies in two bands inside the score box area, x 41.7 to 184.8 mm:
+ 12 pages: y 93.6 to 97.6 mm (the '/ 5' to '/ 4' digit at the right end of the bar) and y 103.9 to 110.3 mm (the pill labels); 3424 to 3431 pixels.
+ Pages 132 and 166: y 233.7 to 237.5 mm and y 243.8 to 250.2 mm; 3435 and 3436 pixels.
+That is the band of Green B (one band of 53 px height at 80 dpi, x 132 to 581 px, which is x 41.9 to 184.5 mm and y about 16.8 mm tall). The claim is right on 14 of 14 pages (checked by script, not only on 4).
+Side by side (look-judge-s6-montage.py, pages 14, 99, 132, 233): the bar outline, the fill, the circle and the pill shapes and widths are identical in old and new. Only the digit and the label text differ ('/ 5' to '/ 4'; '(5/5)', '(4/5)', '(3 or less)' to '(4/4)', '(3/4)', '(2 or less)').
+Text layers of the old and the new file (pdftotext per page): they differ on the same 14 pages and in the two score lines only.
+
+== Must-do 3: the 247 equal pages ==
+- The record s9f3-adventure-9.1-gates/page-digests.tsv lists 261 rows, 247 equal. Its digests equal my sha256 of the files in both look folders on 261 of 261 pages (0 mismatches).
+- The old look folder ~/.cache/s9-adventure-9.1-look equals my own 80 dpi render of the round-2 file byte for byte on 261 of 261 pages. The new folder equals my own render of the delivered file on 261 of 261 pages.
+- At 120 dpi and threshold 0 the 247 pages show no pixel difference against the round-2 file.
+- The text layers differ on the 14 score box pages only.
+So the 247 pages equal the round-2 pages that the earlier judge looked at (round-2 file b964dd01, judged by run 10828).
+
+== Must-do 4: ToC, starts, QR, pictures, back sections ==
+ToC (pages 2 and 3 read in full at 150 dpi): page 2 holds lessons 1 to 11 with 5, 22, 39, 56, 73, 90, 107, 123, 140, 157, 174. Page 3 holds lessons 12 to 14 with 190, 207, 224. 14 of 14. look-judge-s9-8-textchecks.py read 11 of 11 on page 2 and found the 14 header-strip start pages 5, 22, 39, 56, 73, 90, 107, 123, 140, 157, 174, 190, 207, 224 (0 mismatches). Nothing clips. Page 3 is 76.2 percent blank (D-S9-11). Tracker on page 4.
+Start pages: the chips 'Level 9' and 'CEFR A2+' print on one line on 14 of 14 (look-judge-s9-chips.py: pills 5.9 and 5.1 mm; page 5 5.3 and 5.3 mm). Band 29.0 mm on 12 pages and 43.0 mm on pages 90 and 157. I read pages 90 and 157 at 150 dpi: the title wraps and the last word ('Room', 'Walk') stands alone on line 2; the chips stay on line 1 at the right; nothing clips or overlaps; the Thai glyphs show with no tofu.
+QR: 28 of 28 decode (jsqr, 300 dpi) to https://primary.reading-advantage.com/b/a9-1/<n> (14 step 3 codes on pages 8, 25, 42, 59, 76, 93, 109, 126, 143, 160, 176, 193, 210, 227) and .../<n>/writing (14 step 12 codes on pages 19, 36, 53, 70, 87, 104, 120, 137, 154, 171, 187, 204, 221, 238). Each equals the project file. No network call.
+Pictures: 42 of 42 present, 39 pages, each 85 x 85 mm at 300 to 301 ppi, 0 under 150 ppi; the picture windows hold drawn content (grey spread 40.5 to 84.8).
+Back sections: Glossary 241 to 243, Answer Key 244 to 246, Spelling Practice 247 to 260, Certificate 261. All pixel-equal to round 2. Seen on contact sheets 8 and 9.
+Step 3 group: header, QR text and key text on one page in 14 of 14 lessons (look-judge-s9-8r3-step3pages.py). The group montage shows the hero picture and the whole paragraph 1 on that page in 14 of 14.
+
+== Must-do 5: counts and new classes ==
+N2 (question 4 and the box alone on a page): 12 of 14 (round 2: 12 of 14).
+N8 (start title wraps): 2 of 14, pages 90 and 157 (round 2: 2 of 14).
+Lone step 4 box: 13 pages (28, 45, 62, 79, 96, 112, 129, 146, 163, 179, 196, 213, 230). Lone step 5 box: 2 pages (130, 164). Equal to round 2 and to the Green B counter (13, 2, puzzle cases 129, 163, 179).
+Pages over 35 percent blank: 103 (round 2: 103; the lists are equal; the blank percent differs on 0 of 261 pages). Over 50 percent: 48. Over 60 percent: 18. Classes A 12, B 3, C 14, D 16, E 14, F 12, G 17, X 15 = 103 (equal to round 2). 0 empty pages. 0 pages with an internal gap over 60 mm.
+Orphans: look-judge-s6-orphans.py flags 0 pages. Steps in order 14 of 14 lessons. Footers right on 260 of 260 pages. Margins 19.9 to 20.1 mm left, 19.9 to 22.4 mm right on 260 pages (page 1 is full bleed). Text layer: 0 words outside the page box, 4 'fl' boxes within 3 mm of the edge (N6, pages 125, 134, 191, 201), 0 overlaps, 0 replacement characters. Census: 1 non-ASCII non-Thai character (U+2022), 0 new. Forbidden strings: 0 hits.
+New class: one nonblocking nit that round 2 did not report (N16): the ToC description column starts at a different x on each entry (68.7 to 87.6 mm on page 2; 69.3 to 76.1 mm on page 3). The pages are pixel-equal to round 2, so the round did not cause it. Nothing clips. No other new class.
+Round-2 note N12 (the score box read '/ 5' with 4 questions) is closed by this round.
+Look at the hairline above each 'My answer' row: at 150 dpi it shows grey on some pages and brown on others. At 300 dpi it is the same brown (171, 127, 74) on pages 14 and 48. It is an anti-alias effect of the raster, not a print defect, and it is equal in old and new.
+
+== Nonblocking findings (full text in the JSON) ==
+N1 white space 103 pages. N2 12 of 14. N3 title page. N4 certificate border. N5 ToC has no back-section lines. N6 'fl' boxes in the text layer. N7 ToC 11 + 3. N8 two wrapped start titles. N9 lone step boxes 13 + 2 (rule A-1 did not run). N10 step 2 tail, page 142. N11 glossary Thai wraps. N13 page 227 hyphen break. N14 closed round-2 N12. N15 'Exce ent' in the text layer. N16 ToC description column ragged. N17 limit note.
+Blocking findings: none.
+
+== Limits ==
+18 pages were opened one by one at 150 dpi: the 14 changed pages and pages 2, 3, 90, 157. 54 pages were seen in montages (the 28 neighbours of the changed pages, 12 lesson starts, 14 step 3 groups). All 261 pages were seen as tiles on the 9 contact sheets (about 30 dpi) and went through the machine checks, the digest check and the pixel diff. 189 pages were seen only on the tile, by the machine checks and by the diff; they equal pages that the round-2 judge saw in group views.
+I did not repeat the 3 live reads of Green B. I made no network call. I ran look-judge-s9-10-scorebox.py without a copy (a cp was refused by the shell); the output went to ~/.cache/s9-adventure-9.1-judge-r3/sb-new.
+
+== Page-seen table ==
+Z150: 2, 3, 14, 31, 48, 65, 82, 90, 99, 115, 132, 149, 157, 166, 182, 199, 216, 233.
+SB (200 dpi crops of the score row): 14, 31, 48, 65, 82, 99, 115, 132, 149, 166, 182, 199, 216, 233.
+CMP (old and new side by side): 14, 99, 132, 233.
+G neighbours: 13, 15, 30, 32, 47, 49, 64, 66, 81, 83, 98, 100, 114, 116, 131, 133, 148, 150, 165, 167, 181, 183, 198, 200, 215, 217, 232, 234.
+G lesson starts: 5, 22, 39, 56, 73, 107, 123, 140, 174, 190, 207, 224 (90 and 157 are in Z150).
+G step 3 groups: 8, 25, 42, 59, 76, 93, 109, 126, 143, 160, 176, 193, 210, 227.
+C (contact sheet tile, 9 sheets): 1 to 261. A (machine checks): 1 to 261. D (digest, pixel diff, text diff): 1 to 261.
+
+== Verdict ==
+PASS. Gate S9-V10 for Adventure 9.1 after fix round 3: every page looked at (261 of 261), 0 blocking findings.
+The score box prints '/ 4' and the labels of 4 on 14 of 14 lessons, inside its band. Only the score box area differs from the round-2 file (14 pages). The other 247 pages equal the round-2 pages to the pixel.
+The ToC (pages 2 and 3) prints 14 of 14 entries (11 + 3) with the right start pages. QR 28 of 28. Pictures 42 of 42.
+Confidence: high for the score box, the pixel diff, the 247 equal pages, the ToC, the chips, the QR codes, the pictures, the step order and the white-space numbers. Medium-high for the 189 pages seen on the tile and by the machine checks only.
+retry_recommendation: none.
+
+== Facts changed ==
+None. The look judge changes no company-facing fact. The delivery file stays held, with no date, no print order, no spend, no deploy and no database write.
+
+== Files written by this role ==
+measure/runs/primary_v2_look_20261020/look-judge-s9-adventure-9.1-r3-60699831.json and .log, and the new helpers look-judge-s9-8r3-pixdiff.py and look-judge-s9-8r3-step3pages.py. Rasters, views, crops and tables are in ~/.cache/s9-adventure-9.1-judge-r3/ (outside the repository). No product file, no plan line and no commit. I touched no file or cache of another book and no file of an earlier judge run.
+
+MEASURE_AGENT_RESULT
+run_id: 10875
+role: measure-ux-look-judge (Measure Review C route)
+status: pass
+track: primary_v2_look_20261020
+phase: Phase S9, fix round 3, task S9.F3.4 (Adventure 9.1), gate S9-V10
+commits: none
+tests_run: gate S9-V10 look pass: 261 of 261 pages looked at, 0 blocking findings; score box 14 of 14 ('/ 4', Excellent (4/4), Good (3/4), Review needed (2 or less); 4 questions in each lesson; 0 alone at a page foot); pixel diff old against new at 120 dpi, threshold 0: 247 equal, 14 changed, only in the score box area (x 41.7 to 184.8 mm); digest record equals sha256 of both look folders 261 of 261; old folder equals my render of the round-2 file 261 of 261; text layers differ on the same 14 pages only; ToC 14 of 14 (11 + 3); chips 14 of 14 one line; step 3 group on one page 14 of 14; steps in order 14 of 14; footers 260 of 260; QR 28 of 28; pictures 42 of 42; text layer 0 overlaps, 0 clipped words, 0 tofu; orphans 0; 103 pages over 35 percent blank (nonblocking); N2 12 of 14; N8 2 of 14; lone step 4 box 13 pages; lone step 5 box 2 pages
+files: measure/runs/primary_v2_look_20261020/look-judge-s9-adventure-9.1-r3-60699831.json; look-judge-s9-adventure-9.1-r3-60699831.log; look-judge-s9-8r3-pixdiff.py; look-judge-s9-8r3-step3pages.py
+plan_updates: none
+known_failures: none blocking; nonblocking: N1 103 white-space pages, N2 12 of 14 lessons, N8 two start titles wrap (pages 90, 157), N9 lone step 4 box (13 pages) and step 5 box (2 pages), N10 page 142, N16 ToC description column not aligned (new note, present in round 2)
+handoff: Orchestrator may mark gate S9-V10 as passed for Adventure 9.1 after fix round 3. Delivery file stays held, no date. retry_recommendation: none.
+END_MEASURE_AGENT_RESULT
