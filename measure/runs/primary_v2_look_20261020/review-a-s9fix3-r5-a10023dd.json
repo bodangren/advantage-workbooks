@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "a10023dd6d6049bd290a76ed6e073d5bf357b532",
+  "audited_head_sha": "a10023dd6d6049bd290a76ed6e073d5bf357b532",
+  "run_id": 10960,
+  "status": "pass",
+  "summary": "The product did not change after run 3. All 113 closure tests passed without skips. Two notes concern the sequence of events. No blocker remains in Review A.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "R5-A1 [note] review-a: measure/tracks/primary_v2_look_20261020/plan.md:524 groups both review passes before the test addition in the task description. Run 10918 added the tests in 44f3c142 after run 3. Both run 4 reviewers then tested them at e2b69694. Separate the run 4 confirmation from the original task order. The result and the cited commits are correct.",
+    "R5-A2 [note] review-a: measure/tracks/primary_v2_look_20261020/plan.md:498,502 and measure/tech-debt.md:12 item (20) describe six old scales in the present tense. Mark those sentences as an interim count. The final update at plan.md:479 and the later sentence in item (20) correctly report all 11 replacements. The 154 held checks confirm that outcome."
+  ],
+  "evidence": [
+    "HEAD matched the role base and audited head a10023dd6d6049bd290a76ed6e073d5bf357b532 before and after both runs. The phase and fix3 bases are ancestors. The fix3 base is 5b34a77222c84aec8b553869f7095ab28d6a91b3.",
+    "The exact phase diff lists 29 dashboard paths, 2488 Measure paths and 150 Primary paths. I used Git metadata only for Primary files. I checked committed records instead of reading book content, built HTML or PDF text.",
+    "The non-Measure diff from b28bd6a6 contains only the checker test (185 lines) and renderer test (184 lines). Commit 44f3c142 added both. No proof script changed after b28bd6a6. No library, template or app file changed after f32514b1.",
+    "Four commits follow e2b69694. All changed only Measure files: 51d9e1d0 added the adversarial records, 1b60762d added both run 4 reviews, 199d1f38 updated tech debt and a10023dd updated S9.A. The changed_files list gives this run 4 to run 5 delta.",
+    "I read both run 4 results first. Runs 10924 and 10925 both passed at e2b69694 with no blockers. No CONTEST item arrived. The accepted notes remain in tech-debt.md:12. Item (9) covers R4-A1, R4-A2, R4-A3, R4-N1 and R4-N3. R4-A2 also covers the other reviewer's HTML note.",
+    "Plan lines 524-526 distinguish the original adversarial result from the later gate. They claim no outcome for the gate rerun or phase acceptance. Run 10918 reports 18 renderer and 21 checker passes, lint and TypeScript exit 0, and ADV-1. Both run 4 reviews reproduced the original unset PROJECT_TESTS failure.",
+    "The separate adversarial-s9-e2b69694.json records an inconclusive audit. Its log records nine rejected exclusions before Vitest started. This review does not certify that gate or the full project suite.",
+    "For S9.F3, plan.md:424 selects B-4 and N11, not A-1. The Red log reports 14 failures and 18 passes. The Green log reports 75, 172 and 12 targeted passes. It also reports 11 failures among 5080 full-suite tests, as plan.md:451 states. All 12 named mutants record exit 1.",
+    "The 11 manifests match the held digests at plan.md:478. All 11 judge records give PASS with zero blockers, including the explicit overall_verdict at look-judge-s9-quest-6.1-f2e1c138.json:168. Ten comparisons show unchanged page counts and 14 changed pages each. Adventure 9.3 moved from 256 to 254 pages.",
+    "Adventure 7.1 at 2b35dfb0 had 21 checks and zero failures, as plan.md:511 states. The later checks-s6.txt records one P8 failure. The adjacent checks-note.txt explains the changed render files. All 11 head-recheck.txt records at 3de1811f report three matching HTML digests at 8ca13837 and zero differences. These comparisons do not establish PDF byte equality.",
+    "For S9.F4, the initial reviews reported five and four blockers. Round 2 reported three. Run 10915 passed at b28bd6a6. The renderer uses the same preparation function for single and batch output. The score rule suppresses an empty assessment and prints two bands for one item. Classic output retains the fixed scale.",
+    "All 12 classic fixture hashes agree with both bases. Five chibi keys changed from 5b34a772. Only SPARSE, ABSENT and LEGACY changed in f32514b1. The 649-byte classic block at the fix3 base matches the SHA-256 at adversarial-s9-renderer.test.ts:64.",
+    "The closure runs exercised R32n, R32o, R33n and R34a/e/s/t. They reject an absent group, missing markers or paragraphs, reversed anchors, missing files and empty or substitute logs. The checker tests require labeled totals and exact exits. Missing packages, a missing box and a missing old page all produce the expected rejection. Ghostscript ran all 21 cases.",
+    "The checker reads print.mcq at s9f3-scorebox-check.py:73. The delivery driver passes --book at s9f3-deliver-tower.sh:132. At 8bbcec21, 76449fc6 and the audited head, all 22 records contain ordered lessons 1 through 14 and increasing pages. Each revision shows 154 held matches and 154 superseded mismatches. The original nine controls and current 34 controls report zero wrong results. The four recorded tool digests match.",
+    "The November 30 graph lists 19 test paths and 20 other paths. The snapshot predates the new helpers. Several caller lookups returned no matches or ambiguous names. Git confirmed the compile and preview routes, print-export.ts:75, the wrapper, both print scripts and ten project tests. No exported signature changed in the delta. Graph checkpoint: no-report-warranted. The old snapshot explains the missing helpers.",
+    "Both notes concern historical wording rather than a wrong product result. The late-finding rule routes them to the orchestrator for tech debt, not another Green round."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor for eec618ea and 5b34a772; git diff --name-only eec618ea9815510b2e292f2e5f3117a0301cc20a..a10023dd6d6049bd290a76ed6e073d5bf357b532; git diff eec618ea..a10023dd -- dashboard/lib dashboard/templates",
+    "git diff --stat b28bd6a6e39e4f85a35ee2c518b9557fdaa3e238 HEAD -- . ':!measure': two tests, 369 insertions; git diff --exit-code f32514b1b99f189c485403440a0f8e8c6d7c3d6e HEAD -- dashboard/lib dashboard/templates dashboard/app: exit 0",
+    "git log e2b69694..HEAD --stat; git diff --name-only e2b69694..HEAD; git log --reverse --oneline b28bd6a6..HEAD; git merge-base --is-ancestor 44f3c142da4aee3c0f299c820575f242024b6d9a e2b69694: exit 0",
+    "git diff --exit-code b28bd6a6..HEAD -- measure/runs/primary_v2_look_20261020/proof-s5; git diff --exit-code 44f3c142..a10023dd -- . ':!measure'; git diff --exit-code 8ca13837..a10023dd -- dashboard/lib dashboard/templates dashboard/app: all empty",
+    "dashboard: TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 CI=true npm_config_offline=true /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh npx vitest run __tests__/chibi-quest-score-box.test.ts __tests__/chibi-quest-step3-group.test.ts __tests__/s9-kit-guard.test.ts __tests__/adversarial-s9-renderer.test.ts __tests__/adversarial-s9-checker.test.ts: 85 of 85 passed, exit 0. Root git status --porcelain content secondary primary: empty.",
+    "dashboard: TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 CI=true npm_config_offline=true MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh npx vitest run __tests__/quest-5-fix-r1.test.ts __tests__/quest-6.1-project.test.ts: 28 of 28 passed, exit 0. Root git status --porcelain content secondary primary: empty.",
+    "Python and git show: compare the 11 manifests, judge verdicts, head records, 22 score records at three revisions, section hashes and classic block. The first parser expected the later footer at 8bbcec21. The corrected parser checked the labeled result and exit lines common to both formats: exit 0.",
+    "git show 2b35dfb0:measure/runs/primary_v2_look_20261020/s9f3-adventure-7.1-gates/checks-s6.txt; compare checks-note.txt and the current checks-s6.txt; inspect the 11 compare-look.txt summaries",
+    "repo-graph stats graph.db; repo-graph callers graph.db for the renderer, style, book and helper symbols; repo-graph affected graph.db for seven paths; git grep at a10023dd for source callers"
+  ],
+  "changed_files": [
+    "measure/runs/primary_v2_look_20261020/adversarial-s9-e2b69694.json",
+    "measure/runs/primary_v2_look_20261020/adversarial-s9-e2b69694.log",
+    "measure/runs/primary_v2_look_20261020/review-a-s9fix3-r4-duel-e2b69694.json",
+    "measure/runs/primary_v2_look_20261020/review-a-s9fix3-r4-duel-e2b69694.log",
+    "measure/runs/primary_v2_look_20261020/review-a-s9fix3-r4-e2b69694.json",
+    "measure/runs/primary_v2_look_20261020/review-a-s9fix3-r4-e2b69694.log",
+    "measure/tech-debt.md",
+    "measure/tracks/primary_v2_look_20261020/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.3-astra#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The product diff from f32514b1 was empty and the two closure runs passed all 113 tests."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "R32n and R34t reject missing inputs, but adversarial-s9-renderer.test.ts:69 still lacks the accepted zero-item presence check."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git log e2b69694..HEAD --stat listed only four Measure commits with eight files."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The records support the results, but plan.md:524 groups the two reviews without distinguishing when the tests first landed."
+    }
+  ]
+}

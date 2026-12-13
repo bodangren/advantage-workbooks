@@ -1,0 +1,40 @@
+Track base: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d.
+Role base and audited HEAD: 4d69e22042c8108a49db22a0b163391b07b6b424.
+Route: kimi-code-plan-cn/k3.1-pro#high.
+
+Final acceptance passes. FA-1 is withdrawn as a true memory note. FA-2 is fixed with zero assigned Thai code points. FA-3 is fixed: the final role gate passes with explicit test paths and no --exclude flags.
+
+Gate                       Exit  Counts
+PROJECT_LINT               0     29 files, 0 errors, 0 warnings
+PROJECT_CHECKS             0     No output
+PROJECT_TESTS              0     280 files, 5036 tests, 0 failures; nine baseline files removed by the explicit list
+Held-file driver           0     22 runs, 0 unexpected results
+Final role gate            0     PASS: final-acceptance gate passed
+Audit-result validation    0     PASS: audit result is valid
+
+Exact PROJECT_TESTS form: bash -o pipefail -c 'cd dashboard && CI=true npx vitest run "${@#dashboard/}"' vitest <280 explicit paths>.
+The output-filter pipeline was not used. The first path is dashboard/__tests__/adventure-7.1-project.test.ts. The last path is dashboard/lib/exporters/__tests__/shared-styles.test.ts.
+
+Exact final role-gate output:
+PASS: final-acceptance gate passed
+
+Static checks pass: 90 completed top-level tasks have SHA evidence, 12 classic keys match, all 11 held books match their manifests and PDF/X subtype, and the held-file driver returns 22 expected results.
+
+Open lines: no [b] line. plan.md:533 is the only [ ] line, deferred to track close (closeout).
+
+MEASURE_AGENT_RESULT
+run_id: 10967
+role: final-acceptance
+status: pass
+track: primary_v2_look_20261020
+phase: track review
+commits: none
+audited_head_sha: 4d69e22042c8108a49db22a0b163391b07b6b424
+track_base_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+retry_recommendation: none
+tests_run: PROJECT_LINT exit 0 (29 files, 0 errors); PROJECT_CHECKS exit 0; PROJECT_TESTS exit 0 (280 files, 5036 tests, 0 failures, nine baseline files removed by the explicit list); held-file driver exit 0 (22 runs); final role gate exit 0.
+files: final-acceptance-4d69e220.json and final-acceptance-4d69e220.log
+plan_updates: none
+known_failures: none. FA-1 withdrawn, FA-2 fixed, FA-3 fixed.
+handoff: Orchestrator: route to measure-closeout for the archive move. Do not repeat the production build or any print order, spend, deploy, or database write.
+END_MEASURE_AGENT_RESULT

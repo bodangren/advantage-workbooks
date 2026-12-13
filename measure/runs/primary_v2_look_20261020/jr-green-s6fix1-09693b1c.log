@@ -1,0 +1,136 @@
+Green run, task S6.F2 (fix round 1), track primary_v2_look_20261020
+Role base: 09693b1c3697bdcdd51cc14e01e7ab196479da90 (git rev-parse HEAD at start; it matched)
+Phase base: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+Fix round base: d23171bac1251fe7654e31962b4123caaba37b4d
+Run id: 10697
+Status: BLOCKED on row R23 (see the blocker section).
+No Thai character sits in this file. Every value below is a count, a path, a SHA, or an exit code.
+
+== First command: the Thai filter ==
+I wrote one scratch filter outside the repository. It drops every th key and every string with a
+character from U+0E00 to U+0E7F, and it proves 0 Thai characters in its output.
+I read no content package, no project file, and no PDF raw. Every run output below went through
+the filter before I read it.
+
+== Plan ==
+Task S6.F2 was already [~] at the start (the Red role set it). I edited no other plan line.
+Task S6.F2 stays [~]. No task went to [x], because the gate did not pass.
+
+== Red rerun at HEAD (before any edit) ==
+Command: the fix-round GREEN_TEST_COMMAND, which equals RED_TEST_COMMAND, with
+MEASURE_PHASE_BASE_SHA=09693b1c and TMPDIR=/home/daniebo/.cache/tmp.
+Exit code 1. Test files: 1 failed, 1 passed. Tests: 5 failed, 17 passed, 22 total, 0 skipped.
+Failing rows: R20, R23, R24, R26, R28.
+R23 reason: lesson 13 holds the step 3 header on page 3, the hero on page 4, and the start of
+paragraph 1 on page 4. Lessons 4, 8, 9, and 14 passed the same rule.
+Raw output: measure/runs/primary_v2_look_20261020/green-s6fix1-red-rerun.raw.
+
+== D1, the step 3 header and QR box orphan ==
+I tested each shape on the real render. The test R23 renders lessons 4, 8, 9, 13 and 14 in Chrome.
+
+Shape 1. break-after: avoid on the two scoped selectors that row R20 names, added to
+dashboard/lib/document-wrapper/chibi-quest-styles.ts:
+  .look-chibi-quest .read-article-step .section-header
+  .look-chibi-quest .read-article-step .qr-box
+Result: R20 exit 0. R23 exit 1 with the same lesson 13 line. Lessons 1, 4, 8, 9 and 14 already
+held the header and the hero on one page; lesson 13 did not.
+Cause: Paged.js breaks a page before the first node that starts below the page end. For lesson 13
+that node is the hero row. A break-after: avoid rule moves the break one sibling back, and one
+sibling is not enough to reach the header.
+
+Shape 2. Shape 1 plus the neutraliser that the Note for Green allows: break-inside: auto on
+.look-chibi-quest .article-image-area and .look-chibi-quest .article-image-box, in both the broad
+and the hero-row-scoped form.
+Result: R23 exit 1 with the same lesson 13 line. The classic hero keep rules do not cause this
+orphan. I then removed the neutraliser.
+
+Shape 3. One keep container around the step 3 header, the QR box, the marking key and the hero
+row, with break-inside: avoid under the .look-chibi-quest scope, and the markup in
+dashboard/templates/partials/primary/read-the-article.html.
+Result: R23 exit 0. Lessons 4, 8, 9, 13 and 14 hold the header with the hero, and the hero still
+prints. R21 exit 0.
+Problem: this shape needs dashboard/templates/partials/primary/read-the-article.html.
+Row R11 names four allowed files and that partial is not one of them. A full suite run showed the
+shape also changes the chibi stored hashes of dashboard/__tests__/section-order-regression.test.ts
+(7 failing tests in one file). I put the partial back to HEAD:
+  git checkout HEAD -- dashboard/templates/partials/primary/read-the-article.html
+
+Which change was needed: shape 3. The two CSS rules alone do not remove the orphan. No shape
+made of the four allowed files removes it.
+
+== D2, the preface by series ==
+dashboard/lib/preface-loader.ts gains a series field on each of the five texts and one new
+exported function, getPrefaceBySeries(seriesName, cefrLevel). The function returns the text only
+when the series of the book matches the series of the text: A1 Origins, A2 Quest, B1 Adventure,
+B2 Hero, C1 Legend.
+getPrefaceByCefrLevel keeps its nine facts for its other callers (row R27).
+dashboard/app/api/projects/[projectId]/compile/route.ts calls getPrefaceBySeries with the series
+name it reads at line 169 and the CEFR level. A project with no project.json gives the fallback
+series 'Reading Advantage', which matches no text, so it prints no preface.
+dashboard/scripts/print/make-book-pdf.ts is unchanged: it calls the compile route.
+Rows R24, R25, R26, R27, R28 and R29 exit 0.
+
+== Gates on the final tree (three TypeScript files only) ==
+GREEN_TEST_COMMAND, MEASURE_PHASE_BASE_SHA empty so that row R11 reads the working tree:
+  exit 1. Test files: 1 failed, 1 passed. Tests: 1 failed, 21 passed, 22 total, 0 skipped.
+  The one failure is R23: lesson 13 step 3 page 3, hero page 4, paragraph 1 page 4.
+  R11 passes: the three changed files are all in the allowed set.
+PROJECT_LINT exit 0.
+PROJECT_CHECKS (tsc --noEmit) exit 0.
+Regression file run, 18 files, exit 0, 155 tests passed:
+  section-order-regression, chibi-quest-picture-keep, chibi-quest-picture-keep.adversarial,
+  chibi-quest-print-sizes, chibi-quest-kit, chibi-quest-hero-row-type,
+  chibi-quest-hero-row.adversarial, chibi-quest-page-flow, chibi-quest-print-floor.adversarial,
+  chibi-quest-step-names, chibi-quest-step-names.adversarial, workbook-look, preface-loader,
+  e2e-integration, print-export, section-order-print-rules, print-lesson-pdf, print-fonts.
+  The classic golden and the chibi stored hashes both exit 0 on this tree.
+PROJECT_TESTS, the whole dashboard suite, one run, TMPDIR=/home/daniebo/.cache/tmp:
+  exit 1. Test files: 1 failed, 269 passed (270). Tests: 1 failed, 4804 passed (4805).
+  The one failure is R23.
+  The three earlier failures of other tracks did not fail in this run. The exclude of
+  __tests__/storytime-unit2-sound-stage.test.ts stayed.
+  One earlier full run, made while the container shape was in the tree, had 8 failures: 7 in
+  section-order-regression (chibi stored hashes) and 1 in inject-publish-last P1. That file alone
+  then exited 0 with 11 tests passed, so the P1 failure was a load artifact outside this round.
+
+== Mutants M16 to M27 ==
+File: measure/runs/primary_v2_look_20261020/green-s6fix1-mutants-09693b1c.txt.
+Each mutant ran on a scratch copy of the changed file, outside the repository, and the file came
+back with the same sha256. 11 of the 12 fail their named row:
+  M16 R20, M17 R20, M18 R20, M19 R21, M20 R22, M22 R24, M23 R25, M24 R26, M25 R27, M26 R28,
+  M27 R11.
+M21 (header bottom margin 60px) does not fail R23. With the keep container of shape 3 the header
+margin cannot produce the orphan. On the final tree R23 fails at its baseline, so M21 cannot tell
+the fix apart. M21 needs a new shape in the strategy.
+
+== The blocker ==
+Row R20 of the strategy allows a keep container, but row R11 of the same strategy does not allow
+the only file that can hold it. The committed test of row R20 pins the break-after form only, and
+that form does not pass row R23. So the Red set of this round cannot pass as written. I stopped,
+made no commit, and left the partial at HEAD.
+
+Result: blocked. The exact question and the options are in the MEASURE_AGENT_RESULT handoff.
+
+MEASURE_AGENT_RESULT
+role: measure-green
+run_id: 10697
+status: blocked
+track: primary_v2_look_20261020
+phase: ## Phase S6: Quest 5 printer file (fix round 1, task S6.F2)
+baseline_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+role_base_sha: 09693b1c3697bdcdd51cc14e01e7ab196479da90
+fix_base_sha: d23171bac1251fe7654e31962b4123caaba37b4d
+head: 09693b1c3697bdcdd51cc14e01e7ab196479da90 (no commit; the plan task S6.F2 stays [~])
+commits: none
+tests_run: RED rerun exit 1 (5 failed, 17 passed, 0 skipped); GREEN_TEST_COMMAND exit 1 (1 failed, 21 passed, 0 skipped; the failure is R23); PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; the 18-file regression run exit 0 (155 passed); PROJECT_TESTS exit 1 (1 failed, 4804 passed of 4805; the failure is R23)
+files_changed: dashboard/lib/document-wrapper/chibi-quest-styles.ts (the two scoped break-after rules); dashboard/lib/preface-loader.ts (the series field and getPrefaceBySeries); dashboard/app/api/projects/[projectId]/compile/route.ts (it calls getPrefaceBySeries). The template partial is back at HEAD. Not committed.
+files_new: measure/runs/primary_v2_look_20261020/green-s6fix1-mutants-09693b1c.txt; measure/runs/primary_v2_look_20261020/green-s6fix1-red-rerun.raw; measure/runs/primary_v2_look_20261020/jr-green-s6fix1-09693b1c.log (all untracked)
+plan_updates: none; task S6.F2 stays [~]
+known_failures: R23 fails on lesson 13. On the final tree the other 21 targeted rows pass. The three earlier PROJECT_TESTS failures of other tracks did not fail in this run.
+handoff: A DUPLICATE Green role (run 10694) had edited the same files. I kept one series function (getPrefaceBySeries) and one break-after rule per selector, and I removed its duplicate neutraliser rules. I found no jr-green-s6fix1-* or green-s6fix1-mutants-* file from it, so I used the brief's names.
+handoff: BLOCKED. The Red set of S6 fix round 1 cannot pass as written. Row R20 allows a keep container, but row R11 allows only four files and none of them can hold a container. The break-after form, which the committed R20 test pins, does not pass R23: lesson 13 prints the step 3 header alone at the foot of page 3. The container form passes R23 and also changes the chibi stored hashes of dashboard/__tests__/section-order-regression.test.ts. Question for the orchestrator and the user: which amendment do you approve?
+  Option A (recommended): a Mid Red amendment adds dashboard/templates/partials/primary/read-the-article.html to the row R11 allowed set, and re-pins the chibi stored hashes of section-order-regression. Row R20 stays as written. M21 becomes 'remove the keep container'. Green then re-runs and commits the container shape.
+  Option B: keep the CSS-only fix (R20 passes; lessons 4, 8, 9, 14 lose the orphan) and re-scope R23 to those four lessons. Lesson 13 stays a known orphan and goes to the S7 print-kit note. This needs a strategy amendment too.
+  Option C: force a page break before the step 3 header. R23 passes for all five lessons, and the page map of lesson 1 changes. That is a Daniel look decision and a change to D-S6-3.
+dispositions: none
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "primary_v2_look_20261020",
+  "run_id": 10974,
+  "date": "2026-12-13",
+  "pre_closeout_head": "4d69e22042c8108a49db22a0b163391b07b6b424",
+  "closeout_commit": "the commit that adds this manifest; its sha is in git log and in measure/tracks.md",
+  "audits": {
+    "final_acceptance": {
+      "result_file": "measure/runs/primary_v2_look_20261020/final-acceptance-4d69e220.json",
+      "log_file": "measure/runs/primary_v2_look_20261020/final-acceptance-4d69e220.log",
+      "run_id": 10967,
+      "route": "kimi-code-plan-cn/k3.1-pro#high",
+      "status": "pass",
+      "audited_head_sha": "4d69e22042c8108a49db22a0b163391b07b6b424",
+      "audited_head_equals_pre_closeout_head": true,
+      "blocking_findings": 0,
+      "nonblocking_findings": "FA-1 withdrawn, FA-2 fixed, FA-3 fixed, plus notes; see the result file",
+      "evidence": "The audited HEAD equals the pre-closeout HEAD. The closeout commits after it change only measure/lessons-learned.md, measure/tracks.md, this archive and the audit files of measure/runs/primary_v2_look_20261020. No content, dashboard or held file changed.",
+      "earlier_results": [
+        "measure/runs/primary_v2_look_20261020/final-acceptance-b20c5920.json (blocked attempt; kept as history)"
+      ]
+    },
+    "phase_s9_acceptance": {
+      "result_file": "measure/runs/primary_v2_look_20261020/phase-acceptance-s9-ad3b77c3.json",
+      "status": "pass",
+      "head": "95d3c474"
+    },
+    "adversarial": {
+      "result_file": "measure/runs/primary_v2_look_20261020/adversarial-s9-051372dd.json",
+      "run_id": 10918,
+      "commit": "44f3c142da4aee3c0f299c820575f242024b6d9a",
+      "status": "pass",
+      "new_tests_passed": 39,
+      "nonblocking_findings": "ADV-1: the score box checker accepts a second conflicting Good label; proof tooling only"
+    }
+  },
+  "commands": [
+    {
+      "cmd": "git status --short measure/runs/primary_v2_look_20261020",
+      "result": "162 untracked files listed; 131 passed the filter and are committed with this archive"
+    },
+    {
+      "cmd": "python3 -I filter over the untracked audit files: 0 code points U+0E01 to U+0E5B, no postgres:// or postgresql:// string, under 1 MB, not __pycache__, not *.raw or *.out, not a helper script",
+      "result": "131 kept; 3 Thai files, 17 helper .py files, 1 helper .ts file, 2 .raw files and 7 __pycache__ files left untracked"
+    },
+    {
+      "cmd": "git mv measure/tracks/primary_v2_look_20261020 measure/archive/primary_v2_look_20261020",
+      "result": "5 files moved: index.md, metadata.json, plan.md, spec.md, test-strategy.md"
+    },
+    {
+      "cmd": "grep -rn 'measure/tracks/primary_v2_look_20261020' tests scripts dashboard/__tests__ dashboard/scripts",
+      "result": "0 hits (see a9_check.pre_move_fixed_path_hits)"
+    },
+    {
+      "cmd": "python3 measure_interphase_checks.py closeout --repo . --track primary_v2_look_20261020",
+      "result": "see the closeout check output in the reply and the closeout log"
+    }
+  ],
+  "commits": {
+    "track_base_sha": "981eba3a5b23daa760cb7fdcbbe0e5153c5a401d",
+    "audited_head": "4d69e22042c8108a49db22a0b163391b07b6b424",
+    "pre_closeout_head": "4d69e22042c8108a49db22a0b163391b07b6b424",
+    "memory_commit": "9b65a59e7c55ea0f16abf3d2c681b3ebed4df1b1",
+    "plan_commit": "b683c7e4e9359b824ac85347d772c7d6358c4ca4",
+    "note": "The memory commit adds items 25 to 28 to line 17 of measure/lessons-learned.md. The plan commit closes the one Close task with the memory commit sha. This archive commit adds this manifest, the metadata done state, the registry entry and 131 audit files."
+  },
+  "plan_state": {
+    "total_tasks": "108 top-level task lines; 107 completed before closeout and the one Close task completed by b683c7e4",
+    "checked_tasks": 108,
+    "in_progress_tasks": 0,
+    "space_tasks": 0,
+    "human_gated_tasks": 0,
+    "marker_check": "0 [~] task lines, 0 [ ] task lines, 0 top-level [b] task lines. The one indented [b] line of Phase S7 is a note, not a task, and its owner is the monorepo session through the PM.",
+    "a5_false_claim_check": "The plan and the registry name the final acceptance at 4d69e220 and the adversarial run at 051372dd. No false-claim text found.",
+    "a6_registry_check": "The archived registry entry names the final acceptance pass, the S9 acceptance, the adversarial pass with its one nonblocking finding, the 11 held books with the new score scale and the held Quest 5 file. The registry description equals the metadata description."
+  },
+  "a9_check": {
+    "pre_move_fixed_path_hits": 0,
+    "paths_searched": "tests/, scripts/, dashboard/__tests__/, dashboard/scripts/",
+    "post_move_gate": "No test names measure/tracks/primary_v2_look_20261020, so no test reference needed a track_dir_resolve helper. The closeout did not rerun the full suite; the final acceptance ran it at 4d69e220 and it passed."
+  },
+  "retained_evidence": [
+    "measure/runs/primary_v2_look_20261020/final-acceptance-4d69e220.json and .log",
+    "measure/runs/primary_v2_look_20261020/final-acceptance-b20c5920.json and .log",
+    "measure/runs/primary_v2_look_20261020/proof-s5/check-P1 to P20 records of the S5 proof",
+    "measure/runs/primary_v2_look_20261020/s9f3-verify-*-gates/ filter and html records of the 11 books",
+    "measure/runs/primary_v2_look_20261020/review-a-s9fix3-r5-a10023dd.json and .log"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "kept_untracked": "3 Thai files (adversarial-s5-1d66cd0f-full.txt, pa-s4-project-tests.txt, pa-s4-project-tests-clean.txt), 17 helper .py files, 1 helper .ts file (proof-s5/measure-flow.ts), 2 .raw files and 7 __pycache__ files",
+    "note": "The closeout deleted nothing. The orchestrator names bulky artifacts for deletion separately."
+  }
+}

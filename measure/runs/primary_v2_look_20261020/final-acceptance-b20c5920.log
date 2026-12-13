@@ -1,0 +1,65 @@
+Track base: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d.
+Role base and audited HEAD: b20c59206a2b5ae2545f6cc6b4e9756a67200fb0.
+Route: kimi-code-plan-cn/k3.1-pro#high.
+
+Final acceptance fails on FA-1, FA-2, and FA-3. The S9 acceptance does not cover the debt commit after its audited HEAD. A tracked S6 proof script contains assigned Thai code points. The final role gate exits 1.
+
+Gate                       Exit  Counts
+PROJECT_LINT               0     29 files, 0 errors, 0 warnings
+PROJECT_CHECKS             0     No output
+PROJECT_TESTS              0     280 files, 5036 tests, 0 failures; nine recorded excludes
+Held-file driver           0     22 runs, 0 unexpected results
+Final role gate            1     FA-1, FA-2, and exclusion application errors for LINT/CHECKS
+
+Static checks pass: 89 completed top-level tasks have SHA evidence, 12 classic keys match, all 11 held books match their manifests and PDF/X subtype, and the held-file driver returns 22 expected results.
+
+Open lines: plan.md:206 [b] deferred:monorepo; plan.md:533 [ ] deferred to track close (closeout).
+
+Exact role-gate output:
+INFO: excluded dashboard/__tests__/quest-cover-f10.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-f1f2.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-f3f6.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-hlogo.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-readers-r2.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-readers-r2b.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-readers-r2c.test.ts
+INFO: excluded dashboard/__tests__/storytime-unit2-scope.test.ts
+INFO: excluded dashboard/__tests__/storytime-unit2-word-keys.test.ts
+FAIL: audit status must be pass, got 'fail'; FA-1 [Blocker] HEAD coverage: phase-acceptance-s9-ad3b77c3.json audited 95d3c474, but 171016d300a9e13643d3f00a7f2de5fe9a7ecd86 later changed measure/tech-debt.md. That path is in the track-scope PATH list and is not plan.md or an allowed evidence file. The S9 result therefore does not cover b20c5920. Rerun Phase S9 acceptance at b20c5920 or obtain a passing result whose later commits are all covered.; FA-2 [Blocker] Thai policy: measure/runs/primary_v2_look_20261020/look-judge-s6-thaitail.py:16 and :39 contain assigned Thai code points in regular-expression literals. The scan found 2 assigned code points outside content/ and primary/, against the required count of 0. Replace the literals with ASCII escapes in a remediation change, then rerun final acceptance.
+FAIL: --exclude dashboard/__tests__/quest-cover-f10.test.ts cannot be applied to PROJECT_LINT: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-f1f2.test.ts cannot be applied to PROJECT_LINT: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-f3f6.test.ts cannot be applied to PROJECT_LINT: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-hlogo.test.ts cannot be applied to PROJECT_LINT: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-readers-r2.test.ts cannot be applied to PROJECT_LINT: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-readers-r2b.test.ts cannot be applied to PROJECT_LINT: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-readers-r2c.test.ts cannot be applied to PROJECT_LINT: command names no matching test file
+FAIL: --exclude dashboard/__tests__/storytime-unit2-scope.test.ts cannot be applied to PROJECT_LINT: command names no matching test file
+FAIL: --exclude dashboard/__tests__/storytime-unit2-word-keys.test.ts cannot be applied to PROJECT_LINT: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-f10.test.ts cannot be applied to PROJECT_CHECKS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-f1f2.test.ts cannot be applied to PROJECT_CHECKS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-f3f6.test.ts cannot be applied to PROJECT_CHECKS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-hlogo.test.ts cannot be applied to PROJECT_CHECKS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-readers-r2.test.ts cannot be applied to PROJECT_CHECKS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-readers-r2b.test.ts cannot be applied to PROJECT_CHECKS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/quest-cover-readers-r2c.test.ts cannot be applied to PROJECT_CHECKS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/storytime-unit2-scope.test.ts cannot be applied to PROJECT_CHECKS: command names no matching test file
+FAIL: --exclude dashboard/__tests__/storytime-unit2-word-keys.test.ts cannot be applied to PROJECT_CHECKS: command names no matching test file
+
+Exit code: 1
+
+MEASURE_AGENT_RESULT
+run_id: 10967
+role: final-acceptance
+status: fail
+track: primary_v2_look_20261020
+phase: track review
+commits: none
+audited_head_sha: b20c59206a2b5ae2545f6cc6b4e9756a67200fb0
+track_base_sha: 981eba3a5b23daa760cb7fdcbbe0e5153c5a401d
+retry_recommendation: escalate_human
+tests_run: PROJECT_LINT exit 0 (29 files, 0 errors); PROJECT_CHECKS exit 0; PROJECT_TESTS exit 0 (280 files, 5036 tests, 0 failures, nine recorded excludes); held-file driver exit 0 (22 runs); final role gate exit 1.
+files: final-acceptance-b20c5920.json and final-acceptance-b20c5920.log
+plan_updates: none
+known_failures: FA-1 S9 acceptance does not cover 171016d3; FA-2 two assigned Thai code points in look-judge-s6-thaitail.py; FA-3 final role gate exit 1.
+handoff: Orchestrator: replace the Thai literals with ASCII escapes, rerun S9 acceptance at b20c5920 or the new HEAD, and then rerun final acceptance with a gate-compatible exclusion configuration.
+END_MEASURE_AGENT_RESULT
