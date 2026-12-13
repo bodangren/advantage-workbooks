@@ -1,0 +1,254 @@
+# The Science audit scripts and their synthetic controls
+
+run_id: 11003
+route: deepseek/deepseek-flash#high
+track: science_p4_book1_20261213
+phase: Phase 1: The base, the audit scripts, the P4 snapshot and the indicator order [phase_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462]
+role_base_sha: 7119db90133da9397e311d790d34aca7130c31bd
+phase_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462
+task: The Science audit scripts and their synthetic controls
+synthetic_only: yes (no real package, no handoff folder read, no release folder read)
+scripts_folder: ~/.cache/sci-g4-audit
+controls_folder: ~/.cache/sci-g4-audit/controls
+control_ids_grammar: the sci.test grammar of the fixtures; no literal id stands in this log
+
+## Script pins
+script_sha256: language_audit.py 840c80a6fa6e3ab192a6a69e10fedac3bcb24f88a01c8e9468d66df288a6e315
+script_sha256: duplicate_audit.py 988c9f9ee83f42509e9d3488e4ac015653d02a09d1f27540b77d3f49b9ed37c5
+script_sha256: shape_audit.py c99fca2d667a011d9c444836b5555e309ea6462d82a73eff9d9ddf9cfc67dbdb
+script_sha256: log_copy_scan.py e02625b60f291779437b5beabc18b28667f89c175baef7cb9eec8a745c7ccf07
+script_sha256: make_controls.py 517591c3093140da95c92b7d63a451945ff2e8e696ad0c61f87b858c68311cf1
+stub_sha256: stubs/language_audit.py 418869a179f138600e95a1fd7a82794cb7fbd9f02a2e177cce557cad71e17a60
+stub_sha256: stubs/duplicate_audit.py 1ad2a280784384ac4d41f1809c8ec5b95f411270fcc48f656a6bf6e7909702fb
+stub_sha256: stubs/shape_audit.py 60b718486b4937949a4652a94f250aa8c31f3868f429e55c27114f5bc1cd2117
+stub_sha256: stubs/log_copy_scan.py 033f669b409661e467f37ef9ee3514fd2cde8a964471b16b116122ac66f8e683
+script_count: 5 (four audit scripts and one control generator)
+
+## The field classes by path (D3, no text)
+class_path: choice options[].text.en of step 7
+class_path: instruction procedure[].en of step 5
+class_path: instruction prompt.en of step 4
+class_path: instruction prediction_prompt.en of step 1
+class_path: instruction claim_frame.en, evidence_frame.en, reasoning_frame.en of step 8
+class_path: instruction prompts[].en of step 12
+class_path: stem question.en of steps 1, 7, 10 and 11
+class_path: answer answer.text.en of steps 5, 6, 8 and 10; answer_word of step 9; model_answer.en of step 11
+class_path: label lesson title, step title, picture caption, key word, word-bank entry
+class_path: brief forge_brief of each picture
+class_path: hint the text between the slot marker and its close; SHAPE_AUDIT counts it and LANGUAGE_AUDIT skips it
+
+## Controls (one line for each control: id, script, expected exit, real exit, labels)
+control: CL1 script: language expected_exit: 0 real_exit: 0 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 0
+control: CL2 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL3 script: language expected_exit: 0 real_exit: 0 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 0
+control: CL4a script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 1 sentences_over_limit: 0
+control: CL4b script: language expected_exit: 0 real_exit: 0 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 0
+control: CL5a script: language expected_exit: 1 real_exit: 1 choices_over_limit: 1 imperatives_over_limit: 0 sentences_over_limit: 0
+control: CL5b script: language expected_exit: 0 real_exit: 0 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 0
+control: CL6-p01 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p02 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 1 sentences_over_limit: 0
+control: CL6-p03 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p04 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p05 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p06 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 1 sentences_over_limit: 0
+control: CL6-p07 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p08 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p09 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 1 sentences_over_limit: 0
+control: CL6-p10 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p11 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p12 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p13 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p14 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 1 imperatives_over_limit: 0 sentences_over_limit: 0
+control: CL6-p15 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 1 sentences_over_limit: 0
+control: CL6-p16 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 1 sentences_over_limit: 0
+control: CL6-p17 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 1 sentences_over_limit: 0
+control: CL6-p18 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p19 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p20 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p21 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p22 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 2
+control: CL6-p23 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p24 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p25 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p26 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p27 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p28 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 1 sentences_over_limit: 0
+control: CL6-p29 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p30 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p31 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p32 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL6-p33 script: language expected_exit: 1 real_exit: 1 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 1
+control: CL7 script: language expected_exit: 0 real_exit: 0 choices_over_limit: 0 imperatives_over_limit: 0 sentences_over_limit: 0
+control: CD1 script: duplicate expected_exit: 0 real_exit: 0 duplicate_sentence_runs_4plus: 0 duplicate_titles: 0 duplicate_whole_values: 0 fixed_frames_listed: 0
+control: CD2 script: duplicate expected_exit: 1 real_exit: 1 duplicate_sentence_runs_4plus: 1 duplicate_titles: 0 duplicate_whole_values: 0 fixed_frames_listed: 0
+control: CD3 script: duplicate expected_exit: 1 real_exit: 1 duplicate_sentence_runs_4plus: 0 duplicate_titles: 0 duplicate_whole_values: 1 fixed_frames_listed: 0
+control: CD4 script: duplicate expected_exit: 1 real_exit: 1 duplicate_sentence_runs_4plus: 0 duplicate_titles: 1 duplicate_whole_values: 0 fixed_frames_listed: 0
+control: CD5 script: duplicate expected_exit: 1 real_exit: 1 duplicate_sentence_runs_4plus: 0 duplicate_titles: 1 duplicate_whole_values: 0 fixed_frames_listed: 0
+control: CD6 script: duplicate expected_exit: 0 real_exit: 0 duplicate_sentence_runs_4plus: 0 duplicate_titles: 0 duplicate_whole_values: 0 fixed_frames_listed: 1
+control: CD7 script: duplicate expected_exit: 0 real_exit: 0 duplicate_sentence_runs_4plus: 0 duplicate_titles: 0 duplicate_whole_values: 0 fixed_frames_listed: 0
+control: CD8 script: duplicate expected_exit: 1 real_exit: 1 duplicate_sentence_runs_4plus: 1 duplicate_titles: 0 duplicate_whole_values: 0 fixed_frames_listed: 0
+control: CH1 script: shape expected_exit: 0 real_exit: 0 drawing_mode_columns_populated: 0 expected_last: 3 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 3 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH2a script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: no packages_found: 1 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH2b script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: no packages_found: 1 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH3 script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 1 model_answers_ok: yes packages_found: 1 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH4a script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 1 model_answers_ok: yes packages_found: 1 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH4b script: shape expected_exit: 0 real_exit: 0 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 1 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH4c script: shape expected_exit: 0 real_exit: 0 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 1 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH5a script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 1 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 1
+control: CH5b script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 1 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 1
+control: CH6 script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 1 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 1 pictures_not_three: 0
+control: CH7 script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 1 picture_file_keys: 0 picture_on_step_4: 1 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH8a script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 1 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 1 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH8b script: shape expected_exit: 0 real_exit: 0 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 1 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH8c script: shape expected_exit: 0 real_exit: 0 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 1 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH9 script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 1 picture_file_keys: 1 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH10a script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 1 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 1 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH10b script: shape expected_exit: 0 real_exit: 0 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: yes file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 1 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH11 script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 0 expected_last: 3 file_lesson_numbers_equal: yes file_set_complete: no forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 3 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH12 script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 0 expected_last: 1 file_lesson_numbers_equal: no file_set_complete: yes forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 1 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH13 script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 0 expected_last: 3 file_lesson_numbers_equal: yes file_set_complete: no forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 2 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH14a script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 0 expected_last: 3 file_lesson_numbers_equal: yes file_set_complete: no forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 2 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH14b script: shape expected_exit: 1 real_exit: 1 drawing_mode_columns_populated: 0 expected_last: 2 file_lesson_numbers_equal: yes file_set_complete: no forge_brief_sentences_out_of_range: 0 hint_words_out_of_range: 0 model_answers_ok: yes packages_found: 3 picture_file_keys: 0 picture_on_step_4: 0 picture_slot_ids_not_unique: 0 pictures_not_three: 0
+control: CH15a script: shape expected_exit: 2 real_exit: 2 labels: none
+control: CH15b script: shape expected_exit: 2 real_exit: 2 labels: none
+control: CH15c script: shape expected_exit: 2 real_exit: 2 labels: none
+control: CS1 script: logcopy expected_exit: 0 real_exit: 0 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 0 log_copy_whole_hits: 0 packages_found: 2
+control: CS2a script: logcopy expected_exit: 1 real_exit: 1 log_copy_files_scanned: 2 log_copy_fixed_frames: 0 log_copy_hits: 1 log_copy_oneword_field_hits: 0 log_copy_whole_hits: 0 packages_found: 2
+control: CS2b script: logcopy expected_exit: 0 real_exit: 0 log_copy_files_scanned: 2 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 0 log_copy_whole_hits: 0 packages_found: 2
+control: CS3 script: logcopy expected_exit: 0 real_exit: 0 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 0 log_copy_whole_hits: 0 packages_found: 2
+control: CS4a script: logcopy expected_exit: 1 real_exit: 1 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 0 log_copy_whole_hits: 1 packages_found: 2
+control: CS4b script: logcopy expected_exit: 1 real_exit: 1 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 1 log_copy_whole_hits: 1 packages_found: 2
+control: CS4c script: logcopy expected_exit: 1 real_exit: 1 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 1 log_copy_whole_hits: 1 packages_found: 2
+control: CS4d script: logcopy expected_exit: 1 real_exit: 1 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 0 log_copy_whole_hits: 1 packages_found: 2
+control: CS5a script: logcopy expected_exit: 1 real_exit: 1 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 1 log_copy_whole_hits: 1 packages_found: 2
+control: CS5b script: logcopy expected_exit: 1 real_exit: 1 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 1 log_copy_whole_hits: 1 packages_found: 2
+control: CS5c script: logcopy expected_exit: 1 real_exit: 1 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 1 log_copy_whole_hits: 1 packages_found: 2
+control: CS5d script: logcopy expected_exit: 1 real_exit: 1 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 1 log_copy_whole_hits: 1 packages_found: 2
+control: CS6a script: logcopy expected_exit: 0 real_exit: 0 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 0 log_copy_whole_hits: 0 packages_found: 2
+control: CS6b script: logcopy expected_exit: 0 real_exit: 0 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 0 log_copy_whole_hits: 0 packages_found: 2
+control: CS7 script: logcopy expected_exit: 0 real_exit: 0 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 0 log_copy_whole_hits: 0 packages_found: 2
+control: CS8 script: logcopy expected_exit: 1 real_exit: 1 log_copy_files_scanned: 2 log_copy_fixed_frames: 0 log_copy_hits: 1 log_copy_oneword_field_hits: 0 log_copy_whole_hits: 0 packages_found: 2
+control: CS9 script: logcopy expected_exit: 1 real_exit: 1 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 1 log_copy_oneword_field_hits: 0 log_copy_whole_hits: 1 packages_found: 2
+control: CS10 script: logcopy expected_exit: 1 real_exit: 1 log_copy_files_scanned: 3 log_copy_fixed_frames: 0 log_copy_hits: 2 log_copy_oneword_field_hits: 0 log_copy_whole_hits: 0 packages_found: 2
+control: CS11a script: logcopy expected_exit: 1 real_exit: 1 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 1 log_copy_whole_hits: 1 packages_found: 2
+control: CS11b script: logcopy expected_exit: 0 real_exit: 0 log_copy_files_scanned: 1 log_copy_fixed_frames: 0 log_copy_hits: 0 log_copy_oneword_field_hits: 0 log_copy_whole_hits: 0 packages_found: 2
+control: CX1-empty-language script: language expected_exit: 2 real_exit: 2 labels: none
+control: CX1-missing-language script: language expected_exit: 2 real_exit: 2 labels: none
+control: CX1-noargs-language script: language expected_exit: 2 real_exit: 2 labels: none
+control: CX1-badjson-language script: language expected_exit: 2 real_exit: 2 labels: none
+control: CX1-empty-duplicate script: duplicate expected_exit: 2 real_exit: 2 labels: none
+control: CX1-missing-duplicate script: duplicate expected_exit: 2 real_exit: 2 labels: none
+control: CX1-noargs-duplicate script: duplicate expected_exit: 2 real_exit: 2 labels: none
+control: CX1-badjson-duplicate script: duplicate expected_exit: 2 real_exit: 2 labels: none
+control: CX1-empty-shape script: shape expected_exit: 2 real_exit: 2 labels: none
+control: CX1-missing-shape script: shape expected_exit: 2 real_exit: 2 labels: none
+control: CX1-noargs-shape script: shape expected_exit: 2 real_exit: 2 labels: none
+control: CX1-badjson-shape script: shape expected_exit: 2 real_exit: 2 labels: none
+control: CX1-empty-logcopy script: logcopy expected_exit: 2 real_exit: 2 labels: none
+control: CX1-missing-logcopy script: logcopy expected_exit: 2 real_exit: 2 labels: none
+control: CX1-noargs-logcopy script: logcopy expected_exit: 2 real_exit: 2 labels: none
+control: CX1-badjson-logcopy script: logcopy expected_exit: 2 real_exit: 2 labels: none
+
+## Control summary
+controls_run: 110
+controls_pass: 21
+controls_hit: 70
+controls_usage_or_folder_error: 19
+controls_mismatch: 0
+probe_paths: 33
+probes_tripped: 33
+probe_note: the answer_word probe trips two sentence hits, because its value also stands in the word bank of the same package
+ch16_shape_controls: 21
+ch16_one_label_each: yes (each bad shape control differs from the good control in exactly one non-pass label; the boundary controls differ in none)
+
+## Package check fidelity (the real PACKAGE_CHECK with the synthetic snapshot)
+checker: CL1 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CL2 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CL4a expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CL5a expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CL6-p01 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CD1 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CD2 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CD3 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CD4 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CD5 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CD6 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CD7 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CD8 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CH1 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CH2a expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CH2b expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CH3 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CH4a expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CH5a expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CH5b expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CH6 expected_exit: 1 exit: 1 fails: 1 result: fail
+checker: CH7 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CH8a expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CH9 expected_exit: 1 exit: 1 fails: 2 result: fail
+checker: CH10a expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CH11 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CH12 expected_exit: 1 exit: 1 fails: 1 result: fail
+checker: CH13 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CH14a expected_exit: 0 exit: 0 fails: 0 result: pass
+checker: CS1 expected_exit: 0 exit: 0 fails: 0 result: pass
+checker_controls: 30
+checker_gap_pass: 27
+checker_covered_fail: 3
+controls_checker_clean: yes
+checker_command: cd dashboard && npx tsx scripts/check-science-package.ts <package> --snapshot controls/snapshot.json
+checker_wrapper: one heavy-run job, no release folder given (the release-verify row warns)
+
+## Stub proof (the Red analogue)
+stub_proof_trips: language 40 of 40
+stub_proof_trips: duplicate 9 of 9
+stub_proof_trips: shape 23 of 23
+stub_proof_trips: logcopy 17 of 17
+stub_proof_trips: 89 of 89 failing controls wrongly pass under their stub
+stub_prints_text: yes (each stub prints the package text, so the sentinel count of a stub output is above 0)
+sentinel_count: 0
+sentinel_stub_lines: 50 (the count of the stub outputs, which proves the count detects text)
+
+## Containment and protected trees
+controls_written: 114 files, all under controls/
+writes_outside_controls: 0 (find ~/.cache/sci-g4-audit -newer <marker> -type f lists no path outside controls/)
+tree_hash_protected_before: math-p3-audit 7a430718b9d6024e59345c1d2c9cf22024e32a81c8b6c4a0bab6814b4ee13d48 files: 59
+tree_hash_protected_before: sci-p4 ca32fe5290705cb3565e90ea8b1478aeac8909da508c7c255aad1d19f9cc16a2 files: 42
+tree_hash_protected_before: sci-p5 a227d9ed3b595eb1303d96478270cd9594503dc1b20be7f2cd0bf465bcf2572d files: 51
+tree_hash_protected_after: math-p3-audit 7a430718b9d6024e59345c1d2c9cf22024e32a81c8b6c4a0bab6814b4ee13d48 files: 59
+tree_hash_protected_after: sci-p4 ca32fe5290705cb3565e90ea8b1478aeac8909da508c7c255aad1d19f9cc16a2 files: 42
+tree_hash_protected_after: sci-p5 a227d9ed3b595eb1303d96478270cd9594503dc1b20be7f2cd0bf465bcf2572d files: 51
+tree_hash_equal: yes
+
+## Records
+log_copy_scan: not_applicable (no package)
+staged_paths: measure/runs/science_p4_book1_20261213/audit-scripts.log
+no_push_of_real_data: yes (the log holds labels, counts, paths and hashes only)
+publication_task: open (Task R2hqbW5pYmI1YUxKRU52Sw)
+
+## Notes
+- The order mode loads each control package through the strict Science package schema, so the generator builds each package as a faithful JSON copy of the P4 shape: grade 4, book science-p4-b1, 12 steps, three pictures with unique slot ids, a model answer at steps 8 and 10, and a hint of 2 to 8 tokens in each slot.
+- The good set passes every script. Each bad control fails with its own label; the label matrix of the shape audit differs in exactly one non-pass label for each bad control.
+- The covered controls are a repeated slot id, a file key and a lesson number that differs between meta and lesson. The real checker catches them, and the shape audit also catches them.
+- The gap controls pass the real checker: an open answer, a one token hint, a nine token hint, two pictures, four pictures, a picture on step 4, a brief of four sentences, a populated drawing column, a renamed file, a gap in the file set and a removed last file.
+- The real checker needs no release folder for this task. It warns on the release-verify row and reports fails: 0 for every gap control.
+- The role ran each command with python3 -I outside the repository and saved every output under the controls proof folder. The role read no Thai text.
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: done
+run_id: 11003
+route: deepseek/deepseek-flash#high
+track: science_p4_book1_20261213
+phase: Phase 1: The base, the audit scripts, the P4 snapshot and the indicator order [phase_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462]
+task: The Science audit scripts and their synthetic controls
+role_base_sha: 7119db90133da9397e311d790d34aca7130c31bd
+phase_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462
+commits: this log commit (its sha is recorded in the plan task line); the plan-evidence commit follows
+files_changed: measure/runs/science_p4_book1_20261213/audit-scripts.log; then measure/tracks/science_p4_book1_20261213/plan.md (two marker lines)
+plan_updates: the audit scripts task to [x] with the log sha; the next task (the P4 internal folder and the snapshot) to [~]
+tests_run: 110 controls (21 pass, 70 hit, 19 usage or folder errors); 89 stub trips; 30 real package checks; 33 path probes
+known_failures: none
+handoff: the four audit scripts and make_controls.py stand at the sha256 pins of this log. The controls and their manifest stand under ~/.cache/sci-g4-audit/controls with the synthetic snapshot. The Phase 1 verification task writes guards.sh and repeats SCRIPT_PINS, SENTINEL and CONTROL_FIDELITY from this log. The real scans start at the end of lesson 1, on a Claude route. No real package, snapshot, slot list or PDF was read or written. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
