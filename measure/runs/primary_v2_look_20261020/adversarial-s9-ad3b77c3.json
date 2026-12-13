@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "ad3b77c31b74765fd8cd99132d44176003880653",
+  "audited_head_sha": "ad3b77c31b74765fd8cd99132d44176003880653",
+  "status": "pass",
+  "summary": "Run 10964 found no blocking product defect. All 39 adversarial tests passed. The role gate at ad3b77c3 passed 5036 tests in 280 files after nine exclusions.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "ADV-1 [Nit] adversarial-testing: proof-s5/s9f3-scorebox-check.py:135-147 accepts an extra Good (2/4) after Good (3/4). See measure/tech-debt.md:12."
+  ],
+  "evidence": [
+    "The starting HEAD matches the role base. The phase diff lists 29 dashboard paths, 2490 Measure paths and 150 Primary paths.",
+    "Only four Measure files changed since a10023dd: two audit files, jr-build-s9-2-thai-66357408.log and plan.md:302.",
+    "Outside Measure, only the two adversarial tests changed since b28bd6a6. The product in dashboard/lib, dashboard/templates and dashboard/app matches f32514b1.",
+    "The 18 renderer tests and 21 checker tests passed without skips. The renderer tests check computed styles, not pagination.",
+    "One synthetic probe confirmed ADV-1. The late-finding rule keeps the proof tool limitation in tech debt. No CONTEST item arrived.",
+    "The all-in-progress fixture returned two incomplete tasks. The driver rejected zero runs. Both English probes survived the filter. S9 has no A5 aggregate pass claim.",
+    "The existing graph returned 15 affected tests. The graph predates the freshness window, so the gate did not use it for selection.",
+    "Run 10926 reproduced ten unrelated failures in nine files at 5b34a772. The nine files still match that baseline.",
+    "The predecessor's PROJECT_TESTS expanded to 280 distinct files after the nine exclusions. The selection includes chibi-quest-step3-group.test.ts.",
+    "One outer heavy-run.sh wrapper ran the role gate once. The log records the command, the nine exclusions, the Vitest counts and the gate output.",
+    "HEAD stayed at ad3b77c3 throughout the gate. The dashboard diff and the content, secondary and primary status checks returned no changes.",
+    "Graph checkpoint: no-report-warranted. Both read-only commands returned structural data without errors."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only eec618ea9815510b2e292f2e5f3117a0301cc20a HEAD; git diff eec618ea HEAD -- dashboard/lib dashboard/templates",
+    "git diff --stat a10023dd6d6049bd290a76ed6e073d5bf357b532 HEAD; git diff --stat b28bd6a6e39e4f85a35ee2c518b9557fdaa3e238 HEAD -- . ':!measure'",
+    "git diff --quiet f32514b1 HEAD -- dashboard/lib dashboard/templates dashboard/app: exit 0.",
+    "repo-graph stats ./graph.db; repo-graph affected ./graph.db dashboard/lib/template-renderer.ts dashboard/lib/document-wrapper/chibi-quest-styles.ts --tests-only",
+    "Under heavy-run.sh in dashboard: CI=true npx vitest run __tests__/adversarial-s9-*.test.ts: 39 passed, exit 0. npx eslint __tests__/adversarial-s9-*.test.ts: exit 0. npx tsc --noEmit: exit 0.",
+    "python3 -IB - called phase_counts, clean, page_ok and apply_exclusions in memory. S9F4_BOOKS=' ' bash proof-s5/s9f4-scorebox-recheck.sh . returned 1.",
+    "git diff --quiet 5b34a772 HEAD on the nine excluded paths: exit 0.",
+    "PROJECT_TESTS=bash -o pipefail -c 'cd dashboard && CI=true npx vitest run \"${@#dashboard/}\" 2>&1 | tee /dev/stderr | sed -nE \"/^ *(Test Files|Tests|Duration)  [0-9]/p\" >> \"$S9_LOG\"' vitest dashboard/[_acl]*/**/*.test.ts*",
+    "Under heavy-run.sh: measure_interphase_checks.py role-gate --role adversarial with nine --exclude arguments: 5036 tests passed in 280 files, exit 0.",
+    "git status --porcelain content secondary primary: empty. git diff --quiet ad3b77c3 -- dashboard: exit 0."
+  ],
+  "changed_files": [
+    "measure/runs/primary_v2_look_20261020/adversarial-s9-ad3b77c3.json",
+    "measure/runs/primary_v2_look_20261020/adversarial-s9-ad3b77c3.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.3-astra#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All 39 adversarial tests passed, but s9f3-scorebox-check.py:135-147 still accepts a conflicting second Good label."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The tests exercise the renderer and checker, but adversarial-s9-renderer.test.ts:175 checks computed styles rather than pagination."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat a10023dd HEAD lists only four Measure files."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The role gate passed all 280 files from the apply_exclusions probe and exited 0 at ad3b77c3."}
+  ]
+}

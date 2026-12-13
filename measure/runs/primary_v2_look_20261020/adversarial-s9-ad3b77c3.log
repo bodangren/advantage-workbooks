@@ -1,0 +1,68 @@
+Run 10964. Route: openai/gpt-6.3-astra#high
+Phase base: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Role base and pre-adversarial HEAD: ad3b77c31b74765fd8cd99132d44176003880653
+Product audit: PASS. Role gate: PASS.
+
+git diff --stat a10023dd6d6049bd290a76ed6e073d5bf357b532 HEAD: 4 files, 135 insertions and 2 deletions.
+Only adversarial-s9-a10023dd.json, adversarial-s9-a10023dd.log, jr-build-s9-2-thai-66357408.log and plan.md:302 changed.
+git diff --stat b28bd6a6e39e4f85a35ee2c518b9557fdaa3e238 HEAD -- . ':!measure': 2 files, 369 insertions.
+Only dashboard/__tests__/adversarial-s9-checker.test.ts and dashboard/__tests__/adversarial-s9-renderer.test.ts changed outside Measure.
+git diff --quiet f32514b1 HEAD -- dashboard/lib dashboard/templates dashboard/app: exit 0.
+
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp
+Wrapper: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+cd dashboard && CI=true npx vitest run __tests__/adversarial-s9-*.test.ts
+ Test Files  2 passed (2)
+      Tests  39 passed (39)
+   Duration  5.57s (tests 91%, environment 6%, import 2%, setup 1%)
+vitest=0
+npx eslint __tests__/adversarial-s9-*.test.ts: exit 0
+npx tsc --noEmit: exit 0
+
+ADV-1: page_ok(4, 'MYSCORE:/4Excellent(4/4)Good(3/4)Reviewneeded(2orless)Good(2/4)')[0] returned True.
+The proof tool limitation stays in measure/tech-debt.md:12.
+A4: phase_counts returned (2, 0, 2, 2, 0) for two [~] tasks. The empty selection returned 1 with zero runs.
+A5: plan.md:258-529 had no aggregate claim matching PASS=[0-9]+.*FAIL=0 or all checks pass.
+A7: clean kept both "never include BANNED_TERM" and "do not include BANNED_TERM". It removed th and label_th.
+Run 10926 recorded ten unrelated failures in nine files. See adversarial-s9-e2b69694.log for their names.
+git diff --quiet 5b34a772 HEAD on the nine files: exit 0. The gate expansion kept 280 distinct paths, including R31.
+
+One outer heavy-run.sh wrapper held the lock. The INFO notice refers to the gate's own wrapper lookup.
+S9_LOG=/home/daniebo/Desktop/Workbooks/measure/runs/primary_v2_look_20261020/adversarial-s9-ad3b77c3.log
+Exact PROJECT_TESTS value:
+bash -o pipefail -c 'cd dashboard && CI=true npx vitest run "${@#dashboard/}" 2>&1 | tee /dev/stderr | sed -nE "/^ *(Test Files|Tests|Duration)  [0-9]/p" >> "$S9_LOG"' vitest dashboard/[_acl]*/**/*.test.ts*
+Gate invocation:
+python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/Workbooks --role adversarial --track primary_v2_look_20261020 --phase "Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]" --baseline eec618ea9815510b2e292f2e5f3117a0301cc20a --result-file measure/runs/primary_v2_look_20261020/adversarial-s9-ad3b77c3.json --log-file measure/runs/primary_v2_look_20261020/adversarial-s9-ad3b77c3.log --exclude dashboard/__tests__/quest-cover-f10.test.ts --exclude dashboard/__tests__/quest-cover-f1f2.test.ts --exclude dashboard/__tests__/quest-cover-f3f6.test.ts --exclude dashboard/__tests__/quest-cover-hlogo.test.ts --exclude dashboard/__tests__/quest-cover-readers-r2.test.ts --exclude dashboard/__tests__/quest-cover-readers-r2b.test.ts --exclude dashboard/__tests__/quest-cover-readers-r2c.test.ts --exclude dashboard/__tests__/storytime-unit2-scope.test.ts --exclude dashboard/__tests__/storytime-unit2-word-keys.test.ts
+Vitest summary:
+ Test Files  280 passed (280)
+      Tests  5036 passed (5036)
+   Duration  1237.70s (tests 93%, environment 4%, import 2%, setup 1%)
+Exact gate output:
+INFO: excluded dashboard/__tests__/quest-cover-f10.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-f1f2.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-f3f6.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-hlogo.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-readers-r2.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-readers-r2b.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-readers-r2c.test.ts
+INFO: excluded dashboard/__tests__/storytime-unit2-scope.test.ts
+INFO: excluded dashboard/__tests__/storytime-unit2-word-keys.test.ts
+INFO: no heavy-run wrapper found; running gate commands directly
+PASS: adversarial-testing gate passed
+Exit code: 0
+HEAD before and after the gate: ad3b77c31b74765fd8cd99132d44176003880653
+git status --porcelain content secondary primary: empty.
+git diff --quiet ad3b77c3 -- dashboard: exit 0.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: primary_v2_look_20261020
+phase: Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]
+commits: The two audit files share this commit.
+tests_run: Vitest 39 passed, exit 0. ESLint 0. TypeScript 0. Role gate 0: 5036 tests passed in 280 files.
+files_changed: measure/runs/primary_v2_look_20261020/adversarial-s9-ad3b77c3.{json,log}
+plan_updates: none
+known_failures: ADV-1 remains a nonblocking tooling note. The nine excluded files have ten unrelated baseline failures.
+handoff: run_id: 10964. The gate passed at ad3b77c3. Keep ADV-1 in tech debt.
+END_MEASURE_AGENT_RESULT
