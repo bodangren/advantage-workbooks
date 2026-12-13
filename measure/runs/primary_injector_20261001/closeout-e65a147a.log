@@ -1,0 +1,52 @@
+Closeout of track primary_injector_20261001. Run 10793. Date 2026-12-13.
+Role base and pre-closeout HEAD: e65a147a923ae977cec5822e471a1d8874a19d2d.
+
+1. Preconditions
+Final acceptance PASS: measure/runs/primary_injector_20261001/final-acceptance-e16c6504.json (run 10785, status pass,
+0 blocking findings). Its audited_head_sha is e16c6504712e06aa8d35e2b43bf3dab0341ecb3b. The pre-closeout HEAD is later.
+Command: git diff --name-only e16c6504..HEAD -- measure/tracks/primary_injector_20261001 measure/runs/primary_injector_20261001
+ dashboard/lib/inject dashboard/scripts/delete-new-articles.ts dashboard/__tests__/delete-new-articles.test.ts docs/content-plans
+Output: empty. No injector path changed after the audited head.
+PM exception record: measure/runs/primary_injector_20261001/pm-exception-phases-1-4-20261213.md (Phases 1 to 4 and Phase 10;
+orchestrator default 2026-12-13, reversible by the PM).
+The final acceptance recorded 21 aggregate failures, all in files of other tracks by path (12 adventure-7.1-project, 8 quest-cover,
+1 storytime-unit2-scope). The closeout did not rerun the full suite.
+
+2. Plan state
+82 top-level completed lines, each with a commit SHA. 0 [~], 0 [ ], 0 [b]. The plan header got a closed status line.
+
+3. Move, metadata, registry
+git mv measure/tracks/primary_injector_20261001 measure/archive/primary_injector_20261001 (4 files).
+metadata.json: status done, completed 2026-12-13, description equal to the registry description.
+measure/tracks.md: the active entry was removed and one archived entry (marker [x]) sits at the top of the Archived Tracks section.
+No other entry changed.
+
+4. A9 check
+Before the move: one document hit, docs/content-plans/primary-db-field-map.md:6. It is text, not a test. 0 hits in tests or scripts.
+After the move: heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/delete-new-articles.test.ts'
+  Test Files  1 passed (1)
+  Tests  26 passed (26)
+  exit 0
+
+5. Interphase checker
+python3 measure_interphase_checks.py closeout --repo . --track primary_injector_20261001
+  INFO: no measure/generated folder, skipping the generated freshness check
+  PASS: closeout checks passed
+FAIL lines: 0.
+
+6. Cleanup and memory
+No run artifact deleted. lessons-learned.md and tech-debt.md need no change.
+
+MEASURE_AGENT_RESULT
+run_id: 10793
+role: closeout
+status: complete
+track: primary_injector_20261001
+phase: track review
+commits: e65a147a (pre-closeout HEAD); the closeout commit is the commit that adds this log
+tests_run: closeout checker exit 0 (PASS: closeout checks passed, 0 FAIL); post-move A9 gate through heavy-run: delete-new-articles.test.ts 1 file and 26 tests passed, exit 0; the full suite is cited from final acceptance e16c6504 (4926 passed, 21 failed, all in files of other tracks)
+files_changed: measure/archive/primary_injector_20261001/ (metadata.json, plan.md, spec.md, test-strategy.md, automation-supervisor-closeout-manifest.json, from measure/tracks/primary_injector_20261001/); measure/tracks.md (only the primary_injector entry); measure/runs/primary_injector_20261001/closeout-e65a147a.json and .log
+plan_updates: a closed status line at the top of plan.md; no task line changed; 82 top-level [x] lines with a SHA, 0 [~], 0 [ ], 0 [b]
+known_failures: none in this track; 21 full-suite failures in files of primary_v2_look_20261020, storytime_cover_options_20261106 and storytime_l2_unit2_20261106 (see final-acceptance-e16c6504.json)
+handoff: the track is archived. The PM owns accept-or-reverse of pm-exception-phases-1-4-20261213.md. Facts changed: the registry shows the track done. The A9 document hit docs/content-plans/primary-db-field-map.md:6 is a text pointer and stays unchanged.
+END_MEASURE_AGENT_RESULT

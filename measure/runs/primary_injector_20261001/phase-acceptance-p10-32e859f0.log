@@ -1,0 +1,27 @@
+Run 10784. Route: openai/gpt-6.2-sol#high.
+Track base: 6f066c79f6192f0f7390ab3450e6cd6c71a5ba84.
+Phase base: 5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c.
+Role base and requested audit SHA: 32e859f0d5db078108d505e844acd836af609864.
+HEAD during preflight: 0ce3d20d81aaa7ab3b71c93b6204ea2ac2363385.
+
+F1: Review A round 3 passed at 6b4ee88f. Commits d29ac65a and 4eaf9c8d change non-test files outside measure/runs/. The exception does not apply.
+F2: The strategy marks security and CLI API review applicable. Review B and C results for the requested SHA are absent. Browser review does not apply.
+F3: Green records the required mutants on earlier revisions. No applicable adversarial result covers the requested SHA.
+F4: Two commits advanced HEAD during preflight. This run kept its original SHA.
+
+Static checks: 21 records have 0 Thai characters and 0 database URI schemes. A9 has 0 hits (rg exit 1). All 10 completed Phase 10 task lines end with a SHA.
+The production and copy reports reconcile. The production report records backups 1797119156660 and 1797119692702 and 861 deleted child rows of 41 articles. The retained article keeps 21 rows. Student answers stay at 0. This role made no database query or network write.
+Preflight did not close the revision-coverage finding or run any test gate.
+
+MEASURE_AGENT_RESULT
+run_id: 10784
+role: measure-phase-acceptance
+status: fail
+track: primary_injector_20261001
+phase: Phase 10: Deletion script for the new schema
+tests_run: None. The prerequisites failed. No worktree was created.
+files: measure/runs/primary_injector_20261001/phase-acceptance-p10-32e859f0.json and .log
+known_failures: F1 stale Review A; F2 missing Review B/C evidence; F3 no applicable adversarial result; F4 HEAD advanced.
+handoff: Orchestrator: fix the audit SHA for the next run. Obtain the required same-revision review and adversarial results before phase acceptance. Do not repeat the production deletion.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

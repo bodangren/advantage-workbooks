@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "primary_injector_20261001",
+  "run_id": 10793,
+  "date": "2026-12-13",
+  "pre_closeout_head": "e65a147a923ae977cec5822e471a1d8874a19d2d",
+  "closeout_commit": "the commit that adds this manifest; its sha is in measure/runs/primary_injector_20261001/closeout-e65a147a.log and in git log",
+  "audits": {
+    "final_acceptance": {
+      "result_file": "measure/runs/primary_injector_20261001/final-acceptance-e16c6504.json",
+      "log_file": "measure/runs/primary_injector_20261001/final-acceptance-e16c6504.log",
+      "run_id": 10785,
+      "route": "kimi-code-plan-cn/k3.1-pro#high",
+      "status": "pass",
+      "audited_head_sha": "e16c6504712e06aa8d35e2b43bf3dab0341ecb3b",
+      "audited_head_equals_pre_closeout_head": false,
+      "head_relationship": "The pre-closeout HEAD e65a147a is later than e16c6504. Other tracks committed in between. The command git diff --name-only e16c6504..HEAD over measure/tracks/primary_injector_20261001, measure/runs/primary_injector_20261001, dashboard/lib/inject, dashboard/scripts/delete-new-articles.ts, dashboard/__tests__/delete-new-articles.test.ts and docs/content-plans printed nothing (exit 0). No injector path changed after the audited head.",
+      "blocking_findings": 0,
+      "nonblocking_findings": 5,
+      "full_suite_at_audited_head": "4926 passed, 21 failed, 0 skipped; 276 files, 267 passed, 9 failed. All 21 failures sit in files of other tracks by path: 12 in dashboard/__tests__/adventure-7.1-project.test.ts (primary_v2_look_20261020), 8 in quest-cover-*.test.ts (storytime_cover_options_20261106) and 1 in storytime-unit2-scope.test.ts (storytime_l2_unit2_20261106). The closeout did not rerun the full suite.",
+      "earlier_results": [
+        "measure/runs/primary_injector_20261001/final-acceptance-fd1ebd2e.json (fail: Phases 1 to 4 lacked phase-acceptance results and no exception record existed; run 10778)"
+      ]
+    },
+    "pm_exception": {
+      "record": "measure/runs/primary_injector_20261001/pm-exception-phases-1-4-20261213.md",
+      "scope": "Phases 1 to 4 and Phase 10",
+      "basis": "Orchestrator default 2026-12-13, reversible by the PM. The record does not hold an approval. The PM accepts or reverses it.",
+      "phase_5_to_9_note": "Phases 5 to 9 each have one passing phase-acceptance result; the five files omit track_base_sha and the final acceptance supplied it."
+    },
+    "phase_10_evidence": {
+      "phase_acceptance": "measure/runs/primary_injector_20261001/phase-acceptance-p10-32e859f0.json (fail on prerequisites; covered by the exception record)",
+      "review_a": [
+        "review-a-p10-5c9d86db.json (fail)",
+        "review-a-p10-77ec8ef7.json (fail)",
+        "review-a-p10-6b4ee88f.json (pass, 0 blockers, 26 tests)"
+      ],
+      "production_report": "measure/runs/primary_injector_20261001/delete-new-articles-prod-20261213.txt"
+    }
+  },
+  "commands": [
+    {
+      "cmd": "git diff --name-only e16c6504..HEAD -- <injector paths>",
+      "result": "empty, exit 0"
+    },
+    {
+      "cmd": "rg -n 'measure/tracks/primary_injector_20261001' --glob '!measure/**'",
+      "result": "1 hit, a document (see a9_check)"
+    },
+    {
+      "cmd": "git mv measure/tracks/primary_injector_20261001 measure/archive/primary_injector_20261001",
+      "result": "4 files moved: metadata.json, plan.md, spec.md, test-strategy.md"
+    },
+    {
+      "cmd": "python3 measure_interphase_checks.py closeout --repo . --track primary_injector_20261001",
+      "result": "see the closeout log and result JSON"
+    },
+    {
+      "cmd": "heavy-run.sh -c 'cd dashboard && CI=true npx vitest run __tests__/delete-new-articles.test.ts'",
+      "result": "see a9_check.post_move_gate"
+    }
+  ],
+  "commits": {
+    "track_base": "6f066c79f6192f0f7390ab3450e6cd6c71a5ba84",
+    "audited_head": "e16c6504712e06aa8d35e2b43bf3dab0341ecb3b",
+    "pre_closeout_head": "e65a147a923ae977cec5822e471a1d8874a19d2d",
+    "phase_10_script_and_test_last_change": "6b4ee88f",
+    "note": "The full task list with the SHA on every line is the archived plan.md."
+  },
+  "plan_state": {
+    "total_tasks": 82,
+    "checked_tasks": 82,
+    "in_progress_tasks": 0,
+    "space_tasks": 0,
+    "human_gated_tasks": 0,
+    "deferred_tasks": 0,
+    "marker_check": "84 lines match '[x]' in the plan; 82 top-level completed task lines each end with a commit SHA (81 resolve in Workbooks, c9abcf7d resolves in reading-advantage-monorepo as the PR 25 merge); 0 [~], 0 [ ], 0 [b] task lines.",
+    "a5_false_claim_check": "The plan states that Task 10.6 wrote production on 2026-12-13. The evidence file delete-new-articles-prod-20261213.txt holds the counts (41 articles unpublished, 861 child rows deleted, 21 retained). The final acceptance checked the counts. No false claim found.",
+    "a6_registry_check": "The archived registry entry names the final acceptance pass, the exception record and the Task 10.6 counts. It claims no E12 write and no other write. The registry description equals the metadata description."
+  },
+  "a9_check": {
+    "before_move_hits": [
+      {
+        "file": "docs/content-plans/primary-db-field-map.md",
+        "line": 6,
+        "kind": "document text 'Track: measure/tracks/primary_injector_20261001'",
+        "reads_the_path": false
+      }
+    ],
+    "tests_scripts_support_hits": 0,
+    "root_tests_folder": "absent; the A9 detection over tests/*.sh returns 0 hits",
+    "other_name_hits": "dashboard/__tests__/delete-new-articles.test.ts:1027 and the injector source headers name the track id only, inside comments; none names measure/tracks/.",
+    "document_reference_fix": "Not rewritten. The field-map line is a history pointer in a document outside the closeout scope.",
+    "post_move_gate": "heavy-run.sh -c (cd dashboard && CI=true npx vitest run __tests__/delete-new-articles.test.ts) after the move: 1 file passed, 26 tests passed, exit 0; the full suite is cited from the final acceptance at e16c6504 (4926 passed, 21 foreign failures)"
+  },
+  "retained_evidence": "All files in measure/runs/primary_injector_20261001/ stay, including the failing final-acceptance-fd1ebd2e and phase-acceptance-p10-32e859f0 records, the review files, the Red and Green logs, the production report and the backups list.",
+  "artifact_cleanup": {
+    "deleted_files": [],
+    "note": "No run artifact deleted; the orchestrator named none."
+  },
+  "memory_updates": {
+    "lessons_learned": "none; the Phase 5 to 9 lessons already sit in measure/lessons-learned.md (lines 36 to 38)",
+    "tech_debt": "none; the Phase 5 to 10 items already sit in measure/tech-debt.md"
+  },
+  "facts_changed": [
+    "The registry now shows the track primary_injector_20261001 as done and archived (2026-12-13)."
+  ]
+}

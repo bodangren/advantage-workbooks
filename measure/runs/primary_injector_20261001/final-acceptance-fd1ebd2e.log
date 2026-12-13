@@ -1,0 +1,29 @@
+Track base: 6f066c79f6192f0f7390ab3450e6cd6c71a5ba84.
+Role base and audited HEAD: fd1ebd2efec5752204a28fcc80b126777a3ef28a.
+Route: openai/gpt-6.2-sol#high.
+
+The audited snapshot excludes unrelated worktree edits. A Git-backed snapshot at the same SHA passed the rebuild-map row that needs Git metadata.
+The aggregate gate exits 1: 4,729 passed, 182 failed, and 20 skipped across 275 files. Of these files, 223 passed and 52 failed.
+The earliest baseline gate exits 1: 386 passed and 3 failed across 35 files. No failed name matches. The JSON lists all failure names.
+Eleven Chibi Quest table-of-contents failures come from the parallel look track. The audited SHA contains its Red tests but precedes its CSS fix.
+Other failures include archives without Git metadata or ignored fixtures. No failed file intersects the track-scope PATH list.
+The Phase 10 records show 861 deleted child rows across 41 articles. The retained article keeps 21 rows. All 947 article records remain. Student answers do not change.
+Each Phase 10 evidence file has zero Thai characters and zero database URI schemes. The Phase 10 test has zero archived-track references.
+The phase strategy requires a separate acceptance result. Review A round 3, the rehearsal, and the production report do not supply that result.
+The active plan has 82 completed markers and no open or deferred markers. The JSON records every line without a trailing SHA.
+
+MEASURE_AGENT_RESULT
+run_id: 10778
+role: final-acceptance
+status: fail
+track: primary_injector_20261001
+phase: track review
+commits: none
+audited_head_sha: fd1ebd2efec5752204a28fcc80b126777a3ef28a
+retry_recommendation: create_remediation_track
+tests_run: PROJECT_LINT exit 0; PROJECT_CHECKS exit 0; PROJECT_TESTS exit 1 (4729 passed, 182 failed, 20 skipped); baseline exit 1 (386 passed, 3 failed); focused Phase 10 and selected regressions exit 0 (95 passed); earlier-phase contracts exit 0 (105 passed); status exit 0; closeout exit 1.
+files: final-acceptance-fd1ebd2e.json and final-acceptance-fd1ebd2e.log
+plan_updates: none
+known_failures: F1 missing or incomplete phase records; F2 uncovered later paths; F3 missing trailing SHAs; F4 false or stale plan and registry text; F5 aggregate gate failure.
+handoff: Orchestrator: hold closeout. Correct the plan and registry. Obtain the missing phase results, including Phase 10 section 9. Re-run the aggregate gate on a Git-backed snapshot with the required fixtures. Do not repeat the production deletion.
+END_MEASURE_AGENT_RESULT

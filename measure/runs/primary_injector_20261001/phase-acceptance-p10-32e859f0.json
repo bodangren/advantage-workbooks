@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "role": "measure-phase-acceptance",
+  "run_id": 10784,
+  "track": "primary_injector_20261001",
+  "phase": "Phase 10: Deletion script for the new schema",
+  "track_base_sha": "6f066c79f6192f0f7390ab3450e6cd6c71a5ba84",
+  "phase_base_sha": "5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c",
+  "baseline_sha": "5e9ef20c7cd08d2cb8c0035ac4e2383ad06ebc0c",
+  "role_base_sha": "32e859f0d5db078108d505e844acd836af609864",
+  "audited_head_sha": "32e859f0d5db078108d505e844acd836af609864",
+  "status": "fail",
+  "summary": "Phase 10 did not pass acceptance. The required review evidence does not cover the requested revision. The branch advanced during preflight. No test gate ran.",
+  "blocking_findings": [
+    "F1 [Blocker] Review A revision: Review A round 3 passed at 6b4ee88fd36a9d74ab96b03e21e60f6464a4b818, not this run's SHA. The range contains non-test changes, including track plan and registry changes at 4eaf9c8d. The test-only exception does not apply.",
+    "F2 [Blocker] Review B and C: The Phase 10 strategy section 4 marks security and CLI API review applicable. No passing Review B or Review C result targets this run's SHA. The plan records only Review A. Browser review does not apply.",
+    "F3 [Blocker] Adversarial evidence: The strategy requires M10-1 through M10-12. The original Green record and the remediation mutant records precede this revision. No result binds the required matrix to this SHA through the test-only exception.",
+    "F4 [Blocker] Current HEAD: The branch moved from the fixed start SHA 32e859f0d5db078108d505e844acd836af609864 to 0ce3d20d81aaa7ab3b71c93b6204ea2ac2363385. This run cannot change its audited SHA."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Track base: 6f066c79 is the parent of the track registration commit 010c1c63. The prior final acceptance log records the same base.",
+    "Review records: round 1 FAIL at 5c9d86db; round 2 FAIL at 77ec8ef7; round 3 PASS at 6b4ee88f. The script and focused test are unchanged from 6b4ee88f to 32e859f0. The plan and registry are not. Commit d29ac65a also changes the plan and tech debt.",
+    "After this run began, 092902b6 added dashboard/__tests__/adventure-7.1-project.test.ts. Commit 0ce3d20d added the parallel look track Red log. This run did not accept either revision.",
+    "Evidence scan: 21 Phase 10 records, including the copy and production reports, Red and Green logs, and Review A files, hold 0 Thai characters and 0 database URI schemes. A9 reports 0 hits.",
+    "Operational records only: delete-new-articles-prod-20261213.txt:12-13 records both backup IDs. Lines 35-49 record 41 articles and 861 child rows (410/205/205/41). The retained article keeps 21 rows and its progress row. Student answers stay at 0. These facts agree with plan.md:863 and the copy report, with the recorded difference in unpublish scope. This role made no database query or network write.",
+    "Plan record: 10 of 10 top-level Phase 10 tasks end in an abbreviated commit SHA. Plan Task 10.4 names all three review rounds. measure/tech-debt.md:67-70 lists F26 to F29.",
+    "Phase scope preflight: the Phase 10 range adds only delete-new-articles.ts and delete-new-articles.test.ts among injector product paths. The remaining dashboard paths concern the parallel cover and workbook-look tracks. The exact file and provenance check is still due.",
+    "Revision coverage is open. The Git diff since 16f05e83 lists dashboard/lib/inject/publish-run.ts, dashboard/scripts/publish-lessons.ts, dashboard/__tests__/publish-run.test.ts, dashboard/__tests__/rehearse-inject-new.test.ts, the new deletion script and test, docs/content-plans/primary-db-field-map.md, and the track plan and strategy. The publish, rehearsal and field-map changes precede the Phase 10 base. This preflight does not close F2 of final acceptance run 10778.",
+    "Focused tests, six regression files, PROJECT_LINT, PROJECT_CHECKS, and PROJECT_TESTS did not run. This role verified no test failure, created no worktree, and did not certify A5 at the requested SHA."
+  ],
+  "commands": [
+    "git rev-parse HEAD (exit 0): 32e859f0d5db078108d505e844acd836af609864 at start; 0ce3d20d81aaa7ab3b71c93b6204ea2ac2363385 at recheck.",
+    "git merge-base --is-ancestor 6b4ee88f 32e859f0 (exit 0); git diff --name-only 6b4ee88f..32e859f0 -- dashboard/scripts/delete-new-articles.ts dashboard/__tests__/delete-new-articles.test.ts (exit 0, no paths); git show --name-only d29ac65a 4eaf9c8d (exit 0, non-test Measure paths).",
+    "git log --format='%H %s' --name-only 32e859f0..HEAD (exit 0, 092902b6 and 0ce3d20d).",
+    "git diff --name-only 5e9ef20c..32e859f0 -- dashboard (exit 0, 19 paths); git diff --name-only 16f05e83..32e859f0 -- dashboard/lib/inject dashboard/lib/lesson-package/tag-export.ts dashboard/scripts dashboard/__tests__ docs/content-plans/primary-db-field-map.md measure/tracks/primary_injector_20261001 (exit 0).",
+    "Python re.findall on 21 records (exit 0): Unicode range U+0E00 to U+0E7F and postgres(?:ql)? followed by the URI separator both have 0 hits.",
+    "rg -n 'measure/tracks' dashboard/__tests__/delete-new-articles.test.ts (exit 1, 0 hits).",
+    "Python trailing SHA check on top-level Phase 10 completed lines (exit 0, tasks=10 missing=0)."
+  ],
+  "changed_files": [
+    "measure/runs/primary_injector_20261001/phase-acceptance-p10-32e859f0.json",
+    "measure/runs/primary_injector_20261001/phase-acceptance-p10-32e859f0.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

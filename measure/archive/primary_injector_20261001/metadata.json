@@ -1,8 +1,14 @@
 {
   "id": "primary_injector_20261001",
+  "track_id": "primary_injector_20261001",
   "title": "Inject lesson packages into the live and cutover Primary databases (task C10)",
   "created_at": "2026-10-01T09:00:00.000Z",
-  "status": "in_progress",
+  "updated_at": "2026-12-13T08:30:00+07:00",
+  "status": "done",
+  "completed": "2026-12-13",
+  "completed_at": "2026-12-13T08:30:00+07:00",
   "type": "feature",
-  "updated_at": "2026-10-08T00:00:00.000Z"
+  "description": "Primary injector: write lesson packages into the live and cutover Primary databases, and verify them (task C10). The track built the legacy injector, the verify script, the new-database write, the publish step, the tags export and the Phase 10 deletion script. It wrote the 550 level 5 to 9 packages to production primary_v2, verified and published them. On 2026-12-13 it unpublished 41 old level 5 articles and deleted their 861 child rows.",
+  "deviation_notes": "Phases 1 to 4 and Phase 10 have no passing phase-acceptance result; the PM owns the exception records (pm-exception-phases-1-4-20261213.md). Phases 5 to 9 have one passing phase-acceptance result each, and the files omit track_base_sha. The full suite at the audited head holds 21 failures; all belong to other tracks by path. E12 stays unwritten by the decision of 2026-11-27.",
+  "closeout_note": "Closeout 2026-12-13. Final acceptance PASS at e16c6504712e06aa8d35e2b43bf3dab0341ecb3b (measure/runs/primary_injector_20261001/final-acceptance-e16c6504.json; status pass, 0 blocking findings) under the exception record pm-exception-phases-1-4-20261213.md (orchestrator default 2026-12-13, reversible by the PM). The plan holds 82 top-level completed task lines, each with a commit SHA, and no open task. No injector path changed between e16c6504 and the closeout HEAD. The full suite at e16c6504 held 4926 passed and 21 failed; the failures belong to primary_v2_look_20261020, storytime_cover_options_20261106 and storytime_l2_unit2_20261106. No production write ran in this closeout."
 }

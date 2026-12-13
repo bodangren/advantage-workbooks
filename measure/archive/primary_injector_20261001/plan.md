@@ -1,5 +1,6 @@
 # Plan: Primary injector
 
+*Status: closed 2026-12-13. Final acceptance PASS at e16c6504 (measure/runs/primary_injector_20261001/final-acceptance-e16c6504.json). The track moved to measure/archive/primary_injector_20261001. Earlier status lines below stay as history.*
 *Status: reopened 2026-12-08 (PM): goal: the 550 finished level 5-9 packages can go into the app; dry runs and local copies only. Phase 5 holds the work; its strategy is `test-strategy.md`. A production write and any deletion stay Daniel's gates (the `[b]` lines of Phase 5). Phase 10 opened 2026-12-12 (PM): one deletion script for the new schema.*
 *E12 real write: no write (decision 2026-11-27); C10 verified 248 of 250*
 *Phase 6 added 2026-12-08 (PM order): one Thai-check page for each level, level 5 first. Daniel approves level by level. Its strategy is the part "Phase 6" of `test-strategy.md`.*
