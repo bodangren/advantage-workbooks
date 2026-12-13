@@ -1,0 +1,65 @@
+Run 10918. Route: openai/gpt-6.3-astra#high
+Audit verdict: PASS. Zero blocking findings. One late tooling note.
+Phase base: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Fix round 3 base: 5b34a77222c84aec8b553869f7095ab28d6a91b3
+Role base and pre-adversarial HEAD: 051372ddb26c5fabd258e2b2ddd3c917bdac6f45
+
+Commands ran in the heavy-run queue with HEAVY_MIN_AVAIL_MB=1500, HEAVY_PREFLIGHT_WAIT_S=5400 and TMPDIR=/home/daniebo/.cache/tmp.
+Ghostscript used TMPDIR=/tmp and standard input and output. No installation ran.
+First renderer run: 17 passed. The first combined run passed 37 tests and lint.
+TypeScript reported TS2345 on the score block match. The test now narrows that match after the length assertion.
+The final run adds a mixed-type schema test and a one-item label test.
+cd dashboard && npx vitest run __tests__/adversarial-s9-*.test.ts
+Test Files  2 passed (2)
+Tests  39 passed (39)
+Duration  5.91s
+vitest=0
+npx eslint __tests__/adversarial-s9-*.test.ts: exit 0
+npx tsc --noEmit: exit 0
+
+adversarial-s9-renderer.test.ts: 18 passed. Both looks use the real Primary renderer.
+The cases include missing, null, undefined, 0 to 7 items, duplicate numbers and an omitted section.
+The tests check literal text, Unicode, long labels, exact bands, score coverage and raw classic bytes.
+The wrapper tests check the keep container and the two break properties with empty and multi-paragraph rows and a missing anchor.
+These are CSS and markup checks, not a new pagination review.
+The 5b34a772 partial yielded a 649-byte classic block. Its raw SHA-256 is 7c3fe61d4e15b35ba780bbf4cfd64b34fa33c0c97392daab56d3ce6a334cfc74.
+A separate in-memory render with the original partial matched 11 single outputs and one combined output byte for byte.
+
+adversarial-s9-checker.test.ts: 21 passed. The tests use temporary synthetic inputs and the real proof programs.
+The Bash adapter redirects the fixed checker path and supplies --content. It does not change page discovery, output or exit codes.
+The two verdicts require exact record counts. Partial inputs, extra pages, duplicates, invalid ranges and missing boxes fail.
+The committed checks of 11 held and 11 superseded files contain 154 matches and 154 mismatches respectively.
+This audit read the records, not the held files.
+
+One-off failing test: [EXPOSES ADV-1] ScoreBlock.test_reject_extra_conflicting_band.
+Location: measure/runs/primary_v2_look_20261020/proof-s5/s9f3-scorebox-check.py:135-147.
+The Python unittest used 14 temporary lesson packages with four print.mcq ids each.
+Ghostscript made 14 pages with the four-item scale. Page 14 added a second Good label for 2/4.
+Equivalent reproducer in the test matrix at adversarial-s9-checker.test.ts:138:
+  ['[EXPOSES ADV-1] extra conflicting band', `${box(4)} Good (2/4)`]
+Expected: checker exit 1, matches 13, mismatches 1. Actual: checker exit 0, matches 14, mismatches 0.
+The independent assertion exited 1. The checker reads only the first Good label.
+Severity: note. The late-finding rule assigns new tooling findings to tech debt. No failing test enters the aggregate suite.
+
+One-off hash comparison: git show <sha>:dashboard/__tests__/fixtures/section-order-hashes.json against 051372dd, 17 keys.
+5b34a772: 5 changed, 12 preserved. The proposed three-key comparison failed at this base.
+508a40e1 and f32514b1^: 3 changed, 14 preserved. f32514b1: 0 changed, 17 preserved.
+All classic keys stay equal. FULL and FULL-strip changed in 508a40e1, not in S9.F4.
+S9.F4 changed only SPARSE, ABSENT and LEGACY for chibi-quest. Plan lines 451 and 457 record the earlier five-key change.
+No durable test depends on the availability of a historical Git object.
+
+The role gate runs after the commit. This checkout has no measure/gates.json and no PROJECT_TESTS environment value.
+The audit does not substitute a targeted run for the full project gate.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: primary_v2_look_20261020
+phase: Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]
+commits: The tests and the audit share this commit.
+tests_run: Vitest 39 passed, exit 0. ESLint 0. TypeScript 0. Independent ADV-1 assertion 1.
+files_changed: dashboard/__tests__/adversarial-s9-{renderer,checker}.test.ts; measure/runs/primary_v2_look_20261020/adversarial-s9-051372dd.{json,log}
+plan_updates: none
+known_failures: ADV-1 is a late tooling note. The checker accepts a second conflicting Good label.
+handoff: run_id: 10918. Record ADV-1 in tech debt. Check the post-commit role gate before phase acceptance.
+END_MEASURE_AGENT_RESULT

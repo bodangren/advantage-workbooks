@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "051372ddb26c5fabd258e2b2ddd3c917bdac6f45",
+  "audited_head_sha": "051372ddb26c5fabd258e2b2ddd3c917bdac6f45",
+  "status": "pass",
+  "summary": "Run 10918 found no blocking product defect. All 39 durable tests passed. A separate probe exposed one late finding in the checker.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "ADV-1 [Nit] adversarial-testing: measure/runs/primary_v2_look_20261020/proof-s5/s9f3-scorebox-check.py:135-147 accepts the first Good label and ignores a second conflicting label. Test: [EXPOSES ADV-1] ScoreBlock.test_reject_extra_conflicting_band. All 14 synthetic lessons have four items. Page 14 adds Good (2/4) after the correct scale, so score 2 also receives Review needed. Expected exit 1 with one mismatch. Actual exit 0 with 14 matches. This late finding concerns proof tooling only. Record it in tech debt."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned 051372ddb26c5fabd258e2b2ddd3c917bdac6f45. The role base and the audited head agree.",
+    "The phase diff lists 27 dashboard paths, 2480 Measure paths and 150 Primary paths. The audit inspected the scoped production diff and both proof programs.",
+    "Plan lines 451 and 457 record five changed chibi hashes in 508a40e1. The three-key claim applies to S9.F4, not to the entire fix round.",
+    "The comparison against 5b34a772 preserved all 12 classic hashes. FULL, FULL-strip, SPARSE, ABSENT and LEGACY changed for chibi-quest. Only SPARSE, ABSENT and LEGACY differ from f32514b1^.",
+    "The 18 renderer tests exercise both real Primary entry points, the wrapper and computed CSS. They do not claim to prove printed pagination.",
+    "WorkbookLessonSchema accepts duplicate numbers and empty strings. It rejects mixed types and absent, undefined or null question lists. The legacy probes pass those lists directly to the renderer.",
+    "The classic score block matches the raw 649-byte block from 5b34a772. A separate comparison with the original partial found zero differences across 11 single renders and one batch.",
+    "The 21 checker tests use private packages and Ghostscript PDFs. Real pdfinfo and pdftotext run. The driver adapter forwards --content to the real checker without changing its verdict.",
+    "All 11 held records and 11 superseded records have 14 ordered, distinct pages each. All 308 rows agree with the expected outcomes. This is a record check, not a fresh print audit.",
+    "The one-off ADV-1 probe failed because the checker certified an extra conflicting band. The log gives the reproduction. No evidence places this fault in a delivered product.",
+    "The late-finding rule excludes test tooling from the wrong-result exception. No CONTEST item arrived. Prior note R3-A1 concerns stale records; these tests use fresh output folders.",
+    "S9 changed no plan marker checker or banned-term filter. The S9 plan contains no A5 aggregate pass claim. The tests check exact counts and reject missing evidence.",
+    "The graph describes an older schema. repo-graph affected listed 15 tests. The source confirms both calls to prepareLessonData at template-renderer.ts:557 and :575. Graph checkpoint: no-report-warranted.",
+    "No production package, built HTML file or held PDF was opened. No plan, production source or existing test changed."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only eec618ea..051372dd; git diff eec618ea..051372dd -- dashboard/lib dashboard/templates dashboard/__tests__/fixtures/section-order-hashes.json",
+    "git diff --exit-code f32514b1..051372dd -- dashboard/lib dashboard/templates: exit 0.",
+    "repo-graph stats graph.db; repo-graph search graph.db renderLesson: old schema lacks documentation. repo-graph query graph.db and repo-graph affected graph.db dashboard/lib/template-renderer.ts dashboard/lib/document-wrapper/chibi-quest-styles.ts --tests-only returned structural data.",
+    "Python compared git show <sha>:dashboard/__tests__/fixtures/section-order-hashes.json for 5b34a772, 508a40e1, f32514b1^, f32514b1 and 051372dd. The first three-key assertion against 5b34a772 failed. The per-commit checks passed.",
+    "Python checked s9f4-scorebox-recheck/*-held.txt and *-superseded.txt: 154 expected matches and 154 expected mismatches, exit 0.",
+    "Under heavy-run.sh: cd dashboard && node --require tsx/cjs - compared the current classic renders against the original partial from git show 5b34a772, exit 0.",
+    "Under heavy-run.sh: python3 -IB - ran ScoreBlock.test_reject_extra_conflicting_band on temporary inputs. The assertion exited 1 because the checker returned 0.",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp CI=true bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx vitest run __tests__/adversarial-s9-*.test.ts': 39 passed, 0 skipped, exit 0.",
+    "In the same heavy-run queue: npx eslint __tests__/adversarial-s9-*.test.ts exited 0. npx tsc --noEmit exited 0 after correcting a test-only nullable match."
+  ],
+  "changed_files": [
+    "dashboard/__tests__/adversarial-s9-renderer.test.ts",
+    "dashboard/__tests__/adversarial-s9-checker.test.ts",
+    "measure/runs/primary_v2_look_20261020/adversarial-s9-051372dd.json",
+    "measure/runs/primary_v2_look_20261020/adversarial-s9-051372dd.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.3-astra#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All 39 durable tests passed, but ScoreBlock.test_reject_extra_conflicting_band exposed an extra-label check gap."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 39 tests use the real renderer and PDF utilities, but the CSS checks do not measure pagination."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The four explicit paths contain only two adversarial test files and the two audit artifacts."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The test commands returned 0, the independent ADV-1 assertion returned 1, and all 308 recorded outcomes matched."}
+  ]
+}
