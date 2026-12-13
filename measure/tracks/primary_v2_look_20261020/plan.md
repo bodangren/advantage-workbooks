@@ -199,13 +199,14 @@ S6 closed 2026-12-13 including the human verification (PM 2026-12-13 02:40): the
 ## Phase S7: Monorepo print kit sync
 _Story ref: spec.md#story-s7_
 
-- [ ] Task: After each commit on `primary_template.html`, `icons.ts`, `styles.ts`, `print-fonts.ts`, or `assets/print-fonts/`: check that the classic golden is unchanged, and send the commit id to the monorepo session
+- [b] Task: After each commit on `primary_template.html`, `icons.ts`, `styles.ts`, `print-fonts.ts`, or `assets/print-fonts/`: check that the classic golden is unchanged, and send the commit id to the monorepo session deferred:monorepo
     - 2026-11-21: commit ids sent to the PM for the monorepo session: 0b2bd81f, 9b95646e, 95345e90, 178a4e2f, 8178f200, 967cef13, 78b97a90, dfb0df65, e560ff21, 07541d95, 54526262, 679bca36, 3d53b37e, 33b24d0c, 6bee5de2.
-- [ ] Task: Tell the monorepo session the option name `look`, its values, and the default `classic`
+- [b] Task: Tell the monorepo session the option name `look`, its values, and the default `classic` deferred:monorepo
     - S8 (2026-11-22) changed the default for dashboard project folders (`primary/<id>/project.json`): a Primary project with no `look` gives `chibi-quest`; a Reading Advantage (secondary) project and a project with no type give `classic`; the 5 shipped Primary editions state `look: "classic"`. The package folders (`content/primary/<book>/`) and the books keep the rule of `bookLook` and `CHIBI_QUEST_BOOKS`: Quest 5 to Adventure 9.3 print `chibi-quest`, every other book prints `classic`. A book with a dashboard project takes the look of its `project.json`. S8 does not change `bookLook` or `CHIBI_QUEST_BOOKS`. Send this rule to the monorepo session through the PM.
-- [ ] Task: Measure - User Manual Verification 'Phase S7: Monorepo print kit sync' (Protocol in workflow.md)
+- [b] Task: Measure - User Manual Verification 'Phase S7: Monorepo print kit sync' (Protocol in workflow.md) deferred:monorepo
     - The S9 fix round 1 kit commit 160dc453 goes to the monorepo session through the PM. It changes dashboard/lib/document-wrapper/chibi-quest-styles.ts only: white-space nowrap on .badge and flex-shrink 0 on .level-badges, in the chibi-quest block. The classic print keeps its bytes. The S7 task stays open until the PM confirms the handoff.
     - The S9 fix round 2 kit commit d9a83b24 goes to the monorepo session through the PM. It changes dashboard/lib/document-wrapper/chibi-quest-styles.ts only: line-height 1.65 on .section-toc, margin-top 0 and margin-bottom 16px on .section-toc h2.section-header, and margin 0 with padding-bottom 17mm on .section-toc ul.toc-list, all in the chibi-quest block. The classic print keeps its bytes. The handoff of the two kit commits of the fix rounds 1 and 2 went to the PM on 2026-12-13 (the handoff line of task S9.F2.5). The commit id of the fix round 3 of task S9.F3 goes the same way when that task closes.
+    - 2026-12-13: the kit commit ids of the S9 fix rounds 1 to 3 (160dc453, d9a83b24, 508a40e1, f2018d52) go to the monorepo session through the PM for the card primary_print_kit_look_sync_20261127; the S7 lines stay [b] deferred:monorepo until the monorepo session confirms the sync. Rule A-1 (a lone step box rule) is refused in this track (D-S9-22) and stays a monorepo note.
 
 ## Phase S8: Default look for new editions [checkpoint: 0a7bb4b]
 _Story ref: spec.md#story-s8_
