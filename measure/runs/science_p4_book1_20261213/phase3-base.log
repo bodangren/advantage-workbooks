@@ -1,0 +1,149 @@
+# Green log: Phase 3 base record, Science P4 Book 1
+
+track: science_p4_book1_20261213
+phase: Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout [phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97]
+role: green (record keeping; no product file, test or script is edited)
+run_id: 11053
+route: deepseek/deepseek-flash#high
+base_head: 0e799eb2fd8d7cb604ebc0c9e4a40875a9a31534
+role_base_sha: 0e799eb2fd8d7cb604ebc0c9e4a40875a9a31534
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+heading_commit: 0e799eb2fd8d7cb604ebc0c9e4a40875a9a31534
+phase_base_sha_is_phase2_closeout: yes
+phase_base_sha_equals_base_head: yes (through heading_commit_parent_equals_phase_base)
+phase_base_sha_equals_base_head_note: the base log names the heading commit as base_head; its parent is the Phase 2 closeout commit, which is the phase base. The Phase 2 verification log reads the label the same way.
+log_range_commits: 1 (git log --oneline d2d193df..HEAD prints 0e799eb2 only)
+heading_commit_changed_only_plan: yes (git diff --name-only d2d193df..HEAD prints measure/tracks/science_p4_book1_20261213/plan.md only)
+heading_commit_parent: d2d193df397eb3643bcad7909b30087674659b97
+math_card_commits_in_range: 0 (no commit of measure/tracks/math_p4_book1_20261213/, measure/runs/math_p4_book1_20261213/ or measure/tracks.md is in the range at this base head)
+
+## The base state (no fresh heavy run in this task)
+
+- full_run_sha: 67b4f8378ff1ed1f6c477fe48e414056af72a2d6
+- full_run_source: measure/runs/science_p4_book1_20261213/phase1-base.log
+- tests_exit: 0 (cited run)
+- dashboard_files_changed_since_full_run: 0 (git diff --name-only 67b4f8378ff1ed1f6c477fe48e414056af72a2d6 HEAD -- dashboard | wc -l)
+- lint_exit: 1 (base list of the Phase 1 log, as corrected; no lint run in this task)
+- lint_problems_total: 6
+- lint_base_source: phase1-base.log (corrected version; correction commit e65022c2)
+- tsc_exit: 0 (tsc exit of the Phase 2 verification task)
+- tsc_base_source: phase2-verification.log
+- product_commits_since_phase_base: 0 (git log <phase_base_sha>..HEAD -- <product list> prints nothing)
+- schema_commits_since_phase_base: 0 (git log <phase_base_sha>..HEAD -- dashboard/lib/workbook-schema.ts prints nothing)
+
+### Lint base list (file relative to dashboard/, rule, level)
+
+lint_problem: __tests__/plan-level-bank-5-9.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: __tests__/quest-cover-template.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: app/review/sheet/[book]/page.tsx @next/next/no-img-element warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-empty-object-type error
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-unused-vars warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-explicit-any error
+
+## Memory lines (MEMORY_LIMITS, read fresh with wc -l)
+
+- memory_lines_tech_debt: 50
+- memory_lines_lessons: 50
+- memory_room_left_tech_debt: 0
+- memory_room_left_lessons: 0
+- memory_limits_result: pass (guard_memory_limits at the phase base)
+- memory_files_with_thai: 0
+- memory_files_with_node_ids: 0
+
+## Guards since the Phase 2 closeout (d2d193df397eb3643bcad7909b30087674659b97)
+
+guards_script: ~/.cache/sci-g4-audit/guards.sh (sourced; the same functions as the Phase 2 verification task)
+guards_base: d2d193df397eb3643bcad7909b30087674659b97 (the Phase 2 closeout)
+guards_mode: head (no staged file of this task at run time)
+
+### NO_CODE_CHANGE_GUARD
+
+science_files_changed: 0
+science_files_expected: 0
+science_files_outside_record: 0
+recorded_commits_not_ancestor: 0
+track_files: 33 (before this log is tracked)
+no_code_change_result: pass
+no_code_change_rc: 0
+
+### SCHEMA_DIFF_GUARD
+
+schema_commits_checked: 0
+schema_science_block_changed: 0
+schema_science_block_changed_not_in_record: 0
+schema_block_missing: no
+recorded_schema_commits_with_outside_change: 0
+schema_file_staged: 0
+schema_diff_result: pass
+schema_diff_rc: 0
+
+## Guards since the track base (9590363655038773b2216aa87a08941abab65f82)
+
+### EXCEPTION_GUARD
+
+commits_touching_product_not_in_record: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: yes
+schema_commits_checked: 0
+schema_science_block_changed: 0
+schema_science_block_changed_not_in_record: 0
+schema_block_missing: no
+recorded_schema_commits_with_outside_change: 0
+schema_file_staged: 0
+schema_diff_result: pass
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+sections_missing_base_sha: 0
+red_file_number_mismatch: 0
+exception_guard_result: pass
+exception_guard_rc: 0
+exception_guard_base_note: the gate row EXCEPTION_GUARD names track_base_sha 9590363655038773b2216aa87a08941abab65f82. The exception record file does not exist, so the record is empty. All checks print nothing and every count is 0.
+
+## Records, route limits and publication
+
+- handoff_thai_count: not_run (non-Claude route)
+- script_pins_equal: not_run (the pins are read by a Claude route; guards.sh holds no pins-only function)
+- no_push_of_real_data: yes
+- publication_task: open (Task R2hqbW5pYmI1YUxKRU52Sw)
+- log_copy_scan: not_applicable (no package)
+- track_files_before_this_commit: 33
+- origin_contains_base_head: yes (origin/master holds 0e799eb2 at this base head)
+
+## Pre-commit gates (index form, this log staged)
+
+- thai_grep_cached_exit: 1
+- thai_grep_cached_output_lines: 0
+- release_leak_cached_clause1_exit: 1
+- release_leak_cached_clause1_output_lines: 0
+- release_leak_cached_node_id_exit: 1
+- release_leak_cached_node_id_output_lines: 0
+- content_science_tracked: 0
+- precommit_result: pass
+
+## Notes
+
+- Phase 3 holds no Red round and no Green round at its base. This task records only.
+- No file outside measure/ changes before this commit.
+- No lint, tsc or test output was read directly. The fields are copied from the Phase 1 and Phase 2 logs that this task cites.
+- The label `lint_exit: 1` is truthful: the base list holds 6 problems, 3 of them errors.
+- Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: done
+run_id: 11053
+route: deepseek/deepseek-flash#high
+track: science_p4_book1_20261213
+phase: Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout [phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97]
+task: Record the Phase 3 base
+base_head: 0e799eb2fd8d7cb604ebc0c9e4a40875a9a31534
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+commits: 0e799eb2fd8d7cb604ebc0c9e4a40875a9a31534 (plan heading); this log (sha recorded on the plan task line); the plan-evidence commit follows it
+tests_run: cited full run at 67b4f8378ff1ed1f6c477fe48e414056af72a2d6, exit 0; dashboard_files_changed_since_full_run 0; tsc exit 0 (Phase 2 verification); lint base list 6 problems (Phase 1 log, corrected); NO_CODE_CHANGE_GUARD, SCHEMA_DIFF_GUARD and EXCEPTION_GUARD pass; memory 50 and 50 lines
+files_changed: measure/runs/science_p4_book1_20261213/phase3-base.log
+plan_updates: base task to [x] with this log sha; next task (Lesson 8) to [~]
+known_failures: none in this task. Lint exits 1 at the base with the 6 listed problems; that list is the base list of the card.
+handoff: The full suite is green at its cited tree and no dashboard file changed since it, so no fresh heavy run is needed. The Phase 3 verification task still runs the full gate set, the controls, the label records, the real-folder controls and the full log copy scan. The publication Task R2hqbW5pYmI1YUxKRU52Sw stays open. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
