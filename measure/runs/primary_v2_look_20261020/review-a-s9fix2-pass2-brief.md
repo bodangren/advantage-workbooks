@@ -34,6 +34,11 @@ The first Review A pass of the fix rounds 1 and 2 returned FAIL. Its report is
    only.
 4. The proof tools ran on the real build of Quest 6.2 and on the three books. The records are in
    `measure/runs/primary_v2_look_20261020/s9-fix2-quest-6.2-gates/` and in the plan of the track.
+5. The plan holds the decision D-S9-14: the gate F2-G7 passes on the text order only, because two
+   of the 237 compared pages hold the same words in a different order of the text layer. The tool was
+   not edited and still exits 1. The plan holds the decision D-S9-13: the notes F4 and F5 stay open.
+6. The look judge of the round 2 book runs and its report names the state of B1 and B2. Its files are
+   `measure/runs/primary_v2_look_20261020/look-judge-s9-quest-6.2-<head_sha>.json` and `.log`.
 
 ## What you audit
 
@@ -42,9 +47,17 @@ The first Review A pass of the fix rounds 1 and 2 returned FAIL. Its report is
 - The remediation log and its fixture table. Run the fixtures yourself where the test is cheap.
 - The state of the four findings. For each one, state whether it is closed, partly closed or open, with
   the file and the line that proves it.
-- Whether the fixes break the real gate. The gate F2-G7 must still pass on the real pair (237 pages
-  compared, 0 differing). The gate F2-G6 must still pass on the two books of the round 1 baselines
-  (227 of 227 and 238 of 238 equal pages). The check loop must still run P1 to P21 and write the record.
+- Whether the fixes break the real gate. The gate F2-G7 must still read the real pair as it reads
+  now: 237 pages compared, 2 differing (pages 61 and 92), exit 1. The decision D-S9-14 of the plan
+  rules the gate as passed on the text order only, because both pages hold the same words in a
+  different order of the text layer (133 and 178 tokens in both, the same sorted digest, 15 and 19
+  tokens with Thai characters in both, and 393 and 379 differing pixels at 100 dpi, which is the 100
+  to 400 range that the strategy gives for a one-page shift). The tool must not be weakened to return
+  0, and the exit code must not change. The gate F2-G6 must still pass on the two books of the round
+  1 baselines (227 of 227 and 238 of 238 equal pages). The check loop must still run P1 to P21 and
+  write the record, and every check must exit 0.
+- The manifests of the three books: they are rewritten at the new head (gate F2-G9), and every
+  delivery file stays held, with no date, and no print order.
 - The strategy: gate S9-V08 (the check count), the decisions D-S9-8 to D-S9-13, and the plan lines of
   the track.
 - The three delivery files: they stay held, with no date, and no print order.
