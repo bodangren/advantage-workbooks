@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "e2b69694cc2e5a8d671689cc0888bfe22cff5386",
+  "audited_head_sha": "e2b69694cc2e5a8d671689cc0888bfe22cff5386",
+  "run_id": 10925,
+  "status": "pass",
+  "summary": "No product file changed after the run 3 pass. The 39 adversarial tests and 74 closure tests passed. Three nonblocking notes remain.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "R4-N1 [Note] measure/tracks/primary_v2_look_20261020/plan.md:517 groups four shared review areas as four shared findings. R-A4 covers the selector list. R-B4 covers the at-rule scope. Both affect S9-R11, but they have different controls. The guard covers both at s9-kit-guard.test.ts:36-49,104-118. Name the four common areas and record R-B4 separately in the CSS guard result.",
+    "R4-N2 [Note] measure/tracks/primary_v2_look_20261020/plan.md:517,521 calls the held books byte-equal. The 11 head-recheck records compare three HTML files per book at 8ca13837. They do not compare PDF bytes. State that the HTML digests match and that the recheck did not replace the held PDFs.",
+    "R4-N3 [Note] dashboard/__tests__/adversarial-s9-checker.test.ts:13,93 skips all 21 tests when Ghostscript is unavailable. This run had no skips. For a gate that requires the checker cases, require Ghostscript or verify that the report has zero skips."
+  ],
+  "evidence": [
+    "HEAD matched e2b69694cc2e5a8d671689cc0888bfe22cff5386 at intake and verification. The exact phase diff has 29 dashboard, 2482 Measure and 150 primary paths. The fix round 3 base is 5b34a77222c84aec8b553869f7095ab28d6a91b3.",
+    "The post-run-3 diff outside Measure lists only the two new tests, both from 44f3c142. The diff from f32514b1 under dashboard/lib, dashboard/templates and dashboard/app exited 0. The checker, driver and held-book records did not change after the run 3 pass.",
+    "The 18 renderer tests use the real Primary renderers and wrapper. They check literal text, exact score bands, isolation across lessons, omitted sections and the keep markup. The CSS cases check both break properties, not printed pagination.",
+    "The classic score block matches the 649-byte block at 5b34a772. The golden hash file preserves all 12 classic keys. Five chibi keys differ from 5b34a772. Only SPARSE, ABSENT and LEGACY differ from the parent of f32514b1.",
+    "The 21 checker tests generate local PDFs and lesson packages in a private temporary directory. They assert specific diagnostics or exact labeled verdicts. The driver adapter forwards the private content path and preserves the real subprocess results.",
+    "The adverse cases cover absent packages, missing and duplicate boxes, incorrect scores and incomplete driver input. R34a, R34s and R34t in the closure run reject missing named files and a substitute log. No count assertion depends on bare digits.",
+    "Both new test files contain zero Thai literals. The renderer uses a data URL and an inert DOM parse. The checker uses local commands and temporary paths. The scoped porcelain output for content, secondary and primary was empty.",
+    "Plan.md:517-520 and tech-debt.md:12 point to the three review results. The round 3 JSON reports zero blockers and closes R-A1 through R-A5 and R2-A1 through R2-A3. No CONTEST item arrived.",
+    "The 11 committed head-recheck records contain 33 equal HTML digests. The 22 score records contain 154 held matches and 154 superseded mismatches. The control record shows 9 rule cases and 34 cases total with zero wrong results.",
+    "Plan.md:526 matches the recorded adversarial route, head, test split and exits. A role gate run with PROJECT_TESTS unset returned only 'PROJECT_TESTS is required but unset' and exit 1. This review did not run the full project gate.",
+    "Tech-debt.md:12 item (8) agrees with the adversarial record. The direct ADV-1 probe accepted an appended conflicting Good label and rejected the same label when it replaced the only Good label. ADV-1 remains an accepted tooling note.",
+    "The November 30 graph returned 17 test paths and 20 other paths for the renderer and CSS query with the two new tests. Its caller lookups did not resolve. Git confirmed the compile and preview routes, print export and wrapper use. The two new tests change no exported contract. Graph checkpoint: no-report-warranted."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor for the phase and fix3 bases; git diff --name-only eec618ea9815510b2e292f2e5f3117a0301cc20a..e2b69694cc2e5a8d671689cc0888bfe22cff5386; git diff eec618ea..HEAD -- dashboard/lib dashboard/templates dashboard/app",
+    "git diff --stat b28bd6a6e39e4f85a35ee2c518b9557fdaa3e238 HEAD -- . ':!measure'; git diff --exit-code f32514b1b99f189c485403440a0f8e8c6d7c3d6e HEAD -- dashboard/lib dashboard/templates dashboard/app: exit 0; git status --porcelain content secondary primary: empty",
+    "dashboard: TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 npm_config_offline=true /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh npx vitest run __tests__/adversarial-s9-renderer.test.ts __tests__/adversarial-s9-checker.test.ts: 39 passed, exit 0",
+    "dashboard: same wrapper and settings with MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a npx vitest run __tests__/chibi-quest-score-box.test.ts __tests__/chibi-quest-step3-group.test.ts __tests__/s9-kit-guard.test.ts __tests__/quest-5-fix-r1.test.ts __tests__/quest-6.1-project.test.ts: 74 passed, exit 0",
+    "dashboard: same wrapper and settings; npx eslint __tests__/adversarial-s9-renderer.test.ts __tests__/adversarial-s9-checker.test.ts: exit 0; npx tsc --noEmit --incremental false: exit 0",
+    "env -u PROJECT_TESTS python3 -IB measure_interphase_checks.py role-gate with the committed adversarial JSON and log: exit 1, only the unset PROJECT_TESTS diagnostic",
+    "python3 -IB: exact hash and score receipt comparisons from git show; classic block SHA-256; Thai literal checks; direct page_ok controls for ADV-1: exit 0",
+    "repo-graph stats, callers, inspect and affected on graph.db; git grep at HEAD to confirm renderer and PRINT_BOOKS callers"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/adversarial-s9-checker.test.ts",
+    "dashboard/__tests__/adversarial-s9-renderer.test.ts",
+    "measure/tech-debt.md",
+    "measure/tracks/primary_v2_look_20261020/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"The product diff from f32514b1 is empty, and all 74 closure tests passed at e2b69694."},
+    {"axis":"test_meaning","score":4,"evidence":"The 39 new tests passed with no skips, but adversarial-s9-checker.test.ts:93 permits skips when Ghostscript is unavailable."},
+    {"axis":"scope_discipline","score":5,"evidence":"The post-run-3 diff outside Measure contains only the two test files from 44f3c142."},
+    {"axis":"evidence_quality","score":4,"evidence":"The 11 head-recheck records confirm 33 HTML digests but do not establish PDF byte equality as phrased at plan.md:517."}
+  ]
+}
