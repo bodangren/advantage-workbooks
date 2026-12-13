@@ -1,0 +1,79 @@
+# Math print sign rows (track_id: math_p4_book1_20261213)
+
+role: red
+task: The sign fix, Red round
+phase: 1
+run_id: 11077
+route: openai/gpt-6-luna#high
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: 05d22d5556017804dbbe9a3801fd806d31536af3
+initial_red_sha: d0d7da8d530d36f897e67fe1097db00952f34a17
+corrected_red_sha: 834fae6df4d334f52d98160d58ba786789df9f09
+initial_record_sha: 3bfa3c49a3ef55909756f4210eaf8a8120548fb6
+corrected_record_sha: 884bf0e70e9a92af66dbe7d4e42544d58ef3af82
+baseline_test_command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts --maxWorkers=1
+baseline_test_exit: 1
+baseline_test_rows: 104
+baseline_test_failed: 52
+baseline_test_passed: 52
+expected_failed_rows: S1 V1-V21; S2 V1-V21; S6; S7; S13; S14 fraction; S14 mixed number; SC1-SC5
+expected_passing_rows: S3 V1-V21; S4 V1-V21; S5; S8 grades 1,2,3,5,6; S9-S12
+base_row_comparison: counts and row classes match the sign table
+base_failure_class: assertions on absent fraction markup and absent fraction CSS; no import or syntax error
+project_tsc_command: HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'npx tsc --noEmit'
+project_tsc_exit: 0
+test_file: dashboard/__tests__/math-print-signs.test.ts
+record_file: measure/runs/math_p4_book1_20261213/exception-record.md
+green_files: dashboard/lib/math/render.ts,dashboard/lib/math/styles.ts,dashboard/templates/partials/math/bilingual.html
+helper_scope: convert fractions and mixed numbers only when lesson grade is 4
+probe_fraction_print: defect
+probe_mixed_number_print: defect
+probe_sign_classes: ok
+probe_prose_and_decimal: ok
+probe_answer_exclusion: ok
+probe_grade3_and_grade5_unchanged: ok
+scratch_reference_proof: not_run
+mutant_proofs: not_run; MS1-MS25 remain unverified
+guards_controls_run: K1-K22 (python3 -I ~/.cache/math-g4-audit/guards.py --selftest)
+guards_controls_ok: 22/22
+EXCEPTION_GUARD: pass
+commits_touching_product_not_in_record: 0
+record_sha_not_full: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: yes
+recorded_commits_with_extra_paths: 0
+LOOK_CONTRACT_GUARD: pass
+look_contract_files_changed: 3
+look_contract_files_expected: 3
+SCHEMA_DIFF_GUARD: pass
+schema_commits_checked: 1
+schema_rest_changed: 0
+schema_science_changed_not_in_science_record: 0
+schema_math_block_changed_commits: 1
+schema_math_hunk_deleted: 1
+schema_math_hunk_added: 1
+five_files_commits: 0
+combined_guard_command_exit: 1
+combined_guard_deviation: SCIENCE_FREEZE_GUARD failed because one parallel Science commit was not recorded in the Science record; this round did not edit Science files
+THAI_GREP_cached: exit 1, no output
+RELEASE_LEAK_CHECK_cached: exit 1, no output
+test_commit_push: d0d7da8d530d36f897e67fe1097db00952f34a17 pushed
+test_correction_commit_push: 834fae6df4d334f52d98160d58ba786789df9f09 pushed
+record_commit_push: 3bfa3c49a3ef55909756f4210eaf8a8120548fb6 pushed
+record_correction_commit_push: 884bf0e70e9a92af66dbe7d4e42544d58ef3af82 pushed
+
+MEASURE_AGENT_RESULT
+status: incomplete
+task: The sign fix, Red round
+run_id: 11077
+role: Red
+track: math_p4_book1_20261213
+phase: 1
+role_base_sha: 05d22d5556017804dbbe9a3801fd806d31536af3
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+head: 884bf0e70e9a92af66dbe7d4e42544d58ef3af82
+commits: d0d7da8d530d36f897e67fe1097db00952f34a17,3bfa3c49a3ef55909756f4210eaf8a8120548fb6,834fae6df4d334f52d98160d58ba786789df9f09,884bf0e70e9a92af66dbe7d4e42544d58ef3af82
+tests: targeted sign rows 104 total, 52 failed and 52 passed at base; tsc passed
+files: dashboard/__tests__/math-print-signs.test.ts; measure/runs/math_p4_book1_20261213/exception-record.md; measure/runs/math_p4_book1_20261213/red-sign.log
+remaining_failures: scratch reference verification and mutants MS1-MS25 were not run; combined guard reported SCIENCE_FREEZE_GUARD failure for a parallel Science commit
+END_MEASURE_AGENT_RESULT
