@@ -38,6 +38,7 @@
                 {{/each}}
             </div>
 
+{{#if score_show}}
             <div class="score-box mt-4">
                 <span class="score-label">MY SCORE:</span>
                 <div class="score-circles">
@@ -47,9 +48,12 @@
             </div>
             <div class="performance-check">
                 <div class="perf-option"><span class="checkbox"></span> Excellent ({{#if chibi_quest}}{{score_total}}/{{score_total}}{{else}}5/5{{/if}})</div>
+{{#if score_show_good}}
                 <div class="perf-option"><span class="checkbox"></span> Good ({{#if chibi_quest}}{{score_good}}/{{score_total}}{{else}}4/5{{/if}})</div>
+{{/if}}
                 <div class="perf-option"><span class="checkbox"></span> Review needed ({{#if chibi_quest}}{{score_review}}{{else}}3{{/if}} or less)</div>
             </div>
+{{/if}}
 
             {{#if discussion_question}}
             <div class="tip-box mt-4 tip-yellow">

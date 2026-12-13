@@ -418,6 +418,10 @@ type PreparedLessonData = Omit<WorkbookLesson, 'article_image_url' | 'article_im
   score_good?: number;
   /** The chibi-quest "Review needed" count, two below the total; set for that look only. */
   score_review?: number;
+  /** Print the score box and the rating strip; the chibi-quest look prints them for 1+ scored items. */
+  score_show: boolean;
+  /** Print the "Good" band; the chibi-quest look omits it for 1 scored item, where it equals "Review needed". */
+  score_show_good: boolean;
   series_name: string;
   series_level: string;
   series_tagline: string;
@@ -514,6 +518,8 @@ function prepareLessonData(
     score_total: chibiQuest ? scoreTotal : undefined,
     score_good: chibiQuest ? Math.max(scoreTotal - 1, 0) : undefined,
     score_review: chibiQuest ? Math.max(scoreTotal - 2, 0) : undefined,
+    score_show: !chibiQuest || scoreTotal > 0,
+    score_show_good: !chibiQuest || scoreTotal > 1,
     series_name: seriesName,
     series_level: seriesLevel,
     series_tagline: seriesTagline,
