@@ -1,0 +1,413 @@
+# The review pass fix round of the Science P4 card
+
+run_id: 11078
+route: claude-agent/sonnet#high
+role: green (record repairs and evidence reruns; no product file, test, script, package or control file is edited)
+track: science_p4_book1_20261213
+task: The review pass fix round (Phase 3)
+role_base_sha: 05d22d5556017804dbbe9a3801fd806d31536af3
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+red_change_in_phase_range: yes (the card holds no Red round; the phase range holds the phase commits since the phase base)
+review_a_run_id: 11074
+review_c_run_id: 11075
+review_commit: cf8254b23d4cf909661d2158b42cd1b4eae1fd96
+plan_commit_a: 8b389c29413da3722530db1d12884589088ac3a9
+product_files_changed: 0
+package_files_changed: 0
+audit_script_files_changed: 0
+control_files_changed: 0
+script_pins_equal: yes (7 of 7: the four audit scripts, make_controls.py, guards.sh and guards_controls.sh equal the Phase 1 values)
+
+## Item statuses
+item_status: a_review_a_f1 fixed
+item_status: b_review_a_f2 fixed
+item_status: c_review_a_f3 fixed
+item_status: d_review_a_f4 exception
+item_status: e_review_a_f5 fixed
+item_status: f_review_a_f6_and_review_c_f9 fixed
+item_status: g_review_a_f7_and_review_c_f10 recorded
+item_status: h_review_a_f8 recorded
+item_status: i_f1_extra_roots probe_clean
+item_status: i_f2_frame_classification probe_clean
+item_status: i_f3_wrapped_text_and_code_spans probe_clean
+item_status: i_f4_same_path_sentences stopped
+item_status: i_f5_hyphen_tokens probe_clean
+item_status: i_f6_multi_sentence_fields stopped
+item_status: i_f8_package_order probe_clean
+item_status: j_review_c_f7 recorded
+item_status: k_review_c_f11_and_review_a_f9 recorded
+stopped_items: i_f4_same_path_sentences i_f6_multi_sentence_fields (a count above 0: the packages stay unchanged, see the gap probe section)
+plan_commit_b: not_run (a stopped item stays open)
+
+## a. Review A F1: the task SHA of two plan lines
+plan_lines_edited: 2 (the Phase 1 base task line and the snapshot task line)
+phase1_base_task_line_ends_with: e65022c224bcf15ca2e0461245432b8c38f2b0de (the latest commit of phase1-base.log; the original log commit 8dc3e4298e68fe932c4245be3d619bdf28899deb stays in the line)
+snapshot_task_line_old_sha: 93c30ba4fc6bb5eeca482c4f7b69b5114828bbc6 (a plan-only commit)
+snapshot_task_line_new_sha: 8c5e5cd917ad97df07bc85b8fd8c1396e63ef692 (the commit of snapshot.log, from git log on the log file)
+plan_terminal_sha_check: 29 of 29 task lines marked [x] end with a 40-character commit that touches a run file of the card
+plan_commit: a separate plan commit after this log commit (message: task SHA repairs)
+
+## b. Review A F2: the track base value
+stop_rule_record_line_10_old: d8a1885da7228afe2ce9b0c306b8be0031c4830d (the Phase 2 base)
+stop_rule_record_line_10_new: 9590363655038773b2216aa87a08941abab65f82
+other_logs_with_a_wrong_track_base_sha: 0 (grep over the run folder: every other track_base_sha line holds 9590363655038773b2216aa87a08941abab65f82)
+phase_base_sha_equals_base_head_reading: heading_parent_equals_phase_base
+phase_base_sha_equals_base_head_scope: phase2-verification.log and phase3-base.log keep their lines unchanged; the label means that the parent of the heading commit equals the phase base
+
+## c. Review A F3: the closing line and the stop rule counts
+lesson_logs_closed_blocks_before: 13 of 14 (lesson-14.log lacked the closing line)
+lesson_14_log_edit: one line added at the end of the file: the closing line of the result block; nothing else changed
+lesson_logs_closed_blocks_after: 14 of 14
+lesson_14_log_creation_commit: 1c9e190df8ab37c7972e17bae9ed72c581777c63 (the commit that the plan task line names; the closing line sits in this log commit)
+lessons_written_basis: package_check_exit_0_and_compiled_pdf
+lessons_written_status_complete_lines: 0 of 14 (every lesson log result block reads status: done; the stop rule record counts by package check exit 0 and the compiled PDF)
+stop_rule_recount_script: ~/.cache/sci-g4-trial/fix11078/recount.py (its sha256 stands in the pins section)
+lessons_written_before_phase3: 7
+lessons_written: 14
+lessons_checked: 14
+lessons_content_reviewed: 14
+stop_rule_date: 2027-01-15
+stop_rule_md_edited: no
+
+## d. Review A F4: independence (a recorded exception)
+independence_basis: distinct run ids and distinct sessions; reviewer route claude-agent/sonnet#xhigh, writer and fixer route claude-agent/sonnet#high; the only family allowed to read real data
+phase2_review_role_recorded: review-c (the plan names review-b)
+distinct_run_ids: 15 of 15
+files_changed_for_this_item: none (only this log)
+
+## e. Review A F5: the cleanup evidence
+scratch_copy_found: ~/Desktop/handoff/science-p4-b1/pdf/prev/ held one file, the old lesson 7 PDF (sha256 92ace9b53abda3536aaedba10f67cc203bc83f3d91e293d682e0c5ecdb0f914a, equal to pdf_sha256_previous in fix-round-p2.log)
+scratch_copy_tracked: 0 (the folder is outside the repository)
+scratch_copy_removed: yes
+old_lesson_7_package_scratch_copy: not_applicable (no old package copy exists in the trial folder or in the handoff folder; the committed hash evidence stays in the lesson 7 log and in fix-round-p2.log)
+remaining_trial_folders: l04 l10 l11 l12 l13 l14 l2 l3 l5 l6 l7 l8 l9 lesson1 p2v fix11078 (scripts, label files and montages; no package copy of lesson 7; the folder fix11078 copies of the package folder are removed at the end of this task)
+staged_paths_outside_task: 0 (log: phase1-base.log; git show --name-only of its commit lists the log, and for the stop rule record also stop-rule.md, its own task file)
+staged_paths_outside_task: 0 (log: phase2-base.log; git show --name-only of its commit lists the log, and for the stop rule record also stop-rule.md, its own task file)
+staged_paths_outside_task: 0 (log: phase3-base.log; git show --name-only of its commit lists the log, and for the stop rule record also stop-rule.md, its own task file)
+staged_paths_outside_task: 0 (log: audit-scripts.log; git show --name-only of its commit lists the log, and for the stop rule record also stop-rule.md, its own task file)
+staged_paths_outside_task: 0 (log: snapshot.log; git show --name-only of its commit lists the log, and for the stop rule record also stop-rule.md, its own task file)
+staged_paths_outside_task: 0 (log: preflight.log; git show --name-only of its commit lists the log, and for the stop rule record also stop-rule.md, its own task file)
+staged_paths_outside_task: 0 (log: stop-rule-record.log; git show --name-only of its commit lists the log, and for the stop rule record also stop-rule.md, its own task file)
+
+## f. Review A F6 and Review C F9: the real package check over every synthetic control package
+checker_command: cd dashboard && npx --no-install tsx scripts/check-science-package.ts <package> --snapshot controls/snapshot.json (one heavy-run job, no release folder; the same command as the audit scripts log)
+checker_paths_logged: 91
+cl6_checker_rows: 33
+checker_exit_0: 88
+checker_exit_1: 3 (the covered controls CH6, CH9 and CH12)
+fresh_checker_mismatches: 0
+checker_script: ~/.cache/sci-g4-trial/fix11078/run_checker.sh
+checker_path: dup-caption/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: dup-caption/s02.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: dup-clean/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: dup-clean/s02.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: dup-clean/s03.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: dup-frame/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: dup-frame/s02.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: dup-sentence-rev/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: dup-sentence-rev/s02.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: dup-sentence-rev/s03.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: dup-sentence/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: dup-sentence/s02.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: dup-sentence/s03.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: dup-short/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: dup-short/s02.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: dup-title/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: dup-title/s02.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: dup-whole/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: dup-whole/s02.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-boundary/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-choice-ok/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-choice/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: lang-clean/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: lang-clean/s02.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-clean/s03.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-imperative-ok/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-imperative/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: lang-paths/p01/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: lang-paths/p02/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p03/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p04/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p05/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p06/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p07/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p08/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p09/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p10/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p11/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p12/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p13/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p14/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p15/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p16/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p17/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p18/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p19/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p20/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p21/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p22/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p23/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p24/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p25/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p26/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p27/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p28/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p29/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p30/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p31/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p32/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-paths/p33/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: lang-sentence/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: lang-twosent/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: scan-pkgs/s02.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: scan-pkgs/s03.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: shape-brief-four/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: shape-brief-one/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: shape-brief-three/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: shape-clean/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: shape-clean/s02.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: shape-clean/s03.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: shape-drawing-columns/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: shape-file-key/s01.json exit: 1 expected_exit: 1 fails: 2 basis: manifest
+checker_path: shape-gap/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: shape-gap/s03.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: shape-hint-eight/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: shape-hint-nine/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: shape-hint-one/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: shape-hint-two/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: shape-meta-numbers/s01.json exit: 1 expected_exit: 1 fails: 1 basis: manifest
+checker_path: shape-open10/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: shape-open8/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: shape-pics-four/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: shape-pic-step4/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: shape-pics-two/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: shape-removed-last/s01.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: shape-removed-last/s02.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: shape-renamed/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: shape-renamed/s02.json exit: 0 expected_exit: 0 fails: 0 basis: class
+checker_path: shape-renamed/s03-copy.json exit: 0 expected_exit: 0 fails: 0 basis: manifest
+checker_path: shape-slot-dup/s01.json exit: 1 expected_exit: 1 fails: 1 basis: manifest
+checker_path: shape-table-columns/s01.json exit: 0 expected_exit: 0 fails: 0 basis: class
+
+## g. Review A F7 and Review C F10: the slot count of each lesson, counted independently
+slots_independent_method: a python3 -I walk that counts the objects with a th or an en key; the real PACKAGE_CHECK ran again on each real package with the snapshot and the release folder
+slots_independent_script: ~/.cache/sci-g4-trial/fix11078/slots_table.py
+table_columns: lesson, slots_checker, slots_independent, slot_list_lines, warns
+table_row: lesson 1 slots_checker 86 slots_independent 86 slot_list_lines 86 warns 0
+table_row: lesson 2 slots_checker 86 slots_independent 86 slot_list_lines 86 warns 0
+table_row: lesson 3 slots_checker 86 slots_independent 86 slot_list_lines 86 warns 0
+table_row: lesson 4 slots_checker 86 slots_independent 86 slot_list_lines 86 warns 0
+table_row: lesson 5 slots_checker 86 slots_independent 86 slot_list_lines 86 warns 0
+table_row: lesson 6 slots_checker 86 slots_independent 86 slot_list_lines 86 warns 0
+table_row: lesson 7 slots_checker 87 slots_independent 87 slot_list_lines 87 warns 0
+table_row: lesson 8 slots_checker 87 slots_independent 87 slot_list_lines 87 warns 0
+table_row: lesson 9 slots_checker 89 slots_independent 89 slot_list_lines 89 warns 0
+table_row: lesson 10 slots_checker 87 slots_independent 87 slot_list_lines 87 warns 0
+table_row: lesson 11 slots_checker 87 slots_independent 87 slot_list_lines 87 warns 0
+table_row: lesson 12 slots_checker 87 slots_independent 87 slot_list_lines 87 warns 0
+table_row: lesson 13 slots_checker 87 slots_independent 87 slot_list_lines 87 warns 0
+table_row: lesson 14 slots_checker 88 slots_independent 88 slot_list_lines 88 warns 0
+slots_equal_in_all_rows: yes
+warns_total: 0
+warns_noted: 0 of 0 (warns_noted equals warns)
+fails_total: 0
+lesson_logs_edited: 0
+
+## h. Review A F8: the LESSON_1_HARD_STOP controls on scratch copies of the real package folder
+scratch_copy_of_real_folder: ~/.cache/sci-g4-trial/fix11078/h/ (l1, seven, full, ren, rm14, two); removed at the end of this task
+label_script: ~/.cache/sci-g4-trial/fix11078/labels_ctl.py (the label script of the lesson tasks, with the paths set by variables)
+real_lesson_1_labels_exit: 0 failed_labels: none
+swap_control: the real lesson 1 PDF read with the synthetic good package of the language controls
+swap_control_exit: 1 picture_labels_match_slots: no picture_captions_match: no titles_in_order: no failed_labels: titles_in_order,picture_labels_match_slots,picture_captions_match
+swap_control_trips: yes (non-zero exit, picture_captions_match no)
+title_control: the label script on a Math Advantage P3 lesson PDF with the real lesson 1 package
+title_control_exit: 1 title_ok: no failed_labels: title_ok,titles_in_order,th_markers_equal_printable_slots,picture_labels_match_slots,picture_captions_match
+title_control_trips: yes (title_ok no)
+real_folder_control: lesson 1 alone, --expected-last 1 | exit: 0 | packages_found: 1 expected_last: 1 file_set_complete: yes file_lesson_numbers_equal: yes expected_last_missing: absent
+real_folder_control: lesson 1 alone, --expected-last 2 | exit: 1 | packages_found: 1 expected_last: 2 file_set_complete: no file_lesson_numbers_equal: yes expected_last_missing: absent
+real_folder_control: lesson 1 alone, no --expected-last | exit: 2 | packages_found: absent expected_last: absent file_set_complete: absent file_lesson_numbers_equal: absent expected_last_missing: yes
+real_folder_control: lesson 1 renamed, --expected-last 1 | exit: 1 | packages_found: 1 expected_last: 1 file_set_complete: no file_lesson_numbers_equal: yes expected_last_missing: absent
+real_folder_control: lessons 1 and 2, lesson 2 removed, --expected-last 2 | exit: 1 | packages_found: 1 expected_last: 2 file_set_complete: no file_lesson_numbers_equal: yes expected_last_missing: absent
+real_folder_control: lessons 1 to 7, --expected-last 7 | exit: 0 | packages_found: 7 expected_last: 7 file_set_complete: yes file_lesson_numbers_equal: yes expected_last_missing: absent
+real_folder_control: lessons 1 to 14, --expected-last 7 | exit: 1 | packages_found: 14 expected_last: 7 file_set_complete: no file_lesson_numbers_equal: yes expected_last_missing: absent
+real_folder_control: lessons 1 to 14, --expected-last 14 | exit: 0 | packages_found: 14 expected_last: 14 file_set_complete: yes file_lesson_numbers_equal: yes expected_last_missing: absent
+real_folder_control: lessons 1 to 13, --expected-last 14 | exit: 1 | packages_found: 13 expected_last: 14 file_set_complete: no file_lesson_numbers_equal: yes expected_last_missing: absent
+indicator_order_lesson_1_alone: exit 0 lesson: 1 indicator_order: ok indicator_order_result: pass
+indicator_order_lesson_1_alone_moved_line: exit 1 lesson: 1 indicator_order: mismatch indicator_order_result: fail
+indicator_order_folder_14: exit 0 indicator_order_result: pass (14 lessons ok)
+hard_stop_controls_trip_as_expected: yes
+
+## i. Review C F1 to F6 and F8: the gap probe over the 14 real packages and the tracked records
+probe_script: ~/.cache/sci-g4-trial/fix11078/gap_probe.py (outside the repository, read-only, prints labels, counts and paths only)
+probe_script_sha256: 184e5c9f68e64aedd135878b851c22c77026cf5b88a2dd4749113aefac792497
+probe_scope: 14 real packages (1635 English values) and the records: the run folder, the track folder, the two memory files and the commit message dump from the track base to HEAD
+pinned_scripts_edited: 0
+gap_reading_of_pinned_code: each gap exists in the pinned code at the lines that the review names (read, not run: log_copy_scan.py extra roots are added to the run roots only; frame_norms drops a value from the whole scan at every path; per line scanning and per line quote spans; duplicate_audit.py skips a shared sentence when the paths are equal; normalize() splits hyphens; per sentence checks for instruction and stem fields; the CD8 folder keeps the CD2 file order)
+
+### Counts per class (real_violations is the count of real violations of the CORRECT rule)
+F1 extra_root_whole_value_check: script_gap_confirmed: yes, real_violations: 0 (status probe_clean)
+F2 frame_classification: script_gap_confirmed: yes, real_violations: 0 (status probe_clean)
+F3 wrapped_text_and_nested_code_spans: script_gap_confirmed: yes, real_violations: 0 (status probe_clean)
+F4 same_path_sentence_repeats: script_gap_confirmed: yes, real_violations: 4 (status stopped; 4 shared sentences of 5 tokens at the same path in different enclosing values)
+F5 hyphen_and_apostrophe_tokens: script_gap_confirmed: yes, real_violations: 0 (status probe_clean)
+F6 multi_sentence_instruction_and_stem_fields: script_gap_confirmed: yes, real_violations: 31 (status stopped; 18 instruction fields over 10 tokens and 13 stem fields over 12 tokens, each field counted as one whole)
+F6 per_sentence_reading: real_violations: 0 (every sentence holds 12 tokens or fewer; the same reading as the pinned script; the choice of the reading is a decision for the orchestrator and the spec owner)
+F8 package_order: script_gap_confirmed: yes, real_violations: 0 (status probe_clean; see the order effect lines)
+
+### F8 the order effect of DUPLICATE_AUDIT on the real folder
+order_effect_copy: a scratch copy of the folder with the package order reversed (lesson 14 as the first file, lesson 1 as the last)
+order_effect_forward_labels: duplicate_whole_values 0 duplicate_sentence_runs_4plus 0 duplicate_titles 0 fixed_frames_listed 1 exit 0
+order_effect_reversed_labels: duplicate_whole_values 0 duplicate_sentence_runs_4plus 0 duplicate_titles 0 fixed_frames_listed 1 exit 0
+order_effect_labels_equal: yes
+
+### The probe output (labels, counts, lesson numbers, step ids, paths)
+probe_line: probe: gap_probe.py
+probe_line: packages: 14
+probe_line: values: 1635
+probe_line: F6 instruction_fields_over_10: 18
+probe_line: F6 stem_fields_over_12: 13
+probe_line: F6 sentences_over_12: 0
+probe_line: F6 choices_over_6: 0
+probe_line: F6 multi_sentence_instruction_fields: 70
+probe_line: F6 multi_sentence_stem_fields: 16
+probe_line: F6 detail: instruction_fields_over_10 lesson 1 step explain field_kind instruction explain.evidence_frame.en total_tokens 14 sentence_tokens [8, 6]
+probe_line: F6 detail: instruction_fields_over_10 lesson 2 step explain field_kind instruction explain.evidence_frame.en total_tokens 14 sentence_tokens [6, 8]
+probe_line: F6 detail: instruction_fields_over_10 lesson 2 step explain field_kind instruction explain.reasoning_frame.en total_tokens 12 sentence_tokens [5, 7]
+probe_line: F6 detail: instruction_fields_over_10 lesson 3 step explain field_kind instruction explain.evidence_frame.en total_tokens 14 sentence_tokens [7, 7]
+probe_line: F6 detail: instruction_fields_over_10 lesson 3 step explain field_kind instruction explain.reasoning_frame.en total_tokens 18 sentence_tokens [9, 9]
+probe_line: F6 detail: instruction_fields_over_10 lesson 4 step explain field_kind instruction explain.evidence_frame.en total_tokens 15 sentence_tokens [7, 8]
+probe_line: F6 detail: instruction_fields_over_10 lesson 4 step explain field_kind instruction explain.reasoning_frame.en total_tokens 16 sentence_tokens [8, 8]
+probe_line: F6 detail: instruction_fields_over_10 lesson 5 step explain field_kind instruction explain.evidence_frame.en total_tokens 14 sentence_tokens [6, 8]
+probe_line: F6 detail: instruction_fields_over_10 lesson 5 step explain field_kind instruction explain.reasoning_frame.en total_tokens 11 sentence_tokens [5, 6]
+probe_line: F6 detail: instruction_fields_over_10 lesson 6 step explain field_kind instruction explain.evidence_frame.en total_tokens 13 sentence_tokens [6, 7]
+probe_line: F6 detail: instruction_fields_over_10 lesson 6 step lesson-reflection field_kind instruction prompts.1.en total_tokens 11 sentence_tokens [6, 5]
+probe_line: F6 detail: instruction_fields_over_10 lesson 7 step explain field_kind instruction explain.evidence_frame.en total_tokens 14 sentence_tokens [7, 7]
+probe_line: F6 detail: instruction_fields_over_10 lesson 7 step explain field_kind instruction explain.reasoning_frame.en total_tokens 11 sentence_tokens [6, 5]
+probe_line: F6 detail: instruction_fields_over_10 lesson 8 step explain field_kind instruction explain.evidence_frame.en total_tokens 12 sentence_tokens [7, 5]
+probe_line: F6 detail: instruction_fields_over_10 lesson 8 step explain field_kind instruction explain.reasoning_frame.en total_tokens 11 sentence_tokens [4, 7]
+probe_line: F6 detail: instruction_fields_over_10 lesson 9 step investigate field_kind instruction procedure.6.en total_tokens 11 sentence_tokens [6, 5]
+probe_line: F6 detail: instruction_fields_over_10 lesson 9 step explain field_kind instruction explain.evidence_frame.en total_tokens 16 sentence_tokens [9, 7]
+probe_line: F6 detail: instruction_fields_over_10 lesson 9 step explain field_kind instruction explain.reasoning_frame.en total_tokens 15 sentence_tokens [5, 10]
+probe_line: F6 detail: stem_fields_over_12 lesson 2 step apply field_kind stem apply.question.en total_tokens 15 sentence_tokens [8, 7]
+probe_line: F6 detail: stem_fields_over_12 lesson 3 step apply field_kind stem apply.question.en total_tokens 20 sentence_tokens [11, 4, 5]
+probe_line: F6 detail: stem_fields_over_12 lesson 4 step apply field_kind stem apply.question.en total_tokens 19 sentence_tokens [10, 4, 5]
+probe_line: F6 detail: stem_fields_over_12 lesson 5 step apply field_kind stem apply.question.en total_tokens 21 sentence_tokens [8, 8, 5]
+probe_line: F6 detail: stem_fields_over_12 lesson 6 step apply field_kind stem apply.question.en total_tokens 20 sentence_tokens [5, 8, 7]
+probe_line: F6 detail: stem_fields_over_12 lesson 7 step apply field_kind stem apply.question.en total_tokens 27 sentence_tokens [7, 5, 10, 5]
+probe_line: F6 detail: stem_fields_over_12 lesson 8 step apply field_kind stem apply.question.en total_tokens 29 sentence_tokens [11, 7, 6, 5]
+probe_line: F6 detail: stem_fields_over_12 lesson 9 step apply field_kind stem apply.question.en total_tokens 30 sentence_tokens [8, 4, 6, 5, 7]
+probe_line: F6 detail: stem_fields_over_12 lesson 10 step apply field_kind stem apply.question.en total_tokens 17 sentence_tokens [7, 4, 5, 1]
+probe_line: F6 detail: stem_fields_over_12 lesson 11 step apply field_kind stem apply.question.en total_tokens 31 sentence_tokens [9, 5, 7, 5, 4, 1]
+probe_line: F6 detail: stem_fields_over_12 lesson 12 step apply field_kind stem apply.question.en total_tokens 23 sentence_tokens [8, 4, 6, 4, 1]
+probe_line: F6 detail: stem_fields_over_12 lesson 13 step apply field_kind stem apply.question.en total_tokens 24 sentence_tokens [11, 8, 4, 1]
+probe_line: F6 detail: stem_fields_over_12 lesson 14 step apply field_kind stem apply.question.en total_tokens 19 sentence_tokens [11, 7, 1]
+probe_line: F6 real_violations: 31
+probe_line: F2 frame_norms_shared_at_frame_paths: 1
+probe_line: F2 values_hidden_by_frame_rule: 0
+probe_line: F2 same_path_nonframe_repeats_4plus: 0
+probe_line: F2 real_violations: 0
+probe_line: F5 duplicate_whole_values_d1_normalised: 0
+probe_line: F5 fixed_frame_values_shared: 1
+probe_line: F5 duplicate_titles_and_captions: 0
+probe_line: F5 values_3_d1_tokens_with_4plus_normalised_tokens: 0
+probe_line: F5 real_violations: 0
+probe_line: F4 shared_sentences_same_path_distinct_values: 4
+probe_line: F4 shared_sentences_different_paths: 0
+probe_line: F4 detail: sentence_tokens 5 path apply.question.en field_kind stem at lesson 3 step apply; lesson 4 step apply; lesson 5 step apply
+probe_line: F4 detail: sentence_tokens 5 path pictures.pic-2.forge_brief field_kind brief at lesson 5 step read-the-article; lesson 8 step read-the-article
+probe_line: F4 detail: sentence_tokens 5 path pictures.pic-2.forge_brief field_kind brief at lesson 6 step read-the-article; lesson 7 step read-the-article
+probe_line: F4 detail: sentence_tokens 5 path pictures.pic-3.forge_brief field_kind brief at lesson 7 step investigate; lesson 8 step investigate
+probe_line: F4 real_violations: 4
+probe_line: F1 whole_roots_files: 60
+probe_line: F1 commit_dump_in_whole_scan: yes
+probe_line: F1 whole_value_hits_in_extra_root_and_dump: 0
+probe_line: F1 oneword_hits_in_extra_root_and_dump: 0
+probe_line: F1 real_violations: 0
+probe_line: F3 run_hits_per_line_rule: 0
+probe_line: F3 run_hits_across_line_breaks_only: 0
+probe_line: F3 whole_value_hits_corrected_rule: 0
+probe_line: F3 oneword_hits_corrected_spans: 0
+probe_line: F3 real_violations: 0
+probe_line: records_files_scanned_run: 64
+probe_line: records_files_scanned_whole: 60
+
+### Stopped classes: the list for the orchestrator (lesson, step, item, field kind; no text)
+stopped_class: F4 cause: content; the packages stay unchanged; the lines are the F4 detail lines of the probe output
+stopped_class: F6 cause: content (reading dependent); the packages stay unchanged; the lines are the F6 detail lines of the probe output
+tech_debt_script_defect: the language audit, the duplicate audit and the log copy scan miss the classes F1 to F6 and F8 above (extra roots, frame classification, wrapped text and nested code spans, same path sentence repeats, hyphen and apostrophe tokens, multi-sentence fields, control package order); the scripts, pins and controls stay unchanged
+
+## j. Review C F7: the sentinel in the controls
+controls_without_sentinel: CD5 CH8a
+controls_without_sentinel_basis: the control packages of CD5 (the folder with the repeated lesson title) and of CH8a (the folder with the brief of four sentences) hold the sentinel word in 0 files; the sentinel count of their outputs cannot trip
+control_files_changed: 0 (the files are pinned)
+sentinel_count_real_outputs: 0 (grep -c of the sentinel word over the saved outputs of the language audit, the duplicate audit, the shape audit and the log copy scan on the real folder)
+
+## k. Debt lines for the memory (the orchestrator moves them to measure/tech-debt.md)
+debt_line: Review A F9 and look-check-lesson-7.md: the label changed_pages reads none where it should hold the integer 0 when no page changed; the same value stands in the lesson 7 round 2 review log
+debt_line: Review C F11: the label script pdfx_fonts_embedded passes a font row when any column holds yes; it should read the emb column of each pdffonts row; the 14 PDFs hold an embedded font in each row (independent check 14 of 14), so no output is wrong
+debt_line: the audit scripts gap classes F1 to F6 and F8 of Review C (see the section i) go to tech-debt as one script defect row with the class names
+debt_line: Review A F4 and F5: the review roles of the card read real data and so run on the Claude family; the independence rests on the distinct run id and session, and the plan names review-b where phase 2 recorded review-c
+
+## Scripts and scratch (outside the repository)
+scratch_folder: ~/.cache/sci-g4-trial/fix11078/
+scratch_script_sha256: gap_probe.py 184e5c9f68e64aedd135878b851c22c77026cf5b88a2dd4749113aefac792497
+scratch_script_sha256: recount.py e813dba7efc6c6dd38640457671b2a7ab65b0c148580cb1f1532d8dddb12e4ed
+scratch_script_sha256: slots_table.py a9afb673c2f629ed43b839737c206512d49b186acab55107c91de10ed0fea00c
+scratch_script_sha256: run_checker.sh 2493bb768a221b529351c46f604cef8166962703dc0ccb02c74bb1bec841e6ac
+scratch_script_sha256: run_real_checker.sh dd653c9948d6c7ad990805d141dada201ae4c12b66e68cbe1b16221de807dd4e
+scratch_script_sha256: h_controls.sh 1a37edef410d9fa61265f3339cfb08643d1fafbb7b72845008a7341735a4ef63
+scratch_script_sha256: labels_ctl.py 816769cbc6f52e8d71a00823b3d25336d703c39e81988ec3e93f49da5eca37ce
+writes_outside_scratch_and_task_files: 0
+
+## Gates before the commit
+log_copy_scan_command: log_copy_scan.py with the packages folder, the run roots (run folder, track folder, the two memory files), the whole roots (run folder, the two memory files and the commit message dump folder) and the commit message dump as extra root
+commit_message_dump: ~/.cache/sci-g4-audit/commitlog/messages.txt (git log --format=%H%n%B from track_base_sha to HEAD)
+packages_found: 14
+log_copy_files_scanned: 64
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+log_copy_fixed_frames: 0
+oneword_matches_rewritten: 0
+log_copy_scan_over_review_files_before_their_commit: hits 0, whole hits 0, rewritten lines 0
+thai_chars_in_this_log: 0
+node_ids_in_this_log: 0
+thai_grep_cached_exit: 1
+thai_grep_cached_output_lines: 0
+release_leak_cached_exit: 1
+release_leak_cached_output_lines: 0
+review_files_thai_chars: 0 (the four review files, checked before their commit)
+review_files_uuid: 0
+handoff_thai_count_package_topics_slots: not_run (no package, topic list or slot list was edited; the earlier counts stand)
+hygiene: git diff --cached --name-only lists only lesson-14.log, stop-rule-record.log and review-pass-fix.log; no handoff path and no dashboard path
+staged_paths_outside_task: 0
+package_tracked: 0
+pdf_tracked: 0
+scratch_copy_removed: yes (the copies of the real package folder under fix11078/h and fix11078/f8 and the old lesson 7 PDF copy are removed)
+no_push_of_real_data: yes (the log holds labels, counts, hashes and paths only)
+publication_task: open (Task R2hqbW5pYmI1YUxKRU52Sw)
+
+## Deviations
+- The first push of plan commit A was rejected, because the Math role pushed first. The Math role rebased, and plan commit A reached origin as 8b389c29413da3722530db1d12884589088ac3a9. This role pushed no force and no amend.
+- The git index is shared with the Math role. Before each commit this role read git diff --cached --name-only. No foreign path was staged.
+- Items F4 and F6 of the gap probe are stopped, so plan commit B does not run.
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: blocked
+run_id: 11078
+route: claude-agent/sonnet#high
+track: science_p4_book1_20261213
+phase: Phase 3 (phase_base_sha d2d193df397eb3643bcad7909b30087674659b97)
+task: The review pass fix round
+role_base_sha: 05d22d5556017804dbbe9a3801fd806d31536af3
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+commits: the review commit cf8254b23d4cf909661d2158b42cd1b4eae1fd96; plan commit A 8b389c29413da3722530db1d12884589088ac3a9; this log commit (its sha is recorded in the final reply); the plan commit of the task SHA repairs follows it
+files_changed: measure/runs/science_p4_book1_20261213/review-pass-fix.log measure/runs/science_p4_book1_20261213/lesson-14.log measure/runs/science_p4_book1_20261213/stop-rule-record.log; then measure/tracks/science_p4_book1_20261213/plan.md (two task lines)
+plan_updates: the review pass line to [x] and the fix round line to [~] (plan commit A); two task SHA repairs; the fix round line stays [~] and the Phase 3 verification line stays [ ] because items i_f4 and i_f6 are stopped
+tests_run: PACKAGE_CHECK 91 of 91 synthetic paths (88 exit 0, 3 exit 1 as expected); real PACKAGE_CHECK 14 of 14 exit 0 with 0 warns; slot count 14 of 14 equal; LESSON_1_HARD_STOP controls 15 of 15 as expected; gap probe 7 classes; stop rule recount 14, 14, 14
+known_failures: F4 4 same-path sentence repeats; F6 31 whole-field limit violations (0 per sentence)
+handoff: Question for the orchestrator: which reading of the instruction and stem limit governs, the whole field or each sentence? A whole-field reading puts 31 fields over the limit (18 instruction frames and items, 13 apply stems) and needs a content fix round on Claude plus a fresh look verdict. Item F4 lists 4 shared 5-token sentences (apply stem of lessons 3, 4, 5; picture brief of lessons 5 and 8, 6 and 7, 7 and 8) for the same decision. Default if no answer: treat the per-sentence reading as the card rule, record F4 and F6 as tech-debt rows with the labels above, and run plan commit B. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
