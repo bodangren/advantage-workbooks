@@ -24,6 +24,8 @@ import { countThai, fixtureLesson, lessonDocumentHtml, REPO } from './helpers/ch
 const TEST_FILE = 'dashboard/__tests__/chibi-quest-step3-group.test.ts';
 /** The score box test file of the same round. Row R34 reads it when it exists. */
 const SCORE_BOX_TEST_FILE = 'dashboard/__tests__/chibi-quest-score-box.test.ts';
+/** The classic print digest test file of the same round (row R30). Row R34 reads it when it exists. */
+const CLASSIC_PRINT_TEST_FILE = 'dashboard/__tests__/chibi-quest-classic-print.test.ts';
 /** The shared lesson fixture helper. Row R34 reads it. */
 const FIXTURE_FILE = 'dashboard/__tests__/helpers/chibi-lesson-fixture.ts';
 /** The Red run log of this role, relative to the repository root. Row R34 reads it. */
@@ -402,7 +404,7 @@ describe('chibi-quest step 3 group (S9 fix round 3, rule B-4)', () => {
   );
 
   it('R34: the test files, the fixture helper, and the Red log hold no Thai character', () => {
-    const files = [TEST_FILE, SCORE_BOX_TEST_FILE, FIXTURE_FILE, RED_LOG]
+    const files = [TEST_FILE, SCORE_BOX_TEST_FILE, CLASSIC_PRINT_TEST_FILE, FIXTURE_FILE, RED_LOG]
       .map((file) => path.join(REPO, file))
       .filter((file) => fs.existsSync(file));
     console.log(`files_read ${files.length}`);

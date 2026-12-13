@@ -9,7 +9,7 @@ import type { WorkbookLesson } from '../../lib/workbook-schema';
 /**
  * The lesson fixtures of the S9 fix round 3 rows (track primary_v2_look_20261020): the step 3
  * group rows R31 to R34 and the score box rows R37 to R40. The packages hold Thai text. The
- * code here drops every Thai string before any HTML is made, and it holds no Thai literal.
+ * code here masks every Thai character before any HTML is made, and it holds no Thai literal.
  * It has no `.test.ts` suffix, so Vitest does not collect it.
  */
 
@@ -49,13 +49,44 @@ export function stripThai(node: unknown): unknown {
   return node;
 }
 
-/** One lesson of a book: the stripped workbook lesson and the facts the rows need. */
+/**
+ * Replaces the Thai characters of a JSON value by the letter x, with a space after each run of 5
+ * characters, so a masked string wraps like the Thai text it replaces and a layout keeps its
+ * line count. A string with no Thai character stays as it is.
+ * @param node A JSON value.
+ * @returns A copy of the value with no Thai character.
+ */
+export function maskThai(node: unknown): unknown {
+  if (typeof node === 'string') {
+    if (!THAI_BLOCK.test(node)) return node;
+    let run = 0;
+    let out = '';
+    for (const char of node) {
+      if (THAI_BLOCK.test(char)) {
+        out += 'x';
+        run += 1;
+        if (run % 5 === 0) out += ' ';
+      } else {
+        out += char;
+        run = 0;
+      }
+    }
+    return out;
+  }
+  if (Array.isArray(node)) return node.map((item) => maskThai(item));
+  if (typeof node === 'object' && node !== null) {
+    return Object.fromEntries(Object.entries(node).map(([key, value]) => [key, maskThai(value)]));
+  }
+  return node;
+}
+
+/** One lesson of a book: the masked workbook lesson and the facts the rows need. */
 export interface FixtureLesson {
   /** The package folder, for example `adventure-9.3`. */
   folder: string;
   /** The lesson number, 1 to 14. */
   number: number;
-  /** The workbook lesson with no Thai text. */
+  /** The workbook lesson with no Thai character: each Thai character is masked by a letter. */
   lesson: WorkbookLesson;
   /** The count of scored items of the lesson (the printed multiple choice questions). */
   scoredItems: number;
@@ -77,7 +108,7 @@ export function fixtureLesson(folder: string, number: number): FixtureLesson {
   const file = path.join(CONTENT, folder, `l${String(number).padStart(2, '0')}.json`);
   const pkg = LessonPackageSchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')));
   const built = buildWorkbookLesson(pkg, { mediaBase: '/api/files?root=content&path=' });
-  const lesson = stripThai(built) as WorkbookLesson;
+  const lesson = maskThai(built) as WorkbookLesson;
   const scoredItems = built.comprehension_questions?.length ?? 0;
   const entryTitle = (lesson as { lesson_title?: string }).lesson_title ?? '';
   return {

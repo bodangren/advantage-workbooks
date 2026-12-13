@@ -1,0 +1,125 @@
+mid-red S9.F3 Red log (track primary_v2_look_20261020, run_id 10838)
+role_base_sha 5b34a77222c84aec8b553869f7095ab28d6a91b3 (HEAD at start; equals fix3_base_sha; no plan-only commit after it)
+phase_base_sha eec618ea9815510b2e292f2e5f3117a0301cc20a
+
+role: Red (mid-red) for task S9.F3, the kit fix round 3 (B-4 only, N11 in the round, no A-1; PM decisions of 2026-12-13 13:40 and the tower note)
+role_base_sha check: HEAD at start was 5b34a77222c84aec8b553869f7095ab28d6a91b3 (the strategy commit). No plan-only commit came before the first Red commit; later plan and Green commits of other roles changed no file of this role.
+The A-1 rows R27, R28, R29 and the mutants M67 to M73 (A-1 part), M78 and M81 are NOT written (PM decision). Row R30 (the classic print digest) is kept, as the tower ordered, and M73 is run against it.
+
+== COMMITS (in order, each with explicit paths)
+A 0476525cab0c77023462482c894d24a6fe7ef3c2  helper rows S9-R11 and S9-R15 (fourth commit of the helper file), page-flow row R36, and the Quest 5 own R11 list (adds the step 7 partial)
+B 453607900e3c82a5e87b20045bc1e9c7d2162b02  step 3 group rows R31 to R34 and the fixture helper
+C b310969779df7fa0ca7ffed759c8b4a94db0b635  N11: score box rows R37 to R40, and the old rows that pinned the number 5
+D (this log commit)                          R30 file, Thai mask in the fixture helper, R34 file list, this log
+
+== STATE AT THE RED BASE (the Red command, exit 1)
+RED_COMMAND = cd dashboard && CI=true npx vitest run chibi-quest-step3-group chibi-quest-score-box chibi-quest-classic-print chibi-quest-page-flow chibi-quest-kit   (heavy-run, TMPDIR=/home/daniebo/.cache/tmp)
+Test Files 3 failed | 2 passed (5); Tests 14 failed | 18 passed (32). Exit 1.
+counts per file (tests / failed / passed):
+  chibi-quest-step3-group.test.ts     8 / 7 / 1   (R31, R32 x2, R33 x4 fail; R34 passes)
+  chibi-quest-score-box.test.ts      12 / 6 / 6   (R37 x3, R38 x3 for N=3,4,6 fail; R38 N=5, R39 x4, R40 pass)
+  chibi-quest-classic-print.test.ts   1 / 0 / 1   (R30 passes: PIN)
+  chibi-quest-page-flow.test.ts       5 / 1 / 4   (R36 fails)
+  chibi-quest-kit.test.ts             6 / 0 / 6   (changed row: no longer pins the number 5; passes at the base and after Green)
+  quest-5-fix-r1.test.ts (MEASURE_PHASE_BASE_SHA=d23171ba) 12 / 0 / 12 (R31 changed to read the fixed score total back; passes at the base)
+Every failure is for the expected reason. No row failed for another reason. No row was bent.
+
+== PER-ROW TABLE
+R30 PIN  classic print digest: sha256 of getPrintStyles(bookTheme Quest 4, cover) = e1bf62dfb92e2e92faea24c192028a964a578389cd4fc2eb63aed27709054f10 (length 16984); no look-chibi-quest text. PASS at base. M73 fails it.
+R31 RED  kit CSS: container avoid; hero row and paragraph auto (winning value); scope; no keep on the hero wrappers. Fails at base: row is avoid.
+R32 RED x2 (Adventure 9.3 lessons 10, 13): header page 7, hero page 8, paragraph 1 page 8, anchor page 7, number page 8 (13 steps found). Fails: hero page differs from the header page.
+R33 RED x4 (lessons 3, 5, 9, 11): declarations_replaced 0 at base (needs at least 2). After the correct build: 4, layouts equal, 22 or 23 sections compared.
+R34 PIN  Thai pin over the files I write (now: step 3 test, score box test, classic print test, fixture helper, this log): files_read 5 after commit D, at least 3 required, 0 Thai. Passes.
+R36 RED  page-flow hero row: auto on the row, avoid on .chibi-step3-keep. Fails at base: row is avoid.
+R37 RED x3 (Adventure 9.3 lessons 1, 7, 14; each holds 4 scored items, 4 question boxes): printed score box total 5, expected 4.
+R38 RED x3 + 1 PASS (N = 3, 4, 6 fail; N = 5 passes as today): labels print Excellent (5/5) | Good (4/5) | Review needed (3 or less) for every N.
+R39 PIN x4 (Quest 4 lessons 1 and 2, primary classic and classic Secondary): the classic print keeps / 5 and the old labels, with 4 question boxes; block digest 07db255fbd3029f02cd5ff1e41a7c294dde02a95e088cbab4a05e7b2d09e5bcc; four section digests pinned in the test.
+R40 PIN  scored items per lesson of the 11 books (print.mcq length equals comprehension_questions length): see the counts below.
+S9-R11 / S9-R15 (helper, 11 books): see the per-book result.
+
+== N11 PACKAGE COUNTS (scored items = length of print.mcq = length of comprehension_questions; Thai filter: counts only)
+quest-5 14 lessons: 14 hold 4, 0 hold 5
+quest-6.1 14: 14 hold 4, 0 hold 5
+quest-6.2 14: 14 hold 4, 0 hold 5
+adventure-7.1 14: 14 hold 4, 0 hold 5
+adventure-7.2 14: 14 hold 4, 0 hold 5
+adventure-8.1 14: 14 hold 4, 0 hold 5
+adventure-8.2 14: 14 hold 4, 0 hold 5
+adventure-8.3 14: 14 hold 4, 0 hold 5
+adventure-9.1 14: 14 hold 4, 0 hold 5
+adventure-9.2 14: 14 hold 4, 0 hold 5
+adventure-9.3 14: 14 hold 4, 0 hold 5
+all 11 books: 154 lessons, 154 hold 4, 0 hold 5. (The classic Quest 4 lessons also hold 4 items and keep printing / 5; the PM ruling is for the chibi-quest look only.)
+
+== WHAT SEPARATES CHIBI FROM CLASSIC
+The render option look === 'chibi-quest' (compile route: look = projectLook(metadata)). prepareLessonData (dashboard/lib/template-renderer.ts, line 502) then sets the template context flag chibi_quest = true. The classic print has look absent or 'classic', so chibi_quest is false. The partial reads it as {{#if chibi_quest}} at the section root. The classic Secondary template uses its own partial (templates/partials/secondary/comprehension-check.html) and never reads the flag; R39 pins it too.
+
+== PER-BOOK RESULT AFTER COMMIT A (and after C)
+11 files, 172 tests, all pass, exit 0: quest-5 12 of 12 (its own file, not the helper); quest-6.1, 6.2, adventure-7.1, 7.2, 8.1, 8.2, 8.3, 9.1, 9.2, 9.3: 16 of 16 each.
+Note: quest-5-project.test.ts has its own R11 list of allowed kit files (not the shared helper). Commit A adds the step 7 partial to that list, or Green's partial edit would fail Quest 5 R11 with MEASURE_PHASE_BASE_SHA set.
+S9-R11 now compares the kit CSS by rule (selector and declaration map), not by line. Allowed selectors: badge rules, .section-toc rules, and the two hero row rules (limited to break-inside and page-break-inside). Allowed files: chibi-quest-styles.ts and templates/partials/primary/comprehension-check.html. dashboard/lib/template-renderer.ts is outside the kit paths: R11 does not see it, so no helper file needs a name in the row.
+
+== LINT AND TYPES
+eslint (exit 0): chibi-quest-step3-group, chibi-quest-score-box, chibi-quest-classic-print, chibi-quest-page-flow, chibi-quest-kit, quest-5-fix-r1, quest-5-project, helpers/book-project-rows.ts, helpers/chibi-lesson-fixture.ts.
+npx tsc --noEmit: exit 0.
+
+== MUTANT MAP (scratch copies outside the repo, in ~/.cache/s9f3-red; base of each mutant = the correct build)
+The base for every mutant passes the whole set (32 of 32 tests in the five files). Each mutant fails the named row:
+M74  row back to avoid                       exit 1: R31, R32 x2, R36 fail
+M74b row break declarations deleted          exit 1: R31, R36 fail; R32 passes (a row with no break declaration lays out as auto, so no layout change). R31 and R36 catch it.
+M75  paragraph release deleted               exit 1: R31, R32 x2 fail
+M76  container set to auto                   exit 1: R31, R33 x4 (lessons 3, 5, 9, 11) fail; R32 passes
+M77  avoid on .look-chibi-quest .article-image-area  exit 1: R31, R32 x2 fail
+M79  break-inside of .look-chibi-quest .inline-img-box changed (git clone, quest-6.1 file)  exit 1: S9-R11 fails
+M80  fifth helper commit (git clone, quest-6.1 file)  exit 1: S9-R15 fails ("Helper commits: 5, expected at most 4")
+M82  score box hard-coded back to 5          exit 1: R37 x3, R38 x3 fail
+M83  labels not following N                  exit 1: R38 x3 fail; R37 passes
+M84a classic primary partial branch changed  exit 1: R39 primary x2 fail
+M84b classic Secondary partial changed       exit 1: R39 secondary x2 fail
+M73  body line-height added to classic styles.ts  exit 1: R30 fails
+Extra clone cases (quest-6.1 file, S9-R11): the correct Green change set (B-4 CSS + the partial + template-renderer.ts) passes 16 of 16; rule A-1 added (.look-chibi-quest .article-text) fails S9-R11, as the PM decision requires.
+Only two files were checked for M79 and M80 in this run: quest-6.1 (one per-book file). The row code is shared by the 10 files.
+
+== SCRATCH PROOF OF A CORRECT BUILD (not committed; the scratch copies are deleted)
+The B-4 CSS (hero row and its paragraph: break-inside and page-break-inside auto, container stays avoid) and an N11 partial that prints the total from the number of comprehension questions for the chibi look only, with the classic branch kept at 5, give: step 3 group 8 of 8, score box 12 of 12, classic print 1 of 1, page-flow 5 of 5, kit 6 of 6 (32 of 32). Numbers on the correct build: lessons 10 and 13: header, hero, paragraph 1, anchor and number all on page 7; lessons 3, 5, 9, 11: layouts equal, 4 declarations replaced, 22 or 23 sections equal. R38: N=3 gives Excellent (3/3) | Good (2/3) | Review needed (1 or less); N=4 gives (4/4) (3/4) (2 or less); N=5 gives (5/5) (4/5) (3 or less); N=6 gives (6/6) (5/6) (4 or less).
+Target for Green (N11): the context fields score_total, score_good, score_review set in prepareLessonData for chibi_quest only, and the partial prints them; or any equivalent output. Classic must print the old text byte for byte.
+
+== FULL SUITE DIFF IN SCRATCH (base copy against correct-build copy; 4929 tests; the scratch has no git, so 280 to 286 tests fail in both for that reason)
+Fixed by the correct build: R31, R32, R33, R36, R37, R38 (14 tests). Broken by the correct build (need Green action):
+  1. __tests__/section-order-regression.test.ts: 7 tests (stored hashes of the 5 chibi-quest keys, the one-process render, and the undefined section_order chibi case). Cause: the chibi step 7 HTML changes for guard lessons that do not hold 5 questions. Green must re-pin the 5 chibi keys in __tests__/fixtures/section-order-hashes.json (FULL/chibi-quest, SPARSE, ABSENT, LEGACY, FULL-strip). The 12 other keys must stay byte-equal (quest-5-fix-r1 R30 audits this). Reference values of my scratch build, for a cross-check only (a different valid whitespace gives other hashes):
+     FULL/chibi-quest 6dfb71cce168b21534df4ccc8593fa98b968a148cbf372eb5ed031e723c20526
+     SPARSE/chibi-quest fa9cf6dd832013638b1feb4d2fedeeca1bc3a9b26d6678dbe2c8de5cad03014d
+     ABSENT/chibi-quest 953af2cdfab2278f5faa76cd88a2114625feeacd5da4ef50390df79ae07db0cc
+     LEGACY/chibi-quest f71fc3b5749532d31f223deb85a7230b1b162939f8cdd15e99a47ca80b48e675
+     FULL-strip/chibi-quest 95c52e5ed800fa6819de778907dfeefe8c22f9d5aeb5d60e93cc630dc3a5404d
+  2. __tests__/quest-5-fix-r1.test.ts R31: handled in commit C (the test reads the fixed score total back before the digest). Passes with the correct build.
+  I did not re-pin the hash fixture: the stored bytes depend on the exact output of Green. The Red commits leave section-order-regression green at the base.
+
+== NOTES FOR GREEN
+- Edit exactly: dashboard/lib/document-wrapper/chibi-quest-styles.ts (the two B-4 rules and their two comments), dashboard/templates/partials/primary/comprehension-check.html, dashboard/lib/template-renderer.ts (context fields), and the 5 chibi keys of __tests__/fixtures/section-order-hashes.json. No A-1 rule: S9-R11 fails on body.look-chibi-quest and on .look-chibi-quest .article-text by design.
+- chibi-quest-kit.test.ts scans the whole kit CSS text, comments included, for the words gradient, opacity, dotted, dashed, transparent, shadow and for new colors. The new Green comments may not hold these words.
+- The Green comments of the two rewritten kit comments: say that the container keeps the group whole and that a group taller than a page splits inside paragraph 1 so the header stays with the picture.
+- Run quest-5-fix-r1.test.ts with MEASURE_PHASE_BASE_SHA=d23171ba (decision D-S9-3). The project files use the phase base of the S9 gates.
+- Aggregate red after the Red commits (before Green): 14 tests (R31, R32 x2, R33 x4, R36, R37 x3, R38 x3). After a correct Green: those 14 pass; section-order-regression needs the re-pin above.
+
+== OTHER FACTS
+- The Thai mask: the fixture helper replaces each Thai character of a built lesson by the letter x (with a space after each run of 5), so the layout keeps the line count of the Thai text. A plain drop of the Thai strings made the lessons shorter, and M76 then failed only lesson 9 of R33. With the mask M76 fails lessons 3, 5, 9 and 11, as the strategy predicts. Every row asserts 0 Thai characters left in the lesson. The test code holds no Thai literal (the block is built from code points).
+- Each layout row uses system Chrome (channel chrome), window.PagedConfig = { auto: false }, pagedjs/dist/paged.polyfill.js, 900 s timeouts, the real wrapper (wrapWorkbookDocument with the compile route options: look chibi-quest, progress tracker on, no preface), 1 by 1 PNG data URIs for pictures, no network call.
+- git push of commit A failed once with no network (resolved host), then pushed A, B and C together after the network returned. Commit D is pushed after this log.
+- Scratch tools: ~/.cache/s9f3-red/{mkscratch.sh,apply_correct.py,mutate.py,run_mutant.sh,run_clone.sh,run_greenset.sh,run_full.sh}. Not product files, not committed.
+
+MEASURE_AGENT_RESULT
+role: red
+run_id: 10838
+track: primary_v2_look_20261020
+phase: S9
+task: S9.F3
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: 5b34a77222c84aec8b553869f7095ab28d6a91b3
+fix3_base_sha: 5b34a77222c84aec8b553869f7095ab28d6a91b3
+red_kind: failing_first
+commits: 0476525cab0c77023462482c894d24a6fe7ef3c2, 453607900e3c82a5e87b20045bc1e9c7d2162b02, b310969779df7fa0ca7ffed759c8b4a94db0b635, (commit D: this log, see the final reply)
+tests: chibi-quest-step3-group 8 (7 fail), chibi-quest-score-box 12 (6 fail), chibi-quest-classic-print 1 (0 fail), chibi-quest-page-flow 5 (1 fail), chibi-quest-kit 6, quest-5-fix-r1 12; per-book 172 of 172 pass
+files: dashboard/__tests__/helpers/book-project-rows.ts, dashboard/__tests__/helpers/chibi-lesson-fixture.ts, dashboard/__tests__/chibi-quest-step3-group.test.ts, dashboard/__tests__/chibi-quest-score-box.test.ts, dashboard/__tests__/chibi-quest-classic-print.test.ts, dashboard/__tests__/chibi-quest-page-flow.test.ts, dashboard/__tests__/chibi-quest-kit.test.ts, dashboard/__tests__/quest-5-fix-r1.test.ts, dashboard/__tests__/quest-5-project.test.ts
+remaining_failures: 14 intended Red tests (R31, R32 x2, R33 x4, R36, R37 x3, R38 x3); no other failure
+status: complete
