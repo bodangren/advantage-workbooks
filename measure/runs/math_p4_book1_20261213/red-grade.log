@@ -5,46 +5,72 @@ run_id: 11062
 route: openai/gpt-6-luna#high
 phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
 role_base_sha: 18d84e7dd364173fe34f12a26591faed790dcc49
-red_commit: e86f2cecd2ab4d5e4a6483f5b9f5761d3dfb39f8
-record_commit: 81d3ea27b0253e5cc81f1dbbd8021cbaded39f39
+red_commits: e86f2cecd2ab4d5e4a6483f5b9f5761d3dfb39f8, af80eb77c26449df2e2e7057b4d685152ccf9356, 2cea1a9ff2624f5c08f40123d96cb13777910215, 148cb99af62b00a0947c294858e04a737430f51d, e0f7bd558b32c0436314ef979d6a2b222d0d9563
+record_commits: 81d3ea27b0253e5cc81f1dbbd8021cbaded39f39, d415820fbfc1ca3cfed408fdd3b0009751d3a211, 5399dfd196d63f9715c5ce12ce6d0adae2b987bd, 31612de3eb46e81f87633b26bf8b4d77d48669c6, f758fadf14b3138488847c7c80ddbbbe4ed49b9f
 
 red_command: cd dashboard && CI=true npx vitest run __tests__/math-lesson-grade.test.ts --maxWorkers=1
 red_exit: 1
-red_tests: 25
-red_failed: 8
-red_passed: 17
-red_failure_rows: G1; G2 grades 1,2,4,5,6; G4; G6
-red_failure_class: assertion mismatch on success or schema status; no import error
-reference_command: scratch copy with grade: z.number().int().min(1).max(6)
+red_rows: 25
+red_failed: 10
+red_passed: 15
+red_failure_class: assertion mismatch; no import error
+base_expected_failure_list: G1; G2 grades 1,2,4,5,6; G4; G6; G7; G9 grade 4
+base_actual_failure_list: G1; G2 grades 1,2,4,5,6; G4; G6; G7; G9 grade 4
+base_failure_list_match: yes
+base_expected_passing_rows: G2 grade 3; G3 all 10 values; G5; G8; G9 grade 3; G10
+base_actual_passing_rows: same
+
+g7_correction: G7 runs MathPackageSchema.safeParse before renderMathDocument; base parse failure triggers the success assertion; reference asserts seriesLevel Grade 4
+g9_correction: G9 parses the package before checking the title; base grade 4 parse failure triggers the success assertion; grade 3 checks the title
+reference_command: scratch copy RED_TEST_COMMAND after grade change z.literal(3) to z.number().int().min(1).max(6)
 reference_exit: 0
-reference_tests: 25
+reference_rows: 25
 reference_failed: 0
 reference_skipped: 0
 
-mutant_results: incomplete; no MG1-MG15 breakage proof was run
-MG1: not_run; exit_code: unavailable; first_failing_row: unavailable
-MG2: not_run; exit_code: unavailable; first_failing_row: unavailable
-MG3: not_run; exit_code: unavailable; first_failing_row: unavailable
-MG4: not_run; exit_code: unavailable; first_failing_row: unavailable
-MG5: not_run; exit_code: unavailable; first_failing_row: unavailable
-MG6: not_run; exit_code: unavailable; first_failing_row: unavailable
-MG7: not_run; exit_code: unavailable; first_failing_row: unavailable
-MG8: not_run; exit_code: unavailable; first_failing_row: unavailable
-MG9: not_run; exit_code: unavailable; first_failing_row: unavailable
-MG10: not_run; exit_code: unavailable; first_failing_row: unavailable
-MG11: not_run; exit_code: unavailable; first_failing_row: unavailable
-MG12: not_run; exit_code: unavailable; first_failing_row: unavailable
-MG13: not_run; exit_code: unavailable; first_failing_row: unavailable
-MG14: not_run; exit_code: unavailable; first_failing_row: unavailable
-MG15: not_run; exit_code: unavailable; first_failing_row: unavailable
+mutants:
+MG1: exit_code=1; first_failing_row=G2
+MG2: exit_code=1; first_failing_row=G2
+MG3: exit_code=1; first_failing_row=G3
+MG4: exit_code=1; first_failing_row=G3
+MG5: exit_code=1; first_failing_row=G3
+MG6: exit_code=1; first_failing_row=G3
+MG7: exit_code=1; first_failing_row=G3
+MG8: exit_code=1; first_failing_row=G3
+MG9: exit_code=1; first_failing_row=G2
+MG10: exit_code=1; first_failing_row=G2
+MG11: exit_code=1; first_failing_row=G5
+MG12: exit_code=1; first_failing_row=G7
+MG13: exit_code=1; first_failing_row=G9
+MG14: exit_code=1; first_failing_row=G9
+MG15: exit_code=1; first_failing_row=G10
 
-THAI_GREP: staged test only exit 1 no output; record commit index scan reported concurrent Science path measure/runs/science_p4_book1_20261213/lesson-12.log
-RELEASE_LEAK_CHECK: staged test and record had no leak matches; tracked content/math and content-internal empty
-HYGIENE: git diff --cached --check exit 0 for each staged path
-EXCEPTION_GUARD: manual history/record/path review; recorded product SHA e86f2cecd2ab4d5e4a6483f5b9f5761d3dfb39f8; no product SHA absent from record in observed track range
-LOOK_CONTRACT_GUARD: phase diff product path dashboard/__tests__/math-lesson-grade.test.ts; recorded expected path matches
-SCHEMA_DIFF_GUARD: no schema commit in phase range; schema block change count 0
-PROJECT_TSC: not_run
-PROJECT_TESTS: not_run (Red window)
-
-Deviation: The mutant proof protocol is incomplete. The guards were reviewed from git history and the record, not run with their required controls. No push was run because the track strategy says each role never pushes.
+guards_controls_run: K1-K22
+guards_controls_ok: 22/22
+ guard_selftest_result: pass
+EXCEPTION_GUARD: pass
+commits_touching_product_not_in_record: 0
+record_sha_not_full: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: yes
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+SCHEMA_DIFF_GUARD: pass
+schema_commits_checked: 0
+schema_rest_changed: 0
+schema_science_changed_not_in_science_record: 0
+schema_math_block_changed_commits: 0
+schema_math_hunk_deleted: 0
+schema_math_hunk_added: 0
+five_files_commits: 0
+track_files: 11
+LOOK_CONTRACT_GUARD: pass
+look_contract_files_changed: 1
+look_contract_files_expected: 1
+PROJECT_TSC: pass
+THAI_GREP: staged checks exit 1 with no output
+RELEASE_LEAK_CHECK: staged checks exit 1 with no output; tracked content/math and content-internal empty
+HYGIENE: staged git diff --check exit 0
+final_test_sha256: 0c733a1236a92afdc054eb3dfabe468c3a328a9e8727a91da55e3156db5acf8b
+run_id: 11062
