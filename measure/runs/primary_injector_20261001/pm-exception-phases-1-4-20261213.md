@@ -36,4 +36,44 @@ This file does not record an approval. The PM has not yet accepted the exception
   - `phase-acceptance-p8-d13d9c95.json`
   - `phase-acceptance-p9-16f05e83.json`
 - These files are audit results. A build role cannot edit them. The PM or an audit role decides how to complete or replace them.
-- Phase 10 has no phase-acceptance result either (F1 of the final acceptance). This exception record does not cover Phase 10.
+- Phase 10 has no passing phase-acceptance result either (F1 of the final acceptance). The section "Phase 10 (added 2026-12-13)" below covers Phase 10.
+
+## Phase 10 (added 2026-12-13)
+
+Source of the finding: run 10784, `phase-acceptance-p10-32e859f0.json` and `.log`. The role gave status `fail` on prerequisites and ran no test gate.
+
+### What the Phase 10 record holds
+
+Phase 10 was planned with one Review A in three rounds (Task 10.4), a rehearsal on a copy (Task 10.5), and the real run (Task 10.6). The risk class is high (test-strategy.md, Phase 10, section 4). Section 9 of that part names one review, Task 10.4.
+
+| Item | File and commit |
+|---|---|
+| Review A round 1, FAIL, findings F1 to F6 | `review-a-p10-5c9d86db.json`, audited SHA `5c9d86db7dc474bf604e31f890ff72527cd60e3e` |
+| Review A round 2, FAIL, findings F14 to F21 | `review-a-p10-77ec8ef7.json`, audited SHA `77ec8ef725ee1952a202fc20881645dde20852c0` |
+| Review A round 3, PASS, 0 blockers, nonblocking F26 to F29, 26 tests pass | `review-a-p10-6b4ee88f.json`, audited SHA `6b4ee88fd36a9d74ab96b03e21e60f6464a4b818` (run 10329) |
+| Plan record of the three rounds | commit `d29ac65a` (Task 10.4) |
+| Red logs | `mid-red-p10-5e9ef20c.log`, `mid-red-p10-r2-88b4da0e.log`, `mid-red-p10-r3-77ec8ef7.log`. Commits `84c39a25`, `98dc0460`, `0c020acf` |
+| Green logs | `jr-green-p10-84c39a25.log`, `jr-green-p10-r2-98dc0460.log`, `jr-green-p10-r3-0c020acf.log`. Commits `fa02802d`, `31d3a00b`, `bc766d7b` |
+| Rehearsal on a copy | `delete-new-articles-copy-20261212.txt` and `jr-green-p10-t105-3360f645.log`. Commit `a9a0a540` |
+| Production deletion | `delete-new-articles-prod-20261213.txt` and `jr-green-p10-t106-60f6d3d9.log`. Commit `50368547` |
+
+The mutants M10-1 to M10-12 are in `green-10-3-mutants-84c39a25.txt`. The mutants of the two fix rounds are in `green-10-4b-mutants-98dc0460.txt` and `green-10-4d-mutants-0c020acf.txt`.
+
+### What the phase-acceptance role found missing
+
+- F1 [Blocker]: Review A round 3 passed at `6b4ee88f`, not at the SHA of the run. The range holds non-test changes (plan and registry), so the test-only exception did not apply.
+- F2 [Blocker]: No Review B or Review C result targets the SHA of the run. The strategy marks the security and CLI API reviews as applicable.
+- F3 [Blocker]: No adversarial result binds the matrix M10-1 to M10-12 to the SHA of the run.
+- F4 [Blocker]: HEAD moved during preflight, from `32e859f0` to `0ce3d20d`.
+
+### Path check run on 2026-12-13
+
+Command: `git diff --stat 6b4ee88f..HEAD -- dashboard/scripts/delete-new-articles.ts dashboard/__tests__/delete-new-articles.test.ts dashboard/lib/inject`
+
+Output: empty (exit 0). HEAD was `0ce3d20d81aaa7ab3b71c93b6204ea2ac2363385`. The script, its test, and `dashboard/lib/inject` did not change after the Review A PASS at `6b4ee88f`.
+
+### Exception
+
+Orchestrator default 2026-12-13, reversible by the PM: the production deletion is done and its read-only checks pass (861 rows of 41 articles deleted, 21 rows kept, student answers 0 changes). The one Review A in three rounds, the rehearsal and the real run are the record of Phase 10. The orchestrator does not start a second review chain for a script that has run. The PM accepts or reverses this exception; the final acceptance judges it with the full suite.
+
+This section does not record an approval. The PM has not yet accepted the exception.
