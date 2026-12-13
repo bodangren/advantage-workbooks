@@ -1,0 +1,205 @@
+# Green log: the project memory of the Science P4 Book 1 card
+
+role: green (record-keeping; no product file and no test in scope)
+task: Project memory (Phase 3, the top-level task line of the card)
+track: science_p4_book1_20261213
+phase: Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout
+run_id: 11073
+route: deepseek/deepseek-flash#high
+date: 2026-12-14
+
+## A. The base
+
+role_base_sha: 71ada5daf43ce4a7f89b2f599c6fb8ad8d1ba465
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+phase_base_is_ancestor_of_role_base: yes
+science_red_change_in_phase_base_range: not_applicable (record-only task)
+science_product_files_since_phase_base: 0
+dashboard_files_since_phase_base: 2 (both of the Math card: math-lesson-grade.test.ts and workbook-schema.ts)
+pre_existing_unrelated_work_in_the_tree: yes (the primary_v2_look records, video/, dashboard/AGENTS.md, dashboard/raw.json, the spec-review files, the Math run folder and untracked scratch dumps)
+pre_existing_work_touched_by_this_task: 0 (git status --short held the same set before and after the edit)
+
+The task adds no test and no product file, so the Red-first step of Green does not apply. The
+task edits two memory files and writes this log.
+
+## B. The memory line counts (MEMORY_LIMITS)
+
+memory_lines_before_tech_debt: 50
+memory_lines_after_tech_debt: 50
+memory_room_left_tech_debt: 0
+memory_lines_before_lessons_learned: 50
+memory_lines_after_lessons_learned: 50
+memory_room_left_lessons_learned: 0
+
+### Why no line was freed and no row was added
+
+The task line says the task merges Science rows first, so each file keeps 50 lines and the Math
+card finds room. The two files hold one Science row each. The count below is measured, not read
+from memory.
+
+tech_debt_table_rows: 13
+tech_debt_science_rows: 1 (line 25, track science_p3_book1_lesson1_20261204)
+tech_debt_other_tracks: interactive_digital_export_20260408, advanced_layout_component_customization_20260408,
+  primary_v2_look_20261020, storytime_test_flake_20261205, primary_injector_20261001
+lessons_entries: 32
+lessons_science_entries: 2 (line 33, the Science P3 cards; line 34, a row shared by the Science P3
+  cards and storytime_test_flake_20261205)
+
+A merge needs two rows of the same subject. tech_debt.md holds one Science row, so no merge can
+free a line there. In lessons-learned.md, the only other candidate (line 34) is a row of the
+Storytime subject too, and the task forbids editing or merging a row of another subject. A merge
+of line 34 would cut a Storytime row, so the task does not do it.
+
+memory_room_left_decision: the file-structure rule, not a cut, sets the room. The new content of the
+card goes into the notes cell of the existing Science row of each file, so each file stays at 50
+lines with 0 room. This is a deviation from the "2 free lines for the Math card" sentence of the
+task line, and the reason is that the sentence is conditional ("if the merge can free them without
+touching a non-Science row"), and no merge can free a line without touching a non-Science row. No
+row of another subject is cut. The orchestrator and the PM may move the oldest rows of other
+tracks to the archive files, which is the recorded way to make room.
+
+## C. The Science rows changed and the content added
+
+row_changed_tech_debt: line 25 before, line 25 after (one row, same table cell count, 6 columns)
+row_changed_lessons_learned: line 33 before, line 33 after (one entry, same bullet form)
+rows_merged: 0 (no pair of Science rows exists in either file)
+rows_deleted: 0
+rows_added: 0
+rows_shortened: 0 (the notes cell of each Science row grew; no other subject's text was cut)
+
+Added content, by line number after the edit:
+- measure/tech-debt.md line 25, notes cell, four numbered items: (1) the non-blocking findings N1
+  to N28 of the two content reviews, grouped by kind with lesson numbers (a to k), no lesson text
+  and no id; (2) the derived-link convention note (N16); (3) the batch print script debt
+  (make-science-lessons-pdf.ts, the P3 pins, spec.md section "What the P3 harness hard-codes");
+  (4) the strategy defect notes of Phase 1 section I and Phase 2 section L (a to k).
+- measure/lessons-learned.md line 33, six numbered lessons: (1) the numeric strand sort key;
+  (2) the P4 snapshot rule; (3) the Science audit scripts; (4) the stop rule record; (5) the
+  first-compile losses of the 14 lessons; (6) the process-term tag rule.
+
+Inputs read for the content (labels only): review-content-p2.json (N1 to N15), review-content-p3.json
+(N16 to N28), phase1-verification.log section I, phase2-verification.log sections L and G,
+stop-rule.md, audit-scripts.log, the lesson logs 1 to 14, and spec.md section "What the P3
+harness hard-codes".
+
+## D. The non-Science lines are byte-equal (python3 -I script)
+
+method: for each file, `git show HEAD:<path>` gives the old lines and the disk file gives the new
+lines; the script asserts the same line count, prints every changed line number, and asserts that
+every other line is byte-equal. It also asserts that the anchors of the other subject inside the
+edited row keep their exact count.
+
+tech_debt_line_count_equal: yes (50 before, 50 after)
+tech_debt_changed_lines: 25 only
+tech_debt_non_science_lines_byte_equal: yes
+tech_debt_math_anchor_counts_equal: yes (5 anchors, each 1 before and 1 after)
+lessons_line_count_equal: yes (50 before, 50 after)
+lessons_changed_lines: 33 only
+lessons_non_science_lines_byte_equal: yes
+lessons_math_and_storytime_anchor_counts_equal: yes (4 anchors, each 1 before and 1 after)
+
+## E. Thai and node ids
+
+thai_chars_tech_debt: 0
+thai_chars_lessons_learned: 0
+thai_chars_this_log: 0
+node_ids_tech_debt: 0
+node_ids_lessons_learned: 0
+node_ids_this_log: 0
+lesson_text_in_this_log: none (labels, counts, paths and hashes only)
+secrets_in_this_log: none
+
+## F. The gates (the 3 files staged, GUARD_MODE=cached)
+
+thai_grep_exit: 1
+thai_grep_output_lines: 0
+thai_grep_result: pass
+thai_grep_control_count: 1
+thai_grep_control_result: pass
+release_leak_clause1_exit: 1
+release_leak_clause1_output_lines: 0
+release_leak_content_tracked: 0
+track_files: 52
+release_leak_clause2_exit: 1
+release_leak_clause2_output_lines: 0
+release_leak_memory_scope_exit: 1
+release_leak_memory_scope_output_lines: 0
+release_leak_result: pass
+release_leak_control_result: pass
+memory_lines_before_tech_debt: 50
+memory_lines_after_tech_debt: 50
+memory_room_left_tech_debt: 0
+memory_lines_before_lessons_learned: 50
+memory_lines_after_lessons_learned: 50
+memory_room_left_lessons_learned: 0
+memory_files_with_thai: 0
+memory_files_with_node_ids: 0
+memory_limits_result: pass
+staged_paths_total: 3
+staged_paths_outside_task: 0
+staged_handoff_paths: 0
+staged_dashboard_paths: 0
+hygiene_result: pass
+
+log_copy_scan_packages: ~/Desktop/handoff/science-p4-b1/package (14 packages)
+log_copy_files_scanned: 3
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+log_copy_fixed_frames: 0
+log_copy_scan_result: pass
+log_copy_scan_memory_note: the two memory files hold many short phrases by nature, so the whole-value
+  scan could match a package short field. It reports 0 whole hits, so no phrase of the new Science
+  rows equals a package value. No row of another subject was rewritten.
+
+gate_rerun_after_appending_this_section: yes (the labels above are the labels of the last run, with
+  this section in the staged log; the run before it printed the same labels)
+precommit_guard_script: ~/.cache/sci-g4-audit/guards.sh (sourced, GUARD_MODE=cached, phase_base_sha
+  d2d193df397eb3643bcad7909b30087674659b97)
+script_pins_equal_audit_log: yes (the 7 script pins of the Phase 2 log are unchanged; this task
+  edited no script)
+
+## G. The commits
+
+commit_1: the two memory files and this log, path list exactly:
+  measure/tech-debt.md measure/lessons-learned.md measure/runs/science_p4_book1_20261213/project-memory.log
+commit_1_subject: measure(green): the project memory of the Science P4 card (track_id: science_p4_book1_20261213)
+commit_2: the plan evidence (the memory task line to [x] with the memory commit sha, the review pass
+  line to [~])
+staged_paths_rule: explicit paths only, never git add -A or git add .
+index_shared_with_math_card: yes; `git diff --cached --name-only` held the 3 paths of this task only
+push: origin/master after each commit
+
+## H. Deviations
+
+deviation_1: memory_room_left is 0 in both files, not 2. Each file holds one Science row (the
+  lessons file holds one more row that is shared with the Storytime subject), so no merge can free a
+  line without a cut in a row of another subject. The new content sits in the notes cell of the
+  existing Science row, both files stay at 50 lines, and no row of another subject changed.
+deviation_2: no row was added and none was merged, because the task line adds a row only after a
+  merge frees a line, and no merge is possible in these two files.
+deviation_3: this task changed no product file and no test file, so it has no Red command and no
+  Green test gate. The gates of the task are MEMORY_LIMITS, THAI_GREP, RELEASE_LEAK_CHECK,
+  LOG_COPY_SCAN and the staged-path check, and each one passes.
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: done
+run_id: 11073
+route: deepseek/deepseek-flash#high
+track: science_p4_book1_20261213
+phase: Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout [phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97]
+task: Project memory
+role_base_sha: 71ada5daf43ce4a7f89b2f599c6fb8ad8d1ba465
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+commits: the memory commit (2 memory files and this log) and the plan evidence commit (the task line to [x] with the memory sha, the review pass line to [~])
+files_changed: measure/tech-debt.md, measure/lessons-learned.md, measure/runs/science_p4_book1_20261213/project-memory.log, measure/tracks/science_p4_book1_20261213/plan.md
+tasks_flipped_to_x: Project memory (plan line 235 before the edit), evidence: the memory commit sha on the task line
+tasks_flipped_to_b: none
+memory_line_counts: tech-debt.md 50 before and 50 after, lessons-learned.md 50 before and 50 after, room left 0 in each
+tests_run: MEMORY_LIMITS pass (50 lines each, 0 Thai, 0 node ids); THAI_GREP exit 1 with 0 output lines and control 1; RELEASE_LEAK_CHECK pass with the 3 clauses exit 1 and control pass; LOG_COPY_SCAN 0 hits and 0 whole hits over the 3 files; staged_paths_outside_task 0
+known_failures: none
+deviations: room left is 0 in both files (each file holds one Science row, and the only other Science row is shared with the Storytime subject, so no merge can free a line without a cut in a row of another subject); no row was added and none merged for the same reason
+handoff: The memory of the Science P4 card is recorded. tech-debt.md holds N1 to N28 grouped by kind with lesson numbers, the derived-link convention (N16), the batch print script debt and the Phase 1 and Phase 2 strategy defect notes. lessons-learned.md holds the numeric strand sort key, the P4 snapshot rule, the Science audit scripts, the stop rule record, the first-compile losses and the process-term tag rule. Both files stay at 50 lines, every line outside the Science row is byte-equal, the Math and Storytime text inside the edited rows is byte-equal, and 0 Thai characters and 0 node ids stand in the file. The Math P4 card finds 0 free lines and must archive the oldest rows of other tracks or shorten its own rows before it adds one. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
