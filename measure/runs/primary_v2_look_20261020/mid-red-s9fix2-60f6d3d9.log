@@ -139,6 +139,18 @@ The note for the next roles
   The page count of Quest 6.2 moves from 239 to 240 pages. The page count is a
   prediction; no row measures it.
 
+The per-book project files after the commit of this role
+  command: CI=true npx vitest run __tests__/quest-6.1-project.test.ts __tests__/quest-6.2-project.test.ts __tests__/quest-5-project.test.ts
+  env: MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a
+  exit code: 0
+  Test Files  3 passed (3)
+  Tests  44 passed (44)
+  The run happened after the commit of this role, so the row S9-R15 sees 3 commits of the
+  helper and no uncommitted edit of it. The three files pass with 0 failed rows.
+
 The commits of this role
-  One commit holds the three files above. Its id is recorded in the report of this role
-  to the orchestrator.
+  879b71a6db60537ab071f38758e84657d041455a measure(red): phase S9 fix round 2 table of contents fit tests (track_id: primary_v2_look_20261020)
+  The commit holds the three files above. The role base 60f6d3d9 is an ancestor of it.
+  Two commits of other roles landed while this role worked (7e2b1f31 the proof driver
+  P21 and 361666fe the plan). They touch no kit file and no template, so the counts of
+  this role hold.
