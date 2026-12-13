@@ -114,8 +114,11 @@ describe('Math lesson grade contract', () => {
   });
 
   it.each([4, 3])('G9 preserves the document title for grade %s', async (grade) => {
-    const html = await renderMathDocument(packageAtGrade(grade, grade) as never);
     const pkg = packageAtGrade(grade, grade);
+    const parsed = MathPackageSchema.safeParse(pkg);
+    expect(parsed.success).toBe(true);
+    if (!parsed.success) return;
+    const html = await renderMathDocument(parsed.data);
     const lessonTitle = (pkg['meta'] as Record<string, unknown>)['title'];
     expect(html.match(/<title>(.*?)<\/title>/)?.[1]).toBe(`Math Advantage Workbook - Lesson 1: ${lessonTitle}`);
   });
