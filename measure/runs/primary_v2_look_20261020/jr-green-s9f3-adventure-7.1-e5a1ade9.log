@@ -1,0 +1,143 @@
+measure green log: primary_v2_look_20261020 phase S9 fix round 3, task S9.F3.4 (S9.3, Adventure 7.1), the page-equal rebuild and the delivery of the round 3 build
+run_id 10882
+role: Green B (route deepseek/deepseek-flash#high). No coder subagent. No question tool.
+role_base_sha: e5a1ade9ab394407fbe561e1c5322b3d69219efe (git rev-parse HEAD at the start of this role)
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a (immutable)
+fix3_base_sha: 5b34a77222c84aec8b553869f7095ab28d6a91b3 (immutable)
+The Green product commits of the round: 508a40e1f47e43bab2cda8c29310ae5488e0e3ec (the kit rule B-4 and the score box total N11) and f2018d52d2e3be401807fa24cc23b959c4e85545 (the null guard of template-renderer.ts). The Red commits of the round: 0476525c, 45360790, b3109697 and 09095dd5. All six commits are inside phase_base_sha..HEAD. This role checked each one with git merge-base --is-ancestor before it built.
+This role edited no product file, no kit file, no template, no test, no helper and no driver. It wrote only files under measure/.
+Heavy wrapper (one per stage, never nested): HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 heavy-run.sh. Chrome used TMPDIR /home/daniebo/.cache/tmp; the Ghostscript steps used /tmp.
+Delivery rule: the held file has no date. No print order, no spend, no deploy, no database write.
+
+== Thai rule ==
+The model family of this role is not Claude. The Thai filter proof-s5/thai-filter.py ran as the first stage of the build, before any read of a package: THAI_PROOF 0 Thai characters in 14 filtered output files, exit 0. The record is s9f3-adventure-7.1-gates/filter.txt. Every package read went through the filtered copies in ~/.cache/tmp/s9-adventure-7.1-thai-filtered. This log and every evidence file of this role hold 0 Thai characters (range U+0E00 to U+0E7F).
+
+== Step 1: the rebuild (driver proof-s5/s9f3-page-equal-rebuild.sh adventure-7.1) ==
+Stage | Exit | Numbers
+filter | 0 | THAI_PROOF 0 Thai characters in 14 filtered output files
+html | 0 | the book HTML holds the committed kit
+pipeline | 0 | v01 0, v02 0, v03 0, v04 0, v05 0, v06 0, v07 0
+look inputs | 0 | pages 241, tiles 241, sheets 8, lessons 14
+blank table | 0 | 241 pages, 72 pages with blank space over 35 percent (a nonblocking note for the judge)
+manifest and checks | 0 | 21 checks, 0 failures, RESULT PASS (attempt 1)
+v15 | 0 | 0 section-preface divs, 14 keep containers, 14 of 14 step 3 header on the page of the hero and paragraph 1
+census | 0 | 1 non-ASCII non-Thai character (U+2022 BULLET), new characters 0
+v06 and v13 | 0 | 14 lesson files A4, the delivered digest equals the manifest; 14 pdfx1a counterparts
+v12 | 0 | 3 of 3 live reads (307 to /th/b/a7-1/<n>, then 200, title Primary Advantage)
+lone box counter | 0 | lone_step4_pages 0, lone_step5_pages 0, puzzle_cases 0
+The stage numbers: v01 241 pages, 14 lessons, 594.96 x 808.08 pt; v02 14 of 14 lesson files byte-equal; v03 PDF/X-1a:2001, 241 pages, 28.9 MB, 7 fonts, All checks pass; v04 the delivered file of the build, All checks pass; v05 7 faces all embedded, 0 Type 3; v06 14 lesson PDFs, A4, 15 to 17 pages each; v07 28 of 28 commands.
+Kit guard: PASS (74 rules, 15790 characters) on the three HTML files. The kit blob of the build is 857074fc8d3cbe21624f1e5c928c9dbc2ef21f27, which is the committed kit of 508a40e1. The committed kit file digest is e359ccf807502ecb.
+
+== Step 2: the page comparison with the held book ==
+proof-s5/s9-compare-look.py reads old pages 241, new pages 241, equal 227, changed 14, only old 0, only new 0. The record is s9f3-adventure-7.1-gates/compare-look.txt and the page digests are s9f3-adventure-7.1-gates/page-digests.tsv.
+The 14 changed pages are 13, 28, 44, 59, 75, 90, 105, 120, 136, 152, 167, 183, 198 and 213. They are the score box page of each of the 14 lessons: 13 in lesson 1 (5-20), 28 in lesson 2 (21-35), 44 in lesson 3 (36-51), 59 in lesson 4 (52-66), 75 in lesson 5 (67-82), 90 in lesson 6 (83-97), 105 in lesson 7 (98-112), 120 in lesson 8 (113-127), 136 in lesson 9 (128-143), 152 in lesson 10 (144-159), 167 in lesson 11 (160-174), 183 in lesson 12 (175-190), 198 in lesson 13 (191-205) and 213 in lesson 14 (206-220).
+The pixel difference of the old and the new page image of every changed page shows one box only: x 132 to 582 and 53 to 54 pixels of height, on a page image of 662 by 898 pixels. That box is the score box row. Ten pages hold it at y 295 to 348; pages 28, 90 and 213 (lessons 2, 6 and 14, whose score box page holds more text) hold it at y 736 to 789. No other part of any page moved, and no page was added and no page was removed.
+The page count is equal (241 and 241), so rule B-4 changes no page of this book. The 14 changed pages are the N11 score box change of the same round.
+
+== The score box control ==
+proof-s5/s9f3-scorebox-check.py reads the text layer of the delivered file on the 14 changed pages. Every page reads total 4, Excellent (4/4), Good (3/4) and Review needed (2 or less): 14 of 14 pages pass. The text layer drops the ll ligature of Excellent (Exceent), the known text layer note class.
+The same tool on the superseded round 2 file reads total 5 on the same 14 pages (Excellent 5/5, Good 4/5, Review needed 3 or less): 14 of 14 pages. The score box of the round 3 build follows the four questions of each lesson.
+Records: s9f3-adventure-7.1-gates/scorebox-check.txt (the delivered file) and s9f3-adventure-7.1-gates/scorebox-check-round2.txt (the superseded file). The pixel bands of the 14 pages are in s9f3-adventure-7.1-gates/pixband.txt.
+
+== Step 3: the delivery (driver proof-s5/s9f3-deliver.sh adventure-7.1) ==
+The held file before: 80ef41bb39d54c7f26aecd70b1ff1003cae8f013698f4b9af9973c532fd2034c (241 pages, 30,339,504 bytes).
+The file of the round: c1110743a47e4a90aa526f3cd2a2d67c6262d0f9dc97ffb30cca8de9a168d73c (241 pages, 30,339,353 bytes).
+The held file after: c1110743a47e4a90aa526f3cd2a2d67c6262d0f9dc97ffb30cca8de9a168d73c. The name holds no date.
+The old bytes stay in ~/Desktop/print-ready/primary-v2-look/s9f3-superseded/Primary-Advantage-Adventure-7.1_PDFX-1a.round2.pdf (digest 80ef41bb).
+The manifest s9f3-adventure-7.1-manifest.txt records the delivered book c1110743, the git head 97455c00, pages 241 and look chibi-quest. The check V13 reads the delivered digest equal to the manifest (True).
+The final gate records of the delivery (driver proof-s5/s9f3-final-records.sh): s9f3-adventure-7.1-gates/v15-run.txt, v05-census.txt, v06-v13-recheck.txt, v12-live.txt, lone-box-count.txt. Every step exits 0.
+The head recheck (driver proof-s5/s9f3-head-recheck.sh) at the final head 3a852bff: 3 of 3 HTML files byte-equal (adventure-7.1-a2.html b911b312, .local.html 1c0c59d4, .print.html d8faae41), 0 different, RESULT PASS. Record: s9f3-adventure-7.1-gates/head-recheck.txt.
+
+== The manifest and the look folder ==
+The manifest names the contact sheets of the round 3 look folder (contact sheet-01 to -08, 8 of 8), the look chibi-quest and pages 241. The look folder of this build is $HOME/.cache/s9f3-adventure-7.1-look; it holds 241 page images and 8 contact sheets plus the sheets table. The page count of the folder equals the book page count (241).
+
+== The gate table ==
+Gate | Result | Exit | Numbers
+V01 | PASS | 0 | 241 pages, 14 lessons, 594.96 x 808.08 pt
+V02 | PASS | 0 | 14 of 14 lesson files byte-equal to a fresh build
+V03 | PASS | 0 | PDF/X-1a:2001, PDF 1.3, 241 pages, 28.9 MB, 7 font(s), All checks pass
+V04 | PASS | 0 | 241 pages, 28.9 MB, PDF 1.3, PDF/X-1a:2001, 7 font(s), All checks pass
+V05 | PASS | 0 | census 1 non-ASCII non-Thai character (U+2022 BULLET), new characters 0; 7 faces, 0 Type 3, 0 not embedded
+V06 | PASS | 0 | 14 lesson files A4 (594.96 x 841.92 pt), 0 Type 3, 0 not embedded, Answer Key on the last page, 14 pdfx1a counterparts
+V07 | PASS | 0 | 28 of 28 commands, All checks pass on each
+V08 | PASS | 0 | checks run 21, failures 0, RESULT PASS; P17 14 of 14 same page; P20 14 of 14 same page; P21 14 of 14
+V09 | PASS | 0 | no S5 proof exists for Adventure 7.1; the page map is the baseline, 241 pages, 13 steps found in 14 of 14 lessons
+V10 | not in this role | - | the look judge runs on the look folder after this build
+V11 | PASS | 0 | 3 of 3 QR scans (lessons 1, 8, 14; book pages 8, 115, 208); payloads equal https://primary.reading-advantage.com/b/a7-1/<n> in the book and the delivered file
+V12 | PASS | 0 | 3 of 3 live reads: 307 to /th/b/a7-1/<n>, then 200, title Primary Advantage
+V13 | PASS | 0 | delivered digest c1110743 equals the manifest; the name holds no date; one interior file of this book; the cover keeps its bytes
+V14 | PASS (held) | - | no print order, no spend, no deploy, no database write, no dated delivery line
+V15 | PASS | 0 | 0 section-preface divs, 14 keep containers (1 per lesson), 14 of 14 step 3 header on the page of the hero and paragraph 1
+P21 | PASS | 0 | toc_pages [2, 3], tracker_page 4, toc_entries 14 of 14, entries_per_toc_page [12, 2], target_equals_start_page 14 of 14, lesson_starts_found 14 (book and delivered)
+Kit guard | PASS | 0 | 74 rules, 15790 characters, the kit blob 857074fc (the kit of 508a40e1)
+Lone box counter | PASS | 0 | lone_step4_pages 0, lone_step5_pages 0, puzzle_cases 0
+Head recheck | PASS | 0 | 3 of 3 HTML files byte-equal at 3a852bff
+
+== The numbers of the book ==
+pages 241; page size 594.96 x 808.08 pt
+table of contents on pages 2 and 3 (12 entries and 2); tracker on page 4; lessons on pages 5 to 220; back matter 221 to 241
+lesson ranges 1:5-20, 2:21-35, 3:36-51, 4:52-66, 5:67-82, 6:83-97, 7:98-112, 8:113-127, 9:128-143, 10:144-159, 11:160-174, 12:175-190, 13:191-205, 14:206-220
+lesson start pages 5, 21, 36, 52, 67, 83, 98, 113, 128, 144, 160, 175, 191, 206
+book PDF digest 5ab7925c6f3498caccbc00feaeffe770a24d52daba59d167d8adf33888c0fc05; html b911b312, print d8faae41, local 1c0c59d4
+delivered file /home/daniebo/Desktop/print-ready/Primary-Advantage-Adventure-7.1_PDFX-1a.pdf, held, no date: 241 pages, 30,339,353 bytes, PDF 1.3, PDF/X-1a:2001, sha256 c1110743a47e4a90aa526f3cd2a2d67c6262d0f9dc97ffb30cca8de9a168d73c
+the build of the round: ~/Desktop/print-ready/primary-v2-look/s9f3-adventure-7.1, the page images: ~/.cache/s9f3-adventure-7.1-look
+14 lesson PDFs in the lessons folder of the build, with 14 PDF/X-1a counterparts
+
+== The held files before and after ==
+30 files ~/Desktop/print-ready/*_PDFX-1a.pdf before and 30 after. Two lines differ.
+- Primary-Advantage-Adventure-7.1_PDFX-1a.pdf: 80ef41bb to c1110743. This role wrote it (the delivery).
+- Primary-Advantage-Adventure-7.2_PDFX-1a.pdf: 4fafce89 to 2979d38b. The tower session wrote it (its own rebuild and delivery of Adventure 7.2, commit 3a852bff, its own gate folder and manifest). This role does not touch Adventure 7.2: its drivers reference Adventure 7.2 zero times.
+The other 28 lines are equal. This role wrote no file of another book.
+The before record is /tmp/opencode/s9f3-7.1-held-before.txt and the after record is /tmp/opencode/s9f3-7.1-held-after.txt.
+
+== The judge notes (counts only) ==
+Pages over 35 percent blank: 72 of 241 (the blank table of the new look folder). The worst page is page 3 (Table of Contents page 2, 2 entries, 84.5 percent). ToC page 2 holds 15.7 percent blank; ToC page 3 holds 84.5 percent.
+The start-page title of 1 lesson of 14 wraps to two lines: lesson 6, start page 83. The other 13 titles print on one line. The title lines were read from the text layer by font size only (29.6 pt); no title text is printed. Record: s9f3-adventure-7.1-gates/titlewrap.txt.
+The table of contents prints 12 entries on page 2 and 2 entries on page 3; 11 of 14 entries wrap to two lines (the round 2 judge, unchanged content).
+These counts are notes for the look judge; this role judges no page.
+
+== Concurrency ==
+Other roles committed to this repository during this role (the Adventure 7.2 Green B and plan commits). The manifest head is 97455c00. The head recheck ran at 3a852bff. The diff 97455c00..3a852bff lists 0 non-measure files, so the render scope did not move, and the head recheck proves the three HTML files are byte-equal. This is a concurrency note, not a gate failure.
+
+== Faults and notes ==
+1. The page comparison tool exits 1 when any page changed (its last line is FAIL 14 pages have a different digest). The driver reads the exit only as a note and fails only when the page counts differ. This is the design of the tool and of the driver, not a gate failure.
+2. The role printed one Thai character to the terminal once, when it inspected a word box of page 85 with grep during the title-line count. The role stopped that method at once and used a number-only method (pixband.txt, titlewrap.txt). No evidence file, no log line and no commit message of this role holds a Thai character; the count over every file of the role is 0.
+3. S9-V10 (the look judge) is not in this role. The judge reads ~/.cache/s9f3-adventure-7.1-look (241 pages, 8 contact sheets).
+
+== Files of this role ==
+this log; the gate folder s9f3-adventure-7.1-gates (85 files, 0 database connection strings, 0 Thai characters); the manifest s9f3-adventure-7.1-manifest.txt; the page map s9f3-adventure-7.1-page-map.tsv.
+No other file changed. The role edited no test file, no helper, no tool, no kit file and no book folder, and it flipped no plan marker.
+
+== Thai count ==
+The script counts the characters U+0E00 to U+0E7F in every file of this role (this log, the gate folder, the manifest and the page map). The count is 0. The MEASURE_AGENT_RESULT block holds it.
+
+MEASURE_AGENT_RESULT
+run_id: 10882
+role: green
+status: complete
+track: primary_v2_look_20261020
+phase: S9 fix round 3
+task: S9.F3.4 (S9.3 Adventure 7.1)
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: e5a1ade9ab394407fbe561e1c5322b3d69219efe
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+fix3_base_sha: 5b34a77222c84aec8b553869f7095ab28d6a91b3
+green_commit_of_the_round: 508a40e1
+build: filter 0, html 0, v01 0, v02 0, v03 0, v04 0, v05 0, v06 0, v07 0
+kit_guard: PASS (74 rules, the kit blob 857074fc)
+page_comparison: old pages 241, new pages 241, equal 227, changed 14, only old 0, only new 0
+changed_pages: 13, 28, 44, 59, 75, 90, 105, 120, 136, 152, 167, 183, 198, 213
+changed_region: one box x 132 to 582, 53 to 54 px of height of a 662 x 898 px page image (the score box row)
+scorebox: 14 of 14 (total 4, Excellent (4/4), Good (3/4), Review needed (2 or less)); the round 2 file reads total 5 on the same pages
+checks: run 21, failures 0
+pages: 241
+lone_box: lone_step4_pages 0, lone_step5_pages 0, puzzle_cases 0
+toc_pages: [2, 3]
+tracker_page: 4
+toc_entries: 14 of 14
+head_recheck: 3 of 3 HTML byte-equal
+delivered_digest_before: 80ef41bb39d54c7f26aecd70b1ff1003cae8f013698f4b9af9973c532fd2034c
+delivered_digest: c1110743a47e4a90aa526f3cd2a2d67c6262d0f9dc97ffb30cca8de9a168d73c
+delivery: held, no date
+thai_characters: 0
+END_MEASURE_AGENT_RESULT
