@@ -1,0 +1,202 @@
+Look judge S9-V10, task S9.2: Quest 6.2 interior (held printer file)
+run_id: 10770
+role: look judge (Measure Review C route), report-only
+route: claude-agent/sonnet#xhigh
+track: primary_v2_look_20261020
+phase: Phase S9: Interiors of the other 10 Primary books
+audited_head_sha: 14b295a613ad5c4bf1881027c0e4c194ca84ad2b
+role_base_sha: 14b295a613ad5c4bf1881027c0e4c194ca84ad2b
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Result JSON: measure/runs/primary_v2_look_20261020/look-judge-s9-quest-6.2-14b295a6.json
+Thai rule: this role is Claude and read Thai pages. The log holds 0 Thai characters. It quotes no lesson text.
+
+== Provenance ==
+HEAD was 14b295a6 at the start. During the pass the orchestrator committed dfee6511 (strategy rows R17 and R18), 8a87846b and 5604c9b7 (the badge fit Red test). git diff --name-only 14b295a6 5604c9b7 lists 3 files: dashboard/__tests__/chibi-quest-badge-fit.test.ts, measure/runs/primary_v2_look_20261020/mid-red-s9fix1-4c08c129.log, measure/tracks/primary_v2_look_20261020/test-strategy.md.
+The working tree holds an UNCOMMITTED edit of dashboard/lib/document-wrapper/chibi-quest-styles.ts (white-space nowrap on .badge; flex-shrink 0 on .level-badges), saved at 04:39:34. The delivered file was built at 04:26. The built book HTML has the old .badge rule (line 925, no nowrap). I judged the delivered file. I did not touch the edit and I made no commit.
+Print kit in the audited commit: git diff --name-only ca3c598b 14b295a6 over dashboard/lib/document-wrapper, dashboard/templates, dashboard/lib/preface-loader.ts and dashboard/app is empty.
+Delivered file: ~/Desktop/print-ready/Primary-Advantage-Quest-6.2_PDFX-1a.pdf
+  sha256 8cbd9d3a7c64e4b936b4ffc6bbe97f41725afe464726f6c5bb5051f709ef297a: equals the manifest line 'delivered book' of s9-quest-6.2-manifest.txt (read at the start and at the end).
+  239 pages, 594.96 x 808.08 pt (210 x 285 mm), PDF 1.3, PDF/X-1a:2001, title 'Primary Advantage Workbook - Quest 6.2'.
+  7 faces, all embedded, 0 Type 3. The print folder holds one interior file and one cover file for Quest 6.2.
+Quest 5 file b2f2f26d... and Quest 6.1 file e477f55d... are unchanged.
+
+== GATE RESULT (S9-V10) ==
+Pages in the book: 239. Pages looked at: 239.
+Pages with findings: 87 (2 blocking, 85 nonblocking): page 2 (B1), page 20 (B2), 77 white-space pages, pages 1 and 239 (N3, N4), and the 6 text-layer pages 5, 14, 66, 75, 190, 197 (N6). The page 2 and page 20 notes are blocking.
+Blocking findings: 2.
+  B1: page 2, the table of contents prints 13 of 14 lessons; lesson 14 (start page 203) has no line.
+  B2: page 20, the chips 'Level 6' and 'CEFR A1+' print as stacked two-line pills.
+The gate does NOT pass: 2 blocking findings stand.
+Worst pages: 2 and 20 (blocking). Then by blank space (nonblocking): 12, 43, 58, 73, 89, 104, 119, 134, 149, 164, 180, 195, 211 (61.3 percent, 175 mm each); 50 (60.3); 65, 80, 111, 156, 171, 187, 218 (58.3); 34, 126, 141, 202 (56.4); 19, 96 (54.5); 23 (54.2); 83 (53.9); 6 (51.9).
+Pages that the keep container caused: 6, 37, 83, 174, 205 (before the container: 51.9, 50.2, 53.9, 48.4, 50.2 percent) and 7, 38, 84, 175, 206 (group pages: 40.7, 44.1, 40.7, 44.0, 44.2 percent).
+
+== Page 20 ruling (the special question) ==
+Ruling: BLOCKING, low severity (cosmetic).
+What I saw (page 20 at 120 dpi and the header band at 150 dpi, against page 4 and the 12 other start pages in one group view):
+ - The chip 'Level 6' prints as 'Level' over '6' in the brown pill. The chip 'CEFR A1+' prints as 'CEFR' over 'A1+' in the gold pill. Both are left aligned. The value line sits close to the pill foot.
+ - The pills are about 11 mm tall and about 1 mm narrower than the one-line pills of the 13 other start pages (about 6 mm tall).
+ - The title wraps: 'The Three Goats and the' on line 1 (x 25.0 to 120.5 mm) and 'Bridge' on line 2. The line gap is wide. The header band ends at y 64.5 mm; on page 4 it ends at y 50.8 mm (13.7 mm taller). The band holds 60 mm of empty space to the right of the title, and the chips stay in the top right corner.
+ - Nothing overflows, clips or overlaps the pill. The text layer reads 'Level', 'CEFR', then '6', 'A1+' (the one-line text 'Level 6' is not found: Green P10 caught this).
+ - The page is complete and balanced: steps 1 and 2 with 4 vocabulary cards follow, and lesson 2 keeps 15 pages like 9 other lessons.
+Why it is blocking: the S6 rule lists 'a visible defect of the Chibi Quest look against the accepted Quest 5 and Quest 6.1 pages'. The chip is one of the look signs of the lesson start. It differs on 1 of 14 start pages here and on 0 of 28 start pages of Quest 5 and Quest 6.1. The team's own CSS comment in the working tree ('a long lesson title must not squeeze a badge into two lines') treats it as a defect. The severity is low and the fix is small.
+Cause (read only, no edit):
+ - dashboard/templates/primary_template.html lines 1539 to 1549: header.lesson-header holds div.lesson-info (workbook title, lesson number, h1.lesson-title) and div.level-badges (two spans).
+ - dashboard/lib/document-wrapper/chibi-quest-styles.ts line 78 (at 14b295a6): .look-chibi-quest .lesson-header is display flex, justify-content space-between, gap 12px. Both children may shrink.
+ - dashboard/templates/primary_template.html lines 67 to 71: .level-badges is display flex, gap 12px, and has no flex-shrink 0.
+ - chibi-quest-styles.ts line 82 (at 14b295a6): .look-chibi-quest .badge has no white-space nowrap.
+ - dashboard/templates/primary_template.html line 35: body line-height 1.85 gives the wide gap between the 2 title lines.
+ Numbers: header inner width 160 mm (card 170 mm, border and padding 5 mm each side); gap 3.2 mm; chip row 37.7 mm ('Level 6' pill, gap, 'CEFR A1+' pill). The title has 160 - 3.2 - 37.7 = 119.1 mm. 'The Three Goats and the Bridge' is 122.3 mm wide on one line (Chrome, Fredoka 700, factor calibrated on 11 printed titles to within 0.06 percent). It is 3.2 mm too wide. The flex row shrinks title and chips together: the title wraps, and the chips lose about 1 mm, which is enough to wrap their text. The longest title that fits on page is lesson 4 'The Sandcastle and the Wave', 113.2 mm.
+ The uncommitted edit in the working tree (nowrap on .badge, flex-shrink 0 on .level-badges) removes the chip squeeze. With it, page 20 would show one-line chips and a two-line title.
+Which other titles are as long or longer (English lesson_title from content/primary/<book>/lNN.json meta.title; the reader asserts 0 Thai characters; widths by look-judge-s9-titlewidth.py and look-judge-s9-titlefit.py). Room beside the chips: 119.1 mm for 'A1+' and 'A2+', about 119.7 for 'A2-', 120.7 for 'A1' and 'A2'. The Adventure chip widths are estimates (about 1 mm).
+ - Quest 5: 0 titles over the room. Longest: lesson 13 'Sports Day with Coach Matt', 106.3 mm.
+ - Quest 6.1: 0. Longest: lesson 14 'The Sports Morning Notice', 102.1 mm.
+ - Quest 6.2: lesson 2 only (122.3 mm).
+ - adventure-7.1: lesson 6 'The Mouse Deer and the Crocodiles', 135.2 mm (33 characters).
+ - adventure-7.2: 0 (longest 110.8, lesson 3).
+ - adventure-8.1: lesson 7 'The Bus Leaves at Half Past Eight', 129.4 mm; lesson 3 'Our Way Through the Aquarium', 122.0 mm (marginal, room 120.7).
+ - adventure-8.2: 0 (longest 109.5, lesson 12).
+ - adventure-8.3: lesson 1 'What Did You Do in the Holiday?', 122.6 mm (marginal, room 120.7).
+ - adventure-9.1: lesson 6 "A Message from the Nurse's Room", 128.5 mm; lesson 10 'Four Stars for the Old Town Walk', 126.9 mm.
+ - adventure-9.2: lesson 6 "Leo's Revision Notes: Mixing and Changing", 159.8 mm (wider than the whole header; wraps in any case).
+ - adventure-9.3: lesson 3 'Four Steps to Melon with Cream', 122.0 mm (room 119.1).
+ Within 6 mm under the room: Quest 6.2 lesson 4 (113.2), adventure-9.1 lesson 3 (113.3), adventure-9.3 lesson 12 (116.9).
+Scope of a fix that keeps the chips at their natural width: no page of Quest 5 or Quest 6.1 changes (no title is over the room; the chips are already at natural width). One page of Quest 6.2 changes (page 20). Up to 8 lessons in 6 Adventure books that are not built yet would differ from an unfixed build: 7.1 (1), 8.1 (2), 8.3 (1), 9.1 (2), 9.2 (1), 9.3 (1).
+
+== Method ==
+1. All 8 contact sheets of ~/.cache/s9-quest-6.2-look/sheets/ (239 tiles, about 30 dpi).
+2. Fresh 120 dpi rasters of all 239 pages from the delivered file (look-judge-s9-render.sh) in ~/.cache/s9-quest-6.2-judge/r120.
+3. Zoom views at 120 dpi (2 pages in one view): pages 1 to 20, 218 to 225, 238, 239. The page 20 header band and the page 4 header band at 150 dpi.
+4. Triple views at 80 dpi (page before the step 3 group, the group page, the page after) for the 14 lessons (lesson 1 in the zoom range).
+5. Group views at 48 dpi: for each of the 14 lessons, the page of the same type side by side (lesson start, steps 5 and 6, step 7, step 7 continuation, step 8, step 9, step 9 continuation, step 11, step 11 continuation, step 13, Thai translation, step 2 continuation, step 3 continuation). Helper look-judge-s9-groups.py. Spelling pages 226 to 237 in one view.
+6. Machine checks on all 239 pages: look-judge-s9-analyze.py (blank space), -classify.py (classes), -textchecks.py (ToC, strings, header strip, chips, clipped and overlapping words, tofu), -qr.py (28 codes), -steps.py (step order, footers, back sections), -margins.py (ink margins), -census.py (characters), -toc.py and -tocfit.py (ToC page), -edgewords.py (words near the edge); S6 helpers -orphans.py, -images.py, -imgvar.py, -geometry.py, -fontsizes.py, -edges.py.
+Raster rule: 1 raster pixel at 120 dpi is 0.212 mm. 'Blank' is (285 mm minus the lowest ink above the page number at 263 mm) divided by 285 mm.
+
+== Page-seen table ==
+Codes: C = contact sheet tile (about 30 dpi). Z = zoom view at 120 dpi. T = triple view at 80 dpi. G = group view of the same page type of the 14 lessons at 48 dpi. S = spelling group view. A = machine checks. Every page also has C and A.
+The ranges are exhaustive and disjoint by their strongest view. 239 of 239 pages are marked.
+  1-20      C Z A   (2: B1; 20: B2; 4 and 20 also G; 7 also T)
+  21-23     C T A   (also G)
+  24-36     C G A
+  37-39     C T A   (also G)
+  40-51     C G A
+  52-54     C T A   (also G)
+  55-66     C G A
+  67-69     C T A   (also G)
+  70-82     C G A
+  83-85     C T A   (also G)
+  86-97     C G A
+  98-100    C T A   (also G)
+  101-112   C G A
+  113-115   C T A   (also G)
+  116-127   C G A
+  128-130   C T A   (also G)
+  131-142   C G A
+  143-145   C T A   (also G)
+  146-157   C G A
+  158-160   C T A   (also G)
+  161-173   C G A
+  174-176   C T A   (also G)
+  177-188   C G A
+  189-191   C T A   (also G)
+  192-204   C G A
+  205-207   C T A   (also G)
+  208-217   C G A
+  218-225   C Z A   (218 also G)
+  226-237   C S A
+  238-239   C Z A
+Counts: Z 30 pages, T 39, G 158, S 12; total 239. Pages that I did not open above 48 dpi: none. The G ranges were judged in the group views and by the machine checks, not one by one at 120 dpi.
+
+== Criterion 1: page flow and gaps ==
+1.1 Orphans. A step header, QR box or heading alone at a page foot: none. look-judge-s6-orphans.py: 239 pages checked, 0 flagged. No page of the group views ends in a step sign.
+1.2 Step 3 group (header, QR box, marking key, hero, paragraph 1) on one page in 14 of 14 lessons. Measured in mm (look-judge-s6-geometry.py): header y / QR text y / key y / picture top / lowest text:
+  L1 p7:   26.2 / 44.8 / 64.0 / 69.2 / 169.1
+  L2 p22:  78.6 / 97.1 / 116.4 / 121.8 / 211.7
+  L3 p38:  26.2 / 44.8 / 64.0 / 69.2 / 159.3
+  L4 p53:  83.9 / 102.4 / 121.7 / 126.9 / 217.0
+  L5 p68:  83.9 / 102.4 / 121.7 / 126.9 / 217.0
+  L6 p84:  26.2 / 44.8 / 64.0 / 69.2 / 169.1
+  L7 p99:  113.5 / 132.1 / 151.4 / 156.5 / 246.6
+  L8 p114: 83.9 / 102.4 / 121.7 / 126.9 / 217.0
+  L9 p129: 83.9 / 102.4 / 121.7 / 126.9 / 217.0
+  L10 p144: 113.5 / 132.1 / 151.4 / 156.5 / 256.4
+  L11 p159: 113.5 / 132.1 / 151.4 / 156.5 / 246.6
+  L12 p175: 26.2 / 44.8 / 64.0 / 69.2 / 160.7
+  L13 p190: 108.2 / 126.8 / 146.1 / 151.4 / 262.7
+  L14 p206: 26.2 / 44.8 / 64.0 / 69.2 / 159.3
+  Picture 84.6 x 84.6 to 84.8 mm in all 14. Spacing: header to QR text 18.5 to 18.6, QR text to key 19.2 to 19.3, key to picture 5.1 to 5.4, picture top to first text 1.1 to 1.2 mm. Left margin 19.9 to 20.1, right margin 19.9. These equal the Quest 5 and Quest 6.1 values.
+  Page 190 (lesson 13): the lowest text line is at y 262.7 mm, 7 mm above the page number. No overlap.
+  The keep container moved the group to a fresh page in 5 lessons: 1 (page 7), 3 (page 38), 6 (page 84), 12 (page 175), 14 (page 206). In 9 lessons the group fits after the vocabulary cards.
+1.3 Blank table. Pages over 35 percent blank below the last element: 77. This equals the Green count (77) and the page lists are equal. Classes, with page numbers (percent, mm):
+  A. Page before the keep container, 5 pages: 6 (51.9, 148), 37 (50.2, 143), 83 (53.9, 154), 174 (48.4, 138), 205 (50.2, 143).
+  B. Group page after the container, 5 pages: 7 (40.7, 116), 38 (44.1, 126), 84 (40.7, 116), 175 (44.0, 125), 206 (44.2, 126).
+  C. Lesson end, Thai translation page, 14 pages: 19 (54.5), 34 (56.4), 50 (60.3), 65 (58.3), 80 (58.3), 96 (54.5), 111 (58.3), 126 (56.4), 141 (56.4), 156 (58.3), 171 (58.3), 187 (58.3), 202 (56.4), 218 (58.3).
+  D. Back sections, 15 pages: answer key 221 (45.4), 224 (41.8); spelling practice 226 to 238 (36.6 to 38.5).
+  E. Step 8 pages (page break before step 8, unchanged template), 14 pages at 36.2 percent (103 mm): 13, 28, 44, 59, 74, 90, 105, 120, 135, 150, 165, 181, 196, 212.
+  F. Step 7 continuation page that holds only the last question and the score box, 13 pages at 61.3 percent (175 mm): 12, 43, 58, 73, 89, 104, 119, 134, 149, 164, 180, 195, 211. See note N2.
+  G. Step 3 article continuation pages, 11 pages: 23 (54.2), 24 (41.8), 40, 55, 70, 101, 131, 161, 177, 192 (37.8 each), 146 (40.7).
+  Total 5 + 5 + 14 + 15 + 14 + 13 + 11 = 77. Under the S6 decision these are notes, not blocking findings. No page is empty (0 pages with 99 percent blank). 0 pages hold an internal gap over 60 mm.
+1.4 Steps in order: 13 step headers in the S4.1 order in 14 of 14 lessons (look-judge-s9-steps.py). Back sections in order: glossary 219 to 221, answer key 222 to 224, spelling practice 225 to 238, certificate 239. Footer 'Page n' equals the page number on 238 of 238 pages (2 to 239). Lesson ranges: 4-19, 20-34, 35-50, 51-65, 66-80, 81-96, 97-111, 112-126, 127-141, 142-156, 157-171, 172-187, 188-202, 203-218.
+
+== Criterion 2: front matter ==
+- Title page (page 1): PRIMARY ADVANTAGE, QUEST 6.2, Level A1+, Learning Made Fun, PRIMARY ADVANTAGE SERIES, 2026 EDITION. Header strip 'Primary Advantage . Quest 6.2 . A1+' on the 14 lesson starts and on no other page. Chips 'Level 6' (decision D-S9-2) and 'CEFR A1+' on the same 14 pages (one-line text on 13; page 20 is B2).
+- PDF title 'Primary Advantage Workbook - Quest 6.2'. Certificate (page 239): 'Quest 6.2 Level A1+'.
+- ToC (page 2): FAIL. 13 entries print (lessons 1 to 13), each with the right start page (4, 20, 35, 51, 66, 81, 97, 112, 127, 142, 157, 172, 188). Lesson 14 (start page 203) is missing. See B1 below. The book prints no preface: 0 preface pages.
+- Forbidden strings: 0 hits (the list is in the JSON, checks.preface_and_series), except 'Starters' inside 'Sentence Starters' on 28 pages (a teaching term, not a series). I also searched 'Quest 6.1', 'Level 6.2', 'Level 6.1', 'Quest 6.2 6.2', 'Adventure', 'Origins', 'A2', 'A1-', 'B1': 0 hits.
+- Progress tracker (page 3): 14 lesson titles and 14 circles. It lists lesson 14 'A Stamp for Aunt Sue'.
+
+== Criterion 3: page content ==
+- Pictures: 42 images on 29 pages, 3 for each lesson, each 85 x 85 mm at 299 to 301 ppi, 0 under 150 ppi, 0 blank frames (imgvar flagged 0). Hero on the step 3 page of all 14 lessons.
+- Ink margins: left 19.9 to 20.1 mm and right 19.9 to 23.1 mm on 238 pages (the title page is full bleed). No picture or box is cut by the page edge.
+- Text layer: 0 words outside the page box; 0 overlapping word pairs on 239 pages; 0 replacement or box characters; census of non-ASCII non-Thai characters: 1 (U+2022 bullet, 29 pages), also in Quest 5, 0 new.
+- Thai: translation pages 19, 34, 50, 65, 80, 96, 111, 126, 141, 156, 171, 187, 202, 218, vocabulary cards, match pages and glossary 219 to 221 looked at. Tone marks and vowels sit in place. 0 box glyphs.
+- QR: 14 of 14 step 3 codes decode to https://primary.reading-advantage.com/b/q6-2/<n> and equal the article_url of the lesson (pages 7, 22, 38, 53, 68, 84, 99, 114, 129, 144, 159, 175, 190, 206; 18.4 mm, version 4). 14 of 14 step 12 codes decode to .../b/q6-2/<n>/writing and equal writing_practice_url (pages 17, 32, 48, 63, 78, 94, 109, 124, 139, 154, 169, 185, 200, 216; 20.1 mm). Green scanned lessons 1, 8 and 14 (payloads /1, /8, /14; pages 7, 114, 206): consistent with my decode.
+- Answer key (222 to 224): each of the 14 lessons has Multiple Choice, Vocabulary Match, Vocabulary Fill, Sentence Order and Short Answer Hint. I checked lesson 1 (multiple choice a, a, a, a; match 12 items), lesson 2 (a, a, c, c) and lesson 14 (b, c, a, b) against the printed questions and definitions: equal.
+- Glossary 219 to 221, spelling practice 225 to 238 (one page for each lesson, 11 to 13 words), certificate 239: looked at, correct apart from N4.
+
+== Criterion 4: look ==
+- All 13 step types are present in lesson 1 and in the other 13 lessons: wood step sign, gold number medal, time chip, parchment panels, write-in boxes, radio circles, right and wrong boxes, score box.
+- Group views across the 14 lessons show the same boxes, signs, chips and fonts on every page type. The only difference is the page 20 header (B2).
+- Side by side with Quest 5 and Quest 6.1 start pages: the header band, the chips (one-line pills), the step 1 and step 2 signs are the same on 13 of 14 start pages.
+- Text size: no run under 8 pt (2762 runs at 8 pt on 201 pages). 7 faces, no fallback face.
+
+== Blocking findings ==
+B1 [Blocker] Page 2, ToC: 13 of 14 entries. The entry for lesson 14 'A Stamp for Aunt Sue' (page 203) is missing.
+  Evidence: page 2 at 120 dpi shows lessons 1 to 13 and then white space down to the page number. look-judge-s9-textchecks.py reads 13 ToC entries; look-judge-s9-toc.py reads 13 entries and the lowest page number at y 249.6 mm. The book HTML (quest-6.2-a1.print.html) holds the lesson 14 toc-item. The Chrome book PDF (quest-6.2-a1.pdf) page 2 and the delivered page 2 do not print it. The title of lesson 14 occurs on pages 3, 203, 224 and 238 only. No overflow page exists: the ToC says lesson 1 is on page 4 and lesson 1 starts on page 4.
+  Cause (estimate): 11 of the 13 printed entries wrap to two lines (pitch 17.2 mm; one-line pitch 10.6 mm). The 14th entry would start at about 262 mm and end below the page foot. Paged.js does not move it to a new page; it drops it. Rules: dashboard/lib/document-wrapper/styles.ts lines 180 to 236 (.section-toc break-after page and padding-top 40px; li.toc-item margin-bottom 12px; li.toc-item a display flex; .toc-meta flex-grow 1) and dashboard/lib/document-wrapper/sections/toc.ts. I did not prove the Paged.js step by a test.
+  Why the checks missed it: no P-check counts the printed ToC lines. Green P10 checked the chips. S9-V15 checked the step 3 group.
+  Impact for other books: Quest 5 and Quest 6.1 print 14 of 14 (measured). The Adventure books have longer titles and text types. Estimate by characters (37 of 38 observed pitches reproduced): estimated sum of the 14 entry pitches is 188.0 mm (Quest 5), 194.6 (6.1), 227.6 (6.2, loses 1), 221.0 (7.1), 214.4 (7.2), 214.4 (8.1), 227.6 (8.2), 227.6 (8.3), 240.8 (9.1), 234.2 (9.2), 214.4 (9.3). Books at or above Quest 6.2: adventure 8.2, 8.3, 9.1, 9.2. Unknown (between the known fit and the known loss): 7.1, 7.2, 8.1, 9.3.
+  A fix needs a print kit change or shorter ToC text. The S9 strategy forbids a kit change without a new orchestrator decision.
+B2 [Minor visual, ruled blocking] Page 20: two-line chips. See the section 'Page 20 ruling'.
+
+== Nonblocking notes ==
+N1 [Nit] White space, 77 pages, see 1.3, classes A to G. The keep container caused classes A and B only (10 pages). Classes C, D, E and G are section ends or inherited flow.
+N2 [Minor, as in Quest 6.1] Class F: in 13 of 14 lessons (all except lesson 2) the last multiple choice question and the score box stand alone on a page, 61.3 percent blank (175 mm): pages 12, 43, 58, 73, 89, 104, 119, 134, 149, 164, 180, 195, 211. Quest 6.1 had 13 of 14. Quest 5 had 1 of 14. It is not a section end and not the keep container. The PM may decide whether it needs a layout fix.
+N3 [Nit, shared template] Title page: the brown block spans y 5.3 to 279.8 mm; a white band of 5.3 mm sits at the top and bottom. Quest 4, Quest 5 and Quest 6.1 show the same.
+N4 [Nit, shared template] Certificate (page 239): the thick outer border has no bottom edge; the inner gold line closes the frame. Quest 4, Quest 5 and Quest 6.1 show the same.
+N5 [Nit] The ToC lists lessons only. It has no line for the glossary (219), answer key (222), spelling practice (225) or certificate (239).
+N6 [Info] Text layer only: zero-height 'fi' and 'fl' boxes at x 2.4 to 2.8 mm on pages 5, 14, 66, 75, 190, 197, and missing 'ff', 'fi', 'fl' and 'll' ligature code points ('Di erent', 'nally', 'Spe ing'). The printed glyphs are right on every raster I viewed. Quest 5 and Quest 6.1 have the same.
+N7 [Info] ToC layout: 11 of the 13 entries that print wrap to two lines. Lessons 6 and 7 are the only one-line entries. Among the first 13 entries Quest 5 has 7 one-line entries and Quest 6.1 has 8.
+N8 [Limit] I did not open the 158 pages of the G ranges at 120 dpi one by one. They were judged in the group views of their page type, on their contact sheet tile, and by the machine checks on all 239 pages.
+
+== Questions for the orchestrator ==
+None. The gate fails with 2 blocking findings. Route B1 and B2 to Green. Decisions for the PM: see optional_decision_for_pm in the JSON (B1 needs a kit change or shorter ToC text and a 14-entry ToC check; B2 fix is in progress; rebuild Quest 6.2 once for both; check the Adventure books before they are built; N2).
+
+== Facts changed ==
+None. The look judge changes no company-facing fact.
+
+== Files written by this role ==
+measure/runs/primary_v2_look_20261020/look-judge-s9-quest-6.2-14b295a6.json, look-judge-s9-quest-6.2-14b295a6.log, and helper files look-judge-s9-classify.py, -toc.py, -tocfit.py, -titlewidth.py, -titlefit.py, -edgewords.py (new, untracked). Rasters, montages, tables, title lists and the Chrome profile for the width measure are in ~/.cache/s9-quest-6.2-judge/ (outside the repository). No product file, no plan line and no commit. No network call, no spend.
+
+MEASURE_AGENT_RESULT
+run_id: 10770
+role: measure-ux-look-judge
+status: fail
+track: primary_v2_look_20261020
+phase: Phase S9, task S9.2 (Quest 6.2), gate S9-V10
+commits: none
+tests_run: gate S9-V10 look pass: 239 of 239 pages looked at, 2 blocking findings (page 2: ToC prints 13 of 14 lessons; page 20: two-line chips), 87 pages with findings, 77 pages over 35 percent blank (nonblocking); machine checks: QR 28 of 28, pictures 42 of 42, steps in order 14 of 14 lessons, header strips 14 of 14, chips one-line 13 of 14, footers 238 of 238, text layer 0 overlaps, 0 clipped words, 0 tofu, 0 new characters, orphans 0, step 3 group on one page 14 of 14
+files: measure/runs/primary_v2_look_20261020/look-judge-s9-quest-6.2-14b295a6.json; look-judge-s9-quest-6.2-14b295a6.log; look-judge-s9-*.py (helpers, untracked)
+plan_updates: none
+known_failures: B1 page 2 ToC lacks lesson 14 (blocking); B2 page 20 chips are two-line pills (blocking, low severity); nonblocking: 77 white-space pages, 13 class F pages (61.3 percent blank)
+handoff: Orchestrator keeps S9-V10 for Quest 6.2 open. Route B1 and B2 to Green; rebuild Quest 6.2 once for both; the look judge re-runs on the new file. B2 cause and scope are in the log (chibi-quest-styles.ts line 78 and 82, primary_template.html line 67, body line-height 1.85); a chip fix changes no page of Quest 5 or Quest 6.1 and one page of Quest 6.2. B1 needs a kit change or shorter ToC text (styles.ts lines 180 to 236) and is not covered by fix round 1; the Adventure books 8.2, 8.3, 9.1, 9.2 are at risk of the same loss. retry_recommendation: retry_green.
+END_MEASURE_AGENT_RESULT

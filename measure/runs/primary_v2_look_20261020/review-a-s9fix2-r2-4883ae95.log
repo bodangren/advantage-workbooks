@@ -1,0 +1,69 @@
+Review A (correctness), second pass, S9 fix round 2, track primary_v2_look_20261020
+Run id: 10791. Route: deepseek/deepseek-flash#high. Report only: no product file, no test file, no plan and no registry file changed.
+Audited HEAD (immutable): 4883ae950a05896ca751c420b92760a32779a0bf
+Phase base: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Role base: f80e8c3ec378431bc3caa112493abb7e9725dcc0
+HEAD at the close of the audit: 0deae60fa56e0cfeaebfc21b6fd7a68d297a0758
+The HEAD moved during the audit. The commits 2b24bde1, ad7e08eb and 0deae60f changed three briefs, measure/tracks.md, plan.md and test-strategy.md only. They changed no proof file and no product file. The audit reads the 4883ae95 tree.
+
+Thai rule: the first command was proof-s5/thai-filter.py. THAI_PROOF: 0 Thai characters in 42 filtered files. No package, lesson or book text was printed. All measurements printed counts, pages, digests and exit codes only.
+
+VERDICT: PASS. No blocking finding. Seven nonblocking findings (N1 to N5 and the two open test nits F4 and F5).
+
+== F1 (s9-fix2-toc-text.py): CLOSED
+Missing new path -> FAIL, exit 1. Missing round 1 path -> FAIL, exit 1. A 1-page book with no tracker -> FAIL, exit 1. The real pair gives 240 pages, tracker 4, 239 pages, tracker 3, 237 compared, 2 differing pages (61 and 92), exit 1. The tracker offset must be exactly +1, the two suffix lengths must be equal, and a page count mismatch between pdfinfo and pdftotext fails. The script compares every page of the suffix and exits 1 on a difference.
+
+== F2 (s6-checks-run.sh, s9-fix2-rebuild.sh): CLOSED
+I copied s6-checks-run.sh to a scratch folder, mocked heavy() and the gate folder, and made six stages fail: the script printed "failed stages 6" and exited 1. With all stages passing it printed "failed stages 0" and exited 0. It deleted three pre-made stale records (run-P7.txt, check-P7-s6.txt, checks-s6.txt). The rebuild counts every step, stops on a failed kit guard, deletes the gate records before the build, and exits 1 when any step failed. The new negative fixtures exit non-zero.
+Residual (N1): an unknown or absent stage name is ignored and the script exits 0; s6-pipeline.sh has no default arm.
+
+== F3 (s6-v06-v13-recheck.py, s6-pipeline.sh V07): CLOSED
+On a scratch manifest with 14 lessonpdf lines and 0 lesson files the recheck printed 14 FAIL missing lines, the missing delivered file, "failures 15" and exit 1. It requires the exact name set from the manifest, no duplicate names, A4 (595.28 x 841.89 plus or minus 1 pt), the -pdfx1a counterpart, no Type 3 font, all faces embedded, the Answer Key on the last page, the digests, and the delivered digest. V07 requires 14 source files, 28 commands and 28 passes.
+
+== F6 (s9-compare-look.py): CLOSED
+Two empty folders -> 2 FAIL lines, exit 1. One changed page -> "1 pages have a different digest", exit 1. Equal folders -> exit 0. A count difference and a missing page also fail.
+
+== F7 (check count): CLOSED
+test-strategy.md:1373 reads "P1 to P21" and "checks run 21". checks-s6.py:1 and the record header read P1 to P21. s6-checks-run.sh:28 runs seq 1 21. No proof-s5 tool still runs 20. The old run-round11.sh belongs to the S5 round and is historical.
+
+== The kit and the rows R19 to R26
+chibi-quest-styles.ts:225-228 holds the one-line comment and the three rules exactly as the strategy part writes them. line-height 1.65 equals primary_template.html:1384; margin-bottom 16px equals the first .section-header rule at primary_template.html:82; 17 mm sits inside the 14 to 20 mm window. The classic print did not change: git diff 5604c9b7..HEAD over chibi-quest-styles.ts, styles.ts and primary_template.html names chibi-quest-styles.ts only (7 insertions, 1 deletion: the round 1 badge line plus its comment, and the round 2 block). R24's classic digest 7b08d2a3 is the round 1 constant. R22 uses the real wrapper, lessonDocument, system Chrome and renderPagedPdf; R23 removes the .section-toc rules and compares the page 2 rasters. The five text rows pass in vitest against the committed code: 5 passed, 13 skipped, exit 0.
+I did not rerun R22 and R23 (heavy Chrome). The Green kit log records GREEN_TEST_COMMAND 10 files and 98 tests, exit 0, and the rebuild records prove the same behavior on the real Quest 6.2 book.
+
+== Question (3): is "text order only" a sound ruling?
+Yes. The tool reports 2 differing pages, 61 and 92, with equal word multisets (121 and 167 words, sorted digest equal). I measured the pages with pdftotext -layout: each page holds 38 lines, the line multiset is equal, and the line sequence is equal to the round 1 page one earlier. I then rasterized the two pages at 100 dpi and measured the differing pixels: 393 on page 61 and 379 on page 92. Of these, 380 and 348 lie in the bottom 100 px strip, where the footer page number 61 or 92 replaces 60 or 91. The other 13 and 31 pixels are anti-aliasing. The page content is in the same place on both pages, and the ruling hides no defect. The plain pdftotext reading order changes only because it reads the two match-the-words tables in another order. This is a method property, not a book change (N4).
+
+== Question (4): is the guard value deterministic across builds, and is it a risk?
+The held digests equal the manifests: Quest 5 b2f2f26d (227 pages), Quest 6.1 e477f55d (238 pages), Quest 6.2 8f806a32 (240 pages). All three manifests name git_head b43c9e29. F2-G6 reproduces equal 227 and equal 238 page images, so the page layout is deterministic where it is measured, including across the kit change. But the 08:03 attempt produced a 240-page book (11dac10b, delivered 87fe8779) with the table of contents in 11 + 3 entries, and the rebuild produced e7dfc599 with 12 + 2. The 08:03 attempt's kit-guard output was deleted by the rebuild (s9-fix2-rebuild.sh:66). The phrase "with the same committed kit" (rebuild log:82) is therefore an inference and not a measurement. Both builds hold 14 of 14. The two explanations are a different input (a live template or kit state at 08:03) or a timing effect of the page-number counter at layout time. The records do not prove which.
+Risk for the judge: low. The judge reads the final 240-page build, and P21 passes on the book and on the delivered file (I ran it).
+Risk for the later books: a real one, already recorded as D-S9-10. The split can move by one entry between builds. A book near the boundary can lose an entry only if P21 fails; P21 is mandatory on every build and would stop the book, so the risk is a stop and not a silent wrong book. Keep P21 mandatory. Keep the 08:03 attempt's guard record, or state the split as input-sensitive (N2).
+
+== A4 (vacuous pass)
+I built the missing-deliverable fixtures for the changed tools: P21 on a missing PDF (FAIL), V06 and V13 with 0 lesson files and a missing delivered file (FAIL, 15 failures), s9-fix2-toc-text.py on missing paths and a book with no tracker (FAIL), s9-compare-look.py on empty and changed folders (FAIL), and the two shell drivers with mocked failing stages (exit 1, "failed stages 6"). Each fails. No "deliverable present" or "markers consistent" check in the changed set passes on a missing deliverable.
+
+== A3 (digit-only count)
+P21 compares the entry numbers with the set 1 to 14 in order and prints labeled counts (toc_entries 14 of 14, entries_per_toc_page [12, 2], target_equals_start_page 14 of 14). The recheck compares the exact name set and labeled counts. V07 compares 14 and 28. No bare-digit regex stands alone.
+
+== A5 (false claim)
+The recorded claims match the records: the three gate folders read "checks run 21, failures 0" with no MISSING line; F2-G6 gives 227 and 238; F2-G7 gives 237 compared and 2 differing; the manifests and digests match. Two wording gaps: the "same committed kit" line (N2) and the plan's control line (N5).
+
+== Phase boundary (5)
+The fix-round commits are 71f254b6, bb449d84, 6fa90191, 32e859f0, 759c6bdb, b43c9e29 and 4883ae95. They touch only measure/runs/primary_v2_look_20261020 and measure/tracks/primary_v2_look_20261020. No dashboard file changed after f80e8c3e (the kit and test changes are in the round 1 range). The two added tools (s9-fix2-kit-check.sh, s9-fix2-rebuild-wait.sh) and the two read-only evidence tools (s9-fix2-g7-pages.py, s9-fix2-p21-control.py) are under proof-s5 and are named in the plan.
+
+== Findings
+Blocking: none.
+N1 [Nit] s6-checks-run.sh:22-34, s6-pipeline.sh:36-97: an unknown or absent stage name exits 0.
+N2 [Nit] jr-green-s9fix2-rebuild-b43c9e29.log:18,21,82: "the same committed kit" is not supported by a surviving 08:03 guard record; the split is 11 + 3 then 12 + 2.
+N3 [Nit] s9-fix2-rebuild-wait.sh:17-30: up to 12 retries can pass a nondeterministic failure; the gate used tries=1.
+N4 [Nit] s9-fix2-toc-text.py:36: plain pdftotext reorders the two table pages; -layout gives 0 differing pages.
+N5 [Nit] plan.md:299: the control line describes the earlier 7e2b1f31 control on the round 1 held build; at the rebuild the held 08:03 file passed and the failing control read ~/.cache/s9-fix2-baseline.
+F4 [Nit, open by D-S9-13] book-project-rows.ts:78,388-406: the S9_FIX_LINE regex lets a wrong badge-rule change pass.
+F5 [Nit, open by D-S9-13] chibi-quest-badge-fit.test.ts:36-38,51-60: prefix selector and unanchored value regexes let .badge-other and flex-shrink: 0.5 pass.
+
+== Evidence notes
+The held book and delivered files are read only. The scratch fixtures live under /home/daniebo/.cache/tmp/r2a and were not committed. The working tree holds modified files of other roles and the untracked files --help and -.png at the repo root; the audit reads the committed tree.
+getChibiQuestStyles is called at workbook-document-wrapper.ts:28; wrapWorkbookDocument at compile/route.ts:191. The repo graph is stale (2026-11-30) and returned no callers.
+
+== Result
+status: pass. retry_recommendation: none. confidence: high.
+RESULT: PASS

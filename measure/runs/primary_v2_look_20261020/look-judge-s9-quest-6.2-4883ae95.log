@@ -1,0 +1,163 @@
+Look judge S9, gate S9-V10 and gate F2-G8: Quest 6.2 interior after fix round 2 (held printer file)
+run_id: 10792
+role: look judge (Measure Review C route), report-only
+route: claude-agent/sonnet#xhigh
+track: primary_v2_look_20261020
+phase: Phase S9, task S9.2 (Quest 6.2), fix round 2
+audited_head_sha: 4883ae950a05896ca751c420b92760a32779a0bf
+Result JSON: measure/runs/primary_v2_look_20261020/look-judge-s9-quest-6.2-4883ae95.json
+Thai rule: this role is Claude and read the Thai pages. This log holds 0 Thai characters. It quotes no lesson text.
+
+== Provenance ==
+HEAD was 4883ae95 when the brief was written. During the pass HEAD moved to 14dea5d1 (commits of other work: Adventure 7.1 project files, the print key of Adventure 7.1 in dashboard/lib/print/book-lessons.ts, plan and closeout records of the other track). git diff --name-only 4883ae95 HEAD over dashboard, primary and content lists dashboard/lib/print/book-lessons.ts and the primary/adventure-7.1-a2 files only. The kit file dashboard/lib/document-wrapper/chibi-quest-styles.ts has its last commit d9a83b24 (07:38 on 2026-12-13), older than the delivered file (08:36). I audited the delivered file against the manifest, as the brief says. I made no commit and edited no product file.
+Delivered file: ~/Desktop/print-ready/Primary-Advantage-Quest-6.2_PDFX-1a.pdf
+  sha256 8f806a32dce779101a622fed4e8011987d834098ceabdd8ed41b0de791020a14. It equals the line 'delivered book' of s9-quest-6.2-manifest.txt. I read both at the start and at the end of the pass.
+  240 pages, 594.96 x 808.08 pt (210 x 285 mm), PDF 1.3, PDF/X-1a:2001, title 'Primary Advantage Workbook - Quest 6.2', 7 faces embedded, 0 Type 3.
+  The print folder holds one interior file and one cover file for Quest 6.2.
+Look inputs: ~/.cache/s9-quest-6.2-look and ~/.cache/s9-fix2-quest-6.2-look each hold 240 page images. The page index and the page map are equal. All 240 page images are byte-equal. The round 1 inputs are in ~/.cache/s9-quest-6.2-look-fix1 (239 pages). My own rasters (120 dpi, from the delivered file) are in ~/.cache/s9-fix2-quest-6.2-judge/r120 (240 files).
+
+== GATE RESULT (S9-V10 and F2-G8) ==
+Pages in the book: 240. Pages looked at: 240.
+Pages with findings: 88 (0 blocking, 88 nonblocking). They are: page 3 (the second ToC page, blank space), page 21 (two-line title), 77 other white-space pages, pages 1 and 240 (N3, N4), page 2 (the ToC note N5), and 6 text-layer pages (6, 15, 67, 76, 191, 198).
+Blocking findings: 0.
+B1 (page 2 ToC prints 13 of 14): CLOSED. Pages 2 and 3 print 14 of 14 entries.
+B2 (page 20 chips stacked on two lines): CLOSED. The chips print on one line on 14 of 14 lesson start pages. The lesson 2 start page is now page 21.
+The gate PASSES: every page was looked at and 0 blocking findings stand.
+Worst pages (all nonblocking, by blank space below the last element): page 3 (82.2 percent, 234 mm); 13 pages at 61.3 percent (175 mm): 13, 44, 59, 74, 90, 105, 120, 135, 150, 165, 181, 196, 212; page 51 (60.3); 7 pages at 58.3: 66, 81, 112, 157, 172, 188, 219; 4 pages at 56.4: 35, 127, 142, 203; pages 20 and 97 (54.5); page 24 (54.1); page 84 (53.9); page 7 (51.9). The one look note is page 21 (title on two lines, band 14.0 mm taller).
+
+== B1: the table of contents (pages 2 and 3), read in full ==
+Method: page 2 and page 3 at 110 dpi, and the text layer (pdftotext -layout), and look-judge-s9-textchecks.py, look-judge-s9-toc.py.
+- 14 entries print, numbered 1 to 14 once each, in order. Page 2 holds 12 entries (lessons 1 to 12). Page 3 holds 2 entries (lessons 13 and 14). The split is 12 + 2.
+- The printed page numbers: lesson 1 page 5, 2 page 21, 3 page 36, 4 page 52, 5 page 67, 6 page 82, 7 page 98, 8 page 113, 9 page 128, 10 page 143, 11 page 158, 12 page 173, 13 page 189, 14 page 204.
+- Each number equals the page of the header strip 'Primary Advantage . Quest 6.2 . A1+' with 'LESSON n' for that lesson: 14 of 14 equal (5, 21, 36, 52, 67, 82, 98, 113, 128, 143, 158, 173, 189, 204). The tracker 'My Reading Journey' sits on page 4 and lists the 14 titles and 14 circles.
+- No entry is clipped or lost. Page 2: heading at y 30.7 mm (equal to Quest 6.1 page 2); the lowest ink is at 240.0 mm; the lowest entry ends at 232.4 mm; the page number is at 266.8 mm. The room below the last entry is 26.8 mm. Page 3: the two entries start at y 21.8 mm and end at y 50.6 mm.
+- Entry pitch on page 2 (mm): 16.9, 17.2, 17.2, 17.2, 16.9, 10.6, 10.6, 17.2, 17.2, 16.9, 17.2. Lessons 6 and 7 are the only one-line entries. In all, 12 of 14 entries wrap to two lines. These numbers equal the round 1 build (pitch 17.2 and 10.6).
+- Page 3 and its blank space: page 3 holds 82.2 percent blank (234.4 mm). It is a note with numbers (decision D-S9-11). It has no defect of its own: the two entries have the same look, the dotted rules and the page numbers in the same columns as on page 2, and the footer 'Page 3' is right.
+- The middle column (the genre text) starts at a different x for each entry, because the title column is as wide as its own text (flex layout of the kit). Quest 5 and Quest 6.1 show the same look. It is not new.
+Status B1: CLOSED.
+
+== B2: the lesson start pages (14 of 14) ==
+Method: look-judge-s9-chips.py on the 120 dpi rasters of the 14 start pages (band and pill height in mm), a montage of the 14 header bands, and the text layer.
+- The chips 'Level 6' and 'CEFR A1+' print on ONE line on 14 of 14 start pages (5, 21, 36, 52, 67, 82, 98, 113, 128, 143, 158, 173, 189, 204). The text layer holds 'Level 6' and 'CEFR A1+' as one-line text on the same 14 pages.
+- The brown pill is 6.1 mm tall and the gold pill is 5.1 mm tall (5.3 mm on page 5) on all 14 pages. Count of start pages with a two-line chip: 0.
+- Header band height: 29.0 mm on 13 pages (the title on one line). 43.0 mm on page 21 (lesson 2, 'The Three Goats and the Bridge'): the title wraps after 'the' and 'Bridge' stands alone on line 2, so the band is 14.0 mm taller. The chips stay on one line and keep their size. Nothing clips or overlaps. The steps 1 and 2 follow on the same page and lesson 2 keeps 15 pages (21 to 35), as in the round 1 build.
+- Ruling for the page 21 title wrap: nonblocking (note N8). The predecessor measured the title 3.2 mm too wide for the room beside the chips. The round 1 fix keeps the chips at natural width, so the title wraps alone. The band difference is a look note with numbers; it is not a chip defect.
+Status B2: CLOSED.
+
+== The shift (page numbers) ==
+Tracker page: 4 (round 1: 3). First lesson start page: 5 (round 1: 4). Last page: 240 (round 1: 239). Page count: 240 (round 1: 239).
+Lesson ranges (round 2): 1: 5-20, 2: 21-35, 3: 36-51, 4: 52-66, 5: 67-81, 6: 82-97, 7: 98-112, 8: 113-127, 9: 128-142, 10: 143-157, 11: 158-172, 12: 173-188, 13: 189-203, 14: 204-219. Lesson pages: 16, 15, 16, 15, 15, 16, 15, 15, 15, 15, 15, 16, 15, 16 (215 pages).
+Back sections: glossary 220 to 222, answer key 223 to 225, spelling practice 226 to 239 (one table page for each lesson, 11 to 13 words), certificate 240. Footer 'Page n' equals the page number on 239 of 239 pages (2 to 240).
+
+== Comparison with the round 1 build (item 4) ==
+Method: look-judge-s9-shiftcmp.py and look-judge-s9-shifttol.py compare new page n with round 1 page n-1 (my 120 dpi rasters of both files).
+- Pixel comparison, pages 5 to 240 against pages 4 to 239: median 198 differing pixels, 12 pages over 600 (pages 17, 18, 20, 21, 24, 33, 34, 50, 65, 66, 111, 235). I looked at pages 17, 20 and 24 in a difference view: only text edges and ruled lines differ, by sub-pixel shifts. No box, picture or line of text moved.
+- Shift-tolerant comparison (blur 0.5 mm, reduce to 1/4, threshold 40 gray levels): 236 pages compared; 235 pages show 20 cells or less. One page is over the bar: new page 21, 228 cells, box x 146.5 to 184.6 mm, y 22.9 to 34.8 mm. That box is the chip area, which is the B2 fix.
+- Page 1 is pixel-equal to round 1 page 1. Page 4 (the tracker) equals round 1 page 3 within the tolerance. Pages 2 and 3 are new by design.
+- Green's F2-G7 note: pages 61 and 92 hold the same words in another cell order for pdftotext. In my comparison those two pages are inside the tolerance, so the printed layout is the same.
+Result: no new defect against the round 1 inspection. The only changed look page is page 21 (the chips).
+
+== Criterion 1: page flow and gaps ==
+1.1 Orphans: look-judge-s6-orphans.py checked 240 pages. 0 pages end in a step header, QR text, key or instruction line. No heading stands alone at a page foot in any group view.
+1.2 Step 3 group (header, QR box, marking key, hero, paragraph 1) on one page in 14 of 14 lessons. Pages and measures in mm (look-judge-s6-geometry.py): header y / QR text y / key y / picture top / lowest text:
+  L1 p8: 26.2 / 44.8 / 64.0 / 69.2 / 169.1
+  L2 p23: 78.6 / 97.1 / 116.4 / 121.8 / 211.7
+  L3 p39: 26.2 / 44.8 / 64.0 / 69.2 / 159.3
+  L4 p54: 83.9 / 102.4 / 121.7 / 126.9 / 217.0
+  L5 p69: 83.9 / 102.4 / 121.7 / 126.9 / 217.0
+  L6 p85: 26.2 / 44.8 / 64.0 / 69.2 / 169.1
+  L7 p100: 113.5 / 132.1 / 151.4 / 156.5 / 246.6
+  L8 p115: 83.9 / 102.4 / 121.7 / 126.9 / 217.0
+  L9 p130: 83.9 / 102.4 / 121.7 / 126.9 / 217.0
+  L10 p145: 113.5 / 132.1 / 151.4 / 156.5 / 256.4
+  L11 p160: 113.5 / 132.1 / 151.4 / 156.5 / 246.6
+  L12 p176: 26.2 / 44.8 / 64.0 / 69.2 / 160.7
+  L13 p191: 108.2 / 126.8 / 146.1 / 151.4 / 262.7
+  L14 p207: 26.2 / 44.8 / 64.0 / 69.2 / 159.3
+  Picture 84.6 x 84.6 to 84.8 mm in all 14. These values equal the round 1 values (the pages moved by +1). The keep container moved the group to a fresh page in lessons 1, 3, 6, 12, 14 (pages 8, 39, 85, 176, 207).
+1.3 Steps in order: 13 step headers in the S4.1 order in 14 of 14 lessons (look-judge-s9-steps.py). Footer 'Page n' right on 239 of 239 pages.
+1.4 Blank table: 78 pages over 35 percent blank below the last element (Green counted 78; the page lists are equal). It was 77 in round 1. The new page is the second ToC page (page 3). Classes (percent, mm):
+  A, page before a keep-container page, 5 pages: 7 (51.9, 148), 38 (50.2, 143), 84 (53.9, 154), 175 (48.4, 138), 206 (50.2, 143).
+  B, the group page after the container, 5 pages: 8 (40.7, 116), 39 (44.1, 126), 85 (40.7, 116), 176 (44.0, 125), 207 (44.2, 126).
+  C, Thai translation page at a lesson end, 14 pages: 20 (54.5), 35 (56.4), 51 (60.3), 66 (58.3), 81 (58.3), 97 (54.5), 112 (58.3), 127 (56.4), 142 (56.4), 157 (58.3), 172 (58.3), 188 (58.3), 203 (56.4), 219 (58.3).
+  D, back sections, 15 pages: 222 (45.4), 225 (41.8), 227 to 239 (36.6 to 38.5). Page 3 (82.2, 234) is the one new page, class H (the second ToC page).
+  E, step 8 pages (the page break before step 8, unchanged template), 14 pages at 36.2 percent (103 mm): 14, 29, 45, 60, 75, 91, 106, 121, 136, 151, 166, 182, 197, 213.
+  F, the last multiple choice question and the score box alone on a page (N2), 13 pages at 61.3 percent (175 mm): 13, 44, 59, 74, 90, 105, 120, 135, 150, 165, 181, 196, 212.
+  G, step 3 article continuation pages, 11 pages: 24 (54.1), 25 (41.8), 41, 56, 71, 102, 132, 162, 178, 193 (37.8 each), 147 (40.7).
+  Total 5 + 5 + 14 + 15 + 1 + 14 + 13 + 11 = 78. No page is empty. 0 pages hold an internal gap over 60 mm. By the S6 decision these are notes, not blocking findings.
+
+== Criterion 2: front matter ==
+- Title page (page 1): PRIMARY ADVANTAGE, QUEST 6.2, Level A1+, Learning Made Fun, PRIMARY ADVANTAGE SERIES, 2026 EDITION. The page equals round 1 page 1 pixel for pixel.
+- Header strip 'Primary Advantage . Quest 6.2 . A1+' on the 14 lesson starts and on no other page. Chips 'Level 6' (decision D-S9-2) and 'CEFR A1+' on the same 14 pages.
+- Certificate (page 240): 'Quest 6.2 Level A1+'. PDF title 'Primary Advantage Workbook - Quest 6.2'.
+- Forbidden strings: 0 hits except 'Quest 6.2' where it is right (15 pages) and 'Starters' inside 'Sentence Starters' (28 pages, a teaching term). The list is in the JSON (checks.preface_and_series). 0 preface pages.
+
+== Criterion 3: page content ==
+- Pictures: 42 images on 29 pages, 3 for each lesson, each 85 x 85 mm at 299 to 301 ppi, 0 under 150 ppi, 0 blank frames (imgvar flagged 0). The hero stands on the step 3 page of all 14 lessons.
+- Ink margins: left 19.9 to 20.1 mm and right 19.9 to 23.1 mm on 239 pages (the title page is full bleed). No picture or box is cut by the page edge.
+- Text layer: 0 words outside the page box; 0 overlapping word pairs on 240 pages; 0 replacement or box characters. Census of non-ASCII non-Thai characters: 1 (U+2022 bullet, 71 uses on 29 pages), the same as Quest 5 and round 1.
+- Thai: translation pages 20, 35, 51, 66, 81, 97, 112, 127, 142, 157, 172, 188, 203, 219, the vocabulary cards, the match pages and the glossary 220 to 222 looked at. Tone marks and vowels sit in place. 0 box glyphs. Green's list of new Thai lines for this book is empty.
+- QR: 14 of 14 step 3 codes decode to https://primary.reading-advantage.com/b/q6-2/<n> and equal article_url (pages 8, 23, 39, 54, 69, 85, 100, 115, 130, 145, 160, 176, 191, 207; 18.4 mm, version 4). 14 of 14 step 12 codes decode to .../b/q6-2/<n>/writing and equal writing_practice_url (pages 18, 33, 49, 64, 79, 95, 110, 125, 140, 155, 170, 186, 201, 217; 20.1 mm; quiet zone 8.6 to 8.8 modules). Total 28 of 28 (look-judge-s9-qr.py, jsqr at 300 dpi).
+- Answer key (pages 223 to 225): one entry for each of the 14 lessons with Multiple Choice, Vocabulary Match, Vocabulary Fill, Sentence Order and Short Answer Hint. I checked the multiple choice answers of lessons 1 (a, a, a, a), 2 (a, a, c, c) and 14 (b, c, a, b) against the printed questions. All equal.
+- Font floor: the smallest size is 8 pt (2760 runs on 201 pages). 7 faces, no fallback face.
+- Glossary 220 to 222, spelling practice 226 to 239 (the pages 227 to 239 were seen in a 120 dpi view of the top 160 mm and on the contact sheet), certificate 240: right, apart from N3 and N4.
+
+== Criterion 4: look ==
+- All 13 step types stand in the 14 lessons: wood step sign, gold number medal, time chip, parchment panels, write-in boxes, radio circles, right and wrong boxes, score box.
+- Group views of every page type across the 14 lessons show the same boxes, signs, chips and fonts. Against Quest 5 and Quest 6.1 start pages the header band, the chips (one-line pills), the step 1 and step 2 signs are the same on 14 of 14 start pages. The only visible difference is the two-line title on page 21 (N8).
+
+== Blocking findings ==
+None.
+
+== Nonblocking notes (the previous notes N1 to N7 as a baseline) ==
+N1 [Nit] White space: 78 pages over 35 percent (round 1: 77). The new page is page 3 (82.2 percent). The classes A to G are as in round 1 with the pages shifted by +1.
+N2 [Minor] Count: 13 of 14 lessons (all except lesson 2) end step 7 with the last multiple choice question and the score box alone on a page, 61.3 percent blank (175 mm). Pages 13, 44, 59, 74, 90, 105, 120, 135, 150, 165, 181, 196, 212. Round 1 had the same 13. Quest 6.1 had 13 of 14. Quest 5 had 1 of 14. The PM may decide whether it needs a layout fix.
+N3 [Nit, shared template] Title page: the brown block spans y 5.3 to 279.8 mm, so a white band of 5.3 mm sits at the top and at the bottom. Quest 4, Quest 5 and Quest 6.1 show the same.
+N4 [Nit, shared template] Certificate (page 240): the thick outer border has no bottom edge; the inner gold line closes the frame. Quest 4, Quest 5 and Quest 6.1 show the same.
+N5 [Nit] The ToC lists lessons only. It has no line for the glossary (220), answer key (223), spelling practice (226) or certificate (240).
+N6 [Info] Text layer only: zero-height 'fi' and 'fl' boxes at x 2.4 to 2.8 mm on pages 6, 15, 67, 76, 191, 198 (the round 1 pages shifted by +1), and missing ligature code points in the text layer. The printed glyphs are right on every raster I viewed.
+N7 [Info] ToC layout: 12 of 14 entries wrap to two lines (pitch 16.9 to 17.2 mm); lessons 6 and 7 are the one-line entries (pitch 10.6 mm). It equals round 1. The ToC now splits 12 + 2 over two pages (D-S9-11).
+N8 [Nit, new] Page 21: the title of lesson 2 wraps to two lines, so the header band is 43.0 mm tall against 29.0 mm on the 13 other start pages (+14.0 mm). The chips stay on one line. The line gap between the two title lines is wide (body line height). No clip or overlap. It is the known remaining effect of the round 1 fix. I rule it nonblocking, because the chips are right and the page is complete. The PM may overrule.
+N9 [Nit, new] Page 3 is the second ToC page: 2 entries and 82.2 percent blank (234 mm). Decision D-S9-11 accepts it. It is a note with numbers.
+N10 [Limit] I did not open the 209 pages of the group ranges one by one at 120 dpi. Each was judged in the group view of its page type across the 14 lessons (about 48 dpi), on its contact sheet tile (about 30 dpi), by the machine checks on all 240 pages, and by the shift comparison with the round 1 pages.
+
+== Page-seen table ==
+Codes: C = contact sheet tile (about 30 dpi), all 8 sheets of ~/.cache/s9-fix2-quest-6.2-look/sheets. Z = single page view at 110 or 120 dpi. G = group view of the same page type of the 14 lessons (about 48 dpi). S = spelling page view (120 dpi, top 160 mm) plus the contact sheet. A = machine checks on all 240 pages. D = shift comparison with round 1 (pages 4 to 240). Every page also has C and A; pages 4 to 240 also have D.
+  1-8       C Z A       (1 title page; 2 and 3 ToC, read in full; 4 tracker; 5 lesson 1 start; 6 to 8 lesson 1; 5 and 8 also G)
+  9-19      C G A D
+  20-21     C Z A D     (20 Thai translation, also G; 21 lesson 2 start, N8, also G)
+  22-219    C G A D     (14 lessons; 8, 23, 39, 54, 69, 85, 100, 115, 130, 145, 160, 176, 191, 207 also measured in mm; the 14 start pages and the 14 Thai pages also seen in the Z or G views)
+  220-226   C Z A D     (glossary 220 to 222, answer key 223 to 225, spelling page 226)
+  227-239   C S A D     (spelling practice, lessons 2 to 14)
+  240       C Z A D     (certificate)
+Counts: Z 18 pages (1 to 8, 20, 21, 220 to 226, 240), S 13 pages (227 to 239), G 209 pages; total 240. Pages not looked at: none.
+
+== Commands ==
+git rev-parse HEAD; sha256sum of the delivered file against the manifest; pdfinfo, pdffonts.
+heavy-run.sh bash look-judge-s9-render.sh (120 dpi, 240 pages) into ~/.cache/s9-fix2-quest-6.2-judge/r120.
+python3 -I -B look-judge-s9-analyze.py (78 pages over 35 percent), -classify.py (classes A to G), -textchecks.py, -steps.py, -margins.py, -census.py, -toc.py, -edgewords.py, -groups.py, -chips.py (new), -shiftcmp.py (new), -shifttol.py (new), -diffview.py (new); look-judge-s6-orphans.py, -images.py, -imgvar.py, -geometry.py, -fontsizes.py, -montage.py.
+heavy-run.sh python3 -I -B look-judge-s9-qr.py (jsqr, 300 dpi, 28 of 28).
+No network call, no spend, no database write.
+
+== Questions for the orchestrator ==
+None.
+
+== Facts changed ==
+None. The look judge changes no company-facing fact.
+
+== Files written by this role ==
+measure/runs/primary_v2_look_20261020/look-judge-s9-quest-6.2-4883ae95.json and .log. Helper files (new, untracked): look-judge-s9-chips.py, look-judge-s9-shiftcmp.py, look-judge-s9-shifttol.py, look-judge-s9-diffview.py. Rasters, montages and tables are in ~/.cache/s9-fix2-quest-6.2-judge/ (outside the repository). No product file, no plan line and no commit. The files of run 10770 are not changed.
+
+MEASURE_AGENT_RESULT
+run_id: 10792
+role: measure-ux-look-judge
+status: pass
+track: primary_v2_look_20261020
+phase: Phase S9, task S9.2 (Quest 6.2), gates S9-V10 and F2-G8
+commits: none
+tests_run: look pass of the delivered file: 240 of 240 pages looked at, 0 blocking findings, 88 pages with nonblocking notes; ToC 14 of 14 (12 + 2, page numbers equal the 14 start pages); chips one line on 14 of 14 start pages; QR 28 of 28; pictures 42 of 42; steps in order 14 of 14 lessons; header strips 14 of 14; footers 239 of 239; step 3 group on one page 14 of 14; orphans 0; text layer 0 overlaps, 0 clipped words, 0 tofu, 0 new characters; shift comparison with round 1: 235 of 236 pages equal within sub-pixel, page 21 differs in the chip area only
+files: measure/runs/primary_v2_look_20261020/look-judge-s9-quest-6.2-4883ae95.json; look-judge-s9-quest-6.2-4883ae95.log; look-judge-s9-chips.py, look-judge-s9-shiftcmp.py, look-judge-s9-shifttol.py, look-judge-s9-diffview.py (helpers, untracked)
+plan_updates: none
+known_failures: none blocking. Notes: 78 white-space pages (page 3 at 82.2 percent), N2 13 pages, N8 page 21 title on two lines (band 14.0 mm taller)
+handoff: B1 and B2 are closed; the gate F2-G8 passes. The orchestrator may mark S9-V10 for Quest 6.2 as passed. Open choices for the PM: N2 (13 pages with the last question alone), N8 (long lesson 2 title wraps on page 21), D-S9-11 (second ToC page). retry_recommendation: none.
+END_MEASURE_AGENT_RESULT

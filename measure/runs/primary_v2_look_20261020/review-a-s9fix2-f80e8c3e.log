@@ -1,0 +1,110 @@
+Review A | primary_v2_look_20261020 | Phase S9 | fix rounds 1 and 2
+Verdict: FAIL. Confidence: high. Recommendation: retry_implementation.
+Route: openai/gpt-6.3-astra#high
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+role_base_sha: f80e8c3ec378431bc3caa112493abb7e9725dcc0
+audited_head_sha: f80e8c3ec378431bc3caa112493abb7e9725dcc0
+HEAD moved from f80e8c3ec378431bc3caa112493abb7e9725dcc0 to 6fa90191064f1d0e20f1f137c85391c48db4b15c.
+Intermediate observations: 71f254b61861ccc6cb2b93280a67ba2775a2dbb9 and bd814920b59517c746ab290f10d8fa93b55fbc01.
+The audit covers eec618ea..f80e8c3e. The kit comparison starts at 5604c9b7.
+The new kit guard and retry changes after f80e8c3e are outside this verdict.
+
+The product fix
+The badge rules keep the row at its natural width and the text on one line.
+The template reset at lines 25-28, margin at 82 and print line height at 1384 match the scoped pins.
+The guard is padding-bottom: 17mm on ul.toc-list, after the heading rules.
+Only chibi-quest-styles.ts changed in the protected kit paths. The classic wrapper skips the kit.
+The classic CSS digest matches R24. No classic golden or template blob changed.
+The audit did not rebuild a shipped classic book.
+
+Method
+The first command filtered the brief. The project filter produced 155 in-memory copies with zero Thai characters.
+Every heavy probe used one wrapper:
+TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+Green ran mutants in the working tree. The probes loaded the audited kit and classic styles from git, not the working tree.
+Vitest startVitest ran R17-R21, R24 and R26: exit 0, seven passed, 13 excluded by name.
+The independent live probe reused the committed test functions stubDocument, bookEntries and readToc.
+It used the primary template style block, wrapWorkbookDocument, renderPagedPdf, Chrome, Paged.js and Poppler.
+The probe passed HTML and PDFs in memory instead of using temporary book paths.
+The actual test gets its late sheet from lessonDocument. It checks that the sheet exists.
+The probe did not run the full dashboard suite or claim the Green gate.
+
+R22 results: entries per page, normal and 100 extra pad pages
+Quest 5         14      14
+Quest 6.1       14      14
+Quest 6.2       12+2    12+2
+Adventure 7.1   12+2    12+2
+Adventure 7.2   13+1    13+1
+Adventure 8.1   13+1    13+1
+Adventure 8.2   12+2    12+2
+Adventure 8.3   13+1    13+1
+Adventure 9.1   11+3    11+3
+Adventure 9.2   11+3    11+3
+Adventure 9.3   12+2    12+2
+All 22 scenarios gave lessons 1 to 14 in order. Each target matched its expected start plus the offset.
+The three Quest start vectors matched the real pre-rebuild PDFs. Adventure starts remain estimates.
+The builder uses meta.title, meta.genre and meta.textType. The compile route passes those values to the wrapper.
+The common Quest 6.2 cover settings do not affect the contents generator or the chibi theme.
+R23: removing the three rules left page counts and the 100 dpi page 2 hashes equal for both short books.
+The R22 counter checks 22 only in the last table case. An isolated last case or shuffled run can fail on run order.
+
+An uncovered case
+Use the same wrapper and sheet, 100 pad pages, and 14 consecutive stub lessons. Set genre to Fiction.
+Lessons 1-7: title "A Visit to the Farm on a Sunny Day with My Friends", type "A Story about Friends".
+Lessons 8-14: title "A Day on the Farm with Tom and Rose", type "A Short Adventure Story".
+At layout the list measured 796 px including padding. Seven items measured 53 px and seven measured 28 px.
+The final three-digit targets increased all seven short items to 53 px. Only lessons 1-12 printed.
+With eight long items, the split was 13+1 at layout. The PDF lost lesson 13 but retained lesson 14.
+This synthetic case confirms the documented limit. None of the eleven current books reproduced it.
+Keep the real P21 gate on every book. Follow D-S9-12 if a real book fails.
+
+P21 and the plan
+P21 checks both PDFs. It requires the tracker, at least one contents page, ordered entries and matching lesson starts.
+The registry holds 21 checks. The script runs P16 separately. Assembly reports a missing P21 as a failure.
+Real control: Quest 5 and 6.1 passed twice at 14/14. Quest 6.2 failed twice at 13/14. The saved baseline failed too.
+The synthetic 12+2 control passed. A bad target with 14 entries gave only 13 matches and failed.
+A missing delivery, duplicate, missing header, missing tracker, missing list and reversed page order also failed.
+The plan correctly left the second rebuild and judge open. The three round-one records show 20 checks and zero failures.
+Each P10 record reports 14 chips. The judged page comparisons gave 227/227 and 238/238 equal, with no unmatched pages.
+Held SHA-256 values:
+Quest 5   b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0
+Quest 6.1 e477f55d3c836acac1dbe8c41d4ef9216e41645d1a790a9e600db9a05e46a0fd
+
+Blocking findings for Green B
+F1. proof-s5/s9-fix2-toc-text.py:24-35,59-79 accepts missing or incomplete inputs.
+The actual main function received /missing/new.pdf and /missing/old.pdf. It compared zero pages and returned 0.
+In-memory controls: complete 0; no baseline 0; missing tracker 0; lost last page 0; extra last page 0; changed lesson 1.
+A difference confined to the removed character range also returned 0. Compare complete normalized text privately.
+Require successful extraction, both trackers, a one-page shift and equal nonempty suffix lengths. Print counts and digests only.
+
+F2. proof-s5/s6-checks-run.sh:16-24 and s9-fix2-rebuild.sh:49-72 discard failures.
+The shell probe used the audited control flow with stage doubles and no file operations.
+The checks and assembly returned 1. The loop printed both failures and returned 0.
+The rebuild returned 0 even when every stage returned 1. The last echo supplied the exit status.
+Return a failure if any required stage failed. Use fresh results for each run.
+
+F3. proof-s5/s6-v06-v13-recheck.py:50-74,86-89 accepted no lesson files with a matching delivery digest.
+The fixture printed lesson files 0 and failures 0. Its exit was 0. A parsed size alone does not establish A4.
+The V07 loop at s6-pipeline.sh:76-87 also permits zero iterations. Require 14 expected lessons and 28 successful commands.
+
+Nonblocking findings
+F4. R11 rejected a plain unrelated title change but accepted a new title rule with a table of contents comment.
+It also accepted a grouped badge and title selector. R15 sees exactly three helper commits and no uncommitted edit.
+F5. R17 accepted .badge-other and flex-shrink: 0.5. Check full selector and value boundaries.
+F6. s9-compare-look.py returned 0 for empty image lists and a differing image. Check the labeled totals, not just the exit.
+F7. test-strategy.md:1373 still says 20 checks. Line 1665 and the driver require 21.
+
+Mutants
+Red log mid-red-s9fix2-60f6d3d9.log: 11 failed, seven passed, zero skipped. Three project files passed 44 tests.
+Red scratch results, each exit 1: M52-M54 R19; M55-M57 R20; M58-M60 R21; M61 six R22; M62 both R23; M63-M64 R24.
+M65 and M66 failed S9-R11 in both files. The Red log reports clean restores.
+Green evidence pending: measure/runs/primary_v2_look_20261020/jr-green-s9fix2-d9a83b24.log was absent.
+The Red scratch table does not substitute for the Green sweep or prove each secondary live prediction.
+
+Graph and scope
+The stale graph returned no usable callers. Source checks located the kit call at workbook-document-wrapper.ts:28.
+Both Quest 6 project tests call describeBookProject. The registry feeds bookLessons, export-print-data.ts and make-lesson-pdfs.ts.
+Graph checkpoint: no-report-warranted. The graph predates the phase. The audit did not rebuild it.
+The review changed only the two result artifacts. No staging or commit. Delivery stays held.
+Facts changed: none.
+RESULT: FAIL
