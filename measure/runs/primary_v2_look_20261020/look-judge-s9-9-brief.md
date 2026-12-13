@@ -21,7 +21,18 @@ The expectations of this book:
 
 1. The table of contents prints one line for each of the 14 lessons, the entry numbers run 1 to 14 once
    each in order, and every printed page number equals the start page of that lesson. The check P21 of the
-   build holds that reading; read the record of the build and confirm it with your own eyes. BUILD NUMBERS.
+   build holds that reading; read the record of the build and confirm it with your own eyes. BUILD NUMBERS:
+   252 pages; the table of contents on the pages 2 and 3 with 11 and 3 entries; the tracker on the page 4;
+   the lessons on the pages 5 to 231; the back matter on the pages 232 to 252 (the glossary 232 to 234, the
+   answer key 235 to 237, the spelling practice 238 to 251, the certificate 252); the lesson ranges
+   1:5-21, 2:22-37, 3:38-53, 4:54-69, 5:70-85, 6:86-102, 7:103-118, 8:119-134, 9:135-150, 10:151-167,
+   11:168-184, 12:185-200, 13:201-216, 14:217-231; the hero pages 8, 25, 40, 56, 73, 89, 106, 121, 137,
+   154, 171, 187, 203 and 219; the delivered digest
+   35738deaff5b0995283fb4e8a93318fcdf42ba2c2cb40340ef214f27bffe2f9c. The gate record of the build is
+   `measure/runs/primary_v2_look_20261020/s9-adventure-9.2-gates/checks-s6.txt` and the table of contents
+   reading is in `run-P21.txt`. The manifest is `s9-adventure-9.2-manifest.txt` and names the head
+   50249856. The blank space table of the build holds 88 pages over 35 percent blank, the worst the page 3
+   at 76.3 percent, then the lesson end pages; read the table and check the classes.
 2. The chips of every lesson start page print on one line.
 3. Decision D-S9-11: 9 of the 10 S9 books print the table of contents on two pages, and the second page
    holds 1 to 3 entries. The PM accepts that as the default. The second page and its blank space are a
