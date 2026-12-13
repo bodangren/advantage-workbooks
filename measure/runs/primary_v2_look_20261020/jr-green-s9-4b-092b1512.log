@@ -46,3 +46,17 @@ Run 3 (decision D-S9-16, after Review A FAIL of d33ed20c, run 10807): P20 rewrit
   Delivered file unchanged: sha256 4fafce89c5a1c9461da5e672476eb79428d34e7163678f5e4760e053da8701cc, 242 pages, held. Held files unchanged: Quest 5 b2f2f26d, Quest 6.1 e477f55d, Quest 6.2 8f806a32, Adventure 7.1 80ef41bb.
   Known open items: N1 (zero lesson ranges returns success) goes to the debt register; V15 still prints paragraph1_page 0 for lessons 6 and 9, and P17 is unchanged by decision.
   Labels of two rows (b, h3) of the fixture record were corrected in the commit of this log.
+
+Run 4 (decision D-S9-17, after Review A round 2 FAIL of d6e95ce4, run 10811): P20 changed again in checks-s6.py (commit 7199bbfe0ebe1b5c99e0b9406a7b05cb82b290ab); the book was NOT rebuilt.
+  Correction of the recorded rule of run 3 (nit N3): the code of run 3 took up to 12 tokens, and it read the pages up to AND INCLUDING the first page that holds the words Multiple Choice. The log text of run 3 said six tokens and "before the question page"; that text was wrong.
+  Rule now (D-S9-17):
+    F5: the Multiple Choice cutoff is removed. The 12 tokens are counted over the whole lesson range and must occur exactly once.
+    F4: that one place must be on the hero page, directly after the anchor tokens "save this sentence 1" (the last line of the marking key and the paragraph number).
+        The anchor holds in 56 of 56 lessons of Quest 5, Quest 6.1, Quest 6.2 and Adventure 7.2 (the key starts 4 tokens after "save"). A caption, paragraph 2, a footer, or another page that holds the 12 tokens cannot satisfy the check.
+    N4: CRLF and lone CR are a line break before the hyphen join.
+    N2: the harness exits with the check code; the fixture record states that each value is the process exit of main.
+  Read-only P20 on the held books with the final tool: Quest 5 14 of 14 (exit 0), Quest 6.1 14 of 14 (exit 0), Quest 6.2 14 of 14 (exit 0); Adventure 7.2 14 of 14 (exit 0). No lesson of a held book repeats the 12 tokens later in the same lesson (no stop).
+  P17, P18, P19, P21 and V15 on the Adventure 7.2 inputs: byte-equal between the tool of d6e95ce4 and the final tool, and equal to the committed records.
+  Re-run of the Adventure 7.2 checks from the existing gate inputs (manifest, checks, v09, qr): checks run 21, failures 0, RESULT PASS; every stage exit 0. V15 re-run byte-equal to its record. Changed gate records: only the P8 head identifier and the manifest line of that head.
+  Delivered file unchanged: sha256 4fafce89c5a1c9461da5e672476eb79428d34e7163678f5e4760e053da8701cc, 242 pages, held. Held files unchanged: Quest 5 b2f2f26d, Quest 6.1 e477f55d, Quest 6.2 8f806a32, Adventure 7.1 80ef41bb.
+  N1 (zero lesson ranges returns success) stays on the debt register; not fixed.
