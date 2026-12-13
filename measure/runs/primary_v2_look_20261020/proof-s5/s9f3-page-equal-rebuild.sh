@@ -18,14 +18,14 @@
 # the gate folder of the book are deleted before the build, so a step that did not run is never read
 # as a pass.
 #
-# Usage: bash s9f3-page-equal-rebuild.sh <book>   with book in adventure-8.1 adventure-8.3 adventure-9.2
+# Usage: bash s9f3-page-equal-rebuild.sh <book>   with book in the table of proof-s5/s6lib.py
 set -uo pipefail
 RUNS=/home/daniebo/Desktop/Workbooks/measure/runs/primary_v2_look_20261020
 P=$RUNS/proof-s5
 REPO=/home/daniebo/Desktop/Workbooks
 TMP_CHROME=/home/daniebo/.cache/tmp
 heavy() { HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "$1"; }
-BOOK=${1:?usage: s9f3-page-equal-rebuild.sh adventure-8.1|adventure-8.3|adventure-9.2}
+BOOK=${1:?usage: s9f3-page-equal-rebuild.sh <book>   with book in the table of proof-s5/s6lib.py}
 FAILED=0
 step() { # <step name> <command...>: runs the command, prints its exit code, and counts a failure
   local name=$1; shift
@@ -36,14 +36,12 @@ step() { # <step name> <command...>: runs the command, prints its exit code, and
   return 0
 }
 
-case $BOOK in
-  adventure-8.1|adventure-8.3|adventure-9.2) ;;
-  *) echo "unknown book $BOOK"; exit 2;;
-esac
+# The file name of the held file comes from the book table, so a book of any series works.
+DELIV_NAME=$(S6_BOOK=$BOOK python3 -I -B -c "import sys; sys.path.insert(0, '$P'); import s6lib; print(s6lib.B['delivery'])") || { echo "unknown book $BOOK"; exit 2; }
 
 export S6_BOOK=$BOOK
 export S6_WORK=primary-v2-look/s9f3-$BOOK
-export S6_DELIV=primary-v2-look/s9f3-delivery/Primary-Advantage-$(echo "$BOOK" | sed 's/adventure-/Adventure-/')_PDFX-1a.pdf
+export S6_DELIV=primary-v2-look/s9f3-delivery/$DELIV_NAME
 export S6_GATES=s9f3-$BOOK-gates
 export S6_LOOK=$HOME/.cache/s9f3-$BOOK-look
 export S6_MANIFEST=s9f3-$BOOK-manifest.txt

@@ -19,18 +19,15 @@ REPO=/home/daniebo/Desktop/Workbooks
 PRINT_READY=$HOME/Desktop/print-ready
 TMP_CHROME=/home/daniebo/.cache/tmp
 heavy() { HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "$1"; }
-BOOK=${1:?usage: s9f3-deliver.sh adventure-8.1|adventure-8.3|adventure-9.2}
+BOOK=${1:?usage: s9f3-deliver.sh <book>   with book in the table of proof-s5/s6lib.py}
 FAILED=0
 step() { local name=$1; shift; "$@"; local rc=$?; echo "$name exit=$rc"; [ "$rc" = 0 ] || FAILED=$((FAILED + 1)); return 0; }
 
-case $BOOK in
-  adventure-8.1|adventure-8.3|adventure-9.2) ;;
-  *) echo "unknown book $BOOK"; exit 2;;
-esac
+# The file name of the held file comes from the book table, so a book of any series works.
+DELIV_NAME=$(S6_BOOK=$BOOK python3 -I -B -c "import sys; sys.path.insert(0, '$P'); import s6lib; print(s6lib.B['delivery'])") || { echo "unknown book $BOOK"; exit 2; }
 
-NAME=$(echo "$BOOK" | sed 's/adventure-/Adventure-/')
-HELD=$PRINT_READY/Primary-Advantage-${NAME}_PDFX-1a.pdf
-NEW=$PRINT_READY/primary-v2-look/s9f3-delivery/Primary-Advantage-${NAME}_PDFX-1a.pdf
+HELD=$PRINT_READY/$DELIV_NAME
+NEW=$PRINT_READY/primary-v2-look/s9f3-delivery/$DELIV_NAME
 SUPER=$PRINT_READY/primary-v2-look/s9f3-superseded
 
 echo "== $BOOK: the delivery of the round 3 build ($(date +%H:%M:%S))"
@@ -47,7 +44,7 @@ if [ "$OLD_DIGEST" = "$NEW_DIGEST" ]; then
   echo "the two files hold the same bytes: the held file is already the file of the round"
 else
   mkdir -p "$SUPER"
-  cp -p "$HELD" "$SUPER/Primary-Advantage-${NAME}_PDFX-1a.round2.pdf"
+  cp -p "$HELD" "$SUPER/${DELIV_NAME%.pdf}.round2.pdf"
   cp -p "$NEW" "$HELD"
   NOW_DIGEST=$(sha256sum "$HELD" | cut -d' ' -f1)
   echo "the held file is replaced: the digest is now $NOW_DIGEST"

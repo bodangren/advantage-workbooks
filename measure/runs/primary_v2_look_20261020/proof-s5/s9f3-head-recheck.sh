@@ -13,11 +13,9 @@
 set -uo pipefail
 RUNS=/home/daniebo/Desktop/Workbooks/measure/runs/primary_v2_look_20261020
 P=$RUNS/proof-s5
-BOOK=${1:?usage: s9f3-head-recheck.sh adventure-8.1|adventure-8.3|adventure-9.2}
-case $BOOK in
-  adventure-8.1|adventure-8.3|adventure-9.2) ;;
-  *) echo "unknown book $BOOK"; exit 2;;
-esac
+BOOK=${1:?usage: s9f3-head-recheck.sh <book>   with book in the table of proof-s5/s6lib.py}
+# The book must be in the table of proof-s5/s6lib.py, because the gate folder follows its name.
+S6_BOOK=$BOOK python3 -I -B -c "import sys; sys.path.insert(0, '$P'); import s6lib" || { echo "unknown book $BOOK"; exit 2; }
 DELIV_WORK=$HOME/Desktop/print-ready/primary-v2-look/s9f3-$BOOK
 VERIFY_WORK=$HOME/Desktop/print-ready/primary-v2-look/s9f3-verify-$BOOK
 G=$RUNS/s9f3-$BOOK-gates
