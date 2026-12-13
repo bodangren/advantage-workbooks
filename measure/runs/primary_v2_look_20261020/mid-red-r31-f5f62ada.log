@@ -1,0 +1,146 @@
+# Mid Red, run 10910: the repair of row R31 (track primary_v2_look_20261020)
+
+Role: Red (tests only). This is a retry of task S9.F4. The role has one job: row R31 of
+dashboard/__tests__/quest-5-fix-r1.test.ts must follow the score box of few items.
+
+## Role data
+
+- run_id: 10910
+- role: red
+- track: primary_v2_look_20261020
+- phase: Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50)
+- task: S9.F4
+- role_base_sha: f5f62ada2c2c7a0e69e10035370667a13b00935c
+- phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+- fix3_base_sha: 5b34a77222c84aec8b553869f7095ab28d6a91b3
+- Green product commit: f32514b1b99f189c485403440a0f8e8c6d7c3d6e
+
+## The problem
+
+Row R31 rendered the five chibi-quest cases and compared a normalised digest with the pinned
+digests CHIBI_OLD_RENDER_SHA (the render at d23171ba, before S6 fix round 1). The normaliser
+fixedScoreTotal rewrote the score total and the three rating bands to the old "/ 5" scale.
+
+Green fixed finding R-A1. The chibi score box now follows the scored items:
+
+- SPARSE (0 scored items) prints no score box: no MY SCORE, no total, no bands, no "/ 0".
+- ABSENT and LEGACY (1 scored item each) print "/ 1", "Excellent (1/1)", and
+  "Review needed (0 or less)". They print no Good band.
+- FULL and FULL-strip (3 scored items each) print "/ 3", "Excellent (3/3)", "Good (2/3)",
+  and "Review needed (1 or less)".
+
+The old normaliser could not rebuild the old bytes from that output. The row failed on
+SPARSE/chibi-quest with expected e74b3632... received a2b651ed...
+
+## What row R31 does now
+
+The row keeps its original purpose: it proves that the S6 fix round 1 changes (the keep
+container and the preface) left every other byte of the 5 chibi renders equal to the render
+before the fix. The row uses the first form of the brief: it normalises both sides in one way.
+
+1. It checks the current score box of each case: box count, total, and the exact rating bands
+   (table SCORE_BOX_EXPECTED). SPARSE must print no box at all. ABSENT and LEGACY must print
+   the two bands. FULL and FULL-strip must print the three bands.
+2. It reads the current score box back to the score box of the base (OLD_SCORE_BOX: the fixed
+   5 scale and the three bands). It replaces the block for the four cases that print it. For
+   SPARSE it puts the block back at the empty question grid of its section (the one anchor
+   `<div class="practice-grid"></div></section>`).
+3. It removes the two S6 changes (KEEP_OPEN and SPLIT_SEQUENCE), then it hashes the text and
+   compares it with the same pinned digest as before.
+
+The pins did not change. The pin now covers every byte of the render outside the score box:
+a byte that moves outside the box changes the digest. The current score box is pinned by
+dashboard/__tests__/chibi-quest-score-box.test.ts (rows R37 to R43).
+
+## Commands and exit codes
+
+All heavy commands ran through
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh with
+TMPDIR=/home/daniebo/.cache/tmp, HEAVY_MIN_AVAIL_MB=1500, and HEAVY_PREFLIGHT_WAIT_S=5400.
+
+| # | Command (in dashboard/) | Result |
+|---|---|---|
+| 1 | `MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a npx vitest run __tests__/quest-5-fix-r1.test.ts` | exit 0; 12 passed |
+| 2 | `npx vitest run __tests__/chibi-quest-score-box.test.ts` | exit 0; 25 passed |
+| 3 | `npx vitest run __tests__/chibi-quest-step3-group.test.ts` | exit 0; 13 passed |
+| 4 | `npx vitest run __tests__/s9-kit-guard.test.ts` | exit 0; 4 passed |
+| 5 | `MEASURE_PHASE_BASE_SHA=eec618ea... npx vitest run __tests__/quest-6.1-project.test.ts` | exit 0; 16 passed |
+| 6 | `npx eslint __tests__/quest-5-fix-r1.test.ts` | exit 0 |
+| 7 | `npx tsc --noEmit` | exit 0 |
+
+Commands 1 to 5 also ran with CI=true.
+
+## Scratch proof outside the repository
+
+Scratch worktree: /tmp/claude-1001/-home-daniebo-Desktop-Workbooks/02117062-4fc6-406a-a8b2-d2afb8cd0c55/scratchpad/wt-r31
+A sparse checkout at f5f62ada. dashboard/node_modules is a symlink to the real one.
+
+| Case | Tree | Command | Result |
+|---|---|---|---|
+| OLD row against the new product | wt-r31 at f5f62ada, old test file | whole file, MEASURE_PHASE_BASE_SHA=eec618ea | exit 1; 1 failed (R31), 11 passed. This is the Red evidence for the repair. |
+| NEW row against the correct build | wt-r31, new test file (sha256 6cd102ea98...) | whole file, same env | exit 0; 12 passed |
+| Mutant A: one stray space in the hero row | wt-r31, new row | `-t R31` | exit 1; R31 failed. The edit: `<div class="chibi-hero-row">` became `<div class="chibi-hero-row ">`. The digest of FULL/chibi-quest outside the score box changed from 4d0b662e... to 95abda2e... |
+| Mutant B: the score box prints for 0 items | wt-r31, new row | `-t R31` | exit 1; R31 failed on `SPARSE/chibi-quest score box count: expected 1 to be +0`. The edit: `score_show: !chibiQuest || scoreTotal > 0` became `score_show: true`. |
+
+The normaliser ignores whitespace by design: one run of whitespace becomes one space, and a
+space that touches `<` or `>` goes. Mutant A puts the stray space inside the hero row tag,
+where the normaliser keeps it. A space in plain text would not change the bytes that the row
+pins.
+
+After each mutant the tree was restored with `git checkout --`. The product in wt-r31 is
+clean; only the new test file is modified there.
+
+## The log name and row R34
+
+Row R34 of dashboard/__tests__/chibi-quest-step3-group.test.ts reads every
+`measure/runs/primary_v2_look_20261020/mid-red-s9f4-*.log` and requires at least one. It does
+not require exactly one. The committed Red log of the earlier retry,
+mid-red-s9f4-69f2de69.log, satisfies it. This log is named mid-red-r31-f5f62ada.log so the
+glob does not match it. The file still reports its own Thai count below.
+
+## Thai count
+
+- This log: 0 characters in U+0E00 to U+0E7F.
+- dashboard/__tests__/quest-5-fix-r1.test.ts: 0 characters in U+0E00 to U+0E7F.
+- No file under content/primary/ or primary/ was read. The fixtures are English and synthetic.
+
+## Files changed
+
+- dashboard/__tests__/quest-5-fix-r1.test.ts (row R31 and its helpers: OLD_SCORE_BOX,
+  SCORE_BOX_EXPECTED, oldScoreBoxText; fixedScoreTotal removed).
+- This log.
+
+No plan marker was flipped. No production file, template, kit file, hash fixture, or proof
+tool was changed.
+
+MEASURE_AGENT_RESULT
+role: red
+run_id: 10910
+track: primary_v2_look_20261020
+phase: Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50)
+task: S9.F4
+role_base_sha: f5f62ada2c2c7a0e69e10035370667a13b00935c
+phase_base_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+fix3_base_sha: 5b34a77222c84aec8b553869f7095ab28d6a91b3
+baseline_sha: eec618ea9815510b2e292f2e5f3117a0301cc20a
+red_kind: repair
+head_before: f5f62ada2c2c7a0e69e10035370667a13b00935c
+commits: 88057022d92246ec2b02dca6b22d29633f7c3e27 (row R31); the log commit is reported in the final reply
+tests:
+  quest-5-fix-r1: exit 0, 12 passed
+  chibi-quest-score-box: exit 0, 25 passed
+  chibi-quest-step3-group: exit 0, 13 passed
+  s9-kit-guard: exit 0, 4 passed
+  quest-6.1-project (MEASURE_PHASE_BASE_SHA=eec618ea): exit 0, 16 passed
+  eslint: exit 0
+  tsc: exit 0
+files:
+  dashboard/__tests__/quest-5-fix-r1.test.ts
+  measure/runs/primary_v2_look_20261020/mid-red-r31-f5f62ada.log
+red_evidence: old row at f5f62ada against the new product, scratch wt-r31: exit 1, 1 failed (R31), 11 passed
+mutants:
+  A stray space in the hero row: R31 failed (exit 1)
+  B score box for 0 items: R31 failed (exit 1)
+thai_count: 0
+remaining_failures: none in the five test files and the two checks above. The repair round has no mid-red role gate: the row is green on the current product, as the orchestrator ordered.
+status: done
