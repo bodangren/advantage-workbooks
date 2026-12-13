@@ -4,6 +4,10 @@ It compares the page images of two look folders by their SHA-256 digests. It pri
 counts, the number of equal pages, the changed pages and the pages that one folder lacks. It
 writes the two digests of every page into a TSV file. It prints digests only, never text.
 
+The exit code is 0 only when both folders hold at least one page image, the same page names, and the
+same digests for every page. An empty folder, a different count, a missing page, or a changed page
+gives exit 1.
+
 Usage: python3 -I -B s9-compare-look.py <old-look-dir> <new-look-dir> [out.tsv]
 """
 
@@ -16,6 +20,8 @@ def digests(folder):
     """The SHA-256 of every page image of a look folder, by file name."""
     pages = os.path.join(folder, 'pages')
     out = {}
+    if not os.path.isdir(pages):
+        return out
     for name in sorted(os.listdir(pages)):
         if not name.endswith('.png'):
             continue
@@ -47,7 +53,20 @@ def main(argv):
                 a, b = old.get(name, ''), new.get(name, '')
                 handle.write(f'{name}\t{a}\t{b}\t{a == b and a != ""}\n')
         print(argv[3])
-    return 0
+    failures = []
+    if not old:
+        failures.append('the old look folder holds no page image')
+    if not new:
+        failures.append('the new look folder holds no page image')
+    if len(old) != len(new):
+        failures.append(f'the page counts differ ({len(old)} and {len(new)})')
+    if only_old or only_new:
+        failures.append(f'pages missing in one folder (only old {len(only_old)}, only new {len(only_new)})')
+    if changed:
+        failures.append(f'{len(changed)} pages have a different digest')
+    for failure in failures:
+        print(f'FAIL {failure}')
+    return 1 if failures else 0
 
 
 if __name__ == '__main__':

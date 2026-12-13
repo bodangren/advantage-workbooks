@@ -74,7 +74,12 @@ export TMPDIR=/tmp
 cd /home/daniebo/Desktop/Workbooks/dashboard
 D=$B_F/lessons
 rc=0; ok=0; cmds=0
-for f in $(ls $D/*/*.pdf | grep -v -- '-pdfx1a.pdf$'); do
+# The gate needs exactly the lesson files of the book: B_LESSONS source files, 2 commands each.
+files=$(ls $D/*/*.pdf 2>/dev/null | grep -v -- '-pdfx1a.pdf$')
+nfiles=$(printf '%s' "$files" | grep -c .)
+echo "source lesson files $nfiles (required $B_LESSONS)"
+if [ "$nfiles" != "$B_LESSONS" ]; then echo "FAIL the source lesson file count is $nfiles, not $B_LESSONS"; rc=1; fi
+for f in $files; do
   out="${f%.pdf}-pdfx1a.pdf"
   npx tsx scripts/print/make-pdfx.ts "$f" --out "$out" --keep-fonts > /tmp/$B_TAG-v07-c.txt 2>&1; c1=$?; cmds=$((cmds+1))
   npx tsx scripts/print/make-pdfx.ts "$out" --check > /tmp/$B_TAG-v07-k.txt 2>&1; c2=$?; cmds=$((cmds+1))
@@ -82,11 +87,12 @@ for f in $(ls $D/*/*.pdf | grep -v -- '-pdfx1a.pdf$'); do
   echo "$(basename "$f") convert_exit=$c1 check_exit=$c2 all_checks_pass_lines=$pass"
   if [ $c1 -ne 0 ] || [ $c2 -ne 0 ] || [ "$pass" != 1 ]; then rc=1; grep FAIL /tmp/$B_TAG-v07-c.txt /tmp/$B_TAG-v07-k.txt; else ok=$((ok+2)); fi
 done
-echo "commands $cmds, passed $ok"
+echo "commands $cmds, passed $ok (required $((2 * B_LESSONS)) and $((2 * B_LESSONS)))"
+if [ "$cmds" != "$((2 * B_LESSONS))" ] || [ "$ok" != "$((2 * B_LESSONS))" ]; then echo "FAIL the commands ($cmds) or the passes ($ok) are not $((2 * B_LESSONS))"; rc=1; fi
 rm -f /tmp/$B_TAG-v07-c.txt /tmp/$B_TAG-v07-k.txt
 exit $rc
 EOS
-      stage v07 "export B_TAG=$B_TAG B_F=$B_F; bash /home/daniebo/.cache/tmp/$B_TAG-v07.sh" || exit 1;;
+      stage v07 "export B_TAG=$B_TAG B_F=$B_F B_LESSONS=$B_LESSONS; bash /home/daniebo/.cache/tmp/$B_TAG-v07.sh" || exit 1;;
   esac
 done
 echo "$(date +%H:%M:%S) PIPELINE_DONE"

@@ -22,12 +22,26 @@ FOOTER = re.compile(r'^\s*Page\s+\d+\s*$')
 
 
 def page_texts(pdf):
-    """The text of every page of a PDF, as one list (page 1 is index 0)."""
-    out = subprocess.run(['pdftotext', pdf, '-'], capture_output=True, text=True).stdout
-    pages = out.split('\f')
-    if pages and not pages[-1].strip():
+    """The text of every page of a PDF as a list (page 1 is index 0), or a failure text.
+
+    Returns (pages, error). The page count must equal the page count of pdfinfo, so that a blank
+    last page is kept and a lost page is seen.
+    """
+    if not os.path.isfile(pdf) or not os.access(pdf, os.R_OK):
+        return None, f'the path is not a readable file: {pdf}'
+    info = subprocess.run(['pdfinfo', pdf], capture_output=True, text=True)
+    match = re.search(r'Pages:\s+(\d+)', info.stdout)
+    if info.returncode != 0 or not match:
+        return None, f'pdfinfo failed (exit {info.returncode}) for {pdf}'
+    run = subprocess.run(['pdftotext', pdf, '-'], capture_output=True, text=True)
+    if run.returncode != 0:
+        return None, f'pdftotext failed (exit {run.returncode}) for {pdf}'
+    pages = run.stdout.split('\f')
+    if pages and pages[-1] == '':
         pages.pop()
-    return pages
+    if len(pages) != int(match.group(1)):
+        return None, f'the text pages ({len(pages)}) differ from the page count ({match.group(1)}) of {pdf}'
+    return pages, ''
 
 
 def clean(text):
@@ -51,27 +65,45 @@ def digest(text):
 
 
 def main(argv):
-    """Compares the two books and prints the result."""
+    """Compares the two books and prints the result; exit 1 when there is no valid result."""
     if len(argv) < 2:
         print('usage: s9-fix2-toc-text.py <new-book.pdf> <round-1-copy.pdf>', file=sys.stderr)
         return 2
     new_path, old_path = argv[0], argv[1]
-    new_raw, old_raw = page_texts(new_path), page_texts(old_path)
+    new_raw, error = page_texts(new_path)
+    if error:
+        print(f'FAIL new book: {error}')
+        return 1
+    old_raw, error = page_texts(old_path)
+    if error:
+        print(f'FAIL round 1 copy: {error}')
+        return 1
     new = [clean(text) for text in new_raw]
     old = [clean(text) for text in old_raw]
     tracker = tracker_page(new_raw)
     tracker_old = tracker_page(old_raw)
-    compared = 0
-    differing = []
-    if tracker:
-        for page in range(tracker, len(new) + 1):
-            if page - 1 > len(old):
-                break
-            compared += 1
-            if new[page - 1] != old[page - 2]:
-                differing.append(page)
     print(f'new book {os.path.basename(new_path)}: pages {len(new)}, tracker_page {tracker}')
     print(f'round 1 copy {os.path.basename(old_path)}: pages {len(old)}, tracker_page {tracker_old}')
+    if not tracker:
+        print('FAIL the new book has no tracker page')
+        return 1
+    if not tracker_old:
+        print('FAIL the round 1 copy has no tracker page')
+        return 1
+    if tracker != tracker_old + 1:
+        print(f'FAIL the new tracker page {tracker} is not one page after the round 1 tracker page {tracker_old}')
+        return 1
+    length_new, length_old = len(new) - tracker, len(old) - tracker_old
+    if length_new != length_old:
+        print(f'FAIL the part from the tracker on has {length_new} pages after the tracker in the new book and {length_old} in the round 1 copy')
+        return 1
+    compared = 0
+    differing = []
+    for i in range(length_new + 1):
+        page = tracker + i
+        compared += 1
+        if new[page - 1] != old[page - 2]:
+            differing.append(page)
     print(f'compared pages {compared}, differing pages {len(differing)}')
     print('differing page numbers: ' + (', '.join(map(str, differing)) if differing else 'none'))
     for page in differing[:5]:

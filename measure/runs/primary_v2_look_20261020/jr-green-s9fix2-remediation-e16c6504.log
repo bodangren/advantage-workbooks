@@ -1,0 +1,106 @@
+Green B | primary_v2_look_20261020 | Phase S9 | fix round 2 | task S9.F2.3 | run_id 10786
+Remediation of Review A (review-a-s9fix2-f80e8c3e): findings F1, F2, F3, F6.
+role_base_sha: e16c6504712e06aa8d35e2b43bf3dab0341ecb3b
+Route: claude-agent/sonnet#high. Red family: minimax. No coder subagent. No book was built.
+Product files, test files, helpers and the print kit: unchanged.
+
+== Files changed (all under measure/runs/primary_v2_look_20261020/proof-s5/)
+1. s9-fix2-toc-text.py (F1)
+   - A missing or unreadable PDF path prints the path and exits 1 (new book and round 1 copy).
+   - pdfinfo and pdftotext must exit 0, and the text page count must equal the pdfinfo page count.
+   - A book without a tracker page exits 1 and names the book. The tracker is the page whose first
+     non-empty line is "My Reading Journey".
+   - The new tracker must be exactly one page after the round 1 tracker.
+   - pages(new) - tracker(new) must equal pages(old) - tracker(old).
+   - The loop compares every page of the part (page tracker(new)+i with page tracker(new)-1+i), with
+     no early stop. The compared text is the whole normalized page (Thai dropped, Page N line dropped,
+     white space collapsed). It prints counts, page numbers and digests only.
+2. s6-checks-run.sh (F2)
+   - Every stage exit code is counted (manifest, checks not P16, P16, assemble, v09, qr).
+   - Exit 1 when any stage failed, exit 0 only when all passed. The last printed line is
+     "failed stages <n>".
+   - Before the checks stage the script deletes run-P*.txt, check-P*-s6.txt and checks-s6.txt of the
+     gate folder. Note: the assembly reads check-P<n>-s6.txt (not run-P<n>.txt), so deleting only the
+     two files that the brief names would leave the stale record that the assembly reads. The
+     check-P*-s6.txt files are added to the deletion for that reason.
+   - Order, stage names, gate folder, heavy wrapper and TMPDIR rules unchanged.
+3. s9-fix2-rebuild.sh (F2)
+   - A step() helper counts the exit code of the html stage, pipeline, look inputs, the manifest and
+     checks run, v15, census, the V06 and V13 re-check, and v12. The script exits 1 when any step
+     failed and prints "failed steps <n>" last. The kit guard keeps its own exit 1.
+   - Before the build the script deletes the records of the book gate folder: run-P*.txt,
+     check-P*-s6.txt, checks-s6.txt, html.txt, html.exit, v*.txt, v*.exit, manifest.txt, assemble.txt,
+     checks-wrapper-1.txt. Other files (for example first-run-mutant) stay.
+   - Kit guard, kit blob check, the table of three books, held files of Quest 6.1 and Quest 5 and the
+     heavy wrapper rules unchanged.
+4. s6-v06-v13-recheck.py (F3)
+   - The expected set is the manifest lines "lessonpdf <name> <digest>". The files on disk must be
+     exactly those names (no missing, no extra, no repeated name), with equal digests, and the manifest
+     must hold LESSON_COUNT (14) lines.
+   - Every lesson file must be A4 (595.28 x 841.89 pts, 1 pt tolerance per side) and must have its
+     -pdfx1a.pdf counterpart. The checks of today stay (no Type 3, all faces embedded, Answer Key on
+     the last page). The V13 digest check stays; a missing delivered file is a failure.
+5. s6-pipeline.sh (F3, stage v07)
+   - Requires exactly B_LESSONS (14) source lesson files (zero is a failure) and exactly 28 commands and
+     28 passes. A count below 28 is a failure. v07.exit still holds the real exit code.
+6. s9-compare-look.py (F6)
+   - Exit 1 when a look folder holds no page image, the counts differ, a page is missing in one folder,
+     or a page digest differs. Exit 0 only when the same pages hold the same digests. The printed
+     counts are the same as before, plus FAIL lines.
+
+== Fixtures (scratch copies under /home/daniebo/.cache/tmp/s9f2r/; no repository file and no delivery
+   file was changed by a fixture; "old" is the committed script of HEAD e16c6504)
+Fixture | old exit | new exit | proof line (new)
+F1a new PDF path missing | 0 | 1 | FAIL new book: the path is not a readable file: /nonexistent/new.pdf
+F1b round 1 path missing | 0 | 1 | FAIL round 1 copy: the path is not a readable file: /nonexistent/old.pdf
+F1c PDF with no tracker (pages 1 to 3 of the new book) | 0 | 1 | FAIL the new book has no tracker page
+F1d round 1 copy has one page more (240 vs a 240-page new book) | 0 | 1 | FAIL the part from the tracker on has 236 pages after the tracker in the new book and 237 in the round 1 copy
+F1e one page of the compared part changed | 1 | 1 | differing page numbers: 100
+F1f control, synthetic equal pair (round 1 copy plus one page before the tracker) | 0 | 0 | compared pages 237, differing pages 0
+F2a s6-checks-run.sh, mocked check P5 exits 1 | 0 | 1 | P5: exit 1; failed stages 2
+F2b s6-checks-run.sh, mocked assembly exits 1 | 0 | 1 | assemble exit=1; failed stages 1
+F2c s9-fix2-rebuild.sh, pipeline stage exits 1 | 0 | 1 | pipeline exit=1; failed steps 1
+F2c2 s9-fix2-rebuild.sh, the V06 and V13 step exits 1 | 0 | 1 | v06 and v13 exit=1; failed steps 1
+F2d stale run-P7.txt and check-P7-s6.txt, no P7 run | 0 | 1 | P7: exit MISSING (the check did not run); failed stages 1
+F2 control, all stages pass (checks and rebuild) | 0 | 0 | failed stages 0; failed steps 0
+F2 stale records of the rebuild gate folder | 5 left | 0 left | the 5 pre-made stale files are deleted
+F3a recheck with no lesson file | 0 | 1 | manifest lessonpdf lines 14, lesson files 0; 14 FAIL missing lines
+F3b recheck with 13 lesson files | 0 | 1 | FAIL missing lesson file ...Lesson-14-A-Stamp-for-Aunt-Sue.pdf
+F3c recheck, lesson 03 on letter paper (manifest digest updated) | 0 | 1 | size 612 x 792 pts; a4 0
+F3d V07 stage with 0 lesson files | 0 | 1 | FAIL the source lesson file count is 0, not 14; FAIL the commands (0) or the passes (0) are not 28
+F3 control: the real 14 files and the real manifest | 0 | 0 | lesson files 14, pdfx1a counterparts 14; failures 0
+F3e control: V07 stage with the 14 real source files in a scratch folder | n/a | 0 | commands 28, passed 28 (required 28 and 28); v07.exit 0
+F6a compare-look, empty look folder | 0 | 1 | FAIL the new look folder holds no page image
+F6b compare-look, one changed page image | 0 | 1 | FAIL 1 pages have a different digest
+F6 control, equal folders | 0 | 0 | old pages 3, new pages 3, equal 3, changed 0
+
+== Real pair note (F1g, not a fixture of the brief) : NEEDS THE ORCHESTRATOR
+The brief says the valid result of the gate on the real build is 240 pages, tracker on page 4, 239
+pages with tracker on page 3, 237 compared, 0 differing. The held book of today
+(print-ready/primary-v2-look/s9-quest-6.2/quest-6.2-a1.pdf, written 08:03) gives, with the OLD tool and
+with the NEW tool alike: 240 pages, tracker page 4, 239 pages with tracker page 3, compared 237,
+differing 2 (pages 61 and 92). The differences are word order inside the "MATCH THE WORDS" tables as
+pdftotext reads them (the item word and its letter swap order), not changed words. The new tool did
+not create this result: the old tool reports the same two pages. Because F1f used a synthetic equal
+pair, the F1f control proves the exit 0 path (237 compared, 0 differing). The gate F2-G7 on the real
+rebuilt book must be judged by the orchestrator after the rebuild.
+
+== Held delivery files (read only; no build, no write)
+Quest 6.2  manifest 87fe8779d0b93e6e734b0745fcad539f50b7b66c47ca85004bfc1b5d3735d515  file equal: yes
+Quest 6.1  manifest e477f55d3c836acac1dbe8c41d4ef9216e41645d1a790a9e600db9a05e46a0fd  file equal: yes
+Quest 5    manifest b2f2f26dc9c5a4546ff7bbae0f36c88c449b64ff10df3ac76682fd7e991ebec0  file equal: yes
+(The Quest 6.2 manifest is the uncommitted working tree copy of the orchestrator; I did not stage it.)
+
+== Notes
+- s9-fix2-rebuild-wait.sh (not in scope, not changed) retries when the rebuild exits non-zero, up to its
+  tries argument (default 12). With the new exit codes a failed step now triggers a retry. Pass a low
+  tries value (for example 1) when a retry is not wanted.
+- Open nits, not fixed on purpose (the test file nits are outside this task):
+  F4  R11 rejected a plain unrelated title change but accepted a new title rule with a table of
+      contents comment (test file nit).
+  F5  R17 accepted .badge-other and flex-shrink: 0.5; check full selector and value boundaries
+      (test file nit).
+- F7 (test-strategy.md:1373 said 20 checks) is fixed by the orchestrator edit; committed by this role in
+  a separate small commit after a git diff check that only that line changed.
+
+== Thai characters in the six files and in this log: 0
