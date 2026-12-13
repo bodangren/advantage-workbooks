@@ -135,14 +135,9 @@ This file tracks all major tracks for the project. Each track has its own detail
 ## In Progress
 
 
-- [b] **Track: Primary injector: write lesson packages into the live and cutover Primary databases, and verify them (task C10).** *(Created: 2026-10-01)*
-  *Link: [./tracks/primary_injector_20261001/](./tracks/primary_injector_20261001/)*
-  *Status: levels 5 to 9 (550 packages) written to production primary_v2, verified, published and tags.json exported (level 9 published 2026-12-12, 88b4da0e); Phase 10 deletion script reviewed (round 3 PASS) and rehearsed on a fresh copy (Task 10.5); Task 10.6 done 2026-12-13: 41 old level 5 articles unpublished and 861 child rows deleted, one article with a lesson_progress row kept with its 21 rows, 0 student answer changes (Cloud SQL backup ids 1797119156660 and 1797119692702, Daniel's deletion Task cmU5X2FZd3RTby1uWXFUVw); final acceptance and closeout follow*
-  *E12 real write: no write (decision 2026-11-27); C10 verified 248 of 250*
-
 - [~] **Track: v2 workbook look: the Chibi Quest look of the new app and its step names for the Primary levels 5–9 books; Quest 5 printer file on hold, no date (strategy v1.18).** *(Created: 2026-10-20)*
   *Link: [./tracks/primary_v2_look_20261020/](./tracks/primary_v2_look_20261020/)*
-  *Status: Phase S6 (the Quest 5 printer file) closed 2026-12-13; the interior file is held with the cover print Task QW5LZGtvVFZGalFhVW5VSQ (no date); Phase S9 (the other 10 interiors) in progress, Quest 6.1 done and Quest 6.2 in fix round 2 (the table of contents: the Green kit commit d9a83b24 and its mutants are done, the Review A of both rounds returned FAIL on three proof tools, the Green B remediation of that report runs now, then the rebuild of the three books and the look judge); Adventure 7.1 Red is done; the Quest 6.2 Thai lines page waits for the PM Drive upload; S7 waits for the monorepo session through the PM*
+  *Status: Phase S6 (the Quest 5 printer file) closed 2026-12-13; the interior file is held with the cover print Task QW5LZGtvVFZGalFhVW5VSQ (no date); Phase S9 (the other 10 interiors) in progress, Quest 6.1 done and Quest 6.2 in fix round 2 (the table of contents: the Green kit commit d9a83b24, the Review A of both rounds returned FAIL on three proof tools, the Green B remediation landed as b43c9e29, the rebuild of the three books reads checks run 21 failures 0 on each, the Quest 6.2 look judge runs now and the kit commits went to the PM); Adventure 7.1 Red is done and its Green role runs now; the Quest 6.2 Thai lines page waits for the PM Drive upload; S7 waits for the monorepo session through the PM*
 
 - [~] **Track: Science Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-05)* *(Reopened: 2026-12-07)*
   *Link: [./tracks/science_p3_book1_lessons_2_14_20261205/](./tracks/science_p3_book1_lessons_2_14_20261205/)*
@@ -201,6 +196,11 @@ This file tracks all major tracks for the project. Each track has its own detail
   *No strategy line names a dashboard restyle. Reopen on a PM request.*
 
 ## Archived Tracks
+
+- [x] **Track: Primary injector: write lesson packages into the live and cutover Primary databases, and verify them (task C10).** *(Completed: 2026-12-13)*
+  *Link: [./archive/primary_injector_20261001/](./archive/primary_injector_20261001/)*
+  *Primary injector: write lesson packages into the live and cutover Primary databases, and verify them (task C10). The track built the legacy injector, the verify script, the new-database write, the publish step, the tags export and the Phase 10 deletion script. It wrote the 550 level 5 to 9 packages to production primary_v2, verified and published them. On 2026-12-13 it unpublished 41 old level 5 articles and deleted their 861 child rows.*
+  *Note: Final acceptance PASS at e16c6504 (final-acceptance-e16c6504.json; status pass, 0 blocking findings) under the exception record pm-exception-phases-1-4-20261213.md for Phases 1 to 4 and Phase 10 (orchestrator default 2026-12-13, reversible by the PM). The plan holds 82 completed task lines with commit SHA evidence and no open task. Task 10.6 ran on 2026-12-13: 41 old level 5 articles unpublished, 861 child rows deleted, one article with a lesson_progress row kept with its 21 rows, 0 student answer changes (Cloud SQL backup ids 1797119156660 and 1797119692702; Daniel's deletion Task cmU5X2FZd3RTby1uWXFUVw). E12 stays unwritten (decision 2026-11-27). The full suite at e16c6504 held 21 failures, all in files of other tracks.*
 
 - [x] **Track: Book covers from data: a cover kit from the Canva SVGs, front and back templates, web PNGs and PDF/X-1a print files.** *(Completed: 2026-12-12)*
   *Link: [./archive/book_covers_20261007/](./archive/book_covers_20261007/)*
