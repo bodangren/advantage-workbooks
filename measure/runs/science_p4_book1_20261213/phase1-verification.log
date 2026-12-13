@@ -1,0 +1,523 @@
+# Verification log: Phase 1 of the Science P4 Book 1 card (the base, the audit scripts, the P4 snapshot and the indicator order)
+
+track: science_p4_book1_20261213
+phase: Phase 1: The base, the audit scripts, the P4 snapshot and the indicator order [phase_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462]
+task: Measure - User Manual Verification Phase 1
+role: green (verification, Route: Claude)
+run_id: 11008
+route: claude-agent/sonnet#high
+role_base_sha: b8c62c4edd0b0ce4abbf9efa82c6cd36456a1845
+phase_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+no_product_file_edited: yes (no product file, test or audit script of the card was edited)
+log_holds: labels, counts, hashes and paths only (no id, no lesson text, no Thai)
+
+## A. The base and the project gates
+
+base_head: 54c507be1d09ec31aadf4415d8353211a08b3462
+phase_base_sha_equals_base_head: yes
+heading_commit: 67b4f8378ff1ed1f6c477fe48e414056af72a2d6
+heading_commit_parent_equals_phase_base: yes
+full_run_sha: 67b4f8378ff1ed1f6c477fe48e414056af72a2d6
+dashboard_files_changed_since_full_run: 0
+tests_exit: 0
+tests_total: 5145
+test_files_total: 289
+tests_failed_files: 0
+tests_cited_run: yes (the full suite of the Phase 1 base log, cited by sha; the diff of dashboard since that run is empty)
+tests_independent_confirmation: yes (the second green role of the base log ran the same suite, exit 0)
+tsc_exit: 0
+tsc_fresh_run: yes (one npx tsc --noEmit run in one heavy-run wrapper at HEAD, exit 0, no output)
+lint_fresh_run_exit: 1
+lint_problems_total: 6
+lint_base_problems_total: 6
+lint_list_equals_base: yes
+lint_new_problems: 0
+lint_base_shrunk: 0
+lint_base_list_source: phase1-base.log as corrected by the second green role (the page.tsx line names the rule of the unused directive)
+lint_problem: __tests__/plan-level-bank-5-9.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: __tests__/quest-cover-template.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: app/review/sheet/[book]/page.tsx @next/next/no-img-element warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-empty-object-type error
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-explicit-any error
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-unused-vars warning
+project_gates_in_heavy_run_wrapper: yes (lint and tsc together, one wrapper, no nesting)
+
+## B. The guard script and the script pins
+
+guards_script: ~/.cache/sci-g4-audit/guards.sh (outside the repository)
+guards_controls_script: ~/.cache/sci-g4-audit/guards_controls.sh (sources the same guards.sh)
+guard_functions: guard_thai_grep guard_thai_grep_control guard_thai_handoff guard_thai_handoff_control guard_release_leak guard_release_leak_control guard_no_code_change guard_schema_diff guard_exception guard_record_commit_scope guard_exception_test_id_scan guard_hygiene guard_memory_limits guard_verify_labels
+guard_modes: head (default, real runs) and cached (GUARD_MODE=cached: the flag goes right after git grep, HEAD is dropped)
+script_pin: language_audit.py 840c80a6fa6e3ab192a6a69e10fedac3bcb24f88a01c8e9468d66df288a6e315
+script_pin: duplicate_audit.py 988c9f9ee83f42509e9d3488e4ac015653d02a09d1f27540b77d3f49b9ed37c5
+script_pin: shape_audit.py c99fca2d667a011d9c444836b5555e309ea6462d82a73eff9d9ddf9cfc67dbdb
+script_pin: log_copy_scan.py e02625b60f291779437b5beabc18b28667f89c175baef7cb9eec8a745c7ccf07
+script_pin: make_controls.py 517591c3093140da95c92b7d63a451945ff2e8e696ad0c61f87b858c68311cf1
+script_pin: guards.sh 665a06bb016471c0e9c45bf646a670e31347c63f87b299ee52b1a1e84527db79
+script_pin: guards_controls.sh 9f94ed019248a5573d6744b5a3abf67dd7a40284e63ea49d0fa1e0ee28561a46
+script_pins_equal_audit_log: yes
+script_pins_count: 7 (the first five equal the audit scripts log; guards.sh and guards_controls.sh are new here)
+script_pins_control_one_changed_byte_differs: yes
+
+## C. The guard controls (scratch git repositories outside this repository)
+
+## THAI_GREP
+control: thai_grep_control_primary_template expected_rc: 0 real_rc: 0 verdict: ok
+control: thai_grep_hit_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: thai_grep_clean_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: thai_grep_exit_128_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: thai_grep_cached_hit_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: thai_grep_cached_clean_passes expected_rc: 0 real_rc: 0 verdict: ok
+## THAI_GREP handoff part
+control: handoff_control_release_and_scratch expected_rc: 0 real_rc: 0 verdict: ok
+control: handoff_ascii_topics_only_before_lesson1 expected_rc: 0 real_rc: 0 verdict: ok
+control: handoff_empty_package_after_lesson1_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: handoff_missing_folder_exit_2_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: handoff_zero_files_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: handoff_thai_file_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: handoff_after_lesson1_ascii_passes expected_rc: 0 real_rc: 0 verdict: ok
+## RELEASE_LEAK_CHECK
+control: release_leak_control_archive_spec expected_rc: 0 real_rc: 0 verdict: ok
+control: release_leak_clause1_hit_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: release_leak_clean_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: release_leak_content_science_tracked_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: release_leak_node_id_in_track_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: release_leak_zero_track_files_not_applicable expected_rc: 2 real_rc: 2 verdict: ok
+control: release_leak_node_id_in_memory_scope_fails expected_rc: 1 real_rc: 1 verdict: ok
+## NO_CODE_CHANGE_GUARD
+control: ncc_empty_record_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: ncc_listed_commit_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: ncc_commit_outside_list_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: ncc_record_and_revert_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: ncc_not_ancestor_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: ncc_cached_staged_product_file_fails expected_rc: 1 real_rc: 1 verdict: ok
+## SCHEMA_DIFF_GUARD
+control: schema_edit_and_reversal_empty_record_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: schema_math_and_outside_commits_give_zero expected_rc: 0 real_rc: 0 verdict: ok
+control: schema_edit_and_reversal_recorded_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: schema_recorded_commit_changes_math_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: schema_marker_nostart expected_rc: 1 real_rc: 1 verdict: ok
+control: schema_marker_noend expected_rc: 1 real_rc: 1 verdict: ok
+control: schema_marker_twostart expected_rc: 1 real_rc: 1 verdict: ok
+control: schema_two_empty_blocks_fail expected_rc: 1 real_rc: 1 verdict: ok
+## EXCEPTION_GUARD
+control: exc_empty_record_fails_checks_1_and_2 expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_listed_commit_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: exc_second_unlisted_commit_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_recorded_commit_with_extra_path_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_bogus_sha_fails_1b expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_recorded_sha_without_product_file_fails_1b expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_three_sections_fail expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_section_without_base_sha_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_red_file_number_mismatch_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: exc_empty_record_no_commit_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: exc_recorded_and_reverted_subset_yes_equal_no expected_rc: 0 real_rc: 0 verdict: ok
+## RECORD_COMMIT_SCOPE
+control: rcs_red_with_two_files_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: rcs_red_with_red_file_only_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: rcs_green_outside_list_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: rcs_green_edits_red_file_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: rcs_record_commit_touching_product_file_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: rcs_green_with_listed_file_only_passes expected_rc: 0 real_rc: 0 verdict: ok
+## EXCEPTION_TEST_ID_SCAN
+control: tid_no_test_file_not_applicable expected_rc: 2 real_rc: 2 verdict: ok
+control: tid_grammar_ids_pass expected_rc: 0 real_rc: 0 verdict: ok
+control: tid_id_outside_grammar_fails_on_match_not_line expected_rc: 1 real_rc: 1 verdict: ok
+control: tid_cached_form_fails expected_rc: 1 real_rc: 1 verdict: ok
+## HYGIENE
+control: hygiene_only_task_path_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: hygiene_one_extra_staged_path_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: hygiene_dashboard_path_outside_phase_e_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: hygiene_handoff_path_fails expected_rc: 1 real_rc: 1 verdict: ok
+## MEMORY_LIMITS
+control: memory_50_lines_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: memory_51_lines_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: memory_node_id_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: memory_thai_fails expected_rc: 1 real_rc: 1 verdict: ok
+## VERIFY_LABELS
+control: verify_labels_complete_log_passes expected_rc: 0 real_rc: 0 verdict: ok
+control: verify_labels_one_label_removed_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: verify_labels_two_different_values_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: verify_labels_wrong_value_fails expected_rc: 1 real_rc: 1 verdict: ok
+control: verify_labels_same_value_twice_passes expected_rc: 0 real_rc: 0 verdict: ok
+guards_controls_run: 68
+guards_controls_ok: 68
+guards_controls_failed: none
+guards_controls_scratch_folder: ~/.cache/sci-g4-audit/controls/guard/ (outside the repository)
+
+### Mutant proof of the guard controls (a mutant copy of guards.sh sourced by the same controls)
+mutant: m1_thai_accepts_exit_128 controls_run: 68 controls_ok: 67 tripped: yes
+mutant: m2_schema_block_never_changed controls_run: 68 controls_ok: 66 tripped: yes
+mutant: m3_invalid_sha_not_counted controls_run: 68 controls_ok: 67 tripped: yes
+mutant: m4_red_scope_unchecked controls_run: 68 controls_ok: 67 tripped: yes
+mutant: m5_outside_record_always_zero controls_run: 68 controls_ok: 66 tripped: yes
+mutant: m6_memory_limit_51 controls_run: 68 controls_ok: 67 tripped: yes
+mutant: m7_hygiene_ignores_outside controls_run: 68 controls_ok: 67 tripped: yes
+mutant: m8_missing_label_ignored controls_run: 68 controls_ok: 67 tripped: yes
+mutant: m9_default_lesson1_flag_one_byte controls_run: 68 controls_ok: 68 tripped: no (a one-byte default change that no behavior control reads; the pin check of SCRIPT_PINS catches it)
+mutants_run: 9
+mutants_tripped_by_a_control: 8
+mutants_caught_by_pin_check: 9
+
+## D. The guards on the real repository at HEAD (from guards.sh)
+
+## THAI_GREP
+thai_grep_exit: 1
+thai_grep_output_lines: 0
+thai_grep_result: pass
+thai_grep_rc: 0
+thai_grep_control_count: 1
+thai_grep_control_result: pass
+thai_grep_control_rc: 0
+handoff_grep_exit: 1
+handoff_count_lines: 2
+handoff_files_total: 2
+handoff_files_package: 0
+handoff_files_topics: 2
+handoff_files_slots: 0
+handoff_thai_files_nonzero: 0
+handoff_files_expected_empty: yes (before lesson 1)
+handoff_thai_result: pass
+thai_handoff_rc: 0
+handoff_control_release_count: 417
+handoff_control_scratch_count: 1
+handoff_control_result: pass
+thai_handoff_control_rc: 0
+## RELEASE_LEAK_CHECK
+release_leak_clause1_exit: 1
+release_leak_clause1_output_lines: 0
+release_leak_content_tracked: 0
+track_files: 9
+release_leak_clause2_exit: 1
+release_leak_clause2_output_lines: 0
+release_leak_memory_scope_exit: 1
+release_leak_memory_scope_output_lines: 0
+release_leak_result: pass
+release_leak_rc: 0
+release_leak_control_th_primary: 10
+release_leak_control_sci_standard: 2
+release_leak_control_release_prefix: 3
+release_leak_control_node_id_regex: 6
+release_leak_control_result: pass
+release_leak_control_rc: 0
+## NO_CODE_CHANGE_GUARD
+science_files_changed: 0
+science_files_expected: 0
+science_files_outside_record: 0
+recorded_commits_not_ancestor: 0
+track_files: 9
+no_code_change_result: pass
+no_code_change_rc: 0
+## SCHEMA_DIFF_GUARD
+schema_commits_checked: 0
+schema_science_block_changed: 0
+schema_science_block_changed_not_in_record: 0
+schema_block_missing: no
+recorded_schema_commits_with_outside_change: 0
+schema_file_staged: 0
+schema_diff_result: pass
+schema_diff_rc: 0
+## EXCEPTION_GUARD
+commits_touching_product_not_in_record: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: yes
+schema_commits_checked: 0
+schema_science_block_changed: 0
+schema_science_block_changed_not_in_record: 0
+schema_block_missing: no
+recorded_schema_commits_with_outside_change: 0
+schema_file_staged: 0
+schema_diff_result: pass
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+sections_missing_base_sha: 0
+red_file_number_mismatch: 0
+exception_guard_result: pass
+exception_guard_rc: 0
+## RECORD_COMMIT_SCOPE
+record_commits_checked: 0
+record_commit_scope_violations: 0
+record_commit_scope_result: pass
+record_commit_scope_rc: 0
+## EXCEPTION_TEST_ID_SCAN
+exception_test_files: 0
+exception_test_ids_outside_grammar: not applicable
+exception_test_id_scan_result: not applicable
+exception_test_id_scan_rc: 2
+## MEMORY_LIMITS
+memory_lines_before_tech_debt: 50
+memory_lines_after_tech_debt: 50
+memory_room_left_tech_debt: 0
+memory_lines_before_lessons_learned: 50
+memory_lines_after_lessons_learned: 50
+memory_room_left_lessons_learned: 0
+memory_files_with_thai: 0
+memory_files_with_node_ids: 0
+memory_limits_result: pass
+memory_limits_rc: 0
+handoff_thai_part_note: the topics folder holds 2 files, so the total file count is above 0; the package and slots folders hold 0 files before lesson 1
+handoff_files_expected_empty_note: the rule of the THAI_GREP row requires files in package and slots only after the lesson 1 task (GUARD_LESSON1_DONE=yes then requires both above 0)
+exception_record_file: absent (an absent file is an empty record; Phase E has not opened)
+
+## E. The audit scripts, SENTINEL and CONTROL_FIDELITY
+
+controls_rerun: 110
+controls_rerun_ok: 109
+controls_rerun_mismatch: 1
+controls_rerun_language: 45 of 45 ok
+controls_rerun_duplicate: 12 of 12 ok
+controls_rerun_shape: 29 of 29 ok
+controls_rerun_logcopy: 23 of 24 ok
+controls_rerun_exit_0: 22
+controls_rerun_exit_1: 69
+controls_rerun_exit_2: 19
+controls_rerun_mismatch_ids: CS11a
+control_result: CL1 good script: language exit: 0 expected_exit: 0 nonpass_labels: none
+control_result: CD1 good script: duplicate exit: 0 expected_exit: 0 nonpass_labels: none
+control_result: CH1 good script: shape exit: 0 expected_exit: 0 nonpass_labels: packages_found=3
+control_result: CS1 good script: logcopy exit: 0 expected_exit: 0 nonpass_labels: none
+control_result: CL2 bad script: language exit: 1 expected_exit: 1 nonpass_labels: sentences_over_limit=1
+control_result: CD2 bad script: duplicate exit: 1 expected_exit: 1 nonpass_labels: duplicate_sentence_runs_4plus=1
+control_result: CH3 bad script: shape exit: 1 expected_exit: 1 nonpass_labels: hint_words_out_of_range=1
+control_result: CS4a bad script: logcopy exit: 1 expected_exit: 1 nonpass_labels: log_copy_whole_hits=1
+sentinel_count: 0
+sentinel_stub_control_count: 1
+controls_rerun_note: CS11a and CS11b share one control file that the generator rewrites between the two runs. A rerun of the manifest sees the rewritten state, so CS11a reads a mismatch there. CS11a on a scratch copy of the quoted state gives exit 1, log_copy_whole_hits 1, log_copy_oneword_field_hits 1.
+controls_rerun_cs11a_scratch_copy: exit 1 log_copy_whole_hits: 1 log_copy_oneword_field_hits: 1
+controls_rerun_effective: 110 of 110 reproduce (109 from the manifest, CS11a on the scratch copy)
+audit_log_controls_checker_clean: yes
+audit_log_checker_controls: 30
+audit_log_checker_gap_pass: 27
+audit_log_checker_covered_fail: 3
+audit_log_sentinel_count: 0
+controls_checker_clean: yes
+controls_checker_clean_note: copied from the audit scripts log; the 30 real PACKAGE_CHECK runs there put 27 gap controls in the pass class and 3 covered controls in the fail class
+log_copy_real_run_exit: 2
+log_copy_real_run_packages_empty: yes
+log_copy_scan: not_applicable (no package)
+sentinel_count: 0
+
+## F. The P4 snapshot (SNAPSHOT_P4)
+
+snapshot_write_exit: 0
+release_verify_exit: 0
+snapshot_sha256: 5d40120f4ae82a221d39735cb910fc2468300b55aeb7ee78dc1e6a97313f7d3b
+snapshot_equals_p3: yes
+snapshot_in_repository: no
+snapshot_bytes: 16533
+snapshot_sha256_recomputed: 5d40120f4ae82a221d39735cb910fc2468300b55aeb7ee78dc1e6a97313f7d3b
+p3_snapshot_sha256_recomputed: 5d40120f4ae82a221d39735cb910fc2468300b55aeb7ee78dc1e6a97313f7d3b
+snapshot_equals_p3_recomputed: yes
+snapshot_sha256_matches_snapshot_log: yes
+release_verify_rerun_exit: 0
+release_verify_rerun_labels: sha256: ok; ids: ok; label_check: ok; result: ok; nodes_release 116; nodes_snapshot 116
+snapshot_control_one_id_changed: verify exit 1; ids: differs; result: differs
+snapshot_control_one_byte_appended: verify exit 0 (it parses); file sha256 differs from the P3 value: yes
+snapshot_control_note: the sha256 label of the verify mode is the release sha, so only the file sha256 comparison with P3 detects a changed snapshot byte
+snapshot_control_scratch_copies_removed: yes
+scratch_copy_removed: yes
+tracked_snapshot_glob_count: 2
+tracked_snapshot_glob_expected_by_strategy: 0
+tracked_snapshot_glob_note: the 2 tracked files are reading-objectives files of other cards, not release snapshots; the correct expected value of the glob probe at this HEAD is 2
+tracked_snapshot_name_probe_count: 0 (git ls-files names that hold the release snapshot file name)
+tracked_snapshot_control_track_metadata_count: 1
+p4_folder_in_status: 0
+p4_folder_tracked_paths: 0
+log_copy_scan: not_applicable (no package)
+
+## G. The indicator order pre-flight (ORDER_PREFLIGHT)
+
+p4_indicators: 21
+p4_indicators_in_order_file: 21
+order_file_sha256: 3e6b4a2ae1024dbe1a3056943b5ea21147463899438c710a5e3077c76f3717cc
+lessons_that_can_be_written: 14
+shortfall: 0
+p3_key_reproduces_p3_file: yes
+topics_unique: yes
+order_file_ascii: yes
+order_file_tracked: 0
+topics_file_tracked: 0
+strand_counts: 5,8,1
+recheck_order_file_sha256: 3e6b4a2ae1024dbe1a3056943b5ea21147463899438c710a5e3077c76f3717cc
+recheck_order_file_lines: 21
+recheck_order_file_sort_u_equals_lines: yes
+recheck_order_file_ascii: yes
+recheck_text_sort_differs_from_numeric_key_real: no
+recheck_topics_file_lines: 14
+topics_unique: yes
+recheck_topics_ids_match_order_head: yes
+recheck_topics_unique_control_two_equal_topics: no (as expected)
+recheck_p4_indicators: 21
+recheck_order_file_equals_recomputed_p4_key: yes
+recheck_p3_key_reproduces_p3_file: yes
+recheck_p3_swapped_scratch_copy_differs: yes
+recheck_ascii_grep_count_order_file: 0
+recheck_ascii_grep_count_scratch_non_ascii_line: 1
+recheck_synthetic_nodes: 12
+recheck_synthetic_file_lists_10_before_9: yes
+recheck_synthetic_file_lists_strand_2_before_1: yes
+recheck_numeric_key_puts_9_before_10: yes
+recheck_numeric_key_puts_code_1_9_before_1_10: yes
+recheck_numeric_key_puts_strand_1_first: yes
+recheck_text_sort_puts_10_before_9: yes
+recheck_text_sort_equals_numeric_key: no (as expected)
+scratch_copy_removed: yes
+order_file_tracked_probe: 0
+topics_file_tracked_probe: 0
+order_preflight_note: the real P4 order file has the same line order under a text sort and under the numeric key, so only the synthetic control proves the numeric key
+log_copy_scan: not_applicable (no package)
+
+## H. Publication, push and hygiene
+
+no_push_of_real_data: yes
+no_push_of_real_data_note: the packages, snapshots, topic lists and PDFs stand outside the repository; this log holds labels only
+publication_task: open
+publication_task_id: R2hqbW5pYmI1YUxKRU52Sw
+publication_task_named_in_plan_lines: 8
+scratch_copy_removed: yes (the snapshot control copies, the order control folder and the CS11a copy are gone)
+
+## I. Strategy and plan defect notes (for the closeout debt line)
+
+- note 1: the strategy probe git ls-files -- '*.snapshot.json' prints 2, not 0 (two tracked reading-objectives files of other cards). The correct expected value is 2, or use the name probe, which prints 0.
+- note 2: the real P4 order file has the same order under a text sort and the numeric key. The synthetic space is the only proof of the numeric key. The preflight log holds no text_sort_differs label; this log records it as recheck_text_sort_differs_from_numeric_key_real.
+- note 3: CS11a and CS11b of the audit controls use one file that the generator rewrites. The manifest does not hold the state, so a manifest rerun reads CS11a as a mismatch.
+- note 4: the THAI_GREP handoff rule counts the three folders together. The topics folder holds 2 files, so the total is above 0 now. Package and slots are empty until lesson 1.
+- note 5: both memory files hold exactly 50 lines (memory_room_left 0). The Phase 3 memory task has no room and must remove lines before it adds one.
+- note 6: the verify mode sha256 label is the release hash, not the snapshot file hash. A changed snapshot byte shows only in the file sha256 comparison with P3.
+- note 7: a one-byte change of a default in guards.sh that no control reads passes the behavior controls. The pin check of SCRIPT_PINS is the only catch.
+- note 8: the schema file has 0 commits since the phase base, so SCHEMA_DIFF_GUARD checked 0 commits at this phase. The controls prove the check on scratch repositories.
+
+
+## J. Pre-commit guards (the log staged, GUARD_MODE=cached)
+
+precommit_section: THAI_GREP
+precommit_thai_grep_exit: 1
+precommit_thai_grep_output_lines: 0
+precommit_thai_grep_result: pass
+precommit_thai_grep_rc: 0
+precommit_thai_grep_control_count: 1
+precommit_thai_grep_control_result: pass
+precommit_thai_grep_control_rc: 0
+precommit_handoff_grep_exit: 1
+precommit_handoff_count_lines: 2
+precommit_handoff_files_total: 2
+precommit_handoff_files_package: 0
+precommit_handoff_files_topics: 2
+precommit_handoff_files_slots: 0
+precommit_handoff_thai_files_nonzero: 0
+precommit_handoff_files_expected_empty: yes (before lesson 1)
+precommit_handoff_thai_result: pass
+precommit_thai_handoff_rc: 0
+precommit_handoff_control_release_count: 417
+precommit_handoff_control_scratch_count: 1
+precommit_handoff_control_result: pass
+precommit_thai_handoff_control_rc: 0
+precommit_section: RELEASE_LEAK_CHECK
+precommit_release_leak_clause1_exit: 1
+precommit_release_leak_clause1_output_lines: 0
+precommit_release_leak_content_tracked: 0
+precommit_track_files: 10
+precommit_release_leak_clause2_exit: 1
+precommit_release_leak_clause2_output_lines: 0
+precommit_release_leak_memory_scope_exit: 1
+precommit_release_leak_memory_scope_output_lines: 0
+precommit_release_leak_result: pass
+precommit_release_leak_rc: 0
+precommit_release_leak_control_th_primary: 10
+precommit_release_leak_control_sci_standard: 2
+precommit_release_leak_control_release_prefix: 3
+precommit_release_leak_control_node_id_regex: 6
+precommit_release_leak_control_result: pass
+precommit_release_leak_control_rc: 0
+precommit_section: NO_CODE_CHANGE_GUARD
+precommit_science_files_changed: 0
+precommit_science_files_expected: 0
+precommit_science_files_outside_record: 0
+precommit_recorded_commits_not_ancestor: 0
+precommit_track_files: 10
+precommit_no_code_change_result: pass
+precommit_no_code_change_rc: 0
+precommit_section: SCHEMA_DIFF_GUARD
+precommit_schema_commits_checked: 0
+precommit_schema_science_block_changed: 0
+precommit_schema_science_block_changed_not_in_record: 0
+precommit_schema_block_missing: no
+precommit_recorded_schema_commits_with_outside_change: 0
+precommit_schema_file_staged: 0
+precommit_schema_diff_result: pass
+precommit_schema_diff_rc: 0
+precommit_section: EXCEPTION_GUARD
+precommit_commits_touching_product_not_in_record: 0
+precommit_recorded_commits_invalid: 0
+precommit_exception_files_subset_of_record: yes
+precommit_exception_files_equal_record: yes
+precommit_schema_commits_checked: 0
+precommit_schema_science_block_changed: 0
+precommit_schema_science_block_changed_not_in_record: 0
+precommit_schema_block_missing: no
+precommit_recorded_schema_commits_with_outside_change: 0
+precommit_schema_file_staged: 0
+precommit_schema_diff_result: pass
+precommit_recorded_commits_with_extra_paths: 0
+precommit_openings_used: 0
+precommit_sections_missing_base_sha: 0
+precommit_red_file_number_mismatch: 0
+precommit_exception_guard_result: pass
+precommit_exception_guard_rc: 0
+precommit_section: RECORD_COMMIT_SCOPE
+precommit_record_commits_checked: 0
+precommit_record_commit_scope_violations: 0
+precommit_record_commit_scope_result: pass
+precommit_record_commit_scope_rc: 0
+precommit_section: EXCEPTION_TEST_ID_SCAN
+precommit_exception_test_files: 0
+precommit_exception_test_ids_outside_grammar: not applicable
+precommit_exception_test_id_scan_result: not applicable
+precommit_exception_test_id_scan_rc: 2
+precommit_section: MEMORY_LIMITS
+precommit_memory_lines_before_tech_debt: 50
+precommit_memory_lines_after_tech_debt: 50
+precommit_memory_room_left_tech_debt: 0
+precommit_memory_lines_before_lessons_learned: 50
+precommit_memory_lines_after_lessons_learned: 50
+precommit_memory_room_left_lessons_learned: 0
+precommit_memory_files_with_thai: 0
+precommit_memory_files_with_node_ids: 0
+precommit_memory_limits_result: pass
+precommit_memory_limits_rc: 0
+staged_paths_total: 1
+staged_paths_outside_task: 0
+staged_handoff_paths: 0
+staged_dashboard_paths: 0
+hygiene_result: pass
+hygiene_rc: 0
+
+## K. VERIFY_LABELS of this log (guard_verify_labels)
+
+verify_labels_required: 36
+verify_labels_missing: 0
+verify_labels_conflicting: 0
+verify_labels_pattern_failed: 0
+verify_labels_result: pass
+verify_labels_rc: 0
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: done
+run_id: 11008
+route: claude-agent/sonnet#high
+track: science_p4_book1_20261213
+phase: Phase 1: The base, the audit scripts, the P4 snapshot and the indicator order [phase_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462]
+task: Measure - User Manual Verification Phase 1
+role_base_sha: b8c62c4edd0b0ce4abbf9efa82c6cd36456a1845
+phase_base_sha: 54c507be1d09ec31aadf4415d8353211a08b3462
+commits: this log commit (its sha is on the plan task line)
+files_changed: measure/runs/science_p4_book1_20261213/phase1-verification.log
+plan_updates: the verification task line to [x] with the log sha; the Phase 2 heading and its first task in the second plan commit
+tests_run: guards_controls 68 of 68 ok; mutants 8 of 9 tripped by a control, 9 of 9 caught by the pin check; audit controls rerun 110 of 110 reproduce; lint list equals base (6 problems); tsc exit 0; the full suite cited by sha (dashboard_files_changed_since_full_run 0); snapshot verify exit 0; order checks all as expected
+known_failures: none
+handoff: Phase 1 is verified. Every guard of the real repository passes at HEAD. guards.sh and guards_controls.sh stand outside the repository with the pins of this log. Later verification tasks source the same guards.sh and compare the 7 pins. The real log copy scan starts at the end of lesson 1 (the package folder is empty, the scan exits 2 with packages_empty). Notes 1 to 8 of section I go to the closeout debt line. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
