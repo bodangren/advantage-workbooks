@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "79bf3645216a85ed7bd5658b82cedd8a4d4536ba",
+  "audited_head_sha": "79bf3645216a85ed7bd5658b82cedd8a4d4536ba",
+  "run_id": 10895,
+  "status": "fail",
+  "summary": "Fail. The chibi score bands overlap for zero and one question. Four checks accept incorrect or missing evidence. B-4, the four-question score, the classic golden and the five new hashes passed. All 244 targeted Vitest cases passed.",
+  "blocking_findings": [
+    "R-A1 [Blocker] review-a: dashboard/lib/template-renderer.ts:498-516 and dashboard/templates/partials/primary/comprehension-check.html:41-52 give conflicting ratings. Rationale: the real primary renderer printed Excellent (0/0), Good (0/0) and Review needed (0 or less) for empty and missing questions. With one question, zero earns both Good and Review needed. WorkbookLessonSchema accepts an empty array at dashboard/lib/workbook-schema.ts:102. Suppress the chibi assessment for zero items. Omit the unreachable review band for one item. Test missing, zero, one and two items before updating affected chibi hashes.",
+    "R-A2 [Blocker] review-a: dashboard/__tests__/chibi-quest-step3-group.test.ts:237-246,267-269,356-362,385-388 compare missing markers as equal pages. Rationale: the R32 callback passed with both anchor and number absent (0 equals 0). R33 passed with no paragraph in either layout and 12 sections. R32 counts a legend wrapper instead of checking the required text and order. Require positive pages for each marker in each layout. Verify the anchor text precedes number 1 on the header page.",
+    "R-A3 [Blocker] review-a: dashboard/__tests__/chibi-quest-step3-group.test.ts:406-414 drops missing files before R34 checks the count. Rationale: the actual callback passed with the Red log missing (four reads). It also passed without both the log and the score test (three reads). Read each required path without filtering. Test a missing log and a missing test separately.",
+    "R-A4 [Blocker] review-a: dashboard/__tests__/helpers/book-project-rows.ts:101-105,524-530 allow unrelated selectors in S9-R11. Rationale: isAllowedKitSelector accepted .look-chibi-quest .read-article-step:not(.badge) and .look-chibi-quest .section-toc-other. The former can hide the article with display:none. Only exact hero selectors get property checks. Match each allowed selector exactly. Add a negative case with a badge exclusion. Coordinate the helper commit limit in S9-R15.",
+    "R-A5 [Blocker] review-a: measure/runs/primary_v2_look_20261020/proof-s5/s9f3-scorebox-check.py:39-48 uses the printed denominator as its own reference. Rationale: s9f3-quest-5-gates/scorebox-control.txt:4-18 accepts all 14 obsolete five-point scales for four-question lessons. A synthetic five-point control also returned 0. The caller at proof-s5/s9f3-deliver-tower.sh:117-137 supplies only page numbers. Compare each denominator with the independent lesson count and require one result per expected lesson. The old control must fail."
+  ],
+  "nonblocking_findings": [
+    "R-A6 [Nit] review-a: dashboard/app/api/render/route.ts:21-33 passes look but omits type. Rationale: dashboard/lib/template-renderer.ts:550 defaults to secondary. The preview options produced /5 for four chibi questions while primary compile produced /4. This predates the change and does not affect the printed books. Track preview parity separately. Pass metadata.type and cover the preview route.",
+    "R-A7 [Nit] review-a: measure/tracks/primary_v2_look_20261020/test-strategy.md:1956,1967,2007-2009 does not reflect the final gate. Rationale: the renderer has 13 default steps, not 14. The Red and Green logs show M79 and M80 only on Quest 6.1, not two files. The strategy omits R37-R40 and M82-M84b. Mark the earlier proposal as superseded by plan.md:422-423. Record the actual commands, the second project result or exception, and the final mutant map."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned 79bf3645216a85ed7bd5658b82cedd8a4d4536ba twice at intake. Later HEAD 510b5398 changed only the S7 plan. The review binds to 79bf3645.",
+    "The phase diff names 26 dashboard files, 2436 Measure files and 150 primary files. I counted primary paths only. The round diff has 13 dashboard files. Product commits 508a40e1 and f2018d52 match plan.md:448-460, including the second commit for the null guard.",
+    "D-S9-22 at plan.md:422 excludes A-1. The chibi-only rules at chibi-quest-styles.ts:120-136 release the grid and paragraph. Line 152 keeps the container whole. read-the-article.html:4,46,67 supplies those elements. workbook-document-wrapper.ts:26-38 excludes classic. R31-R33 and R36 passed, including both tall and four fitting lessons.",
+    "The existing kit guard passed on all 33 HTML inputs across 11 rebuilds. Each returned 74 rules and 15790 normalized characters. The committed CSS file and 11 kit-head.ts copies share blob 857074fc8d3cbe21624f1e5c928c9dbc2ef21f27. The read-only monorepo PRINT_KIT contains the full CSS literal and primary score partial. This does not prove its renderer supplies the fields.",
+    "prepareLessonData has two callers at template-renderer.ts:551,569. The compile route at :179-186, print-export.ts:75 and scripts/render-lesson-html.ts:59 pass the template type. The preview route omits it. The dynamic partial at primary_template.html:1551 reads the root. secondary_template.html:1189 resolves its own partial through template-renderer.ts:82. No other template consumes the three fields.",
+    "The synthetic matrix covered missing questions and N=0 through 6. Primary chibi printed N boxes and denominator N. At N=2 the cutoffs were 2, 1, 0. At N=4 they were 4, 3, 2. Both classic types kept 5, 4, 3. No negative value occurred. R38 tests only N=3 through 6.",
+    "All 17 render cases matched the current hashes. Substituting only the base partial in memory reproduced all 17 base hashes. Restoring only the four printed score values made each changed render byte-equal to its base. Exactly FULL, SPARSE, ABSENT, LEGACY and FULL-strip changed for chibi. The 12 other keys kept their bytes. Quest 5 R22 passed the classic golden.",
+    "s9f3-green-red-rerun.raw:8-50 shows the two 7/8 page splits, four zero replacements and the old scale on four boxes. Exit 1: 14 failed, 18 passed. The Green raw files show 75, 172, 12 and 40 passing cases, lint and tsc exit 0. The aggregate record reports 11 failed of 5080, exit 1, not a pass. The base record reports 10 failures. Green attributes the extra T18 failure to the worktree path. I did not run the full suite.",
+    "The three mutant records show exit 1 for M73, M74, M74b, M75, M76, M77, M79, M80, M82, M83, M84a and M84b. M74b and M76 leave R32 green, but declaration and fitting-layout checks detect them. M80 shows five helper commits and exit 1. Its raw file lacks a CLEAN=yes line. The other eleven have that line.",
+    "The live R34 negative fixture hid the log from existsSync without touching the repository. R32 and R33 used synthetic geometry with the actual assertion callbacks. The R32 control with only the anchor missing failed. The score checker accepted totals 4 and 5 and rejected an empty extraction. The current Quest 5 record has 14 correct totals of 4.",
+    "The graph dated November 30 returned no direct callers. repo-graph affected listed 15 tests and 20 other files. I verified callers with git grep on the audited tree. Graph checkpoint: no-report-warranted. The stale local graph does not establish a utility defect.",
+    "The first command filtered strings and keys and verified zero Thai characters in its output. I did not inspect lesson data or built page text. The guard and test results supplied counts."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only eec618ea9815510b2e292f2e5f3117a0301cc20a..79bf3645216a85ed7bd5658b82cedd8a4d4536ba; git diff eec618ea..79bf3645 -- dashboard/lib dashboard/templates",
+    "git diff 5b34a772..79bf3645 -- dashboard/; git log --oneline 5b34a772..79bf3645 -- dashboard; git show --stat 508a40e1; git show --stat f2018d52; git diff --check 5b34a772..79bf3645 -- dashboard",
+    "repo-graph stats graph.db; repo-graph callers graph.db for getChibiQuestStyles, renderLessonTemplate and renderMultipleLessons; repo-graph affected graph.db dashboard/lib/template-renderer.ts dashboard/lib/document-wrapper/chibi-quest-styles.ts; git grep at 79bf3645",
+    "dashboard: TMPDIR=/home/daniebo/.cache/tmp CI=true heavy-run.sh npx vitest run __tests__/chibi-quest-step3-group.test.ts __tests__/chibi-quest-score-box.test.ts __tests__/chibi-quest-classic-print.test.ts __tests__/chibi-quest-page-flow.test.ts __tests__/chibi-quest-kit.test.ts __tests__/section-order-regression.test.ts __tests__/print-export.test.ts: 60 passed, exit 0",
+    "dashboard: TMPDIR=/home/daniebo/.cache/tmp CI=true MEASURE_PHASE_BASE_SHA=d23171ba heavy-run.sh npx vitest run __tests__/quest-5-fix-r1.test.ts: 12 passed, exit 0",
+    "dashboard: TMPDIR=/home/daniebo/.cache/tmp CI=true MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a heavy-run.sh npx vitest run __tests__/quest-*-project.test.ts __tests__/adventure-*-project.test.ts: 172 passed, exit 0",
+    "python3 -I -B proof-s5/s9f3-kit-html-check.py <round HTML> dashboard/lib/document-wrapper/chibi-quest-styles.ts: 33 exits 0; git hash-object on the kit copies: 12 identical blobs",
+    "heavy-run.sh node --require tsx/cjs: synthetic renderer matrix, old partial substitution, exact digest comparison and extracted R32-R34 assertion probes, exit 0. Node selector probe: two incorrect accepts and one rejection.",
+    "python3 -I -B with mocked extraction for s9f3-scorebox-check.py: four-point scale exit 0, obsolete five-point scale exit 0, absent scale exit 1"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/chibi-quest-classic-print.test.ts",
+    "dashboard/__tests__/chibi-quest-kit.test.ts",
+    "dashboard/__tests__/chibi-quest-page-flow.test.ts",
+    "dashboard/__tests__/chibi-quest-score-box.test.ts",
+    "dashboard/__tests__/chibi-quest-step3-group.test.ts",
+    "dashboard/__tests__/fixtures/section-order-hashes.json",
+    "dashboard/__tests__/helpers/book-project-rows.ts",
+    "dashboard/__tests__/helpers/chibi-lesson-fixture.ts",
+    "dashboard/__tests__/quest-5-fix-r1.test.ts",
+    "dashboard/__tests__/quest-5-project.test.ts",
+    "dashboard/lib/document-wrapper/chibi-quest-styles.ts",
+    "dashboard/lib/template-renderer.ts",
+    "dashboard/templates/partials/primary/comprehension-check.html",
+    "measure/runs/primary_v2_look_20261020/proof-s5/s9f3-scorebox-check.py",
+    "measure/runs/primary_v2_look_20261020/proof-s5/s9f3-deliver-tower.sh",
+    "measure/runs/primary_v2_look_20261020/mid-red-s9-f3-5b34a772.log",
+    "measure/runs/primary_v2_look_20261020/jr-green-s9-f3-09095dd5.log",
+    "measure/tracks/primary_v2_look_20261020/plan.md"
+  ],
+  "test_strategy_violations": ["R-A2: R32 and R33 accept missing markers.", "R-A3: R34 accepts a missing Red log.", "R-A4: S9-R11 accepts selectors outside the allowed list."],
+  "live_contract_violations": ["R-A1: Zero and one question yield overlapping chibi ratings.", "R-A5: The score check accepts the obsolete Quest 5 control."],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.3-astra#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The real renderer at template-renderer.ts:514-516 assigns zero to two ratings for a one-question lesson."},
+    {"axis": "test_meaning", "score": 3, "evidence": "All 244 targeted cases passed, but R34 passed without the Red log and R32 accepted two absent markers."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 5b34a772..79bf3645 -- dashboard limits product changes to B-4, N11 and the null guard."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The logs match the aggregate exits, but s9f3-green-mutants-b.raw lacks the M80 cleanup assertion and names only Quest 6.1."}
+  ]
+}

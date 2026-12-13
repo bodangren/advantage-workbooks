@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "79bf3645216a85ed7bd5658b82cedd8a4d4536ba",
+  "audited_head_sha": "510b5398e9010e3dcf3dae98e0707feed3d85b64",
+  "run_id": 10896,
+  "status": "fail",
+  "summary": "B-4 passes the layout tests, and the classic golden is unchanged. N11 works for four scored items, but it gives contradictory ratings for zero or one item. Three changed test rows also accept incorrect or missing evidence.",
+  "blocking_findings": [
+    "R-B1 [Blocker] dashboard/lib/template-renderer.ts:499,514-516 and dashboard/templates/partials/primary/comprehension-check.html:41-52: When N=0, the box gives three ratings for the same score. When N=1, zero correct is both Good and Review needed. The real renderer reproduces both cases; dashboard/lib/workbook-schema.ts:102 permits both lengths. Suppress the score box and ratings when N=0. Omit the inapplicable lower rating when N=1. Add cases for an absent list and N=0, 1 and 2 to R38.",
+    "R-B2 [Blocker] dashboard/__tests__/chibi-quest-step3-group.test.ts:242-247,356-362: R32 uses the legend wrapper as a proxy for the anchor text and compares the two page numbers without checking presence. Its actual assertions pass with both markers missing and with both on page 8 while the hero starts on page 7. Require the actual key text and number 1 on the hero page, in order. Add a missing-marker negative case.",
+    "R-B3 [Blocker] dashboard/__tests__/chibi-quest-step3-group.test.ts:406-414: R34 filters out missing files and requires only three of the five named files. It passes when the score box test and the Red log are absent. Require each named artifact and test the missing-file case.",
+    "R-B4 [Blocker] dashboard/__tests__/helpers/book-project-rows.ts:210-227,251-270,519-530: S9-R11 drops the at-rule scope before comparison. Wrapping the protected .inline-img-box rule in @media screen leaves both parsed rule counts at 74 and reports zero changed selectors. This removes its keep rule from print. Include the at-rule scope in rule identity and add this move as a mutant."
+  ],
+  "nonblocking_findings": [
+    "R-N1 [Note] measure/runs/primary_v2_look_20261020/proof-s5/s9f3-scorebox-check.py:39-48 checks arithmetic but does not compare the total to an expected question count. A synthetic old / 5 box with its old labels and no question evidence exits 0. Pass an independently verified count to the tool. Route this late proof-tool finding to tech debt; the committed judges independently check the delivered books.",
+    "R-N2 [Note] dashboard/app/api/render/route.ts:21-33 defaults to Secondary even for a Primary project because it passes look but omits type. That existing preview still shows / 5; the compile route passes both type and look. Track the preview mismatch separately and add route coverage if the preview enters scope.",
+    "R-N3 [Note] measure/tracks/primary_v2_look_20261020/plan.md:493,497 and measure/tracks.md:140 still report six old-scale files. The completed row at plan.md:476-478 and the 11 committed judges supersede that text. Mark the old statements as historical. The Green full-suite exit is correctly recorded as 1."
+  ],
+  "evidence": [
+    "HEAD started at 79bf3645216a85ed7bd5658b82cedd8a4d4536ba and ended at 510b5398e9010e3dcf3dae98e0707feed3d85b64. The intervening commit changes only Phase S7 plan lines. Both base SHAs are ancestors of the audited HEAD.",
+    "The exact phase diff lists 26 dashboard files, 150 added project data files and 2436 Measure files. The fix-round dashboard diff lists 13 files. The two Green commits affect only three product files and one hash fixture.",
+    "B-4 matches the Chibi markup at read-the-article.html:3-4,46-47,65-68. The kit changes both break declarations on the row and its paragraph. It retains both avoid declarations on the parent and does not add A-1.",
+    "The targeted Vitest run passes 60 of 60 tests. The two-book helper run passes four selected tests. The older Quest 5 R22, R30 and R31 run passes all three tests, including the exact classic golden with and without the key.",
+    "Restoring only the old comprehension partial in Handlebars restores all five old Chibi hashes. All 12 other hashes match before and after that swap.",
+    "A synthetic 42-case matrix exercised both render entry points. The Primary Chibi denominator equals N, including zero. N=4 gives 4/4, 3/4 and 2 or less; classic and the separate Secondary partial retain / 5.",
+    "The score data comes from one count in the shared preparer. The compile route, print export and render-lesson script feed the Primary partial. Science and Secondary use distinct partials. No exported renderer signature changed.",
+    "repo-graph callers missed the renderer and wrapper call sites, and inspect failed on a missing documentation column in the older graph. The audit checked the callers and partial dispatch with git grep instead.",
+    "The committed and working kit blob is 857074fc8d3cbe21624f1e5c928c9dbc2ef21f27. The kit test passes; 33 committed guard receipts report 74 rules and 15790 normalized characters.",
+    "The recorded Red result is 14 failed, 18 passed, exit 1. The recorded Green mutant map names 12 failures with exit 1 each. M74b fails only the structural contract, as recorded. R32 and R33 give real behavior checks for M74, M75 and M76 but do not cover the missing-marker case.",
+    "The Green full-suite record is exit 1 with 11 failures. The base comparison reproduces 10; Green attributes the eleventh to the worktree path. The review did not rerun the full suite.",
+    "All 11 held PDF digests match the committed manifests. pdfinfo confirms the 11 planned counts. Adventure 9.3 has 254 pages; its ten counterparts retain their counts. The 11 committed judge results pass, including the Quest 6.1 overall verdict field.",
+    "A4 missing-path fixtures for the existing kit guard, score box tool and page comparator each exit 1. The missing score-test and Red-log fixture passes R34, as recorded in R-B3.",
+    "The first command proved zero Thai characters after filtering. The review did not inspect package, built book HTML or PDF text. The real delivery check used hashes and pdfinfo only.",
+    "Build-graph checkpoint: no-report-warranted. The audit used an older local database without rebuilding it."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor; git diff eec618ea..510b5398; git diff 5b34a772..510b5398 -- dashboard/; git show 508a40e1 f2018d52; git diff --check: exit 0",
+    "heavy-run.sh: npx vitest run chibi-quest-step3-group, chibi-quest-score-box, chibi-quest-classic-print, chibi-quest-page-flow, chibi-quest-kit, section-order-regression and print-export: 60 passed, exit 0",
+    "MEASURE_PHASE_BASE_SHA=eec618ea... heavy-run.sh: Quest 6.1 and Adventure 9.3 project files, S9-R11 and S9-R15: 4 passed, 28 skipped, exit 0",
+    "MEASURE_PHASE_BASE_SHA=d23171ba heavy-run.sh: quest-5-fix-r1.test.ts R22, R30 and R31: 3 passed, 9 skipped, exit 0",
+    "heavy-run.sh with tsx: synthetic N11 matrix and Handlebars partial-only hash isolation: each exit 0; an earlier hash invocation failed because the wrapper expanded a template literal",
+    "Node in-memory probes of the committed R32 assertions, R34 file selection and S9-R11 parser: exit 0, reproduced three false passes",
+    "Python missing-path probes for s9f3-kit-html-check.py, s9f3-scorebox-check.py and s9-compare-look.py: each exit 1; in-memory old score scale probe: exit 0",
+    "Read-only judge, manifest, SHA-256 and pdfinfo comparison for 11 held files: 11 page counts and 11 digests match"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/chibi-quest-classic-print.test.ts",
+    "dashboard/__tests__/chibi-quest-kit.test.ts",
+    "dashboard/__tests__/chibi-quest-page-flow.test.ts",
+    "dashboard/__tests__/chibi-quest-score-box.test.ts",
+    "dashboard/__tests__/chibi-quest-step3-group.test.ts",
+    "dashboard/__tests__/fixtures/section-order-hashes.json",
+    "dashboard/__tests__/helpers/book-project-rows.ts",
+    "dashboard/__tests__/helpers/chibi-lesson-fixture.ts",
+    "dashboard/__tests__/quest-5-fix-r1.test.ts",
+    "dashboard/__tests__/quest-5-project.test.ts",
+    "dashboard/lib/document-wrapper/chibi-quest-styles.ts",
+    "dashboard/lib/template-renderer.ts",
+    "dashboard/templates/partials/primary/comprehension-check.html"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The renderer matrix confirms correct N=4 output and conflicting ratings at N=0 and N=1 in template-renderer.ts:514-516."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The Green record names 12 killed mutants, but an in-memory fixture with two missing artifacts passes R34."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The two Green commits change three planned product files and five hashes that the old partial restores."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The 11 held file digests reproduce, and jr-green-s9-f3-09095dd5.log:63 records the nonzero full-suite exit."}
+  ]
+}

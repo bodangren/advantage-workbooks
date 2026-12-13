@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10896
+role: review-a
+status: fail
+track: primary_v2_look_20261020
+phase: Phase S9: Interiors of the other 10 Primary books
+commits: none
+tests_run: Targeted Vitest 60 passed, exit 0; S9-R11 and S9-R15 4 passed, exit 0; Quest 5 R22/R30/R31 3 passed, exit 0. In-memory probes reproduce R-B1 through R-B4.
+files: measure/runs/primary_v2_look_20261020/review-a-s9fix3-duel-79bf3645.json and .log
+plan_updates: none
+known_failures: R-B1 through R-B4. The recorded Green full suite exits 1 with 11 failures; this review did not rerun it.
+handoff: Green owns R-B1 through R-B4, subject to the orchestrator's round limit. Audited HEAD 510b5398e9010e3dcf3dae98e0707feed3d85b64; role base 79bf3645216a85ed7bd5658b82cedd8a4d4536ba.
+END_MEASURE_AGENT_RESULT

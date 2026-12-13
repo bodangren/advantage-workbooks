@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "6a11bacefb7bc35736dfccb0fd1e9885aeca63c5",
+  "audited_head_sha": "6a11bacefb7bc35736dfccb0fd1e9885aeca63c5",
+  "run_id": 10911,
+  "status": "fail",
+  "summary": "Fail. R-A1 and R-A2 closed. R-A3, R-A4 and R-A5 remain open in the checks. The renderer passed the byte comparisons. All 100 targeted tests passed. The held Quest 5 file passed. The superseded file failed as required.",
+  "blocking_findings": [
+    "R2-A1 [Blocker] review-a: dashboard/__tests__/chibi-quest-step3-group.test.ts:31-36,533-553 drops the original R34 log requirement (R-A3). Rationale: plan.md:434,438 names mid-red-s9-f3-5b34a772.log. The actual callback still passed without it. An empty mid-red-s9f4-unrelated.log also passed in place of mid-red-s9f4-69f2de69.log. Require both named logs explicitly. Test the complete row with each log absent and with a substitute present.",
+    "R2-A2 [Blocker] review-a: dashboard/__tests__/helpers/book-project-rows.ts:120-122,570-576 skips the hero property restriction for a selector list (R-A4). Rationale: the real S9-R11 callback accepted a 74-rule kit with .look-chibi-quest .chibi-hero-row added to the later .look-chibi-quest .section-toc h2.section-header rule with display:none. The same display change alone failed. Check the properties if any selector in the list targets a hero rule. Add this grouped mutant to the guard. Coordinate the helper commit limit at line 631.",
+    "R2-A3 [Blocker] review-a: measure/runs/primary_v2_look_20261020/proof-s5/s9f3-scorebox-check.py:41-48,76-106 and s9f4-scorebox-recheck.sh:32-40 can certify incomplete results (R-A5). Rationale: omitting l14 and page 14 from synthetic inputs gave exit 0 with 13 matches. On held Quest 5, prepending page 0 and omitting page 199 gave exit 0 with 14 matches. The driver accepts exit 1 even for one superseded page. Require l01 through l14 for these books. Reject nonpositive pages and failed extraction. Require 14 distinct page results and verify all 14 expected outcomes in the driver."
+  ],
+  "nonblocking_findings": [
+    "R2-A4 [Nit] review-a: measure/tracks/primary_v2_look_20261020/plan.md:521 still calls the checker and caller uncommitted. Rationale: git show 50d70f69 lists both files and the driver. Replace the pending statement with the commit and the recheck result at closeout."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned 6a11bacefb7bc35736dfccb0fd1e9885aeca63c5 at intake and verification. The phase diff has 27 dashboard files, 2469 Measure files and 150 primary files. The fix3 diff has 14 dashboard files. The remediation changed eight dashboard files.",
+    "The phase changes PRINT_BOOKS, the scoped badge, contents and B-4 rules, the renderer and the primary partial. The PM excluded A-1 at plan.md:424. The keep container retains avoid. Only the hero row and its paragraph release the break in B-4.",
+    "R-A1 closed. The primary renderer suppressed all assessment text for missing and zero questions. One question gave two bands for 1 and 0. Counts 2 through 6 gave three correct bands. Classic output matched 5b34a772 and f2018d52 byte for byte for all eight inputs. Chibi output matched f2018d52 for 2 through 6, including 4.",
+    "template-renderer.ts:517-522 supplies all five fields. The standalone blocks at comprehension-check.html:41-56 control distinct elements and leave no extra bytes. Neither adds a helper. The two renderer entry points call prepareLessonData at lines 557 and 575. The compile route and print-export.ts:75 pass the type. R-A6 and R-A7 remain accepted notes, not blockers.",
+    "R-A2 closed. The actual R32 callback rejected two missing markers, both markers on page 8 instead of 7, and the reversed order. R33 rejected two layouts without paragraph 1 despite 12 matching sections. Positive controls and the six live layouts passed. The code reads actual anchor text and number 1 at chibi-quest-step3-group.test.ts:269-284.",
+    "R-A3 open. The callback rejected a missing score test and an empty F4 log list. It read five files and passed with the F3 log missing. It passed again with an unrelated empty F4 log instead of the real one. The three real Red logs each contain zero characters in the excluded range.",
+    "R-A4 open. The original :not(.badge) and .section-toc-other probes now fail S9-R11. Moving .inline-img-box under @media screen also fails. The grouped hero probe still passes. The helper has five commits. All 11 kit copies and the source share blob 857074fc8d3cbe21624f1e5c928c9dbc2ef21f27. The existing guard passed on 33 inputs with 74 rules and 15790 normalized characters each.",
+    "R-A5 open only for completeness. The checker reads print.mcq independently. The held Quest 5 file returned 0 with 14 matches. The superseded file returned 1 with 14 mismatches. Short, duplicate, extra and wrong positive pages returned 1 with intact packages. The zero-page and missing-package controls returned 0. A synthetic page with an extra obsolete scale also passed. Reject duplicate score blocks per page.",
+    "Both shell callers pass --book. The checker reads local files and runs pdftotext to stdout. The recheck driver writes its named output only. The three SHA-256 values match summary.txt. All 22 recorded runs have 14 lesson rows with independent count 4 and the required outcomes. The recorded controls are valid despite the incomplete-input defect.",
+    "All 11 head-recheck.txt records name 8ca13837, three matching digests, zero differences and RESULT: PASS. f32514b1 is an ancestor. The render scope has no changes since 8ca13837. Only SPARSE, ABSENT and LEGACY chibi hashes moved since f2018d52. FULL uses three questions, so the separate four-question byte comparison matters.",
+    "88057022 retains all five original R31 digests. It normalizes the score block and the two permitted S6 changes after the existing whitespace normalization. The original row passed on current output. The in-memory hero space mutant failed FULL with 95abda2e instead of 4d0b662e. The score_show=true mutant failed SPARSE with one box instead of zero.",
+    "jr-green-s9f4-ae8fd0bf.log:117,138-159 records exit 1 at f32514b1: 11 failures, 5085 passes and 6 skips. Ten failures match the base list in jr-green-s9-f3-09095dd5.log:81-90. T18 passed. Only R31 was new. The targeted run now passes R31, R22, R39 and R43. I did not run the full suite.",
+    "The November 30 graph reported 16 affected tests and 20 other files. Direct caller queries were empty, absent or ambiguous. Git searches verified the renderer, wrapper, print scripts and shared test callers. Graph checkpoint: no-report-warranted. The stale graph does not prove a utility defect.",
+    "The three blockers concern the remediation lines or the original requirements. The re-review rule in contracts.md:158,168 applies. The stale plan statement is a note for closeout. No item was contested."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only eec618ea9815510b2e292f2e5f3117a0301cc20a..6a11bacefb7bc35736dfccb0fd1e9885aeca63c5; git diff eec618ea..6a11bace -- dashboard/lib dashboard/templates; git diff --stat 5b34a772..6a11bace -- dashboard",
+    "git diff 79bf3645..6a11bace -- dashboard/__tests__/helpers/book-project-rows.ts; git diff 88057022^..88057022 -- dashboard/__tests__/quest-5-fix-r1.test.ts; git diff f2018d52..6a11bace -- dashboard/__tests__/fixtures/section-order-hashes.json; git show --stat 50d70f69",
+    "repo-graph stats graph.db; repo-graph callers graph.db for renderLessonTemplate, renderMultipleLessons, getChibiQuestStyles, bookLessons, describeBookProject and isAllowedKitSelector; repo-graph affected graph.db dashboard/lib/template-renderer.ts dashboard/lib/document-wrapper/chibi-quest-styles.ts dashboard/__tests__/helpers/book-project-rows.ts; git grep at 6a11bace",
+    "dashboard: TMPDIR=/home/daniebo/.cache/tmp HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 CI=true MEASURE_PHASE_BASE_SHA=eec618ea9815510b2e292f2e5f3117a0301cc20a /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh npx vitest run __tests__/quest-5-fix-r1.test.ts __tests__/chibi-quest-score-box.test.ts __tests__/chibi-quest-step3-group.test.ts __tests__/s9-kit-guard.test.ts __tests__/chibi-quest-classic-print.test.ts __tests__/section-order-regression.test.ts __tests__/quest-6.1-project.test.ts __tests__/chibi-quest-kit.test.ts: 100 passed, exit 0",
+    "heavy-run.sh node --require tsx/cjs: in-memory comparison of the real renderer and partial at 5b34a772, f2018d52 and the audited head, exit 0. Extracted R31 callback and two mutants, exit 0 with both mutants rejected.",
+    "heavy-run.sh node: synthetic layout and file inputs to R32-R34 and S9-R11 callbacks, exit 0. Reproduced the wrong accepts in R2-A1 and R2-A2.",
+    "python3 -I -B proof-s5/s9f3-scorebox-check.py --book quest-5 <held or superseded PDF> 10 25 39 54 69 83 97 112 127 141 155 169 184 199: held 0, superseded 1. Additional page and package controls reproduced R2-A3.",
+    "python3 -I -B proof-s5/s9f3-kit-html-check.py <round HTML> dashboard/lib/document-wrapper/chibi-quest-styles.ts: 33 exits 0. git ls-tree -r 6a11bace and git rev-parse confirmed the kit blobs.",
+    "git merge-base --is-ancestor f32514b1 8ca13837; git diff --stat 8ca13837..6a11bace -- dashboard/lib dashboard/templates dashboard/app; sha256sum on the checker, caller and driver; bash -n on each shell script: exit 0"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/chibi-quest-classic-print.test.ts",
+    "dashboard/__tests__/chibi-quest-kit.test.ts",
+    "dashboard/__tests__/chibi-quest-page-flow.test.ts",
+    "dashboard/__tests__/chibi-quest-score-box.test.ts",
+    "dashboard/__tests__/chibi-quest-step3-group.test.ts",
+    "dashboard/__tests__/fixtures/section-order-hashes.json",
+    "dashboard/__tests__/helpers/book-project-rows.ts",
+    "dashboard/__tests__/helpers/chibi-lesson-fixture.ts",
+    "dashboard/__tests__/quest-5-fix-r1.test.ts",
+    "dashboard/__tests__/quest-5-project.test.ts",
+    "dashboard/__tests__/s9-kit-guard.test.ts",
+    "dashboard/lib/document-wrapper/chibi-quest-styles.ts",
+    "dashboard/lib/template-renderer.ts",
+    "dashboard/templates/partials/primary/comprehension-check.html",
+    "measure/runs/primary_v2_look_20261020/proof-s5/s9f3-scorebox-check.py",
+    "measure/runs/primary_v2_look_20261020/proof-s5/s9f3-deliver-tower.sh",
+    "measure/runs/primary_v2_look_20261020/proof-s5/s9f4-scorebox-recheck.sh",
+    "measure/runs/primary_v2_look_20261020/mid-red-s9f4-69f2de69.log",
+    "measure/runs/primary_v2_look_20261020/jr-green-s9f4-ae8fd0bf.log",
+    "measure/runs/primary_v2_look_20261020/mid-red-r31-f5f62ada.log",
+    "measure/tracks/primary_v2_look_20261020/plan.md"
+  ],
+  "test_strategy_violations": [
+    "R2-A1: R34 accepts a missing original log or an unrelated substitute for the remediation log.",
+    "R2-A2: S9-R11 accepts forbidden hero declarations in a selector list."
+  ],
+  "live_contract_violations": [
+    "R2-A3: The score proof accepts fewer than 14 independent results."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.3-astra#high",
+  "ratings": [
+    {"axis":"correctness","score":3,"evidence":"The renderer matched all 16 expected outputs, but s9f3-scorebox-check.py:84 accepted 13 lessons and 13 pages."},
+    {"axis":"test_meaning","score":3,"evidence":"R31 rejected both mutants, but R34 and S9-R11 accepted the missing log and grouped property probes."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --stat 79bf3645..6a11bace -- dashboard showed only the eight remediation files."},
+    {"axis":"evidence_quality","score":4,"evidence":"All 11 head records and 22 score records matched the reported outcomes, but plan.md:521 predates commit 50d70f69."}
+  ]
+}

@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10895
+role: review-a
+status: fail
+track: primary_v2_look_20261020
+phase: Phase S9: Interiors of the other 10 Primary books
+commits: none
+tests_run: heavy-run.sh npx vitest run: 60 round and regression cases, 12 Quest 5 cases, 172 project cases, each exit 0. Kit guard: 33 exits 0. Synthetic probes reproduced R-A1 to R-A5.
+files: measure/runs/primary_v2_look_20261020/review-a-s9fix3-79bf3645.json, measure/runs/primary_v2_look_20261020/review-a-s9fix3-79bf3645.log
+plan_updates: none
+known_failures: R-A1 overlapping ratings; R-A2 absent markers; R-A3 absent files; R-A4 selector filter; R-A5 obsolete score control. Notes: R-A6 preview and R-A7 strategy.
+handoff: Orchestrator: route R-A1 to R-A5 to Green under the round limit. Audited head and role base: 79bf3645216a85ed7bd5658b82cedd8a4d4536ba.
+END_MEASURE_AGENT_RESULT
