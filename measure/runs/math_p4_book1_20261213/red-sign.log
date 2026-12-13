@@ -100,3 +100,81 @@ other_guard_labels: K1-K22=pass (22/22); EXCEPTION_GUARD=pass; LOOK_CONTRACT_GUA
 remaining: MS1-MS25 scratch mutation proofs are not run; Red round remains incomplete
 followup_test_commit: 7897a24634dd8f6d5de808aeb57fc46744c17348 pushed
 followup_record_commit: a33168024c06fe7abea1b1d8fd8e806f20e627f9 pushed
+
+## Follow-up round 3: the mutant proof (run_id 11079)
+
+role: red (mutant proof and test correction)
+mutant_proof_run_id: 11079
+mutant_proof_route: claude-agent/sonnet#high
+mutant_proof_role_base_sha: bd393fa54b1cb60df26b704800e9551d7d141359
+test_correction_commit: 7c9f1a3d4771bb0f00ec0dcfbecda48724558a95 pushed
+record_correction_commit: 401a149c4e10c54bc42ddd009721db7512b2c911 pushed
+first_proof_finding: MS18 survived (exit 0, 104 of 104 passed). The row S11 took its helper list after earlier rows had rendered, so a global helper already stood in the list.
+s11_fix: the global Handlebars helper list is taken once at module load of the test file, before any render. S11 compares with that list.
+s8_definition_checked: pin_required (plan.md section "The sign round rows", row S8)
+s8_change: the grade rows now render a whole lesson with the input forms in all 21 field kinds, require no child element in every bilingual en span and require innerHTML equal to the typed text with &, < and > escaped; a new row S8 pins the sha256 of the grade 3 body
+s8_pin_derivation: the sha256 of the renderMathLesson output at the base, with the style[data-math] element removed, for gradeLesson(3); derived twice at base HEAD in a scratch worktree with the same value; value a886e7ca323aaddf9e7ee36d8b3d61ead0db5561ebf606c131b012f83627436e
+scratch_worktree: ~/.cache/math-g4-trial/red-sign-mut/wt (outside the repository; removed with git worktree remove --force and git worktree prune)
+scratch_scripts: ~/.cache/math-g4-trial/red-sign-mut/ (mutlib.py, run_mutants.py, base_check.py)
+reference_change_files: dashboard/lib/math/render.ts,dashboard/lib/math/styles.ts,dashboard/templates/partials/math/bilingual.html
+base_command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts --maxWorkers=1
+base_result: exit 1; 105 rows; failed 52; passed 53
+base_f_rows: S1 V1-V21 (21); S2 V1-V21 (21); S6; S7; S13; S14 fraction; S14 mixed number; SC1-SC5
+base_p_rows: S3 V1-V21; S4 V1-V21; S5; S8 grades 1,2,3,5,6; S8 pin; S9; S10; S11; S12 (S8 and S11 keep the base state of the plan)
+reference_tests: 105
+reference_failed: 0
+mutants_run: 25 (MS4 as 21 sub-runs, one for each field kind; MS16 as 2 sub-runs, U+2212 and U+00D7; MS25 as 2 sub-runs, an added space and an added line break)
+mutants_killed: 25
+final_test_sha256: e04686e0dfaef8d227bb7b965e19e7ccf0e6aa8bba4272aef9223daa10f7e47b
+ms_note: every mutant fails its named row; a mutant that also fails an earlier row is marked in its line
+mutant: MS1 exit: 1 first_failing_row: S8 grade 1 named_row_failed: yes
+mutant: MS2 exit: 1 first_failing_row: S8 grade 5 named_row_failed: yes
+mutant: MS3 exit: 1 first_failing_row: S8 grade 3 named_row_failed: yes
+mutant: MS4 exit: 1 first_failing_row: S1 V1 named_row_failed: yes (sub-runs: 21, all exit 1, all named rows failed)
+mutant: MS5 exit: 1 first_failing_row: S1 V1 named_row_failed: yes
+mutant: MS6 exit: 1 first_failing_row: S1 V1 named_row_failed: yes
+mutant: MS7 exit: 1 first_failing_row: S6 named_row_failed: yes
+mutant: MS8 exit: 1 first_failing_row: S5 named_row_failed: yes
+mutant: MS9 exit: 1 first_failing_row: S5 named_row_failed: yes
+mutant: MS10 exit: 1 first_failing_row: S4 V1 named_row_failed: yes
+mutant: MS11 exit: 1 first_failing_row: S4 V1 named_row_failed: yes
+mutant: MS12 exit: 1 first_failing_row: S6 named_row_failed: yes (S7 also fails)
+mutant: MS13 exit: 1 first_failing_row: S2 V1 named_row_failed: yes
+mutant: MS14 exit: 1 first_failing_row: S2 V1 named_row_failed: yes
+mutant: MS15 exit: 1 first_failing_row: S3 V1 named_row_failed: yes
+mutant: MS16 exit: 1 first_failing_row: S3 V1 named_row_failed: yes (sub-runs: 2, all exit 1, all named rows failed)
+mutant: MS17 exit: 1 first_failing_row: S9 named_row_failed: yes
+mutant: MS18 exit: 1 first_failing_row: S11 named_row_failed: yes
+mutant: MS19 exit: 1 first_failing_row: S8 pin named_row_failed: yes (first failing is the S8 grade 3 pin; S13 also fails)
+mutant: MS20 exit: 1 first_failing_row: S8 pin named_row_failed: yes (first failing is the S8 grade 3 pin; S10 also fails)
+mutant: MS21 exit: 1 first_failing_row: SC2 named_row_failed: yes
+mutant: MS22 exit: 1 first_failing_row: SC4 named_row_failed: yes
+mutant: MS23 exit: 1 first_failing_row: SC3 named_row_failed: yes
+mutant: MS24 exit: 1 first_failing_row: SC5 named_row_failed: yes
+mutant: MS25 exit: 1 first_failing_row: S3 V1 named_row_failed: yes (sub-runs: 2, all exit 1, all named rows failed)
+guards_script: ~/.cache/math-g4-audit/guards.py
+guards_script_sha256: 7b0e3c978a69801536c31dc62e22215b215c0e70f793d163f1c8fd1e6de5d456
+guards_controls_run: K1-K22 (python3 -I ~/.cache/math-g4-audit/guards.py --selftest)
+guards_controls_ok: 22/22
+guard_repo_command: python3 -I ~/.cache/math-g4-audit/guards.py --repo /home/daniebo/Desktop/Workbooks --track-base 9590363655038773b2216aa87a08941abab65f82 --phase-base 945fdf93d4c065ce144ebee21ba62298a43b5679 --expected dashboard/__tests__/math-lesson-grade.test.ts,dashboard/lib/workbook-schema.ts,dashboard/__tests__/math-print-signs.test.ts
+SCHEMA_DIFF_GUARD: pass
+schema_commits_checked: 1
+schema_rest_changed: 0
+schema_math_block_changed_commits: 1
+five_files_commits: 0
+EXCEPTION_GUARD: pass
+commits_touching_product_not_in_record: 0
+record_sha_not_full: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: yes
+recorded_commits_with_extra_paths: 0
+LOOK_CONTRACT_GUARD: pass
+look_contract_files_changed: 3
+look_contract_files_expected: 3
+track_files: 14
+SCIENCE_FREEZE_GUARD: fail (science_commits_not_in_science_record: 1, math_commits_touching_science: 1)
+science_freeze_guard_known_script_issue: schema path in SCIENCE_LIST
+project_tsc_command: HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 heavy-run.sh -c 'npx tsc --noEmit' (in dashboard/)
+project_tsc_exit: 0
+THAI_GREP_cached: exit 1, no output
+RELEASE_LEAK_CHECK_cached: exit 1, no output
