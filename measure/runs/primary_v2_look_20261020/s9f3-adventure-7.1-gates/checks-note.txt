@@ -1,0 +1,13 @@
+The check set of this book ran again on 2026-12-13 at the head ae8fd0bf. The rebuild of this
+session produced the same bytes as the file the tower had delivered (c1110743), so the delivery of
+the tower holds.
+
+The check P8 fails in this run and the other 20 checks pass. P8 counts the tracked files that
+changed in the render scope between the head of the manifest and the head of the check. The Green
+commit of task S9.F4 (f32514b1, the score box for few items) changed 2 files of that scope after the
+build: dashboard/lib/template-renderer.ts and dashboard/templates/partials/primary/comprehension-check.html.
+
+The head recheck answers it. The file head-recheck.txt of this folder renders the book HTML again
+at the current head and compares the three HTML files with the files of the delivered build:
+byte-equal 3, different 0, RESULT PASS. The delivered book holds the content of the current head,
+so the P8 failure is a stale head and not a defect of the book.

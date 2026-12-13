@@ -33,12 +33,12 @@ P6: exit 0
   P6: book HTML files tracked by git 0 of 3 (the Thai files stay outside the repository)
 P7: exit 0
   P7 book: first_body_tag_holds_chibi True, classic_class_count 0, print_copy_unpkg 0
-P8: exit 0
-  P8: manifest git_head 97455c00f4544cdb2408532abc37bb08bc5059b1, head at check 97455c00f4544cdb2408532abc37bb08bc5059b1, same_head True, product_changed_since_manifest False
+P8: exit 1
+  P8: manifest git_head ae8fd0bf07a1fa39a7bbda561585a0ea96423493, head at check ae8fd0bf07a1fa39a7bbda561585a0ea96423493, same_head True, product_changed_since_manifest False
   P8: render scope pathspecs (dashboard except its tests and dashboard/lib/print/book-lessons.ts; content/primary/adventure-7.1; primary/adventure-7.1-a2)
   P8: registry line of adventure-7.1 equals the line of the manifest True
   P8: manifest digests matched 56 of 56; entries in the manifest 56
-  P8: tracked files edited in the render scope 0
+  P8: tracked files edited in the render scope 2
 P9: exit 0
   P9: delivered file exists True, file name exact True, digest equals manifest True, other Adventure 7.1 interior files in the print folder 0
 P10: exit 0
@@ -160,5 +160,5 @@ P21: exit 0
   P21 book: toc_pages [2, 3], tracker_page 4, toc_entries 14 of 14, entries_per_toc_page [12, 2], target_equals_start_page 14 of 14, lesson_starts_found 14
   P21 delivered: toc_pages [2, 3], tracker_page 4, toc_entries 14 of 14, entries_per_toc_page [12, 2], target_equals_start_page 14 of 14, lesson_starts_found 14
 
-checks run 21, failures 0
-RESULT: PASS
+checks run 21, failures 1
+RESULT: FAIL
