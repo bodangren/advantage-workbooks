@@ -20,7 +20,8 @@ The expectations of this book:
    each in order, and every printed page number equals the start page of that lesson. The check P21 of the
    build holds that reading; read the record of the build and confirm it with your own eyes. BUILD NUMBERS:
    249 pages; the table of contents on the pages 2 and 3 with 13 and 1 entries; the tracker on the page 4;
-   the lessons on the pages 5 to 228; the back matter on the pages 229 to 249; the lesson ranges
+   the lessons on the pages 5 to 228; the back matter on the pages 229 to 249 (the glossary 229 to 231, the
+   answer key 232 to 234, the spelling practice 235 to 248, the certificate 249); the lesson ranges
    1:5-20, 2:21-37, 3:38-52, 4:53-68, 5:69-83, 6:84-98, 7:99-114, 8:115-130, 9:131-146, 10:147-162,
    11:163-178, 12:179-195, 13:196-211, 14:212-228; the hero pages 8, 24, 40, 56, 71, 86, 102, 118, 134,
    150, 166, 182, 199 and 215; the delivered digest
@@ -56,8 +57,9 @@ The expectations of this book:
   lesson)" (the decisions D-S9-8 to D-S9-16).
 - The previous judge files, as the method and the baseline of the note classes:
   `measure/runs/primary_v2_look_20261020/look-judge-s9-quest-6.2-0deae60f.json` and `.log`, and
-  `measure/runs/primary_v2_look_20261020/look-judge-s9-adventure-7.1-9b517865.json` and `.log`. Do not
-  delete them and do not overwrite them.
+  `measure/runs/primary_v2_look_20261020/look-judge-s9-adventure-7.1-9b517865.json` and `.log`. The two
+  later runs are `look-judge-s9-adventure-8.1-1e24154b.json` and `.log`, and
+  `look-judge-s9-adventure-9.2-d370dd88.json` and `.log`. Do not delete them and do not overwrite them.
 
 ## What to do
 
@@ -77,7 +79,11 @@ The expectations of this book:
    ink margins, the clipped and overlapping words, the characters, and the page flow.
 6. Report the note counts with numbers. The notes N1 to N12 of the Adventure 7.1 run are the baseline of
    the classes; the two new classes of that run are the keep container pages over 60 percent blank and
-   the title page that prints the series name on two lines. Every note of this book is new for it.
+   the title page that prints the series name on two lines. The judge of Adventure 8.1 adds the step 4
+   Vocabulary Collection box alone on a page and the answer key last page with one lesson alone. The judge
+   of Adventure 9.2 adds the step 4 box alone on 9 pages and the step 5 Deep Reading box alone on 7
+   pages, and it did not find the cause. Name the classes of this book and say which are new. Every note
+   of this book is new for it.
 7. Give the verdict: pass or fail, the blocking findings with their page numbers, the nonblocking findings,
    the confidence, and the retry recommendation.
 
