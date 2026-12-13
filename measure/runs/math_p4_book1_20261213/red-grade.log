@@ -1,0 +1,50 @@
+role: red
+track: math_p4_book1_20261213
+phase: 1
+run_id: 11062
+route: openai/gpt-6-luna#high
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: 18d84e7dd364173fe34f12a26591faed790dcc49
+red_commit: e86f2cecd2ab4d5e4a6483f5b9f5761d3dfb39f8
+record_commit: 81d3ea27b0253e5cc81f1dbbd8021cbaded39f39
+
+red_command: cd dashboard && CI=true npx vitest run __tests__/math-lesson-grade.test.ts --maxWorkers=1
+red_exit: 1
+red_tests: 25
+red_failed: 8
+red_passed: 17
+red_failure_rows: G1; G2 grades 1,2,4,5,6; G4; G6
+red_failure_class: assertion mismatch on success or schema status; no import error
+reference_command: scratch copy with grade: z.number().int().min(1).max(6)
+reference_exit: 0
+reference_tests: 25
+reference_failed: 0
+reference_skipped: 0
+
+mutant_results: incomplete; no MG1-MG15 breakage proof was run
+MG1: not_run; exit_code: unavailable; first_failing_row: unavailable
+MG2: not_run; exit_code: unavailable; first_failing_row: unavailable
+MG3: not_run; exit_code: unavailable; first_failing_row: unavailable
+MG4: not_run; exit_code: unavailable; first_failing_row: unavailable
+MG5: not_run; exit_code: unavailable; first_failing_row: unavailable
+MG6: not_run; exit_code: unavailable; first_failing_row: unavailable
+MG7: not_run; exit_code: unavailable; first_failing_row: unavailable
+MG8: not_run; exit_code: unavailable; first_failing_row: unavailable
+MG9: not_run; exit_code: unavailable; first_failing_row: unavailable
+MG10: not_run; exit_code: unavailable; first_failing_row: unavailable
+MG11: not_run; exit_code: unavailable; first_failing_row: unavailable
+MG12: not_run; exit_code: unavailable; first_failing_row: unavailable
+MG13: not_run; exit_code: unavailable; first_failing_row: unavailable
+MG14: not_run; exit_code: unavailable; first_failing_row: unavailable
+MG15: not_run; exit_code: unavailable; first_failing_row: unavailable
+
+THAI_GREP: staged test only exit 1 no output; record commit index scan reported concurrent Science path measure/runs/science_p4_book1_20261213/lesson-12.log
+RELEASE_LEAK_CHECK: staged test and record had no leak matches; tracked content/math and content-internal empty
+HYGIENE: git diff --cached --check exit 0 for each staged path
+EXCEPTION_GUARD: manual history/record/path review; recorded product SHA e86f2cecd2ab4d5e4a6483f5b9f5761d3dfb39f8; no product SHA absent from record in observed track range
+LOOK_CONTRACT_GUARD: phase diff product path dashboard/__tests__/math-lesson-grade.test.ts; recorded expected path matches
+SCHEMA_DIFF_GUARD: no schema commit in phase range; schema block change count 0
+PROJECT_TSC: not_run
+PROJECT_TESTS: not_run (Red window)
+
+Deviation: The mutant proof protocol is incomplete. The guards were reviewed from git history and the record, not run with their required controls. No push was run because the track strategy says each role never pushes.
