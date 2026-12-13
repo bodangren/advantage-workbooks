@@ -24,6 +24,7 @@ export const PRINT_BOOKS: Record<string, { project?: string; name?: string }> = 
     'adventure-8.1': { project: 'adventure-8.1-a2' },
     'adventure-8.2': { project: 'adventure-8.2-a2' },
     'adventure-8.3': { project: 'adventure-8.3-a2' },
+    'adventure-9.1': { project: 'adventure-9.1-a2' },
     'adventure-9.2': { project: 'adventure-9.2-a2' },
 };
 
