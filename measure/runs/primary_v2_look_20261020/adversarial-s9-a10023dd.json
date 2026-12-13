@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "primary_v2_look_20261020",
+  "phase": "Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]",
+  "baseline_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+  "role_base_sha": "a10023dd6d6049bd290a76ed6e073d5bf357b532",
+  "audited_head_sha": "a10023dd6d6049bd290a76ed6e073d5bf357b532",
+  "status": "pass",
+  "summary": "Run 10961 found no blocking product defect. All 39 adversarial tests passed. The role gate passed with 5036 tests in 280 files after nine exclusions.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "ADV-1 [Nit] adversarial-testing: proof-s5/s9f3-scorebox-check.py:135-147 accepts an extra Good (2/4) after Good (3/4). See measure/tech-debt.md:12."
+  ],
+  "evidence": [
+    "The starting HEAD matches the requested role base. The phase diff lists 29 dashboard paths, 2488 Measure paths and 150 Primary paths.",
+    "Only Measure files changed from e2b69694 to a10023dd. The renderer, templates, styles and both proof programs match 051372dd.",
+    "Both adversarial files match 44f3c142. The 18 renderer tests and 21 checker tests passed without skips. The CSS tests check computed rules, not pagination.",
+    "All 12 classic fixture hashes match eec618ea. Five chibi hashes differ. Only SPARSE, ABSENT and LEGACY differ from the parent of f32514b1.",
+    "Run 10926 reproduced ten unrelated failures in nine files at 5b34a772. Those nine files still match that base. R31 stays in scope.",
+    "The synthetic ADV-1 probe confirmed the earlier result. The checker accepts a conflicting Good label after a correct label but rejects the reverse order.",
+    "The late-finding rule sends proof tooling to tech debt. No CONTEST item arrived.",
+    "S9 changes no plan marker checker. The recheck driver rejected an empty book selection. The filter kept both English probes. S9 has no A5 aggregate pass claim.",
+    "The graph identified 15 affected tests. Graph checkpoint: no-report-warranted. Both graph commands returned structural data.",
+    "The gate quotes a bare &&. Vitest list returned zero files for dashboard-prefixed filters from the dashboard directory.",
+    "The Bash command keeps && inside its script and removes dashboard/ from each filter. Vitest list verified the exact 280-file complement of the nine exclusions.",
+    "The gate printed nine exclusions and passed. One outer heavy-run.sh wrapper held the lock. The log records the exact output and command.",
+    "The gate started at a10023dd. Commit 1b6508bb changed only a log and the plan. The dashboard still matched a10023dd after the gate."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only eec618ea a10023dd; git diff eec618ea a10023dd -- dashboard/lib dashboard/templates",
+    "git diff --exit-code 051372dd HEAD -- dashboard/lib dashboard/templates dashboard/app measure/runs/primary_v2_look_20261020/proof-s5/{s9f3-scorebox-check.py,s9f4-scorebox-recheck.sh}: exit 0.",
+    "repo-graph stats ./graph.db; repo-graph affected ./graph.db dashboard/lib/template-renderer.ts dashboard/lib/document-wrapper/chibi-quest-styles.ts --tests-only",
+    "Under heavy-run.sh in dashboard: npx vitest run __tests__/adversarial-s9-*.test.ts: 39 passed, exit 0. npx eslint __tests__/adversarial-s9-*.test.ts: exit 0. npx tsc --noEmit: exit 0.",
+    "Python compared git show <sha>:dashboard/__tests__/fixtures/section-order-hashes.json at eec618ea, 5b34a772, 508a40e1, f32514b1^, f32514b1, e2b69694 and a10023dd.",
+    "python3 -IB - called page_ok(4, base + 'Good(2/4)') in memory. The expected rejection assertion exited 1. See the log for the control cases.",
+    "S9F4_BOOKS=' ' bash proof-s5/s9f4-scorebox-recheck.sh . returned 1 for zero runs. The in-memory thai-filter.py clean probe preserved both English strings, exit 0.",
+    "Python shlex, glob and apply_exclusions with npx vitest list --filesOnly: 289 configured files, 280 selected, no extra or missing path. git diff --exit-code --quiet 5b34a772 a10023dd on the nine paths: exit 0.",
+    "PROJECT_TESTS=bash -o pipefail -c 'cd dashboard && CI=true npx vitest run \"${@#dashboard/}\" 2>&1 | tee /dev/stderr | sed -nE \"/^ *(Test Files|Tests|Duration)  [0-9]/p\" >> \"$S9_LOG\"' vitest dashboard/[_acl]*/**/*.test.ts*",
+    "Under heavy-run.sh: measure_interphase_checks.py role-gate --role adversarial with nine --exclude arguments: 280 files passed, 5036 tests passed, exit 0.",
+    "git status --porcelain content secondary primary: empty. git diff --quiet a10023dd -- dashboard: exit 0."
+  ],
+  "changed_files": [
+    "measure/runs/primary_v2_look_20261020/adversarial-s9-a10023dd.json",
+    "measure/runs/primary_v2_look_20261020/adversarial-s9-a10023dd.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.3-astra#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All 39 adversarial tests passed, but the checker still has the ADV-1 limitation at s9f3-scorebox-check.py:135-147."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The tests exercise the real renderer and checker, but adversarial-s9-renderer.test.ts:175 measures CSS rather than pagination."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only e2b69694 a10023dd lists only Measure files."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Vitest list confirmed that the gate selects exactly 280 of 289 files after the nine exclusions."}
+  ]
+}

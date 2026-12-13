@@ -1,0 +1,72 @@
+Run 10961. Route: openai/gpt-6.3-astra#high
+Phase base: eec618ea9815510b2e292f2e5f3117a0301cc20a
+Role base and pre-adversarial HEAD: a10023dd6d6049bd290a76ed6e073d5bf357b532
+Product audit: PASS. Role gate: PASS.
+
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp
+Wrapper: bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+cd dashboard && CI=true npx vitest run __tests__/adversarial-s9-*.test.ts
+Test Files  2 passed (2)
+Tests  39 passed (39)
+Duration  5.66s
+vitest=0
+npx eslint __tests__/adversarial-s9-*.test.ts: exit 0
+npx tsc --noEmit: exit 0
+
+Run 10926 reproduced 10 failures in 9 files at 5b34a77222c84aec8b553869f7095ab28d6a91b3.
+See adversarial-s9-e2b69694.log for the names. All nine files match the baseline. R31 stays in scope.
+ADV-1 remains a nonblocking note in measure/tech-debt.md:12. The proof checker ignores a second conflicting Good label.
+Run 10961 confirmed ADV-1 in memory with python3 -IB - and the real page_ok function.
+base = 'MYSCORE:/4Excellent(4/4)Good(3/4)Reviewneeded(2orless)'
+page_ok(4, base)[0]: True. Replacing Good(3/4) with Good(2/4) returned False.
+Adding Good(2/4) before the base returned False. Adding it after the base returned True.
+The independent rejection assertion exited 1 as in run 10926. This is not a Vitest failure.
+The driver returned 1 for S9F4_BOOKS=' ': runs: 0, unexpected results: 0.
+The filter kept the English probes with "never" and "do not". It dropped the th and label_th keys.
+
+Dry selection: dashboard/vitest.config.ts uses the default include and excludes node_modules and e2e/**.
+Vitest list --filesOnly found 289 files. The root glob selected those same paths under __tests__, app, components and lib.
+The gate uses shlex.join after expansion. It quotes a bare &&, so Bash must receive the whole script as one argument.
+The first filtered list returned 0 files because each filter still had the dashboard/ prefix.
+The second list removed that prefix inside Bash and returned 280 files, with no extra or missing path.
+Only the Vitest list command ran for discovery. The role gate owns the single suite run.
+
+The outer heavy-run.sh wrapper held the lock for the gate. The INFO notice refers to the gate's own wrapper lookup.
+S9_LOG=/home/daniebo/Desktop/Workbooks/measure/runs/primary_v2_look_20261020/adversarial-s9-a10023dd.log
+Exact PROJECT_TESTS value:
+bash -o pipefail -c 'cd dashboard && CI=true npx vitest run "${@#dashboard/}" 2>&1 | tee /dev/stderr | sed -nE "/^ *(Test Files|Tests|Duration)  [0-9]/p" >> "$S9_LOG"' vitest dashboard/[_acl]*/**/*.test.ts*
+Gate invocation:
+python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/Workbooks --role adversarial --track primary_v2_look_20261020 --phase "Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]" --baseline eec618ea9815510b2e292f2e5f3117a0301cc20a --result-file measure/runs/primary_v2_look_20261020/adversarial-s9-a10023dd.json --log-file measure/runs/primary_v2_look_20261020/adversarial-s9-a10023dd.log --exclude dashboard/__tests__/quest-cover-f10.test.ts --exclude dashboard/__tests__/quest-cover-f1f2.test.ts --exclude dashboard/__tests__/quest-cover-f3f6.test.ts --exclude dashboard/__tests__/quest-cover-hlogo.test.ts --exclude dashboard/__tests__/quest-cover-readers-r2.test.ts --exclude dashboard/__tests__/quest-cover-readers-r2b.test.ts --exclude dashboard/__tests__/quest-cover-readers-r2c.test.ts --exclude dashboard/__tests__/storytime-unit2-scope.test.ts --exclude dashboard/__tests__/storytime-unit2-word-keys.test.ts
+Vitest summary:
+ Test Files  280 passed (280)
+      Tests  5036 passed (5036)
+   Duration  1273.14s (tests 93%, environment 4%, import 2%, setup 1%)
+Exact gate output:
+INFO: excluded dashboard/__tests__/quest-cover-f10.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-f1f2.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-f3f6.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-hlogo.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-readers-r2.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-readers-r2b.test.ts
+INFO: excluded dashboard/__tests__/quest-cover-readers-r2c.test.ts
+INFO: excluded dashboard/__tests__/storytime-unit2-scope.test.ts
+INFO: excluded dashboard/__tests__/storytime-unit2-word-keys.test.ts
+INFO: no heavy-run wrapper found; running gate commands directly
+PASS: adversarial-testing gate passed
+Exit code: 0
+git status --porcelain content secondary primary: empty.
+The gate started at a10023dd. Commit 1b6508bb changed only a log and the plan.
+git diff --quiet a10023dd -- dashboard: exit 0.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: primary_v2_look_20261020
+phase: Phase S9: Interiors of the other 10 Primary books (PM order 2026-12-12 21:50) [phase_base_sha: eec618ea]
+commits: The two audit files share this commit.
+tests_run: Vitest 39 passed, exit 0. ESLint 0. TypeScript 0. Role gate 0: 5036 tests passed in 280 files.
+files_changed: measure/runs/primary_v2_look_20261020/adversarial-s9-a10023dd.{json,log}
+plan_updates: none
+known_failures: ADV-1 remains a nonblocking tooling note. The nine excluded files have ten unrelated baseline failures.
+handoff: run_id: 10961. GATE-1 is resolved at a10023dd. Keep ADV-1 in tech debt.
+END_MEASURE_AGENT_RESULT
