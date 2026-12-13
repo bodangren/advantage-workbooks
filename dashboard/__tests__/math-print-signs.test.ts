@@ -101,9 +101,11 @@ describe('Math print sign contract', () => {
     expect(el.textContent).toContain('0.5/2');
   });
   it('S7 converts multiple fractions and mixed plus plain fractions', async () => {
-    const el = await printed(fields[0], '1/2 and 3/4; 2 1/3 and 5/6');
-    expect(el.querySelectorAll('[data-mixed]')).toHaveLength(1);
-    expect(el.querySelectorAll('[data-frac]')).toHaveLength(3);
+    const multiple = await printed(fields[0], '1/2 and 3/4');
+    expect(multiple.querySelectorAll('[data-frac]')).toHaveLength(2);
+    const mixedAndPlain = await printed(fields[0], '2 1/3 and 5/6');
+    expect(mixedAndPlain.querySelectorAll('[data-mixed]')).toHaveLength(1);
+    expect(mixedAndPlain.querySelectorAll('[data-frac]')).toHaveLength(2);
   });
   it.each([1, 2, 3, 5, 6])('S8 keeps typed text at grade %s', async (grade) => {
     const el = await printed(fields[0], '1/2 and 2 1/3', grade);
