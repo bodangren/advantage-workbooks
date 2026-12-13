@@ -1,0 +1,161 @@
+{
+ "schema_version": 1,
+ "role": "look judge (gates S9-V10 and F3-G9, task S9.10 / S9.F3.4 Adventure 9.3, fix round 3), Measure Review C route",
+ "track": "primary_v2_look_20261020",
+ "phase": "Phase S9 fix round 3 (task S9.10 closes with this book; gate F3-G9)",
+ "audited_head_sha": "35167b28b055ea23d4c4756083940d8450bdeff8",
+ "role_base_sha": "35167b28b055ea23d4c4756083940d8450bdeff8",
+ "phase_base_sha": "eec618ea9815510b2e292f2e5f3117a0301cc20a",
+ "head_note": "HEAD was 35167b28 at the start and d0b90337 at the end (commits of other roles). git diff --name-only 35167b28 HEAD lists 0 files outside measure/ (35 files under measure/); it lists no kit, template, content, primary/adventure-9.3-a2 or registry file. I judged the delivered file against the manifest. I made no commit and edited no product file.",
+ "route": "claude-agent/sonnet#xhigh",
+ "run_id": "10868",
+ "mode": "report-only look judge; no commit; no product file edited; no spend; no database; no network call; no Thai quoted; no other book's file or cache touched",
+ "contract_applicability": "not_applicable for endpoints, error responses and route parity: the look gate reads the printed book. Path evidence: the delivered file is a PDF built from primary/adventure-9.3-a2 and the print kit; git diff --name-only 35167b28 HEAD lists no kit, template, content or project file. The QR addresses are covered by the QR decode (28 of 28 equal article_url and writing_practice_url of the project files).",
+ "criteria_source": "brief of run 10868; test-strategy.md parts 'Phase S9: Interiors of the other 10 Primary books' (gate S9-V10, white space decision of 2026-12-13) and 'Phase S9 fix round 3' (gate F3-G9, rule B-4, decision D-S9-26); look-judge-s9-adventure-9.1-b058059b.json (shape and method); look-judge-s9-adventure-9.2-2f16f131.json and .log (round 3 method and score box reading); look-judge-s9-fix3-brief.md; Green B logs jr-green-s9-10b-4172d98e.log (the defect) and jr-green-s9f3-adventure-9.3-e7cd7992.log (the rebuild)",
+ "inputs": {
+  "delivered_file": "/home/daniebo/Desktop/print-ready/Primary-Advantage-Adventure-9.3_PDFX-1a.pdf",
+  "sha256": "b62da46ecb5f841f2cf773ac72f2fa477fb73172d453d75cb543d6556d42d781",
+  "manifest_equal": true,
+  "manifest": "measure/runs/primary_v2_look_20261020/s9f3-adventure-9.3-manifest.txt (line 'delivered book'); equal at the start and at the end of the pass",
+  "pages": 254,
+  "page_size_mm": "210 x 285 (594.96 x 808.08 pt)",
+  "pdf": "PDF 1.3, PDF/X-1a:2001, 7 fonts embedded (CID TrueType), title 'Primary Advantage Workbook - Adventure 9.3', 29736263 bytes",
+  "chrome_book_pdf": "~/Desktop/print-ready/primary-v2-look/s9f3-adventure-9.3/adventure-9.3-a2.pdf, sha256 3cd51df3 equals the manifest line 'book adventure-9.3-a2', 254 pages; used for the word match of paragraph 1 (its text layer keeps the ligature letters)",
+  "look_inputs": "~/.cache/s9f3-adventure-9.3-look holds 254 page images, 8 contact sheets (sheet-08-p225-p254), page-index.tsv/json, page-map.tsv, page-blank.tsv. The old folder ~/.cache/s9-adventure-9.3-look (256 pages) was used only as the round 2 comparison. The file non-package-strings.json that the brief names is not in the new folder (see I3). My own 120 dpi rasters are in ~/.cache/s9-adventure-9.3-judge-r3/r120 (254 files)."
+ },
+ "gate_result": {
+  "gate": "S9-V10 and F3-G9",
+  "pages_in_book": 254,
+  "pages_looked_at": 254,
+  "looked_at_detail": "254 of 254 tiles on the 8 contact sheets (about 30 dpi); 13 pages one by one at 150 dpi (2, 3, 5, 139, 155, 156, 157, 171, 204, 205, 206, 239, 254); the 14 score box rows at 200 dpi crops (13, 30, 47, 64, 81, 97, 112, 128, 144, 160, 177, 193, 209, 226); group views at about 48 dpi of the same page type (11 montages: lesson starts, step 3 groups of 10 + 4 lessons, step 4 alone, step 5, step 5 and 6, step 2 continuation, step 3 continuation, step 7, step 8, step 9); side by side views of 233, 234 and 157 against the round 2 build; machine checks on all 254 pages",
+  "pages_with_findings": 101,
+  "pages_with_findings_note": "all nonblocking: 90 white-space pages (89 over 35 percent at 120 dpi plus page 41 at 35.0 on the threshold, which the 80 dpi table of Green counts) and 11 other pages: 1 (N3), 38 (N8), 122 and 130 (N6), 155 and 156 and 204 and 205 (N10, rule B-4 split), 205 also N12 (picture), 234 and 235 (N11), 254 (N4)",
+  "blocking_findings_count": 0,
+  "blocking_pages": [],
+  "worst_pages": [3, 222, 203, 219, 13, 30, 47, 64, 97, 112, 160, 177, 209, 226, 23, 57, 91, 154, 75, 138, 170, 8, 26, 123, 189, 79, 126, 142, 191, 41],
+  "worst_pages_note": "all nonblocking. Page 3 (86.8 percent blank, 247 mm, ToC page 2 of 2 with 2 entries). Page 222 (62.7, 179 mm). Pages 203 and 219 (62.4, 178 mm). 10 N2 pages at 61.3 (175 mm). Pages 23, 57, 91 and 154 (60.6, 173 mm). 7 lone step 4 pages at 51.0 to 53.7; 4 lone step 5 pages at 36.6.",
+  "lessons_10_and_13_verdict": "PASS. Page 155 (lesson 10) and page 204 (lesson 13) each hold the step 3 header, the QR block, the marking key, the hero picture and the first lines of paragraph 1 on ONE page. The key line and the paragraph number '1' stand on that page. Paragraph 1 splits: 176 of 202 words stay on page 155 and 26 words (4 lines) print in the left column at the top of page 156; 166 of 181 words stay on page 204 and 15 words (2 lines) print at the top of page 205. The split is readable and nothing clips. See N10.",
+  "gate_passes": true,
+  "reason": "every page was looked at (254 of 254) and 0 blocking findings stand; the step 3 group stands on one page in 14 of 14 lessons (0 lone group pages; round 2 had 2); the ToC prints 14 of 14 entries with the right start pages (12 on page 2, 2 on page 3); the score box reads '/ 4' with the three labels of 4 on 14 of 14 pages; the chips print on one line on 14 of 14 start pages; 28 of 28 QR codes decode to the right address; 42 of 42 pictures are present and filled at 300 ppi; no page is lost or doubled against the round 2 build"
+ },
+ "overall_verdict": "PASS. 254 of 254 pages looked at. 0 blocking findings. Lessons 10 and 13, the defect of the failed build, are fixed: the step 3 header, QR block, key, hero picture and the first lines of paragraph 1 stand on one page (155 and 204), and paragraph 1 continues in the left column at the top of the next page (156 and 205) with all 202 and 181 words present and in order. The score box prints 'MY SCORE: / 4' with 'Excellent (4/4)', 'Good (3/4)' and 'Review needed (2 or less)' on 14 of 14 pages, and each lesson holds 4 questions. The ToC prints 14 of 14 entries with the right start pages (5, 21, 38, 55, 72, 89, 105, 120, 136, 152, 168, 185 on page 2; 201, 217 on page 3). The book holds 254 pages against 256 in the failed build: pages 5 to 154 are pixel-equal to the old build except the 9 score box bands, pages 158 to 203 and 206 to 254 are the old pages 159 to 204 and 208 to 256 (page number glyphs and the score box band differ only), and only the pages of lessons 10 and 13 that carry the split (155 to 157 and 204 to 206 of the new book) are new.",
+ "summary": "Adventure 9.3 interior after kit fix round 3: 254 pages, 14 lessons, 13 steps in order in each lesson. ToC pages 2 and 3, tracker page 4, first lesson page 5, last page 254. Header strips 'Primary Advantage . Adventure 9.3 . A2+' on the 14 lesson starts (5, 21, 38, 55, 72, 89, 105, 120, 136, 152, 168, 185, 201, 217) and on no other page. Lesson ranges 1:5-20, 2:21-37, 3:38-54, 4:55-71, 5:72-88, 6:89-104, 7:105-119, 8:120-135, 9:136-151, 10:152-167, 11:168-184, 12:185-200, 13:201-216, 14:217-233; glossary 234-236, answer key 237-239, spelling practice 240-253, certificate 254. N2 (last question and score box alone) in 10 of 14 lessons. N8 (start title wraps) 1 of 14 (page 38). S9.F3 class A (lone step box) 7 step 4 pages and 4 step 5 pages, equal to the baseline counts. 14 of 14 step 3 groups on one page.",
+ "blocking_findings": [],
+ "nonblocking_findings": [
+  "N1 [Nit] White space: 89 pages hold more than 35 percent blank at 120 dpi (Green's 80 dpi table lists 90; page 41 stands at 35.0, on the threshold). 34 pages are over 50 percent and 18 over 60 percent. Classes with percent and mm: A step 2 tail page before a step 3 group that the keep container moved to a page top, 10 pages: 23 (60.6, 173), 40 (48.4, 138), 57 (60.6, 173), 74 (48.4, 138), 91 (60.6, 173), 138 (50.2, 143), 154 (60.6, 173), 170 (50.2, 143), 203 (62.4, 178), 219 (62.4, 178). B group page after the container, 2 pages: 75 (44.1), 171 (35.1). C Thai translation page at the lesson end, 14 pages: 20, 37, 54, 71, 88, 104, 119, 135, 151, 167, 184, 200, 216, 233 (37.1 to 47.7). D front and back sections, 16 pages: 3 (86.8, 247), 236 (35.6), 239 (40.9), 241 to 252 (38.5), 253 (36.6). E step 8 pages, 14 pages at 36.2 (103 mm): 14, 31, 48, 65, 82, 98, 113, 129, 145, 161, 178, 194, 210, 227. F see N2, 10 pages at 61.3 (175 mm). G step 3 article continuation pages, 12 pages: 8 (51.2), 9 (35.9), 26 (59.7), 42 (51.1), 59 (54.2), 60 (40.6), 77 (49.5), 123 (57.1), 125 (37.8), 172 (54.2), 189 (58.4), 222 (62.7, 179 mm). X step box alone, 11 pages, see N9. Total 10+2+14+16+14+10+12+11 = 89. The failed build held 93 pages over 35 percent (77 lesson pages, worst lesson pages 155 and 205 at 76.6); this build holds 90 (74 lesson pages) and its worst lesson page is 222 at 62.7. Not blocking under the S6 decision.",
+  "N2 [Minor, as in the other S9 books] In 10 of 14 lessons the last multiple choice question (question 4) and the score box stand alone on a page, 61.3 percent blank (175 mm): pages 13, 30, 47, 64, 97, 112, 160, 177, 209, 226 (lessons 1, 2, 3, 4, 6, 7, 10, 11, 13, 14). In lessons 5, 8, 9 and 12 (pages 81, 128, 144, 193) the page holds questions 2 to 4 and the score box. The failed build had the same 10 lessons. The PM may decide whether it needs a layout fix.",
+  "N3 [Nit, shared template] Title page (page 1): the brown block starts 5.3 mm from the top and ends at 279.8 mm, so a white band of 5.3 mm shows at the top and 5.2 mm at the bottom. The book name prints on two lines in the white card: 'ADVENTURE' and '9.3', then 'Level A2+' and 'Learning Made Fun'. Equal to the failed build (pixel-equal) and to the other S9 books.",
+  "N4 [Nit, shared template] Certificate (page 254): the thick outer border has no bottom edge; the inner gold line closes the frame. The text reads 'Adventure 9.3 Level A2+'. Equal to the other S9 books.",
+  "N5 [Nit] The table of contents lists the 14 lessons only. It has no line for the glossary (234), answer key (237), spelling practice (240) or certificate (254).",
+  "N6 [Info] Text layer only: 2 zero-height 'fi' boxes (0.4 mm wide) at x 2.4 and 2.5 mm on pages 122 and 130. The printed glyphs are right on the 120 dpi rasters. Same artefact as in the earlier S9 books.",
+  "N7 [Info] ToC layout: page 2 holds 12 entries (10 of 12 wrap to two lines, pitch 16.9 to 17.2 mm; entries 2 and 5 stay on one line, pitch 10.3 and 10.6 mm), page 3 holds 2 entries and is 86.8 percent blank (247 mm). The last entry bottom on page 2 is at 232.4 mm and the footer at 266.8 mm. Decision D-S9-11 covers this. Nothing clips.",
+  "N8 [Nit] 1 of 14 lesson start titles wraps to two lines: lesson 3, page 38 ('Four Steps to Melon with / Cream'). The header band is 43.0 mm tall against 29.0 mm on the 13 other start pages. The chips 'Level 9' and 'CEFR A2+' stay on one line on 14 of 14 start pages (brown pill 5.9 mm, gold pill 5.1 mm; page 5: 5.3 and 5.3 mm). Nothing clips or overlaps. The failed build had the same 1 of 14.",
+  "N9 [Nit, S9.F3 class A; rule A-1 not run by PM decision D-S9-22] The step 4 Vocabulary Collection box stands alone on 7 pages: 27, 44, 61, 78, 174, 190, 223 (lessons 2, 3, 4, 5, 11, 12, 14; 53.7 percent blank, 153 mm; page 174 51.0). The step 5 Deep Reading box stands alone on 4 pages: 79, 126, 142, 191 (lessons 5, 8, 9, 12; 36.6 percent blank, 104 mm; step 6 moves to the next page). Counts equal the baseline of the failed build (7 and 4, shifted by the page numbers). Every header, instruction and box is whole on its page, so nothing is an orphan. 0 pages hold a step 3 header, QR block or key alone (the failed build held 2: 155 and 205).",
+  "N10 [Nit, new by design, rule B-4 / decision D-S9-26] The split of paragraph 1 in lessons 10 and 13. Lesson 10: page 155 holds the step 3 header (y 24 mm), the QR block, the key line, the hero picture (85 mm, left column) and paragraph 1 from its first line to the foot of the right column (176 words, 23 lines, last text at 261.8 mm, 3.2 mm above the footer zone). The tail of 26 words (4 lines, starting 'smiled. The bus drove on ...') prints in the LEFT column at the top of page 156, in the same type and line height, with no number badge. Paragraph 2 follows with its badge '2' about 10 mm below the last tail line; its picture stands in the right column from y 56 mm. The right column stays empty beside the tail (about 36 mm). Lesson 13: page 204 holds the same group and 166 of 181 words (last line ends '... Sam looked at her hand on the strap. \"I'); the tail of 15 words (2 lines, starting 'felt the same last year,') prints at the top of the left column of page 205; the picture of paragraph 2 starts at y 39 mm. Reading: the sentence breaks at the foot of the right column and continues at the top of the left column of the next page, which is the natural reading order of a book. The tail is in lower case, so it reads as a continuation, and the badge '2' marks the next paragraph. No line is clipped, lost or doubled (word match of paragraph 1 against the package text: 202 of 202 and 181 of 181 words in order; the other 12 lessons 14 of 14 complete on the group page). No column is misaligned. The left column under the hero picture on pages 155 and 204 is empty (about 95 mm), as on every group page. The accepted lessons that fit (3, 5, 9, 11) print the same page 1 layout, with paragraph 1 ending on the page.",
+  "N11 [Nit] Glossary (pages 234 to 236): some Thai glosses wrap to a second line (page 234 read at 80 dpi, for example the glosses of 'advertisement', 'anybody', 'anyway', 'career'; several more on pages 235 and 236 on the contact sheet tile). The wrap is at a comma boundary and nothing clips. Same as in the earlier S9 books.",
+  "N12 [Info, picture content] Page 205, picture of paragraph 3 (the rules board): the board text reads 'Walk on the left of [faint ghost word] the stairs.' The faint ghost word before 'the stairs' is in the picture file. The page is pixel-equal to the page of the failed build (old page 207 shifted), so it is not new and not a kit defect.",
+  "N13 [Info, record] The brief names a file non-package-strings.json in ~/.cache/s9f3-adventure-9.3-look. The folder does not hold it (it holds page-index.tsv/json, page-map.tsv, page-blank.tsv, pages, sheets). The old folder ~/.cache/s9-adventure-9.3-look holds a file with that name. The Green commit 04ab49f1 (later than the build) says the rebuild now writes the list. It does not touch the look judgement. I made my own blank table.",
+  "N14 [Info, record] Green's table counts 90 pages over 35 percent, my 120 dpi table 89. The only difference is page 41 (35.0 percent, on the threshold). Largest difference of the two tables 0.6 points. The set of pages is otherwise equal.",
+  "N15 [Info] look-judge-s6-orphans.py flags page 239 (answer key foot): the last line is the hint of lesson 14, 'Short Answer Hint: The rooms are ___.' It ends a key entry, not a step. I read the page at 150 dpi. 0 real orphans.",
+  "N16 [Info] Text layer: the delivered PDF/X file reads the 'll' of 'Excellent' and some 'fi' ligatures as missing letters (known artefact of the S9 books). The printed glyphs are right on the 200 dpi crops of all 14 score boxes. The Chrome book PDF text layer holds the full words and was used for the word match.",
+  "N17 [Limit] 13 pages were opened one by one at 150 dpi and 14 score box rows as 200 dpi crops. 165 pages carry a view above the tile level (those, 3 side by side views and 11 group montages at about 48 dpi). 89 pages were seen on the contact sheet tile (about 30 dpi), by machine checks and by the pixel comparison only: 1, 4, 16 to 20, 33 to 37, 50 to 54, 67 to 71, 84 to 88, 100 to 104, 115 to 119, 131 to 135, 147 to 151, 163 to 167, 180 to 184, 196 to 200, 212 to 216, 229 to 232, 235 to 238, 240 to 253 (step 9 continuation, steps 10 to 13, Thai translation, tracker, glossary, answer key and spelling pages). The round 2 build of this book had no look judge, so pixel equality with it is context and not a baseline of judged pages."
+ ],
+ "special_question_lessons_10_and_13": {
+  "question": "Do the step 3 header, QR block, marking key, hero picture and first lines of paragraph 1 stand on one page in lessons 10 and 13, and how does the split of paragraph 1 look?",
+  "ruling": "Yes. Page 155 (lesson 10) and page 204 (lesson 13). Verdict: PASS. The split is readable and nothing is clipped, lost or doubled. It is a nonblocking look note (N10).",
+  "detail": "Page 155: header 'First Reading' with number 3 at y 24 mm, QR block, key line '= save this sentence' with the paragraph badge '1' directly below, hero picture 'Lily finds a purse.' in the left column, paragraph 1 in the right column from its first line to the foot (176 words). Page 156: the tail of paragraph 1 (26 words, 4 lines) in the left column at the top, then paragraph 2 with its picture and paragraph 3 with its picture, last text 242.5 mm. Page 157: paragraphs 4 and 5 full width and the step 4 box. Page 204: same group, paragraph 1 to the foot (166 words, last text 253.3 mm). Page 205: tail of 15 words (2 lines), paragraph 2 with picture, paragraph 3 with picture. Page 206: paragraphs 4 and 5 and the step 4 box. Lesson ranges 152-167 and 201-216 (16 pages each, 17 in the failed build). P17, P20 and V15 of Green read 14 of 14 and agree with this reading.",
+  "comparison_with_fitting_lessons": "Pages 139 (lesson 9) and 171 (lesson 11), and the group view of lessons 2 to 9, 11 and 14 show the same page: same header, QR block, key, picture frame, caption and right column. Only the end of paragraph 1 differs.",
+  "numbers": "lesson 10: paragraph 1 = 202 words; page 155 right column 176 words; page 156 left column top 26 words; complete True. lesson 13: 181 words; 166 on page 204; 15 on page 205; complete True. Lessons 1 to 9, 11, 12, 14: the whole paragraph 1 (58 to 167 words) stands on the group page."
+ },
+ "special_question_score_box": {
+  "question": "Does the score box print the total of the questions and the three labels on all 14 lessons?",
+  "ruling": "Yes, 14 of 14 pages. 'MY SCORE:' with a circle and '/ 4'; labels 'Excellent (4/4)', 'Good (3/4)', 'Review needed (2 or less)'. Each lesson holds 4 questions (package print.mcq 4 in 14 of 14; the printed step 7 holds questions 1 to 4 in 14 of 14). The box and its three pills stay inside the band; the pills sit under the box on the same page.",
+  "pages": "13, 30, 47, 64, 81, 97, 112, 128, 144, 160, 177, 193, 209, 226",
+  "alone_at_page_foot": "0. 10 pages hold question 4 and the score box at the page top (N2: 13, 30, 47, 64, 97, 112, 160, 177, 209, 226; score box at y 93.7 mm, lowest text 108.9 mm). 4 pages hold questions 2 to 4 and the score box at y 233.4 mm, lowest text 248.9 mm (81, 128, 144, 193)."
+ },
+ "special_question_toc": {
+  "question": "Does the ToC (pages 2 and 3) hold 14 entries with the right start pages?",
+  "ruling": "Yes.",
+  "toc_detail": "Page 2 (read in full at 150 dpi): entries 1 to 12 with printed numbers 5, 21, 38, 55, 72, 89, 105, 120, 136, 152, 168, 185. Page 3 (read in full at 150 dpi): entries 13 and 14 with 201 and 217. look-judge-s9-10-textchecks.py read 12 of 12 on page 2 equal to the 14 header-strip start pages (5, 21, 38, 55, 72, 89, 105, 120, 136, 152, 168, 185, 201, 217); I read page 3 by sight. Nothing is clipped. Tracker page 4 holds 14 titles and 14 circles. Green P21 reads [12, 2], 14 of 14."
+ },
+ "checks": {
+  "toc": "page 2: 12 entries; page 3: 2 entries; 14 of 14 equal the start pages; PASS",
+  "chips": "14 of 14 start pages one line (pills 5.9 and 5.1 mm; page 5 5.3 and 5.3 mm); band 29.0 mm on 13 of 14 and 43.0 mm on page 38; PASS with nonblocking note N8",
+  "step3_group": "header, QR text, key text and paragraph 1 on one page in 14 of 14 lessons (pages 7, 24, 41, 58, 75, 92, 107, 122, 139, 155, 171, 187, 204, 220; each page also holds the hero picture per pdfimages); 0 lone group pages; paragraph 1 word match: 14 of 14 complete (12 whole on the group page, lessons 10 and 13 continue on the next page)",
+  "front_matter_strings": "page 1: PRIMARY ADVANTAGE, ADVENTURE and 9.3 (two lines), Level A2+; header strip on the 14 lesson starts and on no other page (0 strip-like texts elsewhere); PDF title 'Primary Advantage Workbook - Adventure 9.3'; certificate 'Adventure 9.3 Level A2+'",
+  "forbidden_strings": "Origins, Legend, Hero, Preface, Quest, Adventure 7, 8, 9.1, 9.2, 9.0, 'Adventure 9.3 9.3', Level 4 to 8, A0, A1, A1+, A2 without the plus sign, B1, B2, C1, Pre-A1, Movers, Flyers, Reading Advantage, Mastery, Tutor: 0 hits; 'Starters' only in 'Sentence Starters' (28 hits on 28 pages)",
+  "step_order": "13 step headers in the S4.1 order in 14 of 14 lessons; back sections in order (Glossary 234-236, Answer Key 237-239, Spelling Practice 240-253, Certificate 254); footer 'Page n' right on 253 of 253 pages (2 to 254)",
+  "lesson_ranges": "1:5-20, 2:21-37, 3:38-54, 4:55-71, 5:72-88, 6:89-104, 7:105-119, 8:120-135, 9:136-151, 10:152-167, 11:168-184, 12:185-200, 13:201-216, 14:217-233 (equal to Green B and to the brief)",
+  "qr": "14 step 3 QR boxes (pages 7, 24, 41, 58, 75, 92, 107, 122, 139, 155, 171, 187, 204, 220) and 14 step 12 QR boxes (pages 18, 35, 52, 69, 86, 102, 117, 133, 149, 165, 182, 198, 214, 231); 28 of 28 decode (jsqr, 300 dpi) to https://primary.reading-advantage.com/b/a9-3/<n> and /writing; each equals article_url or writing_practice_url of the project file; code 18.4 mm (step 3) and 20.1 mm (step 12)",
+  "pictures": "42 images on 33 pages, each 85 x 85 mm at 299 to 301 ppi, 0 under 150 ppi; 42 of 42 picture windows hold drawn content (grey-level spread 43.8 to 80.4); all 14 hero pictures seen at 120 to 150 dpi, the others in the group views",
+  "text_layer": "0 words outside the page box; 2 words within 3 mm of the edge (N6); 0 overlapping word boxes; 0 replacement or box characters; census: 1 non-ASCII non-Thai character (U+2022 bullet, 71 uses on 29 pages); Thai characters in the text layer of 73 pages (expected); Thai glyphs seen on pages 5, 233, 234 and the vocabulary pages with no tofu; 7 fonts embedded (Sarabun and Mitr for Thai)",
+  "margins": "left margin 19.9 to 20.1 mm and right margin 19.9 to 22.6 mm on 253 pages; page 1 full bleed; 0 pages without body ink",
+  "orphans": "look-judge-s6-orphans.py: 1 flag (page 239), a false positive (N15); 0 real orphans; no step header, QR box or heading alone at a page foot seen in any view",
+  "pdf": "PDF 1.3, PDF/X-1a:2001, 594.96 x 808.08 pt (210 x 285 mm), 254 pages, 7 fonts embedded, 29736263 bytes",
+  "round2_comparison": "pixel comparison of the 80 dpi page images of the old look folder (256 pages, the build of run 10832) and the new folder (254): new pages 1, 4 to 12, 14 to 29, 31 to 46, 48 to 63, 65 to 80, 82 to 96, 98 to 111, 113 to 127, 129 to 143, 145 to 154 equal the old pages with the same number; the 9 score box pages of lessons 1 to 9 differ in one band; pages 2 and 3 differ (ToC numbers); new 158 to 203 equal old 159 to 204 and new 206 to 254 equal old 208 to 256 except the page number glyphs and the score box band (mean grey difference under 0.30); changed: new 155, 156, 157, 204, 205 (rule B-4). The 5 pages were read at 150 dpi. 2 pages (233, 234) show a sub-pixel shift of a few Thai rows only."
+ },
+ "commands": [
+  "git rev-parse HEAD (35167b28 at the start; d0b90337 at the end); git diff --name-only 35167b28 HEAD lists 0 files outside measure/ and no kit, template, content or Adventure 9.3 project file; sha256sum of the delivered file and of the Chrome book PDF against the manifest (equal at the start and at the end); pdfinfo; pdffonts",
+  "heavy-run.sh bash look-judge-s9-render.sh (120 dpi, 254 pages) into ~/.cache/s9-adventure-9.3-judge-r3/r120; heavy-run.sh python3 look-judge-s9-10-renderlist.py (150 dpi, 21 pages)",
+  "heavy-run.sh python3 look-judge-s9-10-batch1.py (analyze, textchecks, steps, margins, census, toc, orphans) and look-judge-s9-10-batch2.py (qr, chips, picframes, images, edgewords, classify, pdfimages); look-judge-s9-groups.py (group views)",
+  "python3 -I -B look-judge-s9-10-step3pages.py, -para1.py (paragraph 1 word match against the package text), -scorebox.py (score box text layer and 200 dpi crops), -mcq.py (questions per lesson), -shiftmap.py and -diffbox.py (round 2 comparison), -blankcmp.py (blank tables and lone boxes); helper look-judge-s9-10-keys.py"
+ ],
+ "evidence": [
+  "scratch cache /home/daniebo/.cache/s9-adventure-9.3-judge-r3/ (r120 rasters, z150 views, groups, sb score box crops, mont, cmp, out); helper scripts measure/runs/primary_v2_look_20261020/look-judge-s9-10-*",
+  "inputs read: ~/.cache/s9f3-adventure-9.3-look sheets 1 to 8, page-index.tsv, page-blank.tsv; the Green B logs jr-green-s9-10b-4172d98e.log and jr-green-s9f3-adventure-9.3-e7cd7992.log; manifest s9f3-adventure-9.3-manifest.txt; gate records page-report.txt and compare-look.txt; the round 3 judge files of Adventures 9.2, 8.1 and 8.3 and the Adventure 9.1 judge result as method",
+  "lesson 10 and 13 pages: /home/daniebo/.cache/s9-adventure-9.3-judge-r3/z150/p-155.png, p-156.png, p-157.png, p-204.png, p-205.png, p-206.png (150 dpi); ToC pages p-002.png and p-003.png",
+  "page-seen table: see the log, section 'Page-seen table'"
+ ],
+ "page_seen_table": "254 of 254 pages marked. Z150 (single page, 150 dpi, 13 pages): 2, 3, 5, 139, 155, 156, 157, 171, 204, 205, 206, 239, 254. SB (score box row, 200 dpi crop, 14 pages): 13, 30, 47, 64, 81, 97, 112, 128, 144, 160, 177, 193, 209, 226. CMP (side by side with the round 2 page): 157, 233, 234. G (group montage, about 48 dpi): lesson starts 5, 21, 38, 55, 72, 89, 105, 120, 136, 152, 168, 185, 201, 217; step 3 groups 24, 41, 58, 75, 92, 139, 155, 171, 204, 220 and 7, 107, 122, 187; step 4 alone 27, 44, 61, 78, 174, 190, 223; step 5 and 6 pages 11, 28, 45, 62, 79, 80, 95, 110, 126, 127, 142, 143, 158, 175, 191, 192, 207, 224; step 2 continuation pages 6, 7, 22, 23, 39, 40, 56, 57, 73, 74, 90, 91, 106, 107, 121, 122, 137, 138, 153, 154, 169, 170, 186, 187, 202, 203, 218, 219; step 3 continuation 8, 9, 10, 25, 26, 42, 43, 59, 60, 76, 77, 93, 94, 108, 109, 123, 124, 125, 140, 141, 156, 157, 172, 173, 188, 189, 205, 206, 221, 222; step 7 starts 12, 29, 46, 63, 80, 96, 111, 127, 143, 159, 176, 192, 208, 225; step 8 starts 14, 31, 48, 65, 82, 98, 113, 129, 145, 161, 178, 194, 210, 227; step 9 starts 15, 32, 49, 66, 83, 99, 114, 130, 146, 162, 179, 195, 211, 228. C (contact sheet tile, about 30 dpi, 8 sheets): 1-254. A (machine checks: blank table, text layer, steps, margins, orphans, images, QR, ToC, chips): 1-254. D (pixel comparison with the round 2 build): 1-254.",
+ "changed_files": [],
+ "files_written": [
+  "measure/runs/primary_v2_look_20261020/look-judge-s9-adventure-9.3-35167b28.json",
+  "measure/runs/primary_v2_look_20261020/look-judge-s9-adventure-9.3-35167b28.log",
+  "measure/runs/primary_v2_look_20261020/look-judge-s9-10-textchecks.py",
+  "measure/runs/primary_v2_look_20261020/look-judge-s9-10-batch1.py",
+  "measure/runs/primary_v2_look_20261020/look-judge-s9-10-batch2.py",
+  "measure/runs/primary_v2_look_20261020/look-judge-s9-10-renderlist.py",
+  "measure/runs/primary_v2_look_20261020/look-judge-s9-10-step3pages.py",
+  "measure/runs/primary_v2_look_20261020/look-judge-s9-10-para1.py",
+  "measure/runs/primary_v2_look_20261020/look-judge-s9-10-scorebox.py",
+  "measure/runs/primary_v2_look_20261020/look-judge-s9-10-mcq.py",
+  "measure/runs/primary_v2_look_20261020/look-judge-s9-10-keys.py",
+  "measure/runs/primary_v2_look_20261020/look-judge-s9-10-shiftmap.py",
+  "measure/runs/primary_v2_look_20261020/look-judge-s9-10-diffbox.py",
+  "measure/runs/primary_v2_look_20261020/look-judge-s9-10-blankcmp.py"
+ ],
+ "test_strategy_violations": [],
+ "live_contract_violations": [],
+ "prod_wiring_violations": [],
+ "route_parity_violations": [],
+ "questions_for_orchestrator": [],
+ "optional_decision_for_pm": "1) N10: the tail of paragraph 1 prints in the left column of the next page in lessons 10 and 13 (rule B-4, decision D-S9-26); accept it as a look note. 2) N9: the lone step 4 box (7 pages) and the lone step 5 box (4 pages) stay, as rule A-1 goes to the monorepo print kit card (D-S9-22). 3) N2: the last question and the score box stand alone on 10 pages; still an open optional layout decision. 4) N8: the title of lesson 3 wraps (page 38); the title page book name prints on two lines. 5) D-S9-11: the second ToC page with 2 entries (86.8 percent blank) is accepted by default.",
+ "confidence": "high for the lessons 10 and 13 pages, the score box, the ToC, the chips, the QR codes, the pictures, the step order, the header strips, the text checks, the paragraph 1 word match and the white-space numbers (numbers from scripts and 150 or 200 dpi views); medium-high for the pages judged on contact sheets and in group views (30 to 48 dpi, not opened one by one at 150 dpi)",
+ "retry_recommendation": "none",
+ "status": "pass",
+ "handoff": null,
+ "facts_changed": [],
+ "route_to_green": "none",
+ "ratings": [
+  {
+   "axis": "correctness",
+   "score": 5,
+   "evidence": "254 of 254 pages looked at; pages 155 and 204 read at 150 dpi hold the step 3 header, QR block, key, hero picture and paragraph 1 on one page, and look-judge-s9-10-para1.py matches 202 of 202 and 181 of 181 paragraph 1 words in order; the score box reads '/ 4' with 3 labels on 14 of 14 pages."
+  },
+  {
+   "axis": "test_meaning",
+   "score": 4,
+   "evidence": "Green P17, P20, V15 (14 of 14, lessons 10 and 13 same_page True) and P21 (14 entries) agree with my independent read, and the score box control agrees with my 200 dpi crops; no check measures how the split looks, N2 or the lone step boxes."
+  },
+  {
+   "axis": "scope_discipline",
+   "score": 5,
+   "evidence": "git diff --name-only 35167b28 HEAD lists 0 files outside measure/; the delivered file sha256 b62da46e equals the manifest at the start and at the end; I wrote only under measure/runs and the scratch cache."
+  },
+  {
+   "axis": "evidence_quality",
+   "score": 5,
+   "evidence": "every number comes from a script in measure/runs/primary_v2_look_20261020/look-judge-s9-10-* or look-judge-s9-* (blank table 89 pages, QR 28 of 28, 42 pictures at 300 ppi, shift map against the round 2 build) and from the 150 dpi pages p-155, p-156, p-204, p-205."
+  }
+ ]
+}
