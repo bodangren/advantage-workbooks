@@ -13,8 +13,8 @@ import re
 import subprocess
 import sys
 
-MARKS = re.compile('[ัิ-ฺ็-๎]')
-THAI = re.compile('[฀-๿]')
+MARKS = re.compile('[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]')
+THAI = re.compile('[\u0e00-\u0e7f]')
 
 
 def thai_strings(obj, out):
@@ -36,7 +36,7 @@ def thai_strings(obj, out):
 def base(s):
     """Base letters only: no spaces, no combining marks, no digits, no Latin."""
     s = MARKS.sub('', s)
-    return ''.join(ch for ch in s if 'ก' <= ch <= 'ฮ' or ch in 'ะาำเแโใไๅ')
+    return ''.join(ch for ch in s if '\u0e01' <= ch <= '\u0e2e' or ch in '\u0e30\u0e32\u0e33\u0e40\u0e41\u0e42\u0e43\u0e44\u0e45')
 
 
 def main():
