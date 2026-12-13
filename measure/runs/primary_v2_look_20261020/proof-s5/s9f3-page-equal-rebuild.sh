@@ -99,6 +99,10 @@ fi
 echo "the kit file is unchanged between the build and the manifest"
 
 step "look inputs" heavy "export TMPDIR=$TMP_CHROME; cd $P && python3 -I -B make-s6-look.py"
+# The blank table and the list of the strings that do not come from a package are the judge inputs
+# of the book. The counter of gate F3-G4 reads the blank table, so the table runs with the build.
+step "blank table" heavy "export TMPDIR=$TMP_CHROME; cd $P && python3 -I -B s9-blank-table.py"
+step "thai input" heavy "export TMPDIR=$TMP_CHROME; cd $P && python3 -I -B make-s6-thai-input.py"
 
 # The page-equal gate: the page counts must be equal. The changed page count is reported.
 echo "== $BOOK: the page comparison ($(date +%H:%M:%S))"
