@@ -1,0 +1,238 @@
+{
+  "run_id": 11038,
+  "route": "claude-agent/sonnet#xhigh",
+  "role": "review-c",
+  "track": "science_p4_book1_20261213",
+  "phase": "Phase 2: Lessons 1 to 7 and the first content review",
+  "task": "The content review of lessons 1 to 7",
+  "round": 1,
+  "role_base_sha": "0cfd9f7da7b3ace41e22576ac99f5416ff7293a9",
+  "phase_base_sha": "d8a1885da7228afe2ce9b0c306b8be0031c4830d",
+  "audited_head": "0cfd9f7da7b3ace41e22576ac99f5416ff7293a9",
+  "audited_head_current": true,
+  "contract_applicability": "not_applicable",
+  "contract_applicability_evidence": {
+    "why": "The phase delivers lesson packages and records. It adds no endpoint, no route, no error response and no user interface file.",
+    "phase_diff_command": "git diff --name-only d8a1885da7228afe2ce9b0c306b8be0031c4830d HEAD",
+    "phase_diff_paths": [
+      "measure/runs/science_p4_book1_20261213/lesson-01.log",
+      "measure/runs/science_p4_book1_20261213/lesson-02.log",
+      "measure/runs/science_p4_book1_20261213/lesson-03.log",
+      "measure/runs/science_p4_book1_20261213/lesson-04.log",
+      "measure/runs/science_p4_book1_20261213/lesson-05.log",
+      "measure/runs/science_p4_book1_20261213/lesson-06.log",
+      "measure/runs/science_p4_book1_20261213/lesson-07.log",
+      "measure/runs/science_p4_book1_20261213/phase2-base.log",
+      "measure/tracks/science_p4_book1_20261213/plan.md"
+    ],
+    "paths_under_dashboard": 0,
+    "product_files_changed_since_track_base": 0
+  },
+  "verdict": "fail",
+  "verdict_reason": "One blocking content finding is open (F1, lesson 7). The look check found no blocking finding in 75 pages.",
+  "blocking_found": { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 1 },
+  "blocking_open": 1,
+  "look_blocking_found": { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0 },
+  "look_blocking_open": 0,
+  "lessons": [
+    { "lesson": 1, "pages": 10, "pages_listed": 10, "pdf_sha256": "96b9e1f786ad8caa9bb5fd175ddb35d981be25b322f1a530ef5b610b3c6d4a9d", "answer_items": 16, "answers_reviewed": 16, "look_notes_open": 8, "look_file": "look-check-lesson-1.md" },
+    { "lesson": 2, "pages": 11, "pages_listed": 11, "pdf_sha256": "880c3fc8ef5bcc19c70813d53563cf49547e10d1b3fbc5b14d139d395c1d9974", "answer_items": 16, "answers_reviewed": 16, "look_notes_open": 9, "look_file": "look-check-lesson-2.md" },
+    { "lesson": 3, "pages": 11, "pages_listed": 11, "pdf_sha256": "223e221f0e66a333466b6c0b03ec5e17391adbe67ef1a68251b9f675cb6e2919", "answer_items": 16, "answers_reviewed": 16, "look_notes_open": 9, "look_file": "look-check-lesson-3.md" },
+    { "lesson": 4, "pages": 11, "pages_listed": 11, "pdf_sha256": "ab5678d26bcf1d48a4942267d407065cd0790a7a8624d5fb9a2261951f46e357", "answer_items": 16, "answers_reviewed": 16, "look_notes_open": 9, "look_file": "look-check-lesson-4.md" },
+    { "lesson": 5, "pages": 11, "pages_listed": 11, "pdf_sha256": "a3c196ddae0554e8a03998846bbfc7eb91a10d30a72bc18201dfc8a38f77301c", "answer_items": 16, "answers_reviewed": 16, "look_notes_open": 8, "look_file": "look-check-lesson-5.md" },
+    { "lesson": 6, "pages": 11, "pages_listed": 11, "pdf_sha256": "707a582025dc039d7705d6b6326ddd9ebfc875bebad6fece7b9b8f2aab7d9bb3", "answer_items": 16, "answers_reviewed": 16, "look_notes_open": 9, "look_file": "look-check-lesson-6.md" },
+    { "lesson": 7, "pages": 10, "pages_listed": 10, "pdf_sha256": "92ace9b53abda3536aaedba10f67cc203bc83f3d91e293d682e0c5ecdb0f914a", "answer_items": 16, "answers_reviewed": 16, "look_notes_open": 8, "look_file": "look-check-lesson-7.md" }
+  ],
+  "pages_read": 75,
+  "blocking_findings": [
+    {
+      "id": "F1",
+      "lesson": 7,
+      "step": "5, 6 and 8 (node tags)",
+      "item": "the objectives list of each of the three steps",
+      "ref": "spec.md section (f), a tag that does not fit its step; spec.md section 'The lesson list and the internal topic list' (the release links no process term to some indicators, and the lesson invents no link, Math addendum M5); spec.md section (b)",
+      "severity": "blocking",
+      "cause": "content",
+      "evidence": "The release holds for the indicator of lesson 7 only a link to its row and a link to its standard. The process term that the package tags appears in the release only under the process-term group, with no link to any indicator. Lesson log 7 records process_term_link_in_release: 0 and then tags a term that the writer derived from the indicator verb. Lessons 1 to 6 tag only terms that the release links to their indicators. The P3 lesson 13 carried the indicator only in the same case.",
+      "judgment": "The tag fits the topic of the three steps. It does not fit the release, and the spec forbids an invented link. The orchestrator may contest this reading.",
+      "fix": "Remove the process-term entry from the objectives of steps 5, 6 and 8 of s07.json, so that each of the three steps holds the indicator only. Then run PACKAGE_CHECK, SHAPE_AUDIT, INDICATOR_ORDER, LANGUAGE_AUDIT and DUPLICATE_AUDIT, compile the lesson again, and ask for a fresh independent look verdict of every page. The tag does not print, so no page text changes."
+    }
+  ],
+  "nonblocking_findings": [
+    {
+      "id": "N1",
+      "lessons": [1, 2, 3, 4, 5, 6, 7],
+      "step": 9,
+      "item": "definition_order",
+      "ref": "ANSWER_COVERAGE read; test meaning of the match items",
+      "severity": "nonblocking",
+      "finding": "In all 7 lessons the definitions print in the same order as the words, so item N matches definition N and a pupil can answer by position. The P3 book holds the same pattern (all 14 packages). The field definition_order exists to hold a shuffled order.",
+      "suggestion": "Use a fixed shuffle with no fixed point in the next packages, and in lessons 1 to 7 when one fix round runs. This is a tech-debt row."
+    },
+    {
+      "id": "N2",
+      "lessons": [4, 6],
+      "step": "pictures 1 and 2 of lesson 4; step 2 item 5, step 9 item 5, step 12 prompt 1 and picture 2 of lesson 6",
+      "item": "passive voice",
+      "ref": "spec.md section (c), no passive",
+      "severity": "nonblocking",
+      "finding": "Lesson 6 holds the form 'is made of' in 3 printed fields and a reduced passive participle in 2 printed fields (step 2 item 8 and step 9 item 8). Lesson 4 holds 2 forge briefs with 'are drawn', and lesson 6 holds 1 forge brief with a participle after 'is'. The language audit does not detect the form.",
+      "suggestion": "Add a passive detector to the language audit before the lessons 8 to 14. Rewrite the printed fields at the next content fix."
+    },
+    {
+      "id": "N3",
+      "lessons": [2, 3, 4, 5, 6, 7],
+      "step": "lesson 2 steps 3 and 7 and picture 2 caption; lesson 3 picture 2 caption; lesson 4 step 5 item 1; lesson 5 step 5 item 1 and safety; lesson 7 step 5 safety; forge briefs of lessons 4, 5 and 6",
+      "item": "fixed phrases and phrasal verbs",
+      "ref": "spec.md section (c), no idiom",
+      "severity": "nonblocking",
+      "finding": "These printed fields use fixed phrases of place or position and phrasal verbs for the pupil actions. A grade 4 pupil can meet them as idioms. Two forge briefs of lessons 4 and 5 and one of lesson 6 use a position phrase too.",
+      "suggestion": "Replace each with a plain verb or a plain place word at the next content fix. This is a tech-debt row."
+    },
+    {
+      "id": "N4",
+      "lessons": [1],
+      "step": 5,
+      "item": "safety line, second sentence",
+      "ref": "spec.md section (c), reading level",
+      "severity": "nonblocking",
+      "finding": "The second sentence of the safety line ends with a bare adverb and holds no object. A grade 4 pupil can read it as an unfinished sentence.",
+      "suggestion": "Name the thing that comes after the action."
+    },
+    {
+      "id": "N5",
+      "lessons": [2],
+      "step": 5,
+      "item": "procedure item 3",
+      "ref": "spec.md section (f), a step that pupils can do",
+      "severity": "nonblocking",
+      "finding": "The instruction tells the pupil to ask a question and names no person to ask. The step can still be done from the article and the card, so it is not blocking.",
+      "suggestion": "Name the partner or tell the pupil to decide alone."
+    },
+    {
+      "id": "N6",
+      "lessons": [4, 5, 6, 7],
+      "step": 11,
+      "item": "questions 1 to 3 of each lesson",
+      "ref": "spec.md section (c), reading level",
+      "severity": "nonblocking",
+      "finding": "Lessons 4 to 7 share one stem frame with a verb form that is not standard English for the task 'make a sentence'. Lessons 1, 2 and 3 each use a different standard frame, so the book holds 4 frames in 7 lessons.",
+      "suggestion": "Use one standard frame for all 14 lessons. Decide it before lessons 8 to 14."
+    },
+    {
+      "id": "N7",
+      "lessons": [2, 3, 4, 5, 6, 7],
+      "step": 5,
+      "item": "materials item 1 (the card set)",
+      "ref": "spec.md section (f), a step that pupils can do",
+      "severity": "nonblocking",
+      "finding": "Each lesson lists a set of 4 or 6 cards. The cards carry a name, a fact line, a body fact, a test result or a result. The package does not define the cards, and the teacher book is out of scope. All the facts that the pupil needs are also in the article, so the step can be done and the finding is not blocking. Step 5 of P3 lessons 1 to 6 used classroom objects, the article or classmates.",
+      "suggestion": "Record in tech-debt that a card set must come from the teacher book path. Lessons 8 to 14 should not add a card set without that source."
+    },
+    {
+      "id": "N8",
+      "lessons": [2, 3, 4, 5, 6],
+      "step": 11,
+      "item": "model answers: lesson 2 questions 2 and 3, lesson 3 question 1, lesson 4 question 1, lesson 5 question 2, lesson 6 questions 1 and 2",
+      "ref": "test meaning of the language questions",
+      "severity": "nonblocking",
+      "finding": "7 model sentences equal a sentence of the article. A pupil can copy the article and meet the model. The model answers are correct.",
+      "suggestion": "Write each model so that it joins the key word to a new fact."
+    },
+    {
+      "id": "N9",
+      "lessons": [5],
+      "step": 9,
+      "item": "fill item 2 and the word bank",
+      "ref": "spec.md section (f), an answer reference that is right",
+      "severity": "nonblocking",
+      "finding": "The answer reference is right. The word bank holds the name of the first animal group as a distractor, and the sentence does not exclude it: a fish also has a wet body cover. Pupils can argue for it.",
+      "suggestion": "Use a distractor that the sentence excludes, or add a clause that excludes it."
+    },
+    {
+      "id": "N10",
+      "lessons": [7],
+      "step": 12,
+      "item": "prompt 3",
+      "ref": "step that pupils can do",
+      "severity": "nonblocking",
+      "finding": "The prompt asks the pupil to draw a key word of step 2. Most of the 8 key words are abstract, so the drawing task is hard for many words.",
+      "suggestion": "Name the concrete words in the prompt or let the pupil pick an object."
+    },
+    {
+      "id": "N11",
+      "lessons": [5],
+      "step": "picture 2 forge brief",
+      "item": "forge_brief",
+      "ref": "Forge brief quality",
+      "severity": "nonblocking",
+      "finding": "The brief gives all 5 animals a standing pose, also the fish. An image tool cannot draw that. The picture is a placeholder at this stage.",
+      "suggestion": "Fix the brief before the Forge phase starts."
+    },
+    {
+      "id": "N12",
+      "lessons": [2],
+      "step": "5, 3 and 7",
+      "item": "naming of one plant",
+      "ref": "consistency of text and table",
+      "severity": "nonblocking",
+      "finding": "The card list uses the short name of the plant. The article and one option use the long name. The pupil writes the short name in the table. The link is clear.",
+      "suggestion": "Use one name in the three places."
+    },
+    {
+      "id": "N13",
+      "lessons": [5],
+      "step": 3,
+      "item": "paragraph 3 and paragraph 4",
+      "ref": "spec.md section (c), the science content stays inside the row",
+      "severity": "nonblocking",
+      "finding": "Two statements (egg laying of reptiles and birds, milk feeding of mammals) are group features but are not features that a pupil can see. The row asks for observable features. The statements are true and are standard group features, so the reviewer reads them as inside the row.",
+      "suggestion": "Keep them. The reading can be contested by the teacher book reviewer."
+    },
+    {
+      "id": "N14",
+      "lessons": [3],
+      "step": "2 and 3",
+      "item": "fern leaf",
+      "ref": "consistency of text and key word",
+      "severity": "nonblocking",
+      "finding": "The key word definition and the article describe the fern leaf with two different adjectives.",
+      "suggestion": "Use one description in both places."
+    },
+    {
+      "id": "N15",
+      "lessons": [1, 2, 3, 4, 5, 6, 7],
+      "step": "layout (all 12 steps)",
+      "item": "look notes N-xx of the 7 look check files",
+      "ref": "look-check-rules.md notes 12, 13, 14, 16",
+      "severity": "nonblocking",
+      "finding": "Step 10 prints its question and no write-in area in all 7 lessons (rule 13, shape question, as in P3). Step 5 shares a page with only its picture box in lessons 2 to 5, or ends on a short page in lessons 6 and 7. The last page is short in lessons 1 to 6. A step 7 option, a step 9 definition or a step 12 prompt splits across a page with its marker at the foot (rule 14) in every lesson. A step heading sits at the foot of a page in lessons 1, 5, 6 and 7. In each lesson 3 or 4 pages hold more than 80 body words. Every finding comes from the frozen renderer flow. None is a wrong output.",
+      "suggestion": "Record one debt row for the renderer: item and heading keep-together rules, and a write area for step 10. A change needs Phase E or a later card."
+    }
+  ],
+  "retry_recommendation": "retry_green",
+  "retry_scope": "Lesson 7 only: one content fix (F1), then a fresh independent look verdict of every page of lesson 7. Lessons 1 to 6 have no open blocking finding.",
+  "evidence": [
+    "git rev-parse HEAD printed 0cfd9f7da7b3ace41e22576ac99f5416ff7293a9 at the start and before the commit",
+    "sha256sum of the 7 PDFs equals pdf_sha256 of the 7 lesson logs and of the 7 look check files",
+    "pdfinfo page counts 10, 11, 11, 11, 11, 11, 10 equal pages_listed of the look check files (75 pages read)",
+    "PACKAGE_CHECK on s01 to s07: fails 0, warns 0, unknown_ids 0, thai_chars 0, slots 86 (lessons 1 to 6) and 87 (lesson 7)",
+    "INDICATOR_ORDER over the 7 packages: indicator_order ok for each lesson, indicator_order_result pass",
+    "SHAPE_AUDIT with expected-last 7, LANGUAGE_AUDIT and DUPLICATE_AUDIT: exit 0 (fixed_frames_listed 1, one step 4 frame in 7 lessons)",
+    "independent check of the 7 packages: hints 2 to 8 tokens in every th field, 0 Thai characters, 3 pictures none on step 4, 16 answer items each",
+    "independent sentence check: 0 sentences over 12 tokens, 0 instructions over 10 tokens, 0 choices over 6 tokens in the 7 packages",
+    "answer references: step 7 answer ids exist among the options, fill words are in the word bank with 2 distractors, the model answers of steps 8, 10 and 11 agree with the frames and the article",
+    "counts and named sets: every count in a model answer or frame (groups, properties, objects, parts) names a set in the article",
+    "text layer of the 7 PDFs: 0 Thai code points, 0 node ids, 0 key headings, th markers equal printable slots (81 for lessons 1 to 6, 82 for lesson 7), Picture slot labels once each",
+    "text layer edge: the largest xMax of any word is 537.8 pt against a content box edge of 538.6 pt",
+    "git diff --name-only 9590363655038773b2216aa87a08941abab65f82 HEAD over the Science product paths printed 0 files, so the CSS and the partials are the base files",
+    "release row check: each lesson stays inside the row of its indicator (rows 1.2, 1.3 and 2.1 of grade 4); F1 is the only tag defect",
+    "F1: the release edge list holds for the indicator of lesson 7 an edge to its row and an edge to its standard only; the term that lesson 7 tags has no edge to any indicator"
+  ],
+  "ratings": [
+    { "axis": "correctness", "score": 4, "evidence": "All 112 answer references of 7 lessons agree with the text and the release row; lesson 7 steps 5, 6 and 8 carry a process-term tag that the release does not link (finding F1)." },
+    { "axis": "test_meaning", "score": 3, "evidence": "PACKAGE_CHECK and the 3 audit scripts pass on s01 to s07, but none checks that a process-term tag has a release link, so F1 passed every gate." },
+    { "axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 9590363655038773b2216aa87a08941abab65f82 HEAD over the Science product paths prints 0 files; the phase diff holds 9 files under measure/ only." },
+    { "axis": "evidence_quality", "score": 5, "evidence": "The 7 lesson logs hold pdf_sha256, slots and marker counts that equal my sha256sum and pdftotext counts for every lesson." }
+  ]
+}

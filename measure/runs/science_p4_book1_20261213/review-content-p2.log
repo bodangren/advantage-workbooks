@@ -1,0 +1,143 @@
+# Review log: the content review of lessons 1 to 7 of the Science P4 Book 1 card
+
+track: science_p4_book1_20261213
+phase: Phase 2: Lessons 1 to 7 and the first content review [phase_base_sha: d8a1885da7228afe2ce9b0c306b8be0031c4830d]
+task: The content review of lessons 1 to 7
+role: review-c (Route: Claude, an independent content review role)
+run_id: 11038
+route: claude-agent/sonnet#xhigh
+role_base_sha: 0cfd9f7da7b3ace41e22576ac99f5416ff7293a9
+phase_base_sha: d8a1885da7228afe2ce9b0c306b8be0031c4830d
+audited_head: 0cfd9f7da7b3ace41e22576ac99f5416ff7293a9
+audited_head_current: yes
+round: 1
+contract_applicability: not_applicable (the phase diff holds 9 paths, all under measure/, and no path under dashboard/)
+no_package_edited: yes
+no_product_file_edited: yes
+log_holds: labels, counts, hashes, lesson numbers, step names and item numbers only (no id, no lesson text, no Thai)
+
+## Verdict
+
+verdict: fail
+blocking_found: lesson 1: 0, lesson 2: 0, lesson 3: 0, lesson 4: 0, lesson 5: 0, lesson 6: 0, lesson 7: 1
+blocking_open: 1
+look_blocking_found: 0 in all 7 lessons
+look_blocking_open: 0
+cause_of_blocking_findings: F1 cause content
+phase_e_needed: no (no finding has cause product)
+retry_recommendation: retry_green (lesson 7 only, one content fix, then a fresh independent look verdict of every page of lesson 7)
+
+## Step 1. The inputs
+
+audited_head_check: git rev-parse HEAD equals role_base_sha at the start and before the commit
+packages_read: 7 (s01 to s07, real packages, outside the repository)
+indicator_rows_read: 7 (rows 1.2, 1.3 and 2.1 of grade 4, from the release folder)
+pdfs_read: 7
+pages_read: 75 (10, 11, 11, 11, 11, 11, 10)
+page_images: ~/.cache/sci-g4-look/lesson-01 to lesson-07 (outside the repository)
+pdf_sha256_equals_lesson_log: yes for 7 of 7
+pages_equal_pdfinfo: yes for 7 of 7
+
+## Step 2. The content checks, by lesson
+
+Each lesson holds the same checks. The result of each check is below.
+
+| Check | L1 | L2 | L3 | L4 | L5 | L6 | L7 |
+|---|---|---|---|---|---|---|---|
+| Science inside the row, and correct for a grade 4 pupil | ok | ok | ok | ok | ok | ok | ok |
+| Answer references right and consistent with the text | ok | ok | ok | ok | ok | ok | ok |
+| answers_reviewed equals answer_items | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 |
+| Materials safe for school, one safety line on step 5 | ok | ok | ok | ok | ok | ok | ok |
+| Counts name a set in the article | ok | ok | ok | ok | ok | ok | ok |
+| Sentences 12 tokens or fewer, instructions 10, choices 6 | ok | ok | ok | ok | ok | ok | ok |
+| Every th hint holds 2 to 8 tokens | ok | ok | ok | ok | ok | ok | ok |
+| Thai characters in the package | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Three pictures, none on step 4, no file key | ok | ok | ok | ok | ok | ok | ok |
+| Tags fit their steps and the release | ok | ok | ok | ok | ok | ok | F1 |
+
+## Step 3. The blocking finding
+
+- **F1, lesson 7, steps 5, 6 and 8 (node tags), cause content.** The package tags one process term on the three steps. The release links the indicator of lesson 7 to its row and to its standard only, and it links that term to no indicator. The lesson log of lesson 7 records `process_term_link_in_release: 0` and then tags a term that the writer derived from the verb of the indicator. The spec says that the lesson invents no link (section "The lesson list", Math addendum M5), and section (f) names a tag that does not fit its step. Lessons 1 to 6 tag only terms that the release links. P3 lesson 13 carried the indicator only in the same case.
+- Judgment note. The tag fits the topic of the three steps. It does not fit the release. The orchestrator may contest this reading.
+- Fix. Remove the process-term entry from the objectives of steps 5, 6 and 8 of `s07.json`. Run `PACKAGE_CHECK`, `SHAPE_AUDIT`, `INDICATOR_ORDER`, `LANGUAGE_AUDIT` and `DUPLICATE_AUDIT`. Compile again. Ask for a fresh independent look verdict of every page of lesson 7. No printed text changes.
+
+## Step 4. The look check
+
+look_check_files: look-check-lesson-1.md to look-check-lesson-7.md
+blocking_look_findings: 0
+rule_9: not applicable (all 7 files)
+rule_10: not applicable (all 7 files)
+rule_15_tight_write_area: none
+css_unchanged_since_track_base: yes (0 Science product files differ)
+text_layer_right_edge_max_pt: 537.8 (the content box ends at 538.6)
+look_notes_open: lesson 1: 8, lesson 2: 9, lesson 3: 9, lesson 4: 9, lesson 5: 8, lesson 6: 9, lesson 7: 8
+layout_points_named_by_the_writers: read and judged by the rules. Page 5 with the picture box alone (lessons 2 to 5), the short page 5 (lessons 6 and 7), the short last page (lessons 1 to 6), the split of a step 7 option or a step 12 prompt (all lessons) and the apply step with no write area (all lessons) are notes, as in P3. None is a blocking finding.
+
+## Step 5. The non-blocking findings (for measure/tech-debt.md)
+
+The full text of each item sits in `review-content-p2.json`, key `nonblocking_findings`.
+
+- N1, lessons 1 to 7, step 9: the definitions print in the order of the words, so a pupil matches by position. The P3 book holds the same pattern. The field `definition_order` can hold a shuffle.
+- N2, lessons 4 and 6: passive forms in 5 printed fields of lesson 6 and in 3 forge briefs of lessons 4 and 6.
+- N3, lessons 2 to 7: fixed phrases and phrasal verbs in printed fields and in 3 forge briefs.
+- N4, lesson 1, step 5: the second safety sentence ends with a bare adverb.
+- N5, lesson 2, step 5, item 3: the instruction names no person to ask.
+- N6, lessons 4 to 7, step 11: a non-standard stem frame, and 4 frames in 7 lessons.
+- N7, lessons 2 to 7, step 5: the card sets are not defined in the package. The article holds every fact, so the step can be done.
+- N8, lessons 2 to 6, step 11: 7 model sentences equal a sentence of the article.
+- N9, lesson 5, step 9, fill item 2: a distractor that the sentence does not exclude.
+- N10, lesson 7, step 12, prompt 3: the key words are abstract for a drawing task.
+- N11, lesson 5, picture 2 brief: a standing pose for all 5 animals.
+- N12, lesson 2, steps 3, 5 and 7: two names for one plant.
+- N13, lesson 5, step 3: two group features that a pupil cannot see. Read as inside the row.
+- N14, lesson 3, steps 2 and 3: two descriptions of one leaf.
+- N15, lessons 1 to 7, layout: the renderer flow notes of the 7 look check files.
+
+## Step 6. The independent checks that this role ran
+
+shape_audit_expected_last_7: exit 0, file_set_complete yes, every other label 0
+language_audit: exit 0, sentences_over_limit 0, imperatives_over_limit 0, choices_over_limit 0
+duplicate_audit: exit 0, duplicate_whole_values 0, duplicate_sentence_runs_4plus 0, duplicate_titles 0, fixed_frames_listed 1 (the step 4 prompt, count 7)
+package_check_s01_to_s07: fails 0, warns 0, unknown_ids 0, thai_chars 0 for each
+indicator_order: ok for lessons 1 to 7, indicator_order_result pass
+independent_sentence_check: 0 sentences over 12 tokens, 0 instructions over 10 tokens, 0 choices over 6 tokens
+independent_hint_check: 0 hints outside 2 to 8 tokens
+printable_slots_equal_th_markers: yes for 7 of 7 (81, 81, 81, 81, 81, 81, 82)
+key_headings_in_pdfs: 0
+model_answers_of_steps_8_and_10_printed_whole: 0
+thai_in_pdf_text: 0
+node_ids_in_pdf_text: 0
+
+## Step 7. The guards before the commit
+
+staging_blocked: yes (the shell permission of this role denied `git add`, so the 9 files are not staged and no commit exists; the guards ran in the working-tree form `git grep --no-index` over the 9 explicit paths)
+thai_grep_exit: 1 with no output (control on the primary template prints a count of 1)
+release_leak_clause_1_exit: 1 with no output
+release_leak_clause_2_node_id_exit: 1 with no output (control on the archived P3 lesson 1 spec prints a count of 6)
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+oneword_matches_rewritten: 15 (14 table header lines, 2 in each of the 7 look check files, and 1 key of the result JSON; each rewritten so that no key word stands alone)
+staged_paths_outside_task: 0 (nothing is staged)
+no_push_of_real_data: yes
+scratch_copy_removed: not applicable (no scratch copy of real data; the page images sit in ~/.cache/sci-g4-look)
+
+## Notes
+
+- This role edited no package, product file, test, script, plan or spec. It wrote only the 9 files of this task.
+- The look verdict of lessons 1 to 6 is pass. The look verdict of lesson 7 is pass. F1 is a tag finding and prints nothing, but the spec asks for a fresh independent look verdict after any content fix.
+- Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+run_id: 11038
+role: review-c
+status: fail
+track: science_p4_book1_20261213
+phase: Phase 2: Lessons 1 to 7 and the first content review [phase_base_sha: d8a1885da7228afe2ce9b0c306b8be0031c4830d]
+commits: none (the shell permission denied `git add`; the 9 files wait in the working tree for the orchestrator to commit and push)
+tests_run: independent checks: PACKAGE_CHECK s01 to s07 pass (0 fails); INDICATOR_ORDER pass; SHAPE_AUDIT (expected-last 7), LANGUAGE_AUDIT, DUPLICATE_AUDIT exit 0; 75 pages read with the 11 blocking and 5 note rules, 0 blocking look findings; one blocking content finding F1 (lesson 7 tags)
+files: measure/runs/science_p4_book1_20261213/look-check-lesson-1.md to look-check-lesson-7.md, review-content-p2.json, review-content-p2.log
+plan_updates: none (the orchestrator edits plan.md)
+known_failures: F1 open in lesson 7 (cause content); 15 non-blocking findings N1 to N15 go to measure/tech-debt.md; no commit was made because `git add` was denied
+handoff: Orchestrator: (1) commit and push the 9 files with explicit paths, with the message "measure(review): the content review of lessons 1 to 7 of the Science P4 card (track_id: science_p4_book1_20261213)"; (2) route F1 to a Claude content fix task for lesson 7 (remove the process-term tags of steps 5, 6 and 8), then ask an independent role for a fresh look verdict of every page of lesson 7; (3) put N1 to N15 into measure/tech-debt.md. No Phase E opening is needed. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
