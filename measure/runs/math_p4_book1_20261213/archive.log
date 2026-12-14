@@ -1,0 +1,32 @@
+# Archive log: Math P4 card
+
+track: math_p4_book1_20261213
+run_id: 11247
+route: claude-agent/sonnet#high
+date: 2026-12-14
+pm_order: PM order of 2026-12-14 20:10: the archive does not wait for publication
+archive_commit: ddc31a99d8c7a6ffec2df1423186d60fac0d4838
+staged_paths_before_commit: the move of 4 files, the manifest, index.md, tracks.md (7 paths)
+thai_grep_cached_exit: 1 (no output)
+release_leak_clause1_cached_exit: 1 (no output)
+release_leak_clause2_patterns_a_b_c_cached_exit: 1, 1, 1 (no output) over the archived folder and tracks.md
+content_tracked_files: 0
+
+## Closeout checker
+
+command: measure_interphase_checks.py closeout --repo . --track math_p4_book1_20261213
+INFO: no measure/generated folder, skipping the generated freshness check
+FAIL: final acceptance does not pass: measure/runs/math_p4_book1_20261213/final-acceptance-bb169790.json
+FAIL: nonblocking_findings must contain only non-empty strings
+exit: 1
+
+closeout checker: final acceptance schema FAIL accepted by the PM order of 2026-12-14 20:10
+Both FAIL lines belong to that one finding. The result file keeps its nonblocking findings as objects, not strings. No audit or result file was edited.
+The checks for the track folder, the registry, the plan, the metadata and the manifest pass: no FAIL line names them.
+
+## Open items
+
+- None. The archive line of the plan is [x] with the archive commit.
+- The publication Task keeps only the publication of the books and the real data, which stay outside the repository.
+
+facts_changed: the track folder moved from measure/tracks to measure/archive; metadata status done, completed 2026-12-14
