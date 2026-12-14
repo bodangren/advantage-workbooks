@@ -1,0 +1,188 @@
+# Fix round log: the content review fix round of lessons 1 to 5 of the Math P4 Book 1 card
+
+track: math_p4_book1_20261213
+phase: Phase 2: Lessons 1 to 5 [phase_base_sha: d0acc5bc2b510a6eb81a43ac6d5bd9208bbf6df8]
+task: The content review fix round of lessons 1 to 5
+role: green (Route: Claude, it reads real data)
+run_id: 11182
+route: claude-agent/sonnet#high
+role_base_sha: bff110ab3cbd8d66657fc9a0d115fe8d50fc3d6e
+phase_base_sha: d0acc5bc2b510a6eb81a43ac6d5bd9208bbf6df8
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+review_commit: 37f7a261568206cd2a1374587f0ea63c2e23209e
+plan_commit_a: 5b61dda87a6931efabc4b3975acd93f31de41ef9
+no_product_file_edited: yes (no product file, test, script, package, slot list, PDF or earlier record was edited)
+log_holds: labels, counts, hashes and paths only (no id, no lesson text, no Thai)
+
+## Step A. The review artifacts, before their commit
+
+review_result: measure/runs/math_p4_book1_20261213/review-content-p2.json (run 11180)
+review_files_committed: 7 (look-check-lesson-1.md to look-check-lesson-5.md, review-content-p2.json, review-content-p2.log)
+review_files_thai_code_points: 0
+review_files_uuid_matches: 0
+review_verdict: pass
+review_blocking_findings_found: 0
+review_blocking_findings_open: 0
+review_blocking_finding_rows: 0
+review_follow_up_rows: 0
+review_nonblocking_findings: 9 (N1 to N9, for measure/tech-debt.md)
+review_pages_read: 55
+review_graded_answers_recomputed_right: 135 of 135
+phase_e_needed: no (no finding has cause product)
+
+review_result_lint_note: the guard script has no scenario for it; the row was run by a scratch script with python3 -I
+review_result_lint_found_equals_rows: yes (0 equals 0)
+review_result_lint_no_follow_up_removes_first_pass_row: yes
+review_result_lint_open_equals_rows_without_fixed: yes (0 equals 0)
+review_result_lint_rows_hold_id_cause_status: yes (0 rows, so no row can fail)
+review_result_lint: pass
+
+look_file_lint_note: the row was run by a scratch script with python3 -I over the 5 look check files
+look_file_lint_lesson_1: pages 11, pages_listed 11, rows 11, rule_9 not applicable, blocking rows 0, ok
+look_file_lint_lesson_2: pages 11, pages_listed 11, rows 11, rule_9 not applicable, blocking rows 0, ok
+look_file_lint_lesson_3: pages 11, pages_listed 11, rows 11, rule_9 not applicable, blocking rows 0, fraction_print label present (8 pages ok, 0 defect), ok
+look_file_lint_lesson_4: pages 11, pages_listed 11, rows 11, rule_9 not applicable, blocking rows 0, fraction_print label present (10 pages ok, 0 defect), ok
+look_file_lint_lesson_5: pages 11, pages_listed 11, rows 11, rule_9 not applicable, blocking rows 0, not a fraction lesson, ok
+look_file_lint_fraction_lessons_in_phase: 3, 4 (from fraction_lessons 3,4,13,14 of preflight.log)
+look_file_lint: pass
+
+## The fix round
+
+blocking_found_in_review: 0
+blocking_found: 0
+findings_fixed: none
+fixed: 0
+package_changes: 0
+changed_lessons: none
+changed_pages: none
+printed_text_edited: no
+slot_lists_changed: 0
+print_compile_run: no (no package changed)
+packages_of_lessons_1_to_5_newest_file_time: 13:50:05 on 2026-12-14 (m05.json)
+pdfs_of_lessons_1_to_5_newest_file_time: 13:50:58 on 2026-12-14 (lesson 5)
+review_result_file_time: 14:17:26 on 2026-12-14
+package_and_pdf_files_older_than_review_result: yes
+
+## Proof that no package, slot list or PDF changed
+
+lesson_1_pdf_sha256_current: e87e0aea32be8fc411f3dd540cac19fc1a0eee3c1b5eabeeb016f8309fede756
+lesson_2_pdf_sha256_current: 0b0ff6f978d6c1af5e6dac9fbd50ca47b8d1d90cc940c57fc5657a26be9adfd7
+lesson_3_pdf_sha256_current: 87719dbefbecb1ecf7b545595c8da5d417c97ea694ba11f00ae8c73496327402
+lesson_4_pdf_sha256_current: 990a2eb5d2ab3ac3adebcf97e55ad6b2258a0b9f48e4c65ac0ae855c7996be5d
+lesson_5_pdf_sha256_current: ab95113d66a188f36f809ca9e98d6dc90371b5e282a3a0e9c06a2728e83a54ed
+pdf_sha256_equals_look_check_file: yes for 5 of 5
+pdf_sha256_equals_last_value_in_lesson_log: yes for 5 of 5
+pdfs_changed: 0
+lesson_1_package_sha256_current: 86b212199f0150cf5f8a45d6ae67a7ddba1f8031ed6dd44e4b813b47413fea6e
+lesson_2_package_sha256_current: 2105e2fe3bd51d12d05d511e3d1a1b4b91483944dfc5b7691ecf8d75ff60fac7
+lesson_3_package_sha256_current: 46f3c5839a08e4d232b3f9464148bb6f38918f78e3233ffa8eab9f838af777e2
+lesson_4_package_sha256_current: 6c912c22e44e96447422b0b5a9d85f2e9904c11f6ac325be0b42ff2b82c4552f
+lesson_5_package_sha256_current: bd909c4f02383c4a4e57dbc94c6391643cbc05829b808a64eaae6b69c69312f1
+package_sha256_equals_last_value_in_lesson_log: yes for 5 of 5
+packages_changed: 0
+git_status_tracked_math_package_slot_or_pdf_paths: 0 (git status lists no tracked package, slot list or PDF; its 4 modified tracked files belong to other cards)
+package_tracked: 0
+slot_list_tracked: 0
+pdf_tracked: 0
+math_product_files_changed_since_phase_base: 0 (git diff --name-only phase_base_sha to HEAD lists 0 paths outside measure/)
+handoff_files_counted: 12
+handoff_thai_count_package_topics_slots: 0
+
+## The audits, read only, over the whole folder
+
+shape_audit_exit: 0
+packages_found: 5
+file_lesson_numbers_equal: yes
+hint_words_out_of_range: 0
+pictures_not_three: 0
+picture_slot_ids_not_unique: 0
+picture_file_keys: 0
+expr_ascii_division: 0
+expr_letter_times: 0
+expr_hyphen_minus: 0
+expr_comma_decimal: 0
+expr_in_forbidden_field: 0
+language_audit_exit: 0
+sentences_over_limit: 0
+imperatives_over_limit: 0
+choices_over_limit: 0
+duplicate_audit_exit: 0
+duplicate_whole_values: 0
+duplicate_sentence_runs_4plus: 0
+duplicate_titles: 0
+fixed_frames_listed: 4
+indicator_order_exit: 0
+lesson: 1 indicator_order: ok
+lesson: 2 indicator_order: ok
+lesson: 3 indicator_order: ok
+lesson: 4 indicator_order: ok
+lesson: 5 indicator_order: ok
+indicator_order_lessons_ok: 5 of 5
+indicator_order_result: pass
+audit_output_node_ids_in_this_log: 0
+
+## The package check, lessons 1 to 5 (read only)
+
+lesson_1_package_check: exit 0 steps 12 unknown_ids 0 thai_chars 0 slots 113 fails 0 warns 4 result pass
+lesson_2_package_check: exit 0 steps 12 unknown_ids 0 thai_chars 0 slots 113 fails 0 warns 4 result pass
+lesson_3_package_check: exit 0 steps 12 unknown_ids 0 thai_chars 0 slots 114 fails 0 warns 4 result pass
+lesson_4_package_check: exit 0 steps 12 unknown_ids 0 thai_chars 0 slots 114 fails 0 warns 4 result pass
+lesson_5_package_check: exit 0 steps 12 unknown_ids 0 thai_chars 0 slots 114 fails 0 warns 4 result pass
+package_check_fails_total: 0
+package_check_output_node_ids_in_this_log: 0
+
+## The scans
+
+log_copy_scan_command: log_copy_scan.py with the packages folder, the roots, the whole roots and the commit message dump as extra root (from track_base_sha to HEAD, with the commit message of this log added)
+log_copy_scan_of_review_files_before_their_commit: packages_found 5, log_copy_files_scanned 48, log_copy_hits 0, log_copy_whole_hits 0, log_copy_oneword_field_hits 0 (no review file needed a rewrite)
+log_copy_scan_final: packages_found 5, log_copy_files_scanned 49 (this log, the 7 review files and all earlier records, with the commit message dump)
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+earlier_records_rescanned: yes
+oneword_matches_rewritten: 0
+
+## Guards before the commits (the cached form)
+
+review_commit_thai_grep_cached_exit: 1
+review_commit_thai_grep_cached_output_lines: 0
+review_commit_release_leak_cached_exit: 1
+review_commit_release_leak_cached_output_lines: 0
+review_commit_node_ids_loaded: 84
+review_commit_real_id_hits: 0
+review_commit_staged_paths_outside_task: 0
+log_commit_thai_grep_cached_exit: 1
+log_commit_thai_grep_cached_output_lines: 0
+log_commit_release_leak_cached_exit: 1
+log_commit_release_leak_cached_output_lines: 0
+log_commit_release_leak_cached_node_id_exit: 1
+log_commit_release_leak_cached_node_id_output_lines: 0
+log_commit_staged_paths_outside_task: 0
+
+## Notes
+
+- The package, the slot list and the PDF stay in the handoff folder, outside the repository.
+- No scratch copy was made and no PRINT_COMPILE ran; the runs were read only.
+- The review commit and plan commit A were made by this role, because the review role could not run git add.
+- The N1 to N9 findings go to the project memory task (measure/tech-debt.md); this task does not edit that file.
+- Deviations: none.
+- Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: complete
+run_id: 11182
+route: claude-agent/sonnet#high
+track: math_p4_book1_20261213
+phase: Phase 2: Lessons 1 to 5 [phase_base_sha: d0acc5bc2b510a6eb81a43ac6d5bd9208bbf6df8]
+task: The content review fix round of lessons 1 to 5
+role_base_sha: bff110ab3cbd8d66657fc9a0d115fe8d50fc3d6e
+phase_base_sha: d0acc5bc2b510a6eb81a43ac6d5bd9208bbf6df8
+commits: review 37f7a261568206cd2a1374587f0ea63c2e23209e; plan commit A 5b61dda87a6931efabc4b3975acd93f31de41ef9; this log (sha recorded on the plan task line); plan commit B follows it
+tests_run: REVIEW_RESULT_LINT and LOOK_FILE_LINT pass (scratch scripts); SHAPE_AUDIT (packages_found 5), LANGUAGE_AUDIT, DUPLICATE_AUDIT, INDICATOR_ORDER (5 of 5) pass; PACKAGE_CHECK lessons 1 to 5 exit 0 with 0 fails; 5 PDF sha256 and 5 package sha256 values equal the recorded values; LOG_COPY_SCAN 0 hits and 0 whole hits; THAI_GREP and RELEASE_LEAK_CHECK cached exit 1 with no output
+files_changed: measure/runs/math_p4_book1_20261213/fix-round-p2.log
+plan_updates: the content review to [x] and the fix round to [~] (plan commit A); the fix round to [x] and the Phase 2 verification to [~] (plan commit B)
+known_failures: none
+handoff: blocking_found 0, findings_fixed none, package_changes 0. No package, slot list or PDF changed. The 9 non-blocking findings N1 to N9 go to the project memory task. No Phase E opening is needed. The Phase 2 verification task runs next. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
