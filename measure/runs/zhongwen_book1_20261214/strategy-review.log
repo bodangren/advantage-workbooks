@@ -1,0 +1,36 @@
+route: openai/gpt-6.3-astra#high run_id: 11258
+phase_base_sha: c5b873df87d8a6afa43874ea63d088250ac180ba
+role_base_sha: 813eacf9efcdb08bfa0432224ffd5d2003e0cacc
+audited_head_sha: 813eacf9efcdb08bfa0432224ffd5d2003e0cacc
+security_applicability: applicable
+gate_rows: 45
+gate_names: 48
+red_rows: 71
+expected_failures: 70
+mutants: 74
+snapshot_files: 4
+dropped_lines: 0
+strategy_blockers: 18
+strategy_majors: 4
+strategy_minors: 1
+carried_spec_findings: 16
+combined_blockers: 30
+combined_majors: 7
+combined_minors: 2
+estimated_calendar_days: 8
+days_to_freeze: 39
+audit_schema_errors: 0
+verdict: fail
+MEASURE_AGENT_RESULT
+role: review-b
+status: fail
+track: zhongwen_book1_20261214
+phase: track setup
+run_id: 11258
+commits: none
+tests_run: HEAD, diff, filtered counts and audit validation passed. The strategy gate failed. No product tests ran.
+files_changed: measure/runs/zhongwen_book1_20261214/strategy-review.json, measure/runs/zhongwen_book1_20261214/strategy-review.log
+plan_updates: none
+known_failures: 30 Blockers, 7 Majors and 2 Minors, including 16 carried findings.
+handoff: Route the consolidated list to Build for the card revision before Green. The orchestrator commits both audit files.
+END_MEASURE_AGENT_RESULT
