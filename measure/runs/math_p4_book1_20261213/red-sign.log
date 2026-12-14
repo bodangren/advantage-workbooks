@@ -446,3 +446,157 @@ deviation_2: the leading zero shape of run 11097 (01/2) was replaced by leading 
 deviation_3: the shapes with a part glued to a letter (a1/2, 1/2a) are part of the contract that the task named; the head converts both, so these rows fail at the head and the reference rejects them.
 deviation_4: the MS1 to MS25 scratch reference is the earlier helper implementation at the phase base with its regex replaced by the token boundary grammar (scratch only, never committed).
 deviation_5: the plan holds no task edit in this round; no full suite ran.
+
+## The sign round 5 Red round after the PDF recheck (run_id 11139)
+
+role: Red (a sign fix round, round 5, an orchestrator default decision)
+track: math_p4_book1_20261213
+phase: Phase 1
+baseline_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: fa1b7c953d1e4e1e04edd6157a2472734d78a30a
+red_kind: failing_first
+defect_source: measure/runs/math_p4_book1_20261213/sign-probe-pdf.log (grouped_number_print: defect in the PDF part; sign_probe_needs_fix: yes)
+defect_in_words: the fraction bar is the top border of [data-frac-den] only, so it is as wide as the denominator. A numerator that is wider than the denominator hangs out on both sides of a short bar. A plain improper fraction (ten over three) has the same defect.
+test_file: dashboard/__tests__/math-print-signs.test.ts
+test_file_only_change: yes (no production file, no template, no plan edit)
+red_commit: ae2b17c1ccc512ca78d19788d19081dbcfcba1d1
+record_commit: 20751d84173d6e3ad65a94ac157fffb6b94b7140
+final_test_sha256: e428393a89c422eff2fbaebba7a527507b4475b6b305553c1f3e86bcae684e04
+
+## The new rows
+
+rows_before: 633
+rows_added: 41 (SC6 to SC10 = 5, S26 = 36)
+rows_total: 674
+row_sc6: the bar belongs to a box that spans the full width of the fraction: every bar found in the CSS (a rule line on a part, a rule line or bar box on a pseudo-element of the fraction, or a gradient line on the fraction) must have align-self: stretch or width: 100% (parts), width: 100% or left and right at 0 (pseudo-element), or a 100% background size (gradient); no bar means a failure; a bar on the denominator alone fails
+row_sc7: the fraction keeps align-items: center and flex-direction: column, and every part that stretches keeps text-align: center
+row_sc8: every bar keeps 0.8pt and #1f2937
+row_sc9: [data-mixed] keeps white-space: nowrap (read from the parsed rule)
+row_sc10: [data-frac] and [data-mixed] keep vertical-align: middle (read from the parsed rule)
+row_s26: 12 grade 4 wide numerator cells (the 10 grid cells whose numerator has more characters than its denominator, plus ten over three and two and ten over three) on V1, V2 and V3 = 36 rows; each renders through renderMathLesson, expects one element with both parts in full (markup unchanged), and reads the style block that the rendered page embeds, not the helper, for the SC6, SC7 and SC8 contract
+css_reading: the test parses the CSS rules (selector list and declarations, later rules win) and states the contract as properties; it does not pin one exact string
+row_skip_rows: 0 (no skip, todo, only, fails or skipIf)
+thai_code_points_in_test_file: 0
+
+## The Red result at the head
+
+base_command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts --maxWorkers=1
+base_state: the head fa1b7c95 with the new test file
+base_exit: 1
+base_rows: 674
+base_failed: 37
+base_passed: 637
+base_633_old_rows_state: 0 failed
+failing_rows_at_head: SC6 (1 row) and S26 (36 rows: 12 cells on V1, V2 and V3)
+failing_reason: the bar on [data-frac-den] has no align-self: stretch and no width: 100%, so it spans the denominator alone (expect false to be true)
+passing_new_rows_at_head: SC7, SC8, SC9, SC10 (they guard what must stay; they have no stretched part and one bar of 0.8pt in #1f2937 at the head) and the markup part of S26 (markup unchanged)
+
+## The reference fix (scratch only)
+
+reference_scratch: ~/.cache/math-g4-trial/red-r5/wt (a scratch worktree at the head, outside the repository, dashboard/node_modules linked; removed with git worktree remove --force and git worktree prune)
+reference_file: dashboard/lib/math/styles.ts
+reference_change: [data-frac-num], [data-frac-den] gain align-self: stretch and text-align: center; the bar moves from [data-frac-den] border-top to [data-frac-num] border-bottom: 0.8pt solid #1f2937
+reference_command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts --maxWorkers=1
+reference_result: exit 0; 674 rows; failed 0; passed 674
+reference_diff: ~/.cache/math-g4-trial/red-r5/reference-styles.diff (scratch, never committed)
+accept_variants: RA1 (bar on the denominator as border-top with align-self: stretch), RA2 (bar on the denominator with width: 100%), RA4 (stretch on the denominator alone with the bar on it) each exit 0, 674 passed. RA3 (the bar as a ::after pseudo-element with left and right at 0) passes SC6 to SC10 and S26, and fails only the older row SC2 (its pattern needs a rule line on a part); the older row SC2 was not edited in this round
+accept_variants_script: ~/.cache/math-g4-trial/red-r5/accept_variants.py
+
+## The mutants MS1 to MS46 against the new reference
+
+mutant_scripts: ~/.cache/math-g4-trial/red-r5/mut/run_mutants.py and mutlib.py (MS1 to MS25, scratch worktree at the phase base, the reference CSS updated to the fixed bar); ~/.cache/math-g4-trial/red-r5/run_mutants_head.py (MS26 to MS46, scratch worktree at the head, the reference is the head plus the CSS fix)
+ms1_25_reference: the earlier helper reference at the phase base with the token boundary grammar and the fixed bar CSS; exit 0; 674 rows; failed 0; passed 674
+ms26_46_reference: the head with the CSS fix only (render.ts is the Green code); exit 0; 674 rows; failed 0; passed 674
+ms21_24_patch_note: the patch strings of MS21 to MS24 were rewritten for the new reference CSS (0.8pt bar on the numerator, 14pt with align-self); their meaning is unchanged
+ms39_to_ms44_meaning: MS39 the old rule restored (bar on the denominator alone, no stretch); MS40 stretch kept, align-items: center removed from the fraction; MS41 bar thickness changed to 1.6pt; MS42 bar colour changed; MS43 [data-mixed] loses white-space: nowrap; MS44 the bar on the numerator as border-bottom with no stretch on either part
+ms45_ms46_extra: MS45 stretch kept, text-align: center removed (named row SC7); MS46 vertical-align: middle removed from [data-frac] (named row SC10). These two are extra mutants.
+ms43_note: the first failing row of MS43 is the older SC5; the named row SC9 fails too (2 failed rows: SC5 and SC9)
+mutants_run: 46
+mutants_killed: 46
+ms_note: every mutant fails its named row; MS4, MS16 and MS25 ran in sub-runs
+mutant: MS1 exit: 1 first_failing_row: S8 keeps typed text at grade 1 named_row_failed: yes (failed rows in first sub-run: 165)
+mutant: MS2 exit: 1 first_failing_row: S8 keeps typed text at grade 5 named_row_failed: yes (failed rows in first sub-run: 108)
+mutant: MS3 exit: 1 first_failing_row: S8 keeps typed text at grade 3 named_row_failed: yes (failed rows in first sub-run: 163)
+mutant: MS4 exit: 1 first_failing_row: S1 V1 prints a structured fraction named_row_failed: yes (sub-runs: 21, all exit 1, all named rows failed) (failed rows in first sub-run: 58)
+mutant: MS5 exit: 1 first_failing_row: S1 V1 prints a structured fraction named_row_failed: yes (failed rows in first sub-run: 279)
+mutant: MS6 exit: 1 first_failing_row: S1 V1 prints a structured fraction named_row_failed: yes (failed rows in first sub-run: 279)
+mutant: MS7 exit: 1 first_failing_row: S6 converts punctuation-terminated fractions but not decimals named_row_failed: yes (failed rows in first sub-run: 1)
+mutant: MS8 exit: 1 first_failing_row: S5 leaves malformed fraction-like text unchanged named_row_failed: yes (failed rows in first sub-run: 11)
+mutant: MS9 exit: 1 first_failing_row: S5 leaves malformed fraction-like text unchanged named_row_failed: yes (failed rows in first sub-run: 1)
+mutant: MS10 exit: 1 first_failing_row: S4 V1 preserves prose and decimal text named_row_failed: yes (failed rows in first sub-run: 21)
+mutant: MS11 exit: 1 first_failing_row: S4 V1 preserves prose and decimal text named_row_failed: yes (failed rows in first sub-run: 21)
+mutant: MS12 exit: 1 first_failing_row: S6 converts punctuation-terminated fractions but not decimals named_row_failed: yes (failed rows in first sub-run: 2)
+mutant: MS13 exit: 1 first_failing_row: S2 V1 prints a structured mixed number named_row_failed: yes (failed rows in first sub-run: 161)
+mutant: MS14 exit: 1 first_failing_row: S2 V1 prints a structured mixed number named_row_failed: yes (failed rows in first sub-run: 159)
+mutant: MS15 exit: 1 first_failing_row: S3 V1 preserves all four signs named_row_failed: yes (failed rows in first sub-run: 27)
+mutant: MS16 exit: 1 first_failing_row: S3 V1 preserves all four signs named_row_failed: yes (sub-runs: 2, all exit 1, all named rows failed) (failed rows in first sub-run: 27)
+mutant: MS17 exit: 1 first_failing_row: S9 leaves Thai-side slot text untouched named_row_failed: yes (failed rows in first sub-run: 1)
+mutant: MS18 exit: 1 first_failing_row: S11 does not add helpers to global Handlebars named_row_failed: yes (failed rows in first sub-run: 1)
+mutant: MS19 exit: 1 first_failing_row: S8 pins the grade 3 body named_row_failed: yes (failed rows in first sub-run: 2)
+mutant: MS20 exit: 1 first_failing_row: S8 keeps typed text at grade 1 named_row_failed: yes (failed rows in first sub-run: 7)
+mutant: MS21 exit: 1 first_failing_row: SC2 draws a visible rule between fraction parts named_row_failed: yes (failed rows in first sub-run: 39)
+mutant: MS22 exit: 1 first_failing_row: SC4 keeps fraction numerals at 14pt or larger named_row_failed: yes (failed rows in first sub-run: 1)
+mutant: MS23 exit: 1 first_failing_row: SC3 stacks the fraction parts named_row_failed: yes (failed rows in first sub-run: 38)
+mutant: MS24 exit: 1 first_failing_row: SC5 keeps the mixed number together on one baseline named_row_failed: yes (failed rows in first sub-run: 2)
+mutant: MS25 exit: 1 first_failing_row: S3 V1 preserves all four signs named_row_failed: yes (sub-runs: 2, all exit 1, all named rows failed) (failed rows in first sub-run: 27)
+mutant: MS26 exit: 1 first_failing_row: S20 mixed whole 1,234,567 converts to one element across V1 named_row_failed: yes (failed rows in first sub-run: 42)
+mutant: MS27 exit: 1 first_failing_row: S24 mixed whole 1,234 stays typed at grade 5 named_row_failed: yes (failed rows in first sub-run: 24)
+mutant: MS28 exit: 1 first_failing_row: S20 mixed whole 1,234 converts to one element across V1 named_row_failed: yes (failed rows in first sub-run: 54)
+mutant: MS29 exit: 1 first_failing_row: S4 V1 preserves prose and decimal text named_row_failed: yes (failed rows in first sub-run: 63)
+mutant: MS30 exit: 1 first_failing_row: S8 keeps typed text at grade 5 named_row_failed: yes (failed rows in first sub-run: 2)
+mutant: MS31 exit: 1 first_failing_row: S20 fraction numerator 1,234 converts to one element across V1 named_row_failed: yes (failed rows in first sub-run: 69)
+mutant: MS32 exit: 1 first_failing_row: S20 fraction denominator 1,234 converts to one element across V1 named_row_failed: yes (failed rows in first sub-run: 81)
+mutant: MS33 exit: 1 first_failing_row: S20 mixed denominator 1,234 converts to one element across V1 named_row_failed: yes (failed rows in first sub-run: 33)
+mutant: MS34 exit: 1 first_failing_row: S20 fraction numerator 1,234 converts to one element across V1 named_row_failed: yes (failed rows in first sub-run: 126)
+mutant: MS35 exit: 1 first_failing_row: S5 leaves malformed fraction-like text unchanged named_row_failed: yes (failed rows in first sub-run: 31)
+mutant: MS36 exit: 1 first_failing_row: S8 keeps typed text at grade 1 named_row_failed: yes (failed rows in first sub-run: 6)
+mutant: MS37 exit: 1 first_failing_row: S8 keeps typed text at grade 1 named_row_failed: yes (failed rows in first sub-run: 6)
+mutant: MS38 exit: 1 first_failing_row: S20 fraction numerator 1,234 converts to one element across V1 named_row_failed: yes (failed rows in first sub-run: 63)
+mutant: MS39 exit: 1 first_failing_row: SC6 draws the fraction bar across the full width of the fraction named_row_failed: yes (failed rows in first sub-run: 37)
+mutant: MS40 exit: 1 first_failing_row: SC7 keeps both fraction parts centered over the bar named_row_failed: yes (failed rows in first sub-run: 37)
+mutant: MS41 exit: 1 first_failing_row: SC8 keeps the fraction bar at 0.8pt in #1f2937 named_row_failed: yes (failed rows in first sub-run: 37)
+mutant: MS42 exit: 1 first_failing_row: SC8 keeps the fraction bar at 0.8pt in #1f2937 named_row_failed: yes (failed rows in first sub-run: 37)
+mutant: MS43 exit: 1 first_failing_row: SC5 keeps the mixed number together on one baseline named_row_failed: yes (failed rows in first sub-run: 2)
+mutant: MS44 exit: 1 first_failing_row: SC6 draws the fraction bar across the full width of the fraction named_row_failed: yes (failed rows in first sub-run: 37)
+mutant: MS45 exit: 1 first_failing_row: SC7 keeps both fraction parts centered over the bar named_row_failed: yes (failed rows in first sub-run: 37)
+mutant: MS46 exit: 1 first_failing_row: SC10 keeps the fraction and the mixed number on the middle of the line named_row_failed: yes (failed rows in first sub-run: 1)
+
+mutant_scripts_note: the first failing row is the first failed row in file order of the run
+
+## The guards and the record
+
+guards_script: ~/.cache/math-g4-audit/guards.py
+guards_script_sha256: 7b0e3c978a69801536c31dc62e22215b215c0e70f793d163f1c8fd1e6de5d456
+guards_controls_run: K1-K22 (python3 -I ~/.cache/math-g4-audit/guards.py --selftest)
+guards_controls_ok: 22/22
+guard_repo_command: python3 -I ~/.cache/math-g4-audit/guards.py --repo /home/daniebo/Desktop/Workbooks --track-base 9590363655038773b2216aa87a08941abab65f82 --phase-base 945fdf93d4c065ce144ebee21ba62298a43b5679 --expected dashboard/__tests__/math-lesson-grade.test.ts,dashboard/lib/workbook-schema.ts,dashboard/__tests__/math-print-signs.test.ts,dashboard/lib/math/render.ts,dashboard/lib/math/styles.ts
+guard_repo_head: 20751d84173d6e3ad65a94ac157fffb6b94b7140 (after the record commit)
+guard_repo_exit: 1 (the Science row only)
+SCHEMA_DIFF_GUARD: pass
+EXCEPTION_GUARD: pass
+commits_touching_product_not_in_record: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: no (the recorded union holds the reverted bilingual partial; the net diff does not)
+recorded_commits_with_extra_paths: 0
+LOOK_CONTRACT_GUARD: pass
+look_contract_files_changed: 5
+look_contract_files_expected: 5
+SHARED_PRINT_GUARD: pass
+math_track_commits_touching_shared: 0
+SCIENCE_FREEZE_GUARD: fail (the known script issue: the shared schema path stands in SCIENCE_LIST; math_commits_touching_science: 1 is the grade Green commit 60c91eedc298f76491dff80e756a7034b7da1c28)
+project_tsc_command: cd dashboard && npx tsc --noEmit
+project_tsc_exit: 0
+THAI_GREP_cached: exit 1, no output (before the Red commit and before the record commit); control on dashboard/templates/primary_template.html prints a count of 1
+RELEASE_LEAK_CHECK_cached: exit 1, no output (clause one, the id patterns (a), (b) and (c) on the runs and tracks folders, and the real id list: node_ids_loaded 84, real_id_hits 0, before the Red commit and before the record commit)
+git_ls_files_content_math_content_internal: 0
+record_lines: grade_red 5 grade_green 1 sign_red 10 sign_green 4 (counted by a script over the section P1; the earlier log counted sign_green 3 before the repeat 2 Green line)
+green_files_for_round5: dashboard/lib/math/styles.ts
+run_id: 11139
+route: claude-agent/sonnet#high
+
+deviation_1: the MS1 to MS25 run used a second scratch worktree at the phase base (the helper at that base differs from the head); MS26 to MS46 used the scratch worktree at the head. The task named one worktree.
+deviation_2: the pseudo-element variant RA3 fails the older row SC2, which needs a rule line on a fraction part. The new rows accept it. The older row SC2 stays as it was.
+deviation_3: S26 reads the style block embedded in the rendered page, so it fails at the head for the bar reason; its markup part passes at the head, as the task said (markup unchanged).
+deviation_4: no plan edit and no full suite ran in this round.
+deviation_5: MS45 and MS46 are two extra mutants beyond MS39 to MS44.
