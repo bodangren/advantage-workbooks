@@ -212,12 +212,17 @@ The record is the run file `measure/runs/science_p4_book1_20261213/exception-rec
 
 **Note 2026-12-14.** The two tasks below run on their dates. They do not wait for the order of the phases, and no phase waits for them. An opening of Phase E can pause Phase 2 before the stop rule record task. These checks therefore read the lesson logs and the content review results directly (spec review of 0393f738, F13).
 
-- [ ] Task: The dated check of 2027-01-15. Route: Claude. The orchestrator picks the route with `ra-quota pick green`, and the pick excludes every non-Claude family. Run it on 2027-01-15, in any phase, also while an opening of Phase E pauses the work. Write `measure/runs/science_p4_book1_20261213/dated-check-2027-01-15.md` as the `DATED_CHECK` gate row holds it. When `shortfall` is above 0, the orchestrator tells the PM at once, and the file holds `pm_notified: yes`. The card goes on. Run `LOG_COPY_SCAN` before the commit.
-- [ ] Task: The dated check of 2027-01-22. Route: Claude. The orchestrator picks the route with `ra-quota pick green`, and the pick excludes every non-Claude family. Run it by 2027-01-22, in any phase. Write `measure/runs/science_p4_book1_20261213/dated-check-2027-01-22.md` as the `DATED_CHECK` gate row holds it. Add one line `risk_item: <short label>` for each unresolved freeze risk to the section "The freeze risk record" below. When no risk stays open, the section holds `freeze_risk_recorded: none`. The orchestrator tells the PM of each open risk at once. Run `LOG_COPY_SCAN` before the commit.
+- [x] Task: The dated check of 2027-01-15. Route: Claude. The orchestrator picks the route with `ra-quota pick green`, and the pick excludes every non-Claude family. Run it on 2027-01-15, in any phase, also while an opening of Phase E pauses the work. Write `measure/runs/science_p4_book1_20261213/dated-check-2027-01-15.md` as the `DATED_CHECK` gate row holds it. When `shortfall` is above 0, the orchestrator tells the PM at once, and the file holds `pm_notified: yes`. The card goes on. Run `LOG_COPY_SCAN` before the commit. Result: written early on 2026-12-14 with early yes; lessons_written 14, lessons_checked 14, lessons_content_reviewed 14; phase_e_open no; stop_rule_met yes (31 days early); shortfall 0; pm_notified no; log_copy_hits 0; log_copy_whole_hits 0; file measure/runs/science_p4_book1_20261213/dated-check-2027-01-15.md; commit 7b5dc1a6601629914762cba5a6c09e9130af998d
+- [x] Task: The dated check of 2027-01-22. Route: Claude. The orchestrator picks the route with `ra-quota pick green`, and the pick excludes every non-Claude family. Run it by 2027-01-22, in any phase. Write `measure/runs/science_p4_book1_20261213/dated-check-2027-01-22.md` as the `DATED_CHECK` gate row holds it. Add one line `risk_item: <short label>` for each unresolved freeze risk to the section "The freeze risk record" below. When no risk stays open, the section holds `freeze_risk_recorded: none`. The orchestrator tells the PM of each open risk at once. Run `LOG_COPY_SCAN` before the commit. Result: written early on 2026-12-14 with early yes; lessons_written 14, lessons_content_reviewed 14; demo items 14 of 14 package check, PDF check and look check pass; freeze_risk open with 5 risk items, recorded in the section "The freeze risk record"; log_copy_hits 0; log_copy_whole_hits 0; file measure/runs/science_p4_book1_20261213/dated-check-2027-01-22.md; commit 7b5dc1a6601629914762cba5a6c09e9130af998d
 
 ### The freeze risk record
 
-- `freeze_risk_recorded: not yet checked` (the dated check of 2027-01-22 writes this line and each `risk_item`)
+- `freeze_risk_recorded: 5 open risk items` (the dated check of 2027-01-22, written early on 2026-12-14)
+- `risk_item: derived-link convention N16`
+- `risk_item: whole-field limit debt`
+- `risk_item: same-family review exception`
+- `risk_item: Thai slot review owner Daniel`
+- `risk_item: publication task open`
 
 ## Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout [phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97]
 
