@@ -1,0 +1,97 @@
+# Green log: Math Advantage P4 Book 1, conditional Phase E tasks recorded as not run
+
+track: math_p4_book1_20261213
+task: Mark the conditional Phase E tasks not run
+role: green (record-keeping)
+run_id: 11239
+route: deepseek/deepseek-flash#high
+role_base_sha: cb5e5df0684d96fb948662cb4aadc480a671efce
+phase_base_sha_e1: not run
+phase_base_sha_e2: not run
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+evidence_commit: a7bd0ac5dfda3a45c831e24fb61490286fe41491
+no_product_file_edited: yes (no product file, test, script, package, audit result or PDF was edited)
+no_archive: yes (the track folder stays in measure/tracks/; the archive line is byte-equal)
+log_holds: labels, counts, hashes and paths only (no id, no lesson text, no Thai)
+
+## A. Plan edits
+
+block_evidence: measure/runs/math_p4_book1_20261213/closeout.md; closeout.log (run 11237); final-acceptance-bb169790.json (run 11235); review-a-p4-bea18be3.json
+openings_used: 0
+product_files_changed_after_phase1_sign_round: 0
+blocking_findings_of_cause_product_in_three_content_reviews_and_review_pass: 0
+tasks_closed: 18
+e1_tasks: 8
+e2_tasks: 8
+dated_check_tasks: 2
+headings_changed: 2
+headings_value: [phase_base_sha: not run]
+archive_line_byte_equal: yes
+changed_lines_total: 20
+changed_line_numbers: 248 252 253 254 255 256 257 258 259 261 265 266 267 268 269 270 271 272 278 279
+every_changed_task_line_starts_x: yes
+every_changed_task_line_ends_with_sha: yes (a7bd0ac5dfda3a45c831e24fb61490286fe41491)
+task_line_other_chars_unchanged: yes (only the checkbox and the appended result sentence changed)
+thai_code_points: 0
+deferred_pm_count: 0
+open_task_lines_remaining: 0
+tilde_task_lines_remaining: 0
+archive_line_unchanged: yes
+
+## B. Deviation note
+
+brief_count_note: the brief says 18 unchecked task lines are in the E1 and E2 blocks. The script counts 16 in those two blocks (E1 8, E2 8) and 2 under Dated checks (lines 278 and 279).
+e1_e2_lines: the 16 conditional lines carry the exact requested sentence and end with the closeout commit a7bd0ac5dfda3a45c831e24fb61490286fe41491.
+dated_lines: the 2 dated check lines were closed [x] with a truthful early-write result, because both files exist and the closeout task wrote them early (date 2026-12-14, early yes, commit a7bd0ac5dfda3a45c831e24fb61490286fe41491). All 18 changed task lines start - [x] and end with that same SHA.
+counts_reason: closing the 2 dated check lines meets the required state of 18 changed task lines and 0 open task lines remaining.
+
+## C. Verification
+
+verify_script: ~/.cache/math-g4-trial/e-not-run/verify.py
+verify_command: python3 -I ~/.cache/math-g4-trial/e-not-run/verify.py
+verify_result: pass
+verify_compared_against: git show HEAD:measure/tracks/math_p4_book1_20261213/plan.md
+verify_changed_lines_total: 20
+verify_changed_line_numbers: 248 252 253 254 255 256 257 258 259 261 265 266 267 268 269 270 271 272 278 279
+verify_headings_changed: 2
+verify_task_lines_checked: 18
+verify_archive_line_byte_equal: yes
+verify_thai_code_points: 0
+verify_deferred_pm_count: 0
+verify_open_task_lines_remaining: 0
+verify_tilde_task_lines_remaining: 0
+
+## D. Staged checks before commit 1 (log only)
+
+staged_paths_commit1: measure/runs/math_p4_book1_20261213/e-not-run.log
+staged_paths_outside_task: 0
+thai_grep_cached_exit: 1
+thai_grep_cached_output_lines: 0
+release_leak_check_cached_exit: 1
+release_leak_check_cached_output_lines: 0
+
+## E. Staged checks before commit 2 (plan only)
+
+staged_paths_commit2: measure/tracks/math_p4_book1_20261213/plan.md
+staged_paths_outside_task: 0
+thai_grep_cached_exit: 1
+thai_grep_cached_output_lines: 0
+release_leak_check_cached_exit: 1
+release_leak_check_cached_output_lines: 0
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: pass
+run_id: 11239
+route: deepseek/deepseek-flash#high
+track: math_p4_book1_20261213
+task: Mark the conditional Phase E tasks not run
+role_base_sha: cb5e5df0684d96fb948662cb4aadc480a671efce
+commits: the log commit that holds this log (commit 1); the plan commit that closes the conditional Phase E tasks as not run (commit 2)
+files_added: measure/runs/math_p4_book1_20261213/e-not-run.log
+files_changed: measure/tracks/math_p4_book1_20261213/plan.md (2 headings and 18 task lines)
+labels: tasks_closed 18, e1_tasks 8, e2_tasks 8, dated_check_tasks 2, openings_used 0, headings_changed 2, archive_line_byte_equal yes, thai_code_points 0, deferred_pm_count 0, staged_paths_outside_task 0, thai_grep_cached_exit 1, release_leak_check_cached_exit 1
+deviation: brief said 18 lines are in E1 and E2; script found 16 in E1 and E2 plus 2 dated check lines, closed with a truthful early-write result ending with a7bd0ac5dfda3a45c831e24fb61490286fe41491
+handoff: The conditional Phase E tasks of the Math P4 card are recorded as not run and closed. The archive line stays [b] with its owner; the track folder stays in place. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
