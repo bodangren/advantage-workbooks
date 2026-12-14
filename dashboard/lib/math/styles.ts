@@ -244,9 +244,11 @@ export function getMathStyles(): string {
 [data-frac-num],
 [data-frac-den] {
   font-size: 14pt;
+  align-self: stretch;
+  text-align: center;
 }
-[data-frac-den] {
-  border-top: 0.8pt solid #1f2937;
+[data-frac-num] {
+  border-bottom: 0.8pt solid #1f2937;
 }
 [data-mixed] {
   white-space: nowrap;
