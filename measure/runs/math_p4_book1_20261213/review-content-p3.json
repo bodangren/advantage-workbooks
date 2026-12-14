@@ -1,0 +1,219 @@
+{
+  "run_id": 11206,
+  "route": "claude-agent/sonnet#xhigh",
+  "role": "review-b",
+  "track": "math_p4_book1_20261213",
+  "phase": "Phase 3: Lessons 6 to 10",
+  "task": "The content review of lessons 6 to 10",
+  "round": 1,
+  "contest_items_received": 0,
+  "role_base_sha": "00c44b4a3f80e10b0bf9bf075c384a6144154030",
+  "phase_base_sha": "1d0c3ee6f7018ef933cfcdb4c786751efd84a08e",
+  "audited_head": "00c44b4a3f80e10b0bf9bf075c384a6144154030",
+  "audited_head_current": true,
+  "contract_applicability": "not_applicable",
+  "security_applicability": "not_applicable",
+  "contract_applicability_evidence": {
+    "why": "The phase delivers lesson packages, PDFs and records. It adds no endpoint, no route, no error response, no persistence, no migration and no user interface file. Phase 3 changes no file outside measure/.",
+    "phase_diff_command": "git diff --name-only 1d0c3ee6f7018ef933cfcdb4c786751efd84a08e HEAD",
+    "phase_diff_paths": [
+      "measure/runs/math_p4_book1_20261213/lesson-06.log",
+      "measure/runs/math_p4_book1_20261213/lesson-07.log",
+      "measure/runs/math_p4_book1_20261213/lesson-08.log",
+      "measure/runs/math_p4_book1_20261213/lesson-09.log",
+      "measure/runs/math_p4_book1_20261213/lesson-10.log",
+      "measure/runs/math_p4_book1_20261213/phase3-base.log",
+      "measure/tracks/math_p4_book1_20261213/plan.md"
+    ],
+    "paths_under_dashboard": 0,
+    "framework_checks_applied": "no (the phase changed no orchestration script, no contract test and no registry)",
+    "a2_consent_blind_publish_gate": "not applicable (no test or code flips a draft to published in this phase; every package approval status stays draft)",
+    "a6_registry_overstatement": "not applicable (measure/tracks.md is not in the phase diff and holds no security state claim for this phase)"
+  },
+  "verdict": "pass",
+  "verdict_reason": "Zero blocking findings. All 135 graded answer references of lessons 6 to 10 recompute right (120 by script, 15 language model answers by hand). All 55 pages were read with no blocking look finding.",
+  "blocking_findings_found": 0,
+  "blocking_findings_open": 0,
+  "blocking_found": 0,
+  "blocking_found_by_lesson": [
+    { "lesson": 6, "blocking_found": 0 },
+    { "lesson": 7, "blocking_found": 0 },
+    { "lesson": 8, "blocking_found": 0 },
+    { "lesson": 9, "blocking_found": 0 },
+    { "lesson": 10, "blocking_found": 0 }
+  ],
+  "blocking_open": 0,
+  "blocking_open_by_lesson": [
+    { "lesson": 6, "blocking_open": 0 },
+    { "lesson": 7, "blocking_open": 0 },
+    { "lesson": 8, "blocking_open": 0 },
+    { "lesson": 9, "blocking_open": 0 },
+    { "lesson": 10, "blocking_open": 0 }
+  ],
+  "look_blocking_found": 0,
+  "look_blocking_found_by_lesson": [
+    { "lesson": 6, "look_blocking_found": 0 },
+    { "lesson": 7, "look_blocking_found": 0 },
+    { "lesson": 8, "look_blocking_found": 0 },
+    { "lesson": 9, "look_blocking_found": 0 },
+    { "lesson": 10, "look_blocking_found": 0 }
+  ],
+  "look_blocking_open": 0,
+  "blocking_findings": [],
+  "follow_up_rows": [],
+  "lessons": [
+    { "lesson": 6, "row_class": "decimals to 3 places, compare and order", "pages": 11, "pages_listed": 11, "pdf_sha256": "71d68514c76856643cc0d2412ff14f4937de0c392756dac682c586db8142f70b", "package_sha256": "f444464279977b901d0ee7f6500043c7de034622001b1fa386ff8184a70f9d52", "graded_answers": 27, "answers_recomputed_right": 27, "decimal_print_pages_ok": 9, "decimal_print_pages_defect": 0, "look_notes_open": 5, "look_file": "look-check-lesson-6.md" },
+    { "lesson": 7, "row_class": "estimate with the four operations", "pages": 11, "pages_listed": 11, "pdf_sha256": "d250020b840de8f342a46347c260b36c215951d5d9e435ae10ebbe11faeb07fa", "package_sha256": "77fe6bb6dfebcb371e4c0b22b4fd22280a01c03be0e7a611e28c373c0828c551", "graded_answers": 27, "answers_recomputed_right": 27, "sign_print_pages_ok": 10, "sign_print_pages_defect": 0, "number_print_pages_ok": 7, "look_notes_open": 5, "look_file": "look-check-lesson-7.md" },
+    { "lesson": 8, "row_class": "unknown in addition and subtraction sentences above 100,000", "pages": 11, "pages_listed": 11, "pdf_sha256": "8b0aaf6ae9d0356f429925a0d25245c918687e15d7fda232bb0ac8b3d228545b", "package_sha256": "1a7478c9e97148b4c1cdfedd11a222aef422a20210a84a2e874e14354688fa2b", "graded_answers": 27, "answers_recomputed_right": 27, "sign_print_pages_ok": 10, "sign_print_pages_defect": 0, "number_print_pages_ok": 9, "look_notes_open": 5, "look_file": "look-check-lesson-8.md" },
+    { "lesson": 9, "row_class": "unknown in multiplication and division sentences", "pages": 11, "pages_listed": 11, "pdf_sha256": "dae5353da8f9c910861f09960841a8a115c1114b9c28d11eb81a024028268375", "package_sha256": "8f16d68008321e9e77e7e4b9a4b2b384f7ed6162507b1cd11120ead7016b888a", "graded_answers": 27, "answers_recomputed_right": 27, "sign_print_pages_ok": 10, "sign_print_pages_defect": 0, "number_print_pages_ok": 7, "look_notes_open": 5, "look_file": "look-check-lesson-9.md" },
+    { "lesson": 10, "row_class": "mixed operations of whole numbers", "pages": 11, "pages_listed": 11, "pdf_sha256": "23bf4580d223334d7540e6f285118233a168448644f2e175a43ff2da6054822a", "package_sha256": "6fcc80d5bd8d63d8068b66f6b2753e90c48373952f70afcb865a92dbd0aea2a2", "graded_answers": 27, "answers_recomputed_right": 27, "sign_print_pages_ok": 10, "sign_print_pages_defect": 0, "number_print_pages_ok": 2, "look_notes_open": 5, "look_file": "look-check-lesson-10.md" }
+  ],
+  "pages_read": 55,
+  "nonblocking_findings": [
+    {
+      "id": "N10",
+      "lessons": [6, 7, 8, 9, 10],
+      "step": "step 7 (explain-your-thinking) in each lesson",
+      "item": "evidence frame and reasoning frame",
+      "ref": "test meaning of the explain step",
+      "severity": "nonblocking",
+      "finding": "In every lesson the reasoning frame prints the numbers or the operation sign that the evidence frame asks the pupil to write. The pupil can read the evidence blank from the next frame. Lesson 6 prints the hundredths count, lesson 7 prints both round numbers, and lessons 8, 9 and 10 print the expression that names the operation.",
+      "suggestion": "Blank the printed numbers or the operation in the reasoning frame, or ask for the evidence in a different form. Check lessons 1 to 5 and 11 to 14 for the same pattern."
+    },
+    {
+      "id": "N11",
+      "lessons": [6, 8, 9, 10],
+      "step": "lesson 6 steps 4 and 5; lesson 8 steps 4, 5, 8 and 10; lesson 9 step 5; lesson 10 steps 4, 5 and 8",
+      "item": "Thai slot hints of graded items",
+      "ref": "spec.md section (c), the hint names the role of the Thai line and is not a translation",
+      "severity": "nonblocking",
+      "finding": "The hint of a graded item names the solving method or the place to compare: 7 hints in lesson 6, 10 in lesson 8, 1 in lesson 9 and 15 in lesson 10. The marker prints in the student book. If the Thai line follows the hint, the Thai text gives the method away. The English item does not.",
+      "suggestion": "Use a neutral role hint such as task or question with the topic. Tell the Thai card that the hint is a role label and the Thai line translates the English only."
+    },
+    {
+      "id": "N12",
+      "lessons": [6, 7, 8, 9, 10],
+      "step": "lesson 6 question 2; lesson 7 question 2; lessons 8, 9 and 10 questions 2 and 3 (step 11)",
+      "item": "language question model answers",
+      "ref": "test meaning of the language questions, same class as N2",
+      "severity": "nonblocking",
+      "finding": "These model answers repeat a sentence or a key word definition that prints in the same lesson (the Learn step or the Key Words step). A pupil can copy the answer from the lesson text.",
+      "suggestion": "Ask a question that needs a new sentence, or a question about a context that the lesson text does not name."
+    },
+    {
+      "id": "N13",
+      "lessons": [6, 8, 10],
+      "step": "lesson 6 step 9 rule 4; lesson 8 step 9 rule 6; lesson 10 step 9 rules 1, 5 and 6",
+      "item": "game rules",
+      "ref": "spec.md section (f), a step that pupils can do",
+      "severity": "nonblocking",
+      "finding": "Lesson 6 rule 4 uses a verb that a pupil can read as arithmetic addition of the digits. Lesson 8 rule 6 swaps roles for 5 rounds, so one player answers 3 times and the other 2 times, and only the answering player scores. Lesson 10 names no rule for equal values in one round or for equal totals after 6 rounds, and it gives 6 sheets for 12 values.",
+      "suggestion": "Use a verb that means write in lesson 6. Use an even number of rounds in lesson 8. Add a tie rule and a sheet count in lesson 10."
+    },
+    {
+      "id": "N14",
+      "lessons": [6, 7],
+      "step": "step 9 rule 1",
+      "item": "game materials",
+      "ref": "spec.md section (e), a procedure names its objects, same class as N5",
+      "severity": "nonblocking",
+      "finding": "Both games name the paper cards but no pencil. The pupils write digits on the cards. Lessons 8, 9 and 10 name the pencil and the paper.",
+      "suggestion": "Name the pencil in rule 1 of both games."
+    },
+    {
+      "id": "N15",
+      "lessons": [6, 7, 8, 9, 10],
+      "step": "all lessons, warm-up prompt, Learn paragraphs, game rules and key words",
+      "item": "phrasal verbs and fixed phrases",
+      "ref": "spec.md section (e), no idiom, same class as N7",
+      "severity": "nonblocking",
+      "finding": "Printed fields use phrasal verbs and fixed phrases: look at (5 lessons), start with, stands for, face down, in a row, in a pile, swap roles, undo each other, at the same level, in the direction, works the same way, good enough and as small as you can. Every Learn step also opens each example with the verb take (3 to 4 times in each lesson). A grade 4 pupil can read them as idioms. The language audit counts words only and cannot detect them. A pattern scan found no passive voice in printed fields.",
+      "suggestion": "Replace each with a plain verb at the next content fix, and use the verb use for take. Add a passive and idiom detector to the language audit before lessons 11 to 14."
+    },
+    {
+      "id": "N16",
+      "lessons": [7, 8, 9, 10],
+      "step": "lesson 7 step 5 item 10; lesson 8 step 6; lesson 9 step 6; lesson 10 step 5 items 9 and 10, step 6 and step 10 item 3",
+      "item": "open-form items",
+      "ref": "test meaning, answer reference with more than one right form",
+      "severity": "nonblocking",
+      "finding": "These items ask the pupil to write a sentence or an expression, or leave the rounding place open. The reference holds one of several right forms, for example the two orders of a sum or a product. The right numeric result is the same.",
+      "suggestion": "Tell the teacher book to accept every equivalent form, and name the accepted forms in the book."
+    },
+    {
+      "id": "N17",
+      "lessons": [6],
+      "step": "step 10 item 1",
+      "item": "construction item",
+      "ref": "test meaning, one reading of the instruction",
+      "severity": "nonblocking",
+      "finding": "The instruction names the digit zero and also asks for a zero before the point. A pupil can read the zero before the point as the zero of the digit set. The value of the greatest decimal is the same in both readings, but the count of written digits is not.",
+      "suggestion": "Say that the three digits stand after the point."
+    },
+    {
+      "id": "N18",
+      "lessons": [6, 7, 8, 9, 10],
+      "step": "all lessons, pages 1, 2, 4, 9, 10 and 11",
+      "item": "page flow of the frozen renderer",
+      "ref": "look rules 12, 14 and 16, same class as N9",
+      "severity": "nonblocking",
+      "finding": "Every lesson shows the step 2 heading alone at the foot of page 1. Step 10 splits across pages 9 and 10, with the page 9 text close above the page number. Pages 10 and 11 hold about half a page of empty space. Lesson 10 page 4 holds step 4 alone, because the learn picture ends page 3. The pages with more than 80 body words are listed in each look file.",
+      "suggestion": "Record the notes in measure/tech-debt.md with N9 and the P3 notes. A renderer round can fix the heading rule for all books together."
+    },
+    {
+      "id": "N19",
+      "lessons": [2, 5, 6, 7, 8, 9],
+      "step": "step 7, step 9 and step 10 in these lessons",
+      "item": "short stock sentences",
+      "ref": "duplicate audit scope, runs of 4 or more words",
+      "severity": "nonblocking",
+      "finding": "Short sentences of 3 or 4 words repeat across lessons: the claim frame and its model answer in lessons 5 and 6 (same pupil name), the is-the-pupil-right question in lessons 6 and 7 and in lessons 8 and 9, the closing sentence of the reasoning frame in lessons 8 and 9, two game sentences (lessons 2, 5 and 6; lessons 5, 6 and 7) and the closing sentence of one clue item (lessons 5 and 6). The duplicate audit counts runs of 4 or more words, so it does not list them.",
+      "suggestion": "Vary the pupil name and the closing sentence at the next content fix. Keep the fixed frames as they are."
+    },
+    {
+      "id": "N20",
+      "lessons": [10],
+      "step": "step 5 items 9 and 10, step 6, step 8 item 5, step 10 item 3",
+      "item": "word problems with an expression to write",
+      "ref": "spec.md section (e), content stays inside the row; the row of lesson 11",
+      "severity": "nonblocking",
+      "finding": "Five items ask the pupil to write one expression for a two-step word problem. The row of lesson 10 names the results of mixed operations. The row of lesson 11 names the method for two-step word problems. The items use small numbers and one expression, so they stay near the row of lesson 10. They preview lesson 11.",
+      "suggestion": "At the review of lessons 11 to 14, check that lesson 11 does not repeat these story types and number sizes."
+    },
+    {
+      "id": "N21",
+      "lessons": [8, 9, 10],
+      "step": "all steps, tags",
+      "item": "vocabulary links of the release",
+      "ref": "spec.md section (d), the tags; the plan rule that lessons tag the indicator and the standard only",
+      "severity": "nonblocking",
+      "finding": "The release row of lesson 8 and of lesson 9 links 2 glossary terms, and the row of lesson 10 links 1 glossary term. The lessons do not tag them, as lessons 1 to 4 do not. The links are derived draft edges. No wrong tag stands in the packages.",
+      "suggestion": "Leave as it is. Decide at the later tags export card whether the glossary links enter the tags."
+    }
+  ],
+  "retry_recommendation": "none",
+  "evidence": [
+    "git rev-parse HEAD printed 00c44b4a3f80e10b0bf9bf075c384a6144154030 at the start. It equals role_base_sha. The final check before the last write is in the log.",
+    "PACKAGE_CHECK m06 to m10: exit 0 each, steps 12, unknown_ids 0, thai_chars 0, slots 114 each, fails 0, warns 4, result pass.",
+    "INDICATOR_ORDER over the 10 packages: lessons 1 to 10 indicator_order ok, indicator_order_result pass. RELEASE_VERIFY exit 0, result ok.",
+    "LANGUAGE_AUDIT, DUPLICATE_AUDIT and SHAPE_AUDIT over the 10 packages: every label 0 and exit 0, fixed_frames_listed 4 with count 10 each, packages_found 10, file_lesson_numbers_equal yes.",
+    "Own language scan (sentence split that keeps decimal points): no sentence over 12 words, no imperative over 10 words and no option over 6 words in a printed field of lessons 6 to 10. No picture brief sentence over 12 words. A pattern scan found no passive voice in a printed field.",
+    "Own recomputation by script of every graded answer: 139 scripted checks over lessons 6 to 10 (decimal comparisons, orderings and clue searches; rounding and estimates with round half up; equation solving by substitution; exact precedence evaluation) all pass. The 15 language model answers were read by hand and agree. The hand check of every item agrees. Every clue item has one answer (exhaustive search over all orders, all 3-digit repdigits and all sign pairs).",
+    "Game checks: the lesson 6 game cannot tie in a round (disjoint digit sets, exhaustive enumeration). Lesson 8 sums stay under 7 digits. Lesson 9 products and dividends stay under 7 digits with a divisor of 2 digits at most.",
+    "Tags: indicator on all 12 steps of every lesson, standard on step 12 only, no process tag, no tag outside the snapshot or the release row. Packages hold 0 Thai code points and 0 non-ASCII bytes (the signs are JSON escapes).",
+    "Package sha256 of the 5 files equal the package_sha256 of the lesson logs. PDF sha256 of the 5 files equal the pdf_sha256 of the lesson logs. pdfinfo: 11 pages each, 594.96 x 808.08 pt, title holds Math Advantage.",
+    "PDF text: th markers 93 each equal the printable slots (114 less 21). 0 Thai characters, 0 answer key headings, 0 node ids, 0 slash characters, 0 U+FFFD, 3 picture labels each. No answer sentence of 3 or more words prints. Sign counts in the PDF text equal the visible field counts for every sign of lessons 7 to 10. Every decimal of lesson 6 and every comma number of lessons 7 to 10 appears in the PDF text as typed. No line starts or ends with a sign. No word ends beyond 538.6 pt.",
+    "Look: pdftoppm -r 110 for all 5 PDFs into ~/.cache/math-g4-look/lesson-06 to lesson-10. All 55 page images were viewed.",
+    "CSS: dashboard/lib/math/styles.ts body rules hold 14pt and the write space holds min-height 12mm (line 209). git diff --name-only 1d0c3ee6 HEAD -- dashboard prints 0 files.",
+    "Row check: the release rows of the 5 indicators were read. The content of each lesson stays inside its row (note N20 for lesson 10).",
+    "REVIEW_RESULT_LINT and LOOK_FILE_LINT: pass on the real files (look-check-lesson-6.md to look-check-lesson-10.md and this file). Each of the 7 controls fails with its own message, and the good sample and the real Phase 2 lesson 3 file pass. LOG_COPY_SCAN: log_copy_hits 0, log_copy_whole_hits 0, log_copy_oneword_field_hits 0. node_ids_loaded 84, real_id_hits 0.",
+    "THAI_GREP, RELEASE_LEAK_CHECK clause 1 and the patterns (a), (b) and (c) ran in the working tree form over the 7 explicit paths: each exit 1 with no output, and the controls trip. The --cached form could not run: the shell permission denied git add, so nothing is staged and no commit exists.",
+    "The write and edit tools denied the scratch folder ~/.cache/math-g4-trial/, so the recomputation and the two lint scripts ran as inline scripts and were not saved as files."
+  ],
+  "ratings": [
+    { "axis": "correctness", "score": 5, "evidence": "The script recomputation passed 139 checks and the hand check of the 135 graded answers agrees, and all 55 pages print right (measure/runs/math_p4_book1_20261213/look-check-lesson-10.md, sign_print ok on pages 1 to 10)." },
+    { "axis": "test_meaning", "score": 4, "evidence": "The audits are real and reproduced (language_audit.py, duplicate_audit.py, shape_audit.py exit 0), but N10 and N11 show frames and hints that give the answer away and N12 shows model answers that print in the lesson." },
+    { "axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 1d0c3ee6 HEAD -- dashboard prints 0 files, so Phase 3 changed only measure/ paths." },
+    { "axis": "evidence_quality", "score": 5, "evidence": "Every claim of the lesson logs has a reproduced command result: package check labels, package and PDF sha256, 93 markers per PDF, sign counts equal between the package and the PDF text." }
+  ]
+}
