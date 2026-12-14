@@ -1,0 +1,27 @@
+# Archive log: Math P3 card
+
+track: math_p3_book1_lessons_2_14_20261207
+run_id: 11247
+route: claude-agent/sonnet#high
+date: 2026-12-14
+pm_order: PM order of 2026-12-14 20:10: the archive does not wait for publication
+archive_commit: 3dbcfb8c30251f897fd03b8343181ab83fae53d6
+staged_paths_before_commit: the move of 4 files, the manifest, tracks.md (6 paths)
+thai_grep_cached_exit: 1 (no output)
+release_leak_clause1_cached_exit: 1 (no output)
+release_leak_clause2_patterns_a_b_c_cached_exit: 1, 1, 1 (no output) over the archived folder and tracks.md
+content_tracked_files: 0
+
+## Closeout checker
+
+command: measure_interphase_checks.py closeout --repo . --track math_p3_book1_lessons_2_14_20261207
+INFO: no measure/generated folder, skipping the generated freshness check
+PASS: closeout checks passed
+exit: 0
+
+## Open items
+
+- None. The archive line of the plan is [x] with the archive commit.
+- The publication Task keeps only the publication of the books and the real data, which stay outside the repository.
+
+facts_changed: the track folder moved from measure/tracks to measure/archive; metadata status done, completed 2026-12-14
