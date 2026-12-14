@@ -1,0 +1,85 @@
+# Project memory log: the Math P4 Book 1 card (track_id: math_p4_book1_20261213)
+
+run_id: 11228
+route: claude-agent/sonnet#high
+role: green
+task: Project memory (Phase 4)
+role_base_sha: 968ce297ebf499fd3766a863e50726f85c41aab0
+phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823
+head_at_start_equals_role_base_sha: yes
+memory_files_changed_by_others_since_start: no (git log of both files read 6aa1928f, 1898b0f1, b7a4d06b at start and again before the commit)
+memory_commit: e31e7364bc4cbb2000a575155cdf379cf8d16e6f
+log_holds: labels, counts, hashes and paths only (no node id, no lesson text, no Thai)
+
+## Memory limits (wc -l)
+
+memory_lines_before_tech_debt: 50
+memory_lines_after_tech_debt: 50
+memory_room_left_tech_debt: 0
+memory_lines_before_lessons_learned: 50
+memory_lines_after_lessons_learned: 50
+memory_room_left_lessons_learned: 0
+rows_merged: 0 (no row was merged and no row was removed; see the deviation below)
+rows_added: 0 (no new line; one Math P4 segment was appended at the end of one shared row in each file)
+segments_added: 2 (tech-debt row 25, lessons-learned row 33)
+thai_code_points: 0 (python3 -I, both files; THAI_GREP cached form exit 1 with no output, control count 1)
+non_ascii_delta: 0
+
+## What the new segments hold
+
+tech_debt_ids_covered: M4-N1 to M4-N36, 36 of 36 present (checked by script, none missing)
+tech_debt_groups: 12 kinds (a to l) plus the batch print script debt note plus the known script issues of the phase logs
+tech_debt_batch_print_debt: recorded with the pins of the P3 harness (list mode, PDF name, usage, the two frozen test files) and the later-card rule
+tech_debt_known_script_issues: 5 recorded (no expected-last option, the Science freeze script form, the look contract equality form, no VERIFY_LABELS row in the Math plan, the Phase 1 scratch lint scripts)
+lessons_recorded: 9 (grade pin, sign probe, controlled exception, numeric strand key, P4 snapshot rule, copied audit scripts, log copy scan with short fields, page flow edit is a package edit with the third picture on step 12, review role cannot commit)
+lessons_not_repeated: the Science P4 lessons on the numeric key, the snapshot rule and the pinned scripts were read first; the Math segment adds only the facts that differ for Math
+
+## Row check against the before state (git diff and script)
+
+rows_touched_tech_debt: row 25 (the shared row of the Science P3 card, which already holds the Math P3 and the Science P4 segments)
+rows_touched_lessons_learned: row 33 (the shared row of the Science P3 and Math P3 lessons, which already holds the Science P4 segment)
+other_subject_rows_changed: 0 (every other line of each file is byte-equal to the before state)
+science_text_unchanged: yes (the touched row without the new Math P4 segment is byte-equal to the before row)
+science_rows_hash_before_after_tech_debt: row 25 a598a66cfee5c9ea and a598a66cfee5c9ea; all other rows 01ab57e0a051b7f6 and 01ab57e0a051b7f6 (equal)
+science_rows_hash_before_after_lessons_learned: row 33 dd71868f5af61b50 and dd71868f5af61b50; all other rows 78341b5a7aef8d60 and 78341b5a7aef8d60 (equal)
+hash_form: first 16 hex characters of sha256 over the row text
+science_p4_ids_untouched: yes (the Science ids N1 to N28 keep their text; the Math ids carry the prefix M4-)
+
+## Scans
+
+log_copy_scan_form: ~/.cache/math-g4-audit/scan.sh (log_copy_scan.py over the packages, the runs folder, the tracks folder and both memory files, with the commit message dump)
+log_copy_scan_before_edit: packages_found 14, log_copy_files_scanned 77, log_copy_hits 0, log_copy_whole_hits 0, log_copy_oneword_field_hits 0, log_copy_fixed_frames 0
+log_copy_scan_after_edit: packages_found 14, log_copy_files_scanned 77, log_copy_hits 0, log_copy_whole_hits 0, log_copy_oneword_field_hits 0, log_copy_fixed_frames 0 (the new segments quote no lesson text)
+thai_grep_cached_exit: 1 (no output)
+release_leak_clause_1_cached_exit: 1 (no output); content_math_tracked: 0
+release_leak_pattern_a_b_c_cached_exit: 1, 1, 1
+node_ids_loaded: 84
+real_id_hits: 0 (git grep --cached -F -f over the two memory files and the card folders, exit 1)
+staged_paths_outside_task: 0
+memory_commit_paths: measure/tech-debt.md, measure/lessons-learned.md
+no_push_of_real_data: yes
+publication_task_open: yes
+
+## Deviations
+
+- The memory files hold no row that belongs to Math alone: the Math P3 text and the Science P4 text both stand inside the shared rows of the Science P3 card (tech-debt row 25, lessons-learned row 33). So no Math-only row could be merged to free a line.
+- Both files stay at 50 lines. This task appended one Math P4 segment at the end of each shared row, as the Math P3 card and the Science P4 card did before it. It cut no text and changed no other row. The Science text and the Science ids stay byte-equal.
+- The orchestrator may move the Math segments into Math-only rows later if the PM wants one row for each subject; that needs lines the files do not have.
+- Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+run_id: 11228
+role: green
+status: complete
+track: math_p4_book1_20261213
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823]
+task: Project memory
+role_base_sha: 968ce297ebf499fd3766a863e50726f85c41aab0
+phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823
+commits: memory e31e7364bc4cbb2000a575155cdf379cf8d16e6f; this log (sha recorded on the plan task line); one plan commit follows it
+tests_run: wc -l of both memory files 50 and 50; thai_code_points 0; M4-N1 to M4-N36 all present; other_subject_rows_changed 0; Science text byte-equal; LOG_COPY_SCAN 0 hits and 0 whole hits before and after; THAI_GREP, RELEASE_LEAK_CHECK and the real id scan cached form exit 1 with no output
+files_changed: measure/tech-debt.md, measure/lessons-learned.md, measure/runs/math_p4_book1_20261213/memory-p4.log
+plan_updates: the review pass of the card to [~] and the project memory task to [x], in one plan commit
+known_failures: none
+handoff: memory_lines_after is 50 for tech-debt.md and 50 for lessons-learned.md (room left 0 for each). Both files hold the Math P4 segment inside the shared rows. The review pass runs next. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
