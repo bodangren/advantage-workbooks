@@ -757,3 +757,202 @@ known_failures: the script form of SCIENCE_FREEZE_GUARD fails on the known schem
 deviation: none from the task order
 handoff: to the third early Review A. F31 to F36 hold at the new head; F37 has its correction label. The Red file is byte-equal (sha256 2e0cb8fb).
 END_MEASURE_AGENT_RESULT
+
+# Section 4: the Green log of the Math fraction bar width fix (sign round 5)
+
+This section is appended after the Green log of run 11123. It does not rewrite the text above.
+
+track: math_p4_book1_20261213
+phase: 1
+role: green
+task: The sign fix, Green round 5, the fraction bar width fix of the PDF defect
+run_id: 11149
+route: deepseek/deepseek-flash#high
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: 12634230f8c50f81092a2b926eefa5aaf9e0289d (the Red round 5 log commit)
+head_at_role_start: 12634230f8c50f81092a2b926eefa5aaf9e0289d
+
+## Model families
+
+red_model_sign_round_5: claude-agent/sonnet#high (run 11139, family Claude)
+green_model_sign_round_5: deepseek/deepseek-flash#high (this run 11149, family DeepSeek)
+families_differ: yes
+coder_subagent_used: no
+earlier_run_note: the first Green run 11147 stopped on a usage limit before any change; nothing of it exists in the tree or in the commits.
+
+## The Red contract check
+
+red_file: dashboard/__tests__/math-print-signs.test.ts
+red_file_sha256: e428393a89c422eff2fbaebba7a527507b4475b6b305553c1f3e86bcae684e04 (equals the final_test_sha256 pin of the Red log)
+red_commit: ae2b17c1ccc512ca78d19788d19081dbcfcba1d1
+red_commit_inside_phase_range: yes (the commit stands in `git log 945fdf93..HEAD -- dashboard/__tests__/math-print-signs.test.ts`)
+red_file_edited_by_green: no
+fixture_files_changed_this_task: 0
+green_files_named_by_red_log: dashboard/lib/math/styles.ts
+files_changed_this_task: dashboard/lib/math/styles.ts (only)
+
+## The Red command before the change
+
+command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts __tests__/math-lesson-grade.test.ts --maxWorkers=1
+before_exit: 1
+before_rows: 699 (674 sign rows, 25 grade rows)
+before_failed: 37 (SC6 one row; S26 36 rows: 12 wide numerator cells on V1, V2 and V3)
+before_passed: 662
+before_failure_message: "the bar on [data-frac-den] spans the full width of the fraction: expected false to be true"
+before_matches_red_log: yes
+
+## The change
+
+fix_rule: both fraction parts take align-self: stretch and text-align: center; the bar moves to [data-frac-num] as border-bottom: 0.8pt solid #1f2937; the border-top of [data-frac-den] is removed.
+reference_form: this is the reference fix of the Red log, not a pseudo-element variant.
+css_block: the fraction block of getMathStyles(), near line 236 to 255
+line_diff: 1 file, 4 lines added and 2 removed
+test_fixture_template_schema_touched: 0
+green_commit: 6c41b7d12c67077a66444dd6092cfc8a014c1e03 (styles.ts only)
+record_commit: 8a72f9b7e4304951a7e1f7e286a91268d647cede (the record file alone)
+record_line_form: recorded_commit: 6c41b7d12c67077a66444dd6092cfc8a014c1e03 kind: planned round: sign role: green files: dashboard/lib/math/styles.ts
+push_after_green_commit: yes
+push_after_record_commit: yes
+staged_paths_only: yes (git diff --cached --name-only printed the one path before each commit)
+
+## The narrow runs after the change
+
+narrow_command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts __tests__/math-lesson-grade.test.ts --maxWorkers=1
+narrow_exit: 0
+narrow_files: 2
+narrow_rows_total: 699
+narrow_failed: 0
+narrow_rows_math-print-signs.test.ts: 674
+narrow_rows_math-lesson-grade.test.ts: 25
+narrow_counts_source: a second call of the same command with the JSON reporter (numTotalTests 699, numPassedTests 699, numFailedTests 0, one entry for each file)
+
+## PROJECT_TSC
+
+command: HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd dashboard && npx tsc --noEmit'
+tsc_exit: 0
+tsc_output_lines: 0
+
+## PROJECT_LINT
+
+full_command: cd dashboard && npm run lint
+lint_exit: 1
+lint_problems_total: 6 (2 errors, 4 warnings)
+lint_problems_new: 0
+lint_list_equals_base: yes (the same 3 files and 6 problems as the lint list of section 1; styles.ts is absent)
+scoped_command: cd dashboard && npx eslint --max-warnings 0 lib/math/styles.ts
+scoped_lint_exit: 0
+scoped_lint_output_lines: 0
+
+## PROJECT_TESTS
+
+command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run"
+full_run_sha: 8a72f9b7e4304951a7e1f7e286a91268d647cede (HEAD at the start of the run; the record commit)
+tests_exit: 0
+test_files_total: 291
+tests_total: 5844
+tests_failed_files: 0
+tests_failed: 0
+run_duration_s: 1347
+base_tests_in_section_3: 5803
+count_reading: 5803 + 41 new sign rows (SC6 to SC10 five, S26 36) = 5844; the file count stays 291
+failing_files_outside_base: none
+dashboard_files_changed_since_full_run: 0 (git diff --name-only 8a72f9b7 -- dashboard prints nothing)
+tmpdir: /home/daniebo/.cache/tmp, one run, not nested, no --changed
+run_note: the run printed some "Could not parse CSS stylesheet" lines from the print tests; they appear in the base logs too, and every test passed.
+
+## Guards and their controls
+
+guards_script: ~/.cache/math-g4-audit/guards.py
+guards_script_sha256: 7b0e3c978a69801536c31dc62e22215b215c0e70f793d163f1c8fd1e6de5d456 (equals the pin of section 1; not edited)
+guards_controls_run: K1-K22 (python3 -I ~/.cache/math-g4-audit/guards.py --selftest)
+guards_controls_ok: 22/22
+guard_selftest_exit: 0
+guard_repo_command: python3 -I ~/.cache/math-g4-audit/guards.py --repo /home/daniebo/Desktop/Workbooks --track-base 9590363655038773b2216aa87a08941abab65f82 --phase-base 945fdf93d4c065ce144ebee21ba62298a43b5679 --expected dashboard/__tests__/math-lesson-grade.test.ts,dashboard/lib/workbook-schema.ts,dashboard/__tests__/math-print-signs.test.ts,dashboard/lib/math/render.ts,dashboard/lib/math/styles.ts
+guard_repo_exit: 1 (the Science row only)
+
+SCHEMA_DIFF_GUARD: pass
+schema_commits_checked: 1
+schema_rest_changed: 0
+schema_science_changed_not_in_science_record: 0
+schema_math_block_changed_commits: 1
+schema_math_hunk_deleted: 1
+schema_math_hunk_added: 1
+five_files_commits: 0
+schema_commit_is_grade_green_commit: yes (60c91eedc298f76491dff80e756a7034b7da1c28); no new schema commit in this round
+track_files: 26
+
+EXCEPTION_GUARD: pass
+commits_touching_product_not_in_record: 0
+record_sha_not_full: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: no (the recorded union holds the reverted bilingual partial; see section 2, repair 2)
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+sections_missing_base_sha: 0
+e2_without_e1_closed: 0
+record_lines_added_in_reconcile: 0
+
+LOOK_CONTRACT_GUARD: pass
+look_contract_files_changed: 5
+look_contract_files_expected: 5
+look_contract_reading: the net diff of the five files stands inside the recorded union; the subset reading of section 2 holds
+
+SHARED_PRINT_GUARD: pass
+math_track_commits_touching_shared: 0
+
+SCIENCE_FREEZE_GUARD: fail (the script form; the known script issue)
+science_commits_not_in_science_record: 1
+science_files_equal_science_record: no
+math_commits_touching_science: 1
+science_record_commits_in_phase: 0
+science_freeze_guard_known_script_issue: schema path in SCIENCE_LIST (the one counted commit is the grade Green commit 60c91eedc298f76491dff80e756a7034b7da1c28; a git log of the science list paths since the phase base prints that one commit only, and its subject names this track)
+
+## The record lines
+
+record_lines_command: python3 -I <script> over measure/runs/math_p4_book1_20261213/exception-record.md; a sign Red line that stands after a sign Green line is a repeat Red line; a sign Green line that stands after a repeat Red line is a repeat Green line
+record_lines: grade_red 5 grade_green 1 sign_red 7 sign_green 2 sign_repeat_red 3 sign_repeat_green 3
+record_lines_total: 21
+record_line_of_this_round: one sign repeat Green line (6c41b7d12c67077a66444dd6092cfc8a014c1e03)
+
+## SIGN_PROBE
+
+sign_probe_this_role: not_run (the PDF recheck after this record commit is the next Claude task; this role read no PDF and no page image)
+sign_probe_previous_defect: grouped_number_print in the PDF part; the cause named in sign-probe-pdf.log is the bar width, and this change fixes that cause
+
+## Leak and hygiene checks for the log commit
+
+THAI_GREP: staged form exit 1 with no output (the paths of the gate row, --cached); the control with -c on dashboard/templates/primary_template.html prints a count of 1 or more
+thai_chars_in_this_section: 0
+handoff_thai_count: not_run (non-Claude route)
+RELEASE_LEAK_CHECK: staged form exit 1 with no output on the three patterns; git ls-files -- content/math content-internal prints nothing
+release_leak_roots: track_files 26; patterns (a), (b) and (c) over the runs folder and the tracks folder of this card exit 1 with no output
+node_ids_loaded: not_run (non-Claude route; the real id check belongs to the next Claude verification)
+real_id_hits: not_run (non-Claude route)
+HYGIENE: staged git diff --cached --check exit 0
+real_node_ids_in_this_log: 0
+
+## Deviations and notes
+
+- The change is the reference fix of the Red log. The pseudo-element variant was not used.
+- No test, fixture, template, schema, Science or Primary file changed in this round.
+- The plan holds no edit by this role. The orchestrator flips the task markers after the PDF recheck.
+- The index is shared with other roles; every commit of this role uses explicit paths.
+- The PDF part of the probe is not run here; the next Claude task runs it.
+
+MEASURE_AGENT_RESULT
+role: measure-green
+status: done
+run_id: 11149
+route: deepseek/deepseek-flash#high
+track: math_p4_book1_20261213
+phase: Phase 1: The audit scripts, the P4 snapshot, the indicator order, the grade pin and the print probe
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: 12634230f8c50f81092a2b926eefa5aaf9e0289d
+commits: 6c41b7d12c67077a66444dd6092cfc8a014c1e03 (green), 8a72f9b7e4304951a7e1f7e286a91268d647cede (record), the log commit that holds this block
+tests_run: narrow 699 of 699 (674 sign, 25 grade); full run exit 0 with 291 files and 5844 tests at full_run_sha 8a72f9b7; PROJECT_TSC exit 0; PROJECT_LINT 6 problems (the base list, 0 new) and the scoped styles lint exit 0
+files_changed: dashboard/lib/math/styles.ts; the record file (one line); this log
+known_failures: the script form of SCIENCE_FREEZE_GUARD fails on the known schema-path issue (science_freeze_guard_known_script_issue); the PDF part of the probe is not run here
+deviation: none from the task order
+handoff: to the PDF recheck of the sign probe (Claude route). The Red file is byte-equal (sha256 e428393a). The bar now spans the full fraction width.
+END_MEASURE_AGENT_RESULT
