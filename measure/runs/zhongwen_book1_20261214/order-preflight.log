@@ -1,0 +1,157 @@
+route: claude-agent/sonnet#high
+run_id: 11278
+role: green
+round: none
+
+track: zhongwen_book1_20261214
+task: The word order pre-flight
+role_base_sha: 1ae53e7cea9df11e71c3da4bf927b0e7644ab44d
+phase_base_sha: b75a0ec05292fa07df9387bea7f9a79dcf5b9326
+real_data_in_log: none (labels, counts and hashes only)
+
+## Step 0: script pins
+pin_source: measure/runs/zhongwen_book1_20261214/audit-scripts-p2.log and audit-scripts-p3.log
+script_sha256: order.py 36b02b81d23cc21fdb4b92e81038a4607e3377876e7765da93bbe8f7ba3de86c
+script_sha256: leak_scan.py 5f8747541fc6529d2434c9edb16497cd2385c38354c574c0c9318bcdf596eed9
+script_sha256: run_controls_p2.py 334fc7f22d3c7e19fa367913b2ed131adf39a8709da9dcf40094bfbe802680b7
+script_sha256: make_controls_p2.py ada38b3a47448638794a4d507ffdf2e3bf22c57a4e1ecc5224696e16dacd0ffc
+script_sha256: run_controls.py cec981ed5425659deb223aa37aaba573451a71cffd84431d15aa9e982d01284d
+script_pins_checked: 5
+script_pins_equal: yes
+scripts_edited: 0
+snapshot_pin_recheck: sha256sum -c exit 0
+snapshot_files_written: 0
+
+## Step 1: ORDER_PREFLIGHT controls on the synthetic snapshot (run before the real run)
+runner: run_controls_p2.py with the registry of run 11275 (the full registry, synthetic snapshot of run 11267)
+controls_registry_total: 216
+controls_run: 216
+controls_ok: 206
+controls_mismatch: 10
+order_controls: ZC22 ok, ZC25 ok
+order_controls_total: 2
+order_controls_ok: 2
+order_mutants: MS8 detected, MS10 detected, MS11 detected, MS12 detected, MS13 detected, MS20 detected
+order_mutants_detected: 6 of 6
+mutants_total: 20
+mutants_detected: 20
+stub_pass_wrong: 0
+stub_fail_wrong: 0
+sentinel_count: 0
+hanzi_output_count: 0
+pinyin_output_count: 0
+node_id_output_count: 0
+thai_output_count: 0
+mismatch_controls: ZC1, ZC8, ZC33, LKC1, LKC2, LKC3, LKC4, LK9, PL11, FP14
+mismatch_uses_order_py: no
+mismatch_note: none of the 10 controls runs order.py; they belong to earlier tasks (log copy scan, dated check, leak scan card files, print labels, cell compare); the log copy scan cases exit 2 with commits_unreadable and the dated check labels depend on the run date; recorded as a deviation, not diagnosed further here
+order_controls_gate: pass
+
+## Step 2: ORDER_PREFLIGHT, generate mode, once, on the real snapshot
+order_generated_once: yes
+generate_runs: 1
+generate_exit: 0
+order_file: ~/Desktop/handoff/zhongwen-b1/topics/word-order.txt
+topics_file: ~/Desktop/handoff/zhongwen-b1/topics/lessons-1-14.tsv
+files_existed_before: no
+files_outside_repository: yes
+replace_used: no
+words: 153
+lesson_size_count: 14
+lesson_sizes: 12 12 12 12 12 12 11 10 10 10 10 10 10 10
+split_level_1: 12 12 12 12 12 12 11
+split_level_2: 10 10 10 10 10 10 10
+shortfall: 0
+words_in_exactly_one_lesson: yes
+prereq_against_order: 0
+order_file_sha256: 9913a1d36239cd7148cf91901225687f047a1c1a39e0b23c956d270cd6df25c1
+topics_file_sha256: b384490bee9f3ecd98e24d6bdf43b054435bb1dbfe3f1a0755cd901d49391f4b
+order_file_format_ok: yes
+order_file_ascii: yes
+order_matches_rule: yes
+generate_output_accepted: yes
+order_file_lines: 14
+order_file_lf_only: yes
+order_file_ids_total: 153
+order_file_ids_distinct: 153
+topics_file_rows: 14
+topics_file_columns: 5
+topics_populated_through: 0
+topics_note: rule 8 of the spec section on the word order: the pre-flight writes the columns 1 to 3 and leaves the columns 4 and 5 empty; each lesson task fills its own row; no topic text was written here
+
+## Step 3: ORDER_PREFLIGHT, validate mode, twice
+validate_runs: 2
+validate_run_1_exit: 0
+validate_run_2_exit: 0
+validate_outputs_equal: yes
+order_file_sha256_run_1: 9913a1d36239cd7148cf91901225687f047a1c1a39e0b23c956d270cd6df25c1
+order_file_sha256_run_2: 9913a1d36239cd7148cf91901225687f047a1c1a39e0b23c956d270cd6df25c1
+order_deterministic: yes
+order_matches_rule: yes
+topics_stale: no
+topics_overwritten: 0
+topics_preserved: yes
+topics_unique: yes
+files_byte_equal_after_validate: yes
+handoff_thai_count_topics: 0
+
+## Step 4: label summary
+words: 153
+lesson_sizes: 12 12 12 12 12 12 11 10 10 10 10 10 10 10
+shortfall: 0
+words_in_exactly_one_lesson: yes
+prereq_against_order: 0
+order_file_sha256: 9913a1d36239cd7148cf91901225687f047a1c1a39e0b23c956d270cd6df25c1
+order_deterministic: yes
+order_generated_once: yes
+order_matches_rule: yes
+order_file_format_ok: yes
+order_file_ascii: yes
+topics_preserved: yes
+topics_unique: yes
+topics_populated_through: 0
+
+## Step 5: scans of this log before the commit
+log_thai_code_points: 0
+log_cjk_ideographs: 0
+log_non_ascii: 0
+log_node_id_hits: 0
+log_release_char_hits: 0
+log_pinyin_tone_form_hits: 0
+log_id_shape_hits: 0
+lists_loaded: yes
+thai_grep_cached: exit 1, output lines 0
+release_leak_cached: exit 1, output lines 0
+hanzi_leak_check_staged: real_hanzi_distinct_hits 0, pinyin_tone_distinct_hits 0, neutral_list_distinct_hits 0, escaped_hits 0
+log_copy_scan: not_applicable (no package)
+push_by_claude_role: yes
+commit_1_note: this log is commit 1; its own PUSH_SCAN and push, and the plan commit with its own PUSH_SCAN and push, are recorded in the plan line and the final reply
+
+MEASURE_AGENT_RESULT
+role: measure-green
+status: complete
+track: zhongwen_book1_20261214
+phase: Phase 1: Audit scripts, snapshot pin, word order, font probe and the three rounds
+task: The word order pre-flight
+run_id: 11278
+route: claude-agent/sonnet#high
+role_base_sha: 1ae53e7cea9df11e71c3da4bf927b0e7644ab44d
+phase_base_sha: b75a0ec05292fa07df9387bea7f9a79dcf5b9326
+script_pins_equal: yes
+order_controls_gate: pass
+order_generated_once: yes
+words: 153
+lesson_sizes: 12 12 12 12 12 12 11 10 10 10 10 10 10 10
+shortfall: 0
+words_in_exactly_one_lesson: yes
+prereq_against_order: 0
+order_file_sha256: 9913a1d36239cd7148cf91901225687f047a1c1a39e0b23c956d270cd6df25c1
+order_deterministic: yes
+order_matches_rule: yes
+order_file_format_ok: yes
+topics_unique: yes
+topics_preserved: yes
+topics_populated_through: 0
+real_data_in_log: none
+handoff: The order file and the topic list (columns 4 and 5 empty by rule 8) exist in the internal handoff folder; the next task is the font and print probe, part 1 (Claude route)
+END_MEASURE_AGENT_RESULT
