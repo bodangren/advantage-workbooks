@@ -62,6 +62,160 @@ const globalHelpersAtLoad = Object.keys(Handlebars.helpers).sort();
 const gradeInput = '1/2 and 2 1/3 and 12 ÷ 4 and 3 × 4 and 9 − 5 and 4 + 5 and km/h and 0.75';
 /** The sha256 of the grade 3 body of the lesson built by `gradeLesson`, taken at the sign Red base. */
 const GRADE3_BODY_SHA256 = 'a886e7ca323aaddf9e7ee36d8b3d61ead0db5561ebf606c131b012f83627436e';
+const numericTokens = ['7', '123', '1,234', '12,345', '1,234,567', '1234'] as const;
+type Convert = { label: string; text: string; whole?: string; num: string; den: string };
+/** Every fraction or mixed number whose parts are all complete whole-number tokens. */
+const convertCases: Convert[] = [
+  ...numericTokens.flatMap((t): Convert[] => [
+    { label: `mixed whole ${t}`, text: `${t} 1/2`, whole: t, num: '1', den: '2' },
+    { label: `mixed numerator ${t}`, text: `1 ${t}/2`, whole: '1', num: t, den: '2' },
+    { label: `mixed denominator ${t}`, text: `1 1/${t}`, whole: '1', num: '1', den: t },
+    { label: `fraction numerator ${t}`, text: `${t}/2`, num: t, den: '2' },
+    { label: `fraction denominator ${t}`, text: `1/${t}`, num: '1', den: t },
+  ]),
+  { label: 'fraction both parts grouped', text: '12,345/67,890', num: '12,345', den: '67,890' },
+  { label: 'mixed all parts grouped', text: '1,234 12,345/67,890', whole: '1,234', num: '12,345', den: '67,890' },
+];
+/** Every shape that has a part that is not a complete whole-number token. */
+const typedShapes = [
+  { shape: 'decimal numerator', text: '1.5/2' },
+  { shape: 'decimal denominator', text: '1/2.5' },
+  { shape: 'leading zero decimal numerator', text: '0.5/2' },
+  { shape: 'leading zero decimal denominator', text: '1/0.5' },
+  { shape: 'grouped decimal numerator', text: '1,234.5/2' },
+  { shape: 'grouped decimal denominator', text: '1/1,234.5' },
+  { shape: 'trailing comma', text: '1,234,/2' },
+  { shape: 'trailing point', text: '1,234./2' },
+  { shape: 'malformed group numerator', text: '12,34/2' },
+  { shape: 'malformed group denominator', text: '1/12,34' },
+  { shape: 'group of four after a comma', text: '1,2345/2' },
+  { shape: 'numerator glued to a letter', text: '1x/2' },
+  { shape: 'numerator after a letter', text: 'a1/2' },
+  { shape: 'denominator before a letter', text: '1/2a' },
+];
+/** The five shapes of the early Review A, round 2, findings F31 to F35. */
+const reviewerShapes: Array<{ id: string; shape: string; text: string; convert?: Convert }> = [
+  { id: 'F31', shape: 'grouped numerator', text: '1,234/2', convert: { label: '', text: '1,234/2', num: '1,234', den: '2' } },
+  { id: 'F32', shape: 'grouped denominator', text: '1/1,234', convert: { label: '', text: '1/1,234', num: '1', den: '1,234' } },
+  { id: 'F33', shape: 'mixed grouped denominator', text: '1 1/1,234', convert: { label: '', text: '1 1/1,234', whole: '1', num: '1', den: '1,234' } },
+  { id: 'F34', shape: 'both parts grouped', text: '12,345/67,890', convert: { label: '', text: '12,345/67,890', num: '12,345', den: '67,890' } },
+  { id: 'F35', shape: 'grouped decimal denominator', text: '1/1,234.5' },
+];
+const gridFields = [fields[0], fields[1], fields[2]];
+/** Gives the typed text of a node, with a fraction element read as numerator, slash, denominator. */
+function roundTrip(node: Node): string {
+  if (node.nodeType === Node.TEXT_NODE) return node.textContent ?? '';
+  if (!(node instanceof Element)) return '';
+  if (node.matches('[data-frac]')) {
+    return `${node.querySelector('[data-frac-num]')?.textContent ?? ''}/${node.querySelector('[data-frac-den]')?.textContent ?? ''}`;
+  }
+  return Array.from(node.childNodes, roundTrip).join('');
+}
+function typedSource(el: Element): string {
+  return Array.from(el.childNodes, roundTrip).join('');
+}
+/** Expects one element that holds the whole number, numerator and denominator in full and nothing else. */
+function expectOneElement(el: Element, marker: string, c: Convert): void {
+  expect(typedSource(el)).toBe(`${c.text} ${marker}`);
+  expect(el.querySelectorAll('[data-mixed]')).toHaveLength(c.whole === undefined ? 0 : 1);
+  expect(el.querySelectorAll('[data-frac]')).toHaveLength(1);
+  expect(el.childNodes).toHaveLength(2);
+  expect((el.childNodes[1] as Text).textContent).toBe(` ${marker}`);
+  const frac = el.querySelector('[data-frac]');
+  expect(frac?.children).toHaveLength(2);
+  expect(frac?.children[0]?.getAttribute('data-frac-num')).not.toBeNull();
+  expect(frac?.children[1]?.getAttribute('data-frac-den')).not.toBeNull();
+  expect(frac?.children[0]?.textContent).toBe(c.num);
+  expect(frac?.children[1]?.textContent).toBe(c.den);
+  if (c.whole === undefined) {
+    expect(el.childNodes[0]).toBe(frac);
+  } else {
+    const mixed = el.querySelector('[data-mixed]');
+    expect(el.childNodes[0]).toBe(mixed);
+    expect(mixed?.firstChild?.textContent).toBe(`${c.whole} `);
+    expect(mixed?.children).toHaveLength(1);
+    expect(frac?.parentElement).toBe(mixed);
+  }
+}
+/** Expects the typed text exactly, with no fraction element and no moved character. */
+function expectTyped(el: Element, marker: string, text: string): void {
+  expect(el.querySelector('[data-frac], [data-mixed]')).toBeNull();
+  expect(el.innerHTML).toBe(escaped(`${text} ${marker}`));
+  expect(el.textContent).toBe(`${text} ${marker}`);
+}
+/** The source path of each visible English field, in the order the lesson prints it. */
+const RENDERED_ORDER = [
+  '$.lesson_title',
+  '$.steps.0.title',
+  '$.steps.0.prompt',
+  '$.steps.0.items.0.text',
+  '$.steps.0.items.1.text',
+  '$.steps.1.title',
+  '$.steps.1.words.0.definition',
+  '$.steps.1.words.1.definition',
+  '$.steps.2.title',
+  '$.steps.2.worked_example',
+  '$.steps.2.steps.0',
+  '$.steps.2.steps.1',
+  '$.pictures.0.caption',
+  '$.steps.3.title',
+  '$.steps.3.prompt',
+  '$.steps.3.items.0.text',
+  '$.steps.3.items.1.text',
+  '$.pictures.1.caption',
+  '$.steps.4.title',
+  '$.steps.4.items.0.prompt',
+  '$.steps.4.items.1.prompt',
+  '$.steps.5.title',
+  '$.steps.5.problem',
+  '$.steps.5.question',
+  '$.steps.6.title',
+  '$.steps.6.claim_frame',
+  '$.steps.6.evidence_frame',
+  '$.steps.6.reasoning_frame',
+  '$.steps.7.title',
+  '$.steps.7.items.0.prompt',
+  '$.steps.7.items.0.options.0.text',
+  '$.steps.7.items.0.options.1.text',
+  '$.steps.7.items.0.options.2.text',
+  '$.steps.7.items.1.prompt',
+  '$.steps.7.items.1.options.0.text',
+  '$.steps.7.items.1.options.1.text',
+  '$.steps.7.items.1.options.2.text',
+  '$.steps.7.items.2.prompt',
+  '$.steps.7.items.2.options.0.text',
+  '$.steps.7.items.2.options.1.text',
+  '$.steps.7.items.2.options.2.text',
+  '$.steps.7.items.3.prompt',
+  '$.steps.7.items.3.options.0.text',
+  '$.steps.7.items.3.options.1.text',
+  '$.steps.7.items.3.options.2.text',
+  '$.steps.7.items.4.prompt',
+  '$.steps.7.items.4.options.0.text',
+  '$.steps.7.items.4.options.1.text',
+  '$.steps.7.items.4.options.2.text',
+  '$.steps.7.items.5.prompt',
+  '$.steps.7.items.5.options.0.text',
+  '$.steps.7.items.5.options.1.text',
+  '$.steps.7.items.5.options.2.text',
+  '$.steps.8.title',
+  '$.steps.8.prompt',
+  '$.steps.8.items.0.text',
+  '$.steps.8.items.1.text',
+  '$.pictures.2.caption',
+  '$.steps.9.title',
+  '$.steps.9.prompt',
+  '$.steps.9.items.0.text',
+  '$.steps.9.items.1.text',
+  '$.steps.10.title',
+  '$.steps.10.questions.0.question',
+  '$.steps.10.questions.1.question',
+  '$.steps.10.questions.2.question',
+  '$.steps.11.title',
+  '$.steps.11.prompts.0',
+  '$.steps.11.prompts.1',
+  '$.steps.11.prompts.2',
+] as const;
 function gradeLesson(grade: number): Record<string, any> {
   const lesson = structuredClone(buildMathLesson()) as Record<string, any>;
   lesson.grade = grade;
@@ -70,6 +224,17 @@ function gradeLesson(grade: number): Record<string, any> {
 }
 function withoutStyle(html: string): string {
   return html.replace(/<style data-math>[\s\S]*?<\/style>/, '');
+}
+function visibleSourceFields(value: unknown, path = '$', found: Array<{ path: string; field: { en: string } }> = []): typeof found {
+  if (!value || typeof value !== 'object') return found;
+  if ('en' in value && 'th' in value && typeof value.en === 'string' && typeof value.th === 'string') {
+    if (!path.toLowerCase().includes('answer')) found.push({ path, field: value as { en: string } });
+    return found;
+  }
+  for (const [key, child] of Object.entries(value)) {
+    visibleSourceFields(child, `${path}.${key}`, found);
+  }
+  return found;
 }
 
 describe('Math print sign contract', () => {
@@ -131,19 +296,19 @@ describe('Math print sign contract', () => {
     const el = await printed(fields[0], '1/2 and 2 1/3', grade);
     expect(el.textContent).toContain('1/2 and 2 1/3');
     expect(el.querySelector('[data-frac], [data-mixed]')).toBeNull();
-    const html = await renderMathLesson(gradeLesson(grade) as never);
+    const lesson = structuredClone(buildMathLesson()) as Record<string, any>;
+    lesson.grade = grade;
+    const sources = visibleSourceFields(lesson);
+    expect(sources.map((source) => source.path).sort()).toEqual([...RENDERED_ORDER].sort());
+    for (const { path, field: sourceField } of sources) sourceField.en = `${path} ${gradeInput}`;
+    const html = await renderMathLesson(lesson as never);
     const spans = Array.from(doc(html).querySelectorAll('.bl-en'));
-    expect(spans.length).toBeGreaterThanOrEqual(fields.length);
-    for (const field of fields) {
-      const source = `${field.id} ${gradeInput}`;
-      const matches = spans.filter((span) => span.textContent === source);
-      expect(matches, `${field.id} source text at grade ${grade}`).toHaveLength(1);
-      expect(matches[0].children).toHaveLength(0);
-      expect(matches[0].innerHTML).toBe(escaped(source));
-    }
-    for (const span of spans) {
-      expect(span.children).toHaveLength(0);
-      expect(span.innerHTML).toBe(escaped(span.textContent ?? ''));
+    expect(spans).toHaveLength(RENDERED_ORDER.length);
+    for (const [index, path] of RENDERED_ORDER.entries()) {
+      const expected = `${path} ${gradeInput}`;
+      expect(spans[index].textContent, `${path} at position ${index}`).toBe(expected);
+      expect(spans[index].children).toHaveLength(0);
+      expect(spans[index].innerHTML).toBe(escaped(expected));
     }
     expect(withoutStyle(html)).not.toMatch(/data-frac|data-mixed/);
   });
@@ -151,6 +316,38 @@ describe('Math print sign contract', () => {
     const html = withoutStyle(await renderMathLesson(gradeLesson(3) as never));
     expect(createHash('sha256').update(html).digest('hex')).toBe(GRADE3_BODY_SHA256);
   });
+  it.each(gridFields.flatMap((field) => convertCases.map((c) => ({ ...c, field }))))(
+    'S20 $label converts to one element across $field.id',
+    async ({ field, ...c }) => {
+      expectOneElement(await printed(field, c.text), `${field.id}-TARGET`, c);
+    },
+  );
+  it.each([3, 5, 6].flatMap((grade) => convertCases.map((c) => ({ ...c, grade }))))(
+    'S24 $label stays typed at grade $grade',
+    async ({ grade, ...c }) => {
+      expectTyped(await printed(fields[0], c.text, grade), 'V1-TARGET', c.text);
+    },
+  );
+  it.each(gridFields.flatMap((field) => typedShapes.map((t) => ({ ...t, field }))))(
+    'S23 $shape stays exactly typed across $field.id',
+    async ({ field, text }) => {
+      expectTyped(await printed(field, text), `${field.id}-TARGET`, text);
+    },
+  );
+  it.each([3, 5, 6].flatMap((grade) => typedShapes.map((t) => ({ ...t, grade }))))(
+    'S25 $shape stays typed at grade $grade',
+    async ({ grade, text }) => {
+      expectTyped(await printed(fields[0], text, grade), 'V1-TARGET', text);
+    },
+  );
+  it.each(reviewerShapes.flatMap((entry) => fields.map((field) => ({ ...entry, field }))))(
+    '$id $shape stays complete across $field.id',
+    async ({ convert, text, field }) => {
+      const el = await printed(field, text);
+      if (convert) expectOneElement(el, `${field.id}-TARGET`, convert);
+      else expectTyped(el, `${field.id}-TARGET`, text);
+    },
+  );
   it.each(fields)('S15 %s keeps a comma-grouped mixed number inside one element', async (field) => {
     const el = await printed(field, '1,000 1/2');
     expect(el.querySelectorAll('[data-mixed]')).toHaveLength(1);
