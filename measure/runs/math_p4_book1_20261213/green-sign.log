@@ -249,3 +249,264 @@ known_failures: the guard script form of SCIENCE_FREEZE_GUARD fails on the schem
 deviation: the partial change of the first Green commit was reverted in the correction commit, because the S9 project tests freeze dashboard/templates since the Primary S6 close.
 handoff: to the early Review A and to the PDF probe recheck. The Red file is byte-equal. The cumulative Phase 1 product set is 5 net files.
 END_MEASURE_AGENT_RESULT
+
+# Section 2: the Green log of the grouped number fix and the duel record repairs (repeat round)
+
+This section is appended after the Green log of run 11080. It does not rewrite the text above. Where a label above is wrong, a "corrects" line below names it.
+
+track: math_p4_book1_20261213
+phase: 1
+role: green
+task: The sign fix, Green round, repeat after the early Review A duel
+run_id: 11092
+route: claude-agent/sonnet#high
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: cd76de54328d3a2b052d692724829a96b5c6f811 (the Red repeat log commit; the Science card commits after the record commit changed no dashboard file)
+
+## Model families
+
+red_model_repeat_round: deepseek/deepseek-flash#high (run 11089, family DeepSeek)
+green_model_repeat_round: claude-agent/sonnet#high (this run, family Claude)
+families_differ: yes
+coder_subagent_used: no
+
+## The Red contract check and the change
+
+red_file: dashboard/__tests__/math-print-signs.test.ts
+red_file_edited_by_green: no
+fixture_files_changed_this_task: 0
+green_files_named_by_red_log: dashboard/lib/math/render.ts
+files_changed_this_task: dashboard/lib/math/render.ts (one regex line and the comment above it)
+fix_rule: the whole-number part of the mixed-number branch reads a comma-grouped number (1 to 3 digits, then one or more groups of a comma and 3 digits) first, and a plain digit run second. Before the fix a grouped whole number matched from its last group, so the leading groups printed as plain text.
+partial_and_templates_changed: no (git diff 945fdf93 HEAD -- dashboard/templates prints 0 lines)
+styles_changed_this_task: no
+schema_line_changed_this_task: no
+red_command_before_the_change: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts __tests__/math-lesson-grade.test.ts --maxWorkers=1
+red_before_exit: 1
+red_before_failed: 42 (S15 V1 to V21 and S16 V1 to V21, the grouped whole number rows)
+red_before_passed: 235 (277 rows in the two files)
+narrow_command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts __tests__/math-lesson-grade.test.ts --maxWorkers=1
+narrow_exit: 0
+narrow_rows: 277 (252 sign rows and 25 grade rows)
+narrow_failed: 0
+
+## The commits of this round
+
+green_commit: a29a26b869f2c67ce817617e9f6d00461526fb6b (render.ts only, 1 file, 4 lines added and 3 removed)
+record_commit: 2683fef0baf686fa55a4d47e4db31b565f3fc822 (the record line, the file alone)
+record_line_form: recorded_commit: a29a26b869f2c67ce817617e9f6d00461526fb6b kind: planned round: sign role: green files: dashboard/lib/math/render.ts
+push_after_green_commit: yes
+push_after_record_commit: yes
+
+## PROJECT_TSC
+
+command: HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 heavy-run.sh -c 'cd dashboard && npx tsc --noEmit'
+tsc_exit: 0
+tsc_output_lines: 0
+
+## PROJECT_LINT
+
+full_command: cd dashboard && npm run lint
+lint_problems_total: 6 (2 errors, 4 warnings)
+lint_problems_new: 0
+lint_list_equals_base: yes (the same 3 files and 6 problems as the lint list of section 1)
+scoped_command: cd dashboard && npx eslint --max-warnings 0 __tests__/math-lesson-grade.test.ts lib/workbook-schema.ts __tests__/math-print-signs.test.ts lib/math/render.ts lib/math/styles.ts
+scoped_lint_exit: 0
+
+## PROJECT_TESTS
+
+command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run" (the same run, with the JSON reporter added to read per-file counts)
+full_run_sha: 2683fef0baf686fa55a4d47e4db31b565f3fc822 (HEAD at the start of the run; the record commit of this round)
+tests_exit: 0
+test_files_total: 291
+tests_total: 5422
+tests_failed_files: 0
+tests_failed: 0
+run_duration_s: 1307
+count_reading: 5275 (run of section 1) + 147 new sign rows (252 minus 105) = 5422; 291 files unchanged
+failing_files_outside_base: none
+dashboard_files_changed_since_full_run: 0 (git diff --name-only 2683fef0 HEAD -- dashboard prints nothing; the later commits are Science card records)
+tmpdir: /home/daniebo/.cache/tmp, one run, not nested, no --changed
+
+## Record repair 1 (duel F21 and F4): the true Vitest breakdown by file and the true record line counts
+
+corrects: the label sign_test_rows of section 1 reads "121 (105 sign rows, 8 render rows, 8 look-title rows)". The total of 121 was right for the three files at that commit. The split of the two small files was wrong.
+vitest_breakdown_source: the JSON report of the fresh full run above, one entry for each file
+breakdown_math_print_signs_test: 252 rows (105 at the first Green commit)
+breakdown_math_render_test: 13 rows
+breakdown_math_look_title_test: 3 rows
+breakdown_math_lesson_grade_test: 25 rows
+breakdown_three_files_now: 268 rows (252 + 13 + 3), checked by a narrow run: exit 0, 3 files, 268 passed
+breakdown_three_files_at_section_1: 121 rows (105 + 13 + 3), not 105 + 8 + 8
+record_lines_command: a script (python3 -I) over measure/runs/math_p4_book1_20261213/exception-record.md; a sign Red line that stands after a sign Green line is a repeat Red line; a sign Green line that stands after a repeat Red line is a repeat Green line
+record_lines: grade_red 5 grade_green 1 sign_red 7 sign_green 2 sign_repeat_red 1 sign_repeat_green 1
+record_lines_total: 17
+corrects_record_lines_of_section_1: "record_lines_total: 15 (13 sign Red lines, 2 sign Green lines)". The total of 15 was right at that commit (grade_red 5, grade_green 1, sign_red 7, sign_green 2). The text "13 sign Red lines" was wrong: the true count of sign Red lines was 7. The number 13 was the sum of all lines that were not sign Green lines minus the grade Green line.
+corrects_record_lines_of_the_Red_repeat_log: "sign_red 8 sign_green 2". The Red repeat log counted the repeat Red line as a sign Red line. The true split is sign_red 7 and sign_repeat_red 1. The Red repeat log stated no grade totals error.
+
+## Guards and their controls
+
+guards_script: ~/.cache/math-g4-audit/guards.py
+guards_script_sha256: 7b0e3c978a69801536c31dc62e22215b215c0e70f793d163f1c8fd1e6de5d456 (equals the pin of section 1)
+guards_controls_run: K1-K22 (python3 -I ~/.cache/math-g4-audit/guards.py --selftest)
+guards_controls_ok: 22/22
+guard_selftest_exit: 0
+guard_repo_command: python3 -I ~/.cache/math-g4-audit/guards.py --repo /home/daniebo/Desktop/Workbooks --track-base 9590363655038773b2216aa87a08941abab65f82 --phase-base 945fdf93d4c065ce144ebee21ba62298a43b5679 --expected dashboard/__tests__/math-lesson-grade.test.ts,dashboard/lib/workbook-schema.ts,dashboard/__tests__/math-print-signs.test.ts,dashboard/lib/math/render.ts,dashboard/lib/math/styles.ts
+guard_repo_exit: 1 (the Science row only)
+
+SCHEMA_DIFF_GUARD: pass
+schema_commits_checked: 1
+schema_rest_changed: 0
+schema_science_changed_not_in_science_record: 0
+schema_math_block_changed_commits: 1
+schema_math_hunk_deleted: 1
+schema_math_hunk_added: 1
+five_files_commits: 0
+schema_commit_is_grade_green_commit: yes (60c91eedc298f76491dff80e756a7034b7da1c28); no new schema commit in this round
+
+EXCEPTION_GUARD: pass
+commits_touching_product_not_in_record: 0
+record_sha_not_full: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: no (the recorded union holds the reverted bilingual partial; see the look guard explanation)
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+sections_missing_base_sha: 0
+e2_without_e1_closed: 0
+record_lines_added_in_reconcile: 0
+
+SHARED_PRINT_GUARD: pass
+math_track_commits_touching_shared: 0
+controls_K21_K22: pass (in the selftest)
+
+SCIENCE_FREEZE_GUARD: fail (the script form; the known script issue)
+science_commits_not_in_science_record: 1
+math_commits_touching_science: 1
+science_guard_known_script_issue: the one counted commit is the grade Green commit 60c91eedc298f76491dff80e756a7034b7da1c28 (the schema path stands in SCIENCE_LIST of the script and not in the science list of the gate row); a git log of the science list paths since the phase base prints that one commit only, and its subject names this track.
+
+## Record repair 2 (duel F22 and F2): the LOOK_CONTRACT_GUARD expected set
+
+look_guard_form_run: python3 -I guards.py --repo ... --expected <the 5 net files> (the script form compares the net diff with the expected set for equality)
+LOOK_CONTRACT_GUARD: pass
+look_contract_files_changed: 5
+look_contract_files_expected: 5
+plan_form_product_list: dashboard/lib/math; dashboard/templates/partials/math; dashboard/scripts/check-math-package.ts; dashboard/scripts/math-release-snapshot.ts; dashboard/scripts/print/make-math-lesson-pdf.ts; dashboard/scripts/print/make-math-lessons-pdf.ts; dashboard/__tests__/math-*; dashboard/__tests__/fixtures/math-*
+script_form_product_list: the plan form list plus dashboard/lib/workbook-schema.ts (the script adds the schema path; the plan row leaves it to SCHEMA_DIFF_GUARD)
+net_diff_plan_form_paths: 4 (dashboard/__tests__/math-lesson-grade.test.ts; dashboard/__tests__/math-print-signs.test.ts; dashboard/lib/math/render.ts; dashboard/lib/math/styles.ts)
+net_diff_script_form_paths: 5 (the 4 paths above and dashboard/lib/workbook-schema.ts)
+recorded_union_plan_form_paths: 5 (the 4 net paths and dashboard/templates/partials/math/bilingual.html)
+recorded_union_script_form_paths: 6 (the plan form union and dashboard/lib/workbook-schema.ts)
+paths_in_union_not_in_net: 1 (dashboard/templates/partials/math/bilingual.html)
+paths_in_net_not_in_union: 0
+partial_history: the first Green commit 11133d3fa0878094fa83dc0f990fd37c2ff491f3 changed the partial; the correction commit 08537515d314fa7e4bb902331e68eff876670ed4 restored it to the base bytes. Both stand in the record.
+partial_sha256_at_phase_base: 02eea82ab851b1c3b35c96c08dcdb682cf13acc8c529e8e4cec7dca7f94bc936
+partial_sha256_at_head: 02eea82ab851b1c3b35c96c08dcdb682cf13acc8c529e8e4cec7dca7f94bc936
+templates_diff_lines: 0 (git diff 945fdf93 HEAD -- dashboard/templates prints nothing)
+git_show_name_only_of_recorded_commits: 11133d3f lists render.ts, styles.ts and the partial; 08537515 lists render.ts and the partial; a29a26b8 lists render.ts
+rule: a recorded commit whose change a later recorded commit reverts stands in the union and not in the net diff. So the net set is a subset of the union, as spec.md line 285 allows and check 2 of EXCEPTION_GUARD says (exception_files_subset_of_record: yes).
+subset_form_check: net_subset_of_union yes; net_equals_union no; paths_in_net_not_in_union 0 (a scratch python3 -I check over the same git commands; the audit script is pinned and was not edited)
+plan_row_reading: the plan row of LOOK_CONTRACT_GUARD says the diff "prints exactly the product-list files of the recorded commits that git log lists, and nothing else". That text reads as equality with the union. At this HEAD the union holds the partial and the net diff does not, so a literal equality reading with the union fails, and the equality form with the net set (the script form above) passes.
+plan_row_action_needed: the row text must change to the subset rule ("the net diff is a subset of the union of the product-list files of the recorded commits, and holds no path outside it") at the Phase 1 verification. This is a plan edit by the orchestrator. This role did not edit the plan row.
+
+## Record repair 3 (duel F3): what the controls K1 to K22 really check
+
+source: the selftest of ~/.cache/math-g4-audit/guards.py (scenario lines) against section 4.2 of test-strategy.md
+selftest_scenarios_ok: 22 of 22 (every scenario passes its own script expectation)
+guard_control_mapping_drift: K2 K3 K4 K5 K6 K7 K8 K9 (labels)
+
+| id | the strategy names | the script control checks (real) | match |
+|---|---|---|---|
+| K1 | change and revert in the Math block, empty record: 2 commits, fail | the same | yes |
+| K2 | the grade Green commit, one line changed, pass | a recorded commit changes two lines in the Math block: hunk added above 1, fail (the strategy K3) | no |
+| K3 | a second Math line changes, fail | a Science block change with an empty Science record, fail (the strategy K5) | no |
+| K4 | a line outside both blocks changes: schema_rest_changed 1, fail | styles.ts changes with an empty expected set: LOOK guard fail (the strategy K6) | no |
+| K5 | a Science block change, empty Science record, fail | two rounds, expected set holds both files, LOOK guard pass (the strategy K7) | no |
+| K6 | styles.ts changes, empty expected set, fail | one product file commit with an empty record: EXCEPTION guard fail (the strategy K8) | no |
+| K7 | two recorded commits of two rounds, pass | test and wrapper in one commit, the record names the test only: extra path, fail (the strategy K9) | no |
+| K8 | one product commit, empty record, fail | the suite comparator with equal sets, pass (not in section 4.2) | no |
+| K9 | test and wrapper in one commit, record names the test only, fail | the suite comparator with one failing file outside the base set, fail (not in section 4.2) | no |
+| K10 | the same commit with the true file list, still fails check 4 | the same | yes |
+| K11 | a clean grade Red and grade Green sequence, pass | the same (it also covers the strategy K2 positive case) | yes |
+| K12 to K16 | unrecorded commit; short SHA; three E sections; E2 without e1_closed; reconcile with one more line | the same, in that order | yes |
+| K17 to K22 | Science form pass; empty Science record fail; Math form in the Science record fail; Math commit on a Science path fail; other track on the wrapper pass; this track on the wrapper fail | the same, in that order | yes |
+
+control_gap: no selftest scenario changes a line outside both schema blocks, so the label schema_rest_changed reads 0 in every control and no control drives it to 1 (the strategy K4). The guard computes the label in code; no scratch control proves it trips.
+control_gap_action: the audit scripts are pinned; no script edit by this role. The gap goes to the Phase 1 verification for a decision.
+
+## SIGN_PROBE, the HTML parts (checks 1 to 3) after the grouped fix
+
+probe_file: ~/.cache/math-g4-probe/sign_probe.ts
+probe_sha256: 41dd0ea76713fdccb35c76009ee00726f2d6d8e22cf3e6d295dd1d5d5de87957 (unchanged)
+probe_html_exit: 0
+visible_fields_probed: 21
+visible_fields_defect: none
+fraction_print: ok
+mixed_number_print: ok
+division_sign_print: ok
+times_sign_print: ok
+minus_sign_print: ok
+plus_sign_print: ok
+prose_unchanged: ok
+decimal_unchanged: ok
+escape_ok: ok
+escape_defect_fields: none
+fraction_elements_total: 42
+answer_fields_probed: 17
+answer_sentinels_in_html: 0
+answer_markers_in_html: 0
+answer_exclusion: ok_html_only
+grade3_unchanged: ok
+grade5_unchanged: ok
+html_signs_div_times_minus: 21,21,21
+output_copies_of_input_and_sentinels: 0
+probe_final_exit: 0
+probe_final_pdf_labels: not_run (the PDF part needs the next Claude verification of the print)
+sign_probe_needs_fix: pending (the PDF part is not run)
+
+### The grouped number probe case (synthetic, a scratch script outside the repository)
+
+grouped_probe_command: cd dashboard && npx tsx <scratch>/grouped_probe.ts (the script renders a grade 4 package with the first visible field set to a synthetic string between two markers, and compares the exact markup)
+case_grouped_whole_mixed_grade_4: ok (a whole part with one group of 3 digits and a fraction prints as one mixed element: the whole part with its comma, then one stacked fraction)
+case_grouped_whole_long_grade_4: ok (two groups)
+case_plain_whole_mixed_grade_4: ok (unchanged form)
+case_grouped_whole_no_fraction_grade_4: ok (prints as typed)
+case_grouped_whole_mixed_grade_3: ok (prints as typed)
+case_grouped_whole_mixed_grade_5: ok (prints as typed)
+grouped_number_print: ok
+grouped_probe_control: the old pattern matches the grouped string from the last group (match index 5, whole part of 3 digits); the new pattern matches from the first digit (match index 3, whole part with its comma). The control separates the two patterns.
+
+## Leak and hygiene checks for the log commit
+
+THAI_GREP: staged form exit 1 with no output (the paths of the gate row, --cached)
+thai_chars_in_this_log: 0
+handoff_thai_count: not_run (this task reads no handoff file)
+RELEASE_LEAK_CHECK: staged form exit 1 with no output on the three patterns; git ls-files -- content/math content-internal prints nothing
+node_ids_loaded: 84
+real_id_hits: 0 (git grep -l -I -F -f the id file over the staged log, the runs folder and the tracks folder prints nothing)
+HYGIENE: staged git diff --cached --check exit 0
+
+## Deviations and notes
+
+- The Red repeat log wrote record_lines with one repeat Red line inside sign_red. Repair 1 gives the true split.
+- The fix touches no test, no fixture, no schema line, no template and no Science or Primary file.
+- The plan holds no edit by this role. The plan row text of LOOK_CONTRACT_GUARD needs the subset rule at the Phase 1 verification (repair 2).
+- The index is shared with the Science role; the commits of this role use explicit paths.
+- The earlier note "the guard is pinned" holds: guards.py sha256 is unchanged.
+
+MEASURE_AGENT_RESULT
+role: measure-green
+status: pass
+run_id: 11092
+route: claude-agent/sonnet#high
+track: math_p4_book1_20261213
+phase: Phase 1: The audit scripts, the P4 snapshot, the indicator order, the grade pin and the print probe
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: cd76de54328d3a2b052d692724829a96b5c6f811
+commits: a29a26b869f2c67ce817617e9f6d00461526fb6b (green), 2683fef0baf686fa55a4d47e4db31b565f3fc822 (record), the log commit that holds this block
+tests_run: narrow 277 of 277 (252 sign, 25 grade); full run exit 0 with 291 files and 5422 tests at full_run_sha 2683fef0; PROJECT_TSC exit 0; PROJECT_LINT 6 problems (the base list, 0 new) and the scoped lint exit 0
+files_changed: dashboard/lib/math/render.ts; the record file (one line); this log
+known_failures: the script form of SCIENCE_FREEZE_GUARD fails on the known schema-path issue; the plan row text of LOOK_CONTRACT_GUARD reads as equality with the union and needs the subset rule (orchestrator plan edit at the Phase 1 verification); the strategy controls K2 to K9 differ from the script controls (labels in repair 3)
+deviation: none from the task order
+handoff: to the second early Review A. Record repairs 1 to 3 correct the labels of section 1 by label. The PDF part of the probe waits for the Claude verification.
+END_MEASURE_AGENT_RESULT
