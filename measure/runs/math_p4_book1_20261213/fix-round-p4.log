@@ -1,0 +1,156 @@
+# Fix round log: the content review fix round of lessons 11 to 14 of the Math P4 Book 1 card
+
+track: math_p4_book1_20261213
+phase: Phase 4: Lessons 11 to 14 [phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823]
+task: The content review fix round of lessons 11 to 14
+role: green (Route: Claude, it reads real data)
+run_id: 11227
+route: claude-agent/sonnet#high
+role_base_sha: a232d9642e9c9adfc1234a9241cf0d76180d3f55
+phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+review_commit: 428a6ab797e65bf2a56f820c18f7ec32bdba07b2
+no_product_file_edited: yes (no product file, test, script, package, slot list, PDF or earlier record was edited)
+log_holds: labels, counts, hashes and paths only (no id, no lesson text, no Thai)
+
+## Step A. The review artifacts, read before their commit and committed by this role
+
+review_result: measure/runs/math_p4_book1_20261213/review-content-p4.json (run 11224)
+review_files_committed: 6 (look-check-lesson-11.md to look-check-lesson-14.md, review-content-p4.json, review-content-p4.log)
+review_commit_staged_paths_outside_task: 0
+review_files_thai_code_points: 0
+review_files_non_ascii_bytes: 0
+review_files_real_id_matches: 0 (84 ids loaded)
+review_verdict: pass
+review_blocking_findings_found: 0
+review_blocking_findings_open: 0
+review_blocking_finding_rows: 0
+review_follow_up_rows: 0
+review_nonblocking_findings: 15 (N22 to N36, for measure/tech-debt.md)
+review_pages_read: 44
+review_graded_answers_recomputed_right: 108 of 108
+review_findings_with_cause_product: 0
+phase_e_needed: no (no finding has cause product)
+
+review_result_lint_note: the guard script has no scenario for it; the row was run by a scratch script with python3 -I over the real file
+review_result_lint_found_equals_rows: yes (0 equals 0)
+review_result_lint_no_follow_up_removes_first_pass_row: yes
+review_result_lint_open_equals_rows_without_fixed: yes (0 equals 0)
+review_result_lint_rows_hold_id_cause_status: yes (0 rows, so no row can fail)
+review_result_lint: pass
+
+look_file_lint_note: the row was run by a scratch script with python3 -I over the 4 look check files
+look_file_lint_lesson_11: pages 11, pages_listed 11, rows 11, rule_9 not applicable, blocking rows 0, ok
+look_file_lint_lesson_12: pages 11, pages_listed 11, rows 11, rule_9 not applicable, blocking rows 0, ok
+look_file_lint_lesson_13: pages 11, pages_listed 11, rows 11, rule_9 not applicable, blocking rows 0, fraction_print label present, ok
+look_file_lint_lesson_14: pages 11, pages_listed 11, rows 11, rule_9 not applicable, blocking rows 0, fraction_print label present, ok
+look_file_lint_fraction_lessons_in_phase: 13 and 14 (fraction_lessons 3, 4, 13, 14 of preflight.log)
+look_file_lint: pass
+
+## The fix round
+
+blocking_found_in_review: 0
+blocking_found: 0
+findings_fixed: none
+fixed: 0
+package_changes: 0
+changed_lessons: none
+changed_pages: none
+printed_text_edited: no
+slot_lists_changed: 0
+print_compile_run: no (no package changed)
+phase_e_needed: no
+
+## Proof that no package, slot list or PDF changed
+
+lesson_11_pdf_sha256_current: e2a96bf345d038ef0f4dfe41cbc08529c6eef8280cc7d6ebbd810ec1afc14339
+lesson_12_pdf_sha256_current: c76f06b9e611316769f7c88f077977486d7f046b9f12569ad33e0f3c65b19f3d
+lesson_13_pdf_sha256_current: cb85e4b6bc71fb2fac13d3cac57f647ede88b8169b9bae24ca79e4d55d73bada
+lesson_14_pdf_sha256_current: e7e4f33e95d2e5abdbf00bdb0e5c732089addcf26f8554be4819f72c65516d28
+pdf_sha256_equals_look_check_file: yes for 4 of 4
+pdf_sha256_equals_value_in_lesson_log: yes for 4 of 4
+pdf_sha256_equals_review_result: yes for 4 of 4
+pdfs_changed: 0
+lesson_11_package_sha256_current: 9a6007468d4340d368ced9266ae041b846f0451bc48aa9588d98fefe2f28e479
+lesson_12_package_sha256_current: 9719b51f8c12acf255065425e3404f2986182031c75e1b7ca82a62f553c4e9c7
+lesson_13_package_sha256_current: f0c28d525f276b7ed7e25eeeaae149eae9915180ceaaa9c6ed1849dd9b5b3db7
+lesson_14_package_sha256_current: 336355e1d5377c96162aa7ee71787fb5f62f3392b9b347028e3410a913e3f459
+package_audit_hash_current_lesson_11: yes (current hash equals the one value in lesson-11.log and the review result)
+package_audit_hash_current_lesson_12: yes (current hash equals the one value in lesson-12.log and the review result)
+package_audit_hash_current_lesson_13: yes (current hash equals the one value in lesson-13.log and the review result)
+package_audit_hash_current_lesson_14: yes (current hash equals the one value in lesson-14.log and the review result)
+package_audit_hash_current: yes for 4 of 4
+packages_changed: 0
+git_ls_files_math_package_slot_or_pdf_paths: 0 (no tracked package, slot list or PDF)
+math_product_files_changed_since_phase_base: 0 (git diff --name-only phase_base_sha to HEAD lists 0 paths outside measure/)
+
+## The file set check
+
+packages_found: 14
+file_set: m01 to m14 complete
+file_lesson_numbers_equal: yes
+
+## The scans
+
+log_copy_scan_command: log_copy_scan.py with the packages folder, the roots, the whole roots and the commit message dump as extra root (from track_base_sha to HEAD, with the commit messages of this task added)
+log_copy_scan_final: packages_found 14, log_copy_files_scanned 77 (this log and all earlier records, with the commit message dump)
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+log_copy_fixed_frames: 0
+earlier_records_rescanned: yes
+oneword_matches_rewritten: 0
+
+## Guards before the commits (the cached form)
+
+review_commit_thai_grep_cached_exit: 1
+review_commit_thai_grep_cached_output_lines: 0
+review_commit_release_leak_cached_exit: 1
+review_commit_release_leak_cached_output_lines: 0
+review_commit_release_leak_cached_pattern_a_b_c_exit: 1, 1, 1
+review_commit_release_leak_cached_node_id_exit: 1
+review_commit_release_leak_cached_node_id_output_lines: 0
+review_commit_track_files: 69 (above 0)
+review_commit_node_ids_loaded: 84
+review_commit_real_id_hits: 0
+review_commit_staged_paths_outside_task: 0
+log_commit_thai_grep_cached_exit: 1
+log_commit_thai_grep_cached_output_lines: 0
+log_commit_release_leak_cached_exit: 1
+log_commit_release_leak_cached_output_lines: 0
+log_commit_release_leak_cached_pattern_a_b_c_exit: 1, 1, 1
+log_commit_release_leak_cached_node_id_exit: 1
+log_commit_release_leak_cached_node_id_output_lines: 0
+log_commit_node_ids_loaded: 84
+log_commit_real_id_hits: 0
+log_commit_staged_paths_outside_task: 0
+log_thai_code_points: 0
+log_non_ascii_bytes: 0
+
+## Notes
+
+- The package, the slot list and the PDF stay in the handoff folder, outside the repository.
+- No scratch copy was made and no PRINT_COMPILE ran; the runs were read only.
+- The scratch scripts stand in the scratch folder of the session and in ~/.cache/math-g4-trial/p4fix/, outside the repository.
+- The N22 to N36 findings go to the project memory task (measure/tech-debt.md); this task does not edit that file.
+- Deviations: none.
+- Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: complete
+run_id: 11227
+route: claude-agent/sonnet#high
+track: math_p4_book1_20261213
+phase: Phase 4: Lessons 11 to 14 [phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823]
+task: The content review fix round of lessons 11 to 14
+role_base_sha: a232d9642e9c9adfc1234a9241cf0d76180d3f55
+phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823
+commits: review 428a6ab797e65bf2a56f820c18f7ec32bdba07b2 (committed by this role from the files of the review role); this log (sha recorded on the plan task line); one plan commit follows it
+tests_run: REVIEW_RESULT_LINT and LOOK_FILE_LINT pass (scratch scripts, python3 -I); package_audit_hash_current yes for 4 of 4; 4 PDF and 4 package sha256 values equal the recorded values; file set m01 to m14 complete; LOG_COPY_SCAN 0 hits and 0 whole hits; THAI_GREP and RELEASE_LEAK_CHECK cached exit 1 with no output
+files_changed: measure/runs/math_p4_book1_20261213/fix-round-p4.log
+plan_updates: the content review to [x], the fix round to [x] and the project memory task to [~], all in one plan commit
+known_failures: none
+handoff: blocking_found 0, findings_fixed none, package_changes 0. No package, slot list or PDF changed. The 15 non-blocking findings N22 to N36 go to the project memory task. No Phase E opening is needed. The project memory task runs next. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
