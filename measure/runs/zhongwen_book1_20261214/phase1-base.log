@@ -1,0 +1,76 @@
+route: deepseek/deepseek-flash#high
+run_id: 11263
+role: green
+round: none
+
+track: zhongwen_book1_20261214
+task: Record the Phase 1 base
+role_base_sha: 2b840b3dbd7e1da2dcf60a93076124c156809560
+track_base_sha: c5b873df87d8a6afa43874ea63d088250ac180ba
+phase_base_sha: b75a0ec05292fa07df9387bea7f9a79dcf5b9326
+base_head: b75a0ec05292fa07df9387bea7f9a79dcf5b9326
+base_dir: /home/daniebo/.cache/zhongwen-b1-audit/base/phase1
+base_dir_created_before_run: yes
+base_dir_read_only_after_run: yes
+dashboard_tracked_changes_at_base: 0
+dashboard_staged_changes_at_base: 0
+dashboard_untracked_files_at_base: 6
+
+heavy_runs:
+- tests: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "npx vitest run --reporter=json --outputFile=/home/daniebo/.cache/zhongwen-b1-audit/base/phase1/tests.json" (cwd dashboard); one run; tests_report_success: true
+- lint: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "npm run lint -- . -f json -o /home/daniebo/.cache/zhongwen-b1-audit/base/phase1/lint.json" (cwd dashboard); command exit 1 (2 errors, 4 warnings at base)
+- tsc: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "npx tsc --noEmit" (cwd dashboard); tsc_base_exit: 0
+
+pinned_inputs:
+tests_json_sha256: eeefa135f991b460316ab5c80290ca46e87a85a301ef3fad94a420d00601e824
+lint_json_sha256: 7a085a2492dd38c056ffec20304ffc38ba300b09d0cbbb573e83fa00a4eea47d
+lint_config_sha256_file_sha256: 8a03f85c91df8a3f1a707726f3ef2ff2cbcd3eafeba1d8714a5ddae93ca35d2a
+lint_config_sha256: b1fb6a7bdfff125055f23523aa8d7213087978f9a017529c94352790e2f0ca7b
+lint_config_matches_base: yes
+
+tests_totals:
+base_files_discovered: 291
+base_tests_discovered: 5844
+base_tests_passed: 5844
+base_failing_tests: 0
+base_failing_files: 0
+base_pending_tests: 0
+base_todo_tests: 0
+base_suites_total: 1392
+base_suites_passed: 1392
+base_suites_failed: 0
+
+lint_totals:
+lint_files_scanned: 640
+lint_errors: 2
+lint_warnings: 4
+lint_problems: 6
+lint_item: dashboard/__tests__/plan-level-bank-5-9.test.ts | rule=@typescript-eslint/no-unused-vars | severity=error | count=1
+lint_item: dashboard/__tests__/quest-cover-template.test.ts | rule=@typescript-eslint/no-unused-vars | severity=error | count=1
+lint_item: dashboard/app/review/sheet/[book]/page.tsx | rule=(unused-eslint-disable-directive) | severity=error | count=1
+lint_item: dashboard/vitest-jest-dom.d.ts | rule=@typescript-eslint/no-empty-object-type | severity=warning | count=1
+lint_item: dashboard/vitest-jest-dom.d.ts | rule=@typescript-eslint/no-explicit-any | severity=warning | count=1
+lint_item: dashboard/vitest-jest-dom.d.ts | rule=@typescript-eslint/no-unused-vars | severity=warning | count=1
+
+pre_commit_checks:
+thai_grep_cached: pass (exit 1, no output)
+release_leak_clause_1_cached: pass (exit 1, no output)
+release_leak_content_paths: pass (git ls-files content/zhongwen content-internal: no output)
+real_ids: not_run (non-Claude route)
+id_shape_outside_grammar: 0
+escaped_id_hits: 0
+
+MEASURE_AGENT_RESULT
+role: green
+status: pass
+track: zhongwen_book1_20261214
+phase: Phase 1
+run_id: 11263
+route: deepseek/deepseek-flash#high
+commits: b75a0ec05292fa07df9387bea7f9a79dcf5b9326, (log commit follows)
+tests_run: full vitest suite at base in one heavy-run wrapper (291 files, 5844 tests, 0 failed); lint (exit 1, 2 errors and 4 warnings at base); tsc (exit 0)
+files_changed: measure/runs/zhongwen_book1_20261214/phase1-base.log
+plan_updates: the following plan commit closes Record the Phase 1 base, sets the next task to [~], and writes phase_base_sha b75a0ec05292fa07df9387bea7f9a79dcf5b9326 into the Phase 1 heading
+known_failures: none new; 6 lint problems at base (2 errors, 4 warnings) recorded in lint.json
+handoff: Pinned base inputs are read-only in /home/daniebo/.cache/zhongwen-b1-audit/base/phase1/. The next task is The Zhongwen look check rules. phase_base_sha b75a0ec05292fa07df9387bea7f9a79dcf5b9326.
+END_MEASURE_AGENT_RESULT
