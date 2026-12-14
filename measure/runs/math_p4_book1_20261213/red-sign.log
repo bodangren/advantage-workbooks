@@ -312,3 +312,137 @@ route: deepseek/deepseek-flash#high
 
 deviation_1: the MS1 to MS25 scratch reference is the earlier helper implementation at the phase base, updated by one regex line and one space (scratch only, never committed), so that it meets the new grouped contract and passes 252 of 252 before each mutant.
 deviation_2: the plan holds no task edit in this round (the orchestrator instruction of run_id 11089 says no plan edit); the measure board line stays as the orchestrator wrote it.
+
+## The sign repeat 2 Red round after the early Review A round 2 (run_id 11099)
+
+role: red (the test change and its proof; it continued the unfinished and uncommitted edits of run 11097)
+run_id: 11099
+route: claude-agent/sonnet#high
+track: math_p4_book1_20261213
+phase: 1
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: 7609659193e3a2a4ab052e0017cf21e0ae30fb14
+head_at_start: 7609659193e3a2a4ab052e0017cf21e0ae30fb14
+red_commit: eeba2c742d2bbdd007a6392297516928f81a967a
+record_commit: 71978393ae7dc222125130932eebd2ab3a1eac97
+findings_closed: F31 (grouped numerator split), F32 (grouped denominator split), F33 (mixed number with a grouped denominator), F34 (both parts grouped), F35 (grouped decimal denominator), F36 (row S8 did not compare field identity and position)
+root_cause: the helper pattern in dashboard/lib/math/render.ts accepted a partial numeric match (a part cut out of a longer number token)
+
+test_file: dashboard/__tests__/math-print-signs.test.ts
+final_test_sha256: 2e0cb8fb1f1b7d5cb8dccb113dbc10c08c9070c57cfe0cdfc5a38f730fa650ef
+rows_total: 633
+rows_before: 252
+rows_added: 381 (S20 96, S23 42, S24 96, S25 42, F31 to F35 105)
+row_s20: every convertible cell of the grid (6 tokens x 5 positions, plus two all-grouped cells = 32 cells) on V1, V2 and V3 at grade 4: one data-frac or one data-mixed element, whole number, numerator and denominator in full with their commas, no node of any part outside the element, the typed text joined from the nodes equals the typed string
+row_s23: 14 typed-only shapes (decimal part, leading zero decimal, grouped decimal, trailing comma, trailing point, malformed group, group of four after a comma, part glued to a letter) on V1, V2 and V3 at grade 4: exact innerHTML, no fraction or mixed element
+row_s24: the 32 convertible cells at grades 3, 5 and 6 on V1: typed text unchanged
+row_s25: the 14 typed-only shapes at grades 3, 5 and 6 on V1: typed text unchanged
+rows_f31_f35: the five reviewer shapes F31 to F35 on V1 to V21 (105 rows), each part checked in full
+row_s8_change: the 70 bilingual en spans are matched, by index, to a pinned list of the 70 source paths in print order (the list holds the three picture captions in their print positions); each span must equal its own source path plus the typed input, so a V2 and V3 swap fails and a substitution outside the 21 markers fails; the sorted source paths must equal the pinned list; the grade 3 body sha256 pin row is kept
+row_skip_rows: 0 (no skip, todo, only, fails or skipIf)
+visible_grade_4_text: not asserted and not denied (grep of the test file: 0 matches)
+thai_code_points_in_test_file: 0
+
+base_command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts --maxWorkers=1
+base_state: scratch worktree at HEAD 7609659193e3a2a4ab052e0017cf21e0ae30fb14 with the new test file
+base_exit: 1
+base_rows: 633
+base_failed: 165
+base_passed: 468
+base_252_old_rows_state: 0 failed
+base_s8_state: the 6 S8 rows (grades 1, 2, 3, 5, 6 and the grade 3 pin) pass at the head
+base_s24_s25_state: 0 failed (96 and 42 rows)
+base_failing_cells_by_shape: S20 on V1, V2 and V3 (14 cells each, 42 rows): mixed numerator, mixed denominator, fraction numerator and fraction denominator for the tokens 1,234, 12,345 and 1,234,567; fraction with both parts grouped; mixed with all parts grouped
+base_failing_cells_s23_by_shape: S23 on V1, V2 and V3 (6 shapes each, 18 rows): grouped decimal denominator, malformed group numerator, malformed group denominator, group of four after a comma, numerator after a letter, denominator before a letter
+base_failing_cells_reviewer: F31 grouped numerator, F32 grouped denominator, F33 mixed grouped denominator, F34 both parts grouped, F35 grouped decimal denominator (21 rows each, 105 rows)
+base_passing_cells: every cell with a one-digit, three-digit or four-digit ungrouped part; every cell with a grouped whole part of a mixed number
+
+reference_scratch: ~/.cache/math-g4-trial/red-repeat2/wt (outside the repository, at the head; dashboard/node_modules linked from the real tree; removed with git worktree remove --force and git worktree prune)
+reference_pattern_file: ~/.cache/math-g4-trial/red-repeat2/ref_pattern.py
+reference_change: dashboard/lib/math/render.ts, the MATH_TEXT_PATTERN constant only
+reference_grammar_in_words: a number token is a comma-grouped whole number (one to three digits, then one or more groups of a comma and three digits) or a run of digits; a mixed number is a token, a space, a token, a slash and a token; a fraction is a token, a slash and a token; a match is rejected when its first token follows a digit, a comma, a point, a slash or a letter, or when its last token is followed by a digit, a slash, a letter, or a point or a comma that precedes a digit
+reference_pattern: NUMBER_TOKEN = (?:\d{1,3}(?:,\d{3})+|\d+); TOKEN_LEFT = (?<![\d,./A-Za-z]); TOKEN_RIGHT = (?![\d/A-Za-z]|[.,]\d); the pattern is LEFT(NUM)[ \u00A0]+(NUM)/(NUM)RIGHT|LEFT(NUM)/(NUM)RIGHT with the g flag
+reference_command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts --maxWorkers=1
+reference_result: exit 0; 633 rows; failed 0; passed 633
+reference_files: dashboard/lib/math/render.ts
+green_files_for_repeat: dashboard/lib/math/render.ts
+
+mutant_scripts: ~/.cache/math-g4-trial/red-repeat2/mut/run_mutants.py and mutlib.py (MS1 to MS25, a scratch worktree at the phase base); ~/.cache/math-g4-trial/red-repeat2/run_mutants_head.py (MS26 to MS38, a scratch worktree at the head)
+ms1_25_reference: the earlier helper reference at the phase base, with its regex replaced by the token boundary grammar; exit 0; 633 rows; failed 0; passed 633
+ms26_38_reference: the render.ts reference at the head; exit 0; 633 rows; failed 0; passed 633
+ms1_25_patch_note: the patch strings of MS7 to MS11 were rewritten for the new regex text; their meaning is unchanged
+mutants_run: 38
+mutants_killed: 38
+ms_note: every mutant fails its named row; MS4 and MS16 and MS25 ran in sub-runs
+mutant: MS1 exit: 1 first_failing_row: S8 keeps typed text at grade 1 named_row_failed: yes (failed rows in first sub-run: 165)
+mutant: MS2 exit: 1 first_failing_row: S8 keeps typed text at grade 5 named_row_failed: yes (failed rows in first sub-run: 108)
+mutant: MS3 exit: 1 first_failing_row: S8 keeps typed text at grade 3 named_row_failed: yes (failed rows in first sub-run: 163)
+mutant: MS4 exit: 1 first_failing_row: S1 V1 prints a structured fraction named_row_failed: yes (sub-runs: 21, all exit 1, all named rows failed) (failed rows in first sub-run: 46)
+mutant: MS5 exit: 1 first_failing_row: S1 V1 prints a structured fraction named_row_failed: yes (failed rows in first sub-run: 243)
+mutant: MS6 exit: 1 first_failing_row: S1 V1 prints a structured fraction named_row_failed: yes (failed rows in first sub-run: 243)
+mutant: MS7 exit: 1 first_failing_row: S6 converts punctuation-terminated fractions but not decimals named_row_failed: yes (failed rows in first sub-run: 1)
+mutant: MS8 exit: 1 first_failing_row: S5 leaves malformed fraction-like text unchanged named_row_failed: yes (failed rows in first sub-run: 11)
+mutant: MS9 exit: 1 first_failing_row: S5 leaves malformed fraction-like text unchanged named_row_failed: yes (failed rows in first sub-run: 1)
+mutant: MS10 exit: 1 first_failing_row: S4 V1 preserves prose and decimal text named_row_failed: yes (failed rows in first sub-run: 21)
+mutant: MS11 exit: 1 first_failing_row: S4 V1 preserves prose and decimal text named_row_failed: yes (failed rows in first sub-run: 21)
+mutant: MS12 exit: 1 first_failing_row: S6 converts punctuation-terminated fractions but not decimals named_row_failed: yes (failed rows in first sub-run: 2)
+mutant: MS13 exit: 1 first_failing_row: S2 V1 prints a structured mixed number named_row_failed: yes (failed rows in first sub-run: 143)
+mutant: MS14 exit: 1 first_failing_row: S2 V1 prints a structured mixed number named_row_failed: yes (failed rows in first sub-run: 141)
+mutant: MS15 exit: 1 first_failing_row: S3 V1 preserves all four signs named_row_failed: yes (failed rows in first sub-run: 27)
+mutant: MS16 exit: 1 first_failing_row: S3 V1 preserves all four signs named_row_failed: yes (sub-runs: 2, all exit 1, all named rows failed) (failed rows in first sub-run: 27)
+mutant: MS17 exit: 1 first_failing_row: S9 leaves Thai-side slot text untouched named_row_failed: yes (failed rows in first sub-run: 1)
+mutant: MS18 exit: 1 first_failing_row: S11 does not add helpers to global Handlebars named_row_failed: yes (failed rows in first sub-run: 1)
+mutant: MS19 exit: 1 first_failing_row: S8 pins the grade 3 body named_row_failed: yes (failed rows in first sub-run: 2)
+mutant: MS20 exit: 1 first_failing_row: S8 keeps typed text at grade 1 named_row_failed: yes (failed rows in first sub-run: 7)
+mutant: MS21 exit: 1 first_failing_row: SC2 draws a visible rule between fraction parts named_row_failed: yes (failed rows in first sub-run: 1)
+mutant: MS22 exit: 1 first_failing_row: SC4 keeps fraction numerals at 14pt or larger named_row_failed: yes (failed rows in first sub-run: 1)
+mutant: MS23 exit: 1 first_failing_row: SC3 stacks the fraction parts named_row_failed: yes (failed rows in first sub-run: 1)
+mutant: MS24 exit: 1 first_failing_row: SC5 keeps the mixed number together on one baseline named_row_failed: yes (failed rows in first sub-run: 1)
+mutant: MS25 exit: 1 first_failing_row: S3 V1 preserves all four signs named_row_failed: yes (sub-runs: 2, all exit 1, all named rows failed) (failed rows in first sub-run: 27)
+mutant: MS26 exit: 1 first_failing_row: S20 mixed whole 1,234,567 converts to one element across V1 named_row_failed: yes (failed rows in first sub-run: 36)
+mutant: MS27 exit: 1 first_failing_row: S24 mixed whole 1,234 stays typed at grade 5 named_row_failed: yes (failed rows in first sub-run: 24)
+mutant: MS28 exit: 1 first_failing_row: S20 mixed whole 1,234 converts to one element across V1 named_row_failed: yes (failed rows in first sub-run: 54)
+mutant: MS29 exit: 1 first_failing_row: S4 V1 preserves prose and decimal text named_row_failed: yes (failed rows in first sub-run: 63)
+mutant: MS30 exit: 1 first_failing_row: S8 keeps typed text at grade 5 named_row_failed: yes (failed rows in first sub-run: 2)
+mutant: MS31 exit: 1 first_failing_row: S20 fraction numerator 1,234 converts to one element across V1 named_row_failed: yes (failed rows in first sub-run: 60)
+mutant: MS32 exit: 1 first_failing_row: S20 fraction denominator 1,234 converts to one element across V1 named_row_failed: yes (failed rows in first sub-run: 81)
+mutant: MS33 exit: 1 first_failing_row: S20 mixed denominator 1,234 converts to one element across V1 named_row_failed: yes (failed rows in first sub-run: 33)
+mutant: MS34 exit: 1 first_failing_row: S20 fraction numerator 1,234 converts to one element across V1 named_row_failed: yes (failed rows in first sub-run: 117)
+mutant: MS35 exit: 1 first_failing_row: S5 leaves malformed fraction-like text unchanged named_row_failed: yes (failed rows in first sub-run: 31)
+mutant: MS36 exit: 1 first_failing_row: S8 keeps typed text at grade 1 named_row_failed: yes (failed rows in first sub-run: 6)
+mutant: MS37 exit: 1 first_failing_row: S8 keeps typed text at grade 1 named_row_failed: yes (failed rows in first sub-run: 6)
+mutant: MS38 exit: 1 first_failing_row: S20 fraction numerator 1,234 converts to one element across V1 named_row_failed: yes (failed rows in first sub-run: 54)
+ms31_to_ms38_meaning: MS31 a plain fraction numerator of digits only with a comma allowed before it; MS32 a plain fraction denominator of digits only; MS33 a mixed number denominator of digits only; MS34 both parts of a plain fraction digits only; MS35 a point before a digit after the denominator no longer blocks the match; MS36 the V2 and V3 texts swapped for every grade; MS37 an X added to the second warm-up item text (outside the 21 markers) at grades other than 4; MS38 the comma dropped inside a grouped numerator
+
+guards_script: ~/.cache/math-g4-audit/guards.py
+guards_script_sha256: 7b0e3c978a69801536c31dc62e22215b215c0e70f793d163f1c8fd1e6de5d456
+guards_controls_run: K1-K22 (python3 -I ~/.cache/math-g4-audit/guards.py --selftest)
+guards_controls_ok: 22/22
+guard_repo_command: python3 -I ~/.cache/math-g4-audit/guards.py --repo /home/daniebo/Desktop/Workbooks --track-base 9590363655038773b2216aa87a08941abab65f82 --phase-base 945fdf93d4c065ce144ebee21ba62298a43b5679 --expected dashboard/__tests__/math-lesson-grade.test.ts,dashboard/lib/workbook-schema.ts,dashboard/__tests__/math-print-signs.test.ts,dashboard/lib/math/render.ts,dashboard/lib/math/styles.ts
+guard_repo_exit: 1 (the Science row only)
+SCHEMA_DIFF_GUARD: pass
+EXCEPTION_GUARD: pass
+commits_touching_product_not_in_record: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: no (the recorded union holds the reverted bilingual partial; the net diff does not)
+recorded_commits_with_extra_paths: 0
+LOOK_CONTRACT_GUARD: pass
+look_contract_files_changed: 5
+look_contract_files_expected: 5
+SHARED_PRINT_GUARD: pass
+math_track_commits_touching_shared: 0
+SCIENCE_FREEZE_GUARD: fail (the known script issue: the shared schema path stands in SCIENCE_LIST; math_commits_touching_science: 1 is the grade Green commit 60c91eedc298f76491dff80e756a7034b7da1c28)
+project_tsc_command: cd dashboard && npx tsc --noEmit (the heavy-run.sh wrapper is not installed on this host; the direct run was not blocked)
+project_tsc_exit: 0
+THAI_GREP_cached: exit 1, no output (before the Red commit and before the record commit)
+RELEASE_LEAK_CHECK_cached: exit 1, no output (before the Red commit and before the record commit)
+record_lines: grade_red 5 grade_green 1 sign_red 9 sign_green 3
+green_files_for_repeat: dashboard/lib/math/render.ts
+run_id: 11099
+route: claude-agent/sonnet#high
+
+deviation_1: the run continued the uncommitted edits of run 11097. The grid tables, the S8 source order and the row names were rebuilt; the old 252 rows are unchanged.
+deviation_2: the leading zero shape of run 11097 (01/2) was replaced by leading zero decimals (0.5/2, 1/0.5), because the spec does not decide a leading zero whole number.
+deviation_3: the shapes with a part glued to a letter (a1/2, 1/2a) are part of the contract that the task named; the head converts both, so these rows fail at the head and the reference rejects them.
+deviation_4: the MS1 to MS25 scratch reference is the earlier helper implementation at the phase base with its regex replaced by the token boundary grammar (scratch only, never committed).
+deviation_5: the plan holds no task edit in this round; no full suite ran.
