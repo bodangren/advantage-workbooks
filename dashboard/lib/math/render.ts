@@ -19,14 +19,26 @@ const STYLE_MARKER = '<!--math:style-->';
 /** The lesson step, as the schema types it. */
 type Step = MathLesson['steps'][number];
 
+/** One number token: a comma-grouped whole number, or a run of digits. */
+const NUMBER_TOKEN = String.raw`(?:\d{1,3}(?:,\d{3})+|\d+)`;
+
+/** The left boundary of one number token: no digit, comma, point, slash or letter before it. */
+const TOKEN_LEFT = String.raw`(?<![\d,./A-Za-z])`;
+
+/** The right boundary of one number token: no digit, slash or letter after it, and no decimal. */
+const TOKEN_RIGHT = String.raw`(?![\d/A-Za-z]|[.,]\d)`;
+
 /**
  * The typed fraction and mixed-number forms of the grade 4 print. The first branch reads a mixed
  * number (`2 1/3`, whole part plain or comma-grouped as `1,250 1/3`) and the second reads a
- * fraction (`1/2`). A lookbehind and a lookahead keep a decimal, a longer slash chain and a
- * spaced slash out of the match.
+ * fraction (`1/2`). Each part is a whole number token, and the token boundaries keep a part of a
+ * longer number, a decimal, a longer slash chain and a spaced slash out of the match.
  */
-const MATH_TEXT_PATTERN =
-    /(?<![\d./])(\d{1,3}(?:,\d{3})+|\d+)[ \u00A0]+(\d+)\/(\d+)(?![\d/]|\.\d)|(?<![\d./])(\d+)\/(\d+)(?![\d/]|\.\d)/g;
+const MATH_TEXT_PATTERN = new RegExp(
+    `${TOKEN_LEFT}(${NUMBER_TOKEN})[ \\u00A0]+(${NUMBER_TOKEN})\\/(${NUMBER_TOKEN})${TOKEN_RIGHT}` +
+        `|${TOKEN_LEFT}(${NUMBER_TOKEN})\\/(${NUMBER_TOKEN})${TOKEN_RIGHT}`,
+    'g',
+);
 
 /**
  * Builds the fraction markup of one numerator and one denominator.
