@@ -178,3 +178,137 @@ project_tsc_command: HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 heavy-run.sh -c '
 project_tsc_exit: 0
 THAI_GREP_cached: exit 1, no output
 RELEASE_LEAK_CHECK_cached: exit 1, no output
+
+## The sign repeat Red round after the early Review A duel (run_id 11089)
+
+role: red (the test change and its proof)
+run_id: 11089
+route: deepseek/deepseek-flash#high
+track: math_p4_book1_20261213
+phase: 1
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: f6973001cb836bb759d8f3d768b07b504926a418
+head_at_start: f6973001cb836bb759d8f3d768b07b504926a418
+review_commit: 5b67637652d7752979a1947ceb6a25a223174d22 (4 review files of the duel, runs 11086 and 11087)
+red_commit: 05d61a2d969c43891601adec98b660955056c169
+record_commit: 97e551e0898d44ccbced0c604fb0cac9cdb501bd
+review_artifact_thai_code_points: 0
+review_artifact_uuid_matches: 0
+finding_closed: F1 of run 11087 (the prefix of a comma-grouped whole number outside the mixed-number element) and F23 of run 11086 (S8 compared the output with the output)
+
+test_file: dashboard/__tests__/math-print-signs.test.ts
+final_test_sha256: 8b0b7089834e44d2709ee904a7fa9ae5d868316e739cb642f552a8952734d9cb
+rows_total: 252
+rows_before: 105
+rows_added: 147 (S15 21, S16 21, S17 21, S18 21, S19 63)
+row_s8_change: every bilingual en span is matched to the source string that gradeLesson typed into its field, and its innerHTML must equal the escaped source; the grade 3 body sha256 pin row is kept
+row_s15: a 4-digit grouped whole number with a thousands comma and a fraction, grade 4: one data-mixed element, the whole number with its comma is its first child, one data-frac inside, and the second child of the en span is the typed marker only
+row_s16: the same contract for a 7-digit grouped whole number
+row_s17: a grouped number without a fraction stays plain text
+row_s18: a decimal with a comma neighbour stays plain text
+row_s19: the grouped mixed number at grades 3, 5 and 6 prints the typed text and holds no mixed element
+row_skip_rows: 0 (no skip, todo, only, fails or skipIf)
+
+base_command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts --maxWorkers=1
+base_exit: 1
+base_rows: 252
+base_failed: 42
+base_passed: 210
+base_f_rows: S15 V1-V21 (21); S16 V1-V21 (21)
+base_p_rows: the 105 rows of the earlier round; S17 V1-V21; S18 V1-V21; S19 grades 3, 5 and 6 V1-V21; S8 grades 1, 2, 3, 5 and 6
+base_failure_class: the first child of the en span is a text node, not the mixed element, because the leading grouped digits and the comma stay outside the mixed element (F1)
+base_105_rows_state: 0 failed
+
+scratch_worktree: ~/.cache/math-g4-trial/red-repeat/wt (outside the repository; removed with git worktree remove --force and git worktree prune; dashboard/node_modules linked from the real tree)
+reference_change: dashboard/lib/math/render.ts, one regex line; the whole number of the mixed branch reads a grouped number before a plain run of digits
+reference_command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts --maxWorkers=1
+reference_result: exit 0; 252 rows; failed 0; passed 252
+reference_files: dashboard/lib/math/render.ts
+green_files_for_repeat: dashboard/lib/math/render.ts
+
+mutant_scripts: ~/.cache/math-g4-trial/red-sign-mut/run_mutants.py and mutlib.py (MS1 to MS25); ~/.cache/math-g4-trial/red-repeat/run_mutants26.py (MS26 to MS30)
+ms1_25_scratch_worktree: ~/.cache/math-g4-trial/red-sign-mut/wt (phase base; the earlier helper reference, updated by one regex and one space so that it meets the grouped contract)
+ms1_25_reference: exit 0; 252 rows; failed 0; passed 252
+ms26_30_reference: exit 0; 252 rows; failed 0; passed 252 (the render.ts reference at the head)
+mutants_run: 30
+mutants_killed: 30
+ms_note: every mutant fails its named row; a mutant that also fails an earlier row is marked in its line
+mutant: MS1 exit: 1 first_failing_row: S8 grade 1 named_row_failed: yes
+mutant: MS2 exit: 1 first_failing_row: S8 grade 5 named_row_failed: yes
+mutant: MS3 exit: 1 first_failing_row: S8 grade 3 named_row_failed: yes
+mutant: MS4 exit: 1 first_failing_row: S1 V1 named_row_failed: yes (sub-runs: 21, all exit 1, all named rows failed)
+mutant: MS5 exit: 1 first_failing_row: S1 V1 named_row_failed: yes
+mutant: MS6 exit: 1 first_failing_row: S1 V1 named_row_failed: yes
+mutant: MS7 exit: 1 first_failing_row: S6 named_row_failed: yes
+mutant: MS8 exit: 1 first_failing_row: S5 named_row_failed: yes
+mutant: MS9 exit: 1 first_failing_row: S5 named_row_failed: yes
+mutant: MS10 exit: 1 first_failing_row: S4 V1 named_row_failed: yes
+mutant: MS11 exit: 1 first_failing_row: S4 V1 named_row_failed: yes
+mutant: MS12 exit: 1 first_failing_row: S6 named_row_failed: yes (S7 also fails)
+mutant: MS13 exit: 1 first_failing_row: S2 V1 named_row_failed: yes
+mutant: MS14 exit: 1 first_failing_row: S2 V1 named_row_failed: yes
+mutant: MS15 exit: 1 first_failing_row: S3 V1 named_row_failed: yes
+mutant: MS16 exit: 1 first_failing_row: S3 V1 named_row_failed: yes (sub-runs: 2, U+2212 and U+00D7, all exit 1, all named rows failed)
+mutant: MS17 exit: 1 first_failing_row: S9 named_row_failed: yes
+mutant: MS18 exit: 1 first_failing_row: S11 named_row_failed: yes
+mutant: MS19 exit: 1 first_failing_row: S8 pin named_row_failed: yes
+mutant: MS20 exit: 1 first_failing_row: S8 pin named_row_failed: yes (S10 also fails)
+mutant: MS21 exit: 1 first_failing_row: SC2 named_row_failed: yes
+mutant: MS22 exit: 1 first_failing_row: SC4 named_row_failed: yes
+mutant: MS23 exit: 1 first_failing_row: SC3 named_row_failed: yes
+mutant: MS24 exit: 1 first_failing_row: SC5 named_row_failed: yes
+mutant: MS25 exit: 1 first_failing_row: S3 V1 named_row_failed: yes (sub-runs: 2, an added space and an added line break, all exit 1, all named rows failed)
+mutant: MS26 exit: 1 first_failing_row: S16 V1 named_row_failed: yes (the fix keeps the old split for grouped numbers of 7 digits or more; 21 rows fail, all S16)
+mutant: MS27 exit: 1 first_failing_row: S19 grade 5 V1 named_row_failed: yes (the grouped number converts at grade 5; 21 rows fail, all S19 grade 5; the S8 grade 5 row keeps passing, so the mutant is narrow)
+mutant: MS28 exit: 1 first_failing_row: S15 V1 named_row_failed: yes (the comma is dropped; S16 also fails, 42 rows in all)
+mutant: MS29 exit: 1 first_failing_row: S4 V1 named_row_failed: yes (a grouped number without a fraction is wrapped; S17 and S18 also fail, 63 rows in all)
+mutant: MS30 exit: 1 first_failing_row: S8 grade 5 named_row_failed: yes (the V2 text substitution at grade 5; the S19 grade 5 V2 row also fails, 2 rows in all; the grade 3 pin passes)
+
+guards_script: ~/.cache/math-g4-audit/guards.py
+guards_controls_run: K1-K22 (python3 -I ~/.cache/math-g4-audit/guards.py --selftest)
+guards_controls_ok: 22/22
+guard_repo_command: python3 -I ~/.cache/math-g4-audit/guards.py --repo /home/daniebo/Desktop/Workbooks --track-base 9590363655038773b2216aa87a08941abab65f82 --phase-base 945fdf93d4c065ce144ebee21ba62298a43b5679 --expected dashboard/__tests__/math-lesson-grade.test.ts,dashboard/lib/workbook-schema.ts,dashboard/__tests__/math-print-signs.test.ts,dashboard/lib/math/render.ts,dashboard/lib/math/styles.ts
+guard_repo_exit: 1 (the Science row only)
+SCHEMA_DIFF_GUARD: pass
+schema_commits_checked: 1
+schema_rest_changed: 0
+schema_science_changed_not_in_science_record: 0
+schema_math_block_changed_commits: 1
+schema_math_hunk_deleted: 1
+schema_math_hunk_added: 1
+five_files_commits: 0
+EXCEPTION_GUARD: pass
+commits_touching_product_not_in_record: 0
+record_sha_not_full: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: no (the recorded union holds the reverted bilingual partial; the net diff does not)
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+sections_missing_base_sha: 0
+e2_without_e1_closed: 0
+record_order: the new red line stands after the two green lines; EXCEPTION_GUARD reads no order and accepts it
+LOOK_CONTRACT_GUARD: pass
+look_contract_files_changed: 5
+look_contract_files_expected: 5
+SHARED_PRINT_GUARD: pass
+math_track_commits_touching_shared: 0
+SCIENCE_FREEZE_GUARD: fail (the known script issue: the shared schema path stands in SCIENCE_LIST; math_commits_touching_science: 1 is the grade Green commit 60c91eedc298f76491dff80e756a7034b7da1c28, not an unrecorded Science product commit)
+science_commits_not_in_science_record: 1
+science_files_equal_science_record: no
+math_commits_touching_science: 1
+science_record_commits_in_phase: 0
+track_files: 19
+project_tsc_command: HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 heavy-run.sh -c 'npx tsc --noEmit' (in dashboard)
+project_tsc_exit: 0
+THAI_GREP_cached: exit 1, no output
+RELEASE_LEAK_CHECK_cached: exit 1, no output
+record_lines: grade_red 5 grade_green 1 sign_red 8 sign_green 2
+log_copy_scan: not_applicable (no real package; the gate row starts the real runs at lesson 1)
+log_copy_oneword_matches_rewritten: 0
+green_files_for_repeat: dashboard/lib/math/render.ts
+run_id: 11089
+route: deepseek/deepseek-flash#high
+
+deviation_1: the MS1 to MS25 scratch reference is the earlier helper implementation at the phase base, updated by one regex line and one space (scratch only, never committed), so that it meets the new grouped contract and passes 252 of 252 before each mutant.
+deviation_2: the plan holds no task edit in this round (the orchestrator instruction of run_id 11089 says no plan edit); the measure board line stays as the orchestrator wrote it.
