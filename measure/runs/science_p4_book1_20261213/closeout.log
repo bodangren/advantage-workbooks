@@ -1,0 +1,135 @@
+# Closeout log: Science Advantage P4 Book 1 (lessons 1 to 14)
+
+track: science_p4_book1_20261213
+task: The closeout of the card
+role: green (Route: Claude, the note holds counts and hashes read from real files)
+run_id: 11093
+route: claude-agent/sonnet#high
+role_base_sha: 2683fef0baf686fa55a4d47e4db31b565f3fc822
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+head_at_closing_scan: 1898b0f1e2d3a73c14cb6bb0ad9711ea7f416ff8 (the Math card runs in parallel and edits only its own files)
+no_product_file_edited: yes (no product file, test, script, package, audit result or PDF was edited)
+log_holds: labels, counts, hashes and paths only (no id, no lesson text, no Thai)
+
+## A. Commits of this task before the closeout commit
+
+step_1_commit: d60bdbca87831217ed19d1ef7dd215b9fb78aaf8 (the final acceptance files and the 4 spec review files, 6 paths, CA2)
+step_2_commit: ee17f3a0e04b51fa9d0d5d45250c01afc19fcb04 (plan: final acceptance line [x], closeout line [~], the Phase E sentence, CA5)
+step_3_commit: 7b5dc1a6601629914762cba5a6c09e9130af998d (the two dated checks, written early, CA3)
+step_3_plan_commit: 6ff56ef6284a8b00f4041d6917e76837a9d84223 (plan: two dated check lines [x], the freeze risk record with 5 risk items)
+step_4_commit: 1898b0f1e2d3a73c14cb6bb0ad9711ea7f416ff8 (board Status line, tech-debt line 25 path, stop-rule duplicate line, CA1, CA4, CA6)
+foreign_paths_staged_by_this_role: 0 (git diff --cached --name-only listed only the explicit paths before each commit; no commit needed the paths form for a foreign path, step 4 used the paths form anyway)
+pushes: 5 accepted, 0 rejected
+
+## B. Record repairs (CA1 to CA7)
+
+ca1_board_status_line: repaired (the Science card Status line only, 1 line changed in measure/tracks.md)
+ca2_spec_review_files_committed: yes (4 files, only the Science folder)
+ca3_dated_checks_written: yes (both files, early yes, date 2026-12-14)
+ca4_stop_rule_md: kept as the Phase 2 record; only the exact duplicate source line 11 (equal to line 10) removed; the recount 14, 14, 14 sits in closeout.md section 4
+ca5_phase_e_sentence: added (1 line under the exception record status lines of the plan)
+ca6_tech_debt_path: repaired (the folder print/ added to the batch script path in line 25)
+ca6_tech_debt_lines_before_after: 50 and 50
+ca6_other_lines_changed: 0 (the edit script asserted that exactly 1 line differs)
+ca7_closeout_note: measure/runs/science_p4_book1_20261213/closeout.md (99 lines, 14 sha256 rows for the package and for the PDF)
+sha256_rows_equal_final_acceptance_and_files_now: 14 of 14 package, 14 of 14 PDF (re-verified with sha256sum at the closeout)
+
+## C. The closing scan
+
+script_pins_equal_phase1: yes (7 of 7: language_audit, duplicate_audit, shape_audit, log_copy_scan, make_controls, guards, guards_controls)
+packages_found: 14
+log_copy_scan_roots: the run folder, the track folder, tech-debt.md, lessons-learned.md
+log_copy_scan_whole_roots: the run folder, tech-debt.md, lessons-learned.md
+log_copy_scan_extra_root: the commit message dump of `git log --format='%H%n%B' 9590363655038773b2216aa87a08941abab65f82..HEAD`
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+oneword_matches_rewritten: 0
+scan_covers: logs, results, plan, spec, test strategy, memory files, final acceptance files, closeout.md, closeout.log, both dated checks, the commit message dump
+node_id_grammar_hits_in_card_paths: 0 (tracked track folder, run folder, tech-debt.md, lessons-learned.md, tracks.md)
+real_snapshot_ids_in_list: 116
+real_snapshot_id_hits_in_card_paths_and_dashboard_science_paths: 0
+real_snapshot_id_control_hit_files_in_archived_p3_card: 3 (the scan trips on a file that holds an id)
+thai_grep_exit: 1
+thai_grep_output_lines: 0
+thai_grep_control_count: 1
+handoff_files_total: 30
+handoff_thai_files_nonzero: 0
+handoff_control_scratch_count: 1
+release_leak_clause1_exit: 1
+release_leak_clause2_exit: 1
+release_leak_memory_scope_exit: 1
+release_leak_content_tracked: 0
+track_files_at_scan: 66
+release_leak_control_result: pass
+memory_lines: tech-debt.md 50, lessons-learned.md 50 (room left 0, 0 Thai, 0 node ids)
+closing_scan: pass
+
+## D. EXCEPTION_GUARD and the other guards (head mode, base track_base_sha)
+
+science_files_changed: 0
+science_files_expected: 0
+science_files_outside_record: 0
+recorded_commits_not_ancestor: 0
+schema_commits_checked: 1
+schema_science_block_changed: 0
+schema_science_block_changed_not_in_record: 0
+schema_block_missing: no
+commits_touching_product_not_in_record: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: yes
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+exception_record_file: absent (an empty record)
+record_commit_scope_violations: 0
+exception_guard_result: pass
+guards_controls_run: 68
+guards_controls_ok: 68
+guards_controls_failed: none
+guards_control_note: the 68 controls include the exception guard control (an empty record reports the commit and the file; a listed commit passes; an extra path fails; a bogus SHA fails; three sections fail)
+
+## E. Phase E
+
+phase_e_ran: no
+openings_used: 0
+exception_record_file: absent
+product_files_changed_on_the_card: 0
+
+## F. Hygiene
+
+staged_paths_outside_task: 0
+paths_under_handoff_staged: 0
+dashboard_paths_staged: 0
+never_staged_paths_staged: 0 (dashboard/AGENTS.md, dashboard/raw.json, the help file, the png file, the count files, the Math folder, the primary_v2_look folder, the storytime folders, video/)
+packages_tracked: 0
+slot_lists_tracked: 0
+pdfs_tracked_with_p4_name: 0
+scratch_copy_removed: yes (the scratch files of this role are a pre-commit script and edit scripts in the session scratch folder, plus the id list in ~/.cache/sci-g4-audit/real_ids.txt; none holds lesson text)
+no_push_of_real_data: yes
+archive_line: [b] deferred:public Task R2hqbW5pYmI1YUxKRU52Sw (the track folder stays in measure/tracks/)
+
+## G. Human-gated tasks
+
+tasks_flipped_to_x: the final acceptance (ee17f3a0 and d60bdbca), the two dated checks (7b5dc1a6), the closeout (the plan commit after this one)
+tasks_flipped_to_b: none by this role (the archive line was already [b] deferred:public)
+no_fabrication: yes (the dated checks carry early yes and cite the real logs; no Thai text, no session note, no sign-off was written)
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: done
+run_id: 11093
+route: claude-agent/sonnet#high
+track: science_p4_book1_20261213
+phase: Phase 3 (phase_base_sha d2d193df397eb3643bcad7909b30087674659b97)
+task: The closeout of the card
+role_base_sha: 2683fef0baf686fa55a4d47e4db31b565f3fc822
+commits: d60bdbca87831217ed19d1ef7dd215b9fb78aaf8; ee17f3a0e04b51fa9d0d5d45250c01afc19fcb04; 7b5dc1a6601629914762cba5a6c09e9130af998d; 6ff56ef6284a8b00f4041d6917e76837a9d84223; 1898b0f1e2d3a73c14cb6bb0ad9711ea7f416ff8; the closeout commit that holds this log; the closeout plan commit
+files_added: measure/runs/science_p4_book1_20261213/closeout.md; measure/runs/science_p4_book1_20261213/closeout.log; dated-check-2027-01-15.md; dated-check-2027-01-22.md; the final acceptance files and the 4 spec review files (committed, not authored here)
+tests_run: closing scan pass; EXCEPTION_GUARD pass with commits_touching_product_not_in_record 0 and exception_files_subset_of_record yes; guard controls 68 of 68; THAI_GREP and RELEASE_LEAK_CHECK pass; LOG_COPY_SCAN hits 0 and whole hits 0
+closing_scan: pass
+known_failures: none
+handoff: The card is complete and accepted. The archive waits for the publication Task R2hqbW5pYmI1YUxKRU52Sw. Open items for the PM and Daniel: the derived-link convention, the whole-field limit reading, the same-family reviewer exception, the Thai slot review (Daniel), the publication task. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
