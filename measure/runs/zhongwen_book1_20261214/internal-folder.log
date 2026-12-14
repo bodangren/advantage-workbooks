@@ -1,0 +1,141 @@
+route: claude-agent/sonnet#high
+run_id: 11277
+role: green
+round: none
+
+track: zhongwen_book1_20261214
+task: The internal folder, the snapshot pin and the real-list controls
+role_base_sha: 42c15cede2a3a0f6efbbdef74992e0339445d3c4
+phase_base_sha: b75a0ec05292fa07df9387bea7f9a79dcf5b9326
+real_data_in_log: none
+
+## Step 1: the internal folder
+internal_folder: ~/Desktop/handoff/zhongwen-b1/
+folders_created: package, package-wip, slots, topics, pdf, chinese-check
+folder_list: chinese-check, package, package-wip, pdf, slots, snapshot, snapshot.sha256, topics
+snapshot_files_written: 0
+folder_outside_repository: yes
+
+## Step 2: SNAPSHOT_PIN (read only)
+sha256sum_check_exit: 0
+snapshot_files_checked: 4
+manifest_hash_lines: 3
+manifest_lines_equal_list: yes
+release_label_agree: yes
+snapshot_pin: ok
+snapshot_pin_result: pass
+nodes: 432
+edges: 1022
+skills: 153
+skills_level_1: 83
+skills_level_2: 70
+character_nodes: 185
+id_map_entries: 431
+commit_labels_recorded: 2
+commit_label_pm_order: 3053eee (Mastery commit named by the PM order)
+commit_label_manifest: d2d3fc93 (source commit named by the MANIFEST)
+commit_labels_note: the two labels differ; the sha256 list is the binding pin
+snapshot_in_repository: no
+
+## Step 3: node id list and history file
+script_pins_equal: yes
+script_pins_checked: 27
+write_node_ids_exit: 0
+node_ids_loaded: 432
+node_ids_file: ~/.cache/zhongwen-b1-audit/node_ids.txt
+history_known_file: ~/.cache/zhongwen-b1-audit/history_known.txt
+history_known_entries: 2
+chars_loaded: 185
+pinyin_tone_forms_loaded: 147
+neutral_forms_not_matched: 4
+
+## Step 4: the real-list controls (lists in memory)
+lists_loaded: yes
+chars_independent: 185
+pinyin_tone_forms_independent: 147
+node_ids_independent: 432
+LKR1: pass
+LKR2: pass
+LKR2_hits: real_hanzi 1, pinyin_tone 1, escaped 1, real_id 1
+LKR2_scratch_deleted: yes
+LKR3: pass
+LKR3_files_scanned: 18
+LKR3_hits: real_hanzi 0, pinyin_tone 0, neutral_list 0, escaped 0
+card_files_clean: yes
+LKR4: pass
+LKR4_historical_known_matches: 2
+LKR4_id_shape_outside_grammar: 0
+LKR4_real_id_hits: 0
+
+## Step 5: PUSH_SCAN over the unpushed commits, one by one
+upstream_before_push: f3ef2277b466b85f73b2308f7cc5f1ac289ae55d
+commit_scanned: a2f086514bc7cc1352aeac1ca3a99ccae73e7803 push_scan pass, exit 0
+commit_scanned: 776db0e46083180e5ad2469eb68c28ad0a33d39e push_scan pass, exit 0
+commit_scanned: ffc4cf29b4c48f96abc14eedb574fc452f74ed2b push_scan pass, exit 0
+commit_scanned: 4ff0eaa748f528bbec59ff1e1aa2efde07635613 push_scan pass, exit 0
+commit_scanned: a350e802442c4d50111d4ca95dd642cc9f8ea1ee push_scan pass, exit 0
+commit_scanned: 42c15cede2a3a0f6efbbdef74992e0339445d3c4 push_scan pass, exit 0
+range_scan: @{u}..HEAD
+push_scan: pass
+outgoing_shas_scanned: 6
+scanned_head: 42c15cede2a3a0f6efbbdef74992e0339445d3c4
+lists_loaded_in_scan: yes
+stale_scanned_head: no
+needs_clearance: no
+real_id_hits: 0
+id_shape_outside_grammar: 0
+escaped_id_hits: 0
+real_hanzi_distinct_hits: 0
+pinyin_tone_distinct_hits: 0
+neutral_list_distinct_hits: 0
+escaped_hits: 0
+thai_hits: 0
+thai_escape_hits: 0
+prohibited_assets: 0
+log_copy_scan: not_applicable (no package)
+push_by_claude_role: yes
+track_range_hanzi_scan: pass (c5b873df87d8a6afa43874ea63d088250ac180ba..HEAD, 4027 files, all hit counts 0)
+track_range_thai_scan: pass (20 commits, thai_hits 0, thai_escape_hits 0)
+
+## Step 6: the push
+note: the Phase 1 base record and the look check rules were already in origin/master (upstream f3ef2277 holds them); the outgoing range held the 6 audit script commits
+push_command: git push
+push_exit: 0
+pushed_range: f3ef2277b466b85f73b2308f7cc5f1ac289ae55d..42c15cede2a3a0f6efbbdef74992e0339445d3c4
+rejected_push: no
+force_push: no
+upstream_after_push: 42c15cede2a3a0f6efbbdef74992e0339445d3c4
+commit_1_note: this log is commit 1; its own PUSH_SCAN and push, and the plan commit, are recorded in the plan line and the final reply
+
+MEASURE_AGENT_RESULT
+role: measure-green
+status: complete
+track: zhongwen_book1_20261214
+phase: Phase 1: Audit scripts, snapshot pin, word order, font probe and the three rounds
+task: The internal folder, the snapshot pin and the real-list controls
+run_id: 11277
+route: claude-agent/sonnet#high
+role_base_sha: 42c15cede2a3a0f6efbbdef74992e0339445d3c4
+phase_base_sha: b75a0ec05292fa07df9387bea7f9a79dcf5b9326
+script_pins_equal: yes
+snapshot_pin: ok
+nodes: 432
+edges: 1022
+skills: 153
+node_ids_loaded: 432
+chars_loaded: 185
+pinyin_tone_forms_loaded: 147
+lists_loaded: yes
+LKR1: pass
+LKR2: pass
+LKR3: pass
+LKR4: pass
+push_scan: pass
+outgoing_shas_scanned: 6
+scanned_head: 42c15cede2a3a0f6efbbdef74992e0339445d3c4
+push_by_claude_role: yes
+pushed_range: f3ef2277b466b85f73b2308f7cc5f1ac289ae55d..42c15cede2a3a0f6efbbdef74992e0339445d3c4
+log_copy_scan: not_applicable (no package)
+real_data_in_log: none
+handoff: Folders exist outside the repository, the snapshot pin and the real-list controls pass, and the earlier six commits are pushed; the next task is the word order pre-flight (Claude route)
+END_MEASURE_AGENT_RESULT
