@@ -1,12 +1,12 @@
 MEASURE_AGENT_RESULT
 role: measure-strategy
-status: partial
+status: complete
 track: primary_v2_look_20261020
 phase: ## Phase S5: Page proofs for Daniel
-commits: none
-tests_run: none for the strategy role; Thai filter proof: 0 Thai characters in 42 filtered Adventure 9 package files
-files_changed: measure/runs/primary_v2_look_20261020/strategy-s5-8b27c9ea.log (provisional); measure/tracks/primary_v2_look_20261020/test-strategy.md (Phase S5 section pending)
+commits: 14ba57a6e82db161d1417b9d4f0d21ea769a069f
+tests_run: none required for a strategy-only role; Thai filter proof: 0 Thai characters in 42 filtered Adventure 9 package files; committed diff verified as two Measure-doc files only
+files_changed: measure/tracks/primary_v2_look_20261020/test-strategy.md (Phase S5 section appended); measure/runs/primary_v2_look_20261020/strategy-s5-8b27c9ea.log (final block)
 plan_updates: none; the strategy role owns no plan file
 known_failures: none
-handoff: Provisional block written before the strategy commit. The final block with the strategy commit SHA replaces this block after the commit.
+handoff: Capture the immutable phase_base_sha with git rev-parse HEAD immediately after strategy commit 14ba57a6; do not use 8b27c9ea from the role brief; proofs use scripts/render-lesson-html.ts with --look chibi-quest and the existing renderPagedPdf, no product code change, so Red and Green do not apply; long lesson content/primary/adventure-9.2/l09.json at 1310 English prose words; captures at /home/daniebo/Desktop/advantage-pr/assets/screenshots/primary-advantage/parity-run2-2026-10-19/student/lesson-step*.png; assign Reviews A and B, one adversarial round, UX/browser review with UX_REQUIRED, phase acceptance, then Daniel's human gate before any printer file
 END_MEASURE_AGENT_RESULT
