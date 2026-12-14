@@ -1,0 +1,89 @@
+route: claude-agent/opus#medium
+run_id: 11230
+role: review-a (the review pass of the card)
+track: math_p4_book1_20261213
+role_base_sha: bea18be36023bfa3e8f7184efd14fc230986646c
+audited_head: bea18be36023bfa3e8f7184efd14fc230986646c
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823
+result_json: measure/runs/math_p4_book1_20261213/review-a-p4-bea18be3.json
+
+## Verdict
+verdict: pass
+blocking_findings_found: 0
+blocking_findings_open: 0
+nonblocking_findings: 7 (R1 to R7, for measure/tech-debt.md)
+
+## Code of Phase 1
+files_changed_outside_measure: 5 (dashboard/__tests__/math-lesson-grade.test.ts, dashboard/__tests__/math-print-signs.test.ts, dashboard/lib/math/render.ts, dashboard/lib/math/styles.ts, dashboard/lib/workbook-schema.ts)
+schema_commits: 1 (60c91eed), lines_deleted: 1, lines_added: 1, both name grade
+render_grade_gate: grade 4 only
+render_escape: escapeHtml on every en segment, S13 passes
+bilingual_html_net_change: 0 (changed in 11133d3f and 08537515, net equal to the base)
+templates_fixtures_wrapper_science_changed: 0
+test_run_4_files: exit 0, tests 715 passed (grade 25, sign 674, render and look title 16)
+skip_only_todo_fails_markers: 0
+
+## Records
+exception_record_lines: 21 (section P1 only)
+record_lines_full_sha: 21
+record_lines_paths_equal_git: 21 of 21
+record_sha_set_equals_git_commits_outside_measure: yes
+product_commits_after_phase1: 0 (last 6c41b7d1, ancestor of the Phase 2 base d0acc5bc)
+phase_e_ran: no
+openings_used: 0
+full_run_sha_cited: 8a72f9b7, dashboard_files_changed_since_full_run: 0
+plan_x_lines_checked: 38, cited_commits_resolvable: all, cited_commits_ancestor_of_head: all
+families_grade: openai and deepseek (differ)
+families_sign_pairs: 4 of 4 differ
+lesson_logs: 14, pages 11 each, slots and fraction counts equal to the plan lines
+numeric_slash_unconverted_zero: 14 of 14
+log_copy_hits_zero: 14 of 14
+package_sha256_equal_handoff: 14 of 14
+pdf_sha256_equal_handoff: 14 of 14
+review_content_p2: found 0, open 0, nonblocking 9
+review_content_p3: found 0, open 0, nonblocking 12
+review_content_p4: found 0, open 0, nonblocking 15
+pages_read_total: 154
+fix_round_logs: 3, blocking_found 0, package_changes 0 each
+look_check_files: 14, pages_listed equal pages in 14 of 14
+
+## Leak and memory
+tracked_card_packages: 0
+tracked_card_pdfs: 0
+tracked_slot_or_topic_lists: 0
+content_math_tracked: 0
+release_pattern_hits_outside_measure: 0
+node_ids_loaded: 84
+real_id_hits: 0
+thai_grep_exit: 1
+handoff_package_thai_count: 0
+memory_lines_tech_debt: 50
+memory_lines_lessons_learned: 50
+memory_thai: 0
+
+## Non-blocking findings (for measure/tech-debt.md)
+R1: dashboard/__tests__/math-print-signs.test.ts:542-549, the S14 rows hold positive assertions equal to S1 and S2, not negative rows.
+R2: lesson-13.log and lesson-14.log, 2 fix rounds after the first compile where the template names one.
+R3: lesson logs keep only the final package_sha256, so no hash trail for the pre-fix audit runs of lessons 11, 13 and 14.
+R4: plan.md:284, the lesson 11 task line lacks the Route: Claude text.
+R5: review-content-p2/p3/p4.json lack schema_version, status and confidence, and use audited_head in place of audited_head_sha.
+R6: both memory files at 50 lines with 0 room, so a merge of Math rows comes before the debt rows of this pass.
+R7: dashboard/lib/math/render.ts:57-75, escapeHtml byte form differs from the Handlebars escape, and several spaces or a no-break space in a mixed number print as one space. Printed text equal; no delivered lesson affected.
+
+## Deviations
+full_suite_rerun: not run (cited run 8a72f9b7 with 0 dashboard files changed since; 4 targeted files run)
+no_lesson_review: yes (no lesson text read beyond the label lines of the logs)
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: pass
+track: math_p4_book1_20261213
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout (the review pass, Review A)
+commits: none
+tests_run: heavy-run vitest math-lesson-grade, math-print-signs, math-render, math-look-title: 4 files, 715 passed; sign file alone 674 passed; grade file alone 25 passed
+files_changed: measure/runs/math_p4_book1_20261213/review-a-p4-bea18be3.json, measure/runs/math_p4_book1_20261213/review-a-p4-bea18be3.log (untracked, the orchestrator commits)
+plan_updates: none
+known_failures: none
+handoff: run_id 11230; verdict pass; blocking_findings_found 0, blocking_findings_open 0; R1 to R7 go to measure/tech-debt.md, which has 0 room (R6); audited_head bea18be36023bfa3e8f7184efd14fc230986646c
+END_MEASURE_AGENT_RESULT
