@@ -1,0 +1,41 @@
+route: openai/gpt-6.3-astra#high run_id: 11250
+role_base_sha: 5acde944d090d7f3fa4ea78a3e8fa162823c7f5f
+audited_head_sha: 5acde944d090d7f3fa4ea78a3e8fa162823c7f5f
+round: 1
+status: fail
+retry_recommendation: escalate_human
+blockers: 14
+majors: 8
+nits: 1
+snapshot_hashes_matched: 4
+manifest_hashes_matched: 3
+snapshot_lines_dropped: 0
+nodes: 432
+edges: 1022
+words: 153
+characters: 185
+radicals: 89
+raw_radical_keys: 195
+distinct_radical_links: 194
+syllable_counts_equal: 153
+lesson_sizes: 12 12 12 12 12 12 11 10 10 10 10 10 10 10
+shortfall: 0
+repeats: 0
+prereq_against_order: 0
+days_to_freeze: 39
+task_lines: 65
+conditional_exception_tasks: 16
+log_copy_scan: not_applicable (no package)
+MEASURE_AGENT_RESULT
+run_id: 11250
+role: spec-review
+status: fail
+track: zhongwen_book1_20261214
+phase: track setup
+commits: none
+tests_run: git rev-parse HEAD passed; python3 -I hash, graph, order and font checks passed; spec gate failed
+files: measure/runs/zhongwen_book1_20261214/spec-review-5acde944.json, measure/runs/zhongwen_book1_20261214/spec-review-5acde944.log
+plan_updates: none
+known_failures: F1-F14 Blocker; F15-F22 Major; F23 Nit
+handoff: Orchestrator: route findings for revision before Red and arrange the required re-review.
+END_MEASURE_AGENT_RESULT
