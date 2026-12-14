@@ -1,0 +1,326 @@
+{
+  "run_id": 11088,
+  "route": "claude-agent/sonnet#xhigh",
+  "role": "final-acceptance",
+  "track": "science_p4_book1_20261213",
+  "phase": "Phase 3: Lessons 8 to 14, the second content review, the memory, the review pass and the closeout",
+  "task": "The final acceptance of the card",
+  "role_base_sha": "f6973001cb836bb759d8f3d768b07b504926a418",
+  "phase_base_sha": "d2d193df397eb3643bcad7909b30087674659b97",
+  "track_base_sha": "9590363655038773b2216aa87a08941abab65f82",
+  "audited_head": "f6973001cb836bb759d8f3d768b07b504926a418",
+  "audited_head_current": "2683fef0baf686fa55a4d47e4db31b565f3fc822",
+  "audited_head_note": "HEAD moved during the audit through 6 commits of the parallel Math card (5b676376, 05d61a2d, 97e551e0, cd76de54, a29a26b8, 2683fef0). The path diff from the audited head to that HEAD lists 0 files of the Science card, the Science product paths, the memory files and the board. It lists 2 Math files under dashboard (1 test, 1 renderer file) and 6 Math run files. The real data sits outside the repository, and its hashes are unchanged.",
+  "contract_applicability": "not_applicable",
+  "contract_applicability_evidence": {
+    "why": "The task audits packages, PDFs and records. It adds no endpoint, no route, no error response and no user interface file, and it changes no exported symbol.",
+    "science_product_files_changed_since_track_base": 0,
+    "schema_science_block_changed": 0
+  },
+  "verdict": "pass",
+  "verdict_reason": "No wrong-output finding exists. The 14 packages and the 14 PDFs pass every fresh read-only check. The guards pass with 0 exception openings. The records hold only record-cause gaps, and the closeout can repair them.",
+  "blocking_found": 0,
+  "blocking_open": 0,
+  "criteria": [
+    {
+      "id": "C1",
+      "criterion": "14 lessons exist as packages s01 to s14 and as PDFs, with the 12-step shape, th-first fields, hint markers, 3 pictures, and answer references",
+      "evidence": "PACKAGE_CHECK fresh for 14 of 14: exit 0, steps 12, unknown_ids 0, thai_chars 0, fails 0, warns 0, slots 86,86,86,86,86,86,87,87,89,87,87,87,87,88. SHAPE_AUDIT --expected-last 14: exit 0, file_set_complete yes, file_lesson_numbers_equal yes, model_answers_ok yes, 9 count labels 0. Independent walk: per lesson, bilingual objects equal th-first objects equal th markers (the slots label), hints out of range 0, pictures 3 with unique slot ids, pictures on step 4 0, file keys 0, media keys 0, steps with a safety field 14 of 14. Slot lists: 14 files, line counts equal the slots labels. Package and PDF names match PACKAGE_PATHS and PDF_PATHS. Tracked 0.",
+      "verdict": "pass"
+    },
+    {
+      "id": "C2",
+      "criterion": "Content rules: sentence, instruction and choice limits, no passive or idiom beyond the recorded notes, tags from the snapshot, lessons follow the order file",
+      "evidence": "LANGUAGE_AUDIT exit 0 (sentences_over_limit 0, imperatives_over_limit 0, choices_over_limit 0). DUPLICATE_AUDIT exit 0 (whole values 0, sentence runs 0, titles 0, fixed frames 1: the step 4 prompt, count 14). Independent recount over 1236 sentences: 0 over 12 tokens, max 12, 0 instruction sentences over 10, 0 choices over 6. Passive recount: 6 hits, all inside the recorded notes N2 (lessons 4 and 6) and N19 (lesson 13). Tags: 0 outside the snapshot or the release, every step holds an objective tag, the indicator is tagged in 14 of 14. The order file equals an independent numeric sort of the 21 grade 4 indicators. meta.indicator equals line N for 14 of 14, and INDICATOR_ORDER prints ok 14 of 14. Spot read of 10 lessons (1, 4, 5, 8, 9, 10, 11, 12, 13, 14): every printed fact, answer reference and model answer is correct and inside its row.",
+      "verdict": "pass"
+    },
+    {
+      "id": "C3",
+      "criterion": "Every lesson has a fresh independent look verdict",
+      "evidence": "pdf_sha256 of each look check file equals the sha256 of the current PDF for 14 of 14. pages equal pages_listed equal the table rows equal the pdfinfo page count. blocking_open 0 in 14 of 14. Rules 9 and 10 read not applicable in 14 of 14. Reviewer run ids: 11038 (lessons 1 to 6), 11046 (lesson 7), 11066 (lessons 8 to 14). Writer run ids: 11025, 11027, 11028, 11030, 11033, 11034, 11036, 11054, 11055, 11056, 11058, 11061, 11063, 11065. Fix run id with a package change: 11043. The two sets are disjoint. Every package sha256 equals the value of the Phase 3 verification log. The PDF text holds every checked string of its package for 14 of 14.",
+      "verdict": "pass"
+    },
+    {
+      "id": "C4",
+      "criterion": "Controlled exception: no unrecorded product change",
+      "evidence": "EXCEPTION_GUARD: commits_touching_product_not_in_record 0, recorded_commits_invalid 0, exception_files_subset_of_record yes, exception_files_equal_record yes, recorded_commits_with_extra_paths 0, openings_used 0. The record file is absent, which reads as an empty record. NO_CODE_CHANGE_GUARD from the track base and from the phase base: science_files_changed 0. Product paths changed against the track base: 0 files, 0 commits. Science schema block: sha256 368a124ddb06946c458870ccdbf9428d7eca5ab35f8f58881a64117f17e106ea at the base and at HEAD, 282 lines, equal. The one schema commit in the range (60c91eed) is a Math commit and changes the Math block only. RECORD_COMMIT_SCOPE 0 violations. Guard controls: 68 of 68 ok (a first run with a wrong environment variable gave 67 of 68, my own error, and the rerun with the plain environment gave 68 of 68).",
+      "verdict": "pass"
+    },
+    {
+      "id": "C5",
+      "criterion": "No real node id and no Thai in any tracked Science file",
+      "evidence": "RELEASE_LEAK_CHECK: clause 1 exit 1, content tracked 0, track_files 58, clause 2 exit 1, memory scope exit 1, controls 10, 2, 3, 6. Real-id scan with all 116 snapshot ids over every tracked file at HEAD: 0 hits in the card paths, the memory files, the board and dashboard. 11 files of the archived P3 lesson 1 card hold such ids, at the base and at HEAD, with an identical file list (see finding O1). Untracked files of the run folder: 0 ids. THAI_GREP exit 1, 0 output lines, control count 1. Handoff Thai count: 30 files, 0 nonzero, release control 417, scratch control 1. Whole-file Thai scan of the track folder and the run folder: 0 files.",
+      "verdict": "pass"
+    },
+    {
+      "id": "C6",
+      "criterion": "Full LOG_COPY_SCAN over all records",
+      "evidence": "See the section scan_results of this file for the final values over the card records, the memory files and the commit message dump, including these two result files. Control: a scratch file with one package paragraph gives log_copy_hits 1 and exit 1.",
+      "verdict": "pass"
+    },
+    {
+      "id": "C7",
+      "criterion": "Publication hold",
+      "evidence": "Tracked probes: no P4 package, slot list, topic list, order file or PDF is tracked. The 2 tracked snapshot-named files are reading-objective files of another card (the known value 2). Tracked PDFs of other cards: 16, none with the P4 book name. Path list of origin/master since the track base: 86 paths, 0 match real data. Commits not on origin at probe time: 0. The plan archive line stays [b] with owner deferred:public and the publication task id. The board lines of the P3 cards still wait for the same task. The task itself was not queried by this role.",
+      "verdict": "pass"
+    },
+    {
+      "id": "C8",
+      "criterion": "The two dated check files",
+      "evidence": "dated-check-2027-01-15.md: to_be_written_by_closeout. dated-check-2027-01-22.md: to_be_written_by_closeout. Both dates are ahead of today (2026-12-14). The plan closeout line writes each missing file with its own date and early: yes.",
+      "verdict": "pass_with_closeout_action"
+    },
+    {
+      "id": "C9",
+      "criterion": "The stop rule record",
+      "evidence": "stop-rule.md holds the Phase 2 counts 7, 7, 7 and stop_rule_met yes. The gate row STOP_RULE_RECORD defines them as the Phase 2 counts. The fix log and the Phase 3 verification log recount 14, 14, 14. No gate and no acceptance criterion demands the Phase 3 counts inside stop-rule.md. No repair of the record is needed. The closeout note cites both.",
+      "verdict": "pass"
+    },
+    {
+      "id": "C10",
+      "criterion": "Memory files",
+      "evidence": "tech-debt.md 50 lines, lessons-learned.md 50 lines, 0 Thai code points, 0 node ids, memory_limits_result pass. The Science P4 rows sit inside the merged Science rows (tech-debt line 25, lessons-learned line 33).",
+      "verdict": "pass"
+    },
+    {
+      "id": "C11",
+      "criterion": "Project gates",
+      "evidence": "tsc: exit 0, 0 output lines (fresh). Lint: fresh run, 6 problems (2 errors, 4 warnings), the list equals the base list of the Phase 1 log, 0 new. Tests: cited run at 2474dcfbb136ad606aa450713fc8bd115764d33d, exit 0, 291 files, 5275 tests (source: the Math Green log). dashboard_files_changed_since_full_run: 0 at the audited head. At the current head it is 2 (a Math test file and a Math renderer file from the Math Red and Green rounds, no Science path), so the Science audit needs no fresh full run. The repository holds no measure/doctor.sh, so the configured project gates apply.",
+      "verdict": "pass"
+    },
+    {
+      "id": "C12",
+      "criterion": "Plan truthfulness (A5)",
+      "evidence": "31 task lines are marked [x]. Each ends with a 40-character commit that exists, is an ancestor of the audited head, and touches a card or memory path. Counts of the plan lines match the fresh runs: PDF pages, slots, printable slots equal to markers for 14 of 14, 14 of 14 PACKAGE_CHECK exit 0, 68 of 68 guard controls, 7 of 7 script pins equal to the Phase 1 values, 34 of 34 tracked logs close their result block, 21 of 21 track_base_sha lines equal the track base. Review A and Review C result counts match their JSON files (8 and 1, 10 and 1).",
+      "verdict": "pass"
+    },
+    {
+      "id": "C13",
+      "criterion": "Registry note (A6) and archived-path tests (A9)",
+      "evidence": "A6 is not applicable: the card has no adversarial test and plans no product change. A9 is not applicable: the repository has no tests/*.sh folder. The board Status line of this card is stale (see finding NB1).",
+      "verdict": "pass_with_closeout_action"
+    },
+    {
+      "id": "C14",
+      "criterion": "Baselines and heads: ancestry and coverage of later commits",
+      "evidence": "Every phase base, role base and audited head named in the 3 verification logs, 3 fix logs and 5 review results is an ancestor of the audited head. The track base is an ancestor and the parent of the first track commit. No phase-acceptance result exists: the light card uses manual verification logs (see the deviations). Later commits since the audited head are 4 Math commits. The path diff over the Science card paths, the Science product paths, the memory files and the board lists 0 files, so every later commit is covered.",
+      "verdict": "pass"
+    },
+    {
+      "id": "C15",
+      "criterion": "Closeout readiness: no non-deferred task remains, and Phase E is marked not run",
+      "evidence": "Open task lines: the conditional Phase E1 and E2 lines (16), the two dated checks, the closeout, and this task. The archive line is [b]. The plan marks Phase E only by the status lines phase_e_ran: no, openings_used: 0 and exception_commits: none, and the headings still read as setup text (see finding NB4).",
+      "verdict": "pass_with_closeout_action"
+    },
+    {
+      "id": "C16",
+      "criterion": "Records and independence",
+      "evidence": "This role runs as 11088 on the Claude route. The run id differs from all 33 run ids of the card. The route family differs from the Review A and Review C family (openai).",
+      "verdict": "pass"
+    }
+  ],
+  "lessons": [
+    { "lesson": 1, "pages": 10, "slots": 86, "printable_slots": 81, "th_markers_in_pdf": 81, "package_sha256": "f9d738966d97c1c76a2417b699e794611c77026c8f220ac5e940873043441f2f", "pdf_sha256": "96b9e1f786ad8caa9bb5fd175ddb35d981be25b322f1a530ef5b610b3c6d4a9d", "look_reviewer_run_id": 11038 },
+    { "lesson": 2, "pages": 11, "slots": 86, "printable_slots": 81, "th_markers_in_pdf": 81, "package_sha256": "eb4c7811b097c1f2f8318ceff5a974c056a1097eb095bb27afcb23c71677effa", "pdf_sha256": "880c3fc8ef5bcc19c70813d53563cf49547e10d1b3fbc5b14d139d395c1d9974", "look_reviewer_run_id": 11038 },
+    { "lesson": 3, "pages": 11, "slots": 86, "printable_slots": 81, "th_markers_in_pdf": 81, "package_sha256": "606313dee3ed05015eaaa04183c552284f16519caaf06768e5907eba8dba6a7c", "pdf_sha256": "223e221f0e66a333466b6c0b03ec5e17391adbe67ef1a68251b9f675cb6e2919", "look_reviewer_run_id": 11038 },
+    { "lesson": 4, "pages": 11, "slots": 86, "printable_slots": 81, "th_markers_in_pdf": 81, "package_sha256": "543fbeda1041ff18b02c13abd413b011e99080a2c501df0f6bede4a190db6734", "pdf_sha256": "ab5678d26bcf1d48a4942267d407065cd0790a7a8624d5fb9a2261951f46e357", "look_reviewer_run_id": 11038 },
+    { "lesson": 5, "pages": 11, "slots": 86, "printable_slots": 81, "th_markers_in_pdf": 81, "package_sha256": "5dcd9e8e54a4e4c5728b95e22a5fac2a86064822833941b8b305d8b8298b58a5", "pdf_sha256": "a3c196ddae0554e8a03998846bbfc7eb91a10d30a72bc18201dfc8a38f77301c", "look_reviewer_run_id": 11038 },
+    { "lesson": 6, "pages": 11, "slots": 86, "printable_slots": 81, "th_markers_in_pdf": 81, "package_sha256": "bfeaddc4b229f7e901d6c2bb70469d125d9c8efc44511952607e39933839f80f", "pdf_sha256": "707a582025dc039d7705d6b6326ddd9ebfc875bebad6fece7b9b8f2aab7d9bb3", "look_reviewer_run_id": 11038 },
+    { "lesson": 7, "pages": 10, "slots": 87, "printable_slots": 82, "th_markers_in_pdf": 82, "package_sha256": "a85752c2ecd9def758b57cab0810b4574e0014182b309d307017e9dc4d6e027f", "pdf_sha256": "e8590885f0db06e0a649741f5ddb544eba431b8569b2cfdeb2bc6ad717825d0a", "look_reviewer_run_id": 11046 },
+    { "lesson": 8, "pages": 10, "slots": 87, "printable_slots": 82, "th_markers_in_pdf": 82, "package_sha256": "92af775055982112dda64e964ff8726e20e8cfcda9d47798c0ad31b7394ebcdb", "pdf_sha256": "9b165515f1b96cb9e1205eefade161fdcd9b5fd8268b88f47c868e72f7d77f77", "look_reviewer_run_id": 11066 },
+    { "lesson": 9, "pages": 11, "slots": 89, "printable_slots": 84, "th_markers_in_pdf": 84, "package_sha256": "30119e6743db983df79aea12fc1d639ef6be0c4cb99c91045140ac4f45044f06", "pdf_sha256": "0e632b2d99a69d70e29835aca3a1f9eda373c1f454166638164d90ffef8263d6", "look_reviewer_run_id": 11066 },
+    { "lesson": 10, "pages": 11, "slots": 87, "printable_slots": 82, "th_markers_in_pdf": 82, "package_sha256": "dbfc2ccc6a4a4a025331f959f88f3e42dad5b87de88053136a27c74850a009d2", "pdf_sha256": "a352ffb3232f00f5404614b555d4062c5644145a817748cf738e51b5f4a5ea0f", "look_reviewer_run_id": 11066 },
+    { "lesson": 11, "pages": 10, "slots": 87, "printable_slots": 82, "th_markers_in_pdf": 82, "package_sha256": "a2ad4584d35995f75e0748fd0b0381b24a5db4f48f0d5bb2a4c57f37aecad796", "pdf_sha256": "a752fae9738b4f1d7e2bba3f0107bc86cf83029aae1e5c29887b46071ca86bfd", "look_reviewer_run_id": 11066 },
+    { "lesson": 12, "pages": 10, "slots": 87, "printable_slots": 82, "th_markers_in_pdf": 82, "package_sha256": "6e96dbe9f954c51b85dce0c2b026d9e5155911464f77d481b7d9d4d4c9bff31d", "pdf_sha256": "412e12f48cc0d033df42f74f927040ffebff5b3cc5723323f8660da61d2afc3b", "look_reviewer_run_id": 11066 },
+    { "lesson": 13, "pages": 11, "slots": 87, "printable_slots": 82, "th_markers_in_pdf": 82, "package_sha256": "e354a92e74900d502dbbd7c4d58a41df6b4fe8ca2de4fb580b0f62c3b224f879", "pdf_sha256": "257f1b1cb27b0e75ad09d4e16cb212065af432403d0e296f8e7f3067b28332f5", "look_reviewer_run_id": 11066 },
+    { "lesson": 14, "pages": 11, "slots": 88, "printable_slots": 83, "th_markers_in_pdf": 83, "package_sha256": "3d19aa28c50f79df4264bd0a63ad2e6125aa36ab13b3a3f887fee77d9bb7d963", "pdf_sha256": "7d6285716a2cf9b629142e02140a486f80f39536894706fa089dd0dd99153a20", "look_reviewer_run_id": 11066 }
+  ],
+  "pdf_checks": {
+    "make_pdfx_check_exit_0": "14 of 14",
+    "type3_fonts": 0,
+    "unembedded_fonts": 0,
+    "page_size": "594.96 x 808.08 pt for every page of 14 of 14 (within 2 pt of the spec size)",
+    "title_has_science_advantage": "14 of 14",
+    "answer_key_printed": "0 of 14 (the step 8 and step 10 model answers never print; the 8 short model answers that appear in the PDF equal sentences of the printed article)",
+    "pictures": "3 labelled boxes and 3 matching captions in 14 of 14",
+    "titles_in_order": "12 of 12 in 14 of 14",
+    "visual_spot_check": "3 page images read (lesson 1 page 1, lesson 9 page 6, lesson 14 page 7): the marker comes before the English, the picture box holds its label, no clipped text"
+  },
+  "checks_rerun_fresh": {
+    "package_check": "14 of 14 exit 0",
+    "shape_audit": "exit 0 with --expected-last 14",
+    "language_audit": "exit 0",
+    "duplicate_audit": "exit 0",
+    "indicator_order": "exit 0, 14 of 14 ok",
+    "release_verify": "exit 0 (sha256 ok, ids ok, label_check ok)",
+    "snapshot_sha256_p4_equals_p3": "yes (5d40120f4ae82a221d39735cb910fc2468300b55aeb7ee78dc1e6a97313f7d3b)",
+    "order_file": "21 lines, sort -u 21, 0 non-ASCII bytes, sha256 3e6b4a2ae1024dbe1a3056943b5ea21147463899438c710a5e3077c76f3717cc",
+    "guards": "THAI_GREP, RELEASE_LEAK_CHECK, NO_CODE_CHANGE_GUARD, SCHEMA_DIFF_GUARD, EXCEPTION_GUARD, RECORD_COMMIT_SCOPE, MEMORY_LIMITS: all pass. EXCEPTION_TEST_ID_SCAN: not applicable (0 test files).",
+    "guard_controls": "68 of 68 ok",
+    "script_pins": "7 of 7 equal to the Phase 1 values",
+    "tsc": "exit 0",
+    "lint": "6 problems, list equals the base list",
+    "sentinel_count": 0
+  },
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    {
+      "id": "NB1",
+      "severity": "nonblocking",
+      "cause": "record",
+      "where": "measure/tracks.md line 150 (the Status line of this card)",
+      "finding": "The Status line still reads as the setup state: card opened, first task in progress. The card now stands at the final acceptance, with the archive waiting for the publication task.",
+      "closeout_action": "CA1"
+    },
+    {
+      "id": "NB2",
+      "severity": "nonblocking",
+      "cause": "record",
+      "where": "measure/runs/science_p4_book1_20261213/spec-review-0393f738.json, spec-review-0393f738.log, spec-review-0fea860b.json, spec-review-0fea860b.log",
+      "finding": "The 4 spec review files are untracked, but spec.md cites spec-review-0fea860b.json as evidence in 2 rows. The 4 files hold 0 Thai code points, 0 node ids and 0 log copy hits.",
+      "closeout_action": "CA2"
+    },
+    {
+      "id": "NB3",
+      "severity": "nonblocking",
+      "cause": "record",
+      "where": "measure/runs/science_p4_book1_20261213/stop-rule.md",
+      "finding": "The file holds the Phase 2 counts 7, 7, 7. The recount 14, 14, 14 sits in review-pass-fix.log and phase3-verification.log. Lines 10 and 11 of the file are two identical source lines. No gate demands a repair.",
+      "closeout_action": "CA4"
+    },
+    {
+      "id": "NB4",
+      "severity": "nonblocking",
+      "cause": "record",
+      "where": "measure/tracks/science_p4_book1_20261213/plan.md lines 176, 189 and 206 to 208",
+      "finding": "The criterion asks that the plan marks Phase E as not run, with the review results as evidence. The status lines say not run at setup, and both headings keep the placeholder base value. The facts are true: 0 openings, 0 product files changed.",
+      "closeout_action": "CA5"
+    },
+    {
+      "id": "NB5",
+      "severity": "nonblocking",
+      "cause": "content_debt",
+      "where": "lessons 1 to 6 against lessons 8, 10, 12, 13 and 14 (note N16, already in tech-debt)",
+      "finding": "Lessons 1 to 6 tag the process term on one derived draft supports edge. Lessons 8, 10, 12, 13 and 14 have the same kind of edge and do not tag it. Lessons 7, 9 and 11 have no edge. I checked the release edges: every concept tag has its edge, no tag lies outside the snapshot, and no link is invented. Neither convention is a wrong output.",
+      "closeout_action": "none (debt kept)"
+    },
+    {
+      "id": "NB6",
+      "severity": "nonblocking",
+      "cause": "content_debt",
+      "where": "step 9 of all 14 lessons (note N17, already in tech-debt)",
+      "finding": "The definition order equals the word order in 14 of 14 lessons, so a pupil can match by position. The P3 book has the same shape in 14 of 14 lessons.",
+      "closeout_action": "none (debt kept)"
+    },
+    {
+      "id": "NB7",
+      "severity": "nonblocking",
+      "cause": "audit_script_debt",
+      "where": "review-pass-fix.log section i",
+      "finding": "The per-sentence ruling stays. As whole fields, 18 instruction fields exceed 10 tokens and 13 apply stems exceed 12 tokens. My independent recount confirms 0 sentences over the limits. 4 shared 5-token sentences exist at the same path: 1 stem sentence in 3 lessons and 3 picture briefs. The pinned scripts miss these classes. They are recorded as debt.",
+      "closeout_action": "none (debt kept)"
+    },
+    {
+      "id": "NB8",
+      "severity": "nonblocking",
+      "cause": "record",
+      "where": "measure/tech-debt.md line 25",
+      "finding": "The batch print debt names dashboard/scripts/make-science-lessons-pdf.ts. The real path is dashboard/scripts/print/make-science-lessons-pdf.ts. The fix changes no line count.",
+      "closeout_action": "CA6"
+    },
+    {
+      "id": "NB9",
+      "severity": "nonblocking",
+      "cause": "record",
+      "where": "plan.md, gate row PROJECT_TESTS",
+      "finding": "The Math card changed dashboard files after the Science base run. The Science logs therefore cite the newest Math full run. At the current head one more Math test file differs. No Science path changed. The row has no text for a parallel card that owns the newest run.",
+      "closeout_action": "none (already in the Phase 3 note list)"
+    },
+    {
+      "id": "O1",
+      "severity": "observation",
+      "cause": "outside_card_scope",
+      "where": "11 tracked files of the archived Science P3 lesson 1 card (its archive spec, plan and strategy, and 8 files in its run folder)",
+      "finding": "These files hold real snapshot ids at the track base and at HEAD, with the same file list. This card changed none of them. The real-id scan over the paths of this card prints 0. The owner is the publication question of the P3 card.",
+      "closeout_action": "none for this card; the orchestrator can pass the count to the PM"
+    }
+  ],
+  "closeout_actions": [
+    {
+      "id": "CA1",
+      "action": "Rewrite the Status line of this card in measure/tracks.md line 150: final acceptance passed at this head, 14 lessons written, printed and checked, Phase E not run, the archive waits for the publication task."
+    },
+    {
+      "id": "CA2",
+      "action": "Commit the 4 untracked spec-review files of the run folder by explicit path. They are clean (0 Thai, 0 ids, 0 copy hits)."
+    },
+    {
+      "id": "CA3",
+      "action": "Write dated-check-2027-01-15.md and dated-check-2027-01-22.md with the closeout date and early: yes, as the closeout task line says."
+    },
+    {
+      "id": "CA4",
+      "action": "In the closeout note, report the stop rule as met with the Phase 2 counts 7, 7, 7 and the recount 14, 14, 14 (phase3-verification.log section L). Leave stop-rule.md as the dated Phase 2 record. Optionally remove the duplicate source line 11."
+    },
+    {
+      "id": "CA5",
+      "action": "In plan.md lines 206 to 208, state that Phase E did not run, and cite the evidence labels: openings_used 0, product files changed 0, the two content reviews with 0 product findings, and this result."
+    },
+    {
+      "id": "CA6",
+      "action": "In measure/tech-debt.md line 25, correct the batch script path to include the folder print/ (no new line). Keep both memory files at 50 lines or fewer."
+    },
+    {
+      "id": "CA7",
+      "action": "Run the closing scan over this result, the log and the closeout note. Copy the PDF and package sha256 values of the lessons table of this file into closeout.md."
+    }
+  ],
+  "evidence": [
+    "git rev-parse HEAD at the start: f6973001cb836bb759d8f3d768b07b504926a418",
+    "git diff --name-only f6973001cb836bb759d8f3d768b07b504926a418 HEAD -- measure/tracks/science_p4_book1_20261213 measure/runs/science_p4_book1_20261213 measure/tech-debt.md measure/lessons-learned.md measure/tracks.md dashboard/lib/science dashboard/templates/partials/science dashboard/scripts 'dashboard/__tests__/science-*': 0 files",
+    "git diff --name-only f6973001cb836bb759d8f3d768b07b504926a418 HEAD (HEAD 2683fef0): 2 Math files under dashboard and 6 Math run files; no Science path",
+    "scripts/jobs/track-scope science_p4_book1_20261213 9590363655038773b2216aa87a08941abab65f82..f6973001cb836bb759d8f3d768b07b504926a418: 131 commits listed, 76 IN SCOPE",
+    "track-scope PATH lines: 54 under measure/runs/science_p4_book1_20261213, 4 under measure/tracks/science_p4_book1_20261213, 3 under measure/tracks/math_p4_book1_20261213 (the first commit created both cards), and 3 other paths: measure/lessons-learned.md, measure/tech-debt.md, measure/tracks.md",
+    "git diff --name-only 2474dcfbb136ad606aa450713fc8bd115764d33d f6973001cb836bb759d8f3d768b07b504926a418 -- dashboard: 0 files",
+    "git diff --name-only 9590363655038773b2216aa87a08941abab65f82 HEAD -- <product list>: 0 files",
+    "git log --format=%H 9590363655038773b2216aa87a08941abab65f82..HEAD -- <product list>: 0 commits"
+  ],
+  "scan_results": {
+    "command": "log_copy_scan.py with the packages folder, the roots (run folder, track folder, both memory files), the whole roots (run folder, both memory files) and the commit message dump as an extra root",
+    "commit_message_dump": "git log --format='%H%n%B' 9590363655038773b2216aa87a08941abab65f82..HEAD, written to a scratch folder",
+    "packages_found": 14,
+    "log_copy_files_scanned": 67,
+    "log_copy_hits": 0,
+    "log_copy_whole_hits": 0,
+    "log_copy_oneword_field_hits": 0,
+    "log_copy_fixed_frames": 0,
+    "commit_message_dump_lines": 411,
+    "includes_these_two_result_files": true,
+    "node_id_grammar_hits_in_card_paths": 0,
+    "real_snapshot_id_hits_in_card_paths": 0,
+    "control": "a scratch file with one package paragraph gave log_copy_hits 1 and exit 1"
+  },
+  "independence_basis": "distinct run id and distinct session (run 11088, route claude-agent/sonnet#xhigh); the run id differs from all 33 run ids of this card; the review pass roles (Review A 11074 and Review C 11075) ran on the openai family and this role runs on the claude-agent family, so no acceptance route uses the Review A family; the role may read real data only on a Claude route, so it shares the model family with the lesson writers and the content reviewers, as the review pass fix log records for the same reason",
+  "retry_recommendation": "none",
+  "commit": "not committed: git add was denied by the shell permission, no workaround was tried; the two result files stay untracked for the orchestrator to commit by explicit path",
+  "deviations": [
+    "The shell permission denied git add. The cached forms of THAI_GREP and RELEASE_LEAK_CHECK could not run. I ran the file-level equivalents on both files instead: 0 Thai code points, 0 node ids, 0 release labels. LOG_COPY_SCAN covers both files in the working tree: hits 0, whole hits 0. The orchestrator should run the cached forms at its commit.",
+    "No phase-acceptance result JSON exists for the 3 phases. The light card uses 3 manual verification logs as phase evidence, and the brief of this role named those logs. I read and re-ran them.",
+    "A first run of the guard controls with GUARD_LESSON1_DONE set in the environment gave 67 of 68. The control that expects the state before lesson 1 read my variable. The rerun with a clean environment gave 68 of 68.",
+    "The shell rules deny redirection, so scratch data (the commit message dump, the id list, one control, page images) went through python3 -I into a scratch folder outside the repository. The folder is removed at the end."
+  ],
+  "facts_changed": [],
+  "ratings": [
+    { "axis": "correctness", "score": 5, "evidence": "14 of 14 PACKAGE_CHECK exit 0 and a spot read of 10 lessons found every printed fact, answer reference and model answer correct (for example the Moon geometry of lesson 14 and the 250 minus 100 sum of lesson 9)." },
+    { "axis": "test_meaning", "score": 4, "evidence": "The pinned audits and 68 of 68 guard controls prove the shape; no gate detects passives, idioms or the identity definition order (N17), and the whole-field class limits are untested (review-pass-fix.log section i)." },
+    { "axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 9590363655038773b2216aa87a08941abab65f82 HEAD -- <product list> prints 0 files and science_files_changed is 0; card commits touch only card, memory and board paths." },
+    { "axis": "evidence_quality", "score": 5, "evidence": "Every claim above has a command result: the fresh runs, the guard labels, and the 14 PDF and package sha256 values in the lessons table of this file." }
+  ],
+  "reviewer_ratings": [
+    { "reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 5, "evidence": "review-content-p2.json F1 (a tag with no edge in lesson 7) is confirmed: the release holds no concept edge for lesson 7 and its package now carries none." },
+    { "reviewer_role": "review-c", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 4, "evidence": "review-content-p2-r2.json pass for lesson 7 holds: the fresh PDF sha256 equals the look file value (e8590885...), though the result JSON has no pages_read key." },
+    { "reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 5, "evidence": "review-content-p3.json N16, N17 and N19 re-checked true: edge facts per lesson, 14 of 14 identity definition order, and 6 passive hits all inside the recorded notes." },
+    { "reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 4, "evidence": "review-a-2404cd87.json F1, F3 and F5 were real record gaps and are repaired (31 of 31 task lines end in a valid commit, 14 of 14 result blocks closed); F4 cannot be met by construction." },
+    { "reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 3, "evidence": "review-c-2404cd87.json named real script gaps, yet the probe over the real packages gave 0 real violations for F1, F2, F3, F5 and F8, so most blockers had no output effect." }
+  ]
+}

@@ -1,0 +1,355 @@
+# Final acceptance log: Science Advantage P4 Book 1 (lessons 1 to 14)
+
+track: science_p4_book1_20261213
+task: The final acceptance of the card
+role: final-acceptance (audit only, Route: Claude)
+run_id: 11088
+route: claude-agent/sonnet#xhigh
+role_base_sha: f6973001cb836bb759d8f3d768b07b504926a418
+phase_base_sha: d2d193df397eb3643bcad7909b30087674659b97
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+audited_head: f6973001cb836bb759d8f3d768b07b504926a418
+audited_head_current: 2683fef0baf686fa55a4d47e4db31b565f3fc822
+result_file: measure/runs/science_p4_book1_20261213/final-acceptance-f6973001.json
+log_holds: labels, counts, hashes and paths only (no node id, no lesson text, no Thai)
+files_edited_by_this_role: the two result files of this task only (no package, product file, test, script, plan, spec, registry or memory file)
+
+## A. Heads and later commits
+
+head_at_start: f6973001cb836bb759d8f3d768b07b504926a418
+head_equals_expected_at_start: yes
+later_commits_since_audited_head: 6 (all of the parallel Math card; HEAD moved during the audit)
+path_diff_command: git diff --name-only f6973001cb836bb759d8f3d768b07b504926a418 HEAD -- measure/tracks/science_p4_book1_20261213 measure/runs/science_p4_book1_20261213 measure/tech-debt.md measure/lessons-learned.md measure/tracks.md dashboard/lib/science dashboard/templates/partials/science dashboard/scripts 'dashboard/__tests__/science-*'
+path_diff_files: 0
+path_diff_all_command: git diff --name-only f6973001cb836bb759d8f3d768b07b504926a418 HEAD
+path_diff_all_files_math_card_only: yes (2 Math files under dashboard, 1 Math record file, 1 Math log and 4 Math review files)
+later_commits_covered: yes (no path of the Science card, its product paths, the memory files or the board)
+track_scope_command: scripts/jobs/track-scope science_p4_book1_20261213 9590363655038773b2216aa87a08941abab65f82..f6973001cb836bb759d8f3d768b07b504926a418
+track_scope_commits_listed: 131
+track_scope_in_scope: 76
+track_scope_path_lines_runs_folder: 54
+track_scope_path_lines_tracks_folder: 4
+track_scope_path_lines_math_tracks: 3 (the first commit created both cards)
+track_scope_path_lines_other: 3 (measure/lessons-learned.md, measure/tech-debt.md, measure/tracks.md)
+baselines_and_heads_ancestors_of_audited_head: yes (3 verification logs, 3 fix logs, 5 review results)
+track_base_is_parent_of_first_track_commit: yes (0fea860b)
+phase_acceptance_results: 0 (the light card holds 3 manual verification logs instead)
+
+## B. Package, shape and order checks (fresh, one heavy-run job each)
+
+package_check_lessons_exit_0: 14 of 14
+package_check_steps: 12 (14 of 14)
+package_check_unknown_ids: 0 (14 of 14)
+package_check_thai_chars: 0 (14 of 14)
+package_check_fails: 0 (14 of 14)
+package_check_warns: 0 (14 of 14)
+package_check_slots: 86 86 86 86 86 86 87 87 89 87 87 87 87 88
+slot_list_lines_equal_slots: 14 of 14
+shape_audit_exit: 0
+packages_found: 14
+expected_last: 14
+file_set_complete: yes
+file_lesson_numbers_equal: yes
+model_answers_ok: yes
+hint_words_out_of_range: 0
+pictures_not_three: 0
+picture_slot_ids_not_unique: 0
+picture_on_step_4: 0
+forge_brief_sentences_out_of_range: 0
+picture_file_keys: 0
+drawing_mode_columns_populated: 0
+indicator_order_exit: 0
+indicator_order_lessons_ok: 14 of 14
+indicator_order_result: pass
+language_audit_exit: 0
+sentences_over_limit: 0
+imperatives_over_limit: 0
+choices_over_limit: 0
+duplicate_audit_exit: 0
+duplicate_whole_values: 0
+duplicate_sentence_runs_4plus: 0
+duplicate_titles: 0
+fixed_frames_listed: 1 (the step collect-vocabulary prompt, count 14)
+release_verify_exit: 0
+snapshot_equals_p3: yes
+snapshot_sha256: 5d40120f4ae82a221d39735cb910fc2468300b55aeb7ee78dc1e6a97313f7d3b
+order_file_lines: 21
+order_file_sort_u_lines: 21
+order_file_non_ascii_bytes: 0
+order_file_sha256: 3e6b4a2ae1024dbe1a3056943b5ea21147463899438c710a5e3077c76f3717cc
+order_file_equals_independent_numeric_sort: yes
+p4_indicators_by_strand: strand 1: 5, strand 2: 8, strand 3: 3, strand 4: 5
+first_14_lessons_by_strand: strand 1: 5, strand 2: 8, strand 3: 1
+meta_indicator_equals_order_line_n: 14 of 14
+tags_outside_snapshot_or_release: 0
+steps_without_objective_tags: 0
+lessons_with_indicator_untagged: 0
+concept_tag_lessons: 1 2 3 4 5 6 (each tag has a derived draft supports edge in the release)
+no_concept_tag_lessons: 7 8 9 10 11 12 13 14 (lessons 7, 9, 11 have no edge; lessons 8, 10, 12, 13, 14 have an edge and no tag)
+invented_links: 0
+packages_tracked: 0
+slot_lists_tracked: 0
+package_sha256_equal_phase3_log: 14 of 14
+
+## C. Independent reads over the 14 real packages (python3 -I, read only)
+
+bilingual_objects_equal_th_first_equal_markers: 14 of 14 (counts 86 86 86 86 86 86 87 87 89 87 87 87 87 88)
+steps_in_shape_order_and_kinds: 14 of 14
+meta_grade_and_lesson_grade_4: 14 of 14
+book_label_science_p4_b1: 14 of 14
+model_answer_at_step_8_and_step_10: 14 of 14
+investigate_steps_with_safety_field: 14 of 14
+media_or_file_or_url_keys: 0
+sentences_checked: 1236
+sentences_over_12_tokens: 0
+max_sentence_tokens: 12
+instruction_sentences_over_10_tokens: 0
+choices_over_6_tokens: 0
+passive_heuristic_hits: 6 (lesson 4: 2 briefs; lesson 6: 3 printed fields; lesson 13: 1 printed field; all inside the recorded notes N2 and N19)
+answer_items_per_lesson: 16 (read from the content review results for 14 of 14; the hand count of the ANSWER_COVERAGE rule also gives 16)
+definition_order_is_identity: 14 of 14 (note N17; the P3 book holds the same shape in 14 of 14)
+whole_field_instruction_fields_over_10: 18 (debt, per-sentence ruling)
+whole_field_apply_stems_over_12: 13 (debt, per-sentence ruling)
+spot_read_lessons: 1 4 5 8 9 10 11 12 13 14
+spot_read_wrong_facts: 0
+spot_read_wrong_answers: 0
+
+## D. PDFs (fresh)
+
+pdf_files_named_per_pdf_paths: 14 of 14
+pdf_tracked: 0
+make_pdfx_check_exit_0: 14 of 14
+type3_fonts: 0
+unembedded_fonts: 0
+page_size_points: 594.96 x 808.08 (14 of 14)
+title_has_science_advantage: 14 of 14
+pages: 10 11 11 11 11 11 10 10 11 11 10 10 11 11
+th_markers_in_pdf: 81 81 81 81 81 81 82 82 84 82 82 82 82 83
+th_markers_equal_slots_less_answer_reference_slots: 14 of 14
+thai_chars_in_pdf: 0 (14 of 14)
+node_ids_in_pdf: 0 (14 of 14)
+titles_in_order: 14 of 14 (12 of 12 each)
+picture_labels_match_slots: 14 of 14 (3 each)
+picture_captions_printed: 14 of 14 (3 each)
+package_strings_found_in_pdf: 14 of 14 (0 missing from 767 checked strings)
+step_8_and_step_10_model_answers_printed: 0 of 14
+short_step_11_model_answers_that_equal_an_article_sentence: 8 (lesson 2 has 2, lesson 3 has 1, lesson 4 has 1, lesson 5 has 1, lesson 6 has 2, lesson 14 has 1; not an answer key)
+visual_spot_check: lesson 1 page 1, lesson 9 page 6, lesson 14 page 7 (marker before the English, labelled picture box, no clipped text)
+pdf_sha256_equal_look_check_sha256: 14 of 14
+pdf_sha256_equal_phase3_log: 14 of 14
+
+## E. Look checks and independence (FRESH_VERDICT, INDEPENDENT_VERDICT)
+
+look_check_files: 14
+look_pages_equal_pdf_pages: 14 of 14
+look_pages_listed_equal_pages: 14 of 14
+look_table_rows_equal_pages: 14 of 14
+look_blocking_found: 0 (14 of 14)
+look_blocking_open: 0 (14 of 14)
+look_rule_9: not applicable (14 of 14)
+look_rule_10: not applicable (14 of 14)
+look_reviewer_run_ids: 11038 (lessons 1 to 6), 11046 (lesson 7), 11066 (lessons 8 to 14)
+lesson_writer_run_ids: 11025 11027 11028 11030 11033 11034 11036 11054 11055 11056 11058 11061 11063 11065
+fix_run_ids_with_package_change: 11043
+reviewer_ids_disjoint_from_writer_and_fixer_ids: yes
+reviewer_route: claude-agent/sonnet#xhigh (3 of 3)
+review_pass_route: openai/gpt-6.3-astra#high (Review A 11074, Review C 11075)
+this_role_run_id_differs_from_all_card_run_ids: yes (33 run ids)
+content_review_blocking_open_final: 0
+content_review_round_1_p2_blocking_found: 1 (lesson 7, content cause, fixed, closed in round 2)
+review_pass_product_findings: 0
+review_pass_record_findings: 18 (all repaired or recorded by the fix round, re-read here)
+logs_with_a_closed_result_block: 34 of 34 tracked logs
+track_base_sha_lines_equal_track_base: 21 of 21
+plan_x_lines: 31 (each ends with a valid ancestor commit that touches a card or memory path)
+
+## F. Guards at the audited head (guards.sh, GUARD_MODE head)
+
+thai_grep_exit: 1
+thai_grep_output_lines: 0
+thai_grep_control_count: 1
+handoff_files_total: 30
+handoff_thai_files_nonzero: 0
+handoff_control_release_count: 417
+handoff_control_scratch_count: 1
+release_leak_clause1_exit: 1
+release_leak_content_tracked: 0
+track_files: 58
+release_leak_clause2_exit: 1
+release_leak_memory_scope_exit: 1
+release_leak_control_node_id_regex: 6
+science_files_changed: 0
+science_files_expected: 0
+science_files_outside_record: 0
+recorded_commits_not_ancestor: 0
+schema_commits_checked: 1
+schema_science_block_changed: 0
+schema_science_block_changed_not_in_record: 0
+schema_block_missing: no
+commits_touching_product_not_in_record: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: yes
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+exception_record_file: absent (an empty record)
+record_commit_scope_violations: 0
+exception_test_files: 0
+exception_test_id_scan: not applicable
+product_paths_changed_against_track_base: 0
+product_commits_since_track_base: 0
+science_schema_block_sha256_base_equals_head: yes (368a124ddb06946c458870ccdbf9428d7eca5ab35f8f58881a64117f17e106ea, 282 lines)
+schema_commit_in_range: 60c91eed (a Math commit, Math block only)
+memory_lines: tech-debt.md 50, lessons-learned.md 50
+memory_files_with_thai: 0
+memory_files_with_node_ids: 0
+guard_controls_run: 68
+guard_controls_ok: 68
+guard_controls_note: a first run with GUARD_LESSON1_DONE set in my environment gave 67 of 68 (my variable, not a defect); the clean rerun gave 68 of 68
+script_pins_equal: yes (7 of 7)
+script_pin: language_audit.py 840c80a6fa6e3ab192a6a69e10fedac3bcb24f88a01c8e9468d66df288a6e315
+script_pin: duplicate_audit.py 988c9f9ee83f42509e9d3488e4ac015653d02a09d1f27540b77d3f49b9ed37c5
+script_pin: shape_audit.py c99fca2d667a011d9c444836b5555e309ea6462d82a73eff9d9ddf9cfc67dbdb
+script_pin: log_copy_scan.py e02625b60f291779437b5beabc18b28667f89c175baef7cb9eec8a745c7ccf07
+script_pin: make_controls.py 517591c3093140da95c92b7d63a451945ff2e8e696ad0c61f87b858c68311cf1
+script_pin: guards.sh 665a06bb016471c0e9c45bf646a670e31347c63f87b299ee52b1a1e84527db79
+script_pin: guards_controls.sh 9f94ed019248a5573d6744b5a3abf67dd7a40284e63ea49d0fa1e0ee28561a46
+sentinel_count: 0
+
+## G. Node id check
+
+node_id_grammar_hits_in_card_paths: 0 (track folder, run folder, memory files, board)
+real_snapshot_ids_in_list: 116
+real_snapshot_id_hit_files_in_card_paths_and_dashboard: 0
+real_snapshot_id_hit_files_all_tracked_head: 11
+real_snapshot_id_hit_files_all_tracked_track_base: 11
+real_snapshot_id_hit_file_lists_identical: yes
+real_snapshot_id_hit_files_are_in: the archived Science P3 lesson 1 card (3 archive files and 8 run files); this card did not change them
+untracked_run_files_with_ids_or_thai: 0 of 4 spec review files
+thai_chars_in_track_and_run_folders: 0 files
+
+## H. Publication hold
+
+p4_files_tracked_package_slot_topic_order_pdf: 0
+tracked_snapshot_named_files: 2 (reading-objective files of another card, the known value)
+tracked_pdfs_total: 16 (none with the P4 book name)
+origin_paths_since_track_base: 86
+origin_paths_matching_real_data: 0
+local_commits_not_on_origin_at_probe: 0
+no_push_of_real_data: yes
+publication_task: open (plan archive line [b] deferred:public and the board lines of the P3 cards; this role did not query the task)
+archive_line_state: [b]
+
+## I. Project gates
+
+tsc_exit: 0
+tsc_output_lines: 0
+lint_problems_total: 6
+lint_errors: 2
+lint_warnings: 4
+lint_list_equals_base: yes
+lint_new_problems: 0
+full_run_sha: 2474dcfbb136ad606aa450713fc8bd115764d33d
+tests_exit: 0
+test_files_total: 291
+tests_total: 5275
+full_run_cited_from: measure/runs/math_p4_book1_20261213/green-sign.log
+dashboard_files_changed_since_full_run_at_audited_head: 0
+dashboard_files_changed_since_full_run_at_current_head: 2 (two Math files from the Math Red and Green rounds; no Science path)
+fresh_full_run: no (the Science audit needs none)
+measure_doctor_sh: absent (the configured project gates apply)
+
+## J. Closeout readiness and the dated checks
+
+non_deferred_tasks_open_after_this_one: the closeout of the card, the two dated checks, and the conditional Phase E1 and E2 lines (16, not run)
+dated_check_2027-01-15: to_be_written_by_closeout
+dated_check_2027-01-22: to_be_written_by_closeout
+stop_rule_md: Phase 2 counts 7, 7, 7, stop_rule_met yes
+stop_rule_recount: 14, 14, 14 in review-pass-fix.log and phase3-verification.log
+stop_rule_record_repair_needed: no (no gate demands the Phase 3 counts in the file)
+phase_e_ran: no
+tech_debt_rows_for_this_card: merged inside the Science row of line 25 (N1 to N28, the batch print debt, the strategy defect notes)
+anti_pattern_A5_plan_claims_match_reality: yes
+anti_pattern_A6_registry_note: not applicable for adversarial tests; the Status line is stale (finding NB1)
+anti_pattern_A9_archived_track_paths_in_tests: not applicable (no tests/*.sh folder)
+
+## K. LOG_COPY_SCAN and the pre-commit gates
+
+scan_command: log_copy_scan.py with the packages folder, the run roots (run folder, track folder, tech-debt.md, lessons-learned.md), the whole roots (run folder, both memory files) and the commit message dump as an extra root
+scan_control_trips_on_a_package_paragraph: yes (hits 1, exit 1)
+packages_found: 14
+log_copy_files_scanned: 67
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+log_copy_fixed_frames: 0
+oneword_matches_rewritten: 0
+scan_includes_these_two_result_files: yes
+scan_includes_the_4_untracked_spec_review_files: yes
+commit_message_dump_lines: 411 (the dump covers the track base to the head at scan time)
+earlier_records_rescanned: yes
+
+## L. Findings
+
+verdict: pass
+blocking_findings: 0
+nonblocking_findings: NB1 NB2 NB3 NB4 NB5 NB6 NB7 NB8 NB9
+observations: O1
+closeout_actions: CA1 to CA7 (see the result file)
+nb1: the board Status line of this card is stale (measure/tracks.md line 150)
+nb2: the 4 spec review files in the run folder are untracked; spec.md cites one of them in 2 rows
+nb3: stop-rule.md keeps the Phase 2 counts; the recount sits in two logs; line 11 duplicates line 10
+nb4: the plan marks Phase E not run only through status lines; the headings keep the setup placeholder
+nb5: the process term tag split of note N16 (checked against the release edges, no invented link)
+nb6: the identity definition order of note N17 (14 of 14, as in the P3 book)
+nb7: the whole-field class limits and 4 shared 5-token sentences (debt, 0 sentences over the per-sentence limits)
+nb8: the batch print script path in tech-debt.md line 25 lacks the folder print/
+nb9: the PROJECT_TESTS row has no text for a parallel card that owns the newest full run
+o1: 11 tracked files of the archived P3 lesson 1 card hold real snapshot ids at the base and at HEAD (not changed by this card)
+
+## M. Deviations
+
+- No phase-acceptance result JSON exists. The light card holds 3 manual verification logs, and I read and re-ran them.
+- The shell rules of this role deny redirection. Scratch data went through python3 -I into a scratch folder outside the repository, and the folder is removed at the end.
+- HEAD moved 6 commits (Math card only) during the audit. The audit stays at the audited head for the Science paths.
+- The git index is shared with the Math roles. This role would stage only its 2 explicit paths.
+- The shell permission denied git add for this role. I tried no workaround. The two files stay untracked, so no commit and no push happened. The orchestrator commits them by explicit path.
+
+## N. Pre-commit gates and the commit
+
+staging_denied: yes (git add was refused by the shell permission)
+staged_paths_total: 0 (git diff --cached --name-only prints nothing)
+staged_paths_outside_task: 0
+cached_thai_grep: not_run (nothing could be staged)
+cached_release_leak_check: not_run (nothing could be staged)
+file_level_thai_chars_in_the_two_files: 0
+file_level_node_id_grammar_hits_in_the_two_files: 0
+file_level_release_label_hits_in_the_two_files: 0 (the three patterns of clause 1)
+log_copy_scan_over_the_two_files: hits 0, whole hits 0 (the files stand in the scanned run folder)
+commit: not committed
+push: not pushed
+files_left_untracked_by_this_role: the two result files of this task
+files_not_touched: the 4 spec review files, dashboard/AGENTS.md, dashboard/raw.json, the Math run folder and every other path
+
+scratch_copy_removed: yes (the scratch folder ~/.cache/sci-g4-audit/final-acceptance-11088/ held the message dump, the id list, the page images and one control file; it is removed right after the final scan)
+
+MEASURE_AGENT_RESULT
+
+role: final-acceptance
+status: done
+verdict: pass
+run_id: 11088
+route: claude-agent/sonnet#xhigh
+track: science_p4_book1_20261213
+phase: Phase 3 (phase_base_sha d2d193df397eb3643bcad7909b30087674659b97)
+task: The final acceptance of the card
+role_base_sha: f6973001cb836bb759d8f3d768b07b504926a418
+audited_head: f6973001cb836bb759d8f3d768b07b504926a418
+audited_head_current: 2683fef0baf686fa55a4d47e4db31b565f3fc822
+commits: none (git add was denied by the shell permission; the two files stay untracked for the orchestrator to commit)
+files_changed: measure/runs/science_p4_book1_20261213/final-acceptance-f6973001.json; measure/runs/science_p4_book1_20261213/final-acceptance-f6973001.log
+plan_updates: none (a gate-only role; the orchestrator marks the task line)
+tests_run: PACKAGE_CHECK 14 of 14 exit 0; SHAPE_AUDIT expected-last 14 exit 0; INDICATOR_ORDER 14 of 14 ok; LANGUAGE_AUDIT and DUPLICATE_AUDIT exit 0; make-pdfx check 14 of 14 exit 0; RELEASE_VERIFY exit 0; guards pass; guard controls 68 of 68; tsc exit 0; lint list equals the base list; LOG_COPY_SCAN hits 0 and whole hits 0; full suite cited at 2474dcfbb136ad606aa450713fc8bd115764d33d (dashboard unchanged at the audited head)
+known_failures: none that block; record gaps NB1 to NB9 and observation O1 go to the closeout
+handoff: The card passes final acceptance. The closeout runs next with actions CA1 to CA7. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
