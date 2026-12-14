@@ -1,0 +1,225 @@
+route: claude-agent/sonnet#high
+run_id: 11280
+role: green
+round: none
+
+track: zhongwen_book1_20261214
+task: The font and print probe, part 1
+role_base_sha: 749cade584c9c45a831926c455ad779539618d76
+phase_base_sha: b75a0ec05292fa07df9387bea7f9a79dcf5b9326
+real_data_in_log: none (labels, counts and hashes only; the probe input is synthetic)
+product_commit: none (the probe changes no file outside measure/)
+red_change_check: no Red test in this task
+phase_base_history_check: yes (phase_base_sha is an ancestor of role_base_sha)
+
+## Step 1: pins and the probe folder
+script_pins_equal: yes
+script_pins_checked: 27
+pin_source: the table pins_after_repair of audit-scripts-repair.log (commit 749cade5)
+scripts_edited: none
+probe_folder: ~/.cache/zhongwen-b1-probe/11280/ (new, outside the repository)
+probe_folder_pdf_in_repo: 0
+
+## Step 2: the fixture
+fixture_spec: ASCII JSON with unicode escapes, written by a scratch script from code points
+fixture_hanzi_source: CJK Extension A and rare Unified block code points; no release word
+fixture_pinyin_source: code points of the 24 tone letters and the umlaut letter; neutral syllables with plain letters
+fixture_words: 32 words (24 tone words, 6 neutral words, one three-syllable word, one two-syllable word)
+fixture_line_items: 19 (4 full words, 2 hanzi-only words, 2 pinyin-only words, 13 plain step title lines)
+fixture_markers: 2 Thai slot markers with English hint text
+fixture_sentinel: 1 ASCII sentinel word in a text line
+fixture_generator: probe_fixture.py (decoded_chars 579, decoded_chars_equal yes, raw_escape_remaining 0)
+fixture_html_sha256: 01f5df00f2de48d49d6438ba4bf2b07039f85b8e2411f3b17acb671990cb3fb3
+fixture_regen_equal: yes (a second run gives the same bytes)
+tone_letters_total: 24
+tone_letters_ok: yes
+synthetic_package: a scratch package JSON of the cell layout of spec.md rule ZI-6, only so that print_labels.py and cell_compare.py can compute the cell labels
+print_css: the probe CSS block is added to the fixture by a scratch script (the file fixture_print.html holds the generated HTML and that block)
+fixture_print_html_sha256: 78ce3b0179d0d9bd1673356dc1847e52091363b0c4a8627f05129a6fe18bdab8
+
+## Step 3: the real-PDF controls (run first)
+FP1: pass
+FP1_tone_letters_total: 24 (probe_fixture.py)
+FP1_independent_distinct_tone_letters: 24 (a table built from code points in a second script)
+FP4: pass
+FP4_noncoverage_verified: yes (fc-list with the charset filter prints nothing for the code point; the first code point of the fixed list U+E000 + 0x40 k was covered, so the list went on to U+FFFFD)
+noncoverage_verified: yes
+FP4_missing_glyphs: 1
+FP4_text_fffd_count: 0
+FP4_signal: Chrome drops the code point from the text and draws a box; the text deficit is 1 and the vision pass sees the box
+FP4_finding: the U+FFFD count alone never detects a missing glyph in a Chrome PDF; the hanzi stream and tone stream comparisons detect it (a lost code point changes the stream)
+FP13: pass
+FP13_blank_twin: the outlined final PDF with one blank page inserted
+FP13_outline_pages_nonblank: 2
+FP13_pages: 3
+FP13_probe_decision: C
+FP13_b_claim_ok: no (print_labels.py exit 1)
+CPR1: pass
+CPR1_twin: the fixture with two cells swapped (hanzi), printed by Chrome
+CPR1_exit: 1
+CPR1_hanzi_stream_equal: no
+CPR2: pass
+CPR2_twin: the fixture with one tone changed, printed by Chrome
+CPR2_exit: 1
+CPR2_tone_stream_equal: no
+good_fixture_cell_compare_exit: 0 (the known good run before the twins)
+FP10: pass
+FP10_scan: the fixture hanzi, the syllables with a tone letter, the markers hint text and the sentinel were searched in this log and in the label files controls.txt and labels_B.txt: 0 copies
+FP10_scan_run_by: a scratch script in python3 -I (the strings loaded in memory)
+
+## Step 4: FONT_PROBE part 1
+print_path: the same Chrome and Paged.js function as the lesson print scripts (renderPagedPdf), then make-pdfx.ts
+chrome_print_wrapper: one heavy-run job for the three prints (fixture and the two twins)
+make_pdfx_convert_wrapper: one heavy-run job, TMPDIR=/tmp
+make_pdfx_check_wrapper: one heavy-run job, TMPDIR=/tmp
+make_pdfx_note: the input had 3 Type 3 fonts, so make-pdfx.ts drew the text as outlines by its default
+pages: 2
+page_size_ok: yes
+chrome_type3: 3
+chrome_type3_family: the CJK family only (the pinyin family embeds as CID TrueType)
+pdfx_type3: 0
+pdfx_fonts_embedded: outlined
+cjk_font_embedded: outlined
+make_pdfx_check_exit: 0
+title_ok: yes
+titles_found: 13
+titles_in_order: yes
+key_heading_count: 0
+thai_chars: 0
+pdf_node_ids: 0
+answer_reference_slots: 0
+printable_slots: 2
+th_markers_equal_printable_slots: yes
+visible_cells: 45
+cell_sequence_html_equal: yes
+hanzi_stream_equal: yes
+cells_paired: 39
+syllables_paired_equal: yes
+hanzi_only_clean: yes
+single_pinyin_equal: yes
+choice_text_equal: yes
+tone_stream_equal: yes
+cell_compare_pdf: chrome
+missing_glyphs: 0
+fixture_text_deficit: 0
+fixture_fffd_count: 0
+word_split_lines: 0
+align_ok: yes
+min_hanzi_box_pt: 51.99
+min_pinyin_box_pt: 19.06
+lang_missing: 0
+html_external_refs: 0
+final_text_chars: 0
+outline_pages_nonblank: 2
+text_source: chrome
+text_source_ok: yes
+port_3127_closed: yes
+chrome_pdf_sha256: 5e50cf77d4a1d69f6828047e2c716e94f5393c22b410614cf468e0d6d1c6df00
+final_pdf_sha256: 69c939ed59a72449ac7a29ff6a69363d53b67b773c45e72ce4ea6637ffe2ecdc
+final_pdf_bytes: 497947
+print_labels_ok: yes
+print_labels_exit: 0
+
+## Step 5: the page reading (vision pass)
+pages_read_chrome_pdf: 2 of 2 (110 dpi page images)
+pages_read_final_pdf: 2 of 2 (110 dpi page images)
+crop_300_dpi: 1 crop of page 1 (tone marks, hanzi and cell alignment)
+vision_glyphs_read: yes (every hanzi, every tone mark, the umlaut letter and the neutral syllables are present and clear)
+vision_tone_marks_attached: yes
+vision_syllable_above_hanzi: yes (one syllable above one hanzi, centered)
+vision_pinyin_only_row_clean: yes
+vision_hanzi_only_row_28pt: yes
+vision_blank_pages: 0
+vision_final_equals_chrome_layout: yes (the outlined pages look the same as the Chrome pages)
+vision_markers_and_text_lines: yes (page 2 holds the plain lines and the two markers)
+images_folder: ~/.cache/zhongwen-b1-probe/11280/img/ (outside the repository)
+
+## Step 6: the font stack, the noncoverage check and the layout contract
+font_stack_chosen: hanzi Noto Sans CJK SC; pinyin Noto Sans
+hanzi_stack_tested: "Noto Sans CJK SC", sans-serif
+pinyin_stack_tested: "Noto Sans", "Open Sans", "DejaVu Sans", sans-serif
+open_sans_installed: no (it was never used; the PDF holds Noto Sans)
+pinyin_family_covers_tone_letters_and_u_umlaut: yes (fc-list charset filter, 25 code points)
+hanzi_family_covers_fixture_hanzi: yes (fc-list charset filter, 43 distinct code points)
+lang_attribute_on_hanzi: zh-Hans (every hanzi container; the root has lang en)
+sizes_tested: hanzi 20 pt, hanzi-only copy row 28 pt, pinyin 14 pt, line-height 1.5
+release_character_coverage: not checked here (the probe never reads the snapshot); the compile of each lesson proves it through the stream labels and the vision pass
+css_layout_contract_found: cells have one equal width (17 mm) and sit side by side with no margin between words, and each syllable has 18 pt of clearance above the hanzi
+css_layout_contract_reason_1: a gap between words splits a row into one block for each word, and pdftotext then reads the blocks out of order (hanzi_stream_equal no)
+css_layout_contract_reason_2: the Chrome Type 3 box of a hanzi is 51.99 pt high, so a syllable with no clearance overlaps it and cells_paired reads 0
+first_attempt: cells 20 mm wide, 5 mm between words, no clearance: hanzi_stream_equal no, tone_stream_equal no, cells_paired 0, align_ok no, probe_decision C
+second_attempt: cells 17 mm, no margin between words, no clearance: hanzi_stream_equal yes, tone_stream_equal yes, cells_paired 0, align_ok no, probe_decision C
+third_attempt: cells 17 mm, no margin, clearance 15 pt: all labels yes, probe_decision B
+final_run: cells 17 mm, no margin, clearance 18 pt: all labels yes, probe_decision B
+attempts_folder: ~/.cache/zhongwen-b1-probe/11280/attempt1/ and trial/ (outside the repository)
+css_fix_location: the Zhongwen files only (the CSS of the renderer); no shared print file, no document wrapper and no new font file
+
+## Step 7: the decision
+probe_decision: B
+form_B_chrome_type3_ge_1: yes (3)
+form_B_pdfx_type3_0: yes
+form_B_cjk_font_embedded_outlined: yes (the final pdffonts table is empty)
+form_B_make_pdfx_check_exit_0: yes
+form_B_hanzi_stream_equal_on_chrome_text: yes
+form_B_pairing_equal_on_chrome_text: yes
+form_B_tone_stream_equal_on_chrome_text: yes
+form_B_final_text_chars_0: yes
+form_B_outline_pages_nonblank_equals_pages: yes (2 and 2)
+form_B_vision_pass_reads_glyphs: yes
+form_A_chrome_type3_0: no (so A does not hold)
+fix_needed: no for part 1 (the CSS contract above goes to the renderer Red and Green rounds)
+shared_print_file_needed: no
+new_font_file_needed: no
+stop_for_decision_C: no
+
+## Step 8: scans of this log before the commit
+log_thai_code_points: 0
+log_cjk_ideographs: 0
+log_node_id_hits: 0
+log_pinyin_tone_form_hits: 0
+log_real_hanzi_hits: 0
+precommit_scan_script: a scratch script in python3 -I with the real lists loaded in memory
+log_non_ascii_chars: 0
+fixture_hanzi_in_release_list: 0 (the real list loaded in memory; the fixture holds no release character)
+FP10_needles: 82
+FP10_copies_found: 0
+
+MEASURE_AGENT_RESULT
+role: measure-green
+status: complete
+track: zhongwen_book1_20261214
+phase: Phase 1: Audit scripts, snapshot pin, word order, font probe and the three rounds
+task: The font and print probe, part 1
+run_id: 11280
+route: claude-agent/sonnet#high
+role_base_sha: 749cade584c9c45a831926c455ad779539618d76
+phase_base_sha: b75a0ec05292fa07df9387bea7f9a79dcf5b9326
+script_pins_equal: yes
+probe_decision: B
+font_stack_chosen: hanzi Noto Sans CJK SC; pinyin Noto Sans
+noncoverage_verified: yes
+chrome_type3: 3
+pdfx_type3: 0
+cjk_font_embedded: outlined
+tone_letters_total: 24
+tone_letters_ok: yes
+hanzi_stream_equal: yes
+tone_stream_equal: yes
+cells_paired: 39
+final_text_chars: 0
+outline_pages_nonblank: 2
+pages: 2
+missing_glyphs: 0
+align_ok: yes
+word_split_lines: 0
+make_pdfx_check_exit: 0
+FP1: pass
+FP4: pass
+FP10: pass
+FP13: pass
+CPR1: pass
+CPR2: pass
+fix_needed: no
+real_data_in_log: none
+handoff: The probe decision is B (outlines). The Chrome PDF holds Type 3 CJK fonts and make-pdfx.ts draws the text as outlines. The CSS contract of the renderer needs equal-width cells side by side with 18 pt of clearance between the syllable and the hanzi. The font family names are Noto Sans CJK SC for hanzi and Noto Sans for pinyin. Part 2 repeats the invariants of form B on the real renderer. The next task is the schema round Red (non-Claude route).
+END_MEASURE_AGENT_RESULT
