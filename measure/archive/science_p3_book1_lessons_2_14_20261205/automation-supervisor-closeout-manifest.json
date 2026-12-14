@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "science_p3_book1_lessons_2_14_20261205",
+  "run_id": 11247,
+  "date": "2026-12-14",
+  "pre_closeout_head": "8118ceea22625fe1fa0e5d4041df5f41a07d5a53",
+  "closeout_commit": "the commit that adds this manifest; its sha is in git log",
+  "pm_order": "PM order of 2026-12-14 20:10: archive the four done cards now; the archive does not wait for publication.",
+  "audits": {
+    "final_acceptance": {
+      "result_file": "measure/runs/science_p3_book1_lessons_2_14_20261205/final-acceptance-a26415c7.json",
+      "log_file": "measure/runs/science_p3_book1_lessons_2_14_20261205/final-acceptance-a26415c7.log",
+      "status": "pass",
+      "audited_head_sha": "a26415c7f33d6fee7fbda5ce662e4564882f2b55",
+      "blocking_findings": 0,
+      "earlier_results": [
+        "final-acceptance-6e4fbde4.json (status fail, kept as history)"
+      ],
+      "note": "Phase E does not exist in this card."
+    }
+  },
+  "closeout_note": {
+    "file": "measure/runs/science_p3_book1_lessons_2_14_20261205/closeout.md",
+    "closeout_commit_of_the_card": "c4a2d71831c85de5e4df1bb33c538084e8c69195"
+  },
+  "counts": {
+    "lessons_written": 13,
+    "lessons_planned": 13,
+    "shortfall": 0,
+    "look_check_files_total": 17,
+    "look_check_pages_listed_lessons_1_to_14": 149,
+    "blocking_findings_open": 0,
+    "debt_rows_of_this_card": 1
+  },
+  "commands": [
+    "git mv measure/tracks/science_p3_book1_lessons_2_14_20261205 measure/archive/science_p3_book1_lessons_2_14_20261205",
+    "python3 -I ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track science_p3_book1_lessons_2_14_20261205"
+  ],
+  "closeout_check_output": "see measure/runs/science_p3_book1_lessons_2_14_20261205/archive.log",
+  "plan_state": {
+    "open_lines": "one [b] line, Lesson 12 model check, owner: the publication Task; it carries to the Science print card",
+    "archive_line": "The Archive bullet of the closeout task is rewritten in a second plan commit that names the archive commit."
+  },
+  "registry": {
+    "removed_from_active": true,
+    "archived_entry": "measure/tracks.md, Archived Tracks, first entry, link ./archive/science_p3_book1_lessons_2_14_20261205/, Completed 2026-12-14",
+    "description_equals_metadata": true
+  },
+  "retained_evidence": [
+    "measure/archive/science_p3_book1_lessons_2_14_20261205/ (spec.md, plan.md, test-strategy.md, metadata.json, this manifest)",
+    "measure/runs/science_p3_book1_lessons_2_14_20261205/ (the run logs, the look checks, the review results, the final acceptance files, closeout.md)"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The real packages, slot lists, topic lists, snapshots and PDFs stay outside the repository. Nothing was copied in or deleted."
+  },
+  "left_out_of_commit": [
+    "all other cards' files",
+    "measure/runs/primary_v2_look_20261020/ (other than the strategy S5 log of step 0)",
+    "measure/runs/storytime_*",
+    "video/",
+    "dashboard/AGENTS.md, dashboard/raw.json, the count files and their .raw files"
+  ],
+  "facts_changed": [
+    "status: the track folder moved from measure/tracks to measure/archive; the metadata status is done, completed 2026-12-14"
+  ],
+  "note": "Archived on 2026-12-14 on the PM decision of that day: the archive does not wait for publication. Task R2hqbW5pYmI1YUxKRU52Sw keeps only the publication of the books and the real data, which stay outside the repository. Carry to the Science print card (print by 2027-03-26): CB-F5, the lesson 12 model check, a pre-print check, not a public gate.",
+  "carry": "Carry to the Science print card (print by 2027-03-26): CB-F5, the lesson 12 model check, a pre-print check, not a public gate"
+}
