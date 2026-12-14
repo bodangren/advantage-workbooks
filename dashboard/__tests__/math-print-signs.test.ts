@@ -54,6 +54,9 @@ async function printed(field: Field, text: string, grade = 4): Promise<Element> 
   return target;
 }
 function styles(): string { return getMathStyles(); }
+function escaped(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 /** The global Handlebars helper list at module load, before any render of this file. */
 const globalHelpersAtLoad = Object.keys(Handlebars.helpers).sort();
 const gradeInput = '1/2 and 2 1/3 and 12 ÷ 4 and 3 × 4 and 9 − 5 and 4 + 5 and km/h and 0.75';
@@ -131,11 +134,16 @@ describe('Math print sign contract', () => {
     const html = await renderMathLesson(gradeLesson(grade) as never);
     const spans = Array.from(doc(html).querySelectorAll('.bl-en'));
     expect(spans.length).toBeGreaterThanOrEqual(fields.length);
+    for (const field of fields) {
+      const source = `${field.id} ${gradeInput}`;
+      const matches = spans.filter((span) => span.textContent === source);
+      expect(matches, `${field.id} source text at grade ${grade}`).toHaveLength(1);
+      expect(matches[0].children).toHaveLength(0);
+      expect(matches[0].innerHTML).toBe(escaped(source));
+    }
     for (const span of spans) {
       expect(span.children).toHaveLength(0);
-      expect(span.innerHTML).toBe(
-        (span.textContent ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
-      );
+      expect(span.innerHTML).toBe(escaped(span.textContent ?? ''));
     }
     expect(withoutStyle(html)).not.toMatch(/data-frac|data-mixed/);
   });
@@ -143,6 +151,55 @@ describe('Math print sign contract', () => {
     const html = withoutStyle(await renderMathLesson(gradeLesson(3) as never));
     expect(createHash('sha256').update(html).digest('hex')).toBe(GRADE3_BODY_SHA256);
   });
+  it.each(fields)('S15 %s keeps a comma-grouped mixed number inside one element', async (field) => {
+    const el = await printed(field, '1,000 1/2');
+    expect(el.querySelectorAll('[data-mixed]')).toHaveLength(1);
+    expect(el.querySelectorAll(':scope > [data-mixed]')).toHaveLength(1);
+    const mixed = el.querySelector('[data-mixed]');
+    expect(el.firstChild).toBe(mixed);
+    expect(mixed?.firstChild?.textContent).toBe('1,000 ');
+    expect(mixed?.children).toHaveLength(1);
+    const frac = mixed?.querySelector('[data-frac]');
+    expect(frac).not.toBeNull();
+    expect(frac?.parentElement).toBe(mixed);
+    expect(frac?.children[0]?.getAttribute('data-frac-num')).not.toBeNull();
+    expect(frac?.children[1]?.getAttribute('data-frac-den')).not.toBeNull();
+    expect(frac?.children[0]?.textContent).toBe('1');
+    expect(frac?.children[1]?.textContent).toBe('2');
+    expect(el.childNodes).toHaveLength(2);
+    expect((el.childNodes[1] as Text).textContent).toBe(` ${field.id}-TARGET`);
+  });
+  it.each(fields)('S16 %s keeps a 7-digit grouped mixed number inside one element', async (field) => {
+    const el = await printed(field, '1,234,567 1/2');
+    expect(el.querySelectorAll('[data-mixed]')).toHaveLength(1);
+    expect(el.querySelectorAll(':scope > [data-mixed]')).toHaveLength(1);
+    const mixed = el.querySelector('[data-mixed]');
+    expect(el.firstChild).toBe(mixed);
+    expect(mixed?.firstChild?.textContent).toBe('1,234,567 ');
+    expect(mixed?.querySelectorAll('[data-frac]')).toHaveLength(1);
+    expect(mixed?.querySelector('[data-frac-num]')?.textContent).toBe('1');
+    expect(mixed?.querySelector('[data-frac-den]')?.textContent).toBe('2');
+    expect(el.childNodes).toHaveLength(2);
+    expect((el.childNodes[1] as Text).textContent).toBe(` ${field.id}-TARGET`);
+  });
+  it.each(fields)('S17 %s leaves a grouped number without a fraction as typed', async (field) => {
+    const el = await printed(field, '1,000');
+    expect(el.querySelector('[data-frac], [data-mixed]')).toBeNull();
+    expect(el.textContent).toBe(`1,000 ${field.id}-TARGET`);
+    expect(el.innerHTML).toBe(`1,000 ${field.id}-TARGET`);
+  });
+  it.each(fields)('S18 %s leaves a decimal with a comma neighbour as typed', async (field) => {
+    const el = await printed(field, '0.75 1,000');
+    expect(el.querySelector('[data-frac], [data-mixed]')).toBeNull();
+    expect(el.innerHTML).toBe(`0.75 1,000 ${field.id}-TARGET`);
+  });
+  for (const grade of [3, 5, 6]) {
+    it.each(fields)(`S19 grade ${grade} %s keeps a grouped mixed number typed`, async (field) => {
+      const el = await printed(field, '1,000 1/2', grade);
+      expect(el.querySelector('[data-frac], [data-mixed]')).toBeNull();
+      expect(el.innerHTML).toBe(`1,000 1/2 ${field.id}-TARGET`);
+    });
+  }
   it('S9 leaves Thai-side slot text untouched', async () => {
     const lesson = structuredClone(buildMathLesson()) as Record<string, any>;
     lesson.grade = 4;
