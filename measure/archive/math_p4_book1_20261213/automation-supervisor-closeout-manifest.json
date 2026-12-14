@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "math_p4_book1_20261213",
+  "run_id": 11247,
+  "date": "2026-12-14",
+  "pre_closeout_head": "47081bddb55750b2d6de27d8e9eb968337e0c64c",
+  "closeout_commit": "the commit that adds this manifest; its sha is in git log",
+  "pm_order": "PM order of 2026-12-14 20:10: archive the four done cards now; the archive does not wait for publication.",
+  "audits": {
+    "final_acceptance": {
+      "result_file": "measure/runs/math_p4_book1_20261213/final-acceptance-bb169790.json",
+      "log_file": "measure/runs/math_p4_book1_20261213/final-acceptance-bb169790.log",
+      "status": "pass (Measure content shape: verdict pass, blocking_found 0)",
+      "audited_head_sha": "bb1697908c467b77bfaf5e786efe828885442144",
+      "blocking_findings": 0,
+      "earlier_results": [],
+      "note": ""
+    }
+  },
+  "closeout_note": {
+    "file": "measure/runs/math_p4_book1_20261213/closeout.md",
+    "closeout_commit_of_the_card": "a7bd0ac5dfda3a45c831e24fb61490286fe41491"
+  },
+  "counts": {
+    "lessons_written": 14,
+    "lessons_planned": 14,
+    "shortfall": 0,
+    "look_check_files": 14,
+    "pdf_pages_in_the_14_final_files": 154,
+    "blocking_findings_open": 0,
+    "phase_e_ran": "no"
+  },
+  "commands": [
+    "git mv measure/tracks/math_p4_book1_20261213 measure/archive/math_p4_book1_20261213",
+    "python3 -I ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track math_p4_book1_20261213"
+  ],
+  "closeout_check_output": "see measure/runs/math_p4_book1_20261213/archive.log",
+  "plan_state": {
+    "open_lines": "none after the archive line of the plan is rewritten to [x]",
+    "archive_line": "The archive line of the plan is rewritten in a second plan commit that names the archive commit."
+  },
+  "registry": {
+    "removed_from_active": true,
+    "archived_entry": "measure/tracks.md, Archived Tracks, first entry, link ./archive/math_p4_book1_20261213/, Completed 2026-12-14",
+    "description_equals_metadata": true
+  },
+  "retained_evidence": [
+    "measure/archive/math_p4_book1_20261213/ (spec.md, plan.md, test-strategy.md, metadata.json, this manifest)",
+    "measure/runs/math_p4_book1_20261213/ (the run logs, the look checks, the review results, the final acceptance files, closeout.md)"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The real packages, slot lists, topic lists, snapshots and PDFs stay outside the repository. Nothing was copied in or deleted."
+  },
+  "left_out_of_commit": [
+    "all other cards' files",
+    "measure/runs/primary_v2_look_20261020/ (other than the strategy S5 log of step 0)",
+    "measure/runs/storytime_*",
+    "video/",
+    "dashboard/AGENTS.md, dashboard/raw.json, the count files and their .raw files"
+  ],
+  "facts_changed": [
+    "status: the track folder moved from measure/tracks to measure/archive; the metadata status is done, completed 2026-12-14"
+  ],
+  "note": "Archived on 2026-12-14 on the PM decision of that day: the archive does not wait for publication. Task R2hqbW5pYmI1YUxKRU52Sw keeps only the publication of the books and the real data, which stay outside the repository. closeout checker: final acceptance schema FAIL accepted by the PM order of 2026-12-14 20:10.",
+  "known_checker_findings": [
+    "closeout checker: final acceptance schema FAIL accepted by the PM order of 2026-12-14 20:10"
+  ]
+}
