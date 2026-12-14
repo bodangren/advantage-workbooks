@@ -1,0 +1,79 @@
+route: openai/gpt-6.3-astra#high run_id: 11256
+role_base_sha: 0c9550603ce52e24148ecccc60f1d36cb0ef2f98
+audited_head_sha: 0c9550603ce52e24148ecccc60f1d36cb0ef2f98
+round: 2
+status: fail
+retry_recommendation: escalate_human
+closed: 17
+kept: 6
+kept_ids: F2 F4 F5 F6 F10 F13
+blockers: 12
+majors: 3
+nits: 1
+R2-F1: F24 Blocker RELEASE_LEAK_CHECK
+R2-F2: F25 Blocker Phase 1 audit scripts
+R2-F3: F26 Blocker CONTROL_FIDELITY
+R2-F4: F27 Blocker ZI-1 ZI-2 (f)
+R2-F5: F28 Blocker SCHEMA_DIFF_GUARD
+R2-F6: F29 Blocker VERIFY_LABELS Phase E
+R2-F7: F30 Major THAI_GREP
+R2-F8: F31 Major FRESH_VERDICT
+R2-F9: F32 Major HEADWORD_COVERAGE
+R2-F10: F33 Nit Phase E2
+card_files_at_head: 4
+card_thai_count: 0
+card_hanzi_count: 0
+card_real_id_hits: 0
+snapshot_files_filtered: 4
+snapshot_lines_dropped: 0
+manifest_hashes_matched: 3
+nodes: 432
+edges: 1022
+words: 153
+levels: 83 70
+characters: 185
+radicals: 89
+radical_maximum: 209
+raw_radical_keys: 195
+distinct_radical_links: 194
+duplicate_key_lesson: 11
+character_supports: 226
+prerequisites: 20
+lesson_sizes: 12 12 12 12 12 12 11 10 10 10 10 10 10 10
+nonseed_fallbacks: 3 2 0 5 7 8 6 0 0 6 2 2 7 6
+lesson_radical_counts: 10 3 8 7 12 13 11 7 14 12 14 9 12 12
+order_runs_equal: yes
+shortfall: 0
+repeats: 0
+prereq_against_order: 0
+old_substrings_spec_plan_strategy_metadata_board_diff: 4 4 4 4 4
+new_distinct_hits_spec_plan_strategy_metadata_board_diff: 0 0 0 0 0
+neutral_forms_not_matched: 4
+id_shape_outside_grammar: 2
+task_lines: 70
+estimated_tasks: 70
+active_tasks: 1
+valid_task_prefixes: 70
+route_rules: 70
+explicit_evidence: 62
+inherited_evidence: 8
+memory_lines: 50 50
+memory_blank_lines: 8 8
+full_intervening_days: 38
+calendar_days_to_freeze: 39
+review_mode: static_controls_and_in_memory_counterexamples
+log_copy_scan: not_applicable (no package)
+deviations: filtered snapshot counts by brief; corrected iterator and repeated the order check; no production tests or PDF work
+MEASURE_AGENT_RESULT
+run_id: 11256
+role: spec-review
+status: fail
+track: zhongwen_book1_20261214
+phase: track setup
+commits: none
+tests_run: git rev-parse HEAD passed; python3 -I graph, order and token checks passed; spec gate failed
+files: measure/runs/zhongwen_book1_20261214/spec-review-0c955060.json, measure/runs/zhongwen_book1_20261214/spec-review-0c955060.log
+plan_updates: none
+known_failures: 12 Blockers, 3 Majors, 1 Nit; kept F2 F4 F5 F6 F10 F13
+handoff: Orchestrator: commit both artifacts. Ask the user to accept the remaining risks or stop the run. Default: stop. No third review.
+END_MEASURE_AGENT_RESULT
