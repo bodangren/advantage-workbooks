@@ -1,0 +1,189 @@
+route: claude-agent/sonnet#xhigh
+run_id: 11224
+
+# Review log: the content review of lessons 11 to 14 of the Math P4 Book 1 card
+
+track: math_p4_book1_20261213
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823]
+task: The content review of lessons 11 to 14
+role: review-b (independent content review, audit only)
+role_base_sha: a232d9642e9c9adfc1234a9241cf0d76180d3f55
+phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823
+audited_head: a232d9642e9c9adfc1234a9241cf0d76180d3f55
+audited_head_equals_head: yes (checked at the start and again before the last write; the value is in the section "Guards before the commit")
+contest_items_received: 0 (first review)
+security_applicability: not_applicable (test strategy section 1.2 phase 4 row; the phase diff holds 6 paths, all under measure/, and 0 under dashboard)
+log_holds: labels, counts, hashes, lesson numbers, step names, item numbers and paths only (no node id, no lesson text, no Thai)
+
+## Verdict
+
+verdict: pass
+blocking_findings_found: 0
+blocking_findings_open: 0
+blocking_found_by_lesson: 11: 0, 12: 0, 13: 0, 14: 0
+blocking_open_by_lesson: 11: 0, 12: 0, 13: 0, 14: 0
+look_blocking_found_by_lesson: 11: 0, 12: 0, 13: 0, 14: 0
+nonblocking_findings: 15 (N22 to N36, listed in review-content-p4.json)
+retry_recommendation: none
+cause_of_blocking_findings: not applicable (no blocking finding)
+changed_pages: none (first review, no fix round ran)
+pages_read: 44
+
+## What this role read
+
+packages_read: 4 (m11 to m14, outside the repository) and all 14 for the cross-lesson scans
+release_rows_read: 4 (the row of each indicator; the release folder was read only)
+topic_rows_read: 4 (outside the repository)
+lesson_logs_read: 4 (labels only, then every label was checked again)
+pdfs_read: 4
+page_images_viewed: 44 (110 dpi, every page) and 4 crops at 300 dpi (lesson 13 page 3 twice, lesson 14 pages 2 and 3)
+rules_used: the 11 blocking rules and the 5 note rules of measure/archive/science_p3_look_20261205/look-check-rules.md
+
+## Content checks
+
+indicator_matches_order_file_line: yes for 4 of 4
+meta_grade_and_lesson_grade: 4 and 4 for 4 of 4
+meta_book: the P4 book value for 4 of 4
+tags_indicator_on_steps: 12 of 12 for 4 of 4
+tags_standard_on_step: 12 only, for 4 of 4
+process_tags: 0 (the release links no process node to these 4 indicators)
+tags_outside_snapshot: 0
+approval_status: draft in every part for 4 of 4
+content_inside_row: yes for 4 of 4 (notes N27 and N30 list a range gap in lesson 11 and a coverage gap in lessons 13 and 14)
+lesson_11_numbers: 2 steps in every item; every division is exact; check items 1 and 6 stay below 100,000 (note N27)
+lesson_12_items: small whole numbers and zero; every open item has one two-step question
+lesson_13_denominators: every pair has one denominator that is a multiple of the other (stated, practice, check, challenge, game cards)
+lesson_14_denominators: the same, for all items and all 15 pairs of the 6 game cards
+graded_answers_per_lesson: 27 (try-together 3, practice 10, problem 1, explain 1, check 6, challenge 3, language 3)
+graded_answers_recomputed_right: 108 of 108 (92 by script, 16 explain and language model answers by hand)
+scripted_item_comparisons: 72 pass, 0 fail (36 integer items of lessons 11 and 12, 36 fraction items of lessons 13 and 14 with exact fractions)
+written_operation_statements: 106 pass, 2 false by design (lesson 13 challenge item 2 and lesson 14 challenge item 1)
+answers_in_lowest_terms: yes (the intermediate forms in lesson 13 challenge item 2 hold the common denominator by design)
+clue_items_with_one_answer: all challenge items (lesson 11 items 1 to 3, lesson 12 items 1 to 3, lesson 13 items 1 and 3, lesson 14 items 2 and 3; exhaustive or by the inverse operation)
+wrong_by_design_statement_lesson_14: challenge item 1; the item asks for the step the pupil forgets, so it implies the error; one reference; see note N29
+check_items_with_one_right_option: 24 of 24 (numeric items by script, logic items by hand)
+sentences_over_12_words: 0 (own scan, a decimal point never ends a sentence; longest sentence 12 words)
+imperatives_over_10_words_in_printed_fields: 0
+options_over_6_words: 0
+picture_brief_and_caption_sentences_over_12_words: 0
+learn_paragraph_words: 36 to 51 (limit 35 to 60)
+th_hint_words_out_of_range: 0 (3 to 8 words)
+printed_hints_with_an_answer_number: 0 (note N23 lists 2 hints that name an operation or a method)
+thai_chars_in_packages: 0
+non_ascii_bytes_in_packages: 0
+passive_voice_in_printed_fields: 2 true passives in lesson 13 and 1 passive infinitive in lesson 11 (note N25; not in the F26 blocking set)
+no_answer_printed_in_lesson_text: yes for the results of the same problem in steps 3 (worked example and paragraphs); note N26 rules on 8 fraction answers of lesson 13 that equal an operand elsewhere
+no_practice_item_repeats_the_worked_example: yes (number set scan of every item against the worked example and the 4 paragraphs: no item repeats one)
+no_boundary_item_on_a_round_limit: yes (no item stands on 100,000)
+no_repeated_heading_or_closing_sentence_from_an_earlier_lesson: yes for titles (duplicate_titles 0), headings and Learn closing sentences; notes N31 and N19 list short stock sentences and one repeated check item
+draw_show_or_shade_items: 0 (the verb show means write in lessons 11 and 12; the verb draw in lesson 14 game rule 2 takes a card from named cards; no draw and no shade item exists, so no object set is needed)
+n20_follow_up: lesson 11 does not repeat the story types and number sizes of lesson 10
+
+## Audit scripts and checks (read-only, run again by this role, from dashboard/, over all 14 packages)
+
+language_audit: sentences_over_limit 0, imperatives_over_limit 0, choices_over_limit 0, exit 0
+duplicate_audit: duplicate_whole_values 0, duplicate_sentence_runs_4plus 0, duplicate_titles 0, fixed_frames_listed 4 (count 14 each), exit 0
+shape_audit: packages_found 14, hint_words_out_of_range 0, pictures_not_three 0, picture_slot_ids_not_unique 0, picture_file_keys 0, file_lesson_numbers_equal yes, expr_ascii_division 0, expr_letter_times 0, expr_hyphen_minus 0, expr_comma_decimal 0, expr_in_forbidden_field 0, exit 0
+script_sha256_equals_pin: yes for the three scripts (audit-scripts.log)
+package_check: lessons 11 to 14 each exit 0, steps 12, unknown_ids 0, thai_chars 0, fails 0, warns 4, result pass; slots 114 each
+indicator_order: lessons 1 to 14 ok, result pass
+release_verify: sha256 ok, ids ok, label_check ok, result ok
+package_sha256_equals_lesson_log: yes for 4 of 4
+pdf_sha256_equals_lesson_log: yes for 4 of 4
+pdf_pages_equal_lesson_log: yes for 4 of 4 (11 pages each)
+fixed_frames_by_step: warm-up step prompt, try-together step prompt, challenge step prompt, lesson-reflection prompt item 3 (each repeats in all 14 lessons by design)
+printable_slots: 93 in every lesson (114 slots less 21 answer reference slots)
+
+## Cross-lesson repeats (all 14 lessons)
+
+answer_letters_per_lesson_11_to_14: 2 of each letter in every lesson
+answer_letters_all_14_lessons: a 28, b 29, c 27 (84 items, balanced)
+answer_letter_sequences_equal: lessons 2 and 7, lessons 3 and 8, lessons 4 and 14 (note N31)
+check_item_repeated_across_lessons: lesson 12 item 1 and lesson 10 item 5 (same numbers, same answer, same answer letter; note N31)
+number_signature_scan: 2 pairs of items with 3 or more equal numbers across lessons, one of them a different task type
+sentences_in_two_or_more_lessons_with_digits_masked: 64 (7 fixed frames and headings in all 14 lessons; the rest are arithmetic phrases and game rule stock sentences, note N31)
+explain_frame_forms: the contrast frame of lessons 10 and 11 repeats (note N22)
+titles: 14 unique (duplicate_titles 0)
+spelling: British forms in lessons 6, 8 and 11, American forms in lessons 13 and 14 (note N32)
+picture_briefs_with_no_words_instruction: lessons 3, 4, 13 and 14 only (note N34)
+
+## Look check (one vision pass over every page)
+
+pdftoppm_dpi: 110 (and 300 for 4 crops)
+page_images_dir: ~/.cache/math-g4-look/lesson-11 to lesson-14 and ~/.cache/math-g4-look/hi (outside the repository)
+pages_by_lesson: 11, 11, 11, 11
+pages_listed_by_lesson: 11, 11, 11, 11
+blocking_look_findings: 0
+sign_print: lesson 11 ok on 4 pages, lesson 12 ok on 2 pages, lesson 13 ok on 5 pages, lesson 14 ok on 5 pages (every sign prints as its own glyph; counts equal between the package fields and the PDF text)
+number_print: lesson 11 ok on 10 pages (60 numbers with a comma print as typed and never split)
+fraction_print: lesson 13 ok on 10 pages, lesson 14 ok on 10 pages, 0 pages defect (bar spans the wider part, parts centered, mixed numbers on one baseline, no typed slash form)
+mixed_number_print: lesson 13 ok on 6 pages, lesson 14 ok on 7 pages
+slash_chars_in_pdf_text: 0 for 4 of 4
+u_fffd_in_pdf_text: 0 for 4 of 4
+line_starts_or_ends_with_a_sign: 0 for 4 of 4
+th_markers_equal_printable_slots: yes for 4 of 4 (93 each)
+body_font_size: 14pt (dashboard/lib/math/styles.ts, no product change since the phase base)
+write_space_height: 12 mm (rule 8 pass, rule 15 note)
+rule_9: not applicable
+rule_10: not applicable
+look_notes_open_by_lesson: 6, 6, 5, 6
+look_files: look-check-lesson-11.md to look-check-lesson-14.md
+rulings_on_the_known_renderer_flow (as in the Phase 2 and Phase 3 reviews, notes and not blocking findings): the step 2 heading alone at the foot of page 1 (lessons 12 and 14; not in lessons 11 and 13); check items that break after option A (lessons 13 and 14, items 3 and 6, rule 5 holds); the stray end rule at the top of page 6 (lesson 11); the step label split across a line on page 3 (lesson 11); pages with white space on pages 6 and 10; fraction lines taller than plain lines
+page_6_and_10_white_space: lesson 11 page 6 about 26 percent and page 10 about 39 percent; lesson 12 page 10 about 52 percent
+
+## Non-blocking findings for measure/tech-debt.md
+
+N22 lessons 11 and 12 step 7: the evidence frame gives away the verdict or the structure (extends N10)
+N23 lesson 11: 2 Thai slot hints of graded items name an operation or a method (extends N11)
+N24 lessons 11 to 14: language model answers paraphrase the lesson text (extends N12)
+N25 lessons 11 to 14: phrasal verbs, fixed phrases and 3 passive constructions; the language audit cannot detect them (extends N15)
+N26 lesson 13: 8 fraction answers equal a fraction printed elsewhere in the lesson; ruled not blocking
+N27 lesson 11: check items 1 and 6 stay below 100,000; item 6 fits one of two plans
+N28 lessons 11, 13 and 14 step 9: sheet count, paper not named, no tie rule for the final score (extends N13 and N14)
+N29 lessons 12 to 14: open-form items; lesson 14 challenge item 1 has a second reading (extends N16)
+N30 lessons 13 and 14: no regrouping case and no sum above one whole; two sentences over-claim
+N31 cross-lesson: answer letter sequences, one repeated check item, stock sentences with digits masked (extends N19)
+N32 lessons 6, 8, 11, 13 and 14: British and American spelling mix
+N33 lesson 11 step 5 item 9: an item with no second step
+N34 lessons 11 and 12: picture briefs that ask for text in the picture; no-words instruction not in every brief
+N35 lesson 14: key word unit says measure, a model answer says count
+N36 lessons 11 to 14: page flow notes of the frozen renderer (same class as N9 and N18)
+
+## Gate rows run by this role
+
+review_result_lint: pass on review-content-p4.json (found 0 equals 0 first-pass rows, open 0 equals 0 rows without fixed, 0 follow-up rows, 0 rows to check for id, cause and status)
+review_result_lint_controls: a result where a fix round set found to 0 fails (message: found differs from the first-pass row count); a result with a first-pass row deleted fails; a result whose open differs from the row count fails (open differs from the rows without fixed); the good sample passes; the real Phase 3 result passes
+look_file_lint: pass on look-check-lesson-11.md to look-check-lesson-14.md (pages equal pages_listed and equal the lesson log pages, 11 table rows each, rule 9 not applicable, 0 blocking rows, blocking_open 0, lessons 13 and 14 hold fraction_print labels)
+look_file_lint_controls: one page row removed fails (row count differs from pages_listed); a rule 9 line that reads pass fails; a blocking row with no cause fails; a fraction lesson with no fraction_print label fails; each fails with its own message; the real Phase 2 lesson 4 file is the good sample and passes; the real Phase 3 lesson 6 file passes
+lint_form: inline scripts (the write tool denied the scratch folders, so no script file was saved); they follow the gate rows of the plan and read the files named above. The shell of this role denied scripts that held the greater-than sign, so the scripts use the less-than forms
+
+## Guards before the commit
+
+log_copy_scan: packages_found 14, log_copy_files_scanned 6, log_copy_hits 0, log_copy_whole_hits 0, log_copy_oneword_field_hits 0 (a first run found 1 run hit and 5 whole hits: 3 findings held wording of the lessons and 12 table cells held a bare step number; the text was rewritten and the scan ran again)
+node_ids_loaded: 84
+real_id_hits: 0 (git grep --no-index -F -f over the 6 paths, exit 1)
+head_check_before_last_write: git rev-parse HEAD equals role_base_sha (a232d9642e9c9adfc1234a9241cf0d76180d3f55)
+staging_blocked: yes (this role does not stage files and does not commit; git add is denied to it). The 6 files stay untracked. The orchestrator commits them through the fix-round role
+guard_form: working tree form, git grep --no-index over the 6 explicit paths (the --cached form needs staged files)
+thai_grep_exit: 1 with no output (control on the primary template prints a count of 1)
+release_leak_clause_1_exit: 1 with no output (controls print 6, 1 and 2 on the archived P3 lesson 1 spec)
+release_leak_patterns_a_b_c_exit: 1, 1, 1 with no output
+staged_paths: 0 (git diff --cached --name-only prints nothing)
+files_written: measure/runs/math_p4_book1_20261213/look-check-lesson-11.md, look-check-lesson-12.md, look-check-lesson-13.md, look-check-lesson-14.md, review-content-p4.json, review-content-p4.log (all untracked)
+files_not_touched: every package, PDF, product file, test, script, plan and memory file
+no_push_of_real_data: yes
+facts_changed: none (no price, date, status, number or name moved)
+
+MEASURE_AGENT_RESULT
+run_id: 11224
+role: review-b
+status: pass
+track: math_p4_book1_20261213
+phase: Phase 4: Lessons 11 to 14
+commits: none (audit-only role; no git add and no commit; the 6 files stay untracked)
+tests_run: LANGUAGE_AUDIT, DUPLICATE_AUDIT and SHAPE_AUDIT over 14 packages exit 0 with every label 0; PACKAGE_CHECK m11 to m14 exit 0 with 0 fails and 4 fixed warns; INDICATOR_ORDER 14 of 14 ok; RELEASE_VERIFY ok; own recomputation of 108 graded answers all right (72 scripted comparisons and 106 written statements pass); 44 page images viewed; REVIEW_RESULT_LINT pass and LOOK_FILE_LINT pass with controls; LOG_COPY_SCAN 0 hits; THAI_GREP, RELEASE_LEAK_CHECK and the real node id check exit 1 with no output
+files: measure/runs/math_p4_book1_20261213/look-check-lesson-11.md, look-check-lesson-12.md, look-check-lesson-13.md, look-check-lesson-14.md, review-content-p4.json, review-content-p4.log
+plan_updates: none (audit-only role)
+known_failures: none (blocking_findings_found 0, blocking_findings_open 0); 15 non-blocking findings N22 to N36 stay for measure/tech-debt.md
+handoff: The orchestrator commits the 6 untracked files and marks the review task done. The content review fix round runs with blocking_found 0 and no package change. The orchestrator moves N22 to N36 to the memory task for measure/tech-debt.md
+END_MEASURE_AGENT_RESULT
