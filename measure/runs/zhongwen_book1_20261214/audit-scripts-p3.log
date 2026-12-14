@@ -1,0 +1,172 @@
+route: deepseek/deepseek-flash#high
+run_id: 11275
+role: green
+round: none
+
+track: zhongwen_book1_20261214
+task: The Zhongwen audit scripts, part 3: the gate tools
+role_base_sha: 4ff0eaa748f528bbec59ff1e1aa2efde07635613
+phase_base_sha: b75a0ec05292fa07df9387bea7f9a79dcf5b9326
+source_sha256: guards.py 7b0e3c978a69801536c31dc62e22215b215c0e70f793d163f1c8fd1e6de5d456
+script_sha256: guards.py fd4c435680efaf2a0fd6c1530371b09403f5ca2729e4f62111a89e2695661618
+script_sha256: red_proof.py 974497100eb64a7328856ccfa87091db18c07df2fb2fb5808ef756ce349eb497
+script_sha256: baseline_compare.py 82e81479413462610755be016fe6ffb8c1d34d3834edd49aa418eb7560767214
+script_sha256: visible_cells.py 96c4689aa7693b5993dcf97978940cfb64c79053628df9306891b0b2f8b0ca09
+script_sha256: cell_compare.py 3f733ad6f545ccd4c2e8caa17e8cdd053340aa8d01e0fa376969300ecb376901
+script_sha256: print_labels.py ace8d7d97795b0b977f1b8ac103b12bedc1347132d36073ddfe45a0ebc552595
+script_sha256: probe_fixture.py cc467dd30a32b83f0d0112460941d9b01f6173a9ab81078a09ef5b84b064faa0
+script_sha256: make_controls_p3.py 4e449a52f5c52cb665a78a4dce08906fde808ef36b9bb176cdd26ddd6ca29b87
+script_sha256: run_controls_p3.py 12edd65a6d0c8ea6749e8b3b6e142e0ce2736301e976e08049199093a5a81f67
+part1_pin_before: language_audit.py afb626073454540cf0a1aad67ec2fbf2db05d71fc99f0bef61635c7aef263efc
+part1_pin_before: duplicate_audit.py 09afd341d55bd4faaa29af51d176f8c34d01c1d5addf2e2f214aa8f985ba25af
+part1_pin_before: shape_audit.py d97f92182871e0fa861dbca8a74e78c486d684f87f4195afb3e8557d22e82f67
+part1_pin_before: log_copy_scan.py 43ba75876283fe4909baa3773ee16ed2cfc48b8c967d938987c80c0183a44136
+part1_pin_before: make_controls.py a22818b6635f77a7b6a23bd85bdf56511281d040d40b0fc44da123d24f1c1dda
+part1_pin_before: run_controls.py cec981ed5425659deb223aa37aaba573451a71cffd84431d15aa9e982d01284d
+part1_pin_before: always_pass.py 26ba491db826e98b4c5b89e6782e58add7b2362ab9578afc12780a1e6559a3e9
+part1_pin_before: always_fail.py 8a1cae1c4979f2bb2cce5c16268112f197c46bea8aec746f7a743ff7500fe492
+part1_pin_after: language_audit.py afb626073454540cf0a1aad67ec2fbf2db05d71fc99f0bef61635c7aef263efc
+part1_pin_after: duplicate_audit.py 09afd341d55bd4faaa29af51d176f8c34d01c1d5addf2e2f214aa8f985ba25af
+part1_pin_after: shape_audit.py d97f92182871e0fa861dbca8a74e78c486d684f87f4195afb3e8557d22e82f67
+part1_pin_after: log_copy_scan.py 43ba75876283fe4909baa3773ee16ed2cfc48b8c967d938987c80c0183a44136
+part1_pin_after: make_controls.py a22818b6635f77a7b6a23bd85bdf56511281d040d40b0fc44da123d24f1c1dda
+part1_pin_after: run_controls.py cec981ed5425659deb223aa37aaba573451a71cffd84431d15aa9e982d01284d
+part1_pin_after: always_pass.py 26ba491db826e98b4c5b89e6782e58add7b2362ab9578afc12780a1e6559a3e9
+part1_pins_unchanged: yes
+part2_pin_before: script_audit.py 0c5993f12d4d72e3235095a6f221f27244222e3df62aa1427172cf12722c6ee8
+part2_pin_before: token_fill.py d04c626142b0f40ec223c4df04f9ba6aef86854391d455f2d09e491cfe09a303
+part2_pin_before: order.py 36b02b81d23cc21fdb4b92e81038a4607e3377876e7765da93bbe8f7ba3de86c
+part2_pin_before: leak_scan.py 5f8747541fc6529d2434c9edb16497cd2385c38354c574c0c9318bcdf596eed9
+part2_pin_before: memory_limit.py 918e15b6d8bcab8e069662c4b2179dc2ec5d33c869f36e9d360b578f88f6142e
+part2_pin_before: dated_check.py a1c4e2cb416a1939eee67b1ae1782cce536b00fdbdb2bbb1e54e8a62e269e46a
+part2_pin_before: lint_records.py 9d2a39c60696865dcb9af71677daf3f29735122b961091dc9cf0c824bf1f0259
+part2_pin_before: make_controls_p2.py ada38b3a47448638794a4a507ffdf2e3bf22c57a4e1ecc5224696e16dacd0ffc
+part2_pin_before: run_controls_p2.py 334fc7f22d3c7e19fa367913b2ed131adf39a8709da9dcf40094bfbe802680b7
+part2_pin_before: precommit_p2.py c272b99a1a87483aed5e17169ccec713926d9793009aa7388752187389fccaa8
+part2_pin_after: script_audit.py 0c5993f12d4d72e3235095a6f221f27244222e3df62aa1427172cf12722c6ee8
+part2_pin_after: token_fill.py d04c626142b0f40ec223c4df04f9ba6aef86854391d455f2d09e491cfe09a303
+part2_pin_after: order.py 36b02b81d23cc21fdb4b92e81038a4607e3377876e7765da93bbe8f7ba3de86c
+part2_pin_after: leak_scan.py 5f8747541fc6529d2434c9edb16497cd2385c38354c574c0c9318bcdf596eed9
+part2_pin_after: memory_limit.py 918e15b6d8bcab8e069662c4b2179dc2ec5d33c869f36e9d360b578f88f6142e
+part2_pin_after: dated_check.py a1c4e2cb416a1939eee67b1ae1782cce536b00fdbdb2bbb1e54e8a62e269e46a
+part2_pin_after: lint_records.py 9d2a39c60696865dcb9af71677daf3f29735122b961091dc9cf0c824bf1f0259
+part2_pin_after: make_controls_p2.py ada38b3a47448638794a4d507ffdf2e3bf22c57a4e1ecc5224696e16dacd0ffc
+part2_pin_after: run_controls_p2.py 334fc7f22d3c7e19fa367913b2ed131adf39a8709da9dcf40094bfbe802680b7
+part2_pin_after: precommit_p2.py c272b99a1a87483aed5e17169ccec713926d9793009aa7388752187389fccaa8
+part2_pins_unchanged: yes
+math_audit_tree_files_before: 181
+math_audit_tree_sha256_before: bb2987221d6dbf6343a7e772bd22f29cae0adbe61a113a01c7f6d98d7cac5177
+math_audit_tree_files_after: 181
+math_audit_tree_sha256_after: bb2987221d6dbf6343a7e772bd22f29cae0adbe61a113a01c7f6d98d7cac5177
+math_audit_tree_unchanged: yes
+guards_selftest_scenarios_run: 45
+guards_selftest: 45 of 45
+guards_selftest_result: pass
+controls_registry_total: 216
+controls_run: 216
+controls_ok: 216
+controls_mismatch: 0
+task_controls_added: 99
+task_controls_run: 99
+task_controls_ok: 99
+control_cases_run: 304
+control_cases_ok: 304
+control_cases_mismatch: 0
+good_runs: 363
+good_failures: 0
+rejecting_controls: 152
+passing_controls: 64
+stub_pass_tripped: 152
+stub_pass_wrong: 0
+stub_fail_tripped: 64
+stub_fail_wrong: 0
+stub_pass_caught: yes
+stub_fail_caught: yes
+mutant_MS1_exit: 0
+mutant_MS1_detected: yes
+mutant_MS2_exit: 1
+mutant_MS2_detected: yes
+mutant_MS3_exit: 0
+mutant_MS3_detected: yes
+mutant_MS4_exit: 1
+mutant_MS4_detected: yes
+mutant_MS5_exit: 0
+mutant_MS5_detected: yes
+mutant_MS6_exit: 0
+mutant_MS6_detected: yes
+mutant_MS7_exit: 0
+mutant_MS7_detected: yes
+mutant_MS8_exit: 0
+mutant_MS8_detected: yes
+mutant_MS9_exit: 0
+mutant_MS9_detected: yes
+mutant_MS10_exit: 0
+mutant_MS10_detected: yes
+mutant_MS11_exit: 0
+mutant_MS11_detected: yes
+mutant_MS12_exit: 0
+mutant_MS12_detected: yes
+mutant_MS13_exit: 2
+mutant_MS13_detected: yes
+mutant_MS14_exit: 0
+mutant_MS14_detected: yes
+mutant_MS15_exit: 0
+mutant_MS15_detected: yes
+mutant_MS16_exit: 1
+mutant_MS16_detected: yes
+mutant_MS17_exit: 0
+mutant_MS17_detected: yes
+mutant_MS18_exit: 0
+mutant_MS18_detected: yes
+mutant_MS19_exit: 0
+mutant_MS19_detected: yes
+mutant_MS20_exit: 0
+mutant_MS20_detected: yes
+mutants_total: 20
+mutants_detected: 20
+synthetic_pdf_tools: present
+synthetic_pdf_pdfinfo_exit: 0
+synthetic_pdf_pdffonts_exit: 0
+synthetic_pdf_pdftotext_exit: 0
+synthetic_pdf_bbox_exit: 0
+synthetic_pdf_pages: 1
+synthetic_pdf_size_within_2pt: yes
+synthetic_pdf_title_ok: yes
+synthetic_pdf_text_chars: 18
+sentinel_count: 0
+hanzi_output_count: 0
+pinyin_output_count: 0
+node_id_output_count: 0
+thai_output_count: 0
+controls_checker_clean: yes
+log_thai_code_points: 0
+log_cjk_ideographs: 0
+thai_grep_cached: exit 1, output lines 0
+release_leak_cached: exit 1, output lines 0
+log_copy_scan: not_applicable (no package)
+real_ids: not_run (non-Claude route)
+
+MEASURE_AGENT_RESULT
+role: measure-green
+status: complete
+track: zhongwen_book1_20261214
+phase: Phase 1: Audit scripts, snapshot pin, word order, font probe and the three rounds
+task: The Zhongwen audit scripts, part 3: the gate tools
+run_id: 11275
+route: deepseek/deepseek-flash#high
+role_base_sha: 4ff0eaa748f528bbec59ff1e1aa2efde07635613
+phase_base_sha: b75a0ec05292fa07df9387bea7f9a79dcf5b9326
+guards_selftest: 45 of 45
+controls_registry_total: 216
+controls_run: 216
+control_cases_run: 304
+control_cases_ok: 304
+stub_pass_wrong: 0
+stub_fail_wrong: 0
+part1_pins_unchanged: yes
+part2_pins_unchanged: yes
+math_audit_tree_unchanged: yes
+sentinel_count: 0
+controls_checker_clean: yes
+handoff: The seven gate scripts and the part 3 generator and runner live in ~/.cache/zhongwen-b1-audit/ outside the repository; controls are in ~/.cache/zhongwen-b1-audit/controls/11275/; every script of the card exists and is pinned in this log; no push was made; commit 1 is this log and commit 2 updates plan.md only; the next task is the internal folder, the snapshot pin and the real-list controls, which needs a Claude route (the orchestrator holds it until a Claude route is available), flipped to [~].
+END_MEASURE_AGENT_RESULT
