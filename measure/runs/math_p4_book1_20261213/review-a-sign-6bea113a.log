@@ -1,0 +1,117 @@
+run_id: 11127
+route: openai/gpt-6.3-astra#high
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: 6bea113a513e458d5f1559c60680e36b68e67688
+audited_head_sha: 6bea113a513e458d5f1559c60680e36b68e67688
+HEAD_at_start: 6bea113a513e458d5f1559c60680e36b68e67688
+duel: d-11127 side a
+task: P1-D9
+round: 3
+verdict: pass
+blocking: 0
+nonblocking: 6
+F51: nonblocking Major dashboard/__tests__/math-print-signs.test.ts:106-133 grid_direct_text_blind_spot
+F52: nonblocking Nit plan.md:47 LOOK_CONTRACT_GUARD net_subset
+F53: nonblocking Nit ~/.cache/math-g4-audit/guards.py:56-66 SCIENCE_FREEZE_GUARD schema_path
+F54: nonblocking Nit ~/.cache/math-g4-audit/guards.py:503-565 K2-K9_mapping
+F55: nonblocking Nit spec.md:178-188 leading_zero_whole default_preserve_digits
+F56: nonblocking Nit green-sign.log:744-755 result_block_format
+late_finding_route: F51 F56 tech-debt; F52-F55 Phase 1 verification
+wrong_result_exception: none
+prior_F1_F4_F21_F23_F31_F32_F33_F34_F35_F36_F37: resolved
+prior_F2_F3_F5_F22_F27_F28_F38_F39_F40: F52-F54
+prior_F6_F7_F24_F25_F26: outside_repeat except S8 resolved
+
+phase_plan_log_commits: 9/9
+product_commits: 19
+record_commits: 19
+record_lines: grade_red 5 grade_green 1 sign_red 7 sign_green 2 sign_repeat_red 2 sign_repeat_green 2
+recorded_paths_equal_actual: 19/19
+recorded_commits_with_extra_paths: 0
+schema_commits_checked: 1
+schema_grade_commit: 60c91eedc298f76491dff80e756a7034b7da1c28
+schema_math_hunk_deleted: 1
+schema_math_hunk_added: 1
+schema_rest_changed: 0
+schema_science_changed: 0
+dashboard_paths: 5
+non_measure_non_dashboard_paths: 0
+templates_diff_lines: 0
+partial_changed_restored: 11133d3f 08537515
+partial_base_head_sha256: 02eea82ab851b1c3b35c96c08dcdb682cf13acc8c529e8e4cec7dca7f94bc936
+wrapper_primary_science_fixture_changes: 0
+SCHEMA_DIFF_GUARD: pass
+EXCEPTION_GUARD: pass
+missing_record_control: fail_expected unrecorded 19
+SHARED_PRINT_GUARD: pass
+LOOK_CONTRACT_GUARD: net_expected 5/5; literal_union 5/6; plan_paths 4/5
+SCIENCE_FREEZE_GUARD: script fail 1; plan pass 0
+guards_repo_exit: 1
+guards_script_sha256: 7b0e3c978a69801536c31dc62e22215b215c0e70f793d163f1c8fd1e6de5d456
+K1_K22_existing_scratch_read_only_replay: 22/22 script outcomes
+K4_strategy_schema_rest_change_control: absent
+
+sign_test_sha256: 2e0cb8fb1f1b7d5cb8dccb113dbc10c08c9070c57cfe0cdfc5a38f730fa650ef
+grade_red_mutants_out: MG1-MG15 15/15
+sign_red_results_all_json: MS1-MS38 38/38 named failures 60/60
+red_repeat2_head_json: failed 165 passed 468
+red_repeat2_ref_json: passed 633
+S8_source_paths: 70 unique 70
+S8_MS36_MS37_failures: 6 6
+grade3_body_base_head_sha256_without_style: a886e7ca323aaddf9e7ee36d8b3d61ead0db5561ebf606c131b012f83627436e
+grades_1_2_3_5_6_body_equal_without_style: 5/5
+S20_grid_assertion_replay: clean 96/96; extra_digit_inside_numerator_rejected 96/96; extra_digit_directly_inside_fraction_rejected 0/96
+vitest_narrow: exit 0 files 2 tests 658 failed 0
+SIGN_TEST_COMMAND: exit 0 files 3 tests 649 failed 0
+scoped_eslint: exit 0 files 5
+PROJECT_TESTS_source: green-sign.log:604-613 not_rerun
+full_run_sha: efd8b39080b93e379282bacc51516c2977549461
+full_run_recorded: exit 0 files 291 tests 5803 failed 0
+full_run_totals: 5145 + 25 + 633 = 5803
+dashboard_files_changed_since_full_run: 0
+
+probe_method: MathLessonSchema renderMathLesson JSDOM synthetic
+grades: 4 3 5 6
+field_kinds: V1-V21
+shapes: 46
+field_cells: 3864
+grade4_converted: signed_fraction signed_mixed parens colon start end pair_space pair_and unit_spaced NBSP two_part_date zero_denominator percent long_digits period comma semicolon HTML_specials leading_zero grouped
+grade4_typed: negative_integer slash_chain decimal_part comma_digit malformed_group ASCII_glued_unit spaced_slash
+long_part_digits: 12000
+wrong_conversion_counts: 0
+digit_comma_changes: 0
+grade4_mixed_separator_normalized: NBSP 21 double_space 21
+answer_sentinels_per_render: 17
+answer_leaks: 0
+slot_checks: 3864
+injected_elements: 0
+global_helper_partial_changes: 0
+helper_cross_product: complete 18720/18720 typed 1440/1440
+repo_graph: stale source_fallback
+repo_graph_checkpoint: no-report-warranted stale_local_index
+handoff_thai_count: not_run non-Claude
+real_id_scan: not_run non-Claude
+real_LOG_COPY_SCAN: not_run Claude_only
+synthetic_LOG_COPY_SCAN: controls/scan-pkgs packages 2 files 2 hits 0 whole_hits 0 oneword_hits 0
+THAI_GREP_current_index: exit 1 output_bytes 0
+RELEASE_LEAK_CHECK_current_index: exits 1,1,1,1 output_bytes 0
+THAI_GREP_artifacts_no_index: exit 1 output_bytes 0
+RELEASE_LEAK_CHECK_artifacts_no_index: exits 1,1,1,1 output_bytes 0
+track_files: 21
+tracked_content_paths: 0
+staged_artifacts: 0
+commit_push: not_run audit_only
+
+MEASURE_AGENT_RESULT
+run_id: 11127
+role: review-a
+status: pass
+track: math_p4_book1_20261213
+phase: Phase 1
+commits: none
+tests_run: Vitest 658/658 and 649/649; ESLint exit 0; synthetic cells 3864/3864; guards.py exit 1 only for F53
+files: measure/runs/math_p4_book1_20261213/review-a-sign-6bea113a.json measure/runs/math_p4_book1_20261213/review-a-sign-6bea113a.log
+plan_updates: none
+known_failures: F51-F56 nonblocking; no product blocker
+handoff: Orchestrator records F51 and F56 as debt, verifies F52-F55, and handles staging, cached checks, commit and push. Claude runs the PDF recheck.
+END_MEASURE_AGENT_RESULT

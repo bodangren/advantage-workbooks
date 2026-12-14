@@ -1,0 +1,94 @@
+review_round: 3
+route: openai/gpt-6.2-sol#high
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: 6bea113a513e458d5f1559c60680e36b68e67688
+audited_head_sha: 6bea113a513e458d5f1559c60680e36b68e67688
+head_matches_at_entry: yes
+dashboard_net_paths: 5
+frozen_blobs_and_trees_equal: 6
+record_lines: 19
+record_role_counts: 5,1,7,2,2,2
+record_path_mismatches: 0
+sign_red_test_sha256: 2e0cb8fb1f1b7d5cb8dccb113dbc10c08c9070c57cfe0cdfc5a38f730fa650ef
+schema_grade_hunk_added: 1
+schema_grade_hunk_deleted: 1
+SCHEMA_DIFF_GUARD: pass
+EXCEPTION_GUARD: pass
+SHARED_PRINT_GUARD: pass
+LOOK_CONTRACT_GUARD_spec_subset: pass
+look_paths_net_without_schema: 4
+look_paths_union_without_schema: 5
+SCIENCE_FREEZE_GUARD_script: fail_known_schema_path
+SCIENCE_FREEZE_GUARD_plan_form: pass
+guard_repo_exit: 1
+guard_script_controls_reported: 22/22
+guard_strategy_mapping: F69
+missing_record_control_unrecorded_commits: 19
+empty_look_expected_control_changed_paths: 5
+narrow_vitest_passed: 658
+SIGN_TEST_COMMAND_passed: 649
+tsc_exit: 0
+scoped_lint_exit: 0
+full_run_log_sha: efd8b39080b93e379282bacc51516c2977549461
+full_run_log_exit: 0
+full_run_log_files: 291
+full_run_log_tests: 5803
+dashboard_paths_changed_since_full_run: 0
+full_run_independent_rerun: no
+red_reference_rows_passed: 633
+mutant_ids_with_failing_receipts: 38
+mutant_negative_subruns: 60
+s8_spans_compared: 350
+s8_position_swap_controls_rejected: 5
+s8_unmarked_substitution_controls_rejected: 5
+grade3_body_sha256: a886e7ca323aaddf9e7ee36d8b3d61ead0db5561ebf606c131b012f83627436e
+grade4_v1_probe_shapes: 58
+grade4_probe_case_field_cells: 399
+grade3_5_6_unchanged_probe_shapes_per_grade: 58
+grade4_escaped_fields: 21
+answer_sentinels: 17
+answer_leaks: 0
+answer_markers: 0
+global_helper_changes: 0
+F61_fullwidth_digit_left_outside_count: 21
+F61_fullwidth_digit_right_outside_count: 21
+F62_exponent_plus_split_count: 21
+F62_exponent_minus_split_count: 21
+F63_fraction_after_nonnumeric_comma_unconverted: 21
+F64_unicode_letter_left_converted: 21
+F64_unicode_letter_right_converted: 21
+F65_nbsp_replaced: 21
+F65_narrow_nbsp_mixed_split: 21
+F66_slash_date_converted: 21
+F66_leading_zero_whole_converted: 21
+graph_state: stale_no_math_matches
+graph_checkpoint: no-report-warranted
+THAI_GREP_existing_index_exit: 1
+RELEASE_LEAK_CHECK_existing_index_exits: 1,1,1,1
+THAI_GREP_artifacts_no_index_exit: 1
+RELEASE_LEAK_CHECK_artifacts_no_index_exits: 1,1,1,1
+pattern_scan_output_bytes: 0
+thai_code_points_artifacts: 0
+synthetic_LOG_COPY_SCAN_files: 2
+synthetic_LOG_COPY_SCAN_hits: 0
+synthetic_LOG_COPY_SCAN_whole_hits: 0
+missing_package_copy_scan_control_exit: 2
+real_LOG_COPY_SCAN: not_applicable_no_package
+real_id_scan: not_run_non_Claude_route
+handoff_thai_count: not_run_non_Claude_route
+staged_artifacts: 0
+commit_push: not_run_audit_only
+
+MEASURE_AGENT_RESULT
+run_id: 11128
+role: review-a
+status: fail
+track: math_p4_book1_20261213
+phase: Phase 1
+commits: none
+tests_run: Vitest 658/658 and 649/649; TypeScript and scoped lint exit 0; guards.py repo exit 1 on the known Science path; synthetic boundary probes reproduce F61-F63
+files: measure/runs/math_p4_book1_20261213/review-a-duel-6bea113a.json measure/runs/math_p4_book1_20261213/review-a-duel-6bea113a.log
+plan_updates: none
+known_failures: F61-F63 blocking; F64-F71 non-blocking
+handoff: Green retry_implementation for F61-F63, subject to the orchestrator round limit; orchestrator routes F64-F71 and stages the two audit files
+END_MEASURE_AGENT_RESULT

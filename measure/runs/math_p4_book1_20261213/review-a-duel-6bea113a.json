@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "run_id": 11128,
+  "role": "review-a",
+  "route": "openai/gpt-6.2-sol#high",
+  "track": "math_p4_book1_20261213",
+  "phase": "Phase 1",
+  "phase_base_sha": "945fdf93d4c065ce144ebee21ba62298a43b5679",
+  "role_base_sha": "6bea113a513e458d5f1559c60680e36b68e67688",
+  "audited_head_sha": "6bea113a513e458d5f1559c60680e36b68e67688",
+  "status": "fail",
+  "summary": "The narrow tests and current review guards pass. Three numeric boundary defects remain in the grade 4 renderer.",
+  "blocking_findings": [
+    "F61 [Blocker] review-a: dashboard/lib/math/render.ts:23-29 mixed_script_digit_split. A fullwidth digit contiguous with an ASCII digit falls outside the fraction. The pupil sees one digit in the fraction where the input has two. Both directions reproduce in 21 of 21 field kinds.",
+    "F62 [Blocker] review-a: dashboard/lib/math/render.ts:25-39 signed_exponent_split. An ASCII number with a signed exponent before a slash must not convert in part. The renderer leaves the mantissa and exponent sign outside and stacks only the exponent digit over the denominator. Both exponent signs reproduce in 21 of 21 field kinds.",
+    "F63 [Blocker] review-a: dashboard/lib/math/render.ts:25-26 fraction_after_nonnumeric_comma. With a letter before the comma, the comma cannot group digits. The renderer still rejects the next fraction. The pupil sees an unstacked slash in 21 of 21 field kinds."
+  ],
+  "nonblocking_findings": [
+    "F64 [Nit] review-a: dashboard/lib/math/render.ts:25-29 unicode_letter_boundary. An accented letter before the numerator or a micro sign after the denominator permits conversion. The same glued token with an ASCII letter stays typed.",
+    "F65 [Nit] review-a: dashboard/lib/math/render.ts:38,67 mixed_space_variants. U+00A0 and repeated spaces become one U+0020. U+202F leaves the whole part outside the mixed element. The digits stay intact.",
+    "F66 [Nit] review-a: dashboard/lib/math/render.ts:23-39 unspecified_lexical_forms. The renderer stacks a two-part slash date and a zero denominator. It also stacks a leading-zero numerator and accepts a leading-zero whole part. The spec gives no separate date or zero rule. Use an unambiguous date in lesson text and keep the leading-zero point open for Phase 1 verification.",
+    "F67 [Nit] review-a: measure/tracks/math_p4_book1_20261213/plan.md:47 look_guard_subset. The Math product list has 4 net paths and 5 recorded paths. The recorded partial restoration explains the difference. Align the plan with the subset rule in spec.md:286 at Phase 1 verification.",
+    "F68 [Nit] review-a: ~/.cache/math-g4-audit/guards.py:56-66 science_schema_false_positive. The script counts the grade Green schema change as a Science change. The plan path list has zero Science changes. Keep the Science block check in SCHEMA_DIFF_GUARD.",
+    "F69 [Nit] review-a: ~/.cache/math-g4-audit/guards.py:503-565 control_mapping_drift. The 22 of 22 claim covers the script scenarios. Script K4 checks styles rather than the schema remainder. Reconcile K2-K9 at Phase 1 verification.",
+    "F70 [Nit] review-a: dashboard/__tests__/math-print-signs.test.ts:241-276,400-422,449-465 inherited_assertion_gaps. S1-S4 omit required literals or exact output checks. S9-S10 sample one slot and one answer. S11 does not force grade 4. The CSS checks accept declarations that do not prove the computed layout.",
+    "F71 [Nit] review-a: measure/tracks/math_p4_book1_20261213/plan.md:39 sign_wiring_stale. The row describes a registered helper and an edited partial. The final code uses a grade-gated SafeString in the view and restores the partial."
+  ],
+  "evidence": [
+    "Git HEAD at entry: 6bea113a513e458d5f1559c60680e36b68e67688. The brief supplies no separate role base. The read-only review uses its verified entry HEAD.",
+    "Recorded commits: 19. Grade Red 5, grade Green 1, sign Red 7, sign Green 2, repeat Red 2, repeat Green 2. All actual path sets match the record and their permitted sets.",
+    "Five dashboard paths changed. Six frozen blobs or trees match, including the templates tree a8681093861b1769e28ca3257d598f16dc5c0963. The grade hunk adds 1 line and deletes 1 line. Both lines name grade.",
+    "Manual guards: SCHEMA_DIFF_GUARD, EXCEPTION_GUARD, SHARED_PRINT_GUARD, and the spec-form LOOK subset pass. Missing-record control fails with 19 unrecorded commits. Empty-expected control fails with 5 paths. Script repo exit 1 only on the known Science path.",
+    "Vitest: narrow 658/658 in 2 files; plan SIGN_TEST_COMMAND 649/649 in 3 files. TypeScript and scoped ESLint exit 0.",
+    "The full suite receipt reports exit 0, 291 files, and 5803 tests at efd8b39080b93e379282bacc51516c2977549461. No dashboard path changed from that SHA to the audited head. The count reconciles as 5422 plus 381. This role did not rerun the full suite.",
+    "F1 and F31-F35: grouped whole, numerator, denominator, mixed grouped denominator, both grouped parts, and typed grouped decimal round-trip without partial conversion.",
+    "F23 and F36: S8 compares 350 spans at 70 source positions across five grades. Five swaps and five unmarked substitutions fail. The grade 3 body equals the base and pins a886e7ca323aaddf9e7ee36d8b3d61ead0db5561ebf606c131b012f83627436e.",
+    "F4, F21 and F37: the historical 105/13/3 test split and the role counts agree with the recorded corrections. The historical count is 12 excluding both sign Green and grade Green.",
+    "Red receipt check: 633 passed in each reference. 38 mutant IDs have 60 failing sub-runs. MS19 fails S13, MS20 fails S10, and MS36-MS37 fail S8. The Red test file hash equals 2e0cb8fb1f1b7d5cb8dccb113dbc10c08c9070c57cfe0cdfc5a38f730fa650ef.",
+    "Grade 4 synthetic HTML probe: 58 shapes in V1; 399 case-field checks across V1-V21; 21 escape checks; 17 answer sentinels with no leaks or answer markers. The global helper list has zero changes.",
+    "Grade 4 controls: signed fraction, spaced minus, parentheses, colon, field edges, two fractions with space or conjunction, spaced unit, percent suffix, 4096-digit numerator, and final punctuation convert without losing a digit. Decimal parts, slash chains, and the joined ASCII unit stay typed. Each of grades 3, 5 and 6 has 58 unchanged shape checks.",
+    "Out-of-forms observations: compressed comma-separated fractions and a fraction after a point do not convert. The first form also triggers the comma-decimal shape rule. The second form can read as a leading-point decimal. A signed denominator stays typed.",
+    "Graph: the database is stale and has no Math symbol matches. Source caller check covers MathPackageSchema, the package checks, renderMathDocument, and the single-lesson PDF entry point. Build-graph checkpoint: no-report-warranted.",
+    "The audit role did not stage, commit, or push. Existing-index and direct artifact hygiene scans found no matches. The synthetic copy scan found no hits. Real-package, real-id, and PDF scans remain out of scope."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff 945fdf93d4c065ce144ebee21ba62298a43b5679..6bea113a513e458d5f1559c60680e36b68e67688 -- dashboard",
+    "git show --name-only --format= per recorded commit; git log --format=%H over dashboard; git rev-parse for frozen blobs and trees",
+    "cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts __tests__/math-lesson-grade.test.ts --maxWorkers=1",
+    "cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts __tests__/math-render.test.ts __tests__/math-look-title.test.ts --maxWorkers=1",
+    "heavy-run.sh -c 'CI=true npx tsc --noEmit --incremental false'; npx eslint --max-warnings 0 on the five dashboard paths",
+    "python3 -I ~/.cache/math-g4-audit/guards.py --repo; Python record and missing-record controls; read-only mutant receipt check",
+    "node -r tsx/cjs: parsed synthetic lessons, DOM token checks, S8 position controls, grade pin, answer exclusions, and the global helper list",
+    "repo-graph stats graph.db; repo-graph callers graph.db for MathLessonSchema, renderMathLesson, renderMathDocument and getMathStyles",
+    "git grep --cached and git grep --no-index hygiene scans; python3 -I ~/.cache/math-g4-audit/log_copy_scan.py with the synthetic scan-pkgs fixture"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/math-lesson-grade.test.ts",
+    "dashboard/__tests__/math-print-signs.test.ts",
+    "dashboard/lib/math/render.ts",
+    "dashboard/lib/math/styles.ts",
+    "dashboard/lib/workbook-schema.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The renderer at dashboard/lib/math/render.ts:23-39 splits two out-of-form number classes and misses a fraction after a comma."},
+    {"axis": "test_meaning", "score": 4, "evidence": "S8 checks 350 source spans and the 38 mutant IDs have failing receipts, but S9-S11 and SC2-SC5 miss edge cases."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "All 19 recorded commits match their permitted paths and the net dashboard diff contains only the five planned paths."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Vitest confirms both narrow command totals, but script K4 does not prove the control named in test-strategy.md:521."}
+  ]
+}
