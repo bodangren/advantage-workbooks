@@ -21,11 +21,12 @@ type Step = MathLesson['steps'][number];
 
 /**
  * The typed fraction and mixed-number forms of the grade 4 print. The first branch reads a mixed
- * number (`2 1/3`) and the second reads a fraction (`1/2`). A lookbehind and a lookahead keep a
- * decimal, a longer slash chain and a spaced slash out of the match.
+ * number (`2 1/3`, whole part plain or comma-grouped as `1,250 1/3`) and the second reads a
+ * fraction (`1/2`). A lookbehind and a lookahead keep a decimal, a longer slash chain and a
+ * spaced slash out of the match.
  */
 const MATH_TEXT_PATTERN =
-    /(?<![\d./])(\d+)[ \u00A0]+(\d+)\/(\d+)(?![\d/]|\.\d)|(?<![\d./])(\d+)\/(\d+)(?![\d/]|\.\d)/g;
+    /(?<![\d./])(\d{1,3}(?:,\d{3})+|\d+)[ \u00A0]+(\d+)\/(\d+)(?![\d/]|\.\d)|(?<![\d./])(\d+)\/(\d+)(?![\d/]|\.\d)/g;
 
 /**
  * Builds the fraction markup of one numerator and one denominator.
