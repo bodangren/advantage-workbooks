@@ -1,0 +1,2332 @@
+# Verification log: Phase 4 of the Math P4 Book 1 card (lessons 11 to 14, the memory, the review pass and the closeout)
+
+run_id: 11234
+route: claude-agent/sonnet#high
+track: math_p4_book1_20261213
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823]
+task: Measure - User Manual Verification 'Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout'
+role: green (verification, Route: Claude)
+role_base_sha: edc64b61ffb9483dc8ebdd48c7cf45f7e78999ed
+phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+date: 2026-12-14
+scratch_folders_used: ~/.cache/math-g4-trial/p4verify/ (outside the repository; removed copies listed in section E2)
+log_holds: labels, counts, hashes and paths only (no id, no lesson text, no Thai)
+
+## Summary labels (one canonical value each; the sections below hold the evidence)
+
+head_at_verification: edc64b61ffb9483dc8ebdd48c7cf45f7e78999ed
+selftest_k1_to_k22_pass: yes
+scenarios_ok_of_22: 22 of 22
+script_pins_equal_audit_log: yes
+dashboard_files_changed_since_full_run: 0
+full_run_sha: 8a72f9b7e4304951a7e1f7e286a91268d647cede
+tests_exit: 0
+tsc_exit: 0
+lint_list_equals_base: yes
+lint_new_problems: 0
+packages_found: 14
+file_set_complete: yes
+file_lesson_numbers_equal: yes
+indicator_order_result: pass
+indicator_order_lessons_ok: 14 of 14
+audit_hash_current_all_lessons: yes
+phase_2_blocking_findings_found: 0
+phase_2_blocking_findings_open: 0
+phase_3_blocking_findings_found: 0
+phase_3_blocking_findings_open: 0
+phase_4_blocking_findings_found: 0
+phase_4_blocking_findings_open: 0
+blocking_findings_found_card_total: 0
+blocking_findings_open_card_total: 0
+phase_2_fix_round_findings_fixed: none
+phase_3_fix_round_findings_fixed: none
+phase_4_fix_round_findings_fixed: none
+phase_e_openings: 0
+review_a_status: pass
+review_a_blocking_findings_found: 0
+review_a_blocking_findings_open: 0
+review_c_status: pass
+review_c_blocking_findings_found: 0
+review_c_blocking_findings_open: 0
+review_pass_commit: 79f115add0d1279551beb2bfc9c478ba39367527
+review_pass_nonblocking_total: 9
+look_file_lint: pass
+review_result_lint: pass
+topics_unique: yes
+thai_grep_result: pass
+handoff_thai_result: pass
+release_leak_result: pass
+real_id_hits: 0
+node_ids_in_pdf_text_total: 0
+guard_schema_result: pass
+guard_exception_result: pass
+guard_shared_result: pass
+look_contract_subset_result: pass
+science_freeze_gate_row_form_result: pass
+control_moved_line_verdict: ok
+control_renamed_file_verdict: ok
+control_removed_last_file_verdict: ok
+lessons_written: 14
+lessons_content_reviewed: 14
+card_pdf_pages_read: 154
+memory_lines_after_tech_debt: 50
+memory_lines_after_lessons_learned: 50
+package_tracked: 0
+pdf_tracked: 0
+slot_list_tracked: 0
+topic_list_tracked: 0
+no_push_of_real_data: yes
+publication_task: open
+
+## A to K. The verification evidence
+## A. The base and the range of the phase
+head_at_verification: edc64b61ffb9483dc8ebdd48c7cf45f7e78999ed
+head_unchanged_since_role_start: yes
+role_base_sha_is_head_at_start: edc64b61ffb9483dc8ebdd48c7cf45f7e78999ed
+phase_base_is_ancestor_of_head: yes
+phase_base_sha_is_phase3_closeout: yes (the Phase 3 verification commit and the plan commit that marked Phase 3 verified come before it; phase4-base.log)
+commits_since_phase_base: 21
+paths_changed_since_phase_base: 21
+paths_outside_measure_since_phase_base: 0
+dashboard_files_changed_since_phase_base: 0
+red_change_in_phase_range: not applicable (Phase 4 holds no Red round; the card Red commits are in Phase 1)
+no_product_file_edited: yes (no product file, test, fixture, audit script or guard script was edited)
+scratch_folders_used: ~/.cache/math-g4-trial/p4verify/ and ~/.cache/math-g4-audit/ read only (outside the repository)
+
+## B. PROJECT_TESTS (cited full run), PROJECT_TSC, PROJECT_LINT
+dashboard_files_changed_since_full_run: 0
+full_run_sha: 8a72f9b7e4304951a7e1f7e286a91268d647cede
+full_run_cited_from: measure/runs/math_p4_book1_20261213/green-sign.log (the Green round 5 run; also cited by phase1-verification.log, phase2-verification.log, phase3-verification.log and phase4-base.log)
+tests_exit: 0
+test_files_total: 291
+tests_total: 5844
+tests_failed_files: 0 (tests_exit 0)
+base_failing_files: none (the Phase 1 base log)
+tests_cited_run: yes (git diff --name-only 8a72f9b7 HEAD -- dashboard prints 0 files; no fresh full run is needed)
+tests_fresh_run: no (the count above is 0)
+tsc_exit: 0
+tsc_output_bytes: 0
+tsc_fresh_run: yes (one npx tsc --noEmit run in one heavy-run wrapper at the head)
+lint_fresh_run_exit: 1
+lint_problems_total: 6
+lint_base_problems_total: 6
+lint_problem: __tests__/plan-level-bank-5-9.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: __tests__/quest-cover-template.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: app/review/sheet/[book]/page.tsx unused-eslint-disable-directive warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-empty-object-type error
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-explicit-any error
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-unused-vars warning
+lint_list_equals_base: yes
+lint_new_problems: 0
+lint_base_shrunk: 0
+lint_base_list_source: phase1-verification.log (the corrected Phase 1 base list, 6 problems; phase4-base.log names the same 6 problems)
+project_gates_in_heavy_run_wrapper: yes (tsc and lint together, one wrapper, no nesting; the package checks, order checks and scratch controls ran in a second wrapper)
+
+## C. The guard script selftest and the script pins (SCRIPT_PINS)
+selftest_scenarios_listed: 22
+selftest_scenarios_ok: 22
+selftest_k1_to_k22_pass: yes
+scenarios_ok_of_22: 22 of 22
+control_K1: expected fail real fail verdict ok
+control_K2: expected fail real fail verdict ok
+control_K3: expected fail real fail verdict ok
+control_K4: expected fail real fail verdict ok
+control_K5: expected pass real pass verdict ok
+control_K6: expected fail real fail verdict ok
+control_K7: expected fail real fail verdict ok
+control_K8: expected pass real pass verdict ok
+control_K9: expected fail real fail verdict ok
+control_K10: expected fail real fail verdict ok
+control_K11: expected pass real pass verdict ok
+control_K12: expected fail real fail verdict ok
+control_K13: expected fail real fail verdict ok
+control_K14: expected fail real fail verdict ok
+control_K15: expected fail real fail verdict ok
+control_K16: expected fail real fail verdict ok
+control_K17: expected pass real pass verdict ok
+control_K18: expected fail real fail verdict ok
+control_K19: expected fail real fail verdict ok
+control_K20: expected fail real fail verdict ok
+control_K21: expected pass real pass verdict ok
+control_K22: expected fail real fail verdict ok
+shared_print_guard_k21_other_track_commit_passes: yes
+shared_print_guard_k22_math_track_commit_trips: yes
+script_sha256_duplicate_audit_py: 479bfa0272024577b89b4be91b5891c313858b083cf8789f8553a6ac88838d9d
+script_sha256_duplicate_audit_py_equals_audit_log: yes
+script_sha256_guards_py: 7b0e3c978a69801536c31dc62e22215b215c0e70f793d163f1c8fd1e6de5d456
+script_sha256_guards_py_equals_audit_log: yes
+script_sha256_language_audit_py: e156b5c6b336bc4a49ee9f3607b3c1a539a3b88fb6f2e3837ee169424d0968b6
+script_sha256_language_audit_py_equals_audit_log: yes
+script_sha256_log_copy_scan_py: 531e4f67f1d749049cef25d6ba70f5a38e797ca0d89bd2c7a67d2bc3ba78d41d
+script_sha256_log_copy_scan_py_equals_audit_log: yes
+script_sha256_make_controls_py: 368d9ba8014ad1bbf1372b0378f08fee73399c9e53fa0e2eb3daeeeabf8aa88e
+script_sha256_make_controls_py_equals_audit_log: yes
+script_sha256_run_controls_py: e11fa77d2b8df266d8c1c1d0e8520d036c43756abb3a3a4c4f8fb13be5b9dd15
+script_sha256_run_controls_py_equals_audit_log: yes
+script_sha256_shape_audit_py: 36b6d7168b916a9686621756dcde7b6b41e20a7434776fae1e9ad6278f674a18
+script_sha256_shape_audit_py_equals_audit_log: yes
+script_pins_count: 7
+script_pins_equal_audit_log: yes
+script_pins_equal_phase1_verification_log: yes
+script_pins_control_one_changed_byte_differs: yes
+
+## D. The lessons 1 to 14: PACKAGE_CHECK (fresh), PRINT_COMPILE (copied), AUDIT_FRESHNESS, hashes
+print_compile_labels_note: the PRINT_COMPILE labels are copied from lesson-01.log to lesson-14.log; no lesson was compiled again in this task; the three fix rounds and the review pass fix round ran no compile
+
+### Lesson 1
+lesson_1_package_check_exit: 0
+lesson_1_package_check_steps: 12
+lesson_1_package_check_unknown_ids: 0
+lesson_1_package_check_thai_chars: 0
+lesson_1_package_check_slots: 113
+lesson_1_package_check_fails: 0
+lesson_1_package_check_warns: 4
+lesson_1_package_check_result: pass
+lesson_1_package_check_equals_lesson_log: yes
+lesson_1_slot_list_lines: 113
+lesson_1_slot_list_lines_equal_slots_label: yes
+lesson_1_slot_list_path: ~/Desktop/handoff/math-p4-b1/slots/m01.txt
+lesson_1_slot_list_tracked: 0
+lesson_1_package_path: ~/Desktop/handoff/math-p4-b1/package/m01.json
+lesson_1_package_bytes: 26002
+lesson_1_package_bytes_equal_logged: yes
+lesson_1_package_sha256_current: 86b212199f0150cf5f8a45d6ae67a7ddba1f8031ed6dd44e4b813b47413fea6e
+lesson_1_package_sha256_logged: 86b212199f0150cf5f8a45d6ae67a7ddba1f8031ed6dd44e4b813b47413fea6e
+lesson_1_package_sha256_equal: yes
+lesson_1_package_sha256_equals_print_compile_read: yes
+lesson_1_package_sha256_equals_review_result: yes
+lesson_1_package_sha256_in_look_file: yes
+lesson_1_package_meta_lesson_number: 1
+lesson_1_package_lesson_lesson_number: 1
+lesson_1_package_meta_grade: 4
+lesson_1_package_lesson_grade: 4
+lesson_1_package_meta_book: math-p4-book-1
+lesson_1_package_tracked: 0
+lesson_1_audit_hash_lines: 7
+lesson_1_audit_hash_current: yes
+lesson_1_indicator_order: ok
+lesson_1_indicator_order_line_in_lesson_log: yes
+lesson_1_print_compile_labels_source: lesson-01.log
+lesson_1_print_exit: 0
+lesson_1_pdfx_exit: 0
+lesson_1_make_pdfx_check_exit: 0
+lesson_1_repeat_exit: 0
+lesson_1_pages: 11
+lesson_1_page_size_ok: yes
+lesson_1_chrome_type3: 0
+lesson_1_pdfx_type3: 0
+lesson_1_pdfx_fonts_embedded: yes
+lesson_1_title_ok: yes
+lesson_1_titles_found: 12
+lesson_1_titles_in_order: yes
+lesson_1_key_heading_count: 0
+lesson_1_thai_chars_pdf: 0
+lesson_1_pdf_node_ids: 0
+lesson_1_printable_slots: 92
+lesson_1_answer_reference_slots: 21
+lesson_1_th_markers_equal_printable_slots: yes
+lesson_1_picture_boxes: 3
+lesson_1_fraction_elements: 0
+lesson_1_mixed_elements: 0
+lesson_1_numeric_slash_unconverted: 0
+lesson_1_sign_roundtrip_equal: yes
+lesson_1_repeat_text_equal: yes
+lesson_1_repeat_pages_equal: yes
+lesson_1_pdf_paths_in_repo: 0
+lesson_1_port_3127_closed: yes
+lesson_1_fraction_lessons_cross_check: ok
+lesson_1_page_text_sha_list: saved (~/.cache/math-g4-trial/page-sha/lesson-1.txt, 11 lines)
+lesson_1_pdf_path: ~/Desktop/handoff/math-p4-b1/pdf/Math-Advantage-P4-Book-1-Lesson-1_PDFX-1a.pdf
+lesson_1_pdf_bytes: 424521
+lesson_1_pdf_bytes_equal_logged: yes
+lesson_1_pdf_pages_pdfinfo_now: 11
+lesson_1_pdf_pages_equal_log: yes
+lesson_1_pdf_sha256_logged: e87e0aea32be8fc411f3dd540cac19fc1a0eee3c1b5eabeeb016f8309fede756
+lesson_1_pdf_sha256_current: e87e0aea32be8fc411f3dd540cac19fc1a0eee3c1b5eabeeb016f8309fede756
+lesson_1_pdf_sha256_equal: yes
+lesson_1_pdf_sha256_equals_look_file: yes
+lesson_1_pdf_sha256_equals_review_result: yes
+lesson_1_pdf_sha256_equals_fix_round_log: yes
+lesson_1_package_sha256_equals_fix_round_log: yes
+lesson_1_pdf_tracked: 0
+lesson_1_page_text_sha_list_lines: 11
+lesson_1_page_text_sha_list_equals_current: yes
+lesson_1_pdf_text_thai_chars_now: 0
+lesson_1_look_check_path: measure/runs/math_p4_book1_20261213/look-check-lesson-1.md
+lesson_1_look_pages: 11
+lesson_1_look_pages_listed: 11
+lesson_1_look_blocking_found: 0
+lesson_1_look_blocking_open: 0
+lesson_1_look_changed_pages: none (first review)
+lesson_1_look_rule_9: not applicable
+lesson_1_look_rule_10: not applicable
+lesson_1_look_reviewer_run_id: 11180
+lesson_1_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_1_look_notes_open: 6
+lesson_1_look_fraction_print: not applicable (not a fraction lesson)
+lesson_1_look_pages_equal_compile_pages: yes
+lesson_1_lesson_writer_run_id: 11163
+lesson_1_fix_run_id: 11182 (no package change)
+lesson_1_reviewer_independent: yes
+lesson_1_content_review_phase: 2
+lesson_1_review_result_graded_answers: 27
+lesson_1_review_result_answers_recomputed_right: 27
+
+### Lesson 2
+lesson_2_package_check_exit: 0
+lesson_2_package_check_steps: 12
+lesson_2_package_check_unknown_ids: 0
+lesson_2_package_check_thai_chars: 0
+lesson_2_package_check_slots: 113
+lesson_2_package_check_fails: 0
+lesson_2_package_check_warns: 4
+lesson_2_package_check_result: pass
+lesson_2_package_check_equals_lesson_log: yes
+lesson_2_slot_list_lines: 113
+lesson_2_slot_list_lines_equal_slots_label: yes
+lesson_2_slot_list_path: ~/Desktop/handoff/math-p4-b1/slots/m02.txt
+lesson_2_slot_list_tracked: 0
+lesson_2_package_path: ~/Desktop/handoff/math-p4-b1/package/m02.json
+lesson_2_package_bytes: 25798
+lesson_2_package_bytes_equal_logged: yes
+lesson_2_package_sha256_current: 2105e2fe3bd51d12d05d511e3d1a1b4b91483944dfc5b7691ecf8d75ff60fac7
+lesson_2_package_sha256_logged: 2105e2fe3bd51d12d05d511e3d1a1b4b91483944dfc5b7691ecf8d75ff60fac7
+lesson_2_package_sha256_equal: yes
+lesson_2_package_sha256_equals_print_compile_read: yes
+lesson_2_package_sha256_equals_review_result: yes
+lesson_2_package_sha256_in_look_file: yes
+lesson_2_package_meta_lesson_number: 2
+lesson_2_package_lesson_lesson_number: 2
+lesson_2_package_meta_grade: 4
+lesson_2_package_lesson_grade: 4
+lesson_2_package_meta_book: math-p4-book-1
+lesson_2_package_tracked: 0
+lesson_2_audit_hash_lines: 8
+lesson_2_audit_hash_current: yes
+lesson_2_indicator_order: ok
+lesson_2_indicator_order_line_in_lesson_log: yes
+lesson_2_print_compile_labels_source: lesson-02.log
+lesson_2_print_exit: 0
+lesson_2_pdfx_exit: 0
+lesson_2_make_pdfx_check_exit: 0
+lesson_2_repeat_exit: 0
+lesson_2_pages: 11
+lesson_2_page_size_ok: yes
+lesson_2_chrome_type3: 0
+lesson_2_pdfx_type3: 0
+lesson_2_pdfx_fonts_embedded: yes
+lesson_2_title_ok: yes
+lesson_2_titles_found: 12
+lesson_2_titles_in_order: yes
+lesson_2_key_heading_count: 0
+lesson_2_thai_chars_pdf: 0
+lesson_2_pdf_node_ids: 0
+lesson_2_printable_slots: 92
+lesson_2_answer_reference_slots: 21
+lesson_2_th_markers_equal_printable_slots: yes
+lesson_2_picture_boxes: 3
+lesson_2_fraction_elements: 0
+lesson_2_mixed_elements: 0
+lesson_2_numeric_slash_unconverted: 0
+lesson_2_sign_roundtrip_equal: yes
+lesson_2_repeat_text_equal: yes
+lesson_2_repeat_pages_equal: yes
+lesson_2_pdf_paths_in_repo: 0
+lesson_2_port_3127_closed: yes
+lesson_2_fraction_lessons_cross_check: ok
+lesson_2_page_text_sha_list: saved (~/.cache/math-g4-trial/page-sha/lesson-2.txt, 11 lines)
+lesson_2_pdf_path: ~/Desktop/handoff/math-p4-b1/pdf/Math-Advantage-P4-Book-1-Lesson-2_PDFX-1a.pdf
+lesson_2_pdf_bytes: 425280
+lesson_2_pdf_bytes_equal_logged: yes
+lesson_2_pdf_pages_pdfinfo_now: 11
+lesson_2_pdf_pages_equal_log: yes
+lesson_2_pdf_sha256_logged: 0b0ff6f978d6c1af5e6dac9fbd50ca47b8d1d90cc940c57fc5657a26be9adfd7
+lesson_2_pdf_sha256_current: 0b0ff6f978d6c1af5e6dac9fbd50ca47b8d1d90cc940c57fc5657a26be9adfd7
+lesson_2_pdf_sha256_equal: yes
+lesson_2_pdf_sha256_equals_look_file: yes
+lesson_2_pdf_sha256_equals_review_result: yes
+lesson_2_pdf_sha256_equals_fix_round_log: yes
+lesson_2_package_sha256_equals_fix_round_log: yes
+lesson_2_pdf_tracked: 0
+lesson_2_page_text_sha_list_lines: 11
+lesson_2_page_text_sha_list_equals_current: yes
+lesson_2_pdf_text_thai_chars_now: 0
+lesson_2_look_check_path: measure/runs/math_p4_book1_20261213/look-check-lesson-2.md
+lesson_2_look_pages: 11
+lesson_2_look_pages_listed: 11
+lesson_2_look_blocking_found: 0
+lesson_2_look_blocking_open: 0
+lesson_2_look_changed_pages: none (first review)
+lesson_2_look_rule_9: not applicable
+lesson_2_look_rule_10: not applicable
+lesson_2_look_reviewer_run_id: 11180
+lesson_2_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_2_look_notes_open: 5
+lesson_2_look_fraction_print: not applicable (not a fraction lesson)
+lesson_2_look_pages_equal_compile_pages: yes
+lesson_2_lesson_writer_run_id: 11166
+lesson_2_fix_run_id: 11182 (no package change)
+lesson_2_reviewer_independent: yes
+lesson_2_content_review_phase: 2
+lesson_2_review_result_graded_answers: 27
+lesson_2_review_result_answers_recomputed_right: 27
+
+### Lesson 3
+lesson_3_package_check_exit: 0
+lesson_3_package_check_steps: 12
+lesson_3_package_check_unknown_ids: 0
+lesson_3_package_check_thai_chars: 0
+lesson_3_package_check_slots: 114
+lesson_3_package_check_fails: 0
+lesson_3_package_check_warns: 4
+lesson_3_package_check_result: pass
+lesson_3_package_check_equals_lesson_log: yes
+lesson_3_slot_list_lines: 114
+lesson_3_slot_list_lines_equal_slots_label: yes
+lesson_3_slot_list_path: ~/Desktop/handoff/math-p4-b1/slots/m03.txt
+lesson_3_slot_list_tracked: 0
+lesson_3_package_path: ~/Desktop/handoff/math-p4-b1/package/m03.json
+lesson_3_package_bytes: 26060
+lesson_3_package_bytes_equal_logged: yes
+lesson_3_package_sha256_current: 46f3c5839a08e4d232b3f9464148bb6f38918f78e3233ffa8eab9f838af777e2
+lesson_3_package_sha256_logged: 46f3c5839a08e4d232b3f9464148bb6f38918f78e3233ffa8eab9f838af777e2
+lesson_3_package_sha256_equal: yes
+lesson_3_package_sha256_equals_print_compile_read: yes
+lesson_3_package_sha256_equals_review_result: yes
+lesson_3_package_sha256_in_look_file: yes
+lesson_3_package_meta_lesson_number: 3
+lesson_3_package_lesson_lesson_number: 3
+lesson_3_package_meta_grade: 4
+lesson_3_package_lesson_grade: 4
+lesson_3_package_meta_book: math-p4-book-1
+lesson_3_package_tracked: 0
+lesson_3_audit_hash_lines: 8
+lesson_3_audit_hash_current: yes
+lesson_3_indicator_order: ok
+lesson_3_indicator_order_line_in_lesson_log: yes
+lesson_3_print_compile_labels_source: lesson-03.log
+lesson_3_print_exit: 0
+lesson_3_pdfx_exit: 0
+lesson_3_make_pdfx_check_exit: 0
+lesson_3_repeat_exit: 0
+lesson_3_pages: 11
+lesson_3_page_size_ok: yes
+lesson_3_chrome_type3: 0
+lesson_3_pdfx_type3: 0
+lesson_3_pdfx_fonts_embedded: yes
+lesson_3_title_ok: yes
+lesson_3_titles_found: 12
+lesson_3_titles_in_order: yes
+lesson_3_key_heading_count: 0
+lesson_3_thai_chars_pdf: 0
+lesson_3_pdf_node_ids: 0
+lesson_3_printable_slots: 93
+lesson_3_answer_reference_slots: 21
+lesson_3_th_markers_equal_printable_slots: yes
+lesson_3_picture_boxes: 3
+lesson_3_fraction_elements: 37
+lesson_3_mixed_elements: 10
+lesson_3_numeric_slash_unconverted: 0
+lesson_3_sign_roundtrip_equal: yes
+lesson_3_repeat_text_equal: yes
+lesson_3_repeat_pages_equal: yes
+lesson_3_pdf_paths_in_repo: 0
+lesson_3_port_3127_closed: yes
+lesson_3_fraction_lessons_cross_check: ok
+lesson_3_page_text_sha_list: saved (~/.cache/math-g4-trial/page-sha/lesson-3.txt, 11 lines)
+lesson_3_pdf_path: ~/Desktop/handoff/math-p4-b1/pdf/Math-Advantage-P4-Book-1-Lesson-3_PDFX-1a.pdf
+lesson_3_pdf_bytes: 426851
+lesson_3_pdf_bytes_equal_logged: yes
+lesson_3_pdf_pages_pdfinfo_now: 11
+lesson_3_pdf_pages_equal_log: yes
+lesson_3_pdf_sha256_logged: 87719dbefbecb1ecf7b545595c8da5d417c97ea694ba11f00ae8c73496327402
+lesson_3_pdf_sha256_current: 87719dbefbecb1ecf7b545595c8da5d417c97ea694ba11f00ae8c73496327402
+lesson_3_pdf_sha256_equal: yes
+lesson_3_pdf_sha256_equals_look_file: yes
+lesson_3_pdf_sha256_equals_review_result: yes
+lesson_3_pdf_sha256_equals_fix_round_log: yes
+lesson_3_package_sha256_equals_fix_round_log: yes
+lesson_3_pdf_tracked: 0
+lesson_3_page_text_sha_list_lines: 11
+lesson_3_page_text_sha_list_equals_current: yes
+lesson_3_pdf_text_thai_chars_now: 0
+lesson_3_look_check_path: measure/runs/math_p4_book1_20261213/look-check-lesson-3.md
+lesson_3_look_pages: 11
+lesson_3_look_pages_listed: 11
+lesson_3_look_blocking_found: 0
+lesson_3_look_blocking_open: 0
+lesson_3_look_changed_pages: none (first review)
+lesson_3_look_rule_9: not applicable
+lesson_3_look_rule_10: not applicable
+lesson_3_look_reviewer_run_id: 11180
+lesson_3_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_3_look_notes_open: 7
+lesson_3_look_fraction_print: ok
+lesson_3_look_pages_equal_compile_pages: yes
+lesson_3_lesson_writer_run_id: 11170
+lesson_3_fix_run_id: 11182 (no package change)
+lesson_3_reviewer_independent: yes
+lesson_3_content_review_phase: 2
+lesson_3_review_result_graded_answers: 27
+lesson_3_review_result_answers_recomputed_right: 27
+
+### Lesson 4
+lesson_4_package_check_exit: 0
+lesson_4_package_check_steps: 12
+lesson_4_package_check_unknown_ids: 0
+lesson_4_package_check_thai_chars: 0
+lesson_4_package_check_slots: 114
+lesson_4_package_check_fails: 0
+lesson_4_package_check_warns: 4
+lesson_4_package_check_result: pass
+lesson_4_package_check_equals_lesson_log: yes
+lesson_4_slot_list_lines: 114
+lesson_4_slot_list_lines_equal_slots_label: yes
+lesson_4_slot_list_path: ~/Desktop/handoff/math-p4-b1/slots/m04.txt
+lesson_4_slot_list_tracked: 0
+lesson_4_package_path: ~/Desktop/handoff/math-p4-b1/package/m04.json
+lesson_4_package_bytes: 26580
+lesson_4_package_bytes_equal_logged: yes
+lesson_4_package_sha256_current: 6c912c22e44e96447422b0b5a9d85f2e9904c11f6ac325be0b42ff2b82c4552f
+lesson_4_package_sha256_logged: 6c912c22e44e96447422b0b5a9d85f2e9904c11f6ac325be0b42ff2b82c4552f
+lesson_4_package_sha256_equal: yes
+lesson_4_package_sha256_equals_print_compile_read: yes
+lesson_4_package_sha256_equals_review_result: yes
+lesson_4_package_sha256_in_look_file: yes
+lesson_4_package_meta_lesson_number: 4
+lesson_4_package_lesson_lesson_number: 4
+lesson_4_package_meta_grade: 4
+lesson_4_package_lesson_grade: 4
+lesson_4_package_meta_book: math-p4-book-1
+lesson_4_package_tracked: 0
+lesson_4_audit_hash_lines: 8
+lesson_4_audit_hash_current: yes
+lesson_4_indicator_order: ok
+lesson_4_indicator_order_line_in_lesson_log: yes
+lesson_4_print_compile_labels_source: lesson-04.log
+lesson_4_print_exit: 0
+lesson_4_pdfx_exit: 0
+lesson_4_make_pdfx_check_exit: 0
+lesson_4_repeat_exit: 0
+lesson_4_pages: 11
+lesson_4_page_size_ok: yes
+lesson_4_chrome_type3: 0
+lesson_4_pdfx_type3: 0
+lesson_4_pdfx_fonts_embedded: yes
+lesson_4_title_ok: yes
+lesson_4_titles_found: 12
+lesson_4_titles_in_order: yes
+lesson_4_key_heading_count: 0
+lesson_4_thai_chars_pdf: 0
+lesson_4_pdf_node_ids: 0
+lesson_4_printable_slots: 93
+lesson_4_answer_reference_slots: 21
+lesson_4_th_markers_equal_printable_slots: yes
+lesson_4_picture_boxes: 3
+lesson_4_fraction_elements: 114
+lesson_4_mixed_elements: 19
+lesson_4_numeric_slash_unconverted: 0
+lesson_4_sign_roundtrip_equal: yes
+lesson_4_repeat_text_equal: yes
+lesson_4_repeat_pages_equal: yes
+lesson_4_pdf_paths_in_repo: 0
+lesson_4_port_3127_closed: yes
+lesson_4_fraction_lessons_cross_check: ok
+lesson_4_page_text_sha_list: saved (~/.cache/math-g4-trial/page-sha/lesson-4.txt, 11 lines)
+lesson_4_pdf_path: ~/Desktop/handoff/math-p4-b1/pdf/Math-Advantage-P4-Book-1-Lesson-4_PDFX-1a.pdf
+lesson_4_pdf_bytes: 428560
+lesson_4_pdf_bytes_equal_logged: yes
+lesson_4_pdf_pages_pdfinfo_now: 11
+lesson_4_pdf_pages_equal_log: yes
+lesson_4_pdf_sha256_logged: 990a2eb5d2ab3ac3adebcf97e55ad6b2258a0b9f48e4c65ac0ae855c7996be5d
+lesson_4_pdf_sha256_current: 990a2eb5d2ab3ac3adebcf97e55ad6b2258a0b9f48e4c65ac0ae855c7996be5d
+lesson_4_pdf_sha256_equal: yes
+lesson_4_pdf_sha256_equals_look_file: yes
+lesson_4_pdf_sha256_equals_review_result: yes
+lesson_4_pdf_sha256_equals_fix_round_log: yes
+lesson_4_package_sha256_equals_fix_round_log: yes
+lesson_4_pdf_tracked: 0
+lesson_4_page_text_sha_list_lines: 11
+lesson_4_page_text_sha_list_equals_current: yes
+lesson_4_pdf_text_thai_chars_now: 0
+lesson_4_look_check_path: measure/runs/math_p4_book1_20261213/look-check-lesson-4.md
+lesson_4_look_pages: 11
+lesson_4_look_pages_listed: 11
+lesson_4_look_blocking_found: 0
+lesson_4_look_blocking_open: 0
+lesson_4_look_changed_pages: none (first review)
+lesson_4_look_rule_9: not applicable
+lesson_4_look_rule_10: not applicable
+lesson_4_look_reviewer_run_id: 11180
+lesson_4_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_4_look_notes_open: 8
+lesson_4_look_fraction_print: ok
+lesson_4_look_pages_equal_compile_pages: yes
+lesson_4_lesson_writer_run_id: 11174
+lesson_4_fix_run_id: 11182 (no package change)
+lesson_4_reviewer_independent: yes
+lesson_4_content_review_phase: 2
+lesson_4_review_result_graded_answers: 27
+lesson_4_review_result_answers_recomputed_right: 27
+
+### Lesson 5
+lesson_5_package_check_exit: 0
+lesson_5_package_check_steps: 12
+lesson_5_package_check_unknown_ids: 0
+lesson_5_package_check_thai_chars: 0
+lesson_5_package_check_slots: 114
+lesson_5_package_check_fails: 0
+lesson_5_package_check_warns: 4
+lesson_5_package_check_result: pass
+lesson_5_package_check_equals_lesson_log: yes
+lesson_5_slot_list_lines: 114
+lesson_5_slot_list_lines_equal_slots_label: yes
+lesson_5_slot_list_path: ~/Desktop/handoff/math-p4-b1/slots/m05.txt
+lesson_5_slot_list_tracked: 0
+lesson_5_package_path: ~/Desktop/handoff/math-p4-b1/package/m05.json
+lesson_5_package_bytes: 26377
+lesson_5_package_bytes_equal_logged: yes
+lesson_5_package_sha256_current: bd909c4f02383c4a4e57dbc94c6391643cbc05829b808a64eaae6b69c69312f1
+lesson_5_package_sha256_logged: bd909c4f02383c4a4e57dbc94c6391643cbc05829b808a64eaae6b69c69312f1
+lesson_5_package_sha256_equal: yes
+lesson_5_package_sha256_equals_print_compile_read: yes
+lesson_5_package_sha256_equals_review_result: yes
+lesson_5_package_sha256_in_look_file: yes
+lesson_5_package_meta_lesson_number: 5
+lesson_5_package_lesson_lesson_number: 5
+lesson_5_package_meta_grade: 4
+lesson_5_package_lesson_grade: 4
+lesson_5_package_meta_book: math-p4-book-1
+lesson_5_package_tracked: 0
+lesson_5_audit_hash_lines: 9
+lesson_5_audit_hash_current: yes
+lesson_5_indicator_order: ok
+lesson_5_indicator_order_line_in_lesson_log: yes
+lesson_5_print_compile_labels_source: lesson-05.log
+lesson_5_print_exit: 0
+lesson_5_pdfx_exit: 0
+lesson_5_make_pdfx_check_exit: 0
+lesson_5_repeat_exit: 0
+lesson_5_pages: 11
+lesson_5_page_size_ok: yes
+lesson_5_chrome_type3: 0
+lesson_5_pdfx_type3: 0
+lesson_5_pdfx_fonts_embedded: yes
+lesson_5_title_ok: yes
+lesson_5_titles_found: 12
+lesson_5_titles_in_order: yes
+lesson_5_key_heading_count: 0
+lesson_5_thai_chars_pdf: 0
+lesson_5_pdf_node_ids: 0
+lesson_5_printable_slots: 93
+lesson_5_answer_reference_slots: 21
+lesson_5_th_markers_equal_printable_slots: yes
+lesson_5_picture_boxes: 3
+lesson_5_fraction_elements: 0
+lesson_5_mixed_elements: 0
+lesson_5_numeric_slash_unconverted: 0
+lesson_5_sign_roundtrip_equal: yes
+lesson_5_repeat_text_equal: yes
+lesson_5_repeat_pages_equal: yes
+lesson_5_pdf_paths_in_repo: 0
+lesson_5_port_3127_closed: yes
+lesson_5_fraction_lessons_cross_check: ok
+lesson_5_page_text_sha_list: saved (~/.cache/math-g4-trial/page-sha/lesson-5.txt, 11 lines)
+lesson_5_pdf_path: ~/Desktop/handoff/math-p4-b1/pdf/Math-Advantage-P4-Book-1-Lesson-5_PDFX-1a.pdf
+lesson_5_pdf_bytes: 425476
+lesson_5_pdf_bytes_equal_logged: yes
+lesson_5_pdf_pages_pdfinfo_now: 11
+lesson_5_pdf_pages_equal_log: yes
+lesson_5_pdf_sha256_logged: ab95113d66a188f36f809ca9e98d6dc90371b5e282a3a0e9c06a2728e83a54ed
+lesson_5_pdf_sha256_current: ab95113d66a188f36f809ca9e98d6dc90371b5e282a3a0e9c06a2728e83a54ed
+lesson_5_pdf_sha256_equal: yes
+lesson_5_pdf_sha256_equals_look_file: yes
+lesson_5_pdf_sha256_equals_review_result: yes
+lesson_5_pdf_sha256_equals_fix_round_log: yes
+lesson_5_package_sha256_equals_fix_round_log: yes
+lesson_5_pdf_tracked: 0
+lesson_5_page_text_sha_list_lines: 11
+lesson_5_page_text_sha_list_equals_current: yes
+lesson_5_pdf_text_thai_chars_now: 0
+lesson_5_look_check_path: measure/runs/math_p4_book1_20261213/look-check-lesson-5.md
+lesson_5_look_pages: 11
+lesson_5_look_pages_listed: 11
+lesson_5_look_blocking_found: 0
+lesson_5_look_blocking_open: 0
+lesson_5_look_changed_pages: none (first review)
+lesson_5_look_rule_9: not applicable
+lesson_5_look_rule_10: not applicable
+lesson_5_look_reviewer_run_id: 11180
+lesson_5_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_5_look_notes_open: 5
+lesson_5_look_fraction_print: not applicable (not a fraction lesson)
+lesson_5_look_decimal_print: ok
+lesson_5_look_pages_equal_compile_pages: yes
+lesson_5_lesson_writer_run_id: 11178
+lesson_5_fix_run_id: 11182 (no package change)
+lesson_5_reviewer_independent: yes
+lesson_5_content_review_phase: 2
+lesson_5_review_result_graded_answers: 27
+lesson_5_review_result_answers_recomputed_right: 27
+
+### Lesson 6
+lesson_6_package_check_exit: 0
+lesson_6_package_check_steps: 12
+lesson_6_package_check_unknown_ids: 0
+lesson_6_package_check_thai_chars: 0
+lesson_6_package_check_slots: 114
+lesson_6_package_check_fails: 0
+lesson_6_package_check_warns: 4
+lesson_6_package_check_result: pass
+lesson_6_package_check_equals_lesson_log: yes
+lesson_6_slot_list_lines: 114
+lesson_6_slot_list_lines_equal_slots_label: yes
+lesson_6_slot_list_path: ~/Desktop/handoff/math-p4-b1/slots/m06.txt
+lesson_6_slot_list_tracked: 0
+lesson_6_package_path: ~/Desktop/handoff/math-p4-b1/package/m06.json
+lesson_6_package_bytes: 26906
+lesson_6_package_bytes_equal_logged: yes
+lesson_6_package_sha256_current: f444464279977b901d0ee7f6500043c7de034622001b1fa386ff8184a70f9d52
+lesson_6_package_sha256_logged: f444464279977b901d0ee7f6500043c7de034622001b1fa386ff8184a70f9d52
+lesson_6_package_sha256_equal: yes
+lesson_6_package_sha256_equals_print_compile_read: yes
+lesson_6_package_sha256_equals_review_result: yes
+lesson_6_package_sha256_in_look_file: yes
+lesson_6_package_meta_lesson_number: 6
+lesson_6_package_lesson_lesson_number: 6
+lesson_6_package_meta_grade: 4
+lesson_6_package_lesson_grade: 4
+lesson_6_package_meta_book: math-p4-book-1
+lesson_6_package_tracked: 0
+lesson_6_audit_hash_lines: 9
+lesson_6_audit_hash_current: yes
+lesson_6_indicator_order: ok
+lesson_6_indicator_order_line_in_lesson_log: yes
+lesson_6_print_compile_labels_source: lesson-06.log
+lesson_6_print_exit: 0
+lesson_6_pdfx_exit: 0
+lesson_6_make_pdfx_check_exit: 0
+lesson_6_repeat_exit: 0
+lesson_6_pages: 11
+lesson_6_page_size_ok: yes
+lesson_6_chrome_type3: 0
+lesson_6_pdfx_type3: 0
+lesson_6_pdfx_fonts_embedded: yes
+lesson_6_title_ok: yes
+lesson_6_titles_found: 12
+lesson_6_titles_in_order: yes
+lesson_6_key_heading_count: 0
+lesson_6_thai_chars_pdf: 0
+lesson_6_pdf_node_ids: 0
+lesson_6_printable_slots: 93
+lesson_6_answer_reference_slots: 21
+lesson_6_th_markers_equal_printable_slots: yes
+lesson_6_picture_boxes: 3
+lesson_6_fraction_elements: 0
+lesson_6_mixed_elements: 0
+lesson_6_numeric_slash_unconverted: 0
+lesson_6_sign_roundtrip_equal: yes
+lesson_6_repeat_text_equal: yes
+lesson_6_repeat_pages_equal: yes
+lesson_6_pdf_paths_in_repo: 0
+lesson_6_port_3127_closed: yes
+lesson_6_fraction_lessons_cross_check: ok
+lesson_6_page_text_sha_list: saved (~/.cache/math-g4-trial/page-sha/lesson-6.txt, 11 lines)
+lesson_6_pdf_path: ~/Desktop/handoff/math-p4-b1/pdf/Math-Advantage-P4-Book-1-Lesson-6_PDFX-1a.pdf
+lesson_6_pdf_bytes: 426524
+lesson_6_pdf_bytes_equal_logged: yes
+lesson_6_pdf_pages_pdfinfo_now: 11
+lesson_6_pdf_pages_equal_log: yes
+lesson_6_pdf_sha256_logged: 71d68514c76856643cc0d2412ff14f4937de0c392756dac682c586db8142f70b
+lesson_6_pdf_sha256_current: 71d68514c76856643cc0d2412ff14f4937de0c392756dac682c586db8142f70b
+lesson_6_pdf_sha256_equal: yes
+lesson_6_pdf_sha256_equals_look_file: yes
+lesson_6_pdf_sha256_equals_review_result: yes
+lesson_6_pdf_sha256_equals_fix_round_log: yes
+lesson_6_package_sha256_equals_fix_round_log: yes
+lesson_6_pdf_tracked: 0
+lesson_6_page_text_sha_list_lines: 11
+lesson_6_page_text_sha_list_equals_current: yes
+lesson_6_pdf_text_thai_chars_now: 0
+lesson_6_look_check_path: measure/runs/math_p4_book1_20261213/look-check-lesson-6.md
+lesson_6_look_pages: 11
+lesson_6_look_pages_listed: 11
+lesson_6_look_blocking_found: 0
+lesson_6_look_blocking_open: 0
+lesson_6_look_changed_pages: none (first review)
+lesson_6_look_rule_9: not applicable
+lesson_6_look_rule_10: not applicable
+lesson_6_look_reviewer_run_id: 11206
+lesson_6_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_6_look_notes_open: 5
+lesson_6_look_fraction_print: not applicable (not a fraction lesson)
+lesson_6_look_decimal_print: ok
+lesson_6_look_pages_equal_compile_pages: yes
+lesson_6_lesson_writer_run_id: 11196
+lesson_6_fix_run_id: 11210 (no package change)
+lesson_6_reviewer_independent: yes
+lesson_6_content_review_phase: 3
+lesson_6_review_result_graded_answers: 27
+lesson_6_review_result_answers_recomputed_right: 27
+
+### Lesson 7
+lesson_7_package_check_exit: 0
+lesson_7_package_check_steps: 12
+lesson_7_package_check_unknown_ids: 0
+lesson_7_package_check_thai_chars: 0
+lesson_7_package_check_slots: 114
+lesson_7_package_check_fails: 0
+lesson_7_package_check_warns: 4
+lesson_7_package_check_result: pass
+lesson_7_package_check_equals_lesson_log: yes
+lesson_7_slot_list_lines: 114
+lesson_7_slot_list_lines_equal_slots_label: yes
+lesson_7_slot_list_path: ~/Desktop/handoff/math-p4-b1/slots/m07.txt
+lesson_7_slot_list_tracked: 0
+lesson_7_package_path: ~/Desktop/handoff/math-p4-b1/package/m07.json
+lesson_7_package_bytes: 27074
+lesson_7_package_bytes_equal_logged: yes
+lesson_7_package_sha256_current: 77fe6bb6dfebcb371e4c0b22b4fd22280a01c03be0e7a611e28c373c0828c551
+lesson_7_package_sha256_logged: 77fe6bb6dfebcb371e4c0b22b4fd22280a01c03be0e7a611e28c373c0828c551
+lesson_7_package_sha256_equal: yes
+lesson_7_package_sha256_equals_print_compile_read: yes
+lesson_7_package_sha256_equals_review_result: yes
+lesson_7_package_sha256_in_look_file: yes
+lesson_7_package_meta_lesson_number: 7
+lesson_7_package_lesson_lesson_number: 7
+lesson_7_package_meta_grade: 4
+lesson_7_package_lesson_grade: 4
+lesson_7_package_meta_book: math-p4-book-1
+lesson_7_package_tracked: 0
+lesson_7_audit_hash_lines: 9
+lesson_7_audit_hash_current: yes
+lesson_7_indicator_order: ok
+lesson_7_indicator_order_line_in_lesson_log: yes
+lesson_7_print_compile_labels_source: lesson-07.log
+lesson_7_print_exit: 0
+lesson_7_pdfx_exit: 0
+lesson_7_make_pdfx_check_exit: 0
+lesson_7_repeat_exit: 0
+lesson_7_pages: 11
+lesson_7_page_size_ok: yes
+lesson_7_chrome_type3: 0
+lesson_7_pdfx_type3: 0
+lesson_7_pdfx_fonts_embedded: yes
+lesson_7_title_ok: yes
+lesson_7_titles_found: 12
+lesson_7_titles_in_order: yes
+lesson_7_key_heading_count: 0
+lesson_7_thai_chars_pdf: 0
+lesson_7_pdf_node_ids: 0
+lesson_7_printable_slots: 93
+lesson_7_answer_reference_slots: 21
+lesson_7_th_markers_equal_printable_slots: yes
+lesson_7_picture_boxes: 3
+lesson_7_fraction_elements: 0
+lesson_7_mixed_elements: 0
+lesson_7_numeric_slash_unconverted: 0
+lesson_7_sign_roundtrip_equal: yes
+lesson_7_repeat_text_equal: yes
+lesson_7_repeat_pages_equal: yes
+lesson_7_pdf_paths_in_repo: 0
+lesson_7_port_3127_closed: yes
+lesson_7_fraction_lessons_cross_check: ok
+lesson_7_page_text_sha_list: saved (~/.cache/math-g4-trial/page-sha/lesson-7.txt, 11 lines)
+lesson_7_pdf_path: ~/Desktop/handoff/math-p4-b1/pdf/Math-Advantage-P4-Book-1-Lesson-7_PDFX-1a.pdf
+lesson_7_pdf_bytes: 426684
+lesson_7_pdf_bytes_equal_logged: yes
+lesson_7_pdf_pages_pdfinfo_now: 11
+lesson_7_pdf_pages_equal_log: yes
+lesson_7_pdf_sha256_logged: d250020b840de8f342a46347c260b36c215951d5d9e435ae10ebbe11faeb07fa
+lesson_7_pdf_sha256_current: d250020b840de8f342a46347c260b36c215951d5d9e435ae10ebbe11faeb07fa
+lesson_7_pdf_sha256_equal: yes
+lesson_7_pdf_sha256_equals_look_file: yes
+lesson_7_pdf_sha256_equals_review_result: yes
+lesson_7_pdf_sha256_equals_fix_round_log: yes
+lesson_7_package_sha256_equals_fix_round_log: yes
+lesson_7_pdf_tracked: 0
+lesson_7_page_text_sha_list_lines: 11
+lesson_7_page_text_sha_list_equals_current: yes
+lesson_7_pdf_text_thai_chars_now: 0
+lesson_7_look_check_path: measure/runs/math_p4_book1_20261213/look-check-lesson-7.md
+lesson_7_look_pages: 11
+lesson_7_look_pages_listed: 11
+lesson_7_look_blocking_found: 0
+lesson_7_look_blocking_open: 0
+lesson_7_look_changed_pages: none (first review)
+lesson_7_look_rule_9: not applicable
+lesson_7_look_rule_10: not applicable
+lesson_7_look_reviewer_run_id: 11206
+lesson_7_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_7_look_notes_open: 5
+lesson_7_look_fraction_print: not applicable (not a fraction lesson)
+lesson_7_look_sign_print: ok
+lesson_7_look_number_print: ok
+lesson_7_look_pages_equal_compile_pages: yes
+lesson_7_lesson_writer_run_id: 11197
+lesson_7_fix_run_id: 11210 (no package change)
+lesson_7_reviewer_independent: yes
+lesson_7_content_review_phase: 3
+lesson_7_review_result_graded_answers: 27
+lesson_7_review_result_answers_recomputed_right: 27
+
+### Lesson 8
+lesson_8_package_check_exit: 0
+lesson_8_package_check_steps: 12
+lesson_8_package_check_unknown_ids: 0
+lesson_8_package_check_thai_chars: 0
+lesson_8_package_check_slots: 114
+lesson_8_package_check_fails: 0
+lesson_8_package_check_warns: 4
+lesson_8_package_check_result: pass
+lesson_8_package_check_equals_lesson_log: yes
+lesson_8_slot_list_lines: 114
+lesson_8_slot_list_lines_equal_slots_label: yes
+lesson_8_slot_list_path: ~/Desktop/handoff/math-p4-b1/slots/m08.txt
+lesson_8_slot_list_tracked: 0
+lesson_8_package_path: ~/Desktop/handoff/math-p4-b1/package/m08.json
+lesson_8_package_bytes: 26321
+lesson_8_package_bytes_equal_logged: yes
+lesson_8_package_sha256_current: 1a7478c9e97148b4c1cdfedd11a222aef422a20210a84a2e874e14354688fa2b
+lesson_8_package_sha256_logged: 1a7478c9e97148b4c1cdfedd11a222aef422a20210a84a2e874e14354688fa2b
+lesson_8_package_sha256_equal: yes
+lesson_8_package_sha256_equals_print_compile_read: yes
+lesson_8_package_sha256_equals_review_result: yes
+lesson_8_package_sha256_in_look_file: yes
+lesson_8_package_meta_lesson_number: 8
+lesson_8_package_lesson_lesson_number: 8
+lesson_8_package_meta_grade: 4
+lesson_8_package_lesson_grade: 4
+lesson_8_package_meta_book: math-p4-book-1
+lesson_8_package_tracked: 0
+lesson_8_audit_hash_lines: 9
+lesson_8_audit_hash_current: yes
+lesson_8_indicator_order: ok
+lesson_8_indicator_order_line_in_lesson_log: yes
+lesson_8_print_compile_labels_source: lesson-08.log
+lesson_8_print_exit: 0
+lesson_8_pdfx_exit: 0
+lesson_8_make_pdfx_check_exit: 0
+lesson_8_repeat_exit: 0
+lesson_8_pages: 11
+lesson_8_page_size_ok: yes
+lesson_8_chrome_type3: 0
+lesson_8_pdfx_type3: 0
+lesson_8_pdfx_fonts_embedded: yes
+lesson_8_title_ok: yes
+lesson_8_titles_found: 12
+lesson_8_titles_in_order: yes
+lesson_8_key_heading_count: 0
+lesson_8_thai_chars_pdf: 0
+lesson_8_pdf_node_ids: 0
+lesson_8_printable_slots: 93
+lesson_8_answer_reference_slots: 21
+lesson_8_th_markers_equal_printable_slots: yes
+lesson_8_picture_boxes: 3
+lesson_8_fraction_elements: 0
+lesson_8_mixed_elements: 0
+lesson_8_numeric_slash_unconverted: 0
+lesson_8_sign_roundtrip_equal: yes
+lesson_8_repeat_text_equal: yes
+lesson_8_repeat_pages_equal: yes
+lesson_8_pdf_paths_in_repo: 0
+lesson_8_port_3127_closed: yes
+lesson_8_fraction_lessons_cross_check: ok
+lesson_8_page_text_sha_list: saved (~/.cache/math-g4-trial/page-sha/lesson-8.txt, 11 lines)
+lesson_8_pdf_path: ~/Desktop/handoff/math-p4-b1/pdf/Math-Advantage-P4-Book-1-Lesson-8_PDFX-1a.pdf
+lesson_8_pdf_bytes: 425633
+lesson_8_pdf_bytes_equal_logged: yes
+lesson_8_pdf_pages_pdfinfo_now: 11
+lesson_8_pdf_pages_equal_log: yes
+lesson_8_pdf_sha256_logged: 8b0aaf6ae9d0356f429925a0d25245c918687e15d7fda232bb0ac8b3d228545b
+lesson_8_pdf_sha256_current: 8b0aaf6ae9d0356f429925a0d25245c918687e15d7fda232bb0ac8b3d228545b
+lesson_8_pdf_sha256_equal: yes
+lesson_8_pdf_sha256_equals_look_file: yes
+lesson_8_pdf_sha256_equals_review_result: yes
+lesson_8_pdf_sha256_equals_fix_round_log: yes
+lesson_8_package_sha256_equals_fix_round_log: yes
+lesson_8_pdf_tracked: 0
+lesson_8_page_text_sha_list_lines: 11
+lesson_8_page_text_sha_list_equals_current: yes
+lesson_8_pdf_text_thai_chars_now: 0
+lesson_8_look_check_path: measure/runs/math_p4_book1_20261213/look-check-lesson-8.md
+lesson_8_look_pages: 11
+lesson_8_look_pages_listed: 11
+lesson_8_look_blocking_found: 0
+lesson_8_look_blocking_open: 0
+lesson_8_look_changed_pages: none (first review)
+lesson_8_look_rule_9: not applicable
+lesson_8_look_rule_10: not applicable
+lesson_8_look_reviewer_run_id: 11206
+lesson_8_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_8_look_notes_open: 5
+lesson_8_look_fraction_print: not applicable (not a fraction lesson)
+lesson_8_look_sign_print: ok
+lesson_8_look_number_print: ok
+lesson_8_look_pages_equal_compile_pages: yes
+lesson_8_lesson_writer_run_id: 11199
+lesson_8_fix_run_id: 11210 (no package change)
+lesson_8_reviewer_independent: yes
+lesson_8_content_review_phase: 3
+lesson_8_review_result_graded_answers: 27
+lesson_8_review_result_answers_recomputed_right: 27
+
+### Lesson 9
+lesson_9_package_check_exit: 0
+lesson_9_package_check_steps: 12
+lesson_9_package_check_unknown_ids: 0
+lesson_9_package_check_thai_chars: 0
+lesson_9_package_check_slots: 114
+lesson_9_package_check_fails: 0
+lesson_9_package_check_warns: 4
+lesson_9_package_check_result: pass
+lesson_9_package_check_equals_lesson_log: yes
+lesson_9_slot_list_lines: 114
+lesson_9_slot_list_lines_equal_slots_label: yes
+lesson_9_slot_list_path: ~/Desktop/handoff/math-p4-b1/slots/m09.txt
+lesson_9_slot_list_tracked: 0
+lesson_9_package_path: ~/Desktop/handoff/math-p4-b1/package/m09.json
+lesson_9_package_bytes: 26138
+lesson_9_package_bytes_equal_logged: yes
+lesson_9_package_sha256_current: 8f16d68008321e9e77e7e4b9a4b2b384f7ed6162507b1cd11120ead7016b888a
+lesson_9_package_sha256_logged: 8f16d68008321e9e77e7e4b9a4b2b384f7ed6162507b1cd11120ead7016b888a
+lesson_9_package_sha256_equal: yes
+lesson_9_package_sha256_equals_print_compile_read: yes
+lesson_9_package_sha256_equals_review_result: yes
+lesson_9_package_sha256_in_look_file: yes
+lesson_9_package_meta_lesson_number: 9
+lesson_9_package_lesson_lesson_number: 9
+lesson_9_package_meta_grade: 4
+lesson_9_package_lesson_grade: 4
+lesson_9_package_meta_book: math-p4-book-1
+lesson_9_package_tracked: 0
+lesson_9_audit_hash_lines: 9
+lesson_9_audit_hash_current: yes
+lesson_9_indicator_order: ok
+lesson_9_indicator_order_line_in_lesson_log: yes
+lesson_9_print_compile_labels_source: lesson-09.log
+lesson_9_print_exit: 0
+lesson_9_pdfx_exit: 0
+lesson_9_make_pdfx_check_exit: 0
+lesson_9_repeat_exit: 0
+lesson_9_pages: 11
+lesson_9_page_size_ok: yes
+lesson_9_chrome_type3: 0
+lesson_9_pdfx_type3: 0
+lesson_9_pdfx_fonts_embedded: yes
+lesson_9_title_ok: yes
+lesson_9_titles_found: 12
+lesson_9_titles_in_order: yes
+lesson_9_key_heading_count: 0
+lesson_9_thai_chars_pdf: 0
+lesson_9_pdf_node_ids: 0
+lesson_9_printable_slots: 93
+lesson_9_answer_reference_slots: 21
+lesson_9_th_markers_equal_printable_slots: yes
+lesson_9_picture_boxes: 3
+lesson_9_fraction_elements: 0
+lesson_9_mixed_elements: 0
+lesson_9_numeric_slash_unconverted: 0
+lesson_9_sign_roundtrip_equal: yes
+lesson_9_repeat_text_equal: yes
+lesson_9_repeat_pages_equal: yes
+lesson_9_pdf_paths_in_repo: 0
+lesson_9_port_3127_closed: yes
+lesson_9_fraction_lessons_cross_check: ok
+lesson_9_page_text_sha_list: saved (~/.cache/math-g4-trial/page-sha/lesson-9.txt, 11 lines)
+lesson_9_pdf_path: ~/Desktop/handoff/math-p4-b1/pdf/Math-Advantage-P4-Book-1-Lesson-9_PDFX-1a.pdf
+lesson_9_pdf_bytes: 425386
+lesson_9_pdf_bytes_equal_logged: yes
+lesson_9_pdf_pages_pdfinfo_now: 11
+lesson_9_pdf_pages_equal_log: yes
+lesson_9_pdf_sha256_logged: dae5353da8f9c910861f09960841a8a115c1114b9c28d11eb81a024028268375
+lesson_9_pdf_sha256_current: dae5353da8f9c910861f09960841a8a115c1114b9c28d11eb81a024028268375
+lesson_9_pdf_sha256_equal: yes
+lesson_9_pdf_sha256_equals_look_file: yes
+lesson_9_pdf_sha256_equals_review_result: yes
+lesson_9_pdf_sha256_equals_fix_round_log: yes
+lesson_9_package_sha256_equals_fix_round_log: yes
+lesson_9_pdf_tracked: 0
+lesson_9_page_text_sha_list_lines: 11
+lesson_9_page_text_sha_list_equals_current: yes
+lesson_9_pdf_text_thai_chars_now: 0
+lesson_9_look_check_path: measure/runs/math_p4_book1_20261213/look-check-lesson-9.md
+lesson_9_look_pages: 11
+lesson_9_look_pages_listed: 11
+lesson_9_look_blocking_found: 0
+lesson_9_look_blocking_open: 0
+lesson_9_look_changed_pages: none (first review)
+lesson_9_look_rule_9: not applicable
+lesson_9_look_rule_10: not applicable
+lesson_9_look_reviewer_run_id: 11206
+lesson_9_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_9_look_notes_open: 5
+lesson_9_look_fraction_print: not applicable (not a fraction lesson)
+lesson_9_look_sign_print: ok
+lesson_9_look_number_print: ok
+lesson_9_look_pages_equal_compile_pages: yes
+lesson_9_lesson_writer_run_id: 11200
+lesson_9_fix_run_id: 11210 (no package change)
+lesson_9_reviewer_independent: yes
+lesson_9_content_review_phase: 3
+lesson_9_review_result_graded_answers: 27
+lesson_9_review_result_answers_recomputed_right: 27
+
+### Lesson 10
+lesson_10_package_check_exit: 0
+lesson_10_package_check_steps: 12
+lesson_10_package_check_unknown_ids: 0
+lesson_10_package_check_thai_chars: 0
+lesson_10_package_check_slots: 114
+lesson_10_package_check_fails: 0
+lesson_10_package_check_warns: 4
+lesson_10_package_check_result: pass
+lesson_10_package_check_equals_lesson_log: yes
+lesson_10_slot_list_lines: 114
+lesson_10_slot_list_lines_equal_slots_label: yes
+lesson_10_slot_list_path: ~/Desktop/handoff/math-p4-b1/slots/m10.txt
+lesson_10_slot_list_tracked: 0
+lesson_10_package_path: ~/Desktop/handoff/math-p4-b1/package/m10.json
+lesson_10_package_bytes: 26445
+lesson_10_package_bytes_equal_logged: yes
+lesson_10_package_sha256_current: 6fcc80d5bd8d63d8068b66f6b2753e90c48373952f70afcb865a92dbd0aea2a2
+lesson_10_package_sha256_logged: 6fcc80d5bd8d63d8068b66f6b2753e90c48373952f70afcb865a92dbd0aea2a2
+lesson_10_package_sha256_equal: yes
+lesson_10_package_sha256_equals_print_compile_read: yes
+lesson_10_package_sha256_equals_review_result: yes
+lesson_10_package_sha256_in_look_file: yes
+lesson_10_package_meta_lesson_number: 10
+lesson_10_package_lesson_lesson_number: 10
+lesson_10_package_meta_grade: 4
+lesson_10_package_lesson_grade: 4
+lesson_10_package_meta_book: math-p4-book-1
+lesson_10_package_tracked: 0
+lesson_10_audit_hash_lines: 9
+lesson_10_audit_hash_current: yes
+lesson_10_indicator_order: ok
+lesson_10_indicator_order_line_in_lesson_log: yes
+lesson_10_print_compile_labels_source: lesson-10.log
+lesson_10_print_exit: 0
+lesson_10_pdfx_exit: 0
+lesson_10_make_pdfx_check_exit: 0
+lesson_10_repeat_exit: 0
+lesson_10_pages: 11
+lesson_10_page_size_ok: yes
+lesson_10_chrome_type3: 0
+lesson_10_pdfx_type3: 0
+lesson_10_pdfx_fonts_embedded: yes
+lesson_10_title_ok: yes
+lesson_10_titles_found: 12
+lesson_10_titles_in_order: yes
+lesson_10_key_heading_count: 0
+lesson_10_thai_chars_pdf: 0
+lesson_10_pdf_node_ids: 0
+lesson_10_printable_slots: 93
+lesson_10_answer_reference_slots: 21
+lesson_10_th_markers_equal_printable_slots: yes
+lesson_10_picture_boxes: 3
+lesson_10_fraction_elements: 0
+lesson_10_mixed_elements: 0
+lesson_10_numeric_slash_unconverted: 0
+lesson_10_sign_roundtrip_equal: yes
+lesson_10_repeat_text_equal: yes
+lesson_10_repeat_pages_equal: yes
+lesson_10_pdf_paths_in_repo: 0
+lesson_10_port_3127_closed: yes
+lesson_10_fraction_lessons_cross_check: ok
+lesson_10_page_text_sha_list: saved (~/.cache/math-g4-trial/page-sha/lesson-10.txt, 11 lines)
+lesson_10_pdf_path: ~/Desktop/handoff/math-p4-b1/pdf/Math-Advantage-P4-Book-1-Lesson-10_PDFX-1a.pdf
+lesson_10_pdf_bytes: 426753
+lesson_10_pdf_bytes_equal_logged: yes
+lesson_10_pdf_pages_pdfinfo_now: 11
+lesson_10_pdf_pages_equal_log: yes
+lesson_10_pdf_sha256_logged: 23bf4580d223334d7540e6f285118233a168448644f2e175a43ff2da6054822a
+lesson_10_pdf_sha256_current: 23bf4580d223334d7540e6f285118233a168448644f2e175a43ff2da6054822a
+lesson_10_pdf_sha256_equal: yes
+lesson_10_pdf_sha256_equals_look_file: yes
+lesson_10_pdf_sha256_equals_review_result: yes
+lesson_10_pdf_sha256_equals_fix_round_log: yes
+lesson_10_package_sha256_equals_fix_round_log: yes
+lesson_10_pdf_tracked: 0
+lesson_10_page_text_sha_list_lines: 11
+lesson_10_page_text_sha_list_equals_current: yes
+lesson_10_pdf_text_thai_chars_now: 0
+lesson_10_look_check_path: measure/runs/math_p4_book1_20261213/look-check-lesson-10.md
+lesson_10_look_pages: 11
+lesson_10_look_pages_listed: 11
+lesson_10_look_blocking_found: 0
+lesson_10_look_blocking_open: 0
+lesson_10_look_changed_pages: none (first review)
+lesson_10_look_rule_9: not applicable
+lesson_10_look_rule_10: not applicable
+lesson_10_look_reviewer_run_id: 11206
+lesson_10_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_10_look_notes_open: 5
+lesson_10_look_fraction_print: not applicable (not a fraction lesson)
+lesson_10_look_sign_print: ok
+lesson_10_look_number_print: ok
+lesson_10_look_pages_equal_compile_pages: yes
+lesson_10_lesson_writer_run_id: 11202
+lesson_10_fix_run_id: 11210 (no package change)
+lesson_10_reviewer_independent: yes
+lesson_10_content_review_phase: 3
+lesson_10_review_result_graded_answers: 27
+lesson_10_review_result_answers_recomputed_right: 27
+
+### Lesson 11
+lesson_11_package_check_exit: 0
+lesson_11_package_check_steps: 12
+lesson_11_package_check_unknown_ids: 0
+lesson_11_package_check_thai_chars: 0
+lesson_11_package_check_slots: 114
+lesson_11_package_check_fails: 0
+lesson_11_package_check_warns: 4
+lesson_11_package_check_result: pass
+lesson_11_package_check_equals_lesson_log: yes
+lesson_11_slot_list_lines: 114
+lesson_11_slot_list_lines_equal_slots_label: yes
+lesson_11_slot_list_path: ~/Desktop/handoff/math-p4-b1/slots/m11.txt
+lesson_11_slot_list_tracked: 0
+lesson_11_package_path: ~/Desktop/handoff/math-p4-b1/package/m11.json
+lesson_11_package_bytes: 24660
+lesson_11_package_bytes_equal_logged: yes
+lesson_11_package_sha256_current: 9a6007468d4340d368ced9266ae041b846f0451bc48aa9588d98fefe2f28e479
+lesson_11_package_sha256_logged: 9a6007468d4340d368ced9266ae041b846f0451bc48aa9588d98fefe2f28e479
+lesson_11_package_sha256_equal: yes
+lesson_11_package_sha256_equals_print_compile_read: yes
+lesson_11_package_sha256_equals_review_result: yes
+lesson_11_package_sha256_in_look_file: yes
+lesson_11_package_meta_lesson_number: 11
+lesson_11_package_lesson_lesson_number: 11
+lesson_11_package_meta_grade: 4
+lesson_11_package_lesson_grade: 4
+lesson_11_package_meta_book: math-p4-book-1
+lesson_11_package_tracked: 0
+lesson_11_audit_hash_lines: 9
+lesson_11_audit_hash_current: yes
+lesson_11_indicator_order: ok
+lesson_11_indicator_order_line_in_lesson_log: yes
+lesson_11_print_compile_labels_source: lesson-11.log
+lesson_11_print_exit: 0
+lesson_11_pdfx_exit: 0
+lesson_11_make_pdfx_check_exit: 0
+lesson_11_repeat_exit: 0
+lesson_11_pages: 11
+lesson_11_page_size_ok: yes
+lesson_11_chrome_type3: 0
+lesson_11_pdfx_type3: 0
+lesson_11_pdfx_fonts_embedded: yes
+lesson_11_title_ok: yes
+lesson_11_titles_found: 12
+lesson_11_titles_in_order: yes
+lesson_11_key_heading_count: 0
+lesson_11_thai_chars_pdf: 0
+lesson_11_pdf_node_ids: 0
+lesson_11_printable_slots: 93
+lesson_11_answer_reference_slots: 21
+lesson_11_th_markers_equal_printable_slots: yes
+lesson_11_picture_boxes: 3
+lesson_11_fraction_elements: 0
+lesson_11_mixed_elements: 0
+lesson_11_numeric_slash_unconverted: 0
+lesson_11_sign_roundtrip_equal: yes
+lesson_11_repeat_text_equal: yes
+lesson_11_repeat_pages_equal: yes
+lesson_11_pdf_paths_in_repo: 0
+lesson_11_port_3127_closed: yes
+lesson_11_fraction_lessons_cross_check: ok
+lesson_11_page_text_sha_list: saved (~/.cache/math-g4-trial/page-sha/lesson-11.txt, 11 lines)
+lesson_11_pdf_path: ~/Desktop/handoff/math-p4-b1/pdf/Math-Advantage-P4-Book-1-Lesson-11_PDFX-1a.pdf
+lesson_11_pdf_bytes: 429183
+lesson_11_pdf_bytes_equal_logged: yes
+lesson_11_pdf_pages_pdfinfo_now: 11
+lesson_11_pdf_pages_equal_log: yes
+lesson_11_pdf_sha256_logged: e2a96bf345d038ef0f4dfe41cbc08529c6eef8280cc7d6ebbd810ec1afc14339
+lesson_11_pdf_sha256_current: e2a96bf345d038ef0f4dfe41cbc08529c6eef8280cc7d6ebbd810ec1afc14339
+lesson_11_pdf_sha256_equal: yes
+lesson_11_pdf_sha256_equals_look_file: yes
+lesson_11_pdf_sha256_equals_review_result: yes
+lesson_11_pdf_sha256_equals_fix_round_log: yes
+lesson_11_package_sha256_equals_fix_round_log: yes
+lesson_11_pdf_tracked: 0
+lesson_11_page_text_sha_list_lines: 11
+lesson_11_page_text_sha_list_equals_current: yes
+lesson_11_pdf_text_thai_chars_now: 0
+lesson_11_look_check_path: measure/runs/math_p4_book1_20261213/look-check-lesson-11.md
+lesson_11_look_pages: 11
+lesson_11_look_pages_listed: 11
+lesson_11_look_blocking_found: 0
+lesson_11_look_blocking_open: 0
+lesson_11_look_changed_pages: none (first review)
+lesson_11_look_rule_9: not applicable
+lesson_11_look_rule_10: not applicable
+lesson_11_look_reviewer_run_id: 11224
+lesson_11_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_11_look_notes_open: 6
+lesson_11_look_fraction_print: not applicable (not a fraction lesson)
+lesson_11_look_sign_print: ok
+lesson_11_look_number_print: ok
+lesson_11_look_pages_equal_compile_pages: yes
+lesson_11_lesson_writer_run_id: 11214
+lesson_11_fix_run_id: 11227 (no package change)
+lesson_11_reviewer_independent: yes
+lesson_11_content_review_phase: 4
+lesson_11_review_result_graded_answers: 27
+lesson_11_review_result_answers_recomputed_right: 27
+
+### Lesson 12
+lesson_12_package_check_exit: 0
+lesson_12_package_check_steps: 12
+lesson_12_package_check_unknown_ids: 0
+lesson_12_package_check_thai_chars: 0
+lesson_12_package_check_slots: 114
+lesson_12_package_check_fails: 0
+lesson_12_package_check_warns: 4
+lesson_12_package_check_result: pass
+lesson_12_package_check_equals_lesson_log: yes
+lesson_12_slot_list_lines: 114
+lesson_12_slot_list_lines_equal_slots_label: yes
+lesson_12_slot_list_path: ~/Desktop/handoff/math-p4-b1/slots/m12.txt
+lesson_12_slot_list_tracked: 0
+lesson_12_package_path: ~/Desktop/handoff/math-p4-b1/package/m12.json
+lesson_12_package_bytes: 24638
+lesson_12_package_bytes_equal_logged: yes
+lesson_12_package_sha256_current: 9719b51f8c12acf255065425e3404f2986182031c75e1b7ca82a62f553c4e9c7
+lesson_12_package_sha256_logged: 9719b51f8c12acf255065425e3404f2986182031c75e1b7ca82a62f553c4e9c7
+lesson_12_package_sha256_equal: yes
+lesson_12_package_sha256_equals_print_compile_read: yes
+lesson_12_package_sha256_equals_review_result: yes
+lesson_12_package_sha256_in_look_file: yes
+lesson_12_package_meta_lesson_number: 12
+lesson_12_package_lesson_lesson_number: 12
+lesson_12_package_meta_grade: 4
+lesson_12_package_lesson_grade: 4
+lesson_12_package_meta_book: math-p4-book-1
+lesson_12_package_tracked: 0
+lesson_12_audit_hash_lines: 9
+lesson_12_audit_hash_current: yes
+lesson_12_indicator_order: ok
+lesson_12_indicator_order_line_in_lesson_log: yes
+lesson_12_print_compile_labels_source: lesson-12.log
+lesson_12_print_exit: 0
+lesson_12_pdfx_exit: 0
+lesson_12_make_pdfx_check_exit: 0
+lesson_12_repeat_exit: 0
+lesson_12_pages: 11
+lesson_12_page_size_ok: yes
+lesson_12_chrome_type3: 0
+lesson_12_pdfx_type3: 0
+lesson_12_pdfx_fonts_embedded: yes
+lesson_12_title_ok: yes
+lesson_12_titles_found: 12
+lesson_12_titles_in_order: yes
+lesson_12_key_heading_count: 0
+lesson_12_thai_chars_pdf: 0
+lesson_12_pdf_node_ids: 0
+lesson_12_printable_slots: 93
+lesson_12_answer_reference_slots: 21
+lesson_12_th_markers_equal_printable_slots: yes
+lesson_12_picture_boxes: 3
+lesson_12_fraction_elements: 0
+lesson_12_mixed_elements: 0
+lesson_12_numeric_slash_unconverted: 0
+lesson_12_sign_roundtrip_equal: yes
+lesson_12_repeat_text_equal: yes
+lesson_12_repeat_pages_equal: yes
+lesson_12_pdf_paths_in_repo: 0
+lesson_12_port_3127_closed: yes
+lesson_12_fraction_lessons_cross_check: ok
+lesson_12_page_text_sha_list: saved (~/.cache/math-g4-trial/page-sha/lesson-12.txt, 11 lines)
+lesson_12_pdf_path: ~/Desktop/handoff/math-p4-b1/pdf/Math-Advantage-P4-Book-1-Lesson-12_PDFX-1a.pdf
+lesson_12_pdf_bytes: 429270
+lesson_12_pdf_bytes_equal_logged: yes
+lesson_12_pdf_pages_pdfinfo_now: 11
+lesson_12_pdf_pages_equal_log: yes
+lesson_12_pdf_sha256_logged: c76f06b9e611316769f7c88f077977486d7f046b9f12569ad33e0f3c65b19f3d
+lesson_12_pdf_sha256_current: c76f06b9e611316769f7c88f077977486d7f046b9f12569ad33e0f3c65b19f3d
+lesson_12_pdf_sha256_equal: yes
+lesson_12_pdf_sha256_equals_look_file: yes
+lesson_12_pdf_sha256_equals_review_result: yes
+lesson_12_pdf_sha256_equals_fix_round_log: yes
+lesson_12_package_sha256_equals_fix_round_log: yes
+lesson_12_pdf_tracked: 0
+lesson_12_page_text_sha_list_lines: 11
+lesson_12_page_text_sha_list_equals_current: yes
+lesson_12_pdf_text_thai_chars_now: 0
+lesson_12_look_check_path: measure/runs/math_p4_book1_20261213/look-check-lesson-12.md
+lesson_12_look_pages: 11
+lesson_12_look_pages_listed: 11
+lesson_12_look_blocking_found: 0
+lesson_12_look_blocking_open: 0
+lesson_12_look_changed_pages: none (first review)
+lesson_12_look_rule_9: not applicable
+lesson_12_look_rule_10: not applicable
+lesson_12_look_reviewer_run_id: 11224
+lesson_12_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_12_look_notes_open: 6
+lesson_12_look_fraction_print: not applicable (not a fraction lesson)
+lesson_12_look_sign_print: ok
+lesson_12_look_pages_equal_compile_pages: yes
+lesson_12_lesson_writer_run_id: 11217
+lesson_12_fix_run_id: 11227 (no package change)
+lesson_12_reviewer_independent: yes
+lesson_12_content_review_phase: 4
+lesson_12_review_result_graded_answers: 27
+lesson_12_review_result_answers_recomputed_right: 27
+
+### Lesson 13
+lesson_13_package_check_exit: 0
+lesson_13_package_check_steps: 12
+lesson_13_package_check_unknown_ids: 0
+lesson_13_package_check_thai_chars: 0
+lesson_13_package_check_slots: 114
+lesson_13_package_check_fails: 0
+lesson_13_package_check_warns: 4
+lesson_13_package_check_result: pass
+lesson_13_package_check_equals_lesson_log: yes
+lesson_13_slot_list_lines: 114
+lesson_13_slot_list_lines_equal_slots_label: yes
+lesson_13_slot_list_path: ~/Desktop/handoff/math-p4-b1/slots/m13.txt
+lesson_13_slot_list_tracked: 0
+lesson_13_package_path: ~/Desktop/handoff/math-p4-b1/package/m13.json
+lesson_13_package_bytes: 21576
+lesson_13_package_bytes_equal_logged: yes
+lesson_13_package_sha256_current: f0c28d525f276b7ed7e25eeeaae149eae9915180ceaaa9c6ed1849dd9b5b3db7
+lesson_13_package_sha256_logged: f0c28d525f276b7ed7e25eeeaae149eae9915180ceaaa9c6ed1849dd9b5b3db7
+lesson_13_package_sha256_equal: yes
+lesson_13_package_sha256_equals_print_compile_read: yes
+lesson_13_package_sha256_equals_review_result: yes
+lesson_13_package_sha256_in_look_file: yes
+lesson_13_package_meta_lesson_number: 13
+lesson_13_package_lesson_lesson_number: 13
+lesson_13_package_meta_grade: 4
+lesson_13_package_lesson_grade: 4
+lesson_13_package_meta_book: math-p4-book-1
+lesson_13_package_tracked: 0
+lesson_13_audit_hash_lines: 8
+lesson_13_audit_hash_current: yes
+lesson_13_indicator_order: ok
+lesson_13_indicator_order_line_in_lesson_log: yes
+lesson_13_print_compile_labels_source: lesson-13.log
+lesson_13_print_exit: 0
+lesson_13_pdfx_exit: 0
+lesson_13_make_pdfx_check_exit: 0
+lesson_13_repeat_exit: 0
+lesson_13_pages: 11
+lesson_13_page_size_ok: yes
+lesson_13_chrome_type3: 0
+lesson_13_pdfx_type3: 0
+lesson_13_pdfx_fonts_embedded: yes
+lesson_13_title_ok: yes
+lesson_13_titles_found: 12
+lesson_13_titles_in_order: yes
+lesson_13_key_heading_count: 0
+lesson_13_thai_chars_pdf: 0
+lesson_13_pdf_node_ids: 0
+lesson_13_printable_slots: 93
+lesson_13_answer_reference_slots: 21
+lesson_13_th_markers_equal_printable_slots: yes
+lesson_13_picture_boxes: 3
+lesson_13_fraction_elements: 106
+lesson_13_mixed_elements: 21
+lesson_13_numeric_slash_unconverted: 0
+lesson_13_sign_roundtrip_equal: yes
+lesson_13_repeat_text_equal: yes
+lesson_13_repeat_pages_equal: yes
+lesson_13_pdf_paths_in_repo: 0
+lesson_13_port_3127_closed: yes
+lesson_13_fraction_lessons_cross_check: ok
+lesson_13_page_text_sha_list: saved (~/.cache/math-g4-trial/page-sha/lesson-13.txt, 11 lines)
+lesson_13_pdf_path: ~/Desktop/handoff/math-p4-b1/pdf/Math-Advantage-P4-Book-1-Lesson-13_PDFX-1a.pdf
+lesson_13_pdf_bytes: 428781
+lesson_13_pdf_bytes_equal_logged: yes
+lesson_13_pdf_pages_pdfinfo_now: 11
+lesson_13_pdf_pages_equal_log: yes
+lesson_13_pdf_sha256_logged: cb85e4b6bc71fb2fac13d3cac57f647ede88b8169b9bae24ca79e4d55d73bada
+lesson_13_pdf_sha256_current: cb85e4b6bc71fb2fac13d3cac57f647ede88b8169b9bae24ca79e4d55d73bada
+lesson_13_pdf_sha256_equal: yes
+lesson_13_pdf_sha256_equals_look_file: yes
+lesson_13_pdf_sha256_equals_review_result: yes
+lesson_13_pdf_sha256_equals_fix_round_log: yes
+lesson_13_package_sha256_equals_fix_round_log: yes
+lesson_13_pdf_tracked: 0
+lesson_13_page_text_sha_list_lines: 11
+lesson_13_page_text_sha_list_equals_current: yes
+lesson_13_pdf_text_thai_chars_now: 0
+lesson_13_look_check_path: measure/runs/math_p4_book1_20261213/look-check-lesson-13.md
+lesson_13_look_pages: 11
+lesson_13_look_pages_listed: 11
+lesson_13_look_blocking_found: 0
+lesson_13_look_blocking_open: 0
+lesson_13_look_changed_pages: none (first review)
+lesson_13_look_rule_9: not applicable
+lesson_13_look_rule_10: not applicable
+lesson_13_look_reviewer_run_id: 11224
+lesson_13_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_13_look_notes_open: 5
+lesson_13_look_fraction_print: ok
+lesson_13_look_sign_print: ok
+lesson_13_look_pages_equal_compile_pages: yes
+lesson_13_lesson_writer_run_id: 11219
+lesson_13_fix_run_id: 11227 (no package change)
+lesson_13_reviewer_independent: yes
+lesson_13_content_review_phase: 4
+lesson_13_review_result_graded_answers: 27
+lesson_13_review_result_answers_recomputed_right: 27
+
+### Lesson 14
+lesson_14_package_check_exit: 0
+lesson_14_package_check_steps: 12
+lesson_14_package_check_unknown_ids: 0
+lesson_14_package_check_thai_chars: 0
+lesson_14_package_check_slots: 114
+lesson_14_package_check_fails: 0
+lesson_14_package_check_warns: 4
+lesson_14_package_check_result: pass
+lesson_14_package_check_equals_lesson_log: yes
+lesson_14_slot_list_lines: 114
+lesson_14_slot_list_lines_equal_slots_label: yes
+lesson_14_slot_list_path: ~/Desktop/handoff/math-p4-b1/slots/m14.txt
+lesson_14_slot_list_tracked: 0
+lesson_14_package_path: ~/Desktop/handoff/math-p4-b1/package/m14.json
+lesson_14_package_bytes: 22736
+lesson_14_package_bytes_equal_logged: yes
+lesson_14_package_sha256_current: 336355e1d5377c96162aa7ee71787fb5f62f3392b9b347028e3410a913e3f459
+lesson_14_package_sha256_logged: 336355e1d5377c96162aa7ee71787fb5f62f3392b9b347028e3410a913e3f459
+lesson_14_package_sha256_equal: yes
+lesson_14_package_sha256_equals_print_compile_read: yes
+lesson_14_package_sha256_equals_review_result: yes
+lesson_14_package_sha256_in_look_file: yes
+lesson_14_package_meta_lesson_number: 14
+lesson_14_package_lesson_lesson_number: 14
+lesson_14_package_meta_grade: 4
+lesson_14_package_lesson_grade: 4
+lesson_14_package_meta_book: math-p4-book-1
+lesson_14_package_tracked: 0
+lesson_14_audit_hash_lines: 9
+lesson_14_audit_hash_current: yes
+lesson_14_indicator_order: ok
+lesson_14_indicator_order_line_in_lesson_log: yes
+lesson_14_print_compile_labels_source: lesson-14.log
+lesson_14_print_exit: 0
+lesson_14_pdfx_exit: 0
+lesson_14_make_pdfx_check_exit: 0
+lesson_14_repeat_exit: 0
+lesson_14_pages: 11
+lesson_14_page_size_ok: yes
+lesson_14_chrome_type3: 0
+lesson_14_pdfx_type3: 0
+lesson_14_pdfx_fonts_embedded: yes
+lesson_14_title_ok: yes
+lesson_14_titles_found: 12
+lesson_14_titles_in_order: yes
+lesson_14_key_heading_count: 0
+lesson_14_thai_chars_pdf: 0
+lesson_14_pdf_node_ids: 0
+lesson_14_printable_slots: 93
+lesson_14_answer_reference_slots: 21
+lesson_14_th_markers_equal_printable_slots: yes
+lesson_14_picture_boxes: 3
+lesson_14_fraction_elements: 105
+lesson_14_mixed_elements: 28
+lesson_14_numeric_slash_unconverted: 0
+lesson_14_sign_roundtrip_equal: yes
+lesson_14_repeat_text_equal: yes
+lesson_14_repeat_pages_equal: yes
+lesson_14_pdf_paths_in_repo: 0
+lesson_14_port_3127_closed: yes
+lesson_14_fraction_lessons_cross_check: ok
+lesson_14_page_text_sha_list: saved (~/.cache/math-g4-trial/page-sha/lesson-14.txt, 11 lines)
+lesson_14_pdf_path: ~/Desktop/handoff/math-p4-b1/pdf/Math-Advantage-P4-Book-1-Lesson-14_PDFX-1a.pdf
+lesson_14_pdf_bytes: 430903
+lesson_14_pdf_bytes_equal_logged: yes
+lesson_14_pdf_pages_pdfinfo_now: 11
+lesson_14_pdf_pages_equal_log: yes
+lesson_14_pdf_sha256_logged: e7e4f33e95d2e5abdbf00bdb0e5c732089addcf26f8554be4819f72c65516d28
+lesson_14_pdf_sha256_current: e7e4f33e95d2e5abdbf00bdb0e5c732089addcf26f8554be4819f72c65516d28
+lesson_14_pdf_sha256_equal: yes
+lesson_14_pdf_sha256_equals_look_file: yes
+lesson_14_pdf_sha256_equals_review_result: yes
+lesson_14_pdf_sha256_equals_fix_round_log: yes
+lesson_14_package_sha256_equals_fix_round_log: yes
+lesson_14_pdf_tracked: 0
+lesson_14_page_text_sha_list_lines: 11
+lesson_14_page_text_sha_list_equals_current: yes
+lesson_14_pdf_text_thai_chars_now: 0
+lesson_14_look_check_path: measure/runs/math_p4_book1_20261213/look-check-lesson-14.md
+lesson_14_look_pages: 11
+lesson_14_look_pages_listed: 11
+lesson_14_look_blocking_found: 0
+lesson_14_look_blocking_open: 0
+lesson_14_look_changed_pages: none (first review)
+lesson_14_look_rule_9: not applicable
+lesson_14_look_rule_10: not applicable
+lesson_14_look_reviewer_run_id: 11224
+lesson_14_look_reviewer_route: claude-agent/sonnet#xhigh
+lesson_14_look_notes_open: 6
+lesson_14_look_fraction_print: ok
+lesson_14_look_sign_print: ok
+lesson_14_look_pages_equal_compile_pages: yes
+lesson_14_lesson_writer_run_id: 11221
+lesson_14_fix_run_id: 11227 (no package change)
+lesson_14_reviewer_independent: yes
+lesson_14_content_review_phase: 4
+lesson_14_review_result_graded_answers: 27
+lesson_14_review_result_answers_recomputed_right: 27
+
+## D2. AUDIT_FRESHNESS controls
+audit_freshness_control_real_log_passes: yes (8 hash lines)
+audit_freshness_control_one_changed_hash_fails: yes (fails as expected)
+audit_freshness_control_changed_package_fails: yes (fails as expected)
+audit_freshness_control_no_hash_lines_fails: yes (fails as expected)
+audit_freshness_controls_run: 4
+audit_hash_current_all_lessons: yes
+
+## E. SHAPE_AUDIT, INDICATOR_ORDER, LANGUAGE_AUDIT and DUPLICATE_AUDIT over the whole folder, and the file set
+shape_audit_exit: 0
+packages_found: 14
+hint_words_out_of_range: 0
+pictures_not_three: 0
+picture_slot_ids_not_unique: 0
+picture_file_keys: 0
+file_lesson_numbers_equal: yes
+expr_ascii_division: 0
+expr_letter_times: 0
+expr_hyphen_minus: 0
+expr_comma_decimal: 0
+expr_in_forbidden_field: 0
+file_set: m01.json,m02.json,m03.json,m04.json,m05.json,m06.json,m07.json,m08.json,m09.json,m10.json,m11.json,m12.json,m13.json,m14.json
+file_set_lesson_numbers: 1/1/1,2/2/2,3/3/3,4/4/4,5/5/5,6/6/6,7/7/7,8/8/8,9/9/9,10/10/10,11/11/11,12/12/12,13/13/13,14/14/14 (file name number, meta.lesson_number, lesson.lesson_number)
+file_set_count: 14
+file_set_complete: yes
+file_set_expected_last: 14
+file_set_missing_numbers: none
+file_set_extra_files: none
+expected_last_option: not in the pinned shape audit script (the script was not edited); the file set check above is by this scratch script
+indicator_order_exit: 0
+lesson: 1 indicator_order: ok
+lesson: 2 indicator_order: ok
+lesson: 3 indicator_order: ok
+lesson: 4 indicator_order: ok
+lesson: 5 indicator_order: ok
+lesson: 6 indicator_order: ok
+lesson: 7 indicator_order: ok
+lesson: 8 indicator_order: ok
+lesson: 9 indicator_order: ok
+lesson: 10 indicator_order: ok
+lesson: 11 indicator_order: ok
+lesson: 12 indicator_order: ok
+lesson: 13 indicator_order: ok
+lesson: 14 indicator_order: ok
+indicator_order_result: pass
+indicator_order_lessons_ok: 14 of 14
+language_audit_exit: 0
+sentences_over_limit: 0
+imperatives_over_limit: 0
+choices_over_limit: 0
+duplicate_audit_exit: 0
+duplicate_whole_values: 0
+duplicate_sentence_runs_4plus: 0
+duplicate_titles: 0
+fixed_frames_listed: 4
+release_verify_exit: 0
+release_verify_nodes_release: 84
+release_verify_nodes_snapshot: 84
+release_verify_sha256: ok
+release_verify_ids: ok
+release_verify_label_check: ok
+release_verify_result: ok
+handoff_package_folder_files: 14
+
+## E2. The real-folder controls on a scratch copy (outside the repository)
+scratch_copy_folder: ~/.cache/math-g4-trial/p3verify/folder-copy/ (a copy of the 14 real packages and the real order file; removed at the end)
+control_copy_good_exit: 0
+control_copy_good_lessons_ok: 14 of 14
+control_copy_good_result: pass
+control_moved_line_exit: 1
+control_moved_line_prints_mismatch: yes (2 lessons print mismatch)
+control_moved_line_result: fail
+control_moved_line_what: lines 1 and 2 of the real order file were swapped in the copy
+control_moved_line_verdict: ok
+control_renamed_file_shape_audit_exit: 1
+control_renamed_file_shape_audit_file_lesson_numbers_equal: no
+control_renamed_file_set: m01.json,m02.json,m03.json,m04.json,m05.json,m06.json,m07.json,m08.json,m09.json,m10.json,m11.json,m12.json,m13.json,m15.json
+control_renamed_file_file_set_complete: no (the file set is not m01 to m14)
+control_renamed_file_indicator_order_exit: 2
+control_renamed_file_indicator_order_message: file_number_mismatch
+control_renamed_file_verdict: ok
+control_removed_last_file_shape_audit_exit: 0
+control_removed_last_file_packages_found: 13
+control_removed_last_file_set: m01.json,m02.json,m03.json,m04.json,m05.json,m06.json,m07.json,m08.json,m09.json,m10.json,m11.json,m12.json,m13.json
+control_removed_last_file_file_set_complete: no (expected last lesson 14, the last file is lesson 13)
+control_removed_last_file_indicator_order_exit: 0
+control_removed_last_file_indicator_order_lessons_ok: 13 of 14
+control_removed_last_file_pinned_scripts_alone_miss_it: yes (the shape audit exits 0 with packages_found 13 and the order check exits 0 with 13 lessons ok; only the file set check by script catches it)
+control_removed_last_file_verdict: ok
+scratch_copy_removed: yes
+
+## F. ORDER_PREFLIGHT, the topic check again
+preflight_log_p4_indicators: 22
+preflight_log_p4_indicators_in_order_file: 22
+preflight_log_order_file_sha256: 5854e434d55bb8dd04b172924d9959d89e2f9499514cdbabdc3bc6c2ec41c25a
+preflight_log_lessons_that_can_be_written: 14
+preflight_log_shortfall: 0
+preflight_log_p3_key_reproduces_p3_file: yes
+preflight_log_topics_unique: yes
+preflight_log_fraction_lessons: 3,4,13,14
+preflight_log_decimal_lessons: 5,6
+preflight_log_operation_lessons: 7,9,10
+recheck_order_file_sha256: 5854e434d55bb8dd04b172924d9959d89e2f9499514cdbabdc3bc6c2ec41c25a
+recheck_order_file_sha256_equals_log: yes
+recheck_order_file_lines: 22
+recheck_order_file_sort_u_equals_lines: yes
+recheck_order_file_ascii: yes
+recheck_order_ids_in_snapshot: 22 of 22
+recheck_topics_file_lines: 14
+recheck_topics_data_rows: 14
+recheck_topics_columns: 5
+topics_unique: yes
+recheck_topics_unique_control_two_equal_topics: no (as expected)
+recheck_topics_ids_match_order_head: yes
+order_file_tracked: 0
+topics_file_tracked: 0
+snapshot_sha256: 59f2ab5bf6c8a85573d38931a645fc5e6e9273c224c8f1a0350fb6557e34615e
+snapshot_equals_p3: yes
+snapshot_in_repository: no (git ls-files names holding the snapshot file name: 0)
+
+## G. The content reviews of the three lesson phases: result paths, blocking findings, the fix rounds
+
+### Phase 2 (lessons 1 to 5)
+phase_2_content_review_result_path: measure/runs/math_p4_book1_20261213/review-content-p2.json
+phase_2_content_review_log_path: measure/runs/math_p4_book1_20261213/review-content-p2.log
+phase_2_content_review_run_id: 11180
+phase_2_content_review_route: claude-agent/sonnet#xhigh
+phase_2_content_review_verdict: pass
+phase_2_blocking_findings_found: 0
+phase_2_blocking_findings_open: 0
+phase_2_blocking_findings_found_json: 0
+phase_2_blocking_findings_open_json: 0
+phase_2_blocking_first_pass_rows: 0
+phase_2_follow_up_rows_review_result: 0
+phase_2_blocking_found_by_lesson: 1: 0, 2: 0, 3: 0, 4: 0, 5: 0
+phase_2_look_blocking_found_by_lesson: 1: 0, 2: 0, 3: 0, 4: 0, 5: 0
+phase_2_nonblocking_findings: 9
+phase_2_pages_read: 55
+phase_2_graded_answers_recomputed_right: 135 of 135
+phase_2_fix_round_log_path: measure/runs/math_p4_book1_20261213/fix-round-p2.log
+phase_2_fix_round_run_id: 11182
+phase_2_fix_round_blocking_found_in_review: 0
+phase_2_fix_round_blocking_found: 0
+phase_2_fix_round_findings_fixed: none
+phase_2_fix_round_package_changes: 0
+phase_2_fix_round_pdfs_changed: 0
+phase_2_fix_round_packages_changed: 0
+phase_2_fix_round_follow_up_rows: 0 (none appended: no blocking finding existed)
+phase_2_phase_e_needed: no (no finding has cause product)
+phase_2_blocking_findings_found_not_reduced: yes (the review result, the review log and the fix round log agree; the first-pass row count equals found)
+phase_2_blocking_findings_open_is_zero: yes
+phase_2_review_content_p2_log_commit: 37f7a261568206cd2a1374587f0ea63c2e23209e
+phase_2_review_content_p2_log_commit_equals_plan: yes
+phase_2_fix_round_p2_log_commit: 0f8e510b4e7dd0631e807f7f8d915168d274b8cc
+phase_2_fix_round_p2_log_commit_equals_plan: yes
+phase_2_look_check_files: look-check-lesson-1.md,look-check-lesson-2.md,look-check-lesson-3.md,look-check-lesson-4.md,look-check-lesson-5.md
+phase_2_review_files_committed: 7 (5 look check files, the result JSON and the log)
+
+### Phase 3 (lessons 6 to 10)
+phase_3_content_review_result_path: measure/runs/math_p4_book1_20261213/review-content-p3.json
+phase_3_content_review_log_path: measure/runs/math_p4_book1_20261213/review-content-p3.log
+phase_3_content_review_run_id: 11206
+phase_3_content_review_route: claude-agent/sonnet#xhigh
+phase_3_content_review_verdict: pass
+phase_3_blocking_findings_found: 0
+phase_3_blocking_findings_open: 0
+phase_3_blocking_findings_found_json: 0
+phase_3_blocking_findings_open_json: 0
+phase_3_blocking_first_pass_rows: 0
+phase_3_follow_up_rows_review_result: 0
+phase_3_blocking_found_by_lesson: 6: 0, 7: 0, 8: 0, 9: 0, 10: 0
+phase_3_look_blocking_found_by_lesson: 6: 0, 7: 0, 8: 0, 9: 0, 10: 0
+phase_3_nonblocking_findings: 12
+phase_3_pages_read: 55
+phase_3_graded_answers_recomputed_right: 135 of 135 (120 by script, 15 language m
+phase_3_fix_round_log_path: measure/runs/math_p4_book1_20261213/fix-round-p3.log
+phase_3_fix_round_run_id: 11210
+phase_3_fix_round_blocking_found_in_review: 0
+phase_3_fix_round_blocking_found: 0
+phase_3_fix_round_findings_fixed: none
+phase_3_fix_round_package_changes: 0
+phase_3_fix_round_pdfs_changed: 0
+phase_3_fix_round_packages_changed: 0
+phase_3_fix_round_follow_up_rows: 0 (none appended: no blocking finding existed)
+phase_3_phase_e_needed: no (no finding has cause product)
+phase_3_blocking_findings_found_not_reduced: yes (the review result, the review log and the fix round log agree; the first-pass row count equals found)
+phase_3_blocking_findings_open_is_zero: yes
+phase_3_review_content_p3_log_commit: d55a913589e85c5052a2ba44c5cfc5b44e821fb4
+phase_3_review_content_p3_log_commit_equals_plan: yes
+phase_3_fix_round_p3_log_commit: 44f66dc08ccf34c6f489ff6eb560e99463ee94ac
+phase_3_fix_round_p3_log_commit_equals_plan: yes
+phase_3_look_check_files: look-check-lesson-6.md,look-check-lesson-7.md,look-check-lesson-8.md,look-check-lesson-9.md,look-check-lesson-10.md
+phase_3_review_files_committed: 7 (5 look check files, the result JSON and the log)
+
+### Phase 4 (lessons 11 to 14)
+phase_4_content_review_result_path: measure/runs/math_p4_book1_20261213/review-content-p4.json
+phase_4_content_review_log_path: measure/runs/math_p4_book1_20261213/review-content-p4.log
+phase_4_content_review_run_id: 11224
+phase_4_content_review_route: claude-agent/sonnet#xhigh
+phase_4_content_review_verdict: pass
+phase_4_blocking_findings_found: 0
+phase_4_blocking_findings_open: 0
+phase_4_blocking_findings_found_json: 0
+phase_4_blocking_findings_open_json: 0
+phase_4_blocking_first_pass_rows: 0
+phase_4_follow_up_rows_review_result: 0
+phase_4_blocking_found_by_lesson: 11: 0, 12: 0, 13: 0, 14: 0
+phase_4_look_blocking_found_by_lesson: 11: 0, 12: 0, 13: 0, 14: 0
+phase_4_nonblocking_findings: 15
+phase_4_pages_read: 44
+phase_4_graded_answers_recomputed_right: 108 of 108 (92 by script, 16 explain and
+phase_4_fix_round_log_path: measure/runs/math_p4_book1_20261213/fix-round-p4.log
+phase_4_fix_round_run_id: 11227
+phase_4_fix_round_blocking_found_in_review: 0
+phase_4_fix_round_blocking_found: 0
+phase_4_fix_round_findings_fixed: none
+phase_4_fix_round_package_changes: 0
+phase_4_fix_round_pdfs_changed: 0
+phase_4_fix_round_packages_changed: 0
+phase_4_fix_round_follow_up_rows: 0 (none appended: no blocking finding existed)
+phase_4_phase_e_needed: no (no finding has cause product)
+phase_4_blocking_findings_found_not_reduced: yes (the review result, the review log and the fix round log agree; the first-pass row count equals found)
+phase_4_blocking_findings_open_is_zero: yes
+phase_4_review_content_p4_log_commit: 428a6ab797e65bf2a56f820c18f7ec32bdba07b2
+phase_4_review_content_p4_log_commit_equals_plan: yes
+phase_4_fix_round_p4_log_commit: 1dbfbe8608e57fa3758a05b894e4e41b20960d26
+phase_4_fix_round_p4_log_commit_equals_plan: yes
+phase_4_look_check_files: look-check-lesson-11.md,look-check-lesson-12.md,look-check-lesson-13.md,look-check-lesson-14.md
+phase_4_review_files_committed: 6 (4 look check files, the result JSON and the log)
+
+### The exception record and Phase E
+exception_record_sections: P1
+exception_record_openings_in_file: 0
+phase_e_look_checks: none (Phase E never opened; no section E1 or E2 exists in the exception record)
+phase_e_openings: 0
+phase_e_needed: no (no finding has cause product in any of the three phases)
+blocking_findings_found_card_total: 0
+blocking_findings_open_card_total: 0
+follow_up_rows_card_total: 0
+
+## G2. The review pass of the card (Review A and Review C, one pass)
+review_a_result_path: measure/runs/math_p4_book1_20261213/review-a-p4-bea18be3.json
+review_a_log_path: measure/runs/math_p4_book1_20261213/review-a-p4-bea18be3.log
+review_a_run_id: 11230
+review_a_route: claude-agent/opus#medium
+review_a_status: pass
+review_a_audited_head: bea18be36023bfa3e8f7184efd14fc230986646c
+review_a_blocking_findings_found: 0
+review_a_blocking_findings_open: 0
+review_a_blocking_findings_found_log: 0
+review_a_blocking_findings_open_log: 0
+review_a_nonblocking_ids: R1,R2,R3,R4,R5,R6,R7
+review_a_nonblocking_count: 7
+review_a_retry_recommendation: none
+review_a_result_commit: 79f115add0d1279551beb2bfc9c478ba39367527
+review_c_result_path: measure/runs/math_p4_book1_20261213/review-c-p4-bea18be3.json
+review_c_log_path: measure/runs/math_p4_book1_20261213/review-c-p4-bea18be3.log
+review_c_run_id: 11231
+review_c_route: claude-agent/opus#high
+review_c_status: pass
+review_c_audited_head: bea18be36023bfa3e8f7184efd14fc230986646c
+review_c_blocking_findings_found: 0
+review_c_blocking_findings_open: 0
+review_c_blocking_findings_found_log: 0
+review_c_blocking_findings_open_log: 0
+review_c_nonblocking_ids: C1,C2
+review_c_nonblocking_count: 2
+review_c_retry_recommendation: none
+review_c_result_commit: 79f115add0d1279551beb2bfc9c478ba39367527
+review_pass_commit: 79f115add0d1279551beb2bfc9c478ba39367527
+review_pass_commit_equals_plan: yes
+review_pass_files_committed: 4
+review_pass_audited_head_is_ancestor_of_head: yes
+review_pass_blocking_findings_found: 0
+review_pass_blocking_findings_open: 0
+review_pass_nonblocking_total: 9
+review_pass_fix_round_log_path: measure/runs/math_p4_book1_20261213/fix-round-review-pass-p4.log
+review_pass_fix_round_run_id: 11233
+review_pass_fix_round_blocking_found: 0
+review_pass_fix_round_findings_fixed: none
+review_pass_fix_round_package_changes: 0
+review_pass_fix_round_packages_changed: 0
+review_pass_fix_round_pdfs_changed: 0
+review_pass_fix_round_phase_e_needed: no
+review_pass_fix_round_memory_commit: a563bcbc1721ab80265f85bc6173a211e57143f2
+review_pass_fix_round_log_commit: eb094358fd9f722169b8daa353918bad4545a288
+review_pass_fix_round_log_commit_equals_plan: yes
+
+## H. LOOK_FILE_LINT and REVIEW_RESULT_LINT (scratch scripts; guards.py holds no scenario for them)
+lint_scripts_sha256_lint2_py: 7e4605e68dabff3a7b70b008b6c4c8d9df934faba6fb6076d62a5433b9328b96
+lint_scripts_sha256_lint2_controls_py: 6e7c6e619c993c1f2fe45a4d17c713a932a1fe94d589a248bb0197fc4324b517
+lint_scripts_location: ~/.cache/math-g4-trial/p4verify/ (scratch, outside the repository; the Phase 3 scripts of p3verify copied and widened to lessons 1 to 14 and the three phase results; not part of the pinned audit scripts)
+
+control: look_good_passes expected_exit: 0 real_exit: 0 expected_messages: none real_messages: none verdict: ok
+control: look_page_row_removed_fails expected_exit: 1 real_exit: 1 expected_messages: row_count_mismatch,page_numbers_not_1_to_pages real_messages: row_count_mismatch,page_numbers_not_1_to_pages verdict: ok
+control: look_rule9_pass_fails expected_exit: 1 real_exit: 1 expected_messages: rule9_not_na real_messages: rule9_not_na verdict: ok
+control: look_blocking_row_no_cause_fails expected_exit: 1 real_exit: 1 expected_messages: blocking_without_cause real_messages: blocking_without_cause verdict: ok
+control: look_fraction_lesson_no_label_fails expected_exit: 1 real_exit: 1 expected_messages: fraction_label_missing real_messages: fraction_label_missing verdict: ok
+control: look_non_fraction_lesson_no_label_passes expected_exit: 0 real_exit: 0 expected_messages: none real_messages: none verdict: ok
+control: look_wrong_pdf_sha256_fails expected_exit: 1 real_exit: 1 expected_messages: pdf_sha256_mismatch real_messages: pdf_sha256_mismatch verdict: ok
+control: review_good_passes expected_exit: 0 real_exit: 0 expected_messages: none real_messages: none verdict: ok
+control: review_fix_round_set_found_zero_fails expected_exit: 1 real_exit: 1 expected_messages: found_mismatch real_messages: found_mismatch verdict: ok
+control: review_first_pass_row_deleted_fails expected_exit: 1 real_exit: 1 expected_messages: found_mismatch,first_pass_row_removed real_messages: found_mismatch,first_pass_row_removed verdict: ok
+control: review_open_differs_from_rows_fails expected_exit: 1 real_exit: 1 expected_messages: open_mismatch real_messages: open_mismatch verdict: ok
+control: review_row_without_cause_fails expected_exit: 1 real_exit: 1 expected_messages: row_field_missing real_messages: row_field_missing verdict: ok
+synthetic_controls_run: 12
+synthetic_controls_ok: 12
+
+look_file_lint_lesson_1: exit 0, pages 11, rows 11, messages none, result pass
+look_file_lint_lesson_2: exit 0, pages 11, rows 11, messages none, result pass
+look_file_lint_lesson_3: exit 0, pages 11, rows 11, messages none, result pass
+look_file_lint_lesson_4: exit 0, pages 11, rows 11, messages none, result pass
+look_file_lint_lesson_5: exit 0, pages 11, rows 11, messages none, result pass
+look_file_lint_lesson_6: exit 0, pages 11, rows 11, messages none, result pass
+look_file_lint_lesson_7: exit 0, pages 11, rows 11, messages none, result pass
+look_file_lint_lesson_8: exit 0, pages 11, rows 11, messages none, result pass
+look_file_lint_lesson_9: exit 0, pages 11, rows 11, messages none, result pass
+look_file_lint_lesson_10: exit 0, pages 11, rows 11, messages none, result pass
+look_file_lint_lesson_11: exit 0, pages 11, rows 11, messages none, result pass
+look_file_lint_lesson_12: exit 0, pages 11, rows 11, messages none, result pass
+look_file_lint_lesson_13: exit 0, pages 11, rows 11, messages none, result pass
+look_file_lint_lesson_14: exit 0, pages 11, rows 11, messages none, result pass
+look_file_lint_real_files_result: pass
+review_result_lint_real_file_phase_2: exit 0, messages none, result pass
+review_result_lint_real_phase_2_found: 0
+review_result_lint_real_phase_2_open: 0
+review_result_lint_real_phase_2_first_pass_rows: 0
+review_result_lint_real_phase_2_follow_up_rows: 0
+review_result_lint_real_file_phase_3: exit 0, messages none, result pass
+review_result_lint_real_phase_3_found: 0
+review_result_lint_real_phase_3_open: 0
+review_result_lint_real_phase_3_first_pass_rows: 0
+review_result_lint_real_phase_3_follow_up_rows: 0
+review_result_lint_real_file_phase_4: exit 0, messages none, result pass
+review_result_lint_real_phase_4_found: 0
+review_result_lint_real_phase_4_open: 0
+review_result_lint_real_phase_4_first_pass_rows: 0
+review_result_lint_real_phase_4_follow_up_rows: 0
+review_result_lint_real_files_result: pass
+
+control: real_look_unchanged_copy_passes expected_exit: 0 real_exit: 0 expected_messages: none real_messages: none verdict: ok
+control: real_look_one_page_row_removed_fails expected_exit: 1 real_exit: 1 expected_messages: row_count_mismatch,page_numbers_not_1_to_pages real_messages: row_count_mismatch,page_numbers_not_1_to_pages verdict: ok
+control: real_look_wrong_pdf_sha256_fails expected_exit: 1 real_exit: 1 expected_messages: pdf_sha256_mismatch real_messages: pdf_sha256_mismatch verdict: ok
+control: real_look_fraction_label_removed_fails expected_exit: 1 real_exit: 1 expected_messages: fraction_label_missing real_messages: fraction_label_missing verdict: ok
+control: real_look_rule9_pass_fails expected_exit: 1 real_exit: 1 expected_messages: rule9_not_na real_messages: rule9_not_na verdict: ok
+control: real_review_shape_with_one_row_passes expected_exit: 0 real_exit: 0 expected_messages: none real_messages: none verdict: ok
+control: real_review_found_reduced_fails expected_exit: 1 real_exit: 1 expected_messages: found_mismatch real_messages: found_mismatch verdict: ok
+control: real_review_follow_up_for_unknown_row_fails expected_exit: 1 real_exit: 1 expected_messages: first_pass_row_removed real_messages: first_pass_row_removed verdict: ok
+control: real_review_first_pass_row_deleted_fails expected_exit: 1 real_exit: 1 expected_messages: found_mismatch,open_mismatch real_messages: found_mismatch,open_mismatch verdict: ok
+real_file_controls_run: 9
+real_file_controls_ok: 9
+lint_controls_run: 21
+lint_controls_ok: 21
+lint_controls_result: pass
+look_file_lint: pass
+review_result_lint: pass
+lint_controls_exit: 0
+
+## I. SHARED_PRINT_GUARD, SCHEMA_DIFF_GUARD, EXCEPTION_GUARD, LOOK_CONTRACT_GUARD, SCIENCE_FREEZE_GUARD, THAI_GREP, RELEASE_LEAK_CHECK
+
+### THAI_GREP, the handoff part and RELEASE_LEAK_CHECK (head form)
+thai_grep_form: head
+thai_grep_exit: 1
+thai_grep_output_lines: 0
+thai_grep_stderr_lines: 0
+thai_grep_result: pass
+thai_grep_control_exit: 0
+thai_grep_control_count: 1
+thai_grep_control_result: pass
+thai_scratch_control_hit_file: exit 0, 1 output line
+thai_scratch_control_clean_file: exit 1, 0 output lines
+thai_scratch_control_wrong_flag_order: exit 128 (a flag after the revision exits 128 or errors)
+thai_grep_scratch_controls_result: pass
+
+handoff_grep_exit: 1
+handoff_files_package: 14
+handoff_files_topics: 2
+handoff_files_slots: 14
+handoff_thai_files_nonzero: 0
+handoff_thai_result: pass
+
+release_leak_form: head
+release_leak_clause1_exit: 1
+release_leak_clause1_output_lines: 0
+release_leak_content_tracked: 0
+release_leak_control_th_primary: 6
+release_leak_control_math_standard: 1
+release_leak_control_release_prefix: 2
+track_files: 76
+release_leak_pattern_a_exit: 1
+release_leak_pattern_a_output_lines: 0
+release_leak_pattern_b_exit: 1
+release_leak_pattern_b_output_lines: 0
+release_leak_pattern_c_exit: 1
+release_leak_pattern_c_output_lines: 0
+node_ids_loaded: 84
+snapshot_nodes: 84
+node_ids_equal_snapshot_ids: yes
+real_id_hits: 0
+real_id_scan_exit: 1
+node_id_memory_scope_scan: run over the same roots plus the memory files below
+real_id_memory_scope_hits: 0
+real_id_memory_scope_exit: 1
+release_leak_control_pattern_b_on_fixture: 7
+release_leak_scratch_pattern_c_one_segment_trips: yes
+release_leak_scratch_pattern_c_two_segments_trips: yes
+release_leak_scratch_pattern_c_file_name_token_trips: no
+release_leak_scratch_pattern_c_grammar_word_trips: no
+real_id_control_scratch_list_prints_file: yes
+real_id_control_empty_list_exit: 1
+real_id_control_empty_list_node_ids_loaded: 0
+real_id_control_empty_list_result: not applicable
+release_leak_scratch_controls_result: pass
+release_leak_result: pass
+thai_and_leak_all_pass: yes
+
+handoff_files_pdf: 14
+handoff_thai_chars_pdf_text_total: 0
+handoff_thai_pdf_result: pass
+handoff_topics_files: 2
+handoff_files_total: 30
+
+### guards.py on the real repository, since the Phase 4 base (the phase form)
+guards_repo_exit: 1
+schema_commits_checked: 0
+schema_rest_changed: 0
+schema_science_changed_not_in_science_record: 0
+schema_math_block_changed_commits: 0
+schema_math_hunk_deleted: 0
+schema_math_hunk_added: 0
+five_files_commits: 0
+track_files: 76
+guard_schema_result: pass
+commits_touching_product_not_in_record: 0
+record_sha_not_full: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: no
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+sections_missing_base_sha: 0
+e2_without_e1_closed: 0
+record_lines_added_in_reconcile: 0
+guard_exception_result: pass
+script_form_science_commits_not_in_science_record: 0
+script_form_science_files_equal_science_record: yes
+script_form_math_commits_touching_science: 1
+script_form_science_record_commits_in_phase: 0
+script_form_guard_science_result: fail
+math_track_commits_touching_shared: 0
+guard_shared_result: pass
+script_form_guard_result: fail
+
+### guards.py on the real repository, since the Phase 1 base (the history form, one schema commit)
+since_phase_1_base_guards_repo_exit: 1
+since_phase_1_base_schema_commits_checked: 1
+since_phase_1_base_schema_rest_changed: 0
+since_phase_1_base_schema_science_changed_not_in_science_record: 0
+since_phase_1_base_schema_math_block_changed_commits: 1
+since_phase_1_base_schema_math_hunk_deleted: 1
+since_phase_1_base_schema_math_hunk_added: 1
+since_phase_1_base_five_files_commits: 0
+since_phase_1_base_track_files: 76
+since_phase_1_base_guard_schema_result: pass
+since_phase_1_base_commits_touching_product_not_in_record: 0
+since_phase_1_base_record_sha_not_full: 0
+since_phase_1_base_recorded_commits_invalid: 0
+since_phase_1_base_exception_files_subset_of_record: yes
+since_phase_1_base_exception_files_equal_record: no
+since_phase_1_base_recorded_commits_with_extra_paths: 0
+since_phase_1_base_openings_used: 0
+since_phase_1_base_sections_missing_base_sha: 0
+since_phase_1_base_e2_without_e1_closed: 0
+since_phase_1_base_record_lines_added_in_reconcile: 0
+since_phase_1_base_guard_exception_result: pass
+since_phase_1_base_script_form_science_commits_not_in_science_record: 1
+since_phase_1_base_script_form_science_files_equal_science_record: no
+since_phase_1_base_script_form_math_commits_touching_science: 1
+since_phase_1_base_script_form_science_record_commits_in_phase: 0
+since_phase_1_base_script_form_guard_science_result: fail
+since_phase_1_base_math_track_commits_touching_shared: 0
+since_phase_1_base_guard_shared_result: pass
+since_phase_1_base_script_form_guard_result: fail
+since_phase_1_base_git_log_product_and_schema_commits: 21
+since_phase_1_base_record_lines_total: 21
+since_phase_1_base_record_shas_unique: 21
+since_phase_1_base_commits_in_log_not_in_record: 0
+since_phase_1_base_record_lines_not_in_log: 0
+since_phase_1_base_record_sha_not_full_by_hand: 0
+since_phase_1_base_record_lines_added_in_reconcile_check: recorded lines 21, commits 21, difference 0
+since_phase_1_base_record_sequence_runs: grade_red:5;grade_green:1;sign_red:7;sign_green:2;sign_red:1;sign_green:1;sign_red:1;sign_green:1;sign_red:1;sign_green:1
+
+### LOOK_CONTRACT_GUARD (the subset form of the gate row)
+look_contract_files_changed: 0
+look_contract_files_expected: 0
+look_contract_files_not_in_record: 0
+look_contract_recorded_commits_in_phase_range: 0
+look_contract_subset_result: pass
+since_phase_1_base_look_contract_files_changed: 4
+since_phase_1_base_look_contract_files_expected: 5
+since_phase_1_base_look_contract_files_not_in_record: 0
+since_phase_1_base_look_contract_subset_result: pass
+since_phase_1_base_look_contract_net_paths: dashboard/__tests__/math-lesson-grade.test.ts;dashboard/__tests__/math-print-signs.test.ts;dashboard/lib/math/render.ts;dashboard/lib/math/styles.ts
+since_phase_1_base_look_contract_union_minus_net_paths: dashboard/templates/partials/math/bilingual.html
+look_contract_subset_control_reverted_recorded_commit_passes_subset: ok
+look_contract_subset_control_reverted_recorded_commit_fails_equality: ok
+look_contract_subset_control_unrecorded_changed_file_fails_subset: ok
+look_contract_subset_control_empty_record_changed_file_fails_subset: ok
+look_contract_subset_control_no_change_no_record_passes_subset: ok
+look_contract_subset_controls_run: 5
+look_contract_subset_controls_ok: 5
+look_contract_subset_controls_result: pass
+bilingual_partial_equals_base: yes
+look_contract_equality_form_note: guards.py holds the equality form (known script difference, debt item 2 of the Phase 1 verification log); the gate row reads the subset rule
+
+### EXCEPTION_GUARD, the labels the task asks for
+exception_guard_openings_used: 0
+exception_guard_unrecorded_commits_since_track_base: 0
+record_lines_total: 21
+
+### SCIENCE_FREEZE_GUARD (the gate row form) and the schema blocks
+science_record_file: absent (an absent file is an empty record)
+science_record_lines: 0
+science_commits_not_in_science_record: 0
+science_files_equal_science_record: yes
+science_files_changed_since_phase_base: 0
+math_commits_touching_science: 0
+schema_science_block_lines_base: 282
+schema_science_block_lines_head: 282
+schema_science_block_byte_equal_base_head: yes
+schema_rest_byte_equal_base_head: yes
+schema_math_block_lines_deleted_base_to_head: 0
+schema_math_block_lines_added_base_to_head: 0
+science_freeze_gate_row_form_result: pass
+science_freeze_script_form_result: fail (known script issue)
+science_freeze_script_issue: dashboard/lib/workbook-schema.ts stands in the SCIENCE_LIST of the pinned script; the gate row list does not hold it; the Science block of the schema is checked by SCHEMA_DIFF_GUARD and by the byte comparison above
+science_gate_form_control_schema_only_commit_not_counted_gate_form: ok
+science_gate_form_control_science_file_empty_record_fails: ok
+science_gate_form_control_science_file_listed_passes: ok
+science_gate_form_control_math_commit_touching_science_counts_one: ok
+science_gate_form_controls_run: 4
+science_gate_form_controls_ok: 4
+science_gate_form_controls_result: pass
+since_phase_1_base_schema_math_block_lines_deleted_base_to_head: 1
+since_phase_1_base_schema_math_block_lines_added_base_to_head: 1
+since_phase_1_base_schema_math_block_changed_lines_name_grade: yes
+schema_diff_guard_note: the phase range holds 0 schema commits (Phase 4 changes no file outside measure/); the one schema commit of the card, the grade Green commit, shows in the since_phase_1_base labels
+heading_commit_parent_equals_phase_base: yes
+run_id_this_task: 11234 (claude-agent/sonnet#high; its log is written in this task, so the count below does not hold it)
+science_commits_since_phase_base: 0
+science_freeze_phase_form_result: pass
+
+## J. MEMORY_LIMITS and HYGIENE
+memory_task_log_path: measure/runs/math_p4_book1_20261213/memory-p4.log
+memory_task_run_id: 11228
+memory_task_commit: e31e7364bc4cbb2000a575155cdf379cf8d16e6f
+memory_task_log_commit: 3a85be6a737dddf88e2537a3bfac51bd3956d265
+memory_lines_before_tech_debt: 50
+memory_lines_after_tech_debt: 50
+memory_lines_after_tech_debt_in_memory_log: 50
+memory_room_left_tech_debt: 0
+memory_lines_after_tech_debt_at_memory_commit_e31e7364: 50
+memory_lines_after_tech_debt_at_review_pass_debt_commit_a563bcbc: 50
+memory_lines_before_lessons_learned: 50
+memory_lines_after_lessons_learned: 50
+memory_lines_after_lessons_learned_in_memory_log: 50
+memory_room_left_lessons_learned: 0
+memory_lines_after_lessons_learned_at_memory_commit_e31e7364: 50
+memory_lines_after_lessons_learned_at_review_pass_debt_commit_a563bcbc: 50
+memory_limits_note: both files hold exactly 50 lines; the memory task and the review pass debt commit each kept both files at 50 lines with the Science text byte-equal; this task does not edit them
+tech_debt_m4_n_ids_present: 36 of 36
+tech_debt_m4_r_ids_present: 7 of 7
+tech_debt_m4_c_ids_present: 2 of 2
+tracked_memory_thai_code_points: 0
+package_tracked: 0
+pdf_tracked: 0
+slot_list_tracked: 0
+topic_list_tracked: 0
+tracked_snapshot_json_files: 2
+tracked_snapshot_json_math_named: 0
+handoff_folder_in_status: 0
+no_push_of_real_data: yes
+no_push_of_real_data_note: the packages, snapshots, topic lists, slot lists and PDFs stand outside the repository; this log holds labels only
+publication_task: open
+publication_task_id: R2hqbW5pYmI1YUxKRU52Sw
+
+## K. Card totals (for the final acceptance and the closeout note)
+lessons_written: 14
+lessons_package_checked: 14
+lessons_content_reviewed: 14
+look_checks_written: 14
+pdf_pages_read: 154
+graded_answers_recomputed_right_total: 378
+graded_answers_total: 378
+nonblocking_findings_content_reviews: 36
+nonblocking_findings_review_pass: 9
+fix_rounds: 4 on the card: Phase 2, Phase 3, Phase 4 and the review pass; each recorded blocking_found 0 and no package change
+card_lessons_written: 14
+card_lessons_content_reviewed: 14
+card_look_checks_written: 14
+card_pdf_pages_read: 154
+card_graded_answers_recomputed_right_total: 378
+card_graded_answers_total: 378
+card_nonblocking_findings: 36
+card_blocking_findings_found_total: 0
+card_blocking_findings_open_total: 0
+card_phase_e_openings: 0
+card_nonblocking_ids_phase_4: N22 to N36
+lesson_totals_total_pages: 154
+lesson_totals_total_slots: 1594
+run_ids_in_logs_total: 52
+run_ids_family_claude_agent: 37 (11052,11059,11060,11076,11092,11099,11136,11139,11153,11155,11162,11163,11166,11170,11174,11178,11180,11182,11183,11196,11197,11199,11200,11202,11206,11210,11211,11214,11217,11219,11221,11224,11227,11228,11230,11231,11233)
+run_ids_family_deepseek: 8 (11057,11069,11080,11089,11123,11149,11194,11213)
+run_ids_family_openai: 7 (11062,11077,11086,11087,11095,11127,11128)
+run_ids_phase_4_roles: 11213:deepseek/deepseek-flash#high;11214:claude-agent/sonnet#high;11217:claude-agent/sonnet#high;11219:claude-agent/sonnet#high;11221:claude-agent/sonnet#high;11224:claude-agent/sonnet#xhigh;11227:claude-agent/sonnet#high;11228:claude-agent/sonnet#high;11230:claude-agent/opus#medium;11231:claude-agent/opus#high;11233:claude-agent/sonnet#high
+run_ids_phase_4_families: claude-agent,deepseek
+lesson_writer_run_ids: 1:11163,2:11166,3:11170,4:11174,5:11178,6:11196,7:11197,8:11199,9:11200,10:11202,11:11214,12:11217,13:11219,14:11221
+
+## I2. Node ids and Thai code points in the handoff files (counts only)
+node_ids_in_pdf_text_total: 0
+node_ids_in_slot_lists_total: 0
+handoff_pdf_thai_code_points_total: 0
+handoff_slot_list_thai_code_points_total: 0
+handoff_package_thai_code_points_total: 0
+handoff_topics_thai_code_points_total: 0
+packages_that_hold_their_indicator_id: 14 of 14 (line N of the order file appears in package N; the packages are outside the repository)
+packages_outside_repository: yes (git ls-files holds 0 files named m01.json to m14.json)
+
+## M. Strategy notes (labels only; for the closeout and the review pass)
+
+strategy_note_1_removed_last_file: the pinned SHAPE_AUDIT has no expected-last option and the pinned INDICATOR_ORDER has none either; a removed last file passes both (packages_found 13, exit 0, in the scratch control); the real folder shows packages_found 14 with file_lesson_numbers_equal yes, and the scratch file set check shows m01 to m14 complete with no missing and no extra file; the known gap stays recorded debt
+strategy_note_2_verify_labels_row: the gate row VERIFY_LABELS and its label table stand in the Science plan only; the Math plan names no such row; the Phase 4 label set follows the Phase 3 log and adds the phase rows, the review pass rows and the memory rows; the checker is a scratch script (section O)
+strategy_note_3_lint_scripts: guards.py holds no scenario for LOOK_FILE_LINT or REVIEW_RESULT_LINT; the scratch scripts of the Phase 3 verification were copied (lint2.py has the same sha256 as in the Phase 3 log; lint2_controls.py now reads lessons 1 to 14 and the three phase results); the real-file controls reuse the lesson 3 files (a fraction lesson) as read-only copies; the scripts stand outside the repository and are not pinned
+strategy_note_4_look_table_cause: the real look files hold a 4-column page table (no cause column); a blocking row would need a fifth cell; none of the 154 rows blocks, so the cause check ran on synthetic controls only
+strategy_note_5_reconcile_range: guards.py --reconcile compared with a phase range that holds no product commit prints record_lines_not_in_log 21; the reconcile reads the history form (since the Phase 1 base), where the record holds 21 lines for 21 commits; the plan row does not name the range
+strategy_note_6_science_script_form: the script form of SCIENCE_FREEZE_GUARD still fails on the schema path in its list (known, debt item 1 of the Phase 1 verification log, in the M4 debt rows); the gate row form passes
+strategy_note_7_look_equality_form: guards.py holds the equality form of LOOK_CONTRACT_GUARD (known, debt item 2 of the Phase 1 verification log); the subset reading passes in the phase form and in the history form
+strategy_note_8_fix_rounds: lesson 11 ran 1 fix round after the first compile, lessons 13 and 14 ran 2 each (all package text edits on scratch trials, none a product cause); the template names one round; the lesson logs record each one (debt rows M4-R2 and M4-R3)
+strategy_note_9_memory: both memory files hold exactly 50 lines; the memory task (commit e31e7364) and the review pass debt commit (commit a563bcbc) each kept both files at 50 lines; M4-N1 to M4-N36, M4-R1 to M4-R7 and M4-C1 to M4-C2 are all present; this task edits neither file
+strategy_note_10_fixed_warns: every PACKAGE_CHECK shows 4 warns (style-match, style-fill, style-order, style-numbering, each not applicable to the Math shape; tech-debt item M1); the log reads them as the fixed rows
+strategy_note_11_run_count: the count of run ids by family reads the logs and result files of the run folder; this task run 11234 is not in it because its log is written in this task; the Phase 4 base record run 11213 used a non-Claude route (record keeping, no real data read); every lesson, review, fix round, memory and verification role of Phase 4 is a Claude route
+strategy_note_12_known_script_issues: no script was edited; the known issues stay as recorded debt: the pinned shape audit and order check have no expected-last option, the script form of SCIENCE_FREEZE_GUARD fails on the schema path, the equality form of LOOK_CONTRACT_GUARD reads a reverted recorded commit as a difference, and the reconcile reads the history form only
+strategy_note_13_node_id_scope: the real node id scan covers the tracked roots of the card and the memory files (real_id_hits 0, 84 ids loaded); the 14 packages hold their indicator tags by design (14 of 14); the 14 PDF texts and the 14 slot lists hold 0 ids (section I2)
+strategy_note_14_tests_cited: PROJECT_TESTS is cited by SHA and not run again, because dashboard_files_changed_since_full_run is 0 and the card changed no file under dashboard/ after the cited run; the review pass and its fix round also changed none
+
+## L. LOG_COPY_SCAN over all earlier records, with the commit message dump
+
+log_copy_scan_packages_found: 14
+log_copy_files_scanned: 84
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+log_copy_fixed_frames: 0
+earlier_records_rescanned: yes (the run logs and evidence files of the run folder for the whole card, the 14 look check files, the review files, the review pass files, spec.md, plan.md, test-strategy.md and the two memory files, with the commit message dump from track_base_sha to HEAD and the message of this commit as an extra root)
+oneword_matches_rewritten: 0
+earlier_records_rewritten: 0
+commit_message_dump: ~/.cache/math-g4-audit/commitlog/messages.txt (from track_base_sha to HEAD, with the message of this commit)
+commit_message_dump_lines: 679
+scan_scripts_sha256_log_copy_scan_py: 531e4f67f1d749049cef25d6ba70f5a38e797ca0d89bd2c7a67d2bc3ba78d41d (equals the audit script pin)
+
+## N. Pre-commit guards (the log staged, the cached form: the flag goes right after git grep)
+
+## THAI_GREP (cached form, the log staged)
+precommit_thai_grep_form: cached
+precommit_thai_grep_exit: 1
+precommit_thai_grep_output_lines: 0
+precommit_thai_grep_stderr_lines: 0
+precommit_thai_grep_result: pass
+precommit_thai_grep_control_exit: 0
+precommit_thai_grep_control_count: 1
+precommit_thai_grep_control_result: pass
+precommit_thai_scratch_control_hit_file: exit 0, 1 output line
+precommit_thai_scratch_control_clean_file: exit 1, 0 output lines
+precommit_thai_scratch_control_wrong_flag_order: exit 128 (a flag after the revision exits 128 or errors)
+precommit_thai_grep_scratch_controls_result: pass
+
+## RELEASE_LEAK_CHECK (cached form, the log staged)
+precommit_release_leak_form: cached
+precommit_release_leak_clause1_exit: 1
+precommit_release_leak_clause1_output_lines: 0
+precommit_release_leak_content_tracked: 0
+precommit_release_leak_control_th_primary: 6
+precommit_release_leak_control_math_standard: 1
+precommit_release_leak_control_release_prefix: 2
+precommit_track_files: 77
+precommit_release_leak_pattern_a_exit: 1
+precommit_release_leak_pattern_a_output_lines: 0
+precommit_release_leak_pattern_b_exit: 1
+precommit_release_leak_pattern_b_output_lines: 0
+precommit_release_leak_pattern_c_exit: 1
+precommit_release_leak_pattern_c_output_lines: 0
+precommit_node_ids_loaded: 84
+precommit_snapshot_nodes: 84
+precommit_node_ids_equal_snapshot_ids: yes
+precommit_real_id_hits: 0
+precommit_real_id_scan_exit: 1
+precommit_node_id_memory_scope_scan: run over the same roots plus the memory files below
+precommit_real_id_memory_scope_hits: 0
+precommit_real_id_memory_scope_exit: 1
+precommit_release_leak_control_pattern_b_on_fixture: 7
+precommit_release_leak_scratch_pattern_c_one_segment_trips: yes
+precommit_release_leak_scratch_pattern_c_two_segments_trips: yes
+precommit_release_leak_scratch_pattern_c_file_name_token_trips: no
+precommit_release_leak_scratch_pattern_c_grammar_word_trips: no
+precommit_real_id_control_scratch_list_prints_file: yes
+precommit_real_id_control_empty_list_exit: 1
+precommit_real_id_control_empty_list_node_ids_loaded: 0
+precommit_real_id_control_empty_list_result: not applicable
+precommit_release_leak_scratch_controls_result: pass
+precommit_release_leak_result: pass
+precommit_thai_and_leak_all_pass: yes
+precommit_staged_paths_total: 1
+precommit_staged_paths_outside_task: 0
+precommit_staged_handoff_paths: 0
+precommit_staged_dashboard_paths: 0
+precommit_diff_cached_check_exit: 0
+precommit_hygiene_result: pass
+precommit_second_staged_form_check: the log is staged a second time after sections L to O and the result block are appended; the cached THAI_GREP and RELEASE_LEAK_CHECK run again on that form (the result stands in the final reply)
+
+## O. VERIFY_LABELS of this log (scratch checker verify_labels4.py, anchored patterns)
+
+verify_labels_required: 399
+verify_labels_missing: 0
+verify_labels_conflicting: 0
+verify_labels_pattern_failed: 0
+verify_labels_control_one_label_removed: fails (as expected)
+verify_labels_control_two_different_values: fails (as expected)
+verify_labels_control_wrong_value: fails (as expected)
+verify_labels_control_same_value_twice: passes (as expected)
+verify_labels_controls_result: pass
+verify_labels_result: pass
+verify_labels_checker_sha256: e23bbb5b37f2337a1add72ab48ad8604f4d4b204fc0e1236341dd9e45b4cde36
+
+MEASURE_AGENT_RESULT
+role: green
+status: pass
+run_id: 11234
+route: claude-agent/sonnet#high
+track: math_p4_book1_20261213
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823]
+task: Measure - User Manual Verification 'Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout'
+role_base_sha: edc64b61ffb9483dc8ebdd48c7cf45f7e78999ed
+phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823
+final_green_head: this log commit (its sha is on the plan task line); the head at verification is edc64b61ffb9483dc8ebdd48c7cf45f7e78999ed
+commits: this log commit (its sha is on the plan task line); plan commit follows it
+files_changed: measure/runs/math_p4_book1_20261213/phase4-verification.log (new)
+new_files: measure/runs/math_p4_book1_20261213/phase4-verification.log only
+tasks_flipped_to_x: the Phase 4 verification line, with the sha of this log commit, in the plan commit
+tasks_flipped_to_b: none (no human-gated task in this verification; the publication task stays open)
+targeted_red_command_output: not applicable (a verification task of a content phase; Phase 4 holds no Red round; the Phase 1 verification log holds the grade pin result)
+tests_run: guards.py --selftest 22 of 22; PACKAGE_CHECK of lessons 1 to 14 exit 0 with 0 fails and 4 fixed warns, fresh; INDICATOR_ORDER 14 of 14 ok; SHAPE_AUDIT packages_found 14 with the file set by script; LANGUAGE_AUDIT and DUPLICATE_AUDIT 0 hits; AUDIT_FRESHNESS audit_hash_current yes for 14 of 14 with 4 controls; look file lint and review result lint pass with 21 scratch controls; INDICATOR_ORDER moved-line, renamed-file and removed-last-file controls ok; tsc exit 0; lint 6 problems (the base list, 0 new); the full suite cited by sha (dashboard_files_changed_since_full_run 0, 291 files, 5844 tests, exit 0); THAI_GREP, RELEASE_LEAK_CHECK, SCHEMA_DIFF_GUARD, EXCEPTION_GUARD, SHARED_PRINT_GUARD, LOOK_CONTRACT_GUARD and SCIENCE_FREEZE_GUARD pass; LOG_COPY_SCAN 0 hits and 0 whole hits
+known_failures: the script form of SCIENCE_FREEZE_GUARD fails on the known schema-path issue (the gate row form passes); the equality form of LOOK_CONTRACT_GUARD in guards.py reads a reverted recorded commit as a difference (the subset rule passes); neither is a product defect
+deviations: PROJECT_TESTS is cited and not run again (the dashboard diff since the cited run is 0 files); the Phase 3 scratch scripts were copied and widened to lessons 1 to 14 (section H); the pinned shape audit has no expected-last option, so the file set check is by scratch script
+handoff: Phase 4 is verified: blocking_findings_found 0 and blocking_findings_open 0 in each of Phases 2, 3 and 4, 14 of 14 lessons written, checked and content reviewed, 154 pages read, 378 of 378 answers recomputed right, 4 fix rounds with no change, 0 Phase E openings, the review pass (Review A run 11230 and Review C run 11231) with 0 blocking findings and 9 non-blocking findings. Both memory files hold 50 lines. This role then makes the plan commit (the Phase 4 verification line to done, with the sha of this log commit). The final acceptance of the card runs next. The strategy notes of section M go to the final acceptance and the closeout. The publication task R2hqbW5pYmI1YUxKRU52Sw stays open. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
