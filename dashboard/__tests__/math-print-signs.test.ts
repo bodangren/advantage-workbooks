@@ -225,6 +225,113 @@ function gradeLesson(grade: number): Record<string, any> {
 function withoutStyle(html: string): string {
   return html.replace(/<style data-math>[\s\S]*?<\/style>/, '');
 }
+type CssRule = { selectors: string[]; decls: Record<string, string> };
+/** Reads the flat rules of a CSS string, in source order, with comments removed. */
+function parseRules(css: string): CssRule[] {
+  const rules: CssRule[] = [];
+  for (const m of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const decls: Record<string, string> = {};
+    for (const part of m[2].split(';')) {
+      const at = part.indexOf(':');
+      if (at < 0) continue;
+      decls[part.slice(0, at).trim().toLowerCase()] = part.slice(at + 1).trim().replace(/\s+/g, ' ');
+    }
+    rules.push({ selectors: m[1].split(',').map((s) => s.trim().replace(/\s+/g, ' ')), decls });
+  }
+  return rules;
+}
+/** Gives the merged declarations of every rule that lists the selector, later rules winning. */
+function declsOf(css: string, selector: string): Record<string, string> {
+  const merged: Record<string, string> = {};
+  for (const rule of parseRules(css)) if (rule.selectors.includes(selector)) Object.assign(merged, rule.decls);
+  return merged;
+}
+/** A box spans the width of its container when it stretches or takes the full width. */
+function spansWidth(d: Record<string, string>): boolean {
+  return d['align-self'] === 'stretch' || d['width'] === '100%';
+}
+type Bar = { owner: string; spans: boolean; thickness: string; color: string };
+const BAR_BORDER = /^(\d*\.?\d+)(pt|px|em) solid (#[\da-f]{3,8})$/i;
+/**
+ * Finds every fraction bar the CSS draws. A bar is a rule line on a fraction part, a rule line or
+ * bar box on a pseudo-element of the fraction, or a gradient line on the fraction itself.
+ */
+function barsOf(css: string): Bar[] {
+  const bars: Bar[] = [];
+  for (const part of ['num', 'den']) {
+    const d = declsOf(css, `[data-frac-${part}]`);
+    for (const side of ['border-top', 'border-bottom']) {
+      const m = BAR_BORDER.exec(d[side] ?? '');
+      if (m && parseFloat(m[1]) > 0) {
+        bars.push({ owner: `[data-frac-${part}]`, spans: spansWidth(d), thickness: m[1] + m[2], color: m[3].toLowerCase() });
+      }
+    }
+  }
+  for (const pseudo of ['::before', '::after', ':before', ':after']) {
+    const d = declsOf(css, `[data-frac]${pseudo}`);
+    const full = d['width'] === '100%' || (/^0(?:px|pt)?$/.test(d['left'] ?? '') && /^0(?:px|pt)?$/.test(d['right'] ?? ''));
+    for (const side of ['border-top', 'border-bottom']) {
+      const m = BAR_BORDER.exec(d[side] ?? '');
+      if (m && parseFloat(m[1]) > 0) {
+        bars.push({ owner: `[data-frac]${pseudo}`, spans: full, thickness: m[1] + m[2], color: m[3].toLowerCase() });
+      }
+    }
+    const height = /^(\d*\.?\d+(?:pt|px|em))$/.exec(d['height'] ?? '');
+    const fill = /#[\da-f]{3,8}/i.exec(d['background'] ?? d['background-color'] ?? '');
+    if (height && fill) {
+      bars.push({ owner: `[data-frac]${pseudo}`, spans: full, thickness: height[1], color: fill[0].toLowerCase() });
+    }
+  }
+  const frac = declsOf(css, '[data-frac]');
+  const gradient = `${frac['background'] ?? ''} ${frac['background-image'] ?? ''}`;
+  if (/linear-gradient/i.test(gradient)) {
+    const size = `${frac['background-size'] ?? ''} ${frac['background'] ?? ''}`;
+    const thickness = /(\d*\.?\d+(?:pt|px))/.exec(size);
+    const color = /#[\da-f]{3,8}/i.exec(gradient);
+    bars.push({
+      owner: '[data-frac] gradient',
+      spans: /100%/.test(size),
+      thickness: thickness?.[1] ?? '',
+      color: color?.[0].toLowerCase() ?? '',
+    });
+  }
+  return bars;
+}
+/** The bar must belong to a box that spans the whole fraction, not to the denominator alone. */
+function expectBarSpansFraction(css: string): void {
+  const bars = barsOf(css);
+  expect(bars.length, 'the CSS draws a fraction bar').toBeGreaterThan(0);
+  for (const bar of bars) {
+    expect(bar.spans, `the bar on ${bar.owner} spans the full width of the fraction`).toBe(true);
+  }
+}
+/** The parts stay centered over the bar. */
+function expectPartsCentered(css: string): void {
+  const frac = declsOf(css, '[data-frac]');
+  expect(frac['align-items'], 'the fraction keeps align-items: center').toBe('center');
+  expect(frac['flex-direction'], 'the fraction keeps its column direction').toBe('column');
+  for (const part of ['num', 'den']) {
+    const d = declsOf(css, `[data-frac-${part}]`);
+    if (spansWidth(d)) {
+      expect(d['text-align'], `the stretched [data-frac-${part}] centers its text`).toBe('center');
+    }
+  }
+}
+/** The bar keeps its thickness and colour. */
+function expectBarLook(css: string): void {
+  const bars = barsOf(css);
+  expect(bars.length, 'the CSS draws a fraction bar').toBeGreaterThan(0);
+  for (const bar of bars) {
+    expect(bar.thickness, `the bar on ${bar.owner} is 0.8pt thick`).toBe('0.8pt');
+    expect(bar.color, `the bar on ${bar.owner} is #1f2937`).toBe('#1f2937');
+  }
+}
+/** The grade 4 cells whose numerator has more characters than its denominator. */
+const wideNumeratorCells: Convert[] = [
+  ...convertCases.filter((c) => c.num.length > c.den.length),
+  { label: 'improper fraction ten over three', text: '10/3', num: '10', den: '3' },
+  { label: 'improper mixed number two and ten over three', text: '2 10/3', whole: '2', num: '10', den: '3' },
+];
 function visibleSourceFields(value: unknown, path = '$', found: Array<{ path: string; field: { en: string } }> = []): typeof found {
   if (!value || typeof value !== 'object') return found;
   if ('en' in value && 'th' in value && typeof value.en === 'string' && typeof value.th === 'string') {
@@ -463,4 +570,39 @@ describe('Math print sign contract', () => {
     expect(styles()).toMatch(/\[data-mixed\][^{]*\{[^}]*white-space:\s*nowrap/i);
     expect(styles()).toMatch(/\[data-mixed\][^{]*\{[^}]*vertical-align:/i);
   });
+  it('SC6 draws the fraction bar across the full width of the fraction', () => {
+    expectBarSpansFraction(styles());
+  });
+  it('SC7 keeps both fraction parts centered over the bar', () => {
+    expectPartsCentered(styles());
+  });
+  it('SC8 keeps the fraction bar at 0.8pt in #1f2937', () => {
+    expectBarLook(styles());
+  });
+  it('SC9 keeps the mixed number on one line', () => {
+    expect(declsOf(styles(), '[data-mixed]')['white-space']).toBe('nowrap');
+  });
+  it('SC10 keeps the fraction and the mixed number on the middle of the line', () => {
+    expect(declsOf(styles(), '[data-frac]')['vertical-align']).toBe('middle');
+    expect(declsOf(styles(), '[data-mixed]')['vertical-align']).toBe('middle');
+  });
+  it.each(gridFields.flatMap((field) => wideNumeratorCells.map((c) => ({ ...c, field }))))(
+    'S26 $label prints with a bar as wide as the fraction across $field.id',
+    async ({ field, ...c }) => {
+      const lesson = structuredClone(buildMathLesson()) as Record<string, any>;
+      lesson.grade = 4;
+      const marker = `${field.id}-TARGET`;
+      setField(lesson, field, `${c.text} ${marker}`);
+      const html = await renderMathLesson(lesson as never);
+      const el = Array.from(doc(html).querySelectorAll('.bl-en')).find((node) => node.textContent?.includes(marker));
+      if (!el) throw new Error(`${field.id} did not render`);
+      expect(c.num.length).toBeGreaterThan(c.den.length);
+      expectOneElement(el, marker, c);
+      const css = /<style data-math>([\s\S]*?)<\/style>/.exec(html)?.[1] ?? '';
+      expect(css).not.toBe('');
+      expectBarSpansFraction(css);
+      expectPartsCentered(css);
+      expectBarLook(css);
+    },
+  );
 });
