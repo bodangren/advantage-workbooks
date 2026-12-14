@@ -1,0 +1,125 @@
+# The print sign probe, PDF recheck of the Math P4 card (track_id: math_p4_book1_20261213)
+
+run_id: 11136
+route: claude-agent/sonnet#high
+task: The print sign probe, PDF recheck (Phase 1, gate row SIGN_PROBE, all three checks and the PDF part)
+retry_note: run 11134 died with a 403 authentication error. Its review files (5ebef90f) and plan commit A (4d8401f0) stand. This run did not redo them.
+role_base_sha: 4d8401f0fba8bd34fe9e7c1cfc9fdd0ef8c55a40
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+head_when_probed: 4d8401f0fba8bd34fe9e7c1cfc9fdd0ef8c55a40
+sign_green_commit: 186bcf0ada79ff72d418c97a7e9ecc914a58d548 (the sign repeat 2 Green commit)
+dashboard_files_changed_since_sign_green_commit: 0 (git diff --name-only 186bcf0a HEAD -- dashboard prints nothing)
+product_files_changed_by_this_task: 0
+input: synthetic only; no real package, no handoff file, no real node id
+
+## The probe
+
+probe_file: ~/.cache/math-g4-probe/sign_probe.ts (outside the repository, never committed)
+probe_sha256: dabc1fe0b42c52c49d3bee2c0124b0b8e32fae16a64fec1419edb1fdd550bfb4
+probe_ascii_only: yes (the signs are escapes)
+input_forms: the string of the first probe (fraction, mixed number, division, times, minus, plus, decimal, four prose controls) plus four grouped shapes: a grouped whole number in a mixed number, a grouped numerator, a grouped denominator, both parts grouped
+visible_field_kinds: 21 (V1 to V21, one package each in the HTML part; one package with all 21 in the PDF part)
+renderer_under_test: renderMathDocument through loadMathPackage (grade 4 package)
+pdf_compile_path: one heavy-run job, one scratch script with set -e, make-math-lesson-pdf.ts, two packages (check 1 and check 2), TMPDIR=/home/daniebo/.cache/tmp, exit 0
+probe_pdf_pages: 11
+answers_pdf_pages: 10
+probe_pdf_sha256: 1379858a6f7a888b1d3999fa045871f5ead8163b10f90f63024d2e0f437a1a1f
+answers_pdf_sha256: 42056fe4b2b1a0b7ed22b163ab5d8d580ae35f85560a7197b90f89f8b085913e
+pdf_fonts_embedded: Quicksand Light, Quicksand Light Bold, Fredoka Light Bold (all embedded, unicode map yes)
+pdf_tracked: 0
+probe_tracked: 0
+
+## Controls PC1 to PC12 (selftest run first)
+
+controls_pc: 12 of 12 (PC1 to PC12 all matched expected)
+controls_extra: 15 of 15 (PCx1 to PCx15, including the grouped controls PCx14 and PCx15)
+controls_result: ok
+
+## Check 1, the HTML part (grade 4, one package for each of V1 to V21)
+
+fraction_print: ok
+mixed_number_print: ok
+division_sign_print: ok
+times_sign_print: ok
+minus_sign_print: ok
+plus_sign_print: ok
+prose_unchanged: ok
+decimal_unchanged: ok
+grouped_number_print_html: ok (the markup is right in 21 of 21 kinds: data-frac-num and data-frac-den hold the full grouped numbers; the grouped whole stays leading text of data-mixed)
+escape_ok: ok (21 of 21 hostile fields print as escaped text, 0 elements built)
+visible_fields_probed: 21
+visible_fields_defect: none (HTML part)
+fraction_elements_total: 126 (6 in each of 21 kinds)
+html_sign_counts_div_times_minus: 21,21,21
+
+## The PDF part (my own page reading: 11 page images of probe.pdf at 110 dpi, the pages with an expression at 110 dpi, one crop at 300 dpi)
+
+pages_with_expressions: 1,3,4,5,6,7,9,10,11 (page 2 and page 8 hold no expression of the probe)
+field_kinds_read: V1 to V21, all 21 (V1 to V3 page 1; V4 to V6 page 3; V7 page 4; V8 to V10 page 5; V11 to V13 page 6; V14 and V15 page 7; V16 to V18 page 9; V19 and V20 page 10; V21 page 11)
+pdf_fraction_print: ok (in all 21 kinds the numerator stands above the denominator with a bar, and the mixed number stands on one baseline: the base fraction, the mixed number, the grouped whole in a mixed number, the grouped denominator and the grouped numerator-and-denominator fraction read right)
+pdf_sign_print: ok (each of the four signs prints as its own sign in all 21 kinds)
+pdf_sign_roundtrip: ok (the PDF text holds U+00F7, U+00D7 and U+2212 21 times each, equal to the HTML counts; U+FFFD count 0)
+pdf_fffd_count: 0
+pdf_visible_fields_ok_without_grouped: 21
+pdf_visible_fields_ok: 0 (the label counts a kind only when the fraction, the sign and the grouped shapes all read ok; the grouped shape fails in all 21 kinds)
+
+## The defect
+
+grouped_number_print_pdf: defect
+grouped_number_print: defect
+pdf_grouped_defect_fields: V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11,V12,V13,V14,V15,V16,V17,V18,V19,V20,V21
+defect_shape: one of the four grouped shapes: a fraction with a grouped numerator of five digits and one comma over a denominator of one digit (the shape numerator U+0031 U+0032 U+002C U+0033 U+0034 U+0035, denominator U+0036)
+observed_in_pdf: the numerator is wider than the denominator. The fraction bar is the top border of the denominator only, so the bar is as wide as the one digit. It sits under the middle of the numerator. The numerator hangs out on both sides of the bar, and the fraction reads as a number with a short stroke under it, not as a fraction with a bar.
+expected_in_pdf: the bar spans the full width of the wider part, and the numerator and the denominator stand centered on it. The other three grouped shapes already read right (the denominator is the wider part there, or both parts have the same width).
+html_part_of_the_defect: none (the HTML markup is right, with the numerator in data-frac-num and the denominator in data-frac-den; only the print shows it)
+pdf_only_defect: yes
+testable_cause: dashboard/lib/math/styles.ts, the rule [data-frac-den] has border-top and [data-frac] has no border or rule of its own. The bar is the border of the denominator box, so its width is the width of the denominator and not the width of the fraction. A fix moves the bar to the whole fraction, or to a box that has the width of the wider part. A test can read the CSS string of styles.ts (the rule of the bar does not stand on [data-frac-den] alone).
+same_defect_other_inputs: any fraction with a numerator wider than its denominator (for example a two-digit numerator over a one-digit denominator) has the same cause. The probe shape is the grouped one. An improper fraction of this kind is likely in grade 4 lessons.
+
+## Check 2, the answer exclusion check
+
+answer_fields_probed: 17
+answer_sentinels_in_html: 0
+answer_markers_in_html: 0
+answer_sentinels_in_pdf_text: 0
+answer_exclusion: ok
+
+## Check 3, grade 3 and grade 5
+
+grade3_unchanged: ok
+grade5_unchanged: ok
+
+## Outcome
+
+sign_probe_defect_labels: grouped_number_print
+labels_ok: fraction_print, mixed_number_print, division_sign_print, times_sign_print, minus_sign_print, plus_sign_print, prose_unchanged, decimal_unchanged, pdf_fraction_print, pdf_sign_print, answer_exclusion, pdf_sign_roundtrip, grade3_unchanged, grade5_unchanged, escape_ok
+labels_defect: grouped_number_print, pdf_visible_fields_ok (0 of 21, an effect of the grouped defect)
+answer_exclusion_stop: no
+sign_probe_needs_fix: yes
+pass_rule: not met (pdf_visible_fields_ok 0 is not equal to visible_fields_probed 21)
+plan_flip: not done. Phase 1 stays open. The plan holds no second sign round, so the orchestrator asks the PM.
+output_copies_of_input_and_sentinels: 0
+
+## Gates before the commit
+
+thai_chars_in_log: 0
+real_node_ids_in_log: 0 (node_ids_loaded: 84; real_id_hits: 0, git grep --cached -F -f exit 1)
+THAI_GREP: staged form exit 1 with no output (the paths of the gate row, --cached)
+RELEASE_LEAK_CHECK: staged form exit 1 with no output on the three patterns and on the (a), (b), (c) run patterns; git ls-files -- content/math content-internal prints nothing
+probe_in_repository: no
+pdf_in_repository: no
+
+MEASURE_AGENT_RESULT
+role: measure-green
+status: fail
+task: The print sign probe, PDF recheck
+run_id: 11136
+route: claude-agent/sonnet#high
+role_base_sha: 4d8401f0fba8bd34fe9e7c1cfc9fdd0ef8c55a40
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+sign_probe_needs_fix: yes
+defect_labels: grouped_number_print (PDF only, 21 of 21 kinds), pdf_visible_fields_ok 0 of 21
+all_other_labels: ok
+controls_pc: 12 of 12
+handoff: PM decision. A PDF-only defect with a testable cause in styles.ts: the fraction bar is the border of the denominator, so a numerator wider than the denominator overhangs a short bar. The plan holds no second sign round. Plan commit B is not done.
+END_MEASURE_AGENT_RESULT
