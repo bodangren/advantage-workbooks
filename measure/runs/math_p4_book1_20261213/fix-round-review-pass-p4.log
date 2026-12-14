@@ -1,0 +1,132 @@
+# Fix round log: the review pass fix round of the Math P4 Book 1 card
+
+track: math_p4_book1_20261213
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823]
+task: The review pass fix round
+role: green (records only, no package, slot list or PDF touched)
+run_id: 11233
+route: claude-agent/sonnet#high
+role_base_sha: bea18be36023bfa3e8f7184efd14fc230986646c
+phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+review_commit: 79f115add0d1279551beb2bfc9c478ba39367527
+memory_commit: a563bcbc1721ab80265f85bc6173a211e57143f2
+log_holds: labels, counts, hashes and paths only (no id, no lesson text, no Thai)
+
+## Step A. The review results, read before their commit and committed by this role
+
+review_a_result: measure/runs/math_p4_book1_20261213/review-a-p4-bea18be3.json (run 11230, route claude-agent/opus#medium)
+review_a_verdict: pass
+review_a_blocking_findings_found: 0
+review_a_blocking_findings_open: 0
+review_a_audited_head: bea18be36023bfa3e8f7184efd14fc230986646c (equal to the expected head)
+review_a_nonblocking_findings: 7 (R1 to R7)
+review_c_result: measure/runs/math_p4_book1_20261213/review-c-p4-bea18be3.json (run 11231, route claude-agent/opus#high)
+review_c_verdict: pass
+review_c_blocking_findings_found: 0
+review_c_blocking_findings_open: 0
+review_c_audited_head: bea18be36023bfa3e8f7184efd14fc230986646c (equal to the expected head)
+review_c_nonblocking_findings: 2 (C1, C2)
+review_files_committed: 4 (review-a-p4-bea18be3.json and .log, review-c-p4-bea18be3.json and .log)
+review_commit_staged_paths_outside_task: 0
+review_files_thai_code_points: 0
+review_files_non_ascii_bytes: 0
+review_files_real_id_matches: 0 (84 ids loaded)
+review_commit_thai_grep_cached_exit: 1
+review_commit_thai_grep_cached_output_lines: 0
+review_commit_release_leak_cached_exit: 1
+review_commit_release_leak_cached_pattern_a_b_c_exit: 1, 1, 1
+review_commit_release_leak_cached_node_id_exit: 1
+review_commit_node_ids_loaded: 84
+review_commit_real_id_hits: 0
+
+## The fix round
+
+blocking_found: 0
+findings_fixed: none
+fixed: 0
+package_changes: 0
+changed_lessons: none
+changed_pages: none
+slot_lists_changed: 0
+print_compile_run: no (no package changed)
+phase_e_needed: no
+product_files_changed: 0
+math_product_files_changed_since_phase_base: 0 (git diff --name-only phase_base_sha to HEAD lists 0 paths outside measure/)
+
+## The memory record (measure/tech-debt.md)
+
+tech_debt_lines_before: 50
+tech_debt_lines_after: 50
+tech_debt_room_left: 0
+tech_debt_changed_lines: 1 (line 25, the shared row; the text of the Math P4 segment only)
+ids_added: M4-R1, M4-R2, M4-R3, M4-R4, M4-R5, M4-R6, M4-R7, M4-C1, M4-C2
+ids_present_by_script: 9 of 9
+m4_n_ids_still_present: 36 of 36
+m4_c2_placement: merged into the existing known script issue item of the Math P4 segment
+other_subject_rows_changed: 0 (a python3 -I script proved the other 49 lines byte-equal, and the text of the shared row before the Math P4 segment byte-equal)
+tech_debt_thai_code_points: 0
+lessons_learned_changed: no
+
+## Proof that no package, slot list or PDF changed
+
+package_audit_hash_current: yes for 14 of 14 (sha256 of m01.json to m14.json under the handoff package folder equals the one package_sha256 value in lesson-01.log to lesson-14.log)
+pdf_sha256_current: yes for 14 of 14 (sha256 of the 14 PDFs under the handoff pdf folder equals the last pdf_sha256 of lesson-01.log to lesson-14.log)
+packages_changed: 0
+pdfs_changed: 0
+packages_found: 14
+file_set: m01 to m14 complete
+git_ls_files_math_package_slot_or_pdf_paths: 0 (no tracked package, slot list or PDF)
+
+## The scans
+
+log_copy_scan_command: ~/.cache/math-g4-audit/scan.sh (log_copy_scan.py with the packages folder, the roots, the whole roots and the commit message dump as extra root, from track_base_sha to HEAD)
+log_copy_scan_final: packages_found 14, log_copy_files_scanned 83 (this log included, all earlier records, both memory files, and the commit message dump)
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+log_copy_fixed_frames: 0
+earlier_records_rescanned: yes
+log_commit_thai_grep_cached_exit: 1
+log_commit_thai_grep_cached_output_lines: 0
+log_commit_release_leak_cached_exit: 1
+log_commit_release_leak_cached_output_lines: 0
+log_commit_release_leak_cached_pattern_a_b_c_exit: 1, 1, 1
+log_commit_release_leak_cached_node_id_exit: 1
+log_commit_node_ids_loaded: 84
+log_commit_real_id_hits: 0
+log_commit_staged_paths_outside_task: 0
+memory_commit_thai_grep_cached_exit: 1
+memory_commit_release_leak_cached_exit: 1
+memory_commit_real_id_hits: 0
+memory_commit_staged_paths_outside_task: 0
+log_thai_code_points: 0
+log_non_ascii_bytes: 0
+
+## Notes
+
+- No scratch copy was made and no PRINT_COMPILE ran; the runs were read only.
+- The package, the slot list and the PDF stay in the handoff folder, outside the repository.
+- The 9 non-blocking findings stand in the debt record as labels. No finding gets a severity change.
+- Deviations: the shared row has no line limit, so the 9 labels went into the Math P4 segment without a merge of earlier Math wording. The file stays at 50 lines.
+- Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: complete
+run_id: 11233
+route: claude-agent/sonnet#high
+track: math_p4_book1_20261213
+phase: Phase 4 [phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823]
+task: The review pass fix round
+role_base_sha: bea18be36023bfa3e8f7184efd14fc230986646c
+phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823
+commits: review 79f115add0d1279551beb2bfc9c478ba39367527; memory a563bcbc1721ab80265f85bc6173a211e57143f2; this log (sha recorded on the plan task line); one plan commit follows it
+tests_run: package_audit_hash_current yes for 14 of 14; 14 PDF sha256 values equal the logs; LOG_COPY_SCAN 0 hits and 0 whole hits; THAI_GREP and RELEASE_LEAK_CHECK cached exit 1 with no output
+files_changed: measure/runs/math_p4_book1_20261213/review-a-p4-bea18be3.json, review-a-p4-bea18be3.log, review-c-p4-bea18be3.json, review-c-p4-bea18be3.log, measure/tech-debt.md, measure/runs/math_p4_book1_20261213/fix-round-review-pass-p4.log
+plan_updates: the review pass to [x], the fix round to [x] and the verification task to [~], all in one plan commit
+known_failures: none
+dispositions: none (no routed finding)
+handoff: blocking_found 0, findings_fixed none, package_changes 0. No file changed except the debt record. Phase E is not needed. The phase verification runs next. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
