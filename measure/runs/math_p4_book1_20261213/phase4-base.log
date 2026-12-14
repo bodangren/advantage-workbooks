@@ -1,0 +1,242 @@
+# Green log: Phase 4 base record, Math P4 Book 1
+
+track: math_p4_book1_20261213
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823]
+role: green (record keeping; no product file, test or script is edited)
+run_id: 11213
+route: deepseek/deepseek-flash#high
+base_head: 1ceb6a9ce487fd2deaeb1333cbf42d82b78ebdc4
+role_base_sha: 1ceb6a9ce487fd2deaeb1333cbf42d82b78ebdc4
+phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823
+phase_base_sha_is_phase3_verification_plan_commit: yes (the Phase 3 verification commit e00b5f01 and the plan commit 5fa7ee5f that marked Phase 3 verified)
+log_holds: labels, counts, hashes and paths only (no id, no lesson text, no Thai)
+
+## The range of the base
+
+commits_since_phase_base: 1
+commit_1: 1ceb6a9ce487fd2deaeb1333cbf42d82b78ebdc4 (the Phase 4 heading commit: plan.md only)
+paths_changed_since_phase_base: 1 (measure/tracks/math_p4_book1_20261213/plan.md)
+paths_outside_measure_since_phase_base: 0
+product_commits_since_phase_base: 0
+dashboard_files_changed_since_phase_base: 0
+
+## Gates at the base (cited runs; no fresh heavy run in this task)
+
+- full_run_sha: 8a72f9b7e4304951a7e1f7e286a91268d647cede
+- full_run_source: phase3-verification.log (section B; the same run as green-sign.log)
+- tests_exit: 0 (cited run)
+- test_files_total: 291
+- tests_total: 5844
+- tests_failed_files: 0
+- base_failing_files: none
+- dashboard_files_changed_since_full_run: 0 (git diff --name-only 8a72f9b7e4304951a7e1f7e286a91268d647cede HEAD -- dashboard prints nothing)
+- fresh_full_run_needed: no
+- lint_exit: 1 (the base list of the Phase 1 base log; no lint run in this task)
+- lint_problems_total: 6 (2 errors, 4 warnings)
+- lint_base_source: phase1-base.log (the Phase 3 verification read the same 6 problems)
+- tsc_exit: 0 (copied from the Phase 3 verification log)
+- tsc_base_source: phase3-verification.log (section B)
+- dashboard_clean: yes for tracked files (the diff since the full run is empty)
+
+### Lint base list (file relative to dashboard/, rule, level)
+
+lint_problem: __tests__/plan-level-bank-5-9.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: __tests__/quest-cover-template.test.ts @typescript-eslint/no-unused-vars warning
+lint_problem: app/review/sheet/[book]/page.tsx unused-eslint-disable-directive (no rule id in the output; the directive names @next/next/no-img-element) warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-empty-object-type error
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-unused-vars warning
+lint_problem: vitest-jest-dom.d.ts @typescript-eslint/no-explicit-any error
+
+## The guards (guards.py, the pinned script; three runs: since the Phase 1 base, since the Phase 2 base and since the Phase 3 base)
+
+guards_command: python3 -I ~/.cache/math-g4-audit/guards.py --repo <repo> --track-base 9590363655038773b2216aa87a08941abab65f82 --phase-base <base> --reconcile
+guards_head: 1ceb6a9ce487fd2deaeb1333cbf42d82b78ebdc4
+guards_script_sha256: 7b0e3c978a69801536c31dc62e22215b215c0e70f793d163f1c8fd1e6de5d456
+guards_exit: 1 (the only failing part is the known Science script issue)
+record_lines_added_in_reconcile: 0 (the exception record file is not changed by the runs)
+
+### Since the Phase 1 base (945fdf93d4c065ce144ebee21ba62298a43b5679), at HEAD
+
+schema_commits_checked: 1
+schema_rest_changed: 0
+schema_science_changed_not_in_science_record: 0
+schema_math_block_changed_commits: 1
+schema_math_hunk_deleted: 1
+schema_math_hunk_added: 1
+five_files_commits: 0
+track_files: 58
+guard_schema_result: pass
+commits_touching_product_not_in_record: 0
+record_sha_not_full: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: no
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+sections_missing_base_sha: 0
+e2_without_e1_closed: 0
+record_lines_added_in_reconcile: 0
+guard_exception_result: pass
+math_track_commits_touching_shared: 0
+guard_shared_result: pass
+exception_files_equal_record_note: the bilingual partial is recorded and reverted; the subset rule below passes (same as the Phase 2 and the Phase 3 base)
+
+### Since the Phase 2 base (d0acc5bc2b510a6eb81a43ac6d5bd9208bbf6df8), at HEAD
+
+schema_commits_checked: 0
+schema_rest_changed: 0
+schema_science_changed_not_in_science_record: 0
+schema_math_block_changed_commits: 0
+schema_math_hunk_deleted: 0
+schema_math_hunk_added: 0
+five_files_commits: 0
+track_files: 58
+guard_schema_result: pass
+commits_touching_product_not_in_record: 0
+record_sha_not_full: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: no
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+sections_missing_base_sha: 0
+e2_without_e1_closed: 0
+record_lines_added_in_reconcile: 0
+guard_exception_result: pass
+math_track_commits_touching_shared: 0
+guard_shared_result: pass
+
+### Since the Phase 3 base (1d0c3ee6f7018ef933cfcdb4c786751efd84a08e), at HEAD
+
+schema_commits_checked: 0
+schema_rest_changed: 0
+schema_science_changed_not_in_science_record: 0
+schema_math_block_changed_commits: 0
+schema_math_hunk_deleted: 0
+schema_math_hunk_added: 0
+five_files_commits: 0
+track_files: 58
+guard_schema_result: pass
+commits_touching_product_not_in_record: 0
+record_sha_not_full: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: no
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+sections_missing_base_sha: 0
+e2_without_e1_closed: 0
+record_lines_added_in_reconcile: 0
+guard_exception_result: pass
+math_track_commits_touching_shared: 0
+guard_shared_result: pass
+
+### LOOK_CONTRACT_GUARD (the subset form of the gate row, by hand; the script holds the equality form)
+
+since_phase_1_base_look_contract_files_changed: 4
+since_phase_1_base_look_contract_files_expected: 5
+since_phase_1_base_look_contract_files_not_in_record: 0
+since_phase_1_base_look_contract_subset_result: pass
+since_phase_1_base_note: the same numbers as the Phase 2 and the Phase 3 base logs (4 net files, a union of 5; the bilingual partial is reverted)
+since_phase_2_base_look_contract_files_changed: 0
+since_phase_2_base_look_contract_files_expected: 0
+since_phase_2_base_look_contract_files_not_in_record: 0
+since_phase_2_base_look_contract_subset_result: pass
+since_phase_3_base_look_contract_files_changed: 0
+since_phase_3_base_look_contract_files_expected: 0
+since_phase_3_base_look_contract_files_not_in_record: 0
+since_phase_3_base_look_contract_subset_result: pass
+look_contract_files_changed: 0
+look_contract_files_expected: 0
+look_contract_files_not_in_record: 0
+look_contract_result: pass
+track_files: 58
+
+### EXCEPTION_GUARD
+
+exception_guard_since_phase_1_base: pass
+exception_guard_since_phase_2_base: pass
+exception_guard_since_phase_3_base: pass
+commits_touching_product_not_in_record: 0
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+exception_guard_result: pass
+
+### SCIENCE_FREEZE_GUARD
+
+science_freeze_gate_row_form_since_phase_1_base: 0 Science commits touching the Science list, 0 Science files changed, 0 recorded Math commits touching the Science list
+science_freeze_gate_row_form_since_phase_2_base: 0 Science commits touching the Science list, 0 Science files changed, 0 recorded Math commits touching the Science list
+science_freeze_gate_row_form_since_phase_3_base: 0 Science commits touching the Science list, 0 Science files changed, 0 recorded Math commits touching the Science list
+science_commits_not_in_science_record: 0 (the gate row list)
+science_files_equal_science_record: yes (the gate row list)
+math_commits_touching_science: 0 (the gate row list)
+science_record_file: absent (an absent file is an empty record)
+science_freeze_gate_row_form_result: pass
+science_freeze_script_form_result: fail (known script issue; debt item 1 of the Phase 1 verification log)
+science_freeze_script_form_since_phase_1_base: science_commits_not_in_science_record 1, science_files_equal_science_record no, math_commits_touching_science 1, guard_science_result fail
+science_freeze_script_form_since_phase_2_base: science_commits_not_in_science_record 0, science_files_equal_science_record yes, math_commits_touching_science 1, guard_science_result fail
+science_freeze_script_form_since_phase_3_base: science_commits_not_in_science_record 0, science_files_equal_science_record yes, math_commits_touching_science 1, guard_science_result fail
+science_freeze_script_issue: dashboard/lib/workbook-schema.ts stands in the SCIENCE_LIST of the pinned script, so it counts the Math schema commit of Phase 1; the gate row list does not hold that file
+guard_result_script_form: fail (the only failing part is the known Science script issue)
+
+## Records, memory and publication
+
+memory_lines_tech_debt: 50
+memory_lines_lessons_learned: 50
+memory_room_left: 0 in both files (the Phase 4 memory task merges rows before it adds one)
+handoff_thai_count: not_run (non-Claude route)
+script_pins_equal: not_run (the pins are read by a Claude route)
+no_push_of_real_data: yes
+publication_task: open (Task R2hqbW5pYmI1YUxKRU52Sw)
+log_copy_scan: not_applicable (this record holds no package)
+run_id: 11213
+route: deepseek/deepseek-flash#high
+track_files_before_this_commit: 58
+
+## Notes
+
+- Phase 4 holds no Red round and no Green round at its base. This task records only.
+- No file outside measure/ changes before this commit.
+- No lint, tsc or test output was read in this task. The fields are copied from the Phase 1 base log and the Phase 3 verification log.
+- The handoff Thai count, the audit script pins and the real node id scan belong to the next Claude route task.
+- Facts changed (company-facing): none.
+
+## Pre-commit gates (index form, this log staged; the flag goes right after git grep)
+
+precommit_thai_grep_exit: 1
+precommit_thai_grep_output_lines: 0
+precommit_thai_grep_control_count: 1
+precommit_release_leak_clause1_exit: 1
+precommit_release_leak_clause1_output_lines: 0
+precommit_release_leak_content_tracked: 0
+precommit_track_files: 59
+precommit_release_leak_pattern_a_exit: 1
+precommit_release_leak_pattern_b_exit: 1
+precommit_release_leak_pattern_c_exit: 1
+precommit_real_id_scan: not_run (non-Claude route)
+precommit_staged_paths_total: 1
+precommit_staged_paths_outside_task: 0
+precommit_result: pass
+
+MEASURE_AGENT_RESULT
+role: green
+status: pass
+run_id: 11213
+route: deepseek/deepseek-flash#high
+track: math_p4_book1_20261213
+phase: Phase 4: Lessons 11 to 14, the memory, the review pass and the closeout [phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823]
+task: Record the Phase 4 base
+role_base_sha: 1ceb6a9ce487fd2deaeb1333cbf42d82b78ebdc4
+phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823
+final_green_head: this log commit (its sha is on the plan task line)
+commits: this log commit (its sha is on the plan task line); the plan-evidence commit follows it
+files_changed: measure/runs/math_p4_book1_20261213/phase4-base.log (new)
+new_files: measure/runs/math_p4_book1_20261213/phase4-base.log only
+tasks_flipped_to_x: Record the Phase 4 base (the plan-evidence commit holds the log commit sha)
+tasks_flipped_to_b: none
+targeted_red_command_output: not applicable (a record task, no Red test)
+tests_run: cited full run 8a72f9b7 (exit 0, 291 files, 5844 tests, dashboard_files_changed_since_full_run 0); tsc exit 0 (Phase 3 verification); lint base list 6 problems (Phase 1 base log); guards.py at HEAD since the Phase 1, the Phase 2 and the Phase 3 base; LOOK_CONTRACT_GUARD subset form pass; EXCEPTION_GUARD pass; SCIENCE_FREEZE_GUARD gate row form pass
+known_failures: the script form of SCIENCE_FREEZE_GUARD fails on the known schema-path issue (the gate row form passes); the equality form of LOOK_CONTRACT_GUARD is a known script difference (the subset form passes); neither is a product defect
+deviations: none
+handoff: The Phase 4 base is recorded and no fresh full run is needed. Lesson 11 is next. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
