@@ -1,0 +1,94 @@
+run_id: 11087
+route: openai/gpt-6.2-sol#high
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: 3c40229263bbf5d8674443a5a4187e95a3f340da
+audited_head_sha: 3c40229263bbf5d8674443a5a4187e95a3f340da
+verdict: fail
+F1 blocking dashboard/lib/math/render.ts:27 grouped_whole_print
+F2 blocking measure/tracks/math_p4_book1_20261213/plan.md:47 look_contract_expected_set
+F3 blocking measure/runs/math_p4_book1_20261213/green-sign.log:132 guard_control_identity
+F4 blocking measure/runs/math_p4_book1_20261213/green-sign.log:159 recorded_role_counts
+F5 nonblocking Phase 1 verification science_schema_path
+F6 nonblocking dashboard/__tests__/math-print-signs.test.ts:202 SC4_size_check
+F7 nonblocking dashboard/__tests__/math-print-signs.test.ts:127 S8_S11_control_inputs
+
+dashboard_net_paths: 5
+math_schema_added: 1
+math_schema_deleted: 1
+science_schema_changed: 0
+recorded_commits_verified: 15
+grade_red: 5
+grade_green: 1
+sign_red: 7
+sign_green: 2
+math_partial_equal_base: yes
+shared_print_commits: 0
+visible_field_kinds_with_fraction_and_mixed: 21
+grouped_whole_inside_mixed: no
+grouped_prefix_outside: yes
+grade_3_body_equal: yes
+grade_5_body_equal: yes
+grade_6_body_equal: yes
+grade_3_body_sha256: a886e7ca323aaddf9e7ee36d8b3d61ead0db5561ebf606c131b012f83627436e
+grade_4_global_helpers_unchanged: yes
+fraction_parts_escaped: yes
+answer_template_references: 0
+sign_grade_test_exit: 0
+sign_grade_tests_passed: 130
+expanded_test_exit: 0
+expanded_tests_passed: 146
+sign_mutants_killed: 25
+sign_mutant_subruns: 47
+grade_mutants_killed: 15
+scoped_lint_exit: 0
+project_lint_exit: 1
+project_lint_problems: 6
+project_lint_new_problems: 0
+tsc_exit: 0
+full_run_sha: 2474dcfbb136ad606aa450713fc8bd115764d33d
+full_run_dashboard_equal: yes
+full_run_files_recorded: 291
+full_run_tests_recorded: 5275
+full_run_rerun: no
+guard_schema_result: pass
+guard_exception_result: pass
+guard_shared_result: pass
+guard_script_expected_look_result: pass
+guard_script_controls_recorded: 22
+guard_script_controls_mapped_to_strategy: no
+look_plan_files_changed: 4
+look_plan_files_expected: 5
+look_plan_result: fail
+science_script_unrecorded_commits: 1
+science_script_result: fail
+science_plan_commits: 0
+science_plan_paths: 0
+science_plan_result: pass
+missing_record_guard_result: fail
+missing_record_unrecorded_commits: 15
+empty_package_copy_scan_exit: 2
+graph_freshness: stale
+graph_report: no-report-warranted
+real_id_check: not_run
+pdf_probe: not_run
+artifact_thai_count: 0
+artifact_release_pattern_hits: 0
+synthetic_copy_files_scanned: 2
+synthetic_copy_hits: 0
+real_package_copy_scan: not_run
+staged_checks: not_run (audit-only role)
+commit: none
+
+MEASURE_AGENT_RESULT
+run_id: 11087
+role: review-a
+status: fail
+track: math_p4_book1_20261213
+phase: Phase 1: The audit scripts, the P4 snapshot, the indicator order, the grade pin and the print probe
+commits: none
+tests_run: narrow Vitest 130 pass; expanded Vitest 146 pass; TypeScript pass; scoped lint pass; full lint matches the six base problems; guard repo exit 1
+files: review-a-duel-3c402292.json; review-a-duel-3c402292.log
+plan_updates: none
+known_failures: F1 grouped_whole_print; F2 look_contract_expected_set; F3 guard_control_identity; F4 recorded_role_counts
+handoff: Green repeats the sign fix round for F1 to F4. Phase 1 verification aligns the Science script with the gate row.
+END_MEASURE_AGENT_RESULT

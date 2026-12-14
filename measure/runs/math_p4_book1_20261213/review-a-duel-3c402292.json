@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "run_id": 11087,
+  "role": "review-a",
+  "track": "math_p4_book1_20261213",
+  "phase": "Phase 1: The audit scripts, the P4 snapshot, the indicator order, the grade pin and the print probe",
+  "phase_base_sha": "945fdf93d4c065ce144ebee21ba62298a43b5679",
+  "role_base_sha": "3c40229263bbf5d8674443a5a4187e95a3f340da",
+  "baseline_sha": "3c40229263bbf5d8674443a5a4187e95a3f340da",
+  "audited_head_sha": "3c40229263bbf5d8674443a5a4187e95a3f340da",
+  "route": "openai/gpt-6.2-sol#high",
+  "status": "fail",
+  "summary": "The narrow tests pass. The grouped whole-number case, the plan-form look guard, and two evidence claims fail.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: dashboard/lib/math/render.ts:27 grouped_whole_print. V1 puts the prefix of a comma-grouped whole number outside the mixed-number span. This splits one mixed number into two print units.",
+    "F2 [Blocker] review-a: measure/tracks/math_p4_book1_20261213/plan.md:47 look_contract_expected_set. The plan-form diff has 4 paths, but the recorded union has 5. The Green log passes a different check with a supplied net set. Define and test how the guard accounts for the verified partial restoration.",
+    "F3 [Blocker] review-a: measure/runs/math_p4_book1_20261213/green-sign.log:132 guard_control_identity. The script reports 22 of 22 for its own scenarios, but K2 to K9 do not match the strategy. K4 checks the look guard, not a change in the schema remainder.",
+    "F4 [Blocker] review-a: measure/runs/math_p4_book1_20261213/green-sign.log:159 recorded_role_counts. The log assigns 13 lines to sign Red. The record has 5 grade Red, 1 grade Green, 7 sign Red and 2 sign Green lines."
+  ],
+  "nonblocking_findings": [
+    "F5 [Nit] review-a: Phase 1 verification science_schema_path. The gate row is correct and passes. Remove the shared schema from the script's Science path list. Keep the Science block check in SCHEMA_DIFF_GUARD.",
+    "F6 [Nit] review-a: dashboard/__tests__/math-print-signs.test.ts:202 SC4_size_check. The row accepts 14px, below the 14pt limit. Check the CSS cascade instead of matching the source text.",
+    "F7 [Nit] review-a: dashboard/__tests__/math-print-signs.test.ts:127 S8_S11_control_inputs. S8 derives its expected text from the output. S11 uses a grade 3 fixture and depends on earlier rows to exercise the grade 4 render path."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matched 3c40229263bbf5d8674443a5a4187e95a3f340da before the audit and the guard rerun.",
+    "The phase dashboard diff has 5 paths. The schema history has 1 commit, 1 grade deletion, 1 grade addition and 0 changes to the Science block or the rest.",
+    "The record has 15 commits. Each commit resolves in the phase range, and its exact path list matches the record and the permitted set.",
+    "The template tree has 0 net changes. The bilingual partial SHA-256 is 02eea82ab851b1c3b35c96c08dcdb682cf13acc8c529e8e4cec7dca7f94bc936 at the phase base and the audit SHA.",
+    "The independent grade 4 render found 21 of 21 target spans with the expected fraction counts. The global Handlebars helper list did not change.",
+    "dashboard/lib/math/render.ts:47 escapes each unmatched text slice and each captured fraction part before it creates a safe string. The unchanged partials do not print answer values.",
+    "The grade 3, 5 and 6 fixture bodies match the phase base after style removal. The grade 3 hash is a886e7ca323aaddf9e7ee36d8b3d61ead0db5561ebf606c131b012f83627436e.",
+    "The grouped whole-number fixture at V1 gave grouped_whole_inside_mixed: no and grouped_prefix_outside: yes.",
+    "Vitest exited 0 with 130 tests in 2 files. The same run with the render and look files added exited 0 with 146 tests in 4 files.",
+    "TypeScript and scoped ESLint exited 0. Full lint exited 1 with the 6 problems in the base log and no new problems.",
+    "The Red evidence has 25 killed sign mutants over 47 subruns and 15 killed grade mutants. Both committed test hashes match the Red logs.",
+    "The sign mutation report has 52 expected failures at base and 105 passes on the reference. The grade log records 10 expected base failures and 25 reference passes.",
+    "Full-suite SHA 2474dcfbb136ad606aa450713fc8bd115764d33d has the same dashboard tree. The recorded 291 files and 5275 tests reconcile with 290 files and 5170 tests plus 105 sign rows. The full suite was not rerun.",
+    "The guard repo command exited 1. Schema, exception and shared passed. The script's supplied-set look check passed. The Science script check failed with 1 schema commit.",
+    "The plan-form Science check found 0 commits and 0 paths. Shared print history had 0 commits on the shared path list.",
+    "The missing-record control failed with 15 unrecorded commits. The empty-package scan exited 2.",
+    "The guard script SHA-256 matches the Green log pin. The saved output reports 22 of 22 script scenarios. The review compared the scenario bodies with the strategy.",
+    "The repository graph predates the audited changes. A direct caller check traced the schema through the Math package and the renderer through the Math PDF command.",
+    "The two unstaged artifacts passed the Thai and release-pattern scans. The synthetic copy scan found 0 hits in 2 files.",
+    "The review did not stage or commit either artifact. Real-package, real-ID and PDF checks stay on the Claude route."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff 945fdf93d4c065ce144ebee21ba62298a43b5679..3c40229263bbf5d8674443a5a4187e95a3f340da -- dashboard",
+    "git show --name-only --format= for each recorded commit; git log --format=%H over the phase dashboard paths",
+    "git diff --quiet 2474dcfb 3c402292 -- dashboard",
+    "cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts __tests__/math-lesson-grade.test.ts --maxWorkers=1",
+    "cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts __tests__/math-lesson-grade.test.ts __tests__/math-render.test.ts __tests__/math-look-title.test.ts --maxWorkers=1",
+    "cd dashboard && HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'npx tsc --noEmit --incremental false'",
+    "cd dashboard && npx eslint --max-warnings 0 __tests__/math-lesson-grade.test.ts lib/workbook-schema.ts __tests__/math-print-signs.test.ts lib/math/render.ts lib/math/styles.ts",
+    "cd dashboard && npm run lint",
+    "guards.py --repo with the pinned track and phase bases and the five Green-log expected paths",
+    "Pinned plan-form Science and look checks; missing-record control",
+    "In-memory synthetic renderer checks and SC4 size control",
+    "repo-graph callers ./graph.db renderMathLesson; repo-graph callers ./graph.db getMathStyles; repo-graph deps ./graph.db dashboard/lib/workbook-schema.ts --downstream --depth 1"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/math-lesson-grade.test.ts",
+    "dashboard/__tests__/math-print-signs.test.ts",
+    "dashboard/lib/math/render.ts",
+    "dashboard/lib/math/styles.ts",
+    "dashboard/lib/workbook-schema.ts"
+  ],
+  "test_strategy_violations": ["F3: Guard scenarios K2 to K9 differ from the strategy."],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The synthetic V1 grouped whole-number case fails at dashboard/lib/math/render.ts:27."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 130 narrow tests pass, but SC4 at dashboard/__tests__/math-print-signs.test.ts:202 also accepts 14 CSS pixels."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The pinned dashboard diff has the five expected net files and no shared print path."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The commits and test hashes match, but measure/runs/math_p4_book1_20261213/green-sign.log:159 assigns six lines to the wrong round and role."}
+  ]
+}

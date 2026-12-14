@@ -1,0 +1,160 @@
+run_id: 11086
+duel: d-11086
+side: a
+route: openai/gpt-6.3-astra#high
+verdict: fail
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: 3c40229263bbf5d8674443a5a4187e95a3f340da
+audited_head_sha: 3c40229263bbf5d8674443a5a4187e95a3f340da
+head_at_start: 3c40229263bbf5d8674443a5a4187e95a3f340da
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+task: P1-D9
+review_round: 1
+product_changes_by_reviewer: 0
+record_lines_added: 0
+
+F21 blocking green-sign.log:57,159 false_breakdowns
+sign_render_look_title_logged: 105,8,8
+sign_render_look_title_actual: 105,13,3
+grade_red_grade_green_sign_red_sign_green_logged: 0,0,13,2
+grade_red_grade_green_sign_red_sign_green_actual: 5,1,7,2
+F22 blocking plan.md:47 green-sign.log:134-165 LOOK_CONTRACT_GUARD expected_set_mismatch
+look_row_net: 4
+look_row_recorded_union: 5
+look_script_net: 5
+look_script_expected_supplied: 5
+look_script_recorded_union: 6
+look_script_with_union: fail
+look_delta: dashboard/templates/partials/math/bilingual.html
+revert_allowed: spec.md:285,352 plan.md:48
+look_action: reconcile_recorded_revert_rule_keep_S9_restoration
+F23 blocking red-sign.log:115 dashboard/__tests__/math-print-signs.test.ts:127-144 S8 false_input_comparison
+S8_grade5_V2_substitution: undetected
+F24 non-blocking dashboard/__tests__/math-print-signs.test.ts:73-125 P1-D7 incomplete_literals_and_structure
+F25 non-blocking dashboard/__tests__/math-print-signs.test.ts:146-167 S9_V1_only S10_one_answer S11_grade3_only
+F26 non-blocking dashboard/__tests__/math-print-signs.test.ts:195-210 SC2-SC5 missing_cascade_and_unit_checks
+F27 non-blocking ~/.cache/math-g4-audit/guards.py:66 SCIENCE_FREEZE_GUARD false_positive
+phase1_verification_action: plan.md:50 remove_SCHEMA_from_SCIENCE_LIST retain_SCHEMA_DIFF_GUARD rerun_controls update_hash
+F28 non-blocking audit-scripts.log:52 test-strategy.md:518-526 K2-K9 mapping_drift K4_missing_schema_rest_control
+
+dashboard_net_files: 5
+recorded_commits: 15
+record_commits: 15
+record_sha_not_full: 0
+record_path_mismatches: 0
+record_order_errors: 0
+red_grade_corrections: 4
+red_sign_corrections: 6
+green_sign_corrections: 1
+grade_green_sha: 60c91eedc298f76491dff80e756a7034b7da1c28
+sign_green_sha: 11133d3fa0878094fa83dc0f990fd37c2ff491f3
+sign_correction_sha: 08537515d314fa7e4bb902331e68eff876670ed4
+partial_base_head_sha256: 02eea82ab851b1c3b35c96c08dcdb682cf13acc8c529e8e4cec7dca7f94bc936
+math_fixture_base_head_blob: 5566e937dd89d367af250728d0fb9109c21e88a1
+render_fixture_base_head_blob: 89d109b0b60a40433cdc7002f5000490ccac073d
+wrapper_base_head_blob: 10efae141fbb03aa348d14d52154054b617a3576
+document_wrapper_base_head_tree: 2df3cfe36fa966ff847440808f8dbd31fe16dd8f
+grade_test_sha256: 0c733a1236a92afdc054eb3dfabe468c3a328a9e8727a91da55e3156db5acf8b
+sign_test_sha256: e04686e0dfaef8d227bb7b965e19e7ccf0e6aa8bba4272aef9223daa10f7e47b
+sign_probe_sha256: 41dd0ea76713fdccb35c76009ee00726f2d6d8e22cf3e6d295dd1d5d5de87957
+guards_sha256: 7b0e3c978a69801536c31dc62e22215b215c0e70f793d163f1c8fd1e6de5d456
+schema_commits_checked: 1
+schema_math_hunk_deleted: 1
+schema_math_hunk_added: 1
+schema_science_changed: 0
+schema_rest_changed: 0
+five_files_commits: 0
+primary_product_changes: 0
+science_product_changes: 0
+math_track_commits_touching_shared: 0
+EXCEPTION_GUARD: pass
+exception_files_subset_of_record: yes
+exception_files_equal_record: no
+SCHEMA_DIFF_GUARD: pass
+SHARED_PRINT_GUARD: pass
+SCIENCE_FREEZE_GUARD_gate_row: pass
+science_gate_row_commits: 0
+science_gate_row_files: 0
+SCIENCE_FREEZE_GUARD_script: fail
+science_script_false_positive: 60c91eed
+guards_repo_exit: 1
+guards_controls_read_only_replay: 22/22
+guards_selftest_rebuild: not_run
+graph_db: stale
+graph_callers: no_matches
+caller_fallback: dashboard/lib/math/package.ts:52 dashboard/lib/math/render.ts:199,219 dashboard/scripts/print/make-math-lesson-pdf.ts:84
+graph_checkpoint: no-report-warranted
+graph_reason: stale_local_index
+
+visible_fields_ok: 21/21
+visible_field_bypasses: 0
+synthetic_fractions_per_field: 13
+synthetic_mixed_per_field: 3
+signs_unchanged: 4/4
+prose_decimal_roundtrip: 21/21
+slot_roundtrip: 21/21
+answer_sentinels: 17
+answer_leaks: 0
+injected_elements: 0
+escaped_whole_and_fraction_captures: 5/5
+global_helpers_changed: 0
+global_partials_changed: 0
+non_grade4_body_equal_without_style: 5/5
+non_grade4_raw_equal_with_style: 0/5
+S8_base_head_body_sha256: a886e7ca323aaddf9e7ee36d8b3d61ead0db5561ebf606c131b012f83627436e
+grade_mutants_archive: 15/15
+MG16: plan.md:89 scope_mismatch plan.md:213 test-strategy.md:299
+sign_mutants_archive: 25/25
+sign_mutant_named_subruns: 47/47
+MS4_field_subruns: 21/21
+sign_base_failed: 52
+sign_base_passed: 53
+sign_reference_passed: 105
+sign_callbacks_in_memory_perturbed_outputs: 105
+sign_callbacks_perturbed_failures: 0
+undetected_changes: S2_whole S3_wrapper S4_wrapper S8_grade5_V2 S9_other_slots S10_practice_leak SC2_zero SC3_unstacked SC4_14px SC5_alignment
+sign_grade_narrow_exit: 0
+sign_grade_narrow_passed: 130
+SIGN_TEST_COMMAND_exit: 0
+SIGN_TEST_COMMAND_passed: 121
+scoped_lint_exit: 0
+tsc_no_emit_incremental_false_exit: 0
+full_run_sha_from_log: 2474dcfbb136ad606aa450713fc8bd115764d33d
+dashboard_changes_since_full_run: 0
+files_base_grade_sign_from_logs: 289,290,291
+tests_base_grade_sign_from_logs: 5145,5170,5275
+lint_base_grade_sign_from_logs: 6,6,6
+full_suite_rerun: not_run
+full_lint_rerun: not_run
+pdf_recheck: pending_Claude
+THAI_GREP_audited_head_exit: 1
+handoff_thai_count: not_run
+real_id_check: not_run
+log_copy_scan: not_applicable (no package)
+synthetic_LOG_COPY_SCAN_packages: 2
+synthetic_LOG_COPY_SCAN_files: 2
+synthetic_LOG_COPY_SCAN_hits: 0
+synthetic_LOG_COPY_SCAN_whole_hits: 0
+synthetic_LOG_COPY_SCAN_oneword_hits: 0
+THAI_GREP_existing_index_exit: 1
+RELEASE_LEAK_CHECK_existing_index_exits: 1,1,1,1
+track_files_existing_index: 15
+tracked_content_paths: 0
+THAI_GREP_two_files_no_index_exit: 1
+RELEASE_LEAK_CHECK_two_files_no_index_exits: 1,1,1,1
+staged_artifacts: 0
+commit_push: not_run_audit_only
+
+MEASURE_AGENT_RESULT
+run_id: 11086
+role: review-a
+status: fail
+track: math_p4_book1_20261213
+phase: Phase 1
+commits: none
+tests_run: Vitest 130/130; SIGN_TEST_COMMAND 121/121; scoped lint 0; tsc 0; guards.py --repo 1; K1-K22 replay 22/22
+files: measure/runs/math_p4_book1_20261213/review-a-sign-3c402292.json measure/runs/math_p4_book1_20261213/review-a-sign-3c402292.log
+plan_updates: none
+known_failures: F21 F22 F23 blocking; F24 F25 F26 F27 F28 non-blocking
+handoff: Green retry_implementation F21-F23; Phase 1 verification F27-F28; orchestrator staging and commit
+END_MEASURE_AGENT_RESULT

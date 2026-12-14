@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "run_id": 11086,
+  "role": "review-a",
+  "route": "openai/gpt-6.3-astra#high",
+  "track": "math_p4_book1_20261213",
+  "phase": "Phase 1",
+  "baseline_sha": "945fdf93d4c065ce144ebee21ba62298a43b5679",
+  "phase_base_sha": "945fdf93d4c065ce144ebee21ba62298a43b5679",
+  "role_base_sha": "3c40229263bbf5d8674443a5a4187e95a3f340da",
+  "audited_head_sha": "3c40229263bbf5d8674443a5a4187e95a3f340da",
+  "status": "fail",
+  "summary": "P1-D9: fail; renderer: 21/21; answer_leaks: 0/17; false_counts: F21; LOOK_CONTRACT_GUARD: F22; false_S8_evidence: F23",
+  "blocking_findings": [
+    "F21 [Blocker] review-a: green-sign.log:57,159 false_breakdowns. Vitest: sign/render/look-title 105/13/3, not 105/8/8. exception-record.md:4-18 grade_red/grade_green/sign_red/sign_green 5/1/7/2, not 0/0/13/2. Correct both breakdowns.",
+    "F22 [Blocker] review-a: plan.md:47, green-sign.log:134-165 LOOK_CONTRACT_GUARD expected_set_mismatch. Product paths: net 4, recorded union 5. Script with schema: net 5, union 6. The supplied expected set omits bilingual.html. Keep the S9 restoration. Reconcile the LOOK rule with spec.md:285 and verify the recorded revert before excluding it.",
+    "F23 [Blocker] review-a: red-sign.log:115, dashboard/__tests__/math-print-signs.test.ts:127-144 S8 false_input_comparison. S8 compares output HTML with output text. A grade 5 V2 text substitution passed. Compare each field with its source. Keep the valid grade 3 hash."
+  ],
+  "nonblocking_findings": [
+    "F24 [Nit] review-a: dashboard/__tests__/math-print-signs.test.ts:73-125 P1-D7 incomplete_literals. S1-S4 omit required cases, including the multi-digit numerator. A wrong whole number and added sign and prose elements passed. Check the full lists, exact children, order and text.",
+    "F25 [Nit] review-a: dashboard/__tests__/math-print-signs.test.ts:146-167 S9-S11 partial_coverage. S9 checks V1 only. S10 marks one answer. A practice answer leak passed. Cover every slot and answer. Run S11 with grade 4 in isolation.",
+    "F26 [Nit] review-a: dashboard/__tests__/math-print-signs.test.ts:195-210 SC2-SC5 declaration_only. The checks accepted a zero rule, unstacked inline children, 14px (10.5pt) and unequal alignment. Check the cascade and convert units as plan.md:114 requires.",
+    "F27 [Nit] review-a: ~/.cache/math-g4-audit/guards.py:56-66 SCIENCE_FREEZE_GUARD false_positive. Apply plan.md:50 at Phase 1 verification. Remove SCHEMA from SCIENCE_LIST. Retain the Science block check in SCHEMA_DIFF_GUARD. Refresh the script hash and controls.",
+    "F28 [Nit] review-a: audit-scripts.log:52, test-strategy.md:518-526 control_mapping_drift. Script K1-K22 matched 22/22, but script K4 tests styles instead of schema_rest_changed. Restore the missing outside-block control and reconcile K2-K9 before verification."
+  ],
+  "evidence": [
+    "HEAD_at_start: 3c40229263bbf5d8674443a5a4187e95a3f340da; phase_dashboard_net: 5; recorded_union: 6; product_commits: 15; immediate_record_commits: 15; extra_paths: 0",
+    "dashboard/lib/workbook-schema.ts:646 grade_deleted: 1; grade_added: 1; science_block_changes: 0; other_changes: 0; schema_commit: 60c91eedc298f76491dff80e756a7034b7da1c28",
+    "dashboard/lib/math/render.ts:48-64,76-90,190-200 grade_gate: 4; escaped_parts: 5/5; visible_fields: 21/21; bypasses: 0; fractions_per_field: 13; mixed_per_field: 3; signs: 4/4; answer_leaks: 0/17; injected_elements: 0; global_changes: 0",
+    "S8 grade_1_2_3_5_6 body_equal_without_style: 5/5; raw_equal_with_style: 0/5; base_and_head_body_sha256: a886e7ca323aaddf9e7ee36d8b3d61ead0db5561ebf606c131b012f83627436e",
+    "S9-R11 dashboard/__tests__/helpers/book-project-rows.ts:576-586; partial_change: 11133d3f; restoration: 08537515; base_and_head_partial_sha256: 02eea82ab851b1c3b35c96c08dcdb682cf13acc8c529e8e4cec7dca7f94bc936",
+    "SCHEMA_DIFF_GUARD: pass; EXCEPTION_GUARD: pass; SHARED_PRINT_GUARD: pass; SCIENCE_FREEZE_GUARD plan_commits: 0; plan_files: 0; script_exit: 1; false_positive: 60c91eed",
+    "red-grade.log MG1-MG15: 15/15; red-sign.log MS1-MS25: 25/25; named_failures: 47/47; MS4: 21/21; base_failed: 52; base_passed: 53; reference_passed: 105",
+    "plan.md:89 MG16; plan.md:213 and test-strategy.md:299 MG1-MG15; MG16 evidence: not_claimed",
+    "In-memory Vitest assertions: 105/105 passed despite changed S2-S4, S8-S10 and SC2-SC5 outputs.",
+    "Full suite log only: 289+2 files, 5145+25+105 tests; dashboard changes since 2474dcfb: 0; lint base/Green: 6/6; full suite and full lint reruns: 0",
+    "repo-graph: stale; caller fallback: dashboard/lib/math/package.ts:52, dashboard/lib/math/render.ts:199,219, dashboard/scripts/print/make-math-lesson-pdf.ts:84"
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff 945fdf93d4c065ce144ebee21ba62298a43b5679..3c40229263bbf5d8674443a5a4187e95a3f340da -- dashboard",
+    "git show --name-only --format= (15 product commits and 15 record commits)",
+    "repo-graph stats graph.db; repo-graph callers graph.db (MathLessonSchema, renderMathLesson, getMathStyles, renderMathDocument)",
+    "CI=true npx vitest run __tests__/math-print-signs.test.ts __tests__/math-lesson-grade.test.ts --maxWorkers=1: 130/130",
+    "CI=true npx vitest run __tests__/math-print-signs.test.ts __tests__/math-render.test.ts __tests__/math-look-title.test.ts --maxWorkers=1 --reporter=default --no-color: 121/121",
+    "npx tsc --noEmit --incremental false: 0",
+    "npx eslint --max-warnings 0 __tests__/math-lesson-grade.test.ts lib/workbook-schema.ts __tests__/math-print-signs.test.ts lib/math/render.ts lib/math/styles.ts: 0",
+    "python3 -I ~/.cache/math-g4-audit/guards.py --repo /home/daniebo/Desktop/Workbooks --track-base 9590363655038773b2216aa87a08941abab65f82 --phase-base 945fdf93d4c065ce144ebee21ba62298a43b5679 --expected dashboard/__tests__/math-lesson-grade.test.ts,dashboard/lib/workbook-schema.ts,dashboard/__tests__/math-print-signs.test.ts,dashboard/lib/math/render.ts,dashboard/lib/math/styles.ts: 1",
+    "python3 -IB: read-only K1-K22 replay, guard_look with recorded union, Git history and mutant checks",
+    "node -r tsx/cjs: synthetic base/head comparison and in-memory sign assertion controls"
+  ],
+  "changed_files": [
+    "dashboard/__tests__/math-lesson-grade.test.ts",
+    "dashboard/__tests__/math-print-signs.test.ts",
+    "dashboard/lib/math/render.ts",
+    "dashboard/lib/math/styles.ts",
+    "dashboard/lib/workbook-schema.ts"
+  ],
+  "test_strategy_violations": ["F22 LOOK_CONTRACT_GUARD", "F23 S8", "F24 P1-D7", "F25 S9-S11", "F26 P1-D8", "F28 K4"],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The synthetic comparison at dashboard/lib/math/render.ts:197 passed 21 field kinds, 17 exclusions and five unchanged bodies."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 105 sign callbacks accepted a grade 5 substitution, an answer leak and a 14px override."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Git verified all 15 recorded path sets and the five planned net files at 3c402292."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "Vitest and the record contradict green-sign.log:57,159 despite matching totals."}
+  ]
+}
