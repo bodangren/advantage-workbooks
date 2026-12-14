@@ -1,0 +1,311 @@
+# Lesson log: Lesson 12 of the Math P4 Book 1 card
+
+track: math_p4_book1_20261213
+phase: Phase 4 [phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823]
+task: Lesson 12
+role: green (Route: Claude, it reads real data)
+run_id: 11217
+route: claude-agent/sonnet#high
+role_base_sha: 164b9b914b8c79ed49ec15ae8f6ecf6c42021fba
+phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823
+track_base_sha: 9590363655038773b2216aa87a08941abab65f82
+no_product_file_edited: yes (no product file, test or audit script was edited)
+log_holds: labels, counts, hashes and paths only (no id, no lesson text, no Thai)
+
+## Step 1. The indicator and the topic row
+
+lesson: 12
+indicator_line_in_order_file: 12
+topic_rows: 1
+topic_row_corrected: no for the topic line (it fits the row); the key English words of the row were replaced by the 8 words of the package; the file stays outside the repository; topics_unique yes
+release_row_read: yes (the row of the indicator, its standard and its source page, in the release folder)
+row_names_thai_numerals: no (the package holds no Thai numeral item and no Thai numeral slot)
+lesson_class: the pre-flight word-problem class (the row asks pupils to make a problem with two steps on counting numbers and zero, and to solve it)
+what_is_new_against_lesson_11: lesson 11 shows the method for a given problem with numbers above 100,000; this lesson asks pupils to build the problem (plan to story, story to question, a missing fact, a changed question, the count of steps) with numbers below 1,000; no story, number set, sentence or frame is shared (the duplicate audit reads 0)
+what_is_new_against_lessons_7_to_10: no rounding, no unknown letter, no value of a mixed-operation expression as the main task; no sentence is shared
+content_inside_row: yes (every statement names a fact, a question, a unit, a plan of two steps, a result of one step, a check by the opposite operation, or a result of zero; no decimal, no fraction, no remainder and no unknown letter stands in the package)
+row_limits_checked_by_script: yes (every division is exact; no step is negative; the largest number has 3 digits; no number sits at a round limit)
+numbers_used: counting numbers up to 3 digits; the thousands comma is not needed; no decimal, no fraction, no remainder
+zero_use: zero stands as a daily amount in 1 practice item, as a result in 2 texts, and never as a divisor
+answers_checked: yes (every graded step was computed in a builder script with exact division and no negative step; a second script with a different parse path read all 43 printed statements of the form number, sign, number, is, number and recomputed them, 0 differences; 24 groups of answers were recomputed again by hand-written formulas; then every answer was read again by hand with the text and the hint; each check item holds one right option; the clue item, the missing-fact item, the which-one item and the greatest-value item hold one answer each)
+answer_number_in_other_text: none for a final answer of 10 or more (a script searched every non-answer text field for the final value of each graded value; one tuning round of numbers changed 4 values before the first audit; the single-digit finals share digits with other numbers by chance and stand in no answer sentence)
+open_form_items: 10 (each names its form: the plan or the facts and question are given, or the one question that needs both steps; the numbers are fixed, so each final value is one number)
+hint_check: every hint 2 to 8 words and names a role; no hint holds an expression or a final answer of a printed field; no hint names the solving method of a graded item
+safe_materials: yes (a pencil, paper and paper slips for the game; no other material)
+named_object_set: step 9 rule 1 names the set (one pencil, paper, and 6 slips for each pair); rule 2 names the numbers of the slips; the problem items name the objects and the unit of every answer
+look_rule_against_write_rule: none
+draw_or_show_items_without_a_printed_bar: 0 (the lesson holds no draw, show or shade item)
+phrasal_verbs_read_in_every_field: yes (every field was read; one round of edits removed 5 phrasal verbs; none stands outside the fixed frames of steps 1 and 4, no passive form and no idiom)
+boundary_items_at_a_round_limit: none
+practice_item_repeats_worked_example: no (the worked example and the learn examples use numbers that no practice item uses)
+step_7_reasoning_frame_prints_evidence_answer: no (the evidence frame asks for an operation word that no frame prints; the reasoning frame holds only blanks)
+step_7_claim_refers_to_step_6: yes (the claim names the problem of step 6, which stands on the same page)
+game_rules_clear: yes (one verb for each rule, a tie rule, no swapped roles: each player writes and solves in every round; the rule uses the multiply-then-add form, so no step is negative and no division is needed)
+
+## Step 2. The English package
+
+package_path: ~/Desktop/handoff/math-p4-b1/package/m12.json
+package_exists: yes
+package_bytes: 24638
+package_sha256: 9719b51f8c12acf255065425e3404f2986182031c75e1b7ca82a62f553c4e9c7
+package_tracked: 0
+package_tracked_control_count_ge_1: yes
+meta_grade: 4
+lesson_grade: 4
+meta_book: math-p4-book-1
+steps_in_order: 12
+pictures_in_package: 3
+thai_in_package: 0
+package_file_ascii: yes (the division, times and minus signs are written as JSON escapes)
+
+language_audit_before_first_compile: pass
+language_audit_package_sha256: 9719b51f8c12acf255065425e3404f2986182031c75e1b7ca82a62f553c4e9c7
+sentences_over_limit: 0
+imperatives_over_limit: 0
+choices_over_limit: 0
+duplicate_audit_before_first_compile: pass
+duplicate_audit_package_sha256: 9719b51f8c12acf255065425e3404f2986182031c75e1b7ca82a62f553c4e9c7
+duplicate_whole_values: 0
+duplicate_sentence_runs_4plus: 0
+duplicate_titles: 0
+fixed_frames_listed: 4
+fixed_frames_by_step: warm-up step prompt count 12; try-together step prompt count 12; challenge step prompt count 12; lesson-reflection prompt item 3 count 12 (each repeats at the same path in lessons 1 to 12, no frame text is written here)
+shape_audit_before_first_compile: pass
+shape_audit_package_sha256: 9719b51f8c12acf255065425e3404f2986182031c75e1b7ca82a62f553c4e9c7
+shape_audit_exit: 0
+packages_found: 12
+expected_last_option: not in the pinned script (the script was not edited); the file set is lessons 1 to 12, packages_found 12 and file_lesson_numbers_equal yes
+file_set_complete: yes
+file_lesson_numbers_equal: yes
+hint_words_out_of_range: 0
+pictures_not_three: 0
+picture_slot_ids_not_unique: 0
+picture_file_keys: 0
+expr_ascii_division: 0
+expr_letter_times: 0
+expr_hyphen_minus: 0
+expr_comma_decimal: 0
+expr_in_forbidden_field: 0
+expression_classes_used: the plus sign, the minus sign, the times sign and the division sign in the typed forms with one space on each side (division 1, times 3, minus 2 and plus 3 typed signs in the printed fields); no thousands number is needed; no fraction, no mixed number and no decimal; no expression in a title, a key word, a caption, a forge brief, an id or a hint
+audit_order: the three audits ran on the first drafts first; hits fixed before the first compile: 4 item instructions and 1 definition over a limit, 2 hints over 8 words, 2 sentences shared with earlier lessons; then the log copy scan read 4, then 1, then 0 whole-value hits from one-word key words (3 key words were renamed in the package, one of them as a two-word key word); no earlier record was edited; the audits ran again after every package edit and on the final package
+whole_value_scan_before_first_compile: the log copy scan read 0 hits and 0 whole hits on the package before the first compile
+git_grep_f_i_check_of_short_fields: each option, key word, caption and title was tested against git grep -F -i over measure/; one-word fields match substrings only, and the scan (stand-alone rule) is the gate and reads 0; one two-word key word matched earlier records and was renamed before the first compile
+
+## Step 3. The node tags and the order check
+
+tags_source: the real snapshot of the P4 folder
+indicator_tagged_on_steps: 1 2 3 4 5 6 7 8 9 10 11 12
+process_term_tagged_on_steps: none (the release links no process node)
+vocabulary_term_tagged_on_steps: none (the release edges are derived draft edges; lessons 1 to 11 set the same rule)
+standard_tagged_on_steps: 12
+lesson: 12 indicator_order: ok
+indicator_order_result: pass
+indicator_order_exit: 0
+indicator_order_package_sha256: 9719b51f8c12acf255065425e3404f2986182031c75e1b7ca82a62f553c4e9c7
+indicator_order_run_after_package_written: yes
+indicator_order_rerun_in_step_4: yes (same result, run on the final package)
+file_set_complete_step_4: yes
+file_lesson_numbers_equal_step_4: yes
+
+## Step 4. The package check
+
+package_check_package_sha256: 9719b51f8c12acf255065425e3404f2986182031c75e1b7ca82a62f553c4e9c7
+package_check_exit: 0
+steps: 12
+unknown_ids: 0
+thai_chars: 0
+slots: 114
+fails: 0
+warns: 4
+result: pass
+style_rows_warning: style-match (not applicable, no step), style-fill (not applicable, no step), style-order (not applicable, no step), style-numbering (not applicable, no step); the four fixed rows only, no other style row warns
+style_rows_warning_note: each of the four rows is a fixed not applicable row of the Math shape (tech-debt item M1)
+release_verify_exit: 0
+release_verify_result: ok
+release_verify_label_check: ok
+slot_list_path: ~/Desktop/handoff/math-p4-b1/slots/m12.txt
+slot_list_lines: 114
+slot_list_lines_equal_slots_label: yes
+slot_list_tracked: 0
+handoff_thai_count_package: 0
+handoff_thai_count_topics: 0
+handoff_thai_count_slots: 0
+shape_audit_rerun_in_step_4: pass (same labels, package_sha256 equal)
+
+## Step 5. The compile
+
+layout_trials: 9 trial renders in the scratch folder (the first had 11 pages with the check step split across three pages and one challenge puzzle split across two pages), then 1 compile
+layout_fix_rounds_before_compile: text edits on the scratch trials only (all are package text edits; no product file was touched): the first three check prompts were cut to one line each so that items 1 to 3 stand on one page and items 4 to 6 on the next; two game rules and one challenge puzzle were shortened so that step 10 starts on the game page with two puzzles; the other puzzle lines were reworded so that no number and no sign starts a line; one learn paragraph was reworded to end on a full line; the third picture stands on step 12 from the first draft (lessons 3, 4 and 11 moved it too)
+fix_round_after_first_compile: 0 (the first compile had no wrong output)
+equation_split_first_compile: 0
+equation_split_final_compile: 0
+print_compile_wrapper: one heavy-run job, one scratch script with set -e (one job in all)
+print_compile_package_sha256: 9719b51f8c12acf255065425e3404f2986182031c75e1b7ca82a62f553c4e9c7
+print_exit: 0
+pdfx_exit: 0
+make_pdfx_check_exit: 0
+repeat_exit: 0
+pages: 11
+pages_chrome: 11
+pages_repeat: 11
+page_size_ok: yes
+chrome_type3: 0
+pdfx_type3: 0
+pdfx_fonts_embedded: yes
+title_ok: yes
+titles_expected: 12
+titles_found: 12
+titles_in_order: yes
+key_heading_count: 0
+thai_chars_pdf: 0
+pdf_node_ids: 0
+slots_label: 114
+answer_reference_slots: 21
+printable_slots: 93
+th_markers: 93
+th_markers_equal_printable_slots: yes
+picture_boxes: 3
+picture_labels_match_slots: yes
+picture_captions_match: yes
+fraction_elements: 0
+mixed_elements: 0
+numeric_slash_unconverted: 0
+fraction_lessons_cross_check: ok (lesson 12 is a word-problem lesson and not in fraction_lessons; fraction elements 0 as expected)
+fraction_print: not applicable (0 fraction elements and 0 mixed elements; no page holds a fraction)
+sign_roundtrip_equal: yes
+sign_roundtrip_counts: html and pdf text agree for the signs (division 1, times 3, minus 2, plus 3 in the visible text); no replacement character in the html or the pdf text; no hyphen-minus and no letter x and no slash stands between two numbers in the pdf text
+page_text_sha_list: saved (~/.cache/math-g4-trial/page-sha/lesson-12.txt, 11 lines)
+label_script_controls: the label script is the one of lesson 11 with the lesson number changed (controls of lesson 1 apply)
+repeat_text_equal: yes
+repeat_pages_equal: yes
+pdf_paths_in_repo: 0
+pdf_path: ~/Desktop/handoff/math-p4-b1/pdf/Math-Advantage-P4-Book-1-Lesson-12_PDFX-1a.pdf
+pdf_exists: yes
+pdf_bytes: 429270
+pdf_sha256: c76f06b9e611316769f7c88f077977486d7f046b9f12569ad33e0f3c65b19f3d
+pdf_tracked: 0
+pdf_tracked_control_count_ge_1: yes
+port_3127_closed: yes
+look_verdict: not given here (the content review role of the phase owns it)
+
+## The compile scans and the own sanity view
+
+heading_at_page_foot_pages: 1 (page 1 ends with the step 2 heading and the key words start page 2; the known renderer flow, a note for the content review role)
+page_top_rules_pages: 0 (every page that starts with a rule starts with a step heading or an item label under it; no page holds only end rules)
+empty_pages: 0
+orphan_item_label: 0 (no item or option label stands alone at a page foot; the last line of every page is text of an item, an option or a caption)
+item_split_across_pages: 0 (the check items 1 to 3 stand on page 7 and items 4 to 6 on page 8; practice item 10 stands whole at the head of page 6; challenge puzzle 3 stands whole at the head of page 10)
+equation_split: 0 (no expression is split across two lines or two pages on the final compile)
+step_label_split_across_line: 0
+page_with_few_items: 2 (page 10 holds one puzzle and the language questions with white space under them; page 11 holds the reflection and a picture with white space under them; the next step starts a new page; a note only, the renderer flow)
+single_word_last_line_in_a_paragraph: 2 (one learn paragraph and one key word definition end a line with one short word; a note only, the renderer flow)
+sign_print_seen: ok
+sign_print_detail: the plus, minus, times and division signs print as their own glyphs on every page that holds them (pages 3 and 10); the times sign is not the letter x; the division sign is not an ASCII slash; the minus sign is not a hyphen in the pdf text; no sign is replaced, doubled or split from its numbers; no sign starts or ends a line; the 300 dpi crops of page 3 show all four signs clearly
+sign_pages: 3 10 (the other pages hold no sign)
+sign_print_pages_viewed_at_110_dpi: 1 to 11 (every page of the final PDF was viewed); page 3 also at 300 dpi
+sign_print_defects: 0
+print_seen: ok
+number_print_seen: ok (no number is split across lines; the zero prints as a digit)
+product_cause_finding: none (no defect of the sign or number print; no product file was edited)
+own_view_is_not_the_look_verdict: yes
+
+## Style notes of lesson 12 (labels by step number, differences from lessons 1 to 11)
+
+style_step_1: same pattern as lessons 1 to 11 (one instruction, 3 talk items: a story with a given change and an open question, a second change with a question about two steps, a why-question); the instruction is a fixed frame
+style_step_2: 8 key words, 1 to 2 sentences each; one word is a hyphenated two-word form; the words name the story, a number with its thing, the question, the plan, one step in symbols, the unit, all amounts joined and the part that stays; 2 definitions hold an amount with a unit and no sign
+style_step_3: one worked example that starts from a plan and then gives the story; 4 paragraphs of 35 to 46 words; one topic for each paragraph (facts, question and unit; a plan with a gain and a loss; equal groups then a part; check, unit and zero); each learn sentence 10 words or fewer
+style_step_4: 3 items (plan to story, story to question, a missing fact); each asks for the form it needs; the answer holds a model line and both number sentences; no picture on this step
+style_step_5: 10 items: 2 plan to story, 3 story to question, 1 given fact to add, 1 with a zero amount, 1 count of steps, 1 with a unit sentence, 1 with three numbers to build and check; the answers are a model line, two number sentences and a unit sentence
+style_step_6: one problem of 3 short sentences, one question of 2 short sentences, one answer of 3 sentences; the picture is not on this step
+style_step_7: three frames with 1, 1 and 2 blanks; the claim names the problem of step 6; the model names the number of steps and recomputes both steps
+style_step_8: 6 items of 3 options each, options of 3 to 5 words; answer positions by option number 2, 3, 1, 2, 3, 1; items cover a plan then an addition, which fact adds a step, which question needs two steps, a share after a gift, which plan fits and which answer sentence is best; each item holds one right option; the first three prompts take one line each
+style_step_9: one slip game for a pair, 6 rules, a named set (one pencil, paper, and 6 slips for each pair), numbers on the slips, each player writes and solves, a score rule with a unit rule, a total rule for 4 rounds with a tie rule
+style_step_10: 3 puzzles (the greatest value from three numbers, which of two plans gives more, a second step that gives zero); each puzzle holds one answer
+style_step_11: 3 questions (what to write first, why a unit, how to see two steps), model answers of 1 to 2 sentences each
+style_step_12: 3 prompts (2 can-do lines and one word prompt with a blank; the last one is the fixed frame of lessons 1 to 11); the third picture stands on this step
+style_pictures: pic-1 on step 1 (children at a table), pic-2 on step 3 (a girl with a card), pic-3 on step 12 (two pupils with sheets); none on steps 4, 6 and 9
+style_hints: every hint 2 to 8 words, a label then a short role; no hint names a final answer of a printed field and no hint holds an expression
+style_forge_briefs: 3 sentences each, every sentence 12 words or fewer, no passive form, no expression, no style or word instruction
+style_numbers: counts up to 3 digits in the items; no number of 4 digits stands in the package
+style_signs: all four signs are used in the typed forms in the worked example, the learn paragraphs, the challenge items and the answers; no ASCII slash, no letter x and no hyphen-minus stands in an expression
+
+## The scans
+
+log_copy_scan_before_this_log: packages_found 12, log_copy_files_scanned 67, log_copy_hits 0, log_copy_whole_hits 0, log_copy_oneword_field_hits 0
+log_copy_scan_package_sha256: 9719b51f8c12acf255065425e3404f2986182031c75e1b7ca82a62f553c4e9c7
+log_copy_scan_after_log: packages_found 12, log_copy_files_scanned 68, log_copy_hits 0, log_copy_whole_hits 0, log_copy_oneword_field_hits 0, log_copy_fixed_frames 0
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+oneword_matches_rewritten: 0 (the one-word key word matches were removed by renaming the words in the package before the first compile; no earlier record was edited)
+log_copy_scan_final_package_sha256: 9719b51f8c12acf255065425e3404f2986182031c75e1b7ca82a62f553c4e9c7
+earlier_records_scanned: yes (the logs and evidence files of the run folder including lesson-01.log to lesson-11.log, the look check files, the review logs, the card folder, the two memory files, and the commit message dump as a run root and as a whole-value root)
+commit_message_dump: ~/.cache/math-g4-audit/commitlog/messages.txt (from track_base_sha to HEAD)
+earlier_record_hits: 0
+earlier_records_rewritten: 0
+
+## The guards before the commit (the log is staged)
+
+thai_grep_cached_exit: 1
+thai_grep_cached_output_lines: 0
+thai_grep_control_count_ge_1: yes
+handoff_thai_counts_all_zero: yes (package, topics and slots folders, sum 0)
+release_leak_clause1_cached_exit: 1
+release_leak_clause1_output_lines: 0
+release_leak_content_tracked: 0
+track_files: 61
+release_leak_pattern_a_cached_exit: 1
+release_leak_pattern_b_cached_exit: 1
+release_leak_pattern_c_cached_exit: 1
+release_leak_patterns_output_lines: 0
+node_ids_loaded: 84
+real_id_scan_cached_exit: 1
+real_id_hits: 0
+release_leak_control_th_primary: 6
+release_leak_control_standard: 1
+release_leak_control_release_label: 2
+release_leak_control_pattern_b_on_fixture: 7
+diff_cached_check_exit: 0
+staged_paths_total: 1
+staged_paths_outside_task: 0
+package_tracked_final: 0
+pdf_tracked_final: 0
+topic_list_tracked: 0
+slot_list_tracked: 0
+no_push_of_real_data: yes
+publication_task_open: yes
+precommit_result: pass
+
+## Notes
+
+- The shape of the P4 lessons 1 to 11 was read for shape only. No sentence of them is copied.
+- The look verdict is not in this log. The content review role of the phase writes it.
+- The row names no Thai numeral, so the package holds no Thai numeral slot.
+- This is the second word-problem lesson of the P4 card. The sign print reads ok on every page that holds a sign. Fraction and mixed element counts are 0 and the unconverted slash count is 0, with no product-cause finding.
+- Notes for the content review role: page 1 ends with the step 2 heading; page 6 starts with the last practice item; page 10 starts with the last puzzle (renderer flow).
+- Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+
+role: green
+status: pass
+run_id: 11217
+route: claude-agent/sonnet#high
+track: math_p4_book1_20261213
+phase: Phase 4 [phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823]
+task: Lesson 12
+role_base_sha: 164b9b914b8c79ed49ec15ae8f6ecf6c42021fba
+phase_base_sha: 5fa7ee5f1880ac8b498d7e8cd1b2814ef09b6823
+final_green_head: this log commit (its sha is on the plan task line); the plan-evidence commit follows it
+commits: this log commit (its sha is on the plan task line); the plan-evidence commit follows it
+files_changed: measure/runs/math_p4_book1_20261213/lesson-12.log (new)
+new_files: measure/runs/math_p4_book1_20261213/lesson-12.log only; outside the repository: the package, the slot list and the PDF of lesson 12 in the handoff folder
+tasks_flipped_to_x: Lesson 12 (the plan-evidence commit holds the log commit sha)
+tasks_flipped_to_b: none
+targeted_red_command_output: not applicable (a content task, no Red test)
+tests_run: PACKAGE_CHECK exit 0 with 0 fails and 4 fixed warns; LANGUAGE_AUDIT, DUPLICATE_AUDIT, SHAPE_AUDIT and INDICATOR_ORDER pass; RELEASE_VERIFY ok; PRINT_COMPILE labels all pass (pages 11, fraction elements 0, mixed elements 0, unconverted slash 0, sign round trip equal, print_seen ok); LOG_COPY_SCAN 0 hits and 0 whole hits
+files_edited_outside_task: none
+known_failures: none
+deviations: the pinned shape audit has no expected-last option, so the file set is shown by packages_found 12; layout text edits were made on the scratch trials before the first compile; no fix round after the first compile; key words were renamed because they matched earlier records; the key words of the topic list were replaced (outside the repository)
+handoff: The package, the slot list and the PDF sit in the handoff folder of the card, outside the repository. The content review role reads every page. This is a word-problem lesson: print_seen reads ok, the sign round trip is equal, fraction and mixed element counts are 0 and the unconverted slash count is 0, with no product-cause finding. Notes for the look check: page 1 ends with the step 2 heading; page 6 starts with the last practice item; page 10 starts with the last puzzle (renderer flow). Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
