@@ -135,11 +135,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 ## In Progress
 
 
-- [~] **Track: Math Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-07)*
-  *Link: [./tracks/math_p3_book1_lessons_2_14_20261207/](./tracks/math_p3_book1_lessons_2_14_20261207/)*
-  *Status: final acceptance passed at 3c2073fd (final-acceptance-3c2073fd.json); all 13 lessons written, printed and content reviewed; the archive waits for the publication Task R2hqbW5pYmI1YUxKRU52Sw (the card's own rule, Daniel's gate)*
-  Math Advantage P3 Book 1: write lessons 2 to 14 in English. Each lesson is a package in the lesson 1 shape: the 12 Math steps in order, the same bilingual fields with the th field first and a [TH: hint] marker in every th, an answer reference for every graded item, and three placeholder pictures with a forge_brief and no paid generation. Each lesson takes the next P3 indicator in the strand order of the Mastery release math-th-primary-20261205-r01, and its node tags come only from the real snapshot. The Math renderer already prints the v2 look, so this card changes no renderer file. Each lesson passes its package check, compiles to its own PDF/X-1a, and gets one look check over every page, plus one content review in its phase. The Thai text is not written here: the Thai slots stay marked, and the Thai fill is Daniel's own later task. The real lesson packages, the topic list, the ordered indicator list, the slot lists and the PDFs stay outside the public repository. Nothing is published and no push happens.
-
 - [~] **Track: Science Advantage P4 Book 1: lessons 1 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-13)*
   *Link: [./tracks/science_p4_book1_20261213/](./tracks/science_p4_book1_20261213/)*
   *Status: final acceptance passed at f6973001 (final-acceptance-f6973001.json); all 14 lessons written, printed and content reviewed; Phase E did not run; the archive waits for the publication Task R2hqbW5pYmI1YUxKRU52Sw (the card's own rule, Daniel's gate)*
@@ -197,6 +192,11 @@ This file tracks all major tracks for the project. Each track has its own detail
   *No strategy line names a dashboard restyle. Reopen on a PM request.*
 
 ## Archived Tracks
+
+- [x] **Track: Math Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-07)* *(Completed: 2026-12-14)*
+  *Link: [./archive/math_p3_book1_lessons_2_14_20261207/](./archive/math_p3_book1_lessons_2_14_20261207/)*
+  *Math Advantage P3 Book 1: write lessons 2 to 14 in English with the Thai slots marked, each with its package check, print PDF and look check. Each lesson is a package in the lesson 1 shape: the 12 Math steps in order with the kinds of the archived lesson 1 spec, the same bilingual fields with the th field first and a [TH: hint] marker in every th, an answer reference for every graded item, and three placeholder pictures with a forge_brief and no paid generation. Each lesson takes the next P3 indicator in the strand order of the Mastery release math-th-primary-20261205-r01, and its node tags come only from the real snapshot in the internal handoff folder. The Math renderer already prints the v2 look, so this card changes no renderer file. Each lesson passes its package check, compiles to its own PDF/X-1a, and gets one look check over every page. The Thai text is not written here: the Thai slots stay marked and the Thai fill is Daniel's own later task. The real lesson packages, the topic list, the ordered indicator list, the slot lists and the PDFs stay outside the public repository. Nothing is published and no push happens while the publication question stays with Daniel.*
+  *Note: Closeout 2026-12-14. Final acceptance passed at 3c2073fd (final-acceptance-3c2073fd.json). The closeout note sits in measure/runs/math_p3_book1_lessons_2_14_20261207/closeout.md. Archived on 2026-12-14 on the PM decision of that day: the archive does not wait for publication. Task R2hqbW5pYmI1YUxKRU52Sw keeps only the publication of the books and the real data, which stay outside the repository.*
 
 - [x] **Track: Science Advantage P3 Book 1: lessons 2 to 14, in English with the Thai slots marked, each with its package check, print PDF and look check.** *(Created: 2026-12-05)* *(Reopened: 2026-12-07)* *(Completed: 2026-12-14)*
   *Link: [./archive/science_p3_book1_lessons_2_14_20261205/](./archive/science_p3_book1_lessons_2_14_20261205/)*
