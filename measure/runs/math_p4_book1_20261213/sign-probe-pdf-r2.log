@@ -1,0 +1,137 @@
+# The print sign probe, PDF recheck 2 of the Math P4 card (track_id: math_p4_book1_20261213)
+
+run_id: 11153
+route: claude-agent/sonnet#high
+task: The print sign probe, PDF recheck (Phase 1, gate row SIGN_PROBE, all three checks and the PDF part), second recheck
+role_base_sha: afafba9f7b23201833e68e7767cc7b66a230f69a
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+head_when_probed: afafba9f7b23201833e68e7767cc7b66a230f69a
+first_recheck: measure/runs/math_p4_book1_20261213/sign-probe-pdf.log (run 11136, commit fa1b7c95): one defect, grouped_number_print in the PDF, 21 of 21 kinds, the bar as wide as the denominator only. This log does not edit it.
+bar_fix_commit: 6c41b7d1 (sign round 5 Green commit, dashboard/lib/math/styles.ts: the bar is a bottom border of the numerator, both parts stretch)
+dashboard_files_changed_since_bar_fix_commit: 0 (git diff --name-only 6c41b7d1 HEAD -- dashboard prints nothing)
+product_files_changed_by_this_task: 0
+input: synthetic only; no real package, no handoff file, no real node id
+
+## The probe
+
+probe_file: ~/.cache/math-g4-probe/sign_probe.ts (outside the repository, never committed)
+probe_sha256: 4e0f88353b3cb846e858e1e6f860b7b6c647e30cb06e477e0e68b39d1b3f2345
+probe_sha256_of_first_recheck: dabc1fe0b42c52c49d3bee2c0124b0b8e32fae16a64fec1419edb1fdd550bfb4
+probe_ascii_only: yes (the signs are escapes)
+probe_changes_since_first_recheck: the input string gained three fraction cases (10/3, a mixed number with the fraction 10/3, 1/1,234); the element totals expected by check 1 grew from 4 standalone, 2 in a mixed number, 2 mixed numbers to 6, 3, 3; the base mixed number is now picked by its inner fraction; the vision file takes a new field bar; the new label bar_width_print joins pdf_visible_fields_ok and sign_probe_needs_fix.
+input_forms: fraction 1/2, mixed number 2 1/3, four signs, decimal, four prose controls, plus the grouped and width cases below
+width_cases_in_every_field: 1/2 (equal widths), 2 1/3 (mixed number), 1,250 2/3 (grouped whole in a mixed number, equal widths), 12,345/6 (five-digit grouped numerator over one digit), 7/12,345 (denominator wider), 12,345/67,890 (both grouped, denominator slightly wider), 10/3 (two-digit numerator over one digit), 2 10/3 (mixed number with a wider numerator), 1/1,234 (grouped denominator)
+fraction_elements_per_kind: 9 (189 in 21 kinds)
+visible_field_kinds: 21 (V1 to V21, one package each in the HTML part; one package with all 21 in the PDF part)
+renderer_under_test: renderMathDocument through loadMathPackage (grade 4 package)
+pdf_compile_path: one heavy-run job, one scratch script with set -e, make-math-lesson-pdf.ts, two packages (check 1 and check 2), TMPDIR=/home/daniebo/.cache/tmp, exit 0
+probe_pdf_pages: 12 (the longer input adds one page to the 11 pages of the first recheck)
+answers_pdf_pages: 10
+probe_pdf_sha256: 0f29ef4ec54f7a94e54d6b2185af1fd58f87b85bffdcd3e39732e65e1bdc7a94
+answers_pdf_sha256: 738f0ce6ccbf569cea994bd0ebcbc9df11d7888641a32f89c5309302107053be
+pdf_fonts_embedded: Quicksand Light, Quicksand Light Bold, Fredoka Light Bold (all embedded, unicode map yes), in both PDFs
+pdf_tracked: 0
+probe_tracked: 0
+
+## Controls PC1 to PC12 (selftest run first, on the new probe)
+
+controls_pc: 12 of 12 (PC1 to PC12 all matched expected)
+controls_extra: 15 of 15 (PCx1 to PCx15, including the grouped controls PCx14 and PCx15)
+controls_result: ok
+
+## Check 1, the HTML part (grade 4, one package for each of V1 to V21)
+
+fraction_print: ok
+mixed_number_print: ok
+division_sign_print: ok
+times_sign_print: ok
+minus_sign_print: ok
+plus_sign_print: ok
+prose_unchanged: ok
+decimal_unchanged: ok
+grouped_number_print_html: ok (21 of 21 kinds: data-frac-num and data-frac-den hold the full numbers, the whole number is leading text of data-mixed, element totals 6 standalone, 3 in a mixed number, 3 mixed numbers in each kind)
+escape_ok: ok (21 of 21 hostile fields print as escaped text, 0 elements built)
+visible_fields_probed: 21
+visible_fields_defect: none (HTML part)
+html_sign_counts_div_times_minus: 21,21,21
+
+## The PDF part (my own page reading: 12 page images of probe.pdf at 110 dpi, 300 dpi crops of the first and the last expression line, 600 dpi crops of the small fractions)
+
+pages_with_expressions: 1,2,3,4,5,6,7,9,10,12 (page 8 and page 11 hold no expression of the probe)
+field_kinds_read: V1 to V21, all 21 (V1 and V2 page 1; V3 page 2; V4 and V5 page 3; V6 and V7 page 4; V8 to V10 page 5; V11 to V13 page 6; V14 and V15 page 7; V16 and V17 page 9; V18 to V20 page 10; V21 page 12)
+pdf_fraction_print: ok (in all 21 kinds the numerator stands above the denominator with a bar, and every mixed number stands on one baseline, the whole number at the height of the bar)
+pdf_sign_print: ok (each of the four signs prints as its own sign in all 21 kinds)
+pdf_sign_roundtrip: ok (the PDF text holds U+00F7, U+00D7 and U+2212 21 times each, equal to the HTML counts; U+FFFD count 0)
+pdf_fffd_count: 0
+pdf_thai_chars_in_text_layer: 0
+
+### bar_width_print, per case (read in the PDF, identical in all 21 kinds)
+
+case 1/2 (equal widths): ok. The bar spans the part width, with a small side space, and 1 and 2 stand centered on it.
+case 2 1/3 (mixed number): ok. The whole number stands left on the bar line, the bar spans the fraction, 1 and 3 stand centered.
+case 1,250 2/3 (grouped whole, equal widths): ok. The whole stands left, the bar spans 2 and 3, both centered.
+case 12,345/6 (numerator wider, five digits over one): ok. The bar spans the full width of 12,345, and the 6 stands centered under it. This is the shape that failed in the first recheck.
+case 7/12,345 (denominator wider): ok. The bar spans the full width of 12,345, and the 7 stands centered over it.
+case 12,345/67,890 (both grouped, denominator a little wider): ok. The bar spans 67,890, and 12,345 stands centered above it.
+case 10/3 (numerator wider, two digits over one): ok. The bar spans 10, and the 3 stands centered under it.
+case 2 10/3 (mixed number, numerator wider): ok. The bar spans 10, the 3 stands centered, the whole number 2 stands left on the bar line.
+case 1/1,234 (denominator wider, grouped): ok. The bar spans 1,234, and the 1 stands centered over it. The final period stands at the right end of the bar, outside it.
+overlap_with_line_above_or_below: none in any kind (the numerators and denominators keep a clear gap from the digits of the lines above and below, on the 110 dpi pages and the 300 dpi crops)
+bar_width_print: ok
+pdf_bar_defect_fields: none
+pdf_grouped_defect_fields: none
+grouped_number_print_pdf: ok
+grouped_number_print: ok
+pdf_visible_fields_ok_without_grouped_and_bar: 21
+pdf_visible_fields_ok: 21 (equal to visible_fields_probed 21; the label counts a kind only when the fraction, the sign, the grouped shapes and the bar width all read ok)
+
+## Check 2, the answer exclusion check
+
+answer_fields_probed: 17
+answer_sentinels_in_html: 0
+answer_markers_in_html: 0
+answer_sentinels_in_pdf_text: 0
+answer_exclusion: ok
+
+## Check 3, grade 3 and grade 5
+
+grade3_unchanged: ok
+grade5_unchanged: ok
+
+## Outcome
+
+sign_probe_defect_labels: none
+labels_ok: fraction_print, mixed_number_print, division_sign_print, times_sign_print, minus_sign_print, plus_sign_print, prose_unchanged, decimal_unchanged, visible_fields_probed (21), visible_fields_defect (none), pdf_fraction_print, pdf_sign_print, pdf_visible_fields_ok (21), answer_fields_probed (17), answer_sentinels_in_html (0), answer_sentinels_in_pdf_text (0), answer_exclusion, pdf_sign_roundtrip, grade3_unchanged, grade5_unchanged, escape_ok, grouped_number_print, bar_width_print
+answer_exclusion_stop: no
+sign_probe_needs_fix: no
+pass_rule: met (every class ok, pdf_visible_fields_ok 21 equals visible_fields_probed 21, answer_exclusion ok, grade3_unchanged ok, grouped_number_print ok, bar_width_print ok)
+output_copies_of_input_and_sentinels: 0
+deviation: the PDF has 12 pages, not 11, because the longer input line (three more fractions) adds one page. Every page was read.
+
+## Gates before the commit
+
+thai_chars_in_log: 0
+real_node_ids_in_log: 0 (node_ids_loaded: 84; real_id_hits: 0, git grep --cached -F -f exit 1)
+THAI_GREP: staged form exit 1 with no output (the paths of the gate row, --cached)
+RELEASE_LEAK_CHECK: staged form exit 1 with no output on the three patterns and on the (a), (b), (c) run patterns; git ls-files -- content/math content-internal prints nothing
+probe_in_repository: no
+pdf_in_repository: no (git ls-files lists no probe PDF and no probe script)
+
+MEASURE_AGENT_RESULT
+role: measure-green
+status: pass
+task: The print sign probe, PDF recheck (second recheck)
+run_id: 11153
+route: claude-agent/sonnet#high
+role_base_sha: afafba9f7b23201833e68e7767cc7b66a230f69a
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+sign_probe_needs_fix: no
+defect_labels: none
+pdf_visible_fields_ok: 21 of 21
+bar_width_print: ok
+grouped_number_print: ok
+answer_exclusion: ok
+grade3_unchanged: ok
+controls_pc: 12 of 12
+handoff: Every label passes. The plan commit follows: the PDF recheck line flips to [x], the Phase 1 verification line flips to [~].
+END_MEASURE_AGENT_RESULT
