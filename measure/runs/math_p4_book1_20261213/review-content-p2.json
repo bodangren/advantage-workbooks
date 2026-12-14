@@ -1,0 +1,169 @@
+{
+  "run_id": 11180,
+  "route": "claude-agent/sonnet#xhigh",
+  "role": "review-b",
+  "track": "math_p4_book1_20261213",
+  "phase": "Phase 2: Lessons 1 to 5",
+  "task": "The content review of lessons 1 to 5",
+  "round": 1,
+  "contest_items_received": 0,
+  "role_base_sha": "bff110ab3cbd8d66657fc9a0d115fe8d50fc3d6e",
+  "phase_base_sha": "d0acc5bc2b510a6eb81a43ac6d5bd9208bbf6df8",
+  "audited_head": "bff110ab3cbd8d66657fc9a0d115fe8d50fc3d6e",
+  "audited_head_current": true,
+  "contract_applicability": "not_applicable",
+  "contract_applicability_evidence": {
+    "why": "The phase delivers lesson packages, PDFs and records. It adds no endpoint, no route, no error response and no user interface file. Phase 2 changes no file outside measure/.",
+    "phase_diff_command": "git diff --name-only d0acc5bc2b510a6eb81a43ac6d5bd9208bbf6df8 HEAD",
+    "paths_under_dashboard": 0,
+    "framework_checks_applied": "no (the phase changed no orchestration script, no contract test and no registry)"
+  },
+  "verdict": "pass",
+  "verdict_reason": "Zero blocking findings. All 135 graded answer references of lessons 1 to 5 recompute right. All 55 pages were read with no blocking look finding.",
+  "blocking_findings_found": 0,
+  "blocking_findings_open": 0,
+  "blocking_found": 0,
+  "blocking_found_by_lesson": [
+    { "lesson": 1, "blocking_found": 0 },
+    { "lesson": 2, "blocking_found": 0 },
+    { "lesson": 3, "blocking_found": 0 },
+    { "lesson": 4, "blocking_found": 0 },
+    { "lesson": 5, "blocking_found": 0 }
+  ],
+  "blocking_open": 0,
+  "look_blocking_found": 0,
+  "look_blocking_found_by_lesson": [
+    { "lesson": 1, "look_blocking_found": 0 },
+    { "lesson": 2, "look_blocking_found": 0 },
+    { "lesson": 3, "look_blocking_found": 0 },
+    { "lesson": 4, "look_blocking_found": 0 },
+    { "lesson": 5, "look_blocking_found": 0 }
+  ],
+  "look_blocking_open": 0,
+  "blocking_findings": [],
+  "follow_up_rows": [],
+  "lessons": [
+    { "lesson": 1, "row_class": "large numbers, three written forms", "pages": 11, "pages_listed": 11, "pdf_sha256": "e87e0aea32be8fc411f3dd540cac19fc1a0eee3c1b5eabeeb016f8309fede756", "package_sha256": "86b212199f0150cf5f8a45d6ae67a7ddba1f8031ed6dd44e4b813b47413fea6e", "graded_answers": 27, "answers_recomputed_right": 27, "look_notes_open": 6, "look_file": "look-check-lesson-1.md" },
+    { "lesson": 2, "row_class": "large numbers, by size", "pages": 11, "pages_listed": 11, "pdf_sha256": "0b0ff6f978d6c1af5e6dac9fbd50ca47b8d1d90cc940c57fc5657a26be9adfd7", "package_sha256": "2105e2fe3bd51d12d05d511e3d1a1b4b91483944dfc5b7691ecf8d75ff60fac7", "graded_answers": 27, "answers_recomputed_right": 27, "look_notes_open": 5, "look_file": "look-check-lesson-2.md" },
+    { "lesson": 3, "row_class": "fractions, mixed numbers, amounts", "pages": 11, "pages_listed": 11, "pdf_sha256": "87719dbefbecb1ecf7b545595c8da5d417c97ea694ba11f00ae8c73496327402", "package_sha256": "46f3c5839a08e4d232b3f9464148bb6f38918f78e3233ffa8eab9f838af777e2", "graded_answers": 27, "answers_recomputed_right": 27, "fraction_print_pages_ok": 8, "fraction_print_pages_defect": 0, "look_notes_open": 7, "look_file": "look-check-lesson-3.md" },
+    { "lesson": 4, "row_class": "fractions, by size, one denominator a multiple", "pages": 11, "pages_listed": 11, "pdf_sha256": "990a2eb5d2ab3ac3adebcf97e55ad6b2258a0b9f48e4c65ac0ae855c7996be5d", "package_sha256": "6c912c22e44e96447422b0b5a9d85f2e9904c11f6ac325be0b42ff2b82c4552f", "graded_answers": 27, "answers_recomputed_right": 27, "fraction_print_pages_ok": 10, "fraction_print_pages_defect": 0, "look_notes_open": 8, "look_file": "look-check-lesson-4.md" },
+    { "lesson": 5, "row_class": "decimals to 3 places", "pages": 11, "pages_listed": 11, "pdf_sha256": "ab95113d66a188f36f809ca9e98d6dc90371b5e282a3a0e9c06a2728e83a54ed", "package_sha256": "bd909c4f02383c4a4e57dbc94c6391643cbc05829b808a64eaae6b69c69312f1", "graded_answers": 27, "answers_recomputed_right": 27, "decimal_print_pages_ok": 10, "look_notes_open": 5, "look_file": "look-check-lesson-5.md" }
+  ],
+  "pages_read": 55,
+  "nonblocking_findings": [
+    {
+      "id": "N1",
+      "lessons": [3],
+      "step": "5 item 4 and the 3 worked example",
+      "item": "practice item 4",
+      "ref": "test meaning of the practice items",
+      "severity": "nonblocking",
+      "finding": "Practice item 4 sets the same problem as the worked example of step 3. The number of parts and the shaded count are the same. The Learn step prints the answer.",
+      "suggestion": "Use a different split and a different shaded count in the item."
+    },
+    {
+      "id": "N2",
+      "lessons": [3, 4],
+      "step": "lesson 3 step 8 item 2; lesson 4 step 11 question 3",
+      "item": "answer printed in the lesson text",
+      "ref": "test meaning of the check items and the language questions",
+      "severity": "nonblocking",
+      "finding": "The right answer prints in the lesson. Lesson 3 reads the same fraction aloud in Learn paragraph 2. The model answer of lesson 4 equals the first sentence of a key word definition. A pupil can copy both.",
+      "suggestion": "Use a fraction that the Learn step does not read aloud. Ask a question that needs a new sentence."
+    },
+    {
+      "id": "N3",
+      "lessons": [3, 5],
+      "step": "lesson 3 step 5 items 4 and 9; lesson 5 step 5 items 6 and 9",
+      "item": "draw, show or shade items",
+      "ref": "spec.md section (f), a step that pupils can do; look rule 15",
+      "severity": "nonblocking",
+      "finding": "These items tell the pupil to draw, show or shade on a bar or a grid. The book prints no bar and no grid. Each step holds one 12 mm write line. Pupils need their own paper. Each item can still be done, so it does not block.",
+      "suggestion": "Name the paper in the instruction, or print a bar and a grid in a later renderer round. Track it with the P3 write space note."
+    },
+    {
+      "id": "N4",
+      "lessons": [5],
+      "step": "9 rules 2 and 3",
+      "item": "game rules",
+      "ref": "spec.md section (f), a step that pupils can do",
+      "severity": "nonblocking",
+      "finding": "Rule 2 tells pupils not to look at the digits. Rule 3 tells player A to take 3 cards and write the digits. A pupil can read rule 2 as a ban for the whole game.",
+      "suggestion": "Say that the pile stays face down, as lesson 4 does."
+    },
+    {
+      "id": "N5",
+      "lessons": [3, 4, 5],
+      "step": "9 materials",
+      "item": "lesson 3 rules 1 and 4; lesson 4 rule 1; lesson 5 rule 1",
+      "ref": "spec.md section (e), a procedure names its objects",
+      "severity": "nonblocking",
+      "finding": "Lesson 3 gives each player one strip, and rule 4 then uses a new strip for player B. Lessons 4 and 5 tell pupils to make cards and name no paper. No game names a pencil for shading or writing.",
+      "suggestion": "Name the strips, the paper and the pencil in rule 1 of each game."
+    },
+    {
+      "id": "N6",
+      "lessons": [1, 2],
+      "step": "lesson 1 step 1 item 3 and step 10 item 3; lesson 2 step 10 item 3",
+      "item": "boundary items",
+      "ref": "spec.md section (e), the content stays inside the row",
+      "severity": "nonblocking",
+      "finding": "These items use the numbers at or just below 100,000. The row names numbers greater than 100,000. Each item still asks the pupil to read, write or compare six-digit numbers, so the items stay near the row.",
+      "suggestion": "Keep them. Treat them as boundary items in the teacher book."
+    },
+    {
+      "id": "N7",
+      "lessons": [1, 2, 3, 4, 5],
+      "step": "warm-up prompt of every lesson; lesson 1 steps 2, 3 and 9; lesson 2 steps 2 and 3; lesson 4 step 9; lesson 5 steps 3, 4, 6, 9 and 10",
+      "item": "phrasal verbs and fixed phrases",
+      "ref": "spec.md section (e), no idiom",
+      "severity": "nonblocking",
+      "finding": "Printed fields use phrasal verbs and fixed phrases of place, for example look at, a digit that stands in a place, in a row, face down and daily life. A grade 4 pupil can meet them as idioms. Each one is common classroom English, so none blocks. The language audit counts words only and cannot detect them. A pattern scan found no passive voice in printed fields.",
+      "suggestion": "Replace each with a plain verb at the next content fix. Add a passive and idiom detector to the language audit before lessons 6 to 14."
+    },
+    {
+      "id": "N8",
+      "lessons": [1],
+      "step": "5 item 10",
+      "item": "Thai numeral item",
+      "ref": "spec.md section (e), rule M3",
+      "severity": "nonblocking",
+      "finding": "The answer reference of the Thai numeral item is a description. This follows rule M3 and is correct for the English card. The Thai card must supply the Thai numerals.",
+      "suggestion": "Add the item to the handoff list of the Thai card."
+    },
+    {
+      "id": "N9",
+      "lessons": [1, 2, 3, 4, 5],
+      "step": "all lessons, look files",
+      "item": "page flow of the frozen renderer",
+      "ref": "look rules 12, 14, 15 and 16",
+      "severity": "nonblocking",
+      "finding": "Every lesson shows the step 2 heading alone at the foot of page 1. Option labels of steps 8 split across pages in lessons 3 and 4. Lesson 2 and lesson 5 split the write row or the items of step 10 across pages 9 and 10. Each look file lists its own notes.",
+      "suggestion": "Record the notes in measure/tech-debt.md with the P3 notes. A renderer round can fix the heading rule for all books together."
+    }
+  ],
+  "retry_recommendation": "none",
+  "evidence": [
+    "git rev-parse HEAD printed bff110ab3cbd8d66657fc9a0d115fe8d50fc3d6e at the start and before the files were written. It equals role_base_sha. The Science card is closed and edits nothing.",
+    "PACKAGE_CHECK m01 to m05: exit 0, 12 steps, unknown_ids 0, thai_chars 0, slots 113, 113, 114, 114, 114, fails 0, warns 4, result pass.",
+    "INDICATOR_ORDER over the 5 packages: lessons 1 to 5 indicator_order ok, indicator_order_result pass. RELEASE_VERIFY exit 0, result ok.",
+    "LANGUAGE_AUDIT, DUPLICATE_AUDIT and SHAPE_AUDIT over the 5 packages: every label 0 and exit 0, fixed_frames_listed 4 with count 5 each, file_lesson_numbers_equal yes.",
+    "Own language scan (sentence split that keeps decimal points): no sentence over 12 words and no imperative sentence over 10 words in a printed field. The two imperative hits over 10 words are answer fields that do not print.",
+    "Own recomputation by script of every graded answer: lesson 1 number words and digits, lesson 2 comparisons and orderings with 6-digit sets and the permutation puzzle, lessons 3 and 4 with exact fractions, lesson 5 with decimal arithmetic. All pass. The hand check of the remaining items agrees. Every clue item has one answer (permutation and range scans).",
+    "Tags: indicator on all 12 steps of every lesson, standard on step 12 only, no process tag, no tag outside the snapshot or the release row.",
+    "Packages hold 0 Thai code points and 0 non-ASCII bytes. THAI_GREP handoff part: package, topics and slots counts all 0.",
+    "Every printed th hint is 2 to 8 words. No printed hint holds a number that its English field lacks, except the paragraph and rule numbers and one caption hint.",
+    "Package sha256 of the 5 files equal the package_sha256 of the lesson logs. PDF sha256 of the 5 files equal the pdf_sha256 of the lesson logs. pdfinfo: 11 pages each, 594.96 x 808.08 pt, title holds Math Advantage.",
+    "PDF text: th markers 92, 92, 93, 93, 93 equal the printable slots. 0 Thai characters, 0 answer key headings, 0 node ids, 0 slash characters, 0 sign characters, 0 U+FFFD, 3 picture labels each. No answer string of 2 or more words prints, except 3 names that the question itself holds.",
+    "Plan claims reproduced: lesson 3 holds 37 fraction tokens and 10 mixed numbers, lesson 4 holds 114 and 19, lesson 5 holds 49 decimals and no fraction (counted from the visible package fields). Lesson 3 prints fractions on 8 pages, lesson 4 on 10 pages.",
+    "Look: pdftoppm -r 110 for all 5 PDFs into ~/.cache/math-g4-look/lesson-0N. All 55 page images were viewed. Pages 3 of lessons 3 and 4, and page 4 of lesson 4, were also cropped at 300 dpi: the bar spans the wider part, the parts stand centered, a mixed number stands on one baseline, no overlap with the line above or below.",
+    "CSS: dashboard/lib/math/styles.ts body rules hold 14pt. git log of the product paths since the phase base prints nothing, so the render code is the Phase 1 head.",
+    "No look-file lint and no review-result lint exists in ~/.cache/math-g4-audit/guards.py. The files follow the LOOK_FILE_LINT and REVIEW_RESULT_LINT rows by hand."
+  ],
+  "ratings": [
+    { "axis": "correctness", "score": 5, "evidence": "The script recomputation printed PASS for every scripted item of lessons 1 to 5 (135 of 135 graded answers right), and all 55 pages print right (measure/runs/math_p4_book1_20261213/look-check-lesson-3.md, fraction_print ok on 8 pages)." },
+    { "axis": "test_meaning", "score": 4, "evidence": "The audits are real and reproduced (language_audit.py, duplicate_audit.py, shape_audit.py exit 0), but N2 shows answers that print in the lesson and the language audit cannot detect passive voice or idiom." },
+    { "axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only d0acc5bc HEAD -- dashboard prints 0 files, so Phase 2 changed only measure/ paths." },
+    { "axis": "evidence_quality", "score": 5, "evidence": "Every claim of the lesson logs has a reproduced command result: package check labels, package and PDF sha256, 37/10 and 114/19 fraction counts, 92/93 marker counts." }
+  ]
+}

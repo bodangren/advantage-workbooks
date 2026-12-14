@@ -1,0 +1,154 @@
+route: claude-agent/sonnet#xhigh
+run_id: 11180
+
+# Review log: the content review of lessons 1 to 5 of the Math P4 Book 1 card
+
+track: math_p4_book1_20261213
+phase: Phase 2: Lessons 1 to 5 [phase_base_sha: d0acc5bc2b510a6eb81a43ac6d5bd9208bbf6df8]
+task: The content review of lessons 1 to 5
+role: review-b (independent content review, audit only)
+role_base_sha: bff110ab3cbd8d66657fc9a0d115fe8d50fc3d6e
+phase_base_sha: d0acc5bc2b510a6eb81a43ac6d5bd9208bbf6df8
+audited_head: bff110ab3cbd8d66657fc9a0d115fe8d50fc3d6e
+audited_head_equals_head: yes (checked at the start, before the files were written and before the last guards)
+science_card_closed_and_edits_nothing: yes
+contest_items_received: 0 (first review)
+log_holds: labels, counts, hashes, lesson numbers, step names, item numbers and paths only (no node id, no lesson text, no Thai)
+
+## Verdict
+
+verdict: pass
+blocking_findings_found: 0
+blocking_findings_open: 0
+blocking_found_by_lesson: 1: 0, 2: 0, 3: 0, 4: 0, 5: 0
+look_blocking_found_by_lesson: 1: 0, 2: 0, 3: 0, 4: 0, 5: 0
+nonblocking_findings: 9 (N1 to N9, listed in review-content-p2.json)
+retry_recommendation: none
+cause_of_blocking_findings: not applicable (no blocking finding)
+
+## What this role read
+
+packages_read: 5 (m01 to m05, outside the repository)
+release_rows_read: 5 (the row of each indicator, with its links; the release folder was read only)
+pdfs_read: 5
+page_images_viewed: 55
+rules_used: the 11 blocking rules and the 5 note rules of measure/archive/science_p3_look_20261205/look-check-rules.md
+
+## Content checks
+
+indicator_matches_order_file_line: yes for 5 of 5
+meta_grade_and_lesson_grade: 4 and 4 for 5 of 5
+meta_book: math-p4-book-1 for 5 of 5
+tags_indicator_on_steps: 12 of 12 for 5 of 5
+tags_standard_on_step: 12 only, for 5 of 5
+process_tags: 0 (the release links no process node to these 5 indicators)
+tags_outside_snapshot: 0
+content_inside_row: yes for 5 of 5 (3 boundary items of lessons 1 and 2 are noted as N6)
+denominators_of_lesson_4_comparisons: one is a multiple of the other in every comparison item (script check)
+decimals_of_lesson_5: at most 3 places in every item
+graded_answers_per_lesson: 27 (try-together 3, practice 10, problem 1, explain 1, check 6, challenge 3, language 3)
+graded_answers_recomputed_right: 135 of 135
+clue_items_with_one_answer: 15 of 15 (challenge items, by permutation and range scans, and by hand)
+lesson_1_numbers_commas_and_words: pass (number-to-words script on every words item, every digits item, 6 check items and 3 challenge items)
+lesson_2_comparisons_and_orders: pass (script on 10 practice items, 3 try-together items, 6 check items, 3 challenge items)
+lesson_3_fractions_and_mixed_numbers: pass (script on 25 items with exact fractions and reading words)
+lesson_4_fractions: pass (exact fractions, every comparison and order item)
+lesson_5_decimals_place_and_value: pass (decimal arithmetic and place digits on 22 items)
+materials_named_when_a_count_is_used: yes (the games name their cards or strips; N5 lists gaps in pencils and paper)
+sentences_over_12_words: 0 (own scan, a decimal point never ends a sentence)
+imperatives_over_10_words_in_printed_fields: 0
+th_hint_words_out_of_range: 0
+printed_hints_with_an_answer_number: 0
+expression_typed_forms_in_allowed_fields_only: yes (shape audit, all expr labels 0)
+thai_chars_in_packages: 0
+non_ascii_bytes_in_packages: 0
+thai_numeral_item: lesson 1 step 5 item 10 holds the English form and a slot marker only (N8)
+passive_voice_in_printed_fields: 0 (pattern scan and a read of every field)
+
+## Audit scripts and checks (read-only, run again by this role)
+
+language_audit: sentences_over_limit 0, imperatives_over_limit 0, choices_over_limit 0, exit 0
+duplicate_audit: duplicate_whole_values 0, duplicate_sentence_runs_4plus 0, duplicate_titles 0, fixed_frames_listed 4 (count 5 each), exit 0
+shape_audit: packages_found 5, hint_words_out_of_range 0, pictures_not_three 0, picture_slot_ids_not_unique 0, picture_file_keys 0, file_lesson_numbers_equal yes, expr_ascii_division 0, expr_letter_times 0, expr_hyphen_minus 0, expr_comma_decimal 0, expr_in_forbidden_field 0, exit 0
+package_check: lessons 1 to 5 each exit 0, steps 12, unknown_ids 0, thai_chars 0, fails 0, warns 4, result pass; slots 113, 113, 114, 114, 114
+indicator_order: lessons 1 to 5 ok, result pass
+release_verify: exit 0, result ok
+package_sha256_equals_lesson_log: yes for 5 of 5
+pdf_sha256_equals_lesson_log: yes for 5 of 5
+pdf_pages_equal_lesson_log: yes for 5 of 5 (11 pages each)
+fixed_frames_by_step: warm-up step prompt, try-together step prompt, challenge step prompt, lesson-reflection prompt item 3 (each repeats in all 5 lessons by design)
+picture_roles: each lesson holds the warm-up and the learn picture. The third picture sits on step 6 in lessons 1, 2 and 5, on step 9 in lesson 3 and on step 12 in lesson 4
+plan_claims_reproduced: fraction tokens and mixed numbers (lesson 3: 37 and 10, lesson 4: 114 and 19), decimals of lesson 5 (49, no fraction), slots, printable slots, marker counts, pages with fractions (lesson 3: 8, lesson 4: 10)
+review_result_lint_and_look_file_lint_scripts: none exists in guards.py. A scratch self-lint of this role checked both gate rows on the 7 files and passed
+
+## Look check (one vision pass over every page)
+
+pdftoppm_dpi: 110
+page_images_dir: ~/.cache/math-g4-look/lesson-01 to lesson-05 (outside the repository)
+zoom_crops_300_dpi: lesson 3 page 3 (3 crops), lesson 4 page 3 and page 4 (1 crop each)
+pages_by_lesson: 11, 11, 11, 11, 11
+pages_listed_by_lesson: 11, 11, 11, 11, 11
+blocking_look_findings: 0
+fraction_print: lesson 3 ok on pages 1, 2, 3, 4, 5, 7, 8, 10. Lesson 4 ok on pages 1 to 10
+decimal_print: lesson 5 ok on pages 1 to 10 (decimals print as typed)
+slash_chars_in_pdf_text: 0 for 5 of 5 (no typed fraction stays)
+sign_chars_in_pdf_text: 0 for 5 of 5 (no expression with a sign in these lessons)
+u_fffd_in_pdf_text: 0 for 5 of 5
+th_markers_equal_printable_slots: yes for 5 of 5 (92, 92, 93, 93, 93)
+body_font_size: 14pt (dashboard/lib/math/styles.ts, no product change since the phase base)
+write_space_height: 12 mm (rule 8 pass, rule 15 note)
+rule_9: not applicable
+rule_10: not applicable
+look_notes_open_by_lesson: 6, 5, 7, 8, 5
+look_files: look-check-lesson-1.md to look-check-lesson-5.md
+
+## Non-blocking findings for measure/tech-debt.md
+
+N1 lesson 3 step 5 item 4: practice repeats the worked example problem
+N2 lessons 3 and 4: answers that print in the lesson text (lesson 3 step 8 item 2, lesson 4 step 11 question 3)
+N3 lessons 3 and 5: draw, show or shade items with no printed bar or grid
+N4 lesson 5 step 9 rules 2 and 3: the look rule conflicts with the write rule
+N5 lessons 3, 4 and 5 step 9: strips, paper and pencils not named
+N6 lessons 1 and 2: three boundary items near 100,000
+N7 lessons 1 to 5: phrasal verbs and fixed phrases; the language audit cannot detect them
+N8 lesson 1 step 5 item 10: the Thai card supplies the Thai numerals
+N9 lessons 1 to 5: page flow notes of the frozen renderer (heading at a page foot, split options, split write rows)
+
+## Guards before the commit (the files could not be staged)
+
+staging_blocked: yes (the shell permission of this role denied git add twice, so the 7 files are not staged and no commit exists. No workaround was used)
+guard_form: working tree form, git grep --no-index over the 7 explicit paths
+thai_grep_exit: 1 with no output (control on the primary template prints a count of 1)
+release_leak_clause_1_exit: 1 with no output (controls print 6, 1 and 2 on the archived P3 lesson 1 spec)
+release_leak_patterns_a_b_c_exit: 1, 1, 1 with no output (control of pattern b on the fixture prints 7)
+node_ids_loaded: 84
+real_id_hits: 0
+log_copy_hits: 0
+log_copy_whole_hits: 0
+log_copy_oneword_field_hits: 0
+oneword_matches_rewritten: 21 lines (page numbers 5 and 8 alone in table cells of the 5 look files, the step cell 5 or 8 alone, and the quoted digit keys of the result JSON; each rewritten so that no digit stands alone; one class label equal to a lesson title was renamed)
+staged_paths_outside_task: 0 (nothing is staged)
+no_push_of_real_data: yes
+publication_task_open: yes
+format_note_for_the_lint: the page column of each look table holds two digit page numbers (01 to 11), and a single step cell of 5 or 8 reads step 5 or step 8. The lint reads the page cell as an integer
+
+## Notes
+
+- This role edited no package, product file, test, script, plan or spec. It wrote only the 7 files of this task. Scratch page images and crops stay in ~/.cache/math-g4-look.
+- The checkout holds other dirty and untracked files of other cards. They were not touched or staged.
+- The spec-review files in this run folder stay untracked and are not part of this task.
+- Facts changed (company-facing): none.
+
+MEASURE_AGENT_RESULT
+run_id: 11180
+role: review-b
+status: pass
+track: math_p4_book1_20261213
+phase: Phase 2: Lessons 1 to 5 [phase_base_sha: d0acc5bc2b510a6eb81a43ac6d5bd9208bbf6df8]
+commits: none (the shell permission denied git add; the 7 files wait untracked in the working tree for the orchestrator to commit and push)
+tests_run: independent checks: PACKAGE_CHECK m01 to m05 pass (0 fails, 4 fixed warns); INDICATOR_ORDER pass; RELEASE_VERIFY ok; LANGUAGE_AUDIT, DUPLICATE_AUDIT and SHAPE_AUDIT exit 0; 135 of 135 graded answers recomputed right by script; 55 pages read with the 11 blocking and 5 note rules, 0 blocking look findings; LOG_COPY_SCAN 0 hits and 0 whole hits; THAI_GREP, RELEASE_LEAK_CHECK and real id check in working tree form exit 1 with no output
+files: measure/runs/math_p4_book1_20261213/look-check-lesson-1.md to look-check-lesson-5.md, review-content-p2.json, review-content-p2.log
+plan_updates: none (the orchestrator edits plan.md)
+known_failures: none; blocking_findings_found 0 and blocking_findings_open 0; 9 non-blocking findings N1 to N9 go to measure/tech-debt.md; no commit was made because git add was denied
+handoff: Orchestrator: (1) commit and push the 7 files with explicit paths and the message "measure(review): the content review of lessons 1 to 5 of the Math P4 card (track_id: math_p4_book1_20261213)"; do not stage the spec-review files; (2) the content review fix round records blocking_found 0 and changes no package; (3) put N1 to N9 into measure/tech-debt.md; (4) no Phase E opening is needed; (5) the Phase 2 verification task runs next. Facts changed (company-facing): none.
+END_MEASURE_AGENT_RESULT
