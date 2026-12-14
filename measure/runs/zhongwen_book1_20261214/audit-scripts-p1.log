@@ -1,0 +1,84 @@
+route: deepseek/deepseek-flash#high
+run_id: 11266
+role: green
+round: none
+
+track: zhongwen_book1_20261214
+task: The Zhongwen audit scripts, part 1
+role_base_sha: f3ef2277b466b85f73b2308f7cc5f1ac289ae55d
+phase_base_sha: b75a0ec05292fa07df9387bea7f9a79dcf5b9326
+source_sha256: language_audit.py e156b5c6b336bc4a49ee9f3607b3c1a539a3b88fb6f2e3837ee169424d0968b6
+source_sha256: duplicate_audit.py 479bfa0272024577b89b4be91b5891c313858b083cf8789f8553a6ac88838d9d
+source_sha256: shape_audit.py 36b6d7168b916a9686621756dcde7b6b41e20a7434776fae1e9ad6278f674a18
+source_sha256: log_copy_scan.py 531e4f67f1d749049cef25d6ba70f5a38e797ca0d89bd2c7a67d2bc3ba78d41d
+source_sha256: make_controls.py 368d9ba8014ad1bbf1372b0378f08fee73399c9e53fa0e2eb3daeeeabf8aa88e
+source_sha256: run_controls.py e11fa77d2b8df266d8c1c1d0e8520d036c43756abb3a3a4c4f8fb13be5b9dd15
+script_sha256: language_audit.py afb626073454540cf0a1aad67ec2fbf2db05d71fc99f0bef61635c7aef263efc
+script_sha256: duplicate_audit.py 09afd341d55bd4faaa29af51d176f8c34d01c1d5addf2e2f214aa8f985ba25af
+script_sha256: shape_audit.py d97f92182871e0fa861dbca8a74e78c486d684f87f4195afb3e8557d22e82f67
+script_sha256: log_copy_scan.py 43ba75876283fe4909baa3773ee16ed2cfc48b8c967d938987c80c0183a44136
+script_sha256: make_controls.py a22818b6635f77a7b6a23bd85bdf56511281d040d40b0fc44da123d24f1c1dda
+script_sha256: run_controls.py cec981ed5425659deb223aa37aaba573451a71cffd84431d15aa9e982d01284d
+script_sha256: always_pass.py 26ba491db826e98b4c5b89e6782e58add7b2362ab9578afc12780a1e6559a3e9
+script_sha256: always_fail.py 8a1cae1c4979f2bb2cce5c16268112f197c46bea8aec746f7a743ff7500fe492
+controls_registry_total: 24
+controls_run: 24
+controls_ok: 24
+controls_mismatch: 0
+control_cases_run: 46
+control_cases_ok: 46
+control_cases_mismatch: 0
+good_runs: 41
+good_failures: 0
+rejecting_controls: 21
+passing_controls: 3
+stub_pass_tripped: 21
+stub_pass_wrong: 0
+stub_fail_tripped: 3
+stub_fail_wrong: 0
+mutant_MS1_exit: 0
+mutant_MS1_control: ZC16b
+mutant_MS1_detected: yes
+mutant_MS2_exit: 1
+mutant_MS2_control: ZC16
+mutant_MS2_detected: yes
+mutant_MS5_exit: 0
+mutant_MS5_control: ZC8
+mutant_MS5_detected: yes
+mutant_MS6_exit: 0
+mutant_MS6_control: ZC23
+mutant_MS6_detected: yes
+mutant_MS7_exit: 0
+mutant_MS7_control: ZC14
+mutant_MS7_detected: yes
+mutant_MS9_exit: 0
+mutant_MS9_control: ZC20
+mutant_MS9_detected: yes
+mutant_MS14_exit: 0
+mutant_MS14_control: ZC33
+mutant_MS14_detected: yes
+mutant_MS15_exit: 0
+mutant_MS15_control: ZC31
+mutant_MS15_detected: yes
+mutant_MS16_exit: 1
+mutant_MS16_control: ZC29
+mutant_MS16_detected: yes
+mutant_MS17_exit: 0
+mutant_MS17_control: ZC27
+mutant_MS17_detected: yes
+mutant_MS19_exit: 0
+mutant_MS19_control: ZC32
+mutant_MS19_detected: yes
+mutants_total: 11
+mutants_detected: 11
+math_audit_tree_files: 181
+math_audit_tree_sha256_before: 9096950c74d6fba103cd60ea86ebed84abf29dcc4abccc81bcbc358df249ad6e
+math_audit_tree_sha256_after: 9096950c74d6fba103cd60ea86ebed84abf29dcc4abccc81bcbc358df249ad6e
+math_audit_tree_unchanged: yes
+sentinel_count: 0
+hanzi_output_count: 0
+pinyin_output_count: 0
+node_id_output_count: 0
+thai_output_count: 0
+controls_checker_clean: yes
+real_ids: not_run (non-Claude route)
