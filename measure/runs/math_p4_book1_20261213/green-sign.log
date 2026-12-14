@@ -510,3 +510,250 @@ known_failures: the script form of SCIENCE_FREEZE_GUARD fails on the known schem
 deviation: none from the task order
 handoff: to the second early Review A. Record repairs 1 to 3 correct the labels of section 1 by label. The PDF part of the probe waits for the Claude verification.
 END_MEASURE_AGENT_RESULT
+
+# Section 3: the Green log of the Math numeric token boundary fix (repeat 2)
+
+This section is appended after the Green log of run 11092. It does not rewrite the text above. Where a label above is wrong, a correction line below names it.
+
+track: math_p4_book1_20261213
+phase: 1
+role: green
+task: The sign fix, Green round, repeat 2 after the early Review A round 2
+run_id: 11123
+route: deepseek/deepseek-flash#high
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: 42e66774d5b969539e654fc0064d1f0ad392da9c
+head_at_role_start: 42e66774d5b969539e654fc0064d1f0ad392da9c (the Red repeat 2 log commit; the four review files and the spec-review files of the runs folder were untracked)
+
+## Model families
+
+red_model_repeat_round_2: claude-agent/sonnet#high (run 11099, family Claude)
+green_model_repeat_round_2: deepseek/deepseek-flash#high (this run, family DeepSeek)
+families_differ: yes
+coder_subagent_used: no
+
+## Step 0: the untracked review files committed first
+
+review_files_committed: measure/runs/math_p4_book1_20261213/review-a-sign-76096591.json, measure/runs/math_p4_book1_20261213/review-a-sign-76096591.log
+review_files_excluded: the spec-review-0393f738 and spec-review-0fea860b files (untracked, not this role's)
+review_commit: 2edd5c8a808a26689a9bebcc52509d42699f2758
+review_file_check: 8296 and 7103 bytes; thai code points 0; uuid pattern matches 0 (a python3 -I script)
+THAI_GREP_before_review_commit: staged form exit 1, no output
+RELEASE_LEAK_CHECK_before_review_commit: staged form exit 1, no output on the three patterns; git ls-files -- content/math content-internal prints nothing
+push_after_review_commit: yes
+
+## The Red contract check
+
+red_file: dashboard/__tests__/math-print-signs.test.ts
+red_file_sha256: 2e0cb8fb1f1b7d5cb8dccb113dbc10c08c9070c57cfe0cdfc5a38f730fa650ef (equals the pin of the Red repeat 2 log)
+red_commit_inside_phase_range: yes (eeba2c742d2bbdd007a6392297516928f81a967a stands in `git log 945fdf93..HEAD -- dashboard/__tests__/math-print-signs.test.ts`)
+red_file_edited_by_green: no
+fixture_files_changed_this_task: 0
+red_command_before_the_change: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts __tests__/math-lesson-grade.test.ts --maxWorkers=1
+red_before_exit: 1
+red_before_tests: 658 (633 sign rows, 25 grade rows)
+red_before_failed: 165 (S20 42 rows, S23 18 rows, F31 to F35 105 rows)
+red_before_passed: 493
+red_before_matches_red_log: yes
+
+## The change
+
+green_files_named_by_red_log: dashboard/lib/math/render.ts
+files_changed_this_task: dashboard/lib/math/render.ts (the MATH_TEXT_PATTERN constant and three token constants around it)
+fix_rule: a number token is a comma-grouped whole number or a run of digits. A mixed number is a token, a space, a token, a slash and a token. A fraction is a token, a slash and a token. A match is rejected when its first token follows a digit, a comma, a point, a slash or a letter, or when its last token is followed by a digit, a slash, a letter, or a point or a comma that precedes a digit.
+pattern_form: NUMBER_TOKEN = (?:\d{1,3}(?:,\d{3})+|\d+); TOKEN_LEFT = (?<![\d,./A-Za-z]); TOKEN_RIGHT = (?![\d/A-Za-z]|[.,]\d); the pattern is LEFT(NUM)[ \u00A0]+(NUM)/(NUM)RIGHT|LEFT(NUM)/(NUM)RIGHT with the g flag, built with String.raw and new RegExp
+helper_groups: the group numbers of mathTextHtml stay the same (3 mixed, 4 and 5 fraction), so no helper code changed
+test_fixture_template_schema_touched: 0 (git diff 2edd5c8a HEAD --name-only prints dashboard/lib/math/render.ts and the record file only)
+green_commit: 186bcf0ada79ff72d418c97a7e9ecc914a58d548 (render.ts only, 1 file, 16 lines added and 4 removed)
+record_commit: efd8b39080b93e379282bacc51516c2977549461 (the record file alone)
+record_line_form: recorded_commit: 186bcf0ada79ff72d418c97a7e9ecc914a58d548 kind: planned round: sign role: green files: dashboard/lib/math/render.ts
+push_after_green_commit: yes
+push_after_record_commit: yes
+
+## The narrow runs after the change
+
+sign_test_command: cd dashboard && CI=true npx vitest run __tests__/math-print-signs.test.ts __tests__/math-lesson-grade.test.ts --maxWorkers=1
+sign_test_exit: 0
+sign_test_files: 2
+sign_test_rows: 658
+sign_test_failed: 0
+narrow_rows_math-print-signs.test.ts: 633
+narrow_rows_math-lesson-grade.test.ts: 25
+narrow_counts_source: the JSON reporter of the same narrow command (numTotalTests 658, numPassedTests 658, numFailedTests 0)
+
+## PROJECT_TSC
+
+command: HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'npx tsc --noEmit' (in dashboard/)
+tsc_exit: 0
+tsc_output_lines: 0
+
+## PROJECT_LINT
+
+full_command: cd dashboard && npm run lint
+lint_exit: 1
+lint_problems_total: 6 (2 errors, 4 warnings)
+lint_problems_new: 0
+lint_list_equals_base: yes (the same 3 files and 6 problems as the lint list of section 1; render.ts is absent)
+scoped_command: cd dashboard && npx eslint --max-warnings 0 lib/math/render.ts
+scoped_lint_exit: 0
+scoped_lint_output_lines: 0
+
+## PROJECT_TESTS
+
+command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=5400 TMPDIR=/home/daniebo/.cache/tmp bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd dashboard && CI=true npx vitest run"
+full_run_sha: efd8b39080b93e379282bacc51516c2977549461 (HEAD at the start of the run; the record commit)
+tests_exit: 0
+test_files_total: 291
+tests_total: 5803
+tests_failed_files: 0
+tests_failed: 0
+run_duration_s: 1317
+base_test_files_in_section_2: 291
+base_tests_in_section_2: 5422
+count_reading: 5422 + 381 new sign rows (633 minus 252) = 5803; the file count stays 291
+failing_files_outside_base: none
+dashboard_files_changed_since_full_run: 0 (git diff --name-only efd8b390 HEAD -- dashboard prints nothing at the start of this log commit)
+tmpdir: /home/daniebo/.cache/tmp, one run, not nested, no --changed
+
+## Guards and their controls
+
+guards_script: ~/.cache/math-g4-audit/guards.py
+guards_script_sha256: 7b0e3c978a69801536c31dc62e22215b215c0e70f793d163f1c8fd1e6de5d456 (equals the pin of section 1; not edited)
+guards_controls_run: K1-K22 (python3 -I ~/.cache/math-g4-audit/guards.py --selftest)
+guards_controls_ok: 22/22
+guard_selftest_exit: 0
+guard_repo_command: python3 -I ~/.cache/math-g4-audit/guards.py --repo /home/daniebo/Desktop/Workbooks --track-base 9590363655038773b2216aa87a08941abab65f82 --phase-base 945fdf93d4c065ce144ebee21ba62298a43b5679 --expected dashboard/__tests__/math-lesson-grade.test.ts,dashboard/lib/workbook-schema.ts,dashboard/__tests__/math-print-signs.test.ts,dashboard/lib/math/render.ts,dashboard/lib/math/styles.ts
+guard_repo_exit: 1 (the Science row only)
+
+SCHEMA_DIFF_GUARD: pass
+schema_commits_checked: 1
+schema_rest_changed: 0
+schema_science_changed_not_in_science_record: 0
+schema_math_block_changed_commits: 1
+schema_math_hunk_deleted: 1
+schema_math_hunk_added: 1
+five_files_commits: 0
+schema_commit_is_grade_green_commit: yes (60c91eedc298f76491dff80e756a7034b7da1c28); no new schema commit in this round
+
+EXCEPTION_GUARD: pass
+commits_touching_product_not_in_record: 0
+record_sha_not_full: 0
+recorded_commits_invalid: 0
+exception_files_subset_of_record: yes
+exception_files_equal_record: no (the recorded union holds the reverted bilingual partial; see section 2, repair 2)
+recorded_commits_with_extra_paths: 0
+openings_used: 0
+sections_missing_base_sha: 0
+e2_without_e1_closed: 0
+record_lines_added_in_reconcile: 0
+
+LOOK_CONTRACT_GUARD: pass
+look_contract_files_changed: 5
+look_contract_files_expected: 5
+look_contract_reading: the subset reading of the plan row holds (the net diff stands inside the union of the recorded commits); the plan row text still needs the subset rule at the Phase 1 verification (section 2, repair 2)
+track_files: 21
+
+SHARED_PRINT_GUARD: pass
+math_track_commits_touching_shared: 0
+
+SCIENCE_FREEZE_GUARD: fail (the script form; the known script issue)
+science_commits_not_in_science_record: 1
+science_files_equal_science_record: no
+math_commits_touching_science: 1
+science_record_commits_in_phase: 0
+science_freeze_guard_known_script_issue: schema path in SCIENCE_LIST (the one counted commit is the grade Green commit 60c91eedc298f76491dff80e756a7034b7da1c28; a git log of the science list paths since the phase base prints that one commit only, and its subject names this track)
+
+## SIGN_PROBE, the HTML parts
+
+probe_file: ~/.cache/math-g4-probe/sign_probe.ts
+probe_sha256: 41dd0ea76713fdccb35c76009ee00726f2d6d8e22cf3e6d295dd1d5d5de87957 (unchanged)
+probe_command_html: cd dashboard && npx tsx ~/.cache/math-g4-probe/sign_probe.ts run
+probe_html_exit: 0
+visible_fields_probed: 21
+visible_fields_defect: none
+fraction_print: ok
+mixed_number_print: ok
+division_sign_print: ok
+times_sign_print: ok
+minus_sign_print: ok
+plus_sign_print: ok
+prose_unchanged: ok
+decimal_unchanged: ok
+escape_ok: ok
+escape_defect_fields: none
+defect_fields_all_classes: none
+fraction_elements_total: 42
+answer_fields_probed: 17
+answer_sentinels_in_html: 0
+answer_markers_in_html: 0
+grade3_unchanged: ok
+grade5_unchanged: ok
+html_signs_div_times_minus: 21,21,21
+output_copies_of_input_and_sentinels: 0
+
+### The grouped cases and the five reviewer shapes F31 to F35
+
+grouped_probe_file: ~/.cache/math-g4-probe/grouped_probe_11123.ts (scratch, outside the repository, ASCII only)
+grouped_probe_sha256: d2fa26547ee4211cfc2d7b7cc26ac36ce34e281e1383eeb4bc81658a5b3f237d
+grouped_probe_command: cd dashboard && npx tsx ~/.cache/math-g4-probe/grouped_probe_11123.ts
+grouped_probe_exit: 0
+grouped_probe_cells: 231 (11 cases, one per visible field kind, V1 to V21)
+case_F31_grouped_numerator: ok (21 cells; the full numerator 12,345 stays inside data-frac-num)
+case_F32_grouped_denominator: ok (21 cells; the full denominator 12,345 stays inside data-frac-den)
+case_F33_mixed_grouped_denominator: ok (21 cells; the whole part stays inside data-mixed and the full denominator inside data-frac-den)
+case_F34_both_parts_grouped: ok (21 cells)
+case_F35_grouped_decimal_denominator: ok (21 cells; the decimal form prints as typed)
+case_grouped_whole_mixed: ok
+case_grouped_whole_long: ok
+case_plain_whole_mixed: ok
+case_grouped_whole_no_fraction: ok (typed)
+case_grouped_whole_mixed_grade_3: ok (typed)
+case_grouped_whole_mixed_grade_5: ok (typed)
+grouped_number_print: ok
+grouped_probe_control: the same probe at the old head 7609659193e3a2a4ab052e0017cf21e0ae30fb14 (a scratch worktree, removed and pruned) reports case_F31 to case_F35 defect 21/21 each, and grouped_number_print: defect; the six grouped cases read ok at both heads, because the earlier round fixed them. The control separates the old pattern from the new pattern on exactly the five reviewer shapes.
+probe_cleanup: the scratch worktree dashboard/node_modules link was removed with the worktree; the probe files live under ~/.cache only
+
+## The record line counts and the F37 correction
+
+record_lines_command: python3 -I <scratch>/record_counts.py over measure/runs/math_p4_book1_20261213/exception-record.md; a sign Red line that stands after a sign Green line is a repeat Red line; a sign Green line that stands after a repeat Red line is a repeat Green line
+record_lines: grade_red 5 grade_green 1 sign_red 7 sign_green 2 sign_repeat_red 2 sign_repeat_green 2
+record_lines_total: 19
+record_line_of_this_round: one sign repeat Green line (186bcf0ada79ff72d418c97a7e9ecc914a58d548)
+historical_count_correction: 15 - 2 - 1 = 12; the 13 includes the grade Green line
+corrects_F37: the last sentence of section 2, repair 1, claims that the historical count 15 minus 2 minus 1 equals 13. The result is 12, and the 13 counts the grade Green line inside the sign Red lines. The split of the record at that commit was grade_red 5, grade_green 1, sign_red 7, sign_green 2, as section 2 already states.
+
+## Leak and hygiene checks for the log commit
+
+THAI_GREP: staged form exit 1 with no output (the paths of the gate row, --cached)
+thai_chars_in_this_section: 0
+handoff_thai_count: not_run (non-Claude route)
+RELEASE_LEAK_CHECK: staged form exit 1 with no output on the three patterns; git ls-files -- content/math content-internal prints nothing
+node_ids_loaded: not_run (non-Claude route; the real id check belongs to the next Claude verification)
+real_id_hits: not_run (non-Claude route)
+HYGIENE: staged git diff --cached --check exit 0
+
+## Deviations and notes
+
+- The change is one constant group in dashboard/lib/math/render.ts. The helper groups keep their numbers, so mathTextHtml did not change.
+- No test, fixture, template, schema, Style, Science or Primary file changed in this round.
+- The plan holds no edit by this role. The orchestrator flips the task markers after the third early Review A.
+- The index is shared with other roles; every commit of this role uses explicit paths.
+- The PDF part of the probe stays not_run; it needs the Claude verification.
+
+MEASURE_AGENT_RESULT
+role: measure-green
+status: done
+run_id: 11123
+route: deepseek/deepseek-flash#high
+track: math_p4_book1_20261213
+phase: Phase 1: The audit scripts, the P4 snapshot, the indicator order, the grade pin and the print probe
+phase_base_sha: 945fdf93d4c065ce144ebee21ba62298a43b5679
+role_base_sha: 42e66774d5b969539e654fc0064d1f0ad392da9c
+commits: 2edd5c8a808a26689a9bebcc52509d42699f2758 (review files), 186bcf0ada79ff72d418c97a7e9ecc914a58d548 (green), efd8b39080b93e379282bacc51516c2977549461 (record), the log commit that holds this block
+dispositions: F37=FIX(the correction label historical_count_correction in section 3 of green-sign.log)
+tests_run: narrow 658 of 658 (633 sign, 25 grade); full run exit 0 with 291 files and 5803 tests at full_run_sha efd8b390; PROJECT_TSC exit 0; PROJECT_LINT 6 problems (the base list, 0 new) and the scoped render lint exit 0
+files_changed: dashboard/lib/math/render.ts; the record file (one line); this log; the two review files in the first commit
+known_failures: the script form of SCIENCE_FREEZE_GUARD fails on the known schema-path issue; the plan row text of LOOK_CONTRACT_GUARD needs the subset rule (orchestrator plan edit at the Phase 1 verification); the PDF part of the probe is not run
+deviation: none from the task order
+handoff: to the third early Review A. F31 to F36 hold at the new head; F37 has its correction label. The Red file is byte-equal (sha256 2e0cb8fb).
+END_MEASURE_AGENT_RESULT
